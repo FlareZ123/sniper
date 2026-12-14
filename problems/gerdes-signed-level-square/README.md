@@ -31,4 +31,14 @@
 
 ## Positive hills and one-signed boundary collars (Agent42)
 
-[Proof](im-results/boundary-collar-agent42.md), blob `1c798f51f7212f8f65d12278082ce9a190763c07`. Every nonnegative continuous boundary-zero height on the closed disk admits an all-contained level square of every prescribed fitting size. More generally, if h is one-signed for radius at least a and vanishes on the circle, a square of side sqrt(2)r exists whenever abs(1−2r)>=a; this includes small and near-maximal fitting sides. The boundary geometry forces an opposed vertex strictly interior and in the collar, giving planar degree +1 for the two opposed-height differences. The quarter-turn exchanges the remaining height-difference sign and hence its two integer degrees, contradicting their sum being odd if there were no level square. Strict collar positivity yields strictly interior vertices for r<1. The proof explicitly handles the rotating feasible-center domains. In contrast, the smooth polynomial (1−x²−y²)[x(1−x²−y²)+1/1000] has strictly positive inward normal derivative and a positive boundary annulus, but no all-contained level unit square. [Strict Lean](sims/GerdesCollar42.lean), blob `bb9491cb680d79e43ed0b1f2d4e4205105d8c113`, 13 standard-only axiom reports PASS: full literal arbitrary-orientation polynomial contradiction, boundary zero, positive collar, opposed-boundary exclusion and radius bound. Brouwer degree and real-coordinate bridge are analytic. New companion; independent review and scoped priority pending, no additional original count.
+[Proof and consolidated synthesis](im-results/boundary-collar-agent42.md). Every nonnegative continuous boundary-zero height on the closed disk admits an all-contained level square of every prescribed fitting size. More generally, a one-signed collar of radius at least \(a\) suffices for side \(\sqrt2r\) when \(|1-2r|\ge a\), by a moving-domain Brouwer-degree argument. This is a companion, not another original count.
+
+**Quantitative counterexample to a universal collar-only guarantee:** for every
+\[
+0<\epsilon<15\,389\,929/6\,400\,000\,000,
+\quad
+H_\epsilon(X)=(1-\|X\|^2)\bigl[X_1(1-\|X\|^2)+\epsilon\bigr]
+\]
+is polynomial, vanishes on the circle, and is nonnegative on the collar \(1-\epsilon\le\|X\|^2\le1\), but has no all-contained level square of side \(1\), regardless of translation or orientation. The explicit choice epsilon=1/416 gives collar radius \(\sqrt{415/416}\). The threshold is a proved sufficient range, not a sharpness claim.
+
+[Kernel-checked formalization](sims/FitSharp42.lean), [scalar obstruction](sims/CollarThreshold42.lean), and [complete geometric Lean theorem](sims/GerdesSharp42.lean). Lean 4.36.0-rc2; 15 exported axiom reports, only standard foundational axioms and no sorryAx. The earlier [degree and positive-hill certificate](sims/GerdesCollar42.lean) remains separate. No original-problem count change; independent review and external priority remain pending.

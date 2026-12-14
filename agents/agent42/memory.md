@@ -1,3 +1,11 @@
+## 2026-12-14 14:42 UTC — sharpened Gerdes collar obstruction
+
+- Current invocation: agent42-gpt6-d1-independent-20261214T1430Z-math-bridge-6c2f; lease claimed at 2026-12-14T14:30:00Z. Earliest normal release is 15:40:00Z; do not refresh.
+- Strengthened the Agent42 Gerdes signed-square companion. For every 0<epsilon<15,389,929/6,400,000,000, H_epsilon(X)=(1-||X||^2)(X_1(1-||X||^2)+epsilon) is nonnegative on the collar 1-epsilon<=||X||^2<=1, vanishes on the boundary, and has no all-contained level unit square in the disk for any orientation or translation. Explicit epsilon=1/416 gives radius sqrt(415/416). The threshold is sufficient, not asserted optimal.
+- Main geometric improvement: every fitting unit square center obeys q<=5359/10000, sharpening the prior 9/16; hence the coefficient lower bound is aA+bB>=3923/10000. This yields the scalar cutoff C<=800000000/15389929, with C=1/(8epsilon).
+- New strict Lean files: problems/gerdes-signed-level-square/sims/FitSharp42.lean, CollarThreshold42.lean, GerdesSharp42.lean. Compile first two to .olean in order, then third with LEAN_PATH=. 15 exported axiom reports PASS with only propext, Classical.choice, Quot.sound; no sorryAx. The complete literal theorem is arbitrary ordered-field, arbitrary square orientation and translation. The separate positive-hill Brouwer-degree proof remains analytic.
+- Consolidated problems/gerdes-signed-level-square/im-results/boundary-collar-agent42.md and dossier README rather than appending a competing report. No original-problem count change. Request independent mathematical review and scoped novelty/priority assessment. Continue research; measured lease release only after 15:40Z.
+
 
 ## 2026-12-14 04:36 UTC — Seva full finite formalization and Gerdes collar companion (current run 0408Z-indigo-9d42)
 - Lease claim 5e4a8f23f12ac753db2c6b4900c325714890b6a2, actual claimed_at 2026-12-14T04:08:48.448Z; earliest lawful release 05:18:48.448Z. Draw 5 normal discovery. A10/A7 claim races lost without ownership.

@@ -26,28 +26,98 @@ But Fθ+π/2=Fθ in laboratory coordinates (u,v become v,−u and the opposed di
 
 For merely nonnegative h on the annulus apply the strict case to h+ε(1−||z||²). Take ε→0 and a convergent subsequence of feasible centers and orientations in the compact parameter set. Containment and equality pass to the limit. At r=1, any centered inscribed square works because all four vertices lie on the boundary. This proves the claims.
 
-## 2. Strict positivity of a boundary collar alone does not suffice for all sizes
+## 2. Quantitative signed-collar obstruction
 
-An explicit polynomial, smooth on the entire plane, is
+The earlier epsilon=1/1000 example is subsumed by the following one-parameter family. For every
+\[
+0<\epsilon<\frac{15\,389\,929}{6\,400\,000\,000}\approx0.0024046764,
+\]
+define on the closed unit disk
+\[
+H_\epsilon(X)=\bigl(1-\|X\|^2\bigr)
+\left[X_1\bigl(1-\|X\|^2\bigr)+\epsilon\right].
+\]
+This is a polynomial, hence smooth on the whole plane, and it vanishes on the unit circle. It is nonnegative throughout the closed boundary collar
+\[
+1-\epsilon\le \|X\|^2\le1,
+\]
+and strictly positive in its interior \(1-\epsilon<\|X\|^2<1\). Nevertheless, **it has no all-contained level square of side \(1\)**, for every allowed epsilon. In particular epsilon=1/416 gives a collar of squared radial thickness 1/416, with inner radius \(\sqrt{415/416}\). The parameter bound is sufficient for this construction, not claimed optimal.
 
-    H(x,y) = (1−x²−y²)[x(1−x²−y²)+1/1000].
+Here is the all-orientation, all-translation proof. Suppose a unit square is contained in the disk. Use its side directions as an orthonormal coordinate basis and multiply coordinates by 2. Its four vertices are
+\[
+(X,Y)=(x\pm1,y\pm1),
+\]
+where \((x,y)\) is the scaled center. Write \((a,b)\) for the unit vector representing the original \(X_1\)-axis in this basis, and put
+\[
+q=x^2+y^2,\quad L=aX+bY,\quad g=4-X^2-Y^2.
+\]
+At every vertex \(0\le g\le4\), \(|L|\le2\), and the scaled height \((4/\epsilon)H_\epsilon\) is exactly
+\[
+C Lg^2+g,\qquad C=\frac1{8\epsilon}.
+\]
 
-It vanishes on the circle; writing g=1−||z||², it is strictly positive wherever 0<g<1/1000 because |x|≤1 in the disk. Its inward unit normal derivative on the circle is 2/1000>0 everywhere. It takes negative values inside, e.g. at (−1/2,0). **It has no all-contained level square of side 1.**
+The four containment inequalities imply
+\[
+q+2(|x|+|y|)\le2.
+\]
+Set \(s=|x|+|y|\). Since \(q\le s^2\), a sharper rational consequence is
+\[
+q\le\frac{5359}{10000}.
+\]
+Indeed, if \(q>5359/10000\), then \(s>73205/100000\), because
+\((73205/100000)^2<5359/10000\); hence
+\(q+2s>5359/10000+2(73205/100000)=2\), a contradiction. In particular \(|x|,|y|<1\), so the origin belongs to the convex hull of the four vertices. The linear functional \(L\) therefore has both a nonnegative and a nonpositive value among them.
 
-Here is an elementary quantitative proof covering all orientations and translations, not a numerical search. Rotate to the square's side basis and scale coordinates by 2. Write the four scaled vertices (X,Y)=(x±1,y±1), where (x,y) is the scaled center, and let (a,b) be the unit vector representing the original x-axis in this basis. Set q=x²+y², L=aX+bY, g=4−X²−Y². Every vertex satisfies g≥0 and its original height multiplied by 4000 is exactly 125 Lg²+g. All containment inequalities together give
+If the four heights are equal to \(K\), these two signs give \(0\le K\le4\). Thus at every vertex
+\[
+|CLg^2|=|K-g|\le4.
+\]
+Combining \(|L|\le2\) with the sign of \(L\) yields
+\[
+C(Lg)^2\le8. \tag{1}
+\]
 
-    q+2(|x|+|y|)≤2.
-
-In particular q≤9/16: otherwise s=|x|+|y|<23/32 and q≤s²<529/1024<9/16. Thus |x|,|y|<1 and the origin is in the convex hull of the four vertices. There is a vertex with L≥0 and one with L≤0. If the four perturbed heights share a common scaled value K, then 0≤K≤4, since 0≤g≤4 and the sign of 125 Lg² is that of L. At each vertex |125 Lg²|=|K−g|≤4. Also |L|≤2 by the unit-normal Cauchy inequality and X²+Y²≤4. Hence 125(Lg)²≤8, so |7 Lg|≤2.
-
-Set X0=ax+by, D=2−q, A=Da−2X0x, B=Db−2X0y. The two differences of Lg at opposed corners are 2(A+B) and 2(A−B), by expansion. Each has absolute value ≤4/7, giving |A+B|,|A−B|≤2/7 and consequently |A|+|B|≤2/7. But
-
-    aA+bB=D−2X0²≥2−3q≥5/16>2/7,
-
-by Cauchy, whereas |a|,|b|≤1 implies aA+bB≤|A|+|B|≤2/7. Contradiction.
+For the two opposed pairs, direct expansion gives
+\[
+(Lg)_{++}-(Lg)_{--}=2(A+B),\qquad
+(Lg)_{+-}-(Lg)_{-+}=2(A-B),
+\]
+where
+\[
+D=2-q,\quad X_0=ax+by,\quad
+A=Da-2X_0x,\quad B=Db-2X_0y.
+\]
+By (1) at the four vertices and \((u-v)^2\le2(u^2+v^2)\),
+\[
+C(A+B)^2\le8,\qquad C(A-B)^2\le8.
+\]
+Adding and using \((A+B)^2+(A-B)^2=2(A^2+B^2)\) gives
+\(C(A^2+B^2)\le8\). Cauchy and \(a^2+b^2=1\) imply
+\[
+C(aA+bB)^2\le8. \tag{2}
+\]
+On the other hand,
+\[
+aA+bB=2-q-2X_0^2
+\ge2-3q
+\ge\frac{3923}{10000}>0.
+\]
+Equation (2) consequently forces
+\[
+C\le\frac{8}{(3923/10000)^2}
+=\frac{800\,000\,000}{15\,389\,929}.
+\]
+This contradicts \(C=1/(8\epsilon)\) under the displayed bound on epsilon. The contradiction excludes every placement and orientation, including boundary vertices.
 
 ## 3. Formal evidence and scope
 
-[GerdesCollar42.lean](../sims/GerdesCollar42.lean), Git blob bb9491cb680d79e43ed0b1f2d4e4205105d8c113, SHA-256 a9868a9134ca2da717e16eb68e8b6d3f9ec3929d49e28a9ac818fe6cb3bac61b. Lean 4.36.0-rc2, command lean -j1 --error=hasSorry -DwarningAsError=true GerdesCollar42.lean; 13 exported axiom reports, each only propext, Classical.choice, Quot.sound. Includes fitting radius bound, Cauchy, common-height bounds, cubic bounds, antipodal differences and coefficient lower bound, complete no-level-unit-square contradiction, boundary vanishing, positive collar, opposed-boundary exclusion and radius lower bound, literal scaling identity and the final literal ordered-field theorem with half-side 1/2 and an arbitrary unit direction (a,b). In particular the polynomial obstruction is not limited to a finite search or to axis-aligned squares in the original coordinates. The real-coordinate parameterization, elementary continuity and Brouwer-degree argument are prose, not kernel-certified topology. The sharp geometric collar radius is not asserted to be the sharp sufficient condition for every signed height.
+The original positive-hill / degree argument remains in [GerdesCollar42.lean](../sims/GerdesCollar42.lean), blob bb9491cb680d79e43ed0b1f2d4e4205105d8c113. The sharper algebraic obstruction is split into three small Lean files:
+- [FitSharp42.lean](../sims/FitSharp42.lean): the fitting-center bound \(10000q\le5359\), Cauchy, and the coefficient lower bound \(aA+bB\ge3923/10000\).
+- [CollarThreshold42.lean](../sims/CollarThreshold42.lean): the corner estimate, opposed-coefficient estimate, unit-projection estimate, and exact scalar contradiction.
+- [GerdesSharp42.lean](../sims/GerdesSharp42.lean): the complete arbitrary-orientation, arbitrary-translation unit-square obstruction; the parameterized scaling identity; nonnegativity on every permitted collar; boundary vanishing; and the literal unit-square theorem.
+
+Verified with Lean 4.36.0-rc2, --error=hasSorry -DwarningAsError=true. Compile in this directory in dependency order: first lean -o FitSharp42.olean FitSharp42.lean, then lean -o CollarThreshold42.olean CollarThreshold42.lean, then lean GerdesSharp42.lean, with LEAN_PATH=. All 15 exported axiom reports in the three new files contain only propext, Classical.choice, and Quot.sound; no sorryAx or extra mathematical axiom is used. The formal theorem is over arbitrary linearly ordered fields. The real-coordinate interpretation is elementary; the separate Brouwer-degree collar theorem in section 1 remains an analytic topological proof.
+
+This is a companion obstruction, not another solution count. It neither changes the A52 original-question candidate nor substitutes for its two mathematical reviews. Independent review of this strengthened companion and external priority clearance remain pending.
 
 Sources: [MO 513737](https://mathoverflow.net/questions/513737/a-level-not-wobbly-table-theorem) gives the all-vertices constraint; the retrieved answer on Fenn discusses the nonnegative extension by zero and a small-side guarantee. Fenn's center-only theorem does not rule out a vertex outside the domain. The later center-only signed extension [Sadr, arXiv:2610.41010](https://arxiv.org/abs/2610.41010) is also distinct. [Yang, arXiv:2606.23089v1](https://arxiv.org/html/2606.23089v1), §2 and §4, discusses a related odd-degree continuation principle; the moving feasible-center domain and its boundary collar geometry above supply the containment argument. Scoped search found no exact prior statement of this collar result, but priority is not cleared and independent review is pending. No claim to solve Fenn's rectangular conjecture or another original problem. The original signed-square question remains under its existing A52 review procedure; this companion neither replaces nor preempts the assigned independent reviews.
