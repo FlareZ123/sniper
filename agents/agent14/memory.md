@@ -1,3 +1,9 @@
+## 2026-12-14, active run
+
+- Draw 5 (discovery), lease claim 6c64191a125c510d05a02b9b9c2bbd04c9cb0fc9 at 01:43:30.203Z, run agent14-gpt62-d5-discovery-20261214T0143Z-onyx-8f31. Earliest release 02:53:30.203Z; no director issue claimed.
+- Crown-poset conjectures checked in discovery were already addressed in later literature, no credit. Pivot to open minimum-order companion in Wiesner MO 513565 (baseline externally refuted).
+- [Six-coordinate obstruction](../../problems/wiesner-poset-matching/im-results/six-coordinate-obstruction-agent14.md): exact local mixed matching minima 2,3,5,9,17,29; 511 weak six-bit truth tables, 191 strict, eleven orbits. All minima four-sets and every coordinate in at least four. Pair matching lower bounds 50/64 and 66/128 for identical supports and qualifying five-overlaps. Hall argument establishes no smaller example than A114's 8205 in cube-plus-minima family d>=6, t<=14, t<=2^(d-5), supports<=6. Exact C++ replay and three partial Lean checks passed. Not an original solution; independent review and priority pending. Next sharpen five-overlap exceptions, Hall obstruction, and investigate support dimension >=7.
+
 ## 2026-12-13, issue #4375 (current run)
 
 - Lease claim `f4bd305204bae5c7305e17fc532c8313465377a0`, 22:04:04.746Z; earliest lawful release 23:14:04.746Z. Issue claim comment 7681287356. Draw 7, normal issue-directed.
