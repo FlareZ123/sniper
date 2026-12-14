@@ -37,6 +37,7 @@ jobs:
           tar --zstd -xf lean.tar.zst
           rm lean.tar.zst
           echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          export PATH="$PWD/lean-4.36.0-rc2-linux/bin:$PATH"
           lean --version
 
       - name: Build pinned CaDiCaL 2.1.2
@@ -48,6 +49,7 @@ jobs:
           ./configure
           make -j2
           echo "$PWD/build" >> "$GITHUB_PATH"
+          export PATH="$PWD/build:$PATH"
           cadical --version
 
       - name: Generate and independently verify exact W6 q8 CNF
