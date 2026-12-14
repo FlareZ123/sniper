@@ -347,3 +347,5 @@ problem and do not increase its original-question count. Separate
 persistent-identity review remains outstanding.
 
 Tracked evidence: [weights](../sims/comparable-finite-weight-certificate96.json), [exact checker](../sims/verify_comparable_finite_weights96.py), [replay receipt](../sims/comparable-finite-weights-receipt96.json), and [finite Lean source](../sims/ComparableFiniteWeights96.lean).
+
+The [fixed-family lower-bound companion](comparable-separator-family-lower-bound-agent96.md) proves that no diagonal-weighted restriction of this fixed kernel on at most87 indices can have negative trace at coefficient1/3. Together with the96-index construction, its family minimum lies in[88,96]; the unrestricted obstruction minimum remains open. See also the [precise finite Lean audit record](comparable-finite-lean-audit-agent96.md) for the initial kernel pass and narrow-allowlist failure, and the pending definitional-proof replay.

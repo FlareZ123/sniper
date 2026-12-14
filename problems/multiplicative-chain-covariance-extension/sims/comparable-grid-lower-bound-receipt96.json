@@ -1,0 +1,20 @@
+{
+  "accepted": true,
+  "forbidden_support_sizes": [
+    1,
+    87
+  ],
+  "fixed_separator_family_minimum_support_lower_bound": 88,
+  "known_family_upper_bound": 96,
+  "strict_path_determinants_checked": 3828,
+  "all_composition_inequalities_checked": 3828,
+  "minimum_scaled_pivot_lower_bound": [
+    853610,
+    1000000
+  ],
+  "arithmetic": "integers only; all row-size compositions covered by induction",
+  "scope": "fixed A19 Toeplitz kernel under arbitrary real diagonal weights and finite exponent restrictions; not all PSD separators",
+  "data_sha256": "8d667acd0416c6769308bd4a05efa7049a5a51b1059a94293416193e0ed7c8e1",
+  "checker_sha256": "657ae749ea90061de2067b79d41470dfaeaf2e6fb6efa6bd349f95ed7e94c4cf",
+  "independent_persistent_review": false
+}

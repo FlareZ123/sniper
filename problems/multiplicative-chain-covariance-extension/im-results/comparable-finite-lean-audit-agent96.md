@@ -1,0 +1,7 @@
+# Finite comparable-support Lean evidence
+
+The initial [run49345524747](https://github.com/FlareZ123/sniper/actions/runs/49345524747) compiled source blob74b0048bb16bf3102a7e02e04d57ab68a9361c74 at commit00ed5cf97d1ea6d7773bcb1f6e0feabe756443b3 and passed independent kernel replay. Its named audit completed, but the deliberately narrow allowlist {propext,Quot.sound} rejected one transitive Classical.choice dependency in exact_statistics. Thus the workflow conclusion is failure, not an all-gates pass. The [exact initial manifest](comparable-lean-initial-manifest-agent96.json) preserves this distinction; artifact16788291679, ZIP SHA256d6b7815ffc8383eb34e2e106b29bde85897b4702696a06ea76442b9ae91dba13.
+
+The source in this checkpoint replaces the conjunction's decide proof by four definitional rfl proofs, preserving the exact statements and arithmetic. A fresh exact-blob remote replay is pending. The allowlist has not been weakened. The other three declarations had no out-of-allowlist dependency.
+
+Scope: support size96, the three exact integer weight statistics, the negative trace numerator−240, and injectivity of the coordinate shear. These declarations do not formalize PSD, the finite path-Gram theorem, prime valuations, arbitrary-index extension, or the inverse-gap theorem. This is a named audit, not an expected-statement comparison or a persistent independent mathematical review.

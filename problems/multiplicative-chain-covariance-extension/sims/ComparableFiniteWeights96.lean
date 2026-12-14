@@ -34,7 +34,7 @@ def vertical : Int := sumInt (rows.map (fun r => dot r r.tail))
 
 theorem exact_statistics :
     supportSize = 96 ∧ norm2 = 75710 ∧ horizontal = 71784 ∧ vertical = 73296 := by
-  decide
+  exact ⟨rfl, rfl, rfl, rfl⟩
 
 theorem exact_negative_numerator :
     24 * norm2 - 10 * horizontal - 15 * vertical = -240 := by

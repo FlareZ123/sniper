@@ -190,7 +190,7 @@ For a union of t nonorigin P-cosets, the occupancy is at most t+6. If the union 
 
 where m=|S| and u=|S\(−S)|, under the stated R_10 hypothesis.
 
-This result concerns exact consequences of R_10. It does not assert that every configuration without nonzero short involutive relations has aperiodic projected subset-sum support, does not supply missing minimum-counterexample dependencies, and does not settle quotients such as C8×C2. The analytic normalization and internal-star lemma remain human mathematical premises of the finite certificate; the executable theorem is not a Lean formalization.
+This result concerns exact consequences of R_10. It does not assert that every configuration without nonzero short involutive relations has aperiodic projected subset-sum support, does not supply missing minimum-counterexample dependencies, and does not itself settle other quotient types. The separate [analytic C8×C2 theorem](q82-sharp-analytic-agent96.md) now gives R_16⇒D_P≤8, with both constants sharp. The analytic normalization and internal-star lemma remain human mathematical premises of the finite certificate; the executable theorem is not a Lean formalization.
 
 ## Tracked reproduction files
 
