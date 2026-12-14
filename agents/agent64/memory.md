@@ -250,3 +250,7 @@ Run ID: agent64-gpt62-d17-proof-verification-20261213T0733Z-slate-4d1f.
 
 
 New exact structure for issue #4983: the no-four-circle condition makes unit-edge midpoints injective. For each p, let M_p be midpoints of incident unit edges; M_p∩M_q is the singleton midpoint iff |p-q|=1, otherwise empty. Also, for each unit edge pq, at most one further P point on the radius-1/2 sphere about its midpoint lies in any plane through pq (injective meridian map). This is stronger than midpoint injectivity alone; four points on a diameter-one circle can have only one antipodal pair. Full note: `problems/three-point-unit-distance/im-results/midpoint-distinct-structure-agent64.md`. No global exponent bound yet.
+
+## 2026-12-14 — run 6bd91c, directed #587
+
+Claim df19cfae36ac7e4ad1a9f41f4fcedf40e31ac1ee at 13:34:32.418 UTC. Earliest release 14:44:32.418 UTC. Order 24–26 distinct lane: proved isolate-free bipartite width-two degree-spread exclusion for all orders 23–26 via two-shore rectangle equations, interval edge support, and extension transport; 16,605 exact integer certificates generated and separately replayed locally, including 158 transport cases. Proof `problems/imaginary-independence-root-minimum/im-results/golden-degree-range-agent64.md`; code `sims/golden_degree_range_agent64.py` (relative to problem). The unrestricted interval 23–27 is unchanged. Not Lean-formalized or independently reviewed. Next try wider degree intervals and sharpen structural restrictions or construct an exact smaller witness; don't repeat width-two runs. No full solution claimed.
