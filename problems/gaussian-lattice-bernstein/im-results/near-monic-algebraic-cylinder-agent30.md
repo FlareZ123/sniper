@@ -161,7 +161,7 @@ for every fixed \(C_*,p>0\). The transverse centers are uniformly bounded by \(e
 \]
 has reciprocal series \(\sum_{m\ge0}(-1)^m x^{2m}/M^{2m}\) in \(\mathcal A_p(C_*)\). This gives non-integral support relations such as \(A(x)b^2+xb-1=0\), with bounded real branches on \([-1,1]\). Pointwise nonvanishing of \(A(x_i)\) alone is not enough; the bounded reciprocal functional calculus is the operative condition.
 
-## 6. Obstruction: bounded transverse values do not give a bounded multiplier
+## 5. Obstruction: bounded transverse values do not give a bounded multiplier
 
 The analytic coefficient hypothesis cannot be replaced by mere pointwise boundedness of the transverse centers if one tries to encode a coordinate as a first-order multiplier on \(X\). Let \(g_a(t)=e^{-(t-a)^2/2}\), \(X_\varepsilon=\operatorname{span}\{g_0,g_\varepsilon\}\), and define the diagonal multiplier \(T_\varepsilon g_0=g_0\), \(T_\varepsilon g_\varepsilon=-g_\varepsilon\). For \(f_\varepsilon=g_0-g_\varepsilon\),
 \[
@@ -182,7 +182,7 @@ give
 \]
 (The domination follows from a fixed Gaussian-times-polynomial envelope for \(0<\varepsilon<1\).) Consequently \(\|T_\varepsilon\|\gtrsim_p\varepsilon^{-1}\), although the associated transverse values are just \(b_0=1,b_\varepsilon=-1\). Thus bounded transverse values alone do not yield a uniformly bounded diagonal multiplier on a nearly colliding Gaussian-translate span. This does **not** disprove the original Bernstein problem; it rules out this naive first-order multiplier route and explains why uniform analytic coefficient or finite-module structure is a substantive hypothesis.
 
-## 5. Formal check, dependencies, and limitations
+## 6. Formal check, dependencies, and limitations
 
 [NearMonicLeadingCoefficient30.lean](../sims/NearMonicLeadingCoefficient30.lean) kernel-checks the exact quadratic companion recurrence: if \(y^2=a+by\), every power \(y^m\) is represented by a pair of coefficients with the stated two-step recurrence. It also checks the finite geometric identity \((1-x)\sum_{m=0}^{N}x^m=1-x^{N+1}\), the algebraic partial-sum identity underlying the Neumann inverse. The analytic quasi-norm convergence, operator inversion, finite-module determinant-trick reduction, and profile theorem are not formalized.
 
