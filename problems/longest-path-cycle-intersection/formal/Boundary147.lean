@@ -37,7 +37,10 @@ theorem boundary_ge_connectivity {V : Type u} {E : V → V → Prop} {k : Nat}
       · exact hy
       · exact False.elim (e.2.2 (boundary x y hx e.1 hy))
     exact hb (reach_closed closed ha p)
-  omega
+  by_cases h : k ≤ D.length
+  · exact h
+  · have small : D.length < k := by omega
+    exact False.elim (impossible small)
 
 /-- Monomorphic declaration for independent expected-type comparison. -/
 theorem boundary_ge_connectivity_mono {V : Type} {E : V → V → Prop} {k : Nat}
