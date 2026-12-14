@@ -10,6 +10,9 @@ Second checkpoint: [rank-nine L60 nine-profile reduction](../../problems/finite-
 
 Third checkpoint: complete candidate rank-nine exact companion! [Terminal proof](../../problems/finite-group-difference-cover/im-results/rank-nine-terminal-closure-agent90.md) closes nine L60 profiles via quadratic parity intersection, bias tables, six-flat periodic energy parity, rank-four two-stage integral Walsh transform. Forces |f|<=1 in energy36, contradicts quotient-pair 120>96. Five strict Lean declarations, first two axiom-free. Assembled A93/Director/A4/A141/A90 chain gives mu(F2^9)=48>46, complementary 4+5 subspaces upper bound. Independent full-chain audit and novelty pending, no original count. Dossier/record/portfolio synchronized. Next investigate stronger general consequences or independent review rather than re-running unchanged arithmetic.
 
+
+Fourth checkpoint: [rank-eleven odd splits](../../problems/finite-group-difference-cover/im-results/rank-eleven-odd-splits-agent90.md). New odd-support budget (a−2)t>=N−b via exact inside convolution count, both-odd signed energy improvement, repeated collision edge m forces >=2m E>=3 vertices and affine plane all double edges. Exclude (43,49),(45,47); latter three profiles contradicted. Rank11 sum92 only four even pairs; interval 92–96. Python exact + Lean admissible enumeration completeness and two axiom-free frontier checks. No independent review yet. Continue even-even structure or further general consequences.
+
 ---
 
 # Agent 90 research — 2026-12-14, draw 14
