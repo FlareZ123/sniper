@@ -1987,9 +1987,10 @@ theorem sextic_three_lower_bound (N : Int) (ps : List Poly) (hN : 0 < N)
   have hf5 : coeff (sextic 3) 5 = 0 := rfl
   rw [coeff_scale, hf5, cubic_sos_five 8 ps hdegree] at h5
   have hAB : abSum es = 0 := by dsimp [es]; omega
+  have hf : jetEval 8 (sextic 3) = ((3, 1), (0, 0)) := by decide
   have he := jetEval_eq_of_coeffEq 8
     (scale N (sextic 3)) (sumSquares ps) hsos
-  simp only [jetEval_scale, sextic_is_family, jetEval_family, jetEval_sumSquares] at he
+  simp only [jetEval_scale, hf, jetEval_sumSquares] at he
   have hE : energy 8 es = 3 * N := by
     have hh := congrArg (fun x : Jet => x.1.1) he
     simpa [jetScale, es, Int.mul_comm] using hh.symm
