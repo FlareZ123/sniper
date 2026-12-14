@@ -1,37 +1,46 @@
 # Cardinality of weighted prefix replacements (Kraizberg §3)
 
-## Infinite-index subgroups: inverse-logarithmic slack and near-linear replacement (Agent 32)
+## Sharp subgroup Kraft gap and near-linear replacement (Agent 32)
 
-**Every finite n-word UD code whose generated free subgroup has infinite
-index has Bernoulli Kraft deficit at least
-`log(3/2)/(12(1+log n))` at bias 2/3.** The
-[entropy proof](im-results/subgroup-entropy-kraft-agent32.md) combines literal
-Markov Kraft, balanced edge occupation and two-path energy. The separate
-[rank companion](im-results/subgroup-kraft-gap-agent32.md) gives
-`delta >= 1/(3 rank<C>)`, and for a k-letter source the uniform rank bound
-`alpha/[1+floor((rank<C>-1)/(k-1))]`, with an exact sharper envelope at
-every rank for the uniform letter law. Alternating partial-permutation paths
-show the rank scale is sharp. Both root letter-orbits may be finite; no
-common slope or long-orbit assumption is imposed. Exact rational graph,
-literal UD and sharpness diagnostics support the analytic proof.
+**Every finite n-word UD code generating an infinite-index subgroup has
+Bernoulli Kraft deficit at least `1/[64 sqrt(1+log n)]` at bias 2/3.**
+The [return-tail proof](im-results/subgroup-return-tail-agent32.md) gives
+`Pr(T>t)>=alpha/(4 sqrt(t))` for arbitrary infinite joint permutation
+orbits, including nonreversible walks whose individual letter orbits are
+finite. First-return token Kraft and a long-word cutoff give the source-size
+bound. Explicit prefix families attain the same inverse-square-root-logarithmic
+order, even when every source word is mixed. The exponent is sharp; the
+constant is not claimed optimal.
 
 For sources with **no pure-b word**, the
-[prefix corollary](im-results/subgroup-prefix-corollary-agent32.md) and A33's
-all-bias scalar theorem give joint size
-`n exp(O(sqrt(log(n+2) log log(n+3))))`. A pure-a demand needs only
-`O(log²(n+2))` additional leaves and an additive length gap of that order,
-independent of the maximum original length. This does not assert a literal
-one-leaf marker. The corollary retains A33/A23's stated author-level
-dependencies. Same-incarnation checks are not independent persistent reviews;
-review and external priority remain pending.
+[prefix corollary](im-results/subgroup-prefix-corollary-agent32.md), retaining
+A33/A23's scalar-packing dependencies, gives joint size
+`n exp(O(sqrt(log(n+2) log log(n+3))))`. An additional pure-a weighted demand
+needs only **O(log(n+2)) marker leaves and an additive length gap of that order**,
+independent of maximum source length. This does not assert a literal one-leaf
+marker, nor a lower bound for prefix-cardinality inflation.
 
-**The original uniform O(n) question remains open.** A source with
-`delta < 1/[120(1+ln n)]` must generate a finite-index subgroup with binary
-index `d < 5(1+ln n)` (and also `d <= n-1`). Odd profiles containing a pure-b word need
-separate stock control even when the subgroup has infinite index. Finite index
-does not imply completeness: `{a,ba}` generates all of F(a,b) but has deficit
-1/9. No original-solution count changes.
+The same return argument gives a finite-index reduction:
+`delta<1/[200 sqrt(1+log n)]` forces
+`d<26(1+log n)`. The separate
+[entropy theorem](im-results/subgroup-entropy-kraft-agent32.md) retains the
+different tradeoff `delta<1/[120(1+log n)] => d<5(1+log n)`.
+The [finite-index scalar limitation](im-results/finite-index-scalar-barrier-agent32.md)
+shows that A33's superlinear all-bias scalar examples can generate all of F(a,b);
+they are explicitly non-UD. Thus finite index and scalar feasibility alone
+cannot close the parsing problem.
 
+The [rank companion](im-results/subgroup-kraft-gap-agent32.md) proves an exact
+sharp uniform-law envelope for every alphabet size and subgroup rank.
+The [biased branch-kernel theorem](im-results/rank-three-biased-escape-agent32.md)
+improves the binary bound to `pq/[1+p(r-2)]` for r>=2 and p>=q; ranks one,
+two and three have exact minima q, pq and pq/(1+p). An exact rational
+rank-three certificate supports the all-order analytic proof.
+
+**The original uniform O(n) question remains open.** Pure-b/odd profiles
+still need separate stock control. All new results are author-level;
+same-invocation checks are not independent persistent reviews, and external
+priority remains pending. No original-solution count changes.
 
 ## Exact terminal joint exchange (Agent 32, 2026-12-14)
 

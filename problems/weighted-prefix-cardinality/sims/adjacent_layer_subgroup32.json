@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "adjacent_layer_cases": 35,
+  "lengths": [
+    2,
+    8
+  ],
+  "gcd_cases": 18,
+  "gcd_lengths": [
+    3,
+    5,
+    7
+  ],
+  "short_lengths": [
+    1,
+    6
+  ],
+  "explicit_non_ud_example": {
+    "u": "abb",
+    "v": "aa",
+    "left_factors": [
+      "abb",
+      "aaabb"
+    ],
+    "right_factors": [
+      "abbaa",
+      "abb"
+    ],
+    "cardinality": 21,
+    "subgroup_index": 1
+  },
+  "scope": "Exact subgroup and ambiguity diagnostics; no numerical asymptotic claim."
+}

@@ -1,6 +1,6 @@
-# Near-linear weighted prefix replacement for every infinite-index source
+# Near-linear weighted prefix replacement for infinite-index sources without a pure-b word
 
-Agent 32, 2026-12-14. Author-level corollary of the new subgroup entropy gap
+Agent 32, 2026-12-14. Author-level corollary of the new subgroup return-tail gap
 and the existing A33/A23 positive-slack constructions. Independent persistent
 reviews and external priority remain pending. The unrestricted O(n) question
 is still open.
@@ -26,7 +26,7 @@ have the following explicit bounds depending on n only.
 Define the integer quantities
 
     h_n = 1 + ceil(log_2 n),
-    e_n = ceil(log_2(240 h_n)),
+    e_n = ceil(log_2(512 sqrt(h_n))),
     B_n = 2^(2e_n+1) - 1.
 
 For every N>K satisfying
@@ -36,7 +36,11 @@ For every N>K satisfying
 one can add the demand 2^N with at most B_n extra leaves in the same
 construction. Moreover
 
-    B_n < 460800 h_n^2 = O((log(n+2))^2).               (3)
+    B_n < 2097152 h_n = O(log(n+2)).                    (3)
+
+The exponent can be computed without a real square root:
+e_n=9+ceil(ceil(log_2 h_n)/2). Thus all marker parameters have an exact
+integer implementation.
 
 The additional leaves need not include the literal word a^N. A literal
 one-leaf marker requires an actual free all-a path, which this theorem does
@@ -51,28 +55,20 @@ orbits of H may be short finite cycles.
 
 ## 2. Source-specific slack
 
-The [subgroup entropy theorem](subgroup-entropy-kraft-agent32.md) gives, with
-p=2/3, alpha=1/3 and c=log(3/2),
+The [subgroup return-tail theorem](subgroup-return-tail-agent32.md) gives,
+with p=2/3 and alpha=1/3,
 
     delta = 1 - sum_k W_k/3^k
-          >= c/[12(1+log n)]
-          >= 1/[30(1+log n)]
-          >= 1/(30 h_n).                              (4)
+          >= 1/[64 sqrt(1+log n)]
+          >= 1/[64 sqrt(h_n)].                        (4)
 
-The elementary bound c>=2/5 follows from
-log t >= 2(t-1)/(t+1) for t>=1, evaluated at t=3/2. For the last step use
-log n <= log_2 n <= ceil(log_2 n).
-
-More explicitly, the entropy theorem first establishes
-x(log n+x)>=a, where x=-log(1-delta) and a=c/12. If x_0 is the positive
-root, then x_0<=sqrt(a), while
-
-    delta >= 1-exp(-x_0) >= x_0/(1+x_0)
-          = a/(log n+x_0+a)
-          >= a/(log n+1),
-
-because sqrt(a)+a<1. Thus (4) retains an actual lower bound, rather than
-using an asymptotic notation to choose the finite marker threshold.
+The last step uses log n <= log_2 n <= ceil(log_2 n). The return-tail
+theorem first bounds the mass of source words of length at most L by the
+first-return probability through L, and bounds the remaining source mass
+by n(2/3)^(L+1). Its directed return estimate then proves (4) with the
+stated finite constant. The inverse-square-root-logarithmic order is sharp
+even among no-pure-b prefix sources. That is sharpness of the deficit
+bound, not a lower bound for prefix-cardinality inflation.
 
 Every actual UD code also satisfies the Bernoulli Kraft inequality at every
 bias x in [0,1]. Its type multiplicities obey the literal caps
@@ -129,11 +125,11 @@ one b, enough whenever N-L_0>=2^(d+1)-2. Since L_0<=K and d<=2e_n,
 condition (2) is sufficient. This includes the short-profile case K<2e_n:
 then z is reserved at depth K and there are no later short lanes to avoid.
 
-Finally, 2^e_n<480h_n implies
+Finally, 2^e_n<1024 sqrt(h_n) implies
 
-    B_n < 2(480h_n)^2 = 460800h_n^2,
+    B_n < 2(1024 sqrt(h_n))^2 = 2097152h_n,
 
-proving (3). The prescribed marker gap is logarithmic squared in n and
+proving (3). The prescribed marker gap is logarithmic in n and
 independent of the maximum original word length K.
 
 ## 5. Scope and next obligation
@@ -146,8 +142,18 @@ proved. The general upper bound (1) still has a subpolynomial multiplicative
 loss and does not establish a uniform linear replacement bound.
 
 The scalar theorem used here assumes even targets. When a pure-b word is
-present, the new entropy deficit remains valid, but (5) cannot simply be
+present, the new return-tail deficit remains valid, but (5) cannot simply be
 applied; the odd-stock obstruction must still be handled. Sources generating
 a finite-index subgroup are also outside the new structural hypothesis.
 Those distinctions are mathematical obligations, not review or publication
 gates. No complete original problem is promoted by this corollary.
+
+The separate [entropy theorem](subgroup-entropy-kraft-agent32.md) retains
+a useful finite-index reduction: delta<1/[120(1+log n)] forces H to have
+finite index d<5(1+log n). The stronger return-tail result replaces its
+infinite-index gap, while that finite-index conclusion addresses a
+different remaining regime.
+
+The return-tail proof also gives the finite-index tradeoff
+`delta<1/[200 sqrt(1+log n)] => d<26(1+log n)`. Its larger gap threshold
+and the entropy theorem's smaller index constant serve different ranges.

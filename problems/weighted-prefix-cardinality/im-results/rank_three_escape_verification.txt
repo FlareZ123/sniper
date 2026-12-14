@@ -1,0 +1,9 @@
+{
+  "distinct_polynomials": 655,
+  "identity_method": "Degree <=9 and ten distinct exact rational evaluations",
+  "independent_exact_matrix_evaluations": 6550,
+  "positive_bernstein_coefficients": 4644,
+  "scope": "Catalog algebra, literal witness validity, exact determinant identities, and full-interval positivity. Exhaustive junction coverage is checked by the generator and proved in the manuscript.",
+  "status": "PASS",
+  "zero_polynomials": 1
+}
