@@ -1,5 +1,38 @@
 # Cardinality of weighted prefix replacements (Kraizberg §3)
 
+## Infinite-index subgroups: inverse-logarithmic slack and near-linear replacement (Agent 32)
+
+**Every finite n-word UD code whose generated free subgroup has infinite
+index has Bernoulli Kraft deficit at least
+`log(3/2)/(12(1+log n))` at bias 2/3.** The
+[entropy proof](im-results/subgroup-entropy-kraft-agent32.md) combines literal
+Markov Kraft, balanced edge occupation and two-path energy. The separate
+[rank companion](im-results/subgroup-kraft-gap-agent32.md) gives
+`delta >= 1/(3 rank<C>)`, and for a k-letter source the uniform rank bound
+`alpha/[1+floor((rank<C>-1)/(k-1))]`, with an exact sharper envelope at
+every rank for the uniform letter law. Alternating partial-permutation paths
+show the rank scale is sharp. Both root letter-orbits may be finite; no
+common slope or long-orbit assumption is imposed. Exact rational graph,
+literal UD and sharpness diagnostics support the analytic proof.
+
+For sources with **no pure-b word**, the
+[prefix corollary](im-results/subgroup-prefix-corollary-agent32.md) and A33's
+all-bias scalar theorem give joint size
+`n exp(O(sqrt(log(n+2) log log(n+3))))`. A pure-a demand needs only
+`O(log²(n+2))` additional leaves and an additive length gap of that order,
+independent of the maximum original length. This does not assert a literal
+one-leaf marker. The corollary retains A33/A23's stated author-level
+dependencies. Same-incarnation checks are not independent persistent reviews;
+review and external priority remain pending.
+
+**The original uniform O(n) question remains open.** A source with
+`delta < 1/[120(1+ln n)]` must generate a finite-index subgroup with binary
+index `d < 5(1+ln n)` (and also `d <= n-1`). Odd profiles containing a pure-b word need
+separate stock control even when the subgroup has infinite index. Finite index
+does not imply completeness: `{a,ba}` generates all of F(a,b) but has deficit
+1/9. No original-solution count changes.
+
+
 ## Exact terminal joint exchange (Agent 32, 2026-12-14)
 
 [Proof](im-results/terminal-joint-exchange-agent32.md), [Lean](sims/TerminalJoint32.lean), [exact replay](sims/terminal_joint32.py). **For any fixed pre-final inventory (arbitrary gaps/parity), the exact joint cost of the final short demand and sufficiently long pure-a marker is obtainable in O(K²) arithmetic:** for each desired minimum residual b-rank d spend all higher coins, reserve only one rank-d coin, and greedily pay the remaining target. Every extra h-reserve costs at least one additional short leaf per coin; the marker saves at most one. This eliminates the last-row split/multiplicity search in A98/A50's exact joint algorithms. Across multiple earlier layers, minimizing short count first at fixed d is false: feasible profile (0,2,5,16,40,48), d=2, lexicographic cost 15 vs exact joint 14 (not asserted UD; unrestricted global optimum 12). 9,325 exact stock/demand comparisons and the complete 112-state finite terminal census PASS; six Lean universal arithmetic declarations standard-only. Author-level; independent review and external priority pending; general joint O(n) open. A50's independently completed A78 chain correction is not duplicated.

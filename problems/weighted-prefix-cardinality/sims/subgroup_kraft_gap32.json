@@ -1,0 +1,102 @@
+{
+  "status": "PASS",
+  "seed": 2026121432,
+  "graphs": {
+    "binary_cores": 210,
+    "binary_roots": 614,
+    "ternary_cores": 14772,
+    "ternary_roots": 44154,
+    "minimum_gap_over_bound": "1"
+  },
+  "literal_sources": {
+    "ud_samples": 20,
+    "infinite_index": 11,
+    "finite_index": 9,
+    "examples": [
+      {
+        "words": [
+          "aabaabbabbaa",
+          "abaa",
+          "ba",
+          "bbb"
+        ],
+        "rank": 4,
+        "vertices": 12,
+        "delta": "341044/531441",
+        "escape": "15784/25245"
+      },
+      {
+        "words": [
+          "aab",
+          "abbaaa",
+          "baaaaabb",
+          "babbabaaaaab",
+          "bbaabbbaaa",
+          "bbbbbab"
+        ],
+        "rank": 6,
+        "vertices": 19,
+        "delta": "437551/531441",
+        "escape": "48311/59049"
+      },
+      {
+        "words": [
+          "bbaa"
+        ],
+        "rank": 1,
+        "vertices": 4,
+        "delta": "77/81",
+        "escape": "77/81"
+      },
+      {
+        "words": [
+          "abbaaabbbbba"
+        ],
+        "rank": 1,
+        "vertices": 12,
+        "delta": "531409/531441",
+        "escape": "531409/531441"
+      },
+      {
+        "words": [
+          "baaaa",
+          "baaaab"
+        ],
+        "rank": 2,
+        "vertices": 4,
+        "delta": "665/729",
+        "escape": "38/81"
+      },
+      {
+        "words": [
+          "a",
+          "bbababbba",
+          "bbbb"
+        ],
+        "rank": 3,
+        "vertices": 6,
+        "delta": "6310/19683",
+        "escape": "74/231"
+      }
+    ]
+  },
+  "sharpness": {
+    "uniform_exact": 68,
+    "biased_exact": 48,
+    "finite_first_return_truncations": 12
+  },
+  "uniform_rank_refinement": {
+    "status": "PASS",
+    "uniform_rank_exact": 96,
+    "alphabets": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "ranks": [
+      1,
+      24
+    ]
+  }
+}
