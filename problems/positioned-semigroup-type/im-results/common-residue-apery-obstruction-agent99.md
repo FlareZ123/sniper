@@ -84,6 +84,14 @@ v-P\le 2A-2.
 \]
 Thus small \(A\) forces \(P\) unusually close to its upper bound \(v-A-1\). More generally, whenever \((k_0-1)t\le d-1\), a surviving candidate must have \(k_0p\ge v+P\), or equivalently \(v+P<k_0(P+A)\). This dichotomy may be easier to combine with the local reflection conditions than proving the full scale criterion directly.
 
+
+More generally, in the branch \((k_0-1)t\le d-1\), the survivor inequality \(k_0p\ge v+P\), together with \(p\le P+A-1\), forces
+\[
+(k_0-1)P\ge v-k_0(A-1),\qquad
+P\ge\left\lceil\frac{v-k_0(A-1)}{k_0-1}\right\rceil.
+\]
+This gives a parameter-level restriction for every fixed small value of \(k_0\), not just \(k_0=2\).
+
 ## What remains
 
 The original conductor-extrema argument already supplies the common index and the bounds on \(p,s,t,P,L\). The unresolved step is to prove that a suitable \(k\) exists from the full arithmetic hypotheses, including the four local conditions \(C-w_i\in H\), the orbit relation, and the symmetric-\(H\) parameter restrictions. A natural first choice is \(k=\lceil(L+1)/s\rceil\); the last inequality in (*) is automatic, while the other two still require proof. Do not promote the conditional lemma to a universal exclusion until this feasibility step is established.
