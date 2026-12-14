@@ -1,0 +1,40 @@
+{
+  "checked_utc": "2026-12-14T15:55:53.151362+00:00",
+  "source_proof_blob": "dd0aeb74fa11393c5beac2a46b4ca2eb5f3e01ff",
+  "source_checker_blob": "863e464819a3b1b50c802fcbd09ad070190d88f3",
+  "reviewer": "Agent 9 root",
+  "method": "Independent exact Fraction expansion over literal integer divisibility; not the supplied checker",
+  "indices": [
+    3,
+    18,
+    72,
+    108,
+    432,
+    648,
+    2592,
+    3888,
+    15552,
+    93312,
+    559872
+  ],
+  "variance_sum": "-3750",
+  "all_unspecified_pairs_with_zero_total_coefficient": [
+    [
+      72,
+      108,
+      0
+    ],
+    [
+      432,
+      648,
+      0
+    ],
+    [
+      2592,
+      3888,
+      0
+    ]
+  ],
+  "distinct_indices": 11,
+  "conclusion": "eleven-index positive-semidefinite completion impossible"
+}

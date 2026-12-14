@@ -1,0 +1,2 @@
+'TenIndexBlocks9.all_terminal_factorizations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TenIndexBlocks9.all_eight_words' does not depend on any axioms
