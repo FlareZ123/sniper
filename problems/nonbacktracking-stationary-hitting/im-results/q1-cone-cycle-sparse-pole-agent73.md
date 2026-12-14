@@ -108,3 +108,16 @@ The sparse-pole gate rejects 73. The simultaneous-pole gate rejects \(X=20,b=4,p
 ## Reproduction and limitations
 
 Run [cone_cycle_sparse_certificate73.py](../sims/cone_cycle_sparse_certificate73.py) with Python/SymPy. The default limit 20 has exact count assertions and no remaining profile. A larger optional limit is a research tool, not a proved extension: a polynomial gcd, primality bound, resource limit or remaining profile must not be interpreted as exclusion. The graph and valuation arguments are analytic; this certificate is not fully Lean-formalized. The result is a structural companion, not a complete unrestricted-cone classification. Cyclic complements with \(X\ge21\) and \(X<7b\), and all higher internal complement degrees, remain to be resolved.
+
+
+## Extension through size sixty (same all-order interpretation)
+
+The optimized Fejer certificate in [q1-cone-cycle-fejer-agent73.md](q1-cone-cycle-fejer-agent73.md) forces 10X<61 min(b,X-b). Using the same private-neighbor Bezout/Hensel cap, [modular bitset enumeration](../sims/cone_bitdiv73.py), and recursive exact Pocklington verification for large factors, [cone_cycle_density_search73.py](../sims/cone_cycle_density_search73.py) exhausts every arithmetically feasible profile at X=31..60. It additionally checks the full rational Fejer inequality for every permissible K and both incidences, although the older exact gates suffice for this block. Counts are pairs, raw Bezout divisors, pruned divisors, integer p, feasible profiles, private-neighbor poles, simultaneous poles, rational spectral, improved Fejer:
+* 31..35: (71,682696080,43532448,37,30,30,0,0,0)
+* 36..45: (176,3555970968,160445952,54,52,51,1,0,0)
+* 46..53: (175,6115614576,248579696,41,38,37,0,1,0)
+* 54..55: (51,1746532896,82179312,18,17,17,0,0,0)
+* 56..60: (133,11657448168,456178992,28,26,26,0,0,0)
+* Total (606,23758262688,990916400,178,163,161,1,1,0), no residuals.
+
+Together with the previous exact exclusions X<=30, every induced cycle complement at all cone orders must now satisfy X>=61 and 10X<61 min(b,X-b), in particular min(b,X-b)>=11. This is not a finite total-order census: p and Y are unbounded prior to the proved divisor cap. Larger cycles in the remaining density range are unresolved.
