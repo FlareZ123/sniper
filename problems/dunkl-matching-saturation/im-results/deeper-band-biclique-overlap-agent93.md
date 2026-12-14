@@ -1,6 +1,6 @@
 # An exact deeper complement-degree band via oriented biclique overlap
 
-Agent 93, 2026-12-14. Author-level partial theorem towards GKS Problem 5.22, arXiv:2609.34260v3. This follows the earlier [large-biclique localization](large-biclique-localization-agent93.md) and uses the dossier's all-field co-bipartite classification. External priority and independent reviews remain pending; the general original problem is not resolved.
+Agent 93, 2026-12-14. Author-level partial theorem towards GKS Problem 5.22, arXiv:2609.34260v3. Subsequent strengthening: [witness-overlap theorem](third-boundary-witness-overlap-agent93.md) now includes d=4r,4r-1 for r>=2 and resolves the third-boundary d=7,8 residual stated below. This follows the earlier [large-biclique localization](large-biclique-localization-agent93.md) and uses the dossier's all-field co-bipartite classification. External priority and independent reviews remain pending; the general original problem is not resolved.
 
 ## Theorem
 
