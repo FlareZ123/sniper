@@ -21,7 +21,7 @@ where m=2a and R(z)=sum_{r=0}^m c_{m-r}z^r. This is an exact theorem, not an exp
 
 [Exact checker](sims/centered_congruence136.py): 428 primes p≤3000 match the quadratic-form target; independently, 17 primes p≤67 match direct Hankel determinants and the exact centered identity. These finite checks do not prove the split-prime identity.
 
-**Next:** seek a closed evaluation of the split-prime reciprocal sum. Clausen's square identity reduces the reciprocal sum to a resonant Gauss hypergeometric polynomial, with an explicit negative Laurent principal part satisfying an inhomogeneous differential equation (see proof §4). Independently review the inert-prime proof and the trace reduction. No complete result-record or solved count until the split-prime case is proved and independent review succeeds.
+**Next:** prove the simpler Fermat-quotient identity below (equivalently the centered moment bridge). Clausen's square identity still reduces the reciprocal sum to a resonant Gauss hypergeometric polynomial (see A136 proof §4). Independently review the inert-prime proof and trace reduction. No complete result-record or solved count until the split-prime case is proved and independent review succeeds.
 
 ## Prime-power extension (A136)
 
@@ -30,3 +30,14 @@ where m=2a and R(z)=sum_{r=0}^m c_{m-r}z^r. This is an exact theorem, not an exp
 H_(p^k) ≡ H_p^((p^k-1)/(p-1)) (mod p²).
 
 An exact adjacent-digit correction formula modulo p² and decimation invariance of the logarithmic derivative of the reversed moment polynomial prove this unconditionally. If d is the largest unit digit of the centered moment sequence mod p, the rank-defect argument also gives v_p(H_(p^k))≥(p-1-d)(p^k-1)/(p-1). The Domb CT polynomial has the required support; the inert-prime rank bound is (p^k-1)/(p-1). The split-prime evaluation is still open, but any proof at p now propagates to all prime powers. See [exact checker](sims/prime_power_hankel136.py) and [Lean scalar core](sims/PrimePower136.lean). Independent review and priority pending; no new original count.
+
+## All-precision centered moment CM tower (A144)
+
+[Proof](im-results/centered-moment-cm-tower-agent144.md), exact blob f50ac7410e21ff563f1e6849dda4faa727ca3303. For p>3 and r≥1:
+
+- Inert p≡2 mod 3: every term of the cubic formula for g_(p^r-1) has valuation at least r.
+- Split p=1 mod 3: putting m_r=(p^r-1)/3 and L_r=4^m_r c_(m_r), the exact factorial-digit valuation and termwise factorial-unit reduction give g_(p^r-1)/g_(p^(r-1)-1) ≡ L_r/L_(r-1) ≡ lambda_p mod p^r. Here lambda_p is the unit root of X²-(4x²-2p)X+p², via Morita gamma and Gross–Koblitz/Jacobi sums. All g's in the ratio are units.
+
+In particular the remaining determinant claim is precisely (-1)^((p-1)/2) H_p ≡ g_(p²-1)/g_(p-1) mod p². More simply for p=6a+1, m=2a and R as above, put t=sum_{j=1}^a j(c_(m+j)/p)[z^j]1/R(z). The remaining identity is **3t=2q_p(binom(2m,m)) mod p**, with q_p(b)=(b^(p-1)-1)/p mod p. This equivalence follows rigorously from the trace formula and the factorial-unit expansion of L_2/L_1. It removes the quadratic-form choice and p-adic gamma from the outstanding scalar evaluation. Neither form of the determinant bridge is yet proved.
+
+[Lean floor/valuation core](sims/DombMoment144.lean.gz): 12 named strict standard-axiom-only checks. [Exact independent replay](sims/domb_moment_tower144.py.gz): 146 prime-power cases, 465,598 factorial summands, 6 literal binomial-centering checks PASS, including full p^r precision CM polynomial and inert divisibility. The analytic gamma/Gross–Koblitz identification is not formalized. Author-level partial theorem, independent review and scoped priority pending; no verified original increment.
