@@ -1,0 +1,56 @@
+{
+  "run_id": 49343218588,
+  "toolchain": "Lean4.36.0-rc2",
+  "diagnostics": [
+    {
+      "manifest": "manifest.json",
+      "manifest_sha256": "2c66b9b3c5d1b50f182d0031c00bfa947227ac7b885d87890b514805b15f60b2",
+      "schema": "sniper-lean-statement-audit-v1",
+      "source": "problems/ouyang-unbounded-avoiding-set/sims/AllTernaryCleanGap129.lean",
+      "source_blob": "12958875dfeb8097b1b7488ebc6e97674bcfc0ed",
+      "claimed_revision": "681b419a7b15a8c720f209309f4858d4ff5eaa36",
+      "status": "statements-match-within-allowlist",
+      "named_audit_exit": 0,
+      "phases": {
+        "statement_check": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.765
+        }
+      },
+      "declarations_count": 7,
+      "matched_declarations_count": 7
+    },
+    {
+      "manifest": "named-audit/manifest.json",
+      "manifest_sha256": "979bb62fdd04f52d582d28023135180e05f235c3ea222c753c732ff2c83dd35a",
+      "schema": 1,
+      "source": "problems/ouyang-unbounded-avoiding-set/sims/AllTernaryCleanGap129.lean",
+      "source_blob": "12958875dfeb8097b1b7488ebc6e97674bcfc0ed",
+      "claimed_revision": "681b419a7b15a8c720f209309f4858d4ff5eaa36",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.515
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.516
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.264
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 7
+    }
+  ],
+  "scope": "Universal literal finite-interval clean-gap theorem and base-three construction. Cyclic lift, counting, rigidity and representation compression are separate."
+}
