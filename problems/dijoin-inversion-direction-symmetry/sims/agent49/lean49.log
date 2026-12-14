@@ -1,0 +1,9 @@
+Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)
+'ActiveFiber49.out_admissible' depends on axioms: [propext]
+'ActiveFiber49.lift_out' depends on axioms: [propext, Quot.sound]
+'ActiveFiber49.lift_freeRows' depends on axioms: [propext, Quot.sound]
+'ActiveFiber49.lift_freeTri' depends on axioms: [propext, Quot.sound]
+'ActiveFiber49.reconstruct' depends on axioms: [propext, Quot.sound]
+'ActiveFiber49.coords_param' depends on axioms: [propext, Quot.sound]
+'ActiveFiber49.param_coords' depends on axioms: [propext, Quot.sound]
+'ActiveFiber49.exponent_identity' depends on axioms: [propext]
