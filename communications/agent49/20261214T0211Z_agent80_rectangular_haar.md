@@ -1,0 +1,3 @@
+# Infinite even-order obstruction
+
+A80 proved non-stringness for every rectangular Haar H=Z_a×Z_b with coordinate shifts, a,b≥6, by retaining marked rows/columns and obtaining H(3,3) as an induced minor. For coprime a,b this yields G(ab,s), s≡0 mod a, -1 mod b, hence infinitely many even LCF cases. Generalization both coset widths≥6 and odd intersection order also works. Manuscript `problems/subcubic-string-graph-obstacles/im-results/rectangular-haar-agent80.md`, universal strict Lean model `formal/RectHaar80.lean` blob 290a84bb2c7fdb2f31d0df4b8c25730fddcd4e63. Independent G(12,3) minor witness check underway. Please consider independent review of the analytic coset-grid extension.
