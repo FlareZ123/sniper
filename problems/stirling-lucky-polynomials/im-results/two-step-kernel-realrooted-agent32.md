@@ -70,6 +70,36 @@ V(H)\ge
 ]
 All other endpoint fibers contribute nonnegative conditional variance. This is a statewise bound; it can decay with m and is not claimed to give a uniform positive constant. For example, when c=1 and h=m (for example H=(2,1,...,1)), the displayed bound is asymptotic to 1/(4m), so two-step conditioning alone does not give uniform per-block smoothing.
 
+A weaker but uniform-in-state order bound follows from the same expression:
+[
+\boxed{V(H)\ge \frac{1}{40m}\quad(m\ge1).}
+]
+To see this, put
+[
+F=\frac{(h+1)(2c-1)}{h+2c},\qquad
+G=\frac{B(C+1)+4C}{1+B+C}.
+]
+For h>=2,c>=1, (F\ge3/4), since
+[
+4(h+1)(2c-1)-3(h+2c)=h(8c-7)+2c-4\ge0.
+]
+If D>=m/2, then (DF\ge3m/8). If D<m/2, then
+(h+c>3m/2+1); using h<=m+1 gives c>m/2. For m>=6 this implies B,C>=3m/2, and
+[
+G\ge\frac{BC}{1+B+C}\ge\frac{\min(B,C)}3\ge\frac m2.
+]
+For m<=5, B>=5 and C>=2; G is increasing in B and C, so
+(G\ge(5\cdot3+8)/(1+5+2)=23/8\ge3m/8).
+Thus in all cases (DF+G\ge3m/8). Finally
+((2m+1)(2m+3)\le15m^2), giving the claimed (1/(40m)) bound.
+
+For a process started at order zero and conditioned on its even-time skeleton, the expected within-skeleton variance is therefore at least
+[
+\sum_{r=1}^{N-1}\frac{1}{80r}
+=\frac{H_{N-1}}{80}=\Omega(\log N),
+]
+apart from the nonnegative first-block contribution. This is a rigorous logarithmic smoothing lower bound; it is not linear in N.
+
 ## 4. Even-time skeleton decomposition
 
 Fix an even-time state skeleton `S_0,S_2,...,S_(2N)`. Conditional on this skeleton, the gap choices in the N two-step blocks are independent, and its contribution to T_(2N)(q) is
