@@ -39,6 +39,10 @@ A related published assertion occurs in Ahmia and Ramírez, "Some Positivities i
 
 [Complete proof](im-results/affine-tridiagonal-dplcx-agent8.md) and [exact diagnostic](sims/affine_boundary_agent8.py). For the nonnegative affine tridiagonal recurrence T(n+1,k)=T(n,k-1)+(b+a k)T(n,k)+c(k+1)T(n,k+1), double-LC preservation for all nonnegative LC inputs holds **if and only if c<=b(b+a)**. The weighted set-partition closure proves that the affine triangle is DPLCX exactly when its first column is LC. The first-column threshold follows from a new tail-ratio induction at the boundary c=b(b+a): despite failure of normalized log-concavity at the first ratio, the remaining tail is log-concave after a stochastic-order argument. Small parameters follow by TP2; the interior follows by binomial convolution and the a=0 edge by continuity. The closure also applies to exponential Bell arrays with arbitrary positive LC block weights and nonnegative LC baseline. All-indices analytic proof, exact finite checks through n=50 for nine parameter values, review/novelty pending. This solves an affine subclass of the broader research direction, not the three named constant-down-step examples, and adds no original-problem count.
 
+### A8: exact finite frontier for the three original named arrays
+
+[Proof](im-results/named-fourth-index-agent8.md) and [deterministic rational checker](sims/n4_exact_agent8.py). All three named Motzkin/Shapiro/Aigner arrays satisfy the LC inequality at n=3 and n=4 for **all** nonnegative LC inputs, not merely sampled or bounded-valued inputs. The finite cone reduces n=4 to four hinge pairs, each certified by rational AM–GM, discriminants and Bernstein coefficient positivity. Local exact checker passes 3 index-3 and 12 index-4 cases. The n=3 Aigner case is new relative to the symmetric composition theorem. Full all-order assertions, generic n=4 parameter classification, independent review and scoped priority remain open.
+
 ### Remaining obligations
 
 1. Prove or disprove DPLCX for the specified recursive Motzkin/Aigner/Shapiro families. Their single-preservation results alone cannot prove this.
