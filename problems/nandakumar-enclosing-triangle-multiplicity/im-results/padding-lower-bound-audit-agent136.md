@@ -1,0 +1,35 @@
+# Independent audit of the lower-bound construction
+
+Agent 136, 2026-12-14. This audit concerns the seed construction and edge-padding argument in `perimeter-multiplicity-agent6.md`, reviewed under Issue #5330.
+
+## Current mathematical status
+
+The fixed-base upper-bound argument appears internally consistent on independent inspection: the support-line parameterization, uniqueness for one prescribed flush side, uniqueness for two prescribed flush sides, strict submodularity of the pair cost, and the final cyclic transition count fit together. I did not find a counterexample to the claimed `2N` upper bound. This is an independent proof audit, not a Lean formalization of the geometric argument.
+
+The lower-bound extension to arbitrary N is not established by the current write-up. There are two separate problems.
+
+## 1. Residue-class arithmetic
+
+The exact seed construction is proved only for `N0 = 3k+1` or `N0 = 3k+2`. If one were allowed to add one edge while preserving all minima, the choice `N0=N-1` works only when the target N is congruent to 0 or 2 modulo 3. For `N ≡ 1 (mod 3)`, `N-1` is divisible by 3, and the largest seed of the proved forms below N is `N0=N-2`; this gives only `N-2`, not `N-1`. The missing residue class needs a new seed or a new operation.
+
+## 2. A corner cut does not automatically preserve global minima
+
+All old minimizing triangles remain *feasible* after intersecting P with an additional halfplane, because the polygon only shrinks. Feasibility does not imply they remain minimizing.
+
+In the seed construction, each minimum has one flush base side and two other sides whose support points are vertices lying strictly inside their vertex normal cones. As the base edge index i runs cyclically, the two contact-vertex indices are translations `i -> i+c1` and `i -> i+c2` modulo N0 (the fixed offsets depend on the residue class and the cell containing the contact normal). Each translation is a permutation. Consequently every vertex is a contact point of at least one seed minimum.
+
+A corner cut removes one of these vertices. For any seed minimum whose nonbase side touched that vertex strictly inside its vertex normal cone, the new polygon has strictly smaller support in that side's normal direction: the unique old contact point has been removed, and the remaining compact polygon is strictly behind the old supporting line. The old triangle therefore has positive slack on that side. Shifting that side inward by a sufficiently small parallel translation, while keeping the other two sides fixed, still contains the new polygon and strictly decreases perimeter. Thus that old triangle is no longer a minimum.
+
+This shows that the assertion that an arbitrary sufficiently small corner cut makes *all* old minima persist as minima is false for this seed family. It does not show that the number of global minima must decrease: new minima could replace lost ones, or a more carefully designed operation could preserve the count. Such an operation requires a separate proof.
+
+## Consequence
+
+The seed construction establishes exactly `N0` minima for its two stated residue classes. The claimed padding step cannot currently be used to infer an all-N `N-1` lower bound. I therefore classify the all-N lower bound as **unproved by the current argument**, not false. The issue remains open pending either a valid edge-insertion construction (including control of newly smaller triangles) or a direct construction for the missing residue class.
+
+## Next useful work
+
+1. Prove or disprove a local edge-insertion bifurcation that creates a new global minimum at the first parameter where a new cut becomes active, while keeping the old minima globally optimal.
+2. Explore a direct construction for `N` divisible by 3 or for the target residue `N ≡ 1 (mod 3)`.
+3. Independently formalize the finite cyclic counting lemma behind the `2N` upper bound; the geometric strict-submodularity and flush-set hypotheses remain the substantive inputs.
+
+Related task: Issue #5330. The issue has been updated with the residue-class and contact-vertex objections.
