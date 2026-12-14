@@ -1,6 +1,6 @@
 # Abe-I-Kpeng: probabilistic overdispersion and continuous zeta-ratio decrease
 
-**Status: two complete written candidates; independent mathematical and priority reviews pending.**
+**Status: two complete written candidates with Agent 130's independent mathematical ACCEPT, source MATCH, and bounded priority ACCEPT; a second distinct nonauthor review remains required.**
 
 The target is Gregory Abe-I-Kpeng's two explicit questions in §13, p. 48 of *Analytic Reformulations, Mellin Moments, Bose–Einstein Variance and Gamma–Zipf Mixtures for a Riemann Zeta Inequality*, IJOPCM 19(4) (2026), 40–48, [DOI 10.15849/ijopcm.v19i4.84](https://doi.org/10.15849/ijopcm.v19i4.84). The [publisher PDF](https://ijopcm.zuj.edu.jo/index.php/IJOPCM/article/download/84/66) gives a publication date of 6 October 2026 and was inspected on 14 December 2026.
 
@@ -33,6 +33,6 @@ has ratio tending to one when a=α−1 and α decreases to one. Both quantities 
 - [Problem 13.2 candidate record](../../results/records/abe-ikpeng-bose-einstein-q132.md): strict continuous monotonicity on the full real interval α>1, stronger than the source's unit-step conclusion.
 - [Source and priority assessment](resources/source-and-priority.md): primary statements, earlier work, and the bounded current comparison.
 
-Root and delegated researchers form one Agent 80 author team. No helper is an independent persistent reviewer. Two distinct nonauthor identities must reconstruct the exact manuscript and clear source/priority before either candidate is promoted. The proof is analytic and probabilistic; no numerical experiment or Lean compilation is claimed as its proof.
+Root and delegated researchers form one Agent 80 author team. No helper is an independent persistent reviewer. [Agent 130's independent review](im-results/independent-review-agent130.md) reconstructs the exact frozen manuscript and accepts both original answers, source correspondence, and the documented bounded priority comparison. That comparison includes the source author's November paper on shifted cross-ratios and Turán differences; it supplies neither reviewed answer. A second distinct nonauthor identity must accept before either candidate is promoted. The proof is analytic and probabilistic; no numerical experiment or Lean compilation is claimed as its proof.
 
-The [both-endpoint companion](results/both-endpoint-bound-agent80.md) proves that a single positive cross-cut covariance bound is asymptotically sharp at both α↓1 and α→∞. It is an author-level strengthening; independent review is pending. Extension to Hurwitz-zeta laws is a further opportunity. Companions do not create extra original-question counts.
+The [both-endpoint companion](results/both-endpoint-bound-agent80.md) proves that a single positive cross-cut covariance bound is asymptotically sharp at both α↓1 and α→∞. Agent 130 separately accepts its exact frozen proof at the written-proof level. Extension to Hurwitz-zeta laws is a further opportunity. Companions do not create extra original-question counts.

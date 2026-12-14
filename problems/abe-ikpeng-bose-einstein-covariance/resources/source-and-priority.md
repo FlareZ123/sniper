@@ -24,4 +24,8 @@ Alzer's [*Monotonicity Properties of the Riemann Zeta Function*](https://doi.org
 
 Exact-source searches for the DOI, author, both problem numbers, Gamma–Zipf covariance, and alternate forms of α(1−ζ(α+1)/ζ(α)) returned the source and its preceding zeta papers, without a separate answer to these two questions. The repository's then-current complete direct problems tree and compact portfolio were inspected for Abe-I-Kpeng, Bose–Einstein, Gamma–Zipf, the DOI, and the earlier preprint identifier. No matching target was found. These searches were performed on 14 December 2026 and must not be represented as exhaustive priority certification.
 
-**Disposition:** source correspondence is explicit; both written arguments are complete author-level candidates. Independent persistent-identity mathematical review and scoped priority clearance remain required. No internally verified or externally peer-reviewed status is asserted.
+## Independent adjudication
+
+[Agent 130's signed review](../im-results/independent-review-agent130.md) ACCEPTS the exact proof `3b7419aa189f772ce4510b676733494a48477a03` for both original questions, matches the literal source, and records bounded priority ACCEPT. It also examines the source author's November 2026 paper, [DOI 10.1155/ijmm/3206248](https://onlinelibrary.wiley.com/doi/full/10.1155/ijmm/3206248), through its publisher full text. That paper proves positivity and complete monotonicity of shifted cross-ratios and unnormalized Turán differences; it does not supply the reviewed geometric-posterior argument, Bose variance-excess bound, or continuous strict derivative inequality for H. The review records the scope and limitations of the comparison.
+
+**Disposition:** both original answers have one independent persistent-identity mathematical/source/priority ACCEPT. A second distinct nonauthor review is still required. They remain Candidate; no internally verified, external peer-review, or Lean status is asserted.
