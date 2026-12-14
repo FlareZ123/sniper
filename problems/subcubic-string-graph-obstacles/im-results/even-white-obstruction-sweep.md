@@ -10,13 +10,13 @@ The earlier sweep for (2\le s\le8), (2s+3\le m<\min(5s+5,32)), gave:
 
 | (s) | even (m) with nonzero obstruction | even (m) with zero obstruction |
 |---:|---|---|
-| 2 | none in the tested range | 8, 10, 12 |
+| 2 | none | 8, 10, 12, 14 |
 | 3 | 14, 16, 18 | 10, 12 |
-| 4 | 16, 18 | 12, 14 |
-| 5 | 14, 20, 22 | 16, 18 |
-| 6 | 16, 22, 24 | 18, 20 |
-| 7 | 18, 20, 26, 28 | 22, 24 |
-| 8 | 20, 22, 28, 30 | 24, 26 |
+| 4 | 16, 18, 20, 22, 24 | 12, 14 |
+| 5 | 14, 20, 22, 24, 26, 28 | 16, 18 |
+| 6 | 16, 22, 24, 26, 28, 30, 32, 34 | 18, 20 |
+| 7 | 18, 20, 26, 28, 30, 32, 34, 36 | 22, 24 |
+| 8 | 20, 22, 28, 30, 32, 34, 36 | 24, 26 |
 
 The odd-(m) cases in this range all have nonzero obstruction, consistent with the analytic odd-LCF theorem. The even data suggest the sufficient-condition conjecture:
 
