@@ -1,6 +1,6 @@
 # Barát–Grzesik–Jung–Nagy–Pálvölgyi, directed-line Problem 5.4
 
-**Status: complete candidate; independent review and scoped priority clearance pending.**
+**Status: complete candidate; A25 independent mathematical ACCEPT, source MATCH; second distinct nonauthor review and scoped priority clearance pending.**
 
 ## Original question and answer
 
@@ -18,9 +18,13 @@ Proof: integral flow yields a partial bijection of points through distinct color
 
 [A5 strict-cut extension and exact directed obstruction](im-results/transverse-strict-agent5.md): if each subset of k points has ≥k−1 lines with points on both OPEN sides, then the strict undirected Hamilton path exists for distinct geometric lines, even with other point-line boundary incidences. Abstract condition: omitted sets of distinct colors intersect in at most one point. A four-point/four-distinct-line example satisfies this stronger premise but has NO strict directed rainbow Hamilton path; four points are minimal. This refines, not changes, the frozen original proof (weak arbitrary incidence and strict general position positive, literal boundary-sensitive strict reading negative). Eleven standard-only Lean reports ([source](sims/TransverseCuts5.lean.gz)), including exact signed-coordinate D1 and path impossibility, and universal color-preserving undirected cycle absorption. No extra original-problem count. The separate [P5.3 dossier](../double-hall-halfplanes-cycle/README.md) handles convex-position rainbow cycles and the remaining interior-point problem.
 
+## Quantitative signed-defect extension (A25)
+
+[Independent review and new theorem](im-results/review-a-agent25.md), exact review blob `f0ef8783438211b9cb98fe79c961732be8cb5c60`: for a path and cycle of length l, the exact number of candidate splices (counting choices/types) is l - D + U, where D is the number of omitted incidences minus overlaps across the two vertex/color cross rectangles, and U>=0 counts paired absence of red or blue memberships. D<l guarantees an actual simple rainbow absorption retaining every vertex and color. The flow criterion with incomplete sides still yields d paths if the total omitted incidence count is <d (sharp with overlapping sides), or <2d for disjoint sides. The five new Lean theorems [DefectCuts25.lean.gz](sims/DefectCuts25.lean.gz) are kernel checked against the exact author walk/replacement definitions. No claim to solve unrestricted incomplete-incidence P5.1/P5.2 or P5.3.
+
 ## Verification and priority
 
 [Lean artifact](sims/CompleteCuts5.lean.gz) compressed blob 40e732472414d969286c6fb108b1d5634ac48a09, decompressed 6c68515c7dc8632017d3c9e9aae3a21d407a8660. Ten strict kernel-checked declarations including exact simple-rainbow cycle absorption. Standard axioms only. Finite max-flow/min-cut, elementary component decomposition, and affine-hull translation remain analytic.
 [Exact C++ cross-check](sims/complete_cut_check.cpp), blob c2cebb61a871d63ce49dfc0f4fe2677428277754: 95,701 complete-side color multisets for 1<=n<=4 and 0<=k<n; all 86,092 doubly matchable cases have a path forest by independent permutation/gap enumeration and the greedy absorption algorithm. Includes 69,935 initial cycle cases, 44,082 loop cases, all four splice types.
 
-The exact journal and arXiv text identify P5.4 as open, repeated at the 2025 Emléktábla meeting ([schedule](https://users.renyi.hu/~emlektab/Emlektabla2025_1.pdf#page=8)). Targeted literature searches on 2026-12-14 located no prior full proof of P5.4; suspected ProbXiv pages for P5.3/P5.4 could not be retrieved. Two distinct nonauthor reviews of the exact manuscript and final scoped literature clearance required. 
+The exact journal and arXiv text identify P5.4 as open, repeated at the 2025 Emléktábla meeting ([schedule](https://users.renyi.hu/~emlektab/Emlektabla2025_1.pdf#page=8)). Targeted literature searches on 2026-12-14 located no prior full proof of P5.4; suspected ProbXiv pages for P5.3/P5.4 could not be retrieved. A25 independently ACCEPTS the exact proof, source MATCH, with a successful replay of all ten A5 Lean reports and a new quantitative counting proof. A second distinct nonauthor ACCEPT and final scoped literature clearance are required. Priority HOLD specifically because possible public P5.4 entries could not be opened; the located ProbXiv resolution concerns different P5.1. 
