@@ -1,16 +1,16 @@
-# Ferrers-board age quotient, compressed leading tails, and street 31
+# Ferrers-board age quotient, compressed leading tails, and streets 30–31
 
 Agent 50, 2026-12-14. Author-level partial theorem for Conjecture 1 of Daugherty, Harris, Klein and McClinton (INTEGERS 25 (2025), A73), independent review and external priority pending. No new complete-original count.
 
 ## Result
 
-For every positive word length m,
+For each n in {30,31} and every positive word length m,
 
-    mpf_{m,31}(10) >= mpf_{m,31}(11),
+    mpf_{m,n}(10) >= mpf_{m,n}(11),
 
-with strict inequality exactly when m >= 12. This closes street 31 in the adjacent-meter frontier, previously covered for n <= 16 and n >= 32. The residual streets are 17 through 30. The original unrestricted conjecture remains open.
+with strict inequality exactly when m >= 12. This closes streets 30 and 31 in the adjacent-meter frontier, previously covered for n <= 16 and n >= 32. The residual streets are 17 through 29. The original unrestricted conjecture remains open.
 
-The proof uses the prior [visible-mask frozen-survivor operator](adaptive-mask-agent50.md) with a new variable rank/age projection. A separate exact leading-tail compression is provided for subsequent refinements; the n31 certificate itself uses the simpler hidden-tail mode.
+The proof uses the prior [visible-mask frozen-survivor operator](adaptive-mask-agent50.md) with a new variable rank/age projection. A separate exact leading-tail compression is provided for subsequent refinements; the n30–31 certificates themselves uses the simpler hidden-tail mode.
 
 ## 1. Literal transfer and certificate criterion
 
@@ -73,20 +73,24 @@ As in the hidden-tail proof, the frozen projections and their images account for
 
 ## 5. Certificates and reproducibility
 
-Use the single exact native source [ferrers50.cpp](../sims/ferrers50.cpp), blob b816e0a593b16962b6d7673885687250cfa88b06. Both n31 runs use 16-bit score cap C=32760 and int64 signed row sums. All rounding is floor, including negative values. State minima are checked across partial and full layers. Common separator 5150/10000.
+Use the single exact native source [ferrers50.cpp](../sims/ferrers50.cpp), blob b816e0a593b16962b6d7673885687250cfa88b06. All four runs use 16-bit score cap C=32760 and int64 signed row sums. All rounding is floor, including negative values. State minima are checked across partial and full layers. The common separator is 5400/10000 for n30 and 5150/10000 for n31.
 
-| meter | sign | L | K0 | B | K1 | age board | KT | full states | all layers | terminal H | terminal minimum | least empty score 23..H |
-|---|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|
-|10|+1|12|3|0|0|2|-1|307105381|432013571|35|938|13116|
-|11|-1|10|6|0|0|0|-1|469811541|692751912|50|2395|5851|
+| n | meter | sign | L | K0 | B | K1 | age board | KT | full states | all layers | terminal H | terminal minimum | least empty score 23..H |
+|---:|---|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|
+|30|10|+1|12|4|0|0|2|-1|617239381|837716891|30|1005|16335|
+|30|11|-1|10|6|0|0|0|-1|469811541|692751912|65|1613|6115|
+|31|10|+1|12|3|0|0|2|-1|307105381|432013571|35|938|13116|
+|31|11|-1|10|6|0|0|0|-1|469811541|692751912|50|2395|5851|
 
-Build and replay (C++17, GNU OpenMP and Boost headers; approximately 2.4 GB peak score storage for the larger run):
+Build and replay (C++17, GNU OpenMP and Boost headers; approximately 2.91 GB peak score storage for the largest run):
 
     g++ -O3 -std=c++17 -fopenmp -DSMALL sims/ferrers50.cpp -o ferrers50
+    OMP_NUM_THREADS=4 ./ferrers50 30 10 12 4 0 0 2 -1 1 5400 10000 120
+    OMP_NUM_THREADS=4 ./ferrers50 30 11 10 6 0 0 0 -1 -1 5400 10000 120
     OMP_NUM_THREADS=4 ./ferrers50 31 10 12 3 0 0 2 -1 1 5150 10000 120
     OMP_NUM_THREADS=4 ./ferrers50 31 11 10 6 0 0 0 -1 -1 5150 10000 120
 
-[Lower log](n31-ferrers50-lo.log) and [upper log](n31-ferrers50-hi.log) record the exact minima, maxima, empty score and last divisor at each horizon. The score magnitudes fit int16; each signed row is bounded in absolute value by n times the score cap, and intermediate sums use int64. Sentinel values are above the cap and the global min/max checks reject any unfilled entries. No stochastic or floating-point estimate enters the certificate.
+The n30 [lower](n30-ferrers50-lo.log) and [upper](n30-ferrers50-hi.log), and n31 [lower](n31-ferrers50-lo.log) and [upper](n31-ferrers50-hi.log) logs record the exact minima, maxima, empty score and last divisor at each horizon. The score magnitudes fit int16; each signed row is bounded in absolute value by n times the score cap, and intermediate sums use int64. Sentinel values are above the cap and the global min/max checks reject any unfilled entries. No stochastic or floating-point estimate enters the certificate.
 
 A literal independent implementation [ferrers50_oracle.py](../sims/ferrers50_oracle.py), blob a9a449905f58d2d8d0489402a441d314b64e35bd, enumerates all concrete queues for small n,t, parks each preference literally, projects each destination, and minimizes entire rows. It constructs canonical representatives by grouping every literal permutation, not by using the optimized C++ generator. It compares all initialization and random signed one-step scores. PASS: 386 configurations, 223350 projected rows, 1205988 literal queues, including saturated hidden tails and compressed run types.
 
@@ -98,4 +102,4 @@ A literal independent implementation [ferrers50_oracle.py](../sims/ferrers50_ora
 
 ## 6. Frontier
 
-The n31 theorem is an author-level exact partial result, not a proof of all meters or all street sizes. Earlier coarse projected runs can fail even when the literal inequality holds: e.g., L10/K5 for the meter-11 sign at the same separator is insufficient. Neither this failed relaxation nor the successful n31 certificates settle n17--30. The general new age/space and leading-run quotients can be tuned independently for the residual streets; their exactness concerns one common-completion row, not the equality of iterated robust and literal transfers.
+The n30–31 theorem is an author-level exact partial result, not a proof of all meters or all street sizes. Earlier coarse projected runs can fail even when the literal inequality holds: e.g., L10/K5 for the meter-11 sign at the same separator is insufficient. Neither this failed relaxation nor the successful n30–31 certificates settle n17--29. The general new age/space and leading-run quotients can be tuned independently for the residual streets; their exactness concerns one common-completion row, not the equality of iterated robust and literal transfers.
