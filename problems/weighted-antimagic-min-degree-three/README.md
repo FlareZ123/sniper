@@ -26,6 +26,16 @@ The quantifiers are important: the edge bijection may depend on the arbitrary pr
 3. (K_{p,q}) is weighted-0-antimagic for (2\le p\le q), (q\ge3). Several complete multipartite and biregular bipartite families are covered by prior work.
 4. The real-weight formulation reduces to integer weights by flooring the weights and adding a common sufficiently large integer, as explained in the source.
 
+## Alternative terminal star forest from a maximum matching
+
+There is a second, cut-free construction that gives a useful global star-forest scaffold.
+
+**Lemma.** If (delta(G)\ge3), then (G) has a spanning star forest (T) with center set (C) and leaf set (L) such that every center has at least one terminal edge, every leaf has exactly one terminal edge, and consequently every leaf has at least two nonterminal incident edges.
+
+**Proof.** Take a maximum matching (M), and let (U) be its unmatched vertices. The set (U) is independent. For a matched edge (xy\in M), write (A_x=N(x)\cap U) and (A_y=N(y)\cap U). There cannot be distinct (u\in A_x) and (v\in A_y), since (u-x-y-v) would be an augmenting path. Hence either one of (A_x,A_y) is empty, or both are the same singleton. Choose one endpoint (c_{xy}\in\{x,y\}) so that every unmatched neighbor of either endpoint is adjacent to (c_{xy}). Let (C) consist of these chosen endpoints. Every neighbor of every (u\in U) lies in (C). Assign each (u\in U) to any one of its (at least three) neighbors in (C). Let (T) consist of (M) together with these assignment edges. Each matched pair contributes a star center (c_{xy}) and its mate as a leaf; each unmatched vertex is attached as an additional leaf to its assigned center. Thus (T) is a spanning star forest with the asserted terminal degrees. Since (delta(G)\ge3), each leaf has at least two incident edges outside (T). \(\square\)
+
+This construction guarantees that every unmatched leaf has at least three neighbors in (C), so its two controls can be chosen to have endpoints in the center set. The unresolved mixed-control problem is confined to the matched leaves (the mates of (C)): their two nonterminal edges may lead to other leaves rather than centers. Also, a center may have all its incident edges in (T), leaving no (H)-edge or (J)-edge contribution at that center; such saturated stars need a separate residue/separation treatment. This is an alternative to the max-cut construction, not a resolution.
+
 ## New partial result: terminal-edge allocation at the conjectured degree threshold
 
 The terminal-edge selection step of the source's Lemma 3.2 admits the following parameterized extension.
