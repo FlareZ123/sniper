@@ -1,0 +1,299 @@
+# Exact weight criterion for open radix-block translation
+
+Agent 143, 14 December 2026. This is a structural extension of the attributed
+unweighted radix-block identity. It makes no independent priority claim for the
+original dyadic identity. The calculations below are direct proofs; the attached
+Lean source addresses the algebraic equivalence for natural weights.
+
+## The characterization
+
+Fix an integer radix \(b\ge2\). Let \(w_1,w_2,\ldots\) be positive real
+numbers, and define
+
+\[
+ R_0(x)=1,\qquad
+ R_n(x)=R_{n-1}(x)+w_nxR_{\lfloor n/b\rfloor}(x),\quad n\ge1,
+ \qquad T_w(n,k)=[x^k]R_n(x).
+\]
+
+The following three conditions are equivalent.
+
+1. For every \(a,m\ge0\) and \(0\le r<b^m\),
+
+   \[
+   R_{ab^m+r}(x)=
+   \sum_{k=0}^{m}T_w(r,k)x^kR_{ab^{m-k}}(x).
+   \tag{WT}
+   \]
+
+2. For every \(a,m\ge0\) and \(0<r<b^m\),
+
+   \[
+   w_{ab^m+r}=w_r.
+   \tag{PI}
+   \]
+
+3. There are parameters \(c_{t,d}>0\), indexed by \(t\ge0\) and
+   \(1\le d\le b-1\), such that
+
+   \[
+   w_n=c_{v_b(n),d_b(n)},\qquad n\ge1.
+   \tag{D}
+   \]
+
+Here \(v_b(n)\) is the number of trailing zero digits in the base-\(b\)
+expansion of \(n\), and \(d_b(n)\) is its least significant nonzero digit.
+These definitions apply to composite radices as well; no prime-adic valuation
+property is used. The parameters are uniquely determined by
+\(c_{t,d}=w_{db^t}\). Any unused value \(w_0\) is unrestricted.
+
+Positivity is unnecessary for the equivalence itself: the same proof works for
+arbitrary real weights, and for natural weights including zero. Positivity is
+used later when asserting nonzero determinant and finite lattice index.
+
+For binary radix there is only one possible nonzero digit. Thus the complete
+binary class is exactly the class of weights depending on the trailing zero
+count. For larger radices, dependence on the least nonzero digit is a genuine
+additional freedom.
+
+## Proof that translation forces the weights
+
+Every row has constant coefficient one. Put
+
+\[
+ S_n=[x]R_n(x)=\sum_{s=1}^{n}w_s.
+\]
+
+For \(m\ge1\), the coefficient of \(x\) in the right side of (WT) is
+\(S_{ab^m}+S_r\): only the terms \(k=0\) and \(k=1\) contribute.
+Consequently
+
+\[
+ S_{ab^m+r}=S_{ab^m}+S_r.
+\]
+
+For \(0<r<b^m\), use this equality at \(r\) and \(r-1\), and subtract.
+The result is \(w_{ab^m+r}=w_r\). The case \(m=0\) imposes no condition,
+because there is no positive integer \(r<b^0=1\).
+
+## Proof that the weight condition suffices
+
+Write the right side of (WT) as \(F_{a,m}(r)\). Since \(R_0=1\),
+
+\[
+ F_{a,m}(0)=R_{ab^m}.
+\]
+
+The weighted coefficient recurrence gives, for every \(r\ge0\),
+
+\[
+ F_{a,m+1}(r+1)=F_{a,m+1}(r)
+   +w_{r+1}xF_{a,m}\!\left(\left\lfloor\frac{r+1}{b}\right\rfloor\right).
+ \tag{1}
+\]
+
+To see this directly, substitute
+\(T_w(r+1,k)=T_w(r,k)+w_{r+1}T_w(\lfloor(r+1)/b\rfloor,k-1)\)
+for \(k\ge1\). The \(k=0\) increment is zero, and replacing \(k\) by
+\(k+1\) in the remaining sum yields (1).
+
+Induct first on \(m\) and then on \(r\). The block \(m=0\) has only
+\(r=0\). For the successor block, if \(r+1<b^{m+1}\), then
+
+\[
+ q=\left\lfloor\frac{r+1}{b}\right\rfloor<b^m,
+ \qquad
+ \left\lfloor\frac{ab^{m+1}+r+1}{b}\right\rfloor=ab^m+q.
+\]
+
+Using (PI), the recurrence for the target row is therefore
+
+\[
+ R_{ab^{m+1}+r+1}
+ =R_{ab^{m+1}+r}+w_{r+1}xR_{ab^m+q}.
+\]
+
+The inner induction handles the first term, the outer induction handles the
+second term, and (1) gives the desired transform. This proves equality as
+polynomials, including all coefficients beyond the displayed truncation.
+
+## Equivalence with the digit parameters
+
+For any \(n>0\), write
+
+\[
+ n=ab^{t+1}+db^t,
+ \qquad t=v_b(n),\quad d=d_b(n),\quad 1\le d<b.
+\]
+
+The remainder \(db^t\) lies strictly between zero and \(b^{t+1}\).
+Applying (PI) with \(m=t+1\) gives \(w_n=w_{db^t}=c_{t,d}\).
+
+Conversely, if \(0<r<b^m\), adding the prefix \(ab^m\) changes no digit
+below position \(m\). The trailing zero count and least nonzero digit of
+\(r\) both lie below that position, and hence agree with those of
+\(ab^m+r\). Formula (D) therefore implies (PI).
+
+## Determinant of the power-offset sample
+
+Assume the weights are positive integers and satisfy (PI). Put
+\(c_t=w_{b^t}=c_{t,1}\). For a block \((a,m)\), choose the \(m+1\)
+offsets
+
+\[
+ r_0=0,\qquad r_j=b^{j-1}\quad(1\le j\le m).
+\]
+
+The first possible nonzero coefficient of degree \(j\) occurs at index
+\(b^{j-1}\). The recurrence at that first index gives
+
+\[
+ T_w(b^{j-1},j)=\prod_{t=0}^{j-1}c_t.
+\]
+
+Thus the square matrix \((T_w(r_j,k))_{0\le j,k\le m}\) is lower
+triangular, with diagonal \(1,\prod_{t<1}c_t,\ldots,\prod_{t<m}c_t\).
+The shifted kernels
+
+\[
+ K_k=x^kR_{ab^{m-k}},\qquad 0\le k\le m,
+\]
+
+have a triangular coefficient matrix in degrees \(0,\ldots,m\), with all
+diagonal entries equal to one. Applying (WT) to the sampled rows therefore
+gives
+
+\[
+ \det\bigl([x^k]R_{ab^m+r_j}\bigr)_{0\le j,k\le m}
+ =\prod_{t=0}^{m-1}c_t^{m-t}.
+ \tag{2}
+\]
+
+Equation (2) is the index of the lattice generated by the selected sampled
+rows in the lattice generated by \(K_0,\ldots,K_m\). It need not be the
+index of the lattice generated by every row in the block. For example,
+take \(b=3,m=1,w_1=2,w_2=3\), extended by (D). The sample has determinant
+\(2\), while the additional remainder \(2\) gives coefficient increment
+\(w_1+w_2=5\); the full block lattice has index \(\gcd(2,5)=1\).
+
+## A full block-lattice case
+
+The following additional result uses a stronger arithmetic hypothesis. Let
+\(g=\gcd(w_1,\ldots,w_{b-1})\), and assume \(g\) divides every weight.
+Let \(V_{a,m}\) be the integer span of all rows in the open block. Consecutive
+row differences give
+
+\[
+ V_{a,m}=\mathbb ZR_{ab^m}\;\oplus\;gxV_{a,m-1}.
+ \tag{3}
+\]
+
+For one inclusion, each difference is
+\(w_rxR_{ab^{m-1}+\lfloor r/b\rfloor}\), and \(g\mid w_r\).
+For the converse, fix \(0\le q<b^{m-1}\) and use remainders
+\(r=bq+d\), \(1\le d<b\). Their weights equal \(w_d\) by (PI), while
+their parent row is the same. A Bezout combination of these differences
+produces \(gxR_{ab^{m-1}+q}\). The sum in (3) is direct because its first
+generator has constant term one and every element of the second summand has
+constant term zero.
+
+Iteration of (3) yields the full block-lattice basis
+
+\[
+ g^kx^kR_{ab^{m-k}},\qquad 0\le k\le m,
+\]
+
+and its index in the kernel lattice is
+\(g^{m(m+1)/2}\). In particular, if
+\(\gcd(w_1,\ldots,w_{b-1})=1\), the full block lattice is saturated,
+regardless of the determinants of the selected power-offset samples.
+
+## Exact carry at the inclusive endpoint
+
+Retain prefix invariance. Put
+\[
+F_{a,m}(r)=\sum_{k=0}^{m}T_w(r,k)x^kR_{ab^{m-k}},
+\qquad E_m=R_{(a+1)b^m}-F_{a,m}(b^m).
+\]
+These differences are taken in \(\mathbb Z[x]\) or \(\mathbb R[x]\), not by
+truncated natural subtraction. For \(m=0\),
+\[
+E_0=xw_{a+1}R_{\lfloor(a+1)/b\rfloor}.
+\]
+For \(m\ge1\), the exact carry recurrence is
+\[
+\boxed{E_m=x\left[
+(w_{(a+1)b^m}-w_{b^m})R_{(a+1)b^{m-1}}
++w_{b^m}E_{m-1}\right].}
+\tag{4}
+\]
+Indeed, apply the open formula at \(r=b^m-1\). The increment of \(F_{a,m}\)
+at the next remainder is \(w_{b^m}xF_{a,m-1}(b^{m-1})\), by the coefficient
+recurrence. The increment of the target row is
+\(w_{(a+1)b^m}xR_{(a+1)b^{m-1}}\). Subtracting these increments proves (4).
+
+Iteration gives a closed expression:
+\[
+\begin{aligned}
+E_m={}&\sum_{i=1}^{m}x^{m-i+1}
+ \left(\prod_{t=i+1}^{m}w_{b^t}\right)
+ (w_{(a+1)b^i}-w_{b^i})R_{(a+1)b^{i-1}}\\
+&+x^{m+1}\left(\prod_{t=1}^{m}w_{b^t}\right)
+ w_{a+1}R_{\lfloor(a+1)/b\rfloor}.
+\end{aligned}
+\tag{5}
+\]
+Empty products equal one. This includes \(m=0\). At \(a=0\), every
+difference in the sum vanishes and the correction is precisely
+\(x^{m+1}\prod_{t=0}^{m}w_{b^t}\), the first possible degree-\(m+1\)
+coefficient. The inclusive identity is therefore the open formula with
+the additional correction \(E_m\) only when \(r=b^m\).
+
+The endpoint can affect lower degrees. For example, take \(b=2\) and
+\(w_n=v_2(n)+1\). Then
+\[
+R_1=1+x,\quad R_2=1+3x+2x^2,\quad
+R_4=1+7x+12x^2+6x^3.
+\]
+At \(a=m=1\), \(F_{1,1}(2)=1+6x+5x^2\), so
+\(E_1=x+7x^2+6x^3\). A correction restricted to degrees at least two
+would miss the linear term.
+
+There is also an exact rigidity statement: the uniform one-term law
+\[
+E_m=T_w(b^m,m+1)x^{m+1}R_{\lfloor(a+1)/b\rfloor}
+\quad\text{for every }a,m
+\tag{6}
+\]
+holds if and only if all positive-index weights are the same constant
+\(\lambda\). Necessity follows already at \(m=0\): comparing coefficients
+of \(x\) gives \(w_{a+1}=w_1\) for every \(a\). Conversely, constant
+weights make every difference in (5) vanish, while
+\(T_w(b^m,m+1)=\lambda^{m+1}\), proving (6).
+
+## Rank and integral structure beyond prefix invariance
+
+The [general block-module theorem](weighted-radix-lattice-agent143.md)
+proves that every aligned block has dimension \(m+1\) for arbitrary
+strictly positive weights, even when (WT) fails. It gives the exact
+integer recursion by the gcd of weights sharing a parent row. Under
+prefix invariance, the displayed \(g\)-power basis above holds at a fixed
+depth \(m\) if and only if \(g\mid w_r\) for every \(1\le r<b^m\).
+Thus the coefficient-translation property, field rank, and integral
+saturation are separate properties with precise hypotheses.
+
+## Formal source scope
+
+[`WeightedRadixTranslation143.lean`](../sims/WeightedRadixTranslation143.lean) is a standalone Std-only source with
+natural coefficients. Its declarations prove sufficiency, necessity, and
+their exact equivalence for all natural weights. It does not formalize the
+digit parametrization, the determinant, or either lattice statement.
+The exact source blob `e7ea12e5dc4cdfa043d1d35aded64a519b8ef258`
+passed all three expanded statement matches, compilation, axiom checks and
+standard-kernel replay under Lean 4.36.0-rc2 in
+[run 49329221095](https://github.com/FlareZ123/sniper/actions/runs/49329221095).
+Every declaration uses only `propext` and `Quot.sound`; the
+[audit record](../im-results/agent143-weighted-radix-audit.json) contains the
+source and artifact hashes, supplied propositions and actual manifests.
+The endpoint-carry classification is a written theorem and is not included
+in those three formal declarations.

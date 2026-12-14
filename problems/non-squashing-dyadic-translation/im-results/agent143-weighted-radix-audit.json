@@ -1,0 +1,137 @@
+{
+  "schema": "sniper-agent143-weighted-radix-audit-v1",
+  "date": "2026-12-14",
+  "scope": "Three universal open-translation declarations over natural weights; no lattice, endpoint-carry, digit-classification or arithmetic formalization claimed.",
+  "workflow_run": 49329221095,
+  "workflow_url": "https://github.com/FlareZ123/sniper/actions/runs/49329221095",
+  "artifact": {
+    "id": 16777430858,
+    "name": "lean-audit-49329221095-1",
+    "digest": "sha256:241c68d20006990d33bd26a6ce2753d65919c39da840a0a24b3eb112e4ef562e"
+  },
+  "expected_statements": {
+    "WeightedRadixTranslation143.aligned_radix_translation": "∀ (b : Nat) (hb : 2 ≤ b) (w : Nat → Nat), (∀ (a m r : Nat), 0 < r → r < b ^ m → w (a * b ^ m + r) = w r) → (∀ (a m r : Nat), r < b ^ m → WeightedRadixTranslation143.row b hb w (a * b ^ m + r) = WeightedRadixTranslation143.psum (m + 1) (fun k => WeightedRadixTranslation143.scale (WeightedRadixTranslation143.row b hb w r k) (WeightedRadixTranslation143.shifts k (WeightedRadixTranslation143.row b hb w (a * b ^ (m - k))))))",
+    "WeightedRadixTranslation143.prefix_invariance_of_translation": "∀ (b : Nat) (hb : 2 ≤ b) (w : Nat → Nat), (∀ (a m r : Nat), r < b ^ m → WeightedRadixTranslation143.row b hb w (a * b ^ m + r) = WeightedRadixTranslation143.psum (m + 1) (fun k => WeightedRadixTranslation143.scale (WeightedRadixTranslation143.row b hb w r k) (WeightedRadixTranslation143.shifts k (WeightedRadixTranslation143.row b hb w (a * b ^ (m - k)))))) → (∀ (a m r : Nat), 0 < r → r < b ^ m → w (a * b ^ m + r) = w r)",
+    "WeightedRadixTranslation143.open_translation_iff_prefix_invariant": "∀ (b : Nat) (hb : 2 ≤ b) (w : Nat → Nat), (∀ (a m r : Nat), r < b ^ m → WeightedRadixTranslation143.row b hb w (a * b ^ m + r) = WeightedRadixTranslation143.psum (m + 1) (fun k => WeightedRadixTranslation143.scale (WeightedRadixTranslation143.row b hb w r k) (WeightedRadixTranslation143.shifts k (WeightedRadixTranslation143.row b hb w (a * b ^ (m - k)))))) ↔ (∀ (a m r : Nat), 0 < r → r < b ^ m → w (a * b ^ m + r) = w r)"
+  },
+  "artifact_sha256": "241c68d20006990d33bd26a6ce2753d65919c39da840a0a24b3eb112e4ef562e",
+  "strict_manifest": {
+    "schema": "sniper-lean-statement-audit-v1",
+    "source": "problems/non-squashing-dyadic-translation/sims/WeightedRadixTranslation143.lean",
+    "source_blob": "e7ea12e5dc4cdfa043d1d35aded64a519b8ef258",
+    "source_sha256": "b62783bec3b61db6f87b74e2b1d6180afb1dfb1d43fdc5f0739fbf4ad64125c7",
+    "claimed_revision": "7dfab6bb04e979494c522675b4d827bf59d3e726",
+    "expected_statements_sha256": "1477d414788ad79a865715af1ea5f9d82ed9a3af0b3bd699da46bcb78d66c6b0",
+    "declarations": [
+      "WeightedRadixTranslation143.aligned_radix_translation",
+      "WeightedRadixTranslation143.prefix_invariance_of_translation",
+      "WeightedRadixTranslation143.open_translation_iff_prefix_invariant"
+    ],
+    "universe_parameters": {
+      "WeightedRadixTranslation143.aligned_radix_translation": [],
+      "WeightedRadixTranslation143.prefix_invariance_of_translation": [],
+      "WeightedRadixTranslation143.open_translation_iff_prefix_invariant": []
+    },
+    "status": "statements-match-within-allowlist",
+    "named_audit": "named-audit/manifest.json",
+    "statement_check": {
+      "log": "statement-check.log",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 1.066,
+      "log_sha256": "201b08b070a5bbca9e13812be578ea06c24c1b56d440d41cd0989242724eb036"
+    },
+    "named_audit_exit": 0,
+    "named_audit_sha256": "6f4dc2c1b50ac0c9f3619692356f21f0490bf4117809dcfaee74e51ec1211cb3",
+    "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "statement_source": "named-audit/SniperStatementCheck.lean",
+    "statement_source_sha256": "bfb2321bc4370a75ed12228172d3bec6948f8565a32886a1cf8d76b7bdad19fd",
+    "matched_declarations": [
+      "WeightedRadixTranslation143.aligned_radix_translation",
+      "WeightedRadixTranslation143.prefix_invariance_of_translation",
+      "WeightedRadixTranslation143.open_translation_iff_prefix_invariant"
+    ]
+  },
+  "named_manifest": {
+    "schema": 1,
+    "source": "problems/non-squashing-dyadic-translation/sims/WeightedRadixTranslation143.lean",
+    "source_blob": "e7ea12e5dc4cdfa043d1d35aded64a519b8ef258",
+    "source_sha256": "b62783bec3b61db6f87b74e2b1d6180afb1dfb1d43fdc5f0739fbf4ad64125c7",
+    "claimed_revision": "7dfab6bb04e979494c522675b4d827bf59d3e726",
+    "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "module": "SniperAuditSource",
+    "audit_sha256": "5a989d71146c9829befbae7793cec8a9607459470640b155602ef8681e0e8435",
+    "declarations": [
+      "WeightedRadixTranslation143.aligned_radix_translation",
+      "WeightedRadixTranslation143.prefix_invariance_of_translation",
+      "WeightedRadixTranslation143.open_translation_iff_prefix_invariant"
+    ],
+    "allowed_axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "timeout_seconds_per_phase": 120,
+    "status": "audited-within-allowlist",
+    "compile": {
+      "log": "compile.log",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.665,
+      "log_sha256": "49faadd6ab73e708e5ba8d56cdd7e58224ca2e56fae58c4a2204af20f0d09646"
+    },
+    "audit": {
+      "log": "audit.log",
+      "status": "pass",
+      "exit_code": 0,
+      "seconds": 0.365,
+      "log_sha256": "4555af3120f9a3e39d51e5417c533bc0981b0a78152224fd26996b572e3cec93"
+    },
+    "results": [
+      {
+        "declaration": "WeightedRadixTranslation143.aligned_radix_translation",
+        "type_diagnostic": "WeightedRadixTranslation143.aligned_radix_translation : ∀ (b : Nat) (hb : 2 ≤ b) (w : Nat → Nat),\n  WeightedRadixTranslation143.PrefixInvariant b w →\n    ∀ (a m r : Nat),\n      r < b ^ m →\n        WeightedRadixTranslation143.row b hb w (a * b ^ m + r) =\n          WeightedRadixTranslation143.psum (m + 1) fun k =>\n            WeightedRadixTranslation143.scale (WeightedRadixTranslation143.row b hb w r k)\n              (WeightedRadixTranslation143.shifts k (WeightedRadixTranslation143.row b hb w (a * b ^ (m - k))))",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "WeightedRadixTranslation143.prefix_invariance_of_translation",
+        "type_diagnostic": "WeightedRadixTranslation143.prefix_invariance_of_translation : ∀ (b : Nat) (hb : 2 ≤ b) (w : Nat → Nat),\n  WeightedRadixTranslation143.HasOpenTranslation b hb w → WeightedRadixTranslation143.PrefixInvariant b w",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      },
+      {
+        "declaration": "WeightedRadixTranslation143.open_translation_iff_prefix_invariant",
+        "type_diagnostic": "WeightedRadixTranslation143.open_translation_iff_prefix_invariant : ∀ (b : Nat) (hb : 2 ≤ b) (w : Nat → Nat),\n  WeightedRadixTranslation143.HasOpenTranslation b hb w ↔ WeightedRadixTranslation143.PrefixInvariant b w",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "outside_allowlist": []
+      }
+    ],
+    "kernel_replay": {
+      "status": "pass",
+      "log": "kernel.log",
+      "scope": "module-with-trusted-imports",
+      "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+      "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "arguments": [
+        "--verbose",
+        "SniperAuditSource"
+      ],
+      "exit_code": 0,
+      "seconds": 0.616,
+      "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+    },
+    "olean_parts_sha256": {
+      "SniperAuditSource.olean": "2963b42f03180f35b09732ef1c8f4260a98980f2b01e627d407d4d48796b895e"
+    },
+    "olean_sha256": "2963b42f03180f35b09732ef1c8f4260a98980f2b01e627d407d4d48796b895e"
+  }
+}
