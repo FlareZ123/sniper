@@ -168,7 +168,7 @@ def complete {A : Type u} (M : AddModel A) (xs : List A) : List A :=
 
 theorem zeroFree_complete_atom {A : Type u} (M : AddModel A)
     (xs : List A) (hfree : ZeroFree M xs) : Atom M (complete M xs) := by
-  refine ⟨by intro h; cases h, M.neg_add (total M xs), ?_⟩
+  refine ⟨(by intro h; cases h), M.neg_add (total M xs), ?_⟩
   intro ys zs hs hy
   rcases split_cons_cases hs with ⟨ys', rfl, htail⟩ | ⟨zs', rfl, htail⟩
   · have hpartition := htail.sum_partition M
