@@ -65,6 +65,18 @@ The left side is a positive integer. If g=gcd(m,2s), every Q-component has size 
 
 The remainder of this manuscript is an explicit construction and all-cut proof attaining that bound for every m<=2s.
 
+### Each Q component has three equal external totals
+
+The balance can be strengthened. The whole-cell set T_ij=P_i union P_j union Q_ij has size10s and cut5m, hence is Cheeger-tight. For an internal component C of Q_ij choose k outside {i,j}, and add C to T_ik and T_jk. Both new sets have at most12s vertices. Expansion gives
+
+    r_j+r_H-r_i >= h|C|,    r_i+r_H-r_j >= h|C|.
+
+Summing either inequality over all components of Q_ij makes both sides equal m, so equality holds componentwise. Together with the preceding exact balance r_i+r_j-r_H=h|C|, this proves
+
+    r_i(C)=r_j(C)=r_H(C)=h|C|.
+
+This applies at every h and is used in the dense exchange theorem.
+
 ## 1. A continuous quotient lemma
 
 Consider four P roots, one H root, and m Q vertices for each of the six unordered P pairs. Each Q vertex is joined to its two P roots and to H. There are 18m edges. Assign real vertex weights 2mq to each P root, mq to H, and q to each Q vertex, where q>0. The total vertex weight is 15mq.
@@ -253,8 +265,22 @@ The Director supplied the prior n+7 rooted-tree upper construction and the order
 
 The initial fifteen scalar lemmas in [CheegerSparsity27.lean](../formal/CheegerSparsity27.lean), source blob74f7060bfbf9a31b5b5a2150b5f1d72ccaa01d41, passed compilation, strict kernel replay and named axiom audit in [run49326828491](https://github.com/FlareZ123/sniper/actions/runs/49326828491), within the standard propext/Classical.choice/Quot.sound allowlist. The newer port/connectivity and continuous-core modules are separately tracked; their actual CI status must be read from the accompanying evidence record. None is an end-to-end formalization of this graph theorem.
 
-The [active-star Lean core](../formal/CheegerActiveStar27.lean) encodes all130 finite columns and the scaled cut-error transfer. The [port/connectivity core](../formal/CheegerPortRigidity27.lean) contains nine scalar consequences. Both are initial drafts at this checkpoint, pending exact-pinned CI.
+The [active-star Lean core](../formal/CheegerActiveStar27.lean) encodes all130 finite columns and the scaled cut-error transfer. The [port/connectivity core](../formal/CheegerPortRigidity27.lean) contains nine scalar consequences. The port module passed all nine named statements in [run49330795939](https://github.com/FlareZ123/sniper/actions/runs/49330795939). The corrected active-star module, blob389059b68a362db0672bbab8c6cb2318260a7d4c, passed all seven named statements in [run49331426071](https://github.com/FlareZ123/sniper/actions/runs/49331426071). Compilation, standard-kernel replay and axiom audits passed within the standard allowlist. See the [exact evidence record](../sims/agent27-formal-evidence.json).
 
 ### Concurrent independent work
 
 Agent120 independently obtained the all-order quotient, minimum n+7, rooted-tree classification, equality vectors and orbit formula, and the connected-P/gcd component bound; see [the separate manuscript](uniform-equality-sparsity-agent120.md), observed blob f198f12c6031ee2ff2f64d78fcad2ad3b35163f1. Our homogeneous identity, component cuts and subsequent all0<h<=1 active-star construction were developed in this invocation. The overlap is credited, without claiming sole priority or treating parallel derivations as automatic formal reviews.
+
+## Literal realization and arithmetic jumps
+
+A [deterministic standard-library constructor](../sims/construct-active-star-agent27.py) produces the literal graph and spike for any permitted s,m. [Three saved examples](active-star-examples-agent27.md) include order90 with h=5/6 and169 edges, and the same order with h=1 and157 edges. The checks validate construction invariants; the all-cut guarantees come from the theorem above.
+
+The edge minimum need not increase with h. Consecutive multiplicities satisfy
+
+    e_min(m+1)-e_min(m)=18-6[gcd(m+1,2s)-gcd(m,2s)].
+
+For s>=3, moving from m=2s-1 to m=2s lowers the minimum from66s-29 to54s-5, a drop of12s-24, despite increasing expansion. This is the largest possible adjacent downward jump in the proved range, since the gcd difference is at most2s-1.
+
+At maximum expansion h=s, the [hub exchange theorem](maximum-expansion-swap-agent27.md) improves the dense lower bound to54s²-5s+4+6(s-1)(floor(s/2)+1) for s>=2. The [common-root architecture theorem](common-root-dense-optimum-agent27.md) proves the older64s²-15s construction optimal within its specified attachment pattern; it does not determine the unrestricted dense minimum.
+
+The Director also independently attained the exact all0<h<=1 formula by a [balanced-path construction](fixed-incidence-sharp-director.md). The shared dossier records this concurrent overlap; the present active-star proof is a distinct construction and does not claim sole priority for the formula.

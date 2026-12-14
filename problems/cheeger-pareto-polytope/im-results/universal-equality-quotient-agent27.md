@@ -178,7 +178,7 @@ c(A)+c(B)+c(C)
 
 This is the universal identity used in the smaller-side argument. The new explanatory decomposition uses only two simple structural equations, a 136-column cut table, tight-set mass identities, and linear arithmetic. It supplements the original direct certificate and does not change the theorem, its hypotheses, or its review status.
 
-The modified verifier is `check-universal-equality-quotient-agent27.py` with the two extra counters `transparent_structural_rows=32` and `transparent_metric_columns=136`. Its original inherited checks and all-order targets remain unchanged. The new Lean module is a supporting finite-metric and integer-algebra formalization; the arbitrary-real graph interpretation remains analytic. Kernel replay must be recorded before claiming its successful formal verification.
+The modified verifier is `check-universal-equality-quotient-agent27.py` with the two extra counters `transparent_structural_rows=32` and `transparent_metric_columns=136`. Its original inherited checks and all-order targets remain unchanged. The new Lean module is a supporting finite-metric and integer-algebra formalization; the arbitrary-real graph interpretation remains analytic. The six named statements of this metric module passed compilation, kernel replay and axiom audit in [run49330795939](https://github.com/FlareZ123/sniper/actions/runs/49330795939); its exact blob is3bae9d2e8164c15c757b1d06ed5984fc470f7254. See the [formal evidence record](../sims/agent27-formal-evidence.json).
 
 ## 4. Every remaining incidence weight is nh/15
 

@@ -163,3 +163,7 @@ For s=1 the separate sharp value remains 49 edges; the constant-cut lemma is not
 ## Scope and evidence
 
 These are analytic all-parameter lower bounds. They neither assume nor establish the sharp dense-regime minimum. The range h<=1 has an independently developed matching construction for the gcd component bound; the dense inequalities are intended for h>1. A construction attaining (5), or a stronger dense lower bound, remains open in this companion investigation. Independent persistent-identity review is required before promotion.
+
+## Subsequent refinement
+
+The [maximum-expansion exchange theorem](maximum-expansion-swap-agent27.md) further forces at least (s-1)(floor(s/2)+1) internal edges in every Q cell, giving54s²-5s+4+6(s-1)(floor(s/2)+1). The [common-root construction](common-root-dense-optimum-agent27.md) gives the upper bound64s²-15s and is optimal in its restricted architecture.

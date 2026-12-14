@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "recorded_at": "2026-12-14T16:00:11Z",
+  "recorded_at": "2026-12-14T16:18:22Z",
   "identity": "agent27",
   "run_id": "agent27-d6-directed-20261214T1519Z-spectral-sage-42bf",
   "scope": "Integer-scaled arithmetic cores only; graph reduction, real-weight interpretation and continuous interpolation are analytic.",
@@ -59,6 +59,194 @@
         "CheegerSparsity27.fixed_m_odd_bound",
         "CheegerSparsity27.bezout_component_divisibility"
       ]
+    },
+    {
+      "manifest": "01/manifest.json",
+      "manifest_sha256": "f6444ac6b0a8d997d89a8531925ea14d3a669087119ef43b7333761f00c65856",
+      "schema": 1,
+      "source": "problems/cheeger-pareto-polytope/formal/CheegerTripleMetric27.lean",
+      "source_blob": "3bae9d2e8164c15c757b1d06ed5984fc470f7254",
+      "claimed_revision": "48d96f10d112cc98a08319c306c58304f227c131",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 1.116
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.766
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.315
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 6,
+      "workflow_run": 49330795939,
+      "job_id": 151799081018,
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49330795939",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declarations": [
+        "CheegerTripleMetric27.exact_edge_count",
+        "CheegerTripleMetric27.exact_cut_row_count",
+        "CheegerTripleMetric27.metric_columns",
+        "CheegerTripleMetric27.metric_weighted_sum",
+        "CheegerTripleMetric27.triple_identity_from_structural_rows",
+        "CheegerTripleMetric27.weighted_tight_mass_identity"
+      ]
+    },
+    {
+      "manifest": "02/manifest.json",
+      "manifest_sha256": "697394e9a8fd373b366dbb4fd069d7282927af71bd03488ebc65bb793b250005",
+      "schema": 1,
+      "source": "problems/cheeger-pareto-polytope/formal/CheegerPortRigidity27.lean",
+      "source_blob": "e8dc3a9bafa9a0578018e721c8e4903efad777a9",
+      "claimed_revision": "48d96f10d112cc98a08319c306c58304f227c131",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.565
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.617
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.366
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 9,
+      "workflow_run": 49330795939,
+      "job_id": 151799081018,
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49330795939",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declarations": [
+        "CheegerPortRigidity27.three_complement_cuts_force_zero",
+        "CheegerPortRigidity27.positive_component_contradiction",
+        "CheegerPortRigidity27.three_strict_triangle_rows",
+        "CheegerPortRigidity27.q_component_ports_one_each",
+        "CheegerPortRigidity27.boolean_ports_cannot_split",
+        "CheegerPortRigidity27.balanced_p_ports",
+        "CheegerPortRigidity27.hub_equal_color_counts",
+        "CheegerPortRigidity27.connected_p_improved_edge_bound",
+        "CheegerPortRigidity27.divisibility_case_edge_bound"
+      ]
+    },
+    {
+      "manifest": "03/manifest.json",
+      "manifest_sha256": "0c60f3dbbf5d5183e051334a7aa85bcfd4b660618e6efb58ba8f8e9c972c856c",
+      "schema": 1,
+      "source": "problems/cheeger-pareto-polytope/formal/CheegerActiveStar27.lean",
+      "source_blob": "aacdba2adb2438d8caae8604f7acb80f3e30a25c",
+      "claimed_revision": "48d96f10d112cc98a08319c306c58304f227c131",
+      "status": "compile-failed-or-source-changed",
+      "phases": {
+        "compile": {
+          "status": "fail",
+          "exit_code": 1,
+          "seconds": 0.465
+        },
+        "kernel_replay": {
+          "status": "not-run"
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 7,
+      "workflow_run": 49330795939,
+      "job_id": 151799081018,
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49330795939",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declarations": [
+        "CheegerActiveStar27.all_130_core_columns",
+        "CheegerActiveStar27.core_column_expansion",
+        "CheegerActiveStar27.core_column_mass",
+        "CheegerActiveStar27.active_star_error_budget",
+        "CheegerActiveStar27.expansion_error_transfer",
+        "CheegerActiveStar27.mass_error_transfer",
+        "CheegerActiveStar27.active_star_both_transfers"
+      ]
+    },
+    {
+      "manifest": "manifest.json",
+      "manifest_sha256": "83c42c24e77735e12db20d67316f9a4322fc465eb374f32601a95ba8de7ea07b",
+      "schema": 1,
+      "source": "problems/cheeger-pareto-polytope/formal/CheegerActiveStar27.lean",
+      "source_blob": "389059b68a362db0672bbab8c6cb2318260a7d4c",
+      "claimed_revision": "3e43acaa387779fdfb7b95cd53cb074a6d67b73d",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.766
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.716
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.365
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 7,
+      "workflow_run": 49331426071,
+      "job_id": 151801381388,
+      "url": "https://github.com/FlareZ123/sniper/actions/runs/49331426071",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "declarations": [
+        "CheegerActiveStar27.all_130_core_columns",
+        "CheegerActiveStar27.core_column_expansion",
+        "CheegerActiveStar27.core_column_mass",
+        "CheegerActiveStar27.active_star_error_budget",
+        "CheegerActiveStar27.expansion_error_transfer",
+        "CheegerActiveStar27.mass_error_transfer",
+        "CheegerActiveStar27.active_star_both_transfers"
+      ]
     }
-  ]
+  ],
+  "current_status": {
+    "passing_named_statements": 37,
+    "modules": 4,
+    "all_current_sources_compiled_kernel_replayed_and_audited": true,
+    "earlier_active_star_compile_failure": "CoreColumn needed explicit unfolding for Decidable instance synthesis; corrected in 3e43acaa387779fdfb7b95cd53cb074a6d67b73d, current blob389059b68a362db0672bbab8c6cb2318260a7d4c passes."
+  }
 }
