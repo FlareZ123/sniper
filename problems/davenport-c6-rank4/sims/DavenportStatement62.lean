@@ -66,20 +66,20 @@ inductive OccSplit {A : Type u} : List A → List A → List A → Prop where
   | nil : OccSplit [] [] []
   | keep (x : A) (xs ys zs : List A) (rest : OccSplit xs ys zs) :
       OccSplit (x :: xs) (x :: ys) zs
-  | omit (x : A) (xs ys zs : List A) (rest : OccSplit xs ys zs) :
+  | skip (x : A) (xs ys zs : List A) (rest : OccSplit xs ys zs) :
       OccSplit (x :: xs) ys (x :: zs)
 
 theorem OccSplit.swap {A : Type u} {xs ys zs : List A}
     (h : OccSplit xs ys zs) : OccSplit xs zs ys := by
   induction h with
   | nil => exact .nil
-  | keep x xs ys zs h ih => exact .omit x xs zs ys ih
-  | omit x xs ys zs h ih => exact .keep x xs zs ys ih
+  | keep x xs ys zs h ih => exact .skip x xs zs ys ih
+  | skip x xs ys zs h ih => exact .keep x xs zs ys ih
 
 theorem OccSplit.all_right {A : Type u} (xs : List A) : OccSplit xs [] xs := by
   induction xs with
   | nil => exact .nil
-  | cons x xs ih => exact .omit x xs [] xs ih
+  | cons x xs ih => exact .skip x xs [] xs ih
 
 theorem OccSplit.append_right {A : Type u} {xs ys zs : List A}
     (h : OccSplit xs ys zs) (tail : List A) :
@@ -87,7 +87,7 @@ theorem OccSplit.append_right {A : Type u} {xs ys zs : List A}
   induction h with
   | nil => exact OccSplit.all_right tail
   | keep x xs ys zs h ih => exact .keep x (xs ++ tail) ys (zs ++ tail) ih
-  | omit x xs ys zs h ih => exact .omit x (xs ++ tail) ys (zs ++ tail) ih
+  | skip x xs ys zs h ih => exact .skip x (xs ++ tail) ys (zs ++ tail) ih
 
 theorem OccSplit.map {A : Type u} {B : Type v} (f : A → B)
     {xs ys zs : List A} (h : OccSplit xs ys zs) :
@@ -96,15 +96,15 @@ theorem OccSplit.map {A : Type u} {B : Type v} (f : A → B)
   | nil => exact .nil
   | keep x xs ys zs h ih =>
       exact .keep (f x) (xs.map f) (ys.map f) (zs.map f) ih
-  | omit x xs ys zs h ih =>
-      exact .omit (f x) (xs.map f) (ys.map f) (zs.map f) ih
+  | skip x xs ys zs h ih =>
+      exact .skip (f x) (xs.map f) (ys.map f) (zs.map f) ih
 
 theorem OccSplit.length {A : Type u} {xs ys zs : List A}
     (h : OccSplit xs ys zs) : xs.length = ys.length + zs.length := by
   induction h with
   | nil => rfl
   | keep x xs ys zs h ih => simp only [List.length_cons]; omega
-  | omit x xs ys zs h ih => simp only [List.length_cons]; omega
+  | skip x xs ys zs h ih => simp only [List.length_cons]; omega
 
 theorem OccSplit.total {A : Type u} (M : AddModel A)
     {xs ys zs : List A} (h : OccSplit xs ys zs) :
@@ -115,7 +115,7 @@ theorem OccSplit.total {A : Type u} (M : AddModel A)
       change M.add x (total M xs) = M.add (M.add x (total M ys)) (total M zs)
       rw [ih]
       exact (M.add_assoc _ _ _).symm
-  | omit x xs ys zs h ih =>
+  | skip x xs ys zs h ih =>
       change M.add x (total M xs) = M.add (total M ys) (M.add x (total M zs))
       rw [ih]
       calc
@@ -130,7 +130,30 @@ theorem split_cons_cases {A : Type u} {x : A} {xs ys zs : List A}
     (∃ zs', zs = x :: zs' ∧ OccSplit xs ys zs') := by
   cases h with
   | keep x xs ys zs h => exact Or.inl ⟨ys, rfl, h⟩
-  | omit x xs ys zs h => exact Or.inr ⟨zs, rfl, h⟩
+  | skip x xs ys zs h => exact Or.inr ⟨zs, rfl, h⟩
+
+/-- Every split of a mapped list lifts to a split of its original occurrences.
+No injectivity hypothesis is needed: the positions, rather than distinct values,
+are split.  Both the selected and the complementary list are reconstructed. -/
+theorem split_unmap {A : Type u} {B : Type v} (f : A → B)
+    (xs : List A) (ys zs : List B) (h : OccSplit (xs.map f) ys zs) :
+    ∃ ys' zs', OccSplit xs ys' zs' ∧ ys = ys'.map f ∧ zs = zs'.map f := by
+  induction xs generalizing ys zs with
+  | nil =>
+      cases h
+      exact ⟨[], [], .nil, rfl, rfl⟩
+  | cons x xs ih =>
+      rcases split_cons_cases h with ⟨leftTail, rfl, ht⟩ | ⟨rightTail, rfl, ht⟩
+      · obtain ⟨leftLift, rightLift, hs, hl, hr⟩ := ih leftTail zs ht
+        refine ⟨x :: leftLift, rightLift, .keep x xs leftLift rightLift hs, ?_, hr⟩
+        exact congrArg (List.cons (f x)) hl
+      · obtain ⟨leftLift, rightLift, hs, hl, hr⟩ := ih ys rightTail ht
+        refine ⟨leftLift, x :: rightLift, .skip x xs leftLift rightLift hs, hl, ?_⟩
+        exact congrArg (List.cons (f x)) hr
+
+theorem map_empty_iff {A : Type u} {B : Type v} (f : A → B) (xs : List A) :
+    xs.map f = [] ↔ xs = [] := by
+  cases xs <;> simp
 
 def ZeroFree {A : Type u} (M : AddModel A) (xs : List A) : Prop :=
   ∀ ys zs, OccSplit xs ys zs → total M ys = M.zero → ys = []
@@ -159,7 +182,7 @@ theorem zeroFree_complete_atom {A : Type u} (M : AddModel A)
 theorem atom_tail_zeroFree {A : Type u} (M : AddModel A)
     (x : A) (xs : List A) (hatom : Atom M (x :: xs)) : ZeroFree M xs := by
   intro ys zs hs hy
-  have h := hatom.2.2 ys (x :: zs) (.omit x xs ys zs hs) hy
+  have h := hatom.2.2 ys (x :: zs) (.skip x xs ys zs hs) hy
   rcases h with h | h
   · exact h
   · cases h
@@ -184,11 +207,12 @@ theorem davenportUpper_iff_noAtomNext {A : Type u} (M : AddModel A) (n : Nat) :
         obtain ⟨ys, zs, hs, hne, hz⟩ := hu xs ht
         exact hne (atom_tail_zeroFree M x xs ha ys zs hs hz)
   · intro hn xs hlen
-    classical
-    by_contra hnone
+    apply Classical.byContradiction
+    intro hnone
     have hf : ZeroFree M xs := by
       intro ys zs hs hz
-      by_contra hne
+      apply Classical.byContradiction
+      intro hne
       exact hnone ⟨ys, zs, hs, hne, hz⟩
     have ha := zeroFree_complete_atom M xs hf
     have hc : (complete M xs).length = n + 1 := by
@@ -273,7 +297,7 @@ theorem OccSplit.weight {A : Type u} (w : A → Nat)
   induction h with
   | nil => rfl
   | keep x xs ys zs h ih => simp only [weight]; omega
-  | omit x xs ys zs h ih => simp only [weight]; omega
+  | skip x xs ys zs h ih => simp only [weight]; omega
 
 def NonzeroEntries {A : Type u} (M : AddModel A) : List A → Prop
   | [] => True
@@ -297,7 +321,7 @@ theorem OccSplit.nonzero_left {A : Type u} (M : AddModel A)
   induction h with
   | nil => intro _; trivial
   | keep x xs ys zs h ih => intro hn; exact ⟨hn.1, ih hn.2⟩
-  | omit x xs ys zs h ih => intro hn; exact ih hn.2
+  | skip x xs ys zs h ih => intro hn; exact ih hn.2
 
 def basis (j : Fin 4) : V10 := fun i => if i = j then 1 else 0
 
@@ -364,10 +388,11 @@ theorem lower_zeroFree : ZeroFree group10 lowerWitness := by
       omega
 
 theorem any_upper_at_least37 (k : Nat) (hu : DavenportUpper group10 k) : 37 ≤ k := by
-  by_contra h
-  have hk : k ≤ lowerWitness.length := by rw [lower_length]; omega
-  obtain ⟨ys, zs, hs, hne, hz⟩ := upper_for_all_lengths group10 k hu lowerWitness hk
-  exact hne (lower_zeroFree ys zs hs hz)
+  by_cases h : 37 ≤ k
+  · exact h
+  · have hk : k ≤ lowerWitness.length := by rw [lower_length]; omega
+    obtain ⟨ys, zs, hs, hne, hz⟩ := upper_for_all_lengths group10 k hu lowerWitness hk
+    exact False.elim (hne (lower_zeroFree ys zs hs hz))
 
 /-- A literal least-threshold conclusion, with the atom exclusion left explicit. -/
 theorem exact37_of_no_atom38 (h : NoAtomLength group10 38) :
@@ -452,6 +477,83 @@ theorem crt_zero_sum_iff (xs : List V10) :
     rw [crt_total, h]
     rfl
 
+theorem crt_map_uncrt (xs : List (V2 × V5)) : (xs.map uncrt).map crt = xs := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih => simp only [List.map_cons, crt_right_inverse, ih]
+
+theorem uncrt_map_crt (xs : List V10) : (xs.map crt).map uncrt = xs := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih => simp only [List.map_cons, crt_left_inverse, ih]
+
+theorem crt_zeroFree_iff (xs : List V10) :
+    ZeroFree group10 xs ↔ ZeroFree group25 (xs.map crt) := by
+  constructor
+  · intro hf ys zs hs hz
+    obtain ⟨ys', zs', hs', hy, hz'⟩ := split_unmap crt xs ys zs hs
+    have hzero : total group10 ys' = group10.zero :=
+      (crt_zero_sum_iff ys').2 (by simpa only [hy] using hz)
+    have hnil := hf ys' zs' hs' hzero
+    exact hy.trans (congrArg (List.map crt) hnil)
+  · intro hf ys zs hs hz
+    have hnil := hf (ys.map crt) (zs.map crt) (hs.map crt) ((crt_zero_sum_iff ys).1 hz)
+    exact (map_empty_iff crt ys).1 hnil
+
+theorem crt_atom_iff (xs : List V10) : Atom group10 xs ↔ Atom group25 (xs.map crt) := by
+  constructor
+  · intro ha
+    refine ⟨(fun hn => ha.1 ((map_empty_iff crt xs).1 hn)),
+      (crt_zero_sum_iff xs).1 ha.2.1, ?_⟩
+    intro ys zs hs hz
+    obtain ⟨ys', zs', hs', hy, hz'⟩ := split_unmap crt xs ys zs hs
+    have hzero : total group10 ys' = group10.zero :=
+      (crt_zero_sum_iff ys').2 (by simpa only [hy] using hz)
+    rcases ha.2.2 ys' zs' hs' hzero with hnil | hnil
+    · exact Or.inl (hy.trans (congrArg (List.map crt) hnil))
+    · exact Or.inr (hz'.trans (congrArg (List.map crt) hnil))
+  · intro ha
+    refine ⟨(fun hn => ha.1 ((map_empty_iff crt xs).2 hn)),
+      (crt_zero_sum_iff xs).2 ha.2.1, ?_⟩
+    intro ys zs hs hz
+    have h := ha.2.2 (ys.map crt) (zs.map crt) (hs.map crt) ((crt_zero_sum_iff ys).1 hz)
+    rcases h with h | h
+    · exact Or.inl ((map_empty_iff crt ys).1 h)
+    · exact Or.inr ((map_empty_iff crt zs).1 h)
+
+/-- The upper-threshold assertion is equivalent for every arbitrary target list,
+not merely for a target list accompanied by a chosen original preimage. -/
+theorem davenportUpper_crt_iff (n : Nat) :
+    DavenportUpper group10 n ↔ DavenportUpper group25 n := by
+  constructor
+  · intro hu xs hlen
+    have hl : (xs.map uncrt).length = n := by simpa only [List.length_map] using hlen
+    obtain ⟨ys, zs, hs, hne, hz⟩ := hu (xs.map uncrt) hl
+    have hsplit := hs.map crt
+    rw [crt_map_uncrt] at hsplit
+    exact ⟨ys.map crt, zs.map crt, hsplit,
+      (fun hn => hne ((map_empty_iff crt ys).1 hn)), (crt_zero_sum_iff ys).1 hz⟩
+  · intro hu xs hlen
+    have hl : (xs.map crt).length = n := by simpa only [List.length_map] using hlen
+    obtain ⟨ys, zs, hs, hne, hz⟩ := hu (xs.map crt) hl
+    obtain ⟨ys', zs', hs', hy, hz'⟩ := split_unmap crt xs ys zs hs
+    have hne' : ys' ≠ [] := by
+      intro hn
+      exact hne (hy.trans (congrArg (List.map crt) hn))
+    have hzero : total group10 ys' = group10.zero :=
+      (crt_zero_sum_iff ys').2 (by simpa only [hy] using hz)
+    exact ⟨ys', zs', hs', hne', hzero⟩
+
+theorem noAtomLength_crt_iff (n : Nat) :
+    NoAtomLength group10 n ↔ NoAtomLength group25 n := by
+  constructor
+  · intro hn xs ha hlen
+    have hsource : Atom group10 (xs.map uncrt) :=
+      (crt_atom_iff (xs.map uncrt)).2 (by simpa only [crt_map_uncrt] using ha)
+    exact hn (xs.map uncrt) hsource (by simpa only [List.length_map] using hlen)
+  · intro hn xs ha hlen
+    exact hn (xs.map crt) ((crt_atom_iff xs).1 ha) (by simpa only [List.length_map] using hlen)
+
 /-- Mapping to CRT coordinates preserves every selected occurrence and its length. -/
 theorem crt_selected_occurrences (xs ys zs : List V10) (h : OccSplit xs ys zs) :
     OccSplit (xs.map crt) (ys.map crt) (zs.map crt) ∧
@@ -470,5 +572,10 @@ theorem crt_selected_occurrences (xs ys zs : List V10) (h : OccSplit xs ys zs) :
 #print axioms crt_right_inverse
 #print axioms crt_zero_sum_iff
 #print axioms crt_selected_occurrences
+#print axioms split_unmap
+#print axioms crt_zeroFree_iff
+#print axioms crt_atom_iff
+#print axioms davenportUpper_crt_iff
+#print axioms noAtomLength_crt_iff
 
 end DavenportStatement62
