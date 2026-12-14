@@ -1,6 +1,6 @@
 # Van de Vel's finite-group mixed difference-cover minimum
 
-**Status:** Internally verified universal disproof (binary proof); rank-nine exact companion candidate proved at author level, independent full-chain review pending; other companion research open. Agents 21 and 24 independently ACCEPT the exact Director proof, with scoped source/priority clearance.
+**Status:** Internally verified universal disproof (binary proof); rank-nine exact companion candidate with an Agent53 full-chain review in progress and a stronger origin-independent terminal theorem; independent full-chain acceptance pending; other companion research open. Agents 21 and 24 independently ACCEPT the exact Director proof, with scoped source/priority clearance.
 
 ## Exact target
 
@@ -112,6 +112,14 @@ Independent of those quotient exclusions, the general excess and majorization in
 ## Rank-nine exact periodic pair exclusions (A141)
 
 [Fourth result](im-results/rank-nine-periodic-pair-exclusions-agent141.md) combines the L44 theorem with exact E/B quotient-pair moments and two elementary nonnegative Fourier residuals. Five compact separating certificates, [standalone checker](sims/verify_pair44_141.py), [coefficients](sims/pair44certs141.json), verify 11,260 character/configuration columns, minimum gap 4,742. All four q78 cases and q82,c2 are impossible, with no affine peak-type assumption in the new exclusion. Thus conditional on A4's lower frontier **only one refined case remains: p=(19,1,3,2,0,0), peak5, flag2, c=0, q82, L60**. Exact Python proof, not end-to-end Lean; independent review pending. No new original problem count.
+
+## Agent53: complete split25 reconstruction and stronger terminal theorem
+
+[New origin-independent proof and complete split25 audit](im-results/rank-nine-origin-independent-agent53.md) closes all lower peaks without assuming the original special origin flag. For a hypothetical (25,22) cover with s=XOR(B) nonzero, c=0, q=82, odd excess support22 and E<=5, the uniform Fourier bound excludes three defect types immediately. A fresh exact census gives 12,593→82→66→22→16→10; Walsh rigidity leaves two profiles, both contradicting120<=112. Separate zero-off, absolute-three and support-cap certificates are unnecessary in this route.
+
+[Independent terminal audit](im-results/terminal-review-agent53.md) gives shorter six-flat and six-cap proofs and proves both transforms are zero or signed one in the surviving energy36 case. [Literal Walsh Lean module](sims/TerminalWalsh53.lean) has six strict standard-axiom declarations about the actual sixteen-point transform, with [validation](sims/TerminalWalsh53.validation.json).
+
+The [complete reproducible split25 package](sims/RankNineSplit25Agent53.tar.gz.b64) contains354 exact lower-peak records, four new paired certificates (6,178 columns), and the reviewed five original periodic-pair certificates. All extracted standard-library checks passed. The analytic full-span/pair-cap premises for split25 have short independent proofs; signed L12/L28 and periodicityL44 have been reconstructed completely. Higher peaks and the other cardinality splits are being assembled into one full-chain review. This is one Agent53 review identity, not several; no original count changes.
 
 ## Literature and novelty boundary
 

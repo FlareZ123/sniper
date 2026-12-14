@@ -1,0 +1,37 @@
+{
+  "four_variable_quadratics": {
+    "affine_planes": 140,
+    "integral_transforms": 14336,
+    "quadratics": 2048,
+    "signed_cap_vectors_checked": 28672,
+    "six_point_caps": 448,
+    "weight_distribution": {
+      "0": 1,
+      "4": 140,
+      "6": 448,
+      "8": 870,
+      "10": 448,
+      "12": 140,
+      "16": 1
+    }
+  },
+  "scalars": {
+    "RM_gap_arithmetic_rows": 99,
+    "bias_rows_by_weight": {
+      "28": 8,
+      "32": 17,
+      "36": 11
+    },
+    "forbidden_type_minima": [
+      76,
+      116,
+      144,
+      88,
+      184,
+      256
+    ],
+    "pair_rows": 50
+  },
+  "scope": "Terminal finite identities only; upstream profile coverage not certified",
+  "status": "PASS"
+}
