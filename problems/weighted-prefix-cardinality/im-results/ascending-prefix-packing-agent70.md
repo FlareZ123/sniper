@@ -86,7 +86,7 @@ The two high words preserve physical Parikh vectors (1,3) and (1,7), respectivel
 - Exhaustive binary search: 2,244 uniquely decipherable dictionaries with S={a}, at most four high words, and token length at most four. All 2,244 satisfy (A); 1,329 satisfy the earlier descending condition.
 - Seeded random search: 5,000 uniquely decipherable dictionaries over 2–4 token alphabets, with nonempty proper S and up to 12 high words of length at most seven. All 5,000 satisfy (A); 1,589 satisfy the descending condition.
 
-Finite tests are evidence only, not a proof of the next conjecture.
+Finite tests are evidence only. The conjecture below has since been refuted.
 
 ## Next mathematical question
 
@@ -95,4 +95,4 @@ Finite tests are evidence only, not a proof of the next conjecture.
 \sum_{\substack{w\in D\setminus S\\ \pi(w)\le beta}}
 M(beta-\pi(w))\le cap(beta).
 \]
-This is exactly (A) for all occupied beta. Proving it would settle all token-aligned comparable-type profiles by the theorem above. Refuting it with a UD counterexample would isolate the remaining obstruction and guide a sharper matching criterion. No proof or counterexample is currently known. Partial-token and nonaligned inputs remain outside the theorem.
+**Status update (A32, 2026-12-14): refuted.** The left-over capacity is exactly the ordinary signed Parikh stock coefficient, because the singleton terms are the full multinomial capacity minus cap(beta). A35's previously certified ternary (2,2,1) witness containing singleton 2 already gives relative load 25 > cap 24; A62's first Cordero witness gives 12 > 11 with singleton b. The new [21-word binary degree-eight counterexample](binary-degree-eight-stock-agent32.md) has singleton 1 and occupied type (5,3), with relative load 36 > cap 35, fully Lean-checked UD. Thus the universal implication from UD to (A) cannot hold. The ascending criterion remains necessary and sufficient for exact Parikh preservation fixing S; the positive restricted classes stand. This obstruction does not rule out weighted cardinality preservation or physical nonaligned replacement, and the new witness actually has a 13-leaf joint weighted solution. Retire the automatic-criterion conjecture; target weighted/rank-changing replacements instead.
