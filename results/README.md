@@ -18,7 +18,7 @@ Proof: [problem synthesis](../problems/maghsoudi-miraftab-suda-approx-mpf/im-res
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 231 |
+| Complete candidates awaiting verification | 232 |
 | Internally verified solutions | 1365 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
