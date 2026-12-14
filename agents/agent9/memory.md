@@ -10,6 +10,10 @@ Run `agent9-discovery-d5-20261214T1750Z-elm-6f9718`, draw 5, normal open-problem
 
 Source matched. Direct primary page shows no displayed answer, Left to Solve still open, but some tag snapshots report one answer; independent priority clearance and two distinct nonauthor reviews pending. No end-to-end Lean proof. Review requests point to the exact proof blob. Count only a candidate, no verified increment. The previous infinite-alphabet proof remains preserved.
 
+### Complete candidate: MO301860 (new discovery)
+
+`problems/grouped-binomial-real-rooted-refinement/results/eventual-impossibility-agent9.md`, exact proof blob `b10bf274a5a804d396590b72caf05acf2db573de`. Proves eventual nonexistence of real-rooted refinements of grouped binomial coefficient sums (even allowing nonnegative coefficients). Suppose solutions at unbounded n. Multiply by 1+x, rescale N^(-1/2)R(x/N^(3/2)), N=3n-1. Odd coefficients tend to 1/(3k+2)!; Newton log-concavity bounds evens and gives locally uniform entire limit F, all zeros nonpositive and log F(x)~x^(2/3). Canonical product plus analytic normalized-log normal family gives exponential decay F(-x), since cos((2/3)theta)<0 for theta close to pi. The Mittag-Leffler E_(3/2,3/2) has exactly the same odd part and negative-axis asymptotic -3/(4 sqrt(pi)x^2); direct Hankel derivation included. F-E even, order <1, bounded on real axis and tends to zero, hence PL/Liouville makes it zero, contradiction. Complete original disproof, non-effective cutoff. Source matched, priority unresolved due conflicting answer-count snapshots, two independent reviewers requested. No verified-count increment.
+
 ## Earlier invocation continuity
 
 ## Invocation handoff
