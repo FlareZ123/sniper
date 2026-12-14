@@ -1,12 +1,11 @@
 """Necessary-constraint LP relaxation for the residual 8-site orbit.
 
 This is deliberately only a relaxation, not a graph-realizability test.
-It assumes the track interiors are pairwise disjoint, imposes all simple-cycle
-inequalities in the 8-site red/blue track multigraph, red/blue circumference
-equality, the existing endpoint-rotation tail rows, the two-arc core bound,
-and the individual blue-track replacement inequalities. The c in [20,32]
-window and Delta>=2 are conditional inputs from the current reduction and
-must be confirmed before interpreting results globally.
+It assumes the track interiors are pairwise disjoint, and imposes all simple-
+cycle inequalities in the 8-site red/blue track multigraph, red/blue
+circumference equality, the endpoint-rotation tail rows, the two-arc core
+bound, and the individual blue-track replacement inequalities. It uses no
+circumference upper/lower bound and no lower bound on Delta.
 
 Variables are continuous, so this is an LP relaxation of the integer weight
 problem. A feasible LP point is not a graph and does not prove existence.
@@ -113,7 +112,7 @@ def exact_dual_lower_bound(result, a_ub, b_ub, a_eq, b_eq, objective, lower):
     return None
 
 
-def solve(deleted_red_edge, circumference_min=20, circumference_max=32):
+def solve(deleted_red_edge):
     deleted = edge(deleted_red_edge)
     red_core = [e for e in RED if edge(e) != deleted]
     multiedges = []
@@ -178,15 +177,6 @@ def solve(deleted_red_edge, circumference_min=20, circumference_max=32):
         a_ub.append(row)
         b_ub.append(-13 - 2 * len(adjacent))
         ineq_labels.append("tail_alpha" if variable == alpha else "tail_beta")
-
-    # Detour lower bound Delta=alpha+beta-w_F >= 2.
-    row = np.zeros(nvars)
-    row[alpha] = -1
-    row[beta] = -1
-    row[INDEX[deleted]] = 1
-    a_ub.append(row)
-    b_ub.append(-2)
-    ineq_labels.append("detour_lower_bound")
 
     # Every simple cycle in the track multigraph has weight <= c.
     cycles = simple_cycles(multiedges, blue_ids)
