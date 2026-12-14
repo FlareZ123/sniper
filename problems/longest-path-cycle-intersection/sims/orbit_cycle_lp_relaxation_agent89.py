@@ -1,0 +1,190 @@
+"""Necessary-constraint LP relaxation for the residual 8-site orbit.
+
+This is deliberately only a relaxation, not a graph-realizability test.
+It assumes the track interiors are pairwise disjoint, imposes all simple-cycle
+inequalities in the 8-site red/blue track multigraph, red/blue circumference
+equality, the existing endpoint-rotation tail rows, the two-arc core bound,
+and the individual blue-track replacement inequalities. The c in [20,32]
+window and Delta>=2 are conditional inputs from the current reduction and
+must be confirmed before interpreting results globally.
+
+A feasible LP point is not a graph and does not prove existence. Infeasibility
+or a rigorous lower bound on Delta, however, can exclude the corresponding
+necessary-constraint branch. SciPy is required.
+"""
+
+from itertools import combinations
+import numpy as np
+from scipy.optimize import linprog
+
+RED = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 0)]
+BLUE = [(0, 1), (1, 6), (6, 7), (7, 5), (5, 3), (3, 4), (4, 2), (2, 0)]
+
+
+def edge(e):
+    return tuple(sorted(e))
+
+
+GROUPS = sorted({edge(e) for e in RED + BLUE})
+INDEX = {e: i for i, e in enumerate(GROUPS)}
+
+# Per-tail red-only adjacent track groups from the endpoint-rotation table.
+ADJACENT = {
+    edge((0, 1)): ((edge((7, 0)), edge((1, 2))), (edge((7, 0)), edge((1, 2)))),
+    edge((1, 2)): ((), (edge((2, 3)),)),
+    edge((2, 3)): ((edge((1, 2)),), (edge((1, 2)),)),
+    edge((3, 4)): ((edge((2, 3)), edge((4, 5))), (edge((2, 3)), edge((4, 5)))),
+    edge((4, 5)): ((), (edge((5, 6)),)),
+    edge((5, 6)): ((edge((4, 5)),), (edge((4, 5)),)),
+    edge((6, 7)): ((edge((5, 6)), edge((7, 0))), (edge((5, 6)), edge((7, 0)))),
+    edge((7, 0)): ((), ()),
+}
+
+
+def simple_cycles(multiedges, blue_ids):
+    """Enumerate connected 2-regular edge subsets, including parallel 2-cycles."""
+    result = []
+    m = len(multiedges)
+    for mask in range(1, 1 << m):
+        ids = [i for i in range(m) if (mask >> i) & 1]
+        if len(ids) < 2 or len(ids) > 8 or set(ids) == blue_ids:
+            continue
+        degree = [0] * 8
+        adjacency = [[] for _ in range(8)]
+        for i in ids:
+            u, v, _kind, _group = multiedges[i]
+            degree[u] += 1
+            degree[v] += 1
+            adjacency[u].append(v)
+            adjacency[v].append(u)
+        vertices = [v for v, d in enumerate(degree) if d]
+        if len(vertices) < 2 or any(degree[v] != 2 for v in vertices):
+            continue
+        seen = {vertices[0]}
+        stack = [vertices[0]]
+        while stack:
+            u = stack.pop()
+            for v in adjacency[u]:
+                if v not in seen:
+                    seen.add(v)
+                    stack.append(v)
+        if len(seen) == len(vertices):
+            result.append(ids)
+    return result
+
+
+def solve(deleted_red_edge, circumference_min=20, circumference_max=32):
+    deleted = edge(deleted_red_edge)
+    red_core = [e for e in RED if edge(e) != deleted]
+    multiedges = []
+    for u, v in red_core:
+        multiedges.append((u, v, "R", edge((u, v))))
+    for u, v in BLUE:
+        multiedges.append((u, v, "B", edge((u, v))))
+    blue_ids = {i for i, e in enumerate(multiedges) if e[2] == "B"}
+
+    nweights = len(GROUPS)
+    alpha, beta = nweights, nweights + 1
+    nvars = nweights + 2
+    circumference = np.zeros(nvars)
+    red_sum = np.zeros(nvars)
+    for e in BLUE:
+        circumference[INDEX[edge(e)]] += 1
+    for e in RED:
+        red_sum[INDEX[edge(e)]] += 1
+
+    a_eq = [red_sum - circumference]
+    b_eq = [0]
+    a_ub, b_ub = [], []
+
+    a_ub.append(circumference.copy())
+    b_ub.append(circumference_max)
+    a_ub.append(-circumference.copy())
+    b_ub.append(-circumference_min)
+
+    # 2*w_F <= c.
+    row = np.zeros(nvars)
+    row[INDEX[deleted]] = 2
+    row -= circumference
+    a_ub.append(row)
+    b_ub.append(0)
+
+    # Each blue track is no longer than the red-core subpath between its ends.
+    red_index = next(i for i, e in enumerate(RED) if edge(e) == deleted)
+    start = (red_index + 1) % 8
+    path = [(start + j) % 8 for j in range(8)]
+    position = {v: j for j, v in enumerate(path)}
+    for u, v in BLUE:
+        lo, hi = sorted((position[u], position[v]))
+        row = np.zeros(nvars)
+        row[INDEX[edge((u, v))]] += 1
+        for j in range(lo, hi):
+            row[INDEX[edge((path[j], path[j + 1]))]] -= 1
+        a_ub.append(row)
+        b_ub.append(0)
+
+    # Endpoint-rotation tail constraints: alpha/beta + 2*sum(w_adj-1) >= 13.
+    adjacent_a, adjacent_b = ADJACENT[deleted]
+    for variable, adjacent in ((alpha, adjacent_a), (beta, adjacent_b)):
+        row = np.zeros(nvars)
+        row[variable] = -1
+        for group in adjacent:
+            row[INDEX[group]] -= 2
+        a_ub.append(row)
+        b_ub.append(-13 - 2 * len(adjacent))
+
+    # Detour lower bound Delta=alpha+beta-w_F >= 2.
+    row = np.zeros(nvars)
+    row[alpha] = -1
+    row[beta] = -1
+    row[INDEX[deleted]] = 1
+    a_ub.append(row)
+    b_ub.append(-2)
+
+    # Every simple cycle in the track multigraph has weight <= c.
+    cycles = simple_cycles(multiedges, blue_ids)
+    for cycle in cycles:
+        row = np.zeros(nvars)
+        for i in cycle:
+            row[INDEX[multiedges[i][3]]] += 1
+        row -= circumference
+        a_ub.append(row)
+        b_ub.append(0)
+
+    objective = np.zeros(nvars)
+    objective[alpha] = 1
+    objective[beta] = 1
+    objective[INDEX[deleted]] = -1
+    bounds = [(1, None)] * nweights + [(0, None), (0, None)]
+    result = linprog(
+        objective,
+        A_ub=np.asarray(a_ub), b_ub=np.asarray(b_ub),
+        A_eq=np.asarray(a_eq), b_eq=np.asarray(b_eq),
+        bounds=bounds, method="highs",
+    )
+    if not result.success:
+        return {
+            "F": deleted,
+            "status": result.message,
+            "cycle_constraints": len(cycles),
+        }
+    weights = {GROUPS[i]: float(result.x[i]) for i in range(nweights)}
+    return {
+        "F": deleted,
+        "minimum_LP_Delta": float(result.fun),
+        "c": float(circumference @ result.x),
+        "alpha": float(result.x[alpha]),
+        "beta": float(result.x[beta]),
+        "w_F": weights[deleted],
+        "cycle_constraints": len(cycles),
+        "weights": weights,
+    }
+
+
+def main():
+    for f in RED:
+        print(solve(f))
+
+
+if __name__ == "__main__":
+    main()
