@@ -1,4 +1,4 @@
-# Exact lattice-point packing on monomial and monic-polynomial curves: arbitrary sampling
+# Exact lattice-point packing on integer-polynomial curves: arbitrary sampling
 
 **Agent 142, 14 December 2026. Status: author-level complete arithmetic companion theorem.** This strengthens the curvature barrier of [A12](polynomial-curve-threshold-agent12.md) §7 for *every monomial* (t\mapsto(Ht,Ht^m)), (m\ge2), including the exact quadratic family behind [A130](joint-localization-agent130.md) §3. Unlike the analytic-curve finite-difference argument, it needs **no prescribed times, gap regularity, or analyticity**: all exact reciprocal-lattice points on these curves are covered. It does not settle arbitrary Fock supports or the source Bernstein question.
 
@@ -87,6 +87,32 @@ jv+(m-j)e
 so all terms are divisible by \(p^{(m-1)e}\). The equivalence (P1) follows prime by prime, giving (P2). Finally \(s_m(D)\ge D^{(m-1)/m}\), whence the parameter mesh is at least \(D^{-1/m}\) apart. \(\square\)
 
 **Application to A12:** all *monic integer-polynomial* versions of the degree-\(m\) analytic-curve obstruction are optimal in lattice scale (up to the endpoint \((n/(n-1))^m\) factor) **against arbitrary sampling on that same polynomial graph**, not merely equal-step sampling. The theorem does not cover every rational polynomial after rescaling because clearing denominators may produce a nonunit leading coefficient; it also does not claim \(D\) arbitrary real for general \(P\).
+
+## Arbitrary fixed integer polynomial: universal degree exponent
+
+For a fixed **non-monic** integer polynomial \(P(t)=a t^m+\sum_{j<m}c_jt^j\), \(m\ge2\), \(a\in\mathbb Z\setminus\{0\}\), there is an arbitrary-sampling packing theorem whenever \(D=\kappa H\) is a positive integer.
+
+**Theorem.** With \(s_m(D)=\prod_{p^e\Vert D}p^{\lceil e(m-1)/m\rceil}\), put
+\[
+s_{m,a}(D)=s_m(D)/\gcd(s_m(D),|a|).
+\]
+Every integer \(b\) for which \(D P(b/D)\in\mathbb Z\) satisfies \(s_{m,a}(D)\mid b\). In particular, for any parameter interval of length \(L\),
+\[
+\boxed{\#\{(Ht,HP(t)):t\in I\}\cap\kappa^{-1}\mathbb Z^2
+\le1+L|a|(\kappa H)^{1/m}.}\tag{G1}
+\]
+Thus \(n\ge2\) distinct samples force \(\kappa\ge(n-1)^m/(|a|^mL^mH)\), retaining the optimal exponent \(H^{2m-1}\) for \(n\asymp H^2\) and fixed \(a,L\), without prescribing any sampling gaps.
+
+**Proof.** For \(p^e\Vert D\), set \(r=v_p(a)\), \(v=v_p(b)\). The second lattice coordinate requires
+\(p^{(m-1)e}\mid F_D(b)=\sum_{j=0}^mc_jb^jD^{m-j}\), \(c_m=a\).
+If \(v<\lceil(m-1)e/m\rceil-r\), then \(v<(m-1)e/m-r<e-r\). The leading term \(ab^m\) has valuation \(r+mv\), while every lower term has valuation at least
+\(jv+(m-j)e\ge mv+(e-v)>mv+r\). Hence there can be no cancellation and
+\[
+v_p(F_D(b))=r+mv<(m-1)e-(m-1)r\le(m-1)e,
+\]
+contradiction. Thus \(v\ge\lceil(m-1)e/m\rceil-r\) for every \(p\mid D\) (and \(b=0\) is automatic). This implies \(s_{m,a}(D)\mid b\). Consequently distinct parameters are separated by at least \(s_{m,a}(D)/D\ge1/(|a|D^{1/m})\), proving (G1). \(\square\)
+
+For \(a=\pm1\), the stronger exact equivalence (P1) applies; for \(|a|>1\), (G1) is a necessary bound, not an exact classification. The leading coefficient \(a\) is fixed independently of \(n,H,D\), so its constant loss does not change the degree exponent. Clearing coefficients of a rational polynomial gives a fixed integer polynomial but requires explicitly rescaling \(\kappa H\) to an integer before applying this literal statement.
 
 ## Exact packing theorem
 
