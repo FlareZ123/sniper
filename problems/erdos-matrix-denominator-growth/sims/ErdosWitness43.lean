@@ -447,10 +447,10 @@ def permutation (i : Fin 39) : Fin 39 :=
 def denominator : Nat := 167646992351207040
 
 theorem row_potentials_positive :
-    ∀ i : Fin 39, 0 < rowPotential i := by decide
+    ∀ i : Fin 39, 0 < rowPotential i := by decide +kernel
 
 theorem column_potentials_positive :
-    ∀ j : Fin 39, 0 < columnPotential j := by decide
+    ∀ j : Fin 39, 0 < columnPotential j := by decide +kernel
 
 theorem positive_extension :
     ∀ i j : Fin 39, 0 < rowPotential i + columnPotential j := by
@@ -460,15 +460,17 @@ theorem positive_extension :
   grind
 
 theorem rows_one :
-    ∀ i : Fin 39, sumFin (fun j => matrix i j) = 1 := by decide
+    ∀ i : Fin 39, sumFin (fun j => matrix i j) = 1 := by decide +kernel
 
 theorem columns_one :
-    ∀ j : Fin 39, sumFin (fun i => matrix i j) = 1 := by decide
+    ∀ j : Fin 39, sumFin (fun i => matrix i j) = 1 := by decide +kernel
 
-theorem supported_permutation : Permutes permutation := by decide
+theorem supported_permutation : Permutes permutation := by
+  unfold Permutes
+  decide +kernel
 
 theorem permutation_supported :
-    ∀ i : Fin 39, matrix i (permutation i) ≠ 0 := by decide
+    ∀ i : Fin 39, matrix i (permutation i) ≠ 0 := by decide +kernel
 
 theorem entry_shape :
     ∀ i j : Fin 39, matrix i j = 0 ∨
@@ -491,16 +493,16 @@ theorem literal_matrix_isErdos :
 /-- Literal continuant witnesses taken from unchanged anchor-column entries. -/
 theorem continuant_entry_witnesses :
     matrix 22 0 - matrix 19 0 = (1 / 12192 : Rat) ∧
-    matrix 26 0 - matrix 24 0 = -(1 / 765 : Rat) := by decide
+    matrix 26 0 - matrix 24 0 = -(1 / 765 : Rat) := by decide +kernel
 
 theorem common_denominator :
-    ∀ i j : Fin 39, (matrix i j).den ∣ denominator := by decide
+    ∀ i j : Fin 39, (matrix i j).den ∣ denominator := by decide +kernel
 
 /-- No individual entry has the entire matrix lcd. These three actual entry
 denominators have exactly that lcm and therefore witness minimality. -/
 theorem three_entry_denominators :
     Nat.lcm (Nat.lcm (matrix 13 13).den (matrix 17 28).den)
-      (matrix 38 23).den = denominator := by decide
+      (matrix 38 23).den = denominator := by decide +kernel
 
 /-- The literal integer is a positive common multiple of every reduced entry
 denominator and divides every other common multiple: it is the actual lcd. -/
@@ -508,7 +510,7 @@ theorem exact_lcd :
     0 < denominator ∧
     (∀ i j : Fin 39, (matrix i j).den ∣ denominator) ∧
     (∀ d : Nat, (∀ i j : Fin 39, (matrix i j).den ∣ d) → denominator ∣ d) := by
-  refine ⟨by decide, common_denominator, ?_⟩
+  refine ⟨by decide +kernel, common_denominator, ?_⟩
   intro d hd
   rw [← three_entry_denominators]
   exact Nat.lcm_dvd (Nat.lcm_dvd (hd 13 13) (hd 17 28)) (hd 38 23)
