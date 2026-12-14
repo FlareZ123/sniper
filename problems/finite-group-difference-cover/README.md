@@ -282,7 +282,7 @@ preserve that evidence. The remaining cardinality pairs are
 92\le\mu(\mathbb F_2^{11})\le96.
 \]
 
-The [Agent53 even-pair reductions](im-results/rank11_even_reductions53.md)
+A separate [all-dimension even-excess parity theorem](im-results/even-excess-parity-geometry-agent90.md) proves that the excess self-convolution is coefficientwise divisible by four; its odd-excess support has even multiplicity of every XOR difference and cardinality divisible by four. Any four-point odd-excess support must be an affine two-flat and would force a rank-nine quotient cover of total size at most46, contradicting the established rank-nine minimum48. Thus the remaining even-even total92 cases have odd-excess support either empty or of size at least eight; every eight-point such support has a nonzero translation period. This author-level analytic reduction is not an exclusion of the four remaining cardinality pairs.\n\nThe [Agent53 even-pair reductions](im-results/rank11_even_reductions53.md)
 now establish the following further theorems for an actual putative
 (40,52) cover:
 
