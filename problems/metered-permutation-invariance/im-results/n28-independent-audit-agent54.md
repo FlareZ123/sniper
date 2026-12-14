@@ -66,7 +66,7 @@ Gv+\sum_{j=1}^k d_jw_j+r(w_k-v).
 \]
 Minimizing over the feasible run lengths gives precisely the already formalized tail correction.
 
-For a full predecessor, first remove its oldest car to obtain the frozen survivor. If the oldest car is in the tail, the full predecessor has \(h+1\) tail cars and the same visible projection. Minimizing over all such literal tail placements therefore gives the same row with \(\phi(h+1,w_k-v)\), exactly the code's of branch. If the oldest car occupies visible hole \(y_j\), all \(d_j\) preferences that formerly parked there are redirected to \(y_{j-1}\), or fail for \(j=1\). If \(j=k\), the additional \(r\) tail preferences formerly directed to \(y_k\) are redirected too. With \(\Delta=w_{j-1}-w_j\), the exact row is
+For a full predecessor, first remove its oldest car to obtain the frozen survivor. If the oldest car is in the tail, the full predecessor has \(h+1\) tail cars and the same visible projection. The visible-age *set* shifts upward by one, but the relative ranks among visible ages (which encode the matching) do not change; thus the pattern-code index is unchanged and only the age mask rotates. Minimizing over all such literal tail placements therefore gives the same row with \(\phi(h+1,w_k-v)\), exactly the code's of branch. If the oldest car occupies visible hole \(y_j\), all \(d_j\) preferences that formerly parked there are redirected to \(y_{j-1}\), or fail for \(j=1\). If \(j=k\), the additional \(r\) tail preferences formerly directed to \(y_k\) are redirected too. With \(\Delta=w_{j-1}-w_j\), the exact row is
 \[
 Gv+\sum_i d_iw_i+d_j\Delta+
 \phi\!\left(h,w_k-v+\mathbf 1_{j=k}\Delta\right).
