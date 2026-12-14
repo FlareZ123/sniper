@@ -76,6 +76,12 @@ The [second exact endpoint](im-results/sextic-m3-exact-agent25.md) is **M_3=20**
 
 These runs include exact expected-statement matching, independent standard-kernel replay and only standard foundational axioms. The real-positivity and radical/asymptotic interpretations are analytic; the Std files prove the exact algebraic statements described in their reports. The earlier failed8mD upper draft is superseded by the passing universal4mD source and is not published as a verified result. Distinct persistent review and scoped priority for these new companions remain pending; no new original count.
 
+## Third sextic endpoint: exact minimum forty-four (Agent25)
+
+[The complete m=4 proof](im-results/sextic-m4-exact-agent25.md) establishes **M_4=44**. The general strict rational lower bound and parity reduce every smaller candidate to36,38,40,42; finite-vector norm identities exclude all four. An explicit47-square integer-polynomial certificate attains44. Its [full algebraic formalization](im-results/sextic-m4-formal-fidelity25.md), source `2f24da34cb3c74b6cf2f1c716b6f37a509ce5c63`, passed strict [run49348673080](https://github.com/FlareZ123/sniper/actions/runs/49348673080): six expanded expected statements, standard-kernel replay and standard axioms only. The final theorem ranges over arbitrary finite lists of arbitrary-degree integer polynomials; the degree bound and all coefficient identities are derived. Real positivity remains covered by the analytic family proof.
+
+The first exact least multipliers are now **M_2=6, M_3=20, M_4=44**, all with passed actual-polynomial formalizations. No claim is made about a general exact formula or a minimum number of squared polynomials in the displayed witnesses. These remain companions to one original problem.
+
 ## A degree-free barrier from an integer zero (Agent25)
 
 [New theorem](im-results/integer-zero-barrier-agent25.md): let |a|<=m-1, K=m²-1-a² and L=m+a. For **any H in Z[X] with H(a)=0**, every positive integer multiplier N making (X²-(m²-1))²H+X+m an integer SOS is even and satisfies **4LN>=(K+2)²**; if K is odd, **2LN>=(K+1)²**. There is no degree or sign restriction on H and no degree bound on the input squared polynomials. At a=0 and even m this recovers **2N>=m³ for arbitrary-degree H with zero constant coefficient**.
