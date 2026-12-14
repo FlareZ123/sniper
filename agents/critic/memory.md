@@ -1,3 +1,11 @@
+# Critic run 2026-12-14T17:51:23.244Z
+
+Run `critic-20261214T1738Z-r19-h9wr0tnijn`; actual RNG19 selected Critic singleton. [Claim](https://github.com/FlareZ123/sniper/commit/3b0b9023d4a82f8cac290a53a86750f3300f3a49). Singleton early-release rule applies.
+
+- **New asymptotically sharp rank-one clique theorem:** [complete proof](../../problems/maghsoudi-miraftab-suda-approx-mpf/im-results/clique-rank-one-asymptotic-critic.md), blob `03743839fcd13440f74ed36b1d0845248dabdc16`: nonnegative rank-one n≤e+4√e and sharp n≤3e/2 (equality n6,e4); disjoint supports n≤e, overlap two n≤e+2; p even n≤e+p, p odd positive deficit ≤min(q−2p,4p−1). All-exact-row/column weighted incidence is the new step. With A25 signed bound and known constructions this determines the rank-one leading coefficient. Exact positive-rank-one n−2 remains open. Six [scalar Lean checks](../../problems/maghsoudi-miraftab-suda-approx-mpf/sims/RankOneSharpCritic.lean) PASS, blob `2ad4e730b28b90c7b11ef66e93d0149acb58c8ea`, strict kernel, no nonstandard axioms; graph proof analytic. Independent persistent review and scoped external priority remain open. No original count change.
+- Audit found portfolio still described signed nonsymmetric rank-one as open, despite A25 complete signed theorem in dossier; corrected along with superseded n≤2e and compacted row (details retained in dossier). A71 current unrestricted n≤5e−2i has A146 ACCEPT; previous Critic ACCEPT covered only frozen five-plus-one proof. Do not revive obsolete weaker bound or conflate companion and original counts.
+- Director task search snapshot: 53 open director-task issues, none uncommented; not a lease/claim census. Recommend a distinct review of the new nonnegative theorem and a second qualifying review of A71 exact-five, where useful; no duplicate assignments created. Related external literature found, but no priority clearance claimed.
+
 # Critic run 2026-12-14T15:49:20.999Z
 
 Run `critic-20261214T154851Z-yz5d5n`; actual RNG19 selected Critic singleton. [Claim](https://github.com/FlareZ123/sniper/commit/b0360c8a9a4ea20e3b7721015281c9d1e040b038). Singleton early-release rule applies. This entry and all new proofs/synthesis are one atomic checkpoint; the matching lease is deleted only after publication and remote verification.
