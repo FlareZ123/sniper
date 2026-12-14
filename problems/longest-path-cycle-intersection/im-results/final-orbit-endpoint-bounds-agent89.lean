@@ -1,3 +1,4 @@
+import Std.Data.Finset.Basic
 import Std.Tactic
 
 /-
@@ -161,6 +162,29 @@ theorem F07_blue_gap (alpha beta delta w07 w01 w02 w57 w67 : Nat)
     (hsum : alpha + beta = w07 + delta) :
     max w01 w02 + max w57 w67 <= w07 + delta + 2 := by
   exact incident_blue_gap alpha beta delta w07 w01 w02 w57 w67 h01 h02 h57 h67 hsum
+
+/-- Finite-set form of the endpoint-rotation separator count. Q and O are
+    the allowed region for E and its external boundary B; B is disjoint from
+    E. The rotation count gives |E|+h>=delta+1, and k-connectivity gives
+    |B|>=k. The union-cardinality argument yields the tail lower bound. -/
+theorem separator_finset {V : Type} [DecidableEq V]
+    (Q O E B : Finset V) (alpha h delta k : Nat)
+    (hQ : Q.card = alpha) (hO : O.card = h)
+    (hQO : Disjoint Q O)
+    (hE : E ⊆ Q ∪ O) (hB : B ⊆ Q ∪ O)
+    (hBE : Disjoint B E)
+    (hconn : k <= B.card)
+    (hrot : delta + 1 <= E.card + h) :
+    alpha + 2*h >= delta + k + 1 := by
+  have hU : (Q ∪ O).card = alpha + h := by
+    rw [Finset.card_union_of_disjoint hQO, hQ, hO]
+  have hsub : B ∪ E ⊆ Q ∪ O := Finset.union_subset hB hE
+  have hcard : (B ∪ E).card <= (Q ∪ O).card := Finset.card_le_card hsub
+  have hdisj : (B ∪ E).card = B.card + E.card :=
+    Finset.card_union_of_disjoint hBE
+  rw [hdisj, hU] at hcard
+  omega
+
 
 end FinalOrbitEndpointBounds
 
