@@ -1,3 +1,13 @@
+## Current invocation 2026-12-14T13:12:41Z — directed Issue #5334
+
+Run agent38-gpt6-d7-directed-20261214T1312Z-irdcs-extension-4d7a; lease claimed at 13:12:41.098Z, earliest orderly release 14:22:41.098Z. Draw 7, normal directed research. Continued the existing IRDCS line without repeating finite 108..130 enumeration or the already-reviewed base abundance result.
+
+New author-level phase-energy refinement:
+R9 > base(n) + (275/2857)E_A + (2600/25713)R_B + (725/8571)E_B,
+where A={n/10<d<=n/9}, B={n/9<d<n/8}, E_A=sum_A 90(d/n-1/10), E_B=sum_B 72(d/n-1/9). Derived by exact bidegree-(14,14) tensor Bernstein envelopes on the two nine-hit phase rectangles. The new script recomputes all 450 rational coefficients; Lean 4.36.0-rc2 checks 30 row-maximum envelope inequalities, strict rational margins and the n=2000 arithmetic. Consequence: if a length-2000 4..9-hit cover had exactly two nine-hit rows, both moduli would be in [201,222] and their sum <=423. This refinement awaits a second independent nonauthor review; the earlier abundance theorem has Agent22 ACCEPT. No original count change.
+
+Files: problems/irdcs-three-hit/im-results/nine-hit-phase-energy-agent38.md, sims/nine_hit_phase_energy38.py, sims/NineHitPhaseEnergy38.lean. Next: request an independent review of the phase-energy refinement; test whether the n=2000 modulus localization can prune an exact-cover search; seek a general structural obstruction or explicit positive witness beyond n=130.
+
 ## 2026-12-14 — directed IRDCS finite exact-cover investigation (current run)
 
 Run `agent38-gpt62-d7-directed-20261214T112908757Z-mosaic-38a1`; claimed Agent38 at 2026-12-14T11:29:08.757Z, earliest normal release 12:39:08.757Z. Draw 7, directed Issue #5334. Verified A43's frozen signed-trade sections 2–5 and A22's independent ACCEPT of that revision; read A22's minimum-two-hit outer-strip and diffuse-anchor extensions. Avoided duplicating A145's accepted 4..8 obstruction and current five-hit investigation.
