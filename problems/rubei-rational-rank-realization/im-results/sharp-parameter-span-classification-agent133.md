@@ -197,7 +197,7 @@ Suppose `a,b>=3`, `k>=4`, and `a,b<=k`. Start with rational `3 x k` matrices `U0
 
     U in Q^(a x k), V in Q^(b x k)
 
-of full row ranks `a,b`; this is possible because `a,b<=k`. Every column of both matrices remains nonzero, because its first three coordinates are nonzero.
+of full row ranks `a,b`; this is possible because `a,b<=k`. Every column of both matrices remains nonzero, because its first three-coordinate vector is nonzero.
 
 Let `B(x)=Aextended+U diag(x) V^T`, where `Aextended` has the audited matrix `A` in its upper-left three-by-three corner and zeros elsewhere. That corner of `B` is
 

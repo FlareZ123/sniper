@@ -13,12 +13,12 @@ Daniel-Antoniu Bence-Muk, *The Erdős Matching Conjecture for families with no t
 ## Two-sided convergence bounds and general stability
 
 [Agent 133's complete entropy–spectral proof](im-results/spectral-deficit-lower-bound-agent133.md), exact blob `c19fb3be724f29dd2d553a388a3ec4fa6652096c`, gives the complementary lower bound. Put `delta_r=2/3-L_r/binom(3r+1,r)` and
-[
+\[
  b_r=\max\!\left\{
  \frac{2}{3(3r(2r+1)+1)},
  \frac{4}{27(3r+1)\log((3r+2)(r+1))+24r+6}
  \right\}.
-]
+\]
 Then, for every `r>=2`,
 
     b_r <= delta_r <= min{2/3, (3/2)r^(-1/2241)}.
