@@ -1,0 +1,8 @@
+{
+  "OuterTwoCentral61.sparse_first": "(27/256 : Rat)*(35/34)^4*(81/80)<3/25 ∧\n (79/136 : Rat)^4*(81/80)<3/25 ∧\n 8*(3/25 : Rat)<2 ∧ 6*(3/25 : Rat)<1 ∧\n (3+4/135+9/(2*40^2)+4/40^4+6*(3/25) : Rat)<19/5 ∧\n (2+2/135+3/40^2+4/40^4+5*(3/25) : Rat)<8/3 ∧\n (3/25+2/135^2+2/40^4 : Rat)<1 ∧\n (4*40*(1-17/135) : Rat)>1",
+  "OuterTwoCentral61.sparse_second": "let overhead : Rat := (1+12*40)/40^4;\n (4/27 : Rat)*(61/60)^2/((49/50)*(99/100))<4/25 ∧\n (4/((49/20)*(99/40)*(5/2)) : Rat)<27/100 ∧\n (40^2/(78*79) : Rat)<13/50 ∧\n 2*((2/3 : Rat)*(19/5)+overhead)*(4/25)<1 ∧\n ((1/3 : Rat)*(19/5)+overhead)*(27/100)+(4/3+overhead)*(13/50)<1",
+  "OuterTwoCentral61.sparse_final": "(1+1/135+3/40^4 : Rat)*(2*(13/50)+4/9)<49/50",
+  "OuterTwoCentral61.root_checks": "(decide (100*175*6^12*OuterTwoCentral61.den < OuterTwoCentral61.fine[0]!) &&\n (List.range 12).all (fun j => decide (2*175*OuterTwoCentral61.den*OuterTwoCentral61.coarse[j+1]! ≤ OuterTwoCentral61.fine[j]!))) = true",
+  "OuterTwoCentral61.dense_margins": "(60^2/(118*119) : Rat)<13/50 ∧\n (60/176 : Rat)^4<1/60 ∧\n 2*(176/175 : Rat)*(13/50)+(178/175 : Rat)^3/60<11/20 ∧\n (18/125 : Rat)*(61/60)/((59/60)*(119/120))<151/1000 ∧\n (1-(6+8/175 : Rat)*(151/1000))*(40/91)+1/2-2*(176/175)*(13/50)^2>2/5 ∧\n (60/176 : Rat)*(150/207)^3<1/5 ∧\n ((11+18/175)/5 : Rat)<4",
+  "OuterTwoCentral61.dense_reserves": "(2/5 : Rat)-(11/20)*(1/2)=1/8 ∧\n (7-(11/20)/100 : Rat)>1 ∧\n (60^2-27*60-22 : Int)>0 ∧\n (2*60-27 : Int)>0"
+}

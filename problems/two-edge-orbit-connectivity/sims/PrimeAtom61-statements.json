@@ -3,7 +3,7 @@
   "PrimeAtom61.next_multiple_of_four": "∀ (t κ : Nat), 4 * t + 3 ≤ κ → κ % 4 = 0 → κ ≠ 4 * t + 4 → 4 * t + 8 ≤ κ",
   "PrimeAtom61.dense_complement_count_impossible": "∀ (a μ e : Nat), 12 ≤ a → a % 2 = 0 → 1 ≤ μ → μ * (a - 5) + 2 * e = 12 → False",
   "PrimeAtom61.missing_one_interface_average_impossible": "∀ (a i : Nat), 12 ≤ a → i * (a - 1) = 2 * (a - 3) → False",
-  "PrimeAtom61.missing_two_interface_count_impossible": "∀ (a λ : Nat), 12 ≤ a → λ * (a - 1) = 4 → False",
+  "PrimeAtom61.missing_two_interface_count_impossible": "∀ (a lam : Nat), 12 ≤ a → lam * (a - 1) = 4 → False",
   "PrimeAtom61.five_divides_degree_relation": "∀ (d a : Nat), d + 5 = 3 * a → a % 5 = 0 → d % 5 = 0",
   "PrimeAtom61.prime_profile_bound": "∀ (t κ m a : Nat), 5 ≤ t → 2 ≤ m → κ = m * a → 6 * t + 2 ≤ (m + 1) * a → 4 * t + 3 ≤ κ → (m = 2 → κ % 4 = 0) → (m = 2 → κ ≠ 4 * t + 4) → min (4 * t + 8) (3 * ((6 * t + 5) / 4)) ≤ κ",
   "PrimeAtom61.eventual_prime_bound": "∀ (t κ : Nat), 12 ≤ t → min (4 * t + 8) (3 * ((6 * t + 5) / 4)) ≤ κ → 4 * t + 8 ≤ κ",

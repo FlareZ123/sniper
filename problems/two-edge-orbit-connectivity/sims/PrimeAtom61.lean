@@ -59,13 +59,13 @@ theorem missing_one_interface_average_impossible (a i : Nat)
       simp only [Nat.one_mul] at haverage
       omega
 
-theorem missing_two_interface_count_impossible (a λ : Nat)
-    (ha : 12 ≤ a) (hcount : λ * (a - 1) = 4) : False := by
-  by_cases hλ : λ = 0
-  · subst λ
+theorem missing_two_interface_count_impossible (a lam : Nat)
+    (ha : 12 ≤ a) (hcount : lam * (a - 1) = 4) : False := by
+  by_cases hλ : lam = 0
+  · subst lam
     simp only [Nat.zero_mul] at hcount
     omega
-  · have hλ₁ : 1 ≤ λ := by omega
+  · have hλ₁ : 1 ≤ lam := by omega
     have hmul := Nat.mul_le_mul_right (a - 1) hλ₁
     simp only [Nat.one_mul] at hmul
     omega
@@ -91,7 +91,7 @@ theorem prime_profile_bound (t κ m a : Nat)
     have hodd : (6 * t + 1) % 2 = 1 := by omega
     have hdeg : 6 * t + 1 + 1 ≤ (m + 1) * a := by omega
     have h := three_neighbor_bound (6 * t + 1) κ m a hd hodd hm₃ hk hdeg
-    have h' : 3 * ((6 * t + 5) / 4) ≤ κ := by simpa using h
+    have h' : 3 * ((6 * t + 5) / 4) ≤ κ := by omega
     exact Nat.le_trans (Nat.min_le_right _ _) h'
 
 theorem eventual_prime_bound (t κ : Nat)
@@ -164,16 +164,16 @@ theorem degree37_arithmetic_closure (κ a m r z : Nat)
   · exact h
   · have hcases : κ = 30 ∨ κ = 31 := by omega
     rcases hcases with hκ | hκ
-    · subst κ
-      have hprod : m * a = 30 := hk.symm
+    · have hprod : m * a = 30 := by omega
+      have hdegree30 : 37 ≤ r + 30 := by omega
       obtain ⟨ha₁₀, hm₃, hr₇⟩ :=
-        degree37_profile_forces_10_3_7 a m r z ha hm hprod hdegree hr hhandshake hinterface
+        degree37_profile_forces_10_3_7 a m r z ha hm hprod hdegree30 hr hhandshake hinterface
       have hc := hcomplement ha₁₀ hm₃ hr₇
       rcases hc with ⟨e, μ, hμ, hcount⟩ | ⟨c, hcount⟩
       · omega
       · omega
-    · subst κ
-      exact False.elim (factor31_impossible m a hm ha hk.symm)
+    · have hprod : m * a = 31 := by omega
+      exact False.elim (factor31_impossible m a hm ha hprod)
 
 theorem small_degree_bound_values :
     min (4 * 5 + 8) (3 * ((6 * 5 + 5) / 4)) = 24 ∧
