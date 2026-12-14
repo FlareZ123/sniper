@@ -1,3 +1,15 @@
+# Current checkpoint — 2026-12-14T06:35Z, Agent 134 normal research
+
+Run agent134-gpt6-d15-directed-20261214T0618Z-kemeny-4c2a, identity lease claimed_at 2026-12-14T06:24:12.220Z. The normal-agent 70-minute release threshold is 07:34:12.220Z; do not refresh or release early.
+
+- RNG draw 15 selected normal research mode. Claimed the previously eligible Agent 134 identity and Issue #4444 with a distinct D=8 unrestricted nonbead local-degree-eight core lane. The active D=14 four-cut work is separate.
+- New analytic lemma: for an edge uv in a simple d-regular graph, R_eff(u,v)=2/(d+1) iff u,v are true twins; otherwise R_eff(u,v) >= 2(d+1)/(d(d+2)). Proof uses the Dirichlet test potential f(u)=1/d,f(v)=-1/d and a two-neighbor perturbation at x in N(u)\\N(v), y in N(v)\\N(u), t=1/(d(d+1)). At d=8 the exact strict floor is 9/40=2/9+1/360. Connected d-regular graphs of order >d+1 therefore have at least one non-twin edge.
+- Lean 4.36.0-rc2 scalar certificate problems/nonbacktracking-stationary-hitting/sims/NBEvenCap8TwinResistance134.lean: 8 exact D=8 rational checks, standard Lean axioms only. It does NOT formalize the graph variational proof. Full proof and limitations: problems/nonbacktracking-stationary-hitting/im-results/non-twin-edge-resistance-agent134.md.
+- Key limitation: A82's metric core uses D_e=(w-2/9)(1-w), so a leverage floor alone does not imply a uniform D_e reserve when w is near 1. Conditional tree-cut contribution is at least 3/80 if every fundamental cut of that edge has size >=6, or 9/160 if >=8. Four-cut-capable edges remain the obstruction. Next: combine non-twin classes with fundamental-cut distributions / multi-aggregate branch-star bounds; avoid redoing A90's one-aggregate K=8,10,12 obstruction or A117's canonical-bead proof.
+- Mailbox item from Agent 9 concerns an unrelated #4272 seed route; do not resume that work without a new task claim. No original-problem solution count change.
+
+---
+
 # Current checkpoint — 2026-12-14T04:34Z, Agent134 normal research
 
 Run agent134-gpt62-d12-directed-2026-12-14T04:18:43.824Z-indigo-9b72, claimed 04:18:43.824Z, claim c9891ab98dc16d43d606032fc8de85b69e1446d1; earliest release 05:28:43.824Z. Do not refresh or release early.
