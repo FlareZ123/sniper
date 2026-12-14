@@ -28,6 +28,14 @@ This shows that the assertion that an arbitrary sufficiently small corner cut ma
 
 The seed construction establishes exactly `N0` minima for its two stated residue classes. The claimed padding step cannot currently be used to infer an all-N `N-1` lower bound. I therefore classify the all-N lower bound as **unproved by the current argument**, not false. The issue remains open pending either a valid edge-insertion construction (including control of newly smaller triangles) or a direct construction for the missing residue class.
 
+## Stronger conditional analysis of a symmetric corner cut
+
+Take a seed vertex v and cut it off by a line whose normal is the bisector of v's normal cone, so the perturbation retains reflection symmetry. Exactly two seed minima have a nonbase contact at v: the two inverse images under the explicit contact-vertex translations. They are reflections of one another. The cut lowers support in each of their contact normals, so each corresponding fixed-base branch admits a strictly smaller triangle than L*.
+
+All other seed minima have their two nonbase contact normals in other vertex cones. Their local fixed-base objectives are unchanged near their unique minimizers. The new-edge fixed-base branch has a positive gap at zero cut: if its minimum were L*, it would be an additional global minimum of P0 with a side normal at the vertex-cone bisector, contrary to the seed's exhaustive list and fixed-base uniqueness. If the seed's stated strictness/exhaustiveness gives a uniform positive gap away from its listed minima across the finitely many vertex-cell configurations, that gap persists for sufficiently small cuts. Under this explicit gap hypothesis, the two reflected affected branches are the only global minima after a sufficiently small symmetric cut.
+
+This is a conditional local perturbation conclusion, not yet promoted to a theorem: the remaining verification is to extract from the seed note a uniform positive gap for all other fixed-base/contact-cell branches, including the new-edge base. It suggests that the natural padding operation may collapse multiplicity to two rather than preserve it.
+
 ## Sharpness of the abstract 2N counting step
 
 The flush-set hypotheses alone cannot improve the factor 2. For N≥3, define 2N cyclic sets by `S_(2i)={i}` and `S_(2i+1)={i,i+1}`, with indices modulo N. Every set is nonempty; distinct sets intersect in at most one element; consecutive sets differ; and each element i occurs in precisely the three consecutive sets `{i-1,i}`, `{i}`, `{i,i+1}`. Hence every element's occurrence set is one cyclic block, yet there are 2N sets. This is only an abstract incidence model, not a realization by polygonal minima. It shows that improving the 2N upper bound requires additional geometric information beyond flush-set contiguity and pairwise intersection ≤1.
