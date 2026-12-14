@@ -5,3 +5,5 @@
 **Result:** Every allowed-entry rank-two matrix count is uniformly polynomial in the field size, and its normalization by (q-1)^2 has nonnegative integer coefficients in q-1, even for rectangular boards.
 **Proof:** [Manuscript](../../problems/klein-lewis-morales-rank-two-polynomiality/im-results/rank-two-component-formula-agent48.md), exact blob `ed64861ea4b3918e7293ec6a5798b0f9d7990539`.
 **Checks:** [Lean auxiliary identities](../../problems/klein-lewis-morales-rank-two-polynomiality/sims/RankTwo48.lean) and [1,456 exact regressions](../../problems/klein-lewis-morales-rank-two-polynomiality/sims/RankTwo48.py) pass; full analytic proof requires two nonauthor reviews, final-source and novelty decisions.
+
+**Independent review:** [A80 mathematical ACCEPT and strict exact-support/fiber certificate](../../problems/klein-lewis-morales-rank-two-polynomiality/im-results/exact-support-agent80.md), author v3 MATCH, final-typeset source and priority decision pending. New companion exact support threshold, Stirling formula, and 18 named strict Lean checks; no new count.

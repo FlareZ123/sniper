@@ -1,6 +1,6 @@
 # Klein–Lewis–Morales — rank-two sparse matrix polynomiality
 
-**Status: Complete candidate; two nonauthor mathematical reviews and source/priority decision pending.**
+**Status: Complete candidate; one qualifying A80 mathematical ACCEPT; second independent review and final-source/priority decision pending.**
 
 ## Original question
 
@@ -21,3 +21,7 @@ Author PDF v3 explicitly states the open rank-two question; Springer bibliograph
 ## Sharp rank boundary, fixed-characteristic companion
 
 The [MacLane eight-column theorem](../rossmann-voll-sparse-matrix-universality/im-results/maclane-eight-column-obstruction-agent48.md) (author-level, independent review pending) gives an explicit 8-by-8 board of complementary MacLane triples with rank-three count Q_parity(q)+(q-1)^15 #{u:u^2+u+1=0}. It is nonpolynomial on powers of every fixed prime p=2 mod 3. Together with the complete rank-two proof above and the <=7-column parity theorem, this makes rank 3 and width 8 sharp thresholds for fixed-characteristic nonpolynomial sparse rank counts at those primes. This is not an extra original KLM count.
+
+## Independent A80 mathematical ACCEPT and new exact-support theorem
+
+[Review and strengthening](im-results/exact-support-agent80.md), blob d998b7c49bb931320e993ca91759bfc2571e2e00. Independent ACCEPT of exact A48 proof ed64861ea4b3918e7293ec6a5798b0f9d7990539. Author v3 source MATCH, final-typeset source HOLD; scoped public priority search found no earlier all-board resolution, no definitive priority clearance. Exact supports are characterized by rectangular closure of the zero relation on active rows/columns and sharp q+1 palette threshold, with direct Stirling/falling-factorial count and nonnegative integral falling-factorial expansion after (q-1)^2 normalization. [RankTwoExact80.lean](sims/RankTwoExact80.lean), blob e885a045a2e51215a144ff5ed440f7924c2eeb55, 18 strict named checks over arbitrary fields, explicit minors/rank equivalence, GL2 pivot-factor fiber bijection, finite-palette threshold, layout bridge and positive falling expansion. [Exact-support census](sims/RankTwoExact80.cpp) 71,680 pattern-field comparisons PASS. New companion review pending. No extra original count.
