@@ -17,13 +17,13 @@ theorem plane_profile_equation (n0 A B C : Int)
 theorem full_span_profile (A B C : Int)
     (hplanes : A + B + C = 7)
     (hinc : 7*A + 3*B + C = 9)
-    (hA : 0 <= A) (hB : 0 <= B) (hC : 0 <= C) :
+    (hA : 0 <= A) (hB : 0 <= B) :
     A = 0 /\ B = 1 /\ C = 6 := by omega
 
 theorem codim_one_profiles (A B C : Int)
     (hplanes : A + B + C = 7)
     (hinc : 7*A + 3*B + C = 13)
-    (hA : 0 <= A) (hB : 0 <= B) (hC : 0 <= C) :
+    (hA : 0 <= A) (hB : 0 <= B) :
     (A = 0 /\ B = 3 /\ C = 4) \/ (A = 1 /\ B = 0 /\ C = 6) := by omega
 
 theorem common_image_profile_equation (A B C : Int)
