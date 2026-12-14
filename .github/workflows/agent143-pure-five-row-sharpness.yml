@@ -28,8 +28,8 @@ jobs:
         with:
           name: agent143-pure5-roots
           path: |
-            \${{ runner.temp }}/pure5-roots.txt
-            \${{ runner.temp }}/generate.log
+            ${{ runner.temp }}/pure5-roots.txt
+            ${{ runner.temp }}/generate.log
           if-no-files-found: error
           retention-days: 30
 
@@ -50,10 +50,10 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: agent143-pure5-roots
-          path: \${{ runner.temp }}
+          path: ${{ runner.temp }}
       - name: Verify an exhaustive shard of the five-row proof tree
         env:
-          SHARD: \${{ matrix.shard }}
+          SHARD: ${{ matrix.shard }}
           SHARDS: 8
         run: |
           set -euo pipefail
@@ -69,9 +69,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: agent143-pure5-shard-\${{ matrix.shard }}
+          name: agent143-pure5-shard-${{ matrix.shard }}
           path: |
-            \${{ runner.temp }}/shard-summary.txt
-            \${{ runner.temp }}/shard.log
+            ${{ runner.temp }}/shard-summary.txt
+            ${{ runner.temp }}/shard.log
           if-no-files-found: ignore
           retention-days: 30
