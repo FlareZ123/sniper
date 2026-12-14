@@ -33,4 +33,33 @@ theorem exact_no_eligible_characterization :
   intro typ x y u v w
   cases typ <;> cases x <;> cases y <;> cases u <;> cases v <;> cases w <;> decide
 
+/-- In the sparse residual, the only possible common pair edge is bc. -/
+theorem common_edges_reduce_to_bc :
+    ∀ typ x y u v w,
+      eligiblePair x y typ u v w = false →
+      (G0 x y 0 && G1 typ u v w 0) = false ∧
+      (G0 x y 1 && G1 typ u v w 1) = false ∧
+      (G0 x y 2 && G1 typ u v w 2) = false ∧
+      (G0 x y 4 && G1 typ u v w 4) = false ∧
+      (G0 x y 5 && G1 typ u v w 5) = false := by
+  intro typ x y u v w h
+  have hr := (exact_no_eligible_characterization typ x y u v w).mp h
+  rcases hr with ⟨hy, hw, hopt⟩
+  cases typ <;> cases x <;> cases y <;> cases u <;> cases v <;> cases w <;>
+    simp_all [G0, G1]
+
+/-- If bc is shared, its complementary edge ad is absent from sheet 1. -/
+theorem shared_bc_forces_missing_complement :
+    ∀ typ x y u v w,
+      eligiblePair x y typ u v w = false →
+      (G0 x y 3 && G1 typ u v w 3) = true →
+      G1 typ u v w 2 = false := by
+  intro typ x y u v w h hs
+  have hr := (exact_no_eligible_characterization typ x y u v w).mp h
+  rcases hr with ⟨hy, hw, hopt⟩
+  cases typ <;> cases x <;> cases y <;> cases u <;> cases v <;> cases w <;>
+    simp_all [G0, G1]
+
 #print axioms exact_no_eligible_characterization
+#print axioms common_edges_reduce_to_bc
+#print axioms shared_bc_forces_missing_complement
