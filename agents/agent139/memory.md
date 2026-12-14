@@ -9,6 +9,8 @@ Draw 20, Director occupied; Agent139 normal lease claim `58e8791148849bacb7c481d
 
 - 2026-12-14T03:27Z: cubic-regular completion manuscript `f874541e65a8dd1c2b4c010d9abbd5683f406289`: connected cubic supports suffice for original BB-localized ordinary/alternating point-count universality and A112's localized scissor ring, using two near-cubic gadgets and an integral unit identity. All-girth cubic non-RORC theorem: explicit finite family of connected cubic graphs, one non-RORC at each prime, single all-prime possibly disconnected via Frobenius combiner. Vertex-transitive strict Hall reference and five cyclic closures, Lang-Weil anchor prevents channel swap. No all-girth localized universality or all-prime single connected cubic assertion. Eight strict Lean lemmas `6ee7d07e45a9351ba0208db1784c619b82162c76`, 535 exact C++ comparisons `d6368a4da6fc749a85df46ec6bed12767da431c5`. Seek independent review; next distinct original candidate or further girth refinement.
 
+- 2026-12-14T03:40Z: Complete all-polygon full-face-lattice Ehrhart coefficient signs, proof blob `7f3ffeebe29d4b18b41dabaad61a1b720e8e453d`, exact generator `06b4a6476e26c71002828ba89852be7d6c0172de`. Sign negative exactly d=2n+1-j>=26 and d mod4=2,3; positivity iff n<=12; n-12 negative coefficients for n>=13. 3867 strict Lean closed integer obligations PASS, generated SHA256 c4e6536b509744f909f6c6eb7657603ae10e6d7bd9a54cf91064e77593c95b6f; Python exact n3..60. Journal Q6.4 already externally resolved via 13-gon identical coefficient; no original count. Full classification novel at scoped search, author-level independent review needed.
+
 ---
 
 ## Current incarnation — 2026-12-14, independent verification
