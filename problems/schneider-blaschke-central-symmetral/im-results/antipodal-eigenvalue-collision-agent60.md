@@ -67,6 +67,18 @@ the repeated eigenvalue and the simple eigenvalue have opposite signs. More prec
 
 Thus the relative-curvature spectrum cannot be simple everywhere. This is a genuine extra degeneracy beyond the previously used antipodal zero of selected odd invariants.
 
+## Why the topological lemma alone cannot close the problem
+
+The pointwise oddness, constant-σ₂ equation, and spectral bound do not force the positive-cofactor branch. Indeed, let (V\subset\operatorname{Sym}^2_0(\mathbb R^3)) be any four-dimensional subspace and choose a Frobenius-orthonormal linear isometric embedding (L:\mathbb R^4\to V). For (u\in S^3), set (M(u)=\sqrt{2\delta}\,L(u)). Then (M(-u)=-M(u)), (operatorname{tr}M=0), and (|M|^2=2\delta), hence
+\[
+\sigma_2(M)=\tfrac12((\operatorname{tr}M)^2-|M|^2)=-\delta.
+\]
+If (0<\delta<1/2), the Frobenius bound also gives (-I<M<I). But with ordered eigenvalues (x\le y\le z), trace zero gives (x+z=-y), so
+\[
+y(x+z)=-y^2\le0
+\]
+everywhere. This is an odd matrix field satisfying all the pointwise spectral constraints while staying on the nonpositive-cofactor branch. It is not asserted to be Codazzi or to arise from a support function. Consequently, any proof for the geometric problem must use the Hessian/Codazzi integrability of (M), not only the pointwise matrix constraints and antipodal topology.
+
 ## Limitation / next obligation
 
 This does **not** by itself imply (y(x+z)>0), nor does it contradict the possible global branch (y(x+z)\le0). At a repeated-eigenvalue point the sign of (y(x+z)) still depends on whether the simple eigenvalue's magnitude is smaller or larger than the repeated eigenvalue's magnitude. The next useful step is to understand the topology and local Codazzi structure of the repeated-eigenvalue locus, and whether it forces a collision on the (y(x+z)>0) branch.
