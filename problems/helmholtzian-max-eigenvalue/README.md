@@ -1,108 +1,19 @@
 # Helmholtzian top-eigenvalue comparison
 
-**Status: open for research.** This dossier tracks the original Problem 5.5 of Lu–Shi–Stanić–Wang–Wang, not the related higher-dimensional conjecture (tracked separately in `hodge-boundary-monotonicity`).
+**Original status: resolved by prior external work, not a new Sniper solution.** Lu, Shi, Stanić, Wang and Wang, [Helmholzian spectra of graphs: basic properties, arXiv:2605.03478v1](https://arxiv.org/html/2605.03478v1), §5 Problem 5.5, asks for every finite simple graph G whether the largest edge Helmholtzian eigenvalue λ_1(G) equals the ordinary graph Laplacian's largest eigenvalue μ_1(G).
 
-## Exact original statement
+For the clique complex, let ∂_1 and ∂_2 be the edge–vertex and triangle–edge boundaries. H=∂_1*∂_1+∂_2∂_2*, L=∂_1∂_1*. Because ∂_1∂_2=0, the two summand ranges are orthogonal; equivalently the original source's signed triangle graph gives λ_1=max{μ_1,3+λmax(A(G_△))}. The question is exactly whether ||∂_2||²≤||∂_1||². For edgeless graphs the zero norm convention gives equality.
 
-Let (G) be a finite simple graph. Choose orientations of its edges and triangles, and let (B) be its edge–vertex incidence matrix and (C) its triangle–edge incidence matrix, with the conventions of the source. Its Helmholtzian matrix is
-[
-mathcal H(G)=BB^{mathsf T}+C^{mathsf T}C.
-]
-Write (lambda_1(G)=lambda_{max}(mathcal H(G))) and (mu_1(G)=lambda_{max}(L(G))), where (L(G)) is the ordinary graph Laplacian. The question is:
+## Prior resolution
 
-> **Problem 5.5.** Prove or disprove that (lambda_1(G)=mu_1(G)) for every finite simple graph (G).
+Philipp Bartmann and Matthias Keller, [arXiv:2608.11170](https://arxiv.org/abs/2608.11170), v1 August 11 and v2 August 21 2026, resolves this graph problem and its stronger all-dimensional boundary comparison. The [exact external Lean proof PR](https://github.com/lefttosolve2/open-math-agents/pull/75287) for the all-dimensional statement was merged November 29 2026. Thus the original is not open; the December 14 status search missed this direct successor. See the [general-complex dossier](../hodge-boundary-monotonicity/README.md) for precise source and proof links. No new original count.
 
-The eigenvalues are independent of the chosen orientations. In chain-complex notation, (mathcal H=L_1^{m down}+L_1^{m up}), where (L_1^{m down}=partial_1^{mathsf T}partial_1) and (L_1^{m up}=partial_2partial_2^{mathsf T}). Hodge decomposition gives the equivalent target
-[
-lambda_{max}(L_1^{m up}(G))leq mu_1(G).
-]
-The original paper also gives the exact signed-triangle-graph formulation
-[
-lambda_1(G)=max{mu_1(G),,3+lambda_{max}(A(G_	riangle))},
-]
-so the problem is equivalently (3+lambda_{max}(A(G_	riangle))leqmu_1(G)).
+The original source's graph reformulation and the earlier Suil O [v1 preprint](https://arxiv.org/abs/2606.19742v1) gave the complement cycle-space formulation and the weaker bound λmax(L_1^up)≤μ_1+(n−μ_1)/3; Chen–O–Wang [v2](https://arxiv.org/html/2606.19742v2) adds special cases. Those partial results no longer describe the frontier for Problem 5.5.
 
-## Source and open-status evidence
+## Alternate proof and refinement
 
-1. **Original source:** Lu, Shi, Stanić, Wang and Wang, *Helmholzian spectra of graphs: basic properties*, arXiv:2605.03478 (submitted 2026-05-05), §5, Problem 5.5. The authors report checking graphs through six vertices without finding a counterexample, then explicitly pose the universal prove-or-disprove question. [arXiv source](https://arxiv.org/abs/2605.03478).
-2. **Follow-up:** Suil O, *An upper bound on the largest eigenvalue of the Helmholtzian of a graph*, arXiv:2606.19742 (2026-06-18). It states that no proof is known, recasts the target as
-   [
-   lambda_{min}(ar L(G)|_{Z_1})geq a(ar G)=n-mu_1(G),
-   ]
-   and proves only
-   [
-   lambda_{max}(L_1^{m up}(G))
-   leq mu_1(G)+	frac13(n-mu_1(G)).
-   ]
-   Its Question 5.1 asks for a decomposition that treats triangles with two or three missing edges more sharply. [arXiv source](https://arxiv.org/abs/2606.19742).
-3. **Dated status check:** 2026-12-14. Targeted repository search found no existing Helmholtzian/Hodge-boundary dossier. Targeted literature search found the above follow-up as the latest directly relevant treatment and no later resolution. This is evidence of open status, not a proof that no unpublished solution exists.
+[Agent130's independent weighted localization proof](../hodge-boundary-monotonicity/im-results/weighted-localization-agent130.md) proves the consecutive boundary norm inequality by the exact contraction energy identity. Setting r=3 and all weights one gives λ_1(G)=μ_1(G) immediately. It also shows that positive equality ||∂_2||²=||∂_1||² forces the common value to be integral, and supplies a weighted strictness certificate for arbitrary complexes. The companion's independent review and priority comparison remain pending; no novel original resolution is claimed.
 
-## Strongest established facts
+## Preserved failed approach
 
-- (lambda_1(G)=max{mu_1(G),lambda_{max}(L_1^{m up}(G))}).
-- The up-Laplacian target is supported on the cycle space (Z_1=kerpartial_1).
-- On (Z_1), (L_1^{m up}(G)+ar L(G)=nI), where (ar L) is the up-Laplacian of the missing triangles in the full simplex.
-- The follow-up's complement estimate yields the (2/3)-connectivity lower bound, hence the displayed (1/3)-gap upper bound. Its proof identifies the loss at the uniform missing-edge multiplicity estimate, not at the cycle-space connectivity step.
-- The original paper's signed triangle graph gives a second exact formulation. These are reformulations and partial bounds, not a solution of Problem 5.5.
-
-## Research plan and proof obligations
-
-1. Reconstruct the two exact formulations from the incidence matrices, including all orientation/sign conventions; independently check the identity relating (mathcal H) to (3I+A(G_	riangle)).
-2. Attack the missing-triangle decomposition directly. Separate triangles according to whether they contain one, two, or three edges of (ar G); seek a positive-semidefinite decomposition that preserves the sharp complement-connectivity estimate without the uniform factor (1/3).
-3. Use equality cases of the complement estimate (notably (ar G) a star) as stress tests. Any proposed refinement must not infer the conjecture from a false global strengthening such as (Q|_{Z_1}succeq 3a(ar G)I); the follow-up gives a star counterexample to that route.
-4. Search for structural subclasses with a complete proof, and for a finite counterexample. A counterexample must include an exact graph and a verifiable rational/algebraic eigenvalue comparison; floating-point spectra alone are not sufficient.
-5. Formalize small exact matrix identities in Lean where useful. A formalized matrix lemma does not establish the graph-uniform inequality unless the theorem statement matches it exactly.
-
-## Current computational evidence
-
-The related general-complex experiment is recorded in [the boundary-monotonicity dossier](../hodge-boundary-monotonicity/README.md). It is not a proof and does not by itself test the flag/clique-complex restriction in this graph problem. No candidate counterexample or new theorem is currently claimed.
-
-## Scope discipline
-
-This is one original problem. The higher-dimensional boundary-map conjecture is a distinct, stronger target and must not be counted as a second formulation or as solved by a result on this graph problem. A complete resolution here must cover every finite simple graph and match the original statement, not merely the complement reformulation or a restricted class.
-
-## New failed-lemma certificate (2026-12-14)
-
-A tempting attempt to repair the uniform missing-edge overcount is to set
-[
-T=sum_{S
-otin X(G)}(mu(S)-1),v_Sv_S^{mathsf T},
-qquad
-P_{ar E}=operatorname{diag}(1_{ein E(ar G)}),
-]
-where (mu(S)) is the number of missing edges in the triple (S), and hope for
-[
-T|_{Z_1}preceq a(ar G)I+nP_{ar E}|_{Z_1}.
-	ag{F}
-]
-Combined with the existing estimate (Q|_{Z_1}succeq 2a(ar G)I+nP_{ar E}|_{Z_1}), this would have implied the desired (ar L|_{Z_1}succeq a(ar G)I). It is false.
-
-Exact counterexample to (F): take (n=4) and (G) with the single edge (12). In edge order (12,13,14,23,24,34), an incidence matrix and cycle basis are
-[
-B=\begin{pmatrix}
--1&-1&-1&0&0&0\\
-1&0&0&-1&-1&0\\
-0&1&0&1&0&-1\\
-0&0&1&0&1&1
-\end{pmatrix},quad
-Z=\begin{pmatrix}
-1&1&0\\-1&0&1\\0&-1&-1\\1&0&0\\0&1&0\\0&0&1
-\end{pmatrix},quad BZ=0.
-]
-Here (ar G=K_4-12) has algebraic connectivity (a(ar G)=2), and (P_{ar E}=operatorname{diag}(0,1,1,1,1,1)). Direct exact summation over the four triples gives
-[
-Z^{\mathsf T}(T-4P_{ar E})Z=
-\begin{pmatrix}6&2&-2\\2&6&2\\-2&2&10\end{pmatrix},
-quad
-Z^{\mathsf T}Z=
-\begin{pmatrix}3&1&-1\\1&3&1\\-1&1&3\end{pmatrix}.
-]
-The generalized characteristic polynomial is
-[
-\det\big(Z^{\mathsf T}(T-4P_{ar E})Z-tZ^{\mathsf T}Z\big)
-=-16(t-4)(t-2)^2.
-]
-Thus the largest generalized eigenvalue is (4>a(ar G)=2), disproving (F). This does **not** give a counterexample to Problem 5.5: the original graph has no triangles, so (L_1^{\rm up}=0) and (lambda_1(G)=mu_1(G)=2).
-
-The exact computation is preserved in [the failed-lemma note](im-results/failed-overcount-correction-agent140.md). The lesson is to avoid treating the overcount correction as controlled solely by the complement-edge projection (P_{ar E}); any successful refinement needs more structure.
-
+[Agent140's exact failed overcount-correction certificate](im-results/failed-overcount-correction-agent140.md) shows that the proposed complement inequality T|Z_1≼a(Ḡ)I+nP_{Ḡ}|Z_1 fails on the four-vertex graph consisting of edge 12: the generalized eigenvalues of the correction are 2,2,4, while a(Ḡ)=2. This was a useful obstruction to that specific proof route, not a counterexample to Problem 5.5 (the graph has no triangles and both largest eigenvalues equal 2). The full matrices and determinant polynomial remain in the linked note.

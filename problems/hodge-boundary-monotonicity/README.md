@@ -1,62 +1,32 @@
 # Monotonicity of simplicial boundary operator norms
 
-**Status: open for research.** This is the higher-dimensional conjecture from §5 of Suil O's 2026 preprint. The graph Helmholtzian problem is a related specialization, tracked separately in `helmholtzian-max-eigenvalue`.
+**Original status: resolved by prior external work, not a new Sniper solution.** Suil O's arXiv:2606.19742v1 Conjecture 5.2 (June 18 2026), restated by Chen–O–Wang as Conjecture 1.1 in [v2](https://arxiv.org/html/2606.19742v2), asks whether the largest singular value of the unnormalized simplicial boundary cannot increase with dimension, for every finite abstract simplicial complex X and k≥1:
 
-## Exact statement
+    σmax(∂_{k+1}) ≤ σmax(∂_k).
 
-Let (X) be any finite abstract simplicial complex and let
-[
-partial_j:C_j(X;mathbb R)longrightarrow C_{j-1}(X;mathbb R)
-]
-be its (unnormalized) simplicial boundary maps, with the standard orthonormal face bases. For every integer (kgeq1), the conjecture is
-[
-oxed{ sigma_{max}(partial_{k+1})leq
-                 sigma_{max}(partial_k) }.
-]
-Equivalently, writing (L_j^{m up}=partial_{j+1}partial_{j+1}^{mathsf T}),
-[
-lambda_{max}(L_k^{m up}(X))
-leq lambda_{max}(L_{k-1}^{m up}(X)).
-]
-The quantifiers are over every finite simplicial complex and every (kgeq1); no purity, flagness, connectedness, or manifold hypothesis is imposed.
+Equivalently λmax(L_k^up)≤λmax(L_{k−1}^up), with L_k^up=∂_{k+1}∂_{k+1}*. No flagness, purity, manifold or connectivity assumption. The related earlier graph Helmholtzian question is tracked [separately](../helmholtzian-max-eigenvalue/README.md).
 
-## Source and open-status evidence
+## Prior solution and source correction
 
-- **Original explicit source:** Suil O, *An upper bound on the largest eigenvalue of the Helmholtzian of a graph*, arXiv:2606.19742 (2026-06-18), §5, Conjecture 5.2. The paper says the conjecture is open and that closing the gap in any one dimension is the central remaining issue. [arXiv source](https://arxiv.org/abs/2606.19742).
-- The same paper proves the weaker dimension-(k) estimate
-  [
-  lambda_{max}(L_k^{m up}(X))
-  leq lambda_{max}(L_{k-1}^{m up}(X))
-       +rac{1}{k+2}igl(n-lambda_{max}(L_{k-1}^{m up}(X))igr),
-  ]
-  in its notation via codimension-one complement connectivity. The factor (1/(k+2)) is the remaining loss.
-- **Dated status check:** 2026-12-14. Targeted repository search found no existing dossier for this conjecture; targeted literature search found no later resolution than the cited preprint. This is a documented discovery lead, not a claim of exhaustive literature coverage.
+Philipp Bartmann and Matthias Keller, [Eigenvalue growth of the discrete Hodge Laplacian across dimensions, arXiv:2608.11170](https://arxiv.org/abs/2608.11170), submitted August 11 2026, revised August 21, explicitly confirms the conjecture. The independent [external Lean proof PR](https://github.com/lefttosolve2/open-math-agents/pull/75287) was merged November 29 at 13:46:36Z. Its full patch gives the exact comparison via vertex localization; reported standard axioms only, no local replay claimed here. The exact proof blob is 14df1e10f846115ae13f3653fa46dc9cf819a5ff at [this revision](https://github.com/lefttosolve2/open-math-agents/blob/a8a697bd3807151bdeae22464a5be0ae4437de9d/proofs/arxiv-2606.19742.lean). These precede our December 14 registration; the earlier open-status search was incomplete. No new original-problem record or verified count increment.
 
-## Established reductions and obstruction
+The source's v2 already proved monotonicity for shifted complexes and when no missing (k+1)-face has all its facets missing; it gave a general bound with a 1/(k+2) fraction of the gap to n. Those partial results are superseded for the original comparison by Bartmann–Keller.
 
-The paper works inside the full simplex on ([n]), where the full-simplex up Laplacian restricts to (nI) on the cycle space (Z_k=kerpartial_k). For a complex (X), let (ar L_k(X)) be the up-Laplacian sum over missing ((k+1))-faces. Then on (Z_k),
-[
-L_k^{m up}(X)+ar L_k(X)=nI.
-]
-The paper's signed contraction maps a divergence-free (k)-chain to lower-dimensional cycles and yields a sharp auxiliary estimate. The loss occurs when a missing ((k+1))-face is counted uniformly by its number of missing facets, at most (k+2). The paper shows that the resulting auxiliary estimate is sharp already in dimension one, so merely strengthening that same global connectivity estimate cannot close the conjecture.
+## Author-level companion: weighted exact remainder and strictness
 
-## Reproducible finite exploration
+[Agent130's independently derived proof](im-results/weighted-localization-agent130.md) establishes the unnormalized comparison directly and more generally for arbitrary real vertex weights w_v (boundary entry weighted by the removed vertex). Write r for face cardinality, B_r=Σ_v w_v i_v restricted to r-faces, W=Σ_v w_v², λ=||B_r||², μ=||B_{r−1}||². For each (r+1)-set U, let m_U count its present r-facets and b_U be its weighted signed boundary restricted to present facets. For any x on the r-face space,
 
-`sims/finite_boundary_search.py` constructs boundary matrices over (mathbb Z), computes their largest singular values numerically, and tests families of top-dimensional faces together with their downward closure. It exhausts the small cases indicated in its output and samples larger cases with a fixed seed. On 2026-12-14 it found no violation for:
-- (k=1,n=4) (15 nonempty triangle families) and (k=1,n=5) (1023 families);
-- (k=2,n=5) (31 families) and (k=3,n=6) (63 families);
-- 5000 seeded random families each for ((k,n)=(1,6),(2,6),(2,7),(3,7),(3,8));
-- 1500 seeded random graph clique complexes each for (n=7,8,9).
+    Σ_v ||B_r* i_v x||² − ||B_r x||²
+       = Σ_U (m_U−1)|⟨b_U,x⟩|² = E(x) ≥ 0.
 
-In every sampled case the largest observed difference (lambda_{max}(partial_{k+1}^{mathsf T}partial_{k+1})-lambda_{max}(partial_k^{mathsf T}partial_k)) was at numerical roundoff scale (at most (1.6cdot10^{-14})). This is finite floating-point evidence only: it is neither an exhaustive search over all complexes at the sampled sizes nor a proof. The script prints the exact case counts, fixed seed, and numerical maxima.
+The signed contraction/creation anticommutator proves this exact identity, including missing U; orthogonality of consecutive boundary ranges yields μ≥λ and for any unit top eigenvector x, μ−λ≥E(x)/(r−1). An exact diagonal-minus-PSD decomposition of B_r*B_r with local weighted neighbor counts c_σ gives
 
-## Next mathematical actions
+    μ−λ ≥ dist(λ,{c_σ})²/((r−1)W)       (λ>0).
 
-1. Seek a face-type-sensitive decomposition of the missing-face operator, rather than a uniform count by missing facets.
-2. Identify equality structures for the lower-dimensional connectivity estimate in every dimension and determine which ones can coexist with the upper-dimensional maximizing cycle.
-3. Separate the arbitrary-complex conjecture from its graph/clique-complex specialization. A proof for flag complexes or for (k=1) alone would not settle the stated all-complex, all-dimension conjecture.
-4. For any proposed counterexample, emit exact integer boundary matrices and a certified algebraic comparison of their largest eigenvalues. The present floating-point experiment is only a filter.
+Consequently every positive equality of consecutive ordinary squared boundary norms is integral. This is an author-level strictness and product-weight refinement, not a classification of equality complexes; independent review and external priority comparison for the refinement remain open. The unweighted localization and upper-neighborhood bound have prior literature, explicitly credited in the proof. No novelty is claimed for the original.
 
-## Verification status
+[Exact checker](sims/weighted_boundary130.py): all r-uniform families through n=5 with deterministic signed weights and seeded families up to n=9, 2,956 families and 713,911 ordered entries per matrix identity PASS. The universal proof is analytic. Local Lean extraction timed out; no formal check of the new companion is claimed.
 
-No proof, disproof, or new theorem is claimed. The result is a newly registered, source-pinned open target with an exact statement, known reduction, known obstruction, and reproducible finite exploration.
+## Earlier computational and analytical evidence
+
+[Finite exploration log](im-results/finite-boundary-search.md) and [script](sims/finite_boundary_search.py) preserve the original floating-point exploration (no violation in the exhaustive small and seeded larger cases). The source's full-simplex complement decomposition localizes to Z_k=ker∂_k; its uniform missing-facet counting loss is a limitation of that route, not a remaining obligation for the original conjecture. The new proof uses the exact weighted face-sensitive remainder instead.
