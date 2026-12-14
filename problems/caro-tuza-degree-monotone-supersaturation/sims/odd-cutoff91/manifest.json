@@ -1,5 +1,5 @@
 {
-  "scope": "k>=200 candidate; exact scalar certificates, analytic graph bridge",
+  "scope": "k>=90 candidate; exact scalar certificates, literal graph counting bridge, analytic full theorem",
   "files": {
     "ConvexConcentration91.audit.json": {
       "bytes": 6324,
@@ -21,15 +21,70 @@
       "sha256": "60793ab41957d43e222b75e8c0ad118988115835f89da2996ed31088349ca426",
       "git_blob": "7d9442ae6cd3fae8952161b1a8b030a289d33399"
     },
+    "DegreeMonotonePath91.audit.json": {
+      "bytes": 870,
+      "sha256": "71627100bfb6be03f00b9127469e513514dab7bd88c4c11d200baafcd9110cb7",
+      "git_blob": "b51df801533fd6882281e52b1340cf02013ed808"
+    },
+    "DegreeMonotonePath91.compile.log": {
+      "bytes": 806,
+      "sha256": "1d3db3d67b5c8983505d7e551f556bc53de44076702ab2efa92f748cb6a2ae0d",
+      "git_blob": "562ca5444c13b68a94ec5dd886d0b8dd4eb381fc"
+    },
+    "DegreeMonotonePath91.kernel.log": {
+      "bytes": 31,
+      "sha256": "b9204905af05a99288f7cdc4520932f8fdf0184f55ca0133aba4b29c6ba37f0b",
+      "git_blob": "5b09a25604f7394890f6c9b1184479c6bcbb473b"
+    },
+    "DegreeMonotonePath91.lean": {
+      "bytes": 12589,
+      "sha256": "a5f6b87efefb11c882c4b59fed3fd9b9165fd86ea03a40186d5bf003fe480922",
+      "git_blob": "9d1d39317c39f0329faf90719f90bcccd0ad1b34"
+    },
+    "JointCharge91.lean": {
+      "bytes": 4864,
+      "sha256": "f2b8686a3824d823c309003d9f74c85d4298a1145dab1c3b031400db02c34511",
+      "git_blob": "ef46699dce340083ec2ad4eac68e82b79e52edef"
+    },
     "README.md": {
-      "bytes": 2515,
-      "sha256": "9efedba5456021a2ae0a45f867999168d6ad35de52e57137309e026437451907",
-      "git_blob": "34fff7998e9e52caf3b81642fe3c506bae74171a"
+      "bytes": 6147,
+      "sha256": "2ca1a2b197c306ed706f20a1755abe52166543c94bb89ae370b478aec3cf9cb8",
+      "git_blob": "405f39036f5ae710c9b5c0157456f0f0fb421a14"
     },
     "conditional250.json": {
       "bytes": 873,
       "sha256": "6b5fa8593fd1f069a3c9689aeced5087cceb2f3ff067c49a2ebf625b9fde71aa",
       "git_blob": "53377601adde609be4edb2400ece1cd960e9e442"
+    },
+    "harmonic140-result.json": {
+      "bytes": 159,
+      "sha256": "916a2fab90a345543927230bfacdc375f06a23e6fa3e725a29a841324cf7d59d",
+      "git_blob": "b15d4910c9d806d3f646f7c58d3f81f21c3719be"
+    },
+    "harmonic140_agent91.py": {
+      "bytes": 5816,
+      "sha256": "acf9a6eb548703636f5a2573050eec6bc4d6a0c8e35616b7ae8bb395621cf614",
+      "git_blob": "8d76c00e176deafe96683532fb5c2480e8150748"
+    },
+    "harmonic90-result.json": {
+      "bytes": 156,
+      "sha256": "af3e4e005ad583312b4a11d77d94a97eaba2ceb223c420e3a720dc62ce2621bc",
+      "git_blob": "b5d6c529675e4f5e70590a3fc0c9f3ee2e453893"
+    },
+    "harmonic90_agent91.py": {
+      "bytes": 11179,
+      "sha256": "49a33f4ddfd0cc28fe6b4b6457cff23e41ecaadd9af76ee32435e67d8d0ae1cc",
+      "git_blob": "fb8ea063399d50b15ab3c957b064ea34ad6a16e7"
+    },
+    "joint-charge-compile.log": {
+      "bytes": 464,
+      "sha256": "a697348f188ae836f5368b9b3eb22294d7ba008a3370bfa1e669269af88484c5",
+      "git_blob": "13634b1921af75fe55438ae054de5f718950b714"
+    },
+    "joint-charge-kernel-replay.log": {
+      "bytes": 24,
+      "sha256": "cb1ca117d93d455f8b606d972f59fac74056e379af5b861728646afbc36c03f2",
+      "git_blob": "03d5144c9c36055a9222a4584f254ca16fcda415"
     },
     "python-verification.txt": {
       "bytes": 995,
