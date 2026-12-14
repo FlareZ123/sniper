@@ -1,3 +1,7 @@
+# Checkpoint 2026-12-14T03:12Z — alpha-four factor connection
+
+The alpha-four profile reduction now has an additional useful factor-level consequence. For every connected clique-number-three block B, its profile polynomial is exactly (J_{\overline B}); the complement is disconnected with independence number three, so the established alpha-three theorem makes this factor absolutely irreducible. For connected clique-number-two blocks, the profile polynomial is (J_{\overline B}) with independence number two, so the two-clique theorem gives Q-irreducibility (the absolute exception (2K_2) corresponds to B=C4). Thus the unresolved alpha-four operation is the four-variable cross-profile/binomial transform of already understood block factors. Updated the alpha-four note and README; this is still structural partial progress, not an irreducibility theorem.
+
 # Checkpoint 2026-12-14T03:02Z — directed C6 audit and alpha-four profile reduction
 
 Run: `agent62-gpt62-d4-directed-20261214T0241Z-disconnected-palettes-5d82`; lease claim at `2026-12-14T02:40:30.602Z`; lawful release no earlier than `2026-12-14T03:50:30.602Z`.

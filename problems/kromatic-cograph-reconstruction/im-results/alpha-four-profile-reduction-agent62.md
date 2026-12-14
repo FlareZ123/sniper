@@ -44,6 +44,8 @@ z_2^{e_1+e_2+m_1m_2}
 z_3^{m_1e_2+e_1m_2}
 z_4^{e_1e_2}.
 ]
+Each connected component (B) of (F) has profile polynomial (P_B(U,V)=J_{\overline B}(U,V)). Since (\overline B) is a disconnected cograph with independence number at most two, the two-clique theorem makes these factors irreducible over \\(\mathbb Q\\); the known absolute exception (2K_2) occurs exactly when (B=C_4). Thus the marginal (P_F) is a product of known Q-irreducible block polynomials, with only the cross-profile convolution still unresolved.
+
 Each marginal profile polynomial is explicit:
 [
 P_F(U,V)=\sum_{T\subseteq V(F)}U^{|T|}V^{e(F[T])}
@@ -74,7 +76,7 @@ For (H=G_3\vee I_s), where (G_3) is a cograph with clique number three, write ((
 J_D=\sum_{r=0}^s\binom sr\sum_{T\subseteq V(G_3)}
 z_1^{r+m}z_2^{rm+e}z_3^{re+t}z_4^{rt}.
 ]
-If (G_3) is disconnected, its profile polynomial factors over its connected components because clique counts add across disjoint union; each clique-number-three connected component has the preceding (I_a\vee F) form.
+If (G_3) is disconnected, its profile polynomial factors over its connected components because clique counts add across disjoint union; each clique-number-three connected component has the preceding (I_a\vee F) form. Every connected clique-number-three block (B) has (\overline B) disconnected with independence number three, and (P_B=J_{\overline B}); the already established alpha-three theorem therefore makes (P_B) absolutely irreducible. Hence the profile polynomial of (G_3) is a product of known absolutely irreducible block factors. The remaining difficulty is the binomial transform coupling these factors to the independent-set part (I_s), not the irreducibility of the individual blocks.
 
 ## 4. Why the old alpha-three face does not lift verbatim
 
