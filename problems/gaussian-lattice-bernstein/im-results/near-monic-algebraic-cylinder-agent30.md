@@ -186,6 +186,20 @@ The first relation is analytic over \(x\); the second is monic in \(b_2\) but de
 
 This is an algebraic reduction of the coupled triangular system to the coordinatewise analytic theorem, not an additional analytic estimate. The essential analytic input remains the bounded functional calculus and the parent shared-profile proof.
 
+## Finite-free analytic support algebras: the reusable criterion
+
+The triangular construction is one sufficient way to obtain a finite free algebra, but the reduction only needs the following abstract structure. Let \(\mathcal A=\mathcal A_p(C_*)\). Suppose there is a commutative \(\mathcal A\)-algebra \(\mathcal M\), free of fixed finite rank \(N\), with distinguished elements \(y_1,\ldots,y_q\). For each \(j\), multiplication by \(y_j\) has an \(N\times N\) matrix \(M_j\) over \(\mathcal A\), with all entries uniformly bounded in \(\mathcal A\). Suppose each support point \( (x_i,b_i)\) induces an evaluation homomorphism \(\phi_i:\mathcal M\to\mathbb C\) that evaluates coefficients at \(x_i\) and sends \(y_j\) to \(b_{ij}\).
+
+The characteristic polynomial
+\[
+ \chi_j(x,Y)=\det(YI-M_j)\in\mathcal A[Y]
+\]
+is monic of degree \(N\), and its coefficients have uniformly bounded \(\mathcal A\)-quasi-norms (the determinant is a finite sum of finite products). Cayley--Hamilton gives \(\chi_j(M_j)=0\); applying this to \(1\in\mathcal M\) gives \(\chi_j(x,y_j)=0\). Evaluating at every support point yields \(\chi_j(x_i,b_{ij})=0\). Thus every coordinate has a separate monic analytic relation, and the analytic coefficient theorem applies.
+
+A monic Gröbner basis with a finite standard-monomial set is another sufficient certificate: the quotient is free over \(\mathcal A\) on the standard monomials, and each multiplication table is obtained by finitely many monic normal-form reductions. With fixed leading monomials, bounded degrees, and bounded coefficient-algebra norms, these finite tables have uniformly bounded entries. The triangular system above is a particularly transparent instance.
+
+No reducedness or simple-root condition is required. The argument works for nonreduced fibers, repeated roots, and branch crossings because it uses the multiplication operators and Cayley--Hamilton rather than diagonalizing branches. This finite-free formulation is the natural algebraic interface between coupled support geometry and the analytic Gaussian profile theorem.
+
 **A genuinely non-algebraic example.** In dimension two, take
 \[
  b_i=e^{x_i/2},\qquad x_i=a_i/(R+L).
