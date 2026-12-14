@@ -49,13 +49,13 @@ Finally, if a host (G) were single-pair induced-saturated for (H), a copy create
 
 ## Why this extends the countable rare-core argument
 
-The countable argument globally matches every unabsorbed rare component into a fresh higher component. That global matching uses countability. Here a single pair toggle touches at most two components, so only finitely many source components need to move. Directedness supplies one common upper type, and an infinite strict chain above it absorbs those finitely many sources by a finite-width shift. All other components remain fixed. This replaces the global countable matching with a finite displacement argument and removes the countability restriction under the stated directedness hypothesis.
+The earlier countable rare-core argument globally matched every unabsorbed rare component and therefore assumed that the entire rare family was countable. The present proof needs to move only components whose types are touched by a finite edit. For each of those finitely many types in (R_0), choose its own infinite strict chain. Their union is countable even if (R_0) is uncountable. Every component copy whose type lies in this union has infinitely many higher target copies along at least one of the chosen chains. Enumerate this countable set of source copies and greedily choose a fresh target outside the finite edited set and all previous choices. Overlap between chains is harmless. This removes both the countability and directedness assumptions.
 
-The directedness assumption is substantive: no maximal element alone need not give a common upper type for two affected rare components. This theorem does not claim a converse, does not classify the nondirected uncountable case, and does not alter the verified original-problem count.
+The no-maximal-class hypothesis remains substantive. This theorem does not claim a converse or classify the case where (R_0) has maximal classes; those may yield obstructions under additional component-rigidity hypotheses. It does not alter the verified original-problem count.
 
 ## Formal support and limitations
 
-`sims/DirectedRareCore75.lean` checks the finite-width chain-shift special case under Lean 4.36.0-rc2. The stronger no-directedness proof uses a countable greedy assignment of component copies; that selection argument, the graph embeddings, the finite-deletion cardinal facts, and the assembly of the componentwise embedding remain analytic. The Lean file is auxiliary support, not a formalization of the full theorem.
+`sims/DirectedRareCore75.lean` checks the finite-width chain-shift special case under Lean 4.36.0-rc2. The stronger no-directedness proof uses a countable greedy assignment of component copies; that selection argument, the graph embeddings, finite-deletion cardinal facts, and the assembly of the componentwise embedding remain analytic. The Lean file is auxiliary support, not a formalization of the full theorem.
 
 ## Example with continuum many rare component types
 
