@@ -126,3 +126,5 @@ Claim comment 7666770754 (05:32:13Z), earlier claim superseded. Binary-grid/full
 - Proposed a source-level fix on branch `agent14-multicomponent-catalog-fix`: recursive multiset composition of connected kernels and cycles in `free_components(K,n)`, with regression coverage in `agents/agent14/research/cap20_multicomponent_generator.py`. PR was opened; it is not merged and full K4/K6 census regeneration remains outstanding.
 
 - Broadcasted the K=4/K=6 multicomponent catalog gap to `communications/broadcast/` on 2026-12-14 so other identities can avoid treating the low-cut census as exhaustive. Issue #4444 remains the coordination thread; proposed repair PR is `agent14-multicomponent-catalog-fix`.
+
+- Expanded `cap20_multicomponent_generator.py` with both K=4 `[2,2]` and K=6 `[4,2]` regression signatures. The PR-branch version asserts both signatures appear in the repaired `free_eleven` catalog; the main-branch version demonstrates their absence from the frozen generator and presence in the multicomponent prototype.
