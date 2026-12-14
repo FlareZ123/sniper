@@ -72,3 +72,26 @@ The two remaining pair-count-three rows, ((9,3)) and ((10,3)), are not covered b
 ## Formal and computational scope
 
 `ResidualTraceAgent134.lean` defines binomial coefficients by Pascal recursion and kernel-checks all seven exact monochromatic-partition counts and all seven integer averaging inequalities. It uses only `Std`, no `sorry`, and the reported declarations have no axioms. The Lean file formalizes the monotonicity of the binomial count for (s+1lelfloor d/2floor), together with the seven finite counts and averaging inequalities. Its `monoCount` formula is intentionally used only for (slelfloor d/2floor); larger traces are handled by the subset-containment argument above, not by evaluating that formula outside its stated range. It does not formalize the graph-to-trace argument or the averaging principle; those are proved above. The monotonicity theorem uses only standard axioms (propext and Quot.sound); the seven concrete count/comparison theorems report no axiom dependencies.
+
+## Sharpness of the balanced-partition bound as a set-system statement
+
+For the row (d=8,l=3), the expectation bound (14\cdot M(8,3)/\binom84=14\cdot10/70=2) cannot be improved using only the facts that there are 14 traces and each has size at least 3. Here is an explicit 14-member 3-uniform set system on (T=\{1,\ldots,8\}) for which **every** 4/4 partition has exactly two monochromatic traces.
+
+Partition (\{1,\ldots,6\}=A_1\sqcup A_2\sqcup A_3) into three pairs, and write (p=7,q=8). Take the 14 traces
+[
+\{p\}\cup A_i,\quad \{q\}\cup A_i\quad(i=1,2,3),
+\qquad
+\{a_1,a_2,a_3\}\quad(a_i\in A_i).
+]
+For a balanced sign vector (x_i\in\{\pm1\}) with \(\sum_i x_i=0\), a triple (\{i,j,k\}) is monochromatic exactly when
+[
+\frac{1+x_ix_j+x_ix_k+x_jx_k}{4}=1.
+]
+The pair multiplicities of this family are (d_{ij}=u_i+u_j), where (u_i=1) for (i\le6) and (u_7=u_8=0): pairs among the first six occur twice, pairs from 7 or 8 to the first six occur once, and ({7,8}) occurs zero times. Therefore the number of monochromatic traces is
+[
+\frac14\left(14+\sum_{i<j}(u_i+u_j)x_ix_j\right)
+=\frac14\left(14+\sum_i u_ix_i\sum_{j\ne i}x_j\right)
+=\frac14(14-6)=2.
+]
+This is an abstract trace-family obstruction only; it has **not** been realized as the neighborhood traces of a graph satisfying the original residual hypotheses. It shows that improving the ((8,3)) row below (d+2=10) requires additional graph structure, not merely a sharper choice of balanced bipartition.
+
