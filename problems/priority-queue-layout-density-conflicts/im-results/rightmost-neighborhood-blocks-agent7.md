@@ -1,0 +1,55 @@
+# Rightmost-neighborhood block decomposition
+
+**Status:** established structural lemma from the supplied grounded-L representation; algorithmic consequence still open. This is not a 3-coloring algorithm or a hardness proof.
+
+## Representation and statement
+
+Use the top-grounded convention: every vertical leg ends on a common horizontal line of height (H). A shape is described by ((x_i,h_i,z_i)), with (x_i<z_i) and (h_i<H); its vertical segment is at (x_i), from (h_i) to (H), and its horizontal segment runs right from (x_i) to (z_i) at height (h_i). After putting anchors in strictly increasing order, for (i<j),
+[
+ijin E(G) quadLongleftrightarrowquad x_j<z_i 	ext{and} h_j<h_i.
+]
+
+Let (v) be the rightmost anchor. Its neighborhood is
+[
+N(v)={i<v:z_i>x_v, h_i>h_v}.
+]
+Every two members of (N(v)) have overlapping horizontal spans at (x_v), so the induced graph on (N(v)) is exactly the inversion graph of their bend-height sequence: for (i<j) in (N(v)), (ijin E) iff (h_i>h_j).
+
+If (G) is 3-colorable, (N(v)) is triangle-free (a triangle in (N(v)), together with (v), is a (K_4)). Equivalently, the height sequence on (N(v)) has no decreasing subsequence of length three. It therefore has an explicit 2-coloring: give (i) color 2 iff there is an earlier member of (N(v)) with greater height, and color 1 otherwise. For an inversion edge (i<j), (j) has such a predecessor (namely (i)); (i) cannot have one, since that would create a decreasing triple ending at (j).
+
+## Ordered component structure
+
+Consider the connected components (C_1,ldots,C_s) of this inversion graph, ordered by their anchor positions.
+
+1. **Each component is a contiguous block in anchor order.** If a component had vertices on both sides of a vertex (k) from another component, a path inside the first component would contain an inversion edge (p<q) crossing the cut at (k). Since (k) has no edge to either endpoint, non-adjacency gives (h_p<h_k<h_q), contradicting the inversion edge (h_p>h_q).
+2. **Component heights are ordered.** If (iin C_a), (jin C_b), and (a<b), then (i<j). There is no edge between components, hence (h_i<h_j). Thus every height in an earlier component is below every height in a later component.
+
+## Interval-neighborhood theorem
+
+For any vertex (w\ne v) outside (N(v)), the set
+[
+I(w)={ain{1,ldots,s}:N(w)\cap C_a\ne\varnothing}
+]
+is an interval of component indices (possibly empty).
+
+More strongly, if (a<b) and (w) has a neighbor in both (C_a) and (C_b), then (w) is adjacent to **every vertex** of every intermediate component (C_t), (a<t<b).
+
+Proof of the stronger statement: choose (u\in C_a), (q\in C_b) adjacent to (w), and (p\in C_t). By the block and height ordering, (x_u<x_p<x_q) and (h_u<h_p<h_q). If (x_w<x_p), use the edge (wq): it gives (z_w>x_q>x_p) and (h_w>h_q>h_p), hence (wp\in E). If (x_p<x_w), use (uw): it gives (z_u>x_w) (also (z_p>x_v>x_w)) and (h_u>h_w); since (h_p>h_u), the edge (pw\in E). General position excludes equal anchor coordinates. The Lean lemma `middle_vertex_is_adjacent` formalizes this geometric middle-vertex step.
+
+Consequently, the incidence graph between outside vertices and the neighborhood components is an **interval bigraph**: each outside vertex sees a consecutive interval of components, and is complete to all components strictly between its first and last touched components.
+
+## Why this may matter for 3-coloring
+
+In any 3-coloring, each nonempty connected component (C_a) of (G[N(v)]) uses exactly two colors, with its bipartition unique up to swapping. The interval-bigraphed interface is therefore much more structured than arbitrary access to independent active ports: an outside vertex cannot see two separated neighborhood components while missing an intermediate one.
+
+This suggests a recursive dynamic program whose state records the two-color orientation of neighborhood components and the colors of outside vertices at the interval boundary. It does **not** yet give a polynomial algorithm: the orientation constraints from overlapping intervals and edges in (G-N[v]) have not been reduced to a tractable CSP. In particular, do not claim that the component orientations are independent or that the remaining graph is automatically 2-list-colorable.
+
+## Verification and novelty status
+
+- `sims/NeighborhoodBlocksAgent7.lean` checks the rank-based 2-coloring of triangle-free inversion graphs and the middle-vertex implication using Lean 4.36.0-rc2.
+- The fact that a vertical-line neighborhood is a permutation graph is standard in grounded-L work; the contribution here is the ordered-component/interval-incidence consequence and its proposed use as an elimination interface. A full literature novelty check remains outstanding.
+- The theorem assumes a proper, generic representation (distinct anchor and endpoint coordinates, no tangencies). Finite strict-crossing representations can be perturbed into this position without changing their graph.
+
+## Next proof obligation
+
+Determine whether the interval-bigraphed neighborhood interface admits a polynomial-size state space for 3-coloring, or construct a grounded-L counterexample showing that the orientations encode an NP-hard CSP. Start with the exact extension constraints for a single component and test whether the interval incidence structure forces a 2-SAT formulation.
