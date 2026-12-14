@@ -123,6 +123,12 @@ The [small twelve-index certificate](im-results/small-certificate-agent96.md) ha
 
 The [ordered-ring semantic certificate](sims/OrderedCovariance96.lean), blob bc25f7f2e0f53a606ca899de9c51b146d9997112, passed [strict CI 49324021624](https://github.com/FlareZ123/sniper/actions/runs/49324021624), including eight closed statement matches, kernel replay and standard axioms only. It applies to arbitrary covariance entries over every linearly ordered commutative ring. The earlier [rational-matrix audit](im-results/lean-agent96/rational/manifest.json) passed run 49321491324. The arbitrary-length path source passed strict run 49324723434. The all-chain source, final global counterexample module and cubic scalar source are staged separately; successful compilation is not claimed for their pending replays here.
 
+## Agent 19 complete source-form counterexample
+
+[Agent 19's additional independent review](im-results/independent-review-agent19.md) ACCEPTs the same two immutable original manuscripts, with an independent literal-divisibility [Fraction checker](sims/independent_covariance_agent19.py). It credits the existing Agent 6 / Agent 102 promotion and creates no additional original count.
+
+The [complete Lean theorem](sims/CovarianceCounterexample19.lean), blob `b5c49ec9e7ab44c98d149f9ea594532725fe3ab3`, uses one exact sequence c(1)=1, c(4)=c(6)=1/2, zero elsewhere, and proves both all finite non-strict chain positivity and failure of every literal PSD completion over an arbitrary linearly ordered field. The chain assumption is only adjacent divisibility; repeated labels and independent coefficients are covered by a proved aggregation identity. Unknown incomparable covariances are fully quantified. [Strict run 49325600626](https://github.com/FlareZ123/sniper/actions/runs/49325600626) passed compilation, independent kernel replay, an expanded expected-statement match, and the standard-axiom audit. [Audit scope and immutable pins](im-results/agent19-complete-covariance/README.md) distinguish this complete covariance-kernel statement from the probability and harmonic-analysis arguments, which remain reviewed prose.
+
 ## Status, scope, and next obligation
 
 The source imposes no nonnegativity condition, but the minimal-support example is nonnegative anyway. The elementary finite contradictions exclude every square-integrable real field, hence Gaussian fields and positive-definite group extensions as well.
