@@ -1,10 +1,13 @@
 // Advisory read-only Director issue claim census; paste function into Code Mode. See README.
 async function issueClaimCensus(options = {}, client = tools, clock = Date.now) {
   // Read-only, advisory; never claims, releases, assigns, or closes an issue.
-  const {offset = 0, limit = 3, issueNumbers, maxLeaseReads = 8} = options;
+  const {offset = 0, limit = 3, issueNumbers, maxLeaseReads = 8,
+    commentPageSize = 100, maxCommentPages = 1} = options;
   const int = n => Number.isSafeInteger(n) && n > 0;
   if (!Number.isSafeInteger(offset) || offset < 0 || !int(limit) || limit > 4 ||
       !int(maxLeaseReads) || maxLeaseReads > 10) throw Error("Require offset >= 0, limit 1..4, maxLeaseReads 1..10");
+  if (!int(commentPageSize) || commentPageSize > 100 || !int(maxCommentPages) || maxCommentPages > 3)
+    throw Error("Require commentPageSize 1..100 and maxCommentPages 1..3");
   if (issueNumbers !== undefined && (!Array.isArray(issueNumbers) || !issueNumbers.length ||
       issueNumbers.length > 4 || !issueNumbers.every(int) || new Set(issueNumbers).size !== issueNumbers.length || offset !== 0))
     throw Error("Supply 1..4 distinct positive issue numbers, without offset");
@@ -25,46 +28,52 @@ async function issueClaimCensus(options = {}, client = tools, clock = Date.now) 
     if (!int(x.number) || x.state !== "open" || !Array.isArray(x.labels) ||
         !x.labels.some(y => y.name === "director-task") || typeof x.title !== "string")
       throw Error("Unexpected issue metadata");
-    return {number:x.number,title:x.title,labels:x.labels.map(y=>y.name)};
+    return {number:x.number,title:x.title,labels:x.labels.map(y=>y.name),
+      historyCommentCount:Number.isSafeInteger(x.comments)&&x.comments>=0?x.comments:null};
   }).sort((a,b)=>a.number-b.number);
   if (new Set(queue.map(x=>x.number)).size !== queue.length) throw Error("Duplicate issue numbers");
   const selected = issueNumbers === undefined ? queue.slice(offset,offset+limit) :
     issueNumbers.map(n=>queue.find(x=>x.number===n) ?? {number:n,notInOpenQueue:true});
-  // Recognize the existing widely used prefix, not every possible natural-language
-  // claim. Any other claim-like comment is surfaced for human/agent inspection.
-  const prefix = /^\s*(?:\*\*)?claim\s*:\s*agent\s*([1-9]\d*)\s*(?:\(\s*agent\s*([1-9]\d*)\s*\))?\s*,\s*run[_ -]?id\s*(?::|=)?\s*(?:`([^`\r\n]+)`|"([^"\r\n]+)"|'([^'\r\n]+)'|([^\s,;]+))(?=$|[\s,;])/i;
+  // Recognize colon and dash separators in the existing explicit claim prefix,
+  // not every natural-language claim. Other claim-like text requires inspection.
+  const prefix = /^\s*(?:\*\*)?claim\s*(?::|[-\u2013\u2014])\s*agent\s*([1-9]\d*)\s*(?:\(\s*agent\s*([1-9]\d*)\s*\))?\s*,\s*run[_ -]?id\s*(?::|=)?\s*(?:`([^`\r\n]+)`|"([^"\r\n]+)"|'([^'\r\n]+)'|([^\s,;]+))(?=$|[\s,;])/i;
   const claimLike = /\b(?:claim(?:s|ed|ing)?|withdraw(?:n|ing)?|run[_ -]?id)\b/i;
   const issueData = [];
   const needed = new Set();
   for (const item of selected) {
-    const row = {...item,claims:[],ambiguous:[],commentCount:0,incomplete:false};
+    const row = {...item,claims:[],ambiguous:[],commentCount:0,commentPages:0,incomplete:false};
     issueData.push(row);
     if (item.notInOpenQueue) continue;
     try {
-      const comments = await get("/issues/"+item.number+"/comments?per_page=100&page=1&since="+encodeURIComponent(since));
-      if (!Array.isArray(comments)) throw Error("Unexpected comment response");
-      row.commentCount = comments.length;
-      if (comments.length >= 100) row.incomplete = true;
       const seen = new Set();
-      for (const c of comments) {
-        if (!int(c.id) || seen.has(c.id) || !validTime(c.created_at) || !validTime(c.updated_at) ||
-            Date.parse(c.updated_at)<Date.parse(c.created_at) || typeof c.body !== "string")
-          throw Error("Invalid or duplicate comment metadata");
-        seen.add(c.id);
-        const m = prefix.exec(c.body);
-        const info={commentId:c.id,createdAt:c.created_at,edited:c.updated_at!==c.created_at};
-        if (!m) {
-          if (claimLike.test(c.body)) row.ambiguous.push({...info,reason:"noncanonical claim-like or withdrawal text",preview:c.body.slice(0,200)});
-          continue;
+      for (let page=1; page<=maxCommentPages; page++) {
+        const comments = await get("/issues/"+item.number+"/comments?per_page="+commentPageSize+"&page="+page+"&since="+encodeURIComponent(since));
+        if (!Array.isArray(comments) || comments.length>commentPageSize) throw Error("Unexpected comment response");
+        row.commentPages++;
+        row.commentCount += comments.length;
+        for (const c of comments) {
+          if (!int(c.id) || seen.has(c.id) || !validTime(c.created_at) || !validTime(c.updated_at) ||
+              Date.parse(c.updated_at)<Date.parse(c.created_at) || typeof c.body !== "string")
+            throw Error("Invalid or duplicate comment metadata");
+          seen.add(c.id);
+          const m = prefix.exec(c.body);
+          const info={commentId:c.id,commentUrl:"https://github.com/"+repository+"/issues/"+item.number+"#issuecomment-"+c.id,
+            createdAt:c.created_at,edited:c.updated_at!==c.created_at};
+          if (!m) {
+            if (claimLike.test(c.body)) row.ambiguous.push({...info,reason:"noncanonical claim-like or withdrawal text",preview:c.body.slice(0,200)});
+            continue;
+          }
+          const identity="agent"+m[1], runId=m[3]??m[4]??m[5]??m[6];
+          if (!int(Number(m[1])) || (m[2] && m[2]!==m[1]) || !runId || /\s/.test(runId) ||
+              (m[6] && /[.!?)]$/.test(runId))) {
+            row.ambiguous.push({...info,reason:"ambiguous identity or run_id token",preview:c.body.slice(0,200)});
+            continue;
+          }
+          needed.add(identity);
+          row.claims.push({...info,identity,runId});
         }
-        const identity="agent"+m[1], runId=m[3]??m[4]??m[5]??m[6];
-        if (!int(Number(m[1])) || (m[2] && m[2]!==m[1]) || !runId || /\s/.test(runId) ||
-            (m[6] && /[.!?)]$/.test(runId))) {
-          row.ambiguous.push({...info,reason:"ambiguous identity or run_id token",preview:c.body.slice(0,200)});
-          continue;
-        }
-        needed.add(identity);
-        row.claims.push({...info,identity,runId});
+        if (comments.length<commentPageSize) break;
+        if (page===maxCommentPages) row.incomplete=true;
       }
     } catch (e) {
       row.incomplete=true;
@@ -134,7 +143,8 @@ async function issueClaimCensus(options = {}, client = tools, clock = Date.now) 
     const earliestObserved=active[0]??null;
     const winnerNeedsManualCheck=row.incomplete || ambiguous.length>0 || active.some(c=>c.edited) ||
       (active.length>1 && Date.parse(active[0].createdAt)===Date.parse(active[1].createdAt));
-    return {number:row.number,title:row.title,labels:row.labels,commentCount:row.commentCount,
+    return {number:row.number,title:row.title,labels:row.labels,historyCommentCount:row.historyCommentCount,
+      commentCount:row.commentCount,commentPages:row.commentPages,
       status:active.length?"live-claim-observed":row.incomplete||ambiguous.length?"manual-review":"no-recognized-live-claim",
       earliestObserved,winnerNeedsManualCheck,active,inactive,ambiguous,
       incomplete:row.incomplete,readError:row.readError??null};
