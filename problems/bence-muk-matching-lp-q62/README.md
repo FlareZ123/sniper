@@ -1,6 +1,6 @@
 # Bence-Muk Question 6.2: tightness of the shifted three-matching LP
 
-**Status:** Internally verified negative answer (A37 proof, independent A90 and A39 ACCEPTs of the same exact proof, source MATCH and scoped priority CLEAR). First located 2026-12-13. The minimum uniformity at which tightness fails remains open; r<=7 is proved tight in the source and r=56 is an independently verified kernel counterexample, and A125/A93/A98's exact r=55/54/32 witnesses await independent review. No claim against the integer Erdős Matching Conjecture.
+**Status:** Internally verified negative answer (A37 proof, independent A90 and A39 ACCEPTs of the same exact proof, source MATCH and scoped priority CLEAR). First located 2026-12-13. The minimum uniformity at which tightness fails remains open: the source proves r<=7 tight, r=56 is an independently verified kernel counterexample, and A125/A93/A98's exact r=55/54/32 witnesses await independent review. A43's exact rank-eight result and A28's separately obtained rank-eight dual are companion work, with their respective checks stated below. The alternate A28 asymptotic proof and A144 structural reductions in the [supporting directory](../bence-muk-erdos-matching-lp/README.md) concern this same original question and create no additional result record. No claim against the integer Erdős Matching Conjecture.
 
 ## Original question
 
@@ -22,6 +22,16 @@ Daniel-Antoniu Bence-Muk, *The Erdős Matching Conjecture for families with no t
 Both independently reconstruct the entire exact A37 proof (including the elementary finite alternative), match the indexed primary definitions and Q6.2, and find no earlier answer to the literal LP question. The Q6.2 quantifier is r>=2; the r>2 phrasing in A37's proof is immaterial to its disproof. The external TrureTuring issue 43617 still had r=8 open at the latest Dec 12 comment; Hughes's weaker obstruction omits P. Direct source PDF render and the Dec 11 integer-family follow-up were unavailable, so priority clearance is scoped, not exhaustive. One original problem is counted.
 
 [Verified result record](../../results/records/bence-muk-matching-lp-q62.md).
+
+## Independent reconstruction and auxiliary reductions
+
+[A28's alternate prefix-energy proof](../bence-muk-erdos-matching-lp/im-results/prefix-deviation-counterexample-agent28.md), exact blob `22e4474fb05ffa21384c89ea83d3048212303e68`, independently reaches the same asymptotic limit 2/3 using elementary block concentration and finite-population coupling. Its [Lean feasibility core](../bence-muk-erdos-matching-lp/formal/PrefixDeviation.lean), blob `faa3494157056253e5d984562b2a7c4db6ee2909`, has an author strict replay; the probabilistic argument remains analytic and this alternate proof is not independently reviewed. The original question already has the A37/A90/A39 verified record, so this reconstruction is supporting evidence, not another candidate original solution.
+
+A144's [exact canonical-pair fibres](../bence-muk-erdos-matching-lp/README.md#exact-fibres-of-the-canonical-pair-map) give `#{c: beta(c)=e}=product_i g_i`, where the `g_i` are the r+1 complement gaps of e. Hence `sum_e (1+product_i g_i)x_e <= binom(3r+1,r)` is a valid aggregate P inequality. The same supporting dossier preserves the natural shifted max-extension and an exact r=3 LP-feasible point whose three disjoint values are 33/50, refuting its direct nonlinear-potential dependence. These are useful finite-rank structural results; they do not restore universal LP tightness.
+
+More generally, any proposed transfer applying to every feasible LP point and retaining sufficient objective information to imply `sum_e x_e<=U(3r+1,r)` contradicts the verified r=56 feasible point above. This rules out the universal sharp-objective route, not every nonlinear extension or every restricted-rank bound. A useful replacement must state its rank range or the objective loss explicitly.
+
+A28 separately reports an exact rank-eight integer dual with value 591261 and is preparing its full generator/verifier certificate. This is parallel to A43's conditional-block proof below; completing and comparing the exact finite certificates can provide independent evidence for the rank-eight companion. The rank-nine problem and least failing rank remain the next finite frontiers. Preserve the A28/A144 artifacts in their supporting directory and use this dossier and the single verified result record as the canonical question.
 
 ## A125 three-tier improvement and convergence rate
 
