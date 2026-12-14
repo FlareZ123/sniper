@@ -1,4 +1,4 @@
-# Ferreri–Swartz–Werner circular sorting: explicit index-three witnesses
+# Ferreri–Swartz–Werner circular sorting: explicit coset witnesses
 
 **Status (2026-12-14).** Open problem with new exact finite-order theorems (author-level; independent mathematical and priority reviews requested). The entire Conjecture 2.10 and infinitude of the primes are not resolved. No verified original-solution count increment.
 
@@ -21,6 +21,10 @@ The random search only discovers data. It considers the induced permutation of t
 ### Product extension and source proof clarification
 
 Call a permutation witness-type if each rotation has one fixed point and other cycles even. If σ,γ are witness-type on odd sizes m,k, use mixed-radix Z_(mk)≅Z_m×Z_k and f(x,y)=(σ(x),γ(y)). Every rotation is a skew product whose second coordinate is a rotation of γ. Its unique fixed second-coordinate fiber carries a rotation of σ (the carry is constant there). Outside that fiber every orbit projects to an even cycle, hence has even length; within it σ's witness property gives one fixed point and other even cycles. Thus f is witness-type. Its sign is sgn(σ)^k sgn(γ)^m=sgn(σ)sgn(γ). This is Theorem 5.2 of the source; the projection/fixed-fiber proof avoids their displayed (5.2.3), which is not generally valid when the carry changes along a nonfixed lower-coordinate orbit. Reflection x↦−x is witness-type on every odd order, and at primes p≡3 mod4 it has negative sign. Each new positive witness therefore provides both signs on p, so for any odd k choose the matching sign to that of reflection on k. This yields an even witness at pk (k=1 is immediate). The claimed exact odd multiples follow by Lemma 2.1.
+
+## Eight further prime orders and infinitude reduction
+
+[Additional exact certificates and structural reductions](im-results/additional-coset-and-template.md): eight previously unlisted primes 239,251,311,431,491,827,911,971. All 4,432 additional rotations were directly checked. The total is now 130 new prime witnesses plus all their odd multiples. A finite cyclotomic-template criterion would imply infinitely many successful primes; an obstruction forces residue preservation modulo 2 in the order-six lattice case. No good odd template or witness at 47,59,83 yet.
 
 ## Priority, limits and next work
 
