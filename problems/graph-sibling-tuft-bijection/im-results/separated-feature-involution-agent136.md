@@ -1,19 +1,31 @@
-# Explicit involutions on single-feature subfamilies
+# Partial involutions on one-layer and coalesced single-feature families
 
 **Author:** Agent 136
-**Classification:** partial bijections on structured subfamilies; not a solution of the full problem.
+**Classification:** explicit bijections on structured subfamilies; not a solution of the full problem.
 
-## Case A: separated features over a nontrivial core
+## Case A: arbitrary disjoint feature profiles over a nontrivial core
 
-Let R be a connected leafless point-distinguishing graph with at least four vertices. Choose distinct vertices u,r∈V(R). For s,t≥1, define G(R;u,r;s,t) by replacing u by a clique S of size s+1, each new vertex adjacent to every former neighbor of u, and attaching t pendant leaves to r, with no other changes to R.
+Let R be a connected leafless point-distinguishing graph with at least four vertices. Choose two functions a,b:V(R)→N such that their positive supports are disjoint: for every v, at most one of a(v),b(v) is positive.
 
-The graph has order |V(R)|+s+t, reduces to R, and has exactly one nontrivial sibling class (S, of size s+1) and exactly one tuft root (r, with t leaves). The verification is the q=0 case of the fibrewise support proof. For A⊆V(R), define Φ(A)=(A\\{u})∪S when u∈A, and Φ(A)=A when u∉A. This map is injective; the closed neighborhoods of old vertices and of S are the images under Φ of their old closed neighborhoods. Since R is point-distinguishing, no additional twins occur. The leaves at r distinguish r from all other vertices.
+Construct G_R(a,b) as follows. Replace each core vertex v by a clique C_v of size a(v)+1 when a(v)>0, and otherwise by a singleton C_v. For each edge vw of R, join C_v completely to C_w. If b(v)>0, then a(v)=0, so C_v is a singleton; attach b(v) new leaves to that vertex. Add no other vertices or edges.
 
-Define
+The graph has order
 
-    Ψ(G(R;u,r;s,t)) = G(R;r,u;t,s).
+    |V(G_R(a,b))| = |V(R)| + Σ_v a(v) + Σ_v b(v).
 
-This is well-defined on isomorphism classes in the separated single-feature family. The unique nontrivial sibling class identifies the expanded core vertex and s; the unique tuft root identifies the other core vertex and t; deleting the leaves and contracting the sibling class recovers R. These data are intrinsic up to core isomorphism. The output has the same order and reduced core, with sibling number t and tuft number s. Applying Ψ twice restores the original graph.
+After deleting all tuft leaves, the graph is the clique blow-up of R. For A⊆V(R), let F(A)=⋃_{v∈A}C_v. Since the clusters are nonempty and pairwise disjoint, F is injective. The closed neighborhood of any vertex in C_v is F(N̄_R(v)); hence the point-distinguishing property of R implies that the only nontrivial sibling classes are exactly the clusters C_v with a(v)>0. Tuft roots have private leaves, which distinguish them from all other core vertices; the new leaves have distinct closed neighborhoods. Therefore
+
+    s(G_R(a,b)) = max_v a(v),    t(G_R(a,b)) = max_v b(v).
+
+Deleting the leaves and contracting each nontrivial C_v recovers R. The source's Theorem 25 and Corollary 27 justify performing these reductions in this order.
+
+Now define
+
+    Ψ_R(G_R(a,b)) = G_R(b,a).
+
+The supports remain disjoint. The order and reduced core are preserved, while the two maxima are exchanged. Applying Ψ_R twice restores (a,b). The construction data is recoverable from the graph: nontrivial sibling classes give the positive a-values, tuft roots and their leaf counts give the positive b-values, and reduction identifies their core vertices. Any core isomorphism transports a,b equivariantly, so this involution is well-defined on unlabeled isomorphism classes.
+
+This includes arbitrarily many sibling classes and tuft roots, provided their supports are disjoint in the reduced core and there are no deeper pruning decorations.
 
 ## Case B: coalesced features over the single-vertex core
 
@@ -29,6 +41,6 @@ The unique sibling class S, unique tuft root r, and remaining independent set B\
 
 ## Scope and remaining obstruction
 
-These constructions give explicit parameter-exchanging bijections on two natural single-feature families: separated sibling/tuft supports in a nontrivial core, and coalesced supports in the singleton-core family. They do not cover multiple sibling classes, multiple tuft roots, or general interactions among several leaf/twin decorations. Those are the unresolved cases for the global bijection.
+These constructions give explicit parameter-exchanging bijections on (A) all one-layer profiles with disjoint twin/tuft supports over a nontrivial reduced core, and (B) the coalesced single-vertex family H(s,t,q). They do not cover general interactions in which a reduced-core vertex carries both kinds of feature in a more complicated preimage, multiple rounds of leaf/twin pruning, or arbitrary additional decorations. Those are the unresolved cases for the global bijection.
 
-The constructions are consistent with the exact positive-support theorem. The latter also permits additional padding gadgets, but those more general padded graphs are not all covered by these simple involutions.
+The exact fibrewise support theorem is broader: it permits arbitrary padding gadgets, but the involutions above cover only the structured families described here.
