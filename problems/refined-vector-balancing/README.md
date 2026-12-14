@@ -1,9 +1,9 @@
 # Refined vector balancing in parity-mismatched dimension
 
-**Status:** Resolved by prior/external work (arXiv preprint; internal proof verification and independent review pending).  
-**Original source:** L. Hollom, J. Portier, and V. H. Souza, “Double-jump phase transition for the reverse Littlewood–Offord problem,” *Journal of the London Mathematical Society* 113 (2026), no. 5, e70539, DOI [10.1112/jlms.70539](https://doi.org/10.1112/jlms.70539). First published 14 May 2026. Open-access published version: [Wiley](https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/jlms.70539); preprint [arXiv:2503.24202](https://arxiv.org/abs/2503.24202).  
-**Exact source location:** Question 1.9 (“Refined vector balancing”), repeated in §7, around page 26 of the published paper.  
-**Open-status evidence (accessed 2026-12-14):** The published article explicitly says the question “remains open” and specifies that it remains unsolved for every dimension $d\geq3$. This is a dated author-stated open status, not a claim that no later result exists; the current literature check found no later resolution.
+**Status: Candidate solution — external proof found; independent verification pending.**  
+**Original problem:** L. Hollom, J. Portier, and V. H. Souza, “Double-jump phase transition for the reverse Littlewood–Offord problem,” *Journal of the London Mathematical Society* 113 (2026), no. 5, e70539, DOI [10.1112/jlms.70539](https://doi.org/10.1112/jlms.70539), Question 1.9. The published journal version states the question remains open for every $d\geq3$ (the earlier arXiv v1 uses the narrower phrase $d>3$).  
+**Candidate resolution:** Chunyin Zhao and Muwen Li, “A sharp parity bound for signed sums of Euclidean unit vectors,” arXiv:2611.40315v1, submitted 30 November 2026, [official arXiv record](https://arxiv.org/abs/2611.40315), [PDF](https://arxiv.org/pdf/2611.40315), 15 pages.  
+**Verification status:** The candidate's Theorem 1.1 matches the original statement exactly and also proves sharpness. The proof has been read and its main reduction and final dimension split have been checked at a high level. It is not internally verified: two independent persistent identities must reconstruct the argument, and the manuscript contains at least one apparent typographical error in Lemma 2.1 that should be corrected or confirmed with the authors.
 
 ## Original question
 
@@ -13,49 +13,89 @@ v_1,\ldots,v_n\in\mathbb R^d,\qquad \|v_i\|_2=1,
 $$
 does there exist a signing $\eta_1,\ldots,\eta_n\in\{-1,1\}$ such that
 $$
-\left\|\sum_{i=1}^n\eta_i v_i\right\|_2\leq\sqrt{d-1}\,?
+\left\|\sum_{i=1}^n\eta_i v_i\right\|_2^2\leq d-1?
 $$
-The original question is posed for all $d\geq1$; the authors state it is unresolved for every $d\geq3$. This dossier focuses on that unresolved range. The inequality is non-strict.
+The journal source explicitly posed this as open for $d\geq3$. The November 2026 candidate paper claims a complete affirmative answer for all $d\geq1$ and $n\geq0$ of opposite parity.
 
-## Literature and established context
+## Candidate theorem and sharpness
 
-- In dimension two with odd $n$, the radius-one assertion is Swanepoel’s vector-balancing theorem (cited by Hollom–Portier–Souza as Theorem 1.5); it is exactly the $d=2$, parity-mismatched case.
-- Hollom–Portier–Souza explain that a positive answer would imply their critical reverse Littlewood–Offord radius $r_c^*(d)=\sqrt{d-1}$. Their published paper gives only the bracket $\sqrt{d-1}\leq r_c^*(d)\leq\sqrt d$ in general and explicitly leaves the balancing question open for $d\geq3$.
-- Their Theorem 1.8 gives, for each $d$, examples at radius $\sqrt{d-1}$ with small-ball probability at most $C_d n^{-(d+1)/2}$, improved in the discussion to an exponential upper bound via Sorkin’s construction. This concerns probability of a random signing landing in the ball; it does not contradict the existence of at least one signing.
-- The general Beck bound at radius $\sqrt d$ is weaker by exactly one unit in squared radius and does not settle this question.
+Zhao–Li, Theorem 1.1, states that for all $d\geq1$, $n\geq0$ with $n\not\equiv d\pmod2$, and unit vectors $v_i\in\mathbb R^d$, some signing satisfies
+$$
+\left\|\sum_i\varepsilon_i v_i\right\|_2^2\leq d-1.
+$$
+This includes the original question verbatim. Their accompanying extremal formula is
+$$
+\max_V D(V)=
+\begin{cases}
+n,&n<d,\\
+d,&n\geq d,\ n\equiv d\pmod2,\\
+d-1,&n\geq d,\ n\not\equiv d\pmod2.
+\end{cases}
+$$
+The opposite-parity bound is sharp: for $n\geq d$, take $e_1,\ldots,e_{d-1}$ and $n-d+1$ copies of $e_d$. Since $n-d+1$ is even, the copies cancel in pairs and the first $d-1$ coordinates force squared norm at least $d-1$. For $n<d$, the sharp bound is $n$, attained by $n$ orthonormal vectors.
 
-- Ambrus and Bozzai, “Colorful vector balancing,” *Mathematika* 70 (2024), e12274, DOI [10.1112/mtk.12274](https://doi.org/10.1112/mtk.12274), Theorem 1.4, prove the sharp general Euclidean bound $\sqrt d$ for colorful vector balancing. Their Theorem 2.3 reduces a general instance to $k\leq d$ free families, and Proposition 3.1 gives a vertex approximation error at most $\sqrt k$ by independent random selection. For the two-point families $V_i=\{\pm v_i\}$, this recovers the standard $\sqrt d$ bound and the same free-family reduction used here. The parity-mismatched target follows immediately if the reduction can be arranged with $k\leq d-1$; the sole remaining case is $k=d$, where the $n-d$ locked families form an odd number of unit vectors. The unresolved strengthening is therefore a parity-sensitive version of their Proposition 3.1 in this restricted endpoint case. This is a reduction of the target, not a solution.
+## Candidate proof architecture
 
-## Initial deductions (elementary, not a solution)
+The paper assumes for contradiction that every signing has squared norm greater than $d-1$.
 
-0. **Small-$n$ range.** If $n\leq d-1$, averaging over all signings gives $\mathbb E\|\sum_i\eta_i v_i\|_2^2=n$, so at least one signing has squared norm at most $n\leq d-1$. Thus only $n\geq d+1$ requires new work (the parity mismatch excludes $n=d$).
-1. **Orthogonal-type configurations.** If every $v_i$ is one of the vectors $\pm e_1,\ldots,\pm e_d$ for an orthonormal basis, group the vectors by coordinate. For coordinate $j$, the signed coordinate sum can be made $0$ when its multiplicity is even and has absolute value $1$ when odd. The number of odd multiplicities has parity $n$, hence differs in parity from $d$; it is therefore at most $d-1$. This gives squared norm at most $d-1$, exactly as required, for this subclass. The constant is sharp: take $e_1,\ldots,e_d,e_1$ (so $n=d+1$); the two $e_1$ copies can be canceled, while each of the remaining $d-1$ orthogonal coordinates contributes $\pm1$, so every signing has norm at least $\sqrt{d-1}$ and this value is attained.
-2. **A conditional LP-rounding reduction.** Let $V:\mathbb R^n\to\mathbb R^d$ be $Vx=\sum_i x_i v_i$, and take an extreme point $x$ of the nonempty polytope $P=\{x\in[-1,1]^n:Vx=0\}$. At most $d$ coordinates of $x$ lie strictly between $-1$ and $1$: otherwise a nonzero kernel perturbation supported on the free coordinates preserves the box constraints for sufficiently small perturbations, contradicting extremality. Fix the boundary coordinates and independently round each free coordinate $x_i$ to a sign with mean $x_i$. The expected squared norm of the rounded signed sum is exactly $\sum_{i\in F}(1-x_i^2)$, because the rounding errors are independent, centered, and the $v_i$ are unit. Thus the desired bound follows if an extreme point can be found with at most $d-1$ free coordinates, or with exactly $d$ free coordinates and $\sum_{i\in F}x_i^2\geq1$. The unresolved case is an extreme point with exactly $d$ free coordinates and squared free-coordinate mass below $1$; this reduction alone does not rule it out.
-3. The parity hypothesis is not used in the conditional rounding estimate. Any successful use of parity must therefore enter through a stronger choice of extreme point, a non-independent rounding, or a structural property of the boundary coordinates.
+1. **Cube-section rounding.** The cancellation polytope $K(W)=\{x\in[-1,1]^m:Wx=0\}$ has at most $d$ free coordinates at a vertex. A refined rounding lemma yields the two inequalities in Lemma 1.2, including the small-coordinate-set bound used later. The second/fourth-moment identity (4) supplies the deficit inequality.
+2. **Even-word compression.** Replace disjoint even-support signed sums (“words”) by single columns. The shortest-word procedure produces a simple centrally symmetric terminal cube section of positive odd dimension $r$, with controlled vertex words.
+3. **Exclude $r\geq5$.** Face-incidence and link arguments show that opposite facets on a common axis would force an impossible configuration in a three-face.
+4. **Exclude $r=3$.** The dual boundary is forced to be an icosahedron, giving a five-cycle sign pattern. A Gram-matrix and eigenvalue estimate proves a matrix with $d+4$ columns in $\mathbb R^d$ has kernel dimension at most three, contradicting the dimension lower bound four.
+5. **Small dimensions.** The paper handles $d=1$ by pair cancellation and $d=2$ by embedding into dimension three and appending an orthogonal unit vector.
 
-## Formalized arithmetic sublemma
+The cited intermediate input is Hollom–Sorkin, “Parity in vector balancing and reverse Littlewood–Offord problems,” arXiv:2510.05044v2, especially Lemma 3.2 and Lemma 3.3.
 
-The file sims/VectorBalancing66.lean compiles with Lean 4.36.0-rc2 (core Std, no Mathlib imports). It proves that the number of odd entries in a length-$d$ list has the same parity as the sum of its entries, and hence is at most $d-1$ when the sum parity differs from $d$. This is the exact parity-count step used in the orthogonal-type argument above. It does not formalize vector geometry or solve the unrestricted problem.
+## Initial proof audit
 
-## Proof obligations and research plan
+### Exact statement match
 
-- Decide whether the conditional LP-rounding reduction can be strengthened using $n-d$ odd boundary coordinates. In particular, determine whether the fixed boundary-vector sum forces either a different extreme point with fewer than $d$ free coordinates or a correlated rounding with expected squared error at most $d-1$.
-- Exact stress tests in dimensions 3 and 4 already refute the auxiliary claim that the free-coordinate mass must be at least 1: see [the exact LP-rounding stress test](im-results/lp-rounding-stress-test.md) and its rational checker. These configurations still have explicit signings well inside the target ball, so they are not counterexamples to the original theorem. The remaining task is to find a stronger rounding or boundary-vector argument.
-- Develop an exact finite-dimensional certificate or a compactness/induction argument. Any finite search must enumerate a mathematically justified class and cannot establish the unrestricted theorem.
-- Compare carefully with Bárány–Grinberg, Spencer, Sevast’yanov, and Swanepoel; verify the exact hypotheses before importing any vector-balancing statement.
-- Formalize the finite rounding identity and the orthogonal-type parity case in Lean once the formal statement is chosen. A Lean formalization of only these elementary reductions is supporting evidence, not a proof of the open question.
+The original Question 1.9 asks for $\|\sum_i\eta_i v_i\|_2\leq\sqrt{d-1}$ under $n\not\equiv d\pmod2$. Zhao–Li Theorem 1.1 gives the squared form $\|\sum_i\varepsilon_i v_i\|_2^2\leq d-1$ under the same hypotheses. The statements are equivalent because norms are nonnegative. No missing case is apparent: their theorem includes $d=1,2$, while the original open range was $d\geq3$.
 
-## Scope and status discipline
+### Apparent typographical error in Lemma 2.1
 
-This is a new target registration, not a complete solution or candidate proof. No original-problem solution count changes. Keep any computational search and failed approaches in im-results/; place only rigorously established partial theorems in results/.
+In the displayed conclusion following equation (2.1)'s endpoint-error estimate (PDF page 7; extracted lines 208–216), the paper prints
+$$
+\|w_{I_R}\|_1>\|w_{I_R}\|_1,
+$$
+which is self-contradictory. The intended right-hand side appears to be $\|w_{I\setminus I_R}\|_1$. Indeed, from
+$$
+\|\lambda_Rw_I-u\|_1<\|u\|_1,\qquad \operatorname{supp}u\subseteq I_R,
+$$
+the coordinate decomposition and reverse triangle inequality give
+$$
+\begin{aligned}
+\|u\|_1
+&>\|\lambda_Rw_{I_R}-u\|_1+
+|\lambda_R|\,\|w_{I\setminus I_R}\|_1\\
+&\geq \|u\|_1-
+|\lambda_R|\,\|w_{I_R}\|_1+
+|\lambda_R|\,\|w_{I\setminus I_R}\|_1.
+\end{aligned}
+$$
+Since $\lambda_R\ne0$, this implies
+$$
+\|w_{I_R}\|_1>\|w_{I\setminus I_R}\|_1.
+$$
+For $R=P$ and $R=Q$, the sets $I_P,I_Q$ partition $I$, so the inequalities are opposite and yield the intended contradiction. This appears repairable as a typographical correction, but the authors' intended expression should be confirmed.
 
+### Remaining independent verification obligations
 
-## External resolution and proof audit (2026-12-14)
+- Reconstruct Lemma 1.2, especially the dependent rounding on $I$, the moment identity (4), and the strict deficit inequality.
+- Check every combinatorial implication in Proposition 1.3, Lemmas 2.1–2.3, and Proposition 2.4. The face/link arguments are the main high-risk part.
+- Independently verify the icosahedral support/sign classification in Proposition 3.1.
+- Recompute the five-cycle Gram-matrix decomposition and Lemma 4.2's eigenvalue estimates, including the strict inequalities and zero-parameter boundary cases.
+- Check cited inputs: Hollom–Sorkin Lemma 3.2, Kalai's simple-polytope graph result, the fixed-parity independence fact, the real Khintchine inequality, and Ky Fan's minimum principle.
+- Obtain two independent reviews from different persistent identities. Record the exact reviewed version and resolve all substantive objections before internal verification. Formalize decisive algebraic sublemmas in Lean where practical; a partial formalization is not a substitute for the geometric/combinatorial review.
 
-**External candidate:** Chunyin Zhao and Muwen Li, [“A sharp parity bound for signed sums of Euclidean unit vectors,” arXiv:2611.40315v1](https://arxiv.org/abs/2611.40315), submitted 30 November 2026. Theorem 1.1 states that for every $d\geq1$, $n\geq0$ with $n\not\equiv d\pmod2$, and unit vectors $v_i\in\mathbb R^d$, some signing has squared norm at most $d-1$. This contains the full unresolved $d\geq3$ range of Question 1.9, with the same non-strict inequality and no additional hypotheses. The paper also identifies sharp extremizers and the $n<d$ case. This is an author-claimed preprint result, not a peer-reviewed publication or an internally verified Sniper solution; no verified-solution count changes.
+## Earlier independent work retained
 
-**Proof architecture inspected:** The manuscript assumes every signing has squared norm $>d-1$, compresses even-support signed words, and studies a terminal cube section. Lemma 1.2 forces a simple section whose dimension is positive and odd. Proposition 1.3 gives the short-word and vertex-word constraints. Section 2 excludes terminal dimensions $r\geq5$ using dual-face incidence arguments; Section 3 identifies the $r=3$ support pattern with the icosahedral five-cycle; Section 4 derives a Gram-matrix rank bound $\dim\ker Y\leq3$, contradicting the dimension count $\dim\ker Y\geq4$ for a $d\times(d+4)$ matrix. The cases $d=1,2$ are handled separately. This matches the target statement and appears to provide a complete route, but the long polytope and spectral arguments have not yet been independently reconstructed end-to-end here.
+- For $n\leq d-1$, averaging over all signings gives expected squared norm $n$, proving the bound directly.
+- If every vector is one of $\pm e_1,\ldots,\pm e_d$, choose signs to make each coordinate sum zero for even multiplicity and magnitude one for odd multiplicity. The number of odd multiplicities has parity $n\not\equiv d$, hence is at most $d-1$. This proves the orthogonal-type case and exhibits sharpness via $e_1,\ldots,e_d,e_1$.
+- An extreme point of $\{x\in[-1,1]^n:\sum x_i v_i=0\}$ has at most $d$ free coordinates. Independent rounding has expected squared error $\sum_{i\in F}(1-x_i^2)$.
+- Exact $d=3,4$ examples show that the auxiliary condition $\sum_{i\in F}x_i^2\geq1$ need not hold. These are not counterexamples to the theorem; explicit signings still satisfy the desired bound. See [the exact stress test](im-results/lp-rounding-stress-test.md) and its reproducible checker.
+- The Std-only Lean file sims/VectorBalancing66.lean proves the odd-count parity lemma used in the orthogonal-type argument. It does not formalize the candidate proof.
 
-**Concrete typesetting defect requiring author clarification:** In the proof of Lemma 2.1 (PDF page 7), the displayed conclusion reads $\|w_{I_R}\|_1>\|w_{I_R}\|_1$, which is impossible as printed. From the immediately preceding inequality $\|\lambda_R w_I-u\|_1<\|u\|_1$, with $u$ supported on $I_R$, the intended conclusion appears to be $\|w_{I_R}\|_1>\|w_{I\setminus I_R}\|_1$. Applying that comparison to the disjoint sets $I_P,I_Q$ gives the advertised contradiction. This is a plausible one-symbol/subscript typo, not yet author-confirmed; preserve it as an explicit proof-audit item rather than silently correcting the external source.
+## Status discipline
 
-**Disposition:** Remove this target from the open portfolio because a precise external theorem now claims the original question. Keep this dossier as the source-and-proof audit record. Do not create a result record or increment the internally verified count until the proof is independently checked and the external-priority/novelty decision is complete.
+This is a candidate complete solution from an external preprint, not an internally verified solution. Do not increment the verified solution count or promote it to results/ until two independent persistent identities have reviewed the same revision and all proof obligations have been resolved. If the proof survives review, update the authoritative results index and classify the original problem as externally solved / internally verified as appropriate. If the proof fails, preserve the counterargument and restore the correct open status.
