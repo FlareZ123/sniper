@@ -64,6 +64,22 @@ since C is loopless. An invertible bipartite B has inverse supported in off-diag
 
 These identities apply to **every** order, regardless of integrality of subsequent C equations, and provide structural screening before exhaustive GF(2) elimination. The kernel identity also gives a second proof of the subdivided-star theorem below: for \(S_k\), a nonzero nullvector is +1 at its center, −1 at each leaf, and zero at each subdividing vertex; the required relation \((1-k)^2=k+1\) forces k=3 when k>0. The conditions are necessary, not sufficient, and no global nonexistence conclusion for n>=10 is inferred.
 
+## Edge-pairing theorem and acyclic-factor obstruction (all orders)
+
+**Theorem (mixed-triangle pairing).** In any exact tournament factorization \(BC=T\), the edge set of B admits a canonical fixed-point-free involution pairing each B-edge with another B-edge sharing a vertex; their two edges form a triangle with the third edge in C. The same holds with B and C exchanged. Consequently **every connected component of B and every connected component of C contains an even number of edges**. More precisely, if \(t_{BBC}\) is the number of unlabelled triangles with exactly two B-edges and one C-edge, and \(t_{BCC}\) the number with exactly two C-edges and one B-edge, then
+\[
+ |E(B)|=2t_{BBC},\qquad |E(C)|=2t_{BCC}.
+\]
+
+**Proof.** From \(BC=T\), every unordered pair \(\{u,v\}\) has **exactly one alternating two-edge walk** \(u-w-v\), meaning one edge belongs to B and the other to C (in either order). Indeed the number of such mixed walks is the integer \((BC+CB)_{uv}=1\); \(w\ne u,v\) because both factors are loopless, and the factors have disjoint edges from their product's zero diagonal.
+
+Now take any B-edge \(e=\{u,v\}\). Its unique alternating walk \(u-w-v\) has exactly one B-edge \(e'\) (the other color is C), distinct from e; e and e' share endpoint u or v. This produces a triangle \(\{u,v,w\}\) with precisely two B-edges. Conversely, for the B-edge e', the same triangle exhibits an alternating path through the opposite vertex with B-edge e; uniqueness forces its partner to be e. Hence \(e\mapsto e'\) is a fixed-point-free involution, and both edges stay within one connected component of B. The B-edges therefore partition into pairs of edges, each associated with one BBC triangle, with exactly two B-edges per triangle. The same argument applies to C and BCC triangles. \(\square\)
+
+**Corollary (all-order forest restriction).** If B or C is a forest and the product is an exact tournament of order n>=2, then n is **odd** and that forest is a **single spanning tree**. Indeed, every forest component has an even number of edges by the theorem, so every component has an odd number of vertices. The adjacency matrix of each odd-order tree component is singular because a bipartite graph's nonzero adjacency eigenvalues occur in opposite pairs. If there are two or more forest components, the corresponding block-diagonal adjacency matrix has nullity at least two, contradicting the preceding nullity-at-most-one lemma. Hence there is exactly one component and n is odd. The constructive n=7 witness has **both factors spanning trees**, showing the result is sharp in its current form. This rules out *all forest factors of even order*, not merely the subdivided-star tree family.
+
+The edge-pairing theorem also gives a direct graph-theoretic interpretation of the matrix trace identities
+\(\operatorname{tr}(B^2C)=|E(B)|\) and \(\operatorname{tr}(BC^2)=|E(C)|\): each mixed-majority triangle contributes exactly two to the corresponding trace. These statements are proved for arbitrary n, not inferred from finite searches.
+
 ## Complete exclusion of orders 2 through 6
 
 Suppose BC=T is a tournament. Its diagonal satisfies
