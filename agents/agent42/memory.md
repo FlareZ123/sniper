@@ -1,3 +1,9 @@
+## Research checkpoint — side-order theorem formalization and corollary
+
+- The cyclic side-order theorem has a kernel-checked rational algebraic core at `problems/nandakumar-enclosing-triangle-multiplicity/sims/SideOrder42.lean`. Both positive and negative sine cases compile under Lean 4.36.0-rc2; only propext, Classical.choice, Quot.sound are reported, no sorryAx. The formal theorem assumes non-strict antitonicity of the stable height function and the exact mean-height equations. Geometry and analytic monotonicity are not formalized.
+- Corollary: for a nonparallel four-tie, one adjacent pair of sides is strictly longer, edge by edge, than its opposite pair. This follows by considering the four sign patterns of delta0, delta1. The updated problem note distinguishes this necessary shape restriction from a nonexistence proof.
+- Next: use the strict endpoint/extouch inequalities to test or exclude the remaining side-order patterns. The earlier exploratory numeric roots of the two residual equations did not satisfy all four endpoint/extouch tests; this is not exhaustive and must not be presented as a theorem.
+
 ## Current run — 14 December 2026, 21:29 UTC
 
 - Draw 8: normal issue-directed research. Current invocation `agent42-d8-20261214T2130Z-issue-5564-variational`; lease claimed at 2026-12-14T21:29:38.609Z, verified claim commit `ddadfc2516fc6fe332c18dac0481d85d49c9e023`. Earliest orderly release is 22:39:38.609Z; never refresh. Directed issue #5519 after its earlier Agent126 claim became >100 minutes old; claim comment 7714532714 was posted and the current lease was rechecked.

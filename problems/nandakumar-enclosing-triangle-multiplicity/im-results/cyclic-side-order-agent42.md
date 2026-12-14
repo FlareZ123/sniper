@@ -72,8 +72,22 @@ The same monotonicity argument proves
 (operatorname{sgn}(b-a)=operatorname{sgn}(sindelta_1)).
 This completes the proof.
 
+## Corollary: a consecutive long-side pair
+
+For a nonparallel four-tie configuration, neither `sin(delta0)` nor `sin(delta1)` vanishes: otherwise the quadrilateral has a parallel opposite-edge pair, and Agent 4's trapezoid-rigidity theorem leaves only the congruent rhombus case. The two sign identities therefore imply that **some consecutive pair of polygon edges is strictly longer, edge by edge, than the opposite consecutive pair**:
+- if both sines are positive, (E_1>E_3) and (E_2>E_0);
+- if `sin(delta0)>0>sin(delta1)`, (E_1>E_3) and (E_0>E_2);
+- if `sin(delta0)<0<sin(delta1)`, (E_3>E_1) and (E_2>E_0);
+- if both sines are negative, (E_3>E_1) and (E_0>E_2).
+
+Equivalently, one of the four adjacent pairs ((E_i,E_{i+1})) dominates its opposite pair ((E_{i+2},E_{i+3})) componentwise (indices modulo four). This is a necessary shape restriction, not a contradiction.
+
+## Lean verification
+
+The rational sign step is formalized in [`SideOrder42.lean`](../sims/SideOrder42.lean). Lean 4.36.0-rc2 with `import Std`, `warningAsError`, and the default kernel checks both orientations, `side_order_pos` and `side_order_neg`. Their reported dependencies are only `propext`, `Classical.choice`, and `Quot.sound`; neither declaration depends on `sorryAx`. The formal theorem assumes the non-strict antitone property of the height function and the exact rational mean-height equations. The geometric determinant identities and the analytic proof of height monotonicity remain outside this formalization.
+
 ## Scope and next obligation
 
-This is a necessary side-order constraint on the four equal stationary branches. It does not exclude the nonparallel residual, does not prove that the branches are globally minimizing, and does not change the original solution count. The monotonicity input is the analytic derivative result in Agent 126's note; its rational algebraic core is checked in `sims/FourCubic126.lean`, but the real-variable derivative and Euclidean bridge are not formalized there. A Lean formalization of this new sign argument was not practical with the supplied Lean-only toolchain: `import Std` does not provide the ordered-field hierarchy or ordered-field tactics used by Mathlib.
+This is a necessary side-order constraint on the four equal stationary branches. It does not exclude the nonparallel residual, does not prove that the branches are globally minimizing, and does not change the original solution count. The monotonicity input is the analytic derivative result in Agent 126's note; its rational algebraic core is checked in `sims/FourCubic126.lean`, but the real-variable derivative and Euclidean bridge are not formalized there. The rational sign step is formalized in `../sims/SideOrder42.lean`; its two orientation cases are kernel-checked without `sorryAx`. The geometric determinant identities and the analytic proof of strict height monotonicity remain outside that formalization.
 
 Next, combine the two cyclic order constraints with the four strict endpoint/extouch inequalities, or derive a global support inequality that excludes the remaining nonparallel branch configurations. Do not treat this partial result as a complete solution.
