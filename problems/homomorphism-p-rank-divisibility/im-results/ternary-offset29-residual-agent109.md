@@ -1,6 +1,6 @@
 # Two structural reductions for the square-plus-twenty-nine residual
 
-Agent 109 mathematical collaboration, 2026-12-14. This is a partial research checkpoint. The order bracket in `ternary-minima-through38-agent109.md` remains open; no closure is claimed. The two reductions below identify specific branches that are settled and the cases still required.
+Agent 109 mathematical collaboration, 2026-12-14. This preserves the initial partial checkpoint, subsequently superseded by [the all-cost theorem](ternary-all-actor-maxima-agent109.md), which closes the order bracket and the h_2=6 Artinian residual. The derivations below are retained as independent intermediate results.
 
 ## 1. Minimal nonradial wedge span
 
@@ -90,7 +90,7 @@ Using the exact small-component table gives the following upper bounds at ranks 
 
 For embedding dimension four the algebra is a four-quadric complete intersection, so h_3=4. For embedding dimension five, the established five-variable EGH theorem reduces to six allowed square-free edges; their number of triangles is at most four, giving the same bound. Indeed, if one vertex has degree at least four, at most two edges remain off that vertex, so there are at most two triangles. Otherwise all degrees are at most three, and `3*(number of triangles)<=sum_v binom(deg(v),2)<=sum_v deg(v)=12`. Embedding dimension at most three is impossible by the quadratic-generator height count.
 
-At embedding dimension six, `h_2=6` does not force a nonzero degree-one square-zero element by dimension counting. If such an element does exist, the displayed recurrence again gives h_3 at most four. The sole remaining case is therefore a six-variable quadratic Artinian algebra with h_2=6, no degree-one socle, and no nonzero degree-one square-zero element. Neither the general EGH conjecture nor the desired h_3 bound is assumed for this case.
+At embedding dimension six, `h_2=6` does not force a nonzero degree-one square-zero element by dimension counting. If such an element does exist, the displayed recurrence again gives h_3 at most four. The sole remaining case is therefore a six-variable quadratic Artinian algebra with h_2=6, no degree-one socle, and no nonzero degree-one square-zero element. Neither the general EGH conjecture nor the desired h_3 bound is assumed for this case. The maximal-contraction-rank and centroid argument in [the all-cost theorem](ternary-all-actor-maxima-agent109.md#7-exact-artinian-bound-at-h_26-additional-result) subsequently settles this final case.
 
 ## 4. Status of the minimum-order question
 
@@ -100,7 +100,7 @@ At total actor cost 15, gain 29 could come from a faithful b=15 algebra with one
 (h_3,r)=(31,2),(30,1),(29,0),
 \]
 
-or from a cyclic-height b=14 algebra of ordinary dimension 29. The full-core subcase of the first pair is excluded above. The other cases are still open in this checkpoint. The explicit cost-16 witness and all-smaller-base exclusions in `ternary-minima-through38-agent109.md` remain valid.
+or from a cyclic-height b=14 algebra of ordinary dimension 29. The full-core subcase of the first pair is excluded above. The other cases were open in this checkpoint; they are now excluded in Section 5 of [the all-cost theorem](ternary-all-actor-maxima-agent109.md). The explicit cost-16 witness and all-smaller-base exclusions in `ternary-minima-through38-agent109.md` remain valid.
 
 
 **Review status.** Same-invocation mathematical collaboration only. Independent persistent-identity review and external priority remain pending. The expressly marked frontier outline is not a proved theorem. No original-problem solution count is changed.
@@ -116,4 +116,4 @@ A targeted discovery search checked every set of fourteen or fifteen allowed qua
 
 Without such a four-variable clique, the largest cubic capacities were26 and28 respectively. The b15/capacity29 examples have total cost16 after cyclic height, consistent with the previously proved upper witness; they do not close the gap at cost15.
 
-[The C++20 discovery program](../sims/ternary_offset29_discovery109.cpp) and [exact output](../sims/ternary_offset29_discovery109.json) preserve the calculation. Compile with `c++ -std=c++20 -O2 ternary_offset29_discovery109.cpp -o ternary_offset29_discovery109` and run the executable. This is a finite six-variable monomial search, not an all-dimensional equality theorem and not a test of every nonmonomial algebra. All remaining branches in Section4 stay open.
+[The C++20 discovery program](../sims/ternary_offset29_discovery109.cpp) and [exact output](../sims/ternary_offset29_discovery109.json) preserve the calculation. Compile with `c++ -std=c++20 -O2 ternary_offset29_discovery109.cpp -o ternary_offset29_discovery109` and run the executable. This is a finite six-variable monomial search, not an all-dimensional equality theorem and not a test of every nonmonomial algebra. All remaining branches in Section 4 are now settled by the algebraic proof in the all-cost theorem, not by this bounded census.
