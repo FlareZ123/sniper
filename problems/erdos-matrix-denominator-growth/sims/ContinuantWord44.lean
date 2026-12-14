@@ -37,7 +37,7 @@ theorem reversePair_bounds (w : List Int) :
   induction w with
   | nil =>
       intro _
-      decide
+      grind
   | cons a w ih =>
       intro hw
       have ha : 2 ≤ a := hw a (by simp)
@@ -243,7 +243,7 @@ theorem clears_signed_difference_divides (d L a b : Int) (y z : Rat)
   | inr h =>
       have hrev : (d : Rat) * (z - y) = 1 := by
         rw [← Rat.neg_sub y z, Rat.mul_neg, h]
-        decide
+        grind
       exact clears_difference_divides d L b a z y hz hy hrev
 
 theorem tridiagonal_entry_divides (w : Nat → Int) (x : Nat → Rat) (m : Nat)
@@ -261,10 +261,10 @@ theorem tridiagonal_entry_divides (w : Nat → Int) (x : Nat → Rat) (m : Nat)
     rcases alternating_third m with hp | hn
     · left
       rw [Rat.intCast_mul, Rat.intCast_ofNat, Rat.mul_assoc, he, hp]
-      decide
+      grind
     · right
       rw [Rat.intCast_mul, Rat.intCast_ofNat, Rat.mul_assoc, he, hn]
-      decide
+      grind
   exact clears_signed_difference_divides (3 * continuant w (m + 1)) L a b y z hy hz hu
 
 theorem common_factor_product (c p q L : Int)
