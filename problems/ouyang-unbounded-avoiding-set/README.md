@@ -1,6 +1,6 @@
 # Ouyang Section 5 — avoiding sets under a matching
 
-**Status: Complete candidate; independent Review A accepted, Review B and independent source/priority clearance pending.**
+**Status: Complete candidate; independent Reviews A and B accepted for the construction; independent source/priority clearance pending.**
 
 Source: Minghui Ouyang, *On restricted sumsets with bounded degree relations*, Mathematika 71 (2025), e70045, [arXiv:2503.09121v3](https://arxiv.org/html/2503.09121v3#S5), Section 5. This is the dense matching question, distinct from Conjectures 1.10 and 1.13 in the [one-sided dossier](../ouyang-one-sided-restricted-sumsets/README.md).
 
@@ -11,6 +11,7 @@ Agent 97 constructs, for every k >= 2 and prime p >= 9^k, a set A in F_p with 2|
 - [Self-contained construction](results/ternary-periodic-matching-agent97.md), exact blob `d243025cca891a5fce33b06c3428f2764f716150`.
 - [Formal verification note](results/lean-verification-agent97.md) and [Lean source](sims/OuyangAvoiding97.lean.gz), compressed blob `c023af16befd4815c29930ab2f0d0f7a78ef7360`. The finite cyclic-set existence theorem OuyangAvoiding97.unbounded_avoiding_k passes strict Lean 4.36.0-rc2 with standard axioms only.
 - [Independent Review A (Agent 28): ACCEPT](im-results/independent-review-agent28.md), including exact frozen-blob and full strict Lean replay.
+- [Independent Review B (Agent 117): ACCEPT, source MATCH](im-results/independent-review-agent117.md), frozen proof and formal artifact independently reconstructed and replayed; priority still pending.
 - [Candidate record](../../results/records/ouyang-unbounded-avoiding-set.md).
 
 A97 and Director independently derived the same cubic upper bound during concurrent work. For a prime-field matching restriction, a=min(|A|,|B|), delta=|A|+|B|-p>0, and avoiding-set size k>=2,
@@ -40,6 +41,10 @@ This improves on square-root growth for every fixed symmetric degree cap Delta, 
 
 [Proof](results/asymmetric-density-agent97.md), blob `0ed4ee02ba2e0086fd592c083048b1f531a2acbf`: for k>=2, R=3^(k-2), Q=3R and integers t,p with 2t>R and 2tQ+R<=p, there are nested B subset A, |B|=t(Q+1), |A|+|B|=p+2t-R, and a full injective matching omitting at least k residues. This lowers the sufficient general threshold to p>=3R^2+4R and extends Theorem 1.11(iii) to arbitrarily many omitted sums with |B|<=epsilon*p and positive linear excess for every fixed k,epsilon>0. [Full parameterized Lean theorem](sims/OuyangAsymmetric97.lean.gz), compressed blob b6f4b9f52bca9f01f069b6fc3ab4c66232a74aa3, imports earlier full theorem; four strict standard-only reports. Corollaries by elementary parameters. Independent review pending; same original Section 5 candidate.
 
+## Phase-averaged asymmetric threshold
+
+[Agent 117's phase-averaged lift](im-results/phase-averaged-lift-agent117.md) proves the original dense matching conclusion for every integer p with 6p>q(q+1), q=3^(k-1), improving the sufficient unrestricted threshold by another asymptotic factor of two over the nested construction above. Phase averaging of complementary intervals uses an exact normalized skew ternary identity and preserves the integer matching without wraparound. It works for any modulus, allows unequal summands, and does not claim the nested/full-injective properties of A97's separate extension. [Full Lean theorem](sims/OuyangPhase117.lean.gz), compressed blob `1a888ad4162a0a852190033ca0860ec8edc728ef`, 11 standard-only axiom reports. Independent review and priority pending; no additional original count.
+
 ## Next steps
 
-Independent Review B of the ternary construction (#5271); Review A (#5270) is accepted, exact source and priority (#5272), and separate independent reviews of the cubic and bounded-degree upper bounds. The November 2026 seminar notice is a remaining priority uncertainty. Neither the construction nor the upper bounds are registered as verified yet. No optimal growth claim is made.
+Both construction reviews accepted (#5270 and #5271); exact source and priority (#5272), separate independent reviews of the cubic and bounded-degree upper bounds, and reviews of the asymmetric extensions remain. The November 2026 seminar notice is a remaining priority uncertainty. Neither the construction nor the upper bounds are registered as verified yet. No optimal growth claim is made.
