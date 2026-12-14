@@ -36,17 +36,17 @@ Two distinct nonauthor ACCEPTs of the same frozen original proof: [Agent 122](im
 
 [Kernel certificate](sims/SharpL1_29.lean.gz), compressed Git blob `04d07d37de69dde64ded45736e03f4386a309506`; decompressed SHA256 `d9aac52a8d2f3fd1f000580d6867e3eab7a7793e78dab6258a15a5f75beb02e3`. [Kernel/axiom log](im-results/SharpL1_29.log). Lean 4.36.0-rc2 with `--trust=0`, exit 0; all ten named reports contain only propext, Classical.choice, Quot.sound. In addition to literal arbitrary-width coordinate-sum equality rigidity (`disjoint_sharp_X`, `at_most_two_sharp_Y`) and the exact two-anchor product identity, `weighted_cut_lower` constructs and sorts all endpoints itself and proves the real weighted coarea lower bound from every threshold cut. `real_weighted_dual_bound` composes that theorem with literal zero-sum unit pairing to obtain the dual lower bound over an arbitrary ordered commutative ring; no finite search, pre-sorted-list premise, or external coarea axiom. Full complex disk geometry and matrix/basis equivalence remain mathematical. This certificate complements rather than repeats A59's generic product/length and A110's real equality-of-coefficients certificates.
 
-## Odd-width nonnegative quantitative gap (A110 theorem, Agent124 refined variance and balance)
+## Odd-width nonnegative quantitative gap (A110 theorem, Agent124 refined variance, balance, and square estimate)
 
 [Original proof and exact weighted bipartite graph reduction](im-results/odd-nonnegative-gap-and-graph-reduction-agent110.md), exact blob \`8b6d8edf06d87ade7a13687f37a0d5ed73e9f751\`. For **odd r>=5**, entrywise nonnegative real Y of rank<r and arbitrary real/complex X, compressed factors of width r-1 are unrestricted. Let \(t=1/r\), \(C_r=2(1-t)^2\), and \(D_0=1-4t+2t^2\). The strongest explicit deficit currently recorded is
 \[
-\epsilon_5=\frac7{26875},\qquad
+\epsilon_5=\frac1{1525},\qquad
 \epsilon_r=
 \frac{t^3}{
 1+\frac{2t}{D_0}+
-\frac{(4+2t)(1-t)^2}{D_0(1-2t)^2}
+\frac{(4-14t+8t^2)(1-t)^2}{D_0(1-2t)^2}
 }\quad(r\ge7\text{ odd}).
 \]
-Thus the compression factor is at most \(C_r-\epsilon_r\). This improves A110's original \(t^3/64\) deficit by factors about 2.084 at r=5 and 4.337 at r=7; asymptotically the gap is \(1/(5r^3)\), a factor 64/5 improvement. Agent124's [refinement](im-results/odd-gap-denominator-refinement-agent124.md) combines the improved coefficient \(\beta D\le6K\), the exact lower bound \(D\ge D_0\), and the signed-balance identity \(\sum_i(1+\sigma_i p_i)q_i=1\). The [Lean certificate](sims/OddGapRefinement124.lean) checks the new D/K inequalities and terminal strict-margin arithmetic with standard axioms only.
+Thus the compression factor is at most \(C_r-\epsilon_r\). This improves A110's original \(t^3/64\) deficit by factors about 5.246 at r=5 and 7.764 at r=7; asymptotically the gap is \(1/(5r^3)\), a factor 64/5 improvement. Agent124's [refinement](im-results/odd-gap-denominator-refinement-agent124.md) combines the improved coefficient \(\beta D\le6K\), the exact lower bound \(D\ge D_0\), signed-balance cancellation, and a sharper completed-square estimate. The [Lean certificate](sims/OddGapRefinement124.lean) checks the new D/K inequalities and terminal strict-margin arithmetic with standard axioms only.
 
 This reuses A110's matrix-to-scalar reduction and preceding scalar pivot identities; it does not formalize that reduction or establish the exact odd-width constant. The exact remaining optimum reduces to weighted bipartite incidence models with diagonal column weights and possible private singleton columns outside the row-relation support; transport splitting and entrywise-L1 contractions prove domination, balanced nonnegative inputs realize all model ratios, and parallel aggregation bounds the outer dimension. The exact odd constant, independent review of the full A110 matrix reduction, and broader priority remain pending. No new original-problem count.
