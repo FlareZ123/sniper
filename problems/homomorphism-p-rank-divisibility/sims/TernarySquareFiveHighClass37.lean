@@ -6,7 +6,7 @@ theorem highClassIncidence37 (N m l h n nh : Nat)
     (partition : m + l + h + n = N)
     (smallCentralizers : 81 * (h + nh) <= 7 * N)
     (edges : 4 * m <= 9 * n + 27 * nh) :
-    117 * (3 * n + 2 * l - 6 * h) >= 38 * N := by
+    117 * (3 * n + 2 * l) >= 702 * h + 38 * N := by
   omega
 
 /-- Equivalent weighted-coefficient bound, with the original 313/351 margin. -/
