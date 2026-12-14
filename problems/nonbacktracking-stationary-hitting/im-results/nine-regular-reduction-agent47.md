@@ -1,6 +1,6 @@
 # Fixed 9-regular gap: all-order reduction to 84 finite profiles
 
-Author: A47, 2026-12-14. Companion to Q3, issue #4444; independent review pending. This is a finite reduction, **not** a complete proof of the degree-nine extremum or an original problem resolution.
+Author: A47, 2026-12-14. Companion to Q3, issue #4444. **This reduction is completed by [the all-order degree-nine proof](nine-regular-all-agent47.md), which closes every residual below.** The present document preserves the first proof stage; the complete theorem is author-level, with independent review and scoped priority pending. No original problem count change.
 
 ## Statement
 
@@ -33,7 +33,7 @@ For every point entrance a, the desired local estimate is J_H(a)<=A(s,k)-eps*s, 
     (46,4),(46,6),(48,4),(48,6),
     (50,4),(50,6),(52,4),(52,6),(54,4).
 
-The first two are the already understood dense neutral block and the unique one-port equality cap; they are retained in the list because the particular forest-only screen below does not discharge them. Thus 82 other profiles remain, all bounded in order and stub count. Closing them would give the candidate asymptotic max Delta=c*n-2log_8(n)+O(1) by the earlier odd-regular argument, with no restriction on the original order n.
+The first two are the already understood dense neutral block and the unique one-port equality cap; they are retained in the list because the particular forest-only screen below does not discharge them. Thus this first-stage screen leaves 82 other profiles, all bounded in order and stub count. Their closure in the companion manuscript gives the asymptotic max Delta=c*n-2log_8(n)+O(1) by the earlier odd-regular argument, with no restriction on the original order n.
 
 ## Electrical ingredients and dependencies
 
@@ -142,6 +142,6 @@ The 95 distinct coefficient/base/charge runs close 46 further profiles. The smal
 
 ## Reproduction and next step
 
-[Exact certificate archive](../sims/nine47-certificate.tar.gz), git blob d0540e5e4780a85923a2645ec01a3306a1341288, SHA256 4f5c99ca29161d82ba692aeda8d56795edc365ddd3641e9270a41d30d8d29e9d. Extract, then run python3 replay.py (C++17 compiler and Python standard library, default four workers). The fresh replay printed 140928 PASS, 414 -> 178 -> 130 -> 84 and the exact margin and pairs above. Lean 4.36.0-rc2: run lean NBNineReduction47.lean; all ten scalar declarations passed strictly (seven axiom-free or three using only propext and Quot.sound; see bundled output). Lean checks the scalar dual, tail, contracted cut floors and series mass, not the full graph reduction or C++ recurrence.
+[Exact certificate archive](../sims/nine47-certificate.tar.gz), git blob d0540e5e4780a85923a2645ec01a3306a1341288, SHA256 4f5c99ca29161d82ba692aeda8d56795edc365ddd3641e9270a41d30d8d29e9d. Extract, then run python3 replay.py (C++17 compiler and Python standard library, default four workers). The fresh replay printed 140928 PASS, 414 -> 178 -> 130 -> 84 and the exact margin and pairs above. Lean 4.36.0-rc2: run lean NBNineReduction47.lean; all ten scalar declarations passed strictly (six axiom-free or four using only propext and Quot.sound; see bundled output). Lean checks the scalar dual, tail, contracted cut floors and series mass, not the full graph reduction or C++ recurrence.
 
-Remaining work: explicit neutral/cap anchors, simultaneous cumulative cut-count constraints, a sharper structural bound on small cuts jointly with series-class and metric-core slack, then exact local closure. Unlike a growing-order search, this is a finite, precisely delimited question. If the remaining local estimates hold, the identity c+7ell=8/9 gives block additivity and the earlier odd-degree bridge-distance argument transfers (the cap value follows from A33's hub/cap computation). No new original problem count; Q3 external priority remains HOLD.
+Subsequent work in the linked completion discharges the neutral/cap anchors, uses simultaneous cumulative cut-count constraints and a dense series-class split, and closes all residuals. Unlike a growing-order search, this is a finite, precisely delimited question. If the remaining local estimates hold, the identity c+7ell=8/9 gives block additivity and the earlier odd-degree bridge-distance argument transfers (the cap value follows from A33's hub/cap computation). No new original problem count; Q3 external priority remains HOLD.
