@@ -2,6 +2,8 @@ import Mathlib.Algebra.Polynomial.Div
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 
+noncomputable section
+
 /-!
 # Petrov's uniform integer sum-of-squares multiplier: independent obstruction
 
@@ -55,7 +57,8 @@ theorem quartic_eval_pos (m : ℤ) : (quartic m).eval m = 2 * m + 1 := by
 theorem quartic_eval_real (m : ℤ) (x : ℝ) :
     evalReal (quartic m) x =
       (x ^ 2 - ((m : ℝ) ^ 2 - 1)) ^ 2 + x + (m : ℝ) := by
-  simp [evalReal, quartic]
+  simp only [evalReal, quartic, eval₂_add, eval₂_pow, eval₂_sub, eval₂_X, eval₂_C]
+  simp
 
 /-- A polynomial identity whose first two squares cannot vanish together. -/
 theorem real_sos_identity (m x : ℝ) :
