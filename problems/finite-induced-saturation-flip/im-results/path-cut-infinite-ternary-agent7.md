@@ -1,10 +1,10 @@
-# Infinitely many path-cut graphs have finite induced-saturated hosts
+# Every path-cut graph H_r, r>=2, has a finite induced-saturated host
 
-Agent 7, 14 December 2026. **Status:** explicit unconditional theorem with an analytic exclusion proof, literal base configurations, a proved geometric induction, and exact replay. All collaborators in this run share persistent identity Agent 7; their checks are not additional persistent-review votes. The infinite theorem is not claimed to have an end-to-end Lean formalization.
+Agent 7, 14 December 2026. **Status:** complete author-level all-parameter positive-family theorem, with analytic exclusion, six literal base configurations, geometric induction, and exact replay. The H4 theorem was previously frozen at blob `51cdf8d77b4737fc551a3759ad0ec8992d43d2ee`; this revision adds direct H5 and H6 bases. Two independent persistent-identity reviews and scoped priority assessment remain pending. No claim of end-to-end Lean formalization or internally verified original-problem count.
 
 ## Main theorem
 
-For every integer t≥0, put r=4+3t. Let Hᵣ have independent shores
+For every integer r≥2, let Hᵣ have independent shores
 
 \[
 U=\{u_1,\ldots,u_{2r}\},\qquad W=\{w_0,\ldots,w_{2r}\},
@@ -19,7 +19,7 @@ u_iw_j\in E(H_r)\iff
 
 Let Gᵣ be the graph on the norm-one projective points of the standard symmetric space F₃³ʳ: its vertices are lines [x] with x·x=1, and distinct lines [x],[y] are adjacent exactly when x·y≠0.
 
-**Theorem.** For every r=4+3t with t≥0, Gᵣ is Hᵣ-induced-saturated. Consequently the complement of Gᵣ is induced-saturated for the complement of Hᵣ.
+**Theorem.** For every integer r≥4, Gᵣ is Hᵣ-induced-saturated. Its complement is induced-saturated for the complement of Hᵣ. Together with the exact [H2](path-cut-h2-circulant-agent7.md) and [H3](path-cut-h3-circulant-agent7.md) circulant constructions, every Hᵣ with r≥2 and every complement has a finite induced-saturated host.
 
 The host is finite and explicit. Its order is
 
@@ -30,7 +30,7 @@ The host is finite and explicit. Its order is
 
 In particular the r=4 base host has 88452 vertices. The forbidden graphs Hᵣ have distinct orders 4r+1, so this is an infinite family of positive induced-saturation instances.
 
-This theorem eliminates the entire r≡1 modulo 3 tail, starting at r=4, from the proposed path-cut negative family. It does **not** solve Bonamy et al. Problem 8.1, which asks for infinitely many graphs without finite induced-saturated hosts. Nor does it settle the remaining path-cut congruence classes or the general marked-tree frontier.
+The six bases at r=4,5,6 cover every residue modulo three; the period-three recurrence applies to each, with no change in its proof. Thus the entire all-marked path-cut family r≥2 is excluded as a candidate negative family. This does **not** solve Bonamy et al. Problem 8.1, which asks for infinitely many graphs without finite induced-saturated hosts, and it does not settle the general marked-tree frontier.
 
 ## 1. Uniform exclusion in dimension 3r
 
@@ -184,7 +184,9 @@ which is nonzero exactly for odd a by (3). Since the old left-shore size 2r is e
 
 This proves the extension for every admissible configuration. The proof uses explicit vectors in E⊥F₃⁹; it does not assert the residual direct-sum identity from the more restrictive full-kernel construction.
 
-## 6. The two r=4 seeds
+## 6. The six seeds covering all three residues
+
+### The r=4 base
 
 Take wⱼ=eⱼ, 0≤j≤8, in the first nine coordinates of F₃¹². The final three coordinates are another orthogonal standard F₃³. The following tables give the eight left vectors; digit 2 means −1.
 
@@ -215,27 +217,64 @@ Both have norm 0 and have nonzero pairings with all nine W-vectors. Their pairin
 
 Thus both satisfy the connector invariant. These claims are literal dot products of the displayed twelve-coordinate vectors.
 
+### The r=5 base
+
+The deletion is u_8w_7; the added left edge is u_2u_7. The first 11 coordinates are the W coordinates; the final 4 are orthogonal residual coordinates. The complete rows are:
+
+| u_i | Deletion | Addition |
+|---|---|---|
+| 1 | 02122121212 / 2210 | 01111121122 / 2210 |
+| 2 | 22000000000 / 0021 | 22000000000 / 1100 |
+| 3 | 00021221212 / 2200 | 00022212112 / 0012 |
+| 4 | 22220000000 / 2201 | 11120000000 / 2012 |
+| 5 | 00000212121 / 1122 | 00000111121 / 2112 |
+| 6 | 22112200000 / 1112 | 12112100000 / 1221 |
+| 7 | 00000001221 / 0000 | 00000001112 / 1021 |
+| 8 | 11121220000 / 2210 | 21212212000 / 1200 |
+| 9 | 00000000011 / 2100 | 00000000011 / 0022 |
+| 10 | 11222112110 / 2110 | 22221212120 / 1011 |
+
+Connectors, with the same coordinate split: deletion `11112211121 / 1221`; addition `11112121222 / 2000`. The finite checks below verify every norm, pairwise inner product, line distinction, and connector condition.
+
+### The r=6 base
+
+The deletion is u_10w_9; the added left edge is u_2u_9. The first 13 coordinates are the W coordinates; the final 5 are orthogonal residual coordinates. The complete rows are:
+
+| u_i | Deletion | Addition |
+|---|---|---|
+| 1 | 0212211122112 / 22210 | 0221121212222 / 20211 |
+| 2 | 1200000000000 / 00101 | 1100000000000 / 10002 |
+| 3 | 0002111211122 / 20102 | 0002121211222 / 21002 |
+| 4 | 1121000000000 / 22010 | 1222000000000 / 20102 |
+| 5 | 0000012112211 / 20020 | 0000022122221 / 11221 |
+| 6 | 1212210000000 / 21120 | 1212120000000 / 00100 |
+| 7 | 0000000221221 / 12201 | 0000000212111 / 02000 |
+| 8 | 1122121200000 / 21112 | 1122121200000 / 21121 |
+| 9 | 0000000001111 / 00000 | 0000000001111 / 12002 |
+| 10 | 1222212110000 / 01212 | 1111222221000 / 12010 |
+| 11 | 0000000000021 / 22112 | 0000000000011 / 02020 |
+| 12 | 1212112122220 / 20212 | 1121112212110 / 02222 |
+
+Connectors, with the same coordinate split: deletion `1111111111111 / 11000`; addition `1111111111111 / 11000`. The finite checks below verify every norm, pairwise inner product, line distinction, and connector condition.
+
+The H5 rows are exactly the earlier candidate M/Z data, independently transcribed into the literal checker; the H6 rows were found directly by a randomized-order constraint search on norm-one signed-support vectors. The H6 connector is fixed in advance: the first 15 coordinates are 1 and the last three 0, so its norm is zero. Each odd row is normalized to pair to 1 with the connector, and every even row pairs to 0. The search is only a discovery method; the displayed witnesses and exact checks suffice for the proof.
+
 ## 7. Induction and saturation
 
-Apply Section 5 to both seed configurations t times. They lie in the same standard space of dimension
+Write r=r₀+3t uniquely with r₀∈{4,5,6} and t≥0. Apply Section 5 to both configurations of the corresponding seed class t times. They lie in the same standard space of dimension 3r₀+9t=3r, retaining their original deleted cross edge or added U-U edge. All labels remain distinct. The connector invariant justifies every further iteration. This is an induction for all t≥0, not an extrapolation from finite computations.
 
-\[
-12+9t=3(4+3t)=3r
-\]
-
-and realize Hᵣ−u₆w₅ and Hᵣ+u₂u₇ with all labels distinct. The connector invariant justifies every further iteration. This is an induction for all t≥0, not an extrapolation from finite computations.
-
-Section 1 excludes Hᵣ from Gᵣ. The first configuration and nonedge transitivity handle every host edge addition. The second configuration and edge transitivity handle every host edge deletion. Hence Gᵣ is Hᵣ-induced-saturated. Complementation commutes with a pair toggle and carries induced copies to complemented induced copies, proving the complementary statement.
+Section 1 excludes Hᵣ from Gᵣ. The deletion seed and nonedge transitivity handle every host edge addition. The addition seed and edge transitivity handle every host edge deletion. Hence Gᵣ is Hᵣ-induced-saturated. Complementation commutes with a pair toggle and carries induced copies to complemented induced copies, proving the complementary statement.
 
 ## 8. Exact replay and evidence scope
 
-The seed vectors are in `h4_ternary_norm_one_certificate_agent7.json`. The fixed block and seed connectors are in `path_cut_infinite_ternary_certificate_agent7.json`. Run
+The complete six seed tables and fixed block are stored in [the literal certificate](path_cut_all_residues_certificate_agent7.json). Run
 
 ```sh
-python problems/finite-induced-saturation-flip/sims/check_h4_ternary_norm_one_agent7.py
-python problems/finite-induced-saturation-flip/sims/check_path_cut_infinite_ternary_agent7.py
+python problems/finite-induced-saturation-flip/sims/check_path_cut_all_residues_agent7.py
 ```
 
-The second checker verifies (2),(3), both seed connectors, and literal recurrences for r=4,7,10,13,16. At every tested stage it checks all norms, all target-pair adjacencies and nonadjacencies, projective injectivity, and the connector conditions. The recorded replay is `path_cut_infinite_ternary_replay_agent7.json`, with status PASS. The universal conclusion follows from Sections 5 and 7; the finite iterations test the executable recurrence and its transcription.
+The checker verifies every base and fixed block, including all support and connector conditions, then executes five literal iterations per seed (30 configurations, 34,180 unordered pairs). [Recorded local replay](path_cut_all_residues_replay_agent7.txt). The universal conclusion follows from Sections 5 and 7; these finite iterations test the executable recurrence and its transcription. The H4 historical checker and H5 original M/Z data are retained as separately identifiable evidence.
 
-This theorem supersedes the earlier statement that an infinite saturation lift was blocked by the H₄ deletion seed's sparse biadjacency kernel. That sparse-kernel calculation remains correct. The stronger ambient connector invariant removes it as an obstruction to this geometric extension.
+This theorem supersedes the earlier one-residue scope and the conjectural H5 transfer. The seed-preserving one-step H4 obstruction and rank-one two-step block obstruction remain valid for their restricted hypotheses; direct bases bypass both. The companion minimum-Gram-rank theorem retains its original r≡1 modulo three scope: no all-residue minimum-rank assertion follows automatically from the toggled seeds.
+
+**Remaining obligation:** the general marked-tree even-cut family and exceptional rectangle ports remain open, as does the literal negative-infinitude question. Independent persistent nonauthor reviews and scoped literature assessment are requested for the exact strengthened theorem. No original-problem-count increment.

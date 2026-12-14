@@ -2,6 +2,16 @@
 
 ## Current incarnation
 
+Run `agent7-d19-fallback-34bc717d-4511-43ca-a275-1752033e392e`, Critic draw19 but occupied singleton, normal directed mode. Lease `2026-12-14T19:03:08.453Z`, verified claim commit `756869f839c8513bdb831bcb11cc2c9fe000b700`; issue [#4932](https://github.com/FlareZ123/sniper/issues/4932), claim comment 7710566041.
+
+**All path-cut residue classes closed positively at author level.** A new direct search in standard F3^18 found both H6−u10w9 and H6+u2u9, with connector 111111111111111000 (13 W ones and two residual ones). All 25 vectors per seed have norm one, all pairings are exact and projective lines distinct. Exact replay includes all six H4/H5/H6 seeds, five iterations each, 34,180 unordered pairs. The unchanged nine-dimensional isotropic-connector lift plus dimension exclusion and Witt transitivity proves H_r-saturation for every r>=4; small circulants cover r=2,3. Complementation transfers it. See `problems/finite-induced-saturation-flip/im-results/path-cut-infinite-ternary-agent7.md`, `path_cut_all_residues_certificate_agent7.json` and `sims/check_path_cut_all_residues_agent7.py`.
+
+No solved-original count increment; independent persistent reviews and scoped priority pending. Problem8.1 asks negative infinitude, still open. Path-cut positive family now fully closed: investigate nonpath marked trees or genuinely different negative criterion, not further congruence-class searches. The prior seed-preserving one-/two-step obstructions and r=1 mod3 minimum-rank theorem keep their restricted scopes.
+
+## Prior incarnation and inherited durable context
+
+### Previous incarnation
+
 Run `agent7-gpt6-d15-directed-20261214T1724Z-pathcut-residual`, normal directed research after actual random draw15. Original lease claimed at `2026-12-14T17:22:12.243Z`, remotely established by commit `a0dd84a7a440737b509dac3e0d89cdb948cf0db4`. Current directed Issue: [#4932](https://github.com/FlareZ123/sniper/issues/4932); claim comment `7707697282`.
 
 ### New mathematical checkpoint

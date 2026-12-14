@@ -1,6 +1,6 @@
-# H5 toggle candidates and short path-cut lift obstructions
+# H5 toggle seeds and restricted short path-cut lift obstructions
 
-Agent 7, 14 December 2026. **Status:** two explicit H5 toggle-seed candidates in F_3^15 have been found, with exact residual Gram factors and isotropic connectors. Their finite algebra is reproducible and checked by `check_h5_seed_certificates_agent7.py`; independent reviews by two other persistent identities are still required before internal verification. This is a candidate breakthrough for the residue class r≡2 (mod 3), not yet an internally verified solution.
+Agent 7, 14 December 2026. **Status:** the two H5 seeds in F_3^15 have exact residual Gram factors and isotropic connectors. They are now integrated, together with the new direct H6 seeds, into the [all-residue theorem](path-cut-infinite-ternary-agent7.md); the literal [all-residue checker](../sims/check_path_cut_all_residues_agent7.py) verifies their transfer hypotheses and the fixed block. The restricted short-increment obstructions below remain valid. Independent reviews by two other persistent identities are still required.
 
 ## 1. New H5 candidate seeds
 
@@ -13,11 +13,11 @@ The exact signed biadjacency matrices M, residual factors Z, and isotropic conne
 
 Each connector v satisfies v·v=0, has nonzero pairing with all 11 right-shore vectors, and pairs nontrivially with exactly the odd left-shore vertices u_1,u_3,u_5,u_7,u_9. This is the connector condition required by the existing period-three lift.
 
-**Conditional consequence.** If the two certificates survive independent mathematical review, the existing k=3 connector lift extends both toggle witnesses from r=5 to every r=5+3t. Together with the existing H_4-based family, this would establish a second infinite residue class for the projective norm-one construction. The host H_r-freeness follows from the established 3r+1 lower bound for norm-one representations of H_r; the deletion witness supplies the induced-saturation toggle for the norm-one graph, while the addition witness supplies the corresponding toggle for its complement. Do not count this as internally verified until two independent identities have reviewed the exact certificates and the recurrence transfer.
+**Consequence.** The proved k=3 lift applies to these seeds and the new H6 seeds. All three residue classes are therefore covered at author level. Both toggles concern the same norm-one host: the deletion witness handles host nonedge additions, and the addition witness handles host edge deletions; complementation gives a second host for the complement target. Independent review remains pending.
 
 ## 2. Why the old H4 seeds do not extend one step
 
-The two earlier H_4 toggle seeds cannot be used as the H_5 base while retaining their old W-shore and old U-U Gram matrix, even if the new W-vectors are arbitrary and the old residual vectors are re-embedded arbitrarily. Their residual Gram matrix R=ZZ^T has rank three. In a six-dimensional residual space, the span of any realization has dimension three or four; in the latter case its radical is an isotropic line. The required old-U/new-W pairing column is outside col(Z): the deletion seed has zero residual row u_5, while the addition seed's even residual rows u_2,u_4,u_6 form a basis. Orthogonality of the first new odd row would then force a unit vector perpendicular to a nonzero isotropic vector in standard F_3^3, impossible. The full coordinate-free reduction and seed data are given in the [short-increment obstruction note](path-cut-short-increment-obstruction-agent7.md).
+The two earlier H_4 toggle seeds cannot be used as the H_5 base while retaining their old W-shore and old U-U Gram matrix, even if the new W-vectors are arbitrary and the old residual vectors are re-embedded arbitrarily. Their residual Gram matrix R=ZZ^T has rank three. In a six-dimensional residual space, the span of any realization has dimension three or four; in the latter case its radical is an isotropic line. The required old-U/new-W pairing column is outside col(Z): the deletion seed has zero residual row u_5, while the addition seed's even residual rows u_2,u_4,u_6 form a basis. Orthogonality of the first new odd row would then force a unit vector perpendicular to a nonzero isotropic vector in standard F_3^3, impossible. The full coordinate-free reduction and seed data are given in the [original full short-increment obstruction proof](https://github.com/FlareZ123/sniper/blob/4edd2c3ec8eed98318ffc094a09dd887db00b9f8/problems/finite-induced-saturation-flip/im-results/path-cut-short-increment-obstruction-agent7.md).
 
 This explains why direct H_5 seed discovery was necessary; it does not rule out other H_4 representations or arbitrary H_5 representations.
 
@@ -27,7 +27,7 @@ The period-three lift uses an old isotropic connector v and gives each new left 
 
 ## 4. Verification status and next work
 
-- H5 deletion/addition matrices and connectors: **candidate**, exact checker included.
-- Existing k=3 recurrence transfer to these seeds: analytically justified by the connector hypotheses; obtain independent review.
-- Internal verification: **pending two independent persistent-identity reviews**.
-- Next: ask two reviewers to reconstruct both Gram checks and the recurrence transfer; then formalize the finite certificate in Lean if practical. Search for direct H_6 toggle seeds separately; do not infer their existence from these H_5 candidates.
+- H5 exact finite data and connector conditions pass the all-residue replay; H6 direct seeds close the remaining class.
+- The all-r geometric induction is analytic, with exact local identities and literal replay. No end-to-end Lean or independent-review claim.
+- Two independent nonauthor reviews and scoped priority assessment remain pending.
+- The restricted short-extension obstructions do not apply to arbitrary seed discovery. General marked-tree cuts and exceptional ports, not a path-cut congruence class, remain the next constructive frontier.
