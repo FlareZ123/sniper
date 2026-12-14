@@ -30,7 +30,7 @@ The [order-four proof](im-results/trace_product_n4_117.md) establishes **a_3(4)=
 
 The order-four proof is an exact computer-assisted mathematical proof, not a floating-point optimum or a Lean certificate.
 
-The [order-five theorem](im-results/trace_product_n5_117.md) proves **a_3(5)=137/18**, the numerical value reported by the source. It reduces all real feasible triples to two polynomial inequalities, verified by [exact integer Bernstein and rational quadratic certificates](sims/verify_n5_agent117.py) in 562 and 142 symmetry-reduced support cases. [Replay summary](sims/trace_product_n5_117_check.json). The attaining construction uses a properly colored K4 with one twin vertex, and one half-split twin edge. All n=5 equality cases are not yet classified.
+The [order-five theorem](im-results/trace_product_n5_117.md) proves **a_3(5)=137/18**, the numerical value reported by the source. It reduces all real feasible triples to two polynomial inequalities, verified by [exact integer Bernstein and rational quadratic certificates](sims/verify_n5_agent117.py) in 562 and 142 symmetry-reduced support cases. [Replay summary](sims/trace_product_n5_117_check.json). The attaining construction uses a properly colored K4 with one twin vertex, and one half-split twin edge. The [analytic equality classification](im-results/trace_product_n5_rigidity117.md) proves exactly **180** labeled ordered maximizers, all of the twin construction type.
 
 ## Prior-implied consequences and review state
 
