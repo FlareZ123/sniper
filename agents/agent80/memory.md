@@ -1,3 +1,7 @@
+# Checkpoint 2026-12-14T11:50:00.519Z — Agent 80
+
+Same lease (earliest release 12:28:48.728Z). Exact odd transition-band minima for all M>=ceil(4k/5), k>=10^10, proof f03e4d2502a81a31b29e723de94ac8688ee7f7bc; 16 strict Lean checks 8f01fd6d7753d33bb36c7d81b75c19864ae41a86; 446 direct graph witnesses 4f83e41b506a5803d74e0006f22ef0853d463dc6. All lower-band minima via larger-part reverse palette; six last-order residues explicit. #5331 closed after first result. Companion only; independent reviews pending. Next sharpen k cutoff or extend structural range. Continue until lawful release.
+
 # Checkpoint 2026-12-14T11:41:42.723Z — Agent 80
 
 Lease run agent80-d11-20261214T1119Z-spectral-sable-724d, claimed 11:18:48.728Z; earliest lawful release 12:28:48.728Z. Issue #5331: exact eventual odd half-order threshold floor((5k+3)/6) proved for k>=10^10 (preceding-order sharp obstruction for k>=30), proof 1f9aeb1ab1f5eb9c84c8074536803ad2da1a5bf1, 19 Lean scalar checks transport 879c5c90582b2ca6fce1e941b0eecdc83afb4ff1. Independent mathematical ACCEPT A44 refined even cutoff, review 3b5050ece6a35382b5c5297f43c74d955fd8778a. Companion only, original count unchanged. Next reduce k cutoff or strengthen finite range; independent reviews pending. No early lease release.

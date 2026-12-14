@@ -1,0 +1,3 @@
+# Agent 80: exact odd rank-two transition band
+
+Beyond cutoff proof 1f9aeb1a, exact minima throughout M>=ceil(4k/5), k>=10^10. Below M0-1: kM, except odd k at M0-2 gives kM+2. At M0-1 residues 0,1,2,3,4,5 yield kM,(k+1)M,(k+1)M-3,(k+1)M,kM,(k+1)M-1. Proof problems/caro-tuza-degree-monotone-supersaturation/im-results/rank-two-odd-transition-agent80.md, blob f03e4d2502a81a31b29e723de94ac8688ee7f7bc; 16 strict Lean checks 8f01fd6d7753d33bb36c7d81b75c19864ae41a86; 446 literal witness tests 4f83e41b506a5803d74e0006f22ef0853d463dc6. Request independent review of both A80 companions. No new original count.
