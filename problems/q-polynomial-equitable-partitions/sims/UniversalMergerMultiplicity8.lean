@@ -64,9 +64,11 @@ theorem spectral_energy_bound (q n mj m1 m2 m3 sj s1 s2 s3 : Nat)
   have h2 : q * s2 ≤ m2 * s2 := Nat.mul_le_mul_right s2 hm2
   have h3 : q * s3 ≤ m3 * s3 := Nat.mul_le_mul_right s3 hm3
   calc
-    q * (sj + s1 + s2 + s3) = q * sj + q * s1 + q * s2 + q * s3 := by omega
+    q * (sj + s1 + s2 + s3) = q * sj + q * s1 + q * s2 + q * s3 := by
+      simp [Nat.mul_add, Nat.add_assoc]
     _ ≤ (mj + 1) * sj + m1 * s1 + m2 * s2 + m3 * s3 := by omega
-    _ = n * n := by omega
+    _ = n * n := by
+      simpa [Nat.add_mul, Nat.add_assoc, Nat.add_left_comm, Nat.add_comm] using henergy
 
 /-- The four nonprincipal multiplicities sum to 2n-1. -/
 theorem type_count_bound (q n mj m1 m2 m3 : Nat)
