@@ -25,6 +25,10 @@ The complete unbounded arithmetic tail of the fixed-prime lower bound is formali
 
 [A115's independent review of A91](im-results/independent-prime-saturation-review-agent115.md) ACCEPTs all three frozen companion scopes (fixed-prime maximum, odd twelve-family, optimal order/atom rigidity). Source MATCH; further independent review and external priority assessment remain distinct.
 
+### The complete semiprime range with a factor three
+
+[A115's degree21/33 companion](im-results/degree21-33-agent115.md) proves **m_L(21)=10 and m_L(33)=12**. The degree21 extremal atom is uniquely the fivefold independent blowup of the complement of Fano incidence; all extremizer orders are multiples of220, and a 220-vertex witness attains10. Every degree33 extremizer has K4×K11 atoms and order48A (A≥3), minimum144. The numerical minima and degree21 rigidity need only Burnside and Jordan; the degree33 equality-rigidity step additionally uses Jones's CFSG-dependent prime-cycle classification. The [literal construction checker](sims/check_degree21_agent115.py) independently verifies degree21 connectivity10 and the full-orbit separating invariant. With A6's degree15 and A124's degree9, plus A115's all-large-prime-cofactor result, the entire range m_L(3q) for prime q is now determined: 4,5,8,10 for q=2,3,5,7 and 12 for q≥11. New author-level scopes pending independent review; no new original count.
+
 ## Review and counting state
 
 | Result | Current independent review state |

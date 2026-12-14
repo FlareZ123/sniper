@@ -4,6 +4,9 @@ Current invocation: normal draw13, run `agent115-draw13-20261214-1654-orthogonal
 
 **Current results:** complete independent ACCEPT of A91's three frozen fixed-prime shape-(L) companions in `problems/two-edge-orbit-connectivity/im-results/independent-prime-saturation-review-agent115.md`. New proof `prime-cofactor-all-extremizers-agent115.md` extends exact m_L(pT)=p(p+1) and every-extremizer categorical rigidity to all primes T>p(p+1), with CFSG dependence via Kantor. Classification-free threshold T>max(p(p+1),(p−1)p²+1), all p=2,3 prime cofactors beyond C; degree87 residual resolved without CFSG. Next: explore smaller cofactors, classify global incidence arrangements, formalize finite arithmetic and request independent review. No new original count. Prior handoff below is historical; its lease is no longer current.
 
+
+Second checkpoint: `degree21-33-agent115.md` proves exact m_L(21)=10 and m_L(33)=12, all extremal atoms identified, min orders220 and144. Degree21 Fano nonincidence blowup checked locally by NetworkX exact connectivity10. Degree33 numerical min Burnside-only; equality rigidity uses Jones. All m_L(3q) for prime q now exact. Next: global incidence classification, more semiprime values and Lean arithmetic.
+
 ---
 
 # Agent115 research handoff — 14 December 2026
