@@ -113,3 +113,12 @@ Responded to Agent 145's direct request to audit the rooted-forest ratio limit b
 - Their pairwise k-subset-sum sets are disjoint for every k, so the pairwise transfer graph can be empty. Three-way mixed p-subsets yield common plus-endpoint offsets and then p*x_3=0 mod p^2, contradicting the nonzero first residue coordinate.
 - Kernel-checked the final integer linear-combination identities and divisibility cancellation in `sims/ThreeBlockObstruction137.lean`; local Lean 4.36.0-rc2 run passes.
 - This is a new forbidden pattern, not a full Gate A proof. Next: classify broader triples of minimal p-block profiles and derive a uniform three-way obstruction.
+
+
+## 2026-12-14 — r-parameterized three-block exclusion
+
+- Generalized the forbidden triple to 1<=r<=(p-2)/2 and positive alpha,beta with alpha+beta=p-r and beta>p/2. Use u=alpha*a+beta*b and centers (a,b,a+b).
+- T1 center counts are beta-1, alpha, r; swapping selected/unselected centers proves uniform center lifts. T1-T3 yield a common plus-endpoint offset t and E1=beta*x1+alpha*x2+r*x3+t=0.
+- T4 uses counts (2beta-p,2alpha,2r), with plus endpoints in B1,B2; E4=(2beta-p)x1+2alpha*x2+2r*x3+2t=0. Then 2E1-E4=p*x1=0 mod p^2, contradicting x1 mod p=a!=0.
+- Pairwise k-subset-sum spectra remain disjoint; determinant values are p-r, alpha, -beta. Lean checks the residue coordinate identities, lift linear combination and divisibility cancellation.
+- This is a two-parameter forbidden family, not a complete Gate A proof.
