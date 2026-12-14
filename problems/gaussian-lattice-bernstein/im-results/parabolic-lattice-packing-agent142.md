@@ -124,15 +124,43 @@ D^{m-1}\mid b^m.
 \]
 At each prime \(p\mid D\) the leading term \(ab^m\) remains a \(p\)-adic unit multiple of \(b^m\), and the unique-minimum argument in the proof of (P1) is unchanged. The converse follows because every term has sufficiently large valuation whenever \(D^{m-1}\mid b^m\), regardless of coefficients. Thus the literal monomial mesh is exact whenever the leading coefficient is **coprime to the reciprocal lattice parameter \(D\)**. In particular, lower-degree integer perturbations cannot create any additional lattice samples at such scales.
 
-## Rational polynomial corollary for integral \(\kappa H\)
+## Arbitrary **rational** reciprocal scale for polynomial graphs
 
-The preceding integer-coefficient theorem actually covers **every fixed rational polynomial** at an integral parameter \(D=\kappa H\). If \(Q\in\mathbb Q[t]\) has degree \(m\ge2\), select any positive integer \(C\) clearing its denominators and write \(P=CQ\in\mathbb Z[t]\), with integer leading coefficient \(a\ne0\). For any lattice point \((Ht,HQ(t))\), setting \(b=Dt\in\mathbb Z\) gives \(D Q(b/D)\in\mathbb Z\), hence \(D P(b/D)=C D Q(b/D)\in\mathbb Z\). The necessary divisibility and packing bound (G1) therefore apply unchanged:
+The degree-\(m\) necessary packing bound (G1) holds more generally for **all positive rational** \(D=\kappa H=U/V\), not only integral \(D\). Let \(P\in\mathbb Z[t]\) have leading coefficient \(a\ne0\), with \(\gcd(U,V)=1\). If \(b=Dt\in\mathbb Z\) and \(D P(b/D)\in\mathbb Z\), then
+\[
+\boxed{\quad \frac{s_m(U)}{\gcd(s_m(U),|a|)}\mid b,\qquad
+\#\{\text{such points on interval length }L\}
+\le1+L|a|D^{1/m}.\quad}\tag{G3}
+\]
+Here \(s_m(U)=\prod_{p^e\Vert U}p^{\lceil e(m-1)/m\rceil}\).
+
+**Proof.** Fix a prime \(p\mid U\). With \(e=v_p(U)\), \(r=v_p(a)\), \(v=v_p(b)\), and \(p\nmid V\), the \(j\)-th term of
+\[
+D P(b/D)=\sum_{j=0}^m c_jb^jD^{1-j}
+\]
+has \(p\)-valuation at least \(jv-(j-1)e\), except its leading term has valuation exactly \(r+mv-(m-1)e\). If
+\(v<\lceil(m-1)e/m\rceil-r\), then \(v<e-r\), and every lower term has strictly larger valuation than the leading one, since the valuation difference is at least \((m-j)(e-v)-r>0\). The leading valuation is negative, so the sum cannot be integral. Thus \(v\ge\lceil(m-1)e/m\rceil-r\), establishing the divisor claim. The parameter spacing is at least
+\[
+\frac{V s_m(U)}{U\gcd(s_m(U),|a|)}
+\ge\frac{V}{|a| U^{1/m}}\ge\frac1{|a|D^{1/m}},
+\]
+using \(V\ge V^{1/m}\). This proves (G3). \(\square\)
+
+The **rationality restriction matters for nonmonomial curves**. For a concrete counterexample to the same constant-one inequality at arbitrary *irrational* \(D\), take \(Q(t)=t^2+1\), \(D=3+2\sqrt2>4\), \(H=1\), \(\kappa=D\), and \(t_\pm=\pm1/D\). Both \((t_\pm,Q(t_\pm))\) belong to \(D^{-1}\mathbb Z^2\), because \(Dt_\pm=\pm1\) and \(D Q(t_\pm)=D+D^{-1}=6\). They lie in an interval of length \(L=2/D\), yet
+\[
+2>1+\frac2{\sqrt D}=1+L\sqrt D.
+\]
+So the monomial all-real theorem (M1) is genuinely stronger than the **rational-\(D\)** theorem for arbitrary polynomial graphs; blindly extending (G3) to irrational \(D\) would be false.
+
+## Rational polynomial corollary for rational \(\kappa H\)
+
+The preceding integer-coefficient theorem and its rational-scale extension (G3) cover **every fixed rational polynomial** whenever \(D=\kappa H>0\) is rational. If \(Q\in\mathbb Q[t]\) has degree \(m\ge2\), select any positive integer \(C\) clearing its denominators and write \(P=CQ\in\mathbb Z[t]\), with integer leading coefficient \(a\ne0\). For any lattice point \((Ht,HQ(t))\), setting \(b=Dt\in\mathbb Z\) gives \(D Q(b/D)\in\mathbb Z\), hence \(D P(b/D)=C D Q(b/D)\in\mathbb Z\). The necessary divisibility and packing bound (G1) therefore apply unchanged:
 \[
 \boxed{\quad\#\{(Ht,HQ(t)):t\in I\}\cap\kappa^{-1}\mathbb Z^2
 \le1+L|a|(\kappa H)^{1/m},\quad
-\kappa H\in\mathbb Z_{>0}.}\tag{Q1}
+\kappa H\in\mathbb Q_{>0}.}\tag{Q1}
 \]
-Thus **all rational polynomial curves of any fixed degree**, including the rational rescalings in A12's degree-sensitive construction, retain the degree-\(m\) reciprocal-lattice lower exponent against **every** (not necessarily equally spaced) exact lattice-point selection on the same polynomial graph. The coefficient clearing affects only the explicit constant \(|a|\); when \(C\) is chosen least, this is a fixed property of \(Q\), not of \(n\) or \(H\). No statement is made here about nonintegral \(D\) for general rational \(Q\), or about points merely *near* the graph.
+Thus **all rational polynomial curves of any fixed degree**, including the rational rescalings in A12's degree-sensitive construction, retain the degree-\(m\) reciprocal-lattice lower exponent against **every** (not necessarily equally spaced) exact lattice-point selection on the same polynomial graph. The coefficient clearing affects only the explicit constant \(|a|\); when \(C\) is chosen least, this is a fixed property of \(Q\), not of \(n\) or \(H\). As the explicit irrational-scale counterexample above shows, no corresponding all-real \(D\) bound is claimed for arbitrary rational \(Q\). Nor is a bound claimed for points merely *near* the graph.
 
 ## Exact packing theorem
 
