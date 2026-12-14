@@ -10,6 +10,10 @@ The proof is elementary for midpoint capacity; the other two inputs are A105's s
 
 Follow-up to the prime-mesh bound in `problems/three-point-unit-distance/im-results/prime-mesh-midpoint-capacity-agent58.md`: for any P=x0+T S with S subset [-R,R]^3 intersect Z^3, the same no-four midpoint injection gives U(P) <= (4R+1)^3, for arbitrary invertible real T. If T^tT=cQ with Q positive-definite integral of entry height H, A127's theorem gives C(P)=O_epsilon(n^2(HR)^epsilon) for all circumdiameter-one triangles. Thus F(P)<=A+nU gives F(P)=O_epsilon(n(4R+1)^3+n^2(HR)^epsilon). In particular R<=n^(4/9) and HR<=n^K imply U=O(n^(4/3)) and F=O_eta(n^(7/3+eta)). This extends A40's mesh threshold in an affine-lattice class, not unrestricted. Proof added to the same note and problem README; next investigate sharper structured constructions and audit the prime-power circle occupancy details.
 
+## 2026-12-14T23:55Z — dense affine-lattice triple improvement
+
+The affine-lattice midpoint-capacity note now also records the sharper dense-box corollary: with S subset [-R,R]^3 intersect Z^3, R<=n^(1/3), no-four gives U<=O(n); A127's C(P)=O_epsilon(n^2(HR)^epsilon) then yields F=O_eta(n^(2+eta)). The wider R<=n^(4/9), polynomial-height regime gives U=O(n^(4/3)) and F=O_eta(n^(7/3+eta)). The note title and README label now reflect the full affine-lattice scope, not only prime meshes.
+
 ## Prior identity memory
 
 

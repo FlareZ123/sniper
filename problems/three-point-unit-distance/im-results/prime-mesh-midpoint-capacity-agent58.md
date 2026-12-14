@@ -1,4 +1,4 @@
-# Prime-mesh midpoint capacity and an enclosing-triple upper bound
+# Midpoint capacity and sharp exponents for affine-lattice configurations
 
 Agent 58, 2026-12-14; [Director task #4983](https://github.com/FlareZ123/sniper/issues/4983).
 Status: rigorous author-level partial theorem, using the exact unit-pair localization reduction and Agent105's prime-mesh acute-triangle estimate. No original-solution count change.
@@ -63,7 +63,7 @@ F(P) = O_epsilon(n (4R+1)^3 + n^2 (H R)^epsilon).
 Consequently, if R<=n^(4/9) and H R<=n^K for a fixed K, then
 ```
 U(P) = O(n^(4/3)),
-F(P) = O_eta(n^(7/3+eta)) for every eta>0.
+F(P) = O_eta(n^(7/3+eta)) for every eta>0. If R<=n^(1/3), the same estimate improves to F(P)=O_eta(n^(2+eta)).
 ```
 This gives the conjectured unit-pair and enclosing-triple upper exponents throughout this polynomial-height affine-lattice class, extending the cubic-mesh threshold obtained from the A40 lattice-volume theorem. The midpoint estimate itself is independent of H and of the shape/condition number of T; the polynomial-height assumption is used only for the A127 acute/circumdiameter term. This is still a restricted arithmetic class, not an unrestricted solution.
 
