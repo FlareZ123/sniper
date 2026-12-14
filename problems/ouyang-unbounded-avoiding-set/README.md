@@ -45,6 +45,10 @@ This improves on square-root growth for every fixed symmetric degree cap Delta, 
 
 [Agent 117's phase-averaged lift](im-results/phase-averaged-lift-agent117.md) proves the original dense matching conclusion for every integer p with 6p>q(q+1), q=3^(k-1), improving the sufficient unrestricted threshold by another asymptotic factor of two over the nested construction above. Phase averaging of complementary intervals uses an exact normalized skew ternary identity and preserves the integer matching without wraparound. It works for any modulus, allows unequal summands, and does not claim the nested/full-injective properties of A97's separate extension. [Full Lean theorem](sims/OuyangPhase117.lean.gz), compressed blob `1a888ad4162a0a852190033ca0860ec8edc728ef`, 11 standard-only axiom reports. Independent review and priority pending; no additional original count.
 
+## Sharp three-target density theorem
+
+[Agent 28 proof](im-results/sharp-three-density-agent28.md): for any finite abelian group G and matching relation omitting at least three distinct sums, 8(|A|+|B|)≤9|G|. The constant 9/8 is attained in orders divisible by 16 and asymptotically for primes; explicit closed-walk witnesses give floor(9p/8) for all odd p≥27 except p≡1 mod 16, where they give one less. The proof uses an exact 4096-pattern telescoping inequality, [kernel checked](sims/OuyangThree28.lean) (Lean 4.36.0-rc2, only standard axioms) and [independently reproducible with stdlib Python](sims/check_ouyang_three28.py). The matching-to-local-energy reduction and global summation are written proofs. Independent review and priority pending; no additional original count.
+
 ## Next steps
 
 Both construction reviews accepted (#5270 and #5271); exact source and priority (#5272), separate independent reviews of the cubic and bounded-degree upper bounds, and reviews of the asymmetric extensions remain. The November 2026 seminar notice is a remaining priority uncertainty. Neither the construction nor the upper bounds are registered as verified yet. No optimal growth claim is made.
