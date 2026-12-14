@@ -219,6 +219,10 @@ Consequently `b=[(4m+5)/(4(m+1))]z1/bar(z2)+O(|z1|²)`, and the same C² first-j
 
 This contradicts convexity. The profile is a harmonic polynomial of bidegree (m+1,m), so the assertion applies to every odd spherical degree at least three. It restricts the profile to the displayed family; arbitrary profiles in higher degrees remain open.
 
+## Higher-order septic continuation
+
+The positive two-jet model above remains useful as a method boundary. Under C⁵ gauge regularity and a strictly negative invariant defect, the higher directional compatibility conditions now exclude **every pure degree-seven first-Hopf profile**: see the [complete septic theorem](hopf-septic-c5-rigidity-agent5.md). That theorem uses fifth-order jets and a separate treatment of exceptional roots. It does not assert C² septic rigidity.
+
 ## Verification and scope
 
 The companion [HopfQuinticRigidity5.py](../sims/HopfQuinticRigidity5.py) checks the finite ladder, the D derivative identities, the normalized coefficient equations, the exact repeated-root factorization, the pure-power source identity, and the positive septic two-jet boundary example using exact symbolic arithmetic. The [Lean algebra companion](../sims/HopfQuinticRigidity5.lean) checks the polynomial core. The C² Taylor argument, existence of a maximum, Hopf reduction and convexity bridge are analytic arguments provided above; they are not claimed to be formalized by the finite algebra certificates.

@@ -201,10 +201,21 @@
       ],
       "stdout": "PASS: 34 exact quintic-rigidity identities\n",
       "stderr": ""
+    },
+    {
+      "path": "analysis_subcritical/HopfSeptic5.py",
+      "blob": "5e7f64c50dd5b3359d6bf624ed64cff1802e6a3c",
+      "exit": 0,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/e446212be987/analysis_subcritical/HopfSeptic5.py"
+      ],
+      "stdout": "PASS: exact septic ladder, scaling, two elimination certificates, rational ideal equality, 3+4 factorization and root-five ratio\n",
+      "stderr": ""
     }
   ],
   "scope": "Exact published-source replay. Unchanged successful reports retained; new or changed files replayed. Geometry and analysis remain in the manuscripts.",
   "lean_named_declarations": 64,
-  "python_checkers": 10
+  "python_checkers": 11
 }
 
