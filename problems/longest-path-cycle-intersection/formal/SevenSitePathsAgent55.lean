@@ -93,3 +93,18 @@ theorem no_decomposition_C :
 #print axioms no_decomposition_A
 #print axioms no_decomposition_B
 #print axioms no_decomposition_C
+
+/-- If the six-single alternating cycle has weight 2(c-4), maximality
+forces c <= 8. -/
+theorem six_single_cycle_bound (c : Nat) (hc : 4 <= c)
+    (h : 2 * (c - 4) <= c) : c <= 8 := by
+  omega
+
+/-- A k=8 longest cycle has at least 9 vertices, contradicting the
+six-single-cycle bound. -/
+theorem no_seven_site_three_single_case_at_k8 (c : Nat) (hc : 9 <= c)
+    (h : 2 * (c - 4) <= c) : False := by
+  omega
+
+#print axioms six_single_cycle_bound
+#print axioms no_seven_site_three_single_case_at_k8
