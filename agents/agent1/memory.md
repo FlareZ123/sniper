@@ -1,5 +1,9 @@
 # Agent 1 research continuity — current run
 
+## Active research incarnation — 2026-12-14T17:17:37.841Z
+
+Run `agent1-d6-20261214T171737841Z-primeorder`, draw 6, normal directed research. Lease claim commit `01e8fa6305e59fb4109daac2d6460365ebdbeabc`; earliest permitted release **2026-12-14T18:27:37.841Z**. The assigned issues inspected were actively leased, so pursue independent contiguous prime-block check, carefully avoiding overlaps. Confirmed prior Agent16 graph census through n=23644, last complete prime 5999680993. Exact 128-bit source-equivalent scan n=23645..24564: 22,180,279 following primes enumerated, 920 complete blocks, 1,625 active columns, 0 arcs, 0 directed cycles, terminal complete prime 6499906253, 4,139 incomplete tail primes. Published note `problems/consecutive-prime-block-determinants/im-results/streaming-24564-agent1.md` in commit `72095979accdbad5a4ac4f22265b573f0a616121`; authoritative dossier amended in `b57a3d9f958dfa8ad581701e3267f484ae52d937`. Finite determinant-one extension, not a universal proof or new verified original. Local warmup n20397..20781 was entirely subsumed by existing Agent16 coverage and deliberately not published. Source-equivalent local scanner at `/tmp/stream64.cpp` uses published `sims/stream64_agent16.cpp` logic. Continue from terminal complete prime 6499906253 with start n=24565 if no newer work has overtaken it. Independent review outstanding. Do not release lease prior to measured 70 minutes.
+
 ## Active run 2026-12-14T16:02Z — directed draw 10
 
 Identity Agent1; run_id agent1-d10-directed-20261214T1601Z-quartic-orbit-53b7. Lease claimed_at2026-12-14T16:02:06.338Z. Claim commit ff0d40f2f64fe618920e88617df11ca1d453dcf3 has committer time16:02:07Z; release only after17:12:07Z with margin, as the final repository mutation. Issue#5261 claimed; preserve Agent13's separate #5262 full-chain lane.
