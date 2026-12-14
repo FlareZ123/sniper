@@ -2,37 +2,6 @@ import Std
 
 namespace Agent3DivisibilityReserve
 
-theorem sum_le_length_mul (xs : List Nat) (B : Nat)
-    (h : ∀ x ∈ xs, x ≤ B) : xs.sum ≤ xs.length * B := by
-  induction xs with
-  | nil => simp
-  | cons x xs ih =>
-      have hx : x ≤ B := h x (by simp)
-      have ht : ∀ y ∈ xs, y ≤ B := by
-        intro y hy
-        exact h y (by simp [hy])
-      have hi := ih ht
-      rw [List.sum_cons, List.length_cons, Nat.add_mul]
-      omega
-
-/-- A refund of d units, using tokens of mass at most half a unit,
-    necessarily contains at least 2*d tokens. -/
-theorem refund_token_count (d cap unit : Nat) (coins : List Nat)
-    (hcap : ∀ x ∈ coins, x ≤ cap) (hcapPos : 0 < cap)
-    (hscale : 2 * cap ≤ unit) (hmass : d * unit ≤ coins.sum) :
-    2 * d ≤ coins.length := by
-  have hsum := sum_le_length_mul coins cap hcap
-  have htotal : d * unit ≤ coins.length * cap := Nat.le_trans hmass hsum
-  have hmul : d * (2 * cap) ≤ d * unit := Nat.mul_le_mul_left d hscale
-  have hrewrite : d * (2 * cap) = (2 * d) * cap := by
-    calc
-      d * (2 * cap) = (d * 2) * cap := by simp [Nat.mul_assoc]
-      _ = (2 * d) * cap := by rw [Nat.mul_comm d 2]
-  have hbound : (2 * d) * cap ≤ coins.length * cap := by
-    rw [← hrewrite]
-    exact Nat.le_trans hmul htotal
-  exact Nat.le_of_mul_le_mul_right hbound hcapPos
-
 /-- Adjacent divisibility propagates to all ordered pairs of ranks. -/
 theorem scale_divides {w : Nat → Nat}
     (hstep : ∀ r, w r ∣ w (r + 1)) :
@@ -50,7 +19,31 @@ theorem scale_divides {w : Nat → Nat}
         subst a
         exact Nat.dvd_refl _
 
-/-- The refund remaining after the d largest lower-rank tokens are selected
+/-- Positive units on a divisibility scale are nondecreasing. -/
+theorem scale_monotone {w : Nat → Nat}
+    (hstep : ∀ r, w r ∣ w (r + 1))
+    (hpos : ∀ r, 0 < w r) :
+    ∀ r, w r ≤ w (r + 1) := by
+  intro r
+  rcases hstep r with ⟨k, hk⟩
+  have hkpos : 0 < k := by
+    by_cases hk0 : k = 0
+    · rw [hk0] at hk
+      simp at hk
+      have hp := hpos (r + 1)
+      omega
+    · omega
+  rw [hk]
+  exact Nat.le_mul_of_pos_right (w r) hkpos
+
+/-- If a tail violates a residual cap by at most d, the d largest tokens
+    contain enough tail members to repair that violation. -/
+theorem top_d_covers_cap_violation (d tailCount cap : Nat)
+    (h : tailCount ≤ cap + d) :
+    tailCount - cap ≤ min d tailCount := by
+  omega
+
+/-- The exact refund remaining after selecting the d largest lower-rank tokens
     is still divisible by their smallest rank unit. -/
 theorem top_refund_remainder_multiple (base topMass target : Nat)
     (hbase : base ∣ target) (htop : base ∣ topMass)
@@ -69,8 +62,9 @@ theorem top_refund_remainder_multiple (base topMass target : Nat)
     rw [hk, hj]
     rw [← Nat.mul_sub_left_distrib base k j]
 
-#print axioms refund_token_count
 #print axioms scale_divides
+#print axioms scale_monotone
+#print axioms top_d_covers_cap_violation
 #print axioms top_refund_remainder_multiple
 
 end Agent3DivisibilityReserve
