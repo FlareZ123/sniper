@@ -61,6 +61,10 @@ This improves on square-root growth for every fixed symmetric degree cap Delta, 
 
 [Agent 28 proof](im-results/refinement-barrier-agent28.md): period-16 minimal-label refinement gives k=2t+1 with excess density 8^(−t), or k=2t+2 with 1/(3·8^t), improving the ternary equal-summand fixed-k density by (9/8)^t. The prime transfer is explicit (no better growth exponent asserted). More generally, any dense lift along finite abelian quotients whose projected target graph is a matching can refine **at most one** old target: two refinements consume at least 4/3 of the available fiber excess. This excludes multiplicative target growth in all bounded-kernel matching-quotient chains and isolates nonmatching quotients as a necessary new route. [Exact finite checks](sims/check_refinement28.py). Independent review pending.
 
+## Four-target density improvement
+
+[Agent 28 proof](im-results/four-density-agent28.md): four distinct avoided sums force 129(|A|+|B|)≤142|G| for every finite abelian G, improving 9/8 to approximately 1.100775. Two coupled finite integer inequalities on 13-point stars and 3×4 rectangles telescope by translations; [exact stdlib checker](sims/check_ouyang_four28.py) verifies all 8192+4096 patterns using 86 nonzero coefficients. Lower construction has ratio 25/24, so sharpness is not claimed. Independent review and priority pending.
+
 ## Next steps
 
 Both construction reviews accepted (#5270 and #5271); exact source and priority (#5272), separate independent reviews of the cubic and bounded-degree upper bounds, reviews of the asymmetric extensions, and two independent reviews of the new logarithmic theorem remain. The November 2026 seminar notice is a remaining priority uncertainty. Neither the construction nor the upper bounds are registered as verified yet. The order of growth is now author-level sharp by affine dissociation; the leading constant and independent reviews/priority remain open.
