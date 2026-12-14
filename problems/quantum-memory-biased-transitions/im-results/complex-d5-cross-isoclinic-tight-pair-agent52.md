@@ -100,52 +100,58 @@ F_i^*X_0F_i=\frac25I_2.
 Since the two frames have equal rank, this says that \(X_0\) and every
 \(Q_i\) have both cross-compressions in (1).
 
-## Symmetry orbit gives the second tight ensemble
+## The 12-point tetrahedral-group orbit gives the second tight ensemble
 
-Let \(\mathcal S\) be the 24 signed permutation matrices \(S\in O(3)\)
-with determinant \(+1\), the rotational octahedral group \(S_4\).
-There is a corresponding orthogonal matrix \(R_S\in O(2)\) such that
+Let
 \[
-S G_iT_0=G_{\sigma_S(i)}T_0R_S
+C=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix},\qquad
+R=\begin{pmatrix}-1/2&-\sqrt3/2\\\sqrt3/2&-1/2\end{pmatrix}.
 \]
-for a permutation \(\sigma_S\) of \(\{0,1,2,3\}\). This can be checked
-on the following generators and then extended by multiplication:
+Then \(CT_0=T_0R\), and conjugation by \(C\) cyclically permutes
+\(G_1,G_2,G_3\). The four diagonal matrices \(G_i\) form a Klein
+four-group, normalized by \(C\). Hence
 \[
-S_a=\operatorname{diag}(1,-1,-1),\quad R_a=I_2;
+\mathcal A=\{H_{i,k}=\operatorname{diag}(R^k,G_iC^k):
+             0\le i\le3,\ 0\le k\le2\}
 \]
+is a 12-element group (the rotational tetrahedral group \(A_4\)).
+For each \(i,k,j\), the identity \(CT_0=T_0R\) and normalization of
+the sign group give
 \[
-S_b=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix},\quad
-R_b=\begin{pmatrix}-1/2&-\sqrt3/2\\\sqrt3/2&-1/2\end{pmatrix};
+G_iC^kG_jT_0=G_{j'}T_0R^k
 \]
-\[
-S_c=\begin{pmatrix}0&1&0\\1&0&0\\0&0&-1\end{pmatrix},\quad
-R_c=\begin{pmatrix}1/2&-\sqrt3/2\\-\sqrt3/2&-1/2\end{pmatrix}.
-\]
-On the four labels, these generators act respectively by
-\((0\ 1)(2\ 3)\), \((1\ 2\ 3)\), and \((0\ 3)\); these generate \(S_4\), and the top-block action is the quotient \(S_4\to S_4/V_4\cong S_3\). The block unitaries \(H_S=\operatorname{diag}(R_S,S)\) therefore form a 24-element group and permute the four projections \(Q_i\). Define
-\[
-\mathcal X=\{H_SX_0H_S^*:S\in\mathcal S\}
-\]
-with the uniform law on the 24 group elements (repeated orbit points,
-if any, are retained with their induced weights). Every member of
-\(\mathcal X\) is still cross-isoclinic to every \(Q_i\).
+for some label \(j'\). Thus every \(H_{i,k}\) permutes the four graph
+subspaces defining \(Q_j\). Consequently every
+\(H_{i,k}X_0H_{i,k}^*\) remains cross-isoclinic to every \(Q_j\).
 
-The group average \(\overline X=24^{-1}\sum_SH_SX_0H_S^*\)
-commutes with the representation. Its commutant can be checked directly:
-commuting with the sign subgroup \(G_i\) forces the lower-right block
-to be diagonal and kills the off-diagonal \(3\times2\) block; commuting
-with the coordinate 3-cycle makes the lower-right block scalar. On the
-top block, commuting with the 120-degree rotation \(R_b\) and the
-reflection \(R_c\) forces a scalar matrix. Thus the commutant is precisely
-\(\mathbb C I_2\oplus\mathbb C I_3\), and
-\(\overline X=\alpha I_2\oplus\beta I_3\).
-By (3), \(2\alpha=4/5\); since \(\operatorname{tr}\overline X=2\),
-\(3\beta=6/5\). Hence
+Define \(\mathcal X\) to be the uniform law on the 12 projections
+\(H_{i,k}X_0H_{i,k}^*\), with multiplicity if orbit points repeat.
+Its barycenter can be computed without an abstract representation
+theorem. Write
 \[
-\frac1{24}\sum_{S\in\mathcal S}H_SX_0H_S^*=\frac25I_5.
+X_0=\begin{pmatrix}A&B^*\\B&D\end{pmatrix}
+\]
+in \(\mathbb C^2\oplus\mathbb C^3\). For each fixed \(k\), averaging
+over \(i\) kills the off-diagonal block because \(\sum_iG_i=0\);
+it also kills every off-diagonal entry of the lower-right block, leaving
+the diagonal of \(C^kDC^{-k}\). Averaging next over \(k=0,1,2\)
+cycles those three diagonal entries, so the lower-right block becomes
+\((\operatorname{tr}D/3)I_3\). The upper-left block becomes
+\[
+\frac13\sum_{k=0}^2R^kA(R^k)^*
+   =\frac{\operatorname{tr}A}{2}I_2,
+\]
+because \(A=(4/5)uu^T\) is real symmetric and \(R\) is a
+120-degree rotation. Since \(\operatorname{tr}A=4/5\) and
+\(\operatorname{tr}D=2-4/5=6/5\), this proves
+\[
+\frac1{12}\sum_{i=0}^3\sum_{k=0}^2
+ H_{i,k}X_0H_{i,k}^*=\frac25I_5.
 \tag{5}
 \]
-Equations (2), (1), and (5) prove the theorem.
+Thus \(\mathcal X\) has at most 12 atoms, is tight, and is
+cross-isoclinic to all four members of \(\mathcal Y\). Equations
+(2), (1), and (5) prove the theorem.
 
 ## Research significance and remaining obstruction
 
