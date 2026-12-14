@@ -27,6 +27,12 @@ I proved two explicit infinite positive even-m families by planarizing matchings
 
 A separate direct finite sweep is at `problems/subcubic-string-graph-obstacles/im-results/check-generalized-lcf.py` (231 parameter pairs, corroborative only).
 
+## Even-m computational leads
+
+- `problems/subcubic-string-graph-obstacles/sims/white-obstruction-lcf.py` computes the full White remote-pair obstruction exactly over GF(2). `im-results/even-white-obstruction-sweep.md` records a finite sweep and two hypotheses: nonzero obstruction for all tested even (m\ge3s+4), (s\ge3), and a stronger candidate classification. Nonzero proves non-stringness; zero is inconclusive. The script does not yet export dual cocycle certificates.
+- `sims/perfect-planarizing-matching-search.py` exhaustively enumerates perfect matchings and tests quotient planarity with NetworkX. A prior local run found no planarizing perfect matching for (G(12,3)), despite zero full White obstruction. Do not infer non-stringness until CEF Theorem 16's exact necessary matching condition (perfect vs arbitrary) is confirmed and the search is independently reproduced.
+
+
 ## Open research directions
 
 1. Obtain and assess the independent reviews of the generalized odd theorem and both even-m matching constructions. Correct the dossier synthesis when evidence arrives.
