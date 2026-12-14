@@ -72,6 +72,10 @@ Applying the same argument at the other endpoint gives (w_ege q_i(y)) as well.
 
 In particular, in the (r=9) branch the established fact that all three root angles are occupied gives (w_ege1) on every edge. In the (r=8) branch it gives (w_ege0), with strict positivity on every edge whose missing-edge angle has a track visit.
 
+## A second edge weighting in the r=9 branch
+
+At r=9 every track is bad, so b=q and c=b+v gives v=c-q; d=q+c is constant. The class-4 and F3 cycle incidences transport across an edge, so c_i'-c_i=c'-c=-(q'-q) and v_i'-v_i=v'-v=-2(q'-q). Since q_i'-q_i=q'-q, the quantity u_e=c_i+v_i+3q_i is endpoint-independent. Its three incident values sum c+v+3q=2d. Since c_i,v_i>=0 and q_i>=1, this is a second positive integer edge weighting of constant weighted degree 2d. The algebra is formalized in TrackEdgeWeight1.lean.
+
 ## Lean artifact
 
 `sims/TrackEdgeWeight1.lean` formalizes the transport algebra, the vertex weighted-degree identity, and the conditional trie-to-edge lower bound. The formal file isolates the exact algebraic hypotheses; the graph-theoretic transport identities and the trie-capacity estimate remain mathematical inputs from the cited R3 arguments.
