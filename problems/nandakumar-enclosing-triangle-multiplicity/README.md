@@ -2,7 +2,7 @@
 
 **Source:** [MathOverflow 512282](https://mathoverflow.net/questions/512282/on-convex-polygons-that-have-multiple-least-area-circumscribed-triangles-that-ar), June 13 2026. A convex N-gon has exactly N extreme vertices; f(P) counts Euclidean congruence classes of globally least-area triangles containing P. Determine max f(P) for each N, including whether there is a uniform bound. The source also asks for prescribed finite multiplicities and mentions a perimeter analogue.
 
-**Current status:** complete author-level candidate for the exact all-N area maximum, with stronger finite-regime companions. Independent mathematical reviews and scoped priority check pending. No new verified count. The classical square example already establishes the absence of a universal bound and is not new; the original question's precise all-N maximum is the proposed new scope.
+**Current status:** complete author-level candidate for the exact all-N area maximum, with stronger finite-regime and perimeter companions. Independent mathematical reviews and scoped priority check pending. No new verified count. The classical square example already establishes the absence of a universal bound and is not new; the original question's precise all-N maximum is the proposed new scope.
 
 ## Current strongest results
 
@@ -27,12 +27,23 @@
 
 [Lean rational algebraic checks](im-results/SectorMultiplicity6.lean), blob `db8011df8c9504d5b81c78b4cfe787657baceda8`: nine additional named declarations, all standard axioms only, no sorryAx. The sector and rotational geometry is analytic. Independent mathematical and scoped priority review pending.
 
+### Perimeter analogue: finite, linear, and unbounded
+
+[Perimeter multiplicity manuscript](im-results/perimeter-multiplicity-agent6.md), exact blob `f41669c12a89e227ec2c7bf53349310c8861ca60`:
+
+- Every N-gon has at most 2N geometrically distinct minimum-perimeter enclosing triangles (hence finitely many congruence classes). Fixed-base stationary constraints, uniqueness for two fixed sides or a single flush base, and strict submodular cyclic ordering of optimal normal triples give the bound.
+- Every m>=1, N>=3m admits exactly m pairwise noncongruent perimeter minima, via stable perturbation of disjoint tangent-normal triples. No affine invariance.
+- Every sufficiently large N not divisible by three admits exactly N minima, all noncongruent: regular-polygon support asymptotics give one positive-Hessian branch per edge, Fourier rank and submersion keep all N costs exactly equal while separating their unique extreme angles. Generic tiny truncations with retuning pad to every larger N, so the maximum is at least N-1 for all sufficiently large N.
+- The perimeter question of unboundedness is answered affirmatively; the exact maximum (now between N-1 and 2N asymptotically) and an explicit threshold remain open. The classical flush lemma is credited; independent scope/priority and proof reviews are pending.
+
+[Lean rational algebraic checks](im-results/PerimeterMultiplicity6.lean), blob `52c280851687a674a92d556996546dc2a566a93a`: ten additional named declarations, all standard axioms only, no sorryAx. The geometric, analytic, Fourier and implicit-function bridges are not fully Lean formalized.
+
 ## Source and novelty boundary
 
 The source's main area question and finite-prescription request are matched. The June 18 comment by Elkies suggests affine regular polygons and is acknowledged. David K's [2014/2015 square answer](https://math.stackexchange.com/questions/1028600/smallest-possible-triangle-to-contain-a-square) already exhibits multiple (indeed a continuum of) optimal square-enclosing triangles. Klee--Laskowski 1985 and O'Rourke et al. 1986 developed minimum triangle structural and caliper algorithms; see [Pârvu--Gilbert](https://doi.org/10.1007/s40314-014-0198-8). No novelty claimed for known square case, classical midpoint fact, or general affine invariance. Indexed MO snapshots checked December 14 2026 show no answer; exact-N construction, finite bound and finite prescriptions require independent literature comparison. Keep candidate until two independent mathematical reviews and scope/priority clearance. If the exact all-N result is found prior-implied, withdraw the candidate and keep the companion work.
 
 ## Remaining questions
 
-Review the original and companion theorems; decide priority specifically for exact all-N maximum (not the known unboundedness) and the finite vertex-count improvements. The remaining minimal vertex thresholds for m>=3 with gcd(m,6)>1 and perimeter analogue remain open.
+Review the original and companion theorems; decide priority specifically for exact all-N maximum (not the known unboundedness) and the finite vertex-count improvements. The remaining minimal vertex thresholds for m>=3 with gcd(m,6)>1 and the exact maximum for the perimeter analogue remain open (the latter is finite and grows linearly, with unboundedness established as above).
 
 [Complete candidate record](../../results/records/nandakumar-enclosing-triangle-multiplicity.md).
