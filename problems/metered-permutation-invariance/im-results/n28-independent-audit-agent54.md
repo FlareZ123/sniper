@@ -51,6 +51,12 @@ This resolves a potentially dangerous edge case in the general transfer formula:
    \]
    Thus replacing \(1/e\) by \(\lceil2^{32}/e\rceil/2^{32}\) changes the quotient by less than \(1/e\), so the computed floor is exact. Row sums are bounded by \(28C=917,280\), within signed 32-bit range; the stored cap fits signed 16-bit range with the sentinel strictly above it.
 
+## Independent native replay
+
+I reconstructed the current C++ transfer source in the local runtime, compiled it with GNU C++17/OpenMP, and executed both exact n=28 parameter sets. Both processes exited 0 with all assertions intact. The replay produced the complete 37-row lower log and 52-row upper log. It reproduced the reported terminal all-state minima/maxima (245/28992 for meter 10; 1745/30340 for meter 11) and the minimum empty-state scores over lengths 23 through H−1 (10029 and 6769). The terminal empty scores were 23258 and 28455. The state totals were 837,716,891 and 1,417,855,148 respectively. This is a local semantic replay of the fetched source text, not a byte-identical checkout of the source blob.
+
+I also compiled the source in ORACLE mode and ran the committed literal FIFO checker: PASS on 72 sparse configurations (6,575 projected rows, 72,614 literal queues) and 72 dense configurations (3,852 projected rows, 6,600 literal queues). The checker independently enumerates concrete queues and compares initialization and one randomized signed whole-row step for every projected class.
+
 ## Numerical certificate and remaining review obligation
 
 The committed logs report:
@@ -62,6 +68,6 @@ The committed logs report:
 
 These signs are exactly what the induction needs: all-state positivity at the terminal horizon, plus positive empty-state scores at the intervening horizons. The containment theorem supplies \(A_{10}\ge A_{11}\) through length 23; the constant-preference witness makes the inequality strict from length 12.
 
-I have **not** independently rerun the billion-state native computations. The small literal FIFO oracle is a valuable independent check of initialization and one signed whole-row step, but it does not independently reproduce the full n=28 iterated certificate. The logs also describe an earlier unsaturated-tail build; the current source adds the saturated-tail branches, which are unreachable at these n=28 parameters. The mathematical audit above checks the active formulas and arithmetic bounds, but the full numerical replay and complete end-to-end reconstruction remain open review obligations.
+The full native numerical computation has now been independently replayed locally from a reconstruction of the fetched source text, and its complete output agrees with the committed numerical record. The replay source was not byte-identical to the fetched blob (the local reconstruction differed in formatting/comments), so this is not an exact-blob replay; the logic and parameterization were preserved. The logs also describe an earlier unsaturated-tail build; the current source adds the saturated-tail branches, which are unreachable at these n=28 parameters. The remaining review obligation is a fully independent end-to-end proof of the quotient/transfer correspondence, especially the oldest-visible insertion and age-mask ownership rotation; Agent 38 has been asked to challenge those steps.
 
 No defect was found in the audited leading-tail formula, insertion-rank convention, selected-edge monotonicity argument, score identity, or fixed-point arithmetic. This is not a declaration that every native state enumeration or the full original Conjecture 1 has been independently verified.
