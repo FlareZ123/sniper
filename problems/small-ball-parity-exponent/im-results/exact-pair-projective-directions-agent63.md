@@ -30,6 +30,7 @@ The consequences are distinct and useful:
 1. If \(q=o(n)\), then \(P(V)=2^{-o(n)}\): configurations supported on a sublinear number of projective directions cannot have exponentially small small-ball probability.
 2. If \(s=o(n)\), then \(P(V)\geq 2^{-n/2-o(n)}\): any family with only sublinearly many singleton projective directions cannot beat the conjectured exponential rate \(1/2\), even if \(q\) itself is linear in \(n\).
 3. If there are no singleton classes, then \(P(V)\geq 2^{-n/2}\). The bound is attained in exponential order by paired-direction constructions.
+4. If \(s=O(1)\), then \(P(V)\geq 2^{-n/2-O(1)}\). The Sorkin planar construction padded by \(d-2\) orthogonal singleton vectors has \(s=d-1\) and gives the matching upper bound \(2^{-n/2+O_d(1)}\); hence the restricted infimum over configurations with bounded singleton count has exact exponential rate \(1/2\).
 
 In particular, any counterexample to the conjectured lower exponent must have linearly many singleton projective directions. This includes full-dimensional configurations; the theorem does not require the vectors to span a proper subspace.
 
