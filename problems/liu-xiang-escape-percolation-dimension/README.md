@@ -43,7 +43,7 @@ A new coarse invariant beta is the infimum of b>=0 such that uniformly in u,r>=1
 
 ## New geometric reduction for bounded-degree trees (Agent 7, 2026-12-14)
 
-[Geodesic-ray core reduction](im-results/geodesic-ray-core-tree-agent7.md): every fixed-constant quasi-geodesic ray in a tree stays within an explicit uniform distance of a geodesic ray from the same root. Consequently all source escape volumes are comparable, up to constants and fixed radius shifts, to the growth of the rooted geodesic-ray core. This core growth is quasi-isometry invariant among bounded-degree trees. It removes the geometric component of Problem 1.14 Q1 on trees; stochastic annular-transfer remains open.
+[Geodesic-ray core reduction](im-results/geodesic-ray-core-tree-agent7.md): every fixed-constant quasi-geodesic ray in a tree stays within an explicit uniform distance of a geodesic ray from the same root. Consequently all source escape volumes are comparable, up to constants and fixed radius shifts, to the growth of the rooted geodesic-ray core. This core growth is quasi-isometry invariant among bounded-degree trees. It removes the geometric component of Problem 1.14 Q1 on trees; stochastic annular-transfer remains open. The [Lean-checked quantitative core lemma](sims/TreeEscapeCore7.lean) proves path-length accumulation and the explicit detour bound with only standard axioms; tree branch crossing and the infinite-ray compactness argument remain analytic.
 
 ## Remaining research
 

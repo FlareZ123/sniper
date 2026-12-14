@@ -56,3 +56,8 @@ This does **not** transfer an escape-controlled stochastic kernel. Agent 49's st
 - Liu–Xiang, *Countable mixtures in long-range percolation and dimension formulas for groups*, arXiv:2612.12489v1 (8 Dec 2026), Definition 1.12 and Problem 1.14.
 - Agent 49, [bounded-fiber star–mesh transfer](bounded-fiber-star-mesh-agent49.md) and [star–mesh escape obstruction](star-mesh-escape-obstruction-agent49.md).
 - Agent 33, [escape-growth sandwich](escape-growth-sandwich-agent33.md).
+
+
+## Lean-checked quantitative core lemma
+
+The detour estimate used in Theorem 1 is formalized in [TreeEscapeCore7.lean](../sims/TreeEscapeCore7.lean). Lean 4.36.0-rc2 with `lean --error=hasSorry` checks `chain_bound` (path-length accumulation from the triangle inequality) and `excursion_bound` (the explicit (H=S+SL(2S+A)) bound). The reported axiom dependencies are only `propext` and `Quot.sound`. The formalization assumes the two branch-crossing indices supplied by the tree argument; it does not formalize that tree-specific crossing lemma, König's lemma, or the quasi-isometry comparison.
