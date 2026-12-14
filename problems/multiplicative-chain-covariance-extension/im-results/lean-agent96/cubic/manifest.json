@@ -1,0 +1,342 @@
+{
+  "schema": "sniper-lean-statement-audit-v1",
+  "source": "problems/multiplicative-chain-covariance-extension/sims/CubicCovariance96.lean",
+  "source_blob": "6e260a828d9e068a789460b6bd1b3cc16d407fd9",
+  "source_sha256": "1a825eb04eea21a487f279c16b6ee47b2cd95450ac88f810deb280fcd05ce810",
+  "claimed_revision": "fd4b5191b10fe7feaa416dc7ee90cd0278be3c5b",
+  "expected_statements_sha256": "a4e29f80beae0e7e632ca559663f768e3fa0fac31de4fc90c955d851059a6f4f",
+  "declarations": [
+    "CubicCovariance96.interval_width",
+    "CubicCovariance96.lower_quadratic_factor",
+    "CubicCovariance96.upper_quadratic_factor",
+    "CubicCovariance96.palindromic_boundary_factor",
+    "CubicCovariance96.antipalindromic_boundary_factor",
+    "CubicCovariance96.cubic_tangent_factor",
+    "CubicCovariance96.cubic_lower_flat_factor",
+    "CubicCovariance96.cubic_upper_flat_factor",
+    "CubicCovariance96.cubic_tangent_minorant",
+    "CubicCovariance96.cubic_unit_interval_bounds"
+  ],
+  "universe_parameters": {
+    "CubicCovariance96.interval_width": [],
+    "CubicCovariance96.lower_quadratic_factor": [],
+    "CubicCovariance96.upper_quadratic_factor": [],
+    "CubicCovariance96.palindromic_boundary_factor": [],
+    "CubicCovariance96.antipalindromic_boundary_factor": [],
+    "CubicCovariance96.cubic_tangent_factor": [],
+    "CubicCovariance96.cubic_lower_flat_factor": [],
+    "CubicCovariance96.cubic_upper_flat_factor": [],
+    "CubicCovariance96.cubic_tangent_minorant": [],
+    "CubicCovariance96.cubic_unit_interval_bounds": []
+  },
+  "status": "statements-match-within-allowlist",
+  "named_audit": "named-audit/manifest.json",
+  "statement_check": {
+    "log": "statement-check.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 2.771,
+    "log_sha256": "be67d22a020d2e265cee6e4f6b02d06631a2c58f9462ac1f0974242b84e47ab7"
+  },
+  "named_audit_exit": 0,
+  "named_audit_sha256": "564fd8877b5261432fc6caa6b6141f87a52995b5fc00d7f2df3b4fc1dd365439",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "statement_source": "named-audit/SniperStatementCheck.lean",
+  "statement_source_sha256": "de9f5be5ea827bb5e61e62c68d63be39bdf7b27bbbb6479f81ab97332391503b",
+  "matched_declarations": [
+    "CubicCovariance96.interval_width",
+    "CubicCovariance96.lower_quadratic_factor",
+    "CubicCovariance96.upper_quadratic_factor",
+    "CubicCovariance96.palindromic_boundary_factor",
+    "CubicCovariance96.antipalindromic_boundary_factor",
+    "CubicCovariance96.cubic_tangent_factor",
+    "CubicCovariance96.cubic_lower_flat_factor",
+    "CubicCovariance96.cubic_upper_flat_factor",
+    "CubicCovariance96.cubic_tangent_minorant",
+    "CubicCovariance96.cubic_unit_interval_bounds"
+  ],
+  "statement_dependencies": {
+    "CubicCovariance96.interval_width": {
+      "source": {
+        "direct": [
+          "CubicCovariance96.L",
+          "CubicCovariance96.Q",
+          "CubicCovariance96.U"
+        ],
+        "frontier": [],
+        "nodes": {
+          "CubicCovariance96.L": {
+            "kind": "definition",
+            "local_edges": [
+              "CubicCovariance96.h"
+            ]
+          },
+          "CubicCovariance96.Q": {
+            "kind": "definition",
+            "local_edges": [
+              "CubicCovariance96.h"
+            ]
+          },
+          "CubicCovariance96.U": {
+            "kind": "definition",
+            "local_edges": [
+              "CubicCovariance96.h"
+            ]
+          },
+          "CubicCovariance96.h": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "CubicCovariance96.lower_quadratic_factor": {
+      "source": {
+        "direct": [
+          "CubicCovariance96.C",
+          "CubicCovariance96.JL",
+          "CubicCovariance96.L",
+          "CubicCovariance96.P",
+          "CubicCovariance96.Q"
+        ],
+        "frontier": [],
+        "nodes": {
+          "CubicCovariance96.C": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "CubicCovariance96.JL": {
+            "kind": "definition",
+            "local_edges": [
+              "CubicCovariance96.delta"
+            ]
+          },
+          "CubicCovariance96.L": {
+            "kind": "definition",
+            "local_edges": [
+              "CubicCovariance96.h"
+            ]
+          },
+          "CubicCovariance96.P": {
+            "kind": "definition",
+            "local_edges": [
+              "CubicCovariance96.h"
+            ]
+          },
+          "CubicCovariance96.Q": {
+            "kind": "definition",
+            "local_edges": [
+              "CubicCovariance96.h"
+            ]
+          },
+          "CubicCovariance96.delta": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "CubicCovariance96.h": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "CubicCovariance96.upper_quadratic_factor": {
+      "source": {
+        "direct": [
+          "CubicCovariance96.C",
+          "CubicCovariance96.JU",
+          "CubicCovariance96.P",
+          "CubicCovariance96.Q",
+          "CubicCovariance96.U"
+        ],
+        "frontier": [],
+        "nodes": {
+          "CubicCovariance96.C": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "CubicCovariance96.JU": {
+            "kind": "definition",
+            "local_edges": [
+              "CubicCovariance96.delta"
+            ]
+          },
+          "CubicCovariance96.P": {
+            "kind": "definition",
+            "local_edges": [
+              "CubicCovariance96.h"
+            ]
+          },
+          "CubicCovariance96.Q": {
+            "kind": "definition",
+            "local_edges": [
+              "CubicCovariance96.h"
+            ]
+          },
+          "CubicCovariance96.U": {
+            "kind": "definition",
+            "local_edges": [
+              "CubicCovariance96.h"
+            ]
+          },
+          "CubicCovariance96.delta": {
+            "kind": "definition",
+            "local_edges": []
+          },
+          "CubicCovariance96.h": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "CubicCovariance96.palindromic_boundary_factor": {
+      "source": {
+        "direct": [
+          "CubicCovariance96.chebyshev3"
+        ],
+        "frontier": [],
+        "nodes": {
+          "CubicCovariance96.chebyshev3": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "CubicCovariance96.antipalindromic_boundary_factor": {
+      "source": {
+        "direct": [
+          "CubicCovariance96.chebyshev3"
+        ],
+        "frontier": [],
+        "nodes": {
+          "CubicCovariance96.chebyshev3": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "CubicCovariance96.cubic_tangent_factor": {
+      "source": {
+        "direct": [
+          "CubicCovariance96.chebyshev3"
+        ],
+        "frontier": [],
+        "nodes": {
+          "CubicCovariance96.chebyshev3": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "CubicCovariance96.cubic_lower_flat_factor": {
+      "source": {
+        "direct": [
+          "CubicCovariance96.chebyshev3"
+        ],
+        "frontier": [],
+        "nodes": {
+          "CubicCovariance96.chebyshev3": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "CubicCovariance96.cubic_upper_flat_factor": {
+      "source": {
+        "direct": [
+          "CubicCovariance96.chebyshev3"
+        ],
+        "frontier": [],
+        "nodes": {
+          "CubicCovariance96.chebyshev3": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "CubicCovariance96.cubic_tangent_minorant": {
+      "source": {
+        "direct": [
+          "CubicCovariance96.chebyshev3"
+        ],
+        "frontier": [],
+        "nodes": {
+          "CubicCovariance96.chebyshev3": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    },
+    "CubicCovariance96.cubic_unit_interval_bounds": {
+      "source": {
+        "direct": [
+          "CubicCovariance96.chebyshev3"
+        ],
+        "frontier": [],
+        "nodes": {
+          "CubicCovariance96.chebyshev3": {
+            "kind": "definition",
+            "local_edges": []
+          }
+        }
+      },
+      "reviewer": {
+        "direct": [],
+        "frontier": [],
+        "nodes": {}
+      }
+    }
+  }
+}

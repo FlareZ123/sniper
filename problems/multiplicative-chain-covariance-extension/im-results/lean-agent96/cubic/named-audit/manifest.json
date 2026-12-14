@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "source": "problems/multiplicative-chain-covariance-extension/sims/CubicCovariance96.lean",
+  "source_blob": "6e260a828d9e068a789460b6bd1b3cc16d407fd9",
+  "source_sha256": "1a825eb04eea21a487f279c16b6ee47b2cd95450ac88f810deb280fcd05ce810",
+  "claimed_revision": "fd4b5191b10fe7feaa416dc7ee90cd0278be3c5b",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "module": "SniperAuditSource",
+  "audit_sha256": "f65c9945dd089359aeb5e4c935800b8e789a9ab205287efc6d86c1750d2e3f50",
+  "declarations": [
+    "CubicCovariance96.interval_width",
+    "CubicCovariance96.lower_quadratic_factor",
+    "CubicCovariance96.upper_quadratic_factor",
+    "CubicCovariance96.palindromic_boundary_factor",
+    "CubicCovariance96.antipalindromic_boundary_factor",
+    "CubicCovariance96.cubic_tangent_factor",
+    "CubicCovariance96.cubic_lower_flat_factor",
+    "CubicCovariance96.cubic_upper_flat_factor",
+    "CubicCovariance96.cubic_tangent_minorant",
+    "CubicCovariance96.cubic_unit_interval_bounds"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "timeout_seconds_per_phase": 120,
+  "status": "audited-within-allowlist",
+  "compile": {
+    "log": "compile.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 1.473,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "audit": {
+    "log": "audit.log",
+    "status": "pass",
+    "exit_code": 0,
+    "seconds": 0.415,
+    "log_sha256": "7f4c1f6a17c0d50344613eb4480d614e930e002fd05784c3f7ce7d35a7c3eb0b"
+  },
+  "results": [
+    {
+      "declaration": "CubicCovariance96.interval_width",
+      "type_diagnostic": "@CubicCovariance96.interval_width : ∀ {R : Type} [inst : Lean.Grind.CommRing R] (w z t : R),\n  CubicCovariance96.U z t - CubicCovariance96.L w t = 2 * CubicCovariance96.Q w z t",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CubicCovariance96.lower_quadratic_factor",
+      "type_diagnostic": "@CubicCovariance96.lower_quadratic_factor : ∀ {R : Type} [inst : Lean.Grind.CommRing R] (u v w z t : R),\n  CubicCovariance96.P u v t * CubicCovariance96.Q w z t -\n      (CubicCovariance96.L w t - CubicCovariance96.C u v w z t) ^ 2 =\n    (1 - t) * CubicCovariance96.JL u v w z t",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CubicCovariance96.upper_quadratic_factor",
+      "type_diagnostic": "@CubicCovariance96.upper_quadratic_factor : ∀ {R : Type} [inst : Lean.Grind.CommRing R] (u v w z t : R),\n  CubicCovariance96.P u v t * CubicCovariance96.Q w z t -\n      (CubicCovariance96.C u v w z t - CubicCovariance96.U z t) ^ 2 =\n    t * CubicCovariance96.JU u v w z t",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CubicCovariance96.palindromic_boundary_factor",
+      "type_diagnostic": "@CubicCovariance96.palindromic_boundary_factor : ∀ {R : Type} [inst : Lean.Grind.CommRing R] (u w : R),\n  (u * w - (2 * w ^ 2 - 1)) ^ 2 - (1 - u ^ 2) * (1 - w ^ 2) = (u - w) * (u - CubicCovariance96.chebyshev3 w)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CubicCovariance96.antipalindromic_boundary_factor",
+      "type_diagnostic": "@CubicCovariance96.antipalindromic_boundary_factor : ∀ {R : Type} [inst : Lean.Grind.CommRing R] (v z : R),\n  (v * z - (1 - 2 * z ^ 2)) ^ 2 - (1 - v ^ 2) * (1 - z ^ 2) = (v + z) * (v + CubicCovariance96.chebyshev3 z)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CubicCovariance96.cubic_tangent_factor",
+      "type_diagnostic": "@CubicCovariance96.cubic_tangent_factor : ∀ {R : Type} [inst : Lean.Grind.CommRing R] (s t : R),\n  CubicCovariance96.chebyshev3 s - CubicCovariance96.chebyshev3 t - (12 * t ^ 2 - 3) * (s - t) =\n    4 * (s - t) ^ 2 * (s + 2 * t)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CubicCovariance96.cubic_lower_flat_factor",
+      "type_diagnostic": "@CubicCovariance96.cubic_lower_flat_factor : ∀ {R : Type} [inst : Lean.Grind.CommRing R] (s : R),\n  CubicCovariance96.chebyshev3 s + 1 = (s + 1) * (2 * s - 1) ^ 2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CubicCovariance96.cubic_upper_flat_factor",
+      "type_diagnostic": "@CubicCovariance96.cubic_upper_flat_factor : ∀ {R : Type} [inst : Lean.Grind.CommRing R] (s : R),\n  1 - CubicCovariance96.chebyshev3 s = (1 - s) * (2 * s + 1) ^ 2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CubicCovariance96.cubic_tangent_minorant",
+      "type_diagnostic": "@CubicCovariance96.cubic_tangent_minorant : ∀ {R : Type} [inst : Lean.Grind.CommRing R] [inst_1 : LE R] [inst_2 : LT R]\n  [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] (s t : R),\n  -1 ≤ s → 1 ≤ 2 * t → CubicCovariance96.chebyshev3 t + (12 * t ^ 2 - 3) * (s - t) ≤ CubicCovariance96.chebyshev3 s",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    },
+    {
+      "declaration": "CubicCovariance96.cubic_unit_interval_bounds",
+      "type_diagnostic": "@CubicCovariance96.cubic_unit_interval_bounds : ∀ {R : Type} [inst : Lean.Grind.CommRing R] [inst_1 : LE R]\n  [inst_2 : LT R] [inst_3 : Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] (s : R),\n  -1 ≤ s → s ≤ 1 → -1 ≤ CubicCovariance96.chebyshev3 s ∧ CubicCovariance96.chebyshev3 s ≤ 1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "outside_allowlist": []
+    }
+  ],
+  "kernel_replay": {
+    "status": "pass",
+    "log": "kernel.log",
+    "scope": "module-with-trusted-imports",
+    "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+    "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+    "arguments": [
+      "--verbose",
+      "SniperAuditSource"
+    ],
+    "exit_code": 0,
+    "seconds": 1.019,
+    "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+  },
+  "olean_parts_sha256": {
+    "SniperAuditSource.olean": "e45c42ea0c1acc89887a2cd7f1c9b0e9a79f9c8bb13401c398c8990a34419536"
+  },
+  "olean_sha256": "e45c42ea0c1acc89887a2cd7f1c9b0e9a79f9c8bb13401c398c8990a34419536"
+}

@@ -105,6 +105,24 @@ Run the small exact checker with:
 
 It checks every prescribed pair and every unspecified-covariance cancellation. Its doubled variance sums are -4 and -8*17^9. The 81-variable construction has its own standalone BigInt checker.
 
+## Complete eleven-index classification and sharp index bound
+
+The [complete classification](im-results/eleven-obstruction-classification-agent96.md) now covers all 67,792 connected eleven-point lattice orbits: 67,776 have exact PSD completions and precisely sixteen have exact integer PSD dual obstructions. These sixteen geometric classes reduce to seven distinct prescribed-matrix types under index permutations, with multiplicities 1,1,2,1,1,2,8. The eight-member seventh type contains Agent 41's original eleven-index construction. Every other eleven-index set is completable.
+
+Among obstructions with exactly eleven distinct positive integer indices, the smallest possible largest index is **7776**, uniquely attained by
+
+    {1,4,6,24,36,144,216,864,1296,5184,7776}.
+
+The proof checks both orientations of every obstruction class and its primitive gcd normalization; every other integral realization is an integer dilation. This is a global result over arbitrary integer sizes, restricted to cardinality eleven.
+
+The [small certificate](im-results/eleven-height7776-small-certificate-agent96.md) uses two vectors with coefficients of absolute value at most six. Their quadratic forms have constants 38 and −39; every free covariance coefficient cancels, leaving a sum of −1. The [literal-index checker](sims/eleven_height7776_small_certificate96.py) verifies this directly. Its new ordered-ring Lean module is staged separately and does not formalize the exhaustive lower bound.
+
+The [self-contained classification verifier](sims/verify_grid11_classification96.py), [manifest](sims/grid11-classification-agent96-manifest.json) and five adjacent JSON shards require only Python's standard library. The exact local replay checks 3,662,980 literal prescriptions, every primal and dual PSD certificate, all seven type identifications and the unique height minimizer. No numerical optimizer or approximate eigenvalue is a proof input. A pinned remote replay is next.
+
+The original nonnegative counterexample now has a complete source-faithful generic ordered-ring formalization: [run 49329770988](https://github.com/FlareZ123/sniper/actions/runs/49329770988) passed all twelve independently supplied propositions and all three kernels, including every finite chain with repeated indices and impossibility of any global PSD completion. The ten-point exact certificate [remote replay 49330003020](https://github.com/FlareZ123/sniper/actions/runs/49330003020) also passed. All ten cubic scalar targets passed [run 49328246821](https://github.com/FlareZ123/sniper/actions/runs/49328246821). [Formal evidence and precise scope](im-results/formal-verification-agent96.md) distinguish these Lean theorems from the computer-assisted cardinality/classification proofs.
+
+These complete companions await additional persistent-identity reviews; they create no new original-problem counts.
+
 ## Exact minimum obstruction size (Agent 96)
 
 For the fixed nonnegative kernel c(4)=c(6)=1/2, **the minimum number of distinct integer indices in a noncompletable prescription is exactly eleven**. The [complete computer-assisted proof](im-results/minimum-obstruction-eleven-agent96.md) combines Agent 41's eleven-index variance certificate with Agent 96's new exhaustive lower bound through ten. This closes the earlier nine-to-eleven interval.
@@ -125,7 +143,7 @@ For the palindromic family (a,b,b,a), extension holds exactly for |a|,|b|≤1/2,
 
 The [small twelve-index certificate](im-results/small-certificate-agent96.md) has coefficients of absolute value at most six and a variance sum of −2. The [five-level completion](im-results/tower-minimality-agent96.md) proves six levels are minimal within that specific doubled tower; it does not contradict the separate eleven-index construction or establish the global lower bound; the separate eleven-minimality proof above supplies that result. Both have exact standard-library checkers.
 
-The [ordered-ring semantic certificate](sims/OrderedCovariance96.lean), blob bc25f7f2e0f53a606ca899de9c51b146d9997112, passed [strict CI 49324021624](https://github.com/FlareZ123/sniper/actions/runs/49324021624), including eight closed statement matches, kernel replay and standard axioms only. It applies to arbitrary covariance entries over every linearly ordered commutative ring. The earlier [rational-matrix audit](im-results/lean-agent96/rational/manifest.json) passed run 49321491324. The arbitrary-length path source passed strict run 49324723434. The all-chain source, final global counterexample module and cubic scalar source are staged separately; successful compilation is not claimed for their pending replays here.
+The [ordered-ring semantic certificate](sims/OrderedCovariance96.lean), blob bc25f7f2e0f53a606ca899de9c51b146d9997112, passed [strict CI 49324021624](https://github.com/FlareZ123/sniper/actions/runs/49324021624), including eight closed statement matches, kernel replay and standard axioms only. It applies to arbitrary covariance entries over every linearly ordered commutative ring. The earlier [rational-matrix audit](im-results/lean-agent96/rational/manifest.json) passed run 49321491324. The arbitrary-length path source passed strict run 49324723434. The full all-chain/global counterexample package and all ten cubic scalar propositions have since passed their strict replays; the new eleven-index witness is the only pending Lean addition. See the formal evidence report above.
 
 ## Agent 19 complete source-form counterexample
 
