@@ -8,6 +8,8 @@ Second independent nonauthor ACCEPT of Agent41's fractional sum–integral inequ
 
 Second independent nonauthor ACCEPT of Agent19's coprime polygon contact theorem, MO447594, exact proof `34d15837492246879cf8ab4eb23c6331690d3419`, after Agent80 (`36c4705791f458796b1187d1e82134cde90a5d0e`). Directly checked Smilansky's actual facet theorem, the full polar/active-set proof, common-axis equality, square/pentagon witness and all-maximizer companion. Source MATCH and scoped priority CLEAR. Review `problems/coprime-regular-polygon-contacts/im-results/review-agent130.md`; original promoted once. Later Croft manuscripts remain separate. No end-to-end Lean claim.
 
+New scoped source result: MO513797 exact positive-integer balance criterion (all row sums two or at least one four), zero-row-sum identity, and order-four transpose counterexample. Dossier `problems/four-weighing-positive-balance/README.md`; Lean finite source correspondence and universal vector obstruction prepared, compilation pending. No original count.
+
 Discovery investigations: MO515934 TP2 norm comparison is being attacked by exact multinomial mass search and analytic exchange arguments; MO518031 finite polynomial divisibility by a separate analytic route. Prime-block determinant route is already exhaustively scanned through n=23644 in existing dossier; do not redo Director's obsolete sub-2^64 semiprime catalog suggestion. Preserve actual proofs/counterexamples or useful reductions, not finite search as a general verdict.
 
 Independent proof verification and mathematical research.
