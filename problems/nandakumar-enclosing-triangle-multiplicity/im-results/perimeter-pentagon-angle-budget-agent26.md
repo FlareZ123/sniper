@@ -89,6 +89,43 @@ The mirror split holds for S on WB/A0B0. If both complementary double-flush pair
 
 The only ingredients beyond the already established angle identities are the fixed-base inequalities D_T<4 for one-flush minima, D_i D_j≥16 for distinct minima on a common base, uniqueness for a fixed pair of flush edges, and the peak-contact barrier against AW/WB as a double-flush pair. This reduction does not yet exclude the remaining incidence patterns.
 
+
+## Exact one-flush contact system for the residual
+
+The remaining all-singleton pattern, and the one-flush nodes in the double-flush patterns, have a finite exact contact description. Orient any candidate base edge E from P to Q. Let e be its unit tangent and n its inward unit normal. For each polygon vertex Z write
+\[
+X_Z=(Z-P)\cdot e,\qquad Y_Z=(Z-P)\cdot n.
+\]
+Let the two nonbase support contacts be U on the left side and V on the right side, with half-angle tangents x,y>0 and semiperimeter s (the common optimum perimeter is 2s). The fixed-base stationarity and perimeter equations are
+\[
+Y_U=2s\,\frac{yx^2}{1+x^2},\qquad
+Y_V=2s\,\frac{xy^2}{1+y^2},\qquad xy<1,
+\]
+\[
+-2X_U+Y_U(1/x-x)+2X_V+Y_V(1/y-y)=2s(1-xy).
+\]
+Exact one-flush support requires, for every other vertex Z,
+\[
+-2X_Z+Y_Z(1/x-x)
+<
+-2X_U+Y_U(1/x-x),
+\]
+\[
+2X_Z+Y_Z(1/y-y)
+<
+2X_V+Y_V(1/y-y).
+\]
+These are strict because equality at another off-base vertex would make a second polygon edge flush (or give another free contact), contrary to the one-flush pattern. The formulas are the same fixed-base equations used in the existing cyclic-block analysis, now with the contact sets pinned down by the pentagon reduction.
+
+Since W is forbidden as a contact of any other optimum, the contact choices are:
+- base AW: the unordered pair {A0,B}, {A0,B0}, or {B,B0};
+- base WB: the unordered pair {A0,A}, {A0,B0}, or {A,B0};
+- base A0B0: necessarily {A,B}.
+
+Thus the all-one-flush residual is not an unrestricted geometric search: it is the nine contact-pair combinations from these three lists (three choices on AW, three on WB, and the forced pair on A0B0), each subject to the same s and the strict inequalities above. For a complementary double-flush triangle on AW/A0B0, its free contact is B; on WB/A0B0, its free contact is A. Its two flush side segments must strictly contain the corresponding full polygon edges, and its third side passes through that free contact. These are the exact incidence/contact constraints to combine with the low-D exclusivity split.
+
+No candidate has yet been found or excluded by solving this system. The immediate computational route is to express the coordinates X_Z,Y_Z in the external-peak basis (O,A,W,B,B0), substitute the peak and branch equal-perimeter equations, and test the nine contact patterns with interval arithmetic. A floating-point root alone is not a certificate: every surviving candidate needs strict support margins and an exact or interval-verified perimeter equality.
+
 ## What this does and does not resolve
 
 This sharply localizes the complementary double-flush alternative: it is necessarily a low-apex-angle configuration, not a second high-high peak. It also shows that the two far corners jointly have less than 144 degrees available.
