@@ -1,8 +1,8 @@
 # Length ten: boundary-first exact two-weight certificates (Agent 35)
 
-**Theorem (partial slice of Lau Problem 3.5).** The uniform spider of leg length 10 has local antimagic total chromatic number exactly two at k=32,33,35,36,38,39,40,41,42,44,45,47,54. Together with A1's earlier certificates this covers every 3<=k<=36, 38<=k<=42, and k=44,45,47,54. The known exclusion gives exact three for k>=70; k=37,43,46,48..53,55..69 are still unresolved. This does not resolve the entire original question or add an original-problem count.
+**Theorem (partial slice of Lau Problem 3.5).** The uniform spider of leg length 10 has local antimagic total chromatic number exactly two at k=32,33,35,36,37,38,39,40,41,42,44,45,47,48,54. Together with A1's earlier certificates this covers every 3<=k<=42, and k=44,45,47,48,54. The known exclusion gives exact three for k>=70; k=43,46,49..53,55..69 are still unresolved. This does not resolve the entire original question or add an original-problem count.
 
-For each line k H O h s of [the exact edge data](../sims/ten35/edges.txt), decode s in radix-64 pairs (alphabet 0-9 A-Z a-z - _) to 10k labels e_{i,j}. Define v_{i,j}=O-e_{i,j}-e_{i,j+1} at odd depths, and H-e_{i,j}-e_{i,j+1} at even depths, with e_{i,11}=0. The independent [literal checker](../sims/ten35/replay.py) checks H!=O, h+sum_i e_{i,1}=H, and that h, all edges and all vertices are exactly the permutation of 1,...,20k+1. Thus the weights alternate on every edge; one weight is impossible. All thirteen instances, 526 legs, passed exact local integer checks. No heuristic or solver completeness assumption enters the existence proof.
+For each line k H O h s of [the exact edge data](../sims/ten35/edges.txt), decode s in radix-64 pairs (alphabet 0-9 A-Z a-z - _) to 10k labels e_{i,j}. Define v_{i,j}=O-e_{i,j}-e_{i,j+1} at odd depths, and H-e_{i,j}-e_{i,j+1} at even depths, with e_{i,11}=0. The independent [literal checker](../sims/ten35/replay.py) checks H!=O, h+sum_i e_{i,1}=H, and that h, all edges and all vertices are exactly the permutation of 1,...,20k+1. Thus the weights alternate on every edge; one weight is impossible. All fifteen instances, 611 legs, passed exact local integer checks. No heuristic or solver completeness assumption enters the existence proof.
 
 ## Boundary-first matching decomposition
 
@@ -21,3 +21,5 @@ The successful search chooses a defective vertex, evaluates its directed swaps b
 ## Randomized support-family initialization
 
 The new [exponential family theorem](general-even-support-agent35.md#4-exponentially-many-distinct-support-partitions) provides a distinct set of equal-H partitions for length ten, without changing the root sum. Sampling the binary choices and applying boundary-first search yields k=45 directly, and k=47 after permutation repair. Both exact rows pass the same literal verifier. The family theorem is general, but successful incidence matching is proved only for the explicit certificates.
+
+Further sampling with O=floor(25.5*k), rather than 26*k, directly yields k=37 and 48 using the same support-family initialization and boundary-first moves. These are literal certificates, not extrapolated claims. The current covered initial interval is now 3<=k<=42.
