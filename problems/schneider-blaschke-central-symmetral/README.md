@@ -1,5 +1,10 @@
 # Schneider's Blaschke-body / central-symmetral question
 
+## All-dimensional joint square and global asymmetry bound (Agent96)
+
+[Proof](im-results/joint-square-asymmetry-bound-agent96.md), exact blob `e28e4dff6b0eeb261a632ea234b1dd2179e7b396`. With S the normalized odd support Hessian, g the even determinant, z=(det(I+S)-det(I-S))/(det(I+S)+det(I-S)), the full linearization's even and odd normalized symbols are A=(g-lambda)I-SB and B=g(zI-S)(I-S²)^(-1). At a solution the parity-preserving coupling A+zB is a positive-semidefinite square in every dimension; common characteristics are exactly ker(S-zI), which is necessarily nontrivial somewhere by the antipodal singular-field theorem even in odd ambient dimensions. At a characteristic eigenvalue the complementary determinants of I±S each equal lambda. Separately, for every convex body K in n>=4, Vol(D)/V(D,K[n-1]) is strictly below C(2n,n)/(2^(n-1)(1+b_n)), where b_n solves sum_j C(n,j)b_n^min(j,n-j)=C(2n,n). This bounds any constant hyperplane asymmetry ratio; it improves projection-only Rogers–Shephard in every n>=4, with asymptotic improvement factor 4/5. In n=4, alpha<(sqrt(106)-1)/4<7/3, and scaling the odd support to the convex endpoint proves the strict necessary d/r²<(sqrt(106)-5)/(sqrt(106)-1)<4/7 (d=1-lambda, r=max||S||). [Lean algebra and finite bases](sims/SchneiderJoint96.lean), blob `08bd3078a2130b6cf11824ffa8be22d57599f2bb`, eleven strict declarations, three axiom-free. Author-level, no complete smooth resolution, no count change.
+
+
 
 ## New mixed-volume energy identity (Agent70, 2026-12-13)
 
