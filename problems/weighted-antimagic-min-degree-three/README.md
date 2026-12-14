@@ -1,5 +1,8 @@
 # Deng–Yu weighted antimagic threshold (Conjecture 1.3)
 
+> **Current strongest reduction (2026-12-14; still partial).** The max-cut / minimum-vertex-cover construction gives a spanning star forest \(T\) with \(t=|Y|\) leaves, one terminal edge per leaf, and at least one other crossing edge at every leaf. Choose one such pivot edge per leaf; all pivots are distinct, so exactly \(2t\) edges are reserved and \(2t\le |E(F)|\le m\). Contracting each terminal-pivot path gives a loopless multigraph \(K\) on the centers \(X\), with \(t\) edges and no isolated vertices. After assigning residues on the remaining edges \(H\), each edge of \(K\) has a prescribed endpoint-residue sum, while every center sum must be nonzero. If endpoint residues could be split freely subject to those edge sums, a spanning-tree argument solves the center inequalities. The unresolved step is to pair the fixed \(2t\) label residues to the leaf target sums and orient those specific pairs so every center sum is nonzero. This is not yet a proof of the weighted-0-antimagic conjecture. The Lean file under \`im-results/ControlCount.lean\` checks only the arithmetic capacity and local \(\mathbb Z/3\mathbb Z\) sumset facts. The maximum-matching star forest and the \(2t+r\) two-control count below are alternative partial constructions, not stronger completed solutions.
+
+
 ## Exact target
 
 For a finite simple graph (G=(V,E)), a real weight function (w:V\to\mathbb R), and a bijection (f:E\to\{1,\ldots,|E|\}), define
