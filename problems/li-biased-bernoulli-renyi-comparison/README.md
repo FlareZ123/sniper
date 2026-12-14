@@ -57,26 +57,40 @@ Lean 4.36.0-rc2: [compressed source](sims/Pairing50.lean.gz) verifies five decla
 
 [Unequal-stride and arithmetic-matroid extension](im-results/stride-arithmetic-matroid-agent50.md) (95aa131a0004f3f98a36eb3dff99912e3745f1ff): each parallel class may have arbitrary positive integer strides; only the matrix of primitive row directions must be TU, and each class must have at least three coordinates. The original relation-basis matrix need not itself be TU. More generally, for arbitrary primitive directions and any full integer relation lattice, the determinant-weighted bound \(L\rho^2\le\sum_B |\det U'_B|\prod_{j\in B}\gamma_j\prod_{j\notin B}\eta_j\) is sufficient; Hadamard gives an explicit multiplicity threshold for every fixed direction geometry, even nonunimodular or nonsaturated. An exact continuous-domain Gaussian/theta enclosure proves the stride-independent three-coordinate inequality, then monotone extension handles all larger classes. [Lean certificate](sims/StrideGaussian50.lean) · [rational replay](sims/stride_gaussian50.py) (278 nodes, 141 leaves, depth 10, all four unbounded tails enclosed; only propext). Analytic arithmetic-zonotope and concentration proofs remain prose. This extends the preceding theorem, with unrestricted short parallel classes still open; author-level, independent review/priority pending, no original-count increment.
 
-## Agent 50: sharp endpoint with binary two-coordinate relation blocks
+## Agent 50: all-stride two-coordinate blocks with one binary multiplicity
 
-The arithmetic-matroid criterion above also covers a genuine family of **two-coordinate** parallel row classes, not only classes of size at least three. In a class with precisely two coordinates, unit stride in both rows, and multiplicities `(1,n)` for any integer `n>=1`, the block constants satisfy **gamma+eta<=1**. Thus any full integer-relation basis whose primitive row-direction matrix is totally unimodular satisfies the sharp fair-bit inequality `H_0<=2 H_infinity` when every nonzero parallel row class is either (i) of size at least three, with arbitrary positive integral strides, or (ii) a size-two unit-stride class with one multiplicity equal to one. Zero-row coordinates factor out. This is a new subclass extension, **not** a resolution of the unrestricted conjecture.
+The previous three-coordinate arithmetic-matroid theorem extends to an **arbitrary positive-stride two-coordinate row class whenever at least one of the two binomial multiplicities equals one**. More precisely, for a full integer relation-lattice basis, group nonzero rows by parallel primitive direction. Suppose that the primitive row-direction matrix is totally unimodular and every row class is either (i) of size at least three, with arbitrary positive integer strides, or (ii) of size exactly two, with arbitrary positive strides and multiplicities `(1,n)` or `(n,1)`, `n>=1`. Then the fair sum satisfies the **sharp** inequality `H_0(S)<=2H_infinity(S)`. Zero rows are independent factors. This proves an additional infinite, overlapping-relation family of the separate sharp endpoint conjecture, not the unrestricted conjecture.
 
-Here is a self-contained exact proof of the new block estimate. Write `p_k=2^(-n) binom(n,k)`, with `p_k=0` outside `0..n`, and `B_n=max_k p_k`. The two-coordinate box has size `P=2(n+1)`, and its unit-shift chain-origin fraction is `a=1-(1-1/2)(1-1/(n+1))=(n+2)/(2(n+1))`, so `Pa=n+2`. Every chain has at most two points, with masses `p_k/2,p_(k+1)/2`; a singleton is covered by taking the out-of-range mass as zero. Consequently, by Pascal's identity, `p_k+p_(k+1)<=2 B_(n+1)`, and `max(p_k,p_(k+1))<=B_n`. The definitions from the preceding section yield
-`
-gamma+eta <= (n+2)/4 (4 B_(n+1)^2+B_n^2).            (13)
-`
-For every integer `t>=0`, `B_(2t)=binom(2t,t)/4^t=:b_t`, `B_(2t+1)=B_(2t+2)=((2t+1)/(2t+2))b_t`. Induction establishes `b_t^2<=1/(3t+1)`: the initial case is equality and the inductive step is exactly the nonnegative identity
-`
-(3t+1)(2t+2)^2-(3t+4)(2t+1)^2=t.
-`
-Substituting this bound into (13) gives the following explicit rational slacks:
-`
-1 - [(2t+2)/4 (4 B_(2t+1)^2+B_(2t)^2)] >= t(t+2)/(2(t+1)(3t+1))      (n=2t),
-1 - [(2t+3)/4 (4 B_(2t+2)^2+B_(2t+1)^2)] >= (8t^3+12t^2+10t+1)/(16(t+1)^2(3t+1)) (n=2t+1).
-`
-The even case is used for `t>=1` (since `n>=1`); the odd case for `t>=0`. Both slacks are nonnegative, so `gamma+eta<=1`. Every row-basis determinant of a TU primitive direction matrix is 0 or 1. Its determinant-weighted basis sum is bounded by the unrestricted product `prod_j(gamma_j+eta_j)<=1`, which is precisely the sufficient criterion of the preceding theorem. The extension follows without any additional entropy assumption.
+**Exact new block lemma.** In class (ii) the profile constants of the preceding stride-arithmetic-matroid theorem satisfy `gamma+eta<=1`. Denote `M=n+1`, `p_k=2^(-n) binom(n,k)` for `0<=k<=n` and zero otherwise, `B_n=max_k p_k`. If the stride in the two-point binary coordinate is at least two, every chain is a singleton, so `gamma+eta=M B_n^2<=1`. Otherwise its stride is one; let the other positive stride be `s`. For `s>=M` all chains are again singleton. For `1<=s<=M`, chain origins number `Pa=M+s` and each nontrivial chain has masses `p_k/2,p_(k+s)/2`. Therefore the exact sufficient inequality is
 
-The finite scalar bound is exact, not an extrapolation: the right side of (13) equals `15/16,13/16,225/256,51/64,875/1024` for `n=1,...,5`, respectively; exact rational checks through `n=500` reproduced it. The induction, rather than the finite check, covers all orders. Unequal strides and two-coordinate classes with both multiplicities at least two are **not** established by this argument (for the latter, the coarse block criterion can exceed one). Independent review and external novelty assessment remain pending; no additional original-solution count is claimed.
+`
+(M+s) max_(0<=k<M) [(p_k+p_(k+s))^2+max(p_k,p_(k+s))^2] <=4.      (13)
+`
+
+**Uniform analytic bound.** Put `b_t=B_(2t)=binom(2t,t)/4^t` and `r_t=(2t+1)/(2t+2)`. Then `B_(2t+1)=B_(2t+2)=r_t b_t`, and induction gives `b_t^2<=1/(3t+1)` because
+`
+(3t+1)(2t+2)^2-(3t+4)(2t+1)^2=t>=0.
+`
+Consequently `B_n^2<=3/[4(n+1)]` for every `n>=1`: for even `n=2t>=2` this reduces to `t>=1`; for odd `n=2t+1`, the cleared numerator is `4(t+1)(t^2+4t+1)>=0`.
+
+Each binomial probability at distance `d` from its modal index or two-index modal interval is at most `B_n exp(-2d^2/M)`. Indeed, for even n, the logarithm of each central-binomial outward ratio is bounded by `-4(j-1/2)/M`; for odd n, by `-4j/M`, using `log((1-x)/(1+x))<=-2x`. Two indices separated by s have one at modal distance at least `(s-1)/2`. Thus with `u=(s-1)^2/(2M)`, the left side of (13) is at most
+`
+(3/4)(1+s/M) [(1+exp(-u))^2+1].
+`
+It suffices to show
+`
+F(M,s):=(1+s/M)[(1+exp(-u))^2+1] <=16/3.                (14)
+`
+
+**Complete finite + analytic certification.** For `M>=1000`, split at `s=M/15`. Below this threshold `F<=5(1+1/15)=16/3`. Above it,
+`u>(M/15-1)^2/(2M)>=43/20`; the degree-four positive exponential Taylor polynomial at 43/20 exceeds 8, hence `exp(-u)<1/8` and `F<=2[(9/8)^2+1]=145/32<16/3`. For `24<=M<=999`, use `exp(-u)<=1/(1+u)`; clearing the positive denominator in (14) gives the integer polynomial
+`
+N(M,s)=4M^3+M^2(28s^2-116s+28)+M(10s^4-76s^3+132s^2-76s+10)
+       -6s^5+24s^4-36s^3+24s^2-6s >=0.
+`
+The [exact integer certificate](sims/two_coordinate_stride50.py) checks every one of the 499,476 integer pairs `24<=M<=999, 1<=s<=M` (the value is a finite rational implication, not numerical sampling). For `2<=M<=23`, the same script checks (13) exactly for every k,s via integer binomial coefficients. All cases passed. The unbounded region is proved by the preceding analytic inequalities, not extrapolated from the finite checks. Hence `gamma+eta<=1` for all positive strides.
+
+Finally, the arithmetic-matroid sufficient criterion bounds its determinant-weighted row-basis polynomial by `prod_j(gamma_j+eta_j)<=1` because all nonzero primitive row-basis determinants are 1 under total unimodularity. The established threefold estimate covers class (i), and the new lemma covers class (ii). The global entropy statement follows. In particular **equal strides are not required**. The unrestricted short-class problem (two-coordinate blocks with both multiplicities >=2, and singleton nontrivial classes) remains open; indeed the coarse `gamma+eta` bound can exceed one for two multiplicities >=2. This theorem and executable certificate are author-level pending independent review and external novelty assessment; no original solution count is changed.
 
 ## Verification obligations
 
