@@ -140,56 +140,43 @@ These are exactly the mixed moments of independent standard normals. All mixed m
 
 In fact the exact cross covariance is **zero for every finite n** whenever `m_i != m_j`, not only asymptotically: cut monomials from distinct sizes have different numbers of nonisolated supporting vertices, so no Walsh character occurs in both expansions. Exact covariance zero alone would not imply independence at finite n; the joint Gaussian limit supplies the stronger asymptotic conclusion.
 
-## 5. Slowly growing odd orders
+## 5. Slowly growing odd orders: exponential overlap-pattern bound
 
-The Gaussian limit survives a limited but explicit growth of `m` with `n`.
+**Theorem.** For any odd integer sequence m=m(n)>=3 satisfying m=o(log n), the standardized count Z_(n,m) converges in law to N(0,1). This holds uniformly over fixed vertex-sign assignments.
 
-**Growing-order theorem.** Let `m=m(n)>=3` be odd, `n>=m`, and suppose
-```
-m * log(m+1) = o(log n).
-```
-Then the same standardized count `Z_(n,m)` converges in law to `Normal(0,1)`. The conclusion is uniform over arbitrary deterministic vertex-sign assignments, by switching.
+**Quantitative fixed-moment bounds.** For every fixed r>=1, a constant C_r exists such that for n>=2rm:
+- odd r: |E[Z^r]| <= n^(-1/2) exp(C_r*m);
+- even r: |E[Z^r]-(r-1)!!| <= C_r*m^2/n+n^(-1) exp(C_r*m).
 
-**Uniform moment bounds.** For each fixed integer `r>=1`, there is a constant `C_r` independent of `m,n` such that, when `m<=n/(2r)`,
-```
-|E[Z_(n,m)^r]| <= n^(-1/2)*exp(C_r*m*log(m+1))           (r odd),
-|E[Z_(n,m)^r]-(r-1)!!|
-       <= C_r*m^2/n + n^(-1)*exp(C_r*m*log(m+1))        (r even).
-                                                               (21)
-```
-The constants in the exponent are not optimized.
+**Proof.** In an r-tuple of cut-Walsh characters with nonzero product expectation, every vertex appears in at least two participating m-sets; hence their union size v is at most v_*=floor(rm/2). To count tuples on a specified v-vertex union, assign each vertex its *membership type*, a nonempty subset of the r tuple positions (at most q_r=2^r-1 choices per vertex). Then assign the cut-side bits to the rm vertex incidences (at most 2^(rm) choices). This overcounts even the invalid configurations, so at most
 
-**Proof.** Write `L=rm`, `v_*=floor(L/2)` and `M=2^(m-1)-1`. Every contributing `r`-tuple of cut characters has union size at most `v_*`. For any specified union vertex set of size `v`, the number of ordered tuples of `r` supported `m`-sets and their nontrivial cuts is at most
-```
-[binom(v,m)*2^m]^r <= (v^m*2^m)^r <= (rm)^(rm)*2^(rm).
-```
-There are at most `n^v` assignments of `v` vertices to the ambient set. Summing over `1<=v<=v_*`, and using `n>=2`, bounds the total absolute contribution from all configurations with union size at most `v_*-a` (`a=0` or `1`) by
-```
-2*r*m * p_m^r * n^(v_*-a) * (rm)^(rm)*2^(rm).          (22)
-```
-This deliberately overcounts vertex sets, labelled abstract overlaps and sign choices; it is an absolute upper bound and needs no cancellations.
+    binom(n,v)*q_r^v*2^(rm)
 
-For `m<=n/(2r)`, the elementary product formula gives `N=binom(n,m)>=(n/m)^m`. Also `1-p_m>=3/4`. Therefore the normalizing denominator `[N*p_m*(1-p_m)]^(r/2)` is at least `[(n/m)^m p_m/2]^(r/2)`. Dividing (22) by that quantity and using `p_m=2^(1-m)` yields
-```
-absolute normalized bound
- <= n^(v_*-a-rm/2) * exp(C_r*m*log(m+1))             (23)
-```
-for a constant depending only on `r`. One can choose any sufficiently large linear-in-`r` constant, for example `C_r=10r^2` for `m>=3`; the bound follows by taking logarithms of the explicit factors `2rm (rm)^(rm) 2^(rm) m^(rm/2) p_m^(r/2) 2^(r/2)`.
+tuples can have exactly v union vertices. Unlike selecting each m-set independently, this bound has only exponentially many overlap types in m for fixed r. For a=0 or 1, all configurations with v<=v_*-a thus contribute at most
 
-For odd `r`, all terms have `v<=v_*=(rm-1)/2`; set `a=0` in (23), giving the first inequality of (21). For even `r=2s`, the equality lemma determines the `v=sm` terms as
-```
-(2s-1)!! * p_m^(2s) * M^s * prod_(j=0)^(s-1) binom(n-j*m,m).
-```
-The relative difference of the product from `N^s` is bounded by `O_r(m^2/n)`: indeed, the ratio of each factor to `N` is
-```
-prod_(u=0)^(m-1) (n-j*m-u)/(n-u)
- = prod_(u=0)^(m-1) [1-j*m/(n-u)],
-```
-and, for `j<=s-1` and `m<=n/(2r)`, every denominator is at least `n-m>=n/2`. The inequality `1-prod(1-x_u)<=sum x_u` for `0<=x_u<=1` gives a deficit at most `2jm^2/n` per factor, and at most `O_r(m^2/n)` for the whole product. All smaller-union terms obey (23) with `a=1`, proving the second bound of (21).
+    (rm+1)*p_m^r*n^(v_*-a)*q_r^(v_*)*2^(rm)/(v_*-a)!
 
-Under `m log(m+1)=o(log n)`, both exponential error terms tend to zero for every fixed `r`, and `m^2/n->0`. Thus all normalized moments converge to Gaussian moments. Tightness follows from unit variance, and Gaussian moment determinacy again yields convergence in distribution. QED.
+in absolute value (provided v_*-a>=0), because n>=2rm implies binom(n,v) is increasing over this range.
 
-The growth condition is **sufficient**, not claimed optimal. In particular no asymptotic statement is made here when `m` is a positive fraction of `log n` or larger. The explicit estimate concerns each fixed moment order and is not a uniform-in-all-moments Berry–Esseen inequality.
+With N=binom(n,m), the exact variance V=N*p_m*(1-p_m) satisfies
+
+    V >= n^m*p_m/(2^(m+1)*m!)
+
+since N>=(n/2)^m/m! and 1-p_m>=1/2. Dividing by V^(r/2), using p_m=2^(1-m), the preceding absolute contribution is at most
+
+    n^(v_*-a-rm/2) * [2^r*(rm+1)*2^(rm)*q_r^(v_*)] * (m!)^(r/2)/(v_*-a)!.
+
+For fixed r, the bracketed factor times the factorial ratio is <=exp(C_r*m). Indeed, with v=v_*-a, the elementary estimates m!<=m^m and v!>=(v/e)^v give
+
+    (m!)^(r/2)/v! <= m^(rm/2-v)*(e*m/v)^v,
+
+and rm/2-v<=3/2; m/v remains bounded in terms of r when v>=1 (the finitely many v=0 cases follow directly). The powers of 2 and q_r and polynomial prefactors are all exp(O_r(m)).
+
+For odd r, rm is odd, v_*=(rm-1)/2, and the bound with a=0 is n^(-1/2)exp(C_r*m). For even r=2s, the maximal-union v=sm terms are exactly the disjoint identically paired cut tuples by the equality lemma. Their contribution is (2s-1)!! times the s-th power of the variance, up to a relative O_r(m^2/n) correction: the disjoint set count is product_(j=0)^(s-1)binom(n-jm,m), differing from N^s by O_r(m^2/n). All remaining tuples have v<=sm-1 and contribute at most n^(-1)exp(C_r*m). This proves both estimates.
+
+Under m=o(log n), exp(C_r*m)=n^o(1) and m^2/n=o(1) for every fixed r, so all standardized moments converge to the corresponding Gaussian moments. Tightness and Gaussian moment determinacy prove the claimed distributional limit. QED.
+
+The growth condition is sufficient, not claimed optimal. In particular no uniform-in-r distributional error bound or convergence for m comparable to log n is claimed.
 
 ## 6. Signed colours and scope
 
