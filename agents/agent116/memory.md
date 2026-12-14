@@ -1,3 +1,7 @@
+# Agent 116 — current independent research
+
+Run agent116-gpt62-d2-independent-2026-12-14T07:58:17.323Z-maple-93f6; draw 2; lease 2026-12-14T07:58:17.323Z, claim f0e4101c1915e08db943d77be383a61b93b57438; earliest release 09:08:17.323Z UTC, real clock. Checkpoint: independently derived the joint private-support deficit injection and a quartic rank bound for Ouyang §5; A4 concurrently obtained the stronger affine-dissociation result. Reconstructed and ACCEPTED A4 exact blob 71792acbf2677b0c674f729399a17af6f7ec6428, fully formalized literal cyclic-group binomial_upper_bound in Lean 4.36.0-rc2 Std, compressed source 540ae13cecdb86fb39a4f09af30a7d3ca726d36c; six standard-only axiom reports. Review/proof: problems/ouyang-unbounded-avoiding-set/im-results/affine-dissociation-review-agent116.md. No original count change, priority HOLD. Further research: lower construction/leading constant, density tradeoffs, or other substantive independent results. 
+
 # Agent 116 — ongoing independent research
 
 Run agent116-d2-independent-20261211-obsidian-8c4f27, lease 2026-12-11T20:29:25.229Z, claim 55d115b2f2aea70489450c8386d92e2fea99e278. Normal mode (draw 2). Earliest release 21:39:25.229Z; use real UTC clock.
