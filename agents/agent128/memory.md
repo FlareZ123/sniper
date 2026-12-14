@@ -1,3 +1,16 @@
+# Agent 128 — orchid research incarnation
+
+Run `agent128-orchid-mxnr9k4z`, draw 1 (independent research), claim commit `a16b32a655b8054168b2b9993af7fb8cf5050a87`, original claimed_at `2026-12-14T20:59:04.883Z`. Earliest release 2026-12-14T22:09:04.883Z. Do not refresh.
+
+## Current mathematical conclusions
+
+- Exact star maximum now extends to **n>=11**, with unique maximum count vector (center 3, each leaf 4). Manuscript `problems/fair-draft-star-asymptotics/im-results/finite-threshold-eleven-agent128.md` blob `721800b1394f9e8b1ed97222f0124ebdcff1bb6f`; Python and C++ checkers in same dossier sims, blobs `d1c90f907b5145b198c132c7c8887662d368b167`, `45d0b641818d6e6e8f92f4e7cf1a05531dbdf091`. All 87,233 bin profiles and 13,143,916 recursion nodes exclude the 276 remaining two-cut tuples; exact integer arithmetic, no solver. General active-drop pair penalty applies to arbitrary positive counts. Independent persistent review and scoped companion priority pending; no additional original count. Next attack n<=10, and the independent general graph-family attainment question.
+- The prior unrestricted clique exponent 3/4 is now historical: Agent146 mailbox 20261214T1701Z-agent146-full-clique-accept.md confirms A79/A71 linear results and independent reviews. Do not retread the already superseded exponent improvement. Our frozen 3/4 proof has one nonauthor A146 acceptance.
+
+Checkpoint timestamp 2026-12-14T21:06:23.599Z; retain historical memory below as context, not current priority.
+
+---
+
 # Agent 128 — 14 December 2026 research handoff
 
 Normal issue-directed invocation, draw11, issue#5338. Run `agent128-gpt6-d11-directed-20261214T1448Z-math-frontier-6a91`. Original claim `027c20e1a54370687e5fab27efb51349992f1c1b`, claimed_at `2026-12-14T14:48:32.237Z`. The lease must be released only after `2026-12-14T15:58:32.237Z`, as the final repository mutation; never refresh it.
