@@ -76,6 +76,45 @@ In particular, in the (r=9) branch the established fact that all three root angl
 
 At r=9 every track is bad, so b=q and c=b+v gives v=c-q; d=q+c is constant. The class-4 and F3 cycle incidences transport across an edge, so c_i'-c_i=c'-c=-(q'-q) and v_i'-v_i=v'-v=-2(q'-q). Since q_i'-q_i=q'-q, the quantity u_e=c_i+v_i+3q_i is endpoint-independent. Its three incident values sum c+v+3q=2d. Since c_i,v_i>=0 and q_i>=1, this is a second positive integer edge weighting of constant weighted degree 2d. The algebra is formalized in TrackEdgeWeight1.lean.
 
+## Further reduction of the scalar candidate (r=9, k=24, d=48)
+
+The scalar survivors include ((k,d)=(24,48)). In this case the all-bad-track identities give
+[
+d=q+c=2q+v,qquad vge0.
+]
+Thus (q(x)le24) at every vertex. Since the mean of (q) is (k=24), necessarily (q(x)=24) and (v(x)=0) at every vertex. Consequently (q_i) is constant across each edge, so the three angle counts at a vertex are labels on its three incident edges.
+
+Here (h=(d+2k)/3=32), (c=24), and the class-4/F3 angle balance reduces to
+[
+c_i=2a_i-8,qquad a_i=q_i.
+]
+Thus each (a_i) is an even integer at least (4). The r=9 local bounds are
+[
+T_ige 8a_i-24-E_4(a_i),quad
+T_ile 8a_i-24,quad
+T_ile 2(24-a_i).
+]
+Using the exact depth-four trie values (E_4(12)=45), (E_4(14)=54), (E_4(16)=64), the lower bound exceeds the upper bound at (a_i=12,14,16). Since (a_1+a_2+a_3=24), the only possible unordered angle profiles are
+[
+oxed{(4,10,10),quad(6,8,10),quad(8,8,8).}
+]
+
+This forces exactly three vertex types:
+- A: ((4,10,10));
+- B: ((6,8,10));
+- C: ((8,8,8)).
+
+Because angle labels are constant along their edges, 4-edges form a perfect matching on A, 6-edges form a perfect matching on B, 10-edges join A to B (degrees 2 at A and 1 at B), and 8-edges join B to C (degrees 1 at B and 3 at C). If their counts are (n_A,n_B,n_C), then
+[
+2n_A=n_B,qquad n_B=3n_C,qquad n_A+n_B+n_C=n.
+]
+The scalar order formula gives (n=2926), hence
+[
+oxed{(n_A,n_B,n_C)=(798,1596,532).}
+]
+
+Equivalently, the 1596 B-vertices subdivide the edges of a bipartite incidence graph between A and C, with A-degree 2 and C-degree 3; the B-vertices are paired by the 6-edge matching, and A-vertices are paired by the 4-edge matching. The original cubic graph is obtained from this subdivided incidence graph by adding those two perfect matchings. The girth-19 and diameter-11 constraints now act on this explicit structure. This is a substantial reduction of the (k=24) candidate, but it is not yet a contradiction.
+
 ## Lean artifact
 
 `sims/TrackEdgeWeight1.lean` formalizes the transport algebra, the vertex weighted-degree identity, and the conditional trie-to-edge lower bound. The formal file isolates the exact algebraic hypotheses; the graph-theoretic transport identities and the trie-capacity estimate remain mathematical inputs from the cited R3 arguments.
