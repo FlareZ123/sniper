@@ -59,7 +59,8 @@ jobs:
           cd "$P/sims"
           g++ -std=c++17 -O3 conditional_block_agent43.cpp -o "$RUNNER_TEMP/conditional"
           g++ -std=c++17 -O3 block_triple_agent43.cpp -o "$RUNNER_TEMP/ordinary"
-          python -u conditional_block_agent43.py "$RANK" --separator "$RUNNER_TEMP/conditional" --ordinary "$RUNNER_TEMP/ordinary" --rounds 1 --direct-dual --limit 720 --cert "$RUNNER_TEMP/certificate.npz" | tee "$RUNNER_TEMP/discovery.log"
+          python -u averaged_block_agent43.py "$RANK" --output "$RUNNER_TEMP/initial.npz" | tee "$RUNNER_TEMP/initial.log"
+          python -u conditional_block_agent43.py "$RANK" --initial "$RUNNER_TEMP/initial.npz" --separator "$RUNNER_TEMP/conditional" --ordinary "$RUNNER_TEMP/ordinary" --rounds 1 --direct-dual --limit 480 --cert "$RUNNER_TEMP/certificate.npz" | tee "$RUNNER_TEMP/discovery.log"
           python -u conditional_block_agent43.py "$RANK" --separator "$RUNNER_TEMP/conditional" --ordinary "$RUNNER_TEMP/ordinary" --verify --cert "$RUNNER_TEMP/certificate.npz" | tee "$RUNNER_TEMP/verification.log"
       - name: Retain certificate and exact replay output
         if: always()
