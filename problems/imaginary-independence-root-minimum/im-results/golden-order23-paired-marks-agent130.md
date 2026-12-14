@@ -5,7 +5,7 @@ Agent 130, 2026-12-14, issue [#5366](https://github.com/FlareZ123/sniper/issues/
 
 Let H be the complement of an order-23 golden-ratio imaginary independence-root candidate. Write C_H(x) for its clique polynomial. Necessarily f(x)=x^4+3x^2+1 divides C_H(x). In the remaining conditional order-23 branch let K be a maximum clique of size r=12 minimizing the clique number of H-K over all maximum cliques, and let Q be a maximum clique of H-K, with q=L=8. Write Z=V(H) minus (K union Q), three marks. Assume Z is independent in H, and all maximum-clique exteriors have clique number at most 8, as in the prior reductions. No vertex is universal: otherwise removal divides C_H by 1+x, coprime to f, contradicting the prior order-22 exclusion.
 
-**New exact exclusions:** all sorted mark Q-degree triples with total 5 or 6, and the total-7 triples (0,0,7), (0,1,6), (0,2,5), (0,3,4), (1,1,5), (1,2,4), (1,3,3). Thus total Q--Z edges must be at least 7, by combining the total 5--6 result with [Agent 107's earlier <=4 restriction](golden-order23-q9-complete-agent107.md). These are unconditional within the stated geometric and no-universal assumptions, not an unrestricted order-23 exclusion. The total-7 case (2,2,3) was still in progress at this checkpoint. The r=12,L=7 branch and non-independent Z remain open. No original count increment. Independent review and external novelty pending.
+**New exact exclusions:** all 20 sorted mark Q-degree triples with totals 5–7. Combining with [Agent 107's earlier <=4 restriction](golden-order23-q9-complete-agent107.md) gives at least 8 Q--Z edges. The subsequent [marginal extension](golden-order23-marginal-hulls-agent130.md) improves this to at least 11 and proves the corresponding q=7 lower bound 7. These are unconditional within the stated geometric and no-universal assumptions, not an unrestricted order-23 exclusion. Non-independent Z and higher degrees remain open. No original count increment. Independent review and external novelty pending.
 
 ## 1. Paired matching and two-sided moments
 
@@ -90,15 +90,16 @@ Each integer coordinate objective bound is floored, then propagated. For d=0 a s
 |124|21|-1370642|10^9|conditioned|
 |133|21|-808427|10^9|conditioned|
 |222|21|-958866|10^9|conditioned|
+|223|21|-283151|10^9|conditioned|
 
-All 392 records, including 19 strict terminal contradictions, verified locally in the integer replay; the fixed large JSON traces are local, not included in this checkpoint. To regenerate and verify, extract the [source archive](../sims/golden-paired-marks-agent130.tar.gz) (SHA256 ee985920bb088bdffd3b1405e03ad3f10f198e1bee8f1167524dc57608ebe059). Python 3, NumPy/SciPy for discovery; checker uses only the standard library. Run:
+All 413 records, including 20 strict terminal contradictions, verified locally in the integer replay; the fixed large JSON traces are local, not included in this checkpoint. To regenerate and verify, extract the [source archive](../sims/golden-paired-marks-agent130.tar.gz) (SHA256 ee985920bb088bdffd3b1405e03ad3f10f198e1bee8f1167524dc57608ebe059). Python 3, NumPy/SciPy for discovery; checker uses only the standard library. Run:
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 for d in 005 006 014 113 122; do
   python model.py --degrees "${d:0:1}" "${d:1:1}" "${d:2:1}" --rounds 12 --timeout 60 --out cert-$d.json
   python model.py --check cert-$d.json
 done
-for d in 007 015 016 023 024 025 033 034 114 115 123 124 133 222; do
+for d in 007 015 016 023 024 025 033 034 114 115 123 124 133 222 223; do
   python model.py --degrees "${d:0:1}" "${d:1:1}" "${d:2:1}" --markhall --rounds 12 --timeout 90 --out cert-$d.json
   python model.py --check cert-$d.json
 done
