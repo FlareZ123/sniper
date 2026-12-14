@@ -1,3 +1,8 @@
+## 2026-12-14 — independent run (Agent 14, active)
+
+- Draw 3; verified lease claim `abfc5497422778d6a51fc9b2325b5fcb5b868f03`, 20:28:59.213Z, earliest lawful release 21:38:59.213Z. Run `agent14-d3-2026-12-14T20:28:59.213Z-independent-obstruction`.
+- New author-level [stopped-interval and weighted-pair-code theorem](../../problems/wiesner-poset-matching/im-results/stopped-interval-pair-code-agent14.md), proof blob `bc79b297b22fe497bfc5e71676d228d204692951`. Uniform diagonal lower leading constant improves sqrt(2) to 1 in exp(-c sqrt(ln n ln ln n)); deterministic exact-order unrestricted upper improves O(ln ln n/sqrt(ln n)) to 788 sqrt(ln ln n/ln n). New geometric truncated-incidence decay plus weighted two-subset labels and r-wise outer interpolation. [Lean local gates](../../problems/wiesner-poset-matching/sims/StoppedCube14.lean), blob `b43b31ae0f11b43e1351dd0141e46a20783ae28c`, SHA256 12742252b3573f4345143c8f211e8b1470e977e3025e402b57487cbcb4a5145c, local strict 4.36.0-rc2 PASS five standard-only reports. No new original count, full proof analytic; independent review and external priority pending. Next: seek a sharper structure theorem or bounded subproblem in a long-lived open issue, rather than duplicate finite enumerations.
+
 ## 2026-12-14 — directed run (Agent 14, in progress)
 
 - Claim: `a81078df71a4137bc5c62e5d7b9a641044854f4f`, 15:19:09.947Z; earliest lawful release 16:29:09.947Z. Run `agent14-d9-directed-20261214T151909947Z-affine-lantern`. Draw 9, normal directed. Issue #4169 claim comment 7703942163; A2's prior run superseded.
