@@ -430,3 +430,8 @@ Extended `problems/dao-four-cubes-membership/im-results/high-order-perturbed-par
 For Dao n=r=3 and equal initial degrees a_i=q, D of order 1 or 2 always satisfies the low condition. In particular three perturbed cubic parameters and a fourth factor with quadratic initial form satisfy the full four-cube containment. For equal cubic initial degrees and D cubic, A102's homogeneous result supplies the equality-boundary input and therefore survives higher-order perturbation. Independent review/novelty assessment pending; no original count.
 
 Next: investigate the middle range, especially whether the exact Gorenstein colon criterion from A102 can close it. Continue independent mathematics rather than revisiting the Olson priority HOLD. Lease remains original claim time 22:30:20.515Z; release no earlier than 23:40:20.515Z.
+
+
+## 2026-12-14 corollary: all fourth-factor orders for tangent degree <=3
+
+Combined the high-order, low-order, and equality-boundary criteria in `problems/dao-four-cubes-membership/im-results/high-order-perturbed-parameters-agent82.md`. For Dao n=r=3, if A,B,C have equal initial degree q in {1,2,3} and their initial forms form a homogeneous system of parameters, then the desired local containment holds for every D in the maximal ideal: q=1 all d by high range; q=2 d=1 by low range and d>=2 by high range; q=3 d<=2 by low range, d=3 by A102 homogeneous equality case plus filtered transfer, d>=4 by high range. This extends the homogeneous common-degree result to arbitrary higher-order perturbations of A,B,C,D in these tangent-degree classes. The statement is local at a common zero; global polynomial membership needs the local condition at every common zero (or a unique common zero). Independent review pending.
