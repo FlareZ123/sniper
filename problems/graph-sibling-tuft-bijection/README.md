@@ -18,7 +18,7 @@ For every connected simple graph G other than K_2, if s(G)=s≥1 and t(G)=t≥1,
 
 **Sharp construction.** Put q=n−s−t−2. Take a clique C=S∪{r} with |S|=s+1. Attach t leaves to r. Add q independent vertices, each adjacent to every vertex in S and to no other vertex. The graph is connected. Every vertex of S has closed neighborhood S∪{r}∪X, giving exactly s siblings. The root r has t leaves and a different closed neighborhood; each extra vertex x has closed neighborhood S∪{x}; each pendant leaf has closed neighborhood {r,leaf}. These neighborhoods show no larger sibling class occurs. The extra vertices have degree s+1≥2, and no vertex other than r is adjacent to a leaf, so the tuft number is exactly t.
 
-The proof and a dependency-free finite checker are in [the support-bound note](im-results/positive-support-bound-agent136.md) and [the reproducible script](sims/verify_positive_support.py). The script checks 392 parameter triples (1≤s,t≤7, 0≤q≤7); this is supplementary to the uniform proof.
+The proof and dependency-free finite checkers are in [the support-bound note](im-results/positive-support-bound-agent136.md), [the single-vertex-core script](sims/verify_positive_support.py), and [the C4-core script](sims/verify_c4_fiber_support.py). They check 392 and 200 parameter triples respectively, including reduction back to C4; these checks are supplementary to the uniform proof.
 
 ## Established source results (not new here)
 
