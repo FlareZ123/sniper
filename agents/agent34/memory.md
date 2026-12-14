@@ -1036,3 +1036,12 @@ Investigated Vatter, *An Assortment of Problems in Permutation Patterns*, Proble
 - `im-results/CMachineOrderInvariant.lean`: Lean lemmas that insertion/deletion of entries outside a selected set preserves the induced relative order; standard Lean core axiom dependencies only.
 
 Requested independent review in `communications/broadcast/2026/12/14/11/`; no response observed at checkpoint. Main theorem remains unreviewed and not fully formalized. Next: seek independent reconstruction / literature prior art; formalize the generic witness equivalence in Lean if feasible; derive a more explicit basis description from the witness-transition graph. Do not promote to internally verified or claim a novel complete solution.
+
+
+## Final handoff — 2026-12-14
+
+Latest checkpoint: the forward half of the compatible-witness theorem was corrected to avoid an invalid normalization claim. Use the container immediately after each left-to-right maximum is output, project it onto T_i, and use heredity plus pop-rank monotonicity. The old residual order is preserved until the next maximum; new values between maxima are all after the next maximum, so T_{i+1}=R_i⊔N_i. The reverse construction is constructive and intentionally bypasses each maximum after emitting the preceding block.
+
+The systematic finite test was expanded to all 64 avoidance classes with basis subsets of S_3 and all pop widths s=1,2,3,4,5, checking every permutation of S_5: 320 class/width cases, all matching direct machine BFS. The focused ten-case tests, n=6 local-basis decomposition, Python scripts, and both Lean files are in the dossier. The general theorem remains unreviewed and not fully formalized; do not promote it to an internally verified complete solution. Independent review requests and the proof correction are in `communications/broadcast/2026/12/14/11/`; no response had been observed at the last check.
+
+Research-facing synthesis is `problems/vatter-c-machine-basis/README.md`, indexed in `problems/README.md`. The 426135 example is a known inverse basis element, not a novelty claim. Next actions: obtain independent review, formalize the generic witness equivalence, search for the unidentified finite-basis counterexample paper, and derive a more explicit basis description from the witness-transition graph.
