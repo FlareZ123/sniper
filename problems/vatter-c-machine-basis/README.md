@@ -65,6 +65,8 @@ This argument also covers the possibility that 4 or 6 is itself pushed and poppe
 
 Thus independent membership of every \\(T_x(\\pi)\\) in \\(\\mathcal P_s(\\mathcal C)\\) does not characterize the generated class.
 
+For this example, the finite search finds four local-closure basis patterns through length 5, namely 1234, 1243, 2134, 2143. Their corresponding local forbidden patterns are 51234, 51243, 52134, 52143. The generated class agrees with this local avoidance condition through length 5, but at length 6 the local test accepts four additional minimal obstructions: 416235, 416253, 426135, 426153. These are precisely the inverses of the four length-6 basis entries 245163, 246153, 425163, 426153 in Theorem 5.9. This identifies the extra length-6 basis elements as compatibility obstructions in this instance; the underlying eight-element basis itself is already known from Atkinson's theorem.
+
 ## Stronger exact characterization by compatible witnesses
 
 The obstruction suggests the right state variable: not merely whether each tail is individually poppable, but whether its witness container extends the residual order left by the preceding maximum.
@@ -89,6 +91,7 @@ This is a constructive characterization in terms of compatible finite witnesses.
 
 - [Finite exhaustive checker](im-results/verify_cmachine.py): enumerates all machine states for \\(n=6\\), verifies that exactly 628 of the 720 permutations are generated, and checks that the four false positives of the independent local-tail test include 426135.
 - [Compatibility checker](im-results/verify_compatibility.py): compares the compatible-witness criterion against direct machine-state BFS for five finitely based container classes, for all lengths through 6 (and through 7 for \\(\\operatorname{Av}(12)\\)); every tested class/length pair agrees.
+- [Local-basis decomposition](im-results/analyze_local_basis.py): exhaustively computes the \\(\\mathcal P_2(\\mathcal C)\\) basis through length 5 and compares local-tail avoidance with exact machine generation through length 6, recovering the four additional known length-6 compatibility obstructions.
 - [Lean finite certificate](im-results/CMachineLocal.lean): kernel-checks the exact witness-container lists and the incompatible residual-order constraints for the displayed counterexample.
 - [Lean order-invariant lemmas](im-results/CMachineOrderInvariant.lean): kernel-checks that inserting or deleting entries outside a selected set preserves the relative order induced on that set. This is the invariant used in the compatibility condition. The finite witness enumeration is axiom-free; the generic projection lemmas report only Lean's standard `propext`, `Classical.choice`, and `Quot.sound` dependencies.
 
