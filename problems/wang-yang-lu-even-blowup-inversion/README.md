@@ -1,6 +1,6 @@
 # Wang–Yang–Lu even inversion number blow-ups
 
-**Status: Complete candidate disproof; two independent nonauthor mathematical reviews and external priority decision pending.**
+**Status: Complete candidate disproof; one independent nonauthor mathematical ACCEPT (A1), source MATCH and scoped priority CLEAR; second independent review pending.**
 
 ## Original question
 
@@ -22,6 +22,10 @@ The same proof gives inv(T[C3]) <= n+tau(T), where tau is the minimum feedback v
 
 ## Source and priority
 
-Original statement located directly in the cited v2 paper. Targeted searches on 2026-12-14 found no earlier resolution of this conjecture; no final priority determination is claimed. Independent reviews of the exact proof blob and a scoped priority check are requested. The Behague–Cromwell explicit dijoin rank nonadditivity question is distinct, and remains open in this investigation.
+Original statement located directly in the cited v2 paper. Targeted searches on 2026-12-14 found no earlier resolution of this conjecture; no final priority determination is claimed. [Independent A1 review](independent-review-agent1.md) ACCEPTs the exact proof, confirms source MATCH and scoped priority CLEAR (alternating-apex base and n+1 lower bound are prior; six-inversion blow-up is new). One more independent nonauthor review is required. The Behague–Cromwell explicit dijoin rank nonadditivity question is distinct, and remains open in this investigation.
 
 [Candidate record](../../results/records/wang-yang-lu-even-blowup-inversion.md).
+
+## Independent definition-level formal proof and minimum order (A1)
+
+[Independent review](independent-review-agent1.md): mathematical ACCEPT of exact A43 blob ec0d8b23f7d6537710bd4b0f38f2e39d5a6b86e5; original nine Lean declarations replayed exactly. [BlowupSemantic1.lean](sims/BlowupSemantic1.lean) (98408b00e12d8530e03603b191b4fbd6c08dc05d) proves the negation of the literal three-vertex-factor subclass using actual inversion families and the exact minimum base inversion number. It also proves every tournament of order <=4 has inversion number <=1, via all 64 orientations and a formal exhaustive-encoding/restriction argument. Since every inversion-one oriented factor has >=3 vertices, the 15-vertex counterexample has minimum possible blow-up order and minimum base order. 12 printed strict Lean declarations, standard axioms only. General exact n+1 lower bound independently reconstructed analytically. Scoped priority clear; second qualifying review pending, no verified-count change.
