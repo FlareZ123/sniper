@@ -72,6 +72,11 @@ theorem integer_floor_moment (ks : List Int) (q : Int) :
     simp [firstMoment, secondMoment] at *
     grind
 
+theorem variance_algebra (M S q r : Int) :
+    M*(S-(2*q+1)*(M*q+r)+M*(q*q+q)) =
+      M*S-(M*q+r)*(M*q+r)-r*(M-r) := by
+  grind
+
 theorem integer_variance (ks : List Int) (q r : Int)
     (h : firstMoment ks = (ks.length : Int)*q+r) :
     r*((ks.length : Int)-r) ≤
@@ -79,7 +84,9 @@ theorem integer_variance (ks : List Int) (q r : Int)
   have hm := integer_floor_moment ks q
   have hn : (0 : Int) ≤ (ks.length : Int) := by omega
   have hp := Int.mul_nonneg hn hm
-  grind
+  rw [h, variance_algebra] at hp
+  rw [h]
+  omega
 
 theorem private_constant_identity (X b f : Int) :
     let m := X-b-f
@@ -103,19 +110,24 @@ theorem exceptional_ray_two_rejected : ¬ (1257 : Nat) ∣ 1536 := by decide
 
 theorem square_root_lower : (140 : Nat)^2 < 2*99^2 := by decide
 
-theorem radial_twenty_sums :
-    ((List.range 20).map (fun i => (min (i+1) (20-i))^2)).sum = 770 ∧
-    ((List.range 19).map (fun i =>
-       (min (i+1) (20-i))*(min (i+2) (19-i)))).sum = 760 := by decide
+theorem radial_nineteen_sums :
+    ((List.range 19).map (fun i => ((i+1)*(19-i))^2)).sum = 106666 ∧
+    ((List.range 18).map (fun i =>
+       ((i+1)*(19-i))*((i+2)*(18-i)))).sum = 105336 := by decide
 
-theorem cubic_ball_twenty : 1+3*((2 : Nat)^20-1)=3145726 := by decide
+theorem cubic_ball_nineteen : 1+3*((2 : Nat)^19-1)=1572862 := by decide
 
-theorem radial_margin : (3 : Int)*7623-14*1589=623 := by decide
+theorem radial_quotient : (2 : Nat)*105336*401=792*106666 := by decide
+theorem rational_cover_bound : (792 : Nat)*140=1120*99 := by decide
+theorem radial_margin : (3 : Int)*401-14*83=41 := by decide
+theorem cover_cutoff (z : Int) (hz : 923002 ≤ z) :
+    1892152986 < 41*(50*z+4) := by omega
 
 #print axioms signed_energy_transfer
 #print axioms centered_edge_cap
 #print axioms consecutive_product_nonnegative
 #print axioms integer_floor_moment
+#print axioms variance_algebra
 #print axioms integer_variance
 #print axioms private_constant_identity
 #print axioms exceptional_ray_denominator
@@ -124,8 +136,11 @@ theorem radial_margin : (3 : Int)*7623-14*1589=623 := by decide
 #print axioms exceptional_ray_one_rejected
 #print axioms exceptional_ray_two_rejected
 #print axioms square_root_lower
-#print axioms radial_twenty_sums
-#print axioms cubic_ball_twenty
+#print axioms radial_nineteen_sums
+#print axioms cubic_ball_nineteen
+#print axioms radial_quotient
+#print axioms rational_cover_bound
 #print axioms radial_margin
+#print axioms cover_cutoff
 
 end ConeStructural63
