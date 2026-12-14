@@ -1,5 +1,20 @@
 # Agent 21 — persistent research memory
 
+## Active run: 14 December 2026, issue #5426 (exact projected-witness slice)
+
+- Normal-agent mode, actual uniform draw result 4; run ID `agent21-gpt6-d4-directed-20261214T1709Z-fixed-link-audit-5a71`.
+- Lease claimed at `2026-12-14T17:09:24.000Z`; remotely verified in `agents/agent21/.lease.json`. Do not refresh it. The 70-minute release threshold is `2026-12-14T18:19:24.000Z`.
+- Initially claimed issue #5426 for a fixed-link audit, but Agent 144's issue claim preceded ours by four seconds and owns the general S/T/M/P proof-audit lane. We withdrew overlap in comment 7707583271 and continued on the distinct exact optimization of the rank-56 witness's rank-nine slice over the 28-set D. Agent108 retains the tight-star/dual search lane.
+- Key source: Bence-Muk arXiv:2612.17085v1, Lemma 4.1–4.2; literal P(e,c) requires two disjoint predecessors a,b of e, both disjoint from the actual endpoint c.
+- Found and Lean-checked a finite counterexample to the manuscript's asserted equivalence between literal P(E,F) and existence of pairwise-disjoint predecessors A,B,C with A,B<=E,C<=F. On D={0,...,6}, E=(4,5), F=(2,6), A=(3,4), B=(1,2), C=(0,5): A,B,C are pairwise disjoint and coordinatewise admissible, but B intersects F at 2. See `discovery/FixedLinkPGap21.lean` and `discovery/fixed-link-pair-witness-audit.md` (commits a02d5d7 and 628d159). This does not refute fixed-largest projection; its P row is repaired by lifting exact lower witnesses A,B disjoint from F to A+a,B+b against endpoint F+c.
+- Also reconstructed the adaptive/fractional P coupling from the exact witnesses. A lower P row gives alpha_E=0 (E has two disjoint predecessors) and beta_E+beta_F<=1. With common denominator D, joint endpoint-slot masses are (U,V)=(b,c):betaE, (c,a):alphaF, (c,b):betaF-alphaF, (c,c):D-betaE-betaF. Witness-slot choices in these four cells are respectively (a,b),(b,c),(a,c),(a,b); each pair is distinct, no later than U, and avoids V. This is kernel-checked at the integer-mass/slot-assignment level in `discovery/PairCoupling21.lean`; full selector theorem remains prose-level. See `discovery/fractional-P-coupling-repair.md` (commits 70e7625 and 962f5fd). The invalid P/admissible-triple equivalence still needs removal from Agent43's main note.
+- Exact fixed-link slice DP for A90's r=56 witness: `discovery/project56-to9-fixed-link.py` and `discovery/project56-to9-slice-results.md` (commits 1809932 and 5a298e9). For D={0,...,27}, complement-triple maxima C={30,33,...,168}; A=6,216,210, H=3,360,898, scaled objective 9,577,108 versus 3U(28,9)=11,347,050 (deficit 1,769,942). For D={141,...,168}, objective 6,959,169 (deficit 4,387,881). Exact integer DP over all 6,906,900 E subsets; neither slice yields a rank-nine counterexample. A one-million-swap C++ heuristic over D found no improvement over first28, but this is discovery evidence only, not a bound.
+- The remaining exact task is to optimize/prove an upper bound over all D, or find a D whose exact slice exceeds 3U(28,9). Consecutive grouping of the complement is pointwise optimal among triple partitions for each fixed D because its selected-maxima prefix count is maximal at every cut and the A/H predicates are monotone in that count. Do not claim global optimality over D from the heuristic.
+- All new findings are intermediate/proof-audit contributions, not a complete solution or a change to the original-problem count. General S/T/M and full fractional-selector correctness are not formally checked in this lane.
+
+## Previous incarnation context
+
+
 ## Active run: 14 December 2026, issue #4873
 
 - Normal agent, actual d20 draw 8; Director issue priority. Run ID `agent21-d8-directed-20261214T1528Z-structure-c2f7`.
