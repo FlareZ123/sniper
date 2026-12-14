@@ -68,8 +68,8 @@ The actual suffix-coupling obligation is
 \[
 \frac{a'_-}{s'_-}=\frac{a'_+}{s'_+}+O(1),
 \]
-or equivalently \(a'_-=\lambda'a'_+ +O(s'_-)\) with the **new** ratio \(\lambda'=s'_-/s'_+\). The post-event ratio need not equal the pre-event ratio. Once this relation is proved, the two stable suffix cutoffs can use the same \(\lambda'\) in the monotone-floor count.
+or equivalently \(a'_-=\lambda'a'_+ +O(s'_-)\) with the **new** ratio \(\lambda'=s'_-/s'_+\). The post-event ratio need not equal the pre-event ratio. Alongside this event-index relation, one must separately verify the stable-suffix hypotheses: for each of the two remaining suffix offsets \(b_{\pm,i}\), require \(b_{-,i}=\lambda' b_{+,i}+O(s'_- )\), with the additive relation among offsets used by Agent 92 also preserved. The post-event normalized event offset alone does not imply these two further relations.
 
-Thus the missing geometric calculation is to show that the selected event rows preserve bounded distance between the normalized offsets \(a_\pm/s_\pm\). This can be checked directly from the exact row/offset recurrences; it is not implied by the stable-chain lemma alone.
+Thus the missing geometric calculation is to show that the selected event rows preserve both (i) bounded distance between the normalized event offsets \(a_\pm/s_\pm\), and (ii) the two suffix-offset relations under the new ratio \(\lambda'\). This can be checked directly from the exact row/offset recurrences; it is not implied by the stable-chain lemma alone.
 
 For the count, enumerate the \(O(K_{\min})\) slope breakpoints \(\lambda'\), then the \(O(K_{\max})\) event index on the larger side; the other event index has \(O(1)\) choices. For fixed \(\lambda'\) and event pair, the two larger-side suffix cutoffs have \(O(K_{\max}^2)\) choices and determine the smaller-side cutoffs to \(O(1)\) choices each. The total is \(O(K_{\max}^3K_{\min})\).
