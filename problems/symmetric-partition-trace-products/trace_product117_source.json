@@ -1,0 +1,30 @@
+{
+  "question": {
+    "question_id": 495067,
+    "title": "Trace maximization for products of symmetric nonnegative matrices summing to $J_n$",
+    "link": "https://mathoverflow.net/questions/495067/trace-maximization-for-products-of-symmetric-nonnegative-matrices-summing-to-j",
+    "creation_date": 1748005987,
+    "last_activity_date": 1751495221,
+    "answer_count": 1,
+    "score": 2
+  },
+  "answers": [
+    {
+      "question_id": 495067,
+      "answer_id": 497045,
+      "creation_date": 1751393364,
+      "last_edit_date": 1751495221,
+      "last_activity_date": 1751495221,
+      "is_accepted": false,
+      "score": 2
+    }
+  ],
+  "read_at_utc": "2026-12-14T16:52:51.458928+00:00",
+  "source_scope": "Question1 all positive n,k; Question2 additionally PSD. One answer currently returned; its k3 conjecture was expressly withdrawn. No whole copyrighted post bodies stored.",
+  "prior_implied_rainbow_source": {
+    "arxiv": "1408.5296",
+    "doi": "10.1016/j.jctb.2017.04.002",
+    "theorem_used": "Theorem6: limit F(N)/binom(N,3)=0.4",
+    "classification": "Prior-implied transfer, not novel result"
+  }
+}

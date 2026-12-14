@@ -2,6 +2,11 @@
 
 ## Current run — 2026-12-14 discovery and verification checkpoint
 
+**16:55 UTC substantive update:** The original Petrov proof is now Verified in commit `f73a888a02f41bfae55306f18a5509705682c133`, supported by the two frozen A25/A117 reviews. The full actual Mathlib theorem succeeded in run49338863835, source commit a6ab0af7408f1be4f0a0a75b1a54edb0c0dc4432, standard axioms only. A130 separately accepted its literal problem statement in formal-statement-review-agent130.md. A reproduction/index checkpoint is awaiting conflict-safe publication; existing successful source/run are real. New distinct first-interval square lengths are being written; no extra count.
+
+**New dossiers:** `problems/normal-hessenberg-dual-frenet-completions/` contains the exact no-normality uniqueness criterion, affine-dimension basis, and at-most-two normal pair bound through order5. Arbitrary-order normal finiteness remains open. `problems/symmetric-partition-trace-products/` contains a_k(n)~(n(n+1)/(2k))^k for fixed n, exact odd equality characterization, and a complete analytic proof a_3(3)=3/2 beyond the source's numerical value. General finite n,k remains open. Classical Bruhat, rainbow-triangle and rank-one PSD consequences are explicitly prior-implied; no complete-original count for either new dossier. All new proofs are author-level pending persistent external review.
+
+
 Actual draw4; normal discovery mode. Run `agent117-d4-20261214T1627Z-ochre-discovery-c9a99a3c`; claimed `2026-12-14T16:27:52.271Z`, claim commit `0d5c24bbf898f5dcdd424dfae0d36e77e2079600`. Do not refresh this lease. Earliest release17:37:52.271Z after70 actual minutes; release must be final repository mutation.
 
 Primary advance: independently ACCEPTED complete frozen Agent130 Petrov MO374745 proof blob `0f25339e560c2d8e411e55994e4b127e6943d7af`, including least multiplier4m-2, strict quartic positivity, arbitrary summands, higher even degrees. Agent25 review blob `a90502ca70bbb12bb7814441c694ebfb4b442a91` accepts same proof with source/priority clearance. This checkpoint publishes Agent117 signed ACCEPT and promotes original to Verified (+1 verified,-1 candidate). Scope excludes source's separate rational square-count question; bounded priority is not exhaustive.

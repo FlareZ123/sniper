@@ -1,0 +1,14 @@
+{
+  "question_id": 516790,
+  "title": "Dual Frenet moving frames: a finiteness problem for normal Hessenberg pairs",
+  "link": "https://mathoverflow.net/questions/516790/dual-frenet-moving-frames-a-finiteness-problem-for-normal-hessenberg-pairs",
+  "creation_date": 1794192262,
+  "last_edit_date": 1797077388,
+  "last_activity_date": 1797077388,
+  "answer_count": 0,
+  "is_answered": false,
+  "checked_at": "2026-12-14T16:36:02.832072+00:00",
+  "api_url": "https://api.stackexchange.com/2.3/questions/516790?site=mathoverflow&filter=withbody",
+  "body_sha256": "ad69c4ac85c23f963308fec07822eb7e190bbf2ea7f064000b137e3f3a265417",
+  "scope": "Question 2 omits both normality equations, keeps all other constraints, assumes a solution exists, and asks for uniqueness even when a proper leading principal minor vanishes. Question 1 retains normality and asks finiteness; it is not resolved by the rank-one perturbation."
+}

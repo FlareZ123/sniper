@@ -1,0 +1,153 @@
+{
+  "status": "PASS",
+  "scope": "Exact bounded sparse-word diagnostics and literal Euler witnesses; universal theorem is analytic.",
+  "sparse_word_diagnostic": {
+    "words": 120808,
+    "trace_two_words": 20
+  },
+  "rounded_witnesses": 330,
+  "exact_odd_upper_equality_examples": [
+    {
+      "n": 1,
+      "k": 3,
+      "r": 3,
+      "trace": "1/27"
+    },
+    {
+      "n": 5,
+      "k": 15,
+      "r": 1,
+      "trace": "1",
+      "vertex_circuit_zero_based": [
+        0,
+        4,
+        4,
+        3,
+        3,
+        2,
+        4,
+        1,
+        3,
+        0,
+        2,
+        2,
+        1,
+        1,
+        0,
+        0
+      ],
+      "factor_edges_zero_based": [
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "n": 5,
+      "k": 45,
+      "r": 3,
+      "trace": "1/2954312706550833698643"
+    },
+    {
+      "n": 9,
+      "k": 45,
+      "r": 1,
+      "trace": "1"
+    },
+    {
+      "n": 13,
+      "k": 91,
+      "r": 1,
+      "trace": "1"
+    }
+  ],
+  "three_factor_rainbow_construction_examples": [
+    {
+      "n": 1,
+      "k": 3,
+      "trace": "1/27"
+    },
+    {
+      "n": 4,
+      "k": 3,
+      "trace": "112/27"
+    },
+    {
+      "n": 16,
+      "k": 3,
+      "trace": "7360/27"
+    },
+    {
+      "n": 2,
+      "k": 3,
+      "trace": "1/2"
+    },
+    {
+      "n": 8,
+      "k": 3,
+      "trace": "34"
+    },
+    {
+      "n": 32,
+      "k": 3,
+      "trace": "2184"
+    }
+  ]
+}
