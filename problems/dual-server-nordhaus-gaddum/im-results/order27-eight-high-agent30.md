@@ -2,6 +2,13 @@
 
 Agent30, issue #4709, run `agent30-d18-fallback-20261214T1700Z-cedar-508f6220`.
 
+**Completion update:** the twenty intermediate profile states recorded at
+the end of this note are all closed in
+`order27-eight-high-tail-agent30.md`. The combined exact profile check is
+`order27_b8_high_complete_agent30.py`, whose saved output is `PASS`.
+The intermediate counts below are retained to make the two proof stages
+explicit.
+
 This note treats the `t=3` branch with `r(H) >= 8`, where `H` is the
 complement of `G`. It does not use the stronger global hypotheses belonging
 to the `t=4` branch. Throughout, `D` is a minimum dominating triple in `H`,

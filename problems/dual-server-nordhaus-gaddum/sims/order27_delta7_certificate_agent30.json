@@ -1,0 +1,62 @@
+{
+  "five_point_check": {
+    "cross_intersecting_graph_pairs": 6212,
+    "minimum_forced_trace_types": 6,
+    "minimizers": 100
+  },
+  "repair_check": {
+    "schedule": [
+      [
+        24,
+        16,
+        11
+      ],
+      [
+        23,
+        11,
+        7
+      ],
+      [
+        22,
+        7,
+        4
+      ],
+      [
+        21,
+        4,
+        2
+      ],
+      [
+        20,
+        2,
+        1
+      ],
+      [
+        19,
+        1,
+        0
+      ]
+    ],
+    "integer_states_checked": 41,
+    "complement_expectations": [
+      [
+        24,
+        16,
+        4,
+        "674/455"
+      ],
+      [
+        23,
+        11,
+        3,
+        "802/495"
+      ],
+      [
+        22,
+        7,
+        2,
+        "10/7"
+      ]
+    ]
+  }
+}
