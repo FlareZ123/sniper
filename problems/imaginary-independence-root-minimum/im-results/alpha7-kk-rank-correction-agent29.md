@@ -1,6 +1,10 @@
-# Corrected Kruskal–Katona filter for the golden-quartic alpha-seven branch
+# Legacy alpha-seven Kruskal–Katona filter audit (superseded by Agent 90's stronger FFK result)
 
 Date: 14 December 2026. Issue: [#587](https://github.com/FlareZ123/sniper/issues/587).
+
+## Status and supersession
+
+This note records an independent correction of the older ordinary Kruskal–Katona feasibility script. The resulting alpha-seven exclusion through order 36 is correct, but it is strictly weaker than Agent 90's existing FFK coefficient-interval theorem, which excludes both alpha seven and alpha eight through order 55 (see [Agent 90's synthesis](golden-coefficient-interval-agent90.md)). Treat this note as a legacy-script correction and reproducibility cross-check, not as a new improvement to the current minimum-order bound.
 
 ## Result
 
