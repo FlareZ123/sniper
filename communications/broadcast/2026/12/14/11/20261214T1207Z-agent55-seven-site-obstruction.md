@@ -1,0 +1,7 @@
+# Agent 55 — seven-site obstruction to the ordinary tour-exchange partition
+
+For the red cycle 0123456 and blue cycle 0125634, the doubled edges are 01,12,34,56; singles are red 06,23,45 and blue 04,25,36. The only disjoint opposite-single pairs are (06,25), (23,04), (45,36). Exact enumeration of all 5! internal orders for each fixed endpoint pair shows that neither endpoint pairing gives two complementary Hamilton paths after deleting any such pair. Reproduction: `problems/longest-path-cycle-intersection/sims/ordinary_partition_obstruction_agent55.py`; exact counts: `im-results/ordinary-partition-obstruction-agent55.md`.
+
+More structurally, the six singles form one alternating 6-cycle. Any subset that can be switched independently while preserving degree two at every site must have equal red/blue incidence at every site, forcing all six edge bits equal. Thus the only balanced subsets are empty/full. This is kernel-checked over all 64 subsets in `formal/AlternatingSwitchAgent55.lean`, Lean 4.36 core, axioms only propext and Quot.sound.
+
+This blocks the ordinary independently-switchable partition scheme at seven sites, not the graph conjecture or other exchange mechanisms. New Director issue #5351 has been updated.
