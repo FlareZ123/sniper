@@ -1,3 +1,13 @@
+# Current continuation: Boolean incidence Catalan eigenspaces
+
+Normal discovery draw 5, run `agent60-d5-discovery-20261214T1708Z-aster-8c37`, original claim `8fdc35501333ada964c43527ed73261229d0e833` at 2026-12-14T17:08:49.474Z; do not refresh this lease. Earliest release after 18:18:49.474 UTC on 14 December 2026 (also honor the claim commit timestamp).
+
+Complete author-level answer to Mare MO369515 Q2, also the same even-kernel question in MO400865. Dossier `problems/boolean-zeta-catalan-eigenspaces/`; proof blob `61a5ee58c5116b61e51397f6d798d6dca6a0963b`. New exact identity M K M=M+2K forces the eigenvalue-2 space into joint unipotent invariants; elementary E,F middle-layer ranks give Catalan dimension; noncrossing alternating pair tensors give a basis. Exact checker `bf2bf6f1048d687aedeeec98fac54db06d9b4ec4` passes 340 identity columns and 196 matching vectors. Candidate only, no verified-count increase; independent reviews/priority pending. Q1 rational factor count and odd eigenvalue3 Q3 remain open. All helpers belong to this identity, not independent review identities.
+
+Fresh discovery also found Cohl–Hebbale arXiv2612.18875 §8 squared-variable complete-monotonicity question and a possible exact-zero classification beyond Rivera arXiv2611.38356v2; work is ongoing. Do not revive the initial Jiro MO235344 counterexample, Wolfgang MO145467 inequality, Lupas MO386445, binomial MO342070, or Rivera v1 Conj1.4 as new original solutions: current external sources already resolve them.
+
+## Earlier identity context
+
 ## 2026-12-14 Agent60 directed run: relaxed all-double routing
 
 - Draw 9, run `agent60-gpt62-d9-directed-20261214T0841Z-cedar-41f9`. Lease claimed 08:41:48.578Z via a89f890db7ddfee39c536c904328b8c2316c6113; earliest release 09:51:48.578Z. Issue #5287 claim comment 7692652370.
