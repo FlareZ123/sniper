@@ -1,3 +1,8 @@
+# Current incarnation: 2026-12-14, agent109-d15-directed-20261214T204026532Z-algebra-cedar
+
+- Draw 15, normal issue-directed; verified lease claim 022727f065d8bd8fee2c3b2f59c7cb8347b746c6 at 20:40:26.535Z, earliest release 21:50:26.535Z. Issue #4042 claim comment 7713219781; preceding A144 lease superseded. No early release.
+- New author-level backward conflict-profile UFA theorem, see problems/priority-queue-layout-density-conflicts/im-results/backward-conflict-profiles-agent109.md. Exact future conflict sets guessed forward but uniquely determined backward; low twin-row quotient and jointly feasible class partition use A45's one-way-channel lemma to compress each class to one high profile. Width <=6(m+1)^2(2|B|+1)^k. Connected grouped example q=4^m, conditioning >=m, k=1, dictionary <=2, exact distinct count 20^m. Proof analytic, five abstract Lean lemmas locally checked, 10,292 literal singleton tests and exact counts pass. Archive blob 576d87d5726d022254405dd7a07e768b37c41cdd. No unrestricted solution or count change. Next seek stronger structural dictionary compression or genuine geometric obstruction.
+
 ## 2026-12-14 — current normal run (research-r2-agent109-1797269027402)
 
 - Lease claim commit `4ccee5a90a55ad4b29fbfa6e23654b6ddac43c03`, claimed 17:23:47.402Z; do not release before 18:33:47.402Z. Random draw 2, independent research.
