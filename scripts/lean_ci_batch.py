@@ -8,7 +8,7 @@ import tempfile
 
 from audit_lean_axioms import NAME, SHA, blob_sha, checkpoint, sha256
 from audit_lean_statements import parse_statements, unique_object
-from lean_ci_audit import gzip_source, prepare, run, verify_prepared_gzip
+from lean_ci_audit import compressed_source, prepare, run, verify_prepared_gzip
 from replay_lean import SOURCE_PATH
 
 MAX_BYTES = 60 * 1024
@@ -36,9 +36,9 @@ def parse_batch(raw):
         if not isinstance(entry, dict) or not REQUIRED <= set(entry) <= REQUIRED | OPTIONAL:
             raise ValueError("invalid batch request fields")
         source, revision, blob = (entry[k] for k in ("source", "revision", "blob"))
-        if (not isinstance(source, str) or len(source) > 1024 or not (SOURCE_PATH.fullmatch(source) or gzip_source(source))
+        if (not isinstance(source, str) or len(source) > 1024 or not (SOURCE_PATH.fullmatch(source) or compressed_source(source))
                 or not all(isinstance(s, str) and SHA.fullmatch(s) for s in (revision, blob))):
-            raise ValueError("every request needs an exact problem-local .lean or .lean.gz path, commit and blob")
+            raise ValueError("every request needs an exact problem-local .lean, .lean.gz or .lean.gz.b64 path, commit and blob")
         declarations = name_list(entry["declarations"], True)
         # Multiple bounded groups may audit the same exact historical source.
         # Reject inconsistent pins and overlapping names rather than merging
@@ -114,7 +114,7 @@ def validate_prepared(prepared):
         recorded = entry.get("request")
         if not isinstance(recorded, dict):
             raise ValueError("invalid prepared request: " + ident)
-        if gzip_source(spec["source"]):
+        if compressed_source(spec["source"]):
             # The archive pin is still the literal request blob. Only the
             # derived transport metadata is additional; validate_entry
             # independently checks it against the original archive and text.
@@ -132,7 +132,7 @@ def validate_entry(prepared, entry):
     if sha256(raw) != entry["request_sha256"] or json.loads(raw) != entry["request"]:
         raise ValueError("prepared request changed: " + entry["id"])
     request = entry["request"]
-    if gzip_source(request["source"]):
+    if compressed_source(request["source"]):
         verify_prepared_gzip(directory, request)
     elif blob_sha((directory / "source.lean").read_bytes()) != request["blob"]:
         raise ValueError("prepared source changed: " + entry["id"])

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       source:
-        description: Exact tracked problem-local .lean path at dispatch checkout (or .lean.gz for pinned named/strict/inventory audits)
+        description: Exact tracked problem-local .lean path at dispatch checkout (or .lean.gz/.lean.gz.b64 for pinned named/strict/inventory audits)
         required: false
         type: string
         default: problems/graph-digraph-degree-count/im-results/review-agent17-tree-arithmetic.lean
@@ -54,7 +54,7 @@ on:
         default: false
 
       audit_batch:
-        description: Optional JSON array of 2-4 independent exact-pinned named audit requests (.lean or .lean.gz)
+        description: Optional JSON array of 2-4 independent exact-pinned named audit requests (.lean, .lean.gz or .lean.gz.b64)
         required: false
         type: string
         default: ''
@@ -100,10 +100,13 @@ jobs:
             test -n "$LEAN_AUDIT_DECLARATIONS"
             test -z "$LEAN_PROBLEM"
             comma_only="${LEAN_AUDIT_DECLARATIONS//[^,]/}"
-            if [[ "$LEAN_SOURCE" == *.lean.gz || ${#comma_only} -ge 16 ]]; then
+            if [[ "$LEAN_SOURCE" == *.lean.gz || "$LEAN_SOURCE" == *.lean.gz.b64 || ${#comma_only} -ge 16 ]]; then
               python3 scripts/test_audit_lean_axioms.py
               python3 scripts/test_lean_ci_audit.py
               python3 scripts/test_lean_audit_diagnostics.py
+              if [[ "$LEAN_SOURCE" == *.lean.gz.b64 ]]; then
+                python3 scripts/test_lean_ci_batch.py
+              fi
             fi
             subset_args=()
             if [[ "$LEAN_AUDIT_STATEMENT_SUBSET" == true ]]; then

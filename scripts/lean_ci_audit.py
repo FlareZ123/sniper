@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Prepare and audit a pinned Git blob without checking out historical scripts."""
 import argparse
+import base64
+import binascii
 import gzip
 import io
 import json
@@ -19,11 +21,31 @@ from inventory_lean_declarations import inventory, page_spec
 # Lean module format. Bound both the Git object and its expanded UTF-8 bytes.
 MAX_GZIP_DECODED = 2 * 1024 * 1024
 MAX_GZIP_ARCHIVE = MAX_GZIP_DECODED + 64 * 1024
+# Allow canonical padded Base64 with optional CR/LF wrapping, but bound
+# the exact stored text before removing line breaks or decoding.
+MAX_BASE64_ARCHIVE = 4 * ((MAX_GZIP_ARCHIVE + 2) // 3) + 64 * 1024
 
 
 def gzip_source(source):
     return (isinstance(source, str) and source.endswith(".lean.gz")
             and SOURCE_PATH.fullmatch(source[:-3]) is not None)
+
+
+def base64_gzip_source(source):
+    return (isinstance(source, str) and source.endswith(".lean.gz.b64")
+            and SOURCE_PATH.fullmatch(source[:-7]) is not None)
+
+
+def compressed_source(source):
+    return gzip_source(source) or base64_gzip_source(source)
+
+
+def archive_filename(source):
+    return "source.lean.gz.b64" if base64_gzip_source(source) else "source.lean.gz"
+
+
+def archive_limit(source):
+    return MAX_BASE64_ARCHIVE if base64_gzip_source(source) else MAX_GZIP_ARCHIVE
 
 
 def ordinary_lean_bytes(data):
@@ -51,10 +73,36 @@ def decode_gzip_source(archive, expected_blob):
     return data, transport
 
 
+def decode_compressed_source(archive, expected_blob, source):
+    if gzip_source(source):
+        return decode_gzip_source(archive, expected_blob)
+    if not base64_gzip_source(source):
+        raise ValueError("unsupported compressed Lean source path")
+    if (len(archive) > MAX_BASE64_ARCHIVE or not SHA.fullmatch(expected_blob)
+            or blob_sha(archive) != expected_blob):
+        raise ValueError("invalid, oversized or mismatched Base64 gzip source archive")
+    encoded = archive.replace(b"\r", b"").replace(b"\n", b"")
+    try:
+        binary = base64.b64decode(encoded, validate=True)
+    except (ValueError, binascii.Error) as exc:
+        raise ValueError("invalid Base64 gzip source archive") from exc
+    if len(binary) > MAX_GZIP_ARCHIVE or base64.b64encode(binary) != encoded:
+        raise ValueError("oversized or noncanonical Base64 gzip source archive")
+    data, transport = decode_gzip_source(binary, blob_sha(binary))
+    # The outer archive pin must be the tracked Base64 text, not the
+    # derived gzip bytes. Preserve identities at all three transport layers.
+    transport.update(format="gzip-base64", gzip_blob=transport["archive_blob"],
+                     gzip_sha256=transport["archive_sha256"], gzip_bytes=transport["archive_bytes"],
+                     archive_blob=expected_blob, archive_sha256=sha256(archive),
+                     archive_bytes=len(archive))
+    return data, transport
+
+
 def verify_prepared_gzip(prepared, request):
-    with (prepared / "source.lean.gz").open("rb") as stream:
-        archive = stream.read(MAX_GZIP_ARCHIVE + 1)
-    data, transport = decode_gzip_source(archive, request["blob"])
+    source = request["source"]
+    with (prepared / archive_filename(source)).open("rb") as stream:
+        archive = stream.read(archive_limit(source) + 1)
+    data, transport = decode_compressed_source(archive, request["blob"], source)
     if transport != request["source_transport"]:
         raise ValueError("prepared gzip transport metadata changed")
     with (prepared / "source.lean").open("rb") as stream:
@@ -100,9 +148,9 @@ def prepare(root, out, *, source, expected_blob, revision="", declarations, allo
     else:
         declarations, allowed = names(declarations, required=True), names(allowed)
         validate_statement_scope(raw, declarations, statement_subset)
-    compressed = gzip_source(source)
+    compressed = compressed_source(source)
     if len(source) > 1024 or not (compressed or SOURCE_PATH.fullmatch(source)):
-        raise ValueError("source must be an exact ordinary problem-local .lean or .lean.gz path")
+        raise ValueError("source must be an exact ordinary problem-local .lean, .lean.gz or .lean.gz.b64 path")
     if not SHA.fullmatch(expected_blob):
         raise ValueError("audit requires the full lowercase expected Git blob SHA")
     revision = revision or git(root, "rev-parse", "HEAD").decode("ascii").strip()
@@ -124,11 +172,11 @@ def prepare(root, out, *, source, expected_blob, revision="", declarations, allo
     mode, kind, blob = header.decode("ascii").split()
     if mode not in {"100644", "100755"} or kind != "blob" or blob != expected_blob:
         raise ValueError("source is not an ordinary file or its Git blob differs from the review pin")
-    if compressed and int(git(root, "cat-file", "-s", blob)) > MAX_GZIP_ARCHIVE:
+    if compressed and int(git(root, "cat-file", "-s", blob)) > archive_limit(source):
         raise ValueError("gzip source archive exceeds compressed byte limit")
     archive_or_source = git(root, "cat-file", "blob", blob)
     if compressed:
-        data, transport = decode_gzip_source(archive_or_source, blob)
+        data, transport = decode_compressed_source(archive_or_source, blob, source)
     else:
         data, transport = archive_or_source, None
         ordinary_lean_bytes(data)
@@ -138,7 +186,7 @@ def prepare(root, out, *, source, expected_blob, revision="", declarations, allo
     (out / "source.lean").write_bytes(data)
     request = {"source": source, "revision": revision, "blob": blob}
     if transport is not None:
-        (out / "source.lean.gz").write_bytes(archive_or_source)
+        (out / archive_filename(source)).write_bytes(archive_or_source)
         request["source_transport"] = transport
     if selection is not None:
         request["inventory"] = selection
@@ -155,7 +203,7 @@ def prepare(root, out, *, source, expected_blob, revision="", declarations, allo
 
 def run(prepared, out, *, lean="lean", kernel_replay=False):
     request = json.loads((prepared / "request.json").read_text(encoding="utf-8"))
-    compressed = gzip_source(request.get("source"))
+    compressed = compressed_source(request.get("source"))
     if compressed != ("source_transport" in request):
         raise ValueError("prepared gzip source and transport metadata disagree")
     expected = request["blob"]
@@ -172,7 +220,7 @@ def run(prepared, out, *, lean="lean", kernel_replay=False):
                 or record.get("source_blob") != expected
                 or record.get("source_sha256") != transport["decoded_sha256"]):
             raise ValueError("audit manifest does not describe the verified decoded source")
-        (out / "source.lean.gz").write_bytes(archive)
+        (out / archive_filename(request["source"])).write_bytes(archive)
         record["source_transport"] = transport
         checkpoint(out, record)
     return code

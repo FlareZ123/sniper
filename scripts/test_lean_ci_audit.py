@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Offline exact-commit selection tests; no Lean or network required."""
+import base64
 import gzip
 import json
 from pathlib import Path
@@ -8,7 +9,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from lean_ci_audit import MAX_GZIP_ARCHIVE, MAX_GZIP_DECODED, git, prepare, run
+from lean_ci_audit import (MAX_BASE64_ARCHIVE, MAX_GZIP_ARCHIVE, MAX_GZIP_DECODED,
+                           decode_compressed_source, git, prepare, run)
 from audit_lean_axioms import blob_sha, sha256
 
 
@@ -163,8 +165,8 @@ class PinTests(unittest.TestCase):
             self.assertFalse(self.out.exists())
 
 
-    def add_gzip(self, archive):
-        source = self.source + ".gz"
+    def add_gzip(self, archive, suffix=".gz"):
+        source = self.source + suffix
         (self.repo / source).write_bytes(archive)
         git(self.repo, "add", "--", source)
         git(self.repo, "commit", "-qm", "archive")
@@ -208,6 +210,86 @@ class PinTests(unittest.TestCase):
                 result = json.loads((target / "manifest.json").read_text())
                 self.assertEqual(result["source_transport"], expected)
                 self.assertEqual((target / "source.lean.gz").read_bytes(), archive)
+
+    def test_base64_gzip_named_strict_inventory_modes(self):
+        binary = gzip.compress(self.original, mtime=0)
+        encoded = base64.b64encode(binary)
+        archive = b"\r\n".join(encoded[i:i+17] for i in range(0, len(encoded), 17)) + b"\n"
+        pins = self.add_gzip(archive, ".gz.b64")
+        expected = {"format": "gzip-base64", "archive_blob": pins["expected_blob"],
+                    "archive_sha256": sha256(archive), "archive_bytes": len(archive),
+                    "gzip_blob": blob_sha(binary), "gzip_sha256": sha256(binary),
+                    "gzip_bytes": len(binary), "decoded_blob": self.blob,
+                    "decoded_sha256": sha256(self.original), "decoded_bytes": len(self.original)}
+        for i, (runner, options) in enumerate((
+                ("audit", {}),
+                ("strict_audit", {"statements_json": '{"a":"True"}'}),
+                ("inventory", {"declarations": "@inventory", "allowed": ""}))):
+            with self.subTest(runner=runner):
+                self.out = self.root / f"base64-{i}"
+                request = self.invoke(**pins, **options)
+                self.assertEqual(request["source_transport"], expected)
+                self.assertEqual((self.out / "source.lean.gz.b64").read_bytes(), archive)
+                self.assertEqual((self.out / "source.lean").read_bytes(), self.original)
+                target = self.root / f"base64-audit-{i}"
+
+                def fake_runner(*args, **kwargs):
+                    self.assertEqual(args[0], self.out / "source.lean")
+                    self.assertEqual(kwargs["expected_blob"], self.blob)
+                    self.assertEqual(kwargs["source_label"], pins["source"])
+                    self.assertEqual(kwargs["revision"], pins["revision"])
+                    target.mkdir()
+                    (target / "manifest.json").write_text(json.dumps({
+                        "source": pins["source"], "claimed_revision": pins["revision"],
+                        "source_blob": self.blob, "source_sha256": sha256(self.original)
+                    }))
+                    return 0
+
+                with patch("lean_ci_audit." + runner, side_effect=fake_runner) as mock:
+                    self.assertEqual(run(self.out, target, kernel_replay=True), 0)
+                    self.assertEqual(mock.call_count, 1)
+                result = json.loads((target / "manifest.json").read_text())
+                self.assertEqual(result["source_transport"], expected)
+                self.assertEqual((target / "source.lean.gz.b64").read_bytes(), archive)
+
+    def test_base64_gzip_rejects_wrong_pins_and_bad_transport(self):
+        binary = gzip.compress(self.original, mtime=0)
+        valid = base64.b64encode(binary)
+        pins = self.add_gzip(valid, ".gz.b64")
+        for wrong in (self.blob, blob_sha(binary), "0" * 40):
+            with self.assertRaises(ValueError):
+                self.invoke(**{**pins, "expected_blob": wrong})
+        for archive in (b"not base64", valid+b"!", b" "+valid, valid+b"=",
+                        base64.b64encode(b"not gzip"),
+                        base64.b64encode(binary[:-3]),
+                        base64.b64encode(gzip.compress(b"\xff")),
+                        base64.b64encode(gzip.compress(b"bad\0source")),
+                        base64.b64encode(gzip.compress(b"x" * (MAX_GZIP_DECODED + 1))),
+                        b"\n" * (MAX_BASE64_ARCHIVE + 1)):
+            with self.subTest(archive_length=len(archive)), self.assertRaises(ValueError):
+                decode_compressed_source(archive, blob_sha(archive), pins["source"])
+        self.assertFalse(self.out.exists())
+
+    def test_base64_gzip_rechecks_archive_decoded_bytes_and_metadata(self):
+        archive = base64.b64encode(gzip.compress(self.original))
+        request = self.invoke(**self.add_gzip(archive, ".gz.b64"))
+        target = self.root / "audit"
+        for filename, replacement in (
+                ("source.lean.gz.b64", archive+b"\n"),
+                ("source.lean", b"theorem changed : True := True.intro"),
+                ("request.json", json.dumps({
+                    **request, "source_transport": {**request["source_transport"],
+                                                   "gzip_bytes": 1}
+                }).encode())):
+            path = self.out / filename
+            old = path.read_bytes()
+            path.write_bytes(replacement)
+            with self.subTest(filename=filename), patch("lean_ci_audit.audit") as mock:
+                with self.assertRaises(ValueError):
+                    run(self.out, target)
+                mock.assert_not_called()
+            self.assertFalse(target.exists())
+            path.write_bytes(old)
 
     def test_gzip_invalid_archive_rejected_before_output(self):
         valid = gzip.compress(self.original, mtime=0)

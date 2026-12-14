@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Offline batch request tests with real historical Git objects."""
+import base64
 import gzip
 import json
 from pathlib import Path
@@ -85,8 +86,8 @@ class BatchTests(unittest.TestCase):
         result = json.loads((self.out / "manifest.json").read_bytes())["results"]
         self.assertEqual([x["status"] for x in result], ["error", "error"])
 
-    def gzip_second(self, archive=None):
-        path = self.paths[1] + ".gz"
+    def gzip_second(self, archive=None, suffix=".gz"):
+        path = self.paths[1] + suffix
         archive = gzip.compress(self.data[1], mtime=0) if archive is None else archive
         (self.repo / path).write_bytes(archive)
         git(self.repo, "add", ".")
@@ -119,6 +120,34 @@ class BatchTests(unittest.TestCase):
         report = json.loads((self.out / "manifest.json").read_bytes())
         self.assertEqual([x["status"] for x in report["results"]], ["fail", "pass"])
         self.assertEqual(report["results"][1]["request"]["source_transport"], transport)
+
+    def test_mixed_plain_base64_gzip_and_tamper(self):
+        binary = gzip.compress(self.data[1], mtime=0)
+        archive = self.gzip_second(base64.b64encode(binary), ".gz.b64")
+        m = self.prepare()
+        case = self.prepared / "02"
+        transport = m["entries"][1]["request"]["source_transport"]
+        self.assertEqual(transport["format"], "gzip-base64")
+        self.assertEqual(transport["archive_blob"], blob_sha(archive))
+        self.assertEqual(transport["gzip_blob"], blob_sha(binary))
+        self.assertEqual(transport["decoded_blob"], blob_sha(self.data[1]))
+        self.assertEqual((case / "source.lean.gz.b64").read_bytes(), archive)
+        self.assertEqual((case / "source.lean").read_bytes(), self.data[1])
+        (case / "source.lean.gz.b64").write_bytes(archive+b"\n")
+        with patch("lean_ci_batch.run") as mock, self.assertRaises(ValueError):
+            run_batch(self.prepared, self.out)
+        mock.assert_not_called()
+        self.assertFalse(self.out.exists())
+        (case / "source.lean.gz.b64").write_bytes(archive)
+
+        def fake_run(prepared, out, **kw):
+            out.mkdir()
+            (out / "manifest.json").write_text("{}")
+            self.assertTrue(kw["kernel_replay"])
+            return 0
+        with patch("lean_ci_batch.run", side_effect=fake_run) as mock:
+            self.assertEqual(run_batch(self.prepared, self.out), 0)
+            self.assertEqual(mock.call_count, 2)
 
     def test_gzip_archive_and_decoded_tampering(self):
         archive = self.gzip_second()
