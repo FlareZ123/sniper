@@ -100,6 +100,16 @@ Second, for *any* two occurrences \(E,F\), we have \(|E\cup F|\le2m<n\). Delete 
 **Consequence for the original question.** A counterexample to Q9.1 must satisfy simultaneously \(|\tau|\ge12\), \(m+3\le|\tau|\le2m\), and both extreme indecomposable blocks of \(\tau\) have length at least three. In particular any length-twelve counterexample must have lower length **at least six**; checking lower patterns of lengths two through five is unnecessary. The universal theorem is a separate partial result, not a resolution of Q9.1.
 
 
+### Quantitative component bound
+
+The same occurrence argument gives a stronger universal statement: for any permutation-pattern interval of rank \(r=n-m\ge3\), let \(c\) be the number of connected components of its open interval. Then
+\[
+\boxed{c\le\left\lfloor\frac{n}{n-m}\right\rfloor
+=\left\lfloor\frac nr\right\rfloor.}
+\]
+Indeed, choose an atom and a size-\(m\) occurrence \(E_i\) of \(\sigma\) below it from each component \(i=1,\ldots,c\). All atoms extending the same occurrence lie in one component because their representative \((m+1)\)-subsets have union size at most \(m+2\le n-1\), hence lie below a common coatom. Moreover, any two occurrences \(E_i,E_j\) chosen from distinct components must **cover every position of the top**: otherwise deleting a position outside \(E_i\cup E_j\) yields a coatom containing both occurrences and atoms extending them, joining the components. Thus each position belongs to at least \(c-1\) of the \(c\) occurrences. Counting incidences yields \(cm\ge(c-1)n\), i.e. \(c(n-m)\le n\). In fact the stronger *core cover property* holds: if \(C_i\) is the intersection of **all** occurrences whose extending atoms lie in component \(i\), then \(C_i\cup C_j=[n]\) for every \(i\ne j\). At the boundary \(n=2m\), this proves \(c\le2\), with equality attained by \((\pi,\pi\oplus\pi)\) for any indecomposable \(\pi\) of length at least three. In particular \(n\ge2m+1\) forces \(c=1\), giving the preceding universal connectivity theorem. These constraints hold for all permutations, not only decomposable ones.
+
+
 ## Sharp block-sensitive connectivity threshold
 
 **Analytic theorem (Agent 131; independent review and external novelty assessment pending).** Let \(\sigma<\tau\) be **decomposable** permutations, \(m=|\sigma|\), \(n=|\tau|\), with rank \(n-m\ge3\). Write the finest direct-sum decomposition \(\sigma=\sigma_1\oplus\cdots\oplus\sigma_s\), \(s\ge2\), and set
