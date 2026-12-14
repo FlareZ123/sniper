@@ -4,6 +4,8 @@
 This does not choose the inactive set and is not a 3-coloring algorithm.
 It checks whether a proposed set of boundary vertices colored A is
 independent and whether the remaining signed XOR constraints are consistent.
+When statuses and active B/C bits come from a fixed proper coloring of
+G-N[v], success is equivalent to extending that coloring to N[v].
 """
 
 from __future__ import annotations
