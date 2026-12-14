@@ -271,7 +271,8 @@ theorem aligned_translation_inclusive (b m r : Nat) (hr : r ≤ 2 ^ m) :
   unfold aligned
   rw [psum_snoc (m + 1)]
   have hlast : kernel b m (m + 1) = row ((b + 1) / 2) := by
-    simp [kernel]
+    have hnot : ¬ m + 1 ≤ m := by omega
+    simp [kernel, hnot]
   rw [hlast]
   congr 1
   apply psum_congr
@@ -326,18 +327,19 @@ theorem log2_dyadic_interval (m r : Nat) (hr : r < 2 ^ m) :
 
 theorem log2_bounds (n : Nat) (hn : 0 < n) :
     2 ^ n.log2 ≤ n ∧ n < 2 ^ (n.log2 + 1) := by
-  induction n using Nat.strong_induction_on with
-  | h n ih =>
-    by_cases htwo : 2 ≤ n
-    · have hsmall : n / 2 < n := by omega
-      have hpos : 0 < n / 2 := by omega
-      have hb := ih (n / 2) hsmall hpos
-      rw [Nat.log2_def, if_pos htwo]
-      simp only [Nat.pow_succ] at hb ⊢
-      omega
-    · have : n = 1 := by omega
-      subst n
-      decide
+  revert hn
+  apply Nat.strongRecOn n
+  intro n ih hn
+  by_cases htwo : 2 ≤ n
+  · have hsmall : n / 2 < n := by omega
+    have hpos : 0 < n / 2 := by omega
+    have hb := ih (n / 2) hsmall hpos
+    rw [Nat.log2_def, if_pos htwo]
+    simp only [Nat.pow_succ] at hb ⊢
+    omega
+  · have : n = 1 := by omega
+    subst n
+    decide
 
 /-- Source grade ell(n)+1, including ell(0)=-1. -/
 def grade (n : Nat) : Nat := if n = 0 then 0 else n.log2 + 1
@@ -358,10 +360,11 @@ theorem grade_le (m r : Nat) (hr : r < 2 ^ m) : grade r ≤ m := by
   · simp [grade, hz]
   · have hb := log2_bounds r (by omega)
     simp only [grade, if_neg hz]
-    by_contra h
-    have hml : m ≤ r.log2 := by omega
-    have hp := pow_two_mono hml
-    omega
+    by_cases h : r.log2 + 1 ≤ m
+    · exact h
+    · have hml : m ≤ r.log2 := by omega
+      have hp := pow_two_mono hml
+      omega
 
 /-- Every coefficient above the actual source grade vanishes. -/
 theorem coefficient_support_grade (n k : Nat) (hk : grade n < k) : row n k = 0 := by
@@ -376,7 +379,9 @@ theorem coefficient_support_grade (n k : Nat) (hk : grade n < k) : row n k = 0 :
     cases k with
     | zero => omega
     | succ k =>
-      have hgrade : n.log2 + 1 ≤ k := by simpa [grade, hz] using hk
+      have hgrade : n.log2 + 1 ≤ k := by
+        simp only [grade, if_neg hz] at hk
+        omega
       have hp := pow_two_mono hgrade
       exact coefficient_support k n (by omega)
 
@@ -396,6 +401,60 @@ theorem psum_truncate (a b : Nat) (hab : a ≤ b) (f : Nat → Poly)
     · have : a = b + 1 := by omega
       subst a
       rfl
+
+
+theorem grade_halving (n : Nat) (hn : 2 ≤ n) : grade n = grade (n / 2) + 1 := by
+  have hnz : n ≠ 0 := by omega
+  have hhz : n / 2 ≠ 0 := by omega
+  unfold grade
+  simp only [if_neg hnz, if_neg hhz]
+  rw [Nat.log2_def, if_pos hn]
+
+theorem grade_aligned (b m r : Nat) (hb : 0 < b) (hr : r < 2 ^ m) :
+    grade (b * 2 ^ m + r) = grade b + m := by
+  induction m generalizing r with
+  | zero =>
+    have : r = 0 := by simp only [Nat.pow_zero] at hr; omega
+    subst r
+    simp
+  | succ m ih =>
+    have hbp : 0 < b * 2 ^ m := Nat.mul_pos hb (pow_two_pos m)
+    have htwo : 2 ≤ b * 2 ^ (m + 1) + r := by
+      simp only [Nat.pow_succ, ← Nat.mul_assoc]
+      omega
+    rw [grade_halving _ htwo]
+    have hdiv : (b * 2 ^ (m + 1) + r) / 2 = b * 2 ^ m + r / 2 := by
+      simp only [Nat.pow_succ, ← Nat.mul_assoc]
+      omega
+    have hhalf : r / 2 < 2 ^ m := by rw [Nat.pow_succ] at hr; omega
+    rw [hdiv, ih _ hhalf]
+    omega
+
+theorem Q_aligned_translation (b m r : Nat) (hb : 0 < b) (hr : r < 2 ^ m) :
+    Q (b * 2 ^ m + r) =
+      psum (m + 1) (fun k => scale (row r k) (Q (b * 2 ^ (m - k)))) := by
+  unfold Q
+  rw [grade_aligned b m r hb hr, aligned_translation_open b m r hr, reverse_psum]
+  apply psum_congr
+  intro k hk
+  have hg : grade (b * 2 ^ (m - k)) = grade b + (m - k) := by
+    simpa using grade_aligned b (m - k) 0 hb (pow_two_pos (m - k))
+  rw [hg, reverse_scale, reverse_shifts (grade b + m) k (by omega)]
+  have heq : grade b + m - k = grade b + (m - k) := by omega
+  rw [heq]
+
+/-- Every positive multiplier b has the same source-grade translation law. -/
+theorem Q_aligned_translation_exact_cutoff (b m r : Nat)
+    (hb : 0 < b) (hr : r < 2 ^ m) :
+    Q (b * 2 ^ m + r) =
+      psum (grade r + 1) (fun k => scale (row r k) (Q (b * 2 ^ (m - k)))) := by
+  rw [Q_aligned_translation b m r hb hr]
+  apply psum_truncate
+  · have hg := grade_le m r hr
+    omega
+  · intro k hk hkm
+    rw [coefficient_support_grade r k (by omega), scale_zero]
+
 
 theorem Q_dyadic_translation (m r : Nat) (hr : r < 2 ^ m) :
     Q (2 ^ m + r) =
@@ -444,6 +503,8 @@ theorem source_identity (n : Nat) (hn : 0 < n) :
 #print axioms log2_dyadic_interval
 #print axioms log2_bounds
 #print axioms coefficient_support_grade
+#print axioms grade_aligned
+#print axioms Q_aligned_translation_exact_cutoff
 #print axioms Q_dyadic_translation_exact_cutoff
 #print axioms source_identity
 
