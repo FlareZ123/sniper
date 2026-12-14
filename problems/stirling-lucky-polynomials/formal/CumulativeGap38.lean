@@ -119,7 +119,7 @@ theorem update_profile_total (C : Nat -> Nat) (g total : Nat)
 theorem suffixLucks_antitone_state (C D : Nat -> Nat)
     (hCD : forall y, C y <= D y) (gaps : List Nat) :
     suffixLucks D gaps <= suffixLucks C gaps := by
-  induction gaps with
+  induction gaps generalizing C D with
   | nil => simp [suffixLucks]
   | cons g gs =>
       have hLucky : lucky D g <= lucky C g := by
@@ -132,7 +132,7 @@ theorem suffixLucks_antitone_state (C D : Nat -> Nat)
         intro y
         exact update_mono C D g y hCD
       simp [suffixLucks]
-      exact Nat.add_le_add hLucky (ih hNext)
+      exact Nat.add_le_add hLucky (ih (fun x => update C g x) (fun x => update D g x) hNext)
 
 /--
 After changing a B gap b to an earlier A gap a, the common suffix has
