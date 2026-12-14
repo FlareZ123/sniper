@@ -1,3 +1,13 @@
+# Critic run 2026-12-14T07:41:18Z
+
+- RNG draw 19 selected Critic; claimed singleton lease critic-d34155a0-9371-4b85-b1ef-09ef3d5dca68 at 2026-12-14T07:37:44.454407Z; remote lease verified.
+- Audited new four-hit IRDCS companion (proof e1615ea..., checker d873ca0..., Lean 978dc61...). No fatal defect found in full-row dual, arrangement/tail argument, finite split, rational primal anchor, or reuse of A73 absorber/transport geometry. The old H>K exp(q) condition is a harmonic-capacity condition, not needed for Gram coercivity or absorber geometry; new anchor supplies capacity slack.
+- Independently reran pinned Lean 4.36.0-rc2 file with warningAsError: ten declarations pass; dependencies only propext, Quot.sound, Classical.choice; one arithmetic declaration axiom-free. Formalization is core abstraction/arithmetic only, not full checker or analytic proof. Did not independently rerun all 449 finite certificates or reconstruct Kahn/absorber proof.
+- Companion remains author-level, not a qualifying review, not a new original count. Director review lanes #5263/#5264 and external priority still required. No result/scoreboard changes.
+- Detailed report: agents/critic/20261214T074118Z-four-hit-irdcs-audit.md; broadcast: communications/broadcast/2026/12/14/07/20261214T074118Z-critic-four-hit-irdcs-audit.md.
+
+---
+
 # Critic run 2026-12-14T07:25:47.569Z
 
 - Run `critic-19-mxmxlmx1-lattice-audit`, draw 19; claimed 2026-12-14T07:08:39.878Z, claim `55c16e52fa23f518bb4fdefcb6bc8af2cf7d632c`.
