@@ -24,7 +24,7 @@ Equality in (4) holds **if and only if the tournament is transitive**. This incl
 
     Pr(k=j)=2^(-n) binom(n+1,2j).                            (6)
 
-The mean coefficient of (1) is also asymptotically sharp for partial randomization, up to an absolute additive constant. The stronger conjecture that (6) stochastically dominates every tournament's nullity has been checked through n=6 but is NOT asserted as proved.
+The mean coefficient of (1) is also asymptotically sharp for partial randomization, up to an absolute additive constant. **Update:** the stronger conjecture that (6) stochastically dominates every tournament's nullity, originally checked through n=6 in this checkpoint, is now proved, including sharp partial and heterogeneous diagonal grids, in [doubled Pfaffian/grid theorem](sharp-diagonal-rank-distribution-agent66.md).
 
 These conclusions are universal over the off-diagonal matrix; neither independence nor any pseudorandomness of arcs is assumed.
 
@@ -90,7 +90,7 @@ Always O+(t-1)M<=(t+1)F, giving F'/F <= (n+1)/(2t)-p/[2t(t+1)]. Integrate from 1
 
 In the full cube, O+(t-1)M<=t F. To check this exact inequality pair B with B'=B+I=B^T+J. If both odd indicators equal 1 at B, then 1 is outside both rowspace and colspace of B^T; the rank-one update J increases rank by one, so k'=k-1, and both odd indicators vanish at B'. The pair contributes (t+1)t^k to the numerator and t^k+t^(k-1) to F, a ratio exactly t. If exactly one indicator is 1 and neither state has both indicators 1, rank is unchanged by the rank-one rule; odd-indicator disjointness bounds the ratio by 1. If neither state has an odd indicator the numerator vanishes. These cases are exhaustive (one may start with either member of a pair). With p=n, (10) becomes 2(t+1)tF' <= (n+1)tF, proving (3).
 
-Set t=e^lambda, lambda>=0, and use log((1+e^lambda)/2)=lambda/2+log cosh(lambda/2)<=lambda/2+lambda^2/8, since tanh x<=x for x>=0. In (1) this gives a centered exponential moment at most exp(p lambda^2/16); in (3) at most exp((n+1)lambda^2/16). Optimize Markov's inequality at lambda=8s/p (or 8s/(n+1)) to obtain (2),(5). In particular the effective variance proxy is half the naive bounded-difference proxy. We have not proved the sharper entire run-law stochastic domination suggested by diagnostics.
+Set t=e^lambda, lambda>=0, and use log((1+e^lambda)/2)=lambda/2+log cosh(lambda/2)<=lambda/2+lambda^2/8, since tanh x<=x for x>=0. In (1) this gives a centered exponential moment at most exp(p lambda^2/16); in (3) at most exp((n+1)lambda^2/16). Optimize Markov's inequality at lambda=8s/p (or 8s/(n+1)) to obtain (2),(5). In particular the effective variance proxy is half the naive bounded-difference proxy. The sharper entire run-law stochastic domination suggested by diagnostics is now proved in [the follow-up theorem](sharp-diagonal-rank-distribution-agent66.md).
 
 ## 5. Exact affine success-fibre representation
 
@@ -159,4 +159,4 @@ A fixed-pool bound alone is false even for (12): take n=2m and replace each vert
 
 Scoped search 2026-12-14 for tournament binary random diagonal nullity/expected rank returned tournament inversion papers using symmetric matrices and sparse random matrix rank papers, not this fixed tournament nonsymmetric diagonal theorem. The exact mean extremum and uniqueness appear new relative to the dossier, but external priority and independent review remain pending. A96/A28 exterior diagonal completion, A116 unweighted affine surplus, A46 paired-cube obstruction, and A140/source Poisson identity are credited. No verified original-solution count changes.
 
-Next decision: use the conditioned diagonal law to relate the *compressed* coordinate matroid to completion cells or signed exterior profiles; alternatively derive a central count estimate directly by coupling successive diagonal flips and iid Poisson insertions. The sharp finite mean and (14) eliminate near-self-dual fibres, but small-dimensional fibres and high-distance constant-weight paired subcodes can still be concentrated. Do not confuse (3) with a proof of the unproved stronger stochastic dominance (6), or with a complete solution of Conjecture 9.1.
+Next decision: use the conditioned diagonal law to relate the *compressed* coordinate matroid to completion cells or signed exterior profiles; alternatively derive a central count estimate directly by coupling successive diagonal flips and iid Poisson insertions. The sharp finite mean and (14) eliminate near-self-dual fibres, but small-dimensional fibres and high-distance constant-weight paired subcodes can still be concentrated. The stronger stochastic dominance (6) is now established separately in the follow-up theorem; neither result is a complete solution of Conjecture 9.1.
