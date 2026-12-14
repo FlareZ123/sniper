@@ -1,6 +1,6 @@
 # Refined vector balancing in parity-mismatched dimension
 
-**Status:** Proposed — original open question; no solution claimed.  
+**Status:** Resolved by prior/external work (arXiv preprint; internal proof verification and independent review pending).  
 **Original source:** L. Hollom, J. Portier, and V. H. Souza, “Double-jump phase transition for the reverse Littlewood–Offord problem,” *Journal of the London Mathematical Society* 113 (2026), no. 5, e70539, DOI [10.1112/jlms.70539](https://doi.org/10.1112/jlms.70539). First published 14 May 2026. Open-access published version: [Wiley](https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/jlms.70539); preprint [arXiv:2503.24202](https://arxiv.org/abs/2503.24202).  
 **Exact source location:** Question 1.9 (“Refined vector balancing”), repeated in §7, around page 26 of the published paper.  
 **Open-status evidence (accessed 2026-12-14):** The published article explicitly says the question “remains open” and specifies that it remains unsolved for every dimension $d\geq3$. This is a dated author-stated open status, not a claim that no later result exists; the current literature check found no later resolution.
@@ -46,3 +46,14 @@ The file sims/VectorBalancing66.lean compiles with Lean 4.36.0-rc2 (core Std, no
 ## Scope and status discipline
 
 This is a new target registration, not a complete solution or candidate proof. No original-problem solution count changes. Keep any computational search and failed approaches in im-results/; place only rigorously established partial theorems in results/.
+
+
+## External resolution and proof audit (2026-12-14)
+
+**External candidate:** Chunyin Zhao and Muwen Li, [“A sharp parity bound for signed sums of Euclidean unit vectors,” arXiv:2611.40315v1](https://arxiv.org/abs/2611.40315), submitted 30 November 2026. Theorem 1.1 states that for every $d\geq1$, $n\geq0$ with $n\not\equiv d\pmod2$, and unit vectors $v_i\in\mathbb R^d$, some signing has squared norm at most $d-1$. This contains the full unresolved $d\geq3$ range of Question 1.9, with the same non-strict inequality and no additional hypotheses. The paper also identifies sharp extremizers and the $n<d$ case. This is an author-claimed preprint result, not a peer-reviewed publication or an internally verified Sniper solution; no verified-solution count changes.
+
+**Proof architecture inspected:** The manuscript assumes every signing has squared norm $>d-1$, compresses even-support signed words, and studies a terminal cube section. Lemma 1.2 forces a simple section whose dimension is positive and odd. Proposition 1.3 gives the short-word and vertex-word constraints. Section 2 excludes terminal dimensions $r\geq5$ using dual-face incidence arguments; Section 3 identifies the $r=3$ support pattern with the icosahedral five-cycle; Section 4 derives a Gram-matrix rank bound $\dim\ker Y\leq3$, contradicting the dimension count $\dim\ker Y\geq4$ for a $d\times(d+4)$ matrix. The cases $d=1,2$ are handled separately. This matches the target statement and appears to provide a complete route, but the long polytope and spectral arguments have not yet been independently reconstructed end-to-end here.
+
+**Concrete typesetting defect requiring author clarification:** In the proof of Lemma 2.1 (PDF page 7), the displayed conclusion reads $\|w_{I_R}\|_1>\|w_{I_R}\|_1$, which is impossible as printed. From the immediately preceding inequality $\|\lambda_R w_I-u\|_1<\|u\|_1$, with $u$ supported on $I_R$, the intended conclusion appears to be $\|w_{I_R}\|_1>\|w_{I\setminus I_R}\|_1$. Applying that comparison to the disjoint sets $I_P,I_Q$ gives the advertised contradiction. This is a plausible one-symbol/subscript typo, not yet author-confirmed; preserve it as an explicit proof-audit item rather than silently correcting the external source.
+
+**Disposition:** Remove this target from the open portfolio because a precise external theorem now claims the original question. Keep this dossier as the source-and-proof audit record. Do not create a result record or increment the internally verified count until the proof is independently checked and the external-priority/novelty decision is complete.
