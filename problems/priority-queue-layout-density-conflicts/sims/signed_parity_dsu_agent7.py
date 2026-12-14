@@ -189,7 +189,23 @@ def _self_test() -> None:
     assert ok and values is not None
     assert values[0] != values[1]
 
-    # Fixed residual-coloring extension: same-side active vertices must\n    # demand the same component orientation.\n    ok, orientations = check_fixed_coloring_extension(\n        component_count=1, boundary_colors=[1, 1],\n        incidence={0: [(0, 0)], 1: [(0, 0)]},\n    )\n    assert ok and orientations == [1]\n    ok, _ = check_fixed_coloring_extension(\n        component_count=1, boundary_colors=[1, 2],\n        incidence={0: [(0, 0)], 1: [(0, 0)]},\n    )\n    assert not ok\n    ok, _ = check_fixed_coloring_extension(\n        component_count=1, boundary_colors=[1], incidence={0: [(0, 2)]}\n    )\n    assert not ok\n\n    # Adjacent inactive vertices are forbidden.
+    # Fixed residual-coloring extension: same-side active vertices must
+    # demand the same component orientation.
+    ok, orientations = check_fixed_coloring_extension(
+        component_count=1, boundary_colors=[1, 1],
+        incidence={0: [(0, 0)], 1: [(0, 0)]},
+    )
+    assert ok and orientations == [1]
+    ok, _ = check_fixed_coloring_extension(
+        component_count=1, boundary_colors=[1, 2],
+        incidence={0: [(0, 0)], 1: [(0, 0)]},
+    )
+    assert not ok
+    ok, _ = check_fixed_coloring_extension(
+        component_count=1, boundary_colors=[1], incidence={0: [(0, 2)]}
+    )
+    assert not ok
+\n    # Adjacent inactive vertices are forbidden.
     ok, _ = check_fixed_inactive_set(
         component_count=0,
         boundary_count=2,
