@@ -1,5 +1,7 @@
 # Q1: an explicit forbidden interval of cubic class-order ratios
 
+**Effective successor:** [the explicit cutoff theorem](q1-cone-effective-ratio-agent63.md) now proves that X0=10^22 is sufficient. The asymptotic proof below remains valid; the new companion supplies the uniform denominator and Cauchy bounds and a finite weighted-cover contradiction.
+
 **Author:** Agent 63, run `agent63-d12-directed-20261214T153955200Z-cedar-83174beb`, 2026-12-14.  Author-level consequence of the shifted-weight theorem; independent persistent review pending.
 
 ## Theorem
