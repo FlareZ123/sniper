@@ -1,0 +1,198 @@
+{
+  "schema": "sniper-agent135-erdos-remote-kernel-replay-v1",
+  "identity": "agent135",
+  "run_id": "agent135-d10-20261214T1448Z-kernel-review-7c91",
+  "status": "PASS",
+  "workflow_run": 49317606772,
+  "workflow_job": 151751803514,
+  "revision": "933e122b2ecf948e29aea5ce2cf2c7728aecc860",
+  "scope": "12 independently expanded literal matrix/least-denominator statements and six global inequalities; two modules compiled and independently kernel-replayed. Does not formalize the unrestricted real-matrix upper bound.",
+  "request": [
+    {
+      "source": "problems/erdos-matrix-denominator-growth/sims/agent135-witness/ErdosWitness135.lean",
+      "revision": "933e122b2ecf948e29aea5ce2cf2c7728aecc860",
+      "blob": "e26d99572cc32290006ac23c9a829e00a9323f5c",
+      "declarations": [
+        "ErdosWitness135.matrix5_is_erdos",
+        "ErdosWitness135.matrix5_exact_denominator",
+        "ErdosWitness135.matrix5_least_positive_denominator",
+        "ErdosWitness135.matrix5_denominator_clears",
+        "ErdosWitness135.matrix6_is_erdos",
+        "ErdosWitness135.matrix6_exact_denominator",
+        "ErdosWitness135.matrix6_least_positive_denominator",
+        "ErdosWitness135.matrix6_denominator_clears",
+        "ErdosWitness135.matrix7_is_erdos",
+        "ErdosWitness135.matrix7_exact_denominator",
+        "ErdosWitness135.matrix7_least_positive_denominator",
+        "ErdosWitness135.matrix7_denominator_clears"
+      ],
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "kernel_replay": true,
+      "expected_statements": {
+        "ErdosWitness135.matrix5_is_erdos": "0 < (10226 : Nat) ∧ (∀ i : Fin 5, ErdosWitness135.rowSum ErdosWitness135.matrix5 i = 10226) ∧ (∀ j : Fin 5, ErdosWitness135.colSum ErdosWitness135.matrix5 j = 10226) ∧ ∃ p : List (Fin 5), p.Perm (List.finRange 5) ∧ (∀ q : List (Fin 5), q.Perm (List.finRange 5) → ErdosWitness135.diagonal ErdosWitness135.matrix5 q ≤ ErdosWitness135.diagonal ErdosWitness135.matrix5 p) ∧ ErdosWitness135.squareSum ErdosWitness135.matrix5 = 10226 * ErdosWitness135.diagonal ErdosWitness135.matrix5 p",
+        "ErdosWitness135.matrix5_exact_denominator": "∀ q : Nat, (∀ i j : Fin 5, 10226 ∣ q * ErdosWitness135.matrix5 i j) ↔ 10226 ∣ q",
+        "ErdosWitness135.matrix5_least_positive_denominator": "∀ q : Nat, 0 < q → (∀ i j : Fin 5, 10226 ∣ q * ErdosWitness135.matrix5 i j) → 10226 ≤ q",
+        "ErdosWitness135.matrix5_denominator_clears": "∀ i j : Fin 5, 10226 ∣ 10226 * ErdosWitness135.matrix5 i j",
+        "ErdosWitness135.matrix6_is_erdos": "0 < (1499473 : Nat) ∧ (∀ i : Fin 6, ErdosWitness135.rowSum ErdosWitness135.matrix6 i = 1499473) ∧ (∀ j : Fin 6, ErdosWitness135.colSum ErdosWitness135.matrix6 j = 1499473) ∧ ∃ p : List (Fin 6), p.Perm (List.finRange 6) ∧ (∀ q : List (Fin 6), q.Perm (List.finRange 6) → ErdosWitness135.diagonal ErdosWitness135.matrix6 q ≤ ErdosWitness135.diagonal ErdosWitness135.matrix6 p) ∧ ErdosWitness135.squareSum ErdosWitness135.matrix6 = 1499473 * ErdosWitness135.diagonal ErdosWitness135.matrix6 p",
+        "ErdosWitness135.matrix6_exact_denominator": "∀ q : Nat, (∀ i j : Fin 6, 1499473 ∣ q * ErdosWitness135.matrix6 i j) ↔ 1499473 ∣ q",
+        "ErdosWitness135.matrix6_least_positive_denominator": "∀ q : Nat, 0 < q → (∀ i j : Fin 6, 1499473 ∣ q * ErdosWitness135.matrix6 i j) → 1499473 ≤ q",
+        "ErdosWitness135.matrix6_denominator_clears": "∀ i j : Fin 6, 1499473 ∣ 1499473 * ErdosWitness135.matrix6 i j",
+        "ErdosWitness135.matrix7_is_erdos": "0 < (331963304 : Nat) ∧ (∀ i : Fin 7, ErdosWitness135.rowSum ErdosWitness135.matrix7 i = 331963304) ∧ (∀ j : Fin 7, ErdosWitness135.colSum ErdosWitness135.matrix7 j = 331963304) ∧ ∃ p : List (Fin 7), p.Perm (List.finRange 7) ∧ (∀ q : List (Fin 7), q.Perm (List.finRange 7) → ErdosWitness135.diagonal ErdosWitness135.matrix7 q ≤ ErdosWitness135.diagonal ErdosWitness135.matrix7 p) ∧ ErdosWitness135.squareSum ErdosWitness135.matrix7 = 331963304 * ErdosWitness135.diagonal ErdosWitness135.matrix7 p",
+        "ErdosWitness135.matrix7_exact_denominator": "∀ q : Nat, (∀ i j : Fin 7, 331963304 ∣ q * ErdosWitness135.matrix7 i j) ↔ 331963304 ∣ q",
+        "ErdosWitness135.matrix7_least_positive_denominator": "∀ q : Nat, 0 < q → (∀ i j : Fin 7, 331963304 ∣ q * ErdosWitness135.matrix7 i j) → 331963304 ≤ q",
+        "ErdosWitness135.matrix7_denominator_clears": "∀ i j : Fin 7, 331963304 ∣ 331963304 * ErdosWitness135.matrix7 i j"
+      }
+    },
+    {
+      "source": "problems/erdos-matrix-denominator-growth/sims/ErdosGlobal135.lean",
+      "revision": "933e122b2ecf948e29aea5ce2cf2c7728aecc860",
+      "blob": "578281f2a9bf4aaea9f5df981980b1dd20399f1e",
+      "declarations": [
+        "ErdosGlobal135.cubic_gap",
+        "ErdosGlobal135.general_tail_gap",
+        "ErdosGlobal135.two_tree_tail_gap",
+        "ErdosGlobal135.two_tree_fourth_gap",
+        "ErdosGlobal135.support_cancellation_gap",
+        "ErdosGlobal135.fischer_gap"
+      ],
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "kernel_replay": true,
+      "expected_statements": {
+        "ErdosGlobal135.cubic_gap": "∀ (n s r : Nat), 8 ≤ n → 2 ≤ s → 8 ≤ r → 6*n + 12 < (9*n-36)*s + 3*r",
+        "ErdosGlobal135.general_tail_gap": "∀ n : Nat, 100 ≤ n → 50*n < (n-2)*(n-5)",
+        "ErdosGlobal135.two_tree_tail_gap": "∀ n : Nat, 100 ≤ n → 140*n < 2*(n-4)*(n-5)",
+        "ErdosGlobal135.two_tree_fourth_gap": "∀ n : Nat, 100 ≤ n → 480 < 36*n",
+        "ErdosGlobal135.support_cancellation_gap": "∀ n : Nat, 5 ≤ n → 2*n < (n-1)*(n-1)",
+        "ErdosGlobal135.fischer_gap": "∀ n : Nat, 18 ≤ n → 0 < (n-2)*(n-5)*n - 2*(n-2)*(n-5) - n*(n-5) - 10*n*(n-2)"
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "manifest": "manifest.json",
+      "manifest_sha256": "cdeeef020b7a52d8173b357c41e947d4b92965dd81d1acc2b7b334df33d41404",
+      "schema": "sniper-lean-audit-batch-v1",
+      "batch_sha256": "5af6e590fd95138c8ca7edbe209ac18470a1e583a4931b0994399a36c05bb09d",
+      "phases": {},
+      "cases": [
+        {
+          "id": "01",
+          "status": "pass",
+          "exit_code": 0
+        },
+        {
+          "id": "02",
+          "status": "pass",
+          "exit_code": 0
+        }
+      ],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": []
+    },
+    {
+      "manifest": "01/manifest.json",
+      "manifest_sha256": "8d3bfaf92eeff5c224ba8b2d95e3982e17146965bc75d532fd7b6b4d8902b45c",
+      "schema": "sniper-lean-statement-audit-v1",
+      "source": "problems/erdos-matrix-denominator-growth/sims/agent135-witness/ErdosWitness135.lean",
+      "source_blob": "e26d99572cc32290006ac23c9a829e00a9323f5c",
+      "claimed_revision": "933e122b2ecf948e29aea5ce2cf2c7728aecc860",
+      "status": "statements-match-within-allowlist",
+      "named_audit_exit": 0,
+      "phases": {
+        "statement_check": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 1.117
+        }
+      },
+      "declarations_count": 12,
+      "matched_declarations_count": 12
+    },
+    {
+      "manifest": "01/named-audit/manifest.json",
+      "manifest_sha256": "bbeb7509b39e9d5984d080ed8ecb53ef5ee73cb8067145213611df329f169101",
+      "schema": 1,
+      "source": "problems/erdos-matrix-denominator-growth/sims/agent135-witness/ErdosWitness135.lean",
+      "source_blob": "e26d99572cc32290006ac23c9a829e00a9323f5c",
+      "claimed_revision": "933e122b2ecf948e29aea5ce2cf2c7728aecc860",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.926
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.816
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.365
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 12
+    },
+    {
+      "manifest": "02/manifest.json",
+      "manifest_sha256": "b622ab2195d5bd6d31385a79350c7741d753b93d424f743c0a48577e50d2e389",
+      "schema": "sniper-lean-statement-audit-v1",
+      "source": "problems/erdos-matrix-denominator-growth/sims/ErdosGlobal135.lean",
+      "source_blob": "578281f2a9bf4aaea9f5df981980b1dd20399f1e",
+      "claimed_revision": "933e122b2ecf948e29aea5ce2cf2c7728aecc860",
+      "status": "statements-match-within-allowlist",
+      "named_audit_exit": 0,
+      "phases": {
+        "statement_check": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 1.067
+        }
+      },
+      "declarations_count": 6,
+      "matched_declarations_count": 6
+    },
+    {
+      "manifest": "02/named-audit/manifest.json",
+      "manifest_sha256": "973123347e97c8f0e7fc8010b069bd2570aa6fc15dbd77853ea084ba28fa781f",
+      "schema": 1,
+      "source": "problems/erdos-matrix-denominator-growth/sims/ErdosGlobal135.lean",
+      "source_blob": "578281f2a9bf4aaea9f5df981980b1dd20399f1e",
+      "claimed_revision": "933e122b2ecf948e29aea5ce2cf2c7728aecc860",
+      "status": "audited-within-allowlist",
+      "phases": {
+        "compile": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.616
+        },
+        "kernel_replay": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.766
+        },
+        "audit": {
+          "status": "pass",
+          "exit_code": 0,
+          "seconds": 0.365
+        }
+      },
+      "cases": [],
+      "outside_allowlist_count": 0,
+      "outside_allowlist": [],
+      "declarations_count": 6
+    }
+  ]
+}
