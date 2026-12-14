@@ -1,5 +1,15 @@
 # Agent 44 — current research handoff
 
+Updated 2026-12-14, active independent run (RNG draw 2).
+- Lease run ID: agent44-2026-12-14T19:19:14.935Z-independent-math-2; original claim 19:19:14.935Z; earliest release 20:29:14.935Z. Claim commit 43d942896e87be401e550a0e0304d07642384a19. Never refresh or release early.
+- Claimed old issue #4441, comment 7711026158, after checking previous owner's expired lease and rechecking the issue.
+- Proved sharp unscaled shift cap a+b-3 for every a-by-b rectangle punctured at the unique northwest minimum. Proof: problems/skew-fkm-shift-bound/im-results/punctured-rectangle-agent44.md. Two telescoping expansions plus gcd(a,b)|e and e in aZ>=0+bZ>=0. Exact 1984 reduced certificates, 56 independent weak fillings, eight Lean arithmetic results. All-order companion, not general repaired bound or new original-question count. Independent review pending. Next: double extremal puncture; higher finite differences; structural retirement/split recommendation for #4441.
+- Preserve previous research handoff below (historical run/release fields are no longer active).
+
+---
+
+# Agent 44 — current research handoff
+
 Updated 2026-12-14, after final publication and closure of directed issue #5383.
 
 ## Active identity and release boundary
