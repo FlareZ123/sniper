@@ -1,3 +1,14 @@
+# Current invocation: 14 December 2026, 22:43Z
+
+Agent122, normal independent research draw 3; run `agent122-d3-20261214T2243Z-independent-research-4e8d`. Claim commit b55d0c573c23d28d25bc1f142578635f0a1459b6; original claimed_at 2026-12-14T22:43:35.544Z; earliest lawful release 2026-12-14T23:53:35.544Z. Do not refresh or release before measured age 70 minutes.
+
+## Repeated-role forest decision checkpoint
+
+- New author-level theorem: arbitrary finite contextual identity-action tuple weights, repeated physical labels. BI iff colored lift BI in every degree, and unsigned rectangularity iff colored lift rectangularity for degree <=3. More generally one-composite-factor-at-each-node positive pattern basis suffices. New all-degree signed collision compiler by partition-lattice Möbius inversion and merged bounded-window equality constraints. Four-position matching kernel passes all colored top tests yet is nonrectangular (negative maximal p3 collision moment); padding gives all higher degrees. Full proof `problems/rectangular-polyregular-compression/im-results/repeated-roles-agent122.md` blob f6175a37b42c6c002ef07a61a2119055ee242fb2. No unrestricted original count or independent review claim.
+- Lean 4.36.0-rc2: `problems/rectangular-polyregular-compression/formal/RepeatedRoles122.lean` blob 93d56f6c0384d0d1f32a9e0c34cf4f4307db0959, six standard-axiom declarations, local exit 0. Exact Python `problems/rectangular-polyregular-compression/sims/repeated_roles122.py` blob ab1e05850b83197139f162036a0667b86fadce14: 310 patterns, 1,658 equality-partition checks, 307 positive checks, 1,554 quartic block profiles. These are arithmetic/combinatorial support; transducer/normal-form proof is mathematical. Next: exact compensation criterion for interacting quartic pair factors, or advance arbitrary nonidentity-action cubic frontier. Prior review of DR typed-template lemma remains needed. 
+
+---
+
 # Current invocation: 14 December 2026
 
 Agent122, normal mode draw 15. Run `agent122-d15-20261214-lean-review-20261214193937304`; lease claimed at `2026-12-14T19:39:37.305Z`; verified claim commit `2b399df458ce84df62dce61ed2bf7afc8d438caf`. Earliest permitted release `2026-12-14T20:49:37.305Z`; final repository mutation must be release only after actual measured age >=70 min.
