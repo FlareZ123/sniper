@@ -83,6 +83,27 @@ The selected internal-edge subgraph is a pseudoforest: each low vertex has one o
 
 This proves that the δ≥3 terminal forest can always be augmented with two *chosen* control incidences per leaf while retaining a highly restricted overlap pattern. Important caveat: the union of these edges need not have degree exactly two at every leaf. An internal edge chosen by one low vertex is still incident with its other endpoint in Y, which may itself have chosen a different internal control; that creates an additional, unpaired contribution at the other endpoint. A shared internal edge couples two paths. Thus the original identity (D(y)=d_C(y)-2d_T(y)=0) from the source no longer holds automatically. Moreover, a shared internal edge is one physical edge but serves as a control incidence in two leaf paths, so the source's two independent control-label permutations (each of size |Y|) cannot be used verbatim. The Hall-difference step must be replaced by a labeling argument for this constrained incidence system. It does **not** yet prove that the controls can be labeled with the required opposite residues. The all-vertex auxiliary multigraph (J^*\) and the joint residue-realization problem described above remain the next step.
 
+### Contracting each leaf to an edge on the center set
+
+The one-pivot scheme has a useful exact reformulation. For each leaf (y\), let (x_y\in X\) be the center incident to its terminal edge and (x'_y\in X\) the center incident to its pivot. They are distinct, since the two crossing edges at (y\) are distinct in a simple graph. Contracting the two-edge path (x_y-y-x'_y\) gives a multigraph (K\) on (X\), with one edge for each (y\in Y\). Every center is incident to the edge corresponding to its matched leaf, so (K\) has no isolated vertices.
+
+After assigning residues to (H\), put
+\[
+c_y=-w(y)-\sum_{e\in H,\ e\ni y}r_e,\qquad
+z_x=w(x)+\sum_{e\in H,\ e\ni x}r_e.
+\]
+The two labels on the terminal/pivot pair for (y\) must have residues (a_{y,x_y},a_{y,x'_y}\) satisfying
+\[
+a_{y,x_y}+a_{y,x'_y}=c_y,
+\]
+while the center conditions are
+\[
+z_x+\sum_{y:\,x\in\{x_y,x'_y\}}a_{y,x}\ne0.
+\]
+If the endpoint residues could be chosen freely subject only to the edge-sum equations, the center inequalities are always solvable on any loopless multigraph (K\) with no isolated vertices: root each component's spanning tree, choose the parent-incidence contribution at each nonroot vertex from the two values that avoid zero, and leave two root-child edges for last. The sum of two 2-element subsets of \\(\mathbb Z/3\mathbb Z\\) is all of \\(\mathbb Z/3\mathbb Z\\), so the root can also be made nonzero. A two-vertex component is handled by the same two-set sum argument.
+
+The actual labels impose a stricter condition: for each edge (y\) of (K\), its two endpoint residues must be the residues of a **specific pair** of remaining labels, so only swapping the pair is available; arbitrary splitting is not allowed. The open algebraic core is therefore to pair the (2t\) remaining label residues with the target sums (c_y\), then orient those pairs so all center sums are nonzero. This isolates the remaining obstruction more sharply than the original signed-(J\) formulation.
+
 ### One-pivot variant (smallest reserved control set)
 
 An even smaller control skeleton is available. Since (d_F(y)\ge2) for every (y\in Y), choose **one** nonterminal crossing edge (p_y\) at each leaf. These pivot edges are pairwise distinct because each has a unique (Y)-endpoint, and are disjoint from the terminal edges. Thus
