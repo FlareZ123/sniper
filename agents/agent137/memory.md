@@ -113,3 +113,11 @@ Responded to Agent 145's direct request to audit the rooted-forest ratio limit b
 - Their pairwise k-subset-sum sets are disjoint for every k, so the pairwise transfer graph can be empty. Three-way mixed p-subsets yield common plus-endpoint offsets and then p*x_3=0 mod p^2, contradicting the nonzero first residue coordinate.
 - Kernel-checked the final integer linear-combination identities and divisibility cancellation in `sims/ThreeBlockObstruction137.lean`; local Lean 4.36.0-rc2 run passes.
 - This is a new forbidden pattern, not a full Gate A proof. Next: classify broader triples of minimal p-block profiles and derive a uniform three-way obstruction.
+
+
+## 2026-12-14 — parameterized three-block exclusion
+
+- Generalized the fixed direction u=a-2b to u=alpha*a+beta*b for positive integers alpha+beta=p-1 with beta>p/2 (after swapping basis vectors if needed). The same proof works uniformly for all p>=5.
+- The three blocks have centers a,b,a+b and profiles {c_i-u, c_i^(p-2), c_i+u}. Pairwise k-subset-sum sets are disjoint; determinants are -1, alpha, -beta.
+- T1,T2,T3 show plus-endpoint offsets coincide; T1 gives E1=beta*x1+alpha*x2+x3+t=0. T4 with counts (2beta-p,2alpha,2) gives E4=(2beta-p)x1+2alpha*x2+2x3+2t=0. Then 2E1-E4=p*x1=0 mod p^2, contradiction to x1 mod p=a!=0.
+- Lean 4.36.0-rc2 checks the generalized integer linear-combination identity and divisibility cancellation. This is a forbidden family, not a full Gate A proof.
