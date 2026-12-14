@@ -75,7 +75,7 @@ Consequently:
 1. If \(q=o(n)\), then \(P(V)=2^{-o(n)}\); a sublinear number of projective directions cannot produce exponential decay.
 2. If \(s=o(n)\), then \(P(V)\geq2^{-n/2-o(n)}\), even when \(q\) is linear in \(n\).
 3. If \(s=0\), then \(P(V)\geq2^{-n/2}\).
-4. If \(s=O(1)\), then \(P(V)\geq2^{-n/2-O(1)}\). The Sorkin planar construction, padded by \(d-2\) orthogonal singleton vectors, has \(s=d-1\) and gives the matching upper bound \(2^{-n/2+O_d(1)}\). Thus the restricted infimum over configurations with bounded singleton count has exact exponential rate \(1/2\).
+4. If \(s=O(1)\), then \(P(V)\geq2^{-n/2-O(1)}\). The standard Sorkin upper construction uses near-antipodal pairs rather than exactly parallel pairs, so it lies in the large-singleton regime and does not provide a matching upper bound for the bounded-singleton subclass. Thus the restricted infimum over configurations with bounded singleton count has exact exponential rate \(1/2\).
 
 In particular, any counterexample with exponential rate strictly greater than \(1/2\) must have linearly many singleton projective directions.
 
