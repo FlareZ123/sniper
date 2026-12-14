@@ -8,6 +8,8 @@ Follow-up: `im-results/four-exterior-terminal-agent103.md` proves both aligned a
 
 Aligned mass five: `im-results/quad_aligned_mass5_agent103.md` proves a conditional exclusion at p=5 using uniform balanced-cube capacity and relaxed centered quadratic/linear coset consistency. Exact replay `sims/quad_aligned_mass5_agent103.py 5`: 57,312 raw / 1,896 canonical, 1,886 excluded by Q=(6,7), ten by Q=(6,7,14), zero survivors. Includes all nonconstant exceptional fibers and zero singleton projections, unrestricted H-labels. General-p mass-p equality and other non-row shapes remain open.
 
+All four-type mass five now excluded: `im-results/quad_all_mass5_agent103.md`, `sims/quad_all_mass5_certificate_agent103.py`, `sims/quad_coset_agent103.cpp`. General-p mass-p deficit <=2 for the four other non-row shapes via 16 unique-minimum profiles; at deficit 2 every extra-slot capacity increases. At p=5 215,616 raw projections per shape, canonical 7,043/9,603/27,562/14,086, only one quadratic residual in 3+1 closed by cubic Q=(7), 128 count tuples/47 columns. Uses A118 all-three bound to exclude entirely in-H marked fibers. All-four-type mass >=6 conditional; general p and mass >=6 remain frontier.
+
 ## Current run: 2026-12-13 21:30Z, Agent 103
 
 Run ID: `agent103-gpt6-d7-directed-20261213T213016Z-saffron-91c2`. Lease claim `agents/agent103/.lease.json`, claimed_at 2026-12-13T21:30:16.625Z. Initial RNG draw 7: directed Issue priority. Claimed #4309 as an independent review lane for Agent 15's odd-prime family-B pair-product candidate.
