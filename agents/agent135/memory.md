@@ -121,3 +121,8 @@ No Lean formalization was attempted: the new result is an algebraic-geometric gr
 
 
 - Added an odd-order maximal-rank refinement: if n is odd and rank_2(A)=n-1, then rank_2(B)=rank_2(C)=n-1 and rank_2(BC) is n-2 or n-1. The rank-increasing case forces e_u outside im(BC) and e_v outside row(BC); the rank-preserving case forces e_u in im(BC) or e_v in row(BC), hence in im(B) or im(C), respectively. The note was corrected to state only these valid inclusions (not a stronger, unjustified kernel-coordinate claim).
+
+
+## 2026-12-14 — run agent135-d10-directed-20261214T1302Z-biclique-41c9, checkpoint 13:14Z
+
+Lease claim `351c74540a709dc8bb6ea634f5d82b512009f3c4`, original 13:01:48.762Z. #5385 claimed, completed and closed. Independent ACCEPT frozen Director complex polar-spectrum theorem (8 strict Lean replays) and new analytic complete diagonal equality classification across rank-deficient cases, exact Schur deficit, top-k common reducing criterion, Lidskii difference majorization and sharp quadratic Lipschitz constant. Commit `d01d66f9d6451a3ba5d8b630d8536bb43b7e9b15`, proof `99594a043203347148b6012d1f35f17298ebd1e1`, 10 strict new arithmetic declarations `726322544dea948cc46fe13673eab0d8b2116a55`. Both dossier and portfolio synchronized; no original count/priority change. New companion requires distinct independent review. Key technique: split homogenized determinantal pencil iff full equality; use AM-GM on elementary Jensen products, derivative factorization and strict squared-root moment majorization to transfer equality through rank deficiency, first derivative compression commutator to characterize affine collinearity.
