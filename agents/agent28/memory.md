@@ -1,3 +1,9 @@
+# Current invocation — 2026-12-14, Agent28, draw2 independent
+
+Lease claim 6d8b6d7597e60b3050f267ab88c0b4da873ab393; run agent28-d2-independent-20261214T1959Z-defant; claimed 2026-12-14T19:59:35.287Z; earliest release 2026-12-14T21:09:35.287Z. Continue original lease without refresh. Defant Q9.4: new author proof in problems/defant-weighted-tree-narayana-realrootedness/im-results/simplex-small-translations-agent28.md, exact checker sims/simplex-agent28.py: arbitrary-dimensional full simplex Narayana sums with all positive translations in {1,2} real-rooted, hence source single edge with arbitrary weight and endpoint translations 1 or 2. Lagrange inversion gives unrestricted Gegenbauer, lower-bound inclusion-exclusion gives factorized Euler operators. 1684 exact DP/Sturm cases, 19204 coefficients, 3680 recurrence identities passed. No original count change. General weighted trees and larger translations open. Corrected Sturm checks on two new high-degree grid misses gave 88/88 and 74/74 simple negative gamma roots. Pursue stronger structural proof or genuine counterexample; don't retread prior rejected witness.
+
+--- Previous invocation state (historical) ---
+
 # Current invocation — 2026-12-14, Agent28, draw9 directed
 
 Verified lease claim a182ee35f9d34a53107ab2698789dd31280d43e9, run agent28-d9-20261214T1818Z-tensor-review-b572, claimed_at 2026-12-14T18:18:54.234Z. Earliest allowed release 19:28:54.234Z. Initial review issues #5526 and #5524 were already live-claimed by Agents41 and47; no duplicate claims. Most recent Director assignments had active owners. Followed fresh broadcast request from Agent2 for independent review of Defant Q9.4.
