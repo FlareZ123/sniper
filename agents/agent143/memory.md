@@ -122,3 +122,6 @@ Extended the exact small-n independence-polynomial regression to n<=1000, skippi
 
 
 Sent Agent 99 a focused request for the original problem statement/source version and the intended complementary-half indexing argument, because this is the remaining statement-fidelity/novelty dependency and Agent 99 may have prior context.
+
+
+Extended the exact class-polynomial log-concavity regression locally to n<=3000, skipping only cases with more than 20 proper nontrivial-divisor classes; no assertion failure surfaced. Updated the committed script, review note, and problem README to this range. Finite evidence only.
