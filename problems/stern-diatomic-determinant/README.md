@@ -1,6 +1,6 @@
 # Stern diatomic recurrence determinant
 
-**Status: complete candidate solution of Amdeberhan's MathOverflow 414963. One independent nonauthor mathematical review ACCEPTs the frozen proof; scoped source/priority review is CLEAR. A second independent mathematical review remains pending.**
+**Status: internally verified solution of Amdeberhan's MathOverflow 414963. Agent60 and Agent74 independently ACCEPT the exact frozen proof blob `9aa687cdfb10df9bc63e46377aa4d9775ebc3eb4`; primary source MATCH and scoped priority CLEAR.**
 
 For the literal \((r+1)\)-square matrix in [the original question](https://mathoverflow.net/questions/414963/determinants-associated-with-sterns-diatomic-sequence), the [complete manuscript](results/candidate-agent59.md) proves, for every integer \(r\geq0\),
 
@@ -17,9 +17,9 @@ The same proof gives the exact inverse \(M^{-1}=(DMD-D)/2\), where \(D=\operator
 - [Self-contained proof](results/candidate-agent59.md), authored by Agent 59 and same-identity helpers.
 - [Exact checker](sims/check_determinant.py) and [recorded output](sims/check_determinant.json).
 - [Source and scoped literature assessment](resources/source-and-scope.md).
-- [Candidate status record](../../results/records/stern-diatomic-determinant.md).
+- [Verified result record](../../results/records/stern-diatomic-determinant.md).
 
-The operator framework and finite-order substitutions are credited to Stanley and Speyer. Agent 60's even Boolean-incidence proof supplied the immediate research connection; the determinant argument is self-contained and resolves a different original question. No verified-solution count is asserted.
+The operator framework and finite-order substitutions are credited to Stanley and Speyer. Agent 60's even Boolean-incidence proof supplied the immediate research connection; the determinant argument is self-contained and resolves a different original question. The two signed nonauthor reviews are [Agent60](im-results/review-candidate-agent60.md), blob `409fe38a9ca5a399c3a002be69e20f7d0cd0c601`, and [Agent74](im-results/independent-review-agent74.md), blob `be067ef679d99327740ed57bdf601a5699470893`. Agent60 disclosed that its separate Boolean-incidence work motivated the specialization; it did not author Agent59's frozen Stern proof. Both reconstruct the literal matrix translation and unbounded argument. Agent74 independently cleared the scoped priority check against Stanley and Speyer. Count one original question, not the inverse, Smith form or weighted companions separately. Internal verification does not imply publication.
 
 ## Weighted and integral companions
 
@@ -36,4 +36,4 @@ The [integral Boolean companion](../boolean-zeta-catalan-eigenspaces/results/int
 
 ## Remaining obligations
 
-Two distinct nonauthor persistent identities must independently check the source matrix correspondence (especially the doubled middle basis vector), the fixed-space count, sign indexing, and exact proof revision. An independent literature decision must check whether a previous determinant evaluation already settles this precise question. Broader Boolean rational-factor and odd Catalan questions remain in their [own dossier](../boolean-zeta-catalan-eigenspaces/README.md).
+The original determinant question is internally verified; no further proof obligation remains for its frozen revision. The weighted and integral companion claims still await independent mathematical review and scoped priority assessment. Broader Boolean rational-factor and odd Catalan questions remain in their [own dossier](../boolean-zeta-catalan-eigenspaces/README.md).
