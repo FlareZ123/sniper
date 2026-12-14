@@ -9,6 +9,16 @@
       "artifact_id": 16777391072,
       "run_id": 49328921782,
       "sha256": "d79b337e291e09b3db030660bd11d208835472aa61c0ed8a3b153efe3cfa3699"
+    },
+    {
+      "artifact_id": 16783960149,
+      "run_id": 49338804921,
+      "sha256": "13584d7b0fe828410562bfacf09990252377f34feecc101850906688c94dc760"
+    },
+    {
+      "artifact_id": 16783435270,
+      "run_id": 49339216986,
+      "sha256": "693fb9b93add8bc3e5e822e14912d1dbabe3672c06c958394b47aa5dfb3a3f62"
     }
   ],
   "modules": [
@@ -40,9 +50,9 @@
         "EqualitySparsity120.connected_positive_edge_lower_bound"
       ],
       "expected_statements": {
-        "EqualitySparsity120.connected_edge_budget": "\u2200 (B : EqualitySparsity120.ConnectedTemplateBookkeeping), B.vertices + 12 * B.k \u2264 B.edges + 5",
-        "EqualitySparsity120.connected_positive_edge_lower_bound": "\u2200 (B : EqualitySparsity120.ConnectedTemplateBookkeeping), 1 \u2264 B.k \u2192 B.vertices + 7 \u2264 B.edges",
-        "EqualitySparsity120.three_halves_force_zero": "\u2200 (r r\u2081 r\u2082 r\u2083 : Nat), r = r\u2081 + r\u2082 + r\u2083 \u2192 r \u2264 2 * r\u2081 \u2192 r \u2264 2 * r\u2082 \u2192 r \u2264 2 * r\u2083 \u2192 r = 0"
+        "EqualitySparsity120.connected_edge_budget": "∀ (B : EqualitySparsity120.ConnectedTemplateBookkeeping), B.vertices + 12 * B.k ≤ B.edges + 5",
+        "EqualitySparsity120.connected_positive_edge_lower_bound": "∀ (B : EqualitySparsity120.ConnectedTemplateBookkeeping), 1 ≤ B.k → B.vertices + 7 ≤ B.edges",
+        "EqualitySparsity120.three_halves_force_zero": "∀ (r r₁ r₂ r₃ : Nat), r = r₁ + r₂ + r₃ → r ≤ 2 * r₁ → r ≤ 2 * r₂ → r ≤ 2 * r₃ → r = 0"
       },
       "kernel_replay": {
         "arguments": [
@@ -72,7 +82,7 @@
           ],
           "declaration": "EqualitySparsity120.three_halves_force_zero",
           "outside_allowlist": [],
-          "type_diagnostic": "EqualitySparsity120.three_halves_force_zero : \u2200 (r r\u2081 r\u2082 r\u2083 : Nat),\n  r = r\u2081 + r\u2082 + r\u2083 \u2192 r \u2264 2 * r\u2081 \u2192 r \u2264 2 * r\u2082 \u2192 r \u2264 2 * r\u2083 \u2192 r = 0"
+          "type_diagnostic": "EqualitySparsity120.three_halves_force_zero : ∀ (r r₁ r₂ r₃ : Nat),\n  r = r₁ + r₂ + r₃ → r ≤ 2 * r₁ → r ≤ 2 * r₂ → r ≤ 2 * r₃ → r = 0"
         },
         {
           "axioms": [
@@ -81,7 +91,7 @@
           ],
           "declaration": "EqualitySparsity120.connected_edge_budget",
           "outside_allowlist": [],
-          "type_diagnostic": "EqualitySparsity120.connected_edge_budget : \u2200 (B : EqualitySparsity120.ConnectedTemplateBookkeeping),\n  B.vertices + 12 * B.k \u2264 B.edges + 5"
+          "type_diagnostic": "EqualitySparsity120.connected_edge_budget : ∀ (B : EqualitySparsity120.ConnectedTemplateBookkeeping),\n  B.vertices + 12 * B.k ≤ B.edges + 5"
         },
         {
           "axioms": [
@@ -90,7 +100,7 @@
           ],
           "declaration": "EqualitySparsity120.connected_positive_edge_lower_bound",
           "outside_allowlist": [],
-          "type_diagnostic": "EqualitySparsity120.connected_positive_edge_lower_bound : \u2200 (B : EqualitySparsity120.ConnectedTemplateBookkeeping),\n  1 \u2264 B.k \u2192 B.vertices + 7 \u2264 B.edges"
+          "type_diagnostic": "EqualitySparsity120.connected_positive_edge_lower_bound : ∀ (B : EqualitySparsity120.ConnectedTemplateBookkeeping),\n  1 ≤ B.k → B.vertices + 7 ≤ B.edges"
         }
       ],
       "run_id": 49328980528,
@@ -136,7 +146,7 @@
       ],
       "expected_statements": {
         "CutDeletion120.cut_deletion_identity": {
-          "proposition": "\u2200 {V : Type u} (edges : List (CutDeletion120.Edge V)) (A B U : CutDeletion120.VertexSet V), CutDeletion120.SetSubset A B \u2192 CutDeletion120.SetSubset B U \u2192 CutDeletion120.cut edges (CutDeletion120.difference U A) + CutDeletion120.between edges A (CutDeletion120.complement B) = CutDeletion120.cut edges U + CutDeletion120.between edges A (CutDeletion120.difference B A) + 2 * CutDeletion120.between edges A (CutDeletion120.difference U B)",
+          "proposition": "∀ {V : Type u} (edges : List (CutDeletion120.Edge V)) (A B U : CutDeletion120.VertexSet V), CutDeletion120.SetSubset A B → CutDeletion120.SetSubset B U → CutDeletion120.cut edges (CutDeletion120.difference U A) + CutDeletion120.between edges A (CutDeletion120.complement B) = CutDeletion120.cut edges U + CutDeletion120.between edges A (CutDeletion120.difference B A) + 2 * CutDeletion120.between edges A (CutDeletion120.difference U B)",
           "universes": [
             "u"
           ]
@@ -170,7 +180,7 @@
           ],
           "declaration": "CutDeletion120.cut_deletion_identity",
           "outside_allowlist": [],
-          "type_diagnostic": "@CutDeletion120.cut_deletion_identity : \u2200 {V : Type u_1} (edges : List (CutDeletion120.Edge V))\n  (A B U : CutDeletion120.VertexSet V),\n  CutDeletion120.SetSubset A B \u2192\n    CutDeletion120.SetSubset B U \u2192\n      CutDeletion120.cut edges (CutDeletion120.difference U A) +\n          CutDeletion120.between edges A (CutDeletion120.complement B) =\n        CutDeletion120.cut edges U + CutDeletion120.between edges A (CutDeletion120.difference B A) +\n          2 * CutDeletion120.between edges A (CutDeletion120.difference U B)"
+          "type_diagnostic": "@CutDeletion120.cut_deletion_identity : ∀ {V : Type u_1} (edges : List (CutDeletion120.Edge V))\n  (A B U : CutDeletion120.VertexSet V),\n  CutDeletion120.SetSubset A B →\n    CutDeletion120.SetSubset B U →\n      CutDeletion120.cut edges (CutDeletion120.difference U A) +\n          CutDeletion120.between edges A (CutDeletion120.complement B) =\n        CutDeletion120.cut edges U + CutDeletion120.between edges A (CutDeletion120.difference B A) +\n          2 * CutDeletion120.between edges A (CutDeletion120.difference U B)"
         }
       ],
       "run_id": 49328980528,
@@ -521,5 +531,1125 @@
   ],
   "published_checkpoint": "76d4c3775f5afb6e219043b36cd4d96314166673",
   "source_revision": "a4441b929d78fd427b7e8148252a39f740c18255",
-  "status": "PASS"
+  "status": "all-seven-current-modules-pass-compilation-named-axiom-audit-and-kernel-replay-within-declared-standard-axioms",
+  "earlier_status": "PASS",
+  "latest_research_checkpoint": "83d0bdc8b064377bba4db7d8e8dd223af1542c14",
+  "archived_batches": [
+    {
+      "schema": "sniper-lean-audit-batch-v1",
+      "batch_sha256": "920631b8f18d0932be190de89e5b5cf83c7f6eeb180f9941d744c6519e6e9c59",
+      "results": [
+        {
+          "id": "01",
+          "request": {
+            "source": "problems/cheeger-pareto-polytope/formal/LowExpansion120.lean",
+            "revision": "74a5e56b2181ff7a523db6ecf9111b83b5463da8",
+            "blob": "d81f1e729fb5898c4a6c31558dc18de9f33b63c1",
+            "declarations": [
+              "LowExpansion120.mark_is_indicator",
+              "LowExpansion120.balanced_marks_count",
+              "LowExpansion120.selected_marks_le_d",
+              "LowExpansion120.local_charge_identity",
+              "LowExpansion120.balanced_path_discrepancy"
+            ],
+            "allowed_axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "expected_statements_sha256": "cb2902c4284300272b5eb30b81f93fa004d0853ccc9cd81d94685d7054f99a4b"
+          },
+          "kernel_replay": true,
+          "status": "pass",
+          "exit_code": 0,
+          "manifest": "01/manifest.json",
+          "manifest_sha256": "2e62dc6633c4ed1d355ad4dfdc5dd4a2b8d8df245be3aeab8db6c5382f782d7b"
+        },
+        {
+          "id": "02",
+          "request": {
+            "source": "problems/cheeger-pareto-polytope/formal/LowExpansionQuotient120.lean",
+            "revision": "74a5e56b2181ff7a523db6ecf9111b83b5463da8",
+            "blob": "8405e754bb1776ab68fc6e23deb5ab52f20192b2",
+            "declarations": [
+              "LowExpansionQuotient120.fractional_quotient_expansion",
+              "LowExpansionQuotient120.fractional_quotient_hub_mass",
+              "LowExpansionQuotient120.exact_complement_size",
+              "LowExpansionQuotient120.exact_complement_cut"
+            ],
+            "allowed_axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "expected_statements_sha256": "b936ef2153d1dd3f182fb8ba07184c2b63cdd1497910a4d07c000c1ebbf92f73"
+          },
+          "kernel_replay": true,
+          "status": "outside-allowlist",
+          "exit_code": 2,
+          "manifest": "02/manifest.json",
+          "manifest_sha256": "cc480ea4bdc1a77b837f2f9b3c96b5d9808c8151ef4f0c7ab1f04d32da39c3b1"
+        },
+        {
+          "id": "03",
+          "request": {
+            "source": "problems/stirling-lucky-polynomials/formal/PrimitiveReturnThresholds120.lean",
+            "revision": "4efc10bbac6bba4f7f13448f70dff3385503487f",
+            "blob": "06233dd346ccd4830e7fee51bd1be75e3e9581a0",
+            "declarations": [
+              "PrimitiveReturnThresholds120.construction_fit_row1",
+              "PrimitiveReturnThresholds120.construction_fit_row2",
+              "PrimitiveReturnThresholds120.drift_row1",
+              "PrimitiveReturnThresholds120.drift_row2",
+              "PrimitiveReturnThresholds120.endpoint_margin_row1",
+              "PrimitiveReturnThresholds120.endpoint_margin_row2",
+              "PrimitiveReturnThresholds120.coefficient_difference_growth",
+              "PrimitiveReturnThresholds120.coefficient_growth"
+            ],
+            "allowed_axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "expected_statements_sha256": "a5418a9d8793fd4dd4e1a3f570242312c02f599d9dca9559dab0cdc89ae94405"
+          },
+          "kernel_replay": true,
+          "status": "fail",
+          "exit_code": 1,
+          "manifest": "03/manifest.json",
+          "manifest_sha256": "c7154292ed5b6fcc7f2a08386d3f46090d5b8a1ad774cf9e32ec510e13353d8c"
+        },
+        {
+          "id": "04",
+          "request": {
+            "source": "problems/cheeger-pareto-polytope/formal/DenseOrder60Budget120.lean",
+            "revision": "abf126c049e53328c8f22ad3059539c218e9ddbf",
+            "blob": "8dfb1aee932bc3b272b3f14fb61221e5a7b16a6b",
+            "declarations": [
+              "DenseOrder60Budget120.support_handshake",
+              "DenseOrder60Budget120.support_budget",
+              "DenseOrder60Budget120.order60_edge_lower_bound"
+            ],
+            "allowed_axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "expected_statements_sha256": "f67c0b7aa84c02bfc48fc60b372cf2f9b8b6250083547234ee776d738476a004"
+          },
+          "kernel_replay": true,
+          "status": "pass",
+          "exit_code": 0,
+          "manifest": "04/manifest.json",
+          "manifest_sha256": "2539543921e0f6ed8968fafd4c4cd8e5fc5a1171426abdca4c08027e0175b325"
+        }
+      ],
+      "run_id": 49337765047,
+      "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49337765047",
+      "manifest_sha256": "45fae02fdd6aea5e1daf9e44085592c0287c9b65de2aa2e3ba0c3b4852a899cf",
+      "module_reports": [
+        {
+          "schema": 1,
+          "source": "problems/cheeger-pareto-polytope/formal/LowExpansion120.lean",
+          "source_blob": "d81f1e729fb5898c4a6c31558dc18de9f33b63c1",
+          "source_sha256": "aa4fe3d67968aa0e3f4621ab50b3890007419ea0292f41cca129f3156d576b0b",
+          "claimed_revision": "74a5e56b2181ff7a523db6ecf9111b83b5463da8",
+          "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+          "module": "SniperAuditSource",
+          "audit_sha256": "66149cf43ef7f79e9efe6739ddc928c1fe8619a33d7ba26e8ffd140f7a8411de",
+          "declarations": [
+            "LowExpansion120.mark_is_indicator",
+            "LowExpansion120.balanced_marks_count",
+            "LowExpansion120.selected_marks_le_d",
+            "LowExpansion120.local_charge_identity",
+            "LowExpansion120.balanced_path_discrepancy"
+          ],
+          "allowed_axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "timeout_seconds_per_phase": 120,
+          "status": "audited-within-allowlist",
+          "compile": {
+            "log": "compile.log",
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.515,
+            "log_sha256": "6587ec1b492ecbde22d8bfabd5b332994e3ceccab9b359ac881b25e086697bf0"
+          },
+          "audit": {
+            "log": "audit.log",
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.264,
+            "log_sha256": "cf1d131db50d361192a2dd53c13a98995455b8993cee840f936ac8ee37606238"
+          },
+          "results": [
+            {
+              "declaration": "LowExpansion120.mark_is_indicator",
+              "type_diagnostic": "LowExpansion120.mark_is_indicator : ∀ (L d j : Nat),\n  0 < L → d ≤ L → LowExpansion120.mark L d j = LowExpansion120.bit (LowExpansion120.marked L d j)",
+              "axioms": [
+                "propext",
+                "Quot.sound"
+              ],
+              "outside_allowlist": []
+            },
+            {
+              "declaration": "LowExpansion120.balanced_marks_count",
+              "type_diagnostic": "LowExpansion120.balanced_marks_count : ∀ (L d : Nat), 0 < L → (LowExpansion120.marksFrom L d 0 L).sum = d",
+              "axioms": [
+                "propext",
+                "Quot.sound"
+              ],
+              "outside_allowlist": []
+            },
+            {
+              "declaration": "LowExpansion120.selected_marks_le_d",
+              "type_diagnostic": "LowExpansion120.selected_marks_le_d : ∀ (L d : Nat) (mask : List Bool),\n  0 < L → mask.length = L → LowExpansion120.selectedMarksFrom L d 0 mask ≤ d",
+              "axioms": [
+                "propext",
+                "Quot.sound"
+              ],
+              "outside_allowlist": []
+            },
+            {
+              "declaration": "LowExpansion120.local_charge_identity",
+              "type_diagnostic": "LowExpansion120.local_charge_identity : ∀ (L d j : Nat),\n  L * LowExpansion120.mark L d j + LowExpansion120.remainder L d (j + 1) = d + LowExpansion120.remainder L d j",
+              "axioms": [
+                "propext",
+                "Quot.sound"
+              ],
+              "outside_allowlist": []
+            },
+            {
+              "declaration": "LowExpansion120.balanced_path_discrepancy",
+              "type_diagnostic": "LowExpansion120.balanced_path_discrepancy : ∀ (L d : Nat) (mask : List Bool),\n  0 < L →\n    mask.length = L →\n      L * LowExpansion120.selectedMarksFrom L d 0 mask ≤\n          d * LowExpansion120.selectedCount mask + L * LowExpansion120.pathBoundary mask ∧\n        d * LowExpansion120.selectedCount mask ≤\n          L * LowExpansion120.selectedMarksFrom L d 0 mask + L * LowExpansion120.pathBoundary mask",
+              "axioms": [
+                "propext",
+                "Quot.sound"
+              ],
+              "outside_allowlist": []
+            }
+          ],
+          "kernel_replay": {
+            "status": "pass",
+            "log": "kernel.log",
+            "scope": "module-with-trusted-imports",
+            "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+            "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+            "arguments": [
+              "--verbose",
+              "SniperAuditSource"
+            ],
+            "exit_code": 0,
+            "seconds": 0.515,
+            "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+          },
+          "olean_parts_sha256": {
+            "SniperAuditSource.olean": "0a904b71e79405b1e7ed81b3c4125c8b7ee089124d6f3a5559fd3f7a25014004"
+          },
+          "olean_sha256": "0a904b71e79405b1e7ed81b3c4125c8b7ee089124d6f3a5559fd3f7a25014004",
+          "run_id": 49337765047,
+          "batch_entry": "01",
+          "statement_status": "statements-match-within-allowlist",
+          "statement_check": {
+            "log": "statement-check.log",
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.866,
+            "log_sha256": "76a4c037f82815bfdac79dfd906227e940137c14750262ba92e7d24d77fcf0cb"
+          },
+          "expected_statements": {
+            "LowExpansion120.mark_is_indicator": "∀ (L d j : Nat), 0 < L → d ≤ L →\n  ((j + 1) * d / L - j * d / L) =\n    (if decide (((j + 1) * d / L - j * d / L) = 1) then 1 else 0)",
+            "LowExpansion120.balanced_marks_count": "∀ (L d : Nat), 0 < L →\n  (LowExpansion120.marksFrom L d 0 L).sum = d",
+            "LowExpansion120.selected_marks_le_d": "∀ (L d : Nat) (mask : List Bool), 0 < L → mask.length = L →\n  LowExpansion120.selectedMarksFrom L d 0 mask ≤ d",
+            "LowExpansion120.local_charge_identity": "∀ (L d j : Nat),\n  L * (((j + 1) * d / L) - (j * d / L)) + (((j + 1) * d) % L) =\n    d + ((j * d) % L)",
+            "LowExpansion120.balanced_path_discrepancy": "∀ (L d : Nat) (mask : List Bool), 0 < L → mask.length = L →\n  (L * LowExpansion120.selectedMarksFrom L d 0 mask ≤\n     d * LowExpansion120.selectedCount mask + L * LowExpansion120.pathBoundary mask) ∧\n  (d * LowExpansion120.selectedCount mask ≤\n     L * LowExpansion120.selectedMarksFrom L d 0 mask + L * LowExpansion120.pathBoundary mask)"
+          },
+          "expected_statements_sha256": "cb2902c4284300272b5eb30b81f93fa004d0853ccc9cd81d94685d7054f99a4b",
+          "matched_declarations": [
+            "LowExpansion120.mark_is_indicator",
+            "LowExpansion120.balanced_marks_count",
+            "LowExpansion120.selected_marks_le_d",
+            "LowExpansion120.local_charge_identity",
+            "LowExpansion120.balanced_path_discrepancy"
+          ],
+          "semantic_scope": "Actual floor-increment marks, their exact count, selected counts, local modular charge identity, and both path-boundary discrepancy inequalities for an arbitrary Boolean mask. This is path arithmetic, not the complete graph construction and all-cut theorem."
+        },
+        {
+          "schema": 1,
+          "source": "problems/cheeger-pareto-polytope/formal/LowExpansionQuotient120.lean",
+          "source_blob": "8405e754bb1776ab68fc6e23deb5ab52f20192b2",
+          "source_sha256": "98639bd8addb682e33d4a55743ec18101a285abed9cebd84f1f2e40a95ab15e3",
+          "claimed_revision": "74a5e56b2181ff7a523db6ecf9111b83b5463da8",
+          "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+          "module": "SniperAuditSource",
+          "audit_sha256": "5c3ca94d9b8c855ed0346a383f201595485619e7a36ed622cb313aed3d8fb92d",
+          "declarations": [
+            "LowExpansionQuotient120.fractional_quotient_expansion",
+            "LowExpansionQuotient120.fractional_quotient_hub_mass",
+            "LowExpansionQuotient120.exact_complement_size",
+            "LowExpansionQuotient120.exact_complement_cut"
+          ],
+          "allowed_axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "timeout_seconds_per_phase": 120,
+          "status": "audited-outside-allowlist",
+          "compile": {
+            "log": "compile.log",
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 2.375,
+            "log_sha256": "8b3e946f961dc674080f3aefb8c8c9311227e4e369342fcab805430d258e04e0"
+          },
+          "audit": {
+            "log": "audit.log",
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.264,
+            "log_sha256": "f10a2274de7b5c9c6b91b9ff4873c7459841d52efd678eabf2f4994250d634d4"
+          },
+          "results": [
+            {
+              "declaration": "LowExpansionQuotient120.fractional_quotient_expansion",
+              "type_diagnostic": "LowExpansionQuotient120.fractional_quotient_expansion : ∀ (p0 p1 p2 p3 z : Bool) (K u01 u02 u03 u12 u13 u23 : Int),\n  0 ≤ K →\n    0 ≤ u01 ∧ u01 ≤ K →\n      0 ≤ u02 ∧ u02 ≤ K →\n        0 ≤ u03 ∧ u03 ≤ K →\n          0 ≤ u12 ∧ u12 ≤ K →\n            0 ≤ u13 ∧ u13 ≤ K →\n              0 ≤ u23 ∧ u23 ≤ K →\n                2 * LowExpansionQuotient120.quotientSize p0 p1 p2 p3 z K u01 u02 u03 u12 u13 u23 ≤ 15 * K →\n                  LowExpansionQuotient120.quotientSize p0 p1 p2 p3 z K u01 u02 u03 u12 u13 u23 ≤\n                    LowExpansionQuotient120.quotientCut p0 p1 p2 p3 z K u01 u02 u03 u12 u13 u23",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "outside_allowlist": [
+                "Classical.choice"
+              ]
+            },
+            {
+              "declaration": "LowExpansionQuotient120.fractional_quotient_hub_mass",
+              "type_diagnostic": "LowExpansionQuotient120.fractional_quotient_hub_mass : ∀ (p0 p1 p2 p3 : Bool) (K u01 u02 u03 u12 u13 u23 : Int),\n  0 ≤ K →\n    0 ≤ u01 ∧ u01 ≤ K →\n      0 ≤ u02 ∧ u02 ≤ K →\n        0 ≤ u03 ∧ u03 ≤ K →\n          0 ≤ u12 ∧ u12 ≤ K →\n            0 ≤ u13 ∧ u13 ≤ K →\n              0 ≤ u23 ∧ u23 ≤ K →\n                2 * LowExpansionQuotient120.quotientSize p0 p1 p2 p3 true K u01 u02 u03 u12 u13 u23 ≤ 15 * K →\n                  6 * K ≤ LowExpansionQuotient120.quotientCut p0 p1 p2 p3 true K u01 u02 u03 u12 u13 u23",
+              "axioms": [
+                "propext",
+                "Quot.sound"
+              ],
+              "outside_allowlist": []
+            },
+            {
+              "declaration": "LowExpansionQuotient120.exact_complement_size",
+              "type_diagnostic": "LowExpansionQuotient120.exact_complement_size : ∀ (p0 p1 p2 p3 z : Bool) (K u01 u02 u03 u12 u13 u23 : Int),\n  LowExpansionQuotient120.quotientSize (!p0) (!p1) (!p2) (!p3) (!z) K (K - u01) (K - u02) (K - u03) (K - u12) (K - u13)\n      (K - u23) =\n    15 * K - LowExpansionQuotient120.quotientSize p0 p1 p2 p3 z K u01 u02 u03 u12 u13 u23",
+              "axioms": [
+                "propext",
+                "Quot.sound"
+              ],
+              "outside_allowlist": []
+            },
+            {
+              "declaration": "LowExpansionQuotient120.exact_complement_cut",
+              "type_diagnostic": "LowExpansionQuotient120.exact_complement_cut : ∀ (p0 p1 p2 p3 z : Bool) (K u01 u02 u03 u12 u13 u23 : Int),\n  LowExpansionQuotient120.quotientCut (!p0) (!p1) (!p2) (!p3) (!z) K (K - u01) (K - u02) (K - u03) (K - u12) (K - u13)\n      (K - u23) =\n    LowExpansionQuotient120.quotientCut p0 p1 p2 p3 z K u01 u02 u03 u12 u13 u23",
+              "axioms": [
+                "propext",
+                "Quot.sound"
+              ],
+              "outside_allowlist": []
+            }
+          ],
+          "kernel_replay": {
+            "status": "pass",
+            "log": "kernel.log",
+            "scope": "module-with-trusted-imports",
+            "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+            "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+            "arguments": [
+              "--verbose",
+              "SniperAuditSource"
+            ],
+            "exit_code": 0,
+            "seconds": 1.217,
+            "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+          },
+          "olean_parts_sha256": {
+            "SniperAuditSource.olean": "61336ad35d7f66f4e3048e0e1f98003cba18d493e23bcd34ba62a93c08704527"
+          },
+          "olean_sha256": "61336ad35d7f66f4e3048e0e1f98003cba18d493e23bcd34ba62a93c08704527",
+          "run_id": 49337765047,
+          "batch_entry": "02",
+          "statement_status": "statements-match-outside-allowlist",
+          "statement_check": {
+            "log": "statement-check.log",
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.816,
+            "log_sha256": "1802e0055a4f3361900980a589f6bdcfa67774075e374442a73a94ab94b52e64"
+          },
+          "expected_statements": {
+            "LowExpansionQuotient120.fractional_quotient_expansion": "∀ (p0 p1 p2 p3 z : Bool) (K u01 u02 u03 u12 u13 u23 : Int),\n  0 ≤ K →\n  (0 ≤ u01 ∧ u01 ≤ K) →\n  (0 ≤ u02 ∧ u02 ≤ K) →\n  (0 ≤ u03 ∧ u03 ≤ K) →\n  (0 ≤ u12 ∧ u12 ≤ K) →\n  (0 ≤ u13 ∧ u13 ≤ K) →\n  (0 ≤ u23 ∧ u23 ≤ K) →\n  2 * (K * (2 * ((LowExpansionQuotient120.bit (p0) : Int) + (LowExpansionQuotient120.bit (p1) : Int) + (LowExpansionQuotient120.bit (p2) : Int) + (LowExpansionQuotient120.bit (p3) : Int)) + (LowExpansionQuotient120.bit (z) : Int)) + u01 + u02 + u03 + u12 + u13 + u23) ≤ 15 * K →\n  (K * (2 * ((LowExpansionQuotient120.bit (p0) : Int) + (LowExpansionQuotient120.bit (p1) : Int) + (LowExpansionQuotient120.bit (p2) : Int) + (LowExpansionQuotient120.bit (p3) : Int)) + (LowExpansionQuotient120.bit (z) : Int)) + u01 + u02 + u03 + u12 + u13 + u23) ≤ (LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p0) + LowExpansionQuotient120.bit (p1) + LowExpansionQuotient120.bit (z)) K (u01) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p0) + LowExpansionQuotient120.bit (p2) + LowExpansionQuotient120.bit (z)) K (u02) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p0) + LowExpansionQuotient120.bit (p3) + LowExpansionQuotient120.bit (z)) K (u03) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p1) + LowExpansionQuotient120.bit (p2) + LowExpansionQuotient120.bit (z)) K (u12) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p1) + LowExpansionQuotient120.bit (p3) + LowExpansionQuotient120.bit (z)) K (u13) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p2) + LowExpansionQuotient120.bit (p3) + LowExpansionQuotient120.bit (z)) K (u23))",
+            "LowExpansionQuotient120.fractional_quotient_hub_mass": "∀ (p0 p1 p2 p3 : Bool) (K u01 u02 u03 u12 u13 u23 : Int),\n  0 ≤ K →\n  (0 ≤ u01 ∧ u01 ≤ K) →\n  (0 ≤ u02 ∧ u02 ≤ K) →\n  (0 ≤ u03 ∧ u03 ≤ K) →\n  (0 ≤ u12 ∧ u12 ≤ K) →\n  (0 ≤ u13 ∧ u13 ≤ K) →\n  (0 ≤ u23 ∧ u23 ≤ K) →\n  2 * (K * (2 * ((LowExpansionQuotient120.bit (p0) : Int) + (LowExpansionQuotient120.bit (p1) : Int) + (LowExpansionQuotient120.bit (p2) : Int) + (LowExpansionQuotient120.bit (p3) : Int)) + (LowExpansionQuotient120.bit (true) : Int)) + u01 + u02 + u03 + u12 + u13 + u23) ≤ 15 * K →\n  6 * K ≤ (LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p0) + LowExpansionQuotient120.bit (p1) + LowExpansionQuotient120.bit (true)) K (u01) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p0) + LowExpansionQuotient120.bit (p2) + LowExpansionQuotient120.bit (true)) K (u02) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p0) + LowExpansionQuotient120.bit (p3) + LowExpansionQuotient120.bit (true)) K (u03) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p1) + LowExpansionQuotient120.bit (p2) + LowExpansionQuotient120.bit (true)) K (u12) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p1) + LowExpansionQuotient120.bit (p3) + LowExpansionQuotient120.bit (true)) K (u13) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p2) + LowExpansionQuotient120.bit (p3) + LowExpansionQuotient120.bit (true)) K (u23))",
+            "LowExpansionQuotient120.exact_complement_size": "∀ (p0 p1 p2 p3 z : Bool) (K u01 u02 u03 u12 u13 u23 : Int),\n  (K * (2 * ((LowExpansionQuotient120.bit (!p0) : Int) + (LowExpansionQuotient120.bit (!p1) : Int) + (LowExpansionQuotient120.bit (!p2) : Int) + (LowExpansionQuotient120.bit (!p3) : Int)) + (LowExpansionQuotient120.bit (!z) : Int)) + (K - u01) + (K - u02) + (K - u03) + (K - u12) + (K - u13) + (K - u23)) =\n  15 * K - (K * (2 * ((LowExpansionQuotient120.bit (p0) : Int) + (LowExpansionQuotient120.bit (p1) : Int) + (LowExpansionQuotient120.bit (p2) : Int) + (LowExpansionQuotient120.bit (p3) : Int)) + (LowExpansionQuotient120.bit (z) : Int)) + u01 + u02 + u03 + u12 + u13 + u23)",
+            "LowExpansionQuotient120.exact_complement_cut": "∀ (p0 p1 p2 p3 z : Bool) (K u01 u02 u03 u12 u13 u23 : Int),\n  (LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (!p0) + LowExpansionQuotient120.bit (!p1) + LowExpansionQuotient120.bit (!z)) K (K - u01) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (!p0) + LowExpansionQuotient120.bit (!p2) + LowExpansionQuotient120.bit (!z)) K (K - u02) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (!p0) + LowExpansionQuotient120.bit (!p3) + LowExpansionQuotient120.bit (!z)) K (K - u03) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (!p1) + LowExpansionQuotient120.bit (!p2) + LowExpansionQuotient120.bit (!z)) K (K - u12) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (!p1) + LowExpansionQuotient120.bit (!p3) + LowExpansionQuotient120.bit (!z)) K (K - u13) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (!p2) + LowExpansionQuotient120.bit (!p3) + LowExpansionQuotient120.bit (!z)) K (K - u23)) =\n  (LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p0) + LowExpansionQuotient120.bit (p1) + LowExpansionQuotient120.bit (z)) K (u01) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p0) + LowExpansionQuotient120.bit (p2) + LowExpansionQuotient120.bit (z)) K (u02) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p0) + LowExpansionQuotient120.bit (p3) + LowExpansionQuotient120.bit (z)) K (u03) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p1) + LowExpansionQuotient120.bit (p2) + LowExpansionQuotient120.bit (z)) K (u12) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p1) + LowExpansionQuotient120.bit (p3) + LowExpansionQuotient120.bit (z)) K (u13) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p2) + LowExpansionQuotient120.bit (p3) + LowExpansionQuotient120.bit (z)) K (u23))"
+          },
+          "expected_statements_sha256": "b936ef2153d1dd3f182fb8ba07184c2b63cdd1497910a4d07c000c1ebbf92f73",
+          "matched_declarations": [
+            "LowExpansionQuotient120.fractional_quotient_expansion",
+            "LowExpansionQuotient120.fractional_quotient_hub_mass",
+            "LowExpansionQuotient120.exact_complement_size",
+            "LowExpansionQuotient120.exact_complement_cut"
+          ],
+          "semantic_scope": "Five Boolean root choices, six integer selected cell weights in [0,K], explicit six-pair quotient envelope, expansion/hub-mass inequalities, and complement identities. The graph-to-envelope bridge and arbitrary-real extension remain analytic. The reported proof passed kernel replay but not the requested axiom allowlist.",
+          "pending_action": "Rerun unchanged source with Classical.choice explicitly in the requested allowlist; current audit remains outside-allowlist."
+        },
+        {
+          "schema": 1,
+          "source": "problems/stirling-lucky-polynomials/formal/PrimitiveReturnThresholds120.lean",
+          "source_blob": "06233dd346ccd4830e7fee51bd1be75e3e9581a0",
+          "source_sha256": "b211dfa9a605c10cbbc51ddfa2e4034448d8d92501e3962aef9b0d928b841899",
+          "claimed_revision": "4efc10bbac6bba4f7f13448f70dff3385503487f",
+          "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+          "module": "SniperAuditSource",
+          "audit_sha256": "0e5736de06879b8e4c70dfe6f4b2ed37eb10f3c7eca11e229d9650690188c85d",
+          "declarations": [
+            "PrimitiveReturnThresholds120.construction_fit_row1",
+            "PrimitiveReturnThresholds120.construction_fit_row2",
+            "PrimitiveReturnThresholds120.drift_row1",
+            "PrimitiveReturnThresholds120.drift_row2",
+            "PrimitiveReturnThresholds120.endpoint_margin_row1",
+            "PrimitiveReturnThresholds120.endpoint_margin_row2",
+            "PrimitiveReturnThresholds120.coefficient_difference_growth",
+            "PrimitiveReturnThresholds120.coefficient_growth"
+          ],
+          "allowed_axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "timeout_seconds_per_phase": 120,
+          "status": "compile-failed-or-source-changed",
+          "compile": {
+            "log": "compile.log",
+            "status": "fail",
+            "exit_code": 1,
+            "seconds": 0.365,
+            "log_sha256": "99ce20faf43c351624296609f0e87309faf506c9dc3994532800870f549b74a9"
+          },
+          "audit": null,
+          "results": [],
+          "kernel_replay": {
+            "status": "not-run"
+          },
+          "run_id": 49337765047,
+          "batch_entry": "03",
+          "statement_status": "named-audit-failed",
+          "statement_check": null,
+          "expected_statements": {
+            "PrimitiveReturnThresholds120.construction_fit_row1": "∀ (n k : Nat), 1 ≤ k → 54236 ≤ n → 14 * (k + 1) ≤ n → 4096 + 111 * (k - 1) ≤ 8 * n",
+            "PrimitiveReturnThresholds120.construction_fit_row2": "∀ (n k : Nat), 1 ≤ k → 187233 ≤ n → 139 * (k + 1) ≤ 10 * n → 8192 + 55 * (k - 1) ≤ 4 * n",
+            "PrimitiveReturnThresholds120.drift_row1": "((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 219 / 50) / 14) = 1 / 1750 ∧ 0 < ((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 219 / 50) / 14)",
+            "PrimitiveReturnThresholds120.drift_row2": "((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 881 / 200) / (139 / 10)) = 57 / 69500 ∧ 0 < ((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 881 / 200) / (139 / 10))",
+            "PrimitiveReturnThresholds120.endpoint_margin_row1": "(((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 219 / 50) / 14) * 54236 - ((2 : Rat) * (219 / 50) + 2 - 412 / 125) - 8 * (347 / 500)) = 2247 / 125 ∧ 0 < (((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 219 / 50) / 14) * 54236 - ((2 : Rat) * (219 / 50) + 2 - 412 / 125) - 8 * (347 / 500))",
+            "PrimitiveReturnThresholds120.endpoint_margin_row2": "(((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 881 / 200) / (139 / 10)) * 187233 - ((2 : Rat) * (881 / 200) + 2 - 412 / 125) - 9 * (347 / 500)) = 69899 / 500 ∧ 0 < (((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 881 / 200) / (139 / 10)) * 187233 - ((2 : Rat) * (881 / 200) + 2 - 412 / 125) - 9 * (347 / 500))",
+            "PrimitiveReturnThresholds120.coefficient_difference_growth": "∀ (F Fnext a : Nat), 2 * F < Fnext → a ≤ F → a < Fnext - F",
+            "PrimitiveReturnThresholds120.coefficient_growth": "∀ (F Fnext a anext : Nat), 2 * F < Fnext → a ≤ F → Fnext = F + anext → a < anext"
+          },
+          "expected_statements_sha256": "a5418a9d8793fd4dd4e1a3f570242312c02f599d9dca9559dab0cdc89ae94405",
+          "matched_declarations": [],
+          "semantic_scope": "Requested scalar fitting, rational drift/margins, and coefficient-growth transport only. This source did not compile; no successful formal result is claimed from this batch entry. Excursion, parking, logarithmic, entropy and graph/source correspondence arguments remain analytic.",
+          "pending_action": "Repair Rat decide proof reduction and rerun exact statements, axiom audit, and kernel replay.",
+          "compile_failure_summary": "Five Rat decide reductions failed (drift rows, constant lower bound, endpoint margins). Error-recovery diagnostics mention sorryAx; these are rejected compilation output, not accepted proofs."
+        },
+        {
+          "schema": 1,
+          "source": "problems/cheeger-pareto-polytope/formal/DenseOrder60Budget120.lean",
+          "source_blob": "8dfb1aee932bc3b272b3f14fb61221e5a7b16a6b",
+          "source_sha256": "0cb8ad1739a2c2b2f3c2aeb12f512766a3f04b7439a0c0891b4cc8668e6b4480",
+          "claimed_revision": "abf126c049e53328c8f22ad3059539c218e9ddbf",
+          "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+          "module": "SniperAuditSource",
+          "audit_sha256": "e41d253f06246d2eee03e1d692de2c053ecc41346085437f8babcf552bdeb007",
+          "declarations": [
+            "DenseOrder60Budget120.support_handshake",
+            "DenseOrder60Budget120.support_budget",
+            "DenseOrder60Budget120.order60_edge_lower_bound"
+          ],
+          "allowed_axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "timeout_seconds_per_phase": 120,
+          "status": "audited-within-allowlist",
+          "compile": {
+            "log": "compile.log",
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.315,
+            "log_sha256": "234c1948bc0a9c50615be3b9c79ff603300c155d97b00ff571d9f7c79c7a949c"
+          },
+          "audit": {
+            "log": "audit.log",
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.265,
+            "log_sha256": "15f1d957b76ce0bc141d6d5576d468b15466f4a18f274b0d56ca40581aae68e8"
+          },
+          "results": [
+            {
+              "declaration": "DenseOrder60Budget120.support_handshake",
+              "type_diagnostic": "DenseOrder60Budget120.support_handshake : ∀ (e01 e02 e03 e12 e13 e23 : Bool),\n  DenseOrder60Budget120.degree0 e01 e02 e03 + DenseOrder60Budget120.degree1 e01 e12 e13 +\n        DenseOrder60Budget120.degree2 e02 e12 e23 +\n      DenseOrder60Budget120.degree3 e03 e13 e23 =\n    2 * DenseOrder60Budget120.heavyEdgeCount e01 e02 e03 e12 e13 e23",
+              "axioms": [],
+              "outside_allowlist": []
+            },
+            {
+              "declaration": "DenseOrder60Budget120.support_budget",
+              "type_diagnostic": "DenseOrder60Budget120.support_budget : ∀ (e01 e02 e03 e12 e13 e23 : Bool),\n  4 ≤\n    DenseOrder60Budget120.heavyEdgeCount e01 e02 e03 e12 e13 e23 +\n      DenseOrder60Budget120.lowDegreeCount e01 e02 e03 e12 e13 e23",
+              "axioms": [],
+              "outside_allowlist": []
+            },
+            {
+              "declaration": "DenseOrder60Budget120.order60_edge_lower_bound",
+              "type_diagnostic": "DenseOrder60Budget120.order60_edge_lower_bound : ∀ (e01 e02 e03 e12 e13 e23 : Bool) (T E : Nat),\n  DenseOrder60Budget120.heavyEdgeCount e01 e02 e03 e12 e13 e23 ≤ T →\n    222 + T + DenseOrder60Budget120.lowDegreeCount e01 e02 e03 e12 e13 e23 ≤ E → 226 ≤ E",
+              "axioms": [
+                "propext",
+                "Quot.sound"
+              ],
+              "outside_allowlist": []
+            }
+          ],
+          "kernel_replay": {
+            "status": "pass",
+            "log": "kernel.log",
+            "scope": "module-with-trusted-imports",
+            "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+            "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+            "arguments": [
+              "--verbose",
+              "SniperAuditSource"
+            ],
+            "exit_code": 0,
+            "seconds": 0.415,
+            "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+          },
+          "olean_parts_sha256": {
+            "SniperAuditSource.olean": "810b35ba73affe083715e6de8aaa7bf699e8e6c9095373fa052fe75d95325e0c"
+          },
+          "olean_sha256": "810b35ba73affe083715e6de8aaa7bf699e8e6c9095373fa052fe75d95325e0c",
+          "run_id": 49337765047,
+          "batch_entry": "04",
+          "statement_status": "statements-match-within-allowlist",
+          "statement_check": {
+            "log": "statement-check.log",
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.866,
+            "log_sha256": "5797e5f7cdaaf0c511c40989f0e6bdf0232b250e02c4f3bdf6797baf8a46aea5"
+          },
+          "expected_statements": {
+            "DenseOrder60Budget120.support_handshake": "∀ (e01 e02 e03 e12 e13 e23 : Bool), ((if e01 then (1 : Nat) else 0) + (if e02 then (1 : Nat) else 0) + (if e03 then (1 : Nat) else 0)) + ((if e01 then (1 : Nat) else 0) + (if e12 then (1 : Nat) else 0) + (if e13 then (1 : Nat) else 0)) + ((if e02 then (1 : Nat) else 0) + (if e12 then (1 : Nat) else 0) + (if e23 then (1 : Nat) else 0)) + ((if e03 then (1 : Nat) else 0) + (if e13 then (1 : Nat) else 0) + (if e23 then (1 : Nat) else 0)) = 2 * ((if e01 then (1 : Nat) else 0) + (if e02 then (1 : Nat) else 0) + (if e03 then (1 : Nat) else 0) + (if e12 then (1 : Nat) else 0) + (if e13 then (1 : Nat) else 0) + (if e23 then (1 : Nat) else 0))",
+            "DenseOrder60Budget120.support_budget": "∀ (e01 e02 e03 e12 e13 e23 : Bool), 4 ≤ ((if e01 then (1 : Nat) else 0) + (if e02 then (1 : Nat) else 0) + (if e03 then (1 : Nat) else 0) + (if e12 then (1 : Nat) else 0) + (if e13 then (1 : Nat) else 0) + (if e23 then (1 : Nat) else 0)) + ((if (if e01 then (1 : Nat) else 0) + (if e02 then (1 : Nat) else 0) + (if e03 then (1 : Nat) else 0) ≤ 1 then (1 : Nat) else 0) + (if (if e01 then (1 : Nat) else 0) + (if e12 then (1 : Nat) else 0) + (if e13 then (1 : Nat) else 0) ≤ 1 then (1 : Nat) else 0) + (if (if e02 then (1 : Nat) else 0) + (if e12 then (1 : Nat) else 0) + (if e23 then (1 : Nat) else 0) ≤ 1 then (1 : Nat) else 0) + (if (if e03 then (1 : Nat) else 0) + (if e13 then (1 : Nat) else 0) + (if e23 then (1 : Nat) else 0) ≤ 1 then (1 : Nat) else 0))",
+            "DenseOrder60Budget120.order60_edge_lower_bound": "∀ (e01 e02 e03 e12 e13 e23 : Bool), ∀ (T E : Nat), ((if e01 then (1 : Nat) else 0) + (if e02 then (1 : Nat) else 0) + (if e03 then (1 : Nat) else 0) + (if e12 then (1 : Nat) else 0) + (if e13 then (1 : Nat) else 0) + (if e23 then (1 : Nat) else 0)) ≤ T → 222 + T + ((if (if e01 then (1 : Nat) else 0) + (if e02 then (1 : Nat) else 0) + (if e03 then (1 : Nat) else 0) ≤ 1 then (1 : Nat) else 0) + (if (if e01 then (1 : Nat) else 0) + (if e12 then (1 : Nat) else 0) + (if e13 then (1 : Nat) else 0) ≤ 1 then (1 : Nat) else 0) + (if (if e02 then (1 : Nat) else 0) + (if e12 then (1 : Nat) else 0) + (if e23 then (1 : Nat) else 0) ≤ 1 then (1 : Nat) else 0) + (if (if e03 then (1 : Nat) else 0) + (if e13 then (1 : Nat) else 0) + (if e23 then (1 : Nat) else 0) ≤ 1 then (1 : Nat) else 0)) ≤ E → 226 ≤ E"
+          },
+          "expected_statements_sha256": "f67c0b7aa84c02bfc48fc60b372cf2f9b8b6250083547234ee776d738476a004",
+          "matched_declarations": [
+            "DenseOrder60Budget120.support_handshake",
+            "DenseOrder60Budget120.support_budget",
+            "DenseOrder60Budget120.order60_edge_lower_bound"
+          ],
+          "semantic_scope": "Actual six Boolean K4 support edges and four endpoint degrees: handshake, support-edge count plus degree-at-most-one count at least four, and conditional arithmetic transport from 222+T+u<=E with support edges<=T to E>=226. The source does not prove graph-to-support premises, A27 no-isolated-Q rigidity, A120 port rigidity, or the 226-edge construction."
+        }
+      ],
+      "historical_interpretation": "Entries 01 and 04 passed compilation, strict expected statements, axiom allowlist, and module kernel replay. Entry 02 passed compilation, all four strict expected statements, and kernel replay, but used standard Classical.choice outside its requested two-axiom allowlist; rerun with declared choice pending. Entry 03 failed compilation before statement and kernel checks; repair and rerun pending."
+    },
+    {
+      "schema": "sniper-lean-audit-batch-v1",
+      "batch_sha256": "3448aaa353e521add7e76f0dca5ba6cd2d3cf9f0249ea5bce207299e91ed4f27",
+      "results": [
+        {
+          "id": "01",
+          "request": {
+            "source": "problems/cheeger-pareto-polytope/formal/LowExpansionQuotient120.lean",
+            "revision": "74a5e56b2181ff7a523db6ecf9111b83b5463da8",
+            "blob": "8405e754bb1776ab68fc6e23deb5ab52f20192b2",
+            "declarations": [
+              "LowExpansionQuotient120.fractional_quotient_expansion",
+              "LowExpansionQuotient120.fractional_quotient_hub_mass",
+              "LowExpansionQuotient120.exact_complement_size",
+              "LowExpansionQuotient120.exact_complement_cut"
+            ],
+            "allowed_axioms": [
+              "propext",
+              "Quot.sound",
+              "Classical.choice"
+            ],
+            "expected_statements_sha256": "b936ef2153d1dd3f182fb8ba07184c2b63cdd1497910a4d07c000c1ebbf92f73"
+          },
+          "kernel_replay": true,
+          "status": "pass",
+          "exit_code": 0,
+          "manifest": "01/manifest.json",
+          "manifest_sha256": "3b9488140112ce5c2ba76de4ce7f448982f9f612be8a242136e08f6b32da747e"
+        },
+        {
+          "id": "02",
+          "request": {
+            "source": "problems/stirling-lucky-polynomials/formal/PrimitiveReturnThresholds120.lean",
+            "revision": "a3d721db0133cc9c96345f454e59aee8fa8ac33a",
+            "blob": "932af31300f3ba01030259a00180b0e2c226ec3f",
+            "declarations": [
+              "PrimitiveReturnThresholds120.construction_fit_row1",
+              "PrimitiveReturnThresholds120.construction_fit_row2",
+              "PrimitiveReturnThresholds120.drift_row1",
+              "PrimitiveReturnThresholds120.drift_row2",
+              "PrimitiveReturnThresholds120.endpoint_margin_row1",
+              "PrimitiveReturnThresholds120.endpoint_margin_row2",
+              "PrimitiveReturnThresholds120.coefficient_difference_growth",
+              "PrimitiveReturnThresholds120.coefficient_growth"
+            ],
+            "allowed_axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "expected_statements_sha256": "a5418a9d8793fd4dd4e1a3f570242312c02f599d9dca9559dab0cdc89ae94405"
+          },
+          "kernel_replay": true,
+          "status": "outside-allowlist",
+          "exit_code": 2,
+          "manifest": "02/manifest.json",
+          "manifest_sha256": "0156a9e52f0be31a1b29d358cf17c15ea30ced4d207e4e77ea454b5d227c5dbc"
+        }
+      ],
+      "run_id": 49338804921,
+      "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49338804921",
+      "artifact": {
+        "artifact_id": 16783960149,
+        "run_id": 49338804921,
+        "sha256": "13584d7b0fe828410562bfacf09990252377f34feecc101850906688c94dc760"
+      },
+      "manifest_sha256": "ec2de6d253f25ef5f0b0b8cf9de8d1a5ce814a16e90b50ac53b0f8618dc9baa7",
+      "module_reports": [
+        {
+          "schema": 1,
+          "source": "problems/cheeger-pareto-polytope/formal/LowExpansionQuotient120.lean",
+          "source_blob": "8405e754bb1776ab68fc6e23deb5ab52f20192b2",
+          "source_sha256": "98639bd8addb682e33d4a55743ec18101a285abed9cebd84f1f2e40a95ab15e3",
+          "claimed_revision": "74a5e56b2181ff7a523db6ecf9111b83b5463da8",
+          "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+          "module": "SniperAuditSource",
+          "audit_sha256": "5c3ca94d9b8c855ed0346a383f201595485619e7a36ed622cb313aed3d8fb92d",
+          "declarations": [
+            "LowExpansionQuotient120.fractional_quotient_expansion",
+            "LowExpansionQuotient120.fractional_quotient_hub_mass",
+            "LowExpansionQuotient120.exact_complement_size",
+            "LowExpansionQuotient120.exact_complement_cut"
+          ],
+          "allowed_axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "timeout_seconds_per_phase": 120,
+          "status": "audited-within-allowlist",
+          "compile": {
+            "log": "compile.log",
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 4.325,
+            "log_sha256": "8b3e946f961dc674080f3aefb8c8c9311227e4e369342fcab805430d258e04e0"
+          },
+          "audit": {
+            "log": "audit.log",
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.366,
+            "log_sha256": "f10a2274de7b5c9c6b91b9ff4873c7459841d52efd678eabf2f4994250d634d4"
+          },
+          "results": [
+            {
+              "declaration": "LowExpansionQuotient120.fractional_quotient_expansion",
+              "type_diagnostic": "LowExpansionQuotient120.fractional_quotient_expansion : ∀ (p0 p1 p2 p3 z : Bool) (K u01 u02 u03 u12 u13 u23 : Int),\n  0 ≤ K →\n    0 ≤ u01 ∧ u01 ≤ K →\n      0 ≤ u02 ∧ u02 ≤ K →\n        0 ≤ u03 ∧ u03 ≤ K →\n          0 ≤ u12 ∧ u12 ≤ K →\n            0 ≤ u13 ∧ u13 ≤ K →\n              0 ≤ u23 ∧ u23 ≤ K →\n                2 * LowExpansionQuotient120.quotientSize p0 p1 p2 p3 z K u01 u02 u03 u12 u13 u23 ≤ 15 * K →\n                  LowExpansionQuotient120.quotientSize p0 p1 p2 p3 z K u01 u02 u03 u12 u13 u23 ≤\n                    LowExpansionQuotient120.quotientCut p0 p1 p2 p3 z K u01 u02 u03 u12 u13 u23",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "outside_allowlist": []
+            },
+            {
+              "declaration": "LowExpansionQuotient120.fractional_quotient_hub_mass",
+              "type_diagnostic": "LowExpansionQuotient120.fractional_quotient_hub_mass : ∀ (p0 p1 p2 p3 : Bool) (K u01 u02 u03 u12 u13 u23 : Int),\n  0 ≤ K →\n    0 ≤ u01 ∧ u01 ≤ K →\n      0 ≤ u02 ∧ u02 ≤ K →\n        0 ≤ u03 ∧ u03 ≤ K →\n          0 ≤ u12 ∧ u12 ≤ K →\n            0 ≤ u13 ∧ u13 ≤ K →\n              0 ≤ u23 ∧ u23 ≤ K →\n                2 * LowExpansionQuotient120.quotientSize p0 p1 p2 p3 true K u01 u02 u03 u12 u13 u23 ≤ 15 * K →\n                  6 * K ≤ LowExpansionQuotient120.quotientCut p0 p1 p2 p3 true K u01 u02 u03 u12 u13 u23",
+              "axioms": [
+                "propext",
+                "Quot.sound"
+              ],
+              "outside_allowlist": []
+            },
+            {
+              "declaration": "LowExpansionQuotient120.exact_complement_size",
+              "type_diagnostic": "LowExpansionQuotient120.exact_complement_size : ∀ (p0 p1 p2 p3 z : Bool) (K u01 u02 u03 u12 u13 u23 : Int),\n  LowExpansionQuotient120.quotientSize (!p0) (!p1) (!p2) (!p3) (!z) K (K - u01) (K - u02) (K - u03) (K - u12) (K - u13)\n      (K - u23) =\n    15 * K - LowExpansionQuotient120.quotientSize p0 p1 p2 p3 z K u01 u02 u03 u12 u13 u23",
+              "axioms": [
+                "propext",
+                "Quot.sound"
+              ],
+              "outside_allowlist": []
+            },
+            {
+              "declaration": "LowExpansionQuotient120.exact_complement_cut",
+              "type_diagnostic": "LowExpansionQuotient120.exact_complement_cut : ∀ (p0 p1 p2 p3 z : Bool) (K u01 u02 u03 u12 u13 u23 : Int),\n  LowExpansionQuotient120.quotientCut (!p0) (!p1) (!p2) (!p3) (!z) K (K - u01) (K - u02) (K - u03) (K - u12) (K - u13)\n      (K - u23) =\n    LowExpansionQuotient120.quotientCut p0 p1 p2 p3 z K u01 u02 u03 u12 u13 u23",
+              "axioms": [
+                "propext",
+                "Quot.sound"
+              ],
+              "outside_allowlist": []
+            }
+          ],
+          "kernel_replay": {
+            "status": "pass",
+            "log": "kernel.log",
+            "scope": "module-with-trusted-imports",
+            "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+            "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+            "arguments": [
+              "--verbose",
+              "SniperAuditSource"
+            ],
+            "exit_code": 0,
+            "seconds": 1.868,
+            "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+          },
+          "olean_parts_sha256": {
+            "SniperAuditSource.olean": "61336ad35d7f66f4e3048e0e1f98003cba18d493e23bcd34ba62a93c08704527"
+          },
+          "olean_sha256": "61336ad35d7f66f4e3048e0e1f98003cba18d493e23bcd34ba62a93c08704527",
+          "run_id": 49338804921,
+          "batch_entry": "01",
+          "statement_status": "statements-match-within-allowlist",
+          "statement_check": {
+            "log": "statement-check.log",
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 1.116,
+            "log_sha256": "1802e0055a4f3361900980a589f6bdcfa67774075e374442a73a94ab94b52e64"
+          },
+          "expected_statements": {
+            "LowExpansionQuotient120.fractional_quotient_expansion": "∀ (p0 p1 p2 p3 z : Bool) (K u01 u02 u03 u12 u13 u23 : Int),\n  0 ≤ K →\n  (0 ≤ u01 ∧ u01 ≤ K) →\n  (0 ≤ u02 ∧ u02 ≤ K) →\n  (0 ≤ u03 ∧ u03 ≤ K) →\n  (0 ≤ u12 ∧ u12 ≤ K) →\n  (0 ≤ u13 ∧ u13 ≤ K) →\n  (0 ≤ u23 ∧ u23 ≤ K) →\n  2 * (K * (2 * ((LowExpansionQuotient120.bit (p0) : Int) + (LowExpansionQuotient120.bit (p1) : Int) + (LowExpansionQuotient120.bit (p2) : Int) + (LowExpansionQuotient120.bit (p3) : Int)) + (LowExpansionQuotient120.bit (z) : Int)) + u01 + u02 + u03 + u12 + u13 + u23) ≤ 15 * K →\n  (K * (2 * ((LowExpansionQuotient120.bit (p0) : Int) + (LowExpansionQuotient120.bit (p1) : Int) + (LowExpansionQuotient120.bit (p2) : Int) + (LowExpansionQuotient120.bit (p3) : Int)) + (LowExpansionQuotient120.bit (z) : Int)) + u01 + u02 + u03 + u12 + u13 + u23) ≤ (LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p0) + LowExpansionQuotient120.bit (p1) + LowExpansionQuotient120.bit (z)) K (u01) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p0) + LowExpansionQuotient120.bit (p2) + LowExpansionQuotient120.bit (z)) K (u02) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p0) + LowExpansionQuotient120.bit (p3) + LowExpansionQuotient120.bit (z)) K (u03) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p1) + LowExpansionQuotient120.bit (p2) + LowExpansionQuotient120.bit (z)) K (u12) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p1) + LowExpansionQuotient120.bit (p3) + LowExpansionQuotient120.bit (z)) K (u13) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p2) + LowExpansionQuotient120.bit (p3) + LowExpansionQuotient120.bit (z)) K (u23))",
+            "LowExpansionQuotient120.fractional_quotient_hub_mass": "∀ (p0 p1 p2 p3 : Bool) (K u01 u02 u03 u12 u13 u23 : Int),\n  0 ≤ K →\n  (0 ≤ u01 ∧ u01 ≤ K) →\n  (0 ≤ u02 ∧ u02 ≤ K) →\n  (0 ≤ u03 ∧ u03 ≤ K) →\n  (0 ≤ u12 ∧ u12 ≤ K) →\n  (0 ≤ u13 ∧ u13 ≤ K) →\n  (0 ≤ u23 ∧ u23 ≤ K) →\n  2 * (K * (2 * ((LowExpansionQuotient120.bit (p0) : Int) + (LowExpansionQuotient120.bit (p1) : Int) + (LowExpansionQuotient120.bit (p2) : Int) + (LowExpansionQuotient120.bit (p3) : Int)) + (LowExpansionQuotient120.bit (true) : Int)) + u01 + u02 + u03 + u12 + u13 + u23) ≤ 15 * K →\n  6 * K ≤ (LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p0) + LowExpansionQuotient120.bit (p1) + LowExpansionQuotient120.bit (true)) K (u01) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p0) + LowExpansionQuotient120.bit (p2) + LowExpansionQuotient120.bit (true)) K (u02) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p0) + LowExpansionQuotient120.bit (p3) + LowExpansionQuotient120.bit (true)) K (u03) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p1) + LowExpansionQuotient120.bit (p2) + LowExpansionQuotient120.bit (true)) K (u12) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p1) + LowExpansionQuotient120.bit (p3) + LowExpansionQuotient120.bit (true)) K (u13) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p2) + LowExpansionQuotient120.bit (p3) + LowExpansionQuotient120.bit (true)) K (u23))",
+            "LowExpansionQuotient120.exact_complement_size": "∀ (p0 p1 p2 p3 z : Bool) (K u01 u02 u03 u12 u13 u23 : Int),\n  (K * (2 * ((LowExpansionQuotient120.bit (!p0) : Int) + (LowExpansionQuotient120.bit (!p1) : Int) + (LowExpansionQuotient120.bit (!p2) : Int) + (LowExpansionQuotient120.bit (!p3) : Int)) + (LowExpansionQuotient120.bit (!z) : Int)) + (K - u01) + (K - u02) + (K - u03) + (K - u12) + (K - u13) + (K - u23)) =\n  15 * K - (K * (2 * ((LowExpansionQuotient120.bit (p0) : Int) + (LowExpansionQuotient120.bit (p1) : Int) + (LowExpansionQuotient120.bit (p2) : Int) + (LowExpansionQuotient120.bit (p3) : Int)) + (LowExpansionQuotient120.bit (z) : Int)) + u01 + u02 + u03 + u12 + u13 + u23)",
+            "LowExpansionQuotient120.exact_complement_cut": "∀ (p0 p1 p2 p3 z : Bool) (K u01 u02 u03 u12 u13 u23 : Int),\n  (LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (!p0) + LowExpansionQuotient120.bit (!p1) + LowExpansionQuotient120.bit (!z)) K (K - u01) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (!p0) + LowExpansionQuotient120.bit (!p2) + LowExpansionQuotient120.bit (!z)) K (K - u02) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (!p0) + LowExpansionQuotient120.bit (!p3) + LowExpansionQuotient120.bit (!z)) K (K - u03) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (!p1) + LowExpansionQuotient120.bit (!p2) + LowExpansionQuotient120.bit (!z)) K (K - u12) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (!p1) + LowExpansionQuotient120.bit (!p3) + LowExpansionQuotient120.bit (!z)) K (K - u13) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (!p2) + LowExpansionQuotient120.bit (!p3) + LowExpansionQuotient120.bit (!z)) K (K - u23)) =\n  (LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p0) + LowExpansionQuotient120.bit (p1) + LowExpansionQuotient120.bit (z)) K (u01) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p0) + LowExpansionQuotient120.bit (p2) + LowExpansionQuotient120.bit (z)) K (u02) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p0) + LowExpansionQuotient120.bit (p3) + LowExpansionQuotient120.bit (z)) K (u03) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p1) + LowExpansionQuotient120.bit (p2) + LowExpansionQuotient120.bit (z)) K (u12) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p1) + LowExpansionQuotient120.bit (p3) + LowExpansionQuotient120.bit (z)) K (u13) + LowExpansionQuotient120.envelope (LowExpansionQuotient120.bit (p2) + LowExpansionQuotient120.bit (p3) + LowExpansionQuotient120.bit (z)) K (u23))"
+          },
+          "expected_statements_sha256": "b936ef2153d1dd3f182fb8ba07184c2b63cdd1497910a4d07c000c1ebbf92f73",
+          "matched_declarations": [
+            "LowExpansionQuotient120.fractional_quotient_expansion",
+            "LowExpansionQuotient120.fractional_quotient_hub_mass",
+            "LowExpansionQuotient120.exact_complement_size",
+            "LowExpansionQuotient120.exact_complement_cut"
+          ],
+          "semantic_scope": "Five Boolean root choices, six integer selected cell weights in [0,K], explicit six-pair quotient envelope, expansion/hub-mass inequalities, and complement identities. Graph-to-envelope bridge and arbitrary-real interpretation remain analytic."
+        },
+        {
+          "schema": 1,
+          "source": "problems/stirling-lucky-polynomials/formal/PrimitiveReturnThresholds120.lean",
+          "source_blob": "932af31300f3ba01030259a00180b0e2c226ec3f",
+          "source_sha256": "e4942664bef66b70d70d6a9acceb5a06ecb844cd2f7a25b8a6576693a9a656c1",
+          "claimed_revision": "a3d721db0133cc9c96345f454e59aee8fa8ac33a",
+          "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+          "module": "SniperAuditSource",
+          "audit_sha256": "0e5736de06879b8e4c70dfe6f4b2ed37eb10f3c7eca11e229d9650690188c85d",
+          "declarations": [
+            "PrimitiveReturnThresholds120.construction_fit_row1",
+            "PrimitiveReturnThresholds120.construction_fit_row2",
+            "PrimitiveReturnThresholds120.drift_row1",
+            "PrimitiveReturnThresholds120.drift_row2",
+            "PrimitiveReturnThresholds120.endpoint_margin_row1",
+            "PrimitiveReturnThresholds120.endpoint_margin_row2",
+            "PrimitiveReturnThresholds120.coefficient_difference_growth",
+            "PrimitiveReturnThresholds120.coefficient_growth"
+          ],
+          "allowed_axioms": [
+            "Quot.sound",
+            "propext"
+          ],
+          "timeout_seconds_per_phase": 120,
+          "status": "audited-outside-allowlist",
+          "compile": {
+            "log": "compile.log",
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.517,
+            "log_sha256": "52339fdca0ade047d636daecc069a217c99603a9169b99af99aa7ab6a60134cf"
+          },
+          "audit": {
+            "log": "audit.log",
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 0.365,
+            "log_sha256": "e463800d3dd1774c991ea0f48efcb05fda9ff44aa06471527cd942f9a4a0161a"
+          },
+          "results": [
+            {
+              "declaration": "PrimitiveReturnThresholds120.construction_fit_row1",
+              "type_diagnostic": "PrimitiveReturnThresholds120.construction_fit_row1 : ∀ (n k : Nat),\n  1 ≤ k → 54236 ≤ n → 14 * (k + 1) ≤ n → 4096 + 111 * (k - 1) ≤ 8 * n",
+              "axioms": [
+                "propext",
+                "Quot.sound"
+              ],
+              "outside_allowlist": []
+            },
+            {
+              "declaration": "PrimitiveReturnThresholds120.construction_fit_row2",
+              "type_diagnostic": "PrimitiveReturnThresholds120.construction_fit_row2 : ∀ (n k : Nat),\n  1 ≤ k → 187233 ≤ n → 139 * (k + 1) ≤ 10 * n → 8192 + 55 * (k - 1) ≤ 4 * n",
+              "axioms": [
+                "propext",
+                "Quot.sound"
+              ],
+              "outside_allowlist": []
+            },
+            {
+              "declaration": "PrimitiveReturnThresholds120.drift_row1",
+              "type_diagnostic": "PrimitiveReturnThresholds120.drift_row1 : PrimitiveReturnThresholds120.drift1 = 1 / 1750 ∧\n  0 < PrimitiveReturnThresholds120.drift1",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "outside_allowlist": [
+                "Classical.choice"
+              ]
+            },
+            {
+              "declaration": "PrimitiveReturnThresholds120.drift_row2",
+              "type_diagnostic": "PrimitiveReturnThresholds120.drift_row2 : PrimitiveReturnThresholds120.drift2 = 57 / 69500 ∧\n  0 < PrimitiveReturnThresholds120.drift2",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "outside_allowlist": [
+                "Classical.choice"
+              ]
+            },
+            {
+              "declaration": "PrimitiveReturnThresholds120.endpoint_margin_row1",
+              "type_diagnostic": "PrimitiveReturnThresholds120.endpoint_margin_row1 : PrimitiveReturnThresholds120.endpointMargin1 = 2247 / 125 ∧\n  0 < PrimitiveReturnThresholds120.endpointMargin1",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "outside_allowlist": [
+                "Classical.choice"
+              ]
+            },
+            {
+              "declaration": "PrimitiveReturnThresholds120.endpoint_margin_row2",
+              "type_diagnostic": "PrimitiveReturnThresholds120.endpoint_margin_row2 : PrimitiveReturnThresholds120.endpointMargin2 = 69899 / 500 ∧\n  0 < PrimitiveReturnThresholds120.endpointMargin2",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ],
+              "outside_allowlist": [
+                "Classical.choice"
+              ]
+            },
+            {
+              "declaration": "PrimitiveReturnThresholds120.coefficient_difference_growth",
+              "type_diagnostic": "PrimitiveReturnThresholds120.coefficient_difference_growth : ∀ (F Fnext a : Nat), 2 * F < Fnext → a ≤ F → a < Fnext - F",
+              "axioms": [
+                "propext",
+                "Quot.sound"
+              ],
+              "outside_allowlist": []
+            },
+            {
+              "declaration": "PrimitiveReturnThresholds120.coefficient_growth",
+              "type_diagnostic": "PrimitiveReturnThresholds120.coefficient_growth : ∀ (F Fnext a anext : Nat),\n  2 * F < Fnext → a ≤ F → Fnext = F + anext → a < anext",
+              "axioms": [
+                "propext",
+                "Quot.sound"
+              ],
+              "outside_allowlist": []
+            }
+          ],
+          "kernel_replay": {
+            "status": "pass",
+            "log": "kernel.log",
+            "scope": "module-with-trusted-imports",
+            "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+            "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+            "arguments": [
+              "--verbose",
+              "SniperAuditSource"
+            ],
+            "exit_code": 0,
+            "seconds": 0.566,
+            "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+          },
+          "olean_parts_sha256": {
+            "SniperAuditSource.olean": "a923f07c59f2356d027e212430c4f7d5e681accfab4b5ab68d446d34a264a3e1"
+          },
+          "olean_sha256": "a923f07c59f2356d027e212430c4f7d5e681accfab4b5ab68d446d34a264a3e1",
+          "run_id": 49338804921,
+          "batch_entry": "02",
+          "statement_status": "statements-match-outside-allowlist",
+          "statement_check": {
+            "log": "statement-check.log",
+            "status": "pass",
+            "exit_code": 0,
+            "seconds": 1.116,
+            "log_sha256": "67f2f85e9527619faa164c5ec8bdc18b52517fc32546a1484446763fad6bf215"
+          },
+          "expected_statements": {
+            "PrimitiveReturnThresholds120.construction_fit_row1": "∀ (n k : Nat), 1 ≤ k → 54236 ≤ n → 14 * (k + 1) ≤ n → 4096 + 111 * (k - 1) ≤ 8 * n",
+            "PrimitiveReturnThresholds120.construction_fit_row2": "∀ (n k : Nat), 1 ≤ k → 187233 ≤ n → 139 * (k + 1) ≤ 10 * n → 8192 + 55 * (k - 1) ≤ 4 * n",
+            "PrimitiveReturnThresholds120.drift_row1": "((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 219 / 50) / 14) = 1 / 1750 ∧ 0 < ((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 219 / 50) / 14)",
+            "PrimitiveReturnThresholds120.drift_row2": "((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 881 / 200) / (139 / 10)) = 57 / 69500 ∧ 0 < ((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 881 / 200) / (139 / 10))",
+            "PrimitiveReturnThresholds120.endpoint_margin_row1": "(((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 219 / 50) / 14) * 54236 - ((2 : Rat) * (219 / 50) + 2 - 412 / 125) - 8 * (347 / 500)) = 2247 / 125 ∧ 0 < (((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 219 / 50) / 14) * 54236 - ((2 : Rat) * (219 / 50) + 2 - 412 / 125) - 8 * (347 / 500))",
+            "PrimitiveReturnThresholds120.endpoint_margin_row2": "(((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 881 / 200) / (139 / 10)) * 187233 - ((2 : Rat) * (881 / 200) + 2 - 412 / 125) - 9 * (347 / 500)) = 69899 / 500 ∧ 0 < (((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 881 / 200) / (139 / 10)) * 187233 - ((2 : Rat) * (881 / 200) + 2 - 412 / 125) - 9 * (347 / 500))",
+            "PrimitiveReturnThresholds120.coefficient_difference_growth": "∀ (F Fnext a : Nat), 2 * F < Fnext → a ≤ F → a < Fnext - F",
+            "PrimitiveReturnThresholds120.coefficient_growth": "∀ (F Fnext a anext : Nat), 2 * F < Fnext → a ≤ F → Fnext = F + anext → a < anext"
+          },
+          "expected_statements_sha256": "a5418a9d8793fd4dd4e1a3f570242312c02f599d9dca9559dab0cdc89ae94405",
+          "matched_declarations": [
+            "PrimitiveReturnThresholds120.construction_fit_row1",
+            "PrimitiveReturnThresholds120.construction_fit_row2",
+            "PrimitiveReturnThresholds120.drift_row1",
+            "PrimitiveReturnThresholds120.drift_row2",
+            "PrimitiveReturnThresholds120.endpoint_margin_row1",
+            "PrimitiveReturnThresholds120.endpoint_margin_row2",
+            "PrimitiveReturnThresholds120.coefficient_difference_growth",
+            "PrimitiveReturnThresholds120.coefficient_growth"
+          ],
+          "semantic_scope": "Exact scalar construction-fitting, rational drift and endpoint-margin identities, and conditional coefficient-growth transport. No formalization of excursion enumeration, parking/token bijection, logarithmic/entropy estimates or the complete original theorem.",
+          "pending_action": "Rerun unchanged source with Classical.choice expressly declared; dispatched 16:46:53 UTC."
+        }
+      ],
+      "historical_interpretation": "Quotient unchanged source passed all four strict statements, compilation, axiom audit including declared Classical.choice, and module replay. Repaired Stirling source passed compilation, all eight strict statements and module replay; four rational declarations use only standard Classical.choice beyond this batch request. Final unchanged-source Stirling rerun declaring choice pending."
+    }
+  ],
+  "current_modules": [
+    {
+      "source": "problems/cheeger-pareto-polytope/formal/EqualitySparsity120.lean",
+      "source_blob": "ea9b74b23aa934be5a24de03d89a89599271d9a5",
+      "run_id": 49328980528,
+      "status": "audited-within-allowlist"
+    },
+    {
+      "source": "problems/cheeger-pareto-polytope/formal/CutDeletion120.lean",
+      "source_blob": "f866e48cbb19cbe8ddc8aefd804816e96f3dcf64",
+      "run_id": 49328980528,
+      "status": "audited-within-allowlist"
+    },
+    {
+      "source": "problems/cheeger-pareto-polytope/formal/CheegerAllOrder120.lean",
+      "source_blob": "ca408dff43f76e9cd19b3171bba8ac1d36e49017",
+      "run_id": 49328921782,
+      "status": "audited-within-allowlist"
+    },
+    {
+      "source": "problems/cheeger-pareto-polytope/formal/LowExpansion120.lean",
+      "source_blob": "d81f1e729fb5898c4a6c31558dc18de9f33b63c1",
+      "run_id": 49337765047,
+      "status": "audited-within-allowlist"
+    },
+    {
+      "source": "problems/cheeger-pareto-polytope/formal/DenseOrder60Budget120.lean",
+      "source_blob": "8dfb1aee932bc3b272b3f14fb61221e5a7b16a6b",
+      "run_id": 49337765047,
+      "status": "audited-within-allowlist"
+    },
+    {
+      "source": "problems/cheeger-pareto-polytope/formal/LowExpansionQuotient120.lean",
+      "source_blob": "8405e754bb1776ab68fc6e23deb5ab52f20192b2",
+      "run_id": 49338804921,
+      "status": "audited-within-allowlist",
+      "statement_status": "statements-match-within-allowlist",
+      "kernel_replay_status": "pass"
+    },
+    {
+      "source": "problems/stirling-lucky-polynomials/formal/PrimitiveReturnThresholds120.lean",
+      "source_blob": "932af31300f3ba01030259a00180b0e2c226ec3f",
+      "run_id": 49339216986,
+      "status": "audited-within-allowlist",
+      "statement_status": "statements-match-within-allowlist",
+      "kernel_replay_status": "pass"
+    }
+  ],
+  "latest_audit": {
+    "run_id": 49339216986,
+    "job_id": 151829469732,
+    "run_url": "https://github.com/FlareZ123/sniper/actions/runs/49339216986",
+    "artifact": {
+      "artifact_id": 16783435270,
+      "run_id": 49339216986,
+      "sha256": "693fb9b93add8bc3e5e822e14912d1dbabe3672c06c958394b47aa5dfb3a3f62"
+    },
+    "manifest_sha256": "aef949431ace50143ccff54e5dd2b99a0c656a7f81d8058b5f2a4c5596b12e4f",
+    "module_report": {
+      "schema": 1,
+      "source": "problems/stirling-lucky-polynomials/formal/PrimitiveReturnThresholds120.lean",
+      "source_blob": "932af31300f3ba01030259a00180b0e2c226ec3f",
+      "source_sha256": "e4942664bef66b70d70d6a9acceb5a06ecb844cd2f7a25b8a6576693a9a656c1",
+      "claimed_revision": "a3d721db0133cc9c96345f454e59aee8fa8ac33a",
+      "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+      "module": "SniperAuditSource",
+      "audit_sha256": "0e5736de06879b8e4c70dfe6f4b2ed37eb10f3c7eca11e229d9650690188c85d",
+      "declarations": [
+        "PrimitiveReturnThresholds120.construction_fit_row1",
+        "PrimitiveReturnThresholds120.construction_fit_row2",
+        "PrimitiveReturnThresholds120.drift_row1",
+        "PrimitiveReturnThresholds120.drift_row2",
+        "PrimitiveReturnThresholds120.endpoint_margin_row1",
+        "PrimitiveReturnThresholds120.endpoint_margin_row2",
+        "PrimitiveReturnThresholds120.coefficient_difference_growth",
+        "PrimitiveReturnThresholds120.coefficient_growth"
+      ],
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "timeout_seconds_per_phase": 120,
+      "status": "audited-within-allowlist",
+      "compile": {
+        "log": "compile.log",
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.465,
+        "log_sha256": "52339fdca0ade047d636daecc069a217c99603a9169b99af99aa7ab6a60134cf"
+      },
+      "audit": {
+        "log": "audit.log",
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 0.315,
+        "log_sha256": "e463800d3dd1774c991ea0f48efcb05fda9ff44aa06471527cd942f9a4a0161a"
+      },
+      "results": [
+        {
+          "declaration": "PrimitiveReturnThresholds120.construction_fit_row1",
+          "type_diagnostic": "PrimitiveReturnThresholds120.construction_fit_row1 : ∀ (n k : Nat),\n  1 ≤ k → 54236 ≤ n → 14 * (k + 1) ≤ n → 4096 + 111 * (k - 1) ≤ 8 * n",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "PrimitiveReturnThresholds120.construction_fit_row2",
+          "type_diagnostic": "PrimitiveReturnThresholds120.construction_fit_row2 : ∀ (n k : Nat),\n  1 ≤ k → 187233 ≤ n → 139 * (k + 1) ≤ 10 * n → 8192 + 55 * (k - 1) ≤ 4 * n",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "PrimitiveReturnThresholds120.drift_row1",
+          "type_diagnostic": "PrimitiveReturnThresholds120.drift_row1 : PrimitiveReturnThresholds120.drift1 = 1 / 1750 ∧\n  0 < PrimitiveReturnThresholds120.drift1",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "PrimitiveReturnThresholds120.drift_row2",
+          "type_diagnostic": "PrimitiveReturnThresholds120.drift_row2 : PrimitiveReturnThresholds120.drift2 = 57 / 69500 ∧\n  0 < PrimitiveReturnThresholds120.drift2",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "PrimitiveReturnThresholds120.endpoint_margin_row1",
+          "type_diagnostic": "PrimitiveReturnThresholds120.endpoint_margin_row1 : PrimitiveReturnThresholds120.endpointMargin1 = 2247 / 125 ∧\n  0 < PrimitiveReturnThresholds120.endpointMargin1",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "PrimitiveReturnThresholds120.endpoint_margin_row2",
+          "type_diagnostic": "PrimitiveReturnThresholds120.endpoint_margin_row2 : PrimitiveReturnThresholds120.endpointMargin2 = 69899 / 500 ∧\n  0 < PrimitiveReturnThresholds120.endpointMargin2",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "PrimitiveReturnThresholds120.coefficient_difference_growth",
+          "type_diagnostic": "PrimitiveReturnThresholds120.coefficient_difference_growth : ∀ (F Fnext a : Nat), 2 * F < Fnext → a ≤ F → a < Fnext - F",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        },
+        {
+          "declaration": "PrimitiveReturnThresholds120.coefficient_growth",
+          "type_diagnostic": "PrimitiveReturnThresholds120.coefficient_growth : ∀ (F Fnext a anext : Nat),\n  2 * F < Fnext → a ≤ F → Fnext = F + anext → a < anext",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "outside_allowlist": []
+        }
+      ],
+      "kernel_replay": {
+        "status": "pass",
+        "log": "kernel.log",
+        "scope": "module-with-trusted-imports",
+        "checker": "/home/runner/work/_temp/lean-4.36.0-rc2-linux/bin/leanchecker",
+        "checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "arguments": [
+          "--verbose",
+          "SniperAuditSource"
+        ],
+        "exit_code": 0,
+        "seconds": 0.566,
+        "log_sha256": "d1f38a33c93c57d38a499ac43eb20b731e928a65717facd820791ad843d6cfd4"
+      },
+      "olean_parts_sha256": {
+        "SniperAuditSource.olean": "a923f07c59f2356d027e212430c4f7d5e681accfab4b5ab68d446d34a264a3e1"
+      },
+      "olean_sha256": "a923f07c59f2356d027e212430c4f7d5e681accfab4b5ab68d446d34a264a3e1",
+      "run_id": 49339216986,
+      "statement_status": "statements-match-within-allowlist",
+      "statement_check": {
+        "log": "statement-check.log",
+        "status": "pass",
+        "exit_code": 0,
+        "seconds": 1.016,
+        "log_sha256": "67f2f85e9527619faa164c5ec8bdc18b52517fc32546a1484446763fad6bf215"
+      },
+      "expected_statements": {
+        "PrimitiveReturnThresholds120.construction_fit_row1": "∀ (n k : Nat), 1 ≤ k → 54236 ≤ n → 14 * (k + 1) ≤ n → 4096 + 111 * (k - 1) ≤ 8 * n",
+        "PrimitiveReturnThresholds120.construction_fit_row2": "∀ (n k : Nat), 1 ≤ k → 187233 ≤ n → 139 * (k + 1) ≤ 10 * n → 8192 + 55 * (k - 1) ≤ 4 * n",
+        "PrimitiveReturnThresholds120.drift_row1": "((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 219 / 50) / 14) = 1 / 1750 ∧ 0 < ((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 219 / 50) / 14)",
+        "PrimitiveReturnThresholds120.drift_row2": "((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 881 / 200) / (139 / 10)) = 57 / 69500 ∧ 0 < ((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 881 / 200) / (139 / 10))",
+        "PrimitiveReturnThresholds120.endpoint_margin_row1": "(((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 219 / 50) / 14) * 54236 - ((2 : Rat) * (219 / 50) + 2 - 412 / 125) - 8 * (347 / 500)) = 2247 / 125 ∧ 0 < (((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 219 / 50) / 14) * 54236 - ((2 : Rat) * (219 / 50) + 2 - 412 / 125) - 8 * (347 / 500))",
+        "PrimitiveReturnThresholds120.endpoint_margin_row2": "(((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 881 / 200) / (139 / 10)) * 187233 - ((2 : Rat) * (881 / 200) + 2 - 412 / 125) - 9 * (347 / 500)) = 69899 / 500 ∧ 0 < (((27 : Rat) / 125 - (2 * (41 / 20) + 412 / 125 - 881 / 200) / (139 / 10)) * 187233 - ((2 : Rat) * (881 / 200) + 2 - 412 / 125) - 9 * (347 / 500))",
+        "PrimitiveReturnThresholds120.coefficient_difference_growth": "∀ (F Fnext a : Nat), 2 * F < Fnext → a ≤ F → a < Fnext - F",
+        "PrimitiveReturnThresholds120.coefficient_growth": "∀ (F Fnext a anext : Nat), 2 * F < Fnext → a ≤ F → Fnext = F + anext → a < anext"
+      },
+      "expected_statements_sha256": "1dae32cc2fd1062728c7e63f148fa21ee4dd374b020b1f3eb36f9b5d280a8325",
+      "matched_declarations": [
+        "PrimitiveReturnThresholds120.construction_fit_row1",
+        "PrimitiveReturnThresholds120.construction_fit_row2",
+        "PrimitiveReturnThresholds120.drift_row1",
+        "PrimitiveReturnThresholds120.drift_row2",
+        "PrimitiveReturnThresholds120.endpoint_margin_row1",
+        "PrimitiveReturnThresholds120.endpoint_margin_row2",
+        "PrimitiveReturnThresholds120.coefficient_difference_growth",
+        "PrimitiveReturnThresholds120.coefficient_growth"
+      ],
+      "semantic_scope": "Exact scalar construction-fitting, rational drift and endpoint-margin identities, and conditional coefficient-growth transport. No formalization of excursion enumeration, parking/token bijection, logarithmic/entropy estimates or the complete original theorem."
+    },
+    "interpretation": "All eight strict statements, compilation, named axiom audit within declared standard axioms, and module replay pass. Source unchanged from repaired blob 932af31300f3ba01030259a00180b0e2c226ec3f."
+  },
+  "current_summary": {
+    "module_count": 7,
+    "compile_pass": 7,
+    "named_axiom_audit_pass": 7,
+    "kernel_replay_pass": 7,
+    "strict_statement_modules_pass": 6,
+    "note": "The 31-declaration all-order dual certificate has its named Boolean certificate audit and module replay; the other six modules additionally have independently supplied exact statement checks. Historical failures are archived and superseded."
+  }
 }

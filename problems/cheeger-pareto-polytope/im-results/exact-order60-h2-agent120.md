@@ -158,7 +158,7 @@ The unrestricted lower bound is an analytic graph proof, including the
 explicit dependency on Agent 27's pinned no-isolate theorem and the
 Agent 120 port-rigidity lemma. This note does not claim that the entire
 graph-to-quotient reduction or the new graph argument has been encoded
-in Lean. The [six-edge support budget](../formal/DenseOrder60Budget120.lean) encodes the actual four-vertex Boolean support graph, its handshake identity, the bound T+u>=4, and the final arithmetic transport. Its initial source is pending pinned compilation and kernel replay; it does not formalize the no-isolates theorem or the P-cell graph argument. The positive Python computations use exact integer
+in Lean. The [six-edge support budget](../formal/DenseOrder60Budget120.lean) encodes the actual four-vertex Boolean support graph, its handshake identity, the bound T+u>=4, and the final arithmetic transport. Its exact source blob `8dfb1aee932bc3b272b3f14fb61221e5a7b16a6b` passed all three independently supplied theorem-statement checks, compilation, axiom audit and independent kernel replay in [run 49337765047](https://github.com/FlareZ123/sniper/actions/runs/49337765047), item 04. The support handshake and support-budget declarations are axiom-free; the final arithmetic implication uses only `propext` and `Quot.sound`. It does not formalize the no-isolates theorem or the P-cell graph argument. The positive Python computations use exact integer
 arithmetic; numerical discovery statuses are not positive certificates.
 
 This exact theorem supersedes the earlier intervals 216--226 and
