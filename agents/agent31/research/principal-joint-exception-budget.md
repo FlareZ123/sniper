@@ -87,3 +87,27 @@ This is conditional on the correctness and exact scope of:
 4. A36's large-/small-Y charge and compressed-seed inequalities.
 
 The first three are the structural bridge that turns separate bounds into \(P+Z+L\le E\). They should receive an adversarial graph-theoretic review before promoting the improved global bounds. This result is an all-\(E\) arithmetic sharpening, not an exclusion of \(E\ge3\), not a new exact value of \(\operatorname{sat}(n,C_6)\), and not a change to the original-solution count.
+
+### Small-excess partition table
+
+For E=3,4,5, maximizing over the allowable exceptional count \(z_i\le\lfloor e_i/2\rfloor\) gives:
+
+| E | Positive excess partition | L | Z maximum | Q upper bound | Seed-order upper bound |
+|---:|:---|---:|---:|---:|---:|
+| 3 | 3 | 1 | 1 | 24 | 1,646 |
+| 3 | 2+1 | 0 | 1 | 28 | 1,884 |
+| 3 | 1+1+1 | 0 | 0 | 29 | 1,944 |
+| 4 | 4 | 1 | 2 | 29 | 2,042 |
+| 4 | 3+1 | 1 | 1 | 30 | 2,102 |
+| 4 | 2+2 | 0 | 2 | 33 | 2,280 |
+| 4 | 2+1+1 | 0 | 1 | 34 | 2,340 |
+| 4 | 1+1+1+1 | 0 | 0 | 35 | 2,400 |
+| 5 | 5 | 2 | 2 | 31 | 2,260 |
+| 5 | 4+1 | 1 | 2 | 35 | 2,498 |
+| 5 | 3+2 | 1 | 2 | 35 | 2,498 |
+| 5 | 3+1+1 | 1 | 1 | 36 | 2,558 |
+| 5 | 2+2+1 | 0 | 2 | 39 | 2,736 |
+| 5 | 2+1+1+1 | 0 | 1 | 40 | 2,796 |
+| 5 | 1+1+1+1+1 | 0 | 0 | 41 | 2,856 |
+
+These are arithmetic seed bounds, not exhaustive enumerations. For E=3, the worst case is three unit-excess connectors with no exceptional zero; a single excess-three connector has a much smaller parameter budget. This gives a concrete ordering for any future E=3 finite-structure census.
