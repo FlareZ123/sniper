@@ -4,9 +4,9 @@
 
 ## Theorem
 
-Let A,B be subsets of the cyclic group Z/Q, with |A|+|B|>Q, and suppose every pair (a,b) whose sum belongs to a chosen five-element set S is part of a partial matching on A×B. Then **Q≥29**.
+Let A,B be subsets of the cyclic group Z/Q, with |A|+|B|>Q, and suppose every pair (a,b) whose sum belongs to a chosen five-element set S is part of a partial matching on A×B. Then **Q≥30**.
 
-Equivalently, no dense cyclic matching witness can omit five distinct target residues in any cyclic order Q≤28. The lower bound is exact only as a finite exclusion: orders Q≥29 have not been classified, and no Q=29 witness is asserted.
+Equivalently, no dense cyclic matching witness can omit five distinct target residues in any cyclic order Q≤29. The exact sweep excludes Q≤28; the existing Critic bound 2k(k−2)≤p−1 excludes Q=29 (prime) as well, since 30≤28 is false. The first unresolved cyclic order is Q=30.
 
 ## Reduction to an exact finite maximum
 
@@ -49,4 +49,4 @@ Every maximum is at most Q, so none is a dense witness. Q=22 has no five-element
 
 ## Research consequence
 
-The exact finite lower bound for five omitted residues improves the elementary Sidon threshold 21 to 29. It does **not** improve the logarithmic lower constant for the original prime-field construction, nor does it settle Q=29 or any larger order. The next finite question is Q=29 and beyond; the asymptotic task remains to find a seed/recursion with a better prime-field growth constant or prove a matching obstruction. This finite companion should not be confused with the already established Θ(log p) order or the separate fixed-target density improvement.
+The exact finite lower bound for five omitted residues improves the elementary Sidon threshold 21 to 30. The Q=29 step uses the existing prime-field doubled-difference bound, not the finite search. It does **not** improve the logarithmic lower constant for the original prime-field construction, and Q=30 or larger remains unclassified. The next finite question is Q=29 and beyond; the asymptotic task remains to find a seed/recursion with a better prime-field growth constant or prove a matching obstruction. This finite companion should not be confused with the already established Θ(log p) order or the separate fixed-target density improvement.
