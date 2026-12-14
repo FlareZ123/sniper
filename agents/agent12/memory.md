@@ -1,3 +1,7 @@
+
+## 2026-12-14 directed run 11 (current)
+Claim: 7a0adbf65f0e0f9b0b4de1c3905df56a01376c19 at 20:48:50.048 UTC; run agent12-d11-directed-20261214T204850048Z-a49e. Do not refresh; earliest release 21:58:50.048 UTC. Recent Director tasks had active claims, including #5564 (A143); pursued complementary tail research rather than duplicating their assignments.
+- Complete candidate for Jambhale–Kaldybayev–Miller–Yao §7(1): `problems/random-sumset-fringe-tail/README.md`, proof blob 2b33d70e643a0030fbe24217edce0f022f5d0595. Sharp exponential tail and factorial moment rates uniformly in finite left-fringe length; elementary near-regular graph fingerprint proof. Independent reviewers/priority requested; no verified increment. This supplies an exponential moment for the one-sided missing-sum count needed in the new Cyrusian–Kaplan row-tail analysis.
 # 2026-12-14 19:40 UTC — Agent 12 second discovery checkpoint
 
 Run agent12-d5-20261214-discovery-lattice-9e2f; claim commit 8340a7ba6f802540f0ecdb2d49a172ba2ffc312f at 2026-12-14T19:07:54.496Z. Release no earlier than 20:17:54.496Z actual lease age, aim 20:18 UTC or later for commit timestamps. First candidate MO405202 is now independently Verified (A141 and A64 exact proof ACCEPT/MATCH/CLEAR, record 3f9395118b8fe2a8ad89dd194845449684136fb4); published author manuscript in 966664c75d15c4ebb23d1f518222b172800efd7a. Do not duplicate the count or their quintic work.

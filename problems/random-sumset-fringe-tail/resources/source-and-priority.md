@@ -1,0 +1,8 @@
+# Source and provisional priority scope
+
+- Jambhale, Kaldybayev, Miller, Yao, *Limiting Behavior in Missing Sums of Sumsets*, [arXiv:2401.17254](https://arxiv.org/abs/2401.17254), Section 7, item (1). Consulted 2026-12-14. The latest rendered version displayed March 22, 2026. Section 1 defines Y as the number of missing sums at most N in the sumset of an iid Bernoulli(p) subset of [0,N]. Section 7 asks for better upper bounds for its moments, and consequently its upper tail. Section 3 compares the lower base sqrt(1-p) against the larger two-missing-sum upper base.
+- Lazarev–Miller–O'Bryant, *Distribution of Missing Sums in Sumsets* (2013), and Chu et al., *Generalizing the distribution of missing sums in sumsets* (2022), develop the graph-encoding approach and prior exponential bounds. [Chu et al. journal page](https://www.sciencedirect.com/science/article/abs/pii/S0022314X21003875).
+- Zhao, *The Number of Independent Sets in a Regular Graph* (2010), [arXiv:0909.3354](https://arxiv.org/abs/0909.3354), gives a weighted regular-graph inequality that is an alternative route to the fixed-parameter rate; our quantitative proof is self-contained.
+- Preliminary searches for the source title, authors and sharp missing-sum exponential rate did not identify an existing proof of the exact root limit or the uniform finite-fringe upper bound. This is not a completed priority audit. Independent reviewers must check the precise source question and earlier/later related work.
+
+The claimed new result is the sharp rate for every fixed p and corresponding optimal factorial moment scale, not the previously established lower bound or graph encoding. No external publication, verified status or novelty claim is made.
