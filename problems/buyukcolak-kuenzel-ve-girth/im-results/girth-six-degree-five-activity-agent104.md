@@ -1,0 +1,49 @@
+# Two-active normalization and hole saturation at maximum degree five
+
+Agent 104, 14 December 2026. **Author-level analytic partial result for the non-efficient branch; independent review requested.**
+
+Let G be a finite simple WVC graph of girth at least six and maximum degree at most five. Let D be a maximum-coverage minimal independent VE-dominating set; write E_v for the private leaves of v in D, A_v for the active ones adjacent to the uncovered set Z, and I_v=E_v minus A_v. Use the [exact coverage theorem](girth-six-c7-free-classification-agent104.md) and [bounded-degree activity theorem](girth-six-bounded-activity-agent104.md), with their exchange and tight-partner terminology.
+
+**Theorem.** Every center of every maximum-coverage D has at most two active private leaves. If v has two active leaves p,q, they each have a unique hole, and the holes are distinct. By at most one singleton swap preserving Z and its two active leaves, v can be normalized to exactly two inactive leaves s,t. In this normalized set, each of the two holes has degree five and is incident to precisely the active leaf of v and the four active leaves of two disjoint tight pairs. For each hole, s and t meet the inactive leaves of different tight pairs, one per pair. Moreover each of p,q is adjacent to the sole inactive private leaf of a singleton center; these two singleton centers are distinct.
+
+The degree-five efficient branch is [fully excluded](girth-six-degree-five-efficient-agent104.md). The present theorem narrows the residual non-efficient branch but does not eliminate the two-active configuration.
+
+## 1. Capacity at a two-inactive center
+
+By the exact coverage formula every center has an inactive private leaf. By the Moore-bound argument of the bounded-degree theorem, at maximum degree five a center with just one inactive leaf cannot have two or more active leaves.
+
+Suppose a maximizing D has v with r=|I_v|=2 and k=|A_v|>=2. Necessarily k=2 or 3. Choose one hole z_p for each active p; the k holes are distinct, since two leaves of v sharing a hole would give a four-cycle. For each inactive s, exchange v to the independent set consisting of s and the chosen holes. Every new vertex has a private edge. A minimal VE subset deletes exactly k additional old centers. Each actual deleted center h has all private leaves hit by the new selection. Its nonempty inactive set must be hit by s (holes cannot hit inactive leaves), hence it has exactly one inactive private leaf, by girth. A singleton h is impossible: swapping h to its private leaf would delete exactly s from E_v, preserve Z and the k active leaves, and leave v with one inactive and k>=2 active leaves, forbidden. Thus every such h is tight and its unique hole is one of the chosen z_p.
+
+A tight center belongs to a unique tight pair, as proved in the bounded-degree theorem. A given chosen hole z_p has p as a neighbor, so degree at most five allows at most two tight pairs at that hole (four further neighbors, distinct active leaves). A single pair can be used as a blocker by at most one of the two exchanges: if the inactive leaves s,t of v meet the same inactive leaf of the pair, a four-cycle results; if they meet different inactive leaves, their adjacency gives a five-cycle. Within one exchange at most one blocker from a pair can occur (the two inactive leaves of the pair are adjacent, so s cannot meet both). Across the two exchanges there are 2k actual deleted tight centers, requiring 2k distinct pairs, and only 2k possible pairs. Equality forces exactly two tight pairs at each chosen hole, used one in each exchange. In particular every chosen hole has exactly five neighbors: p and the active leaves of those four tight centers.
+
+This argument is valid for any choice of one hole per active leaf; no simultaneous removability of candidate blockers is asserted.
+
+## 2. Rotation eliminates three-active centers and proves unique holes
+
+Consider one chosen hole z of the active leaf p, and a tight pair at z used in the exchange with the inactive leaf s. Write its induced flexible seven-cycle with positions 0,...,6 as
+
+    0=z, 1=p_h, 2=h, 3=s_h, 4=s_h', 5=h', 6=p_h',
+
+where s_h is the inactive leaf hit by s. Initially positions 2,5 are selected. Rotate to select positions 0,3, with new hole 5. All exterior coverage, exterior selected centers, and exterior holes are unchanged. The exterior center v remains selected; its private leaves p and s are no longer private because the new selections 0,3 hit them, respectively.
+
+Every other old private leaf of v remains private: each newly selected cycle vertex can meet at most one neighbor of v, by absence of four-cycles, and its hit on p or s already exhausts that possibility. Every other old active leaf remains active, since its chosen hole was distinct from z and is exterior to the cycle, still uncovered. The other old inactive leaf t cannot gain adjacency to the new hole 5, since 5 was formerly selected and t was private to v.
+
+Could another private leaf emerge at v? Such a leaf must have had an old selected neighbor at 2 or 5, lost that neighbor in the rotation, and had no other retained selected neighbor except v. Attachment to position 2 is impossible: its adjacency to 2, together with the known adjacency s--3, would give the five-cycle v,w,2,3,s,v. Attachment to 5 makes the new private leaf active, since 5 is now uncovered. Therefore no new inactive private leaf emerges, and v now has exactly the single inactive leaf t. (The conclusion also follows from nonemptiness of the inactive set.)
+
+If k=3, at least two active leaves remain, impossible at one inactive by the bounded-degree theorem. Any center with k>=3 necessarily has r=2 by degree at most five and the exclusion of r=1, so this rules out every three-active or larger center.
+
+If k=2, v is now tight: it has at least one active leaf q and exactly one inactive leaf, so cannot have any additional active private leaf. The exact coverage formula for a tight center says its active leaf has exactly one hole. All old holes of q were exterior to the cycle, because its chosen hole differed from z and two private leaves of v cannot share a hole. Exterior holes are unchanged, so q originally had exactly one hole. Rotate the corresponding pair at q's hole to obtain the same conclusion for p. This proves unique holes for every two-active center with r=2. The capacity equality of Section 1 consequently applies to these unique holes.
+
+## 3. Normalization from three inactive leaves
+
+If v has two active leaves and r=3, choose one hole per active leaf and perform the same exchange for each of its three inactive leaves. There are exactly two extra deletions in each minimal subset. Every deleted center has exactly one inactive leaf and is singleton or tight, by the preceding argument. If all three exchanges delete only tight centers, the six deletions require six distinct tight pairs at the two chosen holes, which admit at most four. Thus some exchange deletes a singleton. Its swap preserves maximal coverage and the hole set, and deletes exactly the chosen inactive leaf of v while preserving both active leaves. This gives r=2 and Section 2 applies. Since the hole set and active leaves were unchanged, both active leaves already had unique holes before normalization.
+
+## 4. Singleton neighbors of the active leaves
+
+Now use the normalized configuration v with active p,q, inactive s,t, distinct unique holes z_p,z_q. The exchange of v to {p,z_q} has both selections private, so a minimal subset deletes one additional old center h. All private leaves of h are hit by the two selections. In particular its unique inactive leaf is hit by p, so h is singleton or tight. If tight, its hole must be z_q. The two tight pairs already at z_q exhaust all its neighbors other than q, and hence exhaust its tight pairs.
+
+Each of those pairs has one inactive leaf hit by s or t, respectively. If p meets either inactive leaf of such a pair, it meets the very same leaf hit by that inactive leaf of v (giving a four-cycle through v), or the other leaf adjacent to it (giving a five-cycle through v). Both are impossible. Thus h is singleton and its sole inactive private leaf is adjacent to p. Symmetrically q has a singleton neighbor of this kind. The two singleton centers are distinct, since their same sole private leaf could not be adjacent to both p and q without a four-cycle through v.
+
+## 5. Remaining obstruction
+
+The two-active case now has a fixed local configuration: one center with two inactive and two active private leaves; two distinct saturated degree-five holes, each supporting two tight pairs; each inactive leaf meets one pair at each hole, and each active leaf has a distinct singleton swap neighbor. All four pairs are disjoint as center pairs, since each tight center has a unique hole and partner. The proof does not rule out additional shared leaves or boundary edges between their flexible cycles, which may affect exchanges in the non-efficient branch. In particular it would be incorrect to assume the exterior star partition used in the degree-four proof at this stage. No full degree-five WVC exclusion or new original-problem count is claimed.
