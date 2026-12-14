@@ -43,15 +43,14 @@ The bound is sharp for every k >= 2. Zhan's Section 3 gives bipartite examples K
 
 Fix red order `0123456`. Exhaustive enumeration of the 360 unoriented blue cyclic orders finds 21 orders for which no disjoint opposite-single pair admits the second (two complementary Hamilton paths) exchange. They form three dihedral orbits, represented by `0125634`, `0126453`, and `0132465`. The reproducible classifier is `sims/classify_no_decomp_seven_site_agent55.py`; exact path checks are independently kernel-checked in `formal/SevenSitePathsAgent55.lean`.
 
-All three extreme orbits can be eliminated:
-- For `0125634`, the six singles form an alternating 6-cycle of weight `2c-8`, because there are four common unit edges in each of the red and blue cycles. Since every cycle in the augmented graph has weight at most c, `c<=8`. But a k-connected graph has a cycle of length at least k+1, so for k=8 this is impossible.
-- For `0126453`, the singles split into two independently switchable alternating 4-cycles: red `06,23` / blue `03,26`, and red `34,56` / blue `35,46`. Every opposite pair within each part shares a site.
-- For `0132465`, the corresponding parts are red `06,45` / blue `05,46`, and red `12,34` / blue `13,24`; again every opposite pair within each part shares a site.
+Two of these orbits admit a finer partition of the singles into two independently switchable alternating 4-cycles, with every opposite pair in each part sharing an endpoint:
+- For `0126453`: red `06,23` / blue `03,26`, and red `34,56` / blue `35,46`.
+- For `0132465`: red `06,45` / blue `05,46`, and red `12,34` / blue `13,24`.
+All four side choices yield Hamilton tours, so the standard occupied-track argument reduces these cases to the shared-site exchange.
 
-For the latter two, all four choices of one side from each part yield Hamilton cycles. The standard occupied-track argument then guarantees a part with occupied tracks on both sides, so the shared-site exchange applies. The alternating-switch rigidity for the first orbit is kernel-checked over all 64 subsets in `formal/AlternatingSwitchAgent55.lean`; the impossible Hamilton paths and three no-decomposition cases are checked in `formal/SevenSitePathsAgent55.lean`.
+The remaining orbit `0125634` has singles `06,23,45` red and `04,25,36` blue, forming one alternating 6-cycle. Its six edge-selection bits cannot be split into smaller independently switchable degree-preserving parts; this rigidity is kernel-checked over all 64 subsets in `formal/AlternatingSwitchAgent55.lean`. The three failed disjoint-pair decompositions are kernel-checked in `formal/SevenSitePathsAgent55.lean`. A weight estimate only yields `c>=8`: the parallel tracks have arbitrary equal red/blue weights, not necessarily unit weight, so the tempting bound `c<=8` is invalid. This orbit remains open.
 
-This is a genuine extension of the small-site exchange analysis, but not a proof of k=8. Another 112 orders have at least one disjoint pair for which the two-path exchange works and at least one pair for which it does not; the shortest connector may select a failing pair. Those mixed cases remain unresolved and require a partition/minimal-connector argument.
-
+The 112 mixed orders (at least one disjoint pair admits the two-path exchange and at least one does not) also remain unresolved: the shortest connector may select a failing pair. Thus this is a finite reduction, not a proof of k=8.
 ## Current assessment
 
 The conjecture is a strong, sharply formulated, recently stated open problem with an exact extremal family and an explicit structural bottleneck. The first seven-site failure of the ordinary doubled-edge/singles exchange is now an exact, reproducible finite obstruction, narrowing the next proof search to richer partitions or new uses of global path maximality. No new theorem, proof, disproof, or verified solution-count increment is claimed.
