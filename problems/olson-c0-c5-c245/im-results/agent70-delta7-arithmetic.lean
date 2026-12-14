@@ -6,9 +6,10 @@ namespace Agent70Delta7Arithmetic
 theorem average_strictly_over_53 (delta : Nat) (h : 8 <= delta) :
     5 * 53 < 258 + delta := by omega
 
-theorem integer_max_from_mean (n total : Nat)
-    (hmean : 5 * 53 < total) (hmax : total <= 5 * n) :
-    54 <= n := by omega
+theorem integer_max_from_mean (k total maxValue : Nat)
+    (hk : 0 < k) (hmean : 53 * k < total)
+    (hmax : total <= k * maxValue) :
+    54 <= maxValue := by omega
 
 theorem delta_seven_total (delta : Nat) (h : delta = 7) :
     258 + delta = 265 := by omega
@@ -16,6 +17,13 @@ theorem delta_seven_total (delta : Nat) (h : delta = 7) :
 -- In C_49, d_i in 7C_49 implies ord(g_i) <= 35 and hence ell_i <= 33.
 -- If u is the number of unit d_i, the contrary bound ell_i <= 41 on
 -- unit directions would make the total at most 41u + 33(6-u) <= 246.
+theorem residue_class_length (ell : Nat) (h : 42 <= ell) :
+    8 <= (ell + 1) / 5 := by omega
+
+theorem divisible_residue_class_length (ell q : Nat)
+    (h : 42 <= ell) (hq : ell + 1 = 5 * q) :
+    9 <= q := by omega
+
 theorem six_nonunit_lengths_too_small : 6 * 33 < 250 := by omega
 
 theorem all_unit_lengths_at_most_41_is_too_small
