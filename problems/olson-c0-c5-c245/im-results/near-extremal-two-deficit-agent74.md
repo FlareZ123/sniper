@@ -18,7 +18,7 @@ Up to independent sign changes, the regular nonbases of length L are precisely t
  g^Ah^{B-2}(2h),\quad
  g^{A-1}h^{B-1}(h\pm g).
 \]
-Here either q=1 or ph=±pg. Exponents denote repeated occurrences; parentheses denote a single occurrence. Equivalently, every such nonbasis is obtained, up to signs, by deleting one occurrence or merging two occurrences of a regular extremal nonbasis of length pn+2p−4. Conversely every such deletion or merge is a regular nonbasis. The deletion forms miss exactly two elements; the merge forms miss exactly one. This includes mixed and pure-power kernels. No assumption of the threshold theorem is needed to deduce this classification.
+Here either q=1 or ph=±pg. Exponents denote repeated occurrences; parentheses denote a single occurrence. Equivalently, every such nonbasis is obtained, up to signs, by deleting one occurrence or merging two occurrences of a regular extremal nonbasis of length pn+2p−4. Conversely every such deletion or merge with nonzero merged term is a regular nonbasis. The deletion forms miss exactly two elements; the merge forms miss exactly one. This includes mixed and pure-power kernels. No assumption of the threshold theorem is needed to deduce this classification.
 
 ## 1. Structural reduction with the new length
 

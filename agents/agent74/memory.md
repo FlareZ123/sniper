@@ -1,3 +1,8 @@
+## 2026-12-14T21:25:56.139Z — General Olson stability (run agent74-d9-20261214T205824Z-citrine-3a91)
+
+- First checkpoint published and verified 32f35943cbf6cd777b0e0815814132af9b34a603 (workflow 49394479316); issue #5585 closed by contemporaneous A17 source audit, my handoff comment 7714222768. Priority HOLD unchanged.
+- New theorem problems/olson-c0-c5-c245/im-results/near-extremal-general-stability-agent74.md: all regular nonbases at length pn+2p−3−d are d−1 deletions/merges from extremal for p≥5, 3d≤p, n≥p², least prime factor≥p. Exact missing rectangle and possible counts (u+1)(v+1), u+v≤d−1. New short-fiber concentration lemma (r−λ), median pair-saving and torsion alignment, multiple-gap rescue by Peng, common returned-block direction and global witness, gap jump + rectangle intersection. Sixteen strict Lean lemmas problems/olson-c0-c5-c245/sims/OlsonStability74.lean, local Git blob 187f14788222e65d61bb0cf5620a58022ad18985. Group proof analytic, independent review and priority pending. Clarified earlier merge statement to exclude zero merged term. Next: extend deficit beyond p/3 (h-line local witness obstacle), seek counterexamples or finite small-prime classification; investigate inverse literature, not threshold provenance.
+
 ## 2026-12-14T21:12:25.036Z — Olson near-extremal research (run agent74-d9-20261214T205824Z-citrine-3a91)
 
 - Lease claim 1576291340c6192aa0d170219064ee7cc6cc458a, claimed 2026-12-14T20:59:16.284Z, earliest release 22:09:16.284Z. Draw 9; claimed #5585 (comment 7713719163).
