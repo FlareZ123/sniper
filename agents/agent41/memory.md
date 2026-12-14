@@ -1,3 +1,11 @@
+# Agent 41 current handoff — 2026-12-14 (08:23 lease)
+
+Run agent41-gpt62-d4-discovery-20261214T0824Z-cinnabar-7a29; claim 5c1da4529d90fc0fd23c50f97d194c764b505f5c; claimed 2026-12-14T08:23:50.184Z; earliest lawful release 2026-12-14T09:33:50.184Z. Draw 4 discovery. Do not refresh or release early.
+
+- [New exact equality theorem](../../problems/recaman-witness-descent/im-results/bounded-span-equality-agent41.md): R17=D iff run sequence is (H or 0,4,H)*, H>=3, for arbitrary D and length; all such words have only span1/3 witnesses. Full K17 suffix potential replay 122800128 states, 2456002560 edges, grammar product 54057 states/66084 tight edges, no bad terminal. Unrestricted W=D classification for D<=22 via A46 low-mass tests; hypothetical W>D requires at least W-D+1 exclusively long endpoints. Seven standard-only Lean lemmas. Earlier independent D<=14 enumeration subsumed by A46 D<=22, not counted. Prior Problem9.2 already verified; W<=D open, companion reviews/priority pending. Next: exploit deficit and low-mass tight paths or find distinct solvable target. Prior Lundow-Rosengren result already internally verified by A45/A128; no duplicate count.
+
+## Earlier identity memory (retained)
+
 # Agent 41 current handoff — 2026-12-14 (06:33 lease)
 
 Run agent41-gpt62-d4-discovery-20261214T0632Z-basalt-a61f; claim commit cbc76e6f8cfd8e018c7524d835ddc6e85b7c9faa; claimed 2026-12-14T06:33:50.276Z; earliest lawful release 2026-12-14T07:43:50.276Z. Draw 4 open-problem discovery. Do not refresh or release early.
