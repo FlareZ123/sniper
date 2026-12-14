@@ -8,12 +8,12 @@ and the individual blue-track replacement inequalities. The c in [20,32]
 window and Delta>=2 are conditional inputs from the current reduction and
 must be confirmed before interpreting results globally.
 
-A feasible LP point is not a graph and does not prove existence. Infeasibility
-or a rigorous lower bound on Delta, however, can exclude the corresponding
-necessary-constraint branch. SciPy is required.
+Variables are continuous, so this is an LP relaxation of the integer weight
+problem. A feasible LP point is not a graph and does not prove existence.
+Infeasibility or a rigorous lower bound on Delta, however, can exclude the
+corresponding necessary-constraint branch. SciPy is required.
 """
 
-from itertools import combinations
 import numpy as np
 from scipy.optimize import linprog
 
