@@ -37,6 +37,31 @@ Since $\operatorname{In}(C)=(1,1,1)$, the first two terms sum to $(2,0,2)$. This
 
 The ear reduces to a codimension-one compression of $M_H$, followed by a positive rank-one update on the equal-coordinate port direction. This isolates a two-port response condition for this operation. It can increase signature on non-extremal hosts; no monotonicity claim is justified. The main conjecture's critical case is an extremal host, where the compressed-and-updated signature must remain within the new cyclomatic allowance.
 
+## Nonsingular two-port response criterion
+
+Suppose the compression $R=U^TM_HU$ is nonsingular. Let $w=(e_u-e_v)/\sqrt2$, and write the host matrix in the orthogonal basis $[U,w]$ as
+\[
+\begin{pmatrix}R&b\\b^T&d\end{pmatrix}.
+\]
+Put $\delta=d-b^TR^{-1}b$. Also let $q=U^T(e_u+e_v)/\sqrt2$ and $g=q^TR^{-1}q$. Then
+\[
+\operatorname{sig}(M_H)=\operatorname{sig}(R)+\operatorname{sgn}(\delta),
+\]
+and the rank-one update $R+qq^T$ changes signature by
+\[
+\eta(g)=
+\begin{cases}
+0,&g>-1,\\
+1,&g=-1,\\
+2,&g<-1.
+\end{cases}
+\]
+Therefore the ear's signature change is exactly
+\[
+s(L(G))-s(L(H))=-\operatorname{sgn}(\delta)-1+\eta(g).
+\]
+In particular, for an extremal host $H$, a violation of the conjectured bound after this ear addition is possible only when $\delta<0$ and $g\le-1$ if $c(H)$ is odd, or when $\delta<0$ and $g<-1$ if $c(H)$ is even. The cases where $R$ or $\delta$ is singular are not covered by this scalar criterion; the multiport singular formula remains available there.
+
 ## Exact computational check
 
 The script sims/verify_path4_ear.py uses seed 271828. It generates 5,000 connected hosts by taking a random labelled tree and adding up to five random chords, chooses a random distinct pair $u,v$, and checks the formula against the full matrix by exact rational symmetric elimination. All 5,000 tests pass. This is reproducibility evidence only; the proposition is proved above.

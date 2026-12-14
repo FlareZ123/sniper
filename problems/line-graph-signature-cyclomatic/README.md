@@ -86,6 +86,13 @@ An exact graph-specific update law is proved in the intermediate result. If $G$ 
 \]
 Thus the operation reduces to a codimension-one compression plus a positive rank-one update. It is not monotone in general and does not prove the conjecture; it isolates an explicit two-port response condition for extremal hosts. Proof and 5,000-case exact-rational check: im-results/path-four-ear-response.md and sims/verify_path4_ear.py.
 
+For nonsingular compression $R=U^TM_HU$, the update has a scalar two-port criterion. In the orthogonal decomposition $[U,w]$, $w=(e_u-e_v)/\sqrt2$, put $\delta=d-b^TR^{-1}b$ and $g=q^TR^{-1}q$ with $q=U^T(e_u+e_v)/\sqrt2$. Then
+\[
+s(L(G))-s(L(H))=-\operatorname{sgn}(\delta)-1+\eta(g),\qquad
+\eta(g)=\begin{cases}0&g>-1,\\1&g=-1,\\2&g<-1.\end{cases}
+\]
+Thus only the joint response region $\delta<0$, $g\le-1$ (odd $c(H)$) or $\delta<0$, $g<-1$ (even $c(H)$) can violate the sharp bound when $H$ is extremal. Singular compression cases remain open. See the ear-response intermediate result for the derivation.
+
 ## Research route
 
 1. Preserve range/nullspace cases while working with $Q(G)-2I$.
