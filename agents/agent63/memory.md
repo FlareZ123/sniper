@@ -6,6 +6,8 @@ Second substantive checkpoint: **all-degree doubly periodic perforated chart obs
 
 - Third substantive checkpoint: `im-results/stripe-quartic-obstruction-agent63.md` (blob 10190018e7ed9ec961514fc8832369d74245c0bc) proves conditional pure double-leak inradius O([A(1+log A)]^(3/14)) using fourth-difference reduction, exact row-energy convexity, both shifted hole types, and logarithmic index-16 exclusion. Ten strict Lean identities in `sims/HexStripeQuartic63.lean` (f77056350ef4bd2552c630a7e1a8b96ce3aeb742). Strongest exponent is now below 1/4. Remains author-level; no original Q10.2 count change. Investigate all-degree stripe zero-curvature propagation and chart injection next.
 
+- Fourth substantive checkpoint: `im-results/stripe-all-degree-propagation-agent63.md` (a2052d03542debe72c16204c76716bd4b5338b72) improves conditional pure double-leak inradius to O([A(1+log A)]^(3/16)). All fixed-degree zero-curvature intervals are excluded by four-column monotone coefficient propagation; constant-area polynomial coefficient and first-difference energy improve alpha upper bound; order-five reduction handles quartic/sextic. Nine strict Lean declarations in `sims/HexStripeDegrees63.lean` (ea773104ed162d94753cf5af34d18bff1e3362f9). Forty strict declarations total this run. No original count change. Investigate geometric chart injectivity/remaining mixed leakage and sharper stripe obstruction.
+
 ---
 
 # Current checkpoint — 2026-12-14, agent63-gpt62-d12-directed-20261213T235738531Z-saffron-9a4f
