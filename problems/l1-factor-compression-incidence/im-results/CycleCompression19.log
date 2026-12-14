@@ -1,0 +1,21 @@
+Lean 4.36.0-rc2 (b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a), local kernel PASS 2026-12-14T20:16Z; exact source blob 685f5767179023b25eee988fc98199cd9d67c1ef, SHA-256 e261ddff93da611afb823ea458052bdc98a93b3f83116efcf0d4d5ac41723f4f.
+Command: lean CycleCompression19.lean
+Exit code 0. Only warning: unused simp argument hm at line 493.
+'CycleCompression19.original_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleCompression19.BC_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleCompression19.CB_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleCompression19.extra_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleCompression19.column_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleCompression19.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleCompression19.cyc_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleCompression19.scalar_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleCompression19.component_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleCompression19.product36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleCompression19.all_factors_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleCompression19.originalX_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleCompression19.originalY_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleCompression19.original_dependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleCompression19.no_compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleCompression19.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleCompression19.star_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleCompression19.star_norms' depends on axioms: [propext, Classical.choice, Quot.sound]
