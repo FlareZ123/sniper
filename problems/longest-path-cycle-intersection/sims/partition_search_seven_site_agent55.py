@@ -57,6 +57,7 @@ def balanced_partitions(red_singles, blue_singles):
     red_singles = tuple(sorted(red_singles))
     blue_singles = tuple(sorted(blue_singles))
 
+    @lru_cache(maxsize=None)
     def rec(rs, bs):
         if not rs:
             return [()] if not bs else []
