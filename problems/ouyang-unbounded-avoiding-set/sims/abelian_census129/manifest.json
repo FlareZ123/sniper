@@ -1,0 +1,605 @@
+[
+  {
+    "n": 121,
+    "mods": [
+      11,
+      11
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 3,
+    "assignments": 1181109,
+    "sidon": 442860,
+    "passing": 0,
+    "candidate_file": "targets_11_11.jsonl"
+  },
+  {
+    "n": 121,
+    "mods": [
+      121
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 122,
+    "mods": [
+      122
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 123,
+    "mods": [
+      123
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 124,
+    "mods": [
+      2,
+      62
+    ],
+    "analytic_reason": "even-collision-128"
+  },
+  {
+    "n": 124,
+    "mods": [
+      124
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 125,
+    "mods": [
+      5,
+      5,
+      5
+    ],
+    "analytic_reason": "exponent5-mass4-reduction"
+  },
+  {
+    "n": 125,
+    "mods": [
+      5,
+      25
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 5,
+    "assignments": 2178598,
+    "sidon": 819100,
+    "passing": 0,
+    "candidate_file": "targets_5_25.jsonl"
+  },
+  {
+    "n": 125,
+    "mods": [
+      125
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 126,
+    "mods": [
+      3,
+      42
+    ],
+    "analytic_reason": "even-collision-128"
+  },
+  {
+    "n": 126,
+    "mods": [
+      126
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 127,
+    "mods": [
+      127
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 128,
+    "mods": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "analytic_reason": "high-rank-collision-bound"
+  },
+  {
+    "n": 128,
+    "mods": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      4
+    ],
+    "analytic_reason": "high-rank-collision-bound"
+  },
+  {
+    "n": 128,
+    "mods": [
+      2,
+      2,
+      2,
+      2,
+      8
+    ],
+    "analytic_reason": "high-rank-collision-bound"
+  },
+  {
+    "n": 128,
+    "mods": [
+      2,
+      2,
+      2,
+      4,
+      4
+    ],
+    "analytic_reason": "high-rank-collision-bound"
+  },
+  {
+    "n": 128,
+    "mods": [
+      2,
+      2,
+      2,
+      16
+    ],
+    "analytic_reason": "high-rank-collision-bound"
+  },
+  {
+    "n": 128,
+    "mods": [
+      2,
+      2,
+      4,
+      8
+    ],
+    "analytic_reason": "high-rank-collision-bound"
+  },
+  {
+    "n": 128,
+    "mods": [
+      2,
+      2,
+      32
+    ],
+    "analytic_reason": "rank3-collision-160"
+  },
+  {
+    "n": 128,
+    "mods": [
+      2,
+      4,
+      4,
+      4
+    ],
+    "analytic_reason": "high-rank-collision-bound"
+  },
+  {
+    "n": 128,
+    "mods": [
+      2,
+      4,
+      16
+    ],
+    "analytic_reason": "rank3-collision-160"
+  },
+  {
+    "n": 128,
+    "mods": [
+      2,
+      8,
+      8
+    ],
+    "analytic_reason": "rank3-collision-160"
+  },
+  {
+    "n": 128,
+    "mods": [
+      2,
+      64
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 20,
+    "assignments": 9382768,
+    "sidon": 1816976,
+    "passing": 0,
+    "candidate_file": "targets_2_64.jsonl"
+  },
+  {
+    "n": 128,
+    "mods": [
+      4,
+      4,
+      8
+    ],
+    "analytic_reason": "rank3-collision-160"
+  },
+  {
+    "n": 128,
+    "mods": [
+      4,
+      32
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 36,
+    "assignments": 16888704,
+    "sidon": 2866336,
+    "passing": 0,
+    "candidate_file": "targets_4_32.jsonl"
+  },
+  {
+    "n": 128,
+    "mods": [
+      8,
+      16
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 44,
+    "assignments": 20642368,
+    "sidon": 3824576,
+    "passing": 0,
+    "candidate_file": "targets_8_16.jsonl"
+  },
+  {
+    "n": 128,
+    "mods": [
+      128
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 129,
+    "mods": [
+      129
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 130,
+    "mods": [
+      130
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 131,
+    "mods": [
+      131
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 132,
+    "mods": [
+      2,
+      66
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 12,
+    "assignments": 6194923,
+    "sidon": 1561644,
+    "passing": 0,
+    "candidate_file": "targets_2_66.jsonl"
+  },
+  {
+    "n": 132,
+    "mods": [
+      132
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 133,
+    "mods": [
+      133
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 134,
+    "mods": [
+      134
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 135,
+    "mods": [
+      3,
+      3,
+      15
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 15,
+    "assignments": 8303165,
+    "sidon": 4533276,
+    "passing": 0,
+    "candidate_file": "targets_3_3_15.jsonl"
+  },
+  {
+    "n": 135,
+    "mods": [
+      3,
+      45
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 11,
+    "assignments": 6089261,
+    "sidon": 2925126,
+    "passing": 0,
+    "candidate_file": "targets_3_45.jsonl"
+  },
+  {
+    "n": 135,
+    "mods": [
+      135
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 136,
+    "mods": [
+      2,
+      2,
+      34
+    ],
+    "analytic_reason": "rank3-collision-160"
+  },
+  {
+    "n": 136,
+    "mods": [
+      2,
+      68
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 12,
+    "assignments": 6797192,
+    "sidon": 1188280,
+    "passing": 0,
+    "candidate_file": "targets_2_68.jsonl"
+  },
+  {
+    "n": 136,
+    "mods": [
+      136
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 137,
+    "mods": [
+      137
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 138,
+    "mods": [
+      138
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 139,
+    "mods": [
+      139
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 140,
+    "mods": [
+      2,
+      70
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 12,
+    "assignments": 7437409,
+    "sidon": 1987650,
+    "passing": 0,
+    "candidate_file": "targets_2_70.jsonl"
+  },
+  {
+    "n": 140,
+    "mods": [
+      140
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 141,
+    "mods": [
+      141
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 142,
+    "mods": [
+      142
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 143,
+    "mods": [
+      143
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 144,
+    "mods": [
+      2,
+      2,
+      6,
+      6
+    ],
+    "analytic_reason": "high-rank-collision-bound"
+  },
+  {
+    "n": 144,
+    "mods": [
+      2,
+      2,
+      2,
+      18
+    ],
+    "analytic_reason": "high-rank-collision-bound"
+  },
+  {
+    "n": 144,
+    "mods": [
+      2,
+      6,
+      12
+    ],
+    "analytic_reason": "rank3-collision-160"
+  },
+  {
+    "n": 144,
+    "mods": [
+      2,
+      2,
+      36
+    ],
+    "analytic_reason": "rank3-collision-160"
+  },
+  {
+    "n": 144,
+    "mods": [
+      6,
+      24
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 44,
+    "assignments": 29760397,
+    "sidon": 8075120,
+    "passing": 0,
+    "candidate_file": "targets_6_24.jsonl"
+  },
+  {
+    "n": 144,
+    "mods": [
+      2,
+      72
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 32,
+    "assignments": 21644063,
+    "sidon": 5561240,
+    "passing": 0,
+    "candidate_file": "targets_2_72.jsonl"
+  },
+  {
+    "n": 144,
+    "mods": [
+      12,
+      12
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 60,
+    "assignments": 40581573,
+    "sidon": 10117872,
+    "passing": 1728,
+    "candidate_file": "targets_12_12.jsonl"
+  },
+  {
+    "n": 144,
+    "mods": [
+      4,
+      36
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 44,
+    "assignments": 29759879,
+    "sidon": 6618024,
+    "passing": 1056,
+    "candidate_file": "targets_4_36.jsonl"
+  },
+  {
+    "n": 144,
+    "mods": [
+      3,
+      48
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 30,
+    "assignments": 20291241,
+    "sidon": 7895680,
+    "passing": 0,
+    "candidate_file": "targets_3_48.jsonl"
+  },
+  {
+    "n": 144,
+    "mods": [
+      144
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 145,
+    "mods": [
+      145
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 146,
+    "mods": [
+      146
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 147,
+    "mods": [
+      7,
+      21
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 7,
+    "assignments": 5046888,
+    "sidon": 2366406,
+    "passing": 0,
+    "candidate_file": "targets_7_21.jsonl"
+  },
+  {
+    "n": 147,
+    "mods": [
+      147
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  },
+  {
+    "n": 148,
+    "mods": [
+      2,
+      74
+    ],
+    "analytic_reason": null,
+    "normalized_roots": 4,
+    "assignments": 2945224,
+    "sidon": 859272,
+    "passing": 0,
+    "candidate_file": "targets_2_74.jsonl"
+  },
+  {
+    "n": 148,
+    "mods": [
+      148
+    ],
+    "analytic_reason": "cyclic-census-separate"
+  }
+]

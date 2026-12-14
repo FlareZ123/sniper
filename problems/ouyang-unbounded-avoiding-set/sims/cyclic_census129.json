@@ -1,0 +1,170 @@
+[
+  {
+    "n": 121,
+    "assignments": 787406,
+    "sidon": 293378,
+    "passing": 0
+  },
+  {
+    "n": 122,
+    "assignments": 807883,
+    "sidon": 252172,
+    "passing": 0
+  },
+  {
+    "n": 123,
+    "assignments": 1242952,
+    "sidon": 535052,
+    "passing": 0
+  },
+  {
+    "n": 124,
+    "assignments": 2549632,
+    "sidon": 550506,
+    "passing": 0
+  },
+  {
+    "n": 125,
+    "assignments": 1307158,
+    "sidon": 501286,
+    "passing": 0
+  },
+  {
+    "n": 126,
+    "assignments": 4466586,
+    "sidon": 1539318,
+    "passing": 0
+  },
+  {
+    "n": 127,
+    "assignments": 457804,
+    "sidon": 179282,
+    "passing": 0
+  },
+  {
+    "n": 128,
+    "assignments": 5629684,
+    "sidon": 1604040,
+    "passing": 0
+  },
+  {
+    "n": 129,
+    "assignments": 1441747,
+    "sidon": 649980,
+    "passing": 0
+  },
+  {
+    "n": 130,
+    "assignments": 2953870,
+    "sidon": 998212,
+    "passing": 0
+  },
+  {
+    "n": 131,
+    "assignments": 504188,
+    "sidon": 204268,
+    "passing": 0
+  },
+  {
+    "n": 132,
+    "assignments": 7227371,
+    "sidon": 2269116,
+    "passing": 0
+  },
+  {
+    "n": 133,
+    "assignments": 1585533,
+    "sidon": 643010,
+    "passing": 0
+  },
+  {
+    "n": 134,
+    "assignments": 1081921,
+    "sidon": 381940,
+    "passing": 0
+  },
+  {
+    "n": 135,
+    "assignments": 3875101,
+    "sidon": 1734152,
+    "passing": 0
+  },
+  {
+    "n": 136,
+    "assignments": 5664492,
+    "sidon": 1659408,
+    "passing": 0
+  },
+  {
+    "n": 137,
+    "assignments": 579479,
+    "sidon": 245962,
+    "passing": 0
+  },
+  {
+    "n": 138,
+    "assignments": 3556150,
+    "sidon": 1394180,
+    "passing": 0
+  },
+  {
+    "n": 139,
+    "assignments": 606148,
+    "sidon": 261032,
+    "passing": 0
+  },
+  {
+    "n": 140,
+    "assignments": 8676913,
+    "sidon": 2782714,
+    "passing": 20
+  },
+  {
+    "n": 141,
+    "assignments": 1900735,
+    "sidon": 926932,
+    "passing": 0
+  },
+  {
+    "n": 142,
+    "assignments": 1295333,
+    "sidon": 489732,
+    "passing": 0
+  },
+  {
+    "n": 143,
+    "assignments": 1985748,
+    "sidon": 882938,
+    "passing": 0
+  },
+  {
+    "n": 144,
+    "assignments": 14880399,
+    "sidon": 5450496,
+    "passing": 0
+  },
+  {
+    "n": 145,
+    "assignments": 2073118,
+    "sidon": 935800,
+    "passing": 14
+  },
+  {
+    "n": 146,
+    "assignments": 1411831,
+    "sidon": 550588,
+    "passing": 2
+  },
+  {
+    "n": 147,
+    "assignments": 3604880,
+    "sidon": 1739412,
+    "passing": 4
+  },
+  {
+    "n": 148,
+    "assignments": 4417768,
+    "sidon": 1177784,
+    "passing": 20
+  }
+]

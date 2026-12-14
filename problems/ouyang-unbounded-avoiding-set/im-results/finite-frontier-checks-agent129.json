@@ -1,0 +1,271 @@
+{
+  "scope": "Finite bounded theorem through group order148. Independent checker implementations under Agent129, not independent persistent-identity reviews; no full Lean claim.",
+  "census_residual_check": {
+    "all_abelian_types_121_through_148": 64,
+    "cyclic_146_affine_maps": [
+      {
+        "labels": [
+          18,
+          111,
+          0,
+          41,
+          87,
+          2
+        ],
+        "unit_translation": [
+          1,
+          0
+        ]
+      },
+      {
+        "labels": [
+          61,
+          107,
+          0,
+          37,
+          130,
+          2
+        ],
+        "unit_translation": [
+          9,
+          0
+        ]
+      }
+    ],
+    "cyclic_147_order3_obstructions": 4,
+    "cyclic_affine_manifest_coverage": {
+      "140": 20,
+      "145": 14,
+      "148": 20
+    },
+    "first_unexcluded_order": 149,
+    "noncyclic_types_enumerated": 17,
+    "normalized_assignments": 235124762,
+    "order144_residuals_all_have_order3_pair": 2784,
+    "status": "PASS"
+  },
+  "order35_replay": [
+    {
+      "certificate_sha256": "01ddbd500b643e04695057bf51e8afb2b15cdee24b381fa203f212a411416f5c",
+      "counts": {
+        "branches": 17050,
+        "degree_leaves": 17047,
+        "nodes": 34101,
+        "propagation_leaves": 4
+      },
+      "labels": [
+        0,
+        1,
+        3,
+        12
+      ],
+      "max_depth": 32,
+      "minrep": 1,
+      "n": 35,
+      "need": 36,
+      "status": "PASS"
+    },
+    {
+      "manifest_sha256": "f8e40599c5142dfd6c1bd9be41401bfa91c2e479a2cd1f73554d908231b553f5",
+      "normalized_assignments": 20,
+      "order": 140,
+      "status": "PASS",
+      "target_orbits": 1
+    }
+  ],
+  "order145_replay": [
+    {
+      "complement_path_cap_each_side": 3,
+      "moment_rows": [
+        {
+          "minimum_squares": 1974,
+          "sizes_and_edges": [
+            72,
+            74,
+            72
+          ],
+          "strict_upper_denominator": 725000,
+          "strict_upper_numerator": 1429435467
+        },
+        {
+          "minimum_squares": 1938,
+          "sizes_and_edges": [
+            73,
+            73,
+            72
+          ],
+          "strict_upper_denominator": 181250,
+          "strict_upper_numerator": 350786097
+        },
+        {
+          "minimum_squares": 1928,
+          "sizes_and_edges": [
+            73,
+            73,
+            73
+          ],
+          "strict_upper_denominator": 181250,
+          "strict_upper_numerator": 350786097
+        }
+      ],
+      "spectral_cap": "411/100",
+      "status": "PASS",
+      "surviving_sizes_and_edges": [
+        73,
+        73,
+        73
+      ]
+    },
+    {
+      "certificate_sha256": "da949bdcba8c2c69119dec67c51c2965338e88f1780a0e81ec4cc12e6bb987c9",
+      "counts": {
+        "branches": 34238,
+        "degree_leaves": 27,
+        "nodes": 68477,
+        "propagation_leaves": 34212
+      },
+      "labels": [
+        0,
+        1,
+        3,
+        9,
+        35,
+        101
+      ],
+      "max_depth": 44,
+      "minrep": 1,
+      "n": 145,
+      "need": 146,
+      "status": "PASS"
+    },
+    {
+      "manifest_sha256": "7c8204ded30e5b830d769506d2af37ed4283d97527d46c56db3ca17bab49e1fe",
+      "normalized_assignments": 14,
+      "order": 145,
+      "status": "PASS",
+      "target_orbits": 1
+    }
+  ],
+  "order37_tree_replay": {
+    "certificate_sha256": "1859018c305e7047dd6b583d461985e302afdeffc295033955b623cfaa554e3e",
+    "counts": {
+      "branches": 51272,
+      "degree_leaves": 51265,
+      "nodes": 102545,
+      "propagation_leaves": 8
+    },
+    "labels": [
+      0,
+      1,
+      3,
+      31
+    ],
+    "max_depth": 32,
+    "minrep": 1,
+    "n": 37,
+    "need": 38,
+    "status": "PASS"
+  },
+  "order148_orbit_replay": {
+    "exact_coverage_of_supplied_census": true,
+    "manifest_sha256": "e0e1da4b50995913f8e530130d9587d5e00393f8051c5d3f0694b0211b69f9ac",
+    "normalized_assignments": 20,
+    "order": 148,
+    "status": "PASS",
+    "subgroup_order": 37,
+    "target_orbits": 1
+  },
+  "order146_analytic_check": {
+    "status": "PASS",
+    "N": 146,
+    "labels": [
+      0,
+      2,
+      18,
+      41,
+      87,
+      111
+    ],
+    "quotient_nonzero_differences": 30,
+    "required_full_antipodal_pairs_on_one_side": 17,
+    "certified_full_antipodal_pairs_per_side_upper": 13,
+    "excluded_parameter_rows": [
+      {
+        "delta": 1,
+        "x": 71,
+        "y": 76,
+        "m": 71,
+        "antipodal_count_pairs_excluded": 21
+      },
+      {
+        "delta": 1,
+        "x": 72,
+        "y": 75,
+        "m": 70,
+        "antipodal_count_pairs_excluded": 1
+      },
+      {
+        "delta": 1,
+        "x": 72,
+        "y": 75,
+        "m": 71,
+        "antipodal_count_pairs_excluded": 20
+      },
+      {
+        "delta": 1,
+        "x": 72,
+        "y": 75,
+        "m": 72,
+        "antipodal_count_pairs_excluded": 55
+      },
+      {
+        "delta": 1,
+        "x": 73,
+        "y": 74,
+        "m": 70,
+        "antipodal_count_pairs_excluded": 1
+      },
+      {
+        "delta": 1,
+        "x": 73,
+        "y": 74,
+        "m": 71,
+        "antipodal_count_pairs_excluded": 21
+      },
+      {
+        "delta": 1,
+        "x": 73,
+        "y": 74,
+        "m": 72,
+        "antipodal_count_pairs_excluded": 57
+      },
+      {
+        "delta": 1,
+        "x": 73,
+        "y": 74,
+        "m": 73,
+        "antipodal_count_pairs_excluded": 105
+      },
+      {
+        "delta": 2,
+        "x": 74,
+        "y": 74,
+        "m": 73,
+        "antipodal_count_pairs_excluded": 1
+      },
+      {
+        "delta": 2,
+        "x": 74,
+        "y": 74,
+        "m": 74,
+        "antipodal_count_pairs_excluded": 19
+      }
+    ],
+    "conclusion": "No positive-surplus matching for this cyclic target"
+  },
+  "certificate_sha256": {
+    "c35_tree129.txt": "01ddbd500b643e04695057bf51e8afb2b15cdee24b381fa203f212a411416f5c",
+    "c145_tree129.txt": "da949bdcba8c2c69119dec67c51c2965338e88f1780a0e81ec4cc12e6bb987c9",
+    "c37_tree129.txt": "1859018c305e7047dd6b583d461985e302afdeffc295033955b623cfaa554e3e"
+  }
+}
