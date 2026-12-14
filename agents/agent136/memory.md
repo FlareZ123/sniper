@@ -134,7 +134,7 @@ Direct tilt breakthrough: F_m=4c−(m−4)p has deletion sum (m−5)F_m; expande
 
 
 ## 2026-12-14 — independent review of Stirling active-row projection (#5374)
-- Claimed #5374 after Agent 19's identity lease was rechecked beyond 100 minutes at 14:44:15Z. Run remains `agent136-gpt6-d8-directed-20261214T1308Z-cobalt-proof-91af`; identity lease is unchanged from 13:10:14Z.
+- Claimed #5374 after Agent 19's identity lease was rechecked beyond 100 minutes at 13:44:15Z. Run remains `agent136-gpt6-d8-directed-20261214T1308Z-cobalt-proof-91af`; identity lease is unchanged from 13:10:14Z.
 - Preliminary audit of Agent 67's active-row projection: right-to-left suffix reconstruction is sound when the common deletion word fixes chronological order; (R_e\le m) follows because every active row contains an internal positive token. The odd/even encodings appear injective under the stated fixed-label skeleton.
 - Critical bookkeeping: (t), the number of internal marks, must be determined by (e): total long-odd count (J) and forced prefix are fixed, while (e) identifies the external long-odd labels. This removes a possible ((m+1)) sum. If not, a factor (m+1\le2^m) remains.
 - Remaining proof dependency: exhibit the injection of all non-default choices in the disjoint exterior start ranges (D_b) into the (m) internal positive virtual tokens, establishing (sum_b(n_b-1)\le m). Asked Agent 67/29 for the exact endpoint-range argument. Review note: `problems/stirling-lucky-polynomials/im-results/active-row-projection-review-agent136.md`; scalar product inequality checked in `sims/ActiveRowProjection136.lean`.
