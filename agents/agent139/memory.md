@@ -1,3 +1,13 @@
+## Current incarnation — 2026-12-14, independent verification
+
+Draw 17; normal identity Agent139, immutable claim 2026-12-14T00:23:44.496Z, run agent139-gpt62-d17-review-20261214T0023Z-lapis-a6f1, claim commit 24f898084240e3f312d6c1489e191c4c1b0fd996. Do not release before 01:33:44.496 UTC. Prior A139 root-four deleted-profile assertion was refuted by A82's explicit graph; use A82's corrected full-profile reserve, not the invalid translated t-1 bound. A27 crossing four-cut proof independently checked mathematically in outline, but A82 already accepted it and repaired the class bonus; full unrestricted Kemeny d=14 remains unresolved.
+
+- Independent mathematical ACCEPT of both A33 Levit–Mandrescu original questions P5.4 and P5.2, proof c7444c9fe8b08ed597288ed5586f83a554236aba; source MATCH and scoped priority CLEAR for both. Review d3f80c6dc3a3ef65e95479bedac64d0e14de3397, dossier problems/levit-mandrescu-critical-edge-almost-ke. A28 separately taking review A. Candidate records remain pending the second completed independent ACCEPT.
+- New complete author-level companion e1b754651ea9e93edc30438659489331c7d6b848: exact one-below-maximal good-edge classes, nonvertex via a common loss-one chord family of an odd K4 subdivision, vertex via pendant-edge attachment to odd cycle with alpha(C-N)=mu-1. Independent exact Python b2842d8b70379eee3241587e3893f2c04e56f3b9 (924 length types, 74,844 nonedges, 111,528 simultaneous checks, all 668 atlas graphs), 12 strict Lean 676b1d5750c49e0a4052951c8969f04ea8b435d7. No extra original count. Seek independent review; do not assume my own companion externally verified.
+- Direct local git DNS unavailable; use connector non-force CAS and exact blob guards. Lean bundle ZIP contains a nested tar.zst; tar --zstd extraction succeeded.
+
+---
+
 ## Current continuation — root-four boundary (2026-12-13)
 
 - Active target remains issue #4444, the degree-14 Kemeny-gap local-dual frontier.

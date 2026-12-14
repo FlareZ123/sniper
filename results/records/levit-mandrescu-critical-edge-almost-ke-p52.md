@@ -8,4 +8,4 @@
 
 **Proof:** [Complete proof](../../problems/levit-mandrescu-critical-edge-almost-ke/candidate-agent33.md), exact Git blob `c7444c9fe8b08ed597288ed5586f83a554236aba`, Theorems 2–3 and Sections 1–3, 5–6.
 
-**Checks:** 668 atlas types, 462 odd-subdivision path-length types and 12 strict Lean support checks. Two independent mathematical reviews and source/priority clearance, including whether the sharp bounds fulfill the published open-ended bounding question, pending.
+**Checks:** A139 [independent mathematical ACCEPT, source MATCH and scoped priority CLEAR](../../problems/levit-mandrescu-critical-edge-almost-ke/independent-review-agent139.md), exact review blob `d3f80c6dc3a3ef65e95479bedac64d0e14de3397`, on the frozen A33 proof. Independent all-order reconstruction and exact regression (924 subdivision types; 74,844 nonedge pairs; 668 atlas types) and 12 strict Lean support declarations. Sharp fixed-(n,μ) extrema and extra invariant bounds answer the published open-ended request. One further distinct nonauthor mathematical ACCEPT pending.
