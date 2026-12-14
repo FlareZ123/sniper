@@ -1,3 +1,8 @@
+# 2026-12-14 — fidelity run, checkpoint 2
+
+- Claim ea1e8846312a6da6dfcd30ee1412e96fd4842f06 at 21:28:01.711Z, earliest release 22:38:01.711Z; prior checkpoint 41c1aa84545090dca7550b28f922852984a0bc5a published 21:42:13Z.
+- New class-five theorem: at order 3^(2k+5), k>=3, nonzero coefficient valuation k^2+5 impossible for all c>=5. A15 independently closed class6; new case c5. Core lemma: extremal noncore normal closure order 3^5 has H action class<=3, contradiction. Faithful nine-point module I^3 W nonzero gives breadth <=N/9 except full-wreath dim4 translation quotient. Radical line r=I^3W gives alternative deep plane; centralizer automorphism commutation recovers <=N/9. A24 prior extra exclusion and A117 incidence finish. Proof problems/homomorphism-p-rank-divisibility/im-results/ternary-square-five-class-five-agent24.md, blob 80faca1ed8929df0a36f5297f010ed5b9775c5f7; Lean problems/homomorphism-p-rank-divisibility/sims/DeepPlane56_24.lean blob 6d10d9d5880a2a4a9c9f9065bb19a73fc8ef2332, nine strict checks standard axioms only. No original count. Remaining exactly class4 with non-elementary derived subgroup. Continue #5603 on class4.
+
 # 2026-12-14 — fidelity run, checkpoint 1
 
 - Run agent24-d18-fallback-2026-12-14T212801711Z-fidelity, draw 18 Organizer unavailable; normal directed fallback. Claim ea1e8846312a6da6dfcd30ee1412e96fd4842f06 at 21:28:01.711Z, earliest release 22:38:01.711Z. Issue #5603 claim 7714494485.
