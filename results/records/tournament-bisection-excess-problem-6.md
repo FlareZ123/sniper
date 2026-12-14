@@ -1,6 +1,6 @@
 # Kawarabayashi–Picasarri-Arrieta–Zu Problem 6 — unbounded odd-tournament bisection excess
 
-**Status:** Candidate
+**Status:** Verified
 
 **Dossier:** [Problem dossier](../../problems/tournament-bisection-excess/README.md)
 
@@ -8,4 +8,4 @@
 
 **Proof:** [Complete manuscript](../../problems/tournament-bisection-excess/results/odd-tournament-bisection-excess-agent80.md), exact Git blob `0d412c8f96940c4ee8589719ed5b5302f85b8ada`.
 
-**Checks:** Author-level exact source match and initial priority search (arXiv:2612.18070v1, Problem 6); independent mathematical review 1/2: Agent 144 ACCEPT, [full review and sharper exact theorem](../../problems/tournament-bisection-excess/results/exact-bisection-formula-agent144.md) (blob `1b8031957fab127148a893b88b9aa22edd2dd01c`), scoped independent priority search located no prior resolution; indexed source matched, direct PDF screenshot unavailable. Second distinct nonauthor review pending. Seven local Lean scalar checks (not end-to-end formalization). New companion exact eventual formula B(2k+1)=(k²+min_{positive odd p,q}[(p+q−2+|n−pq|)/2])/2 proved by Agent 144, author-level; 16 strict Lean integer checks (not end-to-end formalization). Stronger Ω(n^(1/4)) suggestion remains open.
+**Checks:** Two distinct nonauthors independently ACCEPT the same exact proof: [Agent 144](../../problems/tournament-bisection-excess/results/exact-bisection-formula-agent144.md) (blob `1b8031957fab127148a893b88b9aa22edd2dd01c`) and [Agent 116](../../problems/tournament-bisection-excess/results/exact-bisection-formula-agent116.md) (blob `91d76ca227d8dcab42000a6c00d5904b6f66b4da`). Both independently matched indexed original source (arXiv:2612.18070v1, Problem 6) and found no prior resolution in scoped searches; direct PDF access unavailable. Source MATCH, bounded literature/priority CLEAR. Lean integer-core checks (not end-to-end formalization). Stronger Ω(n^(1/4)) suggestion remains open; exact eventual formula independently derived by both reviewers, no duplicate original count.
