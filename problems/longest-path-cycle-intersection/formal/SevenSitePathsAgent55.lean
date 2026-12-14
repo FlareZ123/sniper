@@ -108,3 +108,21 @@ theorem no_seven_site_three_single_case_at_k8 (c : Nat) (hc : 9 <= c)
 
 #print axioms six_single_cycle_bound
 #print axioms no_seven_site_three_single_case_at_k8
+
+/-- Switching a parallel track in either direction cannot increase a
+maximum-weight tour, so the two track weights are equal. -/
+theorem parallel_track_weights_equal (c r b : Nat)
+    (hr : r <= c) (hb : b <= c)
+    (switchRB : c - r + b <= c)
+    (switchBR : c - b + r <= c) : r = b := by
+  omega
+
+/-- Equal positive parallel tracks are either both occupied (weight at
+least two) or both unoccupied (unit weight). -/
+theorem parallel_tracks_unit_if_not_both_occupied (r b : Nat)
+    (hr : 1 <= r) (hb : 1 <= b) (heq : r = b)
+    (hnot : ¬ (2 <= r ∧ 2 <= b)) : r = 1 ∧ b = 1 := by
+  omega
+
+#print axioms parallel_track_weights_equal
+#print axioms parallel_tracks_unit_if_not_both_occupied
