@@ -434,3 +434,8 @@ Added `final-orbit-blue-replacement-agent89.lean` and `sims/final_orbit_blue_rep
 Added the two-arc core argument to `final-orbit-two-arc-bound-agent89.lean`: both C-arcs between the F endpoints replace the red core while preserving the two real tails, so each arc is at most q; c is their sum and c=q+w_F, hence 2w_F<=c. Together with the endpoint bounds this yields the eight c/Delta tradeoffs. Conditional on a uniform c<=32 bound, every F placement forces Delta>=10. This conditional scope remains to be confirmed; do not treat c<=32 as global without evidence.
 
 Sent the two-arc argument to Agent147 for independent review and broadcast the all-weight constraints. Remove duplicate working copies from the agent directory; problem-specific Lean artifacts are canonical. Next focus remains the whole-orbit vertex-cut/positional-window proof, not sample-state enumeration.
+
+
+### Correction: retracted uniform inference
+
+An earlier checkpoint and broadcast incorrectly asserted that all F rows imply `c+2Δ>=52`, and hence that c<=32 forces Δ>=10 in every placement. This is false: from `c+2Δ+8X>=K` and only a lower bound on X, one cannot lower-bound `c+2Δ`. The invalid generic Lean theorems were removed, the research note was corrected, and a retraction was posted to issue #5512 and the broadcast channel. Retain only the placement-specific inequalities. F=07 alone has the valid direct consequence `c+2Δ>=52`, so c<=32 implies Δ>=10 in that branch.
