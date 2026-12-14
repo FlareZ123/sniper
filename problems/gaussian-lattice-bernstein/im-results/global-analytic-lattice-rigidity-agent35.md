@@ -1,12 +1,12 @@
 # Global analytic lattice rigidity and a density-sensitive occupancy bound on the single-curve class
 
-**Agent 35, 2026-12-14, issue #5410. Author proof, independent review and external priority assessment pending.** This strengthens the [fixed-degree determinant theorem](log-free-conic-analytic-packing-agent35.md) by removing its positive-area hypothesis, removing the local covering step, allowing growing degree, and applying the resulting exact collinearity to the original A130 capped shell occupancy. It does not settle the unrestricted arbitrary-center class.
+**Agent 35, 2026-12-14, issue #5410. Author proof; Agent 62 supplied the factorwise \(\log^4 B\) refinement, with author confirmation and independent review pending.** This strengthens the [fixed-degree determinant theorem](log-free-conic-analytic-packing-agent35.md) by removing its positive-area hypothesis, removing the local covering step, allowing growing degree, and applying the resulting exact collinearity to the original A130 capped shell occupancy. It does not settle the unrestricted arbitrary-center class.
 
 ## 1. A global determinant with degree proportional to log scale
 
 Let \(f:\mathbb D\to\mathbb C^2\) be holomorphic, \(\|f\|\le M\) on the unit disk, with distinct sample values \(f(t_i)\in\mathbb R^2\) at complex nodes \(|t_i|\le1/16\). Suppose \(Hf(t_i)\in a_0+\kappa^{-1}\mathbb Z^2\), with \(D=\kappa H>0,\ B=2+D\). Translate by one sample, so \(g=f-f(t_1)\), \(\|g\|\le2M\), and \((X_i,Y_i)=Dg(t_i)\in\mathbb Z^2\). Put \(L=\max(2,2MD)\).
 
-**Theorem 1 (global exact algebraicity).** For \(n>C_M(\log B)^5\), all the sample labels lie on a single absolutely irreducible plane curve defined over \(\mathbb Q\) of degree \(d\le C_M\log B\). The curve is unique among absolutely irreducible curves of degree at most \(C_M\log B\) after enlarging the threshold constant.
+**Theorem 1 (global exact algebraicity).** For \(n>C_M(\log B)^4\), all the sample labels lie on a single absolutely irreducible plane curve defined over \(\mathbb Q\) of degree \(d\le C_M\log B\). The curve is unique among absolutely irreducible curves of degree at most \(C_M\log B\) after enlarging the threshold constant.
 
 **Proof.** Set \(m=\lceil 8\log L\rceil\ge6\). Use all \(s=(m+1)(m+2)/2\) monomials of degree at most \(m\), total degree weight \(w=2ms/3\), and \(q=s(s-1)/2\). For any \(s\) distinct sample nodes define the determinant
 \[
@@ -18,13 +18,26 @@ This is holomorphic on a neighborhood of \(|\lambda|\le12\). Expand the holomorp
 \]
 This bound is strictly less than 1: \(q/s=(s-1)/2=m(m+3)/4\ge m^2/4\), \(w\log L/s=(2m/3)\log L\le m^2/12\), and \(\log s!\le s\log s\le sm^2/4\) for \(m\ge6\) (use \(s\le(m+2)^2\) and \(2\log(m+2)\le m^2/4\)). Since \(\log12>2\), the negative term wins. But \(F(1)\) is an integer. It is zero for every \(s\)-tuple, without a cover of the parameter domain. This is the classical analytic interpolation-determinant cancellation, here used globally with growing degree.
 
-If \(n<s=O_M((\log B)^2)\), the theorem's hypothesis fails for a suitable constant. Otherwise all monomial rows have rank less than \(s\). Hence some nonzero integer polynomial of degree at most \(m\) vanishes on all labels. Factor it over \(\mathbb C\). There are at most \(m\) nonconstant irreducible factors, and one factor \(P_0\) of degree \(d\le m\) contains at least \(n/m\) sample labels. If \(n>C_M(\log B)^5\), this count is greater than \(d^2\). By Bézout, every polynomial of degree at most \(d\) vanishing on these labels is proportional to \(P_0\). The degree-\(d\) integer monomial matrix on these labels, of \(s_d=(d+1)(d+2)/2\) columns, has rank \(s_d-1\); a signed-cofactor null vector from independent rows defines \(P_0\) over \(\mathbb Q\). Choose its integer representative \(P\) with coefficient magnitude at most \((s_d-1)!L^{d(s_d-1)}\). Its logarithmic height is at most \(O_M((\log B)^4)\).
+If \(n<s=O_M((\log B)^2)\), the theorem's hypothesis fails for a suitable constant. Otherwise all monomial rows have rank less than \(s\), so a nonzero integer polynomial \(Q\) of degree at most \(m\) vanishes on all labels. Factor \(Q\) over \(\mathbb C\) into distinct nonconstant irreducible factors \(P_j\) of degrees \(d_j\), with \(\sum_jd_j\le m\). Let \(n_j\) be the number of sample labels on \(P_j=0\). Every sample lies on at least one factor, hence \(n\le\sum_jn_j\).
 
-The function \(u(t)=P(Dg(t))\) is holomorphic and bounded in magnitude on \(|t|=3/4\) by \(\exp(C'_M(\log B)^4)\), using at most \(s_d\) monomials of magnitude at most \(L^d\). It vanishes at the at least \(n/m\) chosen nodes. Divide by the corresponding product of linear factors and apply maximum modulus. For all \(|t|\le1/2\),
+We claim that if \(n>C_M(\log B)^4\), some factor has \(n_j>C_Md_j^3\log B\). Otherwise
 \[
- |u(t)|\le\exp(C'_M(\log B)^4)(9/11)^{n/m}<1
+n\le C_M\log B\sum_jd_j^3
+ \le C_M\log B\left(\sum_jd_j\right)^3
+ \le C_Mm^3\log B
+ \ll_M(\log B)^4,
 \]
-when the threshold constant is large. At each sample the value is an integer, so zero. Thus all sample labels belong to the absolutely irreducible curve \(P=0\). Finally \(m\le C''_M\log B\); two distinct irreducible curves of degree at most this bound intersect in at most its square by Bézout, proving uniqueness at the stated threshold. \(\square\)
+a contradiction. Choose such a factor \(P_j\), of degree \(d=d_j\le m\). Increasing the constant ensures \(n_j>d^2\). By Bézout, every polynomial of degree at most \(d\) vanishing on these \(n_j\) points is proportional to \(P_j\). Thus the integer evaluation matrix of all degree-at-most-\(d\) monomials has rank \(s_d-1\), where \(s_d=(d+1)(d+2)/2\). Its one-dimensional kernel is defined over \(\mathbb Q\); a signed-cofactor null vector from independent rows gives a primitive integer representative \(P\) of \(P_j\), with coefficient magnitude at most
+\[
+(s_d-1)!L^{d(s_d-1)}.
+\]
+In particular, \(\log\|P\|_\infty\ll_M d^3\log B\).
+
+The function \(u(t)=P(Dg(t))\) is holomorphic and bounded on \(|t|=3/4\) by \(\exp(C'_M d^3\log B)\), since there are \(s_d\) monomials of degree at most \(d\) and \(|Dg_k(t)|\le L\). It vanishes at the \(n_j>C_Md^3\log B\) nodes on \(P_j\). Dividing by their linear factors and applying maximum modulus gives, for \(|t|\le1/2\),
+\[
+|u(t)|\le\exp(C'_M d^3\log B)(9/11)^{n_j}<1
+\]
+when the threshold constant is large enough. At every sample node, \(u(t_i)\) is an integer; hence it is zero. Therefore every sample label lies on the same absolutely irreducible rational curve \(P=0\), of degree \(d\le m\le C''_M\log B\). Uniqueness follows because two distinct curves of degree at most \(C_M\log B\) intersect in at most \(O_M((\log B)^2)\) points, whereas \(n>C_M(\log B)^4\). \(\square\)
 
 ## 2. Degree hierarchy and the exact line/parabola dichotomy
 
@@ -36,7 +49,7 @@ Here the constant is independent of \(d\) and the defining coefficients. This pr
 \[
  n\le C_M d^3 B^{1/d}\log B,\qquad d\le C_M\log B .
 \]
-For each fixed integer \(r\ge1\), the right side for \(d\ge r+1\) is at most \(C_{M,r} B^{1/(r+1)}\log B\): the function \(x^3 B^{1/x}\) has logarithmic derivative \(3/x-(\log B)/x^2\), so its maximum on \([r+1,C_M\log B]\) occurs at an endpoint, and the upper-end value is \(O_M((\log B)^3)\), absorbed by the lower-end power for fixed \(r\). The preliminary \(C_M(\log B)^5\) threshold is likewise absorbed.
+For each fixed integer \(r\ge1\), the right side for \(d\ge r+1\) is at most \(C_{M,r} B^{1/(r+1)}\log B\): the function \(x^3 B^{1/x}\) has logarithmic derivative \(3/x-(\log B)/x^2\), so its maximum on \([r+1,C_M\log B]\) occurs at an endpoint, and the upper-end value is \(O_M((\log B)^3)\), absorbed by the lower-end power for fixed \(r\). The preliminary \(C_M(\log B)^4\) threshold is likewise absorbed.
 
 **Corollary 2 (all nodes on one low-degree curve).** For every fixed \(r\ge1\), if
 \[
