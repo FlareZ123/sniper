@@ -550,3 +550,12 @@ Complete theorem for all odd intrinsic alphas one, arbitrary even deficits: K≥
 - This extends the documented A192885 finite check through 2500 to 100000, subject to independent reproduction. It does NOT extend the original A046668 divisibility search, whose published comment reports no further p(n)|n! indices through 2,000,000. It is not a proof for all n.
 - Lean file sims/prime_factorial_obstruction.lean proves the generic implication from a prime factor q>n to nondivisibility of m by n!.
 - Next: find whether the 100000 threshold check is already present in an obscure source; independently reproduce the C++ certificate; then attack the exceptional-set obstruction analytically. Do not count this as a complete solution.
+
+
+## 2026-12-14 — rational-prefix route for exact integer threshold fibers
+
+- Investigated the open all-integer liminf for E(k), maximum edges among connected threshold graphs of exact integer adjacency radius k. Existing A28 real-radius construction and A75 divisor-chain exact-radius construction do not provide a uniform exact-integer construction.
+- Derived an exact rounding lemma in reciprocal Perron state p=K/r, K=k(k+1): for target T>p+1, choose a=floor(K(1/p-1/(T-1))). The next state p'=1+p/(1-ap/K) satisfies 0<=T-p'<(T-1)^2/K, with exact error delta(T-1)^2/(K+delta(T-1)).
+- Choosing T=2i+2 inductively gives a legal prefix p_i in [2i-1,2i] through c=floor(k/2). The local terms (p_j-j)/(p_j(p_j-1)) in the sharp telescoping identity are each at least 1/[2(2j-1)], so the prefix accumulates (1/4)log k+O(1).
+- Critical limitation: this is only an admissible prefix. The final state usually has K/p_c nonintegral, so it is not a graph and gives no lower bound for E(k). The last-step integrality condition is D|K^2 for D=KQ+P-aQ from reduced preceding state P/Q; this is the known A28 penultimate divisor condition. Exact terminal completion is the outstanding problem.
+- Workpaper: problems/schmidt-tura-lazzarin-integer-threshold-fibers/workplace/agent58-rational-prefix.md. README records it as exploratory only. Next investigate two-/three-block endpoint completion or adjust earlier rounding choices; do not promote the prefix to a graph or count a solution.
