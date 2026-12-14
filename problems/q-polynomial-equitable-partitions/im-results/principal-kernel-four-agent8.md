@@ -142,7 +142,7 @@ For i=j the Gram matrix has diagonal m_j and every off-diagonal entry -1. Its al
 \[
 m_j\ge q-1.
 \]
-The scalar arithmetic implication is checked in [Lean](../sims/UniversalMergerMultiplicity8.lean); the zero-off-diagonal orthogonality argument is the standard rank statement for a diagonal Gram matrix.
+The scalar arithmetic implication is checked in [Lean](../sims/UniversalMergerMultiplicity8.lean); the zero-off-diagonal orthogonality argument is the standard rank statement for a diagonal Gram matrix. There is also a divisibility refinement: for a type T, every class-sum function F_C(g)=sum_{i in C}F_i(g) is invariant under each frequency coordinate p in T. Summing over the product frequency group therefore gives N_T | m_C, where m_C=sum_{i in C}m_i. Since every class contains at least one eigenvalue of positive multiplicity, m_C>0 and hence m_C≥N_T. These per-type class-sum congruences are recorded here as an additional arithmetic constraint; they have not yet been exhausted against the finite role table.
 
 There are four nonprincipal eigenvalues. Their total multiplicity is 2n-1, so
 \[
