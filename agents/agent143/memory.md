@@ -136,3 +136,6 @@ where D is the total low-class size and L_r is the size of low classes compatibl
 
 
 The final patched `FastGeneral16.cpp` was compiled locally with `g++ -std=c++17 -O2 -Wall -Wextra` after the accumulator changes and runtime guards; the combined compile/test/sleep command exited without an error. The full 73,340,145-profile replay is still not verified.
+
+
+Downloaded and executed the committed n<=5000 exact class-polynomial regression after its latest update; it completed without an assertion failure. Followed it with a four-minute programmatic wait as part of the lease-age lifecycle.
