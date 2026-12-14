@@ -103,7 +103,14 @@ def build(data,n,path):
 
 def main():
  n=int(sys.argv[1]);out=Path(sys.argv[2]);out.mkdir(exist_ok=True,parents=True)
- ps=sorted({canon(p,n) for p in patterns(list(range(n)),n)})
+ pending=set(patterns(list(range(n)),n)); ps=[]
+ for p in sorted(pending):
+  if p not in pending:continue
+  ps.append(p)
+  for sign in (-1,1):
+   for shift in range(n):
+    pending.discard(tuple(sorted(tuple(sorted(((sign*a+shift)%n,(sign*b+shift)%n))) for a,b in p)))
+ assert not pending
  print('classes including row-simple',len(ps),flush=True);roots=[]
  for p in ps:
   d=root(p,n)

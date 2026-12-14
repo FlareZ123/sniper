@@ -21,12 +21,14 @@ def involutions(n,mask):
 
 def orbits(n):
  pending=set(involutions(n,(1<<n)-1));ans=[]
- while pending:
-  p=min(pending);ans.append(p)
+ for p in sorted(pending):
+  if p not in pending:continue
+  ans.append(p)
   for sign in (-1,1):
    for shift in range(n):
     q=tuple(sorted(tuple(sorted(((sign*a+shift)%n,(sign*b+shift)%n))) for a,b in p))
     pending.discard(q)
+ assert not pending
  return ans
 
 def root_model(n,p):
