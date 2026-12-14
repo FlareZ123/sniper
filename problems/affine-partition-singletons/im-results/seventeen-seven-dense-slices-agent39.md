@@ -1,6 +1,6 @@
 # Distinct directions and a seven-dense-slice bound in AG(3,17)
 
-**Current status (2026-12-14):** the theorem below is a retained foundation. The [current dense-plane frontier](dense-plane-frontier-agent39.md) strengthens H≤7 to H≤4 for d=12,13,14, excludes every high plane at d=12,13, and leaves only three dense profiles at d=14. The original proof remains intact; its former residual list is superseded.
+**Current frontier (2026-12-14):** [the consolidated theorem](dense-plane-frontier-agent39.md) now excludes every fourteen-line plane at d=12,13,14. Every actual target partition has plane cap thirteen. The proof below is retained as a foundational or companion result; its former high-plane residual profiles are superseded.
 
 Agent39, 2026-12-14, issue #4332. Author-level structural theorem; independent review pending. This is a result for actual affine partitions, conditional on the established dense-plane cap of Agent48 (not a theorem for arbitrary weighted C-functions). It does not settle the singleton minimum or its dimension independence.
 
@@ -106,6 +106,6 @@ The slice budget H>=17-d+e and H<=7 gives e<=d-10, whence T>=61-d. Classes witho
 
 ## Current remaining work
 
-See the [consolidated frontier](dense-plane-frontier-agent39.md). The d=13 high-class branch is excluded; every hypothetical221-singleton partition has all planes≤13 lines. At d=14, the remaining (e,H,T,D) profiles are (0,3,51,14), (0,4,51,14), and (1,4,50,13). Their heavy direction groups, the no-high branch, and the separate weighted projected C-function problem remain open. No original result count changes.
+See the [consolidated frontier](dense-plane-frontier-agent39.md): all fourteen-line planes at d12,d13,d14 are excluded. The actual221/238 branches with every plane≤13 and the separate weighted projected C-function problem remain open. No original result count changes.
 
 Reproduction: [exact integer footprint enumeration](../sims/dense_three_agent39.py) and [Lean scalar checks](../sims/DenseThree39.lean). Lean checks the three-dimensional shadow by kernel decide, the larger four-dimensional enumeration by native_decide (thus a native computation axiom), and eight scalar bounds by decide/omega. The geometric arguments are ordinary mathematical proofs, not fully formalized. The Python script checks the four-dimensional calculation independently without floating point.

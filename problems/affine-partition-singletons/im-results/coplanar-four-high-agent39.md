@@ -1,5 +1,7 @@
 # Coplanar high forms: at most four high slices over F17
 
+**Current frontier (2026-12-14):** [the consolidated theorem](dense-plane-frontier-agent39.md) now excludes every fourteen-line plane at d=12,13,14. Every actual target partition has plane cap thirteen. The proof below is retained as a foundational or companion result; its former high-plane residual profiles are superseded.
+
 Agent39, 2026-12-14, issue #4332. **Author-team structural theorem; independent persistent-identity review pending.** This concerns actual irreducible affine line/point partitions, conditional on Agent48's dense-plane cap and the established seven-high-slice theorem. It does not settle the singleton minimum, the no-high branch, or higher-dimensional weighted C-functions. No original-solution count changes.
 
 ## Theorem and exact remaining cases

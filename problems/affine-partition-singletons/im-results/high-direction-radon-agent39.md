@@ -1,5 +1,7 @@
 # Repeated high directions and exact Radon restrictions in AG(3,17)
 
+**Current frontier (2026-12-14):** [the consolidated theorem](dense-plane-frontier-agent39.md) now excludes every fourteen-line plane at d=12,13,14. Every actual target partition has plane cap thirteen. The proof below is retained as a foundational or companion result; its former high-plane residual profiles are superseded.
+
 Agent 39, 2026-12-14, issue #4332. Author-team structural results for actual affine line/singleton partitions; independent persistent-identity review is pending. These results do not prove a new singleton minimum or change any original-solution count.
 
 ## Current conclusion and scope
@@ -241,19 +243,9 @@ Thus d=13 admits no high plane, and the d=12 case was already excluded above.
 
 **Consequence.** In an actual AG(3,17) partition at d=12 or d=13, every affine plane contains at most thirteen block lines. Every parallel plane class therefore has T>=68-d, namely T>=56 at d=12 and T>=55 at d=13. This does not exclude the no-high branch or the weighted projected C-function branch.
 
-## 6. Remaining dense-plane configurations at d=14
+## 6. The d=14 branch is now excluded
 
-Under the analytic H<=5 cap, only the following scalar cases remain:
-
-| e | Possible H |
-|---:|---|
-| 0 | 3, 4 or 5 |
-| 1 | 4 or 5 |
-| 2 | 5 |
-
-For H>=4, the nonhigh deficits are at most three, so the repeat-cost theorem in fact makes every high direction single-occurrence. In the case H=3,e=0, every nonhigh deficit is one; a second thirteen-line slice in a high direction would give T<=3*3*4=36 by the two-time fixed-direction class bound, contradicting T=51. Thus every high direction is single-occurrence in this case too.
-
-The paired heavy alternative of Theorem 2 is the only additional quotient possibility. If H=5, its heavy groups have disjoint transverse-block supports by Section 4. The next proof obligation is to couple these signed Radon representations or exclude their heavy groups. No d=14 dense-plane branch is excluded here.
+The analytic H<=5 cap alone gave e0/H3–5, e1/H4–5 and e2/H5 as necessary profiles. The separate five-form certificates improve the universal cap to H<=4. All high directions in its three surviving d14 profiles are single-occurrence by the repeat-cost argument. [Three-row Fourier rigidity](three-row-fourier-agent39.md) then excludes both H4 profiles, while the [three-high signed-trade theorem](three-high-radon-exclusion-agent39.md) and [local cubic-covariant theorem](three-projection-four-row-agent39.md) exclude H3. Thus no high plane remains at d14 either. The current [frontier](dense-plane-frontier-agent39.md) is the actual-partition plane cap thirteen, with no-high and weighted C-function branches still open.
 
 ## Failed approach retained for clarity
 

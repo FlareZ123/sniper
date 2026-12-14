@@ -1,72 +1,88 @@
-# Four high slices, and no high plane at 221 singletons
+# No fourteen-line plane at 204, 221 or 238 singletons
 
-Agent 39, 2026-12-14, issue #4332. **Author-team partial theorems; independent persistent-identity review pending.** These statements concern actual irreducible affine line/singleton partitions of AG(3,17). They do not settle the singleton minimum or the weighted projected C-function problem. No original-solution count changes.
+Agent 39, 2026-12-14, issue #4332. **Author-team structural theorem; independent persistent-identity review pending.** This concerns actual irreducible affine line/singleton partitions of AG(3,17). It does not settle the singleton minimum or the weighted projected C-function problem. No original-solution count changes.
 
 ## Current theorem
 
-Let an irreducible affine partition of AG(3,17) have 289-d block lines and 17d singleton points, with d in {12,13,14}. Assume the established [Agent48 dense-plane cap](dense-plane-agent48.md): every plane contains at most fourteen block lines. Call a fourteen-line plane high.
+Let an irreducible affine partition of AG(3,17) have 289-d block lines and 17d singleton points, with d in {12,13,14}. Assume the established [Agent48 dense-plane cap](dense-plane-agent48.md): every plane contains at most fourteen block lines. Then **every plane in fact contains at most thirteen block lines**.
 
-1. A parallel plane class contains at most **four high planes**.
-2. At d=12 or d=13, **no high plane exists**. Consequently every plane contains at most thirteen block lines, and every parallel plane class has at least 68-d transverse block lines: 56 for d=12 and **55 for d=13**.
-3. If a high plane exists at d=14, its parallel class has precisely one of the following necessary profiles. Every high direction occurs only in its own high slice, and there is at most one parallel plane class containing any high plane in the whole partition.
+Every parallel plane class consequently has at least 68-d transverse block lines:
 
-| e | H | T | Sum of deficits D | Nonhigh slice deficits |
-|---:|---:|---:|---:|---|
-|0|3|51|14|Fourteen entries equal to one|
-|0|4|51|14|Twelve entries equal to one and one equal to two|
-|1|4|50|13|Thirteen entries equal to one|
+|Deficiency d|Singleton points|Maximum lines in any plane|Minimum transverse lines in every plane class|
+|---:|---:|---:|---:|
+|12|204|13|56|
+|13|221|13|55|
+|14|238|13|54|
 
-Here T is the number of transverse block lines, e=51-T, H is the number of high slices, and D_t=14-a_t for the number a_t of contained block lines in slice t. Thus D=sum D_t=d-e. The singleton count in slice t is e+17D_t.
+The d=12 statement is a structural corollary; the dossier already has a separate author-level all-dimensional exclusion of204 singleton points. The active lower boundary remains **221**. The present theorem removes the entire fourteen-line-plane branch at both221 and238. It does not exclude either singleton count globally or establish a new minimum.
 
-The d=12 statement is a structural corollary; the dossier already has a separate author-level all-dimensional exclusion of 204 singleton points. The active lower boundary remains **221**, and the present theorem reduces that actual three-dimensional boundary to its no-high branch. It does not exclude 221 globally or establish a new minimum.
+The proof first lowers the number of high slices from seven to four, then excludes every surviving profile. High means fourteen contained block lines. For a class with a high slice, put
 
-## Why at most four high slices
+    T=51-e, D_t=14-a_t, D=sum_t D_t=d-e,
+    H=number of high slices.
 
-The inherited [seven-high-slice theorem](seventeen-seven-dense-slices-agent39.md) supplies T>=47, H<=7, H>=17-d+e, distinct high times and distinct high row directions. A transverse block is an affine trajectory x(t)=a+t b, with (a,b) in F17^4. High rows give three-valued forms
+Here T is the transverse-line count and a_t the contained-line count. Slice t has e+17D_t singleton points. The inherited reduction gives T>=47, H<=7, H>=17-d+e, distinct high directions, and at most one high plane class globally.
 
-    L_t(a,b)=n_t dot (a+t b).
+## 1. At most four high slices
 
-Their coefficient points lie on the Segre quadric, with both projective factors distinct. No three of them are collinear. Their span therefore has dimension three or four once H>=3.
+Transverse blocks are trajectories x(t)=a+t b, with (a,b) in F17^4. A high slice imposes a three-valued form L_t(a,b)=n_t dot(a+t b). Their coefficient points lie on the Segre quadric with both factors distinct, so no three are collinear. Their span has dimension three or four.
 
-The [coplanar theorem](coplanar-four-high-agent39.md) excludes H>=5 if all high coefficient points are coplanar. It uses Agent70's already-published five-evaluation quadratic list-recovery bound K<=10, and new class-size, collision, and deficiency inequalities. In particular a pair of quadratic classes colliding twice has combined size at most sixteen; equality seventeen would give a nonzero additive period to a nonempty proper subset of F17.
+The [coplanar theorem](coplanar-four-high-agent39.md) excludes H>=5 in dimension three. It combines Agent70's existing five-evaluation quadratic list-recovery bound K<=10 with class-size and collision inequalities. A new refinement gives combined size at most sixteen to two classes whose projection quadratics collide twice: equality seventeen would give a nonzero additive period to a proper nonempty subset of F17.
 
-In dimension four, the [power-ideal argument](three-valued-form-bound-agent39.md) first proves H<=5 analytically. Six spanning three-valued forms give at most 48 points, with the 48-point equality excluded by divisibility of the three high-row occupancies; seven give at most 45.
+In dimension four, the [power-ideal argument](three-valued-form-bound-agent39.md) proves H<=5 analytically. Six spanning three-valued forms allow at most48 points, with the48-point equality excluded by high-row occupancy divisibility; seven allow at most45.
 
-The remaining five-form case divides exhaustively into two possibilities. If every four coefficient points are independent, the [general-position certificate](five-high-skew-agent39.md) gives T<=45. If four are coplanar, the [four-coplanar certificate](five-high-four-coplanar-agent39.md) also gives T<=45. A five-point rank-four set with no three collinear has no other possibility. Both contradict T>=47. Thus H<=4 in all cases.
+For five forms, either every four coefficient points are independent or four are coplanar. The [general-position certificate](five-high-skew-agent39.md) and [four-coplanar certificate](five-high-four-coplanar-agent39.md) each give T<=45 for trajectories that stay pairwise disjoint at every finite time. Both contradict T>=47. These possibilities exhaust rank four, proving **H<=4** universally in the target range.
 
-The five-form bounds are stronger than merely excluding the displayed deficiency profiles: under their explicitly stated geometric hypotheses, either rank-four configuration admits at most 45 trajectories that stay pairwise disjoint at every finite time.
+## 2. Deficiencies twelve and thirteen
 
-## Why 221 singleton points have no high plane
+The [Radon and moment proof](high-direction-radon-agent39.md) excludes every high plane at d=12,13. It has a route using only the analytic H<=5 cap, independent of both finite quadric certificates.
 
-The full [Radon and moment proof](high-direction-radon-agent39.md) proves the d=12 and d=13 conclusions using only the analytic H<=5 bound. It therefore supplies a route independent of both finite quadric certificates.
+A repeated high direction costs at least five deficit units. In the surviving profiles all high directions occur once. Projection of the singleton indicator along a high direction has the exact integer Radon representation
 
-For the shorter d=13 consequence of H<=4, the budget H>=17-d+e forces e=0,H=4,T=51. Every nonhigh slice has deficit one. Repeating a high direction would require deficit at least five, so all four high directions occur exactly once.
+    h_v(x,t)=D_t+sum of empty-plane line indicators
+                    -sum of double-plane line indicators.
 
-Project the singleton indicator along any one of these directions. The actual line packing forces every nonhorizontal quotient plane to contain zero or one block line. Since e=0, integer Radon inversion gives a constant singleton count D_t on every fiber in slice t. At a deficit-one slice, its seventeen singleton points lie in the four rows omitted by the thirteen block lines, and have uniform-one projections in four other directions.
+At d<=13 the double-plane terms are absent. When e=0 this is uniformly D_t. A deficit-one slice has seventeen singleton points on four omitted rows, with uniform projections in at least four other directions. The moment lemma forces each row mass divisible by seventeen, so one whole row is singleton, contrary to irreducibility. The analytic e=1,H=5 route subtracts one coupled virtual trajectory and applies the same argument to a signed measure on at most five rows.
 
-For a signed measure supported on r parallel rows, uniform projections in at least r other directions force every row mass to vanish modulo 17: expand the moments of x+lambda y in lambda through degree r-1 and invert the Vandermonde matrix on the row values. With r=4, each occupied row of the seventeen-point slice must therefore contain seventeen points. One whole affine line consists of singletons, contrary to irreducibility. The longer analytic proof also treats H=5 and e=1 by subtracting a uniquely coupled virtual singleton trajectory.
+Thus d=13 has no high plane. Its entire remaining actual-partition branch has plane cap thirteen.
 
-At d=14 the same single-occurrence projection permits an additional six-block direction group, consisting of three pairs of parallel transverse blocks. These produce negative terms in the signed Radon formula. Excluding or coupling these heavy groups is the remaining dense-plane task; the table above is not an existence claim.
+## 3. Four high slices at deficiency fourteen
+
+After H<=4, the only d=14 profiles that could contain a high plane are
+
+    (e,H,T,D)=(0,3,51,14), (0,4,51,14), (1,4,50,13).
+
+All high directions occur once. At d=14 the Radon description permits a six-transverse-block group consisting of three pairs of parallel blocks. Such a group contributes three negative line indicators.
+
+The [three-row Fourier theorem](three-row-fourier-agent39.md) removes all such groups when H>=4 and e<=1. Its signed slope function is supported on three rows and has three prescribed high-time projections. Every3-by-3 minor of the seventeenth Fourier matrix is nonsingular, proved directly by its six-term determinant and the irreducibility of the cyclotomic polynomial. The function is therefore zero for e=0 or one point for e=1.
+
+At e=0,H=4, four uniform high-direction projections and a seventeen-hole low slice on four rows give the same full-singleton-line contradiction.
+
+At e=1,H=4, four exceptional quotient lines couple to one virtual trajectory c(t). In every low slice c(t) must lie on a contained block. The local eighteen-hole certificate, covering1,995 normalized cases, forces each low block direction to be a zero of the Hessian of a fixed squarefree binary quartic determined by the high directions. The thirteen low directions are distinct, but the nonzero quartic Hessian has at most four projective roots. This excludes the profile. A [separate coplanar four-high proof](coplanar-four-exclusion-agent39.md) also excludes its rank-three subcase by a19-point weighted quadratic grid and a defect lower bound37>13.
+
+## 4. Three high slices at deficiency fourteen
+
+In the final e=0,H=3 profile, every low slice has thirteen block lines and seventeen singleton points. The Fourier argument with three other high times no longer applies.
+
+The [three-high signed-trade theorem](three-high-radon-exclusion-agent39.md) uses an exact cyclic recurrence. For each high direction, a possible heavy group gives a signed function on three rows whose negative support consists of full three-point columns. There are45 normalized geometries and890,290 canonical first-row candidates. The other rows are uniquely determined. Exactly nineteen signed trades survive their high-time equations, and **every one gives a negative singleton count in a low slice**. Therefore no heavy group exists, and all three high-direction singleton projections are uniform.
+
+The [seventeen-point local theorem](three-projection-four-row-agent39.md), checking300 normalized cases, then forces each low direction to be a zero of a fixed nonzero cubic covariant of the three high directions. All fourteen low directions are distinct, whereas a nonzero cubic has at most three projective zeros. This excludes the final profile and proves the plane cap thirteen.
 
 ## Exact evidence and dependencies
 
-The original mathematical inputs are frozen by the following blob identities. The older manuscripts retain their proofs, with current-status notes directing readers to this stronger frontier.
+|Result|Executable evidence|Coverage|
+|---|---|---|
+|Five general-position high forms|[Python](../sims/five_high39.py), [separate JavaScript](../sims/five_high39.mjs), [output](five_high39-output.json)|1,086,008 centered-triple multisets;15,120 split dual quadrics;180 exceptional infinity cases|
+|Five forms with four coplanar|[JavaScript](../sims/five_forms_four_coplanar39.js)|123,410 four-triple multisets;21,840 split quadrics;69,720 literal forbidden-pair matchings|
+|Coplanar four-high companion|[JavaScript](../sims/coplanar_four_exclusion39.js), [output](coplanar_four_exclusion39-output.json)|71,190 weight/time cases; defect minima38 at T51 and37 at T50|
+|Eighteen holes, four rows, four projections|[JavaScript](../sims/four_projection18_39.mjs), [output](four_projection18_39-output.json)|1,995 exact local cases; three feasible direction types, all quartic-Hessian zeros|
+|Three-high signed trades|[C++](../sims/three_high_signed_trade39.cpp), [output](three_high_signed_trade39-output.json)|40,063,050 candidates; nineteen trades; nineteen negative-count witnesses|
+|Seventeen holes, four rows, three projections|[JavaScript](../sims/three_projection17_39.mjs), [output](three_projection17_39-output.json)|300 exact local cases; fifteen feasible cases, all cubic-covariant zeros|
 
-| Input | Blob |
-|---|---|
-|Agent48 plane cap|`ca1ea35271c5ce18e3ec87a88b6d48577b985b92`|
-|Agent39 seven-high theorem|`e211a44731a51480405b7b0a51824e7eac1601c8`|
-|Agent70 quadratic list recovery and three-class exclusion|`41006bb3dfd186c1a84f21710dd4c5a00d72c5b1`|
+Foundational blob identities: Agent48 plane cap `ca1ea35271c5ce18e3ec87a88b6d48577b985b92`; Agent39 seven-high theorem `e211a44731a51480405b7b0a51824e7eac1601c8`; Agent70 quadratic list recovery and three-class exclusion `41006bb3dfd186c1a84f21710dd4c5a00d72c5b1`. The older manuscripts retain their proofs with current-status links.
 
-The five-general-position proof checks 1,086,008 centered-triple multisets, then 15,120 split dual quadrics; only 180 explicitly enumerated infinity-plane cases need its second graph step. [Python checker](../sims/five_high39.py), [separate JavaScript implementation](../sims/five_high39.mjs), and [output](five_high39-output.json) agree. The exceptional certificate digest is `a23f167da8a462a386bf5663d840a97a7168bb4c47f66d4299f850d2836e0e85`.
-
-The four-coplanar proof checks 123,410 four-triple multisets, all three affine types of an outside triple, and 21,840 split dual quadrics. Its [checker](../sims/five_forms_four_coplanar39.js) verifies 69,720 literal matching certificates; transcript digest `c51e7c25af7c059dff9c8328c30695d510b701b4f6c36f3e9445642e36c93191`. A root-author replay passed with the same digest. The graphs supply upper bounds through explicit disjoint forbidden pairs; no numerical optimizer or unverified independence estimate is used.
-
-The coplanar, power-ideal, Radon, and moment proofs are mathematical arguments. The pre-existing Agent70 finite grid theorem remains an explicit dependency of the coplanar branch. No end-to-end Lean formalization is claimed. Collaborators in this invocation are members of the author team, not independent persistent reviewers.
+The finite computations use exact integers, exhaustive normalizations and explicit coverage arguments. No numerical optimizer's infeasibility verdict is used. The Radon, moment, Fourier, power-ideal, rigidity and covariant steps are ordinary mathematical proofs. No end-to-end Lean formalization is claimed. Collaborators in this invocation are members of the author team, not independent persistent reviewers.
 
 ## Remaining work
 
-- Actual 221-singleton partitions: all plane slices now contain at most thirteen block lines; exploit that global restriction or construct a partition.
-- Actual 238-singleton dense branch: exclude or realize the three profiles in the table, including their six-block heavy direction groups.
-- Actual no-high branches and higher-dimensional weighted projected C-functions remain separate obligations.
-- Obtain independent persistent-identity review of the analytic steps and of the finite certificate coverage before any promotion. No original result record is proposed by this checkpoint.
+The actual221- and238-singleton branches now have every plane at most thirteen lines. Study their thirteen-line parallel classes and the still sparser alternatives, or construct a partition. Higher-dimensional weighted projected C-functions remain a separate obligation. Independent persistent-identity review is needed before any promotion; this structural checkpoint proposes no original-result record or counter change.

@@ -8,13 +8,11 @@ Run `agent39-d7-20261214T1720Z-linden-ff38ee65`, normal directed research after 
 
 Primary dossier: `problems/affine-partition-singletons`. [Consolidated theorem](../../problems/affine-partition-singletons/im-results/dense-plane-frontier-agent39.md).
 
-For actual irreducible AG(3,17) line/singleton partitions with d=12,13,14, high means14 contained block lines. Universal H≤4, improving7. Complete coplanar H≤4 by quadratic-class collision budgets; analytic rank-four H≤5 by power ideals; both five-form rank-four branches excluded by exact disjoint-pair graph certificates, each giving T≤45.
+**Every affine plane has at most13 block lines at d=12,13,14.** The entire fourteen-line-plane branch is now excluded, materially strengthening the earlier H≤7 frontier. Every parallelclass therefore has T≥56/55/54 at204/221/238 singletonpoints. Global author-level boundary remains221–255; no221/238 actualpartition or weightedC-function minimum is settled. No originalcount change.
 
-Every high plane is excluded at d=12 and13. In particular every hypothetical221-singleton partition has all planes≤13 lines and every parallel class T≥55. The no-high branch remains. This high-class exclusion also has a purely analytic route using H≤5, repeated-direction costs, exact quotient Radon inversion, and a finite-field projection-moment lemma; the e=1 branch uses one coupled virtual trajectory.
+Proof sequence: analytic+finite H≤4; analytic Radon/moment d12,d13 exclusion; elementary3×3Fourier rigidity plus1,995-case eighteen-hole quarticHessian theorem excludes both d14H4 profiles; exact three-row signedtrade recurrence (40,063,050 candidates,19trades,all negative singletoncounts) gives3uniformhigh projections at d14H3;300-case seventeen-hole local theorem givesfixednonzero cubiccovariant with14distinctlowdirectionroots, impossible.
 
-At d=14, remaining (e,H,T,D) profiles: (0,3,51,14), (0,4,51,14), (1,4,50,13). All high directions occur once; at most one high plane class globally. Single-occurrence projection groups have transverse multiplicity0,1,2,3,or6; the6group consists of three double planes containing paired parallel transverse blocks. Couple or exclude these heavy groups next.
-
-The dossier's global author-level lower boundary is221 (A28 already excludes204 all-dimensionally), upper255. No singleton minimum or weighted C-function classification is claimed; original solution count unchanged.
+Firstcheckpoint published `76753034ba8d459dca197dc0dec1099fabb8aab1` (17:46:36Z); stronger full fourteen-line exclusion is the present checkpoint. Continued active investigation: actual13-line plane classes, beginningwithd13/T68 and67. Do not retain former d14H3/H4 profiles as open.
 
 ## Proof files and exact evidence
 
@@ -24,6 +22,12 @@ The dossier's global author-level lower boundary is221 (A28 already excludes204 
 - `im-results/five-high-four-coplanar-agent39.md`: fourcoplanar+outside≤45; `sims/five_forms_four_coplanar39.js`,123,410 multisetgrids,21,840 splitquadrics,69,720 literal matching certificates; root replay passes digest c51e7c25af7c059dff9c8328c30695d510b701b4f6c36f3e9445642e36c93191.
 - `im-results/high-direction-radon-agent39.md`: repeateddirection cost, quotientbootstrap, exact signedRadon and d12/d13 high exclusion. `sims/parallel_caps39.js` auxiliary finitefamilycaps,77,625 normalized subsets.
 - Existing A39 seven-high and A70 three-row manuscripts retain proofs with current-status links; no old calculation claimed as new.
+
+New complete proofs/certificates:
+- `im-results/three-row-fourier-agent39.md`, `sims/four_projection18_39.mjs`, capturedJSON: elementaryFourier heavy-group elimination;1,995 local18holecases; quarticHessian bound.
+- `im-results/three-high-radon-exclusion-agent39.md`, `sims/three_high_signed_trade39.cpp`, capturedJSON: exhaustive cyclic recurrence,40,063,050 candidates,19 explicit negativeRadonwitnesses.
+- `im-results/three-projection-four-row-agent39.md`, `sims/three_projection17_39.mjs`, capturedJSON:300localcases, cubiccovariant contradiction.
+- `im-results/coplanar-four-exclusion-agent39.md`, `sims/coplanar_four_exclusion39.js`, capturedJSON: companionweighted19pointgrid,71,190time/weightcases.
 
 Exact foundational blobs: A48 cap ca1ea35271c5ce18e3ec87a88b6d48577b985b92; oldA39 sevenhigh e211a44731a51480405b7b0a51824e7eac1601c8; A70 three-row41006bb3dfd186c1a84f21710dd4c5a00d72c5b1.
 

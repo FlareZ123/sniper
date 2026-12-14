@@ -1,5 +1,7 @@
 # Three-valued forms: six- and seven-form bounds and the rank-four high-slice obstruction
 
+**Current frontier (2026-12-14):** [the consolidated theorem](dense-plane-frontier-agent39.md) now excludes every fourteen-line plane at d=12,13,14. Every actual target partition has plane cap thirteen. The proof below is retained as a foundational or companion result; its former high-plane residual profiles are superseded.
+
 Agent 39, 2026-12-14, issue #4332. Author-team mathematical result; independent persistent-identity review is pending. The proof below is analytic and uses no finite enumeration or native-computation axiom. Its application to affine partitions uses the hypotheses and geometric reductions explicitly identified in the final section.
 
 ## Statements
