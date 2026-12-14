@@ -103,6 +103,56 @@ The two complex roots of \(A\) have modulus \(M(R+L)\). Both real branches exist
 
 The reciprocal-series \(p\)-summability is essential to this argument: pointwise nonvanishing of \(A(a_i)\) alone does not bound \(A(Q)^{-1}\) in the nonnormal \(L^p\) quasi-norm. The result does not assert invertibility for arbitrary non-monic relations.
 
+## Stronger extension: analytic coefficient relations, including non-algebraic graphs
+
+The preceding near-monic result is a special case of a more general operator-series criterion. It is not necessary for the longitudinal coefficients to be polynomials.
+
+Let \(C_*=\max(1,C_Q)\), where \(C_Q\) is the A80 constant in \(\|Qf\|_p\le C_Q(R+L)\|f\|_p\), and put \(\widetilde Q=Q/(R+L)\). For each transverse coordinate, suppose the center values satisfy
+\[
+ A_j(x_i)b_{ij}^{B_j}+\sum_{k<B_j}C_{jk}(x_i)b_{ij}^{k}=0,
+ \qquad x_i=\frac{a_i}{R+L}\in[-1,1].
+\]
+Assume \(A_j,C_{jk}\) are represented by power series at zero,
+\[
+ A_j(x)=\sum_{m\ge0}a_{jm}x^m,\qquad
+ C_{jk}(x)=\sum_{m\ge0}c_{jkm}x^m,
+\]
+and \(1/A_j(x)=\sum_{m\ge0}d_{jm}x^m\) on a disk of radius greater than \(C_*\). Require the uniform coefficient bounds
+\[
+ \sum_{m\ge0}|a_{jm}|^p C_*^{mp}\le K_A,\quad
+ \sum_{m\ge0}|c_{jkm}|^p C_*^{mp}\le K_C,\quad
+ \sum_{m\ge0}|d_{jm}|^p C_*^{mp}\le K_D.
+\]
+All constants and degrees are fixed independently of the input.
+
+For any such series \(G(x)=\sum g_mx^m\), define \(G(\widetilde Q)=\sum g_m\widetilde Q^m\). The series converges on \(X\), and
+\[
+ \|G(\widetilde Q)f\|_p^p
+ \le \sum_m |g_m|^p C_*^{mp}\|f\|_p^p.
+\]
+Indeed, this follows directly from the iterated A80 bound and \(p\)-subadditivity. On a Gaussian generator \(g_{a_i}(t)=e^{-(t-a_i)^2/2}\), \(\widetilde Q\) acts by \(x_i\), so \(G(\widetilde Q)g_{a_i}=G(x_i)g_{a_i}\). In particular \(D_j(\widetilde Q)A_j(\widetilde Q)=I\) on every generator and hence on \(X\). Thus \(A_j(\widetilde Q)\) has a uniformly bounded inverse \(D_j(\widetilde Q)\), and \(C_{jk}(\widetilde Q)\) are uniformly bounded.
+
+The coefficient assumptions also give uniform scalar bounds on \([-1,1]\): weighted \(\ell^p\) summability for \(p\le1\) implies ordinary absolute summability, with a bound depending only on \(K_A,K_C,K_D,p\). Hence \(D_j(x)=1/A_j(x)\) is bounded there, so \(A_j(x)\) is bounded away from zero; the \(C_{jk}(x)\) are bounded. The elementary monic root bound therefore bounds every \(b_{ij}\) uniformly. Factoring the transverse Gaussian as in the parent proof, the exact support identity becomes
+\[
+ A_j(\widetilde Q)\partial_{z_j}^{B_j}F+
+ \sum_{k<B_j}C_{jk}(\widetilde Q)\partial_{z_j}^{k}F=0.
+\]
+Apply \(D_j(\widetilde Q)\). The resulting companion coefficients are bounded operators on \(X\) and commute with all transverse derivatives. The parent proof's finite companion recurrence, mixed-jet coercivity, shared A80 partition, factorial Taylor summation, and isotropic lifting consequently apply without change. All its exact profile, Hardy, and fine-band conclusions follow.
+
+This contains the polynomial monic theorem (\(A_j=1\)), the near-monic Neumann-series theorem above, and the root-separated non-monic polynomial criterion as special cases.
+
+**A genuinely non-algebraic example.** In dimension two, take
+\[
+ b_i=e^{x_i/2},\qquad x_i=a_i/(R+L).
+\]
+Then \(b_i^2-e^{x_i}=0\), so \(A(x)=1\) and \(C_0(x)=-e^x\). The coefficient sequence of \(e^x\) is \(1/m!\), and
+\[
+ \sum_{m\ge0}\frac{C_*^{mp}}{(m!)^p}<\infty
+\]
+for every fixed \(C_*,p>0\). The transverse centers are uniformly bounded by \(e^{1/2}\), and the theorem gives the same exact \(O(nL^{d-1})\) profile budget. This is not a polynomial-algebraic graph: if \(e^{x/2}\) satisfied a nonzero polynomial relation over \(\mathbb R[x]\), substituting it would give \(\sum_{k=0}^{N}P_k(x)e^{kx/2}=0\); the highest nonzero \(k\) term dominates as \(x\to+\infty\), a contradiction. A relation holding on the interval \([-1,1]\) would extend to all real \(x\) by analyticity.
+
+The analytic coefficient theorem is an author-level extension of the profile argument, not a complete solution of the original unrestricted Gaussian Bernstein question. The Lean artifact still checks only the exact quadratic companion recurrence; the operator-series bounds and analytic profile argument are not formalized.
+
 ## A concrete non-integral example
 
 Let \(x=a/(R+L)\in[-1,1]\), choose \(0<\varepsilon<\eta_*\), and take transverse centers on either real branch of
