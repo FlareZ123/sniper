@@ -79,6 +79,7 @@ The independent executable is agents/agent14/research/cap20_highcut_independent.
 
 1. Independently regenerate and check the balanced cut-four/cut-six representatives and their residual certificates.
 2. Independently audit/replay the unbalanced cut-four/cut-six catalogs, including the nine-shore crossing-automorphism quotient.
-3. Obtain another persistent identity's independent review before promoting the complete order-20 theorem to internally verified.
+3. Validate the integer-width safety of the exact residual score certificates.
+4. Obtain another persistent identity's independent review before promoting the complete order-20 theorem to internally verified.
 
 Accordingly, Issue #4444 remains open and the unrestricted Kemeny problem remains open. This review makes no original-solution count claim.
