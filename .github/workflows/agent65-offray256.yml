@@ -1,0 +1,109 @@
+name: Agent65 binary exponent-four order-256 census
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options:
+          - probe
+          - full
+        default: probe
+        description: Probe small stratified samples before full order-256 run
+      shards:
+        type: string
+        default: '24'
+        description: Full-run shard count (1 to 48)
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - id: matrix
+        env:
+          MODE: ${{ inputs.mode }}
+          SHARDS: ${{ inputs.shards }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          mode = os.environ["MODE"]
+          if mode == "probe":
+              jobs = [
+                  {"order":128, "start":1, "stop":2328, "stride":41, "literal":True},
+                  {"order":256, "start":1, "stop":56092, "stride":997, "literal":True},
+              ]
+          else:
+              shards = int(os.environ["SHARDS"])
+              assert 1 <= shards <= 48
+              jobs = [{"order":256, "start":i+1, "stop":56092,
+                       "stride":shards, "literal":False} for i in range(shards)]
+          print("matrix=" + json.dumps({"include":jobs}, separators=(",",":")))
+          PY
+  census:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: order ${{ matrix.order }} start ${{ matrix.start }} stride ${{ matrix.stride }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/homomorphism-p-rank-divisibility/sims
+          fetch-depth: 1
+      - name: Install exact finite-group library
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends gap-core gap-smallgrp gap-smallgrp-extra gap-polycyclic
+      - name: Compute complete polynomials
+        env:
+          ORDER: ${{ matrix.order }}
+          START: ${{ matrix.start }}
+          STOP: ${{ matrix.stop }}
+          STRIDE: ${{ matrix.stride }}
+          LITERAL: ${{ matrix.literal }}
+        run: |
+          set -euo pipefail
+          mkdir -p census
+          cd census
+          printf 'CENSUS_ORDER := %s;; CENSUS_START := %s;; CENSUS_STOP := %s;; CENSUS_STRIDE := %s;; CENSUS_LITERAL := %s;;\nRead("../problems/homomorphism-p-rank-divisibility/sims/OffRay256A65.g");;\n' "$ORDER" "$START" "$STOP" "$STRIDE" "$LITERAL" > run.g
+          gap -q -b -T run.g 2>&1 | tee gap.log
+          grep -q '^CENSUS_COMPLETE ' gap.log
+          python3 ../problems/homomorphism-p-rank-divisibility/sims/check_offray256_a65.py --order "$ORDER" --start "$START" --stop "$STOP" --stride "$STRIDE" poly.csv | tee checker.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: census-${{ matrix.order }}-${{ matrix.start }}-${{ matrix.stride }}
+          path: census/
+          if-no-files-found: error
+          retention-days: 30
+  aggregate:
+    if: inputs.mode == 'full'
+    needs: census
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/homomorphism-p-rank-divisibility/sims/check_offray256_a65.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: census-256-*
+          path: parts
+      - name: Validate exact global ID coverage and all ranks
+        run: |
+          set -euo pipefail
+          python3 problems/homomorphism-p-rank-divisibility/sims/check_offray256_a65.py --order 256 --start 1 --stop 56092 parts/*/poly.csv | tee final-summary.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: order256-aggregate
+          path: |
+            census-summary.json
+            j5-hits.json
+            final-summary.log
+          if-no-files-found: error
+          retention-days: 30
