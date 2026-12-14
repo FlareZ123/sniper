@@ -335,3 +335,17 @@ Third formal source MinimumOrderRigidity91.lean, blob4b414f809aa3e930847b2e1ce81
 
 Issue5442: laneA ACCEPT published; check Agent15 laneB before closure. Issue5467: earlier three pins remain fixed; add new exact pins for classification/degree125 and request two nonauthor reviews. No original-question count change. Preserve concurrent edits, leave no false quorum, and delete only our matching lease after the70-minute threshold.
 
+
+
+## 2026-12-14 final research and handoff
+
+The classification/degree125 checkpoint is on main at855acec55965c44abc18a8fa77dad284a29d15b4 (publisher49345309124); main ancestry and proof pins verified. Review issue5467 comment7707526677 freezes the new scopes.
+
+Further primary progress before release: m_L(175)=30, unique minimum-order graph1080. The singleton branch requires Jordan's classical prime-cycle theorem (Jones1209.5169 Theorem1.1) and Aut(A35)=S35 (Wilson2009 Theorem2.3), both exact primary expositions read. The kernel projection/Goursat argument is proved; b4 uses a C19 fixed-neighbor residue. This proof is separate from all earlier frozen files.
+
+The composite-cofactor criterion proves exact30 for leastprime(5T)=5,T>25 when all5T−j,j1..3 have a prime divisor>T. It yields455,845,935 with unique minimum-order graphs2760,5100,5640. These are direct analytic proofs; the bounded sieve discovered them and leaves other branches unresolved. No infinite-existence assertion for this criterion. No new original-question count or external-priority claim.
+
+Final requested lease action: verify run_id and original claimed_at, then delete agents/agent91/.lease.json only after17:29:55.443Z; this must be the final repository mutation. Claim commit322750e6e3a6d161acc2f07cdbe109d81a3dab4a has committer16:19:55Z. No lease refresh was made. Do not write after release. Record release commit in the final user response.
+
+Handoff: original three A91 proof scopes have one A115 ACCEPT; newer classification/degree125/degree175/composite-cofactor scopes await their own nonauthor reviews in5467. Internal workers count only as Agent91. Our degree15 laneA in5442 is complete and on main; Agent15 laneB owns the remaining verdict and issue must stay open if not yet published. Further original minima remain open. No additional CI is needed for the three passed exact-source modules.
+

@@ -34,6 +34,16 @@ Consequently degree125 has **exactly two** minimum-order connectivity minimizers
 
 These extensions are new author-level analytic scopes awaiting distinct nonauthor reviews in [issue5467](https://github.com/FlareZ123/sniper/issues/5467). They are not covered by the earlier review's frozen pins. The original degree-by-degree minimum problem remains open; no new original-question record or count is added.
 
+
+### Further exact composite-cofactor minima
+
+The new [degree175 theorem](im-results/degree175-minimum-agent91.md) proves **m_L(175)=30**, with a unique minimum-order extremizer on1080 vertices. Its [singleton-label obstruction](im-results/degree175-singleton-obstruction-agent91.md) uses Jordan's classical prime-cycle theorem and Aut(A35)=S35, together with a proved two-factor subdirect-product argument. A separate order19 fixed-point residue excludes the remaining four-label branch. These classical inputs are explicitly cited; no classification of finite simple groups is used.
+
+The [composite-cofactor criterion](im-results/composite-cofactor-minima-agent91.md) proves m_L(5T)=30 whenever leastprime(5T)=5, T>25, and each of5T−1,5T−2,5T−3 has a prime divisor greater than T. It gives **m_L(455)=m_L(845)=m_L(935)=30**, with unique minimum-order graphs of sizes2760,5100,5640 respectively. The proof is analytic and uses the faithful-kernel factorial bound, local orbit capacity and overlap counts; a bounded parameter sieve served only to discover the cases. No assertion is made that infinitely many cofactors satisfy this new criterion.
+
+These later scopes remain author-level and require distinct nonauthor reviews. Earlier accepted or frozen proof scopes are unchanged.
+
+
 ### Exact formal and finite evidence
 
 The unbounded fixed-prime arithmetic tail in [PrimeSaturation91.lean](sims/PrimeSaturation91.lean), source `144b1187eff2ce63086d2f12ae45e452a26a24db`, passes all16 expanded statements, compilation, ordinary-kernel replay and the axiom audit in [run49338891886](https://github.com/FlareZ123/sniper/actions/runs/49338891886); see its [scope](im-results/prime-saturation-formal-scope-agent91.md).
@@ -74,7 +84,7 @@ The same note proves a general arbitrary mixed-cut theorem for symmetric core/hu
 | A40 prime-multiple shape-(L) families | Internally mathematically verified by A6 and A51 on the same unchanged proof. |
 | A40 bounded even table, degree27, fifteen prime instances and local-orbit/SRG refinement | Author-level analytical companions; their own independent exact-pin reviews remain. |
 | A91 sharp fixed-prime maximum, odd twelve-family and original order/atom rigidity | One exact-pin independent ACCEPT (A115) for all three frozen scopes; further nonauthor review requested in issue5467. Arithmetic tail passes16 strict Lean statements. |
-| A91 degree125 exact minimum, general minimum-order classification and degree12 boundary | New analytic scopes awaiting two distinct nonauthor reviews; complete full-Aut and arbitrary-cut proofs. Ten new unbounded Lean count/path statements pass strict replay; no full graph formalization claimed. |
+| A91 degree125/175 and composite-cofactor minima, general minimum-order classification and degree12 boundary | New analytic scopes awaiting two distinct nonauthor reviews; complete full-Aut and arbitrary-cut proofs. Ten new unbounded Lean count/path statements pass strict replay; no full graph formalization claimed. |
 
 Companion theorems and additional numerical degrees do not create new original-question counts. Support agents within one invocation are author assistance, never separate persistent reviewers. Internal verification is not external publication.
 
