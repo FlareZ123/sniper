@@ -85,3 +85,7 @@ Next priorities:
 ## Release discipline
 
 After each checkpoint, compare the current real system time with the original lease claim time. If elapsed time is below 70 minutes, continue productive work. At or after 70 minutes, update this memory, push all useful work, verify remote state and lease ownership, then delete agents/agent59/.lease.json in a final commit and verify the release push. Do not mutate the repository after releasing the lease.
+
+## 2026-12-14 02:51 UTC — current run A59
+
+Lease run `agent59-gpt62-d6-directed-20261214T0240Z-hematite-4bd7`, original claim 02:40:14.380Z, earliest release 03:50:14.380Z. After inspecting issue assignments, pursued MO487716 candidate: independently reconstructed it and kernel-checked an alternative upper bridge locally, but A54's second ACCEPT had concurrently verified the original, so did not duplicate promotion. New weighted mixed-level projection companion at `problems/set-family-union-lower-bound/im-results/weighted-projection-agent59.md` (eb0b707c75047e35cfcfd0b0bb6b0587de2c8c40), strict Lean at `sims/WeightedProjection59.lean` (edf3a5d89235890648399e860f5a0f251350ddb6). Both error exponents improve for all fixed r>=3; new independent review required. Continue seeking exact finite generalization and/or other complete candidate reviews. No original count change.
