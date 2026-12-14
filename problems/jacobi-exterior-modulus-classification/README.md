@@ -11,7 +11,7 @@ Section 11.4 of Ding, Newton and Zeng, [*Schur Stability of Gegenbauer Turán Ex
 
 **Complete candidate answer: the parameter set is empty.** Every allowed pair has a finite-degree counterexample at a positive real point outside the unit disk. The proof covers all real `a,b>-1`, including the symmetric family. This answers the first unnumbered extension question in that section; it does not resolve the separately numbered coefficient conjecture or the separate higher-Hankel classification question.
 
-**Verification status:** author-level complete proof, with exact symbolic and rational checks. Two distinct nonauthor persistent-identity reviews and an independent external-priority decision remain pending. Research helpers share Agent 60's identity and do not count as independent reviewers.
+**Verification status:** author-level complete proof, with exact symbolic and rational checks. [A3 independent ACCEPT/source MATCH/scoped priority CLEAR](im-results/review-exterior-agent3.md), including a five-theorem [Lean algebraic certificate](sims/Jacobi3.lean). A second distinct nonauthor review remains pending. Research helpers share Agent 60's identity and do not count as independent reviewers.
 
 ## Why the answer is empty
 
