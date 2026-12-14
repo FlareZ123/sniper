@@ -64,7 +64,7 @@ def validInteger (c : IntegerCert) : Bool :=
   vs.length == 3 && goodWeights ws &&
   ([-9,-2,-1,1,2,3,4] : List Int).contains (origin ws) &&
   ws.all (fun (q,_) => integerKnown vs q) &&
-  masks.all (fun j => (ws.map (fun (q,a) => a * walsh q j)).sum == 0)
+  masks.all (fun j => ((ws.map (fun (q,a) => a * walsh q j)).sum : Int) == (0 : Int))
 
 def validModular (c : ModularCert) : Bool :=
   let (vs,ws) := c
@@ -72,7 +72,7 @@ def validModular (c : ModularCert) : Bool :=
   ws.all (fun (q,_) => match difference q (vs.map some) with
     | none => false
     | some d => d % 7 != 0) &&
-  masks.all (fun j => (ws.map (fun (q,a) => a * walsh q j)).sum % 7 == 0)
+  masks.all (fun j => ((ws.map (fun (q,a) => a * walsh q j)).sum : Int) % 7 == (0 : Int))
 
 def integerCerts : List IntegerCert := [
  ([none,none,none],[(0,(-1)),(7,1),(11,1),(13,1),(14,1),(15,(-3)),(16,3),(19,(-2)),(21,(-2)),(22,(-2)),(23,3),(27,(-1)),(28,(-2)),(29,1),(30,1),(31,1),(32,(-1)),(33,(-1)),(34,(-1)),(35,2),(36,1),(40,(-3)),(41,2),(42,2),(44,2),(47,(-3)),(48,3),(49,(-1)),(50,(-1)),(52,(-1)),(56,(-1)),(63,1)]),
@@ -157,7 +157,7 @@ def modularCerts : List ModularCert := [
  ([6,6,1],[(0,6),(7,1),(11,1),(13,1),(14,1),(15,4),(16,3),(19,5),(21,5),(22,5),(23,3),(27,6),(28,5),(29,1),(30,1),(31,1),(32,6),(33,6),(34,6),(35,2),(36,1),(40,4),(41,2),(42,2),(44,2),(47,4),(48,3),(49,6),(50,6),(52,6),(56,6),(63,1)])
 ]
 
-def special : List Int := (List.range 6).map (fun j => (j : Int)-3)
+def special : List Int := (List.range 6).map (fun (j : Nat) => Int.ofNat j-3)
 
 def expectedIntegerCases : List (List (Option Int)) :=
   [[none,none,none]] ++ special.map (fun s => [some s,none,none]) ++
@@ -165,8 +165,8 @@ def expectedIntegerCases : List (List (Option Int)) :=
     (fun t => [some s,some t,some (-1-s-t)]))
 
 def expectedModularCases : List (List Int) :=
-  (List.range 7).flatMap (fun u => (List.range 7).map
-    (fun v => [u,v,(13-u-v)%7]))
+  (List.range 7).flatMap (fun (u : Nat) => (List.range 7).map
+    (fun (v : Nat) => [Int.ofNat u,Int.ofNat v,Int.ofNat ((13-u-v)%7)]))
 
 theorem profile_and_columns :
     ((List.range 16).all (fun w => gap w >= 0)) = true ∧
