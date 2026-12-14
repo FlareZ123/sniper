@@ -13,7 +13,9 @@ C\sim D\quad\Longleftrightarrow\quad C\preceq D\text{ and }D\preceq C.
 Assume either:
 
 1. (R_0=\varnothing); or
-2. the poset of (\sim)-classes in (R_0), ordered by induced embeddability, is **directed** and has **no maximal element**.
+2. the poset of (\sim)-classes in (R_0), ordered by induced embeddability, has **no maximal element**.
+
+No directedness assumption is needed.
 
 Then, for every finite set (Delta) of pair toggles, the graph (H triangle Delta) still contains an induced copy of (H). Consequently (H) has no essential pair and admits no single-pair induced-saturated host. In fact, no finite pair-edit set can destroy all induced copies.
 
@@ -29,20 +31,17 @@ Split the affected copies into three classes.
 
 **Affected rare copies that embed into an abundant type.** For each such affected source copy (C), choose one abundant type (D(C)) with (C\preceq D(C)). For each (D), reserve distinct unedited copies of (D) for the finitely many affected rare sources assigned to it. Map all source (D)-copies bijectively onto the remaining (D)-copies, excluding both the affected copies and the reserved targets. Removing finitely many copies from an infinite multiplicity leaves the same cardinality, so these bijections exist. This handles all affected copies outside (R_0) and all abundant source copies without collisions.
 
-It remains to handle the (r\le2|Delta|) affected source copies whose types lie in (R_0). If (r=0), nothing remains. Otherwise directedness gives a type (B_0\in R_0) into which all their types embed. Since the quotient poset has no maximal element, recursively choose representatives
+It remains to handle the (r\le2|Delta|) affected source copies whose types lie in (R_0). If (r=0), nothing remains. Otherwise, for each distinct affected type (T) in (R_0), choose an infinite strictly increasing chain of mutual-embeddability classes
 [
-B_0\prec B_1\prec B_2\prec\cdots
+[T]=[T_0]<[T_1]<[T_2]<\cdots
 ]
-from pairwise distinct mutual-embeddability classes, with an induced embedding (B_n\hookrightarrow B_{n+1}) at every step. Choose (N) so large that no affected source type is mutually embeddable with any (B_n) for (n\ge N). For each (n\ge N), choose one actual component copy (d_n) of type (B_n). These copies are unedited.
+and representatives with induced embeddings (T_n\hookrightarrow T_{n+1}). Such a chain exists because (R_0) has no maximal class. Also (R_0) is upward closed: if (T\in R_0) and (T\preceq D), then (D) cannot be abundant or embed into an abundant type, since otherwise (T) would embed into an abundant type.
 
-Enumerate the affected (R_0)-copies as (s_0,\ldots,s_{r-1}). Map (s_i) into the target component (d_{N+i}), using the embedding (s_i\hookrightarrow B_0\hookrightarrow B_{N+i}). For every (n\ge N), map the source component (d_n) into (d_{n+r}), using the composition (B_n\hookrightarrow B_{n+r}). Map every other component copy not already assigned identically to itself.
+Let (U) be the union of the finitely many chosen chains. It is countable, and every type in (U) has an infinite tail of distinct higher types still in (U). Every type in (U) lies in (R_0), so it has finite positive multiplicity. Therefore the set (L) of all actual component copies whose types lie in (U) is countable. It is infinite when (r>0).
 
-This assignment is injective: the (r) reserved targets (d_N,\ldots,d_{N+r-1}) are disjoint from the shifted targets (d_{N+r},d_{N+r+1},\ldots); every shifted source (d_n) is moved off its own target; all other identity targets are untouched component copies. By the choice of (N), no affected component copy is one of the shifted (d_n), and every target used is unedited. The finite shift is exactly the map
-[
-\operatorname{Fin}(r)\sqcup\mathbb N\longrightarrow\mathbb N,
-\qquad i\mapsto i,\quad n\mapsto n+r,
-]
-whose injectivity and disjoint reserved-prefix/tail ranges are kernel-checked in `sims/DirectedRareCore75.lean`.
+Every source component copy (C\in L) has infinitely many candidate target component copies in (L\setminus S): take the later types on any chosen chain containing the type of (C). By transitivity, (C) embeds into each of them; the chain has infinitely many distinct types, each with at least one actual component copy, and deleting the finite affected set (S) leaves infinitely many candidates.
+
+Enumerate (L) as (C_0,C_1,\ldots). Greedily assign each (C_j) to a candidate target component copy in (L\setminus S) not used at an earlier stage. At stage (j), only finitely many targets have been used, whereas (C_j) has infinitely many candidates, so a fresh target exists. This gives an injective component assignment on all of (L), including every affected (R_0)-component, into unedited components. Overlapping or merging chosen chains cause no problem: the greedy choice avoids every previously used actual component copy. The countable greedy matching is proved analytically; it does not require the rare-type poset to be directed.
 
 Combining the three classes gives an injective component assignment with an induced embedding on each component and pairwise distinct target components. Their union is an induced embedding (H\hookrightarrow H\triangle\{xy\}), as required.
 
@@ -56,7 +55,7 @@ The directedness assumption is substantive: no maximal element alone need not gi
 
 ## Formal support and limitations
 
-`sims/DirectedRareCore75.lean` proves the finite index-shift injection and the separation of its reserved prefix from its displaced tail under Lean 4.36.0-rc2. The graph embeddings, cardinal fact that an infinite set survives finite deletion, and the assembly of the componentwise embedding are proved analytically above; the Lean file is a local combinatorial certificate, not a formalization of the full theorem.
+`sims/DirectedRareCore75.lean` checks the finite-width chain-shift special case under Lean 4.36.0-rc2. The stronger no-directedness proof uses a countable greedy assignment of component copies; that selection argument, the graph embeddings, the finite-deletion cardinal facts, and the assembly of the componentwise embedding remain analytic. The Lean file is auxiliary support, not a formalization of the full theorem.
 
 ## Example with continuum many rare component types
 
