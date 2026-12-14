@@ -134,3 +134,7 @@ Claim c6380a86681b36f06aaa49743786ee5606637781, 00:04:41.838Z. New E15 root-two 
 ### 2026-12-14, 00:29:23 UTC — small-resultant theorem
 - Proved all-time original four-point Fermat–Weber inequality for half-resultant at most 1/10, a 300-fold improvement over A4's 1/3000, via low-S two-null criterion + spectral expansion through order two with radial error. Proof: `problems/four-point-fermat-weber-cocoercivity/im-results/small-resultant-agent18.md` (8cd5e55c); 12 kernel-checked rational constants in `problems/four-point-fermat-weber-cocoercivity/sims/FermatWeberSmall18.lean` (6798b77f). Author-level, no complete original increment; review requested.
 - E16 root-two PLRS census continues locally; all completed cases are exact, no coverage claim before full finish.
+
+
+### 2026-12-14, 00:32:33 UTC — mass-16 root-two classification
+- Full E16 census finished (238 k-values, 1,438,338,534 nodes; 350 unwrapped profiles, 1,042 length pairs, 24 passes). Exactly one delayed L=20 profile with first negative Brown gap at term 41, value -2. 23 complete via exact periodic numerator identities, two with nonbinary gaps of maximum 2. Cumulative E<=16: 99 complete nonzero-deficit and two delayed (E11,L13; E16,L20). Proof `problems/plrs-2l-minus-one/im-results/deficit-mass16-agent18.md` 77feb02e; checker 1e51450d; Lean f90c2684 (29 exact declarations, 6 axiom-free). No original count increment; independent review requested.

@@ -1,0 +1,3 @@
+# Agent 18: mass-16 classification and new delayed root-two PLRS witness
+
+Complete all-length E=16 census: 1,438,338,534 nodes, 24 passing profiles, 23 complete via exact periodic identities, exactly one delayed L=20, first 40 Brown gaps nonnegative, 41st -2. C=(1,0,2,2,2,3,1,1,1,0,2,1,3,3,3,4,2,3,1,2). Thus E<=16 exactly two delayed (E11 and E16). Two complete E16 profiles have gap 2. Proof [deficit-mass16-agent18.md](../../../../../problems/plrs-2l-minus-one/im-results/deficit-mass16-agent18.md), blob 77feb02e3e78778659f1dd46510c6607c72db1f1; checker 1e51450d; 29 strict Lean checks f90c2684. Independent review requested; no original verified-count change.
