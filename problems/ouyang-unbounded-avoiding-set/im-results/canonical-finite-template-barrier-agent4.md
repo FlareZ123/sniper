@@ -111,3 +111,33 @@ which with t>=(M+1)/2 proves the second inequality of (B). For d=1 the sums over
 For t=(M+1)/2 and A=U_d∩[−M,tq−M−1], all good residues appear exactly t times. At stages j<=d−2 the X_j are full integer intervals of length t3^(d−j−1), from −m_j to t3^(d−j−1)−m_j−1. Their shifts by 0 and −m_j cover the entire interval extended left by m_j, and Y−1 lies in that interval. Hence e_j=m_j. At the final stage X_(d−1)=[−1,t−2], A_d=[0,t−1], so e_(d−1)=0. Thus D=t−(M−1)/2=1 as asserted. Reduction is certainly neighborhood-injective when p>=tq+M because A−S_d lies in an interval of that length. This gives the leading q^2/6 threshold within this route, consistent with the earlier phase-averaged construction.
 
 The barrier eliminates arbitrary sparse truncation of the same periodic U_d as a route to a smaller exponent in the neighborhood-injective lift. It does NOT establish any lower bound for constructions in which reduction mod p identifies nonprivate right neighbors; such collisions can shrink the neighborhood without sacrificing private matches. Nor does it rule out other seeds, adaptive labels, or modular density gains. Those are now the appropriate construction frontiers. The proof is analytic, not claimed Lean-checked; independent review and external priority are pending.
+
+## 6. Wraparound does not remove the quadratic barrier for canonical intervals
+
+The preceding theorem allowed arbitrary finite subsets but required neighborhood-injective reduction. Here is a different, stronger-in-one-direction statement allowing **all wrap collisions** for interval subsets. Let d>=2, q=3^d, M=q/3, and let p be an integer with 3 not dividing p. Take an integer interval I=[L,R] of length n with 2M<=n<=p and A=U_d∩I, reduced mod p. Let t count A-points divisible by q. For arbitrary V in Z/p with matching at S_d, the surplus is bounded by
+
+    |A|+|V|−p <= t−M/6+5/2.                               (W)
+
+In particular, positive surplus implies
+
+    p >= q^2/18−(5/2)q.
+
+When n=tq is an exact number of full periods, the bound improves to surplus<=t−M/6+3/2, hence p>=q^2/18−q/2. This rules out a subquadratic threshold for prime-field canonical interval truncations even when their integer right neighborhoods collide modulo p. The interval hypothesis is essential in the proof; arbitrary sparse subsets with wrap collisions remain open.
+
+Proof. Write C=A−S_d as an integer neighborhood, Cbar for its modular image, and P for the number of modular A-points admitting at least one private right neighbor (a right site with exactly one A-neighbor among the labels). For a matching, every occupied V-site in Cbar is private and can serve only one A-point; each such A-point can serve at most one V-site. Conversely choose one private site per eligible A-point (distinct A-points cannot share a private site), and every right site outside Cbar. Thus the exact best surplus is |A|+P−|Cbar|.
+
+Let J=|C|−|Cbar| and E=|A|−P, so this score equals D(A)+J−E. The integer recurrence (R) is valid whether D(A) is positive or negative. At each j<=d−2 the X_j are full integer intervals: they represent the members of I in residue 2*3^j modulo 3^(j+1). Their length is at least floor(n/3^(j+1))>=m_j since n>=2M. Thus e_j>=m_j and D(A)<=t−(M−1)/2, independently of any positive-integer-score hypothesis.
+
+Put c=p−n>=0. All C lies in [L−M,R], which has length n+M<2p. When c>=M, reduction is injective and J=0, so (W) follows. Otherwise each modular collision consists of exactly two integer right sites v,v+p in C, with
+
+    L−M <= v <= R−p = L−c−1.
+
+This left window has length M−c. A left collision site v of residue 1 modulo 3 can have an A-neighbor only via shift 1 (all other labels are multiples of 3, and A has no residue 1). Since v<L, at most v=L−1 can do so. Hence at most one such collision occurs, and none when c>=1.
+
+Because p is nonzero modulo 3, exactly one of the classes r=0,2 satisfies r+p=1 mod 3. Consider every collision with v in that class. The site w=v+p has residue 1, so w+1=a belongs to A and I; it is a residue-2 left site. Its right site w is not private modulo p, because the distinct left site witnessing v∈C collides into it. These left sites are distinct: a=v+p+1 while the other is v+s for s∈S_d⊆[0,M], and p+1>M. Also the map v↦a is injective over these collisions.
+
+We claim a has no other modular private site except possibly when a>R−3. For any s∈S_d other than 1 and 0, the shift s is a positive multiple of 3. Then a−s is another residue-2 member of A: it lies in I because a>=L−M+p+1>=L+M+1 (n>=2M and p>=n), and s<=M. The right site a−s already has this other A-neighbor at label 0. For s=0 the right site a has the distinct A-neighbor a+3 at label 3 whenever a<=R−3. All these witnesses are genuine distinct modular left sites, since I injects modulo p and 3<=M<p. Thus for all but at most one residue-2 point in the final three positions of I, the corresponding collision destroys every possible private right site of a. If J_r counts collisions in class r, then E>=J_r−1.
+
+The remaining collisions in the other class in {0,2} number at most ceil((M−c)/3)<=M/3 (M is divisible by 3). Class 1 contributes at most one. Therefore J−E<=M/3+2. Combining with D(A)<=t−(M−1)/2 proves (W). For n=tq, the condition 3 not dividing p forces c>=1, so class 1 contributes zero and J−E<=M/3+1, giving the improved bound. Finally positive surplus is a positive integer; t<=n/q+1<=p/q+1 for arbitrary intervals, or p/q>=t for full periods. The displayed p lower bounds follow by rearranging. QED.
+
+This interval wrap obstruction is only a constant-factor lower bound within the canonical seed mechanism, not a general prime-field obstruction. A genuinely nonperiodic or noninterval construction is still necessary to improve the logarithmic lower constant; the preceding results isolate exactly why truncating the known seed cannot suffice.
