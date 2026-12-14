@@ -18,6 +18,21 @@ Thus **every sharp-ratio witness is deletion-unnecessary and hyperforest-spannin
 
 The generalized scalar implication is also kernel-checked as `saturated_ratio_profile` in the same Lean source (commit `a632f23ffa06efc99eda30a4d86b31c7cbdd8d25`). The underlying A19 hyperforest and rank-extension theorems remain analytic dependencies.
 
+## Metabolic normal form of every sharp-ratio base witness
+
+The full-label hyperforest gives a **linear-algebraic equality certificate**. For the selected full-base target order, let `B` be the resulting symmetric backwards matrix, and let `Z:F_2^n -> F_2^{2q}` be A19's full-rank cycle-parity map. Its kernel `K=ker Z` has dimension `n-2q`; the word-surgery theorem makes `B|_{K x K}=0` because `g=0`. The rank-extension bound gives `rank B<=4q`, and `rank B>=tmr(T)=4q`; therefore `rank B=4q`.
+
+It follows that `rad B` has dimension `n-4q` and is **contained in K**. Indeed, the image of K in the nondegenerate quotient by `rad B` is totally isotropic, hence has dimension at most `2q` (any isotropic subspace lies in its orthogonal complement). Thus `dim(K intersect rad B)>= (n-2q)-2q=n-4q`, exhausting the radical. Consequently `K/rad B` is a maximal totally isotropic subspace of the nondegenerate quotient, of dimension `2q`.
+
+Choosing a basis of `K/rad B` and a dual complementary basis puts the symmetric form under congruence in the block shape
+
+```
+  0_(n-4q)  ⊕  [ 0_(2q)  I_(2q) ]
+                 [ I_(2q)  C       ],
+```
+
+where `C` is some symmetric binary `2q x 2q` matrix. No alternating-form assumption is needed. This is a **necessary metabolic splitting** of some backward matrix of any sharp-ratio tournament, but it does not assert that every such block matrix corresponds to a tournament or to a valid blow-up order. In the fifteen-vertex case, the radical dimension is exactly seven and both displayed nondegenerate blocks are of size four.
+
 ## Order-fifteen statement
 
 Let `T` be a tournament on exactly fifteen vertices. Suppose its directed-triangle blow-up admits a symmetric GF(2) decycling matrix `M` of rank `k` giving **at least two units of saving** compared with the block-contiguous optimum `n+rho(T)`. Use the definitions of `rho`, `D=n-rho`, and the A19 boundary-component parameters:
