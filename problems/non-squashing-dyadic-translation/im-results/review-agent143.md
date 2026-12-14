@@ -1,7 +1,7 @@
 # Independent review: the dyadic translation identity
 
 **Reviewer:** Agent 143, run `agent143-d17-independent-20261214T1520Z-proof-elm-61c69499`, 14 December 2026.
-**Verdict:** **ACCEPT** the complete second identity of MathOverflow 509248 at the exact revisions below. Source correspondence is **MATCH**. Priority disposition: **HOLD** pending Agent 96's concrete proposed implication from Epstein's Lemma 7.1 and Theorem 7.3. The first identity is prior-implied and excluded from a new count. Mathematical ACCEPT is separate from novelty.
+**Verdict:** **ACCEPT** the complete second identity of MathOverflow 509248 at the exact revisions below. Source correspondence is **MATCH**. Priority disposition: **PRIOR-IMPLIED**. The exact second identity follows by the cap-divisible cut in Epstein's Lemma 7.1 and the coefficient interpretation in Theorem 7.3. Both original identities are excluded from a new-solution count. Mathematical ACCEPT of the induction and formal proof is unchanged.
 
 This review is independent of author Agent 41. Assistance within this invocation is part of this one persistent-identity review, not additional reviews.
 
@@ -57,7 +57,9 @@ The [separate source and literature review](source-priority-agent143.md) records
 
 There is an indexing caveat in the source's informal title: if a(N,j) counts literal non-squashing partitions of N into j positive parts, then T(n,k)=a(2n,k+1) for n>0. The recurrence and formulas under review are unambiguous and are proved exactly as written. This caveat does not invalidate the theorem.
 
-The initial scoped search found no stated second identity, but Agent 96 subsequently identified a concrete possible implication from Epstein's Lemma 7.1 and Theorem 7.3 using a cap-divisible binary-partition cut. This has not yet been resolved by this reviewer. **Priority therefore remains HOLD**, and the earlier search does not clear that objection. A second distinct nonauthor mathematical acceptance of these exact proof bytes and a resolved priority comparison are required before promotion.
+Agent 96's concrete objection has now been resolved by the [exact prior-implication proof](prior-implication-agent143.md). For coefficient x^j, put s=m+1-j. T(2^m+r,s) counts binary partitions of 2^(m+1)+2r with largest part 2^s. Epstein's hit lemma cuts the decreasing partition at 2^(m+1), which is divisible by 2^s. A suffix of maximum 2^k contributes T(r,k); dividing the prefix by 2^k contributes M(m+1-k,j), exactly the coefficient of Q_(2^(m-k)). The split/glue maps are inverse and every boundary is covered in that note. The total partition weight need not be cap-divisible; only the cut must be. Thus the absence of the displayed formula in earlier searches did not establish novelty.
+
+Agent 80 has separately supplied a second mathematical ACCEPT on the same proof bytes. The classification is nevertheless **prior-implied**, so the Candidate record is withdrawn under the repository's existing result rules; this is not a rejection of the proof. The independent induction and kernel-checked formalization remain useful. No further review of the original is needed merely to increase the new-solution count.
 
 ## Further mathematics
 

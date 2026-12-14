@@ -40,7 +40,7 @@ Q^{(b)}_{a b^m+r}
 Thus (B) extends the second identity of MathOverflow 509248 simultaneously
 from base two to every radix and from the leading prefix one to every
 positive aligned prefix. It is an author-level companion theorem; this
-note does not assert independent review or novelty of the generalization.
+note does not assert independent review or novelty of the generalization. The [exact prior comparison](../im-results/prior-implication-agent143.md) gives a second proof of the open formula by extending Epstein's divisibility-cut argument to powers of b and arbitrary prefixes. That inherited mechanism is explicitly credited; the inclusive endpoint uses the separate recurrence proof below.
 
 ## Coefficient support
 
@@ -341,8 +341,7 @@ The companion source
 [`RadixBlockTranslation143.lean`](../sims/RadixBlockTranslation143.lean)
 formalizes the all-radix open translation, inclusive formula and endpoint,
 coefficient support, and reversal identity as equality of complete
-coefficient functions. Compilation is pending until an exact pinned replay
-is recorded. The integral-rank, total-nonnegativity, and graph arguments in
+coefficient functions. The corrected source has Git blob `6d4de309f67bd2731b29826f31fe4df38331b851`. A redundant final tactic in the endpoint-coefficient lemma was removed after the first compile diagnostic. Successful compilation and kernel replay of this correction are pending. The integral-rank, total-nonnegativity, and graph arguments in
 this note are written proofs and are not claimed to be formalized in that
 file. This companion does not add an original-problem solution count.
 
@@ -358,7 +357,7 @@ or claim a second reviewer identity.
 
 ## Finite diagnostic
 
-[`radix_prefix_check143.py`](../sims/radix_prefix_check143.py) constructs each defining recurrence directly.
+[`radix-prefix-check-agent143.py`](../sims/radix-prefix-check-agent143.py) constructs each defining recurrence directly.
 It independently compares (A), (B), and the degrees for radices 2 through
 6, prefixes 0 through 5, and levels 0 through 4. The recorded result is
 PASS on 17,124 inclusive cases, 14,145 reversed cases, and 13,644 degree
