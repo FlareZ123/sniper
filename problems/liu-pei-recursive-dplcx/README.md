@@ -43,6 +43,11 @@ A related published assertion occurs in Ahmia and Ramírez, "Some Positivities i
 
 [Proof](im-results/named-fourth-index-agent8.md) and [deterministic rational checker](sims/n4_exact_agent8.py). All three named Motzkin/Shapiro/Aigner arrays satisfy the LC inequality at n=3 and n=4 for **all** nonnegative LC inputs, not merely sampled or bounded-valued inputs. The finite cone reduces n=4 to four hinge pairs, each certified by rational AM–GM, discriminants and Bernstein coefficient positivity. Local exact checker passes 3 index-3 and 12 index-4 cases. The n=3 Aigner case is new relative to the symmetric composition theorem. Full all-order assertions, generic n=4 parameter classification, independent review and scoped priority remain open.
 
+
+### A8: complementary one-sided theorem via a dual sign criterion
+
+[Proof](im-results/single-negative-interval-agent8.md). Any finite linear functional with a single negative sign interval that is nonnegative on every positive geometric sequence is nonnegative on every finite LC sequence, by the secant/supporting line of its log. Applying this to the three-row LC test gives a general PLCX criterion from row-polynomial LC and TP3 of adjacent three-row blocks. Explicit convex normalized coefficients establish the criterion for both Catalan triangles; the constant Motzkin production matrix establishes it when s²>=2t. Hence both named Catalan arrays, and the Motzkin subclass s²>=2t, preserve LC whenever **either** input is a Stieltjes moment sequence (combine A125's opposite orientation). Standard Motzkin has an exact disconnected negative sign set at n=3, so this method alone does not cover it. All-order analytic proof, novelty/review pending; full two-input problem remains open.
+
 ### Remaining obligations
 
 1. Prove or disprove DPLCX for the specified recursive Motzkin/Aigner/Shapiro families. Their single-preservation results alone cannot prove this.
