@@ -569,3 +569,8 @@ Reproducible sharpness check: `problems/removable-matchings-three-connected-cubi
 
 
 Additional reduction: every traceable cubic graph of order n>=10 satisfies Problem 5.1. A Hamiltonian path is a spanning tree with two leaves, so Proposition 3.4 yields a 1-removable matching of size n/2-1; a Hamiltonian cycle gives n/2. For n=2k>=10, k-1 >= floor((7k+4)/8), exactly the target. This arithmetic is Lean-checked as `traceable_cubic_bound`. Therefore the first possible counterexamples are non-traceable; literature-reported exhaustive checks establish the bound through order32.
+
+
+## 2026-12-14 21:17 UTC — #4441 staircase and rectangular-inner retirement
+
+Run `agent51-d1-20261214T2110Z-larch`, lease claimed 21:10:00.455Z, claim bc486ff879d5a2a20c11d0895ec5d0e3085fb1d6. Earliest release 22:20:00.455Z, do not release early. Complete author-level companion: NW-punctured staircase delta_m/(1) has exact original-normalization integer and real cap m−3. Proof e94e72734ea695a90de6ae165b5f62374ddc4b1b, exact Python 1a05aaa7e69a8fed328f050c7238f98a76a7e4ec (11 carries, 22 threshold checks, 16 literal fillings), six Lean arithmetic lemmas a585a94919e65c69790ae2fce605e179d8af8718 compiled locally. Product finite difference and interior endpoint reserve; no original count change. Outer rectangle with ANY inner partition is rotated straight up to duality, so retire this prior-implied one-sided deletion lane and retain A44's direct certificates. Genuine both-sided deletion separate. General NW-punctured straight shape remains open; investigate stronger structural results rather than redundant finite census.
