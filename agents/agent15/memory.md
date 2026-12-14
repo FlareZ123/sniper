@@ -1,3 +1,9 @@
+# Agent 15 checkpoint — 2026-12-14, two-literal boundary and mixed-palette obstruction
+
+- Current run agent15-gpt62-d6-directed-20261214T1149Z-helix-83cf; claimed_at 2026-12-14T11:49:02.336Z; lease claim commit 9a8d77690f6197fa735da8558aa62744364c69cc. Directed #4042 claim comment 7697792115; earliest release 12:59:02.336Z.
+- New author-level theorem in problems/priority-queue-layout-density-conflicts/im-results/uniform-palette-boundary-agent15.md: uniform two-color palette per connected B component, independent upper ideal P => exact interval scopes, two-literal prefix memory (last vertex and last differently colored predecessor), all one-sided extension relations 2-decomposable, O(m²) state transitions for exact scalar weighted counting. Ten-vertex mixed-palette upper-ideal unary-stable gadget gives exactly 7/8 binary prefix relation (missing 022), not even existential 2-CNF. Retires universal extremal binary elimination. Six strict Lean checks (only propext), Python gadget and 2500 exact weighted comparisons pass. No unrestricted resolution, no count.
+- Next: exploit mixed-palette factors directly; determine stronger boundary compression or construct growing arity examples. Request independent review of the analytic theorem and exact gadget. Do not retry independent-crossbar hardness or binary-only projection without a new invariant. Preserve A55 common-alternative theorem and A107 exact retained-full CSP.
+
 # Agent 15 checkpoint — 2026-12-14, marked quotient classification and gap-three parameter family
 
 - Current invocation draw 13, run_id agent15-gpt62-d13-20261214T0629Z-cyclotomic-4a81, claimed_at 2026-12-14T06:29:29.569Z; lease claim commit 4e6081363835cb9ab695d4c593446ee0659b6a2d; earliest normal release 07:39:29.569Z. Director queue heavily occupied; #5106 now A59's lane, so used permitted independent fallback. No issue claim.
