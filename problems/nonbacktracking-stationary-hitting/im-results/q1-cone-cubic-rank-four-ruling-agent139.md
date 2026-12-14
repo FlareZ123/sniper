@@ -87,9 +87,9 @@ B(x_a,x_c)=1+s_at_c B(d_u,d_v)\ne1,
 and the same calculation applies to all four pairs in
 \(\{a,b\}\times\{c,d\}\). None can be an edge of \(F\), because every active edge has label pairing one.
 
-**Theorem 2.1.** If the direction labels at the endpoints of an active trivalent-trivalent edge differ, that edge belongs to no 4-cycle. Equivalently, every 4-cycle in the all-trivalent active subgraph has one common projective direction at all four vertices.
+**Theorem 2.1.** If the direction labels at the endpoints of an active trivalent-trivalent edge differ, that edge belongs to no 4-cycle in the active support. Equivalently, every 4-cycle in the all-trivalent active subgraph has one common projective direction at all four vertices.
 
-If the endpoint directions agree, all four cross pairings above equal one. This is only label compatibility; it does not assert that any of the four graph edges exists.
+If the endpoint directions agree, all four cross pairings above equal one. This is only label compatibility; it does not assert that any of the four pairs is an active edge. Inactive edges of the ambient cubic graph are not constrained by this calculation.
 
 ## 3. Degree-two vertices: a sharper two-branch dichotomy
 
@@ -119,7 +119,7 @@ s_at_c\beta=4.
 \]
 For each fixed \(a\), at most one \(c\) can satisfy this equation, because the two \(t\)-parameters are distinct; similarly each \(c\) has at most one such \(a\). Hence:
 
-**Theorem 3.1.** Across the two pairs of external neighbors of a degree-two vertex, the cross-edge set is either empty (when the two endpoint directions agree) or a matching (when they differ). In the distinct-direction case, there are also no edges from \(u\) to \(c,d\), or from \(v\) to \(a,b\): such an edge would force its label to lie on both distinct generator lines through \(y\), hence to equal \(y\), contradicting distinctness of the neighbor labels.
+**Theorem 3.1.** Across the two pairs of external neighbors of a degree-two vertex, the active cross-edge set is either empty (when the two endpoint directions agree) or a matching (when they differ). In the distinct-direction case, there are also no edges from \(u\) to \(c,d\), or from \(v\) to \(a,b\): such an edge would force its label to lie on both distinct generator lines through \(y\), hence to equal \(y\), contradicting distinctness of the neighbor labels.
 
 In particular, when the four external neighbors are distinct, the seven-vertex configuration has six forced path/spoke edges and at most two further cross edges, which must be disjoint. If both cross edges occur, the induced graph is precisely the theta graph with path lengths \(2,3,3\), and its boundary in the cubic graph has size five. Thus the extremal 5-cut shape allowed by the existing bound \(T_5=7\) is confined to the distinct-ruling case; the same-ruling case cannot realize that theta shape.
 
@@ -139,6 +139,6 @@ This is an exact finite check of one canonical representative, not a substitute 
 
 The result is conditional on the rank-four branch and the inherited A43/A85 label and support lemmas. It does not exclude that branch, the rank-two bipartite alternative, local nullity five or higher, or the full X248 profile.
 
-The most direct next target is now precise: combine the direction dichotomy with the 3-edge-connected cut bounds to exclude the theta 5-cut or to force a contradiction from its two matching cross edges. A complementary target is to show that the subgraph of edges lying on 4-cycles cannot have the direction-class structure of Theorem 2.1 under the remaining support-omission and component-size constraints.
+The most direct next target is now precise: determine whether the omitted F-edges can complete the theta 5-cut while respecting the global support-omission budget, or obtain a higher-shell Schur contradiction from the constrained active subgraph. A complementary target is to show that the subgraph of active edges lying on 4-cycles cannot have the direction-class structure of Theorem 2.1 under the remaining support-omission and component-size constraints.
 
 Lean status: no end-to-end Lean formalization is claimed. The available Lean distribution is the bare core compiler without Mathlib (an import of Mathlib fails because the module is absent); the main argument uses finite-dimensional quadratic-form classification and projective-quadric incidence. The finite arithmetic and incidence counts are independently reproducible with the supplied Python checker.
