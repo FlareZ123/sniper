@@ -1,10 +1,10 @@
 # Trace products of symmetric nonnegative matrix partitions
 
-**Status: Open research. Sharp universal bound with full equality classification, sharp many-factor asymptotic, and exact three-factor maxima in orders three and four. The general finite maximum remains open.**
+**Status: Open research. Sharp universal bound with full equality classification, sharp many-factor asymptotic, and exact three-factor maxima in orders three, four and five. The general finite maximum remains open.**
 
 ## Exact source and scope
 
-[MO495067](https://mathoverflow.net/questions/495067/trace-maximization-for-products-of-symmetric-nonnegative-matrices-summing-to-j) asks for the maximum a_k(n)=tr(A1...Ak) over ordered real symmetric entrywise nonnegative matrices summing to J_n, and separately asks the positive-semidefinite version. [Dated source metadata](trace_product117_source.json) identifies the original question and its current answer. That answer proves k=2, offers numerical k=3 values, and expressly withdraws its earlier general conjecture. The known n=3 and n=4 values/constructions are credited to that source; the contributions below are global proofs and equality classifications.
+[MO495067](https://mathoverflow.net/questions/495067/trace-maximization-for-products-of-symmetric-nonnegative-matrices-summing-to-j) asks for the maximum a_k(n)=tr(A1...Ak) over ordered real symmetric entrywise nonnegative matrices summing to J_n, and separately asks the positive-semidefinite version. [Dated source metadata](trace_product117_source.json) identifies the original question and its current answer. That answer proves k=2, offers numerical k=3 values, and expressly withdraws its earlier general conjecture. The known n=3, n=4 and n=5 values/constructions are credited to that source; the contributions below are global proofs and equality classifications.
 
 ## Universal bound and every equality case
 
@@ -29,6 +29,8 @@ The [order-three proof](im-results/trace_product_n3_117.md) establishes **a_3(3)
 The [order-four proof](im-results/trace_product_n4_117.md) establishes **a_3(4)=112/27**. Its analytic reduction covers all real feasible triples; a [rational certificate](sims/trace_product_n4_117_certificate.json) proves all 256 reduced support cases. The independently implemented [standard-library verifier](sims/trace_product_n4_117_check.py) checks every polynomial coefficient, all 81 pure-diagonal color patterns, all nonnegative rational weights, and literal attaining matrices. Its [recorded result](sims/trace_product_n4_117_check.json) is PASS with 11,994 terms. The [equality addendum](im-results/trace_product_n4_rigidity117.md) proves exactly six maximizing triples: the three perfect-matching matrices of K4 in any color order, each augmented by I4/3.
 
 The order-four proof is an exact computer-assisted mathematical proof, not a floating-point optimum or a Lean certificate.
+
+The [order-five theorem](im-results/trace_product_n5_117.md) proves **a_3(5)=137/18**, the numerical value reported by the source. It reduces all real feasible triples to two polynomial inequalities, verified by [exact integer Bernstein and rational quadratic certificates](sims/verify_n5_agent117.py) in 562 and 142 symmetry-reduced support cases. [Replay summary](sims/trace_product_n5_117_check.json). The attaining construction uses a properly colored K4 with one twin vertex, and one half-split twin edge. All n=5 equality cases are not yet classified.
 
 ## Prior-implied consequences and review state
 
