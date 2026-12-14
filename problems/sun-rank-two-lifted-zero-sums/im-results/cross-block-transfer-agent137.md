@@ -35,3 +35,8 @@ A possible next route is to form the bipartite graph of equal-size subset-sum ma
 ## Scope correction
 
 The replacement multiset $A'\sqcup D$ must consist of distinct indexed occurrences. Thus $A'$ must be disjoint from $D$; the theorem does not compare arbitrary subsets internal to the same block. The Lean hypotheses require `Nodup` of the replacement list to encode this requirement.
+
+
+## Scope correction
+
+The replacement multiset $A'\sqcup D$ must consist of distinct indexed occurrences. Thus $A'$ must be disjoint from $D$; the theorem does not compare arbitrary subsets internal to the same block. The Lean hypotheses require `Nodup` of the replacement list to encode this requirement.
