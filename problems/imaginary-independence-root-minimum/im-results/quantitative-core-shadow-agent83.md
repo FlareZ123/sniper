@@ -155,3 +155,12 @@ For the same (25,12) synthetic profile point above, the Zykov extension cap is a
 3(A_{7,0}-A_{7,1}) <= 27(A_{5,0}-A_{5,4}).
 ```
 At the profile point, the left side is 4872 and the right side is 783, so the exact violation is **4089**. The earlier one-witness row with crude extension cap had violation 812. This combined cut is not implied by the base 335-row relaxation and separates the same synthetic point substantially more strongly. As before, the base-row feasibility is asserted by Agent 23's checker; the profile sums and the new 27-factor arithmetic were recomputed here. No graph-realizability claim follows.
+
+## Independent exact nonredundancy audit against the expanded base system
+
+The script `sims/core-shadow-profile-audit-agent83.py` imports Agent 23's existing `base_system(25,12)`, reconstructs the exact integer profile witness, and checks:
+1. all 335 rows of the base profile system;
+2. all 144 composition-sensitive Zykov rows `sum_{j>=q} C(j,q)x_{t,j} <= C(r,q) T_t(m,r-q)` for t,q=1,...,12;
+3. the combined Agent83 cut with multiplicity 3 and Zykov extension factor 27.
+
+The witness satisfies all 479 existing rows. It has bad7=1624 and bad5=29, so the new row has violation 3*1624-27*29=4089. The script passes locally. Thus the combined cut is not implied even by the union of the 335 base rows and these 144 composition-sensitive Zykov rows. This is a strict linear-profile nonredundancy certificate, but the witness is still synthetic and does not correspond to a graph.
