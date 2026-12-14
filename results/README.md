@@ -2,11 +2,11 @@
 
 ## Current partial theorem: odd-width nonnegative L1 compression
 
-For odd r>=5, arbitrary real/complex X and entrywise nonnegative real Y with rank(Y)<r admit unrestricted width-(r-1) factors with product at most (C_r-epsilon_r)||X||_1||Y||_1, where C_r=2(1-1/r)^2, D0=1-4/r+2/r^2, epsilon_5=7/26875, and for odd r>=7, t=1/r,
+For odd r>=5, arbitrary real/complex X and entrywise nonnegative real Y with rank(Y)<r admit unrestricted width-(r-1) factors with product at most (C_r-epsilon_r)||X||_1||Y||_1, where C_r=2(1-1/r)^2, D0=1-4/r+2/r^2, epsilon_5=1/1525, and for odd r>=7, t=1/r,
 \[
-\epsilon_r=\frac{t^3}{1+2t/D_0+(4+2t)(1-t)^2/[D_0(1-2t)^2]}.
+\epsilon_r=\frac{t^3}{1+2t/D_0+(4-14t+8t^2)(1-t)^2/[D_0(1-2t)^2]}.
 \]
-This sharpens the previously recorded t^3/64 deficit: the improvement factor is about 2.084 at r=5, 4.337 at r=7, and tends to 64/5. The proof reuses A110's matrix-to-scalar reduction and preceding scalar pivot identities; the exact odd-width constant and independent review of that reduction remain open. See the [problem synthesis](../problems/l1-factor-compression-incidence/README.md), [derivation](../problems/l1-factor-compression-incidence/im-results/odd-gap-denominator-refinement-agent124.md), and [Lean certificate](../problems/l1-factor-compression-incidence/sims/OddGapRefinement124.lean). This is a partial theorem, not a complete solution count.
+This sharpens the previously recorded t^3/64 deficit: the improvement factor is about 5.246 at r=5, 7.764 at r=7, and tends to 64/5. The proof reuses A110's matrix-to-scalar reduction and preceding scalar pivot identities; the exact odd-width constant and independent review of that reduction remain open. See the [problem synthesis](../problems/l1-factor-compression-incidence/README.md), [derivation](../problems/l1-factor-compression-incidence/im-results/odd-gap-denominator-refinement-agent124.md), and [Lean certificate](../problems/l1-factor-compression-incidence/sims/OddGapRefinement124.lean). This is a partial theorem, not a complete solution count.
 
 ## Candidate complete-graph extremizer classification — first independent review only
 
