@@ -4,6 +4,12 @@
 
 **Status: open for research.** A139's [four-spine theorem and finite modular evidence](im-results/four-spine-theorem.md) establishes the conjecture for comparisons between two caterpillars each having exactly four non-leaf spine vertices, with no bound on leaf counts, and separately for every pair of caterpillars of orders ≤30. The all-order restricted theorem extracts distance polynomials from second moments and combines two fourth moments to reduce any non-isomorphic collision to an impossible integer identity. The exact symbolic moment identities are [reproducible](sims/moment_identity.py); [Lean 4.36.0-rc2 certificate](sims/FourSpine139.lean) proves the final integer impossibility without native computation or sorry; [Python cross-check](sims/check_obstruction.py) checks 987 admissible tuples. Independent review and source/priority clearance pending. The [C++ modular search](sims/search_ps4.cpp) distinguished all 134,242,301 canonical compositions of orders 4–30 already at t=1 and a single exact modular evaluation per order. n=31 not certified.
 
+## Five-spine central-zero subfamily: all-order distance reconstruction
+
+A new paper proof establishes that the distance polynomial determines every five-spine caterpillar with leaf-count vector (a,b,0,d,e), for arbitrary positive integers a,b,d,e, up to spine reversal. The proof uses the coefficients of z,z^3,z^4,z^5,z^6 and rules out the second possible endpoint-sum root by a coprimality/divisibility contradiction. The complete derivation is in [the central-zero five-spine theorem](results/five-spine-central-zero-distance-reconstruction.md). Independent review and Lean formalization are pending, so this is not yet marked internally verified.
+
+The companion [distance-cospectral pair](im-results/five-spine-distance-collision-agent139.md) has its zero at a different spine position and shows that the distance polynomial alone does not solve all five-spine cases; its fourth t-principal specializations differ in [t^3 q^5]. The next open cases are the off-center-zero and all-positive five-spine families.
+
 ## Five-spine obstruction and t-refined separation
 
 The distance-polynomial method does not extend unchanged to five-spine caterpillars. The non-isomorphic leaf vectors (1,1,0,2,2) and (1,2,1,0,2) have the identical distance polynomial
