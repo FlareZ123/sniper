@@ -128,3 +128,8 @@ Extended the exact class-polynomial log-concavity regression locally to n<=3000,
 
 
 Extended the exact class-polynomial log-concavity regression locally to n<=5000, skipping cases with more than 20 proper nontrivial-divisor classes; no assertion failure surfaced. Updated the committed script, review note, and problem README to this range. Finite evidence only.
+
+
+Derived and committed a self-contained exact formula for the prime-power subfamily: for n=p^a, the zero-divisor graph is split by valuation classes, with
+I_{p^a}(x)=(1+x)^D+Σ_{r=1}^{floor(a/2)}φ(p^r)x(1+x)^{L_r},
+where D is the total low-class size and L_r is the size of low classes compatible with high class p^{a-r}. Proof and definitions are in `im-results/prime-power-split-formula-agent143.md`. The formula matches the exact gcd-class enumerator for every p^a<=5000. It is not a log-concavity proof or novelty claim.
