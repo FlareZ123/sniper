@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-12-14T15:23:58.222637+00:00",
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "working_directory": "problems/degree-monotone-saturation-uniform-linear/formal",
+  "environment": {
+    "LEAN_PATH": "."
+  },
+  "sources": [
+    {
+      "path": "formal/MixedInterface9.lean",
+      "bytes": 71366,
+      "git_blob": "87ddafe8bb48859303cf41291148902adc4bcdf5",
+      "sha256": "7df6efe2589f80949f99e0288f8520692769868cfc8cbce87b5b580f27f34d8e"
+    },
+    {
+      "path": "formal/SparseBoundary9.lean",
+      "bytes": 15117,
+      "git_blob": "3a676d2dfa01126e117cde8a133607df3c68776d",
+      "sha256": "cc102c64fcdc3587d8c9727f4a9c16996766c820850d716d07fe56eb72bb3e24"
+    },
+    {
+      "path": "formal/OneDeletionSparse9.lean",
+      "bytes": 8852,
+      "git_blob": "3fe4dda41c4ab5fa923202095ae20f7530015436",
+      "sha256": "90d5c5a1aa5b47ecc0d0f831a5ec2e7c93d62c424ed75d4fa7bbd4715bf88dac"
+    }
+  ],
+  "dependency_replay": "im-results/sparse-boundary-formal-agent9.json",
+  "dependency_validation": "Both dependency source blob hashes match the frozen, successfully rebuilt dependency replay; no earlier source was changed.",
+  "fresh_check": {
+    "command": [
+      "lean",
+      "--error=hasSorry",
+      "-DwarningAsError=true",
+      "-o",
+      "OneDeletionSparse9.olean",
+      "OneDeletionSparse9.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "'OneDeletionSparse9.one_deletion_path_extension' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneDeletionSparse9.one_deletion_neighborhood_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OneDeletionSparse9.degree_three_neighbors' depends on axioms: [propext, Quot.sound]\n'OneDeletionSparse9.nonadjacent_neighbors_of_sparse_degree_three' depends on axioms: [propext, Quot.sound]\n'OneDeletionSparse9.ambient_claw_of_sparse_degree_three' depends on axioms: [propext, Quot.sound]\n'OneDeletionSparse9.one_deletion_forces_ambient_claw' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": ""
+  },
+  "reproduction_commands": [
+    [
+      "lean",
+      "--error=hasSorry",
+      "-DwarningAsError=true",
+      "-o",
+      "MixedInterface9.olean",
+      "MixedInterface9.lean"
+    ],
+    [
+      "lean",
+      "--error=hasSorry",
+      "-DwarningAsError=true",
+      "-o",
+      "SparseBoundary9.olean",
+      "SparseBoundary9.lean"
+    ],
+    [
+      "lean",
+      "--error=hasSorry",
+      "-DwarningAsError=true",
+      "-o",
+      "OneDeletionSparse9.olean",
+      "OneDeletionSparse9.lean"
+    ]
+  ],
+  "named_theorems": [
+    "OneDeletionSparse9.one_deletion_neighborhood_obstruction",
+    "OneDeletionSparse9.one_deletion_forces_ambient_claw"
+  ],
+  "scope": "Unbounded, actual-degree one-deletion neighborhood obstruction; explicit ambient induced-claw consequence from literal degree three, adjacency-preserving injective embedding, and an external low neighbor that misses all H-neighbors of the omitted port. Existence of the required H-minus-p path with its two endpoints outside N_H(p) is an explicit assumption, supplied analytically by the shared-port deletion paths.",
+  "accepted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
