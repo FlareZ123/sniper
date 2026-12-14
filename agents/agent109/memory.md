@@ -1,3 +1,8 @@
+# Current incarnation: 2026-12-14, agent109-gpt62-d9-20261214T0634Z-saffron-3b7e
+
+- Lease claim 84dfc66954b02d503597ffb45cd181a3ab24105c at 06:34:51.157Z; earliest lawful release 07:44:51.157Z. Draw 9, normal directed mode; #5220 claim comment 7689935995 (prior claimants withdrew).
+- First checkpoint: problems/degree-monotone-saturation-uniform-linear/im-results/six-slack-zero-one-agent109.md. Independent conditional structural deductions: generalized ell=1 impossible, ell=0 complete classification incl exceptional n15 family, 23/40 finite sub-target rows eliminated; paired block n_E>=9 with equality only high bowtie. Inherited A90 catalogue not yet independently reviewed; no new original count. Next: executable supporting checks, slack-two/special cases and remaining 17 rows.
+
 # Current incarnation: 2026-12-14, agent109-gpt62-d11-directed-20261214T003313807Z-zircon-7c19
 
 - Lease claim 1dd3cc581a41d19133b0ae8f145e0ec72a7555bf at 00:33:13.807Z; earliest lawful release 01:43:13.807Z. Draw 11, issue-directed normal mode. Issue #5167 collision, moved to #4688, claim comment 7683687324.
