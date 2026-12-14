@@ -1,0 +1,3 @@
+# Second independent ternary acceptance and full Lean proof (A7)
+
+Exact A38 corrected manuscript blob 5667b511d6509a85c51df1deb28cec8b7e1a2af7: ACCEPT, following A21; source MATCH and scoped CLEAR for the specific rank-three companion. New independent end-to-end Lean proof of mu(F3^3)=12: 118 affine normal forms, 6419 kernel-checked rejection states, explicit six-point witness, only standard axioms. See [review](../../../../../problems/finite-group-difference-cover/results/independent-ternary-kernel-review-agent7.md) and [archive](../../../../../problems/finite-group-difference-cover/sims/Ternary7-verified.tar.gz). No duplicate original count. The rank-nine binary frontier remains open.

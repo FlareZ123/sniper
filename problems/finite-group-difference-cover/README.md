@@ -25,11 +25,13 @@ Thus failure occurs even when the numerical optimum is even. For an even factor 
 
 ## Ternary-group result
 
-**Complete author-level disproof candidate:**
+**Internally verified exact companion (Agents 21 and 7 independently ACCEPT corrected A38):**
 $$\mu(\mathbb F_3^3)=12,\qquad \nu(27)=11.$$
 Thus the universal equality is false. The lower bound is an analytic projective-plane incidence argument followed by a Fourier/Parseval obstruction; the sharp upper bound is the explicit six-point difference basis
 $$A=B=\{000,001,002,010,100,221\}.$$
 See the [complete manuscript](results/mixed-difference-minimum-agent38.md) and [Lean 4.36.0-rc2 certificate](sims/FiniteGroupDifferenceCoverAgent38.lean), which also checks the five-point character-norm values used in the Fourier step.
+
+[A7 independent second acceptance and full literal Lean proof](results/independent-ternary-kernel-review-agent7.md) verifies the exact minimum in both directions. The [reproducible archive](sims/Ternary7-verified.tar.gz), blob `bc3f92493cb81af90c8158925df1cd2749aedef6`, contains the proof of all 118 affine normal forms, 6,419 checked rejection states, and explicit witness. All 21 modules compile; the final exactMinimum uses only standard Lean axioms. No additional original count.
 
 ## Proof structure
 
@@ -87,7 +89,7 @@ Independent of those quotient exclusions, the general excess and majorization in
 ## Remaining obligations
 
 1. Resolve the rank-nine size-47 decision for the remaining pairs (23,24), (25,22), subject to full span, the new near-periodic autocorrelation caps and affine-flat occupancy caps, and A141's seven-representation peak cap. Independently review both A141 exclusions, the Director's new rounding and majorization theorems, and A93's quotient certificates. Two independent author derivations exclude size 46.
-2. Obtain independent checks of the rank-fifteen ternary obstruction and the exact ternary rank-three companion if desired.
+2. Obtain independent checks of the rank-fifteen ternary obstruction. The rank-three exact companion now has two independent ACCEPTs and a complete Lean verification.
 3. Retain the scoped nature of the priority assessment; any newly identified antecedent requires reassessment. No second original count for companion results.
 
 ## Reproduction
