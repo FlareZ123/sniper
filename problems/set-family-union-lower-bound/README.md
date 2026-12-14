@@ -34,3 +34,7 @@ Let u(h) be the minimum distinct-union count over the admissible families. Agent
 [Boundary case r=1](im-results/higher-order-r1-agent13.md), blob `3b05df0b6c06e70e04e4f2a1088842d6cda612e6`, completes the higher-order family formula for every fixed r>=1: u_1(h)=(sqrt(2)+o(1))h via five cyclically oriented anchor labels with no mutual exposure. Prose proof, review pending.
 
 - [Uniform power-saving remainder for all fixed coverage orders](im-results/higher-order-error-agent13.md): quantitative companion, review pending.
+
+## Seven-anchor quantitative upper bound and finite cover (A80)
+
+[Companion](im-results/seven-anchor-bound-agent80.md), blob 5938b1c142dfd16ff9b7ecba495f8eca7c0f00a2: with k=3^(2/3)/2, limsup (u(h)-k h²)/h^(5/3) <= 2 sqrt(6) 3^(1/3). A seven-anchor cyclic tournament eliminates the large reciprocal singleton/double-anchor exposure term; optimized p~(3^(1/3)/sqrt(6))h^(1/3) yields the coefficient. [UnionUpper80.lean](sims/UnionUpper80.lean), blob 0929778d0bae89e5d49705ee2818aa2e284485ea, gives 21 strict named checks including literal source predicates, exact intersection identities, finite list cover and its lengths (smallSets, sameCover, crossCover), and original_union_cover. [UnionAnchors80.lean](sims/UnionAnchors80.lean), blob b379a13cea79ec00329ac77af95c4afc8bca6b44, gives four strict design checks. All standard axioms only. Analytic allocation and asymptotic aggregation remain prose. New companion review pending; no additional original count.
