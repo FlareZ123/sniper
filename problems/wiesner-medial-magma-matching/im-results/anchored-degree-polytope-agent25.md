@@ -92,10 +92,40 @@ The A×A block is symmetric, has twelve rows and output palette B of size seven,
 
 **Conclusion: the all-six-pure-owner B0 branch is eliminated for every residual k profile.** This is a genuine branch exclusion, not merely a row-domain cap. The conclusion does not depend on the A0/A1 split or on k.
 
-## 4. Remaining work
+## 4. New aggregate constraint for the non-pure B0 cases
 
-The unresolved cases are precisely those in which at least one B0 row has a non-owner output. There the common one-of-each-six-label baseline is absent, so the preceding uniform residual-overlap bound cannot be asserted.
+The pure branch is gone, but the B0 pairwise-overlap budget gives a useful aggregate baseline bound for every remaining case.
 
-The next step is to retain the exact six B0-to-A row patterns and derive pair-specific baseline overlaps. For A-row pair (i,j), if b_ij is the overlap already forced by the B0 columns, the residual A×A overlap is at most 9-b_ij. Use these pair-specific caps in a fixed-anchor degree-realization master and apply the exact support inequality (A) to its free cells. Search for a certificate that excludes a non-pure branch or one of the remaining k profiles.
+For each of the six unmarked labels l, let a_l be the number of non-owner B0 rows with at least one occurrence of l, and b_l the number with two occurrences. Since each off-owner entry is in {0,1,2}, the contribution of label l to the sum of all 15 pairwise B0-row overlaps is at least
+
+    binom(a_l+1,2) + binom(b_l+1,2).
+
+The first term counts the owner row together with all rows having a positive off-owner entry; the second counts the additional overlap contributed by the second occurrence in each of the b_l double rows. Every B0-row pair overlaps in at most 2 labels, so the sum of these six costs is at most 30. The exact six-label integer DP, kernel-checked by maxOffownerMass in ../sims/PureB0DegreeCap25.lean, gives
+
+    E = sum_l (a_l+b_l) <= 21.
+
+Thus the six owner counts t_l=12-e_l satisfy sum_l t_l >= 72-21=51.
+
+Let S_l be the set of A-elements whose product with B0_l is its owner label, so |S_l|=t_l. For an A-row pair (i,j), let c_ij be the number of owner labels shared by i and j. Double counting gives
+
+    sum_{i<j} c_ij = sum_l binom(t_l,2) >= 192.
+
+The last inequality follows from Cauchy:
+    sum_l binom(t_l,2)
+      = (sum_l t_l^2 - sum_l t_l)/2
+      >= ((sum_l t_l)^2/6 - sum_l t_l)/2
+      >= 51*45/12 = 191.25,
+and the left side is integral. Equality in the integer bound is attainable at the balanced owner-count vector (9,9,9,8,8,8), so 192 is sharp from this information alone.
+
+The actual B0-block overlap b_ij is at least c_ij; off-owner coincidences can only increase it. Therefore the residual A×A row overlaps r_ij satisfy
+
+    r_ij <= 9-b_ij,
+    sum_{i<j} r_ij <= 9*binom(12,2)-192 = 402.
+
+This is not yet a contradiction, but it is a new aggregate constraint on every non-pure B0 branch. It should be combined with the exact pair-specific caps, not replaced by a uniform average.
+
+## 5. Remaining work
+
+The unresolved cases are precisely those in which at least one B0 row has a non-owner output. Retain the exact six B0-to-A row patterns and derive pair-specific baseline overlaps b_ij. Feed both the individual caps r_ij<=9-b_ij and the aggregate sum r_ij<=402 into a fixed-anchor degree-realization master; apply the exact support inequality (A) to its free cells. Search for a certificate that excludes a non-pure branch or one of the remaining k profiles.
 
 No LP output is trusted as a proof. A solver may propose weights, but the final check must recompute every endpoint score, every free-cell maximum over the literal output palette, and the total gap. The original minimum is still unresolved; no complete solution is claimed.
