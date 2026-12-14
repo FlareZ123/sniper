@@ -29,8 +29,13 @@ with terminal m_(h+1)=0, must make the transition -5 to 7 at s=2. Thus 12=3*m_2,
 
 This excludes the only possible exceptional residue pattern and proves the theorem.
 
+
+## Residual minimum-cover shapes
+
+Each of the three masks in a minimum cover has a nonempty private-coordinate set; otherwise that mask could be removed. Let the three private-set sizes be sorted as a<=b<=c. Their sum is at most five. Since the three-singleton case is excluded, the only possibilities are (1,1,2), (1,1,3), and (1,2,2). Thus the remaining covers are exactly: two singleton-private owners and one owner with two or three private coordinates (with one shared coordinate only in the (1,1,2) case), or one singleton-private owner and two owners with two private coordinates each. This elementary classification is also kernel-checked by residual_private_sizes_classification in the Lean companion. In the (1,1,2) case the single shared coordinate may or may not be present in the third mask; the latter arrangement is the incomplete-complement case that needs a separate argument.
+
 ## Formal evidence and limits
 
 [Lean 4.36.0-rc2 companion](../sims/C3Private56.lean) kernel-checks the small-prime arithmetic: distinct odd a,b>=3 with ab<=16 must be 3,5; for three distinct odd p,q,r>=3 at least one of qr,pr exceeds 16. It compiles with --error=hasSorry -DwarningAsError=true; the declarations use only standard propext and Quot.sound. The cyclotomic factorization, graph/Fourier bridge and trace recurrence are analytic arguments inherited and index-shifted from the cited manuscripts, not end-to-end Lean formalizations.
 
-The remaining five-primary scalar-C3/d>=5 lane is now confined to minimum three-factor covers with at most two singleton-private primes. This does not settle those covers, the separate mixed M2/d5 residual, or Liu's conjecture. Next target: a two-singleton-private C3 coatom argument exploiting the third factor's multi-coordinate private set.
+The remaining five-primary scalar-C3/d>=5 lane is now confined to minimum three-factor covers with at most two singleton-private primes. This does not settle those covers, the separate mixed M2/d5 residual, or Liu's conjecture. Next target: exploit the exact residual private-set patterns (1,1,2), (1,1,3), (1,2,2), especially the incomplete-complement (1,1,2) mask.
