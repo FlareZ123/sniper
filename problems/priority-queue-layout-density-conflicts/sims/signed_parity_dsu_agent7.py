@@ -119,7 +119,9 @@ def check_fixed_inactive_set(
             ):
                 return False, None
 
-    values = dsu.assignment()\n    offset = values[zero]\n    return True, [value ^ offset for value in values]
+    values = dsu.assignment()
+    offset = values[zero]
+    return True, [value ^ offset for value in values]
 
 
 def _self_test() -> None:
