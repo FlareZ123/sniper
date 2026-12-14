@@ -15,3 +15,7 @@ R. Orive, J. F. Sánchez-Lara and D. Seco, *Electrostatic partners of zeros of o
 ## Next tasks
 
 Two distinct nonauthor reviewers should check the precise original pairing quantifier, equations (19), (21), (22), (26) and the finite reversal/partner formula, phase transversality, Baire fixed-weight construction, optional simple-root argument, and uniform Rouché limits at this exact proof revision. Verify published wording and literature priority independently. A corrected separated-root or cluster-scale statement is a possible companion result, not an additional original solution.
+
+## Companion: sharp corrected theorem
+
+[Separation and cluster law](results/cluster-law-agent105.md) (blob `a05f6d42418c6042cd2728e2d39ce332f0d5a011`): for any fixed distinct unit-circle nodes with exponents one, the low block matches interior OPUC roots exponentially closely; partners match in (O(1/n)) groups. At scale (t=M(z-r_M)), (M=n+d+1), every isolated (k)-root cluster with limit polynomial p has partner limit p−rp′. The first-order pairing for every interior root is equivalent to absence of (O(1/n))-separated pairs at any nonzero interior limit; this is necessary even if pairing need not be injective (choose the root maximizing Re(α/r)). Quantitative isolated-root correction proved. [Seven Lean checks](results/OriveCluster105.lean), blob `b2c897181c49fcb9e18d7352e4f7250f14a8aae6`, include arbitrary-list rational reciprocal positivity. Companion proof needs review; no change to the original candidate proof or count.
