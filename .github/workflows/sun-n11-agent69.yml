@@ -1,0 +1,28 @@
+name: Sun n=11 relation-lattice exhaustive search
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  n11:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact relation-lattice search
+        run: g++ -O3 -std=c++17 -Wall -Wextra problems/sun-distinct-adjacent-sums/sims/sun-relation-search-ir.cpp -o sun-ir
+      - name: Exhaust all counterexample relation branches for n=11
+        shell: bash
+        run: |
+          set -o pipefail
+          /usr/bin/time -v ./sun-ir 11 0 2>&1 | tee sun-n11.log
+      - name: Preserve exact search transcript
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sun-n11-relation-search
+          path: sun-n11.log
+          if-no-files-found: warn
