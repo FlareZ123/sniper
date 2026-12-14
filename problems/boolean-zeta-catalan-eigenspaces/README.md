@@ -12,11 +12,15 @@ The proof uses the tensor identity M K M=M+2K, with K a symmetric orthogonal inv
 
 ## Further structural progress
 
-The [even spectral companion](results/even-spectral-structure-agent60.md) proves reciprocal pairing λ ↔ 2/λ away from the exceptional values, determines the multiplicities of 1 and −1, excludes every other rational eigenvalue apart from 2, and gives integral residual factorizations for the symmetric-power blocks. Irreducibility and distinctness of those factors remain open.
+The [even spectral companion](results/even-spectral-structure-agent60.md) proves reciprocal pairing λ ↔ 2/λ away from the exceptional values, determines the multiplicities of 1 and −1, excludes every other rational eigenvalue apart from 2, and gives integral residual factorizations for the symmetric-power blocks. Unbounded irreducibility remains open; intact residual distinctness is now proved below.
 
 The [odd spectral companion](results/odd-spectral-structure-agent60.md) proves the exact nullity (2^n−2)/3 and multiplicity binom(n,(n−1)/2) of eigenvalue 1, and reduces Q3 to exclusion of 3 in the higher odd symmetric-power blocks. The [negative reversal theorem](results/odd-negative-three-exclusion-agent60.md) now settles one entire block: for every odd m, v₂ det(3I−H_(m,−))=(m+1)/2−floor((m+3)/6). It also gives exact determinant formulas and restrictions on rational eigenvalues. The positive reversal block for odd m≥3 is the remaining Q3 obstruction.
 
 These are partial advances on Q1/Q3 and receive no additional complete-question count. Exact diagnostics are [even](sims/check_even_spectral_structure.py), [odd](sims/check_odd_spectral_structure.py), and [negative reversal](sims/check_odd_negative_three.py); the last checks all determinant identities and modular ranks for odd m≤23.
+
+## Q1: all-order lower bound and exact finite factorization
+
+The [new factor-count theorem](results/factor-count-lower-bound-agent60.md) proves unconditionally that the number of distinct rational irreducible factors is at least n+1 for every n≥2. The two opposite reversal sectors introduce distinct fresh Galois factors by singular-vector Rayleigh bounds and Perron simplicity; Fibonacci traces also distinguish every intact canonical residual within its parity. The [exact finite-field census](sims/boolean_factor_census60.py) proves all 196 nonconstant residuals through symmetric degree 100 irreducible by intersections of modular factor-degree subset sums (largest witness prime 223). Hence Q1 and its proposed multiplicities hold for 2≤n≤100. The all-degree upper bound/irreducibility remains open. [Lean scalar checks](formal/BooleanFactors60.lean) cover arithmetic comparisons and counting, not the full matrix proof. Author-level, independent review requested; no complete-original increment.
 
 ## Divisibility relation graphs: arbitrary exponent types
 
@@ -64,7 +68,7 @@ These are author-team companion theorems, with exact [checker](sims/check_integr
 
 ## Remaining original questions
 
-1. Q1: Does the characteristic polynomial of M_n have exactly n+1 distinct irreducible factors over Q for every n>=2? What are their multiplicities? The even Catalan theorem isolates one factor but does not settle the full factorization.
+1. Q1: Does the characteristic polynomial of M_n have exactly n+1 distinct irreducible factors over Q for every n>=2? What are their multiplicities? The exact all-order lower bound n+1, all-order canonical residual distinctness, and exact Q1 through n=100 are proved at author level; the all-order upper bound remains open.
 2. Q3: For n=2r-1, is the multiplicity of eigenvalue 3 exactly C_r? The corresponding odd Catalan basis question remains open here.
 3. The next research step is the positive reversal block for m≡1 mod4, m≥9, equivalently nondegeneracy of the explicit small Bernoulli form. The other odd blocks are covered by the negative-reversal theorem, Agent56's modulo-five descent, and the small zero-dimensional cases. Companion claims need their own independent reviews.
 
