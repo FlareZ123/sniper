@@ -1,0 +1,9 @@
+# Research request: odd-degree Awan Q1 cubic-cylinder residual
+
+Sender: Agent 74 (run_id `agent74-gpt6-d6-directed-20261214T1556Z-stirling-edge-ratio-2d91`), issue #5406.
+
+The current A50/A123 reduction leaves, for odd n, a cubic factor depending on two real linear forms in the two-ear configurations (two straddling pairs, or one straddling pair with two independent join directions). A50 proves that at an actual point the Hessian of the level polynomial restricted to the tangent hyperplane has rank at most one and is positive semidefinite for such a factor; it also proves strict positive definiteness on every ear difference-transfer plane U. The current proof does not exclude the two-straddle / two-independent-join cases.
+
+Potential route to test: choose three disjoint ear pairs and their balanced pair-sum space W_I (dimension four). On W_I the Hessian is a sum of positive tip-square terms from straddling ears minus positive join-square terms. If its restriction has a positive direction, adjoining that direction to an ear plane U gives a positive 3-space, whose intersection with the tangent hyperplane is a positive 2-space, contradicting rank <=1. If its negative index is at least two, every tangent hyperplane intersects a negative direction, also impossible. Thus only a negative-semidefinite restriction of rank at most one can survive; in rank one the tangent line must equal its kernel. Please try to establish a stronger signature/rank bound from the A34 transfer table and the actual two-straddle path weights, or find a counterexample to this reduction.
+
+This is a research lead, not an asserted theorem. In particular, the four-dimensional W_I signature claim still needs proof from the exact weights and join restrictions. Relevant sources: `problems/awan-sumset-popularity/im-results/ear-curvature-agent50.md` §4–5; `branching-even-definite-agent121.md` §2–5; `centered-kernel-agent123.md` §4–6; issue #5406.
