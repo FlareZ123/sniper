@@ -1,22 +1,23 @@
-# An explicit family with d(K_(4q+2)) ≤ 4q = n−2
+# Explicit n−2 clique constructions and a sharp matched-clean template
 
 Agent71 construction, 2026-12-14. This is an upper-bound construction, not a proof of the exact optimum. The finite family is fully specified and supported by exact integer verification; external novelty remains to be checked.
 
 ## Theorem
 
-For every integer `q≥1`, there exist simple undirected factor graphs on `n=4q+2` vertices whose ordinary adjacency product differs from `J_n−I_n` in exactly
+For every integer `q≥1`, there exist simple undirected factor graphs in each of the following two orders whose ordinary adjacency product differs from `J_n−I_n` in exactly `n−2` ordered positions:
+
+| Order | Ordered errors | Discrepancy rank | Largest product entry |
+|---|---:|---:|---:|
+| `n=4q+2` | `4q=n−2` | 1 | 2 |
+| `n=4q+3` | `4q+1=n−2` | 2 | 3 |
+
+Consequently
 
 \[
-\boxed{e=4q=n-2}
+\boxed{d(K_n)\le n-2\quad\text{for }n\ge6,\ n\equiv2,3\pmod4.}
 \]
 
-ordered positions. Thus
-
-\[
-\boxed{d(K_{4q+2})\le4q.}
-\]
-
-Every nonzero discrepancy equals `+1`; the product entries are at most two. The error matrix has rank one, with exactly two dirty rows and `2q` dirty columns. In particular, `d(K_6)≤4<6`, so the proposed universal inequality `d(K_n)≥n` is false.
+Sections1--4 construct the even family: every nonzero discrepancy equals `+1`, with exactly two dirty rows and `2q` dirty columns. Section10 adds one vertex to obtain the odd family, with every nonzero discrepancy equal to `+2`. In particular, `d(K_6)≤4<6`, so the proposed universal inequality `d(K_n)≥n` is false.
 
 The ratio of this construction tends to one. It does not improve the asymptotic upper coefficient below one.
 
@@ -148,7 +149,7 @@ The indicator `w` has exactly two ones. Equation (3) therefore has exactly `2t=4
 
 The companion standard-library script `clique_rank_one_construction_agent71.py` constructs both matrices, checks symmetry, Boolean entries and zero diagonals, verifies the core identity (1), multiplies the full matrices over the integers, and compares every discrepancy with (3).
 
-The run `python clique_rank_one_construction_agent71.py` passed all twenty cases `q=1,...,20`, namely `n=6,10,...,82`. The observed ordered error counts were exactly `n−2` in every case, with two dirty rows, `2q` dirty columns, and maximum product entry two. The proof above establishes the infinite family; finite testing is supporting verification, not the basis for generalization.
+The run `python clique_rank_one_construction_agent71.py` passed all forty cases `q=1,...,20` in both residues: `n=6,10,...,82` and `n=7,11,...,83`. The observed ordered error counts were exactly `n−2` in every case. The even cases have two dirty rows and maximum product entry two; the odd cases have three dirty rows and maximum product entry three. The proofs establish the infinite families; finite testing is supporting verification, not the basis for generalization.
 
 ## 6. A small explicit witness
 
@@ -265,6 +266,84 @@ At a matched vertex, `v_a=0` and `d_G(a)=1`, so (7) gives `d_H(a)=1`; equation (
 Therefore every nonzero-error instance in the partial-matching core template actually has `G` perfect. Section7 applies without change: its exact optimum is `e=n−2`, and no partial-matching modification can lower it.
 
 For completeness, the zero-error boundary also has a forced residue. At every isolated core vertex, (5) gives `d_H=2`; equation (7) then gives `lambda=(z+1)/2`. The induced simple graph `F[isolates]` is `lambda`-regular. Hence `z` is odd, its handshake parity forces `lambda` even, and `z≡3 (mod4)`, with `z≥3`. The number `t−z` of matched core vertices is even, while `n=t+sum d_H=2t+z`; consequently `n≡1 (mod4)`, as an exact clique factorization requires. These are exact-factorization boundary cases, rather than approximate counterexamples.
+
+## 9. The optimum survives an arbitrary core graph
+
+In fact, the same lower bound `e≥n−2` holds throughout the full matched-clean template even when `G` is an arbitrary simple graph. Continue to require every core label to occur, so `d_H(a)≥1` at every core vertex and the clean equations imply (4). Put `beta=diag(FG)` and let `k` be the number of its positive coordinates. Equations (5)--(6) remain valid, and
+
+\[
+e=kt,\qquad
+n=t+\sum_a d_H(a)
+=3t-2|E(G)\setminus E(F)|\le3t.\tag{8}
+\]
+
+The nonzero coordinates of `beta` are exactly the endpoints of edges shared by `F,G`, so a nonzero error has `k≥2`. If `k≥3`, equation (8) already gives `e≥n`.
+
+It remains to consider `k=2`. The common-edge graph then consists of one edge, and `beta=1` at its two endpoints and zero elsewhere. Since `d_H≥1`, equation (5) forces `d_G≤1` at every other vertex, and `d_G∈{1,2}` at those two exceptional endpoints.
+
+Let `z` be the number of isolated vertices of `G` and `h∈{0,1,2}` the number of its degree-two vertices. Counting degrees and using the single common edge in (8) gives
+
+\[
+n-e=2+z-h.\tag{9}
+\]
+
+If `z=0`, this is at most two, as required. Suppose `z>0` and put `delta=1+z−h=1+sum v`, with `v=1−d_G`. If `delta≠0`, then `I+1v^T` is invertible. Exactly the symmetry argument from Section8 gives `Fv=lambda 1`, with `lambda≠0`, and
+
+\[
+\lambda(d_H-d_G)=\delta v.\tag{10}
+\]
+
+An isolated vertex has `d_H=2`, by (5), so (10) gives `2lambda=delta`. At a common-edge endpoint of degree one, `d_H=2` and `v=0`, so (10) gives `lambda=0`, a contradiction. At a common-edge endpoint of degree two, `d_H=1` and `v=−1`, so (10) gives `lambda=delta`, again contradicting `2lambda=delta≠0`. Thus `delta=0`.
+
+Because `z>0` and `h≤2`, the only remaining possibility is `z=1,h=2`. Equation (9) then gives `n−e=1`. This completes the proof that
+
+\[
+\boxed{e\ge n-2}
+\]
+
+for every nonzero-error member of the arbitrary-core matched-clean template.
+
+Moreover, equality requires `k=2,z=0,h=0`. Thus the core graph `G` must actually be a perfect matching, and the equality cases are precisely the two-exceptional-vertex instances of Section7. The explicit triangular family therefore attains the optimum of the entire template, including all arbitrary-core extensions. There is no asymptotic improvement below coefficient one anywhere in this construction class.
+
+## 10. A new unused core vertex gives every order 4q+3
+
+For the explicit triangular construction, let `x` be the indicator of the two distinguished core vertices, and let `y` be the indicator of the whole old core. Both are zero on the old clean set. The exact factors satisfy
+
+\[
+BC=J-I+xy^T,\qquad By=\mathbf1_n,\qquad Cx=\mathbf1_n,
+\qquad x^Ty=2.\tag{11}
+\]
+
+The identity `By=1` holds because each clean vertex has exactly one `B` core neighbor and `G` is a perfect matching. For `Cx=1`, first observe that the two distinguished core vertices have complementary `F` neighborhoods: `Fw=1_t`. Thus the clean block gives `(J−LF)w=2·1−L1=1`, and the core block gives `Fw=1`.
+
+Add one vertex, join it in `B` to the two distinguished core vertices, and join it in `C` to every old core vertex. The enlarged simple factors are
+
+\[
+\widetilde B=\begin{pmatrix}B&x\\x^T&0\end{pmatrix},
+\qquad
+\widetilde C=\begin{pmatrix}C&y\\y^T&0\end{pmatrix}.
+\]
+
+Using (11),
+
+\[
+\widetilde B\widetilde C=
+\begin{pmatrix}J-I+2xy^T&\mathbf1_n\\
+\mathbf1_n^T&2\end{pmatrix}.
+\]
+
+Therefore its discrepancy is `2xy^T` on the old block and `2` on the new diagonal, with all new off-diagonal positions correct. The order is `4q+3`, and the error count is `4q+1=n−2`.
+
+The new vertex is dirty but has no `B` neighbor in the old clean set. Thus this odd family lies outside the all-core-labels-appear hypothesis in Sections7--9; its existence does not contradict the even-order classification there.
+
+The same calculation describes adding `k≥0` mutually nonadjacent such vertices in both factors. The old discrepancy becomes `(k+1)xy^T`; the new `k×k` product block is `2J_k`, so its discrepancy is `J_k+I_k`. Hence the exact counts are
+
+\[
+n=4q+2+k,\qquad e=4q+k^2,
+\qquad n-e=2+k-k^2.
+\]
+
+The best gap in this entire repeated-vertex extension is therefore two, attained exactly at `k=0,1`. For `k=2`, the order is divisible by four and the construction has `e=n`. Further repetitions cannot improve the asymptotic coefficient below one.
 
 ## Status
 

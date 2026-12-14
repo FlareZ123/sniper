@@ -1,0 +1,5 @@
+n=2 all=3 star=3 nonzero_star=3 clean_star=0 min_e=2 PASS
+n=3 all=27 star=0 nonzero_star=0 clean_star=0 min_e=-1 PASS
+n=4 all=729 star=0 nonzero_star=0 clean_star=0 min_e=-1 PASS
+n=5 all=59049 star=12 nonzero_star=0 clean_star=12 min_e=0 PASS
+n=6 all=14348907 star=4536 nonzero_star=4536 clean_star=0 min_e=6 PASS

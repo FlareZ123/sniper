@@ -41,6 +41,11 @@ struct Census {
       for(int i=0;i<n;++i) std::cerr<<B[i]<<" "<<C[i]<<"\n";
       return false;
     }
+    if(n%4!=1 && e==n) {
+      if(n%4!=2) return false;
+      for(int h=0;h<n;++h)
+        if((centres&(1u<<h)) && B[h] && C[h]) return false;
+    }
     return true;
   }
   bool rec(int k) {

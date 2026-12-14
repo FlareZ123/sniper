@@ -1,6 +1,6 @@
 # A linear obstruction for an off-diagonal error star
 
-Agent 71 research team, 14 December 2026. This is a sharp structural companion to the clique Hamming problem. The unrestricted linear order is established by A79; this theorem gives the stronger coefficient one for star-supported errors.
+Agent 71 research team, 14 December 2026. This is a new analytic companion to the unrestricted clique Hamming lower-bound problem. The unrestricted linear order is already settled by A79; this is a sharper structural theorem.
 
 ## Sharp theorem
 
@@ -11,6 +11,8 @@ Let B and C be symmetric, loopless, Boolean adjacency matrices on a finite set V
 Thus all erroneous ordered positions, with arbitrary positive or negative integer discrepancies, are off-diagonal and incident to h. Then the ordered Hamming error satisfies **e >= n**. The coefficient one is sharp for every n congruent to 2 modulo 4. In addition, every vertex is an endpoint of an error.
 
 The conclusion allows one or both orientations of a hub-leaf pair to be wrong, and imposes no bound on reciprocal multiplicity.
+
+Moreover, if **e=n**, the hub is isolated in at least one of the two factors, and necessarily **n is 2 modulo 4**. Thus the equality orders are exactly the orders covered by the sharp construction below.
 
 ## Clean-degree identities used
 
@@ -123,6 +125,62 @@ Each row on the left sums to exactly one: the row of F selects one row of G^T, a
 
 has each column sum one, so |D|=2. This would give n=5, outside the permitted residue class. Equality e=n-1 is impossible, proving e>=n.
 
+## Equality classification: e=n forces an isolated factor hub
+
+Suppose e=n and, for contradiction, the hub has a neighbor in both factors. Put
+
+    X=N_B(h), Y=N_C(h), Z=L\(X union Y),
+    R=|X|>0, S=|Y|>0, z=|Z|, M=n-1=R+S+z.
+
+These sets X,Y are disjoint. The commutator PB=BP^T on two leaf indices gives
+
+    d_B(i)-d_B(j)=q_i x_j-x_i q_j.
+
+Taking both indices outside X, then one inside and one outside, and finally both inside X shows that there are nonnegative integers beta,delta such that
+
+    P_ih=beta for i outside X, and P_ih=delta for i in X,
+    d_B(i)=r_0 for i outside X, and d_B(i)=r_0-beta+1 for i in X.
+
+Similarly, P^T C=CP gives nonnegative integers alpha,gamma and an integer s_0 with
+
+    P_hi=alpha for i outside Y, and P_hi=gamma for i in Y,
+    d_C(i)=s_0 for i outside Y, and d_C(i)=s_0-alpha+1 for i in Y.
+
+Let B_0,C_0 be the factors induced on L. In vector form, with 1 the all-ones vector on L,
+
+    B_0 1 = r_0 1-beta x,     B_0 y=beta 1+(delta-beta)x,
+    C_0 1 = s_0 1-alpha y,    C_0 x=alpha 1+(gamma-alpha)y.
+
+The hub-leaf block of PB=BP^T is B_0 C_0 x=R1-x. Since x has both zero and one coordinates, comparing coefficients of 1 and x proves
+
+    R=alpha r_0+beta(gamma-alpha),
+    (gamma-alpha)(delta-beta)=alpha beta-1.       (7)
+
+The analogous calculation and the row sums of B_0 C_0=J-I-xy^T give
+
+    S=beta s_0+alpha(delta-beta),
+    M-1=r_0 s_0-alpha beta.                      (8)
+
+Also C[X] is alpha-regular, and B[Y] is beta-regular. These identities use no assumptions that the parameters are positive; they remain valid when some product entries vanish.
+
+No leaf is clean, by the first part of the proof. If alpha=beta=1, every vertex of Z would be clean, so z=0. Each X-vertex then has only its incoming hub entry erroneous and each Y-vertex only its outgoing entry erroneous; this gives e=M, contradicting e=M+1.
+
+Suppose alpha=1 and beta!=1. Every X-vertex must have delta!=1, since its other hub orientation is correct. All leaves have one erroneous incoming orientation, and the only possible additional errors are the S outgoing positions indexed by Y. Hence e=M+1 forces gamma!=1 and S=1. The graph B[Y] is beta-regular on a singleton, so beta=0. Equation (7) now says (gamma-1)delta=-1; nonnegative integer parameters force gamma=0 and delta=1, a contradiction. The case beta=1, alpha!=1 follows by transposing the factors and swapping X,Y.
+
+It remains that alpha!=1 and beta!=1. Every leaf has at least one error, and the additional errors number
+
+    e-M = z + R [delta!=1] + S [gamma!=1] = 1.   (9)
+
+If z=0, exactly one of the last two summands is one. By symmetry, take R=1, delta!=1, gamma=1. Since C[X] is alpha-regular on a singleton, alpha=0. The first equation of (7) gives R=beta gamma=beta, contradicting beta!=1.
+
+The only other possibility is z=1 and gamma=delta=1. Equation (7) then reduces to alpha+beta=2. Since neither is one, by symmetry alpha=0 and beta=2. Equations (7)-(8) give
+
+    R=2, S=2s_0, M=2s_0+3, s_0(r_0-2)=2.
+
+Every column indexed by Y is correct, because its only possible error is P_hy=gamma=1. Its C-degree is therefore even. This degree is s_0-alpha+1=s_0+1, so s_0 is odd. The displayed positive integer factorization forces s_0=1 and S=2. But B[Y] is beta=2 regular on two vertices, impossible for a loopless simple graph. This exhausts (9).
+
+The hub must consequently be isolated in at least one factor. If, say, C isolates h, the factors induced on L satisfy B_0 C_0=J_M-I_M exactly. For M>=2 the exact clean-degree parity and row sum imply M=1 modulo four; M=1 satisfies the same congruence directly. Thus n=M+1 is 2 modulo four. Conversely, the construction below attains e=n for every such order.
+
 ## Sharpness at every n=4k+2
 
 For k>=1, put M=4k+1 and label the old vertices by Z_M. Let C' be the cycle with difference set {+1,-1}; let B' have difference set
@@ -139,7 +197,7 @@ Every old vertex except 4k has exactly one cycle neighbor in X; vertex 4k has no
 
 ## Exact finite corroboration
 
-The independent C++ census `clique_star_support_agent71.cpp` enumerates all three-color assignments of every unordered pair (unused, B, or C), which is exhaustive because zero product diagonal is equivalent to edge disjointness for simple undirected factors. It tests star support directly by intersecting the endpoint sets of every erroneous unordered pair. No solver or heuristic pruning is used; early rejection only recognizes that the error support already has no common hub.
+The independent C++ census `clique_star_support_agent71.cpp` enumerates all three-color assignments of every unordered pair (unused, B, or C), which is exhaustive because zero product diagonal is equivalent to edge disjointness for simple undirected factors. It tests star support directly by intersecting the endpoint sets of every erroneous unordered pair. It asserts the lower bound, absence of clean vertices, and the isolated-hub and residue conclusions in every equality case. No solver or heuristic pruning is used; early rejection only recognizes that the error support already has no common hub.
 
 Compiled with `g++ -std=c++20 -O3 -Wall -Wextra -pedantic`. Results:
 

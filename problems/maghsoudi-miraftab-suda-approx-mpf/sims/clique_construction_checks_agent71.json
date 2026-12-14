@@ -1,0 +1,327 @@
+{
+  "status": "PASS",
+  "even_cases": [
+    {
+      "q": 1,
+      "n": 6,
+      "ordered_errors": 4,
+      "dirty_vertices": 2,
+      "dirty_rows": 2,
+      "max_product": 2
+    },
+    {
+      "q": 2,
+      "n": 10,
+      "ordered_errors": 8,
+      "dirty_vertices": 4,
+      "dirty_rows": 2,
+      "max_product": 2
+    },
+    {
+      "q": 3,
+      "n": 14,
+      "ordered_errors": 12,
+      "dirty_vertices": 6,
+      "dirty_rows": 2,
+      "max_product": 2
+    },
+    {
+      "q": 4,
+      "n": 18,
+      "ordered_errors": 16,
+      "dirty_vertices": 8,
+      "dirty_rows": 2,
+      "max_product": 2
+    },
+    {
+      "q": 5,
+      "n": 22,
+      "ordered_errors": 20,
+      "dirty_vertices": 10,
+      "dirty_rows": 2,
+      "max_product": 2
+    },
+    {
+      "q": 6,
+      "n": 26,
+      "ordered_errors": 24,
+      "dirty_vertices": 12,
+      "dirty_rows": 2,
+      "max_product": 2
+    },
+    {
+      "q": 7,
+      "n": 30,
+      "ordered_errors": 28,
+      "dirty_vertices": 14,
+      "dirty_rows": 2,
+      "max_product": 2
+    },
+    {
+      "q": 8,
+      "n": 34,
+      "ordered_errors": 32,
+      "dirty_vertices": 16,
+      "dirty_rows": 2,
+      "max_product": 2
+    },
+    {
+      "q": 9,
+      "n": 38,
+      "ordered_errors": 36,
+      "dirty_vertices": 18,
+      "dirty_rows": 2,
+      "max_product": 2
+    },
+    {
+      "q": 10,
+      "n": 42,
+      "ordered_errors": 40,
+      "dirty_vertices": 20,
+      "dirty_rows": 2,
+      "max_product": 2
+    },
+    {
+      "q": 11,
+      "n": 46,
+      "ordered_errors": 44,
+      "dirty_vertices": 22,
+      "dirty_rows": 2,
+      "max_product": 2
+    },
+    {
+      "q": 12,
+      "n": 50,
+      "ordered_errors": 48,
+      "dirty_vertices": 24,
+      "dirty_rows": 2,
+      "max_product": 2
+    },
+    {
+      "q": 13,
+      "n": 54,
+      "ordered_errors": 52,
+      "dirty_vertices": 26,
+      "dirty_rows": 2,
+      "max_product": 2
+    },
+    {
+      "q": 14,
+      "n": 58,
+      "ordered_errors": 56,
+      "dirty_vertices": 28,
+      "dirty_rows": 2,
+      "max_product": 2
+    },
+    {
+      "q": 15,
+      "n": 62,
+      "ordered_errors": 60,
+      "dirty_vertices": 30,
+      "dirty_rows": 2,
+      "max_product": 2
+    },
+    {
+      "q": 16,
+      "n": 66,
+      "ordered_errors": 64,
+      "dirty_vertices": 32,
+      "dirty_rows": 2,
+      "max_product": 2
+    },
+    {
+      "q": 17,
+      "n": 70,
+      "ordered_errors": 68,
+      "dirty_vertices": 34,
+      "dirty_rows": 2,
+      "max_product": 2
+    },
+    {
+      "q": 18,
+      "n": 74,
+      "ordered_errors": 72,
+      "dirty_vertices": 36,
+      "dirty_rows": 2,
+      "max_product": 2
+    },
+    {
+      "q": 19,
+      "n": 78,
+      "ordered_errors": 76,
+      "dirty_vertices": 38,
+      "dirty_rows": 2,
+      "max_product": 2
+    },
+    {
+      "q": 20,
+      "n": 82,
+      "ordered_errors": 80,
+      "dirty_vertices": 40,
+      "dirty_rows": 2,
+      "max_product": 2
+    }
+  ],
+  "odd_cases": [
+    {
+      "q": 1,
+      "n": 7,
+      "ordered_errors": 5,
+      "dirty_vertices": 3,
+      "dirty_rows": 3,
+      "max_product": 3
+    },
+    {
+      "q": 2,
+      "n": 11,
+      "ordered_errors": 9,
+      "dirty_vertices": 5,
+      "dirty_rows": 3,
+      "max_product": 3
+    },
+    {
+      "q": 3,
+      "n": 15,
+      "ordered_errors": 13,
+      "dirty_vertices": 7,
+      "dirty_rows": 3,
+      "max_product": 3
+    },
+    {
+      "q": 4,
+      "n": 19,
+      "ordered_errors": 17,
+      "dirty_vertices": 9,
+      "dirty_rows": 3,
+      "max_product": 3
+    },
+    {
+      "q": 5,
+      "n": 23,
+      "ordered_errors": 21,
+      "dirty_vertices": 11,
+      "dirty_rows": 3,
+      "max_product": 3
+    },
+    {
+      "q": 6,
+      "n": 27,
+      "ordered_errors": 25,
+      "dirty_vertices": 13,
+      "dirty_rows": 3,
+      "max_product": 3
+    },
+    {
+      "q": 7,
+      "n": 31,
+      "ordered_errors": 29,
+      "dirty_vertices": 15,
+      "dirty_rows": 3,
+      "max_product": 3
+    },
+    {
+      "q": 8,
+      "n": 35,
+      "ordered_errors": 33,
+      "dirty_vertices": 17,
+      "dirty_rows": 3,
+      "max_product": 3
+    },
+    {
+      "q": 9,
+      "n": 39,
+      "ordered_errors": 37,
+      "dirty_vertices": 19,
+      "dirty_rows": 3,
+      "max_product": 3
+    },
+    {
+      "q": 10,
+      "n": 43,
+      "ordered_errors": 41,
+      "dirty_vertices": 21,
+      "dirty_rows": 3,
+      "max_product": 3
+    },
+    {
+      "q": 11,
+      "n": 47,
+      "ordered_errors": 45,
+      "dirty_vertices": 23,
+      "dirty_rows": 3,
+      "max_product": 3
+    },
+    {
+      "q": 12,
+      "n": 51,
+      "ordered_errors": 49,
+      "dirty_vertices": 25,
+      "dirty_rows": 3,
+      "max_product": 3
+    },
+    {
+      "q": 13,
+      "n": 55,
+      "ordered_errors": 53,
+      "dirty_vertices": 27,
+      "dirty_rows": 3,
+      "max_product": 3
+    },
+    {
+      "q": 14,
+      "n": 59,
+      "ordered_errors": 57,
+      "dirty_vertices": 29,
+      "dirty_rows": 3,
+      "max_product": 3
+    },
+    {
+      "q": 15,
+      "n": 63,
+      "ordered_errors": 61,
+      "dirty_vertices": 31,
+      "dirty_rows": 3,
+      "max_product": 3
+    },
+    {
+      "q": 16,
+      "n": 67,
+      "ordered_errors": 65,
+      "dirty_vertices": 33,
+      "dirty_rows": 3,
+      "max_product": 3
+    },
+    {
+      "q": 17,
+      "n": 71,
+      "ordered_errors": 69,
+      "dirty_vertices": 35,
+      "dirty_rows": 3,
+      "max_product": 3
+    },
+    {
+      "q": 18,
+      "n": 75,
+      "ordered_errors": 73,
+      "dirty_vertices": 37,
+      "dirty_rows": 3,
+      "max_product": 3
+    },
+    {
+      "q": 19,
+      "n": 79,
+      "ordered_errors": 77,
+      "dirty_vertices": 39,
+      "dirty_rows": 3,
+      "max_product": 3
+    },
+    {
+      "q": 20,
+      "n": 83,
+      "ordered_errors": 81,
+      "dirty_vertices": 41,
+      "dirty_rows": 3,
+      "max_product": 3
+    }
+  ]
+}

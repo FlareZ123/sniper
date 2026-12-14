@@ -13,7 +13,7 @@ E=P-(J-I),\qquad e=|\{(i,j):E_{ij}\ne0\}|.
 Every wrong ordered position, including a diagonal position, counts once. If `n≠1 (mod 4)`, then
 
 \[
-\boxed{n\le5e+1.}
+\boxed{n\le5e.}
 \tag{1}
 \]
 
@@ -28,7 +28,7 @@ i=|\mathcal R\cap\mathcal C|,\quad t=a+b+i.
 Then
 
 \[
-\boxed{n\le5e+1-2i.}
+\boxed{n\le5e-2i.}
 \tag{2}
 \]
 
@@ -52,7 +52,7 @@ Its value can be stronger when few dirty vertices are exclusive endpoints. The o
 
 ## 1. Clean notation and the retained support charge
 
-Let `T=\mathcal R\cup\mathcal C`, `U=V\T`, `m=|U|`, so `t≤2e` and `n=m+t`. If `m=0`, all stated linear bounds follow from `n=t≤2e`; (3) and (4) are weaker than this case. Assume `m>0`.
+Let `T=\mathcal R\cup\mathcal C`, `U=V\T`, `m=|U|`, so `t≤2e` and `n=m+t`. If `m=0`, all stated linear bounds follow from `n=t≤2e`; (3) is weaker than this case. Assume `m>0`.
 
 As in A48 and A79, associativity and the correct clean rows/columns imply constant positive even full degrees `r=d_B(u)` and `s=d_C(u)` on U. Therefore `Δ=n-1-rs≠0`, and `e≥1`. Write `b_u,c_u` for degrees in the two induced clean graphs, `b_*=max b_u`, `c_*=max c_u`, and `p=b_*c_*`.
 
@@ -208,7 +208,7 @@ For each fixed v, `Σ_xC_xv b_x≤b_*c_v≤p`. Consequently the clean contributi
 
 No error magnitude bound, symmetric-product assumption, or regularity outside U occurs in (13).
 
-## 4. Directed split and the five-error conclusion
+## 4. Directed split and the exact five-error conclusion
 
 If `p=0`, one induced clean graph has no edges. Choose that factor as B. Then `D=L_B/r=m`, and (10) gives `m≤e+b≤2e-i`. Since `t≤2e-i`, we obtain `n≤4e-2i`, which is stronger than (2). We may therefore assume `1≤p≤e`.
 
@@ -234,36 +234,40 @@ All remaining dirty intermediates have total incidence at most `r(e-f+b)`: nonem
 \tag{16}
 \]
 
-Suppose for contradiction that `n≥5e+2-2i`. By (5b),
-
-\[
-m=n-t\ge3e+p+1-i.
-\tag{17}
-\]
-
-Write `m=3e+p+1-i+h`, `h≥0`. Averaging the clean C-degrees and using (10) with transposed factors gives
+Averaging the induced clean C-degrees gives
 
 \[
 \gamma=\frac{c_*}{s}\ge\frac1m\sum_{u\in U}\frac{c_u}{s}
- =1-\frac{D_C}{m}\ge1-\frac{e+a}{m}>0.
-\tag{18}
+ =1-\frac{D_C}{m}\ge1-\frac{e+a}{m}.
+\tag{17}
 \]
 
-Indeed `a≤e-i`, so `m-e-a≥e+p+1+h>p`. Thus
-
-\[
-\frac p\gamma\le\frac{pm}{m-e-a}<m.
-\]
-
-The coefficient of f in (16) is negative. Use `f≥a`, `W≥m-e-b>0`, and `m-p-1>0` to obtain
+In any branch with `m>e+a+p`, this implies `p/\gamma≤pm/(m-e-a)<m`. If also `m>p+1` and `m>e+b`, use `f≥a` and `W≥m-e-b>0` in (16) to obtain
 
 \[
 \boxed{(m-p-1)(m-e-b)
  \le m(e+b-a)+\frac{pma}{m-e-a}.}
+\tag{18}
+\]
+
+### 4.1. The branch p≥2
+
+Write `x=b_*`, `y=c_*`. Since x,y are positive integers and `p=xy≥2`, their maximum is at least two, so
+
+\[
+\min(x,y)=\frac p{\max(x,y)}\le\frac p2.
+\]
+
+The support charge (5a), together with `a≥b`, improves (5b) to
+
+\[
+b\le b_0:=e-\frac p2-i,\qquad t\le2e-p+1-i.
 \tag{19}
 \]
 
-Set `M=m-e`. With b fixed, the right side is `R(a)=m(e+b-a)+pma/(M-a)`. Since `a≥b`,
+Suppose for contradiction that `n≥5e+1-2i`. Then `m≥3e+p-i`. Write `m=3e+p-i+h`, `h≥0`. Since `a,b≤e-i`, all three hypotheses for (18) hold: `m-e-a≥e+p+h>p`, `m-p-1≥2e-1>0`, and `m-e-b>0`.
+
+Set `M=m-e`. With b fixed, the right side of (18) is `R(a)=m(e+b-a)+pma/(M-a)`. Since `a≥b`,
 
 \[
 R(a)-R(b)
@@ -271,35 +275,27 @@ R(a)-R(b)
 \tag{20}
 \]
 
-Both denominators in (20) are at least `m-2e+i=e+p+1+h`; moreover
+Both denominators in (20) are at least `m-2e+i=e+p+h`; moreover
 
 \[
-(m-2e+i)^2-p(m-e)
- =e^2+2e(1+h)+p(i+1+h)+(1+h)^2>0.
+(m-2e+i)^2-p(m-e)=e^2+2eh+ph+pi+h^2>0.
 \]
 
-Hence `R(a)≤R(b)`. Put `q=M-b`. Inequality (19) yields
+Hence `R(a)≤R(b)`. Put `q=M-b`. Inequality (18) gives
 
 \[
 (m-p-1)q\le me+\frac{mpb}{q}.
 \tag{21}
 \]
 
-By (5b), let
-
-\[
-b_0=e-\frac{p-1}{2}-i\ge b\ge0,
-\qquad q_0=M-b_0=e+\frac{3p+1}{2}+h>0.
-\]
-
-Then `q≥q_0` and `b/q≤b_0/q_0`. Applying these directly in (21) gives the necessary inequality
+By (19), `b_0≥b≥0`; put `q_0=M-b_0=e+3p/2+h>0`. Then `q≥q_0` and `b/q≤b_0/q_0`. Applying these directly in (21) gives the necessary inequality
 
 \[
 (m-p-1)q_0^2\le m(e q_0+p b_0).
 \tag{22}
 \]
 
-At `m=3e+p+1-i+h`, four times the left side minus the right side in (22) is
+At `m=3e+p-i+h`, four times the left side minus the right side in (22) is
 
 \[
 4h^3+A_2h^2+A_1h+C,
@@ -310,17 +306,57 @@ where
 
 \[
 \begin{aligned}
-A_2={}&4(4e-i+3p+1),\\
-A_1={}&4e(3e-i)+2p(17e-4i)+2(5e-2i)
-       +11p^2+4p+1,\\
-C={}&2e^2p+2e(e-i)+2ip(5e-2i)\\
-   &+p^2(23e-7i)+(e-i)+2p(p^2-1).
+A_2={}&4(4e-i+3p-1),\\
+A_1={}&4e(3e-i-2)+2p(17e-4i)+p(11p-12),\\
+C={}&2e^2(p-2)+2ip(5e-2i)+7p^2(e-i)\\
+   &+p(e-p)(16p-12)+p^2(18p-21).
 \end{aligned}
 \]
 
-All three coefficients are positive or nonnegative because `e≥p≥1` and `0≤i≤e`; in particular `C≥2e^2p>0`. Thus (23) is strictly positive, contradicting (22). Therefore `n≤5e+1-2i`, proving (1) and (2).
+All terms are nonnegative because `e≥p≥2`, `0≤i≤e`, and `h≥0`; the last term of C is strictly positive. This contradicts (22), proving `n≤5e-2i` when `p≥2`.
 
-The branch `m=0` satisfies (2) directly: `n=t≤2e-i≤5e+1-2i`, since `i≤e`. The case `p=0` was handled separately, so no small-clean-set or zero-induced-degree case is omitted.
+### 4.2. The branch p=1: induced matchings
+
+Here `b_*=c_*=1`, so both induced clean graphs are matchings with at least one edge. Suppose `n≥5e+1-2i`. Since `t≤2e-i`,
+
+\[
+m\ge3e+1-i.
+\tag{24}
+\]
+
+If the positive even clean B-degree r were at least four, then
+
+\[
+D=m-\frac1r\sum_{u\in U}b_u\ge m(1-1/r)\ge\frac34m.
+\]
+
+But `D≤e+b≤2e-i`, implying `m≤(8e-4i)/3`. This is smaller than the lower bound (24) by `(e+i+3)/3>0`. Therefore `r=2`; the identical argument gives `s=2`.
+
+Choose a clean B-edge uv. Since `r=2` and `b_u=1`, the other B-neighbor of u is a dirty vertex x. The correct full product row at u gives
+
+\[
+n-1=\sum_z B_{uz}d_C(z)=d_C(v)+d_C(x)=2+d_C(x).
+\]
+
+Thus `d_C(x)=n-3`. Exactly three vertices fail to be C-neighbors of x, including x itself, so at most two clean vertices fail to be C-neighbors of x.
+
+No edge vw of the induced clean C-matching can have both endpoints adjacent to x in C. If it did, the full C-degree `s=2` would give `N_C(v)={w,x}`; consequently
+
+\[
+(CB)_{vw}=B_{ww}+B_{xw}=0.
+\]
+
+Here `B_{ww}=0`, and `B_{xw}=0` because `C_{xw}=1` while the diagonal at clean w is correct. This contradicts the correct off-diagonal entry `(CB)_{vw}=1`.
+
+Every clean C-edge therefore contains a clean C-nonneighbor of x. There are at most two such vertices, and the clean graph is a matching, so there are at most two edges and `Σ_{u∈U}c_u≤4`. It follows that
+
+\[
+D_C=m-\frac12\sum_{u\in U}c_u\ge m-2.
+\]
+
+The opposite incidence budget `D_C≤e+a≤2e-i` yields `m≤2e-i+2`, contradicting (24) because `e≥2` by (6b). This proves `n≤5e-2i` in the final branch.
+
+The case `m=0` satisfies (2) directly: `n=t≤2e-i≤5e-2i`, since `i≤e`. Together with the separate `p=0` branch, all cases establish (1) and (2).
 
 ## 5. Complementary integer support bound
 
@@ -370,5 +406,11 @@ Add t to get (3). This support-sensitive expression is retained independently of
 
 ## Attribution and remaining question
 
-The discovery that local neighborhoods, rather than one global clean matrix, yield the necessary incidence budget is Agent 79's new linear theorem, exact proof blob `701a497fd70f16713a2b8d142d01eba060f63fcd` at `99d72ce8e9d7871b3e27918c6bfa4aa5c896129c`. The older support charge is A48's and is reconstructed in Section 1. Agent 71's new points are the zero-defect dependence in (8), the exclusive-endpoint incidence bound (10), the one-endpoint count with retained clean contribution (12)–(13), the support cardinality refinement (5a)–(5b), and the directed split and finite cubic contradiction (15)–(23). The unrestricted linear order is already resolved at author level by A79; the present result improves its explicit bound to `5e+1` and gives support-sensitive refinements. The optimal coefficient and exact minima remain open.
+The discovery that local neighborhoods, rather than one global clean matrix, yield the necessary incidence budget is Agent 79's new linear theorem, exact proof blob `701a497fd70f16713a2b8d142d01eba060f63fcd` at `99d72ce8e9d7871b3e27918c6bfa4aa5c896129c`. The older support charge is A48's and is reconstructed in Section 1. Agent 71's new points are the zero-defect dependence in (8), the exclusive-endpoint incidence bound (10), the one-endpoint count with retained clean contribution (12)–(13), the support cardinality refinement (5a)–(5b), and the directed split and finite cubic contradiction (15)–(23), and the induced-matching endpoint (24). The unrestricted linear order is already resolved at author level by A79; the present result improves its explicit bound to `5e` and gives support-sensitive refinements. The optimal coefficient and exact minima beyond the separately completed order-eight census remain open.
+
+## Formal arithmetic verification scope
+
+The accompanying `sims/CliqueFiveArithmetic71.lean`, exact source blob `2984cb8633609674684e65521bac4bf4d2a3127c` at commit `c9ba8bff97cbf1bf745bee07731850fac10613a0`, passed kernel replay and seven named standard-axiom audits in [run 49337291126](https://github.com/FlareZ123/sniper/actions/runs/49337291126). The audited declarations in namespace `CliqueFiveArithmetic71` are `five_cubic_expansion`, `five_cubic_positive`, `five_cubic_obstruction`, `five_from_pge2_endpoint`, `p_one_degree_four_impossible`, `p_one_matching_contradiction`, and `five_from_matching_endpoint`.
+
+These certify the exact polynomial identity, its strict positivity, and the final arithmetic implications. The endpoint declarations assume the graph inequalities supplied analytically above. The certificate does not formalize the local rank argument, incidence transport, support charge, or their connection to literal graph errors. The full unrestricted graph theorem therefore remains analytic, with distinct independent persistent-identity review and full formalization pending. The separate one-factor degree-residue certificate does include its literal graph/count bridge.
 

@@ -1,0 +1,109 @@
+{
+  "cases": [
+    {
+      "label": "puncture-4-4",
+      "n": 16,
+      "e": 16,
+      "m": 8,
+      "a": 4,
+      "b": 4,
+      "i": 0,
+      "categories": {
+        "empty_clean_neighborhood": 0,
+        "empty_error_row": 8,
+        "nonzero_degree_defect": 8,
+        "zero_degree_defect_nonempty_error_row": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "label": "puncture-4-6",
+      "n": 24,
+      "e": 24,
+      "m": 14,
+      "a": 4,
+      "b": 6,
+      "i": 0,
+      "categories": {
+        "empty_clean_neighborhood": 0,
+        "empty_error_row": 10,
+        "nonzero_degree_defect": 10,
+        "zero_degree_defect_nonempty_error_row": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "label": "puncture-4-6-toggle-C-0-1",
+      "n": 24,
+      "e": 31,
+      "m": 12,
+      "a": 4,
+      "b": 4,
+      "i": 4,
+      "categories": {
+        "empty_clean_neighborhood": 4,
+        "empty_error_row": 8,
+        "nonzero_degree_defect": 10,
+        "zero_degree_defect_nonempty_error_row": 2
+      },
+      "status": "PASS"
+    },
+    {
+      "label": "puncture-4-6-toggle-C-3-7",
+      "n": 24,
+      "e": 32,
+      "m": 10,
+      "a": 7,
+      "b": 6,
+      "i": 1,
+      "categories": {
+        "empty_clean_neighborhood": 3,
+        "empty_error_row": 11,
+        "nonzero_degree_defect": 10,
+        "zero_degree_defect_nonempty_error_row": 4
+      },
+      "status": "PASS"
+    },
+    {
+      "label": "puncture-4-6-toggle-B-0-1",
+      "n": 24,
+      "e": 36,
+      "m": 8,
+      "a": 4,
+      "b": 11,
+      "i": 1,
+      "categories": {
+        "empty_clean_neighborhood": 8,
+        "empty_error_row": 11,
+        "nonzero_degree_defect": 7,
+        "zero_degree_defect_nonempty_error_row": 6
+      },
+      "status": "PASS"
+    },
+    {
+      "label": "puncture-4-6-toggle-B-4-9",
+      "n": 24,
+      "e": 35,
+      "m": 6,
+      "a": 2,
+      "b": 12,
+      "i": 4,
+      "categories": {
+        "empty_clean_neighborhood": 8,
+        "empty_error_row": 12,
+        "nonzero_degree_defect": 11,
+        "zero_degree_defect_nonempty_error_row": 5
+      },
+      "status": "PASS"
+    }
+  ],
+  "category_totals": {
+    "empty_clean_neighborhood": 23,
+    "empty_error_row": 60,
+    "nonzero_degree_defect": 56,
+    "zero_degree_defect_nonempty_error_row": 17
+  },
+  "arithmetic": "exact integers and rational ranks",
+  "status": "PASS",
+  "exact_five_bound_from_retained_case_values": "PASS"
+}
