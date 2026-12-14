@@ -23,11 +23,12 @@ Therefore, if no maximal matching of G has a planar contraction, no matching has
 
 ## Exact exhaustive computation
 
-The reproducible script is [`verify_g123_maximal.py`](../sims/verify_g123_maximal.py). It performs two independently represented exhaustive enumerations:
+The reproducible script is [`verify_g123_maximal.py`](../sims/verify_g123_maximal.py). It performs three independently represented exhaustive enumerations:
 1. a recursive vertex-list enumeration, branching on each least remaining vertex being paired with each available neighbor or left unmatched;
-2. an integer-bitmask enumeration of the same search space.
+2. an integer-bitmask enumeration of the same search space;
+3. maximal-clique enumeration in the complement of the line graph, since matchings are independent sets in the line graph.
 
-At termination, a matching is retained exactly when its unmatched vertices are independent. This is precisely maximality. The two enumerators produce identical ordered streams. For each of the retained matchings, the script contracts its edges, removes loops and merges parallel edges (the simple underlying quotient), and runs the exact planarity test.
+The first two produce identical ordered streams; the third produces the same set. At termination, a matching is retained exactly when its unmatched vertices are independent. This is precisely maximality. The two enumerators produce identical ordered streams. For each of the retained matchings, the script contracts its edges, removes loops and merges parallel edges (the simple underlying quotient), and runs the exact planarity test.
 
 Reproduction: from this directory run `python3 sims/verify_g123_maximal.py` with NetworkX 3.6.1.
 

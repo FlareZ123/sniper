@@ -82,6 +82,14 @@ def bitmask_enumerator(g):
         yield from visit(mask ^ bit, matching, unmatched + [vertices[i]])
     yield from visit(full, [], [])
 
+def line_graph_clique_enumerator(g):
+    # Matchings are independent sets in L(G), hence maximal matchings are
+    # maximal cliques in the complement of the line graph.
+    complement = nx.complement(nx.line_graph(g))
+    for clique in nx.find_cliques(complement):
+        edges = [tuple(sorted(edge)) for edge in clique]
+        yield tuple(sorted(edges))
+
 def contract(g, matching):
     representative = {v: v for v in g}
     for u, v in matching:
@@ -95,7 +103,8 @@ def contract(g, matching):
     return quotient
 
 def matching_key(matching):
-    return tuple((f"{u[0]}{u[1]}", f"{v[0]}{v[1]}") for u, v in matching)
+    edges = [tuple(sorted((u, v))) for u, v in matching]
+    return tuple((f"{u[0]}{u[1]}", f"{v[0]}{v[1]}") for u, v in sorted(edges))
 
 def main():
     g = make_graph()
@@ -104,10 +113,13 @@ def main():
     assert nx.is_bipartite(g) and girth(g) == 6
     recursive = list(recursive_enumerator(g))
     bitmask = list(bitmask_enumerator(g))
+    clique = list(line_graph_clique_enumerator(g))
     rkeys = [matching_key(x) for x in recursive]
     bkeys = [matching_key(x) for x in bitmask]
-    assert len(rkeys) == EXPECTED_COUNT == len(bkeys)
+    ckeys = [matching_key(x) for x in clique]
+    assert len(rkeys) == EXPECTED_COUNT == len(bkeys) == len(ckeys)
     assert rkeys == bkeys
+    assert set(rkeys) == set(ckeys)
     histogram = Counter(len(x) for x in recursive)
     assert dict(sorted(histogram.items())) == EXPECTED_HISTOGRAM
     digest = hashlib.sha256()
@@ -125,7 +137,7 @@ def main():
         "matching_size_histogram": dict(sorted(histogram.items())),
         "matching_stream_sha256": digest.hexdigest(),
         "planarizing_maximal_matchings": len(planarizing),
-        "enumerators": ["recursive vertex-list", "integer-bitmask"],
+        "enumerators": ["recursive vertex-list", "integer-bitmask", "maximal cliques in complement line graph"],
         "networkx": nx.__version__,
     }, sort_keys=True))
 
