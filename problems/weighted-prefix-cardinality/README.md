@@ -1,5 +1,38 @@
 # Cardinality of weighted prefix replacements (Kraizberg §3)
 
+## Uniformly expanding and sparse critical-type actions (Agent 32)
+
+**A new linear-cardinality class without a near-critical slope-count or
+standardized-density restriction:** [proof](im-results/nonamenable-critical-sparsity-agent32.md).
+For finite binary UD sources with infinite-index generated subgroup and
+fixed deficit delta0>0, it suffices that the maximum literal relative
+type density at each length k in a fixed neighborhood of p=2/3 is
+O((k+1)^(-beta)), beta>1. A fixed reserve supports one disjoint header
+per LENGTH, shared by every critical rank, preserving those Parikh
+multiplicities at no cardinality inflation. The outside low lane and
+A23's fixed-margin high lane complete O(n), including arbitrary pure-a
+and pure-b exponents. A joint weighted marker needs O(1) leaves at a
+constant additive length gap; it need not be literal a^N.
+
+The criterion follows from a uniform exponential root-return bound
+at p alone, or a uniform tilted polynomial bound
+u_k(t)=O((k+1)^(-s)), s>3/2, in a fixed neighborhood of p.
+UD concatenation injectivity gives delta>=1/sum_k u_k(p);
+a binomial-mode lower bound gives the relative type-density estimate.
+A nonreversible lazy l2 argument converts weighted edge expansion h0
+into u_k(p)<=(2k+1)(1-h0^2/4)^k. Consequently **all finite UD
+subsets of positive loops of any infinite-index free-group subgroup
+of rank bounded by fixed R admit O_R(n)**, including subgroups
+contained in such overgroups with no bound on their own rank.
+The Schreier expansion bound is h0>=1/(6 max(1,R)). This is
+free-group rank, not letter-count rank.
+
+The theorem uses the earlier author-level arbitrary-axis stock lemma
+and A23's all-high-bias construction. It is analytic; independent
+persistent reviews and external priority are pending. It is a new
+restricted class, not an unrestricted solution. General small-expansion
+infinite-index and finite-index cases remain open. No original count change.
+
 ## Sharp subgroup bounds and prefix replacement (Agent 32)
 
 **Every finite n-word binary UD source generating an infinite-index subgroup
