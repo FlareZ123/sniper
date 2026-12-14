@@ -444,3 +444,6 @@ Generalized the filtered Dao argument in `problems/dao-four-cubes-membership/im-
 - If sum_i a_i-n+(r-s)d<mu, m^T is contained in (A_i^{m_i},D^r) (Gorenstein dual of multiplication by D*^r has target degree below mu and is injective in the polynomial domain).
 - At equality, surjectivity holds in every degree q>T; a specific initial-target membership at degree T lifts when T<=S0.
 The original Dao specialization is m_i=r=3,s=2. This generalizes the previous equal-exponent statement to asymmetric powers and provides explicit Loewy-length bounds. Independently review the inequality ensuring T-rd>=0: L implies T-rd>sum_i m_i a_i-mu-n>=-1, hence nonnegative as an integer. Review the dual map and the equality condition. No Lean formalization of the commutative-algebra machinery.
+
+
+Proof clarification (2026-12-14): in the low-order duality argument, split q>=T into q>S0 (G_q=0, immediate) and T<=q<=S0 (use the perfect pairing). At the equality boundary E with T<=S0, S0-T=mu-r*d>=0, hence mu>=r*d>=2 and T-r*d=sum_i(m_i*a_i)-mu-n >= (n-1)*mu-n >= n-2>=0, so the degree-T multiplication map is defined. The manuscript now states these edge cases explicitly.

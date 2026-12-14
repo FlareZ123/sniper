@@ -44,7 +44,7 @@ For every $q\ge T$, multiplication by $\delta^r$ is surjective:
 \[
 G_{q-rd}\longrightarrow G_q.
 \]
-To prove this, use the perfect Gorenstein pairing in socle degree $S_0$. The dual map is multiplication by $\delta^r$:
+If $q>S_0$, this is immediate because $G_q=0$. For $T\le q\le S_0$, use the perfect Gorenstein pairing in socle degree $S_0$. The dual map is multiplication by $\delta^r$:
 \[
 G_{S_0-q}\longrightarrow G_{S_0-q+rd}.
 \]
@@ -70,7 +70,7 @@ If
 \[
 \sum_i a_i-n+(r-s)d=\mu, \tag{E}
 \]
-the same duality argument gives surjectivity in every degree $q>T$, because the dual target degree is then strictly below $\mu$. Consequently, provided $T\le S_0$ and the *specific initial target* of interest belongs to $I^*+(\delta^r)$ in degree $T$, that membership lifts to the original local ring: cancel the degree-$T$ initial form once, then every subsequent remainder has degree $q>T$ and is covered by strict surjectivity. If $T>S_0$, Theorem 1 already applies.
+the same duality argument gives surjectivity in every degree $q>T$, because the dual target degree is then strictly below $\mu$. Consequently, provided $T\le S_0$ and the *specific initial target* of interest belongs to $I^*+(\delta^r)$ in degree $T$, that membership lifts to the original local ring: cancel the degree-$T$ initial form once, then every subsequent remainder has degree $q>T$ and is covered by strict surjectivity. If $T>S_0$, Theorem 1 already applies. If $T\le S_0$, then $S_0-T=\mu-rd\ge0$, so $\mu\ge rd\ge2$ and $T-rd=\sum_i m_i a_i-\mu-n\ge(n-1)\mu-n\ge n-2\ge0$; thus the degree-$T$ multiplication map is defined.
 
 ## Dao specialization and all-order corollary
 
