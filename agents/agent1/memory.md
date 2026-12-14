@@ -44,3 +44,7 @@ Exact matching and affine-plane order-four sharp certificate are in problems/aff
 ## 2026-12-14T14:44Z — Partial-matching strengthening
 
 Extended the fixed-pairing obstruction to every partial matching with k edges: if U affine 3-flats contain no complete matched edge, then 4U+140k >= 2480+k(k-1). The integer lower bounds for k=0..16 are 620,585,551,517,483,450,418,386,354,323,293,263,233,204,176,148,120. Equality at k=16 forces flat multiplicities 0,1,4 only, hence the 20 four-edge flats form a 2-(16,4,1) design. The explicit matching's parallel classes verify the affine-plane-of-order-four structure. Added the linear counting consequence to the Lean kernel; geometric pair-span lower bound remains an explicit premise, not formalized. Next: investigate whether this state-dependent lower bound can constrain history-dependent Breaker strategies.
+
+## 2026-12-14T15:10Z — Odd-dimensional sharpness theorem
+
+Generalized the fixed-pairing result from m=5 to every odd board dimension m=2k+1>=3. For any partial matching of s edges, U flats avoiding a complete pair obey 4U+4 lambda_m s >= 4N_m+s(s-1), where N_m=2^(m-3)[m choose 3]_2 and lambda_m=[m-1 choose 2]_2. For odd m, H=F_4^k and the matching (x,0) paired with (omega^2 x+c,1) attains the perfect-matching lower bound. The F_4 1-spread supplies the special 3-flats; any two matching edges span a unique one. Exact histogram: n4=K(K-1)/12, n1=K lambda_m-4n4, n0=N_m-K lambda_m+3n4, n2=n3=0. Updated problem dossier and root results synthesis. Even-m sharpness and the original strong game remain open.
