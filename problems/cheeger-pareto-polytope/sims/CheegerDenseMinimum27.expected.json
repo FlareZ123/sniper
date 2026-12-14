@@ -1,0 +1,12 @@
+{
+  "CheegerDenseMinimum27.capped_cover_budget": "∀ a b : Fin 9, 2 * a.val + b.val ≤ 6 → 15 ≤ 8 * a.val - a.val * (a.val + 1) / 2 + b.val * (b.val - 1) / 2 → (a.val = 0 ∧ b.val = 6) ∨ (a.val = 3 ∧ b.val = 0)",
+  "CheegerDenseMinimum27.distinct_cover_bound": "∀ k : Fin 3, k.val * (8 - k.val) + k.val * (k.val - 1) / 2 + (3 - k.val) * (3 - k.val) ≤ 14",
+  "CheegerDenseMinimum27.tight_star_extension": "∀ (cut internal ports first second : Int), cut = 56 + internal + ports - 2 * (first + second) → 60 ≤ cut → 2 * (first + second) ≤ internal + ports - 4",
+  "CheegerDenseMinimum27.active_pair_collision": "∀ (first second : Nat), 2 ≤ first → 1 ≤ second → first + second ≤ 2 → False",
+  "CheegerDenseMinimum27.active_count_forces_triangle": "∀ (added active : Nat), added ≤ 3 → active = 5 - added → active ≤ 2 → added = 3 ∧ active = 2",
+  "CheegerDenseMinimum27.maximizing_components_force_odd_port": "∀ (r first second : Nat), r + 1 ≤ 2 * first → r + 1 ≤ 2 * second → first + second ≤ r + 1 → r % 2 = 1",
+  "CheegerDenseMinimum27.three_odd_ports_not_six": "∀ (a b c : Nat), a % 2 = 1 → b % 2 = 1 → c % 2 = 1 → a + b + c = 6 → False",
+  "CheegerDenseMinimum27.heavy_q_incidence": "∀ (minimumP heavyQ incidences : Nat), 2 * minimumP ≤ incidences → incidences ≤ 2 * heavyQ → minimumP ≤ heavyQ",
+  "CheegerDenseMinimum27.dense_226_lower": "∀ (edges pEdges qEdges minimumP heavyQ : Int), edges = 150 + pEdges + qEdges → 64 - minimumP ≤ pEdges → 12 + heavyQ ≤ qEdges → minimumP ≤ heavyQ → 226 ≤ edges",
+  "CheegerDenseMinimum27.construction_counts": "4 * 49 + 30 = 226 ∧ 2 * 30 = 60 ∧ 2 * 24 = 48 ∧ 5 * 48 = 4 * (30 * 2)"
+}
