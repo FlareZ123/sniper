@@ -27,7 +27,11 @@ def rows : List (List Int) :=
 
 def sumInt (xs : List Int) : Int := xs.foldl (fun a b => a + b) 0
 def dot (xs ys : List Int) : Int := sumInt (List.zipWith (fun a b => a * b) xs ys)
-def supportSize : Nat := (rows.flatten.filter (fun x => x != 0)).length
+def countNonzero : List Int → Nat
+  | [] => 0
+  | (Int.ofNat 0) :: xs => countNonzero xs
+  | _ :: xs => countNonzero xs + 1
+def supportSize : Nat := rows.foldl (fun n r => n + countNonzero r) 0
 def norm2 : Int := sumInt (rows.map (fun r => dot r r))
 def horizontal : Int := sumInt (List.zipWith dot rows rows.tail)
 def vertical : Int := sumInt (rows.map (fun r => dot r r.tail))

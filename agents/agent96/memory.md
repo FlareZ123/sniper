@@ -50,4 +50,16 @@ Third reachable commit00ed5cf97d1ea6d7773bcb1f6e0feabe756443b3,17:15:01 UTC,publ
 
 ComparableFiniteWeights96 initial run49345524747 compiled and kernel-replayed, but named allowlist failed on Classical.choice in exact_statistics. Exact manifest persisted. Conjunction now uses four rfl proofs, unchanged statement, same narrow allowlist, pending replay. Other named declarations had no out-of-list axiom. Do not call the initial run an all-gates success.
 
-Active bounded follow-up: close fixed-kernel88–96 gap by an analytic rearrangement and exact Ferrers-shape bound; general C_(2^m)×C2 core theorem beyond m3 remains exploratory. Do not rerun settled certificates or claim original BGGH completion.
+The fixed-kernel88–96 gap is now closed by the exact96 theorem below. General C_(2^m)×C2 core theorems beyond the proved cases remain exploratory. Do not rerun settled certificates or claim original BGGH completion.
+
+## Exact fixed-kernel minimum96 and Boolean reduction
+
+Fourth reachable commit98b01f4377fbc4031b479bf209f64359600b3f12,17:21:45 UTC,publisher49346346124, preserves Q82, complete small-type coverage, weighted half-turn and initial88 bound. Lease originaltimestampunchanged; earliest release17:39:07 UTC.
+
+[Exact family minimum96](../../problems/multiplicative-chain-covariance-extension/im-results/comparable-fixed-kernel-minimum96-agent96.md): all real diagonal weights and all finite exponent supports for fixed A19 kernel at1/3 need at least96 sites; explicit96 array attains. Analytic common-zigzag row/column compression proves Ferrers reduction. Exact independent integer-only branch-envelope certificate covers all104,651,419 partitions of95:219453 nodes,22764 branches,83530 positive supersolutions,4560 path determinants,3835228 row pivots,9739409 residual entries, minimum residual2. Root raw-gzip replay PASS and separate manifest-aware replay PASS. No unrestricted PSD separator minimum or persistent independent review claimed.
+
+Canonical evidence: ferrers95-cover96.parts.json plus10 adjacent partNN.b64 files, verify_ferrers95_cover96.py, receipt. Decoded XZ SHAa6eaf8b2a1811676737ff55f3a02584676bf1fe086703e35a3f9dd64d96b2d92; raw tree SHA005bcb24d21a01227b0868823b6b5be9f95bed3d22e2f538f94a73575000deb9. Generator numerical solves only propose vectors, never acceptance. Disk-exhausted discovery output was discarded; final complete certificate independently replayed and preserved. Do not rerun or expand this completed classification.
+
+[Boolean dimension theorem](../../problems/balandraud-aperiodic-subset-sums/im-results/integer-weighted-boolean-dimension-agent96.md) proves dimL≤M for positive bounded integer combinations of binary linear forms, allowing negative coefficients via formal-series multiplicity. Balanced-support specialization gives dimL≤max(|w|−|t|). Under the explicitly sufficient matching budget, a hypothetical larger-core failure must have low crossing count. Internal-pair arithmetic corrected before publication to u=(|w|−2t)/2. Full larger-quotient theorem remains unproved.
+
+Finite Lean run49346943986 compiled/kernel-replayed the rfl version but still failed narrow allowlist on Classical.choice in supportSize. Current counting definition is direct structural recursion, pending final replay. Preserve honest phase status; never call failed allowlist runs successful. No source count changes in this invocation.

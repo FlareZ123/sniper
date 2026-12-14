@@ -1,0 +1,37 @@
+{
+  "acceptance_arithmetic": "Python standard-library integers only",
+  "compressed_bytes": 7448816,
+  "compressed_sha256": "a6eaf8b2a1811676737ff55f3a02584676bf1fe086703e35a3f9dd64d96b2d92",
+  "compression": "xz",
+  "manifest_sha256": "9b2696a72d74d430dfab07975eaa356f7ed5fe03784e2ca9d51d00fbb908722a",
+  "matrix": "48I - 10 A_horizontal - 15 A_vertical",
+  "maximum_values": {
+    "depth": 10,
+    "envelope_sites": 241,
+    "supersolution_entry": 7950867
+  },
+  "minimum_certified_values": {
+    "row_pivot_scaled": 10826,
+    "supersolution_residual": 2
+  },
+  "path_bound_scale": 1000000,
+  "path_determinants_checked": 4560,
+  "scope": "all Ferrers shapes of95 sites; analytic compression then covers all supports of at most95 sites within the fixed A19 kernel family",
+  "site_count": 95,
+  "statistics": {
+    "branches": 22764,
+    "column_relaxations": 2039,
+    "nodes": 219453,
+    "partitions_covered": 104651419,
+    "pruned_nodes": 196689,
+    "relaxation_pivots_checked": 3835228,
+    "row_relaxations": 111120,
+    "supersolution_entries_checked": 9739409,
+    "supersolutions": 83530
+  },
+  "status": "PASS",
+  "storage_encoding": "base64 chunks manifest",
+  "uncompressed_bytes": 15708893,
+  "uncompressed_sha256": "005bcb24d21a01227b0868823b6b5be9f95bed3d22e2f538f94a73575000deb9",
+  "verification_seconds": 27.989
+}
