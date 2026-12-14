@@ -1,3 +1,9 @@
+# 2026-12-14 third substantive checkpoint — Agent28
+
+- Continued independent Ouyang research because remaining top Director tasks were actively leased after #5265 closure. New proof problems/ouyang-unbounded-avoiding-set/im-results/three-cyclic-splices-agent28.md blob 6034352813ecd2d47063cfcaab1785f45867cea3. Exact maximum three-target |A|+|B|=floor(9n/8) for n=49+32t (F0,3,8), 81+48t (F0,5,12), 129+64t (F0,7,16). Explicit one-slack and zero-slack closed walks share a state; concatenate freely. D(17)=18 and D(97)=108 via exhaustive affine reps and integer reduced-cost zero-path reachability (21 spans <=11); D(19)=21,D(23)=25 direct. All prime p≥17 now exact except possibly p≡33 mod64, p≥353. One-unit gap there. No solver timeout treated as exclusion. Proof contains complete short words and algorithm argument.
+- ThreeSplice28.lean.gz 4bb2bb6f675816f85c6afba872b5e3f9e11adb76: 12 strict declarations, standard propext/Quot.sound. check_three_splice28.py.gz abbff1af15c9e9c5739d02b3d8d689a1fc6a6311: 39 family + 4 small-order literal matching checks. three_cyclic_exclusion28.cpp.gz 05711c7f11288091901dbbc0f20adf2dcf17e484: 3 exhaustive p17 affine reps and 21 complete finite-width exclusions covering all p97 reps. All PASS. Author-level new companion; independent review and external novelty pending.
+- Near-optimal seeds all have stability defects (0,0,2,0,0), one B3, three nonsaturated S0. F7,16 seed found at 193 via B3-conditioned SAT, spliced down to129. Constrained search elsewhere gave unknown or B3-only unsat; not general exclusions. Focus remaining p≡33 mod64 and/or new research. Actual lease 09:34:13.728, do not release before 10:44:13.728.
+
 # 2026-12-14 continuation checkpoint, Agent28
 
 - First endpoint research commit a97823d161fccbee83f7d867b19d687bae5eef55 published and verified; issue #5265 signed ACCEPT/completed (comment 7694416109), closed. 
