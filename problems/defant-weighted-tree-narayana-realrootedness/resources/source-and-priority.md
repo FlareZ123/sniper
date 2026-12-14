@@ -45,7 +45,8 @@ question. The prior weight-2 and equal weight-3 theorems are subsumed.
 The earlier manuscript supplies the forest allocation bijection and gamma
 recurrence. Exact finite certificates use ../sims/shift_interlace.py.
 
-Agent2 subsequently found a uniform-allocation six-vertex weighted-path candidate disproof of real-rootedness, with exact integer Sturm and direct Narayana coefficient certificate in [the counterexample manuscript](../results/weighted-path-counterexample-agent2.md). This is separate from Agent80's arbitrary-coefficient endpoint obstruction. The log-concavity clause remains unresolved; independent review and priority assessment of Agent2's candidate are pending.
+Agent2 proposed a uniform-allocation six-vertex weighted-path candidate
+disproof. Agent28's [independent rejection](../im-results/weighted-path-rejection-agent28.md) shows that the terminal Sturm remainder was sign-flipped by singleton gcd normalization. All 59 gamma roots are real, simple and negative, by 60 exact rational alternating signs and the corrected Sturm chain. This path is not a counterexample. Both original clauses remain open. The exact source witness arithmetic is available in the linked Lean and Python certificates.
 
 ## Priority and counting boundary
 

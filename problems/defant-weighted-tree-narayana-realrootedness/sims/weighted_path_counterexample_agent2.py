@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Exact counterexample to Defant's weighted-tree real-rootedness question.
+"""Rejected witness for Defant's weighted-tree real-rootedness question.
+Agent28 corrected singleton gcd normalization; all roots of this example are real.
 Python 3 standard library only. Coefficients in ascending degree order.
 """
 from itertools import product
@@ -55,7 +56,8 @@ def primitive(a):
     # Scale by a POSITIVE gcd only; never change the sign.
     while a and not a[-1]: a.pop()
     if not a: return []
-    g = reduce(gcd,a)
+    g = reduce(gcd,a,0)
+    assert g > 0
     return [x//g for x in a]
 
 def sturm(p):
@@ -88,15 +90,15 @@ def main():
     assert gamma[0]==432 and gamma[-1]==12948187387986441329434192879200
     assert all(c>0 for c in gamma)
     signs=sturm(gamma)
-    assert signs==[(j,1,1) for j in range(59,0,-1)]+[(0,-1,-1)]
+    assert signs==[(j,1,1) for j in range(59,-1,-1)]
     vm=variations([s*(-1)**j for j,s,c in signs])
     v0=variations([c for j,s,c in signs])
-    assert (vm,v0)==(58,1)
+    assert (vm,v0)==(59,0)
     assert signs[-1][0]==0
-    assert vm-v0==57
+    assert vm-v0==59
     print('allocation count: 432; shifted Narayana degree:',degree)
     print('gamma degree:',len(gamma)-1,'constant:',gamma[0],'leading:',gamma[-1])
-    print('Sturm degrees: 59,58,...,0; both endpoint coefficient signs + until final -')
+    print('Sturm degrees: 59,58,...,0; both endpoint coefficient signs all +')
     print('variations at -infinity and 0:',vm,v0,'negative roots:',vm-v0)
     print('gcd degree:',signs[-1][0],'; nonreal gamma roots:',len(gamma)-1-(vm-v0))
     print('Direct Narayana reconstruction equals gamma transform:', True)
