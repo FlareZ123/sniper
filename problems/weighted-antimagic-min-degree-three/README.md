@@ -26,32 +26,33 @@ The quantifiers are important: the edge bijection may depend on the arbitrary pr
 3. (K_{p,q}) is weighted-0-antimagic for (2\le p\le q), (q\ge3). Several complete multipartite and biregular bipartite families are covered by prior work.
 4. The real-weight formulation reduces to integer weights by flooring the weights and adding a common sufficiently large integer, as explained in the source.
 
-## New partial result: terminal-edge budget at minimum degree six
+## New partial result: terminal-edge allocation at the conjectured degree threshold
 
-The following extends the terminal-edge selection step (the first rounding in the source's Lemma 3.2) from minimum degree seven to minimum degree six.
+The terminal-edge selection step of the source's Lemma 3.2 admits the following parameterized extension.
 
-**Lemma.** Let (G) be a finite simple graph with minimum degree at least six. There are a bipartition (V(G)=X\dot\cup Y) and an edge set (T\subseteq E(G[X,Y])) such that:
-
+**Lemma.** Let (k\ge1) and let (G) be a finite simple graph with minimum degree at least (2k-1). There are a bipartition (V(G)=X\dot\cup Y) and an edge set (T\subseteq E(G[X,Y])) such that:
 - every (y\in Y) is incident with exactly one edge of (T);
 - every (x\in X) is incident with at least one edge of (T);
-- (d_T(x)\le d_G(x)-3) for every (x\in X).
+- (d_T(x)\le 1+\lceil(d_G(x)-1)/k\rceil) for every (x\in X).
 
-**Proof.** Take a maximum cut and let (F) be its spanning bipartite graph. Maximality of the cut gives (d_F(v)\ge\lceil d_G(v)/2\rceil\ge3) for every vertex. Let (X) be a minimum vertex cover of (F), and put (Y=V(G)\setminus X). By König's theorem, (F) has a matching (M) saturating (X).
+**Proof.** Take a maximum cut and let (F) be its spanning bipartite graph. Maximality gives (d_F(v)\ge\lceil d_G(v)/2\rceil\ge k) for every vertex. Let (X) be a minimum vertex cover of (F) and put (Y=V(G)\setminus X). König's theorem gives a matching (M) saturating (X).
 
-For each (y\in Y\setminus V(M)), assign fractional value (1/d_F(y)) to each edge incident with (y) in (F). The fractional sum at (y) is one, and each assigned value is at most (1/3). The matching edges are excluded from this fractional graph. At (x\in X), the fractional sum is therefore at most ((d_F(x)-1)/3).
-
-Apply bipartite integral-flow rounding: retain exactly one edge at every unmatched (y\in Y\setminus V(M)), while the selected degree at each (x\in X) is either the floor or ceiling of its fractional sum. Add all matching edges (M) to the selected set to form (T). Then each (y\in Y) has exactly one incident edge of (T), and (M) ensures every (x\in X) is incident with at least one.
-
-Finally,
+For every unmatched (y\in Y\setminus V(M)), assign fractional value (1/d_F(y)) to each incident edge of (F). These edges are not in (M), the fractional sum at (y) is one, and every assigned value is at most (1/k). At (x\in X), the fractional sum is at most ((d_F(x)-1)/k), because the matching edge at (x) is excluded. Bipartite integral-flow rounding selects exactly one edge at each unmatched (y), with selected degree at (x) at most the ceiling of its fractional sum. Add (M) to the selected edges to obtain (T). The first two properties follow immediately, and
 \[
-d_T(x)\le 1+\left\lceil\frac{d_F(x)-1}{3}\right\rceil
-\le 1+\left\lceil\frac{d_G(x)-1}{3}\right\rceil
-=1+\left\lfloor\frac{d_G(x)+1}{3}\right\rfloor
-\le d_G(x)-3,
+d_T(x)\le1+\left\lceil\frac{d_F(x)-1}{k}\right\rceil
+\le1+\left\lceil\frac{d_G(x)-1}{k}\right\rceil.
 \]
-where the last inequality holds for every integer (d_G(x)\ge6\). The arithmetic inequality is checked in the accompanying Lean file. \(\square\)
+\(\square\)
 
-This is only a structural partial lemma, not a proof of Conjecture 1.3.
+The target case is (k=2): every graph with minimum degree at least three has such a terminal star forest, with
+\[
+d_T(x)\le1+\left\lceil\frac{d_G(x)-1}{2}\right\rceil.
+\]
+In particular, at a cubic center (x), at most two terminal edges are selected, leaving at least one nonterminal incident edge. Every leaf (y\in Y) has at least two crossing edges in (F); after its terminal edge, at least one nonterminal crossing edge remains. Since (d_G(y)\ge3), it has at least two nonterminal incident edges in total. Thus every leaf has two available nonterminal incident edges, although the second need not cross the cut: when (d_F(y)=2) and (d_G(y)=3), the second edge is internal to (Y).
+
+The special case (k=3) yields the stronger budget (d_T(x)\le d_G(x)-3) for (delta(G)\ge6). The arithmetic inequality is checked in the accompanying Lean file. The graph-theoretic flow argument is not formalized there.
+
+This is a structural partial result, not a proof of Conjecture 1.3. The important new flexibility at the conjectured threshold is that the two controls at a leaf can always be chosen as two nonterminal incident edges, but one may be internal to (Y). The remaining challenge is to control the resulting auxiliary signed-path system when endpoints of control paths may themselves be leaves of the terminal star forest.
 
 ## Current obstruction and next proof obligation
 
