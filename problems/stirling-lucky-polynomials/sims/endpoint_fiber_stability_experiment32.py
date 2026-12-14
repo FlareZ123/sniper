@@ -139,12 +139,44 @@ def check_r4(levels, max_parent_order=5):
     return checked
 
 
+def check_r5_pairwise_covariance(levels, max_parent_order=4):
+    checked = 0
+    for order in range(1, max_parent_order + 1):
+        for source in levels[order]:
+            for endpoint, counts in endpoint_fibers(source, 5).items():
+                total = sum(counts)
+                marginals = [
+                    sum(counts[mask] for mask in range(32) if mask & (1 << i))
+                    for i in range(5)
+                ]
+                for i in range(5):
+                    for j in range(i + 1, 5):
+                        joint = sum(
+                            counts[mask] for mask in range(32)
+                            if mask & (1 << i) and mask & (1 << j)
+                        )
+                        if joint * total > marginals[i] * marginals[j]:
+                            raise AssertionError(
+                                ("r=5 positive conditional covariance", order,
+                                 source, endpoint, (i, j),
+                                 joint * total - marginals[i] * marginals[j],
+                                 counts)
+                            )
+                checked += 1
+        print(
+            f"r=5 parent_order={order} pairwise_nonpositive_covariance_fibers={checked}",
+            flush=True,
+        )
+    return checked
+
+
 if __name__ == "__main__":
     levels = states_by_order(6)
     exact = check_r3(levels, 6)
     sampled = check_r4(levels, 5)
+    pairwise = check_r5_pairwise_covariance(levels, 4)
     print(
         f"completed: r3_exact={exact}; r4_sampled={sampled}; "
-        "r4 result is exploratory, not a stability proof",
+        f"r5_pairwise={pairwise}; r4/r5 results are exploratory, not stability proofs",
         flush=True,
     )
