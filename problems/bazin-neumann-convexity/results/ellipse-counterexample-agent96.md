@@ -13,7 +13,7 @@ The outward unit normal is nu. The compatibility constant follows from the diver
 
 **The answer is no in every n>=2, even among analytic strictly convex ellipsoids.** More strongly:
 
-1. For the prolate ellipsoid x_1^2/a^2 + x_2^2 + ... + x_n^2 < 1, every a>=4n is a counterexample. In particular a planar ellipse of semiaxes 8 and 1 is an explicit counterexample. The proof uses three boundary normals, no numerical PDE solution.
+1. For the prolate ellipsoid x_1^2/a^2 + x_2^2 + ... + x_n^2 < 1, every a>=3n is a counterexample. In particular a planar ellipse of semiaxes 6 and 1 is an explicit counterexample. The proof uses three boundary normals, no numerical PDE solution.
 2. On any bounded convex planar polygon, the weak Neumann solution is convex if and only if the polygon is tangential (all sides tangent to a common inscribed circle) or a rectangle. Equivalently, it has bounded Hessian if and only if it is in this class. In either case the solution is an explicit positive-definite quadratic.
 3. For a non-tangential nonrectangular convex polygon with r nonobtuse vertices, at least 4-r obtuse vertices have a nonzero leading Neumann corner singularity, so the positive and negative Hessian eigenvalues diverge at those vertices. The classification and singularity count use a meromorphic quadratic differential; they are stronger than the counterexample needed for the original question.
 
@@ -50,7 +50,15 @@ More generally, for any boundary points q_j with nonnegative weights summing to 
 
     c(1-beta) <= sum_j w_j |q_j-p|.
 
-One can also replace the right side in (2) by the sharper sum of (|d|+d.nu)/2 for each d=q±-p: the averaged Hessian on the chord is a symmetric operator A with 0<=A<=I, so |Ad-d/2|<=|d|/2. This stronger condition is not needed below.
+A sharper form of (2) is essential for the improved threshold. For a chord d=q-p, let A be the average of D²u along the segment from p to q. Then g(q)-g(p)=Ad and 0<=A<=I. Hence B=2A-I is symmetric with operator norm at most one, and for every unit vector nu,
+
+    (g(q)-g(p)).nu = (d.nu + d.Bnu)/2 <= (d.nu+|d|)/2.
+
+For the symmetric points q±, write d=|q±-p| and let kappa=(q+-p).nu(q+)/d=(q--p).nu(q-)/d. Applying the sharpened estimate to both points and summing gives
+
+    c(1-beta) <= d(1+kappa)/2.                 (2')
+
+This retains the positive chord-normal component discarded in (2).
 
 ## 3. Exact smooth counterexamples in every dimension
 
@@ -73,14 +81,22 @@ and its second components are opposite. The common distance is
     d=|q±-p|=2a sqrt(5)/(4a^2+1)
              < sqrt(5)/(2a) < 5/(4a).
 
-Since beta<1/sqrt(2), (3) gives c(1-beta)>(1-1/sqrt(2))/n. Also d<sqrt(5)/(2a)<=sqrt(5)/(8n) when a>=4n. The exact numerical inequality sqrt(5)/8 < 1-1/sqrt(2) follows from 8>4sqrt(2)+sqrt(5): squaring reduces it to 27>8sqrt(10), whose square is 729>640. Hence d<c(1-beta), contradicting (2). Thus every such analytic ellipsoid has a nonconvex solution, and since u is smooth, some interior Hessian has a negative eigenvalue.
+For q+ the unit normal has chord cosine
 
-For the literal two-dimensional example a=10, q±=(3990/401, ±40/401), the normals are proportional to (399,±400), and
+    kappa=(q+-p).nu(q+)/d
+         =(4a^2+1)/(sqrt(5)*sqrt((4a^2-1)^2+16a^4)).
 
-    |q±-p|^2=2000/160801 < 1/64,
-    beta^2=399^2/(399^2+400^2)<9/16.
+Put x=4a^2. Then kappa^2=(x+1)^2/[5((x-1)^2+x^2)]. The inequality kappa<1/3 is equivalent to x^2-28x-4>0, which holds for x>=144. Since n>=2 and a>=3n, indeed x>=144. Thus (2') has right side strictly less than (2/3)d. Also d<sqrt(5)/(2a), so
 
-The area-to-perimeter ratio is at least 1/2 (the ellipse has area 10 pi and its standard parameterization has speed at most 10). These rational comparisons and the cancellation/obstruction identities are replayed in the accompanying Lean file. This already settles the original universal statement without corner regularity or a limit argument.
+    d(1+kappa)/2 < sqrt(5)/(3a) <= sqrt(5)/(9n) < 1/(4n).
+
+On the other hand beta<1/sqrt(2)<71/100, so (3) gives
+
+    c(1-beta) > 29/(100n) > 1/(4n).
+
+This contradicts (2'). The rational comparisons used here are sqrt(5)<9/4 and 1/sqrt(2)<71/100; both follow by squaring positive quantities. Hence every a>=3n is a counterexample.
+
+For the literal two-dimensional example a=6, q±=(858/145, ±24/145), the normals are proportional to (143,±144). The common chord has squared length 720/21025, the squared normal coefficient is 143^2/(143^2+144^2), and the squared chord cosine is 145^2/(5(143^2+144^2)). These are respectively less than (3/16)^2, (71/100)^2, and (1/3)^2. The area-to-perimeter ratio is at least 1/2 (the ellipse has area 6 pi and its standard parameterization has speed at most 6). The new strict Lean certificate checks these exact rational inequalities and the resulting scalar contradiction. This settles the original universal statement without corner regularity or a limit argument.
 
 ## 4. Convex polygons: classification via a reflected quadratic differential
 
