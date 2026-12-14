@@ -49,7 +49,7 @@ The one-step deficit update also gives a useful exact mixture representation. At
 
 - H -> H union {M}, with transition polynomial q+c: one boundary-A gap and c active-B gaps all have this same next state;
 - H -> H union {v}, for each M<v<=j, with transition polynomial q: one strict-A gap;
-- H -> H minus {M} plus {v,v}, for each 0<=v<M, with transition polynomial m_v+1: all B gaps of deficit v have this same next state.
+- H -> H minus {M} plus {v,v}, for each 1<=v<M, with transition polynomial m_v+1: all B gaps of deficit v have this same next state.
 
 Consequently
 `T_n(q)=sum_pi product_{e in pi} W_e(q)`,
