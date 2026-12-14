@@ -1,0 +1,1 @@
+{"status": "PASS", "hilbert_function": [1, 3, 2, 1], "module_dimensions": [7, 6], "H1_dimensions": [4, 5], "j0_both": 10, "second_order_actors": 27, "nonzero_cohomology_and_power_parameters": 6534, "full_vs_socle_quotient_graph_solvability_checks": 176418, "equal_section_nullity_checks": 729, "split_complement_count_distribution": {"3": 1134, "9": 54, "1": 5346}}

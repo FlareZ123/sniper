@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "scope": "All quadratic monomial subsets at the four listed triangular costs on six labeled variables; every pair compression is checked. This is finite supporting evidence, not the all-dimensional proof.",
+  "source": "shadow_gap_audit.cpp",
+  "language": "C++17",
+  "compiler_command": "g++ -O3 -std=c++17 shadow_gap_audit.cpp -o shadow_gap_audit",
+  "run_command": "./shadow_gap_audit",
+  "ambient_variables": 6,
+  "checks": [
+    "Exact quadratic count preserved by every compression",
+    "Index weight strictly decreases at every changed compression",
+    "Literal cubic divisor count never decreases",
+    "Every nonclique satisfies the claimed triangular shadow gap",
+    "Every nonclique-to-clique compression gains at least t-1 cubics"
+  ],
+  "rows": [
+    {"t": 2, "quadratic_cost": 3, "sets": 1330, "pair_compressions": 19950, "first_clique_transitions": 240, "maximum_nonclique_cubics": 3, "claimed_bound": 3},
+    {"t": 3, "quadratic_cost": 6, "sets": 54264, "pair_compressions": 813960, "first_clique_transitions": 900, "maximum_nonclique_cubics": 8, "claimed_bound": 8},
+    {"t": 4, "quadratic_cost": 10, "sets": 352716, "pair_compressions": 5290740, "first_clique_transitions": 1320, "maximum_nonclique_cubics": 17, "claimed_bound": 17},
+    {"t": 5, "quadratic_cost": 15, "sets": 54264, "pair_compressions": 813960, "first_clique_transitions": 690, "maximum_nonclique_cubics": 31, "claimed_bound": 31}
+  ],
+  "totals": {"sets": 462574, "pair_compressions": 6938610, "first_clique_transitions": 3150}
+}

@@ -1,0 +1,18 @@
+{
+  "run_id": 49337713161,
+  "job_id": 151824043224,
+  "source_blob": "a1a3f0b52bffbda14595a64c0b201c548c2cb861",
+  "revision": "9e3742312227475b9aa8eeeaa16d3018149ecc35",
+  "lean_version": "4.36.0-rc2",
+  "declarations_count": 6,
+  "compile": "pass",
+  "kernel_replay": "pass",
+  "axiom_audit": "pass",
+  "outside_allowlist_count": 0,
+  "manifest_sha256": "7eebfc81de8ac03a65129591b5fc3123ed368274b41695209f312fa6c1bc4dcc",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

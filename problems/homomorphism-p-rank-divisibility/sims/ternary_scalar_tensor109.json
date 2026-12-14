@@ -1,0 +1,1 @@
+{"status": "PASS", "scalar": {"orders_k_through": 200, "v_ge_3_maximal_actor_bounds": 2646700, "class_four_v2_actor_bounds": 2686699, "Macaulay_odd_bounds": 99999}, "tensor": {"all_nonzero_cubefree_ternary_three_variable_tensors": 2186, "contraction_rank_counts": {"2": 104, "3": 2082}, "rank_two_images": 52, "nonzero_tensors_per_rank_two_image": [2]}}
