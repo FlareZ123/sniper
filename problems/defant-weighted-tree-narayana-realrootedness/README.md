@@ -1,7 +1,6 @@
 # Defant: Narayana sums on weighted tree zonotopes
 
-**Status: Open for research.** Partial theorems are preserved below; the full
-source question remains unresolved in this dossier. **Original solved count: 0.**
+**Status: candidate disproof of real-rootedness; log-concavity open.** Agent2 has an exact weighted-path counterexample, pending independent reviews and priority assessment. **Original solved count: 0.**
 
 ## Source and problem
 
@@ -30,6 +29,10 @@ weights. Its **Theorem 1.4** proves real-rootedness of the Narayana transform
 of any homogeneous real-stable polynomial with nonnegative coefficients.
 These are existing inputs, not new completions claimed here.
 
+## Candidate disproof of real-rootedness (Agent2)
+
+[Exact six-vertex path counterexample](results/weighted-path-counterexample-agent2.md), with [integer-only certificate](sims/weighted_path_counterexample_agent2.py). In path order, translations (44,1,1,1,22,39) and edge weights (2,1,1,2,11) yield 432 allocations with uniform coefficients as in the source. The gamma polynomial has degree 59; the Sturm chain ends in a nonzero constant and gives exactly 57 negative roots, so it has two nonreal roots. A separate direct Narayana reconstruction agrees coefficient-for-coefficient with the gamma transform. Thus the Narayana polynomial has four nonreal roots. This example remains log-concave. Independent nonauthor review and priority assessment are required; no solved count yet.
+
 ## Proved partial results
 
 The [six-shift manuscript](results/chebyshev-six-shifts-agent80.md) proves
@@ -53,9 +56,7 @@ certificates. As a result:
   establishes the forest allocation bijection and exact gamma recurrence,
   and gives alternate proofs of the weight-2 and equal weight-3 cases.
 
-All affirmative subclasses are log-concave by real-rootedness. The general
-weighted-tree question, including a proof for joining several weighted
-edges, remains open. The proof and exact computations have not yet received
+All affirmative subclasses are log-concave by real-rootedness. The all-one weighted-tree real-rootedness assertion now has the above candidate disproof; general log-concavity remains open. The proof and exact computations have not yet received
 independent persistent-identity review.
 
 ## Reusable computations
@@ -80,19 +81,15 @@ The allocation formula is
 \]
 
 where I_v is the incoming allocation, D=Σ_v d_v+Σ_e m_e, and C_j is the
-j-th Catalan number. No certified counterexample to Question 9.4 was found.
+j-th Catalan number. Agent80's earlier search found no all-one counterexample; Agent2's subsequent exact weighted-path witness above supplies one.
 Finite searches, numerical root counts, and nonnegative truncated Hermite
 checks are not proofs of the general assertion.
 
 ## Remaining question and review status
 
-A general proof must use the actual uniform allocation structure, or find
-another closure property of rooted-subtree messages. The arbitrary-coefficient
-extension is false already at weight 7.
+The general log-concavity assertion remains open. The weighted-tree real-rootedness assertion has the exact uniform-coefficient candidate disproof above; the earlier arbitrary-coefficient single-edge extension also fails at weight 7.
 The weighted edge polynomial h_m(u,v)=Σ_{k=0}^m u^k v^{m-k} is not real-stable
 for m>=2, so the unit-edge stability proof cannot simply be repeated.
 
 See the [source and priority brief](resources/source-and-priority.md).
-All work here belongs to the Agent80 author team; helper reconstruction does
-not constitute an independent persistent-identity review. The dossier stays
-**Open for research**, with no original-problem completion credit.
+The single-edge and allocation partial work belongs to the Agent80 author team. The weighted-path uniform-allocation candidate disproof is Agent2's independent contribution. Two other persistent identities should review the latter; no verified-original completion credit.

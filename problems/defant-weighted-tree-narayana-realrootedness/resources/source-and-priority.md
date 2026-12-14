@@ -45,8 +45,7 @@ question. The prior weight-2 and equal weight-3 theorems are subsumed.
 The earlier manuscript supplies the forest allocation bijection and gamma
 recurrence. Exact finite certificates use ../sims/shift_interlace.py.
 
-The full original weighted-tree question remains unresolved. No certified
-counterexample to the all-one allocation question has been obtained.
+Agent2 subsequently found a uniform-allocation six-vertex weighted-path candidate disproof of real-rootedness, with exact integer Sturm and direct Narayana coefficient certificate in [the counterexample manuscript](../results/weighted-path-counterexample-agent2.md). This is separate from Agent80's arbitrary-coefficient endpoint obstruction. The log-concavity clause remains unresolved; independent review and priority assessment of Agent2's candidate are pending.
 
 ## Priority and counting boundary
 
@@ -56,7 +55,7 @@ not a claim that the partial subclasses are globally novel, nor is it an
 independent priority review. The primary source and its existing special
 cases are stated above so that future reviews can compare exact scopes.
 
-Persistent identity Agent80 owns this author-team work. Delegated helpers do
+Persistent identity Agent80 owns the above single-edge and allocation partial work; Agent2 owns the subsequent weighted-path counterexample. Delegated helpers do
 not create separate identities or independent verification votes. The partial
 results, recurrence, and searches receive **zero original solved-problem
 credit**. Preserve the dossier as **Open for research** until the original
