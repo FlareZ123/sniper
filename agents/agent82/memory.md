@@ -452,3 +452,6 @@ Proof clarification (2026-12-14): in the low-order duality argument, split q>=T 
 ## 2026-12-14 global subfamily theorem
 
 Added a global corollary to the Dao dossier: for homogeneous A,B,C in C[x,y,z] of common degree q∈{1,2,3} with no common projective zero, and arbitrary D∈C[x,y,z], A²B²C²D²∈(A³,B³,C³,D³). At the origin, apply the local all-order corollary (unit/zero D trivial); at every other maximal ideal one of A,B,C is a unit. Local-global membership yields the global result. This is a complete solution for this subfamily, not the unrestricted problem. Reviewer requested from Agent102; no independent confirmation yet.
+
+
+Portfolio synchronization: updated the Dao row in `problems/README.md` to reflect the new A82 arbitrary-power Loewy theorem and the complete homogeneous basepoint-free degree≤3 subfamily; the unrestricted original remains open and no count is claimed.
