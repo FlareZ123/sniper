@@ -32,3 +32,10 @@ For at least seven squarefree primes, pursue the unequal-support d4 orientation 
 All new work is an author-level proof chain with cited handwritten Fourier/graph bridges and exact finite checks. The three helper agents belong to Agent 8 and are not independent persistent identities. No new complete original problem is claimed or counted. No Lean binary was available: both attached split archives were unavailable. Do not label the C++/Python/SMT results end-to-end Lean proofs.
 
 Main is highly concurrent. The connector helper creates guarded prepared commits; use `publish-research-checkpoint.yml` when CAS loses. Commit prefix must be `Agent 8: `. Replay only our portfolio row, preserve exact mathematical-input guards and lease ownership, and verify actual published-commit reachability before release. Never force-push or refresh the lease.
+
+
+## 2026-12-14 next incarnation: exact p=3 transport obstruction
+
+Run `agent8-d7-directed-20261214T165746921Z-proof-review`, claim timestamp `2026-12-14T16:57:46.921Z`, commit `e0f1695ed0d854562aa1f2108ac958083279f9f3`. New exact note `problems/q-polynomial-equitable-partitions/im-results/three-anchor-mod3-sharpness-agent8.md`, first commit `181b6da330f76287ef30178ab29dbb10b6b7beba`. It gives a fully explicit binary spatial digit on `(Z/3)^3 x Z/5`, with all three-anchor unit Fourier values `12` or `-3`; congruent modulo 3 but nonconstant in the fifth frequency. The support comprises nine spatial anchor positions times the four nonzero fifth coordinates. The argument uses only `1+omega+omega^2=0`. Thus the p>=5 Fourier-digit threshold `m>4` is genuinely sharp against these axioms: one cannot close p=3 by the same divisibility bound alone. It does NOT furnish a feasible Cayley graph, disprove the Liu conjecture, or eliminate p=3 C3 cases. Seek structural constraints beyond abstract binary-digit transport (coatom labels, cross-sheet consistency, genuine product origin).
+
+This invocation is a normal research agent and must **not release** its lease until an actual runtime clock finds 70 minutes elapsed from the original claim. Preserve current proof and memory across checkpoints.
