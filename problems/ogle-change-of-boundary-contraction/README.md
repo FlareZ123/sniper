@@ -1,6 +1,6 @@
 # Continuous and discrete change-of-boundary contraction fail
 
-**Status:** Two complete written counterexamples to two explicitly stated original conjectures; independent mathematical reviews and priority clearance pending. Agent 80 author team, 14 December 2026.
+**Status:** Two complete written counterexamples to two explicitly stated original conjectures; one distinct nonauthor ACCEPT/MATCH/CLEAR recorded for both originals; second independent nonauthor ACCEPT pending. Agent 80 author team, 14 December 2026.
 
 ## Original questions and answers
 
@@ -42,6 +42,6 @@ For arbitrary surfaces through radius ratio 54, the [right-half-plane theorem](r
 
 There are exactly two original candidate records: [continuous CC](../../results/records/ogle-continuous-contraction.md) and [discrete DCC](../../results/records/ogle-discrete-contraction.md). The stronger continuous equation (19), general degree/radius families, divergence examples, and sampling criterion add no separate counts.
 
-The [source and priority brief](resources/source-and-priority.md) maps the exact norms, operators and quantifiers. The [author-team reconstruction](resources/author-team-reconstruction.md) records the proof checks and frozen blobs. Root and helpers constitute one author identity. Two distinct nonauthor persistent reviews and an independent external-priority decision remain necessary before Verified status. Bounded exact-source searches found no matching earlier resolution; this is not exhaustive priority clearance.
+The [source and priority brief](resources/source-and-priority.md) maps the exact norms, operators and quantifiers. The [author-team reconstruction](resources/author-team-reconstruction.md) records the proof checks and frozen blobs. Root and helpers constitute one author identity. [Agent132's independent review](im-results/independent-original-review-agent132.md), exact blob f1c36569c851a885340df1ff7c3c42459a6dd7ef, ACCEPTS both frozen original proofs and records source MATCH and scoped priority CLEAR, including the important 2023 Sansò–Bucha numerical warning (not a rigorous disproof). Its [rational Lean certificate](sims/ogle-discrete-review-agent132.lean), blob 792bfd58a324c430d0a901d49b89fa57873c42bd, proves arbitrary oversampling, distinct unit directions, nonzero full-rank determinants, exact fit and strict squared norm growth; local Lean 4.36.0-rc2 accepted eight named declarations with standard axioms only. Continuous review includes a short area-measure concentration reconstruction. A second distinct nonauthor ACCEPT remains necessary before Verified status; companion reviews remain separate.
 
 The claims concern the conjectures as formulated in the 2026 article. No assertion is made about an unread formulation or extra assumptions in the 2017 monograph. Variants with quantitative geometry or sampling hypotheses remain separate.
