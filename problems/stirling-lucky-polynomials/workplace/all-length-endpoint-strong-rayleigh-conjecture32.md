@@ -32,6 +32,7 @@ For an empty starting state, the first insertion is deterministically lucky, so 
 The reproducible experiment is [endpoint_fiber_stability_experiment32.py](../sims/endpoint_fiber_stability_experiment32.py):
 - r=3: all Rayleigh differences are checked exactly for nonnegativity on the full real line, for parent orders through 6.
 - r=4: Rayleigh differences are sampled on a finite grid, for parent orders through 5. This is exploratory only and cannot certify real stability.
+- r=5: pairwise conditional covariances are checked exactly, for parent orders through 4. Pairwise negative correlation is necessary but not sufficient for strong Rayleigh stability.
 
 No counterexample was found in these ranges. Finite tests are not proof.
 
