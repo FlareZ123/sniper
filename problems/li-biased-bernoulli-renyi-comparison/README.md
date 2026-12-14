@@ -64,7 +64,7 @@ The previous three-coordinate arithmetic-matroid theorem extends to an **arbitra
 **Exact new block lemma.** In class (ii) the profile constants of the preceding stride-arithmetic-matroid theorem satisfy `gamma+eta<=1`. Denote `M=n+1`, `p_k=2^(-n) binom(n,k)` for `0<=k<=n` and zero otherwise, `B_n=max_k p_k`. If the stride in the two-point binary coordinate is at least two, every chain is a singleton, so `gamma+eta=M B_n^2<=1`. Otherwise its stride is one; let the other positive stride be `s`. For `s>=M` all chains are again singleton. For `1<=s<=M`, chain origins number `Pa=M+s` and each nontrivial chain has masses `p_k/2,p_(k+s)/2`. Therefore the exact sufficient inequality is
 
 `
-(M+s) max_(0<=k<M) [(p_k+p_(k+s))^2+max(p_k,p_(k+s))^2] <=4.      (13)
+(M+s) [max_(0<=k<M)(p_k+p_(k+s))^2+B_n^2] <=4.             (13)
 `
 
 **Uniform analytic bound.** Put `b_t=B_(2t)=binom(2t,t)/4^t` and `r_t=(2t+1)/(2t+2)`. Then `B_(2t+1)=B_(2t+2)=r_t b_t`, and induction gives `b_t^2<=1/(3t+1)` because
@@ -88,7 +88,7 @@ F(M,s):=(1+s/M)[(1+exp(-u))^2+1] <=16/3.                (14)
 N(M,s)=4M^3+M^2(28s^2-116s+28)+M(10s^4-76s^3+132s^2-76s+10)
        -6s^5+24s^4-36s^3+24s^2-6s >=0.
 `
-The [exact integer certificate](sims/two_coordinate_stride50.py) checks every one of the 499,224 integer pairs `24<=M<=999, 1<=s<=M` (the value is a finite rational implication, not numerical sampling). For `2<=M<=23`, the same script checks (13) exactly for every k,s via integer binomial coefficients. All cases passed. The unbounded region is proved by the preceding analytic inequalities, not extrapolated from the finite checks. Hence `gamma+eta<=1` for all positive strides.
+The [exact integer certificate](sims/two_coordinate_stride50.py) checks every one of the 499,224 integer pairs `24<=M<=999, 1<=s<=M` (the value is a finite rational implication, not numerical sampling). For `2<=M<=23`, the same script checks (13) exactly for the separate profile L1 and L-infinity maxima via integer binomial coefficients. All cases passed. The unbounded region is proved by the preceding analytic inequalities, not extrapolated from the finite checks. Hence `gamma+eta<=1` for all positive strides.
 
 Finally, the arithmetic-matroid sufficient criterion bounds its determinant-weighted row-basis polynomial by `prod_j(gamma_j+eta_j)<=1` because all nonzero primitive row-basis determinants are 1 under total unimodularity. The established threefold estimate covers class (i), and the new lemma covers class (ii). The global entropy statement follows. In particular **equal strides are not required**. The unrestricted short-class problem (two-coordinate blocks with both multiplicities >=2, and singleton nontrivial classes) remains open; indeed the coarse `gamma+eta` bound can exceed one for two multiplicities >=2. This theorem and executable certificate are author-level pending independent review and external novelty assessment; no original solution count is changed.
 
