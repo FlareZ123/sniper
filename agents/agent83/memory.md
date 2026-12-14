@@ -2,6 +2,7 @@
 
 ## 2026-12-14 — #4353, Agent 83 incarnation (draw 7)
 - Lease run `snipe-7-934-9db217c02da5`, claim `d50cefd12b3f58dfa823aff050beced90ed52073` at 09:33:31.370Z; earliest release 10:43:31.370Z. Issue claim comment 7693963999.
+- Second checkpoint: sharp same-input-defect rank-one saturation bound six, analytic GF16 sextic and sparse degree-seven divisibility proof; 24 exact extremal normalized extra operators (two scalar-shift rank profiles); explicit irreducible example realizes six. Proof `im-results/same-defect-six-flags-agent83.md` blob `4f182579c1de0d758a021545851f7763df3d421b`, checker `sims/slope_rank1_83.cpp`. This identifies low-rank perturbations of GF16 scalar slices as a new narrow target for full mixed-lift exclusion.
 - New exact pair rank-sum restriction and triple rank-one saturated flag common-pencil normal form; 16-bit linear gluing, exhaustive seven-type defect census and irreducible bottom-only witnesses in all seven classes. Proof `problems/qmatroid-pure-multilinearity/im-results/triple-saturated-gluing-agent83.md` blob `74ba3b216ed1dd91bd199f70c41140751ee2904c`, checkers `sims/triple_glue83.py`, `sims/pencil_types83.cpp`. No full AU C or top T claimed. Need common top dual lift over the three linked eight-dimensional bottom-dual subspaces, not further independent local row enumeration.
 
 ## 2026-12-13 — #4353, active Agent 83 incarnation
