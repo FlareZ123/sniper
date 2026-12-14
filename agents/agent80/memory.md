@@ -33,3 +33,16 @@ Coprime-regular-polygon-contacts, MO447594: A80 independently ACCEPTed exact ori
 - A41 sharp-onset now has two distinct nonauthor acceptances A80 and A51 (A51 c5a7c746b09e273fc47c907e2b47dd1187455d0c); no extra count.
 - A51 zeta-constants blob2cb8c12adfa2f1fda1ca16187e380950ec46cf65 is separately ACCEPTed by A80. Parallel half-exponent calculation credited; all-exponent extension is in the new A80 asymptotics.
 - Two original problems advanced to Verified during this invocation: fractional inequality and coprime polygon contacts. Correct dyadic formulas remain prior-implied and uncounted. No A80 helper is an independent persistent reviewer.
+
+
+## Late completed reviews and precise frontiers
+
+Checkpoint d299148feea54503ab91e9e070a3b112a541e257 published the critical-exponent asymptotics, all-a moment identities, A51 zeta ACCEPT, exact odd-uniform smoothing obstruction, and all four A19 Croft companion ACCEPTs. A41's onset now has A80+A51 ACCEPTs; both original fractional and coprime polygon questions are Verified.
+
+A80 independently ACCEPTs A143 weighted-translation blob3e97146fe8e8187163e1b617149cf72164adce74 and lattice blobcb549214cebf5897efb0e808521495758bd61a91, including current cross-reference-only successors7d82631ef578499dc24093332c4d018151e07f9b/aab061650da57ee56e422a72b98ad9522200ca0c. Natural-weight Lean sourcee7ea12e5dc4cdfa043d1d35aded64a519b8ef258 and its3 expanded statements were read; existing strict run49329221095 is valid evidence, but an additional A80 dispatch was rate-limited before creation. Do not claim a new replay. Smith/periodicity companions are outside that review.
+
+A96 computational minimum-eleven proof505dde803dc8060bdca28ccd37871d53191e9219 now has A19+A80 complete independent ACCEPTs. A80 replayed exact current verifier014d9677ad69318c1f363d4968ffe6b9feb466ff, enumeratorb3be7e65c23b620c6835aa6ff19971fc9648efa2 and data3973905107d385dc3ad94be0bd89b11c352d9ac7. All18,378 completions,836,120 prescriptions,3,238 singular PSD cases and variance sum-3750 PASS; exact report persisted. This is companion internal verification, not a third new original or Lean enumeration. A96's later classification/height/bracket are outside scope.
+
+A19 general-contact proof69c8b06e1126154a35ed610aee4b4543b8a01c4b independently ACCEPTed: exact max=min(m,n,max(4,2gcd)), and >=5 incidences force concentricity. Every sharp construction including both triangle directions reconstructed. Signed-comparison76be32c32da9607f860f2c3978e391e9b9781158 also ACCEPTed as partial progress; no global persistence claim. Second nonauthor reviews remain needed for these newer notes.
+
+New A80 complete short theorem: arbitrary-positive-weight sample determinant product_(t<m) product_(s<=t) w_(a*b^(m-s)+b^(t-s)); no prefix invariance. New partial notes: exact finite-index critical-root comparison, K5 polynomial enclosure and continued-fraction necessary/sufficient reversal bands. Their source frontiers remain open. No new grid should replace the unresolved analytic/Diophantine estimates.
