@@ -60,6 +60,35 @@ At \(k=16\) the bound is sharp.
 
 If a perfect matching attains \(U=120\), equality holds throughout the argument. Every flat then has multiplicity \(r_F\in\{0,1,4\}\), with exactly 120, 480, and 20 flats of those respective multiplicities. Every pair of matching edges occurs in exactly one of the 20 four-edge flats, so these blocks form a \(2\text{-}(16,4,1)\) design. The displayed sharp example additionally verifies five parallel classes, giving the affine-plane-of-order-four structure.
 
+## Exact extension to every odd board dimension
+
+The fixed-pairing bound has a sharp general form. In \(V=\mathbb F_2^m\), let
+\[
+N_m=2^{m-3}{m\brack3}_2,\qquad
+\lambda_m={m-1\brack2}_2,\qquad K=2^{m-1}.
+\]
+Here \(N_m\) is the number of affine 3-flats and \(\lambda_m\) is the number containing a fixed pair. For any partial matching of \(s\) edges, if \(U\) flats contain no complete matched edge, the same multiplicity argument gives
+\[
+4U+4\lambda_m s\ge4N_m+s(s-1).
+\]
+For a perfect matching this yields \(U\ge N_m-\lambda_mK+K(K-1)/4\).
+
+When \(m=2k+1\) is odd, this lower bound is attained. Regard \(H=\mathbb F_4^k\) as a \(2k\)-dimensional \(\mathbb F_2\)-space, choose \(\omega\in\mathbb F_4\) with \(\omega^2+\omega+1=0\), and let \(L(x)=\omega x\). For any \(c\in H\), the pairs
+\[
+\{(x,0),(\omega^2x+c,1)\},\qquad x\in H,
+\]
+form a perfect matching of \(V=H\times\mathbb F_2\). The 1-dimensional \(\mathbb F_4\)-subspaces \(S=\{0,v,\omega v,\omega^2v\}\) form a 2-spread of \(H\). Each coset \(x+S\) gives a special affine 3-flat consisting of the lower coset \(x+S\) and upper coset \(\omega^2x+c+S\); it contains exactly four matching edges. For any two distinct indices \(x,y\), the four endpoints sum to \((1+\omega^2)(x+y)=\omega(x+y)\ne0\), so they span a unique affine 3-flat, namely the special flat from the unique \(\mathbb F_4\)-line through \(x,y\). Consequently every pair of matching edges lies in exactly one special flat, and all other flats contain at most one edge.
+
+There are
+\[
+N_s=\frac{4^k-1}{3}\,4^{k-1}=\frac{K(K-1)}{12}
+\]
+special flats, each with four edges. With total incidence \(I=K\lambda_m\), the exact histogram is
+\[
+n_4=N_s,\quad n_1=I-4N_s,\quad n_0=N_m-I+3N_s,\quad n_2=n_3=0.
+\]
+Thus the minimum number of affine 3-flats avoiding a perfect matching is exactly \(N_m-\lambda_mK+K(K-1)/4\) for every odd \(m\ge3\). The lower bound also holds for even \(m\), but this construction does not address sharpness there. This is a theorem about fixed pairings, not the original strong game.
+
 ## What remains open
 
 - Determine whether the first player wins or the game is a draw in \((5,3)_2\); equivalently determine whether \(\tau(3,2)=T(3,2)=5\) or 6.
