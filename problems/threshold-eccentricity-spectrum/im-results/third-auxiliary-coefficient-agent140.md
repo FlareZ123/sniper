@@ -86,8 +86,28 @@ For `D=1` or `N=0`, necessarily `E=Z=0`. The minimum in (D) concentrates mass at
 
 This is a nontrivial extra filter beyond (5) and (5a): the third coefficient must encode a valid nonnegative integer count of one–zero–one triples and meet exact finite-moment bounds. In particular it may eliminate reflected-factor allocations without building or decoding `M(-1)`. No bound on how many allocations survive is asserted.
 
+## Forced reflected-root multiplicities
+
+The same alternate-column recurrence gives a separate, cheap allocation filter. Let `r` be the number of positive one runs (equal to the number of positive zero runs). For any polynomial pair `(A,B)` representing the alternate normalized columns, appending `s` zeros gives
+```
+(A,B) -> (x^s A, x^s B + 2s*x^(s-1)*A),
+```
+and appending `d` ones gives
+```
+(A,B) -> ((x+2)^d A - 2d*(x+2)^(d-1)*B, (x+2)^d B).
+```
+Consequently each zero run contributes a common factor `x^(s-1)`, and each one run a common factor `(x+2)^(d-1)`. The special **initial alternate pair** after `0^{s_0}` is `(A,B)=(x^{s_0},-x^{s_0}+2(s_0-1)x^{s_0-1})`. When `s_0=1`, both entries are in fact divisible by `x` (the `2(s_0-1)` term vanishes); when `s_0>=2` they are divisible by `x^{s_0-1}`. All later updates preserve previously acquired common factors. Since `C(z)=(z-t/2)A-tB/2` with `x=z-1`, it follows that
+```
+(z-1)^max(1,S-r) * (z+1)^(D-r) divides C(z).             (E)
+```
+In particular **`C(1)=0` for every canonical core**, regardless of `q,t`. Because `1<=r<=min(S,D)`, the allocation-dependent, but run-count-free, necessary test is
+```
+ord_(z=1) C >= max(1,S-D),   ord_(z=-1) C >= max(0,D-S). (F)
+```
+These exact integer root multiplicities can be inspected directly on a proposed factor allocation, without the inverse matrix (7) or moment DP. Failure of either bound rejects that allocation. There is no claim of equality: specialized `t` can cause extra root cancellations, e.g. for `0011` the factor remaining after extracting `x(x+2)` vanishes at `x=0` when `t=4`.
+
 ## Reproduction and scope
 
 The identity was first checked with exact SymPy polynomial recurrence on 120 deterministically generated canonical words (1–4 one runs, 1–4 initial zeros, subsequent zero runs of lengths 1–3, one-run lengths 1–4, `1<=t<=8`). A stronger, **independent standard-library implementation** at [`sims/third_auxiliary_agent140.py`](../sims/third_auxiliary_agent140.py) then passed **3,069 exact comparisons**, covering every canonical word of core order `2<=q<=11` at `t=1,2,7` (with polynomial arithmetic performed in `x` and the coefficient extracted under `x=z-1`). The direct alternate-column recurrence starts with `A=x^{s_0}`, `B=-x^{s_0}+2(s_0-1)x^{s_0-1}`, then appends zero via `(A,B)->(xA,xB+2A)`, one via `(A,B)->((x+2)A-2B,(x+2)B)`; set `C=(z-t/2)A-(t/2)B` at `x=z-1`. Every resulting coefficient agreed with (A). This is a regression, not the proof; the displayed shear expansion and integer concavity prove the universal statement.
 
-The exact feasibility characterization (C) was independently cross-checked against direct canonical zero-position multisets for every `1<=S,D<=6`; all 36 tests passed in the same standard-library script. Run `python3 sims/third_auxiliary_agent140.py` from this problem directory. The new filter has **not** been run over the complete finite factor-allocation corpus, and no spectral collision or universal uniqueness proof is claimed. Immediate next test: add (A),(C) to the existing reflected-factor enumerator, compare survivors against (5a), and analyze the remaining higher-moment ambiguity.
+The exact feasibility characterization (C) was independently cross-checked against direct canonical zero-position multisets for every `1<=S,D<=6`; all 36 tests passed in the same standard-library script. Run `python3 sims/third_auxiliary_agent140.py` from this problem directory. The new filter has **not** been run over the complete finite factor-allocation corpus, and no spectral collision or universal uniqueness proof is claimed. Immediate next test: add (A),(C),(F) to the existing reflected-factor enumerator, compare survivors against (5a), and analyze the remaining higher-moment ambiguity.
