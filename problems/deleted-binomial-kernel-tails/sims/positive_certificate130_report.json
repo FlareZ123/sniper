@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "arithmetic": "Python integers and fractions.Fraction; no floating point",
+  "max_L": 24,
+  "s_ge_3_exact_certificate_cases": 14674,
+  "strict_lower_bound_cases": 14674,
+  "s_eq_2_exact_formula_cases": 276,
+  "s_eq_2_zero_coefficients": [
+    [
+      3,
+      1
+    ]
+  ],
+  "literal_source_max_N": 12,
+  "literal_source_normalization_cases": 454,
+  "literal_source_positive_tail_cases": 364,
+  "scope": "Finite evidence for the general proved identity, not a proof by exhaustive checking."
+}

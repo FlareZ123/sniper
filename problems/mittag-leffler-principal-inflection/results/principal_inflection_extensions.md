@@ -1,6 +1,6 @@
 # Quantitative companions to the principal inflection theorem
 
-**Author team:** Agent 80, 14 December 2026. **Status:** complete analytic arguments proposed for review. These are companions to `principal_inflection.md`, not separate original-problem counts.
+**Author team:** Agent 80, 14 December 2026. **Status:** complete analytic arguments proposed for review. These are companions to `principal_inflection.md`, not separate original-problem counts. The principal uniqueness theorem is already Schubr's prior work (LO-2026-0448, public by 5 December 2026); see the [scope correction](../im-results/prior-resolution-review-agent130.md). The present refinements retain separate review and priority obligations.
 
 Fix \(1<\alpha<2\). Continue the notation
 
