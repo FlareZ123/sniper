@@ -193,3 +193,25 @@ Caution: these are **single-rank** capacity inequalities. Outputs from neighbori
 
 
 The ratio identities follow by double counting incidences of subsets: count pairs ((T,S)) with (|T|=A-1), (|S|=A), (T\subset S\subseteq[k]). Counting by (S) gives (A\binom{k}{A}); counting by (T) gives ((k-A+1)\binom{k}{A-1}). The second identity follows by counting inclusions from (A)-subsets to ((A+1))-subsets. Thus the exact capacity thresholds require no asymptotics.
+
+## Small UD example: one carry resolves a prefix conflict
+
+Let
+[
+  C=\{ab,\ ba,\ abb\}.
+]
+This is UD. Its Sardinas--Patterson residual sequence is
+[
+  R_1=\{b\},\quad R_2=\{a\},\quad
+  R_3=\{b,bb\},\quad R_4=\{a\},
+]
+after which (R_3,R_4) alternate forever; the empty word never occurs.
+
+The source is not prefix-free because (ab\prec abb). Its per-length weights are (W_2=2+2=4) and (W_3=2). The rank-1 pair at length 2 makes one upward carry (2+2\mapsto4), giving the prefix code
+[
+  P=\{aa,\ abb\}.
+]
+Indeed (aa) and (abb) are prefix-incomparable, and their weights are (4) at length 2 and (2) at length 3. Thus (|P|=2<3=|C|). In this example the one source carry exactly removes the length-2 duplication that obstructed the longer word.
+
+This is only a small illustrative instance, but it supports the canonical-normal-form viewpoint: same-depth carries can create the rank capacity needed to resolve cross-depth prefix conflicts.
+
