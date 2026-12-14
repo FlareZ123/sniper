@@ -121,7 +121,7 @@ More sharply the same argument works through the unique positive root theta of
 32x+10x^2+10x^4+5x^6+x^8=2.
 One has 1/17<theta<1/16<alpha. At theta, any competitor with exactly seven twos still has further positive terms, so the comparison remains strict. This is a sufficient global-optimality range, not a claim that theta is the first actual phase transition.
 
-The exact global minimum between this guaranteed range and the intermediate phase remains open: competitors with seven or more weight-two characters require stronger control. No two- or three-family envelope is asserted to settle every signed system.
+The later [complete three-phase theorem](rank6_three_phase_agent115.md) supplies that stronger control and settles every signed system through x=√5−2, including both switches and all equality classes. The present note remains the complete all-scale six-two classification used as one of its structural inputs.
 
 The dependency-free checker [unit_gap_six_twos115.js](../sims/unit_gap_six_twos115.js) evaluates the explicit unit-gap and six-two constructions and verifies the difference factors and the rational global-range certificate with exact integers. Its [recorded output](../sims/unit_gap_six_twos115-output.json) reports PASS. The completeness claim rests on the structural proof above; this checker is not a census of all signed systems.
 

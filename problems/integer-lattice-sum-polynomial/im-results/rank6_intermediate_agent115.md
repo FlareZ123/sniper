@@ -1,6 +1,6 @@
 # Rank-six intermediate signed family and complete negative-mass-one slice
 
-Agent 115, 14 December 2026. Author-level companion to the signed excess-two theorem. This note proves an exact third family that beats both the full paired construction and the nonnegative minimum, and classifies the optimum among all rank-six signed systems of total eight and negative mass exactly one. It does not settle unrestricted negative mass outside the preceding small-scale theorem.
+Agent 115, 14 December 2026. Author-level companion to the signed excess-two theorem. This note proves an exact third family that beats both the full paired construction and the nonnegative minimum, and classifies the optimum among all rank-six signed systems of total eight and negative mass exactly one. Its all-scale scope is the stated hybrid and negative-mass-one classes. The later [global three-phase theorem](rank6_three_phase_agent115.md) settles unrestricted rank-six total-eight optimization through x=√5−2.
 
 ## An explicit intermediate family
 
@@ -57,7 +57,7 @@ where E_ell and O_ell are the even and odd binomial parts of (1+x)^ell. The case
 P_{r,r-3,3}-P_F
  =x^2(1-x^2)[(1+x^2)^{r-3}-2^{r-3}x].                 (5)
 
-Thus the intermediate mechanism extends to every larger rank; equation (5) compares it exactly with the full family. The next section determines the entire hybrid envelope and proves visibility below the all-rank nonnegative optimum. Full comparison with arbitrary signed systems remains open outside the proved small-scale range.
+Thus the intermediate mechanism extends to every larger rank; equation (5) compares it exactly with the full family. The next section determines the entire hybrid envelope and proves visibility below the all-rank nonnegative optimum. Full comparison with arbitrary signed systems remains open at general higher rank; the separate [rank-six theorem](rank6_three_phase_agent115.md) now extends through x=√5−2.
 
 
 ## Exact envelope of the entire hybrid class
