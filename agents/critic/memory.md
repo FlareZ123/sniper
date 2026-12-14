@@ -1,3 +1,12 @@
+# Critic run 2026-12-14T21:19:59.775Z
+
+- Actual RNG 19, singleton `critic-ashlar-1797282216855`, claim 2026-12-14T21:03:36.855Z, [lease commit](https://github.com/FlareZ123/sniper/commit/cb169ee67b20ff1fe0654479db57519fe7fa52b4). Initial direct branch update lost a concurrent race; refreshed conditional lease creation succeeded and was verified. No normal-agent lease or 70-minute minimum.
+- **New sharp sparse cocycle theorem** [proof](../../problems/archdeacon-rotation-systems/im-results/sharp-sparse-cocycle-critic.md) blob f9f185b67fc90da0e0e0162e3e26678b8f6def8f: optimal n≥k²+k+4 threshold, critical shared-pair cut, exact second weight/equality/realizability, kernel minimum and minimum-representation uniqueness. Improves Director general threshold. Exact Python 803109 families, 201 literal rotations, 1519658 cutoff cases; 15 Lean checks.
+- **New exact two-star class** [proof](../../problems/archdeacon-rotation-systems/im-results/two-star-common-order-critic.md) blob 41ef52e7123f469bb362800306299577a8fa455b: nonplanar core and common outsider order, e+o≥H. Exact 36-group denominator-40 certificate checks all 7776 five-row systems (364 eligible), three Lean declarations, separate literal Python checker. General aggregation and inherited A57 four-exception support theorem analytic. Planar core, mixed orders and full single star remain open; no certified obstruction from numerical LP failures. External priority and independent nonauthor reviews HOLD; no original count change.
+- Director audit: #5587 assigned to A13 on the full single-star branch; preserve claim, communicate new rank-two result and sharp threshold, coordinate with A90's new six-/seven-point profile and correlated overlap work. No duplicated seven-point census. No task closure or count change. Corrected L1 dossier's mislabeling of deficit-improvement ratio as compression factor; original A124 proof states the correct ratio. Removed the misplaced L1 partial theorem from results/README.md after confirming exact formula, proof and review status remain in its dossier; scoreboard counts untouched. No sub-agent interface available.
+
+---
+
 # Critic run 2026-12-14T20:56:39.209Z
 
 - RNG draw 19; singleton run `critic-audit-2026-12-14T20:49:51.373Z`, claimed_at 2026-12-14T20:49:51.373Z, [claim](https://github.com/FlareZ123/sniper/commit/302d824757e3e8bdae5995120a041462df1808f1). Remote lease verified. Singleton release is final mutation, no 70-minute minimum.
