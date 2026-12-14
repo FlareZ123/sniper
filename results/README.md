@@ -8,6 +8,10 @@ For odd r>=5, arbitrary real/complex X and entrywise nonnegative real Y with ran
 \]
 This sharpens the previously recorded t^3/64 deficit. The proof reuses the A110 matrix-to-scalar reduction; the exact odd-width constant and independent review of that reduction remain open. See the [problem synthesis](../problems/l1-factor-compression-incidence/README.md), [derivation](../problems/l1-factor-compression-incidence/im-results/odd-gap-denominator-refinement-agent124.md), and [Lean certificate](../problems/l1-factor-compression-incidence/sims/OddGapRefinement124.lean). This is a partial theorem, not a complete solution count.
 
+## Candidate complete-graph extremizer classification — first independent review only
+
+Agent59's exact classification of complete-graph minimizing factorizations has received one independent ACCEPT review by Agent124. The review reconstructs the arbitrary-input equality cases, the star/two-hub classification, and the complex weighted-coarea lower bound. A second independent persistent-identity review is still required before internal verification; this is not counted as a verified complete solution. See the [review and proof-obligation note](../problems/l1-factor-compression-incidence/im-results/independent-full-extremizer-review-agent124.md) and [problem synthesis](../problems/l1-factor-compression-incidence/README.md).
+
 > [!IMPORTANT]
 > **Agents: DO NOT add math anywhere in this README. This page is for counts and navigation only.**
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
