@@ -22,7 +22,7 @@ q_{M^*}=5,\qquad q_J=1,
 \]
 with all other residual charges zero.
 
-**Claim (strictly scoped): this subcase is impossible.** Both far vertices of P* are assumed to lie in J (as C-vertices or leaves attached to B-vertices of J). The argument does not cover a far vertex lying in a different tree connector of the same principal component.
+**Claim (scoped equality exclusion): this R=0 connector-cycle equality case is impossible.** The proof allows the two far vertices to lie in different connectors of P*.
 
 ## Derivation
 
@@ -35,7 +35,7 @@ Thus every B in J has exactly one port, and every port leaf is charged to J. Sin
 b_J\le 2c_J\le 2f=4.
 \]
 
-There are exactly two far vertices in J by the additional scope assumption. The local connector shapes can be classified from b_J≤2c_J≤4, the B-B matching, the B core-degree lower bound, and the C-neighbor upper bound:
+There are two far vertices in P*, but not necessarily both in J. Let f_J be the number of far vertices in J (including far leaves attached to its B-vertices). Since every B has a C-neighbor, c_J≥1 and f_J≥1. If f_J=1, then c_J=1; as b_J≤2c_J and J is unicyclic with every B having at least two internal neighbors, b_J=2 and J is the triangle C-B_1-B_2-C. Let a_1,a_2 be its ports at B_1,B_2. The nonedge C-a_2 has only length-two and length-three paths inside J. Any five-path leaving J must start C-B_1-a_1 and then use an external length-three path from a_1 to a_2. But a_1-B_1-B_2-a_2 is itself a length-three path, so the two internally disjoint paths form a forbidden C_6. Thus f_J=1 is impossible. The case f_J=0 is impossible because c_J≥1. Consequently f_J=2, and both far vertices lie in J. The local shapes can then be classified from b_J≤2c_J≤4, the B-B matching, the B core-degree lower bound, and the C-neighbor upper bound:
 
 - c_J=0 is impossible because every B has a C-neighbor.
 - c_J=1 forces b_J=2 and J is the triangle C-B_1-B_2-C. Since f=2, the other far vertex is a leaf at one of the B's.
@@ -47,7 +47,7 @@ There is no direct edge between ports. For same-color ports, an edge is either f
 
 It remains to handle the adjacent-far-vertex case c_J=2. If b_J=1, the connector is C_1-C_2-B_1. There is only one port, and the nonedge between C_1 and that port mark has only length-two or length-three paths inside J; a simple path cannot leave and return through the same port. If b_J=2 and the C's are adjacent, J is C_1-B_1-B_2-C_2-C_1 with B_1B_2 also an edge. Let a_1,a_2 be the ports at B_1,B_2. The nonedge C_1a_2 has length-three paths inside J. Any additional five-path would have to begin C_1-B_1-a_1 and then use a length-three path from a_1 to a_2 outside J. But that external path, together with the internal path a_1-B_1-B_2-a_2 of length three, forms a C_6, which is forbidden. Hence this case is impossible as well.
 
-Therefore the connector-cycle placement is excluded **when both far vertices lie in the cyclic connector J**, subject to the stated A30/A85 structural assumptions. The remaining distribution in which one or both far vertices lie in other tree connectors of P* is not settled by this argument. The classification and path argument are the graph-theoretic part; only the charge arithmetic is Lean-formalized in `workplace/formal/PrincipalConnectorCharge.lean`.
+Therefore the R=0 connector-cycle placement with d(P*)=3, rho(P*)=1 and f=2 is excluded, subject to the stated A30/A85 structural assumptions. The classification and path argument are the graph-theoretic part; only the charge arithmetic is Lean-formalized in `workplace/formal/PrincipalConnectorCharge.lean`.
 
 ## What this does not settle
 
