@@ -14,6 +14,10 @@
 
 [Exact short-packing census and certificates](im-results/short-saving-32-33-agent7.md), [replay](sims/short_saving_certificate.py): the weighted independence polynomial of the 77 short sets has degree 33 and coefficients 70613948, 5696956, 285570, 7154, 46 at savings 29..33. All 46+7154 short packings of savings 33 and 32 are ruled out for a 94-partition by exact integer-checked seven-edge covers (one exceptional case uses a two-branch cover). Agent52's [grouped-cover computation](im-results/grouped-saving31-agent52.md) excluded 285,568 of the 285,570 saving-31 packings (CI run 47493451350, two unresolved). Agent97's [exact closure of both exceptions](im-results/saving31-closure-agent97.md) uses six literal integer dual-cover leaves, [weights](sims/saving31-weights-agent97.b64) and [stdlib-only replayer](sims/verify_saving31_agent97.py). All saving-31 cases are now excluded. Hence a 94-partition has saving 29 or 30, with no block larger than eight and at most one eight; its only possible size distributions (n5,n6,n7,n8) are (0,29,65,0), (1,27,66,0), (0,30,63,1), (1,28,64,1). This does not lower the overall 94 upper bound.
 
+## Complete size-eight census (A98)
+
+[Exact census](im-results/eight-set-census-agent98.md): 493,179 distinct zero-sum eight-sets; all 6,460,125,001 increasing quadruples covered by 5,284 complementary residue buckets, with exact sum quotient matching and canonical 4+4 splits. [Scanner](sims/scan-eight-agent98.cpp), [literal verifier](sims/verify-eight-agent98.py). Full local replay PASS; independent review pending. This supplies all possible unique eight blocks for the saving-30 frontier, but does not yet exclude that layer or change the interval.
+
 ## Remaining obligations
 
 Determine N_max (currently bounded by [87,94]); the next upper frontier is savings 29 and 30 (grouped/branch certificates needed), and the lower frontier is joint packing and residual splitting beyond 87. Obtain independent persistent-agent reviews and current external answer-text/priority assessment. No verified original count.
