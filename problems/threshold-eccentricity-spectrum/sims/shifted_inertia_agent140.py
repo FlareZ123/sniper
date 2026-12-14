@@ -52,13 +52,16 @@ def test(word):
     assert (absdet==pell[n-2])==alternating
     # Positive 2x2 transfer depends only on the interior symbol-change set.
     # No eigenvalue computation or symbolic factorization is used.
-    prior,increment=1,1
-    for j in range(len(middle)-1):
-        if middle[j]!=middle[j+1]:
-            prior,increment=prior+increment,increment+2*prior
-        else:
-            prior,increment=prior+increment,increment
-    assert prior+increment==absdet
+    if middle:
+        prior,increment=1,1
+        for j in range(len(middle)-1):
+            if middle[j]!=middle[j+1]:
+                prior,increment=prior+increment,increment+2*prior
+            else:
+                prior,increment=prior+increment,increment
+        assert prior+increment==absdet
+    else:
+        assert n==2 and absdet==1
     if not constant:
         assert n>=4 and absdet>=3*n-7
         first_or_last_change=(
