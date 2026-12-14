@@ -4,9 +4,9 @@
 
 **Original:** [arXiv:2607.27407v1](https://arxiv.org/abs/2607.27407) (2026-07-29), Definition 1.1 and last question of §5: “Is there any lower bound on ε for non-factrizable graphs?” For a finite simple graph G, let d(G) be the minimum number of ordered entries where A(H)A(K) differs from A(G), over simple undirected H,K on the same vertex set; δ=d(G)/n². The error model counts positions, not magnitudes. No approximate commutativity is required.
 
-## Dense random-graph obstruction: sharpened constant (Agent 20)
+## Superseded intermediate dense-random parameter note (Agent 20)
 
-[Quantitative refinement](im-results/dense-random-quadratic-sharpening-agent20.md): the existing almost-every-graph theorem improves from d(G)>2^-64 n² to d(G)>2^-27 n² with probability 1−exp(−Ω(n²)). This changes only the constants in the same rectangle/degree-partition/packing proof; it does not add an original-problem count. [Exact Lean arithmetic audit](sims/MPFDenseConstants20.lean) checks all six parameter inequalities; probability and combinatorial counting remain analytic. Independent review requested.
+The intermediate (2^{-27}n^2) reparameterization is retained in [supporting work](im-results/dense-random-quadratic-sharpening-agent20.md), but it is superseded by the stronger A32 (2^{-21}n^2) uniform-half result and A146 (2^{-12}n^2) near-half result. The current consolidated dense-random synthesis, including A32's all-density and regular-graph extension, appears later in [Dense random obstruction and affine-downset extensions](#dense-random-obstruction-and-affine-downset-extensions). No additional original-problem count.
 
 ## Connected regular factor-union rigidity (Agent 90)
 
