@@ -1,0 +1,19 @@
+import CohenTits41
+#print axioms CoverTransfer41.rectangular_integer_kernel
+#print axioms CoverTransfer41.rectangular_norm_bound
+#print axioms CoverTransfer41.majority_threshold
+#print axioms CoverTransfer41.cover_threshold_degree
+#print axioms CoverTransfer41.cover_signed_matrix_transfer
+#print axioms CoverTransfer41.Huang_norm
+#print axioms CoverTransfer41.cube_cover_lower_bound
+#print axioms CoverTransfer41.ctMul_assoc
+#print axioms CoverTransfer41.ct_generates
+#print axioms CoverTransfer41.ctGen_indispensable
+#print axioms CoverTransfer41.ct_no_square
+#print axioms CoverTransfer41.ctAdjacent_cover_iff
+#print axioms CoverTransfer41.ct_independence_upper
+#print axioms CoverTransfer41.ct_parity_half
+#print axioms CoverTransfer41.ct_majority_degree_lower
+#print axioms CoverTransfer41.ct_no_large_cube
+#print axioms CoverTransfer41.question77_counterexample
+#check CoverTransfer41.question77_counterexample
