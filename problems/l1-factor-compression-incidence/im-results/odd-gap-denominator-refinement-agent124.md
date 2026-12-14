@@ -137,7 +137,7 @@ because C_r-1=D0>=7/25>epsilon; A110's zero-term case is unchanged. The beta bou
 
 ## Lean check and scope
 
-The file sims/OddGapRefinement124.lean checks the auxiliary polynomial positivity, the cross-multiplied D/K bounds for r=5 and odd r>=7, their scaled beta D<=6K forms, and the terminal strict-margin arithmetic with Lean 4.36.0-rc2 and --trust=0. The printed axiom reports contain only propext, Classical.choice, and Quot.sound. It does not formalize the full scalar pivot summation or A110's matrix-to-scalar reduction.
+The file sims/OddGapRefinement124.lean checks the exact D>=D0 and D0>=7/25 bounds, auxiliary polynomial positivity, the cross-multiplied D/K bounds for r=5 and odd r>=7, their scaled beta D<=6K forms, and the terminal strict-margin arithmetic with Lean 4.36.0-rc2 and --trust=0. The printed axiom reports contain only propext, Classical.choice, and Quot.sound. It does not formalize the full scalar pivot summation or A110's matrix-to-scalar reduction.
 
 ## Status
 
