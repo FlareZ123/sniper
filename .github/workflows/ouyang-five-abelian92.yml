@@ -1,0 +1,129 @@
+name: Ouyang five-label abelian minimum exact sweep (Agent 92)
+on:
+  workflow_dispatch:
+    inputs:
+      lo:
+        description: First group order
+        required: true
+        default: "72"
+      hi:
+        description: Last group order
+        required: true
+        default: "80"
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/ouyang-unbounded-avoiding-set/sims
+      - run: |
+          set -euo pipefail
+          SRC=problems/ouyang-unbounded-avoiding-set/sims/abelian5exact92.cpp
+          test "$(git hash-object "$SRC")" = 8ece70b08ae5ecfee4f6aa025ae689bf35a254f6
+          g++ -std=c++17 -O3 -march=native "$SRC" -o /tmp/five
+          /tmp/five census 51 80 > all.txt
+          echo '45bffc34cdf39c6cf0bc77707b56fca35f9d5821aa5c2da270efbed7008ba0f0  all.txt' | sha256sum -c -
+          test "$(wc -l < all.txt)" = 2302
+      - uses: actions/upload-artifact@v4
+        with:
+          name: five-abelian-census
+          path: all.txt
+          retention-days: 7
+  sweep:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 32
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/ouyang-unbounded-avoiding-set/sims
+      - uses: actions/download-artifact@v4
+        with:
+          name: five-abelian-census
+      - name: Exact sweep
+        env:
+          LO: ${{ inputs.lo }}
+          HI: ${{ inputs.hi }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          SRC=problems/ouyang-unbounded-avoiding-set/sims/abelian5exact92.cpp
+          test "$(git hash-object "$SRC")" = 8ece70b08ae5ecfee4f6aa025ae689bf35a254f6
+          g++ -std=c++17 -O3 -march=native "$SRC" -o /tmp/five
+          python - <<'PY'
+          import os, math, subprocess, concurrent.futures, json, re
+          from pathlib import Path
+          lo,hi,shard=map(int,(os.environ['LO'],os.environ['HI'],os.environ['SHARD']))
+          assert 51<=lo<=hi<=80
+          cases=[(i,r.split()) for i,r in enumerate(Path('all.txt').read_text().splitlines()) if lo<=math.prod(map(int,r.split()[0].split(',')))<=hi]
+          cases=cases[shard::64]
+          def solve(item):
+              i,r=item
+              p=subprocess.run(['/tmp/five',*r,'1000000000'],capture_output=True,text=True)
+              assert p.returncode in (0,1,3),(r,p.returncode,p.stderr)
+              m=re.fullmatch(r'(.*?) result=(UNSAT|SAT|UNKNOWN) nodes=(\d+) secs=(\S+)',p.stdout.splitlines()[0])
+              assert m and m[1]==' '.join(r) and p.returncode=={'UNSAT':0,'SAT':1,'UNKNOWN':3}[m[2]],p.stdout
+              return dict(i=i,case=r,status=m[2],nodes=int(m[3]),output=p.stdout)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
+              with open('results.jsonl','w') as f:
+                  for result in ex.map(solve,cases):
+                      f.write(json.dumps(result)+'\n');f.flush()
+                      print(result['i'],result['status'],result['nodes'],flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: five-abelian-shard-${{ matrix.shard }}
+          path: results.jsonl
+          retention-days: 7
+  aggregate:
+    needs: sweep
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: five-abelian-*
+          path: all
+      - name: Coverage and results
+        env:
+          LO: ${{ inputs.lo }}
+          HI: ${{ inputs.hi }}
+        run: |
+          python - <<'PY'
+          import json,math,os,collections,hashlib
+          from pathlib import Path
+          raw=Path('all/five-abelian-census/all.txt').read_bytes()
+          assert hashlib.sha256(raw).hexdigest()=='45bffc34cdf39c6cf0bc77707b56fca35f9d5821aa5c2da270efbed7008ba0f0'
+          lo,hi=map(int,(os.environ['LO'],os.environ['HI']))
+          expected={i:r.split() for i,r in enumerate(raw.decode().splitlines()) if lo<=math.prod(map(int,r.split()[0].split(',')))<=hi}
+          rows={}
+          for p in Path('all').glob('five-abelian-shard-*/results.jsonl'):
+              for line in p.read_text().splitlines():
+                  r=json.loads(line);i=r['i']
+                  assert i in expected and r['case']==expected[i] and i not in rows
+                  rows[i]=r
+          summary={}
+          for n in range(lo,hi+1):
+              ids=[i for i,r in expected.items() if math.prod(map(int,r[0].split(',')))==n]
+              count=collections.Counter(rows[i]['status'] if i in rows else 'MISSING' for i in ids)
+              summary[n]={'cases':len(ids),'status':dict(count),'nodes':sum(rows[i]['nodes'] for i in ids if i in rows)}
+              print('ORDER',n,summary[n])
+          Path('aggregate.json').write_text(json.dumps({'orders':summary,'results':[rows[i] for i in sorted(rows)]},indent=2))
+          print('COMPLETE COVERAGE:',len(rows),len(expected))
+          assert set(rows)==set(expected) and all(r['status']=='UNSAT' for r in rows.values()),'UNRESOLVED OR WITNESS'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: five-abelian-aggregate
+          path: aggregate.json
+          retention-days: 7
