@@ -104,3 +104,64 @@ has *second coordinate exactly one*, so lambda(v4-v3) being an integer vector fo
 Samanta's September 2026 manuscript proves simplex structure and homothetic Minkowski summands for **disjoint-clique** graphs (Theorem8.2 and Lemma8.3), and a different small indecomposable-polytope case in Section9 (Proposition9.6). The new six-vertex 4D join polytope, exact 20-row corner enclosure, triangle-connected geometry, and unit second-coordinate obstruction concern the **nonclique P3 component** and are not claimed to appear in the cited source. This is an author-level source comparison only; a broader current-literature priority search and independent proof reviews are required before promotion.
 
 The previous [finite-family certificates](p3-clique-family-order40-agent64.md) cover also a<3 and b<3 and are not subsumed by this theorem in those boundary cases. The separate [47-vertex exact certificate](k25-p3-k19-exact-f5-agent64.md) is now independently covered by this analytic theorem (25,19>=3); preserve its exact reproducibility without counting a separate solution. No claim is made for all disconnected cographs or all a,b>=1. The source original Conjecture9.2 remains open; no new verified original count.
+
+
+## Boundary completion: all positive a,b (not merely a,b>=3)
+
+**Strengthened theorem.** The same absolute-irreducibility conclusion holds for **every** pair of positive integers a,b>=1. The proof above handles a,b>=3. The remaining cases, up to swapping the two cliques, are (i) a∈{1,2}, b>=3 and (ii) exactly (a,b)=(1,1),(1,2),(2,2). We now establish both, using the same triangle-edge homothety lemma. The full statement is consequently
+**J_(K_a disjoint-union P3 disjoint-union K_b) is absolutely irreducible over C for all a,b>=1.**
+
+**For a=1 or 2, b>=3: exact seven-vertex polytopes.** Retain S=a+b, P=ab and the invertible real-linear coordinate transformation B=[(b,0,0,0),(S,P,0,0),(1,S,P,0),(0,1,S,P)] established above. Write the resulting coordinates as (X0,X1,U,V). The literal support contains the following seven profiles, indexed 0,...,6, with transformed coordinates:
+0=(0,0,0,0);
+1=(1,0,0,0);
+2=(-1,2,0,0) if a=1, or (0,1,0,0) if a=2;
+3=((a²-3a+1)/a²,(3a-1)/a²,1/a,0);
+4=(0,1,2,0);
+5=(0,1,2,1);
+6=(0,1,3,1).
+All seven arise by taking r=0 or r=a, s=0 or s=b, and one of the five P3 core types. More precisely vertex2 is selection (r,s,m,e)=(0,b,2,0) if a=1, and (a,b,0,0) if a=2; vertex3 is (0,b,3,1); vertices4,5,6 correspond to both clique parts fully selected with core (2,0),(2,1),(3,1). Vertex0 is empty; vertex1 is all b vertices of K_b.
+
+Their convex hull is full dimensional (basis determinant bP³>0), and its facets have the **following complete inequality descriptions**, all quantities understood in (X0,X1,U,V).
+
+Common to a=1 and a=2:
+V>=0; U-2V>=0; 2X1-U+V>=0; X1-V>=0; 1-X0-X1>=0.
+
+Additional facets for a=1:
+2X0+X1-V>=0; 3X0+2X1-U+V>=0.
+
+Additional facets for a=2:
+2X0+U-2V>=0; 8X0+2X1-U+V>=0; 5X0+X1-V>=0.
+
+For clarity, the complete facet vertex-index sets are, respectively:
+a=1:
+(0,1,2,3,4), (0,1,2,5), (0,1,4,6), (0,1,5,6), (0,2,3,5,6), (0,3,4,6), (1,2,3,4,5,6).
+a=2:
+(0,1,2,3,4), (0,1,2,5), (0,1,4,6), (0,1,5,6), (0,2,3,5), (0,3,4,6), (0,3,5,6), (1,2,3,4,5,6).
+The intersection rank of every indexed facet is three; these lists are obtained by solving the supporting hyperplane equations over the rationals, and are independent of b>=3.
+
+**Every literal exponent lies within these seven-vertex hulls.** The inverse coordinates of a general source exponent c are still
+V=c4/P, U=(c3-SV)/P, X1=(c2-SU-V)/P, X0=(c1-SX1-U)/b.
+For fixed core (m,e)∈{(0,0),(1,0),(2,0),(2,1),(3,1)}, each coordinate is bilinear in the choices (r,s). Thus it is enough to evaluate the 7 or 8 facet inequalities at the four choices (r,s)=(0,0),(a,0),(0,b),(a,b), for each of five core profiles. This is exactly 5×4×7=140 or 5×4×8=160 elementary inequalities. Substituting b=3+t with t>=0, reducing each rational function, and multiplying by its strictly positive denominator, all resulting numerators have **nonnegative integer coefficients in t**, so all inequalities hold for every integer b>=3. The complete symbolic verification is given by the deterministic [P3GeomCert64.py](../sims/P3GeomCert64.py), using exact SymPy rational arithmetic. The checker separately confirms its facet lists and triangle incidence; no sampled b or floating-point convex-hull inference is used for this all-parameter step.
+
+**Triangle-connected edges.** Intersect the explicit facet vertex sets above. For a=1 the resulting seven-vertex hull has 16 edges and 14 triangular 2-faces; for a=2 it has 17 edges and 17 triangular 2-faces. In each case all edges are contained in a triangular 2-face and the graph joining edges that lie in a common triangular face is connected. This is a finite exact rational face-incidence computation from the stated facets (replayed in the symbolic checker), so the homothetic Minkowski lemma already proved applies to both polytopes. The two vertices indexed4 and5 differ by the original exponent vector
+(0,1,S,P);
+thus any homothety λ with lattice vertices satisfies λ∈Z. Since nontrivial factors require 0<λ<1, both families are absolutely irreducible.
+
+**For the three exceptional small pairs.** The exact original-exponent Newton vertices, listed in order, are:
+
+(a,b)=(1,1):
+(0,0,0,0),(2,0,0,0),(3,1,0,0),(3,2,0,0),(4,4,1,0),(4,5,2,0),(4,6,4,1),(5,8,5,1).
+
+(a,b)=(1,2):
+(0,0,0,0),(2,0,0,0),(3,1,0,0),(4,4,0,0),(5,7,2,0),(5,8,4,0),(5,9,7,2),(6,12,9,2).
+
+(a,b)=(2,2):
+(0,0,0,0),(2,0,0,0),(3,1,0,0),(4,4,0,0),(5,7,2,0),(6,12,8,0),(6,13,12,4),(7,17,16,4).
+
+The deterministic rational checker enumerates **all literal exponent profiles** for each pair (11,16,19 distinct profiles respectively), constructs every hyperplane through four affinely independent proposed vertices and retains exactly the globally supporting facets, verifies every source exponent satisfies every facet inequality, checks the vertices are actual support exponents, and computes all triangular 2-faces and edges from intersections of those facets. The resulting exact incidence counts are:
+(1,1): 8 vertices, 10 facets, 21 edges, 21 triangular faces, one edge-triangle connected component;
+(1,2): 8 vertices, 10 facets, 21 edges, 21 triangular faces, one component;
+(2,2): 8 vertices, 12 facets, 22 edges, 25 triangular faces, one component.
+In each case there is a vertex with **second exponent coordinate 1**, whereas the origin is a vertex. Thus, for any putative nontrivial factor with homothetic Newton polytope λP (translation removed by constant coefficient as before), integer vertex coordinates would force λ∈Z. This contradiction proves absolute irreducibility for the three remaining cases.
+
+Therefore the original restricted family is **fully solved for all positive parameters**, unconditionally over C. This improves the former a,b>=3 analytic theorem, supersedes the finite order<=40 Q-only classification and the order47 Rabin instance as evidence of irreducibility (their exact certificates are retained as independent reproducible checks), and leaves the unrestricted original Conjecture 9.2 open. The new boundary verification relies on a transparent finite exact algebraic certificate, **not an end-to-end Lean kernel proof**. Before any claim of internal verification or priority, independent identities must review the facet lists, bilinear interpolation, triangle connectivity, lattice homothety, and source statement.
