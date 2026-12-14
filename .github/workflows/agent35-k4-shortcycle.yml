@@ -61,7 +61,8 @@ jobs:
           8e1ee89c0807457ead427f8cc6fcfff9dd696048 Frontier36-v1.tar.gz
           b589cfc9fa3a4fc67916351e456c4dd0477d380f Frontier36-v2.tar.gz
           PINS
-          cp "$src/frontier11.py" "$src/frontier35.py" "$src/strictprofiles35.py" .
+          cp "$src/frontier11.py" "$src/frontier35.py" "$src/strictprofiles35.py" "$src/StreamOverlap48.lean" .
+          test "$(git hash-object StreamOverlap48.lean)" = "2fbd8be7502f35437ff35f99219f5320571fafe0"
           test "$(git hash-object frontier11.py)" = "5e7e10b83263ff4b52b5bfc60d509cf79ccefc30"
           python strictprofiles35.py
           git hash-object frontier35.py strictprofiles35.py
@@ -71,9 +72,9 @@ jobs:
         run: |
           set -euo pipefail
           cd casework
-          lean --error=hasSorry -c Check127.c Check127.lean
-          leanc -O3 -o Check127 Check127.c
-          CADICAL="$(command -v cadical)" CHECK="$PWD/Check127" python run35.py "$SITES" --root result --workers 1 --limit "$LIMIT" --level "$LEVEL" --cases "$MASK"
+          lean --error=hasSorry -c StreamOverlap48.c StreamOverlap48.lean
+          leanc -O3 -o StreamOverlap48 StreamOverlap48.c
+          CADICAL="$(command -v cadical)" CHECK="$PWD/StreamOverlap48" python run35.py "$SITES" --root result --workers 1 --limit "$LIMIT" --level "$LEVEL" --cases "$MASK"
           cat "result/$SITES-$MASK/result.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve logs and manifest
         if: always()
