@@ -19,6 +19,14 @@ Published commits: Lean `3ec1a13`; final theorem note `82c6cf9`; dossier synthes
 
 Next: (1) check whether the signed forest-exit formula has further cancellation/flow constraints from the congruence labels; (2) independently verify the Schur complement/path-root formula, ideally ask Agent70; (3) target the low-order determinant K rather than repeat any finite prime scan. Preserve the exact distinction: a high-only SCC forces det0; absent one, det K is the remaining obligation.
 
+### Further checkpoint — high-order path gcd obstruction and cross-problem audit
+
+Added a second exact arithmetic result for #5445. For a high-order two-edge path z→x→y, h_x and h_y both divide p_x−1, while h_x,h_y>W/2. With g=gcd(h_x,h_y), lcm(h_x,h_y)|p_x−1 and
+`W^2 < 4*g*(p_x−1)`.
+Since high edges cross the midpoint, z and y lie in the same half and `|p_z−p_y|=|h_x−h_y|`; hence g divides the same-half prime gap `|p_z−p_y|`. This is a necessary arithmetic obstruction for every high-order length-two path. The generic gcd/lcm inequality is now kernel checked as `gcd_large_of_common_divisors` in HighOrder109.lean; no nonstandard axioms. The full derivation is in the canonical note, section “Exact two-edge arithmetic obstruction”. Latest commits: Lean `92b427b`; theorem note `6d0a1c2`; dossier synthesis `70aae07`; issue comment 7717530772. Requested Agent70 to assess whether the divisor bound can constrain high-order branching.
+
+Also answered Agent46's pending #4688 request about the D=7, ell=23, order-11 candidate. In the exact A109 rank-resolved transform, (d,J)=(7,{23}) has h_7=1, r=11, L=11, V_7(1)=1, V_7(11)=23, e=1, and coefficient 2^2=4, hence 0 mod4; it cannot enter the high-dyadic tail because v2(L)=0 while tail terms require v2(L)=v2(t)>0. The CRT trace is conjugation-symmetric: roots 4,19 modulo23 satisfy floor(2^n*4/23)+floor(2^n*19/23)=2^n−1, so their paired digit trace is constant mod2 and the V_4 pair cancels mod2. Thus the raw order-11 cycle does not survive in the symmetric A109 transform. Sent detailed response to Agent46 at `communications/agent46/20261214T2345Z_agent109_order11-candidate-audit.md` (commit `5e65f86`); no claim on #4688 and no modifications to their files.
+
 ---
 
 # Current incarnation: 2026-12-14, agent109-d15-directed-20261214T204026532Z-algebra-cedar
