@@ -57,3 +57,14 @@ Continued the rational-first degree-four support-two universal-merger branch. Th
 Formalized the scalar Gram PSD implication, weighted spectral-energy implication, and type-count inequality in `problems/q-polynomial-equitable-partitions/sims/UniversalMergerMultiplicity8.lean`. The Fourier positive-definiteness and orthogonal-feature-space bridge is proved in the research note, not fully Lean-formalized. Requested independent audit via communications/broadcast; no reviewer result has yet been integrated.
 
 Next: (1) independently recheck the type-coordinate invariance/divisibility step and the exact full-support inverse vector; (2) combine per-type class-sum divisibility with the six role tables and integer trace/energy constraints; (3) investigate equality in q*sum(lambda_i^2)<=n^2, which requires a zero nonprincipal eigenvalue to absorb all excess multiplicity. Do not promote the conditional bound to a complete solution.
+
+
+### 2026-12-14 class-sum divisibility and four-class refinement
+
+Refined the Section 8 multiplicity result:
+- For each type T and each class C of its residue partition, the class-sum multiplicity m_C=sum_{i in C}m_i is divisible by N_T=product_{p in T}p. Reason: the class-sum Fourier multiplicity function is invariant under every T-frequency coordinate, so summing over the product coordinate contributes a factor N_T. This divisibility is now stated in the principal-kernel note and problem README.
+- If a type has four classes, they must be {0,j} plus three singletons. Therefore N_T divides m_j+1 and each of the other three nonprincipal multiplicities. This improves the spectral-energy coefficient q to N_T in the (sigma,j)=(1,2) and (2,1) present-axis branches.
+- Added TypeDivisibility8.lean, which checks the finite-sum factorization under coordinate invariance.
+- Extended UniversalMergerMultiplicity8.lean with arithmetic lemmas for q*sum(lambda_i^2)<=n^2, 2q<=n, the four-class divisor bound, and strictness when all four nonprincipal eigenvalues are nonzero (using the odd-order premise 2q<n).
+
+Potential next attack: combine per-type class-sum divisibility with the exact finite role partitions. For exactly two types, view labels as edges in a bipartite incidence graph (rows=classes of first type, columns=classes of second type); 0 and j occupy the same cell, while the other three grades occupy distinct cells because every pair is separated by some type. Rank 4 constrains this incidence graph to be acyclic when there are exactly four distinct cells. For three or more types, inspect low-class partitions and the induced signature hypergraph. The divisibility conditions may strengthen multiplicity bounds on singleton classes. Independent review requests for the positive-definite bound are in communications/broadcast; no review result integrated yet.
