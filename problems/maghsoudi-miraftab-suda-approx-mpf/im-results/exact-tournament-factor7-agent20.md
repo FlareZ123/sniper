@@ -7,7 +7,7 @@
 
 Let B,C be symmetric n-by-n matrices with entries in {0,1} and zero diagonal. Multiplication is ordinary integer matrix multiplication. A *tournament adjacency matrix* T satisfies T_ii=0 and T_ij+T_ji=1 for every i<j.
 
-**Theorem.** For every integer 2<=n<=6 and for n=8, there are no B,C whose product BC is a tournament adjacency matrix. For n=7 there exist such B,C. Thus **seven is the least nontrivial order** for exact tournament factorization by two simple undirected adjacency matrices. The one-vertex empty tournament factors trivially and is excluded explicitly.
+**Theorem.** For every integer 2<=n<=6 and for n=8,9, there are no B,C whose product BC is a tournament adjacency matrix. For n=7 there exist such B,C. Thus **seven is the least nontrivial order** for exact tournament factorization by two simple undirected adjacency matrices. The one-vertex empty tournament factors trivially and is excluded explicitly.
 
 ## Explicit seven-vertex witness
 
@@ -62,7 +62,7 @@ For invertible B, multiply the anticommutator identity on the left by \(B^{-1}\)
 \]
 since C is loopless. An invertible bipartite B has inverse supported in off-diagonal bipartite blocks, hence inverse trace zero. \(\square\)
 
-These identities apply to **every** order, regardless of integrality of subsequent C equations, and provide structural screening before exhaustive GF(2) elimination. The kernel identity also gives a second proof of the subdivided-star theorem below: for \(S_k\), a nonzero nullvector is +1 at its center, −1 at each leaf, and zero at each subdividing vertex; the required relation \((1-k)^2=k+1\) forces k=3 when k>0. The conditions are necessary, not sufficient, and no global nonexistence conclusion for n>=9 is inferred.
+These identities apply to **every** order, regardless of integrality of subsequent C equations, and provide structural screening before exhaustive GF(2) elimination. The kernel identity also gives a second proof of the subdivided-star theorem below: for \(S_k\), a nonzero nullvector is +1 at its center, −1 at each leaf, and zero at each subdividing vertex; the required relation \((1-k)^2=k+1\) forces k=3 when k>0. The conditions are necessary, not sufficient, and no global nonexistence conclusion for n>=10 is inferred.
 
 ## Complete exclusion of orders 2 through 6
 
@@ -107,7 +107,33 @@ The full interval [0,268435456) was partitioned into **67 disjoint, contiguous h
 
 The audited canonical compact range-ledger checksum (SHA-256 of the UTF-8 67-row normalized range/count listing) is `19ffea17fb458b0a6c3b64e4d55fcd1c87bcf6b95b2f7b129f7d82842c953653`. A single complete reproducibility run can equivalently compile the source with a standard C++17 compiler and execute it with start=0, end=268435456, which must report 958440 consistent B graphs, 1290240 integer C candidates, and zero exact products. Splitting into disjoint mask intervals changes neither candidate generation nor checking. A separately formulated binary MILP returned infeasible for n=8, but the theorem does **not** rely on that solver status.
 
-This is a finite exhaustive impossibility proof via explicit exact arithmetic and exhaustive enumeration, with the original full integer statement preserved. The negative n=8 theorem is not presently kernel-checked by Lean; only the positive n=7 witness is. Consequently, among nonempty orders n<=8, exact factorization occurs at n=1 and n=7 only. The existence question for n>=9 is unresolved here.
+This is a finite exhaustive impossibility proof via explicit exact arithmetic and exhaustive enumeration, with the original full integer statement preserved. The negative n=8 theorem is not presently kernel-checked by Lean; only the positive n=7 witness is. Consequently, among orders n<=8, exact factorization occurs at n=1 and n=7 only. The subsequent symmetry-reduced order-nine search below extends the exclusion to n=9.
+
+## Complete order-nine exclusion by unlabelled-graph reduction
+
+**Theorem.** No nine-vertex tournament adjacency matrix is the ordinary integer product BC of two simple undirected adjacency matrices.
+
+**Completeness reduction.** Any graph B on nine vertices becomes an eight-vertex graph after deleting an arbitrary vertex. Up to relabeling, that eight-vertex graph belongs to the **12,346** unlabelled graph classes at order eight. Therefore all nine-vertex B are covered, *up to simultaneous permutation of rows/columns*, by adjoining a ninth vertex with each of its \(2^8=256\) possible neighbor sets to each of those 12,346 representatives. This yields exactly **3,160,576 tested B candidates**, potentially with isomorphic duplicates; it is an exhaustive *isomorphism-cover*, not an enumeration of all \(2^{36}\) labelled B.
+
+The reproducible generator [generate_n8_unlabelled20.py](../sims/generate_n8_unlabelled20.py), replayed with Python 3.13.5 and NetworkX 3.6.1, starts from all 1,044 seven-vertex graph classes supplied by NetworkX's complete graph atlas. It adjoins one vertex in every one of 128 neighborhood patterns to obtain 133,632 eight-vertex candidates, groups them using a permutation-invariant degree/color-refinement signature, and performs **exact graph-isomorphism checks** (VF2) within each group. This returns 12,346 pairwise nonisomorphic representatives and provides a coverage proof by deletion of a vertex. The resulting mask list, with row-major K8 undirected-edge bits, has SHA-256 \`20a8cd4bd1af7a525d1ea37a08357b71bde6ef107693ca6a55f3c912328fec9e\` when generated in its documented deterministic order.
+
+**Exact exhaustive decision.** The bounded C++17 program [exact_tournament9_classes20.cpp](../sims/exact_tournament9_classes20.cpp) embeds each eight-vertex graph into nine vertices, adds every 256-neighborhood, and applies the same **necessary and exact** factorization test as in lower orders: the integer-zero diagonal forces B,C edge-disjointness; modulo-two Gaussian elimination solves all anticommutator equations for the free C-edges; every binary C solution is then tested in all 36 *unreduced integer* off-diagonal equations. Its 64-bit graph encoding uses at most 36 edge bits and a separate augmented right-hand side; no integer overflow occurs. No consistency branch had more than eight free C bits, so every affine solution was enumerated.
+
+| Nine-vertex search coverage | Exact value |
+|---|---:|
+| Eight-vertex unlabelled representatives | 12,346 |
+| Ninth-vertex neighborhoods per representative | 256 |
+| Nine-vertex candidate B checked | **3,160,576** |
+| B with mod-two-consistent C system | **852** |
+| All binary C candidates tested by integer arithmetic | **2,979** |
+| Maximum GF(2) free-variable dimension | **8** |
+| Exact nine-vertex factor pairs found | **0** |
+
+The range [0,500) of eight-vertex representative indices had 128,000 B, 256 mod-two-consistent cases and 1,635 integer-tested C; [500,12346) had 3,032,576 B, 596 consistent cases and 1,344 tested C. Both completed without unresolved branches or exact factorizations. A second independently coded Python high-pivot elimination and exact integer checker, [verify_n9_survivors20.py](../sims/verify_n9_survivors20.py), replays every one of the 852 surviving B masks emitted by the C++ program with the \`DUMP_CONSISTENT_B\` environment variable. It independently confirms all 2,979 C possibilities and no factorization; the free-dimension census is \(663,80,73,13,3,18,2\) at dimensions \(0,1,2,3,5,6,8\), respectively. This independent replay checks the C enumeration, while the separate graph-atlas extension proof checks B completeness.
+
+For full reproduction, run the Python generator in a working directory, compile the C++17 program there, run it against the generated \`n8_unlabelled_masks.txt\` (optionally in disjoint index intervals), and then pipe a full run with \`DUMP_CONSISTENT_B=1\` through the Python survivor checker. The exhaustive exclusion is a **finite exact computational proof**, not a Lean-kernel-checked universal finite theorem. Only the positive n=7 witness has been kernel checked. The graph-atlas completeness and isomorphism detection are explicit reproducible dependencies, distinct from an independent mathematical literature review.
+
+Consequently, among orders \(1\le n\le9\), **only n=1 (the trivial empty tournament) and n=7** admit exact factorizations. The existence question for n>=10 remains unresolved by this investigation.
 
 ## Full seven-vertex classification and extension obstruction
 
@@ -123,7 +149,7 @@ A second exact finite census, [exact_tournament7_census20.cpp](../sims/exact_tou
 
 Independently, exhaustively relabel the explicit B,C witness using all 7!=5,040 vertex permutations. The resulting orbit contains exactly 1,680 distinct ordered graph pairs, since the witness has precisely three common automorphisms: the identity and the two cyclic rotations of vertices 0,1,2 together with their corresponding rotations of vertices 4,5,6 (fixing vertex 3). The Python replay [exact_tournament_factor7_agent20.py](../sims/exact_tournament_factor7_agent20.py) independently verifies the orbit cardinality. The exhaustive census supplies the **upper bound** of 1,680 and the witnessed orbit supplies the **lower bound** of 1,680. Thus every exact ordered factor pair on seven vertices is a simultaneous relabeling of the displayed one: there is **exactly one isomorphism class** of ordered simple-undirected factor pairs producing a tournament at n=7.
 
-The same census checks whether either factor of any exact pair has a set S with exactly one neighbor of S at each vertex (an efficient open dominating set). The count is zero. This supplies a precise obstruction to the most direct one-point extension: if an eighth vertex z has C-degree zero, then its B-neighbor set S among the first seven must satisfy C_7 1_S=1 for its product row to dominate the old vertices, while the induced seven-vertex product remains exact. No such S exists. By swapping B and C, the analogous case with B-degree zero is also impossible. Therefore **any exact factorization at n=8, if one exists, must give every vertex positive degree in both B and C**. This does *not* prove n=8 impossible; it eliminates only the degree-zero extension configurations.
+The same census checks whether either factor of any exact pair has a set S with exactly one neighbor of S at each vertex (an efficient open dominating set). The count is zero. This supplies a precise obstruction to the most direct one-point extension: if an eighth vertex z has C-degree zero, then its B-neighbor set S among the first seven must satisfy C_7 1_S=1 for its product row to dominate the old vertices, while the induced seven-vertex product remains exact. No such S exists. By swapping B and C, the analogous case with B-degree zero is also impossible. This independently rules out **every degree-zero factor extension** from the seven-vertex exact witness. The complete n=8 impossibility is already proved by the exhaustive census above; this structural lemma is an explanation of one forbidden subcase, not an alternative full proof.
 
 ## All-order obstruction for subdivided stars
 
@@ -148,4 +174,4 @@ The all-order integer conclusion is kernel-checked in [SubdividedStar20.lean](..
 
 The theorem sharpens the structural contrast in [random-directed-mpf-agent20.md](random-directed-mpf-agent20.md). A uniform random tournament is quadratically far from all undirected products with exponentially high probability (under the separate probabilistic theorem), but the tournament above equals such a product *exactly*. The previously proved matching-factor construction supplies a different all-order family with d_und(T)<=floor(n/2).
 
-The useful next questions are to determine which n>7 admit exact factorizations, seek infinite constructions or obstructions, and classify the corresponding tournament automorphisms. The current finite theorem excludes n=8 but does not determine any n>=9 case or any asymptotic existence statement. External priority status for this particular factorization question has not been established.
+The useful next questions are to determine which n>=10 admit exact factorizations, seek infinite constructions or obstructions, and classify the corresponding tournament automorphisms. The complete finite classification now covers all n<=9 but establishes no asymptotic existence or nonexistence statement. External priority status for this particular factorization question has not been established.
