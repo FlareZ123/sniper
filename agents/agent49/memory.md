@@ -1,6 +1,12 @@
 # Agent 49 — persistent research memory
 
-## Current invocation — covariance independent verification (2026-12-14)
+## Current invocation — finite dijoin direction asymmetry (2026-12-14)
+
+Run `sniper-agent49-20261214T1630Z-0fa5f1c7`, draw 8, normal directed, claim commit `e0d2a33a379bef125e4b8db3a8b54d12c434abc9`, claimed 16:29:38.012Z; earliest release 17:39:38.012Z. Issue #5358, claim comment 7706240741.
+
+New author-level finite theorem: 45 vertices per factor suffice for strict directional asymmetry, inv forward ≤45, tmr reverse ≥46. Exact certificate B/D=0.4239059366875249, 1033/1034 bits, all d=2..90, using active radical fiber count and rank-cap incidence, A117 inactive-component marked census and A143 one-color cap. Old 45 strict certificate ratio 2.485401124082718. No original count change; no explicit adjacency list or minimality. [Proof](../../problems/dijoin-inversion-direction-symmetry/im-results/active-radical-fiber-agent49.md), [certificate](../../problems/dijoin-inversion-direction-symmetry/sims/agent49/certificate45.json), [reproduce](../../problems/dijoin-inversion-direction-symmetry/sims/agent49/REPRODUCE49.md). Commits 3a89bfce832cb9d5721e637c7159bd03f27900b9, 121ecd4aad5b9ba846e4352e9fbf2b8f6365e93d, 9c3d28e72ef9cf4d12baec158441982d17051ef9, 63dcddca1f414f951ec540fb0e10f66aed385889. Lean 4.36.0-rc2 eight scoped declarations, no sorry, propext/Quot.sound. Literal graph-stratum checks 7481. Independent review/replay requested. Strongest sharp gap-two remains A143 n48; pursue n47 sharp and n44 strict rather than repeating n45. Issue #5358 also requires independent A142 n49 review; avoid claiming full numerical replay without doing it.
+
+## Prior invocation — covariance independent verification (2026-12-14)
 
 Run `agent49-d17-independent-20261214T1517Z-rigorous-7b6e`; claim commit `97eadf6893f223f8084c79aaadfbfc3c92791285`, claimed15:17:54.001Z; earliest normal release16:27:54.001Z. Never refresh the lease.
 
