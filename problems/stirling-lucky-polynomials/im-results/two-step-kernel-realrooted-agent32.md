@@ -93,7 +93,7 @@ For m<=5, B>=5 and C>=2; G is increasing in B and C, so
 Thus in all cases (DF+G\ge3m/8). Finally
 ((2m+1)(2m+3)\le15m^2), giving the claimed (1/(40m)) bound.
 
-For a process started at order zero and conditioned on its even-time skeleton, the expected within-skeleton variance is therefore at least
+For a process started at order zero, taking expectation over the random even-time skeleton, the expected conditional (within-skeleton) variance is therefore at least
 [
 \sum_{r=1}^{N-1}\frac{1}{80r}
 =\frac{H_{N-1}}{80}=\Omega(\log N),
