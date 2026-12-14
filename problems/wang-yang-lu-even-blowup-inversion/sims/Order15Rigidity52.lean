@@ -26,3 +26,18 @@ theorem order15_merger_profile
 
 #print axioms order15_rank_profile
 #print axioms order15_merger_profile
+
+theorem saturated_ratio_profile
+    (n rho q e delta s g a j t0 t1 p : Nat)
+    (hdef : rho = e + q) (hsat : e = 3*q)
+    (hdelta : q <= delta) (hs : 2*q <= s)
+    (hbudget : e = delta + s + g)
+    (ha1 : q <= a) (ha2 : a+q <= s)
+    (ha : a = j-t0) (hj : t0 <= j)
+    (hspan : p+t0+t1 = n+s-delta)
+    (hp : p <= n) (hcharge : j+t1 <= s) :
+    rho = 4*q ∧ delta = q ∧ s = 2*q ∧ g = 0 ∧
+      a = q ∧ j = t0+q ∧ p = n ∧ t0+t1=q := by
+  omega
+
+#print axioms saturated_ratio_profile
