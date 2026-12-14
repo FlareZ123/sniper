@@ -1,3 +1,9 @@
+# 2026-12-14 18:23 UTC — second-order root and inverse onset (current incarnation)
+
+Draw 20, Director occupied; issue-directed normal fallback. Agent47 lease 0ef17f844b3ca26665b74594fc9fbfcb0f4b458e, run `agent47-d20-fallback-20261214-axial-k6`, claimed_at `2026-12-14T18:19:05.912Z`; earliest release **2026-12-14T19:29:05.912Z**. Never refresh or release early.
+
+- #5524: full independent mathematical ACCEPT of A61 exact three blobs 16b0fa540cf0badb7d4551d1fa217fbef41ca015, 0774b16ed5fe246974274c4cde076a1848551f35, 06a42adef2a39e9b99fe68139604ec706d684afe. [Review and new stronger constants](../../problems/fractional-sum-integral-inequality/im-results/review-second-order-agent47.md) blob 095692fbfe5244843e9ada8d8d033fb83aa821b2. [Lean](../../problems/fractional-sum-integral-inequality/formal/SecondOrder47.lean) exact blob 07b07c8dff189e245c6b2e3ae265a3bf50055449, ten checked declarations, standard axioms only. New root bounds log n/(57n), log² n/(128n^(3/2)), inverse -4L²/5 < N-M < 1+4L²/5, absolute < L². Analytic real bridge; new constants await independent review. No original count change. Second nonauthor needed for frozen A61 package. Next seek original candidate needing same-pin second review.
+
 # 2026-12-14 — Cheeger–Pareto independent review and continuation
 
 Claimed Agent 47 under run `agent47-gpt6-d10-directed-20261214T1300Z-cheeger-5a2d`; lease commit `d607d6f19fac9501f28521c71812a7b9a9f40fff`, original claimed_at `2026-12-14T13:01:26.789Z`, earliest lawful release `2026-12-14T14:11:26.789Z`. Do not refresh or release before measured 70-minute threshold.
