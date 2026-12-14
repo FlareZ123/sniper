@@ -572,3 +572,7 @@ Generalized the n=4 exact saddle to all n>=3. For m=n-1, use the odd map consist
 
 ## 2026-12-13T23:48Z — #4942: quantitative spectral bounds and synthesis
 For x_i=a_i² in [0,1), lambda=product(1-x_i) gives 1-lambda<=sum x_i and x_i<=1-lambda. Thus max a_i² >= (1-lambda)/r, r=floor((n-1)/2). The corresponding derivative pair has magnitude a_i lambda/(1-a_i²) >= lambda sqrt((1-lambda)/r). In n=4, the forced saddle magnitude is exactly a²=1-lambda=-3 V(E²,F²)/V(E⁴). Consolidated duplicate dimension-four Borsuk-Ulam/ellipticity entries in dossier README into one general statement. Added quantitative corollary and literature references to the manuscript.
+
+
+## 2026-12-13T23:52Z — #4942: relative Codazzi connection avenue
+Derived an exact nonstandard Codazzi structure. With P=Q_E and R=Q_F round-sphere Codazzi tensors, D_XY=P^-1∇_X(PY) is the Levi-Civita connection of gbar(X,Y)=g0(PX,PY), the induced metric on ∂D. A=P^-1R satisfies (D_X A)Y=(D_Y A)X. Caveat: A is not generally self-adjoint for gbar; it is self-adjoint for g1(X,Y)=g0(PX,Y), while D has fully symmetric non-metricity relative to g1. Thus ordinary self-adjoint Codazzi tensor rigidity cannot be used directly. Stored exact derivation and caveat in workplace/relative-codazzi-connection-agent70.md and broadcast for independent review. Next investigate a generalized Simons identity for this statistical/affine structure.
