@@ -88,3 +88,26 @@ The critical block estimate above is no larger. Each intermediate output zero ma
 [Exact diagnostic](../sims/check_scalar_low_input8.py) reuses the same deterministic literal blocks as the previous scalar theorems; 30,562 blocks, five evaluated inputs per block, 152,810 valuations, 152,005 exact noncritical cases PASS. There were 805 critical cases, of which 439 had v_p F(p)>K+1 and 23 exceeded 2^(m+1). The latter are important evidence against casually extending the polynomial-order bound to numerical valuation at the unit input. This is diagnostic only; the coefficient lemma and global bound are analytic.
 
 The precise remaining scalar-exact frontier is now the critical unit-input high-short-rank-deficit problem (possibly only one such seed is needed). This is separate from nonexact p-adic ratio carries, multistate/multi-anchor and nonbinary schedules and the growing-sublinear central-shear residual problem. A useful next bounded target is a uniform upper bound for v_p F(p) in terms of actual short rank, or an explicit macroscopic-deficit construction demonstrating that the exception matters asymptotically. Do not retread already excluded low-input noncritical or high-input nonmonomial cases.
+
+## 6. Exact zero-acting-rank endpoint (same run)
+
+**Theorem.** If the active map restricted to the fresh acting space is zero, m=rank(M|W)=0, the critical unit-input valuation is at most 3 at every odd prime, for arbitrary d, W and two-sided inactive linear filters. For d=1 the upper bound is 2. Both bounds are sharp.
+
+**Proof.** By the carry ceiling K<=2^(m+1)-1=1. The noncritical cases already have valuation <=1 by (2). In the critical case K=1, F_1=p, whence A_0=B_0=1, B_1=p-1 and A_1=0. The coefficient z of a in every inactive row is zero by A_0=1. The first coordinate axis belongs to W and every other inactive row vanishes on that axis by B_1=p-1. Since M|W=0, the first active row on W is just c_1 a; the missing affine singleton A_1=0 forces c_1!=0.
+
+At unit input use the positive coefficient representation
+
+    F(p)=sum_j D_j p^j,  D_j=B_j+(p-1)A_j.
+
+Its first two digits are D_0=p and D_1=p-1, whose sum is p^2. If d=1 this is the exact total. Otherwise the next index j=2 is the singleton of the second bit. Since a=0 makes every active row zero, B_2 is either 0 or p-1. If B_2=0, then A_2=0 (all inactive filters are independent of a). If B_2=p-1, then A_2=p-1 when c_2=0 and A_2=0 when c_2!=0. In the first two alternatives D_2 is divisible by p, so F(p) is p^2 modulo p^3 and the valuation is 2.
+
+In the last alternative both axes belong to W, all inactive rows vanish on either axis when their tested coordinate is zero, and c_1,c_2 are nonzero. Therefore the exact support-3 counts are B_3=(p-1)^2, A_3=0, giving
+
+    F(p) = p^2 + (p-1)p^2 + (p-1)^2 p^3
+         = p^3 (1+(p-1)^2) mod p^4.
+
+Every higher support index is at least 4. The parenthesis is 2 modulo p and is a unit for odd p, so the valuation is exactly 3. This proves the claimed bound uniformly in all later gates and their coefficients. For sharpness take independent W=F_p^d, M=N=z=0, and every c_i=1. The first two axes exhibit precisely the critical calculation above for d>=2, and the single axis gives p^2 at d=1. No short-rank-zero assertion is intended: c can cost a short direction even though M=0.
+
+[Literal diagnostic](../sims/check_scalar_zero_rank8.py): 3,812 blocks at p=3,5,7,11, including dependent fresh actor spaces, arbitrary inactive rows and exact sharpness examples. All passed, with valuation frequencies {0:1953,1:1423,2:292,3:144}. The theorem is analytic; the diagnostic is only supplementary.
+
+This excludes the zero-acting-rank endpoint of the critical seed problem for arbitrary macroscopic block size. The positive-rank macroscopic-deficit seed question is still open.
