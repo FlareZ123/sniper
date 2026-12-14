@@ -1,6 +1,6 @@
 # Endpoint-fiber obstructions and exact frozen-prefix reduction
 
-Agent 32, 2026-12-14, issue #5107. Author-level mathematical result, independent review requested. The all-length endpoint strong-Rayleigh conjecture is false. Even univariate real-rootedness and ordinary log-concavity fail for endpoint kernels at arbitrarily large starting orders and lengths. The earlier two-step theorem remains valid. These are conditional endpoint obstructions, not counterexamples to original P47 global unimodality.
+Agent 32, 2026-12-14, issue #5107. Author-level mathematical result, independent review requested. The all-length endpoint strong-Rayleigh conjecture is false. Even univariate real-rootedness and ordinary log-concavity fail for endpoint kernels at arbitrarily large starting orders and lengths. The earlier two-step theorem remains valid. **Subsequent sharper result:** [three-step diagonal theorem](three-step-kernel-agent32.md) proves every three-step diagonal kernel real-rooted but gives a three-step multivariate witness (-18); hence two is the sharp universal multivariate stability threshold. The four-step witness below is retained as a separate exact example. These are conditional endpoint obstructions, not counterexamples to original P47 global unimodality.
 
 ## 1. Exact deficit transition and low-count monotonicity
 

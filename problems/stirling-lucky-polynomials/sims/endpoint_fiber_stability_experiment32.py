@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Finite exploratory tests for all-length endpoint-fiber stability.
+"""Historical falsification tests for the disproved all-length conjecture.
+
+The default r=3 test is expected to raise AssertionError on a genuine
+counterexample already at parent order 1. See three_step_kernel32.py
+for the corrected theorem and exact successful witness reproduction.
 
 For r=3, every bivariate Rayleigh difference is a quadratic in the remaining
 real variable, so nonnegativity on R is checked exactly. For r=4, Rayleigh

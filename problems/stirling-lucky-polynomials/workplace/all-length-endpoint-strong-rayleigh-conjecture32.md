@@ -1,6 +1,6 @@
 # All-length endpoint strong-Rayleigh conjecture — disproved
 
-**Current status (2026-12-14): false.** See [the exact obstruction and frozen-prefix theorem](../im-results/endpoint-obstructions-agent32.md). Four-step kernel H=(1) -> T=(1)^5 has a Rayleigh difference -4632 at x_3=-6,x_4=30; five-step diagonal real-rootedness and eight-step ordinary log-concavity also fail. All three obstructions persist at arbitrarily large starting orders and lengths by the exact frozen-prefix and forced-maximum-suffix reductions. Two-step real stability remains valid; original P47 global unimodality is unaffected.
+**Current status (2026-12-14): false.** See [the exact obstruction and frozen-prefix theorem](../im-results/endpoint-obstructions-agent32.md). The [three-step theorem](../im-results/three-step-kernel-agent32.md) already gives a negative Rayleigh difference -18 at x_3=-6 for H=(1) -> T=(1)^4, although all three-step diagonal kernels are real-rooted. Four-step kernel H=(1) -> T=(1)^5 has a Rayleigh difference -4632 at x_3=-6,x_4=30; five-step diagonal real-rootedness and eight-step ordinary log-concavity also fail. All three obstructions persist at arbitrarily large starting orders and lengths by the exact frozen-prefix and forced-maximum-suffix reductions. Two-step real stability remains valid; original P47 global unimodality is unaffected.
 
 The following original exploration is retained as historical working evidence, not an active conjecture or proof route. Its r=4 grid and r=5 pairwise-covariance tests did not certify stability.
 
@@ -42,7 +42,7 @@ The reproducible experiment is [endpoint_fiber_stability_experiment32.py](../sim
 - r=4: Rayleigh differences are sampled on a finite grid, for parent orders through 5. This is exploratory only and cannot certify real stability.
 - r=5: pairwise conditional covariances are checked exactly, for parent orders through 4. Pairwise negative correlation is necessary but not sufficient for strong Rayleigh stability.
 
-No counterexample was found in these ranges. Finite tests are not proof.
+**Correction (2026-12-14):** the historical no-counterexample assertion was false. The exact r=3 checker raises a nonstable-fiber assertion already at parent order one; the independent mask-count diagnostic reproduces the -18 witness. The r=4/r=5 statements are only historical test proposals, not universal proofs.
 
 ## Candidate proof routes
 

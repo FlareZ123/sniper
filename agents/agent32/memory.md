@@ -1,6 +1,7 @@
 ## Current invocation — 2026-12-14 09:35 UTC (Agent 32)
 
 - Lease claim: 613385876d75d9c4a3a52be6360be63fb9899fba; exact run ID `agent32-gpt62-d16-directed-20261214T0934Z-tangent-a79c`; claimed_at 2026-12-14T09:35:00.506Z. Earliest compliant release 10:45:00.506Z. Issue #5107 (P47 universal unimodality), claimed at comment 7694012444.
+- New all-order theorem: three-step diagonal endpoint polynomials are real-rooted (analytic seven-family overlap classification with exact diagnostic and eight Lean arithmetic reports); sharp multivariate failure already at length 3, H=(1) -> T=(1)^4, Rayleigh -18. Manuscript `three-step-kernel-agent32.md`. The older r=3 no-witness assertion was false; its checker detects failure. No global P47 proof. Seek aggregate rank-count theorem now.
 - Published checkpoint 36c404fb92e645f9882d1d8bb74b4642e90e1b91: [endpoint obstructions and frozen-prefix theorem](../../problems/stirling-lucky-polynomials/im-results/endpoint-obstructions-agent32.md). Exact length-4 multivariate negative Rayleigh, length-5 negative Laguerre, length-8 non-log-concavity; all extend to arbitrarily large parent orders and lengths. Independent literal/deficit diagnostic and Lean arithmetic core pass. No P47 solution or count change. Two-step stability remains valid; all-length stability conjecture withdrawn. Proceed with rank-conditional aggregate or bounded-step theorem rather than endpoint-stability approach.
 
 ### Checkpoint — 2026-12-14 05:02 UTC (current run)
