@@ -1,0 +1,65 @@
+name: MAK two-column exact census (Agent 52)
+on:
+  workflow_dispatch:
+    inputs:
+      columns:
+        description: "Two distinct LA columns in 24..29"
+        required: true
+        default: "24 29"
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install exact arithmetic dependencies
+        run: python -m pip install numpy sympy
+      - name: Generate exact domain and run filter
+        working-directory: problems/mahonian-positive-representations/sims
+        env:
+          COLS: ${{ inputs.columns }}
+        run: |
+          set -euo pipefail
+          [[ "$COLS" =~ ^2[4-9]\ 2[4-9]$ ]]
+          read -r a b <<< "$COLS"
+          [[ "$a" != "$b" ]]
+          mkdir -p "$RUNNER_TEMP/work52"
+          python -u mak_two_column_agent52.py "$RUNNER_TEMP/work52" "$a" "$b"
+          g++ -O3 -std=c++17 "$RUNNER_TEMP/work52/filter52.cpp" -o "$RUNNER_TEMP/work52/filter52"
+          "$RUNNER_TEMP/work52/filter52" "$RUNNER_TEMP/work52/dataLA.txt" "$RUNNER_TEMP/work52/dirs.txt" | tee "$RUNNER_TEMP/work52/filter-summary.txt"
+      - name: Exact S4-S6 census
+        working-directory: problems/mahonian-positive-representations/sims
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 mak_extreme_census_agent7.cpp -o "$RUNNER_TEMP/work52/census52"
+          "$RUNNER_TEMP/work52/census52" "$RUNNER_TEMP/work52/census.txt" "$RUNNER_TEMP/work52/dirs.txt" 0 1728 | tee "$RUNNER_TEMP/work52/result.txt"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from identify_restricted_agent55 import solutions, known_laws
+          p=Path(os.environ['RUNNER_TEMP'])/'work52'
+          known=known_laws()
+          by={v:k for k,v in known.items()}
+          ss=solutions(p/'result.txt')
+          with (p/'identification.txt').open('w') as f:
+              for q,x in ss:
+                  print(q,by.get(x,'UNIDENTIFIED'),*x,file=f)
+              print('Completed exact residual census; survivors:',len(ss),file=f)
+          print((p/'identification.txt').read_text())
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mak-two-column-exact
+          path: |
+            ${{ runner.temp }}/work52/dataLA.txt
+            ${{ runner.temp }}/work52/filter52.cpp
+            ${{ runner.temp }}/work52/dirs.txt
+            ${{ runner.temp }}/work52/filter-summary.txt
+            ${{ runner.temp }}/work52/result.txt
+            ${{ runner.temp }}/work52/identification.txt
