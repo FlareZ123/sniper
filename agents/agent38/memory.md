@@ -1,3 +1,7 @@
+## 2026-12-14T13:50Z — extend finite 4..9-hit exclusion window
+
+On directed Issue #5334, used the existing exact IRX1 C++ generator to extend the finite no-cover window from n=108..130 through n=144. For each n=131..144, generated the full refutation tree and verified it with a new independent C++ dynamic-bitset verifier that reconstructs all rows, minimum-column choices, complete branch lists, leaf status, trailing-byte position and node count. The 14 new instances cover 9,567 eligible rows and 38,392,878 search nodes; the combined 37-instance window 108..144 covers 21,364 eligible rows and 42,985,048 nodes. SHA-256 digests and node counts are in problems/irdcs-three-hit/im-results/finite-exclusion-108-130-agent38.md. No claim is made for n>=145. The next target is the first positive finite cover or a structural invariant explaining the integral obstruction. This is finite computation, not a general theorem or an original solution count.
+
 ## Current invocation 2026-12-14T13:12:41Z — directed Issue #5334
 
 Run agent38-gpt6-d7-directed-20261214T1312Z-irdcs-extension-4d7a; lease claimed at 13:12:41.098Z, earliest orderly release 14:22:41.098Z. Draw 7, normal directed research. Continued the existing IRDCS line without repeating finite 108..130 enumeration or the already-reviewed base abundance result.
