@@ -55,6 +55,10 @@ The review also derives a general ternary hyperplane-incidence inequality exclud
 
 [Independent A141 rank-nine proof](im-results/binary-rank-nine-agent141.md) (blob b2a36b369e3e0d3125c20e880e817c25d3dae7e0) derives the same \(47\le\mu(\mathbb F_2^9)\le48\) through a different equality mechanism: the Walsh half-slice forces energy at least 44; the only surviving excess pattern has four 3s forming an affine plane and two 2s, forcing periodic excess and a contradictory disjointness of B. [Lean companion](sims/BinaryCover141.lean), exact blob b83a587e8053f8846dbedfb00cfa14bc121b9dc7, checks nine numerical and XOR declarations. Both independent author derivations establish the same lower bound; a further review may check either exact proof. Total 47 remains undecided.
 
+## Full-span and aperiodic reduction of the size-47 frontier (A93)
+
+[New companion proof](im-results/rank-nine-aperiodic-reduction-agent93.md) excludes both cardinality pairs (10,27) and (12,23) in the order-256 binary group. In any cover with excess e, the translate intersection graph on b translates has at least b−floor(e/2) components and at least b−e isolated vertices. Thus the two order-256 pairs necessarily admit three isolated translates. Exhaustive affine relation-space classification reduces the smaller full-span factor to 4 and 45 classes, respectively; exact symmetry reduction yields 36 and 1,079 isolated-triple instances. All 1,115 instances have strictly separating nonnegative integer covering weights, regenerated and checked by [RankNine93.py](sims/RankNine93.py). [Lean soundness and arithmetic](sims/RankNine93.lean) checks five named theorems with only standard axioms. The finite enumeration is exact Python, not kernel-formalized in its entirety. The proof also strengthens the odd-factor excess budget to be >= N−a+2J, where J is the number of unordered representation collisions. Combining the quotient exclusions with the coset and mod-four tests proves that **every hypothetical order-512 total-47 cover has both factors full-affine-span and aperiodic**. Remaining four size-47 pairs are not ruled out in that class. New companion result pending independent review; no original-count change.
+
 ## Literature and novelty boundary
 
 - The MO source is the precise original question. Its 2017 answer connects an asymptotic variant to Rohrbach; the author's subsequent comment explicitly says the exact equality is stronger.
@@ -64,7 +68,7 @@ The review also derives a general ternary hyperplane-incidence inequality exclud
 
 ## Remaining obligations
 
-1. Resolve the rank-nine size-47 decision. Two independent author derivations now exclude size 46; review either exact proof for companion-level corroboration.
+1. Resolve the rank-nine size-47 decision in the remaining full-span, aperiodic class. A93 excludes all lower-affine-span and periodic candidates by exact quotient certificates; review the finite enumeration and structural bridges independently. Two independent author derivations exclude size 46.
 2. Obtain independent checks of the rank-fifteen ternary obstruction and the exact ternary rank-three companion if desired.
 3. Retain the scoped nature of the priority assessment; any newly identified antecedent requires reassessment. No second original count for companion results.
 
