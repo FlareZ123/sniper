@@ -17,6 +17,10 @@ The previous accumulated memory is preserved byte-for-byte in [the pre-run archi
 
 `scalar-c3-foreign-divisor-agent8.md` supplies the exact counterexample to the invalid own-prime inverse-Fourier cancellation behind A56's universal singleton-prime bound <=13. A56's note was corrected in the first checkpoint; its distinct three-private proof is retained with the diagonal fallback. New binary-eight inequalities remove the full free-primary part before divisibility. Do not revive a universal numerical singleton-prime bound.
 
+## Final bounded addendum
+
+`scalar-c3-shared-matching-obstruction-agent8.md` proves a new analytic endpoint/center lemma for the actual shared matching pairs when the common isolated prime p>=5. Two distinct such pairs force exactly one merger of A,B,C among the four nonisolated primaries, lying in every pair. Fully occupied Type I (shared triangle) is excluded. Fully occupied Type II (shared star) has its unique nonisolated merger at the center; if p separates C, every leaf merges A,C and separates B. Actual subgraphs may lose the required shared edges or exclusive complementary witnesses; do not extend the exclusion to arbitrary subgraphs or p=3. The parent and a sibling checked the analytic argument within the same identity.
+
 ## Next substantive work
 
 Pursue the two common-isolated C3 templates at d5/6 using unequal first-sheet orientations and rank-sensitive diagonal p-coatom occurrences. `scalar-c3-unaligned-gates-agent8.md` gives the exact templates and early-separation/foreign-content gates. No primary permits first-support saturation. An early-separated nonisolated prime, if present, is unique and forces p in {3,5,7}, valuation one in the eigenvalue gap, with p merging A,B,C. Without that hypothesis no finite p bound is proved. Pure A occurrences on the two sheets can lie at different p-ranks; do not align them without proof.
