@@ -106,7 +106,7 @@ theorem OccSplit.length {A : Type u} {xs ys zs : List A}
   | keep x xs ys zs h ih => simp only [List.length_cons]; omega
   | skip x xs ys zs h ih => simp only [List.length_cons]; omega
 
-theorem OccSplit.total {A : Type u} (M : AddModel A)
+theorem OccSplit.sum_partition {A : Type u} (M : AddModel A)
     {xs ys zs : List A} (h : OccSplit xs ys zs) :
     total M xs = M.add (total M ys) (total M zs) := by
   induction h with
@@ -171,7 +171,7 @@ theorem zeroFree_complete_atom {A : Type u} (M : AddModel A)
   refine ⟨by intro h; cases h, M.neg_add (total M xs), ?_⟩
   intro ys zs hs hy
   rcases split_cons_cases hs with ⟨ys', rfl, htail⟩ | ⟨zs', rfl, htail⟩
-  · have hpartition := htail.total M
+  · have hpartition := htail.sum_partition M
     have hcancel :
         M.add (M.neg (M.add (total M ys') (total M zs))) (total M ys') = M.zero := by
       simpa only [total, hpartition] using hy
@@ -291,7 +291,7 @@ def weight {A : Type u} (w : A → Nat) : List A → Nat
   | [] => 0
   | x :: xs => w x + weight w xs
 
-theorem OccSplit.weight {A : Type u} (w : A → Nat)
+theorem OccSplit.weight_partition {A : Type u} (w : A → Nat)
     {xs ys zs : List A} (h : OccSplit xs ys zs) :
     weight w xs = weight w ys + weight w zs := by
   induction h with
@@ -334,9 +334,9 @@ theorem basis_nonzero (j : Fin 4) : basis j ≠ group10.zero := by
 
 def lowerWitness : List V10 :=
   List.replicate 9 (basis 0) ++
-  List.replicate 9 (basis 1) ++
-  List.replicate 9 (basis 2) ++
-  List.replicate 9 (basis 3)
+  (List.replicate 9 (basis 1) ++
+  (List.replicate 9 (basis 2) ++
+  List.replicate 9 (basis 3)))
 
 theorem lower_length : lowerWitness.length = 36 := by decide
 
@@ -368,7 +368,7 @@ theorem lower_zeroFree : ZeroFree group10 lowerWitness := by
   intro ys zs hs hz
   have hweights : ∀ i : Fin 4, weight (fun x : V10 => (x i).val) ys = 0 := by
     intro i
-    have hp := hs.weight (fun x : V10 => (x i).val)
+    have hp := hs.weight_partition (fun x : V10 => (x i).val)
     have hb := lower_coordinate i
     have hm := congrArg (fun v : V10 => (v i).val) hz
     rw [total_coordinate] at hm
