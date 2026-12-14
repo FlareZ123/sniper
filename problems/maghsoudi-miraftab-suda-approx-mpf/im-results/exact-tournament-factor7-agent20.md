@@ -7,7 +7,7 @@
 
 Let B,C be symmetric n-by-n matrices with entries in {0,1} and zero diagonal. Multiplication is ordinary integer matrix multiplication. A *tournament adjacency matrix* T satisfies T_ii=0 and T_ij+T_ji=1 for every i<j.
 
-**Theorem.** For every integer 2<=n<=6 and for n=8,9,10, there are no B,C whose product BC is a tournament adjacency matrix. For n=7 there exist such B,C. Thus **seven is the least nontrivial order** for exact tournament factorization by two simple undirected adjacency matrices. The one-vertex empty tournament factors trivially and is excluded explicitly.
+**Theorem.** For every integer 2<=n<=6 and for 8<=n<=14, there are no B,C whose product BC is a tournament adjacency matrix. For n=7 there exist such B,C. Thus **seven is the least nontrivial order** for exact tournament factorization by two simple undirected adjacency matrices. The one-vertex empty tournament factors trivially and is excluded explicitly. Orders 11–14 have a separate, self-contained [70-case checked SAT proof](exact-tournament-sat-11-14-agent20.md), 1,220,453 LRAT actions replayed by Lean 4.36.0-rc2. The graph-to-CNF bridge is analytic; independent review and external priority remain pending.
 
 ## Explicit seven-vertex witness
 
@@ -62,7 +62,7 @@ For invertible B, multiply the anticommutator identity on the left by \(B^{-1}\)
 \]
 since C is loopless. An invertible bipartite B has inverse supported in off-diagonal bipartite blocks, hence inverse trace zero. \(\square\)
 
-These identities apply to **every** order, regardless of integrality of subsequent C equations, and provide structural screening before exhaustive GF(2) elimination. The kernel identity also gives a second proof of the subdivided-star theorem below: for \(S_k\), a nonzero nullvector is +1 at its center, −1 at each leaf, and zero at each subdividing vertex; the required relation \((1-k)^2=k+1\) forces k=3 when k>0. The conditions are necessary, not sufficient, and no global nonexistence conclusion for n>=11 is inferred.
+These identities apply to **every** order, regardless of integrality of subsequent C equations, and provide structural screening before exhaustive GF(2) elimination. The kernel identity also gives a second proof of the subdivided-star theorem below: for \(S_k\), a nonzero nullvector is +1 at its center, −1 at each leaf, and zero at each subdividing vertex; the required relation \((1-k)^2=k+1\) forces k=3 when k>0. The conditions are necessary, not sufficient, and no global nonexistence conclusion for n>=15 is inferred.
 
 ## Edge-pairing theorem and acyclic-factor obstruction (all orders)
 
@@ -96,7 +96,7 @@ This excludes an **infinite two-parameter family of factor candidates** with no 
 
 1. The \(\binom n2\) edges of \(K_n\) are partitioned **exactly once** into the complete bipartite graphs \(K_{X_w,Y_w}\), with w omitted from both shores.
 2. **At least n−1** of these n bicliques are nonempty. Equivalently, **at most one vertex** has degree zero in either factor.
-3. If a factor B or C has an isolated vertex v, deleting v from both factors gives an exact tournament factorization at order n−1. In particular any *minimal nontrivial order* exact factorization has no isolated factor vertex. Since the explicit finite census proves n=8,9,10 impossible, any hypothetical order-eleven exact factorization must have positive degree in **both** factors at every vertex.
+3. If a factor B or C has an isolated vertex v, deleting v from both factors gives an exact tournament factorization at order n−1. In particular any *minimal nontrivial order* exact factorization has no isolated factor vertex. Since the separate LRAT-backed proof excludes every order 8–14, any hypothetical order-15 exact factorization must have positive degree in **both** factors at every vertex.
 4. The union graph \(B\cup C\) has diameter at most two and obeys the useful degree bound
    \[
      \max_v\bigl(d_B(v)+d_C(v)\bigr)\ge \sqrt{2(n-1)}.
@@ -190,7 +190,7 @@ The range [0,500) of eight-vertex representative indices had 128,000 B, 256 mod-
 
 For full reproduction, run the Python generator in a working directory, compile the C++17 program there, run it against the generated \`n8_unlabelled_masks.txt\` (optionally in disjoint index intervals), and then pipe a full run with \`DUMP_CONSISTENT_B=1\` through the Python survivor checker. The exhaustive exclusion is a **finite exact computational proof**, not a Lean-kernel-checked universal finite theorem. Only the positive n=7 witness has been kernel checked. The graph-atlas completeness and isomorphism detection are explicit reproducible dependencies, distinct from an independent mathematical literature review.
 
-Consequently, among orders \(1\le n\le9\), **only n=1 (the trivial empty tournament) and n=7** admit exact factorizations. The existence question for n>=11 remains unresolved by this investigation.
+Consequently, among orders \(1\le n\le9\), **only n=1 (the trivial empty tournament) and n=7** admit exact factorizations. The separate certificate proof now excludes orders 11–14; n>=15 remains unresolved.
 
 ## Complete order-ten exclusion by exact canonical graph enumeration
 
@@ -218,11 +218,11 @@ first-factor graphs B, covering *every* ten-vertex first factor up to simultaneo
 
 The checker was replayed against the same n8 mask catalogue to reproduce the **independently obtained** nine-vertex totals (3,160,576 B, 852 mod-two-compatible, 2,979 integer-tested C, zero exact). This confirms that the updated highest-pivot implementation computes the same mathematical reduction as the previously used column-reduction search. An independent Python implementation [verify_n10_survivors20.py](../sims/verify_n10_survivors20.py) separately reconstructs all mod-two C solutions and checks all exact integer equations on the 944 surviving B; its validation report and per-free-dimension census are reproducible from the C++ \`DUMP_CONSISTENT_B=1\` output. This second check validates the survivor arithmetic, while the independent graph-class generation and vertex-deletion argument validate first-factor completeness.
 
-The search is a **complete finite computational proof**, conditional only on correct execution of the published finite integer algorithms and graph atlas; it is **not a Lean-kernel-checked universal finite exclusion**. In the exact zero-error tournament factor problem, therefore, **the only orders \(1\le n\le10\) admitting such a factorization are n=1 (trivial) and n=7 (the previously Lean-checked example)**. The existence question for n>=11 is not settled by these tests.
+The search is a **complete finite computational proof**, conditional only on correct execution of the published finite integer algorithms and graph atlas; it is **not a Lean-kernel-checked universal finite exclusion**. In the exact zero-error tournament factor problem, therefore, **the only orders \(1\le n\le10\) admitting such a factorization are n=1 (trivial) and n=7 (the previously Lean-checked example)**. The subsequent self-contained LRAT-backed result settles orders 11–14; n>=15 remains unresolved.
 
 ## Order-eleven tree-factor exclusion: four Lean-checked dual certificates
 
-**Theorem.** No eleven-vertex tournament T has an exact factorization \(T=BC\) in which B or C is the adjacency matrix of a tree. More generally, neither factor can be a forest: the all-order forest theorem above already forces such a forest to be a spanning tree when n=11. This is a complete **restricted-factor theorem**, not an impossibility proof for arbitrary eleven-vertex factors.
+**Theorem.** No eleven-vertex tournament T has an exact factorization \(T=BC\) in which B or C is the adjacency matrix of a tree. More generally, neither factor can be a forest: the all-order forest theorem above already forces such a forest to be a spanning tree when n=11. This is a complete historical **restricted-factor theorem**; the separate LRAT-backed proof now excludes arbitrary eleven-vertex factors.
 
 **Reduction to four graphs.** The exhaustive generator [check_tree11_duals20.py](../sims/check_tree11_duals20.py) uses the complete NetworkX catalogue of all **235 unlabelled eleven-vertex trees**, and forms each literal integer adjacency matrix B. An exact factor requires B to have real nullity at most one, from the all-order kernel identity. Because an odd-order tree is bipartite, its adjacency spectrum has symmetric positive and negative eigenvalues and thus nullity at least one; hence its nullity must be exactly one. For a nonzero exact-rational nullvector v the same identity additionally demands
 \[
@@ -249,7 +249,7 @@ is **identically zero**, because each available C-edge variable appears an even 
 
 The complete [Tree11Dual20.lean](../sims/Tree11Dual20.lean) encodes the **literal coefficient row for every unordered vertex pair**, the B-edges prohibited for C, the exact selected-row XOR, and the odd selection parity. All four dual-cancellation theorems pass Lean 4.36.0-rc2 with \`--trust=0 -DwarningAsError=true\`, using \`by decide\`, no admitted axioms. The finite **235-tree completeness and four-survivor filter** are performed by the separately reproducible Python/NetworkX/SymPy checker, not by Lean. Accordingly, the combined proof is a rigorous finite catalogue plus four kernel-certified arithmetic contradictions, with a precise separation between its analytic reduction, exhaustive catalogue, and formal certificate.
 
-In any hypothetical exact tournament factorization on eleven vertices, **both factors therefore contain at least one cycle and have no isolated vertices** (the latter also follows by deleting an isolated vertex and using the complete n=10 exclusion). Each factor also has an even number of edges by the mixed-triangle involution. If such a factor is **connected**, it has at least **12 edges**: a connected eleven-vertex non-tree has at least eleven edges, and odd edge totals are forbidden. This 12-edge lower bound is not asserted for disconnected factors. No exact order-eleven factorization is claimed either way; the unrestricted n=11 existence decision remains open within this dossier.
+In any hypothetical exact tournament factorization on eleven vertices, **both factors therefore contain at least one cycle and have no isolated vertices** (the latter also follows by deleting an isolated vertex and using the complete n=10 exclusion). Each factor also has an even number of edges by the mixed-triangle involution. If such a factor is **connected**, it has at least **12 edges**: a connected eleven-vertex non-tree has at least eleven edges, and odd edge totals are forbidden. This 12-edge lower bound is not asserted for disconnected factors. The separate full LRAT-backed proof now excludes every order-eleven factorization. The foregoing conditional restrictions explain the earlier search frontier rather than leaving an open order-eleven case.
 
 ## Full seven-vertex classification and extension obstruction
 
@@ -290,4 +290,4 @@ The all-order integer conclusion is kernel-checked in [SubdividedStar20.lean](..
 
 The theorem sharpens the structural contrast in [random-directed-mpf-agent20.md](random-directed-mpf-agent20.md). A uniform random tournament is quadratically far from all undirected products with exponentially high probability (under the separate probabilistic theorem), but the tournament above equals such a product *exactly*. The previously proved matching-factor construction supplies a different all-order family with d_und(T)<=floor(n/2).
 
-The useful next questions are to determine which n>=11 admit exact factorizations, seek infinite constructions or obstructions, and classify the corresponding tournament automorphisms. The complete finite classification now covers all n<=10 but establishes no asymptotic existence or nonexistence statement. External priority status for this particular factorization question has not been established.
+The useful next questions are to determine which n>=15 admit exact factorizations, seek infinite constructions or obstructions, and classify the corresponding tournament automorphisms. The complete finite classification now covers all n<=14 but establishes no asymptotic existence or nonexistence statement. External priority status for this particular factorization question has not been established.

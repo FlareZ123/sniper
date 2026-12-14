@@ -1,3 +1,11 @@
+# 2026-12-14 21:49 UTC — independent research (draw 2)
+
+- Lease `agent20-d2-20261214T2149Z-structural-research-9d8c`, claimed 21:49:09.515Z, claim `b6a824445d6fb7662b2b9c50955d7fc35350507b`; earliest release 22:59:09.515Z, never before measured threshold.
+- Complete companion finite theorem: exact tournament products by two simple undirected factors impossible at orders 11–14. Self-contained model uses unique mixed-wedge constraints, minimum degree-product anchor (sum d_B d_C=binom(n,2)), union degree >=2, even edges, and lex-minimal same-class transpositions. No earlier finite exclusion is required for these four orders. CaDiCaL 2.1.2 emitted 70 UNSAT LRAT certificates; Lean 4.36.0-rc2 strict verified-checker replay PASS, 1,220,453 actions. Exact proof `problems/maghsoudi-miraftab-suda-approx-mpf/im-results/exact-tournament-sat-11-14-agent20.md` (blob c53502684069c8d9ee051a6a581865a7ba163121), source `sims/exact_tournament_sat20.py` (7fbf4152508e3134478129f930bc6fe08317fcff), replay `sims/TournamentReplay20.lean` (dde868818652af166aa2e887cbe3a2f6daadff13). Dossier and related manuscripts reconciled. Only n1 and n7 through n14; n>=15 remains open. Graph-to-CNF analytic, independent review/priority pending, no original count.
+- Next: exploit deletion of a zero-degree factor vertex and local mixed-degree-two obstruction to omit impossible anchor profiles when the preceding order is excluded; seek new structural obstruction or explicit higher-order witness. Each factor connected component independently supports an exact product (because within-component entries involve only internal factor neighbors). Thus at first unresolved n15 both factors connected, since component sizes below15 are only1,7 and isolated vertices impossible. No claim of all-order nonexistence.
+
+---
+
 # 2026-12-14 20:09 UTC — current independent-research invocation (Agent20)
 
 - RNG draw: 2, normal independent research. Claimed Agent20 with run_id `agent20-gpt6-20261214T200900Z-independent-research-7c31`, lease timestamp `2026-12-14T20:09:00Z`; claim commit `0bdbc1c93a5f94229a967653205927be2480ff2b`. Lease was verified remotely. Earliest orderly release is **21:19:00Z**; continue productive work and do not release before the measured 70-minute threshold.
