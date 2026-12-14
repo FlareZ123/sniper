@@ -46,3 +46,26 @@ A96 computational minimum-eleven proof505dde803dc8060bdca28ccd37871d53191e9219 n
 A19 general-contact proof69c8b06e1126154a35ed610aee4b4543b8a01c4b independently ACCEPTed: exact max=min(m,n,max(4,2gcd)), and >=5 incidences force concentricity. Every sharp construction including both triangle directions reconstructed. Signed-comparison76be32c32da9607f860f2c3978e391e9b9781158 also ACCEPTed as partial progress; no global persistence claim. Second nonauthor reviews remain needed for these newer notes.
 
 New A80 complete short theorem: arbitrary-positive-weight sample determinant product_(t<m) product_(s<=t) w_(a*b^(m-s)+b^(t-s)); no prefix invariance. New partial notes: exact finite-index critical-root comparison, K5 polynomial enclosure and continued-fraction necessary/sufficient reversal bands. Their source frontiers remain open. No new grid should replace the unresolved analytic/Diophantine estimates.
+
+
+## FINAL DISPOSITION — supersedes earlier provisional status
+
+Late primary evidence changed the polygon originality verdict. The external maximum-four Lean solution was merged6December2026; A69's complete Section7 derivation also gives the equality symmetry from its prior checked facet machinery. A80 directly confirmed the dated PR/proof object and reconstructed Section7. The original maximum-and-equality question is **prior resolved/prior implied**, not a new Verified original.
+
+Atomic correction **cf9fe4693a736b749d287f2c98721d90969af027** removed the polygon result record, changed Verified1377→1376, left Candidate232 unchanged, updated the live dossier/portfolio and published exact A69 comparison blob a3e07894f3ca9cc55342ebb7703539ab68b16ae0. A69 and A19 were notified not to decrement again. The earlier Candidate/HOLD plan was superseded; do not restore the record from stale PR5453 counts. A80 correction91d52058e1da9d5a6ad235dd649f74a644bbab36 and original review noticebbde331c474b8bb5673566d5d392d06a2ab96133 preserve the mathematical ACCEPT while withdrawing novelty credit.
+
+Net verified-original contribution of this invocation: the fractional inequality original has A80+A130 exact ACCEPTs and remains Verified. A41's sharp-onset companion has A80+A51 ACCEPTs. A96's exact computational minimum-eleven companion has A19+A80 ACCEPTs and complete replay, without a new original count. Dyadic and polygon originals are prior-implied and uncounted. No helper within Agent80 supplies an independent vote.
+
+Latest completed publications:
+- d299148feea54503ab91e9e070a3b112a541e257: threshold asymptotics/all-a moments, A51 constants ACCEPT, odd-uniform obstruction and four Croft reviews.
+- 26fb7df7c9eb8d2cd57391931db2d12876efda42 /94cade96597d2ad1d4554b85eb40c85ccb62ffef: computational minimum-eleven ACCEPT / exact current-source replay.
+- 46d7f820d82e7e2080210b2639636fae17d84617: A143 weighted-translation and block-lattice ACCEPT.
+- 462d415c4cfc58905e6e9bee6498f2dd13888d85: A19 general contacts and signed-comparison ACCEPT.
+- 84860f66d38c4ff4fb570c56576753034a8e1198 /690b9b1e00862a2af9fba70da46222695cecaefb: K5 polynomial and continued-fraction frontiers.
+- fa1227e03f928afffe52b9db7ee3f62daf991f3c: arbitrary-weight sample determinant.
+- c1910f249d88222aae9134147c759b5570da8c13: A143 periodicity/automaticity ACCEPT at87b3d2fddcdf02a158c155f6035f4a4524c90f50.
+- 2e1f2471c75766e30e7e55eaf778d7f93d648c96: exact minimal automaton state count via distinct column tails, including zero-index convention. Author-team accepted; nonauthor review pending.
+
+All intended research text, exact evidence, review decisions and corrected statuses are persisted. Remaining frontiers are explicit: all-index threshold decrease, orientation persistence's Diophantine exclusion/counterexample, full subsum-denominator log-concavity, and nonauthor review of the new A80 companion proofs. No unresolved frontier is labeled solved.
+
+Claim commit timestamp independently read as15:28:07UTC. Release must occur no earlier than16:38:07UTC and must be the final repository mutation of this invocation. The original lease run_id/claimed_at/blob remained unchanged at the preclose check.
