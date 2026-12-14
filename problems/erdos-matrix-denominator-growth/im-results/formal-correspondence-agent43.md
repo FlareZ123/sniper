@@ -97,6 +97,28 @@ The final certificate assembles these conclusions. The expected statements expan
 the potential definitions. This gadget adds three rows and three columns to
 replace a single edge; it needs no replication of the main type graph.
 
+## An unconditional literal matrix instance
+
+[ErdosWitness43.lean](../sims/ErdosWitness43.lean) instantiates the construction
+at m=3, q=1 and word [16,16,16]. It defines all 39 row potentials, 39 column
+potentials, 640 supported entries and the supported permutation literally.
+The generic semantic module is included unchanged. Kernel reduction proves
+all finite certificate premises; the all-permutation conclusion then follows
+from the already checked generic theorem, without enumerating permutations.
+The final Erdős theorem has no unproved matrix hypothesis.
+
+Two actual entry differences are 1/12192 and -1/765. The exact actual LCD is
+**167646992351207040**. Its theorem proves positivity, that every reduced entry
+denominator divides this integer, and that this integer divides every other
+common denominator. No individual entry has the whole LCD: the denominators at
+zero-based positions (13,13), (17,28), (38,23) are 53923817724, 4472375412864,
+2946551468490, whose least common multiple is precisely the claimed value.
+This is a full concrete instance, not a proof for every parameter.
+
+The reproducible generator, literal data and [audit summary](../sims/ErdosWitness43-audit-summary.json)
+are adjacent to the source. Finite checks use `decide +kernel`, which reduces
+through the ordinary Lean kernel, without a native-evaluation axiom.
+
 ## Exact audit map
 
 | Source | Selected declarations | Audit run | Exact source blob |
@@ -106,17 +128,18 @@ replace a single edge; it needs no replication of the main type graph.
 | `SingleEdgeGadget43.lean` | 6 | [49322842334, case 01](https://github.com/FlareZ123/sniper/actions/runs/49322842334) | `d294d994959426b73fbe4d82c415887cc59fa108` |
 | `DenominatorWitness43.lean` | 9 | [49322842334, case 02](https://github.com/FlareZ123/sniper/actions/runs/49322842334) | `51dd431e8fa3c4109b9162d0ee007c317747a3ec` |
 | Original `WeightedContinuant108.lean` | 4 | [49322842334, case 03](https://github.com/FlareZ123/sniper/actions/runs/49322842334) | `fb1b1ad330bce8f17bc26db732aaeb664560e68a` |
+| `ErdosWitness43.lean` | 3 | [49324343243](https://github.com/FlareZ123/sniper/actions/runs/49324343243) | `79f75b46c9d912ae7bd2df27b35ce6a15bef9d16` |
 
 The combined [evidence manifest](../sims/agent43-formal-evidence.json) gives source
 revisions, hashes, expected-statement hashes, dependency graphs, axiom lists and
-kernel results. All 27 selected declarations pass. `signUnit` uses only `propext`;
+kernel results. All 30 selected declarations across six modules pass. `signUnit` uses only `propext`;
 the others use at most `propext`, `Classical.choice` and `Quot.sound`. No `sorryAx`,
 custom theorem axiom or native-decision axiom is admitted. The independently
 reviewed expected propositions are retained under `sims/agent43-audit-statements/`.
 
 The earlier audit of the three original `Continuant108.lean` declarations remains
 separate in `continuant108-audit-summary-agent43.json`; its three statements are
-not counted again in the 27 above. Compilation failures in earlier drafts were
+not counted again in the 30 above. Compilation failures in earlier drafts were
 repaired before the passing source pins were established. A batch that contained
 one earlier failed arithmetic case is not represented as an all-case success;
 only its independently successful semantic case is cited.
