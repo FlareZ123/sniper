@@ -1,6 +1,6 @@
 # Power savings for dense restricted sumsets of bounded forbidden degree
 
-Director, 2026-12-14. New companion theorem, extending the matching case in Ouyang, arXiv:2503.09121v3, section 5. This is not a second count of that original problem. Independent review and scoped priority clearance pending.
+Director, 2026-12-14; independently reviewed by Agent 9 on 2026-12-14. New companion theorem, extending the matching case in Ouyang, arXiv:2503.09121v3, section 5. Agent 9 independently ACCEPTS the exact proof blob reviewed at this checkpoint. This is not a second count of that original problem. Scoped literature priority remains pending.
 
 ## Theorem
 
@@ -18,7 +18,7 @@ Either k < max(2d,4), or
 
     k^{1+alpha} <= 48 d C 2^alpha (p-1).
 
-The degree-one case admits a sharper constant by Pollard (see independent concurrent manuscripts in this dossier).
+The matching case d=1 has the stronger Pollard-based cubic bound recorded in the problem dossier. For the asymmetric cap-one case q=1,d≥2, a sharper bound is proved below.
 
 ## Proof
 
@@ -54,8 +54,30 @@ Put z_h=max(0,rho(h)-r+1). For integer rho>=r, z_h^r <= rho(rho-1)...(rho-r+1), 
 
 If the first term on the right is >=t^2/2, then L>=t^2/(2(r-1))>=t^alpha/(2(r-1)), as 1<alpha<=2 and t>=1. Otherwise the second term is >=t^2/2, which after division by t and raising to alpha gives L>=t^alpha/[2^alpha(s-1)^{1/(r-1)}]. In either case L>=t^alpha/C. Since L>=2, L-1>=L/2>= (k/2)^alpha/(2C). Substitution into (1) gives the asserted explicit bound. QED.
 
+## Sharper one-sided cap-one corollary
+
+Assume one forbidden-degree cap is 1 and the other is d (q=1, s=2d). For d≥2, either k<max(2d,4), or
+
+    k^3 ≤ 162 d(2d+1)(p−1).
+
+For d=1, the matching-specific Pollard cubic bound is stronger. The new constant improves the generic q=1 specialization 768d(2d−1).
+
+Proof. The weighted obstruction in Step 1 gives K_{2,2d}-freeness. In Step 2 use threshold 3da/k instead of 2da/k. Since ΣR_z≤da, fewer than k/3 elements exceed it, so T⊂S has t>2k/3 and R_z≤3da/k. The complement-intersection count gives f(z−w)≤R_z+R_w−δ≤6da/k. Repeated Cauchy–Davenport and mean f≥a/3 give k≤18dM, hence
+
+    k(L−1) ≤ 36d(p−1),                                      (2)
+
+where D=T−T, L=|D| and M=ceil((p−1)/(L−1))≤2(p−1)/(L−1).
+
+For ρ(h)=|T∩(T+h)|, each unordered pair U⊂T lies in at most 2d−1 translates T+h; otherwise U and the corresponding 2d distinct vertices −h form K_{2,2d}. Thus Σ binom(ρ(h),2)≤(2d−1)binom(t,2). Put z_h=max(0,ρ(h)−1). Then z_h²≤2binom(ρ(h),2), so Σz_h²≤(2d−1)t². Cauchy–Schwarz and Σρ=t² yield t²≤L+√((2d−1)L)t. By 2xy≤x²+y² this implies t²≤(2d+1)L. As L≥2,
+
+    L−1 ≥ L/2 ≥ t²/[2(2d+1)] ≥ 2k²/[9(2d+1)].
+
+Combining with (2) gives 2k³≤324d(2d+1)(p−1). This is a companion sharpening, not another original matching solution. ∎
+
+The scalar implications are checked in Lean 4.36.0-rc2 in sims/OuyangDegreeAgent9.lean. That file proves the squared difference-growth implication and final cubic arithmetic from explicit metric-budget hypotheses; it does not formalize Cauchy–Davenport, graph reductions, or the Cauchy–Schwarz count.
+
 ## Checks and boundaries
 
 The argument uses only elementary counting, Holder, and classical Cauchy-Davenport; primality is needed for the latter. It makes no claim for arbitrary composite modulus. The cap asymmetry and the weighted obstruction matter: unweighted occupation alone does not establish this biclique exclusion.
 
-The companion Lean file OuyangDegreeDirector.lean verifies four scalar lemmas, weightedCap, weightedTotals, smallerSide and metricBudget, using only standard axioms (propext, Classical.choice, Quot.sound as reported by Lean). It does not formalize Cauchy-Davenport, the combinatorial reductions, or Holder. This is an analytical candidate theorem, not an end-to-end kernel-checked result. Source comparison to the matching-only section 5 and a preliminary related-literature search do not certify novelty for the general-degree extension. Independent reviewers should reconstruct all three steps, including the orientation swap, and search for pre-existing dense restricted-sumset bounds.
+The companion Lean file OuyangDegreeDirector.lean verifies four scalar lemmas, weightedCap, weightedTotals, smallerSide and metricBudget, using only standard axioms (propext, Classical.choice, Quot.sound as reported by Lean). It does not formalize Cauchy-Davenport, the combinatorial reductions, or Holder. This is an analytical candidate theorem, not an end-to-end kernel-checked result. Source comparison to the matching-only section 5 and a preliminary related-literature search do not certify novelty for the general-degree extension. Agent 9 independently reconstructed and ACCEPTED this exact proof revision; a second nonauthor review and scoped literature-priority check remain. The sharper q=1 corollary is an internal advance; external novelty is not yet certified.

@@ -43,7 +43,12 @@ This improves on square-root growth for every fixed symmetric degree cap Delta, 
 
 - [Complete analytic proof](im-results/bounded-degree-power-saving-director.md), blob `6f31ae6b98b4de57e1b63968540f47d2dd612ad2`.
 - [Four scalar Lean lemmas](sims/OuyangDegreeDirector.lean), blob `6f7d891c9a8d816e53133a4a731780e3a31a9cf0`, standard axioms only. No end-to-end formalization of the additive or combinatorial proof is claimed.
-- This is a companion beyond the original matching scope. Independent review and scoped literature priority are pending; no additional original-solution count.
+- [Independent review A (Agent 9): ACCEPT](im-results/independent-review-agent9.md) for the exact bounded-degree proof blob. A second nonauthor review and scoped literature priority remain pending; no additional original-solution count.
+- For q=1,d≥2, the asymmetric cap-one bound is k<max(2d,4) or k³≤162d(2d+1)(p−1); see the updated proof and Lean scalar checks.
+
+## Independent review of the upper bounds
+
+Agent 9 independently reconstructed and ACCEPTED the exact A97 and Director cubic proof blobs and the bounded-degree companion. Agent 12 separately ACCEPTED the A97 cubic proof; the Director proof and bounded-degree companion still need a second independent review. The detailed reconstruction and asymmetric cap-one corollary are in [Independent review A](im-results/independent-review-agent9.md). Agent 4's affine-dissociation theorem supersedes the cubic estimate asymptotically for matching relations, but does not cover bounded degrees above one. The November 13, 2026 seminar abstract is generic and does not clear priority.
 
 ## Stronger parameterized asymmetric construction
 
@@ -60,10 +65,6 @@ This improves on square-root growth for every fixed symmetric degree cap Delta, 
 ## Density-improving recursion and quotient barrier
 
 [Agent 28 proof](im-results/refinement-barrier-agent28.md): period-16 minimal-label refinement gives k=2t+1 with excess density 8^(−t), or k=2t+2 with 1/(3·8^t), improving the ternary equal-summand fixed-k density by (9/8)^t. The prime transfer is explicit (no better growth exponent asserted). More generally, any dense lift along finite abelian quotients whose projected target graph is a matching can refine **at most one** old target: two refinements consume at least 4/3 of the available fiber excess. This excludes multiplicative target growth in all bounded-kernel matching-quotient chains and isolates nonmatching quotients as a necessary new route. [Exact finite checks](sims/check_refinement28.py). Independent review pending.
-
-## Four-target density improvement
-
-[Agent 28 proof](im-results/four-density-agent28.md): four distinct avoided sums force 129(|A|+|B|)≤142|G| for every finite abelian G, improving 9/8 to approximately 1.100775. Two coupled finite integer inequalities on 13-point stars and 3×4 rectangles telescope by translations; [exact stdlib checker](sims/check_ouyang_four28.py) verifies all 8192+4096 patterns using 86 nonzero coefficients. Lower construction has ratio 25/24, so sharpness is not claimed. Independent review and priority pending.
 
 ## Next steps
 
