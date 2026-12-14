@@ -1,0 +1,62 @@
+name: Probe rank-nine shifted matching LP
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Exact immutable research source commit
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  rank-nine-dual:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      REV: ${{ inputs.revision }}
+      P: problems/bence-muk-matching-lp-q62
+    steps:
+      - name: Validate immutable source pin
+        run: |
+          set -euo pipefail
+          [[ "$REV" =~ ^[0-9a-f]{40}$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            problems/bence-muk-matching-lp-q62/sims/averaged_block_agent43.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned LP solver libraries
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Search for an exact rank-nine dual and replay it
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rank9"
+          cd "$P/sims"
+          python --version | tee "$RUNNER_TEMP/rank9/toolchain.txt"
+          python -c 'import numpy,scipy; print("numpy",numpy.__version__,"scipy",scipy.__version__); assert numpy.__version__=="2.3.5" and scipy.__version__=="1.17.0"'
+          set +e
+          python -u averaged_block_agent43.py 9 --dual --output "$RUNNER_TEMP/rank9/rank9-dual.npz" 2>&1 | tee "$RUNNER_TEMP/rank9/discovery.log"
+          status=${PIPESTATUS[0]}
+          set -e
+          echo "discovery_exit=$status" | tee -a "$RUNNER_TEMP/rank9/discovery.log"
+          if [[ -s "$RUNNER_TEMP/rank9/rank9-dual.npz" ]]; then
+            python -u averaged_block_agent43.py 9 --certificate "$RUNNER_TEMP/rank9/rank9-dual.npz" | tee "$RUNNER_TEMP/rank9/exact-replay.log"
+          fi
+          exit 0
+      - name: Retain discovery and exact verification artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rank-nine-shifted-lp-dual-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rank9/
+          if-no-files-found: warn
+          retention-days: 30
