@@ -48,6 +48,7 @@ jobs:
           cd "$RUNNER_TEMP/cadical"
           ./configure
           make -j2
+          export PATH="$PWD/build:$PATH"
           echo "$PWD/build" >> "$GITHUB_PATH"
           cadical --version
 
