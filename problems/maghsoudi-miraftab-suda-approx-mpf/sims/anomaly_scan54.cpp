@@ -1,0 +1,9 @@
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+#include <map>
+#include <vector>
+using namespace std;
+int main(){for(int n=3;n<=6;n++){int B[7]={},C[7]={},D[7]={};vector<pair<int,int>>edges;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++)edges.push_back({i,j});long long all=0,one=0;map<string,long long> classes;auto pop=[](unsigned x){return __builtin_popcount(x);};auto visit=[&](){all++;map<int,int> hist;for(int i=0;i<n;i++)hist[D[i]]++;if(hist.size()!=2)return;int t=-1,d=-1;for(auto [k,v]:hist){if(v==1){for(int i=0;i<n;i++)if(D[i]==k)t=i;}else if(v==n-1)d=k;}if(t<0||d<0)return;int mask=1,old=0;while(mask!=old){old=mask;for(int i=0;i<n;i++)if(mask>>i&1)mask|=B[i]|C[i];}if(mask!=(1<<n)-1)return;int u=-1,v=-1,p=-1,q=-1;for(int i=0;i<n;i++)for(int j=i+1;j<n;j++){int a=pop(B[i]&C[j]),b=pop(B[j]&C[i]);if(a==b&&a<=1)continue;if(u!=-1||a==b||min(a,b)>1)return;u=a>b?i:j;v=a>b?j:i;p=max(a,b);q=min(a,b);}if(u<0)return;one++;int r=B[u]&C[v],s=C[u]&B[v],x=pop(B[v]),y=pop(C[u]);if(q==1){assert(p>=3&&p%2&&pop(s)==1&&((s>>t)&1)&&D[t]==2&&d==2*p);for(int i=0;i<n;i++)assert(pop(B[i])==(i==t?1:p)&&pop(C[i])==(i==t?1:p));classes["excess"]++;return;}assert(q==0);assert(x==0||y==0);if(x==0&&y==0){if(p==1){assert((r>>t&1)&&d%2&&D[t]==2);classes["pure-p1"]++;}else{assert(p==2&&d==2&&(t==u||t==v)&&D[t]>2&&(D[t]-2)%2==0);classes["pure-p2"]++;}}else{assert(p==1&&(r>>t&1)&&D[t]==d+1&&d%2&&d>=3);assert((x==0?y:x)==d-1);classes["one-sided-matching"]++;}};auto rec=[&](auto&&self,int k)->void{if(k==(int)edges.size()){visit();return;}auto [i,j]=edges[k];self(self,k+1);B[i]^=1<<j;B[j]^=1<<i;D[i]++;D[j]++;self(self,k+1);B[i]^=1<<j;B[j]^=1<<i;C[i]^=1<<j;C[j]^=1<<i;self(self,k+1);C[i]^=1<<j;C[j]^=1<<i;D[i]--;D[j]--;};rec(rec,0);cout<<"n="<<n<<" colorings="<<all<<" single-anomaly pairs="<<one;for(auto [s,c]:classes)cout<<" "<<s<<"="<<c;cout<<" PASS\n";}}

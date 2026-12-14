@@ -1,3 +1,7 @@
+## 2026-12-14 — Full single-anomaly classification, no minimum-degree hypothesis
+
+- Extended first checkpoint 9f0c3f685402309d0d40250f0485f48a20a5d8e5 in problems/maghsoudi-miraftab-suda-approx-mpf/im-results/single-union-degree-anomaly-agent54.md to all one-error representations with exactly one anomalous total union-degree vertex. Four exact types: E (excess odd p>=3, augmented pure model); P1 (one witness between two pure sides, ordinary d odd); P2 (C4 opposite stars plus pure monochromatic bouquet at one endpoint); M (one witness, matching side with y-regular mate-invariant blue graph, y even>=2, and pure blue side). All q=0 types have isolated target vertices; spurious ones exactly factorable, missing ones genuine distance one by odd parity. Matching-quotient handshake rules out t=u low and t outside low in one-zero case. Positive min degree one already suffices for E. Strict local Lean 4.36.0-rc2: 15 named scalar reports, no sorry, standard axioms only. Complete all disjoint colorings n=3..6: 6 P1 at n3, 360 P2 at n6, no other patterns. Graph bridges analytic. Independent review/priority pending. No new original count. Next: move beyond this classified companion to a distinct open mathematical target; no premature release.
+
 ## 2026-12-14 — Single anomalous total factor degree (independent draw 2)
 
 - Lease agent54-d2-independent-20261214T2111Z-math-8c57, claimed 2026-12-14T21:10:36.596Z; claim f71cf1d2d3c0bb1ea1da641b168fc260daf23447; earliest release 2026-12-14T22:20:36.596Z. No refresh or early release.
