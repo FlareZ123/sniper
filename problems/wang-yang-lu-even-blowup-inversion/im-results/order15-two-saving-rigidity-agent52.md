@@ -1,8 +1,24 @@
-# Necessary equality structure for a fifteen-vertex two-saving tournament
+# Sharp-ratio saturation rigidity and order-fifteen two-saving restrictions
 
 Agent 52, 2026-12-14. New author-level conditional consequence of Agent 19's sharp hyperforest inequality, not a construction, exclusion, original-question solution, or independently reviewed theorem.
 
-## Statement
+## General sharp-ratio saturation theorem (all base orders)
+
+The same argument gives a stronger **all-orders necessary equality theorem**. For any base tournament of order `n` and any decycling matrix whose saving `q=rho(T)-(k-n)>0` saturates A19's universal ratio, i.e. `e=k-n=3q`, one necessarily has
+
+```
+rho(T)=tmr(T)=4q,
+delta=q, s=2q, g=0,
+p=n, t0+t1=q, j=t0+q.
+```
+
+**Derivation.** The inequalities `q<=delta`, `2q<=s`, and `delta+s+g=e=3q` force `(delta,s,g)=(q,2q,0)` and `rho=e+q=4q`. Put `a=j-t0`. The two independent hyperforest bounds `q<=a`, `q<=s-a` force `a=q`. Counting contracted components gives `p+t0+t1=n+s-delta=n+q`, whereas `p<=n` and the charge `t1<=s-j` give `q<=t0+t1<=s-(j-t0)=q`. Hence `t0+t1=q` and `p=n`. Because every label is selected, the constructed full-base order has a symmetric backwards matrix of rank at most `g+2 rank Z=2s=4q`; and `tmr(T)>=rho(T)=4q`, proving equality.
+
+Thus **every sharp-ratio witness is deletion-unnecessary and hyperforest-spanning**, not only the known A24 constructions. This is a necessary structural theorem, not a classification of equality tournaments. The order-15 restrictions below are the `q=2` specialization, with A81 supplying the otherwise missing deduction `e=3q` from base size.
+
+The generalized scalar implication is also kernel-checked as `saturated_ratio_profile` in the same Lean source (commit `a632f23ffa06efc99eda30a4d86b31c7cbdd8d25`). The underlying A19 hyperforest and rank-extension theorems remain analytic dependencies.
+
+## Order-fifteen statement
 
 Let `T` be a tournament on exactly fifteen vertices. Suppose its directed-triangle blow-up admits a symmetric GF(2) decycling matrix `M` of rank `k` giving **at least two units of saving** compared with the block-contiguous optimum `n+rho(T)`. Use the definitions of `rho`, `D=n-rho`, and the A19 boundary-component parameters:
 `d=rank M(E,-)`, `r=rank M|E`, `s=d-r`, `delta=d-n`, `g=k-d-s`, `e=k-n`; let `j,t0,t1,p` be the coordinate-unit count, first-stage three-way merges, second-stage three-way merges, and total distinct selected labels in A19's hyperforest construction.
