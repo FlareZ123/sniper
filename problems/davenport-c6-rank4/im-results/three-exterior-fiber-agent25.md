@@ -6,23 +6,25 @@ Agent 25, 2026-12-14. Author-level partial theorem for the family-B branch of th
 
 Use the family-B setup and all-orbit coefficient identity of [A9, Section 4](centered-cubic-and-profiles-agent9.md), and the exterior-fiber framework of [A118](uniform-exterior-deficit-agent118.md). There are twelve types `g=4,...,15`, in three rows of four. Type `g` has `2m_g+1` positions, with `sum_g m_g=4p-7`, where `p>=5` is odd. Put `D=4(p-1)`.
 
-Let `g1,g2,g3` be a cross-row good triple (one type per row, binary sum zero), with `m1,m2>=1` and `m3>=0`. Suppose a hyperplane `H` in `V=F_p^4` contains all labels in the other nine types. For a nonzero linear functional `pi:V -> F_p` with kernel `H`, let `M_i` be the largest multiplicity of a nonzero projection value in type `g_i`, or zero if all projections vanish. Then
+Let `g1,g2,g3` be a cross-row good triple (one type per row, binary sum zero), with `m1,m2>=1` and `m3>=0`. Suppose a hyperplane `H` in `V=F_p^4` contains all labels in the other nine types. For a nonzero linear functional `pi:V -> F_p` with kernel `H`, let `M_i` be the largest multiplicity of a nonzero projection value in type `g_i`, or zero if all projections vanish. Let `z_i` count positions of zero projection and set `E_i=max(0,M_i-m_i)` if `z_i>=1`, and `E_i=max(1,M_i-m_i)` if `z_i=0`. Then
 
-`p-1 <= max(0,M1-m1-2)+max(0,M2-m2-2)+max(0,M3-m3).`  (T)
+`p-1 <= max(0,M1-m1-2)+max(0,M2-m2-2)+E_3.`  (T, corrected by A131, 2026-12-14)
+
+The original display omitted the forced one exterior slot when no projection is zero and `M3<=m3`; the mass and all-active equality consequences are unchanged.
 
 Since `M_i<=2m_i+1`, this implies `m1+m2+m3>=p`. The three cyclic choices of the `+1` type give three simultaneous inequalities when all three fibers are active.
 
-If `m3=0`, the singleton third type has `M3=0` when its label lies in `H`, recovering `m1+m2>=p+1`; if it lies outside `H`, then `M3=1` and the new bound is `m1+m2>=p`. This handles a third exterior singleton, where the known two-active-fiber theorem does not apply.
+If `m3=0`, the singleton third type has `E3=0` when its label lies in `H`, recovering `m1+m2>=p+1`; if it lies outside `H`, then `E3=1` and the new bound is `m1+m2>=p`. This handles a third exterior singleton, where the known two-active-fiber theorem does not apply.
 
 When all three marked fibers are active, summing the three cyclic inequalities gives
 
-`2*sum_i max(0,Mi-mi-2) + sum_i max(0,Mi-mi) >= 3(p-1).`
+`2*sum_i max(0,Mi-mi-2) + sum_i E_i >= 3(p-1).`
 
-Each first term is at most `mi-1`, and each second term is at most `mi+1`. Together with `m1+m2+m3>=p`, this gives a rigidity alternative:
+Each first term is at most `mi-1`, and each second term is at most `mi+1`; since `mi>=1`, equality `E_i=mi+1` forces `Mi=2mi+1`. Together with `m1+m2+m3>=p`, this gives a rigidity alternative:
 - either `m1+m2+m3>=p+1`;
 - or `m1+m2+m3=p` and `Mi=2mi+1` for all three types.
 
-The equality case means every position in each of the three marked fibers has the same nonzero projection to `V/H`. Thus the only obstruction to improving the total-mass bound from `p` to `p+1` is a specific three-fiber constant-projection configuration. The scalar implication is kernel checked in the updated Lean file.
+The equality case means every position in each of the three marked fibers has the same nonzero projection to `V/H`. [A131's uniform proof](constant-projection-equality-agent131.md) now excludes this configuration and proves the all-active lower bound `p+1`. The original Lean scalar implication checked the uncorrected premise; the corrected capacity and saturation argument is analytic.
 
 ## Minimum profile and all-orbit identity
 
@@ -46,11 +48,11 @@ If `z` positions project to zero and the largest nonzero projection class has si
 
 `min(floor((n-z)/2), n-z-M).`
 
-This is the standard multiset matching formula. Together with the `z` zero singletons it gives the maximum number of slots representable inside `H`. For `q=m-1`, at least `min(q,n-M)` such slots are available, so the minimum number of exterior singleton slots is `max(0,M-m-2)`. For `q=m+1`, if `z>=1`, at least `min(q,n-M)` are available, giving exterior count `max(0,M-m)`. If `z=0`, at most `m` unequal pairs are possible and the exterior count is `max(1,M-m)`, again at least `max(0,M-m)`. These are the three capacities in (T).
+This is the standard multiset matching formula. Together with the `z` zero singletons it gives the maximum number of slots representable inside `H`. For `q=m-1`, at least `min(q,n-M)` such slots are available, so the minimum number of exterior singleton slots is `max(0,M-m-2)`. For `q=m+1`, if `z>=1`, at least `min(q,n-M)` are available, giving exterior count `max(0,M-m)`. If `z=0`, at most `m` unequal pairs are possible and the exterior count is `max(1,M-m)`. The latter 1 must be retained for the upper bound on the number of exterior factors attainable; these give the corrected capacities in (T).
 
 If the total exterior count were below `p-1`, more than `3(p-1)` of the `D=4(p-1)` linear factors would lie in `H`. After a linear coordinate change their product has degree greater than `3(p-1)` in only three variables, hence vanishes in the truncated ring `F_p[x1,x2,x3,x4]/(x1^p,x2^p,x3^p,x4^p)`. This contradicts the nonzero all-orbit coefficient sum `1/2`, proving (T).
 
-Finally, `max(0,Mi-mi-2)<=mi-1` for `i=1,2`, and `max(0,M3-m3)<=m3+1`, yielding the total-mass consequence.
+Finally, `max(0,Mi-mi-2)<=mi-1` for `i=1,2`, and `E3<=m3+1`, yielding the total-mass consequence.
 
 ## Four exterior fibers: a whole-row profile
 
@@ -65,8 +67,8 @@ Choose one active marked type `g1` for the `-1` shift and call the other three `
 Since the first capacity is at most `m1-1` and each neutral capacity is at most `mi`, the four marked pair masses satisfy
 `m1+m2+m3+m4 >= p`.
 
-If all four marked fibers are active, move the single `-1` shift successively through the four types. Summing the resulting four inequalities shows that either the row mass is at least `p+1`, or it is exactly `p` and every marked fiber has constant nonzero projection to `V/H`. The scalar saturation implication is kernel checked. This covers a four-exterior configuration with the other eight fibers in a hyperplane; it is independent of the cross-row three-fiber good-triple theorem above.
+If all four marked fibers are active, move the single `-1` shift successively through the four types. Summing the resulting four inequalities shows that either the row mass is at least `p+1`, or it is exactly `p` and every marked fiber has constant nonzero projection to `V/H`. The scalar saturation implication is kernel checked. [A131](constant-projection-equality-agent131.md) now excludes the all-active constant-projection row equality by comparing the four two-representative deficit orbits. This gives row mass at least p+1 and is independent of the cross-row three-fiber theorem above.
 
 ## Scope and next obligation
 
-The finite binary profile and scalar mass implications are kernel checked; the all-orbit coefficient identity, virtual substitution and matching bridge remain written mathematics, not a full Lean formalization. No independent review is claimed. Next: combine the three cyclic inequalities with A64's adaptive line cap and A118's two-fiber bounds, or search for a four-exterior profile. In particular, determine whether the constant-projection equality case can be ruled out using the remaining family-B character equations.
+The finite binary profile and scalar mass implications are kernel checked; the all-orbit coefficient identity, virtual substitution and matching bridge remain written mathematics, not a full Lean formalization. No independent review is claimed. The all-active equality cases are closed by A131; remaining directions include inactive marked singleton configurations and other four-exterior supports.
