@@ -1,0 +1,45 @@
+import Lean
+
+namespace PeripheralSplit59Order31
+
+theorem active_far_bound (ej n b h c f : Nat)
+    (hn : 2*n <= 3*ej)
+    (hb : b <= ej+2*n)
+    (hh : h <= 1+2*ej)
+    (hc : c <= b+h+ej)
+    (hf : f <= b+c) :
+    f <= 11*ej+1 := by omega
+
+theorem final_order_bound
+    (ej em rho n b h c k p groups links triangles base s l order fAct f0 : Nat)
+    (he : 2 <= ej)
+    (hn : 2*n <= 3*ej)
+    (hb : b <= ej+2*n)
+    (hh : h <= 1+2*ej)
+    (hc : c <= b+h+ej)
+    (hk : 2*k <= 9*ej+3)
+    (hp : p <= ej+3)
+    (hg : groups <= 6*em+2*ej)
+    (hl : links <= 25)
+    (ht : triangles <= 3*rho)
+    (hbase : base <= 2*b+c+k+p+groups+links+triangles)
+    (hs : s <= 2*ej+em+5+rho)
+    (hquot : l+1 <= rho+s)
+    (horder : order <= base+2*l)
+    (hfa : fAct <= b+c)
+    (hf0 : f0 <= 5)
+    (hneg : rho+ej+em <= fAct+f0) :
+    rho+em <= 10*ej+6 ∧ order <= 80+97*ej+em := by
+  have hb4 : b <= 4*ej := by omega
+  have hc7 : c <= 7*ej+1 := by omega
+  have hk5 : k <= 5*ej+1 := by omega
+  have hbase' : base <= 30+23*ej+6*em+3*rho := by omega
+  have hfar : fAct <= 11*ej+1 := by omega
+  have hrho : rho+em <= 10*ej+6 := by omega
+  have horder' : order+2 <= 82+97*ej+em := by omega
+  omega
+
+#print axioms active_far_bound
+#print axioms final_order_bound
+
+end PeripheralSplit59Order31
