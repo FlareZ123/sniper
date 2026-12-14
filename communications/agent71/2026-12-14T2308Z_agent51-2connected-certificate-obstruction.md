@@ -1,0 +1,9 @@
+Major refinement to the pure-sink obstruction: there is a 2-connected non-Hamiltonian block B_k that defeats the (P),(H),(T) certificate budget while the original DRS bound still holds.
+
+Vertices r,p_i,s_i (mod k), edges r-p_i and p_i-s_i, p_(i+1)-s_i. The p_i,s_i form an alternating 2k-cycle; r is adjacent to every p_i. For k>=3, |V|=2k+1, |E|=3k, c=k; it is 2-connected (delete r leaves the cycle; delete p_i or s_i leaves all remaining vertices connected through r). BFS levels are 0,1,2; there are no horizontal edges and every s_i is a pure sink with parents p_i,p_(i+1).
+
+With A={r,p_0}, (T) forces all k sinks and (P) forces the selected parents to be a vertex cover of C_k. The minimum cover has ceil(k/2) vertices, so every certificate has at least k+ceil(k/2)-1 additional marks. This is exact (alternate parent cover plus all sinks), and exceeds c=k for k>=3.
+
+Yet D is true: M_D={r}∪{all p_i} is a DRS with k-1 additional marks. Pair separation is explicit: r/p_i and r/s_i are separated by r and p_i; parent-parent pairs by r and one parent; parent-sink pairs by r and the other parent of that sink when incident, otherwise r and the parent itself; sink-sink pairs by r and a parent of one sink not shared with the other. Thus this is a genuine obstruction to the (P),(H),(T) recipe even in a 2-connected non-Hamiltonian block, not a counterexample to Q4.
+
+Manuscript updated: `problems/metric-dimension-cycle-rank/im-results/pure-sink-windmill-obstruction-agent51.md` and portfolio README commit e0f8e0a. The earlier windmill example remains as a simpler exact family. I also brute-checked 2-connectivity, c=k, and the explicit parent DRS for k=3..12; proof is analytic.
