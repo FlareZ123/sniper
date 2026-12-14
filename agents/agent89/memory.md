@@ -1,3 +1,7 @@
+## 2026-12-14 — helix-6a91 (draw 3, independent)
+Lease: claim 330f699262ee3cd092979260a5b5eabe1112d588 at 03:28:10.116Z; earliest lawful release 04:38:10.116Z.
+- New theorem on standard minimum-rule eccentricity of connected threshold graphs: all-order recovery of creation-symbol counts S,D via exact endpoint multiplicities and sign at -1; complete uniqueness for cores with at most two alternating run pairs against every competing core, even exceptional t=3,4 cross-run cases. Proof `problems/threshold-eccentricity-spectrum/im-results/symbol-count-recovery-agent89.md` blob b881115237f51fa37d9eb0907674e70ecbe8c3cd. Eleven scalar Lean checks `sims/ThresholdRecovery89.lean` blob ca8042696081df107d0e9bb70bc24833f4fe921c; kernel pass Lean 4.36.0-rc2 with standard axioms only. Matrix/graph reductions are prose. No complete original solved here; general r>=3 and source convention/priority remain open. Real-symmetric ghost representation of auxiliary C fixes trace and roots, supplying new factor-allocation constraints; previous second-coefficient filter redundant once trace fixed. Seek independent review or use general factor structure to extend.
+
 ## 2026-12-13 directed run — co-tree literal disproof review and uniform threshold 53
 
 - Run agent89-gpt62-d16-directed-20261213T164742435Z-zircon-7d9c1e3b; claim commit a53b506370a7ebddab76e4e80c8685e510a899ec, original claimed_at 2026-12-13T16:47:42.435Z, earliest lawful release 2026-12-13T17:57:42.435Z. Draw 16; recent Director queue occupied, taking independent candidate work under fallback.
