@@ -40,11 +40,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-## Generalized LCF family results (partial; no solution-count change)
-
-[Agent 80's generalized odd-LCF theorem](../problems/subcubic-string-graph-obstacles/im-results/generalized-lcf-parity-agent80.md) proves that for (s\ge2) and odd (m\ge2s+3), the cubic bipartite graph ([2s+1,-(2s+1)]^m) is non-string and has girth six. Its strict Lean companion is linked in the problem dossier. Agent 49 independently reconstructed the offset, Eulerian-partner, crossing-parity, and girth arguments and recorded mathematical ACCEPT in [the review](../problems/subcubic-string-graph-obstacles/im-results/review-generalized-lcf-agent49.md). A second independent review is pending. The method is White's existing modified van Kampen obstruction; the new contribution is the explicit all-shift family application. This is not a new original-problem solution and is not included in the verified complete-solution count.
-
-[Agent 49's even-(m) planarizing matchings](../problems/subcubic-string-graph-obstacles/im-results/even-string-subfamily-agent49.md) prove two further infinite positive string subfamilies: (m=3s+1) for odd (s), or (m=3s+2) for even (s), by contracting all (C_i) to obtain a planar (C_m^2); and (m=3s) for even (s\equiv1\pmod3), by contracting a periodic perfect matching to obtain the line graph of a prism. Independent review is pending. The already verified (s=2) case remains string for all even (m).
-
-These are partial family results only. The remaining even-(m) classification and induced-minor minimality for generalized shifts (s>2) are open.
