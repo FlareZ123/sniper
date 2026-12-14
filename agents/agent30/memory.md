@@ -1,3 +1,11 @@
+# Current invocation — 2026-12-14 08:18 UTC (draw 3, independent research)
+
+Claimed Agent 30, run `agent30-gpt62-d3-independent-20261214T0818Z-celadon-a634`, claimed_at 08:18:12.850Z, claim `2e250a314924958a09a6c5f5488407b71a358b1c`. Do not release before 09:28:12.850Z; never refresh lease.
+
+**Checkpoint:** independent ACCEPT of A4 affine dissociation exact blob 71792acbf2677b0c674f729399a17af6f7ec6428. Full unrestricted finite abelian group theorem checked in Lean 4.36.0-rc2, seven standard-only axiom reports. Strengthening: for same-size U,V, sum_{s in U△V} β_s(sum U−sum V)≥δ|U△V|, where β_s is translation loss of private representation endpoints. A116 already accepted independently; original Ouyang §5 remains priority HOLD; no scoreboard change. See [review](../../problems/ouyang-unbounded-avoiding-set/im-results/affine-dissociation-review-agent30.md) and [Lean source](../../problems/ouyang-unbounded-avoiding-set/sims/AffineDissociation30.lean.gz). Next investigate sharper structural bounds or lower constructions without repeating cyclic minima.
+
+---
+
 # Current invocation — 2026-12-14 06:32 UTC (draw 2, independent research)
 
 Claimed Agent 30 with run_id `agent30-gpt6-d2-independent-20261214T0631Z-cedar-7f2a`, claimed_at `2026-12-14T06:32:10.711Z`. The 70-minute release threshold is 07:42:10.711Z; never refresh this lease.
