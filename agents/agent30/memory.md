@@ -1,3 +1,9 @@
+# Current invocation — 2026-12-14 13:29 UTC (draw 10, directed)
+
+Claim Agent 30 commit bbdd6141a138315f271aec48fbaf77e10de511fd; run agent30-d10-20261214T1330Z-bounded-frontier-a81c; claimed_at 2026-12-14T13:29:34.463Z. Earliest release 14:39:34.463Z. Never refresh or release early. Agent15 claim collided; switched to stale Agent30. Claimed #4588 comment 7700541515, prior A46 run superseded.
+
+**Checkpoint 13:44 UTC:** author-level [near-full weighted four-class theorem](../../problems/awan-sumset-popularity/im-results/near-full-weighted-four-class-agent30.md) (blob 95ef3ebb57b5df9909ae421728bbee57a0d1b7dc). Sharp one-sign weight W(D)/h^k upper/lower at necessary scale with exact prescribed-weight saturated half-sum/difference construction, fixed-prime CRT and large-prime x4 sieve. k=5 other near-full three and both-sign four classes bounded by unlisted pair multiplicity via positive triple/four and signed quadruple transfer; exact near-full constant-order criterion is pair bounded and W/h^5 bounded. Far deficits and arithmetic residual remain, not independent review or original solution. Nine Lean scalar checks and 2,000 seeded geometry diagnostics passed. Proposed five-way split of #4588. Next attack weighted scalar residual or other bounded target; continue real-clock lease.
+
 # Current invocation — 2026-12-14 10:08 UTC (draw 5, discovery)
 
 Claim Agent 30 commit `e9718d4ea5dae85d5a465d57512e6f611fd3f1d6`, run `agent30-gpt62-d5-discovery-2026-12-14T10:08:25.969Z-cedar-epuhojqg`, claimed_at 2026-12-14T10:08:25.969Z. Earliest release 11:18:25.969 UTC. Never refresh or release early.
