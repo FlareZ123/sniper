@@ -61,3 +61,30 @@ This does **not** transfer an escape-controlled stochastic kernel. Agent 49's st
 ## Lean-checked quantitative core lemma
 
 The detour estimate used in Theorem 1 is formalized in [TreeEscapeCore7.lean](../sims/TreeEscapeCore7.lean). Lean 4.36.0-rc2 with `lean --error=hasSorry` checks `chain_bound` (path-length accumulation from the triangle inequality) and `excursion_bound` (the explicit (H=S+SL(2S+A)) bound). The reported axiom dependencies are only `propext` and `Quot.sound`. The formalization assumes the two branch-crossing indices supplied by the tree argument; it does not formalize that tree-specific crossing lemma, König's lemma, or the quasi-isometry comparison.
+
+
+## 5. Complete one- and two-ended tree case
+
+**Theorem 4.** If (T) is an infinite locally finite tree of uniformly bounded degree with one or two ends, then
+\[
+\operatorname{pdim}_{\rm esc}(T)=1.
+\]
+Consequently Liu–Xiang Q1 holds for every quasi-isometric pair of such trees, since the number of ends is a quasi-isometry invariant.
+
+**Uniform linear escape bound.** In a one-ended tree there is exactly one geodesic ray from each root (u). In a two-ended tree there is a unique bi-infinite geodesic (ell); if (p) is the projection of (u) to (ell), the union of all geodesic rays from (u) is ([u,p]\cup\ell). By Theorem 1, every ((L,A))-quasi-ray lies within (H) of one of these geodesic rays. Therefore every vertex in the rough escape set of radius (R) lies within (h=H+C) of a single ray (one end), or of the stem plus the two-ended line (two ends). A radius-((R+h)) ball meets the latter set in at most (3(R+h)+1) vertices. Bounded degree then gives
+\[
+N_T^\infty(u,R;L,A,C)\le D_{L,A,C,\Delta}(1+R)
+\]
+with (D) independent of the root (u).
+
+**Upper bound.** Suppose (s>1) were admissible, with a witness family (K_n) and fixed annular-envelope constants. The linear escape bound gives, uniformly in (n,u),
+\[
+\sum_{v\in\mathcal A_j(u)}K_n(u,v)\le D'2^{-j(s-1)}.
+\]
+Choose (J) so that the sum over (j\ge J) is at most (1/2). Every row then has at least (1/2) of its stochastic mass in a fixed radius-(2^{J-1}) ball. Uniform bounded degree bounds the size of that ball by (M), so every row has some entry (diagonal allowed) at least \(\delta=1/(2M)\).
+
+For completeness, this uniform atom gap forces a uniform percolation threshold above one. Regard (K_n) as a Markov transition kernel. From every state (u), either (K_n(u,u)\ge\delta), which immediately prevents a simple path from taking that step, or there is (v\ne u) with (K_n(u,v)\ge\delta); symmetry gives (K_n(v,u)\ge\delta), so the two-step walk returns to (u) with probability at least \(\delta^2\). Conditional on every even-time state, the probability of avoiding this self-intersection over the next two steps is at most (1-\delta^2\). Hence the total (K_n)-weight of self-avoiding paths of length (2m) from any root is at most \((1-\delta^2)^m\). Since an open edge has probability at most \(\lambda K_n(u,v)\), the expected number of open self-avoiding paths of length (2m\) is at most \((\lambda^2(1-\delta^2))^m\). For \(\lambda<(1-\delta^2)^{-1/2}\), this tends to zero, uniformly in (n), contradicting \(\lambda_c(K_n)\to1\). Thus no (s>1) is admissible.
+
+**Lower bound.** Agent 4's Theorem C in [the backbone/room-chain analysis](backbone-capacity-and-room-chain-agent4.md) proves that exponent (1) is admissible on every infinite connected locally finite graph: an infinite geodesic ray gives (N(o,R;1,0,0)\ge R+1), and the individual-parent-radius construction builds a single symmetric stochastic kernel with critical intensity exactly one. This applies to (T), so \(\operatorname{pdim}_{\rm esc}(T)\ge1\). Combined with the upper bound, equality follows. \(\square\)
+
+This is a complete solution of the one- and two-ended tree subcase, not of general Q1. Trees with at least three ends remain open. The Lean file formalizes the quantitative detour inequality used above; the end classification and percolation argument are proved analytically.
