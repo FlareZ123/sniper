@@ -42,7 +42,25 @@ The graph data are 2-Lipschitz. Yet the Newton divided differences at nodes \(0,
  [a_0,a_1,a_2]b=-\varepsilon^{-1},\qquad
  [a_0,a_1,a_2,a_3]b=\varepsilon^{-1}+\frac{2}{1-2\varepsilon}.
 \]
-Consequently the cubic interpolation polynomial has a coefficient diverging like \(\varepsilon^{-1}\), despite the uniformly well-conditioned projection and uniformly Lipschitz graph data. This is an exact divided-difference calculation.
+Consequently the cubic interpolation polynomial has a coefficient diverging like \(\varepsilon^{-1}\).
+
+In fact, the obstruction is not an artifact of choosing the first coordinate. Let \(u=(c,s)\) be any unit projection direction, and let \(v=(-s,c)\) be its transverse unit direction. Write \(t_i=u\cdot x_i\) and \(r_i=v\cdot x_i\). If the projection is uniformly nondegenerate on all pairs, say
+\[
+ |t_i-t_j|\ge\delta |x_i-x_j|\qquad(i\ne j)
+\]
+for a fixed \(\delta>0\), then the first three projected nodes are distinct and
+\[
+ [t_0,t_1,t_2]r
+ =\frac{1}{\varepsilon c(c^2-s^2)}.
+\]
+Indeed the first divided differences on the two short edges are
+\[
+ [t_0,t_1]r=\frac{c-s}{c+s},\qquad
+ [t_1,t_2]r=-\frac{c+s}{c-s},
+\]
+whose difference divided by \(t_2-t_0=2\varepsilon c\) gives the displayed formula. Pairwise nondegeneracy forces \(|c|\), \(|c+s|\), and \(|c-s|\) to be bounded below in terms of \(\delta\), so this second divided difference has magnitude at least \(1/\varepsilon\). The fourth point is a fixed positive projected distance from the short cluster; pairwise nondegeneracy also bounds the other divided differences involving it, so the third divided difference \([t_0,t_1,t_2,t_3]r\), which is the cubic coefficient in Newton form, diverges at order \(\varepsilon^{-1}\) as well. Thus **every** projection with a fixed pairwise separation constant has an unbounded global interpolation coefficient on this family.
+
+This is an exact obstruction, not a numerical artifact.
 
 The example identifies the missing hypothesis in a direct application of the bounded analytic-module theorem: the theorem needs uniform control of the coefficient functions in its analytic coefficient algebra, not merely bounded graph values or first divided differences. A global polynomial chart can amplify a small cluster's higher divided differences without bound.
 
