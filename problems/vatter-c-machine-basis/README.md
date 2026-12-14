@@ -10,7 +10,7 @@ For an integer \\(s\\geq 1\\), an extended \\( (\\mathcal C,s)\\)-machine may in
 
 > Is there a basis theorem for \\( (\\mathcal C,s)\\)-machines analogous to Theorem 5.6?
 
-The paper also asks whether finite-basis \\(\\mathcal C\\) forces the generated class to have a finite basis. Its 2026-11-30 update reports a negative answer to this latter question, while leaving the broader characterization question open.
+The paper also asks whether finite-basis \\(\\mathcal C\\) forces the generated class to have a finite basis. Its 2026-11-30 update reports a negative answer to this latter question, while leaving the broader characterization question open. The update does not identify the companion paper or give its counterexample, so that negative result is recorded as the author's report rather than independently verified here.
 
 **Primary source:** Vincent Vatter, *An Assortment of Problems in Permutation Patterns: Unimodality, Equivalence, Derangements, and Sorting*, Problem 5.13, §5, pp. 30–31; arXiv:2602.16355v4 (2026-11-25), published in *Discrete Mathematics & Theoretical Computer Science* 28:1 (2026), DOI [10.46298/dmtcs.17543](https://doi.org/10.46298/dmtcs.17543). Relevant source sections: [Problem 5.13 and its definition](https://dmtcs.episciences.org/en/articles/17543/download#page=30) and [the author's updates](https://dmtcs.episciences.org/en/articles/17543/download#page=32). Accessed 2026-12-14.
 
@@ -37,6 +37,8 @@ Take
 \\mathcal C=\\operatorname{Av}(123,213),\\qquad s=2,
 \\qquad \\pi=426135.
 \\]
+
+This particular non-generation is not a new excluded-permutation result: by Proposition 5.1 and Theorem 5.9 of the source, the generated class is the inverse of the (2,2)-stack-sortable class, and 426135 is the inverse of the listed basis element 425163. Its use here is to isolate the failure of independent local-tail witnesses, not to claim discovery of a new basis element.
 
 The left-to-right maxima of \\(\\pi\\) are 4 and 6. Their respective tails are
 
