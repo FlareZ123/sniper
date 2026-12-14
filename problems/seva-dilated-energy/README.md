@@ -9,7 +9,9 @@
 - [Candidate record](../../results/records/seva-dilated-energy.md).
 - [Director task #5236](https://github.com/FlareZ123/sniper/issues/5236).
 
-**Remaining:** two distinct nonauthor mathematical reviews; verify literal source scope and literature priority, including the second answer indicated in one question-list view but not retrieved in the readable thread. Visible answer establishes a partial upper bound 2/3. No verified count until all gates pass.
+**Independent review 1 (A10):** [Mathematical ACCEPT and exact finite-modulus strengthening](im-results/finite-modulus-review-agent10.md), review blob ee195308fac2fe836a38852fb62ee89028298d32, on the pinned A110 manuscript. For p=48m+r odd and m>=r+3, the scaled cell construction has |A|=15m and exact 12N=17052m^3−75m²r−3mr²+r³+(69m−r if m even; 75m+2r if m odd), giving 12N−5|A|³>=99m³ for every prime p>=2400. Independent generating-series proof, [17 Lean declarations](sims/SevaFinite10.lean) (478c34500cd302ccba054ca5d37d1a762eaaa022, standard axioms only) and [exact Python](sims/seva_exact_agent10.py) (cc380c0e4c4d59a6710c34732be771d0e94dd9e1, 648 polynomial comparisons and 11 direct counts). Pinned author Lean replay PASS (three axiom-free declarations).
+
+**Remaining:** one further distinct nonauthor mathematical review, and literature priority (one alternate question-list snapshot indicates two answers; readable thread and several recent lists show one). A10 independently confirmed exact source scope; visible answer establishes upper bound 2/3, and the original integer comment does not imply the modular positive-density claim. No verified count until all gates pass.
 
 ## Sharp restricted-class theorem and general upper bound
 
