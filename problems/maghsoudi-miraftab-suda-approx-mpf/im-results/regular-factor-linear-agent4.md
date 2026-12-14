@@ -65,6 +65,20 @@ The regularity hypothesis can be weakened when the degree residues are controlle
 \]
 Consequently, if \(r_0s_0\not\equiv n-1\pmod4\), every row has at least one erroneous position and \(e\ge n\). This is an exact theorem for nonregular factors too. The regular-factor theorem above is a useful automatic-residue corollary: under \(e<n\), a clean row and a clean column force the two regular degrees to be even, so \(r_0s_0=0\pmod4\), which mismatches \(n-1\) whenever \(n\not\equiv1\pmod4\).
 
+## Eulerian factors: a sharper obstruction and a structural condition in the 3-mod-4 case
+
+Two useful consequences do not require regularity.
+
+1. If \(n\) is even and either factor is Eulerian (all its degrees even), then \(e\ge n\). If \(C\) is Eulerian, every row sum of \(BC\) is a sum of even \(C\)-degrees and hence is even, whereas the target row sum \(n-1\) is odd; thus every row contains an error. If \(B\) is Eulerian, apply the same argument to column sums.
+2. Suppose \(n\equiv3\pmod4\) and \(C\) is Eulerian. Let \(C_2=\{w:d_C(w)\equiv2\pmod4\}\). For every error-free row \(u\),
+   \[
+   2\equiv n-1=\sum_{w\in N_B(u)}d_C(w)
+     \equiv 2|N_B(u)\cap C_2|\pmod4.
+   \]
+   Therefore \(|N_B(u)\cap C_2|\) is odd. In particular, \(C_2\) must B-dominate every clean row. Since at most \(e\) rows are dirty, \(|N_B(C_2)|\ge n-e\). Dually, if \(B\) is Eulerian, the set \(B_2=\{w:d_B(w)\equiv2\pmod4\}\) must C-dominate every clean column, so \(|N_C(B_2)|\ge n-e\).
+
+Thus a hypothetical sublinear-error construction in the odd nonfactorizable class \(n\equiv3\pmod4\), if both factors are Eulerian, must have two special degree-2-mod-4 sets whose opposite-factor neighborhoods cover all but \(e=o(n)\) vertices. If the opposite factor has maximum degree \(\Delta\), this also gives \(e\ge n-\Delta|C_2|\) (and the transpose bound). These are structural necessities, not an unrestricted lower bound.
+
 ## Formal certificate and scope
 
 RegularMPF4.lean kernel-checks (i) the exact arithmetic obstruction that an even-by-even degree product cannot equal \(n-1\) outside the 1 modulo 4 class, and (ii) the injective choice of one distinct ordered error position from each row whenever every row has a nonzero error witness. The graph-theoretic parity identities and the passage from \(e<n\) to a clean row and clean column are given analytically above, not claimed formalized in Lean. The Lean file imports only Lean; it uses no sorry or nonstandard axioms.
