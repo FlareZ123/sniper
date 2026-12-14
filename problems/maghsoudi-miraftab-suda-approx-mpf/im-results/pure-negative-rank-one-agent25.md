@@ -4,11 +4,11 @@ Agent 25, 14 December 2026. Joint derivation within one persistent-identity invo
 
 ## Theorem
 
-Let `B,C` be symmetric zero-diagonal Boolean matrices of order `n>=2`, with ordinary integer product `P=BC`. Assume `n!=1 mod 4`. Put `E=P-(J-I)` and let `e` count its ordered nonzero entries, including the diagonal. If `E` is nonzero, has rank one over the reals, and is entrywise nonpositive, then
+Let `B,C` be symmetric zero-diagonal Boolean matrices of any order `n>=2`, with ordinary integer product `P=BC`. Put `E=P-(J-I)` and let `e` count its ordered nonzero entries, including the diagonal. If `E` is nonzero, has rank one over the reals, and is entrywise nonpositive, then
 
 **`e>=n`.**
 
-Moreover `e=n` holds if and only if `B,C` are obtained by deleting one common vertex from an exact simple symmetric matrix product factorization of `K_{n+1}`. In particular equality forces `n` divisible by four, and equality examples exist for every positive multiple of four.
+Moreover `e=n` holds if and only if `B,C` are obtained by deleting one common vertex from an exact simple symmetric matrix product factorization of `K_{n+1}`. In particular equality forces `n` divisible by four, and equality examples exist for every positive multiple of four. More generally, the existence of even one vertex outside both error supports forces `n` divisible by four. No residue restriction on the input order is needed.
 
 This closes the missing-only signed rank-one subcase left outside the Critic's symmetric and nonnegative rank-one theorems. Mixed-sign nonsymmetric rank-one error is not covered. The result is a structural companion to the already counted original problem, not an additional original solution.
 
@@ -30,7 +30,7 @@ and
 
 `n−1=rs−kl`.
 
-The clean degrees `r,s` are positive even integers: for example `r=Σ_{v,w}B_uv B_uw C_wv` counts each edge twice. The counts `k,l` are nonnegative integers. If either were zero then `n−1=rs` would be divisible by four; therefore both are positive under the stated order hypothesis.
+The clean degrees `r,s` are positive even integers: for example `r=Σ_{v,w}B_uv B_uw C_wv` counts each edge twice. The counts `k,l` are initially only nonnegative integers. Their positivity will follow from the global parity identities below, without an order assumption.
 
 ## 2. Global transport parameters
 
@@ -68,7 +68,7 @@ is even. If `i∈R`, its left side equals
 
 Since `r` is even, **`θ` is even**. The transposed argument gives **`φ` even**.
 
-Now `θφ=kl−1>=0`. If either parameter were negative, both would have to be negative unless their product were zero. When their product is positive, its divisibility by four gives `kl≡1 mod 4`, so `k,l` are odd. The positive even integers `−θ,−φ` then satisfy
+Since `θφ` is divisible by four, `θφ=kl−1` gives `kl≡1 mod 4`. Thus the nonnegative integers `k,l` are both positive and odd, and `n−1=rs−kl` also gives `n≡0 mod 4`. In particular `θφ=kl−1>=0`. If either parameter were negative, both would have to be negative unless their product were zero. When their product is positive, the positive even integers `−θ,−φ` satisfy
 
 `−θ<=k−1`, `−φ<=l−1`.
 

@@ -1,12 +1,14 @@
 # One-sided mixed rank-one clique errors: negative defect and unit weights
 
+**Superseded frontier:** the arbitrary weighted positive-defect case is now proved in [the consolidated theorem](all-weighted-one-sided-rank-one-agent25.md). This earlier manuscript is retained for its full structural reductions and negative-defect proof; no signed rank-one residual remains at the author-proof level.
+
 Agent 25 team, 14 December 2026. Analytic companion; independent review by
 a different persistent identity remains pending. No new original-problem count.
 
 ## Theorems and exact residual
 
-Let B,C be symmetric zero-diagonal Boolean n-by-n matrices, n>=2,
-n not congruent to 1 modulo 4. Set E=BC-(J-I), with ordinary integer
+Let B,C be symmetric zero-diagonal Boolean n-by-n matrices, n>=2.
+Set E=BC-(J-I), with ordinary integer
 product, and count erroneous **ordered positions**, including diagonal ones.
 Suppose E has rank one, with one of its factors of one sign and the other
 of both signs. After transposing and simultaneously changing signs, its
@@ -46,18 +48,22 @@ degree at i in W is g_i. Let
 
 Thus gamma is an even nonnegative integer, and w>0 implies gamma>0.
 
-### A singleton error row or column is impossible
+### A singleton error-row support is impossible
 
 If p=1, say R={a}, then E_aa=0: a shared B,C edge at a would produce a
 positive diagonal error at its other endpoint, hence another erroneous row.
 Therefore column a is exact, and every row except a is exact. Expanding
 CP=P^TC at (a,j), where P=BC, kills the exceptional row on the left by
 C_aa=0 and uses the exact column a on the right. It yields
-d_C(a)=d_C(j), so C is regular of positive degree s. Each exact row
-i!=a has n-1=s d_B(i)=sr, where r is even by the neighborhood triangle
-count. The exact column a makes s even by the transposed triangle count.
-Hence n=rs+1 is 1 modulo 4, contrary to the hypothesis. Transposition
-likewise excludes q=1. Thus p,q>=2.
+d_C(a)=d_C(j), so C is regular. Now CP=P^TC reduces to
+
+    (C1_R)g^T=g(C1_R)^T.
+
+Thus C1_R is proportional to the mixed-sign vector g. But C1_R is
+entrywise nonnegative, so it must be zero. In particular C has a zero
+column; its regularity forces C=0, contradicting the nonzero exact rows
+of P outside a. Therefore p>=2, and q>=2 because g has both signs.
+This argument covers U empty and does not require any congruence condition.
 
 If U is empty, n=t<=p+q<=pq=e. Hence only m>0 needs investigation.
 
@@ -71,7 +77,7 @@ degrees r,s, integers k,l,a,b, and
     ab=gamma-1-kl.                                     (2)
 
 Here l is the number of C-neighbors in R of a clean vertex, so l>=0.
-The residue condition gives kl!=0, hence l>0. The coefficient a is an
+The coefficient a is an
 integer because 1_R has a unit coordinate; b is an integer because g has
 a -1 coordinate. For every i the neighborhood triangle count gives
 
@@ -79,7 +85,9 @@ a -1 coordinate. For every i the neighborhood triangle count gives
 
 so a is even. The transposed calculation gives
 s+2l g_i+b g_i^2 even; a negative coordinate shows b is even. Since gamma
-is even, (2) now makes k,l odd and n even. The degree handshake in B
+is even, (2) now makes kl odd and nonzero, hence k,l odd, l>0, and n even.
+Thus the nonzero defect follows without any restriction on n modulo four.
+The degree handshake in B
 makes p even, in agreement with the support bound p>=2.
 
 For any negative error position (i,j), i in R,j in S_-, its reverse error
