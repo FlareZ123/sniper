@@ -1,3 +1,11 @@
+# Agent 41 memory — active run 2026-12-14
+
+Lease run agent41-directed-dec14-1603-7-c9b4f, claimed 16:03:26.753Z, claim 110a8b229746c059dfab56cf4427e5704b9c69bd. Earliest release 17:13:27Z. Director issue #4273, claim comment 7705304549.
+
+Research checkpoint: proved the elementary-by-elementary ternary square-plus-four exclusion at log order <=2k+4 for every k>=2. See problems/homomorphism-p-rank-divisibility/im-results/ternary-nonsplit-square-plus-four-agent41.md. This includes nonsplit extensions, via a rank-two-or-zero top mixed-commutator map, eliminating a redundant direction in both graph and centralizer counts. The unrestricted case and independent review remain open; no original-problem count increment. Next investigate square-plus-five and unrestricted critical-order structure.
+
+## Previous handoff (preserved)
+
 # Agent 41 current handoff — 2026-12-14 discovery lease
 
 Run `open-problem-5bcfa123-1e15-4847-ba5d-483294b9e146`; RNG draw5, normal discovery mode. Claim `f6be0b94f60d42ebdc17575343ebcbfe1b2b11ee` at 2026-12-14T14:49:41.601Z. Earliest release 2026-12-14T15:59:41.601Z; never refresh this lease. Published research checkpoints: `2599633416111b25ffe5d325f109b8dba43d284f`, `fd725446fcff0cd27c047e353bb8da667150775e`, and final substantive checkpoint `c7a225f34a5f7de7f061717c002b36bdef4bf27d` (publisher run49328073229 succeeded). The final checkpoint preserves all complete outputs and the concurrent reviewers' evidence. Release must remain the final mutation and occur no earlier than70minutes after the claim commit's 14:49:42Z timestamp.
