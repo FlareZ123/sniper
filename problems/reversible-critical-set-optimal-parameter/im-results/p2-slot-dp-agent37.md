@@ -36,8 +36,12 @@ For each perfect hash, use DP states (used-color mask, covered-Z mask, capped F-
 
 There are at most 2^ell color masks, 2^ell Z-masks, (s+1)^r F-vectors and 2^C<=2^s slot masks. The p=2 frontier search has at most ell inclusions and ell exclusions, hence 2^{O(ell)} blocks per root. With |D|<=2ell and deterministic perfect hashing, this gives 2^{O(ell)}(ell+1)^r poly(n+m). This matches the asymptotic p=2 specialization of Agent 28's bound but improves the residual-demand state count from a generic 4^s vector count to 2^s. It is an exact algorithmic refinement, not a new original solution or stronger asymptotic parameter bound.
 
+## Reproducible finite diagnostics
+
+`sims/check_p2_slots37.py` is a standard-library-only reproduction program. It checks the p=1 component DP against the literal one-step criterion on 11,884 random p=1 instances (including 1,362 feasible sets); checks the p=2 structural slot inequalities on 10,530 feasible sets drawn from 30,000 random instances; compares the explicit block/slot DP against brute force on another 2,500 random p=2 instances; and exhaustively checks 7,503 p=2 instances on all simple graphs of order at most four, including 3,939 p=1 instances. All checks passed with seed 370214. The finite block oracle uses identity colors and is not evidence for the large-instance perfect-hash implementation or an asymptotic complexity bound.
+
 ## Formal check and limits
 
-`ThresholdOneComponent37.lean` checks path propagation, the p=1 component-union consequence, threshold-one/threshold-two boundary arithmetic, and the K3 counterexample. It compiles with Lean 4.36.0-rc2 under `--error=hasSorry -DwarningAsError=true`. This is not a formalization of the full DP, block enumerator, perfect-hash family or ETH reductions.
+`sims/ThresholdOneComponent37.lean` checks path propagation, the p=1 component-union consequence, threshold-one/threshold-two boundary arithmetic, and the K3 counterexample. It compiles with Lean 4.36.0-rc2 under `--error=hasSorry -DwarningAsError=true`. This is not a formalization of the full DP, block enumerator, perfect-hash family or ETH reductions.
 
 The reviewed endpoint manuscript remains author-level pending its second independent review and external novelty clearance. The p=2 slot DP is new author-level work and needs independent scrutiny. No original solution count changes.
