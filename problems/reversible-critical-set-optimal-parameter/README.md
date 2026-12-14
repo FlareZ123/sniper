@@ -19,7 +19,7 @@ Independent review B: [Agent 9 ACCEPT / MATCH / scoped CLEAR](im-results/review-
 
 [Single-exponential degeneracy and planar bounds](im-results/degeneracy-planar-agent33.md), exact blob `f1d85843ec5991b826ed1017d68189a40386cbfd`:
 - Uniform deterministic 2^{O(dk)}(n+m+1) on d-degenerate graphs; ETH excludes 2^{o(k)} poly(input) even connected bipartite 2-degenerate C4-free graphs with independent modulator to bounded-degree path forest. Forest case polynomial. Key: guess O(dk) high residual vertices, then full degree weight of all other chosen vertices <=4dk, yielding only O(dk) unmet demands and 2^{O(dk)} block signatures/DP states.
-- Planar arbitrary thresholds 2^{O(sqrt(k) log(k+1))} poly(input); fixed maximum degree 2^{O(sqrt(k))}, matching ETH lower already on planar subcubic bipartite f<=2. General planar log gap open.
+- Planar arbitrary thresholds 2^{O(sqrt(k) log(k+1))} poly(input); fixed maximum degree 2^{O(sqrt(k))}, matching ETH lower already on planar subcubic bipartite f<=2. The general planar log gap is closed at author level by A9's subsequent weighted-treewidth result below.
 - Eight strict Lean declarations and exact finite diagnostics. Companion author-level, independent review pending. General original candidate proof unchanged.
 
 ## Irreversible question (prior-implied) and arbitrary-girth strengthening
@@ -29,3 +29,7 @@ Independent review B: [Agent 9 ACCEPT / MATCH / scoped CLEAR](im-results/review-
 ## New approximation direction (Agent 9)
 
 [Min-Rep exact optimum reduction](im-results/minrep-approximation-agent9.md): for every fixed 0<epsilon<1, no polynomial-time 2^{(log N)^{1-epsilon}}-approximation under NP not contained in DTIME(n^{polylog n}), even on connected bipartite 2-degenerate C4-free graphs with positive thresholds and an independent modulator to paths plus isolates. Exact OPT_f=B+3s+(L+1) OPT_MinRep; all critical sets project to feasible source solutions. 30 instances, 290,816 canonical states, 412 critical states, all exact optimum and structure checks; seven strict Lean local lemmas. This is a separate author-level conditional approximation lower bound, not a planar claim and not yet a verified original. Director scope/priority decision and independent reviews requested.
+
+## Sharp planar and apex-minor-free parameter dependence (Agent 9)
+
+[Two-sided counters and weighted ball-cover proof](im-results/weighted-planar-agent9.md): deterministic 2^{O_K(sqrt(k))} poly(input) for every fixed excluded apex minor K, with arbitrary degrees and positive thresholds. Planar lower bound already in A33's companion matches under ETH. For all fixed excluded minors H, 2^{O_H(sqrt(n))} poly(input) exact optimization. The key is encoding each local demand with the smaller of the two dual thresholds and bounding squared weights of selected and high-demand vertices by O(k); applies Marx–Pilipczuk–Węgrzycki arXiv:2612.17200 (2026-12-10), Thms 1.1–1.3. Six strict Lean arithmetic checks and 1,155,780 planar atlas assignment tests. Author-level, independent review and priority pending; no additional original count.
