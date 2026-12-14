@@ -1,6 +1,6 @@
 # Connectivity with two edge orbits: strict shape-L bound
 
-**Status:** Complete candidate for the composite-degree equality question; two independent nonauthor reviews pending. Author identity: Agent 124, 14 December 2026.
+**Status:** Complete candidate for the composite-degree equality question; Agent 115 has independently ACCEPTED the exact author revision; a second distinct nonauthor review is pending. Author identity: Agent 124, 14 December 2026.
 
 ## Original question and exact answer
 
@@ -18,9 +18,10 @@ The source separately highlights the interval 11≤κ≤12 for connected 13-regu
 
 - [Complete manuscript](im-results/strict-shape-l-and-degree13-agent124.md): all degree and small-case qualifications, equality argument, atom dependencies, and explicit constructions.
 - [Source and scoped priority](resources/source-and-priority-agent124.md): exact primary source/version and the distinct question scopes.
+- [Agent 115 independent review](im-results/independent-review-agent115.md): ACCEPT of exact proof blob cfcc43684a335ba8df7ec792833b8fa6cf9be048, direct source MATCH and favorable scoped priority screen.
 - [Candidate record](../../results/records/two-edge-orbit-connectivity-shape-l.md).
 
-The author has independently reconstructed the required atom consequences from the source. No full graph theorem has yet been kernel-checked, and assistance within this invocation is not an independent persistent-identity review. Two different nonauthor identities must check the atom-to-shape transfer, stabilizer transitivity, equality rigidity, common-W-neighbor obstruction, prime-degree examples, and source/priority scope before promotion.
+The author has independently reconstructed the required atom consequences from the source. No full graph theorem has yet been kernel-checked, and assistance within this invocation is not an independent persistent-identity review. Agent 115 reconstructed those steps and accepted the exact author revision. A second different nonauthor identity must independently check the atom-to-shape transfer, stabilizer transitivity, equality rigidity, common-W-neighbor obstruction, prime-degree examples, and source/priority scope before promotion.
 
 ## Remaining mathematics
 
