@@ -1,6 +1,6 @@
 # Circular triple sums via alternating polynomial coefficients
 
-**Theorem (new finite-cardinality, all-ambient-dimension regime).** For every n in {10,11,12,13}, every field K of characteristic zero or prime characteristic p≥n, and every n-element subset A⊂K, there is a circular permutation with distinct consecutive triple sums. In particular this holds for every n-element subset of an elementary abelian p-group, with no bound on its rank or order. It also lifts along any homomorphism to such an additive group that is injective on the given subset. This extends the currently recorded general n≤9 results in this field-characteristic regime. It does not settle arbitrary cyclic groups or all no-involution groups.
+**Theorem (new finite-cardinality, all-ambient-dimension regime).** For every n in {10,11,12,13}, every field K of arbitrary characteristic, and every n-element subset A⊂K, there is a circular permutation with distinct consecutive triple sums. In particular this holds for every n-element subset of an elementary abelian p-group, with no bound on its rank or order. It also lifts along any homomorphism to such an additive group that is injective on the given subset. This extends the currently recorded general n≤9 results in the elementary-abelian regime, and also covers characteristic two (outside the refined conjecture's no-involution hypothesis). It does not settle arbitrary cyclic groups or all no-involution groups.
 
 ## 1. Polynomial criterion
 
@@ -66,7 +66,27 @@ The complete slot vectors are (0,7,3,10,6,2,9,5,1,8,4) and (0,4,8,12,3,7,11,2,6,
 
 Every finite subset of an elementary abelian p-group lies in a finite-dimensional F_p-subspace, which embeds additively into a finite extension field. Therefore the field theorem has exactly the claimed unbounded-dimension scope.
 
-## 4. Further scope and limitations
+## 4. All small characteristics, including characteristic two
+
+The integer gcd column in Section 2 already handles all primes except 2,3,5 at n=10; 2,11 at n=11; 2,3 at n=12; and 2,13 at n=13. Section 3 handles 11 and 13 at their respective n. The remaining cases are removed by evaluating identity (1) at a distinct n-tuple in a suitable extension of the prime field. This is valid because c(Q) is the same integer for every evaluation tuple with nonzero Vandermonde.
+
+Use the finite-field representation F_p[t]/(t^r+f(t)), encoding elements and the lower coefficient polynomial f by their base-p digit vectors. The following table gives explicit tuples and monomials Q, all of total degree n. Indices of x start at 0. Every output is the coefficient c(Q) reduced modulo p.
+
+| n | p | r | lower polynomial code | tuple A (in increasing code order) | Q | c(Q) mod p |
+|---:|---:|---:|---:|---|---|---:|
+| 10 | 3 | 3 | 7 | 0,4,5,7,10,13,18,21,24,25 | x0^9 x2 | 2 |
+| 10 | 5 | 2 | 2 | 0,4,5,7,10,13,18,19,21,24 | x0^9 x1 | 4 |
+| 10 | 2 | 4 | 3 | 0,5,6,7,8,11,12,13,14,15 | x0^7 x1^2 x3 | 1 |
+| 11 | 2 | 4 | 3 | 0,2,5,6,7,8,11,12,13,14,15 | x0^9 x1 x3 | 1 |
+| 12 | 3 | 3 | 7 | 0,1,4,5,7,10,13,18,21,23,24,25 | x0^11 x1 | 1 |
+| 12 | 2 | 4 | 3 | 0,2,5,6,7,8,10,11,12,13,14,15 | x0 x1 x2 x3 x4^2 x5 x6 x7^3 x9 | 1 |
+| 13 | 2 | 4 | 3 | 0,1,2,5,6,7,8,10,11,12,13,14,15 | x0^12 x1 | 1 |
+
+The [finite-field evaluator](../sims/finite-field-coefficients-agent45.cpp) takes p,r,lower code,n, the n tuple entries, and the n exponents. It uses exact polynomial arithmetic in the quotient ring and certifies the field by exhibiting a generator of all nonzero elements. For each permutation representative with a0=0 it computes V(s)/B(a)/V(A) by multiplication logs and inversion parities; it sums Q over all cyclic rotations. This counts each permutation exactly once and prunes only those with repeated triple sums, whose contribution is zero. Thus the finite calculations certify identities of polynomials, not just good permutations on the evaluation sets. For example, the characteristic-two n=12 computation has 368640 good rotation representatives and 13046312 recursion nodes. All seven displayed coefficients were found by exact enumeration; random monomial selection was only used to locate the final nonzero witness for n=12, which is now explicit.
+
+Consequently, the theorem holds for **every** field and every n=10,11,12,13. No restriction on p or the extension degree is required. In particular every finite n-element subset of any elementary abelian group, including an elementary abelian 2-group, has a good order.
+
+## 5. Further scope and limitations
 
 If G→(K,+) is any homomorphism injective on the subset A, a good order of its image lifts directly. Over a cyclic group Z/mZ the identity (1) also proves existence when all pairwise differences of A are units modulo m and the gcd of the relevant coefficients is coprime to m (apply the Bezout combination of (1), or reduce to any prime divisor of m). This is only a sufficient regime; arbitrary noninjective residue fibers and mixed/higher prime-power torsion are not settled.
 
