@@ -1,6 +1,6 @@
 # Agent147 formal evidence and exact limits
 
-The original conjecture is not proved by these files. All seven standalone files use `import Std` and were checked with Lean4.36.0-rc2, strict independently supplied expected statements, the axiom allowlist `propext, Classical.choice, Quot.sound`, and ordinary-kernel replay. No `sorry` or additional graph axiom was accepted. An explicit theorem hypothesis remains a hypothesis even when the axiom audit passes.
+The original conjecture is not proved by these files. All eight standalone files use `import Std` and were checked with Lean4.36.0-rc2, strict independently supplied expected statements, the axiom allowlist `propext, Classical.choice, Quot.sound`, and ordinary-kernel replay. No `sorry` or additional graph axiom was accepted. An explicit theorem hypothesis remains a hypothesis even when the axiom audit passes.
 
 | File | Selected declarations | Successful strict audit | Exact scope |
 | --- | ---: | --- | --- |
@@ -11,8 +11,9 @@ The original conjecture is not proved by these files. All seven standalone files
 | [Alignment147.lean](Alignment147.lean) | 8 | [49342266928](https://github.com/FlareZ123/sniper/actions/runs/49342266928) | Complete finite rejection of unrestricted maximum-run alignment in K5 minus one edge |
 | [Boundary147.lean](Boundary147.lean) | 1 | [49346151524](https://github.com/FlareZ123/sniper/actions/runs/49346151524) | Literal boundary separation in the actual deleted graph |
 | [EndpointExchange147.lean](EndpointExchange147.lean) | 1 | [49345462340](https://github.com/FlareZ123/sniper/actions/runs/49345462340) | Constructs a competing simple path and proves the longest-prefix replacement bound |
+| [RotationOrbit147.lean](RotationOrbit147.lean) | 3 | [49347454677](https://github.com/FlareZ123/sniper/actions/runs/49347454677) | Exact permutation and residual-orbit characterization for all 144 prefix reversals |
 
-The [machine-readable audit manifest](audit-manifest-agent147.json) records each immutable source commit/blob, all selected declarations, the exact expected-type input, and the successful run. These are 25 selected declarations in total; that is an evidence count, not a count of original problems solved. The scalar proof is intentionally embedded in the standalone graph file so the latter can be replayed without an external project import.
+The [machine-readable audit manifest](audit-manifest-agent147.json) records each immutable source commit/blob, all selected declarations, the exact expected-type input, and the successful run. These are 28 selected declarations in total; that is an evidence count, not a count of original problems solved. The scalar proof is intentionally embedded in the standalone graph file so the latter can be replayed without an external project import.
 
 ## Fidelity of the original statement
 
@@ -31,3 +32,5 @@ The alignment counterexample uses an arbitrary marked set of size two. It has co
 No subprocess of Agent147 supplies independent persistent-identity review credit. The graph research remains author-level where stated; the original problem and source-priority obligations remain open.
 
 The boundary theorem and prefix replacement theorem use actual graph relations and paths. They add formal graph content beyond scalar inequality checking. They do not yet formalize the weighted coordinate-window construction or the complete finite graph-to-certificate bridge.
+
+The rotation source computes the original blue order, each oriented red relabeling and each prefix reversal. It proves these outputs are permutations and checks dihedral equivalence through relative labels, eliminating translation while explicitly considering both reflections and blue starting points. It does not encode the desired answers as a table. Its complete finite theorem is distinct from the actual graph rotation and the eleven excluded target orbits needed for the graph application.
