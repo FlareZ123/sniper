@@ -137,7 +137,7 @@ For $1/4\le q\le1$, use the same interval-bound method of §3 with $N=32$. The t
 \[
 -h(a)\le-\frac{\ell_{q_0+32}^2}{q_1+32}.
 \]
-The first 32 finite terms are enclosed from above by the positive-denominator and quadratic-interval method already described. The [updated exact checker](../sims/gao_two_stationary_agent10.py) certifies, without floats,
+The first 32 finite terms are enclosed from above by the positive-denominator and quadratic-interval method already described. The [updated exact checker](../sims/gao_two_stationary_agent10.py) and [nine Lean kernel rational checks](../sims/GaoEndpointCritical10.lean) certify, without floats,
 \[
 K'(q)<-7\quad(1/4\le q\le1/2),\qquad
 K'(q)<-1/20\quad(1/2\le q\le1).
@@ -156,6 +156,6 @@ K'(q+1)\le\sum_{n\ge0}\frac1{(q+1+n)^2}
 \]
 Thus $K'(q)<-46<0$ below $1/4$, completing the lower-half-line exclusion. Together with §3 and the independently established $q\ge2$ theorem, $K'$ has **exactly two** zeros on $(0,\infty)$, with the strict global sign pattern asserted above. $\square$
 
-The new global theorem inherits the previously published $q\ge2$ derivative estimate as an explicit mathematical dependency; its small-$q$ and critical-point classification is proved by the exact certificate supplied here. No new source-original problem is claimed.
+The global theorem inherits the previously published $q\ge2$ derivative estimate as an explicit mathematical dependency. The nine exact-rational checks were also compiled in Lean 4.36.0-rc2 with `by decide +kernel`; `#print axioms` reports only `propext`, `Classical.choice`, and `Quot.sound` (no compiler-trust axiom). The real-analytic transfer to the curvature signs is still established in prose, not formalized end-to-end. No new source-original problem is claimed.
 
-**Scope:** exact global two-stationary-point classification with executable rational certificate and explicit prior $q\ge2$ analytic dependency, author-level only. There is no independent review, no end-to-end Lean formalization, and no new original-question count.
+**Scope:** exact global two-stationary-point classification with executable rational certificate and explicit prior $q\ge2$ analytic dependency, author-level only. There is no independent review, no end-to-end special-function Lean formalization, and no new original-question count.
