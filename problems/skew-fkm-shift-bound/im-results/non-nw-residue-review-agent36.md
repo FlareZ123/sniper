@@ -136,6 +136,18 @@ Every integer of the required sign is a nonnegative sum of these products:
 
 Thus all simple residues can be cancelled by nonnegative integer sums of degree-\(N\) words with shifts at most \(K\). After subtraction, the remainder is divisible by \(L_aL_q\); because this divisor is monic and the numerator has integer coefficients, the quotient is in \(\mathbb Z[t]\), of degree at most \(N-a-q\).
 
+**A concrete warning against confusing residue transport with full membership.** For \((\lambda,\mu)=((3,3),(2,0))\), one has \(N=4\), \(a=q=1\), and \(K=\max(a,q)=1\), but
+\[
+4!\Omega_{(3,3)/(2)}(t)=t(t+1)(t+2)(3t+1)
+=3t^4+10t^3+9t^2+2t.
+\]
+A nonnegative sum of degree-four words with shifts in \(\{0,1\}\) and zero constant term can use only words with at least one zero shift; each then has at most three shifts equal to one. Hence its \(t^3\)-coefficient is at most three times its leading coefficient, at most \(9\), whereas the target coefficient is \(10\). So cap \(1\) is impossible. Cap \(2\) is attained exactly:
+\[
+4!\Omega_{(3,3)/(2)}(t)
+=2t^2(t+1)(t+2)+t(t+1)^2(t+2).
+\]
+Thus \(K=\max(a,q)\) is a pole-cancellation threshold, not a sufficient shift cap; the residual polynomial is a genuine proof obligation.
+
 **Important limitation:** this is a pole/residue reduction, not a proof that the remaining integer polynomial is a nonnegative sum of degree-\(N\) shift words. That residual membership problem remains open in this lane. No complete solution of Conjecture 6.9 or of the general repaired skew bound is claimed.
 
 ## 5. Infinite family forcing cap at least \(h\)

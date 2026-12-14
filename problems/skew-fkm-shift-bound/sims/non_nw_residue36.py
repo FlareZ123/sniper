@@ -179,6 +179,23 @@ def main():
                             )
                     shapes += 1
 
+    def product_coefficients(shifts):
+        """Descending coefficients of the product of (t + shift)."""
+        coefficients = [1]
+        for shift in shifts:
+            updated = [0] * (len(coefficients) + 1)
+            for i, coefficient in enumerate(coefficients):
+                updated[i] += coefficient
+                updated[i + 1] += coefficient * shift
+            coefficients = updated
+        return coefficients
+
+    target = [3, 10, 9, 2, 0]
+    first_word = product_coefficients((0, 0, 1, 2))
+    second_word = product_coefficients((0, 1, 1, 2))
+    if [2 * a + b for a, b in zip(first_word, second_word)] != target:
+        raise AssertionError("cap-2 witness for (3,3)/(2)")
+
     for h in range(3, 31):
         lam = (h + 2, 3) + (1,) * (h - 1)
         mu = (2,) + (0,) * h
@@ -193,6 +210,7 @@ def main():
     print(f"PASS connected non-NW shapes: {shapes}")
     print(f"PASS exact derivative/core-determinant comparisons: {derivative_checks}")
     print(f"PASS integral and signed residue checks: {residue_checks}")
+    print("PASS exact cap-2 witness for (3,3)/(2)")
     print("PASS family derivative formula for h=3..30")
 
 
