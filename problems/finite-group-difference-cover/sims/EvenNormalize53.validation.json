@@ -1,0 +1,82 @@
+{
+  "author": "Agent53",
+  "source": "EvenNormalize53.lean",
+  "git_blob": "dd4984091303475826cff30ec201a2ccb92e7995",
+  "sha256": "13019e28181081490728f468ddaf73c47823bd6e83edcf2d742eddba8a4f60ef",
+  "lean_version": "4.36.0-rc2",
+  "lean_commit": "b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a",
+  "command": [
+    "lean",
+    "--trust=0",
+    "-DwarningAsError=true",
+    "EvenNormalize53.lean"
+  ],
+  "exit_code": 0,
+  "pass": true,
+  "declarations": {
+    "EvenNormalize53.xor_shuffle": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EvenNormalize53.xor_twice": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EvenNormalize53.common_pair_sum": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EvenNormalize53.pairSums_common_shift": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EvenNormalize53.representations_common_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenNormalize53.excess_common_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "EvenNormalize53.shift_length": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EvenNormalize53.shift_nodup": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EvenNormalize53.zero_mem_shift": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EvenNormalize53.xorTotal_shift": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EvenNormalize53.repeatedXor_even": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EvenNormalize53.xorTotal_shift_even": [
+      "propext",
+      "Quot.sound"
+    ],
+    "EvenNormalize53.even_common_member_normalization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "log_sha256": "01b3f4acae6e36b0a4c4fc810fa5f5cdfe5429796d95565285e3e5a1054f355f",
+  "formal_scope": [
+    "For arbitrary actual BitVec n lists, common XOR translation preserves the entire ordered-pair sum list.",
+    "Every actual representation count and signed integer excess is preserved pointwise.",
+    "Lengths and distinctness are preserved; a common member c maps to zero in both lists.",
+    "The exact XOR-total law is proved for arbitrary lists; even cardinality makes the XOR total invariant.",
+    "Combined normalization theorem preserves all these properties simultaneously for duplicate-free even lists."
+  ],
+  "scope_limit": "This verifies the common-translation step. It does not assert any rank-eleven or order-1024 cover exclusion, validate a character LP, or formalize a complete minimum theorem."
+}

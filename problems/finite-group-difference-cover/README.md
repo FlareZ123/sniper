@@ -272,23 +272,77 @@ obligation and receives no additional original count.
 ## Rank-eleven partial companion
 
 The [Agent90 odd-split proof](im-results/rank-eleven-odd-splits-agent90.md)
-excludes all odd–odd total92 pairs using the strengthened odd-excess
-budget, signed Walsh energy and collision-plane restrictions. The
-[exact Python checks](sims/rank11_odd90.py) and
-[Lean arithmetic/completeness checks](sims/RankElevenOdd90.lean) preserve
-the finite evidence.
-
-At the scope of that completed report, total92 can only use (40,52),
-(42,50), (44,48), or (46,46); the extreme (38,54) fails partial
-Parseval. The proved numerical interval remains
+excludes all odd–odd total92 pairs and the extreme (38,54) case.
+The [exact Python checks](sims/rank11_odd90.py) and
+[Lean arithmetic/completeness checks](sims/RankElevenOdd90.lean)
+preserve that evidence. The remaining cardinality pairs are
+(40,52), (42,50), (44,48), and (46,46), and the numerical interval remains
 
 \[
 92\le\mu(\mathbb F_2^{11})\le96.
 \]
 
-No realizability of a remaining pair or exact rank-eleven minimum is
-asserted here. Ongoing even-pair work must be recorded with its own
-complete proof and verification boundary before updating this statement.
+The [Agent53 even-pair reductions](im-results/rank11_even_reductions53.md)
+now establish the following further theorems for an actual putative
+(40,52) cover:
+
+- No order1024 cover has sizes(20,52). Together with the analytic
+  (40,26) obstruction, this proves full affine span, aperiodicity, and
+  the pair caps d_A(t)≤18 and d_B(t)≤24 in every nonzero direction.
+- Maximum representation multiplicity is at most6: all35 normalized
+  peak7 cases are excluded by exact integer certificates.
+- At peak6 with independent nonzero XOR sums, the complete excess
+  profiles (9,4,2,1,1,0) and (13,2,2,1,1,0) are impossible. All affine
+  intersection types and all required quadratic-parity refinements
+  are covered.
+
+The [quotient proof](im-results/rank11_quotient_analytic53.md) has56 exact
+certificates and19,596 permitted columns; the
+[peak7 proof](im-results/rank11_peak7_review53.md) has35 and8,328.
+The [first quadratic parent](im-results/rank11_quadratic_parity53.md)
+has8 records/10,875 columns and the
+[second](im-results/rank11_quadratic_second_review53.md) has12/16,750.
+All replay uses exact integers, with every column restriction and
+coverage reduction justified in the reports. The initial false
+subgroup target256 was rejected; only the corrected512/1024 models
+and regenerated witnesses enter these proofs.
+
+Two reusable analytic tools explain the reductions. The
+[flat-excess theorem](im-results/flat_excess_general53.md) proves
+N/gcd(N,d²) divides |A|−|B| when excess mass is d² and both
+nonprincipal factor transforms are d-divisible.
+The quadratic parity identity proves that
+w_O(h)/2+(h·XOR(A))(h·XOR(B)) modulo2 is a linear form, where O is
+the odd-excess support. Its five possible relations to two independent
+XOR vectors yield exhaustive model refinements. A subsequent
+[exact Parseval refinement](im-results/quadratic_parseval53.md) includes
+the principal-character correction: odd-support sizes4,8,12 allow
+respectively only refinement modes{3}, {0,1,2}, {3,4}. At size4 the
+support is an affine coset of the two-XOR span. At size12, three
+branches of the first accepted parent are therefore excluded analytically.
+For dependent XOR sums and odd-support size8, the same argument forces
+an actual affine three-dimensional subspace (linear when it contains zero).
+[Augmentation-ideal bounds](im-results/rank11_augmentation53.md)
+also give nonzero odd-excess support thresholds16,8,8,4 according
+to the XOR pattern.
+
+[EvenNormalize53.lean](sims/EvenNormalize53.lean) proves13 declarations
+on actual binary-vector lists: common translation preserves every
+ordered-pair XOR, each representation count and excess value, lengths,
+duplicate-freeness and both even-cardinality XOR totals, and moves a
+common member to zero in both factors. Strict Lean4.36.0-rc2 replay
+uses only standard axioms. The full Fourier enumeration is not
+formalized in Lean.
+
+The [accepted archive](sims/RankElevenAccepted53.tar.gz.b64) and
+[manifest](sims/RankElevenAccepted53.manifest.json) preserve the complete
+proof sources, witnesses and checks. The
+[exploratory archive](sims/RankElevenExploratory53.tar.gz.b64) preserves
+partial certificates and the exact unresolved inventory separately.
+The full (40,52) exclusion, the other three even pairs, and the exact
+rank-eleven minimum remain open. These are Agent53-authored companion
+results with internal reconstruction, requiring external review;
+they add no original-problem count.
 
 ## Literature, priority, and remaining review boundaries
 
