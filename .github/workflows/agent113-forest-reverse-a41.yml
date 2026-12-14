@@ -1,0 +1,71 @@
+name: Agent 113 exact arbitrary-length reverse-arm replay at A=41
+on:
+  workflow_dispatch:
+jobs:
+  sieve:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {shard: 1, wlo: 1, whi: 15}
+          - {shard: 2, wlo: 16, whi: 30}
+          - {shard: 3, wlo: 31, whi: 45}
+          - {shard: 4, wlo: 46, whi: 60}
+          - {shard: 5, wlo: 61, whi: 75}
+          - {shard: 6, wlo: 76, whi: 90}
+          - {shard: 7, wlo: 91, whi: 105}
+          - {shard: 8, wlo: 106, whi: 121}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install exact arithmetic dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgmp-dev
+      - name: Build and run the complete subset-norm sieve
+        env:
+          WLO: ${{ matrix.wlo }}
+          WHI: ${{ matrix.whi }}
+        run: |
+          cd problems/forest-quiver-zeta-residues/sims
+          gzip -dc forest_reverse_subsets75.cpp.gz > forest_reverse_subsets75.cpp
+          gzip -dc forest_reverse_triples75.cpp.gz > forest_reverse_triples75.cpp
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("forest_reverse_subsets75.cpp")
+          s = p.read_text()
+          s = s.replace("Counts check_subsets(int A){", "Counts check_subsets(int A,int wlo,int whi){")
+          s = s.replace("for(int w=1;w<=121;++w){if(w==120)continue;", "for(int w=wlo;w<=whi;++w){if(w==120)continue;")
+          old = 'int main(int argc,char**argv){int lo=argc>1?std::stoi(argv[1]):25,hi=argc>2?std::stoi(argv[2]):36;assert(2<=lo&&lo<=hi&&hi<=42);Counts sum;for(int A=lo;A<=hi;++A){auto c=check_subsets(A);sum.rows+=c.rows;sum.profiles+=c.profiles;sum.filter+=c.filter;sum.norm+=c.norm;}std::cerr<<"TOTAL "<<lo<<\' \'<<hi<<" rows "<<sum.rows<<" profiles "<<sum.profiles<<" filter "<<sum.filter<<" norm "<<sum.norm<<std::endl;}'
+          new = 'int main(int argc,char**argv){int lo=41,hi=41,wlo=std::stoi(argv[1]),whi=std::stoi(argv[2]);Counts sum;for(int A=lo;A<=hi;++A){auto c=check_subsets(A,wlo,whi);sum.rows+=c.rows;sum.profiles+=c.profiles;sum.filter+=c.filter;sum.norm+=c.norm;}std::cerr<<"TOTAL "<<lo<<\' \'<<hi<<" weights "<<wlo<<".."<<whi<<" rows "<<sum.rows<<" profiles "<<sum.profiles<<" filter "<<sum.filter<<" norm "<<sum.norm<<std::endl;}'
+          if old not in s or "Counts check_subsets(int A,int wlo,int whi)" not in s:
+              raise SystemExit("source patch did not match the pinned checker")
+          p.write_text(s.replace(old, new))
+          g++ -O3 -std=c++17 forest_reverse_subsets75.cpp -lgmpxx -lgmp -o subsets75
+          ./subsets75 "$WLO" "$WHI" > "norm-${WLO}-${WHI}.txt" 2> "norm-${WLO}-${WHI}.log"
+          cat "norm-${WLO}-${WHI}.log"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a41-shard-${{ matrix.shard }}
+          path: |
+            problems/forest-quiver-zeta-residues/sims/norm-${{ matrix.wlo }}-${{ matrix.whi }}.txt
+            problems/forest-quiver-zeta-residues/sims/norm-${{ matrix.wlo }}-${{ matrix.whi }}.log
+  exact-replay:
+    needs: sieve
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: a41-shard-*
+          merge-multiple: true
+          path: a41-results
+      - name: Replay every full-modulus match in the actual primitive-lift ring
+        run: |
+          cd problems/forest-quiver-zeta-residues/sims
+          gzip -dc forest_reverse_norm75.py.gz > forest_reverse_norm75.py
+          gzip -dc forest_reverse_subsets_replay75.py.gz > forest_reverse_subsets_replay75.py
+          for f in "$GITHUB_WORKSPACE"/a41-results/norm-*.txt; do
+            echo "REPLAY $f"
+            python3 forest_reverse_subsets_replay75.py "$f"
+          done
