@@ -385,3 +385,7 @@ These finite diagnostics support the universal proofs above; they are
 not substitutes for those proofs.
 
 Reproduction requires Python 3 and SymPy; the attached diagnostic was run with SymPy 1.14.0. Its Hermite-normal-form calculation is supplemented by the explicit integer Bézout certificates described above.
+
+## Further exact Smith structure
+
+The [nonuniform Smith theorem](weighted-radix-smith-agent143.md) computes the full lattice from polynomial-size generator matrices, determines the prime support and divisibility bounds of every invariant factor, and gives exact cyclicity criteria. In binary, constant odd weights alone force the largest invariant A^m and permit an explicit direct-sum deflation through the quotient-row lattice; even weights need not be prefix-invariant.

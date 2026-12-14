@@ -297,3 +297,7 @@ Every declaration uses only `propext` and `Quot.sound`; the
 source and artifact hashes, supplied propositions and actual manifests.
 The endpoint-carry classification is a written theorem and is not included
 in those three formal declarations.
+
+## Periodic and finite-state parameter families
+
+The [periodicity and automaticity classification](weighted-periodicity-automatic-agent143.md) gives exact necessary and sufficient conditions on the free parameters c_(t,d). It classifies all possible least periods and supplies an explicit finite automaton precisely when the parameter vectors are eventually periodic in t.
