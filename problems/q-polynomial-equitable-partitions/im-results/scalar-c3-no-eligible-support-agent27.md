@@ -38,6 +38,8 @@ Equivalently:
 
 There are exactly seven distinct ordered support pairs in this no-eligible subcase, one for each Boolean triple other than \((1,1,1)\). The two maximal-template labels give the same seven actual support pairs after their type-specific outer edge is forced absent.
 
+The matching structure is also rigid: \(G_0\) has only its mandatory matching \(ab|cd\). \(G_1\) has only \(ac|bd\), except in the single pattern \(x=0,u=v=1\), where it also has \(ad|bc\). The only pattern with a common edge is \(x=v=1,u=0\), where \(bc\) is shared but its complement \(ad\) is absent.
+
 A sharper corollary is that the two actual graphs have either no common pair edge, or exactly one common pair edge, namely \(bc\). If \(bc\) is common, then \(ad\) is absent from the second graph as well, so the common edge has no complementary first-supported edge. Thus even the one-common-edge case remains outside the eligible-pair theorem.
 
 ### Why these are all eligible pairs
