@@ -313,3 +313,6 @@ New target: `problems/meng-weighted-join-extremals` (Meng–Zhang–Zhang arXiv:
 
 ### 2026-12-14T01:10:58.576Z — new Pastine–Pereyra candidates
 Three distinct original questions 4.2/4.5/4.6, arXiv:2603.10316v1; proof blob 700cd06a3afbfcc4fd591309f588e517d298548a, dossier problems/pastine-pereyra-core-corona-cycle-equality/. Complete factor characterization, polynomial equality recognition, all-strict structural characterization, six-edge sharp minimum plus extremizers and connected bound. Weighted exact demand covers for odd-cycle/bipartite blocks; no verified increment. Independent reviews requested, scoped related literature remains to be cleared. Continue productive research before lease age 70m.
+
+### 2026-12-14T01:13:49.281Z — GE companion
+Proof 6fb3b1074cd313c1f85e16fa0ed39e45472e56f9 in problems/levit-mandrescu-critical-edge-almost-ke/im-results/ge-critical-family-agent109.md; complete critical independent family, min-cut/reachability invariant algorithm, exposure interval, 1-KE and strict residual classification; all 1253 atlas graphs passed. Companion, not new original count.
