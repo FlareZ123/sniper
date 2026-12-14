@@ -34,6 +34,13 @@ The proof consists of two elementary lemmas, valid for arbitrary permutations (w
 
 If \(Y\) is empty there is nothing to show. Otherwise \(s\le\beta\). Choose an embedding of \(s\) in \(\beta\). The length difference \(|\beta|-|s|=|\beta|-|\alpha|-1\ge2\) leaves two unused positions. Delete one unused position, obtaining a proper pattern \(\beta'\) of \(\beta\) that still contains \(s\); retain another unused position to obtain an atom \(x\) of the interval \([s,\beta']\) with \(s<x\le\beta'\). Then \(x\in Y\), whereas \(1\oplus\beta'\in X\) because \(\alpha<\beta'<\beta\), and \(x\le1\oplus\beta'\). This bridges \(X\) to \(Y\). Hence if \(X\) is connected, their union is connected. \(\square\)
 
+**Exact augmentation equivalence.** Combining Lemma B with the published augmentation theorem of McNamara–Steingrímsson (Theorem 5.6), one obtains, for every \(\alpha<\beta\) with \(|\beta|-|\alpha|\ge3\),
+\[
+(\alpha,\beta)\text{ disconnected}\quad\Longleftrightarrow\quad
+(1\oplus\alpha,1\oplus\beta)\text{ disconnected}.
+\]
+The right-to-left implication is established here; the left-to-right implication is the published theorem. The same equivalence holds for a common trailing singleton. It does not assert an isomorphism of the two open intervals or equality of all higher homology groups.
+
 **Deduction.** Suppose \(\tau=1\oplus\beta\) and \((\sigma,\tau)\) is disconnected with rank at least three. If \(\sigma\) lacked an initial \(1\) block, all its occurrences in \(\tau\) would lie in \(\beta\), so Lemma A would contradict disconnectivity. Thus \(\sigma=1\oplus\alpha\), and Lemma B by contraposition gives that \((\alpha,\beta)\) is disconnected. This is exactly the first clause of the original question. Reverse-complementing all permutations proves the final-block counterpart. \(\square\)
 
 The remaining original question concerns upper permutations with **both extreme indecomposable blocks of size at least two**. The all-length theorem is not a complete solution and has not undergone independent mathematical review or a full prior-art audit.
