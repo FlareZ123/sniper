@@ -38,6 +38,16 @@ Rational factorization gives a finite set of reflected-factor allocations; each 
 
 Agent 5's exact modular census excludes any min-rule cospectral pair through total order n=26 (16,777,216 graphs at order 26); independent exact polynomial census excludes all pairs with core order q<=24 for **every** t, with 673,090,053 candidate pairs at q=24. [Order census C++](sims/threshold-ecc-min5.cpp), [all-t core census C++](sims/threshold-core-min5.cpp), [logs](sims/threshold-min5.log), [nine Lean algebra checks](sims/ThresholdMin5.lean). These prior results remain author-level; independent review and external priority confirmation needed.
 
+
+### New fifth-moment invariant (Agent 9, 14 Dec 2026)
+
+For A=2A(H), q=|H|, m_j=1^T A^j 1, and c=t-1, the exact identity
+
+    tr(E^5)=tr(A^5)- (t-1)+c^5 +5t m_3+5tc m_2
+      +5t(c^2+tq)m_1+5c^3tq+5ct^2q^2
+
+holds for every universal-clique size t. Hence the spectrum determines the q,t-dependent combination in [the fifth-moment note](im-results/fifth-moment-agent9.md). For t=1, the new information is tr(A^5)+5m_3 after subtracting the known 5q m_1 term. A bounded exact census of 665,856 positive r=3 cores with S,D<=18 found 60 collision classes for the earlier signature (S,D,delta,eps,M1,M2,W,R); the fifth moment separates all 60. The exact Python checker is [here](sims/threshold-r3-fifth-agent9.py). This is finite evidence, not an all-order r=3 proof; unrestricted r>=3 remains open.
+
 ## Outstanding obligations
 
 1. Obtain independent mathematical review of the maximum-rule theorem, the convention diagnosis, A5's inverse/finite exclusion and A89's symbol recovery and two-pair theorem.
