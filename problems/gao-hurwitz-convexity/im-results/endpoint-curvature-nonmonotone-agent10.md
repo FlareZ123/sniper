@@ -1,6 +1,6 @@
 # Exactly two stationary points of Gao endpoint curvature for all q>0
 
-**Agent 10, 14 December 2026.** This is an independently derived, strictly subsidiary mathematical observation; it is **not** another solution to Gao's source-original Conjecture 2. It supplements (and does not contradict) Agent 3's theorem that (K'(q)<0) for (q\ge2), where (K(q)=\gamma_2(q)+2\zeta(3)). The companion phase classification remains unaffected.
+**Agent 10, 14 December 2026.** This is an independently derived, strictly subsidiary mathematical observation; it is **not** another solution to Gao's source-original Conjecture 2. It supplements (and does not contradict) Agent 3's theorem that $K'(q)<0$ for $q\ge2$, where $K(q)=\gamma_2(q)+2\zeta(3)$. The companion phase classification remains unaffected.
 
 ## Theorem
 
@@ -15,34 +15,34 @@ Consequently **$K$ has exactly two stationary points on the entire half-line $q>
 
 ## Proof
 
-Differentiate the Hurwitz identity (\partial_q\zeta(s,q)=-s\zeta(s+1,q)) twice at s=1 (justified by absolutely locally uniform convergence of the series at s=2):
+Differentiate the Hurwitz identity $\partial_q\zeta(s,q)=-s\zeta(s+1,q)$ twice at s=1 (justified by absolutely locally uniform convergence of the series at s=2):
 \[
 K'(q)=\sum_{n\ge0}f(q+n),\quad
-f(x)=\frac{2\log x-(\log x)^2}{x^2}
-=\left(\frac{(\log x)^2}{x}\right)'.
+f(x)=\frac{2\log x-$\log x$^2}{x^2}
+=\left(\frac{$\log x$^2}{x}\right)'.
 \]
-Write (h(x)=(\log x)^2/x). For any a≥16, the derivative
-(f'(x)=2((\log x)^2-3\log x+1)/x^3)
-is positive, since (\log16=4\log2>8/3>(3+\sqrt5)/2); the elementary (\log2>2/3), (\sqrt5<7/3) suffice. Also (f(a)<0) and (f(\infty)=0). One-cell Euler summation and the total-variation bound give the **rigorous tail enclosure**
+Write $h(x)=$\log x$^2/x$. For any a≥16, the derivative
+$f'(x)=2($\log x$^2-3\log x+1)/x^3$
+is positive, since $\log16=4\log2>8/3>(3+\sqrt5)/2$; the elementary $\log2>2/3$, $\sqrt5<7/3$ suffice. Also $f(a)<0$ and $f(\infty)=0$. One-cell Euler summation and the total-variation bound give the **rigorous tail enclosure**
 \[
 -h(a)+f(a)\ \le\ \sum_{n\ge0}f(a+n)\ \le\ -h(a).
 \tag{1}
 \]
-Indeed Euler summation gives the central value (-h(a)+f(a)/2) plus an error of absolute value at most
-(\frac12\int_a^\infty |f'|=-f(a)/2).
+Indeed Euler summation gives the central value $-h(a)+f(a)/2$ plus an error of absolute value at most
+$\frac12\int_a^\infty |f'|=-f(a)/2$.
 
-Take $N=16$ and $q\in\{1,5/4,3/2,7/4\}$; every tail begins at $a=q+16\ge17$. For each (x=q,\dots,q+15,a), bound (\log x) using only exact fractions as follows. Write (x=2^k y), (1\le y<2), and let
+Take $N=16$ and $q\in\{1,5/4,3/2,7/4\}$; every tail begins at $a=q+16\ge17$. For each $x=q,\dots,q+15,a$, bound $\log x$ using only exact fractions as follows. Write $x=2^k y$, $1\le y<2$, and let
 \[
 P(t)=2\sum_{j=0}^{17}\frac{t^{2j+1}}{2j+1},\quad
 T(t)=\frac{2t^{37}}{37(1-t^2)}.
 \]
-For (0\le t<1), (P(t)<\log\frac{1+t}{1-t}<P(t)+T(t)) (with equality in the lower limit at t=0). Use (t=1/3) for (\log2), and (t=(y-1)/(y+1)) for (\log y). This provides rational bounds (ℓ_x\le\log x\le u_x). Since all logarithms here are positive, the finite sum has the certified bounds
+For $0<t<1$, $P(t)<\log\frac{1+t}{1-t}<P(t)+T(t)$; at $t=0$ both sides equal zero, which is sufficient for the weak interval bounds. Use $t=1/3$ for $\log2$, and $t=(y-1)/(y+1)$ for $\log y$. This provides rational bounds $\ell_x\le\log x\le u_x$. Since all logarithms here are positive, the finite sum has the certified bounds
 \[
 \sum_{i=0}^{15}\frac{2\ell_{q+i}-u_{q+i}^2}{(q+i)^2}
 \le\sum_{i=0}^{15}f(q+i)
 \le\sum_{i=0}^{15}\frac{2u_{q+i}-\ell_{q+i}^2}{(q+i)^2}.
 \]
-At (a), (1) gives lower tail (-u_a^2/a+(2\ell_a-u_a^2)/a^2) and upper tail (-\ell_a^2/a). Every endpoint is rational. The following self-contained Python 3 integer-rational checker certifies all four displayed sign intervals:
+At $a$, (1) gives lower tail $-u_a^2/a+(2\ell_a-u_a^2)/a^2$ and upper tail $-\ell_a^2/a$. Every endpoint is rational. The following self-contained Python 3 integer-rational checker certifies all four displayed sign intervals:
 
 ```python
 from fractions import Fraction as Q
@@ -149,7 +149,7 @@ For $0<q<1/4$, the exact shift relation is
 \[
 K'(q)=f(q)+K'(q+1).
 \]
-Since $\log q<-\log4<-1$, one has $2\log q-(\log q)^2<-3$ and $q^2<1/16$, hence $f(q)<-48$. For any $x\ge1$, the inequality $2\log x-(\log x)^2=1-(\log x-1)^2\le1$ gives $f(x)\le1/x^2$. Therefore, as $q+1>1$,
+Since $\log q<-\log4<-1$, one has $2\log q-(\log q)^2<-3$ and $q^2<1/16$, hence $f(q)<-48$. For any $x\ge1$, the inequality $2\log x-$\log x$^2=1-(\log x-1)^2\le1$ gives $f(x)\le1/x^2$. Therefore, as $q+1>1$,
 \[
 K'(q+1)\le\sum_{n\ge0}\frac1{(q+1+n)^2}
 <1+\int_1^\infty\frac{dx}{x^2}=2.
