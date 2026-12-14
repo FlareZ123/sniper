@@ -52,6 +52,6 @@ The old results folder was migrated to short, per-question records in `results/r
 
 ## Longest path / longest cycle intersection — seven-site reduction
 
-- **Established partial result:** the 21 seven-site cyclic orders for which no disjoint opposite-single pair admits the two-complementary-Hamilton-path exchange are eliminated by two refined alternating-4-cycle partitions and one parallel-track weight argument.
+- **Established partial result:** the 21 seven-site cyclic orders that have a disjoint opposite-single pair but for which no such pair admits the two-complementary-Hamilton-path exchange are eliminated by two refined alternating-4-cycle partitions and one parallel-track weight argument.
 - **Proof and evidence:** [problem-level manuscript](../problems/longest-path-cycle-intersection/results/seven-site-extreme-orbit-reduction.md); exhaustive classifier and path checker under `problems/longest-path-cycle-intersection/sims/`; Lean core certificates under `problems/longest-path-cycle-intersection/formal/`.
 - **Status:** partial finite reduction only. 112 mixed cyclic orders remain; no complete k=8 proof or verified-solution increment is claimed.
