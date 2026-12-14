@@ -56,3 +56,48 @@ theorem unique_source_for_large_gap {a b y x1 x2 h : Nat}
 
 #print axioms large_divisor_forces_exact_gap
 #print axioms unique_source_for_large_gap
+
+
+-- General path-length uniqueness for an acyclic graph with unique predecessors.
+inductive EndWalk {α : Type} (R : α → α → Prop) : Nat → α → α → Prop where
+  | nil (a : α) : EndWalk R 0 a a
+  | snoc {n : Nat} {a b c : α} (tail : EndWalk R n a b) (hbc : R b c) :
+      EndWalk R (n + 1) a c
+
+theorem unique_path_length_of_unique_predecessor_and_acyclic
+    {α : Type} {R : α → α → Prop}
+    (hpred : ∀ {x y z : α}, R x z → R y z → x = y)
+    (hacyc : ∀ {n : Nat} {a : α}, 0 < n → ¬ EndWalk R n a a) :
+    ∀ {n m : Nat} {a z : α}, EndWalk R n a z → EndWalk R m a z → n = m := by
+  intro n
+  induction n with
+  | zero =>
+      intro m a z p q
+      cases p with
+      | nil a =>
+          cases m with
+          | zero => rfl
+          | succ m =>
+              cases q with
+              | snoc tail edge =>
+                  have hc : EndWalk R (m + 1) a a := EndWalk.snoc tail edge
+                  exact False.elim (hacyc (by omega) hc)
+  | succ n ih =>
+      intro m a z p q
+      cases p with
+      | snoc pTail pEdge =>
+          cases m with
+          | zero =>
+              cases q with
+              | nil a =>
+                  have hc : EndWalk R (n + 1) a a := EndWalk.snoc pTail pEdge
+                  exact False.elim (hacyc (by omega) hc)
+          | succ m =>
+              cases q with
+              | snoc qTail qEdge =>
+                  have hlast : _ = _ := hpred pEdge qEdge
+                  subst hlast
+                  have hn := ih pTail qTail
+                  omega
+
+#print axioms unique_path_length_of_unique_predecessor_and_acyclic
