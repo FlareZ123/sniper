@@ -143,6 +143,70 @@ Combining (1) and (8) gives the all-density interpolation
 \]
 This is a precise strong low-density improvement, but the universal \(O(n)\) factor alone cannot resolve the intermediate-scale \(n/R\) objective.
 
+## Exact rank-two Gaussian-frequency envelope for arbitrary real centers
+
+The unrestricted small-rank theorem (16) admits a stronger, explicitly **spatially localized** form at rank two. This needs no lattice and illustrates how Gaussian high-frequency suppression can survive cancellations between coherent states.
+
+**Theorem (two real centers, pointwise and integrated).** Let \(a,b\in\mathbb R^d\), \(a\ne b\), and put \(m=(a+b)/2\). For the Fock projection onto \(\operatorname{span}\{k_a,k_b\}\), for all real \(y,\nu\in\mathbb R^d\),
+\[
+\boxed{\quad Q_{\{a,b\}}(y+i\nu)
+\le e^{-|\nu|^2}\left[Q_{\{a,b\}}(y)
++|\nu|^2e^{-|y-m|^2}\right].\quad}\tag{18}
+\]
+The coefficient of \(|\nu|^2\) is **sharp** as \(b\to a=y\) with \(\nu\) parallel to \(b-a\): in this confluent limit equality holds at all \(\nu\). It follows in particular that
+\(Q_{\{a,b\}}(y+i\nu)\le e^{-|\nu|^2}(1+|\nu|^2)\), **uniformly** over real center configurations, separations, and dimension.
+
+In the same \(d=2\) A130 annular setup, for \(R\ge1\),
+\[
+\boxed{\quad
+\int_{\mathbb R^2} E_R(x)\,dx
+\le \frac{24\pi^{5/2}}{c^4}
+e^{-R^2}\left(4e+R^2+\frac12\right).
+\quad}\tag{19}
+\]
+The estimate holds for the uncapped supremum too, and improves the general rank-\(2\) bound (17) by removing its large exponential-in-rank constant and its polynomial loss.
+
+**Proof of (18).** Denote \(t=|a-b|^2>0\). The coherent Gram matrix is
+\(\begin{psmallmatrix}1&e^{-t/2}\\e^{-t/2}&1\end{psmallmatrix}\),
+whose determinant is \(1-e^{-t}\). At the point \(y+i\nu\), the two normalized evaluation overlaps have squared magnitudes \(e^{-|y-a|^2-|\nu|^2}\) and \(e^{-|y-b|^2-|\nu|^2}\). Inverting the Gram matrix yields the **exact identity**
+\[
+e^{|\nu|^2}Q_{\{a,b\}}(y+i\nu)
+=\frac{e^{-|y-a|^2}+e^{-|y-b|^2}
+-2e^{-|y-m|^2-3t/4}\cos((a-b)\cdot\nu)}
+{1-e^{-t}}.
+\tag{20}
+\]
+Subtract the same identity at \(\nu=0\). The difference is
+\[
+\frac{2e^{-|y-m|^2-3t/4}}{1-e^{-t}}
+\big(1-\cos((a-b)\cdot\nu)\big)
+\le\frac{te^{-|y-m|^2-3t/4}}{1-e^{-t}}|\nu|^2,
+\]
+by \(2(1-\cos u)\le u^2\) and \(|(a-b)\cdot\nu|^2\le t|\nu|^2\).
+Finally
+\[
+1-e^{-t}=2e^{-t/2}\sinh(t/2)\ge te^{-t/2}
+\ge te^{-3t/4}.
+\]
+Thus the preceding coefficient is at most \(e^{-|y-m|^2}\), proving (18). The sharp confluent assertion follows by taking \(t\to0\) in (20) while \(y=m\) and \(\nu\) is parallel to \(a-b\), giving exactly \(e^{-|\nu|^2}(1+|\nu|^2)\).
+
+**Proof of (19).** Write \(Q(y)=Q_{\{a,b\}}(y)\). For fixed \(\eta\) and arbitrary \(\xi\), (18) implies
+\[
+\int_{\mathbb R}Q_{\{a,b\}}(y+i(\eta,\xi))\,d\xi
+\le\sqrt\pi\,e^{-\eta^2}
+\left[Q(y)+(\eta^2+\tfrac12)e^{-|y-m|^2}\right].
+\]
+For \(R\le|\eta|\le2R\), \(R\ge1\), both \(e^{-\eta^2}\) and \(e^{-\eta^2}(\eta^2+\tfrac12)\) decrease as functions of \(|\eta|\), so their supremum is bounded by the right side evaluated at \(R\). Enlarge the \(\xi\)-shell to all of \(\mathbb R\), convolve with \(e^{-c\sqrt{|x-y|}}\), and integrate \(x\). The weight mass is \(24\pi/c^4\), the real two-dimensional Gaussian has mass \(\pi\), and by (7)
+\(\int Q(y)\,dy\le\int F_A(y)\,dy\le2e\pi n=4e\pi\).
+Combining gives
+\[
+\frac{24\pi}{c^4}\sqrt\pi\,e^{-R^2}
+\left[4e\pi+(R^2+\tfrac12)\pi\right],
+\]
+which is exactly (19). \(\square\)
+
+**Scope:** (18) is an elementary **rank-two** theorem valid at every spatial point, unlike an integrated rank-\(n\) statement. The tempting all-rank extension \(Q_A(y+i\nu)\le e^{-|\nu|^2}\sum_{j=0}^{n-1}|\nu|^{2j}/j!\) is **not proved here**, and no assertion is made for it. Generalizing the spatially localized pointwise envelope to arbitrary \(n\) without separation assumptions would offer a potentially stronger direct route to the high-rank frontier. This rank-two result remains author-level pending independent review; it does not solve the original Bernstein question.
+
 ## Universal small-rank annular exclusion: no lattice hypothesis at all
 
 The finite-coset theorem (13) has a genuinely unrestricted consequence for **all finite real center sets**, with no lattice spacing, shape, projection, or separation condition. It quantitatively shows that a rank-\(n\) coherent-state span cannot support substantial integrated A130 annular occupancy at imaginary radius \(R\) unless \(n\) is at least a constant multiple of \(R^2\).
