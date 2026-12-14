@@ -1,0 +1,46 @@
+# Sibling–tuft bijection for unlabeled connected graphs
+
+**Status:** Active partial investigation; the original bijection remains open.
+
+## Original question
+
+For each fixed vertex count n, let C_n be the set of isomorphism classes of finite simple connected graphs on n vertices. Define s(G) as the maximum number of other vertices sharing a closed neighborhood with a vertex, and t(G) as the maximum number of leaves adjacent to one vertex.
+
+Construct an explicit bijection (ideally an involution) iota_n:C_n→C_n such that s(iota_n(G))=t(G) and t(iota_n(G))=s(G). A stronger target suggested by the source is to preserve the canonical reduction obtained by repeatedly deleting leaves and contracting each closed-neighborhood sibling class.
+
+**Original source:** Florian Fürnsinn, Moritz Gangl, Martin Rubey, “Unexpectedly, a Symmetry on Unlabeled Graphs,” Electronic Journal of Combinatorics 33(4) (2026), #P4.32, DOI https://doi.org/10.37236/15312, published 2026-11-06. Theorem 1 proves joint symmetric distribution; Theorem 3 proves the same symmetry inside each reduction fibre. Section 10 explicitly says an explicit bijection is open and analyses a decorated-graph approach. The current published source continues to state the bijection as open (checked 2026-12-14).
+
+## Established source results (not new here)
+
+- Theorem 1: the isomorphism-type generating series sum_G x^{s(G)}y^{t(G)}, over connected unlabeled graphs of order n, is symmetric in x,y.
+- Theorem 3: the same joint symmetry holds among graphs reducing to any fixed connected leafless point-distinguishing graph.
+- Proposition 32: a decorated graph is valid precisely when (a) no isolated vertex has tag S_1 or T_1; (b) every pair of siblings includes a T_k-tagged vertex; and (c) every untagged leaf is adjacent to an S_k-tagged vertex. S_k records a contracted sibling class of size k+1, while T_k records a vertex with k attached leaves.
+
+The source also explains why the naive operation S_k ↔ T_k does not preserve validity in general.
+
+## New partial theorem: exact domain of the tag-swap operation
+
+Let H be a valid decorated graph in the sense of Proposition 32, and let sigma(H) exchange every S_k and T_k tag while leaving untagged vertices unchanged. Then sigma(H) is valid if and only if both conditions hold:
+
+1. Every leaf of the decorated graph H is tagged (there are no untagged leaves).
+2. For every sibling pair u,v in H, at least one of u,v has an S_k-tag.
+
+Because H is already valid, each sibling pair also has a T_k-tag. Since a vertex has at most one tag, every sibling pair in this domain consists of one S_k-tagged and one T_l-tagged vertex. Since siblinghood is an equivalence relation, no sibling class can have size three or more: each pair in such a class would have to have opposite tag types. Thus every nonsingleton sibling class is exactly a mixed S/T pair.
+
+On this precisely characterized subfamily, sigma is an involution, preserves the underlying decorated graph and its reduction, and exchanges the maximum S- and T-indices. This gives a genuine bijection exchanging the two statistics on the subfamily, but it does not cover all reduction fibres.
+
+### Proof
+
+The isolated-vertex restriction is invariant under the swap because it forbids both S_1 and T_1. For a sibling pair, validity after swapping is exactly the requirement that the original pair contain an S-tagged vertex. This proves condition 2.
+
+For condition 3, suppose v is an untagged leaf. Its unique neighbor w must have an S-tag in the original valid decoration. After swapping, the same neighbor must have an S-tag, which means it had a T-tag originally. The two tag types are disjoint, a contradiction. Conversely, if there are no untagged leaves, condition 3 is vacuous after the swap. These observations prove the equivalence. Applying the swap twice restores every tag, so it is an involution; the maxima of the two tag indices are exchanged by definition.
+
+## Formal verification
+
+See sims/TagSwapDomain136.lean. It formalizes the abstract tagged-graph validity predicates and kernel-checks the exact iff criterion. It uses Lean core only; no sorry or additional axioms. The abstraction records the unique parent of each leaf and the sibling relation as primitive predicates, matching the logical content of Proposition 32. The Lean theorem does not formalize the construction of decorated graphs from simple graphs or the paper's species enumeration.
+
+## Remaining proof obligations
+
+The main obstacle is now more specific: a full involution must repair the two obstructions outside the tag-swap domain—untagged leaves and sibling classes that do not admit an opposite-tag pairing—while preserving the reduction fibre and exchanging the maxima. The source's Figures 11–12 already show small local trades and warn that the number of tags need not be preserved. The next step is to classify minimal invalid-after-swap configurations and search for local trades that transport them without changing the reduced core.
+
+**Classification:** rigorous partial structural lemma; not a solution of the original open bijection and not eligible for a complete-solution record or solution-count increment.
