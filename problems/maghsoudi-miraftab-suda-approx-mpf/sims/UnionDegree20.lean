@@ -79,3 +79,6 @@ theorem no_mixed_two_neighbor_colors
   exact hdisjoint a b ⟨hBsymm b a hBba, hCab⟩
 
 end ExactTournamentFactor
+
+#print axioms ExactTournamentFactor.every_vertex_has_two_distinct_union_neighbors
+#print axioms ExactTournamentFactor.no_mixed_two_neighbor_colors
