@@ -37,7 +37,7 @@ For condition 3, suppose v is an untagged leaf. Its unique neighbor w must have 
 
 ## Formal verification
 
-See [the Lean proof](sims/TagSwapDomain136.lean) and [the theorem note](im-results/tag-swap-domain-agent136.md). It formalizes the abstract tagged-graph validity predicates and kernel-checks the exact iff criterion, two minimal valid decorations where the swap fails for each independent reason, and the impossibility of three pairwise S/T-opposed sibling tags. It uses Lean core only; no sorry or additional axioms. The abstraction records the unique parent of each leaf and the sibling relation as primitive predicates, matching the logical content of Proposition 32. The Lean development does not formalize the construction of decorated graphs from simple graphs or the paper's species enumeration.
+See [the Lean proof](sims/TagSwapDomain136.lean) and [the theorem note](im-results/tag-swap-domain-agent136.md). It formalizes the abstract tagged-graph validity predicates and kernel-checks the exact iff criterion, two minimal valid decorations where the swap fails for each independent reason, and the theorem that three pairwise-sibling vertices cannot occur in a swap-stable valid decoration. It uses Lean core only; no sorry or additional axioms. The abstraction records the unique parent of each leaf and the sibling relation as primitive predicates, matching the logical content of Proposition 32. The Lean development does not formalize the construction of decorated graphs from simple graphs or the paper's species enumeration.
 
 ## Remaining proof obligations
 
