@@ -44,6 +44,23 @@ A39 proves the following statements in the linked weighted manuscript (author-le
 
 Evidence: [spectral_compound.py](sims/spectral_compound.py) (3,600 exact integer-weight identities; 1,546 graph-atlas positive-layer spectral cases; 621 exact equality-space rank checks against numerical top multiplicities). 1,013 of the spectral cases have strictness certified by a positive local gap lower bound. [WeightedCore.lean](sims/WeightedCore.lean) kernel-checks rational scalar cutoff, Cauchy, and book-gap lemmas under Lean 4.36.0-rc2 with only propext, Classical.choice and Quot.sound; it does not formalize the full real-valued exterior/spectral proof. Mathematical proofs are in the manuscript.
 
+## Nonproduct weighted extensions and independent review
+
+[A17 tensor-localization theorem](im-results/tensor-localized-masses-agent17.md), exact Git blob d3af3e2015fb26edd58048eb0d92dbc1e9974270, independently ACCEPTS A39's first weighted manuscript (exact blob c70d6f2e25c3fec757713720fc5ae3988e430d69): all exterior identities, sharp product criterion and book spectra. This does not review A39's separate spectral refinement.
+
+The new theorem establishes the pointwise inequality
+```
+||δ_p f||_m² + ||δ_{p−1}* f||_m²/p ≤ ||δ_{p−1}||_m² ||f||_m²
+```
+for the following nonproduct mass classes, in cardinality grading (p≥1 with augmentation, or p≥2 without):
+
+- Products of positive factors whose normalized diamond ratios d_ij(T)=m(T−i)m(T−j)/(m(T)m(T−{i,j})) are at least 1 and have disjoint-clique threshold graphs, separately per factor.
+- In particular, arbitrary matroid-rank sums in log mass (nonnegative coefficients plus a modular term), and products of arbitrary positive log-concave cardinality factors on overlapping subsets. This includes repulsive pair and hyperedge penalties, coverage masses and dimension-modulated vertex weights.
+- Every positive face mass satisfying just the actual-triangle diamond inequalities in degree p=2, with no global extension required. The same holds in augmented degree p=1. In higher degrees the single-factor threshold proof can fail: P4 yields an exact negative direction of A²+A, not a counterexample to norm monotonicity.
+- A separate completely monotone marginal-ratio class admits an explicit local sum of nonnegative pair squares; stability of that particular representation under all positive mass powers is exactly modular log mass plus nonnegative coverage coefficients.
+
+The proof is an exact Hilbert-valued vertex-localization identity with diagonal and cross terms reindexed by (p+1)-sets; tensor interval indicators yield an integral of A²+A for intersections of clique-threshold graphs. [Lean](sims/WeightedLocalization17.lean), blob 7b50b4692fabcf4cb6ef825ee3af82deba536a3d, kernel-checks seven rational local algebra statements (standard axioms only); [exact regression](sims/weighted_localization17.py), blob 197db2be640ac0db1111802418f5416ea7b3b092, checks 237 rational complex/cochain cases. Neither formalizes the full real-valued theorem. New claims are author-level, independent review and scoped priority clearance pending. The unrestricted higher-degree log-submodular case remains unresolved.
+
 ## Remaining work
 
-Independently review the weighted identity, sharp product criterion, book spectrum, spectral refinements, quantitative gap, and exact signed-exchange equality characterization; investigate sufficient structural conditions for nonproduct masses and novelty of the weighted companion statements. The original unweighted question is closed externally. The graph specialization is also externally resolved. No new original solution count.
+Independently review A39's spectral refinements, quantitative gap, and exact signed-exchange equality characterization, and A17's tensor-localization theorem, including matroid-rank factors, degree-two diamond criterion and completely monotone marginal kernel. Seek an all-dimensional criterion for arbitrary log-submodular masses or an exact counterexample. Complete scoped novelty assessment. The original unweighted question and graph specialization are closed externally; no original solution count.
