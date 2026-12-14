@@ -2,8 +2,8 @@
 
 **Author-level counting theorem, pending independent review.** This refines the
 A143 radical-section and A117 low-rank incidence counts for the finite dijoin
-construction. It does not assert a new tournament order or an additional
-original-problem solution. The exact finite comparison is a separate task.
+construction and proves the finite strict-asymmetry bound at 45 vertices
+per factor. It does not assert an additional original-problem solution.
 
 ## Statement and notation
 
@@ -174,8 +174,51 @@ placing the new [active49.py](../sims/agent49/active49.py) and
 [test_active49.py](../sims/agent49/test_active49.py) alongside the
 inherited modules, then running python3 test_active49.py. The new
 mathematical proof is analytic; the literal checks are diagnostics,
-not formal verification. The finite runner will be linked after its
-integer comparison is completed.
+not formal verification. The complete finite integer comparison is given below.
+
+## Finite theorem: strict asymmetry at 45 vertices per factor
+
+There exist tournaments L,R each on 45 vertices with
+inv(L→R)≤45<tmr(R→L)≤inv(R→L). This improves the previous 46-per-factor
+author-level strict bound; the 48-per-factor sharp gap-two bound is unchanged.
+
+Use A43's rank identity n+d-2t+rank(h|U). For g=1 the bad condition
+is rank(h|U)≤2t-d+g-1; the regular-five obstruction excludes d=0,1.
+For new d=74,...,86 computations use A117's marked-inactive distribution
+by component count l, odd count o, mark category cat, cross count C,
+marked-component count q and inactive component count J. Write
+a0=n-C/2, s=J-q and use the special single-cross count S. In incompatible
+categories the polar radical is exactly N-d-rank_even_kernel(o,cat).
+For noncross marks both orientations have a=a0, common nullity s;
+for cross marks capacity terms are (T,a0,s),(T-S,a0+1,s),(S,a0+1,s+1).
+For compatible categories at low rank d=N-l retain the two polar
+possibilities N-d and N-d-2; high rank d=N-l+1 uses N-d exactly.
+Right nullity is a0 or a0+1 for cross marks, a0 otherwise. Common nullity
+is conservatively bounded by s through s+1 at low rank (one extra
+possible for special cross). Assert census totals against exact marked
+counts. Apply A143's one-color Hamiltonian completion factor to each
+rooted color-relabeling-invariant class, flooring the capacity.
+
+Group equal metadata intervals. Each weight is the minimum of the older
+base graph count, A142's exact-right-nullity extension bound, and where
+useful the active-fiber rank-cap count, maximized over allowed metadata.
+The computational threshold only retains a valid cheaper upper bound;
+it never omits a class. A global rank census cap is imposed by taking
+capacities in descending weight order. For every rank take the minimum
+with the existing complete A117 bound.
+
+[Exact certificate](../sims/agent49/certificate45.json) records all 89 rank
+integers (d=2,...,90), source blobs, and minima. New bounds win at
+d=74,...,84. B has 1033 bits and admissible denominator D 1034 bits.
+The exact inequality B<D gives B/D≈0.4239059366875249 (previous full
+45-bound 2.485401124082718). At least one admissible symmetric matrix
+escapes every reverse-order bad event. No adjacency list or minimality
+claim is made. See [runner](../sims/agent49/run_active49.py) and
+[reproduction](../sims/agent49/REPRODUCE49.md). The separate
+[Lean fiber bijection](../sims/agent49/ActiveFiber49.lean) checks eight
+declarations without sorry, using only propext and Quot.sound.
+The finite theorem remains author-level pending independent review.
+The original verified solution count is unchanged.
 
 ## Additional necessary two-kernel condition
 
