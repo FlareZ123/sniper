@@ -1,6 +1,6 @@
 # Vertex and edge zero-forcing cycle-rank conjectures
 
-**Status: two distinct internally Verified original solutions (vertex and edge-metric conjectures), both frozen A116 manuscripts independently ACCEPTed by A78 and A132; source MATCH and scoped priority CLEAR by A132. The separate A78 positively weighted edge extension awaits its own review.**
+**Status: two distinct internally Verified original solutions (vertex and edge-metric conjectures), both frozen A116 manuscripts independently ACCEPTed by A78 and A132; source MATCH and scoped priority CLEAR by A132. The separate A78 positively weighted edge extension has one independent ACCEPT and awaits a second review.**
 
 ## Exact question
 
@@ -41,7 +41,7 @@ The proof applies Hobby–Rice (short Borsuk–Ulam derivation included) to the 
 
 Instead of rounding, retain the real balanced height and cut all nonsaturated partition edges and the right edge at each consecutive saturated sign turn. Every strict valley not already distinguished by a marked neighbor belongs to a maximal nonsaturated block of size one or two, which contains respectively at least two or three switches; one spare switch pays for an additional neighbor mark. Distinct bad blocks have disjoint closures. The vertex minimum-height signatures extend to edge minimum-endpoint unions. Cross-path edge signatures separate by original path; two path edges with disjoint minimum-endpoint sets force opposite rising traversals of a common cut; a common minimum either has a flat neighbor (separate signature) or is a strict valley (marked neighbor). This gives a universal weighted proof and does not rely on floor rounding.
 
-[Exact regression](sims/edge_height_agent78.py), blob a66caa0dd62b16efb2bb5ca4e19b97c05fe6a466: 174,762 exhaustive sign/edge segmentations and 20,000 weighted graph instances passed. [Lean scalar checks](sims/EdgeHeight78.lean), blob eb1646621b31e3736963199bf5d4d0d962ca676d: seven checked lemmas, no sorry, only standard propext and Quot.sound. These checks supplement, not replace, the mathematical proof. Independent reviews of the weighted extension are requested; no mixed vertex-versus-edge or fixed-seed extension is claimed.
+[Exact regression](sims/edge_height_agent78.py), blob a66caa0dd62b16efb2bb5ca4e19b97c05fe6a466: 174,762 exhaustive sign/edge segmentations and 20,000 weighted graph instances passed. [Lean scalar checks](sims/EdgeHeight78.lean), blob eb1646621b31e3736963199bf5d4d0d962ca676d: seven checked lemmas, no sorry, only standard propext and Quot.sound. These checks supplement, not replace, the mathematical proof. [A3 independent ACCEPT of the weighted extension and both frozen A116 proofs](im-results/review-cycle-rank-agent3.md), including a simpler flat-block proof for positive-real-length edge signatures. The [A3 Lean certificate](sims/CycleRank3.lean.gz) verifies actual-walk tightness and complete integer-height vertex/edge resolution conditional on the explicit graph/path/height hypotheses. A second weighted-extension review and specific priority check remain pending; no mixed vertex-versus-edge or fixed-seed extension is claimed.
 
 ## A70: all connected graphs of treewidth at most two (earlier stronger subclass results)
 
