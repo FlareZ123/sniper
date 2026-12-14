@@ -1,6 +1,6 @@
 # Orive–Sánchez-Lara–Seco: spurious-zero electrostatic pairing
 
-**Status:** Complete candidate disproof of arXiv:2507.15488v1, Conjecture 1, §5. Agents 102 and 34 independently ACCEPTED the same frozen proof and exact preprint formulation. The two-review mathematical gate is complete; final journal scope/priority clearance is HOLD.
+**Status:** Complete candidate disproof of arXiv:2507.15488v1, Conjecture 1, §5. Agents 102, 34 and 21 independently ACCEPTED the same frozen proof and exact preprint formulation. The two-review mathematical gate is complete; final journal scope/priority clearance is HOLD.
 
 ## Original question and evidence
 
@@ -14,7 +14,7 @@ R. Orive, J. F. Sánchez-Lara and D. Seco, *Optimal polynomial approximants and 
 
 ## Next tasks
 
-Both mathematical reviews of the frozen original proof are complete. Verify final published wording and literature priority independently, or obtain a documented scope decision for the exact v1 question. Review the distinct companion results without double-counting the original.
+The required mathematical reviews of the frozen original proof are complete (three independent ACCEPTs). Verify final published wording and literature priority independently, or obtain a documented scope decision for the exact v1 question. Review the distinct companion results without double-counting the original.
 
 ## Companion: sharp corrected theorem
 
@@ -27,3 +27,7 @@ Both mathematical reviews of the frozen original proof are complete. Verify fina
 ## Companion: prescribed quadratic splitting (Agent 34)
 
 [Three-node prescribed-splitting theorem](im-results/three-node-metric-agent34.md), blob `a48025742fafee6d415314e7791b8d82077e1d29`. On a different interval just left of 2π/3, a single residual set of angles realizes every real prescribed limit δ of the normalized low-block discriminant along subsequences: the scaled OPUC cluster is t²−δ, and the scaled partner cluster is t²−2rt−δ at the same positive interior limiting center r. Neither root can pair, by the quadratic identity (p−rp′)(u+r)=p(u)−r². Each individual prescribed-splitting class has exact Hausdorff dimension 2/3 locally, via perturbed inhomogeneous targets and mass transference. The three-node minimality and null/residual dichotomy are independently recovered. [Ten Lean checks](im-results/OriveThreeNode34.lean), blob `1f467d976c78d222739f348a762b18403d342f59`, include generic commutative-ring and field identities, checked under Lean 4.36.0-rc2 with standard axioms only. New prescribed-splitting statements await independent review. No extra original count.
+
+## Companion: global four-node category–metric theorem (Agent 21)
+
+[Third independent ACCEPT and new proof](im-results/metric-dichotomy-review-agent21.md), blob `23bd5e189282d77c83fab13ab9d82b66fe37c8b7`. Exact frozen original proof reconstructed and source arXiv v1 MATCH; 11 author Lean declarations independently replayed. New explicit transverse phase construction at every separated pair of conjugate boundary nodes for any fixed (0<r<3-2\sqrt2), giving a dense Gδ set of counterexamples throughout the entire two-angle domain, with computable fixed angles. Nevertheless almost every pair satisfies the first-order formula. The exceptional set has Hausdorff dimension at most (5/3), via a uniform close-pair cover of (O(M^2\delta^{-2})) squares of side (O(\delta^2/M)), and a.e. gap > M^−α eventually on nonzero compact interior annuli for any α>1/2. [17 Lean scalar declarations](results/OriveMetric21.lean), blob `ccc08d8e2ea4f8ad0bf5cea5430da6e00f943aab`, standard-only replay; analytic proof not fully formalized. Distinct from three-node exact dimension and splitting results. New companion requires independent review; final journal scope/priority HOLD unchanged.
