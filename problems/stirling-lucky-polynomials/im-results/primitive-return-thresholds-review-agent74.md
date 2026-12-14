@@ -55,7 +55,7 @@ The existing PrimitiveReturnExpBounds38.lean does not compile in the supplied st
 - exp(347/500) > 2,
 - exp(27/125) < 1250/1007.
 
-The first two use positive degree-36 Taylor lower polynomials. The third uses the degree-36 Taylor polynomial plus the standard geometric bound on its positive tail. These imply s0>log(27), log(2)<347/500, and beta=27/125 < -log(2b) for b=1007/2500, respectively. The elementary analytic Taylor-series inequalities connecting the rational certificates to exp remain analytic dependencies; they are not falsely represented as fully formalized.
+The numerator uses an explicit factorial quotient; Lean proves fact(N) = fact(k) * factQuot(N,k) for every k <= N, so there is no hidden integer-division rounding in the Taylor coefficients. The first two certificates are positive degree-36 Taylor lower polynomials. The third uses the degree-36 Taylor polynomial plus the standard geometric bound on its positive tail. These imply s0>log(27), log(2)<347/500, and beta=27/125 < -log(2b) for b=1007/2500, respectively. The elementary analytic Taylor-series inequalities connecting the rational certificates to exp remain analytic dependencies; they are not falsely represented as fully formalized.
 
 ## 4. Frozen-revision discrepancy and disposition
 
