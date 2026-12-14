@@ -107,3 +107,23 @@ Consequently, for all sufficiently large \(m\) (large enough that \(D(m)\) is be
 \text{hence }\alpha_0(S)\le \left\lceil\frac{2(m+1)}{3}\right\rceil-1.
 \]
 This improves the universal \(m/\sqrt2+O(1)\) restriction above to a \(2m/3+O(1)\) restriction by using the already-established BGGH bound on the complement. It is specific to the minimal-counterexample setting.
+
+## Asymmetric low-core model with large subset-sum growth
+
+The \(2m/3\) core threshold is not a universal lower bound on \(\alpha_0(S)\), even for asymmetric aperiodic examples. Let \(p\ge11\) be prime, \(G=(\mathbf Z/p\mathbf Z)^r\), and
+\[
+S=\{e_i,\,2e_i,\,-3e_i:1\le i\le r\},
+\qquad m=3r,
+\]
+where \(e_i\) are the coordinate vectors. In one coordinate, the triple \(\{1,2,-3\}\) has subset-sum support
+\[
+A=\{0,\pm1,\pm2,\pm3\}
+\]
+and its only nonempty zero-sum subset is the full triple. Hence
+\[
+\Sigma(S)=A^r,\qquad |\Sigma(S)|=7^r,\qquad
+\alpha_0(S)=2r=2m/3.
+\]
+The support is aperiodic: \(A\) is a proper nonempty subset of the prime cyclic group, hence has trivial stabilizer, and the stabilizer of the Cartesian product \(A^r\) is the product of the coordinate stabilizers. The set is asymmetric (no antipodal pair). Thus the minimum-counterexample core restriction permits genuine asymmetric low-core configurations, but in this model their subset-sum support grows exponentially and is far above the quadratic BGGH threshold.
+
+This example isolates the missing tradeoff: in the regime \(\alpha_0(S)\le 2m/3+O(1)\), one needs to exploit the dependence pattern of the minimal zero-sum subsets, or a product/quotient decomposition, to turn the many zero-sum relations into superquadratic subset-sum growth. The core size alone cannot do it.
