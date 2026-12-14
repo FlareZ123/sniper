@@ -68,3 +68,22 @@ Crucially, this **does not** disprove D or Q4. The actual set M_D={r} union {p_i
 - s_i versus s_j: if their parent pairs are disjoint, use p_i (difference 1 versus 3); if they share one parent, use the other parent of s_i (difference 1 versus 3). For k>=3 distinct sinks never share both parents.
 
 The DRS upper bound is therefore explicit and uniform. This family proves that the rooted parent/horizontal/pure-sink recipe can be strictly suboptimal even on a 2-connected graph: the cycle-cover overlap between sink parent sets makes the exact DRS cheaper than the recipe. It is exactly the distinction requested by #5631—an obstruction to removing the pure-sink cost *within this certificate scheme*, not a counterexample to the original bound.
+
+
+## Generalization: apex-subdivision graphs of connected H
+
+The cycle example is a special case of a general exact family. Let H be any finite connected simple graph with n>=2 vertices and m edges. Form G(H) by adding a root r adjacent to every vertex u of H, and subdividing every edge e={u,v} of H once with a new vertex s_e adjacent exactly to u,v. Then
+
+- |V(G)|=1+n+m and |E(G)|=n+2m, so c(G)=m;
+- G is 2-connected: deleting r leaves the connected subdivision graph of H; deleting an original vertex leaves r adjacent to every other original vertex and each s_e still attached to its other endpoint; deleting s_e leaves the root-star on the original vertices;
+- from r, original vertices are at level 1 and every s_e is a pure sink at level 2; there are no horizontal edges.
+
+Choose u_0 in a minimum vertex cover of H and prescribe A={r,u_0}. Every (P),(H),(T) certificate must include all m vertices s_e and its selected original vertices must form a vertex cover of H. Thus the exact minimum certificate cost is
+
+m + tau(H) - 1,
+
+where tau(H) is the vertex-cover number. Equality is attained by A, all s_e, and the other vertices of a minimum cover. In particular, whenever tau(H)>=2, the certificate cost is strictly greater than c(G)=m.
+
+Nevertheless, DRS holds with the much smaller set M_D={r} union V(H), using n-1 additional landmarks beyond A. Since H is connected, m>=n-1, so this is within the cycle-rank budget. Here are the complete signed-difference witnesses. Distances are d(r,u)=1, d(r,s_e)=2, d(u,v)=2 for distinct original vertices, d(u,s_e)=1 if incident and 3 otherwise, and d(s_e,s_f)=2 if e,f share an endpoint and 4 otherwise. For root/original pairs use r and the original vertex; for root/subdivision pairs use r and an endpoint; for two original vertices use r and one of them; for an original vertex and s_e use r plus the other endpoint when incident, and r plus the original vertex otherwise. For distinct s_e,s_f, simplicity of H guarantees an endpoint v of e not on f; the signed difference is 0 at r and -2 at v. These cases prove M_D is a DRS.
+
+Finally, G(H) is non-Hamiltonian whenever H is not a path. Each degree-two s_e must use both incident edges in any Hamilton cycle, forcing every original vertex u to use all deg_H(u) incident subdivision edges. If H has a vertex of degree at least three this is impossible; if H is a cycle, all original vertices already use two edges and cannot connect to r. A connected graph of maximum degree at most two is a path or a cycle. Thus the family includes arbitrarily large non-Hamiltonian 2-connected blocks with tau(H)>=2 where the certificate scheme provably exceeds c although an explicit DRS fits within c.
