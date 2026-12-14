@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Exact sparse Laurent-Riccati certificate for a four-frequency potential.
+"""Exact sparse Laurent-Riccati certificate for support {-7,-3,1,5}.
 
-All coefficients are integers in Z[A,D]; no floating-point arithmetic or
-symbolic-algebra dependency is used.
+The recurrence is computed over Z[a,b,c,d]. No floating point, SymPy, or
+other symbolic-algebra dependency is used.
 """
 from collections import defaultdict
 from itertools import product
@@ -12,49 +12,64 @@ def clean(p):
     return {k: v for k, v in p.items() if v}
 
 
-def add(p, q, sign=1):
+def add(p, q):
     r = defaultdict(int, p)
     for key, value in q.items():
-        r[key] += sign * value
+        r[key] += value
     return clean(r)
 
 
 def mul(p, q):
     r = defaultdict(int)
-    for (e, a, d), c in p.items():
-        for (f, b, g), h in q.items():
-            r[(e + f, a + b, d + g)] += c * h
+    for x, c0 in p.items():
+        for y, d0 in q.items():
+            r[tuple(i + j for i, j in zip(x, y))] += c0 * d0
     return clean(r)
 
 
 def deriv(p):
-    return clean({(e, a, d): e * c for (e, a, d), c in p.items()})
+    return clean({(e, *powers): e * c0
+                  for (e, *powers), c0 in p.items()})
 
 
 def mean(p):
-    return {(a, d): c for (e, a, d), c in p.items() if e == 0}
+    return {tuple(powers): c0 for (e, *powers), c0 in p.items() if e == 0}
 
 
-# V(z) = A z^-7 + z^-3 + z + D z^5.
-V = {(-7, 1, 0): 1, (-3, 0, 0): 1, (1, 0, 0): 1, (5, 0, 1): 1}
-# u_1=-V; u_(j+1)=delta(u_j)+sum_(a+b=j)u_a*u_b.
+# V(z) = a z^-7 + b z^-3 + c z + d z^5.
+V = {
+    (-7, 1, 0, 0, 0): 1,
+    (-3, 0, 1, 0, 0): 1,
+    (1, 0, 0, 1, 0): 1,
+    (5, 0, 0, 0, 1): 1,
+}
+# u_1=-V; u_(j+1)=delta(u_j)+sum_(r+s=j)u_r*u_s.
 u = [None, {key: -value for key, value in V.items()}]
 for j in range(1, 11):
     nxt = deriv(u[j])
-    for a in range(1, j):
-        nxt = add(nxt, mul(u[a], u[j-a]))
+    for r in range(1, j):
+        nxt = add(nxt, mul(u[r], u[j-r]))
     u.append(nxt)
 
 expected = {
     1: {}, 2: {}, 3: {}, 4: {}, 5: {}, 6: {},
-    7: {(1, 2): 60, (1, 1): 60, (0, 1): 60, (0, 0): 20},
+    7: {(1, 1, 0, 2): 60, (1, 0, 2, 1): 60,
+        (0, 2, 1, 1): 60, (0, 1, 3, 0): 20},
     8: {},
-    9: {(1, 2): 7560, (1, 1): 5320, (0, 1): 3080, (0, 0): 280},
+    9: {(1, 1, 0, 2): 7560, (1, 0, 2, 1): 5320,
+        (0, 2, 1, 1): 3080, (0, 1, 3, 0): 280},
     10: {},
-    11: {(1, 2): 778932, (1, 1): 360948, (0, 1): 125748, (0, 0): 2940},
+    11: {(1, 1, 0, 2): 778932, (1, 0, 2, 1): 360948,
+         (0, 2, 1, 1): 125748, (0, 1, 3, 0): 2940},
 }
 for j, target in expected.items():
     assert mean(u[j]) == target, (j, mean(u[j]), target)
+
+# Normalize the coefficient polynomials with b=c=1.
+normalized = {
+    j: {(powers[0], powers[3]): coeff for powers, coeff in poly.items()}
+    for j, poly in expected.items()
+}
 
 
 # Exact arithmetic in Z[T]/(T^2+3), with T=i*sqrt(3).
@@ -81,19 +96,18 @@ A6, D6 = (-3, 3), (-3, 1)  # 6A and 6D.
 
 
 def eval_scaled(poly):
-    """Return 216*P(A,D); every displayed P has total degree <=3."""
+    """Return 216*P(A,D); every displayed normalized P has degree <=3."""
     out = (0, 0)
-    for (a, d), c in poly.items():
-        term = qmul(qpow(A6, a), qpow(D6, d))
-        term = qscale(c * 6**(3-a-d), term)
+    for (a0, d0), coeff in poly.items():
+        term = qmul(qpow(A6, a0), qpow(D6, d0))
+        term = qscale(coeff * 6**(3-a0-d0), term)
         out = qadd(out, term)
     return out
 
 
 for j in (7, 9):
-    assert eval_scaled(expected[j]) == (0, 0)
-assert eval_scaled(expected[11]) == (15_095_808, 6_580_224)
-assert (84 * 179712) % 216 == 0 and (84 * 78336) % 216 == 0
+    assert eval_scaled(normalized[j]) == (0, 0)
+assert eval_scaled(normalized[11]) == (15_095_808, 6_580_224)
 u11 = (84 * 179712 // 216, 84 * 78336 // 216)
 assert u11 == (69888, 30464)
 assert A6 != (0, 0) and D6 != (0, 0)
@@ -114,9 +128,9 @@ assert minimum == [
     (1, 0, 2, 1), (1, 1, 0, 2),
 ]
 
-print("PASS: exact u_j means for j=1..11")
+print("PASS: exact general coefficient polynomials for H_1,...,H_11")
 for j in (7, 9, 11):
-    print(f"u_{j} polynomial: {expected[j]}")
-print("PASS: u_7(A,D)=u_9(A,D)=0")
-print(f"u_11(A,D) = {u11[0]} + {u11[1]}*i*sqrt(3) != 0")
+    print(f"H_{j} polynomial: {expected[j]}")
+print("PASS: normalized H_7 and H_9 vanish at A6/6,D6/6")
+print(f"Normalized H_11 = {u11[0]} + {u11[1]}*i*sqrt(3) != 0")
 print("PASS: shortest zero-sum length 4; exactly four shortest multisets")
