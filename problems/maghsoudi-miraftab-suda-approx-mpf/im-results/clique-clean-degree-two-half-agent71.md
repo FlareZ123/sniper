@@ -14,7 +14,14 @@ If n=3 modulo 4, U is nonempty, and every clean vertex has full B-degree two, th
 
 The transpose theorem holds for full clean C-degree two. Isolated clean vertices, arbitrary branching in their attachment forest, arbitrary full-degree exceptions, unused core labels, and all error signs and magnitudes are allowed.
 
-More generally, suppose n≠1 modulo 4 and the same clean-degree-two hypothesis holds. Let s be the common full clean C-degree and Delta=n−1−2s. If |Delta|≥2, then n≤2e+2. The sharper n≤2e+1 holds whenever B[U,U] has a matching edge, or whenever all nonzero B-degree-defect rows lie in a single component of the bipartite error-support graph.
+The completed all-residue theorem is
+
+\[
+\boxed{n\ne1\pmod4,\quad d_B(u)=2\ (u\in U)
+\quad\Longrightarrow\quad n\le2e+2.}
+\]
+
+Let s be the common full clean C-degree and Delta=n−1−2s. Sections 1–7 prove this bound when |Delta|≥2, including the sharper odd-order conclusion. In that branch, n≤2e+1 also holds whenever B[U,U] has a matching edge or all nonzero B-degree-defect rows lie in a single component of the bipartite error-support graph. The companion [even unit-defect proof](clique-clean-degree-two-even-unit-agent71.md) closes |Delta|=1 using the same forest count and the additional complete-rectangle charge.
 
 The case U=empty always has n=|T|≤2e, so needs no clean-degree hypothesis. The odd-order bouquet upper family with e=(n+7)/2 shows that the coefficient one-half is asymptotically sharp in the degree-two clean class. The exact additive constant is not claimed optimal here.
 
@@ -173,4 +180,4 @@ When c=1, this is n≤2e+1 directly. When n=3 modulo 4, n is odd, so n≤2e+2 al
 
 ## Scope and remaining question
 
-The half-linear conclusion is complete for the stated odd-order clean-degree-two class. It does not prove a half-linear bound for arbitrary clean degrees. For other residues, the cases |Delta|=1 remain outside this proof because a singleton off-diagonal error can then equal the entire error-row sum. The graph theorem is analytic; no full Lean formalization is claimed here.
+Together with the even unit-defect companion, the half-linear conclusion is complete for clean degree two in every nonfactorizable residue, with the stronger odd-order rounding stated above. It does not prove a half-linear bound for arbitrary clean degrees. The graph theorem is analytic; no full Lean formalization is claimed here.
