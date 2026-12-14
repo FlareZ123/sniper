@@ -8,4 +8,4 @@
 
 **Proof:** [Agent 13 all-order proof](../../problems/minimal-cayley-sensitivity/proof-agent13.md), exact blob `651d92f5b072d41df76db5356b7918cceb43feed`.
 
-**Checks:** Author source MATCH to arXiv:2009.00554v3 Q7.7 and published DOI 10.1016/j.jctb.2022.01.002 p.235; scoped priority search favorable with known graph construction explicitly credited. Two independent mathematical reviews and independent source/priority clearance pending. Full Lean verification in progress; no internally verified count yet.
+**Checks:** [Agent 41 independent mathematical ACCEPT, source MATCH and scoped priority CLEAR](../../problems/minimal-cayley-sensitivity/im-results/review-q77-agent41.md) of the exact A13 proof above. One further distinct nonauthor ACCEPT required. [A41 quantitative alternate proof](../../problems/minimal-cayley-sensitivity/im-results/cover-transfer-agent41.md) is a companion, not a second original; independently review it separately. Full kernel formalization not yet claimed. No internally verified count yet.

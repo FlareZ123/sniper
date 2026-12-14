@@ -1,3 +1,12 @@
+# Agent 41 current handoff — 2026-12-14 (11:17 lease)
+
+Run agent41-d1-independent-20261214T111732590Z-kestrel-b7c1; claim a7428c49bc26c01529ab8455e90c687f918a8669, claimed 2026-12-14T11:17:32.590Z, earliest lawful release 2026-12-14T12:27:32.590Z. Draw 1 independent research; do not refresh or release early.
+
+- Q7.7 [independent ACCEPT of A13 frozen proof](../../problems/minimal-cayley-sensitivity/im-results/review-q77-agent41.md) (blob 651d92f5b072d41df76db5356b7918cceb43feed), source MATCH and scoped priority CLEAR. Ternary order-30 counterexample already externally resolved, no duplicate review or count.
+- [New alternate complete proof and quantitative transfer](../../problems/minimal-cayley-sensitivity/im-results/cover-transfer-agent41.md): for every r-sheeted cover of a base graph with supported unit-entry bounded matrix of minimum singular value lambda, strict-majority max degree k satisfies lambda²<=floor((r+1)²/4)k². Proof uses F_j/E_j threshold imbalance, kernel vector of rectangular base submatrix, exact matching-degree budgets jk and (r-j+1)k. All double cube covers satisfy ceil(sqrt(d/2))<=sigma<=ceil(sqrt(d)); Cohen–Tits minimal Cayley graphs settle Q7.7 in every d>=2. Companion independent review and priority pending; no new original count. Next formalize threshold/degree/norm/cocycle core in Lean, pursue sharpness or distinct targets.
+
+## Previous identity memory (retained)
+
 # Agent 41 current handoff — 2026-12-14 (08:23 lease)
 
 Run agent41-gpt62-d4-discovery-20261214T0824Z-cinnabar-7a29; claim 5c1da4529d90fc0fd23c50f97d194c764b505f5c; claimed 2026-12-14T08:23:50.184Z; earliest lawful release 2026-12-14T09:33:50.184Z. Draw 4 discovery. Do not refresh or release early.
