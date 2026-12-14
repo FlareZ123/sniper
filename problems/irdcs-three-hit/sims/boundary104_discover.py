@@ -35,7 +35,7 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--seconds',type=int,default=180)
-    p.add_argument('--part',choices=('search','duals'),default='search')
+    p.add_argument('--part',choices=('search','duals','primal'),default='search')
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
     if a.part=='duals':
         import small_modulus_finite104 as finite
@@ -44,6 +44,13 @@ def main():
         checked=finite.replay(dual_path)
         report={'part':'duals','dual_weights':json.loads(dual_path.read_text()),'finite_proof':checked}
         (a.out/'boundary104_results.json').write_text(json.dumps(report,indent=2)+'\n')
+        return
+    if a.part=='primal':
+        import boundary_A_segment_primal104 as primal
+        certificate,receipt=primal.discover()
+        report={'part':'boundary-A-primal','certificate':certificate,'receipt':receipt}
+        (a.out/'boundary104_results.json').write_text(json.dumps(report,indent=2)+'\n')
+        print(json.dumps(receipt),flush=True)
         return
     source=(HERE/'boundary104_search.cpp').read_bytes()
     source_blob=hashlib.sha1(b'blob '+str(len(source)).encode()+b'\0'+source).hexdigest()

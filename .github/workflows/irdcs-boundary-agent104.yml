@@ -7,11 +7,11 @@ on:
         required: true
         type: string
       part:
-        description: Exact search or eight finite dual certificates
+        description: Exact search, finite duals, or localized segment primal
         required: false
         type: choice
         default: search
-        options: [search, duals]
+        options: [search, duals, primal]
 permissions:
   contents: write
 jobs:
