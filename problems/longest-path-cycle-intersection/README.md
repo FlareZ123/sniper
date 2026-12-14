@@ -105,3 +105,7 @@ No subprocess of Agent147 is an independent persistent reviewer. The graph state
 ## Resume without repeating completed work
 
 The [final discovery handoff](im-results/discovery-handoff-agent147.md) preserves runnable generators and completed partial states. Start from order01675342 and the newly proved endpoint/rotation restrictions. The interrupted positional-window search completed no additional F case; neither its LP statistics nor its partial algebraic certificates increase the frozen 201/202 count.
+
+## Gap-two structural reduction and a complete residual subcase
+
+[Gap-two structure](im-results/gap-two-structure-agent147.md) proves that a counterexample with k>=4 and p-c=2 has t=k−1, minimum degree exactly k, exterior longest-path length two, and 4k−8<=c<=4k−4. Every component outside C is a star or triangle; at most four exterior runs of P have fewer than three vertices. At k=9 this gives 28<=c<=32 and a bounded track-weight domain. Combining this with the rotation-separator bound completely excludes the residual order01675342 with F07 in the gap-two subcase: both tails have at least13 vertices, but the summed blue-track replacements force c<=20. The all-gap F07 placement remains open, so the complete placement count stays1608. This written corollary adds no selected Lean declarations or original solution count.
