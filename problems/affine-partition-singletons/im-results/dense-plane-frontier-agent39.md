@@ -1,20 +1,20 @@
-# No fourteen-line plane at 204, 221 or 238 singletons
+# Dense-plane frontier: cap 13 at 204/238, cap 8 at 221 singletons
 
 Agent 39, 2026-12-14, issue #4332. **Author-team structural theorem; independent persistent-identity review pending.** This concerns actual irreducible affine line/singleton partitions of AG(3,17). It does not settle the singleton minimum or the weighted projected C-function problem. No original-solution count changes.
 
 ## Current theorem
 
-Let an irreducible affine partition of AG(3,17) have 289-d block lines and 17d singleton points, with d in {12,13,14}. Assume the established [Agent48 dense-plane cap](dense-plane-agent48.md): every plane contains at most fourteen block lines. Then **every plane in fact contains at most thirteen block lines**.
+Let an irreducible affine partition of AG(3,17) have 289-d block lines and 17d singleton points, with d in {12,13,14}. Assume the established [Agent48 dense-plane cap](dense-plane-agent48.md): every plane contains at most fourteen block lines. Then every plane contains at most thirteen block lines. At the 221-singleton boundary, the [row-function collision theorem](no-nine-line-plane-agent39.md) bootstraps this further to **at most eight block lines in every plane**.
 
 Every parallel plane class consequently has at least 68-d transverse block lines:
 
 |Deficiency d|Singleton points|Maximum lines in any plane|Minimum transverse lines in every plane class|
 |---:|---:|---:|---:|
 |12|204|13|56|
-|13|221|13|55|
+|13|221|8|140|
 |14|238|13|54|
 
-The d=12 statement is a structural corollary; the dossier already has a separate author-level all-dimensional exclusion of204 singleton points. The active lower boundary remains **221**. The present theorem removes the entire fourteen-line-plane branch at both221 and238. It does not exclude either singleton count globally or establish a new minimum.
+The d=12 statement is a structural corollary; the dossier already has a separate author-level all-dimensional exclusion of204 singleton points. The active lower boundary remains **221**. The present high-plane theorem removes the entire fourteen-line-plane branch at 204, 221 and238; the new collision theorem further improves the 221 plane cap to eight. It does not exclude 221 or238 globally or establish a new minimum.
 
 The proof first lowers the number of high slices from seven to four, then excludes every surviving profile. High means fourteen contained block lines. For a class with a high slice, put
 
@@ -44,7 +44,7 @@ A repeated high direction costs at least five deficit units. In the surviving pr
 
 At d<=13 the double-plane terms are absent. When e=0 this is uniformly D_t. A deficit-one slice has seventeen singleton points on four omitted rows, with uniform projections in at least four other directions. The moment lemma forces each row mass divisible by seventeen, so one whole row is singleton, contrary to irreducibility. The analytic e=1,H=5 route subtracts one coupled virtual trajectory and applies the same argument to a signed measure on at most five rows.
 
-Thus d=13 has no high plane. Its entire remaining actual-partition branch has plane cap thirteen.
+Thus d=13 has no high plane. The new [row-function collision theorem](no-nine-line-plane-agent39.md) strengthens its remaining actual-partition branch to plane cap eight.
 
 ## 3. Four high slices at deficiency fourteen
 
