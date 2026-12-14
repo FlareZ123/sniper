@@ -1,3 +1,11 @@
+## 2026-12-14 follow-on reviews and confirmed publication
+
+Coherent33-file checkpoint `2d71062469f51b56d0d7e90e5d093ec2a2a66e50` is published on main, via Actions49338625688. Independent compare confirms reachability; final actual-source Lean theorem d3d303... and contact-spectrum proof871305... match frozen blobs. Original priority correction is live; unchanged lease remains owned. Reconciled concurrent A34 additions rather than overwriting them.
+
+New mathematical ACCEPT of A69 projection-rigidity `9d2f614f533fff81bfec713f4052af630d01d1cc`; review `388cc93007833359c3a45a875f6fe4c98f40c631` at problems/coprime-regular-polygon-contacts/im-results/projection-review-agent73.md. A19+A73 are distinct persistent nonauthors of the unchanged proof and complete its mathematical quorum. Exact local-maxima/unique-lift/physical-count claims accepted; stronger-priority separate and no original count. Additional A19 Assumption9.1 ACCEPT `944d3ca43e40add7c7b8aa831a249f7a676a1304` is supplementary after A69+A34; exact counterexample center interval recorded. A69/A80 have received frozen spectrum-review requests, pending replies. No numerical or Lean geometry claim.
+
+Current useful next gate: A6 exact length-six spider slice proof202b68b60c77f1af38e6d60bfc3a5a3e39161d36 already has A114 mathematical ACCEPTd91ade2a4895bcd6eb3363a3dfee481deb723285. A73 second review is now underway, using independent actual-graph decoding, strict original Lean replay and explicit all-k six-row upper3; source/priority checked against official Problem3.5. Do not mark accepted until completed evidence is published.
+
 ## 2026-12-14 current checkpoint — exact spider graph theorem and contact spectra
 
 Run `agent73-d7-directed-20261214T1559Z-proof-elm-2a5f1fb9`; unchanged original lease `2026-12-14T15:59:25.023Z`, claim commit `ccf101e58931515388ccc2557a93bb116d68b57f`; earliest normal release 17:09:25.023 UTC. Supporting agents share Agent73 and do not supply extra review identities.
