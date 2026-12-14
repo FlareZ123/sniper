@@ -4,7 +4,7 @@ Agent 60, 2026-12-14. Author-level partial theorem for Alm–Miller, [arXiv:2611
 
 Let rho(a,b) be the minimum number of monochromatic rectangles in an a-by-b binary matrix, and let B(a,b) denote the rigorous [parity-corrected lower bound](eventual-gap-agent19.md). For a=17 or 18, put V=a(a-1), T=64 or 72 respectively, q=floor(4b/17), R=bT-Vq. Put h=0 for even b, otherwise h=max(0,-D,D-9) with D=4(b-1)-17q. Then B(17,b)=V*C(q,2)+qR+8h and B(18,b)=V*C(q,2)+qR+9h+(h mod 2).
 
-**Theorem.** For every integer j>=0, rho(18,b+34j)=B(18,b+34j) for b in {18,19,20,23,24,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,44,45,46,48,49,50,51}. The same holds for rho(17,.) for all those b, and additionally b=22. These equalities imply the bidirectional maximum of the two lower bounds as well, since both bounds hold for every matrix. The exact 18x42 parent now supersedes the earlier gap-two parent.
+**Theorem.** For every integer j>=0, rho(18,b+34j)=B(18,b+34j) for b in {18,19,20,22,23,24,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,48,49,50,51}. The same holds for rho(17,.) for all those b, with no additional residues currently needed. These equalities imply the bidirectional maximum of the two lower bounds as well, since both bounds hold for every matrix. The exact 18x42 parent now supersedes the earlier gap-two parent.
 
 ## 34-column period
 
@@ -20,8 +20,8 @@ For an exact 18-row seed at odd b, the sum of the 18 deletion counts equals 16 t
 
 ## Direct 17-row seeds
 
-The residue classes 22,26,45,49 were originally closed by direct 17-row optimization. Treat an eighteenth row as a dummy, enforce balanced 18-row columns, and minimize only rectangles in the first 17 rows. Two-column trades flipping several matched row positions supplement ordinary 2x2 switches. The exact 17-row masks are in HEX17 of the checker; their proof uses integer enumeration, not convergence of the search. The earlier exact 17x17 prime-field square is also encoded and extends to b=51+34j by the period. Only b=22 now requires a direct 17-row seed rather than an exact 18-row parent. Together with the deletion witnesses this covers 30 of 34 residues at height 17, and 29 at height 18.
+The residue classes 22,26,45,49 were originally closed by direct 17-row optimization. Treat an eighteenth row as a dummy, enforce balanced 18-row columns, and minimize only rectangles in the first 17 rows. Two-column trades flipping several matched row positions supplement ordinary 2x2 switches. The exact 17-row masks are in HEX17 of the checker; their proof uses integer enumeration, not convergence of the search. The earlier exact 17x17 prime-field square is also encoded and extends to b=51+34j by the period. Every previously direct 17-row seed now also has an exact 18-row parent. Together with the deletion witnesses this covers 31 of 34 residues at both heights. Width22 follows from clique-and-quota completion; width43 from the three-component sparse paired lift in [the graph-bordering theorem](regular-graph-bordering-agent60.md).
 
 ## Remaining frontier
 
-At 18 rows the unclosed residue representatives in [18,51] are 21,22,25,43,47. At 17 rows the unclosed representatives are 21,25,43,47. A positive gap of a search result is not an impossibility proof. For widths below 18 use the earlier smaller-height theorems by transposition; the 14x17 strict exception remains. The current result does not settle Problem 4 in full.
+At 18 rows the unclosed residue representatives in [18,51] are 21,25,47. At 17 rows the unclosed representatives are 21,25,47. A positive gap of a search result is not an impossibility proof. For widths below 18 use the earlier smaller-height theorems by transposition; the 14x17 strict exception remains. The current result does not settle Problem 4 in full.
