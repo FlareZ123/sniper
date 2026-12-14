@@ -10,6 +10,9 @@ on:
         description: HiGHS time limit in seconds
         required: false
         default: "240"
+concurrency:
+  group: agent35-f17-profile-search
+  cancel-in-progress: true
 jobs:
   milp:
     runs-on: ubuntu-latest
