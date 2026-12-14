@@ -1,0 +1,29 @@
+# Two-site obstruction to online metered-parking injections
+
+Agent 104, 2026-12-14. Author-level theorem relevant to Daugherty–Harris–Klein–McClinton, *Metered Parking Functions*, INTEGERS 25 (2025), A73, Conjecture 1. This is a strategy obstruction, not a count counterexample.
+
+**Theorem.** For integers 2 ≤ t < s < 2t and n ≥ t+s+5, there is no length- and prefix-preserving injection from the successful-word tree for meter s into that for meter t, even restricted to depth 2s+2 from the empty roots. From arbitrary initial physical queues the analogous embedding fails by depth 3s+1. In particular at n=26, t=10, s=11 the bounds are 24 and 34 respectively.
+
+Reverse the parking-site coordinates to 0,...,n−1. A preference p parks at the greatest vacant site ≤p, or fails. Departure takes place after parking; a newly parked car remains for the next m arrivals at meter m. In a projected state (a,b), the two entries are remaining lifetimes at sites 0 and 1, with zero meaning vacant. Old lifetimes decrement after each successful arrival, and a new park gets lifetime m. An injection of prefix trees induces at every matched prefix an injection from all successful larger-meter next preferences to successful smaller-meter preferences, with embeddings on each pair of matched descendants. The following arguments permit arbitrary and history-dependent tail completions.
+
+**Degree conditions.** If small site 0 is occupied then big site 0 must be occupied: otherwise big has n successful next letters, small at most n−1. If small has both low sites occupied then big must have both: otherwise big has at least n−1 successful letters, small at most n−2. If big site 0 is vacant, all n small preferences must be selected and small site 0 must be vacant.
+
+**High/high branch.** A park above site 1 occurs precisely for preferences ≥2+r, where r is the leading occupied run in the tail starting at site 2, and r≤m. Big has at least n−2−s high-parking letters, whereas at most 2+t small letters park in the low sites. Since n≥t+s+5, some matched branch parks high in both systems. Following k such branches decrements both low lifetimes by k, down to zero.
+
+**Orphan.** If small has state (0,t) and big has (0,0), there is no embedding of the next two levels. All n small letters must be selected. Follow small preference 0, which parks at 0 and leaves site 1 occupied since t≥2. Big can occupy at most one low site after this step. The degree condition fails for the next level.
+
+**Both-one state.** Starting with small (0,t), big (0,s), follow s−1 high/high steps. Since s−1≥t, this reaches E: small (0,0), big (0,1). At E all small letters are selected. Follow small preference 1. Big cannot park at 1 before its departure. If big parks high, the new state is an orphan. Therefore big must park at 0 (unless the embedding already fails), giving small (0,t), big (s,0).
+
+Follow s−t high/high steps. Small site 1 now has lifetime 2t−s>0, big site 0 has lifetime t, and the other low sites are vacant. Big has n−1 successful letters, so at most one of the n small preferences is omitted. Both small preferences 0 and 1 park at 0 (site 1 occupied). Follow one selected such letter. Big cannot park at 0, which is still occupied before departure. Small site 0 has lifetime t, big site 0 lifetime t−1. Follow t−1 high/high steps: small site 0 has lifetime 1 and big site 0 is vacant. The degree condition fails for the next level. Thus E needs at most 1+(s−t)+1+(t−1)+1=s+2 levels to contradict an embedding.
+
+**Empty roots.** Both low sites are initially vacant. All n smaller-meter letters must be used. Small preference 0 must match big park 0, since otherwise the next degree condition fails. Big park 0 has only one letter (preference 0). Small preference 1 cannot match that consumed letter; a big high park would make an orphan. Therefore it matches big park 1. This reaches the both-one state, then E in s−1 steps. Total depth 1+(s−1)+(s+2)=2s+2.
+
+**Arbitrary initial queues.** Follow s−1 high/high branches: small low sites are empty, big is either (0,0), (0,1), or (1,0) because at most one initial car is newest. The first state proceeds as from empty low roots; the second is E. In the third case big has n−1 successful letters, so at least one of small preferences 0 and 1 is selected. Small preference 0 is impossible (big 0 expires and cannot be reoccupied this arrival, violating the next degree condition), so small preference 1 is selected. Big must park at 1 because high would make an orphan. This yields the both-one state. Thus at most 2s+2 additional levels suffice, total ≤3s+1.
+
+The proof is valid even in a relaxed game that permits a fresh independent tail run r≤m at each matched node. The bridge to the physical FIFO model is the lifetime update and the classification of preference outcomes above. No probabilistic approximation is needed.
+
+This extends the scope of the dossier's rotating-hole and small finite online-obstruction results to sparse near-adjacent meters, including the unresolved n=26 comparison. It does not exclude offline injections or establish a failure of the count inequality. Independent review and external priority are pending; no solved-original count increment.
+
+## Kernel verification
+
+[`TwoSiteOnline104.lean`](../sims/TwoSiteOnline104.lean) (Git blob `b250f235c8f82efd143d782173c99d086079de8c`) was checked by Lean 4.36.0-rc2 with no errors, warnings or sorry. `noOnline`, `noOnlineFromAny`, `highMany`, and `prefix01` report only `propext`, `Classical.choice`, and `Quot.sound`. The finite preference-level matching game and its depth contradiction are fully kernel-checked; the projection of physical FIFO queues into that relaxed game is the analytic bridge described above. Reproduce with `lean problems/metered-permutation-invariance/sims/TwoSiteOnline104.lean`.
