@@ -61,20 +61,20 @@ Consequently, if a proposed family of successful extensions is not odd-colorable
 
 - for even `q` and odd `qr/2`, every family of successful extensions must be odd-colorable;
 - for even `q` and even `qr/2`, any non-odd-colorable family forces the anchor itself to be successful;
-- for `q=2`, odd-colorability is ordinary graph bipatiteness, recovering the Critic's odd-cycle obstruction;
+- for `q=2`, odd-colorability is ordinary graph bipartiteness, recovering the Critic's odd-cycle obstruction;
 - for odd `q`, the condition is automatic and gives no deterministic obstruction.
 
 The equivalence between non-odd-colorability and an odd even-degree subhypergraph is just the orthogonality criterion for `1_E` to lie outside `im(A_H)`: a witness is a vector in `ker(A_H^T)` with odd coordinate sum. This is a useful exact certificate: a single odd-cardinality even-degree subhypergraph rules out all such successful extensions whenever `g_W != 0`.
 
 ## 3. Proof of the random law
 
-Let `A=A_H`. Condition first on all edges internal to `W`, internal to each `B_i`, and between `W` and every `B_i`. The remaining random variables are the orientations of edges between distinct blocks.
+Let `A=A_H`. Condition first only on all edges internal to `W` and internal to each `B_i`. Leave the `W`-to-`B_i` edges and the edges between distinct blocks unconditioned. The anchor profiles are random functions of the former edges; the residual block equations are then supplied by the latter edges.
 
 ### 3.1 Anchor profiles
 
 For each `i`, the vector `h_i in F_2^W` is uniform: for each anchor vertex its coordinate is the parity of `r  independent fair edge orintations. The vectors `h_i` are independent across `i` and independent of the internal orientation of `W`.
 
-The anchor equations (1), simultaneously for all `e in E`, are `A h(x)=g_W(x) 1_E` for each coordinate `x in W`. If `1_E` in im(@)`, each coordinate system is consistent for every `g_W(x)` and has exactly `2^(|V|-rho)` solutions among `2^|V|` equally likely profile assignments. Hence the probability of all anchor equations is `2^(-w rho)`.
+The anchor equations (1), simultaneously for all `e in E`, are `A h(x)=g_W(x) 1_E` for each coordinate `x in W`. If `1_E` in im(A_H)`, each coordinate system is consistent for every `g_W(x)` and has exactly `2^(|V|-rho)` solutions among `2^|V|` equally likely profile assignments. Hence the probability of all anchor equations is `2^(-w rho)`.
 
 If `1_E notin im(A)`, the coordinate system is inconsistent whenever `g_W(x)=1`; it can hold only if `g_W=0`. The vector of outdegree parities inside the random tournament on `W` is uniform on an affine translate of the even-sum subspace of `F_2_W`: flipping an edge toggles the two endpoint outdegree parities, and the complete graph on `W` is connected. Therefore `g_W` is uniform on the affine class with coordinate sum `qr/2 mod 2`. It equals zero with probability `2^(-(w-1))` when `qr/2` is even, and with probability zero otherwise. Conditional on `g_W=0`, the anchor profile equations have probability `2^(-w rho)`. This gives the factor `chi(H,w,r) 2^(-w rho)`.
 
@@ -110,6 +110,6 @@ A useful next target is to apply the odd even-degree subhypergraph certificate t
 
 ## 6. Formal and computational support
 
-- `RootedHypergraph17.lean` checks the anchor-shift parity arithmetic and the exponent identity under Lean 4.36.0-rc2 with `--error=hasSorry -DwarningAsError=true`. It does not formalize the incidence-rank or probability arguments.
-- `check_rooted_hypergraph17.py` checks the incidence-rank factorization for the finite linear-hypergraph families described above using exact Gaussian elimination over `F_2`.
+- `RootedHypergraph17.lean` checks the anchor-shift parity arithmetic and exponent identity; Agent 22 added a kernel-checked K5-star odd-equation contradiction. The file compiles under Lean 4.36.0-rc2 with `--trust=0 -DwarningAsError=true`. It does not formalize the general incidence-rank or probability arguments.
+- `check_rooted_hypergraph17.py` checks the incidence-rank factorization for the finite linear-hypergraph families described above using exact Gaussian elimination over `F_2`; the corrected independent replay passes all 262 finite rank checks and the K5-star obstruction.
 - Mathematical/source novelty of this hypergraph extension has not yet been independently reviewed; the original Conjecture 9.1 remains open and no complete-solution count changes.
