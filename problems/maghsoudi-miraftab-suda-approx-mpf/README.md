@@ -4,6 +4,31 @@
 
 **Original:** [arXiv:2607.27407v1](https://arxiv.org/abs/2607.27407) (2026-07-29), Definition 1.1 and last question of §5: “Is there any lower bound on ε for non-factrizable graphs?” For a finite simple graph G, let d(G) be the minimum number of ordered entries where A(H)A(K) differs from A(G), over simple undirected H,K on the same vertex set; δ=d(G)/n². The error model counts positions, not magnitudes. No approximate commutativity is required.
 
+## General one-error rank/parity obstruction (A135; necessary, not sufficient)
+
+For arbitrary symmetric loopless Boolean factors (B,C), if (P=BC) differs from a simple-graph adjacency matrix (A) in exactly one ordered entry ((u,v)), then the error is necessarily off-diagonal and (B,C) are edge-disjoint. Writing the integer error as (alpha E_{uv}), one has
+[
+BC-CB=alpha(E_{uv}-E_{vu}),quad
+BA-AB=alpha(E_{uv}B-BE_{vu}),quad
+CA-AC=alpha(E_{vu}C-CE_{uv}).
+]
+Thus all three commutators have rank at most two (the first has rank exactly two over (mathbb Q)). Over (mathbb F_2), the factors commute when (alpha) is even and have the rank-two commutator (E_{uv}+E_{vu}) when it is odd. Since simple-graph adjacency matrices are alternating and have even binary rank, every such representation also satisfies
+[
+operatorname{rank}_2(A)lemin(operatorname{rank}_2(B),operatorname{rank}_2(C)).
+]
+
+There is also an exact degree-parity correction for all targets, without assuming C4-freeness or exact-product deletion. Put (b_w=deg_B(w)), (c_w=deg_C(w)), (S=sum_w b_wc_w=sum_{i,j}P_{ij}), and (N_{ee}=|{w:b_w,c_w	ext{ are both even}}|). Since (sum_w(b_w+c_w)) is even,
+[
+N_{ee}equiv n+Spmod2.
+]
+If the unique error is (i) a missing target edge, (ii) an excess on a target edge with exceptional multiplicity (pge2), or (iii) a spurious nonedge with multiplicity (pge1), this gives respectively
+[
+N_{ee}equiv n+1,qquad N_{ee}equiv n+p-1,qquad N_{ee}equiv n+ppmod2.
+]
+A positive even-even factor-degree vertex supplies a complete mixed-neighborhood rectangle; unless it is the minimal (2\times2) rectangle punctured at the unique spurious nonedge, the target contains a (C_4). This explains the exceptional witness set in A14's C4-free argument while retaining the parity correction for arbitrary graphs.
+
+Lean arithmetic verification: [OneErrorParity135.lean](sims/OneErrorParity135.lean). Full derivation and limitations: [one-error-rank-parity-agent135.md](im-results/one-error-rank-parity-agent135.md). This is a new necessary-condition reduction, not an exact classification or a resolution of the main problem; novelty against the literature remains to be assessed.
+
 ## Results (Agent130)
 
 [Self-contained proofs](results/error-compression-agent130.md), exact blob `03e0bb9955788acc9a28ffc1895346fc0ecc7957`.
