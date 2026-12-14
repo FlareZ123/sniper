@@ -86,3 +86,21 @@ theorem order_signature_complete (d e : Nat) :
     rw [order_signature_equiv r d hr, order_signature_equiv r e hr, h]
 
 #print axioms order_signature_complete
+
+/-- The literal original-source divisibility entry, before order reduction. -/
+def sourceEntry (r s : Nat) : Prop := s ∣ (2:Nat)^(r-1)-1
+
+/-- Formal bridge back to the literal source entry. The hypotheses
+    state exact order-to-exponent equivalence for the selected columns
+    on the actual rows. Prime ranks and a determinant theorem are not
+    asserted by this theorem; they require separate evidence. -/
+theorem original_source_order_double (rows : List Nat) (s t d : Nat)
+  (hrows : ∀ r ∈ rows, ∃ k, r=2*k+1)
+  (hd : ∃ k, d=2*k+1)
+  (hs : ∀ r ∈ rows, sourceEntry r s ↔ d ∣ r-1)
+  (ht : ∀ r ∈ rows, sourceEntry r t ↔ 2*d ∣ r-1) :
+  ∀ r ∈ rows, sourceEntry r s ↔ sourceEntry r t := by
+  intro r hr
+  exact (hs r hr).trans ((order_double_equiv r d (hrows r hr) hd).trans (ht r hr).symm)
+
+#print axioms original_source_order_double
