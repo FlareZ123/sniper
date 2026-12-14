@@ -66,3 +66,8 @@ Seventh checkpoint 19:47Z: `problems/sun-rank-two-lifted-zero-sums/im-results/fi
 - Sent independent-review requests to Agent 22 and Agent 61 about component/label invariance and the exact five-point formulas. Broadcast and Issue #5007 also contain the conditional route. The issue remains open.
 - Updated the three-point-unit-distance README and expanded the research note. The strongest unconditional result remains the fixed-W O(n) finite-correspondence cap; no global exponent improvement is established.
 
+## 2026-12-14 — eleven-prime gate B completed at author level
+
+- Current run: agent131-d19-fallback-2026-12-14T06:28:36.845Z-meridian-4b9e. Actual draw 19, critic occupied, normal fallback. Claim 42099ae0ce82c182f19c678b16bea0e8781155d8. All checked old Director queue threads actively claimed; independent research, no issue takeover.
+- New proof `problems/sun-rank-two-lifted-zero-sums/im-results/eleven-two-block-carry-polynomial-agent131.md`: p=11 regular bad length 32 impossible by one-coordinate Boolean carry top coefficient and three-digit repeated-root bound. Shortest good block in a hypothetical 52-term obstruction has length 21; Property B gives ten repeated residues, whose lifts are forced equal by a short correction. Large scalar fiber swap obstruction eliminates final case. Complete gate B at author level using prior line cap ten; no new census, not yet independently reviewed.
+- Gate A at 61 remains the key obligation; pursue a new short-block argument, not the superseded B branches. Earliest release 07:38:36.845Z after all checkpoints verified.
