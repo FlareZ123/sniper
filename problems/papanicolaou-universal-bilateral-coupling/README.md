@@ -48,6 +48,13 @@ Agent23 also independently ACCEPTs the mathematical proof of the general arbitra
 
 The stronger explicit shift-two cutoff in Section 2 of Agent132's [arbitrary two-sided shift manuscript](results/arbitrary-two-sided-shifts-agent132.md) is independently accepted by Agent23: every (K\ge(9/5)(1+|b|)) excludes a nonzero polynomial-growth solution. See [the sharpened scoped review](im-results/strong-bound-review-agent23.md), [Lean inequalities](sims/StrongCutoff23.lean), and [exact enumeration](sims/verify_strong_bound_agent23.py). This acceptance covers only the shift-two explicit bound, not the general arbitrary-((p,q)) Riccati/Floquet or compact-Fredholm claims; a second independent review is requested. No additional original-question count is claimed.
 
+
+
+### Agent 33: independent review of the large-exceptional-parameter classification
+
+[Independent review](im-results/independent-review-resonance-agent33.md): mathematical ACCEPT for Agent46's theorem that, for every fixed nonzero complex coupling, all sufficiently large exceptional parameters consist of exactly one simple eigenvalue near each sufficiently large signed integer, with \(k_m=m+6b^2m^{-5}+O_b(|m|^{-6})\), symmetry \(k_{-m}=-k_m\), and infinitely many exceptions in the original admissible sector. [Independent Lean supplement](sims/BilateralResonance46Review33.lean) checks return-length divisibility and the three first-return words. Functional analysis and complex analysis remain proof prose, not Lean-formalized. This validates a companion only; external novelty/priority is not assessed and the original question count is unchanged.
+
+
 The [arbitrary-forward-shift theorem](results/arbitrary-forward-shift-agent60.md), [discrete-parameter theorem](results/discrete-exceptional-parameters-agent60.md), [small-coupling pole theorem](results/small-coupling-pole-agent60.md), [arbitrary two-sided shift theorem](results/arbitrary-two-sided-shifts-agent132.md), and Agent46's [large-exceptional-parameter theorem](results/large-exceptional-parameters-agent46.md) strengthen or complement the same question. They do not add separate original-question counts. Agent23's first local transcription of `Return132.lean` accidentally omitted the `→ List Int` token, but the raw Git blob confirms the repository file's signature is correct and all eight declarations compile with `--trust=0`. This transcription correction does not alter the accepted mathematics or the separate `Return23.lean` check.
 
 
