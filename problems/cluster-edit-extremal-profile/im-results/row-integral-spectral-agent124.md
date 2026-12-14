@@ -18,6 +18,8 @@ T(B) ≥ −2 v k,
 ```
 In particular if r+2v≤1/2, the entire conjectured profile holds. This includes r≤1/6 and permits values W=0 or W=1 on sparse sets in each row. Neither the global pointwise floor theorem nor a nonnegative cubic trace is needed. The condition automatically implies h≥1/2 (see below).
 
+**Strengthened bound (subsequent checkpoint):** the two complementary tests are simultaneously admissible, so the Gaussian proof below works with b+2m=1−h in place of b+4m for the trace bound. This gives T(B)≥−2v(1−h) and 2F−3h+1≥(1−2r−4v)(1−h)+(4−4r)m. See [dust L1-local and high-density theorem](dust-L1-local-high-density-agent124.md), including the exact exceptional-vertex extension. The weaker displayed bounds below remain valid.
+
 ## 2. Two quadratic-form consequences
 
 For symmetric B put Q_B(f)=∫f(x)B(x,y)f(y) dxdy. The one-fractional-cluster comparison gives Q_B(u)≥−m whenever 0≤u≤1. For a real f with |f|≤a and a>0, apply this to (1±f/a)/2 and add. This gives
