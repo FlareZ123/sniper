@@ -6,9 +6,9 @@ import json
 from pathlib import Path
 
 from lean_missing_name_hints import MAX_NAMED_DECLARATIONS, validate_rows
+from lean_log_preview import LOG_BYTES, ordinary, emit, preview_log
 
 MAX_MANIFEST = 2 * 1024 * 1024
-LOG_BYTES = 1024
 MAX_NAME = 1024
 MAX_DEPENDENCY_NAMES = 16
 MAX_DEPENDENCY_JSON = 1024
@@ -29,39 +29,6 @@ def compact(value, limit=240):
 
 def fields(record, keys):
     return {key: compact(record[key]) for key in keys if key in record}
-
-
-def ordinary(path, root):
-    if not path.is_relative_to(root) or not path.is_file():
-        return False
-    p = path
-    while True:
-        if p.is_symlink():
-            return False
-        if p == root:
-            return True
-        p = p.parent
-
-
-def emit(record):
-    # One physical line, with no raw workflow-command delimiters from proof text.
-    line = json.dumps(record, ensure_ascii=True, separators=(",", ":"))
-    print("LEAN-AUDIT-DIAGNOSTIC " + line.replace("##[", r"\u0023#[").replace("::", r"\u003a:"))
-
-
-def preview_log(path, root, phase):
-    if not ordinary(path, root):
-        return
-    with path.open("rb") as stream:
-        head = stream.read(LOG_BYTES)
-        size = stream.seek(0, 2)
-        tail = b""
-        if size > LOG_BYTES:
-            stream.seek(max(LOG_BYTES, size - LOG_BYTES))
-            tail = stream.read(LOG_BYTES)
-    emit(dict(log=str(path.relative_to(root)), phase=phase, bytes=size,
-              omitted_bytes=max(0, size - len(head) - len(tail)),
-              head=head.decode("utf-8", "replace"), tail=tail.decode("utf-8", "replace")))
 
 
 def bounded_exact_names(names):
