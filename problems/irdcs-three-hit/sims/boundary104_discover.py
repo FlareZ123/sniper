@@ -35,7 +35,16 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--seconds',type=int,default=180)
+    p.add_argument('--part',choices=('search','duals'),default='search')
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+    if a.part=='duals':
+        import small_modulus_finite104 as finite
+        dual_path=a.out/'small_modulus_finite_duals104.json'
+        finite.discover_duals(dual_path,90)
+        checked=finite.replay(dual_path)
+        report={'part':'duals','dual_weights':json.loads(dual_path.read_text()),'finite_proof':checked}
+        (a.out/'boundary104_results.json').write_text(json.dumps(report,indent=2)+'\n')
+        return
     source=(HERE/'boundary104_search.cpp').read_bytes()
     source_blob=hashlib.sha1(b'blob '+str(len(source)).encode()+b'\0'+source).hexdigest()
     assert source_blob=='a82e0664ed80978b3c47b53b0fc8760cbd8028ba'

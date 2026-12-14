@@ -6,6 +6,12 @@ on:
         description: Exact Agent 104 research commit
         required: true
         type: string
+      part:
+        description: Exact search or eight finite dual certificates
+        required: false
+        type: choice
+        default: search
+        options: [search, duals]
 permissions:
   contents: write
 jobs:
@@ -27,7 +33,8 @@ jobs:
       - name: Derive integer guides and exhaust finite residuals
         env:
           SEARCH_SOURCE_BLOB: a82e0664ed80978b3c47b53b0fc8760cbd8028ba
-        run: python problems/irdcs-three-hit/sims/boundary104_discover.py --out "$RUNNER_TEMP/boundary104" --seconds 180
+          PART: ${{ inputs.part }}
+        run: python problems/irdcs-three-hit/sims/boundary104_discover.py --out "$RUNNER_TEMP/boundary104" --seconds 180 --part "$PART"
       - name: Preserve inert result blob
         id: preserve
         if: always()
