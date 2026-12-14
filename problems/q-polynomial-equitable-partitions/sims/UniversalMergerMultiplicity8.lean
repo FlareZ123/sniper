@@ -80,4 +80,26 @@ theorem type_count_bound (q n mj m1 m2 m3 : Nat)
 #print axioms allOnesGramQuadratic_formula
 #print axioms psd_clique_multiplicity_bound
 
+theorem divisor_le_of_pos (d x : Nat) (hd : 0 < d) (hx : 0 < x)
+    (hdiv : d ∣ x) : d ≤ x := by
+  rcases hdiv with ⟨k, hk⟩
+  cases k with
+  | zero => simp at hk; omega
+  | succ k =>
+      rw [Nat.mul_succ] at hk
+      omega
+
+/-- In a four-class type, the classes are {0,j} and three singletons.
+    Divisibility of each class sum gives the stronger multiplicity bounds. -/
+theorem four_class_multiplicity_bounds (N mj m1 m2 m3 : Nat)
+    (hN : 0 < N)
+    (hdivj : N ∣ mj + 1)
+    (hdiv1 : N ∣ m1) (hdiv2 : N ∣ m2) (hdiv3 : N ∣ m3)
+    (hm1 : 0 < m1) (hm2 : 0 < m2) (hm3 : 0 < m3) :
+    N ≤ mj + 1 ∧ N ≤ m1 ∧ N ≤ m2 ∧ N ≤ m3 := by
+  exact ⟨divisor_le_of_pos N (mj + 1) hN (by omega) hdivj,
+    divisor_le_of_pos N m1 hN hm1 hdiv1,
+    divisor_le_of_pos N m2 hN hm2 hdiv2,
+    divisor_le_of_pos N m3 hN hm3 hdiv3⟩
+
 end UniversalMergerMultiplicity8
