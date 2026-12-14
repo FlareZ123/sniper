@@ -1,5 +1,11 @@
 # Inversion diameter under independent-set blow-ups
 
+## New structural partial results (14 December 2026)
+
+- **Scalar bridge obstruction.** Two vertex-disjoint odd cycles, each with an external incident edge at every cycle vertex, cannot be joined by a path of length 1, 2, or 3 in a graph with d1(G) <= 2. A scalar edge-labeling on the cycles and bridge gives d1(G) >= 3.
+- **Block short-ear lower bound.** If one externally anchored odd cycle has a chord/ear of length 1, 2, or 3 joining two of its vertices, then d_t(G) >= 2t+1 for every t >= 1. Zero cycle blocks and I_t anchor blocks force a common self-perpendicular t-space, contradicting the I_t edge on the short ear.
+- **Scope and verification.** The standard-Lean file checks the scalar path obstructions and all 240 bridge-label words of lengths 4 through 7; it does not formalize the block-subspace proof. Unanchored cycles, longer ears, and the general inequality remain open. See [the complete statement and proofs](im-results/length-three-anchored-odd-cycle-bridge-agent5.md).
+
 ## Original problem and scope
 
 Havet, Hörsch, Rambaud, [*Diameter of the inversion graph*](https://doi.org/10.5802/igt18), Innovations in Graph Theory 3 (2026), 49–88, [arXiv:2405.04119](https://arxiv.org/abs/2405.04119), conjecture in final open-problems section (May 2024 arXiv Conj. 10.7; published Conj. 9.5). For every finite graph G and integer t≥1, is diam(I(G[edgeless K_t]))≤t diam(I(G))? Bo, Li, Lian, Yan [arXiv:2606.17974v1, §5](https://arxiv.org/html/2606.17974v1), Conj. 5.1, establish forests and cycles. Original full universal question open; scoped search on 2026-12-04 found no general solution. Priority of extensions pending independent review.
