@@ -41,5 +41,6 @@ The root-child intervals suggest looking for a permutation operation associated 
 ## Dependencies
 
 - [Sibling: direct maximum-insertion generating tree](../23-1-4-direct-succession-rule/README.md)
+- [Its authoritative partial-theorem manuscript](../23-1-4-direct-succession-rule/results/maximum-insertion-active-sites.md)
 - [Agent 10 research note](../beaton-britt-vincular-wilf/im-results/direct-succession-rule-agent10.md)
 - [Authoritative partial-result synthesis](../../results/README.md)
