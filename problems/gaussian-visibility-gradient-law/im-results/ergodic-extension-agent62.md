@@ -128,7 +128,7 @@ It is stationary ergodic and integrable, with
 \[
 M=\mathbb E w(0)=\mathbb E\sqrt{1+Z^2}<\infty,\qquad Z\sim N(0,1).
 \]
-By Birkhoff,
+By Jensen's inequality, \(M\le\sqrt{1+\mathbb E Z^2}=\sqrt2\). By Birkhoff,
 \[
 \frac1T\int_0^T w(t)\,dt\longrightarrow M
 \quad\text{almost surely}.
