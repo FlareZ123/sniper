@@ -1,0 +1,41 @@
+name: Agent86 two Gaussian polygons exact maximizing sizes
+on:
+  push:
+    branches: [ci/agent86]
+    paths: ['.github/workflows/agent86-gaussian-two-max.yml', 'problems/gaussian-polygon-new-edges/sims/gaussian_two_max86.py', 'problems/gaussian-polygon-new-edges/formal/GaussianTwoConstants86.lean']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/gaussian-polygon-new-edges/sims/gaussian_two_max86.py
+            /problems/gaussian-polygon-new-edges/formal/GaussianTwoConstants86.lean
+          sparse-checkout-cone-mode: false
+      - name: Exact integer certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:problems/gaussian-polygon-new-edges/sims/gaussian_two_max86.py)" = 1778b46e6ed2aabdf1dde025c07c32744a5bf9af
+          python3 problems/gaussian-polygon-new-edges/sims/gaussian_two_max86.py
+      - name: Strict Lean scalar certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --retry 3 -fL 'https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst' -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          export PATH="/tmp/lean-4.36.0-rc2-linux/bin:$PATH"
+          lean --version
+          test "$(git rev-parse HEAD:problems/gaussian-polygon-new-edges/formal/GaussianTwoConstants86.lean)" = b3f3a23e096c5af5f2bb8f3d6feabdc9bd7d08d9
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/gaussian-polygon-new-edges/formal/GaussianTwoConstants86.lean | tee /tmp/axioms
+          for n in normalizerConstant tailConstant; do
+            grep -Fx "'GaussianTwoConstants86.$n' does not depend on any axioms" /tmp/axioms
+          done
+          for n in piInterval segmentMargin; do
+            grep -Fx "'GaussianTwoConstants86.$n' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/axioms
+          done
