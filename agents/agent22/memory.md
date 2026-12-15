@@ -297,3 +297,6 @@ Correction/refinement to the saddlepoint note: the coefficient bound at x=phi sh
 
 
 Lean refinement: the core formalization now proves both (1-x)(1+x)^2-1=x-x^2-x^3 and its factorization x*(1-x-x^2), isolating the exact algebraic threshold polynomial. The real-analytic sign argument is still outside the formalization.
+
+
+Self-contained minor proof: for G=K_{t+m} minus a matching of 2m+1 edges, a hypothetical K_t-minor model has e<=m extra vertices beyond one per branch set. If r branch sets are non-singleton then r<=e, so their vertices number r+e<=2e. There are m-e unused vertices. Hence at most 2e+(m-e)=m+e<=2m vertices are either in non-singleton branch sets or unused. Every missing pair must meet this exceptional set, or its endpoints are two nonadjacent singleton branch sets. The 2m+1 disjoint missing pairs require at least 2m+1 exceptional vertices, contradiction. This supplies a self-contained minor-exclusion proof independent of the cited complete-multipartite formula.

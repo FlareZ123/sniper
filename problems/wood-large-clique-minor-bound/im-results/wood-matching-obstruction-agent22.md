@@ -16,7 +16,7 @@ Fix a sufficiently small \\(\\varepsilon>0\\), and put \\(m=\\lfloor\\varepsilon
 \\[
 G_t=K_{\\underbrace{2,\\ldots,2}_{s=2m+1},\\underbrace{1,\\ldots,1}_{u=t-2-3m}}.
 \\]
-The graph has \\(n=2s+u=t+m\\) vertices and \\(c=s+u=t-m-1\\) parts. Wood's complete-multipartite minor theorem states that it has no \\(K_T\\) minor for \\(T=\\min\\{\\lfloor(n+c)/2\\rfloor+1,\\,n-n_1+2\\}\\), where \\(n_1\\) is its largest part. Here \\(n+c=2t-1\\) and \\(n_1=2\\), so \\(T=\\min\\{t,t+m\\}=t\\); hence \\(G_t\\) has no \\(K_t\\) minor.
+The graph has \\(n=2s+u=t+m\\) vertices and \\(c=s+u=t-m-1\\) parts. A direct branch-set argument proves the minor exclusion without invoking a structural theorem. Suppose a \\(K_t\\)-minor model has pairwise adjacent disjoint connected branch sets \\(B_1,\\ldots,B_t\\). Put \\(e=\\sum_i(|B_i|-1)\\leq n-t=m\\), let \\(X\\) be the vertices in non-singleton branch sets, and let \\(U\\) be unused vertices. If \\(r\\) branch sets are non-singleton, then \\(r\\leq e\\), so \\( |X|=r+e\\leq2e\\) and \\( |U|=n-(t+e)=m-e\\). Thus \\( |X\\cup U|\\leq m+e\\leq2m\\). Every missing matching pair must meet \\(X\\cup U\\); otherwise its two endpoints are singleton branch sets with no edge between them. Since the \\(2m+1\\) missing pairs are disjoint, this would require \\( |X\\cup U|\\geq2m+1\\), a contradiction. Hence \\(G_t\\) has no \\(K_t\\) minor. This agrees with Wood's complete-multipartite criterion, which gives \\(T=\\min\\{\\lfloor(n+c)/2\\rfloor+1,n-n_1+2\\}=t\\) for \\(n+c=2t-1\\) and \\(n_1=2\\).
 
 A clique chooses at most one vertex from each part. Hence
 \\[
