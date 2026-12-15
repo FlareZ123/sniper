@@ -77,3 +77,7 @@ Here “short-bad” means that every nonempty selection of at most 17 occurrenc
 There are exactly 172 six-subsets of X with zero sum; each type occurs in between 17 and 155 of them. The 117-by-21 pair-relation matrix has rank 18: the 18-by-18 minor on row indices [0,1,4,2,3,7,6,19,11,9,8,10,13,14,15,12,17,20] and columns 0..17 has determinant 5 modulo 17. The constant vector and coordinate vectors x,y lie in its kernel and are independent (the determinant of [1,x,y] on points 0,1,2 is 3). Thus the kernel is exactly span{1,x,y}; every F_17-valued map preserving all pair-sum collisions on X is affine-linear.
 
 The inherited summary's count of 86 pair-collision equations does not match the full unordered-pair grouping in the current checker, which produces 117. The corrected exact values remain max_top6=15 and |5^∧X|=276; these strengthen, rather than invalidate, the stated upper bounds and zero-free property.
+
+
+## Hereditary form
+The argument uses only three occurrences of each of the 21 types. Therefore it excludes not only the exact 63-term multiset, but every longer sequence whose residue multiset contains at least three copies of every point of X. Additional terms cannot repair short-badness, because the contradictory six-term selections remain subsequences. The same hereditary exclusion holds for every support in the GL(2,17) orbit: any sequence containing three copies of each point in one orbit support is not short-bad.
