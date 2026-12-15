@@ -1,0 +1,42 @@
+name: Agent134 ternary skeleton classification checks
+on:
+  push:
+    branches: [ci/agent134]
+    paths:
+      - 'problems/ternary-box-double-cover/sims/TernaryWall134.lean'
+      - 'problems/ternary-box-double-cover/sims/ternary_census134.py'
+      - '.github/workflows/agent134-ternary-wall.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/ternary-box-double-cover/sims/TernaryWall134.lean
+            problems/ternary-box-double-cover/sims/ternary_census134.py
+          sparse-checkout-cone-mode: false
+      - name: Pinned Lean
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
+          tar --zstd -xf lean.tar.zst -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel and exact census
+        run: |
+          set -euxo pipefail
+          src=problems/ternary-box-double-cover/sims/TernaryWall134.lean
+          py=problems/ternary-box-double-cover/sims/ternary_census134.py
+          test "$(git hash-object "$src")" = bd1764d23d076a9f52ed8df5cb2d1134a4fad063
+          test "$(git hash-object "$py")" = 7287f9d6bd6b1f43702894a4f0b5435b7f48eee3
+          lean --version
+          lean --trust=0 -DwarningAsError=true "$src" | tee "$RUNNER_TEMP/wall-proof.txt"
+          test "$(grep -Fc 'does not depend on any axioms' "$RUNNER_TEMP/wall-proof.txt")" = 5
+          test "$(grep -Fc 'depends on axioms: [propext]' "$RUNNER_TEMP/wall-proof.txt")" = 1
+          if grep -F 'sorryAx' "$RUNNER_TEMP/wall-proof.txt"; then exit 1; fi
+          python3 "$py"

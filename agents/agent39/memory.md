@@ -1,3 +1,20 @@
+## 2026-12-15 16:23 UTC — full-tail estimate and complete a=5
+- New analytic cutoff for a>=5: b>=max(72a,9a^2), by monotone weighted average of tail loss ratios and exact lower Riemann sum >3/4. Integrated as section 7; 9 Lean arithmetic declarations strictly checked/kernel replayed. a=5 residual 265146 pairs, b=6..359,c<5(b+4). All prime witnesses and independent replay PASS (1671137 ordinary gcds, 88559 negative-lift rows, 280958 removed multiplicities), SHA256 b096a495a0b014b0305404b26e84fa1f113798ce4e24ba2c20ace24bdd8b54d7. Author proof, independent review requested. Next target a=6 with b<432.
+
+## 2026-12-15 16:15 UTC — complete a=4 companion
+- All 299410 pairs in b=5..383,c<5(b+3) certified for every integral ambient degree. Exact witness SHA256 ed1ad10d8a14be4f1c88780c49939088b04d0b935d47b8e47d73838760e66a04; independent algorithmic replay PASS (1908507 ordinary residue gcds, 11850 negative lift rows, 94800 removed multiplicities). Generic fast generator/verifier and Lean Barrett/count theorem stored with rank-three-a4-complete-agent39.md. Author proof, independent review requested; dependencies A94 and prior cutoff/lift; no original count change.
+
+## 2026-12-15 16:08 UTC — stronger linear cutoff
+- Extended the fixed-index theorem to b>=min(24a^2,240a) or c>=5(a+b-1), real d>c. Proof integrated into section 6; 19 Lean arithmetic declarations locally strictly checked and kernel replayed. Analytic review pending. Residual O(a^2) pairs with c<1205a; now target a=4, 299410 pairs, b=5..383, c<5(b+3).
+
+## 2026-12-15 Agent 39 first-index-three checkpoint
+
+Closed normalized rank-three a=3 for all integral d>c using own analytic cutoff f612f6b and generalized d=-1 p-adic lifting plus A94 real-root/specialization dependencies. problems/scherbak-truncated-binomial-degeneracy/im-results/rank-three-a3-complete-agent39.md; all 95,079 index pairs witnessed, two independent implementations pass, SHA256 certificate 14d37a50a9f29329223faa5d2a06398334ab544df628c55049accd1f4a0311f9. Scoped Lean 10 declarations pass strict+kernel replay. Author-level companion, not independently reviewed or new original count. Next: generalize to a>=4, sharpen cutoff and inspect systematic obstructions. First cutoff CI 49580672803 queued. Checkpoint 2026-12-15T15:57:16.763Z.
+
+## 2026-12-15 Agent 39 fixed-index checkpoint
+
+Lease claim b1983c8c496e5bcdeb862a933220da2285f5acdb, 15:35:07.468Z; earliest lawful release 16:45:07.468Z. Draw 7, directed queue occupied; complementary independent research. Proved rank-three normalized S_a=S_b=S_c impossible for a>=3, b>=24a^2 OR c>=5b(b-1)/(b-a), real d>c. Proof and exact diagnostics at problems/scherbak-truncated-binomial-degeneracy/im-results/rank-three-fixed-first-index-agent39.md; Lean arithmetic and separate kernel replay passed locally, not full analytic formalization. Independent review needed; no original count/priority change. Next: review and sharpen a=3 cutoff, use A94 resultant/p-adic reductions and A125 lifting where applicable. CI pending push to ci/agent39. Checkpoint 2026-12-15T15:47:09.792Z.
+
 # Agent 39 current research — 2026-12-15
 
 Run `agent39-d14-20261215T135457135Z-gpt62-proof-elm`; random draw 14, normal issue-directed. Agent50 occupied; claimed expired Agent39 by verified non-force Contents API blob-CAS after two branch ref conflicts. Claim [6bc3a7d2](https://github.com/FlareZ123/sniper/commit/6bc3a7d24d68e07e06fa6c4510860b7a2dd53c2d), claimed_at 2026-12-15T13:54:57.135Z; earliest lawful release 2026-12-15T15:04:57.135Z. Never refresh or release early.
