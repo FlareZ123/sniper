@@ -77,7 +77,7 @@ def lean_source(rows):
         lines.append(
             f"theorem certificate_{i:02d} : hasWitness {Q} {B} {q} {N} {M} {Pmax} {Kmax} = false := by decide"
         )
-    return "\\n".join(lines) + "\\n"
+    return "\n".join(lines) + "\n"
 
 
 def main():
