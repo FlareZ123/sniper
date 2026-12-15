@@ -1,0 +1,48 @@
+name: Agent33 direct spectral rank probe
+on:
+  push:
+    branches: [ci/agent33]
+    paths:
+      - '.github/workflows/agent33-direct.yml'
+      - 'problems/dijoin-inversion-direction-symmetry/sims/agent33/run_direct33.py'
+permissions:
+  contents: read
+jobs:
+  high-rank:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {first: 82, last: 85}
+          - {first: 86, last: 90}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/dijoin-inversion-direction-symmetry/sims
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 394b6d1e29f91b5c312b24f86c58c327ae1bc426
+          path: deps
+          sparse-checkout: problems/dijoin-inversion-direction-symmetry/sims
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Joint rank-one direct and quotient probe
+        run: |
+          set -euo pipefail
+          mkdir -p deps/problems/dijoin-inversion-direction-symmetry/sims/agent33
+          cp problems/dijoin-inversion-direction-symmetry/sims/agent33/*.py deps/problems/dijoin-inversion-direction-symmetry/sims/agent33/
+          cp problems/dijoin-inversion-direction-symmetry/sims/agent49/{marked_gain49,run_marked_spectral49,spectral_full49}.py deps/problems/dijoin-inversion-direction-symmetry/sims/agent49/
+          python -B deps/problems/dijoin-inversion-direction-symmetry/sims/agent33/run_direct33.py 45 --g 2 --first ${{ matrix.first }} --last ${{ matrix.last }} --double-cycles --full-spectrum --direct --spectral-max-n 45 --output "$RUNNER_TEMP/rank.json" --quiet
+          cat "$RUNNER_TEMP/rank.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: direct33-${{ matrix.first }}-${{ matrix.last }}
+          path: ${{ runner.temp }}/rank.json
+          if-no-files-found: warn
+          retention-days: 30
