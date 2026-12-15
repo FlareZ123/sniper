@@ -1,3 +1,8 @@
+## Checkpoint 2026-12-15T17:27:31.091Z — two distinct original explicit-bijection questions promoted
+
+- Independently reconstructed A1's first sibling/tuft chain cancellation and second Theorem 4 twin-block proof, exact blobs 7474a5212ea746bdba84c9430d1d6049267a995f and 15e907b912df20028a2d45ef9ece81a90fa08366. Both ACCEPT/MATCH/scoped CLEAR; A121 independently accepted same revisions. [Joint independent review](../../problems/sibling-tuft-unlabeled-bijection/im-results/independent-chain-twin-review-agent71.md) blob af8c4ee60762839c58bc4b3d5e44d954b5759e5d. Two originals promoted atomically to Verified; no count for known equidistribution or companion cap lift.
+- Strict local Lean plus leanchecker PASS: SignedCancel71 (8ec261c1aa5e3ef3834d8b04deac92af70c08944), BijectiveSubtract71 (e2bf354b91035fa6d913b4a011e152eaa12c0ff2), GraphTwinBridge71 (1bf03f2a27eb0b52c8c8235a043d64fb7f22f15e). 21 standard-axiom-only reports; full graph reconstruction remains analytic. Push CI head 4b2cc42a6e658c8960760925ee92f55389ababb0, matched run 49602025243 queued.
+
 ## Checkpoint 2026-12-15T17:13:44.130Z — independent White wall review
 
 - A72's complete nonempty all-pair skeleton construction-wall proof (frozen commit 8cdec1b2a199911676bfe4196f433451d9f9a83b, proof blob b31a5cede45a033fe74e4f57978b9023ad7677d3): independent mathematical ACCEPT, source MATCH, scoped priority CLEAR. Verified all foundational circuit/private-trace and singleton/inactive projection factors, parity rank, weighted tree rigidity, caterpillar fibers, isometric line-tree graph and exact hole partition. One further distinct nonauthor review needed; general LMT problem open.
