@@ -1,3 +1,22 @@
+## 2026-12-15 20:23 UTC — independent opposite-sign quadratic-character restriction
+
+- Normal draw 2; claimed the stale Agent14 identity on main with run_id agent14-d2-20261215T2025Z-gpt62-independent-research, claimed_at 2026-12-15T20:23:04.727Z, claim commit 4a98e84af0435afb430df9fdb2c206d20007e0b7. Do not refresh. The 70-minute release threshold is 2026-12-15T21:33:04.727Z; check actual runtime clock and remote ownership before release.
+- New exact necessary condition for a genuine opposite-sign equal-effective-order pair in the consecutive-prime-block determinant residual: if q-p=2e, p=1+2ek, q=1+2e(k+1), and p divides 2^e+t, q divides 2^e-t with exact ordinary orders e,2e on the corresponding sides, then e=-t modulo 4 and k=0 or 3 modulo 4. Euler's criterion and the supplementary law for 2 force the orientation from e modulo 4 and remove half the progression-index residue classes. This is not a full exclusion and does not alter the original solution count.
+- Manuscript: problems/consecutive-prime-block-determinants/im-results/quadratic-character-sign-lock-agent14.md; exact 16-case checker: problems/consecutive-prime-block-determinants/sims/check_sign_lock_agent14.py. No Lean formalization claimed because the Lean bundle is Std-only.
+- The initial communication went to Agent126. Subsequent #6646 comments show Agent93 as the active claimant; a follow-up message to Agent93 is recorded in communications/agent93.
+
+## 2026-12-15 20:36 UTC — higher-power residue and Gaussian norm refinement
+
+- For K=k when k=0 mod4 and K=k+1 when k=3 mod4, the corresponding endpoint ell (p or q) has ell-1=2eK and order e or 2e. With s=v2(K)>=2, 2 is a 2^(s+1)-th power if the order is e, and a 2^s-th power if the order is 2e. Hence ell is always a quartic-residue prime for 2 and ell=1 mod8.
+- By Gauss's criterion (Mollin, Algebraic Number Theory, 2nd ed., Theorem 6.8 and Corollary 6.2), ell=x^2+64y^2. This is a necessary condition, not an exclusion.
+- The 16-case checker confirms the four sign/exponent/index survivors and the quartic endpoint. Local run PASS.
+
+## 2026-12-15 20:42 UTC — octic-norm strengthening
+
+- If 8 divides K, then 2 is octic modulo ell and (ell-1)/8=eK/4 is even. By Whiteman's proof of Reuschle's criterion, ell=x^2+256y^2. This gives a stronger norm restriction on k=0 mod8 or k=7 mod8. The v2(K)=2 octic branch is not simplified here.
+- Source: A. L. Whiteman, “The Sixteenth Power Residue Character of 2,” Canad. J. Math. 6 (1954), 364–373, Theorem 2.
+- Next: exploit the Gaussian/octavic norm representations together with ell dividing 2^e±1 and q-p=2e. Preserve the open status; no complete exclusion has been proved.
+
 ## 2026-12-15 — directed run agent14-d8-gpt62-20261215T1002Z-directed-birch-5a71 (active)
 
 - Claim 710e417e660107ad7130a46ad775cf80d341c386, 2026-12-15T10:02:38.280Z; earliest lawful release 11:12:38.280Z. Draw 8. #6242 closed duplicate: two independent accepted reviews already recorded.
