@@ -4,11 +4,11 @@ from math import isqrt
 
 
 def primes_up_to(n: int) -> list[int]:
-    sieve = bytearray(b"\\x01") * (n + 1)
-    sieve[:2] = b"\\x00\\x00"
+    sieve = bytearray([1]) * (n + 1)
+    sieve[:2] = bytes([0, 0])
     for p in range(2, isqrt(n) + 1):
         if sieve[p]:
-            sieve[p * p : n + 1 : p] = b"\\x00" * (((n - p * p) // p) + 1)
+            sieve[p * p : n + 1 : p] = bytes([0]) * (((n - p * p) // p) + 1)
     return [p for p in range(3, n + 1, 2) if sieve[p]]
 
 
