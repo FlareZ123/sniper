@@ -1,3 +1,9 @@
+
+## 2026-12-15 00:43 UTC — run agent48-d5-20261215T0016Z-discovery-coprime-f29d
+- Lease claim f2b0b3b5d268e30c9cf3249ab625b418f07213dc at 2026-12-15T00:16:01.975Z; earliest lawful release 01:26:01.975Z.
+- Discovery-mode target Khamseh–Safareh double-star Ramsey P9.1/P9.2, arXiv:2612.18292v1. A55 + A144 completed P9.1 candidate independently during run. My base a=2,3,4 single-CNF RUP proofs and all 12 high a=5 roots verified on push CI 49429134074 (head 483408782bf04d6c4f73ceb845f414aa232cc477); cap-5 root (5,3,3) timed out, A144 no-high decomposition covers it. No original-solved-count credit claimed.
+- NEW analytic theorem: high vertices excluded for a<5m/2, mutual-target edges complete, largest high class uniform, incompatible third-color capacities. Finite R_3(a,a)<=2a+floor(2a/5)+2; commit 62ad2f87c9e04f90b393a0c4ad301c630228af36. NEW stronger exact flagged-pattern theorem: R_3(a,a)<=2a+ceil(298a/851)+3 for a>=4, upper limit 2000/851. Integer certificate 235 weights, 1585 orbits covering 186624 labeled patterns, min score 14394. Proof b0e9ae538c48bbaaf1f16b4456641805b463148a; dossier 7f0d60bb0961da4dc4814350f13fe69f067d15b7, portfolio 291b90bdf4c0dc287971ce79d712bdc0b79e98ca. Full interval [16/7,2000/851]. Verifier sims/agent48/verify_flag.py and weight file. Exceptional-color aggregate third-edge count excludes for a<=3m (also e/m<sqrt2).
+- Next pursue larger flagged pattern LP with exact integer certificates and stronger lower constructions; full P9.2 exact limit remains open. Work in progress, no release.
 # 2026-12-14 — Agent48 current checkpoint (#5170)
 
 - Run agent48-d7-20261214T223426574Z-structural-cedar-91c3, claim d84da8105a600e1e743b5d5c0c97fe31a8af00ac, claimed 2026-12-14T22:34:26.574Z, release no earlier than 23:44:26.574Z. Directed claim #5170 comment 7716188040.

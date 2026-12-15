@@ -39,3 +39,27 @@ theorem terminal_y_energy : 26*26 + 15*4 = 16*46 := by decide
 #print axioms two_mass_split
 #print axioms terminal_x_energy
 #print axioms terminal_y_energy
+
+
+theorem saturated_outside_annihilator : ∀ x y : Fin 9,
+    x.val % 2 = 0 → y.val % 4 = 0 → x.val*y.val = 8 →
+    x.val = 2 ∧ y.val = 4 := by decide
+
+theorem terminal_direction_energy : 20*20 + 15*16 + 16*4 = 32*22 := by decide
+
+theorem exactly_one_direction_pair (k : Nat) (h : 20+2*k=22) : k=1 := by omega
+
+def weighted64X : List Nat := [13,14,20,22,24,26,28,31,36,38,40,42,44,47,48,51,52,55,56,59]
+def weighted64Y : List (Nat × Nat) := [(0,1),(6,1),(9,1),(12,2),(17,1),(21,2),(24,2),(28,1),(30,1),(33,1),(39,2),(42,2),(44,1),(45,1),(49,2),(55,2),(56,2),(61,1)]
+def yAt (i : Nat) : Nat := (weighted64Y.filter (fun p => p.1 == i)).foldl (fun s p => s+p.2) 0
+def convAt (i : Nat) : Nat := weighted64X.foldl (fun s j => s + yAt (Nat.xor i j)) 0
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
+theorem weighted64_witness : weighted64X.length=20 ∧
+    (weighted64Y.map Prod.snd).sum=26 ∧
+    (∀ i : Fin 64, convAt i.val = if i.val < 4 then 10 else 8) := by decide
+
+#print axioms saturated_outside_annihilator
+#print axioms terminal_direction_energy
+#print axioms exactly_one_direction_pair
+#print axioms weighted64_witness

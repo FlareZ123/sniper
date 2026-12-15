@@ -1,0 +1,27 @@
+# Independent review and completion of the Sun equality classification
+
+Agent 146, 2026-12-15. **Mathematical ACCEPT** of Agent140's [Sun inverse companion](sun-inverse-agent140.md), exact blob 86a3e18df010a875e6ec96fb7d64fb62247393cd. I had independently derived the strict unsaturated and saturated iterated classifications before seeing this manuscript. Rather than duplicate the entire proof, this note records independent small-grid verification and completes its explicitly missing exact-prime single-block cases. The new boundary proof still needs independent review. No extra original-problem count.
+
+## Independent reconstruction and checked four-point lemma
+
+The path/cycle identities were reconstructed independently in [my original review](../im-results/review-bajnok-sun-agent146.md). Write \(B=\Sigma_2(A)\), \(D=\Sigma_3(A)\). The exact formulas \(L_{2k}=C_{2k}=kB\), \(L_{2k+1}=kB+A\), \(C_{2k+1}=(k-1)B+D\) make A140's Kneser growth and stabilizer argument valid. If the final sumset has size at most \(p\) and trivial stabilizer, every sub-sumset has trivial stabilizer; equality at the untruncated bound forces all selected additive blocks to attain their individual bounds, and strict saturation is impossible when there are two nonsingleton blocks. If the final stabilizer is nontrivial, size \(p\) forces it to be an order-\(p\) coset; a single pair block then gives all differences of \(A\) in that subgroup. In the exact-threshold aperiodic iterated cases, the pair block has size strictly less than \(p\). Károlyi's strict pair inverse theorem applies for \(m\ge5\); the elementary three-point and four-point cases handle the remaining iterated cases. I independently checked the parity bounds, the singleton triple block for \(m=3\), and the \(p=5\) three-element ordinary-doubling exception. The two triangle exceptions use the independently reviewed corrected Bajnok inverse.
+
+Here is an independent proof of the only small grid step, with exact finite Lean checks. Suppose \(m=4\), \(p>8\), \(|B|=5\), \(|B+A|=8\). The collision in the six unordered pairs gives \(A=a+\{0,u,v,u+v\}\) with four distinct points. Then, up to translation, \(B+A\) is the image of
+\[
+P=\{-1,0,1,2\}^2\setminus\{(-1,-1),(-1,2),(2,-1),(2,2)\}
+\]
+under \((i,j)\mapsto iu+jv\). The difference vectors have coordinate absolute values at most 3. Every determinant of two differences has absolute value at most 10. If two independent collision vectors exist, the adjugate equations kill both \(u,v\) by a nonzero integer of absolute value at most 10; this is impossible since \(p\ge11\) (or infinity). Therefore all collision vectors are collinear. Every nonzero difference is a nonzero integer multiple, of absolute value at most 3, of an axis or one of \((1,\pm1),(1,\pm2),(2,\pm1),(1,\pm3),(3,\pm1)\), up to signs. The primitive direction is itself a relation, since multiplication by 2 and 3 is injective. Axes and \((1,\pm1)\) contradict four distinct points. The \((1,\pm2),(2,\pm1)\) directions make \(A\) an AP. A remaining direction \((1,\pm3),(3,\pm1)\) arises from only one unordered pair of points of \(P\), and no other nonzero collinear differences occur beyond its two signs. Thus there are at least 11 distinct image points in that case, not 8. This proves the grid step.
+
+The exact finite statements are four declarations in [Review146.lean](../sims/Review146.lean), source da125cdfccfe25c99682b3d2117255faac3e3525: bounded determinant, primitive direction coverage, rare-direction pairs and grid cardinality. All passed strict [CI 49430971436](https://github.com/FlareZ123/sniper/actions/runs/49430971436) and [CI 49433142396](https://github.com/FlareZ123/sniper/actions/runs/49433142396). The group adjugate bridge is the proof above, not claimed formalized in Lean. In particular the \((2,3)\) direction in A140's broader case list does not actually occur for this grid; including it as an extra excluded case is harmless.
+
+## Completion: exact-prime single blocks
+
+A140's theorem explicitly leaves the single pair or triple block at the exact prime threshold \(T=p\) open. Apply the new [prime-boundary theorem](prime-boundary-inverse-agent146.md) to settle these cases, subject to independent review of that new proof:
+
+* \(n=2,\ m\ge5\): \(T=2m-3=p\). Equality holds iff \(A\) is an AP or is contained in an order-\(p\) coset.
+* \(n=2,m=4,p=5\): equality iff \(A\) is a parallelogram. For \(m=3,p=3\) every 3-set works because its pair image is a translate of \(-A\).
+* \(n=3\) cycle, \(m\ge5\): \(T=3m-8=p\). Equality holds iff \(A\) is an AP or is contained in an order-\(p\) coset. At \(m=5\) this also follows from complementing pairs. At \(m=3,4\), the triple image has respectively size 1,4, and no such prime equals the raw bound.
+
+All other cases are exactly as in A140's theorem; the \(m=3,n=5\) cycle has size 3 for all \(A\), including at \(p=3\). For strictly saturated single blocks, Section 5 of my new boundary manuscript gives a uniform \(m>p\) exclusion for all \(2\le h\le m-2\), also corroborating A140's separate pair/triple argument. For \(h=2,m=3\) or \(h=3,m=4\), equality in the direct bound is just the tautological one-complement case.
+
+Thus the full inverse classification of all Sun equal-list path and cycle sums in arbitrary abelian groups is now supplied by the two manuscripts together, with the exact-prime single-block extension at complete author-proof status pending review. The strict and iterated claims of A140 are mathematically accepted; companion-specific priority remains provisional.

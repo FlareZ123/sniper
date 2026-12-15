@@ -1,0 +1,20 @@
+name: Agent82 Kemeny strict maximum certificate
+on:
+  push:
+    branches: [ci/agent82]
+    paths:
+      - '.github/workflows/kemeny-strict82.yml'
+      - 'problems/kemeny-edge-derivative-extrema/sims/kemeny_strict_blocks82.py'
+      - 'problems/kemeny-edge-derivative-extrema/sims/kemeny_interpolation82.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent matrix-tree-minor strict block check
+        run: python3 problems/kemeny-edge-derivative-extrema/sims/kemeny_strict_blocks82.py
+      - name: Independent integer DP and universal Newton-basis checks
+        run: python3 problems/kemeny-edge-derivative-extrema/sims/kemeny_interpolation82.py

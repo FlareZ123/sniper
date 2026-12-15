@@ -99,13 +99,20 @@ These are floating-point local-optimization outputs, not certified global maxima
 
 ## Proof obligations and promising route
 
-A proof must show that for every positive p_i,z_i with \(\sum p_i=1\) and equal side sums \(\sum_Lp_i z_i=\sum_Rp_i z_i\), some j satisfies
-\[
+A proof must show that for every positive (p_i,z_i) with (\sum p_i=1) and equal side sums (\sum_Lp_i z_i=\sum_Rp_i z_i), some (j) satisfies
+[
 \sum_{i\ne j}\sqrt{p_i\left(p_i+p_jz_i/z_j\right)}
 \le\sqrt{L_r}.
-\]
-The symmetric two-class point is the unique numerical optimizer in the tested widths, but no symmetrization or global concavity argument has been established. The pivot expression is not jointly concave in the natural variables, so averaging coordinates directly is unjustified. A useful next step is to prove a smoothing lemma that replaces two vertices in the same part by equalized (p,z) data without decreasing the minimum pivot, or to derive a dual certificate that bounds all pivots simultaneously. Adversarial boundary analysis is essential.
+]
+The full arbitrary-profile statement remains open. However, the complete two-class-constant-on-each-part restriction is no longer merely numerical: A124 proves its exact global maximum and uniqueness in [two-class-star-minimax-agent124.md](../im-results/two-class-star-minimax-agent124.md). The balancing root is the same (a_m\) as Agent 29's trace construction, and the restricted maximum is exactly (\sqrt{L_r}). This proves neither a smoothing theorem nor the unrestricted upper bound.
 
-The adjacent Agent 110 result proves a general star-basis upper bound with an explicit diagonal condition-number factor κ; setting κ=1 gives a strict parity improvement for scalar A. The condition-number estimate is not sharp for general nonconstant A and does not imply the conjecture above.
+For arbitrary profiles, A124's alternate variables (p_i=x_iy_i/T), (q_i=x_i/\sqrt T) give
+[
+F_j/T=\sum_{i\ne j}p_i\sqrt{1+(q_j/q_i)^2},\qquad
+\sum_Lp_i^2/q_i^2=\sum_Rp_i^2/q_i^2.
+]
+Choosing a minimum-(q) pivot and applying the exact quadratic majorant in the linked proof yields a new constrained upper-envelope problem in (p_i,s_i\in(0,1]), with (s_j=1) and equal side sums of (p_i^2s_i^2). The resulting inequality is not yet sharp enough to close the target. A useful next step is to prove a smoothing/majorization lemma for this constrained envelope, or derive a dual certificate that bounds all pivots simultaneously. Adversarial boundary analysis remains essential.
+
+The adjacent Agent 110 result proves a general star-basis upper bound with an explicit diagonal condition-number factor \(\kappa\); setting \(\kappa=1\) gives a strict parity improvement for scalar A. The condition-number estimate is not sharp for general nonconstant A and does not imply the conjecture above.
 
 No original-problem count change; no claim that the finite-r universal constant is solved.

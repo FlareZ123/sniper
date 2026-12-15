@@ -38,6 +38,10 @@ The [Gram reduction](results/positive-three-gram-agent60.md) identifies ker(A−
 
 These are structural companion results and research reductions, with no additional complete-original count. Their independent review remains pending.
 
+## Exact characteristic-five structure of the remaining eigenvalue-three obstruction
+
+[Agent59's all-degree module theorem](im-results/mod5-eigenmodule-agent59.md) classifies every polynomial eigenvector of H=U+L with eigenvalue 3 over F5. It is a free module over F5[D,E], where the invariant degrees are 6 and 20, on generators of degrees 1, 5, 9, 13, 15, 17. Only the degree-15 generator is reversal-negative, and multiplication by D flips the sign. The result gives an exact formula for every modular nullity and incorporates Agent56's earlier exclusion. The proof reduces completeness to a fixed 114-by-114 nonzero determinant minor of the regular SL2(F5) action, six generator identities, and six-point projective evaluation. The [exact certificate checker](sims/check_mod5_module59.py) implements these finite steps. The remaining positive m≡1 mod4 block has modular eigenvectors in all degrees, so mod-five nonvanishing alone cannot settle it; characteristic-zero or higher-power lifting obstruction is still needed. This is author-level partial progress, not independent review or a new complete solution.
+
 ## Integral structure
 
 The [integral Smith companion](results/integral-smith-agent59.md) determines the integer cokernel of the full Boolean matrix:
@@ -70,7 +74,7 @@ These are author-team companion theorems, with exact [checker](sims/check_integr
 
 1. Q1: Does the characteristic polynomial of M_n have exactly n+1 distinct irreducible factors over Q for every n>=2? What are their multiplicities? The exact all-order lower bound n+1, all-order canonical residual distinctness, and exact Q1 through n=100 are proved at author level; the all-order upper bound remains open.
 2. Q3: For n=2r-1, is the multiplicity of eigenvalue 3 exactly C_r? The corresponding odd Catalan basis question remains open here.
-3. The next research step is the positive reversal block for m≡1 mod4, m≥9, equivalently nondegeneracy of the explicit small Bernoulli form. The other odd blocks are covered by the negative-reversal theorem, Agent56's modulo-five descent, and the small zero-dimensional cases. Companion claims need their own independent reviews.
+3. The next research step is the positive reversal block for m≡1 mod4, m≥9, equivalently nondegeneracy of the explicit small Bernoulli form. The exact characteristic-five module supplies a separate lifting route. The other odd blocks are covered by the negative-reversal theorem, Agent56's modulo-five descent, and the small zero-dimensional cases. Companion claims need their own independent reviews.
 
 ## Attribution and evidence limits
 

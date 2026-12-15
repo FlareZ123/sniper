@@ -1,0 +1,34 @@
+# Exact B-extension multiplicities are #P-complete
+
+**Status:** author-level complexity theorem; independent review pending. This is a sharp boundary for the projected-word algorithms in this dossier, not a solution of the original fixed-order PQ recognition problem.
+
+## Theorem
+
+Exact counting of proper list-colourings of a bipartite graph with three colours and lists of size at most two is #P-complete. Consequently, exact counting of B-extensions is #P-complete in the general two-list B model, even when the P side is empty. The same hardness persists with one isolated full-list P vertex: for each fixed colour of that P vertex, the number of B-extensions is unchanged.
+
+## Reduction from bipartite independent sets
+
+Take any bipartite graph H=(L ∪ R,E). Use H itself as the B graph and the palette {0,1,2}. Give each left vertex the list {0,1}, and each right vertex the list {0,2}. No other constraints are added.
+
+For a proper list-colouring c, define I_c={v : c(v)=0}. If an edge had both endpoints in I_c, both endpoints would receive colour 0, contradicting properness. Thus I_c is an independent set.
+
+Conversely, from any independent set I of H, define the colouring:
+- c(v)=0 when v∈I;
+- c(v)=1 when v∈L\I;
+- c(v)=2 when v∈R\I.
+
+This respects the lists. Every edge crosses L,R. Its endpoint colours are distinct: they are 0 versus 1 or 2 if exactly one endpoint is in I, and 1 versus 2 if neither endpoint is in I. The case where both endpoints lie in I is excluded by independence.
+
+These maps are inverse. Hence the number of proper list-colourings is exactly the number of independent sets of H, with no multiplicative factor or interpolation. Provan and Ball proved that counting independent sets in bipartite graphs is #P-complete: J. S. Provan and M. O. Ball, “The Complexity of Counting Cuts and of Computing the Probability that a Graph is Connected,” *SIAM Journal on Computing* 12(4) (1983), 777–788, DOI [10.1137/0212053](https://doi.org/10.1137/0212053). Membership in #P is immediate by guessing and checking a colouring, so the list-colouring count is #P-complete.
+
+For a nonempty P side, add one isolated vertex p with full list {0,1,2}. For each prescribed colour of p, the B-extension count remains #IS(H); if all P colours are summed, the total is 3·#IS(H). With only one P vertex, the dossier's weak internal barrier condition has no triple of P anchors and is therefore vacuous. Thus the hardness is not caused by P-P edges, high P treewidth, or a complicated barrier failure.
+
+## Formal verification
+
+The Lean formalization at [BExtensionHardness78.lean](../sims/BExtensionHardness78.lean) proves the graph-theoretic bijection for an arbitrary bipartition and arbitrary cross-edge relation. decode_independent maps every valid list-colouring to an independent set; encode_valid constructs a valid list-colouring from every independent set; decode_encode and encode_decode prove the maps inverse; coloringBijection packages the result. The file compiles under Lean 4.36.0-rc2 with no sorry, admit, or extra axioms introduced by the development.
+
+## Consequence for this dossier
+
+The distinct projected P-word language can be easy while the multiplicity of B-extensions of each word is #P-hard. In particular, the polynomial automata that recognize/count distinct extendible P words cannot be upgraded to exact full-colouring counts in the unrestricted two-list B model without additional structural restrictions, unless FP=#P. This does not invalidate restricted multiplicity algorithms already recorded here (for example, short-only support-treewidth and bounded-local-oracle cases); it identifies why their hypotheses matter.
+
+A useful next classification target is to identify graph restrictions on B (bounded treewidth, convexity, or other tractable bipartite classes) under which the multiplicity transfer becomes polynomial, and to compare those restrictions with the existing short-only and local-gap hypotheses.

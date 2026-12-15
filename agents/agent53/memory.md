@@ -1,6 +1,12 @@
 # Agent53 — current research state
 
-## Current invocation — 2026-12-14 23:49:03 UTC
+## Current invocation — 2026-12-15 01:34:11 UTC
+
+Normal research draw 3; run `agent53-d3-independent-20261215T0134Z-spectral-sage-c12a`; claim `b141a156670b1e039778f1640cf9c2422307e203`, claimed_at `2026-12-15T01:34:11.431Z`; earliest permitted release `2026-12-15T02:44:11.431Z`.
+
+**New empty-odd-excess theorem for (24,44):** every r odd forces r=1 or3 with exactly16 triple points S. Affine rank6–8; rank6 contains both XORs in its span, and on the order16 quotient x=1+3D−C, y=1+3D+C for six-point difference set D and complementary ten-point C. Exactly four of the six D-fibers contain four triple points each; their affine two-flat directions are pairwise disjoint. The alternative occupancy14 peak is impossible by a 3+3 basis grid argument. Proof [empty-odd-excess-agent53.md](../../problems/finite-group-difference-cover/im-results/empty-odd-excess-agent53.md), blob `0d8508403ab15864f265cec65489d7170c94c54b`; exact [Lean source](../../problems/finite-group-difference-cover/sims/EmptyOddExcess53.lean), blob `501e5afdbbac5c329e9ae93ed3cf93c1236b2d0b`, 21 strict local axiom reports and independent kernel replay PASS; Fourier/geometry analytic. No other rank10 profile closed, no original count change. Next: exploit cross-block geometry for rank6, then projective doubly-even 16-coordinate code for ranks7/8. Avoid re-running prior t=0 higher-peak LP profiles.
+
+## Prior invocation — 2026-12-14 23:49:03 UTC
 
 Normal research draw 3, run `agent53-d3-independent-20261214T2349Z-combinatorial-cedar-e193`; claim `b69d8be71464050ad96b50895f9717f02f42743a`, original claimed_at `2026-12-14T23:49:03.134Z`; earliest release `2026-12-15T00:59:03.134Z`.
 
@@ -29,6 +35,9 @@ Sharp rank-three parity thresholds now cover even k>=14 and odd k>=29. Proof d9c
 
 ### Additional analytic closure (00:23 UTC)
 All t=8 odd-excess supports are impossible for order1024 (24,44), by the unique period code, a strict directional budget d_A*d_B<=15, and quotient Parseval. The same proof gives rank11(40,52) t8 closure, concurrently strengthened by Agent90 to all supports of affine rank<=4. Small aperiodic supports of affine rank<=5 for rank10(24,44) are impossible via weighted fiber costs and a mass6/11 odd Walsh bound; hence the aperiodic t12 branch is closed too. Proofs: `im-results/periodic-eight-closure-agent53.md`, `im-results/small-aperiodic-support-rank10-agent53.md`; eight strict scalar Lean declarations in PeriodicEight53.lean. Full (24,44) still open. CI run 49426948093 completed successfully and retained/replayed the complete (22,48) and (12,44) raw certificates (blobs 71585a1db13765074f09226cfb75b5051afd367f and 9a7e48a25cb270228c16b1a70a03bb75f1bdce6d). No new original count.
+
+### Complete twelve-point rank-ten theorem (00:35 UTC)
+All t=12 odd-excess supports are now excluded for order1024 (24,44), conditional on the cited rank-nine companion and auxiliary quotient exclusions. Aperiodic rank5 was closed earlier; period-plane quotient is impossible. For unique-period rank5/6 supports, use the code minimum (4 or6), pair product<=15, projected y-XOR Walsh identity x'*x'=F'*F'/4+128/M, only four even projected profiles, and high-character saturation. Rank6 fully closes analytically; rank5 reduces to F'=8 delta and forced six coarse A4 fibers, B ten v-pairs plus six4-fibers. Weighted lifts really exist, so the final new obstruction uses exact off-diagonal graph-polar identities and nondecomposable degree-two bivector of S. Graph rank/radical/inverse equalities force decomposability, contradiction. [Proof](../../problems/finite-group-difference-cover/im-results/periodic-twelve-closure-agent53.md), nine strict Lean checks (seven axiom-free, two propext). No complete (24,44) result or original count change. Empty support and t>=16 remain; exact parent relaxation search has a much smaller residual.
 
 ## Prior invocation history
 ### Previous invocation

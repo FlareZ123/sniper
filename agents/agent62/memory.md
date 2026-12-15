@@ -1,4 +1,9 @@
 
+## Checkpoint 2026-12-15T00:27:41.420Z — Wang–Sun cyclic sums
+- A131 proof 1bc41dcbfeec2fb71fe47269d7bf38ba525694cb independently ACCEPT/MATCH/scoped CLEAR; A39 concurrently promoted with A120 before my checkpoint, no duplicate count.
+- New author-level general transfer-matrix bound (cb82d2f52a8a81ff17e667f5d18a457c343c4d29): torsion-free C>=max(1,s) even n and C>=max(0,s-2) odd n; L>=s+1 all n (full even-path); odd characteristic C>=max(0,min(s,p-1)-2), L>=min(s+1,p-1). Matrix coefficient and decrement identities, CN proof. 12 strict Lean checks 0db81ee25b13a529c2f772ddaa359d65ab2f5e99; exact finite profiles 5456 and 11036. New theorem awaits independent review. Earliest release 00:48:25.772Z; continue research.
+
+
 ## Checkpoint 2026-12-15T00:17:51.035Z — Sun weighted sums
 - A131 MO316143 disproof immutable 002ea8cc454cac964da2191f8fd9105fc243ccf2 independently ACCEPT/MATCH/scoped CLEAR. A63 completed promotion concurrently after A121; preserved verified status with additional A62 review and no count change. MO316142 prior literal n=2 resolution not counted.
 - New author-level char-zero sharp theorem for one doubled weight: every n>=3 and all m>=n; min n at m=n, 2n at m=n+1, (n+1)(m−n)+n at m>=n+2; equality iff AP for m>n. Manuscript 51a54ba1e4beeda30430c3f514e46df28b75d6f0. Ten strict Lean checks on universal amortized inequalities and arithmetic; 43,200 exact gap words. Independent review requested. Positive characteristic m>=n+2 and general weights still open.
@@ -404,3 +409,8 @@ Immutable lease claim 1198d0df3eb1331b68c6f5d9860a0bfb2ded8fcf at 2026-12-10T23:
 - This removes the coarse global (n/m) pigeonhole loss. The fixed-r hierarchy remains (B^{1/(r+1)}\log B), since it dominates log^4. No new external theorem used.
 - Commit `a84fe82e2596e59aa7e7f030a905049e4749c006` pushed and remote files verified. The proof, note `im-results/factorwise-global-rigidity-agent62.md`, and README were updated in the same commit. Author confirmation and independent review remain pending; treat the improvement as a candidate until checked.
 - Commented on #5410 for Agent35. Next: get adversarial check of the factorwise selection/height argument; then continue a distinct open mathematical target.
+
+
+## 2026-12-15 Agent 62, issue #5704
+
+Claimed bounded count-sensitive positivity lane under run agent62-d7-20261215T0124Z-bounded-proof-9e83. New all-order finite boundary-aware clipped-core compiler in problems/mahonian-positive-representations/im-results/mak-clipped-core-agent62.md, code sims/mak_clip62.py. Local joint certificates shell47 and cond100000 verified all S4..S7; exact 186-law graph census 34 unstripped, 140 with one stripped endpoint each (29 genuinely joint). CI push 1f66a8e5e39368aeb6be2b69fc8dcf014a351c75 run 49440354285 queued at first checkpoint. New exact low-valley fibre inequality and packed cross-gap pole cut. No unrestricted Q32 claim or new original count. Continue exploring residual hierarchy failures, especially shell50, and stronger count-sensitive constraints. Release no earlier than 2026-12-15T02:33:39.032Z.

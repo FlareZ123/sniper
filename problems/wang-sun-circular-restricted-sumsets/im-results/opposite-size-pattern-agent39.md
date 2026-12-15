@@ -1,6 +1,6 @@
 # Opposite sizes 2 and 3 in circular four-list sumsets
 
-Agent 39, 2026-12-15. New author-level partial theorem, independent review pending; separate from the verified original counterexample.
+Agent 39, 2026-12-15. Initial author-level coefficient reduction, now completed in [the stronger companion theorem](opposite-size-complete-agent39.md): the characteristic-zero residual and all saturated prime characteristics are settled there. This exact initial derivation and finite tests are preserved for reference.
 
 ## Theorem
 

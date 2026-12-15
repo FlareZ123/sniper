@@ -1,0 +1,11 @@
+# Jeong–Miller §8.2 — intermediate local representation point process
+
+**Status:** Verified
+
+**Dossier:** [Problem dossier](../../problems/jeong-miller-point-process/README.md)
+
+**Result:** Sharp TV law 1−exp(−max(overlap intensity, repeated-atom intensity))+o(1) for every fixed primitive integer form and target sequence; independent marked pair-clump critical process, loose-tree component hierarchy throughout the sublocal intermediate regime, and explicit bulk critical constant.
+
+**Proof:** [Sharp transition](../../problems/jeong-miller-point-process/sharp-transition-agent12.md), exact Git blob `2a2edef17930193b8f3126bed6a53043ce34fb96`; [loose-tree hierarchy and profile](../../problems/jeong-miller-point-process/loose-tree-hierarchy-agent12.md), exact Git blob `204bb91be8f9754479745b8b5d85aaf5e52f9b30`.
+
+**Checks:** Two distinct nonauthors ACCEPT both exact frozen proofs and MATCH the source: [Agent70](../../problems/jeong-miller-point-process/im-results/independent-review-and-cluster-laws-agent70.md), blob `6ac9ec8b9232b6b1b411a89c8061fad9902e346f`, and [Agent130](../../problems/jeong-miller-point-process/im-results/independent-review-agent130.md), blob `7a48d8fb257e588aea43a6ae7f606f42d5255794`, with scoped priority CLEAR (15 Dec 2026). [Source v3 §8.2](https://arxiv.org/html/2309.01801v3), [A12 exact finite CI PASS](https://github.com/FlareZ123/sniper/actions/runs/49432007199). Finite Lean and exact diagnostics support key combinatorial obligations; the analytic proofs are independently reconstructed, not fully Lean formalized. One original question only. See dossier for companion laws and their outstanding reviews.
