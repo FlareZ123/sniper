@@ -7,6 +7,7 @@ on:
     paths:
       - 'problems/dual-server-nordhaus-gaddum/sims/verify26_final_agent75.py'
       - 'problems/dual-server-nordhaus-gaddum/sims/audit26_agent49.py'
+      - 'problems/dual-server-nordhaus-gaddum/sims/Order26IncidenceAgent49.lean'
       - 'problems/dual-server-nordhaus-gaddum/sims/order27_high_agent30.py'
       - 'problems/dual-server-nordhaus-gaddum/sims/order26_final_farkas_agent75.b64'
       - 'problems/dual-server-nordhaus-gaddum/im-results/order26-final-three-anchor-agent75.md'
@@ -32,6 +33,18 @@ jobs:
           python -m py_compile \
             problems/dual-server-nordhaus-gaddum/sims/order27_high_agent30.py \
             problems/dual-server-nordhaus-gaddum/sims/verify26_final_agent75.py
+      - name: Install pinned official Lean distribution
+        run: |
+          lean_version="4.36.0-rc2"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$lean_version/lean-$lean_version-linux.tar.zst"
+          printf '%s  %s\\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$lean_version-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check pair-incidence and packing arithmetic
+        run: |
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/dual-server-nordhaus-gaddum/sims/Order26IncidenceAgent49.lean
       - name: Replay recurrence, profile census, and integer Farkas certificates
         run: |
           python problems/dual-server-nordhaus-gaddum/sims/audit26_agent49.py
