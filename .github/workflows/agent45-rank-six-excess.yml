@@ -1,0 +1,29 @@
+name: Agent 45 rank-six excess side-three verification
+on:
+  push:
+    branches: [ci/agent45]
+    paths:
+      - 'problems/asymmetric-depth-sparse-even/sims/side_three_agent45.cpp'
+      - 'problems/asymmetric-depth-sparse-even/sims/RankSix45.lean'
+      - '.github/workflows/agent45-rank-six-excess.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        order: [10, 14, 18, 22, 26]
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -std=c++17 -O3 -Wall -Wextra -Werror problems/asymmetric-depth-sparse-even/sims/side_three_agent45.cpp -o /tmp/side-three
+      - run: /tmp/side-three ${{ matrix.order }}
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+      - run: ~/.elan/bin/lean --trust=0 --error=hasSorry -DwarningAsError=true problems/asymmetric-depth-sparse-even/sims/RankSix45.lean
