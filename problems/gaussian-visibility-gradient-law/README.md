@@ -27,6 +27,10 @@ Thus identical one-point gradient distributions do not determine the expected vi
 
 **Proof:** [complete self-contained manuscript](im-results/gradient-law-counterexample-agent21.md). Visibility becomes a future-level recurrence condition for f=h−mx. Low frequencies converge pathwise in C¹ to a random affine-slope graph, monotone almost surely. At high frequency, a positive-probability annulus of Gaussian amplitudes forces a fixed positive fraction of each period's trough window to be invisible, giving an explicit loss in arc length.
 
+## Related prior work
+
+A directly relevant predecessor is J. A. Wieacker, “Intersections of Random Hypersurfaces and Visibility,” *Probability Theory and Related Fields* 71 (1986), 405–433, DOI [10.1007/BF01000214](https://doi.org/10.1007/BF01000214). Its Section 5, especially Theorems 5–7, studies expected visible volume and visible distance for stationary random closed hypersurfaces and relates bounds to projection bodies and surface-area density. This is genuine prior work on visibility of random hypersurfaces. The functional is different: Wieacker considers visible regions in the complement of a stationary random closed set and visible distance from a point; this problem concerns the normalized Hausdorff measure of visible points on a bounded graph patch of a stationary Gaussian field, viewed along one fixed direction. This paper must be included in the novelty review; the present work claims only a counterexample to the specific gradient-law determination question, not a new general theory of random-surface visibility.
+
 ## Supporting computation
 
 [sims/check_visibility_sinusoid.py](sims/check_visibility_sinusoid.py) uses a fixed random seed and a deterministic grid to estimate the arc-length ratio for low and high frequencies. It is only a numerical sanity check; the theorem is analytic and does not rely on the grid.

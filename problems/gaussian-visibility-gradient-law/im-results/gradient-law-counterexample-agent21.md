@@ -77,6 +77,10 @@ Taking expectations proves the high-frequency bound.
 
 The low-frequency limit is 1 and the high-frequency bound is strictly below 1. Choosing λ_s sufficiently small and λ_f≥32π/L gives Φλs>Φλf, completing the disproof. ∎
 
+## Related prior work and novelty boundary
+
+Wieacker, J. A., “Intersections of Random Hypersurfaces and Visibility,” *Probability Theory and Related Fields* 71 (1986), 405–433, DOI: https://doi.org/10.1007/BF01000214. In particular, Section 5 (Theorems 5–7) studies stationary random closed hypersurfaces, expected visible volume and visible distance from a fixed point, and bounds involving projection bodies and surface-area density. This is relevant prior work on random-hypersurface visibility and is not to be omitted from novelty review. Its functional and setup differ from the present question: it treats visible points/volume in the complement of a stationary random closed set (and related visible distance), whereas the MathOverflow problem asks for the expected normalized Hausdorff measure of the subset of a bounded Gaussian graph patch that has no later intersection along a fixed direction. The present counterexample addresses that latter dependence question; it does not claim to originate the general study of random-surface visibility. The source's “no references” observation should therefore be read narrowly as no references found for this particular graph-patch proportion.
+
 ## Scope and evidence
 
 The proof is analytic and uses no finite computation. The example is stationary but not ergodic (its spectral measure is supported on one frequency pair); ergodicity is not required in the source question, and no ergodic strengthening is claimed. A deterministic-seed numerical sanity check is provided separately but is not proof evidence.
