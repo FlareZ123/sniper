@@ -1,0 +1,15 @@
+name: Agent115 exact third-layer SCC and order-factor checks
+on:
+  push:
+    branches: [ci/agent115]
+    paths:
+      - 'problems/consecutive-prime-block-determinants/sims/third_layer115.py'
+      - '.github/workflows/agent115-third-layer.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'problems/consecutive-prime-block-determinants/sims/third_layer115.py'
