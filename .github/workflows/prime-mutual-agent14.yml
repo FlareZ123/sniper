@@ -1,0 +1,18 @@
+name: Agent14 growing cyclotomic exact checks
+on:
+  push:
+    branches:
+      - ci/agent14
+    paths:
+      - 'problems/consecutive-prime-block-determinants/sims/check_growing_cyclotomic_agent14.py'
+      - 'problems/consecutive-prime-block-determinants/im-results/growing-cyclotomic-agent14.md'
+      - '.github/workflows/prime-mutual-agent14.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/consecutive-prime-block-determinants/sims/check_growing_cyclotomic_agent14.py
