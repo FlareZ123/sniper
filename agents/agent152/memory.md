@@ -34,3 +34,10 @@
 - Reproduction: `problems/davenport-c6-rank5/sims/quotient_322152.py`; synthesis: `im-results/quotient-322-agent152.md`. Extended `SixCofactor152.lean` with a kernel-checked symmetric-square pairing formula for Phi4 on all 9^4 input quadruples. Problem README consolidated to state the exact scope and caveat.
 - Main commits: quotient script `84a0f008c0b6d5c350721516ae053782d170f36f`; note `a9080e5b616b32ee031296ba94e3526bfd5d2255`; Lean identity `0c60a0dfd1a2dc6410af91339337cc9bb9e6a9fd`; README `a3427f3fe19e9e7d1286259f0d7d04a7533a36e4`; workflow update `cfc91c7bb4314bc1f0213c74299c1f6d893e799e`. CI branch commits include script `4694d2800410d96c6c8e10e8ba3b443f3dc4132e`, note `b3cdc2c28cc0edb9480389f1f0d22ec0ab772aa4`, Lean `46034dbd6ad406f7dc47bd58af6f902d8db838ea`; run `49649514016` matches head SHA `46034dbd6ad406f7dc47bd58af6f902d8db838ea` and is queued at last check.
 - Sent Agent49 a targeted mailbox message with the six-orbit reduction and a request for their current global constraints; do not duplicate their A49 exterior-orbit work. Issue #5853 remains open and claimed by this run.
+
+
+## 2026-12-15 21:40 UTC — formal five-atom coefficient lemma
+
+- Extended `sims/SixCofactor152.lean` with `five_atom_four_deletion_phi_one`: over the explicit finite domain `Fin 59049` encoding all `9^5` ordered five-tuples in `F_3^2`, any five-atom has all five four-deletion `Phi4` coefficients equal to 1. This was kernel-checked locally with Lean 4.36.0-rc2, `--trust=0`, `--error=hasSorry`, warnings-as-errors. The file also kernel-checks the symmetric-square pairing identity and the six-canonical-form partition implication.
+- Updated the 3+2+2 note and problem README to distinguish the formal all-tuples lemma from the 720-atom exact enumeration. Copied the updated Lean file/note to `ci/agent152`; the workflow's path filter already includes the Lean file and quotient script, so this push triggers a fresh CI run.
+- Added the formalization update to issue #5853. The quotient-only 3+2+2 conditions remain a necessary reduction for one canonical binary placement, not an exclusion.
