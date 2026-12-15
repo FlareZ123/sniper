@@ -163,6 +163,20 @@ The span of the finite-place matrices has dimension at most \(\rho\), as in the 
 \]
 Cancel \(d\) and absorb the absolute constants. This proves the claim. \(\square\)
 
+
+### Aggregate archimedean formulation
+
+The pointwise condition (5) is sufficient but not necessary. Define
+\[
+A_{ij}=\sum_{v\mid\infty}\mu_v\log|c_{ij}|_v,\qquad
+B_{ij}=\sum_{v\mid\infty}\mu_v\log|c_{ij}/\Delta_{ij}|_v.
+\]
+If \(A_{ij}\le0\) and \(B_{ij}\ge\eta>0\) for every \(i\ne j\), then the same finite-place-only argument gives the more general estimate
+\[
+D(D-1)\le C\frac d\eta\,\rho\left(D+\sum_iH_i\right).
+\]
+Indeed, the product formula gives \(F_{ij}=-A_{ij}\ge0\) and \(\sum_{\mathfrak p}\mu_{\mathfrak p}Q_{\mathfrak p}(i,j)\le-B_{ij}\le-\eta\); the finite matching budget remains bounded by \(d(\sum_iH_i+D\log2/2)\). Proposition 8.1 with gap \(\eta\) and zero defects proves the claim. The all-archimedean pointwise condition (5) implies \(A_{ij}<0\) and \(B_{ij}\ge dg\), hence the degree-free estimate.
+
 ### Why the extra hypothesis matters
 
 The all-archimedean gap condition (5) is much stronger than the original one-embedding hypothesis. It is precisely what makes the product-formula gap grow like \(d\), allowing the degree factor to cancel while using only finite-place certificates. General algebraic configurations need not satisfy (5), and arbitrary real configurations need not lie in a number field. This is a structured subcase, not a resolution of the original exponent question.
