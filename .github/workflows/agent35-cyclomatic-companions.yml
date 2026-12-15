@@ -6,9 +6,9 @@ on:
     paths:
       - problems/metric-dimension-cyclomatic-fpt/sims/CyclomaticHardness2.lean.gz
       - problems/metric-dimension-cyclomatic-fpt/sims/CyclomaticCompanions.lean.gz
-      - problems/metric-dimension-cyclomatic-fpt/sims/cyclomatic_hardness.py.gz
       - problems/metric-dimension-cyclomatic-fpt/sims/edge_cyclomatic.py.gz
       - problems/metric-dimension-cyclomatic-fpt/sims/metric_companions_check.py.gz
+      - problems/metric-dimension-cyclomatic-fpt/sims/canonical_small_graph_regression_agent35.py
       - sims/cyclomatic_companions_ci_agent35.sh
       - .github/workflows/agent35-cyclomatic-companions.yml
 permissions:
