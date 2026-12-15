@@ -9,17 +9,10 @@
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 230 |
+| Complete candidates awaiting verification | 231 |
 | Internally verified solutions | 1463 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
-
-## Significant partial results
-### WOWII Conjecture 395a — bipartite core
-
-Established partial theorem: for connected `G` of order `n>2`, with `A_delta` the minimum-degree class and `H=G[V-A_delta]`, `gamma_2(G) <= |A_delta| + tau(H)`, where `tau(H)` is the minimum vertex-cover number. This follows because `A_delta` plus a vertex cover of `H` is a vertex cover of `G`, and every vertex outside it has at least two neighbors in it.
-
-If `H` is bipartite, Konig's theorem gives `tau(H)=mu(H)`, while the smallest modal degree class satisfies `|M|>=|A_delta|`. Hence WOWII 395a holds for every graph with bipartite `H`, even without the `mu(G[N(A_2)])` term. The full conjecture remains open; this is not counted as a complete solution. Proof and scope: [problem results](../problems/wowii-395a-2domination-mode-matching/results/README.md).
 
 
 ## When to create or update a record

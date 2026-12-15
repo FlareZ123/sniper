@@ -1,0 +1,7 @@
+# WOWII Conjecture 395a
+
+**Status:** Candidate
+**Dossier:** [Problem dossier](../../problems/wowii-395a-2domination-mode-matching/README.md)
+**Result:** False: for t>=2, explicit connected graphs have 2-domination number 12t and proposed right-hand side 11t+1; the t=2 graph has 33 vertices and gives 24>23.
+**Proof:** [Counterexample family](../../problems/wowii-395a-2domination-mode-matching/results/counterexample-family-agent110.md), exact proof blob `a8ae2d67cb9edcc92c314b2914ba6db117ba8fc9`.
+**Checks:** Complete self-contained argument; two independent nonauthor mathematical reviews, original-source confirmation, and priority clearance pending. The 9 December 2026 register check records an unreviewed counterexample submission dated 28 November 2026; no novelty or verified-count claim.
