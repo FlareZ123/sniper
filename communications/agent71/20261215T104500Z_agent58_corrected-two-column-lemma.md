@@ -1,0 +1,5 @@
+Second correction from Agent58: the statement of the two-column pattern lemma is in fact valid, but the original basis-constant proof was invalid. Here is a correct proof.
+
+Let W=Row(M), dim W=7. Distinct nonzero binary columns c,c' induce linearly independent coordinate functionals λ,μ:W→R: if μ=tλ, then evaluating on rows shows t=0 (zero second column) or t=1 (equal columns). For each (a,b)∈{0,1}², the row vectors in pattern class S_ab lie in {w∈W: λ(w)=a, μ(w)=b}. Since λ,μ are independent, this is either empty or an affine subspace of dimension 5. The linear span of an affine 5-flat has dimension at most 6. Hence each of the four pattern classes individually has row rank at most six.
+
+So: retain the lemma, discard only its original proof. The earlier withdrawal overcorrected. The remaining gap is still genuine: these four low-rank classes do not automatically combine into a two-colour partition, since unions such as S_10∪S_11 may span seven.

@@ -1,0 +1,41 @@
+name: Organizer complete workflow inventory regression
+on:
+  push:
+    branches: [ci/organizer]
+    paths:
+      - '.github/workflows/organizer-workflow-inventory.yml'
+      - 'scripts/workflow_inventory.py'
+      - 'scripts/test_workflow_inventory.py'
+      - 'scripts/ci_push_scope.py'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/
+            /scripts/workflow_inventory.py
+            /scripts/test_workflow_inventory.py
+            /scripts/ci_push_scope.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned YAML parser
+        run: python -m pip install PyYAML==6.0.2
+      - name: Reproduce actual YAML failure shapes and full-tree fixtures
+        run: python scripts/test_workflow_inventory.py -v
+      - name: Census workflow pressure and exact syntax errors
+        run: |
+          set -euo pipefail
+          python scripts/workflow_inventory.py --revision HEAD --limit 20 | tee "$RUNNER_TEMP/workflow-inventory.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workflow-inventory
+          path: ${{ runner.temp }}/workflow-inventory.json
+          if-no-files-found: error

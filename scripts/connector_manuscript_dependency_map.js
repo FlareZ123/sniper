@@ -1,5 +1,5 @@
 // Optional read-only problem-local manuscript and current result-card evidence navigation.
-// Paste gitTextBlobIdentity from connector_index_snapshot.js and the first two functions in Code Mode.
+// Paste gitTextBlobIdentity from connector_index_snapshot.js and the first three functions in Code Mode.
 // Literal adjacent hashes are navigation leads, not proof or review verdicts.
 
 function dependencySourceKind(source){
