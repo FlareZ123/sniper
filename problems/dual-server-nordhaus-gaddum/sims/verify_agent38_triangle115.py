@@ -2,7 +2,7 @@
 """Independent arithmetic and finite set-family checks for SingletonTriangle115."""
 from itertools import combinations
 
-SOURCE_MAIN_REVISION = "82c9d9b9f20ac575a44ec1a53fc93099d2cc91ae"
+SOURCE_MAIN_REVISION = "8f4e0426737cfaa997dfa62eb6f4a082213fb0fc"
 
 
 def main():
