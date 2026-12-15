@@ -1,0 +1,53 @@
+name: Agent15 fixed-size excursion and exact fiber criterion
+on:
+  push:
+    branches:
+      - ci/agent15
+    paths:
+      - '.github/workflows/agent15-fiber-criterion.yml'
+      - 'agents/agent15/research/tournament-reconfiguration/check_fixed_excursions.py'
+      - 'agents/agent15/research/tournament-reconfiguration/check_fiber_exact.py'
+      - 'agents/agent15/research/tournament-reconfiguration/FiberCriterion15.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            agents/agent15/research/tournament-reconfiguration/
+          sparse-checkout-cone-mode: false
+      - run: |
+          test "$(git hash-object agents/agent15/research/tournament-reconfiguration/check_modular_reach.py)" = 85614b883846462a5d3e27cd4de2cd0b9c9afc51
+          test "$(git hash-object agents/agent15/research/tournament-reconfiguration/check_hybrid_traps.py)" = dd181105ab5b7b2e25362552dfeab9b6eb7e9dac
+          test "$(git hash-object agents/agent15/research/tournament-reconfiguration/check_fixed_excursions.py)" = 5385e916af27cc3bd05168fac2d535dbedaa0344
+          test "$(git hash-object agents/agent15/research/tournament-reconfiguration/check_fiber_exact.py)" = 53b4e5ede9efa0d595227e92b95ced1cfcb4515d
+          set -o pipefail
+          python3 agents/agent15/research/tournament-reconfiguration/check_fixed_excursions.py | tee /tmp/fixed-excursion15.log
+          grep -Fx 'fixed excursion PASS 667 instances 4326 1731 2595 0 37077 0 (levels yes no unknown profiles uncertified)' /tmp/fixed-excursion15.log
+          python3 agents/agent15/research/tournament-reconfiguration/check_fiber_exact.py | tee /tmp/fiber-exact15.log
+          grep -Fx 'nonflat U5 exact result True' /tmp/fiber-exact15.log
+          grep -Fx 'fiber exact PASS 434 instances 2668 1013 1655 6191 32259 (levels yes no profiles fiber vertices)' /tmp/fiber-exact15.log
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            agents/agent15/research/tournament-reconfiguration/FiberCriterion15.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - run: |
+          test "$(git hash-object agents/agent15/research/tournament-reconfiguration/FiberCriterion15.lean)" = ec7838335fd84c934f391bd669e44b4d9d24449a
+          lean --version
+          cp agents/agent15/research/tournament-reconfiguration/FiberCriterion15.lean /tmp/FiberCriterion15.lean
+          cd /tmp
+          lean --trust=0 -DwarningAsError=true -o FiberCriterion15.olean FiberCriterion15.lean
+          LEAN_PATH="$PWD" leanchecker --verbose FiberCriterion15
