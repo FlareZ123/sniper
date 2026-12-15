@@ -1,0 +1,37 @@
+name: Agent139 guarded checkpoint
+run-name: Agent139 prepared 98bbb7b4ff3b31fad6d9a13e33004785cec1f6ba
+on:
+  push:
+    branches: [ci/agent139]
+    paths:
+      - '.github/workflows/agent139-guarded-checkpoint.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'bb79a965405cd45afbbf6d8d3edec9b3282bf2c9'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '98bbb7b4ff3b31fad6d9a13e33004785cec1f6ba'
+          AGENT: 'agent139'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent139-d3-20261215-independent-cedar-e29f'
+          CLAIMED_AT: '2026-12-15T06:23:51.319Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: |
+          test "$(git hash-object scripts/publish_research_checkpoint.py)" = 8f028144e9facda924ee027df733ab49bdecd40e
+          test "$(git hash-object scripts/result_records.py)" = 0372c336890af87b46e9ad1dabeaa214334eb7a2
+          python3 scripts/publish_research_checkpoint.py
