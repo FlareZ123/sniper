@@ -81,6 +81,53 @@ def check_mixture(C, words, weights, k, r):
     assert value >= 0
 
 
+def poly_mul(a, b):
+    out = [Q(0)] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            out[i+j] += x*y
+    return out
+
+
+def poly_add(a, b):
+    out = [Q(0)] * max(len(a), len(b))
+    for i, x in enumerate(a):
+        out[i] += x
+    for i, x in enumerate(b):
+        out[i] += x
+    return out
+
+
+def poly_scale(a, q):
+    return [q*x for x in a]
+
+
+def decomposition_conditions(C, omega, k, r):
+    n = len(omega)-1
+    a, b = n-k+1, n-r+1
+    g = [Q(comb(a,j))*C**(a-j) for j in range(a+1)]
+    q = []
+    for j in range(b):
+        rhs = omega[j] if j < len(omega) else Q(0)
+        for m in range(1, min(a,j)+1):
+            rhs -= g[m]*q[j-m]
+        q.append(rhs/g[0])
+    return all(q[j] == 0 for j in range(k,b)), q[:k], g, b
+
+
+def check_polynomial_subspace(C, omega, k, r):
+    n = len(omega)-1
+    ok, A, g, b = decomposition_conditions(C, omega, k, r)
+    GA = poly_mul(g, A) if A else [Q(0)]
+    residual = poly_add(omega, poly_scale(GA, -1))
+    if ok:
+        assert all(residual[j] == 0 for j in range(b))
+        B = residual[b:]
+        assert len(B) <= r
+        rebuilt = poly_add(GA, [Q(0)]*b + B)
+        assert rebuilt == omega
+
+
 def main():
     word_cases = 0
     for C in range(1, 4):
@@ -119,7 +166,29 @@ def main():
         check_mixture(C, (xs1, xs2), weights, k, r)
         rational_mixture_cases += 1
 
+    subspace_cases = 0
+    for _ in range(2000):
+        C = Q(rng.randrange(1, 6), rng.randrange(1, 5))
+        n = rng.randrange(1, 8)
+        k = rng.randrange(n + 1)
+        r = rng.randrange(n-k+1)
+        omega = [Q(rng.randrange(-5, 6), rng.randrange(1, 6))
+                 for _ in range(n+1)]
+        check_polynomial_subspace(C, omega, k, r)
+        subspace_cases += 1
+        a, b = n-k+1, n-r+1
+        A = [Q(rng.randrange(-5, 6), rng.randrange(1, 6)) for _ in range(k)]
+        B = [Q(rng.randrange(-5, 6), rng.randrange(1, 6)) for _ in range(r)]
+        G = [Q(comb(a,j))*C**(a-j) for j in range(a+1)]
+        constructed = poly_add(poly_mul(G, A) if A else [Q(0)],
+                               [Q(0)]*b + B if B else [Q(0)])
+        constructed += [Q(0)] * (n+1-len(constructed))
+        ok, _, _, _ = decomposition_conditions(C, constructed, k, r)
+        assert ok
+        check_polynomial_subspace(C, constructed, k, r)
+
     print(f"finite-difference word equality: PASS ({word_cases} integer cases; {rational_word_cases} rational cases)")
+    print(f"saturated-facet polynomial subspace reconstruction: PASS ({subspace_cases} exact rational cases)")
     print(f"positive-mixture equality: PASS ({mixture_cases} integer cases; {rational_mixture_cases} rational cases)")
 
 
