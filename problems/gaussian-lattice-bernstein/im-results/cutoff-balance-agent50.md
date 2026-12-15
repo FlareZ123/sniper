@@ -14,17 +14,30 @@ Then
 A s^{-\alpha}+B s^\beta
 =T(x^{-\alpha}+x^\beta)\ge T.
 \]
-Indeed, if \(x\le1\), then \(x^{-\alpha}\ge1\); if \(x\ge1\), then \(x^\beta\ge1\). Equality is attained at \(x=1\), so this is the exact infimum scale.
+The exact minimum occurs at
+\[
+x_*=(\alpha/\beta)^{1/(\alpha+\beta)},\qquad
+\min_{x>0}(x^{-\alpha}+x^\beta)
+=C_{\alpha,\beta}:=(\alpha+\beta)\alpha^{-\alpha/(\alpha+\beta)}
+\beta^{-\beta/(\alpha+\beta)}.
+\]
+Thus the exact infimum is \(C_{\alpha,\beta}T\); \(T\) is its scale up to the explicit positive constant. The denominator-cleared Lean theorem proves the weaker universal lower bound \(x^{-\alpha}+x^\beta\ge1\) for rational \(x>0\), not the sharp constant.
 
 For the current local determinant/cap pair, \(\alpha=1,\beta=2\), with
 \[
 A\asymp \sqrt M\,\Lambda,\qquad B\asymp (M r^2)^{-1}.
 \]
-The lemma gives the unavoidable scale
+The exact envelope is
 \[
-A^{2/3}B^{1/3}\asymp \Lambda^{2/3}r^{-2/3};
+\frac{3}{2^{2/3}}A^{2/3}B^{1/3}
+\asymp \Lambda^{2/3}r^{-2/3};
 \]
-the \(M\)-dependence cancels. The minimizing cutoff is \(s_*=(A/B)^{1/3}\asymp \sqrt M\,r^{2/3}\Lambda^{1/3}\). On the high tiers \(M\ge r^{8/3}\), so \(s_*/M\lesssim r^{-2/3}\Lambda^{1/3}=o(1)\); the unconstrained minimizer is therefore feasible under the existing \(s\le M\) restriction for all sufficiently large \(r\). Thus no alternative cutoff choice can improve the power \(r^{-2/3}\) while retaining both input scalings.
+the \(M\)-dependence cancels. The minimizing cutoff is
+\[
+s_*=\left(\frac{A}{2B}\right)^{1/3}
+\asymp \sqrt M\,r^{2/3}\Lambda^{1/3}.
+\]
+On the high tiers \(M\ge r^{8/3}\), so \(s_*/M\lesssim r^{-2/3}\Lambda^{1/3}=o(1)\); the unconstrained minimizer is therefore feasible under the existing \(s\le M\) restriction for all sufficiently large \(r\). Thus no alternative cutoff choice can improve the power \(r^{-2/3}\) while retaining both input scalings.
 
 More generally, if the determinant loss improved to \(A s^{-\alpha}\) and the phase-space cap were \(B s^\beta\), the radius power would be \(r^{-2\alpha/(\alpha+\beta)}\) when \(B\asymp (M r^2)^{-1}\) and the population powers cancel as above. Reaching \(r^{-1}\) requires \(\alpha\ge\beta\). Thus, with the current quadratic cap (\(\beta=2\)), a determinant estimate with at least \(s^{-2}\) decay would suffice; with the current determinant decay (\(\alpha=1\)), the cap must be at most linear (\(\beta\le1\)). This gives two precise routes beyond the present balance.
 
