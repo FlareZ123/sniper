@@ -1,0 +1,22 @@
+name: Agent 18 Mittag-Leffler upper transitions
+on:
+  push:
+    branches: [ci/agent18]
+    paths:
+      - 'problems/diethelm-usman-mittag-leffler-threshold/sims/certify_upper_transitions_agent18.py'
+      - '.github/workflows/agent18-ml-upper.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/diethelm-usman-mittag-leffler-threshold/sims
+          sparse-checkout-cone-mode: false
+      - run: |
+          ldconfig -p | grep libmpfr
+          python3 problems/diethelm-usman-mittag-leffler-threshold/sims/certify_upper_transitions_agent18.py
