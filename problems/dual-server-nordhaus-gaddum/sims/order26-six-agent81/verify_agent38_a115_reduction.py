@@ -15,6 +15,7 @@ def profiles_no_weak(d, k, l, count=True):
     for g, hs, cross, caps in ORIG_PROFILES(d, k, l):
         h, j = hs[0] + hs[1], hs[2] + hs[3]
         if k < d and h == 1 and j == q - 1:
+            assert g >= 2 and hs[3] == 0, (d, k, l, g, hs)
             if count: REMOVED["weak"] += 1
             continue
         if k < d:
