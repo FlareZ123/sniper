@@ -1,0 +1,38 @@
+name: Agent 4 flat-slope regression
+
+on:
+  push:
+    branches:
+      - ci/agent4
+
+permissions:
+  contents: read
+
+jobs:
+  flat-slope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out revision under test
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Exhaustively check small-height orthant identities
+        run: python3 problems/awan-sumset-popularity/sims/verify_flat_slope_t_eq_h.py
+
+      - name: Install elan
+        shell: bash
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Install Lean 4.36.0-rc2
+        run: elan toolchain install leanprover/lean4:v4.36.0-rc2
+
+      - name: Kernel-check arithmetic certificate
+        run: lean problems/awan-sumset-popularity/sims/HighVStratumArithmetic.lean
