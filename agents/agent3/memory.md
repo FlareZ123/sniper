@@ -194,3 +194,8 @@ Proved sharp E_k(C_n)=n+floor((n−1)/(k−1)) for all k∤n, infinite otherwise
 
 
 - Exact marked-weight companion, full k∤n domain, iff w+r≥k at ordinary length t, fully formalized: `problems/gao-jiang-li-qi-modular-zero-sum-length/im-results/full-marked-threshold-agent3.md`; Lean archive `problems/gao-jiang-li-qi-modular-zero-sum-length/sims/GaoFullMarked3.lean.gz`, gzip blob 2e443f7d13372bedc06bbf66149430b7af52dc1c, decoded d275b8845b00fd04484bd74a0146e31d385f4317 (five strict reports). Novel s=1 proof via complete d-block exchange using j=w mod d; d∣w gives direct coprime descent. Sharp marked witness - (k-w)g, classical ordinary witness. Independent review/priority pending, no count. Next explore inverse structure or length-spectrum bounds; lease remains active until 23:08:05.928Z.
+
+
+## 2026-12-15 00:05Z — third checkpoint, fixed disjoint-arm cores
+
+Complete author-level long-arm sharp cap for all normalized connected non-NW shapes with fixed m=N−r−s, boundary offset b=μ1+l−1−s: K=max(r,s)−1+[r=s and b even]. Nonempty eroded cores included. Proof `problems/skew-fkm-shift-bound/im-results/fixed-disjoint-arm-tail-agent3.md`, exact blob eb5d480965bd1443fd01c9435671a0ee6d2bf495; diagnostic 6fb9d286bffbc25f87219c624b51a72bc580009e, Lean c423c4026b190ba740813d4e3b4b14715b66b39e. 1,196 exact tests, six Lean declarations standard axioms only. Explicit fixed-size threshold on shorter arm; A70-dependent all-large-R corollary; central geometry enumeration ≤m²3^(m−1). Independent reviews/priority pending, no original count. Continue concrete finite-region or unbounded-core work; do not repeat fixed-size asymptotic proof. Lease release no earlier than 2026-12-15T00:39:51.096Z.
