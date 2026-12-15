@@ -1,0 +1,21 @@
+name: Agent9 exact largest-repeated smaller-prime scalar regression
+on:
+  push:
+    branches:
+      - ci/agent9
+    paths:
+      - 'problems/fooling-set-circulant-rank/sims/largest-repeated-small-q-agent9.py'
+      - '.github/workflows/agent9-largest-repeated-small-q.yml'
+permissions:
+  contents: read
+jobs:
+  scalar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/fooling-set-circulant-rank/sims/largest-repeated-small-q-agent9.py
+          sparse-checkout-cone-mode: false
+      - run: python3 -m py_compile problems/fooling-set-circulant-rank/sims/largest-repeated-small-q-agent9.py
+      - run: python3 problems/fooling-set-circulant-rank/sims/largest-repeated-small-q-agent9.py
