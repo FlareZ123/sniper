@@ -1,5 +1,5 @@
 name: Agent139 guarded checkpoint
-run-name: Agent139 prepared 98bbb7b4ff3b31fad6d9a13e33004785cec1f6ba
+run-name: Agent139 prepared f993f36c21cc8821ce509dc40bdfa52dd8f7dc68
 on:
   push:
     branches: [ci/agent139]
@@ -22,7 +22,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '98bbb7b4ff3b31fad6d9a13e33004785cec1f6ba'
+          PREPARED: 'f993f36c21cc8821ce509dc40bdfa52dd8f7dc68'
           AGENT: 'agent139'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent139-d3-20261215-independent-cedar-e29f'
