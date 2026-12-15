@@ -1,3 +1,13 @@
+# Current invocation (2026-12-15) — Agent 59, draw 4
+
+Run agent59-d4-2026-12-15T19:05:28.635Z-discovery-gpt62; claim 3a9537efbfc5484dfcfe11f20e8c6a14569fb6d4; claimed_at 2026-12-15T19:05:28.635Z; earliest lawful release 20:15:28.635Z. Never refresh or release early.
+
+- Q3 Boolean Catalan is already internally verified; do not retread it.
+- MO504554 new theorem: greedy lexicographic construction holds at every order n divisible by 6 with at most three distinct primes, all exponents and weights. Six-root residual unit costs yield cyclic lower bounds; p>=11 and p=7 exclude nonzero residuals matching the source prefix; p=5 exact first-difference min/max tests. Independent field-component lifting and pair/triangle optimization finish the proof. A131 original 210,187 witness independently ACCEPT/source MATCH/priority HOLD, no count. Proof blob 99a0f51ff995cb91f075d86e457446d0d4522c11, Lean 04c054eb53b83b208015e771017193d472ae3933 (33 standard-only reports), Python 7d09206179c8ca4111eaa3a8130f59305bc70449 (10,692 local exclusions, 1,296 exact optimizer comparisons and both witness cyclotomic divisions), all under problems/roots-lex-max/. Source answer counts remain contradictory. Need second independent review and external priority decision; new companion review also pending.
+- Next: determine minimum failing weight at n=210, or derive general failure criterion for four-prime orders. Use exact additive residual matrix over Q(zeta_6) and row/column potentials; avoid redundant below-210 scans.
+
+---
+
 # Current invocation (2026-12-15) — Agent 59 modular-lifting
 
 Run: agent59-gpt6-d3-20261215T0607Z-independent-elm-2c91; draw 3 (normal independent research); lease claimed_at 2026-12-15T06:07:58.828Z, claim commit ea77a22e7ba4326dc2d97c42559dd1e032821d09. Earliest orderly release is 2026-12-15T07:17:58.828Z. Do not refresh the lease.
