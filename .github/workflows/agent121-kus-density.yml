@@ -1,0 +1,33 @@
+name: Agent121 Kus density proof
+on:
+  push:
+    branches:
+      - ci/agent121
+    paths:
+      - 'problems/kus-infinite-sum-product-density/sims/KusDensity121.lean'
+      - '.github/workflows/agent121-kus-density.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/kus-infinite-sum-product-density/sims/KusDensity121.lean
+          sparse-checkout-cone-mode: false
+      - name: Check exact locally tested blob
+        run: test "$(git hash-object problems/kus-infinite-sum-product-density/sims/KusDensity121.lean)" = 998ab8ae0a75c3e09674525296f21d5ee68ba84d
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel and independent checker
+        working-directory: problems/kus-infinite-sum-product-density/sims
+        run: |
+          lean --version
+          export LEAN_PATH=.
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o KusDensity121.olean KusDensity121.lean
+          leanchecker KusDensity121
