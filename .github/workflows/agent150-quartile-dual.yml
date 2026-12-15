@@ -1,0 +1,38 @@
+name: Agent150 exact joint matching dual for WOWII 389a
+on:
+  push:
+    branches: [ci/agent150]
+    paths:
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/check_matched_dual150.py'
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/check_priority_389a_agent13.py'
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/check_forced_priority_389a_agent13.py'
+      - '.github/workflows/agent150-quartile-dual.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/wowii-389a-degree-quartile-2domination/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install numerical proposal solver
+        run: python -m pip install numpy==2.2.6 scipy==1.15.3
+      - name: Replay priority theorem
+        run: |
+          python problems/wowii-389a-degree-quartile-2domination/sims/check_priority_389a_agent13.py
+          python problems/wowii-389a-degree-quartile-2domination/sims/check_forced_priority_389a_agent13.py
+      - name: Generate and verify rational joint duals
+        run: |
+          OPENBLAS_NUM_THREADS=1 python problems/wowii-389a-degree-quartile-2domination/sims/check_matched_dual150.py --output "$RUNNER_TEMP/matched_dual150.json"
+      - name: Independent solver-free replay
+        run: python problems/wowii-389a-degree-quartile-2domination/sims/check_matched_dual150.py --replay "$RUNNER_TEMP/matched_dual150.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matched-dual150-exact-certificates
+          path: ${{ runner.temp }}/matched_dual150.json
+          if-no-files-found: error
