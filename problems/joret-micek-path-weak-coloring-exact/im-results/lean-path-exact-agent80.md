@@ -47,4 +47,4 @@ All nine reported exact-theorem declarations depend only on standard Lean axioms
 
 The push-triggered workflow on ci/agent80 has exact head [24e4b0238126eefd4096fa85867613d1888e2d6b](https://github.com/FlareZ123/sniper/commit/24e4b0238126eefd4096fa85867613d1888e2d6b), [run 49574722904](https://github.com/FlareZ123/sniper/actions/runs/49574722904), last inspected queued. No remote pass is asserted. The earlier spine-only and asymptotic diagnostic runs are 49570719320 and 49571588735 respectively.
 
-The exact finite-length greedy algorithm and near-dyadic asymptotic are not yet part of the end-to-end formalization. Their published analytic proofs and independent reviews are separate.
+The exact finite-length greedy algorithm and full finite-path classification have since been kernel-verified; see [finite-path report](lean-path-finite-agent80.md). The near-dyadic asymptotic is a separate analytic result awaiting independent review.
