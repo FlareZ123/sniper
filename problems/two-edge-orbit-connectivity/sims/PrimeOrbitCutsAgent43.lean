@@ -60,6 +60,12 @@ theorem even_interval_index (a a0 n : Nat) (hlo : a0 <= a)
     omega
   exact ⟨⟨j,hj⟩, by simpa using heq⟩
 
+theorem no_cut_with_m_ge3 (p K m a r : Nat)
+    (hp : p=m*a+r) (hr : r+1<=a) (hm : 3<=m)
+    (hcut : m*a<K) (hbound : 4*K<=3*(p+1)) : False := by
+  have hx : 3*a<=m*a := Nat.mul_le_mul_right a hm
+  omega
+
 theorem no_low_candidate_from_orbits
     (p a0 r0 n a r b : Nat)
     (hp0 : p=2*a0+r0) (hs0 : 3*a0-p-1=4) (h0 : a0%2=0)
@@ -398,6 +404,7 @@ theorem prime_square_bounds_extra :
 #print axioms range_41761
 #print axioms exclude_low_41761
 #print axioms prime_41761
+#print axioms no_cut_with_m_ge3
 #print axioms no_low_candidate_from_orbits
 #print axioms witness_arithmetic
 #print axioms witness_connectedness
