@@ -88,7 +88,7 @@ Equivalently, since 2 is invertible modulo 5,
 \end{cases}\pmod5.
 \]
 
-The cross-shore edge count \(e=|E|\) also has a short independent lower bound from the same cycle condition. Sort the 12 degrees on the \(K\)-side as \(d_1\ge\cdots\ge d_{12}\). For each pair of K-vertices, their common Q-neighborhood has size at most the smaller degree, so
+The cross-shore edge count \(e=|E|\) has a short independent lower bound from the cycle condition. Sort the 12 degrees on the \(K\)-side as \(d_1\ge\cdots\ge d_{12}\). For each pair of K-vertices, their common Q-neighborhood has size at most the smaller degree, so
 \[
 C_4(E)=\sum_{i<j}\binom{|N_Q(k_i)\cap N_Q(k_j)|}{2}
 \le \sum_{j=2}^{12}(j-1)\binom{d_j}{2}.
