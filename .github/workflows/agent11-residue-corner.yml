@@ -1,0 +1,37 @@
+name: Agent 11 exact residue corner ledger
+on:
+  push:
+    branches: [ci/agent11]
+    paths:
+      - '.github/workflows/agent11-residue-corner.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/ResidueCorner11.lean'
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/check_residue_corner11.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/sophie-taeuber-arp-perfect-partitions/sims
+      - name: Verify source and installer pins
+        run: |
+          test "$(git hash-object 'problems/sophie-taeuber-arp-perfect-partitions/sims/ResidueCorner11.lean')" = 03a8c6160c09081efc4ce86eb510678b7ed151c1
+          test "$(git hash-object 'problems/sophie-taeuber-arp-perfect-partitions/sims/check_residue_corner11.py')" = 1077d507d5c5bed02aa4129fb44069ce8d139c37
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Compile and kernel replay exact statements
+        working-directory: problems/sophie-taeuber-arp-perfect-partitions/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ResidueCorner11.olean ResidueCorner11.lean
+          LEAN_PATH="$PWD" leanchecker --verbose ResidueCorner11
+      - name: Independent exact corner census
+        run: python3 'problems/sophie-taeuber-arp-perfect-partitions/sims/check_residue_corner11.py'
