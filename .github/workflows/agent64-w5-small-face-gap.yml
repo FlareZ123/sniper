@@ -1,0 +1,46 @@
+name: Agent64 W5 small-face rigidity and guarded checkpoint
+on:
+  push:
+    branches:
+      - ci/agent64
+    paths:
+      - '.github/workflows/agent64-w5-small-face-gap.yml'
+      - 'problems/ouyang-unbounded-avoiding-set/sims/check_w5_small_face_gap_agent64.py'
+permissions:
+  contents: read
+jobs:
+  exact-small-faces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/ouyang-unbounded-avoiding-set/sims/check_w5_small_face_gap_agent64.py
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/ouyang-unbounded-avoiding-set/sims/check_w5_small_face_gap_agent64.py
+  guarded-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d9bb3f00ef427c003721a200c44bf9feb7167a16
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 61ca8bc0b91d8df11fa98eb3c81301a054403663
+          AGENT: agent64
+          RUN_ID: agent64-d2-20261215T030652793Z-structural-cedar
+          CLAIMED_AT: '2026-12-15T03:06:52.793Z'
+          READ_DEPENDENCIES: '{"problems/ouyang-unbounded-avoiding-set/im-results/w5-exposed-face-bound-agent64.md":"bc51c9468d0e5a56eda02fddea8edd546223e543","problems/ouyang-unbounded-avoiding-set/im-results/w5-minkowski-honeycomb-agent28.md":"63a476e4bef67b908bfc2ae09ac5b76d19f789e0","problems/ouyang-unbounded-avoiding-set/im-results/w5-full-dimensional-summand-agent28.md":"5ca4c409b76be4de5646b0852aa7fb57efac2459"}'
+          REPLAY_INDEXES: '[]'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+          EXPAND_INDEX_PATCHES: 'false'
+        run: python3 scripts/publish_research_checkpoint.py
