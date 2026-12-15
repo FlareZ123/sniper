@@ -73,6 +73,6 @@ A targeted search for the exact Problem 3.5 and path-family formulation found th
 
 \`path_family_check_agent55.py\` exhaustively enumerates every vertex order of $P_n$ for $2\le n\le8$, computes the coherent-orientation two-sided weak width directly from the unique path criterion, and checks all $2^{n-1}$ orientations have one-sided weak width one under a topological order. It finds exact minima $2,2,3,3,3,3,4$, equal to $\lceil\log_2(n+1)\rceil$. These finite checks are regression evidence only; the proof above is all-$n$.
 
-\`PathFamilyBinaryTree55.lean\` kernel-checks the auxiliary combinatorial lemma that a binary tree of height $h$ has fewer than $2^h$ nodes. It was checked locally with Lean 4.36.0-rc2, \`--trust=0 --error=hasSorry\`. The graph-theoretic mapping from the path-order recursion to the weakly reachable set remains an explicit paper proof, not a fully formalized theorem.
+\`PathFamilyBinaryTree55.lean\` kernel-checks the auxiliary combinatorial lemma that a binary tree of height $h$ has fewer than $2^h$ nodes. It was checked locally with Lean 4.36.0-rc2, \`--trust=0 --error=hasSorry\`; \`#print axioms\` reports only the standard \`propext\` and \`Quot.sound\`. The graph-theoretic mapping from the path-order recursion to the weakly reachable set remains an explicit paper proof, not a fully formalized theorem.
 
 The push-only workflow \`.github/workflows/agent55-path-family.yml\` runs the exhaustive checker on pushes to \`ci/agent55\`. The run must be matched by exact \`head_sha\`; a queued run is not a pass.
