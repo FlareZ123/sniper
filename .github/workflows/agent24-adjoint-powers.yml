@@ -1,0 +1,30 @@
+name: Agent24 exact adjoint powers algebra
+on:
+  push:
+    branches: [ci/agent24]
+    paths:
+      - '.github/workflows/agent24-adjoint-powers.yml'
+      - 'agents/agent24/tests/AdjointPowers24.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            agents/agent24/tests/AdjointPowers24.lean
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Verify exact algebra and independently replay kernel
+        shell: bash
+        working-directory: agents/agent24/tests
+        run: |
+          set -euo pipefail
+          test "$(git hash-object AdjointPowers24.lean)" = da0115777ce3739f73dd6798418d0087e27c8c16
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o AdjointPowers24.olean AdjointPowers24.lean | tee adjoint24.log
+          test "$(grep -c "^'AdjointPowers24\." adjoint24.log)" = 6
+          ! grep -q sorryAx adjoint24.log
+          LEAN_PATH="$PWD" leanchecker --verbose AdjointPowers24
