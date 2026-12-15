@@ -1,4 +1,4 @@
-name: Agent 78 exact minimal-conflict Lean replay
+name: Agent 78 exact Lean theorem replays
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
       - ci/agent78
     paths:
       - 'problems/priority-queue-layout-density-conflicts/sims/MinimalConflict78.lean'
+      - 'problems/priority-queue-layout-density-conflicts/sims/BExtensionHardness78.lean'
       - 'scripts/test_agent78_minimal_conflict.py'
       - '.github/actions/setup-pinned-lean/action.yml'
       - '.github/workflows/agent78-minimal-conflict.yml'
@@ -24,9 +25,10 @@ jobs:
           sparse-checkout: |
             /.github/actions/setup-pinned-lean
             /problems/priority-queue-layout-density-conflicts/sims/MinimalConflict78.lean
+            /problems/priority-queue-layout-density-conflicts/sims/BExtensionHardness78.lean
             /scripts/test_agent78_minimal_conflict.py
           sparse-checkout-cone-mode: false
       - name: Install checksum-pinned Lean 4.36.0-rc2
         uses: ./.github/actions/setup-pinned-lean
-      - name: Kernel-check exact shortest-conflict theorem bundle
+      - name: Kernel-check both exact theorem bundles
         run: python3 scripts/test_agent78_minimal_conflict.py
