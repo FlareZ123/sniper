@@ -61,6 +61,8 @@ def check_prime_witnesses():
         assert is_prime(D)
         assert u*u + D*v*v == 2**13
         assert D % 8 == 7
+        sector = tuple(1 if pow((-D) % p, (p - 1) // 2, p) == 1 else -1 for p in (3, 11))
+        assert sector == ((1, 1) if D == 167 else (-1, 1))
     # h_D divides 11 by the norm rows. It is not 1: a t=1 row would
     # require u^2 + D*v^2 = 8, impossible for D>7. Thus h_D=11.
     assert all(D > 7 for D, _, _ in witnesses)
