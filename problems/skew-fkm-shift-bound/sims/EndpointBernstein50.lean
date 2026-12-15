@@ -29,6 +29,28 @@ theorem endpointFactor_linear_nonneg (C s : Nat) (_h : s ≤ C) :
     0 ≤ (endpointFactor C s).2 := by
   simp [endpointFactor]
 
+
+theorem endpointFactor_ratio_bound (C s : Nat) (h : s ≤ C) :
+    (Int.ofNat (C + 1)) * (endpointFactor C s).2 ≤
+      (Int.ofNat C) * (endpointFactor C s).1 := by
+  have hNat : C + 1 - s = C - s + 1 := by omega
+  have hcast : Int.ofNat (C + 1 - s) = Int.ofNat (C - s) + 1 := by
+    rw [hNat, Int.ofNat_eq_natCast, Int.natCast_add]
+    rfl
+  have hle : Int.ofNat (C - s) ≤ Int.ofNat C := by
+    apply Int.ofNat_le.mpr
+    omega
+  change (Int.ofNat (C + 1)) * Int.ofNat (C - s) ≤
+    Int.ofNat C * Int.ofNat (C + 1 - s)
+  rw [hcast]
+  rw [Int.ofNat_eq_natCast, Int.natCast_add]
+  calc
+    (Int.ofNat C + 1) * Int.ofNat (C - s) =
+        Int.ofNat C * Int.ofNat (C - s) + Int.ofNat (C - s) := by simp [Int.add_mul]
+    _ ≤ Int.ofNat C * Int.ofNat (C - s) + Int.ofNat C :=
+        Int.add_le_add_left hle _
+    _ = Int.ofNat C * (Int.ofNat (C - s) + 1) := by simp [Int.mul_add]
+
 theorem wordCoeffs_nonneg : ∀ (xs : List (Int × Int)), AllNonneg xs → ∀ k,
     0 ≤ wordCoeffs xs k := by
   intro xs
