@@ -91,7 +91,9 @@ def inspect_window(ps, hs):
         ancestry(y)
 
     core = [u for u in range(n) if u not in forced]
-    d_targets = {v for v in core if hs[v] % 3 == 0}
+    d_targets = sorted(v for v in core if hs[v] % 3 == 0)
+    d_pos = {v: i for i, v in enumerate(d_targets)}
+    d_block = [[0] * len(d_targets) for _ in d_targets]
     checked = d_checked = 0
     for u in core:
         row_sign = 1 if ps[u] % 3 == 1 else -1
@@ -112,13 +114,39 @@ def inspect_window(ps, hs):
                     expected += 1 if gap % 3 == 0 else -1
             transformed = row_sign * total * col_sign
             assert transformed == expected, (ps, hs, u, v, transformed, expected)
-            if v in d_targets:
+            if u in d_pos and v in d_pos:
+                d_block[d_pos[u]][d_pos[v]] = total
+            if v in d_pos:
                 assert transformed >= 0, (ps, hs, u, v, transformed)
                 if u == v:
                     assert transformed >= 1, (ps, hs, u, transformed)
                 d_checked += 1
             checked += 1
-    return len(cycles), checked, d_checked
+    return len(cycles), checked, d_checked, d_targets, d_block
+
+
+def determinant_3x3(a):
+    return (
+        a[0][0] * (a[1][1] * a[2][2] - a[1][2] * a[2][1])
+        - a[0][1] * (a[1][0] * a[2][2] - a[1][2] * a[2][0])
+        + a[0][2] * (a[1][0] * a[2][1] - a[1][1] * a[2][0])
+    )
+
+
+def negative_minor_witness():
+    ps = [p for p in primes_upto(673) if 193 <= p <= 673]
+    hs = []
+    for p in ps:
+        d = order2(p)
+        hs.append(2 * d // gcd(2, d))
+    _, _, _, d_targets, d_block = inspect_window(ps, hs)
+    orders = dict(zip(ps, hs))
+    assert {p: orders[p] for p in (193, 337, 673)} == {193: 96, 337: 42, 673: 48}
+    selected = [d_targets.index(ps.index(p)) for p in (193, 337, 673)]
+    minor = [[d_block[i][j] for j in selected] for i in selected]
+    assert minor == [[1, 0, 1], [0, 1, 1], [1, 1, 1]], minor
+    assert determinant_3x3(minor) == -1
+    return minor
 
 
 def main():
@@ -130,7 +158,7 @@ def main():
     windows = cycle_count = entry_checks = column_checks = 0
     for length in range(3, 25):
         for start in range(0, len(ps) - length + 1):
-            c, k, d = inspect_window(ps[start:start+length], hs[start:start+length])
+            c, k, d, _, _ = inspect_window(ps[start:start+length], hs[start:start+length])
             windows += 1
             cycle_count += c
             entry_checks += k

@@ -64,7 +64,7 @@ After its exact integer forest contraction to \(K\), let \(D=\{v\in B:3\mid h_v\
 \[
 (SK S)_{uv}=A_{uv}+\#\{y\in F:\rho(y)=u,\ y\to v\},
 \]
-so it is entrywise nonnegative with diagonal at least one. More generally, every transformed entry is the number of exits with gap divisible by 3 minus the number with gap not divisible by 3. For \(E=B\setminus D\), the negative terms correspond exactly to exit multipliers not divisible by 3. This is a new author-level partial theorem, not a determinant-one proof. [Derivation and scope](im-results/wheel-forest-and-shift-agent92.md); [Lean kernel checks](sims/PrimeBlockMod3Sign92.lean); [exact prime-window regression](sims/mod3_sign_coherence92.py) (3,993 windows; 155,308 general contracted-entry checks and 137,185 D-column checks).
+so it is entrywise nonnegative with diagonal at least one. More generally, every transformed entry is the number of exits with gap divisible by 3 minus the number with gap not divisible by 3. For \(E=B\setminus D\), the negative terms correspond exactly to exit multipliers not divisible by 3. This is a new author-level partial theorem, not a determinant-one proof. Entrywise positivity does not imply positive principal minors: the exact window [193,673] contains a D-block principal minor on 193,337,673 equal to [[1,0,1],[0,1,1],[1,1,1]], of determinant −1. The D-block is therefore not a P-matrix in general. [Derivation and scope](im-results/wheel-forest-and-shift-agent92.md); [Lean kernel checks](sims/PrimeBlockMod3Sign92.lean); [exact prime-window regression](sims/mod3_sign_coherence92.py) (3,993 windows; 155,308 general contracted-entry checks and 137,185 D-column checks).
 
 
 ## Third-layer SCC cancellation and order-specific pruning (Agent115)

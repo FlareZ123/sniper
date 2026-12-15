@@ -82,6 +82,26 @@ For the complementary targets \(E=B\setminus D=\{v\in B:3\nmid h_v\}\), negative
 
 The proof uses only the existing exact forest contraction, the mod-3 residue switch, and integer path signs. The Lean file formalizes the multiplier bound \(k\in\{1,2\}\), the resulting forced-edge residue switch, the implication \(3\mid h_v\mid p_v-1\Rightarrow p_v\equiv1\pmod3\), two-color path parity, even-cycle parity, and exact signed-exit/path-sum identities. It does not formalize the unique-predecessor/SCC determinant argument or the original determinant conjecture. Strict Lean checking succeeds; the printed dependencies include only the standard `propext`, `Quot.sound`, and `Classical.choice` axioms (the latter used by `omega` in the natural-number arithmetic lemmas), with no project-specific axioms or admitted proofs. The independent small-window checker is finite validation only.
 
+### Control example: the D-block is not a P-matrix
+
+The nonnegative-column theorem cannot be strengthened to total nonnegativity or positivity of every principal minor. In the valid consecutive-prime window \([193,673]\), \(W=480\), the exact effective orders are
+\[
+h_{193}=96,\qquad h_{337}=42,\qquad h_{673}=48,
+\]
+with multiplicative orders \(96,21,48\), respectively. All three vertices belong to \(D\), since their effective orders are divisible by 3. The four direct edges are
+\[
+193\to673\ (48\mid480),\quad
+337\to673\ (48\mid336),\quad
+673\to193\ (96\mid480),\quad
+673\to337\ (42\mid336),
+\]
+and neither direction between 193 and 337 is present (\(96\nmid144\), \(42\nmid144\)). The exact forest contraction adds no further contribution to these nine selected entries. Hence the principal submatrix of the full contracted \(D\)-block on \(193,337,673\) is
+\[
+\begin{pmatrix}1&0&1\\0&1&1\\1&1&1\end{pmatrix},
+\qquad \det=-1.
+\]
+The Python regression reconstructs the full 79-prime window and checks this principal minor from the actual contracted matrix. This is **not** a counterexample to the original determinant conjecture; it rules out the tempting stronger claim that the nonnegative \(D\)-block is a P-matrix / totally nonnegative. Any determinant-one proof must use additional structure beyond columnwise signs.
+
 ## Exact counterexamples to strengthened statements
 
 All ranks below are zero-based. The first is a shifted triangular block, not a literal one; the other windows also are not literal blocks.
