@@ -1,0 +1,17 @@
+name: Agent91 C7 completed-domain manifest
+on:
+  push:
+    branches: [ci/agent91]
+    paths:
+      - '.github/workflows/agent91-c7-manifest.yml'
+permissions:
+  contents: read
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd problems/wiesner-medial-magma-matching/sims
+          python replay_rankfirst_c8_residual_agent91.py --manifest-only
+          python replay_rankfirst_c7_residual_agent91.py --manifest-only
