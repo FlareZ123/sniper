@@ -1,0 +1,37 @@
+name: Agent91 C6 degree-only exact pilot
+on:
+  push:
+    branches: [ci/agent91]
+    paths:
+      - '.github/workflows/agent91-rank-degree-c6.yml'
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Pin source and regenerate census
+        working-directory: problems/wiesner-medial-magma-matching/sims
+        run: |
+          test "$(git hash-object rankfirst_degree_agent91.py)" = 6092d162edcdc8019010f4ef395a7ce2f1e2be8b
+          test "$(git hash-object rankstate_degree_agent91.py)" = 655bfe03460dad0e1a01f44331f1087b09e0f219
+          test "$(git hash-object rankfirst_layers_agent91.py)" = 295b58783b0df49c263cb2d063307db8a4474931
+          test "$(git hash-object rankstate_mdd_agent91.py)" = 308927b05fa971159fde6854fc61fcdab1aca760
+          test "$(git hash-object rankfirst91.py)" = 3dc8c3fb881f5b0154d385181f4943730c51968a
+          test "$(git hash-object CheckRankLRAT9.lean)" = 5b35df20fdfb5d457e88c86771504c9face7e35b
+          python census309_agent9.py > /tmp/census309.txt
+      - name: Check targeted C6 certificates
+        working-directory: problems/wiesner-medial-magma-matching/sims
+        run: python replay_rankfirst_degree_agent91.py /tmp/census309.txt /tmp/c6-degree-${{ matrix.shard }}.ledger --excess 6 --shard ${{ matrix.shard }} --shards 7 --indices 1411 322 650 850 1050 1250 1350 --no-cuts --timeout 480 --check-timeout 240
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c6-degree-${{ matrix.shard }}
+          path: /tmp/c6-degree-*
