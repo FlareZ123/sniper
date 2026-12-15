@@ -65,7 +65,7 @@ def build(shape,stage=0,ratio=True,force_t=None):
       x.append(None);p.append(None);A(le(bi,ui));I.append([(li,ai),(bi,ui)])
     fixed.append(fix);h=[]
     for j,(lo,hi) in enumerate(I[i]):
-       h.append(V(f'h{i}{j}'));A(ge(h[-1],0));A(le(h[-1],mx(0,sub(sub(hi,lo),1))))
+       h.append(V(f'hole{i}{j}'));A(ge(h[-1],0));A(le(h[-1],mx(0,sub(sub(hi,lo),1))))
     H.append(h);A(le(add(*h,*[m.length(v) for v in fix]),t))
  A(eq(sub(p[0],x[0]),d));A(gt(x[0],q))
  R=df(sub(r,p[0]),'R');N=df(add(r,R,1),'N');A(ge(R,0));A(le(add(R,d),s))
