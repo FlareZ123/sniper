@@ -1,0 +1,80 @@
+name: Agent 69 rank-eight pair-sum matching cuts
+on:
+  push:
+    branches: [ci/agent69]
+    paths:
+      - '.github/workflows/agent69-rank8-matching.yml'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/matching_support_agent69.py'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/sharp_core_deletion142.cpp'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/sharp_core_shapes58.cpp'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/wang-yang-lu-even-blowup-inversion/sims
+      - name: Install solver
+        run: |
+          set -euxo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libcadical-dev
+      - name: Pin sources, inject matching cuts, and build exact shape census
+        working-directory: problems/wang-yang-lu-even-blowup-inversion/sims
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD:problems/wang-yang-lu-even-blowup-inversion/sims/sharp_core_shapes58.cpp)" = 06c17a1a321868beb6d0910f1ea0948f3f2f069e
+          test "$(git rev-parse HEAD:problems/wang-yang-lu-even-blowup-inversion/sims/sharp_core_deletion142.cpp)" = 65680de80f6d4e45f6b7608cbfd55a8e4439d08c
+          python3 matching_support_agent69.py --source sharp_core_deletion142.cpp --output "$RUNNER_TEMP/sharp_core_matching_agent69.cpp"
+          g++ -O3 -std=c++20 sharp_core_shapes58.cpp -o shapes
+          ./shapes 16 > shapes16.txt
+          echo '961981f3dede3a4efa432b4ce559002d458889f18c9259f429cfdb48534b7fdf  shapes16.txt' | sha256sum -c
+          g++ -O3 -std=c++20 "$RUNNER_TEMP/sharp_core_matching_agent69.cpp" -lcadical -lpthread -o cover
+      - name: Exact matching-constrained necessary-condition search
+        working-directory: problems/wang-yang-lu-even-blowup-inversion/sims
+        run: |
+          set -euxo pipefail
+          mkdir -p order16-matching-output
+          a=$((2*SHARD))
+          b=$((a+1))
+          c=$((400+2*SHARD))
+          d=$((c+1))
+          ./cover shapes16.txt "$a" 16 400 30 10000000 > "order16-matching-output/result-$a.txt" &
+          p=$!
+          ./cover shapes16.txt "$b" 16 400 30 10000000 > "order16-matching-output/result-$b.txt" &
+          q=$!
+          ./cover shapes16.txt "$c" 16 2841 30 10000000 > "order16-matching-output/result-$c.txt" &
+          r=$!
+          ./cover shapes16.txt "$d" 16 2841 30 10000000 > "order16-matching-output/result-$d.txt" &
+          s=$!
+          wait "$p"
+          wait "$q"
+          wait "$r"
+          wait "$s"
+      - name: Summarize
+        if: always()
+        working-directory: problems/wang-yang-lu-even-blowup-inversion/sims
+        run: |
+          if compgen -G 'order16-matching-output/result-*.txt' >/dev/null; then
+            cat order16-matching-output/result-*.txt | sort -n > order16-matching-output/combined.tsv
+            awk '{a[$2]++} END {for(k in a)print "status",k,"count",a[k]}' order16-matching-output/combined.tsv
+            awk '$2!=20{print}' order16-matching-output/combined.tsv
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent69-order16-matching-${{ matrix.shard }}
+          path: problems/wang-yang-lu-even-blowup-inversion/sims/order16-matching-output/
+          if-no-files-found: warn
+          retention-days: 7
