@@ -1,0 +1,46 @@
+name: Sparsity grouping lower bound and independent author replay (Agent 112)
+on:
+  push:
+    branches:
+      - ci/agent112
+    paths:
+      - '.github/workflows/agent112-sparsity-lower.yml'
+      - 'problems/sparse-grouping-ternary/sims/SparsityLower112.lean'
+      - 'problems/sparse-grouping-ternary/sims/TernaryObstruction.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/sparse-grouping-ternary/sims/SparsityLower112.lean
+            /problems/sparse-grouping-ternary/sims/TernaryObstruction.lean
+          sparse-checkout-cone-mode: false
+      - name: Check literal source blobs
+        run: |
+          test "$(git hash-object 'problems/sparse-grouping-ternary/sims/SparsityLower112.lean')" = '40ed0a08dc22df7ca8c8b0e7a317127ca536a04c'
+          test "$(git hash-object 'problems/sparse-grouping-ternary/sims/TernaryObstruction.lean')" = 'a72bf0d0bca6d4b255f2cb59c8c1e7940d03053e'
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict elaboration and independent kernel replay
+        working-directory: problems/sparse-grouping-ternary/sims
+        run: |
+          lean --version
+          export LEAN_PATH="$PWD"
+          for file in SparsityLower112 TernaryObstruction; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$file.olean" "$file.lean"
+            leanchecker --verbose "$file"
+          done
