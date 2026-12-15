@@ -725,3 +725,8 @@ Proof and order-25 consequences are committed in problems/dual-server-nordhaus-g
 A diagnostic CI branch ci/agent60 was created for the n=25 adaptation of the A75 twelve-target Farkas frontier. It contains order25-agent60/verify25_final_agent60.py, copied order27 cost code and A75 certificate data, plus a push-filtered workflow. Its last observed run ID was 49458883988 (status was queued at last check); do not claim success until its head_sha is matched and logs/status checked. A separate earlier Lean workflow run was 49455672735. No prohibited Actions write operations were used.
 
 Next: (1) recover exact Actions run status/head_sha and repair any verifier mismatch (notably ensure the W-only candidate columns use 7 rather than 8); (2) adapt A81 b=6 profile/completion verifier to residual order 22 (filter n=26 profiles and decrement final region capacity); (3) verify whether the A75 endpoint incidence inequalities strengthen with 19 rather than 20 candidates; (4) investigate the exceptional small-domination profiles and coordinate the b≤5 dependency. Do not duplicate the order-26 exclusions.
+
+
+### Lean formalization checkpoint
+
+Added `problems/dual-server-nordhaus-gaddnum/sims/order25-agent60/farkas_transport_agent60.lean`, formalizing the generic Farkas certificate preservation lemma under candidate-column deletion and RHS tightening. Added push-filtered workflow `.github/workflows/order25-farkas-transport-agent60.yml` on `ci/agent60`. Its compilation run must be matched by exact `head_sha` and checked before marking the Lean theorem CI-verified.
