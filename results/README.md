@@ -2,6 +2,8 @@
 
 ## New established partial theorem: affine edge-sum 2-torsion obstruction
 
+- **Sign-changing-cut lobe structure (author-level, unreviewed; no complete solution counted):** For every 1<alpha<beta<2, the signed-cut forcing Q has at most one zero, and the Wronskian quotient gives at most two zeros per cosine cell except one possible three-zero cell. The cut tail is eventually positive; sufficiently late negative-cosine lobes have unique minima m_n that strictly increase to infinity, so occupied tail lobes form an initial segment with at most one terminal double-zero lobe. Lean checks the pointwise kernel positivity and algebraic Wronskian identity; differentiation under the integral and Rolle remain analytic. See the [CDH problem synthesis](../problems/chaudhary-diethelm-hashemishahraki-first-zeros/README.md) and [full derivation](../problems/chaudhary-diethelm-hashemishahraki-first-zeros/im-results/signed-cut-lobe-oscillation-agent69.md).
+
 For odd q ≡ 5 (mod 8), no finite abelian group of order q²(q−1)/2 admits a bijective pair-sum labeling of q disjoint copies of K_q. The obstruction is method-specific: it rules out the transversal affine-block edge-labeling mechanism, not the existence of symmetric-unitary orthogonal bases. Proof: [problem-level theorem](../problems/symmetric-unitary-orthogonal-bases/results/affine-edge-sum-2torsion-obstruction.md).
 
 An external Lean project reports additional constructions in dimensions 69 and 73 and a 9^d gluing theorem. These remain external claims pending independent review and are not counted as internally verified results.
