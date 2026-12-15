@@ -1,0 +1,46 @@
+name: Agent 98 literal rainbow compression Lean replay
+
+on:
+  push:
+    branches:
+      - ci/agent98
+    paths:
+      - 'problems/tian-wu-rainbow-stability/sims/RainbowCompression98.lean.gz'
+      - '.github/workflows/agent98-rainbow-compression.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: problems/tian-wu-rainbow-stability
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Exact source and all-order independent kernel proof
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/tian-wu-rainbow-stability/sims/RainbowCompression98.lean.gz)" = be92f939803a23b9700d1ea6fb439836eddfd2a5
+          gzip -dc problems/tian-wu-rainbow-stability/sims/RainbowCompression98.lean.gz > "$RUNNER_TEMP/RainbowCompression98.lean"
+          test "$(git hash-object "$RUNNER_TEMP/RainbowCompression98.lean")" = f73e9edb119f81e13da56995d6963f8d8dfeff8e
+          cd "$RUNNER_TEMP"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o RainbowCompression98.olean RainbowCompression98.lean | tee rainbow98.log
+          test "$(grep -c "^'RainbowCompression98\." rainbow98.log)" -eq 8
+          ! grep -Eq 'sorryAx|ofReduceBool|admit' rainbow98.log
+          python3 -c 'import re; s=open("rainbow98.log").read(); assert all(set(map(str.strip,x.split(","))) <= {"propext","Classical.choice","Quot.sound"} for x in re.findall(r"depends on axioms: \[([^\]]*)\]",s,re.S))'
+          LEAN_PATH="$RUNNER_TEMP" leanchecker RainbowCompression98
