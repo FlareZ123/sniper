@@ -1,0 +1,49 @@
+name: Agent106 fixed-phase quadratic-field certificates
+on:
+  push:
+    branches: ['ci/agent106']
+    paths:
+      - '.github/workflows/agent106-algebraic-audit.yml'
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/OverlapAlgebraic106-certificates.tar.gz'
+permissions:
+  contents: read
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/ehrenborg-overlapping-321-cycles/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact series and rational Catalan substitutions
+        working-directory: problems/ehrenborg-overlapping-321-cycles/sims
+        run: |
+          printf '%s  %s\n' '0fc0c3133e103de518c3a48269fd84ee7350eeb68d7290e0af598f643342fcce' 'OverlapAlgebraic106-certificates.tar.gz' | sha256sum --check
+          tar -xzf 'OverlapAlgebraic106-certificates.tar.gz'
+          python3 -m pip install sympy==1.14.0
+          python3 -u phase_algebraic106.py
+          python3 -u phase_symbolic106.py 3
+          python3 -c 'from phase_symbolic106 import verify_coefficients; [verify_coefficients(m,f) for m in range(1,4) for f in (False,True)]'
+      - name: Install pinned Lean
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check first-downcrossing decomposition
+        working-directory: problems/ehrenborg-overlapping-321-cycles/sims
+        run: |
+          set -o pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -o OverlapAlgebraic106.olean OverlapAlgebraic106.lean | tee "$RUNNER_TEMP/axioms.txt"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/axioms.txt")" -eq 9
+          python3 -c 'import re,sys; p=open(sys.argv[1]).read(); assert all(set(x.split(", ")) <= {"propext","Classical.choice","Quot.sound"} for x in re.findall(r"depends on axioms: \[([^\]]*)\]",p))' "$RUNNER_TEMP/axioms.txt"
+          LEAN_PATH="$PWD" leanchecker OverlapAlgebraic106
