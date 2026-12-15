@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: agent63-rowcore-common-reserve-\${{ github.ref }}
+  group: agent63-rowcore-common-reserve
   cancel-in-progress: false
 
 jobs:
