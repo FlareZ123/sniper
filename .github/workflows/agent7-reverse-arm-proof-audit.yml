@@ -5,6 +5,7 @@ on:
       - ci/agent50
     paths:
       - problems/forest-quiver-zeta-residues/sims/agent7_composite_norm_audit.py
+      - problems/forest-quiver-zeta-residues/sims/forest_reverse_norm75.py.gz
       - problems/forest-quiver-zeta-residues/sims/verify_reverse_norm79.py
       - problems/forest-quiver-zeta-residues/sims/ForestReverseNorm75.lean
       - problems/forest-quiver-zeta-residues/sims/ForestReverseAdjacent75.lean
