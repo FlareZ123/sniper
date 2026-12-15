@@ -1,0 +1,42 @@
+name: Agent 116 asymmetric balance and exact cutoff
+on:
+  push:
+    branches:
+      - ci/agent116
+    paths:
+      - problems/long-cycle-eulerian-interlacing/sims/asymmetric_balance116.py
+      - problems/long-cycle-eulerian-interlacing/formal/AdditiveCutoff116.lean
+      - .github/workflows/agent116-asymmetric-cutoff.yml
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay exact orientation balance and transposition boundaries
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/long-cycle-eulerian-interlacing/sims/asymmetric_balance116.py')" = 63cb8cd790c6883416c79f027b99f11b9f2071ce
+          python3 'problems/long-cycle-eulerian-interlacing/sims/asymmetric_balance116.py'
+      - name: Install pinned official Lean distribution
+        env:
+          LEAN_VERSION: 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay scoped rational certificates
+        run: |
+          set -euo pipefail
+          lean --version
+          test "$(git hash-object 'problems/long-cycle-eulerian-interlacing/formal/AdditiveCutoff116.lean')" = 435a737fc85b183edb68c250eb47d1a68abd4c3e
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/long-cycle-eulerian-interlacing/formal/AdditiveCutoff116.lean'
