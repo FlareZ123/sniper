@@ -1,0 +1,29 @@
+name: Agent 8 principal-kernel face replay
+on:
+  push:
+    branches: [ci/agent8]
+    paths:
+      - 'problems/q-polynomial-equitable-partitions/sims/PrincipalKernel56Families8.py'
+      - 'problems/q-polynomial-equitable-partitions/sims/PrincipalKernel56Faces8.cpp'
+      - '.github/workflows/agent8-principal56.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/q-polynomial-equitable-partitions/sims/PrincipalKernel56Families8.py
+            problems/q-polynomial-equitable-partitions/sims/PrincipalKernel56Faces8.cpp
+          sparse-checkout-cone-mode: false
+      - run: |
+          cd problems/q-polynomial-equitable-partitions/sims
+          g++ -O3 -std=c++17 PrincipalKernel56Faces8.cpp -o /tmp/faces8
+          set -o pipefail
+          python3 PrincipalKernel56Families8.py 5 | /tmp/faces8 | tee /tmp/support5.txt
+          grep -Fx 'TOTAL 13617 sat=0 unsat=13617 visits=1020 leaves=0' /tmp/support5.txt
+          python3 PrincipalKernel56Families8.py 6 | /tmp/faces8 | tee /tmp/support6.txt
+          grep -Fx 'TOTAL 14742 sat=0 unsat=14742 visits=7 leaves=0' /tmp/support6.txt
