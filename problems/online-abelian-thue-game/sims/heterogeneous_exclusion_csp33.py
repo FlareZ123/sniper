@@ -18,13 +18,22 @@ def runs(w,F):
         rg.append(len(rr)-1)
     return tuple(tuple(r) for r in rr),tuple(rg)
 
+def canonical_palette_word(w):
+    seen={}; out=[]
+    for c in w:
+        if c not in seen: seen[c]=len(seen)
+        out.append(seen[c])
+    return tuple(out)
+
 @lru_cache(None)
-def survive(w,P,h):
+def survive_canonical(w,q,h):
     if not safe(w): return False
     if h==0: return True
-    return all(any(survive(insert(w,g,c),P,h-1)
-                   for c in range(P.bit_length()) if P>>c&1)
-               for g in range(len(w)+1))
+    return all(any(survive_canonical(canonical_palette_word(insert(w,g,c)),q,h-1)
+                   for c in range(q)) for g in range(len(w)+1))
+
+def survive(w,P,h):
+    return survive_canonical(canonical_palette_word(w),P.bit_count(),h)
 
 @lru_cache(None)
 def frozen_square(w,F):
@@ -118,6 +127,19 @@ def csp_exclusions(w,q,F,h,selected_gap):
                    for c,a,b in opts) for opts in cuts)
     return palettes
 
+
+def uniform_cover(w,q,h):
+    out=0; full=(1<<q)-1
+    for F in range(1,full):
+        if not any(F>>c&1 for c in w): continue
+        rr,rg=runs(w,F); P=full^F
+        if not all(survive(r,P,h-1) for r in rr): continue
+        cuts=cut_constraints(w,F,rg,h)
+        if any(all(P>>c&1 for c,a,b in opts) for opts in cuts): continue
+        for g,i in enumerate(rg):
+            if survive(rr[i],P,h): out|=1<<g
+    return out
+
 def brute_exists(w,q,F,h,gap):
     rr,rg=runs(w,F); A=((1<<q)-1)&~F; selected=rg[gap]
     choices=[]
@@ -170,5 +192,19 @@ def verify():
             generated+=1
         print(f'PASS generated all-gap CSP certificates for q={q}, h={h}, word={"".join(map(str,w))}')
     print(f'PASS {generated} generated per-gap certificates; frozen-square reachability excluded')
+
+    w=tuple(map(int,'142123134102')); q=5; h=2
+    assert safe(w) and uniform_cover(w,q,h)==0
+    for g in (0,9,12):
+        cert=None
+        for F in range(1,(1<<q)-1):
+            if not any(F>>c&1 for c in w): continue
+            P=csp_exclusions(w,q,F,h,g)
+            if P is not None: cert=(F,P); break
+        assert cert is not None
+        F,P=cert
+        assert not reachable(w,F,P,h)
+    print('PASS new q=5, h=2 strictness witness 142123134102: uniform cover 0/13 gaps; heterogeneous cover at least 3 gaps')
+
 
 if __name__=='__main__': verify()
