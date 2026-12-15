@@ -1,4 +1,4 @@
-name: Agent37 two-stage Gaussian N8 certificate
+name: Agent37 two-stage Gaussian N8-N9 certificate
 on:
   push:
     branches: [ci/agent37]
