@@ -1,0 +1,33 @@
+name: Agent41 guarded diameter review checkpoint
+on:
+  push:
+    branches: [ci/agent41]
+    paths: ['.github/workflows/agent41-quad-diameter-checkpoint.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent41'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '9cbabaf7560d0d751c8f78897078bd9d202d89c2'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay exact prepared data using unchanged canonical publisher
+        env:
+          PREPARED: '2c6582a025a6bb0b7697c83435a84360a6b87362'
+          AGENT: agent41
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent41-d10-20261215T144330680Z-gpt62-proof-verification
+          CLAIMED_AT: '2026-12-15T14:43:30.680Z'
+          REPLAY_INDEXES: '[]'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/triangle-equal-diameter-quadrilaterals/im-results/equal-diameter-agent142.md":"e99a8c0a032e11fe9791b8aec448354278aeb333"}'
+        run: python3 scripts/publish_research_checkpoint.py
