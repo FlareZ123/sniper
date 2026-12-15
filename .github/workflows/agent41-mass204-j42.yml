@@ -1,0 +1,24 @@
+name: Agent 41 mass204 J42 rechart
+on:
+  push:
+    branches:
+      - ci/agent41
+    paths:
+      - 'problems/affine-partition-singletons/sims/verify_j42_low_excess_agent41.py'
+      - 'problems/affine-partition-singletons/im-results/seventeen-204-j42-low-excess-bridge-agent41.md'
+      - '.github/workflows/agent41-mass204-j42.yml'
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact heavy profile, rechart and energy bounds
+        run: python -B problems/affine-partition-singletons/sims/verify_j42_low_excess_agent41.py

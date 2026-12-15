@@ -1,6 +1,6 @@
 # Lander's conjecture for abelian difference sets
 
-**Status: Open for research.** This dossier records the exact conjecture, the current verified literature boundary, and a new conditional reduction. No complete solution is claimed.
+**Status: Open for research.** This dossier records the exact conjecture, conditional reductions, and author-derived complete nonexistence certificates for 28 distinct parameter triples (44 previously undecided rows of the GSI tables). The general conjecture remains open.
 
 ## Original statement
 
@@ -41,12 +41,24 @@ This quotient equation is the natural input for local character methods. It pres
 
 A conditional strengthening of the local character comparison is developed in [the new reduction note](im-results/agent26-single-prime-local-reduction.md). It shows that, under an explicit exponent-gap and self-conjugacy hypothesis, a putative difference set must have square order (n). This is a partial reduction only; it does not settle the square-order residual case or Lander's conjecture.
 
+## Complete parameter exclusion (A92; independent review and priority pending)
+
+**Theorem.** No (2160,255,30) difference set exists in any finite abelian group. See [the trace-energy proof](im-results/agent92-trace-energy-exclusion-2160.md). This closes the concrete GSI computationally undecided C2 x C1080 target identified by A26, as well as all other abelian groups of this order. The proof projects onto C2 x H x C5 with H of order 27 and kernel 8. Self-conjugacy and parity lock the two slice Fourier phases, yielding disjoint spectral supports. Row congruence modulo 5 and marginal norm 9 force means <=3, with any mean-3 row unique among rows of mean >=2. Trace energy 36 and modulo-5 augmentation require six double-high rows in a single slice, but marginal square sums permit at most four. The proof covers every Sylow-3 type without computation, class group assumptions or GRH.
+
+The cyclic case was claimed in Franklin–Sam (2006); [GSI-R-0020](https://generalised.si/research/open-cyclic-difference-sets), 6 Dec 2026, reports the C108/C270 exclusions and expressly does not claim the noncyclic parameter cases in that paper. The group-wide scope above may be stronger, but GSI's later mass exclusion data and earlier literature need a per-row priority review. Classical Ma-type divisibility is not claimed new. No new verified-original count, and no claim that general Lander is settled.
+
+## General quotient trace-residue obstruction (A92; review and priority pending)
+
+[Complete theorem, proof and applications](im-results/agent92-quotient-trace-residue.md). If q is prime, Q=q^b>=q with Q^2|n, v=qLd, gcd(q,d)=1 and q^j=-1 mod d, put N=n/Q^2, M=floor(L/Q), B=lambda(L-1). A difference set in ANY abelian group of order v implies nonnegative integers P,K satisfying N<=P, K<=P<=MK, P=K mod 2, Q^2 P-QK<=B, K<=min(floor(k/Q),Mqd), K^2=N mod q. For Q<=L<2Q, P=K and the interval [N,floor(B/(Q(Q-1)))] must contain a square-root residue of N mod q. This strengthens the earlier (2160,255,30) proof: q=Q=5, L=8,d=54 forces K=9 or 10, neither squaring to 9 mod 5.
+
+The [complete exact certificates](sims/trace_residue_certificates.csv) exclude 24 cyclic-table rows and 20 noncyclic-table rows (28 distinct parameter triples) marked undecided at pinned GSI commit d7001c09e4338dbc0a6bdd17ab924379681339c3. Every exclusion covers all abelian groups of its order. Of 44 rows, 31 use the binary-residue test, 2 use the multilevel test, and 11 are classical row-constant cases. This is a proved conditional obstruction, not a proof of historical novelty. The [stdlib checker](sims/check_trace_residue.py) verifies the certificates and 4,800 regression instances; push-only CI commit 67de9d7481a2bc1b17b357df893d7e674d8c6c94 also attempts a full replay from the pinned public files. No new verified-original count.
+
 ## Current proof obligations
 
-1. Remove the self-conjugacy condition on prime divisors of (n) other than the common prime (p), or replace it with a weaker condition sufficient to control valuations of the character value.
-2. Handle the square-order residual case (n=m^2) when only one prime of (v) divides (m), and (n\nmid v).
-3. Handle the small exponent-gap regime (\nu_p(v)<3\nu_p(n)/2), as well as (\nu_p(n)\ge\nu_p(v)).
-4. Compare the remaining cases with the 2004 prime-power theorem, the 2010 (p=2,3) classification, Hadamard-specific results, and the 2026 cyclic-quotient theorem before claiming any novelty.
+1. Independently review every step of the complete parameter theorem, including phase locking, the marginal spike lemma, and the trace/augmentation contradiction; assess its full abelian priority.
+2. Independently review the generalized trace-residue proof and assess historical priority per parameter triple. Extend the trace method to higher prime-power quotients and additional marginal constraints.
+3. Remove or weaken self-conjugacy for general Lander, and handle exponent gaps and n not dividing v.
+4. Compare remaining cases with the 2004/2010 prime-power results, Hadamard results, and 2026 quotient theorem.
 
 ## Reproducibility
 

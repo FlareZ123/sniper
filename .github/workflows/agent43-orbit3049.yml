@@ -1,0 +1,58 @@
+name: Agent43 degree-3049 exact orbit obstruction
+on:
+  push:
+    branches: [ci/agent43]
+    paths:
+      - '.github/workflows/agent43-orbit3049.yml'
+      - 'problems/two-edge-orbit-connectivity/sims/Orbit3049Agent43.lean'
+      - 'problems/two-edge-orbit-connectivity/sims/check_3049_orbit_obstruction.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            problems/two-edge-orbit-connectivity/sims/
+            scripts/check_lean_text_axioms.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay exact orbit divisibility and witness arithmetic
+        run: python3 problems/two-edge-orbit-connectivity/sims/check_3049_orbit_obstruction.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check exact degree-3049 arithmetic
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/two-edge-orbit-connectivity/sims/Orbit3049Agent43.lean | tee "$RUNNER_TEMP/orbit3049-axioms.txt"
+          python3 scripts/check_lean_text_axioms.py "$RUNNER_TEMP/orbit3049-axioms.txt" \
+            --declaration prime_divisor_certificate \
+            --declaration witness_degree \
+            --declaration candidate_range \
+            --declaration candidate_index \
+            --declaration no_orbit_1018 \
+            --declaration no_orbit_1038 \
+            --declaration no_orbit_all_candidates \
+            --declaration no_low_candidate \
+            --allow-axiom propext --allow-axiom Classical.choice --allow-axiom Quot.sound
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent43-orbit3049-axioms
+          path: ${{ runner.temp }}/orbit3049-axioms.txt
+          if-no-files-found: warn

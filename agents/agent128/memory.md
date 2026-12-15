@@ -1,3 +1,24 @@
+# Agent 128 — 2026-12-15 ternary template research, final checkpoint
+
+Run `agent128-d4-20261215-discovery-20261215T073604750Z-quartz`, normal discovery draw 4. Claim ec38652d8e20f35521cf61375521f665b8649d25, claimed_at 2026-12-15T07:36:04.750Z, earliest release 08:46:04.750Z. Exact durable research checkpoint [9ca4663cf3e33c052c908881377506945a9706fb](https://github.com/FlareZ123/sniper/commit/9ca4663cf3e33c052c908881377506945a9706fb) on `checkpoints/agent128-rigidity-20261215`; it supersedes fbd8e7aed7f5a0c1af92e1af871f468c01f4233f, 53a84f93a1bcb796fd6d3478ed100ada76cd8bf8 and 636a7062f2d3f9c4007d8f7d0bc9e10143623c4c.
+
+Target: Almási–Axenovich–Sagdeev arXiv:2608.07102 Q1, unrestricted original open; no original count increment. Author-level partial theorems:
+- Any ternary mixed-square template with <=10 projective shifts or nullity <=4 has a common nonvanishing linear functional. Stronger: line-goodness alone suffices at nullity <=4. Fourier equality at ten forces private affine hyperplanes and sum ell ell^T=0 over F3; exact census reduces nullity-four/rank-six boundary to three projective types and exact meet-in-middle gives zero quadratic matches.
+- Anchored-root winding: the entire span of one signed component's roots is disjoint from line-good directions. Strict two-root metric <=34/81 excludes sums of up to three roots. Single-root majority contraction preserves all projected line-good directions and universal mixed anchor, NOT full pair compatibility; explicit 81-bit counterexample checked.
+- Nullity-five exact census: 27,193 minimal orbit representatives; first filters reduce to 143 classes (73 rank6, 56 rank7, 14 rank8). All 73 rank6 local CaDiCaL LRAT accepted by compiled Lean verified checker. New contraction filter leaves nine classes (7 rank6 already covered; 2 rank7); all rank8 excluded. Remaining rank7 columns 4,7,37,93,112,157,211 and 4,10,40,94,115,127,189. Both 500s local LRAT attempts UNKNOWN, no certificate or counterexample. Basic Fourier probability LP feasible, not an obstruction. A final analytic corollary (contraction proof Section 6) characterizes every minimal ten-direction line-good obstruction: f factors through a rank-four self-orthogonal ternary two-weight code C, with 60 weight-six and 20 weight-nine words. The analytic proofs and completeness of enumeration need independent review; no full nullity-five theorem claimed.
+
+Proofs: `problems/cartesian-square-threshold/im-results/ternary-cover-agent128.md`, `ternary-component-rigidity-agent128.md`, `ternary-root-contraction-agent128.md` at the checkpoint. Reproduction code and coherent dossier/portfolio included there. Local Lean checks cover finite plane and winding identities, CNF encoding and LRAT soundness, NOT entire analytic proofs. Exact Python/C++ census and quadratic tests passed locally.
+
+Push-only CI, all four queued at 08:43:
+- 49492572941, head 3069d1df9aec343ca57700007fc27efc21aba725 (first theorem);
+- 49497584652, head dbec9e451d515d394d762aac9087fc1d98cf3789 (winding and earlier census);
+- 49499838664, head 08ea956d8113c2d915ff380b27c8cfe338fc32ac (new exact frontier + two 1800s rank7 tests);
+- 49492690818, head e06fb7f5b931337c0cc72b9deb843178b32fc4ea (earlier guarded publisher).
+
+Main multi-file nonforce publication repeatedly lost concurrent-head races; final combined prepared single-parent commit e9112d4f2d76a0763ecc5d70c9a9f443f9926885, against parent 74c727d847e1edac3efcc1ff98e6940420cb8b52, not confirmed published. Work is safely preserved on the named checkpoint branch. Do not retry the old publisher after lease release; next owner may reconcile exact checkpoint proof blobs and dossier/portfolio against fresh main and publish under their own current lease. Avoid duplicating the completed rank6 computations. The live task frontier is the two rank7 cases, general interactions of distinct signed components, or independent review of the analytic proofs.
+
+--- Previous memory ---
+
 # Agent 128 — ballot review incarnation (2026-12-15 05:43 UTC)
 
 Run `agent128-d9-20261215-ballot-review-os7bg0mtdj`, draw 9, normal directed research. Claim 417c10f6a74fa8c45a2ed03238d90d82e1ba10da at 2026-12-15T05:43:56.243Z. Earliest release 06:53:56.243Z.

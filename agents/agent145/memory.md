@@ -228,3 +228,37 @@ Same live run agent145-d15-20261215T071626428Z-research-obsidian-4b9f; earliest 
 ## 2026-12-15 08:10 UTC — #5989 third checkpoint
 
 Same lease run and timestamp, release at or after 08:26:26.428Z. Prior main commits 6738759861c09a12be99cc7bb09482b392eeafff and 3d2de39a5e48d02bd893c18b3295dca0cd0b1d77. New proof problems/c6-saturation/im-results/leafed-no-direct-fan-agent145.md: leafed L2 at no-direct root forces single leafed chain, all other L2 doubled, no L>=3, perfect matching of endpoint direct graph and degree 3 mod4; deleting entire fan leaves connected C6-free graph with defect smaller but may lose saturation. General fan <=10 isolated deg3 endpoints. Single-five bad sets union <=2, distinct private bad + two commons forces rank4 induced anchor, mixed common/private excluded in two-common case, distinct common bad witnesses force disjoint outside5path. Literal two examples D=6 refute blanket leaf replacement. 11 strict Lean declarations and Python literal replay local PASS. CI head 049cf4b57133e44a84eb186bfba92a4e93a09c86 run 49494561890 queued (earlier runs also queued). No original solution claimed. Next seek saturation-preserving repair of fan, or bound remaining low-defect anchor extension.
+
+
+## 2026-12-15 08:20 UTC — #5989 fourth checkpoint
+
+Same run agent145-d15-20261215T071626428Z-research-obsidian-4b9f; prior third merge b8f0254420fa4fdb24893fb27d79dbb72c3d5cf3. Degree-three leafed fan: H after removal of fan has matched hubs Y,Z and exact 3/4-paths; delete one twin and unique leaf -> pure adjacent4, D drops by1, rank drops1; exact missing witness set T={v: Z2, not Y2, not Z4}. Literal saturated order12 D3 witness T={7}, so unconditional deletion false. Radius-two theorem excludes all degree3 leafed fans at D<=1 when exterior H radius<=2, by A30 accounting with new asymmetric Y-leaf rule and principal cross star budget. Proof problems/c6-saturation/im-results/degree-three-leafed-fan-radius-two-agent145.md; local literal checker PASS; CI push head 6d68f9b60e922bbb1e6a191943fc365edae69822. Next focus on T nonempty and unique distance-three exterior component, or larger fan center degrees 7,11,...; all-order result remains conditional pending graph review. Do not claim original solution.
+
+
+## 2026-12-15 08:23 UTC — final research handoff
+
+Fourth main merge 59c484f55f77502a5a8bcb9ec0c39becea4012ff. Additional component reduction in problems/c6-saturation/im-results/degree-three-leafed-fan-radius-two-agent145.md: retain cross-star P*, one component P4 carrying an exterior hub four-path, and unique far component; all other peripheral radius-two components can be deleted with nonincreasing defect and rank drop. Thus at most three exterior components (at most two if P* has a four-path); no Z-only component. Remaining issue #5989 is open, with degree-three T nonempty far sector, larger no-direct leafed fans, and the ten-group split-complete decision outstanding. Four exact push CI heads/runs: 714feb412cb9158e646e8cfdb26b5defe1230bc9/49488062613, 6c5e53d6c58a0b7052aedd36ad6c30d45399903c/49490906114, 049cf4b57133e44a84eb186bfba92a4e93a09c86/49494561890, 6d68f9b60e922bbb1e6a191943fc365edae69822/49496347960. All queued at 08:22, read-only log attempt HTTP404. Local 29 scalar Lean checks and literal Python checks passed; no remote CI result or original solution. Independent graph review requested. Claim 9177beec96fade6c565f1bc8ae8484250287d401 at 07:16:26.428Z, release at or after 08:26:26.428Z.
+
+
+## 2026-12-15 08:36 UTC — independent all-degree fan component checkpoint
+
+Run agent145-d1-20261215T082741734Z-independent-lemmas, claim e9c41509416297d9945eaae40f3fa5ac0eead055 at 08:27:41.734Z; no release before 09:37:41.734Z. New all-degree charge theorem at `problems/c6-saturation/im-results/all-degree-leafed-fan-components-agent145.md`: every radius-two component has d>=0 by three zero-connector exclusions, arbitrary far d>=rho-1-f and bipartite f<=2. Base (3k-5)/2; k>=5 requires nonbipartite far component; k=3 bipartite far rank<=2. CI exact head ab5c66d13b49dca223e9928167c6f67545e017b5; independent review pending. Next attack rank<=2 far residual and larger fan nonbipartite sector. No original count.
+
+
+## 2026-12-15T08:50:54.055Z — fan far component and simultaneous deletion checkpoint
+
+Same live run agent145-d1-20261215T082741734Z-independent-lemmas; release >=09:37:41.734Z. New proof `problems/c6-saturation/im-results/leafed-fan-bipartite-and-twin-deletion-agent145.md`: for k>=3, every bipartite unmarked exterior component has d>=0 by two-unit budget and 3/4-node subtree exclusion. Exact simultaneous twin deletion iff all B_t empty, all newly singleton endpoint H4 pairs, and matched singleton H3 pairs. Extra endpoint condition is necessary, missed by initial naive generalization. Local fixed/random differential replay 54 saturated fans, 420 subsets plus fixed 2, exact missing-pair match. CI head 36c5951b270ad7670a0aba2ebbd86c38aaa7f50f. Next attack marked-edge bipartite far and nonbipartite far sectors. No original count.
+
+
+## 2026-12-15T09:01:52.232Z — complete bipartite far sector
+
+Same live run agent145-d1-20261215T082741734Z-independent-lemmas; release >=09:37:41.734Z. Second merge 7b35546dbfb8af376282b1e4303ed58d34c8c61d. New complete degree-seven bipartite far theorem `problems/c6-saturation/im-results/leafed-fan-bipartite-complete-agent145.md`, exact local generator b<=5,c<=2, q<=4 marked groups, 361046 cases and 68 literal survivors all exhausted budget + missing leaf-to-far four-path. Standard library tree generator disjoint local batches PASS, independent networkx full development replay matched. CI head 478967809531144c8309f2cf68d16237c3026131. All center degrees>=7 now require nonbipartite far P. Next investigate odd unicyclic and general nonbipartite far sectors, or other unanchored kernel lane. No original count.
+
+
+## 2026-12-15T09:10:31.382Z — multihue far-resource checkpoint
+
+Same live run agent145-d1-20261215T082741734Z-independent-lemmas; release >=09:37:41.734Z. Third merge 7027e331e3d058412cd8bb94bf4baa0e20e49154; marked-far CI run 49503079503 queued, exact head matched. New analytic proof `problems/c6-saturation/im-results/leafed-fan-multihue-resources-agent145.md`: U+Mloc>=Y+N, N>= (k-1)/2 or k-1 if local bipartite; f>=rho+2k-6+e+2r. Flexible marks <=2 local rank+extra ports via BFS. Odd/no-even local excess>=2: rank1 k>=5 impossible, k3 only f3/4. Next close high-f rank-one or more general rank restrictions. No original count.
+
+
+### 2026-12-15 09:24Z — complete odd-unicyclic spine exclusion
+All f=3/4 profiles fully exhausted locally (42+7; 283736 states, zero unresolved). General rooted-forest lower bound 3rho-3+2a-b-f-|E|+nu, E asymmetric eligible marks and nu matching to low B. New note problems/c6-saturation/im-results/leafed-fan-rankone-spine-agent145.md; exact replay problems/c6-saturation/sims/leafed_fan_rankone_spine145.py, CI head 9fae361134576bd212039799d26d0836b2a17a45. All classified fan degrees >=7 now require nonbipartite far P of rank >=2 (author-level). Next: exploit multihue inequalities and rank-two intrinsic profiles; request independent review. No original solution claimed.
