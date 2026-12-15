@@ -25,6 +25,7 @@ jobs:
             problems/awan-sumset-popularity/sims/ConcaveKernel74.lean
             problems/awan-sumset-popularity/sims/StarGradient74.lean
             problems/awan-sumset-popularity/sims/TipSelector74.lean
+            problems/awan-sumset-popularity/sims/StarExposure74.lean
           sparse-checkout-cone-mode: false
       - name: Install pinned official Lean distribution
         run: |
@@ -78,5 +79,14 @@ jobs:
           lean --trust=0 --error=hasSorry 'problems/awan-sumset-popularity/sims/TipSelector74.lean' | tee "$RUNNER_TEMP/tip-result.txt"
           test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' "$RUNNER_TEMP/tip-result.txt")" -eq 7
           if grep 'depends on axioms:' "$RUNNER_TEMP/tip-result.txt" | grep -Ev '\[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]$'; then
+            exit 1
+          fi
+      - name: Two-join straddling-star exposure verification
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/awan-sumset-popularity/sims/StarExposure74.lean')" = c351cafd03921364ecae5fc25cc4fa85c1bd0133
+          lean --trust=0 --error=hasSorry 'problems/awan-sumset-popularity/sims/StarExposure74.lean' | tee "$RUNNER_TEMP/exposure-result.txt"
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' "$RUNNER_TEMP/exposure-result.txt")" -eq 3
+          if grep 'depends on axioms:' "$RUNNER_TEMP/exposure-result.txt" | grep -Ev '\[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]$'; then
             exit 1
           fi
