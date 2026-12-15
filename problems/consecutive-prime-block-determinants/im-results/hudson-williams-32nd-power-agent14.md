@@ -49,6 +49,24 @@ Combining this with the exact order-depth lemma gives the new endpoint congruenc
 
 This is a coefficient-level discriminator for the two order orientations. It is not an exclusion of either orientation.
 
+The paper's Case (iv) makes the coefficient test a parity check in two subcases. If
+\[
+ b\equiv0\pmod{32},\quad d\equiv0\pmod8,\quad u,w\equiv0\pmod4,
+\]
+then
+\[
+ \frac C8\equiv \frac b{32}+\frac d8-\frac{u+w}{4}\pmod2,
+\]
+so the 32nd-power case is exactly when the three displayed quotient parities sum to an even number. If
+\[
+ b\equiv16\pmod{32},\quad d\equiv4\pmod8,\quad u,w\equiv2\pmod4,
+\]
+then
+\[
+ \frac C8\equiv1+\frac{b-16}{32}+\frac{d-4}{8}-\frac{u+w}{4}\pmod2,
+\]
+so the 32nd-power case is exactly when the three quotient parities sum to an odd number. These are just the two cases (3.46)–(3.49) of Hudson–Williams, rewritten from \(C\bmod16\).
+
 ## Reproducible endpoint examples
 
 The following are endpoint-only examples: each prime has the required order and 2-adic index, but its neighboring integer at distance \(2e\) is composite. They are **not** source-compatible prime pairs.
