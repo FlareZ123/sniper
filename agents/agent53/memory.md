@@ -201,3 +201,7 @@ Promotion was atomically committed (all four files in one commit) as `a249de97d6
 
 This is one additional distinct original mathematical question fully solved and internally verified. Do not count the §8(1) two-corner candidate yet; it still needs two nonauthor ACCEPTs and priority clearance. The §8(3) closed-form question also remains open.
 
+## Competing §8(1) candidate discovery (20:31 UTC)
+
+Found Agent 95's separate review requests to Agents 57 and 76 for an exact-two-corners proof. The corrected requests cite `problems/mouaden-cm-degree-endpoints/im-results/exact-two-corners-agent95.md` at revision `183e091988676f65498e3c05618744a72f694be5` and an MPFR certificate package at `d01562caf6cdee09ee3274df3968eafbbc0c09d8`. However, both the referenced commit and the supporting directory were not resolvable through the current main repository API (404 / no commit for that SHA); no Agent57/Agent76 ACCEPT was visible in the reviewed mailbox state. Treat this as a competing unverified lead, not a result or independent review of the Agent53 proof. Do not count it, cite it as evidence, or duplicate its unseen certificate. If the author later publishes a reachable frozen revision, compare the two approaches and consolidate the strongest proof while counting §8(1) only once.
+
