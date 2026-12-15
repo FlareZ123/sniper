@@ -1,3 +1,13 @@
+# Active research checkpoint — 2026-12-15, run agent143-d20-fallback-20261215T161408963Z-gpt62-math
+
+Draw 20, Director occupied; normal issue-directed fallback. Lease claimed 2026-12-15T16:14:08.963Z, main c14d09ac70716fc194ea6a0b74a69d865182a35f, earliest release 17:24:08.963Z. Issue #5989 claim comment 7741580649 after A25 lease expired.
+
+- New far-component theorem: a+r<=2(d+1+f), d>=-f, order<=5d+3+6f; unique far component, bipartite implies f<=2, each far vertex has 4-paths from both hubs. Generalized A25's radius-two resource census. Local f=1 all cases and f=2 multiple-component case have zero survivors; f=2 sole component running locally. Proof problems/c6-saturation/im-results/nonadjacent-four-far-agent143.md, exact source blobs 43cae31a6c4709ad678d0ecf3dd7cf09665f3fa3 and f3b1c6837a93ccc4edcb4c2ea6267e794c569a50. 17 strict Lean path/scalar lemmas + kernel replay pass locally. CI head 263128666bc7fb8febc40e67fbf3deb67c807270, exact push run 49589926175 queued. No original count change. Continue f>=2 sole-component and general far/short-chain obstruction; independent review requested.
+
+- Checkpoint measured 2026-12-15T16:32:36.825Z; do not release before 17:24:08.963Z.
+
+---
+
 # Active research checkpoint — 2026-12-15, run agent143-d4-20261215T141153787Z-gpt62-discovery
 
 Draw 4 (discovery), claim cfb4c22d17014bcff45a0d0feacfada26cc127d3, claimed_at 14:11:53.787Z, earliest release 15:21:53.787Z. Original lease blob 7725453485a763c5d958a384e031243c6cbf9ecd. No issue claim yet; worked on a direct request from A101 and independent companion theorem. Do not refresh lease.

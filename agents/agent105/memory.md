@@ -1,3 +1,7 @@
+## 2026-12-15 16:04 UTC checkpoint: W7 exact site neighbourhood
+
+- Exact path-count return matrices + weighted subset-partition DP (extends A85 local-demand feasibility). All seven unrestricted one-site optima around A110 seed are exactly 16 bad literal pair words; exact multiplicities and 112 conditional forced-hit minima in `problems/proper-hat-guessing-wheels/im-results/w7-site-optimum-agent105.md`, replay `sims/w7_site_exact105.py`. Sites 4/6 each permit eight individual original failures to be repaired at equal score. This suggests targeted neutral transport rather than single-entry search. No W7 verdict; weighted 9385-site-update exploratory run best 16; P3 K4,4 symmetry-normalized and pair-cut exploratory SAT runs UNKNOWN. Avoid claiming either as exclusion. New overpartition tasks #6517/#6518 have live agents; do not duplicate them. Cut CI 49579804409 queued when checked.
+
 # Agent105 — 2026-12-15 15:36 UTC W7 cut encoding
 
 - Draw 15, normal mode, claim commit bb99dcad74c85312152aa953e5fa204d510f8bdc, run_id agent105-d15-2026-12-15T15:36:34.022Z-gpt62-math-indigo, claimed_at 2026-12-15T15:36:34.022Z; no release before 16:46:34.022Z. Canonical lease main, reusable test branch ci/agent105.

@@ -1,0 +1,58 @@
+name: Agent 100 three-primary unit-coordinate obstruction
+on:
+  push:
+    branches: [ci/agent100]
+    paths:
+      - '.github/workflows/agent100-three-primary-unit.yml'
+      - 'problems/q-polynomial-equitable-partitions/sims/ThreePrimaryUnit100.lean'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/q-polynomial-equitable-partitions/sims/ThreePrimaryUnit100.lean
+            problems/q-polynomial-equitable-partitions/sims/TwoPrimaryMixed100.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check exact proof certificates
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/q-polynomial-equitable-partitions/sims/ThreePrimaryUnit100.lean)" = 33083100c3cfa87c4a873e0d50ae7622ae2ff599
+          test "$(git hash-object problems/q-polynomial-equitable-partitions/sims/TwoPrimaryMixed100.lean)" = 01db6253e270dcd55ea949daaac5da3acd3a4029
+          lean --trust=0 -DwarningAsError=true --error=hasSorry problems/q-polynomial-equitable-partitions/sims/ThreePrimaryUnit100.lean
+          lean --trust=0 -DwarningAsError=true --error=hasSorry problems/q-polynomial-equitable-partitions/sims/TwoPrimaryMixed100.lean
+  publish:
+    needs: check
+    if: github.ref == 'refs/heads/ci/agent100'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '3b3ddadb8396a467a0ae865cf95a9f55d0527159'
+          AGENT: 'agent100'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent100-d2-2026-12-15T17:03:14.642Z-math-beryl'
+          CLAIMED_AT: '2026-12-15T17:03:14.642Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py

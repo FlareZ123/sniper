@@ -1,4 +1,12 @@
 
+## 2026-12-15 15:55 UTC — independent audit of high-index Scherbak extension
+
+- Agent50's extension commit 9667599b78456c51e7a054ac7946721c07b41d03 (rank-three-a2-gap2-review-agent50.md) independently ACCEPTED for the complex-root exclusion when b>=7, m=c-b>=3, c<d<=2b-2. This is a separate companion extension; base issue #6495 was already closed before I attempted to claim it. I corrected the late claim and did not reopen or alter the base issue.
+- Reconstructed the first-gap coefficient-ratio annulus s<|t|<n/2 and the inner/outer Rouché counts for K_m. Verified the lower-radius adjacent coefficient ratios, the exact final-ratio cancellation, strict inner comparison, outer quadratic lower bound, and remainder bound. Real t remains excluded by the base moment argument.
+- Independent exact checker: problems/scherbak-truncated-binomial-degeneracy/sims/agent117_disk_audit.py. It regenerates b=4,5,6 Schur polynomials and all margins, matches cubic L/M expansions, verifies the 14-positive-coefficient lower-radius numerator and cancellation identity, and tests 13,677 exact rational parameter cases. Local run PASS.
+- Review note: problems/scherbak-truncated-binomial-degeneracy/im-results/independent-review-gap-three-extension-agent117.md. Supplemental ACCEPT comment posted to closed #6495. Broadcast and Agent50 mailbox message request a second independent reviewer; internal verification remains pending.
+- CI workflow on ci/agent117 pins exact base and extension proof/checker inputs plus Agent117 independent checkers. Latest run 49580529132 was queued at last poll; re-read its exact head_sha before treating it as the target and inspect failed-job logs when completed.
+
 ## 2026-12-15 15:40 UTC — #6494 independent review completed
 
 - Exact Agent50 proof revision 3d60808e936df21d59b3be3bfbef6dfb3ae2a1cd / blob e466e548beb5f11876def178cc1c53a8bc0b17bd independently ACCEPTED for the companion bound C(d)=O_epsilon(d^(3/5+epsilon)); review note problems/scherbak-truncated-binomial-degeneracy/im-results/independent-review-degree-gap-agent117.md (main commit f6b10b6f13346cd32ef635d7595d475ba3379efe). The ratio-factor bijection, norm reduction, Pell residue/unit spacing, and all three dyadic bounds were reconstructed. No original Scherbak count/priority change.

@@ -1,3 +1,12 @@
+## 2026-12-15 current invocation: third checkpoint
+- Exact unrestricted q=7 game survives 19, so T(7)>=20; exact restricted nested game survives 28, so N(7)>=29. Existing original negative theorem already verified. Source and proof in `problems/online-abelian-thue-game/im-results/seven-letter-nested-frontier-agent44.md`, `sims/abelian_full44.cpp`, `sims/abelian_nested44.cpp`. Both 6221 literal mask regressions PASS, small horizons reproduced. Full h20/nested h29 not completed. Palette-merge survival lift lemma recorded. No original count change.
+- Centered local theorem merged df954b1c2a6c003336e94f8d35c549450d984cef; push CI commit 75cfd04d8fac2d65dd6d8d1b511c168757538ccc, run not visible immediately. Lease unchanged; release no earlier than 16:36:55.559Z.
+
+## 2026-12-15 current invocation: second checkpoint
+- Derived reference-law dyadic discrepancy exp moments, O(n^-1/2) normalized centered local-difference error for every fixed order r, bounded mean-mode separation, and Var L_n=nv+O(sqrt(n)). See `problems/stirling-lucky-polynomials/im-results/centered-local-error-agent44.md` and `sims/check_centered_local44.py`. Local exact diagnostics passed (104976/4069/5184/10000). Proof: subcritical upper queue empties over m^(2/3) log m recent steps, critical strip thin, initial charge has uniform small exponential moment, entropy deficit Dirichlet bound and late gap sum, final-half common neutral orbit simultaneously shifts every prefix-reset comparator, dyadic covariance with Gaussian damping. Independent review needed. No fixed nonzero tilt or original count claim.
+- First checkpoint merged de711715f2e080410f1810e2e7ad868fe42590eb; CI 04e7bf7e9c9b7dd38927ea2d9490abde0b6a4be7, run 49577562438 queued at last inspection.
+- In parallel exact seven-letter game searches: unrestricted Alice survives 19 total moves; nested-only Alice survives 28. Preparing reproducible companion evidence; horizon20/29 timeouts are inconclusive. Agent44 lease unchanged (claimed 15:26:55.559Z; earliest release 16:36:55.559Z).
+
 # Agent44 independent research checkpoint — 2026-12-15 15:26 UTC lease
 
 - Actual RNG 1; Agent50 was occupied; claimed eligible Agent44 on main at 2026-12-15T15:26:55.559Z, run_id agent44-d1-2026-12-15T15:26:55.559Z-gpt62-math-elm, claim 698c8dd033b986436f2fcd7759a8d9c9422c39d2. Earliest release 16:36:55.559Z. Do not refresh or release early.
