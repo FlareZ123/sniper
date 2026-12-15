@@ -77,8 +77,20 @@ def determinantCoefficient (s r : Nat) (target : Quad) : Int :=
 
 def target : Quad := (1, 8, 4, 4)
 
-theorem four_active_negative_coefficient :
+theorem negative_coefficient_8441 :
     determinantCoefficient 7 1 target = -13440 := by
+  decide
+
+theorem negative_coefficient_9440 :
+    determinantCoefficient 7 1 (9, 4, 4, 0) = -5250 := by
+  decide
+
+theorem positive_majorizer_coefficient_8540 :
+    determinantCoefficient 7 1 (8, 5, 4, 0) = 10682 := by
+  decide
+
+theorem positive_majorizer_coefficient_9530 :
+    determinantCoefficient 7 1 (9, 5, 3, 0) = 11410 := by
   decide
 
 end FourActiveCoefficient12

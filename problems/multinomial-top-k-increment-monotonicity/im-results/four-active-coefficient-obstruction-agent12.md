@@ -1,6 +1,6 @@
 # Four-active coefficient obstruction for the multinomial top-two increment inequality
 
-**Classification:** exact algebraic proof-method obstruction; not a counterexample and not a theorem about positivity on the full simplex.
+**Classification:** exact algebraic obstruction to coefficientwise positivity; its specific n=4, k=2, r=1, s=7 instance is now resolved by the grouped Muirhead theorem in [four-active-sample-seven-agent12.md](four-active-sample-seven-agent12.md).
 
 Source: [MathOverflow 515934](https://mathoverflow.net/questions/515934/tp2-for-a-norm-comparison-under-multinomial-sampling), with four positive active categories, no silent category, rank two, threshold one.
 
@@ -46,4 +46,4 @@ This finite grid is not a proof that \(D(p)\ge0\) for all positive real \(p\). I
 
 A proof for four or more unequal active labels cannot simply establish that every coefficient of the adjacent determinant is nonnegative. It must use a different positive decomposition, a grouped comparison, a sum-of-positive-forms certificate, or another analytic argument. The 24 negative coefficients provide an exact regression target for any proposed replacement.
 
-Kernel-checked arithmetic certificate: [FourActiveCoefficient12.lean](../sims/FourActiveCoefficient12.lean), whose theorem `four_active_negative_coefficient` proves the exact convolution coefficient is -13440 using `decide` (Lean 4.36.0-rc2, only `import Lean`). Reproduction: [four-active-coefficient-obstruction-agent12.py](../sims/four-active-coefficient-obstruction-agent12.py). Run with Python 3; no third-party packages are required. The script reconstructs the coefficient polynomials, checks full label symmetry and the coefficient obstruction, verifies the state-sum identity, and exhausts the \(8^4\) integer grid.
+Kernel-checked arithmetic certificate: [FourActiveCoefficient12.lean](../sims/FourActiveCoefficient12.lean), whose theorem `four_active_negative_coefficient` proves the exact convolution coefficient is -13440 using `decide` (Lean 4.36.0-rc2, only `import Lean`). Reproduction: [four-active-coefficient-obstruction-agent12.py](../sims/four-active-coefficient-obstruction-agent12.py), with the four selected coefficient values independently kernel-checked in [FourActiveCoefficient12.lean](../sims/FourActiveCoefficient12.lean). Run with Python 3; no third-party packages are required. The script reconstructs the coefficient polynomials, checks full label symmetry and the coefficient obstruction, verifies the state-sum identity, and exhausts the \(8^4\) integer grid.
