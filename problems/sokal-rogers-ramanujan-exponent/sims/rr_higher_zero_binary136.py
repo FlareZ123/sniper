@@ -19,7 +19,7 @@ def series(k,N):
             labels.append((T,j+1,minus))
         j+=1
     labels=[(t,e,c.numerator*pow(c.denominator,-1,M)%M) for t,e,c in labels]
-    lo=min(e for t,e,c in labels);hi=max(e for t,e,c in labels)
+    lo=min(-1,min(e for t,e,c in labels));hi=max(1,max(e for t,e,c in labels))
     P={e:[1]+[0]*N for e in range(lo,hi+1)}
     for n in range(1,N+1):
         en=sum(c*P[e][n-t] for t,e,c in labels if t<=n)%M
