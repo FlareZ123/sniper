@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ee3d34e8d7b46fbe227756b578f0c7925c09522a
+          ref: 2b5ca16127d5fa0903872ced8e4128f94dc35984
           fetch-depth: 1
           sparse-checkout: |
             /scripts/publish_research_checkpoint.py
@@ -22,7 +22,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: d020db209c8ecc993a33f32b3dabc549dfb4e11f
+          PREPARED: 38ce4c9df394522f2d541ccd9441a7f43243a781
           AGENT: agent21
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: agent21-d1-2026-12-15T01:53:27.705Z-independent-orchid-83b1
