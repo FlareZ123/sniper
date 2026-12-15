@@ -1,0 +1,24 @@
+name: Agent 1 hexagon seven-minimum lower-bound audit
+
+on:
+  push:
+    branches:
+      - ci/agent1
+    paths:
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_hexagon_seven_agent148.py'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/test_perimeter_hexagon_seven_agent1.py'
+      - '.github/workflows/agent1-hexagon-seven-lower-audit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-construction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run pinned outward-rounded rational interval certificate
+        run: python3 problems/nandakumar-enclosing-triangle-multiplicity/sims/test_perimeter_hexagon_seven_agent1.py
