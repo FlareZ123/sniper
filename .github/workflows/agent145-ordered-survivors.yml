@@ -1,0 +1,42 @@
+name: Agent145 ordered sum minimum survivor theorem
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - '.github/workflows/agent145-ordered-survivors.yml'
+      - 'problems/d4-free-acyclic-token-sliding/sims/OrderedSurvivors145.lean'
+      - 'problems/d4-free-acyclic-token-sliding/sims/audit_ordered_sum_agent145.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/d4-free-acyclic-token-sliding/sims/RegionReview145.lean
+            problems/d4-free-acyclic-token-sliding/sims/OrderedSurvivors145.lean
+            problems/d4-free-acyclic-token-sliding/sims/audit_ordered_sum_agent145.py
+      - name: Exact literal ordered sum oracle
+        run: |
+          test "$(git hash-object 'problems/d4-free-acyclic-token-sliding/sims/audit_ordered_sum_agent145.py')" = d9323cc8922c366b43365bd77dc362febba82868
+          python3 'problems/d4-free-acyclic-token-sliding/sims/audit_ordered_sum_agent145.py' --random 300
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean and separate kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd 'problems/d4-free-acyclic-token-sliding/sims'
+          test "$(git hash-object RegionReview145.lean)" = ec577d37dfc6fc52ade00adc39d8dc9d508aa2d6
+          test "$(git hash-object OrderedSurvivors145.lean)" = 35f19dc78ab120748f9e7577c0807beede992c31
+          export LEAN_PATH="$PWD"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o RegionReview145.olean RegionReview145.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o OrderedSurvivors145.olean OrderedSurvivors145.lean | tee lean-survivors.log
+          leanchecker --verbose OrderedSurvivors145
+          test "$(grep -c '^.RegionReview145\.' lean-survivors.log)" = 2
+          ! grep -E 'sorryAx|ofReduceBool|admit' lean-survivors.log
