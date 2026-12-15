@@ -105,22 +105,78 @@ def certificate(row):
     B = (omega_P + eta * int(J == -1)) % 2
     Z = 0  # Agent30's local Z-weight formula at a_p=a_q=0, K=1.
     assert (H, legendre(p, q), K, a_p, a_q, P, omega_P) == (45, -1, 1, 0, 0, 7, 1)
-    return D, J, B, Fp, Fq, p_inv_s, z, Z
+    return D, J, B, Fp, Fq, p_inv_s, z, Z, u_mod_343, d_mod_7
+
+
+
+def local_selector_census(h, ell):
+    """Count all norm-root classes modulo ell^3 for a fixed odd h."""
+    modulus = ell ** 3
+    norm = 1 << (h + 2)
+    roots = [u for u in range(modulus) if (norm - u * u) % (ell * ell) == 0]
+    counts = {0: 0, 1: 0, -1: 0}
+    for u in roots:
+        d = ((norm - u * u) // (ell * ell)) % ell
+        if d == 0:
+            counts[0] += 1
+        else:
+            counts[legendre(d, ell)] += 1
+    assert len(roots) == 2 * ell
+    assert counts == {0: 2, 1: ell - 1, -1: ell - 1}
+    return len(roots), counts
+
+
+def local_selector_census_from_nmod(n_mod_ell3, ell):
+    modulus = ell ** 3
+    roots = [u for u in range(modulus) if (n_mod_ell3 - u * u) % (ell * ell) == 0]
+    counts = {0: 0, 1: 0, -1: 0}
+    for u in roots:
+        d = ((n_mod_ell3 - u * u) // (ell * ell)) % ell
+        if d == 0:
+            counts[0] += 1
+        else:
+            counts[legendre(d, ell)] += 1
+    assert len(roots) == 2 * ell
+    assert counts == {0: 2, 1: ell - 1, -1: ell - 1}
+    return counts
+
+
+def check_3_5_local_period_table():
+    # b=0 is a separate boundary; for b>=1, (b,c) is 42-periodic.
+    checked = 0
+    for c in range(42):
+        h_mod_147 = pow(5, c, 147)
+        n_mod_343 = pow(2, h_mod_147 + 2, 343)
+        assert local_selector_census_from_nmod(n_mod_343, 7) == {0: 2, 1: 6, -1: 6}
+        assert pow(5, c + 42, 147) == pow(5, c, 147)
+        checked += 1
+    for b in range(1, 43):
+        for c in range(42):
+            h_mod_147 = (pow(3, b, 147) * pow(5, c, 147)) % 147
+            n_mod_343 = pow(2, h_mod_147 + 2, 343)
+            assert local_selector_census_from_nmod(n_mod_343, 7) == {0: 2, 1: 6, -1: 6}
+            assert (pow(3, b + 42, 147) * pow(5, c, 147)) % 147 == h_mod_147
+            assert (pow(3, b, 147) * pow(5, c + 42, 147)) % 147 == h_mod_147
+            checked += 1
+    return checked
 
 
 def main():
     seen = set()
     signs = {+1: 0, -1: 0}
     for row in ROWS:
-        D, J, B, Fp, Fq, p_inv_s, z, Z = certificate(row)
+        D, J, B, Fp, Fq, p_inv_s, z, Z, u_mod_343, d_mod_7 = certificate(row)
         assert D not in seen
         seen.add(D)
         signs[J] += 1
-        print(f"D={D} J={J:+d} B={B} Z={Z} Fp={Fp} Fq={Fq} p^-s={p_inv_s} z={z}")
+        print(f"D={D} J={J:+d} B={B} Z={Z} Umod343={u_mod_343} Dmod7={d_mod_7} Fp={Fp} Fq={Fq} p^-s={p_inv_s} z={z}")
     assert len(seen) == 12
     assert signs == {+1: 4, -1: 8}
     assert {row[2] % 343 for row in ROWS if row[3] == +1} == {89, 254}
     assert {row[2] % 343 for row in ROWS if row[3] == -1} == {107, 236}
+    assert local_selector_census(45, 7) == (14, {0: 2, 1: 6, -1: 6})
+    print("LOCAL_SELECTOR_CENSUS_PASS", local_selector_census(45, 7))
+    print("LOCAL_SELECTOR_3_5_PERIOD_TABLE_PASS", check_3_5_local_period_table())
     print("RANK_ONE_BOUNDARY45_PASS", len(seen), signs)
 
 
