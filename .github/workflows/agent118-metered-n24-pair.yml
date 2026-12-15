@@ -1,0 +1,21 @@
+name: Agent118 n24 all-length exact count pair
+on:
+  push:
+    branches: [ci/agent118]
+    paths:
+      - 'problems/metered-permutation-invariance/im-results/count24-agent118/**'
+      - 'problems/metered-permutation-invariance/sims/verify_rate_ferrers118.py'
+      - '.github/workflows/agent118-metered-n24-pair.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/im-results/count24-agent118
+            problems/metered-permutation-invariance/sims/verify_rate_ferrers118.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          cd problems/metered-permutation-invariance
+          python3 sims/verify_rate_ferrers118.py im-results/count24-agent118/lower.log im-results/count24-agent118/upper.log 929/40
