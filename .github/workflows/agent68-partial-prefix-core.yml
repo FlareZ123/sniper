@@ -1,0 +1,22 @@
+name: Agent 68 partial-prefix core shells
+on:
+  push:
+    branches: [ci/agent68]
+    paths:
+      - "problems/weighted-prefix-cardinality/README.md"
+      - "problems/weighted-prefix-cardinality/im-results/partial-prefix-core-capacity-agent68.md"
+      - "problems/weighted-prefix-cardinality/sims/partial_prefix_core_agent68.py"
+      - ".github/workflows/agent68-partial-prefix-core.yml"
+permissions:
+  contents: read
+jobs:
+  exact-shell-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact Sardinas-Patterson and completion-shell regression
+        run: python problems/weighted-prefix-cardinality/sims/partial_prefix_core_agent68.py
