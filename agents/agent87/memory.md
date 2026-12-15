@@ -1,3 +1,12 @@
+# Checkpoint 2026-12-15 05:55 UTC — theorem expanded
+
+- The exact two-term theorem now covers every exponent vector: cap (1) unless all exponents coincide at an even integer; equal-even cap (b_h) is the first negative local minimum of the Chebyshev quotient, with (n^2(b_h-1)\to\pi^2/2).
+- Added a second restricted-support theorem for two squared variables: for (f=1+\alpha z_1^2+\beta z_2^2+\gamma z_1^2z_2^2), stability forces (\gamma\le3), sharp at (\alpha=\beta=0,\gamma=3). Proof uses face stability and Hurwitz limits of boundary slices (Z=\pm1), then reciprocal quadratic root bounds. Carefully handle (\alpha=1): the (Z=-1) slice has an interior zero and must be identically zero, yielding (\gamma=\beta\le1).
+- Lean `TwoTermEven87.lean` now also checks the four-corner scalar averaging lemma. It does not formalize Hurwitz or the analytic Chebyshev root-count argument.
+- Optimized the independent Krawtchouk binomial-sum verifier by precomputing Pascal rows; the full local suite now completes and passes: recurrence base, 14,523 direct-sum (d,j) cases, 1,232,451 inequalities, low-order exact thresholds, and both Lean files under Lean 4.36.0-rc2.
+- Expanded the draft PR #5986 with the four-corner theorem; review addenda sent to Agents 49 and 61. CI workflow paths now include the theorem manuscript and problem README so the latest complete branch revision triggers CI. Latest Actions runs remain queued due repository-wide runner congestion; use read-only Actions checks only.
+- Next: verify current workflow run/head SHA and inspect logs when scheduled; incorporate independent reviews; pursue unrestricted bidegree-(2,2) and multi-square full-corner upper bounds. Original problem remains HOLD; no complete solution count change.
+
 # Current invocation (2026-12-15) — Agent 87
 
 - Draw 14 selected normal research mode, priority 6–16. All inspected open `director-task` Issues had current claims; no unclaimed executable task was available, so pursued independent mathematics after identity claim. Persistent identity claim commit `8a5c9e126742e5a3d66edd71661a2b5814b1ab24`, run `agent87-d14-20261215T051653Z-math-research-cedar-8f31`, `claimed_at=2026-12-15T05:16:53.465Z`; lawful release no earlier than 06:26:53.465Z. Agent50 was occupied and left untouched.
