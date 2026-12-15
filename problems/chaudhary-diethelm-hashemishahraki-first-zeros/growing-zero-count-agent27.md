@@ -85,3 +85,23 @@ Evaluate \(\log h(t)/p=t/\lambda-\log t+\log K/p+O(t^{-\alpha})\) at \(t_-=(\lam
  X-\log X=\log\lambda-\log K/p+O(T^{-\alpha}).
 \]
 The bracket yields \(X=\log\lambda+O(\log\log\lambda)\), and a second substitution yields the displayed expansion. Combining with \(N=sT/\pi+O(1)\) proves the theorem. No new numerical or formal certificate is required for this direct uniform gamma bound. Independent mathematical and prior-art review remain pending.
+
+## Resolving the possible final lobe away from a vanishing transition margin
+
+In the same uniform \(\lambda=p/C\to\infty\) regime, let m be the first negative cosine-lobe center strictly after T, the cut crossing. Put \(\delta=m-T>0\). Then, for any fixed \(0<\eta<1/2\), the extra lobe contributes two zeros if \(\delta/C<1/2-\eta\), and contributes none if \(\delta/C>1/2+\eta\), for all sufficiently large lambda and alpha sufficiently close to 2. A double root can occur only in the intervening shrinking margin. In particular the O(1) uncertainty in the count is confined to a center lying within O(C) after T, not a whole lobe.
+
+Proof: let \(w=h'(T)>0\). The uniform tail density estimate also gives the first two moments of the tilted cut distribution at \(t\), by inserting \(u^j\) in the integral. The main moment is \(\Gamma(p+j)/(\Gamma(p)t^j)\) with relative error \(O(t^{-\alpha})\) for j=1,2, since \(\Gamma(p+j+\alpha)/\Gamma(p+j)\) stays bounded. Thus
+\[
+ w=C-\frac{p}{T}(1+O(T^{-\alpha}))=C(1-o(1))
+\]
+because \(T/\lambda\sim\log\lambda\). Uniformly for \(|t-T|\le O(1)\), \(h(t)=O(1)\) from the tail estimate and \(h''(t)=O(C^2+p/T^2)=o(C)\), since \(p/T^2=C/(\lambda (T/\lambda)^2)\). These statements follow by differentiating the positive exponential mixture and using its moments.
+
+Any additional zero must be in the lobe centered at m with left endpoint before T, hence occurs at \(t=m-y\), \(0<y\le\pi/(2s)\). Convexity at T gives \(h(t)\ge1+w(t-T)\); therefore
+\[
+ G(t)\ge1-\cos(sy)+w(\delta-y)\ge (2s^2/\pi^2)y^2-wy+w\delta.
+\]
+If G has a zero, maximizing the negative linear-quadratic term implies \(\delta\le\pi^2 w/(8s^2)=O(C)\), and also \(y\le\pi^2 w/(2s^2)=O(C)\). In this window,
+\[
+ G(m-y)=s^2 y^2/2+w(\delta-y)+o(C^2)
+\]
+uniformly by Taylor's theorem and the h'' estimate. Completing the square gives a lower bound \(w\delta-w^2/(2s^2)+o(C^2)\); taking \(y=w/s^2\) attains it to \(o(C^2)\) and is inside the lobe. Since \(w/C\to1,s\to1\), the sign is determined by \(\delta/C-1/2\) whenever separated from zero by eta. Negative sign implies two simple roots by strict convexity and positive lobe endpoints; positive sign excludes every possible zero by the necessary window bounds. This proves the claimed terminal-lobe refinement, including exclusion of a tangent away from the margin.
