@@ -68,3 +68,29 @@ For a lower packing, take 2m-3 copies of the IDS consisting of all left vertices
 For an upper packing certificate give weight m-1 to every left vertex, 2m-1 to every pair port, and zero to all complement ports. If L is a union of j whole pairs, the IDS weight is 2j(m-1)+(m-j)(2m-1)>=2m(m-1). If L is a singleton, its weight is (m-1)+(m-1)(2m-1)=2m(m-1). Total weight on all vertices is 2m(m-1)+m(2m-1)=m(4m-3). An arbitrary multiset of N IDSs and maximum vertex multiplicity K therefore satisfies 2m(m-1)N<=m(4m-3)K. Dividing by the positive factors proves the matching upper bound, without any LP or finite-size assumption.
 
 **Full multiset formalization.** [IncidenceGap41.lean](../IncidenceGap41.lean), exact blob 7d9dd54d9f5a8f1ce8a8ec1821652423aeb42245, imports the literal incidence IDS model from IncidenceReduction41. It defines left vertices Fin(k+1) times Bool, pair ports Fin(k+1), complement ports indexed by left vertices, k=m-1. All 13 printed declarations pass strict Lean 4.36.0-rc2 and local leanchecker, standard axioms only. In particular packing_upper quantifies over every valid IDS multiset and every capacity, proves the cross-multiplied upper bound 2k(k+1)N<=(k+1)(4k+1)K; lower_valid, lower_length and lower_cap prove the explicit family is valid with length 4k+1 and capacity 2k for k>=1. IDS_dichotomy and every_ID_weight are proved for arbitrary order, not enumerated. The graph connection, minimum degree and K3,3 nonplanarity observations and cancellation into a ratio are elementary analytic bridges. This resolves the exact family and establishes a sharp limitation of the incidence-gap extension, not a counterexample to the planar or cubic conjecture. Independent review and scoped priority pending.
+
+## Uniform gap from bounded pair-dependency witnesses
+
+There is a useful sufficient condition for a uniform gap above 2, without requiring the functional dependency model or planarity. Suppose the represented pairs form a perfect matching of the left vertices X (each pair represented, repetitions allowed), every right neighborhood contains some whole represented pair, and every left vertex x has a witness right neighborhood E_x containing x but not its mate. For each x, count the number of distinct represented pairs other than its own that meet E_x; assume this count is at most d, where d≥1 is fixed.
+
+**Theorem.** For every rational 0<p<1 the fractional idomatic number is at least
+
+    1 / max(p, 1−p−(1−p)p^d/2).
+
+In particular, choosing p=(1−4^(−d)/4)/2 gives a uniform bound
+
+    FIDOM ≥ 2/(1−4^(−d)/4) > 2.
+
+If all witnesses have size three, they each consist of the source vertex and one other complete pair, so d=1. Optimizing p yields the sharper universal bound
+
+    FIDOM ≥ (5+sqrt(17))/4 > 2.28.
+
+This includes arbitrary different targets for the two members of a source pair, whereas the exact [functional subclass theorem](functional-pairs-agent41.md) requires a common target and gives the stronger 12/5 or 5/2.
+
+Proof: independently declare each pair full with probability p; put both members of every full pair in U, the omitted left set. For each remaining pair choose one of its members x fairly. Insert x in U exactly when every other pair meeting E_x has been declared full. All additions use only the initial full-pair state, not other inserted members. Therefore U is a union of represented neighborhoods: full pairs are covered by their own pair neighborhoods, and every inserted x is covered by E_x⊆U since the mate does not belong to E_x. The forced right set is all neighborhoods contained in U, yielding a valid IDS. Each pair is full in U exactly when originally declared full, since at most one member of a nonfull pair is inserted. Every right neighborhood contains a whole represented pair, so each right vertex has selection probability at most p. The probability a left vertex x is in U is at least p+(1−p)p^d/2 by independence of the full declarations for the distinct other pairs in its witness. Thus its selection probability in the IDS is at most 1−p−(1−p)p^d/2. Clearing rational probabilities gives the stated packing bound.
+
+For the explicit uniform choice put ε=4^(−d)/8 and p=1/2−ε. Then p≥1/4, so (1−p)p^d/2≥(1/4)4^(−d)=2ε. Consequently the second argument of max is at most p, proving the displayed uniform bound.
+
+For d=1, set p_*=(5−sqrt(17))/2, the positive solution of p=1−p−p(1−p)/2 in (0,1/2). By rational approximation and continuity of the bound, FIDOM≥1/p_*=(5+sqrt(17))/4. No irrational probabilities need be realized: for every rational approximation there is a finite rational multiset, and the defining supremum is at least their limiting ratio. This is purely analytic, with exact finite independence and coverage, not a numerically inferred inequality.
+
+Consequently, within the matching-pair class, any sequence of graphs without nested pairs whose FIDOM tends to 2 must have unbounded minimum witness-pair complexity: for every fixed d eventually at least one left vertex lacks a witness using at most d other pairs. The complement-neighborhood family above indeed has d=m−1. This is a partial structural gap theorem and does not settle planar instances with unbounded witnesses.
