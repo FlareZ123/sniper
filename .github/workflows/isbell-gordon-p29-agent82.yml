@@ -1,0 +1,52 @@
+name: Isbell Gordon game p=29 exact branch replay
+on:
+  push:
+    branches:
+      - 'ci/agent82'
+    paths:
+      - '.github/workflows/isbell-gordon-p29-agent82.yml'
+      - 'problems/isbell-gordon-game/sims/replay-p29-agent82.py'
+      - 'problems/isbell-gordon-game/sims/gordon-agent36.cpp'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - shard: 0
+            replies: "2 6 7 8"
+          - shard: 1
+            replies: "9 10 11 12"
+          - shard: 2
+            replies: "13 14 15 16"
+          - shard: 3
+            replies: "17 18 19 20"
+          - shard: 4
+            replies: "21 22 23 24"
+          - shard: 5
+            replies: "25 26 27 28"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Replay four exact White-response branches
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 problems/isbell-gordon-game/sims/replay-p29-agent82.py \
+            --source problems/isbell-gordon-game/sims/gordon-agent36.cpp \
+            --seconds 840 --tablebits 27 --canonical-depth 26 \
+            --out-dir "problems/isbell-gordon-game/sims/p29-agent82-results/shard-${{ matrix.shard }}" \
+            --replies ${{ matrix.replies }} | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gordon-p29-agent82-${{ matrix.shard }}
+          path: problems/isbell-gordon-game/sims/p29-agent82-results/shard-${{ matrix.shard }}/
+          if-no-files-found: warn
