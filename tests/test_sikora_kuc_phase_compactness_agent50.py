@@ -57,6 +57,19 @@ class EvenPhaseCompactnessTest(unittest.TestCase):
             values = even_phase_coefficients(a, b, 200)
             self.assertTrue(any(x < 0 for x in values[1:]), (a, b))
 
+    def test_uniform_rational_grid(self):
+        values = (
+            Fraction(-2), Fraction(-3, 2), Fraction(-1), Fraction(-1, 2),
+            Fraction(-1, 3), Fraction(0), Fraction(1, 3), Fraction(1, 2),
+            Fraction(1), Fraction(3, 2), Fraction(2),
+        )
+        for a in values:
+            for b in values:
+                if a == 0 and b == 0:
+                    continue
+                coefficients = even_phase_coefficients(a, b, 100)
+                self.assertTrue(any(x < 0 for x in coefficients[1:]), (a, b))
+
     def test_origin_has_all_positive_even_coefficients(self):
         self.assertEqual(even_phase_coefficients(0, 0, 100), [Fraction(1)] * 101)
 
