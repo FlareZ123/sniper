@@ -88,22 +88,22 @@ For the surviving two-double plus L-singleton case, the common C sign must be le
 ## Exact shared-far-label obstruction (new)
 
 Use the sharper [A15 contact assignment theorem](perimeter-pentagon-near-contact-agent15.md). Orient AW from A towards W with inward ordinate. A singleton on AW has unique left contact A0 and unique right contact B. The double S_L has left support C (A0,B0) and the same unique right contact B. Its apex lies before A and its left half-angle tangent is X; call its right half-angle tangent Y. Let x,y be the corresponding singleton tangents. Along the left side of S_L, B0 lies farther from the apex than A0, so its height is strictly larger. The affine left-support expressions at A0,B0 tie at X, and the coefficient 1/x-x decreases strictly; unique A0 contact at the singleton forces x>X. Right stationarity at the common B gives
-[
-q=rac{2xy^2}{1+y^2}=rac{2XY^2}{1+Y^2}.
-]
+\[
+q=\frac{2xy^2}{1+y^2}=\frac{2XY^2}{1+Y^2}.
+\]
 It follows that Y>y. Put k=Y/y>1; then
-[
-X=xrac{1+k^2y^2}{k^2(1+y^2)}.
-]
+\[
+X=x\frac{1+k^2y^2}{k^2(1+y^2)}.
+\]
 At the singleton the left contact height is p=2yx²/(1+x²). At both minima the left supporting expression may be evaluated at A0, even when it is one endpoint of the flush C. The right term plus 2xy at stationarity reduces to the horizontal term plus 2q/y. Subtract the two fixed-base zero equations (normalization common semiperimeter 1). The difference is
-[
+\[
 p(1/X-X-1/x+x)+2q(1/Y-1/y)
-=rac{-2xy(k-1)^2{k^2[(1+x^2)y^2-1]-2k+x^2}}{k^2(1+x^2)(1+y^2)(1+k^2y^2)}=0.
-]
+=\frac{-2xy(k-1)^2{k^2[(1+x^2)y^2-1]-2k+x^2}}{k^2(1+x^2)(1+y^2)(1+k^2y^2)}=0.
+\]
 The far corner is acute and smaller than pi-gamma, hence x<1/u<1, where u is the high-high peak half-angle tangent. All denominator factors are positive and k>1. Therefore
-[
-(1+x^2)y^2=1+rac{2k-x^2}{k^2}>1.
-]
+\[
+(1+x^2)y^2=1+\frac{2k-x^2}{k^2}>1.
+\]
 This is an exact necessary condition for **any** complementary far singleton sharing its far label with a double, regardless of the other far or truncation incidence. In particular any proof of (1+x²)y²<=1 for all admissible far singletons would eliminate both one-double shared-far cases and both remaining two-double cases. That uniform bound is open; finite floating-point exploration is not a proof.
 
 ## Exact one-flush contact system for the residual
