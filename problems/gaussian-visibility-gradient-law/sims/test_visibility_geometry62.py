@@ -69,3 +69,28 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# Deterministic arithmetic regression for the full-rank finite-pair construction.
+# The theorem itself is documented in im-results/full-rank-ergodic-lift-agent62.md.
+import math
+
+def check_full_rank_finite_pair_constants():
+    for n in range(1, 17):
+        delta = (
+            (math.exp(-math.pi**2 / 2) - math.exp(-2 * math.pi**2))
+            * (1 - math.exp(-0.5)) ** (n - 1)
+            / (12 * math.sqrt(n + 4 * math.pi**2))
+        )
+        assert 0 < delta < 1
+        M = 4 / math.sqrt(delta)
+        eta = delta / 8
+        lambda_s = delta ** 1.5 / 128
+        lambda_f = 32 * math.pi
+        assert lambda_s < lambda_f
+        assert 2 / M**2 + 0.8 * eta < delta / 2
+        assert M * lambda_s + 0.5 * M * lambda_s**2 < eta
+    assert math.exp(-math.pi**2 / 2) - math.exp(-2 * math.pi**2) > 1 / 201
+    assert 4 * math.sqrt(1 + 4 * math.pi**2) < 28
+
+check_full_rank_finite_pair_constants()
+print("full-rank finite-pair constants: PASS")
