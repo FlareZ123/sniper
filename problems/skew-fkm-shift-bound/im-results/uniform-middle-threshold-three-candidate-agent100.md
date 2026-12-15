@@ -154,6 +154,7 @@ This is strictly below \(f_j/(Cp_j)\ge1/2\), so every radix stage would be legal
 
 This is a candidate derivation, not an established result. In particular, independently verify:
 1. The coefficientwise tail bound \(F_{c-d}\preceq\frac{c}{c-d}F_c\) and the uniform geometric sum (2).
+If the source normalization is the prefix product \(F_m(t)=\prod_{\ell=1}^{m}(1+t/\ell)\), then \(F_{c-d}\preceq F_c\) coefficientwise by adjoining the missing positive factors, and the weaker factor \(c/(c-d)\ge1\) is automatic. If the source uses a different normalization, establish the exact comparison before accepting (2).
 2. The even top-degree inverse-moment split, especially \(c=3\) and \(c\ge4\).
 3. That the lower bound for \(f_0\) in the main manuscript really needs only \(S\ge3c\) plus (8), with no hidden use of the old \(64(c+2)^2\) threshold.
 4. The carry inequality (6.2) with the improved upper bound \(f_i\le4Cp_i/3\), and the exact sum \(4943/10080<1/2\).
