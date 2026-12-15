@@ -94,17 +94,32 @@ def polynomial(t):
     return tuple((k, e, x) for (k, e), x in sorted(out.items()))
 
 
+
+def polynomial_root(t):
+    """Compute one root polynomial without retaining every order-n result."""
+    if t is None:
+        return ((0, 0, 1), (1, 0, 1))
+    out = {(0, 0): 1}
+    for child in t[1]:
+        child = child if t[0] == "u" else complement(child)
+        p = polynomial(child)  # child order is strictly smaller than t
+        out = multiply(out, {(k, e): x for k, e, x in p})
+    if t[0] == "j":
+        out = complement_poly(out)
+    return tuple((k, e, x) for (k, e), x in sorted(out.items()))
+
+
 def census(max_order):
-    expected = [1, 2, 4, 10, 24, 66, 180, 522, 1532, 4624, 14136, 43930]
+    expected = [1, 2, 4, 10, 24, 66, 180, 522, 1532, 4624, 14136, 43930, 137908]
     total = 0
     for n in range(1, max_order + 1):
         seen = {}
         for t in cographs(n):
-            coeffs = polynomial(t)
+            coeffs = polynomial_root(t)
             digest = sha256(repr(coeffs).encode("ascii")).digest()
             old = seen.get(digest)
             if old is not None:
-                if polynomial(old) == coeffs:
+                if polynomial_root(old) == coeffs:
                     raise AssertionError(
                         f"collision at order {n}: {key(old)} vs {key(t)}")
                 raise RuntimeError("digest collision; exact coefficients differ")
@@ -120,7 +135,7 @@ def census(max_order):
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
-    parser.add_argument("--max-order", type=int, default=12)
+    parser.add_argument("--max-order", type=int, default=13)
     args = parser.parse_args()
     if args.max_order < 1:
         parser.error("--max-order must be positive")
