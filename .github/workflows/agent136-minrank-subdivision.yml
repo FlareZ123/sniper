@@ -1,0 +1,33 @@
+name: Agent136 minrank subdivision and weighted paths
+on:
+  push:
+    branches:
+      - ci/agent136
+    paths:
+      - 'problems/dau-skachek-chee-near-extreme-digraph-minrank/sims/MinrankSubdivision136.lean'
+      - 'problems/dau-skachek-chee-near-extreme-digraph-minrank/sims/minrank_subdivision136.py'
+      - '.github/workflows/agent136-minrank-subdivision.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/dau-skachek-chee-near-extreme-digraph-minrank/sims
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel and exact finite field regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/dau-skachek-chee-near-extreme-digraph-minrank/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true MinrankSubdivision136.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool' lean.log
+          python3 minrank_subdivision136.py | tee diagnostic.log
+          grep -F 'All checks passed' diagnostic.log
