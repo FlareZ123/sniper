@@ -1,8 +1,8 @@
 import Lean
 
 /-!
-The Laurent-curve contact expression factors after the degree-two torus
-isogeny z=S/T, w=-T*S. This polynomial identity is the algebraic core of
+The Laurent-curve contact expression factors after the translated degree-two
+torus isogeny z=S/T, w=-T*S. This polynomial identity is the algebraic core of
 the reduction recorded in linear-torus-reduction-agent27.md.
 -/
 
