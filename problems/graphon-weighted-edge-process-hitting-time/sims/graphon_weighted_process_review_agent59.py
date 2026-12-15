@@ -15,7 +15,7 @@ EXPECTED_BLOB = "9a96702ae9e966fd27ba59de7b14f447d8fc252b"
 
 def git_blob_sha(path):
     data = path.read_bytes()
-    return sha1(b"blob " + str(len(data)).encode() + b"\\0" + data).hexdigest()
+    return sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
 
 
 def sizes(j):
