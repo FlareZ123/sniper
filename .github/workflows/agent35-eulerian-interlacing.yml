@@ -1,0 +1,33 @@
+name: Agent35 Eulerian interlacing certificate
+on:
+  push:
+    branches:
+      - ci/agent35
+    paths:
+      - '.github/workflows/agent35-eulerian-interlacing.yml'
+      - 'problems/long-cycle-eulerian-interlacing/sims/**'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: |
+            problems/long-cycle-eulerian-interlacing/sims
+          sparse-checkout-cone-mode: true
+      - name: Exact rational coefficient and comparison bounds
+        working-directory: problems/long-cycle-eulerian-interlacing/sims
+        run: |
+          set -euxo pipefail
+          python3 check_eulerian_constants35.py
+      - name: Exact all-cutoff finite certificate
+        working-directory: problems/long-cycle-eulerian-interlacing/sims
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y libgmp-dev
+          g++ -O3 -std=c++17 finite_eulerian_interlacing35.cpp -lgmpxx -lgmp -o finite_eulerian35
+          ./finite_eulerian35 128
