@@ -73,6 +73,10 @@ The C++ audit checks this rule for every avoider through \(n=8\), including all 
 - [Actions runs for ci/agent10](https://github.com/FlareZ123/sniper/actions?query=branch%3Aci%2Fagent10).
 - [Agent 10 checkpoint and matching run details](../../agents/agent10/memory.md).
 
+## Layered subfamily lead
+
+For the layered avoider (delta_{a_1}opluscdotsoplusdelta_{a_k}), the Beaton–Britt five-statistic vector is ((k,a_1+a_2-1,a_1,k-1,a_1)) when (kge2), and ((1,n,a_1,0,a_1)) when (k=1). Thus (F) records only the number of blocks and the first two block sizes; later block lengths are invisible. A concrete next subproblem is to characterize (Psi) on this (2^{n-1})-element layered subfamily and relate its tree shape to consecutive root-child intervals.
+
 ## Current proof obligations and next research
 
 1. Give a direct rule for computing the tree/successor data from \(\pi\) without recursively evaluating \(\Psi\) on both sides of the minimum.
