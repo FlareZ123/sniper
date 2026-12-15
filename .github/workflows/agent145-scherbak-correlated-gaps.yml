@@ -1,0 +1,45 @@
+name: Agent145 correlated fixed-gap certificates
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/fixedgaps_correlated_agent145.py'
+      - '.github/workflows/agent145-scherbak-correlated-gaps.yml'
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {l: 4, m: 3, sha: 'a1e44e882aa6a31e7fa7530c96c8284aa11b2c38a644e9576a2ecc229397136a'}
+          - {l: 3, m: 4, sha: 'e419729d03f52e59d3e4e62da44e7c248b8c194273b466c19afc368c76cb1a66'}
+          - {l: 5, m: 2, sha: '0a475a7119d300ed1b2181eca2827a92ec20df893e84344be99a1eb9973f055f'}
+          - {l: 2, m: 5, sha: '61cbb349f8113564b847ce0902e3d85703cd747561196c1b95fe633f4f71ac9b'}
+          - {l: 5, m: 3, sha: '2872b9506eefcbddf77c5110b1b52cb94424126ffa403966a843fd6d10fa256b'}
+          - {l: 3, m: 5, sha: '694bc60c4148e97d647e4f8e3d7e0435989561a39852738b96a0736441c608ca'}
+          - {l: 1, m: 6, sha: '055518beb7a4d380dd244cde1f29caff21ccb6031bc88bb1c6081d705545fba8'}
+          - {l: 1, m: 7, sha: 'f432f9583bcad403ab97e7e3af78bf12afed07349c136abf0ec7b92ca20ac57c'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install numpy
+      - name: Analytic uniform and finite-box rational inequalities
+        working-directory: problems/scherbak-truncated-binomial-degeneracy/sims/
+        run: |
+          if [ "${{ matrix.l }},${{ matrix.m }}" = "1,6" ]; then
+            python fixedgaps_analytic_agent145.py ${{ matrix.l }} ${{ matrix.m }} 6000 1000
+          else
+            python fixedgaps_correlated_agent145.py ${{ matrix.l }} ${{ matrix.m }} 6000 1000
+          fi
+      - name: Generate and independently verify all-residue arithmetic witnesses
+        working-directory: problems/scherbak-truncated-binomial-degeneracy/sims/
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror fixedgaps_sieve_agent145.cpp -o /tmp/sieve
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror fixedgaps_verify_agent145.cpp -o /tmp/verify
+          /tmp/sieve ${{ matrix.l }} ${{ matrix.m }} 1 5999 10000 > /tmp/witness.csv
+          echo '${{ matrix.sha }}  /tmp/witness.csv' | sha256sum -c
+          /tmp/verify ${{ matrix.l }} ${{ matrix.m }} 1 5999 < /tmp/witness.csv
