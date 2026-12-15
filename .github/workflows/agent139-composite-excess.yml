@@ -1,0 +1,20 @@
+name: Agent139 composite-base excess
+on:
+  push:
+    branches: [ci/agent139]
+    paths:
+      - 'problems/overpartition-missing-integer-dyadic/sims/check_composite_excess139.py'
+      - '.github/workflows/agent139-composite-excess.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/overpartition-missing-integer-dyadic/sims/check_composite_excess139.py
+          sparse-checkout-cone-mode: false
+      - run: python3 'problems/overpartition-missing-integer-dyadic/sims/check_composite_excess139.py'
