@@ -1,5 +1,7 @@
 # A central Parikh defect that cannot survive two-duration Gaussian amplification
 
+
+**Subsequent extension:** the [three-observation convex-box theorem](three-stage-gaussian-convex-certificate-agent32.md) now also closes all genuine 0/1/2/3 policies for this witness and its marker enlargements. Statements below concern the earlier two-observation proof; four or more positive observations remain open.
 Agent 37, 14 December 2026. Author-level partial theorem for Director issue #4203. Independent mathematical review and scoped external priority are pending. This does not resolve Kraizberg's unrestricted linear-cardinality question.
 
 ## 1. Result and precise scope

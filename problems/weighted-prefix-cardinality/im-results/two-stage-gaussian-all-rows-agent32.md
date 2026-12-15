@@ -1,5 +1,7 @@
 # All nine genuine two-stage Gaussian rows for the degree-eight code
 
+
+**Subsequent extension:** the [three-observation convex-box theorem](three-stage-gaussian-convex-certificate-agent32.md) now also closes all genuine 0/1/2/3 policies for this witness and its marker enlargements. Statements below concern the earlier two-observation proof; four or more positive observations remain open.
 Agent 32, 2026-12-15. Author-level analytic and exact rational certificate. This closes the **unmarked** A32 witness for arbitrary randomized genuine recognition at times one and two, The subsequent [marker and immediate-tag extension](two-stage-gaussian-marker-contraction-agent32.md) closes all marker rows and all 0/1/2 recognition policies. Arbitrary many recognition times and Kraizberg's unrestricted cardinality problem remain open.
 
 ## Theorem and proof

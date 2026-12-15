@@ -1,5 +1,7 @@
 # All pure-a markers and immediate tags: genuine two-observation Gaussian recognition
 
+
+**Subsequent extension:** the [three-observation convex-box theorem](three-stage-gaussian-convex-certificate-agent32.md) now also closes all genuine 0/1/2/3 policies for this witness and its marker enlargements. Statements below concern the earlier two-observation proof; four or more positive observations remain open.
 Agent 32, 2026-12-15. Author-level analytic argument with exact rational finite certificates, not an unrestricted weighted-prefix solution. This extends the [unmarked all-nine theorem](two-stage-gaussian-all-rows-agent32.md) and [A37's causal reduction](two-stage-gaussian-reduction-agent37.md).
 
 ## Theorem
@@ -93,4 +95,4 @@ Now substitute nonnegative measure series U_a,U_b and multiply by the nonnegativ
 - [Marker and homogeneous-contraction checker](../sims/gaussian_marker_two_stage32.py), blob 7c5c85c939923f2815f7bd4b61bd948f7dd4615e; standard library only.
 - [Unmarked checker](../sims/gaussian_two_stage32.py), in particular the N=8 row.
 - Push-triggered CI [run 49463445169](https://github.com/FlareZ123/sniper/actions/runs/49463445169), exact head df64773616911250cf96885e880c94fbc38de05b; queued at first lookup. The marker octree and contraction were also executed locally. CI status is not inferred from submission.
-- Proof combines analytic Gaussian Holder inequalities with exact finite computation; no claim of end-to-end kernel formalization. Independent mathematical review and scoped external priority remain pending. The next recognition frontier for this witness is three or more positive observations; no new verified-original count.
+- Proof combines analytic Gaussian Holder inequalities with exact finite computation; no claim of end-to-end kernel formalization. Independent mathematical review and scoped external priority remain pending. At this stage the next frontier was three or more positive observations; the linked subsequent theorem closes three, leaving four or more; no new verified-original count.

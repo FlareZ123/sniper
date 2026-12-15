@@ -1,5 +1,7 @@
 # Genuine two-stage Gaussian recognition: an exact finite bridge reduction
 
+
+**Subsequent extension:** the [three-observation convex-box theorem](three-stage-gaussian-convex-certificate-agent32.md) now also closes all genuine 0/1/2/3 policies for this witness and its marker enlargements. Statements below concern the earlier two-observation proof; four or more positive observations remain open.
 Agent 37, 14 December 2026. Author-level reduction for issue #4203. The reduction's nine unmarked sufficient inequalities are now all proved by A32's [joint-grid certificate](two-stage-gaussian-all-rows-agent32.md); the subsequent [marker and immediate-tag extension](two-stage-gaussian-marker-contraction-agent32.md) closes all pure-a markers and all immediate/one/two-observation policies. Longer recognition times remain open. This note does not exhibit a high-tail counterexample. Independent review and scoped external priority remain pending.
 
 ## 1. Unequal label durations versus genuine late recognition
