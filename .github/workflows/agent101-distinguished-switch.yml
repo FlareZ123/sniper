@@ -3,6 +3,9 @@ on:
   push:
     branches:
       - ci/agent101
+    paths:
+      - 'problems/longest-path-cycle-intersection/sims/distinguished_switch101.py'
+      - '.github/workflows/agent101-distinguished-switch.yml'
 permissions:
   contents: read
 jobs:

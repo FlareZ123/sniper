@@ -1,0 +1,30 @@
+name: Agent101 complete residual orbit
+on:
+  push:
+    branches:
+      - ci/agent101
+    paths:
+      - 'problems/longest-path-cycle-intersection/sims/distinguished_switch101.py'
+      - 'problems/longest-path-cycle-intersection/sims/central_isolation101.py'
+      - 'problems/longest-path-cycle-intersection/sims/central_fragment101.py'
+      - '.github/workflows/agent101-central-fragment.yml'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/longest-path-cycle-intersection/sims/distinguished_switch101.py
+            problems/longest-path-cycle-intersection/sims/central_isolation101.py
+            problems/longest-path-cycle-intersection/sims/central_fragment101.py
+          sparse-checkout-cone-mode: false
+      - name: Replay distinguished and central isolation
+        run: |
+          python3 problems/longest-path-cycle-intersection/sims/distinguished_switch101.py
+          python3 problems/longest-path-cycle-intersection/sims/central_isolation101.py
+      - name: Replay all 52 exact central-fragment identities
+        run: python3 problems/longest-path-cycle-intersection/sims/central_fragment101.py

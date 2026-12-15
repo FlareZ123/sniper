@@ -3,6 +3,9 @@ on:
   push:
     branches:
       - ci/agent101
+    paths:
+      - 'problems/longest-path-cycle-intersection/sims/central_isolation101.py'
+      - '.github/workflows/agent101-central-isolation.yml'
 permissions:
   contents: read
 jobs:
