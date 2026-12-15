@@ -115,7 +115,7 @@ so the root at -3 is not caused by the three-vertex trunk factor. Prime total or
 
 Write T^{+L} for the tree obtained from an arbitrary rooted core T of order n by attaching L new leaf children directly to its root. The following two theorems use known n,L (equivalently fixed total order and the promise of at least L root leaves; deleting L indistinguishable leaves is canonical).
 
-**Theorem 3.** For n≥2 set B_n=[2(n+2)]^(n-1). For integer L≥2n-1 and L>2 B_n, the mean profile e_m(T^{+L}) alone determines T. For two distinct cores of order n, at most n-1 different integers L≥2n-1 can yield equal mean profiles.
+**Theorem 3.** For n≥2 set B_n=[2(n+2)]^(n-1). For integer L≥2n-1 and L>2 B_n, the mean profile e_m(T^{+L}) alone determines T. For two distinct cores of order n, at most n-2 different integers L≥2n-1 can yield equal mean profiles.
 
 For T let A_(a,b) count the root-connected vertex sets of size a with exactly b outward child-boundary vertices. Here a≥1,b≥0,a+b≤n. Their root-cluster polynomial is sum_(a,b) A_(a,b) x^(a-1)(1-x)^b z^a; hence the A_(a,b) determine T by conditional completeness. Their sum is ≤2^(n-1), because each is a subset containing the root. When n≤m≤L, only the root can originate a record block of order m in T^{+L}. For a fixed core cluster (a,b), choose m-a included new leaves. The beta integral from the first manuscript gives its contribution
 
@@ -128,7 +128,7 @@ Q_T(L,m) = sum_(a,b) A_(a,b)
        product_(i=1)^(a-1) (m-i)
        product_(i=1)^b (L-m+a+i).                               (6)
 
-Every term is a product of n-1 linear factors. Thus total degree ≤n-1. Its coefficient l1 norm is at most B_n: each factor has norm ≤n+2 and the sum of A's is ≤2^(n-1).
+Every term is a product of n-1 linear factors, so total degree is ≤n-1. Its coefficient l1 norm is at most B_n: each factor has norm ≤n+2 and the sum of A's is ≤2^(n-1). In addition, for n≥2 every root-connected set counted by A_(a,b) satisfies a+b≥2: if a≥2 this is immediate; if a=1 the set is {root} and b is the positive root degree. Thus every term has L-degree n-a-b≤n-2, and Q_T has L-degree at most n-2.
 
 The bivariate polynomial Q_T determines all the A's. Process d=a+b from n down to 1, subtracting already recovered d'>d contributions. At L=-d all terms of d'<d vanish because their first product contains L+d. The remaining contribution for a+b=d equals A_(a,b) times
 
@@ -136,13 +136,13 @@ The bivariate polynomial Q_T determines all the A's. Process d=a+b from n down t
 
 For m=1,2,...,d these basis polynomials form a triangular evaluation matrix: terms with a>m vanish, and the term a=m is nonzero. Recover each A_(a,d-a) and subtract its full bivariate contribution. This is an exact inverse of (6).
 
-Given one L in the stated range, the n observed means with m=n,...,2n-1 determine Q_T(L,m) as a polynomial of degree ≤n-1 in m by interpolation. Each coefficient of m^j is an integer polynomial of degree ≤n-1 in L, with integer coefficients of absolute value ≤B_n<L/2. Repeated balanced division by L uniquely recovers those coefficients (the residue in (-L/2,L/2) is the lowest digit, then divide). Thus recover Q_T symbolically from its single specialized value, invert (6), and reconstruct T. For distinct T,T' the polynomial Q_T-Q_T' is nonzero; choose a nonzero coefficient as polynomial in m. That coefficient is a nonzero polynomial in L of degree ≤n-1. Equality of profiles for L≥2n-1 would give its zero, so there are at most n-1 such lengths. QED.
+Given one L in the stated range, the n observed means with m=n,...,2n-1 determine Q_T(L,m) as a polynomial of degree ≤n-1 in m by interpolation. Each coefficient of m^j is an integer polynomial of degree ≤n-1 in L, with integer coefficients of absolute value ≤B_n<L/2. Repeated balanced division by L uniquely recovers those coefficients (the residue in (-L/2,L/2) is the lowest digit, then divide). Thus recover Q_T symbolically from its single specialized value, invert (6), and reconstruct T. For distinct T,T' the polynomial Q_T-Q_T' is nonzero. Choose one coefficient that is nonzero as a polynomial in L. At a collision length L≥2n-1, the n observed means at m=n,...,2n-1 make Q_T(L,m)-Q_T'(L,m) vanish at n distinct m-values. Its degree in m is at most n-1, so it vanishes identically in m and every coefficient in m vanishes at L. The selected nonzero coefficient has L-degree at most n-2 by the preceding bound. It therefore has at most n-2 roots, proving the sharpened collision bound. QED.
 
 The threshold is deliberately crude; it does not assert that every smaller L separates. This extension theorem complements the arbitrary unary-stem extension theorem.
 
 ## 4. Adding many root leaves: record-PGF decoder
 
-**Theorem 4.** For n≥1, set N=n-1 and C_n=N! 4^N (N+2)!. If L≥N and L>2 C_n, the record PGF P_(T^{+L}) determines the arbitrary core T. Moreover two distinct cores of order n can have equal record PGFs for at most N distinct nonnegative integer extension lengths L, with no large-L hypothesis for this collision bound.
+**Theorem 4.** For n≥1, set N=n-1 and C_n=N! 4^N (N+2)!. If L≥N and L>2 C_n, the record PGF P_(T^{+L}) determines the arbitrary core T. Moreover, for n≥3 (so N=n-1≥2), two distinct cores of order n can have equal record PGFs for at most N-2=n-3 distinct nonnegative integer extension lengths L, with no large-L hypothesis for this collision bound. For n≤2 there is only one rooted core of each order.
 
 The tree of order 1 is trivial; assume n≥2. Write G_T(u,t)=product F_C(u,t) over the children of T. Conditional on exactly N-a of the N core nonroot vertices exceeding u, their subset and relative order determine the record count r≤N-a. It follows that
 
@@ -150,7 +150,13 @@ G_T(u,t)=sum_(a,r) b_(a,r) u^a (1-u)^(N-a) t^r,
 b_(a,r)≥0, denominator divides N!, sum_r b_(a,r)=binom(N,a).
 
 Define D_T(y,t)=N! (1-t)^N G_T((y-t)/(1-t),t). The Bernstein expansion above becomes
-N! sum b_(a,r) (y-t)^a (1-y)^(N-a) t^r. Thus D_T is integer, has degrees ≤N in y and t separately (since r+a≤N), and coefficient l1 norm ≤N! 4^N. Write D_T=sum_(j=0)^N d_j(t) y^j. Each added leaf contributes threshold factor y=t+(1-t)u. The root integration gives
+N! sum b_(a,r) (y-t)^a (1-y)^(N-a) t^r. Thus D_T is integer, has degrees ≤N in y and t separately (since r+a≤N), and coefficient l1 norm ≤N! 4^N. Write D_T=sum_(j=0)^N d_j(t) y^j.
+
+The first two endpoint jets are independent of the core. The defining recurrence gives F_S(1,t)=1 and ∂_u F_S(1,t)=|S|(1-t) for every rooted subtree S: differentiate F_S=uG_S+t∫_u^1G_S, obtaining ∂_uF_S=(1-t)G_S+u∂_uG_S, and induct on |S| using G_S=product F_C over its children. Consequently G_T(1,t)=1 and ∂_uG_T(1,t)=N(1-t) for every order-n core. Under u=(y-t)/(1-t), this yields
+
+D_T(1,t)=N!(1-t)^N,   ∂_yD_T(1,t)=N!N(1-t)^N.
+
+Hence for any two cores of the same order, q(y)=D_T(y,t_0)-D_T'(y,t_0) has q(1)=q'(1)=0. When q is nonzero it has a double root at y=1, leaving at most N-2 sign-changing roots in (t_0,1). Each added leaf contributes threshold factor y=t+(1-t)u. The root integration gives
 
 N! (1-t)^n P_(T^{+L})(t)/t =
    sum_(j=0)^N d_j(t) (1-t^(L+j+1))/(L+j+1).                 (7)
@@ -161,13 +167,13 @@ K_T(L,t)=sum_(j=0)^N d_j(t) product_(i=0, i != j)^N (L+i+1).
 
 It has integral coefficients with norm ≤C_n and degree ≤N in L. If L>2 C_n, balanced radix division recovers its symbolic integer coefficients from the specialization, exactly as in Theorem 3. At L=-j-1 only the jth summand remains, with multiplier product_(i != j)(i-j) nonzero. Hence recover every d_j, invert the coordinate transform, and recover G_T. By conditional forest completeness the product G_T determines the child forest and hence T.
 
-For the stronger collision bound, if T,T' differ then D_T-D_T' is nonzero. Choose t0 strictly between 0 and 1 such that q(y)=D_T(y,t0)-D_T'(y,t0) is a nonzero real polynomial of degree ≤N. Equality at length L implies integral_(t0)^1 y^L q(y) dy=0 by (7). Suppose this holds at N+1 distinct nonnegative integer L. Let m≤N be the number of sign-changing zeros of q in (t0,1). Use any m+1 of these lengths L_i, and choose a nonzero linear combination h(y)=sum_i a_i y^(L_i) vanishing at all m sign-changing zeros (solve m homogeneous linear equations in m+1 unknowns). Descartes' rule of signs gives at most m positive zeros counted with multiplicity, since there are at most m+1 nonzero monomials. Consequently these m zeros are simple and all its positive zeros; h changes sign at exactly the same interior points as q. Scale h by -1 if necessary, so h q≥0 on [t0,1], and their product is not identically zero. Its integral is strictly positive, contradicting all the moment equalities. This proves the bound for all extension lengths. QED.
+For the sharpened collision bound, if T,T' differ then D_T-D_T' is nonzero. Choose t0 strictly between 0 and 1 such that q(y)=D_T(y,t0)-D_T'(y,t0) is a nonzero real polynomial of degree ≤N. The endpoint-jet identities above give q(1)=q'(1)=0, so q has at most N-2 sign-changing zeros in (t0,1). Equality at length L implies integral_(t0)^1 y^L q(y) dy=0 by (7). Suppose this holds at N-1 distinct nonnegative integer L. Let m≤N-2 be the number of sign-changing zeros of q in (t0,1). Use any m+1 of these lengths L_i, and choose a nonzero linear combination h(y)=sum_i a_i y^(L_i) vanishing at all m sign-changing zeros (solve m homogeneous linear equations in m+1 unknowns). Descartes' rule of signs gives at most m positive zeros counted with multiplicity, since there are at most m+1 nonzero monomials. Consequently these m zeros are simple and all its positive zeros; h changes sign at exactly the same interior points as q. Scale h by -1 if necessary, so h q≥0 on [t0,1], and their product is not identically zero. Its integral is strictly positive, contradicting all the moment equalities. Thus there are at most N-2=n-3 collision lengths, with no restriction on L. QED.
 
-The exact [root_leaves.py](../sims/root_leaves.py) independently compared the mean formula on actual leaf-extended trees for every core through order eight, the record low-degree formula against maximum-label peeling through order seven, and both huge-L balanced-radix inversions through order eight (200 cores). The huge extensions are tested symbolically, not explicitly enumerated.
+The exact [root_leaves.py](../sims/root_leaves.py) independently compared the mean formula on actual leaf-extended trees for every core through order eight, the record low-degree formula against maximum-label peeling through order seven, and both huge-L balanced-radix inversions through order eight (200 cores). The huge extensions are tested symbolically, not explicitly enumerated. The supplementary [verify_root_leaf_jets25.py](../sims/verify_root_leaf_jets25.py) checks the two universal endpoint jets and the induced leading coefficients of K for all 85 rooted cores through order seven.
 
 ## Scope, evidence, and remaining target
 
-All theorems above are mathematical proofs; simulations are independent exact regression checks, not the proof of all-order claims. Theorem 1 removes the prime-order restriction for height-two record-PGF reconstruction. Theorem 2 leaves unknown trunk length open in composite total order; the extra-root example explains why one obvious route fails. Theorems 3 and 4 establish large-root-leaf separation for arbitrary cores with explicit reconstruction and collision bounds. General trees and forests remain open, as do the unrestricted source conjectures; no complete-original count should be incremented. Independent reviews and external priority confirmation remain pending.
+All theorems above are mathematical proofs; simulations are independent exact regression checks, not the proof of all-order claims. Theorem 1 removes the prime-order restriction for height-two record-PGF reconstruction. Theorem 2 leaves unknown trunk length open in composite total order; the extra-root example explains why one obvious route fails. Theorems 3 and 4 establish large-root-leaf separation for arbitrary cores with explicit reconstruction and sharpened collision bounds: at most n-2 large lengths under the mean invariant and n-3 unrestricted lengths under the record PGF. General trees and forests remain open, as do the unrestricted source conjectures; no complete-original count should be incremented. Independent reviews and external priority confirmation remain pending.
 
 
 ## 5. Kernel-checked coefficient digit extraction
