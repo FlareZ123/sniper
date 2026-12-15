@@ -4,7 +4,12 @@ on:
     branches:
       - ci/agent7
     paths:
-      - 'ci-trigger-reenable-only.yml'
+      - '.github/workflows/agent7-abelian-seed-graph.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/online-abelian-thue-game/sims/seed_graph33.cpp'
+      - 'problems/online-abelian-thue-game/sims/verify_seed_graph33.py'
+      - 'problems/online-abelian-thue-game/sims/PathMatchingAgent7.lean'
+      - 'scripts/test_agent7_abelian_seed_graph.sh'
 permissions:
   contents: read
 jobs:
@@ -14,5 +19,7 @@ jobs:
     steps:
       - name: Check out exact tested revision
         uses: actions/checkout@v4
+      - name: Install pinned Lean toolchain
+        uses: ./.github/actions/setup-pinned-lean
       - name: Compile generator and independently verify the best matching-refined certificate
         run: bash scripts/test_agent7_abelian_seed_graph.sh
