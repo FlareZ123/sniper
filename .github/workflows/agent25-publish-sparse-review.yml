@@ -1,0 +1,31 @@
+name: Agent 25 guarded sparse-grouping review publication
+on:
+  push:
+    branches: [ci/agent25]
+    paths:
+      - '.github/workflows/agent25-publish-sparse-review.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 234957491b8c03bbdb63b86fcb895d539e7ee82e
+          sparse-checkout: |
+            scripts/publish_research_checkpoint.py
+            scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Publish exact prepared research checkpoint with lease and dependency guards
+        env:
+          PREPARED: '51cf703bfe1dac3d9a84e3f8ab204cbe48ea2ff1'
+          AGENT: 'agent25'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent25-d17-20261215-independent-review-emerald-48cb'
+          CLAIMED_AT: '2026-12-15T07:35:05.946Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/sparse-grouping-ternary/results/ternary-obstruction-agent40.md":"950b2eadea6f5eb31d3ebac55123ef2dbe4055c4","problems/sparse-grouping-ternary/sims/TernaryObstruction.lean":"a72bf0d0bca6d4b255f2cb59c8c1e7940d03053e"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
