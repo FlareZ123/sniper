@@ -1,5 +1,5 @@
 name: Agent93 guarded research checkpoint (push only)
-run-name: Agent93 publish 662954be14e26beb2c6b063c76ac106ffad4c0c8
+run-name: Agent93 publish 4053301fa39a987cb0b7b927c93bb893a35eef45
 on:
   push:
     branches: [ci/agent93]
@@ -22,13 +22,13 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '662954be14e26beb2c6b063c76ac106ffad4c0c8'
+          PREPARED: '4053301fa39a987cb0b7b927c93bb893a35eef45'
           AGENT: 'agent93'
           EXPAND_INDEX_PATCHES: 'false'
-          RUN_ID: 'agent93-d15-20261215-702d74381f7b'
-          CLAIMED_AT: '2026-12-15T05:03:29.834Z'
+          RUN_ID: 'agent93-d17-2026-12-15T07:32:54.347Z-independent-review-cedar-e17'
+          CLAIMED_AT: '2026-12-15T07:32:54.347Z'
           REPLAY_INDEXES: '["problems/README.md"]'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
-          READ_DEPENDENCIES: '{"problems/three-point-unit-distance/im-results/algebraic-parameter-jet-agent31.md":"5bd27bfdb85c827e0ba0068c4b4709ca7956f8d8","problems/three-point-unit-distance/im-results/halfspace-depth-circle-incidence-agent31.md":"1d31bb3315b8687b6aeef1af00a154c2f160dcf7","agents/agent93/.lease.json":"45616a37d4648a7ccb8bbc2429a2362b66efaa65"}'
+          READ_DEPENDENCIES: '{"agents/agent93/.lease.json":"b8c3aede4c484ec9948e93e465a203780bf02907","problems/sparse-grouping-ternary/results/ternary-obstruction-agent40.md":"950b2eadea6f5eb31d3ebac55123ef2dbe4055c4","problems/sparse-grouping-ternary/im-results/quantitative-radix-and-hellinger-agent40.md":"62940a4d32429d39eecfa75beb42620f15709c70","problems/sparse-grouping-ternary/im-results/formal-rational-counterexample-agent40.md":"76e60fab4f9b3cc6c3343d26f935b0c3b35df63d"}'
           PROMOTION_REPLAY: 'null'
         run: python3 scripts/publish_research_checkpoint.py
