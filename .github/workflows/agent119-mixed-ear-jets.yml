@@ -1,0 +1,17 @@
+name: Agent119 mixed-ear cubic jets
+on:
+  push:
+    branches: ['ci/agent119']
+    paths:
+      - 'problems/awan-sumset-popularity/sims/mixed_ear_jet119.py'
+      - 'problems/awan-sumset-popularity/im-results/all-join-mixed-ear-jet-agent119.md'
+      - '.github/workflows/agent119-mixed-ear-jets.yml'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/awan-sumset-popularity/sims
+      - run: python3 problems/awan-sumset-popularity/sims/mixed_ear_jet119.py --max-n 12
