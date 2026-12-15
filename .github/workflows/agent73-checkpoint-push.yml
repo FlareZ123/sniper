@@ -1,0 +1,34 @@
+name: Agent73 guarded research checkpoint (push adapter)
+run-name: Research checkpoint agent73 82fd628e99d448b59c217f4619ea61ca1379e848
+on:
+  push:
+    branches: [ci/agent73]
+    paths: ['.github/workflows/agent73-checkpoint-push.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent73'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '82fd628e99d448b59c217f4619ea61ca1379e848'
+          AGENT: 'agent73'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent73-d15-2026-12-15T033258743Z-resolvent-8d61'
+          CLAIMED_AT: '2026-12-15T03:32:58.743Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/skew-fkm-shift-bound/im-results/quadratic-ribbon-agent73.md":"4799338b2c84343f574942ce4e0726350cf5c810","problems/skew-fkm-shift-bound/im-results/quadratic-ribbon-review-agent133.md":"c2b1a8fe0f7e799f89a4e484664f5894217991bc","problems/skew-fkm-shift-bound/sims/QuadraticRibbon73.py":"9c843a108290c8919d0aca6102a6c8dd562c0e13","problems/skew-fkm-shift-bound/sims/UniversalComparableRibbon73.py":"d42b95e13089bb87484105a1897a9fd9c54a5363"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
