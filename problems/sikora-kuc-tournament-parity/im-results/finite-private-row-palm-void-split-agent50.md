@@ -28,11 +28,16 @@ For fixed \(B\), the events \(E_{B,f}\) are disjoint as \(f\) varies. Every conf
 \[
 \sum_{j\le hK}\binom{|Y|}{j}.
 \]
-On the event \(|Y|\le Cm\) and \(K\ge\kappa m\), there is a function \(\omega_{C,\kappa}(h)\to0\) as \(h\downarrow0\) such that the logarithm of this factor is at most
+On the event \(|Y|\le Cm\) and \(K\ge\kappa m\), put \(H(x)=-x\log x-(1-x)\log(1-x)\) and, for \(h\kappa/C\le1/2\), define
+\[
+\omega_{C,\kappa}(h)=
+\max\left\{2h\log2,\frac C\kappa H\left(\frac{h\kappa}{C}\right)\right\}.
+\]
+Then \(\omega_{C,\kappa}(h)\to0\) as \(h\downarrow0\), and the logarithm of the exceptional-set count is at most
 \[
 \omega_{C,\kappa}(h)K+O(\log K).
 \]
-Indeed, if \(|Y|\ge2hK\), use the binomial entropy bound; otherwise the factor is at most \(2^{|Y|}\le e^{2hK\log2}\). The sum over \(f\) costs no additional entropy: for fixed \(B\), the \(E_{B,f}\) are disjoint, so a uniform estimate of the form \(\mathcal W(E_{B,f})\le q^K\mathbb P(E_{B,f})\) sums to at most \(q^K\). Only the choice of \(B\) costs \(\exp(\omega_{C,\kappa}(h)K+O(\log K))\). Choose \(h\) so that \(\omega_{C,\kappa}(h)<-\tfrac12\log q\).
+Indeed, if \(|Y|\ge2hK\), the binomial entropy bound gives \(|Y|H(hK/|Y|)\), whose ratio to \(K\) is increasing in \(|Y|/K\le C/\kappa\); otherwise the count is at most \(2^{|Y|}\le e^{2hK\log2}\). The sum over \(f\) costs no additional entropy: for fixed \(B\), the \(E_{B,f}\) are disjoint, so a uniform estimate of the form \(\mathcal W(E_{B,f})\le q^K\mathbb P(E_{B,f})\) sums to at most \(q^K\). Only the choice of \(B\) costs \(\exp(\omega_{C,\kappa}(h)K+O(\log K))\). Choose \(h\) so that \(\omega_{C,\kappa}(h)<-\tfrac12\log q\).
 
 Write \(\mathcal W(A)=\mathbb E[V1_A]\) for the weighted mass being estimated. For a fixed pattern \((B,f)\), define the forbidden region in core \(i\) by
 \[
@@ -92,6 +97,12 @@ The fixed witnesses contribute only fixed unary signs to the remaining cell prob
 
 ## 6. A reusable affine-rank transfer bound
 
+A local two-atom pair at counts \(n,n+2\) gives both values of the internal edge-parity bit, since
+\[
+\binom{n+2}{2}-\binom n2=2n+1
+\]
+is odd.
+
 Suppose, after the local atom step and conditioning on the exterior data, independent core bits \(X_1,\ldots,X_K\in\mathbb F_2\) remain, with \(0<\gamma\le1/2\) and
 \[
 \mathbb P(X_i=0)\ge\gamma,\qquad \mathbb P(X_i=1)\ge\gamma.
@@ -105,6 +116,18 @@ For \(\gamma=1/2\) the bits are fair and the bound is immediate. Otherwise, writ
 \mathbb E[2^{-Z}]=(1-\gamma)^r.
 \]
 Thus once the problem-specific parity matrix has linear rank, the local two-atom bound yields exponential suppression without requiring perfectly fair core bits. This lemma does not establish the needed rank for the Sikora--Kuc constraints; that incidence/rank statement remains problem-specific.
+
+### Conditional rank shortcut for the all-even-outdegree event
+
+If the event \(E\) in the original problem is exactly that every vertex has even outdegree, and if the two candidate points used in each count toggle have identical orientations to **every** vertex outside their core (including exceptional residual rows), then the required rank statement has a simple proof. For each core \(M_i\), sum the outdegrees of its vertices modulo two:
+\[
+D_i=\sum_{v\in M_i}d^+(v)\pmod2.
+\]
+The event \(E\) forces every \(D_i=0\). Changing the total candidate count in core \(i\) from \(n\) to \(n+2\) adds \(2n+1\) internal edges, an odd number. The identical outside orientations make the two new vertices contribute either zero or two outgoing edges to each outside vertex, so all external contributions to \(D_i\) are even. For another core \(M_j\), each of its vertices gains either zero or two outgoing edges to the two new vertices, so \(D_j\) is unchanged. Thus the core two-atom bits act on \((D_1,\ldots,D_K)\) by the identity matrix, giving rank \(K\).
+
+This is conditional on both the all-even-outdegree definition of \(E\) and homogeneity of the selected cell against every outside vertex, not merely the other cores. Homogeneous inter-core orientations alone do not control exceptional residual rows; if those rows can distinguish the two new vertices, this rank argument does not apply. Confirm these premises against the original problem statement and the selected signature partition before using this as the problem-specific rank proof.
+
+
 
 ## 5. What this reduction resolves, and what it does not
 
