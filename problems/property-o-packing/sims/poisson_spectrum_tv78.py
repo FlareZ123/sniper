@@ -74,7 +74,7 @@ def verify():
         bound = Decimal(6) * e4 / Decimal(k + 1) + tail / Decimal(2)
         assert tv <= bound + Decimal("1e-60"), (k, tv, bound)
 
-    # Two-term coefficient expansion and TV asymptotic.
+    # Two-term coefficient, total-variation, and separated-tail asymptotics.
     for k, coefficient_tolerance, tv_tolerance in (
             (100, Decimal("0.015"), Decimal("0.010")),
             (200, Decimal("0.008"), Decimal("0.005")),
@@ -95,13 +95,26 @@ def verify():
                                    + poisson(h - 1))
             error = abs(Decimal(k) ** 2 * (th - ph - first / Decimal(k)) - second)
             assert error < coefficient_tolerance, (k, h, error)
+
         tv = decimal_spectrum_tv(t, k)
         first_tv = Decimal(4) * p0
         second_tv = Decimal(2) * p0
         scaled_error = abs(Decimal(k) ** 2 * (tv - first_tv / Decimal(k)) - second_tv)
         assert scaled_error < tv_tolerance, (k, scaled_error)
 
-    print("PASS: composition identity k<=12; exact spectra k<=100; TV bound k=3..100; two-term coefficient and TV asymptotics k=100,200,400")
+        for r in range(11):
+            tau = sum((Decimal(x.numerator) / Decimal(x.denominator) for x in t[r:]),
+                      Decimal(0))
+            poisson_tail = sum((poisson(h) for h in range(r, k + 120)), Decimal(0))
+            first_tail = -Decimal(2) * poisson(r - 2)
+            second_tail = Decimal(2) * (poisson(r - 4) + poisson(r - 3) - poisson(r - 2))
+            tail_error = abs(Decimal(k) ** 2 *
+                             (tau - poisson_tail - first_tail / Decimal(k)) - second_tail)
+            tail_tolerance = (Decimal("0.016") if k == 100 else
+                              Decimal("0.008") if k == 200 else Decimal("0.004"))
+            assert tail_error < tail_tolerance, (k, r, tail_error)
+
+    print("PASS: composition identity k<=12; exact spectra k<=100; TV bound k=3..100; two-term coefficient, TV, and separated-tail asymptotics k=100,200,400")
 
 
 if __name__ == "__main__":
