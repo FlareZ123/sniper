@@ -9,6 +9,14 @@ Keep each row to a title, a status, and a short description of the unfinished wo
 
 Insert new rows directly after the last table row, with no intervening blank line. Keep supporting-directory notes above the table; the table is the final content of this file. Use the [literal row editor](../docs/portfolio-and-results.md#connector-only-portfolio-row-construction) or guarded compact replay.
 
+
+## Active target: WOWII Conjecture 395a
+
+- **Problem:** [Mode-degree and matching bound for the 2-domination number](wowii-395a-2domination-mode-matching/README.md).
+- **Original source:** E. DeLaVina, *Written on the Wall II*, Conjecture 395a (UHD).
+- **Status:** active / open in the 2026-12-09 formal-conjectures snapshot; no proof or disproof established here.
+- **Current mathematical progress:** a vertex-cover lemma gives `gamma_2(G) <= |A_delta| + 2 mu(G[V-A_delta])`; hence the conjecture follows when `mu(G[V-A_delta]) <= |M|-|A_delta|+mu(G[N(A_2)])`. The remaining regime and the stronger min-degree variant are recorded in the dossier.
+
 ## Supporting directories for already registered questions
 
 - [planar-dice-degree-sequences/README.md](planar-dice-degree-sequences/README.md): A17 alternate exact uniform-gadget proof of canonical [MO 519598](../results/records/dice-planar-degree-realization.md), A91 independent ACCEPT, exact constructive Lean parity-lattice and first-hit large-d asymptotics companions. No duplicate original count.
