@@ -543,3 +543,11 @@ The exact valuation coverage now includes all spine lengths >=2, with a separate
 - s>=3: val(F4)=s+max(3,tau(P_s[B])+1) as above. The s=3 case has tau<=1 and an explicit construction: choose any two spine positions (a vertex cover), colour them 2,3, the remaining spine 1, and all leaves 0. For s>=4 use the weighted-cover construction in the manuscript.
 
 Regression now covers one-spine stars L=1..4, all vectors {1,2,3}^2 at s=2, all vectors {1,2,3}^s for s=3..6, plus 60 deterministic nonuniform vectors at each s=7..9: 1,273 total valuation comparisons, 628 leading coefficient comparisons. Local run PASS. Main script path remains problems/caterpillar-ps4-reconstruction/sims/agent50/weighted_cover_valuation.py; reusable CI branch script commit a01446fa6e334b7734641989b6ad3976384b9d90 and run 49670111479 URL https://github.com/FlareZ123/sniper/actions/runs/49670111479 were queued at last inspection.
+
+### Additional validation and final boundary (2026-12-15 23:07 UTC)
+
+Extended local category-pattern testing beyond the committed regression: exhaustive L_i∈{1,2,3,4} for s=3,4,5 plus 200 deterministic s=6 vectors (with the existing 180 s=7..9 samples and small cases) passed 1,737 valuation cases and 897 leading-coefficient cases. Since the formulas depend on leaf counts only through categories 1, 2, and >=3, using 3 or 4 as representatives covers the entire category distinction. The committed reproducibility script was then broadened to include one-spine stars and all s=2 vectors in {1,2,3}; its final local run passes 1,273 valuation cases and 628 leading-coefficient cases.
+
+One-spine exact boundary: if L<3, there are fewer than four vertices and F4=0; if L>=3, val(F4)=6 by the mandatory weight 0+1+2+3 lower bound and colouring the centre 1, three leaves 0,2,3, and all extra leaves 0. For s=2, same mandatory lower bound and spine colours 1,2 with one leaf3 and all others0 attain 6. The general formula for s>=3 remains unchanged.
+
+Latest CI test branch head commit a01446fa6e334b7734641989b6ad3976384b9d90; run 49670111479 URL https://github.com/FlareZ123/sniper/actions/runs/49670111479 remains queued at last check. Never claim CI passed unless this exact head SHA completes successfully.
