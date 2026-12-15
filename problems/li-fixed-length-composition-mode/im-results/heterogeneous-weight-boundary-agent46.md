@@ -40,6 +40,26 @@ The failure persists even if the coordinate-weight ratio is itself log-concave a
 \]
 Both are positive log-concave, and \(g_1/g_2=(1,1,1,1,1/2,1/4)\) is also positive, log-concave and nonincreasing. At total 5 the maximum masses are \((32,12,5)\) at \(k=3,4,5\), so \(12^2=144<160=32\cdot5\). Thus a simple monotone likelihood-ratio alignment condition, even combined with log-concavity of the ratio, is not sufficient either.
 
+## Infinite family from a pure exponential tilt
+
+There is a particularly simple infinite family. For any integer \(q\ge2\), use the two coordinate weights
+\[
+ f_1(j)=q^j,\qquad f_2(j)=1\qquad (0\le j\le S).
+\]
+Both are positive and log-linear, hence log-concave. For \(k>S/2\), the conditional maximum mass is
+\[
+ D(k)=q^k+q^{S-k}.
+\]
+For every \(S\ge5\), choose \(k=\lfloor S/2\rfloor+2\), so \(k-1,k,k+1\) are all distinct-pair support points. Put \(A=q^{k-1}\), \(B=q^{S-k-1}\), and \(u=q^2\). Then
+\[
+ D(k-1)=A+uB,\quad D(k)=q(A+B),\quad D(k+1)=uA+B.
+\]
+The exact identity
+\[
+ (A+uB)(uA+B)-u(A+B)^2=AB(u-1)^2>0
+\]
+gives \(D(k-1)D(k+1)>D(k)^2\). Thus a pure exponential tilt already produces strict log-convexity, for every total \(S\ge5\); no complicated coordinate weights are needed. The algebraic identity and its strict consequence for \(q>1\) are kernel-checked as `exponential_tilt_identity` and `exponential_tilt_failure` in the Lean file. The Python regression checks a finite grid of \((q,S)\) instances.
+
 ## First possible total for a two-coordinate failure
 
 For two positive log-concave coordinate weights, no failure is possible at total \(S\le4\). For \(S\le3\), the maximum has at most two support values, so log-concavity is automatic. At \(S=4\), if the cap \(U\ge4\), write the three masses as
