@@ -17,3 +17,5 @@ jobs:
         run: python3 problems/random-sumset-fringe-tail/sims/fixed_size_functional12.py
       - name: Finite moment poles and coefficient identities
         run: python3 problems/random-sumset-fringe-tail/sims/finite_moment_poles12.py
+      - name: Check subcritical collision identities and rank bounds
+        run: python problems/random-sumset-fringe-tail/sims/subcritical_collisions12.py
