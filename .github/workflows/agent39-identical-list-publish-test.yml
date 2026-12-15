@@ -1,0 +1,50 @@
+name: Agent39 identical-list theorem publication and regression
+on:
+  push:
+    branches: [ci/agent39]
+    paths:
+      - '.github/workflows/agent39-identical-list-publish-test.yml'
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/identical_list_agent39.py'
+permissions:
+  contents: read
+jobs:
+  publish:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '835a89511c30edfe64944a6c23c45f543641c064'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'e20077a8cfa22638b904e34ea5de44cfac65a53b'
+          AGENT: 'agent39'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent39-d1-20261215-quartic-horizon-b59d71dc'
+          CLAIMED_AT: '2026-12-15T01:54:36.209Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /problems/wang-sun-circular-restricted-sumsets/sims/identical_list_agent39.py
+          sparse-checkout-cone-mode: false
+      - name: Verify and execute the exact checker
+        run: |
+          test "$(git hash-object 'problems/wang-sun-circular-restricted-sumsets/sims/identical_list_agent39.py')" = 8b14132a2097be0df2a8ca1e8bd96629a2504478
+          python3 'problems/wang-sun-circular-restricted-sumsets/sims/identical_list_agent39.py'
