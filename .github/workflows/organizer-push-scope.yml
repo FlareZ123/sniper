@@ -30,8 +30,24 @@ jobs:
         run: python3 scripts/test_ci_push_scope.py
       - name: Inspect exact workflow census
         run: python3 scripts/ci_push_scope.py --revision HEAD --branch ci/organizer --limit 30
-      - name: Inspect a pinned active research branch with known overlapping workflows
+      - name: Compare exact Agent50 Gaussian test push with overlapping workflows
         run: |
           set -euo pipefail
-          git fetch --no-tags --depth=1 origin 835fdc1081b09b4a216220058a7ff4b624e0eba2
-          python3 scripts/ci_push_scope.py --revision FETCH_HEAD --branch ci/agent115 --limit 30
+          git fetch --no-tags --depth=2 origin 620c42a65a668e1a390b90e02942f8da82431017
+          python3 scripts/ci_push_scope.py --revision 620c42a65a668e1a390b90e02942f8da82431017 --before 85e995ffa249a41e71435252ccf5bf70679d098b --branch ci/agent50 --limit 30 | tee "$RUNNER_TEMP/agent50-scope.json"
+          python3 - "$RUNNER_TEMP/agent50-scope.json" <<'PY'
+          import json, sys
+          report = json.load(open(sys.argv[1]))
+          rows = {x["path"]: x for x in report["matches"]}
+          expected = {
+              "agent50-gaussian-lattice-adaptive.yml": "literal-match",
+              "hamming-codeword-trade-agent105.yml": "unfiltered",
+              "petrov-m2-gram-core-agent117.yml": "unfiltered",
+          }
+          for filename, classification in expected.items():
+              row = rows[".github/workflows/" + filename]
+              assert row["branch_match"] == "yes", row
+              assert row["literal_path_evidence"]["classification"] == classification, row
+          assert report["comparison"]["changed_paths_total"] == 3, report["comparison"]
+          print("PASS: exact Gaussian push identifies two unfiltered unrelated workflows")
+          PY
