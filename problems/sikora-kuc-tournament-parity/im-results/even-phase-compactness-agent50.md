@@ -74,6 +74,44 @@ For the uniform assertion, for each point of the compact set \(K_{C,\epsilon}\),
 \]
 is strictly positive everywhere on the compact set, hence has a positive minimum \(\eta\). This is the claimed uniform finite witness. \(\square\)
 
+## Phase concentration under independent block decomposition
+
+There is a short quantitative consequence of the deficiency which explains the exponent \(3N+2\) appearing in the finite-difference proposal. Let \(D\) be the Poisson configuration at intensity \(\lambda\), let \(\Phi(D)\in\mathbb S^1\) be its phase, and put
+\[
+p_e=\mathbb P(|D|\equiv e\!\!\pmod2),\qquad
+H_e=\mathbb E[\Phi(D)1_{\{|D|\equiv e\}}],\qquad
+d_\lambda=1-|H_0|-|H_1|.
+\]
+Choose \(z_e=H_e/|H_e|\) when \(H_e\ne0\), and any unit complex number otherwise. Then the exact identity
+\[
+\mathbb E\big[|\Phi(D)-z_{|D|\bmod2}|^2\big]
+=2\sum_{e=0}^1(p_e-|H_e|)=2d_\lambda
+\tag{**}
+\]
+holds. In particular, \(\mathbb E|\Phi(D)-z_{|D|\bmod2}|\le\sqrt{2d_\lambda}\).
+
+Now take \(k\) independent Poisson blocks \(D_1,\ldots,D_k\), each at intensity \(\lambda\). Suppose the phase of their union admits the exact block decomposition
+\[
+\Phi(D_1\cup\cdots\cup D_k)
+=C(e_1,\ldots,e_k)\prod_{j=1}^k\Phi(D_j),
+\qquad e_j=|D_j|\bmod2,
+\]
+where \(C\in\mathbb S^1\) depends only on the block parities. Replacing each block phase by its parity centre gives a model phase
+\[
+\widetilde\Phi_k=C(e_1,\ldots,e_k)\prod_{j=1}^kz_{e_j}.
+\]
+The telescoping product inequality gives
+\[
+\mathbb E|\Phi(D_1\cup\cdots\cup D_k)-\widetilde\Phi_k|
+\le k\sqrt{2d_\lambda}.
+\]
+Consequently every parity-restricted phase expectation differs from its block-centre model by at most \(k\sqrt{2d_\lambda}\). If \(d_\lambda\le c\lambda^{3N+2}\) and \(k\le N+1\), this error is \(O_{N,c}(\lambda^{N+1})\), since
+\[
+\frac{3N+2}{2}\ge N+1.
+\]
+
+This proves the concentration/error part of the arbitrary-finite-cutoff step, **conditional on the displayed exact block-decomposition identity**. The remaining algebraic obligation is to verify the actual cross-block factor \(C(e_1,\ldots,e_k)\) for the tournament phase and show that the resulting block-centre parity expectations are exactly the samples of the proposed \(F_0,F_1\) (after the stated Poisson normalization). No such identification is asserted here.
+
 ## Finite-sample coefficient recovery
 
 The remaining analytic bridge can be separated cleanly from the phase argument. Fix \(N\ge0\), \(B\ge2\), and suppose \(|a_n|,|f_n|\le B^n\) for all \(n\), with \(a_n=0\) and \(f_n=0\) on the opposite parity. Define
