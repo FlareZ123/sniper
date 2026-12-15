@@ -1,0 +1,52 @@
+name: Agent16 twofold cycle-type interlacing
+on:
+  push:
+    branches: [ci/agent16]
+    paths:
+      - '.github/workflows/agent16-repeat-two.yml'
+      - 'problems/long-cycle-eulerian-interlacing/results/twofold-type-interlacing-agent16.md'
+      - 'problems/long-cycle-eulerian-interlacing/sims/RepeatTwo16.cpp'
+      - 'problems/long-cycle-eulerian-interlacing/sims/RepeatBounds16.py'
+      - 'problems/long-cycle-eulerian-interlacing/sims/RepeatEnvelope16.lean'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/long-cycle-eulerian-interlacing/results
+            problems/long-cycle-eulerian-interlacing/sims
+      - name: Verify exact certificate inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/long-cycle-eulerian-interlacing/sims/RepeatTwo16.cpp)" = 2e379bc6afacfdffa5489961150caea74899c65b
+          test "$(git hash-object problems/long-cycle-eulerian-interlacing/sims/RepeatBounds16.py)" = 4554a3ae6f99bd6a54d33ccffa74f1875c9b44db
+          test "$(git hash-object problems/long-cycle-eulerian-interlacing/sims/RepeatEnvelope16.lean)" = d3268a18b0cd39e200453fa0b041cad15f268927
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - name: Exact rational and GMP replay
+        working-directory: problems/long-cycle-eulerian-interlacing/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 RepeatBounds16.py
+          if ! pkg-config --exists gmpxx; then sudo apt-get update && sudo apt-get install -y libgmp-dev; fi
+          g++ -std=c++17 -O3 RepeatTwo16.cpp -lgmpxx -lgmp -o repeat_two
+          ./repeat_two 69 | tee repeat-two.log
+          grep -Fx 'PASS n=69 strict rows=334802 exceptions=2 signs=39244370' repeat-two.log
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel check envelope soundness and exact margins
+        working-directory: problems/long-cycle-eulerian-interlacing/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o RepeatEnvelope16.olean RepeatEnvelope16.lean | tee lean-repeat.log
+          LEAN_PATH="$PWD" leanchecker --verbose RepeatEnvelope16
+          python3 -c 'import re; s=open("lean-repeat.log").read(); a=re.findall(r"depends on axioms: \[(.*?)\]",s); assert len(a)==9 and "does not depend on any axioms" in s and all(set(x.split(", "))<= {"propext","Classical.choice","Quot.sound"} for x in a), a'
