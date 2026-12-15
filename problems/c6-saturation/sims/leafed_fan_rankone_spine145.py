@@ -8,6 +8,7 @@ from itertools import combinations,product
 from collections import defaultdict,Counter
 import time,sys
 A=range(4);B=-1;F=-2
+RANK_CONSTANT=0;THRESHOLD=0
 
 def compatible(L,u,v):
     i,d=u;j,e=v
@@ -64,8 +65,8 @@ def c6(g):
     return False
 
 def aug(g,r):
-    n=len(g);h=[set(x) for x in g]+[set() for _ in range(4)]
-    for a,b in [(0,1),(2,3)]:h[n+a].add(n+b);h[n+b].add(n+a)
+    n=len(g);h=[set(x) for x in g]+[set() for _ in range(len(A))]
+    for a,b in ((t,t+1) for t in range(0,len(A),2)):h[n+a].add(n+b);h[n+b].add(n+a)
     for i,c in enumerate(r):
         if c>=0:h[i].add(n+c);h[n+c].add(i)
     return h
@@ -87,15 +88,15 @@ def lower(g,r,uncolored=False,allowed=None):
             if b not in match or dfs(match[b],seen):match[b]=a;return True
         return False
     for a in sorted(E):dfs(a,set())
-    return 2*len(aa)-len(bb)-ff-len(E)+len(match)
+    return RANK_CONSTANT+2*len(aa)-len(bb)-ff-len(E)+len(match)
 
 def initial_roles(g,Fset,cnt):
-    # Use placeholder hue 4 for unassigned mark.
+    # Use placeholder hue len(A) for unassigned mark.
     apos=sorted(set(range(len(g)))-Fset-set().union(*(g[w] for w in Fset)))
     for mask in range(1<<len(apos)):
       if len(sys.argv)>4 and not int(sys.argv[4])<=mask<int(sys.argv[5]):continue
       marks={v for j,v in enumerate(apos) if mask>>j&1}
-      rr=[F if v in Fset else 4 if v in marks else B for v in range(len(g))]
+      rr=[F if v in Fset else len(A) if v in marks else B for v in range(len(g))]
       def ywitness(i,h,r,ys):
         if i==len(fs):
             # Assign/insert one y-mark for every selected B.
@@ -103,15 +104,15 @@ def initial_roles(g,Fset,cnt):
             def yport(j,h,r):
                 if j==len(Y):
                     # every B has at least one port
-                    for b in [u for u,c in enumerate(r) if c==B and not any(r[a]>=0 for a in h[u])]:h,r,_=add(h,r,b,4)
+                    for b in [u for u,c in enumerate(r) if c==B and not any(r[a]>=0 for a in h[u])]:h,r,_=add(h,r,b,len(A))
                     cnt['shapes']+=1
-                    if lower(h,r,True)>=0:cnt['shape_bound']+=1;return
+                    if lower(h,r,True)>=THRESHOLD:cnt['shape_bound']+=1;return
                     aa=[v for v,c in enumerate(r) if c>=0]
                     cons={}
                     for a,b in combinations(aa,2):
                         p3=path(h,a,b,3);p4=path(h,a,b,4)
                         if p3 or p4:cons[a,b]=cons[b,a]=(p3,p4)
-                    fixed={v:c for v,c in enumerate(r) if 0<=c<4};un=[v for v in aa if r[v]==4]
+                    fixed={v:c for v,c in enumerate(r) if 0<=c<len(A)};un=[v for v in aa if r[v]==len(A)]
                     def color(j,asgn):
                         if j==len(un):
                             R=[asgn[v] if v in asgn else c for v,c in enumerate(r)]
@@ -144,7 +145,7 @@ def extend(g,r,w,t,length):
       for v in range(len(g)):
         for d in range(1,L+1):
           if not path(g,w,v,L-d):continue
-          for roles in product((B,0,1,2,3),repeat=d-1):
+          for roles in product((B,*A),repeat=d-1):
             K=[set(x) for x in g];R=r.copy();a=v;ok=True
             for role in roles+(hue,):
                 if R[a]==F and role>=0:ok=False;break
@@ -165,7 +166,7 @@ def search(g,r,cnt,seen,depth=0):
     if key in seen:return
     seen.add(key);cnt['states']+=1
     cnt['max_depth']=max(cnt['max_depth'],depth)
-    if lower(g,r)>=0:cnt['bound']+=1;return
+    if lower(g,r)>=THRESHOLD:cnt['bound']+=1;return
     h=aug(g,r);n=len(g)
     req=[(v,0,3) for v,c in enumerate(r) if c==B and not path(h,n,v,3)]
     req.extend((v,t,4) for v,c in enumerate(r) if c==F for t in A if not path(h,n+t,v,4))
@@ -174,11 +175,11 @@ def search(g,r,cnt,seen,depth=0):
         for a in sorted(E):
             for w,c in enumerate(r):
                 if c==F and not path(h,a,w,4):missing[a]=w;break
-        if missing and lower(g,r,allowed=E-set(missing))>=0:
+        if missing and lower(g,r,allowed=E-set(missing))>=THRESHOLD:
             # Some old mark lacking a leaf-to-far four-path must actually be leafed.
             # A four-path through a hub must start via its own hue; internal P paths
             # cannot change, since the full cycle is already present.
-            forced=[a for a in missing if lower(g,r,allowed=E-{a})>=0]
+            forced=[a for a in missing if lower(g,r,allowed=E-{a})>=THRESHOLD]
             choices=forced[:1] if forced else sorted(missing)
             cnt['leaf_branch']+=1
             for a in choices:

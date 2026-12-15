@@ -1,0 +1,13 @@
+name: Agent145 degree-eleven rank-two far spine
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - 'problems/c6-saturation/sims/leafed_fan_ranktwo_spine145.py'
+      - '.github/workflows/agent145-leafed-fan-ranktwo.yml'
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python problems/c6-saturation/sims/leafed_fan_ranktwo_spine145.py
