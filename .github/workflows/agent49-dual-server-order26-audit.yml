@@ -9,6 +9,7 @@ on:
       - 'problems/dual-server-nordhaus-gaddum/sims/audit26_agent49.py'
       - 'problems/dual-server-nordhaus-gaddum/sims/Order26IncidenceAgent49.lean'
       - 'problems/dual-server-nordhaus-gaddum/sims/audit_b6_agent49.py'
+      - 'problems/dual-server-nordhaus-gaddum/sims/audit_b6_weak_relax_agent49.py'
       - 'problems/dual-server-nordhaus-gaddum/sims/audit_a4_agent49.py'
       - 'problems/dual-server-nordhaus-gaddum/sims/Six27A4.tar.gz'
       - 'problems/dual-server-nordhaus-gaddum/sims/order26-six-agent81/verify.py'
@@ -62,6 +63,9 @@ jobs:
       - name: Replay the independent A30/A81 six-server chain
         run: |
           python problems/dual-server-nordhaus-gaddum/sims/audit_b6_agent49.py
+      - name: Diagnose reliance on the weak-partner cap
+        run: |
+          python problems/dual-server-nordhaus-gaddum/sims/audit_b6_weak_relax_agent49.py
       - name: Replay recurrence, profile census, and integer Farkas certificates
         run: |
           python problems/dual-server-nordhaus-gaddum/sims/audit26_agent49.py
