@@ -97,11 +97,10 @@ f(n+t p^k)\equiv f(n)+t p^k f'(n)\pmod{p^{k+1}}
 \]
 allows the next digit to be chosen arbitrarily to match any prescribed lift of 1. Induction proves the claim.
 
-In particular, for every \(t\pmod{p^{k-1}}\), both residues \(1+pt\) and \(1-pt\) occur as values of \(f\pmod{p^k}\), so the local equation
+In particular, for every \(t\pmod{p^{k-1}}\), both residues \(1+pt\) and \(1-pt\) occur as values of \(f\pmod{p^k}\). Reducing any solution modulo p first forces each coordinate to be 1 mod p, so these are in fact **all** the local square-residue pairs:
 \[
-A(a)^2+A(b)^2\equiv2\pmod{p^k}
-\]
-has solutions with square-residue pair \((1+pt,1-pt)\). Thus divisibility of \(D\) by higher powers \(p^k\) does not force the two squares individually to remain 1 modulo \(p^k\). The useful rigidity is exactly the first-level mod-p collapse; scanning higher p-adic exponents for a stronger coordinate restriction is another dead end for these primes.
+(1+pt,1-pt),\qquad t\pmod{p^{k-1}}.
+\] Thus divisibility of \(D\) by higher powers \(p^k\) does not force the two squares individually to remain 1 modulo \(p^k\). The useful rigidity is exactly the first-level mod-p collapse; scanning higher p-adic exponents for a stronger coordinate restriction is another dead end for these primes.
 
 ## Exact collisions satisfying all three nontrivial local restrictions
 
