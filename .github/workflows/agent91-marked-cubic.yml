@@ -8,6 +8,8 @@ on:
       - problems/degree-monotone-saturation-uniform-linear/sims/marked_cubic_aux_agent91.py
       - .github/workflows/agent91-marked-cubic.yml
 
+ # Also checks the induced-matching and girth-five consequences.
+
 permissions:
   contents: read
 
