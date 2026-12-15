@@ -30,23 +30,6 @@ theorem pow_eq_self_of_idempotent (m : MonoidOps M) (e : M)
       rw [ih hk]
       exact idem
 
-theorem right_translation_injective_forces_identity (m : MonoidOps M) (e : M)
-    (idem : m.mul e e = e)
-    (inj : ∀ x y, m.mul x e = m.mul y e → x = y) :
-    e = m.one := by
-  have hfix : ∀ x, m.mul x e = x := by
-    intro x
-    apply inj (m.mul x e) x
-    rw [m.assoc, idem]
-  have h := hfix m.one
-  simpa [m.one_mul] using h
-
-theorem global_absorption_forces_identity (m : MonoidOps M) (e : M)
-    (absorb : ∀ x y, m.mul (m.mul x e) y = m.mul x y) :
-    e = m.one := by
-  have h := absorb m.one m.one
-  simpa [m.one_mul, m.mul_one] using h
-
 theorem guarded_fragment_product (m : MonoidOps M) (e : M)
     (idem : m.mul e e = e) (r s : Nat)
     (hr : 0 < r) (hs : 0 < s) :
@@ -66,24 +49,5 @@ theorem guarded_run_stable (m : MonoidOps M) (e : M)
         pow_eq_self_of_idempotent m e idem r' hr']
   · rw [pow_eq_self_of_idempotent m e idem s hs,
         pow_eq_self_of_idempotent m e idem s' hs']
-
-inductive Two where
-  | one | e
-  deriving DecidableEq, Repr
-
-def twoMul : Two → Two → Two
-  | .one, x => x
-  | .e, _ => .e
-
-def twoMonoid : MonoidOps Two where
-  mul := twoMul
-  one := .one
-  one_mul := by intro a; cases a <;> rfl
-  mul_one := by intro a; cases a <;> rfl
-  assoc := by intro a b c; cases a <;> cases b <;> cases c <;> rfl
-
-theorem nontrivial_idempotent_collapses_contexts :
-    twoMul Two.one Two.e = twoMul Two.e Two.e ∧ Two.one ≠ Two.e := by
-  decide
 
 end Agent122

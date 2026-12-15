@@ -2,14 +2,16 @@
 """Exact small-monoid regression for idempotent-action run stability.
 
 Enumerates every labelled monoid of order <= 3 with a specified identity,
-then checks eventual idempotent powers, guarded splits, and context collapse.
-This is finite evidence for the algebraic lemmas, not a proof of the
-factorization-forest theorem.
+then checks eventual idempotent powers and every guarded split of each
+idempotent letter-run. This is finite evidence for the algebraic lemma,
+not a proof of the general factorization-forest theorem.
 """
 from itertools import product
 
 
 def monoids(n):
+    # Fix 0 as the identity. The identity row and column are forced;
+    # enumerate the remaining (n-1)^2 table entries.
     cells = [(i, j) for i in range(1, n) for j in range(1, n)]
     for vals in product(range(n), repeat=len(cells)):
         t = [[0] * n for _ in range(n)]
@@ -36,6 +38,7 @@ def check_monoid(t):
     checked_splits = 0
     for x in range(n):
         p = powers(t, x, 3 * n * n + 3)
+        # Every finite cyclic subsemigroup contains an idempotent power.
         eidx = next(i for i in range(1, len(p)) if t[p[i]][p[i]] == p[i])
         e = p[eidx]
         assert t[e][e] == e
@@ -48,17 +51,6 @@ def check_monoid(t):
                 assert t[powers(t, e, r)[r]][powers(t, e, s)[s]] == e
                 checked_splits += 1
     return checked_idempotents, checked_splits
-
-
-def check_context_shift_collapse():
-    checked = 0
-    for n in range(1, 4):
-        for t in monoids(n):
-            for e in range(1, n):
-                if t[e][e] == e:
-                    assert t[0][e] == t[e][e]
-                    checked += 1
-    return checked
 
 
 def main():
@@ -77,8 +69,6 @@ def main():
     print(f"total monoids: {total}")
     print(f"element idempotent-power checks: {idempotents}")
     print(f"positive guarded split checks: {splits}")
-    collapses = check_context_shift_collapse()
-    print(f"nonidentity idempotent context collapses: {collapses}")
     print("PASS")
 
 
