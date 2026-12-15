@@ -1,0 +1,16 @@
+name: Agent109 quantitative GLZ left-window regression
+on:
+  push:
+    branches: [ci/agent109]
+    paths:
+      - 'problems/jacobi-stirling-descent-real-rootedness/sims/left-window-agent109.py'
+      - '.github/workflows/agent109-glz-left-window.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/jacobi-stirling-descent-real-rootedness/sims/left-window-agent109.py
