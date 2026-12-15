@@ -28,6 +28,8 @@ For cycles in K_v, subdividing the marked edges on a cycle C gives a cycle in G 
 
 The current A41/A100 cubic residual has no cycles of lengths three through five, so every K_v is a cubic girth-at-least-five graph carrying an induced matching of size three. This is stronger than merely requiring that any 4-cycle alternate marked and unmarked edges.
 
+Because A100 also excludes 5-cycles in G, every 5-cycle of K_v must contain at least one marked edge: a 5-cycle avoiding M_v would be a 5-cycle entirely in G[S]. Equivalently, deleting M_v from K_v leaves a subcubic graph of girth at least six. Thus M_v is not only an induced matching; it is a transversal of all 5-cycles of K_v.
+
 ## Theorem 3 — inherited edge connectivity and the only possible nontrivial 3-cut
 
 Assume G also has the A41 properties: no bridge or 2-edge cut, and every 3-edge cut has a singleton or triangle side. Since the residual is triangle-free, every 3-edge cut of G has a singleton side. Then K_v is 3-edge-connected. Moreover, in every nontrivial 3-edge cut of K_v, each shore contains at least one marked edge wholly inside it.
