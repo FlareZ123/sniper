@@ -11,11 +11,15 @@ permissions:
 jobs:
   exact-saving-event:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      - name: Replay A81 initial 313-row exact certificate
+        run: python3 problems/dual-server-nordhaus-gaddum/sims/order26-six-agent81/verify.py
+      - name: Replay A81 461-case exact completion certificate
+        run: python3 problems/dual-server-nordhaus-gaddum/sims/order26-six-agent81/verify_completion.py
       - name: Replay exact event probabilities and logical guards
         run: python3 problems/dual-server-nordhaus-gaddum/sims/audit_agent45_saving_event.py
