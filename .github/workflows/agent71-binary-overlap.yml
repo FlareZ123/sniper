@@ -1,0 +1,35 @@
+name: Agent71 binary conductor overlap theorem
+on:
+  push:
+    branches: [ci/agent71]
+    paths:
+      - '.github/workflows/agent71-binary-overlap.yml'
+      - 'problems/fooling-set-circulant-rank/sims/BinaryOverlap71.lean.gz'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/fooling-set-circulant-rank/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict tensor obstruction proof and kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '051a02ae38751ff0636e69eb35111761e4f9c28891541c9f557d14c26ead2484  problems/fooling-set-circulant-rank/sims/BinaryOverlap71.lean.gz' | sha256sum -c
+          work=$(mktemp -d)
+          gzip -dc 'problems/fooling-set-circulant-rank/sims/BinaryOverlap71.lean.gz' > "$work/BinaryOverlap71.lean"
+          cd "$work"
+          export LEAN_PATH="$PWD"
+          echo '0856b780bc6952331545413ab7ebd32e8e94520d714745542c5d65b65a7c54d3  BinaryOverlap71.lean' | sha256sum -c
+          lean --trust=0 --error=hasSorry -o BinaryOverlap71.olean BinaryOverlap71.lean | tee axioms.txt
+          python3 -c 'import re; t=open("axioms.txt").read(); a=re.findall(r"depends on axioms: \[([^\]]*)\]", t); assert len(a)==5; assert all(set(s.split(", ")) <= {"propext","Quot.sound","Classical.choice"} for s in a); print("OVERLAP AXIOM AUDIT PASS")'
+          leanchecker --verbose BinaryOverlap71
