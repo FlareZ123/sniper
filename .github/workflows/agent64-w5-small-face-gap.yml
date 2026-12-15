@@ -34,7 +34,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: 61ca8bc0b91d8df11fa98eb3c81301a054403663
+          PREPARED: e9ee3e2849516d03361a2d764cafbaf82ca9e438
           AGENT: agent64
           RUN_ID: agent64-d2-20261215T030652793Z-structural-cedar
           CLAIMED_AT: '2026-12-15T03:06:52.793Z'

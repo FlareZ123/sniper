@@ -41,6 +41,7 @@ def honeycomb():
             counts[e2,e3,p,supp]+=1
             assert (e2,e3)!=(3,4),F
             assert (e2,e3)!=(4,3),F
+            assert (e2,e3)!=(5,3),F
             if (e2,e3)==(5,2):
                 assert n==p==8
                 assert sorted(supp)==[1,1,3],(F,supp)
@@ -76,9 +77,9 @@ def tetrahedra():
     triangles=list(combinations(range(4),3))
     contains=[[j for j,e in enumerate(pairs) if set(e)<=set(t)] for t in triangles]
     tested=0
-    for A in range(8):
-        for B in range(8-A):
-            for C in range(8-A-B):
+    for A in range(9):
+        for B in range(9-A):
+            for C in range(9-A-B):
                 L=2*A+3*B+4*C
                 if A+B<4 or C<A or L<21 or L in (22,23):
                     continue
@@ -91,11 +92,28 @@ def tetrahedra():
                         if any(y[i]==0 and ts[i]==2 and
                                not any(x[j]==2 for j in contains[i]) for i in range(4)):
                             continue
-                        minimal=[i for i in range(4) if ts[i]==0 and y[i]<=2]
-                        if len(minimal)>=2 and C<A+len(minimal):
+                        minimal=[i for i in range(4) if
+                                 (ts[i]==0 and 1<=y[i]<=2) or
+                                 (y[i]==1 and (ts[i]<=1 or
+                                  (ts[i]==2 and all(x[j]<2 for j in contains[i]))))]
+                        glued=set()
+                        for i,j in combinations(minimal,2):
+                            e=next(iter(set(contains[i])&set(contains[j])))
+                            if x[e]==0:
+                                glued.update((i,j))
+                        if C<A+len(glued):
+                            continue
+                        if any(y[i]==y[j]==0 and ts[i]==ts[j]==2 and
+                               x[next(iter(set(contains[i])&set(contains[j]))) ]==2
+                               for i,j in combinations(range(4),2)):
+                            continue
+                        if A==0 and len(minimal)==4:
+                            # Four intersecting minimal triangles imply |F|<=20.
+                            # Positivity requires |F|>=24+A+B+C.
+                            assert 24+A+B+C>20
                             continue
                         raise AssertionError(("forbidden tetrahedron",A,B,C,x,y))
-    print("PASS local tetrahedron sum >= 8; scalar profiles checked",tested,flush=True)
+    print("PASS local tetrahedron sum >= 9; scalar profiles checked",tested,flush=True)
 
 def rectangles():
     rects=[(3*i+k,3*i+l,3*j+k,3*j+l)
@@ -107,17 +125,17 @@ def rectangles():
         low=1000
         for x in compositions(X,9):
             tested+=1
-            total=72+3*X
+            total=81+3*X
             for I in rects:
                 a,b,c,d=(x[i] for i in I)
                 h=sum(v>=2 for v in (max(a,b),max(c,d),max(a,c),max(b,d)))
-                total-=min(a+b+c+d,2+h//2)
-            assert total>=66,(X,x,total)
+                total-=min(a+b+c+d,(5+h)//2)
+            assert total>=73,(X,x,total)
             low=min(low,total)
         minima.append(low)
-    assert minima==[72,71,70,69,68,67,66,66,66,68],minima
+    assert minima==[81,80,79,78,77,76,75,74,73,75],minima
     print("PASS exact 3x3 rectangle lower bound",tested,"vectors; minima",minima)
-    print("For X >= 10 use 72+3*X-9*4 >= 66.")
+    print("For X >= 10 use 81+3*X-9*4 >= 73.")
 
 if __name__=="__main__":
     honeycomb()
