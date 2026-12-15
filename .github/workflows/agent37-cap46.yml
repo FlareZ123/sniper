@@ -1,0 +1,26 @@
+name: Agent37 separated four-six cut profiles
+on:
+  push:
+    branches: [ci/agent37]
+    paths:
+      - 'problems/nonbacktracking-stationary-hitting/sims/cap22_agent109/cap46_agent37.py'
+      - 'problems/nonbacktracking-stationary-hitting/sims/cap22_agent109/cap_profiles_general37.py'
+      - '.github/workflows/agent37-cap46.yml'
+jobs:
+  degree-profiles:
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [21, 23]
+        K: [4, 6]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact rational separated-shore certificate
+        working-directory: problems/nonbacktracking-stationary-hitting/sims/cap22_agent109
+        env:
+          N: ${{ matrix.n }}
+          CUT: ${{ matrix.K }}
+        run: |
+          python -u cap46_agent37.py --n "$N" --K "$CUT" --require
