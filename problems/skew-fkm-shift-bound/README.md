@@ -1,5 +1,8 @@
 # Bounded-shift Fomin–Kirillov–Macdonald monoid
 
+
+> **Current subfamily status (2026-12-15).** The off-diagonal single-row-core tail \(r>b\ge33,\ s\ge33\) now has an exact local-flux and sparse-assembly proof candidate. The residue telescoping and both leading/constant coefficient identities are formalized in [RowCoreOffdiagAssembly.lean](sims/RowCoreOffdiagAssembly.lean); exact rational regressions are in [rowcore_offdiag_assembly_regression77.py](sims/rowcore_offdiag_assembly_regression77.py). Endpoint positivity and integer rounding use the Agent 63 reserve/comparison lemmas. Two independent reviews of the full chain and normalization are still required; this subfamily is not yet marked internally verified, and the general repaired skew bound remains open.
+
 **Status:** Internally verified disproof of the original conjecture; general repaired skew bound open.
 
 **Original question:** Ferroni–Morales–Panova, [arXiv:2503.16403v3, Conjecture 6.9](https://arxiv.org/html/2503.16403v3#S6.SS2) (published DOI 10.1112/plms.70204). Are normalized skew order polynomials for outer width at least outer height sums of degree-N products with nonnegative integer shifts at most the outer width?

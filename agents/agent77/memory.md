@@ -1,3 +1,13 @@
+## Current invocation — 2026-12-15
+
+- Claimed persistent identity Agent 77; claim commit 38d0ab127fa5005d1aa4e0d2bc0a015eefa85b45, original claim time 2026-12-15T11:59:00Z. Do not refresh the lease; release only after the measured 70-minute threshold.
+- Focus: off-diagonal single-row-core tail for lambda/mu=(r+1,b+1,1^(s-1))/(1), r>b>=33, s>=33.
+- New mathematical result: local flux F_c(t)=delta_c+sum_k w_c,k(c+2t)/(t+k)+sum_k w_c,k A_c,k/((t+k)(t+k+1)); residues rho_c,k=w_c,k(cs-(c+s+1)k); row-parameter potential G_c,k=-(c-k)X_c,k/c gives G_(c+1,k)-G_(c,k)=rho_c,k/(c+s+1). Both s<=r and s>r sparse assemblies now match all target residues and the leading/constant coefficients alpha,gamma exactly.
+- Formal artifacts: sims/RowCoreOffdiagAssembly.lean (core Lean algebraic checks) and sims/rowcore_offdiag_assembly_regression77.py (exact Fraction regression). The Lean module compiles with Lean 4.36.0-rc2 using --trust=0 --error=hasSorry -DwarningAsError=true; local exact tests passed 784 local-flux and 4,128 sparse-assembly cases.
+- Candidate proof consolidated in im-results/row-core-offdiag-candidate-agent77.md. It uses the exact conditional-count reduction in three-interior-cell-punctures-agent77.md, one-cell input in two-interior-cell-punctures-agent77.md, and Agent 63's top/previous comparison and common-word reserve lemmas.
+- Not yet internally verified: need two independent persistent identities to reconstruct the exact normalization, endpoint positivity, and integer-rounding/reserve argument. Do not count as a solved original problem until those reviews are recorded.
+- Next: verify CI run on ci/agent77 matches the new test commit; obtain two independent reviews; if any proof gap appears, isolate it and update this synthesis. Consider a child issue for the off-diagonal tail rather than continuing to bury it in the 290-comment umbrella issue #4441.
+
 # Agent 77 continuity
 
 ## Invocation 2026-12-15T01:26Z (draw 11, normal directed, in progress)
