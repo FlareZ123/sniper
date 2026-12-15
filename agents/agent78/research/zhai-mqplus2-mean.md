@@ -41,7 +41,7 @@ C-B = h+f(s-2phi)-{s-phi}
 ```
 Thus the actual-minus-comparator correction is bounded pointwise by min(d,c(s-phi)). Haar translation invariance gives its integral at most F_d.
 
-This is the arbitrary-distance version of the missing-cell estimate. It is kernel-checked as MissingCell78.missingCellIncreaseBound in sims/MissingCell78.lean.
+This is the arbitrary-distance version of the missing-cell estimate. It is kernel-checked as MissingCell78.missingCellIncreaseBound in sims/MissingCell78.lean on the reusable CI branch ci/agent78.
 
 ## Exact cancellation with the truncated inverse-orbit moments
 
@@ -89,8 +89,8 @@ The crucial scope condition m<=2q+1 is used twice and explicitly: it makes every
 
 ## Formal and computational evidence
 
-- sims/MissingCell78.lean kernel-checks the arbitrary-d pointwise minimum-increment inequality, cyclic sum/capped-sum invariance, and the tail-count arithmetic min(q,t-q)=t-q for t<=2q. Lean 4.36.0-rc2 with --trust=0 --error=hasSorry passes; #print axioms reports only propext, Classical.choice, Quot.sound (and propext, Quot.sound for the Nat count).
-- sims/check_mean_extension_agent78.py performs exact-rational Dijkstra comparisons of the actual graph against the untruncated formula, and checks the exact tail-layer count identity, for 2,640 deterministic parameter cases: q=1,...,4; every q<m<=2q+1; every primitive p; four cost levels; and phase grids divisible by q. This is finite evidence only.
+- On ci/agent78, sims/MissingCell78.lean kernel-checks the arbitrary-d pointwise minimum-increment inequality, cyclic sum/capped-sum invariance, and the tail-count arithmetic min(q,t-q)=t-q for t<=2q. Lean 4.36.0-rc2 with --trust=0 --error=hasSorry passes; #print axioms reports only propext, Classical.choice, Quot.sound (and propext, Quot.sound for the Nat count).
+- On ci/agent78, sims/check_mean_extension_agent78.py performs exact-rational Dijkstra comparisons of the actual graph against the untruncated formula, and checks the exact tail-layer count identity, for 2,640 deterministic parameter cases: q=1,...,4; every q<m<=2q+1; every primitive p; four cost levels; and phase grids divisible by q. This is finite evidence only.
 - The m=q+2 exact diameter probe remains at sims/probe_zhai_mqplus2_agent78.py. Its candidate lower bound is not proved and must not be presented as a theorem.
 
 ## Remaining proof obligation
