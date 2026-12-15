@@ -68,8 +68,87 @@ Integrate the chord between consecutive integer threshold values:
 int_0^N A(t) dt >= (sum_{j=1}^{N-1} j^2+N^2/2)/N^2
                  = N/3+1/(6N).
 ```
-Since E w=N-int_0^N A(t)dt, the ratio is <=2/3-1/(6N^2). This extends the exact square-growth proof to arbitrary common phases at every integer cost-scaled diameter. It also indicates precisely the remaining issue for this method: if D/a is nonintegral, the final partial row may be essential to coverage, and the normalization by ceil(D/a) is too weak to prove the exact 2/3 bound. We make no claim for that case or for general theta!=a.
+Since E w=N-int_0^N A(t)dt, the ratio is <=2/3-1/(6N^2). This extends the exact square-growth proof to arbitrary common phases at every integer cost-scaled diameter. Section 4 removes the remaining integer-diameter assumption.
 
-## 4. Relation to the original target
 
-These are exact mathematical results on bounded subfamilies. The general equal-cost conjecture mu/D<=2/3 remains open, as do unequal-cost and differing-residue cases. No original Zhai alpha_4 solution or external novelty certification is claimed. Independent review is welcome.
+## 4. All real diameters: essential final-row argument (new)
+
+**Theorem.** In the equal-cost circle metric with common generating component residue, if the phase difference equals the jump cost modulo the circumference (up to exchanging the jumps), then for every positive circumference, every positive jump cost, every component count, and every real common phase,
+
+    mu/D < 2/3.
+
+There is no arithmetic alignment, finite-order, or integer-diameter assumption. Sections 1–3 give the sharper integer-diameter result. The following argument closes all noninteger diameters. It is an author-level analytic theorem, awaiting independent mathematical review and scoped priority assessment.
+
+Normalize the jump cost to 1, write the phases as u and u+1 modulo P, and the common generating component residue as 1 in Z/qZ. Let D=m+r, m=floor(D), 0<r<1. The least-cost ball measure is A(t). With F(k,X) as in Section 3, at integer j we have A(j)=F(j,j), and A is concave on every unit interval. The ball at D consists of the full rows s=0,...,m-1, each a clockwise interval of length D based at (su,s mod q), together with the last row s=m in just one component, consisting of the m+1 intervals based at (mu+i,m mod q), i=0,...,m, each of length r. This follows directly by choosing i second jumps among s jumps and spending the remaining budget on forward motion. No longer route is affordable.
+
+### 4.1 Every component already has a full row: m>=q
+
+Put beta=F(m,D). We claim
+
+    beta >= D/(D+r).                                            (4)
+
+If P<=D the full rows already cover every component, so beta=1. Otherwise P>D, so the final-row intervals are pairwise disjoint with positive complementary gaps: their lifted union is contained in the interval [mu,mu+D] of length D<P. In every component there is at least one full-row anchor. In the component of the last row, let g range over the circular gaps of the distinct old full-row anchors. An uncovered gap before adding the last row has length e=(g-D)_+. Since the last row must cover every such gap, and its own intervals are separated, each connected uncovered gap lies in a single last-row interval. Thus e<=r, so e/g<=r/(D+r) (for e>0 use g=D+e). All other components are fully covered already. Summing over the gap lengths, whose sum in the last component is P, gives uncovered normalized measure at most r/(q(D+r)), hence (4). This argument also covers coinciding old anchors and boundary points, since the finite union of closed arcs of cost at most D covers every point and endpoints have Haar measure zero.
+
+By separate concavity of F in its two arguments, for 1<=j<=m,
+
+    A(j)=F(j,j) >= (j/m)(j/D) F(m,D) >= j^2/[m(m+2r)].
+
+Also A(0)=0, A(D)=1. Use the concavity of A on each integer interval and on [m,D] to integrate the lower chords:
+
+    integral_0^D A(t) dt
+      >= (sum_{j=1}^{m-1} j^2 + m^2/2)/(m(m+2r))
+          + r/2 * (1 + m/(m+2r))
+       = (m^2/3 + 1/6 + rm + r^2)/(m+2r)
+       = D/3 + (1+2r^2)/(6(m+2r)).
+
+Consequently, in this regime we have the quantitative strict bound
+
+    mu/D <= 2/3 - (1+2r^2)/(6 D(m+2r)).                         (5)
+
+This resolves precisely the case where the final partial row may be essential. Replacing D by its ceiling was not necessary.
+
+### 4.2 A component has no earlier row: m=q-1
+
+Necessarily D>=q-1, since reaching the last component requires at least q-1 jumps. Thus if m<q, then m=q-1. Since D<q, a route with an additional full cycle of jumps cannot be optimal. After subtracting the first phase nu in component n, the only relevant anchors are {0,1,...,n} modulo P, all at cost n. Write H_n for their maximum circular gap and M_n for the mean forward residual. Then
+
+    D=max_{0<=n<=m}(n+H_n),    mu=m/2+(sum_{n=0}^m M_n)/q,
+
+and H_m<=r. Since the m+1 final-row arcs of length r must cover the last component, P<=qr.
+
+If m=0 (q=1), D<1 makes every jump unaffordable and D=P, mu=P/2. If m=1, use M_0=P/2<=r and M_1<=H_1/2<=r/2 to get
+
+    mu <= 1/2+3r/4 < 2(1+r)/3.
+
+If m=2, H_2<1 forces P<2: for P>=2 there is a gap of length at least 1 among 0,1,2 modulo P. Hence H_1<=1 and M_1<=1/2. Together with M_0=P/2<=3r/2 and M_2<=r/2,
+
+    mu <= 1+(2r+1/2)/3 < 2(2+r)/3.
+
+Finally suppose m>=3. For n<P-1 the anchors have n unit gaps and one gap P-n. Thus
+
+    M_n = [n+(P-n)^2]/(2P)
+        = 1/2+(P-n)(P-n-1)/(2P).
+
+For n>=P-1, all circular gaps are at most 1 (the prefix through floor(P), or through P-1 when P is integral, suffices; further insertion only decreases maximum gap). Thus M_n<=1/2. If P<1 this estimate applies to every n. Otherwise write P=L+s with L=floor(P), 0<=s<1. Telescoping the cubic identity t(t-1)=[(t^3-t)-((t-1)^3-(t-1))]/3 gives
+
+    sum_{n:0<=n<P-1} (P-n)(P-n-1)
+      = [(P^3-P)-(s^3-s)]/3 <= P^3/3.
+
+The formula includes a harmless zero term if s=0. Truncating at n=m can only decrease this nonnegative sum. Therefore
+
+    mu <= m/2+1/2+P^2/(6q)
+       <= m/2+1/2+(m+1)r^2/6
+       < 2(m+r)/3.
+
+The last strict inequality follows from
+
+    m-3+4r-(m+1)r^2 = (1-r)((m+1)r+m-3)>0.
+
+All cases of noninteger D are now covered. This is a proof over arbitrary real phases and circumference, not a discretization.
+
+### 4.3 Reproducible finite regression (not a universal certificate)
+
+[check_aligned96.py](check_aligned96.py) reconstructs the exact metric from the finite anchor lower envelope using rational arithmetic; for each component a route with n jumps bounds the optimal cost by n+P, so no anchor of higher cost is needed. The checker uses prefix/suffix minima for the lower envelope and exact interval integrals. Local execution passed 3,240 distinct rational parameter sets: 1,558 integer diameters, 50 noninteger D<1, 840 noninteger full-row cases with beta=1, 242 noninteger cases with beta<1 (essential final partial row), and 550 missing-component cases. An essential-row example is P=2, q=1, u=2/3, mu=8/9, D=5/3, beta=5/6. Largest sampled noninteger ratio 233/361; this is only an observed value, not a sharp constant. The analytic bound (5) and the missing-component estimates are checked individually. Local checker SHA-256 096302298c66d832c350cdadf1fddc5000c57f9c64318655401177ccfc72b783.
+
+## 5. Relation to the original target
+
+The entire aligned phase-difference family (theta=+/-a modulo P), including arbitrary real common phases and all noninteger cost-scaled diameters, now satisfies the strict 2/3 inequality. The aligned integer-diameter sharp refinement remains valid. General phase differences not equal to the cost, unequal costs, and differing component residues remain separate. This does not resolve or count the unrestricted original Zhai endpoint, and external priority and independent persistent review are pending. The canonical A99 problem dossier was still absent on main when this continuation began; preserve this exact proof in the existing identity research location pending coordinated integration.
