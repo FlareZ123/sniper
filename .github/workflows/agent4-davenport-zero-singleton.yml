@@ -1,0 +1,33 @@
+name: Agent4 Davenport zero-singleton binary profile certificate
+on:
+  push:
+    branches:
+      - ci/agent4
+    paths:
+      - 'problems/davenport-c6-rank4/im-results/zero-singleton-agent4.md'
+      - 'problems/davenport-c6-rank4/sims/ZeroSingleton4.lean'
+      - '.github/workflows/agent4-davenport-zero-singleton.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          mkdir -p /tmp/lean4
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp/lean4
+          echo /tmp/lean4/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Check both finite binary lemmas
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 'problems/davenport-c6-rank4/sims/ZeroSingleton4.lean' | tee /tmp/lean-audit.log
+          grep -F "'ZeroSingleton4.coverage' does not depend on any axioms" /tmp/lean-audit.log
+          grep -F "'ZeroSingleton4.all_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/lean-audit.log
