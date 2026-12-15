@@ -60,13 +60,13 @@ The scalar-conservation identity in the Agent103 dossier is proved under a rank-
 
 ## Exact signature compression of the quotient-only pair stage
 
-The 23,280 ordered six-tuples can be grouped by the signature `(s,c,{z0,z1})`, where `s` is the invariant scalar total and `c=Phi4(z2,z3,z4,z5)`. This is sufficient for all twelve quotient-only equations: the eight `(3,4)` identities use only `c`, and the four `(3,3)` identities use only the distinguished pair through `Phi4(z0,z1,z'0,z'1)`, together with `c`. The four remaining projections enter only through `c`; their detailed multiset and ordering are irrelevant to this stage.
+The 23,280 ordered six-tuples can be grouped by the signature `(c,{z0,z1})`, with a two-entry scalar-total histogram attached as a weight, where `s` is the invariant scalar total and `c=Phi4(z2,z3,z4,z5)`. This is sufficient for all twelve quotient-only equations: the eight `(3,4)` identities use only `c`, and the four `(3,3)` identities use only the distinguished pair through `Phi4(z0,z1,z'0,z'1)`, together with `c`. The four remaining projections enter only through `c`; their detailed multiset and ordering are irrelevant to this stage.
 
-An exact replay compresses the 23,280 ordered tuples to **152 signatures**, with maximum multiplicity 432. Enumerating unordered pairs of signatures and restoring their multiplicity/orientation weights gives **1,182 compatible unordered signature pairs**, representing exactly **50,932,800 ordered tuple pairs**. The full eight-entry `(c,s,s')` table agrees with the independent pair census in `quotient_322152.py` exactly.
+An exact replay compresses the 23,280 ordered tuples to **104 signatures**, with maximum total multiplicity 432. Enumerating unordered pairs of signatures and restoring their scalar-total histogram, multiplicity, and orientation weights gives **450 compatible unordered signature pairs**, representing exactly **50,932,800 ordered tuple pairs**. The full eight-entry `(c,s,s')` table agrees with the independent pair census in `quotient_322152.py` exactly.
 
 This is a lossless compression for the twelve quotient-only equations, not for the remaining lift equations: the other cross-socle identities distinguish the positions of the four remaining projections. Therefore each surviving signature pair must be expanded to its ordered representatives before the 216-by-51 lift system is tested. The result gives a compact, auditable front end for that next computation; it does not reduce the mathematical candidate count or exclude the `(3,2,2)` branch.
 
-Reproduction: run `python sims/quotient_322_signature152.py` from the problem directory after `six_cofactor152.py` is available. The script asserts the 152-signature count, multiplicities, compatible signature-pair count, and exact weighted pair table.
+Reproduction: run `python sims/quotient_322_signature152.py` from the problem directory after `six_cofactor152.py` is available. The script asserts the 104-signature count, multiplicities, compatible signature-pair count, and exact weighted pair table.
 
 ## Reproduction
 
