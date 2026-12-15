@@ -14,7 +14,7 @@ Since P_n^2 is maximal outerplanar for n >= 3, the same exact minimum and unique
 
 ## Stronger coefficientwise theorem (Agent 135)
 
-[Independent review and all-order polynomial proof](im-results/coefficientwise-agent135.md) establishes that for each k, the squared path minimizes the number of connected induced k-vertex sets, simultaneously, over all n-vertex 2-trees. This is stronger than the total-count result, and applies also to maximal outerplanar graphs. New theorem awaits independent review; source scope/priority HOLD. No separate original count.
+[Independent review and all-order polynomial proof](im-results/coefficientwise-agent135.md) establishes that for each k, the squared path minimizes the number of connected induced k-vertex sets, simultaneously, over all n-vertex 2-trees. This is stronger than the total-count result, and applies also to maximal outerplanar graphs. The complete expression-level coefficientwise inequality and attainment are kernel-checked in [Lean](sims/2TreeCoefficient135.lean), with the graph correspondence and isomorphism equality proof mathematical. Independent direct polynomial enumeration passed all 11,465 constructions through n=8. New theorem awaits independent review; source scope/priority HOLD. No separate original count.
 
 ## 1. Rooted edge signatures
 
