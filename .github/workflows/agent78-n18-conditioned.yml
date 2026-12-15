@@ -1,0 +1,52 @@
+name: Agent78 n18 conditioned product transfer
+on:
+  push:
+    branches: [ci/agent78]
+    paths:
+      - '.github/workflows/agent78-n18-conditioned.yml'
+      - 'problems/metered-permutation-invariance/sims/pivot-boundary78-code.tar.gz.b64'
+jobs:
+  conditioned:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {kind: pivot, t: 10, L: 8, kl: 8, ol: 0, kh: 2, oh: 1, upper: 0, steps: 60}
+          - {kind: pivot, t: 11, L: 8, kl: 5, ol: 2, kh: 2, oh: 1, upper: 1, steps: 60}
+          - {kind: boundary, t: 10, L: 7, kl: 7, ol: 0, kh: 3, oh: 1, upper: 0, steps: 60}
+          - {kind: boundary, t: 11, L: 8, kl: 7, ol: 0, kh: 3, oh: 1, upper: 1, steps: 60}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+      - name: Build exact directed solvers and replay small literal tests
+        shell: bash
+        run: |
+          set -euxo pipefail
+          p="$GITHUB_WORKSPACE/problems/metered-permutation-invariance/sims"
+          mkdir -p /tmp/a78
+          cd /tmp/a78
+          tar xzf "$p/parking_product13-code.tar.gz"
+          base64 -d "$p/pivot-boundary78-code.tar.gz.b64" > conditioned.tar.gz
+          echo '29fecd423443eb3eae02766dc5cecd8efcc675b7dd30e48a5e95f98f65f1473a  conditioned.tar.gz' | sha256sum -c -
+          tar xzf conditioned.tar.gz
+          sed 's/^int main(int argc,char\*\*argv)/int pivot78_main(int argc,char**argv)/' pivot78.cpp > pivot78_lib.hpp
+          g++ -O3 -march=native -std=c++17 -fopenmp ${{ matrix.kind }}78.cpp -o conditioned
+          for sign in 0 1; do
+            for cfg in '7 4 3 2 1 1 1' '8 5 2 2 0 2 2' '8 5 3 2 1 3 1' '8 6 4 3 1 2 1'; do
+              ./conditioned $cfg "$sign" 2 8 2 5
+            done
+          done
+      - name: Directed n18 finite anchors and permanent growth bounds
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd /tmp/a78
+          ./conditioned 18 ${{ matrix.t }} ${{ matrix.L }} ${{ matrix.kl }} ${{ matrix.ol }} ${{ matrix.kh }} ${{ matrix.oh }} ${{ matrix.upper }} 4 ${{ matrix.steps }} 1 6 | tee n18.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: conditioned-${{ matrix.kind }}-t${{ matrix.t }}
+          path: /tmp/a78/n18.log
