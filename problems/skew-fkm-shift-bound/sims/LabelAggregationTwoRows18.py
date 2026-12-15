@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact rational regression for the low-row cross-label aggregate theorem."""
+"""Exact rational regression for low-row cross-label aggregate positivity."""
 from fractions import Fraction
 
 
@@ -40,7 +40,7 @@ def coeffwise_ge(a, b):
 
 
 def main():
-    cases = 0
+    two_row_cases = 0
     for a in range(0, 31):
         for b in range(0, 31):
             A = a+b
@@ -55,20 +55,29 @@ def main():
                 c = Fraction(B+1, B)
                 z1 = add(A1, scale(A0, -c))
                 assert all(x >= 0 for x in z1), (a,b,B,"finite-conductor z coefficient",z1)
-                cases += 1
+                two_row_cases += 1
 
-    three_cases = 0
-    for a in range(0, 101):
-        for B in range(2, 31):
-            t = Fraction(1, B)
-            c1, c2 = 1+t, 1+2*t
-            U = (a+3)*(a+2)
-            for T in (Fraction((a+3)*(a+4), 2), 2*(a+3)):
-                z1 = -2*c1-c2+T
-                z2 = c1*c2-c1*T+U
-                assert z1 >= 0 and z2 >= 0, (a,B,T,z1,z2)
-                three_cases += 1
-    print(f"PASS: {cases} exact two-row (a,b,B) cases and {three_cases} exact three-row cases")
+    three_row_cases = 0
+    for a in range(0, 31):
+        for b in range(0, 31):
+            A = a+b
+            P = mul(binom_poly(a), binom_poly(b))
+            Q = binom_poly(A)
+            T0 = scale(Q, Fraction(1, (A+1)*(A+2)*(A+3)))
+            T1 = scale(P, Fraction(1, (a+1)*(b+1)*(b+2)))
+            T2 = scale(P, Fraction(1, (a+1)*(a+2)*(b+1)))
+            Tsum = add(T1, T2)
+            T3 = scale(P, Fraction(1, (a+1)*(b+1)))
+            assert coeffwise_ge(Tsum, scale(T0, 5)), (a,b,"three-row fivefold reserve")
+            for B in (2, 3, 7, 17, A+2):
+                t = Fraction(1, B)
+                c1, c2 = 1+t, 1+2*t
+                z1 = add(Tsum, scale(T0, -(2*c1+c2)))
+                z2 = add(add(scale(T0, c1*c2), scale(Tsum, -c1)), T3)
+                assert all(x >= 0 for x in z1), (a,b,B,"three-row z coefficient",z1)
+                assert all(x >= 0 for x in z2), (a,b,B,"three-row z^2 coefficient",z2)
+                three_row_cases += 1
+    print(f"PASS: {two_row_cases} exact two-row (a,b,B) cases and {three_row_cases} exact three-row one-zero profiles")
 
 
 if __name__ == "__main__":

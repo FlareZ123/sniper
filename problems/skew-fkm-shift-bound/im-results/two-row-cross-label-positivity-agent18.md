@@ -1,6 +1,6 @@
 # Low-row cross-label coefficient positivity (Agent 18)
 
-**Status:** Complete exact partial theorem for all two-row profiles and the three-row profiles with at most one nonzero step. This is a companion result only: it does not resolve the general repaired skew bound or change the original-problem count.
+**Status:** Complete exact partial theorem for all two-row profiles and the three-row profiles with at least one zero step. This is a companion result only: it does not resolve the general repaired skew bound or change the original-problem count.
 
 ## Two-row theorem
 
@@ -75,50 +75,65 @@ The remaining scalar comparison is
 
 Combining these inequalities gives (T). Since `B>=1`, one has `1+1/B<=2`; therefore `A_1-(1+1/B)A_0` has nonnegative coefficients. The constant-in-`z` coefficient `A_0` is also nonnegative. This proves the theorem, including the boundary cases `a=0` or `b=0`.
 
-## Three rows with at most one nonzero step
+## Three rows with at least one zero step
 
-The same method also closes the entire three-row subfamily in which at most one of the three steps is nonzero. Let `a>=0`, `B>=2`, and put
-
-\\[
- c_1=1+1/B,\\qquad c_2=1+2/B,\\qquad R(x)=\\frac{(x+1)^{\\overline a}}{(a+3)!},\\qquad U=(a+3)(a+2).
-\\]
-
-For an endpoint profile `(a,0,0)` or `(0,0,a)`, the four retained-cut sets give
+The three-row result extends to **arbitrary values of the other two steps**. Suppose the profile has one zero step and the other two are `a,b>=0`, in any of the three positions. Put `A=a+b`,
 
 \\[
- A_B(z,x)=R(x)\\left[(1-c_1z)(2-c_2z)
- +\\frac{(a+3)(a+4)}2 z(1-c_1 z)+Uz^2\\right].
-\\tag{M3-e}
+ c_1=1+1/B,\\qquad c_2=1+2/B,
 \\]
-
-For the middle profile `(0,a,0)`, they give
-
+and define
 \\[
- A_B(z,x)=R(x)\\left[(1-c_1z)(2-c_2z)
- +2(a+3)z(1-c_1 z)+Uz^2\\right].
-\\tag{M3-m}
+ T_0=\\frac{\\binom{x+A}{A}}{(A+1)(A+2)(A+3)},\\qquad
+ P=\\binom{x+a}{a}\\binom{x+b}{b},
 \\]
-
-In either case the constant coefficient in `z` is `2R(x)`. The linear coefficient inside the brackets is respectively
-
 \\[
- -2c_1-c_2+\\frac{(a+3)(a+4)}2,
- \\qquad -2c_1-c_2+2(a+3),
+ T_1+T_2=P\\frac{A+4}{(a+1)(b+1)(a+2)(b+2)},\\qquad
+ T_3=P\\frac1{(a+1)(b+1)}.
 \\]
-
-and is minimized over `B>=2` at `B=2`, where the two values are at least `1` and `2a+1`, respectively.
-
-The quadratic coefficient is `c_1c_2-c_1T+U`, where `T` is the corresponding positive middle factor. With `t=1/B in [0,1/2]`, its derivative is `3+4t-T<0` because `T>=6`. Hence it is minimized at `B=2`. At that endpoint it is exactly
-
+Enumerating the four retained-cut sets gives, independent of the position of the zero step,
 \\[
- \\frac{a(a-1)}4\\quad\\text{for (M3-e)},
- \\qquad a(a+2)\\quad\\text{for (M3-m)},
+ A_B(z,x)=T_0(1-(2c_1+c_2)z+c_1c_2z^2)
+          +z(T_1+T_2)(1-c_1z)+z^2T_3.
+\\tag{M3}
 \\]
-
-both nonnegative for every integer `a>=0`. Thus all coefficients are nonnegative. By reversing the row order, this covers both endpoint positions. The case `a=0` includes the all-zero profile. This establishes the complete `m=3` one-nonzero-step slice, not arbitrary three-step profiles.
+The coefficient of `z` is nonnegative because `2c_1+c_2<=5` for `B>=2`, while
+\\[
+ T_1+T_2\\;\\ge_{\\rm coeff}\\;5T_0.
+\\]
+Indeed, `P >=coeff binom{x+A}{A}` by the same factorwise binomial comparison as in the two-row proof. The remaining scalar factor is
+\\[
+ K=\\frac{(A+1)(A+2)(A+3)(A+4)}
+ {(a+1)(a+2)(b+1)(b+2)}\\ge 5.
+\\]
+For this last inequality, group the factors and use
+\\[
+ (A+1)(A+2)\\ge2(a+1)(b+1),
+ \\qquad
+ 2(A+3)(A+4)\\ge5(a+2)(b+2).
+\\]
+The first inequality is the two-row scalar identity. The second follows by expanding its difference as
+\\[
+ 2(A+3)(A+4)-5(a+2)(b+2)
+ = (a-b)^2+a^2+ab+b^2+4a+4b+4\\ge0.
+\\]
+For the coefficient of `z^2`, first note that
+\\[
+ \\frac{T_3}{T_1+T_2}=\\frac{(a+2)(b+2)}{A+4}.
+\\]
+If `2ab+a+b-4>=0`, this ratio is at least `3/2>=c_1`, so the quadratic coefficient is nonnegative immediately. The only exceptional unordered pairs are `(0,0),(0,1),(0,2),(0,3)`. For these, write `t=1/B`; the quadratic coefficient is
+\\[
+ (1+3t+2t^2)T_0-(1+t)(T_1+T_2)+T_3.
+\\]
+Its derivative in `t` is `(3+4t)T_0-(T_1+T_2)<=0` on `[0,1/2]`, using `T_1+T_2>=5T_0`. Thus it is minimized at `B=2`. At `B=2`, the four exceptional values are respectively
+\\[
+ 0,\\quad 0,\\quad \\frac{(x+1)(x+2)}{240},\\quad
+ \\frac{(x+1)(x+2)(x+3)}{480},
+\\]
+all coefficientwise nonnegative. Symmetry handles the reversed pairs. This proves the complete three-row one-zero-step slice for every `B>=2`, including profiles with two arbitrary positive steps.
 
 ## Verification and scope
 
-- `LabelAggregationTwoRows18.py` uses exact rational polynomial arithmetic. It checks the coefficientwise binomial-product inequality, the scalar reserve, and the finite-conductor conclusion for all `0<=a,b<=30` and six conductor choices (5,766 exact triples). It also checks both three-row formulas for `0<=a<=100` and `2<=B<=30` (5,858 exact cases).
+- `LabelAggregationTwoRows18.py` uses exact rational polynomial arithmetic. It checks the coefficientwise binomial-product inequality, the scalar reserve, and the finite-conductor conclusion for all `0<=a,b<=30` and six conductor choices (5,766 exact triples). It also checks the three-row one-zero-step formula for `0<=a,b<=30` and five conductor choices (4,805 exact cases).
 - `LabelAggregationTwoRows18.lean` kernel-checks the exact scalar identity and denominator bound, together with the natural-number tail-index inequality used in the coefficientwise factor comparison. The full polynomial factor comparison is given analytically above; the Lean file is not a formalization of the entire polynomial theorem.
-- The general conjecture `B>=m-1 => A_B(z,x) in Q_{>=0}[z,x]` remains open for arbitrary profiles when `m>=3`, outside the three-row one-nonzero-step slice.
+- The general conjecture `B>=m-1 => A_B(z,x) in Q_{>=0}[z,x]` remains open for arbitrary profiles when `m>=3`, outside the three-row one-zero-step slice.
