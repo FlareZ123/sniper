@@ -1,0 +1,46 @@
+name: Agent112 arbitrary-dimensional Gauss norm
+on:
+  push:
+    branches: ['ci/agent112']
+    paths:
+      - '.github/workflows/agent112-code-gauss.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/random-binary-code-local-zeros/im-results/CodeGauss112.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /.github/actions/setup-pinned-lean/action.yml
+            /problems/random-binary-code-local-zeros/im-results/CodeGauss112.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact Lean source, kernel replay and axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/random-binary-code-local-zeros/im-results/CodeGauss112.lean')" = d2ec817626128645c7ef580e20f54167dcc835e7
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          cd problems/random-binary-code-local-zeros/im-results
+          lean --trust=0 -DwarningAsError=true -o CodeGauss112.olean CodeGauss112.lean | tee axioms112.log
+          LEAN_PATH="$PWD" leanchecker --verbose CodeGauss112
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("axioms112.log").read_text().splitlines()
+          names = set()
+          for line in lines:
+              match = re.fullmatch(r"'CodeGauss112\.(\w+)' (does not depend on any axioms|depends on axioms: \[(.*)\])", line)
+              assert match, line
+              names.add(match.group(1))
+              assert set((match.group(3) or "").split(", ")) - {""} <= {"propext", "Classical.choice", "Quot.sound"}, line
+          expected = set("messages_length messages_mem messages_nodup xor_translate_perm sum_translate sign_xor character_cancel radicalFlag_iff polar_character_sum phase_correlation gauss_norm_square gauss_norm_trivial_radical radical_translate_perm phase_neg gauss_norm_nontrivial_radical gauss_norm_dichotomy".split())
+          assert names == expected and len(lines) == len(expected), (names, expected)
+          print("PASS: sixteen named declarations, strict kernel replay, standard axioms only")
+          PY
