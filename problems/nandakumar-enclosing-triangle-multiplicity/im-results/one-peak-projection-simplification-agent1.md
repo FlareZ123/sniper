@@ -14,7 +14,7 @@ Set
 The relevant free-contact normal is `n_r=(cos(r),sin(r))`; put
 `rho=sqrt(h^2+l^2)` and `w=atan(h/l)`.
 
-From `U^2>5/2` and `p+q<1/U`, we have `p,q<sqrt(2/5)`, so `cos(t)=(1-p^2)/(1+p^2)>3/7`. Hence `U*cos(t)>sqrt(5/2)*3/7>sqrt(2/5)>q`, giving `l=p*(U*cos(t)-q)>0`. Also `U>p` and `cos(t)>cos(b)>0`, giving `Y=q*(U*cos(t)-p*cos(b))>0`. Finally `h-A=Up*(sin(t)-sin(b))<0`. Moreover
+From `U^2>2` and `p+q<1/U`, we have `p,q<1/sqrt(2)`, so `cos(t)=(1-p^2)/(1+p^2)>1/3`. Hence `U*cos(t)>sqrt(2)/3>1/(2*sqrt(2))>q`, giving `l=p*(U*cos(t)-q)>0`. Also `U>p` and `cos(t)>cos(b)>0`, giving `Y=q*(U*cos(t)-p*cos(b))>0`. Finally `h-A=Up*(sin(t)-sin(b))<0`. Moreover
 
 `l*sin(b)-h*cos(b) = 2*U*p*q*(1/(1+q^2)-1/(1+U^2)) > 0`,
 
