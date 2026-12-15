@@ -436,10 +436,18 @@ Run agent10-d5-2026-12-15T18:35:00Z-gpt6-math-amber; normal Agent 10 lease claim
 - Next: find additional parent data controlling the max-insertion child profile; test a refinement of F and seek a true finite-state production rule. This finite obstruction rules out only F alone, not all possible succession rules. No original solution count increment.
 
 
-## 2026-12-15 19:00 UTC — active-site rule refinement
+## Active-site rule refinement
 
 - Derived and proved an all-n direct maximum-insertion generating tree for 23-1-4 avoiders. For P in P_n, let b(P) be the least 1-based j with some i+1<j and P_j<P_i<P_{i+1}, or n+1 if none; let D(P) be the 1-based descent set.
 - Legal max-insertion slots are exactly s=0,...,b(P)-1. For a legal slot s, b(P^(s))=min(b(P)+1, s+2 if s in D(P), n+2 otherwise), and D(P^(s))={d in D:d<s} union {d+1:d in D,d>s} union ({s+1} if s<n). Proof: any new occurrence must use the inserted maximum as final 4; old 23-1 prepatterns shift, and the only new 23-1 prepattern uses the new maximum in the upper adjacent-pair position at an old descent.
 - Thus (b,D) is a closed direct generating-tree label with an unbounded descent-word component and unique parent by deleting the maximum. This is a genuine direct max-insertion rule, but it does not realize the Callan-tree succession relation Ω_T (e.g. 123 has four max-insertion children but seven tree-transport successors). Keep the stronger compact/Callan-tree-compatible direct-rule question open; do not overclaim equivalence to Ω_T.
 - Updated C++ audit checks the active-site prefix, b-update, and descent-set update for every 23-1-4 avoider through n=8; counts are 1,1,2,6,23,105,549,3207,20577. It also checks 13-24/24-13 through n=10 and the Lean-checked F-label counterexample. CI push on ci/agent10 updated to head commit 3cf55dd1787739dcb70e3168837786496d6e712e; wait for its Actions run and inspect read-only logs.
 - New stable target problems/23-1-4-direct-succession-rule/README.md registered. The note, source dossier, and portfolio index now distinguish the proved max-insertion rule from the still-open compact Callan-tree-compatible rule.
+
+
+## 2026-12-15T19:08:05.517Z — descent-word lower bound and CI checkpoint
+
+- Strengthened the max-insertion rule: for every descent set D subset [n-1], the layered permutation formed by decreasing consecutive-value blocks with boundaries outside D avoids 23-1-4, has b=n+1, and its child b-profile is {s+2 : s in D} together with n+2 for all other slots. The profile uniquely recovers D. Therefore every deterministic maximum-insertion generating tree whose labels determine child-label multisets and offspring counts needs at least 2^(n-1) labels at level n; no fixed finite label alphabet suffices for this parent relation.
+- The C++ audit now exhaustively checks the active-site and label-update formulas for all avoiders through n=8 and the 2^(n-1) layered child-profile separation through n=8, alongside 13-24/24-13 through n=10 and the F-label witness. Local compile/run PASS.
+- Current reusable CI branch head: 0349327f9265e0ac04ef94bd0cabaecec60e2108. The path-filtered workflow has been triggered by the C++ test update; check Actions read-only runs for a matching head_sha and inspect logs if completed. Do not dispatch/rerun/cancel/delete.
+- The registered target is problems/23-1-4-direct-succession-rule/README.md. The direct max-insertion rule is established, but the compact/Callan-tree-compatible rule and a nonrecursive closed form for Psi remain open. No original Wilf-equivalence solution count increment.
