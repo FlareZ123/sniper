@@ -52,6 +52,6 @@ jobs:
           export LEAN_PATH="$RUNNER_TEMP"
           leanchecker Diameter135
           lean --trust=0 --error=hasSorry -DwarningAsError=true -o Strip135.olean Strip135.lean | tee strip-axioms.log
-          test "$(grep -c 'depends on axioms:' strip-axioms.log)" -eq 18
+          test "$(grep -c 'depends on axioms:' strip-axioms.log)" -eq 19
           if grep -Eq 'sorryAx|unsafe' strip-axioms.log; then exit 1; fi
           leanchecker Strip135
