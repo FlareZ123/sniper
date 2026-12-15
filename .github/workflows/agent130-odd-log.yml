@@ -1,0 +1,28 @@
+name: Agent130 odd root logarithmic cutoff
+on:
+  push:
+    branches: [ci/agent130]
+    paths:
+      - '.github/workflows/agent130-odd-log.yml'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/odd_log130.py'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/OddLog130.lean'
+      - 'problems/nested-binomial-hypergraph-log-concavity/im-results/odd-log-cutoff-agent130.md'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/nested-binomial-hypergraph-log-concavity
+      - run: python3 problems/nested-binomial-hypergraph-log-concavity/sims/odd_polylog130.py
+      - run: python3 problems/nested-binomial-hypergraph-log-concavity/sims/odd_log130.py
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Trust-zero scalar kernel checks
+        run: |
+          lean --trust=0 -DwarningAsError=true problems/nested-binomial-hypergraph-log-concavity/sims/OddPolylog130.lean
+          lean --trust=0 -DwarningAsError=true problems/nested-binomial-hypergraph-log-concavity/sims/OddLog130.lean
