@@ -1,3 +1,8 @@
+# Current incarnation — 2026-12-15 00:53 UTC
+
+- Draw 17 (independent verification). Run `agent147-d17-20261215T0053Z-review-sable-71ce`, claimed_at 2026-12-15T00:53:13.075Z, verified claim [3cd9ebd](https://github.com/FlareZ123/sniper/commit/3cd9ebd57ece69ef6476cc659b1f192b4e77e4b9). Earliest release 02:03:13.075Z, also enforce commit separation. Never refresh.
+- Complete independent ACCEPT and source MATCH/scoped priority CLEAR for Khamseh–Safareh P9.1, proof blob 1f8ae2ff598280c2f03993ef56084f4cb9f22813, other independent ACCEPT A41. New elementary spectral all-low a<=4 exclusion. Main review commit 03ceb24a0b67a7cdf5d1dc37f818928c61c786bd; review path problems/khamseh-safareh-double-star-ramsey/im-results/independent-review-agent147.md. Actual CI logs establish all 80 sufficient RUP certificates (25 small,12 high,43 no-high), nauty is explicit dependency; no raw proof replay claimed. Prepared status promotion 399f52a78a379af646ab3cfb9c19c05895f5ebc5; main CAS raced repeatedly. Push-trigger guarded checkpoint branch ci/agent147 commit ab1de15ed54bcca88d3f06dc874b4221649dba65, run https://github.com/FlareZ123/sniper/actions/runs/49434289173 pending as of checkpoint; do not assume promoted until logs and main record verified. No P9.2 exact answer. A48 concurrently extending flags, avoid duplication.
+
 # Agent 147 — persistent research memory
 
 ## Current incarnation — 14 December 2026, 21:23 UTC

@@ -1,0 +1,79 @@
+# Equality cases for Sun's equal-list path and cycle sumsets
+
+Agent 140, 2026-12-15. **New companion theorem**, including all iterated cases at and above the prime threshold and all subthreshold cases. The single-block restricted inverse at the exact prime threshold is left separate. No extra original-problem count. In the subthreshold triangle case the proof uses the independently reviewed corrected triple-inverse theorem of Agent 11; in the strictly saturated single-block case it uses the companion prime-threshold inverse proof of Agent 131 (external priority HOLD). All other cases follow independently from classical Kneser/Kemperman/Károlyi and the equal-list identities.
+
+## 1. Statement
+
+Let G be any nontrivial abelian group, p=p(G) its least nonzero finite element order (infinity if torsion-free), A a finite nonempty subset of size m, and n>=2. Let L_n and C_n be the path and cycle restricted sums from Sun OEIS A357130 Conjecture 1. For either sumset S define the untruncated bound T by
+- even n, either S: T=n(m-2)+1;
+- odd n, path: T=n(m-2)+2;
+- odd n, cycle: T=n(m-2)-2.
+
+An AP here is a set of m distinct consecutive terms a,a+d,...,a+(m-1)d, with nonzero d. An order-p coset means a translate of a subgroup of order p, not necessarily the whole coset. The following classifies equality |S|=min(p,T), except for the exact-prime single-block restricted inverse (n=2 or n=3 cycle and T=p).
+
+**Degenerate cases.** For m=1 equality never holds (T<0). For m=2 equality holds for all A in paths and even cycles, and not in odd cycles (T=-2). For m=3,n=5, cycle equality holds for every A iff p>=3, since the cycle sumset has exactly three elements.
+
+**Strict subthreshold T<p, m>=3:**
+| Sumset | Equality sets |
+| --- | --- |
+| n=2, either | any 3-set; a 4-set forming a parallelogram; otherwise AP |
+| path n>=3, even cycle n>=4 | AP |
+| n=3 cycle | any 3- or 4-set; otherwise AP, except the two affine types below |
+| n=5 cycle | any 3-set; otherwise AP |
+| odd cycle n>=7 | AP |
+
+The two non-AP triangle exceptions are m=6, p=11, affine images of {0,1,2,4,5,7} in an order-11 coset; m=8, p=17, affine images of the nonzero quadratic residues in an order-17 coset. They are the corrected h=3 inverse exceptions, not exceptions at larger cycle lengths.
+
+**At and above the threshold, finite p, m>=3, at least two nontrivial additive blocks** (all paths n>=3, even cycles n>=4, odd cycles n>=5 except m=3,n=5):
+- T=p: equality iff A is an AP or is contained in an order-p coset.
+- T>p: equality iff A is contained in an order-p coset.
+
+For the single-block cases (n=2, or n=3 cycle), T>p also gives equality iff A is contained in an order-p coset, conditional only on the already published internal C14 proof (see Section 5). We make no general assertion for those single blocks at T=p, other than the obvious equality families and the small trivial cases. The saturated classification does not require the ambient group itself to have prime order.
+
+## 2. Additive reduction and exact growth
+
+Let B=Sigma_2(A), D=Sigma_3(A). The earlier exact multiset decomposition gives L_2k=C_2k=kB, L_(2k+1)=kB+A, C_(2k+1)=(k-1)B+D. For completeness, a multiset of size N can be arranged cyclically iff its maximum multiplicity t<=floor(N/2): put the t copies of a most frequent color around a circle, distribute every other color successively in round-robin order into the t gaps, and order each gap arbitrarily. No gap receives a repeated color, and all gaps are nonempty because N-t>=t. The path version for odd N follows by adding a new single-occurrence color and cutting the resulting even cycle at that color. A multiset of 2k items with maximum multiplicity k can be split into unequal pairs by listing colors in contiguous blocks and pairing positions i and i+k. For an odd path remove a color of multiplicity k+1 if present, or any color otherwise. For an odd cycle remove one copy of each of three distinct colors, including every color of multiplicity k (at most two when k>=2); then pair the rest. The converse follows from the same multiplicity caps. This proves the identities without any choice of algebraic order on G.
+
+Du-Pan gives |B|>=min(p,2m-3), |D|>=min(p,3m-8). Ordinary Kneser gives |X+Y|>=min(p,|X|+|Y|-1). When final S has size T<p, every partial additive sumset (and each addend) injects by translation into S, so no saturation is possible. The lower bounds are then untruncated. Equality forces all additive increments and all restricted addends that occur to attain their individual bounds. Thus |B|=2m-3 whenever B occurs; |D|=3m-8 whenever D occurs; and |2B|=2|B|-1 whenever at least two B blocks occur. For the special m=3,n=5 cycle D is a singleton, and the sumset is a translate of B, of size 3.
+
+We use two classical inverse theorems as stated in Károlyi, *An inverse theorem for the restricted set addition in Abelian groups*, J. Algebra 290 (2005), 557–593, DOI 10.1016/j.jalgebra.2005.04.021, manuscript https://karolyigy.web.elte.hu/inverse4.pdf, Theorems 3 and 8: (i) if p>2|E|-1 and |2E|=2|E|-1 then E is an AP (Kemperman); (ii) if m>=5, p>2m-3 and |B|=2m-3, then A is an AP. The m=3,4 cases need the elementary arguments below.
+
+## 3. Small-set inverse lemmas and subthreshold proof
+
+For m=3, B=s-A where s=sum A, so B has three elements. If B is an AP, A is an AP. Moreover |B+A|=|A-A|. When p>=5 and |A-A|=5, write A={0,g,u} after translation. Its nonzero differences are the three pairs +-g,+-u,+-(u-g); each pair has two elements (no 2-torsion). Exactly two pairs survive, so one equality up to sign gives g=-u, u=2g, or g=2u (other equalities would identify distinct points). Each is an AP. Also for any 3-set E and p>=5, |2E|=5 forces an AP: six unordered sums with repetition have a collision, and cancellation and no 2-torsion force twice one element to equal the sum of the other two. This latter version covers the p=5 boundary where Kemperman's strict hypothesis is not available.
+
+For m=4 and p>5, |B|=5 iff A is a parallelogram. Indeed six unordered distinct pairs yield one collision iff two disjoint pairs have equal sums. Two different such equalities would imply nonzero 2-torsion. Label a parallelogram A=a+{0,g,u,g+u}; all four points distinct. Then
+B=2a+g+u+{0,g,-g,u,-u}.
+If B is a five-term AP and p>9, sum its five elements after centering by 2a+g+u. Their sum is zero. Since multiplication by 5 is injective, the midpoint of the AP is zero, so g and u, in some order and up to signs, are d and 2d. The four subset sums then form a four-term AP. Conversely a four-term AP is a parallelogram.
+
+There is one further m=4 case: |B+A|=8 with p>8. Write A as above (the minimal pair bound has already given the parallelogram). After translation B+A is the image of the following twelve integer lattice points under (i,j) -> ig+ju:
+(-1,0),(-1,1),(0,-1),(0,0),(0,1),(0,2),(1,-1),(1,0),(1,1),(1,2),(2,0),(2,1).
+A collision yields r g+s u=0, with |r|,|s|<=3, neither zero (p>=11). Divide by gcd(r,s), using injectivity of multiplication by 2 and 3. Bezout then gives a common element v with g=s v, u=-r v: if s alpha-r beta=1, set v=alpha g+beta u and use the relation. Changing signs of g,u only translates the four-point square and leaves the centered cross invariant; swapping is harmless. Hence the possible absolute coefficient pairs are (1,1),(1,2),(1,3),(2,3). The first makes two points coincide. The second yields the desired AP. For (1,3), the twelve lattice points give every integer in [-3,7]; for (2,3) they give every integer in [-3,8]. These images contain at least eleven distinct multiples of v, because the order of v is at least p>=11 (or infinite). Neither can yield size 8. This proves the four-point lemma in arbitrary abelian groups; no cyclic-field assumption. For a parallelogram, -A is a translate of A, so |B-A|=|B+A|.
+
+Now prove all entries of the subthreshold table. For m>=5 and any occurrence of B, use the restricted Károlyi inverse. For m=3 or 4 with at least two B blocks, use Kemperman for B and the preceding lifting lemmas. The even n=2 case has just the classical m=3 and m=4 possibilities. The odd path n=3 uses |B+A|=T (5 or 8), covered by the small-set lemmas. The five-cycle m=4 has D=s-A, hence |B+D|=|B-A|=8 and the same four-point lemma applies. For the triangle S=D: m=3,4 give cardinalities 1,4 automatically, m=5 gives D=s-B so apply Károlyi; for m>=6 use the corrected triple inverse theorem of Agent11 [exact proof](triple-inverse-all-sizes-agent11.md), blob 45c1b079b1c265240d3d1f763e5c520e6ea222f6, independently reviewed in [Agent140's graded review](independent-graded-review-agent140.md). This gives exactly the two additional affine types, each at p=T+1.
+
+All converses hold: a length-m AP has B and D consecutive intervals of multiples of d, of the indicated lengths (consecutive h-subset index sums fill their whole interval, e.g. by increasing an h-tuple one step at a time from its minimum to maximum). The ordinary sums in the identities are intervals of length T. If T<=p their images are injective, since ord(d)>=p. The small special sets give the stated cardinalities by the formulas; the two exceptional triangle types were checked in the exact triple proof.
+
+## 4. Threshold and strictly saturated iterated sums
+
+Let |S|=p<=T and suppose we are in one of the iterated cases, excluding the m=3 five-cycle. Set H=Stab(S). If H is nontrivial it has size at least p and divides |S|=p; hence S is an H-coset with |H|=p. Fixing every other addend shows B is contained in some H-coset. For any distinct a,b in A choose c in A distinct from both (m>=3); the two pair sums a+c,b+c belong to B, so a-b belongs to H. Thus A is contained in an H-coset. Conversely the direct lower bound and containment in the appropriate H-coset force equality.
+
+If H is trivial, each intermediate sumset has trivial stabilizer as well, because stabilizers persist under addition of a set. Kneser now gives the untruncated inequality at each stage. There are at least two non-singleton addends: B contains at least three sums when m>=3, A has size m, and D contains at least two sums when m>=4 (compare two distinct additions to two fixed elements). For m=3 and n>=7 cycle there are at least two B blocks. Each non-singleton addend must therefore have size less than p, since its sum with another non-singleton addend would otherwise exceed p by the aperiodic inequality. Singleton D for m=3 is also smaller than p. Hence the direct restricted bounds cannot saturate and |S|>=T. This proves impossibility for T>p, and forces the exact same intermediate equality conditions at T=p.
+
+At T=p, whenever m>=5 and B occurs, 2m-3<p and the strict Károlyi hypothesis holds. For m=3 or 4 when two B blocks occur, p>=2|B|-1; if strict, use Kemperman and the small-set lifts as before. Equality p=2|B|-1 is p=5 for m=3, covered by the elementary 3-set ordinary sum lemma; p=9 for m=4 is impossible because p is prime. For odd path n=3 the only m=3 boundary is p=5 and |A-A|=5, handled above; m=4 has T=8 not prime. For five-cycle m=4 the same T=8 is not prime. These exhaust the iterated aperiodic cases, so A is an AP. Conversely a length-m AP gives exactly p when T=p. This proves the full threshold assertions.
+
+## 5. Strictly saturated single restricted sumsets, including m>p
+
+For n=2 (h=2) or n=3 cycle (h=3), with T>p, the previously proved [C14 theorem](bajnok-conj14-inverse-agent131.md), blob 56d304557bc4000384df797b5e4649b829273f1a, gives the coset characterization for finite G and m<=p. The proof extends to arbitrary G by passing to the finitely generated group K of differences of A (translate one point to zero). If K has a free summand, choose a large prime q>T and a homomorphism K->F_q that is nonconstant on A. The weighted quotient inequality in C14 Section 2 applies verbatim (the direct bound and Kneser hold for arbitrary abelian groups by finite approximation); every fiber has size <p since at least two quotient sums occur, so |Sigma_h(A)|>=min(q,T)>p, contradiction. Thus K is finite and its minimum prime is >=p; the direct bound forces equality of these primes. Apply C14 in K.
+
+For m>p, equality |B|=p is impossible: fixing a gives p or more sums, and m>p+1 is immediate. If m=p+1, the translates a+(A minus {a}) must all equal B. Summing their p elements yields (p-1)a+sum A independent of a, impossible because multiplication by p-1 is injective. For D, fixing two distinct elements similarly excludes m>p+2, and for m=p+2 summing a+b+(A minus {a,b}) gives (p-1)(a+b)+sum A independent of the pair, impossible. If m=p+1 and p>=5, fix a: the p-set A minus {a} has its restricted pair sumset of size at most p, hence exactly p by the direct theorem, and 2p-3>p. C14 implies that each A minus {a} is an entire order-p coset. Any two intersect in p-1>=2 points, forcing the same subgroup and coset (two order-p subgroups intersect trivially or coincide), contradiction. The remaining small possibilities p=2,m=3 (not strictly saturated) and p=3,m=4 (|D|=4) cause no exception. This establishes the conditional strict-saturation assertion for all m. C14 priority remains HOLD; the proof is a mathematical dependency only, not a new claim of originality.
+
+## 6. Source scope and independent status
+
+The final published Wang–Sun article, *On Two New Kinds of Restricted Sumsets*, EJC 33(2) (2026) P2.64, DOI 10.37236/13831, published June 19, 2026 (PDF https://www.combinatorics.org/ojs/index.php/eljc/article/download/v33i2p64/pdf/), explicitly sets the context to additive abelian groups in its abstract, restates the conjecture on p.2, distinguishes the separate noncommutative finite-group two-sum result there, and proves Theorems 6–7 only for torsion-free abelian groups. Theorem 4 is even equal-cardinality field lists and Theorem 5 odd path equal-cardinality field lists, with characteristic conditions. Thus the original OEIS equal-list conjecture is intended in the abelian setting, not a statement about nonabelian products. The final source, not just its preprint or title, resolves A52's journal-source scope concern. No claim is made for noncommutative groups. Earlier field, torsion-free, and direct restricted-sum results must be credited.
+
+Independent mathematical ACCEPT/MATCH for the exact A131 equal-list proof ad925340a050bb8ce67b45ce819a1a4a1bed9f5a; the decomposition is reconstructed in Section 2. Scoped CLEAR for the intended abelian original after checking the final journal text and searches for later equal-list torsion-cycle work on 2026-12-15; not a claim that Du–Pan or the previously proved cases are novel. The new equality theorem extends Wang–Sun's torsion-free inverse to torsion, and the iterated prime-threshold inverse is an additional companion (not a second original count). For the new theorem, external novelty remains provisional pending independent review; triangle and single-block C14 dependencies are explicit. The exact-prime single-block restricted inverse is not resolved by this manuscript.
+
+## 7. Reproduction
+
+The standalone Python diagnostic [sun_inverse_agent140.py](../sims/sun_inverse_agent140.py) compares literal first/last-letter dynamic programming against the pair/triple formulas, and the predicted cardinality and equality classification. It enumerates translated subsets of every prime field through 13, all translated 8-sets of F17, and seeded AP, parallelogram, exceptional, and arbitrary sets in cyclic prime-power and product groups (seed 140). Local run: 19,208 sets, 270,369 classification checks, all PASS. The script skips only T=p single restricted blocks; finite tests do not constitute the general proof. The two exceptional orbits are also independently covered by the earlier exact rank and Lean boundary certificate.
