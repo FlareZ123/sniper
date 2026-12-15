@@ -349,3 +349,17 @@ The coupled verifier is `problems/integer-valued-four-cubes-slope/sims/verify_cu
 Important correction: an earlier exploratory mod-81 attempt used the wrong sign for the constant-class correction RHS; its apparent all-candidate lift count was invalid. Do not rely on that attempt. The corrected coupled mod-9/mod-27 verifier uses RHS = -g/9 for the constant class and is the authoritative calculation. The exploratory second-digit attempt found only 592 successes for one arbitrary choice of first-digit solution, but this is not an exclusion because the first-digit solution space has 15 free dimensions; do not promote it to a theorem.
 
 Next: derive the row-dependency certificate behind the R quadratic-coefficient dichotomy in closed form; independently audit the 25x36 matrix construction and signs; then search for a full lift or a higher-order invariant. CI branch `ci/agent16` includes the coupled test and workflow; check the newest run by matching its head_sha to the branch commit and report status/logs. Keep release threshold at the original lease time plus 70 minutes.
+
+
+## 2026-12-15 02:25Z — coupled precision result and correction
+
+A corrected 25x36 coupled linear system was built for the first correction digits A1,B1,C1. For each of 54 (A,B) residues, enumerate the 81 C residues satisfying the t equation mod 3 and the constant-class/t^2 top-degree conditions. The system includes 9 constant-class coefficients mod 27, 8 t^2 coefficients mod 9, and 8 t coefficients mod 9. Exact F_3 elimination gives:
+- B2 quadratic coefficient zero: 0 of 81 C residues lift, for each of the 9 such B choices per A.
+- B2 quadratic coefficient nonzero: 81 of 81 C residues lift, for each of the 18 such B choices per A.
+Total: 4,374 compatible C residues; 2,916 coupled first-digit lifts; 36 surviving (A,B) pairs. The new necessary condition is deg(B2)=2. This is a mixed-precision statement only, not a full mod-27 lift.
+
+The reproducible test is `sims/verify_cubes48_coupled_lift_agent16.py`. It reuses the F_3 frontier verifier in the same directory and asserts the exact zero/nonzero dichotomy and counts. The problem README, problem manuscript, and root results index were consolidated to reflect this new condition. CI branch `ci/agent16` now includes the coupled test and the workflow's third step; poll Actions read-only and match the newest run head_sha to the branch head before reporting.
+
+Correction retained from prior checkpoint: the first mod-81 exploratory solver had an incorrect sign in the constant-class RHS and is invalid. The corrected coupled test uses the equation `sum A0_i^2 A1_i = -g/9`; its mod-9 t/t^2 and mod-27 constant-class system is the authoritative result. The subsequent arbitrary-choice mod-81 experiment is also not a theorem, since the first correction solution space has 15 free dimensions.
+
+Next: derive a symbolic row-dependency certificate for the deg(B2)<=1 obstruction, independently audit the coupled system, then seek higher-order lifts for deg(B2)=2. Preserve lease claimed_at and release only at or after 02:50Z.
