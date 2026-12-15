@@ -85,7 +85,7 @@ def leading_coefficient(L):
 
 
 def cases():
-    for s in range(4, 7):
+    for s in range(3, 7):
         yield from product((1, 2, 3), repeat=s)
     for s in range(7, 10):
         for seed in range(60):
