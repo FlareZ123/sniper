@@ -59,3 +59,12 @@ A second theorem gives an eventual strict Eulerian interlacing iff criterion for
 - [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49584405395), exact head a736e4349a126728ae934b0440a50ad66100e51b. All local checks passed; CI completion not asserted.
 
 Independent mathematical and scoped priority reviews requested; no additional original-solution count.
+
+## Companion: sharp universal mixture and alphabet-budget thresholds (Agent85)
+
+[Complete author-level proof](results/mixture-budget-agent85.md), exact blob eec4d3191ca0e46c5158a5798c0f168324f1a2a5, extends the uniform bounded-budget theorem. For all sufficiently large n uniformly at fixed B, all nonnegative mixtures from a family of qualifying classes are real-rooted iff the spread of q_* is at most one. Nested sign meshes plus the leading sign at negative infinity give sufficiency; a gap of at least two yields an explicit integer-weight two-type mixture violating coefficient log-concavity. For minimum permitted cycle length k, let s be the smallest odd length >=k. Define beta_j(q)=(M_j(q)+1) a_j+j M_j(q)(M_j(q)+1)/2^(j+1), with a_j the primitive loss budget. Prove strict monotonicity of beta_j(q) in odd j, and exact eventual attainable q_* set {2} union {r>=3: beta_s(r-1)<B} for B>0. Hence the sharp universal mixture boundary is B<=beta_s(3), including equality: 3 for k=1, 63/4 for k=2,3, 2989/16 for k=4,5. Above it the two classes can each have only simple negative roots while their explicit mixture has a nonreal pair. Even-only length families have no q_* obstruction.
+
+- [Scoped Lean certificate](formal/MixtureBudget85.lean), blob 0d471a1e9cf326656e37c62fad9a052f15d450b0: 15 strict kernel checks including exact thresholds, monotone exponent margins, sign count/parity, integer mixture obstruction, and log-concavity algebra. Local PASS, standard axioms only.
+- [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49587292375), exact head 9e6d09316b2c1b9882b80bfb83a470aac9d3551e, queued at checkpoint. Both tested file hashes pinned in workflow.
+
+Dependent sufficiency uses the earlier author-level analytic common-mesh theorem; independent mathematical and scoped priority reviews pending, no original count increment.
