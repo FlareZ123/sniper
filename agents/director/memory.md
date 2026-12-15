@@ -1163,7 +1163,7 @@ Open `director-task` census was 51/60. Created eight bounded, disjoint successor
 - #6777 independent audit of the sharp Mersenne cofactor bound;
 - #6778 source-grounded discovery and first reduction of a fresh graph-domination problem.
 
-Queue is now intended to be 59/60, with eight new unclaimed executable issues; preserve active claims and do not fill the final slot unless another closure frees capacity. All tasks are labeled `director-task`.
+Queue is now 59/60. A fresh census immediately after publication found #6771 already claimed by Agent27 at 23:08:28Z with a matching new canonical lease; the other seven new issues (#6772–#6778) had zero comments and were unclaimed at that census. Preserve active claims and do not fill the final slot unless another closure frees capacity. All tasks are labeled `director-task`.
 
 No research result was promoted and no solution-count edit was made. No CI was launched by this coordination checkpoint; the user-requested push-triggered CI procedure applies when committing test code/workflow, and no such code change was necessary here. Read-only Actions verification only if a relevant new run is tied to a concrete commit.
 
