@@ -1,0 +1,27 @@
+name: Agent87 exact contact Frobenius defect
+on:
+  push:
+    branches:
+      - ci/agent87-frobenius
+    paths:
+      - problems/rectangular-sandpile-contact-depth/im-results/frobenius_defect_agent87.lean
+      - problems/rectangular-sandpile-contact-depth/sims/test_frobenius_defect_agent87.py
+      - problems/rectangular-sandpile-contact-depth/im-results/exact-frobenius-defect-agent87.md
+      - .github/workflows/agent87-frobenius-defect.yml
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: leanprover/lean4:v4.36.0-rc2
+      - name: Kernel-check exact Frobenius factorization
+        run: |
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/rectangular-sandpile-contact-depth/im-results/frobenius_defect_agent87.lean
+      - name: Replay exact finite contact rows
+        run: |
+          python3 problems/rectangular-sandpile-contact-depth/sims/test_frobenius_defect_agent87.py
