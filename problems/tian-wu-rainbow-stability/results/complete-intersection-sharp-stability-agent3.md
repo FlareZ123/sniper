@@ -34,7 +34,7 @@ Use Ellis–Keller–Lifshitz, Theorem 1.10, on F, with relative deficit ε/M. T
 
     μ(R)≤Pr(Bin(k,p)≥k/2)≤(2√(p(1−p)))^k,  k=|K|.
 
-Hence k≤K_0(t,ζ), uniformly. For t=1 we may use the earlier star-regime proof (all p<1/2), so below t≥2. The chosen K,r will remain unchanged; only chosen labels are allowed to change in reversing compressions.
+Hence k≤K_0(t,ζ), uniformly. For t=1, the majority threshold on 2r+1 coordinates has probability strictly decreasing in r at p<1/2: adding two coordinates changes the probability by Pr(Bin(2r+1,p)=r)·p(2p−1). Thus every r≥1 has mass at most 3p²−2p³, separated from p by p(1−p)(1−2p), uniformly on the compact p-interval. Since μ(R)≥M−ε−δ and M=p, for sufficiently small ε the initial r must be 0. Hence for t=1 the proof below uses only r=0, while for t≥2 all r are allowed. The chosen K,r will remain unchanged; only chosen labels are allowed to change in reversing compressions.
 
 We use the following expansion inequality from the companion manuscript, which depends only on the common upper bound p for atom masses: if Y is any product of remaining coordinates, ν its product measure, and N(U)={y': there exists y∈U differing from y' in every coordinate}, then
 
@@ -133,7 +133,7 @@ Already at t=1, with one counted symbol of probability 1/2 and the rest of the p
 
     f(x)= (x_1 ∧ (x_2∨x_3∨x_4)) ∨ (x_2∧x_3∧x_4),
 
-where x_i denotes matching the chosen top label. It is intersecting (sets in the first term contain 1 and at least one of 2,3,4; the second contains all 2,3,4), and self-dual under complementation, so has measure 1/2. Its lift is rainbow intersecting and uses all four coordinates essentially. It is not a threshold on 1+2r prescribed coordinates (every prescribed coordinate of a nondegenerate threshold is essential), even allowing non-top prescribed symbols. Thus at the endpoint exact classification by the stated AK thresholds fails. The referenced Boolean theorem itself imposes p≤1/2−ζ, so the theorem above matches the meaningful strict-range question and explains why simply including equality at the endpoint is impossible.
+where x_i denotes matching the chosen top label. It is intersecting (sets in the first term contain 1 and at least one of 2,3,4; the second contains all 2,3,4), and self-dual under complementation, so has measure 1/2. This is maximal: the compression reduction of Section 2 remains valid at p=1/2, and an intersecting Boolean family contains at most one member of each complementary pair. Its lift is rainbow intersecting and uses all four coordinates essentially. It is not a threshold on 1+2r prescribed coordinates (every prescribed coordinate of a nondegenerate threshold is essential), even allowing non-top prescribed symbols. Thus at the endpoint exact classification by the stated AK thresholds fails. The referenced Boolean theorem itself imposes p≤1/2−ζ, so the theorem above matches the meaningful strict-range question and explains why simply including equality at the endpoint is impossible.
 
 ## References and scope
 
