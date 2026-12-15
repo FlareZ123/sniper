@@ -6,6 +6,7 @@ on:
       - ci/agent127
     paths:
       - problems/beker-mrazovic-steiner-wiener-exceptions/sims/check_laminar_refinement127.py
+      - problems/beker-mrazovic-steiner-wiener-exceptions/sims/check_digit_block_laminar127.py
       - problems/beker-mrazovic-steiner-wiener-exceptions/sims/check_lucas_laminar127.py
       - .github/workflows/agent127-laminar-refinement.yml
 
@@ -21,5 +22,7 @@ jobs:
           persist-credentials: false
       - name: Check combined two-residue laminar parameter bounds
         run: python3 problems/beker-mrazovic-steiner-wiener-exceptions/sims/check_laminar_refinement127.py
+      - name: Check digit-block Lucas lower-bound family
+        run: python3 problems/beker-mrazovic-steiner-wiener-exceptions/sims/check_digit_block_laminar127.py
       - name: Replay original Lucas and laminar finite regression
         run: python3 problems/beker-mrazovic-steiner-wiener-exceptions/sims/check_lucas_laminar127.py
