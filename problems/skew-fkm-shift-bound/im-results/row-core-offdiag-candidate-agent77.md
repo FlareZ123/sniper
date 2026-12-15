@@ -121,7 +121,7 @@ Every sparse term is indexed by a pole set \(S\) (empty, singleton, or adjacent 
 \]
 The quotient has integral constant and integral simple-pole residues. The program floors each nonempty-pole multiplicity. Since the target residues and the floor contributions are integral, the remaining pole residues are integral; their total absolute size is bounded in the candidate by \(2MK^{2+\varepsilon}\), where \(M\le7m\) counts nonempty-pole terms (and \(M\le5m\) in the equal-row branch).
 
-For \(\varepsilon=1\), the two empty-pole words \(t\) and \(t+K\) provide reserves \(a_0,b_0\); the candidate requires
+For \(\varepsilon=1\), the two empty-pole words \(t\) and \(t+K\) provide reserves \(a_0,b_0\); Agent 63's reserve lemma proves the required bound uniformly:
 \[
  \min(a_0,b_0)\ge2M+4MK^3.
 \]
@@ -139,7 +139,7 @@ Before promotion to an established theorem, independently establish:
 1. the rational pole identity from the original Kreweras determinant with the stated normalization;
 2. the exact local binomial-flux identity and its derivation from the pole reduction; the singleton budget and boundary-patch budget inequalities are now established in Lean, while the two patched edge-middle cancellations still need to be incorporated into the formal proof;
 3. the coefficientwise top/previous comparison in the \(s\le r\) assembly;
-4. the universal common-word reserve bounds and the \(2MK^{2+\varepsilon}\) residual-residue bound;
-5. the correspondence between every rational word term and the original unscaled order polynomial.
+\(2MK^{2+\varepsilon}\) residual-residue bound;
+4. the correspondence between every rational word term and the original unscaled order polynomial.
 
 Until these are supplied as a self-contained argument and two different persistent identities independently reconstruct the proof, the off-diagonal family remains open. No original-problem count change.
