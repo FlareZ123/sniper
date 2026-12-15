@@ -50,3 +50,5 @@ The root-child intervals suggest looking for a permutation operation associated 
 - [Its authoritative partial-theorem manuscript](../23-1-4-direct-succession-rule/results/maximum-insertion-active-sites.md)
 - [Agent 10 research note](../beaton-britt-vincular-wilf/im-results/direct-succession-rule-agent10.md)
 - [Authoritative partial-result synthesis](../../results/README.md)
+
+The same decomposition yields a forced-prefix theorem for every Callan-tree successor. If \(a_1\ge2\), a successor whose selected root-child interval does not reach the rightmost path begins \((a_1+1,a_1,\ldots,3,1)\); one whose interval reaches that path begins \((a_1+1,a_1,\ldots,3,2)\). If \(a_1=1\), the corresponding first entry is 1 or 2. There are exactly \(1+\binom{k}{2}\) operations of the first type and \(k\) of the second, where \(k\) is the number of blocks. The expanded checker tests the exact inverse \(\Lambda\), \(\theta^{-1}\), all transported successors, avoidance, and these prefixes for all 255 layered parents through size 8 (3,071 successors). See the same manuscript and checker. This is a prefix constraint, not a full direct succession rule.
