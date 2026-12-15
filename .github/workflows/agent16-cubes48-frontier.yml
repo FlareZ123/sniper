@@ -19,6 +19,7 @@ jobs:
           sparse-checkout: |
             /problems/integer-valued-four-cubes-slope/sims/verify_cubes48_lattice_agent16.py
             /problems/integer-valued-four-cubes-slope/sims/verify_cubes48_frontier_agent16.py
+            /problems/integer-valued-four-cubes-slope/sims/verify_cubes48_coupled_lift_agent16.py
       - name: Replay exact rational Mahler lattice
         shell: bash
         run: |
@@ -29,3 +30,8 @@ jobs:
         run: |
           set -euo pipefail
           python3 problems/integer-valued-four-cubes-slope/sims/verify_cubes48_frontier_agent16.py
+      - name: Replay coupled higher-precision lift system
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 problems/integer-valued-four-cubes-slope/sims/verify_cubes48_coupled_lift_agent16.py
