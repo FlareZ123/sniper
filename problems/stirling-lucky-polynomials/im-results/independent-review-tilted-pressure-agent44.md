@@ -123,6 +123,16 @@ Reproduced the exact standard-library Python diagnostics with identical output:
 
 These are finite scalar/grid checks only. The Lean file formalizes four arithmetic identities, not the continuous hazard argument, Dirichlet tail, fair-fiber theorem, Fourier inversion, cyclic word bijections, or full P47 proof. The analytic reconstruction above is the basis of this review, not the finite diagnostics.
 
+### Boundary-index formalization and push-triggered CI
+
+The follow-up regression `sims/check_p47_glue44.py` uses integer cross-multiplication to check the exhaustive comparison partition for (8\le n\le2000), plus boundary samples at (n=8192,8193,16384,16385,2000000). It checks the A47 plain condition (13k\le n\Rightarrow12(k+1)\le n) for (n\ge156), the A148 shifted index (r=k+1) and its (delta=2^{-13}) band, the A32 even midpoint, and A100 defect-three/four cases. The Lean file `sims/P47Glue44.lean` proves the six corresponding natural-number index implications with no `sorry`.
+
+The reusable branch `ci/agent44` was refreshed from the reviewed main revision after preserving its previous divergent history as `archive/ci-agent44-pre-review-20261215`. The push-filtered workflow `.github/workflows/agent44-p47-tilt-review.yml` installs the pinned Lean 4.36.0-rc2 toolchain, reproduces the original Python diagnostics, checks the boundary partition, compiles both Lean files, and asserts that the checked-out SHA equals `GITHUB_SHA`.
+
+- Tested branch commit: `6e0329f5d0f1431a8f09f9063d00780ed5ac1ba6`.
+- Actions run: [49538423835](https://github.com/FlareZ123/sniper/actions/runs/49538423835), with matching `head_sha`.
+- At review update time the run remained `queued`; read-only job-log retrieval found no failed jobs/logs because no job had started. No workflow was manually dispatched, cancelled, or rerun.
+
 ## Adjacent literature and priority caveat
 
 A nearby result by Chen–Hao–Yang on stable multivariate polynomials for **marked** Stirling permutations proves real-rootedness for a different marked-descent polynomial (T_n(x)=2^n C_n(x/2)) ([chapter DOI](https://doi.org/10.1007/978-3-030-44559-1_7)). It is not the P47 lucky-car polynomial: for (n=2), the marked-descent specialization is (2x+2x^2), while the original lucky polynomial is (q+2q^2). The same symbol (T_n) is overloaded; the marked-descent real-rootedness theorem therefore does not settle P47 or establish priority for the present reduction. This is a targeted distinction, not an exhaustive literature search.
