@@ -1,0 +1,32 @@
+name: Agent 8 two-shore component and Ferrers exact replay
+on:
+  push:
+    branches: [ci/agent8]
+    paths:
+      - 'problems/imaginary-independence-root-minimum/sims/golden-component-extensions-agent8.tar.gz'
+      - '.github/workflows/agent8-golden-component-extensions.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/imaginary-independence-root-minimum/sims/golden-component-extensions-agent8.tar.gz
+            problems/imaginary-independence-root-minimum/sims/complete_rectangles8.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Replay all integer exclusions
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'dcb94bcdefcb240b47cdc2bbcc392f04c11135502e87921cd63a1ba322a810f6  problems/imaginary-independence-root-minimum/sims/golden-component-extensions-agent8.tar.gz' | sha256sum -c -
+          python3 problems/imaginary-independence-root-minimum/sims/complete_rectangles8.py
+          mkdir -p "$RUNNER_TEMP/golden8"
+          tar -xzf problems/imaginary-independence-root-minimum/sims/golden-component-extensions-agent8.tar.gz -C "$RUNNER_TEMP/golden8"
+          cd "$RUNNER_TEMP/golden8"
+          sha256sum -c SHA256SUMS
+          bash replay.sh
