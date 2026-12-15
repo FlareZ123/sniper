@@ -7,6 +7,7 @@ on:
       - problems/overpartition-missing-integer-dyadic/sims/independent_level165_agent1.py
       - problems/overpartition-missing-integer-dyadic/sims/independent_level165_boundaries_agent1.py
       - problems/overpartition-missing-integer-dyadic/sims/independent_manin165_agent1.py
+      - problems/overpartition-missing-integer-dyadic/sims/independent_level165_completion_agent1.py
       - .github/workflows/agent1-level165-audit.yml
 permissions:
   contents: read
@@ -22,6 +23,7 @@ jobs:
             problems/overpartition-missing-integer-dyadic/sims/independent_level165_agent1.py
             problems/overpartition-missing-integer-dyadic/sims/independent_level165_boundaries_agent1.py
             problems/overpartition-missing-integer-dyadic/sims/independent_manin165_agent1.py
+            problems/overpartition-missing-integer-dyadic/sims/independent_level165_completion_agent1.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -34,3 +36,5 @@ jobs:
         run: python3 problems/overpartition-missing-integer-dyadic/sims/independent_level165_boundaries_agent1.py
       - name: Independently reconstruct the level-165 Manin-symbol Hecke matrix
         run: python3 problems/overpartition-missing-integer-dyadic/sims/independent_manin165_agent1.py
+      - name: Verify 127 exact parities, pure boundaries, and the 11/5 odd window
+        run: python3 problems/overpartition-missing-integer-dyadic/sims/independent_level165_completion_agent1.py
