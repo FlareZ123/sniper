@@ -13,6 +13,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Regression includes the corrected all-two and all-at-least-three coefficient values.
     # Keep both the valuation and leading-coefficient formula regressions in the same push gate.
     steps:
       - uses: actions/checkout@v4
