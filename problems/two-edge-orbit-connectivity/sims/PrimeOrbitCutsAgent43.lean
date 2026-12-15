@@ -31,6 +31,17 @@ theorem no_orbits_20029 : NoOrbitCase 6673 27 := by decide
 theorem no_orbits_30241 : NoOrbitCase 10077 33 := by decide
 theorem no_orbits_41761 : NoOrbitCase 13917 39 := by decide
 
+theorem no_divisor_of_case (r0 n : Nat) (hcase : NoOrbitCase r0 n) (i : Fin n) :
+    ¬ (exists d, d ∣ (r0-4*i.val) /\ 1<=d /\ d<=4+6*i.val /\ (r0-4*i.val)/d<=3+6*i.val) := by
+  intro hd
+  have hallowed := (allowed_iff_divisor (r0-4*i.val) (4+6*i.val)).2 hd
+  rcases hallowed with ⟨b,hb⟩
+  have hbr : b < 5+6*i.val := by have := hb.2.1; omega
+  have hbad := hcase i ⟨b,hbr⟩
+  have hdec : decide (Allowed (r0-4*i.val) (4+6*i.val) b) = false := by
+    simpa only [Bool.not_eq_true] using hbad
+  exact (of_decide_eq_false hdec) hb
+
 theorem even_interval_index (a a0 n : Nat) (hlo : a0 <= a)
     (hhi : a <= a0 + 2*(n-1)) (heven : a%2=0) (h0 : a0%2=0) (hn : 0<n) :
     exists i : Fin n, a = a0 + 2*i.val := by
