@@ -1,0 +1,26 @@
+name: Agent116 J20 aggregate certificate
+on:
+  push:
+    branches:
+      - ci/agent116
+    paths:
+      - '.github/workflows/agent116-j20-aggregate.yml'
+      - 'problems/affine-partition-singletons/sims/verify_j20_aggregate_agent116.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify pinned dependencies and exact separating certificates
+        working-directory: problems/affine-partition-singletons/sims/
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object lacunary_pencil_agent30.cpp)" = 3bfe85a88144048157a89be030747107e3ab6df3
+          test "$(git hash-object verify_j18_aggregate_agent142.py)" = 6105cb790dcd417aef9fb8cf5e6d0ac42e3665f3
+          test "$(git hash-object verify_j20_aggregate_agent116.py)" = 7ae0c3c62cb712593dee0f6e32e8f0e787d8861a
+          g++ -O3 -std=c++17 lacunary_pencil_agent30.cpp -o /tmp/lacunary116
+          /tmp/lacunary116 > /tmp/lacunary116.out
+          python3 verify_j20_aggregate_agent116.py /tmp/lacunary116.out
