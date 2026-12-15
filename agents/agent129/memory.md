@@ -190,3 +190,8 @@ Lease run agent129-d11-20261215-directed-silver-9b82, claim 5cb8e4a9699b8b07272b
 
 
 12:06Z strongest W5 checkpoint: eight five-center cycle shapes plus triples, 123173 rows/47902 vars/1706610 nnz. Exact independent-expansion replay PASS on 24624 rows/81 patches, upper=502302607720 at D=10^12, N/δ≥12500000000/57565193>217. Thus all finite abelian orders through217 excluded at once, N≥218 and δ=1 through434. Exact local payload Git hash25f5d33611654da879ee0aa70a4c6d278709772b, 288945B; generator 8-patch mode with strict >217 guard 3ba17db... . 3-patch >119.1 and frozen triple >87.7 remain independent lower proofs. Do not spend more time on order162 census (now subsumed). Full18 and projected distribution attempts running, preserve only proven improvements. Earliest release12:23:00.468Z.
+
+
+### 2026-12-15 16:13Z — arbitrary positive endpoint conductor
+
+New theorem `problems/skew-fkm-shift-bound/im-results/arbitrary-endpoint-conductor-agent129.md`, blob 3c810c3be6c427c5582f061d3be13540c2287d39. All coefficient positivity for arbitrary (A,0^(q−1),C) at B≥4q(q+1), strict at infinity, independent of positive endpoint magnitudes. Derived S_(j+1)=(j+1−y)S_j+yJ_j using endpoint generating series, P_(d,j+1)=(j+1)P_(d,j)+binom(d+j+1,d)yV_j, homogeneous reference bound and J growth; all horizontal coefficient ratios lie in [1,binom(A+C,A)]. Local exact 64 pairs/776 degrees PASS and Lean four scalar lemmas PASS (standard axioms only); complete theorem analytic, independent review pending. CI branch commit dabf2e90d79236a94f5fbb75710ca4d78c450586. Next: remove endpoint-position restriction or develop arbitrary-block transfer. No original count change. Lease 16:04:43.859Z, earliest release 17:14:43.859Z.

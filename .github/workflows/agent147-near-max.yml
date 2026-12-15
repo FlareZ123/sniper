@@ -1,0 +1,31 @@
+name: Agent147 near-maximal cubic gap arithmetic and witnesses
+on:
+  push:
+    branches:
+      - ci/agent147
+    paths:
+      - 'problems/homomorphism-p-rank-divisibility/sims/NearMax147.lean'
+      - 'problems/homomorphism-p-rank-divisibility/sims/check_near_max147.py'
+      - '.github/workflows/agent147-near-max.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/homomorphism-p-rank-divisibility/sims/NearMax147.lean
+            problems/homomorphism-p-rank-divisibility/sims/check_near_max147.py
+            problems/homomorphism-p-rank-divisibility/sims/check_triangular147.py
+          sparse-checkout-cone-mode: false
+      - name: Exact arithmetic and root-map witnesses
+        run: python problems/homomorphism-p-rank-divisibility/sims/check_near_max147.py
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+      - name: Strict scalar certificates
+        run: /tmp/lean-4.36.0-rc2-linux/bin/lean --trust=0 -DwarningAsError=true problems/homomorphism-p-rank-divisibility/sims/NearMax147.lean

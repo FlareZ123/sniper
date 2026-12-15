@@ -37,8 +37,9 @@ Only S^q=S and p|q are needed; T^q=T is not needed for this identity.
 
 The Lean file kernel-checks the geometric difference-of-powers factorization
 and the exact polynomial identity for arbitrary integers and natural q,
-assuming S^q=S. The p-adic unit argument is proved above, not formalized in
-Lean's integer-only file.
+assuming S^q=S. The Lean file also proves the integer-divisibility analogue of the unit-factor
+argument. The final passage to an unramified valuation ring uses the same
+reduction modulo its maximal ideal.
 
 The Python regression checks 5,528 allowed degree-one residue rows for odd
 primes 7<=p<250 modulo p^4. It also checks the counterexample p=11, q=11,

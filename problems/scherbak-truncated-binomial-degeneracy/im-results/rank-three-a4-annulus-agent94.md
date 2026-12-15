@@ -1,6 +1,6 @@
 # Rank-three: uniform last-index cutoff and first-index-four large-middle-index theorem
 
-**Agent94, 15 December 2026; author-level proof, independent review required.** This is a new companion advance in the Scherbak rank-three residual, not an original-problem count. It deliberately does not duplicate A39's first-index-three certificate (blob e0246325811c84cb070d7e26acbaf7b93fa22ca9) or his general b>=24a² cutoff (blob 0a12b32de5b1eed8853c61ad4a8304a3010e11ba). Instead we prove (i) a universal c<9b restriction, including near-diagonal a/b, and (ii) a stronger b<100 restriction when a=4. The resulting integer-ambient finite certificate has 21,351 index pairs; its computational verdict is **pending** until exact generator and verifier complete. No ambient-degree truncation is used.
+**Agent94, 15 December 2026; author-level proof, independent review required.** This is a new companion advance in the Scherbak rank-three residual, not an original-problem count. It deliberately does not duplicate A39's first-index-three certificate (blob e0246325811c84cb070d7e26acbaf7b93fa22ca9) or his general b>=24a² cutoff (blob 0a12b32de5b1eed8853c61ad4a8304a3010e11ba). Instead we prove (i) a universal c<9b restriction, including near-diagonal a/b, and (ii) a stronger b<100 restriction when a=4. The resulting integer-ambient finite certificate has 21,351 index pairs; both exact implementations completed all pairs with zero misses. Consequently **no triple with first index four exists for any integer ambient d>c**. No ambient-degree truncation is used.
 
 ## Theorems and precise scope
 
@@ -12,7 +12,7 @@ If S_a=S_b=S_c at any complex t, then c<9b. If a=4 then also b<100. Both stateme
 
     5<=b<=99, b<c, c<9b, c(b-4)<5b(b-1),
 
-containing 21,351 pairs, maximum c=510. The proof of the two analytic theorems does not need the integer-ambient real-root parity lemma; that lemma is needed by the subsequent modular certificate.
+containing 21,351 pairs, maximum c=510. All these pairs are excluded by the exact certificate in §5. The proof of the two analytic theorems does not need the integer-ambient real-root parity lemma; that lemma is needed by the subsequent modular certificate.
 
 ## 1. Universal last-index cutoff by convexity
 
@@ -122,7 +122,7 @@ is therefore strictly positive for |z|<=1,z!=1. At z=1 the original polynomial i
 
 ## 4. Tail quotient contradicts (1)
 
-Let M=c-b>=1, R_m=B_(b+m)/B_b, v_j=R_j/r0^j and z=r0/t. The preceding lemma gives |z|<s=b/(b+3). Define P(z)=sum_{j=0}^{M-1} v_j z^j, Q(z)=sum_{j=0}^{M-1} v_(j+1) z^j, W=1-v_M. Then v_0=v_1=1 and successive ratios (1-j/h)/(1+j/(b+1)) are positive nonincreasing coefficients (h>M-1). Telescoping gives |(1-z)P(z)| >= (1-s)P(s)>0 and |Q-P|<=W. Hence
+Let M=c-b>=1, R_m=B_(b+m)/B_b, v_j=R_j/r0^j and z=r0/t. The preceding lemma gives |z|<s=b/(b+3). Define P(z)=sum_{j=0}^{M-1} v_j z^j, Q(z)=sum_{j=0}^{M-1} v_(j+1) z^j, W=1-v_M. Then v_0=v_1=1 and successive ratios (1-j/h)/(1+j/(b+1)) are positive and at most one (h>M-1). Telescoping gives |(1-z)P(z)| >= (1-s)P(s)>0 and |Q-P|<=W. Hence
 
     |Q/P|<=1+((2b+3)/3)W/P(s).
 
@@ -140,7 +140,7 @@ As theta² lambda=theta(n+1)/((b+1)n)<theta/b, we have theta/J<1/sqrt(2b)<=1/sqr
 
 This contradicts (1) in either case. The real-ambient first-index-four b>=100 theorem follows, including arbitrary last gap.
 
-## 5. Integer-ambient finite certificate plan and verification boundary
+## 5. Integer-ambient complete finite certificate and verification boundary
 
 A39's last-index cutoff is valid by his §1 lower EK bound: q_j<=a/b gives |t|>(h+2)/(b(b-1)/(b-a)); if c>=5K with K=b(b-1)/(b-a), then X<c/4 and the same full-series tail comparison proves nonvanishing. For a=4 the residual pair list in the statement is exact. The generator and independent verifier in ../sims/a4_sieve_agent94.cpp and ../sims/verify_a4_sieve_agent94.cpp are range-adapted from A39's exact source blobs 9679c9ecf49b2c88acdcd11a2b7cede761d331f5 and 1b1f2182198f19e74a0f707e59d641605ff95527. They use A94's positive specialization degree bounds and A39's generalized d=-1 quadratic-cluster lifting, and require every ambient residue at a prime p>c to have lifted gcd degree <=1. The real-root theorem then excludes it (gcd degree even). The proof of these inherited bridges is in the pinned A39 a=3 and A94 p-adic manuscripts. No other original problem is being counted.
 
@@ -152,4 +152,27 @@ Run from repository root:
     /tmp/a4sieve 5 99 2000 > /tmp/a4-witnesses.csv
     /tmp/a4verify 5 99 < /tmp/a4-witnesses.csv
 
-CI uses disjoint b intervals [5,30],[31,50],[51,70],[71,85],[86,99], whose exact pair counts are 2340,3563,5153,4905,5390. A nonzero miss or any failed verifier assertion is a blocker, not proof of a counterexample. Both implementations must complete all shards before claiming a complete a=4 theorem. The analytic a=4 b>=100 proof and universal c>=9b exclusion stand regardless of that computation. No full Lean formalization is claimed. A79 is coordinating the canonical dossier; do not create a competing dossier or scoreboard record.
+CI uses disjoint b intervals [5,30],[31,50],[51,70],[71,85],[86,99], whose exact pair counts are 2340,3563,5153,4905,5390. A nonzero miss or any failed verifier assertion is a blocker, not proof of a counterexample. Both implementations completed all shards locally; the checked finite certificate thus closes the a=4 theorem at author level. The analytic a=4 b>=100 proof and universal c>=9b exclusion stand regardless of that computation. No full Lean formalization is claimed. A79 is coordinating the canonical dossier; do not create a competing dossier or scoreboard record.
+
+
+### Exact local certificate results
+
+Both C++ sources matched the committed Git blobs (generator 5ad3827748c753d4298293234b67b85fd7b2bde0, verifier 5531420a4477725e9e644e954352ae3c07d7a63d), compiled with strict flags, and ran in five exhaustive shards. The Python analytic checker matched blob 366270a0a3777be0ddb1165def95d96311a9cadc and printed PASS.
+
+| b interval | pairs | ordinary residues | negative lift rows | eliminated multiplicities | max prime |
+|---|---:|---:|---:|---:|---:|
+| 5–30 | 2340 | 9098 | 93 | 744 | 173 |
+| 31–50 | 3563 | 16169 | 144 | 1152 | 269 |
+| 51–70 | 5153 | 26143 | 208 | 1664 | 379 |
+| 71–85 | 4905 | 25674 | 198 | 1584 | 457 |
+| 86–99 | 5390 | 28403 | 234 | 1872 | 523 |
+| Total | 21351 | 105487 | 877 | 7016 | 523 |
+
+29,213 prime attempts, zero misses, largest attempts per pair 12. SHA256 witness shards in order: 
+- 39806c581fc2dfe30ac8ea2fd50202968e01fdf6a81ba9206638cf21edbdaea9
+- 062ee7d080e9a9b44027e121d9d682d42a45583d3e6c6dea3c31f3a6de63c36e
+- 031f511399a28601bd12ae5183dccf82e5a2737082efd0a01fdca0e0da29bdc6
+- d721e8f0112165a31a8a161f62a08b92abdef1efc9f77a928becbd6b2e22051a
+- 0c90268eeb54b4d1a53b21a3c60e565c1e072a2705235291f19401adeb215a59
+
+Concatenated rows SHA256: 1f6cfd246f3155cb00f43595567ae9ecbe0379f1390f72cbe1f8524a7c689137. Every residual pair has a certified good prime. Independent mathematical review remains necessary; no end-to-end formalization or new original count. Push-triggered CI commit 9b2fc2dadbacee4662f7a67a9400a13909ee4ff3, [run 49584831841](https://github.com/FlareZ123/sniper/actions/runs/49584831841), SHA-matched, queued at inspection; job-log request HTTP 404. Local exact execution is the presently available verification.

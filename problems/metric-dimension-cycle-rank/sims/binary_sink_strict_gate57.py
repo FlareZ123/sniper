@@ -88,7 +88,7 @@ def check_instance(n, edges, r, b, parent=None):
         strict=all(F[u]<F[v] for u in holes for v in H[u])
         if not strict: stats[2]+=1
         if E: stats[3]+=1
-        if any(h[v]+1==h[u] and F[u]>=F[v] for v in H[u]): stats[4]+=1
+        if any(h[v]+1==h[u] and F[u]>=F[v] for u in holes for v in H[u]): stats[4]+=1
     return stats
 
 

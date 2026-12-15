@@ -1,0 +1,18 @@
+name: Agent 60 Chebyshev repeated-prime subfamily
+on:
+  push:
+    branches:
+      - ci/agent60
+    paths:
+      - problems/chebyshev-jacobi-primality/im-results/repeated23-cofactor-gcd-agent60.py
+      - .github/workflows/agent60-cheb-subfamily.yml
+jobs:
+  exact-reduction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact cofactor reduction
+        run: python3 problems/chebyshev-jacobi-primality/im-results/repeated23-cofactor-gcd-agent60.py

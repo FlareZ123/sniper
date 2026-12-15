@@ -40,7 +40,7 @@ and exactly 24 negative monomial coefficients. Its total degree is 17. The exact
  \|(r,z)\|_{(2)}-\|(r+1,z-e_i)\|_{(2)}=1
  \right],
 \]
-and analogously with equality to \(-1\) for \(B_r(s)\). The division is exact by the last-draw counting identity. The standalone integer checker [four-active-coefficient-obstruction-agent12.py](../sims/four-active-coefficient-obstruction-agent12.py) reconstructs the four polynomials and their convolution exactly. It verifies all 24 negative coefficients and checks the determinant is positive at all 4,096 unnormalized positive integer vectors in \(\{1,\ldots,8\}^4\) (minimum 76,831,776 at \((1,1,1,1)\)). This finite grid is corroboration only, not a proof of positivity on the simplex. In particular, the negative coefficient is **not** a counterexample to the source inequality.
+and analogously with equality to \(-1\) for \(B_r(s)\). The division is exact by the last-draw counting identity. The standalone integer checker [four-active-coefficient-obstruction-agent12.py](../sims/four-active-coefficient-obstruction-agent12.py) reconstructs the four polynomials and their convolution exactly. It verifies all 24 negative coefficients and checks the determinant is positive at all 4,096 unnormalized positive integer vectors in \(\{1,\ldots,8\}^4\) (minimum 76,831,776 at \((1,1,1,1)\)). This finite grid is corroboration only, not a proof of positivity on the simplex. In particular, the negative coefficient is **not** a counterexample to the source inequality. The specific n=4, k=2, r=1, s=7 case is in fact resolved by a grouped Muirhead comparison; see [the sample-seven theorem](four-active-sample-seven-agent12.md).
 
 ## 2. Positive and negative components are not always LR ordered at an interior rank
 
