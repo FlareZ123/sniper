@@ -31,3 +31,5 @@ jobs:
           "$HOME/.elan/bin/lean" --version
       - name: Kernel-check all six canonical projection forms
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/davenport-c6-rank5/sims/SixCofactor152.lean
+
+# Registered default-branch workflow; this branch push executes the pinned checks.
