@@ -65,7 +65,7 @@ jobs:
           df -h "$WORK"
 
       - name: Solve unrestricted CNF with CaDiCaL LRAT
-        if: ${{ github.event.head_commit.message == 'Agent 61: Run exact W7 generator audit and unrestricted LRAT CI' }}
+        if: ${{ github.sha == '648775cde45be3f6fb43b020fb1e25bc942a403a' }}
         id: solve
         run: |
           set -uo pipefail
@@ -96,7 +96,7 @@ jobs:
           fi
 
       - name: Verify SAT model as a literal winning strategy
-        if: ${{ github.event.head_commit.message == 'Agent 61: Run exact W7 generator audit and unrestricted LRAT CI' && steps.solve.outputs.verdict == 'SAT' }}
+        if: ${{ github.sha == '648775cde45be3f6fb43b020fb1e25bc942a403a' && steps.solve.outputs.verdict == 'SAT' }}
         run: |
           set -euxo pipefail
           WORK="$RUNNER_TEMP/w7-q8"
@@ -108,7 +108,7 @@ jobs:
           sha256sum "$WORK/strategy.txt" > "$WORK/strategy.sha256"
 
       - name: Verify UNSAT LRAT proof in Lean
-        if: ${{ github.event.head_commit.message == 'Agent 61: Run exact W7 generator audit and unrestricted LRAT CI' && steps.solve.outputs.verdict == 'UNSAT' }}
+        if: ${{ github.sha == '648775cde45be3f6fb43b020fb1e25bc942a403a' && steps.solve.outputs.verdict == 'UNSAT' }}
         run: |
           set -euxo pipefail
           cd "$RUNNER_TEMP/w7-q8"
