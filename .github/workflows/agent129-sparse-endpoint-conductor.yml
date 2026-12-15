@@ -1,0 +1,42 @@
+name: Agent129 sparse endpoint conductor replay
+
+on:
+  push:
+    branches:
+      - ci/agent129
+    paths:
+      - .github/workflows/agent129-sparse-endpoint-conductor.yml
+      - .github/actions/setup-pinned-lean/action.yml
+      - problems/skew-fkm-shift-bound/sims/SparseEndpoint73.py
+      - problems/skew-fkm-shift-bound/sims/SparseEndpoint73.lean
+
+permissions:
+  contents: read
+
+jobs:
+  exact-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/skew-fkm-shift-bound/sims/SparseEndpoint73.py
+            problems/skew-fkm-shift-bound/sims/SparseEndpoint73.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact sparse-family DP and transfer replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/skew-fkm-shift-bound/sims/SparseEndpoint73.py)" = faa83d354812473e78ae50b054ee265c5be5f553
+          python3 problems/skew-fkm-shift-bound/sims/SparseEndpoint73.py
+      - name: Lean compilation and kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/skew-fkm-shift-bound/sims
+          test "$(git hash-object SparseEndpoint73.lean)" = 1222c314ab8289493af4519dc890ee5ec5ae7415
+          lean -DwarningAsError=true -o SparseEndpoint73.olean SparseEndpoint73.lean
+          LEAN_PATH="$PWD" leanchecker --verbose SparseEndpoint73
