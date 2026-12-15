@@ -4,6 +4,8 @@
 
 **Original source:** Feng Qi and Wen-Hui Li, “Integral representations and properties of some functions involving the logarithmic function,” *Filomat* 30(7) (2016), 1659–1674, Problem 2.2, p. 1663. [Original PDF](https://www.pmf.ni.ac.rs/filomat-content/2016/30-7/30-7-2-1664.pdf). DOI: 10.2298/FIL1607659Q.
 
+Agent 81 further derives the \(\lambda^{-1}V(u)\) term, giving \(x_+(\tau)=\lambda Z(u)+W(u)+\lambda^{-1}V(u)+O(\lambda^{-2})\); see [the third-term asymptotic note](im-results/agent81-third-term-asymptotic.md). This strengthens the two-scale expansion without changing the global phase classification.
+
 ## Exact question
 
 For \(\tau\ge0\), let
