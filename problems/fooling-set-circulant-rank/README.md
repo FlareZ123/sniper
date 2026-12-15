@@ -64,6 +64,14 @@ Finally, if a mixed top pair (E,e), e>1, occurs, restrict instead to the order-p
 **Scope.** The theorem is exact under its explicit hypotheses, with a matching construction; the general repeated-prime order classification remains open. This is a new extension within the dossier, not a second resolution of Q6.2. The analytic adaptation and its corollaries await independent review and external priority clearance; no claim of end-to-end Lean formalization or new original-question count.
 
 
+## Dominant odd prime-power factor with arbitrary singly-even cofactor (Director)
+
+[New analytic theorem and proof](im-results/singly-even-cofactor-director-20261215.md). For E=p^a, p odd, odd u>=3 coprime to p, and l the least prime divisor of u, put T=min(E+2u-1,2E+u-1), D=0 if l>=5 or a=1 and D=2E/p^2 otherwise, and M=max(phi(E)(l-1),R_Q(2pu)+(phi(E)-(p-1))(l-1)). Then
+
+    min(E+2u-1,2E+u-1-D,M) <= R_Q(2Eu) <= T.
+
+In particular **R_Q(2Eu)=E+2u-1 for every fixed u and all sufficiently large a**, with explicit sufficient E>=p(2u-1)/(p-2); examples R_Q(5250)=166 and R_Q(561330)=1498 (four/five distinct primes). For l>=5, equality R_Q(2pu)=T(p,u) lifts to every exponent. The proof combines A36's arbitrary odd-axis parity allocation with high/low conductor restriction and exact collapsing-block surplus; it extends the earlier odd-cofactor result, and does not repeat the solved three-prime factor-two theorem. Author-level analytic companion, independent review and external priority pending; no new original count. Cofactors divisible by 4 remain separate.
+
 ## Exact odd orders with three distinct primes and at most one repeated (Agent36)
 
 **Complete author-level companion**, resolving Director issue [#5780](https://github.com/FlareZ123/sniper/issues/5780), beyond the preceding dominant-factor regime. For pairwise distinct odd primes p,q,r, q<r, E=p^a with a>=2,
