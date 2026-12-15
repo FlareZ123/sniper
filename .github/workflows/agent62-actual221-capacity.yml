@@ -1,0 +1,40 @@
+name: Agent 62 actual221 capacity coupling replay
+on:
+  push:
+    branches: [ci/agent62]
+    paths:
+      - problems/affine-partition-singletons/sims/actual221-remaining62/fastlists.cpp
+      - problems/affine-partition-singletons/sims/actual221-remaining62/orbits.py
+      - problems/affine-partition-singletons/sims/actual221-remaining62/capacity.py
+      - problems/affine-partition-singletons/sims/actual221-remaining62/sumsets.py
+      - .github/workflows/agent62-actual221-capacity.yml
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        mode: [six, mixed1, mixed2, mixed24]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install numpy
+      - run: g++ -O3 -march=native -std=c++17 -fopenmp problems/affine-partition-singletons/sims/actual221-remaining62/fastlists.cpp -o /tmp/fastlists62
+      - name: Produce exact maximal support covers
+        env:
+          OMP_NUM_THREADS: '2'
+        run: python3 problems/affine-partition-singletons/sims/actual221-remaining62/orbits.py ${{ matrix.mode }} /tmp/fastlists62 /tmp/supports62.json
+      - name: Pair and row capacities
+        run: |
+          case "${{ matrix.mode }}" in
+            six) python3 problems/affine-partition-singletons/sims/actual221-remaining62/capacity.py six /tmp/supports62.json ;;
+            mixed1) python3 problems/affine-partition-singletons/sims/actual221-remaining62/capacity.py mixed /tmp/supports62.json 56 12 && python3 problems/affine-partition-singletons/sims/actual221-remaining62/capacity.py mixed /tmp/supports62.json 57 11 ;;
+            mixed2) python3 problems/affine-partition-singletons/sims/actual221-remaining62/capacity.py mixed /tmp/supports62.json 57 12 ;;
+            mixed24) python3 problems/affine-partition-singletons/sims/actual221-remaining62/capacity.py mixed /tmp/supports62.json 60 8 ;;
+          esac
+          python3 problems/affine-partition-singletons/sims/actual221-remaining62/sumsets.py

@@ -24,7 +24,7 @@ theorem reduced_list : reduced = [(4,8,0),(4,9,0),(5,9,0),(8,12,0),(10,14,0)] :=
 theorem pair_balance_17 : 17*351 > 4*(55*54/2) := by decide
 theorem gram57 : max (36+3) (max (8*4+10+1) (max (7*4+20) (8*4+22))) < 57 := by decide
 theorem weighted57 : 15*3+2*4+1 < 57 := by decide
-theorem weighted_baseline : 15*5+2*4 > 4*20 := by decide
+theorem weighted_baseline : 15*5*5+2*4*4 > 20*20 := by decide
 theorem centroid_four {a b c d : Int} (h1 : a+b=c+d) (h2 : a+c=b+d) : b=c := by omega
 theorem six_high_rank3 : 3*18+4 < 60 := by decide
 theorem six_high_rank4 : 2*18+20 < 60 := by decide
