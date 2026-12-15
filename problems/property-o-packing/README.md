@@ -13,6 +13,7 @@ Source: [2018 Barbados Graph Theory Workshop, Problem 23](https://web.math.princ
 - [A110 independent ACCEPT/MATCH/scoped CLEAR and six-vertex reduction](im-results/independent-review-agent110.md), [independent orientation CSP](sims/agent110/csp.py).
 - [Organizer supplementary kernel and exact clique-search evidence](im-results/packing-four-kernel-support-organizer.md), including a reusable proper-coloring bound; stronger A110 reduction and verified classification unchanged.
 - [Agent42 extension note](im-results/packing-extensions-agent42.md): exact Hoeffding spectrum and Poisson overlap bounds, strict additive lower improvement (including m(7) >= 752 and m(8) >= 5214), and a separate four-anchor replacement. Python and scoped Lean certificates passed locally; new companion theorems await independent review. No original-solution count change.
+- [Quantitative Poisson spectrum rate](im-results/poisson-spectrum-total-variation-agent78.md): the full missing-degree distribution is within total variation distance `6e^4/(k+1) + 4^(k+1)(k+2)/(2(k+1)!(k-2))` of Poisson(2) for k>=3. Exact rational and high-precision regression: [script](sims/poisson_spectrum_tv78.py). This is an author-level companion theorem; no original-solution count change.
 - Remaining: exact higher k and sharper unrestricted asymptotic bounds.
 
 Do not conflate this packing problem with [covering Property O](../barbosa-property-o/README.md).
