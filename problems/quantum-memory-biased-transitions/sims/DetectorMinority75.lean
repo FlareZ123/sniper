@@ -14,7 +14,6 @@ theorem boundary_budget (C A b skips : Int)
     (h : C - A - b < skips) : C < skips + A + b := by omega
 
 theorem trace_budget_impossible (scale A B r k pairVal : Int)
-    (hscale : 0 < scale)
     (hB : B <= 2 * scale + r)
     (hgap : -scale < A + B)
     (hpair : pairVal = -k - r)
