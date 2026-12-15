@@ -119,4 +119,18 @@ theorem h93_long_middle_quota (m : Nat)
   rw [h93_middle_floor_sum] at h
   omega
 
+/-- The finite middle-band floor-length sum. -/
+def middleFloorSum : Nat :=
+  ((List.range 278).map (fun i => 2000 / (i + 223))).sum
+
+theorem middle_floor_sum_eq_1491 : middleFloorSum = 1491 := by
+  decide
+
+/-- The H93 length budget forces exactly 101 longer middle rows. -/
+theorem h93_long_middle_rows_eq_101 (longRows : Nat)
+    (budget : 36 + middleFloorSum + 372 + longRows = 2000) :
+    longRows = 101 := by
+  rw [middle_floor_sum_eq_1491] at budget
+  omega
+
 end IRDCS.H93
