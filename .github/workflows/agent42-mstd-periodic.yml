@@ -1,0 +1,28 @@
+name: Agent 42 bounded-gap MSTD periodic tiling
+on:
+  push:
+    branches: [ci/agent42]
+    paths:
+      - '.github/workflows/agent42-mstd-periodic.yml'
+      - 'problems/chu-mstd-partition-threshold/sims/periodic42.py'
+      - 'problems/chu-mstd-partition-threshold/sims/Periodic42.lean'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/chu-mstd-partition-threshold/sims
+          sparse-checkout-cone-mode: true
+      - run: |
+          git rev-parse HEAD
+          test "$(git hash-object problems/chu-mstd-partition-threshold/sims/periodic42.py)" = 1046933218044024acb1fc953f2e02377bf91340
+          test "$(git hash-object problems/chu-mstd-partition-threshold/sims/Periodic42.lean)" = 55f2ebb5b02e306f4c22487864332d8cea1a0aff
+          python3 problems/chu-mstd-partition-threshold/sims/periodic42.py
+      - run: |
+          curl -L --fail --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+          ./lean-4.36.0-rc2-linux/bin/lean --trust=0 -DwarningAsError=true problems/chu-mstd-partition-threshold/sims/Periodic42.lean
