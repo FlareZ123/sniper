@@ -452,3 +452,10 @@ For an induced subset S, (i_1(G[S])=|S|) and (i_2(G[S])=\binom{|S|}{2}-e(G[S])).
 - The previous Python order-14 attempt timed out because it retained/processed larger polynomial objects; the C++ implementation completed orders 14 and 15 within the local 300-second execution window. The earlier note saying n14 was not tested is superseded.
 - Updated the dossier and portfolio to state the order-15 finite extension. Updated CI workflow to run the Python n13 baseline plus compile/run C++ n15.
 - Next: synchronize the latest main revision to `ci/agent64`, inspect the matching Actions run and logs; pursue a structural proof or counterexample beyond order 15. The all-order question remains open; no solution count change.
+
+
+## CI checkpoint (2026-12-15T21:59:39.923Z)
+
+- Main revision with the C++ n=15 census and push-filtered workflow was merged onto `ci/agent64` in commit `8ce8de6a98691430a9281d63a0ae7b52d5036aed`.
+- Read-only Actions lookup confirms run `49657101911` has exactly that `head_sha`, branch `ci/agent64`, event `push`, and URL https://github.com/FlareZ123/sniper/actions/runs/49657101911. It remains `queued`; there are no job logs to inspect yet. Earlier n12/n13 runs are also queued, so no rerun/cancel action was taken.
+- Lease ownership remains this run's `run_id`; original claim time unchanged. Do not release until measured age reaches 70 minutes.
