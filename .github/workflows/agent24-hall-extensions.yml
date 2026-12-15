@@ -1,0 +1,66 @@
+name: Agent24 extended exact Hall tests
+on:
+  push:
+    branches: [ci/agent24]
+    paths:
+      - '.github/workflows/agent24-hall-extensions.yml'
+      - 'problems/imaginary-independence-root-minimum/sims/hall_blocks24.cpp'
+      - 'problems/imaginary-independence-root-minimum/sims/hall_degree24.cpp'
+      - 'problems/imaginary-independence-root-minimum/sims/hall_oneblock24.cpp'
+permissions:
+  contents: read
+jobs:
+  blocks:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {q: 7, cap: 5, count: 1934, zeros: '0 0 0 0'}
+          - {q: 8, cap: 6, count: 128822, zeros: '0'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          cd problems/imaginary-independence-root-minimum/sims
+          g++ -O3 -std=c++17 hall_blocks24.cpp -o /tmp/blocks
+          /tmp/blocks ${{ matrix.q }} ${{ matrix.cap }} | tee /tmp/blocks.log
+          grep -E "DONE.*count=${{ matrix.count }} .*open ${{ matrix.zeros }} stages" /tmp/blocks.log
+  degree:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {q: 7, profile: 0, closed: 392}
+          - {q: 7, profile: 1, closed: 331}
+          - {q: 7, profile: 2, closed: 228}
+          - {q: 7, profile: 3, closed: 131}
+          - {q: 8, profile: 0, closed: 901}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          cd problems/imaginary-independence-root-minimum/sims
+          g++ -O3 -std=c++17 hall_degree24.cpp -o /tmp/degree
+          /tmp/degree ${{ matrix.q }} ${{ matrix.profile }} 0 | tee /tmp/degree.log
+          grep -E "DEGREE DONE.*closed=${{ matrix.closed }} open=" /tmp/degree.log
+  attachments:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          cd problems/imaginary-independence-root-minimum/sims
+          g++ -O3 -std=c++17 hall_oneblock24.cpp -o /tmp/oneblock
+          /tmp/oneblock gen /tmp/dag5.bin
+          lo=$((302 * ${{ matrix.shard }} / 4))
+          hi=$((302 * (${{ matrix.shard }} + 1) / 4))
+          /tmp/oneblock /tmp/dag5.bin "$lo" "$hi" 1 | tee /tmp/terminal.log
+          grep -E '^TERMINAL DONE .*open 0 0 0 0 stages' /tmp/terminal.log
+          /tmp/oneblock /tmp/dag5.bin "$lo" "$hi" 2 | tee /tmp/thin.log
+          grep -E '^THIN DONE .*open 0 0 0 0 stages' /tmp/thin.log
