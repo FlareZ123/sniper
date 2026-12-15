@@ -1,0 +1,46 @@
+name: Agent18 three-site K5 certificates
+on:
+  push:
+    branches:
+      - ci/agent18
+    paths:
+      - 'problems/edge-mapping-exclusive-ps/sims/three5.py'
+      - 'problems/edge-mapping-exclusive-ps/sims/three_ledger.py'
+      - '.github/workflows/agent18-three-k5.yml'
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/edge-mapping-exclusive-ps/sims
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Compile strict Lean checker and verify all residual CNFs
+        run: |
+          set -euxo pipefail
+          lean --version
+          cadical --version
+          cd problems/edge-mapping-exclusive-ps/sims
+          lean --trust=0 -DwarningAsError=true -c "$RUNNER_TEMP/check.c" Mask594LRAT33.lean
+          leanc -O2 -o "$RUNNER_TEMP/check" "$RUNNER_TEMP/check.c"
+          python3 three5.py --profiles 0,1,2,3 --root /tmp/three5 --limit 120 --cadical "$(command -v cadical)" --checker "$RUNNER_TEMP/check" --workers 2
+      - name: Preserve exact manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: three5-small-manifest
+          path: /tmp/three5/manifest.json
