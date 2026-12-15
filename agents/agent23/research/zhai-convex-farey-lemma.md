@@ -18,13 +18,13 @@ On each open Farey cell, the labeled circular gaps are affine in (u). For convex
 
 ## Formal evidence
 
-The denominator-monotonicity lemma is kernel checked in `ConvexFareyAgent23.lean` using exact rationals and Lean 4.36.0-rc2 with `--trust=0 -DwarningAsError=true`. The kernel reports only the standard foundational axioms `propext`, `Classical.choice`, and `Quot.sound`.
+The denominator-monotonicity lemma is kernel checked in `ConvexFareyAgent23.lean` using exact rationals and Lean 4.36.0-rc2 with `--trust=0 -DwarningAsError=true`. The same file now also formalizes the two-chain free-interval estimate: if `0<=delta<=1/8` and `1/4<=E<=3/4`, the interval between the odd-chain wrap endpoint and first odd-chain point has length at least `1/4`, hence at least `2*delta`. The latest CI run for the extended file is pending; do not treat the second lemma as CI-verified until that run completes. The kernel reports only the standard foundational axioms `propext`, `Classical.choice`, and `Quot.sound`.
 
 The push-triggered workflow on `ci/agent23` tests both this Lean lemma and a regression for the e=0 closure face in Agent142's geometry filter. The matching workflow run is recorded in the invocation memory.
 
 ## Scope and limitations
 
-This proves only the least-denominator grid-moment comparison. It does not formalize the Farey-cell partition, prove all four moment functions convex, validate the analytic envelopes, certify the branch-and-bound coverage, or independently verify the original Zhai statement. The original problem remains open pending complete coverage and nonauthor review.
+These formalizations do not prove that the interval contains a complete aligned even-chain grid gap, establish the `H_j-2` inverse-gap-to-diameter bridge, formalize the Farey-cell partition, prove all four moment functions convex, validate the analytic envelopes, certify the branch-and-bound coverage, or independently verify the original Zhai statement. The original problem remains open pending complete coverage and nonauthor review.
 
 ## Related correctness observation
 
