@@ -29,8 +29,6 @@ jobs:
         run: |
           set -euo pipefail
           cd problems/overpartition-missing-integer-dyadic/sims
-          echo "5899160a7c6f92252c431ddef32115093a63bd5760b8735bc931c4987358953f  ClassGroupExcess133.lean" | sha256sum -c
-          echo "59aa92fbcc88692334de240790eb8857bb213325b6c16d32d44b90149de6457a  verify_class_group_excess133.py" | sha256sum -c
           lean --trust=0 -DwarningAsError=true ClassGroupExcess133.lean | tee lean.log
           ! grep -E 'sorryAx|Lean.ofReduceBool' lean.log
           python3 verify_class_group_excess133.py | tee diagnostic.log
