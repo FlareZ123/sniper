@@ -167,9 +167,10 @@ def load_dual(path, n):
             assert min(vals) >= 0
             high4_min[d] = min(vals)
     cheapest = sorted(high4_min.values())
-    if len(cheapest) < 93:
+    if len(cheapest) < 94:
         raise ValueError(f"only {len(cheapest)} high four-hit modulus minima")
     lower93 = sum(cheapest[:93])
+    lower94 = sum(cheapest[:94])
     lower92_excl = {
         d: sum(sorted(v for e, v in high4_min.items() if e != d)[:92])
         for d in high4_min
@@ -178,31 +179,45 @@ def load_dual(path, n):
         d: sum(sorted(v for e, v in high4_min.items() if e != d)[:93])
         for d in high4_min
     }
-    base = lower9 + lower_forced + lower93
+    lower94_excl = {
+        d: sum(sorted(v for e, v in high4_min.items() if e != d)[:94])
+        for d in high4_min
+    }
+    base93 = lower9 + lower_forced + lower93
+    base94 = lower9 + lower_forced + lower94
 
     forced = list(range(223, 375))
     for d, v in fv.items():
         if d in forced_min:
             continue
-        if d in range(201, 223):
-            residual = lower_forced + lower9_four_excl[d] + lower93
-        elif d in lower93_excl:
-            residual = lower_forced + lower9 + lower93_excl[d]
-        else:
-            residual = base
-        if v + residual > budget:
+        can_omit = False
+        for H in (93, 94):
+            high_total = lower93 if H == 93 else lower94
+            if d in range(201, 223):
+                residual = lower_forced + lower9_four_excl[d] + high_total
+            elif d in high4_min:
+                high_excl = lower93_excl[d] if H == 93 else lower94_excl[d]
+                residual = lower_forced + lower9 + high_excl
+            else:
+                residual = base93 if H == 93 else base94
+            if v + residual <= budget:
+                can_omit = True
+                break
+        if not can_omit:
             forced.append(d)
     forced = sorted(set(forced))
     return (den, wv, fv, budget, forced, nine_min, lower9,
             lower9_three_excl, lower9_four_excl, forced_min,
             lower_forced, lower_forced_excl, high4_min, lower93,
-            lower92_excl, lower93_excl, base)
+            lower94, lower92_excl, lower93_excl, lower94_excl,
+            base93, base94)
 
 
 def literal_rows(n, den, wv, fv, budget, nine_min, lower9,
                  lower9_three_excl, lower9_four_excl, forced_min,
                  lower_forced, lower_forced_excl, high4_min, lower93,
-                 lower92_excl, lower93_excl, base):
+                 lower94, lower92_excl, lower93_excl, lower94_excl,
+                 base93, base94):
     rows = []
     for d in range(n // 10 + 1, 630):
         for a in range(1, d + 1):
@@ -215,18 +230,28 @@ def literal_rows(n, den, wv, fv, budget, nine_min, lower9,
             assert len(points) == k
             slack = (den if k == 9 else 0) + fv[d] - sum(wv[x - 1] for x in points)
             assert slack >= 0
-            if d in forced_min:
-                residual = lower_forced_excl[d] + lower9 + lower93
-            elif d in range(201, 223):
-                residual = lower_forced + (lower9_three_excl[d] if k == 9 else lower9_four_excl[d]) + lower93
-            elif d in high4_min:
-                residual = lower_forced + lower9 + (lower92_excl[d] if k == 4 else lower93_excl[d])
-            else:
-                residual = base
-            if slack + residual <= budget:
+            passes = False
+            for H in (93, 94):
+                high_total = lower93 if H == 93 else lower94
+                if d in forced_min:
+                    residual = lower_forced_excl[d] + lower9 + high_total
+                elif d in range(201, 223):
+                    low_res = lower9_three_excl[d] if k == 9 else lower9_four_excl[d]
+                    residual = lower_forced + low_res + high_total
+                elif d in high4_min:
+                    if k == 4:
+                        high_res = lower92_excl[d] if H == 93 else lower93_excl[d]
+                    else:
+                        high_res = lower93_excl[d] if H == 93 else lower94_excl[d]
+                    residual = lower_forced + lower9 + high_res
+                else:
+                    residual = base93 if H == 93 else base94
+                if slack + residual <= budget:
+                    passes = True
+                    break
+            if passes:
                 rows.append((a, d, k, points, slack))
     return rows
-
 
 def signed_price_cuts(rows):
     """Apply Agent51's localized and MIN/MAX signed-price capacities."""
@@ -496,12 +521,13 @@ def main():
         raise RuntimeError("CaDiCaL not found; install the pinned Lean toolchain")
     (den, wv, fv, budget, forced, nine_min, lower9,
      lower9_three_excl, lower9_four_excl, forced_min, lower_forced,
-     lower_forced_excl, high4_min, lower93, lower92_excl,
-     lower93_excl, base) = load_dual(args.dual, n)
+     lower_forced_excl, high4_min, lower93, lower94, lower92_excl,
+     lower93_excl, lower94_excl, base93, base94) = load_dual(args.dual, n)
     rows = literal_rows(n, den, wv, fv, budget, nine_min, lower9,
                         lower9_three_excl, lower9_four_excl, forced_min,
                         lower_forced, lower_forced_excl, high4_min, lower93,
-                        lower92_excl, lower93_excl, base)
+                        lower94, lower92_excl, lower93_excl, lower94_excl,
+                        base93, base94)
     rows, price_forced, price_receipt = signed_price_cuts(rows)
     forced = sorted(set(forced) | set(price_forced))
     if not rows:
@@ -515,7 +541,8 @@ def main():
     print(json.dumps({"pre_solve": True, "candidate_rows_after_combined_cut": len(rows),
                       "signed_price_cut": price_receipt,
                       "lower_bound_components": {"nine": lower9, "forced": lower_forced,
-                          "high_four_93": lower93, "combined": base},
+                          "high_four_93": lower93, "combined_H93": base93,
+                          "high_four_94": lower94, "combined_H94": base94},
                       "high_four_hit_rows": "93 or 94", "forced_moduli_range": [223, 374],
         "forbidden_moduli_range": [630, 666], "maximum_modulus_range": [593, 629],
         "forced_moduli": forced,
