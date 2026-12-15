@@ -54,4 +54,5 @@ These works may already establish dependence on correlation for closely related 
 1. Two independent identities reconstruct the low-frequency convergence and high-frequency trough-window blocking argument.
 2. Independently check the conversion between ray intersection, level recurrence of f, and graph arc length.
 3. Recover primary source answer/timeline/revision metadata and compare the precise claim with the literature.
-4. If the original source has extra unstated ergodicity or domain assumptions, assess them explicitly; do not silently strengthen the source statement.
+4. Compare the exact expected random Hausdorff-ratio estimand with the pointwise/expected projected-area shadowing functions in Bourlier et al. (2000, 2002); do not infer equivalence from similar terminology.
+5. If the original source has extra unstated ergodicity or domain assumptions, assess them explicitly; do not silently strengthen the source statement.
