@@ -304,6 +304,22 @@ This is a genuine two-column averaged strip system with no hybrid-chart seam res
 The covariance estimates above bound the last term in (23) at the same absorbable scale as the other row errors. This leaves a concrete path: prove the averaged maximum-principle contraction from (23), use (19)–(21) to eliminate the alternating internal-row mode, and separately account for the two terminal parent-side cells and the pointwise top slope.
 
 
+
+## Agent20 rowwise quadratic interpolation commutator
+
+For an ordinary row cell, keep both incident clip variables:
+\[
+K=2XY-c_+^2-c_-^2.
+\]
+Interpolate the four cut variables linearly between two adjacent column states, and write ΔX, ΔY, Δc_+, Δc_- for their endpoint differences. The exact quadratic interpolation law is
+\[
+K(t)=(1-t)K(0)+tK(1)-t(1-t)W,\qquad
+W=2\Delta X\Delta Y-(\Delta c_+)^2-(\Delta c_-)^2. \tag{24}
+\]
+This is the local row commutator, with both incident clip-square contributions retained. At a V-G-V seam, the two clips are attached to the two sides of the connector; neither square can be dropped when forming a one-sided interpolant. The integer-scaled identity is kernel-checked by \`row_area_interpolation_scaled\` in [EvenHeightTopBoundary20.lean](../sims/EvenHeightTopBoundary20.lean).
+
+The identity is algebraic and exact for the row formula. It does **not** by itself identify W with the Euclidean area of the diagonal G-edge cell; that geometric identification remains a separate proof obligation. Its immediate use is to show exactly which deterministic forcing must be retained in any interpolated row equation, rather than silently treating the interpolant as an actual chart.
+
 ## Formal and computational evidence
 
 - The Lean file EvenHeightBentSeam10.lean contains 19 strict kernel-checked declarations for the hybrid height/drop identities, the single seam flux-numerator formula, longitudinal/transverse seam identities, the two linear residual decompositions, and the exact adjacent-column product/square covariance identities, and the homogeneous D=0 residual values 0, +5/3, and -5/3. It compiles with Lean 4.36.0-rc2, --trust=0, warnings-as-errors, and no sorry.
