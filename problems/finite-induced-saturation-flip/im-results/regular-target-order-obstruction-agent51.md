@@ -32,6 +32,17 @@ Take instead a nonedge `xy` of G. Adding it yields an induced H on `W=V(G)\\{u,v
 
 so h is either `2k-2` or `2k-4`. The two sets of possibilities are disjoint, a contradiction. Therefore `n != h+2`, and `n >= h+3`. QED.
 
+### Exact reduction at the next order `n=h+3`
+
+The same degree inequalities give `k+1 <= d_G(v) <= k+2` for every vertex. Let `T` be the set of vertices of degree `k+2`, and put `t=|T|`. For a toggle witness, let `U=V(G)\\W` be the omitted triple, `t_U=|T∩U|`, and `e_U=e(G[U])`. Summing the degrees of the three vertices in `U` gives the following exact identities:
+
+- if the toggled pair is an edge (so `G[W]=H+e`), then
+  `t = 3k + 5 - h + 2(t_U-e_U)`;
+- if the toggled pair is a nonedge (so `G[W]=H-e`), then
+  `t = 3k + 1 - h + 2(t_U-e_U)`.
+
+The statistic `t_U-e_U` lies in `[-3,3]`. Since a host has both edges and nonedges, any `h+3)-vertex host must realize omitted triples whose statistics differ by exactly two between the two toggle types. The two profile identities and the statistic bound are kernel-checked in the Lean file. This is a finite-profile compatibility condition, not yet a contradiction: the omitted triples for different pairs may differ, and their global overlap pattern is unresolved.
+
 ### Scope and next obligation
 
 This gives a uniform exact lower bound on every possible finite saturated host for every regular H with minimum degree and minimum codegree at least two. The strict `h+2` exclusion is the useful part; the crude degree inequalities alone give only `h+2`.
