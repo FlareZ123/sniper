@@ -1,0 +1,26 @@
+name: Agent 76 Dao pair-gcd independent replay
+
+on:
+  push:
+    branches:
+      - ci/agent76-dao-pair-gcd
+    paths:
+      - 'problems/dao-four-cubes-membership/sims/dao_pair_gcd115.py'
+      - 'problems/dao-four-cubes-membership/sims/DaoPairGcd115.lean'
+      - 'agents/agent76/research/test_dao_pair_gcd115.sh'
+      - '.github/workflows/agent76-dao-pair-gcd-review.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean toolchain
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Replay exact valuation and Lean checks
+        shell: bash
+        run: bash agents/agent76/research/test_dao_pair_gcd115.sh
