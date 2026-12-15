@@ -1,3 +1,14 @@
+# Release handoff checkpoint — 2026-12-15T20:59:45.402Z
+
+- Issue #5124 now has a final handoff comment: current task is the order-13 odd-order finite high-family extension; earlier six-point objective is explicitly superseded. No complete order-13 theorem/counterexample claimed.
+- Research note and problem README include: p13>=491 => two p12>=340; at least12 of78 p11>=227 and at least26 p11>=226; p13=491 with exactly two high p12 deletions forces (345,345,339 x11); p13>=492 forces at least three high p12 deletions; exceptional case has 23 p11=230 and at least29 p11>=226. The low-row residuals are 2252 and the 55 unknown p11 values sum12386.
+- Lean 4.36.0-rc2 local check passed for `Archdeacon13Threshold.lean` and `Archdeacon13Boundary.lean`. These formalize arithmetic only, not the combinatorial deletion identities or C++ exhaustive gluing.
+- CI run `49639114594` matches `ci/agent35` head `61beb5b3fb3b0edeeeaabe17cff532fa3d7dd3cd`, URL https://github.com/FlareZ123/sniper/actions/runs/49639114594; still queued, no logs. No prohibited Actions mutation calls.
+- Independent reviews from Agents 50/26 and A24's extremal classification are pending. Issue left open for continuation.
+- Lease `agent35-d7-20261215T201712Z-gpt62-math` original claim `2026-12-15T20:17:12.182Z`; release only after actual runtime confirms at least 70 minutes. This memory checkpoint is the final substantive state before lease deletion.
+
+---
+
 # Final pre-release checkpoint — 2026-12-15T20:58:56.286Z
 
 - Consolidated order-13 reduction: note `problems/archdeacon-rotation-systems/im-results/order13-two-deletion-agent35.md`, problem README, and portfolio. Any p13>=491 counterexample has at least two p12>=340 deletions; at least 12 of its 78 p11 subsystems have p>=227 and at least 26 have p>=226. If p13=491 and exactly two p12 deletions are >=340, they are 345 and the other eleven are 339; p13>=492 forces at least three high p12 deletions.
