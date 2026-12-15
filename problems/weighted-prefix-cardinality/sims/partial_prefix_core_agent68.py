@@ -96,18 +96,18 @@ def partial_representations(code, max_complete=2, max_gap=2):
 
 def shell_bound(N, J, t, r):
     m = N + t
-    return sum(core_capacity(m, J + r - p - q)
-               for p in range(3) for q in range(3))
+    k = J + r
+    return sum(core_capacity(m, j) for j in range(max(0, k - 4), k + 1))
 
 
 def main():
     candidates = words()
-    dictionary_count = representation_count = shell_count = 0
-    global_core_realizations = defaultdict(dict)
+    dictionary_count = representation_count = shell_count = core_layer_checks = 0
     for pair in combinations(candidates, 2):
         code = ("b",) + pair
         if not is_ud(code):
             continue
+        global_core_realizations = defaultdict(dict)
         chosen = {}
         for x, y in partial_representations(code):
             key = (x.count("a"), x.count("b"), x)
@@ -130,20 +130,26 @@ def main():
                 assert p <= 2 and q <= 2
                 assert core.count("a") == N + t
                 assert core.count("b") == J + r - p - q
-                layer = (core.count("a"), core.count("b"), p, q)
+                layer = (core.count("a"), core.count("b"))
                 previous = global_core_realizations[layer].get(core)
                 assert previous is None or previous == y
                 global_core_realizations[layer][core] = y
             representation_count += len(entries)
             shell_count += 1
+        for (m, j), cores in global_core_realizations.items():
+            assert len(cores) <= core_capacity(m, j)
+        core_layer_checks += len(global_core_realizations)
         dictionary_count += 1
 
-    for (m, j, p, q), cores in global_core_realizations.items():
-        assert len(cores) <= core_capacity(m, j)
+    assert is_ud(("b", "abba"))
+    assert is_ud(("b", "ab", "aab"))
+    assert trim_core("ab")[0] == trim_core("bab")[0] == "a"
 
     print("PASS exact-SP dictionaries:", dictionary_count)
     print("PASS distinct partial prefixes:", representation_count)
     print("PASS completion shells:", shell_count)
+    print("PASS global core-layer injectivity checks:", core_layer_checks)
+    print("PASS boundary-phase and exterior-padding controls")
     print("scope: two positive-a codewords, word length <=5,")
     print("       <=2 completed factors, internal gaps <=2")
 
