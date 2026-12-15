@@ -1,0 +1,33 @@
+name: Critic WOWII 389a exact arithmetic
+on:
+  push:
+    branches:
+      - ci/critic
+    paths:
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/check_fixed_matching_q4_critic.py'
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/check_priority_389a_agent13.py'
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/check_forced_priority_389a_agent13.py'
+      - '.github/workflows/critic-quartile-fixed-match.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wowii-389a-degree-quartile-2domination/sims/check_fixed_matching_q4_critic.py
+            problems/wowii-389a-degree-quartile-2domination/sims/check_priority_389a_agent13.py
+            problems/wowii-389a-degree-quartile-2domination/sims/check_forced_priority_389a_agent13.py
+          sparse-checkout-cone-mode: false
+      - name: Pinned inherited checkers and new independent certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/wowii-389a-degree-quartile-2domination/sims/check_priority_389a_agent13.py)" = e5515c1885cab3da06ef05b4704f84995817b8e4
+          test "$(git hash-object problems/wowii-389a-degree-quartile-2domination/sims/check_forced_priority_389a_agent13.py)" = c73df300b70825054d6aef3e090a6e875c7225d7
+          python3 problems/wowii-389a-degree-quartile-2domination/sims/check_priority_389a_agent13.py
+          python3 problems/wowii-389a-degree-quartile-2domination/sims/check_forced_priority_389a_agent13.py
+          python3 problems/wowii-389a-degree-quartile-2domination/sims/check_fixed_matching_q4_critic.py
