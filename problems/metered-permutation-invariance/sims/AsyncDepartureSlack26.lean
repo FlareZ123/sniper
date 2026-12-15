@@ -15,8 +15,8 @@ theorem deletion_slack_identity
     (hy : suffixBit h y <= d) :
     (c - suffixBit h z) + slack + suffixBit h z =
       (d - suffixBit h y) + suffixBit h y := by
-  simp [suffixBit]
-  omega
+  unfold suffixBit
+  split_ifs <;> omega
 
 /-- If the right-hand departure is no farther right than the left-hand
 departure, deletion cannot consume suffix slack. -/
@@ -28,8 +28,8 @@ theorem deletion_preserves_slack
     (horder : y <= z) :
     c - suffixBit h z <= d - suffixBit h y := by
   have hbits : suffixBit h y <= suffixBit h z := by
-    simp [suffixBit]
-    split <;> omega
+    unfold suffixBit
+    split_ifs <;> omega
   omega
 
 /-- A right departure strictly to the right of z consumes one unit
@@ -43,8 +43,12 @@ theorem right_departure_consumes_one
     (hright : h <= y)
     (hpositive : 0 < slack) :
     (d - suffixBit h y) - (c - suffixBit h z) = slack - 1 := by
-  have hzbit : suffixBit h z = 0 := by simp [suffixBit]; omega
-  have hybit : suffixBit h y = 1 := by simp [suffixBit]; omega
+  have hzbit : suffixBit h z = 0 := by
+    unfold suffixBit
+    split_ifs <;> omega
+  have hybit : suffixBit h y = 1 := by
+    unfold suffixBit
+    split_ifs <;> omega
   rw [hzbit, hybit]
   omega
 
@@ -57,7 +61,9 @@ theorem zero_slack_departure_breaks
     (hcut : z < h)
     (hright : h <= y) :
     ¬ c <= d - suffixBit h y := by
-  have hybit : suffixBit h y = 1 := by simp [suffixBit]; omega
+  have hybit : suffixBit h y = 1 := by
+    unfold suffixBit
+    split_ifs <;> omega
   rw [hybit, hdom]
   omega
 
