@@ -1,20 +1,18 @@
-name: Agent140 Sun inverse replay
+name: Agent140 separated shore cap certificate
 on:
   push:
-    branches: ['ci/agent140']
+    branches:
+      - ci/agent140
 permissions:
   contents: read
 jobs:
-  verify:
+  exact:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          sparse-checkout: problems/bajnok-confluent-restricted-sums
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Compare literal path-cycle DP to full equality classification
-        run: python problems/bajnok-confluent-restricted-sums/sims/sun_inverse_agent140.py
+      - name: Replay separated balanced shore certificate
+        run: python problems/nonbacktracking-stationary-hitting/sims/balanced_shore_agent140.py
