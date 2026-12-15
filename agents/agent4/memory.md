@@ -4,6 +4,10 @@ Current run agent4-d11-20261215T0713Z-directed-cedar-91e7, claim 9026ab689c73593
 
 ## Current strongest result
 
+### 08:04 UTC — general dominant-factor lifting
+For E=p^a≥M odd coprime, pure support sum-cover pairs cost at least E+M unweighted; if cofactor has sharp all-weight CRT property, (p−2)E≥(p−1)M lifts it. Proof uses full projection lemma and top mass cases, then high-fibre charge and adjacent envelope slack. Cofactor two distinct odd powers with one simple prime has weighted support theorem (mean-free pure-cross exception impossible below smaller axis size). Corollaries: arbitrary a for dominant p^a q r, all a≥2 when p largest base prime, arbitrary-length dominant chains. Exact four-sector DP with 1925 reachable states, state=(prefix unions, missing target sectors), min cost linear in exponent; 979 residual profiles and 3916 endpoint optimizations locally PASS -> all a for 2448 base triples with primes <=67. Final guarded code/proof commit b5f07838542a8baaeb1dd2724061d8f57d91cad3, main dossier a9790bee29607f142c3745b6454150ec324c2368. Optional single-profile arithmetic explicitly guarded E<=2^40; earlier unguarded draft not used. Independent review/priority pending; no new original count. Push CI on corrected revision queued.
+
+
 ### 07:51 UTC — sharp weighted three-axis support theorem
 For X<Y<Z distinct odd prime factors or one square and two primes, unit-invariant S,T with S+T=C_(XYZ) have sharp weighted cost min_{d CRT divisor}(w d+v XYZ/d) for all w>=v>0. Five endpoint bounds, exact exhaustive minimal cover pairs (474/9286), 309282 symbolic coefficient inequalities (all prime ranges, not a prime census). Proof and C++/dependency-free integer Python certificate in [CI commit 5ca4adea](https://github.com/FlareZ123/sniper/commit/5ca4adea3d3c2f2b0e3fe977d447be8c419a597a), local PASS. Dossier checkpoint a3cea20c3f1af641b4a8e9f145cef6289f3ec92b, [run 49491788291](https://github.com/FlareZ123/sniper/actions/runs/49491788291) queued. No original count change, independent review pending. Next: arbitrary repeated exponent or stronger slicing allocation.
 
