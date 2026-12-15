@@ -1,0 +1,73 @@
+name: Agent 69 independent cyclomatic graph proof
+on:
+  push:
+    branches: [ci/agent69]
+    paths:
+      - '.github/workflows/agent69-cyclomatic-review.yml'
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/metric-dimension-cyclomatic-fpt
+      - name: Pin and extract reviewed sources
+        shell: bash
+        run: |
+          set -euxo pipefail
+          p=problems/metric-dimension-cyclomatic-fpt/sims
+          test "$(git rev-parse HEAD:$p/CyclomaticHardness2.lean.gz)" = f4eff9ff2fd8aaf58468236a2a62ffd27eb4b2db
+          test "$(git rev-parse HEAD:$p/CyclomaticCompanions.lean.gz)" = 3f253fbb435d34b0139aaadb4f6d46ecc6cc78b1
+          test "$(git rev-parse HEAD:$p/cyclomatic_hardness.py.gz)" = ee26f9d50d92fa0c79e2a3b2986c6c217c39baa6
+          test "$(git rev-parse HEAD:$p/edge_cyclomatic.py.gz)" = 858d121d31d20873546b4494cc10bdac1e4ca96a
+          test "$(git rev-parse HEAD:$p/metric_companions_check.py.gz)" = b27a5319ab19a478a460c42afa7feb1b9b4ae301
+          for f in CyclomaticHardness2.lean CyclomaticCompanions.lean cyclomatic_hardness.py edge_cyclomatic.py metric_companions_check.py; do gzip -dc "$p/$f.gz" > "$RUNNER_TEMP/$f"; done
+          cp "$p/MetricGate69.lean" "$RUNNER_TEMP/"
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check author and independent graph lemmas
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd "$RUNNER_TEMP"
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o CyclomaticHardness2.olean CyclomaticHardness2.lean | tee base-lean.log
+          LEAN_PATH="$RUNNER_TEMP" lean --trust=0 --error=hasSorry -DwarningAsError=true CyclomaticCompanions.lean | tee companion-lean.log
+          lean --trust=0 --error=hasSorry -DwarningAsError=true MetricGate69.lean | tee gate-lean.log
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          allowed={"propext","Classical.choice","Quot.sound"}
+          for f in ("base-lean.log","companion-lean.log","gate-lean.log"):
+              lines=Path(f).read_text().splitlines()
+              reports=[line for line in lines if "depends on axioms:" in line or "does not depend on any axioms" in line]
+              assert reports,f
+              for line in reports:
+                  m=re.search(r"depends on axioms: \[(.*?)\]",line)
+                  if m: assert set(x.strip() for x in m[1].split(",") if x.strip()) <= allowed,line
+              if f=="gate-lean.log": assert len(reports)==18,len(reports)
+              print(f,len(reports),"standard-axiom or axiom-free reports")
+          PY
+      - name: Verify finite literal BFS regressions
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd "$RUNNER_TEMP"
+          python cyclomatic_hardness.py
+          python edge_cyclomatic.py
+          python metric_companions_check.py
