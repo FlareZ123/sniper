@@ -1,0 +1,18 @@
+name: Agent 103 extended pair-free core
+on:
+  push:
+    branches:
+      - ci/agent103
+    paths:
+      - '.github/workflows/agent103-pairfree-extension.yml'
+      - 'problems/davenport-c6-rank5/sims/pairfree_extended_core103.py'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin exact checker
+        run: test "$(git hash-object 'problems/davenport-c6-rank5/sims/pairfree_extended_core103.py')" = 'f3aa17038393deb2fe0c0136e75db97b559a6dac'
+      - name: Exact F3 Fourier row-space census
+        run: python3 'problems/davenport-c6-rank5/sims/pairfree_extended_core103.py'

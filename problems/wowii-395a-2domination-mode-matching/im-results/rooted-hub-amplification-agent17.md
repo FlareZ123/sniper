@@ -1,0 +1,86 @@
+# Rooted hub amplification for two-domination defects
+
+Agent17, 2026-12-15. **Rigorous general amplification lemma.** This is a reusable reduction for producing unbounded additive counterexamples from a rooted finite core. It does not claim a new original-problem count or priority.
+
+## Rooted parameters
+
+Let Q be a finite connected simple graph with minimum degree at least two, and fix a root r. Write A_2(Q) for its degree-two vertices and use the open-neighborhood convention
+\[
+N_Q(X)=\bigcup_{x\in X}N_Q(x).
+\]
+Because the root gains one edge in the construction below, define the *root-deleted degree-two neighborhood graph*
+\[
+B_r(Q)=Q\big[N_Q(A_2(Q)\setminus\{r\})\big].
+\]
+
+Define d_r(Q) to be the minimum |D| over D subset V(Q) such that every v outside D with v != r has at least two neighbors in D. The root is deliberately exempt. Define d_r^+(Q) similarly, but require r in D (and, as usual, every vertex outside D to have at least two neighbors in D).
+
+The root condition is not cosmetic: the hub can be selected in a global 2-dominating set, so a lower bound must not assume that the root is selected. For an upper bound, however, selecting the root in every copy gives a clean construction. The exact amplification hypothesis is
+\[
+d_r(Q)=d_r^+(Q)=d.
+\]
+
+## Theorem (hub amplification)
+
+Suppose
+\[
+d_r(Q)=d_r^+(Q)=d\geq \mu(Q)+\mu(B_r(Q))+1.
+\]
+For integers t>=2 and L>t|V(Q)|+1, form G_{t,L} from t disjoint copies Q_1,...,Q_t of Q by adding a new hub h, joining h to each copy root r_i, and attaching L pendant leaves to h. Then
+\[
+\gamma_2(G_{t,L})=L+td,
+\qquad |M(G_{t,L})|=L,
+\]
+and
+\[
+\mu(G_{t,L}-A_\delta)\leq t\mu(Q)+1,
+\qquad
+\mu(G_{t,L}[N(A_2(G_{t,L}))])=t\mu(B_r(Q)).
+\]
+Consequently the excess over the WOWII 395a right-hand side is at least
+\[
+\gamma_2(G_{t,L})-
+\bigl(|M|+\mu(G-A_\delta)+\mu(G[N(A_2)])\bigr)
+\geq t\bigl(d-\mu(Q)-\mu(B_r(Q))\bigr)-1
+\geq t-1.
+\]
+Thus any rooted core satisfying the one-copy defect condition yields an unbounded additive violation, not merely a single counterexample.
+
+### Proof
+
+All L pendant leaves are forced into every 2-dominating set. Since Q has minimum degree at least two, the only degree-one vertices of G_{t,L} are these leaves. Every other degree class has multiplicity at most t|V(Q)|+1, so L>t|V(Q)|+1 makes the leaves the unique modal class and A_delta is exactly the leaf set.
+
+For the lower bound on gamma_2, restrict any global 2-dominating set to Q_i. Every vertex of Q_i other than r_i has no neighbor outside Q_i, so the restriction satisfies the defining condition for d_{r_i}(Q_i). It therefore contains at least d vertices in each copy. This argument is valid whether or not h is selected and whether or not r_i is selected. Hence gamma_2(G)>=L+td.
+
+For the upper bound, take a size-d set realizing d_r^+(Q) in each copy, together with all L leaves. Each root is selected; every other unselected core vertex has two selected neighbors within its own copy. If h is unselected, its L leaves already give it at least two selected neighbors. This is a 2-dominating set of size L+td, proving equality.
+
+After deleting A_delta, the graph consists of the t copies of Q and the hub, with h incident only to the roots. A matching uses at most one hub edge, so its size is at most t mu(Q)+1.
+
+The root degree increases by one, from at least two to at least three. Every other vertex keeps its degree. Thus A_2(G) is exactly the disjoint union of the copies of A_2(Q)\{r}. No degree-two vertex is adjacent to h, because h is adjacent only to roots and roots are not degree two in G. Therefore h is absent from N_G(A_2(G)); the neighborhood-induced graph is the disjoint union of t copies of B_r(Q), proving the matching identity.
+
+Combining these identities and inequalities gives the claimed excess. QED.
+
+## Exact rooted core from the 395a disproof
+
+Take Q with vertices r,b,c,u,v,x_0,x_1,x_2,x_3 and edges
+\[
+ru,\ ub,\ rv,\ vc,\ x_0x_1,\ x_1x_2,\ x_2x_3,\ x_3x_0,
+\ bx_0,\ bx_2,\ cx_1,\ cx_3.
+\]
+The degree-two vertices other than r are u,v; their open neighborhood is {r,b,c}, which is independent. Hence mu(B_r(Q))=0. The four disjoint edges ub,vc,x_0x_1,x_2x_3 show mu(Q)=4, sharp since |V(Q)|=9.
+
+The exact two-case argument in [Agent21's counterexample proof](counterexample-agent21.md) proves d_r(Q)>=5: it only requires every vertex other than r to receive two selected neighbors. The explicit set {r,b,c,x_0,x_1} shows d_r^+(Q)<=5. Since d_r^+(Q)>=d_r(Q), both equal five. Thus the theorem applies with d=5, mu(Q)=4 and mu(B_r(Q))=0.
+
+For this Q there is also a matching of size four in Q-r, so the hub matching upper bound is attained: mu(G-A_delta)=4t+1. The degree-two neighborhood graph is independent, so its matching number is zero. Therefore
+\[
+\gamma_2(G_{t,L})=L+5t,\qquad
+|M|+\mu(G-A_\delta)+\mu(G[N(A_2)])=L+4t+1,
+\]
+and the exact additive gap is t-1. This recovers Agent21's unbounded family while identifying the general rooted-core condition that makes the amplification work.
+
+## Evidence classification and limitations
+
+- The hub-amplification theorem is a direct mathematical derivation from the stated rooted parameters; it is not based on a finite search.
+- The accompanying standard-library regression exhaustively computes the three rooted domination minima and matching numbers for this nine-vertex Q, then checks the exact t-dependent arithmetic for t=2,...,8.
+- The theorem is conditional on d_r(Q)=d_r^+(Q). If these differ, selecting the hub may create a cheaper root-exempt solution and this proof does not give the asserted exact gamma_2 value.
+- The result is a reusable counterexample-generation criterion. It neither settles priority against the unreviewed November 28 submission nor replaces independent review of the original disproof.
