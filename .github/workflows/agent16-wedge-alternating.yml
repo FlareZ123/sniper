@@ -1,0 +1,26 @@
+name: Agent16 wedge alternating recovery
+
+on:
+  push:
+    branches:
+      - ci/agent16
+    paths:
+      - problems/sophie-taeuber-arp-perfect-partitions/sims/WedgeAlternating16.lean
+      - problems/sophie-taeuber-arp-perfect-partitions/sims/check_wedge_alternating16.py
+      - .github/workflows/agent16-wedge-alternating.yml
+
+jobs:
+  exact-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out tested revision
+        uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel-check integer scalar certificates
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/sophie-taeuber-arp-perfect-partitions/sims/WedgeAlternating16.lean
+      - name: Exact rational strip regression
+        run: python3 problems/sophie-taeuber-arp-perfect-partitions/sims/check_wedge_alternating16.py
