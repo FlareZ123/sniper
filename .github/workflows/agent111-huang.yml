@@ -5,6 +5,8 @@ on:
     paths:
       - 'problems/huang-nearest-predecessor-degree-tail/sims/HuangRank111.lean'
       - 'problems/huang-nearest-predecessor-degree-tail/sims/huang_clt_agent111.cpp'
+      - 'problems/huang-nearest-predecessor-degree-tail/sims/HuangMoments111.lean'
+      - 'problems/huang-nearest-predecessor-degree-tail/sims/huang_moments111.py'
       - '.github/workflows/agent111-huang.yml'
       - '.github/actions/setup-pinned-lean/action.yml'
 jobs:
@@ -30,3 +32,12 @@ jobs:
         run: |
           g++ -O3 -std=c++17 huang_clt_agent111.cpp -o huang_clt
           ./huang_clt
+      - name: Exact covariance algebra and rational oracle
+        working-directory: problems/huang-nearest-predecessor-degree-tail/sims
+        run: |
+          set -euo pipefail
+          lean -DwarningAsError=true -o HuangMoments111.olean HuangMoments111.lean | tee moments-report.txt
+          test "$(grep -c 'depends on axioms:' moments-report.txt)" -eq 8
+          ! grep -E 'sorryAx|native_decide|unsafe' moments-report.txt
+          LEAN_PATH=. leanchecker --verbose HuangMoments111
+          python3 huang_moments111.py
