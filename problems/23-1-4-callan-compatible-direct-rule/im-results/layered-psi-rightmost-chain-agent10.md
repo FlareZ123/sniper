@@ -28,3 +28,28 @@ The labels inherited from \(U\) are the suffix entries \(R\), decreased by 1, so
 The first composition part is a literal terminal branch in the Callan representation, not just a depth statistic. The remaining root-child forest recursively encodes the suffix after \(\theta\) and a label shift. This does not yet give a permutation-only formula for arbitrary avoiders or for \(\Lambda\Omega_T\Psi\); the general exact Callan-tree-compatible successor problem remains open.
 
 The colocated Python checker implements the recursive definitions of \(\theta\) and \(\Psi\) on layered compositions. It checks every composition of \(n\le10\), Callan validity, and the rightmost-branch formula. All \(2^{n-1}\) compositions at each size are checked; the finite computation corroborates, but does not replace, the all-\(n\) induction above.
+
+## Forced prefixes of all Callan-tree successors
+
+The branch description also gives a uniform restriction on the exact transported successor set. Let \(k\) be the number of parts of \(\mathbf a\), and classify a Callan growth operation as **right-branch-reaching** if it inserts a new node over an interval of root children whose right endpoint is the rightmost root child (the path just identified).
+
+**Proposition.** Let \(Q\) range over the \(1+\binom{k+1}{2}\) permutations obtained from \(P_{\mathbf a}\) by one Callan-tree growth step followed by \(\Lambda\).
+
+- If \(a_1\ge2\), every \(Q\) starts with \(a_1+1\). More precisely, the first \(a_1\) entries are
+  \[
+  (a_1+1,a_1,\ldots,3,1)
+  \]
+  for the leaf-growth operation and for intervals not reaching the rightmost root child, and
+  \[
+  (a_1+1,a_1,\ldots,3,2)
+  \]
+  for intervals reaching the rightmost root child.
+- If \(a_1=1\), the first entry is 1 for the leaf-growth operation and intervals not reaching the rightmost root child; it is 2 for intervals reaching the rightmost root child.
+
+There are exactly \(1+\binom{k}{2}\) operations of the first type and \(k\) of the second type.
+
+**Proof.** The root of \(T=\Psi(P_{\mathbf a})\) has \(k\) children, the last of which is the path \(V\) with labels \(1,\ldots,a_1-1,n\). A leaf-growth step, or an interval operation not reaching this last child, leaves the rightmost root-child subtree equal to the shifted path \(V^+\), with labels \(2,\ldots,a_1,n+1\). In the first split used by \(\Lambda\), this path contributes the decreasing left factor on values \(3,\ldots,a_1+1\); the global pivot 1 follows it. This gives the first prefix.
+
+If the chosen interval reaches the last root child, the new rightmost root child is the inserted node 1, whose rightmost child is \(V^+\). Applying the same inverse split inside this new subtree first contributes the same decreasing factor on \(3,\ldots,a_1+1\), but its local pivot is the value 2. This gives the second prefix. When \(a_1=1\), the path \(V\) is a leaf, so the first split has empty left factor in the first case (global first entry 1), and the new subtree's local pivot is 2 in the second case. Finally, there are \(1+\binom{k}{2}\) operations not reaching the last root child (the added left leaf plus intervals among the first \(k-1\) children), and \(k\) intervals ending at the last child. \(\square\)
+
+This prefix theorem does not determine the remaining suffixes, so it is not yet a direct succession rule. It does give a strong necessary condition for any proposed rule and partitions the successor family by a simple operation-level statistic.
