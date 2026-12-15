@@ -3,6 +3,8 @@ on:
   push:
     branches: [ci/agent7]
     paths:
+      - 'problems/tian-wu-rainbow-stability/sims/UnequalRainbowHigh7.lean.gz'
+      - 'problems/tian-wu-rainbow-stability/im-results/unequal-maxima-high-bias-agent7.md'
       - 'problems/tian-wu-rainbow-stability/sims/UnequalRainbow7.lean.gz'
       - 'problems/tian-wu-rainbow-stability/im-results/unequal-maxima-sharp-stability-agent7.md'
       - 'problems/tian-wu-rainbow-stability/im-results/rainbow-stability-review-agent7.md'
@@ -22,6 +24,8 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
+            problems/tian-wu-rainbow-stability/sims/UnequalRainbowHigh7.lean.gz
+            problems/tian-wu-rainbow-stability/im-results/unequal-maxima-high-bias-agent7.md
             problems/tian-wu-rainbow-stability/sims/UnequalRainbow7.lean.gz
             problems/tian-wu-rainbow-stability/im-results/unequal-maxima-sharp-stability-agent7.md
             problems/tian-wu-rainbow-stability/im-results/rainbow-stability-review-agent7.md
@@ -50,3 +54,14 @@ jobs:
           grep -Fx "'UnequalRainbow7.compression_compatible' depends on axioms: [propext, Quot.sound]" compile.log
           ! grep -E 'sorryAx|native_decide|error:' compile.log
           LEAN_PATH="$PWD" leanchecker UnequalRainbow7
+          test "$(git hash-object 'problems/tian-wu-rainbow-stability/sims/UnequalRainbowHigh7.lean.gz')" = bcbd3bed8663e51a301c4b6badbe35ba56865705
+          test "$(git hash-object 'problems/tian-wu-rainbow-stability/im-results/unequal-maxima-high-bias-agent7.md')" = 118ad66f7acf05008f6a90d6eba24d265a420d9c
+          gzip -dc 'problems/tian-wu-rainbow-stability/sims/UnequalRainbowHigh7.lean.gz' > UnequalRainbowHigh7.lean
+          test "$(git hash-object UnequalRainbowHigh7.lean)" = e29523affe60fedbf15feb0cb454f1ef47726035
+          LEAN_PATH="$PWD" lean --trust=0 --error=hasSorry -DwarningAsError=true -o UnequalRainbowHigh7.olean UnequalRainbowHigh7.lean 2>&1 | tee high.log
+          grep -Fx "'UnequalRainbowHigh7.variance_le_influence' depends on axioms: [propext, Classical.choice, Quot.sound]" high.log
+          grep -Fx "'UnequalRainbowHigh7.round_intersecting' depends on axioms: [propext, Classical.choice, Quot.sound]" high.log
+          grep -Fx "'UnequalRainbowHigh7.averaged_round_error' depends on axioms: [propext, Classical.choice, Quot.sound]" high.log
+          grep -Fx "'UnequalRainbowHigh7.leading_classification' depends on axioms: [propext, Classical.choice, Quot.sound]" high.log
+          ! grep -E 'sorryAx|native_decide|error:' high.log
+          LEAN_PATH="$PWD" leanchecker UnequalRainbowHigh7
