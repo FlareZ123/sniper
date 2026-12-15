@@ -1,0 +1,37 @@
+name: Agent7 independent Roman diameter certificate
+on:
+  push:
+    branches: [ci/agent7]
+    paths:
+      - 'problems/autographforge-chordal-eulerian-roman-diameter/sims/ChordalRoman7.lean'
+      - '.github/workflows/agent7-chordal-roman.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/autographforge-chordal-eulerian-roman-diameter/sims/ChordalRoman7.lean
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Verify frozen source, compile and kernel replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object 'problems/autographforge-chordal-eulerian-roman-diameter/sims/ChordalRoman7.lean')" = 1d8657f5df46d8951522e733aa205cb943123872
+          cd "$(dirname 'problems/autographforge-chordal-eulerian-roman-diameter/sims/ChordalRoman7.lean')"
+          lean --version
+          lean -o ChordalRoman7.olean ChordalRoman7.lean 2>&1 | tee compile.log
+          grep -Fx "'ChordalRoman7.touch138_counterexample' depends on axioms: [propext, Quot.sound]" compile.log
+          grep -Fx "'ChordalRoman7.minimum_order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]" compile.log
+          if grep -Ei 'sorryAx|ofReduceBool|native_decide|error:' compile.log; then exit 1; fi
+          LEAN_PATH="$PWD" leanchecker ChordalRoman7
