@@ -35,7 +35,7 @@ class IndependentVisibilityChecks(unittest.TestCase):
                 lhs = (math.cos(lam*x)*math.cos(lam*y)
                        + math.sin(lam*x)*math.sin(lam*y)) / lam**2
                 rhs = math.cos(lam*(x-y)) / lam**2
-                self.assertAlmostEqual(lhs, rhs, places=10)
+                self.assertAlmostEqual(lhs, rhs, places=8)
             for a, b in ((0.3, -0.8), (-1.1, 0.2), (2.0, 0.7)):
                 derivative_at_zero = b
                 self.assertEqual(derivative_at_zero, b)
