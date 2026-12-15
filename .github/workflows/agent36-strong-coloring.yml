@@ -1,0 +1,33 @@
+name: Agent36 strong directed coloring
+on:
+  push:
+    branches: [ci/agent36]
+    paths:
+      - 'problems/directed-coloring-linear-comparison/sims/StrongOrientation36.lean'
+      - 'problems/directed-coloring-linear-comparison/sims/strong_census36.cpp'
+      - 'problems/directed-coloring-linear-comparison/sims/atlas36.py'
+      - 'problems/directed-coloring-linear-comparison/im-results/nonuniform-subdivision-agent36.md'
+      - '.github/workflows/agent36-strong-coloring.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict scoped Lean kernel replay and exact census
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd problems/directed-coloring-linear-comparison/sims
+          test "$(git hash-object StrongOrientation36.lean)" = 3b418a0f1570ae5ae1ed0bac72d0cff7141525a5
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o StrongOrientation36.olean StrongOrientation36.lean
+          LEAN_PATH="$PWD" leanchecker StrongOrientation36
+          python -m pip install networkx==3.6.1
+          python atlas36.py > /tmp/atlas36.txt
+          g++ -O3 -std=c++17 strong_census36.cpp -o /tmp/strong_census36
+          /tmp/strong_census36 /tmp/atlas36.txt | tee /tmp/strong-result36.txt
+          ! grep -q COUNTEREXAMPLE /tmp/strong-result36.txt
+          grep -Fx 'PASS graphs=143 orientations=141359 decisions=667 worst=2/1' /tmp/strong-result36.txt
