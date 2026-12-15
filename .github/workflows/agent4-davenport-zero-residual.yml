@@ -11,6 +11,7 @@ on:
       - 'problems/davenport-c6-rank4/im-results/nonzero-singleton-profile-agent4.md'
       - 'problems/davenport-c6-rank4/sims/NonzeroSingleton4.lean'
       - 'problems/davenport-c6-rank4/sims/agent4_nonzero_singleton_profiles.py'
+      - 'problems/davenport-c6-rank4/sims/agent4_nonzero_residual.py'
       - '.github/workflows/agent4-davenport-zero-residual.yml'
 permissions:
   contents: read
@@ -36,6 +37,19 @@ jobs:
         run: python 'problems/davenport-c6-rank4/sims/agent4_zero_residual.py' --shape ${{ matrix.shape }} --cmax 2 --require-closed
       - name: New three-profile nonzero-singleton replay
         run: python 'problems/davenport-c6-rank4/sims/agent4_nonzero_singleton_profiles.py'
+  nonzero-affine-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy
+      - name: Probe one nonzero-singleton triple-repeat placement
+        run: python 'problems/davenport-c6-rank4/sims/agent4_nonzero_residual.py' --shape 0 --case 0 --cmax 2
   kernel:
     runs-on: ubuntu-latest
     timeout-minutes: 12
