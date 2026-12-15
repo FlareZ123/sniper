@@ -80,21 +80,33 @@ def main():
     split_tuples = {elementary(rs) for rs in product(range(MOD), repeat=4)}
     split_pairs = []
     rejected_odd_pairs = []
-    for a, b in product(range(MOD), repeat=2):
-        if quotient_coefficients(a, b) in split_tuples:
-            split_pairs.append((a, b))
-            if b % 2:
-                assert a % 8 == 0 or (a == 1 and b == 15), (a, b)
-        elif b % 2:
-            rejected_odd_pairs.append((a, b))
+    row_masks = []
+    for a in range(MOD):
+        mask = 0
+        for b in range(MOD):
+            if quotient_coefficients(a, b) in split_tuples:
+                mask |= 1 << b
+                split_pairs.append((a, b))
+                if b % 2:
+                    assert a % 8 == 0 or (a == 1 and b == 15), (a, b)
+            elif b % 2:
+                rejected_odd_pairs.append((a, b))
+        row_masks.append(mask)
+
     assert len(split_tuples) == 700
     assert len(split_pairs) == 113
     assert len(rejected_odd_pairs) == 111
+    assert row_masks == [
+        0xffff, 0xc545, 0x1111, 0x4545, 0x5555, 0x4545, 0x1111, 0x4545,
+        0xffff, 0x4545, 0x1111, 0x4545, 0x5555, 0x4545, 0x1111, 0x4545,
+    ]
     print("PASS: exact 4x4 determinant agrees with the symbolic coefficient formula for 132 parameter pairs")
     print(f"split coefficient tuples modulo 16: {len(split_tuples)}")
     print(f"parameter residue pairs admitting a split: {len(split_pairs)} / 256")
-    print(f"odd-b pairs excluded by the exact residue test: {len(rejected_odd_pairs)}")
-    print("PASS: every split pair with odd b has a divisible-by-8 a, or (a,b)=(1,15) mod 16")
+    print(f"parameter pairs excluded by the exact residue test: {256-len(split_pairs)} / 256")
+    print(f"odd-b pairs excluded by the exact residue test: {len(rejected_odd_pairs)} / 128")
+    print("row masks (bit b set iff the quotient splits modulo 16):", [hex(x) for x in row_masks])
+    print("PASS: every split pair with odd b has 8|a or (a,b)=(1,15) mod 16")
 
 
 if __name__ == "__main__":
