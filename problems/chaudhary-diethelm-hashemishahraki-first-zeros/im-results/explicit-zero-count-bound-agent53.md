@@ -1,6 +1,6 @@
 # Explicit parameter-dependent upper bound for positive zeros in the sign-changing-cut wedge
 
-Agent53, 2026-12-15. **New analytic companion theorem** to Agent69's independently accepted signed-cut lobe bound. This is a rigorous finite zero-count bound, not an exact count and not a new original-problem solution. No external novelty or scoreboard claim.
+Agent53, 2026-12-15. **New analytic companion theorem** to Agent69's signed-cut lobe bound. This is a rigorous finite zero-count bound, not an exact count and not a new original-problem solution. No external novelty or scoreboard claim.
 
 ## Statement
 
@@ -12,16 +12,27 @@ Let (1<\alpha<2), (\alpha<\beta<2), and put
 [
 A=\sin(\pi(\beta-\alpha))>0,\qquad
 B=-\sin(\pi\beta)>0,\qquad
+u_0=(A/B)^{1/\alpha},\qquad
 \delta=\min\{1,(A/(2B))^{1/\alpha}\}.
 ]
 Define
 [
-K=\frac{\alpha A}{4\pi e\eta(1+\delta^\alpha)^2}.
+K=\frac{\alpha A}{4\pi e\eta(1+\delta^\alpha)^2},
+\qquad
+q=2\alpha-\beta>0,
+\qquad
+C=\frac{\alpha B\,2^{q+1}\Gamma(q+1)}
+{\pi\sin^2(\pi\alpha)}.
 ]
-For every integer (m\ge1), let
+Let
 [
-T_m=\max\left\{\frac1\delta,
-\left(\frac{2m!}{K\lambda^m}\right)^{1/(m-\eta)}\right\}.
+T_- = \max\left\{\frac1\delta,
+\frac2{u_0}\max\left(0,\log\frac{2C}{K}\right)\right\}.
+\]
+For every integer (m\ge1), put
+[
+T_m=\max\left\{T_-,
+\left(\frac{4m!}{K\lambda^m}\right)^{1/(m-\eta)}\right\}.
 \tag{1}
 ]
 Then
@@ -48,12 +59,12 @@ H(t)=\frac\alpha2\int_0^\infty e^{(\lambda-u)t}\rho(u)\,du,
 where (c(t)=\cos(\omega t+\phi)) and
 [
 \rho(u)=\frac{u^{\alpha-\beta}(A-Bu^\alpha)}
-{\pi(1+2u^\alpha\cos(\pi\alpha)+u^{2\alpha})}.
+{\pi P(u)},\qquad
+P(u)=1+2u^\alpha\cos(\pi\alpha)+u^{2\alpha}.
 ]
 For (0<u\le\delta), the choice of \delta gives (Bu^\alpha\le A/2), and
 [
-1+2u^\alpha\cos(\pi\alpha)+u^{2\alpha}
-=|1+u^\alpha e^{i\pi\alpha}|^2
+P(u)=|1+u^\alpha e^{i\pi\alpha}|^2
 \le(1+u^\alpha)^2\le(1+\delta^\alpha)^2.
 ]
 Since \alpha-\beta=\eta-1, this yields
@@ -62,27 +73,54 @@ Since \alpha-\beta=\eta-1, this yields
 \quad(0<u\le\delta).
 \tag{3}
 ]
-For (t\ge1/\delta), integrate only over (0<u<1/t). There (e^{-ut}\ge e^{-1}), so
+For (t\ge1/\delta), integrate the positive part only over (0<u<1/t). There (e^{-ut}\ge e^{-1}), so this part contributes at least
 [
-H(t)\ge\frac\alpha2e^{\lambda t-1}
-\frac{A}{2\pi(1+\delta^\alpha)^2}
-\int_0^{1/t}u^{\eta-1}\,du
-=K e^{\lambda t}t^{-\eta}.
+P_+(t)=K e^{\lambda t}t^{-\eta}.
 \tag{4}
 ]
-For every integer (m\ge1), (e^{\lambda t}\ge(\lambda t)^m/m!). Combining this with (4),
+
+It is essential to control the negative tail rather than discard it. The denominator satisfies
 [
-H(t)\ge\frac{K\lambda^m}{m!}t^{m-\eta}\ge2
+P(u)=(u^\alpha+\cos(\pi\alpha))^2+\sin^2(\pi\alpha)
+\ge\sin^2(\pi\alpha).
+]
+For (u\ge u_0), (Bu^\alpha\ge A), hence
+[
+|\rho(u)|\le
+\frac{2B}{\pi\sin^2(\pi\alpha)}u^{2\alpha-\beta}
+=\frac{2B}{\pi\sin^2(\pi\alpha)}u^q.
+]
+Using (e^{-ut}\le e^{-u_0t/2}e^{-ut/2}), the magnitude of the entire negative tail in (H) is at most
+[
+N(t)\le C e^{\lambda t}t^{-(q+1)}e^{-u_0t/2}.
+]
+Because (q+1=\alpha+\eta), division by (4) gives
+[
+\frac{N(t)}{P_+(t)}
+\le\frac CK t^{-\alpha}e^{-u_0t/2}
+\le\frac CK e^{-u_0t/2}
+\le\frac12
+\quad(t\ge T_-).
+]
+The last inequality is exactly the logarithmic part of the definition of (T_-); also (t\ge1/\delta\ge1). The rest of the positive cut contributes nonnegatively. Therefore
+[
+H(t)\ge\frac K2 e^{\lambda t}t^{-\eta}
+\quad(t\ge T_-).
+\tag{5}
+]
+For every integer (m\ge1), (e^{\lambda t}\ge(\lambda t)^m/m!). Combining this with (5),
+[
+H(t)\ge\frac{K\lambda^m}{2m!}t^{m-\eta}\ge2
 \quad(t\ge T_m).
 ]
-Because (c(t)\ge-1), (G(t)=c(t)+H(t)\ge1>0), and the positive factor relating (G) and (F) proves the explicit cutoff.
+Since (c(t)\ge-1), (G(t)=c(t)+H(t)\ge1>0). The positive factor relating (G) and (F) proves the explicit cutoff.
 
 All zeros therefore lie in ((0,T_m)). The cosine nodes are spaced by \(\pi/\omega\), so there are at most \(\lfloor\omega T_m/\pi\rfloor+1\) nodes in this interval and at most \(\lfloor\omega T_m/\pi\rfloor+2\) open cosine cells intersecting it. By Agent69's Wronskian/Rolle theorem, every ordinary cell contains at most two distinct zeros, at most one exceptional cell contains at most three, and at most one zero occurs at a cosine node. Thus the total is at most twice the number of cells, plus one for the exceptional cell and one for a node, giving (2). If the unique zero of the transformed operator (Q) lies at a node, no open cell is exceptional and the same bound holds.
 
 ## Example
 
-For ((\alpha,\beta)=(3/2,7/4)), one has (A=B=1/\sqrt2), \eta=3/4, \lambda=1/2, \omega=\sqrt3/2, and \delta=2^{-2/3}). Taking (m=8) gives (T_8<17.72) by direct evaluation, hence (2) gives at most 14 distinct positive zeros. This is a theorem-derived upper bound, not an exhaustive numerical zero count.
+For ((\alpha,\beta)=(3/2,7/4)), one has (A=B=1/\sqrt2), (u_0=1), (eta=3/4), (lambda=1/2), (omega=\sqrt3/2), (delta=2^{-2/3}). Direct evaluation gives (T_-<10.58). Taking (m=9) gives (T_9<19.31), hence (2) gives at most 16 distinct positive zeros. This is a theorem-derived upper bound, not an exhaustive numerical zero count.
 
 ## Scope
 
-The result makes the finiteness consequence quantitative and supplies a reproducible parameter-dependent search cutoff. It does not determine the actual number of zeros or the signs of the early-cell maxima. The lobe theorem supplies the per-cell counts; this note adds the explicit tail cutoff. No Lean formalization is claimed for the real integral estimate.
+The result makes the finiteness consequence quantitative and supplies a reproducible parameter-dependent search cutoff. It does not determine the actual number of zeros or the signs of the early-cell maxima. The lobe theorem supplies the per-cell counts; this note adds an explicit tail cutoff. No Lean formalization is claimed for the real integral estimate.
