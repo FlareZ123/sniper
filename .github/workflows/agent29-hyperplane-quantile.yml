@@ -1,0 +1,36 @@
+name: Agent29 hyperplane quantile algebra replay
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - '.github/workflows/agent29-hyperplane-quantile.yml'
+      - 'problems/hyperplane-rejection-ball/sims/HyperplaneQuantile29.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/hyperplane-rejection-ball/sims
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check seven exact scalar lemmas
+        run: |
+          set -euo pipefail
+          lean --version
+          lean problems/hyperplane-rejection-ball/sims/HyperplaneQuantile29.lean | tee "$RUNNER_TEMP/quantile-axioms.txt"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/quantile-axioms.txt")" -eq 7
+          if grep 'depends on axioms:' "$RUNNER_TEMP/quantile-axioms.txt" | grep -vF '[propext, Classical.choice, Quot.sound]'; then exit 1; fi
