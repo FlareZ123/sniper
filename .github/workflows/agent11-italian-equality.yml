@@ -1,0 +1,31 @@
+name: Agent11 Hajibaba equality tree grammar
+on:
+  push:
+    branches:
+      - ci/agent11
+    paths:
+      - 'problems/hajibaba-italian-double-roman-equality/sims/italian_compact11.py'
+      - 'problems/hajibaba-italian-double-roman-equality/sims/ItalianEquality11.lean'
+      - '.github/workflows/agent11-italian-equality.yml'
+permissions:
+  contents: read
+jobs:
+  grammar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install networkx==3.6.1
+      - run: python3 problems/hajibaba-italian-double-roman-equality/sims/italian_compact11.py --trees 13 --brute 9
+      - name: Pinned Lean and strict context replacement checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --retry 3 -fL -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+          lean-4.36.0-rc2-linux/bin/lean --trust=0 --error=hasSorry -DwarningAsError=true problems/hajibaba-italian-double-roman-equality/sims/ItalianEquality11.lean | tee lean-output.txt
+          test "$(grep -c 'depends on axioms:' lean-output.txt)" -eq 5
+          ! grep -E 'sorryAx|ofReduceBool|Lean.trustCompiler' lean-output.txt
