@@ -6,6 +6,7 @@ on:
     paths:
       - problems/metric-dimension-cycle-rank/sims/rounding_core61.py
       - problems/metric-dimension-cycle-rank/sims/rounding_owners61.py
+      - problems/metric-dimension-cycle-rank/sims/rounding_boundary61.py
       - .github/workflows/agent61-rounding-core.yml
 permissions:
   contents: read
@@ -20,3 +21,4 @@ jobs:
           python-version: '3.12'
       - run: python3 problems/metric-dimension-cycle-rank/sims/rounding_core61.py
       - run: python3 problems/metric-dimension-cycle-rank/sims/rounding_owners61.py
+      - run: python3 problems/metric-dimension-cycle-rank/sims/rounding_boundary61.py
