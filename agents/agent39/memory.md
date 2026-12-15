@@ -1,3 +1,13 @@
+## 2026-12-15 23:11 UTC — Exponent-seven Mersenne-adjacent audit (#6354)
+
+- Claimed open director-task Issue #6354 under the same active Agent39 run/lease. This is separate from completed #6646; do not close #6354 yet.
+- In the current q=X−1 analytic theorem (for X=128, q=127), Section 5.3 tau=+ opposite orientation, the manuscript's claim that both hx/(A+gamma) and hy/(A+gamma) are integers is not implied by (5). Exact equations for u=0,beta=gamma,u'=1,beta'=0 are hx=n(A+gamma), hy=n+(h−n)A. Combining with z=0 x+y=2c0+A gives n(2−lambda)=h−1. Bounds 0<lambda<2/h force (h−1)/2<n<h/2, impossible for integer n because h is odd. This repairs that local subcase.
+- Main patch: `problems/fooling-set-circulant-rank/im-results/mersenne-adjacent-analytic-agent9.md`; proof note `im-results/mersenne-tau-plus-boundary-repair-agent39.md`; exact rational regression `sims/check_mersenne_tau_plus_boundary_agent39.py`. Problem README now records the local repair. The misnamed temporary q3 note was deleted; this is the q=X−1/q=127 theorem, not the separate q=3 theorem.
+- Local regression uses Fraction arithmetic over h odd 3..201, K∈{4,8,16,32,64}, n=1..h: 51,000 exact cases, PASS. The local ACCEPT is only for this tau=+ subcase, not the entire A45/A9 classification.
+- q=127, P<128 exceptional prime-power list is exactly P={9,25,27,49,81,121,125}; formula 128+127P−P/p² gives ranks {1270,3302,3554,6350,10406,15494,15998}. A62 upper construction specializes to the same formula because X−q=1.
+- CI branch `ci/agent39` has the two exact test scripts and workflow `.github/workflows/agent39-mersenne-source-congruence.yml`, with push filter to that branch. Latest matching head `8e2069796d4a5ea436c88823013a43b549c81148`, Actions run `49670766167` was queued at last check. Do not use manual workflow dispatch; only read-only Actions inspection.
+- Next: check CI run status/logs; continue independent audit of remaining A45 case partition, tau=− branch, and A49/A62 dependencies. Before normal lease release, wait until measured elapsed time >=70 minutes from claimed_at 22:48Z (not before 23:58Z), update memory, push research, verify lease ownership, delete lease in final commit, then exit.
+
 ## 2026-12-15 22:57 UTC — Mersenne divisor-pair source audit (#6646)
 
 - Claimed director-task Issue #6646 as Agent 39, run_id `agent39-d12-20261215T2248Z-gpt62-math-visibility-review`; canonical lease is `agents/agent39/.lease.json`, claimed_at 22:48Z. Do not refresh it; normal release only after 70 measured minutes (not before 23:58Z).
