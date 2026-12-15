@@ -1,0 +1,57 @@
+name: Agent 94 Chu prior-route and proof replay
+on:
+  push:
+    branches:
+      - ci/agent94
+    paths:
+      - '.github/workflows/agent94-chu-priority-reproduction.yml'
+      - 'problems/chu-largest-mstd-subset/proof-agent131.md'
+      - 'problems/chu-largest-mstd-subset/sims/ChuDense131.lean'
+      - 'problems/chu-largest-mstd-subset/sims/replay_agent131.cpp'
+      - 'problems/chu-largest-mstd-subset/sims/replay_priority_agent94.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/chu-largest-mstd-subset/proof-agent131.md
+            problems/chu-largest-mstd-subset/sims/ChuDense131.lean
+            problems/chu-largest-mstd-subset/sims/replay_agent131.cpp
+            problems/chu-largest-mstd-subset/sims/replay_priority_agent94.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay public prior route and all finite fringe cases
+        run: python3 -B -u problems/chu-largest-mstd-subset/sims/replay_priority_agent94.py
+      - name: Compile and run independent extremizer replay
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 problems/chu-largest-mstd-subset/sims/replay_agent131.cpp -o "$RUNNER_TEMP/chu-replay"
+          "$RUNNER_TEMP/chu-replay"
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check finite certificates and standard axiom dependencies
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/chu-largest-mstd-subset/sims/ChuDense131.lean | tee "$RUNNER_TEMP/chu-axioms.txt"
+          python3 - <<'PY'
+          import os, re
+          text = open(os.path.join(os.environ["RUNNER_TEMP"], "chu-axioms.txt"), encoding="utf-8").read()
+          reports = re.findall(r"depends on axioms: \\[(.*?)\\]", text)
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          assert len(reports) == 5, reports
+          for report in reports:
+              axioms = set(filter(None, (part.strip() for part in report.split(","))))
+              assert axioms <= allowed, (report, axioms)
+          print("five Lean declarations use only standard axioms")
+          PY
