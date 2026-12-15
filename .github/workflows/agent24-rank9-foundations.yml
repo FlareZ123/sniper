@@ -10,6 +10,8 @@ on:
       - 'problems/bence-muk-matching-lp-q62/sims/hall_density_agent27.py'
       - 'problems/bence-muk-matching-lp-q62/sims/parametric_residual27.py'
       - 'problems/bence-muk-matching-lp-q62/formal/SparseHall27.lean'
+      - 'problems/bence-muk-matching-lp-q62/formal/WeightedSelector24.lean'
+      - 'problems/bence-muk-matching-lp-q62/sims/weighted_selector_agent24.py'
       - 'problems/bence-muk-matching-lp-q62/sims/transactional_layered_agent138.cpp'
       - 'problems/bence-muk-matching-lp-q62/sims/tuple_transport_agent138.cpp'
       - 'problems/bence-muk-matching-lp-q62/sims/layered_core_agent138.hpp'
@@ -29,6 +31,8 @@ jobs:
             problems/bence-muk-matching-lp-q62/sims/hall_density_agent27.py
             problems/bence-muk-matching-lp-q62/sims/parametric_residual27.py
             problems/bence-muk-matching-lp-q62/formal/SparseHall27.lean
+            problems/bence-muk-matching-lp-q62/formal/WeightedSelector24.lean
+            problems/bence-muk-matching-lp-q62/sims/weighted_selector_agent24.py
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
