@@ -27,6 +27,24 @@ operatorname{cone}{E_j:jin J}.
 ]
 Its span therefore has dimension (|J|), and its exact codimension in the full degree-(le N) polynomial space is (N+1-|J|). Intersections are thus completely described by a finite union of endpoint intervals; those intervals may be disconnected.
 
+## Linear-size Pareto frontier after sorting
+
+The DNF definition is conceptually useful but need not enumerate (2^m) side assignments. Let
+[
+B(A)=max({b_i:a_i>A}cup{0}),qquad Ain{0}cup{a_i}.
+]
+Then the feasible candidate clauses are exactly ((A,B(A))) with (A+B(A)le N), and their Pareto-minimal subfamily is (mathcal P).
+
+For soundness, if (a_ile A), the (c)-side is satisfied at (c=A); if (a_i>A), then (b_ile B(A)), so the (z)-side is satisfied at (z=B(A)). For coverage, given any feasible ((c,z)), take
+[
+A=max({a_i:a_ile c}cup{0}).
+]
+Then (Ale c). Every (a_i>A) must also exceed (c), by maximality, so feasibility forces (b_ile z). Thus (B(A)le z), and ((A,B(A))) is a feasible candidate dominated by ((c,z)). This proves the candidate family covers all feasible count pairs.
+
+As (A) increases, (B(A)) is nonincreasing. A candidate with the same (B) as an earlier feasible candidate is dominated by that earlier one; a strict decrease in (B) gives an incomparable Pareto pair. Hence sorting the distinct (a_i), computing suffix maxima of (b_i), retaining feasible candidates, and deleting repeated (B)-values gives (mathcal P) in (O(mlog m)) time and (O(m)) space. This replaces the exponential DNF compiler while preserving its exact output.
+
+The Python regression retains the exponential compiler as a small-instance oracle and compares it with the suffix-max algorithm on all 24,157 exhaustive collections and 22,500 seeded collections; it also exercises a 10,000-constraint input. The large case returns a two-pair frontier without enumerating assignments.
+
 ## Proof
 
 A count pair ((c,z)) is feasible precisely when it satisfies (1). Distributing the disjunctions gives a union of upper-right quadrants (cge A,zge B). Such a quadrant meets (c+zle N) exactly when (A+Ble N). Removing infeasible and dominated quadrants preserves the feasible count set, and every feasible count pair dominates some frontier pair.
