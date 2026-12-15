@@ -1,0 +1,27 @@
+name: Agent 150 four-outside Davenport profile and circuit census
+on:
+  push:
+    branches: [ci/agent150]
+    paths:
+      - 'problems/davenport-c6-rank5/sims/four-outside-agent150/**'
+      - '.github/workflows/agent150-davenport-four-outside.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/davenport-c6-rank5
+      - run: |
+          cd problems/davenport-c6-rank5/sims
+          g++ -O3 -std=c++17 pair_orbits49.cpp -o /tmp/pairorbits
+          /tmp/pairorbits > /tmp/pairorbits.txt
+          cd four-outside-agent150
+          python3 fourcensus.py /tmp/pairorbits.txt
+          g++ -O3 -std=c++17 fourout.cpp -o /tmp/fourout
+          /tmp/fourout 4 > /tmp/four4.txt
+          /tmp/fourout 1 > /tmp/four1.txt
+          python3 fourrepack.py /tmp/four4.txt /tmp/four1.txt
