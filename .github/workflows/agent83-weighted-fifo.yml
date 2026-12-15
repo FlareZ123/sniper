@@ -1,17 +1,10 @@
-name: Agent83 n21 large signed rate separation
+name: Agent83 exact classical prefix mass and full-only rate
 on:
   push:
     branches: [ci/agent83]
 jobs:
-  investigate:
+  oracle:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {t: 10, sign: 1, L: 13, K: 5, old: 2, side: lower}
-          - {t: 11, sign: -1, L: 12, K: 5, old: 2, side: upper}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,28 +12,34 @@ jobs:
       - run: |
           set -euxo pipefail
           cd problems/metered-permutation-invariance
-          g++ -O3 -march=native -std=c++17 -fopenmp sims/disk_ferrers_agent83.cpp -o /tmp/disk
+          python3 sims/build_prefix_ferrers_agent83.py /tmp/prefix.cpp
+          g++ -O3 -std=c++17 -fopenmp -I sims -DORACLE /tmp/prefix.cpp -o /tmp/prefix_oracle
+          export OMP_NUM_THREADS=2
+          /tmp/prefix_oracle 7 4 5 1 0 0 1 0 1 2000 100 1
+          /tmp/prefix_oracle 7 4 5 1 0 0 1 1 -1 2000 100 1
+          /tmp/prefix_oracle 8 5 5 2 0 0 2,1 0 1 2000 100 1
+          /tmp/prefix_oracle 6 4 5 1 0 0 1 0 -1 2000 100 1
+          /tmp/prefix_oracle 6 4 6 0 0 0 1 0 1 2000 100 1
+          /tmp/prefix_oracle 8 5 5 1 0 0 2,1 1,0 -1 2000 100 1
+          /tmp/prefix_oracle 8 5 6 1 3 1 2 0 1 2000 100 1
+          /tmp/prefix_oracle 7 5 1 0 0 0 0 0 -1 2000 100 1
+          python3 sims/verify_prefix_rate_agent83.py 22 10 --lower im-results/count22-agent83/lower.log --upper im-results/count22-agent83/upper.log
+          g++ -O3 -std=c++17 -fopenmp -I sims /tmp/prefix.cpp -o /tmp/prefix
+          /tmp/prefix 7 4 5 3 0 0 2 0 1 700 100 35 | tee /tmp/lower.log
+          /tmp/prefix 7 5 5 3 0 0 2 0 -1 100 100 35 | tee /tmp/upper.log
+          python3 sims/verify_prefix_rate_agent83.py 7 4 --lower /tmp/lower.log --upper /tmp/upper.log --allow-partial
+  smoke:
+    needs: oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance
+      - run: |
+          set -euxo pipefail
+          cd problems/metered-permutation-invariance
+          python3 sims/build_prefix_ferrers_agent83.py /tmp/prefix.cpp
+          g++ -O3 -march=native -std=c++17 -fopenmp -I sims /tmp/prefix.cpp -o /tmp/prefix
           export OMP_NUM_THREADS=4
-          free -h
-          df -h /tmp
-          /tmp/disk 21 ${{ matrix.t }} ${{ matrix.L }} ${{ matrix.K }} 0 0 ${{ matrix.old }} 0 ${{ matrix.sign }} 4007 200 75 | tee /tmp/${{ matrix.side }}.log
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ${{ matrix.side }}
-          path: /tmp/${{ matrix.side }}.log
-  gate:
-    needs: investigate
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: problems/metered-permutation-invariance
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: '*'
-          path: /tmp/traces
-      - run: |
-          set -euxo pipefail
-          cd problems/metered-permutation-invariance
-          python3 sims/verify_disk_rate_envelopes_agent83.py 21 10 --lower /tmp/traces/lower/lower.log --upper /tmp/traces/upper/upper.log
+          /usr/bin/time -v /tmp/prefix 21 11 9 2 0 0 2 0 -1 4007 200 3
