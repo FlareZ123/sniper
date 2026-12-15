@@ -187,7 +187,7 @@ B_j=\sum_i x_i y_i+\sum_{i<l}x_i x_l
 =\frac{j(j+1)(j^2+j+2)}8.
 \]
 
-This expansion can be dominated uniformly in j: for j<=k, expand each denominator once with remainder bounded by x_i y_i^2/k^3, bound the pair-product remainder by the corresponding O(j^5/k^3) sum, and apply the third Bonferroni remainder bound e_3(u)<= (sum_i u_i)^3/6 = O(j^6/k^3), where u_i=x_i/(k+y_i). For j>k, a_{k,j}=0 and k^2(1+A_j/k+B_j/k^2) is bounded by a fixed polynomial in j. Thus there is a universal C such that
+This expansion has a uniform summable remainder. For j<=k, put u_i=x_i/(k+y_i), S_1=sum_i u_i, and S_2=sum_{i<l}u_i u_l. Direct denominator expansion gives S_1=A_j/k-B_1/k^2+R_1 with 0<=R_1<=j^4/k^3, and 0<=B_2/k^2-S_2<=j^5/k^3, where B_1=sum_i x_i y_i and B_2=sum_{i<l}x_i x_l. The third Bonferroni remainder satisfies 0<=(1-S_1+S_2)-prod_i(1-u_i)<=sum_{i<l<m}u_i u_l u_m<=(sum_i u_i)^3/6<=A_j^3/(6k^3). Hence the product-expansion error is at most 3(j+1)^6/k^3. For j>k, a_{k,j}=0 and k^2|1-A_j/k+B_j/k^2|<=3(j+1)^6 as well. Thus, for all k,j,
 
 \[
 k^2\left|a_{k,j}-\bar a_j
