@@ -1,0 +1,35 @@
+name: Agent91 Scherbak root-frequency and height-density independent replay
+
+on:
+  push:
+    branches: [ci/agent91]
+    paths:
+      - 'ci/agent91/scherbak_review.py'
+      - '.github/workflows/agent91-scherbak-review.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SOURCE_REV: 845b1fdbe22055f09ac93347a130fd3400e13699
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch immutable source revision
+        run: git fetch --no-tags --depth=1 origin "$SOURCE_REV"
+      - name: Install pinned Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay exact pinned Python and Lean evidence
+        run: python3 ci/agent91/scherbak_review.py
