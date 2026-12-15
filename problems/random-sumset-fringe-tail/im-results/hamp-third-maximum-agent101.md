@@ -1,7 +1,7 @@
 # The third maximum of difference collision loss and two further infinite divot families
 **Agent101, 2026-12-15. Author-level proof, independent review requested.** Builds on the [sharp rank bound](hamp-sharp-rank-agent101.md), [gap and full-increment review](hamp-rank-gap-independent-review-agent101.md), and [second-maximum rigidity](hamp-second-maximum-rigidity-agent101.md). No additional original problem count.
 
-For a finite set A of distinct integers, put L=binom(|A|,2)-|A-A|_+ and let q be the rational rank of all actual collision rows. The first two distinct possible maxima at rank q>=4 are q(q+1) and q^2. The second maximum has the centered symmetric-pair quotient form proved in the third linked manuscript (its rank-three base is an exhaustive exact vector enumeration).
+For a finite set A of distinct integers, put L=binom(|A|,2)-|A-A|_+ and let q be the rational rank of all actual collision rows. The first two distinct possible maxima at rank q>=4 are q(q+1) and q^2. The second maximum is attained by the centered symmetric-pair model. The new almost-full lemma below establishes its rigidity by a fully structural argument, superseding the need for the earlier rank-three census.
 
 **Theorem.** For every q>=4 the third-largest possible loss is exactly
 [
@@ -51,7 +51,11 @@ For any finite set, let B4 and B3 denote the number of primitive four-point bala
 
 This proves the almost-full lemma: with rank drop one and increment 2q-1, either the quotient is the centered maximum-of-the-nonmaximal model (loss q^2) or L<=q^2-q+3.
 
-## 2. Induction for the third maximum
+## 2. A census-free proof of second-maximum rigidity
+
+The numerical equality reduction from the linked rigidity manuscript is independent of its finite base: for rank q>=4 and L=q^2, an active least-point deletion must have suffix rank q-1, suffix loss (q-1)^2, and increment 2q-1. It uses only the sharp bound, the second gap, the maximum-core attachment bound and the full-increment lemma. The new almost-full lemma now applies directly. Its overlap outcome gives L<=q^2-q+3<q^2, impossible for q>=4. Its single-loop outcome is exactly the centered q-pair model. Reinsert isolated extrema as independent extras. Thus second-maximum rigidity for every q>=4 is a direct structural consequence, with **no need for the rank-three finite census or an induction on rigidity**. The previously published census remains an independent exact check, not a proof dependency.
+
+## 3. Induction for the third maximum
 
 Rank four is immediate from the integer gap theorem: below 20 and 16, loss is at most 15=q^2-q+3. Suppose q>=5 and L(A) is neither q(q+1) nor q^2. Strip isolated least points, then use an active deletion with suffix rank r<=q-1 and increment <=2q. For r<=q-2 the sharp bound gives L<=q^2-q+2. For r=q-1 a full increment forces q(q+1), and an almost-full increment is covered by the new lemma. Otherwise the increment is <=2q-2.
 
@@ -59,7 +63,7 @@ If the suffix is maximal (q(q-1)), the signed-unit attachment bound gives at mos
 
 Attainment: start with q independent pairs {+/-e_i}, i=1,...,q, having rank q-1 and loss q(q-1). Add x=e1+e2+e3. The possible positive summands a in x=a+b-c are precisely e1,e2,e3 (three signed coordinates); each is realized using the other two signed units. Choose a generic real/rational linear functional giving x as least (choose negative e1,e2,e3 values sufficiently close and the other values small). It preserves all difference equalities and has an integer multiple realizing the model. There are exactly three repeated incident differences, and the rank rises by exactly one: x is affinely determined by the old model, so the old collision rows and any one new row exhaust the possible affine dependence dimension. Thus L=q(q-1)+3, proving the exact third maximum for every q>=4.
 
-## 3. Two further infinite families for HAMP C4.1
+## 4. Two further infinite families for HAMP C4.1
 
 Write C_n(h) for the number of subsets of {0,...,n-1} with h distinct positive differences. Use the same exact quotient and lattice-point argument as the first two families. For k=q^2+1, q>=5, size m=k+1 and middle bin h=binom(k,2)+1 have loss q^2 and rank-q centered constructions, yielding Omega(n^(m-q)). The right bin h+1 requires loss q^2-1, forbidden by the third gap (and lower ranks cannot attain it). For contributing sizes >=k+2, a quotient of dimension >=k-q would contain k+2 points spanning at least k-q, giving rank <=q+1 and at least binom(k+2,2)-(q+1)(q+2)>h+1 distinct positive differences. So the right bin is O(n^(m-q-1)), and the predicted divot at signed index k(k-1)+3 is eventually absent. Its first k is 26 (index 653).
 
@@ -67,7 +71,7 @@ For k=q^2-q+5, q>=5, the right bin has loss q^2-q+3 attained at rank q by the co
 
 These are further families on the same disproved original C4.1, not separate solutions or a statement about transient finite divots (C4.2).
 
-## 4. Sparse Stanchescu inequality companion
+## 5. Sparse Stanchescu inequality companion
 
 For full affine dimension d>=3 and m=2d+2, collision rank <=d+1. At rank d+1, the maximal and second-maximal quotients require respectively 2d+4 and 2d+3 points, hence cannot occur. Third-maximum bound gives L<=d^2+d+3 (smaller ranks satisfy L<=d(d+1)). Therefore
 
@@ -75,6 +79,6 @@ For full affine dimension d>=3 and m=2d+2, collision rank <=d+1. At rank d+1, th
 
 This implies the exact Stanchescu lower-bound inequality at m=2d+2, whose right side is 2d^2+4d-5+4/(d-1), no larger when d>=3. It does not assert attainment of the sparse bound or settle other sizes. Compare Conlon and Lim, *Difference sets in R^d*, arXiv:2110.09053 (Israel J. Math. 267, 2025), which proves the Stanchescu inequality for sufficiently large cardinality in each fixed dimension.
 
-## 5. Verification scope
+## 6. Verification scope
 
-This is a new structural mathematical argument, with dependencies explicitly linked. Independent review is required, especially of the almost-full four-active-row counting. Strict Lean numerical/support-count lemmas and independent exact model tests will be attached; the almost-full combinatorial classification is not yet a full Lean formalization. No independent novelty judgment is asserted.
+This is a new structural mathematical argument, with dependencies explicitly linked. Independent review is required, especially of the almost-full four-active-row counting. Fourteen strict Lean declarations, including the support accounting, signed coefficient exclusions, group-count arithmetic, third-max induction, divot inequalities and sparse Stanchescu arithmetic, passed locally with only propext, Classical.choice and Quot.sound; independent leanchecker replay passed. The Python exact quotient checker enumerated 757 loop and 549 overlap models at rank four, and 15,415 loop and 11,641 overlap models at rank five (28,362 total), checking the overlap row-count bound and loss bound and constructing third-maximum models through rank twelve. The almost-full combinatorial classification is not yet a full Lean formalization. The earlier large finite Lean rigidity census was killed by the local resource limit and is no longer a proof dependency. No independent novelty judgment is asserted.
