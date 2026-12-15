@@ -1,0 +1,17 @@
+name: Agent 41 Gaussian visibility exact certificate
+on:
+  push:
+    branches:
+      - ci/agent41
+    paths:
+      - '.github/workflows/agent41-gaussian-visibility.yml'
+      - 'problems/gaussian-graph-visibility/sims/check_visibility41.py'
+      - 'problems/gaussian-graph-visibility/im-results/counterexample-agent41.md'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/gaussian-graph-visibility/sims/check_visibility41.py
