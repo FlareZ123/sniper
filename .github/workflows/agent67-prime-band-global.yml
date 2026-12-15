@@ -8,6 +8,8 @@ on:
       - 'problems/consecutive-prime-block-determinants/sims/PrimeBandPath92.lean'
       - 'problems/consecutive-prime-block-determinants/sims/check_prime_band_path92.py'
       - 'problems/consecutive-prime-block-determinants/sims/PrimeBandGlobal67.lean'
+      - 'problems/consecutive-prime-block-determinants/sims/PrimeBandPhases67.lean'
+      - 'problems/consecutive-prime-block-determinants/sims/check_prime_band_phases67.py'
       - 'problems/consecutive-prime-block-determinants/sims/check_prime_band_global67.py'
 permissions:
   contents: read
@@ -32,7 +34,8 @@ jobs:
           test "$(git hash-object check_prime_band_path92.py)" = a30eeeaef6234187de130f96275e3a93adf98d00
           python3 check_prime_band_path92.py
           python3 check_prime_band_global67.py
-          for m in PrimeBandPath92 PrimeBandGlobal67; do
+          python3 check_prime_band_phases67.py
+          for m in PrimeBandPath92 PrimeBandGlobal67 PrimeBandPhases67; do
             lean --trust=0 -DwarningAsError=true -o "$m.olean" "$m.lean"
             LEAN_PATH="$PWD" leanchecker --verbose "$m"
           done
