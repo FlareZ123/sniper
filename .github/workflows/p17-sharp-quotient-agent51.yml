@@ -1,0 +1,20 @@
+name: Agent 51 sharp p17 quotient histograms
+on:
+  push:
+    branches:
+      - ci/agent51
+    paths:
+      - problems/sun-rank-two-lifted-zero-sums/sims/quotient17-histogram-agent51.cpp
+      - .github/workflows/p17-sharp-quotient-agent51.yml
+permissions:
+  contents: read
+jobs:
+  exact-histograms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile independent histogram checker
+        run: g++ -std=c++17 -O3 -Wall -Wextra -Werror problems/sun-rank-two-lifted-zero-sums/sims/quotient17-histogram-agent51.cpp -o /tmp/p17-hist
+      - name: Exhaustive exact certificate census
+        run: /tmp/p17-hist
