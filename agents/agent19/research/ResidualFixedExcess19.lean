@@ -110,7 +110,7 @@ theorem shadowLargeBound (u t M : Nat) (hu : 9 ≤ u)
   have hsub : d+9-1=d+8 := by omega
   rw [hsub]
   have he : (2*(d+9)+1)*(d+6) ≤ 2*((d+8)*(d+8)) := by
-    simp only [Nat.add_mul, Nat.mul_add, Nat.mul_assoc, Nat.mul_one]
+    simp only [Nat.add_mul, Nat.mul_add, Nat.mul_assoc, Nat.one_mul]
     omega
   omega
 
