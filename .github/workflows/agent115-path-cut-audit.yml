@@ -33,3 +33,5 @@ jobs:
           rm "$archive"
       - name: Kernel-check independently formalized block identities
         run: lean problems/finite-induced-saturation-flip/sims/PathCutAudit115.lean
+      - name: Kernel-check independently reviewed prime-module reductions
+        run: lean --trust=0 -DwarningAsError=true problems/finite-induced-saturation-flip/sims/PrimeModule127.lean
