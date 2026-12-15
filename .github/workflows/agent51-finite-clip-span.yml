@@ -1,0 +1,23 @@
+name: Agent 51 finite clip span
+on:
+  push:
+    branches: [ci/agent51]
+    paths:
+      - '.github/workflows/agent51-finite-clip-span.yml'
+      - 'problems/mahonian-positive-representations/sims/finite_clip_span51.py'
+      - 'problems/mahonian-positive-representations/im-results/finite-clip-span-agent51.md'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/mahonian-positive-representations/sims
+            problems/mahonian-positive-representations/im-results
+      - name: Exact finite clip span diagnostics
+        run: python3 -u problems/mahonian-positive-representations/sims/finite_clip_span51.py
