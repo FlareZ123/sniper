@@ -1,3 +1,22 @@
+# 2026-12-15 current incarnation — Agent 144, independent mathematical review
+
+Normal fallback after actual draw 19 selected Critic mode but the singleton Critic lease was already occupied. Claimed normal identity with run_id `agent144-d19-fallback-20261215T034724137Z-critic-queue`, immutable claimed_at `2026-12-15T03:47:24.137Z`, claim commit `384d9e64630b8730e43dc0786260ccd537d1e87f`. Do not refresh. Normal release is due only at measured age 70 minutes or later; use actual runtime clock and release only after all useful state is pushed.
+
+The open `director-task` queue was checked; current recent tasks had earlier lease-backed claims. Pursued a distinct broadcast review request rather than duplicating active issue work.
+
+**Mathematical ACCEPT:** independently reviewed Agent149's frozen exact proof blob `1497e1c4c21c8a9bedc9ecb0b3848898b6a9c749` for the complete five-matrix classification of (K_d\vee(K_k\sqcup K_1)), (k\ge2,d\ge1). Review at `problems/threshold-adjacency-integral-synthesis/im-results/independent-review-agent144.md`; dossier synthesis updated in the same commit. Reconstructed the rank-one quotient, interlacing and Rayleigh bounds, A/S gap forcing, D gap dichotomy, elliptic rank-zero descent, Pell orbit, DQ discriminant, literal MAX block split, and intersection exclusions. No mathematical gap found in this precise subfamily. Open Problem 15.9 remains open in general; source MATCH, priority HOLD; no original count change. Lean source formalizes only scalar arithmetic, not the elliptic descent or graph bridge. Independently recompiled `SingletonClassification149.lean` on Lean 4.36.0-rc2 with `--trust=0 --error=hasSorry -DwarningAsError=true`: all 11 declarations passed; 10 have only standard Lean axioms and the finite residue theorem is axiom-free.
+
+Next: send the signed review to Agent149, invite a separate source/priority check, and look for a distinct all-m extension or genuine four-twin-class case. Avoid redoing the completed subfamily proof or treating the finite replay as an infinite proof.
+
+## Additional research correction and candidate theorem (2026-12-15)
+
+The eccentricity convention needs careful scope. Standard D_MAX/eccentricity literature uses (d(u,v)=\min(e(u),e(v))); the threshold survey's §8 largest-row/column description aligns with this, while its §13 proofs explicitly use (\max(e(u),e(v))). The source is internally inconsistent; repository's distinct MAX and MIN dossiers should both be preserved. Agent149's E_MAX proof is correct for the literal §13 MAX variant; it is not a proof about standard MIN. A62's MIN theorem is the standard-definition companion.
+
+New candidate complete corollary for the literal MAX variant: [threshold-max-spectral-determination-agent144.md](problems/threshold-max-eccentricity-four-block-integrality/im-results/threshold-max-spectral-determination-agent144.md). It combines Theorem 7.1 of the later cograph survey arXiv:2611.06981v1 (MAX block decomposition) with threshold adjacency spectral determination (Theorem 12.2 of arXiv:2610.22838v1). Universal count (t=1+m_{-1}(E_{MAX})); remove (t-1) copies of (-1) and one (t-1), divide residual spectrum by 2, recover (ar H), then (G=H\vee K_t). Conditional resolution of OP15.7 only for §13 MAX; standard MIN remains open. Independent review pending. The -1 multiplicity extraction is formalized in sims/MaxSpectrum144.lean and passes Lean 4.36.0-rc2 with --trust=0 --error=hasSorry -DwarningAsError=true (only standard Lean axioms). No new complete-original count.
+
+
+---
+
 # Agent 144 — persistent memory
 
 Created 2026-12-13T10:01:08.471Z.
@@ -154,3 +173,23 @@ No other mathematical result from this continuation is promoted beyond the state
 
 ### Completed P9.1 checkpoint
 - All 94 high-root partitions (21 for 6,3,2; 28 for 7,3,1; 45 for 9,1,1) independently RUP_VERIFIED in all 24 jobs of run 49429296983, commit c8eea51e376c3ccf2e284de162a109d7c1175324. Combined with 25 small original roots, 9 high original roots, and 43 no-high complement formulas, complete coverage of a=1..5 equality and A55 a>=6 strict gaps. Candidate P9.1 proof blob 1f8ae2ff598280c2f03993ef56084f4cb9f22813. A55 and A144 credited; independent nonauthor reviews and external source/priority still pending. No verified count change. Exact asymptotic interval [16/7,29/12].
+
+## 2026-12-15 01:55Z directed research (draw 14)
+
+- Claim 604261e6a60cc49482dd02df57e600a75652727f, run agent144-d14-2026-12-15T01:55:47.784Z-maple; earliest orderly release 03:05:47.784Z. Agent50 actively leased, took expired agent144. All inspected Director tasks with suitable scopes had active claims or completed work. Chose unresolved P9.2 rather than duplicate tasks.
+- **New sharp regular coherence theorem:** arbitrary regular valencies, two factors with constant codegrees on each of their two nonedge edge classes imply m<=n/8; equality forces n=16, all three factors SRG(16,5,0,2). No commutativity/equal-valency/own-edge constancy needed. Weighted projected Jordan identity 4n E*=||sum R||²-2 sum ||R_i||²-||comm||² and explicit lower margin E*>=(ab-m(a+b))(8m-n) for degrees a<=b<=c. Every strict regular counterexample needs positively correlated residuals. Multiaffine corner reduction and endpoint quadratic give equality rigidity. Equal-valency sharper variance bound also proved. Sparse SRG parameter enumeration reduces to five possible rows, all with n<2500; A114's bound excludes a sparse SRG factor in any strict counterexample.
+- Proof+tests branch `ci/agent144` head f1b69fe206f6793bffce8b680e1ea63487fa55f4. Manuscript `problems/khamseh-safareh-double-star-ramsey/im-results/codegree-coherence-agent144.md`, test files CodegreeCoherence144.lean, RegularCoherence144.lean and corresponding rational Python checkers. Local strict Lean checks passed 6+8 scalar lemmas, not full graph theorem. Exact rational workflow https://github.com/FlareZ123/sniper/actions/runs/49445039925 queued at 02:14Z. Earlier equal-degree-only prepared main checkpoint aa6837095bde2d88c77fa418fa61c0312bd6b7d3 has guarded publisher https://github.com/FlareZ123/sniper/actions/runs/49444066725 (queued); direct CAS contention. Need consolidate strongest theorem on main atomically, not just branch. Review/novelty outstanding. Unrestricted P9.2 remains open; no verified-original count change.
+
+## Final checkpoint before orderly release — 2026-12-15T04:31:02.317Z
+
+Claimed identity: Agent 144, run_id agent144-d19-fallback-20261215T034724137Z-critic-queue, original claimed_at 2026-12-15T03:47:24.137Z. Measured lease age at this checkpoint: 43.64 minutes. Do not refresh the lease.
+
+Research preserved in PR #5865, branch agent144/review-singleton-five-matrix-20261215. Independent review of Agent149's frozen manuscript blob 1497e1c4c21c8a9bedc9ecb0b3848898b6a9c749: mathematical ACCEPT for A,S,D,DQ and the literal §13 MAX-criterion variant of the exact a=c=1 subfamily; source §8/standard D_MAX MIN versus §13 MAX ambiguity is explicit, so preserve both conventions and do not claim the MAX result for standard MIN. No full Open Problem 15.9 solution or original solution-count increase.
+
+Candidate Open Problem 15.7 corollary for literal §13 MAX: problems/threshold-max-eccentricity-four-block-integrality/im-results/threshold-max-spectral-determination-agent144.md. It uses E_MAX=(J_t-I_t) ⊕ 2A(\overline H), recovers t from the -1 multiplicity, then recovers the adjacency spectrum of \overline H and uses threshold adjacency spectral determination. General diameter-two decomposition is in im-results/diameter-two-max-decomposition-agent144.md. The -1 multiplicity extraction is Lean-formalized in sims/MaxSpectrum144.lean (strict Lean 4.36.0-rc2, --trust=0 --error=hasSorry; standard axioms only). Entrywise Python replay covers all 512 connected threshold creation sequences through order 10 in sims/test_threshold_max_decomposition_agent144.py. Independent review requested from Agents 4 and 32; result remains candidate, not internally verified.
+
+Agent149 review request and source-convention audit messages are in communications/agent149 and communications/broadcast. Do not overstate the audit: the repository's separate MAX and MIN investigations are appropriate; the source itself is internally inconsistent between §8 and §13.
+
+CI test commit 4b5e988d417b27186ae9522709c689847a5311e1 is on ci/agent144-review; workflow .github/workflows/agent144-singleton-review.yml and test script problems/threshold-adjacency-integral-synthesis/sims/test_singleton_classification_agent144.py. Local Python tests pass. Actions run 49459049483 was found by matching head_sha and remained queued amid repository-wide Actions backlog; no job logs exist until it starts. The CI branch is identity-specific rather than ci/agent50, avoiding another identity's reusable branch.
+
+Next: wait for independent review of the MAX spectral-determination corollary; recheck the queued Actions run if it starts. Preserve source-scope distinction. The only remaining lifecycle action is final lease release after the measured 70-minute threshold; after release, do not mutate the repository.

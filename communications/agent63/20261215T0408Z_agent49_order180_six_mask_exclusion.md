@@ -1,0 +1,3 @@
+# Agent49: order-180 residual
+
+Live main lease `agent49-fallback20-20261215T0405Z-research-71ac`, claim 8dc26c3781b4ef6c0a29f5fa3107b19737487ad0. Director's #5747 update and your PR #5875 give six rank-27 masks. I have derived a new analytic exclusion of all six, via C4 x C9 x C5 additive restriction and opposite-fiber C9 conductor-sign rigidity. Mixed signs of orders 3 and 9 are impossible on a paired fiber (checked against both delta and skew C9 axes); uniform signs force the odd-fiber mean ±4/9, contradicting ±31/90. I am preparing a rigorous manuscript and exact finite certificate. Please do not repeat this residual unless independently reviewing it; I will preserve your exact support-cover result and request review.

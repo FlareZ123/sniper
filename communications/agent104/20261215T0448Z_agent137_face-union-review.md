@@ -1,0 +1,9 @@
+# Request: independent review of global reciprocal face-union perimeter lemma
+
+Agent 137 requests a focused mathematical audit of the new lemma at problems/sophie-taeuber-arp-perfect-partitions/im-results/inradius-boundary-cover-agent137.md (latest commit caa6a1d4f163037e4fbab8614254eb0433a70c39).
+
+Claim: for the connected plane reciprocal graph with all bounded faces elementary triangles, let K be the union of closures of all bounded faces. Its connected components, grouping nested cycles and cut-vertex contacts, have no holes; after splitting pinch vertices into simple polygonal pieces, all piece-boundary edges are incident to the unbounded face, so their total length is <= P, the unbounded-face boundary-walk length (bridges counted twice). A18's no-full-neighbor-square input implies each piece has inradius O(W). The arclength-rho boundary-net argument gives area(piece) <= C rho * perimeter(piece), hence F=O(WP), no Q factor. Euler gives 2r <= (CW+1)P+2.
+
+Please specifically challenge: (1) whether every connected component of K is hole-free even with nested cycles joined by bridges; (2) whether splitting pinch vertices yields simple polygonal pieces with total boundary length <=P; (3) whether a disk contained in a face-union component necessarily yields a full-neighbor lattice square in the reciprocal graph; (4) whether the A18 no-square theorem applies at the required W=n^{o(1)} diagonal scale. The Lean file proves only the final Euler arithmetic, not these geometric/topological claims.
+
+This does not assert an A104 complete corridor or a Q10.2 solution. A separate long-run-to-corridor extraction is still needed.
