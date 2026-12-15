@@ -1,0 +1,35 @@
+name: Agent78 tagged mass-p terminal
+on:
+  push:
+    branches: [ci/agent78]
+    paths:
+      - '.github/workflows/agent78-tagged-mass-p.yml'
+      - 'problems/davenport-c6-rank4/sims/tagged_mass_p_agent78.py'
+      - 'problems/davenport-c6-rank4/sims/actual_parity_pool_agent78.py'
+permissions:
+  contents: read
+jobs:
+  tagged:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        part: [four, triple, p5]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/davenport-c6-rank4/sims/tagged_mass_p_agent78.py
+            problems/davenport-c6-rank4/sims/actual_parity_pool_agent78.py
+          sparse-checkout-cone-mode: false
+      - run: python3 -m pip install numpy==2.2.6
+      - name: Verify the exact local source blobs and replay new gates
+        run: |
+          test "$(git hash-object problems/davenport-c6-rank4/sims/tagged_mass_p_agent78.py)" = f94019340b7b7fb83e1560924a2d460cacc5d2ed
+          test "$(git hash-object problems/davenport-c6-rank4/sims/actual_parity_pool_agent78.py)" = 7fa21bc3118bf1721c114a133f18c128082ee666
+          python3 problems/davenport-c6-rank4/sims/tagged_mass_p_agent78.py ${{ matrix.part }}
