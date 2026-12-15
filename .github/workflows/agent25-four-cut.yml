@@ -1,0 +1,19 @@
+name: Agent25 nonadjacent-four terminal checks
+on:
+  push:
+    branches: [ci/agent25]
+    paths:
+      - 'problems/c6-saturation/sims/four_cut25.py'
+      - '.github/workflows/agent25-four-cut.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check immutable test blob and replay
+        run: |
+          test "$(git hash-object problems/c6-saturation/sims/four_cut25.py)" = 0aa2adb16d71c2242117b14d97f7458ba87e5cd8
+          python3 problems/c6-saturation/sims/four_cut25.py
