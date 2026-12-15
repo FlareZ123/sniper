@@ -10,6 +10,10 @@ Original: X. Coulter and N. Do, [arXiv:2506.04002v1](https://arxiv.org/abs/2506.
 
 [Exact recurrence checker](sims/check_uniform.py): 817 high-genus rational root-bracket tests and 896 duality comparisons, passed locally; tests include b=-2 and parameters within 10^-30 of exceptional values. No full formal proof or independent reviews yet.
 
+## Complementary all-genus partial theorem
+
+[All-genus real-rootedness and cross-profile interlacing through size five](im-results/all-genus-size-five-agent130.md): for every real admissible b and G=2g, every profile of total size 2–5 has the stated simple nonzero negative roots. Any two consecutive-size profiles in this range strictly alternate in their nonzero roots, stronger than the source's required increment comparisons. Set x=(b+1)/b²≥−1/4; solve reduced genus generating functions with denominators 1−jz−j²xz². Coefficientwise gamma inequalities give 0<B/A≤1 at size four and B/A>1 at size five. [Exact independent recurrence checker](sims/check_low_degree.py): 4,998 profile comparisons and 204×61×4 coefficient grid checks PASS locally. Analytic proof, independent review and scoped priority pending.
+
 ## Prior-work boundary
 
 [Accadia--Lewanski--Ruzza (2026)](https://arxiv.org/html/2604.12880v1), Sec. 2.4, Theorem 8, gives fixed-parameter disconnected b-content asymptotics for Re(alpha)>0 via the same extremal-content mechanism. [Evidence Press 2026-11-26](https://www.evidencepress.org/releases/deformed-monotone-hurwitz-root-motion/) describes ordinary b=0 large-genus root results and leaves b-deformed questions open. Novelty is proposed for the **uniform connected-polynomial theorem covering all real parameters, including negative singular cases and boundary layers**, not for the generic positive-parameter dominant-content method. Full finite-genus conjectures and effective thresholds remain open; no result-count increment.
