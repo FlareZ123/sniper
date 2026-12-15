@@ -20,7 +20,8 @@ The identities
 follow. Thus the original source gap is exactly `q-p=2e`; then `m-n=4s` and the midpoint relation follows with `V=(m+n)/2`. This is the prime-pair reconstruction condition, before additionally requiring p,q to be prime and their exact effective orders.
 
 The exact standard-library regression `sims/check_divisor_pair_source_congruence39.py` enumerates all positive factor pairs x<y of 2^(2e)-1 for 1≤e≤20 and checks both crossed reconstructions on every pair:
-- 594 factor pairs and 1,188 crossed reconstructions are checked;
+- 594 factor pairs across all e=1,...,20 (including even e) and 1,188 crossed reconstructions are checked; this is a deliberate superset of the source's odd-e domain;
+- even e cannot satisfy 2s≡t (mod e), since 2s−t is odd, so every relaxed survivor is automatically odd-e;
 - eight satisfy the relaxed s-congruence;
 - seven of those eight also satisfy the necessary midpoint congruence `v ≡ t (mod 2e)`;
 - only five satisfy the exact reconstructed gap `q-p=2e`;
