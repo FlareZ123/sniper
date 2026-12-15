@@ -1,0 +1,35 @@
+name: Agent 62 gauge-aware MAK certificates
+on:
+  push:
+    branches:
+      - ci/agent62
+    paths:
+      - 'problems/mahonian-positive-representations/sims/mak_gauge62.py'
+      - 'problems/mahonian-positive-representations/sims/MakGauge62.lean'
+      - '.github/workflows/agent62-mak-gauge.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: problems/mahonian-positive-representations/sims
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay all 188 and construct three literal certificates
+        run: |
+          set -o pipefail
+          python mak_gauge62.py --star --catalogue --check 5 --cert-key ecddbbbdebbaceedcdcccdcabadcbcbdac --cert-key cdbcddabdac9dddcdccbcdbbbbcdcccdab --cert-key dcccccaceac9cdecccdbccbabbccdcccbc | tee gauge62.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent62-gauge-results
+          path: problems/mahonian-positive-representations/sims/gauge62.log
