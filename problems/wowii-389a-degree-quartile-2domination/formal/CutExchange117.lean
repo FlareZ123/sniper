@@ -152,4 +152,10 @@ theorem tight_internal_one (d c : Nat)
   have hd3 : d = 3 := tight_cross_is_cubic d hd (by omega) heven_excluded
   omega
 
+theorem matching_good_edges (M badVertices goodEdges badEdges : Nat)
+    (hbad : badVertices <= 2 * M)
+    (hcover : badEdges <= badVertices)
+    (hpartition : goodEdges + badEdges = 4 * M) :
+    2 * M <= goodEdges := by omega
+
 end Exchange117
