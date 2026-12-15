@@ -7,6 +7,8 @@ on:
     paths:
       - 'problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakCount50.lean'
       - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_all_prefix_agent50.py'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/PellCount50.lean'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_pell_count_agent50.py'
       - '.github/workflows/agent50-scherbak-all-prefix.yml'
 permissions:
   contents: read
@@ -27,6 +29,8 @@ jobs:
         run: |
           python -m py_compile problems/scherbak-truncated-binomial-degeneracy/sims/check_all_prefix_agent50.py
           python problems/scherbak-truncated-binomial-degeneracy/sims/check_all_prefix_agent50.py --wronskian-max 60 --ratio-max 512
+      - name: Exact norm-equation and residue-class replay
+        run: python problems/scherbak-truncated-binomial-degeneracy/sims/check_pell_count_agent50.py --rmax 768 --nmax 512 --tmax 4000
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -36,4 +40,6 @@ jobs:
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
       - name: Strict kernel check of arithmetic lemmas
-        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakCount50.lean
+        run: |
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakCount50.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/scherbak-truncated-binomial-degeneracy/sims/PellCount50.lean
