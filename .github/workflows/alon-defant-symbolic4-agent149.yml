@@ -1,0 +1,21 @@
+name: Agent149 symbolic four-dimensional weighted grid verifier
+on:
+  push:
+    branches: [ci/agent149]
+    paths:
+      - 'problems/alon-defant-multipartite-irredundance/sims/symbolic_residual4_agent149.cpp'
+      - '.github/workflows/alon-defant-symbolic4-agent149.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact verifier
+        run: g++ -O3 -std=c++17 -Wall -Wextra problems/alon-defant-multipartite-irredundance/sims/symbolic_residual4_agent149.cpp -o /tmp/symbolic4
+      - name: Exhaust all symbolic states and validate census
+        shell: bash
+        run: |
+          set -o pipefail
+          /tmp/symbolic4 | tee /tmp/symbolic4.log
+          grep -Fx 'PASS states=740 regimes=59940 expansions=59940 alpha_checks=174 critical=140 social_sets=4375 assignments=0 canonical_maps=353623' /tmp/symbolic4.log
