@@ -5,6 +5,7 @@ on:
     paths:
       - 'problems/davenport-c6-rank4/sims/Puncture*132.lean'
       - 'problems/davenport-c6-rank4/sims/cert132.py'
+      - 'problems/davenport-c6-rank4/sims/pencil132.py'
       - '.github/workflows/agent132-puncture.yml'
 permissions:
   contents: read
@@ -35,7 +36,12 @@ jobs:
               'PunctureDual132': ['word_mem','annihilates_poly','check_sound','fourthDifferenceCheck','fourthDifferenceImpossible'],
               'PunctureSparse132': ['rowAt_holds','sparseCheck_sound'],
               'PunctureBridge132': ['literal_rows_hold','canonical_endpoint_rows','canonical_endpoint_not_rejected'],
-              'PunctureSample132': ['sample_zero_rejection']
+              'PunctureSample132': ['sample_zero_rejection'],
+              'PunctureLinear132': ['coefficient_rep','terms_dot','ofRow_satisfies'],
+              'PunctureAffine132': ['affine_sound','project_holds','residualCheck_sound','affine_residual_sound'],
+              'PunctureCenter132': ['mon_curvature','poly_curvature','allVecs_contains','checkPlan_sound','checkPencil_sound'],
+              'PuncturePencilBridge132': ['replacement_sum','actual_label_center','actual_reflection','canonical_endpoint_in_pencil'],
+              'PunctureCodes132': ['decode_encodeV','codeMatrix_eq','selected_code_holds','matrixEq_eq','canonical_endpoint_in_cached_pencil']
           }
           def build(mod):
               if mod in done:
@@ -60,8 +66,9 @@ jobs:
                   assert re.search(r"'[^']*\." + re.escape(thm) + r"' (?:depends on axioms:|does not depend on any axioms)", proc.stdout), (mod,thm)
               done.add(mod)
           build('PunctureSample132')
+          build('PunctureCodes132')
           assert set(required) <= done
-          print('PASS: literal Family B endpoint duals and 11 named new axiom audits')
+          print('PASS: literal endpoint bridge, dual and compressed-pencil checker axiom audits')
           PY
       - name: Generate and verify all endpoint duals on two aligned sample fibers
         working-directory: problems/davenport-c6-rank4/sims
@@ -75,4 +82,23 @@ jobs:
               d=json.load(open(f'/tmp/duals{n}.jsonl'))
               assert d['allowed']==[1] and len(d['rejected'])==624
           print('PASS: 1248 exact independently checked duals')
+          PY
+      - name: Generate and kernel-check complete sample endpoint domains
+        working-directory: problems/davenport-c6-rank4/sims
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$PWD"
+          for case in 0 13 2; do
+            python3 pencil132.py puncture47-aligned-labels.txt --case "$case" --g 0 --cross-check --output PuncturePencilSample132.lean
+            lean --trust=0 PuncturePencilSample132.lean | tee "/tmp/pencil-$case.log"
+          done
+          python3 - <<'PY'
+          import pathlib,re
+          for case in (0,13,2):
+              s=pathlib.Path(f'/tmp/pencil-{case}.log').read_text()
+              for ax in re.findall(r'depends on axioms: \[([^\]]*)\]',s,re.S):
+                  assert {x.strip() for x in ax.split(',') if x.strip()} <= {'propext','Quot.sound','Classical.choice'}, ax
+              for thm in ('actual_codes','cached_matrix','actual_whole_fiber','sample_endpoint_mem'):
+                  assert re.search(r"'[^']*\."+thm+r"' (?:depends on axioms:|does not depend on any axioms)",s), (case,thm)
+          print('PASS: whole-fiber domain certificates on three aligned examples')
           PY
