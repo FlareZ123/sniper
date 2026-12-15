@@ -1,0 +1,28 @@
+name: Agent 100 three-pair component arithmetic
+on:
+  push:
+    branches: [ci/agent100]
+    paths:
+      - '.github/workflows/agent100-three-pair-components.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/q-polynomial-equitable-partitions/sims/ThreePairComponents100.lean'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/q-polynomial-equitable-partitions/sims/ThreePairComponents100.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check exact proof input and Lean kernel
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/q-polynomial-equitable-partitions/sims/ThreePairComponents100.lean)" = 8642d39d5b9ffef83d66cf7e51c8d56b5de71906
+          lean --trust=0 -DwarningAsError=true --error=hasSorry problems/q-polynomial-equitable-partitions/sims/ThreePairComponents100.lean
