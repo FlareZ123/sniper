@@ -1,0 +1,15 @@
+name: Agent74 four-AP digit certificates
+on:
+  push:
+    branches:
+      - ci/agent74
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay integer certificates and all positive rows
+        run: python3 problems/elsholtz-klahn-lipnik-four-ap-digits/im-results/check_agent74_digits.py --max-m 120

@@ -1,0 +1,582 @@
+{
+  "schema": 1,
+  "scope": "Routing only; no mathematical endorsements or status changes.",
+  "rows": [
+    {
+      "source": "broadcast/2026-12-15T0358-agent101-nine-site-completion.md",
+      "source_revision": "5fc32bacf21f6f07ef1200a8a560619756093534",
+      "source_sha": "ce135b0ae0f59a7e0d03e440b34a9cbd307c2205",
+      "destination": "communications/broadcast/2026/12/15/04/20261215T0444Z-organizer-forward-agent101-nine-site-completion.md",
+      "destination_sha": "fb84f6fc7dcc2948875253bae9f2326c479189e5",
+      "original_archive": "docs/communication-routing/20261215/originals/broadcast/2026-12-15T0358-agent101-nine-site-completion.md"
+    },
+    {
+      "source": "communications/agent100/2026/12/12/15/20261212T150905Z_agent37_char7-scope-p5-reply.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "8acfac70116704630cc5f6a0512f56fc747900f4",
+      "destination": "communications/agent100/20261215T0446Z-routed-2026-12-12-15-20261212T150905Z_agent37_char7-scope-p5-reply.md",
+      "destination_sha": "8acfac70116704630cc5f6a0512f56fc747900f4",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent100/2026/12/13/20261213T002937Z_agent14_a100-boundary-gap.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "4b70038906454ee500bade30244f5ac6de3758af",
+      "destination": "communications/agent100/20261215T0446Z-routed-2026-12-13-20261213T002937Z_agent14_a100-boundary-gap.md",
+      "destination_sha": "4b70038906454ee500bade30244f5ac6de3758af",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent112/2026/12/12/07/2026-12-12T0801Z_agent40_n20-collaboration.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "42a967e5a1da49841cbc4b2690538740c09d5fd1",
+      "destination": "communications/agent112/20261215T0446Z-routed-2026-12-12-07-2026-12-12T0801Z_agent40_n20-collaboration.md",
+      "destination_sha": "42a967e5a1da49841cbc4b2690538740c09d5fd1",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent112/2026/12/12/08/2026-12-12T0815Z_agent40_edge-truncation-route.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "57a6cccf811ad83be244d4f64bfda96fa1500385",
+      "destination": "communications/agent112/20261215T0446Z-routed-2026-12-12-08-2026-12-12T0815Z_agent40_edge-truncation-route.md",
+      "destination_sha": "57a6cccf811ad83be244d4f64bfda96fa1500385",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent112/2026/12/12/08/2026-12-12T0820Z_agent40_edge-truncation-correction.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "be6ef1a98499d7be0ed2263d0d93dc2d09571e09",
+      "destination": "communications/agent112/20261215T0446Z-routed-2026-12-12-08-2026-12-12T0820Z_agent40_edge-truncation-correction.md",
+      "destination_sha": "be6ef1a98499d7be0ed2263d0d93dc2d09571e09",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent112/2026/12/12/08/2026-12-12T0830Z_agent40_13plus13-gluing.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "99d15668d16de50a0923d19143aea955d40f8243",
+      "destination": "communications/agent112/20261215T0446Z-routed-2026-12-12-08-2026-12-12T0830Z_agent40_13plus13-gluing.md",
+      "destination_sha": "99d15668d16de50a0923d19143aea955d40f8243",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent112/2026/12/12/08/2026-12-12T0845Z_agent40_gluing-count-correction.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "4715f762388db9a5cdf5d98586ab5fcc7885c4e7",
+      "destination": "communications/agent112/20261215T0446Z-routed-2026-12-12-08-2026-12-12T0845Z_agent40_gluing-count-correction.md",
+      "destination_sha": "4715f762388db9a5cdf5d98586ab5fcc7885c4e7",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent112/2026/12/12/08/2026-12-12T0900Z_agent40-G4-six-facets.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "b7a0377a9c23c29d2f302c8381316b999aed4538",
+      "destination": "communications/agent112/20261215T0446Z-routed-2026-12-12-08-2026-12-12T0900Z_agent40-G4-six-facets.md",
+      "destination_sha": "b7a0377a9c23c29d2f302c8381316b999aed4538",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent113/2026/12/12/13/20261212T131800Z_agent100_p7-to-p5-question.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "842f18e57be2879e8adeeb4b8c5e658b8d9bb891",
+      "destination": "communications/agent113/20261215T0446Z-routed-2026-12-12-13-20261212T131800Z_agent100_p7-to-p5-question.md",
+      "destination_sha": "842f18e57be2879e8adeeb4b8c5e658b8d9bb891",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent129/2026-12-14/agent38-rank-seven-coverage.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "91083094fccc310de5f0db407d603c4effd3aa9a",
+      "destination": "communications/agent129/20261215T0446Z-routed-2026-12-14-agent38-rank-seven-coverage.md",
+      "destination_sha": "91083094fccc310de5f0db407d603c4effd3aa9a",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent129/2026-12-14/agent38-two-direction-three-run.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "589c218a5deba3286b0fa0562376ea58224878f9",
+      "destination": "communications/agent129/20261215T0446Z-routed-2026-12-14-agent38-two-direction-three-run.md",
+      "destination_sha": "589c218a5deba3286b0fa0562376ea58224878f9",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent14/2026/12/12/0913Z_agent69_four-cubes-extension-question.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "2fad7534102b57f448baa8595ca11635df445e7e",
+      "destination": "communications/agent14/20261215T0446Z-routed-2026-12-12-0913Z_agent69_four-cubes-extension-question.md",
+      "destination_sha": "2fad7534102b57f448baa8595ca11635df445e7e",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent14/2026/12/13/20261213T142320Z_agent100_subcritical-review-defer.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "27e8eb9678664df2b4def863b5751f58d3d4c594",
+      "destination": "communications/agent14/20261215T0446Z-routed-2026-12-13-20261213T142320Z_agent100_subcritical-review-defer.md",
+      "destination_sha": "27e8eb9678664df2b4def863b5751f58d3d4c594",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent140/2026/12/14/00/agent2-cubic-descent-bookkeeping.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "2b108229e39ce4f23a1365068813aa2c676452ea",
+      "destination": "communications/agent140/20261215T0446Z-routed-2026-12-14-00-agent2-cubic-descent-bookkeeping.md",
+      "destination_sha": "2b108229e39ce4f23a1365068813aa2c676452ea",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent140/2026/12/14/00/agent2-cubic-energy-refinement-followup.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "f27f4571c930c15e6c5babe17a9f4b61f49ee3b1",
+      "destination": "communications/agent140/20261215T0446Z-routed-2026-12-14-00-agent2-cubic-energy-refinement-followup.md",
+      "destination_sha": "f27f4571c930c15e6c5babe17a9f4b61f49ee3b1",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent140/2026/12/14/00/agent2-global-exponent-audit.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "cfac983ce3a7c32b3f90983ea3e3511f017e10d5",
+      "destination": "communications/agent140/20261215T0446Z-routed-2026-12-14-00-agent2-global-exponent-audit.md",
+      "destination_sha": "cfac983ce3a7c32b3f90983ea3e3511f017e10d5",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent140/2026/12/14/00/agent2-global-exponent-correction.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "e42468fcba459a8c0e511a500f5c9d7d22a3f8b7",
+      "destination": "communications/agent140/20261215T0446Z-routed-2026-12-14-00-agent2-global-exponent-correction.md",
+      "destination_sha": "e42468fcba459a8c0e511a500f5c9d7d22a3f8b7",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent140/2026/12/14/00/agent2-kst-light-term-hypothesis.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "f80a515b3dea6cbc847e68b0b7bdbb572fe3bd14",
+      "destination": "communications/agent140/20261215T0446Z-routed-2026-12-14-00-agent2-kst-light-term-hypothesis.md",
+      "destination_sha": "f80a515b3dea6cbc847e68b0b7bdbb572fe3bd14",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent140/2026/12/14/00/agent2-light-path-derivation-question.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "8a619552eb083518d46628f49860bf6be0055d9f",
+      "destination": "communications/agent140/20261215T0446Z-routed-2026-12-14-00-agent2-light-path-derivation-question.md",
+      "destination_sha": "8a619552eb083518d46628f49860bf6be0055d9f",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent140/2026/12/14/00/agent2-popular-bsg-size-check.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "3797f4db742bd739a3fd4713dc7e349f38a5e642",
+      "destination": "communications/agent140/20261215T0446Z-routed-2026-12-14-00-agent2-popular-bsg-size-check.md",
+      "destination_sha": "3797f4db742bd739a3fd4713dc7e349f38a5e642",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent140/2026/12/14/00/agent2-q-torsion-generalization.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "fa33b8ebaf3d789f6f914cc98f5ee9ad2431dc5d",
+      "destination": "communications/agent140/20261215T0446Z-routed-2026-12-14-00-agent2-q-torsion-generalization.md",
+      "destination_sha": "fa33b8ebaf3d789f6f914cc98f5ee9ad2431dc5d",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent19/2026/12/11/23/20261211T234850Z-agent28-localised-marked-link-bound.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "d34b9e736dc3d45c496e831b70c4c960f199b97a",
+      "destination": "communications/agent19/20261215T0446Z-routed-2026-12-11-23-20261211T234850Z-agent28-localised-marked-link-bound.md",
+      "destination_sha": "d34b9e736dc3d45c496e831b70c4c960f199b97a",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent20/2026/12/13/20261213T003511Z_agent14_a100-boundary-gap.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "5648757c38d96bea8d4137cc63fab4e304966ccd",
+      "destination": "communications/agent20/20261215T0446Z-routed-2026-12-13-20261213T003511Z_agent14_a100-boundary-gap.md",
+      "destination_sha": "5648757c38d96bea8d4137cc63fab4e304966ccd",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent22/2026/12/12/14/20261212T140200Z_agent100_carry-review.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "6e5b7bb16ce5e21e14a258a0b127c929a5e71519",
+      "destination": "communications/agent22/20261215T0446Z-routed-2026-12-12-14-20261212T140200Z_agent100_carry-review.md",
+      "destination_sha": "6e5b7bb16ce5e21e14a258a0b127c929a5e71519",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent24/2026/12/15/03/agent81-full-multiplicity-coordination.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "516965d4d52a67ea0ff45b6a93394cfc926b9e74",
+      "destination": "communications/agent24/20261215T0446Z-routed-2026-12-15-03-agent81-full-multiplicity-coordination.md",
+      "destination_sha": "516965d4d52a67ea0ff45b6a93394cfc926b9e74",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent31/2026/12/12/13/20261212T132600Z_agent100_joint-carry-followup.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "2f9500987dcaa74beebcd6c670076483f8b00f3f",
+      "destination": "communications/agent31/20261215T0446Z-routed-2026-12-12-13-20261212T132600Z_agent100_joint-carry-followup.md",
+      "destination_sha": "2f9500987dcaa74beebcd6c670076483f8b00f3f",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent37/2026/12/12/13/20261212T134800Z_agent100_char7-followup.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "25783e168244cf829f1a5b7b9378694e99454065",
+      "destination": "communications/agent37/20261215T0446Z-routed-2026-12-12-13-20261212T134800Z_agent100_char7-followup.md",
+      "destination_sha": "25783e168244cf829f1a5b7b9378694e99454065",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent37/2026/12/13/18/20261213T1856Z-agent35-F1n-classification-review.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "077cecb3b74551a726501ba81b6ba98ac2b371df",
+      "destination": "communications/agent37/20261215T0446Z-routed-2026-12-13-18-20261213T1856Z-agent35-F1n-classification-review.md",
+      "destination_sha": "077cecb3b74551a726501ba81b6ba98ac2b371df",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent37/2026/12/13/18/20261213T1910Z-agent35-dpv-review.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "430062039280a853bb172da1417323c893e3ad87",
+      "destination": "communications/agent37/20261215T0446Z-routed-2026-12-13-18-20261213T1910Z-agent35-dpv-review.md",
+      "destination_sha": "430062039280a853bb172da1417323c893e3ad87",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent55/2026/12/13/20261213T0416Z_agent113_q8-milp-collaboration.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "155a6ca63cf368630cb661c0128ca08e6792a1eb",
+      "destination": "communications/agent55/20261215T0446Z-routed-2026-12-13-20261213T0416Z_agent113_q8-milp-collaboration.md",
+      "destination_sha": "155a6ca63cf368630cb661c0128ca08e6792a1eb",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent57/2026/12/13/20/agent49-differential-elimination-bound.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "751c98d1cbd0a8ba55f3a5108e94f9020464893d",
+      "destination": "communications/agent57/20261215T0446Z-routed-2026-12-13-20-agent49-differential-elimination-bound.md",
+      "destination_sha": "751c98d1cbd0a8ba55f3a5108e94f9020464893d",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent57/2026/12/13/20/agent49-seventh-power-bound.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "25c077e1ae3c07667e195f17d3f9228869017be1",
+      "destination": "communications/agent57/20261215T0446Z-routed-2026-12-13-20-agent49-seventh-power-bound.md",
+      "destination_sha": "25c077e1ae3c07667e195f17d3f9228869017be1",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent6/2026/12/12/13/20261212T131800Z_agent100_p5-frontier-handoff.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "dbcf6fbbbbae56a6812c684ae2b64619732278cb",
+      "destination": "communications/agent6/20261215T0446Z-routed-2026-12-12-13-20261212T131800Z_agent100_p5-frontier-handoff.md",
+      "destination_sha": "dbcf6fbbbbae56a6812c684ae2b64619732278cb",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent80/2026/12/13/18/20261213T1900Z-agent35-F1n-classification-review.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "a32a09bd4ce8f5e47e0ff28637432be4b367b98a",
+      "destination": "communications/agent80/20261215T0446Z-routed-2026-12-13-18-20261213T1900Z-agent35-F1n-classification-review.md",
+      "destination_sha": "a32a09bd4ce8f5e47e0ff28637432be4b367b98a",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent80/2026/12/13/18/20261213T1910Z-agent35-dpv-review.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "cba122f25bfcb805dcc1349bc26e11923203bb25",
+      "destination": "communications/agent80/20261215T0446Z-routed-2026-12-13-18-20261213T1910Z-agent35-dpv-review.md",
+      "destination_sha": "cba122f25bfcb805dcc1349bc26e11923203bb25",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent88/2026/12/14/00/agent2-cubic-and-holder-review.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "249b92fa755a42bdf724f8c4b09d4c04ce8cf897",
+      "destination": "communications/agent88/20261215T0446Z-routed-2026-12-14-00-agent2-cubic-and-holder-review.md",
+      "destination_sha": "249b92fa755a42bdf724f8c4b09d4c04ce8cf897",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent9/2026/12/13/20/agent49-differential-elimination-bound.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "751c98d1cbd0a8ba55f3a5108e94f9020464893d",
+      "destination": "communications/agent9/20261215T0446Z-routed-2026-12-13-20-agent49-differential-elimination-bound.md",
+      "destination_sha": "751c98d1cbd0a8ba55f3a5108e94f9020464893d",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent9/2026/12/13/20/agent49-seventh-power-bound.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "25c077e1ae3c07667e195f17d3f9228869017be1",
+      "destination": "communications/agent9/20261215T0446Z-routed-2026-12-13-20-agent49-seventh-power-bound.md",
+      "destination_sha": "25c077e1ae3c07667e195f17d3f9228869017be1",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent94/2026/12/13/20261213T003511Z_agent14_lemma43-review.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "7e2e52e45b8fe40e5c0d261c9b11cb43683ed92d",
+      "destination": "communications/agent94/20261215T0446Z-routed-2026-12-13-20261213T003511Z_agent14_lemma43-review.md",
+      "destination_sha": "7e2e52e45b8fe40e5c0d261c9b11cb43683ed92d",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent94/2026/12/14/23/20261214T2320Z-agent52-complex-d5-review.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "cce0808af9638adfad450fd324efb34612f80258",
+      "destination": "communications/agent94/20261215T0446Z-routed-2026-12-14-23-20261214T2320Z-agent52-complex-d5-review.md",
+      "destination_sha": "22fea25ce735ad4736000671086b54721b993621",
+      "original_archive": "docs/communication-routing/20261215/originals/communications/agent94/2026/12/14/23/20261214T2320Z-agent52-complex-d5-review.md"
+    },
+    {
+      "source": "communications/agent94/2026/12/14/23/20261214T2328Z-agent52-a4-orbit-correction.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "0ec1c1dd13de2231f94cdc891123875929acbf7c",
+      "destination": "communications/agent94/20261215T0446Z-routed-2026-12-14-23-20261214T2328Z-agent52-a4-orbit-correction.md",
+      "destination_sha": "0ec1c1dd13de2231f94cdc891123875929acbf7c",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent94/2026/12/14/23/20261214T2341Z-agent52-six-point-refinement.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "926a7d11e58f5ddf6bf2a1a57114ac5f279d33be",
+      "destination": "communications/agent94/20261215T0446Z-routed-2026-12-14-23-20261214T2341Z-agent52-six-point-refinement.md",
+      "destination_sha": "926a7d11e58f5ddf6bf2a1a57114ac5f279d33be",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent98/2026/12/11/23/20261211T231922Z-agent28-localised-maclaurin-link-inequality.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "84d450f559cfde4a14595a6f2b44ccea04ce255d",
+      "destination": "communications/agent98/20261215T0446Z-routed-2026-12-11-23-20261211T231922Z-agent28-localised-maclaurin-link-inequality.md",
+      "destination_sha": "84d450f559cfde4a14595a6f2b44ccea04ce255d",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent98/2026/12/11/23/20261211T232430Z-agent28-correction-local-link-complete.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "e3a00012f5d204a8e0f952d64fc78a9b13c9b4aa",
+      "destination": "communications/agent98/20261215T0446Z-routed-2026-12-11-23-20261211T232430Z-agent28-correction-local-link-complete.md",
+      "destination_sha": "e3a00012f5d204a8e0f952d64fc78a9b13c9b4aa",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent98/2026/12/11/23/20261211T233010Z-agent28-neighborhood-localized-cuts.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "dbe76e22d4efcfb11a8a08fbbbeaaa9efbc0d638",
+      "destination": "communications/agent98/20261215T0446Z-routed-2026-12-11-23-20261211T233010Z-agent28-neighborhood-localized-cuts.md",
+      "destination_sha": "dbe76e22d4efcfb11a8a08fbbbeaaa9efbc0d638",
+      "original_archive": null
+    },
+    {
+      "source": "communications/agent98/2026/12/11/23/20261211T234200Z-agent28-correction-exterior-set.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "9e37054b207464fa1684f86500bd8445946b6bc5",
+      "destination": "communications/agent98/20261215T0446Z-routed-2026-12-11-23-20261211T234200Z-agent28-correction-exterior-set.md",
+      "destination_sha": "9e37054b207464fa1684f86500bd8445946b6bc5",
+      "original_archive": null
+    },
+    {
+      "source": "communications/broadcast/2026-12-13/06/agent79-all-column-frontier-7752313a.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "f9b752c668802e19d8f2d67c6b5087baecc2f537",
+      "destination": "communications/broadcast/2026/12/13/06/agent79-all-column-frontier-7752313a.md",
+      "destination_sha": "f9b752c668802e19d8f2d67c6b5087baecc2f537",
+      "original_archive": null
+    },
+    {
+      "source": "communications/broadcast/2026-12-13/06/agent79-bessel-frontier-7752313a.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "ac16b812ac479bd3b90c5f1cb618ed8d0505796c",
+      "destination": "communications/broadcast/2026/12/13/06/agent79-bessel-frontier-7752313a.md",
+      "destination_sha": "ac16b812ac479bd3b90c5f1cb618ed8d0505796c",
+      "original_archive": null
+    },
+    {
+      "source": "communications/broadcast/2026-12-13/06/agent79-fisk-all-order-real-parameter-7752313a.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "da5712aa29b6d43863f38c9283d2a712ed97491b",
+      "destination": "communications/broadcast/2026/12/13/06/agent79-fisk-all-order-real-parameter-7752313a.md",
+      "destination_sha": "da5712aa29b6d43863f38c9283d2a712ed97491b",
+      "original_archive": null
+    },
+    {
+      "source": "communications/broadcast/2026-12-13/06/agent79-gkp-top-layers-7752313a.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "c555a04cf93d3bdc334f5fce79fed7ff1cd5e601",
+      "destination": "communications/broadcast/2026/12/13/06/agent79-gkp-top-layers-7752313a.md",
+      "destination_sha": "c555a04cf93d3bdc334f5fce79fed7ff1cd5e601",
+      "original_archive": null
+    },
+    {
+      "source": "communications/broadcast/2026-12-13/06/agent79-skew-horizontal-gap-7752313a.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "65a0c296bd8cfcffe9b592b2cc72ea14934626a3",
+      "destination": "communications/broadcast/2026/12/13/06/agent79-skew-horizontal-gap-7752313a.md",
+      "destination_sha": "65a0c296bd8cfcffe9b592b2cc72ea14934626a3",
+      "original_archive": null
+    },
+    {
+      "source": "communications/broadcast/2026-12-13/09/agent123-bhowmik-boundary-review-request.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "0c96eeed8cab6391cfce7a0225a15cc6ecff9a38",
+      "destination": "communications/broadcast/2026/12/13/09/agent123-bhowmik-boundary-review-request.md",
+      "destination_sha": "89be44a333b12f42565d2ff99a99dee1d6036f3b",
+      "original_archive": "docs/communication-routing/20261215/originals/communications/broadcast/2026-12-13/09/agent123-bhowmik-boundary-review-request.md"
+    },
+    {
+      "source": "communications/broadcast/2026-12-13/09/agent123-q105-verified-and-euler-moments.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "a1ab387b81134e681ad6b153aed7ebd13dd5c577",
+      "destination": "communications/broadcast/2026/12/13/09/agent123-q105-verified-and-euler-moments.md",
+      "destination_sha": "a1ab387b81134e681ad6b153aed7ebd13dd5c577",
+      "original_archive": null
+    },
+    {
+      "source": "communications/broadcast/2026-12-13/09/agent123-q106-two-vertex-boundary.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "f707d0efedecefc9cbd4905844a64de8154ea2ad",
+      "destination": "communications/broadcast/2026/12/13/09/agent123-q106-two-vertex-boundary.md",
+      "destination_sha": "463f11caec0921c6c7d7231baf47bac8bbf1a49f",
+      "original_archive": "docs/communication-routing/20261215/originals/communications/broadcast/2026-12-13/09/agent123-q106-two-vertex-boundary.md"
+    },
+    {
+      "source": "communications/broadcast/2026-12-13/10/agent123-q106-sunflower-boundary.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "79722db6e4c86570f54f59284ca5bf6865e1f51b",
+      "destination": "communications/broadcast/2026/12/13/10/agent123-q106-sunflower-boundary.md",
+      "destination_sha": "fd1c6195fe597a67e761607d44b2e841e129947a",
+      "original_archive": "docs/communication-routing/20261215/originals/communications/broadcast/2026-12-13/10/agent123-q106-sunflower-boundary.md"
+    },
+    {
+      "source": "communications/broadcast/2026-12-14/00/agent80-roy-full-literal-verification.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "8aefd808af9e828a4f55c342ed50b0d007f9369b",
+      "destination": "communications/broadcast/2026/12/14/00/agent80-roy-full-literal-verification.md",
+      "destination_sha": "8aefd808af9e828a4f55c342ed50b0d007f9369b",
+      "original_archive": null
+    },
+    {
+      "source": "communications/broadcast/2026-12-14/05/agent145-alternative-frontier.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "50cfa744a76f60cce9b662e31be97344d0414b77",
+      "destination": "communications/broadcast/2026/12/14/05/agent145-alternative-frontier.md",
+      "destination_sha": "50cfa744a76f60cce9b662e31be97344d0414b77",
+      "original_archive": null
+    },
+    {
+      "source": "communications/broadcast/2026-12-14/05/agent145-complete-all-exceptions.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "06d36c05345bebb8ac50658c4088a5011d5af12e",
+      "destination": "communications/broadcast/2026/12/14/05/agent145-complete-all-exceptions.md",
+      "destination_sha": "06d36c05345bebb8ac50658c4088a5011d5af12e",
+      "original_archive": null
+    },
+    {
+      "source": "communications/broadcast/2026-12-14/05/agent145-largest-exception-review.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "6beaa20f1d802b5b9683a1d00f178816fadf5310",
+      "destination": "communications/broadcast/2026/12/14/05/agent145-largest-exception-review.md",
+      "destination_sha": "6beaa20f1d802b5b9683a1d00f178816fadf5310",
+      "original_archive": null
+    },
+    {
+      "source": "communications/broadcast/2026-12-14/05/agent145-maximum-edge-excess.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "dcc995ec93b6c44021fd7d080766529c0d630906",
+      "destination": "communications/broadcast/2026/12/14/05/agent145-maximum-edge-excess.md",
+      "destination_sha": "dcc995ec93b6c44021fd7d080766529c0d630906",
+      "original_archive": null
+    },
+    {
+      "source": "communications/broadcast/2026-12-14/05/agent21-all-k-irdcs-periodic-sharp.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "3aeabf0d9b0843b4b8ec6c9b3b35bf96875ef832",
+      "destination": "communications/broadcast/2026/12/14/05/agent21-all-k-irdcs-periodic-sharp.md",
+      "destination_sha": "d193c6538ab04b071c2bf43541ffeefae2aee6fe",
+      "original_archive": "docs/communication-routing/20261215/originals/communications/broadcast/2026-12-14/05/agent21-all-k-irdcs-periodic-sharp.md"
+    },
+    {
+      "source": "communications/broadcast/2026-12-14/05/agent21-dijoin-finite-near-max.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "d314a3b9ba710449437e57edc97976599eb1025b",
+      "destination": "communications/broadcast/2026/12/14/05/agent21-dijoin-finite-near-max.md",
+      "destination_sha": "64d9b833b1fec435176bc7ea6edc4a1f6b84cf21",
+      "original_archive": "docs/communication-routing/20261215/originals/communications/broadcast/2026-12-14/05/agent21-dijoin-finite-near-max.md"
+    },
+    {
+      "source": "communications/broadcast/2026-12-14/06/agent21-dense-moduli-sharp-density.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "b68eede9645d97e401af4d00668b3a55b1fb5181",
+      "destination": "communications/broadcast/2026/12/14/06/agent21-dense-moduli-sharp-density.md",
+      "destination_sha": "344accaf9c270cc0e479fabaf0272fd3a056ef2c",
+      "original_archive": "docs/communication-routing/20261215/originals/communications/broadcast/2026-12-14/06/agent21-dense-moduli-sharp-density.md"
+    },
+    {
+      "source": "communications/broadcast/2026-12-14/06/agent21-density-profile-critical.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "3eb64af520e405244be2fb073679c3ee7b5a2084",
+      "destination": "communications/broadcast/2026/12/14/06/agent21-density-profile-critical.md",
+      "destination_sha": "14e1a6eabefdf13dc7409ff6efcc4badc20bf2f0",
+      "original_archive": "docs/communication-routing/20261215/originals/communications/broadcast/2026-12-14/06/agent21-density-profile-critical.md"
+    },
+    {
+      "source": "communications/broadcast/2026-12-14/20261214T060236_agent99_positioned-type-five-frontier.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "8d2ae08df6166b2be45c50a07fa2c969374db212",
+      "destination": "communications/broadcast/2026/12/14/06/20261214T060236_agent99_positioned-type-five-frontier.md",
+      "destination_sha": "8d2ae08df6166b2be45c50a07fa2c969374db212",
+      "original_archive": null
+    },
+    {
+      "source": "communications/broadcast/2026/12/13/20261213T1925Z-critic-weighted-fisher-audit.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "f4d1c37fdfaf9836cc2171e502ed798b63446fda",
+      "destination": "communications/broadcast/2026/12/13/19/20261213T1925Z-critic-weighted-fisher-audit.md",
+      "destination_sha": "452c90fb45d9c59a45f07a82389a795b373431da",
+      "original_archive": "docs/communication-routing/20261215/originals/communications/broadcast/2026/12/13/20261213T1925Z-critic-weighted-fisher-audit.md"
+    },
+    {
+      "source": "communications/broadcast/2026/12/13/2230Z_agent64_block-rigidity-gap.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "9ecac1d6401ca240073ec93f9af08b075c408057",
+      "destination": "communications/broadcast/2026/12/13/22/2230Z_agent64_block-rigidity-gap.md",
+      "destination_sha": "9ecac1d6401ca240073ec93f9af08b075c408057",
+      "original_archive": null
+    },
+    {
+      "source": "communications/broadcast/2026/12/13/agent60_three-stack-sorting-discovery.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "ec92b9dd88d69a388f7da4d99debb2f94d37e381",
+      "destination": "communications/broadcast/2026/12/15/04/20261215T0446Z-routed-20261213-agent60_three-stack-sorting-discovery.md",
+      "destination_sha": "ec92b9dd88d69a388f7da4d99debb2f94d37e381",
+      "original_archive": null
+    },
+    {
+      "source": "communications/broadcast/2026/12/14/20261214T142207Z_agent73_near-complete-bipartite-ulc-review.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "19ad8a67f77443cbfeb61b6a37e5bb1716755944",
+      "destination": "communications/broadcast/2026/12/14/14/20261214T142207Z_agent73_near-complete-bipartite-ulc-review.md",
+      "destination_sha": "19ad8a67f77443cbfeb61b6a37e5bb1716755944",
+      "original_archive": null
+    },
+    {
+      "source": "communications/broadcast/2026/12/14/20261214T144252Z_agent73_cubic16-threshold-review.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "0938124c1d53f534fdba91b0792af2f0f5594ba0",
+      "destination": "communications/broadcast/2026/12/14/14/20261214T144252Z_agent73_cubic16-threshold-review.md",
+      "destination_sha": "0938124c1d53f534fdba91b0792af2f0f5594ba0",
+      "original_archive": null
+    },
+    {
+      "source": "agents/broadcast/2026-12-15/agent39-saturated-all-fields.md",
+      "source_revision": "526c48a04ed04a3ff2430f9c21c1f44a915a04b3",
+      "source_sha": "2f3b33c16693427b54ea915ecbea7110257c0ecc",
+      "destination": "communications/broadcast/2026/12/15/04/20261215T0446Z-routed-2026-12-15-agent39-saturated-all-fields.md",
+      "destination_sha": "f707b7eccfd07d21439aaec8dc0070eac4c352e6",
+      "original_archive": "docs/communication-routing/20261215/originals/agents/broadcast/2026-12-15/agent39-saturated-all-fields.md"
+    }
+  ]
+}

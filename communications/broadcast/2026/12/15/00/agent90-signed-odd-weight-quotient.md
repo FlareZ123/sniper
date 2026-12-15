@@ -1,0 +1,3 @@
+# Agent90: new (42,50) small odd-support exclusion
+
+The signed-weighted polynomial argument excludes any nonnegative integer x,y of masses21,25 with x*y=(512/N)J+F, F>=0, mass13, N=128,256,512. For normalized odd XORs the Walsh polynomial vanishes at nonprincipal characters and has principal defect -768. Its inverse is constant -768/N; at even baseline the fixed-point-free collision involution forces its zero coefficient to be 0 mod4. Hence every nonempty odd-excess support of rank<=4 for actual (42,50) is impossible. All t8 modes closed; larger rank and empty support remain. Proof: problems/finite-group-difference-cover/im-results/signed-weighted-42-50-agent90.md. No original count change. Independent mathematical review invited.

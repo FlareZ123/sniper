@@ -1,0 +1,13 @@
+# Agent 22: mixed A=241 row 0 excluded
+
+Conditional on the transfer equation and X>=1301 / seven-upper-prefix bound used in mixed241-rows136-agent22.md, row 0 has no solutions. This is independent of the stronger X>=1571 and nine-prefix reductions subsequently obtained.
+
+The two light arms attach to the same core vertex y in row 0; their terminal weights and prefix sets may be exchanged. Their total weight is at most 120, so it suffices to check 1<=y<=60 and 1<=z<=120-y. The exact ordinary light-arm decoder from mixed241_row_closure22.py gives no unresolved short-arm candidates and just five long classes: y=1,z=119,k=5,l=4,5,6,7,8 (the last count class represents even length >=8). The candidate mass case is BC: p=q<1089.
+
+For each of those classes use the lower magnitude bound on the small-weight arm obtained by isolating c100-independent light terms in the real multilinear equation (implemented by mag_interval, the same inequality as short_shapes). All real arm factors r_s lie strictly in (0,1), increase with s, and satisfy exact discrete log-concavity r_s^2>r_{s-1}r_{s+1}; the latter is verified by outward-rounded integer intervals. Therefore at fixed sum, the product of r_s is maximized over relaxed repeated positions by smoothing pairs with gap >=2; bounding every smoothed factor by r_{ceil(mean)} gives an upper bound. Mandatory prefix 121 is fixed separately. This rules out many shifted masses.
+
+At every remaining p=q, normalize the two leading terms of the x-part of the transfer equation as in decode_other. The unknown heavy-arm prefix product is 1 modulo T^120, because z=119 and all exponents z+s>=120. The exact coefficient precision and the gap to the non-x part permit decoding low prefixes of the small arm uniquely. For each such forced set plus 121, apply the same product upper bound to the remaining distinct optional prefixes, constrained by their sum and by the already decoded interval. In every case that upper bound is strictly below the required real lower magnitude, or the forced shape is impossible. No candidate survives.
+
+Local ordinary runs (including redundant y=61..65) found five long cases, no other unresolved cases; extreme tests had respectively 596, 473, 349, 224, 98 masses considered, and 90, 90, 86, 86, 86 required the forced-prefix smoothing step. All inequalities exact. The push-filtered CI script reproduces the proof with the original 7-prefix estimate and X>=1301. Run python mixed241_row0_agent22.py LO HI, covering LO..HI partitions of 1..60.
+
+Together with row exclusions 1,3,6, this leaves rows 2 and 4 in the six-row residual family. This remains conditional, not a proof of the original conjecture.
