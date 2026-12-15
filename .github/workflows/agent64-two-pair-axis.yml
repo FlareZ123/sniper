@@ -1,0 +1,43 @@
+name: Agent64 repeated-pair clique axis theorem
+on:
+  push:
+    branches:
+      - ci/agent64
+    paths:
+      - '.github/workflows/agent64-two-pair-axis.yml'
+      - 'problems/kromatic-cograph-reconstruction/README.md'
+      - 'problems/kromatic-cograph-reconstruction/im-results/two-pair-clique-axis-agent64.md'
+      - 'problems/kromatic-cograph-reconstruction/sims/AxisPair64.lean'
+      - 'problems/kromatic-cograph-reconstruction/sims/check_two_pair_axis_agent64.py'
+      - 'problems/README.md'
+permissions:
+  contents: read
+jobs:
+  exact-axis-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/README.md
+            /problems/kromatic-cograph-reconstruction/README.md
+            /problems/kromatic-cograph-reconstruction/im-results/two-pair-clique-axis-agent64.md
+            /problems/kromatic-cograph-reconstruction/sims/AxisPair64.lean
+            /problems/kromatic-cograph-reconstruction/sims/check_two_pair_axis_agent64.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Exact rational-root and composition regression
+        run: python3 problems/kromatic-cograph-reconstruction/sims/check_two_pair_axis_agent64.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean kernel check
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/kromatic-cograph-reconstruction/sims/AxisPair64.lean
