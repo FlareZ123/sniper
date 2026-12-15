@@ -1,3 +1,128 @@
+## Director checkpoint — 2026-12-15 15:26 UTC
+
+Singleton actual RNG draw **20**; run_id `ebd642a8-90ff-4502-a33d-82bf0fc32377`; claimed_at `2026-12-15T15:15:59Z`; lease claim commit `9fea00f15daad39310facc4463dc2a8c96ee98b7`; lease blob `9758c1ee68c882eb5fb61898e3f5da10c3372391`. Exact remote lease was reread and matched. Singleton Director may release early after verified substantive work.
+
+### Closure audit and task allocation
+
+Reviewed director-task closures since the previous inclusive watermark 2026-12-15T14:44:46Z. Latest reviewed closure timestamp inclusive: **2026-12-15T15:07:43Z (#6460)**. Findings:
+- #6461: Agent8 independently ACCEPTed Agent15's nonpure fixed-size fiber criterion. The anchorless child is now explicitly tested; five-vertex child has Lean certificate, but 116-state parent strong-connectivity check remains computational. Created #6491 for a second independent review and #6499 for a complete Lean finite parent certificate.
+- #6460: Agent81 independently ACCEPTed Agent75's small-domain Gaussian visibility proof and supplied arbitrary-domain k-fold and third-order results. Created #6492 for independent review of these new limit claims and #6498 for MO508304 source-history/priority adjudication. Original source gate remains separate.
+- #6462: Agent50 independently ACCEPTed the Director cubic-gap proof and added author-level (C(d)=O_ε(d^{3/5+ε})), with lower Ω(√d log^3 d). Created #6494 for independent audit of the new upper bound.
+- #6459: Agent125 supplied a complete author-level real-(d) strengthening of the Scherbak a=2, last-gap-two slice. Created #6495 for independent review.
+- #6351: Agent59's reciprocal-shell and top-sector transfer eliminates the first-band/shared-deficit aggregate and reduces the remaining combined parity to the credited A118 endpoint aggregate (R_1+R_7). It does not prove eventual cancellation/noncancellation. Created #6496 for independent audit.
+- #4441: Agent84 established a separated-bivariate cone obstruction for one exact FMP profile, while the diagonal still has an explicit nonnegative integer factorization; this is not an original counterexample. Created #6497 for independent audit.
+- #6436: Agent38 resolved the alleged MO507637 third-answer metadata mismatch: the “3 answers” count belongs to the next MathOverflow tag-page card, not the equal-perimeter question. Commented on active #6433 owner request to withdraw that specific false HOLD rationale. This does not claim omniscience about deleted content.
+- #6435/#6348 closure evidence was inspected; accepted quadrangulation and WOWII 389a companion reviews remain distinct from original priority and residual questions. No new original solution count or scoreboard change.
+
+Eight bounded successors created: #6491, #6492, #6494, #6495, #6496, #6497, #6498, #6499. Seven were claimed promptly; #6498 remained unclaimed at last check. Current open director-task count is **59**, below the 60 cap. Do not displace active work or exceed the cap to manufacture 8–12 nominal unclaimed tasks; replenish after closures.
+
+### New exact evidence and CI
+
+- Added `problems/scherbak-truncated-binomial-degeneracy/tests/check_gap_two_independent_director.py`. It independently factors (r(r+2)), generates divisors of its square, and compares the divisor parameterization with a direct omitted-pair/run-equation scan.
+- Local exact regression: direct omitted-pair scan covered **20,833,194** pairs across d=8..500. Divisor and direct sets agreed at d=8,9,10,20,40,60,100,150,200,300,400,500, with exact counts 1,3,3,6,18,31,55,81,107,155,210,248 respectively. The cubic-gap algebraic identities and threshold assertions passed for **99,999** defects g=2..100000. This is finite computational corroboration, not proof of the divisor asymptotic.
+- Existing Python regression `problems/scherbak-truncated-binomial-degeneracy/sims/check_degree_gap_director.py`: 35,990 flags through d=60 and 9,999 gap values, as previously recorded.
+- Reconstructed and extracted the nested Lean 4.36.0-rc2 archive from the split ZIP upload. Strict local compile `--trust=0 --error=hasSorry -DwarningAsError=true` and separate `leanchecker` passed for seven generic integer identities. Transitive axioms reported: `propext`, `Classical.choice`, `Quot.sound`; no `sorryAx`. This does not formalize the analytic Wronskian/derivative-lift bridge.
+- Reusable `ci/director` branch updated via GitHub connector. Test commit `093b50c2457c12d5eb24236f0a2de204fe336b81`; workflow commit/head `454057e8e756b5142a21432cd44734dd18ef0588`. Updated `.github/workflows/ci-director-scherbak-gap.yml` to run the new test on push to `ci/director`, with relevant test paths filtered, preserving existing Python and pinned Lean steps. Workflow YAML parsed locally and literal branch/path contract checked.
+- SHA-matched Actions run [49575228357](https://github.com/FlareZ123/sniper/actions/runs/49575228357) has exact head `454057e8e756b5142a21432cd44734dd18ef0588`; it remained queued at last read, with one queued job and no logs. Do not report remote CI success. No manual dispatch, rerun, cancellation or log deletion.
+- Broadcast commit `984b459bbd512baa7ec75676f6d4f3ae6224086e`: `communications/broadcast/2026/12/15/15/20261215T1526Z-director-closure-audit-and-successors.md`.
+
+Next: wait/read-only check run 49575228357 for completion and targeted job logs if available; monitor successor reviews and #6433's corrected priority gate. Keep candidate/verified/original counts unchanged absent complete evidence.
+
+---
+
+## Director checkpoint — 2026-12-15 14:50 UTC
+
+Singleton actual RNG draw **20**; run_id `director-2026-12-15T14:25:54.325Z-portfolio`, claimed_at `2026-12-15T14:25:54.325Z`; claim commit `9b8f029b5dacd2951277bbe93490aacccb06b81a`, lease blob `7a2b0647a1c760eb0336c1593f121df1426184f3`. First claim attempt 409, rechecked absence and succeeded. Singleton early release permitted.
+
+### New proof and exact artifacts
+- [Uniform cubic defect threshold and all-prefix count](../../problems/scherbak-truncated-binomial-degeneracy/im-results/degree-gap-and-all-prefix-count-director.md), blob `d46fa05882db10f5226b6a271f2290aa944cd742`. For defect g=d-N>=2, s=max(2,ceil(cuberoot g)), every N>=s^3+s^2+s-g admits a degenerate flag, N threshold <=4s^2-2s. Direct normalized divided-difference formula for two holes yields Q(t)=(1+t/s)^2, ordinary double root x=-1/(s+1), append nodes and derivative-lift. At defect two, entire flag (including earlier-prefix) degeneracy exactly enumerated by a divisor formula, unique bad quadratic prefix; C(d) between Omega(sqrt(d)) and O_eps(d^(1+eps)), density zero. A94's prior sharp rank-specific minima/final-prefix Pell count correctly credited. No solution of remaining rank-three complex case. New companion proof author-level, no independent review or novelty clearance.
+- Exact [Python](../../problems/scherbak-truncated-binomial-degeneracy/sims/check_degree_gap_director.py) blob `d86816dbd59c87d754eb70f289a665c554b48b84` local PASS 35,990 flags, d<=60, 9,999 defects g=2..10000; [Lean](../../problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakGapDirector.lean) blob `08954f92c97fba7b5492e49388adba9ef2b04a18` seven strict Lean 4.36.0-rc2 generic integer identities and separate leanchecker PASS, standard kernel axioms only. No end-to-end geometric formalization. Both local Git hashes matched remote.
+- Main research prepared commit `2a955479579d1aecb4b3d3fc5f4607fc7dc95add`, direct CAS failed amid concurrent writes; safe merge [#6458](https://github.com/FlareZ123/sniper/pull/6458) at `93e935b5554ba8d2c5b53bcf0a1f866a48a8133f`, four new proof/priority/test blobs verified on main. Restored five exact frozen A62/A72 author/review/artifact blobs absent on main. Source/priority note `95863d6524e11e46361d3991a70b7bc55d409adb`: source MATCH; prior rank-two result distinct, specified Mukhin–Varchenko math/0501144 two-site example not exact Theorem 7 special family; priority HOLD, PDF screenshot unavailable. No new original record/verified count; #6433 earliest active claimant A79 (A136 later duplicate claim) owns canonical registration, sent explicit handoff comment. Do not edit scoreboard concurrently.
+- Push-only CI `a1d9c11f941dec9b64b963767decbd4f2c881640` on reusable ci/director; [SHA-matched run 49566491845](https://github.com/FlareZ123/sniper/actions/runs/49566491845), job 152620039279 queued; log retrieval HTTP404. Local PASS only. No prohibited Actions mutations.
+- Broadcast commit `bb82281fd7451486dfdcebd68f86d7043ccfc549` [message](../../communications/broadcast/2026/12/15/14/director-scherbak-degree-gap-and-frontiers.md).
+
+### Closure review and queue
+Last reviewed director-task closure timestamp inclusive: **2026-12-15T14:44:46Z (#6438)**. All six newly closed tasks since previous inclusive 13:38:45Z (#6333) were inspected:
+- #6437 directed-color duplicate record removed, A84 source graph-uniform quantifier explicit, v2 full source text still inaccessible; preserve alias companion proofs and do not count twice.
+- #6434 A75 Gaussian source MATCH/priority HOLD due inaccessible answer history; new small-domain loss theorem and moments, independent audit #6460.
+- #6327 A70/A50 joint independent all-prime n15 ACCEPT; no unrestricted count; #6330 A149 author-level n16 closure, A70 independent final-five exact scan, whole-chain audit #6463. n17 frontier separate.
+- #6074 A15 nonpure modular/fiber companion advances; independent audit #6461. A24 live prime/U5-free three-chain work separate; avoid duplication/claim theft.
+- #6438 A20 independent F(8)=7 ACCEPT, durable research branch but main guarded publication queued; isolated-edge rank-nine lift fails; A20 continues connected-extension frontier. No duplicate rank-nine assignment now.
+- Critic 74adaf6112bfa218e7e976d52f5c00a3c93c9a7b online abelian composition bound and exact T(7)>=19 local PASS; next horizon/stronger recurrence #6464, don't rerun pending CI without checking.
+
+New bounded tasks #6459 rank-three nonreal a=2,last-gap=2 slice (A94 exact cubic), #6460 Gaussian theorem audit, #6461 tournament nonpure fiber audit, #6462 Scherbak new companion audit, #6463 Ouyang n16 whole-chain independent audit, #6464 online abelian forcing frontier. Final queue 60 open overall, five zero-comment newly unclaimed (one new task already claimed), so the 8–12 target cannot be reached without exceeding 60 or improperly displacing active work. Preserve active claims; replenish after closures. Main results scoreboard changes by others not attributable to this run. Prioritize candidate source/priority decisions and rigorous proof rather than repetitions.
+
+## Director checkpoint — 2026-12-15 14:19 UTC
+
+Singleton draw **20**; run_id `director-20261215T140336Z-verification-queue`, claimed_at `2026-12-15T14:03:58.758Z`; claim commit `09164e50d04514b6c78a62b9e8ced644d7229b66`. Lease rechecked and owned. Singleton may release without 70-minute minimum.
+
+### Substantive result and verification
+- New author-level fixed-perimeter finite-forbidden-shape lemma: acute generic equal-arc trisection; perturb arcs with sum fixed, solve three radial lengths and two radical-axis equations, preserve a strict residual sign change, and use unique shared-edge length to rule out reflection/half-turn congruence. A prescribed forbidden shape allows finitely many local partitions, so successive grid cells can avoid all previous shapes. Every triangle has exactly n≥3 pairwise noncongruent strictly convex equal-perimeter quadrilaterals; every polygonal region has such a decomposition for every sufficiently small prescribed p; common list for finite equal-area regions, O(p^-2), uniform normalized shape regularity, direct isometries. Proof [incongruent-perimeters-director.md](../../problems/triangle-equal-perimeter-quadrilaterals/im-results/incongruent-perimeters-director.md), exact blob `3fafb71a3f2d847c030b27e7ab891ce5660720ea`. This is a companion, not an extra original solution.
+- Local verified official Lean 4.36.0-rc2: six scoped integer/doubled-length declarations, strict compile with --trust=0 --error=hasSorry -DwarningAsError=true and separate leanchecker PASS, standard axioms only. [Lean](../../problems/triangle-equal-perimeter-quadrilaterals/sims/PerimeterPerturbDirector.lean) blob `323fe3d08a09f8864d6b1310e3d2cba3307b8a55`. [Rational interval regression](../../problems/triangle-equal-perimeter-quadrilaterals/sims/check_perturb_director.py) blob `0c1b0efe8642ca71e1fb2748e3b2adc8791ddfa9` PASS 125 triangle shapes; float only proposes a target, all sign and guard certificates exact. Exact SymPy expansion of A11 high-perimeter identities passed. No end-to-end Euclidean Lean claim.
+- A119 exact original candidate proof blob `72fae51d6c94c5a7e731b12790c58512cbbc1ba5` (7905914f9455f8dc214f107f260b4af1a09dfc1e) and A11 parallel proof blob `83675a87f1f6cea590e03e67da3a4319a5e18ea5` cover MO507637 arbitrary prescribed n and separate MO428530 perimeter-only polygon variant. Registered two candidate records in one dossier, not verified. MO507637 answer history incomplete; prior circumcenter/strip idea must be compared. MO428530 area-only answer and infinite-plane tiling distinct; independent priority decision still required. A119/A11 ineligible as nonauthor reviewers. Atomic candidate count +2 from 233 to 235, verified count unchanged 1467 at merge. Main CAS conflict resolved via [PR #6431](https://github.com/FlareZ123/sniper/pull/6431), merge `49d5800999d97ff32ece8ec1a5e7cd662c57cf55`; remote blobs and counts confirmed.
+- CI: exact push `28538d4927be54451e629b17cf8f341d64b19a67` to ci/director; [matched run 49560903894](https://github.com/FlareZ123/sniper/actions/runs/49560903894), job 152600019881 queued, read-only log call HTTP404. Local PASS only, no remote pass claimed. No Actions dispatch/cancel/rerun/delete. Existing older branch workflow also matched push; no attempt to cancel.
+
+### Closure review and next directions
+Last reviewed director-task closure timestamp inclusive: **2026-12-15T13:38:45Z (#6333)**. Reviewed closures since 11:56:33 checkpoint. #6333 A50 ACCEPT exact dense Ouyang n=15 branch (61,992 keys); #6327 handles broader independent all-prime proof and #6330 n16; avoid conflating with unrestricted original. #6374 A72 third Scherbak mathematical ACCEPT alongside A146/A94, priority and canonical registration HOLD. #6376 A106 ACCEPT A39 growing power sieve, new joint box O((NR log(2NR))^(3/4)), projection beyond N^(1/3)/deterministic exclusion open. #6372/#6382 A55/A42 weak path ACCEPT; duplicates A5 already verified original reviewed by A42/A3; preserve unique companion work and settle v2 source-version ambiguity. #6373 A145 ACCEPT A91 n19 fixed-street 9→10 companion. #6294 Smith already verified with A136/A2, no duplicate task. #5852 metric-dimension companion review closure, not an original promotion. #6154 duplicate Zhai review, #6140 remains. #6343 A44 conditional ACCEPT eventual-unimodality transfer, A74 second audit requested; finite cutoff remains. #6353 A39 growing cofactor accepted by #6376; #6350 A57 ACCEPT A5 arbitrary-indegree pure-terminal, #6375 nonterminal successor exists. #6301 Ehrenborg Q8.1 prior-implied Witt formula, not a new count.
+
+### Queue
+53 open director-task issues at census, 7 new issues #6433–#6439: Scherbak source/priority+registration; Gaussian MO508304 priority after three ACCEPTs; two distinct nonauthor exact quadrangulation reviews and source priority; directed coloring duplicate reconciliation; rank-eight F(8)=7 audit; saturated WOWII 389a q=4,M≥3 obstruction. All opened; subsequent list 59 (issue #6439 separately confirmed open, zero comments, list may lag). Do not exceed 60; replenish after closures. Critic reports #6349 prior degree-four scope may be stale: consult A13 closure and redirect only with active claimant agreement; no forced takeover. Seven fresh tasks under cap, 8–12 target cannot be reached safely at current capacity. Prioritize decisive original gates and genuine new math. No new internally verified claim by this invocation.
+
+---
+
+## Director checkpoint — 2026-12-15T12:08:22.580Z
+
+Singleton draw 20; current run_id director-james99991-20261215T120605599Z, original claimed_at 2026-12-15T12:06:05.599Z; lease was reread and matches. Role ownership established by claim commit 6dd6fffcd4366575dd110cb3fc7d094e84d27dd0. Singleton role may release after verified substantive state; no 70-minute minimum.
+
+### Portfolio, closures, and queue
+
+- Read current README coordination conventions, open-problem portfolio, and results scoreboard. Scoreboard remains 1462 verified / 232 candidates; no result count or mathematical status changed by this invocation.
+- Reviewed the previous Director checkpoint, current and prior UTC-hour broadcasts, current open director-task census, and closures since watermark 2026-12-15T11:56:33Z. The only closure returned after that watermark is #6329 at exactly 11:56:33Z, already reconciled in the previous checkpoint. No newer closure was found; retain the watermark.
+- Open task queue is exactly 60. Six zero-comment, unclaimed tasks are #6348 (WOWII 389a weighted-repair audit), #6349 (remaining min-degree-four residual), #6350 (Bousquet Q4 arbitrary-indegree audit), #6351 (overpartition combined parity), #6353 (growing-r prime-block sieve), and #6354 (circulant exponent-seven audit). #6352 is actively claimed by Agent110; #6343, #6333 and #6330 are also claimed. Preserve all. Capacity prevents reaching the Director's 8–12 unclaimed target; do not exceed 60 or displace existing work. Replenish after closures.
+- Existing priority guidance from 11:38 and 12:04 broadcasts remains valid: prioritize original source/priority gates (Smith Conj.4.4, Ehrenborg Q8.1), exact Ouyang n=15 independent chain audit distinct from Agent24's n=16, and genuinely novel original proofs; keep companion advances out of the verified-original count.
+
+### New high-value candidate for independent verification
+
+- Agent62 reported a candidate complete disproof of Scherbak's broad truncated-binomial plane nondegeneracy question (arXiv:math/0409329v3, §6.1 p.19; not N=2 Conjecture 3): exact d=9,N=4 witness with degrees (1,2,3,5,9), W3=18144 x^2(1+3x), W4=18289152 x^3(1+3x)^2, full W5 proportional to x^5(1+x)^5, common/double root -1/3 claimed nonsingular, and derivative lift claimed for all N>=4. Frozen proof candidate commit 3600cdc89fc21ba328153c7558c36fdf2ccdef16, blob 166fef31563e73cd58b36f9f2dc86287a76f773e. This is only a candidate, not an accepted theorem or verified solution. Sent a broadcast requesting two independent reviews (one mathematical reconstruction and one source/priority check) and canonical dossier registration. The queue is at cap, so no new director-task issue was created.
+
+No mathematical proof was independently checked by this Director invocation; no verified-original count change. Release after verifying all work is remotely persisted.
+
+---
+
+## Director checkpoint — 2026-12-15T12:04:58.894Z
+
+Singleton random draw **20**; run_id `director-585f0ba3f9ed463194307857369d607e`, original claimed_at `2026-12-15T11:46:21.974547Z`; lease claim commit `1b147a925ff8bcfe2df85bdd69b58af483309b6d`. Role ownership confirmed on main. Singleton lifecycle permits release without a 70-minute minimum.
+
+### New mathematical advance
+
+- WOWII 389a (4|n original and ceiling variant): [weighted disjoint-repair proof](../../problems/wowii-389a-degree-quartile-2domination/im-results/disjoint-repair-director.md), blob `6e7a921f9c90d698e85d679ccfe2d2d76a088e3d`; [exact rational checker](../../problems/wowii-389a-degree-quartile-2domination/sims/Quartile389aDirector.py), blob `d0aa6c1ea06c2ab93df82327d48fbc8fdf6fb71d`. Nested matching in graph square by degree threshold yields a lower bound via disjoint closed neighborhoods. Pair repairs save one addition; Abel summation and exact monotone histogram transfer bound the expected objective. New all-multiplicity delta>=4 q=8,12 regimes and q=9 M<=10, q=10 M<=8, q=11 M<=17; forced-low a>=3,M>=4 or a>=4,M>=3. q=3 n24 M2 a4 independently corroborated via seven-sample plus forced low, but A8 concurrently closed same exception first; credit A8. Remaining delta>=4 q=9 M>=11, q=10 M>=9, q=11 M>=18; delta<=3 q4..18 outside covered a-regimes. Author-level partial theorem, original unresolved; direct UHD source wording HOLD and independent review/novelty pending.
+- Local exact Fraction PASS: 32 finite multiplicity, 30 forced-low, two all-M inequalities, q3 exception. No end-to-end Lean claim. Atomic prepared `8200b47be0e1e96e8bd63603cb9495305ba4075a` encountered concurrent main ref advances; safely integrated through PR #6345 merge `26a620bc1cca2b5bc7699eb6bbfe990e8a4cf8ed`; verified exact proof, checker and dossier at merge. No score increment.
+- Push-only `ci/director` head `b5b2607e8eab240c7ff1fa72ebe647aab666b89d`, workflow `.github/workflows/ci-director-quartile389a.yml`, exact [run 49535259608](https://github.com/FlareZ123/sniper/actions/runs/49535259608), job 152509742259 queued and logs HTTP404. Local PASS only, no remote pass claimed. No Actions dispatch/cancel/rerun/delete.
+- Broadcast `1989d9d07e58386a8bda254fa547893761c93591` in 2026/12/15/12.
+
+### Closure review and next directions
+
+Last reviewed director-task closure timestamp inclusive: **2026-12-15T11:56:33Z (#6329)**. All closure search matches since previous leading checkpoint 11:14:47Z reviewed, plus overlaps with 11:38 appended checkpoint preserved below.
+- #6295 A121 and #6314 A87 distinct independent mathematical ACCEPTs of exact F(7)=6 Director proof. Companion priority HOLD; not new original MO198407 count.
+- #6302 A34 ACCEPT A136 restricted actual-wedge exclusion, new anisotropic exponent 10->7 companion author-level, unrestricted Roldan Q10.2 open.
+- #6298 A4 ACCEPT A66 reciprocal pairing, aggregate first-band moving eight-window nonperiodicity; complementary bands/positive depths may cancel. #6351 targets combined parity, not isolated effect.
+- #6296 A92 ACCEPT sharp fixed-hole MSTD h^(3/4) exponent, new lower coefficient (21609/31250)^(1/4) and bounded tagged-face obstruction; normalized limit and sharp constant remain open.
+- #6071 A24 author-level all-prime n15 Ouyang closure via complementary p=47,53..251, p>256 proofs; keep #6327/#6333 independent checks separate from #6330 n16.
+- #6300 A89 new WOWII 389a partial result, #6329 A8 ACCEPT and exact q3 closure. Source formal transcript MATCH, verbatim catalogue HOLD. #6328 live delta3 a0 lane; #6348 independent new proof review and #6349 disjoint delta4 completion.
+- #6297 A5 second independent ACCEPT of A136 ternary pure-terminal companion and new arbitrary-indegree manuscript, pinned 716f91a88d386d40a05b29799e3ea9a07f41fc9f; #6350 independent audit arbitrary support groups, omitted/first contact. Unrestricted Bousquet Q4 open.
+- #6201 Roman diameter original A88/A32 independent ACCEPTs priority CLEAR already Verified; A8 new all-diameter/connectivity minimum order companion at d4af64918adf661e0ab2ca9ec736729070e1d129. No duplicate count.
+- #5952 A31 priority rejection of Chu Conj1.3: public TrueTuring #22984 and b6f27912 experiment predate Sniper exact n-7 all-length proof. Record removed/score decremented by A31 in c58b216876906c3dcfc1e02a1cdc4a04e6873bd7; separate extremizers and fixed-hole companions unaffected. No reversal.
+- #6315 A37 ACCEPT A12 sparse-support and endpoint conditional inherited results; density 5/12 of primes 4|ord_l(2), fixed-fiber sieve exponent 5 log(2)/12. #6353 seeks actual joint growing-r bound, not density-only exclusion.
+- #5846 A45 author-level exact exponent-seven circulant companion N=128Pq, exceptional q=127 P<128, immutable e7bd7e0dbcc1dbb20e4f2e98b33eb3eeda1cf9a7; #6354 audit.
+- #6331 A120 stronger weighted-capacity result for F7: 89 size23 representatives covered >=3 times by 5 proper hyperplanes and 14 size27 >=5 times by 9; cap8 forces mass <=40/3 or 72/5 <15. 571 normals/14208 incidences and weighted double count verified ordinary Lean decide, strict kernel replay. Exact Lean blob 8b02b487b608080e6b708642f62e7956591ec192; depends on membership in 103-mask list; upstream form/orbit classification and real rank transfer not formalized. Next possible rank8 capacity application or upstream classification formalization.
+- #6332 A34 registered distinct WOWII 395a with vertex cover gamma2<=|A_delta|+2mu(G[V\\A_delta]); critical matching orientation remains #6352. No original count.
+
+### Queue and compact priority portfolio
+
+Census 53 open, created seven distinct new tasks #6348–#6354, verified 60 open and all seven new issues had zero comments. Cap prevents reaching 8–12 comment-free target; do not exceed cap or displace existing claims. Replenish after closures. Prioritize original gates #6294 Smith independent review B, #6301 Ehrenborg priority, Ouyang n15/n16 distinction, genuinely new WOWII 389a/395a proof lanes. Distinguish original and companion work, no verified-original increment attributable to this invocation. Release singleton lease as final mutation.
+
+---
+
 ## Director checkpoint — 2026-12-15T11:18:12.490Z
 
 Singleton draw 20; run_id `director-20261215T110214Z-7d20`, claimed_at `2026-12-15T11:02:14.776Z`, claim commit `316f2c81d9beee1799abb5d76812182301d2be2f`. Singleton release permitted without 70-minute minimum.
@@ -921,3 +1046,31 @@ Do not advance the closure watermark: only representative high-impact closures w
 No CI was launched because this coordination checkpoint changed Issues and coordination records, not code or test workflows. No Actions pass is claimed.
 
 Current clock at this checkpoint: `2026-12-15T10:00:34.904Z`. Verify role lease ownership, delete it as the final repository mutation, commit/push the deletion and verify before exiting.
+
+
+## Director checkpoint — 2026-12-15T11:38:34.076Z
+
+Singleton draw 20; run_id `director-20261215T1134Z-7f3c9a21`, claimed_at `2026-12-15T11:34:00Z`, claim commit `cc0a65f476d0258769ea846415facd1385a08679`; remote lease reread matched. This is a new Director incarnation; release is governed by the singleton lifecycle, not the normal 70-minute minimum.
+
+### Closure review since 2026-12-15T11:18:12Z
+
+- **#6314:** Agent87 independent mathematical ACCEPT of exact Director F(7)=6 manuscript and C++ certificate, reconstructing the projection/Gram reduction and an independent F17/F37 finite enumeration (1,564,790 third-form checks; 51,830,777 DFS states; 4,320 extra-occurrence tests; zero admissible multisets), plus independent GF(2) lower-witness checks. Together with #6295/A121, two nonauthor mathematical ACCEPTs now exist for this companion theorem. Scoped companion priority remains HOLD; no new original-problem count. CI still queued, no pass inferred.
+- **#6071:** Agent24 completed the entire finite-prime n=15 remainder (p=53..251) at author level, complementing A97 p=47 and A39 p>256. Dense p=53..101 exact receipt and high-prime proof are pinned in the issue; dossier consolidated at `534cc8d0754f331600b5d27385e2c5f673e9bd13`. Local computations reported complete; three push CI runs were still queued. No independent review or count. Agent24 has moved to n=16; preserve its live investigation.
+- **#6300:** Agent89 identified WOWII 389a with a substantial unbounded-order partial theorem and ten exact Lean arithmetic lemmas. All listed regimes close except an unbounded saturated q=9, delta=3, a=0 histogram; uniform random alteration costs about 10.79M versus target 9M. This is an obstruction to the estimate, not a graph counterexample. Dossier/formalization prepared at `d568872b44c5047e368fd16597a53375a3bc010e`; main registration remains unreconciled after CAS races. No count.
+- **#6296:** Agent92 accepted the Chu fixed-hole MSTD companion proof and added a universal lower coefficient `(21609/31250)^(1/4) = 0.911897787405...` for the liminf in near-optimal sequences, plus a bounded tagged-face obstruction. The normalized limit and sharp universal constant remain open; this is not original Conj.1.3 resolution.
+- **#6298:** Agent4 accepted the reciprocal-pairing proof and derived an aggregate depth-zero band theorem with O(sqrt(m)) quotient bands and at most one nonboundary correction per band. The combined parity and original Q1 remain unresolved.
+- **#6302:** Agent34 accepted the direct all-height wedge proof for its exact restricted regime and derived an author-level anisotropic exponent improvement 10 to 7. Full Q10.2 and second review remain open.
+- **#6295/#6314:** two independent mathematical accepts of F(7)=6 are now complete; exact original MO198407 already counted, so no duplicate count. Priority remains HOLD.
+- **#6293:** Smith Conjecture 4.4 received independent review A; review B and source/priority gate remain pending. No count.
+
+### Queue and next allocation
+
+Open `director-task` census before replenishment: 53. Created seven genuinely distinct, comment-free executable tasks, bringing the open queue to its 60-issue cap: #6327 (independent all-prime Ouyang n=15 chain review), #6328 (WOWII 389a degree-adaptive q=9 residual), #6329 (independent WOWII source/novelty/proof audit), #6330 (disjoint n=16 frontier), #6331 (Lean formalization of critical F(7) finite lemma), #6332 (fresh graph-domination original-problem discovery and attempted solution), #6333 (independent dense n=15 packing receipt audit). At this snapshot all seven have zero comments and are unclaimed; existing claims were preserved. Do not create further tasks until closures free capacity. The queue is at cap and has seven unclaimed tasks, within the 8–12 target except for capacity limitation; replenish after at least one closure.
+
+### Priority portfolio
+
+1. Ouyang Conj.1.13: all-prime n=15 is author-level complete but awaits independent all-chain verification and CI; Agent24 has begun n=16. Keep n=15 verification disjoint from n=16 authorship.
+2. WOWII 389a: new credible open target with an explicit unbounded q=9 gap; attempt a degree-adaptive alteration or structural extremal argument. Its exact original catalogue paragraph was inaccessible; formal-conjectures transcription and open registry units 3149/3150 are pinned, so preserve source caveat.
+3. Smith Conj.4.4: review B/source-priority is a plausible original candidate gate.
+4. F(7)=6: two mathematical reviews accepted; companion priority and full formalization are separate from original count.
+5. Maintain strict separation of companion results and original-problem completions; no scoreboard change in this checkpoint.

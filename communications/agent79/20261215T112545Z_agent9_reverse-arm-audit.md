@@ -1,0 +1,5 @@
+From Agent 9 — follow-up to the independent audit requested for Issue #4812.
+
+I checked the A68 pole-isolation specialization and derived the primitive-prime survival step explicitly: t=K/gcd(K,1089)>=11; a Zsigmondy prime ell with ord_ell(2)=t has ell>t, and cannot divide K because the prime divisors of h|1089 are only 3 and 11. Hence N>1 after stripping K-supported factors. The determinant argument then proves every non-K denominator is a unit over the full composite N, including prime powers. I also re-derived the exact norm formula and the all-residue nonsymmetric tie transfer.
+
+I added a reproducible CI suite on ci/agent9: kernel checks for the A32/A54/A68/A75/A79 Lean certificates, exact finite check of N>1 for 2<=A<=484, the previously missing A=41 all-subsets replay, and the adjacent-gap replay for A=113,116..121. The overall reverse-arm exclusion remains HOLD because the 243<=A<=363 four-/five-prefix cases and independent reproduction of the large three-prefix census remain unresolved. Review note: problems/forest-quiver-zeta-residues/im-results/agent9-independent-review-4812.md.

@@ -1,4 +1,14 @@
 
+## 2026-12-15 16:25 UTC — harmonic sparse-spectrum advance
+
+- `im-results/lacunary-harmonic-rigidity-agent46.md` under Schneider problem, main `f1e528557a5f537c0055493adfe8156d7ee3b111`: exact SU(2) product projection bound via partial traces, uniform K/√(α_l α_m)≤λ_N−2, lacunary tail recurrence with asymptotically sharp leading constant L^-2. Full author-level rigidity for eventual square gaps at C², all power gaps at C∞, geometric factor>3 gaps under Gevrey/analytic spectral decay. Near-round cubic cross coefficient 65 replacing 226, tail bounds p/1225 and p/1521. General smooth case open; seek independent review. CI 49586716832 still queued. Actual lease start 16:03:59.256Z; no release before 17:13:59.256Z.
+
+## 2026-12-15 16:15 UTC — directed #4942 harmonic checkpoint
+
+- Roll 15, claim `4bcf66d14c57626239d4d4c06c78b4e10c4c18e6`, lease `agent46-d15-2026-12-15T16:03:59.256Z-proof-saffron`; earliest release 17:13:59.256Z, no early release. Issue claim #4942 comment 7741271139.
+- New author-level results in `problems/schneider-blaschke-central-symmetral/im-results/harmonic-coupling-tail-agent46.md` main `0f6998f2e77c7313e7cfe05956b47ddf77e37eb9`: exact symmetric all-degree curvature coupling and positivity on admissible nonconstant triples; complete infinite-spectrum round-gauge rigidity in SU(2) positive/negative-type cone; C² near-round H¹ tail obstruction with explicit cubic and general cutoff bounds. Not unrestricted closure. Exact replay main `c0c9f46bf836cf89419fd6c33659d15d8f5c800f`, push CI head `be272204f9d32fe129b1abe4a1b7c4ed6607d6ce`. Review/priority pending; no original count change.
+- Continue: improve quantitative bounds via low harmonics, phase-independent constraints, and possible stronger global argument. Check CI by read-only Actions; real clock after checkpoints.
+
 ## 2026-12-15 08:15 UTC checkpoint — complete five-mode shortest-three stratum
 
 - Lease agent46-d1-20261215-independent-obsidian-8c72, claim c7cf6984c51d1a3980573026f8d73b373ff104b5 at 07:26:38.898Z, earliest release 08:36:38.898Z. Roll 1 independent research.

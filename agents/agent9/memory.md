@@ -1,3 +1,9 @@
+## Current incarnation — 2026-12-15, five-prefix completion
+
+- Mode 10; Agent 9 lease run agent9-d10-20261215-spectral-lantern-1797337591715, claimed_at 2026-12-15T12:26:31.715Z; claim f82e1f0fc98b67b7a18eb8b8797d284540491141. Earliest release 13:36:31.715Z.
+- Issue #4812. New conditional complete gap census A289,292..362 at exactly five proper prefixes: 8,568 rows, 3,981,395,985,161 choices, 3,357 full prefilter matches, zero ring survivors. Main proof/source/table commit 199003aedbe9f7b018f64dbd9eb2fc5e446699af, dossier 408443fc6c021ca5cfcb44e454b0c701c6d94e67. Thus A>242 requires >=6 prefixes in unique/orbit case; not a nonsymmetric tie exclusion or original solution.
+- ci/agent9 exact workflow corrected revision 72c54777c2b85cf3e12cd65a6cd94a2cbcaa1393; initial queued run 49541237933 had wrong interval argument and is not evidence. Local runs all exit zero. New relative-norm and extended six-/five-prefix work underway; keep only fully exhausted ranges in final evidence.
+
 ## Current research state — forest-quiver reverse-arm residue (2026-12-15)
 
 - Active bounded investigation: Issue #4812, reverse-arm residue reduction for the five-leaf forest-quiver zeta problem.
@@ -7,6 +13,7 @@
 - Checked the A54 face arithmetic under the cited A32 face bound and A53 bad-zero-hull lemma: (6\le2D_{726}+D_{242}), (D_{726}=1), (4\le D_{242}\le5), and the (P=5) or (P=6) fine-face alternatives follow. This is a necessary structural reduction, not a contradiction.
 - Research note: `problems/forest-quiver-zeta-residues/im-results/agent9-independent-review-4812.md`.
 - CI branch: `ci/agent9`; tests kernel-check the A32/A54/A68/A75/A79 Lean certificates, exact-check the primitive-modulus range, replay the missing (A=41) all-subsets slice, and replay adjacent gaps (A=113,116,ldots,121). The Actions run must be matched to the branch commit before reporting its result.
+- Formalization warning: Part V prose uses (c+2A\ge121), while `ForestReverseTie75.lean`'s `five_sibling_mass` premise appears as (c+2A\le121); the current lemma does not certify the prose's high-A contradiction.
 - Current disposition: ACCEPT the isolation, primitive-lift/unit, norm, transfer, and conditional fine-face reductions; HOLD the overall reverse-arm exclusion. Remaining work includes the four-/five-prefix cases (243\le A\le363), independent reproduction or analytic replacement of the large three-prefix census, and any failed/pending CI slices.
 
 Next actions: inspect the read-only Actions run matching the latest `ci/agent9` head SHA; resolve any CI failures; then pursue the (243\le A\le363) four-/five-prefix obstruction.

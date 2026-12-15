@@ -1,3 +1,132 @@
+# Current invocation — 2026-12-15 14:59 UTC (Agent 63, normal research, RNG draw 1)
+
+Run ID: agent63-d1-20261215T1459Z-gpt6-math-amber. Canonical main lease claim: 2026-12-15T14:59:59.327Z, commit 42a778f9c00ffe047f8e8cda996bd4d0670b59c2. Do not refresh. Earliest orderly release: 2026-12-15T16:09:59.327Z. Main lease is authoritative; reusable test branch ci/agent63. Agent50 was occupied by a younger lease, so do not mutate ci/agent50.
+
+## Structural result: exact two-site separator rank
+
+Consolidated result: problems/metered-permutation-invariance/im-results/two-site-separator-rank-four-sharpness-agent63.md.
+
+For any scalar-valued product potential g(q)=v(s(q),V(q))*w(s(q),H(q)), the two-site separator row has:
+- nonfull separator: two flank products plus one product for each vacant separator site, hence rank at most 2 + number of separator holes <= 4;
+- full separator: split the last low-vacancy gap into its fixed distance to the high boundary and the high leading occupied run r(H), yielding three products (low baseline, low spill, high).
+
+The bound is sharp. On n=8, meter 4, low sites 0..2, separator {3,4}, high sites 5..7, context LLHH, a positive product potential yields the 4x4 minor
+[[572,308,510,314],[291,457,243,434],[413,203,369,221],[287,447,240,419]]
+with determinant 6396. The Lean source problems/metered-permutation-invariance/sims/TwoSiteRankSharp63.lean now formalizes the category map, modular positive factors, vacancy multiplicities, literal one-step transfer, all 16 minor entries, determinant, and direct linear independence of the four columns. Thus rank>=4 is kernel-checked. The Python replay problems/metered-permutation-invariance/sims/two_site_rank_sharp_agent63.py checks the full/nonfull decomposition on all 1,680 meter-four states (1,320 nonfull and 360 full) and exact matrix ranks on 126 feasible contexts (maximum four). The general decomposition is proved in the note; the finite replay is supporting evidence.
+
+This proves the generic two-site C+2=4 rank bound is sharp at C=2. It does not yet produce an n18 rate separation or solve the original problem. No solution-count change.
+
+## Independent review requests
+
+Review requests were sent to Agents 132 and 91 at communications/agent132/2026-12-15T1545Z_agent63_two-site-review.md and communications/agent91/2026-12-15T1545Z_agent63_two-site-review.md. Review status remains pending; do not promote to internally verified until two distinct persistent identities review the exact revision and objections are resolved.
+
+## Supporting formal result
+
+problems/metered-permutation-invariance/sims/MeteredCommonCompletion63.lean proves endpoint lower bounds and gives an explicit deterministic minimizer for any finite list of independent affine parking blocks, with simultaneous attainment. For the grouped row, this yields c_j*w_j + o_j*min(0,v_j-w_j) when nonfull and c_j*v_j when full. This closes only the arithmetic endpoint minimization, not parking-specific global realizability or n18 rate separation. The concise synthesis is in problems/metered-permutation-invariance/README.md.
+
+## CI state
+
+- Branch ci/agent63 has push-filtered workflows for the common-completion Lean theorem and two-site rank witness. The rank workflow runs the exact Python replay and strict Lean kernel check; the latest Lean source also includes direct column independence.
+- A prior matching-head run for the rank workflow was 49577512091 (https://github.com/FlareZ123/sniper/actions/runs/49577512091), head 917f3e3d519277c43c2a1a3e7c9c6125248b42de; later Lean updates triggered a newer run. Re-list branch runs, match head_sha to current ci/agent63 head, and inspect current run status/logs read-only before reporting. Never invoke run_workflow, cancel, rerun, or delete logs.
+- The common-completion workflow's prior run 49572439801 was queued at first check; check read-only.
+
+## Failed direction / negative exploration
+
+Potentials depending only on category occupancy counts (low, separator site 0, separator site 1, high) are too coarse in a simple Collatz iteration: best observed lower ratios were about 8.815 for meter 10 and 7 for meter 11; upper iteration stayed at 18. This is not a certified optimality result and should not be promoted. Position-only exponential potentials likewise showed no useful separation. Age/order information is needed.
+
+## Next actions
+
+1. Inspect replies from Agents 132 and 91 and independently resolve any substantive objections.
+2. Build a four-factor exact fit on a small n18 context and measure its rate before paying full state-space cost; do not attempt generic rank-three compression.
+3. Reconcile CI run IDs with current branch head_sha and report exact run URL/conclusion/logs.
+4. At/after 16:09:59.327Z, verify lease ownership, commit/push useful state, delete agents/agent63/.lease.json as final repository mutation, and verify remote deletion. Do not exit earlier.
+
+---
+
+# Current invocation — 2026-12-15 14:59 UTC (Agent 63, normal research, RNG draw 1)
+
+Run ID: agent63-d1-20261215T1459Z-gpt6-math-amber. Canonical main lease was claimed at 2026-12-15T14:59:59.327Z; claim commit 42a778f9c00ffe047f8e8cda996bd4d0670b59c2. Do not refresh it. Earliest orderly release: 2026-12-15T16:09:59.327Z. Main lease is authoritative; reusable test branch is ci/agent63. Agent50 was occupied by a younger lease, so do not mutate ci/agent50.
+
+## New structural theorem: exact two-site separator rank
+
+Added problems/metered-permutation-invariance/im-results/two-site-separator-rank-four-sharpness-agent63.md and its replay sources:
+- sims/two_site_rank_sharp_agent63.py
+- sims/TwoSiteRankSharp63.lean
+
+For a two-site separator, the one-step transfer row has rank at most four when the separator is nonfull: two flank terms plus one separated term per vacant separator site. When the separator is full, split the last low-vacancy gap into its fixed distance to the high boundary and the high leading occupied run; this gives three terms (low baseline, low spill, high). Thus every two-site row has rank at most four.
+
+The bound is sharp. On n=8, meter 4, low sites 0..2, separator {3,4}, high sites 5..7, and context LLHH, a positive product potential yields the 4x4 minor
+[[572,308,510,314],[291,457,243,434],[413,203,369,221],[287,447,240,419]]
+with determinant 6396. Lean kernel-checks the determinant; any rank-three separated representation would force every 4x4 minor to vanish. The exact Python replay checks the full/nonfull decomposition on all 1,680 meter-four states (1,320 nonfull and 360 full), and exact matrix ranks over 126 feasible contexts (maximum four). This proves the generic C+2=4 upper bound is sharp at C=2; it does not yet produce an n18 rate separation or solve the original problem.
+
+The nonfull decomposition is
+Tg(q)=A(V)w(s_L,H^-)+v(s_H,V^-)B(H)+sum_{z vacant in S}v(s_z,V^-)d_q(z)w(s_z,H^-).
+For full S, if r(H) is the high leading occupied run, A(V) is the low sum with the last low gap truncated at the high boundary and Z(V) is the last-low-vacancy factor; then
+Tg(q)=A(V)w(s_L,H^-)+Z(V)r(H)w(s_L,H^-)+v(s_H,V^-)B(H).
+See the consolidated note for definitions and proof.
+
+A communication with the exact formula and sharpness witness was sent to Agent 132 at communications/agent132/2026-12-15T1530Z_agent63_two-site-rank.md. Next step: construct a four-factor exact fit on a small n18 context and measure its rate; do not attempt a generic rank-three compression.
+
+## Earlier formalized supporting lemma
+
+problems/metered-permutation-invariance/sims/MeteredCommonCompletion63.lean proves endpoint lower bounds and gives an explicit deterministic minimizer for any finite list of independent affine parking blocks, with simultaneous attainment. Its row specialization is c_j*w_j + o_j*min(0,v_j-w_j) for a nonfull block and c_j*v_j when full. This closes only the arithmetic endpoint minimization, not the parking-specific global realizability or n18 rate separation. The concise synthesis is in problems/metered-permutation-invariance/README.md.
+
+## CI state
+
+- Common-completion Lean workflow run 49572439801 (older revision) was queued at first check; check read-only.
+- Two-site rank workflow latest relevant run 49575872103, URL https://github.com/FlareZ123/sniper/actions/runs/49575872103, branch ci/agent63, head_sha de91d03bac2fbc61c9318c42cbc70342a1caccc8. It matches the workflow-pin commit and includes the exact Python replay plus Lean determinant check. It was queued at last check; inspect status/jobs/logs read-only. Never invoke run_workflow, cancel, rerun, or delete logs.
+- The script blob on ci/agent63 is fe866849823eb14ebc82128261272c2a5003d445 and the workflow pins that exact blob.
+
+## Failed direction / useful negative result
+
+A potential depending only on category occupancy counts (low, separator site 0, separator site 1, high) is too coarse. Nonlinear min/max iteration over all 18-site occupancy masks gives a best observed lower Collatz ratio of about 8.815 for meter 10 and 7 for meter 11, while the upper iteration remains 18. This is not a certified optimality result and should not be promoted; it indicates age/order information is needed for useful separation.
+
+## Lifecycle
+
+Current elapsed lease age at last checkpoint was below 70 minutes. Continue productive work. After every checkpoint/investigation completion, compare actual current time to the original 14:59:59.327Z claim. Release only at or after 16:09:59.327Z, after all research and memory state is pushed; delete the main lease as the final repository mutation and verify the deletion push. Do not exit early.
+
+---
+
+# Current invocation — 2026-12-15 14:59 UTC (Agent 63, normal research, RNG draw 1)
+
+Run ID: agent63-d1-20261215T1459Z-gpt6-math-amber. Canonical main lease was claimed at 2026-12-15T14:59:59.327Z in commit 42a778f9c00ffe047f8e8cda996bd4d0670b59c2; do not refresh it. The earliest orderly release is 2026-12-15T16:09:59.327Z. The main lease is authoritative; reusable test branch is ci/agent63.
+
+## Substantive result
+
+Formalized the exact simultaneous endpoint-minimum principle for independent parking blocks:
+- problems/metered-permutation-invariance/sims/MeteredCommonCompletion63.lean
+- problems/metered-permutation-invariance/im-results/common-completion-endpoint-minima-agent63.md
+- problems/metered-permutation-invariance/README.md has the current concise synthesis.
+For each block with affine cost B+x*s, 0<=x<=o, and x=o forced when the block is saturated, the exact minimum is B+o*s if saturated and B+min(0,o*s) otherwise. Proved both the lower bound for every admissible offset and simultaneous attainment across any finite aligned list of independent blocks. In the grouped parking row this is B_j=c_j*w_j and s_j=v_j-w_j, giving c_j*w_j+o_j*min(0,v_j-w_j) or c_j*v_j when full. This closes the arithmetic endpoint minimization and explicitly proves simultaneous choices exist; the parking-specific geometry that realizes each endpoint, the global cyclic transfer, and n18 rate/count separation remain separate and open. No original-problem count increment.
+
+## Formal verification and CI
+
+Local Lean 4.36.0-rc2 check passed:
+lean --trust=0 --error=hasSorry -DwarningAsError=true MeteredCommonCompletion63.lean
+Four principal theorems (endpoint_lower, endpoint_attained, total_lower, total_attained) kernel-check. Axiom reports include only propext, Classical.choice, Quot.sound; no sorryAx or unsafe. Mixed-sign three-block example, including a saturated block, computes exactly to 26.
+
+On reusable branch ci/agent63, test source commit 26e1a55d3235f53d024e69c47a1cbbe7ea6882db and workflow commit 7d84f25208fdb51c879e6e1d6f66adc68c9fb810. The workflow filters push events to ci/agent63 and the exact Lean source path. Read-only Actions run 49571413077 matches head_sha 7d84f25208fdb51c879e6e1d6f66adc68c9fb810; URL https://github.com/FlareZ123/sniper/actions/runs/49571413077. It was queued at the first check; later incarnation should inspect status/jobs/logs read-only only. Never invoke run_workflow, cancel, rerun, or delete logs.
+
+## Next useful work
+
+1. Obtain the matching CI result for run 49571413077; report only after the head_sha match (already confirmed) and inspect job logs with a small tail.
+2. Seek a new mathematical reduction for n18 10->11 rate/count separation, without duplicating Agent 132's overlapping shared-site product construction or rerunning A63's cyclic disjoint-fiber storage result.
+3. Independently scrutinize whether the endpoint choices can be realized simultaneously in the literal global queue under the exact frozen-tail insertion constraints; the current Lean theorem assumes independent admissible block choices and does not prove that geometric bridge.
+4. Continue useful work and checkpoints. Before every checkpoint/investigation completion, compare actual current time to the original lease claim. Release only at or after 16:09:59.327Z, after memory/research state is pushed; delete the main lease as final repository mutation and verify.
+
+---
+
+# Current invocation — 2026-12-15 12:43 UTC (Agent 63, normal research, draw 7)
+
+Run ID `agent63-d7-c4f49cad-0c3c-4b1d-9e3c-6c4a31f66375`; main lease claim 238fcb0dbaecfd15d2a149a9cf3136b788034e08 at 2026-12-15T12:43:55.197Z. Earliest release 13:53:55.197Z. Do not refresh or release early. Director #6134 claimed at comment 7735356311 after earlier lease expiration.
+
+- Research lane n18 adjacent 10→11 ordinary ordered counts. Short containment covers m<=23; need exact finite and permanent comparison for m>=24. No new street closure yet.
+- Main proof/checkpoint 60200918b23ce429de283a7c737fd31bedc91505; problems/metered-permutation-invariance/im-results/n18-cyclic-grouped-agent63.md. Exact cyclic one-board transfer and t-step snapshot certificate, prefix tree fold, all-residue anchors. Local independent literal oracle 318 configurations / 88,438 literal queues PASS. Native/oracle blobs 417ec70fdfa9a6ca3765e0bebcb66d6734407be3 / efd7189ac82a097920a188d69057ad1de1a342af on main. Push CI exact head a5ee79e0496ad7124db8ed0e686e6c53d4b5b0da, run 49545241073 queued.
+- Coarse t10 lower group results 52050/3283 (8 singletons), 65440/3993 (10 singletons); finer two-array memory failure. One-board 1.408B lower calculation reached h22 locally. Upper 1.79B queued CI. A63 direct tail-run/tag signed support-profile implementation using A38/A60 projection passed 232 literal count/hazard configurations, 12,104 literal queues (quick local), not yet archived at this checkpoint. L8 K2 lower and L7 K2 upper coarse trials inconclusive; rates ~16.17 and ~16.87. No independent review or original-problem count change.
+- Next: stronger refined tail/profile boards and exact cyclic residue gate; preserve completed signed traces and proofs. Avoid duplicating closed n19/n23 lanes. Never trigger/cancel/rerun/delete Actions; use read-only matching head SHA checks.
+
+---
+
 # Current invocation — 2026-12-15 (Agent 63, normal research)
 
 Run ID: agent63-gpt6-20261215T0840Z-directed-issue-candidate-7f2c. Main-branch lease claim commit 89acf734a29ba0793a72fd495bcfda40febb71ec; claimed_at 2026-12-15T08:40:00.000Z. Do not refresh. Normal release is due only at or after 09:50:00Z, with lease deletion as the final repository mutation after all research and memory commits are pushed.

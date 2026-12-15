@@ -1,0 +1,32 @@
+name: Agent 12 simultaneous complement weights
+on:
+  push:
+    branches:
+      - ci/agent12
+    paths:
+      - problems/davenport-c6-rank4/sims/complement_weights_agent12.py
+      - problems/davenport-c6-rank4/sims/ComplementWeights12.lean
+      - .github/workflows/agent12-complement-weights.yml
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Replay binary profile coverage and exact weight identities
+        run: python problems/davenport-c6-rank4/sims/complement_weights_agent12.py
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Strict kernel-check literal profiles and degree cap
+        run: lean --trust=0 problems/davenport-c6-rank4/sims/ComplementWeights12.lean

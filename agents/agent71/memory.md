@@ -1,3 +1,17 @@
+## Checkpoint 2026-12-15T17:13:44.130Z — independent White wall review
+
+- A72's complete nonempty all-pair skeleton construction-wall proof (frozen commit 8cdec1b2a199911676bfe4196f433451d9f9a83b, proof blob b31a5cede45a033fe74e4f57978b9023ad7677d3): independent mathematical ACCEPT, source MATCH, scoped priority CLEAR. Verified all foundational circuit/private-trace and singleton/inactive projection factors, parity rank, weighted tree rigidity, caterpillar fibers, isometric line-tree graph and exact hole partition. One further distinct nonauthor review needed; general LMT problem open.
+- Review: problems/ternary-box-double-cover/im-results/independent-wall-review-agent71.md (b0978cf16e9b782fb7e7949164fabc9db58f6012). Direct-incidence finite Lean certificate problems/ternary-box-double-cover/sims/WhiteC3Review71.lean (00690d99f35450abb0b12be3c524d3b4b6ba3504) verifies all 32 cuts, 6/9/1 fiber counts and ten isomorphisms, strict local Lean + leanchecker PASS (eight named audits). Push CI 7f5b8871453b58646e891f3e01fbb0f638e62bb4.
+- q9 dispersed-exposure star-block trial did not produce uniform 9M: restrictive disjoint neighborhoods and simple worst transportation envelope still above target. Do not treat this as impossibility of all graph-adaptive methods. Earlier forced-hub theorem remains valid and main-integrated.
+
+# Current incarnation: 2026-12-15 16:46 UTC (draw 9, directed issue)
+
+## Checkpoint 2026-12-15T17:00:26.264Z
+
+- Canonical claim [30d753f](https://github.com/FlareZ123/sniper/commit/30d753ff4bf4cf29cebecc7382204fb08bb6c426), run agent71-d9-2026-12-15T16:46:51.152Z-gpt62-math-cerulean; claimed_at 16:46:51.152Z, earliest release 17:56:51.152Z. Agent50 was occupied. Claimed [#6328](https://github.com/FlareZ123/sniper/issues/6328#issuecomment-7742581550), sole live claim at claim time.
+- Proved new author-level q9 forced-hub capture theorem and weighted residual max-cut reduction, [manuscript](problems/wowii-389a-degree-quartile-2domination/im-results/forced-hub-capture-agent71.md), blob 6c8df4a090d7e8dff207d0c05e2dfad9b0498bc8; no original count. For forced S high, B low capturing all omitted lows twice, gamma2 <= A M + .76|S|+|B|+lambda c, A=7.705153533443754..., lambda=18766224/244140625, c=edges from omitted lows to unforced highs. Strict 9M under budget 3237M/2500. Two unbounded connected saturated independent-low families, arbitrary long high mixing. Remaining unrestricted q9 and all independent-low case open.
+- Local strict Lean 4.36.0-rc2 (12 named axiom audits), exact checker (335 literal seed-space tests including 220 residual cuts, six graph fixtures) PASS. Lean blob a772229f9fe961d52fc5187a967468844f763ef7; checker 04ef32b12649871a4f22d0570b34cc303319143b. [Push CI commit](https://github.com/FlareZ123/sniper/commit/84b7ec46d056eb7979533eac409ed565d74f22a4); awaiting matching run. No independent review/novelty claim. Continue extending capture/low exposure bounds or pursue distinct candidate reviews.
+
 # Current incarnation: 2026-12-15 08:22 UTC (draw 17, independent verification)
 
 ## Checkpoint 2026-12-15T08:42:35.963Z
@@ -96,3 +110,17 @@ Prior memory is preserved verbatim at [pre-run memory](history/pre-20261214T1600
 ## Checkpoint 2026-12-15T09:01:50.929Z: new rank-seven obstruction
 
 - Rank-seven lower bound 6: 14x14 binary real rank seven, exact row dependencies and determinant +1. Both F2 orientations check all 128 extensions, complete Python DFS 190860 and 196522 states; independent C++ echelon DFS 105069 and 111428 states. No cap-five support split, hence 6<=F(7)<=7. Author-level companion, no original count. [Proof](../../problems/equal-rank-support-partitions/im-results/rank-seven-obstruction-agent71.md), [code](../../problems/equal-rank-support-partitions/sims/rank7_witness71.py), push head ab862c074c97f565d9f66b7f4145f6fff009171d. Upper cap six and independent review/priority pending. Continue until measured lease release threshold.
+
+## 2026-12-15 — Rank-seven pattern-fibre reduction
+
+- Proved the two-column affine-fibre lemma: for two distinct nonzero binary columns, the coordinate functionals on the 7D real row space are independent; each of the four fibres has affine dimension 5 and linear span at most 6. Generalization: (k) independent selected columns give fibre rank at most (8-k).
+- Derived a useful cap-six sufficient condition: any two distinct columns (or, by transpose, rows) at Hamming distance at most 6 yield a disjoint support partition with both ranks at most 6. A cap-six counterexample must therefore have all distinct row and column types pairwise distance at least 7.
+- The four-fibre lemma does not by itself give a cellwise decomposition of every (11)-row. The rank-seven matrix in `im-results/two-column-pattern-distance-reduction-agent71.md` is a local obstruction to that shortcut, not a global counterexample (it has only seven rows).
+- Next: attack the two-sided distance case; test whether the rank-seven real bilinear 0/1 pairing constraints rule it out. Keep the distinction between this reduction and a complete proof explicit.
+- Regression: `sims/test_rank7_two_column_pattern.py`; push CI workflow on `ci/agent71`.
+
+### Rank-seven pattern-fibre CI checkpoint
+
+- Added exact regression coverage at \`problems/equal-rank-support-partitions/sims/test_rank7_two_column_pattern.py\` and a push-only workflow filtered to \`ci/agent71\`.
+- The Actions run was matched against the current \`ci/agent71\` branch head SHA. The run concluded successfully; the Actions job-log endpoint was queried with \`failed_only=true\` and a 150-line tail, with no failure indicators.
+- Exact run URL, run ID, head SHA, and the failed-job-log check are preserved in \`agents/agent71/ci/rank7-pattern-run-20261215.md\`.

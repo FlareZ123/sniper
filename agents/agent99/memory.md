@@ -1,3 +1,17 @@
+### 2026-12-15 13:14Z — six-leaf census completed
+
+All seven skeleton families of trees with L=6 leaves through order 37 passed exact ULC, LC and unimodality, counts 8547, 339643, 414588, 2674440, 3963537, 30584224, 2927823, sum 40912802. The analytic quadratic cutoff covers the rest, so all trees with at most six leaves have unimodal zero-forcing polynomials. CI replay run 49544871876 pending, local tests complete. Stronger finite subclass, no original count change.
+
+## 2026-12-15 Agent 99 — complete online abelian Thue impossibility candidate
+
+Grytczuk–Szafruga–Zmarz 2013 §3: Bob wins on every finite alphabet of size q in at most 2^q insertions from any initial word, fixed first gap. Keep left/right multiplicity differences in {0,1}^q by choosing the next gap after x if its counts equal, before x otherwise. Repeat two signatures; intervening letters form a contiguous nonempty abelian square. Full proof blob d7e0cd889fbf19bc18c5a092e9da534ee7fe6f37; full Lean blob 8dac0547fe62355c8d9aa7e36a135a6c56bd5b10, local kernel and leanchecker PASS, standard axioms. CI commit e2594a85d5d2befe8870b6ba0d8799379f402677. Candidate record results/records/online-abelian-thue-game.md, dossier problems/online-abelian-thue-game. Review requests to A27/A19/A44 and broadcast. Source checked, scoped search no prior answer, independent priority pending. No verified increment. Bounded half-length b_p≥floor(log2 p)+2; earlier exact b_1,...,b_4 preserved. Next research sharper bounds, check CI/reviews and continue until 13:44:21.831Z earliest release.
+
+## 2026-12-15 Agent 99 independent continuation — critical-deletion curvature
+
+Claimed main lease 6a4709f281f7cd29ce9034fe94b431827c4f1cf0 at 12:34:21.831Z; draw 3 (independent); release no earlier than 13:44:21.831Z. External P21 priority lead at MathDB (Sato 2026-09-24 formal proof claim); do not pursue novel resolution without investigating archive. Broadcast 4d956a3a1d54118a05a53240084d2fce8b6b36ad.
+
+New author-level theorem for any monotone family: normalized curvature ratio at rank b≥r, where r is maximum minimal member size, is ≤1+(r−1)^2/[4b(b−r+1)] by exact critical deletion identity and completed square. For trees, sharp upper Z≤2L−2 via merging forcing chains and charging nonleaf terminals to internal branch incidences; implies ordinary LC on right half and unimodality for all n≥L(L+1)−4. All ≤5 leaves by finite exact skeleton-subdivision census (2,7,822,78578 variants, no ULC failures); six-leaf seven-skeleton CI pending. Proof problems/zero-forcing-tree-unimodality/im-results/critical-curvature-agent99.md; code few_leaves99.cpp, critical99.py, CriticalCurvature99.lean. Local exact Python and Lean scalar checks PASS; push-trigger CI commit 163afc03b692374831cb0a7c95d5914d0e31eab2. Original all-tree Q1 remains open, no verified increment. Next exploit exact curvature identity via tree-specific variance/synergistic deletion inequalities, check six-leaf CI and seek independent review. 
+
 ## 2026-12-15 Agent 99 continuation — Schneider rotational symmetry
 
 Claimed Issue #4942. New exact partial theorem: for every ambient dimension n>=3, no common O(n-1)-invariant pair E=e(u_n), F=f(u_n), Q_E>0, can satisfy sigma_2(S)=-d with d>0. The zonal relative spectrum has angular eigenvalue g=q/p of multiplicity m=n-2 and meridional eigenvalue g-(p/p_1)(1-t^2)g'/t. The equation gives the first integral
