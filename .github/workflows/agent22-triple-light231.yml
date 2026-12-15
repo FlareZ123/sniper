@@ -1,0 +1,32 @@
+name: Agent22 triple-light mass 231
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - 'problems/forest-quiver-zeta-residues/sims/triple-light-agent22/**'
+      - '.github/workflows/agent22-triple-light231.yml'
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: problems/forest-quiver-zeta-residues/sims/triple-light-agent22
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {m: 17, q: 0}
+          - {m: 16, q: 1}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/forest-quiver-zeta-residues/sims/triple-light-agent22
+      - run: |
+          python3 project_light.py > projected.txt
+          g++ -O3 -std=c++17 -Wall -Wextra search.cpp -o search
+          ./search 1 1 1 < projected.txt
+          ./search 11 ${{ matrix.m }} ${{ matrix.q }} < projected.txt
