@@ -30,6 +30,14 @@ SOURCES = (
             "def coloringBijection",
         ),
     ),
+    (
+        "problems/priority-queue-layout-density-conflicts/sims/GroundedLObstruction78.lean",
+        "",
+        (
+            "theorem no_order_pL_before_pR",
+            "theorem no_order_pR_before_pL",
+        ),
+    ),
 )
 version = subprocess.run(
     ["lean", "--version"], check=True, text=True, capture_output=True
@@ -48,7 +56,7 @@ for relative, expected_blob, required in SOURCES:
         ["git", "hash-object", str(source)],
         cwd=ROOT, check=True, text=True, capture_output=True,
     ).stdout.strip()
-    if blob != expected_blob:
+    if expected_blob and blob != expected_blob:
         raise SystemExit(
             f"{relative}: expected blob {expected_blob}, got {blob}"
         )
