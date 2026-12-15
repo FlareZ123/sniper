@@ -18,13 +18,22 @@ def runs(w,F):
         rg.append(len(rr)-1)
     return tuple(tuple(r) for r in rr),tuple(rg)
 
+def canonical_palette_word(w):
+    seen={}; out=[]
+    for c in w:
+        if c not in seen: seen[c]=len(seen)
+        out.append(seen[c])
+    return tuple(out)
+
 @lru_cache(None)
-def survive(w,P,h):
+def survive_canonical(w,q,h):
     if not safe(w): return False
     if h==0: return True
-    return all(any(survive(insert(w,g,c),P,h-1)
-                   for c in range(P.bit_length()) if P>>c&1)
-               for g in range(len(w)+1))
+    return all(any(survive_canonical(canonical_palette_word(insert(w,g,c)),q,h-1)
+                   for c in range(q)) for g in range(len(w)+1))
+
+def survive(w,P,h):
+    return survive_canonical(canonical_palette_word(w),P.bit_count(),h)
 
 @lru_cache(None)
 def frozen_square(w,F):
