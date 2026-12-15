@@ -55,7 +55,7 @@ B(T,S)=TS+S-T+1=0.
 ]
 This is a fixed non-binomial curve, of total degree two, in the two-dimensional torus.
 
-The Lean file proves the exact polynomial factorization and the sign-swap identities. The valuation argument above uses only that the non-contact factor is a unit.
+The Lean file proves the exact polynomial factorization, sign-swap identities, rational contact identity, and denominator-cleared Fermat-quotient identity. The valuation argument above uses only that the non-contact factor is a unit.
 
 ## 3. A one-variable Fermat-quotient form
 
