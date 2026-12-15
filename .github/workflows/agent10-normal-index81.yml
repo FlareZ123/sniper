@@ -1,0 +1,59 @@
+name: Agent10 directional extraspecial gap arithmetic
+on:
+  push:
+    branches: ['ci/agent10']
+    paths:
+      - 'problems/homomorphism-p-rank-divisibility/sims/NormalIndex81_10.lean'
+      - '.github/workflows/agent10-normal-index81.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/homomorphism-p-rank-divisibility/sims/NormalIndex81_10.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay scalar bounds and finite exponent patterns
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object 'problems/homomorphism-p-rank-divisibility/sims/NormalIndex81_10.lean')" = aa89fe0090ca698a77c4a4a972f008719b6d8f6e
+          mkdir -p result
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/homomorphism-p-rank-divisibility/sims/NormalIndex81_10.lean' | tee result/kernel.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          names = {'leading_patterns6','five_ones','lift_saving_five','lift_saving_six','all_ones_five','all_ones_six','below_square_five','below_square_six','gaussian_bounds','five_absorbs','six_absorbs','sum_three','sum_four','leading_patterns','lift_saving_three','lift_saving_four','three_absorbed','gap_expansion','below_offset','below_square','hyperplane_count','absorbed_sum'}
+          observed = set()
+          for line in Path('result/kernel.log').read_text().splitlines():
+              match = re.fullmatch(r"'NormalIndex81_10\.(\w+)' depends on axioms: \[(.*)\]", line)
+              assert match, line
+              name, axioms = match.groups()
+              assert name not in observed, name
+              assert set(filter(None, axioms.split(', '))) <= {'propext','Classical.choice','Quot.sound'}, line
+              observed.add(name)
+          assert observed == names, (observed, names)
+          print('PASS: all 22 declarations, standard axioms only')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: directional-gap-lean-kernel
+          path: result/
+          retention-days: 30
