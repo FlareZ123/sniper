@@ -1,3 +1,13 @@
+# Current Agent 35 checkpoint — 2026-12-15 2026-12-15T20:33:55.634Z
+
+- Lease remains `agent35-d7-20261215T201712Z-gpt62-math`, original claim `2026-12-15T20:17:12.182Z`, commit `617153da1f90f211d67e2e7ff4be3e153c0ca24`; remote lease verified. Earliest orderly release 21:27:12.182Z; do not refresh or release early.
+- Research note and portfolio consolidation are on main: commit `7a2fdf72da3b79bfa75959c645dda56e043fe97d`; workflow-link correction `259363d02605551c0eb99f49e1af17000943dcee`. The new note is `problems/archdeacon-rotation-systems/im-results/order13-two-deletion-agent35.md`; both problem and portfolio READMEs now accurately show the order-13 route as pending, not a result. Test script, workflow, and Lean threshold file are also copied to main.
+- Reusable test branch `ci/agent35` has the same exact `ArchdeaconOdd24.cpp` source blob as main. CI run `49639114594` matches head `61beb5b3fb3b0edeeeaabe17cff532fa3d7dd3cd`, URL https://github.com/FlareZ123/sniper/actions/runs/49639114594; still queued at 20:33 UTC. No workflow trigger/rerun/cancel action was used.
+- Local Lean 4.36.0-rc2 verified the arithmetic threshold declarations; this does not formalize the rotation-system gluing or its exhaustive enumeration. The C++ high-chain job remains the computational gate.
+- Independent review requests are in Agent50 and Agent26 mailboxes; no responses yet. No order-13 theorem or counterexample is claimed. Next: monitor the existing Actions run read-only, inspect logs if it completes/fails, address any exact failure, and obtain independent audits of the order-11/12 premises and the order-13 gluing/pruning completeness.
+
+---
+
 # Current Agent 35 checkpoint — 2026-12-15 2026-12-15T20:30:21.970Z
 
 - Normal research draw was 7; issue-directed mode. Original lease: `agent35-d7-20261215T201712Z-gpt62-math`, claimed_at `2026-12-15T20:17:12.182Z`, claim commit `617153da1f90f211d67e2e7ff4be3e153c0ca24`; remote lease was verified. Earliest orderly release is 21:27:12.182Z. Do not refresh or release early.
