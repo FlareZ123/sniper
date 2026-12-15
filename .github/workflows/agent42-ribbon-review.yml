@@ -1,11 +1,13 @@
-name: Agent42 quadratic ribbon review
+name: Agent42 quadratic ribbon and square-plus-five review
 on:
   push:
     branches:
       - ci/agent42
     paths:
       - 'problems/skew-fkm-shift-bound/**'
+      - 'problems/homomorphism-p-rank-divisibility/**'
       - 'scripts/agent42_ribbon_review.py'
+      - 'scripts/agent42_square_five_review.py'
       - '.github/workflows/agent42-ribbon-review.yml'
 permissions:
   contents: read
@@ -17,11 +19,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Replay exact rational and unscaled certificates
+      - name: Replay quadratic-ribbon exact rational and unscaled certificates
         run: python3 scripts/agent42_ribbon_review.py
+      - name: Replay square-plus-five incidence and cubic-shadow regressions
+        run: python3 scripts/agent42_square_five_review.py
       - uses: leanprover/lean-action@v1
         with:
           lean-version: leanprover/lean4:v4.36.0-rc2
           use-mathlib-cache: false
       - name: Kernel-check strict Lean scalar statements
-        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/QuadraticRibbon73.lean
+        run: |
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/QuadraticRibbon73.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/homomorphism-p-rank-divisibility/sims/TernarySquareFiveClassFourNoncore15.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/homomorphism-p-rank-divisibility/sims/DeepPlane56_24.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/homomorphism-p-rank-divisibility/sims/TernarySquareFiveHighClass37.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/homomorphism-p-rank-divisibility/sims/ClassFour24.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/homomorphism-p-rank-divisibility/sims/ClassThreeObstruction92.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/homomorphism-p-rank-divisibility/sims/SquareFive92.lean
