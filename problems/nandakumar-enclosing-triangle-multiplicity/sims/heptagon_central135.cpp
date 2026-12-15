@@ -76,6 +76,9 @@ void minheight135(I H,I J,I a){
 void singleton135(I H,I J,I a,I C,I B){
  H=pos(H);J=pos(J);a=pos(clip(a,I::raw(0,S)));I P=pos(H*J);
  needpos(1-P);needpos(1-C);needpos(1-a);
+ // Stationary singleton identity: Q(1-a^2) < 8a^3/27.
+ // This exact necessary cut is proved in the Agent66 research note.
+ needpos(8*cube(a)-27*P*(1-sq(a)));
  minheight135(H,J,a);
  // Sharp stable product cap: (2a+P)^3>27P.
  if((cube(2*a+P)-27*P).h<=0)throw Reject{"sharp product"};
