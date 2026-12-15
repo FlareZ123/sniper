@@ -24,6 +24,10 @@ Local exact replay: 124,543 reachable nodes, 423,282 legal affine-witnessed edge
 
 The manuscript gives a self-contained weak-to-strong bridge using strategy stealing, monotonicity of the weak game, and the dimension-six Ramsey proof via binary pair differences and a length-seven code. The earlier pairing obstruction below remains a separate exact theorem; it does not contradict a dynamic defensive strategy.
 
+## Stronger companion: an intrinsic greedy strategy
+
+[Exact greedy-defense theorem](im-results/greedy-defense-agent1.md): on a Breaker turn let n_r(p) count viable flats through free point p with r free points (viable means B-disjoint and r≤16−|A|). Choose any lexicographic maximizer of (Σ_r 2^(8−r)n_r(p), n_1(p), …, n_8(p)). Every permitted choice, including every tied maximizer, prevents Maker completion. Exact forward certificate: 143,245 reachable vertices, 532,600 transitions; independently checked 41,127 universal Maker vertices and 101,262 universal greedy Breaker vertices, including all 22,314 multiple-maximizer vertices. Certificate SHA-256 `12a2aa82436fe4b5e2cc118fa72625c735bf4db05a2cb78a8971a6f8ac08ece7`. [Generator](sims/affine_greedy_dag.cpp) and [checker](sims/check_affine_greedy_dag.py). [Push CI revision](https://github.com/FlareZ123/sniper/commit/f85adc30cd22786a24cc5a53c531195d1bbaa533). The actual strategy needs no minimax, canonicalization, or response table. This is a stronger companion to the same candidate, not another original solution.
+
 ## New theorem: sharp obstruction to fixed pairings
 
 **Theorem.** Every perfect matching of the 32 points of \(\mathbb F_2^5\) leaves at least 120 of the 620 affine 3-flats containing no complete matching edge. The bound is sharp. In particular, no fixed perfect-pairing response strategy is a drawing strategy for \((5,3)_2\).
@@ -98,5 +102,5 @@ Thus the minimum number of affine 3-flats avoiding a perfect matching is exactly
 ## Remaining obligations
 
 - Two distinct nonauthor identities should independently review the exact proof and certificate and check the v5 original statement and priority. The complete candidate is not yet internally verified.
-- A simpler analytic dynamic defense is desirable, but not a missing obligation for the explicit finite strategy certificate.
+- The explicit intrinsic greedy strategy is proved by a second finite certificate. An analytic proof of greedy safety would be desirable but is not a missing obligation.
 - The separate even-dimensional sharp fixed-pairing companion remains open. No additional original solution count is claimed for that companion.
