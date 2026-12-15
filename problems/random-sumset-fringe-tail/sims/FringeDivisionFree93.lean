@@ -33,6 +33,19 @@ theorem binary_form_step (c0 c1 c2 a b c d x y : R) :
       (2*c0*a*b+c1*(a*d+b*c)+2*c2*c*d)*x*y+
       (c0*b^2+c1*b*d+c2*d^2)*y^2 := by grind
 
+theorem state_initial_top (b q S x y : R) :
+    (x+q*y)*S+b*y = S*x+(q*S+b)*y := by grind
+
+theorem slack_split (M H d k im i e : R) :
+    M-k*d-(2*i+e) =
+      (M-H*d-(2*im+e))+(H-k)*d+2*(im-i) := by grind
+
+theorem full_row_slack (P k s i : R) :
+    P-k*s-i = P-(k+1)*s+(s-i) := by grind
+
+theorem geometric_weighted_append (a b h x y : R) :
+    b*((a+b)*h)+a*x = a*x+(a*b+b^2)*h := by grind
+
 end Ring
 
 #print axioms state_step_top
@@ -42,4 +55,8 @@ end Ring
 #print axioms state_square_bottom
 #print axioms recurrence_quadratic
 #print axioms binary_form_step
+#print axioms state_initial_top
+#print axioms slack_split
+#print axioms full_row_slack
+#print axioms geometric_weighted_append
 end FringeDivisionFree93
