@@ -1,0 +1,109 @@
+"""Exact checks for equality cases in the endpoint Bernstein finite-difference cone."""
+from fractions import Fraction as Q
+from itertools import product, combinations
+from math import comb
+
+
+def elementary(xs):
+    out = [Q(1)]
+    for x in xs:
+        nxt = [Q(0)] * (len(out) + 1)
+        for k, a in enumerate(out):
+            nxt[k] += a
+            nxt[k + 1] += x * a
+        out = nxt
+    return out
+
+
+def word_moments(C, xs):
+    n = len(xs)
+    e = elementary([Q(x, C) for x in xs])
+    return [e[k] / comb(n, k) for k in range(n + 1)]
+
+
+def finite_difference(m, k, r):
+    return sum(((-1)**ell * comb(r, ell) * m[k + ell]
+                for ell in range(r + 1)), Q(0))
+
+
+def subset_identity(C, xs, k, r):
+    n = len(xs)
+    m = word_moments(C, xs)
+    lhs = finite_difference(m, k, r)
+    rhs_sum = Q(0)
+    for U_tuple in combinations(range(n), k + r):
+        U = set(U_tuple)
+        for S_tuple in combinations(sorted(U), k):
+            S = set(S_tuple)
+            term = Q(1)
+            for i in S:
+                term *= Q(xs[i], C)
+            for j in U - S:
+                term *= Q(C - xs[j], C)
+            rhs_sum += term
+    rhs = rhs_sum / (comb(n, k + r) * comb(k + r, k))
+    assert lhs == rhs, (C, xs, k, r, lhs, rhs)
+    return lhs
+
+
+def predicted_zero(C, xs, k, r):
+    positive = sum(x > 0 for x in xs)
+    below_one = sum(x < C for x in xs)
+    return positive < k or below_one < r
+
+
+def check_word(C, xs, k, r):
+    value = subset_identity(C, xs, k, r)
+    assert value >= 0
+    assert (value == 0) == predicted_zero(C, xs, k, r), (
+        C, xs, k, r, value
+    )
+
+
+def check_mixture(C, words, weights, k, r):
+    assert all(w > 0 for w in weights)
+    mixed = [Q(0)] * (len(words[0]) + 1)
+    for xs, w in zip(words, weights):
+        moments = word_moments(C, xs)
+        mixed = [a + w*b for a, b in zip(mixed, moments)]
+    value = finite_difference(mixed, k, r)
+    assert value == sum((
+        w * subset_identity(C, xs, k, r)
+        for xs, w in zip(words, weights)
+    ), Q(0))
+    expected = all(
+        predicted_zero(C, xs, k, r) for xs in words
+    )
+    assert (value == 0) == expected, (
+        C, words, weights, k, r, value
+    )
+    assert value >= 0
+
+
+def main():
+    word_cases = 0
+    for C in range(1, 4):
+        for n in range(1, 6):
+            for xs in product(range(C + 1), repeat=n):
+                for k in range(n + 1):
+                    for r in range(n - k + 1):
+                        check_word(C, xs, k, r)
+                        word_cases += 1
+
+    mixture_cases = 0
+    for C, n in ((1, 2), (2, 3)):
+        words = list(product(range(C + 1), repeat=n))
+        for i, left in enumerate(words):
+            for right in words[i:]:
+                for weights in ((Q(1), Q(1)), (Q(1), Q(2)), (Q(2), Q(3))):
+                    for k in range(n + 1):
+                        for r in range(n - k + 1):
+                            check_mixture(C, (left, right), weights, k, r)
+                            mixture_cases += 1
+
+    print(f"finite-difference word equality: PASS ({word_cases} cases)")
+    print(f"positive-mixture equality: PASS ({mixture_cases} cases)")
+
+
+if __name__ == "__main__":
+    main()
