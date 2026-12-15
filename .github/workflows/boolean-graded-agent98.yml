@@ -6,6 +6,7 @@ on:
       - ci/agent98
     paths:
       - 'problems/boolean-zeta-catalan-eigenspaces/sims/check_graded_two_adic98.py'
+      - 'problems/boolean-zeta-catalan-eigenspaces/sims/check_graded_five98.py'
       - '.github/workflows/boolean-graded-agent98.yml'
 
 permissions:
@@ -25,3 +26,5 @@ jobs:
           python-version: '3.12'
       - name: Check finite graded certificates and independent literal matrices
         run: python -B problems/boolean-zeta-catalan-eigenspaces/sims/check_graded_two_adic98.py
+      - name: Check all-degree mod-25 specialization
+        run: python -B problems/boolean-zeta-catalan-eigenspaces/sims/check_graded_five98.py
