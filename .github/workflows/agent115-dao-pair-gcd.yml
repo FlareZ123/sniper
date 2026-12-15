@@ -1,0 +1,27 @@
+name: Agent115 mixed-degree Dao pair gcd
+on:
+  push:
+    branches: [ci/agent115]
+    paths:
+      - 'problems/dao-four-cubes-membership/sims/DaoPairGcd115.lean'
+      - 'problems/dao-four-cubes-membership/sims/dao_pair_gcd115.py'
+      - '.github/workflows/agent115-dao-pair-gcd.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict scalar kernel and exact envelope replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd problems/dao-four-cubes-membership/sims
+          test "$(git hash-object DaoPairGcd115.lean)" = f3be2181a58d2818785a4aa41d90be2357466e2b
+          test "$(git hash-object dao_pair_gcd115.py)" = 03733eca97395c150774f986cedaf28abd5bd9e5
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o DaoPairGcd115.olean DaoPairGcd115.lean
+          LEAN_PATH="$PWD" leanchecker DaoPairGcd115
+          python3 dao_pair_gcd115.py
