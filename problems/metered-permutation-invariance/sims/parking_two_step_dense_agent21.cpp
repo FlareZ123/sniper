@@ -147,10 +147,11 @@ template<class Out>pair<Layers<Out>,Rate> step2(const Layers<V>&v){auto out=allo
 // then rotate the two high bits to the low end. No full-size second board.
 template<bool RateOnly>Rate stream_step(Layers<V>&v){Rate all;
  #pragma omp parallel
- {Rate rr;vector<V> scratch[4];
+ {Rate rr;
  #pragma omp for schedule(dynamic,1)
  for(int S=0;S<(1<<(t-2));S++){
   int b=pc(S);if(b>L)continue;int h=t-2-b;
+  vector<V> scratch[4]; // exact group-sized capacities, never propagate old capacity
   if constexpr(!RateOnly)for(int j=0;j<4;j++){int U=S|(j<<(t-2));scratch[j].assign(v[U].size(),SENT);}
   for(const Row&r:rows[b]){size_t q=r.pairs.size();const V*vin[MAXP],*den[MAXP];V*vout[MAXP];I F[J][J],raws[MAXP];
    for(size_t j=0;j<q;j++){const auto&e=r.pairs[j];int U=S|(e.newBits<<(t-2));vin[j]=v[U].data()+e.target->off;if constexpr(RateOnly){int P=(S<<2)|e.oldBits;den[j]=v[P].data()+e.target->off;}else vout[j]=scratch[e.oldBits].data()+e.target->off;}

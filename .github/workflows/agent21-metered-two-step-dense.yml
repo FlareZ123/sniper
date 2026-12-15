@@ -44,7 +44,7 @@ jobs:
       - run: |
           cd problems/metered-permutation-invariance/sims/
           g++ -O3 -march=native -std=c++17 -fopenmp parking_two_step_dense_agent21.cpp -o /tmp/parking
-          OMP_NUM_THREADS=4 /tmp/parking 23 ${{ matrix.t }} ${{ matrix.L }} 4 2 ${{ matrix.sign }} ${{ matrix.H }} 8 2 ${{ matrix.C }} | tee /tmp/${{ matrix.side }}.log
+          MALLOC_ARENA_MAX=2 OMP_NUM_THREADS=4 /tmp/parking 23 ${{ matrix.t }} ${{ matrix.L }} 4 2 ${{ matrix.sign }} ${{ matrix.H }} 8 2 ${{ matrix.C }} | tee /tmp/${{ matrix.side }}.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
