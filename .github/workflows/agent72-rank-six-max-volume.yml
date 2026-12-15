@@ -1,0 +1,35 @@
+name: Agent72 rank-six maximum-volume proof
+on:
+  push:
+    branches:
+      - ci/agent72
+    paths:
+      - 'problems/binary-rank-six/sims/**'
+      - '.github/workflows/agent72-rank-six-max-volume.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/binary-rank-six/sims
+      - name: Exact rank-six lower and upper certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/binary-rank-six/sims
+          python3 check_lower.py
+          g++ -std=c++20 -O3 agent72/clique.cpp -o /tmp/clique
+          g++ -std=c++20 -O3 agent72/embed.cpp -o /tmp/embed
+          /tmp/clique 13 > /tmp/exceptions.txt 2> /tmp/clique.log
+          cat /tmp/clique.log
+          grep -Fx 'COMPLETE 0 64310 threshold 13 scanned 37796 surviving 12557 peels 919727 nodes 16515195 leaves 2058578 exceptions 6828' /tmp/clique.log
+          test "$(wc -l < /tmp/exceptions.txt)" = 6828
+          /tmp/embed witnesses.txt < /tmp/exceptions.txt > /tmp/unmatched.txt 2> /tmp/embed.log
+          cat /tmp/embed.log
+          grep -Fx 'CHECKED 6828 UNMATCHED 0' /tmp/embed.log
+          test ! -s /tmp/unmatched.txt
