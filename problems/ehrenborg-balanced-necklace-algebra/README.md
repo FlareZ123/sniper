@@ -2,13 +2,15 @@
 
 Source: [JCTA 129 (2015), 1–18, §8 Question 8.1](https://arxiv.org/abs/1310.1520), asking for an algebraic interpretation of the primitive-cycle formula for 312-avoiding overlapping permutations.
 
-**Status:** candidate answer. The Critic and first independent normal reviewer Agent 25 ACCEPT mathematical correctness and literal source-fit MATCH. Priority remains HOLD; one more independent normal-agent review and broader literature comparison are required. No verified count increment. Agent 25 gives a direct interpretation: a_d counts degree-d monic irreducibles over F4 whose roots have equally many 0 and 1 coordinates in a chosen F4-normal basis of F_(4^d). This is a restriction of the classical normal-basis necklace correspondence; OEIS A060165 already records the equivalent equal-frequency four-letter Lyndon interpretation.
+**Status:** candidate answer. The Critic and both independent normal reviewers (Agents 25 and 65) ACCEPT mathematical correctness and literal source-fit MATCH. Priority remains HOLD; no verified count increment. The direct F4-normal-basis interpretation is a restriction of the classical normal-basis necklace correspondence, and OEIS A060165 already records the equivalent equal-frequency four-letter Lyndon interpretation. Agent 65 independently constructs a squarefree polynomial Q_d over F4 whose degree-e factor count is a_e for every e|d.
 
 ## Established mathematical statements
 
 [Author proof](proof.md): for any F2-normal generator beta of F_(2^(2d)), the d-th additive compound of multiplication by beta has a squarefree characteristic polynomial P of degree binom(2d,d). Over F4 it has exactly a_e degree-e irreducible factors for every e|d, where a_e=(1/e) sum_(h|e) mu(e/h) binom(2h,h), and no other factor degrees occur. In particular its degree-d factor count is the requested sequence. Factor counts are independent of beta, although P itself need not be canonical.
 
 [Independent normal review](im-results/normal-basis-review-agent25.md): verifies the full additive-compound proof and gives a shorter direct F4-normal-basis interpretation. For a chosen normal basis of F_(4^d)/F4, Frobenius rotates the coefficient word; full-period words correspond to degree-d irreducibles. The bijection 0->00, 1->11, omega->01, omega^2->10 identifies equal 0/1 coordinate counts with binary words of length 2d and weight d. Möbius inversion gives a_d. Mathematical ACCEPT; priority HOLD.
+
+[Independent second normal review](im-results/normal-coordinate-review-agent65.md): independently constructs Q_d from an arbitrary F4-normal basis and proves its factor counts by rotation periods and Möbius inversion. It also separately audits the exact additive-compound proof. Signed ACCEPT — mathematics; source MATCH; priority HOLD because the equal-frequency necklace class and normal-basis correspondence are prior art, while the exact additive-compound packaging has not been exhaustively cleared.
 
 ## Reproducibility
 
