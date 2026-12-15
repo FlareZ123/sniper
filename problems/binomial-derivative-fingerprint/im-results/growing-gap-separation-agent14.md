@@ -108,6 +108,24 @@ For completeness, in the distinct regime \(g=M^{c+o(1)}\) with \(c>1\) and \(m=M
 \]
 Indeed \(b<4M\); upper and lower integral estimates on \(\sum_{i<g}\log(1+b/(b+m+M+i))\) give \((c-1+o(1))b\log M\), while \(\log U\le m\log M+O(m)\) first gives \(b=O(m)\). Then \(\log(b)_m=m\log m+O(m)\) (use \(m!\le(b)_m\le((C+1)m)^m\)), and \(\log U=(1-a+o(1))m\log M\). In the low orientation, \(g<km\) and the weighted transfer on the long anchor give \(c\le\min(1+a,2-a)\); the latter uses \(l/k\to\infty,\ t=o(m)\), \(A=(l+1)_{m+t}\), \(B=(l+k+t+1)_m\), \(C=(k+1)_t\), and \(P=O(M)\). BHP on the positive anchor gives \(a\le21c/40\).
 
+## 4. Prime-free symmetric blocks: stronger excluded middle window
+
+In section 2, the entire block A=(b+M)_{m+u} in (6) is prime-free for all sufficiently large M. Indeed any prime p in A exceeds all factors of (b)_m; all factors of B=(b+M+m+v)_u strictly exceed p, yet are less than 2p since b,m,u,v=o(M). Thus p cannot divide either right-hand factor. The endpoint of A is asymptotic to M, so the Baker–Harman–Pintz short-prime-interval theorem forces
+\[
+ m+u=O(M^{21/40}).
+\]
+In particular, min(c,1+a-c)<=21/40. Combining with (7), the magnitude equality alone requires
+\[
+ c\le\min\{(1+2a)/3,21/40\}
+ \quad\text{or}\quad
+ c\ge\max\{(2+a)/3,1+a-21/40\}.
+\]
+This strictly strengthens the earlier middle-window exclusion whenever a>23/80. For a>21/40 the entire regime a<c<1 is impossible, already from the symmetric magnitude identity.
+
+There is an analogous prime-free block in the low positive-anchor equation of section 3: A'=(k+v'+1)_{u'+m}, B'=(k+1)_{u'}, C'=(2k+g+t+1)_m. By the strict middle separation, v'/u' grows by a positive power, and m/u' tends to zero by a power; hence v'>u'+m for all sufficiently large M. Any prime p in A' exceeds every factor of B'. The factors of C' exceed every factor of A', but are less than 2p, because the largest factor of C' is 2k+u'+v'+m<2(k+v'+1). This proves A' is prime-free and gives m+u'=O(M^{21/40}) as well. These are constant-factor short-interval restrictions in addition to the transfer inequalities (7) and section 3. No effective numerical threshold is asserted for the BHP exponent.
+
+In particular, for a<c<1 the low positive orientation is reduced to the two disjoint branches above, together with the strengthened logarithmic necessary conditions of section 3; this is not a full exclusion of the two branches.
+
 ## Status
 
 The results narrow the variable-gap parameter space and extend fixed-gap finiteness to growing multipliers. They use classical Ljunggren/Schmidt theorems only through the fixed-gap note, and the same BHP and weighted valuation lemma as the earlier work. They do not prove that the remaining low-reflected region has no non-neighbor coincidence. No new original problem count.
