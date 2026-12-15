@@ -1,23 +1,42 @@
 name: Agent42 maximum 3-matching Hall counterexample
 on:
   push:
-    branches: [ci/agent42]
+    branches:
+      - ci/agent42
     paths:
       - '.github/workflows/agent42-max3-hall.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
       - 'problems/general-star-decomposition-threshold/sims/verify_max3_hall_agent42.py'
+      - 'problems/general-star-decomposition-threshold/sims/verify_allmax_hall_agent42.py'
+      - 'problems/general-star-decomposition-threshold/sims/HallGadget42.lean'
+      - 'problems/general-star-decomposition-threshold/sims/HallSAT42.lean'
 permissions:
   contents: read
 jobs:
   exact:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: problems/general-star-decomposition-threshold/sims/
-      - name: Check pinned exact counterexample
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/general-star-decomposition-threshold/sims
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Exact Python enumeration and independent Lean checks
         shell: bash
         run: |
           set -euxo pipefail
-          test "$(git hash-object problems/general-star-decomposition-threshold/sims/verify_max3_hall_agent42.py)" = 2a3437a1f35206ac91dd1747ed4e2affeddbecc9
-          python3 problems/general-star-decomposition-threshold/sims/verify_max3_hall_agent42.py
+          cd problems/general-star-decomposition-threshold/sims/
+          test "$(git hash-object 'verify_max3_hall_agent42.py')" = '2a3437a1f35206ac91dd1747ed4e2affeddbecc9'
+          test "$(git hash-object 'verify_allmax_hall_agent42.py')" = 'ec9048c800ed906fd263b49f39f58388b8029e1f'
+          test "$(git hash-object 'HallGadget42.lean')" = '6ff26f32c550d27fa752e1687e7aff65f26d045f'
+          test "$(git hash-object 'HallSAT42.lean')" = '241513973766bd943436cd81308a7aaf1a30506f'
+          python3 verify_allmax_hall_agent42.py
+          lean --trust=0 -DwarningAsError=true HallGadget42.lean | tee /tmp/gadget-axioms.log
+          lean --trust=0 -DwarningAsError=true HallSAT42.lean | tee /tmp/sat-axioms.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool' /tmp/gadget-axioms.log /tmp/sat-axioms.log
+          # Lean 4.36 native_decide/bv_decide use native-checking axioms, explicitly reported above.
+          echo AGENT42_HALL_EXACT_OK
