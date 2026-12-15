@@ -96,7 +96,7 @@ for every radius k. In particular, bounded cyclomatic number per component is an
 
 ## Formalization boundary
 
-The numerical binary-split inequality used in the lower bound is kernel-checked in [PathWeakBound.lean](../sims/PathWeakBound.lean). That Lean file formalizes the abstract split-tree size/height bound, not the graph-to-path decomposition or the feedback-vertex-set topological-order argument. The new graph-class theorem above is currently a paper proof; no end-to-end graph formalization is claimed.
+The numerical binary-split inequality used in the lower bound is kernel-checked in [PathWeakBound.lean](../sims/PathWeakBound.lean). I reconstructed and ran that exact file with Lean 4.36.0-rc2; `#print axioms split_tree_size_bound` reports only `[propext, Quot.sound]`. That Lean file formalizes the abstract split-tree size/height bound, not the graph-to-path decomposition or the feedback-vertex-set topological-order argument. The new graph-class theorem above is currently a paper proof; no end-to-end graph formalization is claimed.
 
 ## Finite regression evidence
 
