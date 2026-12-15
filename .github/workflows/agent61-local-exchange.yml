@@ -1,4 +1,4 @@
-name: Agent61 path-augmenting 2-domination exchange
+name: Agent61 path and branching-tree 2-domination exchange
 on:
   push:
     branches: [ci/agent61]
@@ -22,7 +22,7 @@ jobs:
             .github/actions/setup-pinned-lean
           sparse-checkout-cone-mode: false
       - uses: ./.github/actions/setup-pinned-lean
-      - name: Replay path-exchange search and domination witnesses
+      - name: Replay path/tree exchange search and domination witnesses
         run: python3 problems/wowii-389a-degree-quartile-2domination/sims/local_exchange61.py
       - name: Kernel-check strict exchange theorem
         run: lean problems/wowii-389a-degree-quartile-2domination/formal/LocalExchange61.lean
