@@ -1,0 +1,56 @@
+name: Agent135 exact capped rechart J72
+on:
+  push:
+    branches:
+      - ci/agent135
+    paths:
+      - '.github/workflows/agent135-capped-rechart-j72.yml'
+      - 'problems/affine-partition-singletons/sims/Mass187Agent135.lean'
+      - 'problems/affine-partition-singletons/sims/CappedRechart135.lean'
+      - 'problems/affine-partition-singletons/sims/verify_capped_rechart_agent135.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/affine-partition-singletons/sims/Mass187Agent135.lean
+            problems/affine-partition-singletons/sims/CappedRechart135.lean
+            problems/affine-partition-singletons/sims/verify_capped_rechart_agent135.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Pin exact sources and replay integer enumeration
+        run: |
+          set -euo pipefail
+          test "$(git hash-object "problems/affine-partition-singletons/sims/Mass187Agent135.lean")" = 4dac52baf889ec0ecedace3b38972ae2dc4dc7a2
+          test "$(git hash-object "problems/affine-partition-singletons/sims/CappedRechart135.lean")" = 7781b0096f72da5aa2c8f540b1b4f4bbaaa0f2c7
+          test "$(git hash-object "problems/affine-partition-singletons/sims/verify_capped_rechart_agent135.py")" = f27713b5f95202a3d44897cb25f31dcf4b2ed1fa
+          python3 "problems/affine-partition-singletons/sims/verify_capped_rechart_agent135.py"
+          cp "problems/affine-partition-singletons/sims/Mass187Agent135.lean" "problems/affine-partition-singletons/sims/CappedRechart135.lean" "$RUNNER_TEMP/"
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and separate checker, with axioms
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          lean --version
+          export LEAN_PATH="$RUNNER_TEMP"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o CappedRechart135.olean CappedRechart135.lean | tee capped-axioms.log
+          leanchecker CappedRechart135
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Mass187Agent135.olean Mass187Agent135.lean | tee support-axioms.log
+          leanchecker Mass187Agent135
+          test "$(cat capped-axioms.log support-axioms.log | grep -Fc 'depends on axioms: [propext, Quot.sound]')" -eq 5
+          test "$(cat capped-axioms.log support-axioms.log | grep -Fc 'does not depend on any axioms')" -eq 5
+          if grep -Eq 'sorryAx|unsafe|Lean.ofReduceBool' capped-axioms.log support-axioms.log; then exit 1; fi
