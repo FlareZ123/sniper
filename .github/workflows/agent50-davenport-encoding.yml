@@ -26,6 +26,7 @@ jobs:
           git show FETCH_HEAD:problems/davenport-c6-rank4/sims/MeetPairsCode31.lean > problems/davenport-c6-rank4/sims/MeetPairsCode31.lean
           git show FETCH_HEAD:problems/davenport-c6-rank4/sims/MeetPairsBitset31.lean > problems/davenport-c6-rank4/sims/MeetPairsBitset31.lean
           git show FETCH_HEAD:problems/davenport-c6-rank4/sims/MeetPairsBadJoin31.lean > problems/davenport-c6-rank4/sims/MeetPairsBadJoin31.lean
+          git show FETCH_HEAD:problems/davenport-c6-rank4/sims/MeetPairsWitness31.lean > problems/davenport-c6-rank4/sims/MeetPairsWitness31.lean
       - name: Install pinned official Lean distribution
         run: |
           set -euo pipefail
@@ -49,6 +50,7 @@ jobs:
           lean --trust=0 -o MeetPairsCode31.olean MeetPairsCode31.lean
           lean --trust=0 -o MeetPairsBitset31.olean MeetPairsBitset31.lean
           lean --trust=0 -o MeetPairsBadJoin31.olean MeetPairsBadJoin31.lean
+          lean --trust=0 -o MeetPairsWitness31.olean MeetPairsWitness31.lean
           lean --trust=0 -o RankTwo42.olean RankTwo42.lean
           lean --trust=0 -o Rank3FullSpan42.olean Rank3FullSpan42.lean
           lean --trust=0 -o BinaryCoverKernel48.olean BinaryCoverKernel48.lean
