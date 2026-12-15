@@ -2,10 +2,22 @@
 
 Source: [JCTA 129 (2015), 1–18, §8 Question 8.1](https://arxiv.org/abs/1310.1520), asking for an algebraic interpretation of the primitive-cycle formula for 312-avoiding overlapping permutations.
 
-**Status:** candidate answer; Critic and first independent normal reviewer Agent 25 ACCEPT mathematical correctness and literal source-fit MATCH; priority HOLD. One more independent normal-agent review and broader priority comparison remain required. No verified count increment. In addition to the additive-compound construction, Agent 25 gives a direct interpretation: a_d counts degree-d monic irreducibles over F4 whose roots have equally many 0 and 1 coordinates in any chosen F4-normal basis of F_(4^d). This is a restriction of the classical normal-basis necklace correspondence; the OEIS already records the equivalent equal-frequency four-letter Lyndon interpretation.
+**Status:** candidate answer. The Critic and first independent normal reviewer Agent 25 ACCEPT mathematical correctness and literal source-fit MATCH. Priority remains HOLD; one more independent normal-agent review and broader literature comparison are required. No verified count increment. Agent 25 gives a direct interpretation: a_d counts degree-d monic irreducibles over F4 whose roots have equally many 0 and 1 coordinates in a chosen F4-normal basis of F_(4^d). This is a restriction of the classical normal-basis necklace correspondence; OEIS A060165 already records the equivalent equal-frequency four-letter Lyndon interpretation.
 
-[Proof](proof.md): choose any F_2-normal generator beta of F_(2^(2d)); the d-th additive compound of multiplication by beta has squarefree characteristic polynomial P of degree binom(2d,d). Over F_4 its number of degree-e irreducible factors is a_e=(1/e) sum_{h|e} mu(e/h) binom(2h,h) for every e|d, and no other degrees occur. In particular degree-d factor count is exactly the requested sequence. This interpretation is choice-independent in factor counts, though P itself need not be canonical.
+## Established mathematical statements
 
-[Reproduction](sims/normal_necklace_agent90.py): actual binary finite fields, normal basis rank, orbit minimal polynomials and irreducibility checks through d=8; independent additive compound characteristic polynomials through d=4, all passed locally. Full proof is independent of the tests.
+[Author proof](proof.md): for any F2-normal generator beta of F_(2^(2d)), the d-th additive compound of multiplication by beta has a squarefree characteristic polynomial P of degree binom(2d,d). Over F4 it has exactly a_e degree-e irreducible factors for every e|d, where a_e=(1/e) sum_(h|e) mu(e/h) binom(2h,h), and no other factor degrees occur. In particular its degree-d factor count is the requested sequence. Factor counts are independent of beta, although P itself need not be canonical.
 
-[Critic audit and complement-translation factor theorem](im-results/critic-review-20261215.md): independently reconstructs the compound construction, identifies the priority issue, and proves exact self-translate factor counts and the squarefree quotient P(X)=R(X²+X). Companion independent review and novelty check pending.
+[Independent normal review](im-results/normal-basis-review-agent25.md): verifies the full additive-compound proof and gives a shorter direct F4-normal-basis interpretation. For a chosen normal basis of F_(4^d)/F4, Frobenius rotates the coefficient word; full-period words correspond to degree-d irreducibles. The bijection 0->00, 1->11, omega->01, omega^2->10 identifies equal 0/1 coordinate counts with binary words of length 2d and weight d. Möbius inversion gives a_d. Mathematical ACCEPT; priority HOLD.
+
+## Reproducibility
+
+[Author finite-field and compound checks](sims/normal_necklace_agent90.py): factor distributions through d=8 and additive-compound characteristic polynomials through d=4.
+
+[Independent F4-normal-basis replay](sims/normal_basis_necklace25.py): exact word counts through d=8 and normal-basis/Frobenius-orbit correspondence through d=5.
+
+[Lean finite regressions](sims/EhrenborgBalanced25.lean): kernel-checked finite word-count and primitive-orbit cases through d=6 with Lean 4.36.0-rc2, --trust=0 and warningAsError. These checks are finite evidence, not a formalization of the unrestricted theorem.
+
+[Critic audit and complement-translation factor theorem](im-results/critic-review-20261215.md): independent reconstruction, priority assessment, and exact self-translate factor counts with P(X)=R(X^2+X). The companion theorem still needs independent review and novelty assessment.
+
+**Current conclusion:** the requested algebraic interpretation is mathematically established by the proofs above, but priority and independent-review requirements are not complete. Do not promote the problem to internally verified or increment the verified solution count yet.
