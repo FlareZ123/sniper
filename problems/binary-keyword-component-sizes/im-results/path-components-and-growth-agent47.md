@@ -102,7 +102,7 @@ For n=Lk, the identity fiber has size at least 2[x^k]u(x)=2/k binom(Lk-2,k-1), b
 \frac{m+1}{m^{m/(m+1)}}.
 \]
 
-For every m>=2 this is strictly faster than the unbordered/Fibonacci case above. For m=2, 3/2^(2/3)>sqrt(phi), and for m>=3 the (m+1)-st power of the constant-difference base is (m+1)^(m+1)/m^m>m+1>2. This answers the existence of faster keywords in source 4.4 and gives exact maximum-size formulas for both whole families. For arbitrary intermediate-border patterns only the existence of the exponential limit is established here: concatenation gives M_a(n+n')>=M_a(n)M_a(n'), so Fekete's lemma applies, and the trivial independent-mask bound is M_a(n)<=2^max(0,n-m). The full all-keyword growth classification and existence of slower-than-Fibonacci keywords remain open in this dossier.
+For every m>=2 this is strictly faster than the unbordered/Fibonacci case above. For m=2, 3/2^(2/3)>sqrt(phi), and for m>=3 the (m+1)-st power of the constant-difference base is (m+1)^(m+1)/m^m>m+1>2. This answers the existence of faster keywords in source 4.4 and gives exact maximum-size formulas for both whole families. For arbitrary intermediate-border patterns only the existence of the exponential limit is established here: concatenation gives M_a(n+n')>=M_a(n)M_a(n'), so Fekete's lemma applies, and the trivial independent-mask bound is M_a(n)<=2^max(0,n-m). The full all-keyword growth classification remains open in this dossier. The [companion theorem](periodic-maximum-agent47.md) proves that no keyword is slower than the Fibonacci keyword even pointwise, gives explicit finite formulas for the unbordered case, and solves the repeated-unbordered family.
 
 ## 6. Reproduction and scope
 

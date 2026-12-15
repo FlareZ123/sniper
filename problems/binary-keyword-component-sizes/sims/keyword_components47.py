@@ -155,5 +155,53 @@ def verify():
     print("literal full-graph cases",boards,"vertices",total,"unbordered max",ub,"constant max",const,flush=True)
     print("ALL PASS",flush=True)
 
+
+def explicit_unbordered(m,n):
+    if m==2:
+        if n<3:return 1
+        if n%2:return fib((n+3)//2)
+        return 2*fib(n//2)
+    q,r=divmod(n,m+1)
+    if r==m and q>=1:return 3*2**(q-1)
+    if r==m-1 and q>=2:return 5*2**(q-2)
+    return 2**q
+
+def max_periodic(p,k,n):
+    m=p*k
+    I=[1]
+    for t in range(1,n+1):
+        I.append(I[t-1]+I[max(0,t-k-1)])
+    dp=[1]*(n+1)
+    for j in range(1,n+1):
+        dp[j]=dp[j-1]
+        for t in range(1,(j-m-1)//p+2):
+            c=p*(t-1)+m+1
+            if c<=j:dp[j]=max(dp[j],I[t]*dp[j-c])
+    return dp[n]
+
+def verify_periodic():
+    for m in range(2,20):
+        for n in range(150):
+            assert explicit_unbordered(m,n)==max_unbordered(m,n),(m,n)
+    boards=0;states=0;periodic=0
+    for m in range(2,8):
+        for bits in product("01",repeat=m):
+            b="".join(bits);a=fromdiff(b);p=period(b)
+            powers=p>=2 and m%p==0 and period(b[:p])==p
+            for n in range(m+1,13):
+                M=1
+                for C,S in all_graphs(a,n):
+                    states+=len(C);M=max(M,len(C))
+                    if powers:
+                        for i,j in zip(S,S[1:]):
+                            if j-i<=m:assert (j-i)%p==0,(b,n,S)
+                assert M>=explicit_unbordered(m,n),(b,n,M)
+                if powers:
+                    assert M==max_periodic(p,m//p,n),(b,n,M)
+                    periodic+=1
+                boards+=1
+    print("universal/periodic boards",boards,"vertices",states,"periodic exact",periodic,flush=True)
+
 if __name__=="__main__":
     verify()
+    verify_periodic()
