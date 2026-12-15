@@ -65,12 +65,12 @@ def test_center_selection_and_event_guard():
     # zero unless the allocation has no blue seed anywhere in W.
     triple_white = H(19,3,3)
     assert triple_white == Fraction(560,969)
-    blue_seeds_in_W = 3
-    guarded_saving = Fraction(0) if blue_seeds_in_W else triple_white
-    assert guarded_saving == 0
+    def guarded_saving(blue_seeds_in_W, event_probability):
+        return event_probability if blue_seeds_in_W == 0 else Fraction(0)
+    assert guarded_saving(3, triple_white) == 0
+    assert guarded_saving(0, triple_white) == triple_white
     # With no W blue seeds, x red, and v,w,z avoiding W red seeds,
     # v and w are blue-deficient (their sole T-neighbor is red x).
-    assert 0 + 0 == 0  # exact guard: b_high + b_low == 0
 
 def main():
     test_hypergeometric_identity()
