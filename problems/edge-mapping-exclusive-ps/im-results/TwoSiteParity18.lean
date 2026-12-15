@@ -37,6 +37,14 @@ theorem identicalSupport (K n S H : Nat)
     (hS : S = K) (hH : H = 0) (hn : 2*K ≤ n)
     (tags : 2*n+4*S+2*H ≤ 8*K) : n = 2*K := by omega
 
+-- Ordinary transport at each pathless site supplies one distinct path
+-- at every common recipient.  Thus every common leaf costs >=4 and
+-- each odd leaf >=6, contrary to the exact 16k tag budget.
+theorem balancedTransport (k total : Nat) (hk : k > 0)
+    (cost : 4*(2*k)+6*(2*k) ≤ total) (budget : total = 16*k) :
+    False := by omega
+
+#print axioms balancedTransport
 #print axioms repeatedTarget
 #print axioms repeatedImpossible
 #print axioms supportCharge
