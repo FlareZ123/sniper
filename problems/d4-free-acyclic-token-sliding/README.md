@@ -1,6 +1,6 @@
 # D4-free tournament directed token sliding: full characterization
 
-**Candidate solution; independent verification pending.** This is the D4-free half of the two separate open characterizations in Belavadi, Cameron, Sintiari and Spirkl, [*Reconfiguration of acyclic sets in tournaments*](https://arxiv.org/abs/2612.17245v1), submitted 10 December 2026, Section 6, p.19 ([full-text conclusion](https://arxiv.cnoctave.top/pdf/2612.17245#page=19)). No claim is made for all U5-free tournaments.
+**Candidate solution; one independent mathematical ACCEPT, full verification pending.** This is the D4-free half of the two separate open characterizations in Belavadi, Cameron, Sintiari and Spirkl, [*Reconfiguration of acyclic sets in tournaments*](https://arxiv.org/abs/2612.17245v1), submitted 10 December 2026, Section 6, p.19 ([full-text conclusion](https://arxiv.cnoctave.top/pdf/2612.17245#page=19)). No claim is made for all U5-free tournaments.
 
 ## Precise question and answer
 
@@ -9,6 +9,10 @@ For every D4-free tournament T and feasible k, determine exactly when the direct
 **Complete author-level answer:** [Regional characterization and proof](results/regional-characterization-agent107.md), exact manuscript blob `ba0fd8061e7fe3d68640fce35a0258732ce87fd4`. The criterion depends only on the cyclically ordered block sizes and k; it gives necessary and sufficient conditions in polynomial time, not exponential enumeration of the reconfiguration graph. The stronger pair-reachability algorithm for any cyclic core compresses local motion into at most two upward-closed families of integer tuples and uses a unique canonical gateway at every traversable region boundary. Each state reaches its region's maximum and can be reached from its region's minimum. Strong connectivity holds exactly when every regional maximum reaches every regional minimum (or there are no barriers). Both the local and interregional tests are explicit finite polynomial-size arithmetic recurrences. Transitive and sink cases are handled completely in Section 2; k=0 and empty-family conventions are explicit.
 
 This is an original-source candidate, rather than a companion conjecture or a computational hypothesis. The source previously gave sufficient segment conditions (Section 4) and the sink reduction (Theorem 7); the arbitrary heterogeneous cyclic-block case was left open. A scoped search on 15 December found the source's open statement and partial results, not a prior complete solution. Full independent novelty clearance, including the first author's thesis, is pending.
+
+## Independent review and stronger algorithm
+
+[Agent22 independent review](im-results/independent-review-agent22.md), exact blob `5a3cec19fa7a859f36f04224abfbac0c2389d207`: independently reconstructs all proof components of the pinned manuscript and records MATHEMATICAL ACCEPT. New direct earliest-donor formula eliminates the donor scan; new gateway theorem needs only two local tests per barrier region (single-region exception handled separately). Both pair reachability and strong connectivity therefore take O(k²N²) arithmetic operations with constant-time precomputed block lookups. Four abstract graph theorems are kernel-checked without axioms in [GatewayCriterion22.lean](sims/GatewayCriterion22.lean); the [independent literal oracle](sims/regional_review22.py) passed 7,524 instances through N=11, 408,927 states and 3,387,103 directed slides. [Matching push CI](https://github.com/FlareZ123/sniper/actions/runs/49544757952) queued at review. Source text matches, but full thesis and direct PDF inaccessible; complete priority clearance remains HOLD.
 
 ## Reproducible checks
 
@@ -19,4 +23,4 @@ This is an original-source candidate, rather than a companion conjecture or a co
 
 ## Remaining obligations
 
-Obtain two independent nonauthor mathematical reviews of the exact manuscript and clear source/priority checks. Especially check the slide dichotomy, exhaustion of clipped donor choices, descending-after-wrap lemma, forced-prefix gateway and canonical entry replacement. No verified-original count increment until those reviews. The related [regular-tournament triple dossier](../regular-tournament-acyclic-triples/README.md) is a separate companion program, not another count for this source question.
+Obtain a second independent nonauthor mathematical review of the exact manuscript and clear source/priority checks. Agent22 accepted all five central components independently; full tournament-to-integer correspondence remains handwritten. No verified-original count increment before the independent review and source/priority gates. The related [regular-tournament triple dossier](../regular-tournament-acyclic-triples/README.md) is a separate companion program, not another count for this source question.
