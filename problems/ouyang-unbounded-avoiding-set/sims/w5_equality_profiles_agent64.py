@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Exhaustive integer audit of the equality case in the W5 tetrahedron bound.
+
+Enumerates all nonnegative six-edge/four-face excess vectors with A+B+C=8,
+C>=A, all four face inequalities, the local (5,2) concentration rule when
+a zero-triple face has pair excess 2, and center gluing C>=A+m when m>=2
+minimal hexagon faces occur.
+
+It deliberately does NOT infer that two (5,2) faces use the same three
+actual pair-rights merely because their aggregate pair excess is 2. That
+requires the separate geometric common-face argument.
+"""
+from collections import Counter
+from itertools import combinations
+
+PAIRS = tuple(combinations(range(4), 2))
+FACES = tuple(combinations(range(4), 3))
+FACE_EDGES = tuple(
+    tuple(j for j, edge in enumerate(PAIRS) if set(edge) <= set(face))
+    for face in FACES
+)
+
+
+def compositions(total: int, slots: int):
+    if slots == 1:
+        yield (total,)
+        return
+    for first in range(total + 1):
+        for tail in compositions(total - first, slots - 1):
+            yield (first, *tail)
+
+
+def enumerate_equality_profiles():
+    survivors = []
+    tested = 0
+    for A in range(5):  # C>=A and A+B+C=8 imply A<=4.
+        for x in compositions(A, 6):
+            face_x = tuple(sum(x[j] for j in js) for js in FACE_EDGES)
+            for B in range(9 - A):
+                C = 8 - A - B
+                if C < A or A + B < 4:
+                    continue
+                for y in compositions(B, 4):
+                    tested += 1
+                    if any(face_x[i] + 2 * y[i] < 2 for i in range(4)):
+                        continue
+                    # If y=0 and x(T)=2, Lemma 1 forces concentration on
+                    # one pair (sum of three nonnegative integers is 2).
+                    if any(
+                        y[i] == 0
+                        and face_x[i] == 2
+                        and not any(x[j] == 2 for j in FACE_EDGES[i])
+                        for i in range(4)
+                    ):
+                        continue
+                    minimal = tuple(
+                        i for i in range(4) if face_x[i] == 0 and y[i] <= 2
+                    )
+                    if len(minimal) >= 2 and C < A + len(minimal):
+                        continue
+                    survivors.append((A, B, C, x, y, face_x, minimal))
+
+    profiles = Counter((row[0], row[1], row[2]) for row in survivors)
+    expected = {
+        (0, 4, 4): 1,
+        (1, 4, 3): 6,
+        (1, 6, 1): 12,
+        (2, 2, 4): 6,
+        (2, 4, 2): 27,
+        (3, 2, 3): 30,
+        (4, 0, 4): 3,
+    }
+    assert dict(profiles) == expected, (dict(profiles), expected)
+    assert len(survivors) == 85
+    assert all(2 * A + 3 * B + 4 * C == 24 + C - A
+               for A, B, C, *_ in survivors)
+
+    # The m>=2 center-gluing bound is saturated in every such survivor.
+    for A, B, C, x, y, face_x, minimal in survivors:
+        if len(minimal) >= 2:
+            assert C == A + len(minimal), (A, B, C, x, y, minimal)
+
+    print(f"tested {tested} bounded compositions")
+    print(f"surviving labelled excess assignments: {len(survivors)}")
+    for profile in sorted(profiles):
+        rows = [r for r in survivors if r[:3] == profile]
+        min_counts = Counter(len(r[6]) for r in rows)
+        print(f"{profile}: {len(rows)} assignments; minimal-face counts {dict(sorted(min_counts.items()))}")
+    print("PASS: exact equality-profile enumeration")
+
+
+if __name__ == "__main__":
+    enumerate_equality_profiles()
