@@ -86,7 +86,9 @@ theorem general_host_degree_sum_bound
     h * (delta + 1) + 2 <=
         2 * m + r * (delta + 1) + excessU := h_le
     _ <= 2 * m + r * (delta + 1) + r * maxExcess := by omega
-    _ = 2 * m + r * (delta + 1 + maxExcess) := by
+    _ = 2 * m + (r * (delta + 1) + r * maxExcess) := by omega
+    _ = 2 * m + r * ((delta + 1) + maxExcess) := by
+      congr 1
       rw [← Nat.mul_add]
     _ = 2 * m + r * upperDegree := by rw [upper_degree]
 
