@@ -1,0 +1,32 @@
+name: Agent 51 paired-port contraction regression
+
+on:
+  push:
+    branches:
+      - ci/agent51
+    paths:
+      - problems/removable-matchings-three-connected-cubic/sims/paired_cotree_regression_agent51.py
+      - problems/removable-matchings-three-connected-cubic/lean/paired_matching51.lean
+      - .github/workflows/paired-cotree-agent51.yml
+
+jobs:
+  exact-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exhaust paired spanning trees
+        run: python3 problems/removable-matchings-three-connected-cubic/sims/paired_cotree_regression_agent51.py
+
+  lean-kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: leanprover/lean4:v4.36.0-rc2
+          build: false
+      - name: Check Lean kernel declarations
+        run: lean --trust=0 -DwarningAsError=true problems/removable-matchings-three-connected-cubic/lean/paired_matching51.lean
