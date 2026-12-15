@@ -5,6 +5,7 @@ on:
       - ci/agent151
     paths:
       - 'problems/sibling-tuft-unlabeled-bijection/sims/OrderedBatch151.lean'
+      - 'problems/sibling-tuft-unlabeled-bijection/sims/FinitePatch151.lean'
       - '.github/workflows/agent151-ordered-batch.yml'
 permissions:
   contents: read
@@ -29,3 +30,6 @@ jobs:
           lean --version
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/sibling-tuft-unlabeled-bijection/sims/OrderedBatch151.lean | tee axioms151.txt
           ! grep -E 'sorryAx|ofReduceBool|Lean.trustCompiler' axioms151.txt
+          echo '6edc770d19b7a5f366bc00925d910ab114fed20bb0493c7c79c55e8d2f4f074c  problems/sibling-tuft-unlabeled-bijection/sims/FinitePatch151.lean' | sha256sum -c -
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/sibling-tuft-unlabeled-bijection/sims/FinitePatch151.lean | tee finitepatch151.txt
+          ! grep -E 'sorryAx|ofReduceBool|Lean.trustCompiler' finitepatch151.txt
