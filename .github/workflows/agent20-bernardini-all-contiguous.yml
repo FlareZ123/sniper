@@ -1,0 +1,34 @@
+name: Agent20 Bernardini all contiguous high-gap blocks
+run-name: Agent20 all contiguous blocks a58eae97
+on:
+  push:
+    branches: [ci/agent20]
+    paths:
+      - '.github/workflows/agent20-bernardini-all-contiguous.yml'
+      - 'problems/bernardini-even-gap-multiplicity-monotonicity/sims/ContiguousBlocks.lean'
+      - 'problems/bernardini-even-gap-multiplicity-monotonicity/sims/check_contiguous_blocks.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/bernardini-even-gap-multiplicity-monotonicity/im-results/contiguous-high-block-all-agent20.md
+            problems/bernardini-even-gap-multiplicity-monotonicity/sims/ContiguousBlocks.lean
+            problems/bernardini-even-gap-multiplicity-monotonicity/sims/check_contiguous_blocks.py
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Replay exact all-parameter arithmetic and literal checker
+        working-directory: problems/bernardini-even-gap-multiplicity-monotonicity/sims
+        run: |
+          set -euo pipefail
+          test "$(git hash-object ContiguousBlocks.lean)" = 13de629e0aabb93ac3866b8e03055421b2f520b0
+          test "$(git hash-object check_contiguous_blocks.py)" = 1cdbba6fe0a72d1dd5076b9f6ec831f79fece405
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ContiguousBlocks.olean ContiguousBlocks.lean
+          LEAN_PATH="$PWD" leanchecker --verbose ContiguousBlocks
+          python3 check_contiguous_blocks.py --max-m 10
