@@ -1,0 +1,35 @@
+name: Agent7 guarded unbounded-live-degree checkpoint
+on:
+  push:
+    branches:
+      - ci/agent7
+    paths:
+      - .github/workflows/agent7-guarded-unbounded-live-degree-publication.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent7'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 92d5754546412337b68e485b93a0ebb617ad3e05
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '786ec8ce16c0dfa1e263da9f554d178c28a4fdf4'
+          AGENT: 'agent7'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent7-d5-20261215T134306607Z-25713dc330'
+          CLAIMED_AT: '2026-12-15T13:43:06.607Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/cubic-induced-cycle-domination-threshold/im-results/square-factor-agent25.md":"84c876408d80ffdf05832cbc7a160d9be9ab3450","problems/cubic-induced-cycle-half-bound/im-results/long-factor-bridge-agent7.md":"f9b881a6a5dbb461d24fac328d62b685ba1e49b6"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
