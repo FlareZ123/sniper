@@ -1,4 +1,4 @@
-name: Agent 69 CDH first-zero theorem
+name: Agent 69 CDH sharp minima and quadratic endpoint laws
 on:
   push:
     branches: [ci/agent69]
@@ -26,11 +26,17 @@ jobs:
           set -euxo pipefail
           p=problems/chaudhary-diethelm-hashemishahraki-first-zeros
           q=problems/diethelm-usman-mittag-leffler-threshold
-          test "$(git rev-parse HEAD:$p/README.md)" = d1be9b45133ad7ebb4166a1fca1321f6f4df1a0b
+          test "$(git rev-parse HEAD:$p/README.md)" = bad6ca0ce398af140ef5f393391f7043eddf71e8
           test "$(git rev-parse HEAD:$p/sims/cdh69.py)" = 1f5399426aa47eef5f235bd831da9e48048e2ce7
           test "$(git rev-parse HEAD:$p/formal/CDHSlope69.lean)" = 5592a8e4a363aea7a33c41b80988b0133d607541
           test "$(git rev-parse HEAD:$q/sims/rigorous_ml69.py)" = 41fd958f78ddef76942dd10bcd89433c9335ef8b
-          PYTHONPATH="$q/sims" python -u "$p/sims/cdh69.py"
+          test "$(git rev-parse HEAD:$p/sims/cdh_min69.py)" = e7b44dce4e91bc968fb05e64f1ccbfb1a2c3e658
+          test "$(git rev-parse HEAD:$p/sims/cdh_quad69.py)" = e1df7b18741a3020c00234aa7dca77c917d77f92
+          test "$(git rev-parse HEAD:$p/formal/CDHQuadratic69.lean)" = 665e81098b0dcb3b9c4425d9781dc5a966c744a7
+          test "$(git rev-parse HEAD:$p/formal/CDHAnalytic69.lean)" = 8d0af0079942cc72e4241cd74ae1965aa73bfd99
+          test "$(git rev-parse HEAD:$p/im-results/endpoint-quadratic-agent69.md)" = 28907af8cb771bb2aefbf310a5a1fd5475afecba
+          PYTHONPATH="$q/sims" python -u "$p/sims/cdh_quad69.py"
+          PYTHONPATH="$q/sims" python -u "$p/sims/cdh_min69.py"
       - name: Install pinned Lean
         shell: bash
         run: |
@@ -46,16 +52,19 @@ jobs:
         run: |
           set -euxo pipefail
           lean --version
-          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/chaudhary-diethelm-hashemishahraki-first-zeros/formal/CDHSlope69.lean | tee lean-cdh.log
+          p=problems/chaudhary-diethelm-hashemishahraki-first-zeros/formal
+          (cd "$p" && lean --trust=0 --error=hasSorry -DwarningAsError=true -o CDHSlope69.olean CDHSlope69.lean) | tee lean-cdh.log
+          lean --trust=0 --error=hasSorry -DwarningAsError=true "$p/CDHAnalytic69.lean" | tee -a lean-cdh.log
+          (cd "$p" && LEAN_PATH="$PWD" lean --trust=0 --error=hasSorry -DwarningAsError=true CDHQuadratic69.lean) | tee -a lean-cdh.log
           python - <<'PY'
           import re
           from pathlib import Path
           allowed={"propext","Classical.choice","Quot.sound"}
           reports=[line for line in Path("lean-cdh.log").read_text().splitlines() if "depends on axioms:" in line or "does not depend on any axioms" in line]
-          assert len(reports)==5,reports
+          assert len(reports)==13,reports
           for line in reports:
               m=re.search(r"depends on axioms: \[(.*?)\]",line)
               if m: assert set(x.strip() for x in m[1].split(",") if x.strip())<=allowed,line
-          assert any("slope2_not_one" in x for x in reports),reports
-          print("Five kernel-checked rational inequalities; standard axioms only")
+          assert any("quadratic_enclosure" in x for x in reports),reports
+          print("Thirteen kernel-checked rational inequalities; standard axioms only")
           PY
