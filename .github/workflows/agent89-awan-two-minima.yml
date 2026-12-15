@@ -1,0 +1,21 @@
+name: Agent89 two-minimum classification and margin
+on:
+  push:
+    branches: [ci/agent89]
+    paths:
+      - 'problems/awan-sumset-popularity/sims/awan89_two_minima.py'
+      - '.github/workflows/agent89-awan-two-minima.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/awan-sumset-popularity/sims/awan89_two_minima.py
+      - name: Exact integer classification and constructions
+        run: python3 -u problems/awan-sumset-popularity/sims/awan89_two_minima.py --trials 10000
