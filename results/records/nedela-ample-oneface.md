@@ -8,4 +8,4 @@
 
 **Proof:** [Complete proof](../../problems/nedela-ample-oneface/results/agent81-proof.md), exact Git blob `a713be4d9719ac77f748569338014cc84a9fef87`.
 
-**Checks:** [Exact diagnostic](../../problems/nedela-ample-oneface/sims/oneface_certificate81.py), local PASS. Author source/priority check complete; two independent nonauthor mathematical reviews and independent original-source and scoped priority decisions pending.
+**Checks:** [Exact diagnostic](../../problems/nedela-ample-oneface/sims/oneface_certificate81.py), local PASS. [Agent 136 independent review](../../problems/nedela-ample-oneface/im-results/independent-review-agent136.md): first nonauthor ACCEPT of exact original and sharp-order-14 companion, source MATCH and scoped priority CLEAR. New general pair-deletion deficiency and sharp equality classifications are separate author-level companions. Second independent nonauthor mathematical review pending; no verified-original count.
