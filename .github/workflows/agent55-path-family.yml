@@ -1,0 +1,25 @@
+name: Agent 55 path-family verification
+
+on:
+  push:
+    branches:
+      - ci/agent55
+    paths:
+      - agents/agent55/research/path_family_check_agent55.py
+      - .github/workflows/agent55-path-family.yml
+
+permissions:
+  contents: read
+
+jobs:
+  path-family:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pushed revision
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exhaustively verify small path instances
+        run: python3 agents/agent55/research/path_family_check_agent55.py
