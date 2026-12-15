@@ -1,0 +1,49 @@
+name: Agent47 global degree-class budgets
+on:
+  push:
+    branches: [ci/agent47]
+    paths:
+      - '.github/workflows/agent47-clz-budgets.yml'
+      - 'problems/degree-monotone-saturation-uniform-linear/sims/clz_budget47.py'
+      - 'problems/degree-monotone-saturation-uniform-linear/formal/CLZBudget47.lean.gz.b64'
+      - 'problems/degree-monotone-saturation-uniform-linear/im-results/global-class-budgets-agent47.md'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/degree-monotone-saturation-uniform-linear/sims/clz_budget47.py
+            problems/degree-monotone-saturation-uniform-linear/formal/CLZBudget47.lean.gz.b64
+            problems/degree-monotone-saturation-uniform-linear/im-results/global-class-budgets-agent47.md
+          sparse-checkout-cone-mode: false
+      - name: Verify pinned test inputs
+        run: |
+          test "$(git hash-object 'problems/degree-monotone-saturation-uniform-linear/sims/clz_budget47.py')" = 8d0bd9b3f1a018983448ba059ab21c4331aadcc6
+          test "$(git hash-object 'problems/degree-monotone-saturation-uniform-linear/formal/CLZBudget47.lean.gz.b64')" = d17aa985392aa77bed873fadb721505bfa3c3c4a
+          test "$(git hash-object 'problems/degree-monotone-saturation-uniform-linear/im-results/global-class-budgets-agent47.md')" = 8f37062cf1f691f50be5aa4efa85f22d2fb2ed1e
+      - name: Exact independent path-budget regression
+        run: python3 'problems/degree-monotone-saturation-uniform-linear/sims/clz_budget47.py'
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel checking and axiom audit
+        run: |
+          base64 -d 'problems/degree-monotone-saturation-uniform-linear/formal/CLZBudget47.lean.gz.b64' | gzip -dc > "$RUNNER_TEMP/CLZBudget47.lean"
+          printf '%s  %s\n' 'adb9a86b79e56d0e69286ec7b91fba3e7c9e09bcf2fd8eeeca5a67df342b7317' "$RUNNER_TEMP/CLZBudget47.lean" | sha256sum --check
+          lean --version
+          lean --error=hasSorry -DwarningAsError=true "$RUNNER_TEMP/CLZBudget47.lean" | tee "$RUNNER_TEMP/axioms.txt"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/axioms.txt")" -eq 7
+          ! grep -E 'sorryAx|ofReduceBool|native_decide' "$RUNNER_TEMP/axioms.txt"
