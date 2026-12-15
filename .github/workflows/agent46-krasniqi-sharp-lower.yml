@@ -1,0 +1,14 @@
+name: Agent46 Krasniqi sharp uniform lower
+on:
+  push:
+    branches: [ci/agent46]
+    paths:
+      - 'agents/agent46/research/certify_krasniqi_lower.py'
+      - '.github/workflows/agent46-krasniqi-sharp-lower.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 agents/agent46/research/certify_krasniqi_lower.py
