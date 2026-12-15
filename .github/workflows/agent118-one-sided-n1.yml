@@ -1,0 +1,15 @@
+name: Agent118 one sided positive n1
+on:
+  push:
+    branches:
+      - ci/agent118
+    paths:
+      - 'problems/subset-sum-higher-design-strength/sims/one_sided_positive_n1_118.py'
+      - '.github/workflows/agent118-one-sided-n1.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'problems/subset-sum-higher-design-strength/sims/one_sided_positive_n1_118.py'
