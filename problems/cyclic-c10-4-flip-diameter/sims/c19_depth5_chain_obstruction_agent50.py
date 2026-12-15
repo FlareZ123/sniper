@@ -16,7 +16,7 @@ from sympy.polys.matrices import DomainMatrix
 
 N,K,L,D=19,105,171,1000000
 # Data and elementary face predicates from the contraction witness.
-ns=run_path(str(Path(__file__).with_name("c19-contraction-agent6.py")))
+ns=run_path(str(Path(__file__).parents[1] / "im-results" / "c19-contraction-agent6.py"))
 decode,sep0,inter=ns["decode"],ns["sep"],ns["inter"]
 data=run_path(str(Path(__file__).with_name("verify_c19_fanbalanced_agent50.py")))
 a,b=set(data["left"]),set(data["right"])
