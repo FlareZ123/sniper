@@ -1,6 +1,6 @@
 # Cross-label aggregation for short ribbon clusters
 
-**Status:** Exact algebraic reduction and finite exact evidence; the universal coefficient-positivity statement is still a conjecture. This does not resolve the general repaired skew shift bound and does not change the original-problem count.
+**Status:** Exact algebraic reduction; the proposed universal finite-B threshold B≥m−1 is **false** by the [A138 counterexample](cross-label-threshold-counterexample-agent138.md). The B=∞ coefficient-positivity question remains open. The all-zero and one-positive slices are proved. The earlier finite-pass reports at B=m−1,m are contradicted by the explicit four-row profile below. This does not resolve the general repaired skew shift bound and does not change the original-problem count.
 
 ## Why this route is new
 
@@ -152,20 +152,18 @@ Thus every coefficient is nonnegative whenever \(B\ge m-1\). Equivalently, writi
 
 ## Reproducibility and formal evidence
 
-- [Exact standard-library checker](../sims/LabelAggregation73.py) reconstructs the local-label sum and the interval transform independently using rational arithmetic. It checks the negative local example, the six exact aggregate values, finite-\(B\) positivity, 18,036 exhaustive profile/degree cases for \(2\le m\le6\) and \(a_i\in\{0,1,2\}\), at \(B=\infty\), \(B=m-1\), and \(B=m\), plus 40 seeded profiles with \(8\le m\le12\), steps 0–4 and several finite-\(B\) regimes, plus four direct finite-\(B\) label-sum replays. A quadratic-in-\(m\) renewal recurrence is checked against direct interval enumeration on the exhaustive corpus; four additional finite-\(B\) cases replay the original label sum directly with steps up to 8; the zero-step product formula is checked through m=20 at B=infinity and B in {m−1,m,2m,17}.
+- [Exact standard-library checker](../sims/LabelAggregation73.py) reconstructs the local-label sum and the interval transform independently using rational arithmetic. It checks the negative local example and the six exact aggregate values. It previously reported 18,036 exhaustive profile/degree cases for \(2\le m\le6\) and \(a_i\in\{0,1,2\}\), at \(B=\infty\), \(B=m-1\), and \(B=m\), plus 40 seeded profiles with \(8\le m\le12\), steps 0–4 and several finite-\(B\) regimes, plus four direct finite-\(B\) label-sum replays. The earlier all-pass reports at B=m−1,m are invalidated by the four-row counterexample; the exact transform and direct label comparison remain useful. A quadratic-in-\(m\) renewal recurrence is checked against direct interval enumeration on the exhaustive corpus; four additional finite-\(B\) cases replay the original label sum directly with steps up to 8; the zero-step product formula is checked through m=20 at B=infinity and B in {m−1,m,2m,17}.
 - [Lean 4.36.0-rc2 certificate](../sims/LabelAggregation73.lean) kernel-checks the weighted local obstruction, every degree of the six-row label-sum identity, the closed interval transform, and finite-\(B\) positivity at \(B=17\). The Lean file also proves the generic independent-cut identity (sum over all subsets of products of selected weights equals the product of one-plus-weights), which formalizes the algebraic interchange used in (1). The problem-specific assembly of the interval weights and the arbitrary-profile positivity conjecture are not yet fully formalized.
 - Push-only CI is defined in [the cross-label workflow](../../../../.github/workflows/agent73-cross-label-aggregate.yml), filtered to the reusable branch ci/agent73.
 
-## Working conjecture
+## Disproved finite-B threshold and surviving questions
 
-The finite-conductor zero-step threshold suggests the sharper general target:
-\[
-\boxed{B\ge m-1\quad\Longrightarrow\quad
-A_B(z,x)\in\mathbb Q_{\ge0}[z,x]
-\text{ for every }a_1,\ldots,a_m\in\mathbb Z_{\ge0}.}
-\]
-This is a conjecture, not an established theorem. The exhaustive tests now include \(B=m-1\) and \(B=m\) for all profiles with \(2\le m\le6\) and \(a_i\in\{0,1,2\}\), alongside the limiting case. The 40 seeded larger profiles also use only \(B\ge m-1\) when finite. The zero-step theorem proves this conjecture on the entire \(a_i=0\) slice.
+For a=(1,0,0,1), m=4 and B=3, the exact transform (1) gives
 
-## Remaining proof obligation
+    [z^3] A_3(z,x)=-(x+1)(x+3)/324,
 
-Prove or disprove coefficientwise nonnegativity of \(A_{r,B}(x)\) for arbitrary nonnegative row-step profiles in the range of \(B\) required by the global conductor. The current exhaustive and seeded checks are evidence only. A counterexample would also be useful: it would identify the first obstruction that survives cross-label aggregation. **Update (A138):** the [one-positive-block theorem](one-positive-block-agent138.md) proves the complete one-positive-step slice, with an unscaled integer separated certificate at cap pair (A,m-1), and the stronger positivity in the binomial(A,s) basis. The next open case is two positive row steps. Independent review of the new theorem is pending. The original skew shift problem remains open.
+and the constant x coefficient at B=4 is -5/2304. See [A138's full proof and independent exact replay](cross-label-threshold-counterexample-agent138.md). This profile belongs to the formerly reported all-pass corpus; those finite-B passes cannot be correct for the stated transform. For the sparse family (1,0^(q-1),1) with odd q>=3 the top-coordinate cutoff is asymptotic to q^2/(2 log q), excluding every universal linear threshold.
+
+The [one-positive-block theorem](one-positive-block-agent138.md) proves the entire one-positive-step slice at B>=m-1, with an unscaled separated integer certificate at cap pair (A,m-1), and stronger positivity in the binom(A,s) basis. The all-zero slice above is likewise proved. These results remain valid.
+
+The algebraic aggregation identity remains exact. The remaining questions are positivity at B=infinity for arbitrary profiles and whether a uniform superlinear or profile-dependent conductor can suffice. The original skew shift problem remains open. Independent review of the new A138 proof and counterexample is pending.
