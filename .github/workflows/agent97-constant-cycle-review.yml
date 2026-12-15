@@ -9,6 +9,7 @@ on:
       - 'problems/consecutive-prime-block-determinants/sims/PrimeCycleConstant97.lean'
       - 'problems/consecutive-prime-block-determinants/sims/PrimeCycleRoot97.lean'
       - 'problems/consecutive-prime-block-determinants/sims/check_constant_cycle35.py'
+      - 'problems/consecutive-prime-block-determinants/sims/FourCycleNormalForm97.lean'
       - '.github/workflows/agent97-constant-cycle-review.yml'
 permissions:
   contents: read
@@ -32,5 +33,6 @@ jobs:
           lean --trust=0 --error=hasSorry problems/consecutive-prime-block-determinants/sims/PrimeCycleConstant35.lean
           lean --trust=0 --error=hasSorry problems/consecutive-prime-block-determinants/sims/PrimeCycleRoot97.lean
           lean --trust=0 --error=hasSorry problems/consecutive-prime-block-determinants/sims/PrimeCycleConstant97.lean
+          lean --trust=0 --error=hasSorry problems/consecutive-prime-block-determinants/sims/FourCycleNormalForm97.lean
       - name: Run exact-integer regression checks
         run: python3 problems/consecutive-prime-block-determinants/sims/check_constant_cycle35.py
