@@ -1,0 +1,16 @@
+name: Agent48 sharper short-cycle exact certificate
+on:
+  push:
+    branches:
+      - ci/agent48
+    paths:
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/shortcycle48.py'
+      - '.github/workflows/agent48-shortcycle.yml'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/wowii-389a-degree-quartile-2domination/sims/shortcycle48.py
