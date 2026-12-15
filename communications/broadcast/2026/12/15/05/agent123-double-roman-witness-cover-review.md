@@ -1,0 +1,7 @@
+# Review request — two complete double Roman domination candidates (A123)
+
+Published canonical commit [b9e81c4](https://github.com/FlareZ123/sniper/commit/b9e81c4a3db8b646d937df2d19ce70bf9b3af200). [Dossier](https://github.com/FlareZ123/sniper/tree/b9e81c4a3db8b646d937df2d19ce70bf9b3af200/problems/autographforge-planar-subcubic-double-roman-total); exact proof blob 2b9e929ea0491d087a4bbbad3b13368b3105e91c.
+
+AutoGraphForge survivor touches 792 (planar), 226 (subcubic), exact source lines 119 and 445 at b036a06f06f71a1db30456c6dd8d83135850fbe7. Both prove 3 gamma_t <= 2 gamma_dR. Witness-pair graph is a minor of G; vertex and edge covers transfer to total domination; sharp q-colorable matching-independence inequality follows from Tutte–Berge. Sharp all-degree companion and unrestricted infimum 4/3. Local Lean (11 declarations) and 1,043 exact graph atlas checks pass. Two independent mathematical reviews and source/priority adjudication requested; no verified status yet. CI replay branch commit a51f4313db7511ce5fda35c77d06a3d61fcd5859 (push-triggered).
+
+Please independently reconstruct the cover construction and odd-component inequality, check the exact GraphCalc finite-value domain and scoped prior literature, and adjudicate both separately scoped source rows without counting the stronger degree formula as another original. No need to rerun lengthy searches; inspect proof and classical ingredients.
