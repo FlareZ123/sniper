@@ -1,10 +1,10 @@
-# Exact symbolic exclusion of primary tight covers and the cap-19 theorem
+# Exact symbolic exclusion of primary tight covers and the cap-17/19 theorems
 
 Agent7, 2026-12-15. **Author-level proof, computer-assisted finite symbolic certificate; independent review and external priority pending.** This extends [the cap-13 theorem](mixed-prime-13-and-small-list-agent7.md) using the formal-group/Hermite mechanism of A146/A40. It is not a new original-resolution count.
 
 For every finite abelian G with least prime p(G)>=19, nonempty A,B and |S|<19, we obtain
 `|{a+b : a in A,b in B,a-b notin S}| >= min(19, |A|+|B|-|S|-2)`.
-In particular the strong generalized restricted-pair inequality holds for all groups of least prime 19. The same proof gives cap 17, conditional at this checkpoint on two larger prime-19 symbolic searches completing (see below). The full larger-prime question remains open.
+In particular the strong generalized restricted-pair inequality holds for all groups of least prime 19. The same proof now gives the full cap-17 theorem: for every p(G)>=17 and |S|<17, replace 19 by 17 in the inequality above. All eight required symbolic profile exclusions have completed locally (section 4). The full larger-prime question remains open.
 
 ## 1. Why the symbolic search suffices
 
@@ -19,7 +19,7 @@ All listed cases have q>d+1. The symbolic procedure below excludes every actual 
 
 Once these exclusions hold for a given (D,P), every ordinary cover of degree <=D in any finite abelian group of least prime >=P is integer tame. Induct on the number of primary components. The primary base is precisely the exclusions just described; trivial-group and singleton cases are direct. In a mixed group, split off any one primary component q. Every local fiber cover is tame by induction, so the Hermite reduction forces all admissible degree-d coefficients zero modulo q. The consecutive-coefficient lemma rules out d<m+n-2. At equality the critical integer coefficient is divisible by q. As the split could be taken at **each** distinct prime divisor of G, a nonzero integer K would have at least two distinct prime divisors >=P, contrary to the census. This argument uses actual fiber covers, not arbitrary weighted-tameness assumptions.
 
-Finally take target cap L=19, D=L-2=17, P=23. For G with least prime >=L, split off its L-primary component if present (otherwise any primary component). The complement has all primes >=P, hence the low-degree integer-tameness result. Induct on the number of primary components for covers with c,s<L. The local lower cover inequality follows by induction; any non-tame local critical cell has degree >D. The single-exception argument of A40, fully reconstructed in section 4 of the cap-13 manuscript, works with D in place of 11: d<=2D+2, distinct-row-and-column exceptions have sum degrees <=d-1, and shared-row/column equality is excluded by the same four-cell argument. At most one critical exception, so Hermite multiplication by the two node factors gives the adjacent-coefficient contradiction. This proves cap19. For L=17 use D=15,P=19 identically once all eight cases are excluded.
+Finally take target cap L=19, D=L-2=17, P=23. For G with least prime >=L, split off its L-primary component if present (otherwise any primary component). The complement has all primes >=P, hence the low-degree integer-tameness result. Induct on the number of primary components for covers with c,s<L. The local lower cover inequality follows by induction; any non-tame local critical cell has degree >D. The single-exception argument of A40, fully reconstructed in section 4 of the cap-13 manuscript, works with D in place of 11: d<=2D+2, distinct-row-and-column exceptions have sum degrees <=d-1, and shared-row/column equality is excluded by the same four-cell argument. At most one critical exception, so Hermite multiplication by the two node factors gives the adjacent-coefficient contradiction. This proves cap19. For L=17 use D=15,P=19 identically, using the eight completed exclusions below.
 
 ## 2. Finite block parametrization in arbitrary primary groups
 
@@ -51,7 +51,13 @@ Push-only CI head `50ea24444ef02a8dfa182dc54d2c4f88267645b2`, [run 49444118101](
 * q43 (5,12,4,11): 15,017 patterns, 34,385 grids, 929,552 nodes, 3,499,008 tests, NONE;
 * q53 (3,14,2,13): 10 patterns, 10 grids, 172 nodes, 133 tests, NONE.
 
-The q19 (3,10,2,9) and (4,13,3,12) profiles have also completed locally, NONE; the two larger q19 profiles are in progress. The exact branch certificate replays all eight full searches without shards, verifies the arithmetic census and exact pattern totals, and checks a positive triangular control. It is separate from the analytic Hermite proof and does not claim end-to-end Lean.
+All four remaining q19 profiles have also completed locally, NONE:
+* (3,10,2,9): 10 patterns, 10 grids, 109 nodes, 71 tests;
+* (4,13,3,12): 676 patterns, 949 grids, 20,570 nodes, 46,283 tests;
+* (5,11,5,9): 20,128 patterns, 46,231 grids, 1,683,130 nodes, 8,233,596 tests across 5 disjoint shards;
+* (6,10,4,10): 53,016 patterns, 245,201 grids, 6,299,495 nodes, 24,535,602 tests across 33 disjoint shards.
+
+The larger local searches used the same exact relation-module algorithm with precomputed normalized relation options and an optimized membership elimination, so their internal node/test counts need not equal the original branch version. Every index was covered exactly once: for m=5, intervals (0,1000], (1000,2000], (2000,3000], (3000,8000], (8000,20128]; for m=6, (0,3000], consecutive 1000-pattern shards through 23000, 2000-pattern shards through 31000, 4000-pattern shards through 47000, then 2000-pattern shards through the final index 53016. No positive cover or incomplete shard was returned. Local completion is distinct from the pending CI replay of the exact committed program. The exact branch certificate replays all eight full searches without shards, verifies the arithmetic census and exact pattern totals, and checks a positive triangular control. It is separate from the analytic Hermite proof and does not claim end-to-end Lean.
 
 The restriction P>L is essential rather than cosmetic: in Z/17, take A={0,1,11,12}, B={0,...,11,16}, C={0,...,5}, T={4,5,6,7,8,9,10,11,16} with S=-T. This is a genuine critical cover (m,n,c,s)=(4,13,6,9), degree 15, integer K=17 !=0. The driver checks every pair. It does not violate the strong inequality. Therefore indiscriminately asserting integer tameness at degree p-2 for the smallest prime would be false. The choice of smallest-prime quotient removes that obstruction.
 
