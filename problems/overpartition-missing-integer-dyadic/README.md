@@ -3,7 +3,18 @@
 
 ## Current exact obstruction for the k=5 strip
 
-The principal (D=7) contribution reduces modulo (2) to the Liouville parity of four explicit Lucas cyclotomic values; the generic divisor-count step is kernel-checked in [Agent 19's Lean file](sims/Agent19RankStrip.lean). See [the exact reduction](im-results/agent19-liouville-reduction.md). The full all-field strip remains unresolved. Composite discriminants cannot be dropped: (D=119=7\cdot17) has (h_D=5), witnessed by (128=3^2+119), so it contributes to the (5\cdot3^e) family. The unresolved tasks are parity control for the Lucas factors and possible cancellation by all complementary (D\ne7) sectors.
+The full all-field four-term condition is still unresolved, but its arithmetic content is now isolated without dropping composite discriminants or conductor orders. [Agent 133's Deuring excess reduction](im-results/class-group-excess-agent133.md) combines A27's normalization with A142's all-order genus identity and Deuring's exact class-number sum. For every odd exact norm order t>1 it defines Q_m=C_m/<c_m>, K_m=|2Q_m|, and proves the exact identity
+
+    2G(t) = I(t)/t - E(t),
+    E(t) = sum_{h_m=t} 2^(omega(m)-1) (K_m-1).
+
+Here I(t)=sum_{d|t} mu(t/d) 2^d and the sum includes all odd order discriminants, including nonfundamental orders. On t=3^b and 5*3^b, v2(I(t))=3^(b-1); hence for b>=2,
+
+    2 T_b == -2 E(3^b) - E(5*3^b) (mod 8),
+
+where T_b=2G(3^b)+G(5*3^b). Thus the original k=5 four-term window is equivalent, for a>=1, to the corresponding four-term sum of these class-group excesses vanishing modulo 8. Only genus ranks omega(m)<=2 on the doubled 3^b ray and omega(m)<=3 on the 5*3^b ray can affect the condition. This is a new all-field reduction, not a proof of eventual cancellation: the exact-order sums of |2Q_m| remain to be controlled. The D=7 Lucas and D=119 conductor contributions remain useful local diagnostics but cannot replace the complementary fields.
+
+The Lean scalar formalization and finite arithmetic diagnostic are in [ClassGroupExcess133.lean](sims/ClassGroupExcess133.lean) and [verify_class_group_excess133.py](sims/verify_class_group_excess133.py). The formalization checks the algebraic bridge and the Deuring-ray divisibility, not the class-group/genus or Deuring input theorems.
 
 ## Original questions
 
