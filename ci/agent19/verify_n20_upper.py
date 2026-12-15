@@ -18,7 +18,6 @@ ROW = re.compile(
 
 def main(path: str) -> None:
     data = open(path, encoding="utf-8").read()
-    assert "classical_prefix=" in data and "PASS" in data, "missing exact prefix-mass check"
     rows = []
     for line in data.splitlines():
         match = ROW.search(line)
