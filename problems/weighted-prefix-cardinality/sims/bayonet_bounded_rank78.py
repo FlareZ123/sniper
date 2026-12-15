@@ -20,6 +20,8 @@ powB=[[b**k for k in range(LIMIT+100)] for a,b in P]
 # delta >= (7/10) q^3 (1-p^2), and at p=2/3 also >=p^10.
 gap=[Fraction(7*(b-a)**3*(b*b-a*a),10*b**5) for a,b in P]
 gap[G]=max(gap[G],Fraction(2,3)**10)
+FORBIDDEN=[[0,2,1,2]]+[list(map(int,p.split(','))) for p in sys.argv[3:]]
+forbid=[0]*len(FORBIDDEN)
 nodes=[0]*(LIMIT+1); pruned=[0]*(LIMIT+1)
 safe_by=[0]*(R+1)
 def upper(k,total,M,t):
@@ -79,6 +81,11 @@ def dfs(k,total,H,M,profile):
     if i==1:maxc=min(maxc,0)
     for c in range(maxc,-1,-1):
         pp=profile+[c]
+        bad=False
+        for z,f in enumerate(FORBIDDEN):
+            if len(pp)>=len(f) and all(a>=b for a,b in zip(pp,f)):
+                forbid[z]+=1;bad=True;break
+        if bad:continue
         m=[b*M[j]+c*(b-a)*powA[j][i-1] for j,(a,b) in enumerate(P)]
         h=greedy(pre,c)
         if h is None:return ('greedy failure',pp,pre)
@@ -87,5 +94,5 @@ def dfs(k,total,H,M,profile):
     return None
 if __name__=='__main__':
     out=dfs(0,0,[1]+[0]*R,[0]*len(P),[])
-    print('rank',R,'nodes',nodes,'safe',pruned,'safe_by',safe_by,flush=True)
+    print('rank',R,'nodes',nodes,'safe',pruned,'safe_by',safe_by,'forbidden',forbid,flush=True)
     print('RESULT',out if out else 'all branches safe',flush=True)
