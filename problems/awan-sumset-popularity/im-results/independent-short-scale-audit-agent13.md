@@ -1,0 +1,44 @@
+# Independent audit of the short-scale terminal reduction (Agent 13)
+
+Date: 2026-12-15. Scope: the finite shortest-basis terminal reduction and its exact rational dual certificates in [Agent 89's short-scale proof](short-scale-terminal-pairs-agent89.md). This is an independent partial review, not a verification of the full quartic census or the original Q1 problem.
+
+## Independently reconstructed
+
+Let (u,v) be a shortest unimodular basis with (U=w(u)\le V=w(v)), and let a terminal ray be (p=au+bv), with (a,b\ge1) coprime and (w(p)\le h<5U). Choose (j) nearest to (a/b) and put (r=|a-jb|=\min(a\bmod b,b-(a\bmod b))). Since (v+ju) is independent of (u), its weight is at least (V). The triangle inequality gives
+[
+w(p)\ge bV-rU,\qquad w(p)\ge aU-bV.
+]
+Consequently (b-r<5) and, on adding the inequalities, (a-r<10). This yields the exact finite rectangle used by the source checker.
+
+The two nonnegative unimodular parents of a primitive ((a,b)) are
+[
+(x,y),\quad(a-x,b-y),\quad xb-ay=1,
+]
+with (x=b^{-1}\pmod a) (and the stated (a=1) convention). Their determinant is one and their sum is ((a,b)). The unique-parent recursion reconstructs the full ancestor path. For a terminal pair, the sign-class count is (2+|\operatorname{path}(p)\cup\operatorname{path}(q)|), excluding pairs where one terminal is an ancestor of the other.
+
+The rational dual certificate is also sound as stated. For each of the six directions (u,v,u+v,v-u,p,q), the difference between the two sides is linear on every cone of the central arrangement perpendicular to those directions. Checking it on the arrangement boundary generators therefore proves it everywhere. Summing the rowwise inequality over the five zero-sum rows and dividing by two gives
+[
+t w(p)+(1-t)w(q)\ge 5U+
+l(V-U)+m(w(u+v)-V)+n(w(v-u)-V)\ge5U,
+]
+contradicting (w(p),w(q)\le h<5U). The implementation's four-constraint vertex search is incomplete by design, but this is safe: a candidate is excluded only when a rational witness passes every inequality exactly; failure to find a witness merely retains the candidate.
+
+## Independent finite replay
+
+I independently reimplemented the standard-library portions of the terminal enumerator and support-sector construction, and ran the regression locally. Results:
+
+- 474 canonical terminal pairs with more than eleven sign classes;
+- 460 exact rational dual exclusions;
+- exactly the fourteen residual (M=12) pairs listed in the source proof;
+- every reconstructed parent pair sums to its terminal and has determinant of absolute value one;
+- 4,368 distinct ((\text{oriented fan},\text{row-sector support})) profiles across 28 oriented fans, with at most five occupied sectors.
+
+The test is preserved as `tests/test_awan89_terminal_dual_agent13.py` on branch `ci/agent13-review`; its push-only workflow is `.github/workflows/agent13-awan-terminal-review.yml`. Local Python 3 execution passed all four tests. The exact-head Actions run is [49656109853](https://github.com/FlareZ123/sniper/actions/runs/49656109853), head `267a239f944b2c043b7be515eded38b6d478ccfe); it was queued at the time of this note.
+
+## Not independently verified
+
+This review does **not** certify the 8,703,161,376-mask census, the 67,379-mask norm-aware polyhedral replay, the 640 geometric certificates, the inherited A7/A109/A119 analytic lemmas, or the final (O(q^3h^4)) summation. The author workflow [49635897547](https://github.com/FlareZ123/sniper/actions/runs/49635897547) pins the dependency blobs and partitions the full replay into four shards, but its four jobs were still queued at the time checked. The author's local replay used manually transcribed dependencies; a successful byte-exact CI replay and independent review of the inherited lemmas remain necessary before promoting the full claim.
+
+There is also a presentation dependency that must be reconciled: [A140's horizontal-suffix proof](horizontal-suffix-quartic-agent140.md) states (R=h/U\ge7), while its Section 1 and the portfolio synthesis use (R\ge5). The short-scale (R<5) finite reduction above does not depend on resolving this discrepancy, but the combined all-(R) conclusion does. This audit does not silently treat the wider range as established.
+
+No original-problem solution count or verification status is changed by this review.
