@@ -70,6 +70,8 @@ theorem age_fifo (v : α → Int) (f : Nat → Int) (r : List α) (x y : α) :
   rw [age_append]
   simp only [ageScore, Nat.zero_add]
   have h := age_difference v f r 0
+  change ageScore v f 1 r - ageScore v f 0 r =
+    ageScore v (fun j => f (j+1) - f j) 0 r at h
   omega
 
 /-- Greedy assignment exchange on nested admissible sets: earlier rank

@@ -1,50 +1,31 @@
-name: Agent83 balanced affine hidden-tail count n22
+name: Agent83 FIFO gauge Lean algebra
 on:
   push:
-    branches:
-      - ci/agent83
+    branches: [ci/agent83]
 permissions:
   contents: read
 jobs:
-  oracle:
+  lean:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: problems/metered-permutation-invariance/sims
-      - run: |
+      - name: Install pinned official Lean distribution
+        run: |
           set -euxo pipefail
-          cd problems/metered-permutation-invariance
-          g++ -O3 -std=c++17 -fopenmp -DORACLE sims/affine_count_ferrers_agent83.cpp -o /tmp/oracle
-          export OMP_NUM_THREADS=2
-          /tmp/oracle 7 4 5 1 0 0 1 0 1 2108 100 1
-          /tmp/oracle 7 4 5 1 0 0 1 1 -1 2108 100 1
-          /tmp/oracle 8 5 5 2 0 0 2,1 0 1 2108 100 1
-          /tmp/oracle 6 4 5 1 0 0 1 0 -1 2108 100 1
-          /tmp/oracle 6 4 6 0 0 0 1 0 1 2108 100 1
-          /tmp/oracle 8 5 5 1 0 0 2,1 1,0 -1 2108 100 1
-  investigate:
-    needs: oracle
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {t: 10, sign: 1, L: 11, K: 4, side: lower}
-          - {t: 11, sign: -1, L: 10, K: 4, side: upper}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: problems/metered-permutation-invariance/sims
-      - run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check algebra and axiom reports
+        run: |
           set -euxo pipefail
-          cd problems/metered-permutation-invariance
-          g++ -O3 -march=native -std=c++17 -fopenmp sims/affine_count_ferrers_agent83.cpp -o /tmp/count
-          OMP_NUM_THREADS=4 /tmp/count 22 ${{ matrix.t }} ${{ matrix.L }} ${{ matrix.K }} 0 0 2 0 ${{ matrix.sign }} 2108 100 70 | tee /tmp/${{ matrix.side }}-affine-tail.log
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ${{ matrix.side }}-affine-tail
-          path: /tmp/${{ matrix.side }}-affine-tail.log
+          lean --version
+          lean problems/metered-permutation-invariance/sims/Agent83Gauge.lean | tee /tmp/gauge.log
+          ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/gauge.log
