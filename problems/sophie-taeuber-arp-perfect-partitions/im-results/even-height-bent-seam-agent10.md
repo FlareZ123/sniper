@@ -184,7 +184,7 @@ one has
 =\bar x^2+\frac{(\delta x)^2}{4}.
 \tag{13}
 \]
-For two actual charts \(q,\widetilde q\), put \(e=q-\widetilde q\) and \(E=\max|e_j|\) on the working block. The inherited central-block estimates give
+For two actual charts \(q,\widetilde q\), put \(e=q-\widetilde q\) and \(E_* = \max\{\max_{j,i}|e_j(i)|,\max_i|e_z(i)|\}\) on the working block, including the top-slope discrepancy. The inherited central-block estimates give
 \[
 |\delta q_j|\le C p^2n/r,\qquad
 |\delta c_j|=|\Delta_i^2q_j|\le C_Dp^6n/r^2,
@@ -221,7 +221,7 @@ The top-square term has the parallel exact identity
 +\frac{\delta(z+\widetilde z)\,\delta e_z}{4},
 \tag{15}
 \]
-where \(\bar e_z=(e_z(i)+e_z(i+1))/2\) is precisely the top averaged row error \(e_h(i+1)\). The adjacent-\(z\) variation estimate makes the last term \(O_D(p^3nE/r)\), again at the same absorbable scale after division by \(z+\widetilde z\).
+where \(\bar e_z=(e_z(i)+e_z(i+1))/2\) is precisely the top averaged row error \(e_h(i+1)\). The adjacent-\(z\) variation estimate makes the last term \(O_D(p^3nE_*/r)\), again at the same absorbable scale after division by \(z+\widetilde z\).
 
 This supplies a concrete route around the hybrid seam obstruction: average the two exact integer-column cap identities and retain the covariance terms (13) explicitly, rather than forming the false hybrid chart. It is not yet a complete even-height proof. The averaged cap controls \(e_h\), not \(e_z\) pointwise; an alternating top-slope mode \(e_z(i+1)=-e_z(i)\) is invisible to the average. A final top-boundary argument must eliminate that mode (or show it is harmless for the target cell congruence), and the averaged strip equations still need a full maximum-principle/contraction derivation. This is the next critical proof obligation.
 
