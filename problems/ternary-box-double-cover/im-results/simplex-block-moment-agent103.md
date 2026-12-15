@@ -54,6 +54,28 @@ Thus
 ]
 which is the stated expression.
 
+## Exact rational enclosure of the constant
+
+For a reproducible numerical certificate, eliminate u from the unmarked critical equations
+u^2-A(z,1)u-B(z)=0 and 2z(A_z u+B_z)-u(2u-A)=0. The resulting nonzero critical polynomial, after removing a positive denominator and the factor z^3, is
+[
+224z^{12}-168z^{11}-28z^{10}-534z^9-119z^8+5304z^7-6092z^6
++902z^5+1146z^4-734z^3+321z^2-15.
+]
+Its exact rational values have opposite signs at (275327963502/10^{12}) and (275327963503/10^{12}). The unique critical point already established in the canonical enumeration is therefore in this interval. The positive root u(z) of the quadratic is increasing there; exact rational substitution gives
+[
+F(z_-,u_-)<0<F(z_+,u_+),
+quad
+u_-={1372089403224over10^{12}},
+quad
+u_+={1372089403228over10^{12}},
+]
+where (F(z,u)=u^2-A(z,1)u-B(z)). Since F decreases with z and increases with u on this rectangle, these signs enclose (u_*). Monotonic bounds in the exact formula for (mu) then give
+[
+0.002611554273775116<mu<0.002611554273829129.
+]
+All sign and bound checks use Python Fraction arithmetic; no floating-point comparison is used for this enclosure.
+
 ## Exact finite checks
 
 The accompanying standard-library checker uses dual numbers (F(1),F'(1)) and exact labelled-EGF convolution. It independently propagates the total number of skeletons and the total number of simplex vertices, including constant-coordinate padding. It reproduces the previously published total counts and the following exact first moments:
