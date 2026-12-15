@@ -1,0 +1,19 @@
+name: Agent149 five-dimensional prism search (partial)
+on:
+  push:
+    branches: [ci/agent149]
+    paths:
+      - 'problems/alon-defant-multipartite-irredundance/sims/prism_partial_sat.py'
+      - 'problems/alon-defant-multipartite-irredundance/sims/prism5_unbounded_relax.py'
+      - 'problems/alon-defant-multipartite-irredundance/sims/prism5_followup.py'
+      - '.github/workflows/alon-defant-prism5-agent149.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libz3-4
+      - run: python3 'problems/alon-defant-multipartite-irredundance/sims/prism_partial_sat.py' 574 8000
+      - run: python3 'problems/alon-defant-multipartite-irredundance/sims/prism5_unbounded_relax.py' 574 8000
+      - run: python3 'problems/alon-defant-multipartite-irredundance/sims/prism5_followup.py'
