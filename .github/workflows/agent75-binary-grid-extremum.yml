@@ -1,0 +1,29 @@
+name: Agent75 binary-grid extremum exact certificate
+on:
+  push:
+    branches: [ci/agent75]
+    paths:
+      - 'problems/antiblocking-ehrhart-monotonicity/im-results/binary-grid-extremum-agent75.md'
+      - 'problems/antiblocking-ehrhart-monotonicity/sims/binary-grid-extremum-agent75.mjs'
+      - '.github/workflows/agent75-binary-grid-extremum.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/antiblocking-ehrhart-monotonicity/im-results/binary-grid-extremum-agent75.md
+            /problems/antiblocking-ehrhart-monotonicity/sims/binary-grid-extremum-agent75.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Replay all-grid boundary signs and literal counts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/antiblocking-ehrhart-monotonicity/im-results/binary-grid-extremum-agent75.md)" = 127b0cfd52170cadcae9c9d6a5802285df1dfea2
+          test "$(git hash-object problems/antiblocking-ehrhart-monotonicity/sims/binary-grid-extremum-agent75.mjs)" = 12485f2c883519a8e2390be3ebd34522c5d02b3d
+          node problems/antiblocking-ehrhart-monotonicity/sims/binary-grid-extremum-agent75.mjs
