@@ -4,6 +4,7 @@ on:
     branches: [ci/agent67]
     paths:
       - 'problems/wowii-395a-2domination-mode-matching/sims/core-classification-agent49.cpp'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/component-repair-agent49.cpp'
       - 'problems/wowii-395a-2domination-mode-matching/sims/independent_sat49.py'
       - 'problems/wowii-395a-2domination-mode-matching/sims/one_matching_sat49.py'
       - 'problems/wowii-395a-2domination-mode-matching/sims/wow_sat49.py'
@@ -16,7 +17,7 @@ permissions:
 jobs:
   graph-census:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,6 +33,19 @@ jobs:
         run: g++ -std=c++17 -O3 -Wall -Wextra -pedantic problems/wowii-395a-2domination-mode-matching/sims/core-classification-agent49.cpp -o core-classification-agent49
       - name: Exhaustively replay all cores through order ten and bounded order fourteen
         run: ./core-classification-agent49 10 14 10
+  selected-boundary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wowii-395a-2domination-mode-matching/sims/component-repair-agent49.cpp
+          sparse-checkout-cone-mode: false
+      - name: Compile selected-boundary exact enumerator
+        run: g++ -std=c++17 -O3 -Wall -Wextra -pedantic problems/wowii-395a-2domination-mode-matching/sims/component-repair-agent49.cpp -o component-repair-agent49
+      - name: Exhaustively replay selected-boundary components through order ten
+        run: ./component-repair-agent49 10
   boolean-certificate:
     runs-on: ubuntu-latest
     timeout-minutes: 120
