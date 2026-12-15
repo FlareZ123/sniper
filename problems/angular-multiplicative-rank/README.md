@@ -78,6 +78,6 @@ This is currently an author-level derivation from the source's Proposition 8.1 a
 
 - Original statement and source: matched to arXiv:2612.19107v1, Theorem 1.2 and its explicit open-question paragraph.
 - Open status: author-stated in the 15 December 2026 revision; no contrary resolution found in the targeted literature search.
-- Derived height/degree tradeoff: author-level; independent mathematical review pending.
+- Derived general number-field height/degree tradeoff and totally-real conjugate-sector bound: author-level; independent mathematical review pending.
 - Lean: the companion project already kernel-checks the source's Theorems 1.2 and 1.4. `sims/ExponentMap146.lean` checks exact rational specializations of the exponent map. `sims/AlgebraicHeightBound146.lean` attempts to formalize the additional archimedean matching/height estimate; its CI check is pending. Neither new file formalizes the full height/degree corollary or solves the angular-rank problem.
 - Verified complete solutions: none. No result-count change.
