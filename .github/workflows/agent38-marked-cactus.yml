@@ -1,0 +1,18 @@
+name: Agent38 marked cactus state certificates
+on:
+  push:
+    branches: [ci/agent38]
+    paths:
+      - 'problems/inversion-diameter-blowups/sims/marked_cactus_agent38.py'
+      - '.github/workflows/agent38-marked-cactus.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/inversion-diameter-blowups/sims
+      - run: python3 problems/inversion-diameter-blowups/sims/marked_cactus_agent38.py
