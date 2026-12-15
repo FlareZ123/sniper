@@ -1,0 +1,53 @@
+name: Agent10 signed restricted sums
+on:
+  push:
+    branches:
+      - ci/agent10
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/SunSigned10.lean.gz'
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/sun_signed_agent10.py'
+      - '.github/workflows/agent10-sun-signed.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wang-sun-circular-restricted-sumsets/sims/SunSigned10.lean.gz
+            problems/wang-sun-circular-restricted-sumsets/sims/sun_signed_agent10.py
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean
+        run: |
+          set -euxo pipefail
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Strict Lean replay and axiom audit
+        run: |
+          set -euxo pipefail
+          gzip -dc problems/wang-sun-circular-restricted-sumsets/sims/SunSigned10.lean.gz > /tmp/SunSigned10.lean
+          echo '4238e1980d7edfcd574c6d8c332306181468dd3efe9dab42489d2f760051c00b  /tmp/SunSigned10.lean' | sha256sum -c
+          cd /tmp
+          lean --version
+          lean -DwarningAsError=true -o SunSigned10.olean SunSigned10.lean | tee signed.log
+          LEAN_PATH=. leanchecker SunSigned10
+          python3 - <<'PY'
+          import re
+          text=open("signed.log").read()
+          rows=re.findall(r"'SunSigned10\.(\w+)' depends on axioms: \[(.*?)\]", text)
+          expected=set("mul_assoc sc_mul M_square E_mul norm_mul pair_form even_form even_trace_nonzero odd_path_nonzero endpoint_step modified_trace mixed_adjacent_reduction equal_odd_reduction orientation_weight orientation_sum_entry orientation_sum_trace good_mul diag_mod4_mul normalized_pair normalized_good normalized_diag_mod4 good_trace_nonzero paired_product paired_norm paired_trace_nonzero".split())
+          assert len(rows)==len(expected) and {n for n,_ in rows}==expected, rows
+          for n,a in rows:
+              assert set(x.strip() for x in a.split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"}, (n,a)
+          print("PASS:",len(rows),"strict axiom audits")
+          PY
+      - name: Independent exact tests
+        run: |
+          set -euxo pipefail
+          echo '46ebf93e7dcebd8f3d5c6a6777a944a5b07662cdeb32d74f1ae7e3d0c9eb04c4  problems/wang-sun-circular-restricted-sumsets/sims/sun_signed_agent10.py' | sha256sum -c
+          python3 problems/wang-sun-circular-restricted-sumsets/sims/sun_signed_agent10.py
