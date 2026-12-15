@@ -4,7 +4,7 @@ from four_high18055 import *
 from itertools import combinations
 
 def low_coeff(w):
-    cv=coeff((121,*w),0);co=[sum_units([cv[i],mul_t(cv[i+8],121,(60,))]) for i in range(8)]
+    cv=coeff((121,*w),0);co=[sum_units([cv[i],mul_t(cv[i+8],121,(59,))]) for i in range(8)]
     a,b,c=w
     assert all(u is not None and n>0 for v,u,n in co),(w,co)\n    return co
 
