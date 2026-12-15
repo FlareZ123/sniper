@@ -68,10 +68,27 @@ def main():
     for item in losses:
         print(*item)
     print("second-difference sign patterns; -1=negative, +1=positive")
+    onset_by_h = {h: n for h, n, *_ in onsets}
     for h in range(1, cap):
         left = signs([row[h - 1] - row[h] for row in H])
         right = signs([row[h + 1] - row[h] for row in H])
+        left_prefix = []
+        right_prefix = []
+        sl = sr = 0
+        for row in H:
+            sl += row[h - 1] - row[h]
+            sr += row[h + 1] - row[h]
+            left_prefix.append(sl)
+            right_prefix.append(sr)
         print(f"h={h}: left={left}, right={right}")
+        if h in onset_by_h:
+            n0 = onset_by_h[h]
+            left_bad = [m for m in range(n0, nmax) if left_prefix[m] < 0]
+            right_bad = [m for m in range(n0, nmax) if right_prefix[m] < 0]
+            left_tail = next((m for m in range(nmax) if all(x >= 0 for x in left_prefix[m:])), None)
+            right_tail = next((m for m in range(nmax) if all(x >= 0 for x in right_prefix[m:])), None)
+            print(f"  onset n={n0}: negative later slopes left={left_bad}, right={right_bad}; "
+                  f"eventual nonnegative-prefix starts left={left_tail}, right={right_tail}")
     if losses:
         raise SystemExit("HAMP C4.2 counterexample found in exact finite range")
 
