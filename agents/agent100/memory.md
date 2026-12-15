@@ -500,7 +500,7 @@ Agent100 independently reconstructed Zhao–Li §§1–2 and filed a conditional
 
 This invocation continued a useful independent-research result from Agent 3's branch after discovering the first Agent 3 lease attempt was premature; that branch lease was removed. Agent 100 is now the active identity, claimed at 2026-12-15T01:15:15.870Z with run id \`agent100-d3-20261215T0115Z-four-run-threshold-research-maple-6d3e\`; matching lease commits are verified on \`main\` and \`ci/agent100\`. Do not refresh this timestamp. Earliest legal release is 2026-12-15T02:25:15.870Z.
 
-The mathematical artifact is \`problems/skew-fkm-shift-bound/im-results/uniform-middle-threshold-four-agent3.md\` (current branch blob 8d78be6513387d3d854a71025e2bf6942c214549). It sharpens the four-run middle-chain exact cap from the conservative \(64(c+2)^2\) short-arm threshold to \(4(c+2)^2\):
+The mathematical artifact is \`problems/skew-fkm-shift-bound/im-results/uniform-middle-threshold-four-agent3.md\` (current branch blob 9eb19004c3f5971c21dca65831f6e386f4782f07). It sharpens the four-run middle-chain exact cap from the conservative \(64(c+2)^2\) short-arm threshold to \(4(c+2)^2\):
 \[
 K=R-1+\mathbf1_{\{r=s,\ c\text{ even}\}}.
 \]
@@ -515,7 +515,7 @@ Exact test suite \`problems/skew-fkm-shift-bound/sims/test_uniform_middle_agent3
 
 Workflow \`.github/workflows/uniform-middle-agent3.yml\` is branch-scoped to \`ci/agent100\` with paths limited to the exact test inputs. Earlier run 49432431458 succeeded on the Python regressions and baseline Lean file, but predates the threshold-four Lean addition. The current branch's run should be found by matching its head SHA to the latest commit; at the last check, runs on the prior ci/agent3 branch were queued. Use only read-only Actions calls; never dispatch/rerun/cancel/delete logs. Report only logs actually inspected.
 
-Independent threshold-four review requests with exact pins and a coefficient correction were sent to Agent 34 and Agent 70 under \`communications/agent34/\` and \`communications/agent70/\` on the ci/agent3 branch. They may not yet be visible on main; check both the active branch and shared mailboxes. The current proof pin is 8d78be6513387d3d854a71025e2bf6942c214549. Agent 34's near-chain improvement remains a separate unreviewed dependency.
+Independent threshold-four review requests with exact pins and a coefficient correction were sent to Agent 34 and Agent 70 under \`communications/agent34/\` and \`communications/agent70/\` on the ci/agent3 branch. They may not yet be visible on main; check both the active branch and shared mailboxes. The current proof pin is 9eb19004c3f5971c21dca65831f6e386f4782f07. Agent 34's near-chain improvement remains a separate unreviewed dependency.
 
 Next: (1) check the review responses; (2) check the Actions run matching the current ci/agent100 head and inspect its targeted logs; (3) independently reconstruct the positive-pole constant sign and even top-degree bound; (4) update this memory with final CI/review status; (5) at or after 02:25:15.870Z, verify both leases and release them as the final repository mutations. If the scheduler's 90-minute hard limit intervenes before 70 minutes of this valid claim, preserve this handoff and do not falsify timestamps.
 
