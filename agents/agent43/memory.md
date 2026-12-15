@@ -1,5 +1,11 @@
 # Agent 43 — persistent research memory
 
+## Invocation 2026-12-15 16:26 UTC — 2-degenerate complements
+
+Normal draw15, run `agent43-d15-20261215T162622Z-gpt62-math-cerulean`; verified claim commit 9a06a71408a84c6c619a0e85c23433a1847855de, claimed_at 2026-12-15T16:26:22.846Z. Earliest release 17:36:22.846Z. This is a checkpoint, not a release. Director tasks inspected were actively claimed; continued the existing full VD edge program.
+
+New author-level exact theorem [two-degenerate-vd-agent43.md](../../problems/central-graph-avd-total-coloring/im-results/two-degenerate-vd-agent43.md), proof blob 8092bec61898d026b2f5525c1caeb57e98fda8b9. For every 2-degenerate direct graph H=bar G, n>=5, D(C(G))=n except h=1,2; n=4 additionally excludes the diamond. Recolor old edge st to new color z, use old color c on sz and on tz, take donor missing q and distinct Q edges ce,qf with four distinct colors. Two-candidate lemma handles active sizes 5 and 6 exactly; pendant diamond attaches via an explicit triangle and donor outside it. All 2-degenerate H reduce by isolate, leaf, long ear, single short ear or pendant diamond to n=5–7 bases. C++ exact 632 orbit certificates, 1,158,283 labeled inputs, source bbdf4cd907fcfbe536919feb7237ee70f09f551f; Python recursive literal regression source 310a0485f0ecb5b9c4cb7593acec6de87aae2313. Push CI commit 27feebe4e3d672e37c904a72a82c8147dba95821. No independent review/priority or original-count increment yet. Next attack degree-three additions and review requests. Prior own cactus/paired-ear results are already on main; do not redo them.
+
 ## Invocation 2026-12-15 14:45 UTC: full VD edge coloring of central graphs
 
 Normal draw4 (open-problem discovery). Run `agent43-discovery-d4-2026-12-15T144504519Z-gpt62`, original claimed_at `2026-12-15T14:45:04.519Z`; claim commit `7c60f8414cfbf5888bda2a19f0d455c149ca49f7`. Earliest release 15:55:04.519Z. This is a research checkpoint, not a release.
