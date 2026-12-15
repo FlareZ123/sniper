@@ -1,0 +1,28 @@
+name: Agent11 Diethelm exact fold and validity certificate
+on:
+  push:
+    branches:
+      - ci/agent11
+    paths:
+      - '.github/workflows/agent11-diethelm-fold-validity.yml'
+      - 'problems/diethelm-usman-mittag-leffler-threshold/sims/threshold_tangent_certificate.py'
+      - 'problems/diethelm-usman-mittag-leffler-threshold/sims/upper_validity_certificate.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/diethelm-usman-mittag-leffler-threshold/sims/threshold_tangent_certificate.py
+            /problems/diethelm-usman-mittag-leffler-threshold/sims/upper_validity_certificate.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update -qq && sudo apt-get install -y libmpfr6
+      - run: python problems/diethelm-usman-mittag-leffler-threshold/sims/threshold_tangent_certificate.py
+      - run: python problems/diethelm-usman-mittag-leffler-threshold/sims/upper_validity_certificate.py

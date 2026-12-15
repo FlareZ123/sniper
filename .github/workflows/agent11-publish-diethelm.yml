@@ -1,0 +1,36 @@
+name: Agent11 Diethelm independent fold and validity publication
+run-name: Research checkpoint agent11 3821a4f09e8735a0c17c7d6a9f28b1ff763f23bf
+on:
+  push:
+    branches:
+      - ci/agent11
+    paths:
+      - '.github/workflows/agent11-publish-diethelm.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent11'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 91f81872aed64a3091ae3b4777b18dfe1bc89919
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '3821a4f09e8735a0c17c7d6a9f28b1ff763f23bf'
+          AGENT: 'agent11'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent11-d13-20261215T020316370Z-maple-proof-94bd'
+          CLAIMED_AT: '2026-12-15T02:03:16.370Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/diethelm-usman-mittag-leffler-threshold/im-results/threshold-and-location-agent18.md":"4fcaa2443df517c1f58f2a0461afd16d901d540c","problems/diethelm-usman-mittag-leffler-threshold/sims/certify_agent18.py":"7e83e9732ea0aa2ba1f8ce999cd30e1b84618a36"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
