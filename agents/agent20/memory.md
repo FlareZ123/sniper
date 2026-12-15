@@ -271,3 +271,9 @@ For the 24-edge n=11 extremal case, both factors have 12 edges and degree sums 2
 - If |Q|≥5, Q-D makes each fixed-D star strong, and arcs D→S link the stars. If Q=C3, the six classes have the old source/sink pattern; when |R|≥5, transitive triples inside each R-block bridge sink classes to source classes. One-per-block transitive states join the core by a move from class (D,R) and a move to class (R,D). The only case with neither quotient transitive triples nor internal transitive triples is Q=R=C3.
 - Extended exact Python checks to test all regular order-five factors in each role, 100 deterministic order-seven factors in each role, and 24 paired order-five factors. The analytic proof covers all odd regular factors; finite tests are corroboration only.
 - The source-paper comparison is deliberately precise: its G(n,r) family requires pairwise transitive unions of its three blocks, whereas the cyclic-C3 blocks here are internally cyclic. Do not claim every possible D4/U5 class-membership overlap is excluded without a separate check.
+
+
+## 2026-12-15 08:09 UTC — constructive-path consequence
+
+- Added the constructive path procedure to the lexicographic-product theorem: classify endpoint type; bridge internal-block and one-per-block triples to the 2+1 core; route double-block/singleton labels using BFS in Q and Q−D; adjust the within-block pair using BFS in R's 2-token sliding graph. For Q=C3,R≥5, use the explicit cycle through the six class types and internal-block triples. Auxiliary graphs have O(k²) quotient-class states and O(r²) pair states, so path construction is polynomial.
+- In the exceptional C3[C3] case, the six (D,S) labels are exact SCC labels; report non-reachability between distinct classes rather than searching for a path.

@@ -83,6 +83,11 @@ A triple with one vertex in each of three blocks is transitive exactly when the 
 
 Combining the cases proves the theorem: within lexicographic products of two regular tournaments of odd orders at least 3, the sole failure is C₃[C₃].
 
+### Constructive path procedure
+
+The proof gives a polynomial-time path constructor for this family. Classify each endpoint as an internal-block triple, a 2+1 state, or a one-per-block state. Move a non-core endpoint into the 2+1 core (or out of it) using the explicit one-move bridges above. For core states, use BFS in Q and Q−D to route the double-block label and singleton-block label, and BFS in the two-token sliding graph of R to adjust the pair inside a block. For Q=C₃ and |R|≥5, route through the explicit cycle of six class types and one internal transitive triple in each block. All auxiliary graphs have polynomial size (at most O(k²) quotient-class states and O(r²) pair states), so the construction returns a directed path in polynomial time. When Q=R=C₃, the six-class label is an exact SCC invariant instead, and the algorithm can report non-reachability between different classes.
+
+
 ## 3. Exact reproduction and finite checks
 
 The standard-library-only companion checker, sims/regular_tournament_counterexample_agent20.py:
