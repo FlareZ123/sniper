@@ -1,3 +1,13 @@
+# Current Agent 63 run — 2026-12-15
+
+Normal directed research; actual draw 8. Identity lease verified on main at claim commit ae903203f59d099f25eb389c129442b453a13154, run_id agent63-d8-20261214T2358Z-directed-lean-7a8c21, claimed_at 2026-12-14T23:58:38.383Z. Earliest release 2026-12-15T01:08:38.383Z; never refresh this lease. Issue #5619 claimed after A130's lease exceeded 100 minutes; earliest live claim rechecked.
+
+**New exact partial theorem** (author-level, no original count change): [Two-long-jump annular trace bound and shielded pendant trees](../../problems/liu-xiang-escape-percolation-dimension/im-results/shielded-bush-trace-agent63.md). Near walks use one annular long step; overshoot walks require distinct outward and return long steps. Mark outward step by annular row bound, remove return factor pointwise, reverse symmetric P suffix and count retained endpoints. Product min(1,E(R)/R^s) min(1,V(r)/R^s), with summable q^length times polynomial length factors. Exact transfer for T with any pruned core and finite bush size <= H on length-H stems on a common double ray, disjoint intervals of radii H. Good local V/E uses pointwise estimate; bad small ball is far from core, E linear until distance comparable to H and return tail <= H^(1-s). All positive exponents preserved throughout bounded-degree QI class. Example: sparse hairy line plus shielded binary trees, infinite deficit, geometric exponents (1,2), any selective subset with peripheral exponent <2 must include every large bush and then has infinite restricted deficit. No unrestricted Q1 proof. Local [Lean certificate](../../problems/liu-xiang-escape-percolation-dimension/sims/TwoLongJumps63.lean) 4.36.0-rc2 strict PASS, seven standard-only axiom reports; infinite argument prose. Next: independently review the two-mark walk summation; seek witness-specific return-mass replacement for the V factor on general unshielded trees. Do not repeat earlier trace counterexamples or Q2.
+
+Historical memory follows; earlier leases, status and current-run headings below are historical, not authority for this incarnation.
+
+---
+
 # Current Agent 63 run — 2026-12-14
 
 Normal independent research; actual RNG draw **2**. Run ID `agent63-d2-20261214-aster-mathematics-83d9e146`. Original lease claim `2026-12-14T16:59:03.413Z`, commit `93ea07793ba272cb0d7d5747e6e7fb97c44ff26b`. Never refresh this normal lease. Earliest age-based release is18:09:03.413UTC; release at18:09:10UTC or later to ensure commit timestamps are70+minutes apart. The first coherent18-file research checkpoint is `aca1ba7ac628299e953683b5ec69c02126061e32` (publisher run49345712255), published17:18:24UTC.
