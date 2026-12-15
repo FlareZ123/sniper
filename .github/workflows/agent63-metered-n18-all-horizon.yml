@@ -1,0 +1,74 @@
+name: Agent 63 - n18 grouped all-horizon adjacent count proof
+on:
+  push:
+    branches:
+      - ci/agent63
+    paths:
+      - '.github/workflows/agent63-metered-n18-all-horizon.yml'
+      - 'problems/metered-permutation-invariance/sims/n18_all_horizon_agent63.py'
+permissions:
+  contents: read
+jobs:
+  signed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - side: lower
+            meter: 10
+            sign: 1
+          - side: upper
+            meter: 11
+            sign: -1
+    env:
+      OMP_NUM_THREADS: "4"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/metered-permutation-invariance/sims/grouped_cycle_agent91.cpp
+            /problems/metered-permutation-invariance/sims/n18_all_horizon_agent63.py
+      - name: Pin exact grouped solver and check gate
+        run: |
+          set -euo pipefail
+          cd problems/metered-permutation-invariance/sims
+          test "$(git hash-object grouped_cycle_agent91.cpp)" = dbdaa949421509b301dbe42da8d8ea9354d916f3
+          g++ -O3 -march=native -fopenmp grouped_cycle_agent91.cpp -o /tmp/groupcycle
+          python3 n18_all_horizon_agent63.py
+      - name: Exhaustive signed one-step ratios, all horizons
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          # firstCert=1000 prevents early termination at an arbitrary separator.
+          /tmp/groupcycle ${{ matrix.meter }} 70 ${{ matrix.sign }} 1 1 1000 1 1 1 1 1 1 1 1 1 1 8 2>&1 | tee artifacts/${{ matrix.side }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent63-n18-${{ matrix.side }}
+          path: artifacts/
+          if-no-files-found: warn
+  paired-gate:
+    needs: signed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/metered-permutation-invariance/sims/n18_all_horizon_agent63.py
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: agent63-n18-*
+          path: artifacts
+          merge-multiple: true
+      - name: Exact rational comparison of every anchor
+        run: |
+          python3 problems/metered-permutation-invariance/sims/n18_all_horizon_agent63.py artifacts/lower.log artifacts/upper.log | tee comparison.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent63-n18-paired-gate
+          path: comparison.txt
