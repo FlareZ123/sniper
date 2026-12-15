@@ -1,0 +1,38 @@
+name: Agent49 all-size universal gain census
+on:
+  push:
+    branches: [ci/agent49]
+    paths:
+      - 'problems/dijoin-inversion-direction-symmetry/sims/agent49/gain12_census49.py'
+      - 'problems/dijoin-inversion-direction-symmetry/sims/agent49/test_gain12_census49.py'
+      - '.github/workflows/agent49-gain12.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 394b6d1e29f91b5c312b24f86c58c327ae1bc426
+          path: deps
+          sparse-checkout: problems/dijoin-inversion-direction-symmetry/sims
+      - name: Exact diagnostic
+        working-directory: deps/problems/dijoin-inversion-direction-symmetry/sims
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cp "$GITHUB_WORKSPACE/problems/dijoin-inversion-direction-symmetry/sims/agent49/"{gain12_census49.py,test_gain12_census49.py,marked_gain49.py,test_marked_gain49.py,test_pencil_descent49.py} agent49/
+          python - <<'PY'
+          import sys,tempfile,runpy
+          from pathlib import Path
+          sims=Path.cwd()
+          sys.path.insert(0,str(sims/'agent132'))
+          from run_spectral132 import helpers
+          with tempfile.TemporaryDirectory() as tmp:
+              helpers(sims,tmp)
+              sys.path.insert(0,str(sims/'agent49'))
+              runpy.run_path(str(sims/'agent49'/'test_gain12_census49.py'),run_name='__main__')
+          PY
