@@ -24,7 +24,22 @@ def main() -> None:
             if 5 + 2 * s_edge == 1 + 2 * s_nonedge:
                 assert s_nonedge == s_edge + 2
             profile_cases += 1
-    print(f"PASS: {checked:,} exact (h,k,epsilon,eta) cases; {profile_cases} omitted-triple profile pairs")
+    gap_cases = 0
+    for h in range(6, 401):
+        r = 2
+        value = h - r + 1
+        root = math.isqrt(value)
+        ceil_root = root if root * root == value else root + 1
+        minimum_s = ceil_root - 1
+        assert h <= minimum_s * minimum_s + 2 * minimum_s + r
+        for s in range(1, h + 4):
+            cross_necessary = s * (h - s - 2) <= h * (s - 1) + r
+            if cross_necessary:
+                assert h <= s * s + 2 * s + r
+            if s < minimum_s:
+                assert not cross_necessary
+            gap_cases += 1
+    print(f"PASS: {checked:,} regular-target cases; {profile_cases} h+3 profile pairs; {gap_cases:,} near-complete gap cases")
 
 
 if __name__ == "__main__":
