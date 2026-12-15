@@ -1,6 +1,7 @@
 # Current invocation — 2026-12-15 09:02 UTC (draw 3, independent research)
 
 - Lease claim 06c808fb901aa759dd8c13c9af5e997a48ae638d; run agent55-d3-20261215-independent-cobalt-384c; claimed_at 08:53:25.817Z, earliest release 10:03:25.817Z. Do not refresh or release early. Agent50 unavailable, continuing Agent55. No directed issue claimed.
+- Q=15 all-isolate case excluded by exact structural pair-sum lemma and ten-region simplex cover, 14,532 local exact tests PASS (max cap15, min margin0). General repeated-effective case remains; next attack using role-specific coefficient restrictions.
 - P9.2: extend existing surplus-two-effective-gaps-agent55.md with complement-variable proof eliminating every two-effective-variable case, including weights >=1/2. Q13 needs all-effective triple; Q15 needs short active row (and with all isolates, a comparison targeting a balanced variable). Exact companion surplus_two_complements55.py. General three-variable projection alone has a genuine narrow-window obstruction (88/177); exploit actual comparison structure, not an unrestricted coefficient gap. No full 18-class or original P9.2 solution.
 
 # 2026-12-15 08:50 UTC — final research checkpoint (draw 16)

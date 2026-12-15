@@ -16,7 +16,7 @@ The previous theorem excludes Q<=12 (the benchmark forces Q>=12). Positivity giv
 
 **Theorem 2.** At Q=14 there must be a tight three-element constraint all of whose vertices belong to larger sides of unbalanced components or to isolates. Such a triple necessarily contains at least two vertices from the same unbalanced larger side. In particular the entire balanced-component-plus-isolates case at Q=14 is excluded.
 
-**Theorem 3.** At Q=13 a tight all-effective triple is necessary. At Q=15 a tight short row of the types in section 5 is necessary; if the three effective variables are all isolated, there must be a tight triple of two isolates and a balanced-component vertex of weight greater than 1/2.
+**Theorem 3.** At Q=13 a tight all-effective triple is necessary. At Q=15 a tight short row of the types in section 5 is necessary; the entire all-isolate case at Q=15 is excluded by the structural projection and exact covering lemma in section 6.
 
 These assertions use only the active covering system, not an enumeration of colored graphs.
 
@@ -129,8 +129,49 @@ At Q=15, put u=1/6 on effective vertices, 5/6 on their opposite unbalanced sides
 
 The uniform vector 1/6 has cost 1/2. At a positive extreme optimum of the projected nonnegative covering problem, independent active rows would uniquely give that uniform vector. Hence an optimum of cost <1/2 has at least one zero effective coordinate; the at most two positive coordinates have multiplicities summing to at most two. If there is one, its value is 1/a for an integer 1<=a<=6; its cost is w/a, w<=2. If there are two, both multiplicities are one and their values solve a nonsingular 2-by-2 nonnegative integer system with row sums at most six and RHS 1. The [exact finite gap checker](../sims/surplus_two_complements55.py) enumerates all 27 nonzero two-column rows, all ordered row pairs and both one-variable multiplicities. Among positive solutions of cost <1/2 the smallest positive deficit is 1/30, attained at (2/15,1/3) using rows (5,1),(0,3). Thus there is a feasible projected optimum of cost <=1/2-1/30; coordinates are <=1 and lift nonnegatively to y covering the u-tight rows. The mixture (6u+y)/7 covers all active rows, with full cost <=8-1/210<8-8/2501, contradiction.
 
-In particular, at Q=15 with all three effective variables isolated, their total mass is <1/2, so no entirely effective row or row containing one odd vertex and two isolates can be tight. A tight triple containing a balanced-component vertex of weight >1/2 and two isolates is therefore necessary. This identifies a required initial comparison in the acyclic projection, not a complete exclusion of the three-variable case.
+In particular, at Q=15 with all three effective variables isolated, their total mass is <1/2, so no entirely effective row or row containing one odd vertex and two isolates can be tight. A tight triple containing a balanced-component vertex of weight >1/2 and two isolates is therefore necessary. This identifies a required initial comparison in the acyclic projection; section 6 now excludes this entire all-isolate case.
+
+
+## 6. Q=15 all-isolate exclusion via an exact ten-region covering lemma
+
+Suppose Q=15 and all three effective variables are isolates. Write y_i=2e_i, so their total s=2 sigma satisfies
+```
+1-16/2501 <= s < 1.
+```
+Each y_i<1. Use the acyclic projection of section 1, normalized by two, so each balanced small variable has upper cap 1, odd vertices have weight 1, and positive rows have threshold 1 or 2. There are no comparisons targeting effective variables: they are isolated, have weight less than 1/2 before normalization, and have no complementary large-side vertex. Thus the finite projected system consists only of positive rows p.y>=T (T=1 or 2, p nonnegative integral) and coordinate caps.
+
+**Structural lemma.** Every nonconstant homogeneous linear form in the minimum expansion of a balanced variable involves at least two distinct effective isolates. Indeed the constant cap 1 allows forms with a positive constant to be discarded. A comparison targeting a balanced variable has at least two smaller positive vertex summands. Each isolate can occur only once in the original row, while any earlier balanced homogeneous form already involves two distinct isolates by induction. This proves the assertion even if a balanced component contains several vertices on its small side.
+
+Consider any projected positive row tight at the original effective vector y. It is an expansion of a positive row after substituting the balanced minima and removing constants. Every selected balanced term must attain its minimum at y: otherwise the sum of the actual minima would be less than the required threshold, contradicting projected feasibility. In particular every nonconstant balanced term has value <=1. Each direct isolate occurs at most once and has value <1. We claim the projected coefficient vector satisfies
+```
+p_i+p_j >= T for every distinct i,j.
+```
+For T=1, if the two entries outside a dominant coordinate were zero, the homogeneous part could only consist of one direct isolate, with value <1, by the structural lemma. For T=2, if the two outside entries summed to at most one, there could be at most one nonconstant balanced term (every such term must contain a nondominant isolate), plus at most one direct dominant isolate. If there is no balanced term, there are at most two direct isolates. In all cases the total of these terms is <2: there are at most two terms of value <=1, and when there are two, at least one is a direct isolate of value <1. This contradicts tightness. This argument concerns *tight projected rows only*, not all nonminimal affine expansions, which can fail the structural condition but are slack.
+
+**Rational covering lemma.** For every nonnegative alpha=(alpha_1,alpha_2,alpha_3) of sum one, there is beta>=0 of sum 149/150 such that, for every T in {1,2} and every nonnegative integral p,
+```
+[p_i+p_j>=T for all i!=j and p.alpha>T]  =>  p.beta>=T.
+```
+The coefficient range is unrestricted. Here is a finite exact certificate. By permutation symmetry assume alpha_1>=alpha_2>=alpha_3. The domain is the triangle with homogeneous vertices (1,0,0),(1,1,0),(1,1,1), normalized to sum one. The following nine splits divide each parent along p.alpha=2, with the >= branch first and <= branch second. Leaves are positive integer triples b defining beta=(149/150)b/sum b.
+```
+(3,0,2):
+  (2,3,0): (2696,1317,606); (1496,729,606)
+  (3,0,3):
+    (2,3,0):
+      (698,441,202)
+      (3,1,1):
+        (755,429,306)
+        (3,2,0): (610,435,296); (298,245,202)
+    (3,1,1):
+      (1057,723,306)
+      (2,3,0):
+        (312,292,141)
+        (3,2,0): (312,282,151); (451,435,306)
+```
+The [exact independent-size checker](../sims/surplus_two_isolates55.py) implements rational polygon clipping and checks each witness at every vertex v of its closed region. If p.alpha>T anywhere in a region, linearity gives p.v>T at some vertex. At that vertex it suffices to check p_i<=B_i, where B_i=T for v_i=0 and B_i=max(T,floor(T/v_i)+1) otherwise. Indeed replacing any entry above B_i by B_i preserves every pair sum (the replacement is at least T); it preserves the strict mass if v_i=0, and otherwise its own contribution is already strictly greater than T. The capped vector is coordinatewise <=p, so beta>=0 transfers its covering inequality back to p. This proves completeness of the bounded verification at every vertex without any a priori coefficient cap. The checker performs 14,532 exact strict vertex-row tests, maximum cap 15, with minimum beta-margin zero. Closed halfplane splits cover the whole triangle, including every boundary.
+
+Apply the lemma to alpha=y/s (permuting coordinates if necessary). Every tight projected positive row has the structural pair-sum condition and p.alpha=T/s>T, hence beta covers it. The caps 0<=beta_i<=1 hold since its total is <1. Because the projected constraint list is finite, a sufficiently short positive segment from y toward beta preserves all formerly slack constraints and all tight rows, while strictly decreasing cost: 149/150 < 1-16/2501 <= s. Lifting by the projection gives an active cover of lower cost, contrary to optimality. This excludes the entire Q=15 all-isolate case, independent of how many balanced or odd components occur. It is not a full Q=15 exclusion: repeated vertices on unbalanced larger sides allow pure homogeneous forms and destroy the pair-sum premise. The proof and exact certificate await independent mathematical review.
 
 ## Remaining work
 
-All remaining surplus-two cases have at least three effective variables. At Q=13 they must have a tight all-effective triple; at Q=14 a tight effective triple with repeated larger-side vertices is necessary; at Q=15 exactly three multiplicity-one effective variables remain and section 5 forces a short row. The three-variable projected system cannot be bounded merely by copying the two-variable interval argument: for unrestricted nonnegative integral rows, e.g. (0,1,11),(1,4,0),(4,0,1) with RHS 1, the positive covering optimum has sum 88/177, within the required window for sigma*=1/2. Additional structural restrictions from actual comparison trees and repeated vertices are essential. Neither this note nor the preceding Q=12 exclusion resolves the full 18-class or unrestricted density problem. Independent review of the analytic proofs and exact arithmetic remains pending.
+All remaining surplus-two cases have at least three effective variables. At Q=13 they must have a tight all-effective triple; at Q=14 a tight effective triple with repeated larger-side vertices is necessary; at Q=15 exactly three multiplicity-one effective variables remain, at least one from an unbalanced component, and section 5 forces a short row. The three-variable projected system cannot be bounded merely by copying the two-variable interval argument: for unrestricted nonnegative integral rows, e.g. (0,1,11),(1,4,0),(4,0,1) with RHS 1, the positive covering optimum has sum 88/177, within the required window for sigma*=1/2. Additional structural restrictions from actual comparison trees and repeated vertices are essential. Neither this note nor the preceding Q=12 exclusion resolves the full 18-class or unrestricted density problem. Independent review of the analytic proofs and exact arithmetic remains pending.
