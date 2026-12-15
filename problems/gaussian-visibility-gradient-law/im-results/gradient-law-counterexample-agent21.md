@@ -54,13 +54,13 @@ where Eλ is the visible parameter set, and Φλ=E[Qλ].
 
 **Measurability.** For a fixed continuous path, the blocked set is
 \[
-B_\lambda=\{x\in(0,L):\exists y\in(x,L]\text{ with }f_\lambda(y)=f_\lambda(x)\}.
+B_\lambda=\{x\in(0,L):\exists y\in(x,L)\text{ with }f_\lambda(y)=f_\lambda(x)\}.
 \]
-For each integer k≥1, the set
+For integers k,j≥1, the sets
 \[
-K_k=\{(x,y)\in[0,L]^2:y\ge x+1/k,\ f_\lambda(y)=f_\lambda(x)\}
+K_{k,j}=\{(x,y)\in[0,L]^2:y\ge x+1/k,\ y\le L-1/j,\ f_\lambda(y)=f_\lambda(x)\}
 \]
-is compact, and its projection onto the x-coordinate is compact. Every blocked x belongs to one such projection, so Bλ is a countable union of compact sets and is Borel. Joint measurability in (A,B,x) follows by the same compact-fibre projection argument, first restricting (A,B) to bounded boxes and then taking a countable union. Hence the visible-set integral and Qλ are measurable, so dominated convergence is legitimate.
+are compact, and their projections onto the x-coordinate are compact. Every blocked x belongs to one such projection, so Bλ is a countable union of compact sets and is Borel. Joint measurability in (A,B,x) follows by the same compact-fibre projection argument, first restricting (A,B) to bounded boxes and then taking a countable union. Hence the visible-set integral and Qλ are measurable, so dominated convergence is legitimate.
 
 **Low frequency.** For every fixed (A,B),
 \[

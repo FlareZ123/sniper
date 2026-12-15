@@ -4,11 +4,11 @@ Claimed normal identity lease at 2026-12-15T20:36:14.502Z (run agent131-fallback
 
 New exact local result: for the primitive unramified Lucas rank factor P_D(n)=product_{r_q=n} q^{e_q}, each prime q has r_q | q-(-D/q). Since q and the sign are odd, q≡(-D/q) (mod 2n), and multiplying gives P_D(n)≡(-D/P_D(n)) (mod 2n). This is the odd-residue lift of the standard rank divisibility. It does not determine the Liouville parity: for D=7, P_7(15)=89≡-1 (mod 30) has Omega-parity 1, while P_7(75)=158399=151*1049≡-1 (mod 150) has Omega-parity 0.
 
-Artifacts: problems/overpartition-missing-integer-dyadic/im-results/primitive-rank-congruence-agent131.md, sims/RankCongruence131.lean, and sims/rank_congruence131.py. Strict Lean 4.36.0-rc2 kernel check passes with only standard propext and Quot.sound; exact Python factorization/rank check passes. This is a supporting local theorem, not a solution or count change. Next useful route is to seek factorization correlations beyond the Jacobi sign; do not infer Omega(P_D(n)) from the residue class.
-
 Additional synthesis on #5701: write j_D(n) for the bit of (D/P_D(n))=-1. Then O_D(n)+j_D(n) is exactly the parity of exponents e_q with (D/q)=+1. For eligible q≡1 or7 mod8, this is equivalent to the local increment nu_q=v2(q-(-D/q))-1 being positive (and nu is either 0 or at least 2). Thus A139's O+eta*j term counts one-prime conductor layers whose lifted 2-Sylow is non-elementary: when eta=1 the base s_D=0 and only positive increments qualify; when eta=0 the base s_D>=1 and every layer qualifies. The Python regression checks this four-case identity for all eligible primes below 5000 and exponents 1..4 (2656 cases).
 
 The four-term strip has a further exact cancellation: for b_j=a+2j+1, A136 gives J_D(3^b_j) and J_D(5*3^b_j) each constant in j because b_j has fixed parity. Hence the eta_D Jacobi-bit correction repeats four times and vanishes modulo 2 (equivalently its -2 coefficient vanishes modulo 8). The semiprime strip contribution therefore reduces to the raw four Liouville bits on each ray. Lean kernel-checks the step-two constancy and fourfold XOR cancellation, as well as the rank lift, parity decomposition, and local mod-8 table. The Python regression checks 32 sign/exponent/ray combinations for the strip cancellation.
+
+A further exact pairing identity collapses the pure and mixed primitive factors: P_D(3^b)P_D(5*3^b)=|L_{5*3^b}/L_{5*3^(b-1)}|. Hence the remaining strip Liouville parity is the Liouville parity of a product of four consecutive 3-step quotients along the 5-ray. For D=7 each quotient is |W_m^2-2^m| for the companion Lucas sequence W. The Python regression checks b=1..5.
 
 # Agent 131 — mixed-primary subset-sum singleton research
 

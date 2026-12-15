@@ -70,4 +70,23 @@ theorem geom_deriv_coeff_identity (m k : Nat) :
         simp [geomCoeff, geomDerivCoeff, hk0, hkm, hgt, hprev]
         all_goals omega
 
+
+theorem a10_pair_count : pairCount 10 = 12036 := by decide
+theorem a11_pair_count : pairCount 11 = 14625 := by decide
+theorem a12_pair_count : pairCount 12 = 17466 := by decide
+
+theorem total_a10_a12_pair_count :
+    pairCount 10 + pairCount 11 + pairCount 12 = 44127 := by
+  rw [a10_pair_count, a11_pair_count, a12_pair_count]
+
+theorem total_a7_a12_pair_count :
+    pairCount 7 + pairCount 8 + pairCount 9 +
+      pairCount 10 + pairCount 11 + pairCount 12 = 67221 := by
+  rw [a7_pair_count, a8_pair_count, a9_pair_count,
+    a10_pair_count, a11_pair_count, a12_pair_count]
+
+theorem a10_max_c : maxC 10 = 389 := by decide
+theorem a11_max_c : maxC 11 = 429 := by decide
+theorem a12_max_c : maxC 12 = 469 := by decide
+
 end ScherbakA7A9Finite39

@@ -90,6 +90,36 @@ Consequently the four-term strip sum of the A139 semiprime corrections \(O_D(n)+
 
 The step-two constancy and fourfold Boolean cancellation are kernel-checked in RankCongruence131.lean. The Python regression exhausts both rays, both exponent parities, and all 16 sign choices for \((J_D(1),\epsilon_3,\epsilon_5,[D=7])\).
 
+## Pairing the pure and mixed primitive factors
+
+The Möbius quotients on the two rays have an exact cancellation. For \(b\ge1\),
+\[
+P_D(3^b)=\left|\frac{L_{3^b}}{L_{3^{b-1}}}\right|,\qquad
+P_D(5\cdot3^b)=\left|\frac{L_{5\cdot3^b}L_{3^{b-1}}}
+ {L_{3^b}L_{5\cdot3^{b-1}}}\right|.
+\]
+Multiplying gives the single 5-ray quotient
+\[
+\boxed{P_D(3^b)P_D(5\cdot3^b)
+=\left|\frac{L_{5\cdot3^b}}{L_{5\cdot3^{b-1}}}\right|.}
+\tag{6}
+\]
+The right side is an integer because it is exactly the product of the two primitive factors. Thus, after the Jacobi correction cancels across the four-term strip, its remaining semiprime Liouville contribution can be written as
+\[
+\Omega\!\left(
+\prod_{j=0}^3
+\left|\frac{L_{5\cdot3^{a+2j+1}}}{L_{5\cdot3^{a+2j}}}\right|
+\right)\pmod2.
+\tag{7}
+\]
+This packages each pure/mixed pair into one consecutive 3-step quotient along the 5-ray. It does not evaluate the resulting Liouville parity, but it gives a single recurrence sequence for future factorization or congruence work.
+
+For \(D=7\), \(L_n=U_n\) with \(U_0=0,U_1=1,U_{n+2}=U_{n+1}-2U_n\). If \(W_n\) is the companion sequence \(W_0=2,W_1=1,W_{n+2}=W_{n+1}-2W_n\), then the standard triple-index identity gives
+\[
+\frac{U_{3m}}{U_m}=W_m^2-2^m.
+\]
+Hence each paired factor in (6) is \(\left|W_{5\cdot3^{b-1}}^2-2^{5\cdot3^{b-1}}\right|\) for this discriminant. This is an exact Pell/Lucas representation, not a prime-factorization result.
+
 ## Verification and scope
 
 - RankCongruence131.lean proves both the odd-modulus lift and the Boolean parity identity (3), showing that total Liouville parity xor Jacobi-negative parity is exactly positive-increment parity. It proves the odd-modulus lift from \(q\equiv\pm1\pmod n\) to the correct odd representative modulo \(2n\). Strict Lean 4.36.0-rc2 with --trust=0 -DwarningAsError=true passes; the theorem reports only propext and Quot.sound.

@@ -119,6 +119,30 @@ def verify_step_two_jacobi_cancellation() -> int:
                             cases += 1
     return cases
 
+
+def verify_paired_ray_identity(max_b: int = 5) -> int:
+    """Check P(3^b) P(5*3^b) = |L(5*3^b)/L(5*3^(b-1))|."""
+    checks = 0
+    for b in range(1, max_b + 1):
+        p3_num, p3_den = lucas_u(3**b), lucas_u(3**(b - 1))
+        assert p3_num % p3_den == 0
+        p3 = abs(p3_num // p3_den)
+        p5_num = lucas_u(5 * 3**b) * lucas_u(3**(b - 1))
+        p5_den = lucas_u(5 * 3**(b - 1)) * lucas_u(3**b)
+        assert p5_num % p5_den == 0
+        p5 = abs(p5_num // p5_den)
+        pair_num, pair_den = lucas_u(5 * 3**b), lucas_u(5 * 3**(b - 1))
+        assert pair_num % pair_den == 0
+        paired = abs(pair_num // pair_den)
+        assert p3 * p5 == paired, (b, p3, p5, paired)
+        m = 5 * 3**(b - 1)
+        w0, w1 = 2, 1
+        for _ in range(m):
+            w0, w1 = w1, w1 - 2 * w0
+        assert w0 * w0 - 2**m == pair_num // pair_den
+        checks += 1
+    return checks
+
 def main() -> None:
     verify_example(15, {89: 1}, 1)
     verify_example(75, {151: 1, 1049: 1}, 0)
@@ -126,7 +150,8 @@ def main() -> None:
     assert 158399 % 150 == 149
     cases = verify_increment_characterization()
     strip_cases = verify_step_two_jacobi_cancellation()
-    print(f"RANK_CONGRUENCE_131_PASS examples=2 prime_rank_checks=3 increment_cases={cases} strip_cases={strip_cases}")
+    pair_checks = verify_paired_ray_identity()
+    print(f"RANK_CONGRUENCE_131_PASS examples=2 prime_rank_checks=3 increment_cases={cases} strip_cases={strip_cases} pair_checks={pair_checks}")
 
 
 if __name__ == "__main__":

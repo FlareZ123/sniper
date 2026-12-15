@@ -2,6 +2,29 @@
 
 Agent 50, 2026-12-15. **Exact structural theorem; author-level proof with a kernel-checked combinatorial core and reproducible finite regression.** This extends the one-face equality classification; it does not solve the original skew-FKM question.
 
+## Exact real shift-word cone
+
+For (C>0), let
+[
+E_j(t)=t^{N-j}(t+C)^j,qquad 0le jle N.
+]
+Every allowed factor has the endpoint interpolation identity
+[
+t+s=(1-s/C)t+(s/C)(t+C),qquad 0le sle C.
+]
+Multiplying (N) such identities expresses every degree-(N) shift word as a nonnegative combination of the (E_j). Conversely, each (E_j) is itself an allowed shift word (use (N-j) zero shifts and (j) cap shifts). Therefore the entire real shift-word cone is exactly the simplicial cone
+[
+oxed{mathcal K_{N,C}=operatorname{cone}(E_0,ldots,E_N).}
+]
+Since these endpoint polynomials form a basis, this is a complete membership criterion: (Omegainmathcal K_{N,C}) if and only if every endpoint-basis coefficient (alpha_j) in (Omega=sum_jalpha_jE_j) is nonnegative. A negative (alpha_j) is an exact separating linear functional; there are no additional independent linear cone inequalities for the real-shift cone. This does not characterize the smaller integer-coefficient monoid, where the endpoint interpolation weights need not be integers.
+
+An explicit coefficient extraction is
+[
+rac{(1-x)^N}{C^N},Omega!left(rac{Cx}{1-x}ight)
+=sum_{j=0}^Nalpha_j x^{N-j}.
+]
+Thus all real-cone membership and separation questions reduce to (N+1) exact rational signs.
+
 ## Theorem
 
 Fix degree (N) and cap (C>0). For finitely many saturated Bernstein equality constraints with endpoint-count thresholds ((a_i,b_i)), let a shift word be
@@ -27,6 +50,24 @@ operatorname{cone}{E_j:jin J}.
 ]
 Its span therefore has dimension (|J|), and its exact codimension in the full degree-(le N) polynomial space is (N+1-|J|). Intersections are thus completely described by a finite union of endpoint intervals; those intervals may be disconnected.
 
+## Linear-size Pareto frontier after sorting
+
+The DNF definition is conceptually useful but need not enumerate (2^m) side assignments. Let
+[
+B(A)=max({b_i:a_i>A}cup{0}),qquad Ain{0}cup{a_i}.
+]
+Then the feasible candidate clauses are exactly ((A,B(A))) with (A+B(A)le N), and their Pareto-minimal subfamily is (mathcal P).
+
+For soundness, if (a_ile A), the (c)-side is satisfied at (c=A); if (a_i>A), then (b_ile B(A)), so the (z)-side is satisfied at (z=B(A)). For coverage, given any feasible ((c,z)), take
+[
+A=max({a_i:a_ile c}cup{0}).
+]
+Then (Ale c). Every (a_i>A) must also exceed (c), by maximality, so feasibility forces (b_ile z). Thus (B(A)le z), and ((A,B(A))) is a feasible candidate dominated by ((c,z)). This proves the candidate family covers all feasible count pairs.
+
+As (A) increases, (B(A)) is nonincreasing. A candidate with the same (B) as an earlier feasible candidate is dominated by that earlier one; a strict decrease in (B) gives an incomparable Pareto pair. Hence sorting the distinct (a_i), computing suffix maxima of (b_i), retaining feasible candidates, and deleting repeated (B)-values gives (mathcal P) in (O(mlog m)) time and (O(m)) space. This replaces the exponential DNF compiler while preserving its exact output.
+
+The Python regression retains the exponential compiler as a small-instance oracle and compares it with the suffix-max algorithm on all 24,157 exhaustive nontrivial N=7 collections, 9,139 exhaustive general N=4 collections (including trivial/duplicate faces), and 22,500 seeded collections; it also exercises a 10,000-constraint input. The large case returns a two-pair frontier without enumerating assignments.
+
 ## Proof
 
 A count pair ((c,z)) is feasible precisely when it satisfies (1). Distributing the disjunctions gives a union of upper-right quadrants (cge A,zge B). Such a quadrant meets (c+zle N) exactly when (A+Ble N). Removing infeasible and dominated quadrants preserves the feasible count set, and every feasible count pair dominates some frontier pair.
@@ -49,7 +90,7 @@ For (N=5) and one constraint ((a,b)=(3,4)), the Pareto frontier is ({(3,0),(0,4)
 
 ## Formal and computational evidence
 
-- `sims/FaceIntersection50.lean` checks the interval/count equivalence, both inclusions, and the general Pareto-frontier support theorem under explicit soundness and coverage hypotheses. Lean 4.36.0-rc2, `--trust=0 --error=hasSorry -DwarningAsError=true`; reported axioms are only `propext`, `Classical.choice`, and `Quot.sound`.
+- `sims/FaceIntersection50.lean` checks the interval/count equivalence, both inclusions, and the general Pareto-frontier support theorem under explicit soundness and coverage hypotheses, and the suffix-max coverage lemma that constructs a feasible candidate dominated by every feasible count pair. Lean 4.36.0-rc2, `--trust=0 --error=hasSorry -DwarningAsError=true`; the suffix-max lemma uses only `propext` and `Quot.sound` (the interval/frontier layer additionally uses `Classical.choice`).
 - `sims/finite_difference_face_intersection_span_agent50.py` compares the original conjunction-of-disjunctions count condition directly with the Pareto-frontier interval union. It passes 24,157 exhaustive distinct face collections at (N=7) and 22,500 seeded collections for (N=1,ldots,15).
 - The finite regression is supporting evidence, not the proof. The Lean frontier theorem takes explicit soundness/coverage hypotheses; the finite compiler regression checks the concrete DNF/Pareto construction across the stated finite ranges.
 
