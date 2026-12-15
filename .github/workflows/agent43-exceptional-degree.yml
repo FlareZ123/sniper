@@ -1,0 +1,21 @@
+name: Agent43 exceptional-pole degree certificates
+on:
+  push:
+    branches:
+      - ci/agent43
+    paths:
+      - '.github/workflows/agent43-exceptional-degree.yml'
+      - 'problems/random-sumset-fringe-tail/sims/exceptional_degree43_mod.cpp'
+      - 'problems/random-sumset-fringe-tail/sims/exceptional_degree_check43.py'
+permissions:
+  contents: read
+jobs:
+  exact-degree:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build exact modular arithmetic checker
+        run: g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/random-sumset-fringe-tail/sims/exceptional_degree43_mod.cpp -o /tmp/exceptional_degree43
+      - name: Verify all finite-field and rational certificates
+        run: python3 problems/random-sumset-fringe-tail/sims/exceptional_degree_check43.py /tmp/exceptional_degree43
