@@ -5,17 +5,18 @@ on:
     paths:
       - 'problems/skew-fkm-shift-bound/sims/bernstein_four_run70.py'
       - 'problems/skew-fkm-shift-bound/sims/bernstein_mixed70.py'
+      - 'problems/skew-fkm-shift-bound/sims/bernstein_aggregate70.py'
       - '.github/workflows/agent70-four-run-bernstein.yml'
 permissions:
   contents: read
 jobs:
   exact:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             problems/skew-fkm-shift-bound
-      - name: Replay exact mixed integer constructions
-        run: python3 problems/skew-fkm-shift-bound/sims/bernstein_mixed70.py
+      - name: Replay exact aggregate constructions near the diagonal
+        run: python3 problems/skew-fkm-shift-bound/sims/bernstein_aggregate70.py
