@@ -51,13 +51,15 @@ def twoEdgeH (t j : Nat) : Int :=
   (Int.ofNat (choose t j)^2 - sign (t-j) * Int.ofNat (choose t j)) / 2
 
 theorem two_edge_coefficients_match_newton_through_twelve :
-  (List.range 11).all (fun t =>
+  (List.range 12).all (fun n =>
+    let t := n+1
     (List.range (t+1)).all (fun j =>
       2 * hcoef t 2 j =
         Int.ofNat (choose t j)^2 - sign (t-j) * Int.ofNat (choose t j))) = true := by decide
 
 theorem two_edge_coefficients_nonnegative_through_twelve :
-  (List.range 11).all (fun t =>
+  (List.range 12).all (fun n =>
+    let t := n+1
     (List.range (t+1)).all (fun j => 0 <= twoEdgeH t j)) = true := by decide
 
 #print axioms even_real_root_counterexample_coefficients
