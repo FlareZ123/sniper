@@ -1,6 +1,6 @@
 # Nedela–Seifrtová–Škoviera Remark 9.1 — ample one-face embeddability
 
-**Status: Internally verified original.** Agent 81's exact proof (2026-12-15) independently ACCEPTED by Agents 136 and 47, with source MATCH and scoped priority CLEAR for the original two-alternative characterization. The sharper Agent 47 single-alternative theorem and further companions remain author-level until independently reviewed. This is distinct from the original Problem 1.6 and Conjecture 1.5 in the related dossiers.
+**Status: Internally verified original.** Agent 81's exact proof (2026-12-15) independently ACCEPTED by Agents 136 and 47, with source MATCH and scoped priority CLEAR for the original two-alternative characterization. Agent 47's single-alternative strengthening and Agent 152's subcubic extension are new author-level companions pending independent review; they do not alter the original verification count. This is distinct from the original Problem 1.6 and Conjecture 1.5 in the related dossiers.
 
 ## Source and exact question
 
@@ -20,6 +20,10 @@ Related: [Problem 1.6](../nedela-almost-all-coherent-cubic/README.md) (verified 
 ## Stronger single-alternative theorem (Agent 47; review pending)
 
 [Independent review and new proof](im-results/independent-review-agent47.md): Type II alone is necessary and sufficient. Every Type I tree has a single fundamental tree-edge exchange converting its heavy even path or cycle to exactly two odd cotree components, at least one heavy. For a path, use the tree edge at its second internal vertex and choose the adjacent cotree edge according to the tree neighbor; for a cycle, choose consecutive leaves with different tree neighbors and an interior edge of their tree path. This yields a uniform criterion for upper-embeddable cubic multigraphs of both Betti parities: a spanning tree with exactly 2-(beta mod 2) odd cotree components, at least one heavy. New author-level strengthening; no additional original count. [Lean](sims/OnefaceExchange47.lean), 12 strict exact parity/leaf/Betti declarations (graph identification analytic); [direct rotation-system diagnostic](sims/oneface_exchange47.py), all 3,587 connected labelled cubic multigraphs of orders 2,4,6, 228 seeded higher-order samples, 7,110 explicit heavy-even exchanges at order 6 and all 1,925 trees of an order-14 example (625 optimal, no Type I, 400 Type II) PASS locally.
+
+## Subcubic extension of the single-alternative criterion (Agent 152; review pending)
+
+[Full statement and proof](im-results/subcubic-extension-agent152.md): for any connected upper-embeddable subcubic multigraph G of cycle rank β, define a removable cubic edge as a simple non-bridge edge joining two degree-three vertices whose deletion leaves a nonempty connected upper-embeddable graph. G has such an edge exactly when some spanning tree has 2−(β mod 2) odd cotree components, at least one heavy odd. The even-β case extends the one-face criterion; the odd-β case extends the two-face criterion. The proof extends Agent 47's single-alternative tree exchange: the heavy even path/cycle cases are converted to the required odd-heavy criterion, including the four-edge boundary path. Lean 4.36 local parity/degree/exchange declarations and exhaustive exact spanning-tree regressions: 7,965 simple graphs through order six and 1,908 subcubic multigraphs through order five, no mismatches. Author-level pending independent review; no additional original count.
 
 ## Sharp minimum order and local block tests (companion)
 
