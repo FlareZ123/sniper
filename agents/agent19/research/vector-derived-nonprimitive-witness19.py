@@ -1,19 +1,27 @@
 #!/usr/bin/env python3
-"""Finite class-two model for the nonprimitive root-translation obstruction.
+"""Exhaustive rank-one co-cyclic model for primitive root collisions.
 
-W=Z/9<w> + Z/9<c> + Z/3<e>, A=<3w,-3c>, and E=<g> with g=1+T.
-The dual W^vee is cyclic as a Z_3[E]-module. The alternating bracket factors
-through W/A and has image A. The base S=A⋊E is extraspecial and has cyclic
-centralizer C9. Two distinct order-three lifts cg and (c+b)g differ by b in
-D=C^E and both have order three. Their centralizers are C3 x C3, so they are
-not primitive. This is not a counterexample to the theorem; it isolates the
-primitivity-sensitive proof obligation.
+R=Z_3[T]/(T^3+3T^2+3T), J=(3T^2) <= U=(3,T^2), and
+W^vee=R/J. In dual coordinates W=Z/9<w> + Z/9<c> + Z/3<e>,
+A=<a0=3w,a1=-3c>, with E=<g=1+T> acting by
+T(w)=3w, T(c)=-w-3c+e, T(e)=3w-3c.
+
+Every E-equivariant alternating bracket W/A x W/A -> A is determined by
+three parameters lambda,q,s in F_3:
+  [c,w]=lambda*a1+q*a0, [c,e]=lambda*a1+s*a0, [e,w]=lambda*a0.
+The derived-image condition is lambda != 0. Exhaustively enumerate all
+18 such brackets. A collision c and c+b both having order-three lifts occurs
+exactly when lambda=2 and q=s. In all three collision cases, both translated
+subgroups have centralizer C3 x C3, hence are nonprimitive. This is not a
+counterexample to the theorem; it is a finite verification of the
+primitivity-sensitive obstruction in this allowed co-cyclic module.
 """
 from itertools import product
 
 MODS = (9, 9, 3)
 ZERO = (0, 0, 0)
 W = list(product(range(9), range(9), range(3)))
+LAM, Q, S = 2, 0, 0
 
 def norm(v):
     return tuple(a % m for a, m in zip(v, MODS))
@@ -38,8 +46,10 @@ def g2(v):
 def bracket(u, v):
     uw, uc, ue = u
     vw, vc, ve = v
-    a0 = (-(ue * vw - uw * ve)) % 3
-    a1 = (-(uc * vw - uw * vc + uc * ve - ue * vc)) % 3
+    a0 = (LAM * (ue * vw - uw * ve)
+          + Q * (uc * vw - uw * vc)
+          + S * (uc * ve - ue * vc)) % 3
+    a1 = (LAM * (uc * vw - uw * vc + uc * ve - ue * vc)) % 3
     return (3 * a0, -3 * a1, 0)
 
 def cprod(u, v):
@@ -66,14 +76,6 @@ def centralizer(generators):
     return [h for h in all_h()
             if all(hprod(h, z) == hprod(z, h) for z in generators)]
 
-def dual_g(v):
-    p, q, r = v
-    return (7 * p % 9, (p + q + 6 * r) % 9, (q + r) % 3)
-
-def dual_T(v):
-    gv = dual_g(v)
-    return ((gv[0] - v[0]) % 9, (gv[1] - v[1]) % 9, (gv[2] - v[2]) % 3)
-
 def order_h(x):
     y = (ZERO, 0)
     for k in range(1, 100):
@@ -82,7 +84,46 @@ def order_h(x):
             return k
     raise AssertionError("order search exceeded bound")
 
+def dual_g(v):
+    p, q, r = v
+    return (7 * p % 9, (p + q + 6 * r) % 9, (q + r) % 3)
+
+def dual_T(v):
+    gv = dual_g(v)
+    return ((gv[0] - v[0]) % 9, (gv[1] - v[1]) % 9, (gv[2] - v[2]) % 3)
+
+def verify_bracket_and_group(lam, q, s, a0, a1, b, c, w, e):
+    global LAM, Q, S
+    LAM, Q, S = lam, q, s
+
+    # Alternation, centrality of A, bilinearity, and E-equivariance.
+    basis = (w, c, e)
+    for u in W:
+        assert bracket(u, u) == ZERO
+        assert bracket(u, a0) == ZERO and bracket(u, a1) == ZERO
+    for u in W:
+        for v in W:
+            assert bracket(g(u), g(v)) == g(bracket(u, v))
+            for z in basis:
+                assert bracket(add(u, z), v) == add(bracket(u, v), bracket(z, v))
+                assert bracket(u, add(v, z)) == add(bracket(u, v), bracket(u, z))
+
+    # C'=A exactly when lambda != 0.
+    assert bracket(c, w) == add(scale(q, a0), scale(lam, a1))
+    assert bracket(e, w) == scale(lam, a0)
+
+    # Root equations: c is a root iff q=s; c+b is a root iff both
+    # q=s and lambda=-1 in F_3.
+    root_c = cube_lift(c) == ZERO
+    root_cb = cube_lift(add(c, b)) == ZERO
+    collision = root_c and root_cb
+    assert root_c == (q == s)
+    assert collision == (lam == 2 and q == s)
+
+    return collision
+
 def main():
+    global LAM, Q, S
     a0, a1 = (3, 0, 0), (0, -3, 0)
     A = {(i * 3 % 9, j * -3 % 9, 0)
          for i in range(3) for j in range(3)}
@@ -96,9 +137,9 @@ def main():
     assert len(A) == 9
     assert all(scale(3, a) == ZERO for a in A)
 
-    # W^vee is cyclic as a Z_3[E]-module. In dual coordinates (p,q,r),
-    # g^vee(p,q,r)=(7p,p+q+6r,q+r); m=(1,0,0) and its T^vee-orbit
-    # (6,1,0),(0,6,1) generate all 9*9*3 dual elements.
+    # W^vee is cyclic over Z_3[E]. In dual coordinates,
+    # g^vee(p,q,r)=(7p,p+q+6r,q+r); generator m=(1,0,0) has
+    # T^vee-orbit (6,1,0),(0,6,1), spanning all 243 dual elements.
     m = (1, 0, 0)
     assert dual_T(m) == (6, 1, 0)
     assert dual_T(dual_T(m)) == (0, 6, 1)
@@ -114,62 +155,48 @@ def main():
     }
     assert len(dual_span) == 243
 
-    # The bracket is alternating, factors through W/A, has image A, and is
-    # E-equivariant. Thus C is class two with A central and C'=A.
-    basis = (w, c, e)
-    for u in W:
-        assert bracket(u, u) == ZERO
-        assert bracket(u, a0) == ZERO and bracket(u, a1) == ZERO
-    assert bracket(c, b) == (0, 3, 0)
-    assert T(bracket(c, b)) == (6, 0, 0)  # -a0, nonzero
-    assert bracket(e, w) == (6, 0, 0)
-    for u in W:
-        for v in W:
-            assert bracket(g(u), g(v)) == g(bracket(u, v))
-            for z in basis:
-                assert bracket(add(u, z), v) == add(bracket(u, v), bracket(z, v))
-                assert bracket(u, add(v, z)) == add(bracket(u, v), bracket(u, z))
-
     # D=W^E is cyclic order 9 generated by b; 3b=a0 and D∩A=<a0>.
     D = [v for v in W if T(v) == ZERO]
     assert len(D) == 9 and b in D and scale(3, b) == a0
     assert max(order_h((v, 0)) for v in D) == 9
     assert {v for v in D if v in A} == {ZERO, a0, scale(2, a0)}
 
-    # Two distinct order-three lifts differ by b, and the correction cancels 3b.
-    assert cube_lift(c) == ZERO
-    assert cube_lift(add(c, b)) == ZERO
-    assert add(c, b) != c
-    assert add(scale(3, b), T(bracket(c, b))) == ZERO
+    # Enumerate all 18 derived-image equivariant alternating forms.
+    collisions = 0
+    for lam in (1, 2):
+        for q in range(3):
+            for s in range(3):
+                collision = verify_bracket_and_group(lam, q, s, a0, a1, b, c, w, e)
+                if collision:
+                    collisions += 1
+                    # C_H(A)=C and the base S=A⋊E has cyclic centralizer D.
+                    base_S = [(a0, 0), (a1, 0), (ZERO, 1)]
+                    C_H_A = centralizer([(a0, 0), (a1, 0)])
+                    assert len(C_H_A) == len(W) and all(h[1] == 0 for h in C_H_A)
+                    C_base = centralizer(base_S)
+                    assert set(C_base) == {(v, 0) for v in D}
+                    assert len(C_base) == 9 and max(order_h(x) for x in C_base) == 9
+                    assert all(cube_lift(a) == ZERO for a in A)
 
-    # C_H(A)=C and the base S=A⋊E has cyclic centralizer D.
-    base_S = [(a0, 0), (a1, 0), (ZERO, 1)]
-    C_H_A = centralizer([(a0, 0), (a1, 0)])
-    assert len(C_H_A) == len(W) and all(h[1] == 0 for h in C_H_A)
-    C_base = centralizer(base_S)
-    assert set(C_base) == {(v, 0) for v in D}
-    assert len(C_base) == 9 and max(order_h(x) for x in C_base) == 9
-    assert all(cube_lift(a) == ZERO for a in A)  # S is extraspecial of exponent 3
-    center = centralizer([(w, 0), (c, 0), (e, 0), (ZERO, 1)])
-    assert set(center) == {(ZERO, 0), (a0, 0), (scale(2, a0), 0)}
+                    # Both translated complements are nonprimitive. Their
+                    # centralizers have explicit C3 x C3 generators.
+                    y = (0, 3 * (1 + q), 1)
+                    yprime = (0, 3 * (2 + q), 1)
+                    for lift, extra in ((c, y), (add(c, b), yprime)):
+                        S_lift = [(a0, 0), (a1, 0), (lift, 1)]
+                        cent = centralizer(S_lift)
+                        expected = {
+                            (add(scale(i, a0), scale(j, extra)), 0)
+                            for i in range(3) for j in range(3)
+                        }
+                        assert set(cent) == expected
+                        assert len(cent) == 9 and max(order_h(x) for x in cent) == 3
 
-    # The translated complements are nonprimitive: their centralizers are
-    # elementary abelian of order 9, with explicit generators.
-    y, yprime = (0, 3, 1), (0, 6, 1)
-    for lift, extra in ((c, y), (add(c, b), yprime)):
-        S_lift = [(a0, 0), (a1, 0), (lift, 1)]
-        cent = centralizer(S_lift)
-        expected = {
-            (add(scale(i, a0), scale(j, extra)), 0)
-            for i in range(3) for j in range(3)
-        }
-        assert set(cent) == expected
-        assert len(cent) == 9 and max(order_h(x) for x in cent) == 3
-
-    print("PASS: W^vee is cyclic over Z_3[E]; A is central in C and C'=A")
-    print("PASS: base A⋊E is extraspecial with cyclic centralizer D≅C9")
-    print("PASS: c and c+b are distinct order-3 lifts; 3b+(1-g^2)[c,b]=0")
-    print("LIMIT: both translated complements have centralizer C3×C3; neither is primitive")
+    assert collisions == 3
+    print("PASS: W^vee=R/(3T^2) is cyclic and all 18 equivariant brackets were checked")
+    print("PASS: exactly 3 bracket forms admit a root collision (lambda=2, q=s)")
+    print("PASS: in every collision, both translated centralizers are C3 x C3")
+    print("LIMIT: no primitive collision in this module; general primitivity lemma remains open")
 
 if __name__ == "__main__":
     main()
