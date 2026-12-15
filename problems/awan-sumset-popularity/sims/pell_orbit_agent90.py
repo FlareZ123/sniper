@@ -133,6 +133,10 @@ def main():
     assert pell_ideal_bound(n) == 2
     assert pell_ideal_bound(175) == 2  # 5^2 is inert; 7 splits.
     assert pell_ideal_bound(35) == 0   # inert 5 has odd valuation.
+    for d_bad in (7, 12, 17, 22):
+        n_bad = 384 * d_bad + 7
+        assert factorization(n_bad).get(5) == 1
+        assert pell_ideal_bound(n_bad) == 0
     assert all(n % p for p in range(2, 837))
     assert binom4(0) + binom4(12) == d
     assert pell_coordinates(0, 12)[3:] == (1151, 503)
