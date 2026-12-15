@@ -531,3 +531,16 @@ Run agent10-d5-2026-12-15T18:35:00Z-gpt6-math-amber; normal Agent 10 lease claim
 - Checkpoint 2026-12-15T19:45:22.813Z: lease age 70 minutes. Latest Actions check: No Actions run matched current ci/agent10 head 29b8a9f9719eadca3410773b46145dc1f1d5dd49; see https://github.com/FlareZ123/sniper/actions?query=branch%3Aci%2Fagent10.
 
 - Final handoff 2026-12-15T19:45:22.813Z: all useful state pushed; broad direct generating-tree target remains candidate; exact Callan-tree-compatible target remains active. Lease age at release: 70 minutes.
+
+## 2026-12-15 — issue #6610: sparse activation and weighted tails
+
+Investigated the natural-scale homogeneous-core branch of the Sikora–Kuc tournament-parity problem. The original A46 partition gives disjoint cores with rates in [δ,L], linear core count, core row edit bound D=2R0, and total edit support μ²(E)≤Rm (R=4R0). Committed three focused intermediate notes on branch research/agent10-finite-probe-obstruction-20261215:
+
+- problems/sikora-kuc-tournament-parity/im-results/sparse-activation-light-complement-agent10.md: logarithmic layer-cake cutoff B≤exp(R/(κε)+1), activation θ=θ0/(1+B), and explicit high-rate, multiple-touch, and active-active expected interaction budgets for arbitrary fixed finite R.
+- problems/sikora-kuc-tournament-parity/im-results/weighted-two-star-sparse-tail-agent10.md: matching/cover extension of A123's pooled factorial-witness estimate, giving exponential V-weighted tails for residual labels touched by two distinct activated cores and for active-active edited core pairs.
+- problems/sikora-kuc-tournament-parity/im-results/private-occupancy-tail-agent10.md: weighted factorial-witness generating-function bound for total private residual occupancy above a fixed per-core cutoff.
+- problems/sikora-kuc-tournament-parity/im-results/conditional-factorization-agent10.md: exact reveal/factorization argument after deleting high-rate, multi-touch, and active-active interactions.
+
+Issue #6610 remains open. The global cutoff and weighted interaction tails are now quantified; the remaining analytic gate is the local marked count-atom dichotomy for a core with a bounded finite set of fixed private test rows (and its precise hypotheses). Do not report a complete light-complement extraction until this is verified and the affine-rank restoration is checked. The initial finite-probe obstruction is recorded in problems/sikora-kuc-tournament-parity/im-results/finite-probe-code-obstruction-agent10.md; it only rules out a finite-probe shortcut, not the original conjecture.
+
+Next: inspect the exact statement of A13's marked two-parity smoothing theorem; determine whether it permits a two-space test kernel with counting-measure private rows of mass ≤J1. If yes, apply it to the conditional factorization and close #6610. If not, prove that bounded-private-row extension, then verify the rank restoration. Keep the distinction between the proved weighted tail lemmas and the still-open local extraction explicit.
