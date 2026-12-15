@@ -10,6 +10,8 @@
 
 **Exact spectrum companion:** [fixed odd-attachment cactus spectrum](im-results/exact-odd-attachment-spectrum-agent38.md), blob `9da27d95fde1dc5f43042cfd2f2e598ed51ea8d2`. For H_m (central triangle with m anchored odd attachments), every t has 2t <= d_t(H_m) <= 2t+1; equality to 2t for odd t or 2m < 2^t-1; equality to 2t+1 for even t and m >= 2^t. In particular the 23-vertex graph has d_2=5 and d_t=2t for every other t. Companion proof awaits independent review.
 
+**Sharp threshold and fixed-frame classification:** [exact H_m spectrum for every m,t](im-results/sharp-fixed-attachment-classification-agent38.md), blob `a8b8797ae3d73c32f33405484f29fe92d994e604`. The two exceptional cases in the previous companion are now resolved. For even t a single attachment at a balanced central frame forbids at most one characteristic covector, precisely when the bridge is invertible, X-Y label is zero, one root incidence is zero and the other is rank one with the prescribed image. An alternating central frame realizes all attachments of that rank-one kind. Consequently d_t(H_m)=2t+1 exactly when t is even and m>=2^t, and is 2t otherwise. Thus H_4 is the smallest counterexample within this family. [Exhaustive t=2 checker](sims/check_fixed_attachment38.cpp), 393,216 label/basis pairs, all passed. Author-level analytic companion, independent review pending.
+
 The positive results below remain valid at their stated scopes; the counterexample specifically uses unanchored articulation roots and basis incompatibility between multiple attachments. It does not contradict the marked scalar lift.
 
 ## Compressed unanchored odd-root attachment (15 December 2026)

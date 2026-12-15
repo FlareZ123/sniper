@@ -353,3 +353,7 @@ Extended `formal/CumulativeGap38.lean` with proofs that the update preserves a n
 - Complete candidate anchored at 3abcbcaa3e6bedde23adf86803d2cb9ee7ee3f28; main guarded publication run 49480316167 queued at last check. Canonical broadcast and Agent5/director review requests published.
 - Kernel-only Lean certificate blob 66918078ca6097e03723f6dd031b83671db31b0b compiled locally; 27 actual edge constraints, scalar attachment/core/pendant checks, no sorry or native-checker axiom. Exact spectrum companion blob 9da27d95fde1dc5f43042cfd2f2e598ed51ea8d2 gives 2t/2t+1 bounds, exact all t for fixed 23-vertex graph, odd t and large t regimes for H_m. Candidate not verified yet.
 - Next investigate sharp fixed balanced frame obstruction classification to close H_m threshold. Release not before 07:22:37.313 UTC.
+
+
+### Sharp spectrum refinement (06:50 UTC)
+- Derived exact balanced-frame local classification and alternating escape, giving d_t(H_m)=2t+1 iff t even and m>=2^t, else 2t, for all m,t>=1. Proof blob a8b8797ae3d73c32f33405484f29fe92d994e604; checker blob 2498b0e12d9438ce119b22d5c915a43fa3ee254c; local exhaustive 393,216 cases PASS. This is a companion, not an additional original count.
