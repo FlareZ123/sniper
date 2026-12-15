@@ -173,6 +173,43 @@ def mod29_weighted_bounds(q):
         ),
     }
 
+
+def is_prime(n):
+    if n < 2:
+        return False
+    divisor = 2
+    while divisor * divisor <= n:
+        if n % divisor == 0:
+            return False
+        divisor += 1
+    return True
+
+
+def weighted_filter_at_t(q, t):
+    """Use p=f(t) prime and P_H(+/-t)=0 mod p."""
+    p = t**4 + 3*t*t + 1
+    if not is_prime(p):
+        raise ValueError(f"f({t})={p} is not prime")
+    h = 11 - q
+    if q == 7:
+        c4, e, triangles, n23, n32 = 9, 9, 10, 3, 0
+    elif q == 8:
+        c4, e, triangles, n23, n32 = 19, 14, 14, 7, 1
+    else:
+        raise ValueError(q)
+    shore_t = ((1 + t)**12 + (1 + t)**q - 1) % p
+    shore_minus_t = ((1 - t)**12 + (1 - t)**q - 1) % p
+    m_t = (-shore_t) % p
+    m_minus_t = (-shore_minus_t) % p
+    inv2 = pow(2, -1, p)
+    residue_even = (m_t + m_minus_t) * inv2 % p
+    residue_odd = (m_t - m_minus_t) * inv2 % p
+    raw_even = e*t**2 + c4*t**4
+    raw_odd = h*t + triangles*t**3 + (n23+n32)*t**5
+    lower_even = least_crt_at_least(raw_even, residue_even, p, 0, t**2)
+    lower_odd = least_crt_at_least(raw_odd, residue_odd, p, h*t, t**3)
+    return (p, residue_even, residue_odd, raw_even, raw_odd, lower_even, lower_odd)
+
 def main():
     q7_max, q7_witness = max_degree_sequence_c4_upper(8, 7)
     q8_max, q8_witness = max_degree_sequence_c4_upper(13, 8)
@@ -208,6 +245,33 @@ def main():
         assert result["residues"] == residues, (q, result)
         assert result["lower"] == lower, (q, result)
         print(f"q={q} mod29 weighted filter: {result}")
+    t_expected = {
+        2: {
+            7: (29, 16, 15, 180, 184, 248, 392),
+            8: (29, 3, 4, 360, 374, 380, 526),
+        },
+        3: {
+            7: (109, 103, 37, 810, 1011, 1629, 3198),
+            8: (109, 78, 69, 1665, 2331, 2367, 2358),
+        },
+        4: {
+            7: (269, 17, 147, 2448, 3728, 2976, 13328),
+            8: (269, 255, 256, 5088, 9100, 10208, 16396),
+        },
+        5: {
+            7: (701, 631, 552, 5850, 10645, 13950, 83270),
+            8: (701, 87, 612, 12225, 26765, 26725, 37765),
+        },
+        7: {
+            7: (2549, 1719, 2233, 22050, 53879, 116424, 573209),
+            8: (2549, 1847, 1732, 46305, 139279, 164983, 315259),
+        },
+    }
+    for t, by_q in t_expected.items():
+        for q, expected in by_q.items():
+            actual = weighted_filter_at_t(q, t)
+            assert actual == expected, (q, t, actual, expected)
+            print(f"q={q}, t={t}, p={actual[0]} weighted filter: even>={actual[5]}, odd>={actual[6]}")
     print("PASS")
 
 
