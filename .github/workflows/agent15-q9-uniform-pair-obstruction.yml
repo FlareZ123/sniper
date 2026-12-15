@@ -1,0 +1,20 @@
+name: Agent 15 q9 uniform-pair obstruction certificate
+
+on:
+  push:
+    branches:
+      - ci/agent15
+
+permissions:
+  contents: read
+
+jobs:
+  exact-rational-certificate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Verify exact degree-34 Bernstein certificate
+        run: python problems/wowii-389a-degree-quartile-2domination/sims/check_uniform_pair_obstruction_agent15.py
