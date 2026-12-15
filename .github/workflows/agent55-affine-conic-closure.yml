@@ -1,0 +1,22 @@
+name: Agent 55 affine conic closure scalar kernel checks
+on:
+  push:
+    branches:
+      - ci/agent55
+permissions:
+  contents: read
+jobs:
+  scalar-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Check exact scalar lemmas
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/awan-sumset-popularity/sims/AffineConicClosure55.lean | tee /tmp/affine-conic-55.txt
+          test "$(grep -c '^.AffineConicClosure55\.' /tmp/affine-conic-55.txt)" -eq 19
+          ! grep -q 'sorryAx' /tmp/affine-conic-55.txt
