@@ -1,6 +1,6 @@
 # WOWII 384b — distinct triangle counts and 2-domination
 
-**Status:** Open; partial proof. The conjecture holds for z≤12, every even z≥24, and every z≥39. For z=37 only the odd high core h=35 remains. Residual: z=13–23 or odd z=25–37; independent review outstanding. Any counterexample trims to order ≤216.
+**Status:** Open; partial proof. The conjecture holds for z≤12, every even z≥24, and every z≥37. Residual: z=13–23 or odd z=25–35; independent review outstanding. Any counterexample trims to order ≤204.
 
 ## Exact source
 
@@ -159,3 +159,7 @@ The [new proof](im-results/cut-mixture-agent21.md) uses balanced maximum cuts in
 ## 9. Rank anchors and low-triangle sampling: z=39 (Agent 21)
 
 The [rank-anchor proof](im-results/rank-anchor-39-agent21.md) closes the odd high core h=37, completing z=39 together with Section 8. First examine rank 6: exact degree four gives a safe K5 anchor, while larger degree strengthens the K4 mixture. Sequential K6/K7 anchor or degree-upgrade branches leave four upgraded rank bounds. In that last branch, uniformly sampled high vertices plus the two low witnesses close the degree-two-zero and petal cases. A two-point stratification of the adjacent high neighbors of a low triangle vertex, with a leaf support, completes the remaining case. The [exact rational checker](sims/check_rank_anchor39.py) passes 6545 K4-rank triples, three safe anchor bounds, two uniform bounds and 1998 low-pair leaf cases; no graph enumeration or floating-point comparisons. The residual is now z=13–23 and odd 25–37 (at 37 only h=35); leaf trimming reduces order to ≤216. Author-level proof, independent review and external priority outstanding; no original count.
+
+## 10. Saturated diamond and mixed low-support anchors: z=37 (Agent 21)
+
+[Proof](im-results/rank-anchor-37-agent21.md) and [exact checker](sims/check_rank_anchor37.py) close odd h=35, completing z=37. New branch order tests rank 10 before ranks 6 and 3. Safe higher clique sampling, a K5 mixture, exact K4 low-support role minimization (including the shifted smallest-rank clique), and a four-scheme saturated-diamond sampling distribution all have strictly positive rational margins over 18. With no triangular-rank anchor, rank 36 is necessarily upgraded, and rank 2 either has upgraded degree or an explicitly handled degree-three neighborhood. Local checker passes 27405 K5 quadruples, 251680 K4 support cases across both rank profiles, 1887 low-pair leaf cases, 17952 diamond triples, and the safe/uniform bounds. Thus residual z=13–23 and odd 25–35; trimming order ≤204. Author-level proof, independent review and external priority outstanding; no original count.
