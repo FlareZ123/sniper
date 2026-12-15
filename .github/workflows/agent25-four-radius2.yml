@@ -1,0 +1,19 @@
+name: Agent25 nonadjacent-four radius-two charge checks
+on:
+  push:
+    branches: [ci/agent25]
+    paths:
+      - 'problems/c6-saturation/sims/four_radius2_charge25.py'
+      - '.github/workflows/agent25-four-radius2.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check immutable test blob and replay
+        run: |
+          test "$(git hash-object problems/c6-saturation/sims/four_radius2_charge25.py)" = 127fe62ba40a8d29f47af7ce7932e8d3c6d4f3ec
+          python3 problems/c6-saturation/sims/four_radius2_charge25.py
