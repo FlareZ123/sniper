@@ -29,6 +29,8 @@ jobs:
         run: lean --trust=0 --error=hasSorry problems/wiesner-medial-magma-matching/sims/agent50/C5DeficitRows147.lean
       - name: Rebuild canonical M309 support census
         run: python3 problems/wiesner-medial-magma-matching/sims/agent50/census309_agent9_50.py > /tmp/census309.txt
+      - name: Independently exhaust two-tag physical-row masks
+        run: python3 problems/wiesner-medial-magma-matching/sims/agent50/verify_c5_two_double_input50.py /tmp/census309.txt
       - name: Generate exact two-double cost/deficit ledger
         run: python3 problems/wiesner-medial-magma-matching/sims/agent50/generate_c5_two_double_ledger50.py /tmp/census309.txt /tmp/c5-ledger.txt
       - name: Compile physical-row rank-first matcher
