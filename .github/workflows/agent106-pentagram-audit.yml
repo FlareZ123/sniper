@@ -1,0 +1,49 @@
+name: Agent106 pentagram alternate-chart sixth-order certificate
+on:
+  push:
+    branches: ['ci/agent106']
+    paths:
+      - '.github/workflows/agent106-pentagram-audit.yml'
+      - 'problems/pentagram-petal-probability/sims/Pentagram106-certificates.tar.gz'
+permissions:
+  contents: read
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/pentagram-petal-probability/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Alternate chart and exact whole-cube enclosure
+        working-directory: problems/pentagram-petal-probability/sims
+        run: |
+          printf '%s  %s\n' 'd871c0d4d26801ccd4d33d9e9e69032f4e69ba87b264084828a9ec79a7ca8188' 'Pentagram106-certificates.tar.gz' | sha256sum --check
+          tar -xzf 'Pentagram106-certificates.tar.gz'
+          python3 pentagram_constants106.py
+          g++ -O3 -std=c++20 -fopenmp -fno-fast-math -ffp-contract=off -frounding-math pentagram106.cpp -o /tmp/pentagram106
+          /tmp/pentagram106 2000000
+      - name: Install pinned Lean
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check exact quadrature and Taylor coefficient identities
+        working-directory: problems/pentagram-petal-probability/sims
+        run: |
+          set -o pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -o Pentagram106.olean Pentagram106.lean | tee "$RUNNER_TEMP/axioms.txt"
+          test "$(grep -c 'depend.*axio' "$RUNNER_TEMP/axioms.txt")" -eq 12
+          python3 -c 'import re,sys; p=open(sys.argv[1]).read(); assert all(set(x.split(", ")) <= {"propext","Classical.choice","Quot.sound"} for x in re.findall(r"depends on axioms: \[([^\]]*)\]",p))' "$RUNNER_TEMP/axioms.txt"
+          LEAN_PATH="$PWD" leanchecker Pentagram106
