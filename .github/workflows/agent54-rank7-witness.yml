@@ -1,0 +1,33 @@
+name: Agent54 rank-seven signed sharpness witness
+on:
+  push:
+    branches:
+      - ci/agent54
+    paths:
+      - .github/workflows/agent54-rank7-witness.yml
+      - problems/triangle-free-matrix-rank/sims/Rank7Witness54.lean
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/triangle-free-matrix-rank/sims/Rank7Witness54.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel check rank factorization and triangle-free support
+        working-directory: problems/triangle-free-matrix-rank/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '37ce0feb4184c60c31c1d45894884dd8892200fb6ec01e80509ada61e85642a3  Rank7Witness54.lean' | sha256sum --check
+          export LEAN_PATH="$PWD"
+          lean --trust=0 -DwarningAsError=true -o Rank7Witness54.olean Rank7Witness54.lean | tee check.log
+          test "$(grep -c 'does not depend on any axioms' check.log)" -eq 1
+          test "$(grep -c 'depends on axioms:' check.log)" -eq 6
+          if grep -Eq 'sorryAx|declaration uses .sorry.' check.log; then exit 1; fi
+          leanchecker --verbose Rank7Witness54
