@@ -1,0 +1,37 @@
+name: Agent8 golden three-shore incremental component replay
+on:
+  push:
+    branches:
+      - ci/agent8
+    paths:
+      - 'problems/imaginary-independence-root-minimum/sims/golden-three-shore-agent8.py'
+      - '.github/workflows/agent8-golden-three-shore.yml'
+permissions:
+  contents: read
+jobs:
+  integer-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        q: [7, 8]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/imaginary-independence-root-minimum/sims
+      - name: Replay new exact three-shore census (3x3 and 3x4)
+        shell: bash
+        env:
+          Q: ${{ matrix.q }}
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          cd problems/imaginary-independence-root-minimum/sims
+          test "$(git hash-object golden-small-shore-agent8.cpp.gz)" = 7bffb7a12a763ce849eaff7fcd856c1510ee6590
+          python3 golden-three-shore-agent8.py "$RUNNER_TEMP/three_shore.cpp" --max-large 4 --old-large 2
+          g++ -std=c++17 -O3 -Wall -Wextra "$RUNNER_TEMP/three_shore.cpp" -o "$RUNNER_TEMP/three_shore"
+          "$RUNNER_TEMP/three_shore" "$Q" 3 2 | tee "$RUNNER_TEMP/result.txt"
+          grep -E '^DONE q=.*tested=[1-9][0-9]* pass=[1-9][0-9]* miss=0 ' "$RUNNER_TEMP/result.txt"
+          cat "$RUNNER_TEMP/result.txt" >> "$GITHUB_STEP_SUMMARY"
