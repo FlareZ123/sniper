@@ -1,0 +1,47 @@
+name: Agent142 Zhai rescaled resonance certificate
+on:
+  push:
+    branches:
+      - ci/agent142
+    paths:
+      - 'agents/agent142/research/feedback142_v9.py'
+      - 'agents/agent142/research/phasefree142_v9.py'
+      - 'agents/agent142/research/exact_erosion142_v9.py'
+      - 'agents/agent142/research/broad142_v9.py'
+      - 'agents/agent142/research/hybrid142_v10.py'
+      - 'agents/agent142/research/b2scalar142.py'
+      - 'agents/agent142/research/b2small142.py'
+      - '.github/workflows/agent142-zhai-resonance.yml'
+permissions:
+  contents: read
+jobs:
+  scalar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: agents/agent142/research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python b2scalar142.py
+      - run: python b2small142.py
+  certificate:
+    needs: scalar
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        band: [[64, 128], [128, 192], [192, 256]]
+    defaults:
+      run:
+        working-directory: agents/agent142/research
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python hybrid142_v10.py --low ${{ matrix.band[0] }} --H ${{ matrix.band[1] }} --maxnodes 300000
