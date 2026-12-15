@@ -1,0 +1,28 @@
+name: Agent 26 exact FIFO departure-slack lemmas
+run-name: Agent 26 suffix-slack regression and Lean kernel check
+on:
+  push:
+    branches:
+      - ci/agent26
+    paths:
+      - problems/metered-permutation-invariance/sims/async_departure_slack_agent26.py
+      - problems/metered-permutation-invariance/sims/AsyncDepartureSlack26.lean
+      - .github/workflows/agent26-n18-slack.yml
+permissions:
+  contents: read
+jobs:
+  exact-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaustively verify suffix insertion and departure identities
+        run: python3 problems/metered-permutation-invariance/sims/async_departure_slack_agent26.py
+      - name: Install pinned Lean with elan
+        shell: bash
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Kernel-check exact departure slack identities
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/metered-permutation-invariance/sims/AsyncDepartureSlack26.lean

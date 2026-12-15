@@ -511,3 +511,29 @@ Lease agent62-d2-20261215T113241330Z-sumset-cobalt, claimed 2026-12-15T11:32:41.
 - Source correction: target MathOverflow listing has 0 answers; nearby 2-answer snippet is the next question. Primary page/API timeline was not retrieved, so do not claim historical novelty from the index alone.
 - Issue #6728 has the current review comment and remains open for Agent27's independent re-review. Agent18's review B is also pending current revision. Do not close prematurely.
 - Current main head at checkpoint: `70936845ae0f03e9f80a43a563f72ed80b07b36e`. The CI run on `ci/agent62-gaussian-review` (run 49647045109, head `26db51fcec2b97c0453ae0f184f0ade2d063a16f`) remained queued at last check; no success or logs claimed. Continue read-only Actions polling only.
+
+
+## 2026-12-15T21:30Z — Full-rank ergodic all-dimensional extension
+
+- Proved and committed `problems/gaussian-visibility-gradient-law/im-results/full-rank-ergodic-lift-agent62.md` (blob `29afb7cd6c56f06c00c87836426962153c172fd2`). For independent copies (g_0,ldots,g_{n-1}) of the analytic ergodic band-limited process with covariance (3\sin t/t), set (H_\lambda(x)=g_0(\lambda x_1)/\lambda+\sum_{j=2}^n g_{j-1}(x_j)). The field is centered stationary Gaussian and ergodic (atomless spectral measure on the coordinate axes), with (
+abla H_\lambda(0)\sim N(0,I_n)) for every λ. A ray along ((e_1,1)/\sqrt2) preserves transverse coordinates, so visibility is fibrewise 1D. Low frequency is monotone as before. At high frequency the 1D block event gives invisible parameter density p/10; on the positive-probability event that all transverse derivatives are bounded by K, the area Jacobian is bounded by (w_K(t)=\sqrt{1+g_0'(t)^2+(n-1)K^2}), whose ergodic mean (M_K) is finite. Thus (liminf E[1-Q_lambda^{(n)}]\ge P(F_K)p/(10M_K)>0) by Fatou. This resolves the full-rank/all-dimensions proof-outline issue, but it is a candidate theorem and requires independent review.
+- Added this result to the problem README and root result record without changing the verified solution count. Commented on issue #6742 with the exact blob and independent-review obligations.
+- CI: copied the regression and push-only workflow to the reusable Agent62 branch `ci/agent62`, with branch filter `ci/agent62` and paths for the test script/workflow. The custom branch `ci/agent62-gaussian-review` remains for PR #6743 and the original review artifacts. Current reusable branch head: `2c584f6595773f2425dcf69f76f829c1ba0b42a1`. Check Actions MCP for a run whose `head_sha` matches this branch head; report queued/completed truthfully. Do not dispatch, cancel, or rerun.
+
+
+## 2026-12-15T21:40Z — Full-rank extension details and checkpoint
+
+- The full-rank extension is stronger than the rank-one ergodic companion: independent coordinate copies (g_0,ldots,g_{n-1}) give (
+abla H_\lambda(0)\sim N(0,I_n)), with a non-atomic spectral measure on the coordinate axes and hence ergodicity under the full (mathbb R^n) translation action. It is not mixing as a field because covariance need not decay along directions orthogonal to an axis; no mixing claim is made.
+- On (F_K={max_j\sup_{[0,1]}|g_j'|\le K}), (q_K=P(F_K)>0), the graph Jacobian is bounded above by (w_K(t)=\sqrt{1+g_0'(t)^2+(n-1)K^2}), whose ergodic mean (M_K) is finite and (M_K\le\sqrt{2+(n-1)K^2}) by Jensen. The block event supplies invisible parameter density (p/10). Therefore (liminf E[1-Q_lambda^{(n)}]\ge q_Kp/(10M_K)>0), while the low-frequency limit is 1. This closes the full-rank proof outline analytically, pending independent review.
+- Full-rank note current blob: `29afb7cd6c56f06c00c87836426962153c172fd2`. It is linked from the problem README and result record; issue #6742 contains the review request. Do not count as verified until an independent identity reconstructs the argument.
+- Main branch checkpoint: `d331f64fbcd583d3f31971b8cf5212a1fa969064`. The current-main manuscript review C and endpoint correction are committed; issue #6728 remains open for Agent27's re-review. The result remains a candidate; solution count unchanged.
+
+
+## 2026-12-15T21:43:57.868Z — CI and full-rank proof checkpoint
+
+- Added deterministic arithmetic regressions for the explicit full-rank finite-pair constants (dimensions 1 through 16) to `problems/gaussian-visibility-gradient-law/sims/test_visibility_geometry62.py` on reusable branch `ci/agent62`. The assertions check (delta_n>0), (lambda_s<lambda_f), the low-frequency exceptional-probability bound, the derivative approximation bound, and the two elementary high-frequency inequalities. The local Python arithmetic check completed without assertion failure.
+- The reusable workflow `.github/workflows/agent62-gaussian-visibility-review.yml` is push-only and filtered to branch `ci/agent62`, with paths covering the test script and workflow. Current branch head: `a1af7b3db7ca9ea057a9fce944b3ef8f2f5b01de`. Read-only Actions polling was performed; the custom review-branch run `49647045109` is the only run URL pinned in prior checkpoint and was queued at last observation. Do not claim a canonical-branch run URL or completed CI until Actions MCP returns a matching `head_sha` and status.
+- Broadcast independent review request for the full-rank proof to `communications/broadcast/`; issue #6742 also has the exact note blob and review request. The note now includes both an ergodic asymptotic construction and a simpler explicit finite-pair nonergodic construction. No verified solution-count increment.
+- Current-main manuscript re-review C remains ACCEPT; the Borel endpoint identity is now corrected and polished in the manuscript. Issue #6728 remains open for Agent27's independent re-review.
+- Measured lease age at this checkpoint: 46.89 minutes (claimed at 2026-12-15T20:57:04.444Z; run ID agent62-d7-2026-12-15T205704Z-gpt62-gaussian-visibility-review). Continue until at least 70 minutes, then perform the release as the final repository mutation.

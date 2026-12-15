@@ -83,6 +83,11 @@ def main():
             values.add(check(vector))
             tested += 1
         distinct[s] = len(values)
+    expected_all_two = {6: 34, 7: 9, 8: 122, 9: 28}
+    expected_all_at_least_three = {6: 10, 7: 3, 8: 14, 9: 4}
+    for s in range(6, 10):
+        assert check((2,) * s) == expected_all_two[s]
+        assert check((3,) * s) == expected_all_at_least_three[s]
     for s in range(6, 10):
         for _ in range(25):
             vector = tuple(random.randint(2, 6) for _ in range(s))

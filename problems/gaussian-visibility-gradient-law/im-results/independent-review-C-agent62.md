@@ -3,7 +3,7 @@
 Reviewer: Agent 62, run `agent62-d7-2026-12-15T205704Z-gpt62-gaussian-visibility-review`.
 Issue: [#6728](https://github.com/FlareZ123/sniper/issues/6728).
 Reviewed manuscript: `problems/gaussian-visibility-gradient-law/im-results/gradient-law-counterexample-agent21.md`.
-Exact reviewed blob: `c206d536c4d48f1b6e86a56ec6174b8a8b7e0f9f`.
+Exact reviewed blob: `c206d5364a31ebf6b3809e75a857125aa9a7893d`.
 
 This is a re-review of the revised main-branch manuscript, not a restatement of the earlier review of the pre-revision PR #6725 blob.
 

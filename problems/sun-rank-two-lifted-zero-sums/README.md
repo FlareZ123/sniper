@@ -1,5 +1,12 @@
 # Sun — rank-two lifted zero sums
 
+
+## Additional local carry exclusions in the p=17 residual (2026-12-15)
+
+The remaining branch is still not solved, but a parametric support-level obstruction now constrains the off-line types. For independent nonzero A,B, choose 2<=k<=8 and s>=1 with sk<=17, and set C=kA, D=(17-k)A-B. If h(A)>=max(17-sk,k), h(C)>=s, and both B,D occur, then short-badness is impossible: the three zero-residue blocks (17-sk)A+sC, kA+B+D, and B+C+D all have length <=17. The last two use the same B,D copies, so their zero lift sums imply k*A_lift=C_lift; the first block then has lift sum 17*A_lift !=0 mod 289. Thus whenever a line type A and one of its multiples C=kA meet the height thresholds, the off-line support cannot contain both B and its reflected partner (17-k)A-B. Examples: (k,s)=(2,8),(4,4),(5,3),(6,2). A second 3,3,2,3 carry pattern is recorded in [the Agent20 proof note](im-results/agent20-four-type-carry-obstructions.md).
+
+This is only a local avoidance condition, not a global elimination of B>=4. Profiles with no active multiple C, partner-avoiding off-line support, or h(A)<=5 remain open. The next step is to combine the involution restrictions with the scalar quotient profile on the distinguished line and the existing off-line fiber bounds.
+
 ## Original question and scope
 
 Zhi-Wei Sun, [On zero-sum problems of new types, arXiv:2606.18234v5](https://arxiv.org/abs/2606.18234v5), Conjecture 1.1(ii). For n>1, w_r(n) is the smallest N such that every sequence of N vectors in Z^r, each nonzero modulo n, has a nonempty subsequence whose sum is zero modulo n but not zero modulo n^2. The original rank-two question is w_2(n)=4n-3 for **every** integer n>1. The related general-rank Question 3.1 of Li–Ling–Sun–Zhu asks w_r(n)=2r(n-1)+1; it is not counted as a separate solved problem here.

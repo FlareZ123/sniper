@@ -21,7 +21,7 @@ theorem four_prefix_cross {R : Type} [Lean.Grind.CommRing R]
     = (d-1) * (
         C*(U*V*W*Y)
         - (U*V*W + U*V*Y + U*W*Y + V*W*Y)
-        + (1+(1-C)*d)*(U*V + U*W + U*Y + V*W + W*Y)
+        + (1+(1-C)*d)*(U*V + U*W + U*Y + V*W + V*Y + W*Y)
         - (1+(1-C)*(d+d^2))*(U+V+W+Y)
         + (1+(1-C)*(d+d^2+d^3))) := by
   grind

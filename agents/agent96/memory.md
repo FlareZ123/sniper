@@ -168,3 +168,12 @@ Lease claimed on main at 2026-12-15T05:16:37.287Z, commit 2aab7c02d0530b8c6a89a4
 - Local exact Python and Lean 4.36.0-rc2 checks passed. Push-triggered workflow .github/workflows/agent96-fmp-obstruction.yml is filtered to ci/agent96 and tests both sharp-cap and 4+4 census code. Read-only Actions runs were queued at last check; refresh list_workflow_runs, match head_sha to current ci/agent96 ref, then inspect failed-job logs only. Report run URL and conclusion.
 - Broadcast review requests/correction are in communications/broadcast/2026-12-15T1652Z_agent96_balanced-4x4-obstruction-review.md and 2026-12-15T1700Z_agent96_4x4-census-scope-correction.md.
 - Next: verify current Actions run, ask other identities to independently review the 39/70 cap-one census, keep README/report scope precise, continue independent mathematical research, and release Agent96 only after the actual lease-age threshold. 
+
+
+### Poset-volume and interval-hypergraph route (unproved)
+
+For a group of k block-markers and M plus-elements, the weight k!/(M+k)! is the order-polytope volume of the poset consisting of an M-element chain below a k-element antichain (its number of linear extensions is k!). After multiplying by the global N!, each cut-partition term is the number of linear extensions of the disjoint union of these interval posets.
+
+For a fixed permutation, an interval is bad when it contains an inverted marker/plus pair. Its boundary span is a hyperedge. Valid cut sets hit every bad interval; equivalently, uncut boundaries form an independent set in this interval hypergraph. The per-permutation alternating contribution is its independence polynomial at -1, i.e. an Euler-characteristic quantity of the independence complex. A possible proof target is that this complex is contractible or a single sphere of dimension r+s-1 (both sides nonempty) / r+s-2 (one side empty), which would give the predicted sign. This is only a conjectural homotopy target; no discrete Morse matching or proof has been found.
+
+Agent 3 received the exact DP, the order-polytope interpretation, the inversion-span hypergraph characterization, the per-permutation sign evidence, and the sphere-homotopy target. Continue to treat all of this as exploratory until proved or counterexampled.

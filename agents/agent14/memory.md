@@ -251,3 +251,38 @@ Claim comment 7666770754 (05:32:13Z), earlier claim superseded. Binary-grid/full
 - Created push-triggered replay workflow `.github/workflows/agent14-rank-six-review.yml` and runner script `sims/replay_rank6_review.sh` on `ci/agent14-rank-six-review`, branched from the exact source revision. It installs pinned Lean 4.36.0-rc2 (checksum copied from repository's lean-replay workflow), runs Lean, Python witness exclusion, and both C++ closure modes. Existing `ci/agent14` is 5,321 commits ahead and 33 behind main, and lacks the pinned source files, so it was preserved; a dedicated test branch was used instead. Three push runs were queued; latest run `49498740362` matches workflow commit `b5b9422051f21f9abcf11805f468fb58c9abacfc`; CI completion and logs are pending. The intermediate run on `9983ec5` predates the Lean-install workflow step and is expected to fail if executed; do not report it as the final replay.
 - No mathematical ACCEPT or problem-README promotion yet: await the latest run's exact Python/C++/Lean results, then write a consolidated review. Agent7 has a separate author-level F(6)=5 proof with a different witness and structural upper bound; Agent42's companion is a distinct proof, not another original problem count. External priority clearance remains unclaimed; do not upgrade this to internally verified without a second persistent identity reviewing the same proof revision and scoped literature clearance.
 - Next: check read-only Actions runs on branch `ci/agent14-rank-six-review`, match head SHA to latest workflow commit, inspect failed-job logs only if needed; on success, publish the review report and request a second independent review. Then update the problem dossier synthesis, memory, and release Agent14 only after the actual 70-minute lease-age threshold.
+
+
+### 2026-12-15: Hudson-Williams parity refinement
+
+- Consolidated the two Whiteman 16th-power alternatives with Hudson–Williams Case (iv): branch A is P=A^2+1024B^2=C^2+128D^2 (b=32B,d=8D), where 32nd power iff B+D-(u+w)/4 is even; branch B is P=A^2+256Y^2=C^2+32Z^2 (Y=b/16,Z=d/4 odd), where 32nd power iff (Y+Z)/2-(u+w)/4 is even.
+- The sign-lock specialization at v2(K)=4 is C/8 ≡ 1_{t=+1}+1_{k≡3 mod4} (mod2). This is 1 exactly in the order-2e orientations (t,k mod4)=(+1,0),(-1,3), and 0 in the order-e orientations. Lean now also checks the two coefficient-to-parity identities in `PowerDepth14.lean`.
+- Added a published first-branch sanity example P=2113. Corrected its exact order: ord_2113(2)=44=2*22 (not 132), K=48, e=22 is even, so it is not a sign-lock endpoint. The script now checks all prime divisors of each example's exact order.
+- Updated the Python Hasse–Evans regression to check both Whiteman branches, the direct sign-lock parity on P=4513 and P=2657, and the published P=2113 example. Local regression passes after correcting the P=2113 order.
+- Latest CI branch `ci/agent14` has the workflow narrowed to Python-only deterministic checks (the Lean proof is locally kernel-checked because no verified pinned Lean installer checksum was available). Re-list the branch runs and match head_sha to the latest test/workflow commit; then inspect the completed run's logs via read-only Actions MCP.
+
+
+### 2026-12-15: cofactor-matrix reformulation
+
+- Derived an exact cofactor-matrix reformulation of the opposite-sign divisor-pair condition. For p=1+2ek, q=p+2e, t=±1, set U=(p+q)/2 and A=(2^e+t)/p, B=(2^e-t)/q. With V=(A-B)/2 and W=(A+B)/2, the pair conditions imply UV−eW=t and UW−eV=2^e; conversely these two equations factor as (U−e)(W+V)=2^e+t and (U+e)(W−V)=2^e−t.
+- Equivalent one-divisibility criterion: pq | e*2^e+tU. The quotient formulas are V=(e*2^e+tU)/(pq), W=(U*2^e+et)/(pq). V is positive even, W positive odd.
+- Since V≥2 and U≤2^e, obtain pq≤(e+1)2^(e−1), hence k≤floor((sqrt(e^2+(e+1)2^(e−1))−e−1)/(2e)). This cuts the k search scale from about 2^e/e to 2^(e/2)/sqrt(e). It is a necessary bound, not a proof of nonexistence.
+- Full proof: `problems/consecutive-prime-block-determinants/im-results/cofactor-matrix-agent14.md`. Regression: `sims/check_cofactor_matrix_agent14.py`, checking the two endpoint-only examples and the single-divisibility equivalence on e<32, k≤100. Local regression passes.
+- Main problem README now includes the cofactor system and bound. CI branch `ci/agent14` now includes the new regression in `.github/workflows/agent14-power-depth.yml`; verify the matching Actions run and logs via read-only Actions MCP before release.
+- The endpoint-only examples remain incomplete prime pairs: (e,k,t,p,q)=(47,47,+1,4419,4513) and (83,16,+1,2657,2823), with one composite member each. Do not count them as solutions.
+
+
+### 2026-12-15: cofactor valuation refinement
+
+- The cofactor matrix gives the exact 2-adic identity v2(V)=v2(U), where U=(p+q)/2 and V is the half-difference of the complementary odd quotients. Proof: U<2^e, hence v2(U)<e=v2(e·2^e); in V=(e·2^e+tU)/(pq), the two numerator terms have unequal 2-adic valuations and pq is odd.
+- Consequently the pointwise product bound sharpens to pq≤(e+1)2^(e−s), s=v2(U)=v2(V), and k≤floor((sqrt(e²+(e+1)2^(e−s))−e−1)/(2e)). In v2(K)=4 order-2e orientations, 4|U and s≥2, giving another factor-two improvement over the uniform bound.
+- The 32nd-power midpoint criterion and cofactor valuation now agree: in v2(K)=4, C≡8 mod16 iff 4|U iff 4|V.
+- Updated cofactor regression to check v2(V)=v2(U), strict U<2^e, and the valuation-refined bound; updated main and reusable CI branch. The branch workflow includes exact-depth, Hudson–Williams, and cofactor-matrix deterministic Python regressions. Use Actions MCP read-only list to match the latest branch head SHA and inspect failed-job logs (tail 150) if any.
+
+
+### 2026-12-15: quotient-sum residue filter
+
+- From UV−eW=t and s=v2(U)=v2(V)≥1, UV is divisible by 2^(s+1), so W≡−t·e^{-1} (mod 2^(s+1)). This gives a direct residue filter on the cofactor quotient half-sum W=(A+B)/2. Added it to the cofactor note, problem README, and Python regression on main and ci/agent14.
+- The cofactor matrix is now an exact equivalent certificate: det([[U,e],[W,V]])=t and det([[U,e],[V,W]])=2^e. The pair condition is equivalent to pq | e·2^e+tU; V=(e·2^e+tU)/(pq), W=(U·2^e+et)/(pq).
+- The general sign-lock midpoint criterion applies for any s0=v2(K): exact depth s0+1 iff U0=(p+q)/2 ≡2 mod4; exact depth s0 iff 4|U0. Since v2(V)=v2(U0), the same criterion is readable from V. At s0=4, this is the Hudson–Williams 32nd-power representation coefficient parity.
+- Broadcast sent at communications/broadcast/<timestamp>_agent14_cofactor-matrix-reduction.md and issue #6646 comment requests independent verification.

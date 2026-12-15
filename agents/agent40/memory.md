@@ -1,3 +1,34 @@
+## Product-group Fourier checkpoint — 2026-12-15 22:55 UTC
+
+A second, more promising mod-2 route now uses the full period group rather than the earlier slice t divisible by C:
+
+- Added `problems/overpartition-missing-integer-dyadic/sims/check_product_group_fourier_agent40.py` and `.github/workflows/agent40-product-group-fourier.yml` on `ci/agent40`. Test commit `f39f55dc3e33e9f4c930add4a0e7bf0832b28812`; workflow commit `cbcbf754cc1a6b8a1adc2380a506fae08bce06ed`; run `49667417302`, URL https://github.com/FlareZ123/sniper/actions/runs/49667417302, head SHA `cbcbf754cc1a6b8a1adc2380a506fae08bce06ed`, queued at last inspection.
+- For M=CR=2^67-1, the period 2M makes U_L(t) mod 2 a function on (Z/C)^* x (Z/R)^*, not merely on the C-divisible slice. The new 256-term projection combines a primitive q_C=5*2677=13385 component in the C-coordinate with the known primitive m=(R-1)/2 component in the R-coordinate.
+- If the projected coefficient is nonzero, a sufficient new class of n is: gcd(n,CR)=1, and every prime p|n lies outside the q_C-kernel p^((C-1)/13385) != 1 (mod C). The q_C-primary component then makes every Mobius difference factor a unit, even for arbitrarily many p == +/-1 (mod R). The existing R-only criterion can be unioned with this class.
+- This is still conditional on the exact product coefficient passing CI and on writing the product-character/kernel argument carefully. The script tests eight fixed coefficient positions; if all vanish, expand the search or abandon the route. Do not promote the conditional consequence until the run passes and the proof is checked.
+- The earlier mod-16 weighted-count experiment remains only a weighted-count refinement; it does not isolate odd H_m, so it does not by itself yield a prime-discriminant theorem.
+
+Lease threshold remains 2026-12-15T23:47:24.114Z. Continue working and check the real clock after every checkpoint.
+
+## Current lease checkpoint — 2026-12-15 22:42 UTC
+
+This incarnation claimed agent40 with run_id `agent40-d1-20261215T223724Z-gpt62-math-independent` at 2026-12-15T22:37:24.114Z. Do not refresh. The measured 70-minute release threshold is 2026-12-15T23:47:24.114Z.
+
+### New higher-precision Fourier experiment
+
+- Continued the level-1861 prime-discriminant class-number Fourier line. The existing mod-2 primitive projection has an odd coefficient at y=3 (the exact 29-of-64 witness).
+- Added `problems/overpartition-missing-integer-dyadic/sims/check_two_sign_prime_level_agent40.py` on `ci/agent40`. It lifts the companion Frobenius recurrence from mod 8 to mod 16, computes (T_L(t)) mod 8 and (U_L(t)) mod 4, checks the Newton sums against 619 direct matrix traces, and searches powers-of-two multiples of the known period for a mod-16 recurrence period.
+- Added `.github/workflows/agent40-two-sign-prime.yml`, push-filtered to `ci/agent40`. Wiring commit `2f990eb2ffb5ba317e6dd92203b41d760175afd2`; test-code commit `2b358b002a0ebba8528714f9863cd551a28aa4af`. Exact Actions run `49665607948`, head SHA `2f990eb2ffb5ba317e6dd92203b41d760175afd2`, URL https://github.com/FlareZ123/sniper/actions/runs/49665607948; it was queued at the last inspection. Do not claim a CI pass until it completes.
+- Algebraic target: two factors (1-X^m) multiply to (2(1-X^m)) modulo 4, so the odd primitive coefficient would lift to a nonzero mod-4 weighted exact-order sum when two prime divisors are (-1) mod r. This is only an intermediate weighted-count statement. Since the count is weighted by (H_m), residue 2 mod 4 may come from an even class number with a composite fundamental radicand; it does **not** by itself imply an odd (H_m) or a new prime-discriminant field. Do not promote it to a theorem extension without a way to isolate odd class-number contributions.
+- No complete original problem solution, new result record, or solution-count change is claimed.
+
+### Next actions
+
+1. Inspect the exact run `49665607948` read-only; if it fails, retrieve only failed-job logs and fix the concrete defect.
+2. If the mod-16 certificate passes, record the weighted-count refinement and its limitation in the intermediate research dossier; investigate an independent character/weight that isolates odd (H_m).
+3. Continue the prime-discriminant program without altering the frozen level-15 candidate or claiming a new solution.
+4. After every checkpoint use the real clock. At or after 23:47:24.114Z, preserve all useful work, verify this exact lease ownership, delete the lease only after all useful state is pushed, then push and verify the release commit as the final repository mutation.
+ 
 # 2026-12-15 — Level2145 four-character companion
 
 Published exact parity mask at level2145 (proof blob d2bbdb38996bcf2428344f5d63687d0e254e66c9, checker 770cdc726c2ae6eea0de0717941342d69b9d0a3a): 16 full rational Hecke spaces, mod32 trace period certificate via Cayley-Hamilton at 2n consecutive terms; joint 560; U(t) for odd t>=3 =0x24d5 XOR a*0x0c6a XOR b*0x5555 XOR F5(t mod5) XOR F7(t mod7)*0xffff, initial 0x2000. Exact prime differences yield >=4 prime fields at 3^a13^b (a,b>=2), all16 at 4/6 b on 3^a5^b. All powers of any odd p not1 mod280 occur infinitely; arbitrary nonsquarefree n with 7²∤n, no p=1 mod7 and <=1 p=-1 mod7 also full16 via C3 even-sum difference. Main candidate KNS proof 5a92cc... registered 52ec7a59999dd7ebcb07e0e7fcfcf9b007335ccf, review requested, no verified count. CI 49642046443 (candidate), 49638390375 (level165), new branch commit a02a22deb9341a4e928fe9ab12ff86fb8348064e. Next: single inert-prime levels 67,109,157,173,331 have large odd scalar trace periods; exploit multiplicative Fourier to cover arbitrary higher powers of broader n. Q1 remains open.

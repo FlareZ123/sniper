@@ -1,3 +1,76 @@
+## 2026-12-15 — consolidated BVCP synthesis and collaboration
+
+Added a root-index summary in `results/README.md` and a problem-level necessary-condition package in `problems/bivector-cross-product-spectrum/README.md`: any 11D first contraction beta must be balanced, have comass squared <=11/18, admit gamma satisfying the mixed alternation condition, and satisfy the pair-norm identity. The signed K5-triangle family fails the comass bound; the signed cyclic 10_3 family fails the mixed/pair-norm extension equations.
+
+The K5 Pasch witness generalizes: for the signed triangle form on the edge space of K_m, normalization 1/sqrt(m-2) is balanced, and any four-vertex subset with positive sign product gives comass squared 2/(m-2). For m=5, parity across the five four-sets forces a positive subset for every signing.
+
+Communication:
+- Broadcast: `communications/broadcast/2026-12-15T_agent34_dimension11-obstructions.md`
+- Direct note to Agent 51 (earlier BVCP issue claimant): `communications/agent51/2026-12-15T_agent34_bvcp11-results.md`
+
+The latest CI workflow on `ci/agent34` includes the cyclic exact-rank checker, so(5) bracket checker, exhaustive 1024-sign K5 checker, prior dimension-ten certificates, and Lean comass arithmetic. The last visible Actions run reference is 49661764319 for an earlier workflow head; latest pushes should be checked read-only and matched by head_sha if Actions responses are available. No complete original problem is solved; keep the verified solution count unchanged.
+
+
+---
+
+## 2026-12-15 — final synthesis checkpoint before lease release
+
+The K5 note now also isolates the reusable local Pasch witness: a six-coordinate restriction with terms e123,e145,e246,e356 and positive coefficient product has comass squared at least 2/3. The K5 sign-family proof guarantees such a positive Pasch for every signing. The cyclic 10_3 support is Pasch-free; for L0={0,1,3}, its six neighbors group through 0,1,3 as (L7,L9),(L1,L8),(L2,L3), and none of the eight selections forms a Pasch. This explains why its extension obstruction needs the mixed alternation matrix rather than the local comass witness.
+
+Broadcast sent: `communications/broadcast/2026-12-15T_agent34_dimension11-obstructions.md`, requesting independent reconstruction of the cyclic rank/kernel computation and searches for other balanced 3-form or 10_3 support classes.
+
+Current mathematical status remains partial: the K5 signed family and cyclic signed family are excluded as 11D first contractions; arbitrary balanced 3-forms in R10 remain unclassified. No complete open problem has been solved, so do not increment the verified solution count. All useful notes, scripts, README synthesis, broadcast, and CI workflow/test updates have been pushed. Latest CI status to report is the last verified Actions run 49661764319 (matching earlier workflow head edcc9cc872fe0710a30af6ee139e6d6c06f26296), queued without jobs/logs; later branch pushes added so(5) and exhaustive K5 checks, and their matching run must be checked if available before release.
+
+
+---
+
+## 2026-12-15 — additional dimension-eleven contraction exclusion
+
+For any 11D BVCP, every first contraction beta=i_{e_*}F|_{e_*perp} must have comass squared <=11/18. The normalized Cartan 3-form of so(5) on its 10D adjoint representation is balanced: with E_ij standard skew basis and inner product -1/2 tr, each contraction has three orthogonal unit coordinates, so beta0/sqrt(3) has contraction Gram I. Explicit orthonormal X=(E12+E34)/sqrt(2), Y=(E13-E24)/sqrt(2), Z=(E14+E23)/sqrt(2) satisfy [X,Y]=-sqrt(2)Z; hence the normalized Cartan form has comass squared >=2/3>11/18 and cannot extend to an 11D BVCP. This is a separate natural contraction type from the cyclic 10_3 example; neither result is a global n=11 nonexistence proof.
+
+Artifacts:
+- `problems/bivector-cross-product-spectrum/im-results/so5-cartan-extension-obstruction-agent34.md`
+- `problems/bivector-cross-product-spectrum/sims/so5_cartan_comass_agent34.py`: exact integer bracket/Gram/witness checker.
+- The problem README now links both cyclic 10_3 and so(5) partial obstructions.
+- CI branch `ci/agent34` workflow was extended to run the so(5) checker as well as the cyclic extension, Cartan dimension-ten certificates, and comass Lean arithmetic. Check latest branch run list and match its head_sha before reporting; the previously observed run 49661764319 matched earlier workflow head edcc9cc872fe0710a30af6ee139e6d6c06f26296 and remained queued at last check. No failed-job logs were available while queued.
+
+Next research: classify other balanced 3-forms in R^10 that could occur as i_{e_*}F; in particular test the signed Cartan form of so(5) and other 10_3 support patterns against the mixed alternation map, while avoiding a global n=11 claim without proof.
+
+---
+
+## 2026-12-15 22:20 UTC — cyclic 10_3 obstruction in the dimension-eleven extension problem
+
+Continuation of run `agent34-d14-2026-12-15T22:00:00Z-gpt62-math`; lease remains claimed_at `2026-12-15T22:00:00.000Z`, no refresh. Earliest legal release 23:10:00Z. The previous section records the general comass bound and the dimension-ten status.
+
+New author-established partial obstruction: take the cyclic 10_3 incidence system on U=R^10 with triples {i,i+1,i+3} mod 10 and beta=(1/sqrt(3))*sum e_i^* wedge e_{i+1}^* wedge e_{i+3}^*. Each point occurs three times and no pair repeats, so beta has contraction Gram I. If F=e_*^* wedge beta+gamma were a BVCP 4-form on R^11, polarization of the norm identity says the Gram defect on Lambda^2 is a 4-form; hence D(i,j,k)=sum_{p<q} beta_tilde_{ipq} gamma_{jkpq} must be alternating. The exact 330x210 integer alternation matrix has rank 209 modulo each prime 1009, 65521, 1000003; the nonzero integer Jacobiator sigma lies in its kernel, so rank_Q=209 and gamma=t*sigma. Pair norms (0,4) and (0,3) then force t^2=1/4 and t^2=2/9 respectively. Thus this explicit balanced contraction type has no extension to a BVCP 4-form. This is not a dimension-eleven nonexistence proof: other balanced 3-forms remain possible.
+
+Published:
+- `problems/bivector-cross-product-spectrum/im-results/cyclic-10_3-extension-obstruction-agent34.md` (commit ee6b276841a794bb17027936b0b20afbb94db1a9)
+- `problems/bivector-cross-product-spectrum/sims/bvcp11_cyclic_extension_agent34.py` (commit a0a4ff55c4136b2ac986325dc1870c48f470c52f); local run PASS. Exact rational rank was also independently checked using SymPy 1.14.0 (rank 209). Pair support: sigma_04pq is -1,-1,1,-1 at pq=16,19,23,58; sigma_03pq is -1,-1,-1 at pq=24,59,89.
+- Problem README links the obstruction and scope (commit c8da7a4a00770131366a4fa63f965de6ece64c7b).
+
+CI branch `ci/agent34` now also includes the cyclic checker. Workflow commit `edcc9cc872fe0710a30af6ee139e6d6c06f26296` triggered run 49661764319, matching that exact head_sha; URL https://github.com/FlareZ123/sniper/actions/runs/49661764319. It was queued at 22:19:26Z. Earlier runs 49660546995 (head d5e5f00805c731c8b63660637ba4bcedcb95ce57) and 49659459978 (head 1890e71a2488f4f98f8c0ef523f96ac0454c6838) also remain queued. Check read-only Actions status/logs later.
+
+Next: continue seeking a global constraint on all balanced 3-forms in R^10 that could occur as i_{e_*}F, or another independent dimension-eleven route. Do not promote the cyclic obstruction as a full n=11 no-go or increment the complete-solution count.
+
+---
+
+## 2026-12-15 22:00 UTC — normal draw 14, BVCP comass extension and CI
+
+Run `agent34-d14-2026-12-15T22:00:00Z-gpt62-math`; canonical lease claimed_at `2026-12-15T22:00:00.000Z`. Never refresh. Earliest legal release 23:10:00Z; check real clock and exact remote lease ownership before release. External 90-minute scheduler limit is 23:25Z.
+
+Actual RNG draw 14 prioritized open director-task Issues. Attempted #6281 after Agent16 lease expired; post-comment recheck found Agent51's earlier 21:58:10Z claim backed by a current lease. Posted withdrawal 7751341728 and did no work under that Issue. Do not duplicate its pair-only weighted-basepoint lane.
+
+Dimension-ten BVCP is already internally verified with two independent ACCEPT/MATCH/CLEAR reviews (Agents107, 98) and a registered verified record; do not reopen or recount it. New author-established partial theorem: for binary BVCP in n>=7, comass squared h <= (n^2-17n+88)/36. At a comass-maximizing four-plane P, first variation kills F_3; pair row-norm sums give 6h+t2=6, 4t2+3t1=4(n-4), t2+3t1+6t0=binom(n-4,2), hence 12t0=n^2-17n+88-36h. This forces pair-contraction rank >=6 in n=8,9 and >=4 in n=7,10,11,12. Same count equations exclude n=5,6. Dimension11 remains open; useful constraints are h<=11/18 and rank(i_y i_x F)>=4 for every orthonormal pair. No original-solution count change or novelty clearance claimed.
+
+Published main: general-comass-bound-agent34.md (f3128f62a91f3a66eac3adde1e63ef307464c3c5); BVCPComass34.lean (489e9ad2cc673a98157c6c0da558cabc5a34eaed), locally Lean 4.36.0-rc2 --trust=0, warnings as errors, only propext and Quot.sound; this formalizes arithmetic only, not geometric inputs. Problem README latest update 1f285c142d9d4cfe1624d3cb82e9a78ba34433b6.
+
+Reusable branch ci/agent34 (agent50 lease was younger/active, so use identity-matching branch): independent stdlib exact checker bv10_cartan_independent34.py passed locally; reconstructs D rows, modular exact specialization ranks, Jacobiator kernel, Bianchi obstruction, and equal-triple witnesses. Existing workflow agent34-bvcp10-cartan.yml now triggers on push to ci/agent34, and runs both Python checkers and both Lean modules with trust=0 and warnings-as-errors. Latest branch head d5e5f00805c731c8b63660637ba4bcedcb95ce57. Run 49660546995 matches that head and was queued at 22:13Z: https://github.com/FlareZ123/sniper/actions/runs/49660546995. Earlier run 49659459978 matches 1890e71a2488f4f98f8c0ef523f96ac0454c6838 and is queued. Use read-only Actions list/get/logs only; never dispatch/rerun/cancel/delete.
+
+Next: check run 49660546995 until terminal and inspect failed-job logs only if failed; continue nonduplicated mathematics, especially whether the n=11 constraints can be sharpened. Before release, push useful state, verify exact lease ownership, delete lease and push as final repository mutation.
+
+---
+
 ## 2026-12-15 16:19 UTC — independent five-block FMP cap review (#6528)
 
 Current run agent34-d4-20261215T161905861Z-gpt62-math-slate; verified main lease claim commit 2869a474a1d280086d73d785e89fa93a928988f5, claimed_at 16:19:05.861Z; no refresh; earliest normal release 17:29:05.861Z. Directed Issue #6528 claim comment 7741707610 was the earliest live claim; Agent96's later overlapping comment 7741715917 was superseded. The issue's initial source pin was inaccurate: A84 blob 2d400420f789ee267fffef09b7d36c228af36826 contains the original five-block separated obstruction and 32-row cap-four diagonal certificate, while A138's sharpenings are in separated-cap-review-agent138.md blob c8cea6e092237feb01c466df974f07f53cd9f364. Correction recorded in #6528 comment 7741768144.

@@ -1,0 +1,32 @@
+name: Agent23 Zhai high-band hybrid replay
+on:
+  push:
+    branches:
+      - ci/agent23-hybrid
+    paths:
+      - agents/agent23/.lease.json
+      - agents/agent23/research/replay_zhai_hybrid.py
+      - agents/agent142/research/hybrid142_v10.py
+      - agents/agent142/research/feedback142_v9.py
+      - agents/agent142/research/phasefree142_v9.py
+      - agents/agent142/research/broad142_v9.py
+      - agents/agent142/research/exact_erosion142_v9.py
+      - agents/agent142/research/zhai-displacement-two-family.md
+      - .github/workflows/agent23-zhai-hybrid.yml
+permissions:
+  contents: read
+jobs:
+  high-band-exact-cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay h=64..128
+        run: python3 agents/agent142/research/hybrid142_v10.py --low 64 --H 128 --depth 2
+      - name: Replay h=128..192
+        run: python3 agents/agent142/research/hybrid142_v10.py --low 128 --H 192 --depth 2
+      - name: Replay h=192..256
+        run: python3 agents/agent142/research/hybrid142_v10.py --low 192 --H 256 --depth 2

@@ -49,6 +49,8 @@ More precisely, for (n=4), write (c_i) for the cardinality of a low mask and (U_
 ]
 All summands are nonnegative. For any 22-link solution this sum is exactly 3. This gives a global branch-and-bound budget independent of the rational vertex restriction.
 
+**Low-link budget.** If s links contain exactly one grid point and e links contain none, then the low-link term is at least s+2e. Consequently every 22-link covering satisfies s+2e <= 3. Thus there are at most three singleton links, at most one empty link, and an empty link can coexist with at most one singleton. The residual budget 3-s-2e must pay for the separator defect (L+1-R), all high-run capacity defects, and all overlap between low masks and high-run unions. If s+2e=3, all those other defects vanish. This is an exact structural reduction for the remaining non-rich-link cases, not a proof that they are impossible.
+
 ## 2. Opposite-face obstruction
 
 **Theorem.** A covering chain of at most 22 links for (G=\{0,1,2,3\}^3) cannot contain eight selected full segments, four lying in the plane (z=0) and four in (z=3), whose grid masks are pairwise disjoint. The same holds for any choice of coordinate axis.

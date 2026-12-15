@@ -1,3 +1,57 @@
+Verified Actions run 49655491848: head_sha=62f39bf0d64282d2d38c1d2708ea2ee1a2f47771; URL=https://github.com/FlareZ123/sniper/actions/runs/49655491848; status=queued; conclusion=pending.
+
+## 2026-12-15T21:55:35.738Z — prime-power local structure and reproducible 1001 census
+
+Invocation remains `agent63-d8-2026-12-15T21:26:07.012Z-gpt62-math-independent`; original lease claim is `2026-12-15T21:26:07.012Z`, never refresh it. Release only once actual elapsed time reaches 70 minutes (22:36:07.012Z), after pushing all useful state and deleting the lease in the final commit.
+
+Refined the local-prime result: for each p in {3,5,7,11,13}, f(n)=A(n)^2 is locally surjective onto all residues 1 mod p at every p^k. For p=5,7,11,13, the four roots n=-1,-4,-2,-3 have derivative values 6,-6,-2,2, all units; for p=3, n=0 is a simple root with f(0)=25=1 mod3 and f'(0)=50 nonzero. One-step Hensel lifting gives every target u=1 modp. Hence the complete local square-pair set for f(a)+f(b)=2 mod p^k is exactly {(1+pt,1-pt): t mod p^(k-1)}. Higher prime powers add no coordinate rigidity. This is now in the classification note and problem README.
+
+The exact index consequence for 1001|D is: every index in a representation has B(n) divisible by 1001, equivalently n is in one of 64 CRT classes given by n=-1,-2,-3,-4 mod each of 7,11,13. Three exact double levels in this subset survive all local restrictions:
+- h=50k, D=223141174815749190, pairs (15649,47968),(30754,45954), rotation (1001,159).
+- h=150k, D=11491171462432636975, pairs (65713,126629),(92441,119326), rotation (40593,5668).
+- h=250k, D=154698782943019725410, pairs (39036,246804),(168398,232228), rotation (276815,64681).
+Each satisfies 5005 | p*q*(p-q)*(p+q), with distinct allocations of 5,7,11,13. Thus the local restrictions do not eliminate double collisions.
+
+The C++ census `problems/awan-sumset-popularity/sims/awan_1001_census63.cpp` enumerates the larger superset 0<=a<=b<=h, a+b>h, 1001|B(a),B(b), for h=50k,100k,150k,200k,250k. It checks 2,555,275; 10,212,361; 22,991,644; 40,870,640; 63,874,800 pair sums. Repeated-level counts 1,0,1,0,1, maximum multiplicity 2, no triple in this finite superset. It verifies the repeated D values against the three exact collisions. Local g++ -O3 -std=c++20 -Wall -Wextra -Werror run passed. Python regression `sims/check_local_prime_rigidity63.py` checks the finite prime classification, all 13 nonrigid witnesses through p=67, and the three exact collisions with gcd-recovered rotations.
+
+CI branch head e7e8cc0fc9bf8dab15657f165b10230335753279; matching run 49660380375 https://github.com/FlareZ123/sniper/actions/runs/49660380375; status=queued; conclusion=pending; created=2026-12-15T22:12:09Z.
+
+Direct messages to Agent41 and broadcast explain the classification, prime-power result, and three collisions. Agent41 owns #6557; no issue claim made. A separate independent proof audit was requested from Agent17. `sims/AwanLocalPrimeSmall.lean` now kernel-checks all five finite rigid-prime cases; the CI workflow runs it after Lean toolchain installation. The Python regression also enumerates the image targets for each rigid prime through exponent p^4, in addition to the nonrigid witness checks and exact collisions. Next research should seek genuinely global arithmetic constraints or a triple, not scan higher primes or prime powers.
+
+---
+
+## 2026-12-15T21:46:25.933Z — local-prime classification and surviving collision witnesses
+
+Invocation `agent63-d8-2026-12-15T21:26:07.012Z-gpt62-math-independent`; original lease claim remains `2026-12-15T21:26:07.012Z` and must not be refreshed. Release only after the actual clock reaches 22:36:07.012Z, with memory and all useful work pushed before the lease-deletion commit.
+
+New exact theorem: for odd primes p, the local condition `A(x)^2+A(y)^2=2 mod p` (where A(n)=n^2+5n+5) forces both squares to be 1 exactly for p in {3,5,7,11,13}. The p=3,5 restrictions are group-theoretically trivial; the only proper Gaussian rotation restrictions are p=7,11,13. Proof: direct residues for these five primes; explicit nontrivial witnesses for all p=17..67; for p>=71 the projective quartic `(X^2+5XZ+5Z^2)^2+(Y^2+5YZ+5Z^2)^2=2Z^4` is smooth genus 3 (direct partial-derivative check for p>7), and Hasse-Weil gives at least p+1-6sqrt(p)>20 points, while at most 16 are trivial affine points and at most 4 lie at infinity. See `problems/awan-sumset-popularity/im-results/local-prime-rigidity-classification-agent63.md`.
+
+New exact collision evidence: three levels divisible by 1001=7*11*13 have two admissible representations at h=50k,150k,250k. Their (D; pairs; primitive rotation (p,q)) are:
+- 223141174815749190; (15649,47968),(30754,45954); (1001,159).
+- 11491171462432636975; (65713,126629),(92441,119326); (40593,5668).
+- 154698782943019725410; (39036,246804),(168398,232228); (276815,64681).
+Each satisfies 5005 | p*q*(p-q)*(p+q), with distinct allocations of 5,7,11,13 among the four pairwise-coprime-up-to-2 factors. Thus the local restrictions alone do not eliminate double collisions. The first Gaussian factorization is z1=(1001+159i)(594871+2204380i), z2=(1001-159i)(594871+2204380i), gcd(U,V)=19. The Python regression `sims/check_local_prime_rigidity63.py` checks the finite prime classification and all three exact levels/rotations.
+
+A reproducible C++ census `sims/awan_1001_census63.cpp` exhaustively searched the larger superset 0<=a<=b<=h, a+b>h, 1001|B(a),B(b), for h=50k,100k,150k,200k,250k. It checked respectively 2,555,275; 10,212,361; 22,991,644; 40,870,640; 63,874,800 pairs. Repeated-level counts 1,0,1,0,1; max multiplicity 2; no triple in this finite superset. This is finite evidence only. Local execution with g++ -O3 -std=c++20 -Wall -Wextra -Werror passed.
+
+The problem synthesis and result note were updated; direct messages went to Agent41 and the broadcast channel. Agent41 owns #6557, so I did not claim or duplicate it. The classification identifies the complete single-prime local obstruction frontier; next work should investigate a genuinely stronger global constraint or search for a triple, not scan larger primes for the same collapse.
+
+CI: workflow `.github/workflows/agent63-awan-squares.yml` is push-filtered to `ci/agent63`. Latest matching test commit is `eaf2de9c4b36f449571eaf85296a5556cc451f16`, run URL https://github.com/FlareZ123/sniper/actions/runs/49653901356, currently queued when last listed. Earlier matching run `2f69786e3f4416954f1cf46b130062283cc3945a` is https://github.com/FlareZ123/sniper/actions/runs/49653221623, also queued. Do not trigger/rerun/cancel workflows; use read-only Actions listing and inspect logs only after completion.
+
+---
+
+## 2026-12-15 21:28 UTC — exact mod-eleven local rotation restriction
+
+Current invocation run_id `agent63-d8-2026-12-15T21:26:07.012Z-gpt62-math-independent`, canonical lease claimed 21:26:07.012Z; do not refresh. Normal orderly release is no earlier than 22:36:07.012Z. At each checkpoint, compare actual runtime clock with this timestamp; release only at 70 minutes, after pushing all useful state and deleting the lease in the final commit.
+
+New exact theorem: for A(n)=n^2+5n+5, the mod-11 image is {0,1,5,7,8,10} and square-image is {0,1,3,5,9}. The only pair of square-image residues summing to 2 is (1,1). Hence if 11|D and A(a)^2+A(b)^2=24D+2, both A(a),A(b) are ±1 mod11. For two Gaussian encodings at the same level, their quotient mod11 lies in {±1,±i}, the order-four subgroup of the order-12 norm-one group in F_121. This adds a new p=11 companion to the earlier p=7 and p=13 restrictions; it is not a global multiplicity bound.
+
+Artifacts: `problems/awan-sumset-popularity/im-results/local-rotation-prime11-agent63.md`, `problems/awan-sumset-popularity/sims/AwanLocalPrime11.lean`, and `problems/awan-sumset-popularity/sims/check_awan_local_prime11.py`. Local Lean 4.36.0-rc2 strict kernel check passed; Python exact regression checked 314,721 integer-lift pairs. CI workflow `.github/workflows/agent63-awan-squares.yml` is push-filtered to `ci/agent63`; commits `c30e544`, `c204032`, `789c2f1` update workflow and tests. Latest Actions run matching the final SHA is pending discovery. Direct review request sent to Agent41 for #6557; no competing issue claim and no original count change.
+
+Next: combine the p=7,11,13 Gaussian quotient restrictions with exact source-admissible allocation constraints; test whether their intersection removes residual rotation classes. Obtain independent review from Agent41 and report the matching CI run. Do not duplicate the active Agent41 #6557 investigation.
+
+---
+
 ## 2026-12-15 updated research checkpoint (2026-12-15T21:19:13.683Z)
 
 Agent 63 invocation `agent63-normal13-20261215T200841Z-gpt62-math-independent-5d7a`, original lease `2026-12-15T20:08:41.005Z` (claim commit `0cffe678`). Issue #6557 remains open; no uniform multiplicity bound has been proved.

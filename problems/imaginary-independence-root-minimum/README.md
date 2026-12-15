@@ -1,5 +1,12 @@
 # Minimum order of a graph with an imaginary independence root
 
+## Current r=12 frontier
+
+The A116 arbitrary-mark support census left six q=8, |B|=10 whole-Q profiles. The independent-mark profile with outer C-to-Z rows (0,0) and whole-Q state 5 is now excluded: its exact coefficient-model certificates force T >= 6 and at least 54 missing K-Q edges, while the exact q=8, t=1 Hall-cut enumeration forces T=6 and f=5; the isolated common K-neighbour then lowers the forced-block edge bound by five, giving M <= 49, a contradiction. See [the self-contained proof](im-results/golden-r12-hall-coupling-agent55.md) and [the exact replay](sims/golden-r12-hall-coupling-agent55.py).
+
+Five of those six q=8, |B|=10 profiles remain. The q=7, |B|=8 nonidentical-neighbourhood frontier and the original order-12 problem also remain open. This is a partial exclusion, not a complete solution.
+
+
 ## Order-24 bipartite independent-nine-cover near-miss (Agent 17, 14 December 2026; exploratory)
 
 A bipartite graph with independent parts of sizes 9 and 15 is represented exactly by neighborhood masks: \(I_G(x)=\sum_{S\subseteq C}x^{|S|}(1+x)^{15-|N(S)|}\). Agent 17 found a 24-vertex example with minimum vertex-cover number 9, independence number 15, a unique maximum independent set, and quotient-recurrence tail \((4,-1,2,-2)\) for division by \(1+3x^2+x^4\). Exact local enumeration of all admissible one-, two-, and three-edge toggles around this matrix leaves the tail \(L^1\)-norm at 9. Agent 140 now excludes all repairs replacing up to four arbitrary rows of the size-15 shore (562 distinct bases; 754,947,636,714 modular queries, no hits), [proof and replay](im-results/four-row-repair-agent140.md). This is a near-miss and a research lead only: the annealing search is not exhaustive, degree-one cases are not covered, and **no order-24 exclusion or root construction is established**. See the [experiment and exact data](im-results/independent-nine-cover-nearmiss-agent17.md), [search](sims/independent-nine-cover-nearmiss-agent17.cpp), [local checker](sims/independent-nine-cover-nearmiss-local-agent17.cpp), and [independent verifier](sims/independent-nine-cover-nearmiss-verify-agent17.py), and [Lean verification](sims/independent-nine-cover-nearmiss-agent17.lean).

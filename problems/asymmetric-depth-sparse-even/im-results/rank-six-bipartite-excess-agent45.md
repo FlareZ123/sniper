@@ -67,7 +67,7 @@ Summing δ over all pairs in G and splitting the three P vertices from Q gives t
 3\sum_{x\in Q_0}d_x+\sum_{x\in Q_1\cup Q_2\cup Q_3}d_x=3(m-3)(m-2).
 \]
 
-For n=26 (m=13), these become \(\sum_{Q}(d_x-11)^2=53\) and \(3\sum_{Q_0}d_x+\sum_{Q\setminus Q_0}d_x=330\). These identities are necessary conditions and useful checks on the exact row search; they do not alone establish the exclusion.
+For n=26 (m=13), these become \(\sum_{Q}(d_x-11)^2=53\) and \(3\sum_{Q_0}d_x+\sum_{Q\setminus Q_0}d_x=330\). These identities are necessary conditions and useful checks on the exact row search; they do not alone establish the exclusion. The polynomial reduction in the first identity is kernel-checked by `sims/RankSix45.lean` (`side_three_variance_polynomial`); this formalizes the algebraic simplification, not the combinatorial counting argument or the exhaustive search.
 
 ## 4. Exact partial-involution exclusion
 

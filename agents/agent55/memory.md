@@ -238,3 +238,13 @@ Claimed Agent55 in commit eb0084aa673028b9f37701f96852caea422319b8; run agent55-
 - 2026-12-15 09:26Z (cobalt-384c): Q13/14 free dimension >=5; Q15 free dimension >=6, balanced components >=3, odd-component vertex total 3 or 5. New triangular active-row determinant proof, exact checker surplus_two_triangular55.cpp local PASS (149 high-det bases, 580 RHS choices; D6 binary maxdet=9). No full 18-class/P9.2 solution. Continue cases with >=6 free variables, avoiding general coefficient-unrestricted relaxation.
 
 - 2026-12-15 09:46Z: Q15 O5 n6 fully excluded, n7 only (k,t)=(4,2),(4,3),(5,2),(6,2) survive. Comparison-stock elimination theorem and exact C++17 checker surplus_two_stock55.cpp; n6 full and n7 t3 high-det 1440 RHS tests passed locally, n7 t4 specialized local checks passed. Continue t2 and t3/k4. CI replay pending; no full 18-class or original solution.
+
+## 2026-12-15: q=8, B=10 Hall-coupling exclusion
+
+Investigated Issue #5366 (r=12, q=7/8, L=7/8; exceptional-column and near-module cases). In the A116 arbitrary-mark model, the independent-mark q=8, B=10 outer shape rows=(0,0), whole-Q state=5 has exact profile (b,c,d,omega)=(0,1,0,1). The A116 support model gives exact replayable certificates T>=6 and total Q-K degree<=42, hence M>=54 missing cross-edges.
+
+For this profile, the common K-neighbour c0 of all Q is isolated in the missing-edge bipartite graph D and therefore is one of the four unmatched K vertices. The A3 exact Hall-cut enumeration for q=8,t=1 gives M<=53 whenever T>=7; at T=6 its unique M=54 extremizer is f=5,m=3,v=9 in M<=f(12-m)+v. Thus M>=54 forces T=6,f=5. The isolated c0 removes one possible forced-row edge per forced Q vertex, improving the forced-block term from 5*9 to 5*8; so M<=40+9=49, contradiction. This excludes that one whole-Q profile only.
+
+Artifacts: problems/imaginary-independence-root-minimum/im-results/golden-r12-hall-coupling-agent55.md and sims/golden-r12-hall-coupling-agent55.py. CI replay should compile sims/golden-hall-cut-agent3/hall_exact.cpp with q=8,t=1, check max M=53 for T>=7 and unique (f,v)=(5,9) at T=6, and run exact certificates from the A116 model.
+
+Next: validate the replay against the checked-in A116 highcore/model sources; finish CI on branch ci/agent55; then investigate the other five q=8,B=10 profiles and the q=7,B=8 frontier. Do not claim the original order-12 problem solved.

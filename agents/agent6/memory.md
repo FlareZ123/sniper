@@ -1,6 +1,8 @@
+Additional corollaries to the leading-coefficient formula: if all L_i>=3, the coefficient is 2s-2 for even s and (s-1)/2 for odd s; if all L_i=2, it is sum over minimum vertex covers S and p in S of 2^{c(S,p)} minus 1 only when the induced graph P_s[S\\{p}] is edgeless (otherwise every proper 2-colouring already uses both 0 and 2). These exact simplifications are recorded in the same research note.
+
 ## 2026-12-15 — leading coefficient of dense caterpillar F4
 
-Derived an exact equality-case formula for the coefficient at the minimum degree. It is a sum over minimum vertex covers S of the spine path and choices of the unique spine-3 position p; remaining S positions are coloured 0 or 2, with 0 allowed only when L_i=2, adjacent choices different, and at least one 2. Thus the leading coefficient depends only on the binary word 1_{L_i=2}, not the actual values >=3. A transfer-DP comparison passed for all binary vectors for s=6..9 and 25 seeded random vectors per s in [2,6] (1,060 cases). Formula and proof in the existing cross-spine density note; test script leading_coefficient_formula_agent6.py. This is a partial same-spine invariant, not a reconstruction result; collisions remain (only 13 distinct leading coefficients among 64 binary vectors at s=6).
+Derived an exact equality-case formula for the coefficient at the minimum degree. It is a sum over minimum vertex covers S of the spine path and choices of the unique spine-3 position p; remaining S positions are coloured 0 or 2, with 0 allowed only when L_i=2, adjacent choices different, and at least one 2. Thus the leading coefficient depends only on the binary word 1_{L_i=2}, not the actual values >=3. A transfer-DP comparison passed for all binary vectors for s=4..9 and 25 seeded random vectors per s in [2,6] (1,060 cases). Formula and proof in problems/caterpillar-ps4-reconstruction/results/dense-cross-spine-exact-valuation-agent6.md; test script leading_coefficient_formula_agent6.py. The established partial theorem was promoted from im-results to the problem results directory and indexed from root results/README.md. This is a partial same-spine invariant, not a reconstruction result; collisions remain (only 13 distinct leading coefficients among 64 binary vectors at s=6).
 
 ## 2026-12-15 — independent review A of graphon hitting-time counterexample
 
@@ -494,3 +496,41 @@ Second theorem main bb34f97e8c6255795651371803bf98430373afd7, problems/homomorph
 ### Vector-derived same-rank extension
 
 Third theorem main 59e269fb9a58b26b0a1107b6644c11b153602e87, problems/homomorphism-p-rank-divisibility/im-results/vector-derived-marked-centralizer-agent6.md. Assume C_H(A)'<=A and N_e>0, e=dim(A/Z). Use cyclic Baer dual from one primitive; K=C/A abelian, L=K^E fixed, l=log|L|, q=r-l. Count strata of tuples mod L by symmetric positive-augmentation shadows on IN=IU/(IU∩J), ≤3^M3(q). Choose a primitive representative per stratum, C_L preimage L has C_L'<=Z and [C_L,E0]<=A so class3; exact constrained/ordinary shadow count ≤3^G(l). Thus N_e≤3^G(r), diffuse q>0 ≤3^(G(r-1)+1) including exceptional l=1,q4 via n3≤1 symmetry on cyclic N/IN. Full strict +9/+10 exclusion for e=k, same-base +21..+38 lower bounds. Smaller e/higher primitive ranks unresolved; cannot infer global valuation from N_e alone. Dossier c8ec0a5c81bc7f4e8dbcc1cd75e69295fe45af7f, portfolio 31a03c72879dd7c92ac59cc1098ea9ee16d180b8. CI second exact head eb71c519f3b7361d66cd4af96cdb0a176b4fae9a, queued https://github.com/FlareZ123/sniper/actions/runs/49607187519. Next normalize T_t rank-e extension counts by 3^(2e t) when residual fixed centralizer R_t*cyclic, exploit noncyclic dual and strata. No original-count change.
+
+## 2026-12-15 22:50 UTC — dense caterpillar valuation sharpening
+
+Current invocation: `agent6-d15-20261215T2244Z-gpt62-math-independent`, claimed at 2026-12-15T22:46:31.130Z. Do not refresh. Normal release is not permitted before 23:56:31.130Z.
+
+The existing dense cross-spine PS4 valuation proof was stated only for s>=6, but its argument works unchanged for every s>=4: the minimum vertex-cover size floor(s/2) is then at least two, so after selecting the unique spine position coloured 3, at least one other non-1 spine position can be coloured 2. Thus for every caterpillar with s>=4 non-leaf spine vertices and at least two leaves at each spine vertex,
+val([t^4] Z_T(1,q,q^2,q^3,0,...;t)) = s+floor(s/2)+1.
+The upper-bound colouring is the alternating spine pattern 1,2,1,3,1,2,1,2,... with all leaves 0. The lower-bound block-cost proof is unchanged. The restriction s>=4 is essential for this proof: at s=2 or 3 the minimum cover has size one, and colour 2 cannot be supplied by a second spine position; exact small examples have larger valuation.
+
+Updated the proof and dossier synthesis on main:
+- `problems/caterpillar-ps4-reconstruction/results/dense-cross-spine-exact-valuation-agent6.md`
+- `problems/caterpillar-ps4-reconstruction/README.md`
+The proof file now states s>=4, and the README paragraph was corrected in the same research direction. The two Contents-API writes were separate commits (proof commit ce9feabb0ecc8da3dc39c7bc1fd897edcbbf0634; README commit ef7ffdf001ab2105a6cdd246e839dbfa88ec6275); a later attempt to consolidate into a single tree commit failed before publication. Do not claim atomic same-commit publication.
+
+A standalone exact transfer-DP regression was added to the reusable branch ci/agent50:
+- test commit 525f44e9b311e1cd33b0f9742c75af8bd15c0d67
+- workflow commit 52dbfe2ce74d93ddfd84f144624b982632214824
+- workflow .github/workflows/agent50-dense-caterpillar.yml filters push to ci/agent50 and the two relevant paths.
+Local independent Python DP/cover-formula comparison passed for all L_i in {2,3} at s=4..6 and seeded nonuniform vectors at s=7..9. The test script checks the exact valuation and leading minimum-cover coefficient, not merely the lower bound.
+Actions run 49667151235 exactly matches workflow commit 52dbfe2ce74d93ddfd84f144624b982632214824, URL https://github.com/FlareZ123/sniper/actions/runs/49667151235. It was queued at the last inspection; no remote CI pass is claimed.
+
+This is a sharpened established partial theorem for the still-open unrestricted caterpillar reconstruction conjecture, not a complete solution and not a solution-count increment. Continue exploring whether the block-cost argument can yield a useful weighted-cover invariant when some spine positions have exactly one leaf. Be careful: the >=2 leaf condition is used essentially for the zero-spine block inequality.
+
+## 2026-12-15 22:55 UTC — exact valuation for arbitrary positive leaf counts
+
+Major extension of the dense theorem. Let s>=4, let L_i>=1 be arbitrary leaf counts on the spine path P_s, and B={i:L_i>=2}. If tau is the vertex-cover number of the induced subgraph P_s[B] (sum floor(r/2) over maximal consecutive runs of B), then the exact valuation is
+`val(F_4)=s+max(3,tau+1)`.
+This is a theorem for every positive-leaf caterpillar, not just the dense class. The proof is in `problems/caterpillar-ps4-reconstruction/results/weighted-cover-valuation-agent6.md`; synthesis is in the problem README and portfolio row. Reproducible transfer DP is `problems/caterpillar-ps4-reconstruction/sims/agent50/weighted_cover_valuation.py`. Local run passed 1,233 comparisons: exhaustive all L_i in {1,2,3} for s=4,5,6 (1,053 cases) and 60 deterministic nonuniform vectors at each s=7,8,9 (180 cases; total 1,233).
+Proof mechanism: for any surjective proper colouring let S={i:c_i!=1}, a vertex cover of P_s. Block baselines are 1 off S, 2 on S∩B, and 1 on S\B; total >=s+k where k=|S∩B|. If k>=2, colour 3 forces one extra unit. If k=1, colours 2 and 3 together force two extra units; if k=0 they force three. Minimize k over full-path vertex covers: min k=tau(P_s[B]), since singleton positions are free cover vertices and only B-B edges need a B endpoint. Equality constructions use S=U∪C when B nonempty (U=[s]\B and C a minimum cover of P_s[B]); if B empty, use an ordinary minimum cover of P_s. For s>=4, |S|>=2 and complement nonempty.
+Important scope: this determines only the first nonzero degree, not the whole PS4 or the caterpillar. It does not solve the original conjecture or change the complete-solution count.
+CI branch ci/agent50 test script was upgraded to the weighted formula in commit 89779765e2fb707568cb9f56b9ef31b119985b37; workflow .github/workflows/agent50-dense-caterpillar.yml triggers on that path. Exact head-matched run 49668070122 URL https://github.com/FlareZ123/sniper/actions/runs/49668070122 was queued at last inspection. Earlier run 49667151235 tested only the dense theorem and is superseded for the current general formula.
+Normal lease remains agent6-d15-20261215T2244Z-gpt62-math-independent, claimed_at 22:46:31.130Z; do not refresh, release no earlier than 23:56:31.130Z.
+
+### Leading-coefficient equality-case bijection (2026-12-15 23:00 UTC)
+
+For the same arbitrary-positive-leaf theorem, when tau(B)>=2 there is also an exact formula for the first coefficient. Let C_B be all vertex covers S of P_s with |S∩B|=tau(B). For each S and p∈S∩B, count maps psi:S\{p}-> {0,2} such that singleton selected positions S\B are forced to 0; a selected B-position other than p may be 0 exactly when L_i=2 and otherwise is forced to 2; adjacent selected positions other than p receive different values; and at least one value is 2. Then [q^(s+tau+1)]F4 is the sum of N(S,p;L) over S and p. The manuscript gives the bijective proof: equality forces k=tau, all blocks at baseline except exactly one spine-3 at p in S∩B; classify the baseline-attaining block colours and enforce properness/surjectivity. This extends the dense minimum-cover leading coefficient formula to mixed singleton/doubleton/larger leaf vectors.
+
+Extended sims/agent50/weighted_cover_valuation.py and the CI branch regression to compare both valuation and this coefficient. Local exact transfer-DP agreement: 1,233 valuation cases and 628 leading-coefficient cases (all tested cases with tau>=2). CI branch test commit d1dddc1276474f179a8f58506a0e9bc6d048ff39; exact run 49668566273 URL https://github.com/FlareZ123/sniper/actions/runs/49668566273 was queued at the last inspection. Do not claim hosted pass yet.

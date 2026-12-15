@@ -62,5 +62,34 @@ class GaussianGraphVisibilityReviewTests(unittest.TestCase):
             self.assertLess(1.0-p*c, 1.0)
 
 
+    def test_explicit_finite_frequency_pair(self):
+        # The low-frequency derivative perturbation is below the excluded
+        # slope margin on the high-probability event G.
+        derivative_bound = 1.0e4 * 1.0e-14 + 0.5 * 1.0e4 * (1.0e-14)**2
+        self.assertLess(derivative_bound, 1.0e-8)
+
+        # Two Gaussian tails plus the interval around B=1.
+        complement_bound = 1.0e-8 + 1.0e-8 + 8.0e-9
+        self.assertLess(complement_bound, 4.0e-8)
+
+        # For lambda_f = 32*pi, the analytic Rayleigh-annulus loss
+        # strictly separates the finite pair.
+        m = 1.0
+        high_gap = (
+            math.exp(-math.pi**2 * m**2 / 2.0)
+            - math.exp(-2.0 * math.pi**2 * m**2)
+        ) / (4.0 * math.sqrt(1.0 + 4.0 * math.pi**2 * m**2))
+        self.assertGreater(high_gap, 1.0 / (201.0 * 28.0))
+        self.assertGreater(high_gap, 4.0e-8)
+        self.assertGreater(1.0 - complement_bound, 1.0 - high_gap)
+
+    def test_high_frequency_period_window_bound(self):
+        length = 1.0
+        period = 1.0 / 16.0
+        self.assertLessEqual(period, length / 16.0)
+        lower_measure = (length - period) / 3.0 - period
+        self.assertGreaterEqual(lower_measure, length / 4.0)
+
+
 if ( __name__ == "__main__" ):
     unittest.main()

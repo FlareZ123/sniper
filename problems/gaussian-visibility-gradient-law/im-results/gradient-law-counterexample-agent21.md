@@ -60,7 +60,11 @@ For integers k,j≥1, the sets
 \[
 K_{k,j}=\{(x,y)\in[0,L]^2:y\ge x+1/k,\ y\le L-1/j,\ f_\lambda(y)=f_\lambda(x)\}
 \]
-are compact, and their projections onto the x-coordinate are compact. Every blocked x belongs to one such projection, so Bλ is a countable union of compact sets and is Borel. Joint measurability in (A,B,x) follows by the same compact-fibre projection argument, first restricting (A,B) to bounded boxes and then taking a countable union. Hence the visible-set integral and Qλ are measurable, so dominated convergence is legitimate.
+are compact, and their projections onto the x-coordinate are compact. Every blocked x∈(0,L) belongs to one such projection, and every projected x in (0,L) has a witness y∈(x,L). Thus the exact identity is
+\[
+B_\lambda=\left(\bigcup_{k,j\ge1}\pi_x K_{k,j}\right)\cap(0,L).
+\]
+The right side is Borel because each projection is compact. Joint measurability in (A,B,x) follows by applying the same compact-fibre projection argument in each bounded (A,B)-box and intersecting the projected x-coordinate with (0,L), then taking a countable union over the boxes. Hence the visible-set integral and Qλ are measurable, so dominated convergence is legitimate.
 
 **Low frequency.** For every fixed (A,B),
 \[

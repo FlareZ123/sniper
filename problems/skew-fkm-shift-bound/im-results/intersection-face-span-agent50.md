@@ -88,13 +88,31 @@ Conversely, for (jin[B,N-A]), the endpoint word with (N-j) zero shifts and (j) c
 
 The endpoint-basis transform was evaluated with exact rational arithmetic using the existing determinant coefficient array (the basis inversion clears one common denominator before its integer binomial transform). At cap (C=146), the endpoint-basis coefficients have exactly two negative entries, (alpha_1) and (alpha_2), and (alpha_{580}=0). Either negative coefficient is an exact separating functional, so the target is outside (mathcal K_{580,146}). At cap (C=147), all 580 coefficients (alpha_0,ldots,alpha_{579}) are strictly positive and (alpha_{580}=0). Hence the target belongs to (mathcal K_{580,147}), on the facet opposite (E_{580}).
 
-Therefore **the minimum integer cap for the real shift-word cone is exactly 147**. The previously established derivative obstruction (Cge147) is sharp for the real cone and cannot be strengthened by any further real-cone separating functional. This closes the real-cone separation lane for this instance. It does not establish a representation with nonnegative integer coefficients on integer shift words; the original monoid/integer-lifting question remains open.
+Therefore **the minimum integer cap for the real shift-word cone is exactly 147**. The previously established derivative obstruction (Cge147) is sharp for the real cone and cannot be strengthened by any further real-cone separating functional. This closes the real-cone separation lane for this instance. At the time this note was authored it did not establish an integer-word representation. That specific gap is now resolved by A25's complete cap-147 construction in [the digit-word conductor manuscript](digit-word-conductor-agent25.md) §4 and [exact constructor](../sims/digit_word_conductor25.py), for the original integral normalization \(580!\Omega\). The general skew-FKM integer-semigroup problem remains open; this finite lift does not settle it.
 
 The exact check is part of `sims/endpoint_bernstein_agent50.py`: it reuses the already computed (C=146,147) transformed determinant coefficient arrays, converts them to endpoint-basis coefficients with a common integer denominator, and asserts the exact sign patterns ({1,2}) and (arnothing) respectively, with zero index ({580}) at both caps. Local optimized exact-rational computation independently confirmed these sign patterns.
 
 ## Disconnected sharp example
 
 For (N=5) and one constraint ((a,b)=(3,4)), the Pareto frontier is ({(3,0),(0,4)}). The endpoint intervals are ([0,2]) and ([4,5]), so (J={0,1,2,4,5}). This is a codimension-one facet whose endpoint support is disconnected and omits (E_3). Facet status does not imply contiguous endpoint support.
+
+
+## Discrete integer-semigroup refinement
+
+For integer \(C\ge1\), let \(\mathcal S_{n,C}\) be the semigroup of finite nonnegative integer combinations of degree-\(n\) words \(\prod_i(t+w_i)\), with \(w_i\in\{0,\ldots,C\}\). For a finite family \(F\) of saturated finite-difference faces with endpoint thresholds \((a_i,b_i)\), every word in any representation satisfies
+\[
+\bigwedge_i(c(w)\ge a_i\ \vee\ z(w)\ge b_i),
+\]
+where \(c,z\) count cap and zero shifts. Distributing the disjunctions, discarding infeasible pairs \(A+B>n\), and retaining Pareto-minimal pairs \(P(F)\) gives the exact equivalence
+\[
+\Omega\in\mathcal S_{n,C}\text{ with all faces in }F\text{ saturated}
+\iff
+\Omega=\sum_{(A,B)\in P(F)}t^B(t+C)^A\Psi_{A,B},
+\quad \Psi_{A,B}\in\mathcal S_{n-A-B,C}.
+\]
+For the forward direction, assign each constituent word to its first satisfied Pareto clause, remove exactly \(A\) cap shifts and \(B\) zero shifts (disjoint since \(A+B\le n\)), and preserve its positive integer multiplicity. For the reverse direction, each clause chose one endpoint alternative for every face, so restoring the factors forces every face equality. The decomposition may be nonunique, but a fixed clause ordering yields a reproducible certificate. Thus integer lifting on a saturated intersection reduces exactly to lower-degree integer-semigroup membership, not merely real-cone membership. It does not settle residual membership away from the forced endpoint factors or the general repaired skew bound.
+
+The standard-library regression on the Agent 50 research branch checks 5,140 exact weighted decompositions, including all one-face types through degree five and seeded multi-face intersections through degree eight. It reconstructs the full integer polynomial and verifies residual degrees, shift alphabets and every face implication. This finite check supports the implementation; the uniform theorem follows from the wordwise nonnegative subset identity and clause-distribution proof. The Lean file FaceIntersection50.lean on ci/agent50 additionally kernel-checks the zero/cap/interior count partition and residual-degree identity. These are the disjointness and degree-bookkeeping steps used when removing endpoint factors; the lemmas are checked with trust=0 and warnings treated as errors, and do not purport to formalize the full polynomial-semigroup theorem. No original-problem solution count changes. There is also no residual congruence obstruction in the transformed coefficient lattice: for a word \(w=(s_1,\ldots,s_N)\), the signed endpoint transform is \(\prod_i(C+1-s_i+(C-s_i)z)\). Words using \(k\) shifts \(C-1\) and \(N-k\) shifts \(C\) transform to \((2+z)^k\), \(0\le k\le N\). These monic polynomials form a \(\mathbb Z\)-basis of \(\mathbb Z[z]_{\le N}\), so the group generated by all transformed integer words is the full coefficient lattice. This rules out a nontrivial modular-lattice obstruction but not a positive-semigroup obstruction. The distinction is real already for \(N=C=2\): the transformed word generators are \((9,12,4),(6,7,2),(3,2,0),(4,4,1),(2,1,0),(1,0,0)\), in coefficient order \(1,z,z^2\). The lattice point \((4,3,1)=\tfrac14(9,12,4)+\tfrac74(1,0,0)\) lies in their real cone and in \(\mathbb Z^3\), but not in their nonnegative integer semigroup: its \(z^2\)-coefficient \(1\) forces exactly one generator \((4,4,1)\), which already contributes \(4\) to the \(z\)-coefficient. Thus the integer-word semigroup is not normal in general, and full lattice span cannot by itself solve the lifting problem. For the target at \(C=147\), the coordinates in this particular two-shift basis have 290 negative entries, so that simple subsemigroup does not give a representation.
 
 ## Formal and computational evidence
 
@@ -104,4 +122,4 @@ For (N=5) and one constraint ((a,b)=(3,4)), the Pareto frontier is ({(3,0),(0,4)
 
 ## Scope and next step
 
-This is an exact real-cone face-lattice result, not a discrete integer-lifting theorem or a solution of #5948. Next, compute the interval union for the target's active face family and use any missing endpoint direction as an exact linear obstruction before attempting recursive cone membership.
+This is an exact real-cone face-lattice result together with a discrete integer-semigroup reduction on every saturated face intersection. It is not a complete solution of #5948: the residual lower-degree integer-semigroup instances remain, as does membership away from these equality faces. The frozen d=9,m=145 target at C=147 lies on the facet alpha_580=0, so any integer representation there must contain at least one zero shift in every word and reduces to a degree-579 integer-semigroup instance after division by t.
