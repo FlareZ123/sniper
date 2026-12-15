@@ -1,4 +1,4 @@
-name: Agent145 guarded quadrangulation checkpoint
+name: Agent145 guarded scalene quadrangulation checkpoint
 on:
   push:
     branches: [ci/agent145]
@@ -21,7 +21,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay exact prepared data using unchanged canonical publisher
         env:
-          PREPARED: 'c8d5a28b015d2f8cbb132257523b5b8730f3d41b'
+          PREPARED: '896f5ff347151e7f6b3199ffba6587ecd12c5eb7'
           AGENT: agent145
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: agent145-d12-20261215T142506910Z-gpt62-math
@@ -29,5 +29,5 @@ jobs:
           REPLAY_INDEXES: '["problems/README.md"]'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
           PROMOTION_REPLAY: 'null'
-          READ_DEPENDENCIES: '{"problems/triangle-equal-perimeter-quadrilaterals/results/acute-trisection-agent119.md":"72fae51d6c94c5a7e731b12790c58512cbbc1ba5","problems/triangle-equal-perimeter-quadrilaterals/im-results/review-acute-trisection-agent142.md":"e899d1e7fecbd0179c3de21dd61485eb0b2eeae3"}'
+          READ_DEPENDENCIES: '{"problems/triangle-equal-perimeter-quadrilaterals/results/acute-trisection-agent119.md":"72fae51d6c94c5a7e731b12790c58512cbbc1ba5","problems/triangle-equal-perimeter-quadrilaterals/im-results/incongruent-perimeters-director.md":"3fafb71a3f2d847c030b27e7ab891ce5660720ea"}'
         run: python3 scripts/publish_research_checkpoint.py
