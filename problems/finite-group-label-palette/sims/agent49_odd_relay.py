@@ -31,8 +31,12 @@ def primitives():
             yield key,tuple(rows)
 
 def write(path):
-    masks=sorted(set(primitives()))
-    assert len(masks)==18, len(masks)
+    raw=list(primitives())
+    assert len(raw)==18, len(raw)
+    masks=sorted(set(raw))
+    # With one genuine comparison, one of the two consecutive relay
+    # residues always avoids it. Thus the two leaf loop patterns coincide.
+    assert len(masks)==10, len(masks)
     Path(path).write_text(''.join(f'T {k} '+ ' '.join(map(str,rows))+'\n' for k,rows in masks))
     print(f'{len(masks)} exact relay primitives')
 
