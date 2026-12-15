@@ -1,0 +1,33 @@
+name: Agent 37 sharper marked-tail cap-16 extension
+on:
+  push:
+    branches:
+      - ci/agent37
+    paths:
+      - 'problems/locally-colored-rooted-forest-ratio-conjecture/sims/sharper_marked_tail16_agent37.py'
+      - 'problems/locally-colored-rooted-forest-ratio-conjecture/sims/sharp_marked_tail_agent37.py'
+      - 'problems/locally-colored-rooted-forest-ratio-conjecture/sims/finite_cap_online_agent37.cpp'
+      - '.github/workflows/agent37-marked-tail16.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install exact arithmetic dependency
+        run: sudo apt-get update && sudo apt-get install -y libgmp-dev
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify rational analytic bounds for all caps s >= 16
+        run: python3 problems/locally-colored-rooted-forest-ratio-conjecture/sims/sharper_marked_tail16_agent37.py
+      - name: Build exact finite recurrence verifier
+        run: g++ -O3 -std=c++17 problems/locally-colored-rooted-forest-ratio-conjecture/sims/finite_cap_online_agent37.cpp -lgmpxx -lgmp -o /tmp/finite_cap_online_agent37
+      - name: Verify every finite cross-product for caps 16 through 23
+        shell: bash
+        run: |
+          set -euo pipefail
+          for s in $(seq 16 23); do
+            n=$((s + 401))
+            /tmp/finite_cap_online_agent37 "$s" "$n"
+          done
