@@ -6,6 +6,7 @@ on:
     paths:
       - 'problems/homomorphism-p-rank-divisibility/sims/ExceptionalTensor19.lean'
       - 'problems/homomorphism-p-rank-divisibility/sims/exceptional_module_rank_agent19.py'
+      - 'problems/homomorphism-p-rank-divisibility/sims/residual_cge2_envelope_agent19.py'
       - '.github/workflows/agent19-exceptional-tensor.yml'
 permissions:
   contents: read
@@ -21,6 +22,10 @@ jobs:
             problems/homomorphism-p-rank-divisibility/sims
             .github/actions/setup-pinned-lean
       - uses: ./.github/actions/setup-pinned-lean
+      - name: Residual c>=2 arithmetic envelope
+        run: |
+          set -euo pipefail
+          python3 problems/homomorphism-p-rank-divisibility/sims/residual_cge2_envelope_agent19.py
       - name: Exact c=2 module-rank obstruction
         run: |
           set -euo pipefail
