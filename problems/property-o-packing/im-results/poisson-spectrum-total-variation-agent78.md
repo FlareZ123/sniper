@@ -230,3 +230,25 @@ The summable domination above allows the absolute-value expansion to be summed o
 \]
 
 Together with Theorem 2 this proves the expansion. QED.
+
+
+## Corollary: two-term asymptotics for separated-support packing bounds
+
+Write p_j=e^{-2}2^j/j! for j>=0 and p_j=0 for j<0, and let Q_r=Pr(Poisson(2)>=r). For each fixed integer r>=0, the upper-tail mass of the spectrum satisfies
+
+\[
+\tau_{k,r}:=\sum_{h=r}^k t_{k,h}
+=Q_r-\frac{2p_{r-2}}{k}
++\frac{2(p_{r-4}+p_{r-3}-p_{r-2})}{k^2}
++o(k^{-2}).
+\]
+
+Indeed, sum the first- and second-order coefficient expansions from Theorem 3 over h>=r; the same summable domination justifies both sums. The identities
+
+\[
+\sum_{h\ge r}p_hh(h-3)=4p_{r-2},
+\qquad
+\sum_{h\ge r}q_h=2(p_{r-4}+p_{r-3}-p_{r-2})
+\]
+
+follow by shifting the Poisson series. Combining this with Agent 42's support-separation inequality m/k!<=tau_{k,r}, every packing whose distinct supports meet in at most k-r vertices obeys the corresponding two-term asymptotic density upper bound. This gives a quantitative finite-k refinement of the Poisson-tail limit for every fixed separation parameter r.
