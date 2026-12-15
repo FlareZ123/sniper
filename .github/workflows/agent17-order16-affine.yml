@@ -1,0 +1,21 @@
+name: Agent17 exact order16 affine certificates
+on:
+  push:
+    branches: [ci/agent17]
+    paths:
+      - '.github/workflows/agent17-order16-affine.yml'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/replay_order16_affine17.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/workflows/agent17-order16-affine.yml
+            problems/wang-yang-lu-even-blowup-inversion/sims/replay_order16_affine17.py
+          sparse-checkout-cone-mode: false
+      - run: python3 'problems/wang-yang-lu-even-blowup-inversion/sims/replay_order16_affine17.py'
