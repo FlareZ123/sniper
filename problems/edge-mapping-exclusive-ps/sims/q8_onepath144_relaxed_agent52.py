@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Odd one-path exclusion after all cycles meeting residual rows are excluded."""
+"""A52 bridge audit: replay the six one-path CNFs after removing an unguarded
+reverse-Q equality on extra labels, while retaining every other clause.
+This tests whether the alleged necessary projection survives that relaxation."""
 from cycle6_projection144 import CNF
 from itertools import combinations, product
 from collections import Counter
