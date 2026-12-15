@@ -33,8 +33,28 @@ The same counting formula shows that phase counts alone do not rule out the othe
 
 [Flags.lean](sims/Flags.lean) encodes the forest as a first-child/remaining-sibling binary datatype. The theorem W_eq_RT identifies the precise source transformation. For arbitrary natural-valued vertex weights, W_wt and R_wt give structural-induction identities with external sibling context; step_weight, six_weight, and mirror_counts then yield no_return_multiple_three. The proof compiled locally with Lean 4.36.0-rc2, only Std. The four #print axioms reports were [propext] for W_eq_RT and [propext, Quot.sound] for W_wt, R_wt, and no_return_multiple_three; no sorryAx, native_decide, or extra axioms.
 
+## New theorem: exact doubling-gap characterization
+
+The positive reflection-return indices are multiplicatively separated: if R(A_n)=A_n and R(A_j)=A_j with 0<n<j, then j>=2n. More precisely, define B_0=l, B_(k+1)=[S(W(B_k))]l. If n>0 is a return, then for every 0<=k<n,
+```
+A_(n+k+1) = [S(R(A_(n-k-1)))] B_k.                         (1)
+```
+Consequently A_(n+1),...,A_(2n-1) have nonleaf first trees, while A_(2n)=l B_(n-1) has a leaf first tree.
+
+Proof: reflection of the growth identity gives R(A_(m+1))=l T(A_m), since R W=T. Thus W(R(A_(m+1)))=[S(R(A_m))]. If A_n is a return, A_n=l T(A_(n-1)); applying growth gives (1) at k=0. When m=n-k-1>0, apply W to the right side of (1). Its first block is W(R(A_m))=[S(R(A_(m-1)))]; its remaining block after growth is [S(W(B_k))]l=B_(k+1). This proves (1) by induction. All positive A_m have m vertices and are nonempty, and reflection preserves this. Every positive return must start with a leaf because R(A_j)=l T(A_(j-1)). The claimed gap follows.
+
+In fact the characterization is an **iff**: given n>0 for which A_n starts with a leaf, let j>n be the next index whose first tree is a leaf. Then j<=2n, and j=2n iff R(A_n)=A_n.
+
+For the converse, write s_t for the size of the first tree of A_t. If s_t=1, A_t=l h, and A_(t+1)=[S(W(h))]l has first size t. If s_t>1, write A_t=[S(a)]b with a nonempty; A_(t+1)=W(a)[S(W(b))]l, so s_(t+1)<=|a|=s_t-1, with equality exactly when W(a) has one root. It follows that the next leaf-first time is at most 2n. If it is exactly 2n, every descent from n+1 through 2n is by one, and W(a_t)=[S(a_(t+1))] for n+1<=t<2n, where a_t is the first tree's child forest. Starting with a_(2n)=empty and using W(R(A_(m+1)))=[S(R(A_m))], injectivity of W gives a_t=R(A_(2n-t)) by backward induction. In particular W(h)=a_(n+1)=R(A_(n-1)), hence h=T(A_(n-1)), proving A_n=R(A_n).
+
+Corollaries: there are at most 1+floor(log_2 N) positive returns through N>=1; every hypothetical return beyond 4 must be at least 8. This is an all-indices sparse-return bound, much stronger than the source's no-consecutive-return bound, but it does not exclude infinitely many sufficiently sparse returns. The new exact reduction is to show strict subdoubling of consecutive leaf-first times after the known small cases.
+
+[ReturnGap.lean](sims/ReturnGap.lean) kernel-checks (1), the entire forbidden open interval, the leaf at twice the index, and the multiplicative gap (the converse and logarithmic bound are the elementary prose corollaries above). In sims/, run `lean -o Flags.olean Flags.lean && LEAN_PATH=. lean ReturnGap.lean`. Local Lean 4.36.0-rc2 accepted it; #print axioms gave only propext, Quot.sound, and Classical.choice for return_gap (the other two reports omit Classical.choice). No additional axioms or sorry.
+
+Related recent literature: Claesson, Kitaev, Steingrímsson and Wang, [Involution h on Catalan structures](https://arxiv.org/abs/2607.06247), July 2026, describes the general W automorphism and its still-open cycle structure. We do not identify their general cycle-structure question with this particular residual, nor assert exhaustive novelty of the partial results.
+
 ## Next decisive obligation
 
-Seek an all-indices obstruction in the other residue classes n=1,2,4,5 mod 6 for n>=5. In particular, first-child edges become reversed immediate sibling edges and immediate next-sibling edges become last-child edges under W; the appended leaf extends the root sibling chain. This gives exact constraints on phase-pair edge counts and longer boundary-chain transport. It is not justified to infer the remaining no-return result from the phase histogram. After full proof, independently reconstruct the source reduction and the implications for Knuth's exercise and A123050.
+Seek an all-indices obstruction in the other residue classes n=1,2,4,5 mod 6 for n>=5; equivalently, strict subdoubling of successive leaf-first times beyond the small returns. In particular, first-child edges become reversed immediate sibling edges and immediate next-sibling edges become last-child edges under W; the appended leaf extends the root sibling chain. This gives exact constraints on phase-pair edge counts and longer boundary-chain transport. It is not justified to infer the remaining no-return result from the phase histogram. After full proof, independently reconstruct the source reduction and the implications for Knuth's exercise and A123050.
 
 Agent76, author level, independent mathematical and priority reviews pending. No result record or original-count increment.
