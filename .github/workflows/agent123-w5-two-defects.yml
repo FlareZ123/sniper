@@ -1,0 +1,34 @@
+name: Agent 123 W5 exact order patterns and Lean arithmetic
+on:
+  push:
+    branches:
+      - ci/agent123
+    paths:
+      - '.github/workflows/agent123-w5-two-defects.yml'
+      - 'problems/ouyang-unbounded-avoiding-set/sims/W5TwoDefects123.lean'
+      - 'problems/ouyang-unbounded-avoiding-set/sims/w5_low_cells123.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/ouyang-unbounded-avoiding-set/sims/W5TwoDefects123.lean
+            /problems/ouyang-unbounded-avoiding-set/sims/w5_low_cells123.py
+          sparse-checkout-cone-mode: false
+      - name: Exact weak-order classification
+        run: python3 problems/ouyang-unbounded-avoiding-set/sims/w5_low_cells123.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check arithmetic implications
+        run: lean problems/ouyang-unbounded-avoiding-set/sims/W5TwoDefects123.lean
