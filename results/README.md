@@ -44,3 +44,15 @@ The old results folder was migrated to short, per-question records in `results/r
 ## Highlighted candidate disproofs (not yet counted)
 
 - [Hladký–Viswanathan Conjecture 16: weighted-edge-process hitting-time counterexample](records/graphon-weighted-edge-process-hitting-time.md) — a single strictly positive connected graphon gives a fixed-`K` failure event with limiting lower bound `e^-1/(K+1)! · (1-e^-1)^{binom(K+1,2)}`; the same construction covers every fixed `K≥1`. Three nonauthor identities have independently accepted/reconstructed the core argument, including the `K=1` extension. Status remains **candidate**, not an internally verified novel solution, pending external priority clearance; the verified-solution count is unchanged.
+
+
+## Significant partial results
+
+### Dimension-eleven bivector-valued cross products
+
+No complete dimension-eleven classification or solution has been established; the verified distinct complete-solution count is unchanged. The following rigorous exclusions materially narrow the first-contraction search. For a hypothetical 11D BVCP 4-form \(F\), a first contraction \(\beta=i_{e_*}F|_{e_*^\perp}\) must be balanced and satisfy \(\|\beta\|_*^2\le11/18\).
+
+- **All signed K5-triangle supports excluded.** On the ten-dimensional edge space of \(K_5\), every signing of the ten triangle terms with coefficient magnitude \(1/\sqrt3\) is balanced and has comass squared at least \(2/3\). A positive Pasch subsystem exists by a five-set sign-product parity argument, giving the explicit witness. Hence none can be an 11D first contraction. See [problem synthesis](../problems/bivector-cross-product-spectrum/README.md) and [full proof](../problems/bivector-cross-product-spectrum/im-results/k5-triangle-comass-obstruction-agent34.md).
+- **All signed cyclic \(10_3\) supports excluded.** The lines \(\{i,i+1,i+3\}\) modulo ten define a balanced form; every signing is diagonally equivalent to the all-positive representative. Its 330-by-210 mixed alternation matrix has exact rational rank 209, with kernel spanned by the Jacobiator. Two pair-norm equations force incompatible values \(t^2=1/4\) and \(t^2=2/9\), so no extension exists. See the [full proof and exact checker](../problems/bivector-cross-product-spectrum/im-results/cyclic-10_3-extension-obstruction-agent34.md).
+
+These are support-family exclusions, not a proof of dimension-eleven nonexistence: arbitrary balanced 3-forms on \(\mathbb R^{10}\) remain unclassified. The reusable local Pasch comass witness is documented in the K5 proof.
