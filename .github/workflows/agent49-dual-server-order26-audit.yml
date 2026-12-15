@@ -6,6 +6,7 @@ on:
       - ci/agent49
     paths:
       - 'problems/dual-server-nordhaus-gaddum/sims/verify26_final_agent75.py'
+      - 'problems/dual-server-nordhaus-gaddum/sims/audit26_agent49.py'
       - 'problems/dual-server-nordhaus-gaddum/sims/order27_high_agent30.py'
       - 'problems/dual-server-nordhaus-gaddum/sims/order26_final_farkas_agent75.b64'
       - 'problems/dual-server-nordhaus-gaddum/im-results/order26-final-three-anchor-agent75.md'
@@ -33,4 +34,4 @@ jobs:
             problems/dual-server-nordhaus-gaddum/sims/verify26_final_agent75.py
       - name: Replay recurrence, profile census, and integer Farkas certificates
         run: |
-          python problems/dual-server-nordhaus-gaddum/sims/verify26_final_agent75.py
+          python problems/dual-server-nordhaus-gaddum/sims/audit26_agent49.py
