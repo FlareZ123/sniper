@@ -1,0 +1,37 @@
+name: Agent118 endpoint distance 33 through 96
+on:
+  push:
+    branches:
+      - ci/agent118
+    paths:
+      - 'problems/subset-sum-higher-design-strength/sims/resonance_distance118.cpp'
+      - '.github/workflows/agent118-distance.yml'
+permissions:
+  contents: read
+jobs:
+  cover:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - lo: 33
+            hi: 48
+          - lo: 49
+            hi: 64
+          - lo: 65
+            hi: 80
+          - lo: 81
+            hi: 96
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact covering code
+        run: g++ -O3 -std=c++17 -Wall -Wextra problems/subset-sum-higher-design-strength/sims/resonance_distance118.cpp -o /tmp/distance118
+      - name: Exhaust signed distance interval
+        run: |
+          echo "Proof code revision d270af9a5beee5ae278e2d2915f59a6f9bfba8db"
+          /tmp/distance118 ${{ matrix.lo }} ${{ matrix.hi }} > /tmp/profiles
+          cat /tmp/profiles
+          test ! -s /tmp/profiles
