@@ -1,0 +1,42 @@
+name: Agent 116 fixed-core Eulerian exact review
+on:
+  push:
+    branches:
+      - ci/agent116
+    paths:
+      - problems/long-cycle-eulerian-interlacing/sims/check_fixed_core116.py
+      - problems/long-cycle-eulerian-interlacing/formal/FixedCore116.lean
+      - .github/workflows/agent116-fixed-core-review.yml
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay independent exact Sturm and alphabet witnesses
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/long-cycle-eulerian-interlacing/sims/check_fixed_core116.py')" = e10acbe09822614e8a9d9ce166cc1dac988fa684
+          python3 'problems/long-cycle-eulerian-interlacing/sims/check_fixed_core116.py'
+      - name: Install pinned official Lean distribution
+        env:
+          LEAN_VERSION: 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay scoped rational certificates
+        run: |
+          set -euo pipefail
+          lean --version
+          test "$(git hash-object 'problems/long-cycle-eulerian-interlacing/formal/FixedCore116.lean')" = 3377cfb45304e5cea6a1a42759448ea0be276543
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/long-cycle-eulerian-interlacing/formal/FixedCore116.lean'
