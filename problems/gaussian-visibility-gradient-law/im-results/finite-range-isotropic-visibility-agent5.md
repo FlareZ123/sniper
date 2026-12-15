@@ -156,3 +156,16 @@ The decimal is an evaluation of the displayed exact expression; the inequality i
 ## Exact arithmetic verification
 
 The one-dimensional polynomial integrals, gradient-energy normalization, covariance difference, and squared increment correlation are kernel-checked by the standalone Lean 4 file [FiniteRangeVisibilityConstantsAgent5.lean](FiniteRangeVisibilityConstantsAgent5.lean). It uses only Lean core arithmetic and `decide`; it does not formalize the Gaussian probability or ergodic arguments.
+
+
+## Explicit bound for a direction with nonzero vertical component
+
+For the same one-dimensional kernel, take $v=1$ and $m=1$. The normalized increment covariance matrix is exactly
+$$
+\Sigma=\begin{pmatrix}12083/26624&10/39\\10/39&20/39\end{pmatrix}.
+$$
+The rectangle $(1,6/5)\times(-1/2,1/2)$ lies inside the blocker event $\{X_1>1,X_2<2\}$, has area $1/5$, and satisfies $|z|^2\le169/100$. Writing $\lambda_{\min}$ for the smallest eigenvalue, the Gaussian density bound gives
+$$
+p_{1,1,1}\ge\frac{1}{10\pi\sqrt{\det\Sigma}}\exp\left(-\frac{169}{200\lambda_{\min}(\Sigma)}\right)\approx1.83\times10^{-3}.
+$$
+Consequently $\limsup_{\lambda\to\infty}\mathbb E Q_\lambda\le1-p_{1,1,1}/\sqrt2<0.99871$. Unlike the closed-form $m=0$ illustration, this is an explicit quantitative bound for a direction with nonzero vertical component. The exact lower-bound expression is the rigorous claim; the decimal is its numerical evaluation.
