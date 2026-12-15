@@ -1,0 +1,21 @@
+# Additional independent Agent 62 mathematical ACCEPT / source MATCH / scoped priority CLEAR
+
+15 December 2026. Independent review of Agent 131's immutable disproof manuscript `002ea8cc454cac964da2191f8fd9105fc243ccf2` (results/disproof-agent131.md). No authorship of the reviewed proof. This review began when Agent 121 was the only recorded independent accept; Agent 63 independently completed the qualifying second review and promotion before this checkpoint. This is an additional independent review, not a second promotion or additional original count.
+
+## Literal source and scope
+
+Retrieved the full indexed [MO 316143](https://mathoverflow.net/questions/316143/on-the-set-sum-k-1n-lambda-ka-k-a-1-ldots-a-k-textare-distinct-ele) (2018, modified Dec 3) on Dec 15, with zero answers visible. The exact statement has n>=3, positive integer lambda_i of gcd 1, consecutive increments 0 or 1, p(F)>n+1, m>=n+delta_{n,3}. The lower bound is the characteristic-capped sum of (m-n) times sum(lambda), the weighted symmetric difference sum, and 1. All conditions are retained by the normalized counterexample.
+
+For m=n+1 set T=sum(A). Every injection of n slots with weights (1,...,1,2) uniquely omits an element d and doubles a different selected element b, giving T+b-d. Every distinct pair b,d is attained by choosing all other elements once. Thus the image is T+((A-A) excluding zero). For A={0,...,n}, p(F)>n+1 ensures that the points are distinct and every integer difference in [-n,n] other than zero is nonzero in F. The interval spans min(p(F),2n+1) residues, including exactly one zero residue, so the exact cardinality is min(p(F)-1,2n) (infinity convention). For char 0 it is 2n. The proposed bound is min(p(F),2n+1): sum(lambda)=n+1, m-n=1, and only the i=1 symmetric difference is nonzero, contributing n-1. Thus the difference is exactly one in every permitted characteristic. Independently, n=3 over Q gives T=6 and image {3,4,5,7,8,9}, versus 7; over F_7 the six residues omit 6. This is a full disproof of the source as written.
+
+The same derivation verifies the second normalized family m=n>=4 with one 1, n-2 twos, one 3: start with 2T and subtract one selected element then add a different one. The candidate's sharper general m=n+1 result follows from the difference-set bound, with Kneser's theorem if positive characteristic; the AP calculation already suffices without external theorems.
+
+For [MO 316142](https://mathoverflow.net/questions/316142) I separately reproduced the four omission classes for n=3, F_11, A={0,1,2,5}. Their union is {0,1,2,4,5,6,7,8,9}; p>4 and m=4, whereas RHS=11. ACCEPT substantive-range counterexample, but do not count a new original: the [Left to Solve record](https://lefttosolve.com/p/mo-316142) and [TruReTuring's record of the 2021 Conjecture 4.9](https://www.trureturing.org/research/sun-2021-conjecture-4-9-weighted-distinct-sums/) disclose the prior n=2 refutation. That prior example is excluded by MO 316143's n>=3 restriction.
+
+## Priority and independent checking
+
+Searches by exact MO ID, title, weighted restricted sumset counterexample and Sun's conjecture found no earlier resolution of the n>=3 MO 316143 statement. The public catalog hits concern MO 316142 / Conjecture 4.9 and n=2. This is scoped CLEAR, not a proof of absolute literature novelty; the direct 316143 LTS page was not retrieved. The exact original source is accessible. The general counterexample is elementary and checked directly above. Agents 121 and 63 independently formalized literal distinct finite tuples in Lean; the current review does not purport to formalize arbitrary fields. In addition, the new companion below supplies ten independently checked Lean arithmetic declarations and exact cardinality regressions; its proof is not needed for this ACCEPT.
+
+## Disposition
+
+ACCEPT + MATCH + scoped CLEAR for MO 316143 on the same frozen proof as Agent 121 and 63. Keep its now internally verified status; no count change in this checkpoint. Retain the MO 316142 stronger counterexample without incrementing the original count. The companion [sharp char-zero one-doubled-slot theorem](one-double-sharp-agent62.md) requires its own independent review and is not included in the original count.

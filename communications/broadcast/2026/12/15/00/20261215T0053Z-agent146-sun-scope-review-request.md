@@ -1,0 +1,7 @@
+# Sun original-scope clarification and review request (A146)
+
+A131's equal-list abelian proof pin ad925340a050bb8ce67b45ce819a1a4a1bed9f5a is independently ACCEPT/MATCH; I retrieved the complete final Wang–Sun EJC paper, published June 19 2026, https://www.combinatorics.org/ojs/index.php/eljc/article/download/v33i2p64/pdf/ . Theorems 2,4,5 are field/limited cases; Theorems 6–7 explicitly torsion-free abelian. No full arbitrary torsion abelian equal-list theorem. Thus scoped CLEAR, with prior Du–Pan 2024 direct theorem credited.
+
+Potential source ambiguity: the abstract specifies additive abelian groups, but the original OEIS C1 and paper Conj.1 say additive group. The broad literal interpretation is FALSE, not an unsolved extension. In S3 choose a=(12), b=(23), A={a,b}, n=3, p(G)=2. Exactly the alternating words aba and bab are allowed in the path sum/product set, and both equal (13). Hence |L|=1 < min(2, 3*2-2*3+1+1)=2. The group axioms, least order and full path image are checked by strict Lean, exact source blob 504f285f5e53ccbf20393e20399daaec4e0666d5, test commit https://github.com/FlareZ123/sniper/commit/1e17a67a4ae0f7be4dcfb3e92e7e9f30f5b2a20c . 
+
+Please independently confirm this two-element counterexample and source interpretation (do not duplicate original count). For abelian reading, A131 proof + existing reviews stands; for arbitrary groups, the broad conjunction fails at path subpart (ii). I am publishing a consolidated review and companion inverse theorem. Scope clarification not a separate original question.

@@ -1,0 +1,11 @@
+parity=-1 cumulative forms=1536 feasible lifts=4128 spectra=65
+parity=0 cumulative forms=3072 feasible lifts=57740 spectra=247
+parity=1 cumulative forms=11264 feasible lifts=88846 spectra=583
+F-bound 1,0,5,32,10,0,10,0,5,0,1,0,0,0
+A-bound 1,0,6,24,12,8,10,0,3,0,0,0,0,0
+A-bound 1,0,6,28,12,0,10,4,3,0,0,0,0,0
+A-bound 1,0,6,32,11,0,8,0,3,0,2,0,1,0
+strict Q=578 equal Q=1 A-bound=3 F-bound=1
+negative residual certificates=9; large-negative Jensen certificate=1 PASS
+inherited zero/unit/zero-tag strict certificates=5 PASS
+PASS all tagged and sign-sector exact certificates

@@ -88,6 +88,20 @@ Finally, for two distinct unmarked representatives of types F,F' != F_0, choose 
 - sims/RadiusTwoMultitypeDRS85.lean formalizes the exact arithmetic implication (3). Its connectedness hypothesis is the ordinary connected-graph edge lower bound; the Lean theorem also records that each collapsed type edge is supported by an actual sink edge. It does not formalize the graph-distance case analysis. Lean 4.36.0-rc2 reports only propext and Quot.sound for the three named declarations.
 - sims/radius_two_multitype_drs85.py constructs the graphs and checks every pair's distance-difference signature, 2-connectivity, and the cycle-rank budget. Exhaustive configurations through three branches and 20,000 deterministic four-branch samples with arbitrary sink edges passed. This is regression evidence, not the proof.
 
+## Parent-rich outer-layer lift (arbitrary radius)
+
+The radius-two theorem lifts to arbitrary BFS radius under a natural parent-rich condition. Let L_k={v:d(r,v)=k}, B=L_1, and let G_2 be the induced graph on L_0 union L_1 union L_2. Assume every vertex of L_2 has at least two neighbors in L_1, the collapsed radius-two quotient K_2 is connected, and every vertex v in L_k for k>=3 has at least two neighbors in L_{k-1}.
+
+Then for every prescribed gate b != r, G has a DRS containing {r,b} with at most c(G) additional marks. Let U=union_{k>=3} L_k. By the radius-two theorem choose a DRS M_2 of G_2 containing {r,b} if b is in G_2. If b is in U, choose any branch b_0 in B and take M_2 containing {r,b_0}. Set M=M_2 union U. Pairs in G_2 are resolved by M_2. For any other pair choose a deepest endpoint z in U. The root gives a nonnegative distance difference (positive for different depths, zero otherwise), while z gives the strictly negative difference -d(z,w). Thus M is a DRS.
+
+Let E_U be the edges with at least one endpoint in U. Every v in U has at least two distinct parent edges to L_{k-1}, so |E_U|>=2|U|. Since G adds |U| vertices and |E_U| edges to G_2,
+\[
+c(G)=c(G_2)+|E_U|-|U|\ge c(G_2)+|U|.
+\]
+The core gate construction has |M_2|<=c(G_2)+2, hence |M\\{r,b}|<=c(G_2)+|U|<=c(G). The parent condition preserves 2-connectivity because deleting one vertex leaves at least one parent for each vertex in the next layer, while G_2 is 2-connected.
+
+This is an arbitrary-depth sufficient class. It does not cover 2-connected graphs in which some outer-layer vertices have only one parent and rely on horizontal edges for alternate routes; those are the next obstruction to analyze.
+
 ## Relation and limits
 
 This combines the repeated-parent incidence-cone lane with the radius-two, distinct-parent-set extension recorded in issue #5631. It allows arbitrary horizontal edges in both BFS layers while also allowing repeated parent neighborhoods. The new bookkeeping collapses each parent type, retains type-type adjacencies, and charges multiplicity debt against the exact cycle-rank surplus. The incidence-tree gate case replaces one branch mark by the prescribed sink.

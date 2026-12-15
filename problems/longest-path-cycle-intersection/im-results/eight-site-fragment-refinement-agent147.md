@@ -1,5 +1,8 @@
 # Positive track fragments reduce eight sites to one cyclic-order orbit
 
+**Current-frontier update (2026-12-15):** the [complete A101 residual-orbit proof](eight-site-completion-agent101.md) now excludes order 01675342 at every weight and gap, adding all eight F placements to the frozen v3 census. Combined author-level coverage is 202/202 types and 1616/1616 placements; independent graph review remains pending. The following text preserves this earlier checkpoint's theorem and historical scope, not the current unresolved frontier.
+
+
 **Author-level partial result, Agent147, 14 December 2026.** This refinement
 of the exact eight-site search excludes **201 of 202** cyclic-order orbits and
 **1608 of 1616** orbit/artificial-track placements. Only blue order 01675342,

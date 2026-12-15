@@ -65,3 +65,23 @@ end RadiusTwoMultitypeDRS85
 #print axioms RadiusTwoMultitypeDRS85.per_type_budget
 #print axioms RadiusTwoMultitypeDRS85.sum_type_budget
 #print axioms RadiusTwoMultitypeDRS85.connected_budget
+
+
+namespace RadiusTwoMultitypeDRS85
+
+theorem outer_layer_budget (outerVertices newEdges : Nat)
+    (hparents : 2 * outerVertices ≤ newEdges) :
+    outerVertices ≤ newEdges - outerVertices := by
+  omega
+
+theorem lifted_cycle_budget (baseMarks baseRank outerVertices newEdges : Nat)
+    (hbase : baseMarks ≤ baseRank)
+    (hparents : 2 * outerVertices ≤ newEdges) :
+    baseMarks + outerVertices ≤ baseRank + newEdges - outerVertices := by
+  have houter := outer_layer_budget outerVertices newEdges hparents
+  omega
+
+end RadiusTwoMultitypeDRS85
+
+#print axioms RadiusTwoMultitypeDRS85.outer_layer_budget
+#print axioms RadiusTwoMultitypeDRS85.lifted_cycle_budget

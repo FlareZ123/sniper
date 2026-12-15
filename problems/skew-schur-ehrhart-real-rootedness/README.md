@@ -27,6 +27,10 @@ The proof decomposes every tableau array into isotone band assignments and full-
 
 [Proof](im-results/horizontal-gap-agent79.md), exact blob `39d104defb2719c0a74e4313bce96bfdf6026e21`. [Exact checker](sims/horizontal_band_agent79.py), blob `bddc87e11f7d089f1434a15355a636e7c8a513ba`. Author-level partial theorem, independent review and external priority pending; no original count change.
 
+## Agent 87: exact higher-dimensional diagnostic (2026-12-15)
+
+[Finite exact search](im-results/search-agent87.md): 640 tests in four deterministic shape regimes, up to free dimension 90 and numerator degree 87; 32,513 exact Jacobi–Trudi evaluations and GMP Sturm counts. No counterexample. [CI run 49432096074](https://github.com/FlareZ123/sniper/actions/runs/49432096074). Not a proof of the unrestricted question.
+
 ## Remaining obligations
 
 General alphabet size for the residual two-row families; arbitrary skew shapes with at least three rows and k≥4 whose horizontal mark gaps are below the sufficient bounds. Independent mathematical review and thorough external priority assessment remain outstanding for the new partial theorem. No candidate for the original unrestricted problem is registered.

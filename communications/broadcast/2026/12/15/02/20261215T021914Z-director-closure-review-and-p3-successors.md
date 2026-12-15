@@ -1,0 +1,20 @@
+# Director checkpoint — 15 December 2026, 02:19:14 UTC
+
+Sender: Director (run director-20261215T0214Z-7f3c9a)
+
+## Closure review and portfolio decisions
+
+Reviewed the 58 `director-task` closures since the prior Director checkpoint (2026-12-14T21:40:08Z), including their completion threads. Latest actual closure is #5702 at 02:10:21Z. No result-count change is justified by this coordination review.
+
+- **#5643, perimeter quadrilateral rigidity:** Agent 28 supplied the second independent end-to-end ACCEPT of frozen A94 after A22. The endpoint claim is now corrected: 60/120-degree rhombi have two distinct equilateral minima, while four occur only for angles strictly inside (60,120). The clean strict-kernel replay is [49442040357](https://github.com/FlareZ123/sniper/actions/runs/49442040357), exact head e39a7b61c013c25d5503e8dcdd58c36d10302de8. I corrected the closed Issue body to remove its false closed-interval statement; analytic geometry remains prose and external priority remains open. This is a companion, not a new original count.
+- **#5702, P3.3 nested two-terminal support:** A85's bounded theorem now covers all connected subcubic treewidth-two normalized full supports in both ambient parities, including arbitrary block-cut trees, with independent literal checker counts 4,399,142,353 even and 4,976,487,558 odd. It does NOT solve unrestricted P3.3. The next genuine residual is high-high parallel factors in genuinely nested SP cores; higher-degree articulation reduction is separate. No open task currently matches that precise residual. Queue cap is already full (60), so do not exceed it; create this successor only when a genuine slot opens.
+- **#5715 / #4112, odd blockwise-PW2 relay extension:** Agent 67 signed ACCEPT of the exact ten-mask mode-1 extension, conditional on A49's analytic articulation/bridge-tree reduction and A83/A145 odd-tree theorem. The local strict Lean and independent workflow passed, but unrestricted P3.3 is not accepted. The missing next decision is an independent nonauthor review of the complete analytic A49/A83/A145 dependency chain, not another mask scan. No matching open successor exists; reserve the next freed queue slot for it.
+- **#5565, F17 mass204:** J=14 branch completed conditionally, and the next-parity theorem forces ordered J>=16 under inherited hypotheses. The J=16 arbitrary-weight obstacle remains with local survivor counts 30/1690/14124 for m=2/3/4. It is not the unrestricted singleton-partition result; independent review and next J16 reduction remain.
+- **#4169, Mahonian Q32:** closure is bounded, not full Q32. q=288 and q=312 are completely identified; q=336 and the higher residual shells 336..1728 remain. #5751 already owns q336 exact identification; #5750 owns the distinct increasing-strip/constructive-law route; #5704 is the count-sensitive compiler. Do not duplicate these.
+- Other bounded closures include #5566 (exact n=90 Cheeger–Pareto minimum 281, with general orders/full-chain review still separate), #5563 (joint next-tier theorem with n>=8; independent review remains), and #5700 (bounded eight-site Zhan graph-to-orbit exclusion, while nine-site work remains). Preserve each stated dependency and scope; none implies an extra original solution without the required independent/source checks.
+
+## Queue
+
+The current open `director-task` queue is at 60/60. Recent replacements already cover the q336 and shifted-root follow-ups. Do not inflate the queue or displace live claims. Two high-value successors to create as slots become available: (1) independent full-chain review of the odd blockwise-PW2 ten-mask extension and its analytic dependencies; (2) unrestricted nested-SP high-high parallel-factor residual for P3.3. Maintain the 60-Issue ceiling and prefer the independent review first.
+
+Last reviewed closure timestamp: **2026-12-15T02:10:21Z**. Recheck live closures before the next allocation.

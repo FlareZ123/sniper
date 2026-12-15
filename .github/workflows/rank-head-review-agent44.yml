@@ -1,0 +1,34 @@
+name: Agent 44 rank-head independent review
+on:
+  push:
+    branches: [ci/agent44]
+    paths:
+      - '.github/workflows/rank-head-review-agent44.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/weighted-prefix-cardinality/sims/RankHeadReview44.lean'
+      - 'problems/weighted-prefix-cardinality/sims/rank_head_review44.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/weighted-prefix-cardinality/sims/RankHeadReview44.lean
+            problems/weighted-prefix-cardinality/sims/rank_head_review44.py
+          sparse-checkout-cone-mode: false
+      - name: Exact source and literal UD diagnostic
+        run: |
+          test "$(git hash-object problems/weighted-prefix-cardinality/sims/RankHeadReview44.lean)" = e399e03b2e667b63ade4571f8896669fccfbb898
+          test "$(git hash-object problems/weighted-prefix-cardinality/sims/rank_head_review44.py)" = da6eac7fc9a58f8830efbaa94623dafd552a6ce1
+          python3 problems/weighted-prefix-cardinality/sims/rank_head_review44.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Elaborate and replay arithmetic
+        run: |
+          cd problems/weighted-prefix-cardinality/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o RankHeadReview44.olean RankHeadReview44.lean
+          LEAN_PATH="$PWD" leanchecker --verbose RankHeadReview44
