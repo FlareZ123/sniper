@@ -1,0 +1,20 @@
+name: Agent151 shifted interlace exact certificate
+on:
+  push:
+    branches: [ci/agent151]
+    paths:
+      - 'problems/shifted-interlace-explicit-order/**'
+      - '.github/workflows/agent151-shifted-interlace-explicit.yml'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay exact integer certificate
+        run: python3 problems/shifted-interlace-explicit-order/sims/check_explicit_agent151.py
