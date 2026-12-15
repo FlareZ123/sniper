@@ -1,0 +1,36 @@
+name: Organizer reusable workflow contract regression
+on:
+  push:
+    branches: [ci/organizer]
+    paths:
+      - '.github/workflows/organizer-reusable-contract.yml'
+      - 'scripts/preflight_ci_workflow.py'
+      - 'scripts/ci_push_scope.py'
+      - 'scripts/test_preflight_ci_workflow.py'
+      - 'scripts/test_preflight_local_dependencies.py'
+      - 'scripts/test_preflight_reusable_workflow.py'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /scripts/preflight_ci_workflow.py
+            /scripts/ci_push_scope.py
+            /scripts/test_preflight_ci_workflow.py
+            /scripts/test_preflight_local_dependencies.py
+            /scripts/test_preflight_reusable_workflow.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install PyYAML==6.0.2
+      - run: |
+          python scripts/test_preflight_reusable_workflow.py -v
+          python scripts/test_preflight_ci_workflow.py -v
+          python scripts/test_preflight_local_dependencies.py -v
