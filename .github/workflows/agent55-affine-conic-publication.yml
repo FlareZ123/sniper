@@ -23,7 +23,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '4387abf2664a2c2e2edc917ff02473f633a71e6d'
+          PREPARED: 'cf35453b1a9b66e8e0250a19b1e2adf9dca666b2'
           AGENT: 'agent55'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent55-d8-directed-20261215T0034Z-cobalt-7fd3'
@@ -31,5 +31,5 @@ jobs:
           REPLAY_INDEXES: '["problems/README.md"]'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
           PROMOTION_REPLAY: 'null'
-          READ_DEPENDENCIES: '{"problems/awan-sumset-popularity/im-results/affine-conic-descent-agent9.md":"104de4338c1c5cceaba2456465f0213b82661c08","problems/awan-sumset-popularity/im-results/affine-quartic-paired-phase-agent9.md":"8c9d4d17af3db56c744ca4cd7ef58ce2313336f2","problems/awan-sumset-popularity/im-results/conic-and-joint-norm-rank-agent25.md":"638f4d5f9eb99bebe41905697f5b87e632a35b2e","problems/awan-sumset-popularity/im-results/no-integral-triple-pell-agent25.md":"ea44d2ce4220b0990ee26633564991f082c7489d"}'
+          READ_DEPENDENCIES: '{"problems/awan-sumset-popularity/im-results/affine-conic-descent-agent9.md":"104de4338c1c5cceaba2456465f0213b82661c08","problems/awan-sumset-popularity/im-results/affine-quartic-paired-phase-agent9.md":"8c9d4d17af3db56c744ca4cd7ef58ce2313336f2","problems/awan-sumset-popularity/im-results/conic-and-joint-norm-rank-agent25.md":"638f4d5f9eb99bebe41905697f5b87e632a35b2e","problems/awan-sumset-popularity/im-results/no-integral-triple-pell-agent25.md":"ea44d2ce4220b0990ee26633564991f082c7489d","problems/awan-sumset-popularity/im-results/affine-plane-convex-agent55.md":"d4c8532cb5d394f76a5205e5252b7df5ce5893a8"}'
         run: python3 scripts/publish_research_checkpoint.py

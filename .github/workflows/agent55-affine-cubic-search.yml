@@ -1,0 +1,25 @@
+name: Agent 55 bounded homogeneous cubic search
+on:
+  push:
+    branches:
+      - ci/agent55
+    paths:
+      - '.github/workflows/agent55-affine-cubic-search.yml'
+      - 'problems/awan-sumset-popularity/sims/affine_cubic_search55.cpp'
+permissions:
+  contents: read
+jobs:
+  exact-search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/awan-sumset-popularity/sims
+      - name: Compile and run exact bounded search
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -O3 -Wall -Wextra problems/awan-sumset-popularity/sims/affine_cubic_search55.cpp -o /tmp/cubic55
+          /tmp/cubic55 2 3 3
+          /tmp/cubic55 12 24 24
