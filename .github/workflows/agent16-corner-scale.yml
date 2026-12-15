@@ -42,3 +42,10 @@ jobs:
           ! grep -E 'sorryAx|uses .sorry.|ofReduceBool|implementedBy' "$RUNNER_TEMP/corner-lean.log"
           grep -F "'shifted_constant' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/corner-lean.log"
           grep -F "'corner_area' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/corner-lean.log"
+      - name: Exact correction coefficient diagnostics
+        run: python3 problems/square-chord-half-area-avoidance/im-results/check-corner-coefficient-agent16.py
+      - name: Strict Lean coefficient identities
+        run: |
+          lean problems/square-chord-half-area-avoidance/im-results/CornerCoefficient16.lean | tee coefficient-axioms.txt
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' coefficient-axioms.txt)" -eq 3
+          ! grep -E 'sorryAx|ofReduceBool|implementedBy|admit' coefficient-axioms.txt
