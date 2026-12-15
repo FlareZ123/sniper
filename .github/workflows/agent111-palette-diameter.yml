@@ -1,0 +1,45 @@
+name: Agent111 all binary-ternary diameter theorem
+on:
+  push:
+    branches: [ci/agent111]
+    paths:
+      - problems/wang-sun-circular-restricted-sumsets/sims/SunPalette111.lean
+      - problems/wang-sun-circular-restricted-sumsets/sims/diameter_palette_agent111.py
+      - .github/workflows/agent111-palette-diameter.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/wang-sun-circular-restricted-sumsets
+      - name: Exact unbounded finite-state obstruction
+        run: python3 problems/wang-sun-circular-restricted-sumsets/sims/diameter_palette_agent111.py
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict proof and kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Checkout $(git rev-parse HEAD)"
+          lean --version
+          cd problems/wang-sun-circular-restricted-sumsets/sims
+          ! grep -nE '\b(sorry|admit|native_decide|axiom)\b' SunPalette111.lean
+          lean --trust=0 -DwarningAsError=true -o SunPalette111.olean SunPalette111.lean | tee "$RUNNER_TEMP/SunPalette111.log"
+          test "$(grep -cE 'does not depend on any axioms|depends on axioms:' "$RUNNER_TEMP/SunPalette111.log")" -eq 10
+          ! grep -iE 'sorryAx|ofReduceBool|implemented_by' "$RUNNER_TEMP/SunPalette111.log"
+          LEAN_PATH="$PWD" leanchecker SunPalette111
