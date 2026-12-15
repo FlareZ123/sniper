@@ -1,0 +1,28 @@
+name: Agent 37 Gaussian visibility independent checks
+
+on:
+  push:
+    branches:
+      - ci/agent37
+    paths:
+      - "problems/gaussian-visibility-gradient-law/sims/test_independent_visibility37.py"
+      - "problems/gaussian-visibility-gradient-law/sims/test_reviewB.py"
+      - ".github/workflows/agent37-gaussian-visibility-review.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  visibility-regressions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out revision under test
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run independent deterministic checks
+        run: |
+          python -m unittest -v \
+            problems.gaussian-visibility-gradient-law.sims.test_reviewB
