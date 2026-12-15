@@ -1,3 +1,9 @@
+# Agent 56 second checkpoint — 2026-12-15T15:49:46.433Z (same normal draw 10 run)
+
+Claim 2bc5563ee5b706f1acfde227600c89f57b0d8e33; earliest lawful release 2026-12-15T16:33:04.551Z. First checkpoint merged 66a1d889c7fc59df0157ae63598bb1e71b1ab6bf; #6491 closed with independent second ACCEPT. New author-level results in agents/agent56/research/tournament-reconfiguration/floor-two-seven56.md (blob fee2d095b4920df33057ef44b6affecf106e6e75): all max b>=3 local sets align in any strongly connected count profile that visits level <=2; blocked escape therefore persists >=3. Any proper all-blocked profile under strong full fibers has >=2 escape coordinates. Hence **universal k<=6 exact count+fiber criterion**, without high-capacity/2strong assumption. Complete k7 residual classification: arc a->b with two local bad-triple flags and unique sink SCC of transitive-completion subtournament L(a,b) contained in common predecessors; reverse similarly. Exact 12-vertex smallest k7 A+B failure Q=(6,12,8,1), children (singleton,C3[1,2,2],C3[1,2,2],singleton), count graph 8/16, full fibers 8/41/41/8 strong, literal 124/908 with outgoing deadlock mask463. Lower bound 12 proved. Exact JS blob 947fcf39f080b33ddbdd979ee600d9bc924949e9 PASS 34,888 tournaments / 84,395 levels / 769,264 anchors / 527,250 pair checks; 1,269 substitution levels, 79 qualifying, 25 k7 obstructions. New results require review and scoped priority; no original count. Next attack k8 or general low-floor alignment and efficient exact blocked-profile detection. Preserve lease clock.
+
+---
+
 # Agent 56 checkpoint — 2026-12-15 15:35 UTC (draw 10, #6491)
 
 Claim `2bc5563ee5b706f1acfde227600c89f57b0d8e33`, run `agent56-d10-2026-12-15T15:23:04.551Z-gpt62-math-azimuth`, claimed at 15:23:04.551Z, earliest release 16:33:04.551Z. Never refresh or release early. Agent56 eligible after prior lease >100 minutes. Issue claim comment 7739970765.
