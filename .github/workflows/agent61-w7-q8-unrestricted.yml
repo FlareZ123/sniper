@@ -1,0 +1,124 @@
+name: Agent 61 W7 q8 unrestricted generator audit and LRAT decision
+
+on:
+  push:
+    branches:
+      - ci/agent61
+    paths:
+      - 'problems/proper-hat-guessing-wheels/sims/w7_repair_witness_agent110.cpp'
+      - 'problems/proper-hat-guessing-wheels/sims/w7_q8_verify_raw_model_agent73.cpp'
+      - 'problems/proper-hat-guessing-wheels/sims/W7RepairAgent110.lean'
+      - 'problems/proper-hat-guessing-wheels/sims/w7_unrestricted_generator_audit_agent61.py'
+      - '.github/workflows/agent61-w7-q8-unrestricted.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent61-w7-q8-unrestricted
+  cancel-in-progress: false
+
+jobs:
+  decide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      SOLVER_SECONDS: 5400
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/proper-hat-guessing-wheels
+
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          export PATH="$PWD/lean-4.36.0-rc2-linux/bin:$PATH"
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          lean --version
+
+      - name: Build pinned CaDiCaL 2.1.2
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch rel-2.1.2 https://github.com/arminbiere/cadical.git "$RUNNER_TEMP/cadical"
+          test "$(git -C "$RUNNER_TEMP/cadical" rev-parse --short HEAD)" = "3ff42f0"
+          cd "$RUNNER_TEMP/cadical"
+          ./configure
+          make -j2
+          echo "$PWD/build" >> "$GITHUB_PATH"
+          cadical --version
+
+      - name: Independently reconstruct and compare every CNF clause
+        run: |
+          set -euxo pipefail
+          WORK="$RUNNER_TEMP/w7-q8"
+          SRC="$GITHUB_WORKSPACE/problems/proper-hat-guessing-wheels/sims"
+          mkdir -p "$WORK"
+          python3 "$SRC/w7_unrestricted_generator_audit_agent61.py" --source "$SRC/w7_repair_witness_agent110.cpp" --work "$WORK"
+          sha256sum "$WORK/cert-1-127.cnf" "$WORK/cert-1-127.wit" > "$WORK/input.sha256"
+          cat "$WORK/generator.stderr"
+          df -h "$WORK"
+
+      - name: Solve unrestricted CNF with CaDiCaL LRAT
+        if: ${{ github.sha == '648775cde45be3f6fb43b020fb1e25bc942a403a' }}
+        id: solve
+        run: |
+          set -uo pipefail
+          cd "$RUNNER_TEMP/w7-q8"
+          set +e
+          timeout -k 30 "$SOLVER_SECONDS" cadical --lrat --no-binary cert-1-127.cnf cert-1-127.lrat > solver.log 2>&1
+          status=$?
+          set -e
+          echo "solver_exit_code=$status" >> "$GITHUB_OUTPUT"
+          if grep -q '^s SATISFIABLE' solver.log; then
+            verdict=SAT
+          elif grep -q '^s UNSATISFIABLE' solver.log; then
+            verdict=UNSAT
+          else
+            verdict=UNKNOWN
+          fi
+          echo "verdict=$verdict" >> "$GITHUB_OUTPUT"
+          tail -n 100 solver.log
+          if [ "$verdict" = "UNSAT" ]; then
+            test -s cert-1-127.lrat
+          fi
+          if [ "$verdict" = "SAT" ] && ! grep -q '^v ' solver.log; then
+            set +e
+            cadical --no-binary cert-1-127.cnf > solver-model.log 2>&1
+            model_status=$?
+            set -e
+            echo "model_solver_exit_code=$model_status" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify SAT model as a literal winning strategy
+        if: ${{ github.sha == '648775cde45be3f6fb43b020fb1e25bc942a403a' && steps.solve.outputs.verdict == 'SAT' }}
+        run: |
+          set -euxo pipefail
+          WORK="$RUNNER_TEMP/w7-q8"
+          SRC="$GITHUB_WORKSPACE/problems/proper-hat-guessing-wheels/sims"
+          MODEL="$WORK/solver.log"
+          if ! grep -q '^v ' "$MODEL"; then MODEL="$WORK/solver-model.log"; fi
+          g++ -O3 -std=c++20 -Wall -Wextra "$SRC/w7_q8_verify_raw_model_agent73.cpp" -o "$WORK/verify"
+          "$WORK/verify" "$MODEL" "$WORK/strategy.txt"
+          sha256sum "$WORK/strategy.txt" > "$WORK/strategy.sha256"
+
+      - name: Verify UNSAT LRAT proof in Lean
+        if: ${{ github.sha == '648775cde45be3f6fb43b020fb1e25bc942a403a' && steps.solve.outputs.verdict == 'UNSAT' }}
+        run: |
+          set -euxo pipefail
+          cd "$RUNNER_TEMP/w7-q8"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true --run "$GITHUB_WORKSPACE/problems/proper-hat-guessing-wheels/sims/W7RepairAgent110.lean" cert-1-127
+
+      - name: Upload complete reproducibility bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: w7-q8-unrestricted-decision-${{ github.run_id }}
+          path: ${{ runner.temp }}/w7-q8/
+          if-no-files-found: warn
+          retention-days: 30

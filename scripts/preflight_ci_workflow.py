@@ -1,0 +1,368 @@
+#!/usr/bin/env python3
+"""Optional local preflight for an independent lease-scoped push workflow.
+
+No checkout, dispatch, repository write, or execution of proposed run steps.
+This checks YAML, the literal expected branch, a known unavailable action,
+and shell syntax for statically identified Bash/POSIX steps. It is not
+GitHub's workflow validator or a guarantee of scheduling or execution.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import shlex
+import subprocess
+import sys
+
+import yaml
+from ci_push_scope import WorkflowLoader, push_config, as_patterns, EXPRESSION, git, resolve_commit
+
+
+LEASE = re.compile(r"agents/(agent[1-9][0-9]*|director|critic|organizer)/\.lease\.json")
+KNOWN_UNAVAILABLE = "leanprover/lean4-action"
+
+
+# Only recognize unambiguous relative paths and a small set of direct interpreter
+# invocations. These are navigation leads, not a shell parser or a dependency
+# closure. Generated files and conditional steps may legitimately be excluded.
+LITERAL_PATH = re.compile(r"[A-Za-z0-9._/-]+")
+DIRECT_PYTHON = re.compile(r"python(?:3(?:\.[0-9]+)?)?")
+PYTHON_FLAGS = {"-u", "-B", "-E", "-I", "-s", "-S", "-O", "-OO", "-q"}
+PYTHON_FLAGS_WITH_VALUE = {"-W", "-X", "--check-hash-based-pycs"}
+PYTHON_FLAGS_WITH_ATTACHED_VALUE = ("-W", "-X")
+
+
+def literal_path(value):
+    return (isinstance(value, str) and LITERAL_PATH.fullmatch(value)
+            and all(part not in ("", ".", "..") for part in value.split("/")))
+
+
+def direct_script_inputs(script):
+    # Skip heredocs, continuations and working-directory changes rather than
+    # interpreting embedded data or paths relative to an uncertain directory.
+    if "<<" in script or "\\\n" in script or re.search(
+            r"\b(?:cd|pushd|popd|source|eval)\b", script):
+        return []
+    found = set()
+    for line in script.splitlines():
+        try:
+            words = shlex.split(line, comments=True, posix=True)
+        except ValueError:
+            continue
+        if not words:
+            continue
+        command, *args = words
+        if DIRECT_PYTHON.fullmatch(command):
+            while args:
+                if args[0] in PYTHON_FLAGS:
+                    args.pop(0)
+                elif args[0] in PYTHON_FLAGS_WITH_VALUE:
+                    # These valid interpreter options consume the following
+                    # token; do not mistake it for the script path.
+                    if len(args) < 2:
+                        return []
+                    args = args[2:]
+                elif any(args[0].startswith(flag) and len(args[0]) > len(flag)
+                         for flag in PYTHON_FLAGS_WITH_ATTACHED_VALUE):
+                    args.pop(0)
+                else:
+                    break
+            suffix = ".py"
+        elif command == "lean":
+            while args and (re.fullmatch(r"--(?:trust|error|timeout|memory)=[A-Za-z0-9_-]+", args[0])
+                            or re.fullmatch(r"-D[A-Za-z0-9_.]+=[A-Za-z0-9_-]+", args[0])):
+                args.pop(0)
+            suffix = ".lean"
+        else:
+            continue
+        if args and args[0] == "--":
+            args.pop(0)
+        if not args:
+            continue
+        path = args[0].removeprefix("./")
+        if literal_path(path) and path.endswith(suffix):
+            found.add(path)
+    return sorted(found)
+
+
+def literal_sparse_roots(steps):
+    # Exact positive, root-anchored non-cone entries only. Arbitrary patterns,
+    # negations, multiple checkouts, another repository and custom checkout
+    # destinations are intentionally unknown, not approximated with fnmatch.
+    checkouts = [(i, s) for i, s in enumerate(steps) if isinstance(s, dict)
+                 and isinstance(s.get("uses"), str)
+                 and s["uses"].startswith("actions/checkout@")]
+    if len(checkouts) != 1:
+        return None
+    i, checkout = checkouts[0]
+    config = checkout.get("with")
+    if ("if" in checkout or not isinstance(config, dict)
+            or any(key in config for key in ("path", "repository"))
+            or config.get("sparse-checkout-cone-mode") != "false"):
+        return None
+    raw = config.get("sparse-checkout")
+    if not isinstance(raw, str):
+        return None
+    roots = [line.strip() for line in raw.splitlines() if line.strip()]
+    if not roots or any(not p.startswith("/") or not literal_path(p[1:].rstrip("/"))
+                        for p in roots):
+        return None
+    return i, [p[1:].rstrip("/") for p in roots]
+
+
+def literal_input_notes(root, job, steps, push, note, where):
+    # Only the default workspace is interpreted. A workflow or job default
+    # working-directory, step-specific directory, or unsupported shell is unknown.
+    for scope in (root, job):
+        defaults = scope.get("defaults")
+        run = defaults.get("run") if isinstance(defaults, dict) else None
+        if isinstance(run, dict) and "working-directory" in run:
+            return
+    sparse = literal_sparse_roots(steps)
+    includes = push.get("paths")
+    excludes = push.get("paths-ignore")
+    if not isinstance(includes, list) or not all(literal_path(p) for p in includes):
+        includes = None
+    if not isinstance(excludes, list) or not all(literal_path(p) for p in excludes):
+        excludes = None
+    runner = job.get("runs-on")
+    fallback = "bash" if isinstance(runner, str) and re.fullmatch(r"(ubuntu|macos)-[A-Za-z0-9.-]+", runner) else None
+    def shell_default(scope, inherited):
+        defaults = scope.get("defaults")
+        run = defaults.get("run") if isinstance(defaults, dict) else None
+        return run.get("shell", inherited) if isinstance(run, dict) else inherited
+    shell = shell_default(job, shell_default(root, fallback))
+    for i, step in enumerate(steps):
+        if (not isinstance(step, dict) or not isinstance(step.get("run"), str)
+                or "working-directory" in step or step.get("shell", shell) not in ("bash", "sh")):
+            continue
+        loc = where + ".steps[" + str(i + 1) + "]"
+        for path in direct_script_inputs(step["run"]):
+            if sparse is not None and i > sparse[0] and not any(
+                    path == p or path.startswith(p + "/") for p in sparse[1]):
+                note(loc, "literal script outside positive root-anchored sparse checkout: " + path
+                     + "; include it if tracked (or explain its generation)")
+            if (includes is not None and path not in includes) or (excludes is not None and path in excludes):
+                note(loc, "literal script outside literal push path coverage: " + path
+                     + "; include it if a tracked replay dependency")
+
+
+# Exact simple one-line guard; not a shell parser. The checkout comparison is
+# advisory because the file could intentionally be generated or transformed.
+GIT_PIN = re.compile(
+    r'''^\s*test\s+"\$\(git hash-object (?:"([^"]+)"|'([^']+)'|([^)\s]+))\)"'''
+    r'''\s*=\s*(?:"([0-9a-f]{40})"|'([0-9a-f]{40})'|([0-9a-f]{40}))\s*$'''
+)
+DOUBLE_ESCAPED_CHECKSUM = re.compile(
+    r"""^\s*printf\s+'%s  %s\\\\n'\s+[^|\n]+\|\s*sha256sum\s+(?:-c|--check)(?:\s|$)"""
+)
+
+
+def literal_git_pin_notes(root, job, steps, revision, report, note, where):
+    # Compare against a tracked revision only for a single ordinary checkout of
+    # the current repository. Explicit checkout refs and custom directories
+    # are not inferred. No proposed shell commands are executed.
+    if revision is None:
+        return
+    checkouts = [(i, s) for i, s in enumerate(steps) if isinstance(s, dict)
+                 and isinstance(s.get("uses"), str)
+                 and s["uses"].startswith("actions/checkout@")]
+    if len(checkouts) != 1:
+        return
+    checkout_index, checkout = checkouts[0]
+    config = checkout.get("with", {})
+    if ("if" in checkout or not isinstance(config, dict)
+            or any(k in config for k in ("ref", "repository", "path"))):
+        return
+    for scope in (root, job):
+        defaults = scope.get("defaults")
+        run = defaults.get("run") if isinstance(defaults, dict) else None
+        if isinstance(run, dict) and "working-directory" in run:
+            return
+
+    runner = job.get("runs-on")
+    shell = "bash" if isinstance(runner, str) and re.fullmatch(r"(ubuntu|macos)-[A-Za-z0-9.-]+", runner) else None
+    for scope in (root, job):
+        defaults = scope.get("defaults")
+        run = defaults.get("run") if isinstance(defaults, dict) else None
+        if isinstance(run, dict):
+            shell = run.get("shell", shell)
+
+    for i, step in enumerate(steps):
+        if (i <= checkout_index or not isinstance(step, dict)
+                or not isinstance(step.get("run"), str) or "working-directory" in step
+                or step.get("shell", shell) not in ("bash", "sh")):
+            continue
+        script = step["run"]
+        # Exclude embedded scripts and uncertain intra-step working directories.
+        if "<<" in script or "\\\n" in script or re.search(
+                r"\b(?:cd|pushd|popd|source|eval)\b", script):
+            continue
+        loc = where + ".steps[" + str(i + 1) + "]"
+        for line in script.splitlines():
+            match = GIT_PIN.fullmatch(line)
+            if not match:
+                continue
+            path = next(x for x in match.groups()[:3] if x is not None).removeprefix("./")
+            expected = next(x for x in match.groups()[3:] if x is not None)
+            if not literal_path(path):
+                continue
+            if len(report["git_pin_checks"]) >= 64:
+                note(loc, "literal Git pin audit capped at 64 checks")
+                return
+            raw = git("ls-tree", "-z", revision, "--", path)
+            actual = None
+            if raw:
+                entries = raw.rstrip(b"\0").split(b"\0")
+                if len(entries) == 1:
+                    metadata, name = entries[0].split(b"\t", 1)
+                    mode, kind, oid = metadata.decode("ascii").split()
+                    if (mode in ("100644", "100755") and kind == "blob"
+                            and name.decode("utf-8") == path):
+                        actual = oid
+            status = "match" if actual == expected else "missing" if actual is None else "mismatch"
+            report["git_pin_checks"].append({"where": loc, "path": path, "expected": expected,
+                                             "tracked": actual, "status": status})
+            if status != "match":
+                note(loc, "literal Git pin " + status + ": " + path
+                     + "; expected " + expected + ", tracked " + str(actual)
+                     + " at " + revision + "; reconcile the input, do not relax the pin")
+
+
+def preflight(source, lease_path, revision=None):
+    match = LEASE.fullmatch(lease_path)
+    if not match:
+        raise ValueError("expected canonical agents/<identity>/.lease.json")
+    branch = "ci/" + match.group(1)
+    report = {"expected_branch": branch, "errors": [], "notes": [],
+              "shell_checked": 0, "shell_skipped": 0}
+    if revision is not None:
+        revision = resolve_commit(revision)
+        report["revision"] = revision
+        report["git_pin_checks"] = []
+    errors, notes = report["errors"], report["notes"]
+
+    def error(where, message):
+        errors.append({"where": where, "message": message})
+
+    def note(where, message):
+        notes.append({"where": where, "message": message})
+
+    if len(source) > 500 * 1024:
+        error("workflow", "workflow exceeds 500 KiB")
+        return report
+    try:
+        root = yaml.load(source.decode("utf-8"), Loader=WorkflowLoader)
+        if not isinstance(root, dict):
+            raise ValueError("workflow root is not a mapping")
+        enabled, push = push_config(root.get("on"))
+        if not enabled or not isinstance(push, dict):
+            raise ValueError("expected on.push mapping with an explicit lease branch")
+        if "branches-ignore" in push or as_patterns(push.get("branches")) != [branch]:
+            raise ValueError("expected exactly one literal push branch: " + branch)
+        if "paths" in push and "paths-ignore" in push:
+            raise ValueError("paths and paths-ignore are mutually exclusive")
+        for key in ("paths", "paths-ignore"):
+            if key in push:
+                as_patterns(push[key])
+        if "paths" not in push and "paths-ignore" not in push:
+            note("on.push", "unfiltered branch push; use complete dependency paths for bounded tests")
+    except (ValueError, UnicodeError, yaml.YAMLError) as exc:
+        error("workflow", str(exc))
+        return report
+
+    def default_shell(scope, inherited=None):
+        defaults = scope.get("defaults")
+        run = defaults.get("run") if isinstance(defaults, dict) else None
+        return run.get("shell", inherited) if isinstance(run, dict) else inherited
+
+    def shell_check(script, shell, where):
+        # Expressions are expanded by Actions before Bash parses the script.
+        # Substitute a syntactically neutral token, not a guessed runtime value.
+        # No shell code is executed; dynamic shell/runner and custom templates skip.
+        if shell not in ("bash", "sh"):
+            report["shell_skipped"] += 1
+            note(where, "shell syntax not checked: dynamic, custom or unsupported shell")
+            return
+        exe = shutil.which(shell)
+        if not exe:
+            report["shell_skipped"] += 1
+            note(where, "shell syntax not checked: " + shell + " not installed")
+            return
+        normalized = EXPRESSION.sub("0", script)
+        report["shell_checked"] += 1
+        try:
+            args = [exe, "--noprofile", "--norc", "-n"] if shell == "bash" else [exe, "-n"]
+            checked = subprocess.run(args, input=normalized, text=True,
+                                     capture_output=True, timeout=5,
+                                     env={"PATH": os.defpath, "LC_ALL": "C"})
+        except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
+            error(where, "shell syntax checker failed: " + str(exc))
+            return
+        if checked.returncode or checked.stderr.strip():
+            error(where, "static " + shell + " syntax: " + checked.stderr.strip()[:1200])
+
+    jobs = root.get("jobs")
+    if not isinstance(jobs, dict) or not jobs:
+        error("jobs", "expected a nonempty job mapping")
+        return report
+    for job_id, job in jobs.items():
+        where = "jobs." + job_id
+        if not isinstance(job, dict):
+            error(where, "job is not a mapping")
+            continue
+        if "uses" in job:  # reusable workflow call, no local run steps
+            note(where, "reusable workflow body not inspected")
+            continue
+        steps = job.get("steps")
+        if not isinstance(steps, list) or not steps:
+            error(where, "expected a nonempty steps list")
+            continue
+        literal_input_notes(root, job, steps, push, note, where)
+        literal_git_pin_notes(root, job, steps, revision, report, note, where)
+        runner = job.get("runs-on")
+        # Only infer the default shell for explicit GitHub-hosted Unix labels.
+        fallback = ("bash" if isinstance(runner, str) and
+                    re.fullmatch(r"(ubuntu|macos)-[A-Za-z0-9.-]+", runner) else None)
+        shell = default_shell(job, default_shell(root, fallback))
+        for index, step in enumerate(steps, 1):
+            loc = where + ".steps[" + str(index) + "]"
+            if not isinstance(step, dict):
+                error(loc, "step is not a mapping")
+                continue
+            uses = step.get("uses")
+            if isinstance(uses, str) and uses.split("@", 1)[0].lower() == KNOWN_UNAVAILABLE:
+                error(loc, "known unavailable leanprover/lean4-action; use the tracked "
+                           "./.github/actions/setup-pinned-lean on Linux x64")
+            if "run" in step:
+                if not isinstance(step["run"], str):
+                    error(loc, "run must be a scalar shell script")
+                else:
+                    step_shell = step.get("shell", shell)
+                    shell_check(step["run"], step_shell, loc)
+                    if step_shell in ("bash", "sh") and "<<" not in step["run"]:
+                        for line in step["run"].splitlines():
+                            if DOUBLE_ESCAPED_CHECKSUM.match(line):
+                                note(loc, "checksum printf contains doubled backslash before n; "
+                                     "use a single backslash-n in the shell format or the pinned Lean action")
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lease-path", required=True, help="canonical claimed lease path; syntax only")
+    parser.add_argument("--revision", help="optional tracked commit for literal Git hash-object pin comparison")
+    parser.add_argument("workflow", type=Path, help="proposed local workflow YAML")
+    args = parser.parse_args()
+    try:
+        report = preflight(args.workflow.read_bytes(), args.lease_path, args.revision)
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+        parser.exit(2, str(exc) + "\n")
+    print(json.dumps(report, indent=2))
+    return 1 if report["errors"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

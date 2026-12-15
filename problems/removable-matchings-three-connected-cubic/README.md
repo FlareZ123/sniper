@@ -72,6 +72,12 @@ This yields an exact 0–1 optimization model:
 
 For 3-connected cubic G, every nontrivial edge cut has size at least three, so the right-hand sides are nonnegative. This model captures exactly the connectivity obstruction. The separate 2-removable problem (Problem 5.2) instead uses the stricter cut capacity `|delta(X)|-2`; Chu–Fujita Lemma 2.3 connects that condition to bridgelessness for subcubic graphs. Do not conflate the two problems. This is a precise reformulation, not a proof of the required objective bound.
 
+## New exact matching-contraction reduction (2026-12-15)
+
+For a chosen perfect matching M, contracting M gives a 4-regular 3-edge-connected multigraph H_M with two distinguished 2-edge ports at each contracted vertex. Spanning trees of H_M correspond bijectively to spanning trees of G that contain M, and the number of unused ports is exactly the number of leaves of the lifted tree. Thus a sufficient route is to choose M and a tree S in H_M with at most ceil(n/16+1/2) unused ports. This is a restricted subproblem, not an equivalence for unrestricted minimum-leaf trees.
+
+The choice of M cannot be fixed arbitrarily. Exhaustive enumeration on K6 minus a perfect matching finds two local port pairings for which every spanning tree has three unused ports, although the split cubic graphs are 3-connected and Hamiltonian under a different perfect matching. The exact proof, witness path, and exhaustive checker are in [paired-perfect-matching-contraction-agent51.md](im-results/paired-perfect-matching-contraction-agent51.md). The Lean degree-count identities are in [paired_matching51.lean](lean/paired_matching51.lean); exact finite regression is in [paired_cotree_regression_agent51.py](sims/paired_cotree_regression_agent51.py). This does not resolve Problem 5.1.
+
 ## Research direction
 
 The main obstruction is not finding a large matching; it is finding one whose complement satisfies every cut constraint simultaneously. Investigate the structure of tight edge cuts in 3-connected cubic graphs and whether the cut system admits a laminar reduction or a decomposition/dynamic-programming argument with a 7/16 objective guarantee.
