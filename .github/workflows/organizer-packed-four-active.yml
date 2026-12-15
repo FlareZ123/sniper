@@ -1,0 +1,67 @@
+name: Organizer packed four-active coefficient kernel replay
+on:
+  push:
+    branches: [ci/organizer]
+    paths:
+      - '.github/workflows/organizer-packed-four-active.yml'
+      - 'problems/multinomial-top-k-increment-monotonicity/sims/PackedFourActive.lean'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/multinomial-top-k-increment-monotonicity/sims/PackedFourActive.lean
+            /.github/actions/setup-pinned-lean/
+          sparse-checkout-cone-mode: false
+      - name: Verify exact inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/multinomial-top-k-increment-monotonicity/sims/PackedFourActive.lean')" = c736ce6d084ccd5fd04b7bb04f6ebfe164653c5c
+          test "$(git hash-object '.github/actions/setup-pinned-lean/action.yml')" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean compilation, separate kernel replay and axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d "$RUNNER_TEMP/packed-four-active.XXXXXXXX")"
+          cp 'problems/multinomial-top-k-increment-monotonicity/sims/PackedFourActive.lean' "$work/PackedFourActive.lean"
+          cd "$work"
+          lean --version
+          sha256sum PackedFourActive.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o PackedFourActive.olean PackedFourActive.lean
+          export LEAN_PATH=.
+          leanchecker PackedFourActive
+          names='table_complete counts negatives majorizers orbit_sizes left_bound right_bound packed_identity digit_step digit_lists_unique difference1 difference2 difference1_nonneg difference2_nonneg'
+          {
+            echo 'import PackedFourActive'
+            for name in $names; do
+              printf '#print axioms PackedFourActive.%s\n' "$name"
+            done
+          } > Audit.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true Audit.lean | tee axioms.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          no_axioms = {'table_complete', 'negatives', 'majorizers', 'orbit_sizes'}
+          standard = {'propext', 'Classical.choice', 'Quot.sound'}
+          expected = {name: standard for name in 'counts left_bound right_bound packed_identity digit_lists_unique difference1 difference2 difference1_nonneg difference2_nonneg'.split()}
+          expected.update({name: set() for name in no_axioms})
+          expected['digit_step'] = {'propext'}
+          observed = {}
+          for line in Path('axioms.txt').read_text().splitlines():
+              m = re.fullmatch(r"'PackedFourActive\.([a-zA-Z0-9_]+)' (does not depend on any axioms|depends on axioms: \[(.*)\])", line)
+              assert m is not None, line
+              name = m.group(1)
+              assert name not in observed, name
+              observed[name] = set(m.group(3).split(', ')) if m.group(3) else set()
+          assert observed == expected, (observed, expected)
+          print('PASS: all 14 named theorems, exact packed equality, kernel replay and axiom audit')
+          PY
