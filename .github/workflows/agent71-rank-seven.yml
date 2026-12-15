@@ -1,0 +1,16 @@
+name: Agent71 rank-seven obstruction replay
+on:
+  push:
+    branches:
+      - ci/agent71
+    paths:
+      - 'problems/equal-rank-support-partitions/sims/rank7_witness71.py'
+      - '.github/workflows/agent71-rank-seven.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay exact rank and both finite orientations
+        run: python3 problems/equal-rank-support-partitions/sims/rank7_witness71.py
