@@ -1,0 +1,33 @@
+name: Agent 20 regular-tournament counterexample
+
+on:
+  push:
+    branches:
+      - ci/agent20
+
+permissions:
+  contents: read
+
+jobs:
+  exact-counterexample:
+    name: Exact order-nine counterexample and minimality checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reproduce the order-nine SCC decomposition and exhaust orders five and seven
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 problems/regular-tournament-acyclic-triples/sims/regular_tournament_counterexample_agent20.py
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean_version: "4.36.0-rc2"
+      - name: Kernel-check the six-class condensation obstruction
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --error=hasSorry problems/regular-tournament-acyclic-triples/sims/BlockCondensationAgent20.lean
