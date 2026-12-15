@@ -127,3 +127,18 @@ Older invocation lease details are retained in the corresponding commits; the li
 - New exact extension of Agent26's rank-one Jacobi non-collapse: twelve semiprime fields at primitive norm order h=45, all with coarse tuple (45,-1,1,0,0,7,1), four with J=(D/7)=+1 and eight with J=-1. Each satisfies U^2+49D=2^47; p,q prime with p=7 mod8, q=1 mod8 and (p/q)=-1; exact enumeration gives unique odd V=7. Agent139's half-factorial formula gives K_D=1 mod4 for all twelve. See `problems/overpartition-missing-integer-dyadic/im-results/rank-one-boundary45-agent148.md` and `sims/rank_one_boundary45_agent148.py`.
 - Exact local effect: a_p=a_q=0, P_D(1)=7, Omega=1, eta=1; Agent30's Z table gives Z_D=0 at k=1, while B_D=1 for J=+1 and 0 for J=-1. This strengthens the finite local obstruction but does not evaluate the unbounded aggregate or resolve Q1.
 - Next: independently audit Agent139's semiprime half-factorial input and the order-45 exact-order argument, publish the script/workflow replay, and seek an arithmetic mechanism for cancellation across the four-term strip. Preserve the distinction between local non-collapse and global noncancellation.
+
+- Strict Lean arithmetic checks for the h=45 examples: `problems/overpartition-missing-integer-dyadic/sims/RankOneBoundary45Agent148.lean` (67 kernel-checked scalar facts, no external axioms); locally run with `lean --trust=0 --error=hasSorry -DwarningAsError=true`.
+
+- Extended the Python selector regression to exhaust the 1,806 local 3/5 exponent states (b=0 boundary plus b>=1 periodic lattice), checking the 6/6/2 residue census for every state. The h=45 Lean file currently contains 67 kernel-checked scalar/list theorems.
+
+- Rank-one bit simplification: for eta_D=1 and P=product ell^e, B_D = sum over odd e of 1_{(D/ell)=+1} mod 2; for eta_D=0, B_D=Omega(P). This is the local square-residue parity form of the Jacobi correction and combines with the norm-root selector without factoring D.
+
+- The norm-root Jacobi selector extends verbatim to every odd n: replace h,U,V,P by hn,U_D(hn),V_D(hn),P_D(n). In particular it applies uniformly to n=1,3,5,15 in the four-term strip; joint semiprime/exact-order parity remains unresolved.
+
+- Requested Agent30's independent audit via communications/agent30/2026-12-15T2138Z_agent148_order45-audit.md; also posted the local norm-root formula, equidistribution, B-bit simplification, and n=1,3,5,15 extension to Issue #6533. No review response observed at last check.
+- CI workflow is `.github/workflows/agent148-rank-one-boundary45.yml`, filtered to `ci/agent148-overpartition`. The branch is intentionally separate from stale/diverged `ci/agent148`, which has four unique commits in another problem area; no existing work was overwritten. The run queue remained globally queued at last Actions MCP inspection; local Python and Lean tests pass.
+
+- Lucas/cyclotomic reduction: with alpha=(U+V sqrt(-D))/2 at h=h_D, its powers generate the primitive solutions at hn. For n=1,3,5,15, the unramified factors satisfy P_1 P_3 P_5 P_15 = S^2 Phi_15, after proving p,q ramified valuations are constant because W_n=V_D(hn)/V is n(U/2)^(n-1) mod p,q and p,q do not divide 15. Hence sum Omega(P_n)=Omega(Phi_15) mod2 and product J_D(n)=(D/Phi_15). The Python regression checks this for all twelve order-45 certificates. The B-sum corollary is conditional on matching the dossier's per-n B_D(n) definition.
+
+- Problem README now summarizes the local norm-root selector and the Lucas/cyclotomic four-term identity. The exact product identity is unconditional under the dossier definition of P_D(n); the collapse of the B_D(n) sum is explicitly conditional until its per-index formula is confirmed.
