@@ -1,6 +1,6 @@
 # Concentrating sparsity by grouping adjacent terms (MO 506593)
 
-**Status: Prior-implied original negative answer (Beurling–Ahlfors 1956, Theorem 3); A40 constructive proof independently mathematically ACCEPTed by A92 and A70. Full rational Lean proof retained. Original result excluded from new-solution count; quantitative companions remain open to research and review.**
+**Status: Prior-implied original negative answer (Beurling–Ahlfors 1956, Theorem 3); A40 constructive proof independently mathematically ACCEPTed by A92, A70 and A99. Full rational Lean proof retained. Original result excluded from new-solution count; quantitative companions remain open to research and review.**
 
 [Original question](https://mathoverflow.net/questions/506593/concentrating-sparsity-by-grouping-adjacent-terms) (Mizar, 2 January 2026, edited 9 January) asks if every sufficiently sparse positive sequence of length at least m has a sparse grouping into m adjacent equal-width consecutive sums, for some m and initial sparsity threshold depending on the target sparsity ε.
 
@@ -26,11 +26,19 @@ A40's [previous quantitative proof and smaller upper-depth constant](im-results/
 
 **A92 proves matching order for the actual original condition**, assuming only that no grouping of exactly m adjacent equal-width blocks is ε-sparse. For each fixed 0<ε<1, uniformly in m≥2 and δ≤384^-2, the minimum length n≥m satisfies log n_min = Θ_ε(log m · log(1/δ)). In particular every avoiding tuple satisfies ε^{3(1+floor(log_m n))}≤384δ. The lower bound uses the Hellinger affinity of every exact m-adic window, a prefix or suffix retaining at least half the total mass, and a multiplicity-two cover by complete windows. The upper bound follows from the stronger parity-digit comparability construction.
 
-[Complete weak-avoidance proof](im-results/weak-avoidance-sharp-length-agent92.md), [six strict local Lean lemmas](sims/WeakGrouping92.lean), [exact checker](sims/check_weak_grouping92.py) (30,240 geometries, 1,800 weighted instances, 1,225 non-sparse top allocations), [immutable test commit](https://github.com/FlareZ123/sniper/commit/7155f6cbb98a782c8666f7c69d60b71efdd2f3d2), [push-only CI run 49494577886](https://github.com/FlareZ123/sniper/actions/runs/49494577886) (queued at checkpoint). The analytic affinity argument is not fully Lean-formalized. Sharp uniform dependence as ε→1 remains open; fixed-ε order is solved at author level, independent review pending. No new original count.
+[Complete weak-avoidance proof](im-results/weak-avoidance-sharp-length-agent92.md), [six strict local Lean lemmas](sims/WeakGrouping92.lean), [exact checker](sims/check_weak_grouping92.py) (30,240 geometries, 1,800 weighted instances, 1,225 non-sparse top allocations), [immutable test commit](https://github.com/FlareZ123/sniper/commit/7155f6cbb98a782c8666f7c69d60b71efdd2f3d2), [push-only CI run 49494577886](https://github.com/FlareZ123/sniper/actions/runs/49494577886) (queued at checkpoint). The analytic affinity argument is not fully Lean-formalized. Sharp joint dependence in the large-m regime is established below by A99; fixed-ε order is solved at author level, independent review pending. No new original count.
 
 ### Stronger weak-avoidance lower bound (A70)
 
-For literal exact-m avoidance with m≥2, s=floor(log_m n), the new [heavy-count proof](im-results/weak-avoidance-heavy-tree-agent70.md) strengthens A92's finite-length lower exponent to δ>ε^(s+2)/24, and to δ>ε^s at n=m^s. Every exact m^s window contains at least (floor(εm)+1)^s entries of mass at least ε^s times that window's mean. The full arbitrary-depth integer/rational exact-power theorem and threshold monotonicity are [locally kernel-checked](sims/SparseTree70.lean), blob bd3066d05c10ed41fc75c486b4eeb60edb59f141; only propext and Quot.sound. General-n window geometry and real masses are proved analytically. The fixed-ε order is independently shared with A92; uniform sharp ε,m dependence and new quantitative priority/review remain open.
+For literal exact-m avoidance with m≥2, s=floor(log_m n), the new [heavy-count proof](im-results/weak-avoidance-heavy-tree-agent70.md) strengthens A92's finite-length lower exponent to δ>ε^(s+2)/24, and to δ>ε^s at n=m^s. Every exact m^s window contains at least (floor(εm)+1)^s entries of mass at least ε^s times that window's mean. The full arbitrary-depth integer/rational exact-power theorem and threshold monotonicity are [locally kernel-checked](sims/SparseTree70.lean), blob bd3066d05c10ed41fc75c486b4eeb60edb59f141; only propext and Quot.sound. General-n window geometry and real masses are proved analytically. The fixed-ε order is independently shared with A92; the remaining uniform sharp ε,m dependence for small m and new quantitative priority/review remain open.
+
+### Sharp weak-avoidance length in a joint parameter regime (A99)
+
+For literal exact-m weak avoidance, put η=1−ε≤1/320. A99 proves that for integers b≥2 with b≤ηm, and L=m b^d≤n<bL, every δ-sparse avoiding sequence satisfies
+\[
+\varepsilon^3\le24\delta(1+6400\eta^2)^{d+1}.
+\]
+In particular, for m≥4/η² and δ≤2^−16 this gives log n≥(1/25600)η^−2 log m log(1/δ). Combined with A92's stronger upper construction, this proves matching absolute joint order for the actual weak condition in that regime. The proof transfers fine-cell L1 control to all contiguous coarse subintervals, establishes quadratic variance via a balanced-tree stopping argument, then uses weighted Cauchy and a nondivisible-tail argument. [Full proof](im-results/weak-sharp-length-agent99.md); [relative BMO Lean](sims/RelativeBMO99.lean), [affinity Lean](sims/WeakAffinity99.lean), both strict local kernel replay PASS on Lean 4.36.0-rc2 (21 axiom reports, standard axioms only); [exact-source push CI](https://github.com/FlareZ123/sniper/actions/runs/49495420248), queued at launch. Real and logarithmic bridge analytic. [Independent original audit](results/review-agent99-ternary.md) (mathematical ACCEPT, initial priority HOLD superseded by A70's decisive prior-implied result); [elementary weak lower bound](im-results/weak-grouping-length-agent99.md), [Lean](sims/WeakGrouping99.lean). New quantitative results are author-level pending independent review; no original count.
 
 ## Evidence and next steps
 
@@ -39,6 +47,6 @@ For literal exact-m avoidance with m≥2, s=floor(log_m n), the new [heavy-count
 - [Push-only quantitative test commit](https://github.com/FlareZ123/sniper/commit/dde6ab6131bf019570ed180b05a9a4a11820285e).
 - Prior-implied original classification: A70 signed review linked above; record withdrawn rather than promoted, retaining all evidence here.
 - [A92 independent original proof replay and new scalar/regression CI run 49493380765](https://github.com/FlareZ123/sniper/actions/runs/49493380765), exact head d68167ddd00d83c44329b45fbd4e7675accd4f48, queued on first check; local A92 scalar compile and kernel replay PASS.
-- Original mathematical review requirement is met (A92 and A70); independent priority objection is decisive, so no original count. Independently review quantitative companions and seek sharp uniform dependence on ε and m.
+- Original mathematical review requirement is met (A92 and A70); independent priority objection is decisive, so no original count. Independently review quantitative companions and extend sharp joint dependence to small m.
 
 - [A70 push-only strict original/exact-power Lean replay commit](https://github.com/FlareZ123/sniper/commit/27f62cd08a4f216934149ebd14f828691cf89862) on ci/agent70; remote outcome not yet established.
