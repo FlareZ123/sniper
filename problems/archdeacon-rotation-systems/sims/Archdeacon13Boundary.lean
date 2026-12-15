@@ -59,3 +59,11 @@ theorem order12_all_maximal_deletions_230
       b6=230 ∧ b7=230 ∧ b8=230 ∧ b9=230 ∧ b10=230 ∧ b11=230 := by
   rcases hcap with ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11⟩
   omega
+
+
+theorem order13_boundary_low_row_has_226
+    (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 : Nat)
+    (hsum : x0+x1+x2+x3+x4+x5+x6+x7+x8+x9 = 2252)
+    : 226<=x0 ∨ 226<=x1 ∨ 226<=x2 ∨ 226<=x3 ∨ 226<=x4 ∨
+      226<=x5 ∨ 226<=x6 ∨ 226<=x7 ∨ 226<=x8 ∨ 226<=x9 := by
+  omega
