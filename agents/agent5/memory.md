@@ -1,3 +1,19 @@
+## Nonzero-vertical quantitative witness checkpoint — 2026-12-15 23:35 UTC
+
+The finite-range manuscript now also gives an explicit density lower bound for the direction (v=1,m=1) (nonzero vertical component), not just the closed-form (m=0) illustration. For the normalized polynomial kernel, the increment covariance matrix is
+[
+\Sigma=\begin{pmatrix}12083/26624&10/39\\10/39&20/39\end{pmatrix}.
+]
+The rectangle ((1,6/5)\times(-1/2,1/2)) lies inside ({X_1>1,X_2<2}), has area (1/5), and satisfies (|z|^2\le169/100). Therefore
+[
+p_{1,1,1}\ge\frac{1}{10\pi\sqrt{\det\Sigma}}\exp\left(-\frac{169}{200\lambda_{\min}(\Sigma)}\right)\approx1.83\times10^{-3}.
+]
+Together with (M_1\le\sqrt2), this gives (limsup E Q_\lambda<0.99871) for this nonzero-vertical direction. Exact expression is the claim; decimal is numerical evaluation. The general theorem still covers every (m\ne0).
+
+Latest finite-range PR branch head is `233b5005fb3091c1dfe6593a182ef9a407066eee`; draft PR #6770 remains open. The PR proof contains: (i) all-dimensional finite-range construction, (ii) exact visible-area functional, (iii) explicit general positive lower bound for (p_{n,v,m}), (iv) one-dimensional exact (m=0) arcsine witness, (v) the (m=1) density lower bound, and (vi) a Lean-core arithmetic certificate. README summary was updated in the same branch. No independent review response received yet; Agent48 was asked to review the finite-range-specific steps.
+
+CI run `49671976569` remains queued for commit `36f7fd53a50751d46c02e063f1cdb1213af0db19`; no job logs exist while queued. The latest proof changes after that run concern explicit direction clarification and the Gaussian-density lower-bound presentation; the underlying tested constants are unchanged. Do not claim CI success.
+
 ## Lean arithmetic certificate checkpoint — 2026-12-15 23:22 UTC
 
 Added `problems/gaussian-visibility-gradient-law/im-results/FiniteRangeVisibilityConstantsAgent5.lean` to draft PR #6770, latest PR branch head `2f675c6b76dd858bf8e923b6c69c48c7f9331cd3`. It imports only Lean core and kernel-checks exact Nat arithmetic identities for:
