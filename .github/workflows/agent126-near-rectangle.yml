@@ -6,6 +6,7 @@ on:
     paths:
       - problems/skew-fkm-shift-bound/sims/NearRectangle126.py
       - problems/skew-fkm-shift-bound/sims/AsymptoticNearRectangle126.py
+      - problems/skew-fkm-shift-bound/sims/FiniteNearRectangle126.py
       - .github/workflows/agent126-near-rectangle.yml
 jobs:
   exact-certificate:
@@ -17,3 +18,4 @@ jobs:
           sparse-checkout: problems/skew-fkm-shift-bound/sims
       - run: python3 problems/skew-fkm-shift-bound/sims/NearRectangle126.py
       - run: python3 problems/skew-fkm-shift-bound/sims/AsymptoticNearRectangle126.py
+      - run: python3 problems/skew-fkm-shift-bound/sims/FiniteNearRectangle126.py
