@@ -1,0 +1,51 @@
+name: Agent21 run-front exact-age quotient gate
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - 'problems/metered-permutation-invariance/sims/runfront_companded_agent21.cpp'
+      - '.github/workflows/agent21-metered-runfront.yml'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Companded raw signed rows and independent semantic-class oracle
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -O3 -march=native -fopenmp -DORACLE problems/metered-permutation-invariance/sims/runfront_companded_agent21.cpp -o /tmp/runfront21_oracle
+          export OMP_NUM_THREADS=2
+          for sign in 1 -1; do
+            /tmp/runfront21_oracle 7 4 5 1 1 1 5 1 0 "$sign" 0 1 1
+            /tmp/runfront21_oracle 7 4 7 0 0 1 7 0 1 "$sign" 0 1 1
+            /tmp/runfront21_oracle 8 5 5 2 0 2 5 2 1 "$sign" 0 1 1
+            /tmp/runfront21_oracle 8 5 6 1 2 1 6 1 1 "$sign" 0 1 1
+            /tmp/runfront21_oracle 6 4 4 0 0 0 0 0 0 "$sign" 0 1 1
+            /tmp/runfront21_oracle 6 4 6 0 2 2 6 0 0 "$sign" 0 1 1
+            /tmp/runfront21_oracle 7 4 5 4 0 0 0 0 0 "$sign" 0 1 1
+          done
+  small-rate:
+    needs: oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare prefix and non-prefix boards in the small exact model
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -O3 -march=native -fopenmp problems/metered-permutation-invariance/sims/runfront_companded_agent21.cpp -o /tmp/runfront21
+          export OMP_NUM_THREADS=2
+          for sign in 1 -1; do
+            /tmp/runfront21 9 4 6 1 0 0 0 2 0 "$sign" 0 1 50 | tee /tmp/prefix_$sign.log
+            /tmp/runfront21 9 4 6 1 0 1 4 2 0 "$sign" 0 1 50 | tee /tmp/runfront_$sign.log
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: small-rate-traces
+          path: /tmp/*_*.log
