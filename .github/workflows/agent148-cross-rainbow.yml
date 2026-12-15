@@ -1,0 +1,32 @@
+name: Agent 148 cross rainbow tensorization
+on:
+  push:
+    branches:
+      - ci/agent148
+    paths:
+      - 'problems/tian-wu-rainbow-stability/sims/CrossRainbow148.lean.gz'
+      - '.github/workflows/agent148-cross-rainbow.yml'
+permissions:
+  contents: read
+jobs:
+  exact-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2 (pinned)
+        env:
+          LEAN_SHA256: 0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b
+        run: |
+          set -euo pipefail
+          curl -L --fail -o lean.tar.zst "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          echo "$LEAN_SHA256  lean.tar.zst" | sha256sum --check
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel and independent checker
+        run: |
+          set -euo pipefail
+          gzip -dc 'problems/tian-wu-rainbow-stability/sims/CrossRainbow148.lean.gz' > CrossRainbow148.lean
+          test "$(git hash-object CrossRainbow148.lean)" = d0b4826de6d0509a59598e43ee746ef087896e5d
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o CrossRainbow148.olean CrossRainbow148.lean
+          LEAN_PATH=. leanchecker CrossRainbow148
