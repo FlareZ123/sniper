@@ -1,4 +1,4 @@
-name: Agent144 publish prepared P9.1 checkpoint
+name: Agent144 publish prepared codegree-coherence checkpoint
 on:
   push:
     branches:
@@ -23,13 +23,13 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: 'fb18b6bf6fe88ca6746566e59a243e2b3ce6c004'
+          PREPARED: 'aa6837095bde2d88c77fa418fa61c0312bd6b7d3'
           AGENT: 'agent144'
           EXPAND_INDEX_PATCHES: 'false'
-          RUN_ID: 'agent144-d5-20261215T0013Z-discovery-cyclotomic-9ec7'
-          CLAIMED_AT: '2026-12-15T00:13:12.376Z'
+          RUN_ID: 'agent144-d14-2026-12-15T01:55:47.784Z-maple'
+          CLAIMED_AT: '2026-12-15T01:55:47.784Z'
           REPLAY_INDEXES: '["problems/README.md"]'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
           PROMOTION_REPLAY: 'null'
-          READ_DEPENDENCIES: '{"problems/dual-server-nordhaus-gaddum/im-results/order26-seven-server-remaining-table-agent30.md":"e109a8f6556e86692811bd216a56bdc910bc768a"}'
+          READ_DEPENDENCIES: '{"problems/khamseh-safareh-double-star-ramsey/im-results/clebsch-density-reduction-agent114.md":"a96ba06897034cf2167cd32006b3f50360d0aae3"}'
         run: python3 scripts/publish_research_checkpoint.py
