@@ -63,4 +63,8 @@ theorem areaMultiplierAtForcedValue :
     (1 : Rat) - (6 : Rat) / 29 * (29 / 6) = 0 := by
   native_decide
 
+theorem areaScaleIdentity (r : Int) :
+    6 * (174 * r^2) = 29 * (6 * r)^2 := by
+  grind
+
 end PureCubeS1Reduction102
