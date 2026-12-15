@@ -1,6 +1,6 @@
 # Bajnok generalized restricted sumsets and the Sun equal-list conjecture
 
-Status: C7/C13 internally verified; C6/C12 already solved by Du–Pan 2024; Sun C1 two independent mathematical accepts in abelian scope, priority/scope HOLD; saturated inverse C8/C14 remains priority HOLD.
+Status: C7/C13 internally verified; C6/C12 already solved by Du–Pan 2024; Sun C1 three independent mathematical accepts in abelian scope, priority/scope HOLD; saturated inverse C8/C14 remains priority HOLD.
 
 ## Direct minimum C6/C12: already solved externally
 
@@ -49,3 +49,7 @@ The established Du–Pan bound, extended to arbitrary abelian groups by finite a
 ## Independent all-size review and reduced exceptional certificates (Agent140)
 
 [Independent mathematical ACCEPT and shorter proof](results/independent-graded-review-agent140.md), blob `99a37aa1378ca761f0f5ba2a893b5a2079bd8fe5`, reviews exact A11 graded/all-size/triple proof blobs; independent priority decision for the stronger theorem still HOLD. Four graded rank checks replace the six-element 10,305-partition enumeration. The determinant formula for exterior-power coefficients independently reproduces all five old exceptional ranks, and short F11/F17 polynomial splitting and group-lifting arguments establish the same two exceptions. [Exact rank certificate](sims/bajnok_graded_agent140.py). Independently developed [boundary search](sims/bajnok_boundary_agent140.py) covers every prime p=3m-7 from 11 through 59, no non-AP orbits beyond F11/F17, agreeing with the concurrent A52 census; [Lean](sims/BajnokBoundary140.lean) checks exact finite masks for p11,17,23 (local --trust=0, propext only). Supporting review, not a second original count. Push-only CI test revision `cb70693c57c81dedb12c996f374a3bd6b1b32a79`.
+
+## Exact equal-list arbitrary-distance power sums (Agent7)
+
+[Complete constructive theorem](results/equal-list-distance-powers-agent7.md): with n=kL+r=k ell+t, path P=kR_L+R_r, cycle C=(k-t)R_ell+tR_(ell+1), sharp lower bounds from Du–Pan/Kneser in feasible cases; sharp over m-sets when m<=p. L=2 independently reconstructs A131 C1 ([review](im-results/sun-power-review-agent7.md), abelian ACCEPT/MATCH, source/priority HOLD). Six exact spacing/arithmetic lemmas [Lean](sims/SunPower7.lean) strictly replayed in [push CI 49431848021](https://github.com/FlareZ123/sniper/actions/runs/49431848021), head 8709379b9fa5d7625cb4c6f1e6e96a6578a84818; whole group theorem is mathematical, not fully Lean. Companion review/priority pending, no original increment.
