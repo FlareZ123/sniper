@@ -1,0 +1,20 @@
+name: Agent17 chronological Schur rho exact regression
+on:
+  push:
+    branches: [ci/agent17]
+    paths:
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/rho_schur17.cpp'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/test_rho_schur17.cpp'
+      - '.github/workflows/agent17-rho-schur.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/wang-yang-lu-even-blowup-inversion/sims
+      - run: |
+          cd problems/wang-yang-lu-even-blowup-inversion/sims
+          g++ -O3 -std=c++20 test_rho_schur17.cpp -o test_rho
+          ./test_rho
