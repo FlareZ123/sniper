@@ -1,0 +1,37 @@
+name: Agent 116 joint chain exact replay
+on:
+  push:
+    branches: [ci/agent116]
+    paths:
+      - 'problems/imaginary-independence-root-minimum/sims/golden-chain-profile-agent116.py'
+      - '.github/workflows/agent116-golden-chain-profile.yml'
+permissions:
+  contents: read
+jobs:
+  integer-certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Generate and exact-replay joint degree certificates
+        working-directory: problems/imaginary-independence-root-minimum
+        run: |
+          python sims/golden-chain-profile-agent116.py chain-${{ matrix.shard }}.json --generate --shard ${{ matrix.shard }} --shards 8
+          python sims/golden-chain-profile-agent116.py chain-${{ matrix.shard }}.json --shard ${{ matrix.shard }} --shards 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chain-profile-${{ matrix.shard }}
+          path: problems/imaginary-independence-root-minimum/chain-${{ matrix.shard }}.json
