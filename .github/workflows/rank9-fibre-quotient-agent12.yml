@@ -26,6 +26,7 @@ jobs:
           g++ -O3 -std=c++17 -fopenmp test_zeta64_agent12.cpp -o /tmp/test_zeta64_agent12
           g++ -O3 -std=c++17 -fopenmp test_zeta64.cpp -o /tmp/test_zeta64
           g++ -O3 -std=c++17 check_fibre64.cpp -o /tmp/check_fibre64
+          g++ -O3 -std=c++17 single_option_transport_agent12.cpp -o /tmp/single_option_transport_agent12
       - name: Verify packed matching-price transform
         run: |
           set -euo pipefail
@@ -40,6 +41,15 @@ jobs:
             /tmp/check_fibre64 "$r" | tee -a /tmp/fibre-agent12.log
           done
           cat /tmp/fibre-agent12.log >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify the rank-nine one-node transport certificate
+        run: |
+          set -euo pipefail
+          cd problems/bence-muk-matching-lp-q62/sims
+          for r in 2 3 4 5 6; do
+            /tmp/single_option_transport_agent12 "$r" >> /tmp/single-option-agent12.log 2>&1
+          done
+          /tmp/single_option_transport_agent12 9 >> /tmp/single-option-agent12.log 2>&1
+          cat /tmp/single-option-agent12.log >> "$GITHUB_STEP_SUMMARY"
       - name: Retain exact replay output
         if: always()
         uses: actions/upload-artifact@v4
@@ -49,5 +59,6 @@ jobs:
             /tmp/packed-agent12.log
             /tmp/packed-reference.log
             /tmp/fibre-agent12.log
+            /tmp/single-option-agent12.log
           if-no-files-found: warn
           retention-days: 30
