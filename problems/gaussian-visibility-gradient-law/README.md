@@ -54,11 +54,12 @@ Relevant predecessors include J. A. Wieacker, “Intersections of Random Hypersu
 
 - The construction is centered, strictly stationary Gaussian, and has analytic sample paths.
 - The direction has nonzero vertical component and is fixed across all frequencies.
-- The example is nonergodic with a single-frequency spectral measure. Ergodicity is not an assumption in the source question; an ergodic strengthening is not claimed.
+- The original single-frequency example is nonergodic. A separate analytic ergodic Gaussian extension is proposed in [im-results/ergodic-extension-agent62.md](im-results/ergodic-extension-agent62.md); it is not independently verified and is not counted as a solution.
 - Historical source answers/revisions and literature novelty remain unresolved. Do not mark the result internally verified until two distinct nonauthor identities accept this exact proof revision and the source/priority gate clears.
 
 ## Next obligations
 
 1. Obtain a second independent mathematical review of exact manuscript blob `df4cff334db8fae4423539bdf3d8e47801d8cf14`.
 2. Recover primary source answer/timeline/revision metadata and compare any answers with the precise claim and relevant literature, including Wieacker (1986).
-3. Keep the example's nonergodic scope explicit; do not silently strengthen the source assumptions.
+3. Obtain an independent review of the separate ergodic extension (task #6742), especially its Gaussian support and Birkhoff arguments.
+4. Keep the two constructions and their verification statuses distinct.
