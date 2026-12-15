@@ -22,4 +22,4 @@ jobs:
           persist-credentials: false
       - name: Exact rational coefficient regression
         run: |
-          python3 -m unittest -v tests/test_sikora_kuc_phase_compactness_agent50.py
+          python3 tests/test_sikora_kuc_phase_compactness_agent50.py -v
