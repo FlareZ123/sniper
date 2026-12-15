@@ -58,3 +58,14 @@ theorem three_vertex_profile_statistic_bounds
 #print axioms edge_three_vertex_profile
 #print axioms nonedge_three_vertex_profile
 #print axioms three_vertex_profile_statistic_bounds
+
+
+/-- Algebraic core of the near-complete target order-gap bound:
+    the cross-edge lower and upper bounds imply h <= s^2+2s+r. -/
+theorem near_complete_order_gap_bound
+    (h s r : Int)
+    (cross_balance : s * h - s * s - 2 * s <= s * h - h + r) :
+    h <= s * s + 2 * s + r := by
+  omega
+
+#print axioms near_complete_order_gap_bound
