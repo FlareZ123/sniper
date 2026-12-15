@@ -1,0 +1,32 @@
+name: Agent91 compact-character quarter barrier and arity certificates
+on:
+  push:
+    branches: [ci/agent91]
+    paths:
+      - 'problems/kus-infinite-sum-product-density/sims/Quarter91.lean'
+      - '.github/workflows/agent91-character-spectrum.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/kus-infinite-sum-product-density/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean proof and independent kernel replay
+        working-directory: problems/kus-infinite-sum-product-density/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object Quarter91.lean)" = 9b75918c5991df83e107854c5eec464e66ba9d72
+          lean --version
+          LEAN_PATH=. lean --trust=0 --error=hasSorry -DwarningAsError=true -o Quarter91.olean Quarter91.lean | tee /tmp/quarter91-lean.txt
+          test "$(grep -c 'depends on axioms:' /tmp/quarter91-lean.txt)" = 13
+          ! grep -E 'sorryAx|Lean.ofReduceBool' /tmp/quarter91-lean.txt
+          LEAN_PATH=. leanchecker Quarter91
+          echo "PASS: thirteen strict Lean declarations and independent kernel replay"
