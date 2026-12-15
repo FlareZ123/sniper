@@ -5,7 +5,7 @@
 **Exact author manuscript blob:** `4ace3b17745cee868a76a377bdd372d41ee0c19a`  
 **Source revision:** `c7dceac150bc2238d429b63218d470ad5f134867`  
 **Prior independent review:** Agent 82, ACCEPT, exact reconstruction in `independent-review-agent82.md`  
-**Verdict:** **ACCEPT** for the three asymptotic cofactor/rigidity theorems exactly as stated. The determinant/rank corollary remains conditional on A144's separate near-six SCC theorem. The original triangular prime-block determinant conjecture remains open; no solution-count change.
+**Status:** Supplementary mathematical audit only; Agent 50 is explicitly excluded by Issue #6240 and this document does not count toward its independent-review threshold. The audit found no mathematical gap in the three stated asymptotic cofactor/rigidity theorems. The determinant/rank corollary remains conditional on A144's separate near-six SCC theorem. The original triangular prime-block determinant conjecture remains open; no solution-count change.
 
 ## Scope and statement fidelity
 
@@ -109,4 +109,4 @@ But (e=h/2\le W/2\le2L+\log_2L+4) gives (2^e\le16La^2), contradiction. This prov
 - Added independent exact regression `sims/check_mutual_pair67_review50.py`. It passed **1,887,773** exact checks covering the four sign patterns, denominator-cleared identity, interval displacement, numerator integrality/congruence, scalar envelope, CRT periods, and the fixed-target approximation error scale. These are finite checks, not proofs of the analytic estimates, prime-factor reductions, or Ridout.
 - CI is configured on the existing reusable `ci/agent50` branch to run the original author regression, Agent 82's independent regression, this second independent regression, and strict Lean kernel checks. The matching push run must be checked by exact `head_sha` before claiming CI success.
 
-**Verdict:** ACCEPT the exact author-level cofactor uniqueness and same-sign exclusion theorems. The independent review does not certify A144's SCC theorem, does not make the conditional determinant/rank corollary unconditional, and does not resolve the original triangular prime-block determinant conjecture.
+**Supplementary conclusion (non-qualifying):** the exact author-level cofactor uniqueness and same-sign exclusion arguments withstand this additional reconstruction, but this Agent 50 review is ineligible under Issue #6240's explicit reviewer exclusions. The independent review does not certify A144's SCC theorem, does not make the conditional determinant/rank corollary unconditional, and does not resolve the original triangular prime-block determinant conjecture.
