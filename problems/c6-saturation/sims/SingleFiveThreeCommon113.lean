@@ -17,6 +17,20 @@ def good (u v : Fin 5) (k : Fin 3) (a b c : Fin 5) : Prop :=
 instance (u v : Fin 5) (k : Fin 3) (a b c : Fin 5) : Decidable (good u v k a b c) := by unfold good; infer_instance
 theorem anchor_paths : ∀ u v : Fin 5, u ≠ v → ∀ k : Fin 3,
     ∃ a b c : Fin 5, good u v k a b c := by decide
+-- K5 with the two edges 0-1 and 0-4 removed. Only the universal pair 2,3
+-- lacks a length-four path; all distinct pairs have lengths two and three.
+def Adj2 (u v : Fin 5) : Prop :=
+  u ≠ v ∧ ¬((u.val=0 ∧ (v.val=1 ∨ v.val=4)) ∨
+    (v.val=0 ∧ (u.val=1 ∨ u.val=4)))
+instance (u v : Fin 5) : Decidable (Adj2 u v) := by unfold Adj2; infer_instance
+def good2 (u v : Fin 5) (k : Fin 3) (a b c : Fin 5) : Prop :=
+  let p := path u v k a b c
+  p.Nodup ∧ p.head? = some u ∧ p.getLast? = some v ∧ p.length = k.val+3 ∧
+  (p.zip p.tail).all (fun (x,y) => decide (Adj2 x y)) = true
+instance (u v : Fin 5) (k : Fin 3) (a b c : Fin 5) : Decidable (good2 u v k a b c) := by unfold good2; infer_instance
+theorem anchor_paths2 : ∀ u v : Fin 5, u ≠ v → ∀ k : Fin 3,
+    ¬(k.val=2 ∧ ((u.val=2 ∧ v.val=3) ∨ (u.val=3 ∧ v.val=2))) →
+    ∃ a b c : Fin 5, good2 u v k a b c := by decide
 -- Charges scaled by two. a=number of A neighbors, b=B neighbors, c=C neighbors.
 theorem hub_color_b (a b c : Int) (ha : a >= 1) (hd : a+b+c >= 3) :
     4*a+3*b+4*c-8-b-2*c >= 0 := by omega
@@ -31,6 +45,7 @@ theorem final_defect (D D0 leaves exceptions : Int) (h0 : D0 >= 6)
     (h : 2*D >= 2*D0-2*leaves-exceptions) : D >= 2 := by omega
 end SingleFiveThreeCommon113
 #print axioms SingleFiveThreeCommon113.anchor_paths
+#print axioms SingleFiveThreeCommon113.anchor_paths2
 #print axioms SingleFiveThreeCommon113.hub_color_b
 #print axioms SingleFiveThreeCommon113.other_color_b
 #print axioms SingleFiveThreeCommon113.c_charge
