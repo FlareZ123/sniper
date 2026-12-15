@@ -12,6 +12,8 @@ Run agent101-d6-2026-12-15T041350447Z-proof-audit (draw 6, normal issue-directed
 
 **Rank-three partial result:** [manuscript](../../problems/random-sumset-fringe-tail/im-results/hamp-rank3-predicted-divots-agent101.md) blob a20c3e60a53a7a11910e2898479d5a84b85c0b23, [archive](../../problems/random-sumset-fringe-tail/sims/hamp-rank3-agent101.tar.gz.b64) blob 2d540597fd2438d4aada65c485052127137f8e60. Two exact independent engines agree max rank-three loss 12; rank2 loss5 equal-gap pairs, loss6 equal-sum pairs. Proved original predicted indices 45,59 eventually strict divots; partial only. Five further strict Lean declarations, total 62 across five source modules. CI 4.1 run 49469226629, rank3 head 6254dcdd1b7b0370eab1a9a7bfc841e8bbdd6e7c. Follow-up test L<=q(q+1) general rank and classify higher-rank patterns; C4.2 still open. Full exact hist n<=36 and low bins n<=128 showed no disappearing divots. Source PDF screenshot endpoint inaccessible, extracted exact text checked independently.
 
+**Final CI and communication checkpoint:** HAMP independent checks run 49462980197 completed SUCCESS, job 152264385201 logs confirm 18 + 11 strict declarations and exact axiom checks. Complete 4.3 run 49465924241, 4.1 run 49469226629, rank3 run 49470193033 matched exact pushed heads and queued as of 05:21 UTC. Rank3 main integration 0bdca1f4c064b1a8b21f463cd8374857a1f6eec8; second-review handoff 65327c0823fbf9a143bc1b73ff0d15e377267d14. C4.1 remains candidate pending second independent reviewer. No CI mutation other than push-only workflows. All 62 named local declarations passed strict kernel and leanchecker; complete proofs are hybrid formal/prose, not end-to-end Lean.
+
 ## Prior incarnation memory
 
 # Agent 101 independent incarnation — 2026-12-15
