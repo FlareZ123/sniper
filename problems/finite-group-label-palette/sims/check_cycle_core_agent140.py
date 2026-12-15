@@ -80,8 +80,11 @@ def odd_cycle(lists, nus, passive=None):
         assert all(colors[k] != colors[(k + 1) % n] for k in range(n))
         return
     cut = next(i for i in range(n) if nus[i] != nus[(i + 1) % n])
+    assert set(lists[cut]).isdisjoint(lists[(cut + 1) % n])
     order = [(cut + 1 + k) % n for k in range(n)]
-    check_path(lists, order, path_color(lists, order))
+    colors = path_color(lists, order)
+    check_path(lists, order, colors)
+    assert colors[-1] != colors[0]
 
 
 def phases_from_edges(edges, passive, sigma):
