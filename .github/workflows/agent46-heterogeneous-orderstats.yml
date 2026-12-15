@@ -1,0 +1,23 @@
+name: Agent 46 heterogeneous order-statistic boundary
+
+on:
+  push:
+    branches:
+      - ci/agent46
+    paths:
+      - problems/li-fixed-length-composition-mode/sims/check_heterogeneous_orderstats46.py
+      - .github/workflows/agent46-heterogeneous-orderstats.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact-counterexample:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Reproduce exact heterogeneous-weight counterexample
+        run: python problems/li-fixed-length-composition-mode/sims/check_heterogeneous_orderstats46.py
