@@ -170,10 +170,48 @@ def check_bundle_lemma():
                 checked+=1
     return checked
 
+def check_bipartite_kernel_sigma_one():
+    # K2 is connected, regular, and bipartite. For odd cycle lengths, enumerate
+    # all matchings with bipartition-preserving monodromy (an even number of
+    # swaps), construct the one-seam side selection, and verify sigma=1.
+    H=[{1},{0}]
+    autos=automorphisms(H)
+    swap=(1,0)
+    checked=0
+    for m in (3,5):
+        for theta in product(autos,repeat=m):
+            parity=sum(1 for p in theta if tuple(p)==swap)%2
+            if parity: continue
+            side={0}
+            sides=[side]
+            for i in range(m-1):
+                image={theta[i][v] for v in sides[-1]}
+                sides.append(set(range(2))-image)
+            seam={theta[m-1][v] for v in sides[-1]}
+            if seam!=sides[0]:
+                raise AssertionError((m,theta,sides,"monodromy seam mismatch"))
+            adj=bundle_adj(H,theta); N=len(adj)
+            B=sum(1<<(i*2+v) for i in range(m) for v in sides[i])
+            if B.bit_count()!=N//2 or any(
+                sum(1 for w in adj[v] if B>>w&1)>1
+                for v in range(N) if B>>v&1):
+                raise AssertionError((m,theta,"bad one-seam induced matching"))
+            if bipartite(adj):
+                raise AssertionError((m,theta,"preserving monodromy should be nonbipartite"))
+            alpha=0
+            for A in range(1<<N):
+                if A.bit_count()>alpha and independent(A,adj): alpha=A.bit_count()
+            if alpha>=N//2:
+                raise AssertionError((m,theta,alpha,"nonbipartite regular graph must have alpha<n/2"))
+            checked+=1
+    return checked
+
 if __name__=="__main__":
     g,t,nb,ae=check_odd_quotient_lemma()
     b=check_bundle_lemma()
+    c=check_bipartite_kernel_sigma_one()
     print(f"odd-quotient: groups={g} minimal_tuples={t} nonbipartite={nb} "
           f"all-even-bipartite={ae}; converse-counterexample=verified")
     print(f"twisted-cycle bundle: independent-set instances={b}")
+    print(f"bipartite-kernel one-seam witnesses: instances={c}")
     print("PASS")
