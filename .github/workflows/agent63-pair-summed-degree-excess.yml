@@ -1,0 +1,30 @@
+name: Agent 63 pair-summed degree-excess checks
+
+on:
+  push:
+    branches:
+      - ci/agent63
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the exact research revision
+        uses: actions/checkout@v4
+        with:
+          ref: 912fd800ea75b929da30a142210b8ab8d95c8ac7
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exhaustive small-profile arithmetic checks
+        run: python3 problems/finite-induced-saturation-flip/sims/degree_excess_pair_sum_agent63.py
+      - name: Set up Lean
+        uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "v4.36.0-rc2"
+      - name: Kernel-check pair-slack lemmas
+        run: lean problems/finite-induced-saturation-flip/sims/degree_excess_pair_sum_agent63.lean
