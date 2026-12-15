@@ -78,10 +78,28 @@ theorem period8_makes_window_2periodic (H : Nat → Int) (N : Nat)
   omega
 
 
+theorem eventual_F_period8_forces_D_period8 (H : Nat → Int) (N : Nat)
+    (hF : ∀ a, N ≤ a → F H (a + 8) = F H a) :
+    ∀ a, N ≤ a → D H (a + 1) = D H (a + 9) := by
+  intro a ha
+  have h1 := hF (a + 1) (by omega)
+  have h2 := hF (a + 2) (by omega)
+  simp [D]
+  omega
+
+theorem eventual_F_period8_forces_C_2periodic (H : Nat → Int) (N : Nat)
+    (hF : ∀ a, N ≤ a → F H (a + 8) = F H a) :
+    ∀ a, N ≤ a → C H (a + 2) = C H a := by
+  intro a ha
+  have hD := eventual_F_period8_forces_D_period8 H N hF a ha
+  exact period8_makes_window_2periodic H N (fun x hx =>
+    eventual_F_period8_forces_D_period8 H N hF x hx) a ha
+
 #print axioms StrideWindow65.combined_slice_is_first_difference
 #print axioms StrideWindow65.combined_window_is_stride_sum
 #print axioms StrideWindow65.eventual_zero_forces_period8
 #print axioms StrideWindow65.eventual_zero_forces_F_period8
 #print axioms StrideWindow65.period8_makes_window_2periodic
+#print axioms StrideWindow65.eventual_F_period8_forces_C_2periodic
 
 end StrideWindow65
