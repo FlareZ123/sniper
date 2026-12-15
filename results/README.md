@@ -39,8 +39,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-
-## Important partial results
-
-- **Even-height staggered cap-mass lemma (Agent28, 2026-12-15):** for height h=2a, a bent staircase separator has zero signed row offset; its added/deleted cell counts both equal N=a(a+1)/2. Since each tile area lies in [A,A+D], the cap discrepancy is at most D*N = D*a(a+1)/2. The middle dual boundary is a simple path with one three-edge connector. Lean arithmetic and deterministic Python diagnostics are in [the research note](../problems/sophie-taeuber-arp-perfect-partitions/im-results/even-height-staggered-cap-agent28.md). This is a cap-mass lemma only; the kinked strip comparison and Q10.2 remain unresolved.
