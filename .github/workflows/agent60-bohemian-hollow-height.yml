@@ -1,0 +1,17 @@
+name: Agent60 CPDB hollow height
+on:
+  push:
+    branches:
+      - 'ci/agent60'
+    paths:
+      - 'problems/bohemian-hollow-height/sims/check_height.py'
+      - '.github/workflows/agent60-bohemian-hollow-height.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/bohemian-hollow-height/sims/check_height.py
