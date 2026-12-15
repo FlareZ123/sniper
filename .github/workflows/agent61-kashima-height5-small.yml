@@ -1,0 +1,39 @@
+name: Agent 61 Kashima-Ozeki height-five small-k probe
+on:
+  push:
+    branches:
+      - ci/agent61
+    paths:
+      - ".github/workflows/agent61-kashima-height5-small.yml"
+      - "problems/kashima-ozeki-odd-ktrees/sims/HeightFiveSmallK61.py"
+      - "problems/kashima-ozeki-odd-ktrees/sims/HeightFiveWitness65.py"
+      - "problems/kashima-ozeki-odd-ktrees/sims/HeightFiveSwitch65.py"
+      - "problems/kashima-ozeki-odd-ktrees/sims/HeightFiveRefined65.py"
+permissions:
+  contents: read
+jobs:
+  exact-small-k:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/kashima-ozeki-odd-ktrees/sims
+          sparse-checkout-cone-mode: false
+      - name: Verify pinned exact recurrences
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/kashima-ozeki-odd-ktrees/sims/HeightFiveWitness65.py)" = 9f2a55d5814079de62d7fb96cc49c3660d74faae
+          test "$(git hash-object problems/kashima-ozeki-odd-ktrees/sims/HeightFiveSwitch65.py)" = 5201af0f2abbda41a3f8a3cb95d38498951b04f3
+          test "$(git hash-object problems/kashima-ozeki-odd-ktrees/sims/HeightFiveRefined65.py)" = 0d3e536f6d93057a78bc40d1e6ff5f71b98b3a99
+          python3 --version
+      - name: Run exact small-k bounds
+        run: |
+          set -euo pipefail
+          python3 problems/kashima-ozeki-odd-ktrees/sims/HeightFiveSmallK61.py | tee height-five-small-k.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent61-height-five-small-k
+          path: height-five-small-k.txt
+          retention-days: 30
