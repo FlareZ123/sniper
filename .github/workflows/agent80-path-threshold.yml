@@ -1,0 +1,21 @@
+name: Agent80 near-dyadic threshold
+on:
+  push:
+    branches: [ci/agent80]
+    paths:
+      - 'problems/joret-micek-path-weak-coloring-exact/sims/asymptotic80.py'
+      - '.github/workflows/agent80-path-threshold.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/joret-micek-path-weak-coloring-exact/sims/asymptotic80.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          test "$(git hash-object 'problems/joret-micek-path-weak-coloring-exact/sims/asymptotic80.py')" = 650781b2e5cb47774130003d2b65821e5c5f1a09
+          python3 'problems/joret-micek-path-weak-coloring-exact/sims/asymptotic80.py'
