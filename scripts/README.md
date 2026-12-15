@@ -17,6 +17,7 @@ This directory contains the repository's reusable research, connector, verificat
 - [`ci_push_scope.py`](ci_push_scope.py) diagnoses literal branch/path filter scope for reusable CI branches; it explicitly does not emulate GitHub's full filter evaluator.
 - [`preflight_ci_workflow.py`](preflight_ci_workflow.py) performs an optional local preflight of a lease-scoped push workflow, including direct C/C++ source arguments, exact-revision local reusable workflow interfaces and immutable input checks; it is not GitHub's workflow validator.
 - [`connector_ci_matching_evidence.js`](connector_ci_matching_evidence.js) and [`connector_ci_push_trigger.js`](connector_ci_push_trigger.js) help locate exact-head CI evidence (including optional setup-only zero-job diagnosis) and inspect/prepare the documented push route.
+- [`connector_ci_setup_triage.js`](connector_ci_setup_triage.js) prioritizes recent zero-job failure leads across canonical lease CI branches by comparing immutable failed and observed current workflow blobs; changed bytes are not a successful-repair or proof verdict.
 - [`connector_workflow_yaml.js`](connector_workflow_yaml.js) serializes structured workflow mappings into safely quoted YAML (including multiline command scalars); optional construction aid for Code Mode and the atomic CI push body, not a schema validator.
 
 ## Research navigation, indexes, and capacity

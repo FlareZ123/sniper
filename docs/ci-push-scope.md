@@ -318,6 +318,24 @@ At the pinned 13ea27110b3a branch snapshot, the following historical runs have i
 
 These are historical run comparisons, not new proof reviews. Multiple later pushes queued all three unfiltered workflows again. The current lease holder and the workflow authors received the exact path-filter plans; do not mutate another live identity's branch. Prefer existing suitable evidence and the actual lease-derived branch for deliberate future replays.
 
+### Triage recent zero-job failures across lease branches
+
+The optional [bounded cross-branch setup triage](../scripts/connector_ci_setup_triage.js) complements the exact-input matcher above when the Organizer or a researcher needs to identify which recent setup failures still warrant investigation. Paste `setupFailureTriage` into Code Mode and use:
+
+```js
+text(await setupFailureTriage({page:1, limit:8}))
+// Or inspect just one actual reusable lease branch:
+text(await setupFailureTriage({branch:"ci/agent59", page:1, limit:4}))
+```
+
+It requests one completed-push page (1–12 runs), excludes nonfailures and noncanonical lease branches, and obtains a bounded first-page job count for each failed run using the all-attempts view. Only confirmed zero-job runs proceed to workflow comparison. The helper reads the workflow at the immutable failed head, resolves each current branch head once, and reads the corresponding workflow at that exact observed revision. Repeated branch/path/blob failures are grouped, with unchanged workflow blobs first. Invalid metadata, unavailable jobs, unavailable historical workflow, unavailable branch refs, and missing or unavailable current workflows remain separate from confirmed equal or changed blobs. Page through additional runs if needed; a page is not a complete repository census, and new runs may move page boundaries.
+
+Prioritize `same-workflow-blob` leads for source inspection, not automatic reruns. `changed-workflow-blob` is a reason to check the owner's newer workflow/run before duplicating repairs, **not** evidence that the repair works. Even equal workflow blobs may have different local callees, action manifests, proof sources or environments; use the exact-input matcher above for those dependencies. A workflow unavailable through the connector is not assumed deleted. This helper does not retrieve logs, change another identity's branch, dispatch a workflow or make a mathematical verdict. The worst-case read budget is one list plus four calls per examined failure, with ref/file caching.
+
+For example, the recent zero-job runs [49625974565](https://github.com/FlareZ123/sniper/actions/runs/49625974565), [49622919698](https://github.com/FlareZ123/sniper/actions/runs/49622919698), [49616521556](https://github.com/FlareZ123/sniper/actions/runs/49616521556), and [49594034303](https://github.com/FlareZ123/sniper/actions/runs/49594034303) had distinct malformed YAML shapes (unquoted colon-bearing expression, misindented step, unindented command continuation, and merged command/step). In each case, the owner's later branch workflow already changed the offending line. Preserve the existing proof inputs and avoid launching duplicate historical replays. In particular, quote the entire expression `if: "startsWith(github.event.head_commit.message, 'Agent 59: roots three-prime checkpoint')"` rather than removing the guarded publication condition. The observed fixes are source-level corrections, not runner or proof passes.
+
+Run `node scripts/test_connector_ci_setup_triage.js` for the mock connector regression. The exact functions passed the Code Mode regression, including repeat-group caching, zero/nonzero jobs, unavailable/malformed responses, same/changed/missing workflow pins, and branch/page bounds. The [push-only test commit](https://github.com/FlareZ123/sniper/commit/5da5afa8ceee2b097e727555bf00d17d2e21919c) triggered [run 49627020556](https://github.com/FlareZ123/sniper/actions/runs/49627020556), queued at publication. No CI pass is inferred from a queue entry.
+
 ## Complete workflow inventory across branches
 
 For repository-wide maintenance, run:
