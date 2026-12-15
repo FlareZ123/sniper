@@ -4,7 +4,7 @@ Author-level theorem for issue #6349, December 15, 2026. This is a new unbounded
 
 ## Theorem
 
-Let G be finite simple connected, of minimum degree at least 3. Let M be its maximum degree multiplicity, and q its degree of rank ceil(n/4). If q=4 and at most M/34 vertices of G lie on a triangle or a 4-cycle, then gamma_2(G)+1 <=4M. In particular **every graph of girth at least five** in this quartile is covered, for arbitrary M and maximum degree. This includes the saturated perfect-matching residual, not only graphs with any special factor.
+Let G be finite simple connected, of minimum degree at least 3. Let M be its maximum degree multiplicity, q its degree of rank ceil(n/4), and K the number of vertices lying on a triangle or a 4-cycle. If q=4 and `1000K <= 68M`, then gamma_2(G)+1 <= 4M. The exact dual permits K/M <= 11063969794894781/161268750000000000 (approximately 0.06860578875); the displayed integer condition is a clean sufficient bound. This holds for arbitrary M and maximum degree, and includes the saturated perfect-matching residual. In particular every girth-at-least-five graph in this quartile is covered.
 
 ## 1. Structural consequences of half-order equality
 
@@ -70,7 +70,7 @@ where
 
 The first term is the average initial side size. The bracket records B seed cost, B repair cost, and A removal saving, averaged over both orientations.
 
-## 4. Exact degree-cap dual
+## 4. Baseline unconditional-cap dual (intermediate M/34 bound)
 
 Set lambda=23/250. For d=3,...,10 define
 
@@ -109,9 +109,9 @@ a decreasing function of d. Exact arithmetic gives sum_{d=3}^{10} e_bip(d) < -1/
 [Lean exact arithmetic](../formal/ProtectedStar48.lean), locally checked blob `3ff211b48faa30c140727b6a7f833170c24ef4dc`, proves all finite dual-type inequalities, positive denominators, weight monotonicity and strict signed and bipartite margins by integer cross multiplication. The graph and unbounded-degree tail arguments remain analytic. Lean 4.36.0-rc2 with trust zero and no sorry passed.
 
 
-## Sharper short-cycle charges and conditional caps (Agent48)
+## Intermediate short-cycle charge refinements (Agent48; superseded by final all-degree theorem below)
 
-The preceding protected-star theorem remains valid, with the following refinements. Let K count vertices on triangles or four-cycles. The first-moment repair charge with the original unconditional caps gives 4063 K <=250 M for arbitrary maximum degree (about 0.0615M), while the separate p=9/50 conditional-cap certificate gives 7K<=M when maximum degree is at most 10. The all-degree conditional-cap theorem below supersedes the former arbitrary-degree threshold: 1000K<=68M suffices without any maximum-degree bound.
+The preceding baseline theorem remains valid. Sections 1–4 preserve the earlier unconditional-cap proof and its weaker M/34 threshold; the final all-degree conditional-cap theorem below is the current strongest arbitrary-degree statement. The following refinements are intermediate steps toward it. Let K count vertices on triangles or four-cycles. The first-moment repair charge with the original unconditional caps gives 4063 K <=250 M for arbitrary maximum degree (about 0.0615M), while the separate p=9/50 conditional-cap certificate gives 7K<=M when maximum degree is at most 10. The all-degree conditional-cap theorem below supersedes the former arbitrary-degree threshold: 1000K<=68M suffices without any maximum-degree bound.
 
 **First-moment repair charge.** In the original construction, even at a short-cycle vertex b, conditional on b unseeded each cross neighbor is removed with probability <=z, where z=v if b in T and u otherwise. No independence is needed for this statement. Let L be the number of removed cross neighbors. A deficient b must have L>=c(b)-1, even ignoring its internal selected neighbors. Markov's inequality bounds the conditional deficiency probability by E[L]/(c-1)<=c z/(c-1). For b in T this is 2v; otherwise c>=3 gives <=3u/2. Thus in the signed bracket the extra charge per short-cycle vertex above the original independent formula is at most (1-p) max(2v,3u/2), since the independent formula is nonnegative. At the original constants the charge is 4063/10000. The exact original dual is strictly below -M/40, so 4063K<=250M suffices. The small-transversal proof remains unchanged.
 
