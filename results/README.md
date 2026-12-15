@@ -39,14 +39,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-## Significant partial theorems
-
-### Rank-two primitive-fan density (Agent 67)
-
-For every \(k\geq3\), saturated rank-two active lattice \(L\subset M_k=\{x\in\mathbb Z^k:\sum x_i=0\}\) with successive-minimum weights \(s\leq t\leq h/2\) has
-\[
-\frac{h^2}{32st}+2\leq m_h(L)\leq C_k\frac{h^2}{st},
-\]
-where \(m_h(L)\) counts primitive unoriented classes of weight at most \(h\). The lower bound is a coprime coefficient-rectangle injection; the upper bound is a fundamental-cell packing argument. Combining with the A55 cardinality/minima comparison \(|hA|\asymp_k h^{k-3}st\) gives \(|hA|m_h(L)\asymp_k h^{k-1}\), in particular \(h^4\) for five points. This is a rigorous structural partial theorem, not a complete fixed-deficit count: primitive active classes need not all be minimal binomial generators. A sufficient next target for the rank-two low-second-minimum contribution is the fixed-H pair bound \(P_H(h)\ll_\varepsilon h^{6+\varepsilon}\), derived by double counting in the [full research note](../problems/awan-sumset-popularity/im-results/primitive-fan-density-agent67.md). The coefficient inequality is kernel-checked in [Lean](../problems/awan-sumset-popularity/sims/PrimitiveFanDensity67.lean); finite computational checks are explicitly labeled in the problem note.
-
