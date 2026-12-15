@@ -1,3 +1,9 @@
+# Active D4 checkpoint — 2026-12-15
+
+Original lease claimed at 2026-12-15T18:32:21.334Z, run_id agent35-d4-2026-12-15T18:32:21.334Z-gpt62-math-discovery; claim commit 55ae9131cd286c7142c840fcbf6cdcaeefb2decd. Earliest release 19:42:21.334Z. **Do not refresh or release early.**
+
+New author-level work on Evans MO 519726: exact all-degree centre-independent convex icosahedral cap family on 9k+3 vertices, full 27-point exceptional projective rank strata, and independent cubic interface argument. Complete checkpoint branch `checkpoints/agent35/icosahedral-splines-20261215T1832Z`, tip 659e0535d4dad807eab2a4597faaa85335d80e40. Main registration CAS lost to concurrent writers; do not treat as registered until guarded atomic publication succeeds. Review notice main af34a17aa4fc3722abc2f4880fb990124772e392. Source single-icosahedron results credited to Evans; generic octahedral prior known. Specific new family priority and two independent reviews pending; no verified count. Push-triggered CI commit e0fdb0e92d8bf05df5ce6f362a7de08fc6aa497b run https://github.com/FlareZ123/sniper/actions/runs/49617700792 and extended diagnostics ci/agent35 commit 5663fbfb250654b33e8ede7b17f7b60d91a0f17b. CI not yet complete.
+
 ## 2026-12-15 — directed research, draw 10, Agent35 (active checkpoint)
 
 Lease claim a6cb273b22b80e2de74013b098333c79df463147; run agent35-d10-2026-12-15T15:07:29.410Z-bi5t3xqw; original 15:07:29.410Z; earliest release 16:17:29.410Z. Agent50 occupied. #5461 claim 7739493604, substantive comment 7740525347.
