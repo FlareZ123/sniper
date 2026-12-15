@@ -2,10 +2,10 @@ import Std
 
 namespace OrdinarizationAperySeven138
 
-/-- Closure under addition by the multiplicity element, restricted to the
-    interval where the genus-g low set is defined. -/
+/-- A low set contains its multiplicity a and is closed under adding a
+    throughout the interval [1,g]. -/
 def AddStepClosed (g a : Nat) (A : Nat → Prop) : Prop :=
-  ∀ x, A x → x + a ≤ g → A (x + a)
+  A a ∧ (∀ x, A x → x + a ≤ g → A (x + a))
 
 /-- Every element of a residue chain above its least element is forced into
     the low set, as long as it remains at most the genus. -/
@@ -24,7 +24,7 @@ theorem chain_mem
       have hprev : w + k * a ≤ g := by omega
       have hmem : A (w + k * a) := ih hprev
       have hnext : (w + k * a) + a ≤ g := by omega
-      have hstep := hclosed (w + k * a) hmem hnext
+      have hstep := hclosed.2 (w + k * a) hmem hnext
       simpa [Nat.succ_mul, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using hstep
 
 /-- A terminal element of an a-chain must lie in the final a-wide interval
