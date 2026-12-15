@@ -1,0 +1,29 @@
+name: Agent19 fixed-quotient length-one certificate
+on:
+  push:
+    branches:
+      - ci/agent19
+    paths:
+      - 'agents/agent19/research/VectorFixedQuotient19.lean'
+      - '.github/workflows/agent19-vector-fixed-quotient.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            agents/agent19/research
+            .github/actions/setup-pinned-lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean kernel replay
+        working-directory: agents/agent19/research
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o VectorFixedQuotient19.olean VectorFixedQuotient19.lean | tee /tmp/vector-fixed-axioms.txt
+          LEAN_PATH="$PWD" leanchecker VectorFixedQuotient19
+          ! grep -E 'sorryAx|Classical.choice' /tmp/vector-fixed-axioms.txt
