@@ -1,0 +1,54 @@
+name: Agent8 full three-shore exact component replay
+on:
+  push:
+    branches:
+      - ci/agent8
+    paths:
+      - 'problems/imaginary-independence-root-minimum/sims/golden-chain-support-agent8.inc'
+      - 'problems/imaginary-independence-root-minimum/sims/golden-component-accelerator-agent8.py'
+      - '.github/workflows/agent8-golden-full-three-shore.yml'
+permissions:
+  contents: read
+jobs:
+  integer-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {q: 7, large: 6, old: 5, coarse: '--coarse', count: 100793}
+          - {q: 7, large: 7, old: 6, coarse: '--coarse', count: 100572}
+          - {q: 7, large: 12, old: 7, coarse: '--coarse', count: 0}
+          - {q: 8, large: 6, old: 5, coarse: '', count: 226303}
+          - {q: 8, large: 7, old: 6, coarse: '', count: 200566}
+          - {q: 8, large: 8, old: 7, coarse: '', count: 177132}
+          - {q: 8, large: 12, old: 8, coarse: '', count: 223851}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/imaginary-independence-root-minimum/sims
+      - name: Replay disjoint exact component census
+        shell: bash
+        env:
+          Q: ${{ matrix.q }}
+          LARGE: ${{ matrix.large }}
+          OLD: ${{ matrix.old }}
+          COARSE: ${{ matrix.coarse }}
+          COUNT: ${{ matrix.count }}
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          cd problems/imaginary-independence-root-minimum/sims
+          test "$(git hash-object golden-small-shore-agent8.cpp.gz)" = 7bffb7a12a763ce849eaff7fcd856c1510ee6590
+          python3 golden-three-shore-agent8.py "$RUNNER_TEMP/base.cpp" --max-large "$LARGE" --old-large "$OLD" $COARSE
+          python3 golden-component-accelerator-agent8.py "$RUNNER_TEMP/base.cpp" "$RUNNER_TEMP/final.cpp" --chain
+          g++ -std=c++17 -O3 -Wall -Wextra "$RUNNER_TEMP/final.cpp" -o "$RUNNER_TEMP/three_shore"
+          "$RUNNER_TEMP/three_shore" "$Q" 3 2 | tee "$RUNNER_TEMP/result.txt"
+          if [[ "$COUNT" != 0 ]]; then
+            grep -F "tested=$COUNT pass=$COUNT miss=0" "$RUNNER_TEMP/result.txt"
+          else
+            grep -E '^DONE q=.*tested=[1-9][0-9]* pass=[1-9][0-9]* miss=0 ' "$RUNNER_TEMP/result.txt"
+          fi
+          cat "$RUNNER_TEMP/result.txt" >> "$GITHUB_STEP_SUMMARY"

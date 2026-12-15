@@ -1,0 +1,7 @@
+// Noncomplete connected bipartite components with two weighted twin classes on one shore.
+Lat twinLat(int w1,int w2,int c1,int c2,int c3,bool trans){Lat z{{w1+1,w2+1,c1+1,c2+1,c3+1},{}};for(int a=0;a<=w1;a++)for(int b=0;b<=w2;b++)for(int i=0;i<=c1;i++)for(int j=0;j<=c2;j++)for(int k=0;k<=c3;k++){V v=add(add(mul(sub(Y[a],one),sub(Y[i+k],one)),mul(sub(Y[b],one),sub(Y[j+k],one))),mul(mul(sub(Y[a],one),sub(Y[b],one)),sub(Y[k],one)));int rho=0;if(a&&i+k)rho=max(rho,a+i+k);if(b&&j+k)rho=max(rho,b+j+k);if(a&&b&&k)rho=max(rho,a+b+k);int u=a+b,l=i+j+k;z.pt.push_back(trans?P{l,u,rho,v}:P{u,l,rho,v});}return z;}
+void gentwins(){int old=types.size();for(int a=4;a<=q;a++)for(int b=4;b<=12;b++)for(int tr=0;tr<2;tr++){int s=tr?b:a,l=tr?a:b;for(int w1=1;w1<s;w1++){int w2=s-w1;for(int c1=0;c1<=l;c1++)for(int c2=0;c2<=l-c1;c2++){int c3=l-c1-c2;if(!c3||!(c1+c2))continue; // connected and distinct rows
+if(make_tuple(w1,w2,c1,c2,c3)>make_tuple(w2,w1,c2,c1,c3))continue;
+if(tr&&((c1>0)+(c2>0)+(c3>0)==2))continue; // ties choose Q shore
+int rho=max({w1+c1+c3,w2+c2+c3,w1+w2+c3});if(rho>12)continue;
+C z{a,b,false,true,{-1,tr,w1,w2,c1,c2,c3},zero,twinLat(w1,w2,c1,c2,c3,tr),{}};z.base=z.lat.pt.back().v;z.states=z.lat.pt;sort(z.states.begin(),z.states.end());z.states.erase(unique(z.states.begin(),z.states.end()),z.states.end());types.push_back(move(z));}}}stable_sort(types.begin(),types.end(),[](const C&a,const C&b){return a.a<b.a||(a.a==b.a&&a.b<b.b);});cerr<<"TWIN_TYPES "<<types.size()-old<<" TOTAL "<<types.size()<<"\n";}
