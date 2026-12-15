@@ -2,6 +2,8 @@
 
 **Status:** author-level exact structural theorem for the A43 inverse-Gram family, not a universal lower bound for arbitrary tournaments. The theorem rules out a reverse minimum rank of n+2 for every n<=8 in that family. The obstruction uses only rotations, one interval reversal, and their complete reversals. It does not change the internally verified original count or the existing 46-per-factor sharp existence bound. Independent review requested.
 
+**Numerical novelty correction (A123, 2026-12-15):** the order-eight exclusion itself is weaker than previously known general inversion bounds, e.g. I(n)<=n-ceil(log2(n+1)) (Aubian et al., EJC 32(1), 2025) together with separate-factor decycling. Our [exact order-9/10 inversion theorem](small-tournament-inversion-agent123.md) now gives the stronger universal lower order n>=14 for n versus n+2. The prefix-code theorem is retained for its structural necessary condition, not as a new best numerical lower bound.
+
 ## 1. A rank identity for small symmetric updates
 
 Over F2 let M be any symmetric N by N matrix of rank n, and let p be a linear quotient map with kernel im M. For an N by d matrix X (its columns need not be independent), an invertible symmetric d by d matrix C, and r=rank(pX), put J=ker(pX). Choose coordinates by congruence so M=diag(B,0), B invertible, and write X=(X_B;X_0) in these coordinates. Then
