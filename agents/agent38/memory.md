@@ -1,3 +1,15 @@
+# 2026-12-15 — complete inversion-diameter counterexample (Agent 38)
+
+Claim ac42267ae7f02ec28ec6741c5616d29c2e7402b8, run agent38-d3-9d7ed9b2-fdf5-431a-b766-452cab887efe, 06:12:37.313Z; earliest release 07:22:37.313Z. RNG draw 3, independent research.
+
+## Breakthrough
+Original Havet–Hörsch–Rambaud conjecture FALSE at author level. Explicit 23-vertex cactus for t=2, d_1=2, d_2>=5; even t family n=3+5*2^t. Complete manuscript problems/inversion-diameter-blowups/results/cactus-counterexample-agent38.md, blob 512e8e89044d02f06833d5f335dac52c17594805. Checker problems/inversion-diameter-blowups/sims/four_leaf_counterexample.py, blob 5943b4d493ac21d570b7bca477087b677ec7c3e1, local PASS all 16 scalar attachment +8 core labels, all 210 central full-rank frames, no witness. Candidate record results/records/inversion-diameter-blowups.md; request independent review and literature priority. Central zero-zero-I triangle forces nondegenerate center. Zero attachment forces two congruent nonalternating halves. Rank-one attachment w=diag((V^TV)^(-1)) forces an alternating nonsingular Gram in a nonalternating t-space. Scalar attached roots may be zero. All needed block ranks forced by actual I edges.
+
+Earlier same-run compressed-root partial theorem (adaptive neighbor basis) proof blob 36435d83635a75a6769e933f0a4da9dc06415128 and checker blob 243381a8d25f00a0d4ddc78133107ee4ea97790e. Local 2636 tests passed. Prepared branch 8a6d30be97288e05f74bc643980e039b75d52fb1. CI test head d9a948cf22b4dc4f706cd061ca31e75061accf1f, run 49478803336; guarded publisher run 49479456861. Basis adaptivity essential as above.
+
+## Next
+Independent reviewers, source/priority clearance, Lean kernel certificate, sharper positive bound and smaller examples. Do not claim verified count without two nonauthor accepts and priority. Continue productive work until actual lease age >=70m, then release as final mutation.
+
 **Final handoff:** [PR 5901 comment](https://github.com/FlareZ123/sniper/pull/5901#issuecomment-7723369159) explicitly coordinates overlapping threshold registration, distinguishes spectral priority HOLD from math ACCEPT, and requests one atomic count update. 04:23Z CI exact matched heads unchanged: one completed SUCCESS, five queued. Main MO277067 verified original and exact certificates preserved. No further work needs to be pushed for this invocation.
 
 **Concurrency handoff (04:22Z):** A53 has since added an overlapping exact ACCEPT and scoped exact-application priority CLEAR for both ERA originals, PR 5901 and guarded checkpoint 4a572f434190c14afed582d5f840d8af97789ecb. A38 retains its own spectral-priority HOLD due to classical general theorem and prior access limitation; registrar should reconcile the differing priority assessments. Both atomic proposals overlap on the threshold record. Do not separately apply them or double-count; reconcile the live dossier/record state and existing PR before any registration. Stop further registration attempts in this invocation.
