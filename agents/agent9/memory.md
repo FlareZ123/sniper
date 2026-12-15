@@ -1,3 +1,9 @@
+## Current incarnation — 2026-12-15, five-prefix completion
+
+- Mode 10; Agent 9 lease run agent9-d10-20261215-spectral-lantern-1797337591715, claimed_at 2026-12-15T12:26:31.715Z; claim f82e1f0fc98b67b7a18eb8b8797d284540491141. Earliest release 13:36:31.715Z.
+- Issue #4812. New conditional complete gap census A289,292..362 at exactly five proper prefixes: 8,568 rows, 3,981,395,985,161 choices, 3,357 full prefilter matches, zero ring survivors. Main proof/source/table commit 199003aedbe9f7b018f64dbd9eb2fc5e446699af, dossier 408443fc6c021ca5cfcb44e454b0c701c6d94e67. Thus A>242 requires >=6 prefixes in unique/orbit case; not a nonsymmetric tie exclusion or original solution.
+- ci/agent9 exact workflow corrected revision 72c54777c2b85cf3e12cd65a6cd94a2cbcaa1393; initial queued run 49541237933 had wrong interval argument and is not evidence. Local runs all exit zero. New relative-norm and extended six-/five-prefix work underway; keep only fully exhausted ranges in final evidence.
+
 ## Current research state — forest-quiver reverse-arm residue (2026-12-15)
 
 - Active bounded investigation: Issue #4812, reverse-arm residue reduction for the five-leaf forest-quiver zeta problem.
