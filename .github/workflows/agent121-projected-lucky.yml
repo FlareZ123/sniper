@@ -18,6 +18,7 @@ jobs:
       - name: Independent literal marginal and complete projection checks
         run: |
           python3 problems/stirling-lucky-polynomials/sims/projected_lucky121.py --test 8 --n 20 --h 4
+          python3 problems/stirling-lucky-polynomials/sims/projected_lucky121.py --test 8 --n 24 --h 2
       - name: Narrow inward chain capacities
         run: |
           set -o pipefail
