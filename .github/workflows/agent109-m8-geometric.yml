@@ -1,0 +1,39 @@
+name: Agent109 eight-minimum geometric census
+on:
+  push:
+    branches: [ci/agent109]
+    paths:
+      - '.github/workflows/agent109-m8-geometric.yml'
+      - 'problems/awan-sumset-popularity/sims/eight_minima109.py'
+      - 'problems/awan-sumset-popularity/sims/top_fan119.py'
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      indices: ${{ steps.plan.outputs.indices }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/awan-sumset-popularity/sims
+      - id: plan
+        run: |
+          echo "indices=$(python3 problems/awan-sumset-popularity/sims/eight_minima109.py list)" >> "$GITHUB_OUTPUT"
+  census:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        fan: ${{ fromJSON(needs.plan.outputs.indices) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/awan-sumset-popularity/sims
+      - name: Exact classification
+        run: python3 -u problems/awan-sumset-popularity/sims/eight_minima109.py ${{ matrix.fan }}
