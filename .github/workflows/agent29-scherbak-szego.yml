@@ -1,0 +1,23 @@
+name: Agent29 Szego rank-three exact constants
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - '.github/workflows/agent29-scherbak-szego.yml'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_szego_cutoff_agent29.py'
+      - 'problems/scherbak-truncated-binomial-degeneracy/im-results/rank-three-szego-cutoff-agent29.md'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/scherbak-truncated-binomial-degeneracy/sims/check_szego_cutoff_agent29.py
+      - name: Exact rational constants and finite monotone coefficient sums
+        run: python 'problems/scherbak-truncated-binomial-degeneracy/sims/check_szego_cutoff_agent29.py'
