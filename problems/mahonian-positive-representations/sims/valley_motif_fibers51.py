@@ -171,6 +171,22 @@ def subleading(rows,tight,kmax):
     return out
 
 
+def second_subleading(rows,tight,kmax):
+    """Use singleton families to saturate the first subleading budget, then test r=k-2."""
+    out=[]
+    for k,items in tight.items():
+        if 3<=k<=kmax and sum(x[-1] for x in items)==1:
+            first=weight_counts(rows,k-1)[k]
+            # One tight r=k singleton family has L0=k, hence the exact budget 3k+4.
+            # Equality by singleton families alone saturates the budget for all motifs.
+            if first==3*k+4:
+                second=weight_counts(rows,k-2)[k]
+                bound=(3*k*k+13*k+10)//2
+                if second>bound:
+                    out.append(("second-subleading",k,second,bound))
+    return out
+
+
 def separator_vector():
     V=[0]*50
     b=[4,2,2,4,2,0]
@@ -247,11 +263,11 @@ def selftest():
     assert any(v[0]=="tight" and v[1]==1 for v in bad)
     print("A14 separator: at least",len(s),"score-one words at n=16; target",mahonian(16,1))
     rows=list(data([0]*50));bad,tight=degree_gate(rows)
-    assert not bad and not subleading(rows,tight,6),(bad,tight)
+    assert not bad and not subleading(rows,tight,6) and not second_subleading(rows,tight,6),(bad,tight)
     for n in range(6,19):
         for k in range(7):
             assert fiber_count(rows,n,k)<=mahonian(n,k),(n,k)
-    print("MAK degree, tight and subleading gates and finite fibre checks PASS")
+    print("MAK degree, tight, first/second subleading gates and finite fibre checks PASS")
 
 
 if __name__=="__main__":
@@ -264,7 +280,7 @@ if __name__=="__main__":
     else:
         for name,V in (("lower",args.vector),("upper",reverse_complement(args.vector))):
             rows=list(data(V));bad,tight=degree_gate(rows)
-            print(name,"zero-slope chambers",len(rows),"violations",bad+subleading(rows,tight,args.kmax))
+            print(name,"zero-slope chambers",len(rows),"violations",bad+subleading(rows,tight,args.kmax)+second_subleading(rows,tight,args.kmax))
             for k in range(args.kmax+1):
                 val=fiber_count(rows,args.n,k);target=mahonian(args.n,k)
                 if val>target:print("fibre violation",args.n,k,val,target)
