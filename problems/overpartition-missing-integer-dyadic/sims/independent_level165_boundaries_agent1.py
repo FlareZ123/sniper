@@ -130,6 +130,73 @@ def boundary(exponents):
     return tuple(result)
 
 
+
+A = (1, 1, 1, 1, 0, 0, 0, 0)
+B = (1, 1, 1, 1, 1, 1, 1, 1)
+E = (1, 1, 1, 0, 0, 1, 0, 0)
+DELTA = (0, 0, 0, 0, 0, 0, 1, 0)
+
+
+def mobius(n):
+    sign = 1
+    p = 2
+    while p * p <= n:
+        if n % p == 0:
+            n //= p
+            sign = -sign
+            if n % p == 0:
+                return 0
+            while n % p == 0:
+                n //= p
+        p += 1
+    if n > 1:
+        sign = -sign
+    return sign
+
+
+def factorization(n):
+    factors = []
+    p = 2
+    while p * p <= n:
+        if n % p == 0:
+            exponent = 0
+            while n % p == 0:
+                n //= p
+                exponent += 1
+            factors.append((p, exponent))
+        p += 1
+    if n > 1:
+        factors.append((n, 1))
+    return factors
+
+
+def predicted_exact_parity(t):
+    if t == 1:
+        return DELTA
+    factors = factorization(t)
+    squarefree = all(exponent == 1 for _, exponent in factors)
+    result = [E[i] if squarefree else 0 for i in range(8)]
+    if len(factors) == 1:
+        p, _ = factors[0]
+        a = int(p % 8 in (3, 7))
+        b = int(p % 8 in (5, 7))
+        for i in range(8):
+            result[i] ^= (a * A[i]) ^ (b * B[i])
+    return tuple(result)
+
+
+def exact_order_parity(t):
+    result = [0] * 8
+    for d in range(1, t + 1):
+        if t % d:
+            continue
+        mu = mobius(t // d)
+        if mu:
+            values = sector_cumulative(d)
+            for i, value in enumerate(values):
+                result[i] = (result[i] + mu * (value % 2)) % 2
+    return tuple(result)
+
 def main():
     for level, polynomial in T2.items():
         degree = 2 * (len(polynomial) - 1)
