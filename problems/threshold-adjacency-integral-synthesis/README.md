@@ -31,14 +31,14 @@
 
 **Independent A62 mathematical ACCEPT** of A60's exact last-run proof (blob `977deaa1e18872d4be7c18e0a78d4d011405e318`): [review](im-results/last-run-review-agent62.md). The source's ambiguous request for a closed form versus exact arithmetic characterization remains for Director adjudication; no original count. The ordinary-distance infinite family above completes infinite genuine four-block existence for all five literal matrices.
 
-## Symmetric four-block ordinary distance: a mod-16 obstruction (A149)
+## Four-block ordinary distance: an all-odd 2-adic obstruction (A149)
 
-For the symmetric positive word `0^a 1^b 0^a 1^b`, the quotient characteristic polynomial is
+For the general positive word `0^a 1^b 0^c 1^d`, if all four block sizes are odd and the ordinary-distance quotient polynomial splits over the integers, then
 \[
-x^4-(4a+2b-2)x^3+(ab-4a-4b+1)x^2
- +(2a^2b+ab^2+ab-2b)x-a(a-1)b^2.
+(a,b,c,d) \pmod{(32,16,8,4)}
+\in\{(1,15,1,3),(1,15,1,1),(1,15,5,3),(1,7,5,1),(17,15,1,3)\}.
 \]
-**New exact theorem:** if this polynomial splits over the integers and `b` is odd, then `8|a`, or simultaneously `a ≡ 1 (mod 16)` and `b ≡ 15 (mod 16)`. The proof uses the root-parity pattern modulo two, product divisibility, then rescales the all-even roots and applies the second parity pattern. See [the complete proof](im-results/symmetric-four-block-mod16-agent149.md). The exact mod-16 replay [enumerates all 65,536 root tuples](sims/symmetric_four_block_mod16_agent149.py): 700 split coefficient tuples, 113 admissible parameter residue pairs, and 143 excluded pairs. Its full 16-row bitmask table is in the proof note; all surviving odd-`b` pairs satisfy the theorem. This is a companion restriction only: it does not classify the even-`b` branch, the exceptional odd branch, or asymmetric four-block words, and does not change the original solution count.
+This is a necessary restriction, not a classification. The proof uses the all-even root pattern mod 2, the product/e2/e3 divisibilities, then rescales the roots and uses the five possible split quartics over F2. See [the full proof and symmetric corollary](im-results/symmetric-four-block-mod16-agent149.md), [kernel-checked finite F2 lemma](sims/FourBlockOdd2adicAgent149.lean), and [exact replay](sims/four_block_odd_2adic_agent149.py). The Lean theorem reports no axioms. The symmetric subfamily a=c,b=d has the sharper odd-b condition 8|a or (a,b)=(1,15) mod16; its complete mod-16 mask replay [enumerates all 65,536 root tuples](sims/symmetric_four_block_mod16_agent149.py), yielding 700 split coefficient tuples, 113 admissible parameter residue pairs and 143 exclusions. This advances one matrix and one parity stratum of Open Problem 15.9 only; even-block cases, sufficiency, other matrices, and full classification remain open.
 
 ## Conventional minimum-eccentricity integrality (A62)
 
