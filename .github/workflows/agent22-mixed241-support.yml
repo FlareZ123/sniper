@@ -1,0 +1,30 @@
+name: Agent22 mixed241 support
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - 'problems/forest-quiver-zeta-residues/sims/mixed241_support*_agent22.cpp'
+      - '.github/workflows/agent22-mixed241-support.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {source: mixed241_support7_agent22.cpp, arg: 7}
+          - {source: mixed241_support8_agent22.cpp, arg: 0}
+          - {source: mixed241_support8_agent22.cpp, arg: 1}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/forest-quiver-zeta-residues/sims/mixed241_mass_projection22.py
+            problems/forest-quiver-zeta-residues/sims/mixed241_support7_agent22.cpp
+            problems/forest-quiver-zeta-residues/sims/mixed241_support8_agent22.cpp
+          sparse-checkout-cone-mode: false
+      - run: |
+          cd problems/forest-quiver-zeta-residues/sims/
+          python mixed241_mass_projection22.py > /tmp/proj
+          g++ -O3 -std=c++17 ${{ matrix.source }} -o /tmp/support
+          /tmp/support ${{ matrix.arg }} < /tmp/proj
