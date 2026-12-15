@@ -1,0 +1,51 @@
+name: Agent139 exact general recurrence proofs
+on:
+  push:
+    branches:
+      - ci/agent139
+    paths:
+      - '.github/workflows/agent139-guday-sharp.yml'
+      - 'problems/guday-sahin-periodic-recurrences/formal/Guday139Sharp.lean'
+      - 'problems/guday-sahin-periodic-recurrences/formal/Guday139Count.lean'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/guday-sahin-periodic-recurrences/formal/Guday139Sharp.lean
+            problems/guday-sahin-periodic-recurrences/formal/Guday139Count.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Check exact proof blobs and kernel replay
+        run: |
+          set -euo pipefail
+          lean --version
+          test "$(git hash-object 'problems/guday-sahin-periodic-recurrences/formal/Guday139Sharp.lean')" = 6b16e9982dd50b036f631572451290e8dea24139
+          test "$(git hash-object 'problems/guday-sahin-periodic-recurrences/formal/Guday139Count.lean')" = d5dd89926aaa29964ba30154032976034755fd76
+          lean 'problems/guday-sahin-periodic-recurrences/formal/Guday139Sharp.lean' | tee sharp.log
+          lean 'problems/guday-sahin-periodic-recurrences/formal/Guday139Count.lean' | tee count.log
+          python3 - <<'PY'
+          import re
+          for fn, ns, count in [('sharp.log', 'Guday139Sharp', 13), ('count.log', 'Guday139Count', 8)]:
+              s = open(fn).read()
+              assert 'sorryAx' not in s
+              entries = re.findall(r"'"+ns+r"\.([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", s)
+              assert len(entries) == count, (fn, entries)
+              for name, axioms in entries:
+                  assert set(filter(None, (a.strip() for a in axioms.split(',')))) <= {'propext','Classical.choice','Quot.sound'}, (name, axioms)
+              print(fn, len(entries), 'audited declarations')
+          PY
