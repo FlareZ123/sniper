@@ -1,0 +1,26 @@
+name: Organizer bounded CI setup triage regression
+on:
+  push:
+    branches: [ci/organizer]
+    paths:
+      - '.github/workflows/organizer-ci-setup-triage.yml'
+      - 'scripts/connector_ci_setup_triage.js'
+      - 'scripts/test_connector_ci_setup_triage.js'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /scripts/connector_ci_setup_triage.js
+            /scripts/test_connector_ci_setup_triage.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test_connector_ci_setup_triage.js
