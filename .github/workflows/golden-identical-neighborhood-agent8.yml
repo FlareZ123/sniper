@@ -1,0 +1,38 @@
+name: Agent8 identical-neighborhood complete restricted exclusion
+on:
+  push:
+    branches: [ci/agent8]
+    paths:
+      - 'problems/imaginary-independence-root-minimum/sims/golden-identical-neighborhood-agent8.py'
+      - 'problems/imaginary-independence-root-minimum/sims/golden-forced-root-agent8.py'
+      - '.github/workflows/golden-identical-neighborhood-agent8.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Discover and exactly replay
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          p=problems/imaginary-independence-root-minimum/sims/golden-identical-neighborhood-agent8.py
+          python "$p" --shards 16 --shard ${{ matrix.shard }} --limit 120
+          python "$p" --shards 16 --shard ${{ matrix.shard }} --verify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: identical-certificates-${{ matrix.shard }}
+          path: identical-certificates/
+          if-no-files-found: warn
