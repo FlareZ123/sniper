@@ -1,6 +1,6 @@
 """Exact rational regression for Agent 50's even-phase coefficient lemma."""
 from fractions import Fraction
-from math import comb
+from math import comb, factorial
 import unittest
 
 
@@ -31,6 +31,24 @@ def binomial_parts(c, n):
     im = sum(((-1) ** ((j - 1) // 2)) * comb(n, j) * c**j
              for j in range(1, n + 1, 2))
     return re, im
+
+
+
+def invert_matrix(matrix):
+    n = len(matrix)
+    aug = [list(row) + [Fraction(int(i == j)) for j in range(n)]
+           for i, row in enumerate(matrix)]
+    for col in range(n):
+        pivot = next(row for row in range(col, n) if aug[row][col])
+        aug[col], aug[pivot] = aug[pivot], aug[col]
+        scale = aug[col][col]
+        aug[col] = [x / scale for x in aug[col]]
+        for row in range(n):
+            if row == col:
+                continue
+            scale = aug[row][col]
+            aug[row] = [x - scale * y for x, y in zip(aug[row], aug[col])]
+    return [row[n:] for row in aug]
 
 
 class EvenPhaseCompactnessTest(unittest.TestCase):
@@ -81,6 +99,38 @@ class EvenPhaseCompactnessTest(unittest.TestCase):
                 self.assertGreaterEqual(f02, Fraction(79, 100))
                 self.assertGreaterEqual(f11, Fraction(9, 10))
                 self.assertGreaterEqual(f13, Fraction(67, 100))
+
+
+    def test_vandermonde_coefficient_recovery_is_exact(self):
+        for degree in range(6):
+            size = degree + 1
+            lam = Fraction(1, 10 * size)
+            matrix = [
+                [Fraction(k**n, factorial(n)) for n in range(size)]
+                for k in range(1, size + 1)
+            ]
+            inverse = invert_matrix(matrix)
+            coefficients = [Fraction(((-1)**n) * (n + 2), n + 1)
+                            for n in range(size)]
+            samples = []
+            tails = []
+            for k in range(1, size + 1):
+                tail = sum(
+                    Fraction(((-1)**n) * (n + 2), n + 1)
+                    * (k * lam)**n / factorial(n)
+                    for n in range(size, size + 5)
+                )
+                tails.append(tail)
+                samples.append(sum(
+                    coefficients[n] * (k * lam)**n / factorial(n)
+                    for n in range(size)
+                ) + tail)
+            for n in range(size):
+                recovered = lam**(-n) * sum(
+                    inverse[n][k] * (samples[k] - tails[k])
+                    for k in range(size)
+                )
+                self.assertEqual(recovered, coefficients[n])
 
     def test_origin_has_all_positive_even_coefficients(self):
         self.assertEqual(even_phase_coefficients(0, 0, 100), [Fraction(1)] * 101)
