@@ -4,6 +4,7 @@ on:
     branches: [ci/agent104]
     paths:
       - 'problems/skew-fkm-shift-bound/sims/DenseFrontier104.py'
+      - 'problems/skew-fkm-shift-bound/sims/DenseLowerTail104.mjs'
       - 'problems/skew-fkm-shift-bound/sims/DenseFinite104.py'
       - 'problems/skew-fkm-shift-bound/sims/DenseCorrelated104.py'
       - '.github/workflows/agent104-dense-frontier.yml'
@@ -22,4 +23,5 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: problems/skew-fkm-shift-bound/sims
+      - run: node problems/skew-fkm-shift-bound/sims/DenseLowerTail104.mjs 18 19 20
       - run: python3 -u problems/skew-fkm-shift-bound/sims/DenseFrontier104.py ${{ matrix.deficiency }}
