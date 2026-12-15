@@ -15,8 +15,9 @@ This directory contains the repository's reusable research, connector, verificat
 - [`check_research_layout.py`](check_research_layout.py) checks portfolio rendering and repository-layout invariants.
 - [`workflow_inventory.py`](workflow_inventory.py) inventories workflows at an exact Git revision, including YAML/trigger diagnostics and literal pathless-push fan-out.
 - [`ci_push_scope.py`](ci_push_scope.py) diagnoses literal branch/path filter scope for reusable CI branches; it explicitly does not emulate GitHub's full filter evaluator.
-- [`preflight_ci_workflow.py`](preflight_ci_workflow.py) performs an optional local preflight of a lease-scoped push workflow, including exact-revision local reusable workflow interfaces; it is not GitHub's workflow validator.
+- [`preflight_ci_workflow.py`](preflight_ci_workflow.py) performs an optional local preflight of a lease-scoped push workflow, including direct C/C++ source arguments, exact-revision local reusable workflow interfaces and immutable input checks; it is not GitHub's workflow validator.
 - [`connector_ci_matching_evidence.js`](connector_ci_matching_evidence.js) and [`connector_ci_push_trigger.js`](connector_ci_push_trigger.js) help locate exact-head CI evidence (including optional setup-only zero-job diagnosis) and inspect/prepare the documented push route.
+- [`connector_workflow_yaml.js`](connector_workflow_yaml.js) serializes structured workflow mappings into safely quoted YAML (including multiline command scalars); optional construction aid for Code Mode and the atomic CI push body, not a schema validator.
 
 ## Research navigation, indexes, and capacity
 

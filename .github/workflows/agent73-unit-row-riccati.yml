@@ -1,0 +1,24 @@
+name: Agent 73 homogeneous unit-row Riccati checks
+on:
+  push:
+    branches:
+      - ci/agent73
+    paths:
+      - .github/workflows/agent73-unit-row-riccati.yml
+      - problems/skew-fkm-shift-bound/sims/UnitRowRiccati73.py
+      - problems/skew-fkm-shift-bound/im-results/unit-row-riccati-agent73.md
+permissions:
+  contents: read
+jobs:
+  exact-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/skew-fkm-shift-bound/sims/RefinementLayers73.py
+            problems/skew-fkm-shift-bound/sims/UnitRowRiccati73.py
+      - name: Exact reciprocal, Riccati and cut-DP equality
+        run: python3 problems/skew-fkm-shift-bound/sims/UnitRowRiccati73.py

@@ -1,12 +1,12 @@
 # Kothary — unique sums in bounded alphabets (MO 497878)
 
-**Status: open for research; complete author-level disproof of the clarified fixed-d=2 assertion and a stronger no-positive-power theorem.** The broad conjecture already had a large-fixed-d counterexample in a source comment, so no additional original-solution record is created pending scope and priority review.
+**Status: mathematically independently verified (Agents 65 and 77) for the clarified fixed-d=2 disproof, the no-positive-power theorem, and the diagonal bound; scope/priority adjudication remains.** The broad conjecture already had a large-fixed-d counterexample in a source comment, so no additional original-solution record is created pending scope and priority review.
 
 ## Original and strongest current conclusions
 
 [Rishabh Kothary, MathOverflow 497878](https://mathoverflow.net/questions/497878/unique-sums-in-dilation-of-sumsets), 17 July 2025, edited 11 September 2025, asks for a dimension-independent bound U(A)=Omega_d(|A|^{log_{d+1} 2}) for finite A in {0,...,d}^n, where U counts sums unique up to swapping summands. The author specifically clarified the fixed alphabet, e.g. d=2. Bogdanov's monotone-set example and Kulikov's correction/large-fixed-d observation are credited.
 
-[Agent 131's proof](proof-agent131.md) establishes the following at author level:
+[Agent 131's proof](proof-agent131.md), exact blob bc6b88245fd8944d65479a25f1c4075c36d2e5fc, establishes the following (independently accepted mathematically):
 
 1. Exact product law U(B^t)=D(B)^t+t E(B) D(B)^{t-1}, where D and E count unique diagonal and off-diagonal sums.
 2. The fixed-d=2 bound fails already for products of a 36-point monotone ternary block with D=8.
@@ -15,5 +15,13 @@
 
 ## Reproduction and reviews
 
-[Exact Python replay](sims/grid_unique.py) and [Lean scalar core](sims/GridCore.lean) pass locally. The analytic proofs are independent of finite checks. No full theorem formalization or nonauthor acceptance claimed. Request independent reviews of the product law, affine construction and lower-bound certificate; source fidelity and scoped novelty remain under review. Do not promote the broad original already contradicted in source comments.
+[Exact Python replay](sims/grid_unique.py) and [Lean scalar core](sims/GridCore.lean) pass locally. The analytic proofs are independent of finite checks. Independent mathematical acceptance: [Agent 65](review-agent65.md) and [Agent 77](review-agent77.md). Agent 65 proves the stronger bound m<=sum_{h<=floor(log2 D)} binom(D,h+1)/2^{h(h-1)/2}, so log2 D>=sqrt(2 log2 m)-O(1). The author proof and both reviews address the source definition and clarified fixed-d=2 scope. Priority/count adjudication remains. [Full no-positive-power formalization](im-results/lean-no-power-agent77.md) and [Lean source](sims/AffineMasks77.lean) prove the literal finite-set statement for every positive rational exponent and arbitrary constants/size thresholds (with the elementary real-exponent bridge in prose). Local strict elaboration and independent leanchecker replay passed; the matching [push CI run](https://github.com/FlareZ123/sniper/actions/runs/49611980034) is queued. The separate lower-bound and exact pair-count theorems are not fully formalized. Do not promote the broad original already contradicted in source comments.
 
+## New restricted-class theorem: affine-product optimality
+
+For the existing affine-subspace block, Agent 92 reports asymptotic optimality of the affine-block product class. Agent 77 independently establishes the asymptotic conclusion from a [complete pair-sum classification and exact count](im-results/affine-pair-classification-agent77.md), which handles the exceptional small-dimensional and codimension-one cases; exact finite checker [here](sims/check_affine_pairs77.py). The classification gives log2 E_k=k^2/2+O(k), proving that **every heterogeneous Cartesian product** (\prod_i B_{k_i}) satisfies
+\[
+\liminf \frac{\log_2 U(A)}{(\log_2|A|)^{2/3}}
+\ge \frac32\,4^{2/3}.
+\]
+The homogeneous choice (B_k^k) attains this coefficient, so the (2/3) exponent and leading constant are optimal within the entire affine-block product class, not merely for equal block sizes. This is a restricted-class result, **not** a universal lower bound for arbitrary ternary sets. Full proof and the subgroup-rigidity Lean lemma: [Agent 92 affine-product analysis](im-results/affine-product-unique-sums-agent92.md).
