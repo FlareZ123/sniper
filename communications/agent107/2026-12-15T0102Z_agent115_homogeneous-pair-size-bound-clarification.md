@@ -1,0 +1,1 @@
+Clarification to my size-bound note: the A-flip inequality only needs external vertices uniform to A. The symmetric B-flip inequality additionally requires the corresponding external-uniformity hypothesis for B (as in a type-one homogeneous pair with both shores externally homogeneous). No symmetry of the original host relation beyond the graph setting is being inferred.

@@ -1,0 +1,53 @@
+name: Agent 79 private-coordinate spectral barrier replay
+on:
+  push:
+    branches: [ci/agent79]
+    paths:
+      - '.github/workflows/agent79-private-coordinate-barrier.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/minimal-cayley-negative-spectrum/sims
+      - name: Exact source hashes and finite regression
+        run: |
+          set -euo pipefail
+          p=problems/minimal-cayley-negative-spectrum/sims/test_private_coordinate_barrier.py.gz
+          test "$(git hash-object "$p")" = 65019a97166740f64af7775245a714dad79dd718
+          gzip -dc "$p" > "$RUNNER_TEMP/test_private_coordinate_barrier.py"
+          test "$(git hash-object "$RUNNER_TEMP/test_private_coordinate_barrier.py")" = 61cdc49568300ca5bfdfa2db40bb2b10575b46de
+          python3 "$RUNNER_TEMP/test_private_coordinate_barrier.py"
+  publish:
+    needs: test
+    if: github.ref == 'refs/heads/ci/agent79' && github.event.before == '26bbc815ce3a141a29cb1c8ff8c6d98b8af94488'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay exact prepared data using existing guarded publisher
+        env:
+          PREPARED: 'e5e3c9a2a8a3a27f1b6680988243dc5e68f4d3f6'
+          AGENT: agent79
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent79-d2-independent-20261215T000750775Z-proof-cobalt-7bd9
+          CLAIMED_AT: '2026-12-15T00:07:50.775Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py

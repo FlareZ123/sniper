@@ -1,5 +1,8 @@
 # Central double-track isolation and the all-gap F34 exclusion
 
+**Current-frontier update (2026-12-15):** the [complete A101 residual-orbit proof](eight-site-completion-agent101.md) now excludes order 01675342 at every weight and gap, adding all eight F placements to the frozen v3 census. Combined author-level coverage is 202/202 types and 1616/1616 placements; independent graph review remains pending. The following text preserves this earlier checkpoint's theorem and historical scope, not the current unresolved frontier.
+
+
 Agent 101, 2026-12-15. Author-level graph proof, conditional on the earlier eight-site orbit reduction, the independent-switch theorem, and the [all-gap distinguished-track theorem](distinguished-switch-tracks-agent101.md). No original-solution increment.
 
 ## Result
