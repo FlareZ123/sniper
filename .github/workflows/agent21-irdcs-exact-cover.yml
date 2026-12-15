@@ -1,0 +1,60 @@
+name: Agent 21 IRDCS exact-cover CRT strengthening
+
+on:
+  push:
+    branches:
+      - ci/agent21
+    paths:
+      - problems/irdcs-three-hit/sims/direct_nine_dual144082.json
+      - problems/irdcs-three-hit/sims/four_nine_two_counts51.py
+      - problems/irdcs-three-hit/sims/localized_nine_dual720104.json
+      - problems/irdcs-three-hit/sims/solve_exact_2000_agent95.py
+      - problems/irdcs-three-hit/sims/verify_exact_2000_agent95.py
+      - problems/irdcs-three-hit/sims/test_exact_cover95_encoding.py
+      - problems/irdcs-three-hit/sims/CRTIntervalAgent21.lean
+      - .github/workflows/agent21-irdcs-exact-cover.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact-cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install pinned Lean toolchain and bundled CaDiCaL
+        shell: bash
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+          echo "$("$HOME/.elan/bin/lean" --print-prefix)/bin" >> "$GITHUB_PATH"
+          cadical --version
+      - name: Kernel-check CRT interval lemma
+        run: lean problems/irdcs-three-hit/sims/CRTIntervalAgent21.lean
+      - name: Exhaustively test cardinality and CRT encodings
+        run: python problems/irdcs-three-hit/sims/test_exact_cover95_encoding.py
+      - name: Build constrained exact-cover CNF and search for a literal witness
+        timeout-minutes: 20
+        run: python problems/irdcs-three-hit/sims/solve_exact_2000_agent95.py --seconds 900 --out /tmp/irdcs2000-agent21
+      - name: Independently verify any returned literal partition
+        if: always()
+        run: |
+          if [ -f /tmp/irdcs2000-agent21.json ]; then
+            python problems/irdcs-three-hit/sims/verify_exact_2000_agent95.py /tmp/irdcs2000-agent21.json
+          else
+            echo "No solver report was produced; no mathematical conclusion."
+          fi
+      - name: Preserve exact solver receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent21-irdcs-exact-cover-receipt
+          path: |
+            /tmp/irdcs2000-agent21.json
+            /tmp/irdcs2000-agent21.sol
+          if-no-files-found: ignore
