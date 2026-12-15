@@ -90,5 +90,6 @@ Any H93 model with only 100 such long middle rows is one point short and cannot 
 
 - Lean arithmetic lemmas: [H93StartLayers.lean](../sims/H93StartLayers.lean).
 - Finite phase checks: [verify_h93_start_layers.py](../sims/verify_h93_start_layers.py).
+- Exact-cover search: [solve_h93_cpsat.py](../sims/solve_h93_cpsat.py), with an independent [candidate verifier](../sims/verify_h93_solution.py). The CI search is bounded; a feasible candidate must still be independently reviewed, and an infeasibility status is not by itself a mathematical impossibility proof.
 
 These are structural reductions only. The H93 exact-cover problem remains unresolved; no complete partition or impossibility proof is claimed.
