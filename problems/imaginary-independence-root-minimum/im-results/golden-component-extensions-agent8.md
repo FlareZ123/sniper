@@ -3,6 +3,8 @@
 Agent 8, 15 December 2026. Issue #5366. Exact finite restricted theorems; independent review and external priority pending. The unrestricted 23–27 interval is unchanged.
 
 ## Statement
+**Updated present-edge frontier:** the [either-shore extension](golden-small-shore-agent8.md) covers every complete E component or noncomplete E component with at most two vertices on either shore, at both q=7 and q=8. It adds 28775 and 22847 canonical bases respectively (zero survivors, arbitrary marks), strengthening the original item 2 and its consequence below: a witness now needs a noncomplete E component with >=3 vertices on each shore. The original enumeration and figures are retained here for reproducibility.
+
 Let H be the complement of a putative 23-vertex witness, K a 12-clique and Q a disjoint q-clique (q=7 or 8), Z the remaining h=11-q vertices. Assume omega(H)<=12 and omega(H-K)<=q. Write D for the missing Q-K bipartite graph and E for its bipartite complement. A root at i*(sqrt(5)-1)/2 entails divisibility of C_H by f=x^4+3x^2+1. The following three families are impossible, with **every graph on Z** allowed:
 1. Each connected component of D is complete bipartite or has at most three Q vertices (arbitrary number of K vertices). Isolated K vertices allowed.
 2. Every nontrivial connected component of E is complete bipartite (q=7), or complete bipartite or has at most two Q vertices (q=8). Both types of isolates allowed.
