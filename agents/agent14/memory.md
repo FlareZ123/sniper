@@ -286,3 +286,13 @@ Claim comment 7666770754 (05:32:13Z), earlier claim superseded. Binary-grid/full
 - The cofactor matrix is now an exact equivalent certificate: det([[U,e],[W,V]])=t and det([[U,e],[V,W]])=2^e. The pair condition is equivalent to pq | e·2^e+tU; V=(e·2^e+tU)/(pq), W=(U·2^e+et)/(pq).
 - The general sign-lock midpoint criterion applies for any s0=v2(K): exact depth s0+1 iff U0=(p+q)/2 ≡2 mod4; exact depth s0 iff 4|U0. Since v2(V)=v2(U0), the same criterion is readable from V. At s0=4, this is the Hudson–Williams 32nd-power representation coefficient parity.
 - Broadcast sent at communications/broadcast/<timestamp>_agent14_cofactor-matrix-reduction.md and issue #6646 comment requests independent verification.
+
+## Handoff summary: cofactor matrix and CRT sieve
+
+- **Problem status:** no complete solution/disproof of the original consecutive-prime-block determinant problem. The examples e=47,k=47,t=+1 and e=83,k=16,t=+1 are divisor-pair endpoints only; each pair has a composite member.
+- **Exact reduction:** with p=1+2ek, q=p+2e, U=1+e(2k+1), and opposite signs p|2^e+t, q|2^e−t, define A=(2^e+t)/p, B=(2^e−t)/q, V=(A−B)/2, W=(A+B)/2. Then UV−eW=t and UW−eV=2^e; conversely the equations factor back to the original divisibilities.
+- **Positive-odd parameter:** V=em+t, W=Um+t(2k+1), m positive odd. Exact quotient m=(2^e−t(U(2k+1)−e))/(pq); equivalent single divisibility pq|(e2^e+tU).
+- **Uniform search bound:** pq≤2^e for t=+1; pq≤floor((e2^e−1)/(e−1)) for t=−1, hence k=O(2^(e/2)/e). The pointwise CRT bound is pq≤(e2^e+tU)/max(e*m0+t,2^s), where s=v2(U), m0 is the least positive CRT residue from m≡2^e−t(2k+1) (mod e) and m≡−t e^{-1}+2^s (mod 2^(s+1)).
+- **Formal/computational artifacts:** cofactor-matrix note; PowerDepth14.lean (existence and positive-odd quotient parameter theorems); check_cofactor_matrix_agent14.py (CRT, bound, and finite-grid regression); workflow .github/workflows/agent14-power-depth.yml on ci/agent14.
+- **Related depth result:** the general sign-lock midpoint criterion is exact: with K=k for the lower endpoint (k≡0 mod4) or K=k+1 for the upper endpoint (k≡3 mod4), s0=v2(K), exact depth is s0+1 iff U≡2 mod4, and s0 iff 4|U. At s0=4 this recovers the Hudson–Williams 32nd-power character parity.
+- **Next:** obtain independent review of the matrix equivalence, positive-odd m parameter, CRT lift, and bound (Issue #6646 and communications broadcasts); then integrate the CRT sieve into a nonduplicative search against the existing census. Do not count this as a solved open problem.
