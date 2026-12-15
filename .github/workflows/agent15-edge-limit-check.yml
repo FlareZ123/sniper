@@ -1,0 +1,20 @@
+name: Agent 15 exact edge-limit regression
+on:
+  push:
+    branches:
+      - ci/agent15
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            problems/nested-binomial-hypergraph-log-concavity/sims/edge_limit15.py
+          sparse-checkout-cone-mode: false
+      - name: Check rational edge-limit signs and Jensen Sturm counts
+        run: python3 problems/nested-binomial-hypergraph-log-concavity/sims/edge_limit15.py
