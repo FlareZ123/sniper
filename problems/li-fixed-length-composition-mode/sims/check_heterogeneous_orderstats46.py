@@ -1,4 +1,3 @@
-# Exact finite regression for heterogeneous conditional maximum weights.
 from fractions import Fraction
 from itertools import product
 
@@ -46,6 +45,16 @@ def test_heterogeneous_log_concave_counterexamples():
     assert second[4] ** 2 == 144
     assert second[3] * second[5] == 160
     assert second[4] ** 2 < second[3] * second[5]
+
+    # A pure exponential tilt gives an infinite algebraic family.
+    for q in range(2, 8):
+        for total in range(5, 21):
+            k = total // 2 + 2
+            mass = lambda j: q ** j + q ** (total - j)
+            a = q ** (k - 1)
+            b = q ** (total - k - 1)
+            assert mass(k - 1) * mass(k + 1) - mass(k) ** 2 == a * b * (q * q - 1) ** 2
+            assert mass(k - 1) * mass(k + 1) > mass(k) ** 2
 
 
 if __name__ == "__main__":
