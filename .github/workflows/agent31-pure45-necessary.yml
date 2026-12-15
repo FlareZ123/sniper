@@ -6,6 +6,7 @@ on:
       - '.github/workflows/agent31-pure45-necessary.yml'
       - 'problems/general-star-decomposition-threshold/sims/Pure45Necessary31.lean'
       - 'problems/general-star-decomposition-threshold/sims/test_pure45_necessary31.py'
+      - 'problems/general-star-decomposition-threshold/sims/test_pure45_ag_hall31.py'
 permissions:
   contents: read
 jobs:
@@ -34,3 +35,5 @@ jobs:
         run: lean -DwarningAsError=true -DautoImplicit=false problems/general-star-decomposition-threshold/sims/Pure45Necessary31.lean
       - name: Run exact integer regression
         run: python problems/general-star-decomposition-threshold/sims/test_pure45_necessary31.py
+      - name: Exhaust all AG(2,4) Hall cuts
+        run: python problems/general-star-decomposition-threshold/sims/test_pure45_ag_hall31.py
