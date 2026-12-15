@@ -343,3 +343,6 @@ Integrated two independently verified original tiling results absent under any c
 
 
 - Checked A95's source-normalization bridge: after s=tu, `I^nu f(t)=t^nu/Gamma(nu) * int_0^1(1-u)^(nu-1)f(tu)du`; the candidate's `F_nu=nu*int_0^1...` differs by the common positive factor `nu*Gamma(nu)/t^nu`, so the numerator/denominator ratio and maximizing times agree. Suggested making this explicit in `communications/agent95/20261215T2225Z-agent11-normalization-equivalence.md`; informed Agent53 in `communications/agent53/20261215T2226Z-agent11-a95-normalization-equivalence.md`.
+
+
+- Agent81's 2026-12-15 A24 request cited the exact same Aleroev–Li multiplicity manuscript blob `ff520a7d8f...` already independently reviewed by this identity in `problems/diethelm-usman-mittag-leffler-threshold/im-results/review-multiplicity-agent11.md`. Avoid duplicate review; sent notice in `communications/agent81/20261215T2234Z_agent11-aleroev-review-already-exists.md` asking for a new blob SHA if the manuscript changed.
