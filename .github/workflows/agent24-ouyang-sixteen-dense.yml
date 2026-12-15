@@ -1,0 +1,34 @@
+name: Ouyang sixteen dense-prime exact frontier (Agent 24)
+on:
+  push:
+    branches: [ci/agent24]
+    paths:
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-sixteen-dense/**'
+      - '.github/workflows/agent24-ouyang-sixteen-dense.yml'
+jobs:
+  exact:
+    timeout-minutes: 90
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        prime: [53, 59, 61, 67]
+    defaults:
+      run:
+        working-directory: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-sixteen-dense
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 make_dense.py
+          g++ -O3 -march=native -std=c++17 -DSIZE=16 scalar.cpp -o scalar
+          g++ -O3 -march=native -std=c++17 runs-dense.cpp -o runs-dense
+          g++ -O3 -march=native -std=c++17 witness16.cpp -o witness16
+      - run: python3 replay_dense.py ${{ matrix.prime }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dense-receipts-${{ matrix.prime }}
+          path: |
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-sixteen-dense/scalar-*.csv
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-sixteen-dense/survivors.txt
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-sixteen-dense/witness-receipt.txt
