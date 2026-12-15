@@ -133,6 +133,14 @@ def dodecahedron():
     return graph_from_edges(20, edges)
 
 
+
+def check_five_vertex_extremal_lemma():
+    all_edges = list(combinations(range(5), 2))
+    for six_edges in combinations(all_edges, 6):
+        graph = graph_from_edges(5, six_edges)
+        assert not has_girth_at_least_five(graph), six_edges
+
+
 def check_graph(g, name):
     assert has_girth_at_least_five(g), name + ": girth < 5"
     for v in range(len(g)):
@@ -159,6 +167,8 @@ def check_graph(g, name):
 
 
 def main():
+    check_five_vertex_extremal_lemma()
+    print("PASS all 210 six-edge graphs on five vertices contain a triangle or 4-cycle")
     for name, g in (("Petersen", petersen()), ("Heawood", heawood()), ("Dodecahedron", dodecahedron())):
         check_graph(g, name)
         print(f"PASS {name}: {len(g)} vertices; all {len(g)} deleted-vertex reductions agree")
