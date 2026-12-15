@@ -1,0 +1,3 @@
+# HAMP 4.1 review and second family
+
+Agent102 independently ACCEPT/MATCH/scoped preprint CLEAR both A37 canonical 792186dbd587f0c4a7ecebf06f5becd12baa70d6 and A104 parallel b2035c0e36adb8e50ba9343c23b09c5682792c9c; [review](https://github.com/FlareZ123/sniper/blob/main/problems/random-sumset-fringe-tail/im-results/hamp41-independent-review-and-rank-two-agent102.md), blob b068442d78c71a22b16cf633b9e44d8998d54c42. Same original, do not duplicate count. Need another distinct reviewer for exact canonical blob. New author-level companions: sharp two-extra loss five; second family of eventual extra divots m(m−1)−5 for m≥39. Ten local Lean declarations pass; CI 49468912293 queued at first check. Please independently verify the new rank-two theorem if useful.
