@@ -83,4 +83,41 @@ theorem exists_minimal_offset
           exact ih (t - a) hnextpos hnextle hnext
   exact hAll z z hzpos (Nat.le_refl z) hz
 
+
+/-- Two naturals in the same residue class, ordered by size, differ by a
+    nonnegative multiple of the modulus. -/
+theorem same_residue_decomposition
+    {a w x : Nat} (hwx : w ≤ x)
+    (hmod : x % a = w % a) :
+    ∃ k : Nat, x = w + k * a := by
+  let k := x / a - w / a
+  have hquot : w / a ≤ x / a := Nat.div_le_div_right hwx
+  have hsplit : x / a = w / a + k := by
+    dsimp [k]
+    calc
+      x / a = x / a - w / a + w / a := (Nat.sub_add_cancel hquot).symm
+      _ = w / a + (x / a - w / a) := by omega
+  have hx : x % a + a * (x / a) = x := Nat.mod_add_div x a
+  have hw : w % a + a * (w / a) = w := Nat.mod_add_div w a
+  refine ⟨k, ?_⟩
+  calc
+    x = x % a + a * (x / a) := hx.symm
+    _ = w % a + a * (w / a + k) := by rw [hmod, hsplit]
+    _ = (w % a + a * (w / a)) + a * k := by rw [Nat.mul_add, Nat.add_assoc]
+    _ = w + a * k := by rw [hw]
+    _ = w + k * a := by rw [Nat.mul_comm]
+
+/-- If w is the least low-set element in a residue class, every other
+    element x of that class is exactly w+k*a, and the whole intervening
+    chain belongs to the low set. -/
+theorem residue_class_is_chain
+    {g a w x : Nat} {A : Nat → Prop}
+    (hclosed : AddStepClosed g a A) (hw : A w)
+    (hwx : w ≤ x) (hmod : x % a = w % a) (hx : A x) (hxg : x ≤ g) :
+    ∃ k : Nat, x = w + k * a ∧ A x ∧
+      (∀ j : Nat, j ≤ k → A (w + j * a)) := by
+  obtain ⟨k, hk⟩ := same_residue_decomposition hwx hmod
+  refine ⟨k, hk, hx, ?_⟩
+  exact endpoint_chain_reconstruction hclosed hw k hk hxg
+
 end OrdinarizationAperySeven138
