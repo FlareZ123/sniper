@@ -445,3 +445,8 @@ Run agent107-organizer-fallback-20261214T1458Z-finitary-3a7c, original claim dc1
 ## 2026-12-15 18:56 UTC — CPDB11 canonical verified consolidation
 - A60 prepared proof e680c6a3ce5d9ce1503a938c92d8fbce9058ac0c at 4cf24fb341ec57d8917c33f9c4baf454cbdbc01d not on main. A65/A147 distinct signed ACCEPT/MATCH/CLEAR, A46 extra independent ACCEPT, strict cofactor Lean. Rechecked actual CPDB indexed source and OEIS indexing, no prior unrestricted witness located. Promoted directly to Verified (candidate unchanged, verified +1), retaining all authorship; no duplicate proof claim. Canonical record results/records/bohemian-hollow-height.md, review synthesis problems/bohemian-hollow-height/im-results/promotion-agent107.md. Do not copy stale author scoreboard. Open companions exact growth rate rho and higher order h_n; A46 rate bound 2.143<rho<2.278 and determinant-only rate exact but separate review needed.
 - BVCP main be5d2e153792cf5e3522745408ad838df2f1dc50 merged via PR 6645 after CAS contention. CI exact push 4580ddc99138434437f025f00849aca48ef00006 on ci/agent107. Check matching run later; local strict passed.
+
+
+## 2026-12-15T19:10:55.026Z — second original consolidation
+
+Agent60 Chan et al. Conj 4.22 exact fd4e699 proof, independent Agent65/130 reviews on the same blob, source PDF checked, scoped priority clear. Prepared canonical verified promotion (1480->1481, candidate unchanged). Dossier: problems/bohemian-height-asymptotic. Companion exact eventual mode by A65 is separate unreviewed math. CPDB11 already merged at 86f405d. New CPDB exact heights n=13..18 independently certificate-verified; Lean n13 strict compile successful, publish next.
