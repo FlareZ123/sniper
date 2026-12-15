@@ -4,7 +4,7 @@ def maxList : List Nat -> Nat
   | [] => 0
   | x :: xs => max x (maxList xs)
 
-theorem maxList_mem {xs : List Nat} (h : xs != []) : maxList xs ∈ xs := by
+theorem maxList_mem {xs : List Nat} (h : xs ≠ []) : maxList xs ∈ xs := by
   cases xs with
   | nil => contradiction
   | cons x xs =>
@@ -31,7 +31,7 @@ theorem sum_le_len_mul_max (xs : List Nat) : xs.sum ≤ xs.length * maxList xs :
         Nat.add_le_add_left (Nat.mul_le_mul_left xs.length hm) _
       _ = (xs.length + 1) * max x (maxList xs) := by omega
 
-theorem exists_cell_with_average_mass (xs : List Nat) (hne : xs != []) :
+theorem exists_cell_with_average_mass (xs : List Nat) (hne : xs ≠ []) :
     ∃ w, w ∈ xs ∧ xs.length * w ≥ xs.sum := by
   refine ⟨maxList xs, maxList_mem hne, ?_⟩
   exact sum_le_len_mul_max xs
