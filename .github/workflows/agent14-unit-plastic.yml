@@ -1,0 +1,13 @@
+name: Agent 14 exact displacement-one anchor-excess-two plastic census
+on:
+  push:
+    branches: [ci/agent14]
+    paths:
+      - 'problems/binomial-derivative-fingerprint/sims/unit_plastic14.py'
+      - '.github/workflows/agent14-unit-plastic.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'problems/binomial-derivative-fingerprint/sims/unit_plastic14.py'
