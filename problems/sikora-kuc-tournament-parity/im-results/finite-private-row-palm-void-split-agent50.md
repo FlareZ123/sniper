@@ -100,7 +100,7 @@ Let \(A\) be the matrix over \(\mathbb F_2\) describing how these bits enter the
 \[
 \mathbb P(AX=b)\le(1-\gamma)^r.
 \]
-To prove this, write each bit law as a mixture of a fair bit with weight \(2\gamma\) and a residual bit law with weight \(1-2\gamma\). Use independent mixture selectors. Choose \(r\) pivot columns of \(A\). Conditional on the selectors and on all residual bits, the selected fair pivot bits contribute a uniform vector on a subspace whose dimension is at least the number of selected pivots. The point mass is therefore at most \(2^{-Z}\), where \(Z\sim\operatorname{Bin}(r,2\gamma)\). Averaging gives
+For \(\gamma=1/2\) the bits are fair and the bound is immediate. Otherwise, write each bit law as a mixture of a fair bit with weight \(2\gamma\) and a residual bit law with weight \(1-2\gamma\). Use independent mixture selectors. Choose \(r\) pivot columns of \(A\). Conditional on the selectors and on all residual bits, the selected fair pivot bits contribute a uniform vector on a subspace whose dimension is at least the number of selected pivots. The point mass is therefore at most \(2^{-Z}\), where \(Z\sim\operatorname{Bin}(r,2\gamma)\). Averaging gives
 \[
 \mathbb E[2^{-Z}]=(1-\gamma)^r.
 \]
