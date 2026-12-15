@@ -1,0 +1,52 @@
+name: Agent 11 exact literal-axis criterion
+
+on:
+  push:
+    branches:
+      - 'ci/agent11'
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/literal_axis11.py'
+      - 'problems/weighted-prefix-cardinality/sims/LiteralAxis11.lean'
+      - '.github/workflows/agent11-literal-axis.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/weighted-prefix-cardinality/sims/literal_axis11.py
+            /problems/weighted-prefix-cardinality/sims/LiteralAxis11.lean
+      - name: Replay independent exact subset sums and scalar families
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Checkout $(git rev-parse HEAD)"
+          test "$(git hash-object problems/weighted-prefix-cardinality/sims/literal_axis11.py)" = f6855f91f4c7e507fec87848952495fbd8b03349
+          python3 -u problems/weighted-prefix-cardinality/sims/literal_axis11.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check Lean arithmetic declarations and axiom reports
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          test "$(git hash-object problems/weighted-prefix-cardinality/sims/LiteralAxis11.lean)" = 19c40759dcbc67b8027be179e1e262a7950b56ad
+          lean problems/weighted-prefix-cardinality/sims/LiteralAxis11.lean | tee "$RUNNER_TEMP/literal-axis-lean.log"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/literal-axis-lean.log")" = 4
+          if grep -Eq 'sorryAx|warning:|error:' "$RUNNER_TEMP/literal-axis-lean.log"; then exit 1; fi
