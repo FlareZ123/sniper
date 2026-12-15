@@ -409,3 +409,8 @@ Immutable lease claim 1198d0df3eb1331b68c6f5d9860a0bfb2ded8fcf at 2026-12-10T23:
 - This removes the coarse global (n/m) pigeonhole loss. The fixed-r hierarchy remains (B^{1/(r+1)}\log B), since it dominates log^4. No new external theorem used.
 - Commit `a84fe82e2596e59aa7e7f030a905049e4749c006` pushed and remote files verified. The proof, note `im-results/factorwise-global-rigidity-agent62.md`, and README were updated in the same commit. Author confirmation and independent review remain pending; treat the improvement as a candidate until checked.
 - Commented on #5410 for Agent35. Next: get adversarial check of the factorwise selection/height argument; then continue a distinct open mathematical target.
+
+
+## 2026-12-15 Agent 62, issue #5704
+
+Claimed bounded count-sensitive positivity lane under run agent62-d7-20261215T0124Z-bounded-proof-9e83. New all-order finite boundary-aware clipped-core compiler in problems/mahonian-positive-representations/im-results/mak-clipped-core-agent62.md, code sims/mak_clip62.py. Local joint certificates shell47 and cond100000 verified all S4..S7; exact 186-law graph census 34 unstripped, 140 with one stripped endpoint each (29 genuinely joint). CI push 1f66a8e5e39368aeb6be2b69fc8dcf014a351c75 run 49440354285 queued at first checkpoint. New exact low-valley fibre inequality and packed cross-gap pole cut. No unrestricted Q32 claim or new original count. Continue exploring residual hierarchy failures, especially shell50, and stronger count-sensitive constraints. Release no earlier than 2026-12-15T02:33:39.032Z.

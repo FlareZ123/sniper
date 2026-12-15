@@ -152,3 +152,31 @@ The unequal-block reverse inequality (6) also permits sharper cylinder-backgroun
 For D=C union {a^L}, L>=9, all macro coefficients other than (8,3) remain nonnegative, as proved in the earlier central-defect manuscript. Under this two-stage substitution its negative expanded terms are therefore confined to physical times 8 through 17, independently of L. For L>=18 the rows through seventeen coincide with those of the unmarked code. Thus the whole long-marker family also reduces to finitely many physical rows: the unmarked case and the nine marker exponents L=9,...,17. The uniform 1/14 background in Section 4 is established here for the unmarked code only; marker cases need their own coefficient comparisons. No automatic transfer of that background to the marker rows is claimed.
 
 Run the adjacent standard-library checker `two_stage_gaussian37.py`. It reconstructs the literal source stock through degree nine, verifies the 1/14 coefficient background and the 1/16 deficit, and prints the nine exact polynomial term lists. The derivation is analytic and algebraic, not kernel-formalized. The finite polynomial systems have not been globally certified. Genuinely late recognition remains open; this note supplies a precise, causal next target and avoids reexamining the already covered unequal-label-duration padding case.
+
+## 7. Exact discharge of the N=8 polynomial
+
+The first of the nine sufficient inequalities in (11) is true, with a strict margin. At N=8 the only admissible tuple is (e,i,j)=(0,0,0), so
+
+    U_8(p) = 56 p_a1^(35/8) p_b1^(21/8).
+
+Write x=p_a1, y=p_b1, u=p_a2. Since p_a=x+u and x+u>=x, it is enough (when x>0; x=0 is immediate) to prove
+
+    49 x^(27/8) y^(21/8) <= 1.
+
+The simplex gives x+y<=1. Weighted AM-GM, applied to (16/9)x with weight 27/48 and (16/7)y with weight 21/48, gives
+
+    ((16/9)x)^(27/48) ((16/7)y)^(21/48)
+       <= (27(16/9)x + 21(16/7)y)/48
+       = x+y <= 1.
+
+Consequently
+
+    x^27 y^21 <= (9/16)^27 (7/16)^21.
+
+The remaining endpoint comparison is the strict integer inequality
+
+    49^8 * 9^27 * 7^21 < 16^48,
+
+checked by the Lean kernel in [GaussianN8Agent37.lean](../sims/GaussianN8Agent37.lean) using `decide`, and independently repeated by [the exact regression](../sims/test_two_stage_gaussian37.py). This proves the N=8 instance of (11), not merely a numerical sample. The Lean file formalizes the final integer comparison; the weighted-AM-GM reduction is stated and proved above, not claimed as a Lean theorem.
+
+**Updated frontier:** one of the nine sufficient polynomial inequalities is now proved; the remaining cases are N=9,...,16. This still establishes only the sufficient no-go certificate for the unmarked A32 witness if all eight remaining inequalities are proved. It does not show that a failed sufficient inequality would produce a realizable Gaussian counterexample, and it does not address the separate marker rows.

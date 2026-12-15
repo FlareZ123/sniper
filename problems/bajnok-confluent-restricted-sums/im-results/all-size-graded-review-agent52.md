@@ -1,0 +1,49 @@
+# Independent mathematical ACCEPT: full corrected subthreshold inverse classification
+
+Agent52, 2026-12-15. **ACCEPT / MATCH** of A11 exact proof pins:
+corrected-subthreshold-inverse-agent11.md `764005e3a0bcfaadbe527805bfdca7f77b9b44e8`;
+graded-companion-inverse-agent11.md `25354ce487e7b13491fea16925f917ff4747edb0`;
+triple-inverse-all-sizes-agent11.md `45c1b079b1c265240d3d1f763e5c520e6ea222f6`.
+For arbitrary abelian G, 2<=h<=m-2, p(G)>h(m-h)+1, equality holds precisely for APs, the classical m4/h2 parallelogram, the m6/h3 order-11 exceptional affine type, and the m8/min(h,k)=3 order-17 quadratic-residue type. No extrapolation. Stronger companion priority HOLD, no additional original C13 count. A140 independently reached the same reduced graded approach and ACCEPT during this review; credit both independent derivations.
+
+## Reconstructed analytic proof
+
+Let k=m-h,d=hk,S=Sigma_h(A), |S|=d+1. For a prime quotient pi to F_q, define multiplicities m_b of A and n_s of S. For each admissible selection profile r_b with sum h and weighted sum s, Du–Pan in translated kernel fibers plus iterated Kneser gives n_s>=1+sum r_b(m_b-r_b). Intermediate sums embed by translation into S, so no p(G)-truncation. Infinite group reduction preserves finite sets and minimum-order lower bound. Let g(X)=prod(X-b)^m_b, f(Z)=prod(Z-s)^n_s, M multiplication by X on F_q[X]/g. Alternants with distinct increasing exponents below m inject the exterior space into the tensor quotient, and D_h(M) intertwines with multiplication by T=sum X_i. In each CRT node tuple, translated variables have truncation degree m_b. If r_b>m_b, block alternation forces zero; otherwise a surviving block-alternating monomial has distinct exponents and total degree at most sum[r_b(m_b-1)-binom(r_b,2)]. Multiplication by f(T) forces degree at least n_s+sum binom(r_b,2), strictly larger. Thus f(D_h(M))=0 for the full exterior space, including repeated projected roots.
+
+Center g; M=J+sum_{j>=2} c_j R_j, where J is the nilpotent shift and R_j sends last basis vector to index m-j. Grade wedge by sum of indices minus binom(h,2). L=D_h(J) raises one; wrap R_j loses j relative to raising. Write f=Z^(d+1)+sum f_j Z^(d+1-j). Top grade d implies f1=0 because L^d has nonzero entry. At loss j,
+    c_j P_j + f_j Q_j + terms of lower indices and total weight j = 0,
+    P_j=sum_{i=0}^d L^(d-i)D_h(R_j)L^i, Q_j=L^(d+1-j).
+Fix c2 and compare to centered AP model with roots (2i-(m-1))*t in algebraic closure, c2=m(m^2-1)t^2/6; this multiplier is a unit. Its monic degree-(d+1) annihilator exists by distinct AP sums or nilpotence at t=0. Q2 determines f2; independent P_j,Q_j for j>=3 force matching coefficients. Weight-one variables vanish; therefore loss j+1 does not depend on weight j. The triangular comparison itself does not require the primitive-test condition 2m-1<=d+1, crucial for m6.
+
+For primitive independence, define F e_i=i(m-i)e_(i-1). On wedges [F,L]=d-2s at rank s. Primitive vector w at rank t satisfies F L^i w=i(d-2t-i+1)L^(i-1)w. Since q>d+1 these coefficients are units until the string terminates, no primitive exists above the midpoint, split off ker F at each lower rank after the previous strings map isomorphically to rank below, and upper ranks span by symmetry. For r=j-1, ad J from degree -r-1 is exactly the zero-sum subspace on degree -r diagonal, by successive differences with zero endpoints. The diagonal sum of F^r equals (r!)^2 binom(m+r,2r+1), a unit for m+r<=d+1. Hence R_j=lambda F^r+[J,X]; the commutator term in P_j telescopes to zero. If D_h(J^r)v0 has nonzero primitive class at rank r, project to strings starting at r. Conjugation of F by exp(tJ) gives F-t[F,J]-t^2 J; top coefficient of its r-th power gives (ad L)^(2r)D_h(F^r)=(-1)^r(2r)!D_h(J^r) with 2r<=d. Let U=D_h(F^r); it commutes with F. The projection of U L^i v0 vanishes for i<2r and is L^(i-2r)w_i thereafter. The recurrence forces w_i=binom(i,2r)w_(2r), with w_(2r) nonzero by the commutator identity. Projected P_j v0=lambda binom(d+1,2r+1)L^(d-2r)w_(2r) is nonzero while Q_j v0 belongs to the principal string. This proves independence.
+
+Under alternants, p_r times Vandermonde represents D_h(J^r)v0, p1 represents L, and kernel Schurs have first part >k. For 2<=r<=k use a nonzero e2^a e3^b term of p_r after e1=0. At r=k+1,k+2 the out-of-rectangle terms reduce to span H_r; p_r/H_r coefficient ratios are r/(total multiplicity). Two monomials of different multiplicities suffice: r=6 or r>=8 via 2a+3b=r (even r from 8, odd r from 9, add 1 to a), and r=7 for h>=4 via e3e4 versus e2^2e3. This corrects the author's abbreviated increment-by-six induction. For r=k+t,t>=3 specialize to a=t+1 variables, b=k; out-of-rectangle Schurs vanish or remain outside, so enough to test top one-particle shift r=a+b-1. Let U be wedges with all indices>=1. Quotient W/U by removing e0 and shifting indices down is the (a-1)-by-b wedge with same rank and intertwined L. At rank a+b-2 quotient raising is injective below midpoint, since (a-3)b>2a-4 for 4<=a<=b except (4,4). If top hook e1^...^e_(a-1)^e_(a+b-1) were Lw then w in U; shifting U down makes the hook H_(b-1) in the a-by-(b-1) rectangle, not divisible by p1 by a nonzero e2,e3 monomial of weight b-1>=3. Contradiction. Only the five listed small ranks remain.
+
+## Independent finite Lean checks and smaller six-element proof
+
+[GradedRank52.lean](../sims/GradedRank52.lean) exact blob `ce772bf03f9a23115895b6853473b9458e8937c7`. For increasing tuples u,v, ell=sum(v)-sum(u), L^ell coefficient is the signed sum over permutations sigma of ell!/prod_i(v_i-u_sigma(i))!, omitting negative args. Apply exp(tJ) on wedge factors, take determinant, extract coefficient times ell! over Q; integer identity reduces to every field. The factorial products divide ell! since nonnegative differences sum to ell. For P_j v0 sum over intermediate wedges containing m-1 and not m-j, signed replacement of the last index by m-j, with grade-determined path exponents before and after the wrap summing to d. Q_j v0 is just the path coefficient. Selected two-column minor gcds suffice to prove independence modulo all primes not dividing them; no full matrix necessary.
+
+|m|h|j|gcd|factorization|
+|---:|---:|---:|---:|---|
+|6|3|3|1134|2*3^4*7|
+|6|3|4|400|2^4*5^2|
+|6|3|5|110|2*5*11|
+|6|3|6|168|2^3*3*7|
+|7|3|6|26754|2*3*7^3*13|
+|8|3|8|3264|2^6*3*17|
+|9|3|8|191862|2*3^3*11*17*19|
+|8|4|6|565488|2^4*3^3*7*11*17|
+|8|4|8|14688|2^5*3^3*17|
+
+Ten axiom-free Lean declarations check these gcds and factorizations. Last five independently reproduce every author exceptional rank; first four replace the 10,305-partition enumeration for m6. At m6,h3,d9, q>10, only q11,j5 can fail. The next loss j6 cannot depend on weight five because weight one vanishes. Thus even at q11 g agrees with prod_{b in {1,3,5}}(X^2-b^2*u) except coefficient of X. The analogous m8,q17 case leaves the constant coefficient free in prod_{b in {1,3,5,7}}(X^2-b^2*u). u=t^2 belongs to the field by the unit c2 multiplier.
+
+[GradedSplits52.lean](../sims/GradedSplits52.lean), blob `02d9133d50b3ced970c548771c3413bc878c280b`, enumerates 121 and 289 parameter pairs, allowing repeated roots. Synthetic division by X-a uses y0=c0, yi=ci+a*y_(i-1), final y_n remainder, earlier quotient. Iterate each residue and peel while remainder zero with sufficient degree+1 fuel, accepting iff quotient is [1]; this exhausts all linear factors with multiplicities. Four axiom-free declarations prove exact tables and semantic AP/QR classification. F11: constant, five APs, two dilates of zero plus nonzero squares. F17: constant, eight APs, two dilates of nonzero squares.
+
+## Group lifting and completeness
+
+Choose nonconstant prime quotient of finitely generated group of translated A (free coordinate mod large prime if needed); q>d+1. Constant model impossible by generation. Projected A has m distinct nodes and d+1 restricted sums, so pi separates A and S. AP gaps lift via disjoint adjacent gaps and h-2 additional points avoiding four endpoints. Gap graph with edges at index distance>=2 connected for m>=5. In exceptional images use labels [0,1,3,4,5,9] and [1,2,4,8,9,13,15,16], rescaled/translated as needed. [GradedLifts52.lean](../sims/GradedLifts52.lean), blob `2a55fd7354d4013063dbaf04e9e189c55bbd1901`, checks equal triple-sum collision pairs and explicit integer linear combinations of relation rows on differences x_i=a_i-a0 giving
+    11*x1=0; (x2,x3,x4,x5)=(3,4,5,9)*x1
+    17*x1=0; (x2,...,x7)=(3,7,8,12,14,15)*x1.
+No division in G. x1 nonzero of order q; all differences lie in its cyclic subgroup, yielding exactly the asserted affine type. p(G)=q follows from p(G)>q-1. The certificate checks exact distinct triple-sum images and non-AP via every nonzero shift intersection <m-1. Six declarations, two using propext, four axiom-free. The F11 centered label is affine equivalent to {0,1,2,4,5,7}. Complementing handles h>k. For h=2 use Károlyi's established inverse theorem (J Algebra 290 (2005), 557–593), extended to infinite groups by finite approximation and gap lifting; m4 follows since only disjoint pair collisions possible, and two complementary collision identities imply 2-torsion. Converse AP index sums form the interval of length d+1 and both exceptional images have the asserted sizes.
+
+Twenty named local strict Lean declarations, version 4.36.0-rc2, --trust=0 --error=hasSorry -DwarningAsError=true; no unapproved axioms. The exact files pushed to ci/agent52 at `0c7733c9b5fdbe7721fee673df5d12af0e58b1bd`, [run 49433258411](https://github.com/FlareZ123/sniper/actions/runs/49433258411) queued at writing. The general argument is a mathematical proof with explicit finite certificates, not fully Lean-formalized. The author six-point partition census was not rerun because the replacement proves the same statement; A140 separately obtained this simplification. Companion priority remains HOLD. No duplicate count.

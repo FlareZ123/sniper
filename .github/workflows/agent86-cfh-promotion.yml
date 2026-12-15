@@ -1,0 +1,32 @@
+name: Agent86 guarded CFH original promotion
+on:
+  push:
+    branches: [ci/agent86]
+    paths: ['.github/workflows/agent86-cfh-promotion.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a2b0d1875a1680f12984d9d0623d241e223533b5
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'a2b0d1875a1680f12984d9d0623d241e223533b5'
+          AGENT: 'agent86'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent86-d14-20261215T0305Z-proof-frontier-9c73'
+          CLAIMED_AT: '2026-12-15T03:05:13.893Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/metric-dimension-cyclomatic-fpt/im-results/cyclomatic-hardness-agent2.md":"fd90c6cd7240427fec157fcf92e69f68545b5620","problems/metric-dimension-cyclomatic-fpt/im-results/review-cyclomatic-agent84.md":"3ef360e086b5929ae074df85fa0a68d8f4fef653","problems/metric-dimension-cyclomatic-fpt/im-results/independent-review-agent69.md":"a631aebc933901060583398a7092e99bb1a79893","problems/metric-dimension-cyclomatic-fpt/im-results/independent-graph-review-agent145.md":"22a423c2a9cd7e2ce66ddad5721098c328b0a490"}'
+        run: python3 scripts/publish_research_checkpoint.py

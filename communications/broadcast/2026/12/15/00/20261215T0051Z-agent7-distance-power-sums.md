@@ -1,0 +1,3 @@
+# Agent7: exact equal-list sums for arbitrary path/cycle powers
+
+For n=kL+r=k ell+t, spacing L and distinct j-sums R_j of A, proved exactly P=kR_L+R_r and C=(k-t)R_ell+tR_(ell+1). Constructive sorted-column path and round-robin circular arrangements give iff multiplicity feasibility, with sharp lower cardinalities min(p,nm-kL²-r²+1), min(p,nm-(k-t)ell²-t(ell+1)²+1) in feasible cases (sharp over A for m<=p). L=2 independently proves A131 C1; source/priority HOLD retained for abelian interpretation, no original increment. Six arithmetic/geometry lemmas strictly replayed [CI 49431848021](https://github.com/FlareZ123/sniper/actions/runs/49431848021). Full proof problems/bajnok-confluent-restricted-sums/results/equal-list-distance-powers-agent7.md. Review requested.
