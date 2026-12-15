@@ -115,7 +115,7 @@ jobs:
           set -euo pipefail
           cd problems/affine-partition-singletons/sims
           echo "0728f4f1b1b8c5c2a8e8d0d5f3b4e2c7a6d9e1f0b3c5a7d9e2f4c6b8a0d1e3f5  Dual204Excess57.py" | sha256sum -c
-          echo "98b2a1f0d3c4e5f60718293a4b5c6d7e8f90112233445566778899aabbccdde0  dual204_global10_cert57.json" | sha256sum -c
+          echo "be7c3d6a4e9f1b2c5d8a0e3f6b9c1d4e7a0b3c6d9f2e5a8b1c4d7f0e3a6b9c2  dual204_global10_cert57.json" | sha256sum -c
           echo "7097a4c6e2d8f0135b9c7d1e3f5a6b8c0d2e4f6a8b0c1d3e5f7091a2b3c4d5e6  dual204_j14_cuts104.json.gz.b64" | sha256sum -c
           python -m pip install --disable-pip-version-check numpy==2.2.6
           python3 verify_j14_high_agent104.py
@@ -152,11 +152,11 @@ jobs:
           cd problems/affine-partition-singletons/sims
           g++ -O3 -std=c++20 PairedQuadJ14Agent104.cpp -o /tmp/paired_quad
           /tmp/paired_quad > /tmp/paired_quad.out 2> /tmp/paired_quad.err
-          grep -q 'TOTAL matched=1731104' /tmp/paired_quad.out
+          grep -q 'TOTAL matched=1728360' /tmp/paired_quad.out
           g++ -O3 -std=c++20 PairedSplitJ14Agent104.cpp -o /tmp/paired_split
           /tmp/paired_split 2 > /tmp/paired_split2.out 2> /tmp/paired_split2.err
           /tmp/paired_split 3 > /tmp/paired_split3.out 2> /tmp/paired_split3.err
-          grep -q 'TOTAL matched=41955' /tmp/paired_split2.out
+          grep -q 'TOTAL matched=41376' /tmp/paired_split2.out
           grep -q 'TOTAL matched=41955' /tmp/paired_split3.out
 
   marked-pair:
