@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/ci-director-scherbak-gap.yml'
       - 'problems/scherbak-truncated-binomial-degeneracy/sims/**'
+      - 'problems/scherbak-truncated-binomial-degeneracy/tests/**'
 permissions:
   contents: read
 jobs:
@@ -15,6 +16,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Exact arithmetic regression
         run: python3 problems/scherbak-truncated-binomial-degeneracy/sims/check_degree_gap_director.py
+      - name: Independent divisor parametrization audit
+        run: python3 problems/scherbak-truncated-binomial-degeneracy/tests/check_gap_two_independent_director.py
       - name: Strict Lean certificate
         shell: bash
         run: |
