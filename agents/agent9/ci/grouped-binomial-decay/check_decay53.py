@@ -103,9 +103,27 @@ assert midpoint < -Q(39, 500)
 assert variation < Q(3, 2000)
 assert midpoint + variation < -Q(3, 40)
 
+
+# Uniform monotonicity: K'(t)<-70 on the interval corresponding to 3/5<=rho<=1.
+Kprime = [Q(i) * K[i] for i in range(1, len(K))]
+t_right = Q(221, 110)
+derivative_uppers = []
+for i in range(8):
+    left = tlo + (t_right - tlo) * i / 8
+    right = tlo + (t_right - tlo) * (i + 1) / 8
+    center, radius = (left + right) / 2, (right - left) / 2
+    shifted_prime = [Q(0)]
+    for c in reversed(Kprime):
+        shifted_prime = padd([c], pmul([center, Q(1)], shifted_prime))
+    shifted_prime = trim(shifted_prime)
+    upper = shifted_prime[0] + sum(abs(shifted_prime[k]) * radius**k for k in range(1, len(shifted_prime)))
+    assert upper < -70
+    derivative_uppers.append(upper)
+
 print("PASS: eight exact moment equations")
 print("PASS: exact derivative numerator identity")
 print("PASS: fifth-root rational enclosure")
 print("PASS: K(mid) < -39/500")
 print("PASS: Taylor variation < 3/2000")
-print("PASS: K(t) < -3/40 for t=(11/10)^(3/5)+(10/11)^(3/5)")
+print("PASS: K(t) < -3/40 for every rho in [3/5,1]")
+print("PASS: K prime < -70 on eight exact subintervals")
