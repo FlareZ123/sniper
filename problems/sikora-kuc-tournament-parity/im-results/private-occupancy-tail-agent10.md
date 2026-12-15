@@ -57,6 +57,10 @@ The same argument controls the total number of candidate labels in overfull acti
 \[
 A_Q^{\rm core}(t)=\sum_{n\ge Q}\frac{(tSL)^n}{n!}\longrightarrow0.
 \]
+More explicitly, for every \(u>0\),
+\[
+A_Q^{\rm core}(t)\le e^{-uQ}\exp(tSL e^u),
+\]
 Expanding \(t^{\sum_iN_i\mathbf1_{\{N_i\ge Q\}}}\) over activated cores and applying the pooled factorial-witness estimate gives
 \[
 \mathbb E\!\left[Vt^{\sum_iN_i\mathbf1_{\{N_i\ge Q\}}}\right]
