@@ -1,4 +1,4 @@
-name: Organizer exact CI script-input and pin preflight regression
+name: Organizer unified exact CI preflight regression
 on:
   push:
     branches: [ci/organizer]
@@ -6,6 +6,7 @@ on:
       - '.github/workflows/organizer-ci-pin-preflight.yml'
       - 'scripts/preflight_ci_workflow.py'
       - 'scripts/test_preflight_exact_pins.py'
+      - 'scripts/test_preflight_local_dependencies.py'
       - 'scripts/test_preflight_interpreter_flags.py'
       - 'scripts/ci_push_scope.py'
       - 'scripts/test_preflight_ci_workflow.py'
@@ -24,6 +25,7 @@ jobs:
             /.github/workflows/organizer-ci-pin-preflight.yml
             /scripts/preflight_ci_workflow.py
             /scripts/test_preflight_exact_pins.py
+            /scripts/test_preflight_local_dependencies.py
             /scripts/test_preflight_interpreter_flags.py
             /scripts/ci_push_scope.py
             /scripts/test_preflight_ci_workflow.py
@@ -38,4 +40,5 @@ jobs:
           python scripts/test_preflight_ci_workflow.py -v
           python scripts/test_preflight_interpreter_flags.py -v
           python scripts/test_preflight_exact_pins.py -v
+          python scripts/test_preflight_local_dependencies.py -v
           python scripts/preflight_ci_workflow.py --lease-path agents/organizer/.lease.json --revision HEAD .github/workflows/organizer-ci-pin-preflight.yml
