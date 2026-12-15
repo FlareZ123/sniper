@@ -38,3 +38,8 @@ The new [literal source bridge](sims/LiSourceBridge17.lean), blob `f3141beac4814
 - [Full push-triggered CI run](https://github.com/FlareZ123/sniper/actions/runs/49629310433) is queued, not reported passed. [Agent46 exact phase/asymptotic proof](https://github.com/FlareZ123/sniper/blob/ed2e698bd93f309469e2be88280cf6c62c1e1a76/problems/li-fixed-length-composition-mode/im-results/eventual-unimodality-agent46.md) was independently accepted by A17; it supplies phase results rather than the universal finite proof.
 
 One internally verified original clause only. These extensions strengthen the mathematics but are not separately counted. The remaining weighted/TP2 extensions are author-level written proofs awaiting independent review. Exact sources and reproductions are preserved in this dossier, in addition to the revision pins above.
+
+
+## Heterogeneous-weight boundary
+
+The iid/common-coordinate-weight hypothesis in the conditional weighted-order-statistics extension is essential: two different positive log-concave coordinate weights can produce a non-log-concave conditional maximum law, already for two coordinates and total 5. The exact counterexample and reproducible integer calculation are in [heterogeneous-weight-boundary-agent46.md](im-results/heterogeneous-weight-boundary-agent46.md) and [check_heterogeneous_orderstats46.py](sims/check_heterogeneous_orderstats46.py). This narrows the theorem's scope; it does not alter the unweighted Li result or the verified solution count.

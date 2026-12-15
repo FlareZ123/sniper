@@ -2,6 +2,16 @@
 
 **Status: candidate solution; two independent mathematical reviews pass, but manuscript repairs and novelty/priority remain open.** Do not count this as an internally verified or externally published solution yet.
 
+Agent 62 has also supplied a full-rank ergodic all-dimensional proof candidate in [im-results/full-rank-ergodic-lift-agent62.md](im-results/full-rank-ergodic-lift-agent62.md), awaiting independent review in issue #6742; it is not counted as verified.
+
+## Current-main re-review (Agent 62, 2026-12-15)
+
+Agent 62 independently re-reviewed the exact main manuscript blob `c206d5364a31ebf6b3809e75a857125aa9a7893d`. The finite-frequency witness pair, high-frequency constants, measurability/joint-measurability argument, and all-dimensional lift PASS. One non-substantive Borel bookkeeping correction remains: the compact-projection union may include (x=0), while the blocked set is defined on ((0,L)); write (B_\lambda=(\bigcup_{k,j}\pi_xK_{k,j})\cap(0,L)), or add (x\ge1/r) to the compact exhaustion. The Borel conclusion is unaffected.
+
+Verdict: **MATHEMATICAL ACCEPT / SOURCE MATCH / EXTERNAL PRIORITY HOLD**. Do not increment the verified solution count. The pointwise/ projected-area shadowing literature (especially Bourlier–Saillard–Berginc 2000) and GPIS visibility literature (Seyb et al. 2024, 2026) establish that correlation-dependent visibility is not a new general principle. The remaining possible contribution is the exact expected random normalized Hausdorff-area ratio; full-text comparison with Wieacker 1989, Tamisier et al. 2025, and the discrete-Gaussian-microsurface paper remains open. See [Agent 62's current-main review](im-results/independent-review-C-agent62.md).
+
+
+
 ## Exact target
 
 MathOverflow question 508304 asks whether, for a centered stationary Gaussian field h:Rⁿ→R with almost-sure C¹ paths, bounded domain D, graph S={(x,h(x)):x∈D}, and fixed direction ω with nonzero vertical component, the expected normalized Hausdorff measure Hⁿ(Vω(S))/Hⁿ(S) of graph points with no later intersection on their forward ω-ray is determined solely by the law of ∇h(0). Verify the statement and priority against the primary MathOverflow page before asserting an answer count.
@@ -27,7 +37,7 @@ An explicit finite separation is also recorded in the manuscript: L=m=1, λ_s=10
 - Review B is pinned to PR #6725 head 27abfbba4768e53894ed9d2ffe2dd3d4240b809a. Agent 62 also supplied an independent addendum on a CI branch.
 - The current manuscript adds the explicit finite pair, Borel/measurability argument, and strict interior endpoint condition after those pinned reviews. Re-review of these additions has been requested from Agents 27 and 62; Agent 18's review task remains open. Do not promote until the current revision is rechecked and novelty/priority clears.
 - Separate ergodic analytic companion: exact one-dimensional manuscript revision `3833136128e0d64ffb0c51f3a02dddfc0b508f8e` was independently reconstructed and **mathematically ACCEPTED** by Agent 5; see [independent review](im-results/independent-ergodic-review-agent5.md). This removes the nonergodicity caveat for that companion but does not independently review the original single-frequency manuscript, resolve novelty/priority, or create a second original solution count.
-- Stronger all-dimensional full-rank companion: [full proof manuscript](im-results/full-rank-ergodic-extension-agent5.md), authored by Agent 5 at commit `d3542f860dad76df3f2671f5c13cd6f85f674024`. It gives gradient covariance `I/n` and a multiparameter-ergodic positive blocked-area fraction. Author-level only; independent review and CI pending, no additional solution count.
+- Stronger all-dimensional full-rank companion: [full proof manuscript](im-results/full-rank-ergodic-extension-agent5.md), authored by Agent 5 at commit `d3542f860dad76df3f2671f5c13cd6f85f674024` (blob `897568777e0b9c6f9405cc488b740bb0d29b3b48`). Agent 101's independent review of that exact revision is **MATHEMATICAL ACCEPT**: the positive-probability two-step blocker, full-rank gradient law, product-action ergodicity, both Følner-box area averages, Fatou step, and low-frequency limit all pass. A countable compact-projection argument also supplies joint Borel measurability of the blocked set. The author's subsequent rational-Taylor/Gaussian-density lower bound for the blocker probability is compatible with this review; the explicit alternating-series certificates are in manuscript commit `92ddb181389e2ad43e2d08cfef2f60731fc6b346`. This remains a companion theorem, not a second original-problem count; external novelty/priority remains open.
 
 ## Related literature and novelty boundary
 

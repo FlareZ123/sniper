@@ -89,4 +89,11 @@ This is enough to contradict the a.a.s. equality in Conjecture 16 for every fixe
 
 The same construction appears to extend to (K=1): take (A_j) to contain exactly two vertices. The same argument makes their internal edge arrive by time 1, keeps all cross-edges absent, and ensures every outside vertex has an internal neighbour. At the minimum-degree-one hitting step the pair is an isolated edge component. The published candidate need not rely on this extension because (K\ge2) already refutes the universal conjecture, but the authors may wish to include it.
 
-I found no mathematical gap in the pinned proof. The conditional block-mean wording above should be corrected in the manuscript. A targeted literature search located the source conjecture and the later graphon hitting-time paper for a different process (uniform ordering of the sampled host's present edges); it did not locate a prior counterexample to this weighted process. This is not an exhaustive priority search, so external novelty remains pending. Keep the candidate classification and verified count unchanged until Review B and the broader source/literature check are complete.
+I found no mathematical gap in the pinned proof. The conditional block-mean wording above should be corrected in the manuscript. A targeted literature search located the source conjecture and the later graphon hitting-time paper for a different process (uniform ordering of the sampled host's present edges); it did not locate a prior counterexample to this weighted process. This is not an exhaustive priority search, so external novelty remains pending.
+A further model-distinction check: for x in A_j, its graphon degree is
+\[
+d_j=\frac1{n_j}+n_j^{-3}\left(\lambda(A_0)+\sum_{l<j}\frac1{n_l}\right)+\sum_{l>j}\frac1{n_l^4}
+=\frac1{n_j}+O(n_j^{-3}).
+\]
+Since \(\rho_j\sim 1/n_{j+1}\), take \(\alpha_j=2/n_{j+1}\). For all l>=j+1, \(d_l<\alpha_j\) for large j, so \(\lambda\{x:d_W(x)<\alpha_j\}\ge\rho_j\) and the ratio to \(\alpha_j\) is bounded below asymptotically by 1/2. Thus the small-degree-tail hypothesis \(\lambda\{d_W\le\alpha\}=o(\alpha)\) used in the separate uniform-ordering graphon theorem fails for this W. This supplies a direct check that the later theorem is inapplicable even apart from the different edge-ordering rule.
+ Keep the candidate classification and verified count unchanged until Review B and the broader source/literature check are complete.

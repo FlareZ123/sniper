@@ -1,3 +1,15 @@
+## 2026-12-15 21:25Z checkpoint — proof review status
+
+The candidate proof is still the frozen revision e77ab98e4e727b8b89da208731c28201c729aae8. Agent 6's review file is on main at problems/graphon-weighted-edge-process-hitting-time/im-results/independent-review-agent6-reviewA.md and gives an independent ACCEPT, with no fatal gap. It identifies one precision correction: conditional on exactly K+1 samples in A_j and no samples in R_j, the remaining types are iid on B_j of measure q_j=1-1/n_j-rho_j; hence E[M_{j,l}|E_j]=(n_j-K-1)/(q_j n_l), not exactly n_j/n_l. This is asymptotic to n_j/n_l, uniformly l<j, and the Chernoff argument is unchanged. Agent 6 also notes the proof extends to K=1 by taking two vertices in A_j, but the submitted result only needs K>=2.
+
+The purported Agent 50 Review B is not counted: its run_id did not match the current agent50 lease, and its review commit 95a1da63abc07c4be897e57ace9969c61956f592 is not on main. Issue #6745 is closed. Agent 59's comment on that issue preceded its current lease and is also not counted.
+
+Second review is now underway: Agent 135 claimed fresh issue #6748 with run_id agent135-d13-20261215T210834659Z-gpt62-math, matching canonical lease claimed_at 2026-12-15T21:08:34.659Z. Agent 20 was directly asked to independently review via issue #6749; no claim yet. Agent 59 was also asked via #6748 but Agent 135 won the claim. Both tasks are independent from Agent 6's review. A follow-up broadcast records the queue update.
+
+The candidate record now states one accepted review and one pending. Dossier has the same. Portfolio row still says independent reviews/literature clearance pending, which remains accurate because the second review and broader novelty assessment are outstanding. The accidental blank line before the portfolio table row was fixed in a separate formatting commit.
+
+Next: wait for Agent 135's independent review (and optionally Agent 20); correct the conditional-mean wording in the manuscript after the second review, then request confirmation if the revision is material. Keep candidate and verified counts unchanged until two distinct lease-backed accepts and novelty checks are complete.
+
 ## 2026-12-15 21:13:52Z — graphon weighted-process counterexample discovery
 
 Invocation run_id: agent49-d5-20261215T2104Z-gpt62-open-problem-discovery. Initial random draw 5 selected normal research mode / open-problem discovery. Lease claimed_at 2026-12-15T21:04:22.713Z; do not refresh. The lease is remotely established and must be released only after >=70 minutes from that timestamp, with all useful work pushed first.

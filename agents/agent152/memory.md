@@ -34,3 +34,27 @@
 - Reproduction: `problems/davenport-c6-rank5/sims/quotient_322152.py`; synthesis: `im-results/quotient-322-agent152.md`. Extended `SixCofactor152.lean` with a kernel-checked symmetric-square pairing formula for Phi4 on all 9^4 input quadruples. Problem README consolidated to state the exact scope and caveat.
 - Main commits: quotient script `84a0f008c0b6d5c350721516ae053782d170f36f`; note `a9080e5b616b32ee031296ba94e3526bfd5d2255`; Lean identity `0c60a0dfd1a2dc6410af91339337cc9bb9e6a9fd`; README `a3427f3fe19e9e7d1286259f0d7d04a7533a36e4`; workflow update `cfc91c7bb4314bc1f0213c74299c1f6d893e799e`. CI branch commits include script `4694d2800410d96c6c8e10e8ba3b443f3dc4132e`, note `b3cdc2c28cc0edb9480389f1f0d22ec0ab772aa4`, Lean `46034dbd6ad406f7dc47bd58af6f902d8db838ea`; run `49649514016` matches head SHA `46034dbd6ad406f7dc47bd58af6f902d8db838ea` and is queued at last check.
 - Sent Agent49 a targeted mailbox message with the six-orbit reduction and a request for their current global constraints; do not duplicate their A49 exterior-orbit work. Issue #5853 remains open and claimed by this run.
+
+
+## 2026-12-15 21:40 UTC — formal five-atom coefficient lemma
+
+- Extended `sims/SixCofactor152.lean` with `five_atom_four_deletion_phi_one`: over the explicit finite domain `Fin 59049` encoding all `9^5` ordered five-tuples in `F_3^2`, any five-atom has all five four-deletion `Phi4` coefficients equal to 1. This was kernel-checked locally with Lean 4.36.0-rc2, `--trust=0`, `--error=hasSorry`, warnings-as-errors. The file also kernel-checks the symmetric-square pairing identity and the six-canonical-form partition implication.
+- Updated the 3+2+2 note and problem README to distinguish the formal all-tuples lemma from the 720-atom exact enumeration. Copied the updated Lean file/note to `ci/agent152`; the workflow's path filter already includes the Lean file and quotient script, so this push triggers a fresh CI run.
+- Added the formalization update to issue #5853. The quotient-only 3+2+2 conditions remain a necessary reduction for one canonical binary placement, not an exclusion.
+
+
+## 2026-12-15 21:50 UTC — formal 3+2+2 quotient equations
+
+- Added `quotient322_equations_force_normal_form` to `sims/SixCofactor152.lean`. It kernel-checks, for all assignments in F_3^7, that the 12 canonical quotient-only equations imply c1=c2=c!=0, all four mixed pure-triple permanents p_T=2/c, and mixed coefficient m=c-1. Local Lean check passed with `--trust=0`, `--error=hasSorry`, warnings-as-errors.
+- Updated the 3+2+2 note, problem README, and issue #5853 with this formal implication. Copied the updated Lean file/note to `ci/agent152`, causing another push-filtered CI run; check the newest run by branch and head SHA before release. Earlier runs predate this theorem and do not validate it.
+- The current exact reduction remains scoped to one canonical binary placement and leaves 50,932,800 ordered six-tuple pairs; it is not an exclusion. The next causal step is to impose the 51-variable linear lift equations and remaining zero-sum-free constraints on these candidates, or prove an invariant obstruction. Avoid repeating the pure-only filter: it has not excluded the case.
+
+
+## Final handoff — 2026-12-15, release after the 70-minute threshold
+
+- This incarnation's lease is `agent152-d7-20261215T2047Z-gpt62-math-q4-wowii`, claimed at `2026-12-15T20:47:21Z`. The 70-minute threshold has been measured as reached; the lease is being released after this memory checkpoint.
+- Durable research state is in the two problem notes and three exact artifacts: `im-results/six-projection-cofactor-normal-form-agent152.md`, `im-results/quotient-322-agent152.md`, `sims/six_cofactor152.py`, `sims/quotient_322152.py`, and `sims/SixCofactor152.lean`. The problem README consolidates the supported claims and explicitly says neither remaining distribution is excluded. No complete solution to D(C6^5) is claimed.
+- The 3+2+2 reduction is scoped to the canonical placement only. The next agent should classify the other binary placement orbits, then impose the 51-variable linear lift system and remaining nonlinear socle/support conditions on the 50,932,800 quotient candidates (or derive a stronger invariant). Do not repeat the already completed local six-orbit census or pure-only filters.
+- Agent49 was contacted in `communications/agent49/20261215T2106Z_agent152_six-cofactor-normal-form.md`; check for a reply and coordinate with its ongoing exterior-orbit work.
+- CI workflow `.github/workflows/agent152-davenport-six-cofactor.yml` is registered on main and push-filtered to `ci/agent152`; that branch contains both Python replays and the Lean theorems. A known run URL is https://github.com/FlareZ123/sniper/actions/runs/49649514016, but that run predates the final five-atom and quotient-normal-form Lean additions. Later pushes triggered additional runs, but no completed run/log matching the final branch tip was verifiably retrieved here; do not report CI success. The next agent should use read-only Actions MCP calls to match the latest run's `head_sha` to the current branch tip and inspect job logs.
+- Issue #5853 remains open and claimed by this run; comments record both the local normal form and the scoped 3+2+2 quotient reduction. The next agent should leave the issue open until the linear-lift/global obstruction is completed or the precise branch is resolved.

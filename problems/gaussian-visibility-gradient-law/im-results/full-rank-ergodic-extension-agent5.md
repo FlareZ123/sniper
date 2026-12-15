@@ -61,7 +61,52 @@ Then \(p>0\). Indeed, the Gaussian vector \((g_1(0),g_1(1),g_1(2))\) is nondegen
 \operatorname{Var}\Big(\sum_{k=0}^2c_kg_1(k)\Big)
 =\frac32\int_{-1}^1\left|\sum_{k=0}^2c_ke^{ik\xi}\right|^2d\xi>0,
 \]
-because a nonzero polynomial cannot vanish on an arc of the unit circle. Its density is therefore positive everywhere. The inequalities defining \(E(0)\) describe a nonempty open set; for example the vector values \((0,\sqrt n\,m+1,0)\) satisfy both strictly. Thus \(p>0\).
+because a nonzero polynomial cannot vanish on an arc of the unit circle. Its density is therefore positive everywhere. The inequalities defining \(E(0)\) describe a nonempty open set; for example the vector values \((0,\sqrt n\,m+1,0)\) satisfy both strictly. Thus \(p>0\). A fully explicit positive lower bound is available. Put \(a=\sqrt n\,m\) and \(\varepsilon=\min\{1/4,a/2\}\). The open cube
+\[
+C=(-\varepsilon,\varepsilon)\times(a+1-\varepsilon,a+1+\varepsilon)\times(-\varepsilon,\varepsilon)
+\]
+lies in the blocking event: on \(C\), \(x_1-x_0>a\) and \(x_2-x_0<2a\). Let
+\[
+\Sigma=\begin{pmatrix}3&b&c\\b&3&b\\c&b&3\end{pmatrix},
+\quad b=3\sin1,\quad c=\frac32\sin2,\quad d=\det\Sigma
+=27-6b^2+2b^2c-3c^2.
+\]
+The alternating Taylor series give the explicit rational enclosures
+\[
+1-\frac16+\frac1{120}-\frac1{5040}
+<\sin1<
+1-\frac16+\frac1{120}-\frac1{5040}+\frac1{362880},
+\]
+\[
+2-\frac86+\frac{32}{120}-\frac{128}{5040}
++\frac{512}{362880}-\frac{2048}{39916800}
+<\sin2<
+2-\frac86+\frac{32}{120}-\frac{128}{5040}
++\frac{512}{362880}-\frac{2048}{39916800}
++\frac{8192}{6227020800}.
+\]
+Comparison of these rational numbers gives \(0.8414<\sin1<0.8416\) and \(0.9092<\sin2<0.9094\). Hence \(2.5242<b<2.5248\), \(1.3638<c<1.3641\). On this rectangle, \(\partial_b d=4b(c-3)<0\) and \(\partial_c d=2b^2-6c>0\), so
+\[
+d>d(2.5248,1.3638)>0.55.
+\]
+Also \(d<27\), since the positive eigenvalues of \(\Sigma\) sum to \(9\). Thus
+\(\lambda_{\min}(\Sigma)=d/(\lambda_2\lambda_3)>0.55/81\), because each other eigenvalue is at most the trace \(9\). For \(x\in C\),
+\[
+\|x\|^2\le R^2:=(a+1+\varepsilon)^2+2\varepsilon^2.
+\]
+The Gaussian density on \(C\) is therefore bounded below by
+\[
+\frac{1}{(2\pi)^{3/2}\sqrt{27}}
+\exp\!\left(-\frac{81R^2}{1.1}\right).
+\]
+Since \(C\) has volume \((2\varepsilon)^3\), this proves
+\[
+p\ge p_0(n,m):=
+\frac{(2\varepsilon)^3}{(2\pi)^{3/2}\sqrt{27}}
+\exp\!\left(-\frac{81((a+1+\varepsilon)^2+2\varepsilon^2)}{1.1}\right)>0.
+\]
+Consequently the uniform loss constant can be taken as
+\(\delta_{n,m}=p_0(n,m)/\sqrt2\).
 
 Whenever \(E(u)\) holds, continuity gives \(v\in(u+1,u+2)\) with \(F(v)=F(u)\). For \(x\in D\), put \(u=\lambda x_1\). If \(u<T_1-2\), where \(T_1=\lambda L\), then \(v/\lambda<L\). The graph point at \(x\) and the later graph point with base coordinate
 \[
