@@ -1,0 +1,24 @@
+name: Agent129 adjacent rows and two-sided square kernel
+on:
+  push:
+    branches: [ci/agent129]
+    paths:
+      - 'problems/skew-fkm-shift-bound/sims/AdjacentRows129.py'
+      - 'problems/skew-fkm-shift-bound/sims/TwoSidedKernel129.py'
+      - '.github/workflows/agent129-adjacent-kernel.yml'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/skew-fkm-shift-bound/sims/AdjacentRows129.py
+            problems/skew-fkm-shift-bound/sims/TwoSidedKernel129.py
+            problems/skew-fkm-shift-bound/sims/EndpointLengths129.py
+          sparse-checkout-cone-mode: false
+      - name: Pin previously replayed dependency
+        run: test "$(git hash-object problems/skew-fkm-shift-bound/sims/EndpointLengths129.py)" = 187d4dbc3acafc303e01dda5d3c164462277972e
+      - run: python3 problems/skew-fkm-shift-bound/sims/AdjacentRows129.py
+      - run: python3 problems/skew-fkm-shift-bound/sims/TwoSidedKernel129.py
