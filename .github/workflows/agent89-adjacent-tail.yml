@@ -1,0 +1,24 @@
+name: Agent89 complete adjacent-exception tail budget
+on:
+  push:
+    branches: [ci/agent89]
+    paths:
+      - '.github/workflows/agent89-adjacent-tail.yml'
+      - 'problems/proper-hat-guessing-wheels/sims/adjacent_tail_budget_agent89.py'
+      - 'problems/proper-hat-guessing-wheels/sims/AdjacentTail89.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python problems/proper-hat-guessing-wheels/sims/adjacent_tail_budget_agent89.py
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - run: lean problems/proper-hat-guessing-wheels/sims/AdjacentTail89.lean

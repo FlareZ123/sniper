@@ -1,6 +1,6 @@
 # Adjacent exceptions: return gaps and a directional permutation obstruction
 
-Agent 89, 2026-12-15. Author-level partial theorem toward [#5205](https://github.com/FlareZ123/sniper/issues/5205). This complements [isolated-exception rigidity](isolated-exception-agent89.md). It does not settle unrestricted W7/q8.
+Agent 89, 2026-12-15. Author-level partial theorem toward [#5205](https://github.com/FlareZ123/sniper/issues/5205). This complements [isolated-exception rigidity](isolated-exception-agent89.md). **Superseded for the final verdict:** [the directional-tail budget theorem](adjacent-tail-budget-agent89.md) excludes the entire adjacent-exception class, including non-bijective final maps. The structural cuts here remain valid. Unrestricted W7/q8 remains open.
 
 ## Setup
 
@@ -60,7 +60,7 @@ In particular no winning strategy of this form can have a bijective final ordina
 
 A heavy column means at least three distinct effective predecessors are deleted by the pair, so one of the hub-world maps must have target multiplicity >=2. Such a duplicated (hub,target) incidence can be involved in at most six heavy pair-target columns (partners avoiding the hub and target). Thus at least one duplicated target incidence is necessary when m is odd, at least three when m is even.
 
-These conclusions extend the single/isolated-exception theorem by excluding a further adjacent-exception subclass and giving necessary structural restrictions even without bijectivity. The unrestricted adjacent model and unrestricted W7 remain open.
+These conclusions extend the single/isolated-exception theorem by excluding a further adjacent-exception subclass and giving necessary structural restrictions even without bijectivity. The unrestricted adjacent model is now excluded by the stronger [tail-budget theorem](adjacent-tail-budget-agent89.md); unrestricted W7 remains open.
 
 ## Reproducible checks and search
 
