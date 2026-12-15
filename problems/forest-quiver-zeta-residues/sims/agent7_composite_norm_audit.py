@@ -163,3 +163,43 @@ print(f"PASS: A={A}, K={K}, h={h}, t={t}, h_s={h_s}, h_c={h_c}, "
       f"N={N}={prime_divisors[0]}*{prime_divisors[1]}, rank={degree}")
 print(f"PASS: X^h=a, X^M=2, X^K=1; {len(exponents)} direct binomial "
       f"determinants; 12 monomial determinants; {unit_checks} denominator-unit checks")
+
+# Cross-check the A75 profile equation against the residue numerator itself.
+def check_a75_factor_target():
+    import math
+    import forest_reverse_norm75 as a75
+
+    def euler_phi(n):
+        return sum(1 for k in range(1, n + 1) if math.gcd(k, n) == 1)
+
+    checked = 0
+    for A in (6, 30, 33, 66, 99, 132, 165, 231, 264, 297, 330):
+        ns = a75.Norms(A)
+        K = ns.K
+        h = math.gcd(1089, K)
+        t = K // h
+        ph = getattr(ns, "ph", euler_phi(ns.hc))
+        N = ns.N
+        c = ns.c
+        for w in (1, 17, 121):
+            R, _, T = ns.factors(w)
+            # F_i=0 gives prod N(1-X^(-(s+w)))/N(1-X^(1089-s))
+            # = N(X^(-(1089+w))) N(1-X^(-A)) / N(1-X^(-(A+1089+w))).
+            expected_T = (
+                pow(c, (-(1089 + w) * ph) % t, N)
+                * ns.n(-A)
+                * pow(ns.n(-(A + 1089 + w)), -1, N)
+            ) % N
+            assert T == expected_T, (
+                f"A75 target mismatch at A={A}, w={w}: {T} != {expected_T}"
+            )
+            for s in (1, max(1, (A - 1) // 2), A - 1):
+                expected_R = ns.n(-(s + w)) * pow(ns.n(1089 - s), -1, N) % N
+                assert R[s] == expected_R, (
+                    f"A75 prefix ratio mismatch at A={A}, w={w}, s={s}"
+                )
+            checked += 1
+    print(f"PASS A75 norm-profile equation: {checked} rows")
+    
+if __name__ == "__main__":
+    check_a75_factor_target()
