@@ -1,0 +1,18 @@
+name: Agent43 independent real-pole audit
+on:
+  push:
+    branches:
+      - ci/agent43
+    paths:
+      - 'problems/random-sumset-fringe-tail/sims/real_pole_audit43.py'
+      - '.github/workflows/agent43-real-pole-audit.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/random-sumset-fringe-tail/sims/real_pole_director.py
+      - run: python3 problems/random-sumset-fringe-tail/sims/real_pole_audit43.py
