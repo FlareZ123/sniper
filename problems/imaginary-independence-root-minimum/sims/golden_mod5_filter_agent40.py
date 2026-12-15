@@ -65,6 +65,29 @@ def cross_four_cycle_degree_upper(cross_q_to_k: list[int], k: int) -> int:
     return sum(j * comb(degrees[j], 2) for j in range(1, len(degrees)))
 
 
+def _partitions(total: int, slots: int, max_part: int):
+    """Yield nonincreasing integer degree sequences of the given total."""
+    if total == 0:
+        yield ()
+        return
+    if slots == 0 or max_part == 0:
+        return
+    for first in range(min(total, max_part), 0, -1):
+        for tail in _partitions(total - first, slots - 1, first):
+            yield (first,) + tail
+
+
+def max_degree_sequence_c4_upper(total_edges: int, q: int, k: int = 12) -> int:
+    """Exhaust the degree partitions to maximize the C4 upper bound."""
+    best = 0
+    for e in range(total_edges + 1):
+        for part in _partitions(e, k, q):
+            degrees = part + (0,) * (k - len(part))
+            bound = sum(j * comb(degrees[j], 2) for j in range(1, k))
+            best = max(best, bound)
+    return best
+
+
 def two_clique_shore_polynomial(
     q: int,
     k: int,
@@ -275,7 +298,10 @@ def self_test() -> None:
             if quartic_residue(coeffs) == (0, 0, 0, 0):
                 assert direct == (0, 0, 0, 0)
 
-    print("PASS: quartic residue, four mod-5 evaluations, and two-shore clique census")
+    # Exact partition enumeration corroborates the degree-sequence case split.
+    assert max_degree_sequence_c4_upper(7, 7) == 3
+    assert max_degree_sequence_c4_upper(9, 8) == 9
+    print("PASS: quartic residue, mod-5 evaluations, two-shore census, and C4 degree bound")
 
 
 if __name__ == "__main__":
