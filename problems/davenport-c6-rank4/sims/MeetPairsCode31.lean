@@ -114,6 +114,35 @@ theorem codeNonemptySums_membership (xs : List MeetPairs79.V) (c : Nat) :
   rw [codeNonemptySums_eq_map]
   simp only [List.mem_map]
 
+def codeSumsBitset (xs : List MeetPairs79.V) : Fin 625 → Bool :=
+  fun i => (codeSums (xs.map meetCode)).contains i.val
+
+def codeNonemptySumsBitset (xs : List MeetPairs79.V) : Fin 625 → Bool :=
+  fun i => (codeNonemptySums (xs.map meetCode)).contains i.val
+
+theorem codeSumsBitset_spec (xs : List MeetPairs79.V) (i : Fin 625) :
+    codeSumsBitset xs i = true ↔
+      ∃ v, v ∈ MeetPairs79.sums xs ∧ meetCode v = i.val := by
+  simp only [codeSumsBitset, List.contains_iff_mem]
+  exact codeSums_membership xs i.val
+
+theorem codeNonemptySumsBitset_spec (xs : List MeetPairs79.V) (i : Fin 625) :
+    codeNonemptySumsBitset xs i = true ↔
+      ∃ v, v ∈ MeetPairs79.nonemptySums xs ∧ meetCode v = i.val := by
+  simp only [codeNonemptySumsBitset, List.contains_iff_mem]
+  exact codeNonemptySums_membership xs i.val
+
+theorem meetCode_injective : Function.Injective meetCode := by
+  intro a b h
+  have he : encode5 (ofMeetV a) = encode5 (ofMeetV b) := by
+    simpa only [encode_ofMeetV] using h
+  have hv : ofMeetV a = ofMeetV b := by
+    calc
+      ofMeetV a = decode5 (encode5 (ofMeetV a)) := (decode_encode5 _).symm
+      _ = decode5 (encode5 (ofMeetV b)) := congrArg decode5 he
+      _ = ofMeetV b := decode_encode5 _
+  exact (to_ofMeetV a).symm.trans ((congrArg toMeetV hv).trans (to_ofMeetV b))
+
 #print axioms of_toMeetV
 #print axioms to_ofMeetV
 #print axioms encode_ofMeetV
@@ -126,4 +155,7 @@ theorem codeNonemptySums_membership (xs : List MeetPairs79.V) (c : Nat) :
 #print axioms codeNonemptySums_range
 #print axioms codeSums_membership
 #print axioms codeNonemptySums_membership
+#print axioms codeSumsBitset_spec
+#print axioms codeNonemptySumsBitset_spec
+#print axioms meetCode_injective
 end DavenportExact42
