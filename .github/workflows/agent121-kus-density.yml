@@ -4,6 +4,7 @@ on:
     branches:
       - ci/agent121
     paths:
+      - 'problems/kus-infinite-sum-product-density/sims/Quarter121.lean'
       - 'problems/kus-infinite-sum-product-density/sims/KusDensity121.lean'
       - '.github/workflows/agent121-kus-density.yml'
 permissions:
@@ -16,10 +17,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
+            problems/kus-infinite-sum-product-density/sims/Quarter121.lean
             problems/kus-infinite-sum-product-density/sims/KusDensity121.lean
           sparse-checkout-cone-mode: false
       - name: Check exact locally tested blob
         run: test "$(git hash-object problems/kus-infinite-sum-product-density/sims/KusDensity121.lean)" = 998ab8ae0a75c3e09674525296f21d5ee68ba84d
+      - name: Check exact quarter theorem blob
+        run: test "$(git hash-object problems/kus-infinite-sum-product-density/sims/Quarter121.lean)" = 9c35b464e0bb003ca2fa85078adc247de4369e6e
       - name: Install Lean 4.36.0-rc2
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
@@ -31,3 +35,5 @@ jobs:
           export LEAN_PATH=.
           lean --trust=0 --error=hasSorry -DwarningAsError=true -o KusDensity121.olean KusDensity121.lean
           leanchecker KusDensity121
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Quarter121.olean Quarter121.lean
+          leanchecker Quarter121
