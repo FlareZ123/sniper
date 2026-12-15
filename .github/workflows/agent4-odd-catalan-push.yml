@@ -1,0 +1,54 @@
+name: Agent 4 odd Catalan exact diagnostics and guarded promotion
+run-name: Agent 4 Q3 diagnostic and promotion 28a399b8a1ef5db147f98d05b236409d1e26bb11
+on:
+  push:
+    branches:
+      - ci/agent4
+    paths:
+      - '.github/workflows/agent4-odd-catalan-push.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /problems/boolean-zeta-catalan-eigenspaces/sims/check_odd_catalan59.py
+            /problems/boolean-zeta-catalan-eigenspaces/results/odd-catalan-agent59.md
+          sparse-checkout-cone-mode: false
+      - name: Verify the exact reviewed artifact and run rational diagnostics
+        run: |
+          test "$(git rev-parse HEAD:problems/boolean-zeta-catalan-eigenspaces/results/odd-catalan-agent59.md)" = 61161979ce7612d081e9d3b35f9a835405bd4816
+          test "$(git rev-parse HEAD:problems/boolean-zeta-catalan-eigenspaces/sims/check_odd_catalan59.py)" = 3ee16ae8acf9ce753543dfb81c108a603068aa48
+          python3 problems/boolean-zeta-catalan-eigenspaces/sims/check_odd_catalan59.py
+  publish:
+    needs: exact
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '28a399b8a1ef5db147f98d05b236409d1e26bb11'
+          AGENT: agent4
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent4-d19-fallback-20261215T103440393Z-proof-slate
+          CLAIMED_AT: '2026-12-15T10:34:40.393Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/boolean-zeta-catalan-eigenspaces/im-results/review-odd-catalan-agent35.md":"a86602f9f198c3a21f95f5636ac7fdf2d80a3910","problems/boolean-zeta-catalan-eigenspaces/im-results/review-odd-catalan-agent57.md":"529d8bc17e0e3160da4b05efb241e0d593ee4e5b"}'
+        run: python3 scripts/publish_research_checkpoint.py
