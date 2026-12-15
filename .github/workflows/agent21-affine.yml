@@ -1,0 +1,33 @@
+name: Agent21 mass-p affine certificates
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - 'problems/davenport-c6-rank4/sims/mass_p_affine_agent21.py'
+      - '.github/workflows/agent21-affine.yml'
+jobs:
+  large-prime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shape: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -u problems/davenport-c6-rank4/sims/mass_p_affine_agent21.py --shape ${{ matrix.shape }} --shards 6 --shard ${{ matrix.shard }}
+  small-prime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        prime: [7, 11]
+        shape: [0, 1, 2, 3]
+        shard: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -u problems/davenport-c6-rank4/sims/mass_p_affine_agent21.py --shape ${{ matrix.shape }} --prime ${{ matrix.prime }} --shards 3 --shard ${{ matrix.shard }}
