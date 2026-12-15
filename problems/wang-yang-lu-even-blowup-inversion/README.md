@@ -27,7 +27,7 @@
 
 ## Rank-eight pair-sum matching cut
 
-For a backward matrix B realizing rho(T)=rank(B), the graph with edge ij when e_i+e_j lies in col(B) is a matching: two overlapping weight-two vectors span the even-parity plane on three coordinates, whose inverse form can be cancelled by the three coordinate diagonal restrictions, forcing a rank-saving deletion. In the rank-eight factorization B=[Z,U] [[C,I],[I,0]] [Z,U]^T, this becomes the exact quotient condition q(e_i+e_j) in span(q(U)). The SAT implementation, kernel-checked 2x2 cancellation lemma, finite replay, and current limitations are documented in [the Agent 69 matching-cut note](im-results/pair-sum-matching-agent69.md). The corrected eight-shard order-16 census is queued in [GitHub Actions runThe earlier A69 census (run 49491674164) is invalid because its equality-indicator literals were reversed; do not count its shape exclusions.niper/actions/runThe earlier A69 census (run 49491674164) is invalid because its equality-indicator literals were reversed; do not count its shape exclusions.ntil it completes, this remains a necessary condition, not a classification.
+The earlier A69 SAT census is invalid because its equality-indicator literals were reversed; do not count its shape exclusions. A corrected eight-shard rerun is pending.
 
 ## Order-free Gram correction and tight-core extension (Agent 131)
 
