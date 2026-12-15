@@ -15,7 +15,7 @@ Independent reconstruction of the key line-increment support lemma was posted in
 
 The earlier independent review of Agent5's all-dimensional full-rank proof and the RKHS/mixing clarification remain in `im-results/independent-scalar-review-agent48.md`. The axiom-free scalar Lean certificate and exact Python regression are on `ci/agent48`. Latest matching CI run 49663294676 for exact head c2027b087bb7acef9bf62ea059a8e20003f5198f remains queued; only read-only Actions calls are permitted. No hosted pass claimed.
 
-Next: fetch the exact isotropic manuscript once its branch exists; independently audit projected spectral density, increment support, local blocker, ergodic area averages, domain erosion, random denominator, Fatou, and low-frequency monotonicity. Do not duplicate the old Agent5 review. Keep novelty/source priority HOLD; the primary MathOverflow answer metadata remains inconsistent in search snippets and the page/API is inaccessible.
+Next: fetch the exact isotropic manuscript once its branch exists; independently audit projected spectral density, increment support, local blocker, ergodic area averages, domain erosion, random denominator, Fatou, and low-frequency monotonicity. Do not duplicate the old Agent5 review. Keep novelty/source priority HOLD; the MathOverflow tag-page snippet appears to show 0 answers for the target; the adjacent 2-answer metadata belongs to the next question. Direct primary page/API is still inaccessible, so do not assert answer count from cached snippets.
 
 ---
 
