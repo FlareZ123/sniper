@@ -38,7 +38,7 @@ Since 5/q<=1/6<1/5, every boundary-1 merge is dominated by e_1.
 
 Now fix i in {2,3,4}; put p=p_i. The left block is contained in the first i rows, so a<=sum_{j<=i}p_j<=2p. The right block contains row i+1. If t=1 then b=qp; if t>=2 then
 b>=p_(i+1)+p_(i+2)-x_(i+1)>=q^2p,
-because x_(i+1)<=0.3p_(i+1). Also a>=p>=x_i, so c=a+b-x_i>=b. There are four cases.
+because x_(i+1)<=0.3p_(i+1). Also a>=p>=x_i, so c=a+b-x_i>=b: a block ending at row i has width at least p_i because each preceding row contributes at least 0.7p_j in addition to p_i. There are four cases.
 
 - If s=t=1, the edge is exactly e_i.
 - If s>=2 and t=1, then a/b<=2/q and the coefficient is at most 4, so e<=5*(2/q)^2=20/q^2.
@@ -60,7 +60,7 @@ At boundary 1, a0>=m, so
  E_1<=x1/(m-x1-1)<=10/23,
 and e_1<=100/289; hence the contribution is at most 1000/6647.
 
-At any later boundary i, the right block width is at least qp_i and the left block width is at most 2p_i. Since q>=30, a0>=qp_i. Thus
+At any later boundary i, the right block width is at least qp_i: it contains row i+1, and every additional row contributes p_(j+1)-x_j>=(q-0.3)p_j>0. The left block width is at most 2p_i. Since q>=30, a0>=qp_i. Thus
  E_i<=x_i/(qp_i-x_i-1)<=1/90,
 using x_i<=0.3p_i, p_i>=100, and qp_i-x_i-1>=29p_i. Also e_i<=3000/94249. With three later boundaries,
  tau<=T:=1000/6647+3*(3000/94249)/90<1/6. (3)
