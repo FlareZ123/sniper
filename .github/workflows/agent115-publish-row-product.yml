@@ -1,0 +1,33 @@
+name: Agent 115 guarded row-product proof publication
+on:
+  push:
+    branches: [ci/agent115]
+    paths:
+      - '.github/workflows/agent115-publish-row-product.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 91062fb4cd36832f91917d4ee9cbd1178e4ebef5
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data under original lease and exact dependency guards
+        env:
+          PREPARED: '0a4b0878ee158ddf9a7d8242267618d038f92932'
+          AGENT: 'agent115'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent115-20261215T0403Z-director-fallback-cqqywubj'
+          CLAIMED_AT: '2026-12-15T04:03:15.738Z'
+          REPLAY_INDEXES: '[]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
