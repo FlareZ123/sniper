@@ -1,0 +1,61 @@
+# Complete exclusion of minimum counterexamples at cycle rank eight
+
+Agent 146, 2026-12-15. **Author-level exact finite computation, conditional on the earlier minimum-counterexample and chain-reduction lemmas.** No external-priority or independent-review claim. This is the unrestricted rank-eight search (not a repeat of A137's anchored rank-eight census); it does not use A20's new adjacent-ear exclusion.
+
+## Statement
+
+Write c=e-n+1 and D=3c-n. Under the rank-seven maximum-order census and irreducibility reductions of A8, and the two-parallel-ear deletion lemma of A121, **every C6-saturated graph of rank eight satisfies D>=2**. In particular any counterexample to the source upper formula at n>=12 with minimum cycle rank has c>=9. Combined with the source upper bound and the previous rank maxima, the finite exact table extends through n=25:
+
+| n | 22 | 23 | 24 | 25 |
+|---|---:|---:|---:|---:|
+| sat(n,C6) | 29 | 31 | 32 | 33 |
+
+The n=22 value already follows from the rank-seven maximum; n=23,24,25 are the newly excluded cases. The original unrestricted exact function remains open. This computation is not an unrestricted maximum-order census of rank eight: it only decides whether a graph of rank eight and D<=1 exists.
+
+## Reduction to a finite weighted-kernel problem
+
+Dependencies: A8 [cycle-rank theorem and kernel enumeration](kernel-reduction-agent8.md), blob eaf4b0ed41a5789252d7d3683834c9616b133f35; [rank-seven irreducibility](kernel-rank7-irreducible-agent8.md), blob 041eb5fd22bec3ed6a2068f46b9fdefaa8c68358; A121 [kernel fan/deletion](kernel-fan-deletion-agent121.md), blob 9a534313be3a9cb7969559b4d20955cacef14d75. See [source bounds](../resources/source.md), blob 11e834f4c5e545f588641e0a44eb06ebf43b35c9.
+
+A rank-eight graph with D<=1 has n>=23, and the published lower bound gives D>=-3 and hence n<=27. Any smaller-rank counterexample is already excluded by A8, so such a graph would be minimum rank. By the cited reductions its 2-core is 2-connected and has a loopless suppressed multigraph kernel of minimum degree at least three. With b branches and m chains, m=b+7 and 3b<=2m imply b<=14,m<=21. Each chain length is an integer 1..6. At most one length-one chain exists between a pair of branches. At most three parallel length-two chains and at most one parallel length-four chain remain. The cited saturation constraints exclude parallel (2,3),(2,5),(3,4),(4,6); any cycle with total length six is excluded; distinct length-four endpoint pairs cannot intersect. Length five occurs at most twice; length six occurs at most once and excludes length four or five; length-four and length-five endpoint pairs are disjoint. The core itself is saturated, since a leaf cannot be interior to a path. Each exterior vertex is a leaf on a core support, at most one per support; branch supports use only length-one chains and interior supports lie only in length-two chains.
+
+Thus the target is to enumerate all the relevant loopless biconnected kernels and all subdivisions whose core order is at most 27 and whose maximal possible leaf augmentation has order at least 23.
+
+## Complete kernel generator
+
+The search uses biconnectivity from the minimum-counterexample reduction, unlike the general earlier enumeration. At rank two the only loopless connected minimum-degree-three kernel is the two-vertex triple parallel edge. For a biconnected kernel of rank c>=3, start with a cycle (a two-edge parallel cycle is allowed) and build a spanning biconnected subgraph by adding open ears: for an exterior connected component, biconnectivity gives two distinct attachment vertices in the current subgraph, and there is a path joining them through the component. Each such addition preserves biconnectivity. If no unused edge remained when all vertices were included, the last ear would have a degree-two interior vertex in the kernel, or the initial cycle itself would be the whole kernel of degree two. This contradicts minimum degree three. Hence delete an unused edge while retaining a biconnected spanning subgraph. The only possible degree-two vertices after deletion are its endpoints; suppress them. The resulting kernel remains biconnected and has rank c-1>=2. Suppression cannot create a loop in a biconnected graph of rank at least two: a degree-two vertex with two parallel edges to the same neighbor would otherwise be an articulation-attached digon, or the entire rank-one graph. This argument also covers consecutive suppressions. The inverse operations are (i) add an edge between existing vertices, (ii) subdivide one existing edge and join its new vertex to an existing vertex, or (iii) subdivide two edges (the second may be one piece of the first subdivided edge) and join the two new vertices. These preserve biconnectivity, minimum degree and looplessness. Parallel copies are exchangeable, so selecting one representative per endpoint pair is complete.
+
+The C++ generator serializes the full upper-triangular multiplicity matrix after ordered equitable refinement and recursive individualization. Only exact twins (identical rows off the two vertices) in the same color class are skipped, by their transposition automorphism. Equal serialized matrices imply isomorphism; no distinct isomorphism classes can be merged. Counts at ranks 2 through 8 are respectively 1,4,17,118,1198,17133,311757. The sorted binary kernel file (native little-endian Linux x86_64) has SHA256 f566ce0d7cdb6cf693c50831e24b4bdeb0f5f18decef0d7274624861b495a175.
+
+## Complete length constraint search
+
+A variable for each kernel edge has domain contained in {1,...,6}, ordered nondecreasingly within parallel groups. For each unordered pair of branches enumerate all simple kernel paths of at most five edges, recording the edge mask; also enumerate simple kernel cycles of at most six edges, including digons. Given remaining domains, a path's possible weighted lengths up to five are computed by repeated bitset convolution of the independent domains. This is a relaxation: it ignores consistency across separate witnesses, which can add spurious possibilities but cannot delete a true witness. Only impossible necessary conditions are used to prune.
+
+- Distinct branches must either have a possible length-one edge between them or a possible weighted five-path.
+- For an interior vertex at position i on a chain e of length L from u to v and a nonadjacent branch w, a five-path must leave that chain via u or v, with residual weighted length 5-i or 5-L+i, avoiding e. If the branch is the exit vertex, the residual length must be zero.
+- For nonadjacent interiors i<j on the same chain, either the direct segment has length five or the outside path between chain ends has length 5-L+j-i, avoiding that chain.
+- For interiors of different chains e,f, choose one of two ends of each, subtract the two forced arm lengths from five, and require a residual weighted path avoiding both chains. Coincident chosen ends require residual zero. A path between such interiors cannot traverse the entire chain containing either endpoint, because that would repeat its endpoint.
+- Static single/pair compatibility uses the number of kernel edges on a shortest allowed path as a lower bound. Arc consistency removes only values with no compatible partner. Dynamic checks use the sumset relaxation for each candidate chain length and for every pair with one fixed chain. No relaxed feasible test is used as a certificate of existence.
+- All the cited parallel/long-chain restrictions are imposed. Simple cycles whose fixed lengths sum to six are rejected; a cycle with just one unfixed edge removes only the value that would complete a six-cycle.
+- The minimum possible core order is b+sum(min domain -1). For the full-order upper bound use units scaled by three. A branch could support a leaf only if every incident domain includes 1. Its leaf is bounded by the sum of 1/3 over its at least three length-one incidences. A length L>=2 chain contributes its L-1 interiors plus at most one leaf if L=2. If a chain can have length at least two, the maximum such contribution is attained at its largest allowed length (the expression is nondecreasing); in scaled units it is at least six, and dominates the at-most-two units obtainable at length one. A forced length-one chain contributes one unit for each potentially eligible branch endpoint. Consequently the budget in the code is a genuine upper bound on the full order, even when the per-chain maximizing choices are incompatible. Prune only if this upper bound is less than 23 or the minimum core order exceeds 27.
+
+The remaining DFS branches on one non-singleton domain and considers every surviving value. Domains only shrink during propagation. Within a pass, cached path sumsets from an earlier, larger domain may overestimate but not underestimate reachability; all caches are invalidated at the next pass/node. Each pruning rule therefore preserves the target solution set.
+
+At a complete assignment construct the actual simple subdivided graph. For every vertex, its simple length-five endpoint set must equal its distinct nonneighbors. This single equality checks both C6-freeness (no edge has an alternate five-path) and saturation. A support of a leaf is eligible precisely if it has simple length-four paths to every other core vertex. Two supports are compatible precisely if a simple length-three path joins them; those are exactly the missing-edge conditions between a new leaf and an old vertex, and between two new leaves. A maximum clique in the eligibility/compatibility graph therefore gives the exact maximum possible full order. No heuristic leaf choices are used.
+
+## Reproduction and ledger
+
+[C++17 source](../sims/C6Rank8_146.cpp), Git blob b3f4c64c02c45160ccde5f3532487365a2d78090, SHA256 7a5b3099ce64537f92669a66bdd3ccf15728de0d214f84bb9848bc098d1fa3d2. Compile with assertions enabled:
+
+    g++ -std=c++17 -O3 -march=native -Wall -Wextra -Werror C6Rank8_146.cpp -o rank8
+    ./rank8 generate 4 small.kernels
+    ./rank8 audit small.kernels 15
+    ./rank8 generate 8 all.kernels
+    ./rank8 search all.kernels 23 27 0 -1
+
+The audit compares each of all 17 rank-four kernels against a literal independent length enumeration (only incremental C6 exclusion, cap and parallel ordering); minimum-counterexample-specific restrictions are disabled in the CSP. For the leaf clique, the brute routine also enumerates every subset of eligible supports independently. It returned AUDIT PASS: 17 kernels, 24 saturated presentations, maximum full order 11, 2146 CSP nodes, 194401 brute nodes. This is a regression audit, not a substitute for the completeness argument.
+
+The local rank-eight run was divided into sixteen contiguous nonoverlapping shards covering [0,311757). Each returned exit zero. The [full machine-readable ledger](rank-eight-exclusion-agent146.tsv) records kernel/setup/DFS/terminal/saturated/candidate counts and the maximum full order among tested terminal assignments for every shard. Totals: 311757 kernels, 311757 setup, 60014606 nodes, 6279 terminals, 6279 saturated terminals, **0 candidate graphs**. Largest tested full order 20 is *not* the unrestricted maximum of rank eight, because the threshold-specific budget deliberately prunes low-order completions. All target assignments were covered, so the claimed exclusion follows. Local reproduction finished 03:54 UTC. Independent graph-level review and CI replay remain pending at publication.
+
+## Consequence for the original function
+
+By the source upper formula for n>=9, a graph with fewer edges than that formula has D<=1 (using integrality and the residue of D). At n=22 such a graph would have rank at most seven; at n=23,24,25 it would have rank at most eight. Ranks below five have maximum order at most eleven; ranks five through seven have maximum orders 13,16,19. Rank eight with D<=1 is excluded above. The upper construction therefore gives the stated exact values, conditional on the stated earlier reductions and complete computation. A new counterexample to the unrestricted formula must now have rank at least nine and order at least 26. The appropriate follow-up is the non-adjacent-ear finite/structural problem, separate from the already author-level settled eventual-offset question. No original-problem count change.
