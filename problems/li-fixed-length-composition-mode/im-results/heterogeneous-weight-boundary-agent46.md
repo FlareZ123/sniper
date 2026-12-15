@@ -54,6 +54,18 @@ Both are positive log-concave. The three possible maximum values have masses
 \]
 The strict valley \(25>24<25\) is not unimodal. This is stronger than merely failing log-concavity and supersedes the earlier larger-support exploratory witness. The exact pair enumeration and valley inequalities are included in the Python and Lean certificates.
 
+## Extension to every dimension
+
+The non-unimodality obstruction is not limited to two coordinates. For any fixed \(n\ge3\), keep the first two weights \(f,g\) from the preceding example and give each remaining coordinate the positive geometric weight \(h_\epsilon(j)=\epsilon^j\) on \(0\le j\le5\). These added weights are log-linear and hence log-concave.
+
+Let \(N=\binom{n+4}{5}\), the number of weak compositions of 5 into \(n\) coordinates, and choose \(\epsilon=1/(48N)\). The terms with all added coordinates zero reproduce \((D_3,D_4,D_5)=(25,24,25)\). Every other term in any mass has an added-coordinate exponent at least 1, so its geometric factor is at most \(\epsilon\); the product of the first two coordinate weights is at most \(4\cdot6=24\). Hence the total perturbation \(R_k\) of any one mass is between 0 and \(24N\epsilon=1/2\). In particular,
+\[
+ D_3(\epsilon)-D_4(\epsilon)\ge1-R_4\ge\tfrac12,
+ \qquad
+ D_5(\epsilon)-D_4(\epsilon)\ge1-R_4\ge\tfrac12.
+\]
+The strict valley therefore persists. Thus for every dimension \(n\ge2\), there are positive log-concave but nonidentical coordinate weights whose conditional maximum distribution is not unimodal.
+
 ## Infinite family from a pure exponential tilt
 
 There is a particularly simple infinite family. For any integer \(q\ge2\), use the two coordinate weights
