@@ -89,6 +89,34 @@ def duals : List Dual := [
   ⟨[4,5,8,14],[4,5],14,8,[2,8,10],2⟩
 ]
 
+structure UpperDual where
+  shape : List Nat
+  common : List Nat
+  singleton : Nat
+  five : Nat
+  ws : List Nat
+  deriving DecidableEq, Repr
+
+def upperValid (d : UpperDual) : Bool :=
+  d.shape.length == 4 && d.common.length == 2 && d.ws.length == 4 &&
+  d.common.all (fun g => d.shape.contains g) &&
+  d.shape.contains d.singleton && d.shape.contains d.five &&
+  d.singleton != d.five && !(d.common.contains d.singleton) &&
+  !(d.common.contains d.five) && d.ws.all (fun w => forbidden w d.common d.singleton d.five) &&
+  (types.filter (fun g => !(d.common.contains g))).all
+    (fun g => (d.ws.filter (fun w => hit w g)).length >= 2) &&
+  d.ws.foldl (fun acc w => acc + hitCount w + 2 * commonHitCount w d.common) 0 == 28
+
+def upperDuals : List UpperDual := [
+  ⟨[4,5,8,12],[5,8],4,12,[1,3,5,7]⟩,
+  ⟨[4,5,8,12],[5,8],12,4,[1,3,5,7]⟩,
+  ⟨[4,5,8,12],[5,12],4,8,[1,3,13,15]⟩,
+  ⟨[4,5,8,12],[5,12],8,4,[1,3,13,15]⟩
+]
+
+theorem four_fractional_optimality_duals_checked : upperDuals.all upperValid = true := by decide
+theorem four_fractional_optimality_duals_count : upperDuals.length = 4 := by decide
+
 theorem four_fractional_profiles_checked : fractional.all primalValid = true := by decide
 theorem fourteen_dual_obstructions_checked : duals.all dualValid = true := by decide
 theorem four_fractional_profiles_count : fractional.length = 4 := by decide

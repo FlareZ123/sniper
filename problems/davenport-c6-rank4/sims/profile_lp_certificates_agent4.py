@@ -27,6 +27,13 @@ DUALS = [
     ((4,5,8,14),(4,5),14,8,(2,8,10),2),
 ]
 
+UPPER_DUALS = [
+    ((4,5,8,12),(5,8),4,12,(1,3,5,7)),
+    ((4,5,8,12),(5,8),12,4,(1,3,5,7)),
+    ((4,5,8,12),(5,12),4,8,(1,3,13,15)),
+    ((4,5,8,12),(5,12),8,4,(1,3,13,15)),
+]
+
 def hit(w, g):
     return (w & g).bit_count() % 2 == 1
 
@@ -87,6 +94,18 @@ def verify_integer_profile(E, C, singleton, five, values, other_types):
             return False
     return True
 
+def verify_upper_dual(item):
+    E, C, singleton, five, W = item
+    assert len(W) == 4 and set(C) | {singleton, five} == set(E)
+    assert all(any(hit(w, g) for g in C) or
+               (hit(w, singleton) and hit(w, five)) for w in W)
+    for g in range(4, 16):
+        if g not in C:
+            assert sum(hit(w, g) for w in W) >= 2
+    rhs = sum((Fraction(sum(hit(w, g) for g in range(4, 16)), 2)
+               + sum(hit(w, g) for g in C)) for w in W)
+    assert rhs == 14
+
 def main():
     integral = set()
     for E, C, singleton, five, plus in PROFILES:
@@ -100,6 +119,8 @@ def main():
     for item in DUALS:
         verify_dual(item)
         dual.add(item[:4])
+    for item in UPPER_DUALS:
+        verify_upper_dual(item)
     all_placements = placement_set()
     assert len(all_placements) == 48
     # Exhaust every nonnegative integer shift vector, not only 0/1 five-subsets.
@@ -117,6 +138,7 @@ def main():
     assert integral | fractional | dual == all_placements
     print("PASS: 30 integral profiles, 4 half-integral profiles, 14 exact dual obstructions.")
     print("PASS: 96,096 nonnegative integer compositions give exactly 42 certificates on 30 placements.")
+    print("PASS: four matching dual upper bounds prove the half-integral LP optimum is exactly 2.")
     print("PASS: exhaustive disjoint 30+4+14 partition of all 48 ordered placements.")
 
 if __name__ == "__main__":
