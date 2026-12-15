@@ -1,0 +1,51 @@
+name: Agent80 all-radius literal path theorem
+on:
+  push:
+    branches: [ci/agent80]
+    paths:
+      - 'problems/joret-micek-path-weak-coloring-exact/sims/PathExact80.lean'
+      - '.github/workflows/agent80-path-exact.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/joret-micek-path-weak-coloring-exact/sims
+          sparse-checkout-cone-mode: false
+      - name: Verify pinned files
+        run: |
+          cd 'problems/joret-micek-path-weak-coloring-exact/sims'
+          test "$(git hash-object 'PathWeakCapacity42.lean')" = 36141a97f298de78bcd84b951b2fb2eba1479e18
+          test "$(git hash-object 'PathGap121.lean')" = 47980b58eb4089f583eb06bada84d9f9407c9923
+          test "$(git hash-object 'GapUpper121.lean')" = e73355471655f19df2e515ab979cee7944d93dc6
+          test "$(git hash-object 'TreeRank121.lean')" = 240256e69a4259851701d55cedd2a7eb924aea1e
+          test "$(git hash-object 'PathSpine80.lean')" = cecdba2eba0885a0bf5006fdc840383e40d58d08
+          test "$(git hash-object 'PathExact80.lean')" = 85f55267ab1e447acf891c30169034813a485b66
+      - name: Install pinned Lean
+        run: |
+          curl -L --fail --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile exact theorem and kernel replay
+        run: |
+          cd 'problems/joret-micek-path-weak-coloring-exact/sims'
+          export LEAN_PATH="$PWD"
+          set -o pipefail
+          for mod in PathWeakCapacity42 PathGap121 GapUpper121 TreeRank121 PathSpine80 PathExact80; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$mod.olean" "$mod.lean" | tee "$mod.log"
+            leanchecker "$mod"
+          done
+          python3 - <<'PY'
+          import re
+          s=open('PathExact80.log').read()
+          rows=re.findall(r'depends on axioms: \[(.*?)\]',s)
+          assert len(rows)==9, rows
+          for row in rows:
+              assert set(row.split(', ')) <= {'propext','Classical.choice','Quot.sound'},row
+          print('PASS: complete literal path exact maximum, 9 axiom reports, independent kernel replay')
+          PY
