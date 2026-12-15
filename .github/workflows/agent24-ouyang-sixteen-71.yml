@@ -1,0 +1,23 @@
+name: Ouyang sixteen p71 exact replay (Agent 24)
+on:
+  push:
+    branches: [ci/agent24]
+    paths:
+      - '.github/workflows/agent24-ouyang-sixteen-71.yml'
+jobs:
+  exact:
+    timeout-minutes: 90
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-sixteen
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 make16.py
+          g++ -O3 -march=native -std=c++17 -DSIZE=16 hist16-prefix.cpp -o hist16-prefix
+          g++ -O3 -march=native -std=c++17 runs16.cpp -o runs16
+          g++ -O3 -march=native -std=c++17 witness16.cpp -o witness16
+          ./hist16-prefix 71 71 23 27 16 28 > hist71.csv
+          python3 -c 'from pathlib import Path; a=[list(map(int,l.split(","))) for l in Path("hist71.csv").read_text().splitlines()]; assert len(a)==50 and all(x[11]==0 for x in a); print("SCALAR PASS p71",len(a))'
+          python3 replay16.py 71
