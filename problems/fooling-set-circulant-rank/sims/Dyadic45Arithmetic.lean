@@ -43,3 +43,34 @@ theorem same_sign_origin_sum (p n x y a c : Rat) (hp : p ≠ 0)
 #print axioms mixed_sign_count_zero
 #print axioms opposite_sign_origin_sum
 #print axioms same_sign_origin_sum
+
+/-- The reflected count obstruction in the same-sign branch. D is the
+reduced odd denominator of lambda, coprime to the binary factor K. -/
+theorem same_sign_reflected_count_impossible (K D a h n : Int)
+    (hK : 0 < K) (_hD : 0 < D) (ha : 0 < a) (haD : a < D)
+    (hg : Int.gcd K D = 1)
+    (hl : 0 < h*a) (hu : h*a < 2*D) (hne : h*a ≠ D)
+    (he : n*(D+K*(D-a)) = K*(h*a-D)) : False := by
+  have hdvd : K ∣ D*n := ⟨h*a-D-n*(D-a), by grind⟩
+  have hdvd' := (Int.dvd_gcd_mul_iff_dvd_mul (k:=K) (n:=D) (m:=n)).2 hdvd
+  rw [hg] at hdvd'
+  simp at hdvd'
+  obtain ⟨k,hk⟩ := hdvd'
+  have he' : K*(k*(D+K*(D-a))) = K*(h*a-D) := by grind
+  have hcancel : k*(D+K*(D-a)) = h*a-D := by
+    exact Int.eq_of_mul_eq_mul_left (by omega) he'
+  have hc : D < D+K*(D-a) := by
+    have := Int.mul_pos hK (show 0 < D-a by omega)
+    omega
+  have hz : D+K*(D-a) ∣ h*a-D := ⟨k, by grind⟩
+  have hz' : h*a-D=0 := Int.eq_zero_of_dvd_of_natAbs_lt_natAbs hz (by omega)
+  exact hne (by omega)
+
+theorem opposite_sign_count_too_large (K h n : Int)
+    (hK : 4 ≤ K) (hh : 3 ≤ h) (hn : n ≤ h)
+    (he : 2*n = K*(h-1)) : False := by
+  have hm := Int.mul_le_mul_of_nonneg_right hK (show 0 ≤ h-1 by omega)
+  omega
+
+#print axioms same_sign_reflected_count_impossible
+#print axioms opposite_sign_count_too_large

@@ -1,0 +1,43 @@
+name: Agent45 complete exponent-seven exact conductor certificate
+on:
+  push:
+    branches:
+      - ci/agent45
+    paths:
+      - '.github/workflows/agent45-dyadic7-full.yml'
+      - 'problems/fooling-set-circulant-rank/sims/dyadic7_full45.py'
+      - 'problems/fooling-set-circulant-rank/sims/dyadic_fastcheck45.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact partition engine
+        run: g++ -std=c++17 -O3 problems/fooling-set-circulant-rank/sims/dyadic_cover_partition45.cpp -o /tmp/cover45
+      - name: Replay exact shard
+        working-directory: problems/fooling-set-circulant-rank/sims/
+        run: python3 dyadic7_full45.py /tmp/cover45 ${{ matrix.shard }} 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dyadic7-shard-${{ matrix.shard }}
+          path: problems/fooling-set-circulant-rank/sims/dyadic7-shard-${{ matrix.shard }}.json
+          if-no-files-found: error
+  verify:
+    needs: exact
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dyadic7-shard-*
+          path: /tmp/dyadic7
+          merge-multiple: true
+      - name: Verify all 404 profiles and exact census digest
+        run: python3 problems/fooling-set-circulant-rank/sims/dyadic7_full45.py --verify '/tmp/dyadic7/dyadic7-shard-*.json'
