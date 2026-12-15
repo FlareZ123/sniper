@@ -1,0 +1,23 @@
+name: Agent83 finite separable obstruction theorem tests
+on:
+  push:
+    branches: [ci/agent83]
+    paths:
+      - '.github/workflows/agent83-finite-obstructions.yml'
+      - 'problems/mcnamara-steingrimsson-diminution/sims/separable_interval_obstructions83.py'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/mcnamara-steingrimsson-diminution/sims/separable_interval_obstructions83.py
+          sparse-checkout-cone-mode: false
+      - name: Replay local census and extend exact graph check
+        run: |
+          test "$(git hash-object problems/mcnamara-steingrimsson-diminution/sims/separable_interval_obstructions83.py)" = 379c78a174e1601d670423469064e63b67157fcc
+          python3 problems/mcnamara-steingrimsson-diminution/sims/separable_interval_obstructions83.py --maxn 8 --exactn 8 --ppmn 7
