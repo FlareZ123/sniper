@@ -1,0 +1,24 @@
+name: agent119 equilateral rational contraction certificate
+on:
+  push:
+    branches: [ci/agent119]
+    paths:
+      - '.github/workflows/agent119-fair-equilateral.yml'
+      - 'problems/triangle-equal-perimeter-quadrilaterals/sims/test_fair_equilateral_119.py'
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.14.0
+      - name: Check pinned exact contraction certificate
+        working-directory: problems/triangle-equal-perimeter-quadrilaterals/sims/
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object test_fair_equilateral_119.py)" = 1a53f56e856e2146702fa93c999193e0120a6de7
+          python test_fair_equilateral_119.py
