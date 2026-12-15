@@ -1,0 +1,17 @@
+name: Agent 77 NW row-core exact certificate
+on:
+  push:
+    branches: ['ci/agent77']
+    paths:
+      - '.github/workflows/agent77-rowflux.yml'
+      - 'problems/skew-fkm-shift-bound/sims/rowflux77.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact rational flux and integer reserve checks
+        run: python3 problems/skew-fkm-shift-bound/sims/rowflux77.py
