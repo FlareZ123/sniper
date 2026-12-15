@@ -46,8 +46,13 @@ def check_exact_coefficients():
     print("PASS independent exact coefficient reconstruction",count)
 
 def distance_row(p,N,m):
-    anchors={i*p%m for i in range(N+1)}
-    return [min((ell-a)%m for a in anchors) for ell in range(m)]
+    anchors=sorted({i*p%m for i in range(N+1)})
+    out=[];idx=-1
+    for ell in range(m):
+        while idx+1<len(anchors) and anchors[idx+1]<=ell:idx+=1
+        prev=anchors[idx] if idx>=0 else anchors[-1]
+        out.append((ell-prev)%m)
+    return out
 
 def direct_metric(q,m,p,z,h,phi):
     ds=[distance_row(p,N,m) for N in range(2*q)]
