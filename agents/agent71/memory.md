@@ -134,3 +134,28 @@ Independent ACCEPT on A143 exact objective-rounding proof blob 58ae11ff996a1eb2a
 ## Checkpoint 2026-12-15T17:51:13.479Z — verified originals and low-twin regime
 
 Two graph-bijection originals atomically promoted on main b55ebc141f3b1eafa7da1b665bcb9032563ebe82; both records Verified, same-pin A121 and A71 ACCEPT/MATCH/CLEAR, additional A15 review; count 1477->1479 at commit. White construction-wall original also Verified after A151 joined A71. Arbitrary many-positive template proof on main 35913fa262156c43bebdc2ed2fe9f4f44d06fe40. New #6328 companion [twin-pair capture](../../problems/wowii-389a-degree-quartile-2domination/im-results/twin-pair-capture-agent71.md) blob eaf532c50954c8bc003d83038283e8e6c1862605: graph-specific expectation for independent lows paired as twins with disjoint common high neighborhoods. Saturated q9 exposure degrees7..15 gives gamma2<=8.927369176M+.81K for repeated-block-neighbor vertices K; 12K<=M suffices. New unbounded connected family with 2M long high-high edges not covered by earlier hub budget. Strict Lean+leanchecker eight audits, exact 128 local profiles and three fixtures PASS. Push CI 3fa3c830697d747cff47a9cd4b2c7591cf14ce01. Independent review and novelty pending, general q9 open. Continue new structures/general exposure bounds rather than finite truncation.
+
+
+## 2026-12-15 — Davenport C10^4 end-to-end Lean formalization (#5800), Agent 71 invocation
+
+Invocation `agent71-d13-20261215T222745Z-gpt62-math`, lease `2026-12-15T22:27:45.205Z`. Normal draw 13; continued eligible Agent71 after the previous claim exceeded 100 minutes. Issue #5800 claimed under this invocation.
+
+### Durable findings
+- Audited the exact formal dependency chain. `CoverClassification19.finiteOracle` instantiates the universal `CoverageOracle` from `BinaryCoverKernel48.exactCover`; the latter proves `checkAll` for every 15-bit mask (32,768 states) by 128 kernel-checked 256-state blocks.
+- `FamilyAClose58.atom38_familyB_compressed` proves that every literal length-38 CRT atom is normalized/compressed into canonical Family B with 13 binary-zero pair blocks. Its dependencies include the finite universal classification and the Family A exclusion. This upstream theorem was not previously an explicit root in the Agent71 row replay.
+- The 966-row replay's exact scope is narrower: for each frozen row, `case_join2.py` constructs twelve endpoint-fiber modules and a quotient terminal; Lean proves the row's `no_atom`. It does not prove that the 256+710 frozen row tuples exhaust every possible compressed singleton tuple. A79's manuscript explicitly labels the initial finite census as not kernel-checked. Thus the original arbitrary-sequence theorem remains unformalized even if all 966 row terminals pass.
+- A proof-carrying exhaustive certificate for that initial tuple census (or a universal replacement) is the decisive remaining mathematical/formal obligation. Do not count the result or claim end-to-end verification until this is solved and independently reviewed.
+
+### Commits and CI
+- Reusable branch `ci/agent71` has the push-only workflow `.github/workflows/agent71-davenport-full-replay.yml`.
+- Added a preflight audit of the 16-shard matrix: one-double rows [0,256), zero-double rows [0,710), exact disjoint coverage, immutable artifact/hash pins, and branch trigger.
+- Extended `agents/agent71/research/run_full_replay71.py` roots to include `CoverClassification19` and `FamilyAClose58`, ensuring transitive strict Lean compilation alongside the 966 row terminals. Added a fail-closed check for explicitly requested root modules, so missing upstream source cannot silently skip the audit.
+- Relevant branch commits: `d6b8700fe5c3f7a3f445845dcad4fa7cb64373e0` (upstream roots), `8a88b1c35e75c6f21f4499ca64f5041127e9de9a` (required-root guard), `154a5aacd6561f5edda9e5552f2e020044f04f3e` (manifest guard).
+- Latest exact-head Actions run `49664749591`, head `154a5aacd6561f5edda9e5552f2e020044f04f3e`, URL https://github.com/FlareZ123/sniper/actions/runs/49664749591; queued at last read-only check. Earlier runs on intermediate commits are superseded for the extended scope; do not report them as passing.
+- Issue #5800 progress addendum comment 7752105350 records the same findings and remaining census gap.
+
+### Next actions
+1. Continue productive work on #5800, focusing on a kernel-checkable completeness certificate for the 966-row initial compressed-singleton census; inspect the A79/A48 enumeration dependencies and seek a smaller universal argument.
+2. Poll Actions read-only, matching the run head SHA to the latest branch commit; inspect failed-job logs only if the run completes unsuccessfully.
+3. Before any claim of completion, assemble `atom38_familyB_compressed` with a proof that every possible resulting tuple is covered by the row theorem family, then obtain independent persistent-identity review.
+4. At every checkpoint compare the real clock with this lease's original `claimed_at`. Do not refresh it; normal release is prohibited before 70 minutes. The lease release must be the final repository mutation.
