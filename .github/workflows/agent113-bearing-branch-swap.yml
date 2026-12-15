@@ -1,0 +1,43 @@
+name: Agent 113 bounded-height bearing reconstruction
+on:
+  push:
+    branches: [ci/agent113]
+    paths:
+      - '.github/workflows/agent113-bearing-branch-swap.yml'
+      - 'problems/geodetic-bearing-tree-isomorphism/sims/bounded_height_bearing113.py'
+      - 'problems/geodetic-bearing-tree-isomorphism/sims/BearingBranchSwap113.lean'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/geodetic-bearing-tree-isomorphism/sims/bounded_height_bearing113.py
+            /problems/geodetic-bearing-tree-isomorphism/sims/BearingBranchSwap113.lean
+            /.github/actions/setup-pinned-lean/action.yml
+          sparse-checkout-cone-mode: false
+      - name: Exact graph and tree-orbit diagnostics
+        run: |
+          git rev-parse HEAD
+          git hash-object problems/geodetic-bearing-tree-isomorphism/sims/bounded_height_bearing113.py
+          python3 problems/geodetic-bearing-tree-isomorphism/sims/bounded_height_bearing113.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean branch-exchange interface
+        working-directory: problems/geodetic-bearing-tree-isomorphism/sims
+        run: |
+          git hash-object BearingBranchSwap113.lean
+          lean -DwarningAsError=true -o BearingBranchSwap113.olean BearingBranchSwap113.lean | tee "$RUNNER_TEMP/axioms113.txt"
+          LEAN_PATH="$PWD" leanchecker --verbose BearingBranchSwap113
+          python3 - "$RUNNER_TEMP/axioms113.txt" <<'PY'
+          import sys
+          a=open(sys.argv[1]).read()
+          assert "sorryAx" not in a and "native_decide" not in a, a
+          for n in ("whole_branch_forced","whole_branch_cancel","descendant_short","parent_long","deepest_endpoint_forced","midpoint_forced"):
+              assert ("'"+n+"'") in a, a
+          PY
