@@ -54,7 +54,7 @@ and, conditional on it, the remaining core processes are independent Poisson pro
 
 ## 3. Global void split leaves many large cores
 
-If \(Q\ge cK\), the pattern mass is at most \(e^{-\rho cK}\) before the local success factor. If \(Q<cK\), then at most \(2cK/\delta\) cores can have \(\mu(F_i)>\delta/2\). Hence at least
+Under the unweighted candidate-process law, the void event has likelihood \(e^{-\rho Q}\); thus \(Q\ge cK\) incurs an exponential void penalty. Under the \(2^{N_{\rm pool}}\)-tilted pooled-process measure, the corresponding void ratio relative to its no-void normalizer is \(e^{-2\rho Q}\) (with \(\rho\) replaced by the appropriate pooled intensity). This is a relative void penalty, not by itself an absolute bound on the \(V=2^N1_E\)-weighted contribution: the exact per-core normalization and actual/ghost marking must still be carried through. If \(Q<cK\), then at most \(2cK/\delta\) cores can have \(\mu(F_i)>\delta/2\). Hence at least
 \[
 K(1-2c/\delta)
 \]
@@ -95,7 +95,7 @@ The fixed witnesses contribute only fixed unary signs to the remaining cell prob
 The reduction gives an explicit way to handle the random private-region selection:
 1. condition on the full residual sample, avoiding a spurious private-region Poisson-density tilt;
 2. encode each retained private row by one own-core hit and all other-core voids;
-3. split the total void cost \(Q\) into an exponentially small large-\(Q\) branch and a small-\(Q\) branch with linearly many cores of rate at least \(\delta/2\);
+3. split the total void cost \(Q\) into a large-\(Q\) branch with an exponential void penalty (whose exact weighted normalization still needs tracking) and a small-\(Q\) branch with linearly many cores of rate at least \(\delta/2\);
 4. use Mecke insertion to expose a genuine Poisson remainder, then partition it into at most \(2^{J_1}\) private-row signature cells.
 
 The following gates remain before this is a theorem for #6610:
