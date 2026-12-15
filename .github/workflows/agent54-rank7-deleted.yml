@@ -1,0 +1,33 @@
+name: Agent54 rank-seven deleted-circulant obstruction
+on:
+  push:
+    branches:
+      - ci/agent54
+    paths:
+      - .github/workflows/agent54-rank7-deleted.yml
+      - problems/triangle-free-matrix-rank/sims/Rank7Deleted54.lean
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/triangle-free-matrix-rank/sims/Rank7Deleted54.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel check six paths and arbitrary-field identity
+        working-directory: problems/triangle-free-matrix-rank/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '8316a10ad9b60175a6810c918b2938c8972c3db7a7495250e36f5a75f6cf4e72  Rank7Deleted54.lean' | sha256sum --check
+          export LEAN_PATH="$PWD"
+          lean --trust=0 -DwarningAsError=true -o Rank7Deleted54.olean Rank7Deleted54.lean | tee check.log
+          test "$(grep -c 'does not depend on any axioms' check.log)" -eq 6
+          test "$(grep -c 'depends on axioms:' check.log)" -eq 1
+          if grep -Eq 'sorryAx|declaration uses .sorry.' check.log; then exit 1; fi
+          leanchecker --verbose Rank7Deleted54
