@@ -1,0 +1,15 @@
+name: Agent12 sparse transition exact diagnostics
+on:
+  push:
+    branches:
+      - ci/agent12
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact rational graph coefficient and influence checks
+        run: python3 problems/random-sumset-fringe-tail/sims/sparse_transition12.py
