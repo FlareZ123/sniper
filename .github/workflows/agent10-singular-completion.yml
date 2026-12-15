@@ -1,0 +1,80 @@
+name: Agent10 specified singular adjacency completion
+on:
+  push:
+    branches: ['ci/agent10']
+    paths:
+      - 'problems/bose-maheshwari-miraftab-mohammadi-singular-factor/sims/**'
+      - 'problems/bose-maheshwari-miraftab-mohammadi-singular-factor/results/np-completeness-agent134.md'
+      - '.github/workflows/agent10-singular-completion.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/bose-maheshwari-miraftab-mohammadi-singular-factor
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check exact pins and ordinary matrix reduction
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object 'problems/bose-maheshwari-miraftab-mohammadi-singular-factor/results/np-completeness-agent134.md')" = 54ae6b5e3ae4af35be04b40e4697a6806110ede4
+          test "$(git hash-object 'problems/bose-maheshwari-miraftab-mohammadi-singular-factor/im-results/independent-review-agent10.md')" = d8830cfbaee2331dfc2ce67dcd8483c9a787310a
+          test "$(git hash-object 'problems/bose-maheshwari-miraftab-mohammadi-singular-factor/sims/SingularCompletion10.lean')" = e09263d20c89bf46b980020ca669c673253b99fd
+          test "$(git hash-object 'problems/bose-maheshwari-miraftab-mohammadi-singular-factor/sims/MatrixBridge.lean')" = ee20e0a8b55c523d46c20336fd57ee6ddaa765a4
+          test "$(git hash-object 'problems/bose-maheshwari-miraftab-mohammadi-singular-factor/sims/ReductionBridge10.lean')" = dfe28423e98b6b9fb79f16a88b3e42f594653b0d
+          test "$(git hash-object 'problems/bose-maheshwari-miraftab-mohammadi-singular-factor/sims/review10.py')" = cbaad059efdcb0c251127be72c471064d510c843
+          mkdir -p result
+          cd 'problems/bose-maheshwari-miraftab-mohammadi-singular-factor/sims'
+          export LEAN_PATH="$PWD"
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o SingularCompletion10.olean SingularCompletion10.lean | tee ../../../result/onehot.log
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o MatrixBridge.olean MatrixBridge.lean | tee ../../../result/matrix.log
+          lean --trust=0 --error=hasSorry -DwarningAsError=true ReductionBridge10.lean | tee ../../../result/reduction.log
+          cd ../../..
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          expected = {
+              'SingularCompletion10': {'oneHot','hitSum','completion_iff_rainbow','forced_HH_zero','forced_QQ_zero','incidence_reduction_iff','left_injective','right_injective','reciprocal_incidence','degreeTwoZero','degreeTwoOne'},
+              'MatrixBridge': {'full_product_eq'},
+              'ReductionBridge10': {'B_adj','B_equal_columns','target_adj','distinct_columns','matrix_entry','full_reduction_iff'},
+          }
+          observed = {k:set() for k in expected}
+          for f in ('onehot','matrix','reduction'):
+              for line in Path('result/'+f+'.log').read_text().splitlines():
+                  m=re.fullmatch(r"'(\w+)\.(\w+)' (?:depends on axioms: \[(.*)\]|does not depend on any axioms)",line)
+                  assert m, line
+                  assert m[2] not in observed[m[1]]
+                  assert set(filter(None,(m[3] or '').split(', '))) <= {'propext','Classical.choice','Quot.sound'}
+                  observed[m[1]].add(m[2])
+          assert observed==expected,(observed,expected)
+          PY
+      - name: Independent literal-product and exact-cover regression
+        run: |
+          set -euxo pipefail
+          python3 'problems/bose-maheshwari-miraftab-mohammadi-singular-factor/sims/review10.py' | tee result/python.log
+          grep -F 'degree-two and exact-cover comparisons: 35461' result/python.log
+          grep -F 'Petersen cubic reduction 96 vertices, answer False' result/python.log
+          grep -Fx PASS result/python.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: singular-completion10
+          path: result/
+          retention-days: 30
