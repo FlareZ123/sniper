@@ -12,9 +12,11 @@
 
 [Maximal-order strengthening](im-results/optimal-order-floor-positivity-agent22.md): for absolute kappa,c,epsilon_0>0, all large even N=2n and every 2<=x<=kappa log N/log log N, A_x(n)>=cN/((4 log N)^x (log N)^2)>=cN^(1-epsilon_0)/(log N)^2. The relative smooth-coefficient BV argument adapts Banks–Freiberg–Maynard's zero-density proof to nonsquarefree B, tracking all prime powers of inducing conductors; the exceptional-prime loss is removed by the earlier Selberg argument. This reaches the order of the maximal possible floor index, but only a fixed small fraction. Proof commit ea719d6520f2d5b1ac9327d56a43fa44a6e13951. Independent analytic review remains pending.
 
+[Density-one floor-one theorem](im-results/density-one-floor-positivity-agent22.md): for every A>0 and fixed K0, all but O_(A,K0)(X/log^A X) integers n<=X satisfy A_x(n)>>_(A,K0) n (log log log n)^x/log²n simultaneously for 1<=x<=K0. A coefficient-uniform binary circle-method argument and unique small-prime parts give this almost-all estimate. Combined with the maximal-order pointwise result, the full initial interval 1<=x<=kappa log n/log log n is positive outside O_A(X/log^A X) exceptions. This does not resolve pointwise x=1. Proof commit 7f9dfc2d9f10361739a5aadb3ef4e190c39e4c88.
+
 ## Remaining obligations
 
-- Coordinate 1 is different: ordinary Chen only forces A_0+A_1>0. A_1>0 needs a composite complement: a prime power of exponent at least 2, or a product of two distinct prime powers with at least one exponent equal to 1.
+- Coordinate 1 is different: ordinary Chen only forces A_0+A_1>0; the circle-method theorem now controls its exceptional set, but does not show that it is empty eventually. A_1>0 needs a composite complement: a prime power of exponent at least 2, or a product of two distinct prime powers with at least one exponent equal to 1.
 - The uniform initial interval extends to a constant fraction of log n/log log n, but does not settle finite n, the remaining high floors, or the source's full conjecture.
 - Source reports a no-violation experiment through n=10^9; it is not replayed here.
 - Obtain independent nonauthor checks of the analytic estimate, exact source match, and literature assessment before any original-problem count.
