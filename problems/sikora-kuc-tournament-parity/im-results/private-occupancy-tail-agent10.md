@@ -19,7 +19,11 @@ A_Q(t)=\sum_{q\ge Q}t^q a_q
 =\sum_{n\ge1}\frac{(SL)^n}{n!}
 \sum_{q\ge Q}\frac{(tSnD)^q}{q!}. \tag{2}
 \]
-This is finite and tends to zero as \(Q\to\infty\), by dominated convergence, since
+This is finite and tends to zero superexponentially as \(Q\to\infty\). More explicitly, for every \(u>0\),
+\[
+A_Q(t)\le e^{-uQ}\left(e^{SL e^{tSD e^u}}-1\right), \tag{2a}
+\]
+by \(1_{\{q\ge Q\}}\le e^{u(q-Q)}\). In particular it is smaller than \(C_u e^{-uQ}\) for every fixed \(u\). Finiteness also follows from
 \[
 A_Q(t)\le\sum_{n\ge1}\frac{(SL)^n}{n!}e^{tSnD}
 =e^{SL e^{tSD}}-1<\infty. \tag{3}
