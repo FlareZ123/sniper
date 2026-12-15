@@ -8,6 +8,8 @@ on:
       - 'problems/square-chord-half-area-avoidance/sims/CornerScale16.lean'
       - 'problems/square-chord-half-area-avoidance/im-results/check-corner-coefficient-agent16.py'
       - 'problems/square-chord-half-area-avoidance/im-results/CornerCoefficient16.lean'
+      - 'problems/square-chord-half-area-avoidance/im-results/CornerRelaxation16.lean'
+      - 'problems/square-chord-half-area-avoidance/im-results/check-corner-relaxation-agent16.py'
       - '.github/workflows/agent16-corner-scale.yml'
 permissions:
   contents: read
@@ -27,6 +29,8 @@ jobs:
             /problems/square-chord-half-area-avoidance/sims/CornerScale16.lean
             /problems/square-chord-half-area-avoidance/im-results/check-corner-coefficient-agent16.py
             /problems/square-chord-half-area-avoidance/im-results/CornerCoefficient16.lean
+            /problems/square-chord-half-area-avoidance/im-results/CornerRelaxation16.lean
+            /problems/square-chord-half-area-avoidance/im-results/check-corner-relaxation-agent16.py
       - name: Replay exact rational determinant and shifted-offset diagnostics
         run: python3 problems/square-chord-half-area-avoidance/sims/corner_scale_agent16.py
       - name: Install pinned official Lean distribution
@@ -55,3 +59,11 @@ jobs:
           lean problems/square-chord-half-area-avoidance/im-results/CornerCoefficient16.lean | tee coefficient-axioms.txt
           test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' coefficient-axioms.txt)" -eq 3
           ! grep -E 'sorryAx|ofReduceBool|implementedBy|admit' coefficient-axioms.txt
+      - name: Replay shape relaxation scalar checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 problems/square-chord-half-area-avoidance/im-results/check-corner-relaxation-agent16.py
+          lean problems/square-chord-half-area-avoidance/im-results/CornerRelaxation16.lean | tee relaxation-axioms.txt
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' relaxation-axioms.txt)" -eq 2
+          ! grep -E 'sorryAx|ofReduceBool|implementedBy|admit' relaxation-axioms.txt
