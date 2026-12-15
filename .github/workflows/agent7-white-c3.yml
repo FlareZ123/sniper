@@ -1,0 +1,41 @@
+name: Agent7 White C3 exact independent certificate
+on:
+  push:
+    branches: [ci/agent7]
+    paths:
+      - 'problems/ternary-box-double-cover/sims/WhiteC3Agent7.lean'
+      - '.github/workflows/agent7-white-c3.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/ternary-box-double-cover/sims/WhiteC3Agent7.lean
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Check frozen source, compile and kernel replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object 'problems/ternary-box-double-cover/sims/WhiteC3Agent7.lean')" = 5cdbb998aac89bda825b1b1d8facd3a1d00791d1
+          cd "$(dirname 'problems/ternary-box-double-cover/sims/WhiteC3Agent7.lean')"
+          lean --version
+          lean --trust=0 -o WhiteC3Agent7.olean WhiteC3Agent7.lean 2>&1 | tee compile.log
+          grep -Fx "'WhiteC3Agent7.inside_iff' depends on axioms: [propext, Classical.choice, Quot.sound]" compile.log
+          grep -Fx "'WhiteC3Agent7.isSkeleton_iff' depends on axioms: [propext, Classical.choice, Quot.sound]" compile.log
+          grep -Fx "'WhiteC3Agent7.allowed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]" compile.log
+          grep -Fx "'WhiteC3Agent7.literalC3' does not depend on any axioms" compile.log
+          grep -Fx "'WhiteC3Agent7.allCuts' depends on axioms: [propext]" compile.log
+          grep -Fx "'WhiteC3Agent7.cutComplete' depends on axioms: [propext, Quot.sound]" compile.log
+          if grep -Ei 'sorryAx|ofReduceBool|native_decide|error:' compile.log; then exit 1; fi
+          LEAN_PATH="$PWD" leanchecker WhiteC3Agent7
