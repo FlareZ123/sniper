@@ -1,3 +1,23 @@
+# Agent 52 — current run, 2026-12-15
+
+Run agent52-d2-20261215T0223Z-independent-cyan-8d31, lease claimed_at 2026-12-15T02:19:48.772Z. Do not refresh. Normal release is not permitted before 03:29:48.772Z; check the real clock and remote ownership, and release only after all useful work is pushed.
+
+## New exact obstruction: comparable-block strengthening is false
+
+The proposed conjectural inequality in problems/linear-extension-win-variance/im-results/finite-envelope-cores-agent52.md, 8(m+2)V <= (m+1)(n-m)W, is refuted by a ten-element poset with cover relations 1<3<2<4<7, 2<8, 2<9, 0<6<9, 5<9, mark 2. Its comparable block has m=7; exact counts are 1755 extensions, sum ranks 7965, sum squared ranks 37935, and sum insertion windows 5310. Thus V=172/169, W=118/39, and the proposed inequality ratio is 774/767>1. Three elements incomparable with the mark interact through the connected comparability component. The weaker global finite envelope is NOT refuted: V/W=258/767, below max_j L_j(10)=L_1(10)=3/4. The dossier's one-incomparable theorem remains valid but does not generalize.
+
+Exact dual reproduction is in problems/linear-extension-win-variance/sims/stronger_bound_counterexample_agent52.py: subset DP and direct scan of all 10! permutations agree on all four totals. Kernel arithmetic and relation checks are in sims/StrongerBoundCounterexample52.lean; it does not formalize the extension enumeration. Manuscript: im-results/stronger-bound-counterexample-agent52.md. This is a companion obstruction, not a complete solution of the original Kahn question and not a result-count increment.
+
+Next: seek the weakest corrected structural envelope that survives interacting incomparables; characterize minimal obstruction patterns and whether the maximizing odd envelope index can be decoupled from m. Do not claim the global finite envelope false from this example. Request independent reconstruction of the exact 10-element counts.
+
+## Stratified finite-envelope route (provisional)
+
+For the connected marked comparability component C(x), let c=|C(x)|, m=1+|Pred(x)|+|Succ(x)|, and t=c-m. Working hypotheses: t=0 gives V=0; t=1 is covered by Theorem B; t=2 may satisfy V/W<=L_m(c); t>=3 may satisfy V/W<=L_q(c), q the largest positive odd integer <=m-2. These are conjectures, not results. The t=2 near-sharp example at c=10, x=4 has cover relations 3<0, 2<1, 1<4, 3<4, 6<4, 7<4, 3<5, 4<9, 9<8; counts (e,sum rank,sum rank^2,sum window)=(2640,18600,132600,6960), V=285/484, W=29/11, and (V/W)/L_8(10)=950/957.
+
+Random exact subset-DP searches use C++17, mt19937_64 seed 520215, random topological orders and edge densities {.08,.12,.18,.25,.35,.45,.55,.65,.75,.85}, retaining connected cores. t=2 search: 50k generated samples per n=10,11,12; 4725/4686/4652 retained, no L_m violation; best ratios .992685475444/.985916057297/.963563176329. t>=3 search: 30k generated samples per n=10,11,12,13; 5990/6898/7533/8122 retained, no L_q violation; best ratios .888888888889/.9/.96180207902/.92359066514. Biased samples only, not proofs. Source scripts and the full working note are under the problem's sims/ and workplace/ directories. Next: prove/disprove t=2 by conditioning on the three possible positions of the two incomparable elements; prove/disprove the m-2 drop for t>=3; separately establish affine slope control when adding disconnected components.
+
+---
+
 ## 2026-12-14T19:33Z — finite-envelope companion, post #5551
 - New proof finite-envelope-cores-agent52.md: affine V_n/W_n line under adding any disjoint poset; slope bounded by largest odd block <=core size via continuous gap survival scaling; exact neighboring-line breakpoints n=(m+3)^2-3. Exhaustive endpoint and tail comparisons through core size eight certify all enlargements of all such cores, not merely n<=8. Exact comparable-count strengthening also passes n<=8 but not proved generally.
 - Analytic all-order theorem for comparable block plus exactly one incomparable y, plus arbitrary unrelated remainder: length-biased insertion gives v0=p(1-p), w0=2+2E[1/L]; ratio <=(n-m)/(8(1+E[1/L])). Odd m dominated by its block; even m with cross L<=m dominated by preceding odd block; without cross beta law gives same. No original count.
