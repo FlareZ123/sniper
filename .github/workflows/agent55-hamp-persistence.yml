@@ -1,0 +1,41 @@
+name: Agent 55 HAMP persistence
+on:
+  push:
+    branches:
+      - ci/agent55
+    paths:
+      - '.github/workflows/agent55-hamp-persistence.yml'
+      - 'problems/random-sumset-fringe-tail/sims/hamp_persistence55.cpp'
+      - 'problems/random-sumset-fringe-tail/sims/hamp_persistence55.py'
+      - 'problems/random-sumset-fringe-tail/sims/HampPersistence55.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/random-sumset-fringe-tail/sims/
+      - name: Replay sparse exact frontier and extend to 112
+        run: |
+          g++ -O3 -std=c++20 -fopenmp problems/random-sumset-fringe-tail/sims/hamp_persistence55.cpp -o /tmp/hamp55
+          /tmp/hamp55 80 22 > /tmp/hist80
+          /tmp/hamp55 128 17 > /tmp/hist128
+          /tmp/hamp55 112 22 > /tmp/hist112
+          python3 -I problems/random-sumset-fringe-tail/sims/hamp_persistence55.py /tmp/hist80 /tmp/hist128 /tmp/hist112
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/random-sumset-fringe-tail/sims/
+      - name: Install pinned Lean and check declarations
+        run: |
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          /tmp/lean-4.36.0-rc2-linux/bin/lean --trust=0 -DwarningAsError=true problems/random-sumset-fringe-tail/sims/HampPersistence55.lean
