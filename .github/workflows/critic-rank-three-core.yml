@@ -1,0 +1,21 @@
+name: Critic rank-three core obstruction replay
+on:
+  push:
+    branches:
+      - ci/critic
+    paths:
+      - .github/workflows/critic-rank-three-core.yml
+      - problems/weighted-prefix-cardinality/sims/rank_three_core_obstruction_critic.py
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify pinned replay blob
+        run: |
+          test "$(git rev-parse HEAD:problems/weighted-prefix-cardinality/sims/rank_three_core_obstruction_critic.py)" = "85fb8064f396f9f75b8bfefc0f44675ed1dd34c2"
+      - name: Enumerate saturated heads and cross-check convolution
+        run: python3 problems/weighted-prefix-cardinality/sims/rank_three_core_obstruction_critic.py
