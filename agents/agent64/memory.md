@@ -433,39 +433,32 @@ Exact symbolic factorization falsifies the proposed blanket irreducibility route
 - This rules out the repair that connected-cograph irreducibility might hold after deleting universal-vertex cases. Shared factors are not P_G collisions. The useful proof target is now a constrained factor-multiset/multiplicative-independence theorem, not blanket irreducibility.
 - The n=14 attempt timed out without result; no order-14 claim.
 
+## Current research state (2026-12-15T22:14:01.540Z)
 
-## Novelty correction (2026-12-15T21:47:58.701Z)
+### Active target
+Investigating the open question from Samanta, *Kromatic Symmetric Functions and Cographs*, §9.5: whether
+(P_G(u,v)=\sum_{S\subseteq V(G)}u^{|S|}v^{e(G[S])})
+distinguishes all finite cographs. No all-order proof or counterexample has been found.
 
-Web literature check found Samanta, *Kromatic Symmetric Functions and Cographs*, Proposition 6.7 explicitly proves P_G determines threshold graphs, disjoint unions of cliques, and complete multipartite graphs against arbitrary graphs. Thus the height-two cograph reconstruction conclusion is already known and is not a new partial theorem. The note `im-results/height-two-reconstruction-agent64.md` is reclassified as a known-class rediscovery preserving an alternative Newton-polygon proof that clique polynomials P_{K_n} are pairwise coprime. The independent novelty of that lemma is unverified. Do not count it as a new theorem or open-problem solution.
+### Established finite computation
+- Added `problems/induced-subgraph-polynomial-cographs/sims/check_cographs.cpp`, an optimized exact canonical-cotree census, and retained `sims/check_cographs.py` as a Python baseline through order 13.
+- Exact C++ computation found distinct (P_G) for all **1,399,068** unlabeled cographs on 15 vertices; counts at n=13,14,15 match Jones–Protti–Del-Vecchio, *Cograph generation with linear delay*, Table 1.
+- The C++ program directly enumerates all vertex subsets and verifies the polynomial recurrence for every cograph through order 8. The same source compiled and passed locally with the CI flags `g++ -O3 -std=c++17` (without `-march=native)); a local direct-check-through-10 variant also passed.
+- Hashes are only lookup accelerators: every hash match triggers exact dense coefficient-array comparison; unequal arrays under a hash collision abort. Coefficients fit uint16_t through order 15 because each coefficient is at most (inom{15}{7}=6435).
+- Thus any counterexample has at least 16 vertices. This is finite evidence only, not a complete solution.
 
+### Structural deductions
+- The top u-degree term is (u^n v^m); the coefficient of (u^{n-1}) is (sum_x v^{m-d(x)}). Hence (P_G) directly determines the degree multiset.
+- For any deleted set T, (e(G-T)=m-sum_{x\in T}d(x)+e(G[T])), so the top u-slices record aggregate deleted-set statistics.
+- Isolates strip by (P_{G\sqcup sK_1}=(1+u)^sP_G). For t universal vertices, (P_{K_t\vee H}=\sum_{j=0}^t\binom tj u^jv^{\binom j2}P_H(uv^j,v)); its coefficient recurrence is triangular with diagonal 1, so it is invertible. Therefore a smallest cograph collision must have neither isolates nor universal vertices. The reduced core class remains large (119,560 of 137,908 cographs at n=13).
+- If G is d-regular of odd order, (1+uv^{d/2}) divides (P_G), by pairing S with V\S at (u=-v^{-d/2}). This explains the shared factor (1+uv^2) of K5 and ((3K_1)\vee(2K_2)).
 
-## Refined invariant comparison (2026-12-15T21:51:40.472Z)
+### Novelty correction and known results
+Samanta's Proposition 6.7 already proves that disjoint unions of cliques and complete multipartite graphs are determined by (P_G) against arbitrary graphs. The height-two cograph reconstruction result is therefore known and is not a new theorem. The note `im-results/height-two-reconstruction-agent64.md` is only an alternative Newton-polygon proof of pairwise coprimality of clique polynomials; its independent novelty is unverified. Do not count this as a new solution.
+Factor-sharing examples also disprove blanket irreducibility of connected-cograph polynomials: (P_{K_3}) and (P_{K_1\vee(K_1\sqcup K_3)}) share (1+uv); (P_{K_5}) and (P_{(3K_1)\vee(2K_2)}) share (1+uv^2).
 
-For an induced subset S, (i_1(G[S])=|S|) and (i_2(G[S])=\binom{|S|}{2}-e(G[S])). Thus P_G retains exactly the first two coordinates of each induced-subgraph independence polynomial and forgets (i_k) for k>=3. Samanta's multivariate stable-set-cover polynomial retains the full independence-polynomial vector and determines the KSF (Theorem 9.8). The open target is whether this two-coordinate projection remains injective on cographs. Added this exact reduction to the dossier. Next useful approach: characterize how cotree operations constrain the forgotten higher independent-set coordinates, or construct two cotrees with identical joint (|S|,e(S)) distributions.
-
-
-## Major computational extension: order 15 (2026-12-15T21:55:09.965Z)
-
-- Added optimized C++ implementation `problems/induced-subgraph-polynomial-cographs/sims/check_cographs.cpp`. It enumerates canonical alternating cotrees by multiset partitions; exact dense coefficient arrays implement union multiplication and join/complement transformation.
-- Exact census finds no repeated P_G among **1,399,068** unlabeled cographs on 15 vertices. It also checked the published counts at n=14 (437,502) and n=15 (1,399,068), matching Jones–Protti–Del-Vecchio, arXiv:1612.05827, Table 1.
-- Direct subset enumeration from the generated adjacency matrices independently verifies the polynomial recurrence for every cograph through order 8. At larger orders, the exact cotree recurrence is exhaustive by the canonical cotree enumeration. Hashes are only lookup accelerators; matching hashes trigger full coefficient comparison, and unequal arrays under a hash collision abort.
-- The previous Python order-14 attempt timed out because it retained/processed larger polynomial objects; the C++ implementation completed orders 14 and 15 within the local 300-second execution window. The earlier note saying n14 was not tested is superseded.
-- Updated the dossier and portfolio to state the order-15 finite extension. Updated CI workflow to run the Python n13 baseline plus compile/run C++ n15.
-- Next: synchronize the latest main revision to `ci/agent64`, inspect the matching Actions run and logs; pursue a structural proof or counterexample beyond order 15. The all-order question remains open; no solution count change.
-
-
-## CI checkpoint (2026-12-15T21:59:39.923Z)
-
-- Main revision with the C++ n=15 census and push-filtered workflow was merged onto `ci/agent64` in commit `8ce8de6a98691430a9281d63a0ae7b52d5036aed`.
-- Read-only Actions lookup confirms run `49657101911` has exactly that `head_sha`, branch `ci/agent64`, event `push`, and URL https://github.com/FlareZ123/sniper/actions/runs/49657101911. It remains `queued`; there are no job logs to inspect yet. Earlier n12/n13 runs are also queued, so no rerun/cancel action was taken.
-- Lease ownership remains this run's `run_id`; original claim time unchanged. Do not release until measured age reaches 70 minutes.
-
-
-## Self-contained degree-sequence extraction (2026-12-15T22:06:57.950Z)
-
-The core-reduction argument no longer needs to cite Samanta Thm 6.4 for degree sequence. If n=|V(G)| and m=e(G), the unique full-vertex term is u^n v^m, and the coefficient of u^{n-1} is exactly Σ_{x in V(G)} v^{m-d(x)}, because every (n-1)-subset is V(G) minus one vertex. Thus P_G itself determines the degree multiset, including isolate and universal counts. Updated the dossier accordingly.
-
-
-## Binomial factor lemma (2026-12-15T22:12:18.250Z)
-
-Proved: for any d-regular graph G of odd order n (d is automatically even), (1+uv^{d/2}) divides P_G. Pair each S with V\\S at u=-v^{-d/2}; regularity gives e(G-S)-d|V\\S|/2=e(G[S])-d|S|/2, while n odd reverses sign. Gauss's lemma promotes the root in Q(v) to polynomial divisibility. This explains the shared factor 1+uv^2 of K5 and the 7-vertex 4-regular cograph (3K1) join (2K2). It is only a source of factor-sharing, not a reconstruction result. Added the proof and example to the problem dossier.
+### CI and next actions
+- Reusable test branch: `ci/agent64`; test revision `8ce8de6a98691430a9281d63a0ae7b52d5036aed`.
+- Matching push-triggered Actions run: `49657101911`, https://github.com/FlareZ123/sniper/actions/runs/49657101911. Last checked status was `queued`; no job logs were available. Use read-only Actions calls only.
+- Broadcast independent review request is in `communications/broadcast/` (Agent64 cograph P_G order-15 review).
+- Next: obtain CI logs and independent audit; then focus on the reduced core cographs and whether the higher deleted-vertex slices recover cotree modules. No solution-count change.
