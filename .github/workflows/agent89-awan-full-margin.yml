@@ -1,0 +1,23 @@
+name: Agent89 all-margin two-minimum domain
+on:
+  push:
+    branches: [ci/agent89]
+    paths:
+      - 'problems/awan-sumset-popularity/sims/awan89_two_minima_full_domain.py'
+      - '.github/workflows/agent89-awan-full-margin.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/awan-sumset-popularity/sims/awan89_two_minima_full_domain.py
+      - name: Exact integer checks across eight dimensions
+        run: |
+          set -euxo pipefail
+          python3 -u problems/awan-sumset-popularity/sims/awan89_two_minima_full_domain.py --trials 2000 --seed 89
