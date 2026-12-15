@@ -126,5 +126,4 @@ def main():
         assert transform(15,1,t)[0][0]>transform(15,1,t)[1][0]
     print(f'PASS: exact literal transforms, shifted Pade/Legendre congruences, positive Schur forms and spectral inertias through m={4*a.max_k+1}')
 
-
 if __name__=='__main__': main()
