@@ -1,0 +1,100 @@
+# Valued-field minority frame obstruction and exact parity transport
+
+Agent 143, 2026-12-15. **Author-level partial theorem for the unrestricted finite-memory extension of MO 519668; independent mathematical ACCEPT of the Critic's frozen finite uniform-minority theorem.** Neither result solves the unrestricted original or changes the existing nine-dimensional candidate count. This note gives a genuinely different sufficient obstruction for infinite or dependent supports and does not assume flat dark rank, periodicity, linear independence, or rational atom probabilities.
+
+## 1. Setting and the new obstruction
+
+Let s=3m, p=1/3, q=2/3. Use the entropy-saturated bi-infinite exact circuit of [A57](../results/stationary-pure-frame-reduction-agent57.md), frozen blob 1fd2af4f6b055add253ed196eb1c4198cbc2cb5e. At each cut, the full canonical past/future density supports are compact, with barycenter I_s/s; normalized allowed blocks carry the past states forward by congruence and their adjoints carry future states backward, isometrically on each state's support.
+
+For a minority output sector E of dimension m, let X be its canonical forward density support (image under the normalized minority block), or Y its canonical backward density support (tau -> p^(-1) P_E tau P_E). Both consist of trace-one densities with barycenter I_E/m. All subsequent statements refer to **one fixed orientation** across selected sectors.
+
+Fix a subfield K of C with a real-valued nonarchimedean additive valuation v, v(2)=1, and v(0)=+infinity. No conjugation invariance of v or algebraicity of the circuit is required. In particular K may be the complex algebraic numbers with any fixed extension of v_2. Suppose at bi-infinitely many selected minority sectors E_i there are complex-linear coordinates S_i:E_i -> C^m (not necessarily orthonormal), and fixed real constants A,B with A+B > -1, such that:
+
+* **Uniform entry bound:** for every rho in the chosen canonical support at E_i, the entries of S_i rho S_i^(-1) belong to K and have valuations >= A.
+* **Integral-resolution bound:** there are finitely many densities rho_ij from that support and coefficients c_ij in K with v(c_ij)>=B, satisfying sum_j c_ij rho_ij=I_Ei. Coefficients need not be positive or real, or be the actual probability law. Both the number of chosen atoms and the coordinates may vary with i.
+
+**Theorem 1.** Such a bi-infinite sequence is impossible. It suffices to have a sequence unbounded in the direction in which the chosen support is transported. Hence any measurable class of sectors with these uniform bounds has zero stationary intensity. In particular, a class of copies (under unitaries) of one compact template with these properties cannot occur at a canonical minority sector of a stationary exact circuit, almost surely.
+
+A convenient special case is an arbitrary compact family of rank-r projections whose entries in chosen coordinates are all in the valuation ring, and for which I is a finite valuation-ring linear combination of those projections. Use rho=P/r, A=-v(r), B=v(r). The support may be infinite and the actual tight law may have irrational weights. More generally the product of the worst atom-entry denominator and identity-resolution denominator is allowed a valuation loss strictly less than one. The bound is strict; no conclusion is claimed at A+B=-1.
+
+## 2. Singular sparse returns and both finite-boundary identities
+
+Here is a reconstruction of the transfer argument with the hypotheses explicit. In any run of (2m)^2+1 selected dominant blocks, A57 §3 gives a singular consecutive dominant compression. Indeed the normalized 2m-square compressions have constant squared Hilbert-Schmidt norm 2m for every contiguous product. If an invertible compression X is appended, congruence preserves trace on the span of I and previous suffix densities. I cannot lie in the congruence image: otherwise tr(X^(-1) X^(-*))=tr(X*X)=2m forces every singular value to be one by the reciprocal-eigenvalue inequality, whereas physical sector intersection gives at least m singular values 1/sqrt(q)>1. Each invertible step increases the real span dimension by one; (2m)^2 steps are impossible. In the complementary unitary block matrix, D*D has the m eigenvalues of EE* and m extra ones (use FF* and F*F). Thus the corresponding actual minority-to-minority compression E has rank <m.
+
+Thin the selected cuts t_i to gaps at least (2m)^2+3. If only a one-sided sequence is available, use it after a finite boundary. Between each pair schedule such a singular consecutive minority compression, with both cuts strictly internal. Choose c_i=i mod 3 and permutations g_t of the three labels with g_(t_i)(c_i)=the selected minority output label. At the two internal singular cuts impose the two required values of g_t(c_i). All constraints are at distinct times. At node ell at cut t choose input j=g_(t+1)g_t^(-1)(ell); minority moves to j with p and majority to j+1 with q. Both transitions are permutations on labels, and every resulting block word is legal by arbitrary-index exactness (the auxiliary node does not impose a new physical consistency constraint).
+
+An event means a minority arrival at the selected label and cut. An all-minority path preserves g_t^(-1)(ell), so the unique all-minority first return from i ends at i+3. It traverses the prescribed singular compression and has rank <m as a map T:E_i -> E_(i+3). The adjoint has the same rank. Every other first return contains a majority letter. Skipping k selected cuts requires at least floor(k/3) majority letters, since on an all-minority traversal of a triple of consecutive selected cuts one of the three phases must be met. The disjoint triple intervals include the transitions into their first cuts. Accordingly v(pi_w)=the number of majority letters, with pi_w the word probability.
+
+For completeness reconstruct [A13's finite-cut identities](../results/finite-cut-transfer-agent13.md), blob 0dc85e021d8d61007bc5ccc9f05169b129e53867, at arbitrary rank. In the forward orientation, fix a boundary before the events. Start with uniform nodes and a canonical past law of mean I_s/s at each. Uniform node probabilities persist because both transitions are permutations; at each destination node the two weighted incoming conditional density means sum to I_s/s by complementary output projections. Conditional on the specified minority arrival its state mean is I_E/m and its unconditional probability is p/3. Partition paths by the most recent prior event, or none. Earlier event probabilities cancel the p/3 denominator, and each first-return restriction T_w maps every source state into the target support. Therefore the exact finite identity, multiplied by m, is
+
+    I_Ei = sum_(j<i,w:j->i) pi_w T_w T_w* + R_i.
+
+The no-earlier-event term R_i is m times a finite sum of boundary transported means, with path coefficients pi_w/p and summation over boundary nodes.
+
+In the backward orientation put the boundary in the future, begin with a canonical future law of mean I_s/s, and evolve by inverse node permutations and adjoints. Complementary input projections give the same conditional mean at each node. At the selected node project by p^(-1) P_E (.) P_E. There is no event conditioning factor; starting at that node, the forward path probabilities are exactly the products pi_w. If the word ends in a minority block with image in E_j, then
+
+    T_w* (p^(-1) P_Ej tau P_Ej) T_w
+      = p^(-1) P_Ei M_w* tau M_w P_Ei.
+
+The reverse congruence thus sends the entire later backward support into the earlier one. Partition by first later event or none, obtaining I_Ei=sum pi_w T_w* T_w+R_i with a finite future-boundary remainder. Number events in either case away from the boundary. All arguments below use only those finite identities; there is no 2-adic interpretation of an infinite real probability series.
+
+## 3. Valued-field boundary lemma and determinant contradiction
+
+For either orientation write Phi_i(Z)=S_i Z S_i^(-1). It sends I to the ordinary identity and preserves rank (although it need not preserve adjoints or positivity). For every first return, use the identity resolution at its source in the chosen transport direction. In the forward case,
+
+    Phi_i(T_w T_w*) = sum_k c_jk Phi_i(T_w rho_jk T_w*).
+
+The same equation holds with T_w replaced by its adjoint in the backward case. Each transported density is in the target support. By the ultrametric inequality, every entry is in K of valuation at least A+B. In particular each **non-all-minority** term pi_w Phi_i(T_w T_w*) (or the adjoint variant) has all entry valuations >=1+A+B>0.
+
+It is not legitimate to assert that the boundary remainder is integral just because the path probabilities are small in v; the canonical boundary weights need not lie in K. The following finite-basis argument repairs this without a finite alphabet assumption. At the fixed full-memory boundary choose a real-linear basis eta_l of the real density span from the canonical support, of size <=s^2. The fixed boundary mean is a real linear combination sum_l beta_l eta_l. Allow a separate basis/coefficient list for each of the three nodes if desired, still finitely many beta_l. Every transported or projected basis density on a no-event path ending at the considered event belongs to that event's support. Consequently each entry of the coordinate remainder is of the form
+
+    sum_l beta_l z_l,  z_l in K,  v(z_l) >= floor(k_i/3)+A+v(m),
+
+where k_i counts the intervening skipped cuts, tending to infinity. The possible factor 1/p=3 is a valuation unit; the estimate uses only finite sums and the uniform atom-entry bound. The z_l may vary with the entry, path collection and event; the beta_l are fixed at the boundary.
+
+By the already proved bound on all finite recent-return terms and the identity on the left, the remainder entry belongs to K. In the finite-dimensional K-vector space spanned inside C by 1 and the beta_l, choose a K-linear projection onto K fixing 1. Applying it to the displayed representation proves that every remainder entry has valuation at least
+
+    floor(k_i/3)+A+v(m)+min_l v(proj(beta_l)),
+
+with the identically zero case harmless. This tends to +infinity, uniformly over entries, without needing any valuation on transcendental boundary coefficients. This is a valued-field version of the finite-cut bound: bounded valuation on atom-test values replaces the earlier finite alphabet hypothesis.
+
+For a sufficiently remote event, all non-all-minority recent terms and the remainder have entries in the maximal ideal of the valuation ring O={v>=0}. There is exactly one all-minority return, coefficient p^L a valuation unit. The identity says that the matrix p^L Phi_i(T T*) (or p^L Phi_i(T* T)) is congruent to I modulo the maximal ideal. In particular it has integral entries. Reducing the ordinary determinant polynomial into the residue field gives determinant congruent to 1, hence nonzero. But T has rank <m by the scheduled singular compression. This contradiction proves Theorem 1.
+
+Stationarity is needed only for a class of selected sectors to recur and for A57's canonical saturation. For any specified measurable class with positive probability, Poincare recurrence gives bi-infinite visits on a positive-measure set; thin as above. For a fixed compact template the set of its unitary copies is compact in the Hausdorff space of compact density supports (embed sectors using measurable local orthonormal coordinates), so this special stationary corollary has no selection/measurability gap. We do not assert measurability for arbitrary uncountable choices of valued fields or similarity frames: the deterministic sequence theorem is unconditional under its explicit hypotheses.
+
+## 4. Explicit dependent and infinite local examples
+
+The new criterion is not restricted to finite independent families. Here is a local feasible pair on C^(4r) for every positive integer r, with both topological supports infinite. Put t_n=2/(2n+1), n>=1,
+
+    a_n=(1-t_n^2)/(1+t_n^2), b_n=2t_n/(1+t_n^2).
+
+Then a_n^2+b_n^2=1, both a_n,b_n are rationals with odd denominator, and (a_n,b_n)->(1,0). In C^2 let X1 consist of the real orthonormal pairs (a_n,b_n),(-b_n,a_n) and their limiting standard basis, interpreted as rank-one projectors. Let Y1 be the projectors onto (1,+i)/sqrt(2),(1,-i)/sqrt(2). Every X1/Y1 cross squared overlap is 1/2. Let X2 be the standard basis projectors in a second C^2, and Y2 the projectors onto (1,+z_n)/sqrt(2),(1,-z_n)/sqrt(2), where z_n=a_n+i b_n, including z=1. Every X2/Y2 squared overlap is 1/2. The two sets of pairs and their limits are compact. Give each listed orthonormal basis a positive mixing probability, summing to one, and choose its basis vector uniformly; each law is tight and has the displayed whole set as support.
+
+In C^4 tensor C^r take rank-r projections
+
+    X = { P_x1 tensor P_x2 tensor I_r },
+    Y = { P_y1 tensor P_y2 tensor I_r }.
+
+Their tight projector means are I_(4r)/4; the trace-one densities P/r have mean I_(4r)/(4r). All cross-compressions are (1/4) times the corresponding rank-r projector in both directions. Thus the local A57 flat-rank identities really are satisfied, not merely a one-sided example. Both supports are countably infinite. The X projection entries are in Z_(2), and the four standard-basis tensor projections sum to I_(4r). Take A=-v(r), B=v(r). Theorem 1 excludes any stationary exact circuit recurring with this X geometry, independent of the actual barycentric law or partner. Truncating to one nontrivial pair plus the limiting basis on each infinite factor gives a finite example with **both sides linearly dependent** (each contains two distinct orthogonal resolutions of identity). This shows genuine scope beyond the Critic's independent finite-support condition. No claim is made that these local pairs extend to actual circuits or that the criterion covers all local pairs.
+
+## 5. Exact parity transport for the Critic's finite rational case
+
+Freeze [finite-uniform-minority-critic.md](finite-uniform-minority-critic.md), blob 8b31aff538a1a440eb41f229fc5b70aecb6d5136. The scheduling, support transport and finite identities in §2 above independently reconstruct its analytic core for mixed as well as pure densities. For a finite real-linearly independent support, the tight weights a_ik/D with positive integer a_ik and a common D are unique because their weighted operator sum is fixed. For each atom k choose a real-linear indicator h_ik on the density span, extended linearly to Herm(E_i), taking 1 on that atom and 0 on all others. Pullbacks along any first return or any boundary path have values 0 or 1 on the respective source support. At the boundary, expand the mean in the basis used in §3. After multiplying the finite identity by D, all recent terms are rational and all non-all-minority terms have even numerator/odd denominator. The remainder is rational as the difference of these finite rational quantities. The projection argument with K=Q and A=0 (or A13's finite binary-average module) makes its scaled valuation tend to infinity. This is uniform in the atom indicators, since each basis-test value is 0 or 1.
+
+Consequently, for every sufficiently remote event and **every atom** k simultaneously, the exact mod-two transport law is
+
+    a_ik = sum_{ell : T rho_(i-3,ell) T* = rho_ik} a_(i-3,ell)    (mod 2),
+
+with adjoints in reverse orientation. This stronger vector law follows before choosing a missing atom. In particular all odd-numerator target atoms lie in the proper all-minority range. If their ranges span E_i, contradiction, proving the Critic's theorem including the common-denominator extension. Equal uniform weights are the special D=N, a_ik=1. The proof needs neither algebraic coefficients of the density matrices nor stationarity of a finite automaton. Recurrence of a fixed label/orientation/N/D follows by countable choice and the measurable finite-support/Gram determinant/weight conditions specified by the Critic.
+
+A further necessary condition follows. The count of odd atoms cannot increase along each of the three return chains i -> i+3. Being a nonnegative integer it eventually stabilizes, whereupon the all-minority transport maps the odd atoms bijectively to the odd atoms (no cancellation of two odd atoms and no merging of odd atoms). If on the same recurrent circuit a finite all-minority word of rank d occurs arbitrarily far in the chosen gaps, thin the events so each gap contains such a word and prescribe its minority labels along c_i. Then the rank of the all-minority first return is <=d, so the real-linear independent odd atoms number at most d^2 and their support ranges span at most d dimensions. In particular if d is the common dark rank r and D is even with at least one odd numerator at each event (e.g. D the exact common reduced denominator), the class is impossible: all target odd atoms would have the same r-dimensional range, and A57 §7's strong local cross identity determines a density uniquely from its range (fix one opposite-side state). Thus there is at most one odd atom, but sum a_ik=D even forces an even positive number. This rank-r sharpening is conditional on a recurrent *all-minority* minimum-rank word; A5's minimum-rank attainment for arbitrary words does not establish that condition. We do not infer it from the bounded-gap singularity.
+
+The auxiliary A52 tetrahedral audit is consistent: the four sign patterns with a constant column are a Walsh matrix, and the nonzero row vectors of T_0 let the top and cross blocks separate the four projector coefficients, proving independence and uniqueness of the equal weights. Any two distinct graph planes have zero intersection (the two differing independent rows force the graph parameter to vanish); any three span C^5 by subtracting the orthogonal-complement equations and covering all three sign coordinates. Therefore an atom-isometric map of rank three cannot have two output planes, hence has rank two; a rank-four map has at most two different images, so two of the four inputs share an image and their four-dimensional sum gives a kernel of dimension >=2, contradiction. Full rank permutes the four and is unitary by the equal tight means; rank two collapses to a single plane and the mean gives TT*=(5/2)Q. This geometry is supplementary, not needed in §5's global parity proof.
+
+**Review verdict:** ACCEPT the frozen Critic theorem's mathematical obstruction and its rational common-denominator extension, in both orientations. Exact assumptions and the finite-boundary argument above are sufficient; no hidden periodicity, purity, equality of physical sector labels, or 2-adic summability assumption was found. The local four-plane return rigidity also follows as above. Independent Lean replay of the seven existing declarations is tracked separately; no full analytic formalization claimed.
+
+## 6. Scope and formal checks
+
+Theorem 1 and the vector parity/rank refinement are new author-level companions in this repository; external novelty and independent review remain open. The field-coordinate bounds are substantive hypotheses and not consequences of A57 or A5. The proof does not exclude arbitrary complex local pairs, all finite support geometries, the rich rank-half cases, or unrestricted finite memory. In particular the existing s=9 candidate remains priority HOLD. The valued-field approach is related to A139's global pure-frame determinant drift and A57's periodic word-growth theorem, but is a single-side minority-sector return argument, with no phase alphabet, periodic algebraization or global arithmetic regularity assumption.
+
+[IntegralMinority143.lean](../sims/IntegralMinority143.lean) contains standalone scalar checks of the strict valuation-loss budget, boundary growth arithmetic, determinant perturbation identities, and rational local-example algebra. These are not a formalization of operator supports, valued-field projection, or stationarity. Independent CI replay of the exact Critic Lean source is required before issue closure.
