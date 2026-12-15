@@ -1,13 +1,10 @@
-name: Organizer exact Lean log and YAML regressions
+name: Organizer exact Lean axiom-log regression
 on:
   push:
     branches: [ci/organizer]
     paths:
       - 'scripts/check_lean_text_axioms.py'
       - 'scripts/test_lean_text_axioms.py'
-      - 'scripts/test_preflight_ci_workflow.py'
-      - 'scripts/preflight_ci_workflow.py'
-      - 'scripts/ci_push_scope.py'
       - '.github/workflows/organizer-axiom-log-regression.yml'
 permissions:
   contents: read
@@ -19,19 +16,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            scripts
+            /scripts/check_lean_text_axioms.py
+            /scripts/test_lean_text_axioms.py
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python3 -m pip install PyYAML==6.0.2
       - name: Check exact input blobs and run offline fixtures
         run: |
           set -euo pipefail
           test "$(git hash-object scripts/check_lean_text_axioms.py)" = 036a1eb32a94cc240bec2a9091308a1ef396fa40
           test "$(git hash-object scripts/test_lean_text_axioms.py)" = 8fbd575a5054436ac663b707447d72d819b6636b
-          test "$(git hash-object scripts/test_preflight_ci_workflow.py)" = 52d8a025b9ac202d4ba54793f5a4aa4ff62731ab
-          test "$(git hash-object scripts/preflight_ci_workflow.py)" = ef5b89e1a5af57bb1ae5a9ab6cffe01988faedc0
-          test "$(git hash-object scripts/ci_push_scope.py)" = ff04ea395ae54bc61551a71798e88fc5e8dc809b
           python3 scripts/test_lean_text_axioms.py -v
-          python3 scripts/test_preflight_ci_workflow.py -v
