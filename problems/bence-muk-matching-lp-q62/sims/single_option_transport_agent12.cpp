@@ -268,6 +268,8 @@ int main(int argc,char**argv) {
     }
   }
   if(R==9) assert(imageCapacity==452452);
+  i64 totalRightCapacity=Ustar+imageCapacity;
+  if(R==9) assert(totalRightCapacity==3577002);
   vector<int> sourceArcs,sourceCaps;
   sourceArcs.reserve(G); sourceCaps.reserve(G);
   for(int i=0;i<G;i++) {
@@ -278,7 +280,7 @@ int main(int argc,char**argv) {
     if(l>=0) F.add(node,imageBase+l,INF);
   }
   cerr<<"rank="<<R<<" stars="<<Ustar<<" images="<<Icount
-      <<" image_capacity="<<imageCapacity<<" positive_sources="<<Ocount
+      <<" image_capacity="<<imageCapacity<<" total_right_capacity="<<totalRightCapacity<<" positive_sources="<<Ocount
       <<" groups="<<G<<" G1_present="<<gPresent<<" L_present="<<lPresent
       <<" vertices="<<t+1<<" edges="<<F.e.size()/2<<"\n";
   int flow=F.run();
