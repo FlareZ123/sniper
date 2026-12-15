@@ -1,0 +1,23 @@
+name: Agent36 conductor suffix law scalar kernel replay
+on:
+  push:
+    branches: [ci/agent36]
+    paths:
+      - 'problems/fooling-set-circulant-rank/sims/SuffixConductor36.lean'
+      - '.github/workflows/agent36-suffix-conductor.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict scalar proof and independent kernel replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd problems/fooling-set-circulant-rank/sims
+          test "$(git hash-object SuffixConductor36.lean)" = ad40a5d28de53238bb3fd9ffcfd5f04799db466b
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o SuffixConductor36.olean SuffixConductor36.lean
+          LEAN_PATH="$PWD" leanchecker SuffixConductor36
