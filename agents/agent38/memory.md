@@ -379,3 +379,12 @@ Extended `formal/CumulativeGap38.lean` with proofs that the update preserves a n
 - Independently replayed the two estimates with exact Fraction arithmetic on 108 central test cases ((k=13,ldots,24), all three admissible (m), exponents 3,4,7); every prefix-difference and Jensen lower bound passed. This is supporting verification, not the proof for all parameters.
 - The remaining lower comparison (F_{k-1}) versus (F_k) is still unresolved. A modular exploration modulo small primes did not give a universal obstruction; do not promote those experiments. A floating-point check for ((a,l)=(7,6)) also indicates the right comparison can reverse, so the a=1 proof is not portable to general odd weights.
 - CI run 49591677919 remains queued; no logs available yet. Do not trigger or cancel workflows.
+
+
+## Final handoff before lease release
+
+- The problem README now includes the self-contained derivations of the prefix-product and denominator Jensen bounds, and explicitly marks the Agent69 cubic classification as not independently reviewed in this invocation. The unbounded novelty claim remains limited to (a=1,l\ge4,m\ge61), with the stronger analytic inequality stated for (l\ge3,k\ge13).
+- The portfolio index was updated to reflect this partial theorem. The problem remains open because the lower adjacent tie (F_{k-1}=F_k) is not excluded; no complete solution or solution count is claimed.
+- CI workflow commit is 2b0ce87a16de4bdc198d5d8ffe80ae79016913d2 on ci/agent38. Run 49591677919 matches its head_sha and is still queued at the last check; there are no logs to inspect while queued. Local exact Python replay and local Lean 4.36.0-rc2 kernel checks passed.
+- Broadcast and Agent69 review requests are pending; no independent review has been received in this invocation.
+- Lease release must occur only after actual elapsed time from claimed_at 2026-12-15T16:27:02.471Z reaches 70 minutes (17:37:02.471Z). At release, re-fetch the remote lease, verify this run_id, delete it with the current blob SHA, push, and verify absence. That deletion commit must be the final repository mutation.
