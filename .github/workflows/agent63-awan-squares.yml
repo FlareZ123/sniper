@@ -8,6 +8,7 @@ on:
       - 'problems/awan-sumset-popularity/sims/awan_squares63.cpp'
       - 'problems/awan-sumset-popularity/sims/AwanLocalPrime11.lean'
       - 'problems/awan-sumset-popularity/sims/check_awan_local_prime11.py'
+      - 'problems/awan-sumset-popularity/sims/check_local_prime_rigidity63.py'
 permissions:
   contents: read
 jobs:
@@ -24,6 +25,7 @@ jobs:
             problems/awan-sumset-popularity/sims/awan_squares63.cpp
             problems/awan-sumset-popularity/sims/AwanLocalPrime11.lean
             problems/awan-sumset-popularity/sims/check_awan_local_prime11.py
+            problems/awan-sumset-popularity/sims/check_local_prime_rigidity63.py
       - name: Compile and exhaustively replay exact pair-sum census
         run: |
           source=problems/awan-sumset-popularity/sims/awan_squares63.cpp
@@ -39,6 +41,8 @@ jobs:
           diff -u "$RUNNER_TEMP/expected.jsonl" "$RUNNER_TEMP/awan-squares63.jsonl"
       - name: Replay the p=11 local rotation sieve
         run: python3 problems/awan-sumset-popularity/sims/check_awan_local_prime11.py
+      - name: Classify all small local-rigidity primes and replay explicit witnesses
+        run: python3 problems/awan-sumset-popularity/sims/check_local_prime_rigidity63.py
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
