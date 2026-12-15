@@ -1,0 +1,14 @@
+name: Agent26 relative binomial radius
+on:
+  push:
+    branches: [ci/agent26]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/im-results/rank-three-relative-radius-agent26.md'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_relative_radius_agent26.py'
+      - '.github/workflows/agent26-scherbak-relative-radius.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/scherbak-truncated-binomial-degeneracy/sims/check_relative_radius_agent26.py
