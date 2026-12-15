@@ -17,7 +17,7 @@ The key is an explicit interpolation residual in a Fourier-measure Banach algebr
 
 Let W be the Banach algebra of Fourier-Stieltjes transforms of finite complex Borel measures in the frequency variable eta in R^2. The norm is total variation of the representing measure; it is submultiplicative under pointwise multiplication (measure convolution). Constants correspond to delta_0. Use the Fourier sign convention F(eta)=integral exp(i eta.v) dmu(v).
 
-We use ordinary Bargmann B with B g=1. The standard exact residual identity is: if an entire f_{y,eta}(w)=1 at every (a-y-i eta)/sqrt2, a in A, and rho_{y,eta}=B^{-1} f_{y,eta}, then
+We use ordinary Bargmann B with B g=1, and we take pi_{y,eta}g(t)=exp(i eta.t)g(t-y). With B kernel exp(-t^2/2-w^2/2+sqrt(2)t.w), the coherent center of pi^*g(.-a) is (a-y+i eta)/sqrt2; the coherent convention is k_s(w)=exp(conj(s).w-|s|^2/2). The standard exact residual identity is: if an entire f_{y,eta}(w)=1 at every (a-y+i eta)/sqrt2, a in A, and rho_{y,eta}=B^{-1} f_{y,eta}, then
 \[
  V_g S(y,\eta)=\langle S,\pi_{y,\eta}\rho_{y,\eta}\rangle.
                                                                \tag{2}
@@ -116,9 +116,9 @@ where t_i is signed normal distance. For D>=C_H''R, far groups are simultaneousl
 
 ### 3.1 Explicit factor measures
 
-In a sector |eta_l|>=cR, |eta|<=CR, a normalized affine zero factor at shifted nodes s_a=(a-y-i eta)/sqrt2 is 1-ell(w), with ell linear in w and coefficients in W:
-* For a line group with unit normal e, equation e.a=b, use ell(w)=sqrt2 e.w/(b-e.y-i e.eta) when |t|=|b-e.y|>=1. Its W coefficient-vector norm is <=C/|t|: the reciprocal is the one-sided exponential measure along the e ray with mass 1/|t| (sign/reversal for negative t).
-* For an individual point a with |a-y|<=C'R choose the specified coordinate l. Use ell(w)=sqrt2 w_l times psi(eta_l/R)/(a_l-y_l-i eta_l), where psi smooth compactly supported away from zero equals one on the sector's coordinate range. Its W coefficient norm is <=C/(R+|a_l-y_l|)<=C/R. To see the first bound, scale eta_l/R; the resulting function and any fixed number of derivatives have compact support and bounds C/[R(1+|a_l-y_l|/R)], so its inverse Fourier L1 has the same bound, invariant under scaling. This also covers denominators with a_l=y_l by the smooth extension off zero.
+In a sector |eta_l|>=cR, |eta|<=CR, a normalized affine zero factor at shifted nodes s_a=(a-y+i eta)/sqrt2 is 1-ell(w), with ell linear in w and coefficients in W:
+* For a line group with unit normal e, equation e.a=b, use ell(w)=sqrt2 e.w/(b-e.y+i e.eta) when |t|=|b-e.y|>=1. Its W coefficient-vector norm is <=C/|t|: the reciprocal is the one-sided exponential measure along the e ray with mass 1/|t| (sign/reversal for negative t).
+* For an individual point a with |a-y|<=C'R choose the specified coordinate l. Use ell(w)=sqrt2 w_l times psi(eta_l/R)/(a_l-y_l+i eta_l), where psi smooth compactly supported away from zero equals one on the sector's coordinate range. Its W coefficient norm is <=C/(R+|a_l-y_l|)<=C/R. To see the first bound, scale eta_l/R; the resulting function and any fixed number of derivatives have compact support and bounds C/[R(1+|a_l-y_l|/R)], so its inverse Fourier L1 has the same bound, invariant under scaling. This also covers denominators with a_l=y_l by the smooth extension off zero.
 * For a point with |a-y|>C'R choose a coordinate at real distance >=|a-y|/sqrt2, and use the exact full reciprocal as in the first item. The coefficient norm is <=C/|a-y|.
 * For far-group coordinate lines use the same full reciprocal with real coordinate distance >=cD. Retain only finitely many lines needed to cover the actual finite support.
 
@@ -169,16 +169,16 @@ Rescaling the level variable by C'' only changes fixed constants. If every m_i>=
 
 ## 4. Explicit Gram residuals for other components
 
-Let A_i be a nonempty component. For Fock parameter sigma in (0,1] at shifted nodes s_a=(a-y-i eta)/sqrt2, the coherent Gram matrix is a diagonal unitary conjugate of
+Let A_i be a nonempty component. For Fock parameter sigma in (0,1] at shifted nodes s_a=(a-y+i eta)/sqrt2, the coherent Gram matrix is a diagonal unitary conjugate of
 \[
  G^0_{ab}=\exp(-\sigma|a-b|^2/4).
 \]
 The normalized Gram is the standard Fock Gram on sqrt(sigma/2) A_i. Suppose its minimum eigenvalue >=e^{-T}. The minimum interpolant r(w) of 1 in Fock-sigma at the shifted nodes is
 \[
  r(w)=\sum_{a,b\in A_i}(G^0)^{-1}_{ab}
- e^{i\sigma\eta.(a-b)/2}
+ e^{-i\sigma\eta.(a-b)/2}
  e^{-\sigma(|a-y|^2+|b-y|^2+2|\eta|^2)/4}
- e^{\sigma(a-y+i\eta).w/\sqrt2}.                           \tag{15}
+ e^{\sigma(a-y-i\eta).w/\sqrt2}.                           \tag{15}
 \]
 The phase sign follows the stated coherent convention; reversing the consistent Fourier signs leaves every estimate unchanged. Indeed solve the normalized evaluation equations with target vector exp(-sigma |s_b|^2/2) and the phase-conjugated Gram inverse. Each inverse entry has modulus <=e^T.
 
@@ -192,7 +192,7 @@ Let psi_R(eta) be a smooth scaled cutoff identically 1 on all sector supports, s
 To prove it, the eta factor in (15) excluding modulation has W norm
 \[
  \|\psi_R(\eta)e^{-\sigma|\eta|^2/2}
-                 e^{i\sigma\eta.w/\sqrt2}\|_W
+                 e^{-i\sigma\eta.w/\sqrt2}\|_W
  \le C\sigma^{-1} e^{-c_0\sigma R^2+C\sigma|w|^2}.
 \]
 Use the elementary Fourier L1 estimate by the L1 norms of eta derivatives up to any fixed order >2, via integration by parts and an integrable inverse-frequency tail. Derivatives of psi_R are bounded for R>=1. Complete squares to reserve a fixed fraction of -sigma |eta|^2 while paying C sigma |w|^2; absorb derivative polynomials in sqrt(sigma)|eta| and sqrt(sigma)|w| in another reserved Gaussian fraction. Integrating over |eta|>=cR costs C sigma^{-1} exp(-c_0 sigma R^2). The modulation in (15) preserves W norm. Absorb the real exponential in w by reserving spatial Gaussians exp(-c sigma|a-y|^2) and another C sigma|w|^2. Finally the lattice Gaussian sum obeys
