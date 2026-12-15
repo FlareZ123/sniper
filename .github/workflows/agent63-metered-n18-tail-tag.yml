@@ -1,0 +1,69 @@
+name: Agent 63 n18 tagged-tail refinement
+on:
+  push:
+    branches:
+      - ci/agent63
+    paths:
+      - '.github/workflows/agent63-metered-n18-tail-tag.yml'
+      - 'problems/metered-permutation-invariance/sims/grouped_tail_tag_agent63.cpp'
+      - 'problems/metered-permutation-invariance/sims/check_grouped_tail_tag_agent63.py'
+      - 'problems/metered-permutation-invariance/sims/cyclic_union_gate_agent63.py'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd problems/metered-permutation-invariance/sims/
+          test "$(git hash-object grouped_tail_tag_agent63.cpp)" = 6c4241b3cd19c5f6e1eb5f945c3862e200322f5c
+          test "$(git hash-object check_grouped_tail_tag_agent63.py)" = 98bddf6e58c964981a8e586ea40a7fccfe3467a8
+          test "$(git hash-object cyclic_union_gate_agent63.py)" = b19f11d642c3bda4f535f57e455a897b56994461
+          g++ -O3 -march=native -fopenmp grouped_tail_tag_agent63.cpp -o /tmp/tag63
+          python3 check_grouped_tail_tag_agent63.py /tmp/tag63 --quick
+          python3 cyclic_union_gate_agent63.py
+  board:
+    needs: oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - side: lower
+            parent: "18 10 8 2 50 1 1 0 0"
+            child: "18 10 10 2 30 1 1 0 0"
+            lift: "8 2 50"
+          - side: upper
+            parent: "18 11 7 2 55 -1 1 0 0"
+            child: "18 11 9 2 33 -1 1 0 0"
+            lift: "7 2 55"
+    env:
+      OMP_NUM_THREADS: "4"
+      SCAN_FROM: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          g++ -O3 -march=native -fopenmp problems/metered-permutation-invariance/sims/grouped_tail_tag_agent63.cpp -o /tmp/tag63
+          /tmp/tag63 ${{ matrix.parent }} /tmp/parent.bin 2>&1 | tee artifacts/${{ matrix.side }}-parent.log
+          /tmp/tag63 ${{ matrix.child }} /tmp/child.bin ${{ matrix.lift }} /tmp/parent.bin 2>&1 | tee artifacts/${{ matrix.side }}-child.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent63-tail-${{ matrix.side }}
+          path: artifacts/
+  gate:
+    needs: board
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: agent63-tail-*
+          merge-multiple: true
+          path: artifacts
+      - run: python3 problems/metered-permutation-invariance/sims/cyclic_union_gate_agent63.py --tail artifacts/lower-parent.log --tail artifacts/upper-parent.log --tail artifacts/lower-child.log --tail artifacts/upper-child.log --limit 500
