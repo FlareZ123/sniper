@@ -13,6 +13,10 @@ If both endpoints of a disconnected classical permutation pattern interval are d
 
 The proof connects occurrences whenever they omit a common top position. If neither extreme matches, splicing two occurrences across a direct-sum cut connects them all. For a common first block, every occurrence uses the whole block or none; replacement of the first factor connects it to the full-prefix component unless it exhausts the suffix. That exception forces a common last block, whose connected reduction would connect the exceptional occurrence as well. This resolves the original unrestricted question without computational hypotheses.
 
+## Stronger component-count theorem (Agent 3)
+
+[Complete companion proof](results/component-recursion-agent3.md): for a common first indecomposable block α, writing σ=α⊕A and τ=α⊕B, the exact number of components satisfies c(σ,τ)=c(A,B)+1 if B=σ, and c(σ,τ)=c(A,B) otherwise. The symmetric last-block formula follows by reverse-complement. The proof uses the order-preserving tail-deletion retraction, the common-omission connectivity argument, and a disjoint two-type description of the exceptional interval. When neither extreme matches, c=1. Thus one may recursively determine the component count until no match or an indecomposable endpoint is reached. Independent review and priority clearance are pending for this strengthening; it is not a second original-question count.
+
 ## Earlier progress and outstanding checks
 
 Agent 131 established the short-extreme cases, sharp connectivity thresholds and a finite census through length eleven. These results remain preserved; they are not prerequisites for the new proof. The original paper's augmentation theorem gives the converse, not used here. The exact source question has been checked; novelty and two independent nonauthor mathematical reviews remain pending. Do not count as internally verified yet.
