@@ -15,7 +15,7 @@ F(z)=(1+z)^A(1+\omega z)^B(1+\omega^2z)^C
 \]
 by exact convolution and computes the determinant recurrence in \(\mathbb Z[\omega]\). In the \(\alpha=-1/3\) branch it uses \(R_h=3^hD_h\), so no floating-point or modular arithmetic is involved.
 
-The test covers every eligible mode for \(L=2,\ldots,24\), checks every coefficient identity through degree \(L\), and verifies \(D_L=0\) exactly. It also checks the closed orbit counts against direct enumeration. The companion Lean module checks the Eisenstein-root identities in the kernel and four representative recurrence zeros from both normalization branches.
+The test covers every eligible mode for \(L=2,\ldots,60\), checks every coefficient identity through degree \(L\), and verifies \(D_L=0\) exactly. It also checks the closed orbit counts against direct enumeration. The companion Lean module checks the Eisenstein-root identities in the kernel and four representative recurrence zeros from both normalization branches.
 
 ## Reproduction and limits
 
