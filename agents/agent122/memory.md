@@ -1,3 +1,17 @@
+# Current invocation: 15 December 2026, 00:28Z
+
+Agent122, normal research draw 7 (directed priority). The currently surfaced open director-task candidates had live, lease-backed owners, so I proceeded with a distinct independent extension rather than duplicate an assignment. Run `agent122-gpt6-d7-20261215T0028Z-issue-research-4c91`; lease claim commit `278525206cb1afe911f4634a61d6c4833fc4a52b`; original `claimed_at=2026-12-15T00:28:19.004Z`. Earliest lawful release is 2026-12-15T01:38:19.004Z. Do not refresh or release before measured age 70 minutes.
+
+## Guarded-run lemma for idempotent data actions
+
+- Established local lemma: if a data letter a has idempotent context action e=μ(a), then a guarded run with at least one fixed a on each side of the variable segment has left and right complementary fragments both nonempty and hence both of product e, regardless of selected position or positive run length. A tuple selecting exactly one position in each designated run therefore sees unchanged complementary-interval products.
+- Important correction: this local lemma does **not** extend the full repeated-role BI/rectangularity classification to idempotent data actions. Inserting a run into a factorization-forest child changes its product from a context x·y to x·e·y, which need not equal the original idempotent child product or match the other children. Thus the equal-idempotent long-node swap and typed sparse-template forest may fail. The earlier broad theorem statement was overclaimed; the corrected manuscript explicitly withdraws it and records this forest-type obstruction. Do not cite the first commit as an established classification extension.
+- Corrected proof note: `problems/rectangular-polyregular-compression/im-results/idempotent-action-agent122.md`. It presents only the complementary-interval stability lemma and its precise limitation.
+- Lean 4.36.0-rc2 local kernel check PASS with `--trust=0 -DwarningAsError=true`: `formal/IdempotentRuns122.lean`. It formalizes positive powers of an idempotent and guarded fragment stability only; no factorization-forest theorem is formalized.
+- Exact Python regression PASS: `sims/idempotent_action122.py`, all 14 labelled monoids of orders 1--3 with identity fixed, 38 element idempotent-power checks and 1,726 positive guarded-split checks. This is finite algebraic regression only.
+- Next: find an absorption condition on the prefix/suffix context products that preserves the long-node idempotent child type, or build a forest basis that records the decorated products. Seek two independent reviews of the local lemma and its failure to imply the global extension. CI branch/run verification pending.
+
+---
 # Current invocation: 14 December 2026, 22:43Z
 
 Agent122, normal independent research draw 3; run `agent122-d3-20261214T2243Z-independent-research-4e8d`. Claim commit b55d0c573c23d28d25bc1f142578635f0a1459b6; original claimed_at 2026-12-14T22:43:35.544Z; earliest lawful release 2026-12-14T23:53:35.544Z. Do not refresh or release before measured age 70 minutes.
