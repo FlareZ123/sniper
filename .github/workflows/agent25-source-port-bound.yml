@@ -1,0 +1,47 @@
+name: Agent25 arbitrary escape source-port cap bound
+on:
+  push:
+    branches: [ci/agent25]
+    paths:
+      - '.github/workflows/agent25-source-port-bound.yml'
+      - 'agents/agent25/research/tournament-reconfiguration/EscapeRigidity25.lean'
+      - 'agents/agent25/research/tournament-reconfiguration/EscapeCaps25.lean'
+      - 'agents/agent25/research/tournament-reconfiguration/SourcePortBound25.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /agents/agent25/research/tournament-reconfiguration/EscapeRigidity25.lean
+            /agents/agent25/research/tournament-reconfiguration/EscapeCaps25.lean
+            /agents/agent25/research/tournament-reconfiguration/SourcePortBound25.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify pinned proof inputs
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object 'agents/agent25/research/tournament-reconfiguration/EscapeRigidity25.lean')" = 4b3006106617a8dcb18914e02c140865610ea51d
+          test "$(git hash-object 'agents/agent25/research/tournament-reconfiguration/EscapeCaps25.lean')" = 985162b4cb93961e192cb943352f3c9ce3eb7f11
+          test "$(git hash-object 'agents/agent25/research/tournament-reconfiguration/SourcePortBound25.lean')" = de0eb6fce35e2a85892510e6523d07e8acba43a5
+      - name: Kernel check of exact source-port cap theorem
+        run: |
+          set -euxo pipefail
+          lean --version
+          cd agents/agent25/research/tournament-reconfiguration
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o EscapeRigidity25.olean EscapeRigidity25.lean
+          LEAN_PATH="$PWD" lean --trust=0 --error=hasSorry -DwarningAsError=true -o EscapeCaps25.olean EscapeCaps25.lean
+          LEAN_PATH="$PWD" lean --trust=0 --error=hasSorry -DwarningAsError=true SourcePortBound25.lean
