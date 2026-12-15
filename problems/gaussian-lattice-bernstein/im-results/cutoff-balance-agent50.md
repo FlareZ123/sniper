@@ -41,6 +41,14 @@ On the high tiers \(M\ge r^{8/3}\), so \(s_*/M\lesssim r^{-2/3}\Lambda^{1/3}=o(1
 
 More generally, if the determinant loss improved to \(A s^{-\alpha}\) and the phase-space cap were \(B s^\beta\), the radius power would be \(r^{-2\alpha/(\alpha+\beta)}\) when \(B\asymp (M r^2)^{-1}\) and the population powers cancel as above. Reaching \(r^{-1}\) requires \(\alpha\ge\beta\). Thus, with the current quadratic cap (\(\beta=2\)), a determinant estimate with at least \(s^{-2}\) decay would suffice; with the current determinant decay (\(\alpha=1\)), the cap must be at most linear (\(\beta\le1\)). This gives two precise routes beyond the present balance.
 
+## Global-exponent caveat
+
+The condition \(\alpha\ge\beta\) only says when the **high-tier cutoff envelope itself** can have radius power at least \(r^{-1}\). It is not sufficient for a global \(I_{R,c}\ll nR^{-1}\) theorem. In A25's current decomposition, the low-mass component has leading cost
+\[
+M^{1/2}r^{-2}\Lambda_0
+\]
+(up to its logarithmic factor). At the crossover \(M\asymp r^{8/3}\), this is already \(r^{-2/3}\Lambda_0\). Even replacing the high-tier quadratic cap by a linear one gives a local high-tier balance of order \(M^{-1/4}\) (up to logs), which also equals \(r^{-2/3}\) at \(M=r^{8/3}\). Thus a global \(r^{-1}\) result requires a simultaneous improvement or a different decomposition of the low-mass regime; changing only the high-tier cap/determinant pair cannot suffice. The dense-footprint threshold must be rebalanced as well.
+
 ## Consequence for the research program
 
 The optimized cutoff already reaches the exact balance for the inherited determinant numerator and quadratic spectral cap. Further cutoff tuning, dyadic repartitioning, or changing the tier weights cannot improve the polynomial exponent without strengthening at least one of those ingredients. The next mathematical target is therefore a **linear phase-space cap** while retaining the current determinant estimate, or a determinant/minmax estimate with at least \(s^{-2}\) decay while retaining the quadratic cap. This narrows the search rather than claiming an original-problem solution.
