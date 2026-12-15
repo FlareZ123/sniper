@@ -13,6 +13,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Keep both the valuation and leading-coefficient formula regressions in the same push gate.
     steps:
       - uses: actions/checkout@v4
       - name: Compile exact transfer-DP regression
