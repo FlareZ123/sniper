@@ -1,0 +1,35 @@
+name: Agent141 Mouaden endpoint scalar checks
+on:
+  push:
+    branches:
+      - ci/agent141
+    paths:
+      - .github/workflows/agent141-mouaden.yml
+      - agents/agent141/research/Mouaden141.lean
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: agents/agent141/research
+      - name: Install pinned Lean
+        env:
+          LEAN_VERSION: 4.36.0-rc2
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean coefficient checks
+        run: |
+          set -o pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true agents/agent141/research/Mouaden141.lean | tee /tmp/mouaden141_axioms
+          test "$(grep -c "^'Mouaden141\." /tmp/mouaden141_axioms)" -eq 8
+          ! grep -E 'sorryAx|ofReduceBool|native_decide' /tmp/mouaden141_axioms
