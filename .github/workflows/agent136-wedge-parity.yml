@@ -1,0 +1,34 @@
+name: Agent136 exact wedge parity
+on:
+  push:
+    branches:
+      - ci/agent136
+    paths:
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/HexWedgeParity136.lean'
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/wedge_parity136.cpp'
+      - '.github/workflows/agent136-wedge-parity.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/sophie-taeuber-arp-perfect-partitions/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel and independent finite residue graph
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/sophie-taeuber-arp-perfect-partitions/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true HexWedgeParity136.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool' lean.log
+          g++ -O3 -std=c++17 -Wall -Wextra wedge_parity136.cpp -o /tmp/wedge_parity136
+          /tmp/wedge_parity136 6
+          echo EXACT_WEDGE_PARITY_136_PASS
