@@ -1,4 +1,5 @@
 from fractions import Fraction
+from math import comb
 from itertools import product
 
 
@@ -53,6 +54,17 @@ def test_heterogeneous_log_concave_counterexamples():
     valley = weighted_maximum_distribution([valley_f, valley_g], 5)
     assert valley == {3: 25, 4: 24, 5: 25}, valley
     assert valley[4] < valley[3] and valley[4] < valley[5]
+
+    # The strict valley persists in higher dimensions with a controlled
+    # positive geometric perturbation of the extra coordinates.
+    for dimension in range(3, 7):
+        compositions = comb(dimension + 4, 5)
+        epsilon = Fraction(1, 48 * compositions)
+        geometric = [epsilon ** j for j in range(6)]
+        higher = weighted_maximum_distribution(
+            [valley_f, valley_g] + [geometric] * (dimension - 2), 5
+        )
+        assert higher[3] > higher[4] and higher[5] > higher[4], higher
 
     for q in range(2, 8):
         for total in range(5, 21):
