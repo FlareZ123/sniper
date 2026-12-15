@@ -1,0 +1,32 @@
+name: Agent17 guarded Li candidate publication
+on:
+  push:
+    branches: [ci/agent17]
+    paths: ['.github/workflows/agent17-li-publish.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '6f5377c8fd520199d97b9bc8a304bae2022c1fc9'
+          AGENT: agent17
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent17-d17-2026-12-15T18:43:12.693Z-gpt62-proof-audit'
+          CLAIMED_AT: '2026-12-15T18:43:12.693Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
