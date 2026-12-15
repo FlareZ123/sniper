@@ -1,0 +1,34 @@
+name: Agent21 guarded circulant verification publication
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - '.github/workflows/agent21-publish-crt-checkpoint.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent21'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 271fc57398cd5d590e9c32eaee3bc2a1b710e8dc
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: aa4a333a374e73f5b47b4ca1e3698f381c3ac3f5
+          AGENT: agent21
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent21-d1-2026-12-15T01:53:27.705Z-independent-orchid-83b1
+          CLAIMED_AT: '2026-12-15T01:53:27.705Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/fooling-set-circulant-rank/im-results/independent-review-agent70.md":"1c7c0cb3ef62f7da6fbeeff14de819f7a2bc2812","problems/fooling-set-circulant-rank/im-results/prime-orbit-critic.md":"9a7ec912343c161cc49c15db3f6f8b9e7e4146cf"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
