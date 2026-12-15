@@ -46,6 +46,8 @@ Two reusable lemmas are proved in the intermediate manuscript odd-private-quotie
 
 For an abelian minimal Cayley graph, an odd private quotient G/H_i ≅ C_m realizes the graph as such a twisted cyclic bundle over the Cayley graph on H_i. The wraparound matching is translation by mg_i ∈ H_i. Consequently any P_H(k,t) certificate in the kernel lifts unchanged to the whole graph, giving σ(G) ≤ k.
 
+A separate **character-defect bound** is also available: for any nontrivial character χ:G→C_2 that maps q generators to zero, the half-size set ker χ has induced maximum degree at most 2q. In a non-bipartite regular Cayley graph this gives σ(G)≤2q. The minimum such q is a coding-theoretic distance from the all-ones vector to the row space of the generator matrix modulo 2.
+
 ### Bipartite-kernel case and remaining obstruction
 
 A nontrivial connected regular bipartite kernel cannot have P_H(k,t) for positive t, since a bipartition class is already a maximum independent set. Nevertheless, a separate one-seam construction settles a single odd-cycle extension: if H is connected, regular, and bipartite, and the monodromy of an odd twisted cyclic bundle preserves the two bipartition classes, selecting one side in each fiber with alternating orientation leaves exactly one wraparound perfect matching. The resulting set has size |V(G)|/2 and induced maximum degree one. The bundle is regular and non-bipartite, so α(G)<|V(G)|/2; consequently σ(G)=1. This covers minimal abelian Cayley graphs with an odd private quotient whose nontrivial kernel is bipartite, even for nontrivial monodromy; a trivial kernel gives an odd cycle and also has sensitivity one.
