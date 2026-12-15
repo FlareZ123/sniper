@@ -2,7 +2,7 @@ import Std
 
 namespace AxisPair64
 
-/-- The arithmetic obstruction used in the only exceptional rational-root case. -/
+/-- The parity obstruction used in the exceptional rational-root case. -/
 theorem pow_three_odd (n : Nat) : 3 ^ n % 2 = 1 := by
   induction n with
   | zero => decide
@@ -23,9 +23,14 @@ theorem distinct_powers (n : Nat) (hn : 0 < n) : 3 ^ (n - 1) ≠ 2 ^ n := by
   rw [pow_three_odd, pow_two_even n hn] at hmod
   omega
 
-/-- Exact composition identity for the axis polynomial F(Y)=g(Y^p). -/
-theorem composition_exponent (p b y : Nat) :
-    y ^ (p * (b + 1)) = (y ^ p) ^ (b + 1) := by
+/-- Exact composition identity for the axis polynomial F(Y)=g(Y^n). -/
+theorem composition_exponent (n b y : Nat) :
+    y ^ (n * (b + 1)) = (y ^ n) ^ (b + 1) := by
   rw [Nat.pow_mul]
+
+/-- The extra Capelli exception when 4 divides n is excluded because its
+    norm valuation would be even, unlike v_2(N(alpha))=-1. -/
+theorem no_capelli_fourth_exception (d v : Int) : 2 * d + 4 * v ≠ -1 := by
+  omega
 
 end AxisPair64
