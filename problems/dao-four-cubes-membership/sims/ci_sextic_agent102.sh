@@ -8,3 +8,5 @@ lean problems/dao-four-cubes-membership/sims/DaoSextic102.lean
 python3 problems/dao-four-cubes-membership/sims/dao_sextic102.py
 test "$(git hash-object problems/dao-four-cubes-membership/sims/DaoSexticBase102.lean)" = "3ba79120bcef4d025935f7ad63aea33bd0d8e352"
 lean problems/dao-four-cubes-membership/sims/DaoSexticBase102.lean
+test "$(git hash-object problems/dao-four-cubes-membership/sims/DaoSeptic102.lean)" = "4bd2f8c5324a9154fce931e139baf0b50c38818b"
+lean problems/dao-four-cubes-membership/sims/DaoSeptic102.lean
