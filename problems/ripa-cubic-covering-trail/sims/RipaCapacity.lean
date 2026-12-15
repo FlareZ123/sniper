@@ -135,6 +135,13 @@ theorem separator_defect_future_low_lower (L R futureLow futureRuns : Nat)
     L + 1 - R <= L + futureLow + 1 - (R + futureRuns) + 1 := by omega
 
 #print axioms run_deficit_one_link_lower
+/-- If the previous link already has four points, the two-link capacity cut
+    limits the next link to three new points, so the run deficit cannot drop. -/
+theorem run_deficit_four_point_link_lower (d newPoints : Nat)
+    (hnew : newPoints <= 3) :
+    d <= d + 3 - newPoints := by omega
+
+#print axioms run_deficit_four_point_link_lower
 #print axioms separator_defect_future_high_lower
 #print axioms separator_defect_future_low_lower
 #print axioms cut21
