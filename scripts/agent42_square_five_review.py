@@ -63,6 +63,14 @@ def cubic_shadow_sweep():
                     if (a, c) in graph and (a, d) in graph and (c, d) in graph
                 )
                 supported = L + incidences + triangles
+                if b <= 3:
+                    assert supported <= 4, (vertices, chosen, supported)
+                if b == 4:
+                    assert supported <= 5, (vertices, chosen, supported)
+                    if supported == 5:
+                        assert any(i in looped and j in looped for i, j in graph), (vertices, chosen)
+                if b == 6:
+                    assert supported <= 10, (vertices, chosen, supported)
                 if b >= 7:
                     if L == 0:
                         bound = b * (b - 1) // 6
@@ -73,10 +81,7 @@ def cubic_shadow_sweep():
                     else:
                         bound = 2 * b - 3 + (b - 3) * (b - 4) // 6
                     assert supported <= bound, (vertices, chosen, supported, bound)
-                if b == 4:
-                    assert supported <= 5, (vertices, chosen, supported)
-                    if supported == 5:
-                        assert any(i in looped and j in looped for i, j in graph), (vertices, chosen)
+                    assert 4 * supported < b * b + 4, (vertices, chosen, supported)
     print("PASS exhaustive small cubic-shadow graph regression")
 
 
