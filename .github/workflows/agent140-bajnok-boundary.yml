@@ -1,0 +1,27 @@
+name: Agent140 restricted triple inverse boundary
+on:
+  push:
+    branches: ['ci/agent140']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/bajnok-confluent-restricted-sums
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exhaustive normalized boundary enumeration
+        run: python problems/bajnok-confluent-restricted-sums/sims/bajnok_boundary_agent140.py
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Kernel-check independent full residue enumeration
+        run: |
+          lean --version
+          lean --trust=0 problems/bajnok-confluent-restricted-sums/sims/BajnokBoundary140.lean
