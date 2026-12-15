@@ -218,16 +218,58 @@ def check_lucas_15_identity(p, q, U, V, h):
     return Phi15.bit_length(), jacobi_product
 
 
+
+def check_lucas_3power_strip(p, q, U, V, h):
+    """Check n=1,9,81,729 cyclotomic product for a 3^(2j) strip."""
+    D = p * q
+    Q = 1 << h
+    u_prev, v_prev = 2, 0
+    u_cur, v_cur = U, V
+    selected = {1: (u_cur, v_cur)}
+    cyclo_indices = {3, 9, 27, 81, 243, 729}
+    for n in range(2, 730):
+        u_next = U * u_cur - Q * u_prev
+        v_next = U * v_cur - Q * v_prev
+        u_prev, v_prev = u_cur, v_cur
+        u_cur, v_cur = u_next, v_next
+        if n in cyclo_indices or n in (9, 81, 729):
+            selected[n] = (u_cur, v_cur)
+    a_p, a_q = valuation(V, p), valuation(V, q)
+    A = p ** a_p * q ** a_q
+    primitive = {1: abs(V) // A}
+    for n in (9, 81, 729):
+        u_n, v_n = selected[n]
+        assert u_n * u_n + D * v_n * v_n == 1 << (h * n + 2)
+        assert math.gcd(u_n, v_n) == 1
+        assert valuation(abs(v_n), p) == a_p
+        assert valuation(abs(v_n), q) == a_q
+        primitive[n] = abs(v_n) // A
+    W = {n: abs(selected[n][1]) // V for n in cyclo_indices}
+    for n in cyclo_indices:
+        assert abs(selected[n][1]) % V == 0
+    phi = {3: W[3], 9: W[9] // W[3], 27: W[27] // W[9],
+           81: W[81] // W[27], 243: W[243] // W[81], 729: W[729] // W[243]}
+    assert all(W[n] % (W[n // 3] if n > 3 else 1) == 0 for n in cyclo_indices)
+    odd_phi_product = phi[3] * phi[9] * phi[243] * phi[729]
+    square_factor = (V // A) ** 2 * phi[3] * phi[9] * phi[27] * phi[81]
+    product_P = math.prod(primitive[n] for n in (1, 9, 81, 729))
+    assert product_P == square_factor * square_factor * odd_phi_product
+    jacobi_product = math.prod(jacobi_symbol(D, primitive[n]) for n in (1, 9, 81, 729))
+    assert jacobi_product == jacobi_symbol(D, odd_phi_product) != 0
+    return odd_phi_product.bit_length(), jacobi_product
+
+
 def main():
     seen = set()
     signs = {+1: 0, -1: 0}
     for row in ROWS:
         D, J, B, Fp, Fq, p_inv_s, z, Z, u_mod_343, d_mod_7 = certificate(row)
         phi15_bits, jacobi15 = check_lucas_15_identity(row[0], row[1], row[2], 7, 45)
+        phi3strip_bits, jacobi3strip = check_lucas_3power_strip(row[0], row[1], row[2], 7, 45)
         assert D not in seen
         seen.add(D)
         signs[J] += 1
-        print(f"D={D} J={J:+d} B={B} Z={Z} Umod343={u_mod_343} Dmod7={d_mod_7} Phi15bits={phi15_bits} J15={jacobi15:+d} Fp={Fp} Fq={Fq} p^-s={p_inv_s} z={z}")
+        print(f"D={D} J={J:+d} B={B} Z={Z} Umod343={u_mod_343} Dmod7={d_mod_7} Phi15bits={phi15_bits} J15={jacobi15:+d} Phi3stripbits={phi3strip_bits} J3strip={jacobi3strip:+d} Fp={Fp} Fq={Fq} p^-s={p_inv_s} z={z}")
     assert len(seen) == 12
     assert signs == {+1: 4, -1: 8}
     assert {row[2] % 343 for row in ROWS if row[3] == +1} == {89, 254}
@@ -236,6 +278,7 @@ def main():
     print("LOCAL_SELECTOR_CENSUS_PASS", local_selector_census(45, 7))
     print("LOCAL_SELECTOR_3_5_PERIOD_TABLE_PASS", check_3_5_local_period_table())
     print("LUCAS_15_CYCLOTOMIC_IDENTITY_PASS", len(seen))
+    print("LUCAS_3POWER_STRIP_IDENTITY_PASS", len(seen))
     print("RANK_ONE_BOUNDARY45_PASS", len(seen), signs)
 
 
