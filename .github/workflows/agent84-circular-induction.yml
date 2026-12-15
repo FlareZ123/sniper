@@ -1,4 +1,4 @@
-name: Agent 84 all-even circular sumset formalization
+name: Agent 84 circular sumset formalization and opposite-size theorems
 on:
   push:
     branches:
@@ -42,3 +42,13 @@ jobs:
           lean --trust=0 --error=hasSorry -DwarningAsError=true "$f" | tee "$RUNNER_TEMP/SunCircular84.log"
           ! grep -iE 'sorryAx|ofReduceBool|implemented_by' "$RUNNER_TEMP/SunCircular84.log"
           test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/SunCircular84.log")" = 18
+      - name: Replay uniform characteristic and characteristic-zero residuals
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/wang-sun-circular-restricted-sumsets
+          test "$(git hash-object sims/sun_saturated84.py)" = a4af4d09bd4002d06db431f6f6a8bb2a1bf29e8e
+          test "$(git hash-object sims/charzero84.cpp)" = 9a6f5b8021b8c6de36b3c36742c88d2e1c56f87f
+          python3 sims/sun_saturated84.py
+          g++ -O3 -std=c++17 -Wall -Wextra -pedantic sims/charzero84.cpp -o "$RUNNER_TEMP/charzero84"
+          "$RUNNER_TEMP/charzero84"
