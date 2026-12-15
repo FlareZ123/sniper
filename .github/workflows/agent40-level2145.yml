@@ -1,0 +1,31 @@
+name: Agent40 level-2145 exact recurrence replay
+on:
+  push:
+    branches:
+      - ci/agent40
+    paths:
+      - 'problems/overpartition-missing-integer-dyadic/sims/check_level2145_agent40.py'
+      - 'problems/overpartition-missing-integer-dyadic/im-results/level2145-agent40.md'
+      - '.github/workflows/agent40-level2145.yml'
+permissions:
+  contents: read
+jobs:
+  exact-recurrence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/overpartition-missing-integer-dyadic/sims/check_level165_agent40.py
+            problems/overpartition-missing-integer-dyadic/sims/check_level2145_agent40.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pinned integer-matrix dependencies
+        run: python3 -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Exact rational Manin symbols and bounded integer recurrence
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+        run: python3 problems/overpartition-missing-integer-dyadic/sims/check_level2145_agent40.py
