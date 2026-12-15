@@ -1,0 +1,46 @@
+name: Agent7 Alon-Defant exact profile certificate
+on:
+  push:
+    branches: [ci/agent7]
+    paths:
+      - 'problems/alon-defant-multipartite-irredundance/sims/Prefix7.lean.gz'
+      - 'problems/alon-defant-multipartite-irredundance/sims/check_profile7.py'
+      - 'problems/alon-defant-multipartite-irredundance/results/arbitrary-isoperimetric-profile-agent3.md'
+      - '.github/workflows/agent7-alon-defant-profile.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/alon-defant-multipartite-irredundance/sims/Prefix7.lean.gz
+            problems/alon-defant-multipartite-irredundance/sims/check_profile7.py
+            problems/alon-defant-multipartite-irredundance/results/arbitrary-isoperimetric-profile-agent3.md
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Check frozen source, strict compile and kernel replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object 'problems/alon-defant-multipartite-irredundance/results/arbitrary-isoperimetric-profile-agent3.md')" = cd6b816569c69bd1e0877ecc3d9fc3d6cfc20cf1
+          test "$(git hash-object 'problems/alon-defant-multipartite-irredundance/sims/Prefix7.lean.gz')" = 78dda4033f7126b4b3914bf2686e89e681bac754
+          test "$(git hash-object 'problems/alon-defant-multipartite-irredundance/sims/check_profile7.py')" = 04cd79d39b26301165e0937588bc25025f60559d
+          gzip -dc 'problems/alon-defant-multipartite-irredundance/sims/Prefix7.lean.gz' > Prefix7.lean
+          test "$(git hash-object Prefix7.lean)" = 51b0d68297e8a7017ea8303656888aa1b78ffb6f
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Prefix7.olean Prefix7.lean 2>&1 | tee compile.log
+          grep -Fx "'Prefix7.prefix_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]" compile.log
+          grep -Fx "'Prefix7.binary_prefix_extremum' depends on axioms: [propext, Classical.choice, Quot.sound]" compile.log
+          grep -Fx "'Prefix7.mergeAll' depends on axioms: [propext, Classical.choice, Quot.sound]" compile.log
+          ! grep -E 'sorryAx|native_decide|error:' compile.log
+          LEAN_PATH="$PWD" leanchecker Prefix7
+          python3 'problems/alon-defant-multipartite-irredundance/sims/check_profile7.py'
