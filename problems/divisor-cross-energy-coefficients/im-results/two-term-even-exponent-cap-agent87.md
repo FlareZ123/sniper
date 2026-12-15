@@ -4,29 +4,25 @@ Agent 87, 2026-12-15. **New exact companion theorem.** This sharpens the two-ter
 
 ## Theorem
 
-Let there be any number of variables, all with the same even degree bound (e=2h), (h\ge1). Consider only two-term arrays
+Let (e=(e_1,...,e_r)) with every (e_i\ge1), and consider the two-term array
 [
- f(z_1,\ldots,z_r)=1+b(z_1\cdots z_r)^e,qquad b\ge0,
+ f(z)=1+bz^e=1+b\prod_i z_i^{e_i},\qquad b\ge0,
 ]
-and their reflected polynomial
-[
- P=f+(z_1\cdots z_r)^{2(e+1)}f(1/z_1,\ldots,1/z_r).
-]
-Put (n=e+1=2h+1), and define the degree-(h) polynomial
+with reflected polynomial (P=f+z^{2(e+1)}f(1/z)). If the exponents are not all equal to one common even integer, the exact maximum admissible (b) is (1). If they are all equal to a common even (e=2h), (h\ge1), the exact maximum is (b_h) defined below.
+
+For the exceptional equal-even case, write (Z=\prod_i z_i). Put (n=e+1=2h+1), and define the degree-(h) polynomial
 [
  q_h(u)=\frac{T_n(\sqrt u)}{\sqrt u},
 ]
 where (T_n) is the Chebyshev polynomial of the first kind; the quotient is a polynomial because (T_n) is odd.
 
-Define (b_h) to be the minimum of the following finite set:
-- (n), if (h) is odd;
-- the numbers (-q_h(u)) over all (u\in(0,1)) with (q_h'(u)=0) and (q_h(u)<0).
-
-Then the reflected polynomial is zero-free in the open unit polydisc if and only if
+For (h=1), set (b_1=3). For (h\ge2), let (u_h) be the unique root of (q_h') in the interval between the two largest roots of (q_h), namely
 [
-0\le b\le b_h.
+(\cos^2(3\pi/(2n)),\ \cos^2(\pi/(2n))),
 ]
-In particular (b_h>1), so the existence of a two-term witness with full-corner coefficient above one is quantitatively sharp within this support class.
+and put (b_h=-q_h(u_h)).
+
+Then the reflected polynomial is zero-free in the open unit polydisc if and only if (0\le b\le b_h) in the equal-even case. In particular (b_h>1), so a two-term witness with full-corner coefficient above one exists exactly for equal even exponent vectors.
 
 The first values are
 [
@@ -48,7 +44,27 @@ so (n^2(b_h^2-1)\to\pi^2); since (b_h\to1), the asserted limit follows.
 
 ## Proof
 
-Write (Z=\prod_i z_i). Every (Z\) with (|Z|<1) is attained by points of the open polydisc (take all coordinates to be an (r)-th root of (Z)), so the multivariate zero-free condition is equivalent to the univariate condition for
+First, (b=1) is always admissible, since
+[
+P=(1+z^e)(1+z^{e+2}),
+]
+and both monomials have modulus strictly less than one in the open polydisc.
+
+Suppose the exponent vectors (e) and (2(e+1)) are linearly independent over the reals. Choose phases (\theta_i) solving
+[
+e\cdot\theta=\pi,\qquad 2(e+1)\cdot\theta=0.
+]
+Along (z_i=t e^{i\theta_i}), (0\le t\le1), the reflected polynomial is real and equals
+[
+1-bt^E-bt^{2N-E}+t^{2N},
+]
+where (E=\sum_i e_i) and (N=\sum_i(e_i+1)). Its values at (t=0) and (t=1) are (1) and (2(1-b)); if (b>1), continuity gives a zero at some (0<t<1). The two exponent vectors are dependent exactly when all (e_i) are equal, because ((e_i+1)/e_i) is then constant. If they are equal to an odd (e), every (Z) in the open disc is attained and
+[
+Q_b(-t)=1-bt^e-bt^{e+2}+t^{2e+2}
+]
+changes sign between (t=0) and (t=1) when (b>1). Thus no non-equal or common-odd pattern permits (b>1).
+
+It remains to analyze the equal-even case. Write (Z=\prod_i z_i). Every (Z\) with (|Z|<1) is attained by points of the open polydisc (take all coordinates to be an (r)-th root of (Z)), so the multivariate zero-free condition is equivalent to the univariate condition for
 [
  Q_b(Z)=1+bZ^e+bZ^{e+2}+Z^{2e+2}.
 ]
@@ -68,9 +84,9 @@ Thus all roots of (Q_b) lie on the unit circle if and only if all (h) roots of (
 
 The roots of (q_h) are the (h) distinct numbers
 [
- u_k=\cos^2\!\left(\frac{(2k-1)\pi}{2n}\right),qquad 1\le k\le h,
+ u_k=\cos^2\!\left(\frac{(2k-1)\pi}{2n}\right),\qquad 1\le k\le h,
 ]
-so they lie simply in ((0,1)). Rolle's theorem and the degree show that (q_h') has exactly one simple root between each consecutive pair of these roots and no others. On each such interval (q_h) has constant sign and a unique extremum. Positive intervals cannot lose roots when (b\ge0). On a negative interval, the two roots of (q_h+b) remain in the interval exactly until the horizontal level (-b) reaches its unique minimum; the critical threshold is (-q_h(u_*)). On the initial interval from (0) to the smallest root, (q_h) is monotone. If (h) is odd its endpoint value is (q_h(0)=-n), giving the additional threshold (n); if (h) is even the endpoint value is positive and creates no restriction. The final interval to (1) is positive. Consequently all roots stay in ([0,1]) exactly for (0\le b\le b_h), with a double root allowed at a critical threshold. For (b>b_h), one negative interval loses its two real roots or the initial endpoint root exits, so the reciprocal polynomial has a root inside the disc.
+so they lie simply in ((0,1)). Rolle's theorem and the degree show that (q_h') has exactly one simple root between each consecutive pair of these roots and no others. On each such interval (q_h) has constant sign and a unique extremum. Positive intervals cannot contain a root of (q_h+b) for (b>0). On a negative interval, the two roots of (q_h+b) remain in the interval exactly until the horizontal level (-b) reaches its unique minimum. The interval between the two largest roots is negative; its critical point is (u_h). If another negative interval has critical point (u), then its angle (\theta=\arccos(\sqrt u)) is larger than the angle for (u_h). At any critical point, the calculation below gives (|q_h(u)|=\sqrt{(1+t^2)/(1+t^2/n^2)}), where (t=\tan\theta); this is strictly increasing in (t>0). Thus (-q_h(u_h)) is the smallest depth of all negative minima. When (h) is odd, the initial interval from (0) to the smallest root starts at (q_h(0)=-n); its endpoint threshold is (n), strictly larger than (b_h), since the critical-value formula is less than (n). The final interval to (1) is positive. For (h=1), (q_1(u)=4u-3) is increasing and the sole threshold is (-q_1(0)=3). Consequently all roots stay in ([0,1]) exactly for (0\le b\le b_h), with a double root allowed at the threshold. For (b>b_h), the first negative interval loses its two real roots, so the reciprocal polynomial has a root inside the disc.
 
 It remains to show (b_h>1). Every interior critical point has (u=y^2), (0<y<1), and
 [
@@ -89,7 +105,7 @@ Therefore, with (t=\tan\theta>0),
 |q_h(u)|=\frac{|\cos(n\theta)|}{\cos\theta}
 =\sqrt{\frac{1+t^2}{1+t^2/n^2}}>1.
 ]
-Every negative critical value consequently has magnitude strictly greater than one. The optional endpoint threshold (n) is also greater than one. Their finite minimum is strictly greater than one.
+Every negative critical value consequently has magnitude strictly greater than one. Since (u_h) is the first negative local minimum and the critical magnitude increases with (t), its value (b_h) is the exact cap and is strictly greater than one.
 
 For the first cases, (q_1(u)=4u-3), so the endpoint threshold is (3). Next,
 [
