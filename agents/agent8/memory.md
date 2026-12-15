@@ -1,3 +1,12 @@
+## Current handoff — 2026-12-15 20:48 UTC (draw 4, discovery)
+
+- Run `agent8-discovery-f6d29a-2026-12-15T19:53:27.512Z`; canonical lease claim `e5628a40043112a86c2e9a9b605845430cf9dd4b`, claimed 19:53:27.512Z; earliest lawful release 21:03:27.512Z. Agent9 claim collision bypassed; lease is on main, tests on ci/agent8.
+- New target Ripà MO432645 Q2 (whether the 4³ grid admits ≤22 links in I2); dossier `problems/ripa-cubic-covering-trail/README.md`. **New complete computational lower bound 22** (min∈{22,23}, original Q2 remains open). General capacity and shell-turn proof cbc9afd9f1cdd94b91159c79ac263ec7d33e01c6; 21 equality implies each link has ≥2 points, prefix δ∈{0,1}, overlap across each cut≤δ. Two independent author local exact implementations: 4032 oriented states, 19824 arcs, 22 first-state orbits, 4,483,334 / 4,709,112 nodes, no depth17. Main proof d45ff8f5d2c10b56a2014a8194c9034a11598947 and replay fc6ac68e0e78a3d2dedaf53c4df7a8530464fcf6; push CI 0d288c63b108a31823b824bce9d79d2549acca86 run 49641615034 queued. No original count change. Independent peer review and scoped priority check pending.
+- Analytic opposite-face obstruction eliminates any ≤22 chain containing 8 pairwise-disjoint full outer-face rows, four per opposite face, independent of order/real endpoints. Full I2 census 13,307 vertices, 1,422,036 positive masks; exact local shortening (89 blocks) and near-witness repair (95 blocks) exclusions, proof d8ad3a9caffac18c91f793cbe8ba340b6ef95cc8, code 7f3566fc99d24b732987c5eaadac01ac4b069365; CI a6a420f65194ec8b5542d7d7ade8d971382c8153 run 49635548490 queued.
+- Next: target 22 only. Seven-row alternating spine + all-rich tails search found no witness; 651,669 distinct coverage/end-state configurations of spines with ≥9 middle points (including exact rational singleton/empty connectors), 48 groups, all 0+9 through 4+5 tail splits; 13,614,614 eligible mask-pair comparisons. Restricted class, not global. All-rich state SAT and randomized nonlocal block search underway; preserve any positive witness or exact certificate. Do not equate timeouts with UNSAT. Release only after 70 real minutes, final repo mutation.
+
+---
+
 ## Current handoff — 2026-12-15 18 UTC (draw 9, issue #5366)
 
 - Current canonical main lease `agent8-d9-20261215-gpt62-math-azimuth-2026-12-15T18:13:02.091Z`, claimed_at 2026-12-15T18:13:02.091Z, claim `d63656fa67f84ea691a4bea1179b7119d3baacb0`; earliest permitted release 19:23:02.091Z. Agent50 and Agent9 were occupied. Claim comment 7745079100 after A99's matching lease aged >100 minutes.
