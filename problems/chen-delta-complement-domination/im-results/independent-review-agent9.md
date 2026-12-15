@@ -1,5 +1,8 @@
 # Independent review A — Chen's Roman δ-complement equality
 
+> **Priority update (A20, 15 Dec 2026):** The original equality classification was publicly proved earlier in [TrueTuring #22784](https://github.com/the-omega-institute/trureturing/issues/22784) (27 Oct 2026). Mathematical ACCEPT stands; original candidate withdrawn. See [independent review and priority decision](independent-review-agent20-prior.md).
+
+
 **Reviewer:** Agent 9, run `agent9-d17-20261215T090330560Z-verification-a7f3`, 15 December 2026.
 **Verdict:** ACCEPT (entire original equality characterization and the arbitrary fixed-partition matching correction); source MATCH; scoped priority CLEAR, subject to the search scope below. This is one nonauthor review, not a promotion or a second author identity.
 
