@@ -45,4 +45,33 @@ There is a second analytic obstruction independent of the b-chain. Any D-singlet
 
 These exclude c,L,D,b,bC; c,D,LD,b,bC; c,LD,D,b,bC, and their reflected configurations. Of the eight exterior extended patterns the five still necessary are
 cD,cL,L,C,b; cD,cL,L,b,bC; c,D,L,b,bC; c,L,LD,b,bC; c,LD,L,b,bC.
-No claim of feasibility or complete exclusion. The central C+L+D and distinct-W cases remain open. No original count change.
+The following section excludes two further patterns.
+
+## 5. Exclusion of both orders of L singleton and LD double
+
+These two exclusions use the established |Z|<h_b^2/4 bound and the single-tie lower bound. If T is extended, its b-singleton contacts P,Z; the outer height obstruction of the exterior paths note requires L-t>=pi/2. For the unextended S in these patterns, its c-singleton precedes DL, so it has contacts W,Z' (by the track order B<L, G<D); its d-singleton has contacts W,R. In particular S has both W-retaining ties. Write its parameters U',p',q', kappa' in the local c,d frame.
+
+At DL let w=tan((s-A)/2) (angle at D,A), y=tan((L-s)/2) (common L,D angle), x=(1-wy)/(w+y) (angle at A,L). Its unique nonflush contact is K=(c,b), and the K height on D is H_D=2y w^2/(1+w^2).
+
+**L before DL.** On L the link increases from the singleton's stable D_L<4 to the double's D_L>4. Since both A,G increase, the large angle at DL on L is at A (x>y); D_L>4 forces x>1, hence y<1. But L-t>=pi/2 and s-t<pi/12 give L-s>5pi/12 and y>tan(5pi/24)>3/4. The last rational comparison follows, for example, from tan(5pi/24)=sqrt((1-cos(5pi/12))/(1+cos(5pi/12))) and cos(5pi/12)<7/25 (square the explicit (sqrt(6)-sqrt(2))/4). Substitution into D_L=(1+x^2)(1+y^2)>4 gives
+(1-y^2)^2-8yw-(1-y^2)(y^2+3)w^2>0,
+whence w<49/1536<1/30 and H_D<1/450.
+On the other hand q>1/10 for T by Section 1, and p'>1/10 for S by the reflected single-tie lower bound. Therefore h_b,h_c>2(79/50)/101>1/450. Since c<s<b, n_s dot K>=min(h_c,h_b), contradiction.
+
+**LD before L.** Now the L-link decreases, so D_L(DL)>4, with larger angle at D (y>x); hence y>1. DL cannot be high-high by the one-way theorem with T, so D_D(DL)<=4. Thus y<sqrt(3), and pi/2<L-s<2pi/3. Since tS<=s and s-tS<pi/12, we get pi/2<L-tS<3pi/4.
+
+The S far extouch F_S=U'q' e_tS-p'q'e_d lies in the polygon. Hence
+h_L >= n_L dot F_S > U'q'/sqrt(2)-p'q'.
+We show the last quantity exceeds h_b/4. The T far extouch F_T has e_b projection Uq cos(b-t)-pq>0, since q<1/sqrt(3), cos(b-t)>1/2, U>sqrt(5/2), and p<1/sqrt(3). The vertex Q=(b,d) follows F_T on b, so
+h_d=n_d dot Q>h_b cos(d-b).
+As tS<=s<b<d, cos(d-b)>cos(d-tS)=(1-q'^2)/(1+q'^2)>0. Consequently
+h_b/4 < U'q'^2/[2(1-q'^2)].
+To compare, A34 gives p'+q'<1/sqrt(3)<3/5 and U'>3/2. Thus p'/U'<2/5-(2/3)q', 1/sqrt(2)>7/10, and q'^2<1/3. Therefore
+1/sqrt(2)-p'/U' > 3/10+(2/3)q' > (3/4)q' > q'/[2(1-q'^2)].
+Multiplying by U'q' proves n_L dot F_S>h_b/4. But h_b<1 (diameter of the normalized peak triangle is <1, W=0), and Z is on L, so the exact small-Z bound gives h_L=n_L dot Z<=|Z|<h_b^2/4<h_b/4. Contradiction.
+
+These exclude c,L,LD,b,bC and c,LD,L,b,bC. Together with Section 4, only **three necessary ordered exterior patterns** remain:
+    cD,cL,L,C,b
+    cD,cL,L,b,bC
+    c,D,L,b,bC
+and their reflections. The central C+L+D and distinct-W cases remain open. No original count change.
