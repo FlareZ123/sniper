@@ -57,7 +57,9 @@ The Python reproducer in sims/stronger_bound_counterexample_agent52.py performs 
 1. subset dynamic programming on the 1024 subsets, using prefix and completion counts for ideals, to compute the extension count, first two rank moments, and insertion-window total;
 2. direct enumeration of all \(10!\) permutations, rejecting those violating any order relation and calculating \(q\), \(r\), and \(r-q\) from the original definition in every surviving extension.
 
-The two methods agree exactly on all four integer totals. The script also checks irreflexivity and transitivity of the supplied predecessor masks and asserts the strict integer cross-multiplication of (*). It uses no floating-point arithmetic.
+The two methods agree exactly on all four integer totals.
+The window-total identity used by the subset DP is exact: after deleting x, fix an extension of P-x and let L=r-q be the number of legal insertion slots. Inserting x uniformly in those L slots makes K-q uniform on 1,...,L, so its conditional mean is (L+1)/2=(r-q)/2. Summing K-q over all prefix ideals where x is enabled and doubling therefore gives the total sum of r-q. This is a uniform-insertion identity, not reversal symmetry.
+ The script also checks irreflexivity and transitivity of the supplied predecessor masks and asserts the strict integer cross-multiplication of (*). It uses no floating-point arithmetic.
 
 The Lean file sims/StrongerBoundCounterexample52.lean kernel-checks the finite relation's irreflexivity and transitivity, the marked predecessor/successor counts, the exact variance and window arithmetic identities, and the strict numerical failure of (*). It does not formalize the exhaustive linear-extension enumeration; that part is independently reproducible by the Python DP and full permutation scan.
 

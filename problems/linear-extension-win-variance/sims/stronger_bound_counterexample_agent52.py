@@ -54,7 +54,9 @@ for s in range(1 << N):
     c = A[s] * B[s | (1 << MARK)]
     S1_DP += k * c
     S2_DP += k * k * c
-    # For each extension, this counts K-q; reversal symmetry doubles it.
+    # This prefix sum counts K-q. Conditional on an extension of P-x,
+    # x is uniform over its L=r-q legal slots, so E[K-q | P-x]=(L+1)/2
+    # and the total window sum is exactly twice this prefix sum.
     W2_DP += A[s] * B[s]
 W_DP = 2 * W2_DP
 
