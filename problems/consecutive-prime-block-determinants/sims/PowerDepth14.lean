@@ -104,4 +104,17 @@ theorem exists_parameterization
     omega
   · exact parameterization e r U V W t (W - r * V) he hU hdet (by omega)
 
+
+/-- Odd e and the positive-even cofactor force the quotient parameter positive odd. -/
+theorem parameter_positive_odd
+    (e m t V : Int)
+    (he : e >= 3)
+    (heOdd : e % 2 = 1)
+    (ht : t = 1 ∨ t = -1)
+    (hVpos : V > 0)
+    (hVeven : V % 2 = 0)
+    (hV : V = e * m + t) :
+    m > 0 ∧ m % 2 = 1 := by
+  omega
+
 end CofactorMatrixAgent14
