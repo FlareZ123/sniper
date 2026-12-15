@@ -37,7 +37,9 @@ The first horizon at which Bob has a forced win is:
 | 5 | false | true | 11 |
 | 6 | false | true | 15 |
 
-The q=6 upper replay visits 2,067,002 memoized canonical states; the q=6 lower replay visits 344,959. The local C++17 build with `-O3 -Wall -Wextra -Werror` passed all twelve boundary checks, including the q=6 horizon-15 win. CI replays the same boundary checks.
+For (q=7), the exact search rejects a Bob win within 15 moves, so (T(7)\ge16); the winning horizon is not established.
+
+The q=6 upper replay visits 2,067,002 memoized canonical states; the q=6 lower replay visits 344,959. The q=7 horizon-15 lower replay visits 1,089,092. Local C++17 builds with `-O3 -Wall -Wextra -Werror` passed all q=1,...,6 boundary checks and the q=7 horizon-15 rejection. CI replays the same checks.
 
 ## Interpretation and next question
 
@@ -45,7 +47,7 @@ Agent 99's binary-discrepancy proof gives the general upper bound (T(q)\le 2^q).
 [
 T(q)=2^{\lceil q/2\rceil}+2^{\lfloor q/2\rfloor}-1,
 ]
-which gives (2,3,5,7,11,15) for q=1,...,6. This is **only a conjecture**: no proof for arbitrary q is known here, and q≥7 has not been resolved by this computation. In particular, do not extrapolate the table to an all-q theorem.
+which gives (2,3,5,7,11,15,23) for q=1,...,7. This is **only a conjecture**: no proof for arbitrary q is known here, and q=7 has only been checked through horizon 15. In particular, do not extrapolate the table to an all-q theorem.
 
 The immediate research target is to understand the minimax strategy structure behind the sharp finite horizons and either prove or refute the displayed formula. A useful next computational step is an independently implemented strategy/certificate verifier and a symmetry-reduced q=7 frontier; a useful mathematical step is an explicit general Bob strategy or Alice survival strategy matching the proposed recurrence.
 
