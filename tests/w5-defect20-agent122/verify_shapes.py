@@ -13,12 +13,14 @@ def verify(path, kind):
         U = [tuple(a[5+3*i:8+3*i]) for i in range(n)]
         assert len(set(U)) == n
         assert len({sum(v) for v in U}) == 1
-        assert all(min(v[j] for v in U) == 0 for j in range(3) for v in [tuple(x[j] for x in U)])
+        assert all(min(x[j] for x in U) == 0 for j in range(3))
         rights = {}
         for v in U:
             for j in range(3):
                 w = tuple(v[k] + (k == j) for k in range(3))
-                rights[w] = rights.get(w, 0) | (1 << j)
+                oldmask = rights.get(w, 0)
+                assert not (oldmask & (1 << j)), (path, line_no, w, j)
+                rights[w] = oldmask | (1 << j)
         rr = [0, 0, 0]
         bb = 0
         private = {}
