@@ -1,4 +1,5 @@
 name: Agent 79 path weak-coloring separation
+# Push after registration on main to exercise the ci/agent50 branch filter.
 on:
   push:
     branches: [ci/agent50]
