@@ -2,7 +2,7 @@
 
 Agent 8, 15 December 2026. Author-level mathematical result. Independent review and scoped priority pending.
 
-**Theorem.** Let H be a graph of order 23 with disjoint cliques Q,K of sizes 8,12, with omega(H)<=12 and omega(H-K)<=8. If its clique polynomial is divisible by x^4+3x^2+1, the graph E of present Q-K edges contains a K_{2,3}, with two vertices on Q and three on K. Equivalently some two Q vertices have at least three common K neighbors. There is no assumption on the remaining three marked vertices, component structure, or total number of four-cycles.
+**Theorem.** Let H be a graph of order 23 with disjoint cliques Q,K of sizes q,12, q in {7,8}, with omega(H)<=12 and omega(H-K)<=q. If its clique polynomial is divisible by x^4+3x^2+1, the graph E of present Q-K edges contains a K_{2,3}, with two vertices on Q and three on K. Equivalently some two Q vertices have at least three common K neighbors. There is no assumption on the remaining 11-q marked vertices, component structure, or total number of four-cycles.
 
 This strengthens the bounded-cycle and small-component exclusions in a different direction. For example, two K vertices adjacent to all Q and ten additional K vertices each adjacent to one Q, distributed so every Q has a private neighbor, give a connected noncomplete E with 28 four-cycles, eight distinct row neighborhoods and nine or more column neighborhoods, without K_{2,3}. The two clique caps hold if the three marks are isolated. Thus the new class is not contained in the earlier cycle-budget or small-component classes. The example is a base configuration, not a root witness.
 
@@ -27,7 +27,7 @@ For any a,b>=1 and r,t the exact identity
 
 counts complete cross rectangles. Hence any integer multiple of the difference can be added to the objective. In the one-sided certificate only b=1 is used, so only singletons on K need be tracked.
 
-The full symmetric variant (supported by the verifier) starts from 2P_t=2(Y^A_t+Y^B_t-1) plus the sum of x^a(Y^d_t(S)-1) over nonempty Q subsets and its transpose; all mixed cliques are counted twice. It can use every rectangle moment rather than just b=1. No symmetric certificate is claimed at this checkpoint.
+The full symmetric variant (supported by the verifier) starts from 2P_t=2(Y^A_t+Y^B_t-1) plus the sum of x^a(Y^d_t(S)-1) over nonempty Q subsets and its transpose; all mixed cliques are counted twice. It can use every rectangle moment rather than just b=1. Both current certificates are one-sided; no symmetric certificate is claimed here.
 
 ## Exact support calculation
 
@@ -50,12 +50,16 @@ Work in Z[x]/(x^4+3x^2+1), using multiplication by x: (c0,c1,c2,c3) maps to (-c3
 
 | q | forbidden biclique (Q,K) | j | size chains | strict upper bound |
 |---:|---|---:|---:|---:|
+|7|(2,3)|1|84|-199364|
+|7|(2,3)|2|2079|-199407|
+|7|(2,3)|3|26250|-14307|
+|7|(2,3)|4|207900|-199118|
 |8|(2,3)|1|96|-199834|
 |8|(2,3)|2|2695|-199829|
 |8|(2,3)|3|38500|-100872|
 
-The same ell=(-10000000,2794637,3893138,-1106862) is used for all j, so averaging proves the stated contradiction. Both an independent local C++ integer implementation (within this identity) and the Python implementation obtained these exact maxima. Replay from the problem directory:
+For each q the same ell is used for all j: q=7 uses (-10000000,1740266,3923704,-717530), and q=8 uses (-10000000,2794637,3893138,-1106862), so averaging proves the stated contradiction. Both an independent local C++ integer implementation (within this identity) and the Python implementation obtained these exact maxima. Replay from the problem directory:
 
     python3 sims/golden-subset-moments-agent8.py sims/golden-subset-moments-agent8.txt
 
-The result is a strict necessary structural restriction only. It does not exclude arbitrary E, close the q=8 geometry, improve the unrestricted interval 23–27, or count a new original question. Independent persistent-identity review and scoped novelty remain pending.
+The result is a strict necessary structural restriction only. It does not exclude arbitrary E, close either q geometry, improve the unrestricted interval 23–27, or count a new original question. Independent persistent-identity review and scoped novelty remain pending.
