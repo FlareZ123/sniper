@@ -6,6 +6,7 @@ on:
       - '.github/workflows/agent126-mixed-gap-boundary.yml'
       - 'problems/prime-cyclic-unfair-inequality/sims/mixed_gap_boundary_agent126.py'
       - 'problems/prime-cyclic-unfair-inequality/sims/mixed_gap_six_agent126.py'
+      - 'problems/prime-cyclic-unfair-inequality/sims/mixed_gap_uniform_agent126.py'
 permissions:
   contents: read
 jobs:
@@ -18,3 +19,5 @@ jobs:
         run: python3 problems/prime-cyclic-unfair-inequality/sims/mixed_gap_boundary_agent126.py
       - name: Replay six-point scalar dual certificate
         run: python3 problems/prime-cyclic-unfair-inequality/sims/mixed_gap_six_agent126.py
+      - name: Replay uniform mass-recovery certificate
+        run: python3 problems/prime-cyclic-unfair-inequality/sims/mixed_gap_uniform_agent126.py
