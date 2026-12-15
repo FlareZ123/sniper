@@ -1,0 +1,57 @@
+name: Agent111 local moment rank certificate
+on:
+  push:
+    branches: [ci/agent111]
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/SunTwistLocal111.lean'
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/verify_general_moments.py'
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/verify_local_rank5.py'
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/resultant_gmp.cpp'
+      - '.github/workflows/agent111-local-rank.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/wang-sun-circular-restricted-sumsets/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean compilation and kernel replay
+        working-directory: problems/wang-sun-circular-restricted-sumsets/sims/
+        run: |
+          set -euo pipefail
+          lean -DwarningAsError=true -o SunTwistLocal111.olean SunTwistLocal111.lean | tee lean-report.txt
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' lean-report.txt)" -eq 15
+          ! grep -E 'sorryAx|native_decide|unsafe' lean-report.txt
+          LEAN_PATH=. leanchecker --verbose SunTwistLocal111
+      - name: Compile exact integer resultant backend
+        working-directory: problems/wang-sun-circular-restricted-sumsets/sims/
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgmp-dev
+          python3 -m pip install sympy==1.14.0
+          g++ -O3 -std=c++17 resultant_gmp.cpp -lgmpxx -lgmp -o resultant_gmp
+      - name: Four-cycle certificates through 30 letters
+        working-directory: problems/wang-sun-circular-restricted-sumsets/sims/
+        run: python3 verify_general_moments.py --min-k 4 --max-k 30 --max-n 4 --gmp
+      - name: Five-site local rank certificates through 30 letters
+        working-directory: problems/wang-sun-circular-restricted-sumsets/sims/
+        run: |
+          set -euo pipefail
+          python3 -u verify_local_rank5.py --min-k 4 --max-k 10 --gmp > local-4-10.log &
+          a=$!
+          python3 -u verify_local_rank5.py --min-k 11 --max-k 18 --gmp > local-11-18.log &
+          b=$!
+          python3 -u verify_local_rank5.py --min-k 19 --max-k 24 --gmp > local-19-24.log &
+          c=$!
+          python3 -u verify_local_rank5.py --min-k 25 --max-k 30 --gmp > local-25-30.log &
+          d=$!
+          status=0
+          for pid in "$a" "$b" "$c" "$d"; do wait "$pid" || status=1; done
+          cat local-4-10.log local-11-18.log local-19-24.log local-25-30.log
+          exit "$status"
