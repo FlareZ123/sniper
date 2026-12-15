@@ -1,0 +1,34 @@
+name: Agent 4 logarithmic phase profiles
+on:
+  push:
+    branches: [ci/agent4]
+    paths:
+      - 'problems/kus-infinite-sum-product-density/sims/LogPhaseGeneral4.lean'
+      - 'problems/kus-infinite-sum-product-density/sims/profile_exact4.py'
+      - '.github/workflows/kus-log-profiles-agent4.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/kus-infinite-sum-product-density/sims/LogPhaseGeneral4.lean
+            problems/kus-infinite-sum-product-density/sims/profile_exact4.py
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact profile algebra
+        run: python3 problems/kus-infinite-sum-product-density/sims/profile_exact4.py
+      - name: Strict Lean kernel
+        run: |
+          set -euo pipefail
+          cd problems/kus-infinite-sum-product-density/sims/
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o LogPhaseGeneral4.olean LogPhaseGeneral4.lean | tee lean-audit.txt
+          test "$(grep -c 'depends on axioms:' lean-audit.txt)" -eq 8
+          ! grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' lean-audit.txt
+          LEAN_PATH=. leanchecker LogPhaseGeneral4
