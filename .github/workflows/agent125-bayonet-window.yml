@@ -1,0 +1,21 @@
+name: Agent 125 exact bayonet relative windows
+on:
+  push:
+    branches: [ci/agent125]
+    paths:
+      - '.github/workflows/agent125-bayonet-window.yml'
+      - 'problems/weighted-prefix-cardinality/sims/bayonet_window125.py'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        gap: [12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact finite window exhaustion
+        run: python3 problems/weighted-prefix-cardinality/sims/bayonet_window125.py ${{ matrix.gap }} --require-unsat
