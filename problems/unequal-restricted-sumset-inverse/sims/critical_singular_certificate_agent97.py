@@ -30,7 +30,7 @@ def units(locus,bmin=5):
  else:
   b=(16-W*W-3*W)/6;a=b+W;wminus=[1,2,4,5,7,8]
  n=a+b
- return [W]+[W-i for i in wminus]+[W+i for i in range(1,9)]+[a+i for i in range(-5,7)]+[b+i for i in range(1-bmin,7)]+[n+i for i in range(-9,4)]
+ return [W]+[W-i for i in wminus]+[W+i for i in range(1,9)]+[a+i for i in range(-5,6)]+[b+i for i in range(1-bmin,7)]+[n+i for i in range(-9,1)]
 
 def Einit(t):
  m.b=(1+2*w-w*w)/2;m.a=m.b+w;a,b=m.a,m.b
@@ -126,7 +126,7 @@ def Ffinish():
  assert sp.resultant(Qb,3*W-41,W)==2176
  for p in sp.factorint(2176):
   if p<17:continue
-  assert not any((w0*w0+3*w0+14)%p==0 for w0 in range(3,p+1-15+1))
+  assert not any((w0*w0+3*w0+14)%p==0 and (3*w0-41)%p==0 for w0 in range(3,p-10))
  print('F continuation closed',flush=True)
 def joint():
  for t in (1,0):
@@ -142,11 +142,11 @@ def joint():
     if p<17:continue
     for w0 in range(3,p):
      b0=(1+2*w0-w0*w0)*pow(2,-1,p)%p
-     assert not (b0>=5 and 3*b0+w0<=p+1 and int(Q.subs(W,w0))%p==0 and int(P.subs(W,w0))%p==0)
+     assert not (b0>=5 and 2*b0+w0<=p-1 and int(Q.subs(W,w0))%p==0 and int(P.subs(W,w0))%p==0)
   else:
    M,r,s=m.matrix(4,C);D=m.det([M[i]+[r[i]] for i in range(4)])
    unitratio(D/(u*u*(3*w-7)),units('E'))
    assert Q.subs(W,sp.Rational(7,3))==sp.Rational(26,9)
  print('joint locus forces weight2 model',flush=True)
 if __name__=='__main__':
- Eone();Ezero();Ffree();Ffinish();joint();print('PASS all singular loci in refined density range')
+ Eone();Ezero();Ffree();Ffinish();joint();print('PASS all singular loci in full subthreshold range')

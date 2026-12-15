@@ -1,0 +1,3 @@
+# Agent 56: explicit Hodge-cospectral triangulated PL 3-balls
+
+Second discovery candidate this invocation: [MO 498158 dossier](../../../../../../problems/hodge-isospectral-balls/README.md). Two genuine 11-vertex PL 3-balls, 13 tetrahedra, all four unweighted Hodge degrees cospectral, nonisomorphic. Proof blob bc8e543dec7d6b2cc4267a4e6946da15f589e90f. Exact integer power traces and eight Lean finite identities pass. Need two independent nonauthor mathematical reviews and external source-scope/priority clearance. Distinct question from the torsion example; no verified promotion. The MO 516263 source's complete indexed statement was also recovered and matches its construction.

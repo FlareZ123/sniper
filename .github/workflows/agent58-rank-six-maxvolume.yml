@@ -1,0 +1,44 @@
+name: Agent58 exact rank-six max-volume clique proof
+on:
+  push:
+    branches:
+      - ci/agent58
+    paths:
+      - 'problems/binary-rank-six/sims/maxvolume58.cpp'
+      - 'problems/binary-rank-six/sims/MaxVolume58.lean'
+      - 'problems/binary-rank-six/sims/witnesses.txt'
+      - '.github/workflows/agent58-rank-six-maxvolume.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/binary-rank-six/sims
+      - name: Independent exhaustive rank-six clique enumeration
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/binary-rank-six/sims
+          g++ -O3 -std=c++20 -Wall -Wextra maxvolume58.cpp -o /tmp/maxvolume58
+          /tmp/maxvolume58 witnesses.txt | tee /tmp/maxvolume58.log
+          grep -Fx 'DONE bases 126862 nonsingular 64310 oriented 33091 eligible 5206 visits 15204611 leaves 1990288 exceptions 3973 largest_min 17' /tmp/maxvolume58.log
+          echo 'b071a9d960ab2e0175046ad4b118d2fe7418a042c4032b9cdb506ae5aa3e3392  /tmp/maxvolume58.log' | sha256sum -c
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 4 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          mkdir -p /tmp/lean
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp/lean
+          echo "/tmp/lean/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel check and axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean problems/binary-rank-six/sims/MaxVolume58.lean | tee /tmp/maxvolume58-lean.log
+          test "$(grep -c '^.MaxVolume58\.' /tmp/maxvolume58-lean.log)" = 9
+          if grep -E 'sorryAx|ofReduceBool|Lean.ofReduceBool|native_decide|error:|warning:' /tmp/maxvolume58-lean.log; then exit 1; fi

@@ -530,3 +530,201 @@ for _ in range(1600):
     graph_checked+=1
     graph_ok+=graph_code(C) is not None
 print(f"PASS: {parity_cases} exhaustive staggered payment tests; {pool_ok}/{pool_checked} certified literal pooled cases, {late_cases} analytic late-reserve constructions; {graph_ok}/{graph_checked} graph-prefix constructions (all effective-vector injections checked)")
+
+# All-tail routing, including high-gap H whose natural lane is saturated.
+def all_tail_candidates(D,H,m,E,ms):
+    out=effective_candidates(D,H,m,E,ms)
+    X={i for i,j in D if j==0};Y={j for i,j in D if i==0}
+    S={x+y:(x,y) for x in X for y in Y}
+    for i,t,j in H:
+        if t>=m and i+j<ms.get(t,0):continue  # retained head
+        w=(i,t,j);c=out.setdefault(w,set())
+        if t>=m:
+            assert i+j>ms.get(t,0)
+            c.add((t,i+j-ms.get(t,0)))
+        if t in S:
+            x,y=S[t]
+            if i in S:
+                a,b=S[i];g=a+y
+                if g>=m:c.add((g,b+x+j))
+            if j in S:
+                a,b=S[j];g=x+b
+                if g>=m:c.add((g,i+y+a))
+        if i>=m and ms.get(i,0)<=t:c.add((i,t-ms.get(i,0)+j))
+        if j>=m and ms.get(j,0)<=t:c.add((j,i+t-ms.get(j,0)))
+    counts=Counter()
+    for w,c in out.items():
+        assert c
+        for g,u in c:
+            assert g>=m and u>=0 and sum(w)-g-ms.get(g,0)==u
+            k=u+len(w)-2
+            counts[g,k]+=1
+    assert all(n<=k*k+6*k+2 for (g,k),n in counts.items())
+    return out
+
+from functools import lru_cache
+@lru_cache(None)
+def concentration_constants(A0,d,eta):
+    L=1
+    while True:
+        ratio=P*Fraction(L+3,L+2)**d
+        tail=(L+2)**d*P**(L+1)/(1-ratio) if ratio<1 else None
+        if tail is not None and Fraction(A0,2)*tail<=eta/4 and P**L<=eta/(32*(L+1)):break
+        L+=1
+    H0=L+1
+    t=max(H0+d+16,2**d+1)
+    M=L+t
+    while eta*comb(M-L-1,t-1)<16*H0*2**(H0+t)*A0*(M+1)**d:
+        M*=2
+    # For these chosen t, the ratio to (u+1)^d is monotone:
+    # (1+1/(u+1))^d <= 1+(2**d-1)/(u+1).
+    return L,H0,t,M,max(1+M,H0+t)
+
+def pack_concentration(births,demands,A0,d,eta):
+    a=min(births);R=sum(births.values())
+    assert a>=2 and R>=1
+    S=sum(n*P**(h-a)/2 for h,n in births.items())
+    weights=Counter();counts=Counter()
+    for (n,j),c in demands.items():
+        assert n>=a and j in (1,2) and c>=0
+        weights[n]+=c*(1<<(n-j));counts[n]+=c
+    assert all(n<=A0*S*(h-a+1)**d for h,n in births.items())
+    assert all(c<=A0*S*(n-a+1)**d for n,c in counts.items())
+    if sum(Fraction(W,3**n)/P**a for n,W in weights.items())>(1-eta)*S:return None
+    L,H0,t,M,cap=concentration_constants(A0,d,eta)
+    assert sum(n*P**(h-a)/2 for h,n in births.items() if h>a+L)<=eta*S/4
+    K=max(weights,default=a)
+    h=[0];ans=defaultdict(Counter);reserve=None
+    for k in range(1,min(K,a+M)+1):
+        h=expand(h);h[1]+=births.get(k,0)
+        if k<a:continue
+        if not can_pay(h,k,weights[k]):
+            assert k<=a+L
+            return None
+        ans[k]=pay(h,k,weights[k])
+        if k==a+L and K>a+M:
+            masses=[Fraction(c*(1<<(k-b)),3**k)/P**a for b,c in enumerate(h)]
+            assert sum(masses)>=3*eta*S/4
+            b0=max(range(1,len(h)),key=lambda b:masses[b])
+            mu=P**L/2**b0
+            assert h[b0]>=24 and masses[b0]>=3*eta*S/(4*H0)
+            Q0=min(h[b0]//2,int(eta*S/(8*mu)))
+            assert Q0>=eta*S/(16*H0) and Q0*mu<=eta*S/8
+            h[b0]-=Q0;reserve=(b0,Q0)
+    if K>a+M:
+        assert reserve
+        b0,Q0=reserve;rank=b0+t
+        for n in range(a+M+1,K+1):
+            need,rem=divmod(weights[n],1<<(n-rank))
+            assert rem==0 and need<=Q0*comb(n-a-L-1,t-1)
+            if need:ans[n][rank]+=need
+    # Independent exact stock audit, allowing (but not requiring) all
+    # later root arrivals. The analytical reserve proof specifies tags.
+    h=[0]
+    for k in range(1,K+1):
+        h=expand(h);h[1]+=births.get(k,0)
+        assert sum(c*(1<<(k-b)) for b,c in ans[k].items())==weights[k]
+        for b,c in ans[k].items():
+            assert 1<=b<=cap and c<=h[b]
+            h[b]-=c
+    return ans,cap
+
+# Genuine prefix family requiring diverging span under old assignments.
+# Numeric replay is exact for every stated M; literal words are generated
+# on smaller instances to independently verify the source/candidate facts.
+A0=6;d=3;eta=Fraction(1,4)
+L,H0,t0,M0,cap=concentration_constants(A0,d,eta)
+span_cases=0
+for M in [4,8,32,100,2*M0+20]:
+    t=1+M//2
+    births=Counter({g+1:1 for g in range(1,M+2)})
+    demands=Counter({(g+1,1):1 for g in range(2,M+2)})
+    demands[t+3,2]+=1
+    assert min(t-1,M+2-t)==M//2
+    assert pack_concentration(births,demands,A0,d,eta) is not None
+    if M<=100:
+        C=["b",*["a"*g+"b" for g in range(2,M+2)],"ab"+"a"*t+"b"]
+        assert all(not y.startswith(x) for x in C for y in C if x!=y)
+        D,H,m,E,ms=data(C,False)
+        assert m==1 and not any(ms.values())
+        c=effective_candidates(D,H,m,E,ms)
+        assert all(c[g,0]=={(g,0)} for g in range(2,M+2))
+        assert (1,t) in all_tail_candidates(D,H,m,E,ms)[1,t,0]
+    span_cases+=1
+
+# Test the arbitrary-span constructor and the enlarged incidence bounds
+# on genuine UD instances, leaving the early test/gap conditions explicit.
+concentrated_checked=concentrated_ok=0
+for _ in range(1200):
+    C=["b",*rng.sample(large,rng.randrange(1,9))]
+    if not sp(C):continue
+    D,H,m,E,ms=data(C,False)
+    cand=all_tail_candidates(D,H,m,E,ms)
+    concentrated_checked+=1
+    if max(ms.values(),default=0)>3:continue
+    canon=defaultdict(Counter)
+    for s in range(m):canon[s+1][1]+=1
+    for g,mg in ms.items():
+        if g>=m:
+            for s in range(mg):canon[g+s+2][2]+=1
+    demands=Counter();used=set()
+    for w,c in cand.items():
+        g,u=min(c)
+        used.add(g);j=len(w)-1
+        demands[sum(w)+j,j]+=1
+    if not demands:continue
+    # Add a fixed number of empty/occupied nearby lanes to capture spare
+    # capacity; chosen lanes outside the window are also retained.
+    used.update(range(m,m+24))
+    births=Counter(g+ms.get(g,0)+1 for g in used)
+    res=pack_concentration(births,demands,24,3,Fraction(1,10))
+    if res is None:continue
+    ans,cap=res
+    for k,ranks in canon.items():ans[k].update(ranks)
+    W=profile(C);K=max(W);stock=[1]
+    for k in range(1,K+2):
+        stock=expand(stock)
+        if k==K+1:ans[k][0]+=1
+        assert sum(c*(1<<(k-b)) for b,c in ans[k].items())==(W[k] if k<=K else 1<<k)
+        for b,c in ans[k].items():
+            assert b<=cap and c<=stock[b]
+            if k<=K:assert b>=1
+            stock[b]-=c
+    concentrated_ok+=1
+
+# Effective-only per-word rank-two deadline matching.
+def slot_code(C):
+    D,S,occupied,seen=effective_vectors(C)
+    H=[w for w in C if w.count("b")==2]
+    if len(occupied)!=len(D) or sum(len(g)==2 for g in seen)!=len(H):return None
+    edges={}
+    for g,(w,y,x) in seen.items():
+        if len(g)!=2:continue
+        edges[w]=[(h,i) for h in sorted(set(g)-occupied)
+                  for i in range(w.count("a")-h+1)]
+        assert edges[w]
+    match={}
+    def augment(w,visited):
+        for slot in edges[w]:
+            if slot in visited:continue
+            visited.add(slot)
+            if slot not in match or augment(match[slot],visited):
+                match[slot]=w
+                return True
+        return False
+    if not all(augment(w,set()) for w in edges):return None
+    out=["a"*g+"b" for g in occupied]
+    for (g,x),w in match.items():
+        out.append("a"*g+"b"+"a"*x+"b"+"a"*(w.count("a")-g-x))
+    assert sorted((len(w),w.count("b")) for w in out)==sorted((len(w),w.count("b")) for w in C)
+    assert len(set(out))==len(out)==len(C)
+    assert all(not y.startswith(x) for x in out for y in out if x!=y)
+    return out
+slot_obstruction=["b","baa","ab","abaaba","ababaaa","abaabaaa","baaabaaa","babaaa"]
+assert sp(slot_obstruction)
+D,S,occ,seen=effective_vectors(slot_obstruction)
+assert set(S)-occ=={3}
+assert sorted(w.count("a")-3 for w in slot_obstruction if w.count("b")==2)==[1,1,2,3,3]
+assert slot_code(slot_obstruction) is None
+assert slot_code(slot_obstruction[:6]) is not None and graph_code(slot_obstruction[:6]) is None
+print(f"PASS: {span_cases} unbounded-span prefix families (including late tags), {concentrated_ok}/{concentrated_checked} genuine UD concentration certificates and all-tail incidence checks; exact deadline-slot extension and eight-word Hall obstruction")

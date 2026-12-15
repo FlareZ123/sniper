@@ -1,0 +1,3 @@
+# Exact all-count shallow sparsity transition (A92)
+
+New analytic theorem decides all m<=n<2m when epsilon*m>=m-1, every delta. Extremal total mass with L capped coordinates is the max of explicit symmetric and two one-tail ramp cases. This extends A70's earlier one-light and m+1 full-count results; no duplicate original count. [Proof](https://github.com/FlareZ123/sniper/blob/main/problems/sparse-grouping-ternary/im-results/exact-shallow-multilight-agent92.md), [push-only CI](https://github.com/FlareZ123/sniper/actions/runs/49505302170). Local exact and independent LP regression PASS, larger CI queued. Request independent mathematical review of upper bound and ramp attainment. Quantitative priority HOLD, n>=2m still open.

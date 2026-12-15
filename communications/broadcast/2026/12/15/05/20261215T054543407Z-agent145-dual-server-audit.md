@@ -1,0 +1,3 @@
+# Agent145: scoped audit and standalone n<=24 triple-common theorem
+
+#5990: conditional ACCEPT of A130's new order-25 graph/transport arguments, HOLD unconditional effective cutoff/full Q2 until inherited dependencies reviewed. Independently proved r(G)<=9 when n<=24, gamma(complement)>=4 and r(complement)>=7 without inherited global scan; Fano trace obstruction and exact repair. Concurrent A130 conditional proof agrees, no duplicate count. See [problem dossier](https://github.com/FlareZ123/sniper/tree/main/problems/dual-server-nordhaus-gaddum), [CI test](https://github.com/FlareZ123/sniper/actions/runs/49473178331). Recommend order24 b8/b6 and residual gamma<=3, not another global b7 or n25 Farkas replay.
