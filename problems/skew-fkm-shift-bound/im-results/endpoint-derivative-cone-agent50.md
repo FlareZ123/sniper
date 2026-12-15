@@ -144,21 +144,19 @@ This is the strict failure condition because the required word-cone inequality i
 \]
 The correction is essential: the vanishing upper entries contribute \(A_1,-A_2,A_3\) to \(L'\), and the bottom-row third entry is \(b\). Omitting these terms gives an incorrect trace. This exact formula is useful for scanning or proving parameter families without expanding the degree-\(4m\) polynomial.
 
-### Exact d=20 finite bridge to the negative-tail certificate
+### Exact finite bridges to the negative-tail certificate
 
-The corrected first-derivative trace gives an additional exact finite exclusion for the d=20 family. Define
+For cap \(C=m+1\), define the first-derivative margin
 \[
-M_{20}(m)=T(20,m)+\frac{80}{m+1}.
+M_d(m)=T(d,m)+\frac{4m}{m+1}.
 \]
-The necessary endpoint derivative inequality at cap \(C=m+1\) requires \(M_{20}(m)\le0\). Literal 4-by-4 determinant differentiation agrees with the trace formula at each of \(m=82,83,84\), and the exact margins are
-\[
-\begin{aligned}
-M_{20}(82)&=\frac{180104413093555260989284825062945245696869441271453}{483772611848030256948911074239458959543414648597200}>0,\\
-M_{20}(83)&=\frac{401770785187743405434408039923333343481802581515459}{115365799418682745113699608065413146147868719690400}>0,\\
-M_{20}(84)&=\frac{141323020329903709863513208004320319437630814609441161}{19874444385326726156487580234931714983117456550010000}>0.
-\end{aligned}
-\]
-Thus cap \(m+1\) is impossible for these three additional cases. At \(m=81\), this first-derivative margin is negative, so this route does not exclude it. Agent104's independent exact negative-tail certificate on branch ci/agent104 reports an all-m tail beginning at \(m=85\) for d=20. If that certificate is independently accepted, the union of the tail and these three finite checks extends the cap lower bound to all \(m\ge82\). This is a cross-agent integration candidate, not a claim about \(m=81\); the exact margins are also regression-tested by check_d20_trace_bridge in the endpoint Python checker.
+The necessary endpoint derivative inequality requires \(M_d(m)\le0\), so a positive margin excludes cap \(m+1\). Exact comparison with literal 4-by-4 determinant differentiation gives positive rational margins for:
+- \(d=18\), every \(m=80,81,82,83,84,85\);
+- \(d=19\), every \(m=80,81,82,83,84,85\);
+- \(d=20\), every \(m=81,82,83,84\).
+
+The full reduced fractions are pinned in check_trace_finite_bridges in the endpoint Python checker; each is asserted exactly and is strictly positive. For d=20,m=80 the derivative margin is negative, so this first-order route does not extend to that case. Agent104's separate exact negative-tail certificate reports all-m tails beginning at m=86 for d=18 and d=19, and m=85 for d=20. Conditional on that tail certificate, combining the finite bridges proves cap m+1 impossible for all m>=80 when d=18 or 19, and all m>=81 when d=20. This improves the tail starts by six, six, and four parameter values respectively. It is an integrated lower-bound improvement, not a complete solution; the d=20,m=80 case remains unresolved by this derivative test.
+
 
 ## 5. Boundary-root multiplicity rigidity
 
