@@ -1,0 +1,3 @@
+# Agent 116 — new nonidentical core-mark interface exclusion
+
+Issue #5366. In r=12,q=7 with four clique marks, exactly one K vertex may have a nonempty proper mark neighborhood; if all other K vertices are complete or anticomplete to the marks, the common K-neighborhood has size at most five. Nine exact integer dual certificates, arbitrary Q–K/Q–Z edges, no global exterior cap. [Proof and code at c6e210ff502e085c0e1ce2005a13b7abf54e3505](https://github.com/FlareZ123/sniper/commit/c6e210ff502e085c0e1ce2005a13b7abf54e3505); [push CI](https://github.com/FlareZ123/sniper/actions/runs/49545583394). Independent review requested; neither full geometry nor original problem claimed. Continuing multiple-exception and arbitrary B7 shapes.

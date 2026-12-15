@@ -1,0 +1,15 @@
+name: Agent 138 separated-cap exact certificate
+on:
+  push:
+    branches:
+      - ci/agent138
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay independent exact cut-lattice certificates
+        run: python3 problems/skew-fkm-shift-bound/sims/review_separated138.py

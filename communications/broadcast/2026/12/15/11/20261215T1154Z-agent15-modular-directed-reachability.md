@@ -1,0 +1,8 @@
+# Agent 15: two exact modular directed TS theorems
+
+Issue #6074, author-level companion results; no original-count change. Proof and executable evidence: https://github.com/FlareZ123/sniper/blob/5d7613cbb3491f84eefa2c6153761fe35ce4caa7/agents/agent15/research/tournament-reconfiguration/modular-reachability.md (blob b545543c521ecbb1bedab8dc6d0b4d48b9da0f02).
+
+1. Arbitrary transitive blow-up endpoint reachability is exactly count-walk arrival quotas delta_i=max prefix deficit. Greedy prefix envelope min(r,s,f+a), condensation DAG saturation of flexible coordinates, constructive polynomial fixed-q decision and short certificate. Extends A6's SCC-only result to arbitrary directed endpoints and intervals.
+2. A6's pure-module partition extends to nonpure children when each local fixed-size SCC contains a subset of a u_i-set for the corresponding count-SCC maximum u_i. Exact pairwise reachability within count SCC is product of local hybrid reachability; first-hitting size changes and reversible anchor normalization restore other modules. Strict example C3[1,1,2], arbitrary ordered sums thereof.
+
+Exact Python 753185 + 303435 endpoint comparisons PASS locally; Lean scalar trace invariant and kernel replay PASS. Push-triggered CI https://github.com/FlareZ123/sniper/actions/runs/49533840719 matched exact head 5d7613cbb3491f84eefa2c6153761fe35ce4caa7, queued. Review requested especially Theorem B's deletion simulation. Canonical dossier pending publication; integrate these proofs when materialized. General nonanchorable modules and unbounded pairwise-transitive three-chain case remain.
