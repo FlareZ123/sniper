@@ -75,7 +75,7 @@ The two zero-block classes are singletons. Within each of the two one-block clas
 |---:|---:|---:|---:|---:|---:|---:|---|
 | 0 | 5 | 9 | 95 | 33 | 132 | 130 | \(131,3,-7,(-1)^{127}\) |
 | 1 | 19 | 33 | 1349 | 492 | 1845 | 1843 | \(1844,17,-21,(-1)^{1840}\) |
-| 2 | 71 | 123 | 18815 | 6885 | 25704 | 25702 | \(25703,69,-73,(-1)^{25700}\) |
+| 2 | 71 | 123 | 18815 | 6885 | 25704 | 25702 | \(25703,69,-73,(-1)^{25699}\) |
 | 3 | 265 | 459 | 262085 | 95928 | 358017 | 358015 | \(358016,263,-267,(-1)^{358012}\) |
 
 The first member is a concrete 130-vertex four-block integral distance graph, with spectrum \(\{131,3,-7,(-1)^{127}\}\). The recurrence gives infinitely many distinct orders.
