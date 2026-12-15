@@ -1,0 +1,37 @@
+PASS partition=1 analytic long run
+PASS partition=2 analytic long run
+PASS partition=3 nodes=1,86,1635,22394,151202, dups=960 bad=9984 small=151202 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=4 nodes=1,88,1717,22402,142734, dups=991 bad=9951 small=142734 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=5 nodes=1,88,1737,24482,163454, dups=2761 bad=11205 small=163454 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=6 nodes=1,88,1861,24338,152218, dups=2803 bad=11071 small=152218 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=7 nodes=1,88,3952,65474,145452, dups=53411 bad=33192 small=145452 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=8 nodes=1,88,1862,27212,183732, dups=4228 bad=12662 small=183732 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=9 nodes=1,100,1971,26730,174658, dups=4846 bad=12353 small=174658 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=10 nodes=1,98,1979,26806,170886, dups=5845 bad=12491 small=170886 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=11 nodes=1,98,4787,67449,169228, dups=79680 bad=34809 small=169228 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=12 nodes=1,139,5847,105145,2235020, dups=99065 bad=47857 small=2235020 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=13 nodes=1,88,1869,27644,175788, dups=4018 bad=12628 small=175788 deg=111 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=14 nodes=1,97,1820,29947,191922, dups=3077 bad=13170 small=191922 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=15 nodes=1,97,1877,29827,190884, dups=5066 bad=13398 small=190884 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=16 nodes=1,134,5468,66741,193190, dups=83317 bad=33674 small=193190 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=17 nodes=1,134,5446,66513,190458, dups=82805 bad=33159 small=190458 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=18 nodes=1,141,5808,111157,2527271, dups=103940 bad=49206 small=2527271 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=19 nodes=1,96,1864,33353,202842, dups=4611 bad=14651 small=202842 deg=147 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=20 nodes=1,94,1871,34719,212962, dups=5947 bad=15448 small=212962 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=21 nodes=1,135,5541,67770,211562, dups=88547 bad=32933 small=211562 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=22 nodes=1,94,1853,33685,211162, dups=5783 bad=15032 small=211162 deg=8 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=23 nodes=1,135,5493,66393,216888, dups=88200 bad=32026 small=216888 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=24 nodes=1,141,6056,126981,3131202, dups=118388 bad=56813 small=3131202 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=25 nodes=1,161,7015,78550,215154, dups=144810 bad=37007 small=215154 deg=60 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=26 nodes=1,141,6038,124136,2976995, dups=118601 bad=54992 small=2976995 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=27 nodes=1,94,2079,39666,239996, dups=11312 bad=18191 small=239996 deg=75 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=28 nodes=1,135,5569,66512,246096, dups=93000 bad=32367 small=246096 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=29 nodes=1,141,6175,125735,3046406, dups=124180 bad=58185 small=3046406 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=30 nodes=1,137,5674,69407,246312, dups=99053 bad=33201 small=246312 deg=154 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=31 nodes=1,157,6656,73258,246608, dups=129103 bad=35870 small=246608 deg=24 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=32 nodes=1,152,6491,153109,3944983, dups=130227 bad=71873 small=3944983 deg=0 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=33 nodes=1,157,6726,152146,3909708, dups=139211 bad=70866 small=3909708 deg=48 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=34 nodes=1,156,6493,70777,296800, dups=121716 bad=35204 small=296800 deg=82 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=35 nodes=1,149,6384,153168,3946485, dups=127714 bad=71889 small=3946485 deg=100 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=36 nodes=1,156,6760,148638,3696059, dups=139075 bad=72217 small=3696059 deg=24 drops=0 modsol=0 shapes=0 survivors=0
+PASS partition=37 nodes=1,225,16849,486838,13732006, dups=658430 bad=251320 small=13732006 deg=168 drops=0 modsol=0 shapes=0 survivors=0

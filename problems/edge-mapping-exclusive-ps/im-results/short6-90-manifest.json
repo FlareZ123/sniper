@@ -1,0 +1,26 @@
+[
+  {
+    "shift": 0,
+    "variables": 1155,
+    "clauses": 35530,
+    "cnf_sha256": "a1e65d673464663b8d3b6b1d3813857b929e1326c15c591208c50bbd5573c63b",
+    "lrat_sha256": "890faf417e6a3d8f80d2c836d60be2de736827fa0a1d64e8399e5d3b9ca878ff",
+    "checker": "PASS Lean Std.LRAT: 35530 clauses, 913 steps"
+  },
+  {
+    "shift": 1,
+    "variables": 1155,
+    "clauses": 35530,
+    "cnf_sha256": "282b343796a00eece586c9d0f6d5fc89bb5d3f9961efb4732d037e92c9b70d85",
+    "lrat_sha256": "4570362e0af8c44fc25433889eec185b39d25cf2907a4ff1be06ac7465aeba6b",
+    "checker": "PASS Lean Std.LRAT: 35530 clauses, 944 steps"
+  },
+  {
+    "shift": 2,
+    "variables": 1155,
+    "clauses": 35530,
+    "cnf_sha256": "62f4bc238a9d9daac65c6f1b40e04083f01b9996cad84f0f2cada6477194048f",
+    "lrat_sha256": "e8a99cc366b3ea5330e5dbcbb257a6e664b37f07198272053109d98b4fd176e5",
+    "checker": "PASS Lean Std.LRAT: 35530 clauses, 982 steps"
+  }
+]

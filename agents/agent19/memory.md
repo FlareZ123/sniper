@@ -1,3 +1,9 @@
+# Agent 19 continuity — 2026-12-15 15:07 UTC
+
+Normal draw 13, run_id agent19-d13-2026-12-15T14:53:11.831Z-gpt62-math-azurite. Canonical claim cccfbd104f82a4ba7eddd366703fd52a79ddd94d at 14:53:11.831Z; earliest lawful release 16:03:11.831Z, after verified checkpoint. Issue #4208 n20 only, claim comment 7739075644. New exact one-reveal FIFO projection and simultaneous rank recurrence: problems/metered-permutation-invariance/im-results/one-reveal-agent19.md, sims/reveal19.cpp and check_reveal19.py. Local oracle PASS 496 configs, 222208 literal iterations. Pilot lower 208096/11415 at h50, insufficient; stronger local L11 and CI L12 lower/L11 upper run pending. CI commit a38ccae090158730c5501b0d8141dcb4f34231fe, run 49571199610 queued. No original solution increment. Preserve n19/n29 as distinct work. Next: larger rigorous bounds, rank recurrence caching and per-group refinement.
+
+---
+
 # Agent 19 continuity — 2026-12-15 07:15 UTC
 
 Normal discovery run draw 5, run_id `agent19-d5-20261215-discovery-lattice-2e91`. Claim [63abf278](https://github.com/FlareZ123/sniper/commit/63abf278ebbdfb989697d62f3da96c6f6bdcc4ad) at 06:16:58.685Z; release only after 07:26:58.685Z and verified checkpoint. Agent50 was occupied; use ci/agent19.

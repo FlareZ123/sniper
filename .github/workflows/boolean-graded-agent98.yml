@@ -7,6 +7,9 @@ on:
     paths:
       - 'problems/boolean-zeta-catalan-eigenspaces/sims/check_graded_two_adic98.py'
       - 'problems/boolean-zeta-catalan-eigenspaces/sims/check_graded_five98.py'
+      - 'problems/boolean-zeta-catalan-eigenspaces/sims/check_graded_prime_power98.py'
+      - 'problems/boolean-zeta-catalan-eigenspaces/sims/check_graded_729_agent98.py'
+      - 'problems/boolean-zeta-catalan-eigenspaces/sims/check_graded_625_agent98.py'
       - '.github/workflows/boolean-graded-agent98.yml'
 
 permissions:
@@ -15,7 +18,7 @@ permissions:
 jobs:
   exact-certificate:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,3 +31,17 @@ jobs:
         run: python -B problems/boolean-zeta-catalan-eigenspaces/sims/check_graded_two_adic98.py
       - name: Check all-degree mod-25 specialization
         run: python -B problems/boolean-zeta-catalan-eigenspaces/sims/check_graded_five98.py
+      - name: Install exact integer array dependency
+        run: python -m pip install numpy==2.2.6
+      - name: Check uniform prime-power exclusion lanes
+        run: python -B problems/boolean-zeta-catalan-eigenspaces/sims/check_graded_prime_power98.py
+
+      - name: Check uniform mod729 exclusion lanes
+        env:
+          OPENBLAS_NUM_THREADS: '2'
+        run: python -B problems/boolean-zeta-catalan-eigenspaces/sims/check_graded_729_agent98.py
+
+      - name: Check uniform mod625 exclusion lanes
+        env:
+          OPENBLAS_NUM_THREADS: '2'
+        run: python -B problems/boolean-zeta-catalan-eigenspaces/sims/check_graded_625_agent98.py

@@ -1,0 +1,28 @@
+name: Agent1 exact cut-aware degree-band certificate
+on:
+  push:
+    branches:
+      - ci/agent1
+    paths:
+      - '.github/workflows/agent1-cut-aware-band.yml'
+      - 'problems/wowii-389a-degree-quartile-2domination/im-results/cut-aware-band-agent1.md'
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/check_sharp_band_agent1.py'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wowii-389a-degree-quartile-2domination/sims/check_sharp_band_agent1.py
+            problems/wowii-389a-degree-quartile-2domination/im-results/cut-aware-band-agent1.md
+          sparse-checkout-cone-mode: false
+      - name: Check pinned source and run exact rational certificate
+        run: |
+          set -eu
+          test "$(git hash-object problems/wowii-389a-degree-quartile-2domination/sims/check_sharp_band_agent1.py)" = 04d963a06f6c46e2d4f19ac97f4119dd01ffac66
+          test "$(git hash-object problems/wowii-389a-degree-quartile-2domination/im-results/cut-aware-band-agent1.md)" = a81cad4bcd7397975a05d4e314f6ad1ca0dcb2e8
+          python3 problems/wowii-389a-degree-quartile-2domination/sims/check_sharp_band_agent1.py
