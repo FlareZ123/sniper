@@ -71,4 +71,25 @@ theorem common_divisor_of_residue_and_modulus (r h t d : Int)
     have hNeg : d ∣ -1 := by simpa using htDiv
     simpa using hNeg
 
+
+/-- Each distinguished factor cp-t or cq-t is also coprime to ch.
+    Its residue modulo ch is c-t=rh+t, which is coprime to ch. -/
+theorem opposite_sign_factor_coprime_to_modulus (r h j t d : Int)
+    (ht : t = 1 ∨ t = -1)
+    (hFactor : d ∣ (r*h+2*t)*(1+j*h)-t)
+    (hModulus : d ∣ (r*h+2*t)*h) : d ∣ 1 := by
+  let c : Int := r*h+2*t
+  have hCorrection : d ∣ c*j*h := by
+    have h := dvd_mul_of_dvd_left hModulus j
+    simpa [c, mul_assoc, mul_comm, mul_left_comm] using h
+  have hResidue : d ∣ r*h+t := by
+    have h := dvd_sub hFactor hCorrection
+    have hEq : c*(1+j*h)-t-c*j*h = r*h+t := by
+      dsimp [c]
+      ring
+    rw [hEq] at h
+    exact h
+  exact common_divisor_of_residue_and_modulus r h t d ht hResidue (by
+    simpa [c] using hModulus)
+
 end PrimeMutualCoprime50
