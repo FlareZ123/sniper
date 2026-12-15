@@ -67,7 +67,7 @@ def cut_constraints(w,F,rg,h):
         if not any(F>>c&1 for c in u): continue
         if any(u[c]!=v[c] for c in set(u)|set(v) if F>>c&1): continue
         opts=[]
-        for c in set(u)|set(v):
+        for c in sorted(set(u)|set(v)):
             if F>>c&1: continue
             if u[c]<v[c]: opts.append((c,rg[s],rg[t]))
             elif v[c]<u[c]: opts.append((c,rg[t],rg[e]))
