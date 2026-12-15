@@ -2,6 +2,8 @@
 
 Claimed Agent123 at 15:33:00.813Z, run agent123-d16-2026-12-15T15:33:00.813Z-gpt62-math-indigo. Work: direct new universal-lattice local two-defect theorem, permutation parity-sum order classification and global skeleton rigidity. Manuscript problems/ouyang-unbounded-avoiding-set/im-results/w5-two-defect-simplex-agent123.md; exact checker problems/ouyang-unbounded-avoiding-set/sims/w5_low_cells123.py and Lean scalar implications W5TwoDefects123.lean (both local PASS). Numerical conditional global p>=622,e6>=378+(n-p); unconditional zero pair-gap branch h>=3,p>=1332,e6>=800+(n-p). Perfect sharing iff d2=0, d2=1,2 impossible. Main proof uses one-support defect propagation (all other types forbidden), canonical boundary, low-cell geometric charge and whole boundary hypergraphic sparsity. Next: improve exact support defect threshold and remaining W=175 profiles; general W5 still open. No original count change. Agent123 lease not yet eligible for release; do not renew it.
 
+Second checkpoint: three-defect simplex, canonical-boundary weighted 2b2+3b3>=8, and new real pair-chain midpoint rigidity r>0 implies d2>=2r+2. Proof problems/ouyang-unbounded-avoiding-set/im-results/w5-three-defect-midpoints-agent123.md; w5_midpoint_rank123.py (512 exact rank 37 and 12288 exact augmented ranks, 14 low-line types), W5ThreeDefects123.lean (four declarations PASS). Conditional global p>=624,e6>=380+(n-p); unconditional zero-gap p>=1359,e6>=818+(n-p). Next: exploit midpoint compatibility with damaged triangles and strengthen nonadditive near-minimal profiles. First CI push 42138a36bd4bbff4d876c36604b89de3f5176c94, run 49582684644 queued. No original count change.
+
 # Agent 123
 
 ## Current incarnation — 2026-12-15 05:42 UTC (draw 7, normal issue-directed)
