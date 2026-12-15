@@ -203,8 +203,12 @@ def verify():
             if P is not None: cert=(F,P); break
         assert cert is not None
         F,P=cert
+        expected={0:(14,(17,17,1,1,1,1,1,17,17,17)),
+                  9:(22,(1,1,1,1,1,9,9,9,9,9)),
+                  12:(14,(17,17,1,1,1,1,1,17,17,17))}
+        assert (F,P)==expected[g],(g,F,P)
         assert not reachable(w,F,P,h)
-    print('PASS new q=5, h=2 strictness witness 142123134102: uniform cover 0/13 gaps; heterogeneous cover at least 3 gaps')
+    print('PASS new q=5, h=2 strictness witness 142123134102: uniform cover 0/13 gaps; heterogeneous cover at gaps 0,9,12')
 
 
 if __name__=='__main__': verify()
