@@ -53,6 +53,10 @@ theorem norm_zero_count : (Finset.univ.filter (fun q : V3 => norm q = 0)).card =
 theorem norm_one_count : (Finset.univ.filter (fun q : V3 => norm q = 1)).card = 12 := by decide
 theorem norm_two_count : (Finset.univ.filter (fun q : V3 => norm q = 2)).card = 6 := by decide
 
+theorem pairing_zero_edge_count : pairingZeroPairs.card = 72 := by decide
+theorem pairing_one_edge_count : pairingOnePairs.card = 72 := by decide
+theorem pairing_two_edge_count : pairingTwoPairs.card = 66 := by decide
+
 theorem qset_card : qset.card = 20 := by decide
 theorem independent_orbit_card : (orbit qIndependent).card = 12 := by decide
 theorem equal_orbit_card : (orbit qEqual).card = 4 := by decide
