@@ -1,0 +1,41 @@
+name: Agent42 - sharp one-row theorem and terminal bridge
+on:
+  push:
+    branches:
+      - ci/agent42
+    paths:
+      - '.github/workflows/agent42-one-row-terminal.yml'
+      - 'problems/davenport-c6-rank4/sims/TerminalBridge42.lean'
+      - 'problems/davenport-c6-rank4/sims/RankOneRowScalars42.lean'
+      - 'problems/davenport-c6-rank4/sims/rank_two_one_row42.cpp'
+      - 'problems/davenport-c6-rank4/sims/replay_one_row_terminal42.sh'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/davenport-c6-rank4/sims/OriginalDavenport42.lean
+            problems/davenport-c6-rank4/sims/Compression42.lean
+            problems/davenport-c6-rank4/sims/TerminalBridge42.lean
+            problems/davenport-c6-rank4/sims/RankOneRowScalars42.lean
+            problems/davenport-c6-rank4/sims/rank_two_one_row42.cpp
+            problems/davenport-c6-rank4/sims/replay_one_row_terminal42.sh
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay one-row and terminal certificates
+        run: bash problems/davenport-c6-rank4/sims/replay_one_row_terminal42.sh
