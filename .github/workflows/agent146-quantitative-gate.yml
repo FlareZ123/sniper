@@ -1,0 +1,21 @@
+name: Agent146 quantitative Gate A exact regression
+on:
+  push:
+    branches:
+      - ci/agent146
+    paths:
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/quantitative_gate146_test.py'
+      - '.github/workflows/agent146-quantitative-gate.yml'
+permissions:
+  contents: read
+jobs:
+  exact-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm exact research test blob
+        run: |
+          test "$(git hash-object 'problems/sun-rank-two-lifted-zero-sums/sims/quantitative_gate146_test.py')" = b1ff50f1581beedbbc88068fb6031069f7aa7ac5
+      - name: Run exact regression
+        run: python3 'problems/sun-rank-two-lifted-zero-sums/sims/quantitative_gate146_test.py'
