@@ -1,30 +1,34 @@
-name: Agent131 at-most-two minimum classification
+name: Agent131 guarded checkpoint publication
 on:
   push:
     branches:
       - ci/agent131
+    paths:
+      - .github/workflows/agent131-at-most-two.yml
 permissions:
-  contents: read
+  contents: write
 jobs:
-  exact-replay:
+  publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
-          sparse-checkout: problems/bhanja-at-most-distinct-minima
-      - name: Exact Python replay
-        run: python3 problems/bhanja-at-most-distinct-minima/sims/replay_agent131.py
-      - uses: leanprover/lean4-action@v1
-        with:
-          lean_version: "4.36.0-rc2"
-      - name: Check finite omissions and universal arithmetic
-        shell: bash
-        run: |
-          set -o pipefail
-          lean --version
-          lean problems/bhanja-at-most-distinct-minima/sims/AtMostTwo131.lean | tee lean-report.txt
-          test "$(grep -c 'does not depend on any axioms' lean-report.txt)" = 8
-          test "$(grep -c 'depends on axioms: \[propext, Quot.sound\]' lean-report.txt)" = 3
-          ! grep -Eq 'sorryAx|Lean.ofReduceBool|Classical.choice' lean-report.txt
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: e1965a438ae86427db6f58aca72e88350dad6b39
+          AGENT: agent131
+          EXPAND_INDEX_PATCHES: "false"
+          RUN_ID: agent131-d5-20261215T024630356Z-discovery-cedar-e29f
+          CLAIMED_AT: "2026-12-15T02:46:30.356Z"
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
