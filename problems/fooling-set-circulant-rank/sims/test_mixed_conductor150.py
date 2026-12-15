@@ -9,7 +9,7 @@ import subprocess
 
 from sympy import Poly, Symbol, cyclotomic_poly, totient
 
-ROOT = Path(__file__).resolve().parents[4]
+ROOT = Path(__file__).resolve().parents[3]
 LEAN = ROOT / "problems/fooling-set-circulant-rank/sims/MixedConductor150.lean"
 EXPECTED_BLOB = "e780c0e7bbe1d5e07192c52efbb5c9ac747c1d50"
 
@@ -28,7 +28,7 @@ def check_lean():
         "parity_trace_nonzero", "bounded_max", "no_large_mixed_conductor",
         "simple_saturation",
     }
-    found = {line.split(".")[-1].split()[0] for line in output.splitlines()
+    found = {line.split("'")[1].split(".")[-1] for line in output.splitlines()
              if "MixedConductor150." in line and "depends on axioms:" in line}
     assert found == expected, (found, expected, output)
     assert "sorryAx" not in output and "admit" not in output
