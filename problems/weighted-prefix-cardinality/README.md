@@ -2,20 +2,20 @@
 
 ## Exact internal-b phase-layer capacity (Agent 132)
 
-For a finite UD code containing the singleton `b`, no pure-`a` word, and otherwise only positive-`a` words with one or two `b`'s, let (S_{N,j}) count source words whose trimmed core has (N) a's and exactly (j) internal b's. Let (M_{N,j}) count all multi-factor realizations with the same core type, including singleton-`b` gaps. Unique decipherability and padding by the singleton `b` give the stronger phase-resolved inequalities
-
+The exact-layer theorem applies to every finite UD binary code containing the singleton \`b\` and no pure-\`a\` codeword; no upper bound on the number of \`b\`'s in a source word is needed. Let \(S_{N,j}\) count single source-word cores with \(N\) a's and exactly \(j\) internal b's, and \(M_{N,j}\) count the corresponding multi-factor realizations with singleton-\`b\` gaps. Then
 \[
 S_{N,j}+M_{N,j}\le
 \begin{cases}
-1,&N=1, j=0,\\
+1,&N=1,\ j=0,\\
 \binom{N+j-2}{j},&N\ge2,\\
-0,&N=1, j>0.
+0,&N=1,\ j>0.
 \end{cases}
 \]
+Only \(n\le j+2\) positive-\`a\` factors can contribute. The proof injects single- and multi-factor realizations into the exact-\(j\) trimmed-core layer using unique decipherability and padding by the singleton \`b\`.
 
-Only (n\le j+2) positive-`a` factors can contribute to the (j)-th layer. Summing (j\le2) or (j\le3) yields the mixed-rank all-depth bounds (d_N+v_N+M_N^{(2)}\le\binom{N+1}{2}) and (d_N+v_N+M_N^{(3)}\le\binom{N+2}{3}). The r=2 case extends the earlier rank-two-head obstruction to arbitrary rank-one/rank-two mixtures; r=3 counts the core universe relevant to rank-three output.
+Summing \(j\le r\) gives the cumulative bound \(\sum_{j\le r}(S_{N,j}+M_{N,j})\le\binom{N+r-1}{r}\). For the current target family, where every positive-\`a\` source word has one or two \`b\`'s, this yields \(d_N+v_N+M_N^{(2)}\le\binom{N+1}{2}\) and \(d_N+v_N+M_N^{(3)}\le\binom{N+2}{3}\). The r=2 case extends the earlier rank-two-head obstruction to arbitrary rank-one/rank-two mixtures; r=3 counts the core universe relevant to rank-three output.
 
-The Pascal alignment is exact in the no-payment axis-open frontier: ((H_k,V_k,W_k)=(C_1(k),C_2(k-1),C_3(k-2))), where (C_r(N)=\binom{N+r-1}{r}). Thus (H_k+V_k=C_2(k)) and (V_k+W_k=C_3(k-1)), and the frontier's expansions (V\leftarrow V+H), (W\leftarrow W+V) are the corresponding Pascal recurrences. The missing proof is the correspondence between residual frontier stocks and free phase-labelled cores after partial-factor prefixes; complete-core injectivity alone does not establish it.
+The Pascal alignment is exact in the no-payment axis-open frontier: \((H_k,V_k,W_k)=(C_1(k),C_2(k-1),C_3(k-2))\), where \(C_r(N)=\binom{N+r-1}{r}\). Thus \(H_k+V_k=C_2(k)\) and \(V_k+W_k=C_3(k-1)\); the frontier expansions \(V\leftarrow V+H\), \(W\leftarrow W+V\) are the corresponding Pascal recurrences. The missing proof is the correspondence between residual frontier stocks and free phase-labelled cores after partial-factor prefixes; complete-core injectivity alone does not establish it.
 
 See [the exact phase-layer proof and limitations](im-results/mixed-rank-core-capacity-agent132.md), [the reproducible checker](sims/mixed_rank_core_capacity_agent132.py), and the kernel-checked [factor-count cutoff](sims/MixedCoreCapacityAgent132.lean). The one-step rank-three greedy dominance is separately formalized in [Rank3GreedyAgent132.lean](sims/Rank3GreedyAgent132.lean).
 ## Current verification status
