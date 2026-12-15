@@ -84,6 +84,20 @@ Thus (1) is (|\\mathcal P_{N,J,t,r}|\\le\\Psi_{J+r}(N+t)). In particular, if (J+
 
 The file [PartialPrefixCountsAgent68.lean](../sims/PartialPrefixCountsAgent68.lean) uses only Lean's standard library and kernel-checks the prefix-uniqueness step: if two prefixes of the same binary word have equal a-count and equal b-count, then the prefixes are equal. This formalizes the cumulative-count argument used in the completion-map injection. It does **not** formalize the UD padding/core injection or the full completion-shell theorem. Checked locally with Lean 4.36.0-rc2.
 
+## Extension: retain the exterior leading-b phase
+
+The normalized theorem can be applied without discarding leading singleton-b factors. For a selected partial-prefix family, choose a completed factorization and let (e\) be the number of initial singleton-b codewords before the first positive-a codeword. Unique decipherability makes this (e\) well-defined for the chosen completion, and (0\le e\le J\). Partition the family into fixed-(e\) shells. Removing those (e\) initial factors leaves a normalized partial realization with counts ((N,J-e)\), and the same unfinished suffix counts ((t,r)\). Therefore
+[
+|\mathcal P_{N,J,t,r,e}|\le\Psi_{J-e+r}(N+t).
+]
+Summing the disjoint (e\)-shells gives the all-prefix bound
+[
+|\mathcal P_{N,J,t,r}|\le\sum_{e=0}^{J}\Psi_{J-e+r}(N+t)
+=\sum_{k=r}^{J+r}\Psi_k(N+t).
+\tag{2}
+]
+The example (C=\{b,ab,aab\}\) shows why the sum over (e\) is needed: the same trimmed core can occur in different exterior-padding phases, but the core injection is valid within each fixed-(e\) shell. When (r=0\) and (J\le3\), (2) simplifies to (\binom{N+t+J}{J}\), still cubic or lower. Positive-(r\) shells retain the higher-degree terms identified above.
+
 ## Why this is useful, and what it does not prove
 
 The existing complete-core inequality counts complete source words and complete multi-factor realizations. Equation (1) adds a controlled *unfinished last factor* without pretending that an arbitrary partial factor is itself a codeword. It is an exact shell bound, with the remaining (a)- and (b)-counts of the unfinished suffix kept visible.
