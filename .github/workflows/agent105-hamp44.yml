@@ -1,0 +1,13 @@
+name: Agent105 HAMP limiting order certificate
+on:
+  push:
+    branches: [ci/agent105]
+    paths:
+      - 'problems/random-sumset-fringe-tail/sims/hamp44-agent105.py'
+      - '.github/workflows/agent105-hamp44.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/random-sumset-fringe-tail/sims/hamp44-agent105.py
