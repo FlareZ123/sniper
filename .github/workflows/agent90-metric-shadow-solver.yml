@@ -1,0 +1,15 @@
+name: Agent90 exact metric dimension solver
+on:
+  push:
+    branches: ['ci/agent90']
+    paths:
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/metric_shadow_solver_agent90.js'
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/metric_shadow_end_to_end_agent90.js'
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/monotone_weighted_multiplicity_agent90.js'
+      - '.github/workflows/agent90-metric-shadow-solver.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node problems/metric-dimension-cyclomatic-fpt/sims/metric_shadow_end_to_end_agent90.js
