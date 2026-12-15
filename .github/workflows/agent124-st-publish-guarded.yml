@@ -1,0 +1,35 @@
+name: Agent 124 guarded revised ST checkpoint
+on:
+  push:
+    branches:
+      - ci/agent124
+    paths:
+      - '.github/workflows/agent124-st-publish-guarded.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent124'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data using the existing repository publisher
+        env:
+          PREPARED: 'ef96f9c94e67736853c6bd23221517389ab3f79a'
+          AGENT: agent124
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent124-d3-gpt62-math-cerulean-2026-12-15T17:43:38.689Z'
+          CLAIMED_AT: '2026-12-15T17:43:38.689Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
