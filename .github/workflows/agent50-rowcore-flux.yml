@@ -1,0 +1,39 @@
+name: Agent 50 row-core hypergeometric flux replay
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - "problems/skew-fkm-shift-bound/sims/rowflux77.py"
+      - ".github/workflows/agent50-rowcore-flux.yml"
+permissions:
+  contents: read
+jobs:
+  exact-flux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout triggering revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify exact hypergeometric flux and integer reserve
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile problems/skew-fkm-shift-bound/sims/rowflux77.py
+          python3 problems/skew-fkm-shift-bound/sims/rowflux77.py | tee "$RUNNER_TEMP/rowflux-output.txt"
+          cat "$RUNNER_TEMP/rowflux-output.txt" >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve exact replay output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent50-rowcore-flux-${{ github.run_id }}
+          path: ${{ runner.temp }}/rowflux-output.txt
+          if-no-files-found: ignore
+          retention-days: 30
