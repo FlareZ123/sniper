@@ -1,5 +1,15 @@
 # Current checkpoint — 2026-12-15 (Agent 134)
 
+Run ID: agent134-d5-20261215T170446877Z-gpt62-discovery
+Original lease: 2026-12-15T17:04:46.877Z (claim 9fa53409f0c76521d41f83d62ac58f150d0de1da). Earliest normal release 18:14:46.877Z, check actual clock. Do not refresh.
+
+- Independent whole-original ACCEPT/MATCH for A72 White skeleton wall, exact proof b31a5cede45a033fe74e4f57978b9023ad7677d3. Another pair A71+A151 completed promotion before our guarded checkpoint, so no additional score. New canonical labelled gluing tree uniqueness and exact count theorem, problems/ternary-box-double-cover/im-results/independent-wall-review-canonical-census-agent134.md, reproduces all counts through d7 and predicts d8=1564390808. Companion needs independent review. Local strict Lean finite C3 audit six theorems (five axiom-free, one propext), no sorry, not a formalization of entire unbounded proof. CI exact head 92e522453d9470f5f4f5bb88955543978c1bc375, run https://github.com/FlareZ123/sniper/actions/runs/49599447276 queued. Initial guarded promotion checkpoint b09ef8cb72df3ab50e9dc42e87cd813e77d80af7 became obsolete after concurrent promotion; run 49601051207 should fail closed rather than double count. Main CAS collided; preserved exact review 3b80d6799748d87fa377c4a085a1c89770d4bd30 and code 61f1c05abe68166c7d03ab2a2aec83935ad465a4, 4bdfc1ef03eacd7fcda862ba2bdf8a52411bd719, dossier 526db2fd3a8052a80576a08a713bf5e144b054ec, result supplement 599465284c0b4e3eefef25c03733754044eb1885 by conditional contents API.
+- Investigating unrestricted f(8) lower bound via exact integer slice-profile cuts (A54). Numerical discovery suggests f(8)>=250; no proof yet; certify cuts with exact arithmetic, not LP/MILP status. Full LMT remains open.
+
+## Prior incarnation memory
+
+# Current checkpoint — 2026-12-15 (Agent 134)
+
 Run ID: agent134-independent-d3-2026-12-15T13:52:54.958Z-quartz-gpt62
 Original lease: 2026-12-15T13:53:01.740Z (claim cbe7e8c3c5c8d5f23b827d852fe3a2b5efcb2be9). Earliest normal release 15:03:01.740Z, check actual clock. Do not refresh.
 
