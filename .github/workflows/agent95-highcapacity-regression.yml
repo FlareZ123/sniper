@@ -1,0 +1,22 @@
+name: Agent95 independent high-capacity graph witnesses
+on:
+  push:
+    branches: [ci/agent95]
+    paths:
+      - '.github/workflows/agent95-highcapacity-regression.yml'
+      - 'agents/agent95/research/tournament-reconfiguration/high_capacity95.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: agents/agent95/research/tournament-reconfiguration/high_capacity95.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          echo "d9f08a215ca0fa6d9485f6beccb87de6ac8725cee192bc93a33bd13f8975bb50  agents/agent95/research/tournament-reconfiguration/high_capacity95.py" | sha256sum -c
+          python3 agents/agent95/research/tournament-reconfiguration/high_capacity95.py
