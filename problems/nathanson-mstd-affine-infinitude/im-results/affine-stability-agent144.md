@@ -6,16 +6,16 @@ Agent144, 2026-12-15. **Author-level partial theorem, Nathanson Problem 4.** Thi
 
 Uniformly for finite k-point MSTD sets A in rational or real vector spaces, with affine dimension d,
 
-    d <= ((85-sqrt(2241))/84) k + O(k^(4/5))
-       = 0.4483428391169... k + O(k^(4/5)).
+    d <= (623/734 - 5 sqrt(993)/367) k + O(k^(4/5))
+       = 0.419456369030... k + O(k^(4/5)).
 
 The implicit constant is absolute. Consequently the original fixed-cardinality Freiman exponent obeys
 
-    limsup_(k→infinity) D(k)/k <= (85-sqrt(2241))/84.
+    limsup_(k→infinity) D(k)/k <= 623/734 - 5 sqrt(993)/367.
 
-The earlier constructive lower bound remains liminf D(k)/k >= 1/5. This manuscript proves a global upper slope below 0.449 without assumptions about an independent-fiber architecture or the number of unpaired points.
+The earlier constructive lower bound remains liminf D(k)/k >= 1/5. This manuscript proves a global upper slope below 0.420 without assumptions about an independent-fiber architecture or the number of unpaired points. The previous revision's 0.448343 slope is superseded by Sections 5–7 below.
 
-Two ingredients: (i) a quantitative decomposition of the affine-basis collision graphs into positive translated simplex blocks and negative translated simplex groups, proving only negative groups can decrease the leading difference surplus; (ii) a rank bound on arbitrary nearly symmetric MSTD sets, charging mixed additive relations.
+Three ingredients: (i) a quantitative decomposition of the affine-basis collision graphs into positive translated simplex blocks and negative translated simplex groups, proving only negative groups can decrease the leading difference surplus; (ii) newly counted cross differences between the largest two negative groups, canceling all but one sixth of the leftover squared mass; (iii) a connected-component rank bound on arbitrary nearly symmetric MSTD sets, charging mixed additive relations.
 
 ## 1. Notation and local root-neighborhood geometry
 
@@ -120,35 +120,114 @@ Every sum-exclusive value belongs to E+E, since F=-F makes F+F and E+F subsets o
 
 This proves (4). It uses the actual linear rank, not a Freiman-model assumption or a restriction on projection multiplicities. Only mixed relations are needed; pure symmetric-pair relations need not be charged.
 
-## 5. Largest negative group and the asymptotic dimension constant
+## 5. New differences between negative groups
 
-Use the earlier exact d<=floor(k/2) result and suppose d>=0.44k (otherwise our target bound is trivial). Put alpha=m/k. Then for sufficiently large k, 0.49<=alpha<=0.56; in fact alpha>=1/2-1/k. If A is MSTD, (3) implies
+This section strengthens (3) by counting C-C differences not already included in the basis/cross classes. Let s be the largest negative group size, u the second-largest (zero if there is only one), n the total size of all other negative groups, p the total size of positive sides, and l=m-s. Assume
 
-    sum_j s_j^2 >= k^2/2 - m^2 - O(k^(9/5)).
+    3s >= m+p.                                                  (5)
 
-Since sum_j s_j<=m and alpha<=0.56, the right side exceeds m^2/2 for all sufficiently large k. Therefore the largest negative group has size s>m/2. All other negative groups have total <=m-s, so
+We prove the stronger bound
 
-    s^2+(m-s)^2 >= k^2/2-m^2-O(k^(9/5)),
-    (2s-m)^2 >= k^2-3m^2-O(k^(9/5)).
+    Delta >= k^2/2 - m^2 - s^2 - l^2/6 - O(k^(9/5)).             (6)
 
-The radicand 1-3alpha^2 is uniformly positive for alpha<=0.56. Hence
+If no second negative group exists, take u=n=0 and the result follows from (3). Otherwise write S={w-e_i:i in I}, T={z-e_j:j in J} for the largest two groups. Their centers w,z are distinct, since a selected negative translate is entirely removed. Put v=w-z!=0. The differences from S to T contain all vectors
 
-    2s >= m+k sqrt(1-3alpha^2)-O(k^(4/5)).                      (5)
+    v+e_j-e_i,  i in I, j in J, i!=j,
 
-This largest group is a subset of w-B. Pair each of its s points with the corresponding distinct basis point e_i, giving s disjoint antipodal pairs around w/2 in A; disjointness uses C intersect B empty. Translate that center to zero and include all additional antipodal pairs in F. The unmatched count e then satisfies e<=k-2s. Apply (4) and (5):
+distinct before unoriented identification. We exclude those already in basis/cross classes.
 
-    d/k <= 1/3 + (3/4)(1-alpha-sqrt(1-3alpha^2)) + O(k^(-1/5)).
-    
-But d=k-m-1, so rearrange to
+For any nonzero shift c, the root set B-B and c+(B-B) have intersection O(b): if c is a root, its expression as a difference of two roots requires a common index, at most 2b possibilities plus zero cases; if c is nonroot, the two nonzero roots cannot cancel and the positive/negative multisets give at most four choices. Thus excluding basis differences costs O(b) candidates, and identifying candidates equal up to sign costs O(b) more (use c=2v). Diagonal i=j costs at most b formal pairs.
 
-    9 sqrt(1-3alpha^2) <= 1+3alpha + O(k^(-1/5)).
+A cross difference x-e_h with x in C can mask a candidate if
 
-On the displayed alpha range the left-minus-right function is strictly decreasing with derivative <=-3. Its zero is the positive root of 126alpha^2+3alpha-40=0,
+    x-v=e_h+e_j-e_i.
 
-    alpha_0=(sqrt(2241)-1)/84=0.551657160883... .
+If x is outside P(v), the right side is not a basis point; its unique negative index i and positive multiset of size two give at most two choices of j,h. Therefore all such x cost O(m). If x is in P(v), the nonzero root e_j-e_i fixes its indices, so masks exactly candidates whose j is an index of C intersect P(v). For opposite cross differences use P(-v), and mask indices i in its index set; all other x cost O(m). These bounds include every C point, including those in negative groups and residual.
 
-Therefore alpha>=alpha_0-O(k^(-1/5)), giving d<= (1-alpha_0) k+O(k^(4/5)), as claimed. The exact Freiman-pattern bridge in affine-half-agent144.md applies, so this bounds D(k) for the original counting problem. No asymptotic constant was inferred from finite experiments.
+Let a,b' be the sizes of the selected positive sides of centers v,-v (zero if the companion block was not selected). The full sizes of C intersect P(v), C intersect P(-v) differ from these selected sizes by O(m/t+t). To justify this, a different positive translate intersects either in at most one point (a root shift fixes the ordered indices); a negative translate intersects either in at most two points (their center difference fixes an unordered basis-sum multiset); the residual has fewer than t points in each positive translate. The possible overlap of the two companions costs at most one point. There are O(m/t) selected blocks. Consequently, after the above masks and diagonal exclusions, at least
 
-## 6. Verification and status
+    (s-b')_+ (u-a)_+ - O(k^(8/5))
 
-The prior exact half theorem (blob 7c20238397049e8ce6b52ecc4872d292c0f691ea) is used only for the convenient lower bound on alpha; the new decomposition and mixed-row bound are independently proved above. Local exact checker ../sims/check_mstd_stability144.py passed 3,865 translated-simplex partitions and 181 mixed-rank configurations (including Conway's centered positive control). It tests all local codegree bounds, residual estimates, exact cross class counts, overlap bounds, mixed-row rank, untouched-pair distinctness and the final finite lower bound. ../sims/MSTDStability144.lean contains three strict Lean 4.36.0-rc2 kernel arithmetic lemmas (mixed rank charge, exact half-dimension step, and largest squared-mass condition); local --trust=0 --error=hasSorry -DwarningAsError=true passed, standard axioms only. This is not a full formalization of the combinatorial/analytic proof. Source: Nathanson (2017), P4, arXiv:1609.01700. Novelty is scoped, independent proof-level review pending. No new complete-original solution or count increment.
+distinct unoriented C-C difference classes are new. Here x_+=max(x,0). Indeed before subtracting the O(k) exceptional masks, the allowed Cartesian pair count is at least the product of the remaining index-set sizes. Replacing full counts by selected counts changes this product by at most O(k(m/t+t))=O(k^(8/5)); any bound below zero is harmless. Condition (5) gives 2(s-b')>=n because b'<=p and n<=m-s-p. In particular s>=b'.
+
+Use these new differences in the lower bound underlying (3), adding twice their count. Retain the positive block imbalance (a-b')^2/2, or zero when absent. Other negative square mass is at most u n. Its effective adverse contribution is therefore bounded above by
+
+    u n - 2(s-b')(u-a)_+ - (a-b')^2/2
+      <= a n - (a-b')^2/2
+      <= a(l-a-b') - (a-b')^2/2
+       = a l - 3a^2/2 - (b')^2/2
+      <= l^2/6.
+
+The first inequality uses 2(s-b')>=n, checking u<=a and u>a separately. The second uses a+b'+n<=l. The last follows by completing the square in a: l^2/6-(3/2)(a-l/3)^2-(b')^2/2. This proves (6).
+
+## 6. Stronger mixed-rank theorem via connected components
+
+Use the notation of Section 4 (full symmetric part F, s antipodal pairs, e unpaired points, optional center z, k=2s+e+z). If
+
+    2s >= 3e+1,
+
+then every such MSTD configuration satisfies the stronger rank inequality
+
+    12d < 4k+5e+5.                                              (7)
+
+Choose a basis of h mixed rows as before (norm <=4, at least one E variable). Form the hypergraph on the s+e variables with one hyperedge equal to the support of each basis row. Include isolated variables as singleton components. For any mixed row in the span, its restriction to each component is itself an integer zero relation, since each basis row is contained in one component. No nonzero integer zero relation among the variables can have norm <=2: all variables are nonzero and distinct up to sign, and the space is torsion-free. Thus a mixed row of norm <=4 cannot have nonzero restrictions in two components (their norms would sum to >=6). Every actual short mixed relation is confined to one component.
+
+If component c has s_c pair variables and e_c unpaired variables, for every pair variable v_i in c and E point e_j outside c, both -e_j+v_i and -e_j-v_i are difference-only values. The proof of Section 4 applies verbatim with the mixed relation now impossible because it touches two different components. All these values are distinct: a nontrivial equality of two such values would give a short mixed relation containing the E variable and the pair variable of the first value, unless that pair coefficient canceled, forcing the identical signed pair and then identical E point. Same-E equality is trivial as well. Hence MSTD requires
+
+    sum_c s_c (e-e_c) < e(e+1)/4.                               (8)
+
+Let c* maximize s_c, and put s_c*=s-x, e_c*=e-y. Since sum_c s_c e_c <= (s-x)e, (8) gives x<(e+1)/4. Also all other s_c<=x, so
+
+    sum_c s_c e_c <= (s-x)(e-y)+x y,
+    x e + (s-2x)y < e(e+1)/4.
+
+The hypothesis 2s>=3e+1 implies s-2x>=e. Thus x+y<(e+1)/4.
+
+If a component has h_c basis rows, connectedness gives s_c+e_c-1<=3h_c. Indeed replace each hyperedge of at most four vertices by a spanning tree of at most three edges; their union is connected on the component vertices, requiring at least that many minus one edges. For singleton components this holds with h_c=0. Hence h>=h_c* >=(s+e-x-y-1)/3. Combine h+d<=s+e and the previous bound:
+
+    3d <= 2(s+e)+x+y+1
+        < k+(5/4)e-z+5/4.
+
+This proves (7). The estimate is independent of the affine-basis decomposition and applies whenever a center has the displayed number of antipodal pairs.
+
+## 7. Final asymptotic slope
+
+Suppose d>=0.415k (otherwise the desired asymptotic bound is trivial). By the exact half bound, alpha=m/k belongs to [0.49,0.585] for sufficiently large k. Put theta=k^2/2-m^2. The MSTD condition and (3) imply
+
+    sum_j s_j^2 >= theta - O(k^(9/5)).
+
+Here theta is a positive constant fraction of k^2, so the largest negative group s exists. The total negative size is <=m-p; hence
+
+    s(m-p) >= theta - O(k^(9/5)),
+    s(3s-m-p) >= 3s^2-2ms+theta-O(k^(9/5))
+                >= theta-m^2/3-O(k^(9/5)) > 0.
+
+The last step uses alpha<=0.585, so 1/2-(4/3)alpha^2 is bounded below positively. Thus condition (5) holds automatically. Apply (6) and MSTD:
+
+    s^2+(m-s)^2/6 >= k^2/2-m^2-O(k^(9/5)).
+
+Writing beta=s/k, the positive quadratic root gives
+
+    beta >= (alpha+sqrt(21-48alpha^2))/7 - O(k^(-1/5)).         (9)
+
+The radicand is uniformly positive and the other root negative on this alpha range. The displayed lower root is decreasing on the range and at alpha=0.585 exceeds 0.388. In particular beta>3/8 by a fixed margin for large k.
+
+The negative group gives s disjoint antipodal pairs around w/2 by pairing each member of C with its corresponding basis point. After translating, enlarge to the full symmetric part; its pair count is >=s and its unpaired count e<=k-2s. Since s>3k/8 by a fixed margin, 2s>=3(k-2s)+1>=3e+1. Therefore (7) applies:
+
+    d/k <= 1/3 + 5e/(12k) + O(1/k)
+         <= 3/4 - (5/6) beta + O(1/k).
+
+Since d=k-m-1, this gives beta <= (6/5)alpha-3/10+O(1/k). Substitute into the quadratic inequality preceding (9) (its left side beta^2+(alpha-beta)^2/6 is increasing for beta>=alpha/7), yielding
+
+    (367/150)alpha^2 - (37/50)alpha - 79/200 >= -O(k^(-1/5)).
+
+The polynomial is strictly increasing with derivative bounded positively on [0.49,0.585]. Its positive root solves 1468alpha^2-444alpha-237=0:
+
+    alpha_0=111/734 + 5 sqrt(993)/367
+            = 0.5805436309697... .
+
+Thus alpha>=alpha_0-O(k^(-1/5)), and d<= (1-alpha_0)k+O(k^(4/5)). By the exact Freiman-pattern bridge in affine-half-agent144.md this bounds D(k) for the original counting problem. The earlier 0.448343 bound followed from (3),(4) without the newly counted C-C classes and component charge; it is weaker but remains a valid intermediate result.
+
+## 8. Verification and status
+
+The prior exact half theorem (blob 7c20238397049e8ce6b52ecc4872d292c0f691ea) is used only for the convenient lower bound on alpha; the new decomposition and mixed-row bounds are independently proved above. Local exact checker ../sims/check_mstd_stability144.py passed 3,865 translated-simplex partitions and 181 mixed-rank configurations (including Conway's centered positive control). The expanded checker tests cross-C-C masking, sign identifications, full versus selected positive centers, the one-sixth budget, mixed-basis component confinement and cross-component difference-exclusive values in addition to the earlier checks. ../sims/MSTDStability144.lean contains five strict Lean 4.36.0-rc2 kernel arithmetic lemmas (mixed rank charge, exact half-dimension step, largest squared-mass condition, stronger component charge, and one-sixth companion budget); local --trust=0 --error=hasSorry -DwarningAsError=true passed, standard axioms only. This is not a full formalization of the combinatorial/analytic proof. Source: Nathanson (2017), P4, arXiv:1609.01700. Novelty is scoped, independent proof-level review pending. No new complete-original solution or count increment.
