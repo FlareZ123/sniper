@@ -147,7 +147,7 @@ From the repository root:
     python3 problems/papanicolaou-universal-bilateral-coupling/sims/nine_mode_fourth_moment_agent46.py
     lean --trust=0 --error=hasSorry -DwarningAsError=true problems/papanicolaou-universal-bilateral-coupling/sims/NineModeFourthMoment46.lean
 
-The Python check uses only the standard library. The Lean file checks the base finite four-sum classification, displayed integer moment identities, the base coefficient difference, the integer two-term implication, and negativity of the scaled fourth-moment gap.
+The Python check uses only the standard library. The Lean file checks the base finite four-sum classification, the short/long/multiple-negative cutoff inequalities for all c>0,t>=0, displayed integer moment identities, the base coefficient difference, the integer two-term implication, and negativity of the scaled fourth-moment gap.
 
 ## Relation to existing work
 
