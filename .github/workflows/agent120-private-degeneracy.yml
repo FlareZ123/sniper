@@ -1,0 +1,42 @@
+name: Agent120 private-neighbor degeneracy
+on:
+  push:
+    branches: [ci/agent120]
+    paths:
+      - 'problems/finite-induced-saturation-flip/sims/PrivateDegeneracy120.lean'
+      - 'problems/finite-induced-saturation-flip/sims/private_degeneracy120.py'
+      - '.github/workflows/agent120-private-degeneracy.yml'
+      - '.github/actions/setup-pinned-lean/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/finite-induced-saturation-flip/sims/PrivateDegeneracy120.lean
+            problems/finite-induced-saturation-flip/sims/private_degeneracy120.py
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Confirm exact sources
+        shell: bash
+        run: |
+          test "$(git hash-object 'problems/finite-induced-saturation-flip/sims/PrivateDegeneracy120.lean')" = 4d57dfbe2003d38549d96f37a9bab8e3d2a05a38
+          test "$(git hash-object 'problems/finite-induced-saturation-flip/sims/private_degeneracy120.py')" = 342e83a68e9e286e9f6334e20b8130bd1b124b4f
+      - name: Exhaustive small graph diagnostics
+        run: python3 'problems/finite-induced-saturation-flip/sims/private_degeneracy120.py'
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Elaborate and independently replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --version
+          cp 'problems/finite-induced-saturation-flip/sims/PrivateDegeneracy120.lean' /tmp/PrivateDegeneracy120.lean
+          cd /tmp
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o PrivateDegeneracy120.olean PrivateDegeneracy120.lean | tee axioms.txt
+          test "$(grep -c 'depends on axioms:' axioms.txt)" = 3
+          if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' axioms.txt; then exit 1; fi
+          LEAN_PATH=/tmp leanchecker --verbose PrivateDegeneracy120
