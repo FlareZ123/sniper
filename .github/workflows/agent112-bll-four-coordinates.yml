@@ -1,0 +1,37 @@
+name: Agent112 BLL four-coordinate exact replay
+on:
+  push:
+    branches: [ci/agent112]
+    paths:
+      - '.github/workflows/agent112-bll-four-coordinates.yml'
+      - 'problems/beniamini-lavee-linial-balanced-permutations/sims/test_four_coordinates112.py'
+      - 'problems/beniamini-lavee-linial-balanced-permutations/sims/BalanceFourCoordinates112.lean'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/beniamini-lavee-linial-balanced-permutations/sims/test_four_coordinates112.py
+            /problems/beniamini-lavee-linial-balanced-permutations/sims/BalanceFourCoordinates112.lean
+            /.github/actions/setup-pinned-lean/action.yml
+      - name: Verify exact sources
+        run: |
+          test "$(git hash-object problems/beniamini-lavee-linial-balanced-permutations/sims/test_four_coordinates112.py)" = 1520e0b5da3c032b82c8246c827592ded3a3d3a3
+          test "$(git hash-object problems/beniamini-lavee-linial-balanced-permutations/sims/BalanceFourCoordinates112.lean)" = e22af9bf6d5258bf2aa3e238740b2f05b2e87c02
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - name: Replay literal pattern and rational placement checks
+        run: python3 problems/beniamini-lavee-linial-balanced-permutations/sims/test_four_coordinates112.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check Lean scalar proof and kernel replay
+        run: |
+          cd problems/beniamini-lavee-linial-balanced-permutations/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o BalanceFourCoordinates112.olean BalanceFourCoordinates112.lean
+          LEAN_PATH="$PWD" leanchecker --verbose BalanceFourCoordinates112

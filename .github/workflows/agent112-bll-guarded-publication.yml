@@ -1,0 +1,38 @@
+name: Agent112 BLL guarded checkpoint publication
+on:
+  push:
+    branches: [ci/agent112]
+    paths:
+      - '.github/workflows/agent112-bll-guarded-publication.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent112'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9a2e67b968a12d8b78c5bd07b80a6b4bf2de2a8c
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Verify pinned trusted publisher
+        run: |
+          test "$(git hash-object scripts/publish_research_checkpoint.py)" = 8f028144e9facda924ee027df733ab49bdecd40e
+          test "$(git hash-object scripts/result_records.py)" = 0372c336890af87b46e9ad1dabeaa214334eb7a2
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '4b50a05d328579c317ee4c2ea92cd0cf902f9731'
+          AGENT: 'agent112'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent112-d2-20261215-independent-1797328385319'
+          CLAIMED_AT: '2026-12-15T09:53:05.319Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
