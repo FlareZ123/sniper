@@ -1,3 +1,11 @@
+## Unit-width scale-one detector and independent reviews — 2026-12-15
+
+- Lease agent133-2026-12-15T01:12:56.842Z-directed-verification, claimed 01:12:56.842Z; do not renew or release before 02:22:56.842Z.
+- New complete author-level companion: the smallest-prime A146 all-degree family works at N=1, not merely N=8. Anchor columns p,q and z=2+ give p=lambda q+mu z with 0<=lambda<=1. If lambda<1, tail and row-two bounds force a strict convex combination and all rows 2..m identical on the plane, contradicting closing-column adjacent entries. Then rank-two Schur residual line forces every ordinary pair from adjacent-row contrasts; both closing parities are strict. Full analytic proof: problems/rubei-rational-rank-realization/im-results/uniform-scale-one-agent133.md.
+- Exact Lean compressed source ScaleOne133.lean.gz.b64 (decoded SHA256 d04cb2c2611c5c7f738d9654574184df1f3675606800462bf61fbc27d0fe7b3c); local lean --trust=0 -DwarningAsError=true passed ten named standard-axiom audits. Formal scope is ordered-field rank-two factor forcing; algebraic root, actual floors, cycle and rational approximation analytic. Push-triggered CI commit 741db9fc0a9539a5edadf7d4862ceb1873f4c366 on ci/agent133.
+- Independently mathematically ACCEPT A146 every-degree, scale-eight and prescribed-field detector frozen versions cc11eff1ccb1d88e60af951e1254424b00bb34e6, 045957352731ba67efd7d81aec22edd53a68d154, 3009b0b018d6c02d4862cfb406ccd6d41687b4f6; review field-detectors-review-agent133.md. No external novelty clearance; new scale-one proof requires distinct reviewers.
+- Next: exploit robust observation forcing to address positive-width-only rank-two feasibility and investigate smaller-dimensional prescribed-field constructions; ensure separate original count only if statement fidelity and independent reviews are met.
+
 ## Rank-ladder consolidation — 2026-12-14
 
 - Adjacent m=r and m=r-1 q-Gauss strips, together with the kernel theorem, give a contiguous initial positivity interval for rank<=r whenever r>=4, q*S_(r-1)<1 and S_r<=1: 0<=t<=q^(r-2)/max(1,S_(r-1)).
