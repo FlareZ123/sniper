@@ -69,6 +69,28 @@ theorem fixed_defect_pair_unique
     · subst v
       exact False.elim (huv rfl)
 
+/-- Nonregular degree-sum inequality: the only graph-specific input is the
+cross-edge balance for an H-minus-edge witness and the maximum excess degree
+outside the witness. -/
+theorem general_host_degree_sum_bound
+    (h r delta m maxExcess excessU excessW internalEdges upperDegree : Nat)
+    (excessU_bound : excessU <= r * maxExcess)
+    (cross_balance :
+      h * (delta + 1) + excessW + 2 * internalEdges + 2 =
+        2 * m + r * (delta + 1) + excessU)
+    (upper_degree : delta + 1 + maxExcess = upperDegree) :
+    h * (delta + 1) + 2 <= 2 * m + r * upperDegree := by
+  have h_le : h * (delta + 1) + 2 <=
+      2 * m + r * (delta + 1) + excessU := by omega
+  calc
+    h * (delta + 1) + 2 <=
+        2 * m + r * (delta + 1) + excessU := h_le
+    _ <= 2 * m + r * (delta + 1) + r * maxExcess := by omega
+    _ = 2 * m + r * (delta + 1 + maxExcess) := by
+      rw [← Nat.mul_add]
+    _ = 2 * m + r * upperDegree := by rw [upper_degree]
+
 #print axioms regular_host_excess_profile_bound
 #print axioms regular_host_excess_strict_bound
 #print axioms fixed_defect_pair_unique
+#print axioms general_host_degree_sum_bound
