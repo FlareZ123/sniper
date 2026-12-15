@@ -1,0 +1,48 @@
+name: Agent101 sharp all-rank collision theorem
+on:
+  push:
+    branches: [ci/agent101]
+    paths:
+      - '.github/workflows/agent101-hamp-sharp.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/random-sumset-fringe-tail/sims/hamp-sharp-agent101.tar.gz.b64'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/random-sumset-fringe-tail/sims/hamp-sharp-agent101.tar.gz.b64
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Replay literal difference theorem and independent exact tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$PWD/problems/random-sumset-fringe-tail/sims/hamp-sharp-agent101.tar.gz.b64"
+          test "$(git hash-object "$archive")" = 77acc0520c817b5b28f4c5c29f3ca66eb5416599
+          mkdir -p "$RUNNER_TEMP/hamp-sharp"
+          cd "$RUNNER_TEMP/hamp-sharp"
+          base64 -d "$archive" | tar -xz
+          test "$(git hash-object HampSharp101.lean)" = b5ccc29cae84946c3b83447b1a783a5f65bb7cf2
+          test "$(git hash-object hamp_sharp101.py)" = f08b811d649ff49daae15e8a55dc2b296b247716
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o HampSharp101.olean HampSharp101.lean | tee lean.log
+          LEAN_PATH="$PWD" leanchecker --verbose HampSharp101
+          python3 - <<'PY'
+          import re
+          seen=[x for x in open('lean.log').read().splitlines() if 'depends on axioms:' in x or 'does not depend on any axioms' in x]
+          assert len(seen)==21
+          assert any('HampSharp101.collision_loss_le' in x for x in seen)
+          assert any('HampSharp101.literal_distinct_lower_bound' in x for x in seen)
+          for line in seen:
+              if 'depends on axioms:' in line:
+                  axioms=re.findall(r'[^,\[\] ]+',line.split('depends on axioms:',1)[1])
+                  assert set(axioms)<={'propext','Classical.choice','Quot.sound'},line
+          PY
+          python3 hamp_sharp101.py --universe 13 --max-q 12
