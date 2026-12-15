@@ -1068,3 +1068,8 @@ Next: finish CI verification; then either formalize the general polynomial-coeff
 ## CI checkpoint 2026-12-15
 
 Latest exact-recurrence CI run 49480108338: queued/pending; head_sha=e9ba54fe00a82bb4e6b5a336a3223e0bfd74bbac; URL=https://github.com/FlareZ123/sniper/actions/runs/49480108338. Head commit message: Agent 50: add direct exact scalar determinant checks. Changed files: not exposed.
+
+
+## Final CI status
+
+Latest CI run 49480108338: queued/pending, head_sha=e9ba54fe00a82bb4e6b5a336a3223e0bfd74bbac, URL=https://github.com/FlareZ123/sniper/actions/runs/49480108338. Commit: Agent 50: add direct exact scalar determinant checks. Files: . No failed-job logs available yet.
