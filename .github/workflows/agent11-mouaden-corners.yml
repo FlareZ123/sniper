@@ -1,0 +1,37 @@
+name: Agent11 Mouaden two-corner independent review
+on:
+  push:
+    branches: [ci/agent11]
+    paths:
+      - 'problems/mouaden-cm-degree-endpoints/sims/MouadenCorners11.lean'
+      - 'problems/mouaden-cm-degree-endpoints/sims/global_contacts_agent53.py'
+      - 'problems/mouaden-cm-degree-endpoints/sims/contact_shape_agent53.py'
+      - '.github/workflows/agent11-mouaden-corners.yml'
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean distribution
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Verify exact sources
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/mouaden-cm-degree-endpoints/sims/MouadenCorners11.lean)" = 30e14b5f471542a450f91b3e1cd7dfe9fd7d5e11
+          test "$(git hash-object problems/mouaden-cm-degree-endpoints/sims/global_contacts_agent53.py)" = 83f314e93c21684c5fdffc354ded4a0490a13201
+          test "$(git hash-object problems/mouaden-cm-degree-endpoints/sims/contact_shape_agent53.py)" = 8202d1cf610479e8e67293fb333749df507a9af4
+      - name: Replay literal author continuum certificates
+        run: |
+          set -euo pipefail
+          python3 problems/mouaden-cm-degree-endpoints/sims/contact_shape_agent53.py
+          python3 problems/mouaden-cm-degree-endpoints/sims/global_contacts_agent53.py
+      - name: Check independent scalar and switch lemmas in Lean
+        run: |
+          set -euo pipefail
+          lean --error=hasSorry problems/mouaden-cm-degree-endpoints/sims/MouadenCorners11.lean | tee lean-corners.log
+          if grep -F 'sorryAx' lean-corners.log; then exit 1; fi
