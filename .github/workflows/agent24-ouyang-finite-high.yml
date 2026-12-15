@@ -1,0 +1,35 @@
+name: Agent24 Ouyang n15 finite high primes
+on:
+  push:
+    branches: [ci/agent24]
+    paths:
+      - '.github/workflows/agent24-ouyang-finite-high.yml'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/runs24-high.cpp'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/gapfilter24.hpp'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/make_threshold24m.py'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/replay24-high.py'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/expected-runs24-high.csv'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test "$(git hash-object histdual.cpp)" = 3ced0d39059fa4d52144526dcf0883d7322b91d5
+          python3 make_threshold24m.py
+          g++ -O3 -march=native -std=c++17 -DSIZE=15 histthreshold24m.cpp -o histthreshold24m
+          g++ -O3 -march=native -std=c++17 runs24-high.cpp -o runs24-high
+      - run: |
+          ./histthreshold24m 113 113 21 23 16 16 > scalar.csv
+          diff -u expected-threshold24-p113-m16.csv scalar.csv
+          cat scalar.csv
+      - run: |
+          python3 replay24-high.py > actual.csv
+          diff -u expected-runs24-high.csv actual.csv
+          cat actual.csv
