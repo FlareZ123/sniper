@@ -1,0 +1,41 @@
+name: Agent 110 exact Nathanson P6 quotient census
+on:
+  push:
+    branches:
+      - ci/agent110
+    paths:
+      - '.github/workflows/agent110-nathanson-p6.yml'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/Agent110MSTDFlat.cpp.gz'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/Agent110MSTDExact.cpp.gz'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nathanson-mstd-affine-infinitude/sims/Agent110MSTDFlat.cpp.gz
+            problems/nathanson-mstd-affine-infinitude/sims/Agent110MSTDExact.cpp.gz
+          sparse-checkout-cone-mode: false
+      - name: Verify exact sources and compile
+        run: |
+          set -euxo pipefail
+          gzip -dc problems/nathanson-mstd-affine-infinitude/sims/Agent110MSTDFlat.cpp.gz > /tmp/flat.cpp
+          gzip -dc problems/nathanson-mstd-affine-infinitude/sims/Agent110MSTDExact.cpp.gz > /tmp/exact.cpp
+          echo '486fac60a883e5b10fcb0efcc34185f9a89410e17802a5a368ea5bbb6981424d  /tmp/flat.cpp' | sha256sum -c
+          echo '7d95622329f4c0bcb67a2822af4db3565627c97c41b076270813fb17341078b9  /tmp/exact.cpp' | sha256sum -c
+          g++ -std=c++17 -O3 /tmp/flat.cpp -o /tmp/flat
+          g++ -std=c++17 -O3 /tmp/exact.cpp -o /tmp/exact
+      - name: Complete two distinct enumerations
+        run: |
+          set -euxo pipefail
+          /tmp/flat 0 14 2>&1 | tee /tmp/flat.log
+          /tmp/exact 0 14 2>&1 | tee /tmp/exact.log
+          test "$(grep -c '^DONE root=' /tmp/flat.log)" = 14
+          test "$(grep -c '^DONE root=' /tmp/exact.log)" = 14
+          grep -F 'root=13 nodes: 0 1177221 12972 49 2 tested=4916332 pruned=33575312' /tmp/flat.log
+          grep -F 'root=13 nodes: 0 1177221 12972 49 2 checked=4916332 pruned=33575312' /tmp/exact.log
+          echo 'PASS: both complete exact rank-truncated censuses'
