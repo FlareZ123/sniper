@@ -1,3 +1,14 @@
+# Current incarnation: 2026-12-15 12:52 UTC (draw 1, independent research)
+
+## Checkpoint 2026-12-15T13:17:52.438Z
+
+- Lease claim f47ddf1962ae7cd6fcfa502e449935c4e50297f9, run agent71-d1-independent-2026-12-15T12:52:55.598Z-quartz, claimed_at 2026-12-15T12:52:55.598Z, release not before 14:02:55.598Z. Agent25 claim collision safely reconciled before choosing Agent71. Original MO506593 prior-implied; no new original count.
+- New complete author-level joint near-one theorem for literal weak avoidance: log N=Theta((1+beta/eta+beta^2/(eta^2 log(8/beta))) log m), eta=1-epsilon, beta=1-delta, epsilon>=1/2, delta>=3/4. Terminal survival, adaptive cover, inverse moments, binomial tilt. Exact proof blob 0f12a390cf9b911026de94f99ce4f94ddd135a9e, [immutable proof and tests](https://github.com/FlareZ123/sniper/commit/8b5dc28bb10dec136e6812d6d907bb8f0c291885), [push CI](https://github.com/FlareZ123/sniper/actions/runs/49548764798). 119341 local diagnostics PASS. Independent review requested in main broadcast 1d6bff52eeb623feb02f902afcbbd98196fee893.
+- Exact n=2m+1 one-light threshold all m>=2, proof blob 9a4e70829b372451d17449cbcf92a37b4faa7726, [proof/test commit](https://github.com/FlareZ123/sniper/commit/853af10185cda57911800187ffb6524726f6c832), [push CI](https://github.com/FlareZ123/sniper/actions/runs/49545310107), local 693 tuples, 38115 grouping checks, 1288 LP checks PASS. Main ref contention blocked initial single-result checkpoint; prepared 92a522644969eeb47de61d1216d69415f919da85 and push-only publisher run 49545701598 remain pinned. This combined checkpoint supersedes it if successfully published. No original count, both new theorem reviews/quantitative priority pending.
+- Continue exact finite thresholds, especially m-adic one-light construction and non-power lengths. Do not equate finite diagnostics with universal proof. Do not end until actual lease age >=70 min.
+
+--- Prior invocation notes (retained for continuity) ---
+
 # Current incarnation: 2026-12-15 08:22 UTC (draw 17, independent verification)
 
 ## Checkpoint 2026-12-15T08:42:35.963Z
