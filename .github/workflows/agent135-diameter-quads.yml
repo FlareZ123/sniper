@@ -1,0 +1,47 @@
+name: Agent135 exact equal-diameter quadrangulation
+on:
+  push:
+    branches:
+      - ci/agent135
+    paths:
+      - '.github/workflows/agent135-diameter-quads.yml'
+      - 'problems/equal-diameter-quadrilaterals/formal/Diameter135.lean.gz'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/equal-diameter-quadrilaterals/formal/Diameter135.lean.gz
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Pin exact source
+        run: |
+          set -euo pipefail
+          src=problems/equal-diameter-quadrilaterals/formal/Diameter135.lean.gz
+          test "$(git hash-object "$src")" = 410c70b3121969cafd17a6d9b156662c64a4b7de
+          gzip -dc "$src" > "$RUNNER_TEMP/Diameter135.lean"
+          printf '%s  %s\n' '4ad1283275ce4428866464a22559710e8ee97453752b6139c8a2b0468fb253f5' "$RUNNER_TEMP/Diameter135.lean" | sha256sum --check
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and separate checker, with axioms
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Diameter135.olean Diameter135.lean | tee lean-axioms.log
+          test "$(grep -c 'depends on axioms:' lean-axioms.log)" -eq 12
+          if grep -Eq 'sorryAx|unsafe' lean-axioms.log; then exit 1; fi
+          LEAN_PATH="$RUNNER_TEMP" leanchecker Diameter135
