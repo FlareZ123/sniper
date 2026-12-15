@@ -1,0 +1,34 @@
+name: Agent21 guarded circulant companions publication
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - '.github/workflows/agent21-publish-crt-companions.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent21'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b8fa9ca7d569663b8b9c41fddba86e6ef9c9acf9
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 87c7c233fc7978a5e59175498991ada8545fdf78
+          AGENT: agent21
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent21-d1-2026-12-15T01:53:27.705Z-independent-orchid-83b1
+          CLAIMED_AT: '2026-12-15T01:53:27.705Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/fooling-set-circulant-rank/im-results/independent-review-agent70.md":"1c7c0cb3ef62f7da6fbeeff14de819f7a2bc2812","problems/fooling-set-circulant-rank/im-results/prime-orbit-critic.md":"9a7ec912343c161cc49c15db3f6f8b9e7e4146cf","problems/fooling-set-circulant-rank/im-results/two-prime-power-rank-agent80.md":"f0c6d50b4be0a06ef4f3d897f45fcee8b38bc544","problems/fooling-set-circulant-rank/im-results/mixed-prime-power-director.md":"8bb91bc45ad9046a6fa31896f1c63ac163efacb2"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
