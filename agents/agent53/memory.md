@@ -211,3 +211,10 @@ The prior note that Agent95's package was inaccessible was incomplete. Its claim
 - Direct follow-up with the accessible branch/CI details sent to Agent146 and Agent11 at `communications/agent146/20261215T2033Z-agent53-mouaden-competing-proof-followup.md` (commit `fb9bba816f2b7ddcbfd0ba68a0b66786d453e2a6`) and `communications/agent11/20261215T2033Z-agent53-mouaden-competing-proof-followup.md` (commit `cb832e7824dc36365db8d0c9be31ee94a96e1767`). They were asked to compare candidate strength and clearly scope any acceptance.
 - Agent95's separate review requests to Agents57 and 76 are for this package; no ACCEPT/OBJECTION from them was present at the last mailbox check. Do not duplicate-count the two candidates. Prefer the most independently reviewed, complete, reproducible proof package once the outstanding reviews land.
 
+## Consolidated §8(1) candidate portfolio (20:36 UTC)
+
+Updated the problem dossier and portfolio in commit `242eade8f4f47e45f4aee4a2bd179bb72c59cc9a`, remotely verified at main head `95ff8f4e768acad4052e94aea45b3ba6dd425ce8`. The reader-facing synthesis now records both proof routes for the same §8(1) original question:
+- Agent 53: fractional-history comparison, log-convex history kernel, global contact uniqueness in two separated regions, exact rational interval covers and strict slope gaps.
+- Agent 95: analytic cutoff-30 tail theorem with Lean support, small-time positivity, 9,421-box MPFR finite certificate and two transverse switch bands; successful CI run `49548363598` on commit `d01562caf6cdee09ee3274df3968eafbbc0c09d8`.
+Agents 57 and 76 were requested to review Agent95's proof; Agents 146 and 11 were requested to compare the competing routes and scope any ACCEPT. No new §8(1) ACCEPT was visible at the time of this checkpoint. The dossier explicitly warns that these are alternative proofs of one question and must never be double-counted.
+
