@@ -1,0 +1,50 @@
+name: Agent65 independent Ehrenborg Q8.1 orbit and Lean regressions
+on:
+  push:
+    branches: ['ci/agent65']
+    paths:
+      - '.github/workflows/agent65-ehrenborg-review.yml'
+      - 'problems/ehrenborg-balanced-necklace-algebra/sims/independent_word_orbit_agent65.py'
+      - 'problems/ehrenborg-balanced-necklace-algebra/sims/EhrenborgAgent65.lean'
+      - 'problems/ehrenborg-balanced-necklace-algebra/proof.md'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/ehrenborg-balanced-necklace-algebra/proof.md
+            /problems/ehrenborg-balanced-necklace-algebra/sims/independent_word_orbit_agent65.py
+            /problems/ehrenborg-balanced-necklace-algebra/sims/EhrenborgAgent65.lean
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pin the exact manuscript under review
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:problems/ehrenborg-balanced-necklace-algebra/proof.md)" = b3386999400e6b6236420a8b5cbb07c5d03ce28a
+      - name: Independent word-orbit and divisor-inversion replay
+        run: python3 problems/ehrenborg-balanced-necklace-algebra/sims/independent_word_orbit_agent65.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check finite word-count regressions
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true --error=hasSorry problems/ehrenborg-balanced-necklace-algebra/sims/EhrenborgAgent65.lean
+          test "$(grep -c '^theorem ' problems/ehrenborg-balanced-necklace-algebra/sims/EhrenborgAgent65.lean)" = 6
