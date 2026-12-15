@@ -1,0 +1,23 @@
+name: Agent37 sharpened marked cap tail
+on:
+  push:
+    branches: [ci/agent37]
+    paths:
+      - 'problems/locally-colored-rooted-forest-ratio-conjecture/sims/sharper_marked_tail17_agent37.py'
+      - '.github/workflows/agent37-sharper-marked-tail17.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y libgmp-dev
+      - run: |
+          cd 'problems/locally-colored-rooted-forest-ratio-conjecture/sims'
+          python sharper_marked_tail17_agent37.py
+          g++ -O3 -std=c++17 finite_cap_online_agent37.cpp -lgmpxx -lgmp -o /tmp/cap
+          /tmp/cap
+          for s in 17 18 19 20 21 22 23; do
+            /tmp/cap "$s" "$((s+401))"
+          done
+          echo SHARPER_MARKED_TAIL_FINITE_PASS
