@@ -29,3 +29,5 @@ jobs:
         run: lean problems/rectangular-sandpile-contact-depth/im-results/lucas_integer_trace_certificates_agent27.lean
       - name: Check Lean canonical depth-three certificates
         run: lean problems/rectangular-sandpile-contact-depth/im-results/canonical_depths_agent27.lean
+      - name: Check Lean torus contact factorization
+        run: lean problems/rectangular-sandpile-contact-depth/im-results/linear_torus_reduction_agent27.lean
