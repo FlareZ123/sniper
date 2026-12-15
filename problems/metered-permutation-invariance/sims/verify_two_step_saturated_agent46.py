@@ -3,7 +3,7 @@
 from fractions import Fraction as F
 from math import comb, perm
 import argparse,re
-CAP=429473792; Q=13107
+Q=3855; E=15; CAP=(2*Q-1)<<E
 
 def choose(n,k):return comb(n,k) if 0<=k<=n else 0
 def falling(n,k):return perm(n,k) if 0<=k<=n else 0
@@ -23,7 +23,7 @@ def census(n,p,L,K,O,B,QLOW):
 
 def ongrid(x):
     x=abs(x)
-    return any(x%(1<<e)==0 and Q<=x//(1<<e)<2*Q for e in range(10,15))
+    return 0<x<Q or any(x%(1<<e)==0 and Q<=x//(1<<e)<2*Q for e in range(E+1))
 
 def read(path):
     with open(path) as f:

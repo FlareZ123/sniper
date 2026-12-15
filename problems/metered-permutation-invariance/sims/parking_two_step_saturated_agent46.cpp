@@ -21,11 +21,13 @@
 #include <omp.h>
 using namespace std;
 using V=int16_t;using I=int64_t;using W=__int128_t;using C=uint64_t;
-constexpr int J=19,Q=13107,BS=10,CAP=(2*Q-1)<<(BS+4),SENT=32767,MAXP=J*J;
+constexpr int J=19,Q=3855,E=15,CAP=(2*Q-1)<<E,SENT=32767,MAXP=J*J;
 int n,t,L,G,K,O,sgn,H,B,QLOW,divi;uint64_t magic,offset;
 int pc(unsigned m){return __builtin_popcount(m);}int largest(unsigned m){assert(m);return 31-__builtin_clz(m);}
-inline V encode(int x){assert(sgn*x>0&&abs(x)<=CAP);unsigned m=abs(x);assert(m>=unsigned(Q<<BS));int e=0;while(e<4&&m>=unsigned(Q<<(BS+e+1)))e++;unsigned step=1u<<(BS+e),a=(m+(sgn<0?step-1:0))>>(BS+e),c=e*Q+a-Q;assert(c<=65534);return V(sgn>0?int(c)-32768:32766-int(c));}
-inline int decode(V v){assert(v!=SENT);unsigned c=sgn>0?unsigned(int(v)+32768):unsigned(32766-int(v));assert(c<=65534);return sgn*int((Q+c%Q)<<(BS+c/Q));}
+// All positive integer magnitudes are supported, including exact subnormals.
+// A positive input rounds down; a negative input rounds down via magnitude ceiling.
+inline V encode(int x){assert(sgn*x>0&&abs(x)<=CAP);unsigned m=abs(x),c;if(m<Q)c=m-1;else{int e=0;while(e<E&&m>=unsigned(Q<<(e+1)))e++;unsigned step=1u<<e,a=(m+(sgn<0?step-1:0))>>e;c=(Q-1)+e*Q+a-Q;}assert(c<=unsigned((E+2)*Q-2));return V(sgn>0?int(c)-32768:32766-int(c));}
+inline int decode(V v){assert(v!=SENT);unsigned c=sgn>0?unsigned(int(v)+32768):unsigned(32766-int(v));assert(c<=unsigned((E+2)*Q-2));if(c<Q-1)return sgn*int(c+1);c-=Q-1;return sgn*int((Q+c%Q)<<(c/Q));}
 void setdiv(int d){divi=d;offset=uint64_t(CAP)*d;magic=d>1?UINT64_MAX/d+1:0;assert(2*(__uint128_t)CAP*d*d<(__uint128_t(1)<<64));}
 inline V down(I z){I zz=z+I(offset);assert(zz>=0);uint64_t q=divi>1?uint64_t((__uint128_t(zz)*magic)>>64):zz;I r=I(q)-CAP;assert(-CAP<=r&&r<=CAP);return encode(int(r));}
 struct Rate{I a=0,b=1;bool have=false;void add(I x,I y){x*=sgn;y*=sgn;assert(x>0&&y>0);if(!have||(sgn>0?W(x)*b<W(a)*y:W(x)*b>W(a)*y)){a=x;b=y;have=true;}}
@@ -225,7 +227,7 @@ string dec(W x){if(x==0)return "0";bool neg=x<0;if(neg)x=-x;string s;while(x){s.
 struct Proj{int p,S;size_t idx;};
 Proj project(const vector<int>&q){int p=q.size(),S=0,b=0,m=0,age[J],a[J],j=0;for(int i=0;i<p;i++)if(q[i]<L){S|=1u<<i;m|=1u<<q[i];age[q[i]]=b++;}for(unsigned u=m;u;u&=u-1)a[j++]=age[__builtin_ctz(u)];const Row&r=rows[b][mrank[m]];return {p,S,r.off+rankcode(b,r.k,a)};}
 int park(unsigned occ,int a){unsigned free=((1u<<(a+1))-1)&~occ;return free?largest(free):-1;}
-void oracle(){assert(n<=9&&t<=5);mt19937 rng(210512);auto v=alloc<V>(t,0);for(auto&z:v)for(V&x:z)x=encode(sgn*int((Q+int(rng()%Q))<<(BS+4)));auto [got2,rate]=step2<I>(v);auto got1=step1(v);auto want1=alloc<I>(t,numeric_limits<I>::max()),want2=want1;vector<Layers<W>> pp(t),bp(t);pp[t-1]=partial(v,t-1);for(int p=t-2;p>=0;p--)pp[p]=partial(pp[p+1],p);for(int p=0;p<t;p++)bp[p]=alloc<W>(p,W(1)<<120);auto gotOdd=odd_partial<I>(v);auto wantOdd=alloc<I>(t-1,numeric_limits<I>::max());auto gotP2=partial2<V,I>(v,t-2);auto wantP2=alloc<I>(t-2,numeric_limits<I>::max());vector<int>q;size_t full=0,partialq=0;
+void oracle(){assert(n<=9&&t<=5);mt19937 rng(210512);auto v=alloc<V>(t,0);for(auto&z:v)for(V&x:z)x=encode(sgn*int((Q+int(rng()%Q))<<E));auto [got2,rate]=step2<I>(v);auto got1=step1(v);auto want1=alloc<I>(t,numeric_limits<I>::max()),want2=want1;vector<Layers<W>> pp(t),bp(t);pp[t-1]=partial(v,t-1);for(int p=t-2;p>=0;p--)pp[p]=partial(pp[p+1],p);for(int p=0;p<t;p++)bp[p]=alloc<W>(p,W(1)<<120);auto gotOdd=odd_partial<I>(v);auto wantOdd=alloc<I>(t-1,numeric_limits<I>::max());auto gotP2=partial2<V,I>(v,t-2);auto wantP2=alloc<I>(t-2,numeric_limits<I>::max());vector<int>q;size_t full=0,partialq=0;
  function<void(unsigned)> walk=[&](unsigned occ){Proj P=project(q);if(P.p==t){full++;I r1=0,r2=0;
    for(int a=0;a<n;a++){int y=park(occ,a);if(y<0)continue;vector<int>q1(q.begin()+1,q.end());q1.push_back(y);auto R=project(q1);r1+=decode(v[R.S][R.idx]);unsigned occ1=(occ^(1u<<q[0]))|(1u<<y);
     for(int b=0;b<n;b++){int z=park(occ1,b);if(z<0)continue;vector<int>q2(q1.begin()+1,q1.end());q2.push_back(z);auto T=project(q2);r2+=decode(v[T.S][T.idx]);}}
