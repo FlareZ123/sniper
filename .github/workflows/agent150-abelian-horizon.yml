@@ -29,6 +29,7 @@ jobs:
         run: |
           set -euo pipefail
           lean --trust=0 --error=hasSorry -DwarningAsError=true OnlineAbelian99.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true AbelianLevels150.lean
           lean --trust=0 --error=hasSorry -DwarningAsError=true -o AbelianHorizon150.olean AbelianHorizon150.lean
           for pair in '1 2' '2 3' '3 5' '4 7' '5 11'; do
             set -- $pair
