@@ -4,6 +4,7 @@ on:
     branches:
       - ci/critic
     paths:
+      - 'problems/chu-mstd-partition-positive-density/sims/check_dependent_large_ratio_critic.js'
       - 'problems/chu-mstd-partition-positive-density/sims/check_dependent_upper_critic.js'
       - 'problems/chu-mstd-partition-threshold/sims/check_affine_tiling_critic.js'
       - '.github/workflows/critic-dependent-upper-affine.yml'
@@ -17,6 +18,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
+            problems/chu-mstd-partition-positive-density/sims/check_dependent_large_ratio_critic.js
             problems/chu-mstd-partition-positive-density/sims/check_dependent_upper_critic.js
             problems/chu-mstd-partition-threshold/sims/check_affine_tiling_critic.js
           sparse-checkout-cone-mode: false
@@ -26,3 +28,4 @@ jobs:
           node-version: '22'
       - run: node 'problems/chu-mstd-partition-positive-density/sims/check_dependent_upper_critic.js'
       - run: node 'problems/chu-mstd-partition-threshold/sims/check_affine_tiling_critic.js'
+      - run: node 'problems/chu-mstd-partition-positive-density/sims/check_dependent_large_ratio_critic.js'
