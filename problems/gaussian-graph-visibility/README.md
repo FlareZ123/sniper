@@ -14,3 +14,7 @@ No. For D=(0,4) and viewing direction (1,1)/sqrt(2), two analytic stationary Gau
 - [Exact rational margin checker](sims/check_visibility41.py)
 
 The arithmetic checker supports the analytic proof, not a fully formalized result. Rough-surface shadowing literature may contain related dependence-on-correlation results; external novelty is not certified. Seeking two independent mathematical reviews.
+
+## Stronger companion: any finite jet, positive continuous spectrum
+
+[Finite-jet theorem](im-results/finite-jets-agent41.md): for every dimension, nonempty bounded open domain and nonvertical direction, and every finite m, there are isotropic analytic stationary Gaussian fields with strictly positive Gaussian-mixture spectral densities, matching joint one-point derivatives through order m but different expected visibility. First match heights and gradients using a low-frequency squared-exponential field versus a two-scale mixture. Then solve exact Vandermonde moment equations with high-frequency corrections whose C^1 sup norm vanishes in probability. Strict hidden-ball and monotonicity events preserve the expectation gap. [Exact rational moment checker](sims/check_jet_matching41.py). This addresses continuous-spectrum/ergodicity objections, and matches arbitrarily many finite derivatives. Independent review/priority pending; no additional original-problem count.

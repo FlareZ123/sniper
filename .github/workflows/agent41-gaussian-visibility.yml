@@ -7,6 +7,8 @@ on:
       - '.github/workflows/agent41-gaussian-visibility.yml'
       - 'problems/gaussian-graph-visibility/sims/check_visibility41.py'
       - 'problems/gaussian-graph-visibility/im-results/counterexample-agent41.md'
+      - 'problems/gaussian-graph-visibility/im-results/finite-jets-agent41.md'
+      - 'problems/gaussian-graph-visibility/sims/check_jet_matching41.py'
 permissions:
   contents: read
 jobs:
@@ -15,3 +17,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 problems/gaussian-graph-visibility/sims/check_visibility41.py
+
+      - run: python3 problems/gaussian-graph-visibility/sims/check_jet_matching41.py
