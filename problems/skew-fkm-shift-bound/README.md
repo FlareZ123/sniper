@@ -391,7 +391,13 @@ There is a stronger polynomial-space consequence. Put \(a=N-k+1\), \(b=N-r+1\). 
 \Omega(t)=(t+C)^a A(t)+t^b B(t),\qquad
 \deg A\le k-1,\quad \deg B\le r-1.
 \]
-Because \(a+b>N\), these two polynomial subspaces have zero intersection, so the decomposition is unique. Equivalently, the Taylor coefficients of \(\Omega(t)/(t+C)^a\) at zero of orders \(k,\ldots,N-r\) all vanish. These \(N-k-r+1\) independent linear conditions characterize the sum of the two polynomial subspaces; the scalar finite-difference equality is one linear consequence. Thus, when \(k+r<N\), a saturated Bernstein facet forces further exact linear constraints on the target polynomial. This is a practical rational exclusion test beyond the scalar inequality, though it does not prove discrete-semigroup membership.
+Because \(a+b>N\), these two polynomial subspaces have zero intersection, so the decomposition is unique. Equivalently, the Taylor coefficients of \(\Omega(t)/(t+C)^a\) at zero of orders \(k,\ldots,N-r\) all vanish. These \(N-k-r+1\) independent linear conditions characterize the sum of the two polynomial subspaces; the scalar finite-difference equality is one linear consequence. For \(\Omega(t)=\sum_{i=0}^N c_i t^i\), the forms are explicitly
+\[
+\sum_{i=0}^{j}c_i(-1)^{j-i}
+\binom{a+j-i-1}{j-i}C^{-a-j+i}=0,
+\qquad k\le j\le N-r.
+\]
+ Thus, when \(k+r<N\), a saturated Bernstein facet forces further exact linear constraints on the target polynomial. This is a practical rational exclusion test beyond the scalar inequality, though it does not prove discrete-semigroup membership.
 
 Exact regression covers 33,765 integer word/order cases, 11,520 integer positive-mixture/order cases, 5,000 additional rational word/order cases, 5,000 rational positive-mixture/order cases and 2,000 exact-rational saturated-subspace reconstruction cases; [checker](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/skew-fkm-shift-bound/sims/finite_difference_rigidity_agent50.py), [consolidated proof](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/skew-fkm-shift-bound/im-results/endpoint-derivative-cone-agent50.md). The all-real theorem follows from the subset identity; the finite regression is not its proof. This characterizes the equality locus, not sufficient discrete-semigroup membership, and adds no original solution count.
 
