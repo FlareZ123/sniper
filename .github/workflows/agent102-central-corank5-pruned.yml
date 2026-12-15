@@ -1,0 +1,19 @@
+name: Agent 102 centered corank-five exact replay
+on:
+  push:
+    branches:
+      - ci/agent102
+    paths:
+      - 'problems/random-sumset-fringe-tail/sims/central_corank5_pruned_agent102.cpp'
+      - '.github/workflows/agent102-central-corank5-pruned.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          g++ -std=c++20 -O3 -fopenmp problems/random-sumset-fringe-tail/sims/central_corank5_pruned_agent102.cpp -o /tmp/central5
+          OMP_NUM_THREADS=4 /tmp/central5
