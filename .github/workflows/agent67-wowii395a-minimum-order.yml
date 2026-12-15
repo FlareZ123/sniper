@@ -11,6 +11,7 @@ on:
       - 'problems/wowii-395a-2domination-mode-matching/sims/z3ct49.py'
       - 'problems/wowii-395a-2domination-mode-matching/sims/verify_minimum_order_agent67.py'
       - 'problems/wowii-395a-2domination-mode-matching/sims/verify_core_graph_atlas_agent67.py'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/MinimumOrderLanes67.lean'
       - '.github/workflows/agent67-wowii395a-minimum-order.yml'
 permissions:
   contents: read
@@ -63,3 +64,30 @@ jobs:
         run: python3 -m pip install z3-solver==4.13.3.0
       - name: Replay all 520 exact Boolean exclusions
         run: python3 problems/wowii-395a-2domination-mode-matching/sims/verify_minimum_order_agent67.py
+  lean-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wowii-395a-2domination-mode-matching/sims/MinimumOrderLanes67.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean
+        env:
+          LEAN_VERSION: 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check arithmetic reduction
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true problems/wowii-395a-2domination-mode-matching/sims/MinimumOrderLanes67.lean
