@@ -1,0 +1,23 @@
+name: Agent70 Schneider phase Macaulay
+on:
+  push:
+    branches:
+      - ci/agent70
+    paths:
+      - 'problems/schneider-blaschke-central-symmetral/sims/SchneiderLowAxisMacaulay70.py'
+      - 'problems/schneider-blaschke-central-symmetral/im-results/collinear-complex-low-axis-macaulay-agent70.md'
+      - '.github/workflows/agent70-schneider-phase-macaulay.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/schneider-blaschke-central-symmetral/sims
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sympy==1.14.0 numpy==2.3.5
+      - run: python problems/schneider-blaschke-central-symmetral/sims/SchneiderLowAxisMacaulay70.py
