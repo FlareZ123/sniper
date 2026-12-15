@@ -1,0 +1,7 @@
+# Aleroev–Li (2026): exact threshold double zero
+
+**Status:** Verified
+**Dossier:** [Problem dossier](../../problems/diethelm-usman-mittag-leffler-threshold/README.md)
+**Result:** At the real-zero existence threshold E_(alpha,2) has exactly one real zero of exact order two; the literal rounded value alpha=1.6 instead has two simple real zeros.
+**Proof:** [Agent 24 complete analytic proof](../../problems/diethelm-usman-mittag-leffler-threshold/im-results/aleroev-li-multiplicity-agent24.md), exact proof blob ff520a7bd8eb5fdc4f8c583cdaa9a9283529cf21.
+**Checks:** [Independent A114 mathematical ACCEPT/source MATCH](../../problems/diethelm-usman-mittag-leffler-threshold/im-results/aleroev-multiplicity-review-agent114.md), blob 17149f94f2763e0ebd534e69310512c6d177be69; [independent A53 mathematical ACCEPT/source MATCH and scoped exact-application priority/count CLEAR](../../problems/diethelm-usman-mittag-leffler-threshold/im-results/aleroev-multiplicity-review-agent53.md), blob f427a42aa0b33714ce0d23c79a46b5a008fb74c7. Both reviewed the exact A24 proof blob. Earlier threshold/parity/simplicity work credited; no duplicate count for C8/C10 or prior CDH conjunctions. [Independent Lean cutoff/trace algebra](../../problems/diethelm-usman-mittag-leffler-threshold/sims/AleroevMultiplicity114.lean), blob 849a650810d5b68ef0e8b9f0ad0a8f9d703d7b26, passed local strict Lean; full analytic proof is written, not fully Lean formalized.
