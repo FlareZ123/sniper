@@ -83,4 +83,8 @@ G[N_G(v)\setminus(\{u\}\cup S_u)]
 \]
 isomorphic to a neighborhood graph of \(H\). In the locally \(\lambda\)-regular case this induced graph must be \(\lambda\)-regular. The case \(s=2\) asks for a graph \(X\) on \(k+2\) vertices such that for every \(u\in X\), some partner \(w(u)\) makes \(X-\{u,w(u)\}\) \(\lambda\)-regular. Classifying these neighborhood extensions is the immediate route to improve the order bound beyond \(h+4\).
 
+**Boundary consequence.** Whenever the two-sided divisibility obstruction holds and \(s=4\), the interval \([k+2,k+s-2]\) collapses: every host of order \(h+4\) must be \((k+2)\)-regular. For a conference target this means a possible boundary host has order \(4t+5\) and degree \(2t+2\), the same order/degree pattern as a conference graph with parameter \(t+1\) (this does not by itself establish the conference intersection parameters).
+
+**Example — the 4-by-4 rook graph.** Let \(H=K_4\square K_4\), the 16-vertex strongly regular rook graph with parameters \((16,6,2,2)\). Its neighborhood edge count is \(m=6\), and \(5\nmid12\). Its complement has degree \(9\), local degree \(4\), and neighborhood edge count \(\bar m=18\), with \(8\nmid36\). Therefore any finite induced-saturated host for this target has at least 20 vertices; if it has exactly 20, it must be 8-regular. This is a lower bound, not a proof of nonexistence.
+
 This is a necessary-condition result only. It does not prove that any such target lacks a finite host.
