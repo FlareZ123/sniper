@@ -1,0 +1,44 @@
+name: Agent144 safe-flip reconfiguration search
+on:
+  push:
+    branches:
+      - ci/agent144
+    paths:
+      - 'problems/solganik-safe-flip/sims/safe_flip144.cpp'
+      - '.github/workflows/agent144-safe-flip.yml'
+permissions:
+  contents: read
+jobs:
+  family:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {args: 'F34 500000', id: f34}
+          - {args: 'chain 200000 2 5', id: chain2_5}
+          - {args: 'chain 200000 6 8', id: chain6_8}
+          - {args: 'chain 100000 9 10', id: chain9_10}
+          - {args: 'random 20000 12 2000 314159', id: random12}
+          - {args: 'random 50000 16 2000 271828', id: random16}
+          - {args: 'random 80000 20 1500 161803', id: random20}
+          - {args: 'random 80000 24 1000 141421', id: random24}
+          - {args: 'random 100000 28 500 173205', id: random28}
+          - {args: 'random 100000 32 300 223606', id: random32}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/solganik-safe-flip/sims/safe_flip144.cpp
+          sparse-checkout-cone-mode: false
+      - run: g++ -std=c++20 -O3 -march=native -Wall -Wextra problems/solganik-safe-flip/sims/safe_flip144.cpp -o safe_flip
+      - name: Reachability search
+        run: |
+          set -o pipefail
+          ./safe_flip ${{ matrix.args }} | tee search.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: safe-flip-${{ matrix.id }}
+          path: search.txt
+          retention-days: 30
