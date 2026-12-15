@@ -35,6 +35,20 @@ def has_girth_at_least_five(g):
     return has_girth_at_least(g, 5)
 
 
+
+def edge_connectivity_at_least_three(g):
+    n = len(g)
+    for size in range(1, n // 2 + 1):
+        for subset in combinations(range(n), size):
+            if 0 not in subset:
+                continue
+            side = set(subset)
+            boundary = sum(1 for v in side for w in g[v] if w not in side)
+            if boundary < 3:
+                return False
+    return True
+
+
 def build_marked_auxiliary(g, v):
     n = len(g)
     assert all(len(ns) == 3 for ns in g), "G must be cubic"
@@ -135,6 +149,7 @@ def check_graph(g, name):
                 if (a, b) not in marked:
                     assert b not in k[a], (name, v, "marked matching is not induced")
             assert has_girth_at_least_five(k), (name, v, "auxiliary graph has girth below five")
+            assert edge_connectivity_at_least_three(k), (name, v, "auxiliary graph has a cut of size below three")
 
 
 def main():
