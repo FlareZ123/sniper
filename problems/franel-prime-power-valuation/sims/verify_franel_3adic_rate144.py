@@ -129,9 +129,11 @@ def main():
     d = check_difference_identity()
     e = check_direct_binomial_crosscheck()
     f = check_limit_approximation()
+    g = check_weighted_harmonic_moment()
     print(f"PASS: {a} normalized recurrences, {b} sum recurrences, "
           f"{c} primitive-block values, {d} block-difference values, "
-          f"{e} direct binomial cross-checks, {f} limit approximations")
+          f"{e} direct binomial cross-checks, {f} limit approximations, "
+          f"{g} weighted harmonic moments")
 
 
 if __name__ == "__main__":
