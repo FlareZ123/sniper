@@ -375,6 +375,7 @@ theorem zero_cost_four_cycles_independent_mod_old_of_c6free
     (hNoC6 : NoOldSixCycle present)
     (a b : Fin n → Fin n) (u v : Fin n → Fin m)
     (hdisjoint : ∀ i j, i ≠ j → PairwiseDistinct4 (a i) (b i) (a j) (b j))
+    (hmarks : ∀ i, a i ≠ b i)
     (huv : ∀ i, u i ≠ v i)
     (hcycles : ∀ i e, e ∈ fourCycle (a i) (b i) (u i) (v i) → present e)
     (I : List (Fin n)) (hI : I.Nodup)
