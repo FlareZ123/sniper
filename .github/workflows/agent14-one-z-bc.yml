@@ -1,0 +1,15 @@
+name: Agent 14 mixed BC-first arithmetic gates
+on:
+  push:
+    branches: [ci/agent14]
+    paths:
+      - 'problems/q-polynomial-equitable-partitions/sims/one_z_bc14.py'
+      - '.github/workflows/agent14-one-z-bc.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/q-polynomial-equitable-partitions/sims/one_z_bc14.py
