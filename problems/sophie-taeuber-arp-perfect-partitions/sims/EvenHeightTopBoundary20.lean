@@ -34,3 +34,15 @@ theorem top_slope_matches_internal (ePrev e f : Int)
     (hhi : ePrev + e - 2 * f < 2) :
     e = f := by
   omega
+
+
+/--
+The exact quadratic interpolation identity. If the endpoint values are
+a,b and the midpoint Jensen deficit is w/4, then the value at p/q
+(obtained from a + (b-a+w)t - w*t^2) has the numerator below.
+This is the algebraic form of the one-sided midpoint commutator.
+-/
+theorem quadratic_interpolation_scaled (a b w p q : Int) :
+    q^2 * a + p * q * (b - a + w) - p^2 * w
+      = q * (q - p) * a + q * p * b - p * (q - p) * w := by
+  grind
