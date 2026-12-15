@@ -14,3 +14,6 @@ for q in 1 2 3 4 5 6; do
   [[ "$lower" == *"win=0"* ]]
   [[ "$upper" == *"win=1"* ]]
 done
+q7="$("$bin" 7 15)"
+echo "$q7"
+[[ "$q7" == *"win=0"* ]]
