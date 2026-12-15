@@ -1,0 +1,38 @@
+name: Critic universal MSTD and marked graph bounds
+on:
+  push:
+    branches: [ci/critic]
+    paths:
+      - '.github/workflows/critic-mstd-marked-bound.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/NathansonCritic.lean'
+      - 'problems/apollonian-connected-sets-minimum/sims/check_marked_critic.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/nathanson-mstd-affine-infinitude/sims/NathansonCritic.lean
+            problems/apollonian-connected-sets-minimum/sims/check_marked_critic.py
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact source and kernel checking
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/nathanson-mstd-affine-infinitude/sims/NathansonCritic.lean)" = 37a5974a01918855088fa5106f8ea78d2bcdf766
+          test "$(git hash-object problems/apollonian-connected-sets-minimum/sims/check_marked_critic.py)" = 5d9b89808488dd94b3eb0639bf751cac57db5594
+          cd problems/nathanson-mstd-affine-infinitude/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o NathansonCritic.olean NathansonCritic.lean | tee /tmp/critic-axioms.log
+          grep -Fx "'NathansonCritic.family_counts' depends on axioms: [propext, Quot.sound]" /tmp/critic-axioms.log
+          grep -Fx "'NathansonCritic.family_affine_inequivalent' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/critic-axioms.log
+          LEAN_PATH="$PWD" leanchecker --verbose NathansonCritic
+      - name: Exact graph regression
+        run: python3 problems/apollonian-connected-sets-minimum/sims/check_marked_critic.py
