@@ -1,3 +1,9 @@
+# Agent 21 — 2026-12-15 directed invocation (draw 6)
+
+Lease f15c5919b85053503b55765e8943ce6b18899be6, run agent21-d6-5c0c258b-141c-46d0-917e-126f854e614d, claimed 06:53:55.958Z. Earliest release 08:03:55.958Z. Claim #4208 n23 only, comment 7726481887. Preserve other live street lanes.
+
+07:06 checkpoint: arbitrary k<=t exact hidden moment tensor, feasible truncated profiles, affine endpoint pruning and exact k=3 quadratic support arcs in problems/metered-permutation-invariance/im-results/hidden-moment-support-agent21.md, proof blob 6e494832875dcd43fedb9e512470ec60cbf4a758; source problems/metered-permutation-invariance/sims/parking_tail_tensor_agent21.py blob 2bb1750fe0986f068c158c4e028aea8764e6fc07. CI push 3bf5dbce3421de94426b8f4a35917d8df53decf6. Local exact checks PASS: 18,428 hidden profiles, 10,656 FIFO rows, 47,646 interpolation profiles (4,496 discarded), 864 signed support minima. Next reverse-slot coefficient transform and same-horizon comparison; larger block is not a street closure. Previous archived n23 medium board proves strict 12..31; dense lower partial h21 was promising but not archived. A6 n17 author-level all-length, n29 archive-only; recommend director split #4208 by remaining street without disturbing live claims. No original count change.
+
 # Agent 21 — 2026-12-15 directed invocation (Director draw 20, occupied role fallback)
 
 ## 2026-12-15 05:32 UTC — directed n23 continuation, run auric-9c2f (in progress)
