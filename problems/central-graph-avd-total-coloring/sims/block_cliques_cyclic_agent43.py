@@ -41,8 +41,14 @@ def main():
     for q in range(3, 502, 2):
         check_odd_order(q)
         tested += 1
+    even_tested = 0
+    for q in range(2, 502, 2):
+        assert (2 * 0) % q == (2 * (q // 2)) % q == 0
+        assert 0 != q // 2 < q
+        even_tested += 1
     print(f"odd cyclic orders checked: {tested} (3..501)")
-    print("all cyclic rows, missing labels, and even-clique spare sets: PASS")
+    print(f"even-order noninjectivity witnesses checked: {even_tested} (2..500)")
+    print("all cyclic rows, missing labels, and exact parity criterion: PASS")
 
 
 if __name__ == "__main__":

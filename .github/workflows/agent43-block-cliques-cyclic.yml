@@ -51,6 +51,8 @@ jobs:
             --declaration BlockVD43Cyclic.cyclic_missing_injective \
             --declaration BlockVD43Cyclic.double_mod_ne_zero \
             --declaration BlockVD43Cyclic.double_mod_ne_two \
+            --declaration BlockVD43Cyclic.double_mod_not_injective_of_even \
+            --declaration BlockVD43Cyclic.cyclic_missing_injective_iff_odd \
             --allow-axiom propext --allow-axiom Classical.choice --allow-axiom Quot.sound
       - uses: actions/upload-artifact@v4
         if: always()

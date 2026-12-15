@@ -102,6 +102,33 @@ theorem cyclic_missing_injective {q : Nat} (hq : q % 2 = 1) :
   apply Fin.ext
   exact double_mod_injective hq i.isLt j.isLt h
 
+theorem double_mod_not_injective_of_even {q : Nat}
+    (hq0 : q % 2 = 0) (hq2 : 2 ≤ q) :
+    ∃ i j, i < q ∧ j < q ∧ i ≠ j ∧ (2 * i) % q = (2 * j) % q := by
+  have hdiv : 2 ∣ q := Nat.dvd_of_mod_eq_zero hq0
+  have hmul : 2 * (q / 2) = q := Nat.mul_div_cancel' hdiv
+  have hjpos : 0 < q / 2 := by
+    have hle : 1 ≤ q / 2 := (Nat.le_div_iff_mul_le (by omega)).2 (by omega)
+    omega
+  refine ⟨0, q / 2, ?_, ?_, ?_, ?_⟩
+  · omega
+  · omega
+  · omega
+  · simp [hmul]
+
+theorem cyclic_missing_injective_iff_odd {q : Nat} (hq2 : 2 ≤ q) :
+    Function.Injective (fun i : Fin q => (2 * i.val) % q) ↔ q % 2 = 1 := by
+  constructor
+  · intro hinj
+    by_cases hodd : q % 2 = 1
+    · exact hodd
+    · have hq0 : q % 2 = 0 := by omega
+      obtain ⟨i, j, hi, hj, hij, heq⟩ := double_mod_not_injective_of_even hq0 hq2
+      have hfin : (⟨i, hi⟩ : Fin q) = ⟨j, hj⟩ := hinj heq
+      exact False.elim (hij (congrArg Fin.val hfin))
+  · intro hodd
+    exact cyclic_missing_injective hodd
+
 theorem double_mod_ne_zero {q i : Nat} (hq : q % 2 = 1)
     (hi : i < q) (hiz : i ≠ 0) : (2 * i) % q ≠ 0 := by
   intro h
@@ -126,3 +153,5 @@ end BlockVD43Cyclic
 #print axioms BlockVD43Cyclic.cyclic_missing_injective
 #print axioms BlockVD43Cyclic.double_mod_ne_zero
 #print axioms BlockVD43Cyclic.double_mod_ne_two
+#print axioms BlockVD43Cyclic.double_mod_not_injective_of_even
+#print axioms BlockVD43Cyclic.cyclic_missing_injective_iff_odd
