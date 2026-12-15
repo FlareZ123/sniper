@@ -1,0 +1,33 @@
+name: Agent22 arbitrary four-contact shifted cover
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - 'problems/three-point-borsuk/formal/FourContactGeneral22.py'
+      - '.github/workflows/agent22-four-general-contact.yml'
+permissions:
+  contents: read
+jobs:
+  exact-cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/three-point-borsuk/formal/FourContactGeneral22.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned multiplier proposal solver
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Certify every adaptive box using exact rational residual bounds
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/three-point-borsuk/formal/FourContactGeneral22.py)" = 9895d2b3df4c8d621316f2ade6c5787cb651948b
+          python problems/three-point-borsuk/formal/FourContactGeneral22.py | tee "$RUNNER_TEMP/fourgen22.log"
+          grep -Fx PASS "$RUNNER_TEMP/fourgen22.log"
