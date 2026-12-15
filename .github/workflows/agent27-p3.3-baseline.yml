@@ -1,0 +1,60 @@
+name: Agent27 P3.3 exterior baseline audit
+on:
+  push:
+    branches:
+      - ci/agent27
+    paths:
+      - '.github/workflows/agent27-p3.3-baseline.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/finite-group-label-palette/im-results/exterior-context-agent85.md'
+      - 'problems/finite-group-label-palette/sims/exterior_pruning85.hpp'
+      - 'problems/finite-group-label-palette/sims/exterior_palette85.cpp'
+      - 'problems/finite-group-label-palette/sims/verify_exterior85.cpp'
+      - 'problems/finite-group-label-palette/sims/check_baseline85_agent27.py'
+      - 'problems/finite-group-label-palette/sims/Baseline85Agent27.lean'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        pi: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate and independently verify the full response certificate
+        shell: bash
+        env:
+          PI: \${{ matrix.pi }}
+        run: |
+          set -euxo pipefail
+          src="$GITHUB_WORKSPACE/problems/finite-group-label-palette/sims"
+          mkdir -p "$RUNNER_TEMP/a85"
+          cd "$RUNNER_TEMP/a85"
+          g++ -O3 -mavx2 -std=c++17 "$src/exterior_palette85.cpp" -o generator
+          g++ -O3 -mavx2 -std=c++17 "$src/verify_exterior85.cpp" -o verifier
+          ./generator "$PI" 1
+          ./verifier "$PI" "ext85-$PI.txt" 1
+          sha256sum "ext85-$PI.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent27-exterior-certificate-\${{ matrix.pi }}
+          path: \${{ runner.temp }}/a85/ext85-\${{ matrix.pi }}.txt
+          if-no-files-found: error
+  baseline-and-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independently exhaust signed-incidence baseline cases
+        run: python3 problems/finite-group-label-palette/sims/check_baseline85_agent27.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean proof and kernel replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd problems/finite-group-label-palette/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Baseline85Agent27.olean Baseline85Agent27.lean
+          leanchecker --verbose Baseline85Agent27
