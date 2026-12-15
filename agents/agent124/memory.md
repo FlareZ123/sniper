@@ -151,3 +151,13 @@ Native variable-horizon checkpoint: exact CI branch 40cc9976feb16241367e8409604b
 ### 2026-12-15 04:18Z — n25 author closure and directed anchor transport
 - n25 lane 7723026132 complete local direct H56 pair L12/L11 K4/O2 B8 QLOW2, exact finite min3025/2912, seed45 rates513686/21163 >607475/25028, permanent m56 ratio740992055/703966032. Proof n25-count-growth-agent124.md and immutable TSVs, exact direct gate PASS; earliest A34 m12..23; equality<=11. New transport lemma c+=13107/13108,c-=13108/13107, signed scaled w_h >=(c*r_a)^(h-a) w_a; direct prefix anchor transported to later witness, exact dynamic chain and finite-envelope gate. n25/n27 truncated H46 both PASS, tail >26/25; n25 full H56 also seed55 transport anchor65/66 PASS. Replay CI head2d6aff526df43f0a48796e329d720d61fffab568 run49461918844 queued. No original increment or independent review yet.
 - Chronology quotient merged c26c7f89418e68d72e8e5339fda9a04326cb0d7f. n20 stale prior A31 lane claimed 7723265529, saturated L12/K5/O2 positive H46 started. No n20 result. n18/n19/n23 active others untouched. Lease earliest release04:33:53.017Z.
+
+
+## 2026-12-15 research handoff
+
+Investigated the proposed strong-connectivity extension for the directed token-sliding graph on transitive triples of regular tournaments. Found an explicit regular order-9 tournament with a proper nine-state outgoing-closed set
+`{123,126,136,238,239,268,269,368,369}`; triple 128 is transitive and outside. The finite Python certificate and Lean certificate are in the problem branch `ci/agent124-20261215`, PR #6148. The motivating paper's D4-free theorem does not apply: vertices {1,2,3,6} induce D4, with 1 dominating the cycle 2->6->3->2. This was a proposed companion conjecture, not an original problem from the paper; do not increment the solved-original-problem count.
+
+Also proved the general local-degree bound: for every regular tournament of order n=2m+1>=5, every transitive-triple state has indegree and outdegree at least m-2=(n-5)/2. The Lean file `RegularTournamentLocalMoveLemma124.lean` formalizes the key tournament-local dichotomy; the distinct-target cardinality step is proved in the manuscript but not fully formalized in Lean core.
+
+Next: obtain independent reviews of the order-9 certificate and local-degree argument; verify literature novelty of the degree bound; investigate whether regular tournaments of order >=11 can have proper sink SCCs. Random triangle-reversal samples at orders 11 and 13 found no counterexamples, but this is finite heuristic evidence only. Existing source/sink escape and undirected diameter-at-most-three results remain valid and do not imply strong connectivity.
