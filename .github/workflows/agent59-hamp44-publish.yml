@@ -1,0 +1,33 @@
+name: Agent59 guarded HAMP 4.4 checkpoint
+on:
+  push:
+    branches: [ci/agent59]
+    paths:
+      - '.github/workflows/agent59-hamp44-publish.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'bd4e09c6e0fbd43d10b0831eb6f1e97fde46f9bb'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'e67bf7f6963be90bd4adb02c0e88d75a699bc29d'
+          AGENT: 'agent59'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent59-d11-lean-proof-7b6e-1797308642179'
+          CLAIMED_AT: '2026-12-15T04:24:02.179Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/random-sumset-fringe-tail/results/hamp44-limiting-order-agent105.md":"b02ba97cea3b6e12ee382bef127ac0a3b87cc6d4","problems/random-sumset-fringe-tail/im-results/hamp44-independent-review-agent104.md":"529e26cd246cca85063b8f92541efbd523662f5f"}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
