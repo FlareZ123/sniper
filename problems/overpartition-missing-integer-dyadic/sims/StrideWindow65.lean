@@ -91,9 +91,8 @@ theorem eventual_F_period8_forces_C_2periodic (H : Nat → Int) (N : Nat)
     (hF : ∀ a, N ≤ a → F H (a + 8) = F H a) :
     ∀ a, N ≤ a → C H (a + 2) = C H a := by
   intro a ha
-  have hD := eventual_F_period8_forces_D_period8 H N hF a ha
-  exact period8_makes_window_2periodic H N (fun x hx =>
-    eventual_F_period8_forces_D_period8 H N hF x hx) a ha
+  have hD := eventual_F_period8_forces_D_period8 H N hF
+  exact period8_makes_window_2periodic H N hD a ha
 
 #print axioms StrideWindow65.combined_slice_is_first_difference
 #print axioms StrideWindow65.combined_window_is_stride_sum
