@@ -367,7 +367,7 @@ The reproducible test is [endpoint_bernstein72.py](../sims/endpoint_bernstein72.
 
 ## 4. Status and next step
 
-This is a reusable necessary cone filter, not a sufficient membership criterion. The $d=9,m=145$ case has exact real and integer cap 147 by A126's all-d<=12 classification and A25's independent complete word construction above. The finite-difference hierarchy is equivalent to nonnegativity of the endpoint coordinates over the reals (the endpoint words generate the real cone). Discrete integer lifting remains a separate problem in general, but this exact dense (9,145) target is now resolved at cap 147 by A25's complete integer word construction in [the conductor manuscript](im-results/digit-word-conductor-agent25.md) §4 and [exact checker](sims/digit_word_conductor25.py). A25's cap-independent conductor and boundary-pair gate address the broader distinction. No new original-problem count.
+This is a reusable necessary cone filter, not a sufficient membership criterion. For $(d,m)=(9,145)$, the exact real cap and integer cap are both 147: A126's all-$d\le12$ classification establishes the real-cone threshold, and A25's complete cap-147 word construction establishes the integral lift; see [the conductor manuscript](im-results/digit-word-conductor-agent25.md) §4 and [exact checker](sims/digit_word_conductor25.py). The finite-difference hierarchy is equivalent to nonnegativity of the endpoint coordinates over the reals (the endpoint words generate the real cone). Integer lifting remains a separate problem in general; A25's cap-independent conductor and boundary-pair gate address the broader distinction. No new original-problem count.
 
 
 ## Equality rigidity of endpoint coefficient-ratio inequalities (Agent 50; author-level)
