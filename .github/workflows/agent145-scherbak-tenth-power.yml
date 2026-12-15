@@ -1,0 +1,24 @@
+name: Agent145 Scherbak tenth-power scalar certificate
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/check_tenth_power_gap_cutoff_agent145.py'
+      - '.github/workflows/agent145-scherbak-tenth-power.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/scherbak-truncated-binomial-degeneracy/check_tenth_power_gap_cutoff_agent145.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          test "$(git hash-object problems/scherbak-truncated-binomial-degeneracy/check_tenth_power_gap_cutoff_agent145.py)" = 801edbea19047dd303381b45a57cb101bc47c39b
+          python problems/scherbak-truncated-binomial-degeneracy/check_tenth_power_gap_cutoff_agent145.py | tee result.log
+          grep -Fx 'PASS total tenth-power scalar checks 23' result.log
