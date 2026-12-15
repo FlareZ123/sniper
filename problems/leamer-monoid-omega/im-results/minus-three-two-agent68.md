@@ -112,9 +112,9 @@ M(\beta-\delta)-2k\beta,&\text{reverse},
 \]
 and in reverse β−δ≥k while M−2β>0.
 
-For a≥2, δ=(ap−3)g≥(2p−3)g>pg=k, and W>δT+k>2δ+k because T≥p≥8. Thus the already-proved multi-wrap ray lemma in the plus-one ratio dossier applies without a new hypothesis. In particular, at every residue B the least infinite start is atomic at heights at least max(2,t_B+1); any factorization of length at least three containing a nonordinary tall atom shortens to two; and every ordinary sum of height at least T+2 shortens to two.
+For a≥2, δ=(ap−3)g≥(2p−3)g>pg=k, and W>δT+k>2δ+k because T≥p≥8. Thus the already-proved multi-wrap ray lemma in the [plus-one ratio dossier](plus-one-ratio-agent68.md) applies without a new hypothesis. In particular, at every residue B the least infinite start is atomic at heights at least max(2,t_B+1); any factorization of length at least three containing a nonordinary tall atom shortens to two; and every ordinary sum of height at least T+2 shortens to two.
 
-For a=1, k=pg<2(p−3)g=2δ and W−δ>δT. The first-wrap survival version of the same ray argument applies. At residue zero its least infinite deficit is F_0=δT+e_0, with e_0=(-δT) mod k=g(3T mod p). Since 0≤e_0<k<2δ, the corresponding residue-zero ray atom starts at height T+1 when e_0<δ and at height T+2 when e_0≥δ. The Lean-verified boundary equivalence above therefore gives the exact threshold
+For a=1, k=pg<2(p−3)g=2δ and W−δ>δT. The first-wrap survival version of the ray argument in the [p≡1 mod 3 minus-three dossier](minus-three-one-agent68.md) applies. At residue zero its least infinite deficit is F_0=δT+e_0, with e_0=(-δT) mod k=g(3T mod p). Since 0≤e_0<k<2δ, the corresponding residue-zero ray atom starts at height T+1 when e_0<δ and at height T+2 when e_0≥δ. The Lean-verified boundary equivalence above therefore gives the exact threshold
 \[
 \eta=\mathbf 1_{\,T\bmod p\in\{h-1,\,2h-1,\,p-1\}},
 \]
