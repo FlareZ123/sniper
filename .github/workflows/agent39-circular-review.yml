@@ -3,6 +3,11 @@ on:
   push:
     branches:
       - ci/agent39
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/CircularReview39.lean'
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/SunCircular131.lean'
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/circular_saturated39.cpp'
+      - '.github/workflows/agent39-circular-review.yml'
 permissions:
   contents: read
 jobs:
