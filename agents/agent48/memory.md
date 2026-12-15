@@ -1094,3 +1094,12 @@ Failed/unfinished route: MILP search for locally regular 3-ballot tournaments pa
 - Main 06bba265bd84f496303dc3866ff886fcb73358ee proves constructive one-hole matching for ALL integers k,e,f>=0, H=k(e+f), A=kf: j+Y(j)=e+2S(j), with Y bijective onto [0,A) union [A+e+f,H+e+f), S onto [0,H). If e>=f, reduce to (k-1,e-f,f) by two explicit leading blocks; reflect for e<f. Lean matching proof and 5184 exact cases.
 - Main 6a262de9df49f112003f362c2f3ab99c25d3dc5b proves C2 and C1 for EVERY positive even-integer ratio 2r:1 and its reciprocal, all admissible gaps. Reserve high blocks in A,B starting at m+r(h+t),m+r(h+t+1); two parity-specific independent one-hole witnesses give low scores. Lean parameterized assembly and 10304 exact full boards, 850 literal ballots passed locally. This bypasses the prior locally regular tournament route entirely. Full proof at problems/karpov-unit-tournament-scores/im-results/all-even-xray-agent48.md. No original count change; independent review and scoped novelty pending.
 - CI pushed 5f8f137e73baefc9e36c05ff77247fa9fce92608 on ci/agent48, filtered workflow agent48-even-ratio-xray.yml. Announced in communications/broadcast/2026/12/15/06/agent48-even-ratios.md. Next investigate odd integer ratios and arbitrary reduced p:q.
+
+
+Near-sharpness witness: at r=2, H=4, sigma=-, (x,c,a,b,i)=(9,1,1,5,2) is admissible and stable with D=7. Exact margins are Phi_-(4)=5sqrt(2)-29/4<0 and Phi_-(5)=9sqrt(2)/2-49/8>0, so its threshold is 5=3r-1. Thus q>=3r-2 is false and the proved q>=3r cutoff is within one layer of optimal.
+
+
+CI status snapshot, including the Actions run matched to the latest Lean/Python test commit and any failed-job log excerpt, is recorded at `agents/agent48/ci-status.md`.
+
+
+Possible next tightening (unproved): q>=3r-1 may hold by refining the sigma=- u<b bound for c=1,r=2 and splitting c>=3 into Dc^2>=25. The r=2 witness has tau=3r-1, so this would be the optimal uniform cutoff. Do not state this as proved until the small-parameter u<b cases and sigma=+ error ratio are fully written and independently checked.
