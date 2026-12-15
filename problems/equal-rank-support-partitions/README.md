@@ -61,3 +61,6 @@ For any rank-(r\ge2) binary matrix over any field, two distinct nonzero columns 
 ### Three-column pattern-cover criterion
 
 For three independent columns, if the occurring row patterns include at most five of the seven nonzero vertices of \\(\\{0,1\\}^3\\), then the rows split into two groups each of rank at most six over \\(\\mathbb F_{37}\\); the dual condition on three independent rows gives a column split. This follows by covering the occurring patterns with two planes in \\(\\mathbb F_{37}^3\\) and applying the pattern-union rank bound. A noncoverable rank-seven instance must therefore realize at least six nonzero patterns on every independent triple of columns and rows. The exact 3-cube classification is checked by `sims/verify_three_pattern_cover_58.py`; see [the proof and limitation](results/three-column-pattern-cover-agent58.md).
+
+
+The criterion is constructively exercised on the existing Agent71 14-by-14 rank-seven witness: the regression finds a suitable independent triple, constructs two F37 planes covering its row patterns, and verifies both row blocks have rational rank at most six. This validates the reduction on a nontrivial instance, not its universal applicability.
