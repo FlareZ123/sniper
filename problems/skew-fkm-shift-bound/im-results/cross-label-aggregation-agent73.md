@@ -148,7 +148,7 @@ A_B(z,0)=\frac1{m!}\prod_{j=1}^{m-1}
 }
 \tag{6}
 \]
-Thus every coefficient is nonnegative whenever \(B\ge m-1\). Formula (6) reduces to (5) as \(B\to\infty\).
+Thus every coefficient is nonnegative whenever \(B\ge m-1\). Equivalently, writing \(e_r\) for the elementary symmetric polynomial, \(A_{r,B}(0)=\frac1m e_r(1-1/B,1/2-1/B,\ldots,1/(m-1)-1/B)\). Formula (6) reduces to (5) as \(B\to\infty\).
 
 ## Reproducibility and formal evidence
 
