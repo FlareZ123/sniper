@@ -101,6 +101,8 @@ In particular, for every \(t\pmod{p^{k-1}}\), both residues \(1+pt\) and \(1-pt\
 \[
 (1+pt,1-pt),\qquad t\pmod{p^{k-1}}.
 \] Thus divisibility of \(D\) by higher powers \(p^k\) does not force the two squares individually to remain 1 modulo \(p^k\). The useful rigidity is exactly the first-level mod-p collapse; scanning higher p-adic exponents for a stronger coordinate restriction is another dead end for these primes.
+The complementary statement holds for every \(p\ge17\): the explicit nontrivial points for \(17\le p\le67\), and the Hasse-Weil points for \(p\ge71\), lie on the smooth curve \(C_p\) (smoothness was proved above for all \(p>7\)). At each such point at least one partial derivative is nonzero, so the multivariable Hensel lemma lifts it to a nontrivial solution modulo every \(p^k\). Therefore the complete prime-power picture is: only the first-level mod-p equation for \(p\in\{3,5,7,11,13\}\) forces both squares to be 1; no higher prime power, and no prime \(p\ge17\), restores that collapse.
+
 
 ## Exact collisions satisfying all three nontrivial local restrictions
 
