@@ -6,7 +6,7 @@ V4 mapv(const Quot&q,V3 a,int side){V4 v{};for(int i=0;i<3;i++)for(int j=0;j<4;j
 V4 mv(const M4&M,V4 v){V4 r{};for(int i=0;i<4;i++){for(int j=0;j<4;j++)r[i]+=M[i][j]*v[j];r[i]%=5;}return r;}
 int dot4(V4 a,V4 b){int s=0;for(int i=0;i<4;i++)s+=a[i]*b[i];return s%5;}
 int tev(const Tensor&t,V4 a,V4 b,V4 c){int s=0;for(int i=0;i<4;i++)if(a[i])for(int j=0;j<4;j++)if(b[j])for(int k=0;k<4;k++)s+=a[i]*b[j]*c[k]*t[tid[i][j][k]];return s%5;}
-R5 tensorrow(V4 a,V4 b,V4 c){Tensor t{};for(int i=0;i<4;i++)if(a[i])for(int j=0;j<4;j++)if(b[j])for(int k=0;k<4;k++)t[tid[i][j][k]]+=a[i]*b[j]*c[k];R5 r;for(int i=0;i<20;i++)r.put(i,t[i]%5);return r;}
+R5 tensorrow(V4 a,V4 b,V4 c){Tensor t{};for(int i=0;i<4;i++)if(a[i])for(int j=0;j<4;j++)if(b[j])for(int k=0;k<4;k++)if(c[k])t[tid[i][j][k]]+=a[i]*b[j]*c[k];R5 r;for(int i=0;i<20;i++)r.put(i,t[i]%5);return r;}
 struct ExtEq{V3 a,b;V4 x;R5 fixed;};
 struct Ext{Row A;R4 B,C;Lin<32> base;vector<ExtEq> eq;bool ok=true;Ext(Key key,int l0,int l1):A(rows[key[0]]){auto Q=quotient(l0,l1);for(int i=0;i<4;i++){B[i]=mapv(Q,rows[key[1]][i],0);C[i]=mapv(Q,rows[key[2]][i],1);}for(const auto*X:{&B,&C})for(int i=0;i<4;i++)for(int j=i+1;j<4;j++)for(int k=j+1;k<4;k++){R5 r=tensorrow((*X)[i],(*X)[j],(*X)[k]);r.put(32,1);if(!base.add(r)){ok=false;return;}}for(int y=0;y<2;y++){const R4&Y=y?C:B,&Z=y?B:C;for(int d=1;d<4;d++)for(int s=0;s<2;s++)for(int k=0;k<4;k++){int i=rep(d,s),j=rep(d,1^s^ell(d,k));R5 r=tensorrow(Z[j],Z[j^d],Y[k^d]);r.put(32,1);eq.push_back({A[i],A[i^d],Y[k],r});}}}};
 Zs getZ(const array<int,63>&v,const Quot&Q){Zs z{};for(int a=0;a<3;a++)for(int i=0;i<4;i++)for(int j=0;j<4;j++)z[a][i][j]=v[a*21+idx6[Q.free[i]][Q.free[j]]];return z;}
