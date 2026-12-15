@@ -9,7 +9,7 @@ const bc=(n,k)=>Number.isInteger(n)&&Number.isInteger(k)&&0<=k&&k<=n&&n<=26?C[n]
 const sum=a=>a.reduce((s,x)=>s+x,0), prod=a=>a.reduce((p,x)=>p*x,1);
 const gcd=(a,b)=>{while(b){let t=a%b;a=b;b=t}return a};
 const lcm=(a,b)=>a/gcd(a,b)*b;
-const dot=(a,b)=>{const z=a.reduce((s,x,i)=>s+x*b[i],0);assert(Number.isSafeInteger(z)&&a.every((x,i)=>Number.isSafeInteger(x*b[i])),"unsafe correction");return z};
+const dot=(a,b)=>{const t=a.map((x,i)=>x*b[i]);assert(t.every(Number.isSafeInteger)&&Number.isSafeInteger(sum(t.map(Math.abs))),"unsafe correction");return sum(t)};
 const safeBig=x=>{assert(Number.isSafeInteger(x),"unsafe count "+x);return BigInt(x)};
 const count=(n,r,b)=>bc(n,r)*bc(n-r,b);
 function* tuples(M,g,p=[]){let i=p.length;if(i===M.length){yield p;return}for(let h=0;h<=M[i]-Number(i===g);h++)yield*tuples(M,g,p.concat(h))}
@@ -221,9 +221,12 @@ function runA30(B,T,shrink=1){
   const z=prepare(M,nt,0,1000000000,ws,theta,lam)(real,(g,hs)=>a30caps(d,q,k,c,mode,g,hs));
   res.push({key:[d,k,c,mode],...z});
  }
- assert(res.length===23);
+ const expected=[];for(let d=5;d<=8;d++)expected.push([d,0,0,"B"]);
+ for(let [d,ks,c] of [[2,[2],7],[3,[1,2,3],7],[4,[1,2],7],[5,[1],11],[6,[0],11],[7,[0,1],13],[8,[0,1,2,3,4,5,6,7,8],13]])for(let k of ks)expected.push([d,k,c,"T"]);
+ exactKeys(res.map(x=>x.key),expected);
  return res;
 }
+function exactKeys(got,want){const f=x=>JSON.stringify(x);const a=got.map(f).sort(),b=want.map(f).sort();assert(a.length===b.length&&a.every((x,i)=>x===b[i]),"coverage mismatch");}
 function runPart(part,data,shrink=1,pad="low"){
  let res=[];
  const use=(key,M,nt,repair,D,ws,theta,lam,fn)=>{
@@ -234,20 +237,20 @@ function runPart(part,data,shrink=1,pad="low"){
   res.push({key,M,actual:real,...z});
  };
  if(/^d[567]$/.test(part)){
-  let d=+part[1];assert(data.length===({5:83,6:116,7:114}[d]));
+  let d=+part[1],expected=[];for(let k=minimumk[d];k<=d;k++)for(let l=0;l<=25-d;l++){if(d===5&&k===5&&l===0||d===6&&k===6&&l<4)continue;expected.push([k,l]);}exactKeys(data.map(a=>a.slice(0,2)),expected);
   for(let [k,l,D,ws,theta,lam] of data){
    assert(k>=minimumk[d]&&k<=d&&l>=0&&l<=25-d);
    const M=[k,d-k,l,25-d-l];
    use([d,k,l],M,2,0,D,ws,theta,lam,(g,hs)=>fourcaps(d,k,l,g,hs));
   }
  }else if(part==="four"){
-  assert(data.length===50);
+  let expected=[];for(let k of [3,4])for(let l=0;l<=21;l++)expected.push([4,k,l,-1]);for(let [d,l] of [[5,0],[6,2],[6,3]])for(let sc of [0,1])expected.push([d,d,l,sc]);exactKeys(data.map(a=>a.slice(0,4)),expected);
   for(let [d,k,l,sc,D,ws,theta,lam] of data){
    const M=[k,d-k,l,25-d-l];
    use([d,k,l,sc],M,2,0,D,ws,theta,lam,(g,hs)=>fourcaps(d,k,l,g,hs,sc));
   }
  }else{
-  assert(part==="l0"||part==="l1");assert(data.length===49);
+  assert(part==="l0"||part==="l1");let expected=[];let l=+part[1];for(let a=0;a<=6;a++)for(let b=0;b<=6-a;b++)for(let repair=0;repair<=1;repair++)if(!repair||6-a-b>0)expected.push([[a,b,6-a-b,l,19-l],repair]);exactKeys(data.map(a=>a.slice(0,2)),expected);
   for(let [M,repair,D,ws,theta,lam] of data){
    assert(M.length===5&&sum(M.slice(0,3))===6&&M[3]===+part[1]&&M[4]===19-M[3]);
    use([...M,repair],M,3,repair,D,ws,theta,lam,(g,hs)=>fivecaps(M,repair,g,hs));
@@ -263,11 +266,18 @@ function summarize(rows){
 module.exports={runPart,runA30,summarize,bc};
 if(typeof require!=="undefined"&&require.main===module){
  const fs=require("fs"),zlib=require("zlib"),path=require("path");
- const root=path.join(__dirname,"order26-six-agent81"),parts=process.argv.slice(2);
- for(let part of parts.length?parts:["d5","d6","d7","four","l0","l1"]){
+ const root=path.join(__dirname,"order26-six-agent81"),args=process.argv.slice(2);
+ let shrink=1;
+ if(args[0]==="--n26"){shrink=0;args.shift()}
+ if(args[0]==="--a30"){
+  const dir=args[1],B=JSON.parse(fs.readFileSync(path.join(dir,"B26.json"))),T=JSON.parse(fs.readFileSync(path.join(dir,"T26.json")));
+  const res=summarize(runA30(B,T,shrink));console.log("A30",26-shrink,JSON.stringify(res));assert(!res.failed.length);
+ }else for(let part of args.length?args:["d5","d6","d7","four","l0","l1"]){
   const file=part.startsWith("d")?"compact-"+part+".b64":part==="four"?"completion-four.b64":"completion-five-"+part+".b64";
   const data=JSON.parse(zlib.gunzipSync(Buffer.from(fs.readFileSync(path.join(root,file),"utf8"),"base64")));
-  const res=summarize(runPart(part,data,1));
-  console.log(part,JSON.stringify(res));assert(!res.failed.length,"transport row failed");
+  const res=summarize(runPart(part,data,shrink));
+  console.log(part,26-shrink,JSON.stringify(res));assert(!res.failed.length,"transport row failed");
+  const expected=shrink?{d5:79,d6:110,d7:108,four:48,l0:49,l1:49}:{d5:83,d6:116,d7:114,four:50,l0:49,l1:49};
+  assert(res.rows===expected[part],"transport coverage");
  }
 }

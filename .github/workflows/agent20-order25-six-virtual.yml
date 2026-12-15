@@ -1,0 +1,49 @@
+name: Agent20 actual-order six-server transport
+on:
+  push:
+    branches:
+      - ci/agent20
+    paths:
+      - '.github/workflows/agent20-order25-six-virtual.yml'
+      - 'problems/dual-server-nordhaus-gaddum/sims/order25_six_*_agent20.*'
+      - 'problems/dual-server-nordhaus-gaddum/sims/global_t4_agent20.py'
+permissions:
+  contents: read
+jobs:
+  scalar-and-basic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract frozen A30 data and scalar routines
+        working-directory: problems/dual-server-nordhaus-gaddum/sims/
+        run: |
+          test "$(git hash-object Six26A30.tar.gz.b64)" = da2777e4bfc86d78a1e0dd2f42d588ce23ea201d
+          mkdir -p /tmp/a30
+          base64 -d Six26A30.tar.gz.b64 | tar -xz -C /tmp/a30
+      - name: Exact actual-order scalar branch scans and A30 witnesses
+        working-directory: problems/dual-server-nordhaus-gaddum/sims/
+        run: |
+          python3 order25_six_scan_agent20.py /tmp/a30
+          node order25_six_virtual_agent20.js --n26 --a30 /tmp/a30
+          node order25_six_virtual_agent20.js --a30 /tmp/a30
+          python3 global_t4_agent20.py
+  singleton:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check frozen A81 witness blobs
+        working-directory: problems/dual-server-nordhaus-gaddum/sims/order26-six-agent81
+        run: |
+          test "$(git hash-object compact-d5.b64)" = 788fe91307b52c089c67ed33be18c82f944681e3
+          test "$(git hash-object compact-d6.b64)" = a0913abe3bed6c1e2290c4792ffbf199ddaccf69
+          test "$(git hash-object compact-d7.b64)" = 44c1a148312c52ccf2fd35f83a5ad1c256173ace
+          test "$(git hash-object completion-four.b64)" = 74148ccba91a6b22e27898228226ced4f3c7e47e
+          test "$(git hash-object completion-five-l0.b64)" = e64008b505813a91ffa64c9691ce1846bdeafe94
+          test "$(git hash-object completion-five-l1.b64)" = 6a06bc3e102a5ae81c6f24c36d2fe3d50b30234b
+      - name: Independent original and actual-order integer assignment replay
+        working-directory: problems/dual-server-nordhaus-gaddum/sims/
+        run: |
+          node order25_six_virtual_agent20.js --n26
+          node order25_six_virtual_agent20.js

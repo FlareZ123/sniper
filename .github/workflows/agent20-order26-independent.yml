@@ -3,6 +3,10 @@ on:
   push:
     branches:
       - ci/agent20
+    paths:
+      - 'problems/dual-server-nordhaus-gaddum/sims/order26_independent_agent20.py'
+      - 'problems/dual-server-nordhaus-gaddum/sims/nine_cover_agent20.py'
+      - 'problems/dual-server-nordhaus-gaddum/sims/order26_final_farkas_agent75.b64'
 permissions:
   contents: read
 jobs:
