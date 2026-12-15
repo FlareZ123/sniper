@@ -441,3 +441,5 @@ On instance:
 
 - Set S_c(a)=sum_{j=0}^3 G(3^(a+2j+1)5^c). Since E(t)=I(t)/t-2G(t) and I(t)/t=0 mod8, F_c(a)=sum_j E(...) is -2S_c(a) mod8. A136 already proves S_c(a) even; the new F_c mod8 stabilization is therefore equivalently S_c(a) mod4 stabilization in c. This is the actual strengthening over A136 (which gave only evenness). Corrected the research note and problem README accordingly.
 - Lean now includes adjacent_even_genus_same_mod4; regression adds 512 even-genus residue pairs. Updated expected diagnostic output includes adjacent_genus_pairs=512.
+
+- Matched Actions MCP run for CI commit 20ea12887891a09dbcc589b9bff5ef3e5a14684f: https://github.com/FlareZ123/sniper/actions/runs/49603160097; see issue #5701.
