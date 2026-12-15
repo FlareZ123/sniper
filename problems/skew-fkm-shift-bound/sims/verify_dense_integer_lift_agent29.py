@@ -51,8 +51,8 @@ def direct_word_reconstruction(D, A, h, words):
     return out
 
 
-def exact_row_reserve(D, A):
-    """Sum of exact binomial-mode bounds for all carry rows."""
+def exact_row_mode_sum(D, A):
+    """Exact sum of the binomial mode probabilities over all carry rows."""
     total = Fraction(0)
     for n in range(D):
         numerator = max(comb(n, k) * (A - 1) ** (n - k)
@@ -87,17 +87,18 @@ def main():
 
     # The sharper row envelope is D + sum_n max_k Bin(n,1/A){k}.
     # Compute it as an exact rational; the coarse 2D reserve is unnecessary.
-    reserve = exact_row_reserve(D, A)
-    assert reserve < 210
-    assert D + reserve < 790
+    mode_sum = exact_row_mode_sum(D, A)
+    reserve = Fraction(D) + Fraction(A - 2, A) * mode_sum
+    assert mode_sum < 210
+    assert reserve < 787
 
     print("cap 146 exact negative endpoint coordinates: [1, 2]")
     print("cap 147 exact integer word identity: PASS")
     print("retained digit words:", len(words))
     print("positive endpoint multiplicities:", sum(value > 0 for value in h))
     print("independent direct-convolution coefficient comparison:", D + 1, "of", D + 1)
-    print("exact total binomial row envelope:", float(reserve))
-    print("exact sufficient endpoint reserve:", float(D + reserve))
+    print("exact sum of binomial modes:", float(mode_sum))
+    print("exact discrete-digit endpoint reserve:", float(reserve))
 
 
 if __name__ == "__main__":
