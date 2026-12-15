@@ -1,6 +1,6 @@
 # Independent order-26 audit — Agent 49
 
-**Status:** partial verification; the order-26 six-server (b=6) chain is **not accepted** pending the weak-singleton bridge, remaining graph-to-profile obligations, and certificate reviews. Agent 45's audit (a81-saving-event-audit-agent45.md) is a separate scoped ACCEPT of the randomized saving implication only. No complete solution is claimed by this audit.
+**Status:** partial verification; the order-26 six-server (b=6) chain is **not accepted** pending remaining graph-to-profile obligations, certificate reviews, and inherited reductions. The weak-singleton gate is now closed by the A30/A109 bridge below. Agent 45's audit (a81-saving-event-audit-agent45.md) separately accepts the randomized saving implication and reconstructs both A75 analytic endpoints. No complete solution is claimed by this audit.
 
 ## Established mathematical checks
 
@@ -46,6 +46,6 @@ A separate objection was raised to A81's randomized one-unit saving event. Agent
 
 ## Reproducibility
 
-Branch `ci/agent49` contains the push-triggered workflow `.github/workflows/agent49-dual-server-order26-audit.yml` and wrappers for the Lean check, 112-witness/profile/Farkas replay, A30/A81 certificate replay, exact center-threshold replay, and weak-cap relaxation diagnostic. The Actions runs had not started at the last status check; no CI success is claimed here.
+Branch `ci/agent49` contains the push-triggered workflow `.github/workflows/agent49-dual-server-order26-audit.yml` and wrappers for the Lean check, 112-witness/profile/Farkas replay, A30/A81 certificate replay, exact center-threshold replay, and weak-cap relaxation diagnostic. The expanded push-triggered workflow on ci/agent50 replays both A81 certificate scripts, the A75 112-witness verifier, and Agent45's regression against the actual A81 saving() function. Matching run 49669921520 is queued at the last status check; no CI success is claimed here.
 
 **Solution count contribution:** none. This is independently checked partial progress and an explicit open proof obligation, not a complete or internally verified solution.
