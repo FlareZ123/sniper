@@ -1,0 +1,35 @@
+name: Agent151 threshold D11-100 and auxiliary factor
+on:
+  push:
+    branches:
+      - ci/agent151
+    paths:
+      - 'problems/threshold-eccentricity-spectrum/sims/check_threshold_range151.py'
+      - 'problems/threshold-eccentricity-spectrum/sims/ThresholdMomentProduct151.lean'
+      - '.github/workflows/agent151-threshold-range.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and exact integer replay
+        run: |
+          set -euxo pipefail
+          echo '0746d41d6135c65e49229a5db6c0f6087cea9f54c768860da29234e3db7ef152  problems/threshold-eccentricity-spectrum/sims/check_threshold_range151.py' | sha256sum -c -
+          echo '9adab9e097995b6b05eabac2eb49d639cd7c1fe390d68352a63d02af02342739  problems/threshold-eccentricity-spectrum/sims/ThresholdMomentProduct151.lean' | sha256sum -c -
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/threshold-eccentricity-spectrum/sims/ThresholdMomentProduct151.lean | tee axioms151.txt
+          ! grep -E 'sorryAx|ofReduceBool|Lean.trustCompiler' axioms151.txt
+          python3 problems/threshold-eccentricity-spectrum/sims/check_threshold_range151.py --lo 11 --hi 100 | tee threshold151.txt
+          grep -Fx "Totals {'endpoints': 284816, 'T': 88190, 'scalar': 706227, 'moment': 2457} cospectral survivors 0" threshold151.txt
