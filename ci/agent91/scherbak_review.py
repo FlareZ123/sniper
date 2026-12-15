@@ -12,7 +12,7 @@ SOURCES = {
     ),
     "check_root_height_density_agent33.py": (
         "problems/scherbak-truncated-binomial-degeneracy/sims/check_root_height_density_agent33.py",
-        "4b5c7e9f",  # replaced below by exact checked blob from the source revision
+        "136e24888068029b17ce264550d32cfa10dc286d",
     ),
     "RootFrequency33.lean": (
         "problems/scherbak-truncated-binomial-degeneracy/sims/RootFrequency33.lean",
