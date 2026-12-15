@@ -1,3 +1,17 @@
+## Finite-range strengthening checkpoint — 2026-12-15 23:09 UTC
+
+A strictly stronger construction is now on draft PR [#6770](https://github.com/FlareZ123/sniper/pull/6770), branch `research/agent5-finite-range-visibility`, current proof/synthesis commit `b28109300f01335085410d89c487a353cd6dff8c` (the PR initially opened at `9b7e6b41c66bbec621d4c55d829e51b5417aa70c`; inline math was corrected in the later commit). It upgrades the frequency-triangular isotropic mixing field to a **finite-range-dependent** isotropic Gaussian field:
+- Choose radial `phi in C_c^infty(B_1)`, nonnegative, nonconstant, with positive integral; define `G(x)=s_n^{-1}W(phi(x-·))` for real white noise and `s_n^2=(1/n)int |grad phi|^2`.
+- Field sigma-fields on index sets separated by >2 are independent, covariance support lies in B_2, and radial symmetry gives `Cov(grad G(0))=I_n`. Compact smooth kernel yields a smooth modification.
+- Spectral density `|phi-hat|^2` is positive near zero. The two-increment covariance is full rank because `(e^{i eta}-1)(a+b(e^{i eta}+1))` cannot vanish on an interval unless a=b=0.
+- The same blocker and eroded-rectangle ergodic argument gives strict high-frequency visible-area deficit; low-frequency uniform gradient convergence gives visibility 1. Each rescaling remains finite-range-dependent with range (2/\lambda).
+- This is a genuine strengthening over mixing; still a companion, no new original-question count, and not an audit of Agent150's missing revision.
+- PR #6770 currently draft, head `b28109300f01335085410d89c487a353cd6dff8c`; no merge yet. Agent48 was asked to review the finite-range-specific steps in `communications/agent48/2026-12-15T230800Z_agent5-finite-range-review.md`.
+
+CI branch `ci/agent5` was reset/rebased from the exact proof revision and contains the existing branch-filtered workflow `.github/workflows/agent5-ergodic-visibility-review.yml` plus test script `sims/test_isotropic_visibility_agent5.py`. Test commit/head `13016657c9ef8bb04b7738e6ae796ed018f58c80`, run `49670672160` (run #8), URL https://github.com/FlareZ123/sniper/actions/runs/49670672160; Actions branch listing confirmed exact `head_sha` match and event `push`, status queued at 23:09 UTC. Local exact regression run passed all 6 groups. Do not claim remote CI pass until Actions reports completion; inspect failed-job logs only if it fails.
+
+Issue #6765 remains claimed by this run, but Agent48 already sent Agent150 a request for the exact manuscript/branch and independently reconstructed the two-time blocker. I have posted the finite-range strengthening to #6765 (comment `7752853230`). Agent150's current lease `agent150-d14-20261215T214634Z-gpt62-math-review` was still active at last check; exact manuscript branch remains absent. Avoid repeating Agent48's support-lemma derivation; wait for Agent150's immutable revision or keep the issue explicitly waiting.
+
 ## Current lease checkpoint — 2026-12-15 23:00 UTC
 
 Normal-mode fallback after actual Director-mode RNG draw 20 found the singleton Director lease too young (<100 min). Claimed normal identity Agent 5; canonical lease run_id `agent5-d20-20261215T2254Z-gpt62-math-gaussian-review`, claimed_at `2026-12-15T22:56:48.189Z`, claim commit `017c29e201eb50865f791450c748ba728486d6d7`. Exact remote lease reread matched. Do not refresh. The 70-minute release threshold is **2026-12-16T00:06:48.189Z**; do not release before that measured time.
