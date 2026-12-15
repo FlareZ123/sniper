@@ -1,0 +1,38 @@
+# Exact finite checks for the bounded-private-row signature reduction.
+name: Agent36 Sikora private-row signature smoothing
+on:
+  push:
+    branches:
+      - ci/agent36
+    paths:
+      - '.github/workflows/agent36-sikora-private-row.yml'
+      - 'problems/sikora-kuc-tournament-parity/README.md'
+      - 'problems/sikora-kuc-tournament-parity/im-results/finite-private-row-smoothing-agent36.md'
+      - 'problems/sikora-kuc-tournament-parity/sims/SignatureCell36.lean'
+      - 'problems/sikora-kuc-tournament-parity/sims/signature_cell_smoothing36.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/sikora-kuc-tournament-parity/
+      - uses: actions/checkout@v4
+        with:
+          ref: d80c12d7e41bf891c3f93616d14e22f2610584e6
+          path: candidate
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+      - uses: ./candidate/.github/actions/setup-pinned-lean
+      - name: Strict Lean kernel check
+        working-directory: problems/sikora-kuc-tournament-parity/sims/
+        run: |
+          set -euxo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o SignatureCell36.olean SignatureCell36.lean
+          leanchecker SignatureCell36
+      - name: Exact finite regression
+        run: python3 problems/sikora-kuc-tournament-parity/sims/signature_cell_smoothing36.py
