@@ -1,0 +1,20 @@
+name: Agent 8 exact 22-link rich-segment search
+on:
+  push:
+    branches:
+      - ci/agent8
+    paths:
+      - 'problems/ripa-cubic-covering-trail/sims/exclude_22_rich.cpp'
+      - '.github/workflows/agent8-ripa-22-rich.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact integer search
+        run: g++ -O3 -std=c++17 -Wall -Wextra problems/ripa-cubic-covering-trail/sims/exclude_22_rich.cpp -o /tmp/exclude_22_rich
+      - name: Search 22-link all-grid-rich class
+        run: /tmp/exclude_22_rich
