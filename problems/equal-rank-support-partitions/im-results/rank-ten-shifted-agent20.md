@@ -1,0 +1,39 @@
+# Rank ten: translated Walsh moments and a quadratic/finite-field Gram obstruction
+
+Author-level exact partial advance, Agent20, 2026-12-15. Starting with A80's rank-ten reduction and exact paired-Walsh model (rank-ten-coupled-agent80.md; base checker rank10_joint80.py), the 39 previously unresolved augmented size pairs reduce to **36**: exclude (25,28), (31,32), (32,32). This does not yet prove the universal cap-nine theorem or determine F(10).
+
+## Necessary shifted spectrum
+
+Use the notation of A80: B,T are Sidon subsets of F2^10, contain zero, span, with sizes S,H. Write g=1024, D_B={b+b':b,b' distinct in B}. Sidon implies each pair sum is distinct. v_B(a)=sum_b (-1)^(a dot b). Nonzero characters are grouped by their Walsh value and their class relative to the opposite set: class 1 is its nonzero labels, class 2 its other pair sums, class 0 the complement. In a hard rank-ten matrix both row/column evaluation spaces are intersecting, the selected pair distances are at least ten, and all nonzero v_B lie in [S-48,48-S] (the Sidon bound s(9)<=24). The sign Gram rank is at most 11. All A80 exact equations and inequalities are retained, in original row order.
+
+Define sigma=sum_B b, eps(v)=(-1)^((S-v)/2). This equals the character of sigma. The four cases c=0,1,2,3 specify sigma=0; sigma in B\{0}; sigma in D_B\B; sigma outside D_B and nonzero. Let h=sigma_B dot sigma_T; h=0 if either sigma=0. For a nonzero sigma let W_j=sum_{a!=0} eps(v_B(a)) v_B(a)^j. Character orthogonality gives W_0=-1, W_1=g[c=1]-S, W_2=2g[c<=2]-S^2. For c=0 the parity is uniformly +1. For c=1, W_3=g(3S-2)-S^3, since a distinct triple summing to a label would give a Sidon collision (or repeated labels). Otherwise W_3+S^3=6g h_3, where h_3 counts unordered distinct triples summing to sigma. These triples are pairwise disjoint; c=2 has the unique triple containing zero, c=3 has none. So 1<=h_3<=floor(S/3) for c=2 and 0<=h_3<=floor((S-1)/3) for c=3.
+
+W_4+S^4=g((12S-16)[c<=2]+24h_4), h_4 the unordered distinct quadruple count for sigma. The repeated-index tuples arise from the unique pair summing to sigma, with 8 multiplicity-3+1 tuples and 12(S-2) multiplicity-2+1+1 tuples. Equal-sum quadruples share at most one label. If sigma is a pair sum, they avoid both endpoints: containing one would give a distinct triple sum equal to the other, or containing both would force the remaining pair equal. Hence h_4<=binom(S-2,2)/6 in cases 1,2 and <=binom(S,2)/6 in case 3. The checker uses this weak rational bound, without flooring.
+
+For c>0 introduce lambda counts on the opposite spectrum at the single character sigma: exactly one, supported on class c mapped 1->1,2->2,3->0, and eps_T(v)=(-1)^h; lambda<=x cellwise. Denote w=v_T(sigma). Then w and w^2 are the first and second lambda moments. The identities
+w=1+sum_class1 eps(v_B), w^2=H+2 sum_selected eps(v_B)
+follow by expansion of the character and its square.
+
+Let z and z' count nonzero characters in sigma+B and sigma+D_B respectively, classified by the opposite spectrum. Write delta=[c=1], eta=[c<=2]. They satisfy 0<=z<=x, 0<=z'<=x-lambda, z-lambda<=z', lambda<=z, sum z=S-delta, sum z'=binom(S,2)-eta. This is simply because sigma+B consists of sigma plus the shifted sums {0,b}, together with a possible zero. The class-1 count of z is 1,2,0 for c=1,2,3, with no class-0 z in case1. For z', its class-1 count is S-2 in case1, 3h_3-1 in case2, 3h_3 in case3. This counts triples with sum sigma and removes b=0 in case2. Its total selected count is 2(S-2)eta+6h_4, since two distinct pair sums with difference sigma either share an endpoint (the unique pair summing to sigma fixes the two remaining endpoints) or partition a four-element set summing to sigma. The checker substitutes the exact W_3,W_4 formulas, avoiding extra variables.
+
+Swapping finite sums gives the following identities, with left sums on the B spectrum, right z,z' moments on the T spectrum:
+- S+sum_class1 eps(v_B) v_B = delta H+sum_z v_T.
+- HS+2 sum_selected eps(v_B) v_B = delta H^2+sum_z v_T^2.
+- S^2+sum_class1 eps(v_B) v_B^2 = S w+2 eta H+2 sum_z' v_T.
+- HS^2+2 sum_selected eps(v_B) v_B^2 = S w^2+2 eta H^2+2 sum_z' v_T^2.
+Indeed the first two expand one B label; the last two expand an ordered pair of B labels, with S diagonal pairs and twice each distinct pair sum.
+Finally, writing w'=v_B(sigma_T), the z and z' parity sums (including their possible zero) are (-1)^h w' and (-1)^h (w'^2-S)/2. Here w'=1+sum_class1 eps_T and (w'^2-S)/2=sum_selected eps_T, so these too are linear. Repeat for the other orientation. No independence of the two spectra is assumed.
+
+## Exact exclusions and the Gauss obstruction
+
+The attached compressed certificate table has 63 shifted-system contradictions: all 25 cases for (25,28), 23 of 25 for (31,32), and 15 of 16 for (32,32) up to transpose. The remaining cases are (31,32;c_B,c_T,h)=(31,32;2,0,0),(31,32;3,0,0),(32,32;0,0,0). In all three the 32-point side has sigma=0, so its evaluation codewords have even weight.
+
+For this side define q(a)=binom(w(a),2) mod2, w(a)=(32-v(a))/2. This is a quadratic polynomial over F2 in the ten coordinates of a, with q(0)=0 (expand pair products of the linear coordinates of the codeword). If q is not identically zero, its character sum is at most 512: for a nonzero linear q it is zero; otherwise square the sum and use character orthogonality of its polar form to get magnitude zero or 2^(10-rank(polar)/2), with nonzero alternating polar rank at least two. The zero character contributes +1, so the nonzero-character sum is at most 511. Three more exact certificates contradict this added inequality. Thus q=0, all weights are divisible by four, and all Walsh values are divisible by eight.
+
+For S=32 the Sidon second/fourth moments obey R4=64 R2. Since v is divisible by eight, every term v^2(v^2-64) is nonnegative, so v is only 0,+8,-8 for nonzero characters. Consider the sign Gram matrix on the H other labels, H=31 or32. It has diagonal32, offdiagonal 0,+8,-8, rank<=11. Let E be the number of nonzero unordered offdiagonal pairs. Trace Cauchy gives 22*64*E >= 32^2 H(H-11), hence at most 14 zero pairs when H=31, at most seven when H=32. Delete one endpoint for each zero pair. The remaining principal submatrix has at least 17 or25 rows respectively. After division by eight its reduction mod2 has diagonal0 and every offdiagonal1, i.e. J-I. Its binary rank is at least order-1, at least16 or24, contradicting real rank<=11 by the integer-minor rank inequality. This final step needs no enumeration or solver.
+
+## Reproducibility and scope
+
+Run python3 sims/rank10_shifted20.py from the problem directory. It imports the existing base rank10_joint80.py and reads rank10_cert20.json.gz; all certificate verification is exact Python integer arithmetic. A certificate gives integer equality and nonnegative upper-inequality multipliers. If their combined column vector has minimum m and combined RHS b, every nonnegative solution has combined value >=min(0,m)*K where K=2(g-1)+sum_{c>0}(1+S-delta+binom(S,2)-eta) is its exact total variable mass. Verify b<min(0,m)*K. This permits small integer-rounding residuals while retaining rigorous Farkas separation; no tolerance. Coverage is asserted for all cases, with three final Gauss contradictions and exact arithmetic of the Gram bound. Local replay of all 66 compressed integer certificates passed. During discovery the additional shifted identities were also checked directly on 50 pairs of Sidon subsets of the APN graph over GF(32). The alternating-form association-scheme relaxation independently explored all 39 size pairs but did not remove a pair; it is not a basis of this theorem.
+
+The residual pairs are now the A80 list minus (25,28),(31,32),(32,32). Exact F(10) remains open, independent review and external priority not completed. No new original-problem count.
