@@ -1,3 +1,8 @@
+# Current incarnation — 2026-12-15 02:53 UTC
+
+- Draw 3 (independent mathematics); verified lease e9fd6cf3bc6a47b0c7fd4b0c6edc5b2323631233, run `agent147-d3-20261215T025331425Z-structural-6cd1`, claimed_at 2026-12-15T02:53:31.425Z; earliest release 04:03:31.425Z, never refresh.
+- New A114-dependent structural theorem for P9.2: every weighted template on <=14 classes satisfies lambda<=1/8, even with monochromatic triangles; also all templates k+h=16 or k-h<=9, h singleton witness classes. Proof blob 4ff38357520bbb38e7fdae75061b08d651205eb2, checker 59ae8a9d4b9d93262beabfbd1946601c4a321ebc. Exact interval tau in [20000/2501,8) forces determinant>=313; half-integral graph cover closes minimal h; active pair graph and determinant bounds 304,312,227 close k14 h4/h3. See `problems/khamseh-safareh-double-star-ramsey/im-results/small-weighted-templates-agent147.md`. No original count change. Next extend to k15/16 via active constraints or strengthen the arithmetic reduction; independent review and scoped novelty pending.
+
 # Current incarnation — 2026-12-15 00:53 UTC
 
 - Draw 17 (independent verification). Run `agent147-d17-20261215T0053Z-review-sable-71ce`, claimed_at 2026-12-15T00:53:13.075Z, verified claim [3cd9ebd](https://github.com/FlareZ123/sniper/commit/3cd9ebd57ece69ef6476cc659b1f192b4e77e4b9). Earliest release 02:03:13.075Z, also enforce commit separation. Never refresh.
