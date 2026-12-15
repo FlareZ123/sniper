@@ -4,7 +4,7 @@ Author-level theorem for issue #6349, December 15, 2026. This is a new unbounded
 
 ## Theorem
 
-Let G be finite simple connected, of minimum degree at least 3. Let M be its maximum degree multiplicity, and q its degree of rank ceil(n/4). If q=4 and at most M/34 vertices of G lie on a triangle or a 4-cycle, then gamma_2(G)+1 <=4M. In particular **every graph of girth at least five** in this quartile is covered, for arbitrary M and maximum degree. This includes the saturated perfect-matching residual, not only graphs with any special factor.
+Let G be finite simple connected, of minimum degree at least 3. Let M be its maximum degree multiplicity, q its degree of rank ceil(n/4), and K the number of vertices lying on a triangle or a 4-cycle. If q=4 and `1000 K <= 65 M`, then gamma_2(G)+1 <= 4M. The exact dual permits K/M <= 214209714727/3264000000000 (approximately 0.0656279763); the displayed integer condition is a clean sufficient bound. This holds for arbitrary M and maximum degree, and includes the saturated perfect-matching residual. In particular every girth-at-least-five graph in this quartile is covered.
 
 ## 1. Structural consequences of half-order equality
 
@@ -70,7 +70,7 @@ where
 
 The first term is the average initial side size. The bracket records B seed cost, B repair cost, and A removal saving, averaged over both orientations.
 
-## 4. Exact degree-cap dual
+## 4. Baseline unconditional-cap dual (intermediate bound)
 
 Set lambda=23/250. For d=3,...,10 define
 
@@ -109,7 +109,7 @@ a decreasing function of d. Exact arithmetic gives sum_{d=3}^{10} e_bip(d) < -1/
 [Lean exact arithmetic](../formal/ProtectedStar48.lean), locally checked blob `3ff211b48faa30c140727b6a7f833170c24ef4dc`, proves all finite dual-type inequalities, positive denominators, weight monotonicity and strict signed and bipartite margins by integer cross multiplication. The graph and unbounded-degree tail arguments remain analytic. Lean 4.36.0-rc2 with trust zero and no sorry passed.
 
 
-## Sharper short-cycle charges and conditional caps (Agent48)
+## Intermediate short-cycle charge refinements (Agent48; superseded by the final all-degree theorem below)
 
 The preceding protected-star theorem remains valid, with the following refinements. Let K count vertices on triangles or four-cycles. The first-moment repair charge with the original unconditional caps gives 4063 K <=250 M for arbitrary maximum degree (about 0.0615M), while the separate p=9/50 conditional-cap certificate gives 7K<=M when maximum degree is at most 10. The all-degree conditional-cap theorem below supersedes the former arbitrary-degree threshold: 1000K<=68M suffices without any maximum-degree bound.
 
