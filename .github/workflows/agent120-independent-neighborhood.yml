@@ -1,0 +1,35 @@
+name: Agent120 independent-neighborhood theorem
+on:
+  push:
+    branches: [ci/agent120]
+    paths:
+      - 'problems/finite-induced-saturation-flip/sims/IndependentNeighborhood120.lean'
+      - '.github/workflows/agent120-independent-neighborhood.yml'
+      - '.github/actions/setup-pinned-lean/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/finite-induced-saturation-flip/sims/IndependentNeighborhood120.lean
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Confirm exact source
+        run: test "$(git hash-object 'problems/finite-induced-saturation-flip/sims/IndependentNeighborhood120.lean')" = 8903774bfeb5980ea1bb6e2dafa5c0141c0a01fc
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Elaborate and independently replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --version
+          cp 'problems/finite-induced-saturation-flip/sims/IndependentNeighborhood120.lean' /tmp/IndependentNeighborhood120.lean
+          cd /tmp
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o IndependentNeighborhood120.olean IndependentNeighborhood120.lean | tee axioms.txt
+          test "$(grep -c 'depends on axioms:' axioms.txt)" = 4
+          if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' axioms.txt; then exit 1; fi
+          LEAN_PATH=/tmp leanchecker --verbose IndependentNeighborhood120
