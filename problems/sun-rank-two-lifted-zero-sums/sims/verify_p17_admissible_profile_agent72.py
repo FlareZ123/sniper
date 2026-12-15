@@ -86,16 +86,24 @@ assert min(witness_count) == 24 and max(witness_count) == 93
 
 pattern_by_ids = {row[3]: row for row in patterns}
 coefficients = [0] * len(X)
+exact_coefficients = [0] * len(X)
 rhs_x = rhs_y = 0
+exact_rhs_x = exact_rhs_y = 0
 for weight, ids in CARRY_CERTIFICATE:
     assert len(ids) == 6 and len(set(ids)) == 6
     row = pattern_by_ids[ids]
     for i, coefficient in enumerate(row[0]):
         coefficients[i] = (coefficients[i] + weight * coefficient) % P
+        exact_coefficients[i] += weight * coefficient
     rhs_x = (rhs_x + weight * row[1]) % P
     rhs_y = (rhs_y + weight * row[2]) % P
+    exact_rhs_x += weight * row[1]
+    exact_rhs_y += weight * row[2]
 assert coefficients == [0] * len(X)
-assert (rhs_x, rhs_y) == (7, 0)
+assert exact_coefficients == [85, 0, 68, 51, 17, 17, 17, 17, 0, 17, 51, 34, 0, 17, 17, 34, 17, 17, 17, 0, 17]
+assert (exact_rhs_x, exact_rhs_y) == (1231, 1275)
+assert all(value % P == 0 for value in exact_coefficients)
+assert (rhs_x, rhs_y) == (7, 0) == (exact_rhs_x % P, exact_rhs_y % P)
 
 def rank_mod_p(matrix, ncols):
     a = [[value % P for value in row] for row in matrix]

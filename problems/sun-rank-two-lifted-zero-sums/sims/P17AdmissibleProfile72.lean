@@ -71,6 +71,16 @@ def coefficientSum (t : Nat) : Nat :=
 def rhsSumX : Nat := rows.foldl (fun s r => s + r.weight * r.rhsX) 0 % p
 def rhsSumY : Nat := rows.foldl (fun s r => s + r.weight * r.rhsY) 0 % p
 
+def coefficientSumExact (t : Nat) : Nat :=
+  rows.foldl (fun s r => s + r.weight * r.indices.count t) 0
+def rhsSumXExact : Nat := rows.foldl (fun s r => s + r.weight * r.rhsX) 0
+def rhsSumYExact : Nat := rows.foldl (fun s r => s + r.weight * r.rhsY) 0
+def exactCoefficientVector : List Nat :=
+  [85,0,68,51,17,17,17,17,0,17,51,34,0,17,17,34,17,17,17,0,17]
+def exactCertificateValid : Bool :=
+  (List.range 21).map coefficientSumExact == exactCoefficientVector &&
+  rhsSumXExact == 1231 && rhsSumYExact == 1275
+
 def certificateValid : Bool :=
   rows.length == 14 && rows.all rowValid &&
   (List.range 21).all (fun t => coefficientSum t == 0) &&
@@ -79,6 +89,7 @@ def certificateValid : Bool :=
 example : supportValid = true := by native_decide
 example : rigidityValid = true := by native_decide
 example : certificateValid = true := by native_decide
+example : exactCertificateValid = true := by native_decide
 
 theorem swapCarriesFromShortBadModel (prime : Int) (hprime : prime ≠ 0)
     (b₁ b₂ : ShortBadLiftModel.V)

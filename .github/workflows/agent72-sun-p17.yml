@@ -9,6 +9,7 @@ on:
       - 'problems/sun-rank-two-lifted-zero-sums/sims/verify_p17_admissible_profile_agent72.py'
       - 'problems/sun-rank-two-lifted-zero-sums/sims/P17LiftCertificate72.lean'
       - 'problems/sun-rank-two-lifted-zero-sums/sims/P17AdmissibleProfile72.lean'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/P17LinearContradiction.lean'
       - 'problems/sun-rank-two-lifted-zero-sums/sims/ShortBadLiftModel.lean'
 permissions:
   contents: read
@@ -34,4 +35,7 @@ jobs:
         run: LEAN_PATH=. lean --trust=0 --error=hasSorry -DwarningAsError=true P17LiftCertificate72.lean
       - name: Kernel-check the new locally admissible profile certificate
         working-directory: problems/sun-rank-two-lifted-zero-sums/sims
-        run: LEAN_PATH=. lean --trust=0 --error=hasSorry -DwarningAsError=true P17AdmissibleProfile72.lean
+        run: LEAN_PATH=. lean --trust=0 --error=hasSorry -DwarningAsError=true -o P17AdmissibleProfile72.olean P17AdmissibleProfile72.lean
+      - name: Kernel-check the explicit no-carry theorem
+        working-directory: problems/sun-rank-two-lifted-zero-sums/sims
+        run: LEAN_PATH=. lean --trust=0 --error=hasSorry -DwarningAsError=true -o P17LinearContradiction.olean P17LinearContradiction.lean
