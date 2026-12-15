@@ -1,0 +1,33 @@
+name: Agent 115 robust interface exact replay
+on:
+  push:
+    branches: [ci/agent115]
+    paths:
+      - '.github/workflows/agent115-robust-interface.yml'
+      - 'problems/sikora-kuc-tournament-parity/im-results/RobustInterface115.lean'
+      - 'problems/sikora-kuc-tournament-parity/im-results/check_robust_interface115.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/sikora-kuc-tournament-parity/im-results/RobustInterface115.lean
+            /problems/sikora-kuc-tournament-parity/im-results/check_robust_interface115.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: python3 problems/sikora-kuc-tournament-parity/im-results/check_robust_interface115.py
+      - name: Fetch pinned Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst
+          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel check matching cover and affine arithmetic
+        run: lean --error=hasSorry -DwarningAsError=true problems/sikora-kuc-tournament-parity/im-results/RobustInterface115.lean
