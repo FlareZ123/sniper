@@ -120,3 +120,18 @@ for j in range(1,41):
     p=q
     assert sum(map(abs,p))==factorial(j+1)
 print("Sharpened index constants and polynomial norm checks passed.")
+
+for a in range(3,10001):
+    m=isqrt(4*a+1)
+    if m*m<4*a+1: m+=1
+    K=2*m+1
+    H=2*K*(K-1)
+    b=64*a*a
+    assert H+2<61*a
+    assert b>max(H,K+1,a*(H+2)) and b>=64*a
+    assert Fraction(2,H)*(K*(K-1)//2-1)<Fraction(1,2)
+    assert Fraction(19,6)**2*2<Fraction(9,2)**2
+    assert Fraction(1,64)+Fraction(9,16)<Fraction(47,64)
+    assert Fraction(73,64*a)<Fraction(47,64)
+    assert 640*a*a+20*a<647*a*a
+print("Remaining first-index range sharpened constants passed.")
