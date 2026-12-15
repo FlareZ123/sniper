@@ -196,6 +196,34 @@ def coprime_ratio_family(d):
     return len(holes_seen)
 
 
+
+def tau_k(n, k):
+    value = 1
+    p = 2
+    while p * p <= n:
+        if n % p == 0:
+            exponent = 0
+            while n % p == 0:
+                n //= p
+                exponent += 1
+            value *= comb(exponent + k - 1, k - 1)
+        p += 1
+    if n > 1:
+        value *= k
+    return value
+
+
+def coprime_pair_count(X):
+    count = 0
+    for a in range(X, 2 * X):
+        if a % 2 == 0:
+            continue
+        for b in range((a + 2) // 3, 2 * a // 3 + 1):
+            if b % 2 and gcd(a, b) == 1:
+                count += 1
+    return count
+
+
 def main():
     # Direct Wronskian expansion and Q[x] gcd, independent of the formula.
     for d in range(4, 10):
@@ -235,6 +263,19 @@ def main():
                 right = scale * comb(d, j)
                 assert left == right, (d, q, j, left, right)
     print("exact binomial derivative-lift identity: d<80, q<25 PASS")
+
+    # Multiplicative-function inequalities behind the O(d log^8 d) bound.
+    for n in range(1, 10_001):
+        assert tau_k(n * n, 2) <= tau_k(n, 3)
+        assert tau_k(n, 3) ** 2 <= tau_k(n, 9)
+    for a in range(1, 101):
+        for b in range(1, 101):
+            assert tau_k(a * b, 3) <= tau_k(a, 3) * tau_k(b, 3)
+    print("tau_2(n^2)<=tau_3(n), tau_3(n)^2<=tau_9(n), submultiplicativity: PASS")
+    for X in (100, 300, 1000):
+        pairs = coprime_pair_count(X)
+        assert pairs > X * X // 10
+    print("coprime odd-pair density regression: X=100,300,1000 PASS")
 
     for d in (256, 10_000, 1_000_000, 100_000_000, 10_000_000_000):
         count = squarefree_ratio_family(d)
