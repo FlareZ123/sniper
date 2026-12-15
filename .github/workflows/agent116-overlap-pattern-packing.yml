@@ -28,9 +28,11 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Check affine cofactor and cyclic descent lemmas
+      - name: Check cofactor, cycle descent and power remainder lemmas
         run: |
           set -euo pipefail
           lean --version
           lean --trust=0 problems/consecutive-prime-block-determinants/sims/LogCycle116.lean | tee "$RUNNER_TEMP/lean-axioms.txt"
+          lean --trust=0 problems/consecutive-prime-block-determinants/sims/OppositeCofactor116.lean | tee -a "$RUNNER_TEMP/lean-axioms.txt"
+          lean --trust=0 problems/consecutive-prime-block-determinants/sims/WidthEight116.lean | tee -a "$RUNNER_TEMP/lean-axioms.txt"
           if grep -q sorryAx "$RUNNER_TEMP/lean-axioms.txt"; then exit 1; fi
