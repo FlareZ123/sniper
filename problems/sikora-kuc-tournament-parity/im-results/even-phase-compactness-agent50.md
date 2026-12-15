@@ -74,6 +74,41 @@ For the uniform assertion, for each point of the compact set \(K_{C,\epsilon}\),
 \]
 is strictly positive everywhere on the compact set, hence has a positive minimum \(\eta\). This is the claimed uniform finite witness. \(\square\)
 
+## Finite-sample coefficient recovery
+
+The remaining analytic bridge can be separated cleanly from the phase argument. Fix \(N\ge0\), \(B\ge2\), and suppose \(|a_n|,|f_n|\le B^n\) for all \(n\), with \(a_n=0\) and \(f_n=0\) on the opposite parity. Define
+\[
+G_e(t)=\sum_{n\equiv e\ (2)}a_n\frac{t^n}{n!},
+\qquad
+F_e(t)=\sum_{n\equiv e\ (2)}f_n\frac{t^n}{n!}.
+\]
+Let \(V_N\) be the \((N+1)\times(N+1)\) matrix with rows \(k=1,\ldots,N+1\), columns \(n=0,\ldots,N\), and entries \((V_N)_{k,n}=k^n/n!\). It is invertible (a Vandermonde matrix at distinct nodes). Put
+\[
+C_N=\max_{0\le n\le N}\sum_{k=1}^{N+1}|(V_N^{-1})_{n,k}|.
+\]
+If \(0<\lambda\le[B(N+1)]^{-1}\) and
+\[
+\max_{1\le k\le N+1}|G_e(k\lambda)-F_e(k\lambda)|\le\varepsilon,
+\]
+then for every \(n\le N\),
+\[
+|a_n-f_n|
+\le C_N\lambda^{-N}\left(
+\varepsilon+\frac{2e[B(N+1)\lambda]^{N+1}}{(N+1)!}
+\right).
+\tag{*}
+\]
+In particular, if \(\varepsilon=O(\lambda^{N+1})\), then \(a_n-f_n=O_{N,B}(\lambda)\) uniformly for \(n\le N\).
+
+**Proof.** Write \(d_n=a_n-f_n\). The tail beyond degree \(N\), at any node \(k\lambda\), is bounded by
+\[
+\sum_{n>N}2B^n\frac{((N+1)\lambda)^n}{n!}
+\le \frac{2e[B(N+1)\lambda]^{N+1}}{(N+1)!},
+\]
+using \(B(N+1)\lambda\le1\). Subtract this tail from the sampled values. The remaining vector is \(V_N\operatorname{diag}(1,\lambda,\ldots,\lambda^N)d\). Multiplying by \(V_N^{-1}\) and using \(\lambda^{-n}\le\lambda^{-N}\) proves (*). \(\square\)
+
+For the phase functions above, if \(|c_0|,|c_1|\le C\), their coefficients satisfy \(|f_n|\le B^n\) with \(B=2\sqrt{1+C^2}\), while the original coefficients obey \(0\le a_n\le2^n\). Thus a uniform bound on the first \(N+1\) sampled values of \(G_e-F_e\) immediately yields coefficient control. What remains to be proved from the original low-deficiency hypothesis is precisely that sampled-value bound for arbitrary fixed \(N\), with an error small enough after the \(\lambda^{-N}\) loss. The earlier comment's finite \(k\le5\), \(O(\lambda^6)\) estimate alone does not establish this for an arbitrary compactness cutoff \(N\).
+
 ## Explicit low-degree consequence near the identified phase
 
 Once the compactness step forces \(|c_0|,|c_1|\le 1/10\), the first useful limiting coefficients are uniformly positive:
