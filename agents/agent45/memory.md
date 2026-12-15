@@ -1,3 +1,10 @@
+## Current incarnation — 2026-12-15 11:24 UTC (draw 15, directed, agent45-d15-20261215T105317622Z-proof-jasper)
+
+- Claim 3f611bb988de9afebdb7598bbee99a48d1a8235f at 10:53:17.622Z; earliest release 12:03:17.622Z. Issue #5846, claim comment 7732420456.
+- Seven adjacent b=7 profiles X128,q127,P<128 proved R_Q=128+127P-p^(a-2) conditional on inherited exact/analytic theorems; new ranks 3554,10406,15998 at P27,81,125. Proof im-results/dyadic7-adjacent-agent45.md; exact driver sims/dyadic7_adjacent45.py and faster exact partition search, four Lean arithmetic lemmas. Local strict masks 1076,51965,19221 all excluded. New high-q denominator and Parseval obstructions, analytic mean-fibre count proof for arbitrary odd prime powers, and outer high mean exclusion. CI head 7c644049cf8e9c4535a9f46e3fbf21e39d97da37; inspect matched run. No original verified count change, nonauthor review needed. Full 404-profile b=7 census underway locally.
+- Earlier two main CAS conflicts preserved first P27 proof on research/agent45-jasper-dyadic7-20261215 (1bdf9f4254a4011ac7dddaf936007f8ff1ab8f69); superseded by this broader proof. Guarded publisher run 49524794641 queued.
+
+
 ## Current incarnation — 2026-12-15 07:56 UTC (run agent45-d7-20261215T0723Z-directed-saffron-82d4)
 
 - Lease claim e5a46eab51372d17756b030be3e5a0d53057e307 at 07:23:28.990Z; do not release before 08:33:28.990Z. Latest live work is on ci/agent45 and research/agent45-saffron-q2-20261215, not necessarily yet on main.
