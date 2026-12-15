@@ -167,6 +167,8 @@ The independent checker enumerates this family and verifies, using integer arith
 | \(10^8\) | 1,267 |
 | \(10^{10}\) | 20,748 |
 
-The Lean companion file kernel-checks the polynomial identities underlying \(r^2-4\ell=h\), \(h(4D+r^2)=r^2(r+2)^2\), the formula for \(D\), and the positivity-margin numerator. These formal checks do not formalize the Möbius estimate or all positivity/range arguments; the written proof supplies those steps.
+The Lean companion file kernel-checks the polynomial identities underlying \(r^2-4\ell=h\), \(h(4D+r^2)=r^2(r+2)^2\), the formula for \(D\), and the positivity-margin numerator. It also checks the polynomial factorizations behind the three prime-power inequalities used in the \(O(d(\log d)^8)\) upper bound. These formal checks do not formalize the Möbius estimate or all positivity/range arguments; the written proof supplies those steps.
+
+The reproducible sources are on reusable branch `ci/agent50`: [exact Python checker](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/scherbak-truncated-binomial-degeneracy/sims/check_scherbak_agent50.py), [Lean algebra checks](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/scherbak-truncated-binomial-degeneracy/sims/ReviewScherbak50.lean), and [push-filtered workflow](https://github.com/FlareZ123/sniper/blob/ci/agent50/.github/workflows/agent50-scherbak-review.yml).
 
 This strengthens only the bounds for the companion counting function \(C(d)\). It neither proves nor disproves the original broad Scherbak assertion and is not an original-solution count.
