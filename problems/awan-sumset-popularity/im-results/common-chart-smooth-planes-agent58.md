@@ -52,8 +52,8 @@ For V_act<=h/4 the cutoff count is O_k(1) by A40 Section 3, even for branching f
     O(q^(k-2) h^eps U^(n-1) V^(n-3) L^3 R).
 
 Writing U~h^(1-alpha), V~h^(1-beta), 0<=beta<=alpha<=1, these exponents are
-    2n-4-(n-4)alpha-(n+1)beta,
-    2n-4-(n-5)alpha-(n+6)beta.
+    2n-4-(n-4)alpha-(n-2)beta,
+    2n-4-(n-5)alpha-n beta.
 Both are <=2n-4 for n>=5.
 
 For (B), at most two selected ear pairs are terminal insertion pairs. For each such terminal drop its row wedge weights, but retain the fan enumeration. A40 bounds its number of choices by O(A_i B_i/L) for nonaxis or O(B_i) for axis; both are O(B_*^2/L), since B_*>=L. For the other terminals, the usual summed weights are <=O(1) for nonaxis (whether one or two free rows), and <=O(L) for axis (at most two). With s selected terminals, 0<=s<=2, the product is at most O(L^2 (B_*^2/L)^s) <= O(B_*^4), using L<=B_* and B_*>=1. Selected nonterminal ear pairs have only the O(1) cost of Section 2. Thus the base times this product is
@@ -97,4 +97,4 @@ This yields TWO independent L^-1 volume gains, relative to O(U) by O(V) axis row
 
 Sum dyadic scales and terminal-height shells, adjusting eps. The estimates are uniform in the level, fan size and polynomial coefficient heights; they apply to counts of valid integer reduced bases multiplied by the saturated-plane tuple weight, as in A40. This is the asserted sharp prescribed-frequency power on (A) and (B), including unrestricted fan lengths. The conclusion depends on inherited author-level arithmetic and geometric lemmas; it is not an independent verification of them or an unrestricted Q1 threshold theorem. In particular low-V and nonhorizontal n=5 paired-join populations are not settled by the coarse terminal enumeration.
 
-The new points relative to A119's local conic lemma are (i) common parent-coordinate changes in both rows of a difference transfer, (ii) sacrificing at most two selected ear wedge weights and paying explicitly for their terminal choices for balanced pair transfers, (iii) connectedness of balanced rooted cutoff masks, and (iv) the forced two-near-row gain when a purely horizontal nonstraddling paired plane has rank two. The proof of the mask frontier and near-row assertions is analytic and holds for arbitrary path lengths. A companion exact finite diagnostic is planned in sims/common_chart58.py; it will test the finite sign table, unimodular transfer bases, balanced mask frontier combinatorics and exponent inequalities, not the unbounded asymptotic or a full Lean formalization.
+The new points relative to A119's local conic lemma are (i) common parent-coordinate changes in both rows of a difference transfer, (ii) sacrificing at most two selected ear wedge weights and paying explicitly for their terminal choices for balanced pair transfers, (iii) connectedness of balanced rooted cutoff masks, and (iv) the forced two-near-row gain when a purely horizontal nonstraddling paired plane has rank two. The proof of the mask frontier and near-row assertions is analytic and holds for arbitrary path lengths. A companion exact finite diagnostic [common_chart58.py](../sims/common_chart58.py) tests the finite sign table, unimodular transfer bases, balanced mask frontier combinatorics and exponent inequalities, not the unbounded asymptotic or a full Lean formalization.
