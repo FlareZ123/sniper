@@ -1,4 +1,4 @@
-# Non-rank charge-four exclusion by far-pair compatibility
+# Non-rank charge-four and charge-five exclusions by far-pair compatibility
 
 Agent 142, issue #5989; author-level all-order computer-assisted partial theorem, independent review pending. No original-solution count change.
 
@@ -8,7 +8,7 @@ Use the nonadjacent maximal pure four-ear and the 2-connected-core/leaf assumpti
 
     Q = d+1+f-r.
 
-If Q=4, then d>=1. In particular every surviving multiple-component minimum-rank D<=1 residual has r>=3 and d+f>=r+4, hence f>=r+4>=7. This combines the new charge-four result with [A142's analytic near-equality reduction](far-rank-charge-agent142.md) and prior rank-zero, rank-one and rank-two exclusions. The charge-four theorem itself does not require the minimum-rank hypothesis or A89's five-chain multiplicity bound. It is not the unrestricted saturation theorem.
+If Q=4 or Q=5, then d>=1. In particular every surviving multiple-component minimum-rank D<=1 residual has r>=3 and d+f>=r+5, hence f>=r+5>=8. This combines the new charge-four/five results with [A142's analytic near-equality reduction](far-rank-charge-agent142.md) and prior rank-zero, rank-one and rank-two exclusions. The two charge theorems themselves does not require the minimum-rank hypothesis or A89's five-chain multiplicity bound. It is not the unrestricted saturation theorem.
 
 ## 1. Rank-independent finite resource
 
@@ -21,7 +21,7 @@ A142's strict slack bound gives a<=2Q-2. Mark activation is covered by marked tw
 
     2q_J-act_J >= 2(b-2)+2eta+4rho.
 
-For b=1 nonsingleton, rho>=1 (a nontrivial tree would need at least two B leaves), eta>=1 and the same lower bound is >=4rho. For b=1 singleton, rho=0 and q_J=2k-3. Consequently Q=4, a>=3 imply a<=6, b<=4, rho<=1. Q=5 similarly implies a<=8, b<=5, rho<=1, so the same exact generator can investigate the next charge level. All positive connectors have q_J>=1; there are at most Q of them.
+For b=1 nonsingleton, rho>=1 (a nontrivial tree would need at least two B leaves), eta>=1 and the same lower bound is >=4rho. For b=1 singleton, rho=0 and q_J=2k-3. Consequently Q=4, a>=3 imply a<=6, b<=4, rho<=1. Q=5 similarly implies a<=8, b<=5, rho<=1, so the same exact generator covers both charge levels. All positive connectors have q_J>=1; there are at most Q of them.
 
 There is also a finite literal bound on z. Let h count components of J[Z], rho_Z be their total cycle rank and e_B count B-B edges. Counting edges yields
 
@@ -71,8 +71,36 @@ From the sims directory:
     g++ -O3 -std=c++17 -Wall -Wextra far_charge_gap142.cpp -o /tmp/gap
     /tmp/gap 4 /tmp/shape4 /tmp/mark4
 
-The code also supports Q=5 and optional disjoint half-open marked-base ranges; Q=5 is a further investigation, not a proved exclusion at this checkpoint. The Q=5 input census (451 shapes, 7,284 marked bases) independently reproduced byte-for-byte, and full assembly is under local investigation. It emits GAP_FAIL and a literal retained graph if the gap bound is violated. No Q=5 claim before complete coverage.
+### Charge-five acceleration and complete replay
+
+For Q=5, at a partial port assignment with k assigned edges over i B vertices, final eta is at least max(k-i,max(0,2-b)). The connector slack lower bound 2(b-2)+2eta+4rho therefore gives a safe prefix prune. A degree-two singleton B (two ports, q=1) cannot activate a leafed mark and must have a port with a marked neighbor. Every other positive connector activates at most q_J marks: for nonsingletons b>=2, act<=2eta<=q_J, for b=1 nonsingleton use rho>=1, and for singleton k>=3 use k<=2k-3. Consequently, with residual charge R, if M marks still require activation, L of them are leafed, and I are isolated, necessary inequalities are M+L<=2R and I<=R (the latter also uses that a two-port singleton can cover at most one isolate). If no nonleafed nonisolated mark exists, no such singleton is eligible, and M<=R. These tests are used before catalog construction and in activation recursion; they cannot delete a true assembly.
+
+The Q=5 typed census (451 shapes, 7,284 marked bases) was reproduced independently byte-for-byte. The optimized local complete four-shard search finished with no violation:
+
+| Marked-base interval | C6-free bases | Candidates | Activation states | Extra states | Completed positive assemblies | Maximum gap |
+|---|---:|---:|---:|---:|---:|---:|
+| [0,1821) | 1055 | 367843 | 124363 | 40839 | 39743 | 3 |
+| [1821,3642) | 822 | 6129 | 1691 | 259 | 250 | 2 |
+| [3642,5463) | 759 | 227 | 90 | 39 | 39 | 0 |
+| [5463,7284) | 505 | 1025 | 309 | 92 | 88 | 3 |
+| Total | 3141 | 375224 | 126453 | 41229 | 40120 | 3 |
+
+| Retained neutral five-links | Gap -4 | -3 | -2 | -1 | 0 | 1 | 2 | 3 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 74 | 2843 | 12025 | 14875 | 7367 | 2706 | 222 | 8 |
+| 1 | 0 | 73 | 14045 | 21122 | 11584 | 5834 | 1550 | 51 |
+| >=2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+All 7,284 bases are covered; maximum f_kept-R*=3, so at Q=5, d=4-(f-r)>=1. The checker asserts no violations in each shard, and the full-run aggregate census if invoked without a range. Reproduce in sims:
+
+    python3 far_charge_gap_generator142.py 5 shapes > /tmp/shape5
+    python3 far_charge_gap_generator142.py 5 marks > /tmp/mark5
+    g++ -O3 -std=c++17 -Wall -Wextra far_charge_gap142.cpp -o /tmp/gap
+    /tmp/gap 5 /tmp/shape5 /tmp/mark5 0 1821
+    /tmp/gap 5 /tmp/shape5 /tmp/mark5 1821 3642
+    /tmp/gap 5 /tmp/shape5 /tmp/mark5 3642 5463
+    /tmp/gap 5 /tmp/shape5 /tmp/mark5 5463 7284
 
 ## 5. Consequence and residual
 
-By the previous analytic theorem, surviving multiple-component P with d<=0, a>=3, r>=3 requires d+f>=r+3, or Q>=4. The Q=4 exclusion strengthens this to Q>=5, i.e. d+f>=r+4 and f>=r+4. In particular all multiple f<=6 cases now close at every rank. Separately, the full rank-two f=5 sole-component search at d<=6 with A25's necessary bad-terminal condition has completed, so the sole rank-two residual is now f=2,3,4 only. Higher charge/rank and remaining sole cases stay open. Request independent review of the far-pair locality argument, resource decomposition, typed generation and replay. No original solution count increment.
+By the previous analytic theorem, surviving multiple-component P with d<=0, a>=3, r>=3 requires d+f>=r+3, or Q>=4. The Q=4 and Q=5 exclusions strengthen this to Q>=6, i.e. d+f>=r+5 and f>=r+5. In particular all multiple f<=7 cases now close at every rank. A separate [uniform mark discharge](far-mark-discharge-agent142.md) bounds a<=4d+66, conditional on the long-chain structural inputs. Separately, the full rank-two f=5 sole-component search at d<=6 with A25's necessary bad-terminal condition has completed, so the sole rank-two residual is now f=2,3,4 only. Higher charge/rank and remaining sole cases stay open. Request independent review of the far-pair locality argument, resource decomposition, typed generation and replay. No original solution count increment.
