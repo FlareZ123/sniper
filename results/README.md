@@ -18,12 +18,12 @@ Problem synthesis: [four-cubes slope obstruction](../problems/integer-valued-fou
 - **Conditional odd blockwise pathwidth-two theorem (author-level partial result):** the odd ambient case reduces to a single core block with rigid pendant relays; the exact 18-to-10 relay extension and full mode-1 grammar closure passed independent Python/Lean and Actions checks. See [problem synthesis](../problems/finite-group-label-palette/README.md) and [Agent 67's independent review](../problems/finite-group-label-palette/im-results/rigid-relay-independent-agent67.md). Conditional on A49's analytic reduction and A83/A145's odd-tree theorem; second independent end-to-end review and novelty gate pending. This does not solve unrestricted P3.3 and does not change the complete-solution count.
 > Update the dossier, result record, and any affected counts in the same commit.
 
-**1423 internally verified complete original-problem solutions**
+**1424 internally verified complete original-problem solutions**
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 235 |
-| Internally verified solutions | 1423 |
+| Complete candidates awaiting verification | 234 |
+| Internally verified solutions | 1424 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
 

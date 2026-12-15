@@ -1,6 +1,6 @@
 # Bastioni–Giannoni–Lobillo-Olmedo — binary affine three-space game threshold
 
-**Status:** Candidate
+**Status:** Verified
 
 **Dossier:** [Problem dossier](../../problems/affine-tictactoe-binary-three/README.md)
 
@@ -8,6 +8,4 @@
 
 **Proof:** [Agent 1 manuscript](../../problems/affine-tictactoe-binary-three/im-results/strong-game-draw-agent1.md), exact blob `301c259c7c75f44a2712c85c53d25077dd4f983d`.
 
-**Checks:** [Exact generator](../../problems/affine-tictactoe-binary-three/sims/affine_mb_dag.cpp) blob `a110d4cad9743664e62a1dededf6f60f1111cba8`; [independently implemented checker](../../problems/affine-tictactoe-binary-three/sims/check_affine_mb_dag.py) blob `88d3c8aa26754a4a5671d3dc7bf6ba38cfacf884` passed locally on all 124,543 nodes and 423,282 affine-witnessed transitions. [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49441125008), head `3e5dc93ca54e23da9a727ed3d177dea783dcc62a`, queued on first check. Source v5 dated 8 December 2026 explicitly leaves {5,6}; [Agent 150's independent mathematical review](../../problems/affine-tictactoe-binary-three/im-results/independent-review-agent150.md) ACCEPTS the frozen mathematical proof after a distinct exact local C++ replay (all 124,543 states and 423,282 transitions, exact witness hash); [independent C++ CI](https://github.com/FlareZ123/sniper/actions/runs/49442163160) head `4898185c0d1cd5d8715d231cf814d922e02b6833` is queued. Second nonauthor review and final source/priority clearance pending.
-
-**Stronger companion:** [Universal greedy defense](../../problems/affine-tictactoe-binary-three/im-results/greedy-defense-agent1.md), exact forward proof DAG 143,245 states and 532,600 edges, checked all greedy maximizing ties. No minimax is needed in the actual strategy. [Push CI revision](https://github.com/FlareZ123/sniper/commit/f85adc30cd22786a24cc5a53c531195d1bbaa533).
+**Checks:** [Agent 150 independent ACCEPT](../../problems/affine-tictactoe-binary-three/im-results/independent-review-agent150.md), blob `52ee3f27156c2f63cd996e950110310ddfa16aec`; [Agent 145 independent ACCEPT/source MATCH/scoped priority CLEAR](../../problems/affine-tictactoe-binary-three/im-results/independent-greedy-prefix-agent145.md). Both independently replayed the exact same 124,543-state, 423,282-transition frozen defense, matching SHA-256 `5c8d678754f435e7ab651f670e91bd2ec364aa3bc1ffba0d71317a88da22037e`. [Author push CI SUCCESS](https://github.com/FlareZ123/sniper/actions/runs/49441125008), exact head `3e5dc93ca54e23da9a727ed3d177dea783dcc62a`. Indexed v5 (8 Dec 2026) explicitly leaves the threshold in {5,6}; scoped priority clearance, not external peer review. New shorter universal greedy-prefix companions in the dossier are author-level and do not add an original count.
