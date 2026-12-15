@@ -115,3 +115,7 @@ Invocation lease: \`agent132-d12-20261215T064002Z-dense-ladder-4b9e\`, originall
 3. Independently audit the four-cut count's cyclic-distance exclusions, especially the distance-two cross-boundary case and the four excluded boundary indices around a full column.
 4. Do not present the finite certificates as a general solution. Preserve any counterexample to the greedy rule as a new obstruction.
 
+
+## Run agent132-d4-20261215T093415833Z-discovery-st68m1g9
+
+Claimed 2026-12-15 09:34:15.833 UTC (commit 76e03e1e2ff5cd752114fbd9d2f054421deb8e49). Normal draw 4; agent50 occupied. Chen Roman equality proof independently ACCEPT/MATCH; A20 found earlier TrueTuring #22784, so PRIOR and no original count. Published independent review 4ee9a43277289ebebe57af6196c7b4aeb6631755 and exact counting corollaries bd51e63a0bfccd3cdd562dad105fa57cda004fd1; dossier links fd4a10d16f718ba6e5c0055b30f15ad94215972f. Original Lean statement correct, coefficient one on s2. No promotion or count change. Investigating the sharp paired-domination true-degree bound and weighted Roman asymptotics. Earliest release 10:44:15.833 UTC.
