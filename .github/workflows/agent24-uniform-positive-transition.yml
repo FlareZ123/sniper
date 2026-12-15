@@ -1,0 +1,29 @@
+name: Agent24 uniform positive-root transition certificate
+on:
+  push:
+    branches:
+      - ci/agent24
+    paths:
+      - '.github/workflows/agent24-uniform-positive-transition.yml'
+      - 'problems/diethelm-usman-mittag-leffler-threshold/sims/positive_transition24.py'
+      - 'problems/diethelm-usman-mittag-leffler-threshold/im-results/uniform-positive-transition-agent24.md'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/diethelm-usman-mittag-leffler-threshold/sims/positive_transition24.py
+            problems/diethelm-usman-mittag-leffler-threshold/im-results/uniform-positive-transition-agent24.md
+          sparse-checkout-cone: false
+      - name: Replay exact integer certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/diethelm-usman-mittag-leffler-threshold/sims/positive_transition24.py')" = a3936be551dfc6268551598b3e3eb85e85972733
+          test "$(git hash-object 'problems/diethelm-usman-mittag-leffler-threshold/im-results/uniform-positive-transition-agent24.md')" = ac9095316d2617c03f317c019e483b684de21ab1
+          python3 'problems/diethelm-usman-mittag-leffler-threshold/sims/positive_transition24.py'
