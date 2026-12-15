@@ -1,0 +1,66 @@
+name: Agent 28 metered n21 layered streaming
+on:
+  push:
+    branches: [ci/agent28]
+    paths:
+      - 'problems/metered-permutation-invariance/sims/layered_rate28.cpp'
+      - 'problems/metered-permutation-invariance/sims/check_layered_rate28.py'
+      - 'problems/metered-permutation-invariance/sims/verify_layered_pair28.py'
+      - '.github/workflows/agent28-metered-n21.yml'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/metered-permutation-invariance/sims
+      - run: |
+          cd problems/metered-permutation-invariance
+          g++ -O3 -std=c++17 -fopenmp -DORACLE sims/layered_rate28.cpp -o /tmp/layered-oracle
+          python3 sims/check_layered_rate28.py /tmp/layered-oracle
+  exact-n21:
+    needs: oracle
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: lower
+            args: '21 10 12 3 6 1 2 0 1 199 10 65 16'
+          - tag: upper
+            args: '21 11 11 3 4 1 2 0 -1 199 10 65 16'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/metered-permutation-invariance/sims
+      - name: Exact signed layered rate
+        run: |
+          set -euxo pipefail
+          cd problems/metered-permutation-invariance
+          g++ -O3 -march=native -std=c++17 -fopenmp sims/layered_rate28.cpp -o /tmp/layered
+          OMP_NUM_THREADS=4 /usr/bin/time -v /tmp/layered ${{ matrix.args }} | tee "${{ matrix.tag }}.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n21-${{ matrix.tag }}
+          path: problems/metered-permutation-invariance/${{ matrix.tag }}.log
+  pair:
+    needs: exact-n21
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/metered-permutation-invariance/sims
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: n21-*
+          merge-multiple: true
+      - run: python3 problems/metered-permutation-invariance/sims/verify_layered_pair28.py 21 lower.log upper.log
