@@ -48,3 +48,14 @@ theorem order13_many_high_11_cut_arithmetic :
     11 * 230 + 67 * 226 < 36 * 491 ∧
     25 * 230 + 53 * 225 < 36 * 491 := by
   decide
+
+
+theorem order12_all_maximal_deletions_230
+    (b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 : Nat)
+    (hsum : b0+b1+b2+b3+b4+b5+b6+b7+b8+b9+b10+b11 = 12*230)
+    (hcap : b0<=230 ∧ b1<=230 ∧ b2<=230 ∧ b3<=230 ∧ b4<=230 ∧ b5<=230 ∧
+      b6<=230 ∧ b7<=230 ∧ b8<=230 ∧ b9<=230 ∧ b10<=230 ∧ b11<=230)
+    : b0=230 ∧ b1=230 ∧ b2=230 ∧ b3=230 ∧ b4=230 ∧ b5=230 ∧
+      b6=230 ∧ b7=230 ∧ b8=230 ∧ b9=230 ∧ b10=230 ∧ b11=230 := by
+  rcases hcap with ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11⟩
+  omega
