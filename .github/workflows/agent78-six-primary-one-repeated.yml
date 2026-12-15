@@ -1,0 +1,93 @@
+name: "Agent 78: six-primary one-repeated marked-rank replay"
+on:
+  push:
+    branches:
+      - 'ci/agent78'
+    paths:
+      - '.github/workflows/agent78-six-primary-one-repeated.yml'
+      - 'problems/q-polynomial-equitable-partitions/sims/six_primary_one_repeated_agent78.py'
+      - 'problems/q-polynomial-equitable-partitions/sims/marked_rank_general85.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - b: 1
+            d: 4
+            axes: "??????"
+          - b: 2
+            d: 4
+            axes: "??????"
+          - b: 3
+            d: 4
+            axes: "C?????"
+          - b: 3
+            d: 4
+            axes: "S?????"
+          - b: 1
+            d: 5
+            axes: "??????"
+          - b: 2
+            d: 5
+            axes: "??????"
+          - b: 3
+            d: 5
+            axes: "C?????"
+          - b: 3
+            d: 5
+            axes: "S?????"
+          - b: 1
+            d: 6
+            axes: "??????"
+          - b: 2
+            d: 6
+            axes: "??????"
+          - b: 3
+            d: 6
+            axes: "C?????"
+          - b: 3
+            d: 6
+            axes: "S?????"
+          - b: 1
+            d: 7
+            axes: "??????"
+          - b: 2
+            d: 7
+            axes: "??????"
+          - b: 3
+            d: 7
+            axes: "C?????"
+          - b: 3
+            d: 7
+            axes: "S?????"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/q-polynomial-equitable-partitions/sims/marked_rank_general85.py
+            /problems/q-polynomial-equitable-partitions/sims/six_primary_one_repeated_agent78.py
+          sparse-checkout-cone-mode: false
+      - name: Install system Z3
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libz3-4
+      - name: Replay exact marked-rank relaxation
+        shell: bash
+        env:
+          B: ${{ matrix.b }}
+          D: ${{ matrix.d }}
+          AXES: ${{ matrix.axes }}
+        run: |
+          set -euo pipefail
+          cd problems/q-polynomial-equitable-partitions/sims
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+          test "$(git hash-object marked_rank_general85.py)" = faccbfee3a8d66ad9e6beb00f13305bc1f1cf5f1
+          python3 six_primary_one_repeated_agent78.py "$B" "$D" "$AXES" --timeout 600000
