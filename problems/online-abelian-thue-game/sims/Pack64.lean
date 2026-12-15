@@ -92,4 +92,31 @@ theorem unit_detection (xs : List Int) (j : Nat)
   · rw [unit_length 7 j hj]
   · rw [hpack, pack_unit 7 j hj]
 
+def bound : Nat → Nat
+  | 0 => 0
+  | n + 1 => 21 + 64 * bound n
+
+theorem pack_bounded : ∀ xs, bounded xs →
+    -(Int.ofNat (bound xs.length)) ≤ pack xs ∧
+      pack xs ≤ Int.ofNat (bound xs.length) := by
+  intro xs
+  induction xs with
+  | nil =>
+      intro _
+      simp [pack, bound]
+  | cons d ds ih =>
+      intro h
+      simp only [bounded] at h
+      obtain ⟨hdlo, hdhi, hdt⟩ := h
+      have ht := ih hdt
+      constructor <;> simp [pack, bound, Int.ofNat_add] <;> omega
+
+theorem pack_no_overflow_seven (xs : List Int) (hx : bounded xs)
+    (hlen : xs.length = 7) :
+    -(2 ^ 63 : Int) < pack xs ∧ pack xs < 2 ^ 63 := by
+  have hb := pack_bounded xs hx
+  rw [hlen] at hb
+  have hconst : Int.ofNat (bound 7) < (2 ^ 63 : Int) := by decide
+  omega
+
 end Pack64
