@@ -1,0 +1,56 @@
+name: Agent90 closed q12 low mutual component obstructions
+on:
+  push:
+    branches:
+      - ci/agent90
+    paths:
+      - '.github/workflows/agent90-q12-low-mutual.yml'
+      - 'problems/edge-mapping-exclusive-ps/sims/one_mutual_q12_90.py'
+      - 'problems/edge-mapping-exclusive-ps/sims/low_mutual_q12_90.py'
+      - 'problems/edge-mapping-exclusive-ps/sims/q12_cnf90.py'
+      - 'problems/edge-mapping-exclusive-ps/im-results/FourSiteQ12LowMutual90.lean'
+      - 'problems/edge-mapping-exclusive-ps/im-results/q12-low-mutual90-manifest.json'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pinned Lean distribution
+        run: |
+          curl -L --fail --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Reproduce and check exact projection
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euxo pipefail
+          lean --version
+          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/sims/pure12_four90.py')" = 317a189bd36d49c381fe9a10da86f068edc39874
+          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/sims/Mask594LRAT33.lean')" = b2009d49053c698eda8f7f8c0e87de0cca367e82
+          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/sims/closed12_onepath90.py')" = b0f354c32f2c10a0ddbb5b9495f2118c1007361f
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/edge-mapping-exclusive-ps/im-results/FourSiteQ12LowMutual90.lean'
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -c /tmp/check.c 'problems/edge-mapping-exclusive-ps/sims/Mask594LRAT33.lean'
+          leanc -O2 -o /tmp/check /tmp/check.c
+          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/sims/q12_cnf90.py')" = f22ebf6ef597d22aa4f268fc04901d61a5866e73
+          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/sims/one_mutual_q12_90.py')" = ab7940be77e0a88f1400f8f2b86af3bb37dbb340
+          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/sims/low_mutual_q12_90.py')" = 6c438b2ffb78758cb3db4f4dbf19efd8686c3929
+          python3 - <<'PY'
+          import json, os, subprocess
+          p='problems/edge-mapping-exclusive-ps/'
+          rows=json.load(open(p+'im-results/q12-low-mutual90-manifest.json'))
+          for k,x in enumerate(rows):
+              if k%4!=int(os.environ['SHARD']): continue
+              root='/tmp/replay-'+x['mode']+'-'+str(x['index'])
+              subprocess.run(['python3',p+'sims/'+x['mode']+'_mutual_q12_90.py','--index',str(x['index']),'--level',str(x['level']),'--root',root,'--checker','/tmp/check','--limit','600'],check=True)
+              r=json.load(open(root+'/manifest.json'))
+              assert r['status']=='LEAN_UNSAT' and r['cnf_sha256']==x['cnf_sha256']
+              print('PASS exact necessary formula',x['mode'],x['index'],flush=True)
+          PY
