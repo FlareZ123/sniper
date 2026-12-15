@@ -51,7 +51,7 @@ the product of the exact-order Möbius difference operators preserves a nonzero 
 
 This would complement the existing (R)-only criterion: it can handle arbitrarily many prime factors that are (pm1pmod R), provided they all lie outside the (q_C)-kernel above. It does not claim to handle primes in that kernel, nor primes dividing (CR).
 
-## Exact next proof obligations
+The order-two sign-factor identity and its full power formula are kernel-checked in `formal/SignFactor.lean` using the local Lean 4.36.0-rc2 toolchain. This formalizes the algebraic identity but does not verify the computational Fourier witness or the number-theoretic consequence.\n\n## Exact next proof obligations
 
 1. Obtain a passing exact run for the product coefficient; the coefficient search currently tests a fixed finite set of positions.
 2. Write the group-algebra decomposition carefully, including why the nonzero projected component contains a (q_C)-primary character and why the (R)-primitive factor survives.
