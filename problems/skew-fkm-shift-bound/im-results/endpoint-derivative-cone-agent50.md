@@ -193,3 +193,38 @@ Reproduce:
 - lean --trust=0 --error=hasSorry -DwarningAsError=true EndpointBernstein50.lean
 
 The Python finite checks do not prove the uniform theorem; the uniform statements above follow from the wordwise elementary-symmetric identities and positive weighted averaging. No change to the original FMP solution count is warranted.
+
+
+## 7. Equality rigidity for the adjacent coefficient-ratio inequalities
+
+The coefficient-ratio separator has a sharp equality classification, not just a one-sided bound. Write the transformed word, after removing its positive constant factor, as
+\[
+Q(z)=\prod_{i=1}^{N}(1+y_i z),\qquad
+y_i=\frac{x_i}{x_i+1},\quad x_i=C-s_i\in\{0,\ldots,C\}.
+\]
+Let \(E_k=[z^k]\prod_i(x_i+1+x_i z)\), so \(E_k=\prod_i(x_i+1)\,[z^k]Q\). For every \(0\le k<N\), the exact integer slack identity is
+\[
+\begin{aligned}
+&(N-k)C E_k-(k+1)(C+1)E_{k+1}\\
+&=\sum_{|S|=k}\left(\prod_{i\in S}x_i\right)
+  \sum_{j\notin S}(C-x_j)
+  \prod_{\ell\notin S\cup\{j\}}(x_\ell+1).
+\end{aligned}
+\]
+It follows by double-counting pairs \((S,j)\), with \(|S|=k\) and \(j\notin S\), in the elementary-symmetric expansion. Every summand is nonnegative, giving the adjacent coefficient-ratio inequality with an explicit sum-of-nonnegative-terms certificate.
+
+More importantly, for \(C\ge0\), equality holds **if and only if**
+\[
+\#\{i:x_i>0\}<k
+\quad\text{or}\quad
+x_1=\cdots=x_N=C.
+\]
+For the forward direction, if at least k of the x_i are positive, any k-subset S of positive coordinates forces every coordinate outside S to equal C. If exactly k coordinates are positive, the complement is nonempty and contains a zero, contradicting C>0; when C=0 the all-C alternative already holds. The reverse direction is immediate from the slack identity. In the original shift notation this says that a single word saturates the kth adjacent ratio precisely when either it has at least N-k+1 shifts equal to C (so its kth transformed coefficient is zero), or all its shifts are zero.
+
+For a finite positive combination of words, the total slack is the positive weighted sum of the individual slacks. Thus equality holds exactly when **every** constituent word belongs to one of these two extreme support classes. In particular, if the mixture coefficient B_k is positive, every constituent with nonzero kth coefficient must be the all-zero-shift word; every other constituent must have at least N-k+1 cap shifts. If B_k=0, every constituent has at least N-k+1 cap shifts. This is a strong support restriction on any representation of a polynomial saturating a coefficient-ratio facet. It is not a monoid-membership criterion and does not by itself improve the frozen d=9,m=145 numerical cap bound.
+
+The exact checker verifies both the subset slack identity and the equality classification for 149,931 word/order cases (all caps 0..4, lengths 1..6) and 3,462 positive two-word mixture/order cases, including zero cap and unequal positive weights. Run:
+
+    python problems/skew-fkm-shift-bound/sims/ratio_rigidity_agent50.py
+
+This is an exhaustive regression, not the proof of the all-parameter theorem; the identity and equality argument above supply that proof. The new equality case has not yet been formalized in Lean. The existing Lean kernel check continues to formalize the coefficient recurrence and the separate boundary-multiplicity theorem.
