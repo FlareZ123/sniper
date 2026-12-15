@@ -8,6 +8,14 @@ import re
 
 REV = "845b1fdbe22055f09ac93347a130fd3400e13699"
 SOURCES = {
+    "root-frequency-agent33.md": (
+        "problems/scherbak-truncated-binomial-degeneracy/im-results/root-frequency-agent33.md",
+        "a812f815b0fb6f7bf82855bf0eb68cca599b056a",
+    ),
+    "root-height-density-agent33.md": (
+        "problems/scherbak-truncated-binomial-degeneracy/im-results/root-height-density-agent33.md",
+        "5123730c8a0b6e736aa61354b07f1618dc32673e",
+    ),
     "verify_root_frequency_agent33.py": (
         "problems/scherbak-truncated-binomial-degeneracy/sims/verify_root_frequency_agent33.py",
         "e25cbb6f19a116a4f8473d63f8c211c09a54d0d5",
