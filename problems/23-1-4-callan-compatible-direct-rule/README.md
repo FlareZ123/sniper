@@ -59,3 +59,5 @@ The remaining suffixes still depend on the selected interval's action on the non
 
 
 The one-right-to-left-minimum case is completely resolved without any decreasing-prefix hypothesis: if \(P=L1\), then its two exact successors are \((L+1)12\) and \((L+1)21\). The checker verifies this for every such avoider through size 7.
+
+The exact rule is also proved for every parent with two right-to-left minima. If \(P=L1R\) and \(\operatorname{rmin}(P)=2\), its four successors are \((L+1)12(R+1)\), \((L+1)1(R+1)2\), \((L+1)2(R+1)1\), and \((L+1)21(R+1)\), with no monotonicity restriction on either side. The proof uses a one-root-child inverse-split identity; see Theorem 3 in the manuscript. The checker verifies the formula for all such avoiders through size 7.
