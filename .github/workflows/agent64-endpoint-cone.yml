@@ -17,6 +17,7 @@ jobs:
             problems/skew-fkm-shift-bound/sims/terminal_phase81.py
             problems/skew-fkm-shift-bound/sims/endpoint_coeff_phase81.py
             problems/skew-fkm-shift-bound/sims/endpoint_cone64.py
+            problems/skew-fkm-shift-bound/sims/digit_reserve64.py
             problems/skew-fkm-shift-bound/sims/EndpointCone64.lean
       - name: Install exact symbolic dependency
         run: python3 -m pip install sympy==1.14.0
@@ -28,6 +29,8 @@ jobs:
           test "$(git rev-parse HEAD:problems/skew-fkm-shift-bound/sims/endpoint_coeff_phase81.py)" = "e9e5922b993b34973673aa1ce1034af08790904b"
       - name: Exhaustively replay endpoint word identity and dense d=9,m=145 reserve
         run: python3 problems/skew-fkm-shift-bound/sims/endpoint_cone64.py
+      - name: Verify sharpened digit-reserve envelope
+        run: python3 problems/skew-fkm-shift-bound/sims/digit_reserve64.py
       - name: Install pinned Lean 4.36.0-rc2
         shell: bash
         run: |
