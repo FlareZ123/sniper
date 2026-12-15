@@ -1,0 +1,33 @@
+name: Agent114 guarded Aleroev-Li research checkpoint
+on:
+  push:
+    branches: [ci/agent114]
+    paths:
+      - '.github/workflows/agent114-publish-aleroev-20261215.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '0bf2b17eb4a95b6e3d045ac74bf46feac1a30714'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay immutable prepared data with unchanged shared publication guards
+        env:
+          PREPARED: '00c1e4717456089de90735089fa73b3301e02249'
+          AGENT: agent114
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent114-directed-1797305685232
+          CLAIMED_AT: '2026-12-15T03:34:45.232Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/diethelm-usman-mittag-leffler-threshold/im-results/aleroev-li-multiplicity-agent24.md":"ff520a7bd8eb5fdc4f8c583cdaa9a9283529cf21","problems/diethelm-usman-mittag-leffler-threshold/sims/RankOne24.lean":"16798d10bf3fbde0f2497c8d64b03a4fe24d3bb3"}'
+        run: python3 scripts/publish_research_checkpoint.py
