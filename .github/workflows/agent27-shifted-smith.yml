@@ -1,0 +1,35 @@
+name: Agent 27 shifted Smith and prime-window arithmetic
+on:
+  push:
+    branches: [ci/agent27]
+    paths:
+      - '.github/workflows/agent27-shifted-smith.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/boolean-zeta-catalan-eigenspaces/sims/check_prime_window27.py'
+      - 'problems/boolean-zeta-catalan-eigenspaces/formal/ShiftedOddSmith27.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/boolean-zeta-catalan-eigenspaces/sims/check_prime_window27.py
+            problems/boolean-zeta-catalan-eigenspaces/formal/ShiftedOddSmith27.lean
+          sparse-checkout-cone-mode: false
+      - name: Exact Smith, theta recursion, and million-exponent sieve
+        run: |
+          test "$(git hash-object problems/boolean-zeta-catalan-eigenspaces/sims/check_prime_window27.py)" = f0a784da427ab7f86fee973b42f8cc4d32fe31b9
+          python3 problems/boolean-zeta-catalan-eigenspaces/sims/check_prime_window27.py --max-degree 101 --max-prime 61 --max-exponent 1000000 --sieve-prime 193
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean and independent kernel replay
+        working-directory: problems/boolean-zeta-catalan-eigenspaces/formal
+        run: |
+          test "$(git hash-object ShiftedOddSmith27.lean)" = 24f40a727ba5f2b31394ae38e79d1e0234679729
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ShiftedOddSmith27.olean ShiftedOddSmith27.lean
+          LEAN_PATH="$PWD" leanchecker --verbose ShiftedOddSmith27
