@@ -1,0 +1,43 @@
+name: Agent 120 deficient-shell lift obstruction
+on:
+  push:
+    branches:
+      - ci/agent120
+    paths:
+      - problems/q-polynomial-equitable-partitions/sims/deficient_shell_lift120.py
+      - problems/q-polynomial-equitable-partitions/sims/DeficientShellLift120.lean
+      - .github/workflows/agent120-deficient-shell-lift.yml
+permissions:
+  contents: read
+jobs:
+  exact-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/q-polynomial-equitable-partitions/sims/deficient_shell_lift120.py
+            problems/q-polynomial-equitable-partitions/sims/DeficientShellLift120.lean
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Reproduce exact rank and phase identities
+        run: python problems/q-polynomial-equitable-partitions/sims/deficient_shell_lift120.py
+      - name: Install pinned Lean with elan
+        shell: bash
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Strict kernel check and independent olean replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp problems/q-polynomial-equitable-partitions/sims/DeficientShellLift120.lean /tmp/
+          cd /tmp
+          lean -j1 --trust=0 --error=hasSorry -DwarningAsError=true -o DeficientShellLift120.olean DeficientShellLift120.lean | tee lean.log
+          test "$(grep -c 'DeficientShellLift120\.' lean.log)" -eq 12
+          ! grep -E 'sorryAx|ofReduceBool|native_decide' lean.log
+          LEAN_PATH=. leanchecker --verbose DeficientShellLift120
