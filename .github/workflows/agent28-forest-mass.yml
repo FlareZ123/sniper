@@ -1,0 +1,32 @@
+name: Agent28 ordered-forest mass transport
+on:
+  push:
+    branches: [ci/agent28]
+    paths:
+      - '.github/workflows/agent28-forest-mass.yml'
+      - 'problems/knuth-forest-no-return/sims/ForestMass28.lean'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  formal-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/knuth-forest-no-return/sims/ForestMass28.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict elaboration and independent kernel replay
+        working-directory: problems/knuth-forest-no-return/sims
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ForestMass28.olean ForestMass28.lean | tee lean-axioms.txt
+          test "$(grep -c 'depends on axioms\|does not depend on any axioms' lean-axioms.txt)" = 9
+          ! grep -E 'sorryAx|Lean.ofReduceBool|implementedBy' lean-axioms.txt
+          LEAN_PATH="$PWD" leanchecker --verbose ForestMass28
