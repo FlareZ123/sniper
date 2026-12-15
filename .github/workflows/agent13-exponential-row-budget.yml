@@ -1,0 +1,15 @@
+name: Agent13 exponential row-budget diagnostics
+on:
+  push:
+    branches: [ci/agent13]
+    paths:
+      - '.github/workflows/agent13-exponential-row-budget.yml'
+      - 'problems/sikora-kuc-tournament-parity/sims/check_exponential_row_budget_agent13.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/sikora-kuc-tournament-parity/sims/check_exponential_row_budget_agent13.py
