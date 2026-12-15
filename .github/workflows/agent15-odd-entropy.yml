@@ -1,0 +1,14 @@
+name: Agent15 odd entropy exact diagnostics
+on:
+  push:
+    branches: [ci/agent15]
+    paths:
+      - '.github/workflows/agent15-odd-entropy.yml'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/odd_entropy15.py'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: test "$(git hash-object problems/nested-binomial-hypergraph-log-concavity/sims/odd_entropy15.py)" = "12ddeee70d51f0ddd5dd2175a642753050cb6f49"
+      - run: python3 problems/nested-binomial-hypergraph-log-concavity/sims/odd_entropy15.py
