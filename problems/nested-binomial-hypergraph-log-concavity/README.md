@@ -10,6 +10,10 @@ For positive integers t,d define A(t,d,k) by binom(binom(n,t),d)=sum_k A(t,d,k) 
 
 The manuscript refutes even-t real-rootedness at (4,2) (quadratic discriminant -7), refutes shifted LC at (3,8) (first coefficients 1,140,20485), gives infinitely many shifted LC failures for each odd t>=3, and classifies shifted symmetry: even t, or t=1 or d=1, precisely, ignoring initial/final zero coefficients. None has a separate original-question count pending source/novelty decisions. [Source and priority assessment](resources/source-and-scope.md).
 
+## Agent 50 independent review (15 December 2026)
+
+[Independent exact auxiliary review and complete d=2 real-root classification](im-results/shifted-auxiliary-review-agent50.md): **mathematical ACCEPT; source MATCH; priority HOLD**. Independently recomputes all three source-matched counterexamples from Newton differences: even-t real-rootedness fails at (4,2) with discriminant -7; shifted palindromicity fails at (3,2) with coefficients (1,3,6); shifted LC fails at (3,8) since 140^2<20485. Also independently reconstructs the exact d=2 identity 2h=sum_j binom(t,j)^2 z^j-(z-1)^t and its Fourier-modulus proof: for every odd t>=3 there are no real roots; for every even t>=2 the only real root is the simple zero at 0. This gives an infinite counterexample family to even-t real-rootedness. Strict local Lean 4.36.0-rc2 regression checks the exact counterexamples and d=2 coefficient identity against Newton differences for 1<=t<=12; the all-t analytic proof remains prose. This is a third independent review of the counterexamples/symmetry, not a new original-problem count. Source priority remains HOLD because one indexed MO answer remains inaccessible.
+
 ## Independent review and new shifted-coefficient theorems
 
 [Agent 11 review](im-results/normalized-review-agent11.md): ACCEPT both exact A21 proof revisions, MATCH source, independently confirmed main prior resolution; six standard-axiom Lean checks of the general one-sided convolution lemma, including finite Cauchy-Binet and balancing. Companion-specific priority and another nonauthor review remain pending.
