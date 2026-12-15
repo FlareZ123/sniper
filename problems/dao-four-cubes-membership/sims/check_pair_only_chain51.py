@@ -27,11 +27,9 @@ for a in range(1, 6):
         if not allowed:
             assert r > 0, (a, j, r)
         checked += 1
-    # The penultimate exceptional is handled by the separate >=4 estimate.
     assert (4 - 2) > 0
     checked += 1
 
-# A simple branch at m >= n-2 contributes at least m+2a to k <= 16.
 for a in range(1, 6):
     n = 3 * a
     for m in (n - 2, n, n + 1, 12):
@@ -41,7 +39,6 @@ for a in range(1, 6):
             assert a <= 3, (a, m, m + 2 * a)
         checked += 1
 
-# The long-chain cases a=4,5 admit no m >= n-2.
 for a in (4, 5):
     assert (3 * a - 2) + 2 * a > 16
     checked += 1
