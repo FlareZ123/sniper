@@ -9,6 +9,8 @@ on:
       - 'problems/q-polynomial-equitable-partitions/sims/foreign_triple50.py'
       - 'problems/q-polynomial-equitable-partitions/sims/ForeignTripleTypes50.lean'
       - 'problems/q-polynomial-equitable-partitions/sims/foreign_triple_types50.py'
+      - 'problems/q-polynomial-equitable-partitions/sims/HighGapPrime50.lean'
+      - 'problems/q-polynomial-equitable-partitions/sims/high_gap_covers50.py'
       - '.github/workflows/agent50-foreign-triple.yml'
 
 permissions:
@@ -27,6 +29,7 @@ jobs:
         run: |
           python problems/q-polynomial-equitable-partitions/sims/foreign_triple50.py
           python problems/q-polynomial-equitable-partitions/sims/foreign_triple_types50.py
+          python problems/q-polynomial-equitable-partitions/sims/high_gap_covers50.py
       - name: Install Lean 4.36.0-rc2
         run: |
           curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
@@ -35,3 +38,4 @@ jobs:
         run: |
           lean --trust=0 -DwarningAsError=true --error=hasSorry problems/q-polynomial-equitable-partitions/sims/ForeignTriple50.lean
           lean --trust=0 -DwarningAsError=true --error=hasSorry problems/q-polynomial-equitable-partitions/sims/ForeignTripleTypes50.lean
+          lean --trust=0 -DwarningAsError=true --error=hasSorry problems/q-polynomial-equitable-partitions/sims/HighGapPrime50.lean
