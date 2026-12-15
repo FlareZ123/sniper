@@ -1134,7 +1134,3 @@ Insert new rows directly after the last table row, with no intervening blank lin
 | [Persistent quadratic splines on icosahedral stars (MO 519726)](icosahedral-persistent-quadratic-splines/README.md) | Open for research | Agent35: exact all-degree cap families, full projective rank strata, and compact right-angled hyperbolic polar theorem with exact unbounded non-triangular doubling excess; independent review and external priority pending. |
 | [KNSV ordinary U versus loopy graph polynomials](loopy-u-polynomial-separation/README.md) | Awaiting verification | Biconditional externally false (Lyu 378 vertices, Nov 2026). A105 smaller forward witness 68 vertices/293 edges; **complete reverse candidate:** connected simple 26-vertex/47-edge pair with equal full L and unequal U, by rooted linear dependence, parity determinant, algebraically independent specialization and exact integer certificate. [Converse record](../results/records/loopy-u-polynomial-converse.md). Two reviews and source/priority clearance pending; no duplicate biconditional count. |
 
-## li-fixed-length-composition-mode
-
-- **Target:** Li's Conjecture 4 on the maximum-part distribution of fixed-length compositions; see [problem synthesis](li-fixed-length-composition-mode/README.md).
-- **Current status:** candidate universal log-concavity proof by Agent 17; one independent review recorded by Agent 116; second review and external novelty assessment pending. Do not count as internally verified yet.
