@@ -37,6 +37,46 @@ def ratioNonincreasing6 (f g : Nat -> Nat) : Prop :=
 def mass5 (f g : Nat -> Nat) (k : Nat) : Nat :=
   f k * g (5 - k) + f (5 - k) * g k
 
+theorem sum_squares_le (A B X Y : Nat) (hA : X <= A * A) (hB : Y <= B * B) :
+    X + Y <= (A + B) * (A + B) := by
+  calc
+    X + Y <= A * A + B * B := Nat.add_le_add hA hB
+    _ <= (A + B) * (A + B) := by
+      calc
+        A * A + B * B <= A * A + (A * B + B * A) + B * B := by omega
+        _ = (A + B) * (A + B) := by
+          simp [Nat.add_mul, Nat.mul_add, Nat.add_assoc, Nat.add_left_comm]
+
+theorem two_coordinate_total4_log_concavity
+    (f0 f1 f2 f3 f4 g0 g1 g2 g3 g4 : Nat)
+    (hf0 : f1 * f1 >= f0 * f2)
+    (hf2 : f3 * f3 >= f2 * f4)
+    (hg0 : g1 * g1 >= g0 * g2)
+    (hg2 : g3 * g3 >= g2 * g4) :
+    (f3 * g1 + f1 * g3) * (f3 * g1 + f1 * g3) >=
+      f2 * g2 * (f4 * g0 + f0 * g4) := by
+  let A := f3 * g1
+  let B := f1 * g3
+  let X := f2 * g2 * f4 * g0
+  let Y := f2 * g2 * f0 * g4
+  have hA : X <= A * A := by
+    dsimp [X, A]
+    calc
+      f2 * g2 * f4 * g0 = (f2 * f4) * (g0 * g2) := by simp [Nat.mul_left_comm, Nat.mul_comm]
+      _ <= (f3 * f3) * (g1 * g1) := Nat.mul_le_mul hf2 hg0
+      _ = (f3 * g1) * (f3 * g1) := by simp [Nat.mul_left_comm, Nat.mul_comm]
+  have hB : Y <= B * B := by
+    dsimp [Y, B]
+    calc
+      f2 * g2 * f0 * g4 = (f0 * f2) * (g2 * g4) := by simp [Nat.mul_left_comm, Nat.mul_comm]
+      _ <= (f1 * f1) * (g3 * g3) := Nat.mul_le_mul hf0 hg2
+      _ = (f1 * g3) * (f1 * g3) := by simp [Nat.mul_left_comm, Nat.mul_comm]
+  have hsum := sum_squares_le A B X Y hA hB
+  dsimp [A, B, X, Y] at hsum
+  calc
+    f2 * g2 * (f4 * g0 + f0 * g4) = f2 * g2 * f4 * g0 + f2 * g2 * f0 * g4 := by simp [Nat.mul_add, Nat.mul_assoc]
+    _ <= (f3 * g1 + f1 * g3) * (f3 * g1 + f1 * g3) := hsum
+
 theorem first_positive : positive6 first := by unfold positive6; decide
 theorem second_positive : positive6 second := by unfold positive6; decide
 theorem first_log_concave : logConcave6 first := by unfold logConcave6; decide
