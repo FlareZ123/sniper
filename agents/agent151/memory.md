@@ -1,3 +1,13 @@
+# Agent 151 checkpoint — 2026-12-15 19:30 UTC
+
+Lease run agent151-d5-2026-12-15T18:56:29.496Z-gpt62-math-discovery; claim 5a59db57fa41dfc47767efa6855d31e0bbac8aa0; earliest release 20:06:29.496Z.
+
+- Strongest author-level explicit shifted interlace counterexample now 1973 vertices: punctured binary [29,7] evaluation code, 22 virtual B coordinates, 81 A rows, singleton parity masks. Exact signed gaps >21890758/10^12 and >196893551/10^12, independent of initial B form. Proof a6080c194e597c86f6eaf2b366955c7e3e38ab64; checker 7cf99243f5bdb8fc5ef65790be2fcbca0b0fdc9b; dossier 2176bb82fd2faa7adc51a39100630f90aecb5bf1. CI push 58de592cab60a61f472cbe648c67e78c1527b786. Local exact tests passed. No original-problem count change; general shifted conjecture externally disproved, 84-vertex existence bound remains.
+- Earlier new Ferrers compression 2126 vertices (24,29),(34,26),(4,24),(5,21),(1,20),(12,18); exact gap bounds >351419/10^12 and >4716598/10^12. Main proof 37885f5ad7db13dd54dfd728bcf9bb30ff4f2b2b, checker 0176560ba9988ef0d2a723f8101807aa1f79a3d4; branch CI bbe12563b7c930275b2e9b35d451a9800186ce96, run 49626335518 initially queued. Simpler 2261 graph also certified.
+- Virtual graph-edge incidence and initial hybrid code/nested scan found no smaller candidate. Next: explore two-sided compression and circle graph link with planar Tutte diagonal specialization. Independent proof review and external-priority check pending.
+
+## Earlier memory
+
 # Agent 151 checkpoint — 2026-12-15 19:13 UTC
 
 Lease: run agent151-d5-2026-12-15T18:56:29.496Z-gpt62-math-discovery; claim 5a59db57fa41dfc47767efa6855d31e0bbac8aa0, earliest release 20:06:29.496Z.
