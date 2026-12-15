@@ -315,6 +315,7 @@ def decreasing_prefix_before_one(p):
 def check_general(max_n):
     total_avoiders = 0
     total_k1 = 0
+    total_k2 = 0
     total_targets = 0
     total_successors = 0
     for n in range(1, max_n + 1):
@@ -333,6 +334,19 @@ def check_general(max_n):
                                [x + 1 for x in p[:-1]] + [2, 1]]
                 assert k1_children == expected_k1, (p, k1_children, expected_k1)
                 total_k1 += 1
+            if len(t.children) == 2:
+                left = list(p[:p.index(1)])
+                right = list(p[p.index(1) + 1:])
+                plus = lambda word: [x + 1 for x in word]
+                expected_k2 = [
+                    plus(left) + [1, 2] + plus(right),
+                    plus(left) + [1] + plus(right) + [2],
+                    plus(left) + [2] + plus(right) + [1],
+                    plus(left) + [2, 1] + plus(right),
+                ]
+                k2_children = [inverse_psi(child) for child in grow_callan(t)]
+                assert k2_children == expected_k2, (p, k2_children, expected_k2)
+                total_k2 += 1
             if not decreasing_prefix_before_one(p):
                 continue
 
@@ -370,7 +384,7 @@ def check_general(max_n):
         total_targets += target_count
         print(f"n={n}: {avoider_count} avoiders; {target_count} with decreasing prefix before 1")
     print(
-        f"PASS: {total_avoiders} avoiders; {total_k1} exact k=1 cases; {total_targets} target parents; "
+        f"PASS: {total_avoiders} avoiders; {total_k1} exact k=1 cases; {total_k2} conjectural k=2 cases; {total_targets} target parents; "
         f"{total_successors} exact successors checked through n={max_n}"
     )
 
