@@ -1,0 +1,38 @@
+name: Agent65 sorted terminal coverage
+on:
+  push:
+    branches: [ci/agent65]
+    paths:
+      - '.github/workflows/agent65-sorted-meet.yml'
+      - 'problems/davenport-c6-rank4/sims/one-double79/SortedMeet65.lean'
+      - 'problems/davenport-c6-rank4/sims/one-double79/MeetPairs79.lean'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/davenport-c6-rank4/sims/one-double79/
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel checking
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/davenport-c6-rank4/sims/one-double79/
+          test "$(git hash-object MeetPairs79.lean)" = 7da28d7e967119699ab235c4ae88c622b8aeeb67
+          test "$(git hash-object SortedMeet65.lean)" = c3f7447b8aed9c401b7a2a5129a952f0f5b6a3c7
+          export LEAN_PATH="$PWD"
+          lean --version
+          lean --trust=0 -o MeetPairs79.olean MeetPairs79.lean
+          lean --trust=0 -o SortedMeet65.olean SortedMeet65.lean | tee /tmp/sorted65.log
+          test "$(grep -c 'depends on axioms' /tmp/sorted65.log)" -eq 12
+          ! grep -E 'sorryAx|ofReduceBool' /tmp/sorted65.log
+          grep -F 'SortedMeet65.survivor_iff' /tmp/sorted65.log
+          leanchecker --verbose SortedMeet65
