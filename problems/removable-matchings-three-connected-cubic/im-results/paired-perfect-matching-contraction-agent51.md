@@ -2,6 +2,8 @@
 
 **Classification:** exact reduction for a restricted spanning-tree class; finite obstruction to a tempting stronger lemma. This does not solve Chu–Fujita Problem 5.1 and does not change the original-problem count.
 
+**Original source:** the target is Conjecture 3.4 in Goedgebeur–Ozeki–Van Cleemput–Wiener, *On the minimum leaf number of cubic graphs* (2018); the short-path result discussed below is their Lemma 4.1.
+
 ## Construction
 
 Let \(G\) be a finite simple 3-connected cubic graph of even order \(n=2N\), and let \(M\) be a perfect matching. Such an \(M\) exists by Petersen's theorem because \(G\) is bridgeless. Contract each edge of \(M\). The resulting loopless 4-regular multigraph \(H_M\) has \(N\) vertices. Parallel edges are retained.
