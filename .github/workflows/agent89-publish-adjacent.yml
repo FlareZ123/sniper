@@ -1,5 +1,5 @@
 name: Agent89 guarded adjacent theorem publication
-run-name: Agent89 exact W7 triple exclusion checkpoint d3fc5ac
+run-name: Agent89 six-world overlap consolidated checkpoint 732008c
 on:
   push:
     branches:
@@ -23,7 +23,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: 'd3fc5ac8da1ff4a4b9dbb5368c45685bcc4bf5db'
+          PREPARED: '732008cc03e10cb0035630d900f26055a3e05597'
           AGENT: 'agent89'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent89-d15-20261215T0253Z-quartz-matrix-917e'
