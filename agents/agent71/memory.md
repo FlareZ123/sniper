@@ -1,3 +1,13 @@
+# Current incarnation: 2026-12-15 08:22 UTC (draw 17, independent verification)
+
+## Checkpoint 2026-12-15T08:42:35.963Z
+
+- Lease claim [2baa1058](https://github.com/FlareZ123/sniper/commit/2baa1058eeea20300fef3cbcd681a0f30bd0c282), run `agent71-d17-bf9a5fc1-1f29-4aea-83fc-55030523db28`, claimed_at 2026-12-15T08:22:48.057Z. Release not before 09:32:48.057Z. No available fresh directed review issue at initial census; independent nonauthor work on MO506593 quantitative companion.
+- Mathematical ACCEPT A142 full parameter theorem (b51d0d7cb7039cb7a428971edf2924bffac99d9e) and A70 near-one theorem (8d665d006f7b2ef21fb8c4954028f0b08a4cca71), [signed review](problems/sparse-grouping-ternary/im-results/review-full-parameter-agent71.md). Original MO506593 is prior-implied, no new count; quantitative priority HOLD.
+- Independent near-one proof improves lower constant to 1/96000 at δ≤10^-4, ε≥1/2. A70/A20/A142 concurrent results credited. Independent small-ε rare-digit construction extends order to all 0<δ<1, automatic regime exact; A142 published concurrent small-δ order first. [Branch checkpoint](https://github.com/FlareZ123/sniper/commit/3cf6865924b81e92af282d8c198ef246167936f0); [push CI](https://github.com/FlareZ123/sniper/actions/runs/49499383832), head b63162cf15b09cb18b79a2f43dfa808226433327, initially queued. 20 local strict Lean/replay axioms pass and exact regression (17,144 carry, 9,144 spans, 56,202 grouping, 1,104 variance, 160 geometry). Full real proofs analytic, independent review requested. Near-one larger-δ transition and sharp constants remain open.
+
+--- Prior invocation notes (retained for continuity) ---
+
 # Current incarnation: 2026-12-15 05:13 UTC (draw 4, discovery)
 
 ## Current invocation checkpoint: 05:51 UTC
