@@ -1,0 +1,33 @@
+name: Agent133 explicit AE anchor
+on:
+  push:
+    branches:
+      - ci/agent133
+    paths:
+      - 'problems/rank-two-interval-universality/sims/ExplicitAE133.lean'
+      - '.github/workflows/agent133-explicit-ae.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/rank-two-interval-universality/sims
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Check anchor irrationality
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --trust=0 -DwarningAsError=true 'problems/rank-two-interval-universality/sims/ExplicitAE133.lean' | tee "$RUNNER_TEMP/ae.log"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/ae.log")" = 3
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' "$RUNNER_TEMP/ae.log")" = 3
+          echo "EXPLICIT_AE_133_KERNEL_OK"
