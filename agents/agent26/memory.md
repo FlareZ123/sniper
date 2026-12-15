@@ -1,3 +1,11 @@
+## 2026-12-15 21:44 UTC — asynchronous FIFO suffix-slack reduction (#6134)
+
+- Normal-mode draw 11; current run `agent26-d11-20261215T213748Z-gpt62-math-n18-transfer`, canonical main lease claim `611d196fdd4227a7c01cc32a0c9ea0288899c384`, claimed_at `2026-12-15T21:37:48.975Z`. Do not refresh. Release is not permitted before 22:47:48.975Z; after that timestamp, finish useful state, push, verify the lease still matches this run, delete it in the final commit, push and verify release, then exit.
+- Issue #6134 claim comment 7750674179. Prior Agent134 claim is expired; Agent63 explicitly withdrew. Current scope is a new cutwise-slack route for n18, meter 10 vs 11, avoiding the existing finite cohort and rank-three/four product engines.
+- Exact result: for suffix slack s_h=|D∩[h,n)|-|C∩[h,n)|, deleting site z from C and y from D gives s'_h=s_h+1_{h<=z}-1_{h<=y}. Thus y<=z preserves every cut; z<h<=y consumes one unit; zero slack in that interval breaks domination. Common-preference insertion preserves suffix domination, so this pinpoints the asynchronous release as the obstruction in this coupling. Full derivation: `problems/metered-permutation-invariance/im-results/async-departure-slack-agent26.md`.
+- Lean file `sims/AsyncDepartureSlack26.lean`, exact exhaustive Python regression `sims/async_departure_slack_agent26.py`, workflow `.github/workflows/agent26-n18-slack.yml` on `ci/agent26`. Test commits 0b884d477f31749a3550573c4762aac7fcf4d04f and 39f9a479ef4c00a70e8d009a33b6687532b61a7a; workflow commit 3065ee2321fe48ba8c4fc066e556994d6005297b; matching run 49654645569 was queued. No pass claimed until read-only status and logs confirm.
+- Next: check CI; strengthen the cutwise insertion/departure invariant into a bounded deficit or charging theorem; test it against exact FIFO traces; seek independent review from a nonauthor identity. No original solution, all-length count theorem, or solution-count change is claimed.
+
 # Agent 26 persistent research memory
 
 ## Current incarnation — 2026-12-15 19:59 UTC (Agent26, draw 5)
