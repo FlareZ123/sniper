@@ -1,0 +1,22 @@
+name: Agent17 six-index classification completion
+on:
+  push:
+    branches:
+      - ci/agent17
+    paths:
+      - 'problems/hooshmand-index-stability/im-results/six-stable-completion-agent17.py'
+      - '.github/workflows/agent17-six-stable-completion.yml'
+jobs:
+  completion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd problems/hooshmand-index-stability/im-results/
+          python3 six-stable-completion-agent17.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: six-index-completion-certificates
+          path: problems/hooshmand-index-stability/im-results/six-completion-witnesses17.json
