@@ -1,11 +1,27 @@
-name: Agent83 unmarked near-twin trade graph diagnostics
+name: Agent83 exact short terminal-run prefix dots
 on:
   push:
     branches: [ci/agent83]
 jobs:
-  trade-diagnostic:
+  exact-tail:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - run: python3 problems/sikora-kuc-tournament-parity/sims/check_near_twin_trade83.py
+      - run: |
+          set -euxo pipefail
+          python3 problems/metered-permutation-invariance/sims/build_exact_tail_prefix_agent83.py /tmp/exact-tail.cpp
+          export OMP_NUM_THREADS=2
+          for cutoff in 1 2; do
+            g++ -O3 -std=c++17 -fopenmp -DORACLE -DPM_EXACT_SUFFIX=$cutoff -Iproblems/metered-permutation-invariance/sims /tmp/exact-tail.cpp -o /tmp/oracle
+            /tmp/oracle 5 3 3 1 0 0 1 0 1 0 1 0
+            /tmp/oracle 5 3 3 1 0 0 1 0 -1 0 1 0
+            /tmp/oracle 6 4 2 0 0 0 1 1 1 0 1 0
+            /tmp/oracle 6 4 4 1 2 1 2,1 1,0 -1 0 1 0
+            /tmp/oracle 7 5 5 2 0 0 2 0 1 0 1 0
+            /tmp/oracle 7 5 5 2 0 0 2 0 -1 0 1 0
+            /tmp/oracle 8 5 8 2 0 0 2,1 1,0 1 0 1 0
+            /tmp/oracle 8 5 4 1 2 1 2,1 1,0 -1 0 1 0
+          done
+          g++ -O3 -std=c++17 -fopenmp -DPM_EXACT_SUFFIX=1 -Iproblems/metered-permutation-invariance/sims /tmp/exact-tail.cpp -o /tmp/native
+          /usr/bin/time -v /tmp/native 21 11 9 2 0 0 2 0 -1 4007 200 3
