@@ -273,7 +273,15 @@ q_j:= [t^j]\frac{\Omega(t)}{(t+C)^a}
 \binom{a+j-i-1}{j-i}C^{-a-j+i}=0,
 \quad k\le j\le N-r.
 \]
-There are \(N-k-r+1\) independent linear conditions (the coefficient of each new Taylor order has a nonzero diagonal coefficient in the corresponding numerator coefficient). The finite-difference equality is one linear consequence of this larger system. Thus for \(k+r<N\), saturation of a single Bernstein facet forces additional exact linear constraints on the target polynomial. This gives a practical rational exclusion test beyond the scalar finite-difference inequality whenever equality occurs. When \(k+r=N\), there is exactly one such condition, so the saturated subspace is precisely the hyperplane \(D_{k,r}=0\). When \(k+r<N\), its codimension is greater than one: the scalar equality hyperplane strictly contains the representation-compatible subspace, and the extra Taylor constraints are genuinely stronger.
+There are \(N-k-r+1\) independent linear conditions (the coefficient of each new Taylor order has a nonzero diagonal coefficient in the corresponding numerator coefficient). The finite-difference equality is one linear consequence of this larger system. Thus for \(k+r<N\), saturation of a single Bernstein facet forces additional exact linear constraints on the target polynomial. More strongly, let \(\mathcal K_{d,C}\) denote the cone of finite positive combinations of degree-d shift words with shifts in \([0,C]\), and set \(\mathcal K_{-1,C}=\{0\}\). On the facet \(D_{k,r}=0\), the unique decomposition above gives the exact recursive membership reduction
+\[
+\Omega\in\mathcal K_{N,C}
+\quad\Longleftrightarrow\quad
+A\in\mathcal K_{k-1,C}\ \text{and}\ B\in\mathcal K_{r-1,C}.
+\]
+The forward direction groups the original words by their forced cap-heavy/zero-heavy type and removes the corresponding \(a\) cap factors or \(b\) zero factors; uniqueness identifies the resulting residual mixtures with A and B. The reverse direction multiplies any residual word representations by \((t+C)^a\) and \(t^b\). Thus a saturated high-degree facet recursively reduces membership to two lower-degree shift-word cone problems, not merely to linear-subspace membership. This is an exact reduction for real shifts; discrete integer lifting remains a separate issue.
+
+This gives a practical rational exclusion test beyond the scalar finite-difference inequality whenever equality occurs. When \(k+r=N\), there is exactly one such condition, so the saturated subspace is precisely the hyperplane \(D_{k,r}=0\). When \(k+r<N\), its codimension is greater than one: the scalar equality hyperplane strictly contains the representation-compatible subspace, and the extra Taylor constraints are genuinely stronger.
 
 
 This gives the exact equality locus of every finite-difference facet in the Bernstein cone. It is complementary to the adjacent-ratio equality theorem above: the finite-difference hierarchy identifies simultaneous saturation through the two opposite endpoints (zero and cap), while the Möbius coefficient-ratio hierarchy has its own all-zero/cap-heavy dichotomy. Neither equality theorem asserts sufficiency for discrete integer-semigroup membership.
