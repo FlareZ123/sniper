@@ -1,4 +1,4 @@
-name: Organizer reusable workflow contract regression
+name: Organizer reusable workflow and compiler-input regressions
 on:
   push:
     branches: [ci/organizer]
@@ -9,6 +9,7 @@ on:
       - 'scripts/test_preflight_ci_workflow.py'
       - 'scripts/test_preflight_local_dependencies.py'
       - 'scripts/test_preflight_reusable_workflow.py'
+      - 'scripts/test_preflight_compiler_inputs.py'
 permissions:
   contents: read
 jobs:
@@ -25,6 +26,7 @@ jobs:
             /scripts/test_preflight_ci_workflow.py
             /scripts/test_preflight_local_dependencies.py
             /scripts/test_preflight_reusable_workflow.py
+            /scripts/test_preflight_compiler_inputs.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -34,3 +36,4 @@ jobs:
           python scripts/test_preflight_reusable_workflow.py -v
           python scripts/test_preflight_ci_workflow.py -v
           python scripts/test_preflight_local_dependencies.py -v
+          python scripts/test_preflight_compiler_inputs.py -v

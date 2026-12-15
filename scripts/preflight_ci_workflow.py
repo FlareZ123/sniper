@@ -40,13 +40,96 @@ def literal_path(value):
             and all(part not in ("", ".", "..") for part in value.split("/")))
 
 
-def direct_script_inputs(script):
-    # Skip heredocs, continuations and working-directory changes rather than
-    # interpreting embedded data or paths relative to an uncertain directory.
-    if "<<" in script or "\\\n" in script or re.search(
-            r"\b(?:cd|pushd|popd|source|eval)\b", script):
+COMPILERS = {"cc", "c++", "gcc", "g++", "clang", "clang++"}
+COMPILER_SUFFIXES = (".c", ".cc", ".cpp", ".cxx", ".C")
+COMPILER_VALUE_FLAGS = {"-o", "-I", "-L", "-D", "-U", "-isystem", "-iquote",
+                        "-idirafter", "-MF", "-MT", "-MQ", "-x"}
+COMPILER_SIMPLE_FLAGS = {
+    "-c", "-S", "-E", "-pipe", "-pthread", "-shared", "-static", "-fopenmp",
+    "-fno-openmp", "-fPIC", "-fpic", "-fPIE", "-fpie", "-fsyntax-only",
+    "-pedantic", "-pedantic-errors", "-Wall", "-Wextra", "-Werror", "-Wpedantic",
+    "-M", "-MM", "-MD", "-MMD", "-MP",
+}
+COMPILER_ATTACHED_FLAG = re.compile(
+    r"-(?:O(?:[0-3sgz]|fast)?|g[0-3]?|std=[A-Za-z0-9+.-]+|"
+    r"(?:march|mtune)=[A-Za-z0-9_.+-]+|[IDLUl][A-Za-z0-9_./=+-]+)"
+)
+
+
+def direct_compiler_inputs(script):
+    """Recognize only simple, root-relative direct C/C++ compiler source inputs.
+
+    This is not a shell parser, compiler argument interpreter, include scanner,
+    or dependency closure. Skip ambiguous options and shell constructs. Join
+    only whitespace-delimited continuations with balanced quotes on each
+    fragment; never execute commands or inspect output files.
+    """
+    if "<<" in script or re.search(r"\b(?:cd|pushd|popd|source|eval)\b", script):
+        return []
+    logical, pending = [], ""
+    for line in script.splitlines(keepends=True):
+        if line.endswith("\\\n"):
+            part = line[:-2]
+            if not part.endswith((" ", "\t")):
+                return []
+            try:
+                shlex.split(part, comments=True, posix=True)
+            except ValueError:
+                return []
+            pending += part
+        else:
+            logical.append(pending + line)
+            pending = ""
+    if pending:
         return []
     found = set()
+    for line in logical:
+        # Even a quoted command substitution can have side effects or produce
+        # options. Do not infer sources from such an invocation.
+        if chr(96) in line or "$(" in line:
+            continue
+        try:
+            lexer = shlex.shlex(line, posix=True, punctuation_chars=";&|()<>")
+            lexer.whitespace_split = True
+            words = list(lexer)
+        except ValueError:
+            continue
+        if not words or words[0] not in COMPILERS or any(
+                re.fullmatch(r"[;&|()<>]+", word) for word in words):
+            continue
+        args = iter(words[1:])
+        candidates = set()
+        options, valid = True, True
+        for word in args:
+            if options and word == "--":
+                options = False
+            elif options and word in COMPILER_VALUE_FLAGS:
+                value = next(args, None)
+                if not value or value.startswith("-"):
+                    valid = False
+                    break
+            elif options and (word in COMPILER_SIMPLE_FLAGS or
+                              COMPILER_ATTACHED_FLAG.fullmatch(word)):
+                continue
+            else:
+                path = word.removeprefix("./")
+                if (options and word.startswith("-") or not literal_path(path)
+                        or not path.endswith(COMPILER_SUFFIXES)):
+                    valid = False
+                    break
+                candidates.add(path)
+        if valid:
+            found.update(candidates)
+    return sorted(found)
+
+
+def direct_script_inputs(script):
+    # Compiler commands have their own conservative continuation parser.
+    # Preserve the existing skip rules for interpreter and shell invocations.
+    found = set(direct_compiler_inputs(script))
+    if "<<" in script or "\\\n" in script or re.search(
+            r"\b(?:cd|pushd|popd|source|eval)\b", script):
+        return sorted(found)
     for line in script.splitlines():
         try:
             words = shlex.split(line, comments=True, posix=True)
@@ -339,7 +422,8 @@ def literal_revision_notes(root, job, steps, push, revision, report, note, where
             continue
         script = step["run"]
         # Exclude embedded scripts and uncertain intra-step working directories.
-        if "<<" in script or "\\\n" in script or re.search(
+        # The direct-input scanner handles its own conservative continuations.
+        if "<<" in script or re.search(
                 r"\b(?:cd|pushd|popd|source|eval)\b", script):
             continue
         loc = where + ".steps[" + str(i + 1) + "]"
@@ -357,6 +441,8 @@ def literal_revision_notes(root, job, steps, push, revision, report, note, where
                 note(loc, "literal script absent as a regular tracked blob: " + path
                      + " at " + revision
                      + "; stage the replay input or explain its generation/nonregular entry")
+        if "\\\n" in script:
+            continue  # preserve conservative one-line Git-pin behavior
         for line in script.splitlines():
             match = GIT_PIN.fullmatch(line)
             if not match:
