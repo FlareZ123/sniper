@@ -1,0 +1,17 @@
+name: Agent139 exact cardinality covariance and moment projections
+on:
+  push:
+    branches:
+      - ci/agent139
+    paths:
+      - 'problems/caterpillar-ps4-reconstruction/sims/check_ps4_cardinality139.py'
+      - '.github/workflows/agent139-ps4-cardinality.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python problems/caterpillar-ps4-reconstruction/sims/check_ps4_cardinality139.py
