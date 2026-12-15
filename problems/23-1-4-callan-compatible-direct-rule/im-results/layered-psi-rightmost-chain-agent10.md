@@ -1,59 +1,70 @@
-# The rightmost Callan branch of a layered 23-1-4 avoider
+# Forced Callan-successor prefixes when the prefix before 1 is decreasing
 
-**Status:** proved structural lemma for the layered subfamily; not a solution of the general direct-successor problem.
+**Status:** proved structural result for a substantial subfamily of 23-1-4 avoiders; not a solution of the general direct-successor problem.
 
-Write \(P_{\mathbf a}=\delta_{a_1}\oplus\cdots\oplus\delta_{a_k}\), where \(\delta_m=m(m-1)\cdots1\), and let \(\mathbf a\) be a composition of \(n\). Let \(\Psi\) be the Beaton--Britt bijection and \(\theta\) its tree self-bijection.
+Let \(P=L1R\) be a 23-1-4-avoiding permutation, where \(L\) is the prefix before the minimum entry 1. Assume \(L\) is decreasing (the empty prefix is allowed). Write \(L+1\) for the sequence obtained by increasing every entry of \(L\) by one. Let \(k=\operatorname{rmin}(P)\), which equals the number of root children of \(\Psi(P)\).
 
-**Theorem.** For \(k=1\), \(\Psi(P_{(n)})\) is the path \(0\to1\to\cdots\to n\). For \(k\ge2\), writing \(\mathbf a'=(a_2,\ldots,a_k)\), \(\Psi(P_{\mathbf a})\) is obtained from \(\theta(\Psi(P_{\mathbf a'}))\) by shifting every nonroot label up by \(a_1-1\), then attaching a new rightmost root-child path whose labels are
+## Theorem 1: the rightmost branch
+
+If \(m=|L|\), the rightmost root child of \(\Psi(P)\) is a path with successive labels
 \[
-1,2,\ldots,a_1-1,n.
+\operatorname{sort}(L)-1,\ n,
 \]
-Thus the rightmost root child is a path of exactly \(a_1\) vertices. Removing it leaves the shifted nonroot forest of \(\theta(\Psi(P_{\mathbf a'}))\).
+where the first \(m\) labels are the entries of \(L\), decreased by 1, arranged in increasing order, and \(n\) labels the terminal leaf. In particular, if \(L=\emptyset\), the rightmost root child is the single leaf labelled \(n\).
+
+## Theorem 2: forced prefixes of every transported successor
+
+Let \(Q\) range over the exact Beaton--Britt successor set
+\[
+\operatorname{Succ}_{BB}(P)=
+\{\Lambda(T'):T'\in\Omega_T(\Psi(P))\}.
+\]
+Classify a Callan growth operation as **right-branch-reaching** when its selected nonempty interval of root children ends at the rightmost root child.
+
+- If the interval does not reach the rightmost root child (including the operation that adds a new left leaf), then \(Q\) begins with
+  \[
+  (L+1,\ 1).
+  \]
+- If the interval reaches the rightmost root child, then \(Q\) begins with
+  \[
+  (L+1,\ 2).
+  \]
+
+There are exactly \(1+\binom{k}{2}\) operations of the first type and \(k\) of the second type. Thus the theorem specifies the first \(m+1\) entries of every successor, as well as the exact multiplicity of each forced prefix.
+
+For layered permutations \(P_{\mathbf a}=\delta_{a_1}\oplus\cdots\oplus\delta_{a_k}\), the prefix \(L\) is \(a_1(a_1-1)\cdots2\). The rightmost branch is therefore the path \(1,2,\ldots,a_1-1,n\), and the successor prefixes reduce to
+\[
+(a_1+1,a_1,\ldots,3,1)
+\quad\text{or}\quad
+(a_1+1,a_1,\ldots,3,2).
+\]
 
 ## Proof
 
-The minimum entry 1 is the last entry of the first decreasing block. In the paper's factorization \(P=L1R\),
+Write \(m=|L|\). Since \(L\) is decreasing, its standardization is the decreasing permutation \(\delta_m=m(m-1)\cdots1\). The recursive definition of \(\Psi\) takes
 \[
-L=a_1(a_1-1)\cdots2,\qquad
-R=(\delta_{a_2}\oplus\cdots\oplus\delta_{a_k})+a_1.
+V=\Psi(\delta_m),\qquad U=\theta(\Psi(\overline R)),
 \]
-Hence \(\overline L=\delta_{a_1-1}\) and \(\overline R=P_{\mathbf a'}\). Definition 5 sets \(V=\Psi(\overline L)\), \(U=\theta(\Psi(\overline R))\), and forms \(U\cdot V\) by attaching \(V\) as the new rightmost root child.
+and forms \(U\cdot V\), attaching \(V\) as the new rightmost root child of \(U\).
 
-For every \(r\ge0\), \(\Psi(\delta_r)\) is the increasing path \(0\to1\to\cdots\to r\): for \(r\ge2\), the same factorization has \(L=\delta_{r-1}\) and \(R=\emptyset\), so the product attaches the inductive path as the sole child of the one-node tree. The base cases are the defining ones.
+For every \(m\ge0\), \(\Psi(\delta_m)\) is the increasing labelled path \(0\to1\to\cdots\to m\). This follows by induction: in the factorization of \(\delta_m\) around its minimum, the left part standardizes to \(\delta_{m-1}\), the right part is empty, and the product attaches the inductive path as the sole child of the one-node tree. The base cases are the defining ones.
 
-The labels inherited from \(U\) are the suffix entries \(R\), decreased by 1, so their relabelling is exactly the shift by \(a_1-1\). The path \(V\) receives the labels of \(L\), decreased by 1, and the required largest label \(n\) on its rightmost leaf. Since the values of \(L\) are \(2,\ldots,a_1\), its path labels are \(1,\ldots,a_1-1,n\). This proves the theorem. \(\square\)
+In the product \(U\cdot V\), the labels inherited from \(V\), other than the terminal rightmost leaf, are the entries of \(L\) decreased by 1. Their increasing order along the path is therefore \(\operatorname{sort}(L)-1\), and the terminal leaf receives label \(n\). This proves Theorem 1.
 
-## Consequences
+Now apply one operation of \(\Omega_T\). Every old label increases by 1. If the operation is a new left leaf or an interval among the first \(k-1\) root children, the rightmost root-child subtree remains the shifted path, with labels \(L,n+1\). The first inverse split in \(\Lambda\) therefore contributes the decreasing left factor \(L+1\), followed by the global pivot 1. This gives the first prefix.
 
-The first composition part is a literal terminal branch in the Callan representation, not just a depth statistic. The remaining root-child forest recursively encodes the suffix after \(\theta\) and a label shift. This does not yet give a permutation-only formula for arbitrary avoiders or for \(\Lambda\Omega_T\Psi\); the general exact Callan-tree-compatible successor problem remains open.
+If the selected interval ends at the rightmost root child, the new rightmost root child is the inserted node labelled 1, and its rightmost child is the shifted path. Applying the same inverse split inside this new subtree first contributes the same decreasing factor \(L+1\), but its local pivot is 2. This gives the second prefix.
 
-The colocated Python checker implements the recursive definitions of \(\theta\) and \(\Psi\) on layered compositions. It checks every composition of \(n\le10\), Callan validity, and the rightmost-branch formula. All \(2^{n-1}\) compositions at each size are checked; the finite computation corroborates, but does not replace, the all-\(n\) induction above.
+Finally, the leaf operation contributes one operation of the first type. Among the \(k\) root children, the number of nonempty intervals contained in the first \(k-1\) children is \(\binom{k}{2}\), while exactly \(k\) intervals end at the rightmost child. The counts follow. \(\square\)
 
-## Forced prefixes of all Callan-tree successors
+## What this does and does not solve
 
-The branch description also gives a uniform restriction on the exact transported successor set. Let \(k\) be the number of parts of \(\mathbf a\), and classify a Callan growth operation as **right-branch-reaching** if it inserts a new node over an interval of root children whose right endpoint is the rightmost root child (the path just identified).
+The theorem is stronger than the five-statistic update for \(\pi_1(P)\): it fixes an entire prefix of every exact Callan-tree successor and partitions the successor family by the selected root-child interval. It applies whenever the prefix before 1 is decreasing, not only to layered permutations.
 
-**Proposition.** Let \(Q\) range over the \(1+\binom{k+1}{2}\) permutations obtained from \(P_{\mathbf a}\) by one Callan-tree growth step followed by \(\Lambda\).
+It does **not** determine the remaining suffixes, so it is not a direct permutation-only succession rule. The remaining task is to express those suffixes from the interval operation without constructing the full Callan tree.
 
-- If \(a_1\ge2\), every \(Q\) starts with \(a_1+1\). More precisely, the first \(a_1\) entries are
-  \[
-  (a_1+1,a_1,\ldots,3,1)
-  \]
-  for the leaf-growth operation and for intervals not reaching the rightmost root child, and
-  \[
-  (a_1+1,a_1,\ldots,3,2)
-  \]
-  for intervals reaching the rightmost root child.
-- If \(a_1=1\), the first entry is 1 for the leaf-growth operation and intervals not reaching the rightmost root child; it is 2 for intervals reaching the rightmost root child.
+## Source and reproducibility
 
-There are exactly \(1+\binom{k}{2}\) operations of the first type and \(k\) of the second type.
+The recursive maps and growth operation are those of Beaton and Britt, *23-1-4 avoiding permutations and the powered Catalan numbers*, arXiv:2612.16039v1, Definitions 3--7 and Section 6.1.
 
-**Proof.** The root of \(T=\Psi(P_{\mathbf a})\) has \(k\) children, the last of which is the path \(V\) with labels \(1,\ldots,a_1-1,n\). A leaf-growth step, or an interval operation not reaching this last child, leaves the rightmost root-child subtree equal to the shifted path \(V^+\), with labels \(2,\ldots,a_1,n+1\). In the first split used by \(\Lambda\), this path contributes the decreasing left factor on values \(3,\ldots,a_1+1\); the global pivot 1 follows it. This gives the first prefix.
-
-If the chosen interval reaches the last root child, the new rightmost root child is the inserted node 1, whose rightmost child is \(V^+\). Applying the same inverse split inside this new subtree first contributes the same decreasing factor on \(3,\ldots,a_1+1\), but its local pivot is the value 2. This gives the second prefix. When \(a_1=1\), the path \(V\) is a leaf, so the first split has empty left factor in the first case (global first entry 1), and the new subtree's local pivot is 2 in the second case. Finally, there are \(1+\binom{k}{2}\) operations not reaching the last root child (the added left leaf plus intervals among the first \(k-1\) children), and \(k\) intervals ending at the last child. \(\square\)
-
-This prefix theorem does not determine the remaining suffixes, so it is not yet a direct succession rule. It does give a strong necessary condition for any proposed rule and partitions the successor family by a simple operation-level statistic.
-
-## Source and finite audit
-
-The recursive maps and the tree-growth operation used here are those of Beaton and Britt, *23-1-4 avoiding permutations and the powered Catalan numbers*, arXiv:2612.16039v1, Definitions 3--7 and Section 6.1. The accompanying checker independently transcribes \(\theta\), its inverse \(\phi\), \(\Psi\) on layered inputs, \(\Lambda\), and the root-child interval growth rule. It checks the branch theorem, exact inversion \(\Lambda(\Psi(P_{\mathbf a}))=P_{\mathbf a}\), distinctness and 23-1-4 avoidance of every transported child, and the forced-prefix dichotomy for all 255 layered parents of sizes 1 through 8. This comprises 3,071 successor trees. It also checks \(\theta(\phi(T))=T\) on every generated child. These are finite reproducibility checks, not the proof of the all-size structural statements above.
+The colocated checker transcribes \(\theta,\phi,\Psi,\Lambda,\Omega_T\). Its layered audit checks all 255 layered parents of sizes 1--8 and 3,071 successors. Its general audit enumerates all 3,893 23-1-4 avoiders of sizes 1--7, checks \(\Lambda(\Psi(P))=P\), and checks the rightmost-branch and forced-prefix statements for all 2,075 avoiders whose prefix before 1 is decreasing, covering 16,958 successor trees. It also checks Callan validity, distinctness, 23-1-4 avoidance, and \(\theta(\phi(T))=T\) on generated successors. These finite computations corroborate the all-size proofs; they do not replace them.
