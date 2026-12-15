@@ -30,5 +30,5 @@ jobs:
       - name: Check exact source and kernel proof
         run: |
           lean --version
-          test "$(git hash-object 'problems/random-sumset-fringe-tail/sims/AnchoredCrossTailAgent6.lean')" = 345c6749a39e2a47bfbaa21b91ecf870612aef73
+          test "$(git hash-object 'problems/random-sumset-fringe-tail/sims/AnchoredCrossTailAgent6.lean')" = 54af5cddac168323da5fb92d6512fc3f6828016c
           lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/random-sumset-fringe-tail/sims/AnchoredCrossTailAgent6.lean'
