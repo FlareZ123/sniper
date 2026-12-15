@@ -1,0 +1,17 @@
+name: Agent90 exact rank-six 46-46 count certificate
+on:
+  push:
+    branches:
+      - ci/agent90
+    paths:
+      - 'problems/finite-group-difference-cover/sims/rank6_46_46_agent90.py'
+      - '.github/workflows/agent90-rank6-46-46.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/finite-group-difference-cover/sims/rank6_46_46_agent90.py
