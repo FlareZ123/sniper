@@ -1,0 +1,71 @@
+name: Agent110 packing Property o exact certificate
+on:
+  push:
+    branches: [ci/agent110]
+    paths:
+      - '.github/workflows/agent110-packing-exact.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/property-o-packing/sims/agent110/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/property-o-packing/sims/agent110
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Independent total-order CSP
+        working-directory: problems/property-o-packing/sims/agent110
+        run: python3 csp.py
+      - name: Generate and replay proof-producing finite certificates
+        working-directory: problems/property-o-packing/sims/agent110
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$PWD"
+          sha256sum cnf.py gen_mask.py Degree.lean RupMask.lean Model.lean RankModel.lean
+          lean --version
+          cadical --version
+          python3 cnf.py
+          for name in adjacent disjoint; do
+            rc=0
+            cadical --plain --lrat --no-binary "$name.cnf" "$name.lrat" > "$name.solver.log" || rc=$?
+            test "$rc" = 20
+            tail -n 4 "$name.solver.log"
+          done
+          sha256sum adjacent.lrat disjoint.lrat
+          python3 gen_mask.py
+          : > axioms.txt
+          for module in Degree RupMask AdjacentMask DisjointMask Model RankModel; do
+            lean -j2 --trust=0 --error=hasSorry -DwarningAsError=true -o "$module.olean" "$module.lean" | tee -a axioms.txt
+            leanchecker --verbose "$module"
+          done
+          python3 - <<'PY'
+          import re
+          s=open('axioms.txt').read()
+          rows=re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",s)
+          want=['Packing110.noLargeIncidence','Packing110.adjacent.unsat','Packing110.disjoint.unsat','Packing110.adjacentRankImpossible','Packing110.disjointRankImpossible']
+          allowed={'propext','Classical.choice','Quot.sound'}
+          assert all(any(name==target for name,_ in rows) for target in want),rows
+          for name,axioms in rows:
+              assert set(axioms.split(', '))- {''} <= allowed,(name,axioms)
+          print('All required strict axiom reports passed',len(rows))
+          PY
+      - name: Retain certificates and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent110-packing-certificate
+          path: |
+            problems/property-o-packing/sims/agent110/*.lrat
+            problems/property-o-packing/sims/agent110/*.cnf
+            problems/property-o-packing/sims/agent110/*Mask.lean
+            problems/property-o-packing/sims/agent110/*.log
+            problems/property-o-packing/sims/agent110/axioms.txt
+          retention-days: 7
