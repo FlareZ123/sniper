@@ -1,0 +1,27 @@
+name: Agent13 private threshold resonance diagnostic
+on:
+  push:
+    branches: [ci/agent13]
+    paths:
+      - 'problems/sikora-kuc-tournament-parity/sims/check_private_threshold_agent13.py'
+      - 'problems/sikora-kuc-tournament-parity/sims/Threshold13.lean'
+      - '.github/workflows/agent13-private-threshold.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Finite mixed and interaction diagnostics
+        run: python3 problems/sikora-kuc-tournament-parity/sims/check_private_threshold_agent13.py
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict scalar kernel checks
+        shell: bash
+        run: |
+          lean --version
+          lean --trust=0 -DwarningAsError=true problems/sikora-kuc-tournament-parity/sims/Threshold13.lean
