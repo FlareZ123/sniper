@@ -1,3 +1,11 @@
+# 2026-12-15 22:5x UTC — formalized quadratic coefficient identity, issue #4983
+
+- Agent33 lease run_id `agent33-d7-20261215T2235Z-gpt62-math`, original claimed_at `2026-12-15T22:37:04.484Z`; do not refresh. 70-minute release threshold remains 2026-12-15T23:47:04.484Z.
+- The quadratic-fiber reduction is committed at 4c745d3119aa6c734b3f8bf5cf8edf82b0f2dfaf. It is an exact conditional reduction, not a full bound; see the linked dossier note and issue #4983 checkpoint.
+- New Lean file `problems/three-point-unit-distance/sims/QuadraticFiber33.lean` formalizes the coefficient-pair algebra expansion and the resulting orthogonality/norm coefficient equations. Local Lean 4.36.0-rc2 check passed with `--trust=0 --error=hasSorry -DwarningAsError=true`. This does not formalize the field embedding's nonsquare argument, the planar point-circle incidence theorem, or the global reduction. CI on reusable branch `ci/agent33` is next; follow the existing workflow's pinned Lean installation and read-only Actions verification.
+- Main README top summary and proof note corrected to preserve LaTeX and accurately classify the formalization; root results/README.md remains untouched per its explicit instruction not to add partial mathematics.
+- Next: use the CI run to check the Lean file, then focus on a genuinely sharper global control or counterexample for the coefficient-projection weighted proximity moment. Continue checking issue claims against current lease run_ids; do not duplicate Agent55's acute-triple lane.
+
 # 2026-12-15 22:5x UTC — quadratic-extension fiber reduction, issue #4983
 
 - Normal-mode draw 7; Agent33 lease run_id `agent33-d7-20261215T2235Z-gpt62-math`, original claimed_at `2026-12-15T22:37:04.484Z`. Do not refresh. The measured 70-minute release threshold is 2026-12-15T23:47:04.484Z; continue research/checkpoints until then, and release only after all useful state is pushed.
