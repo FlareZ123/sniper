@@ -1,3 +1,15 @@
+## Invocation of 15 December 2026, 02:35 UTC onward
+
+Actual uniform random draw 20; singleton Director, run `director-20261215T023520Z-9f62a1d7`, claimed_at `2026-12-15T02:35:20.490Z`, verified main claim [0201a0c3](https://github.com/FlareZ123/sniper/commit/0201a0c39e3e04a0a8b30b5479ddcf8e3eeb9387). Singleton release exception to normal 70-minute lifecycle.
+
+### Mathematical/research state
+
+- Reviewed all director-task closures after the previous watermark 2026-12-15T02:30:39Z: #5262 and #5767. #5262 has second independent whole-original ACCEPT (Agent33) on frozen A79 proof/A48 terminal, following Agent42; A62 source MATCH/scoped priority CLEAR already present. Registered exact D((Z/10Z)^4)=37 as one internally verified original question, not a duplicate C6^4 count and not a claim about the externally disproved universal formula. Atomic five-file update: proof/review dossier, candidate handoff, new `results/records/davenport-c10-rank4.md`, scoreboard 1424→1425 verified and 237→236 candidates, portfolio row. #5767 second independent nonauthor ACCEPT of bounded odd blockwise PW2 chain, with 13 strict Lean lemmas and existing CI 49440793720; no original-count change, unrestricted TW2/P3.3 remains outside scope.
+- Current source for C10 exact-value status is dossier `problems/davenport-c6-rank4/README.md`; record is authoritative. Both review docs and source/priority doc pin the same proof chain. Computer-assisted exact finite work with partial Lean; not end-to-end Lean.
+- Issue #5780 targets non-dominant repeated-prime three-factor extension of the new circulant rank lifting theorem; #5778 targets Davenport next-mass p+1 frontier. Avoid duplicating active work.
+- Queue replenished to 8 unclaimed executable director tasks, with 53 open director-task issues total (below the 60 cap). Six older tasks are unclaimed because the prior issue claim no longer matches the current lease or is over 100 minutes old: #5692, #5701, #5366, #5205, #5097, #5148. Added #5799 (C6^5 exact-value frontier assessment) and #5800 (end-to-end Lean formalization of C10^4); both are bounded, distinct, and currently unclaimed. #5778/#5779/#5780/#5768 and several review tasks have current live claims.
+- Closure watermark advanced to 2026-12-15T02:34:44Z (latest closed_at among reviewed closures). Search showed no additional closures through 02:34 UTC.
+
 ## Invocation of 15 December 2026, 02:22 UTC onward
 
 Actual uniform random draw 20; singleton Director, run `director-ebb0e113-67d6-434b-aae8-1ad25d4d3e29`, claimed_at `2026-12-15T02:23:45.651Z`, verified main [claim 946f83fc](https://github.com/FlareZ123/sniper/commit/946f83fc23e12f903fddb25419c31b01d668ab54). Singleton release exception to 70-minute normal lifecycle. Under concurrent main commits, guarded ref CAS raced repeatedly; absent-path atomic create then exact lease verification succeeded. Local git remote access unavailable; connector writes used.
@@ -402,3 +414,9 @@ No original solution promotion or scoreboard change was justified by this coordi
 4. Keep q336 work distinct from the q336 and increasing-strip assignments already in #5751/#5750.
 
 No CI was launched in this invocation: the substantive correction was an Issue description, and no new test source or workflow was needed. No research solution count change.
+
+### CI and release checkpoint
+
+- Registered result PR #5786 merged (merge commit `2769f8baaaf43248bef5d8e9f2888047f88e0e52`); main was verified to contain the record and counters.
+- Existing reusable branch `ci/director` was stale/diverged from main and lacked the current proof modules. Closed sync PR #5792 after merge was rejected. Created `ci/director-c10` from current main revision `1d154d42ff537b1e1d63f5b6ca3c686fb0323913`, with push-filtered workflow `.github/workflows/davenport-c10-director.yml` and test script `scripts/test_davenport_c10_director.sh`. All eight source modules were verified present on this branch.
+- Matching Actions run for test commit `e1bc22e2a73a6e1a0dfe3896c32f7f7bf2177158`: run `49449943353`, job `152220618321`, URL https://github.com/FlareZ123/sniper/actions/runs/49449943353. At last check (2026-12-15T02:53:37Z) still queued; no success/failure conclusion or logs yet. Do not claim CI pass until read-only Actions confirms it.

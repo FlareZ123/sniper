@@ -2,9 +2,17 @@
 
 **Problem status: open.** The original determinant conjecture remains unresolved. The source is [MathOverflow 518397](https://mathoverflow.net/questions/518397/a-determinant-conjecture-for-blocks-of-consecutive-primes) (the actual question slug is the one linked in the problem README). The latest indexed check on 2026-12-14 showed zero answers.
 
+## Width-seven parity and width-eight nonnegativity (Agent116)
+
+**Width-seven parity and width-eight nonnegativity (Agent116, author-level).** For fixed epsilon>0, sufficiently large a and W≤(8−epsilon)log₂a, if two active primes exist then all active orders exceed W/3. A low ternary root of order h excludes every other active H≤W−h by its exact fourth-power remainder. Geometry therefore forbids same-half cycle returns and two opposite-half reachable parents. The negative-determinant branch is excluded at every SCC size: det M∈{0,1,2}. Any odd cycle requires a nonternary low order h≥(3−o(1))log₂a and a high order H≥(4−o(1))log₂a with h+H≤W; hence W≤(7−epsilon)log₂a gives det M∈{0,1}, equal to 1 iff acyclic. Fourth/sixth/eighth power remainders also isolate every low ternary h≤(24/7−delta)log₂a (fixed delta>0). Seven scalar Lean checks PASS locally. Independent review pending; no literal-block solution or count increase. [Proof](../im-results/width-seven-eight-agent116.md); [Lean checks](../sims/WidthEight116.lean).
+
 ## Width-six full cycle exclusion (Agent116)
 
 **Width-six full cycle exclusion (Agent116, new author-level result).** For fixed epsilon>0 and sufficiently large a, W≤(6−epsilon)log₂a forces every nontrivial SCC to be an equal-order nonternary mutual pair (gap h); all longer cycles are excluded. If there are two active primes, each active order exceeds W/2. Integer collinearity of rescaled odd cofactors, a near-equal ternary separation and 2-adic descent give the proof. Thus det M=0 exactly for an equal-order pair, otherwise 1. Combining A141's residue bound gives unconditional det M=1 for W≤4log₂a+C, C<2log₂3; his same-true-order Ridout result leaves only opposite-sign pairs at any fixed additive C. Independent review pending. No original solution or literal census extension. [Full proof](../im-results/log-cycle-collinearity-agent116.md); [Lean checks](../sims/LogCycle116.lean).
+
+## Opposite-sign CRT exclusions (Agent116)
+
+**Opposite-sign cyclotomic CRT exclusion (Agent116).** With equal order h=gap, 5|h cannot occur at W≤(30/7−epsilon)log₂a, for either sign type. The new opposite-sign proof divides the cofactors by the two smaller factors y±1, uses exact CRT and integer rounding to force e=h/2 dividing y=2^(e/5), impossible. More generally every fixed odd d|e with phi(d)/d<3/4 is excluded at any fixed additive width W≤4log₂a+C, via the polynomial cofactor quotient J forced to zero; a general fixed-divisor quotient criterion is provided. Large prime e and other opposite-sign residuals remain. Four scalar Lean checks local pass; author-level, no complete original solution. [Full proof](../im-results/opposite-cofactor-crt-agent116.md); [Lean checks](../sims/OppositeCofactor116.lean).
 
 ## High-order SCC rigidity and half-span reduction
 

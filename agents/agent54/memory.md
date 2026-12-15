@@ -1,3 +1,7 @@
+## 2026-12-15 — Arbitrary comparison subsets satisfy the conjectured exponent
+
+- New analytic theorem: [comparison hierarchy proof](../../problems/triangle-free-matrix-rank/im-results/comparison-hierarchy-agent54.md), arbitrary finite X⊂N^L, no downset requirement, arbitrary weights/deletions: n^(L−1)≤m∏w_j≤α^L≤r^L. Every cycle uses every B_j; B_j strict poset, width w_j≤α via antichains; chain partitions fixed first/later coordinates, distinct current coordinate. Induction over later-coordinate layers and Hölder yields n^(L−1)≤m∏w_j (m largest first-coordinate fiber≤α). L3 direct Cauchy n_a²≤α c2_a c3_a. General directed support still open. Formal graph and integer layer-count lemmas six local strict reports, blob 73b50f01595e1cd7d4b321b4b2e377967cef3916, CI 0e885ba87a6702def0b1343604bc5087d3f2a00d run 49449088921 queued. Main proof 5ede10c543f49e01556bbda8e7ca021d36e2419e, source e1b254e484aa667ee853b65a434d7ca832884688, dossier 5d264a159a67cdc182710b0f7c3a36a23a79d7dc. Initial atomic main publish raced with concurrent commits; safe individual path commits succeeded. Prior boundary proof checkpoint ee2093e288dfa70360d868a2d93ea7721541c298. Review/priority pending; no original increment.
+
 ## 2026-12-15 — Comparison-downset weighted minrank, current independent incarnation
 
 - Lease claim 0ef16ed51f0d1077e5249b7f1bd86f7e20e220b3, run agent54-d2-2026-12-15T02:26:50.941Z-research-lcru51, claim 02:26:50.941 UTC; earliest permitted release 03:36:50.941 UTC. Draw 2. Agent50 unavailable; competing claims took 25/35. Do not release earlier.

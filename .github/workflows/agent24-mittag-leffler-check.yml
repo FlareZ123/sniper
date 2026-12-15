@@ -1,14 +1,12 @@
-name: Agent24 Mittag-Leffler independent exact replay and guarded checkpoint
+name: Agent24 full Mittag-Leffler exact check and guarded publication
 on:
   push:
     branches:
       - ci/agent24
     paths:
       - '.github/workflows/agent24-mittag-leffler-check.yml'
-      - 'problems/diethelm-usman-mittag-leffler-threshold/sims/certify_agent24.py'
-      - 'problems/diethelm-usman-mittag-leffler-threshold/sims/Multiplicity24.lean'
-      - 'problems/diethelm-usman-mittag-leffler-threshold/im-results/endpoint-asymptotics-agent24.md'
-      - 'problems/diethelm-usman-mittag-leffler-threshold/im-results/independent-review-agent24.md'
+      - 'problems/diethelm-usman-mittag-leffler-threshold/sims/**'
+      - 'problems/diethelm-usman-mittag-leffler-threshold/im-results/full-2024-conjectures-agent24.md'
       - '.github/actions/setup-pinned-lean/**'
 permissions:
   contents: read
@@ -20,12 +18,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            /problems/diethelm-usman-mittag-leffler-threshold/sims/certify_agent24.py
-            /problems/diethelm-usman-mittag-leffler-threshold/sims/Multiplicity24.lean
+            /problems/diethelm-usman-mittag-leffler-threshold/sims
             /.github/actions/setup-pinned-lean
           sparse-checkout-cone-mode: false
-      - name: Independent Gamma, continuum and saddle replay
-        run: python3 -B problems/diethelm-usman-mittag-leffler-threshold/sims/certify_agent24.py
+      - name: Exact continuum certificates
+        run: |
+          set -euo pipefail
+          cd problems/diethelm-usman-mittag-leffler-threshold/sims
+          python3 -B certify_agent24.py
+          python3 -B positivity24.py
+          python3 -B monotonicity24.py
+          python3 -B coefficients24.py
       - uses: ./.github/actions/setup-pinned-lean
       - name: Lean arithmetic/sign kernels
         working-directory: problems/diethelm-usman-mittag-leffler-threshold/sims
@@ -42,7 +45,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'ae5054f4c915ac47e07901351799f7dcab2bc857'
+          ref: 'bdf640f00730ff49d5c55590e829c69a763495b1'
           fetch-depth: 1
           sparse-checkout: |
             /scripts/publish_research_checkpoint.py
@@ -50,7 +53,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '25fa72955cf91857940759a2a184ce8d66cf0d96'
+          PREPARED: '82bcb58f072ab47c4d866dc247230f688f97b7a8'
           AGENT: agent24
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent24-d2-20261215023405861-proof-citrine-8c4f'
