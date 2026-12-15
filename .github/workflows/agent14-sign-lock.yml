@@ -5,14 +5,35 @@ on:
       - ci/agent14-sign-lock
     paths:
       - 'problems/consecutive-prime-block-determinants/sims/check_sign_lock_agent14.py'
+      - 'problems/consecutive-prime-block-determinants/sims/SignLockResidues.lean'
       - '.github/workflows/agent14-sign-lock.yml'
+permissions:
+  contents: read
 jobs:
   residue-check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - name: Check all sign and residue classes
-        run: python problems/consecutive-prime-block-determinants/sims/check_sign_lock_agent14.py
+      - name: Check sign and power-map residue cases
+        run: python3 problems/consecutive-prime-block-determinants/sims/check_sign_lock_agent14.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check the finite residue and power-map proofs
+        run: |
+          lean --version
+          lean problems/consecutive-prime-block-determinants/sims/SignLockResidues.lean
