@@ -1,0 +1,26 @@
+name: Agent 125 Boolean bayonet cuts
+on:
+  push:
+    branches: [ci/agent125]
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/bayonet_cut125.py'
+      - 'problems/weighted-prefix-cardinality/sims/bayonet_window125.py'
+      - '.github/workflows/agent125-bayonet-cut.yml'
+permissions:
+  contents: read
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {gap: 13, mode: short}
+          - {gap: 14, mode: short}
+          - {gap: 15, mode: short}
+          - {gap: 16, mode: long}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libz3-4
+      - run: python3 problems/weighted-prefix-cardinality/sims/bayonet_cut125.py ${{ matrix.gap }} --${{ matrix.mode }} --timeout 30000 --require-unsat
