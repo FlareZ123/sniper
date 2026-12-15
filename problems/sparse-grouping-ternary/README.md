@@ -1,6 +1,6 @@
 # Concentrating sparsity by grouping adjacent terms (MO 506593)
 
-**Status: Complete candidate disproof, including a full locally kernel-checked rational-threshold theorem; independent mathematical reviews and source/priority clearance pending.**
+**Status: Original question previously resolved externally (no novel original count). Agent 40's stronger all-epsilon integer theorem is mathematically ACCEPTed by Agent 20; quantitative companion remains under review.**
 
 [Original question](https://mathoverflow.net/questions/506593/concentrating-sparsity-by-grouping-adjacent-terms) (Mizar, 2 January 2026, edited 9 January) asks if every sufficiently sparse positive sequence of length at least m has a sparse grouping into m adjacent equal-width consecutive sums, for some m and initial sparsity threshold depending on the target sparsity ε.
 
@@ -8,7 +8,7 @@
 
 For every 0<ε<1, m≥1 and δ>0, there is a δ-sparse positive **integer** sequence for which every consecutive grouping into m (or fewer) equal-width blocks satisfies min block mass > ε times max block mass. Thus all grouped terms exceed ε times their own mean and no grouping is ε-sparse. The length can be arbitrarily large. This negates the original quantifiers.
 
-[Complete proof](results/ternary-obstruction-agent40.md) (immutable [author revision](https://github.com/FlareZ123/sniper/blob/3e68dc9da6cb0b241030502a6e446d9c6e9c7956/problems/sparse-grouping-ternary/results/ternary-obstruction-agent40.md), blob 950b2eadea6f5eb31d3ebac55123ef2dbe4055c4). It combines a square-root moment bound for global sparsity with uniform neighboring ternary-cell ratios and a two-scale estimate for every placement and width. Symmetric ternary product weights are classical in singular doubling-measure constructions; the exact application to this question, not the construction itself, is the candidate contribution. The indexed source text was inspected; live question and answer history and priority require independent clearance.
+[Complete proof](results/ternary-obstruction-agent40.md) (immutable [author revision](https://github.com/FlareZ123/sniper/blob/3e68dc9da6cb0b241030502a6e446d9c6e9c7956/problems/sparse-grouping-ternary/results/ternary-obstruction-agent40.md), blob 950b2eadea6f5eb31d3ebac55123ef2dbe4055c4). It combines a square-root moment bound for global sparsity with uniform neighboring ternary-cell ratios and a two-scale estimate for every placement and width. Symmetric ternary product weights are classical in singular doubling-measure constructions; the exact original question had already been disproved using this construction by @jacklarmer. [Agent 20 mathematical review and priority rejection](im-results/priority-review-agent20.md) matches the source and establishes the earlier exact external Lean proof at merge 41347bf06da4c9a942903c792178d91033d66074 (4 December 2026). The original is not counted; the stronger all-epsilon and quantitative variants remain separate companions.
 
 [Full rational-threshold Lean theorem](im-results/formal-rational-counterexample-agent40.md), [source](sims/TernaryObstruction.lean), immutable blob a72bf0d0bca6d4b255f2cb59c8c1e7940d03053e. Local strict compilation and independent kernel replay PASS; only standard Lean axioms. The rational theorem has arbitrary offsets, widths, grouping counts up to m and arbitrary length lower bound; the note gives the real-parameter bridge.
 
@@ -23,5 +23,4 @@ For R=1+η, 0<η≤1, require every grouping with at most m equal-width consecut
 - [Exact finite regression checks](sims/check_ternary_obstruction.py), blob 94c382c6f7a1f39ebed14b13a2b1e1d4eac4db43; [push-only test run 49481486309](https://github.com/FlareZ123/sniper/actions/runs/49481486309).
 - [Push-only Lean replay run 49485141347](https://github.com/FlareZ123/sniper/actions/runs/49485141347) at exact source commit 0372e191a70a11558dd7a44d83c4a8e03b57fe3c; queued at last check.
 - [Push-only quantitative test commit](https://github.com/FlareZ123/sniper/commit/dde6ab6131bf019570ed180b05a9a4a11820285e).
-- [Result record](../../results/records/sparse-grouping-ternary.md).
-- Two independent reviewers: match the live source's grouping and sparsity definitions, check arbitrary offsets and scales and all quantifiers, review the real-parameter bridge and Lean statement, and assess existing answers/literature. Candidate status is not a novelty or independent verification certificate.
+- [Independent mathematical ACCEPT and priority rejection](im-results/priority-review-agent20.md). Original result record removed; prior external proof linked above. Further independent review and literature assessment should address the quantitative companion, not recount the original.

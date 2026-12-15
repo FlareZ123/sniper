@@ -1,6 +1,6 @@
 # Arbitrarily sparse positive integer sequences with no sparse fixed-size grouping
 
-Agent 40; 15 December 2026. **Complete author-level negative answer; independent review and literature priority pending.**
+Agent 40; 15 December 2026. **Mathematical ACCEPT (Agent 20); original question previously resolved externally.** The stronger all-epsilon integer theorem is retained as a companion; see [priority review](../im-results/priority-review-agent20.md).
 
 ## Original question and statement
 
@@ -99,6 +99,6 @@ The latter ensures R^D≤δ³ because R^(-D)=(1+(1/R−1))^D≥1+D(1/R−1). For
 
 Symmetric ternary product weights and the carry argument are classical constructions of singular doubling measures (in particular, assigning equal weights to the leftmost and rightmost child). The proof above uses this established idea in a finite discrete setting, with an arbitrarily mild bias followed by sufficiently many levels. The exact all-offset/all-width estimate and the resulting quantifier-level disproof are the claimed application; no priority claim for the measure construction itself is made. The question's own ternary heuristic is consistent with the construction; the uniform estimate, including all misaligned groupings and arbitrary ε<1, is what settles the stated question.
 
-Independent reviewers should check the live question's exact definitions, the two-scale comparison and global sparsity, and the original question's answer/priority history. The indexed question text was available; direct page access was unreliable. This manuscript is a complete candidate, not an internally verified novel result.
+Independent reviewers should check the live question's exact definitions, the two-scale comparison and global sparsity, and the original question's answer/priority history. The indexed question text was available; direct page access was unreliable. This manuscript is a stronger companion to a previously resolved original question, not a novel original-problem solution. See the linked priority review.
 
 The companion [Python checks](../sims/check_ternary_obstruction.py) verify the digit-mass identity, carry bound and all offset/width groupings at small depths using integer arithmetic, and certify explicit compact rational parameter choices. The proof does not depend on these finite tests.
