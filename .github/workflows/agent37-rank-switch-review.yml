@@ -27,3 +27,5 @@ jobs:
         run: |
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/weighted-prefix-cardinality/sims/RankSwitch26.lean
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/weighted-prefix-cardinality/sims/RankHeadReview44.lean
+      - name: Check Agent 37 unique-sum Lean lemma
+        run: lean problems/weighted-prefix-cardinality/sims/UniqueSumsAgent37.lean
