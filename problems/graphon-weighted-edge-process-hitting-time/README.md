@@ -20,6 +20,12 @@ The weighted sampling-without-replacement process has an exact exponential-clock
 
 Partition the type space into a core and countably many blocks A_j of measure 1/n_j, where n_1=4 and n_{j+1}=n_j^2. Set W=1 inside each block and in the core; between distinct blocks use a strictly positive weight at most n_j^-3 for every pair leaving A_j. At sample size n_j, the event that A_j contains exactly K+1 vertices has limiting probability e^-1/(K+1)!. With probability tending to one, no vertices lie in later blocks, all vertices outside A_j acquire K internal edges by clock time 1, all edges inside A_j arrive by time 1, and no edge leaves A_j by time 1. At the first minimum-degree-K time, A_j is therefore a complete isolated component.
 
+## Dated open-status evidence
+
+The original article first appeared in *Random Structures & Algorithms* on 20 September 2026. More importantly, Gacitúa Fuentes, Kiwi and Pavez-Signe's arXiv:2611.33540 v1, submitted 24 November 2026, explicitly restates in its §5 that Hladky and Viswanathan asked whether the two hitting times coincide in the W-edge-incremental process. This is dated independent evidence that Conjecture 16 was still treated as unresolved after the original article. A search on 15 December 2026 found no report resolving this exact weighted process.
+
+The counterexample does not meet the extra lower-tail hypothesis used for the separate uniform-ordering process. For x in A_j, its graphon degree satisfies 1/n_j <= d_W(x) <= 1/n_j+n_j^-3. Taking t_j=1/n_j+2n_j^-3, all blocks A_l with l>=j lie in {x:d_W(x)<t_j}; hence g_W(t_j)/t_j >= (sum_{l>=j}1/n_l)/t_j -> 1. Thus this construction does not contradict results that assume g_W(t)/t -> 0.
+
 ## Known results and scope distinctions
 
 - Hladky–Viswanathan prove connectivity criteria for G(n,W), including K-connectivity of the sampled host under their lower-tail condition. Their Conjecture 16 concerns weighted pair selection, not uniform ordering of present edges of G(n,W).
