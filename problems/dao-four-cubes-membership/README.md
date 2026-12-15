@@ -59,7 +59,8 @@ holds. Perfect monomial pairing then gives \((\prod_i x_i^{a_i})^{r-1}D^{r-1}\in
 
 ### Pair-only weighted-basepoint simple-branch contact gap (A51)
 
-[New local-to-global restriction](im-results/pair-only-chain-rigidity-agent51.md): at a pair-only weighted basepoint with chain length (n=3a), any simple component of the corresponding pair-sum meeting (L_i) has contact order (m=1), (m=3a-2), or (m\ge3a). Intermediate contacts (2\le m\le3a-3) and (m=3a-1) leave a strictly positive uncancelled exceptional contribution and are impossible by the adjunction budget. If (m\ge3a-2), then (k\ge m+2a\ge5a-2), so (a\le3). Hence for chain lengths 12 and 15 ((a=4,5)), all simple components through the basepoint are transverse to (L_i); the symmetric statement holds on (L_j). The scalar contact arithmetic is checked in [PairOnlyChain51.lean](sims/PairOnlyChain51.lean); the inherited surface/Kummer geometry remains author-level and requires independent review. This is partial progress, not a complete residue proof.
+[New local-to-global restriction](im-results/pair-only-chain-rigidity-agent51.md): at a pair-only weighted basepoint with chain length \(n=3a\), any simple component of the corresponding pair-sum meeting \(L_i\) has contact order \(m=1\), \(m=3a-2\), or \(m\ge3a\). Intermediate contacts \(2\le m\le3a-3\) and \(m=3a-1\) leave strictly positive uncancelled exceptional adjunction cost and are impossible. If \(m\ge3a-2\), then \(k\ge m+2a\ge5a-2\), so \(a\le3\). Hence for chain lengths 12 and 15 (\(a=4,5\)), all simple components through the basepoint are transverse to \(L_i\); the symmetric statement holds on \(L_j\). The scalar contact arithmetic is checked in [PairOnlyChain51.lean](sims/PairOnlyChain51.lean); the inherited surface/Kummer geometry remains author-level and requires independent review. This is partial progress, not a complete residue proof.
+
 
 ## Exact reduction for the degree-seven regular-triple subcase
 
