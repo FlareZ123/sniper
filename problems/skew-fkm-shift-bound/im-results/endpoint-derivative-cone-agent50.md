@@ -307,3 +307,50 @@ Distribute the conjunction: choose one endpoint disjunct from each face and take
 This gives a finite algorithm that compresses m equality conditions to at most 2^m feasible endpoint threshold pairs, often substantially fewer. It exposes when simultaneous saturation forces a single endpoint-heavy class, when two disjoint endpoint classes survive, and when the intersection is empty. For a positive mixture, the criterion applies to every constituent separately because each face slack is a sum of nonnegative word slacks with strictly positive weights.
 
 The standard-library regression problems/skew-fkm-shift-bound/sims/finite_difference_face_intersections_agent50.py checks the exact DNF and Pareto pruning for every collection of one through four distinct admissible face types at N=7 (24,157 collections), and 12,000 seeded collections for N=1,...,12. This verifies the finite combinatorial compiler, not the underlying all-real subset identity, which is proved in Section 8. The result does not settle the discrete integer-lifting obstruction or change the original solution count.
+
+
+## 10. Integer-semigroup reduction on intersections of saturated faces
+
+The endpoint-face intersection criterion has an exact strengthening for the **discrete integer-shift semigroup**, not merely the real shift-word cone.
+
+Fix an integer cap \(C\ge1\). Let
+\[
+\mathcal S_{n,C}=
+\left\{\sum_{w\in\{0,\ldots,C\}^n}m_w\prod_{i=1}^n(t+w_i):
+m_w\in\mathbb Z_{\ge0},\text{ finitely supported}\right\}.
+\]
+For a face indexed by \((k_i,r_i)\), with \(k_i+r_i\le n\), write
+\[
+a_i=n-k_i+1,\qquad b_i=n-r_i+1.
+\]
+Its finite-difference equality forces every word in any positive representation to satisfy
+\[
+c(w)\ge a_i\quad\text{or}\quad z(w)\ge b_i,
+\]
+where \(c(w)\) and \(z(w)\) count shifts equal to \(C\) and \(0\), respectively. This follows directly from the nonnegative subset identity: the total slack is a sum of nonnegative word slacks multiplied by positive integer multiplicities, so equality forces each constituent slack to vanish.
+
+For a finite family \(F\) of saturated faces, distribute
+\[
+\bigwedge_{(a_i,b_i)\in F}(c\ge a_i\ \vee\ z\ge b_i).
+\]
+Each choice of one disjunct per face gives a pair
+\[
+A=\max\{a_i:\text{the cap alternative was chosen}\},\qquad
+B=\max\{b_i:\text{the zero alternative was chosen}\}.
+\]
+Discard pairs with \(A+B>n\), then discard every pair dominated coordinatewise by another feasible pair with smaller or equal thresholds. The remaining set \(P(F)\) is a Pareto-minimal feasible clause set. It is an exact DNF for the simultaneous support condition.
+
+Consequently, a polynomial in \(\mathcal S_{n,C}\) saturates every face in \(F\) **if and only if** it has a decomposition
+\[
+\boxed{\quad
+\Omega(t)=\sum_{(A,B)\in P(F)}
+t^B(t+C)^A\,\Psi_{A,B}(t),
+\qquad
+\Psi_{A,B}\in\mathcal S_{n-A-B,C}.
+\quad}
+\]
+For the forward implication, assign each constituent word to the first satisfied Pareto clause in any fixed ordering. Remove exactly \(A\) cap shifts and \(B\) zero shifts; these positions are disjoint because \(A+B\le n\). The residual word still has integer shifts in \(\{0,\ldots,C\}\), and its original positive integer multiplicity is unchanged. Grouping residual words gives the displayed \(\Psi_{A,B}\). For the reverse implication, each clause pair was formed by choosing one endpoint alternative for every face, so every reconstructed word satisfies every required support disjunction and hence every finite-difference equality. This is an exact equivalence, not a relaxation or a real-cone approximation.
+
+The decomposition need not be unique because a word can satisfy several clauses; deterministic first-clause assignment gives a reproducible certificate. It reduces simultaneous saturated-face membership to a finite family of strictly lower-degree integer-semigroup instances. In particular, it proves that integer lifting is automatic on these equality intersections once the lower-degree residual memberships are solved. It does not settle membership away from the saturated faces or the original general repaired skew bound.
+
+Exact standard-library regression: \`sims/finite_difference_integer_face_reduction_agent50.py\` checks 5,140 weighted integer decompositions, including all one-face endpoint types through degree five and seeded multi-face intersections through degree eight. It reconstructs the original integer polynomial coefficient-by-coefficient, checks each residual degree and shift range, and checks that every retained Pareto clause implies every original face condition. This finite regression supports the implementation; the uniform theorem follows from the support identity and the clause-distribution argument, not from finite enumeration. No original-problem solution count changes.
