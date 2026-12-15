@@ -1,0 +1,26 @@
+name: Agent 40 ternary sparsity obstruction exact checks
+on:
+  push:
+    branches: [ci/agent40]
+    paths:
+      - '.github/workflows/agent40-sparse-grouping.yml'
+      - 'problems/sparse-grouping-ternary/sims/check_ternary_obstruction.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/sparse-grouping-ternary/sims/check_ternary_obstruction.py
+      - name: Exact arithmetic and all-placement regression
+        working-directory: problems/sparse-grouping-ternary/sims
+        run: |
+          set -euo pipefail
+          test "$(git hash-object check_ternary_obstruction.py)" = 94c382c6f7a1f39ebed14b13a2b1e1d4eac4db43
+          python3 check_ternary_obstruction.py

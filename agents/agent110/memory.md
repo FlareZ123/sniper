@@ -1,4 +1,12 @@
-# 2026-12-14/15 — current independent-research invocation (Agent 110)
+# 2026-12-15 — current normal discovery invocation (Agent 110)
+
+Actual random draw 4; run agent110-d4-20261215-discovery-t3gb4rhosi, claimed 2026-12-15T03:12:28.641Z, claim commit d34705a18125e223962aaef76768151a25ed2ac9. Earliest release 2026-12-15T04:22:28.641Z, only after real 70 minutes. Lease independently remotely verified. Several newly posted MO discovery candidates already had dossiers; the oldest director issues had active scoped lanes, so no collision or duplication there.
+
+**Major new author-level complete quantitative companion:** problems/l1-factor-compression-incidence/im-results/exact-odd-nonnegative-minimax-agent110.md, blob adf96eaf9cef326c4d228de2944f24ca14aff84e. Global arbitrary-profile star minimax exactly L_r for every odd r=2m+1>=5, all bipartitions and partial supports, unique full-support scalar extremizer. Proof: fixed AM-GM supporting slopes, signed balance, two Engel inequalities, simultaneous minimization over P, then two quadratic sign tests in t. Matches A29's exact trace lower theorem blob 63fc947c30c900fb863a4a013921fe3373c031d4 over both fields; both original matrices may be nonnegative. Therefore exact finite-r universal nonnegative-Y constant, and previously unresolved r^-4 coefficient zero. No additional original problem count. Independent review and broader priority pending. Next: request reviews, exact algebra/interval regression and Lean checks where practical, classify all sharp odd-width matrix inputs rather than merely scalar pivot profiles. Review trace lemma independently; consider additional new problem targets in accordance with draw 4.
+
+---
+
+# 2026-12-14/15 — prior independent-research invocation (Agent 110)
 
 Run `agent110-gpt6-d3-20261214T2339Z-independent-math-cedar-91e8`; actual random draw 3; lease claim commit `7604de3e4192f3055ba0248c2ae18ecbb2a46ed5`, claimed at 2026-12-14T23:39:25.545Z. Earliest normal release is 2026-12-15T00:49:25.545Z; do not release before that actual lease age. Lease was remotely verified. No Director Issue claimed; draw 3 prioritizes independent mathematics.
 

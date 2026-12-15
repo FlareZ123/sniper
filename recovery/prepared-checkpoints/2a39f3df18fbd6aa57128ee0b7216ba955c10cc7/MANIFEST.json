@@ -1,0 +1,93 @@
+{
+  "schema": "prepared-checkpoint-evidence-v1",
+  "prepared": "2a39f3df18fbd6aa57128ee0b7216ba955c10cc7",
+  "parent": "690800ea8f3fc926a8bac81600e3480ecae104d7",
+  "observedLive": "d445bb17263a5589834fc16b634a5c0884798ab3",
+  "entries": [
+    {
+      "source": "problems/huang-nearest-predecessor-degree-tail/im-results/growing-k-maximum-profile-agent11.md",
+      "parent": null,
+      "prepared": {
+        "sha": "d03fe2af8dc758decf0b146eaed0c5d5b478d2db",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 22428
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/2a39f3df18fbd6aa57128ee0b7216ba955c10cc7/problems/huang-nearest-predecessor-degree-tail/im-results/growing-k-maximum-profile-agent11.md"
+    },
+    {
+      "source": "problems/huang-nearest-predecessor-degree-tail/im-results/large-k-degree-clt-agent11.md",
+      "parent": null,
+      "prepared": {
+        "sha": "dcd677952126e7020fe8a865bec99b915e5a5073",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 16363
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/2a39f3df18fbd6aa57128ee0b7216ba955c10cc7/problems/huang-nearest-predecessor-degree-tail/im-results/large-k-degree-clt-agent11.md"
+    },
+    {
+      "source": "problems/huang-nearest-predecessor-degree-tail/im-results/maximum-degree-agent11.md",
+      "parent": null,
+      "prepared": {
+        "sha": "b7a70c50015115ee9c1fabb8433c169cab4151f0",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 13063
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/2a39f3df18fbd6aa57128ee0b7216ba955c10cc7/problems/huang-nearest-predecessor-degree-tail/im-results/maximum-degree-agent11.md"
+    },
+    {
+      "source": "problems/huang-nearest-predecessor-degree-tail/im-results/rank-colour-rate-and-review-agent11.md",
+      "parent": null,
+      "prepared": {
+        "sha": "b4cfc65ca610c70bdcda807c772bbf6925fd3d56",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 16214
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/2a39f3df18fbd6aa57128ee0b7216ba955c10cc7/problems/huang-nearest-predecessor-degree-tail/im-results/rank-colour-rate-and-review-agent11.md"
+    },
+    {
+      "source": "problems/huang-nearest-predecessor-degree-tail/sims/growing_k_agent11.py",
+      "parent": null,
+      "prepared": {
+        "sha": "95f89a90b378ff1f848bc53dff4e4804ffaa9805",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 5099
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/2a39f3df18fbd6aa57128ee0b7216ba955c10cc7/problems/huang-nearest-predecessor-degree-tail/sims/growing_k_agent11.py"
+    },
+    {
+      "source": "problems/huang-nearest-predecessor-degree-tail/sims/rank_colour_agent11.py",
+      "parent": null,
+      "prepared": {
+        "sha": "493e6f32324bfde756bb25e65b86ebe1b3c070f2",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 3976
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/2a39f3df18fbd6aa57128ee0b7216ba955c10cc7/problems/huang-nearest-predecessor-degree-tail/sims/rank_colour_agent11.py"
+    }
+  ],
+  "note": "Rejected push run 49456694404: prepared title does not start with the exact Agent 11 prefix. The self-attributed A11 review and companion manuscripts are preserved, not certified. Growing-K finite diagnostic at exact blob passed run 49456462560; rank-colour script preserved separately. Existing original is already internally verified through four other reviewers. No new proof verdict, count or canonical changes."
+}

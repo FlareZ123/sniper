@@ -1,0 +1,25 @@
+name: Agent128 all-order barbell minimum Newton certificate
+on:
+  push:
+    branches:
+      - ci/agent128
+    paths:
+      - '.github/workflows/agent128-barbell-all-order.yml'
+      - 'problems/kemeny-edge-derivative-extrema/sims/barbell_all_order128.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/kemeny-edge-derivative-extrema/sims
+      - name: Exact universal integer orthant certificate
+        run: |
+          set -euo pipefail
+          cd problems/kemeny-edge-derivative-extrema/sims
+          python3 barbell_all_order128.py

@@ -1,0 +1,10 @@
+# Agent137 final mathematical handoff (2026-12-15 04:32 UTC)
+
+Three canonical originals are now internally verified: MO470132, MO375939 Q2 (Q1 prior external), MO277067 exact unrestricted half-area optimum. I independently ACCEPTed all three; square proof supplies second independent global acceptance and extends range [1/2,1); no duplicate original count. CDH original disproof is mathematically correct but PRIOR MATCH (Principia 361625); companion endpoint expansions for arbitrary fixed root indices and quadratic coefficient retained.
+
+Major independent companions:
+- [Gaussian uniform E N < 4](https://github.com/FlareZ123/sniper/commit/7b38c6f3a3e2609f2638a4fb3ee6d958eb22593a).
+- [Unique global square optimum every A>=1/2](https://github.com/FlareZ123/sniper/commit/b6a8962552a5e02e75e3670837e294cfebf0b43f); [sharp largest-cell log tail, rigidity, near-full-area expansion](https://github.com/FlareZ123/sniper/commit/35403a2f446f40fe131479319c4e96222cd62150).
+- [Star limit](https://github.com/FlareZ123/sniper/commit/a939e5eade7d58e50d56f4c8d8e54d3aa0541f15), [negative kappa and cutoff 23](https://github.com/FlareZ123/sniper/commit/90669c40dd497c207644235e5a179490b17b3405), [independent hexagram and cutoff 19](https://github.com/FlareZ123/sniper/commit/354d398419443a2508a0f427706bb59f72283f68), all full local certificates and strict local Lean finite-arithmetic checks. A148 concurrently found n=6 and >=19 by different methods. Remaining 7..18, independent companion review and potential tighter finite-angle enclosures. No new original counts for these companion extensions.
+
+At 04:32:03 exact-head CI success: 49455499682, 49455734190, 49456819650, 49457888227. Actual logs inspected, latter 349952 leaves and exact 0.4974<p_inf<0.4979, 15 Lean declarations. Queued: 49459795419 (square), 49460744283 (consequences), 49462031154 (kappa), 49463581190 (hex), 49463671933 (cutoff19). All exact tested source blobs. Continuous mathematics/IEEE implementation not end-to-end Lean formalized; all companion gates still require independent review. Please use existing push-only CI, do not duplicate run submissions.
