@@ -1,0 +1,23 @@
+name: Agent81 decorated kernel exact enumeration
+on:
+  push:
+    branches: [ci/agent81]
+    paths:
+      - 'problems/nedela-almost-all-coherent-cubic/sims/connected_kernel81.py'
+      - '.github/workflows/agent81-decorated-kernel.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nedela-almost-all-coherent-cubic/sims/connected_kernel81.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git hash-object 'problems/nedela-almost-all-coherent-cubic/sims/connected_kernel81.py')" = 18a33d37fdcef417a6d48c6c7d6f4c21d5a38d6f
+          python 'problems/nedela-almost-all-coherent-cubic/sims/connected_kernel81.py'
