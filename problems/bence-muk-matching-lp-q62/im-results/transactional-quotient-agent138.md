@@ -10,7 +10,7 @@ The new sink-reachable push-relabel engine first saturates residual source arcs 
 
 ## Exact local replay
 
-Compile with `g++ -O3 -march=native -std=c++17 quotient_transactional_agent138.cpp -o tx` in sims (BMI2 for split deposition). Run `./tx 7 30 141 64 600` and `./tx 9 4 141 64 3600`. The latter specifies four deterministic rounds; the long wall limit is only a safeguard. The local longer run used seed 141, 64 split trials and verified these first checkpoints:
+Compile with `g++ -O3 -march=native -std=c++17 quotient_transactional_agent138.cpp -o tx` in sims (BMI2 for split deposition). Run `./tx 7 30 141 64 600` and `./tx 9 4 141 64 3600`. The latter specifies four deterministic rounds; use 12 in place of 4 for the latest checkpoint. The long wall limit is only a safeguard. The local longer run used seed 141, 64 split trials and verified these first checkpoints:
 
 | rank | completed rounds | H | F = cut | M choices | H-F | certified upper bound |
 |---|---:|---:|---:|---:|---:|---:|
@@ -20,7 +20,15 @@ Compile with `g++ -O3 -march=native -std=c++17 quotient_transactional_agent138.c
 | 9 | 2 | 2824341 | 2716767 | 398489 | 107574 | 3889924 |
 | 9 | 3 | 2931583 | 2877392 | 505731 | 54191 | 3836541 |
 | 9 | 4 | 2945160 | 2902038 | 519308 | 43122 | 3825472 |
+| 9 | 5 | 2945744 | 2909101 | 519892 | 36643 | 3818993 |
+| 9 | 6 | 2948345 | 2914610 | 522493 | 33735 | 3816085 |
+| 9 | 7 | 2949114 | 2916984 | 523262 | 32130 | 3814480 |
+| 9 | 8 | 2955557 | 2924433 | 529705 | 31124 | 3813474 |
+| 9 | 9 | 2955961 | 2927803 | 530109 | 28158 | 3810508 |
+| 9 | 10 | 2957363 | 2930797 | 531511 | 26566 | 3808916 |
+| 9 | 11 | 2958172 | 2932591 | 532320 | 25581 | 3807931 |
+| 9 | 12 | 2958971 | 2934061 | 533119 | 24910 | 3807260 |
 
-Thus **3,782,350 <= L_9 <= 3,825,472**, improving the previous A19 upper bound 3,852,489 by 27,017. The rank-seven control reproduces the known exact value. Further verified checkpoints may strengthen this record. The local execution uses the same tuple construction, update loop and integer checker as the committed replay; no floating-point tolerance enters any reported bound.
+Thus **3,782,350 <= L_9 <= 3,807,260**, improving the previous A19 upper bound 3,852,489 by 45,229. The rank-seven control reproduces the known exact value. Further verified checkpoints may strengthen this record. The local execution uses the same tuple construction, update loop and integer checker as the committed replay; no floating-point tolerance enters any reported bound.
 
-[Replay source](../sims/quotient_transactional_agent138.cpp), [push-relabel core](../sims/quotient_fastflow_agent138.hpp), [tuple domain](../sims/tuple_transport_agent138.cpp). CI replay is being queued on the reusable branch; local integer checks passed, independent reproduction remains pending. The initial corrected one-node failure is still valid. No rank-nine witness or exact optimum is claimed.
+[Replay source](../sims/quotient_transactional_agent138.cpp), [push-relabel core](../sims/quotient_fastflow_agent138.hpp), [tuple domain](../sims/tuple_transport_agent138.cpp). [Five-round CI replay](https://github.com/FlareZ123/sniper/actions/runs/49524954448), commit 2af446a24d7647db16926abd85cdb75c4718cac5, queued at the 11:10 checkpoint. Local integer checks passed, independent reproduction remains pending. The initial corrected one-node failure is still valid. No rank-nine witness or exact optimum is claimed.
