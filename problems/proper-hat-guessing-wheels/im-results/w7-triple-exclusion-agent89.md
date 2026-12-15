@@ -171,10 +171,11 @@ completed. The two successful-job artifacts are
 [group 0](https://github.com/FlareZ123/sniper/actions/runs/49455319370/artifacts/16841181582)
 and [group 1](https://github.com/FlareZ123/sniper/actions/runs/49455319370/artifacts/16842121863).
 
-A corrected retry isolates exactly those ten residuals, allows two
-300-second CaDiCaL seeds per case, and requires Lean LRAT acceptance
-for UNSAT or literal all-word strategy replay for SAT. The driver
-and push-filtered workflow are on reusable branch `ci/agent50`
+A corrected retry isolates exactly those ten residuals using the
+[reproducible driver](../sims/w7_low_exception_residual_agent89.py),
+allows two 300-second CaDiCaL seeds per case, and requires Lean LRAT
+acceptance for UNSAT or literal all-word strategy replay for SAT. The
+push-filtered workflow is on reusable branch `ci/agent50`
 (commits `a53f17587e8790e227e1910473f1cae4fd414579` and
 `77ca90746e979f8e7add1736b5e2c4db523f7996`); push run
 [49490416673](https://github.com/FlareZ123/sniper/actions/runs/49490416673)
