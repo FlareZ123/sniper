@@ -1,6 +1,6 @@
-# Two-level Penney races: exact biased three-bit minimax
+# Two-level Penney races: exact fair all-length and biased three-bit minimax
 
-**Status:** MO 306162's universal fair-coin question is externally refuted (no Sniper solution count). New all-bias length-three minimax theorem is complete at author level; independent mathematical review and scoped priority confirmation pending.
+**Status:** MO 306162's universal fair-coin question is externally refuted (no Sniper solution count). New fair all-length minimax theorem and all-bias length-three minimax theorem are complete at author level; independent mathematical review and scoped priority confirmation pending.
 
 ## Statement and source
 
@@ -8,7 +8,11 @@ David G. Stork, [MathOverflow 306162](https://mathoverflow.net/questions/306162/
 
 The 2018 comment by usul suggested {THH,HHT} at k=3 by simulation. The [Left to Solve result](https://lefttosolve.com/p/mo-306162) attributes a Lean-checked universal refutation to Aryan-Poonacha, dated 2026-11-28 ([PR 31455](https://github.com/lefttosolve2/open-math-agents/pull/31455)). This is prior external work, not our original solution. Accessed 2026-12-15. The exact biased-coin minimax problem below is a companion, not part of Stork's original fair-coin question. A scoped search for two-level Penney biased-coin minimax did not locate the following phase diagram; this is not a comprehensive priority clearance.
 
-## Complete author-level companion theorem
+## Fair all-length theorem
+
+[Uniform proof and exact certificate](fair-all-lengths.md): for every common word length k>=3, the fair two-level maximin Alice winning probability is exactly 1/2. Alice chooses 01^(k-1), 1^(k-1)0, with complement pair as an exact tie. For any non-complementary Alice pair, Bob's complementary reply ties; every complementary Alice pair at k>=4 is strictly beaten by some complementary shifted reply. For k>=9 the explicit shifted rule guarantees Alice probability <12/25. This gives a stronger all-length result than the prior external length-three refutation, not an additional original-problem count. The proof reduces arbitrary lengths to 207 signed-period overlap matrices and a finite constant-core triple family, with rigorous omitted-overlap bounds; all exact local replay shards passed. See the [standalone verifier](sims/fair_all_lengths_agent4.py).
+
+## Complete author-level biased three-bit companion theorem
 
 For k=3, let p=P(H), 0<p<1; q=1-p. Alice chooses A, Bob chooses disjoint B; define V(p)=max_A min_B P(A finishes first). It suffices to take 0<p<=1/2 by H/T interchange.
 
