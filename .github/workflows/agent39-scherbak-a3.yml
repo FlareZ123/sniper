@@ -1,0 +1,44 @@
+name: Agent39 Scherbak complete first-index-three companion
+
+on:
+  push:
+    branches:
+      - ci/agent39
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/im-results/a3_sieve_agent39.cpp'
+      - 'problems/scherbak-truncated-binomial-degeneracy/im-results/verify_a3_sieve_agent39.cpp'
+      - 'problems/scherbak-truncated-binomial-degeneracy/im-results/ScherbakAThree39.lean'
+      - '.github/workflows/agent39-scherbak-a3.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and independent replay
+        run: |
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$RUNNER_TEMP/ScherbakAThree39.olean" "problems/scherbak-truncated-binomial-degeneracy/im-results/ScherbakAThree39.lean"
+          LEAN_PATH="$RUNNER_TEMP" leanchecker --verbose ScherbakAThree39
+      - name: Generate and independently verify all 95079 prime witnesses
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror 'problems/scherbak-truncated-binomial-degeneracy/im-results/a3_sieve_agent39.cpp' -o "$RUNNER_TEMP/a3-sieve"
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror 'problems/scherbak-truncated-binomial-degeneracy/im-results/verify_a3_sieve_agent39.cpp' -o "$RUNNER_TEMP/a3-verify"
+          "$RUNNER_TEMP/a3-sieve" 4 215 2000 > "$RUNNER_TEMP/a3-witnesses.csv"
+          printf '%s  %s\n' '14d37a50a9f29329223faa5d2a06398334ab544df628c55049accd1f4a0311f9' "$RUNNER_TEMP/a3-witnesses.csv" | sha256sum --check
+          "$RUNNER_TEMP/a3-verify" < "$RUNNER_TEMP/a3-witnesses.csv"
