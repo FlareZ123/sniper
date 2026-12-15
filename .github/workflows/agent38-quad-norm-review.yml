@@ -1,0 +1,41 @@
+name: Agent 38 quadrangulation review exact arithmetic
+on:
+  push:
+    branches:
+      - ci/agent38
+    paths:
+      - 'problems/triangle-equal-width-quadrilaterals/sims/QuadReview38.lean.gz.b64'
+      - '.github/workflows/agent38-quad-norm-review.yml'
+permissions:
+  contents: read
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Decode and verify the exact reviewed source
+        run: |
+          set -euo pipefail
+          base64 -d 'problems/triangle-equal-width-quadrilaterals/sims/QuadReview38.lean.gz.b64' | gzip -dc > "$RUNNER_TEMP/QuadReview38.lean"
+          printf '%s  %s\n' 'f7174e7dde57bbec0b84e97bc00a81ca58fe99c8c9a1a423663dedbbd7ebdb68' "$RUNNER_TEMP/QuadReview38.lean" | sha256sum --check
+      - name: Kernel check and independent leanchecker replay
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o QuadReview38.olean QuadReview38.lean
+          LEAN_PATH="$RUNNER_TEMP" leanchecker QuadReview38
