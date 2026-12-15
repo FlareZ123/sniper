@@ -1,0 +1,59 @@
+name: Agent24 mixed coordinate support
+on:
+  push:
+    branches: [ci/agent24]
+    paths:
+      - '.github/workflows/agent24-mixed-coordinate.yml'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/mixed_cut24.py'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/verify_mixed_cut24.py'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/mixed_targets24.txt'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    defaults:
+      run:
+        working-directory: problems/wang-yang-lu-even-blowup-inversion/sims
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wang-yang-lu-even-blowup-inversion/sims
+      - name: Install solver
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libcadical-dev
+      - name: Verify algebra and build frozen census
+        run: |
+          set -euo pipefail
+          test "$(git hash-object sharp_core_deletion142.cpp)" = 65680de80f6d4e45f6b7608cbfd55a8e4439d08c
+          test "$(git hash-object sharp_core_shapes58.cpp)" = 06c17a1a321868beb6d0910f1ea0948f3f2f069e
+          python3 verify_mixed_cut24.py
+          g++ -O3 -std=c++20 sharp_core_shapes58.cpp -o shapes
+          ./shapes 16 > shapes16.txt
+          echo '961981f3dede3a4efa432b4ce559002d458889f18c9259f429cfdb48534b7fdf  shapes16.txt' | sha256sum -c
+          python3 mixed_cut24.py sharp_core_deletion142.cpp mixed_cover24.cpp
+          g++ -O3 -std=c++20 mixed_cover24.cpp -lcadical -lpthread -o cover
+      - name: Search previously unresolved shapes
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          awk 'NR % 8 == s' s="$SHARD" mixed_targets24.txt > shard.txt
+          awk 'NR==FNR{a[$1]=1;next} $1 in a' shard.txt shapes16.txt > subset.txt
+          test "$(wc -l < subset.txt)" = "$(wc -l < shard.txt)"
+          ./cover subset.txt 0 1 2841 30 10000000 | tee results.tsv
+          test "$(wc -l < results.tsv)" = "$(wc -l < subset.txt)"
+          awk '{a[$2]++} END{for(k in a) print "status",k,"count",a[k]}' results.tsv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent24-mixed-shard-${{ matrix.shard }}
+          path: problems/wang-yang-lu-even-blowup-inversion/sims/results.tsv
+          if-no-files-found: warn
