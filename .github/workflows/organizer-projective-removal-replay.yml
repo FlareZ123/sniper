@@ -1,0 +1,86 @@
+name: Organizer exact projective signed-removal evidence replay
+on:
+  push:
+    branches: [ci/organizer]
+    paths:
+      - .github/workflows/organizer-projective-removal-replay.yml
+      - problems/integer-lattice-sum-polynomial/sims/ProjectiveSignedRemoval115.lean
+      - problems/integer-lattice-sum-polynomial/sims/projective_signed_removal115.py
+      - problems/integer-lattice-sum-polynomial/im-results/projective-signed-removal-agent115.md
+      - problems/integer-lattice-sum-polynomial/sims/OrganizerProjectiveRemovalAudit.lean
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/integer-lattice-sum-polynomial/sims/ProjectiveSignedRemoval115.lean
+            /problems/integer-lattice-sum-polynomial/sims/projective_signed_removal115.py
+            /problems/integer-lattice-sum-polynomial/im-results/projective-signed-removal-agent115.md
+            /problems/integer-lattice-sum-polynomial/sims/OrganizerProjectiveRemovalAudit.lean
+      - name: Verify the original evidence pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/integer-lattice-sum-polynomial/sims/ProjectiveSignedRemoval115.lean')" = '3ba062b59274945c9cb76edd9148fa50e6318620'
+          test "$(git hash-object 'problems/integer-lattice-sum-polynomial/sims/projective_signed_removal115.py')" = '05b3063b1b33005bac04b5329ec450bc6a227a47'
+          test "$(git hash-object 'problems/integer-lattice-sum-polynomial/im-results/projective-signed-removal-agent115.md')" = 'eabfebc49157c580dff45224165d24792c9cd86b'
+          test "$(git hash-object 'problems/integer-lattice-sum-polynomial/sims/OrganizerProjectiveRemovalAudit.lean')" = 'fd562aa77a899782c7389a484ad47483ccdc7b50'
+      - name: Install pinned official Lean distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=4.36.0-rc2
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Compile exact source and check every named axiom report
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          mkdir -p "$RUNNER_TEMP/projective-audit"
+          cp 'problems/integer-lattice-sum-polynomial/sims/ProjectiveSignedRemoval115.lean' 'problems/integer-lattice-sum-polynomial/sims/OrganizerProjectiveRemovalAudit.lean' "$RUNNER_TEMP/projective-audit/"
+          cd "$RUNNER_TEMP/projective-audit"
+          export LEAN_PATH="$PWD"
+          lean -o ProjectiveSignedRemoval115.olean ProjectiveSignedRemoval115.lean 2>&1 | tee source.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          expected = set("adjacent_nonnegative tail_zero tail_adjacent adjacent_gap moment_aggregate zero_gap_scaled adjacent_gap_scaled large_rank_exclusion".split())
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          seen = set()
+          for line in Path("source.log").read_text().splitlines():
+              m = re.fullmatch(r"'ProjectiveSignedRemoval115\.([A-Za-z_]+)' depends on axioms: \[(.*)\]", line)
+              if m:
+                  name, raw = m.groups()
+                  assert name in expected and name not in seen, line
+                  assert set(x.strip() for x in raw.split(",") if x.strip()) <= allowed, line
+                  seen.add(name)
+              assert "sorryAx" not in line and "declaration uses" not in line, line
+          assert seen == expected, (seen, expected)
+          print("PASS eight named axiom reports")
+          PY
+          lean -o OrganizerProjectiveRemovalAudit.olean OrganizerProjectiveRemovalAudit.lean 2>&1 | tee statements.log
+          echo "PASS eight exact closed integer statement checks"
+          timeout 120 leanchecker --verbose ProjectiveSignedRemoval115 2>&1 | tee kernel.log
+      - name: Replay author's finite exact diagnostic
+        run: python3 'problems/integer-lattice-sum-polynomial/sims/projective_signed_removal115.py' | tee "$RUNNER_TEMP/projective-audit/finite.log"
+        shell: bash
+      - name: Preserve logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: projective-removal-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/projective-audit/*.log
+          if-no-files-found: warn
+          retention-days: 30
