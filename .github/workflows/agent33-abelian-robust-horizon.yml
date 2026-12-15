@@ -1,0 +1,32 @@
+name: Agent33 robust frozen margin and exact horizon 21
+on:
+  push:
+    branches: [ci/agent33]
+    paths:
+      - 'problems/online-abelian-thue-game/sims/abelian_robust33.cpp'
+      - 'problems/online-abelian-thue-game/sims/robust_freeze33.py'
+      - '.github/workflows/agent33-abelian-robust-horizon.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/online-abelian-thue-game/sims/abelian_robust33.cpp
+            problems/online-abelian-thue-game/sims/robust_freeze33.py
+          sparse-checkout-cone-mode: false
+      - name: Literal margin proof regressions and packed solver
+        run: |
+          test "$(git hash-object 'problems/online-abelian-thue-game/sims/abelian_robust33.cpp')" = ed8ac4ef660e009ef1c64578cc2e691859dcef8f
+          test "$(git hash-object 'problems/online-abelian-thue-game/sims/robust_freeze33.py')" = d50bd260588baf316a996fa6bd92221f8cf7f13d
+          python3 'problems/online-abelian-thue-game/sims/robust_freeze33.py'
+          g++ -O3 -march=native -std=c++17 -Wall -Wextra -Werror 'problems/online-abelian-thue-game/sims/abelian_robust33.cpp' -o robust33
+          ./robust33 test
+      - name: Exact seven-letter frontier at total horizon 21
+        run: |
+          timeout 40m ./robust33 7 21 3 28 26 --quotient
