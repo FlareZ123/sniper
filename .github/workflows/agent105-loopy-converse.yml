@@ -1,0 +1,16 @@
+name: Agent 105 exact loopy converse
+on:
+  push:
+    branches: [ci/agent105]
+    paths:
+      - 'problems/loopy-u-polynomial-separation/sims/check_loopy_converse_agent105.py'
+      - '.github/workflows/agent105-loopy-converse.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/loopy-u-polynomial-separation/sims/check_loopy_converse_agent105.py
