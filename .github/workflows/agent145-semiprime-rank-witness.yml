@@ -1,0 +1,28 @@
+name: Agent 145 D=2047 semiprime rank witness
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - problems/overpartition-missing-integer-dyadic/sims/verify_semiprime_rank_witness_agent145.py
+      - .github/workflows/agent145-semiprime-rank-witness.yml
+
+permissions:
+  contents: read
+
+jobs:
+  verify-semiprime-rank-witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile exact verifier
+        run: python -m py_compile problems/overpartition-missing-integer-dyadic/sims/verify_semiprime_rank_witness_agent145.py
+      - name: Verify D=2047 primitive rank factors and correction
+        run: python problems/overpartition-missing-integer-dyadic/sims/verify_semiprime_rank_witness_agent145.py
