@@ -145,7 +145,7 @@ def sorted_degrees(n,total,cap=None):
 
 def graph_obstruction():
     expected={7:[(0,-1),(5,39),(28,45),(105,52),(276,63),(609,71),(1188,80),(2172,90)],
-              8:[(0,-1),(2,45),(24,52),(102,60),(298,67),(696,80),(1436,82),(2673,99)],
+              8:[(0,-1),(2,45),(24,52),(102,60),(298,67),(696,80),(1436,89),(2673,99)],
               9:[(0,-1),(1,52),(19,60),(97,65),(309,72),(789,84),(1682,99),(3256,109)]}
     # Recompute the maximum from the exact necessary Erdos-Gallai inequalities.
     # No graph-realization assertion is needed. The v=5 domain is empty.
@@ -159,7 +159,7 @@ def graph_obstruction():
                     continue
                 n+=1
                 mx=max(mx,sum(math.comb(x,2) for x in a))
-            assert n==expected[C][v-5][0],(C,v,n)
+            assert (n,mx)==expected[C][v-5],(C,v,n,mx)
             assert n==0 or math.comb(b,2)-mx>min(48-2*v,2*b),(C,v,b,mx)
             results.append((v,b,n,mx))
         print("graph",C,results,flush=True)
