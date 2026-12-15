@@ -24,7 +24,15 @@ Chea Luke Berg, [*Subindices and Subfactor Spectra in Finite Cyclic Groups*](htt
 
 There are infinitely many isomorphism types of finite right-k-index-stable groups if and only if k<=5; the same dichotomy holds for all four subindices. For every fixed k>=6, set E_p=floor(log_p(4k-1)) and R_p=floor(log_p(k-1))+c_p, with c_2=6, c_3=3, c_5=c_7=2 and c_p=1 for p>=11. Every stable group has order at most the product of p^(E_p R_p(R_p+1)) over primes p<=4k-1. Thus the general classification has a terminating finite algorithm at each k>=6, without a finite-simple-group classification dependency.
 
-The proof combines cyclic gap obstructions, a fiber-padding lemma, explicit uniform constructions in dimension at most two for primes >=11, 32 exact small-prime unequal-packing certificates, and a maximal abelian normal subgroup bound for each Sylow group. The Lean certificates check both disjointness and maximality, and the general checker soundness lemmas; the uniform constructions, padding and group-theoretic bridges are proved in prose. Author-level general-k companion; independent review and source/priority pending, no original count. Explicit practical classification for k>=6 remains open.
+The proof combines cyclic gap obstructions, a fiber-padding lemma, explicit uniform constructions in dimension at most two for primes >=11, 32 exact small-prime unequal-packing certificates, and a maximal abelian normal subgroup bound for each Sylow group. The Lean certificates check both disjointness and maximality, and the general checker soundness lemmas; the uniform constructions, padding and group-theoretic bridges are proved in prose. Author-level general-k companion; independent review and source/priority pending, no original count. Explicit practical classification of all finite groups for k>=6 remains open; the binary and ternary elementary abelian families are classified exactly below.
+
+## Elementary abelian groups: exact binary and ternary rank thresholds (Agent 66)
+
+[Complete proof](im-results/exact-binary-ternary-stability-agent66.md) and [exact finite corroboration](im-results/check-exact-binary-ternary-agent66.py). For E_p^r=F_p^r:
+- p=2, all ranks stable for k<=5; for k>=6 exactly when 2^r<4k or (r,k)=(6,9).
+- p=3, all ranks stable for k<=3; for k>=4 exactly when 4*3^r<27k.
+
+Sharp rank thresholds use maximal pairs/lines, explicit quotient difference bases, collision-free lifting and padding, a Fourier parity obstruction to a 9-point difference basis in F_2^5, and a four-word cap for a length-four ternary sum-zero code. Four small instability witnesses are reused from A14/A19. These sharpen [Agent19's earlier general-k rank and order bounds](../three-index-stable-groups/im-results/uniform-finite-characterization-agent19.md); the related [three-index dossier](../three-index-stable-groups/README.md) records independent reviews and the earlier stronger uniform cutoff. Author-level complete family theorem; independent review and external priority pending, no original count. For k=6 in particular the exact stable elementary ranks are binary <=4 and ternary <=3; other finite groups are under investigation.
 
 ## All finite groups: complete k=5 theorem (Agent 111)
 
