@@ -1,0 +1,50 @@
+name: Agent 44 seven-letter horizon replay
+
+on:
+  push:
+    branches:
+      - ci/agent44
+    paths:
+      - .github/workflows/agent44-abelian-horizons.yml
+      - problems/online-abelian-thue-game/sims/abelian_full44.cpp
+      - problems/online-abelian-thue-game/sims/abelian_nested44.cpp
+      - problems/online-abelian-thue-game/im-results/seven-letter-nested-frontier-agent44.md
+
+permissions:
+  contents: read
+
+jobs:
+  exact-horizon-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm exact tested revision
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Build exact unrestricted and nested checkers
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/online-abelian-thue-game/sims/abelian_full44.cpp -o /tmp/full44
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/online-abelian-thue-game/sims/abelian_nested44.cpp -o /tmp/nested44
+      - name: Replay literal blocked masks and small horizons
+        run: |
+          set -o pipefail
+          /tmp/full44 test
+          /tmp/nested44 test
+          /tmp/full44 6 15 14 18 | tee /tmp/full-small
+          grep -q '6 14 survives=1' /tmp/full-small
+          grep -q '6 15 survives=0' /tmp/full-small
+          /tmp/nested44 6 15 14 18 no-known | tee /tmp/nested-small
+          grep -q '6 14 Bob wins=0' /tmp/nested-small
+          grep -q '6 15 Bob wins=1' /tmp/nested-small
+      - name: Replay seven-color unrestricted frontier
+        run: |
+          set -o pipefail
+          /tmp/full44 7 19 19 27 | tee /tmp/full-result
+          grep -q '7 19 survives=1' /tmp/full-result
+      - name: Replay seven-color nested frontier
+        run: |
+          set -o pipefail
+          /tmp/nested44 7 28 25 26 | tee /tmp/nested-result
+          grep -q '7 28 Bob wins=0' /tmp/nested-result
