@@ -39,3 +39,8 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+
+## Important partial results
+
+- **Square-chord half-area avoidance — partial reduction, not resolved:** the reflection-symmetric one-far/three-near stationary system reduces to two scalar equations in x,y,q after explicit elimination of the far and opposite-near side lengths. Its containing support polygon has the exact area `P=(1-z)(1-w)/(1-zw) - (1-w)/((1+x)(x+w)) - y^2(1-z)/((1+y)(y+z))`. The adjacent-corner inversion identities have Lean algebraic formalization. This does not yet exclude nonsymmetric one-far, neutral-corner, or two-nonnear configurations. See [problem synthesis](../problems/square-chord-half-area-avoidance/README.md), [two-equation reduction](../problems/square-chord-half-area-avoidance/im-results/one-far-adjacent-inversion-agent16.md), and [support polygon derivation](../problems/square-chord-half-area-avoidance/im-results/one-far-support-polygon-agent16.md).
