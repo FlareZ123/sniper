@@ -25,7 +25,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: |
+      - name: Replay all exact high-degree certificates
+        run: |
           echo 'f2bbe4ae86bc4a7acfb3152f3a4f39cbd5710f605726ec10a8a99e7f6e6f1306  problems/dual-server-nordhaus-gaddum/sims/cert24_8_agent139.json.gz.b64' | sha256sum -c
           python problems/dual-server-nordhaus-gaddum/sims/verify_order24_high_agent139.py problems/dual-server-nordhaus-gaddum/sims/cert24_7_agent139.json.gz.b64
           python problems/dual-server-nordhaus-gaddum/sims/verify_order24_high_agent139.py problems/dual-server-nordhaus-gaddum/sims/cert24_8_agent139.json.gz.b64
