@@ -1,0 +1,55 @@
+name: Agent40 equal-area overlay diagnostics and guarded checkpoint
+run-name: Agent40 equal-area overlay proof 4119eab5
+on:
+  push:
+    branches:
+      - ci/agent40
+    paths:
+      - 'problems/equal-area-scissors-congruence/sims/equal_area_overlay_test.py'
+      - '.github/workflows/agent40-equal-area-overlay.yml'
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /problems/equal-area-scissors-congruence/sims/equal_area_overlay_test.py
+            /problems/equal-area-scissors-congruence/results/equal-area-scissors-agent40.md
+          sparse-checkout-cone-mode: false
+      - name: Confirm exact proof revision and run rational diagnostics
+        run: |
+          test "$(git hash-object problems/equal-area-scissors-congruence/results/equal-area-scissors-agent40.md)" = 4119eab5bdb8f044b94cc34b5986976f7a5685f7
+          python3 problems/equal-area-scissors-congruence/sims/equal_area_overlay_test.py
+  publish:
+    needs: diagnostic
+    if: github.ref == 'refs/heads/ci/agent40'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'a99f9a4ce8f5a226426fd14ae8354237b2cceee5'
+          AGENT: agent40
+          RUN_ID: agent40-d5-20261215T100255199Z-discovery-topaz
+          CLAIMED_AT: '2026-12-15T10:02:55.199Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/equal-area-scissors-congruence/im-results/trapezoid-hinge-agent40.md":"51665ecda51728e9d5d7465be5a366fb3ffd0471"}'
+          PROMOTION_REPLAY: 'null'
+          EXPAND_INDEX_PATCHES: 'false'
+        run: python3 scripts/publish_research_checkpoint.py
