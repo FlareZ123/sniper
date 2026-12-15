@@ -1,0 +1,32 @@
+name: Agent49 full-grid arithmetic
+on:
+  push:
+    branches: [ci/agent49]
+    paths:
+      - '.github/workflows/agent49-full-grid.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/overpartition-missing-integer-dyadic/sims/FullGrid49.lean'
+      - 'problems/overpartition-missing-integer-dyadic/sims/verify_full_grid_agent49.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/overpartition-missing-integer-dyadic/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Pinned sources and exact arithmetic
+        shell: bash
+        run: |
+          cd problems/overpartition-missing-integer-dyadic/sims
+          test "$(git hash-object FullGrid49.lean)" = 186b71394d2592fb6aeabfc873d7ad17df6e1a45
+          test "$(git hash-object verify_full_grid_agent49.py)" = 4d838650a354da24913d2302421c9370d4738c77
+          python3 verify_full_grid_agent49.py
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o FullGrid49.olean FullGrid49.lean
+          LEAN_PATH="$PWD" leanchecker --verbose FullGrid49
