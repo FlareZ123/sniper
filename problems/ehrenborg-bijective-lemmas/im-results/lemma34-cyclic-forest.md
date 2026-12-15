@@ -51,7 +51,7 @@ The second condition says that r is a strict record minimum. The first says that
 \[
 M,M+1,\ldots,M+k-1.
 \]
-Conversely, the first visit to each of these levels is a strict record minimum and satisfies both conditions. To see that all k levels are reached, note that S_d=-k and y_d≥-1 imply S_(d-1)≤-k+1, hence M≤-k+1 and M+k-1≤0. The path starts at S_0=0 and can decrease by at most one at each step, so it visits every integer level from 0 down to M. Each level has exactly one first (strict-record) visit. Thus exactly k starting positions are valid.
+Conversely, the first visit to each of these levels is a strict record minimum and satisfies both conditions. To see that all k levels are reached, note that S_d=-k and y_d≥-1 imply S_{d-1}≤-k+1, hence M≤-k+1 and M+k-1≤0. The path starts at S_0=0 and can decrease by at most one at each step, so it visits every integer level from 0 down to M. Each level has exactly one first (strict-record) visit. Thus exactly k starting positions are valid.
 
 Apply this to y_i=x_i-1. Every unrestricted x-sequence has exactly k valid starting positions among its d cyclic starting positions. Counting pairs (sequence, starting position) gives
 \[
@@ -78,4 +78,5 @@ This is a cycle-lemma/bijective counting proof of Lemma 3.4; it does not use gen
 - The argument proves only Lemma 3.4. It does not prove Lemma 3.3, whose block weights are C_(a-1)+1_(a=1).
 - The exact correspondence between cyclic compositions and cyclically ordered decorated forests should be checked against the paper's convention for cyclic compositions (especially the d=1 and k=d boundary cases) by an independent reviewer.
 - The cycle-lemma proof is self-contained above, but the forest/preorder encoding and free cyclic action deserve independent scrutiny before promotion.
+- The exact regression in sims/cycle_lemma_regression25.py exhaustively checks every weak composition and every cyclic rotation for d≤8, including the ordered-forest count. This is finite corroboration only.
 - The paper states the request as open in 2015. No broad current literature or priority audit has been completed.
