@@ -50,4 +50,4 @@ A conditional strengthening of the local character comparison is developed in [t
 
 ## Reproducibility
 
-The exact finite parameter regression is in [the CI-lane script](sims/agent26_parameter_reduction_regression.py). It exhaustively checks parameter triples through (v\le 5000); it is finite corroboration only, not a proof of the conjecture or of the conditional algebraic-number-theory reduction.
+The exact finite parameter regression is in [the CI-lane script](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/landers-conjecture/sims/agent26_parameter_reduction_regression.py). It exhaustively checks parameter triples through (v\le 5000); it is finite corroboration only, not a proof of the conjecture or of the conditional algebraic-number-theory reduction.
