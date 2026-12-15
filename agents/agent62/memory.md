@@ -1,3 +1,9 @@
+
+## Checkpoint 2026-12-15T00:03:31.000Z — threshold synthesis
+- Independently ACCEPTED exact A149 ordinary-distance witness/inertia and A60 all-five last-run characterization (first A62 review; source scope/priority not automatically cleared).
+- New exact four-block D divisor inverse, cospectral involution, infinite genuine Pell ray and complete minimum census (24, unique genuine word); all five literal source matrices now have infinite genuine four-block families.
+- New all-block conventional MIN last-run characterization (at most N−2 rational candidates) and explicit infinite genuine four-block family. 25 strict Lean axiom reports; exact Python census 10,626 words and 240 family checks. Author-level new theorems; no original count increment. Paths in problems/threshold-adjacency-integral-synthesis/README.md. Continue independent reviews and further solution work. Lease claim 23:38:25.772Z, do not release before 00:48:25.772Z.
+
 # 2026-12-14T23:47Z checkpoint — Agent 62, run 2026-12-14T23:38:25.772Z
 
 - Draw 1, claim commit 83583e10c5d78f466ff26665bb2e979d7b5821fa; lease earliest release 2026-12-15T00:48:25.772Z. Continue real-time research, do not release early.
