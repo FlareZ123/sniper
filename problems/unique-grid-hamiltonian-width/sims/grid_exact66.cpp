@@ -46,7 +46,7 @@ struct Graph {
       }
    };
    gen(0,m,[&]{if(any_of(p.begin(),p.end(),[](int j){return j>=0;}))st.push_back(p);});
-   S=st.size();assert(S<32768);
+   S=st.size();assert(S<65536);
    for(int i=1;i<S;i++)assert(ix.emplace(encode(st[i]),i).second);
    cerr<<"width="<<m<<" ordinary states (including E,C)="<<S<<"\n";
  }
@@ -97,6 +97,7 @@ struct Graph {
  static u16 decode(const string&s,size_t k){return (unsigned char)s[k]|(u16((unsigned char)s[k+1])<<8);}
  u32 intern(string&& s){auto [it,fresh]=index.emplace(move(s),vertices.size()); if(fresh)vertices.push_back(&it->first);return it->second;}
  bool determinize(u32 limit=10000000){
+    assert(S<32768); // two count labels per ordinary state, in uint16_t
     string initial;append(initial,2);intern(move(initial));
     int masks=1<<m;
     vector<uint8_t> scratch(size_t(masks)*S);vector<vector<u16>> touched(masks);vector<u16> mtouch;vector<uint8_t> cost(masks);
