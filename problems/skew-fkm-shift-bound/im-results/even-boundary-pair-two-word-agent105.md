@@ -105,7 +105,7 @@ Thus both coordinates are at most
 \[
 A\max(Q+1,2m-1)L^{n-1}.
 \]
-Minimizing over (m) gives (q_A L^{n-1}). The displayed asymptotic estimate follows by taking (m=\lceil\sqrt{(A-1)/2}\rceil): both entries in the maximum are at most (\sqrt{2(A-1)}+1).
+Minimizing over (m) gives (q_A L^{n-1}). The asymptotic estimate follows by taking (m=\lceil\sqrt{(A-1)/2}\rceil): both entries in the maximum are at most (\sqrt{2(A-1)}+1).
 
 ## Completion by axes
 
