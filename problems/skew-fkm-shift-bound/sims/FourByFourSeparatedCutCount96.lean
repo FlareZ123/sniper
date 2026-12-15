@@ -1,4 +1,4 @@
-/- Exhaustive exact top-coordinate obstruction for every 4-plus/4-minus fence. -/
+/- Exact count of balanced 4+4 profiles with a cap-one Y-shift obstruction. -/
 def fact : Nat → Nat
   | 0 => 1
   | n+1 => (n+1) * fact n
@@ -34,12 +34,12 @@ def compositions : Nat → Nat → List (List Nat)
       (fun x => (compositions (n-x) k).map (fun xs => x :: xs))
 
 def allProfiles : List (List Nat) := compositions 4 5
-def obstructedProfiles : List (List Nat) := allProfiles.filter (fun a => decide (topCoefficient a < 0))
+def capOneObstructedProfiles : List (List Nat) := allProfiles.filter (fun a => decide (topCoefficient a < 0))
 def positiveProfiles : List (List Nat) := allProfiles.filter (fun a => decide (0 < topCoefficient a))
 def zeroProfiles : List (List Nat) := allProfiles.filter (fun a => decide (topCoefficient a == 0))
 
 theorem all_seventy_profiles : allProfiles.length = 70 := by decide
-theorem exactly_thirty_nine_obstructed : obstructedProfiles.length = 39 := by decide
+theorem exactly_thirty_nine_cap_one_obstructions : capOneObstructedProfiles.length = 39 := by decide
 theorem exactly_thirty_one_positive_top_coordinate : positiveProfiles.length = 31 := by decide
 theorem no_zero_top_coordinate : zeroProfiles.length = 0 := by decide
 theorem original_profile_top_coordinate : topCoefficient [1,1,0,1,1] = -1104 := by decide
