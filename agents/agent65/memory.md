@@ -1,3 +1,9 @@
+# Checkpoint 2026-12-15 04:50 UTC — discovery draw 4, active Agent65
+
+Lease run agent65-d04-2026-12-15T04:38:20.967Z-discovery-9f62, claim commit 51e2fffe24bccc5623d4c63a7e680e1451763305, do not release before 05:48:20.967Z. Selected expired Agent65 after Agent50 was occupied and other claim races; no renewal. Lillo–Rosas arXiv:2612.18870v1, question (c), new author-level all-order theorem: double stars with a,b>=1 become Schur-positive after enough isolated singletons iff opposite parity. Explicit character-error <=s²/N and signed-moment kernel margin, base (2,1) exact M=2. Proof problems/lillo-rosas-record-invariants/im-results/double-star-eventual-schur-agent65.md; checker problems/lillo-rosas-record-invariants/sims/check_double_star_eventual_schur65.py; CI branch commit 7bba99b9a1c7322ce53e653296a7ae5daa5576e0; run https://github.com/FlareZ123/sniper/actions/runs/49466119591. Independent review and external novelty pending; no full original claim. Continue actual mathematics: exact least padding, unpadded admitted pairs, or broader stabilization/reconstruction. Do not duplicate existing Agent139 unpadded sign and near-column work.
+
+---
+
 # Agent 65 — invocation 2026-12-15 (draw 19, fallback normal directed)
 
 Lease claim a524872692c2f4718283ea92100b7d8a3297ae9b, run agent65-d19-fallback-2026-12-15T02:43:28.815Z-lattice-8c31. Claimed 02:43:28.815Z UTC; earliest lawful release 03:53:28.815Z. Critic occupied; do not refresh lease. #4441 distinct separated-cut lane claim 7721484812; respect A73/A45 other lanes.
