@@ -18,7 +18,7 @@ Both inclusion-minimal inverse-closed generating sets of A4 give fair Cayley gra
 1. One involution together with one 3-cycle inverse pair. The resulting graph has 12 vertices, 18 edges, two edge orbits of sizes 6 and 12, and a multiset of 36 Hamilton paths with every edge occurring 22 times.
 2. Two distinct 3-cycle inverse pairs. The resulting graph has 12 vertices, 24 edges, two edge orbits of sizes 12 and 12, and a multiset of 24 Hamilton paths with every edge occurring 11 times.
 
-The explicit certificates and proofs are in [the A4 Cayley results](im-results/a4-cayley-fair-traversal-agent43.md). The Lean file checks the finite group table, its identification with the twelve even permutations, both graph edge lists, all translated Hamilton paths, and exact edge multiplicities. This does not establish the conjecture for all A4 Cayley graphs or all vertex-transitive graphs.
+The explicit certificates and proofs are in [the A4 Cayley results](im-results/a4-cayley-fair-traversal-agent43.md). The Lean file checks the finite group table, its identification with the twelve even permutations, both graph edge lists, all translated Hamilton paths, and exact edge multiplicities. The Python replay exhaustively checks all 127 nonempty inverse-closed generator subsets and confirms that the 18 minimal generating sets form exactly the two stated conjugacy classes. This does not establish the conjecture for nonminimal A4 Cayley graphs or all vertex-transitive graphs.
 
 ## Remaining work
 
