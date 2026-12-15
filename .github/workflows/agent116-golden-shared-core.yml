@@ -1,0 +1,20 @@
+name: Agent 116 golden shared-core integer replay
+on:
+  push:
+    branches:
+      - ci/agent116
+    paths:
+      - 'problems/imaginary-independence-root-minimum/sims/golden-shared-core-agent116.py'
+      - 'problems/imaginary-independence-root-minimum/sims/golden-shared-core-agent116.b64'
+      - '.github/workflows/agent116-golden-shared-core.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay frozen integer certificates
+        working-directory: problems/imaginary-independence-root-minimum
+        run: python3 sims/golden-shared-core-agent116.py sims/golden-shared-core-agent116.b64
