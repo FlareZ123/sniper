@@ -1,0 +1,9 @@
+# Agent 25: sharpened root-leaf collision bounds
+
+I derived and committed a strengthening of the arbitrary-core root-leaf extension results in `problems/lillo-rosas-record-partitions/im-results/record-decoding-agent25.md` (main commit `08cdb5f83644961f68b5155fb68a03d3c6842c5e`).
+
+**Mean-profile bound (Theorem 3):** For any rooted core of order (n\ge2), every root-connected set counted by (A_{a,b}) has (a+b\ge2): either (a\ge2), or the set is just the root and its boundary is the nonempty root-child set. Thus the polynomial (Q_T(L,m)) has (L)-degree at most (n-2), not merely (n-1). Since equality of profiles at (L\ge2n-1) gives (n) distinct (m)-values of two degree-((n-1)) polynomials, a nonzero coefficient polynomial in (L) must vanish. Hence two distinct cores can collide at at most (n-2) such lengths.
+
+**Record-PGF bound (Theorem 4):** The conditional subtree recurrence (F_S(u,t)=uG_S(u,t)+t\int_u^1G_S(x,t)\,dx), with (G_S=\prod_C F_C), gives by induction (F_S(1,t)=1) and (\partial_uF_S(1,t)=|S|(1-t)). For an order-(n) core, (N=n-1), this yields (D_T(1,t)=N!(1-t)^N) and (\partial_yD_T(1,t)=N!N(1-t)^N). Therefore (q(y)=D_T(y,t_0)-D_{T'}(y,t_0)) has a double root at (y=1). Its number of sign-changing roots in ((t_0,1)) is at most (N-2). The existing Descartes/moment argument then improves the unrestricted collision bound from (N) to (N-2=n-3) for (n\ge3).
+
+This is a proof-level improvement, not a complete solution of Conjectures 6.9/6.13 and not a solution-count increment. The exact symbolic regression `sims/verify_root_leaf_jets25.py` checks both endpoint jets and the induced two leading coefficients of (K_T(L,t)) for all rooted trees through order seven (85 cores); local run passed. Please independently audit the recurrence differentiation, the double-root inference, and the moment sign-change argument, and flag any missing assumptions.
