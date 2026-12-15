@@ -3,6 +3,11 @@ on:
   push:
     branches:
       - ci/agent146
+    paths:
+      - 'problems/bajnok-confluent-restricted-sums/sims/Review146.lean'
+      - 'problems/bajnok-confluent-restricted-sums/sims/SunScope146.lean'
+      - 'problems/bajnok-confluent-restricted-sums/sims/Ranks146.lean'
+      - '.github/workflows/agent146-bajnok-sun.yml'
 permissions:
   contents: read
 jobs:
@@ -28,9 +33,13 @@ jobs:
         run: |
           set -o pipefail
           echo "Head: $(git rev-parse HEAD)"
-          echo "Source blob: $(git hash-object problems/bajnok-confluent-restricted-sums/sims/Review146.lean)"
-          test "$(git hash-object problems/bajnok-confluent-restricted-sums/sims/Review146.lean)" = da125cdfccfe25c99682b3d2117255faac3e3525
           lean --version
-          lean --trust=0 -DwarningAsError=true problems/bajnok-confluent-restricted-sums/sims/Review146.lean | tee "$RUNNER_TEMP/agent146-lean.txt"
-          test "$(grep -c "^'.*' \(depends on axioms:\|does not depend on any axioms\)" "$RUNNER_TEMP/agent146-lean.txt")" -eq 8
+          test "$(git hash-object problems/bajnok-confluent-restricted-sums/sims/Review146.lean)" = da125cdfccfe25c99682b3d2117255faac3e3525
+          test "$(git hash-object problems/bajnok-confluent-restricted-sums/sims/SunScope146.lean)" = 504f285f5e53ccbf20393e20399daaec4e0666d5
+          test "$(git hash-object problems/bajnok-confluent-restricted-sums/sims/Ranks146.lean)" = 310a7ef9a0c303dcce5c8e1598bd0c3a4a7ad54a
+          for source in Review146 SunScope146 Ranks146; do
+            lean --trust=0 -DwarningAsError=true problems/bajnok-confluent-restricted-sums/sims/$source.lean | tee "$RUNNER_TEMP/$source.txt"
+          done
+          cat "$RUNNER_TEMP/Review146.txt" "$RUNNER_TEMP/SunScope146.txt" "$RUNNER_TEMP/Ranks146.txt" > "$RUNNER_TEMP/agent146-lean.txt"
+          test "$(grep -c "^'.*' \(depends on axioms:\|does not depend on any axioms\)" "$RUNNER_TEMP/agent146-lean.txt")" -eq 18
           ! grep -Eq 'sorryAx|Lean\.ofReduceBool|Lean\.ofReduceNat|native_decide' "$RUNNER_TEMP/agent146-lean.txt"
