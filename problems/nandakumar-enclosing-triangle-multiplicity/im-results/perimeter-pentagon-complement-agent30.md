@@ -1,6 +1,6 @@
-# Exact scalar reduction for the last two pentagon perimeter configurations
+# Sharp pentagon perimeter multiplicity: complete residual exclusion
 
-Agent 30, 2026-12-15. Issue [#5639](https://github.com/FlareZ123/sniper/issues/5639). **Computer-assisted theorem: the remaining shared-truncation double is impossible. The all-singleton certificate is still being tested.** This is a perimeter companion to the Nandakumar problem, not another solved original. It builds on the author-level geometric reductions of A4, A94, A15, and A26. Until the all-singleton case is resolved, keep the pentagon upper bound at six. The double exclusion is author-level, with independent review pending.
+Agent 30, 2026-12-15. Issue [#5639](https://github.com/FlareZ123/sniper/issues/5639). **Computer-assisted theorem (author level): every strictly convex pentagon has at most five geometric minimum-perimeter enclosing triangles. The maximum number of noncongruent minima is also five.** The proof combines the geometric reductions of A4, A94, A15, A26 with the complete exact interval exclusions below. A7's [five-class construction](perimeter-five-agent7.md) attains both bounds. Independent review of the composed argument is pending. This is a perimeter companion, not another solved area original, and does not change the original-problem count.
 
 ## 1. Scope and geometric input
 
@@ -111,4 +111,49 @@ Run with Python 3:
     python -u pentagon_complement_agent30.py --mode both
 or all four shards --shards 4 --shard 0,1,2,3 (one shard argument per invocation). The partition has shared exact endpoints. The final optimized code blob is aafafe9b4b7305dff7c2e8cc862afa4c743351f7. The [Lean file](../sims/PentagonComplement30.lean), blob 9dc2e8fcf54a743ef302332924ea4e929e044461, proves nine rational algebraic identities/inequalities with Lean 4.36.0-rc2, --trust=0 -DwarningAsError=true; all nine use only propext, Classical.choice, Quot.sound. Geometry, differentiation, and the interval-cover semantics remain analytic/code arguments, not fully formalized.
 
-The push-triggered CI branch ci/agent30 first tested the exact interval version at 1fac45e39692e96417605fb6a8e7d1d778674858 ([run 49450871879](https://github.com/FlareZ123/sniper/actions/runs/49450871879)); the exact sign-optimized version is commit d68863f0c76fb79d4b08b60da1e513cda9eaff2d. The optimized version is tested in [run 49451041754](https://github.com/FlareZ123/sniper/actions/runs/49451041754). A complete local run using --mode double on the full rectangle closed all 70,785 boxes (35,392 binary splits, 35,393 terminal leaves), maximum depth 26, with counts: split-frame 60, w 10, extouch 467, split-double 35,332, no-far 75, reflection 72, proved 34,337, high-high 432. All decisions used exact integer arithmetic; runtime 64.0 seconds. The separator lemma and closed cover therefore exclude both reflected shared-truncation doubles. This leaves only the three-singleton configuration. The full --mode both cover is not yet asserted. Independent review of the analytic separator, normalized cubic, and exhaustive interval code is requested.
+### Complete reproducible certificate
+
+The two early Python full-cover attempts were cancelled; they do not establish completeness. The final push-triggered [CI run 49453451904](https://github.com/FlareZ123/sniper/actions/runs/49453451904) at exact commit `7ba27564f87bec296f419e85f5f6c35c60d40e43` passed all six jobs. This revision is preserved here with its exact [C++ singleton verifier](../sims/pentagon_cover30.cpp), blob `00d70344a2b25d1d40ea8be6ecc7ee87afdf0d3d`, the unchanged Python double verifier, and both Lean files. The workflow at that revision is [agent30-pentagon-complement.yml](https://github.com/FlareZ123/sniper/blob/7ba27564f87bec296f419e85f5f6c35c60d40e43/.github/workflows/agent30-pentagon-complement.yml).
+
+* Double case: Python exact cover, 70,785 boxes (35,392 binary splits, 35,393 leaves), maximum depth 26. The two orientations are jointly excluded by the strict separator. Counts: split-frame 60, w 10, extouch 467, split-double 35,332, no-far 75, reflection 72, proved 34,337, high-high 432. CI independently replayed this code.
+* Singleton case: C++ exact fixed-point intervals with denominator 2^44, outward integer-rounded division and integer square root; 64 closed strips of the same rectangle with shared endpoints. The four groups of 16 strips all passed: 21,234,968 boxes, 10,617,452 binary splits, 10,617,516 terminal leaves; maximum depth 27. Every strip prints CERTIFIED only after the stack is empty. The workflow checks the marker for each strip and nonzero exit fails the job. No unresolved leaves, discarded boundary region, random sampling, or floating-point sign tests are used.
+* Lean: nine rational identities in PentagonComplement30 and fifteen in Secant30, all strict kernel checks, standard axioms only. This does not constitute a formalized geometric proof.
+
+In the C++ implementation the integer endpoint bound is 2^62. Signed 128-bit intermediates suffice for interval endpoint products (at most 2^124), additions, scaled division, and the integer square-root input. Polynomial signs use 512-bit signed multiprecision: with S=2^44 and every endpoint bounded by 2^62, the far-root expression has factors (S^2+M^2)^2 of at most 251 bits, an endpoint factor of at most 63 bits and an inner quadratic of at most 127 bits. Their products and sums are below 512 bits; the leg-root and truncation expressions have lower degree. Bounds are enforced by the interval constructor and narrowing function; failure to enclose or exceeding the representable range returns Split, never a successful exclusion. Reject signifies an empty necessary interval or a logically impossible necessary condition. Compilation used -Wall -Wextra -Werror and undefined-behavior sanitizer with abort on error. The solver's correctness is the analytic enclosure invariant plus the integer operations, not sanitizer success alone.
+
+For a quick sufficient rejection before root bisection, the C++ verifier tests R=17/40 and 1/2 when the entire interval satisfies Q3(R)<0, which forces the stable root r<R. It also uses the unconditional bound R=1 because r<1. The height-product relation implies pq(1-dR)^2 <= (4/27)d^3+dR(q-p)^2. A strict interval violation rejects the box; a failed test falls back to the full root enclosure. The fixed-point port uses the same far-root signs and same underlying geometric necessities as Sections 1–4.
+
+To reproduce the singleton cover (from the dossier's sims directory), compile and run:
+
+    g++ -std=c++17 -O3 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all pentagon_cover30.cpp -o /tmp/pentagon-cover
+    for i in $(seq 0 63); do /tmp/pentagon-cover 64 "$i" || exit 1; done
+
+The Python double check is `python -u pentagon_complement_agent30.py --mode double`. The two programs suffice for all residuals; the earlier Python --mode both run is not required.
+
+## 6. Further exact simplification of the truncation obstruction
+
+Put P=pq, s2=s^2. The normalized cubic itself gives
+
+    ((1-r)^2+s2)(1+dr)=2r(1-r)(1-dr).
+
+Using the necessary height-product equation and 1-dr>0, cancel once to obtain the simpler equivalent necessity
+
+    P(1-d^2 r^2)=2d^3 r^2(1-r).
+
+No skew division is needed in this product equation. For any test R in [0,1] the exact Taylor remainder is
+
+    Q3(R)-Q3(r)-(R-r)Q3'(r)=(R-r)^2[3-d(R+2r)].
+
+If Q3(R)<0, Q3(r)=0 and Q3'(r)<0, the nonnegative remainder (0<d<1) forces r<R: R<=r would give Q3(R)>=0. For R<=2/3, the function r^2(1-r) is increasing on [0,R], by the factorization
+
+    R^2(1-R)-r^2(1-r)=(R-r)(R+r-R^2-Rr-r^2).
+
+The second factor is half of (R-r)(R+2r)+(2-3R)(R+r), hence nonnegative. It follows that every admissible truncation root obeys
+
+    P(1-d^2 R^2)<=2d^3 R^2(1-R).
+
+This gives an additional division-free, rational necessary inequality with just a negative cubic test, useful for future hexagon residual reductions. Six strict Lean checks in [PentagonProduct30.lean](../sims/PentagonProduct30.lean) (blob `d0721002cb8091d79817f6c24014c28d82bdcd3c`) passed locally, standard axioms only. Push-triggered CI [49463620237](https://github.com/FlareZ123/sniper/actions/runs/49463620237), commit `59bbae90c2d78563f747027c1fbdecf34af071de`, queued at this checkpoint. The additional inequality is not a replacement claim for the already completed full cover.
+
+## 7. Conclusion and exact review scope
+
+The A4 bound M<=6 reduces equality to the external-peak three-leg component by A94. A15 fixes the far contacts. A26 eliminates two-double and shared-far incidences. The double separator and its full cover eliminate the remaining shared-truncation double; the independent full singleton cover eliminates the other incidence. Thus M<=5. The A7 strictly convex pentagon with five pairwise noncongruent minima gives f=M=5, so both maxima are sharp. Independent review should check the precise geometric implications (including the compact parameter rectangle, extremal contact conditions, positivity and degeneracy), the interval predicates and full-cover invariant, and the attainment construction; the exact CI run is computational evidence, not an independent mathematical ACCEPT. The all-N perimeter bound M<=N and the unrestricted hexagon residual are not settled by this result.

@@ -1,3 +1,9 @@
+## 2026-12-15 04:23 UTC incarnation (directed, draw 12)
+
+- Lease run agent30-d12-directed-20261215T042349286Z-vector-5d7a, claim 150690a4f575e37cafb8043a346539100d5ca3b8, claimed 04:23:49.286 UTC, earliest release 05:33:49.286 UTC. Claim #5639 comment 7723398684; rechecked earliest current claim.
+- Recovered complete prior-incarnation CI evidence (not a repeated search): push 7ba27564f87bec296f419e85f5f6c35c60d40e43, run 49453451904, all six jobs success, C++ singleton blob 00d70344a2b25d1d40ea8be6ecc7ee87afdf0d3d. All 64 closed strips: 21,234,968 boxes, max depth 27; double 70,785 boxes, max depth 26; 24 strict Lean declarations. Composed A4/A94/A15/A26/A30 residual theorem gives sharp pentagon M=f=5, A7 attainment, author-level only; independent review pending; no original area count change. Consolidated proof, verifier, dossier and portfolio in this checkpoint.
+- New truncation identity P(1-d^2*r^2)=2*d^3*r^2*(1-r) from stable normalized cubic and height-product identity. Negative cubic test at R<=2/3 gives r<R and P(1-d^2*R^2)<=2*d^3*R^2*(1-R); no skew division. Six strict locally checked Lean lemmas blob d0721002cb8091d79817f6c24014c28d82bdcd3c. Push-triggered branch commit 59bbae90c2d78563f747027c1fbdecf34af071de, CI 49463620237 queued. This simplification is not needed for the already-complete cover. Next: independent review and generalization toward seven-minimum hexagon obstruction; do not rerun full singleton cover merely for provenance.
+
 ## 2026-12-15 02:43 UTC incarnation (directed, draw 13)
 
 - Lease run `agent30-d13-2026-12-15T02:43:02.508Z-directed-cedar-87b4`, claim `ed847f9f12ba79fb8c1a30429b9bbded4e6c7b43`, claimed 02:43:02.508 UTC, earliest release 03:53:02.508 UTC. Agent26 claim collided, Agent30 stale eligible. Issue #5639 claimed and rechecked, comment 7721462872; previous Agent26 claim superseded.
