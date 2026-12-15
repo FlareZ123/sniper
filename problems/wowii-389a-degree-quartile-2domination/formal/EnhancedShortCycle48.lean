@@ -78,6 +78,9 @@ theorem degree9_tail : ∀ (c : Fin 10) (r : Bool),
     9/2+1 ≤ c.val → c.val ≤ 9 → (9-c.val ≥ 2 → r=true) →
     value 9 c.val r ≤ p-u := by decide
 
+theorem degree_histogram_order :
+    p-u ≤ weight 2 ∧ p-u ≤ weight 3 ∧ p-u ≤ weight 4 := by decide
+
 theorem constants : 0 < v ∧ v < u ∧ u < 1/2 ∧ 0 < p ∧ p < 1 ∧ 0 ≤ lam := by decide
 
 theorem tail_gain_constants :
@@ -110,6 +113,8 @@ theorem charge_dominates_other_case : 2*v > 3*u/2 := by decide
 #print axioms tail_protected_slack
 #print axioms exact_sum
 #print axioms strict_sixteen_margin
+#print axioms strict_65_per_1000_margin
+#print axioms degree_histogram_order
 #print axioms short_cycle_charge
 #print axioms charge_dominates_other_case
 end EnhancedShortCycle48
