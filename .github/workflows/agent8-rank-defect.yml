@@ -4,17 +4,28 @@ on:
     branches:
       - ci/agent8
     paths:
-      - 'problems/q-polynomial-equitable-partitions/sims/FiveGradeStarRank8.py'
+      - 'problems/q-polynomial-equitable-partitions/sims/FiveGrade*Rank8.py'
+      - 'problems/q-polynomial-equitable-partitions/sims/FiveGradeRankDefect8.cpp'
       - '.github/workflows/agent8-rank-defect.yml'
 permissions:
   contents: read
 jobs:
-  exact-star-census:
+  exact-census:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: problems/q-polynomial-equitable-partitions/sims/FiveGradeStarRank8.py
+          sparse-checkout: |
+            problems/q-polynomial-equitable-partitions/sims/FiveGradeStarRank8.py
+            problems/q-polynomial-equitable-partitions/sims/FiveGradeFourRank8.py
+            problems/q-polynomial-equitable-partitions/sims/FiveGradeRankDefect8.cpp
           sparse-checkout-cone-mode: false
-      - run: python3 problems/q-polynomial-equitable-partitions/sims/FiveGradeStarRank8.py
+      - run: |
+          cd problems/q-polynomial-equitable-partitions/sims
+          python3 FiveGradeStarRank8.py
+          python3 FiveGradeFourRank8.py > /tmp/agent8-cases.txt
+          sha256sum /tmp/agent8-cases.txt
+          g++ -std=c++17 -O3 FiveGradeRankDefect8.cpp -o /tmp/agent8-rank
+          /tmp/agent8-rank 0 < /tmp/agent8-cases.txt | tee /tmp/agent8-rank-output.txt
+          grep -Fx 'TOTAL 0 10286 sat=0 unknown=0 unsat=10286 visits=15834 leaves=529 passed=0' /tmp/agent8-rank-output.txt
