@@ -9,7 +9,7 @@ def localPairSums28 : List Nat :=
     localMasks28.filterMap fun b =>
       if a < b then some (Nat.xor a b) else none
 
-/-- Every nonzero four-bit vector occurs exactly once as a pair sum. -/
+/-- The kernel computes all fifteen nonzero four-bit pair sums exactly. -/
 theorem local_mask_pair_sums28_exact :
     localPairSums28 = [4, 8, 15, 14, 13, 12, 11, 10, 9, 7, 6, 5, 1, 2, 3] := by
   decide
@@ -17,6 +17,5 @@ theorem local_mask_pair_sums28_exact :
 theorem local_mask_pair_sums28_nodup : localPairSums28.Nodup := by
   decide
 
-theorem local_mask_pair_sums28_complete :
-    localPairSums28.Nodup ∧ localPairSums28.length = 15 := by
-  decide
+#print axioms local_mask_pair_sums28_exact
+#print axioms local_mask_pair_sums28_nodup
