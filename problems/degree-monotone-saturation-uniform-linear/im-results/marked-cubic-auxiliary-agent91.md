@@ -18,13 +18,15 @@ In G-v, every d in D has degree two and has neighbors p_d,q_d. Suppressing these
 
 The endpoint restriction is essential: paths of G-v ending at a vertex of D do not correspond to paths containing all of M_v.
 
-## Theorem 2 — marked short-cycle restriction
+## Theorem 2 — induced matching and girth-five auxiliary graph
 
-Assume in addition that G has girth at least six. Then K_v has no triangle, and every 4-cycle of K_v contains exactly two marked edges, necessarily opposite.
+Assume in addition that G has girth at least six. Then M_v is an induced matching in K_v and K_v has girth at least five.
 
-More generally, any cycle C of K_v lifts to a cycle of G by subdividing its marked edges, of length |C|+|E(C) intersect M_v|. Since M_v is a matching, a triangle contains at most one marked edge and a 4-cycle at most two. A triangle would therefore lift to a 3- or 4-cycle of G and is impossible. A 4-cycle with zero or one marked edge would lift to a 4- or 5-cycle and is impossible. Thus a 4-cycle must contain two marked edges; since marked edges are a matching, they are opposite. If G has girth at least seven, the same argument rules out 4-cycles as well, so K_v has girth at least five.
+First, no edge of G[S] can join endpoints of two distinct marked edges: if d_i,d_j in D generate marked edges p_iq_i and p_jq_j, an edge p_i p_j would give the 5-cycle v-d_i-p_i-p_j-d_j-v. An edge p_iq_i is already excluded by the triangle d_i-p_i-q_i-d_i. Thus the six marked endpoints induce exactly M_v.
 
-The current A41/A100 cubic residual has no cycles of lengths three through five, so its auxiliary graphs are triangle-free and any 4-cycle must alternate marked and unmarked edges.
+For cycles in K_v, subdividing the marked edges on a cycle C gives a cycle in G of length |C|+|E(C) intersect M_v|. A triangle contains at most one marked edge, so would lift to a 3- or 4-cycle in G. A 4-cycle with zero or one marked edge lifts to a 4- or 5-cycle. If a 4-cycle has two marked edges, they are opposite (M_v is a matching), and its other two edges join endpoints of distinct marked edges, contradicting the induced-matching property just proved. Three marked edges on a 4-cycle are impossible. Hence K_v has neither triangles nor 4-cycles.
+
+The current A41/A100 cubic residual has no cycles of lengths three through five, so every K_v is a cubic girth-at-least-five graph carrying an induced matching of size three. This is stronger than merely requiring that any 4-cycle alternate marked and unmarked edges.
 
 ## Exact translation of endpoint saturation
 
