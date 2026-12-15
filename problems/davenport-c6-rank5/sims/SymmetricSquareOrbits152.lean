@@ -21,10 +21,28 @@ def act (g : Mat2) (q : V3) : V3 :=
    c*c*x + d*d*y + c*d*z,
    2*a*c*x + 2*b*d*y + (a*d+b*c)*z)
 def orbit (q : V3) : Finset V3 := gl2.image (fun g => act g q)
+def act2 (g : Mat2) (v : V2) : V2 :=
+  (g.1.1 * v.1 + g.1.2 * v.2, g.2.1 * v.1 + g.2.2 * v.2)
+def pairing (u v : V3) : F3 := u.1 * v.2.1 + u.2.1 * v.1 + u.2.2 * v.2.2
 
 def qIndependent : V3 := (0, 0, 1)
 def qEqual : V3 := (1, 0, 0)
 def qOpposite : V3 := (2, 0, 0)
+
+theorem pairQ_equivariant :
+    ∀ g : Mat2, ∀ a b : V2,
+      act g (pairQ a b) = pairQ (act2 g a) (act2 g b) := by decide
+
+theorem pairing_determinant_covariance :
+    ∀ g : Mat2, ∀ u v : V3,
+      pairing (act g u) (act g v) = det2 g * det2 g * pairing u v := by decide
+
+theorem gl2_determinant_square_one :
+    ∀ g : Mat2, g ∈ gl2 -> det2 g * det2 g = 1 := by decide
+
+theorem pairing_gl2_invariant :
+    ∀ g : Mat2, g ∈ gl2 -> ∀ u v : V3,
+      pairing (act g u) (act g v) = pairing u v := by decide
 
 theorem qset_card : qset.card = 20 := by decide
 theorem independent_orbit_card : (orbit qIndependent).card = 12 := by decide
