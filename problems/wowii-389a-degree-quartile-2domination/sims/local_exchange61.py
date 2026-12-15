@@ -14,13 +14,12 @@ def verify_two_domination(adj: Graph, chosen: set[int]) -> bool:
 def find_path_exchange(adj: Graph, side_a: set[int], side_b: set[int], max_depth: int = 8):
     """Find U subset A and S subset B with |U|=|S|+1 and D=(A-U) union S 2-dominating.
 
-    The search first tests a direct 2-for-1 exchange: b0 has exactly two
-    A-neighbours a0,a1, and both have internal A-neighbours outside U. It then
-    tests augmenting paths: a second selected B-vertex b1 meets both and a2;
-    each later selected B-vertex meets the current A-endpoint and one fresh
-    A-vertex. The final A-endpoint has an internal A-neighbour outside U.
-    All unselected B-vertices must retain two A-neighbours outside U. These
-    are sufficient certificates, not a complete search for arbitrary exchanges.
+    Start with b0 whose two A-neighbours are a0,a1. One endpoint of this
+    initial pair is the fixed start; the other is extended along a simple
+    alternating path b1-a2, b2-a3, ... . Both A-endpoints must have an
+    internal A-neighbour outside U. Every unselected B-vertex must retain
+    two A-neighbours outside U. This gives direct 2-for-1 exchanges (depth 0)
+    and arbitrary open-path exchanges; it is sufficient, not complete.
     """
     if side_a & side_b or set(adj) != side_a | side_b:
         raise ValueError("A and B must be a disjoint partition of the graph")
@@ -29,10 +28,15 @@ def find_path_exchange(adj: Graph, side_a: set[int], side_b: set[int], max_depth
 
     cross = {b: adj[b] & side_a for b in side_b}
 
-    def finish(U: tuple[int, ...], S: tuple[int, ...], endpoint: int):
-        if any(len(cross[x] - set(U)) < 2 for x in side_b - set(S)):
+    def finish(U: tuple[int, ...], S: tuple[int, ...], start: int, endpoint: int):
+        Uset, Sset = set(U), set(S)
+        if not (adj[start] & side_a) - Uset:
             return None
-        D = (side_a - set(U)) | set(S)
+        if not (adj[endpoint] & side_a) - Uset:
+            return None
+        if any(len(cross[x] - Uset) < 2 for x in side_b - Sset):
+            return None
+        D = (side_a - Uset) | Sset
         if len(D) != len(side_a) - 1 or not verify_two_domination(adj, D):
             return None
         witnesses = {u: tuple(sorted(adj[u] & D))[:2] for u in U}
@@ -41,12 +45,17 @@ def find_path_exchange(adj: Graph, side_a: set[int], side_b: set[int], max_depth
         return {
             "removed": U,
             "added": S,
+            "endpoint_witnesses": {
+                start: min((adj[start] & side_a) - Uset),
+                endpoint: min((adj[endpoint] & side_a) - Uset),
+            },
             "domination_witnesses": witnesses,
             "dominating_set": tuple(sorted(D)),
         }
 
-    def extend(U: tuple[int, ...], S: tuple[int, ...], endpoint: int, depth: int):
-        cert = finish(U, S, endpoint)
+    def extend(U: tuple[int, ...], S: tuple[int, ...], start: int,
+               endpoint: int, depth: int):
+        cert = finish(U, S, start, endpoint)
         if cert is not None:
             return cert
         if depth >= max_depth:
@@ -56,7 +65,7 @@ def find_path_exchange(adj: Graph, side_a: set[int], side_b: set[int], max_depth
             if endpoint not in cross[b]:
                 continue
             for fresh in sorted(cross[b] - used_a):
-                result = extend(U + (fresh,), S + (b,), fresh, depth + 1)
+                result = extend(U + (fresh,), S + (b,), start, fresh, depth + 1)
                 if result is not None:
                     return result
         return None
@@ -65,16 +74,10 @@ def find_path_exchange(adj: Graph, side_a: set[int], side_b: set[int], max_depth
         if len(cross[b0]) != 2:
             continue
         a0, a1 = sorted(cross[b0])
-        direct = finish((a0, a1), (b0,), a1)
-        if direct is not None:
-            return direct
-        for b1 in sorted(side_b - {b0}):
-            if not {a0, a1} <= cross[b1]:
-                continue
-            for a2 in sorted(cross[b1] - {a0, a1}):
-                result = extend((a0, a1, a2), (b0, b1), a2, 1)
-                if result is not None:
-                    return result
+        for start, endpoint in ((a0, a1), (a1, a0)):
+            result = extend((a0, a1), (b0,), start, endpoint, 0)
+            if result is not None:
+                return result
     return None
 
 
@@ -93,17 +96,17 @@ def fixture_direct():
 
 def fixture_one_step():
     adj = {v: set() for v in range(10)}
-    for u, v in [(6, 0), (6, 1), (7, 0), (7, 1), (7, 2),
-                 (2, 3), (8, 3), (8, 4), (9, 4), (9, 5)]:
+    for u, v in [(6, 0), (6, 1), (7, 1), (7, 2),
+                 (0, 4), (2, 3), (8, 3), (8, 4), (9, 4), (9, 5)]:
         add_edge(adj, u, v)
     return adj, set(range(6)), set(range(6, 10))
 
 
 def fixture_two_step():
     adj = {v: set() for v in range(13)}
-    for u, v in [(8, 0), (8, 1), (9, 0), (9, 1), (9, 2),
-                 (10, 2), (10, 3), (3, 4), (11, 4), (11, 5),
-                 (12, 5), (12, 6)]:
+    for u, v in [(8, 0), (8, 1), (9, 1), (9, 2),
+                 (10, 2), (10, 3), (0, 7), (3, 4),
+                 (11, 4), (11, 5), (12, 5), (12, 6)]:
         add_edge(adj, u, v)
     return adj, set(range(8)), set(range(8, 13))
 
