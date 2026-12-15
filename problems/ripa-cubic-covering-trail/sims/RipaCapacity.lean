@@ -16,6 +16,21 @@ theorem equality_deficits (a b c d : Nat) (h : a+b+c+d = 0) :
 theorem deficit_22 (a b c d : Nat) (h : 64 + (a+b+c+d) = 3*22+1) :
     a+b+c+d = 3 := by omega
 
+/-- Singleton and empty low links consume at least one and two units
+    respectively from the exact three-unit 22-link structural deficit. -/
+theorem low_link_budget (s e sep low high overlap : Nat)
+    (hcost : s + 2*e <= low)
+    (htotal : sep + low + high + overlap = 3) :
+    s + 2*e <= 3 := by omega
+
+/-- If singleton/empty links exhaust the deficit, all other structural
+    defects vanish and the low-link cost is exactly three. -/
+theorem saturated_low_link_budget (s e sep low high overlap : Nat)
+    (hcost : s + 2*e <= low)
+    (htotal : sep + low + high + overlap = 3)
+    (hsat : s + 2*e = 3) :
+    sep = 0 /\\ low = 3 /\\ high = 0 /\\ overlap = 0 := by omega
+
 /-- Prefix and suffix cardinalities, with inclusion-exclusion for their union. -/
 theorem cut21 (k p s o : Nat) (hk : k ≤ 21)
     (hp : p ≤ 3*k+1) (hs : s ≤ 3*(21-k)+1)
