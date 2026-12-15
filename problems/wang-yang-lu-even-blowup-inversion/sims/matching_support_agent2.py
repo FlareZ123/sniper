@@ -83,7 +83,7 @@ def patch(source: Path, output: Path) -> None:
     text = output.read_text()
     if text.count(base.ANCHOR) != 1:
         raise SystemExit("base patch did not preserve the unique SAT-save anchor")
-    output.write_text(text.replace(base.ANCHOR, ROW_PARITY_CUT + "\\n" + base.ANCHOR))
+    output.write_text(text.replace(base.ANCHOR, ROW_PARITY_CUT + "\n" + base.ANCHOR))
 
 
 def main() -> None:
