@@ -38,3 +38,31 @@ theorem q8_b0_hall_reserve (z : Nat)
     B=1, n=7, s=3 maximal q8 case. -/
 theorem q8_b1_hall_reserve (z : Nat)
     (hh : 14*z ≤ 16) (hc : 10 ≥ 12-z) : False := by omega
+
+/-- Local five-tournament counting lemma used in the multi-group reserve.
+    For a nonempty source set A of size a, let T be A together with all
+    out-neighbors of A. Internal arcs contribute at most one per source pair;
+    each vertex of T\\A receives at most two arcs. -/
+theorem five_tournament_union_bound (a t inside outside : Nat)
+    (ha0 : 1 ≤ a) (ha5 : a ≤ 5)
+    (ht0 : a ≤ t) (ht5 : t ≤ 5)
+    (ht1 : a = 1 → 3 ≤ t)
+    (htotal : 2*a = inside + outside)
+    (hin : 2*inside ≤ a*(a-1))
+    (hout : outside ≤ 2*(t-a)) :
+    min (a+2) 5 ≤ t := by
+  cases a with
+  | zero => omega
+  | succ a =>
+    cases a with
+    | zero => simp at ht1; omega
+    | succ a =>
+      cases a with
+      | zero => omega
+      | succ a =>
+        cases a with
+        | zero => omega
+        | succ a =>
+          cases a with
+          | zero => omega
+          | succ a => omega
