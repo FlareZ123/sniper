@@ -1,0 +1,20 @@
+name: Agent101 bayonet overlap exact replay
+on:
+  push:
+    branches: [ci/agent101]
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/bayonet_overlap101.py'
+      - '.github/workflows/agent101-bayonet-overlap.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/weighted-prefix-cardinality/sims
+            problems/weighted-prefix-cardinality/im-results/refined-overlap-agent101.md
+      - run: python3 problems/weighted-prefix-cardinality/sims/bayonet_overlap101.py
