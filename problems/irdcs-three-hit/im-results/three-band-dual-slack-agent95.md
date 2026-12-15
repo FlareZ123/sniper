@@ -8,7 +8,7 @@ The solver now uses the stronger existing reductions, not the earlier H>=50-only
 
 - exactly four 9-hit rows, all with moduli in \(D_9=[201,222]\);
 - every modulus in \(D_f=[223,374]\) is used, by one row of length 4 through 8;
-- the number \(H\) of selected four-hit rows with \(d>500\) is exactly 93 or 94;
+- the number \(H\) of selected four-hit rows with \(d>500\) satisfies the exact signed-price bounds \(923767\le10000H\le949561\), hence is exactly 93 or 94;
 - moduli \(630,\ldots,666\) are forbidden, and the maximum selected modulus lies in \([593,629]\);
 - the minimum selected modulus is at most 219.
 
@@ -83,7 +83,7 @@ Here \(L_j\) is the sum of the four largest per-modulus row-price maxima in
 the low band; \(T_{j,\epsilon}\) is the sum of maxima on mandatory moduli and
 positive-part tariffs on optional moduli.
 
-For a proposed selected row, the appropriate capacity term is replaced by
+The MIN and MAX bounds give \(923767\le10000H\le949561\); the integer rounding to \(H\in\{93,94\}\) is checked in \`sims/ThreeBandDualCuts95.lean\`. For a proposed selected row, the appropriate capacity term is replaced by
 its exact point-price sum: in the low band, replace one of the four low maxima
 and retain the three or four best alternatives; in the forced middle band,
 replace that modulus's maximum; in the optional band, replace its positive
