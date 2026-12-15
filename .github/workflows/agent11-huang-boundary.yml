@@ -1,0 +1,21 @@
+name: Agent11 exact boundary covariance and full marks
+on:
+  push:
+    branches: [ci/agent11]
+    paths:
+      - 'problems/huang-nearest-predecessor-degree-tail/sims/boundary_variance_agent11.py'
+      - 'problems/huang-nearest-predecessor-degree-tail/sims/full_marks_agent11.py'
+      - '.github/workflows/agent11-huang-boundary.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/huang-nearest-predecessor-degree-tail/sims/boundary_variance_agent11.py
+            /problems/huang-nearest-predecessor-degree-tail/sims/full_marks_agent11.py
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/huang-nearest-predecessor-degree-tail/sims/full_marks_agent11.py
+      - run: python3 problems/huang-nearest-predecessor-degree-tail/sims/boundary_variance_agent11.py
