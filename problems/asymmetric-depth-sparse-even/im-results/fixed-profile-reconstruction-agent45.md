@@ -18,9 +18,9 @@ For a fixed F, start with bidomains L=R equal to the nontrivial signature classe
 
 Executable [fixed-profile-agent45.cpp](../sims/fixed-profile-agent45.cpp), graph input [agent45-srg50-1.dat](../sims/agent45-srg50-1.dat). Input checks include graph symmetry, degree 21, SRG pair parameters, mask cardinality 24; output validates any found witness and returns nonzero. No search limit or randomized pruning. Source blob 33e0329de0a72096b4128b627a03089ae7c9fdfd, SHA-256 8d08435e3ae788fb41faf6a708d79869ca974c55bb953961b9038255fd3bfa53.
 
-## Local results as of 07:41 UTC
+## Complete local results (finished 08:08 UTC)
 
-All the following runs terminated with PASS using that exact source and input. Counts for f=6..9 are the capacity-qualified closed sets actually visited at that depth; the pruning certificate is the proof above, not an assertion that all closed sets were enumerated. For f=2..5 examined counts are all subsets and qualified counts require closure and capacity.
+All the following runs terminated with PASS using that exact source and input. Counts for f=6..9 are the capacity-qualified closed sets actually visited at that depth; the pruning certificate is the proof above, not an assertion that all closed sets were enumerated. For f=0..5 examined counts are all subsets and qualified counts require closure and capacity.
 
 | f | examined | qualified | exact search nodes |
 |---:|---:|---:|---:|
@@ -33,9 +33,11 @@ All the following runs terminated with PASS using that exact source and input. C
 | 4 | 230,300 | 230,296 | 45,188,958 |
 | 3 | 19,600 | 19,600 | 88,308,496 |
 | 2 | 1,225 | 1,225 | 290,241,136 |
+| 1 | 50 | 50 | 1,237,698,016 |
+| 0 | 1 | 1 | 4,769,331,587 |
 
 For the large stratum the cardinality -> (number of intersections, maximum endpoint union) histogram is 10:(2498138,14), 11:(616984,12), 12:(318898,10), 13:(68371,8), 14:(89349,8), 15:(10155,6), 16:(11461,6), 17:(446,4), 18:(545,4), 19:(8,4), 20:(13,4), 24:(1225,2). All others are empty. In particular f+|W(F)|<=26.
 
-Reproduction: compile with g++ -std=c++17 -O3 fixed-profile-agent45.cpp -o fixed-profile; run the binary followed by the graph filename and one of "large", "cbo f" (f=6,7,8,9), or "direct f 0 50 seed" (f=0..5, seed=1 for f<=3 and 0 otherwise). For the f=0,1 strata the alternate local search was still running at this checkpoint. The original complete 1,225-seed search is separate and already author-level PASS; do not infer completion of this new alternative from it.
+Reproduction: compile with g++ -std=c++17 -O3 fixed-profile-agent45.cpp -o fixed-profile; run the binary followed by the graph filename and one of "large", "cbo f" (f=6,7,8,9), or "direct f 0 50 seed" (f=0..5, seed=1 for f<=3 and 0 otherwise). All strata returned PASS, including f=1 (554.33 s wall) and f=0 (2095.13 s wall). In total 6,477,212,673 exact moved-map search nodes, plus the closure-generation and capacity tests. This establishes rank <27 by the alternative exhaustive decomposition. The original complete 1,225-seed search is separate and author-level PASS. Neither constitutes an independent nonauthor review.
 
 The push-triggered CI for all strata is [run 49489221654](https://github.com/FlareZ123/sniper/actions/runs/49489221654) at immutable head 1e7f47fae41d2d6b1cff2cad76a794c69aae0cff, source and workflow committed on ci/agent45. Queued at last inspection. Two nonauthor reviews and source/priority clearance remain pending for the finite Q2 original.
