@@ -1,0 +1,21 @@
+name: Agent146 six-rigid support census
+on:
+  push:
+    branches: [ci/agent146]
+    paths:
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/SixRigid17Agent146.cpp'
+      - '.github/workflows/agent146-six-rigid.yml'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/sun-rank-two-lifted-zero-sums/sims/SixRigid17Agent146.cpp
+          sparse-checkout-cone-mode: false
+      - run: |
+          g++ -std=c++17 -O3 problems/sun-rank-two-lifted-zero-sums/sims/SixRigid17Agent146.cpp -o /tmp/sixrigid17
+          /tmp/sixrigid17
