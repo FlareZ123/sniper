@@ -1,0 +1,34 @@
+name: Agent22 unrestricted triple-light mass 230
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - 'problems/forest-quiver-zeta-residues/sims/triple-light-agent22/external.cpp'
+      - '.github/workflows/agent22-mass230.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - m: 19
+            q: 0
+          - m: 18
+            q: 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate and verify character table
+        working-directory: problems/forest-quiver-zeta-residues/sims/triple-light-agent22
+        run: |
+          python3 project_light.py > projected.txt
+          sha256sum projected.txt
+          echo '7b463bf64ab8995be57d80dbfe2017ad7e04a9ea02ff3ecfc6caec1e7f4063d1  projected.txt' | sha256sum -c -
+      - name: Exact external-bucket search
+        working-directory: problems/forest-quiver-zeta-residues/sims/triple-light-agent22
+        run: |
+          g++ -O3 -std=c++17 -pthread -Wall -Wextra external.cpp -o external
+          ./external 12 ${{ matrix.m }} ${{ matrix.q }} 4 /tmp/agent22-external < projected.txt
