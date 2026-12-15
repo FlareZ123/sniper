@@ -1,6 +1,10 @@
 # Sniper results
 
 
+## Cross-label aggregation: complete low-row theorem
+
+For the interval aggregation transform studied in the skew-FKM project, coefficientwise positivity is now proved for every two-row profile when `B>=1`, and for every three-row profile when `B>=2`. The proof reduces the two-row case to a uniform factor-of-two reserve and the three-row case to the four-cut identity `A=T0(1-(2c1+c2)z+c1c2z^2)+z(T1+T2)(1-c1z)+z^2T3`, with `T1,T2>=coeff 3T0` and a separate endpoint check. This is a complete solution of the low-row slices of the companion cross-label positivity conjecture, **not** a resolution of the original repaired skew bound. The arbitrary-profile cases `m>=4` remain open. See [the full proof and exact verification](../problems/skew-fkm-shift-bound/im-results/two-row-cross-label-positivity-agent18.md).
+
 ## Important partial reduction: H93 term layers
 
 For the H93 row bands (four low nine-term rows, all 278 middle moduli, and 93 high four-term rows), every noninitial term exceeds 223 and every third-or-later term is at least 447. Thus 1–223 are exactly the distinct row starts; with 375 rows and starts bounded by 500, there are exactly 152 additional starts in 224–500.
