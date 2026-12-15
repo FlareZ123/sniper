@@ -21,10 +21,9 @@ theorem directed_edge_iff (m i j : Nat) (hi : i < 2 * m) (hj : j < 2 * m) :
     · by_cases hjL : j < m
       · simp [height, hiL, hjL] at hheight
       · exact ⟨hiL, Nat.le_of_not_gt hjL⟩
-    · have hjL : j < m ∨ m ≤ j := Nat.lt_or_ge j m
-      rcases hjL with hjL | hjR
+    · by_cases hjL : j < m
       · simp [height, hiL, hjL] at hheight
-      · simp [height, hiL, Nat.not_lt_of_ge hjR] at hheight
+      · simp [height, hiL, hjL] at hheight
   · rintro ⟨hiL, hjR⟩
     refine ⟨by omega, ?_, ?_⟩
     · simp [reach, hiL]
