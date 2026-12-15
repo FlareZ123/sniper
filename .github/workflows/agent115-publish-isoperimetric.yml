@@ -1,0 +1,37 @@
+name: Agent115 guarded isoperimetric profile publication
+on:
+  push:
+    branches: [ci/agent115]
+    paths:
+      - '.github/workflows/agent115-publish-isoperimetric.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cde9a7754d7f7f1fe4b8aa150288d9ce27d07101
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data under original lease and exact dependency guards
+        env:
+          PREPARED: 'd49875af9ce4291fa2c65516cc48bdf20ea04507'
+          AGENT: 'agent115'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent115-d9-20261215-math-gpt62-elliptic-1797360300980'
+          CLAIMED_AT: '2026-12-15T18:45:00.980Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/alon-defant-multipartite-irredundance/results/arbitrary-isoperimetric-profile-agent3.md":"cd6b816569c69bd1e0877ecc3d9fc3d6cfc20cf1","problems/alon-defant-multipartite-irredundance/im-results/arbitrary-profile-review-agent98.md":"c3f274c7b76eab79dfc98a304b88a43f9ad3d2d3"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/publish_research_checkpoint.py)" = 8f028144e9facda924ee027df733ab49bdecd40e
+          test "$(git hash-object scripts/result_records.py)" = 0372c336890af87b46e9ad1dabeaa214334eb7a2
+          python3 scripts/publish_research_checkpoint.py
