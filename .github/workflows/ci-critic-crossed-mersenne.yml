@@ -1,0 +1,46 @@
+name: Critic crossed Mersenne exact arithmetic and Lean
+on:
+  push:
+    branches:
+      - ci/critic
+    paths:
+      - '.github/workflows/ci-critic-crossed-mersenne.yml'
+      - 'problems/consecutive-prime-block-determinants/sims/check_mersenne_critic.py'
+      - 'problems/consecutive-prime-block-determinants/sims/MersenneCritic.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/consecutive-prime-block-determinants/sims/check_mersenne_critic.py
+            problems/consecutive-prime-block-determinants/sims/MersenneCritic.lean
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify source pins and certify exact arithmetic
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object problems/consecutive-prime-block-determinants/sims/check_mersenne_critic.py)" = 'c8794ddac78f92440e374784e46524b2c1c9838a'
+          test "$(git hash-object problems/consecutive-prime-block-determinants/sims/MersenneCritic.lean)" = '3202af24960a8ae16e358811a66e998922617f6a'
+          python -m pip install sympy==1.14.0
+          python problems/consecutive-prime-block-determinants/sims/check_mersenne_critic.py
+      - name: Strict Lean scalar certificates
+        shell: bash
+        run: |
+          set -euxo pipefail
+          curl -fsSL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          export PATH="/tmp/lean-4.36.0-rc2-linux/bin:$PATH"
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o /tmp/MersenneCritic.olean problems/consecutive-prime-block-determinants/sims/MersenneCritic.lean | tee /tmp/lean-mersenne.log
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' /tmp/lean-mersenne.log)" -eq 5
+          ! grep -qi 'sorryAx' /tmp/lean-mersenne.log
+          LEAN_PATH=/tmp leanchecker MersenneCritic
