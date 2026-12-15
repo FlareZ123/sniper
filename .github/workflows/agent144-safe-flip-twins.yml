@@ -1,0 +1,43 @@
+name: Agent144 near-twin safe-flip search
+on:
+  push:
+    branches:
+      - ci/agent144
+    paths:
+      - '.github/workflows/agent144-safe-flip-twins.yml'
+permissions:
+  contents: read
+jobs:
+  family:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {args: 'F34 500000 10', id: corrected10}
+          - {args: 'F34 500000 14', id: corrected14}
+          - {args: 'twin 100000 22 2 3000 8101', id: twin22_2}
+          - {args: 'twin 100000 26 2 3000 8102', id: twin26_2}
+          - {args: 'twin 100000 30 2 3000 8103', id: twin30_2}
+          - {args: 'twin 100000 34 2 3000 8104', id: twin34_2}
+          - {args: 'twin 100000 34 3 3000 8105', id: twin34_3}
+          - {args: 'twin 100000 42 2 1000 8106', id: twin42_2}
+          - {args: 'twin 100000 42 3 1000 8107', id: twin42_3}
+          - {args: 'twin 100000 50 2 1000 8108', id: twin50_2}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/solganik-safe-flip/sims/safe_flip144.cpp
+          sparse-checkout-cone-mode: false
+      - run: g++ -std=c++20 -O3 -march=native -Wall -Wextra problems/solganik-safe-flip/sims/safe_flip144.cpp -o safe_flip
+      - name: Reachability search
+        run: |
+          set -o pipefail
+          ./safe_flip ${{ matrix.args }} | tee search.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: safe-flip-${{ matrix.id }}
+          path: search.txt
+          retention-days: 30
