@@ -1,0 +1,40 @@
+name: Agent 33 IRDCS H93 rounding experiment
+
+on:
+  push:
+    branches:
+      - ci/agent33
+
+jobs:
+  h93-rounding:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the tested revision
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install numerical dependencies
+        run: python -m pip install --upgrade pip numpy scipy
+
+      - name: Compile the experiment
+        run: python -m py_compile problems/irdcs-three-hit/sims/four_nine_rounding_agent33.py
+
+      - name: Verify the fractional certificate and search rounded covers
+        run: >-
+          python problems/irdcs-three-hit/sims/four_nine_rounding_agent33.py
+          --seeds 24
+          --iterations 250000
+          --coordinate-passes 4
+
+      - name: Preserve an exact cover candidate if found
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: h93-cover-candidate
+          path: h93_cover_agent33.csv
+          if-no-files-found: ignore
