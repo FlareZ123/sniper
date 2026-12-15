@@ -28,5 +28,5 @@ jobs:
           REPLAY_INDEXES: '["problems/README.md"]'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
           READ_DEPENDENCIES: '{"problems/integer-lattice-sum-polynomial/im-results/residue-minima-rank45-agent83.md":"48deac339d23eabb4397e5ccf6530eb6d7a97aca","problems/integer-lattice-sum-polynomial/im-results/rank6_three_phase_agent115.md":"b761a6d457ab21f0f9222d0a8af2cb09b2c9ece3","problems/integer-lattice-sum-polynomial/im-results/indicator-rplus2-agent83.md":"240ea5addc9479adc0c8a9258a7e68977a92b9f6"}'
-          PROMOTION_REPLAY: 'false'
+          PROMOTION_REPLAY: 'null'
         run: python3 scripts/publish_research_checkpoint.py
