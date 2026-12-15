@@ -60,3 +60,40 @@ for s in range(8):
         if k0 in (0,e) and s:assert candidates==[0,e]
         if s:assert all(e-k in candidates for k in candidates)
 print('PASS: tangent polynomial, modulo-5 torsion obstruction, 64 signed image counts, 200 product groups, power-of-two locking counts')
+
+# Test both reference sign branches on explicitly generated odd arguments.
+from fractions import Fraction
+def val(n,p):
+    n=abs(n)
+    if n==0:return 10000
+    k=0
+    while n%p==0:n//=p;k+=1
+    return k
+def modrat(x,p):
+    assert x.denominator%p
+    return x.numerator*pow(x.denominator,-1,p)%p
+rng=Random(5507)
+counts=[0,0,0,0]
+for p,side in [(41,0),(31,1)]:
+    root=next(i for i in range(1,p) if i*i%p==5)
+    for branch in range(2):
+        for _ in range(1000):
+            if side==0: xr,yr=root,(-root if branch==0 else root)%p
+            else: xr,yr=(0,root) if branch==0 else (root,0)
+            x=xr+p*rng.randrange(2,500);y=yr+p*rng.randrange(2,500)
+            x+=p*(x%2==0);y+=p*(y%2==0)
+            if x==y:continue
+            U=x*x-5;V=y*y-5;A=x*x+y*y-5;P=x*y
+            if side==0:
+                m=min(val(U,p),val(V,p));e=val(U*U+V*V,p)
+                if not (0<2*m<e):continue
+                X=Fraction(x*U+y*V,U-V)**2
+                assert modrat(X,p)==(5 if branch==0 else -5)%p
+            else:
+                m=min(val(A,p),val(P,p));e=val(A*A-2*P*P,p)
+                if not (0<2*m<e):continue
+                X=Fraction(U,y)**2
+                assert modrat(X,p)==(5 if branch==0 else 10)%p
+            counts[2*side+branch]+=1
+assert all(counts)
+print('PASS: noncentral reference sign congruences (G+,G-,H+,H-):',counts)
