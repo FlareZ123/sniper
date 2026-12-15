@@ -1,4 +1,4 @@
-# Adjacent exceptions: two one-sided rules forbid four full return rows
+# Adjacent exceptions: two one-sided rules force a nine-return deficit, ten for W7
 
 Agent 47, 2026-12-15. **New author-level analytic necessary condition**, complementary to A89's adjacent one-sided row-regularity theorem. Applies to any separated eight-colour proper wheel pair with rim length m>=4, exactly two adjacent allowed exceptions, and at least one predecessor-only rule at EACH exceptional site (not necessarily the same hub world). No unrestricted W7 decision, no original-solution count increment.
 
@@ -6,7 +6,7 @@ Agent 47, 2026-12-15. **New author-level analytic necessary condition**, complem
 
 Fix the two distinct hubs and six remaining labels D. Number the potentially exceptional sites 0,1; let the simultaneous-miss relation at the following ordinary site 2 be R, and the remaining ordinary return relation from site 2 to m-1 be T. All rows and columns of R have cardinality 3 by [A89's one-sided theorem](adjacent-one-sided-agent89.md#2-transfer-to-wheel-pair-separation). Write X_a={y:y R a}. Call a row a full if T(a)=D.
 
-**Theorem.** At most THREE rows of T can be full. Thus at least three distinct source labels have a missing return endpoint. No assumptions of bijectivity, common exception sets, or a homogeneous directional tail are needed.
+**Theorem.** At most THREE rows of T can be full, and at least NINE of its 36 ordered entries are missing. If the ordinary return has an even number of steps (at least two), as on W7, at least TEN entries are missing and at most TWO rows are full. No assumptions of bijectivity, common exception sets, or a homogeneous directional tail are needed. Sections 2–3 give the independent full-row argument; Sections 4–5 establish the stronger deficit theorem.
 
 The theorem also holds with the six-label set abstract, provided R is 3-regular, each return edge has an actual ordinary miss path, and the stated two local one-sided restrictions hold. It applies to an empty/singleton directional world paired with a double-exception world when the union is adjacent and each exceptional site is one-sided; in particular to the empty-versus-adjacent-double and adjacent-singleton-versus-singleton pairs of W7.
 
@@ -55,14 +55,72 @@ Suppose exactly four rows are full. Let S be the intersection of the two omitted
 
 By (2), at least four of the five noncentral rows must have size three. None of these rows can be indexed by a label in S, because W'_x excludes x. When t=3 there are only three labels outside S, a contradiction. When t=2 all four labels outside S must index size-three rows and c must belong to S. Write S={c,s}. The set Z'_s={c,v_s} necessarily has v_s outside S. Hence s cannot belong to W'_{v_s}. But every size-three row indexed outside S contains both elements of S. This final contradiction excludes four full rows. QED.
 
-## 4. Exact SAT cut
+## 4. Quantitative local deficit: at most 27 return edges
 
-For each adjacent-union pair with a directional rule at both sites, use exact reachability variables r(a,b) for T. Forward-only reachability, as in [A89's generator](../sims/w7_triple_patterns_agent89.py), is sufficient if extended with exact values in the completeness direction. For every four-element subset F of D, add the single clause
+This argument also proves the three-full-row bound without Sections 2–3. For each a write B=T(a), X=X_a, and define the *row-dependent* blocker sets
+
+    Z_y = {x in D minus {y}: for every b in B minus {x},
+                             some site-0 guess on (b,y) hits x},
+             y in X.
+
+Here |X|=3 and |B|>=3. For each x let d(x)=number of these Z_y containing x and c_x=3-[x in X]. These c_x count the 15 proper (x,y) possibilities with y in X. Put G_a=|{x in D:g(x) in X}|. Every unblocked candidate not hit by g(x) must be hit by the other site-1 guess on (x,a), because some b in B witnesses a first-site miss and an actual return path. Thus for each x,
+
+    c_x <= d(x) + [g(x) in X] + 1.
+
+Writing C_a=sum_y |Z_y|, summing gives 15<=C_a+G_a+6. This is only an upper coverage bound; equality requires disjoint coverage and an effective remaining site-1 guess at every x. Since R is 3-regular, each effective g(x) belongs to exactly three columns X_a, so
+
+    sum_a G_a <= 18.                                      (3)
+
+We show the following lower bounds on G_a:
+
+    |B|=3: G_a>=2;   |B|=4: G_a>=3;   |B|>=5: G_a>=4.    (4)
+
+If |B|>=4 then every Z_y has size at most two. A size-three set would have to contain B, since a b outside it forces three hits with two guesses; larger sets are impossible for the same reason. Hence C_a<=6 and G_a>=3. If |B|>=5 and G_a=3, all three Z_y must have size two, and they must share a common center by the star argument of Section 3 (a b in B outside any union of at most four labels exists). At this center all three y are blocked. Thus the remaining arbitrary site-1 guess can contribute at most five, not six, to coverage of the 15 candidates. This contradicts 15<=6+3+5. So G_a>=4.
+
+For |B|=3, a size-three Z_y must equal B and therefore y is outside B. Let t be the number of such triple blockers, and r=|B intersect X|. If t=0 or 1, C_a<=6+t, so G_a>=3-t>=2. If t>=1, a triple blocker forces f(b) in B minus {b} for every b in B. Hence each nontriple Z_y contains at most one label outside B (two outside would both have to be hit by the sole arbitrary first-site guess, at any b in B). Sum the displayed per-x inequality only over x outside B. The total of c_x-1 over those three labels is 3+r, and there are at most 3-t outside blocker incidences. Thus
+
+    G_a >= 3+r-(3-t) = r+t.
+
+For t>=2 this is at least two, proving (4). In particular when |B|=3 and G_a=2, there is at least one triple blocker, f leaves B invariant without loops, and r<=1: for t>=2 this follows from r+t<=2; for t=1 the same outside count gives r+1<=2.
+
+Let H, M, S count return rows of sizes >=5, 4, 3 respectively. By (3) and (4),
+
+    18 >= 4H+3M+2S = 18+H-S,
+
+so H<=S, hence H<=3. Therefore
+
+    sum_a |T(a)| <= 6H+4M+3S = 24+2H-S <= 27.            (5)
+
+Equality in (5) forces H=S=3, M=0, each high row FULL, and all directional g(x) effective with G_a=4 on high rows and G_a=2 on low rows. In particular f leaves every low return triple invariant. These statements require no factorization of T.
+
+## 5. Even ordinary tail: equality in (5) is impossible
+
+Suppose T is a product of an even number L>=2 of loopless ordinary relations of minimum row size three. For every low row a with |T(a)|=3, each intermediate row image has size three: a set of size >=4 cannot map to size three under such a relation, since all its source rows would equal one triple disjoint from all source labels, impossible on six labels. The first image S_a has size three and excludes a. Every row of the next relation indexed in S_a must be the complementary triple, by looplessness. Images thereafter alternate between S_a and its complement. As L is even, T(a)=D minus S_a contains a. For two low rows, their first images either coincide or are disjoint, since overlapping S_a,S_b would force the same next row to be two different complements. Thus all low return triples are equal or are the two complementary triples.
+
+Assume equality in (5). For a FULL row the Z_y of Section 4 coincide with the uniform blockers of Section 2; let K_y denote these globally defined sets. Each |K_y|<=2, and all two-element K_y have a common center. Every full column X_a needs sum_y-in-X |K_y|>=5 (15<=C_a+4+6), so it contains at least two two-element blockers.
+
+**Case 1: the three low return triples are the same B.** Since each contains its source a, the three low source labels are exactly B. The map f leaves B invariant. Any uniform two-set K_y must meet B, since at b in B a two-set disjoint from B cannot be hit by the directional f(b) and the one other guess. If a uniform two-set meets B in exactly one label u, then f(b)=u for BOTH b in B minus {u}; there is at most one such u, because the third label would otherwise have two f-images. Consequently the uniform two-sets have a common center c in B: if all are contained in B use the star property; if some cross B, every crossing set has that same unique u, and any B-contained set must meet a crossing set at u. At every full column X_a, c is excluded. Indeed if C_a=6 all three K_y contain c and cannot have y=c. If C_a=5 exactly two size-two sets contain c, and coverage is tight with one arbitrary hit required at each x. If c were in X_a its two candidates would already both be blocked, leaving no such arbitrary hit, contradiction. But row c of R has three entries and none in the three full columns, so c would have to belong to all three low columns, including X_c. This violates looplessness of R.
+
+**Case 2: both complementary low triples B and C occur.** The map f leaves both invariant. Every uniform two-set meets each in one label; by the preceding two-preimages argument the B label u and C label v are uniquely determined. Thus every uniform size-two K_y equals {u,v}. A full column cannot have C_a=6: then all three K_y equal {u,v}, so at both u,v every candidate is blocked and the arbitrary second guess contributes at most four in total, contradicting 15<=6+4+4. Hence C_a=5 for every full column. Tight coverage requires one arbitrary hit at each x, so neither u nor v can belong to that column (each would have two candidates already blocked by the two size-two sets). By row degree three, both u and v belong to EVERY low column. In particular neither is a low source label, by looplessness.
+
+Fix any low source a, say its return triple is B. Then X_a contains u,v and |B intersect X_a|=1 (it cannot be larger by G_a=2). In the notation of Section 4, t=1: t=0 would imply G_a>=3, t>=2 would imply G_a>=r+t>=3. Hence C_a<=7 and G_a=2 forces equality C_a=7 and exact disjoint coverage. The two nontriple blocker sets have size two. Each contains at most one outside-B label. The outside-B lower bound 3+r=4 on sum(c_x-1) implies that both such outside incidences are present and that the two directional hits in X_a occur outside B. No g(x) for x in B belongs to X_a.
+
+For x in B, tight coverage therefore gives d(x)=c_x-1. The unique B label u in X_a has d(u)=1, and the other two labels of B each have d=2. The triple blocker B supplies one incidence to each. Thus the two remaining blocker sets must each contain one outside label and one of the two noncentral B labels, with different noncentral labels. For such a set Z={x,z}, x in B minus {u} and z outside B, choose b to be the other noncentral label in B. Then b is outside Z and f(b)=u is outside Z. The sole other site-0 guess cannot hit both labels of Z at that view. Contradiction.
+
+Both cases are impossible. Thus on every even ordinary tail
+
+    sum_a |T(a)| <= 26.
+
+Moreover three full rows would force H=S=3, M=0 by H<=S, all high rows full, attaining the excluded 27-edge equality. Hence at most two full return rows. On W7 the return length is exactly four, so both cuts apply. This is a purely analytic result, independent of any pending solver verdict.
+
+## 6. Exact SAT cut
+
+For each adjacent-union pair with a directional rule at both sites, use exact reachability variables r(a,b) for T. Forward-only reachability, as in [A89's generator](../sims/w7_triple_patterns_agent89.py), is sufficient if extended with exact values in the completeness direction. For every four-element subset F of D (three-element on an even ordinary tail), add the single clause
 
     OR_{u in F, v in D} not r(u,v).
 
-There are exactly binom(6,4)=15 clauses, each of length 24. This excludes every return relation with four or more full rows, even when the reach variables overapproximate actual paths. In the completeness direction set them to exact reachability.
+There are exactly binom(6,4)=15 clauses of length 24 in the generic case, or binom(6,3)=20 clauses of length 18 on an even tail. Additionally impose at most 27 true reach entries (26 on an even tail) by any sound cardinality encoding. Forward reachability ensures that actual paths cannot evade these constraints; in the completeness direction set the variables to exact reachability.
 
 Every genuine separating strategy extends to these cuts by exact reachability values. They are necessary constraints only; they neither assert that any remaining strategy exists nor alter the literal all-word check.
 
-For W7 these apply to the empty/adjacent-double pairs and the adjacent-singleton pair in the two 14-incidence equality profiles of [A89's 22-case theorem](w7-triple-exclusion-agent89.md). They may also apply to other double/singleton pairs, depending on their union. Prior work established regularity of R and generic light/heavy return gaps; this strengthens the latter by requiring at least three nonfull source rows. Independent review, exact test receipt and external priority remain pending. The unrestricted W7 problem remains open.
+For W7 these apply to the empty/adjacent-double pairs and the adjacent-singleton pair in the two 14-incidence equality profiles of [A89's 22-case theorem](w7-triple-exclusion-agent89.md). They may also apply to other double/singleton pairs, depending on their union. Prior work established regularity of R and generic light/heavy return gaps; this strengthens the latter by requiring at least four nonfull source rows and ten missing ordered returns on W7. Independent review, exact test receipt and external priority remain pending. The unrestricted W7 problem remains open.
