@@ -18,6 +18,20 @@ theorem quadraticCoeff_divisible : (9 * 191 : Int) % 3 = 0 := by omega
 theorem cubicCoeff_divisible : (3 * 30251 : Int) % 3 = 0 := by omega
 
 theorem primitiveHarmonicSquare : (0 + 1 + 0 : Int) % 3 = 1 := by omega
-theorem primitiveHarmonicSquareSum : (1 + 0 + 0 : Int) % 3 = 1 := by omega
+theorem primitiveHarmonicKSum : (0 + 1 + 2 : Int) % 3 = 0 := by omega
+
+#print axioms Franel3adic144.blockCoeff0
+#print axioms Franel3adic144.blockCoeff1
+#print axioms Franel3adic144.blockCoeff2
+#print axioms Franel3adic144.blockCoeff3
+#print axioms Franel3adic144.blockCoeff1_factor
+#print axioms Franel3adic144.blockCoeff2_factor
+#print axioms Franel3adic144.blockCoeff3_factor
+#print axioms Franel3adic144.linearResidue_num
+#print axioms Franel3adic144.linearResidue_den
+#print axioms Franel3adic144.quadraticCoeff_divisible
+#print axioms Franel3adic144.cubicCoeff_divisible
+#print axioms Franel3adic144.primitiveHarmonicSquare
+#print axioms Franel3adic144.primitiveHarmonicKSum
 
 end Franel3adic144
