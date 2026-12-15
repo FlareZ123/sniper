@@ -177,6 +177,41 @@ def endpoint_trace_formula(d, m):
             + A3/(a*a)*(-e + 2*a*b*c - b*b*g - c*c*h)
             - g*h*(rg+rh))
 
+
+def direct_endpoint_trace(d, m):
+    """Independent trace(M^-1 M') from the literal four-row product matrix."""
+    t0 = -m - 1
+    shifts = (2*d, d, d, 0)
+    matrix = []
+    derivative = []
+    for i in range(4):
+        row = []
+        drow = []
+        for j in range(4):
+            lo = i - j
+            hi = m + shifts[i] - shifts[j] - 1
+            factors = [t0 + k for k in range(lo, hi + 1)]
+            denominator = factorial(hi - lo + 1)
+            value = sp.prod(factors) / denominator
+            deriv = sum((sp.prod(factors[:r] + factors[r+1:])
+                         for r in range(len(factors))), sp.Integer(0)) / denominator
+            row.append(value)
+            drow.append(deriv)
+        matrix.append(row)
+        derivative.append(drow)
+    M = sp.Matrix(matrix)
+    Mp = sp.Matrix(derivative)
+    return sp.factor((M.inv() * Mp).trace())
+
+
+def check_endpoint_trace_formula():
+    cases = ((2, 8), (3, 12), (4, 20), (5, 30), (6, 45), (9, 145))
+    for d, m in cases:
+        closed = endpoint_trace_formula(d, m)
+        exact = direct_endpoint_trace(d, m)
+        assert sp.Rational(closed.numerator, closed.denominator) == exact, (d, m)
+    print("Closed endpoint trace versus literal determinant derivative: PASS (6 parameter pairs)")
+
 def check_endpoint_coefficient_ratio():
     d, m, N = 9, 145, 580
     bad_by_cap = {}
@@ -241,5 +276,6 @@ def check_derivative_cone():
 
 if __name__ == "__main__":
     check_word_identity()
+    check_endpoint_trace_formula()
     check_endpoint_coefficient_ratio()
     check_derivative_cone()
