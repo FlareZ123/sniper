@@ -56,6 +56,7 @@ def distinct_prime_factors(n):
 def norm_census():
     values = Counter()
     prime_power_parity = Counter()
+    prime_power_counts = Counter()
     seen = {}
     for v in range(1, isqrt(NORM // 7) + 1, 2):
         vv = v*v
@@ -77,13 +78,15 @@ def norm_census():
             assert (h % 2 == 1) == (omega == 1), (m, h, omega)
             if omega == 1:
                 prime_power_parity[e] += 1
+                prime_power_counts[e] += 1
     cumulative = tuple(values[e] % 2 for e in SECTORS)
     pp = tuple(prime_power_parity[e] % 2 for e in SECTORS)
-    return len(seen), sum(values.values()), cumulative, pp, seen
+    counts = tuple(prime_power_counts[e] for e in SECTORS)
+    return len(seen), sum(values.values()), cumulative, pp, counts, seen
 
 
 def main():
-    rows, class_total, cumulative, prime_power, seen = norm_census()
+    rows, class_total, cumulative, prime_power, prime_power_counts, seen = norm_census()
     exact = tuple((x + d) % 2 for x, d in zip(cumulative, DELTA))
     exact_prime_power = tuple((x + d) % 2 for x, d in zip(prime_power, DELTA))
     print("t=17 norm rows:", rows)
@@ -91,6 +94,7 @@ def main():
     print("U_e(17) parity:", cumulative)
     print("U_e(1) parity:", DELTA)
     print("exact-order parity R_e(17):", exact)
+    print("cumulative omega(m)=1 sector counts:", prime_power_counts)
     print("cumulative omega(m)=1 parity:", prime_power)
     print("exact-order omega(m)=1 parity:", exact_prime_power)
     assert rows == 381
