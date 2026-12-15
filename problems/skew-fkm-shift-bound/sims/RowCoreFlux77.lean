@@ -48,3 +48,29 @@ theorem double_lower_repairs_positive_residue (k : Int) :
   omega
 
 end RowCoreFlux77
+
+
+namespace RowCoreFlux77
+
+def edgeU (c K k : Int) := c*(K-k-1)+(2*K-c)*(k+1)
+def edgeV (c K k : Int) := c*(K-k)+(2*K-c)*k
+
+/-- The generic edge middle coefficient after clearing its positive denominator. -/
+theorem generic_edge_middle (c K k : Int) :
+    edgeU c K k + edgeV c K k - 2*c*K = 2*(K-c)*(2*k+1) := by
+  simp [edgeU, edgeV, Int.sub_eq_add_neg, Int.add_mul, Int.mul_add, Int.mul_neg]
+  grind
+
+/-- Exceptional K=c-1: the first edge transfer contributes exactly one. -/
+theorem exceptional_edge_u (c k : Int) :
+    edgeU c (c-1) k = c*(c-1)-2*(k+1) := by
+  simp [edgeU, Int.sub_eq_add_neg, Int.add_mul, Int.mul_add, Int.mul_neg]
+  grind
+
+/-- Exceptional K=c-1: the second edge transfer contributes exactly one. -/
+theorem exceptional_edge_v (c k : Int) :
+    edgeV c (c-1) k = c*(c-1)-2*k := by
+  simp [edgeV, Int.sub_eq_add_neg, Int.add_mul, Int.mul_add, Int.mul_neg]
+  grind
+
+end RowCoreFlux77

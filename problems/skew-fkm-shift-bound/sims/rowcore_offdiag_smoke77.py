@@ -1,6 +1,6 @@
-"""Exact off-diagonal stress tests for the arbitrary NW single-row-core certificate."""
+"""Exact off-diagonal stress tests and local-flux inequality sweeps."""
 import random
-from rowcorefull77 import certificate
+from rowcorefull77 import certificate, flux
 
 
 def cases():
@@ -20,13 +20,29 @@ def cases():
     return list(dict.fromkeys(fixed))
 
 
+def local_flux_sweep():
+    cases = 0
+    coefficients = 0
+    for c in range(33, 101):
+        for s in range(33, c + 1):
+            caps = {max(c, s - 1)}
+            if c >= 34:
+                caps.add(c - 1)
+            for K in caps:
+                local = flux(c, s, K)
+                cases += 1
+                coefficients += sum(len(v) for v in local.values())
+    return cases, coefficients
+
+
 def main():
     selected = cases()
     terms = sum(certificate(r, s, b) for r, s, b in selected)
+    local_cases, local_coefficients = local_flux_sweep()
     print(
-        f"PASS {len(selected)} fixed/seeded off-diagonal and equal-core cases; "
-        f"{terms} exact sparse rational terms; "
-        f"{4 * len(selected)} independent conditional-count evaluations."
+        f"PASS {len(selected)} fixed/seeded global triples; "
+        f"{terms} sparse rational terms; {4 * len(selected)} conditional-count checks; "
+        f"{local_cases} local-flux parameter cases and {local_coefficients} exact coefficients."
     )
 
 
