@@ -116,6 +116,58 @@ def log_derivative_hierarchy(d, m, at, max_order):
                                derivatives[r - k] for k in range(1, r + 1)))
     return derivatives
 
+def poly_mul_int(a, b):
+    out = [0] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        if x:
+            for j, y in enumerate(b):
+                if y:
+                    out[i + j] += x * y
+    return out
+
+
+def endpoint_transform_of_determinant(d, m, C):
+    """Exact coefficients of (1+z)^(4m) Omega(-C-1+z/(1+z))."""
+    q = (2*d, d, d, 0)
+    matrix = []
+    for i in range(4):
+        row = []
+        for j in range(4):
+            lo, hi = i-j, m+q[i]-q[j]-1
+            p = [1]
+            for k in range(lo, hi+1):
+                p = poly_mul_int(p, [k-C-1, k-C])
+            row.append((p, factorial(hi-lo+1)))
+        matrix.append(row)
+    degree = 4*m
+    out = [Q(0)] * (degree+1)
+    for perm in permutations(range(4)):
+        inversions = sum(perm[i] > perm[j] for i in range(4) for j in range(i+1, 4))
+        p, den = [1], 1
+        for i, j in enumerate(perm):
+            entry, entry_den = matrix[i][j]
+            p = poly_mul_int(p, entry)
+            den *= entry_den
+        sign = -1 if inversions % 2 else 1
+        for k, value in enumerate(p):
+            out[k] += Q(sign*value, den)
+    assert len(out) == degree + 1
+    return out
+
+
+def check_endpoint_coefficient_ratio():
+    d, m, N = 9, 145, 580
+    bad_by_cap = {}
+    for C in (146, 147):
+        coeffs = endpoint_transform_of_determinant(d, m, C)
+        rho = Q(C, C+1)
+        bad = [k for k in range(N)
+               if (k+1)*coeffs[k+1] > (N-k)*rho*coeffs[k]]
+        bad_by_cap[C] = bad
+    assert bad_by_cap[146] == list(range(547, 580))
+    assert bad_by_cap[147] == []
+    print("endpoint coefficient-ratio cone: cap146 violates exactly k=547..579; cap147 passes all k")
+
 def check_derivative_cone():
     d, m, N = 9, 145, 580
     u = Q(21, 20)
@@ -140,4 +192,5 @@ def check_derivative_cone():
 
 if __name__ == "__main__":
     check_word_identity()
+    check_endpoint_coefficient_ratio()
     check_derivative_cone()
