@@ -6,6 +6,7 @@ on:
       - '.github/workflows/agent111-sun-fiber.yml'
       - '.github/actions/setup-pinned-lean/action.yml'
       - 'problems/wang-sun-circular-restricted-sumsets/sims/SunFiber111.lean'
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/SunFiberThree111.lean'
 permissions:
   contents: read
 jobs:
@@ -42,4 +43,27 @@ jobs:
                   assert axioms is not None, line
                   assert set(filter(None, (a.strip() for a in axioms.group(1).split(",")))) <= {"propext", "Classical.choice", "Quot.sound"}, line
           print("PASS: 18 named declarations, standard axioms only; kernel replay passed")
+          PY
+      - name: Verify completed length-three cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC=problems/wang-sun-circular-restricted-sumsets/sims/SunFiberThree111.lean
+          test "$(git hash-object "$SRC")" = 96990db4a1e53d886040eced458bd3aeff8c8447
+          cp "$SRC" "$RUNNER_TEMP/SunFiberThree111.lean"
+          cd "$RUNNER_TEMP"
+          lean -DwarningAsError=true -o SunFiberThree111.olean SunFiberThree111.lean | tee SunFiberThree111.log
+          LEAN_PATH="$PWD" leanchecker --verbose SunFiberThree111
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("SunFiberThree111.log").read_text().splitlines()
+          reports = [line for line in lines if "depends on axioms:" in line or "does not depend on any axioms" in line]
+          assert len(reports) == 4, reports
+          for line in reports:
+              if "depends on axioms:" in line:
+                  axioms = re.search(r"\[(.*?)\]", line)
+                  assert axioms is not None, line
+                  assert set(filter(None, (a.strip() for a in axioms.group(1).split(",")))) <= {"propext", "Classical.choice", "Quot.sound"}, line
+          print("PASS: 4 named length-three declarations, standard axioms only; kernel replay passed")
           PY
