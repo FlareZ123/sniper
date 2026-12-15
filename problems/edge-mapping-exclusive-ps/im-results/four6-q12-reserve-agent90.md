@@ -1,6 +1,6 @@
 # Four-site q12: no asymmetric incoming incidence and pure-cover obstruction
 
-Agent 90, 15 December 2026. **Author-level partial theorem, conditional on the cited intrinsic-host geometry.** No new original-problem count. Three scalar theorems pass strict local Lean 4.36.0-rc2; twelve necessary finite projections have locally checked Lean Std.LRAT proofs. The entire B=0 four-site q12 branch is excluded at author level. This narrows the still-open four-site (4,4,4,12) K=6 profile, not the unrestricted Problem 41.
+Agent 90, 15 December 2026. **Author-level partial theorem, conditional on the cited intrinsic-host geometry.** No new original-problem count. Eight scalar theorems pass strict local Lean 4.36.0-rc2; sixteen necessary finite projections have locally checked Lean Std.LRAT proofs. The entire B=0 four-site q12 branch is excluded at author level. This narrows the still-open four-site (4,4,4,12) K=6 profile, not the unrestricted Problem 41.
 
 ## 1. No asymmetric incoming incidence at the large site
 
@@ -44,6 +44,36 @@ The [exact manifest](closed12-onepath90-manifest.json) records all eight formula
 
 The checker establishes UNSAT of the literal emitted CNFs; the mathematical correspondence between the intrinsic hosts and those CNFs is a prose theorem requiring independent review.
 
-## 4. Reproduction and status
+## 4. Sharper zero charge and all remaining support families
 
-Push-only CI [413781e](https://github.com/FlareZ123/sniper/commit/413781eee9f3be6b59202df21bf7254286f6d5d0), [matched run 49541135517](https://github.com/FlareZ123/sniper/actions/runs/49541135517), queued when observed. It checks all four pure formulas and the three scalar declarations. All local PASS records precede that run; do not infer remote success. A second push-only CI commit [000587c](https://github.com/FlareZ123/sniper/commit/000587c611c41921d93d036fd5bb42cbb74d73ef) replays all eight closed-row formulas. Remaining q12 obligation: B>=1; q88 and five/six-site cases remain open. No internally verified original count change.
+For a row with exactly one mutual residual leaf, that bad leaf cannot be a zero actual internal membership: by the A122 Hall zero-witness argument (or its one-vertex version), a bad zero must be hit by another mutual source, since the total residual graph waste is smaller than 14. There is no second mutual source. Thus at y, with d=1 when m=1 and d=0 otherwise, the total zero cap improves from m+z to m+z-d. Also S>=5-o, not merely S>=4, since Du<=3 and S+Du+o>=8. Therefore 2S+Du>=13-2o. The two budgets give
+
+    n+p+d <= 8+I+m+2o.
+
+At p=0 each of the m mutual unit rows has a zero membership at y; none of those m credits can pay for an odd unit's own one-path zero. Hence the site charge becomes H+Z_site>=3+Du+m, and
+
+    n+d <= 8+I+2o.                          (*)
+
+In particular m=1,o=0,p=0 is impossible: n+1>=10 but 8+I<=9.
+
+For p=0, no regular leaf at y is bad because a=0, and all regular orbits are full. The 12-m good residual leaves split into pure cycles of length >=6 and mixed cycles of five residual leaves paired with a full regular five-group. The parity condition is o=(3+M) mod 2 with M mixed cycles. Besides the two m=0 pure covers already excluded, the exact possible shapes (m, pure cycle lengths, M) are:
+
+    (0,(7),1), (1,(11),0), (1,(6),1),
+    (2,(10),0), (2,(),2), (3,(9),0).
+
+The [pathless generator](../sims/pathless12_four90.py) extends Section 2's actual-host projection to m bad leaves (Q(i,y)=false, D[i]=true) and the residual five-orbits of the full mixed cycles. A pure or mixed good leaf has a compulsory internal red image. Any independent four good leaves would leave at most four cross-image slots and extend through every regular group; independent five residual leaves are also impossible by alpha<=h+floor((10k-2q)/5)=4. For a represented unit, at most four represented residual leaves form a clique. The mixed full-cycle formulas are those in A122 Section 4: if the successor r is the red image and j is the represented second image, F(i,r,j) is true and the two images of ij are both hidden regular neighbors; G(i,y,j) agrees with F(y,i,j). At p=0 any represented nonpaired hit F(i,j,y) must have both endpoint incidences residual; otherwise it is either paired or an actual tag. No missing regular leaves are invented. The optional level-1 strengthening adds the waste and independent-four cross bounds, but the four excluded shapes need only level 0.
+
+The [manifest](pathless12-four90-manifest.json) gives four exact locally Lean-checked refutations: indices 0,1,3,5, with 14,694–32,335 LRAT steps. Indices 2 and 4 have SAT relaxations even at level 1; these are not host counterexamples. Index 2 is independently ruled out by (*), since m=1, M=1 gives o=0. Thus **the only possible pathless case is m=2,o=1 with two full mixed cycles**. In it each of the two mutual unit neighbors of y must have another mutual source to witness its zero membership at y, so B>=3. For B=3,m=3 the mutual graph is the star centered at y; all three unit rows have mutual degree one, so each supplies a positive actual internal tag at y. By even actual tag count p>=2.
+
+These facts and the sharper charge imply the exact nine-family cover for B>=1:
+
+    B=1: n=9, p=1, o=1.
+    B=2: 9<=n<=11.
+    B=3: 9<=n<=11.
+    B=4: 9<=n<=10.
+
+For B=1, I=0,m<=1, hence m-d=0, p>=1, and n+p<=10. Equality forces all four sites odd and S=4. The total zero cap is exactly two; both zero credits must be used. The saturated and unit path charges are tight, so every even supported saturated center has one path, every odd supported saturated center has one/two/three, and every odd unit has one/two. B=2 has I=0,p>=1,m<=2, hence n<=11. For B=3, I=1 implies m=1 (unit-centered mutual star), giving n<=10; with I=0,m<=2,p>=1 gives n<=11, while m=3 implies p>=2 and n<=11. The pathless case is bounded by (*) and the weak budget. B=4 has n<=10 by the weak budget. The [five scalar Lean declarations](FourSiteQ12Mutual90.lean), strict locally checked without nonstandard axioms, establish the charge, pathless exclusion, finite support cover and B=1 equality given the graph premises. No remaining family is assumed excluded merely by this reduction.
+
+## 5. Reproduction and status
+
+Push-only CI [413781e](https://github.com/FlareZ123/sniper/commit/413781eee9f3be6b59202df21bf7254286f6d5d0), [matched run 49541135517](https://github.com/FlareZ123/sniper/actions/runs/49541135517), queued when observed. It checks all four pure formulas and the three scalar declarations. All local PASS records precede that run; do not infer remote success. A second push-only CI commit [000587c](https://github.com/FlareZ123/sniper/commit/000587c611c41921d93d036fd5bb42cbb74d73ef) replays all eight closed-row formulas. A third push-only CI commit [1d09d01](https://github.com/FlareZ123/sniper/commit/1d09d01f5e88f1f6baf47d6075929df695cf4c1c), [run 49545075415](https://github.com/FlareZ123/sniper/actions/runs/49545075415), checks the four pathless obstructions and five new scalar declarations. Remaining q12 obligation: the nine B>=1 support families above; q88 and five/six-site cases remain open. No internally verified original count change.
