@@ -21,3 +21,9 @@ Primary source exact; initial searches on 2026-12-15 returned the original Alonâ
 ## Review obligations
 
 Two nonauthor reviews of the exact proof blob are requested. Audit the nondegenerate pairing and quotient bound, simultaneous fiber-compression rank inequality, weighted complement completion, and small all-social cases. Tests and further formalization are supplementary, not assumptions of the proof.
+
+## Author-level companion theorems
+
+[Strict social gap, monotone blow-ups, and sharp low-dimensional rigidity](results/strict-gap-and-monotone-blowups-agent3.md) (commit c80b8143e073be61c0692863cfad3a508f659e04). The rank argument extends to arbitrary positive integer cell weights monotone separately in each coordinate, even when weights do not factor. For d>=3 and at least three parts per factor, every maximum irredundant set is independent; a nonempty lonely family with social count b gives an explicit gap at least 2^ceil(d/2)-2, and d coordinate-specific completions give a linear rank-deficit margin. For d=2 with at least three parts, non-independent maxima exist exactly in the complete K3/K4 products; for d=1 exactly when two or more parts have size two and no part is larger. These companions do not increment the original problem count. Independent review pending.
+
+Supplementary finite audit pushed on ci/agent3 commit 4c0fd5d1b9dc97cc0135593954dec5d3c29d187a; [Actions run](https://github.com/FlareZ123/sniper/actions/runs/49612178402), queued at this checkpoint. The theorem does not depend on the audit.
