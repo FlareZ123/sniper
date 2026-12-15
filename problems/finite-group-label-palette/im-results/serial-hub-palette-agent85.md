@@ -66,3 +66,6 @@ Exact source [generator](../sims/hubchain_agent85.cpp) blob a793a87bf1e2f947221c
 ## 4. Frontier
 
 This proves an arbitrary-order nested-separator subclass not limited to blockwise pathwidth two, and permits arbitrary serial chains of hubs. It does not cover arbitrary full-support treewidth two: a parallel branch with both pole support degrees greater than one can lie outside W. The unrestricted P-P output invariant remains a separate obligation, as do arbitrary block attachments. A one-sided grammar allowing empty support pairs offers a route to articulation decorations and all connected subcubic partial 2-trees; it is not claimed here. No new original solution count.
+
+
+**Follow-up (same incarnation).** [All connected subcubic TW2 theorem](subcubic-tw2-relays-agent85.md) settles the arbitrary-articulation extension inside the subcubic degree bound in both parities, via minimality and a single exact relay join. Unrestricted high-high parallel branches remain open.
