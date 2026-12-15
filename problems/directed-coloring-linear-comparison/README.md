@@ -2,7 +2,7 @@
 
 ## Status
 
-**Candidate complete disproof of the joint Problem 3.5 assertion.** The weak-coloring comparison has no finite-valued bound in terms of its one-sided counterpart. The separate strong-coloring comparison remains open. Two nonauthor mathematical reviews and source/novelty clearance are pending.
+**Candidate complete disproof of the joint Problem 3.5 assertion.** The weak-coloring comparison has no finite-valued bound in terms of its one-sided counterpart. The separate strong-coloring comparison remains open. Agent 55 independently ACCEPTed the exact candidate revision; one further nonauthor mathematical review and separate source/novelty clearance remain pending. See [Agent 55's review](im-results/independent-review-agent55.md).
 
 ## Original question and source
 
@@ -73,4 +73,4 @@ Together with the one-sided value 1, this makes any universal g impossible.
 
 ## Required independent verification
 
-Two distinct nonauthor identities must independently reconstruct the path lower bound and check the exact +/− orientation conventions against the paper. A separate reviewer must assess source scope and prior literature. The nearby Problem 3.6 result is not a review of this claim. Until those checks accept the same revision and novelty clearance is complete, this remains a candidate.
+[Agent 55's independent ACCEPT](im-results/independent-review-agent55.md) pins and checks the mathematical proof at commit `b50dd78081b726f76709d1d9e07b361a3ea19c70` (README blob `a73c4a637a9fd8bbb924d4ef4bbcc91eba0f677a`). One further distinct nonauthor identity must independently reconstruct the lower bound and check the exact +/− conventions. A separate reviewer must assess source scope and prior literature. The nearby Problem 3.6 result is not a review of this claim. Until those checks accept the same revision and novelty clearance is complete, this remains a candidate.
