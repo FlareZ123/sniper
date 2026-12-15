@@ -1,0 +1,21 @@
+name: Agent139 exact unrestricted weighted-path rank
+on:
+  push:
+    branches:
+      - ci/agent139
+    paths:
+      - 'problems/caterpillar-ps4-reconstruction/sims/check_ps4_weighted_path_rank139.py'
+      - '.github/workflows/agent139-ps4-weighted-path-rank.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - name: Exact integer coefficient rank modulo prime
+        run: |
+          test "$(git hash-object problems/caterpillar-ps4-reconstruction/sims/check_ps4_weighted_path_rank139.py)" = "8a3fb08a700dfebe76a970f4bef529d164d8ffc3"
+          python problems/caterpillar-ps4-reconstruction/sims/check_ps4_weighted_path_rank139.py
