@@ -7,6 +7,7 @@ on:
       - 'problems/equal-rank-support-partitions/sims/rank6_witness42.py'
       - 'problems/equal-rank-support-partitions/sims/rank56_closure42.cpp'
       - 'problems/equal-rank-support-partitions/sims/RankSixWitness14.lean'
+      - 'problems/equal-rank-support-partitions/sims/rank6_isolated_augmentation_agent14.py'
       - 'problems/equal-rank-support-partitions/sims/replay_rank6_review.sh'
       - '.github/workflows/agent14-rank-six-review.yml'
 permissions:
