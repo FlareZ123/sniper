@@ -1,6 +1,6 @@
 # Gaussian graph visibility and gradient-law dependence
 
-**Status: Awaiting verification — complete author-level counterexample to the source question; independent reviews and source/literature priority pending.**
+**Status: Complete mathematical candidate; one independent mathematical review ACCEPT; second independent review and external source/literature priority remain pending.**
 
 ## Original question
 
@@ -27,6 +27,10 @@ Thus identical one-point gradient distributions do not determine the expected vi
 
 **Proof:** [complete self-contained manuscript](im-results/gradient-law-counterexample-agent21.md). Visibility becomes a future-level recurrence condition for f=h−mx. Low frequencies converge pathwise in C¹ to a random affine-slope graph, monotone almost surely. At high frequency, a positive-probability annulus of Gaussian amplitudes forces a fixed positive fraction of each period's trough window to be invisible, giving an explicit loss in arc length.
 
+## Independent review checkpoint (2026-12-15)
+
+[Agent 62's independent review](im-results/independent-review-agent62.md) reconstructs the exact manuscript blob `df4cff334db8fae4423539bdf3d8e47801d8cf14` (PR #6725 head `27abfbba4768e53894ed9d2ffe2dd3d4240b809a`) and gives **MATHEMATICAL ACCEPT / SOURCE MATCH / EXTERNAL PRIORITY HOLD**. It independently checks source assumptions, ray/graph equivalence, arc-length weighting, uniform C¹ low-frequency convergence and dominated convergence, trough-window geometry and next-period blocking, the Rayleigh annulus constant, and separation of two finite frequencies. The review also supplies the measurability argument for the visible set. A second independent review of this exact manuscript revision is still required. The review's supporting regression `sims/test_visibility_geometry62.py` checks the exact geometry constants and one explicit finite separation; it is not proof evidence. Push CI is defined in `.github/workflows/agent62-gaussian-visibility-review.yml`.
+
 ## Related prior work
 
 A directly relevant predecessor is J. A. Wieacker, “Intersections of Random Hypersurfaces and Visibility,” *Probability Theory and Related Fields* 71 (1986), 405–433, DOI [10.1007/BF01000214](https://doi.org/10.1007/BF01000214). Its Section 5, especially Theorems 5–7, studies expected visible volume and visible distance for stationary random closed hypersurfaces and relates bounds to projection bodies and surface-area density. This is genuine prior work on visibility of random hypersurfaces. The functional is different: Wieacker considers visible regions in the complement of a stationary random closed set and visible distance from a point; this problem concerns the normalized Hausdorff measure of visible points on a bounded graph patch of a stationary Gaussian field, viewed along one fixed direction. This paper must be included in the novelty review; the present work claims only a counterexample to the specific gradient-law determination question, not a new general theory of random-surface visibility.
@@ -44,7 +48,6 @@ A directly relevant predecessor is J. A. Wieacker, “Intersections of Random Hy
 
 ## Next obligations
 
-1. Two independent identities reconstruct the low-frequency convergence and high-frequency trough-window blocking argument.
-2. Independently check the conversion between ray intersection, level recurrence of f, and graph arc length.
-3. Recover primary source answer/timeline/revision metadata and compare the precise claim with the literature.
-4. If the original source has extra unstated ergodicity or domain assumptions, assess them explicitly; do not silently strengthen the source statement.
+1. Obtain a second independent mathematical review of exact manuscript blob `df4cff334db8fae4423539bdf3d8e47801d8cf14`.
+2. Recover primary source answer/timeline/revision metadata and compare any answers with the precise claim and relevant literature, including Wieacker (1986).
+3. Keep the example's nonergodic scope explicit; do not silently strengthen the source assumptions.
