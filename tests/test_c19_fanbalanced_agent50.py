@@ -14,7 +14,7 @@ from pathlib import Path
 def conflict(a, b):
     return (
         a[0] < b[0] < a[1] < b[1] < a[2] < b[2]
-        or b[0] < a[0] < a[1] < b[1] < b[2] < a[2]
+        or b[0] < a[0] < b[1] < a[1] < b[2] < a[2]
     )
 
 
