@@ -1,6 +1,6 @@
 # A strict complex disk comparison and two infinite rank-three exclusions
 
-Agent 146, 2026-12-15. **Author-level new partial theorem** for the residual rank-three Scherbak problem (arXiv:math/0409329v3, §6.1). The broad original conjecture is already disproved in rank four by A62; no new original-problem count. This note proves a new analytic comparison and excludes all rank-three flags with gaps (2,2) and d <= 2b-2, and with gaps (3,2) and d <= 2b-4, for ordinary roots. The full flag exclusions are asserted for integer ambient degree d. The analytic disk comparison and the nonreal-root exclusions also apply to real d in the indicated parameter ranges. General nonreal triples remain open. Independent review and external novelty assessment are requested.
+Agent 146, 2026-12-15. **Author-level new partial theorem** for the residual rank-three Scherbak problem (arXiv:math/0409329v3, §6.1). The broad original conjecture is already disproved in rank four by A62; no new original-problem count. This note proves a new analytic comparison and excludes all rank-three flags with gaps (2,2) and d <= 2b-2, and with gaps (3,2) or (3,3) and d <= 2b-4, for ordinary roots. The full flag exclusions are asserted for integer ambient degree d. The analytic disk comparison and the nonreal-root exclusions also apply to real d in the indicated parameter ranges. General nonreal triples remain open. Independent review and external novelty assessment are requested.
 
 ## 1. Normalization and reduction
 
@@ -96,3 +96,49 @@ For integer d, the earlier real-root exclusion disposes of real roots. Otherwise
 The algebraic identities for both elimination polynomials, squared-modulus and discriminant arithmetic, and the shifted cubic certificate can be independently reproduced with [check_disk_gap_agent146.py](../sims/check_disk_gap_agent146.py). The [Lean core arithmetic](../sims/ScherbakDisk146.lean) checks the contact modulus identity, quadratic identities, cubic coefficient identity, and Horner positivity rule, using strict Lean 4.36.0-rc2 (standard axioms only). The analytic maximum-modulus proof and Wronskian bridge are not claimed kernel-formalized.
 
 The useful new frontier is to prove (1) also for q>m, or more generally locate the zeros of S_b-S_a outside the disk |t|<=(d-b)/b. The finite Sturm tests are exploratory evidence, not proof in that range. Such a theorem, coupled with elimination root bounds, would remove the ambient-degree restriction from both gap patterns and could address longer gaps. Neither the broad original negative answer nor its separate rank-two proof is being counted again.
+
+## 6. Stronger disk via the boundary Schwarz inequality; gap (3,3)
+
+**Theorem.** For integer m>=2 and real 0<q<=m-1, the strict comparison (1) actually holds for |t|<(2q+1)/(2m-1). For integer d and 0<=a<b<d, if d<=2(a+1), b-a>=2, then S_a and S_b cannot coincide for |t|<(2(d-b)+1)/(2b-1). Consequently the rank-three ordinary obstruction is also impossible for every integer gap (3,3) flag with d<=2b-4.
+
+Proof of the strengthened comparison. Use the first-contact point of Section 2, with f(w0)=iy, Df(w0)=-k and D=w d/dw. On its closed disk of radius rho, Re f>=0. The function g=(1-f)/(1+f) is analytic on a neighborhood of that disk, g(0)=0, |g|<=1, and |g(w0)|=1. By Schwarz's lemma |g(r w0)|<=r for 0<=r<=1. Taking the left derivative at r=1 gives Re(Dg/g)(w0)>=1. The derivative formula for g gives 2k/(1+y^2)>=1, so k>0 and y^2<=2k-1.
+
+Write p=m-1. From the first-contact identity, since its left coefficient cannot vanish,
+
+    rho^2 = (m/q)^2 [((k+q)^2+q^2 y^2)/((k+p)^2+p^2 y^2)].
+
+When 0<q<=p, the quotient decreases (weakly) as y^2 increases: the derivative numerator is q^2(k+p)^2-p^2(k+q)^2<=0, since q(k+p)<=p(k+q). Thus the quotient is bounded below by its value at y^2=2k-1, namely
+
+    (k+2q(q+1))/(k+2p(p+1)).
+
+This in turn increases weakly with k, and k>=1/2. At k=1/2 it equals [(2q+1)/(2p+1)]^2. It follows that Re f>0 for |w|<m(2q+1)/[q(2m-1)], as any first contact would have radius at least that large. Equivalently Re f(r_m t)>0 for |t|<(2q+1)/(2m-1). On a circle of radius r>=q/m within this disk,
+
+    |S_m|^2-|S_(m-1)|^2
+      = r_m^2 Re f + (r_m^2 r^2-1)|S_(m-1)|^2 > 0.
+
+The denominator S_m never vanishes there because Re f>0. Applying maximum modulus to S_(m-1)/S_m on such circles proves the comparison on the entire enlarged open disk. The case q=m uses Section 2's closed disk |t|<=1. If d<=2(a+1), every intermediate q_j=d-j satisfies q_j<=j and, since d is integer, either q_j=j or q_j<=j-1. The radii min(1,(2q_j+1)/(2j-1)) decrease with j, so for b-a>=2 their minimum is R_b=(2(d-b)+1)/(2b-1)<1. Chaining the strict inequalities proves the second claim.
+
+For gap (3,3), put q=d-b>=4; d<=2b-4 means b>=q+4. The recurrence elimination (3), with B_a normalized to 1, is a nonzero scalar times the quartic with descending coefficients
+
+    b(b-1)(b+2)(b+3)
+    2b(b+3)(qb+2)
+    3q^2 b^2 + 3q^2 b + 2q^2 - 3qb^2 + 13qb + 6q + 2b^2 - 6b + 4
+    2(q-1)(q+2)(qb+q-b+1)
+    (q-2)(q-1)(q+1)(q+2).
+
+The scalar is -3q(b+q)(q+1)(q+2)/[b^2(b-2)^2(b-1)^2(b+1)(b+2)(b+3)] and never zero in the domain. Scale the argument by R_b=(2q+1)/(2b-1), and multiply by (2b-1)^4. We prove that every zero of the scaled polynomial lies strictly inside the unit disk, using Schur reduction.
+
+For any real polynomial P(z) of degree n with descending coefficients [A,...,D] and A>|D|, form T(z)=[A P(z)-D z^n P(1/z)]/z. It is of degree n-1 (leading coefficient A^2-D^2>0). P has all roots strictly inside the disk iff T does. Indeed on the unit circle |z^n P(1/z)|=|P(z)|. If P has a boundary zero, so does T. If T has all its roots inside, P therefore has no boundary zero, and Rouche's theorem shows A P and zT have the same number of interior zeros, namely n. Conversely, if P has all roots inside, Rouche gives the same conclusion for zT, hence T. A nonzero constant has no roots. In terms of the descending coefficient vector c of P the new vector is [A*c_i-D*c_(n-i) for i=0,...,n-1].
+
+For the scaled quartic write U=b-q-4>=0 and V=q-4>=0. Exact integer coefficient arithmetic at each of its four Schur stages gives A-D and A+D polynomials in U,V whose nonzero coefficients are strictly positive and whose constant coefficients are positive. The certificate below gives the number of nonzero terms and minimum nonzero coefficient, in the order A-D then A+D:
+
+| Degree | Terms (-), min (-) | Terms (+), min (+) |
+|---|---:|---:|
+| 4 | 30, 32 | 35, 32 |
+| 3 | 108, 512 | 108, 1536 |
+| 2 | 374, 1572864 | 391, 1572864 |
+| 1 | 1452, 1236950581248 | 1452, 3710851743744 |
+
+These are coefficient identities for arbitrary nonnegative real U,V, NOT a sample of parameter pairs. The exact replay [check_disk_schur33_agent146.py](../sims/check_disk_schur33_agent146.py) reconstructs the quartic from (3), proves the scalar nonzero, and constructs the entire Schur certificate by addition and multiplication in Z[U,V], with each constant coefficient explicitly checked. All stages pass locally. Thus all roots t of the original quartic satisfy |t|<R_b. The enlarged disk comparison contradicts S_a=S_b at every such root. Together with the established Wronskian reduction and pair-root theorem this excludes all ordinary rank-three obstructions for the indicated gap (3,3) family.
+
+Caveat: the enlarged disk proof uses q<=m-1; no all-ambient-degree comparison has been established. The exact Schur certificate is computational polynomial arithmetic, not a fully kernel-formalized complex-analysis proof. The general rank-three problem remains open.
