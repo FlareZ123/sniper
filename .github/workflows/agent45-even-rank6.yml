@@ -1,0 +1,13 @@
+name: Agent45 even rank-six excess exclusion
+on:
+  push:
+    branches: [ci/agent45]
+    paths:
+      - 'problems/asymmetric-depth-sparse-even/sims/even_rank6_agent45.py'
+      - '.github/workflows/agent45-even-rank6.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'problems/asymmetric-depth-sparse-even/sims/even_rank6_agent45.py'
