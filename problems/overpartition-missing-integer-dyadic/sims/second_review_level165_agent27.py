@@ -7,7 +7,7 @@ occurring in the t=17 norm census, then Mobius-inverts the two divisors 1,17.
 """
 from collections import Counter
 from itertools import product
-from math import gcd, isqrt
+from math import comb, gcd, isqrt
 
 T = 17
 NORM = 1 << (T + 2)
@@ -22,6 +22,10 @@ def symbol(a, p):
     if a == 0:
         return 0
     return 1 if pow(a, (p - 1) // 2, p) == 1 else -1
+
+
+def is_prime(n):
+    return n >= 2 and all(n % p for p in range(2, isqrt(n) + 1))
 
 
 def is_prime(n):
@@ -111,10 +115,83 @@ def norm_census():
                     new_fundamental_even_a[e] += 1
     cumulative = tuple(values[e] % 2 for e in SECTORS)
     pp = tuple(prime_power_parity[e] % 2 for e in SECTORS)
+    sector_sums = tuple(values[e] for e in SECTORS)
     counts = tuple(prime_power_counts[e] for e in SECTORS)
     fundamental_counts = tuple(new_fundamental_even_a[e] for e in SECTORS)
     fundamental_parity = tuple(n % 2 for n in fundamental_counts)
     return len(seen), sum(values.values()), cumulative, pp, counts, fundamental_counts, fundamental_parity, seen
+
+
+
+def poly_mul(a, b):
+    out = [0] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            out[i + j] += x * y
+    return out
+
+
+def t2_polynomial(N):
+    factors = {
+        1: [], 3: [], 5: [],
+        11: [[2, 1]],
+        15: [[1, 1]],
+        33: [[-1, 1], [2, 1], [2, 1]],
+        55: [[-1, 1], [2, 1], [2, 1], [-1, -2, 1]],
+        165: [[-1, 1]] * 4 + [[1, 1]] * 2 + [[2, 1]] * 4
+             + [[-3, 0, 1]] + [[-1, -2, 1]] * 2
+             + [[-1, 2, 1]] + [[-1, -5, 1, 1]],
+    }[N]
+    out = [1]
+    for f in factors:
+        out = poly_mul(out, f)
+    return out
+
+
+def frobenius_traces_mod64(N, through=17):
+    genera = {1: 0, 3: 0, 5: 0, 11: 1, 15: 1, 33: 3, 55: 5, 165: 21}
+    g = genera[N]
+    P = t2_polynomial(N)
+    F = [0] * (2*g + 1)
+    for j, coeff in enumerate(P):
+        for k in range(j + 1):
+            F[g + j - 2*k] += coeff * comb(j, k) * (2**k)
+    assert F[-1] == 1, (N, F)
+    desc = F[::-1]
+    d = 2*g
+    traces = [d]
+    for k in range(1, through + 1):
+        if k <= d:
+            value = -k*desc[k] - sum(desc[j]*traces[k-j] for j in range(1, k))
+        else:
+            value = -sum(desc[j]*traces[k-j] for j in range(1, d+1))
+        traces.append(value % 64)
+    return {k: traces[k] % 64 for k in (1, through)}
+
+
+def projected_sector_table_t17():
+    marginals = {}
+    for mask in range(8):
+        subset = tuple(p for i, p in enumerate(PRIMES) if (mask >> i) & 1)
+        N = 1
+        for p in subset:
+            N *= p
+        k = 2 ** len(subset)
+        tr = frobenius_traces_mod64(N)
+        numerator = (2**17 - 2 + tr[1] - tr[17]) % 64
+        assert numerator % k == 0, (mask, numerator, k)
+        exceptional = int(mask in (0, 4))
+        marginals[mask] = (numerator // k + exceptional) % 8
+    result = []
+    for e in SECTORS:
+        positive = sum((1 << i) for i, x in enumerate(e) if x == 1)
+        total = 0
+        for mask in range(8):
+            if mask & positive == positive:
+                sign = -1 if (mask.bit_count() - positive.bit_count()) % 2 else 1
+                total += sign * marginals[mask]
+        result.append(total % 8)
+    return tuple(result)
 
 
 def main():
@@ -124,6 +201,11 @@ def main():
     print("t=17 norm rows:", rows)
     print("sum of proper class numbers:", class_total)
     print("U_e(17) parity:", cumulative)
+    predicted_mod8 = projected_sector_table_t17()
+    direct_mod8 = tuple(n % 8 for n in sector_sums)
+    print("Deuring/Hecke projected sector U_e(17) mod 8:", predicted_mod8)
+    print("direct reduced-form sector sums mod 8:", direct_mod8)
+    assert predicted_mod8 == direct_mod8, (predicted_mod8, direct_mod8)
     print("U_e(1) parity:", DELTA)
     print("exact-order parity R_e(17):", exact)
     print("cumulative omega(m)=1 sector counts:", prime_power_counts)
