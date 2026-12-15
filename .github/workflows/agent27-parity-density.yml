@@ -1,0 +1,57 @@
+name: Agent27 exact Hall and parity density
+# Default-branch registration for the push-triggered replay; jobs check out the triggering ci/agent27 revision.
+# Deliberately scoped to the reusable ci/agent27 branch.
+on:
+  push:
+    branches:
+      - ci/agent27
+    paths:
+      - '.github/workflows/agent27-parity-density.yml'
+      - 'problems/bence-muk-matching-lp-q62/sims/**'
+jobs:
+  exact-oracles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sparse Hall and tensorization
+        working-directory: problems/bence-muk-matching-lp-q62/sims
+        run: |
+          python3 sparse_hall_agent27.py
+          python3 hall_density_agent27.py
+      - name: Literal parity-flow and residual inequality comparisons
+        working-directory: problems/bence-muk-matching-lp-q62/sims/parity
+        run: |
+          g++ -O3 -march=native -fopenmp -std=c++20 test_density27.cpp -o test_density27
+          g++ -O3 -march=native -fopenmp -std=c++20 test_residual27.cpp -o test_residual27
+          for rank in 5 7 9; do
+            OMP_NUM_THREADS=2 ./test_density27 "$rank"
+            OMP_NUM_THREADS=2 ./test_residual27 "$rank"
+          done
+      - name: Compile the asymmetric LP separators
+        working-directory: problems/bence-muk-matching-lp-q62/sims/parity
+        run: |
+          g++ -O3 -march=native -fopenmp -std=c++20 partial27.cpp -o partial27
+          g++ -O3 -march=native -fopenmp -std=c++20 residual27.cpp -o residual27
+  transport-control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run exact rank-seven control and rank-nine neutral transport probe
+        working-directory: problems/bence-muk-matching-lp-q62/sims
+        run: bash agent27_transport_regression.sh
+      - name: Preserve exact transport logs and cut artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent27-neutral-transport-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            problems/bence-muk-matching-lp-q62/sims/control27.log
+            problems/bence-muk-matching-lp-q62/sims/rank9-neutral.log
+            problems/bence-muk-matching-lp-q62/sims/layerbest7_27.txt
+            problems/bence-muk-matching-lp-q62/sims/layercut7_27.txt
+            problems/bence-muk-matching-lp-q62/sims/layerbest9_141.txt
+            problems/bence-muk-matching-lp-q62/sims/layercut9_141.txt
+          if-no-files-found: warn
+          retention-days: 30
