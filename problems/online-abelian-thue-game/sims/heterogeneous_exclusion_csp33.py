@@ -131,6 +131,8 @@ def csp_exclusions(w,q,F,h,selected_gap):
                for i,p in enumerate(palettes))
     assert all(survive(r,p,h if i==selected else h-1)
                for i,(r,p) in enumerate(zip(rr,palettes)))
+    assert all(survive_literal(r,p,h if i==selected else h-1)
+               for i,(r,p) in enumerate(zip(rr,palettes)))
     assert all(any(all(result[i]>>c&1 for i in range(a,b+1))
                    for c,a,b in opts) for opts in cuts)
     return palettes
@@ -227,7 +229,16 @@ def verify():
         print(f'PASS generated all-gap CSP certificates for q={q}, h={h}, word={"".join(map(str,w))}')
     print(f'PASS {generated} generated per-gap certificates; frozen-square reachability excluded')
 
-    w=tuple(map(int,'142123134102')); q=5; h=2
+    rng=Random(330615); seeded=None
+    for _trial in range(4):
+        candidate=()
+        for _ in range(12):
+            options=[c for c in range(5) if safe(insert(candidate,len(candidate),c))]
+            assert options
+            candidate=insert(candidate,len(candidate),rng.choice(options))
+        seeded=candidate
+    assert seeded==tuple(map(int,'142123134102'))
+    w=seeded; q=5; h=2
     assert safe(w) and uniform_cover(w,q,h)==0
     profile=uniform_failure_profile(w,q,h)
     assert len(profile)==30

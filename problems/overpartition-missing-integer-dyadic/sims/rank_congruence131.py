@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact rank-congruence diagnostics for primitive 3/5 Lucas factors."""
+"""Exact rank-congruence and local 2-primary increment diagnostics."""
 
 
 def lucas_u(n: int) -> int:
@@ -60,12 +60,52 @@ def verify_example(n: int, expected: dict[int, int], expected_omega_parity: int)
     print(f"n={n} P_7(n)={p} factorization={fac} OmegaParity={expected_omega_parity} residue={p % (2*n)} Jacobi(-7/P)={jacobi_minus_d}")
 
 
+def is_prime(n: int) -> bool:
+    if n < 2:
+        return False
+    if n % 2 == 0:
+        return n == 2
+    d = 3
+    while d * d <= n:
+        if n % d == 0:
+            return False
+        d += 2
+    return True
+
+
+def v2(n: int) -> int:
+    assert n > 0
+    return (n & -n).bit_length() - 1
+
+
+def verify_increment_characterization() -> int:
+    """Check delta=0 iff (D/q)=-1 on every eligible residue/sign case."""
+    cases = 0
+    for q in range(7, 5000):
+        if not is_prime(q) or q % 8 not in (1, 7):
+            continue
+        minus_one_symbol = 1 if q % 4 == 1 else -1
+        for d_symbol in (-1, 1):
+            chi = minus_one_symbol * d_symbol  # (-D/q)=(-1/q)(D/q)
+            delta = v2(q - chi) - 1
+            assert (delta == 0) == (d_symbol == -1), (q, d_symbol, chi, delta)
+            assert (delta >= 2) == (d_symbol == 1), (q, d_symbol, chi, delta)
+            for exponent in range(1, 5):
+                omega_bit = exponent % 2
+                jacobi_bit = omega_bit if d_symbol == -1 else 0
+                positive_increment_bit = omega_bit if delta >= 2 else 0
+                assert (omega_bit + jacobi_bit) % 2 == positive_increment_bit
+                cases += 1
+    return cases
+
+
 def main() -> None:
     verify_example(15, {89: 1}, 1)
     verify_example(75, {151: 1, 1049: 1}, 0)
     assert 89 % 30 == 29
     assert 158399 % 150 == 149
-    print("RANK_CONGRUENCE_131_PASS examples=2 prime_rank_checks=3")
+    cases = verify_increment_characterization()
+    print(f"RANK_CONGRUENCE_131_PASS examples=2 prime_rank_checks=3 increment_cases={cases}")
 
 
 if __name__ == "__main__":

@@ -110,4 +110,11 @@ theorem five_dvd_sum_exact_mod_125 (a b : Nat)
   rw [hu, hv]
   exact five_scaled_sum_mod_125 u v
 
+theorem level_mod_125 (a b D : Nat)
+    (hlevel : A a * A a + A b * A b = 24*D+2)
+    (h5 : 5 ∣ A a * A a + A b * A b) : D % 125 = 2 := by
+  have h := five_dvd_sum_exact_mod_125 a b h5
+  rw [hlevel] at h
+  omega
+
 end AwanFiveAdic

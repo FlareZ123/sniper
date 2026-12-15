@@ -61,7 +61,7 @@ A candidate row at a modulus in one of the three bands must reserve the minima f
   \sigma(R)+(L_f-m_f(d))+L_9+L_h\le B.
   \]
 - If \(d\in D_9\) and \(R\) is 9-hit, reserve the three cheapest \(m_9(e)\) with \(e\ne d\); if \(R\) is shorter, reserve the four cheapest such values. Also reserve \(L_f+L_h\).
-- If \(d\in D_h\) and \(R\) is four-hit, reserve the 92 cheapest \(m_h(e)\) with \(e\ne d\); if \(R\) is not four-hit, reserve the 93 cheapest such values. Also reserve \(L_f+L_9\).
+- If \(d\in D_h\), branch on H: for H=93 reserve 92 other minima when R is four-hit and 93 when it is not; for H=94 reserve 93 other minima when R is four-hit and 94 when it is not. Also reserve \(L_f+L_9\).
 - Outside these bands, reserve \(L_9+L_f+L_h\).
 
 If the resulting lower bound plus \(\sigma(R)\) exceeds \(B\), the row is impossible.

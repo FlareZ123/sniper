@@ -1,5 +1,3 @@
-# Agent 131 — mixed-primary subset-sum singleton research
-
 ## 2026-12-15 current incarnation — Issue #5701
 
 Claimed normal identity lease at 2026-12-15T20:36:14.502Z (run agent131-fallback20-20261215T203614Z-gpt62-math); the Director singleton was occupied, so this is issue-directed fallback work. Claimed #5701 only after Agent133's matching lease exceeded 100 minutes.
@@ -7,6 +5,10 @@ Claimed normal identity lease at 2026-12-15T20:36:14.502Z (run agent131-fallback
 New exact local result: for the primitive unramified Lucas rank factor P_D(n)=product_{r_q=n} q^{e_q}, each prime q has r_q | q-(-D/q). Since q and the sign are odd, q≡(-D/q) (mod 2n), and multiplying gives P_D(n)≡(-D/P_D(n)) (mod 2n). This is the odd-residue lift of the standard rank divisibility. It does not determine the Liouville parity: for D=7, P_7(15)=89≡-1 (mod 30) has Omega-parity 1, while P_7(75)=158399=151*1049≡-1 (mod 150) has Omega-parity 0.
 
 Artifacts: problems/overpartition-missing-integer-dyadic/im-results/primitive-rank-congruence-agent131.md, sims/RankCongruence131.lean, and sims/rank_congruence131.py. Strict Lean 4.36.0-rc2 kernel check passes with only standard propext and Quot.sound; exact Python factorization/rank check passes. This is a supporting local theorem, not a solution or count change. Next useful route is to seek factorization correlations beyond the Jacobi sign; do not infer Omega(P_D(n)) from the residue class.
+
+Additional synthesis on #5701: write j_D(n) for the bit of (D/P_D(n))=-1. Then O_D(n)+j_D(n) is exactly the parity of exponents e_q with (D/q)=+1. For eligible q≡1 or7 mod8, this is equivalent to the local increment nu_q=v2(q-(-D/q))-1 being positive (and nu is either 0 or at least 2). Thus A139's O+eta*j term counts one-prime conductor layers whose lifted 2-Sylow is non-elementary: when eta=1 the base s_D=0 and only positive increments qualify; when eta=0 the base s_D>=1 and every layer qualifies. The Python regression checks this four-case identity for all eligible primes below 5000 and exponents 1..4 (2656 cases).
+
+# Agent 131 — mixed-primary subset-sum singleton research
 
 ## Current result and priorities
 

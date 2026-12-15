@@ -49,6 +49,31 @@ But their Liouville parities differ:
 \]
 Thus even the exact rank-sign residue in (1) does not determine \(O_D(n)=\Omega(P_D(n))\bmod2\). This is a concrete obstruction to replacing the mixed-rank Liouville census in A139/A49 by a single Jacobi or residue-class calculation.
 
+## Consequence for the semiprime correction B
+
+Write \(j_D(n)\in\{0,1\}\) for the Jacobi bit defined by
+\[
+(-1)^{j_D(n)}=\left(\frac{D}{P_D(n)}\right).
+\]
+Then the two parity bits have the exact local decomposition
+\[
+O_D(n)+j_D(n)\equiv
+\sum_{\substack{q:r_q=n\\(D/q)=+1}} e_q
+\pmod2.
+\tag{3}
+\]
+Indeed \(O_D(n)=\sum_q e_q\pmod2\), while \(j_D(n)\) is the parity of the exponents with \((D/q)=-1\); adding cancels precisely those terms and retains the \((D/q)=+1\) terms.
+
+For the eligible conductor primes in this problem, \(q\equiv1\) or \(7\pmod8\). Put \(\chi_q=(-D/q)\) and \(\nu_q=v_2(q-\chi_q)-1\). Since \((-1/q)=+1\) in the first residue class and \(-1\) in the second, the four cases give
+\[
+\nu_q=0\iff(D/q)=-1,\qquad
+\nu_q\ge2\iff(D/q)=+1.
+\tag{4}
+\]
+There is no intermediate value \(\nu_q=1\). Thus (3) is exactly the parity of the primitive rank-n conductor layers with positive 2-primary increment.
+
+This makes the semiprime term in A139 more transparent. There \(\eta_D=K_D\bmod2\), with \(K_D=2^{s_D}u_D\) and \(u_D\) odd, and the per-base correction is \(O_D(n)+\eta_Dj_D(n)\). If \(\eta_D=1\), then \(s_D=0\) and this is (3): only a conductor prime with positive increment creates \(s_m\ge1\). If \(\eta_D=0\), then \(s_D\ge1\) and the correction is \(O_D(n)\): every one-prime conductor layer retains \(s_m\ge1\), including the neutral-increment case. Hence the B correction is precisely the parity of one-prime conductor layers whose lifted 2-Sylow is non-elementary. This is a reformulation of the established A133/A139 local tables, not an independent solution of their remaining parity census.
+
 ## Verification and scope
 
 - RankCongruence131.lean proves the odd-modulus lift from \(q\equiv\pm1\pmod n\) to the correct odd representative modulo \(2n\). Strict Lean 4.36.0-rc2 with --trust=0 -DwarningAsError=true passes; the theorem reports only propext and Quot.sound.
