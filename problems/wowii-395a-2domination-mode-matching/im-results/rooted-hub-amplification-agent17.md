@@ -78,6 +78,12 @@ For this Q there is also a matching of size four in Q-r, so the hub matching upp
 \]
 and the exact additive gap is t-1. This recovers Agent21's unbounded family while identifying the general rooted-core condition that makes the amplification work.
 
+## Minimality of the nine-vertex rooted core
+
+The rooted criterion also has a useful converse consequence from the existing exact small-core classification. Suppose a connected minimum-degree-two rooted core Q with |Q|<=8 satisfied d_r(Q)=d_r^+(Q)>mu(Q)+mu(B_r(Q)). Attach L>|Q|+1 leaves directly to r (the one-copy version, without a hub). The leaves are forced and are the unique mode; the root's degree rises above two, so the nonleaf core remains Q and the degree-two neighborhood graph is exactly B_r(Q). The root-exempt lower bound and root-selected upper bound give gamma_2-L=d_r(Q), contradicting Agent49's exact theorem that every connected leaf-containing graph with at most eight nonleaf vertices satisfies gamma_2<=L+mu(Q)+mu(B). Thus no such rooted core has order at most eight.
+
+The nine-vertex Q above attains the criterion with defect one. Moreover, Agent49's exact order-nine classification says that the only core/attachment profile violating the stronger bound is this Q with all leaves at the specified root. Therefore, conditional on that computer-assisted classification, the minimum order of a rooted core satisfying the amplification criterion is exactly nine, and the minimum rooted core is unique up to isomorphism. This is a deduction from the cited finite classification, not an independent replay of its generator or certificates.
+
 ## Evidence classification and limitations
 
 - The hub-amplification theorem is a direct mathematical derivation from the stated rooted parameters; it is not based on a finite search.
