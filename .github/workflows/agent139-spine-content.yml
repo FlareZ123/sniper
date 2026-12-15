@@ -1,0 +1,27 @@
+name: Agent139 exact spine length content invariant
+on:
+  push:
+    branches: [ci/agent139]
+    paths:
+      - '.github/workflows/agent139-spine-content.yml'
+      - 'problems/caterpillar-ps4-reconstruction/sims/check_spine_content139.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/caterpillar-ps4-reconstruction/sims/check_spine_content139.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay exact integer and finite field identities
+        run: |
+          test "$(git hash-object problems/caterpillar-ps4-reconstruction/sims/check_spine_content139.py)" = 2ecdd3044776e6e113edd82642930a1a65381228
+          python problems/caterpillar-ps4-reconstruction/sims/check_spine_content139.py
