@@ -1,0 +1,36 @@
+name: Agent24 succinct majority profile FPTAS
+on:
+  push:
+    branches: [ci/agent24]
+    paths:
+      - '.github/workflows/agent24-majority-fptas.yml'
+      - 'problems/alon-defant-multipartite-irredundance/sims/AD24MajorityFPTAS.lean.gz'
+      - 'problems/alon-defant-multipartite-irredundance/sims/ad24_majority_fptas.py.gz'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/alon-defant-multipartite-irredundance/sims/AD24MajorityFPTAS.lean.gz
+            problems/alon-defant-multipartite-irredundance/sims/ad24_majority_fptas.py.gz
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Replay all-order inequalities and exact integer tests
+        shell: bash
+        working-directory: problems/alon-defant-multipartite-irredundance/sims
+        run: |
+          set -euo pipefail
+          gzip -dc AD24MajorityFPTAS.lean.gz > AD24MajorityFPTAS.lean
+          gzip -dc ad24_majority_fptas.py.gz > ad24_majority_fptas.py
+          test "$(git hash-object AD24MajorityFPTAS.lean)" = 51fbfc280510f75ee05de0bfc042d20b4425a692
+          test "$(git hash-object ad24_majority_fptas.py)" = 4ebe155198fe850dde2be0d4517ec996e706b8fb
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o AD24MajorityFPTAS.olean AD24MajorityFPTAS.lean | tee AD24MajorityFPTAS.log
+          test "$(grep -c "^'AD24MajorityFPTAS\." AD24MajorityFPTAS.log)" = 7
+          ! grep -q sorryAx AD24MajorityFPTAS.log
+          LEAN_PATH="$PWD" leanchecker --verbose AD24MajorityFPTAS
+          python3 ad24_majority_fptas.py
