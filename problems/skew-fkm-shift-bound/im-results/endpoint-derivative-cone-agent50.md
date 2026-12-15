@@ -81,13 +81,13 @@ This is the full endpoint derivative hierarchy \((-1)^r\Omega^{(r)}(-C)\ge (N)_r
 
 ### Closed endpoint trace for the frozen four-row determinant
 
-For the specific four-row matrix with \(q=(2d,d,d,0)\), the cap \(C=m+1\) endpoint has a useful block-triangular form. After factoring out \((-1)^m\), the matrix at \(t=-m-1\) is
+For the specific four-row matrix with \(q=(2d,d,d,0)\), the cap \(C=m+1\) endpoint has a useful block form. After factoring out \((-1)^m\), the matrix at \(t=-m-1\) is
 \[
 L=\begin{pmatrix}
 a&0&0&0\\
 b&a&h&0\\
 c&g&a&0\\
-e&c&g&a
+e&c&b&a
 \end{pmatrix},
 \quad a=m+1,\quad h=-(m+2),\quad g=-m,
 \]
@@ -101,29 +101,48 @@ The central \(2\times2\) block has determinant \(a^2-hg=1\), so
 \[
 \Omega(-m-1)=\det L=a^2=(m+1)^2.
 \]
-(The nonzero \((1,2)\) entry \(h\) is essential; omitting it gives an incorrect fourth power.)
+In particular, the bottom-row third entry is \(b\), not \(g\).
 
-Put
+Differentiating the full determinant requires retaining derivatives of entries that vanish at the endpoint: those entries have a simple zero, not a zero derivative. Put
 \[
 A_1=\frac{(m+2)!(d-2)!}{(m+d+1)!},\quad
 A_2=\frac{(m+3)!(d-2)!}{(m+d+2)!},\quad
 A_3=\frac{(m+4)!(2d-2)!}{(m+2d+3)!},
 \]
-and \(H_n=\sum_{j=1}^n1/j\). Direct evaluation of
-\(\operatorname{tr}(L^{-1}L')\), including the nonzero central-block derivative, gives
+\[
+h_0=1-H_{m+1},\quad r_g=1-H_m,\quad r_h=1-H_{m+2}.
+\]
+The exact derivative matrix, after the same sign factor, is
+\[
+L'=\begin{pmatrix}
+ah_0&A_1&-A_2&A_3\\
+b(H_{d+1}-H_m)&ah_0&hr_h&-A_2\\
+c(H_{d+1}-H_{m-1})&gr_g&ah_0&A_1\\
+e(H_{2d+1}-H_{m-2})&c(H_{d+1}-H_{m-1})&b(H_{d+1}-H_m)&ah_0
+\end{pmatrix}.
+\]
+Using \(a^2-gh=1\), direct multiplication gives the closed trace
 \[
 \begin{aligned}
 T(d,m):=\frac{\Omega'(-m-1)}{\Omega(-m-1)}
-={}&4(1-H_{m+1})
-+A_1\left(-(b+g)+\frac{2hc}{a}\right)
-+A_2\left(2c-\frac{g(b+g)}a\right)\\
-&-gh(2-H_m-H_{m+2})\\
-&+A_3\left(-\frac e{a^2}+\frac{cb}{a}
--\frac{hc^2}{a^2}-\frac{g^2b}{a^2}+\frac{gc}{a}\right).
+={}&2(a^2+1)h_0
++2A_1\left(-b+\frac{ch}{a}\right)
++2A_2\left(c-\frac{bg}{a}\right)\\
+&+\frac{A_3}{a^2}\left(-e+2abc-b^2g-c^2h\right)
+-gh(r_g+r_h).
 \end{aligned}
 \]
 Thus the cap \(m+1\) first-order endpoint obstruction is the explicit rational/harmonic test
-\(T(d,m)+4m/(m+1)>0\). The checker verifies this closed form against the exact boundary derivative of the determinant at \((d,m)=(9,145)\). This gives a compact analytic route for scanning or proving parameter families, rather than expanding the degree-\(4m\) polynomial.
+\[
+T(d,m)+\frac{4m}{m+1}>0.
+\]
+This is the strict failure condition because the required word-cone inequality is
+\(-\Omega'(-C)\ge (4m/C)\Omega(-C)\). The updated exact Python checker compares this closed form against the full determinant derivative at \((d,m)=(9,145)\); both sides equal
+\[
+-\frac{137078860185308105613879788259657038598381903512716375299701686981697089}
+{38893849954181789130446189314349293124644828262066038540693155337212000}.
+\]
+The correction is essential: the vanishing upper entries contribute \(A_1,-A_2,A_3\) to \(L'\), and the bottom-row third entry is \(b\). Omitting these terms gives an incorrect trace. This exact formula is useful for scanning or proving parameter families without expanding the degree-\(4m\) polynomial.
 
 ## 5. Boundary-root multiplicity rigidity
 
