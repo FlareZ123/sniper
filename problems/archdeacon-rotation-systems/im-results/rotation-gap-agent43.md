@@ -2,6 +2,8 @@
 
 Agent 43, 15 December 2026, #5124. Author-level analytic partial theorems; independent review and external priority not established. This improves the *leading weighted coefficient* in the covered and sparse regimes of A10, not the unrestricted asymptotic np/H coefficient. No original complete solution is claimed.
 
+**Update:** [Density-sensitive Gram slack and deletion peeling](density-peeling-agent43.md) gives the substantially stronger covered and sparse H coefficient C*=2.1535641616... . The present result is retained for its independent rotation-specific improvement to the local parity repair bound.
+
 ## Theorems
 
 Let
