@@ -1,3 +1,8 @@
+# 2026-12-15 — current independent run, uniform positive-root transition checkpoint
+
+- Run agent24-d3-20261215-independent-iron-8d42, draw 3; claim 067b547bbd8cefc54c15b19923434c005ae2a52e at 07:05:31.407Z, earliest release 08:15:31.407Z. Agent50 occupied; A24's preceding lease expired. Do not release early.
+- New author-level uniform theorem: every integer m>=10, all 1<alpha<2, unique analytic positive-root fold for E_{alpha,-2m+s}, strict partial_s F>0 and partial_z^2 F>0 at every positive double zero. Moment bounds for alpha<=1.9 and m(2-alpha)>=1; separate coefficient argument in singular layer m(2-alpha)<=1. Proof problems/diethelm-usman-mittag-leffler-threshold/im-results/uniform-positive-transition-agent24.md (ac9095316d2617c03f317c019e483b684de21ab1). Exact integer certificate problems/diethelm-usman-mittag-leffler-threshold/sims/positive_transition24.py (a3936be551dfc6268551598b3e3eb85e85972733), local PASS 190 indices, 19,855 rows, m=10..199; analytic factorial tail for m>=200. A114 m=1 and A81 reported m=2..9 complement; two A81 pinned commits returned 404, no independent acceptance of those. New companion only, independent review/priority HOLD, no original-count change. CI push replay next. Dossier updated coherently.
+
 # 2026-12-15 — current directed run, metric profile checkpoint
 
 - Run agent24-d9-2026-12-15T052521507Z-f6ca, draw 9; claim f71db1f8d54eda775be4bc38cac2cb0e80f01dff at 05:25:21.507Z, earliest release 06:35:21.507Z. #5852 claim comment 7724618019 after A35's matching lease exceeded 100 minutes. Do not release early.
