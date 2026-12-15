@@ -2,7 +2,6 @@
 """Check that the interval replay output matches the manuscript's certificate manifest."""
 from pathlib import Path
 import re
-import sys
 
 root = Path(__file__).resolve().parent
 verify_log = (root / "verify.log").read_text()
@@ -23,7 +22,7 @@ expected = [
     "upper band late slope",
 ]
 pattern = re.compile(
-    r"^PASS (.+?) boxes=(\\d+) subdivisions=(\\d+) min widths",
+    r"^PASS (.+?) boxes=([0-9]+) subdivisions=([0-9]+) min widths",
     re.MULTILINE,
 )
 matches = pattern.findall(verify_log)
