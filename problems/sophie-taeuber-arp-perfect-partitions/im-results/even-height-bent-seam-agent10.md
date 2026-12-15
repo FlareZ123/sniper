@@ -166,6 +166,65 @@ R^b_a=-\frac45\cdot2-\left(\frac25-\frac13\right)=-\frac53.
 \]
 This is an exact local counterexample to the **naive claim that the piecewise-reindexed hybrid profile itself satisfies the same strip equations**, even in the homogeneous \(D=0\) case. It does not disprove Q10.2 or the geometric bent-separator construction; it shows that a successful proof needs a different seam variable/coordinate correction or an argument that explicitly absorbs this order-one source. The Python regression includes this exact example.
 
+## A two-column average avoids the hybridization defect
+
+The exact obstruction above is specific to treating the piecewise-reindexed profile as a new solution. A different route is to keep the two **actual** integer-column equations at \(i\) and \(i+1\), and average their cap identities; the two straight reflected caps have opposite signed \(aA\) terms, so their average cancels that baseline. This does not require inventing a hybrid reciprocal chart.
+
+The nonlinear covariance terms in this average have exact identities. For any two adjacent values, with
+\[
+\bar x=\frac{x_i+x_{i+1}}2,\qquad
+\delta x=x_{i+1}-x_i,
+\]
+one has
+\[
+\frac{x_i y_i+x_{i+1}y_{i+1}}2
+=\bar x\bar y+\frac{\delta x\,\delta y}{4},
+\qquad
+\frac{x_i^2+x_{i+1}^2}{2}
+=\bar x^2+\frac{(\delta x)^2}{4}.
+\tag{13}
+\]
+For two actual charts \(q,\widetilde q\), put \(e=q-\widetilde q\) and \(E=\max|e_j|\) on the working block. The inherited central-block estimates give
+\[
+|\delta q_j|\le C p^2n/r,\qquad
+|\delta c_j|=|\Delta_i^2q_j|\le C_Dp^6n/r^2,
+\]
+and the same bounds for the reflected chart. Also
+\[
+|\delta q_j-\delta\widetilde q_j|\le2E,\qquad
+|\delta c_j-\delta\widetilde c_j|
+=|\Delta_i^2e_j|\le4E.
+\]
+Consequently the difference of the product-covariance terms in (13) is bounded by
+\[
+\frac{|\delta c-\delta\widetilde c|\,|\delta q|
++|\delta\widetilde c|\,|\delta q-\delta\widetilde q|}{4}
+\le C_D\left(\frac{p^2nE}{r}+\frac{p^6nE}{r^2}\right),
+\]
+and the difference of the square-covariance terms is at most
+\[
+\frac{(|\delta c|+|\delta\widetilde c|)
+|\delta c-\delta\widetilde c|}{4}
+\le C_D\frac{p^6nE}{r^2}.
+\]
+Summing over \(h\le p\) rows and dividing by the cap denominator \(z+\widetilde z\ge2n\) gives a total commutator contribution
+\[
+C_D\left(\frac{p^3E}{r}+\frac{p^7E}{r^2}\right).
+\tag{14}
+\]
+For \(r\gg p^4\), the second term is absorbed by the first. Thus the \(c_jq_j\) and \(c_j^2\) nonlinearities do **not** by themselves obstruct the two-column averaged cap identity: their covariance is linear in the existing error scale \(E\), not an \(E\)-independent floor.
+
+The top-square term has the parallel exact identity
+\[
+\frac{z_i^2-\widetilde z_i^2+z_{i+1}^2-\widetilde z_{i+1}^2}{2}
+=(\bar z+\overline{\widetilde z})\,\bar e_z
++\frac{\delta(z+\widetilde z)\,\delta e_z}{4},
+\tag{15}
+\]
+where \(\bar e_z=(e_z(i)+e_z(i+1))/2\) is precisely the top averaged row error \(e_h(i+1)\). The adjacent-\(z\) variation estimate makes the last term \(O_D(p^3nE/r)\), again at the same absorbable scale after division by \(z+\widetilde z\).
+
+This supplies a concrete route around the hybrid seam obstruction: average the two exact integer-column cap identities and retain the covariance terms (13) explicitly, rather than forming the false hybrid chart. It is not yet a complete even-height proof. The averaged cap controls \(e_h\), not \(e_z\) pointwise; an alternating top-slope mode \(e_z(i+1)=-e_z(i)\) is invisible to the average. A final top-boundary argument must eliminate that mode (or show it is harmless for the target cell congruence), and the averaged strip equations still need a full maximum-principle/contraction derivation. This is the next critical proof obligation.
+
 ## Formal and computational evidence
 
 - The Lean file EvenHeightBentSeam10.lean contains 14 strict kernel-checked declarations for the hybrid height/drop identities, the single seam flux-numerator formula, longitudinal/transverse seam identities, and the two linear residual decompositions. It compiles with Lean 4.36.0-rc2, --trust=0, warnings-as-errors, and no sorry.
