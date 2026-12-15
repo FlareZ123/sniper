@@ -94,6 +94,85 @@ C'd\rho\left(D+\sum_iH_i\right)
 \]
 for an absolute \(C'\). Absorbing \(2/g\) into the constant proves the claim. \(\square\)
 
+
+
+## Stronger special case: all real conjugates remain in a sector
+
+There is a sharper consequence when \(K\) is totally real and every real embedding preserves the angular-sector hypothesis projectively.
+
+Assume that for every embedding \(\sigma:K\hookrightarrow\mathbb R\), the projective directions
+\[
+[\sigma(x_i):\sigma(y_i)]\in\mathbb{RP}^1
+\]
+are distinct and lie in some projective arc of width at most \(\pi/6\) (the arc may depend on \(\sigma\)). Equivalently, for every \(i\ne j\) and every \(\sigma\),
+\[
+|\sigma(c_{ij})|\ge\sqrt3/2,\qquad
+|\sigma(\Delta_{ij})|\le1/2,
+\]
+where \(\Delta_{ij}=x_iy_j-y_ix_j\); distinctness also gives \(|\sigma(c_{ij})|<1\). Then
+\[
+\boxed{D(D-1)\le C\rho\left(D+\sum_i h([x_i:y_i])\right)}
+\]
+with an absolute constant independent of \(d=[K:\mathbb Q]\).
+
+### Proof
+
+Use only the finite-place certificates of Theorem 4.1, so every local defect is \(\delta_{\mathfrak p}=0\). Put
+\[
+W_{\mathfrak p}(i,j)=-\log|c_{ij}|_{\mathfrak p}.
+\]
+The finite-place matching estimate is the same ultrametric argument as above:
+\[
+m_-(W_{\mathfrak p})\le\sum_i\log M_{i,\mathfrak p},
+\qquad M_{i,\mathfrak p}=\max(|x_i|_{\mathfrak p},|y_i|_{\mathfrak p})\ge1.
+\]
+Therefore
+\[
+\sum_{\mathfrak p}\mu_{\mathfrak p}m_-(W_{\mathfrak p})
+\le\sum_i\sum_{\mathfrak p}\mu_{\mathfrak p}\log M_{i,\mathfrak p}
+\le d\sum_iH_i+\frac{dD}{2}\log2,
+\tag{4}
+\]
+where the last inequality follows from the projective-height formula and
+\[
+2^{-1/2}\le\max(|\sigma(x_i)|,|\sigma(y_i)|)\le1
+\]
+at every real embedding.
+
+For the \(F\)-condition in Proposition 8.1, the product formula gives
+\[
+-\sum_{\mathfrak p}\mu_{\mathfrak p}W_{\mathfrak p}(i,j)
+=-\sum_{\sigma:K\hookrightarrow\mathbb R}\log|\sigma(c_{ij})|\ge0,
+\]
+because every conjugate cosine has modulus strictly below \(1\).
+
+For the \(Q\)-gap, Theorem 4.1 gives
+\[
+Q_{\mathfrak p}(i,j)\le
+\log\left|c_{ij}/\Delta_{ij}\right|_{\mathfrak p}.
+\]
+Summing over finite places and applying the product formula,
+\[
+\sum_{\mathfrak p}\mu_{\mathfrak p}Q_{\mathfrak p}(i,j)
+\le-\sum_{\sigma:K\hookrightarrow\mathbb R}
+\log\left|\sigma(c_{ij}/\Delta_{ij})\right|
+\le-dg,\qquad g=\frac12\log3,
+\]
+since every conjugate satisfies \(|\sigma(c_{ij}/\Delta_{ij})|\ge\sqrt3\).
+
+The span of the finite-place matrices has dimension at most \(\rho\), as in the source's rank argument. Apply Proposition 8.1 with \(\theta=1/2\), gap \(dg\), and zero defect sum. Using (4),
+\[
+\frac{dg}{2}D(D-1)
+\le2C_1\rho\,d\left(\sum_iH_i+\frac D2\log2\right).
+\]
+Cancel \(d\) and absorb the absolute constants. This proves the claimed bound. \(\square\)
+
+### Why the extra hypothesis matters
+
+The all-embeddings sector condition is much stronger than the original one-embedding hypothesis. It is precisely what makes the product-formula gap grow like \(d\), allowing the degree factor to cancel while using only finite-place certificates. General number fields may have complex embeddings, and even totally real conjugates need not preserve the sector. Thus this result is a structured subcase, not a resolution of the original exponent question.
+
+The finite-place matching estimate is already formalized in the source companion project. The new all-embeddings product-formula assembly is not yet formalized here. Independent review and novelty assessment remain pending.
+
 ## Scope and limitations
 
 - The proof is a direct height-budget application of the source's one-budget Proposition 8.1; the main estimate is the matching-compatible local bound (2).

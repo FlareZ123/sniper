@@ -14,7 +14,9 @@ The proof uses the matching-compatible local height estimate and the source's fi
 
 Lean formalization: the source companion project already kernel-checks the angular-rank theorem and the integer-vector height theorem. This run adds `sims/AlgebraicHeightBound146.lean`, an attempted formalization of the archimedean matching/height estimate, pending the Mathlib CI job. The separate `ExponentMap146.lean` file checks exact rational specializations only; the Python Fraction test checks strict monotonicity on a finite rational grid. None of these is a proof of the open exponent problem.
 
-Next: (1) obtain independent audit of the height/degree corollary; (2) examine whether the field-degree factor can be reduced using the special Cayley relation \(x^2+y^2+z^2-2xyz=1\); (3) search for a construction with \(D\) close to \(\rho^2\), or a uniform intermediate exponent. Preserve the explicit open status; no complete solution count.
+Additional derived special case: if K is totally real and every real embedding sends all projective directions into a projective arc of width at most π/6, use only finite-place certificates. The product formula then gives a gap d*(log 3)/2, the defect sum is zero, and the degree cancels from the height budget, yielding D(D-1) << ρ(D+Σ h_i). This is a structured corollary, not the arbitrary-real theorem; independent review pending. See the added section in algebraic-height-bound-agent146.md.
+
+Next: (1) obtain independent audit of both height bounds; (2) examine whether the field-degree factor can be reduced in the unrestricted case using the special Cayley relation \(x^2+y^2+z^2-2xyz=1\); (3) search for a construction with \(D\) close to \(\rho^2\), or a uniform intermediate exponent. Preserve the explicit open status; no complete solution count.
 
 ---
 
