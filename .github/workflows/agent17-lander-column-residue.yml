@@ -1,0 +1,25 @@
+name: Agent17 Lander column-residue certificates
+on:
+  push:
+    branches: [ci/agent17]
+    paths:
+      - '.github/workflows/agent17-lander-column-residue.yml'
+      - 'problems/landers-conjecture/sims/check_column_residue17.py'
+      - 'problems/landers-conjecture/im-results/column-residue-variance-agent17.md'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact literal certificates and vector regression
+        run: python3 problems/landers-conjecture/sims/check_column_residue17.py
+      - name: Independently scan the exact public tables
+        run: |
+          set -euo pipefail
+          ROOT=https://raw.githubusercontent.com/Generalised-Superintelligence/Cyclic-Difference-Sets/d7001c09e4338dbc0a6bdd17ab924379681339c3/checks/gsi-r-0024/data
+          curl --fail --location --retry 3 "$ROOT/cyclic_open.csv" -o /tmp/cyclic_open.csv
+          curl --fail --location --retry 3 "$ROOT/abelian_open.csv" -o /tmp/abelian_open.csv
+          python3 problems/landers-conjecture/sims/check_column_residue17.py --cyclic /tmp/cyclic_open.csv --abelian /tmp/abelian_open.csv
