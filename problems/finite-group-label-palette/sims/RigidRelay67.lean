@@ -105,12 +105,17 @@ theorem d2_beta_zero (m : Nat) (_hm : m <= 2) (hp : m % 2 = 1) :
 theorem d2_beta_one (m : Nat) (_hm : m <= 2) (hp : m % 2 = 0) :
     (1 + m) % 4 = 1 \/ (1 + m) % 4 = 3 := by omega
 
+theorem d1_single_choice (m : Nat) (p : Bool) (hm : m <= 1)
+    (hp : m % 2 = p.toNat) : m = p.toNat := by
+  cases p <;> simp [Bool.toNat] at hp <;> omega
+
 #print axioms rigid_relay_iff
 #print axioms relay_choices_consecutive
 #print axioms relay_choices_distinct
 #print axioms leaf_adjustment
 #print axioms cubic_cavity_adjustment
 
+#print axioms d1_single_choice
 #print axioms high_choices
 #print axioms d2_beta_zero
 #print axioms d2_beta_one
