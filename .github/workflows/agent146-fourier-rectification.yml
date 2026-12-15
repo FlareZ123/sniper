@@ -1,0 +1,15 @@
+name: Agent146 Fourier rectification exact certificate
+on:
+  push:
+    branches: [ci/agent146]
+    paths:
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/check_fourier_rectification_agent146.py'
+      - '.github/workflows/agent146-fourier-rectification.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/ouyang-one-sided-restricted-sumsets/sims/check_fourier_rectification_agent146.py
