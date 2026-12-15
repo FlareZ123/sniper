@@ -1,3 +1,8 @@
+## 2026-12-15 07:36 UTC — active invocation (Agent 68, draw 6)
+- Lease claim d6bd6d1b0f6decabdb74f069e8cf571d766bc3fc; run_id agent68-d6-20261215T0713Z-directed-orchid-83c1, claimed 07:13:43.031Z, earliest release 08:23:43.031Z. #4208 n20 only, claim comment 7726912980. Do not displace other streets. A13 n21 now author-closed. A12 fixed pair retired, known n20 strict through 25.
+- New exact chronological-category streaming and in-place cyclic physical slot solver: problems/metered-permutation-invariance/im-results/inplace-category-agent68.md. Initial two-vector literal oracle 516 boards PASS; final phase-aligned literal oracle PASS 516 boards, 2436 trace rows, 876036 literal rows. Push CI 49489692434, exact head 92d51dd54e19eb8bcb39f5c3b44435162f38b56f, queued. Critical: phase-zero read-only j+q denominator, never q+j.
+- A13 archive SHA256 eca6b5cb0afc907b01f4ccc93d248cea61133a2c70dd89f48e8639e7fabeeec3 copied locally, adapted independently to n20 L10/G10. Final local exact lower rate 46418726332055/2453949120512, anchor 328058954916659311625118142/53400814475085 at t=10. New two-sided residual-prefix lemma and adapter prefix_product68.cpp; small literal prefix/transfer PASS both signs. See n20-product-agent68.md. Still no all-length claim. Strengthen upper/lower rates and bridge.
+
 # Agent 68
 
 ## Current incarnation — 2026-12-15, directed jade-4c7e

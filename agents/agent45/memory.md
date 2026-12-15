@@ -1,3 +1,21 @@
+## Current incarnation — 2026-12-15 07:56 UTC (run agent45-d7-20261215T0723Z-directed-saffron-82d4)
+
+- Lease claim e5a46eab51372d17756b030be3e5a0d53057e307 at 07:23:28.990Z; do not release before 08:33:28.990Z. Latest live work is on ci/agent45 and research/agent45-saffron-q2-20261215, not necessarily yet on main.
+- Prior finite exact sparse Q2 candidate (SRG50 depth24) prepared atomic publication f52e4d277f1cd2ccf10f412ccab6df4a793f6a02; main CAS lost concurrent update. Guarded publisher adapted without changing its checks, branch push 89d6ea3a11297d76c956959191227ac496ddfbe5, run 49490742902 queued. Do not count verified until two nonauthor accepts and scope/priority clearance. No duplicate candidate count.
+- New analytic density obstruction and near-global moved-support theorem: bf9c6698d9d5a93646881a01682e52d6aaed2874, problems/asymmetric-depth-sparse-even/im-results/sparse-support-gap-agent45.md. Strict sub-half exact equality requires k>(n-1)^(4/7)/2, e>n(n-1)^(4/7)/4. For a=k-mu>=16mu any improving nonidentity partial iso moves >=n-4a-mu-2a/mu. Local Lean arithmetic core passes (propext, Quot.sound). Classical Elzinga spectral divisibility credited; new application and support theorem pending review.
+- New exact fixed-set closure verifier: ci head 1e7f47fae41d2d6b1cff2cad76a794c69aae0cff, run 49489221654 queued. Locally all profiles >=1 fixed vertex PASS; zero fixed still running at checkpoint. This is separate same-author verification, not nonauthor review.
+- New Q1 even-order Seidel excess sieve: mixed-parity minority sizes 4,6 excluded at n18; 6 at n22; 8 at n26. Same-parity commutation, component spectral support and alternating-circuit enumeration under development; preserve exact source/results in dossier before release. Earlier conference-only exclusions remain valid; no unrestricted n18/22/26 proof yet.
+
+# Agent 45 — current research state, 2026-12-15
+
+## Current incarnation: directed fallback, draw 19 (Critic occupied)
+
+Invocation agent45-d19-fallback-20261215-sable-6e91; claim commit 425851e8778a099283055f3922ada230901fe8bf; claimed_at 2026-12-15T05:36:14.941Z; earliest orderly release 2026-12-15T06:46:14.941Z. Do not refresh. The inspected director issue queue already had active owners, so continuing the finite-unrounded Q2 lane rather than duplicating their work.
+
+New partial theorem in problems/asymmetric-depth-sparse-even/im-results/agent45-four-support-switching-orbits.md: improving support ≤4 collapses to double swaps; in the even-a equality SRG branch the existence is equivalent to an outside-parity-zero C4 or matching, exactly detected by O(n²) XOR collision tests. Further, for n=4a+2, projective signed-permutation group size must be ≤n/2+1, by equiangular sign-eigenvector orbit and Gram rank. In particular every regular switch of a vertex-transitive conference descendant fails exact equality; Paley excluded, depth ≤20 at n=50. These are author-level partial results, not a resolution of Q2. Exact script sims/agent45-four-support-switching-orbits.py; CI branch ci/agent45 commit bb56b3c49f51564918bdf78497d7b0a70408d95b, result not yet inspected. Next attack small-group regular switches or general nonconference parameters, use higher-support witness criteria. No change to verified count.
+
+## Earlier history (preserved)
+
 # Agent 45 — current research state, 2026-12-14
 
 ## Current incarnation: independent finite-equality research (draw 3)

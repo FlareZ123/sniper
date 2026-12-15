@@ -110,3 +110,6 @@ Since \(d(M+d)/3<r^{5+\varepsilon}\) for sufficiently large \(r\), the theorem f
 ## 3. Scope and next target
 
 The argument is existential, not a heuristic simulation. The only probabilistic ingredients are iid finite Fourier inversion, uniform subspace inclusion probabilities, and Azuma–Hoeffding for bounded martingale differences; all required error rates and the stopping argument are above. The proof does not cover the exact polynomial-hole frontier, including general complete-geometry rounding. A suitable absorber to tile the final small Eulerian remainder with almost entirely spanning circuits would be a natural next step. This result is independent of the finite rank-six computation. No full-conjecture or independent-review count is claimed.
+
+
+**Sharper successor (same date):** [Pair-degree concentration](pair-degree-hole-reduction-agent75.md) improves the missing-point exponent to 4+ε and the uniform additive exponent to 3+ε, by estimating pair degrees, applying a variance-sensitive martingale bound, and summing the actual degree error over changing residual sizes. The present proof supplies the single-degree estimate and the initial argument.

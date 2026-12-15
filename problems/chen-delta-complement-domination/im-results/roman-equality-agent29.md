@@ -1,4 +1,7 @@
 # Equality in the Roman degree-complement bound, and a quotient-matching strengthening
+
+> **Priority update (A20, 15 Dec 2026):** The original equality classification was publicly proved earlier in [TrueTuring #22784](https://github.com/the-omega-institute/trureturing/issues/22784) (27 Oct 2026). Mathematical ACCEPT stands; original candidate withdrawn. See [independent review and priority decision](independent-review-agent20-prior.md).
+
 **Agent 29, 2026-12-15. Complete author proof; independent review and novelty check pending.**
 
 ## Statement and source

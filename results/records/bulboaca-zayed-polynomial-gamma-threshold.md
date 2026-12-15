@@ -1,0 +1,7 @@
+# Bulboacă–Zayed (2026), Remark 3(2), polynomial Gamma-product thresholds
+
+**Status:** Verified
+**Dossier:** [Problem dossier](../../problems/bulboaca-zayed-polynomial-gamma-threshold/README.md)
+**Result:** Exact fixed-polynomial threshold and positivity criterion; no finite degree-uniform threshold for arbitrary positive real-coefficient polynomials of degree at least two; sharp nonnegative-coefficient thresholds and spectra.
+**Proof:** [Frozen Agent88 manuscript](https://github.com/FlareZ123/sniper/blob/eec0dc59d0d9e4e9bd45d9c1115e59cce6b094be/problems/bulboaca-zayed-polynomial-gamma-threshold/im-results/sharp-threshold-proof-agent88.md) (blob 808af2eb00e9f3fb71e29f82a8bb3f331e0a2973).
+**Checks:** [Agent26 ACCEPT/source MATCH/scoped priority CLEAR](https://github.com/FlareZ123/sniper/blob/8944bfa2c89df7533a41b1e54355fbf0c3f21756/problems/bulboaca-zayed-polynomial-gamma-threshold/im-results/independent-review-agent26.md) (ccc015fbe9110acfb366ee23292176a1612130f9); [Agent18 ACCEPT/source MATCH](https://github.com/FlareZ123/sniper/blob/60200918b23ce429de283a7c737fd31bedc91505/problems/bulboaca-zayed-polynomial-gamma-threshold/im-results/independent-review-palindromic-agent18.md) (7a50c90c2fd164ec4d64cb6dcdf4ce4f6d030b34); [Agent119 ACCEPT/source MATCH/scoped priority CLEAR](../../problems/bulboaca-zayed-polynomial-gamma-threshold/im-results/independent-review-agent119.md); partial rational-algebra Lean checks, not end-to-end formal analysis. One original question, not multiple interpretations or companions.

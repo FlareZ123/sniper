@@ -7,6 +7,7 @@ and shell syntax for statically identified Bash/POSIX steps. It is not
 GitHub's workflow validator or a guarantee of scheduling or execution.
 """
 import argparse
+import ast
 import json
 import os
 from pathlib import Path
@@ -75,6 +76,18 @@ def direct_script_inputs(script):
                             or re.fullmatch(r"-D[A-Za-z0-9_.]+=[A-Za-z0-9_-]+", args[0])):
                 args.pop(0)
             suffix = ".lean"
+        elif command in ("bash", "sh"):
+            # Only options that do not consume a script/command argument.
+            # -c, -s, -o, -O and unknown options are deliberately not inferred.
+            while args and (re.fullmatch(r"-[euvxn]+", args[0])
+                            or (command == "bash" and args[0] in ("--noprofile", "--norc"))):
+                args.pop(0)
+            suffix = ".sh"
+        elif command.startswith("./") and command.endswith(".sh"):
+            path = command[2:]
+            if literal_path(path):
+                found.add(path)
+            continue
         else:
             continue
         if args and args[0] == "--":
@@ -160,7 +173,134 @@ DOUBLE_ESCAPED_CHECKSUM = re.compile(
 )
 
 
-def literal_git_pin_notes(root, job, steps, revision, report, note, where):
+def tracked_regular_blob(revision, path):
+    # Paths are already checked by literal_path; --full-tree makes the lookup
+    # repository-root relative even when preflight is launched in a subdirectory.
+    raw = git("ls-tree", "-z", "--full-tree", revision, "--", path)
+    if raw:
+        entries = raw.rstrip(b"\0").split(b"\0")
+        if len(entries) == 1:
+            metadata, name = entries[0].split(b"\t", 1)
+            mode, kind, oid = metadata.decode("ascii").split()
+            if (mode in ("100644", "100755") and kind == "blob"
+                    and name.decode("utf-8") == path):
+                return oid
+    return None
+
+
+def literal_local_dependency_notes(steps, checkout_index, shell, push, revision, report, note, where):
+    """Bounded, exact-tree leads for local action manifests and sibling Python imports.
+
+    No module is imported or executed. This is not a dependency-closure solver:
+    dynamic imports, packages, dotted/relative imports, import hooks, flags and
+    runtime sys.path changes may alter the actual dependencies.
+    """
+    sparse = literal_sparse_roots(steps)
+    includes, excludes = push.get("paths"), push.get("paths-ignore")
+    if not isinstance(includes, list) or not all(literal_path(p) for p in includes):
+        includes = None
+    if not isinstance(excludes, list) or not all(literal_path(p) for p in excludes):
+        excludes = None
+    cache, scanned, edges = {}, set(), set()
+    checks = report["local_dependency_checks"]
+    budget = report["local_dependency_budget"]
+
+    class BudgetExceeded(Exception):
+        pass
+
+    def incomplete(loc, reason):
+        report["local_dependency_scan_incomplete"] = True
+        note(loc, "local dependency scan incomplete: " + reason)
+
+    def lookup(path):
+        if path not in cache:
+            if budget["probes"] >= 128:
+                raise BudgetExceeded("128 exact path probes")
+            budget["probes"] += 1
+            cache[path] = tracked_regular_blob(revision, path)
+        return cache[path]
+
+    def record(row):
+        if len(checks) >= 64:
+            raise BudgetExceeded("64 local dependency records")
+        checks.append(row)
+
+    def coverage(path, loc):
+        if sparse is not None and not any(
+                path == p or path.startswith(p + "/") for p in sparse[1]):
+            note(loc, "local dependency outside positive root-anchored sparse checkout: " + path)
+        if ((includes is not None and path not in includes)
+                or (excludes is not None and path in excludes)):
+            note(loc, "local dependency outside literal push path coverage: " + path)
+
+    def imports(path, blob, loc):
+        if path in scanned:
+            return
+        if budget["sources"] >= 32:
+            raise BudgetExceeded("32 Python sources")
+        scanned.add(path)
+        budget["sources"] += 1
+        try:
+            if int(git("cat-file", "-s", blob).decode("ascii").strip()) > 128 * 1024:
+                incomplete(loc, "Python source exceeds 128 KiB: " + path)
+                return
+            tree = ast.parse(git("cat-file", "blob", blob), filename=path)
+        except (SyntaxError, ValueError, UnicodeError, RecursionError, subprocess.CalledProcessError) as exc:
+            incomplete(loc, path + ": " + str(exc)[:180])
+            return
+        names = set()
+        for node in tree.body:
+            if isinstance(node, ast.Import):
+                names.update(alias.name for alias in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                names.add(node.module)
+        parent = path.rpartition("/")[0]
+        for name in sorted(names):
+            # Only literal top-level single-component siblings. In particular,
+            # missing third-party or standard-library imports are not reported.
+            if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name):
+                continue
+            sibling = (parent + "/" if parent else "") + name + ".py"
+            pin = lookup(sibling)
+            if pin is None or (path, sibling) in edges:
+                continue
+            edges.add((path, sibling))
+            record({"where": loc, "kind": "python-sibling-import", "source": path,
+                    "source_blob": blob, "path": sibling, "tracked": pin,
+                    "status": "tracked-lead"})
+            coverage(sibling, loc)
+            imports(sibling, pin, loc)
+
+    try:
+        for i, step in enumerate(steps):
+            if i <= checkout_index or not isinstance(step, dict):
+                continue
+            loc = where + ".steps[" + str(i + 1) + "]"
+            uses = step.get("uses")
+            if isinstance(uses, str) and uses.startswith("./") and literal_path(uses[2:]):
+                candidates = [uses[2:] + "/action.yml", uses[2:] + "/action.yaml"]
+                found = {p: pin for p in candidates if (pin := lookup(p)) is not None}
+                status = "tracked" if len(found) == 1 else "missing" if not found else "ambiguous"
+                record({"where": loc, "kind": "local-action-manifest", "uses": uses,
+                        "candidates": candidates, "tracked": found, "status": status})
+                if status == "tracked":
+                    coverage(next(iter(found)), loc)
+                else:
+                    note(loc, "local action manifest " + status + " at " + revision + ": " + uses
+                         + "; stage the correct manifest or explain generated inputs")
+            if (not isinstance(step.get("run"), str) or "working-directory" in step
+                    or step.get("shell", shell) not in ("bash", "sh")):
+                continue
+            for path in direct_script_inputs(step["run"]):
+                if path.endswith(".py"):
+                    blob = lookup(path)
+                    if blob is not None:
+                        imports(path, blob, loc)
+    except BudgetExceeded as exc:
+        incomplete(where, str(exc))
+
+
+def literal_revision_notes(root, job, steps, push, revision, report, note, where):
     # Compare against a tracked revision only for a single ordinary checkout of
     # the current repository. Explicit checkout refs and custom directories
     # are not inferred. No proposed shell commands are executed.
@@ -190,6 +330,8 @@ def literal_git_pin_notes(root, job, steps, revision, report, note, where):
         if isinstance(run, dict):
             shell = run.get("shell", shell)
 
+    literal_local_dependency_notes(steps, checkout_index, shell, push, revision, report, note, where)
+
     for i, step in enumerate(steps):
         if (i <= checkout_index or not isinstance(step, dict)
                 or not isinstance(step.get("run"), str) or "working-directory" in step
@@ -201,6 +343,20 @@ def literal_git_pin_notes(root, job, steps, revision, report, note, where):
                 r"\b(?:cd|pushd|popd|source|eval)\b", script):
             continue
         loc = where + ".steps[" + str(i + 1) + "]"
+        for path in direct_script_inputs(script):
+            checks = report["script_input_checks"]
+            if len(checks) >= 64:
+                if not report.get("script_input_checks_truncated"):
+                    report["script_input_checks_truncated"] = True
+                    note(loc, "literal tracked script audit capped at 64 checks")
+                break
+            actual = tracked_regular_blob(revision, path)
+            status = "tracked" if actual is not None else "missing"
+            checks.append({"where": loc, "path": path, "tracked": actual, "status": status})
+            if actual is None:
+                note(loc, "literal script absent as a regular tracked blob: " + path
+                     + " at " + revision
+                     + "; stage the replay input or explain its generation/nonregular entry")
         for line in script.splitlines():
             match = GIT_PIN.fullmatch(line)
             if not match:
@@ -210,18 +366,11 @@ def literal_git_pin_notes(root, job, steps, revision, report, note, where):
             if not literal_path(path):
                 continue
             if len(report["git_pin_checks"]) >= 64:
-                note(loc, "literal Git pin audit capped at 64 checks")
-                return
-            raw = git("ls-tree", "-z", revision, "--", path)
-            actual = None
-            if raw:
-                entries = raw.rstrip(b"\0").split(b"\0")
-                if len(entries) == 1:
-                    metadata, name = entries[0].split(b"\t", 1)
-                    mode, kind, oid = metadata.decode("ascii").split()
-                    if (mode in ("100644", "100755") and kind == "blob"
-                            and name.decode("utf-8") == path):
-                        actual = oid
+                if not report.get("git_pin_checks_truncated"):
+                    report["git_pin_checks_truncated"] = True
+                    note(loc, "literal Git pin audit capped at 64 checks")
+                break
+            actual = tracked_regular_blob(revision, path)
             status = "match" if actual == expected else "missing" if actual is None else "mismatch"
             report["git_pin_checks"].append({"where": loc, "path": path, "expected": expected,
                                              "tracked": actual, "status": status})
@@ -229,6 +378,15 @@ def literal_git_pin_notes(root, job, steps, revision, report, note, where):
                 note(loc, "literal Git pin " + status + ": " + path
                      + "; expected " + expected + ", tracked " + str(actual)
                      + " at " + revision + "; reconcile the input, do not relax the pin")
+
+
+def literal_message_gate_note(condition, note, where):
+    # A lexical navigation aid, not an Actions expression evaluator.
+    if isinstance(condition, str) and re.search(
+            r"\bgithub\.event\.head_commit\.message\b", condition, re.IGNORECASE):
+        note(where, "if references the push head-commit message; a matching "
+             "branch/path push may still skip this job or step. Prefer literal "
+             "dependency paths for independent replays, or check the intended message.")
 
 
 def preflight(source, lease_path, revision=None):
@@ -242,6 +400,9 @@ def preflight(source, lease_path, revision=None):
         revision = resolve_commit(revision)
         report["revision"] = revision
         report["git_pin_checks"] = []
+        report["script_input_checks"] = []
+        report["local_dependency_checks"] = []
+        report["local_dependency_budget"] = {"probes": 0, "sources": 0}
     errors, notes = report["errors"], report["notes"]
 
     def error(where, message):
@@ -313,6 +474,7 @@ def preflight(source, lease_path, revision=None):
         if not isinstance(job, dict):
             error(where, "job is not a mapping")
             continue
+        literal_message_gate_note(job.get("if"), note, where + ".if")
         if "uses" in job:  # reusable workflow call, no local run steps
             note(where, "reusable workflow body not inspected")
             continue
@@ -321,7 +483,7 @@ def preflight(source, lease_path, revision=None):
             error(where, "expected a nonempty steps list")
             continue
         literal_input_notes(root, job, steps, push, note, where)
-        literal_git_pin_notes(root, job, steps, revision, report, note, where)
+        literal_revision_notes(root, job, steps, push, revision, report, note, where)
         runner = job.get("runs-on")
         # Only infer the default shell for explicit GitHub-hosted Unix labels.
         fallback = ("bash" if isinstance(runner, str) and
@@ -332,6 +494,7 @@ def preflight(source, lease_path, revision=None):
             if not isinstance(step, dict):
                 error(loc, "step is not a mapping")
                 continue
+            literal_message_gate_note(step.get("if"), note, loc + ".if")
             uses = step.get("uses")
             if isinstance(uses, str) and uses.split("@", 1)[0].lower() == KNOWN_UNAVAILABLE:
                 error(loc, "known unavailable leanprover/lean4-action; use the tracked "
@@ -353,7 +516,7 @@ def preflight(source, lease_path, revision=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lease-path", required=True, help="canonical claimed lease path; syntax only")
-    parser.add_argument("--revision", help="optional tracked commit for literal Git hash-object pin comparison")
+    parser.add_argument("--revision", help="optional tracked commit for literal script presence and Git hash-object pin comparison")
     parser.add_argument("workflow", type=Path, help="proposed local workflow YAML")
     args = parser.parse_args()
     try:

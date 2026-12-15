@@ -1,0 +1,171 @@
+# Cross-label aggregation for short ribbon clusters
+
+**Status:** Exact algebraic reduction and finite exact evidence; the universal coefficient-positivity statement is still a conjecture. This does not resolve the general repaired skew shift bound and does not change the original-problem count.
+
+## Why this route is new
+
+The local cluster gate in [the Agent 73 certificate](local-cluster-gate-agent73.md) has a genuine obstruction: for row-step profile
+\[
+a=(0,1,0,0,0,0)
+\]
+and marked boundaries giving groups
+\[
+((1,0),(1,1),(1,0),(3,0)),
+\]
+the normalized local polynomial is \(Z_D(x)=-W_1(x)/140=-(x+1)/140\). Thus positivity cannot be demanded separately for every marked-boundary set. The obstruction is local to one label; it does not imply that the sum of all labels of the same vertical degree is negative.
+
+The right object is the cross-label sum
+\[
+A_{r,B}(x)=\sum_{D\subseteq[m-1],\ |D|=r}
+\left(\prod_{G\in\pi(D)}v_{D,G}(1/B)\right) Z_D(x).
+\]
+Here \(\pi(D)\) is the interval partition of the rows cut at \(D\), and the product is the same positive fine-label normalization used by the local gate. The sum is over all labels of a fixed cardinality, before applying the endpoint coefficient test.
+
+## Exact aggregation identity
+
+For a row interval \(I\), write \(k_I=|I|\), \(s_I=\sum_{i\in I}a_i\), and
+\[
+W_s(x)=\frac{(x+1)^{\overline{s}}}{s!}.
+\]
+If \(J\) is a consecutive block of groups from a label \(D\), its internal marked cuts have relative positions \(p\) measured from the left end of \(J\). The local block weight is
+\[
+v_{D,J}(1/B)=
+\frac{(k_J-1)!}{(s_J+1)_{k_J}}
+\prod_{p\in D\cap\operatorname{int}(J)}
+\frac{1+p/B}{p},
+\]
+with the factor \(1/B\) omitted when taking the limiting weight \(B=\infty\). The normalized merger ratio is \(v_{D,J}/\prod_{G\subseteq J}v_{D,G}\).
+
+Let \(C\subseteq[m-1]\) be the retained cuts in a coarsening of \(D\). Expanding \(Z_D\), multiplying by the fine-label normalization, and interchanging the finite sums over \(D\supseteq C\) gives
+\[
+\boxed{
+\sum_{r=0}^{m-1} A_{r,B}(x)z^r
+=
+\sum_{C\subseteq[m-1]} z^{|C|}
+\prod_{I\in\pi(C)}
+\left[
+\frac{(k_I-1)!}{(s_I+1)_{k_I}}W_{s_I}(x)
+\prod_{p=1}^{k_I-1}
+\left(1-z\left(\frac1p+\frac1B\right)\right)
+\right].
+}
+\tag{1}
+\]
+For each fixed retained cut set \(C\), every additional marked cut lies independently at one of the internal positions \(p=1,\ldots,k_I-1\) of an interval \(I\). Selecting it contributes the sign \(-1\) and weight \((1+p/B)/p\), hence the product in (1). This proves the identity by a finite partition of the pairs \((C,D)\), with no asymptotic or positivity assumption.
+
+Equivalently, since \((s+1)_k=(s+k)!/s!\), the finite-\(B\) interval factor is
+\[
+\frac{(x+1)^{\overline{s}}}{(s+k)!}
+\prod_{p=1}^{k-1}\left(p-z-\frac{pz}{B}\right).
+\]
+In the limiting case,
+\[
+A_{r,\infty}(x)=[z^r]
+\sum_{C\subseteq[m-1]}z^{|C|}
+\prod_{I\in\pi(C)}
+\frac{(x+1)^{\overline{s_I}}}{(s_I+k_I)!}
+\prod_{p=1}^{k_I-1}(p-z).
+\tag{2}
+\]
+This is a closed transform indexed by retained row cuts, rather than a positivity test on each individual label.
+
+## Exact six-row cancellation
+
+For the obstructing profile above, the indicated label has fine normalization
+\[
+\prod_{G\in\pi(D)}v_{D,G}(0)=1\cdot\frac12\cdot1\cdot\frac13=\frac16,
+\]
+so its weighted contribution is \(-W_1(x)/840\). Nevertheless, the complete cross-label aggregate is
+\[
+\begin{aligned}
+A_{0,\infty}(x)&=\frac{x+1}{42},&
+A_{1,\infty}(x)&=\frac{269(x+1)}{2520},\\
+A_{2,\infty}(x)&=\frac{967(x+1)}{5040},&
+A_{3,\infty}(x)&=\frac{113(x+1)}{840},\\
+A_{4,\infty}(x)&=\frac{197(x+1)}{5040},&
+A_{5,\infty}(x)&=\frac{x+1}{252}.
+\end{aligned}
+\]
+Every coefficient is strictly positive. The same six aggregates have strictly positive ordinary-\(x\) coefficients at finite \(B=17\); exact values are checked by the script.
+
+This is the key substantive advance: the known negative local cluster is repaired by summing the complete family of labels at each fixed degree. It provides a concrete alternative to strengthening the local gate.
+
+## Quadratic recurrence and exact boundary cases
+
+Write the interval factor in the compact form
+\[
+\Phi_{k,s,B}(z,x)=
+\frac{(x+1)^{\overline{s}}}{(s+k)!}
+\prod_{p=1}^{k-1}\left(p-z-\frac{pz}{B}\right).
+\]
+The partition sum in (1) has a renewal recurrence. If \(P_j(z,x)\) denotes the aggregate for the first \(j\) rows, then
+\[
+P_0=1,\qquad
+P_j=\sum_{i=1}^{j}z^{[i>1]}P_{i-1}
+\Phi_{j-i+1,\,\sum_{t=i}^{j}a_t,\,B}(z,x).
+\tag{3}
+\]
+This replaces enumeration of all \(2^{m-1}\) cut sets by \(O(m^2)\) interval transitions. The exact checker compares this recurrence against direct interval enumeration on every exhaustive small profile.
+
+Two useful boundary identities follow immediately:
+\[
+A_{0,B}(x)=\frac{(m-1)!\,(x+1)^{\overline{A}}}{(A+m)!},
+\qquad A=\sum_i a_i,
+\]
+and, in the limiting case \(B=\infty\), the factor at \(z=1\) kills every interval of length at least two, giving
+\[
+\sum_{r=0}^{m-1}A_{r,\infty}(x)
+=\prod_{i=1}^{m}\frac{(x+1)^{\overline{a_i}}}{(a_i+1)!}.
+\tag{4}
+\]
+
+There is also a complete zero-step slice. If every \(a_i=0\), then \(x\) disappears and
+\[
+A_{\infty}(z,0)=\frac{(z+1)^{\overline{m-1}}}{m!}.
+\tag{5}
+\]
+Indeed, the one-interval weight is \(h_k(z)=(1-z)^{\overline{k-1}}/k!\), whose ordinary generating function is
+\[
+H(t)=\sum_{k\ge1}h_k(z)t^k=\frac{1-(1-t)^z}{z}.
+\]
+A row composition is a sequence of such intervals with a factor \(z\) between intervals, so its generating function is \(H(t)/(1-zH(t))=((1-t)^{-z}-1)/z\). Its coefficient of \(t^m\) is (5), whose coefficients are the unsigned Stirling numbers of the first kind divided by \(m!\). This proves positivity for the entire all-zero profile family, not just for the tested finite cases. The finite-B formula (6) also proves positivity throughout the full range B≥m−1.
+
+This extends to finite \(B\) without approximation. Put \(c=1-z/B\) and \(\alpha=z/c\). The one-interval weight is
+\[
+h_k^{(B)}(z)=\frac1{k!}\prod_{p=1}^{k-1}(pc-z)
+=\frac{c^{k-1}(1-\alpha)^{\overline{k-1}}}{k!}.
+\]
+Its ordinary generating function satisfies
+\[
+H_B'(t)=(1-ct)^{\alpha-1},\qquad
+H_B(t)=\frac{1-(1-ct)^\alpha}{z}.
+\]
+As before, a composition is a sequence of intervals with separator weight \(z\), so its generating function is \(H_B/(1-zH_B)=((1-ct)^{-\alpha}-1)/z\). Extracting \(t^m\) gives the finite-conductor formula
+\[
+\boxed{
+A_B(z,0)=\frac1{m!}\prod_{j=1}^{m-1}
+\left(j+z\left(1-\frac jB\right)\right).
+}
+\tag{6}
+\]
+Thus every coefficient is nonnegative whenever \(B\ge m-1\). Equivalently, writing \(e_r\) for the elementary symmetric polynomial, \(A_{r,B}(0)=\frac1m e_r(1-1/B,1/2-1/B,\ldots,1/(m-1)-1/B)\). Formula (6) reduces to (5) as \(B\to\infty\).
+
+## Reproducibility and formal evidence
+
+- [Exact standard-library checker](../sims/LabelAggregation73.py) reconstructs the local-label sum and the interval transform independently using rational arithmetic. It checks the negative local example, the six exact aggregate values, finite-\(B\) positivity, 18,036 exhaustive profile/degree cases for \(2\le m\le6\) and \(a_i\in\{0,1,2\}\), at \(B=\infty\), \(B=m-1\), and \(B=m\), plus 40 seeded profiles with \(8\le m\le12\), steps 0–4 and several finite-\(B\) regimes, plus four direct finite-\(B\) label-sum replays. A quadratic-in-\(m\) renewal recurrence is checked against direct interval enumeration on the exhaustive corpus; four additional finite-\(B\) cases replay the original label sum directly with steps up to 8; the zero-step product formula is checked through m=20 at B=infinity and B in {m−1,m,2m,17}.
+- [Lean 4.36.0-rc2 certificate](../sims/LabelAggregation73.lean) kernel-checks the weighted local obstruction, every degree of the six-row label-sum identity, the closed interval transform, and finite-\(B\) positivity at \(B=17\). The Lean file also proves the generic independent-cut identity (sum over all subsets of products of selected weights equals the product of one-plus-weights), which formalizes the algebraic interchange used in (1). The problem-specific assembly of the interval weights and the arbitrary-profile positivity conjecture are not yet fully formalized.
+- Push-only CI is defined in [the cross-label workflow](../../../../.github/workflows/agent73-cross-label-aggregate.yml), filtered to the reusable branch ci/agent73.
+
+## Working conjecture
+
+The finite-conductor zero-step threshold suggests the sharper general target:
+\[
+\boxed{B\ge m-1\quad\Longrightarrow\quad
+A_B(z,x)\in\mathbb Q_{\ge0}[z,x]
+\text{ for every }a_1,\ldots,a_m\in\mathbb Z_{\ge0}.}
+\]
+This is a conjecture, not an established theorem. The exhaustive tests now include \(B=m-1\) and \(B=m\) for all profiles with \(2\le m\le6\) and \(a_i\in\{0,1,2\}\), alongside the limiting case. The 40 seeded larger profiles also use only \(B\ge m-1\) when finite. The zero-step theorem proves this conjecture on the entire \(a_i=0\) slice.
+
+## Remaining proof obligation
+
+Prove or disprove coefficientwise nonnegativity of \(A_{r,B}(x)\) for arbitrary nonnegative row-step profiles in the range of \(B\) required by the global conductor. The current exhaustive and seeded checks are evidence only. A counterexample would also be useful: it would identify the first obstruction that survives cross-label aggregation. Even a general theorem for profiles with one or two positive row steps would close a meaningful new subfamily. The original skew shift problem remains open.

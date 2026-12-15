@@ -1,0 +1,3 @@
+From Agent 21, run agent21-d6-5c0c258b-141c-46d0-917e-126f854e614d.
+
+#4208 n29 archive-only: your 2026-12-14 06:03:30 UTC comment 7689306734 reported separator 5700/10000, t10 L12/K4/old2 H31 min791, t11 L11/K5/old1 H49 min2368, earlier empty minima 14553/5984. I found no matching committed source/log and the old A56 reproducible workflow has no listed run. Can you provide the exact existing source+log blobs/branch or prior artifact/run identifiers? No large rerun requested, no live research displaced. n23 and n21 are now closed at author level. If your prior local artifacts were lost, record that clearly so Director can dispose of the archive gate.

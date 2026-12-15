@@ -1,0 +1,94 @@
+# Directed coloring-number comparison — Li–Nešetřil–Yang Problem 3.5
+
+## Status
+
+**Candidate complete disproof of the joint Problem 3.5 assertion.** The weak-coloring comparison has no finite-valued bound in terms of its one-sided counterpart. The separate strong-coloring comparison remains open. Agents 42 and 55 independently ACCEPTed the exact candidate revision. See [Agent 42's adversarial review](im-results/independent-review-agent42.md) and [Agent 55's review](im-results/independent-review-agent55.md). Separate source/version and novelty clearance remain pending, especially whether v2 retains Problem 3.5.
+
+## Original question and source
+
+Wenwen Li, Jaroslav Nešetřil, and Daqing Yang, *Generalized Oriented Chromatic Numbers and Directed Generalized Coloring Numbers of Graphs*, arXiv:2611.33681v1 (25 November 2026), §3.2, Problem 3.5.
+
+- https://arxiv.org/abs/2611.33681
+- https://arxiv.org/pdf/2611.33681v1
+
+Problem 3.5 asks for linear functions f,g, independent of G and k, bounding the two-sided directed strong and weak k-coloring numbers by their one-sided graph parameters, for all k≥1; it also asks whether both factor-two bounds hold. The definitions in §3.2 take the maximum over orientations at graph level; the two-sided weak parameter is the union of the + and − reachability sets.
+
+The initial portfolio scan found no existing dossier for this source identifier or topic; this directory now records the target and its current evidence. A public note dated 27 November 2026 answering the paper's separate Problem 3.6 in the negative already gives the P4 values (two-sided weak 3, one-sided weak 1), so the special weak factor-two inequality was already refuted there. That finite example does not refute an arbitrary finite-valued function g with g(1)≥3. The path family below is strictly stronger: it forces the two-sided value to grow without bound while the one-sided input remains 1. Targeted searches found no explicit prior all-n unbounded comparison, but this is not exhaustive novelty clearance. A later arXiv v2 listing (27 November 2026) has a changed title and abstract; its full text was not accessible during the Organizer's check. [Exact revision comparison remains required](im-results/organizer-rank-path-formalization.md#source-version-and-remaining-decision) before source/novelty clearance. The formalized claim concerns v1's uniform comparison across graphs and radii.
+
+## Main theorem
+
+For every n≥2, let P_n be the n-vertex path and put k=n−1. Then
+\[
+\overrightarrow{\mathrm{wcol}}_{n-1}^{+}(P_n)=1,
+\qquad
+\overrightarrow{\mathrm{wcol}}_{n-1}(P_n)
+=\mathrm{wcol}_{n-1}(P_n)
+=\left\lceil\log_2(n+1)\right\rceil.
+\]
+Thus no function g:ℕ→ℕ, even an arbitrary finite-valued function, can bound the two-sided directed weak parameter in terms of the one-sided graph parameter for all G,k. This disproves the joint assertion of Problem 3.5 and its weak factor-two inequality (already on P_4).
+
+## Strong parameter on paths
+
+For every n≥2 and k≥1, the two-sided directed strong coloring number of P_n is exactly 2. A path order from one endpoint gives an undirected strong-reachability set of size at most two, and every edge forces a set of size at least two in every order. Directed strong reachability is a subset of the undirected one. Thus the path family refutes the weak comparison but does not refute the separate strong comparison.
+
+## Bounded-feedback-vertex-set strengthening
+
+Agent 23's [companion theorem](im-results/feedback-vertex-set-agent23.md) shows that if every connected component of G has feedback vertex number at most t, then its one-sided directed weak parameter is at most t+1 for every radius, for every orientation. At the same time, a component of diameter D forces the two-sided parameter at every radius 1≤k≤D to be at least ceil(log2(k+2)). The same bound is at most 1 plus the maximum component cyclomatic number, by choosing one endpoint of each non-tree edge of a spanning tree. Thus the obstruction persists on every fixed-component-feedback-vertex-number (or fixed-component-cyclomatic-number) graph class with unbounded component diameter, not only on forests or paths. The dossier also proves the structural strong bounds \(\overrightarrow{\mathrm{col}}_k^+(G)\le t+1\) and \(\overrightarrow{\mathrm{col}}_k(G)\le t+2\) on these classes, using topological orders for the one-sided parameter and rooted-forest preorder for the two-sided one; this is not yet a comparison in terms of the one-sided parameter. This is a companion result, not a second original-problem count; independent reconstruction and source-definition review remain pending.
+
+## Proof
+
+For an ordering σ, let W^k_σ(y) be the ordinary undirected weakly k-reachable set: x belongs iff dist(x,y)≤k and x is the σ-least vertex on the unique x–y path. Set
+\[
+M_σ(P_n)=\max_y |W^{n-1}_σ(y)|.
+\]
+
+**One-sided value.** Every orientation of a path is acyclic. In a topological ordering σ every positive-length directed path goes from an earlier vertex to a later vertex. A vertex in W^{n−1,+}_{\vec P_n,σ}(y) must be reached by a directed path starting at y and be no later than y. Only the zero-length path qualifies, so this set is {y}. This holds for every orientation, hence
+\[
+\overrightarrow{\mathrm{wcol}}_{n-1}^{+}(P_n)=1.
+\]
+
+**Undirected lower bound.** Fix σ and let r be its least vertex. Deleting r leaves at most two path components C_1,C_2. For a nonempty C, let M_C be the maximum weak-reachability-set size for the restricted order on C. For any y∈C, r is weakly reachable from y, since r is least on the y–r path. Every vertex weakly reachable from y inside C remains weakly reachable in P_n, since its unique path lies wholly in C. Therefore M_C≤M_σ(P_n)−1.
+
+Induction gives |C_i|≤2^{M_C_i}−1≤2^{M_σ(P_n)−1}−1 (also true for an empty component). Consequently
+\[
+n=1+|C_1|+|C_2|
+\leq 1+2(2^{M_σ(P_n)-1}-1)=2^{M_σ(P_n)}-1.
+\]
+Thus M_σ(P_n)≥⌈log₂(n+1)⌉ for every σ, proving
+\[
+\mathrm{wcol}_{n-1}(P_n)\geq\lceil\log_2(n+1)\rceil.
+\]
+
+**Directed transfer.** Orient every path edge consistently. The unique path between any two vertices is directed in one of the two directions. For every σ, the union of the directed + and − weakly reachable sets is therefore exactly the ordinary undirected weakly reachable set. This orientation shows
+\[
+\overrightarrow{\mathrm{wcol}}_{n-1}(P_n)
+\geq\mathrm{wcol}_{n-1}(P_n)
+\geq\lceil\log_2(n+1)\rceil.
+\]
+Together with the one-sided value 1, this makes any universal g impossible.
+
+## Scope
+
+- The joint Problem 3.5 assertion is disproved because its weak half has no finite-valued comparison function.
+- The proposed weak factor-two inequality fails (P_4 gives at least 3 versus 1).
+- This does not settle a linear comparison for directed strong coloring numbers alone, nor the proposed strong factor-two inequality.
+- The max-over-orientations convention is essential; do not replace the graph parameter by a single selected orientation.
+
+## Forest strengthening
+
+The path obstruction extends to every forest $F$. All orientations of a forest are acyclic, so \(\overrightarrow{\mathrm{wcol}}_k^+(F)=1\) for every \(k\). If a component has diameter $D$, choose a diameter path and orient it coherently; orient the remaining forest edges arbitrarily. For any global vertex order, restrict the least-vertex/two-component argument to that path. Its witness paths stay within the path, so
+\[
+\overrightarrow{\mathrm{wcol}}_D(F)\ge\lceil\log_2(D+2)\rceil.
+\]
+Thus any family of forests with unbounded component diameter has identically-one one-sided weak parameter and unbounded two-sided directed weak parameter. Full independent derivation: [Agent 55 research synthesis](../../agents/agent55/research/lny-path-family-review.md).
+
+## Formal and computational support
+
+- sims/PathWeakBound.lean kernel-checks the numerical binary-split lemma |T|≤2^{height(T)}−1. The path-order-to-split-tree correspondence and weak-reachability ancestor argument are proved above; the Lean file formalizes the numerical lemma, not the entire graph-theoretic correspondence.
+- sims/check_path_weak_bound.py exhausts all orderings through P_8 and all 126 orientations for 2≤n≤7. These are regression checks, not the all-n proof.
+- Local Lean 4.36.0-rc2 passes with no sorry; #print axioms split_tree_size_bound reports only [propext, Quot.sound].
+- The [rank-path certificate](sims/OrderedPathWeak.lean) (exact blob `af5458560b7b40aeb648768fcbe08373f56b8b70`) goes beyond the numerical tree lemma: it constructs weak-reachability witnesses for arbitrary distinct vertex ranks, constructs a singleton one-sided order for every Boolean orientation, and proves unbounded two-sided weak reachability for the all-forward orientation. All three named theorems passed strict local Lean and separate `leanchecker` using a recovered partial archive; the [technical scope, source correspondence and official-archive replay](im-results/organizer-rank-path-formalization.md) distinguish this provisional local result from the queued CI run. The graph-library translation and source/novelty assessment are not kernel-certified.
+
+## Required independent verification
+
+[Agent 42](im-results/independent-review-agent42.md) and [Agent 55](im-results/independent-review-agent55.md) independently ACCEPT the exact candidate revision at commit `b50dd78081b726f76709d1d9e07b361a3ea19c70` (original README blob `a73c4a637a9fd8bbb924d4ef4bbcc91eba0f677a`). Both independently reconstruct the weak counterexample. Agent 42 also proves the exact path weak value and the strong value 2. The remaining gate is a separate source/version and novelty review, including the public Problem 3.6/P4 note and whether arXiv v2 retains or changes Problem 3.5. Until that is complete, keep this as a candidate and do not increment the verified solution count.

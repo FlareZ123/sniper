@@ -1,0 +1,131 @@
+name: Agent43 sixteen-prime exact orbit obstruction
+on:
+  push:
+    branches: [ci/agent43]
+    paths:
+      - '.github/workflows/agent43-orbit3049.yml'
+      - 'problems/two-edge-orbit-connectivity/sims/PrimeOrbitCutsAgent43.lean'
+      - 'problems/two-edge-orbit-connectivity/sims/check_prime_orbit_cuts_agent43.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            problems/two-edge-orbit-connectivity/sims/
+            scripts/check_lean_text_axioms.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay nine exact prime-degree orbit obstructions
+        run: |
+          set -euo pipefail
+          python3 problems/two-edge-orbit-connectivity/sims/check_prime_orbit_cuts_agent43.py | tee "$RUNNER_TEMP/prime-orbit-cuts-replay.txt"
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check candidate ranges, divisibility, primes and witnesses
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/two-edge-orbit-connectivity/sims/PrimeOrbitCutsAgent43.lean | tee "$RUNNER_TEMP/prime-orbit-cuts-axioms.txt"
+          python3 scripts/check_lean_text_axioms.py "$RUNNER_TEMP/prime-orbit-cuts-axioms.txt" \
+            --declaration no_orbits_3049 \
+            --declaration range_3049 \
+            --declaration exclude_low_3049 \
+            --declaration prime_3049 \
+            --declaration no_orbits_3229 \
+            --declaration range_3229 \
+            --declaration exclude_low_3229 \
+            --declaration prime_3229 \
+            --declaration no_orbits_3517 \
+            --declaration range_3517 \
+            --declaration exclude_low_3517 \
+            --declaration prime_3517 \
+            --declaration no_orbits_4441 \
+            --declaration range_4441 \
+            --declaration exclude_low_4441 \
+            --declaration prime_4441 \
+            --declaration no_orbits_4483 \
+            --declaration range_4483 \
+            --declaration exclude_low_4483 \
+            --declaration prime_4483 \
+            --declaration no_orbits_5119 \
+            --declaration range_5119 \
+            --declaration exclude_low_5119 \
+            --declaration prime_5119 \
+            --declaration no_orbits_5209 \
+            --declaration range_5209 \
+            --declaration exclude_low_5209 \
+            --declaration prime_5209 \
+            --declaration no_orbits_6619 \
+            --declaration range_6619 \
+            --declaration exclude_low_6619 \
+            --declaration prime_6619 \
+            --declaration no_orbits_7459 \
+            --declaration range_7459 \
+            --declaration exclude_low_7459 \
+            --declaration prime_7459 \
+            --declaration no_orbits_14821 \
+            --declaration range_14821 \
+            --declaration exclude_low_14821 \
+            --declaration prime_14821 \
+            --declaration no_orbits_18097 \
+            --declaration range_18097 \
+            --declaration exclude_low_18097 \
+            --declaration prime_18097 \
+            --declaration no_orbits_18301 \
+            --declaration range_18301 \
+            --declaration exclude_low_18301 \
+            --declaration prime_18301 \
+            --declaration no_orbits_19687 \
+            --declaration range_19687 \
+            --declaration exclude_low_19687 \
+            --declaration prime_19687 \
+            --declaration no_orbits_20029 \
+            --declaration range_20029 \
+            --declaration exclude_low_20029 \
+            --declaration prime_20029 \
+            --declaration no_orbits_30241 \
+            --declaration range_30241 \
+            --declaration exclude_low_30241 \
+            --declaration prime_30241 \
+            --declaration no_orbits_41761 \
+            --declaration range_41761 \
+            --declaration exclude_low_41761 \
+            --declaration prime_41761 \
+            --declaration allowed_iff_divisor \
+            --declaration no_divisor_of_case \
+            --declaration even_interval_index \
+            --declaration no_cut_with_m_ge3 \
+            --declaration no_low_candidate_from_orbits \
+            --declaration witness_arithmetic \
+            --declaration witness_connectedness \
+            --declaration edge_orbit_separation \
+            --declaration prime_square_bounds \
+            --declaration witness_arithmetic_extra \
+            --declaration witness_connectedness_extra \
+            --declaration edge_orbit_separation_extra \
+            --declaration prime_square_bounds_extra \
+            --allow-axiom propext --allow-axiom Classical.choice --allow-axiom Quot.sound
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent43-prime-orbit-cuts-evidence
+          path: |
+            ${{ runner.temp }}/prime-orbit-cuts-axioms.txt
+            ${{ runner.temp }}/prime-orbit-cuts-replay.txt
+          if-no-files-found: warn

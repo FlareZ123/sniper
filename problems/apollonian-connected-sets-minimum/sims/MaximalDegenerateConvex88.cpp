@@ -1,0 +1,5 @@
+#include <bits/stdc++.h>
+using namespace std; using U=uint32_t;using LL=long long;
+vector<vector<LL>> dist(vector<U> &P){int n=P.size();vector<vector<LL>> a(n+1,vector<LL>(n+1));for(U S=1;S<(1u<<n);S++){int j=__builtin_popcount(S),x=0;for(U T=S;T;T&=T-1){int v=__builtin_ctz(T);x+=!(P[v]&S);}a[j][x]++;}return a;}
+vector<vector<LL>> stop(vector<vector<LL>> a){int n=a.size()-1;for(int j=1;j<=n;j++){LL tail=0,sum=0;for(int x=j;x>=0;x--){LL q=a[j][x];a[j][x]=sum;tail+=q;sum+=tail;}}return a;}
+int main(){mt19937 rng(481135);long long tested=0;for(int n=3;n<=18;n++){for(int k=1;k<n;k++){vector<U>P(n);for(int i=1;i<n;i++)P[i]=((1u<<min(i,k))-1)<<(i-min(i,k));auto base=stop(dist(P));int reps=n<=12?2000:n<=15?200:20;for(int z=0;z<reps;z++){for(int i=1;i<n;i++){P[i]=0;while(__builtin_popcount(P[i])<min(i,k))P[i]|=1u<<(rng()%i);}auto a=stop(dist(P));for(int j=1;j<=n;j++)for(int x=0;x<=j;x++)if(a[j][x]<base[j][x]){cout<<"FAIL "<<n<<" "<<k<<" "<<j<<" "<<x<<" "<<a[j][x]<<" "<<base[j][x]<<"\n";for(auto p:P)cout<<p<<" ";cout<<endl;return 1;}tested++;}}cerr<<"pass n="<<n<<" tested="<<tested<<endl;}assert(tested==138760);cout<<"PASS "<<tested<<endl;}
