@@ -1,0 +1,53 @@
+name: Agent85 fixed-core tie certificates
+on:
+  push:
+    branches:
+      - ci/agent85
+    paths:
+      - '.github/workflows/agent85-fixed-core-ties.yml'
+      - 'problems/long-cycle-eulerian-interlacing/formal/FixedCoreTies85.lean'
+      - 'problems/long-cycle-eulerian-interlacing/results/fixed-core-ties-agent85.md'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Exact source hashes
+        run: |
+          sha256sum --check <<'HASHES'
+          462861527c25e219afa072fc9d281c84afc4fe39fee0c81ad2af021a83f292e9  problems/long-cycle-eulerian-interlacing/formal/FixedCoreTies85.lean
+          1e7dbff9243d72a2da956c59fe7ffb0bff40b29b60bfb96fcc218f54ea3c9380  problems/long-cycle-eulerian-interlacing/results/fixed-core-ties-agent85.md
+          HASHES
+      - name: Lean kernel certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/long-cycle-eulerian-interlacing/formal/FixedCoreTies85.lean | tee "$RUNNER_TEMP/lean.log"
+          python3 - "$RUNNER_TEMP/lean.log" <<'PY'
+          import sys
+          lines = [l for l in open(sys.argv[1]) if "'FixedCoreTies85." in l]
+          assert len(lines) == 5, lines
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for l in lines:
+              if "depends on axioms:" in l:
+                  s=l.split("depends on axioms:",1)[1].strip()
+                  assert set(s.strip("[]").split(", ")) <= allowed, l
+              else:
+                  assert "does not depend on any axioms" in l, l
+          print("PASS 5 standard-axiom Lean certificates")
+          PY
