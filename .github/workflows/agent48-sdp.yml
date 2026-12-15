@@ -1,0 +1,36 @@
+name: Agent48 SDP common-neighbour upper bounds
+on:
+  push:
+    branches: ['ci/agent48']
+    paths:
+      - 'problems/khamseh-safareh-double-star-ramsey/sims/agent48-sdp/**'
+      - '.github/workflows/agent48-sdp.yml'
+permissions:
+  contents: read
+jobs:
+  sdp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        density: ['63/500','1251/10000','12501/100000','1/8']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy cvxpy clarabel
+      - name: Solve and independently round to integer scores
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          cd problems/khamseh-safareh-double-star-ramsey/sims/agent48-sdp
+          python -u discover.py '${{ matrix.density }}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sdp-${{ strategy.job-index }}
+          path: problems/khamseh-safareh-double-star-ramsey/sims/agent48-sdp/certificate.json
+          if-no-files-found: ignore
