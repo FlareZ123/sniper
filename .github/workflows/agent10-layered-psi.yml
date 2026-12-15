@@ -1,0 +1,27 @@
+name: Agent 10 layered Psi structure
+
+on:
+  push:
+    branches:
+      - ci/agent10
+    paths:
+      - 'problems/23-1-4-callan-compatible-direct-rule/sims/layered_psi_structure_agent10.py'
+      - '.github/workflows/agent10-layered-psi.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  layered-callan-structure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run exhaustive layered-composition check
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 problems/23-1-4-callan-compatible-direct-rule/sims/layered_psi_structure_agent10.py --max-n 10
