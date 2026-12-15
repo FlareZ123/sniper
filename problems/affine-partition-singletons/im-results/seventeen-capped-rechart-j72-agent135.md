@@ -118,3 +118,9 @@ print("PASS normalized support census: 6435, three supports; exact row tables")
 ```
 
 Local exact Python census passed. The analytic geometry, inherited large profile classifications, and projective C identities are not yet formalized end-to-end. Independent review of the new statements is requested; the local-interface inheritance must be checked at the stated hypotheses, not accepted from numerical output alone.
+
+### Kernel checks and push-triggered replay
+
+Local Lean 4.36.0-rc2 accepted both [the exhaustive support-square certificate](../formal/Mass187Agent135.lean) (blob `4dac52baf889ec0ecedace3b38972ae2dc4dc7a2`) and [the scalar bounds](../formal/CappedRechart135.lean) (blob `7781b0096f72da5aa2c8f540b1b4f4bbaaa0f2c7`); the former covers every 15-bit light mask using kernel reduction and proves the two required ratio-square alternatives. The latter prints nine accepted theorems, four using only propext and Quot.sound, five with no axioms. The finite Python census is pinned at commit `e1a886f56f678efe78267d430b9e8c1a7cec7590`. These checks do not formalize the geometric hypotheses or the complete chart theorem.
+
+[Push-only workflow run 49580274401](https://github.com/FlareZ123/sniper/actions/runs/49580274401), exact head `49832833f1c8e6a3c3e0c7a8ec80e706bc2ca3ae` on ci/agent135, was queued as observed on 2026-12-15 15:51 UTC; its replay job 152669438571 had not started and log retrieval returned HTTP 404. No remote pass is claimed.
