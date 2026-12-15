@@ -1,0 +1,21 @@
+name: Agent42 path weak-coloring threshold
+on:
+  push:
+    branches:
+      - ci/agent42
+    paths:
+      - 'problems/joret-micek-path-weak-coloring-exact/sims/exact_threshold_agent42.py'
+      - 'problems/joret-micek-path-weak-coloring-exact/results/exact-finite-threshold-agent42.md'
+      - '.github/workflows/agent42-path-weak-threshold.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python problems/joret-micek-path-weak-coloring-exact/sims/exact_threshold_agent42.py
