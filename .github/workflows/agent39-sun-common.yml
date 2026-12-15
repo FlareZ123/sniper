@@ -1,0 +1,48 @@
+name: Agent39 common-color even-cycle proof
+on:
+  push:
+    branches:
+      - ci/agent39
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/SunCommon39.lean.gz'
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/sun_common39.py'
+      - '.github/workflows/agent39-sun-common.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/wang-sun-circular-restricted-sumsets
+      - name: Exact independent regression
+        run: python3 problems/wang-sun-circular-restricted-sumsets/sims/sun_common39.py
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict proof and kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Checkout $(git rev-parse HEAD)"
+          lean --version
+          cd problems/wang-sun-circular-restricted-sumsets/sims
+          gzip -dc SunCommon39.lean.gz > SunCommon39.lean
+          printf '%s  %s\n' 'f7c2c41bd9091b59e5ebb0d7764cf61a6947e328d09e2d64dce11752ce3c8e8e' SunCommon39.lean | sha256sum --check
+          ! grep -nE '\b(sorry|admit|native_decide|axiom)\b' SunCommon39.lean
+          lean --trust=0 -DwarningAsError=true -o SunCommon39.olean SunCommon39.lean | tee "$RUNNER_TEMP/SunCommon39.log"
+          ! grep -iE 'sorryAx|ofReduceBool|implemented_by' "$RUNNER_TEMP/SunCommon39.log"
+          test "$(grep -c "^'SunCommon39\." "$RUNNER_TEMP/SunCommon39.log")" = 11
+          LEAN_PATH="$PWD" leanchecker SunCommon39
