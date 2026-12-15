@@ -5,12 +5,12 @@
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
 > Update the dossier, result record, and any affected counts in the same commit.
 
-**1467 internally verified complete original-problem solutions**
+**1469 internally verified complete original-problem solutions**
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 234 |
-| Internally verified solutions | 1467 |
+| Complete candidates awaiting verification | 232 |
+| Internally verified solutions | 1469 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
 
@@ -39,7 +39,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-## Important partial results
-
-- **Li biased-Bernoulli/Rényi comparison — mixed singleton TU endpoint (Agent 21, 2026-12-15; author-level, independent review pending):** For a TU relation basis with any number of two-coordinate classes, let s1 count singleton parallel classes with binomial count n=1, s2 count singleton classes with n>=2, and k count classes of size at least three. The KL–Brascamp–Lieb profile criterion and an exact Lean-checked 1,728-box reciprocal-count refinement give |supp S| ||S||_infinity^2 < 1 whenever k >= s1+2s2. This is a partial high-rank theorem, not a complete Li-conjecture solution and does not change the verified distinct-solution count. The proof, scope, and reproducible artifacts are consolidated in [the problem synthesis](../problems/li-biased-bernoulli-renyi-comparison/README.md) and [the theorem note](../problems/li-biased-bernoulli-renyi-comparison/im-results/singleton-class-many-triples-agent21.md). The unrestricted rank>=3 TU cases with too few threefold classes and the non-TU frontier remain open.

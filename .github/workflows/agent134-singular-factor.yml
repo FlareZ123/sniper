@@ -1,0 +1,21 @@
+name: Agent134 specified singular factor reduction
+on:
+  push:
+    branches: [ci/agent134]
+    paths:
+      - 'problems/bose-maheshwari-miraftab-mohammadi-singular-factor/sims/check_reduction.py'
+      - '.github/workflows/agent134-singular-factor.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/bose-maheshwari-miraftab-mohammadi-singular-factor/sims/check_reduction.py
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/bose-maheshwari-miraftab-mohammadi-singular-factor/sims/check_reduction.py

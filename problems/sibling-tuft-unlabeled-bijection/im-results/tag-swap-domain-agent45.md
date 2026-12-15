@@ -27,9 +27,9 @@ Consequently, the naive tag swap is an involution on precisely this swap-closed 
 
 ## Formal and computational evidence
 
-- `sims/TagSwap45.lean` proves the abstract equivalence `valid_swap_iff_swapClosed`, along with the involution and tag-predicate identities, and instantiates it for explicit adjacency-based closed-neighborhood equality, isolation, and unique-neighbor predicates. It does not formalize graph reconstruction, the reduction operation, or the existence of the sought global bijection.
+- `sims/TagSwap45.lean` proves the abstract equivalence `valid_swap_iff_swapClosed`, along with the involution and tag-predicate identities, proves invariance of the swap-closed domain under exchange, and instantiates it for explicit adjacency-based closed-neighborhood equality, isolation, and unique-neighbor predicates. It does not formalize graph reconstruction, the reduction operation, or the existence of the sought global bijection.
 - Local Lean 4.36.0-rc2 check: `lean --trust=0 --error=hasSorry -DwarningAsError=true sims/TagSwap45.lean` passed.
-- `sims/check_tag_swap45.py` exhaustively checks the same equivalence for all tag assignments and all abstract sibling/leaf/isolated predicates on one- and two-vertex sets: 83,016 cases passed.
+- `sims/check_tag_swap45.py` exhaustively checks the same equivalence for all tag assignments and all abstract sibling/leaf/isolated predicates on one- and two-vertex sets: 50,232 cases passed.
 - `sims/atlas_tag_swap45.py` constructs the decorated graph for every connected unlabeled graph in NetworkX's graph atlas (through order seven, excluding K2), verifies the three source validity conditions, and checks the exact swap criterion: 994 graph classes checked, 824 swap-closed and 170 outside the naive-swap domain. By order: n=3: 2/2; n=4: 4/6; n=5: 14/21; n=6: 84/112; n=7: 720/853. The 170 failures split into 84 with only an untagged-leaf defect, 79 with only a sibling-pair-without-S defect, and 7 with both. Minimal witnesses are P4 (two T1-tagged siblings after leaf deletion) and the diamond K4-e (an S1-tagged root adjacent to two untagged leaves). This is finite exhaustive evidence, not an asymptotic result; reproduction requires NetworkX 3.6.1.
 - Push-triggered CI is configured on the reusable branch `ci/agent50`; see the workflow run recorded in the handoff once completed.
 

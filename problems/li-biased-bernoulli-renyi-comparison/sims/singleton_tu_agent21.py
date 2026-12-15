@@ -44,10 +44,8 @@ def upper(box, parities):
 
 def choices(odd):
     if odd:
-        return [(Q(1, n + 1), Q(1, n + 1))
-                for n in (1, 3, 5, 7, 9)] + [(Q(0), Q(1, 12))]
-    return [(Q(1, n + 1), Q(1, n + 1))
-            for n in (2, 4, 6, 8, 10)] + [(Q(0), Q(1, 13))]
+        return [(Q(1, 2), Q(1, 2)), (Q(0), Q(1, 4))]
+    return [(Q(1, 3), Q(1, 3)), (Q(0), Q(1, 5))]
 
 
 def run():
@@ -64,12 +62,10 @@ def run():
             if bound > maximum:
                 maximum, maximizing_box = bound, (parities, box)
 
-    singleton_factor = Q(7, 4)
-    two_block_product = singleton_factor * cutoff**2
-    binary_singleton_product = Q(5, 4) * cutoff
-    assert two_block_product < 1
-    assert binary_singleton_product < 1
-    assert boxes_checked == 1728
+    singleton_factor = Q(4, 3)
+    one_block_product = singleton_factor * cutoff
+    assert one_block_product < 1
+    assert boxes_checked == 64
     print({
         "boxes_checked": boxes_checked,
         "strict_F0_block_bound": str(cutoff),

@@ -56,3 +56,9 @@ One additional independent mathematical review, further scoped priority review b
 
 
 **Kernel-checked periodicity:** [Elementary integer-wave argument and Lean source](im-results/cycle-period-formal-agent134.md). Four strict local Lean declarations prove row/column gcd periodicity and unique-witness lcm divisibility, with only propext and Quot.sound. Graph translation and asymptotic count remain handwritten. CI replay pending.
+
+
+**Even-order 2-regular complement obstruction (Agent 134):** [Analytic proof](im-results/even-two-regular-obstruction-agent134.md). No Hamilton-cycle complement is factorable for even n>=6. If both regular factors have degrees >=3, neither can preserve an F-cycle component; the delicate degree-three case is ruled out by the commuting-cycle type classification and a length-three interval tiling forcing a diagonal one. The degree-one case is exactly disjoint 4-cycle complements. Consequently the normalized labelled count of all factorable 2-regular complements on even n is O_epsilon(n^(-7/6+epsilon)), giving relative mass O_epsilon(n^(-2/3+epsilon)) in the e/n+O(n^-2) critical window, and o(1) even at the odd shifted scale. Author-level; independent review pending.
+
+
+**Sharper both-parity divisor count:** [Weighted harmonic-sum proof](im-results/cycle-divisor-count-sharpening-agent134.md). Retaining 1/(jk)=1/(mL) in the divisor sum improves normalized exceptional count to O_epsilon(n^(-3/2+epsilon)); even 2-regular relative mass is O_epsilon(n^(-1+epsilon)) in the critical e/n+O(n^-2) scale, and odd Hamilton multiplicative error is O_epsilon(n^(-1/2+epsilon)). Supersedes only the weaker count exponent, not the structural proofs. Author-level.
