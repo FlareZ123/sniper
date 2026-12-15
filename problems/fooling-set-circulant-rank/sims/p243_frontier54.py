@@ -20,6 +20,8 @@ assert all(row["cost"] < 62438 for row in result["residual"])
 with open("agent54-p243-frontier-summary.json", "w") as stream:
     json.dump(result, stream, sort_keys=True, indent=2)
 print("P243 strict-support partition verified")
+print("frontier source: 8df250b2afaba052b43d4d22cfdf426050268208")
+print("frozen evaluator: e7bd7e0dbcc1dbb20e4f2e98b33eb3eeda1cf9a7")
 print("search nodes:", result["nodes"])
 print("minimal masks:", result["minima"])
 print("strict masks:", result["masks"])
