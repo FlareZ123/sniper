@@ -1,4 +1,4 @@
-name: Agent85 signed nested wire palette replay
+name: Agent85 serial-hub palette replay
 on:
   push:
     branches:
@@ -6,6 +6,8 @@ on:
     paths:
       - 'problems/finite-group-label-palette/sims/wire_general_agent85.cpp'
       - 'problems/finite-group-label-palette/sims/wire_general_verify_agent85.cpp'
+      - 'problems/finite-group-label-palette/sims/hubchain_agent85.cpp'
+      - 'problems/finite-group-label-palette/sims/hubchain_verify_agent85.cpp'
       - '.github/workflows/agent85-wire-palette.yml'
 permissions:
   contents: read
@@ -15,17 +17,22 @@ jobs:
       matrix:
         pi: [0, 1]
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Compile independent generator and verifier
+      - name: Compile generators and independent verifiers
         run: |
           cd problems/finite-group-label-palette/sims
           g++ -O3 -mavx2 -std=c++17 wire_general_agent85.cpp -o /tmp/wire85
           g++ -O3 -mavx2 -std=c++17 wire_general_verify_agent85.cpp -o /tmp/wireverify85
-      - name: Exhaust signed wire closure and verify every transition
+          g++ -O3 -mavx2 -pthread -std=c++17 hubchain_agent85.cpp -o /tmp/hub85
+          g++ -O3 -mavx2 -pthread -std=c++17 hubchain_verify_agent85.cpp -o /tmp/hubverify85
+      - name: Exhaust signed wire and serial-hub certificates
         run: |
           /tmp/wire85 ${{ matrix.pi }} >/tmp/wire85.txt
           head -1 /tmp/wire85.txt
-          sha256sum /tmp/wire85.txt
           /tmp/wireverify85 ${{ matrix.pi }} /tmp/wire85.txt
+          /tmp/hub85 ${{ matrix.pi }} /tmp/wire85.txt 0 2 50
+          head -1 hubchain_round${{ matrix.pi }}.txt
+          sha256sum hubchain_round${{ matrix.pi }}.txt
+          /tmp/hubverify85 ${{ matrix.pi }} hubchain_round${{ matrix.pi }}.txt 2
