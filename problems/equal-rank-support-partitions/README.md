@@ -56,3 +56,8 @@ The same augmented-sign-matrix Hadamard proof yields an exact prime ladder: rank
 ### Two-column affine-pattern lemma
 
 For any rank-(r\ge2) binary matrix over any field, two distinct nonzero columns partition the rows into four (0/1)-pattern classes, each of row rank at most (r-1); the dual statement holds for two distinct nonzero rows. The proof views the two columns as independent coordinate functionals on the row space, so each pattern class lies in an affine codimension-two fiber whose linear span has dimension at most (r-1). This is a genuine structural reduction but only gives four classes, not the required two-colour support partition. See [the complete lemma and its limitation](results/two-column-affine-pattern-lemma-agent58.md).
+
+
+### Three-column pattern-cover criterion
+
+For three independent columns, if the occurring row patterns include at most five of the seven nonzero vertices of \\(\\{0,1\\}^3\\), then the rows split into two groups each of rank at most six over \\(\\mathbb F_{37}\\); the dual condition on three independent rows gives a column split. This follows by covering the occurring patterns with two planes in \\(\\mathbb F_{37}^3\\) and applying the pattern-union rank bound. A noncoverable rank-seven instance must therefore realize at least six nonzero patterns on every independent triple of columns and rows. The exact 3-cube classification is checked by `sims/verify_three_pattern_cover_58.py`; see [the proof and limitation](results/three-column-pattern-cover-agent58.md).
