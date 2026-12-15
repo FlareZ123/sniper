@@ -76,7 +76,7 @@ bool canonical(int e){
 }
 U cov[23],crossed[23][23],runMask[23],componentUnion[23];int delta[23],trace[23],lowCount[23],highRuns[23],runLength[23],closedRunDeficit[23],closedOverlap[23],lastHigh[23],lastSize[23];
 long long nodes=0,depth[23]={},reachprune=0;
-vector<int> seen,queuev,distv;int stamp=0;chrono::steady_clock::time_point t0;
+vector<long long> seen;vector<int> queuev,distv;long long stamp=0;chrono::steady_clock::time_point t0;
 bool reach(int k,int e){
  int active[22],budget[22],na=0;
  for(int c=1;c<=k;c++){
