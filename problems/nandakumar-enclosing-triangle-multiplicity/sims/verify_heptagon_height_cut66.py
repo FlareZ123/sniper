@@ -31,3 +31,14 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Exact interval-box example: the existing product expression does not
+# reject this box by its natural interval upper bound, but the new height
+# expression does. This demonstrates the intended preconditioning effect.
+a_lo, a_hi = F(1, 3), F(2, 3)
+q_lo, q_hi = F(1, 3), F(9, 10)
+product_upper = (2*a_hi + q_hi)**3 - 27*q_lo
+height_upper = 8*a_hi**3 - 27*q_lo*(1-a_hi**2)
+assert product_upper > 0, product_upper
+assert height_upper < 0, height_upper
+print(f"PASS: interval preconditioner rejects example box; product upper={product_upper}, height upper={height_upper}")
