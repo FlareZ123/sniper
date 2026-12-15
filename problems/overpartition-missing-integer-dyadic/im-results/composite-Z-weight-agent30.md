@@ -36,6 +36,23 @@ For (M_D=0), the other rows retain the (k=1) versus (k=3) distinction where nece
 
 Substitute (a=2u+\epsilon), (b=2v+\delta) into (A_D). If (\epsilon=1), the bracket is (-2(u+1)); the factor (b+1) is odd when (\delta=0) and even when (\delta=1), giving the third and fourth rows. If (\epsilon=0), the bracket is (k-2u-1). For (\delta=0), the multiplier (2v+1) is odd; subtracting (M_D=1) exactly when (k) is even gives the first row. For (\delta=1), the multiplier is (2(v+1)), so division by two leaves (v+1) precisely when (k) is even. This gives the second row.
 
+## Specialization of the B-sector Jacobi correction to t=5*3^b
+
+For b>=1, every divisor h of t is either 3^i or 5*3^i, 0<=i<=b. Put n=t/h. Agent 139's identity for J_D(n) then gives the following exact support:
+- h=3^i with i<b: n=5*3^(b-i) is mixed, so J_D(n)=0.
+- h=3^b: n=5, so J_D(n)=[(5/D)=-1].
+- h=5*3^i with i<b: n=3^(b-i), so J_D(n)=[(3/D)=-1].
+- h=t=5*3^b: n=1; the cited pure-power/mixed identity does not determine J_D(1), so this boundary term must remain explicit.
+
+Consequently, modulo two,
+[
+B(t)=\sum_{h_D\mid t}N_D O_D(t/h_D)
++\sum_{h_D=3^b}N_D\eta_D[(5/D)=-1]
++\sum_{i=0}^{b-1}\sum_{h_D=5\cdot3^i}N_D\eta_D[(3/D)=-1]
++\sum_{h_D=t}N_D\eta_D J_D(1).
+]
+Here each sum is over semiprime fundamental D. This is a divisor-lattice specialization, not a resolution: the primitive Liouville terms O_D(n) remain, and the rank-one Jacobi term J_D(1) is not evaluated.
+
 ## Verification and limits
 
 The [independent reduced-form checker](../sims/audit_composite_excess30.py) computes (H_D) by enumerating reduced primitive positive-definite forms, then compares it with half-class formulas computed from Legendre and factorial residues. Local tests passed 192 semiprime and 224 triple fundamental discriminants. Additional exact checks passed 6,400 valuation/(k)-table cases, 20,000 (M_D=1) quartic-weight cases, 2,048 two-bit residue cases, and 63,488 conductor-parity cases (including every odd rank divisor in the tested parameter ranges).
