@@ -21,19 +21,15 @@ For t=+1, Euler gives (2/p)=(-1)^k and (2/q)=1. For t=-1 it gives (2/p)=1 and (2
 
 ## New extension: a 16th-power norm condition
 
-Define the endpoint prime and its index K by
+Define the endpoint prime and its index K by:
 - if k≡0 (mod 4), let ell=p and K=k;
 - if k≡3 (mod 4), let ell=q and K=k+1.
 
-The table gives 4|K. The exact source order d=ord_ell(2) is either e or 2e. If 16|K, write K=16m. Then
-`ell−1=2eK` and `(ell−1)/16=2em`, so d divides (ell−1)/16 in either order case.
+The table gives 4|K. The exact source order d=ord_ell(2) is either e or 2e. If 16|K, write K=16m. Then ell−1=2eK and (ell−1)/16=2em, so d divides (ell−1)/16 in either order case.
 
 Because F_ell^× is cyclic and 16 divides ell−1, its subgroup of 16th powers has order (ell−1)/16. An element belongs to that subgroup exactly when its order divides (ell−1)/16. Hence **2 is a 16th-power residue modulo ell** whenever 16|K. In terms of the original index, this occurs in the tails k≡0 or 15 (mod 16), with ell=p or q respectively.
 
-Whiteman's criterion states that for a prime ell≡1 (mod 16), 2 is a 16th-power residue precisely when ell is simultaneously representable by one of the pairs of quadratic forms
-`x²+1024y²` and `x²+128y²`, or
-`x²+256z²` and `x²+32z²`.
-See A. L. Whiteman, “The Sixteenth Power Residue Character of 2,” *Canadian Journal of Mathematics* 6 (1954), 364–373, especially the criterion stated in the introduction and its proof in §5 / Theorem 3, DOI: 10.4153/CJM-1954-035-8. Therefore, for k≡0 or 15 (mod 16), the selected endpoint prime must satisfy this simultaneous norm-representation condition. This is a necessary arithmetic filter, not an exclusion of either tail.
+Whiteman's criterion states that for a prime ell≡1 (mod 16), 2 is a 16th-power residue precisely when ell is simultaneously representable by one of the pairs of quadratic forms x²+1024y² and x²+128y², or x²+256z² and x²+32z². See A. L. Whiteman, “The Sixteenth Power Residue Character of 2,” *Canadian Journal of Mathematics* 6 (1954), 364–373, especially the criterion stated in the introduction and its proof in §5 / Theorem 3, DOI: 10.4153/CJM-1954-035-8. Therefore, for k≡0 or 15 (mod 16), the selected endpoint prime must satisfy this simultaneous norm-representation condition. This is a necessary arithmetic filter, not an exclusion of either tail.
 
 If 32|K, the same argument gives that 2 is a 32nd-power residue modulo ell. Whiteman explicitly notes that a criterion for the 32nd-power character of 2 was then unknown, so no analogous quadratic-form classification is asserted here.
 
@@ -45,8 +41,8 @@ The independent e≤20 relaxed census has 594 divisor pairs and eight nontrivial
 
 ## Reproducible checks
 
-- `../sims/check_opposite_sign_mod8_agent93.py` checks the complete mod-8 table and the order-divisibility identities for 16th/32nd powers.
-- `../sims/Mod8Filter93.lean` kernel-checks the finite sign table and the generic divisibility implication for 16|K. The finite declarations use no axioms; the generic arithmetic divisibility lemma reports only Lean's standard `propext`.
+- ../sims/check_opposite_sign_mod8_agent93.py checks the complete mod-8 table and the order-divisibility identities for 16th/32nd powers.
+- ../sims/Mod8Filter93.lean kernel-checks the finite sign table and the generic divisibility implication for 16|K. The finite declarations use no axioms; the generic arithmetic divisibility lemma reports only Lean's standard propext.
 
 ## Next obligation
 
