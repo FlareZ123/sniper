@@ -41,3 +41,5 @@ jobs:
 # Include the Lean factor-ratio lemma in the next push verification.
 
 # Include the exact final-coefficient margin in the next push check.
+
+# Include the endpoint derivative hierarchy margins in the next check.
