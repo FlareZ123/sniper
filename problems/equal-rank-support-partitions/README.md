@@ -55,7 +55,7 @@ The same augmented-sign-matrix Hadamard proof yields an exact prime ladder: rank
 
 ### Two-column affine-pattern lemma
 
-For any rank-(r\ge2) binary matrix over any field, two distinct nonzero columns partition the rows into four (0/1)-pattern classes, each of row rank at most (r-1); the dual statement holds for two distinct nonzero rows. The proof views the two columns as independent coordinate functionals on the row space, so each pattern class lies in an affine codimension-two fiber whose linear span has dimension at most (r-1). This is a genuine structural reduction but only gives four classes, not the required two-colour support partition. See [the complete lemma and its limitation](results/two-column-affine-pattern-lemma-agent58.md).
+For any rank-(r\ge2) binary matrix over any field, two distinct nonzero columns partition the rows into four (0/1)-pattern classes, each of row rank at most (r-1); the dual statement holds for two distinct nonzero rows. The proof views the two columns as independent coordinate functionals on the row space, so each pattern class lies in an affine codimension-two fiber whose linear span has dimension at most (r-1). This is a genuine structural reduction but only gives four classes, not the required two-colour support partition. See [the complete lemma and its limitation](results/independent-column-affine-pattern-lemma-agent58.md).
 
 
 ### Three-column pattern-cover criterion
