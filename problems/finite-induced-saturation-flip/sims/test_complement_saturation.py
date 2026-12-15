@@ -149,6 +149,23 @@ class ComplementSaturationTests(unittest.TestCase):
                 if 0 < lam < n - 2:
                     self.assertTrue(is_empty_or_complete(n, graph), (n, graph, lam))
 
+
+    def test_uniform_deleted_card_edge_count_divisibility(self):
+        # If every one-vertex-deleted card has m edges, then the original
+        # graph is regular of degree r and 2m=(n-2)r.
+        for n in range(3, 7):
+            graph_count = 1 << (n * (n - 1) // 2)
+            for graph in range(graph_count):
+                degrees = graph_degrees(n, graph)
+                edge_count = graph.bit_count()
+                card_edges = [edge_count - degree for degree in degrees]
+                if len(set(card_edges)) != 1:
+                    continue
+                m = card_edges[0]
+                r = degrees[0]
+                self.assertTrue(all(degree == r for degree in degrees))
+                self.assertEqual(2 * m, (n - 2) * r)
+
     def test_complement_of_a_cycle_has_degree_n_minus_three(self):
         for n in range(5, 65):
             self.assertEqual((n - 1) - 2, n - 3)
