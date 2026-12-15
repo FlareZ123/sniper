@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/agent35-icosahedral-skew-stress.yml'
       - 'problems/icosahedral-persistent-quadratic-splines/sims/check_affine_skew_agent35.py'
+      - 'problems/icosahedral-persistent-quadratic-splines/sims/check_all_degree_cap_agent35.py'
 permissions:
   contents: read
 jobs:
@@ -18,8 +19,9 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /problems/icosahedral-persistent-quadratic-splines/sims/check_affine_skew_agent35.py
+            /problems/icosahedral-persistent-quadratic-splines/sims/check_all_degree_cap_agent35.py
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Check exact quadratic-field identities and finite ranks
-        run: python3 problems/icosahedral-persistent-quadratic-splines/sims/check_affine_skew_agent35.py
+      - name: Check exact quadratic-field and all-degree finite rank certificates
+        run: python3 problems/icosahedral-persistent-quadratic-splines/sims/check_all_degree_cap_agent35.py
