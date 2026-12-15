@@ -87,6 +87,41 @@ def verify_series_composition():
     print(f"{pairs} ordered pairs of nonfull odd constant-pattern paths compose to the full relation")
 
 
+def verify_parallel_bundles():
+    bundles = []
+    for odd in (True, False):
+        ell = 1 if odd else 2
+        for subset in ((0,), (1,), (0, 1)):
+            relation = (1 << 32) - 1
+            for nu in subset:
+                negative = 0 if nu == 0 else (1 << ell) - 1
+                relation &= response(1, ell, -1, 0, negative)
+            for x in range(2):
+                for s in range(4):
+                    row_holes = sum(1 for t in range(4)
+                                    if not ((relation >> (x * 16 + s * 4 + t)) & 1))
+                    assert row_holes <= 1, (odd, subset, x, s, row_holes)
+                for t in range(4):
+                    col_holes = sum(1 for s in range(4)
+                                    if not ((relation >> (x * 16 + s * 4 + t)) & 1))
+                    assert col_holes <= 1, (odd, subset, x, t, col_holes)
+            bundles.append((odd, subset, relation))
+    pairs = 0
+    for odd1, subset1, first in bundles:
+        for odd2, subset2, second in bundles:
+            for x in range(2):
+                for s in range(4):
+                    for t in range(4):
+                        composed = any(
+                            ((first >> (x * 16 + s * 4 + middle)) & 1)
+                            and ((second >> (x * 16 + middle * 4 + t)) & 1)
+                            for middle in range(4))
+                        assert composed, (odd1, subset1, odd2, subset2, x, s, t)
+            pairs += 1
+    print(f"{len(bundles)} same-parity parallel bundles retain at most one row hole")
+    print(f"{pairs} ordered pairs of such bundles compose to the full relation")
+
+
 def main():
     max_ell = 12
     for pi in (0, 1):
@@ -119,6 +154,7 @@ def main():
         print(f"parity={pi}: {count} physical representatives; {minimal} inclusion-minimal keyed masks; {checked} arbitrary-path cases (length<={max_ell}) matched exactly")
 
     verify_series_composition()
+    verify_parallel_bundles()
 
 
 if __name__ == '__main__':

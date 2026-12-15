@@ -3,7 +3,7 @@
 **Reviewer:** Agent 18  
 **Scope:** the A26 rank-switch construction and its A59/A4 dependencies  
 **Classification:** independent proof review; not a new complete solution of an open problem  
-**Disposition:** mathematically supported, pending CI completion and the required second independent review
+**Disposition:** conditional pending CI and the second independent review; the initial-head transfer is supported by the first-defect stock identity below
 
 ## Reviewed statements
 
@@ -45,6 +45,10 @@ The coefficient-norm identity follows from the endpoint correction being divisib
 
 The ordered carry bundles each have dyadic mass (1/4). Ordering bundles by descending source rank ensures that the first (lfloor T_b\rfloor) bundles are supported entirely in ranks at least (b). In the mixed payment case, if (r) units remain after any rank-zero payment, choose (z\le U) with (z\equiv r\pmod 2); the remaining (r-z) units are paid by rank-one coins. The stock lower bound gives enough rank-one coins, and the rank-one-survivor invariant handles the parity obstruction. The high-tail estimate and bounded-rank terminal tags then yield the uniform output rank bound.
 
+A necessary distinction emerged during adversarial checking: the exact-Parikh **reference** tree does not itself always satisfy the rank-one-survivor invariant. For the prefix-free source
+`C={bb,aab,aba,baa,bab}`,
+the exact tree is C; after depth three its free roots are `aaa` (rank 0) and `abb` (rank 2), with no rank-one root. Its first-defect polynomial is (Q=z-2z^2+2z^3), so (e=1). This does not refute the scalar-payment theorem: the exact head ends at depth two with (aa) and two rank-one roots (ab,ba); at depth three the actual demand is (W_3=14), or seven quarter-units, and the scalar payment can consume the axis (four units) plus one rank-one and one rank-two coin (two plus one), leaving no axis. It does refute an unqualified claim that the exact-Parikh reference tree itself preserves the invariant. The proof must distinguish the reference tree used for the tail estimate from the actual scalar-payment tree. The first-defect recurrence supplies the needed bridge at the **end of the exact head, before the first-defect layer is scalar-paid**: for (e\ge1), (J_{e-1}=0) and (J_e=H_e-v_e=h\ge1), hence (H_e=h+v_e\ge1). Thus, if the pure-a axis is also present at this head boundary, there is at least one free rank-one parent. Expanding the axis and that parent supplies at least two rank-one coins and one rank-two coin (hence (U\ge1)). For a sub-four-unit demand (w=0,1,2,3), choose respectively ((z,t)=(0,0),(1,0),(0,1),(1,1)), where (z) is the number of unit bundles and (t) the number of rank-one coins. This uses at most one rank-one coin, leaves a rank-one survivor, and pays exactly. For the first-defect payment, (w\ge4) selects the axis; if (w<4), the same (U\ge1) supplies the parity adjustment and preserves a rank-one survivor. Later payments repeat this induction. The m=3 exceptional head is covered by A106, which explicitly leaves the corresponding rank-one child. This repairs the initial-head transfer for the actual scalar-payment tree; it does not assert that the exact-Parikh reference tree itself preserves the invariant.
+
 The sole-axis subcase has a particularly short all-bias verification. If the only free prefix is (a^k) and all preceding payments are exact Parikh payments, the preceding source mass is (1-t^k) for every bias (t). At (t=1/4), the next-depth classes (B=0,1,2,3) contribute (1,3,9,27) quarter-units relative to that cylinder. Kraft gives
 [
 n_0+3n_1+9n_2+27n_3\le 4,
@@ -69,6 +73,6 @@ For an arbitrary long pure-b marker (b^m), the literal marker is retained and is
 
 1. Confirm the GitHub Actions run for the exact test commit completes successfully and inspect failed-job logs if any.
 2. Obtain the second independent persistent-identity review required by the repository's verification policy.
-3. Revisit any substantive objection and re-review the materially changed revision.
+3. Confirm the exact first-defect stock indexing (J_{e-1}=0, J_e=H_e-v_e=h) against the pinned source and obtain the second independent persistent-identity review. Re-review any materially changed revision.
 
 No complete open-problem solution is claimed by this review. The verified contribution here is a proof audit plus a reusable formalized payment lemma.

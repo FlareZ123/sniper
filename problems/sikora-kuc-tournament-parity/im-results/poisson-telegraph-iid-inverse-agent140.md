@@ -80,9 +80,9 @@ This is the even-projector form of the source parity identity; absolute converge
 
 For integer k>=0 and rho>=0 write
 
-    L_k(rho) = E_(X^k) exp[-rho(1-|beta_k(X)|)].
+    L_k(rho) = E_(X^k) exp[-rho(1-beta_k(X))].
 
-Here beta_0=1, L_0=1. For all positive integers m, even integers K>=2, and 0<h<=1/2 there is an absolute C such that
+Here beta_0=1, L_0=1. For all positive integers m,K and 0<h<=1/2 there is an absolute C such that
 
     B_m <= (C/h) [1+sum_(2<=k<K, k even) (m^k/k!) L_k(m/2)]
           + C sqrt(m) (m^K/K!) sqrt(L_(2K)(m)) exp(m h^2).       (8)
@@ -100,12 +100,12 @@ Thus the integrated remainder on the arc is at most 4 sqrt(2) h (m^K/K!) sqrt(L_
     E exp(i theta N) R_u^k
        = exp(-m) E_[X^k] [prod_i u(X_i) exp(z beta_k(X))].
 
-For b=|beta|<=1,
+For -1<=beta<=1,
 
     integral_(-h)^h exp(-m) |exp(m exp(i theta) beta)| dtheta
-        <= C m^(-1/2) exp[-(m/2)(1-b)].
+        <= C m^(-1/2) exp[-(m/2)(1-beta)].
 
-Indeed for b>=1/2 use 1-cos(theta)>=c theta^2 to integrate a Gaussian after extracting exp[-m(1-b)]. For b<1/2 use h<=1/2 and sqrt(m)exp[-(m/2)(1-b)]<=C. The signs in the Taylor polynomial are irrelevant for this upper bound. Summing all low terms gives the first bracket of (8) times C/sqrt(m).
+Indeed for beta>=1/2 use 1-cos(theta)>=c theta^2 to integrate a Gaussian after extracting exp[-m(1-beta)]. For beta<1/2 and |theta|<=1/2, 1-beta cos(theta)-(1-beta)/2=1/2+beta(1/2-cos(theta))>=1/4. The additional factor exp(-m/4) is O(m^-1/2). This is one-sided: a product nearly equal to -1 is not an obstruction on the positive-real arc. The signs in the Taylor polynomial are irrelevant for this upper bound. Summing all low terms gives the first bracket of (8) times C/sqrt(m).
 
 Finally use the nonnegative triangular window w_h(theta)=max(1-|theta|/h,0), extended periodically to [-pi,pi]. Every Fourier coefficient is nonnegative: its zero mode integral is h and at integer j!=0 the integral is 2(1-cos(jh))/(h j^2). Since F has nonnegative coefficients,
 
@@ -117,14 +117,18 @@ The middle expression is real nonnegative by the Fourier coefficients. Stirling 
 
 ## 5. Explicit inverse and interpretation
 
-Choose an absolute C0 large enough for (8), and assume B=B_m>=8 C0. Put h=4C0/B<=1/2, T=m/B^2+log(m+2). For any even K>=2 with K<=m and K log(em/K)<=C1 T, where C1 is a fixed constant, (8) implies that for some even 2<=k<=2K,
+Choose an absolute C0 large enough for (8), and assume B=B_m>=8 C0. Put h=4C0/B<=1/2, T=m/B^2+log(m+2). For any integer K>=1 with K<=m and K log(em/K)<=C1 T, where C1 is a fixed constant, (8) implies that for some even 2<=k<=2K,
 
-    P_(X^k)(1-|beta_k|<=C2 T/m) >= exp(-C2 T).                 (9)
+    P_(X^k)(1-beta_k<=C2 T/m) >= exp(-C2 T).                 (9)
 
-The constant C2 depends only on C1 and absolute constants. To see this, if the bracket in (8) is >=2, one even k<K has L_k(m/2)>=k!/(K m^k). Otherwise the first term is at most B/2, so the last term forces L_(2K)(m)>=[B/(2C0 sqrt(m))]^2 (K!/m^K)^2 exp(-2mh^2). Using k!>=(k/e)^k and K<=m, either case yields L_k(rho)>=exp(-C3 T), rho=m/2 or m. For any random delta in [0,1], E exp(-rho delta)>=exp(-C3 T) implies P(delta<=2(C3 T+log 2)/m)>=exp(-C3 T)/2, by splitting at that threshold (if it exceeds 1 the probability is 1). Increasing C2 proves (9). In particular K=2 always meets the condition with a suitable absolute C1, so a divergent sequence forces at least an iid four-row near-relation with the displayed defect/probability tradeoff. This does not imply a positive-density completion cell or an accepted replacement. Its lower mass may be very small; the upper bounds from A102/A20 alone are compatible with it.
+The constant C2 depends only on C1 and absolute constants. To see this, if the bracket in (8) is >=2, one even k<K has L_k(m/2)>=k!/(K m^k). Otherwise the first term is at most B/2, so the last term forces L_(2K)(m)>=[B/(2C0 sqrt(m))]^2 (K!/m^K)^2 exp(-2mh^2). Using k!>=(k/e)^k and K<=m, either case yields L_k(rho)>=exp(-C3 T), rho=m/2 or m. For any random delta in [0,2], E exp(-rho delta)>=exp(-C3 T) implies P(delta<=2(C3 T+log 2)/m)>=exp(-C3 T)/2, by splitting at that threshold (if it exceeds 2 the probability is 1). Increasing C2 proves (9). In particular K=1 always meets the condition with a suitable absolute C1, so a divergent sequence forces an iid two-row near-relation with the displayed defect/probability tradeoff. The one-sided form forces positive, rather than merely projective, near-twins. This does not imply a positive-density completion cell or an accepted replacement. Its lower mass may be very small; the upper bounds from A102/A20 alone are compatible with it.
 
-For comparison, earlier worst-case inverse statements apply to distinct rows in a weighted finite host and yield abundance after small deletions, but do not give an iid event probability. (9) is a distributional statement valid even without a weight optimum. On a transitive-module blowup it can include multiple labels from one module; one must not mistake it for a distinct-module inverse. The paired finite-weight improvement in the companion note addresses that different regime.
+For comparison, earlier worst-case inverse statements apply to distinct rows in a weighted finite host and yield abundance after small deletions, but do not give an iid event probability. (9) is a distributional statement valid even without a weight optimum. On a transitive-module blowup it can include multiple labels from one module; one must not mistake it for a distinct-module inverse. The [finite-weight companion](distinct-iid-arctan-agent140.md) addresses that different regime.
 
 ## 6. Scope and provenance
 
 The finite polynomial is credited to A102 (pinned above); (7) is the source generating identity and even projector used in A140's earlier work. The new results here are its exact Poisson-to-telegraph bridge, sharp Laplace and large-deviation bounds, and the averaged complex-arc criterion (8)-(9). The methods use genuine iid sampling, not a random-tournament orientation assumption for a deterministic host. The sharp envelope does not bound the oscillatory characteristic function at frequency m or its joint dependence on the Poisson count, and (8) does not show that the row-product condition holds universally. In particular the rare full-order energy and natural-scale module problems in #5081 remain open. No original result count changes. Independent mathematical and external-priority review requested.
+
+## 7. Reproducible checks
+
+[Telegraph140.lean](Telegraph140.lean) checks nine rational identities, including both exact rate domains and the square of the centered transfer matrix. Local Lean 4.36.0-rc2 with --error=hasSorry and -DwarningAsError=true passed; each named declaration reports only propext, Classical.choice, Quot.sound. This is a scalar algebra replay, not an end-to-end probability formalization. [check_telegraph140.py](check_telegraph140.py) independently enumerates actual stochastic orientations at small sizes using exact rational probabilities, and evaluates Poisson row products on finite atomic kernels plus the continuous transitive beta-spacing formula with explicit absolute Poisson truncation below 1e-13. Local output: PASS exact exterior/Poisson coefficient identities=144; numerical envelopes/equality checks=276. Floating-point comparisons are diagnostics, not the proof. [Push-triggered replay commit](https://github.com/FlareZ123/sniper/commit/6e7b5695e2c39fe10f358044df80434f1ce083be) on ci/agent140, pinned to main snapshot 3aba3e39696566ad10ab462a010274e5886d23bc; run status recorded separately.
