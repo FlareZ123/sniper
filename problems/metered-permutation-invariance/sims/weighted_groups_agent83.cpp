@@ -52,6 +52,10 @@ Bounds bound(int e,bool inv,I div=1){
  assert(q>=0&&q<cpp_int(INT64_MAX-1));I z=q.convert_to<I>();return {z,z+(r!=0)};
 }
 I md(I x,Bounds b){Z z=Z(x)*(x>=0?b.lo:b.hi);return z>=0?I(z>>FP):-I((-z+SCALE-1)>>FP);}
+// Keep every incoming coefficient at its fixed-point scale until the whole row
+// has been formed. Only the final outgoing multiplication/division is floored.
+I scaled(I x,Bounds b){Z z=Z(x)*(x>=0?b.lo:b.hi);assert(z>=INT64_MIN&&z<=INT64_MAX);return I(z);}
+I scaled_down(I x,Bounds b){Z z=Z(x)*(x>=0?b.lo:b.hi),unit=Z(1)<<(2*FP);return z>=0?I(z>>(2*FP)):-I((-z+unit-1)>>(2*FP));}
 int wc(U S,int h,int x,bool incoming){
  int e=0;for(U u=S;u;u&=u-1){int y=ctz(u);e+=incoming?w[y][x]:w[x][y];}
  e+=h*(incoming?w[V][x]:w[x][V]);return e;
@@ -170,9 +174,9 @@ Rate transfer(I div,bool computeRate){
        W partial=base[p][S];
        for(U j=0;j<q.words;j++){
          I val[25],s=0;
-         for(int i=0;i<m;i++){val[i]=md(f[p+1][off[i]+nr[i][j]],fp[ei[i]]);s+=gapv[i]*val[i];}
-         I tv=tail?md(f[p+1][tf+tr[j]],fp[te]):0,last=m?val[m-1]:0;s+=I(G)*tv;
-         I a=md(s+extremum(last-tv,h),op[0]);assert(a>=-CAP-2&&a<=CAP+2);
+         for(int i=0;i<m;i++){val[i]=scaled(f[p+1][off[i]+nr[i][j]],fp[ei[i]]);s+=gapv[i]*val[i];}
+         I tv=tail?scaled(f[p+1][tf+tr[j]],fp[te]):0,last=m?val[m-1]:0;s+=I(G)*tv;
+         I a=scaled_down(s+extremum(last-tv,h),op[0]);assert(a>=-CAP-2&&a<=CAP+2);
          if(computeRate)rr.add(sgn*a*div,sgn*I(f[p][partial+j]));
          f[p][partial+j]=Cell(a);
          if(p==t-1){
@@ -180,12 +184,12 @@ Rate transfer(I div,bool computeRate){
            for(int i=0;i<m;i++){
              I row=s+I(gapv[i])*(prev-val[i]);
              I la=i==m-1?prev:last;
-             I z=md(row+extremum(la-tv,h),op[eo[i]]);
+             I z=scaled_down(row+extremum(la-tv,h),op[eo[i]]);
              assert(z>=-CAP-2&&z<=CAP+2);
              if(cap[gg[i]]==1)g[out[i]+j]=Cell(z);else atomicmin(g[out[i]+j],Cell(z));
              prev=val[i];
            }
-           if(tail){I z=md(s+extremum(last-tv,h+1),op[to]);assert(z>=-CAP-2&&z<=CAP+2);g[tout+j]=Cell(z);}
+           if(tail){I z=scaled_down(s+extremum(last-tv,h+1),op[to]);assert(z>=-CAP-2&&z<=CAP+2);g[tout+j]=Cell(z);}
          }
        }
      }
@@ -232,9 +236,9 @@ void selftest(){
      U vac=(full^O)&((1u<<(a+1))-1);if(!vac)continue;int y=31-__builtin_clz(vac),e=0;
      for(int z:S)e+=w[z<V?z:V][y<V?y:V];
      auto qq=S;qq.push_back(y);I val=old[qq.size()][project(qq)];
-     row+=md(val,fp[e]);exactnum+=cpp_int(val)*pa[e]*pb[maxstep-e];
+     row+=scaled(val,fp[e]);exactnum+=cpp_int(val)*pa[e]*pb[maxstep-e];
    }
-   I z=md(row,op[eo]);brute[p][id]=std::min(brute[p][id],Cell(z));
+   I z=scaled_down(row,op[eo]);brute[p][id]=std::min(brute[p][id],Cell(z));
    assert(cpp_int(z)*div*pb[maxstep]*pa[eo]<=exactnum*pb[eo]);
    if(p<t)for(U u=full^O;u;u&=u-1){int x=ctz(u);q.push_back(x);walk(O|(1u<<x));q.pop_back();}
  };
