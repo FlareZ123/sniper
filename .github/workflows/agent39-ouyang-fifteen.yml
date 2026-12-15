@@ -1,0 +1,57 @@
+name: Agent39 Ouyang fifteen large-prime closure
+on:
+  push:
+    branches: [ci/agent39]
+    paths:
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-agent39/**'
+      - '.github/workflows/agent39-ouyang-fifteen.yml'
+permissions:
+  contents: read
+jobs:
+  scalar-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-agent39
+      - name: Replay all 26 scalar cases
+        shell: bash
+        working-directory: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-agent39
+        run: |
+          set -euo pipefail
+          echo "Checkout $(git rev-parse HEAD)"
+          git hash-object fifteen39.cpp OuyangFifteen39.lean expected.csv
+          g++ -O3 -std=c++17 fifteen39.cpp -o "$RUNNER_TEMP/fifteen39"
+          "$RUNNER_TEMP/fifteen39" 18 21 | tee "$RUNNER_TEMP/fifteen39.csv"
+          diff -u expected.csv "$RUNNER_TEMP/fifteen39.csv"
+          awk -F, 'NF != 12 || $10 != 0 {exit 1} END {if (NR != 26) exit 1}' "$RUNNER_TEMP/fifteen39.csv"
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-agent39
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel replay
+        shell: bash
+        working-directory: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-agent39
+        run: |
+          set -euo pipefail
+          echo "Checkout $(git rev-parse HEAD)"
+          lean --version
+          ! grep -nE '\b(sorry|admit|native_decide|axiom)\b' OuyangFifteen39.lean
+          lean --error=hasSorry -DwarningAsError=true --trust=0 OuyangFifteen39.lean | tee "$RUNNER_TEMP/OuyangFifteen39.log"
+          ! grep -iE 'sorryAx|ofReduceBool|implemented_by' "$RUNNER_TEMP/OuyangFifteen39.log"
