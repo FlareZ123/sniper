@@ -128,7 +128,7 @@ and \(R\equiv1680\pmod{2657}\), so \(R^C=-1=2^{83}\pmod{2657}\). The neighbor \(
 
 These two examples realize both exact-depth orientations with \(v_2(K)=4\), and the Hudson–Williams coefficient test agrees with the order calculation.
 
-For the first Whiteman branch, the paper's own example \(P=2113\) is a useful formula check (not a sign-locked endpoint): take \((a,b,c,d)=(33,32,-31,24)\) and \((x,u,v,w)=(-17,28,-8,8)\). Then \(B=b/32=1\), \(D=d/8=3\), \(U=(u+w)/4=9\), so \(B+D-U=-5\) is odd; correspondingly \(C=-40\equiv8\pmod{16}\), \(R\equiv1099\pmod{2113}\), and \(2^{66}\equiv R^C\equiv-1\pmod{2113}\). Here \(\operatorname{ord}_{2113}(2)=132\), so the odd-\(e\) sign-lock hypotheses do not apply.
+For the first Whiteman branch, the paper's own example \(P=2113\) is a useful formula check (not a sign-locked endpoint): take \((a,b,c,d)=(33,32,-31,24)\) and \((x,u,v,w)=(-17,28,-8,8)\). Then \(B=b/32=1\), \(D=d/8=3\), \(U=(u+w)/4=9\), so \(B+D-U=-5\) is odd; correspondingly \(C=-40\equiv8\pmod{16}\), \(R\equiv1099\pmod{2113}\), and \(2^{66}\equiv R^C\equiv-1\pmod{2113}\). Here \(\operatorname{ord}_{2113}(2)=44=2e\) with \(e=22\) even, so the odd-\(e\) sign-lock hypotheses do not apply.
 
 ## Verification and limitations
 
