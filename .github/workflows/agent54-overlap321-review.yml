@@ -15,6 +15,12 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/ehrenborg-overlapping-321-cycles/proof.md
+            problems/ehrenborg-overlapping-321-cycles/sims/Overlap321Review54.lean
+            problems/ehrenborg-overlapping-321-cycles/sims/overlap321_review54.cpp
       - name: Pin reviewed candidate and independent sources
         shell: bash
         run: |
@@ -39,4 +45,5 @@ jobs:
           lean --trust=0 -DwarningAsError=true -o Overlap321Review54.olean Overlap321Review54.lean | tee /tmp/overlap321-axioms.txt
           test "$(grep -c 'depends on axioms:' /tmp/overlap321-axioms.txt)" = 12
           ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/overlap321-axioms.txt
-          leanchecker Overlap321Review54.olean
+          export LEAN_PATH="$PWD"
+          leanchecker --verbose Overlap321Review54
