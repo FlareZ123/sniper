@@ -1,0 +1,60 @@
+name: Agent 59 HAMP 4.3 exact finite-mode certificate
+on:
+  push:
+    branches: [ci/agent59]
+    paths:
+      - 'problems/random-sumset-fringe-tail/results/hamp43-finite-mode-agent59.md'
+      - 'problems/random-sumset-fringe-tail/sims/hamp43-agent59.*'
+      - 'problems/random-sumset-fringe-tail/sims/Hamp43Agent59.lean.gz.b64'
+      - '.github/workflows/agent59-hamp43.yml'
+permissions:
+  contents: read
+jobs:
+  exact-counts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/random-sumset-fringe-tail/sims
+            problems/random-sumset-fringe-tail/results
+      - name: Pin tested proof and exact certificate inputs
+        run: |
+          test "$(git hash-object 'problems/random-sumset-fringe-tail/results/hamp43-finite-mode-agent59.md')" = '473f76c1d16ac52aab3f2298961a647fb68fadd7'
+          test "$(git hash-object 'problems/random-sumset-fringe-tail/sims/hamp43-agent59.cpp')" = 'ee99f4ef8e3c6f71d1f22c56740ee126384f5ad0'
+          test "$(git hash-object 'problems/random-sumset-fringe-tail/sims/hamp43-agent59.py')" = 'f4e0d20509afa5018a9db4875c3cfd49c0d95a03'
+          test "$(git hash-object 'problems/random-sumset-fringe-tail/sims/hamp43-agent59.tsv')" = 'd0ed08f0d19ed1b919e24f47e14ddc029c407bc4'
+          test "$(git hash-object 'problems/random-sumset-fringe-tail/sims/Hamp43Agent59.lean.gz.b64')" = 'ffee583f7a8d499126355d88f82f51daee4b8cd7'
+      - name: Exact counts, brute-force cross-checks, and rational comparisons
+        working-directory: problems/random-sumset-fringe-tail/sims
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra hamp43-agent59.cpp -o "$RUNNER_TEMP/hamp43-agent59"
+          python3 hamp43-agent59.py --replay "$RUNNER_TEMP/hamp43-agent59"
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/random-sumset-fringe-tail/sims
+      - name: Install pinned Lean
+        run: |
+          LEAN_VERSION=4.36.0-rc2
+          curl -fsSL "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel checking
+        working-directory: problems/random-sumset-fringe-tail/sims
+        run: |
+          test "$(git hash-object Hamp43Agent59.lean.gz.b64)" = 'ffee583f7a8d499126355d88f82f51daee4b8cd7'
+          base64 -d Hamp43Agent59.lean.gz.b64 | gzip -dc > "$RUNNER_TEMP/Hamp43Agent59.lean"
+          test "$(git hash-object "$RUNNER_TEMP/Hamp43Agent59.lean")" = '0378a34bc13969cf0d74825df0f7040fef1a2c46'
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true "$RUNNER_TEMP/Hamp43Agent59.lean" | tee "$RUNNER_TEMP/hamp43-lean.log"
+          test "$(grep -c "^'Hamp43Agent59\." "$RUNNER_TEMP/hamp43-lean.log")" = 17
+          ! grep -E 'sorryAx|ofReduceBool|trustCompiler' "$RUNNER_TEMP/hamp43-lean.log"
