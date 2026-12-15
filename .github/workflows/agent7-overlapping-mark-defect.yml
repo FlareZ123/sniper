@@ -1,0 +1,44 @@
+name: Agent7 overlapping-mark defect certificates
+on:
+  push:
+    branches: [ci/agent7]
+    paths:
+      - 'problems/apollonian-connected-sets-minimum/sims/MarkDefect7.lean'
+      - 'problems/apollonian-connected-sets-minimum/sims/mark_defect_agent7.py'
+      - '.github/workflows/agent7-overlapping-mark-defect.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/apollonian-connected-sets-minimum/sims/MarkDefect7.lean
+            problems/apollonian-connected-sets-minimum/sims/mark_defect_agent7.py
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Verify frozen sources, run exact regression, compile and kernel replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd 'problems/apollonian-connected-sets-minimum/sims'
+          test "$(git hash-object MarkDefect7.lean)" = 564b00c58f85d2ebd10f69a839da581c6189dce0
+          test "$(git hash-object mark_defect_agent7.py)" = 922f3ca1c71e73f31affcc3297321b705b5b890d
+          python3 mark_defect_agent7.py --trials 64 | tee regression.log
+          grep -Fx 'PASS cases=67 exact_hilbert_coefficients=236 positive_defects=32 prime=101' regression.log
+          lean --version
+          lean -o MarkDefect7.olean MarkDefect7.lean 2>&1 | tee compile.log
+          grep -Fx "'MarkDefect7.p6Obstruction' depends on axioms: [propext]" compile.log
+          grep -Fx "'MarkDefect7.firstExcessTop' depends on axioms: [propext, Classical.choice, Quot.sound]" compile.log
+          grep -Fx "'MarkDefect7.correctionShift' depends on axioms: [propext, Quot.sound]" compile.log
+          grep -Fx "'MarkDefect7.correctionVanishes' depends on axioms: [propext, Quot.sound]" compile.log
+          if grep -Ei 'sorryAx|ofReduceBool|native_decide|error:' compile.log; then exit 1; fi
+          LEAN_PATH="$PWD" leanchecker MarkDefect7
