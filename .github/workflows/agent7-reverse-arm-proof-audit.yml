@@ -9,6 +9,8 @@ on:
       - problems/forest-quiver-zeta-residues/sims/ForestReverseNorm75.lean
       - problems/forest-quiver-zeta-residues/sims/ForestReverseAdjacent75.lean
       - problems/forest-quiver-zeta-residues/sims/ForestReverseTie75.lean
+      - problems/forest-quiver-zeta-residues/sims/ForestReversePrefixes100.lean
+      - problems/forest-quiver-zeta-residues/sims/ForestAgent9FiveSibling.lean
       - .github/workflows/agent7-reverse-arm-proof-audit.yml
 
 permissions:
@@ -43,3 +45,7 @@ jobs:
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/forest-quiver-zeta-residues/sims/ForestReverseTie75.lean
       - name: Kernel-check adjacent attachment transfer identities
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/forest-quiver-zeta-residues/sims/ForestReverseAdjacent75.lean
+      - name: Kernel-check 3/4/5-prefix polynomial expansions
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/forest-quiver-zeta-residues/sims/ForestReversePrefixes100.lean
+      - name: Kernel-check five-sibling mass obstruction
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/forest-quiver-zeta-residues/sims/ForestAgent9FiveSibling.lean
