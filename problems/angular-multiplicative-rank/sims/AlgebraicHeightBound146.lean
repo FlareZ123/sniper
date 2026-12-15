@@ -3,7 +3,7 @@ import AngularRank.IntegerHeights
 import Mathlib.Tactic.Ring
 
 /-!
-A formal local archimedean matching/height estimate used in Agent 146's
+Formal local archimedean matching/height estimate used in Agent 146's
 number-field height/degree tradeoff. The source project supplies the
 place matrices and local certificates; this file formalizes the extra
 matching estimate at an infinite place.
@@ -20,8 +20,7 @@ variable {L : Type*} [Field L] [NumberField L] {n : ℕ}
 def archSize (w : InfinitePlace L) (x y : L) : ℝ :=
   max 1 (max (w x) (w y))
 
-/-- A matching charges each endpoint at most once. This is the combinatorial
-matching estimate used in the source's integer-height development. -/
+/-- A matching charges each endpoint at most once. -/
 private theorem matching_le {w : Fin n → Fin n → ℝ} (H : Fin n → ℝ)
     (hH : ∀ i, 0 ≤ H i) (hw : ∀ i j, i ≠ j → w i j ≤ H i + H j) :
     matchingMax w ≤ ∑ i, H i := by
@@ -45,14 +44,13 @@ private theorem matching_le {w : Fin n → Fin n → ℝ} (H : Fin n → ℝ)
       (mul_le_mul_of_nonneg_right (by exact_mod_cast hA.2 i : (_ : ℝ) ≤ 1) (hH i)).trans_eq
         (one_mul _)
 
-/-- At an infinite place, the negative matching budget of the cosine matrix
-is paid for by the logarithmic sizes of the two coordinates, plus one
-archimedean constant per matched edge. -/
+/-- The archimedean negative matching budget is bounded by the local
+logarithmic coordinate heights, with one half-log-two charge per endpoint. -/
 theorem local_arch_matching
     {σ₀ : L →+* ℝ} {x y : Fin n → L}
     (h : BandConfiguration σ₀ x y) (w : InfinitePlace L) :
     matchingMax (fun i j => max (Real.log (w (cosL x y i j))) 0) ≤
-      (∑ i, Real.log (archSize w (x i) (y i))) + (n : ℝ) / 2 * Real.log 2 := by
+      ∑ i, (Real.log (archSize w (x i) (y i)) + Real.log 2 / 2) := by
   let s i := archSize w (x i) (y i)
   let H i := Real.log (s i) + Real.log 2 / 2
   have hs i : 1 ≤ s i := le_max_left _ _
@@ -60,11 +58,14 @@ theorem local_arch_matching
   have hx i : w (x i) ≤ s i := (le_max_left ..).trans (le_max_right ..)
   have hy i : w (y i) ≤ s i := (le_max_right ..).trans (le_max_right ..)
   have hlog2 : 0 ≤ Real.log (2 : ℝ) := Real.log_nonneg (by norm_num)
-  apply matching_le H
-  · intro i
+  have hH : ∀ i, 0 ≤ H i := by
+    intro i
     dsimp [H]
-    exact add_nonneg (Real.log_nonneg (hs i)) (by positivity)
-  · intro i j hij
+    exact add_nonneg (Real.log_nonneg (hs i))
+      (mul_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2) hlog2)
+  have hEdge : ∀ i j, i ≠ j →
+      max (Real.log (w (cosL x y i j))) 0 ≤ H i + H j := by
+    intro i j hij
     have hc : 0 < w (cosL x y i j) :=
       w.1.pos_iff.mpr (h.cos_ne_zero hij)
     have hdot : w (cosL x y i j) ≤ 2 * s i * s j := by
@@ -76,23 +77,20 @@ theorem local_arch_matching
           (mul_le_mul (hx i) (hx j) (w.1.nonneg _) hp.le)
           (mul_le_mul (hy i) (hy j) (w.1.nonneg _) hp.le)
         _ = 2 * s i * s j := by ring
-    have hlog : Real.log (w (cosL x y i j)) ≤
-        Real.log (s i) + Real.log (s j) + Real.log 2 := by
+    have hlog : Real.log (w (cosL x y i j)) ≤ H i + H j := by
       calc
         _ ≤ Real.log (2 * s i * s j) := Real.log_le_log hc hdot
         _ = Real.log (s i) + Real.log (s j) + Real.log 2 := by
-          rw [Real.log_mul (by positivity) (by positivity),
-            Real.log_mul hp.ne' hp.ne']
+          rw [Real.log_mul (mul_ne_zero (by norm_num) hp.ne') hp.ne',
+            Real.log_mul (by norm_num) hp.ne']
           ring
-    have hnonneg : 0 ≤ H i + H j := add_nonneg
-      (add_nonneg (Real.log_nonneg (hs i)) (by positivity))
-      (add_nonneg (Real.log_nonneg (hs j)) (by positivity))
-    calc
-      _ ≤ Real.log (s i) + Real.log (s j) + Real.log 2 := max_le hlog (by positivity)
-      _ = H i + H j := by dsimp [H]; ring
-  · dsimp [H]
-    rw [Finset.sum_add_distrib, Finset.sum_const, Fintype.card_fin]
-    ring
+        _ = H i + H j := by dsimp [H]; ring
+    exact max_le hlog (add_nonneg (hH i) (hH j))
+  calc
+    matchingMax (fun i j => max (Real.log (w (cosL x y i j))) 0)
+        ≤ ∑ i, H i := matching_le H hH hEdge
+    _ = ∑ i, (Real.log (archSize w (x i) (y i)) + Real.log 2 / 2) := by
+      simp [H, s]
 
 end
 end AngularRank.HeightTradeoff146
