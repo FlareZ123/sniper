@@ -71,3 +71,30 @@ Suppose 0<i<l and H_i has at least one internal edge. Relocate all edges of H_i 
 With M=M_i>0 and Z distributed as in Step 2, the expected variance gain is M(1-M/q)i(l-i). The expected sum of absolute changes in the cumulative cut masses is 2M i(l-i)/l, so the expected path-energy increase is at most 4M i(l-i)/(ql). The remainder q-M contains at least the 2l degree mass of the path edges; hence q-M>=2l>4/l for l>=2. Thus the variance gain strictly exceeds the possible energy increase. At least one of the two relocations strictly decreases D.
 
 Consequently, a minimizing graph within the class of bridge-chain perturbation pairs must consist of two rooted endpoint graphs joined by a simple path with no interior attachment. This is an all-order structural reduction in that class, with arbitrary (not necessarily complete) endpoint graphs. It does not show that an unrestricted minimizing pair has only bridges between its endpoint components; nor does it by itself prove the endpoint graphs are cliques. The earlier eventual exact minimum proof establishes the stronger eventual two-clique statement by separate stability and missing-edge arguments.
+
+## Exact unicyclic minimum within the bridge-chain class
+
+For n>=4, among connected simple unicyclic graphs with a perturbed pair joined by a path consisting solely of bridges, the unique minimizer is a triangle with a path of n-3 edges attached at one triangle vertex, perturbed at that attachment vertex and the far path tip. Its derivative is
+\[
+-\frac{n^5-56n^3+228n^2-296n+81}{6n^2}.
+\]
+This theorem is restricted to bridge-chain pairs, not all unicyclic pairs (one endpoint inside the cycle need not satisfy the restriction).
+
+Proof: by the preceding localization, the graph has two rooted endpoint components, one unicyclic and one a tree, joined by a path of l>=1 bridges. The total degree q=2n is fixed. For fixed component orders their internal volumes are fixed, so the path energies and variance are fixed; the remaining quantity to minimize is the sum of their local raw energies W divided by q^2, twice for the two roots. We minimize each separately.
+
+For a connected rooted local graph on k vertices and m edges, let d_0 be the root degree, and h_v the hitting time to the root. The first-step equations, multiplied by d_v and summed over all nonroot vertices, give
+\[
+W=\sum_{v\ne0}d_v h_v
+=(2m-d_0)+\sum_{v\ne0}(d_v-\mathbf1_{v\sim0})h_v
+\ge 4m-3d_0,
+\]
+because each h_v>=1 and the coefficients in the latter sum are nonnegative. For a tree, m=k-1 and d_0<=k-1, so W>=k-1, with equality only if d_0=k-1, i.e. a star rooted at its center. (The singleton case has W=0.) For a unicyclic graph, m=k and d_0<=k-1. If d_0<=k-2 then W>=k+6. If the root is universal, all k-1 root edges are present and there is exactly one edge among the other vertices; its two endpoints have degree 2 and hitting time 2, all other nonroot vertices have degree 1 and hitting time 1. Hence W=k+5, strictly below k+6. The unique optimum is a triangle at the root plus k-3 leaves. The local energy computation uses the component's internal degrees; the single path-edge incident to the root only changes its balancing demand, not the nonroot hitting equations.
+
+Now extend the bridge path by one edge whenever either endpoint component has an extra leaf. Transfer the other edges of that endpoint graph to the new endpoint and place the old endpoint at the adjacent interior position. The total order, size and q stay fixed. Exactly one extra leaf is consumed, so the local raw W decreases by one. The old endpoint's total collapsed mass splits into t>=1 at the new endpoint and 2 at the next interior point, with other masses totaling r>=1 shifted right by one. The calculation of Step 3 gives variance gain >=t(2+3r)/q>1, while the path-energy increase is at most 1 and the local-energy sum strictly decreases. This forces the endpoint components to be respectively the triangle and the singleton. The result is a triangle with a pendant path, length l=n-3.
+
+For its value, set coordinate zero at the triangle attachment. Its collapsed mass is 7, each interior path mass is 2, and the far endpoint mass is 1. Hence M_1=l^2, M_2=(2l^3+l)/3 and V=M_2-M_1^2/(2l+6). Its cut masses are 2j+5, j=1,...,l, and the triangle rooted raw energy is 8. Therefore
+\[
+D=\frac{16+\sum_{j=1}^l[(2j+5)^2+(2l+6-2j-5)^2]}{(2l+6)^2}
+-\frac{2l^3+l}{3}+\frac{l^4}{2l+6}.
+\]
+Expanding yields the displayed formula. All nontrivial transformations are strict, so the equality assertion follows. No new original-problem registration or priority claim.
