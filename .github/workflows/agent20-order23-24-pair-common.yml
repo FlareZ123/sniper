@@ -1,0 +1,30 @@
+name: Agent 20 order 23-24 pair-common proof
+on:
+  push:
+    branches: [ci/agent20]
+    paths:
+      - 'problems/dual-server-nordhaus-gaddum/sims/PairCommon20.lean'
+      - 'problems/dual-server-nordhaus-gaddum/sims/order23_24_pair_common_agent20.py'
+      - '.github/workflows/agent20-order23-24-pair-common.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean_version: '4.36.0-rc2'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact rational verification and Lean kernel check
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/dual-server-nordhaus-gaddum
+          python3 sims/order23_24_pair_common_agent20.py
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true sims/PairCommon20.lean
