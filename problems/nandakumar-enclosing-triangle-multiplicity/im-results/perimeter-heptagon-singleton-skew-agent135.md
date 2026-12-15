@@ -105,3 +105,16 @@ Thus a is increasing wherever u>1 and decreasing wherever u<1. The function u(v)
 The two endpoint maps J->a are strictly increasing. At the symmetric endpoint both J=2m^(3/2)/(1+m) and f(m) increase for 0<m<1. At D=4, u^2=(3-v^2)/(1+v^2), hence m^2=v^2(3-v^2)/(1+v^2) strictly increases for 0<v<1 (differentiate in v^2); both J=2m v/(1+v^2) and g(m) increase as well. They each map (0,1) onto (0,1). Inverting a>=min(a_sym(J),a_boundary(J)) proves the cap. Conversely at fixed a the interval m_s<=m<m_b is feasible for the relaxed system: f(m)>=a>g(m), so D=2m(1-m^2)/(a-m) lies in [(1+m)^2,4), and positive u,v are reconstructed by their sum and difference as above. The symmetric endpoint realizes S, and m approaching m_b from below realizes the limit B. This proves sharpness.
 
 For exact interval rejection there is no need to evaluate the radical at a poorly conditioned root: f,g are monotone on [0,1], so bisection with outward sign bounds encloses m_s,m_b; the stable smaller-height bound follows using rational interval square roots. The denominator in x_b is positive, avoiding subtraction cancellation near m_b=0. This theorem may be combined with the sharp product/chord caps and skew secant; it does not by itself establish the geometric central exclusion.
+
+
+### Explicit small-deficit regime
+
+For 0<a<=47/128 the symmetric endpoint dominates the stability-boundary endpoint strictly, so min(H,J)<=S(a), with equality only at u=v. To prove this, write m=m_b<=1/4 since g(1/4)=47/128. As f(m_s)<=3m_s,
+
+    m_s>=a/3=(m/2)(1-m^2/3)>=47m/96.
+
+The monotone symmetric height formula gives
+S(a)^2 >= 4*(47/96)^3*m^3/(9/8)^2 = (103823/279936)m^3.
+At D=4 write x=v_b^2<=m. Then u_b^2=3-m^2-x>=43/16, so x=m^2/u_b^2<=1/43. In particular u_b^2>=3-1/16-1/43>29/10. Hence
+B(a)^2 <=4*m^4/u_b^2 < (40/29)m^4 <= (10/29)m^3.
+The exact rational comparison 103823/279936>10/29 establishes the assertion. This lets the central checker use the explicit radical m_s=2a/[3-a+sqrt((3-a)^2-4a)] directly throughout the small-deficit region, without solving either the skew cubic or the D=4 endpoint equation.
