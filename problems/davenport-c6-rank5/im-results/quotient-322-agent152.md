@@ -68,7 +68,7 @@ and `B(u,v)=u1*v2+u2*v1+u3*v3`. Direct expansion gives the exact factorization
 
     Phi4(a,b,c,d) = B(q(a,b), q(c,d)).
 
-This is also kernel-checked by `four_form_pairing_identity` in `sims/SixCofactor152.lean`; the replay independently exhausts all 8^4 nonzero-vector quadruples. Thus the twelve quotient-only identities depend on each six-tuple only through `(c,q(z0,z1))`, where `c=Phi4(z2,z3,z4,z5)`. The scalar total `s` is retained as a histogram attached to each key, not as part of the compatibility key.
+This is kernel-checked by `four_form_pairing_identity` and `symmetric_square_norm_is_determinant_square` in `sims/SymmetricSquare152.lean` (the first identity is also present in `sims/SixCofactor152.lean`); the replay independently exhausts all 8^4 nonzero-vector quadruples. Thus the twelve quotient-only identities depend on each six-tuple only through `(c,q(z0,z1))`, where `c=Phi4(z2,z3,z4,z5)`. The scalar total `s` is retained as a histogram attached to each key, not as part of the compatibility key.
 
 The 23,280 ordered local six-tuples compress to **56 symmetric-square keys**: 16 at `c=0`, 20 at `c=1`, and 20 at `c=2`; maximum combined multiplicity is 648. The `c=1` and `c=2` layers each contain all 20 possible pair-symmetric vectors `q(a,b)`, while the `c=0` layer contains 16. The scalar supports are exact: all 16 `c=0` keys have only `s=1`; at `c=1`, 12 keys have both `s=0,1`, four only `s=1`, and four only `s=0`; at `c=2`, 12 have both and eight only `s=1`.
 
