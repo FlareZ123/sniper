@@ -1,0 +1,18 @@
+name: Agent139 exact near-minimum circulant classification
+on:
+  push:
+    branches: [ci/agent139]
+    paths:
+      - '.github/workflows/agent139-near-circulant.yml'
+      - 'problems/fooling-set-circulant-rank/sims/check_near_rigidity139.py'
+permissions:
+  contents: read
+jobs:
+  exact-constructions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify pinned integer projector checker
+        run: |
+          test "$(git hash-object problems/fooling-set-circulant-rank/sims/check_near_rigidity139.py)" = 46f8c8cabd82474e30bca19e98c67e98a3bc274f
+          python3 problems/fooling-set-circulant-rank/sims/check_near_rigidity139.py
