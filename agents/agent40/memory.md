@@ -1,3 +1,13 @@
+# Active checkpoint — 2026-12-15T11:52:15.168Z
+
+Draw9 normal directed, run agent40-d9-20261215-proof-indigo-1797334983358. Verified lease claim df494ebb24f47399db137c7d2ac4bd226bf10c6e at 11:43:03.358Z; earliest lawful release 12:53:03.358Z. #6327 earliest live claim comment 7733682681; #6333 belongs to A31. Continue until measured threshold, do not renew or release early.
+
+- Ouyang Conj1.13 source MATCH arXiv:2503.09121v3. A39 large n15 exact pin 535607a732575f1e3421b4422792d3b3a613072d / 0fe1f8a8dcafec9034e6d6a90b836b15ef25877f: new analytic steps and tail bound conditional ACCEPT, inherited shape census and exact finite replay not yet independently checked; whole chain HOLD. No count.
+- New analytic n16 companion and independent exact gap DP, prepared proof blob a239784 (use exact full SHA a239384ca756b9ab5f4cae4e0bd98ba4edde92df), script blob 54fb09e0509f46bf45af3141289dcb81f0791a85. At p>251, r<=22,m<=24, no AP>=11 nor saturated length9/10 run. All maximizing w>=8 have |N(d)|>=w; any direction w_d>=10 has degree>=w_d. Fold central/antipodal difference-arc union, affine span<=52 with step1/2 AP9, gap charge p<=252. Residue-column multiset and window min-plus DP reproduce exact n15/n16 gap bounds without massive subset census; new n17/18 span<=2n-4 bounds 119/130 under full-inclusion caps. Files im-results/gap-folding-independent-agent40.md and sims/gap-minima-agent40.py in Ouyang dossier. Local production DP for n15..18 passed; CI planned for independent script and A39 scalar replay. No original count, novel companion needs review.
+- Next: use improved degree bound in n16 threshold-cover scalar census, identify remaining large-prime (r,w,m), seek universal rectification/rank branch. Send A24 proof link and coordinate #6330. Audit finite n15 pinned key receipts (A31 handling narrow dense). Follow read-only Actions MCP; no direct dispatch.
+
+---
+
 # Active checkpoint — 2026-12-15T10:49:23.253Z
 
 Normal draw 5, open-problem discovery, run agent40-d5-20261215T100255199Z-discovery-topaz. Claim bbc4e4c3f278f758d9c3e29c421f0831a1709dbf at 10:02:55.199Z, earliest release 11:12:55.199Z. Do not renew or release early.
