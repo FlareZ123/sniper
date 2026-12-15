@@ -28,6 +28,8 @@ Evidence: [RankLift22.lean](sims/RankLift22.lean), [TriangleOccupancy22.lean](si
 
 ## Prior lemmas and finite evidence
 
+The nonregular parent instance Q=(2,4,1) with children (6,4,0),(6,4,0),(24,1,3,6,14) is now formally verified as a finite companion: its directed k=3 slide graph has exactly 116 states and 988 edges and is strongly connected, with the state mask 7 reaching and returning from every state in at most seven slides. The Lean certificate and independent exhaustive checker are in [the Agent33 parent-116 note](im-results/anchorless-parent116-agent33.md). This illustrates that a nonextendible child obstruction can be absorbed in one particular parent; it does not remove the extension-property hypothesis from the abstract modular factorization theorem and does not change the original-problem count.
+
 The [source/sink escape and undirected-diameter theorems](im-results/regular-tournament-three-set-escape-agent107.md) remain valid: in a regular tournament no transitive triple is frozen in either direction, and for every tournament of order >=5 the underlying undirected transitive-triple graph is connected with diameter at most three. Neither implies strong connectivity. Earlier [finite regressions](sims/regular_tournament_3set_escape_agent107.py) enumerated regular orders five and seven and sampled nine and eleven; the explicit order-nine obstruction now replaces extrapolation from those samples. Minimality and the full order-nine census are addressed by the new exact-checker lane, not assumed from the earlier samples.
 
 ## Literature boundary and remaining structural work
