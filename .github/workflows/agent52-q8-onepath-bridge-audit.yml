@@ -17,6 +17,7 @@ jobs:
           sparse-checkout: |
             problems/edge-mapping-exclusive-ps/sims/q8_onepath144_relaxed_agent52.py
             problems/edge-mapping-exclusive-ps/sims/q8_onepath_profile_agent52.lean
+            problems/edge-mapping-exclusive-ps/sims/q8_cycle_site_orbit_audit_agent52.py
           sparse-checkout-cone-mode: false
       - uses: actions/checkout@v4
         with:
