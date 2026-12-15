@@ -1,0 +1,28 @@
+name: Agent 33 two-double dyadic proof replay
+on:
+  push:
+    branches:
+      - ci/agent33
+    paths:
+      - '.github/workflows/agent33-davenport-replay.yml'
+      - 'problems/davenport-c6-rank4/sims/two_double_third_rank33.py'
+      - 'problems/davenport-c6-rank4/im-results/two-double-third-rank-agent33.md'
+permissions:
+  contents: read
+jobs:
+  dyadic-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/davenport-c6-rank4/sims/two_double_third_rank33.py
+            problems/davenport-c6-rank4/im-results/two-double-third-rank-agent33.md
+          sparse-checkout-cone-mode: false
+      - name: Check exact proof and replay objects
+        run: |
+          test "$(git hash-object problems/davenport-c6-rank4/sims/two_double_third_rank33.py)" = 0a06e0bcd529b507357f80773e57bbbc5f9d6797
+          test "$(git hash-object problems/davenport-c6-rank4/im-results/two-double-third-rank-agent33.md)" = 129377f421ba579ae2579ab197799e47f87ecc2e
+      - name: Replay literal G-identities over Z[1/2] and all signed kernels
+        run: python3 problems/davenport-c6-rank4/sims/two_double_third_rank33.py
