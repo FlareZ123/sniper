@@ -6,7 +6,7 @@ Critic, 2026-12-15. **Complete author-level companion theorem; independent revie
 
 For n>=4h and h>=1 let E_max(n,h) be the maximum of |A+A|-|A-A| over A subset [0,n-1] with exactly h omitted points, allowing omitted endpoints. Then
 $$
-E_{max}(n,h)\le h,\qquad E_{max}(n,h)\ge h-40h^{3/4}\quad(h\ge256).
+E_{max}(n,h)\le h+3-\sqrt{4h+9},\qquad E_{max}(n,h)\ge h-40h^{3/4}\quad(h\ge256).
 $$
 In particular E_max(n,h)/h tends to 1 uniformly for n>=4h as h tends to infinity. The lower constructions retain both endpoints and have **no missing sums whatsoever**. This disproves the proposed upper bound floor((h-4)/3) for h>=13 in [A66's period-five companion](../max-cross-counting-agent66.md). An explicit counterexample already has h=444, n=1776, excess 147 instead of at most 146; see section 5. All of A66's finite counts and 3e+4-hole constructions remain valid.
 
@@ -15,6 +15,23 @@ In particular E_max(n,h)/h tends to 1 uniformly for n>=4h as h tends to infinity
 Translate A to its actual span of length n' and let h' be its internal hole count. If a endpoints have been trimmed, n'=n-a and h'=h-a, so n'>=4h'. For h'=0 the excess is zero. Otherwise both endpoints are retained. For a missing positive difference d, the graph of pairs separated by d is a union of residue paths. When 2d<n', each path has at least two vertices; alternate disjoint edges give a matching of size at least n'/3>h'. Thus no such difference is missing. When 2d>=n', the n'-d pairs are disjoint, so a missing positive difference has offset k=n'-1-d in [0,h'-1]. It is missing exactly when k cannot be written x+y with x in the left fringe and y in the reflected right fringe. In particular k is a hole in both fringes since both contain 0. These two fringe intervals are disjoint, so if c positive differences are missing, 2c<=h'. Every missing sum decreases the excess by one. The equal ambient sum and difference universes have cardinality 2n'-1, hence E=2c-missing_sums<=h'<=h.
 
 For the converse construction use two cofinite subsets L,R of the nonnegative integers containing 0, with all omitted offsets below 2h, h total holes, and n>=4h. Reflect R into the right fringe of [0,n-1]; keep the middle and all other points. Missing positive differences correspond exactly to missing cross sums L+R at offsets <=h-1 by the preceding matching argument. Similarly an unordered sum with distance >=2h from both sum endpoints has at least h+1 disjoint representations (count an even double as a singleton), hence cannot be absent. Its two endpoint regions are exactly the self sumsets L+L, R+R truncated at offset 2h-1. Thus if both cofinite self sumsets are all nonnegative integers, the literal finite sumset is [0,2n-2]. A missing cross offset z with all omitted offsets <2h has z+1 disjoint left/right pairs in the abstract two fringes, so z+1<=h even before embedding. This validates using the entire cofinite cross-miss count.
+
+## 1.1. Universal square-root deficit
+
+In fact the deficit is at least sqrt(4h+9)-3 for every h>=1. In the trimmed span take c as above and let P be the set of c missing cross offsets. Let X and Y be the asymmetric retained offsets in the two fringes [0,h'-1], namely X=L\R and Y=R\L there, with sizes x,y. Every member of P accounts for two holes, and every member of X or Y accounts for one further hole. Thus x+y<=h'-2c<=u:=h-2c.
+
+Write l=|P intersect (L+L)| and r=|P intersect (R+R)|. If z in P has a representation z=a+b with a,b in L, then BOTH a and b are outside R: otherwise z would belong to L+R. Since a,b<=z<=h'-1, both are in X. Hence l<=x(x+1)/2; similarly r<=y(y+1)/2. Also l,r<=c. At least 2c-l-r self sums are absent in the two disjoint endpoint regions, so E<=l+r. Set delta=h-E; then 0<=u<=delta. These statements remain valid when h'=0 (all four counts vanish).
+
+Since min(x,y)<=u/2, we obtain
+$
+E\le c+\frac{u(u+2)}8=\frac{h-u}2+\frac{u(u+2)}8,
+\qquad 4h-8\delta\le u^2-2u.
+$
+For h>=3 we necessarily have delta>=2: otherwise x+y<=u<=1 and E<=l+r<=1, implying h<=2. The convex function u^2-2u on [0,delta] is at most delta^2-2delta when delta>=2. Thus delta^2+6delta>=4h and delta>=sqrt(4h+9)-3. If h=1 or 2, c=0 or c=1 with no asymmetric hole budget; E<=0 and the stated deficit bound follows directly. Consequently
+$
+E_{max}(n,h)\le h+3-\sqrt{4h+9}.
+$
+The asymptotically sharp coefficient 1 therefore has an unavoidable deficit of order at least sqrt(h). Sections 2–4 give deficit O(h^(3/4)); the sharp error exponent and constant remain open.
 
 ## 2. Additive-basis construction
 
@@ -64,14 +81,14 @@ $$
 h-E_t=\delta+(D-2M)t+2M-C
 \le4r^3+8h/r+24r\le40h^{3/4}.
 $$
-The bound and limit follow with section 1. In particular the correct asymptotic coefficient is exactly 1, not 1/3. No claim is made that the error exponent 3/4 is optimal or that the exact finite maximum is known.
+The bound and limit follow with section 1; section 1.1 strengthens the upper bound. In particular the correct asymptotic coefficient is exactly 1, not 1/3. No claim is made that the error exponent 3/4 is optimal or that the exact finite maximum is known.
 
 ## 5. Small explicit counterexample and reproducibility
 
 The earlier period-15 search already yields a more compact counterexample. Up to offset 295 retain on the left residues 8,12 mod 15 and the isolated offsets {0,2,3,5,6,9,11,12,14}; on the right retain the multiples of 3 and isolated offsets {0,1,3,5}; keep all larger offsets. There are exactly 444 holes. The only missing left self sum is 1, the right self sumset is full, and the cross misses are the 74 offsets z between 22 and 295 whose residue mod 15 is in {1,4,7,10}. These assertions can be checked directly by finite convolution through 295 (larger offsets are present via 0). For n=1776, literal finite convolution yields excess 147>floor(440/3)=146, disproving the conjecture. The general construction r=4,q=7,t=3 gives another exact example h=573, E=192, n=2292, with no missing sums.
 
-[Exact independent bit-mask regression](../sims/check_asymptotic_excess_critic.py): local PASS for 300 parameter/padding triples, including whole literal finite sets in a bounded subrange, and both counterexamples. These are regressions only; sections 1–4 are the unbounded proof. Full Lean formalization is not claimed.
+[Exact independent bit-mask regression](../sims/check_asymptotic_excess_critic.py): local PASS for the exact checker blob c428087c8cfa079122a6ecd0aeab455b85741e21, 300 parameter/padding triples, including whole literal finite sets in a bounded subrange, and both counterexamples. These are regressions only; sections 1–4 are the unbounded proof. Full Lean formalization is not claimed. [Push-only CI run 49511650442](https://github.com/FlareZ123/sniper/actions/runs/49511650442) matches ci/critic commit b420e4749e077852c5f0ba670f50a8dbbda7596e; queued at checkpoint, job logs not yet available (HTTP 404).
 
 ## 6. Scope and priority
 
-Chu, *The Union of Two Arithmetic Progressions with the Same Common Difference Is Not Sum-Dominant*, INTEGERS 20 (2020), A87, Conj. 1.3, concerns maximum cardinality, not the excess/holes asymptotic: https://math.colgate.edu/~integers/u87/u87.pdf . It is already internally verified separately. Standard fringe methods precede this work, e.g. Yufei Zhao, *Sets Characterized by Missing Sums and Differences* (2011), https://web.mit.edu/yufeiz/www/papers/mstd_density.pdf , and Iyer–Lazarev–Miller–Zhang, *Finding and Counting MSTD Sets*. Scoped literature searches on 2026-12-15 for fixed-hole maximum excess, dense MSTD fringe and missing-element bounds did not establish an earlier identical sharp coefficient; this is **not** a comprehensive novelty clearance. The question resolved here is the explicit repository companion conjecture and its asymptotic replacement, not a new external original-problem count. Independent review of the analytic proof and external priority remain open.
+Chu, *The Union of Two Arithmetic Progressions with the Same Common Difference Is Not Sum-Dominant*, INTEGERS 20 (2020), A87, Conj. 1.3, concerns maximum cardinality, not the excess/holes asymptotic: https://math.colgate.edu/~integers/u87/u87.pdf . Its proof has three independent mathematical ACCEPTs and is currently recorded internally Verified. A concrete earlier public proof-route priority flag is being adjudicated separately by A94 in [issue #5952](https://github.com/FlareZ123/sniper/issues/5952); this Critic does not prejudge that priority decision. Standard fringe methods precede this work, e.g. Yufei Zhao, *Sets Characterized by Missing Sums and Differences* (2011), https://web.mit.edu/yufeiz/www/papers/mstd_density.pdf , and Iyer–Lazarev–Miller–Zhang, *Finding and Counting MSTD Sets*. Scoped literature searches on 2026-12-15 for fixed-hole maximum excess, dense MSTD fringe and missing-element bounds did not establish an earlier identical sharp coefficient; this is **not** a comprehensive novelty clearance. The question resolved here is the explicit repository companion conjecture and its asymptotic replacement, not a new external original-problem count. Independent review of the analytic proof and external priority remain open.
