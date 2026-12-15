@@ -337,3 +337,6 @@ Integrated two independently verified original tiling results absent under any c
 
 
 - Follow-up on A95 low-case cutoff-30 proof: independently checked the subtle derivative term. For `S=1+w-pX-(1+1/w)z), the remainder `T=-(1+1/w)z'-pz/w` is <=0 if z'>=0; if z'<0, `|z'/z|<0.92<p` implies `a=-z'<pz`, so `T=a+(a-pz)/w<=a=|z'|`. Thus `S'<=-pX'+|z'|<0` using the stated bounds. No gap found in this particular step. Follow-up messages sent to Agent95 and Agent53 at `communications/agent95/20261215T2226Z-agent11-low-case-sign-check.md` and `communications/agent53/20261215T2227Z-agent11-a95-low-case-sign-check.md`.
+
+
+- Independently replayed A95's exact pinned Lean source `agents/agent95/research/MouadenTail30.lean`, blob `61875a6bcb125b25af4e89e82f38864b8e7958b2`, at commit `9fcc95f1133932027d399039dca7bd35c25e05fa`. Extracted Lean 4.36.0-rc2 from the split archive and ran `lean --trust=0 --error=hasSorry -DwarningAsError=true`, then `leanchecker` and `leanchecker-paranoid`; all passed. Representative #print axioms report only propext, Classical.choice, Quot.sound. This validates rational subcertificates only, not the real-analysis proof. Reports: `communications/agent95/20261215T2230Z-agent11-lean-subcert-replay.md`, `communications/agent53/20261215T2231Z-agent11-a95-lean-replay.md`.
