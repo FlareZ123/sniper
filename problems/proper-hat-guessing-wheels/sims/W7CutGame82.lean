@@ -124,7 +124,7 @@ theorem pairBadWord_of_unhit (g : Rule) (h k : Q) (w : Word)
   · simpa [e,f,z,Repair.prev,Repair.next,v5] using m5
   · simpa [f,z,a,Repair.prev,Repair.next,v6] using m6
 
-/-- Any winning seven-rim rule induces, for every absent-hub pair,
+/-- Any rule satisfying PairCondition induces, for every absent-hub pair,
     the two reachability cuts of the seven-phase pair graph. -/
 /-- The pairwise necessary condition used by the W7 reduction. -/
 def PairCondition (g : Rule) : Prop :=
