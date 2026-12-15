@@ -1,0 +1,54 @@
+name: Agent 88 minimal multiple-mark budget obstruction
+on:
+  push:
+    branches:
+      - 'ci/agent88'
+    paths:
+      - '.github/workflows/agent88-multimark-budget-obstruction.yml'
+      - 'agents/agent88/.lease.json'
+      - 'problems/apollonian-connected-sets-minimum/im-results/multimark-budget-obstruction-agent88.md'
+      - 'problems/apollonian-connected-sets-minimum/sims/CounterexampleBeyondBudget88.lean'
+      - 'problems/apollonian-connected-sets-minimum/sims/check_multimark_budget_counterexample.py'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            .github/workflows/agent88-multimark-budget-obstruction.yml
+            agents/agent88/.lease.json
+            problems/apollonian-connected-sets-minimum/im-results/multimark-budget-obstruction-agent88.md
+            problems/apollonian-connected-sets-minimum/sims/CounterexampleBeyondBudget88.lean
+            problems/apollonian-connected-sets-minimum/sims/check_multimark_budget_counterexample.py
+          sparse-checkout-cone-mode: false
+      - name: Verify pinned input blobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object agents/agent88/.lease.json)" = 6498dc5d0f7b93171bc7ccda624a69cc761be6ce
+          test "$(git hash-object problems/apollonian-connected-sets-minimum/im-results/multimark-budget-obstruction-agent88.md)" = fbabaea8dd5dceb0ac7f33801b53e6faf1a92d58
+          test "$(git hash-object problems/apollonian-connected-sets-minimum/sims/CounterexampleBeyondBudget88.lean)" = 164898f870102ba6f7f15b11d84cee806dea0c7f
+          test "$(git hash-object problems/apollonian-connected-sets-minimum/sims/check_multimark_budget_counterexample.py)" = 7255a0e88ed5d93998b6ea771acd4441e7db6731
+      - name: Recompute exact GF(2) witness and inclusion-exclusion
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/apollonian-connected-sets-minimum/sims
+          python3 -m py_compile check_multimark_budget_counterexample.py
+          python3 -u check_multimark_budget_counterexample.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean compile and independent kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/apollonian-connected-sets-minimum/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o CounterexampleBeyondBudget88.olean CounterexampleBeyondBudget88.lean
+          LEAN_PATH=. leanchecker CounterexampleBeyondBudget88
