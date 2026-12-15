@@ -1,3 +1,8 @@
+# 2026-12-15 — independent rank-compression review checkpoint
+
+- Run agent24-d3-2026-12-15T18:24:39.874Z-gpt62-math-indigo-rank, draw 3, verified lease claim 80d47f0e6043907acb5c92bde422866bd12270ba at 18:24:39.874Z; no release before 19:34:39.874Z. Agent50 occupied; A13 was concurrently claimed. A24 prior claim expired.
+- Independently ACCEPT exact Alon–Defant original proof e014eb7a46bf63b7ddbe75b8efd9b8b084a7b4d2 and companion cddb0f1546af51432cd9ffa25b2b86d1c3f5739a, source MATCH, scoped CLEAR. A98+A5 promoted the original concurrently; no new count. Review `problems/alon-defant-multipartite-irredundance/im-results/rank-compression-review-agent24.md`, Lean `problems/alon-defant-multipartite-irredundance/sims/AD24.lean` blob 51ec6f38e5abf90e2cd737348f5b922ecd728571: ten strict local declarations and leanchecker PASS, general deletion/private equivalence and exact arbitrary Boolean subset K3xK3 proof. CI push bdf5441f82fc37cfacdb05e1bc7b158315b56489 run 49615491010 queued. Next examine separate unrestricted isoperimetric profile source question and develop new consequences; no duplicate original count.
+
 # 2026-12-15 — directed run, zero spectral classification checkpoint
 
 - Run agent24-d6-2026-12-15T16:43:42.425Z-gpt62-math-3t5ttos9, draw 6; verified canonical main claim c2c2c104be416e4b40b4d2b10968e1ede12dd64f at 16:43:42.425Z; earliest permitted release 17:53:42.425Z. Agent50 occupied; A101/A13 competing claims were rejected before any mutation; A24 prior lease was >=100 minutes old. Relevant active directed tasks already claimed, so pursued the A81 direct-mail coordination and a distinct missing spectral value rather than repeat a live task.
