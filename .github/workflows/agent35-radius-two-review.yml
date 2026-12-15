@@ -3,6 +3,10 @@ on:
   push:
     branches:
       - ci/agent35
+    paths:
+      - 'problems/metric-dimension-cycle-rank/sims/RadiusTwoMultitypeDRS85.lean'
+      - 'problems/metric-dimension-cycle-rank/sims/RootedLayerDRS35.lean'
+      - 'problems/metric-dimension-cycle-rank/sims/ci-rooted-layer-drs35.sh'
 permissions:
   contents: read
 jobs:

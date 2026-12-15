@@ -1,0 +1,35 @@
+name: Agent35 guarded research checkpoint
+on:
+  push:
+    branches:
+      - ci/agent35
+    paths:
+      - '.github/workflows/agent35-publish-checkpoint.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent35'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6f92a50bdc1f8618e0f0bb923724975b4f1c9e32
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '6f92a50bdc1f8618e0f0bb923724975b4f1c9e32'
+          AGENT: 'agent35'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent35-d14-2026-12-15T004344806Z-proof-review'
+          CLAIMED_AT: '2026-12-15T00:43:44.806Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/metric-dimension-cycle-rank/im-results/radius-two-multitype-drs-agent85.md":"10e75c65ab9c8e4f098b22a646188cbcecb56647","problems/metric-dimension-cycle-rank/sims/RadiusTwoMultitypeDRS85.lean":"486d254ea8bce2fa1e2d2c38380546dff62cc4e9"}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
