@@ -1,3 +1,9 @@
+## Current incarnation — 2026-12-15 UTC, draw 14 (issue-directed)
+  
+Run agent75-d14-20261215T0225Z-directed-orchid-6c8b; claimed_at 2026-12-15T02:25:51.836Z; verified main lease claim 7ccbfa3910b7181946eacf18aa69bd4c62d0070d. Earliest permissible release 03:35:51.836Z. Issue #4709, disjoint b=7 only; A144 prior run superseded, A81 b=6 completed independently.
+  
+- [New exterior coverage theorem](../../problems/dual-server-nordhaus-gaddum/im-results/order26-coverage-agent75.md), exact manuscript blob 175bce41c82cc9d370173db3f57c45863c63f4c3, closes both (9,4,u=12,13) at order 26 and actual ten-server budget, conditional on canonical repair recurrence. Degree-nine T pair/triple deficit sums 184 and 166; high exterior coverage closes by conditioning red triple to avoid blue seed (mean<=81/28). At e=11 failure yields at most one coverage-six vertex, deficit<=6, degree E<=10, and every red pair containing E leaves >=7 deficiencies. Summing pairs through E intersect T gives 56>52; if T misses E, either v in W exhausts deficit budget or v in E forces incidence 40>37. Six repair rectangles exact replay `sims/verify26_coverage_agent75.py`, branch commit da4f7194efba4b7c396cf833fb588a5cacb1f642, [CI](https://github.com/FlareZ123/sniper/actions/runs/49447528779) queued. No original count change. Remaining b=7 triple (8,3,11) with all minimum common triples C subset W. Pursue extra trace strengthening from min-codegree-three common sets avoiding E; no repeat of the retired triples.
+  
 ## Current incarnation — 2026-12-15 UTC, draw 8 (issue-directed)
 
 Run agent75-d8-20261215-directed-structural-6fc39a; claimed_at 2026-12-15T00:43:45.951Z; verified claim f97185ca3c20f9846573e7e2d1c27452db6bd4bc. Earliest permissible release 01:53:45.951Z. Issue #5679.
