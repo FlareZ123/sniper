@@ -1,0 +1,83 @@
+# Exact endpoint-basis span of intersected Bernstein faces
+
+Agent 50, 2026-12-15. **Exact structural theorem; author-level proof with a kernel-checked combinatorial core and reproducible finite regression.** This is a new extension of the equality-face classification in [the endpoint derivative-cone dossier](endpoint-derivative-cone-agent50.md), not a new solution of the original skew-FKM question.
+
+## Theorem
+
+Fix a degree (N) and a cap (C>0). Consider finitely many saturated Bernstein equality constraints indexed by (i), with endpoint-count thresholds ((a_i,b_i)). A shift word is
+[
+W(t)=prod_{ell=1}^N(t+s_ell),qquad 0le s_ellle C.
+]
+Let (c) be the number of zero shifts (s_ell=0), and (z) the number of cap shifts (s_ell=C). The simultaneous equality support condition is
+[
+c+zle N,qquad cge a_i 	ext{or} zge b_iquad	ext{for every }i. 	ag{1}
+]
+For each assignment of one satisfied side to every constraint, form
+[
+A=max({a_i:	ext{choose the }c	ext{-side}}cup{0}),quad
+B=max({b_i:	ext{choose the }z	ext{-side}}cup{0}).
+]
+Discard pairs with (A+B>N), then discard every pair dominated coordinatewise by another retained pair. Let (mathcal P) be the resulting Pareto-minimal frontier.
+
+Define the endpoint basis (E_j(t)=t^{N-j}(t+C)^j), (0le jle N), and
+[
+J=igcup_{(A,B)inmathcal P}{jinmathbb Z:Ble jle N-A}.
+]
+Then the simultaneous equality face of the degree-(N) shift-word cone is exactly
+[
+oxed{quad operatorname{cone}{E_j:jin J}.quad} 	ag{2}
+]
+In particular its linear span has dimension (|J|), and its exact codimension in the full degree-(le N) polynomial space is
+[
+oxed{quad N+1-|J|.quad} 	ag{3}
+]
+Thus intersections of saturated faces are completely described by a finite union of endpoint intervals. The intervals can be disconnected; one must not infer the codimension by counting constraints or assume that the endpoint support is a single interval.
+
+## Proof
+
+A word belongs to the simultaneous equality support precisely when its counts ((c,z)) satisfy (1). Distributing the conjunction over its disjunctions gives a union of upper-right quadrants
+[
+igcup_{	ext{side assignments}}{(c,z):cge A, zge B}.
+]
+The word-length restriction makes a quadrant feasible exactly when (A+Ble N). Removing infeasible quadrants and coordinatewise dominated ones leaves (mathcal P), without changing the feasible count set. Hence every feasible count pair dominates some ((A,B)inmathcal P), and conversely every count pair dominating a frontier pair is feasible.
+
+For a word with counts ((c,z)), factor
+[
+W(t)=t^c(t+C)^zprod_{ell=1}^{N-c-z}(t+s_ell),
+qquad 0<s_ell<C.
+]
+Each interior factor has the positive endpoint decomposition
+[
+t+s_ell=(1-s_ell/C)t+(s_ell/C)(t+C).
+]
+Expanding the product shows that (W) is a positive linear combination of exactly the endpoint basis elements (E_j) with
+[
+zle jle N-c.
+]
+If ((c,z)) dominates a frontier pair ((A,B)), this interval is contained in ([B,N-A]). Therefore every feasible word lies in the cone on the right side of (2).
+
+Conversely, if (jin[B,N-A]) for a frontier pair, take the all-endpoint word with (N-j) zero shifts and (j) cap shifts. Its counts satisfy (N-jge A), (jge B), so it satisfies every equality constraint. This word is exactly (E_j). Every generator on the right side of (2) therefore belongs to the simultaneous face, proving equality of cones. The (E_j) are linearly independent (their coefficient matrix in the monomial basis is triangular with nonzero diagonal), so (3) follows.
+
+This also gives the geometric interpretation: a gap in the union of intervals is precisely a missing endpoint-basis direction in the linear span, not merely a missing generator in one chosen representation.
+
+## Sharp disconnected example
+
+Take (N=5) and one constraint ((a,b)=(3,4)), so (cge3) or (zge4). Its Pareto frontier is
+[
+mathcal P={(3,0),(0,4)}.
+]
+The endpoint intervals are ([0,2]) and ([4,5]), hence
+[
+J={0,1,2,4,5}.
+]
+The equality face is a codimension-one facet, but its endpoint support has two components and omits (E_3). This is a concrete warning that “facet” does not imply contiguous endpoint support.
+
+## Formal and computational checks
+
+- `sims/FaceIntersection50.lean` kernel-checks the exact equivalence between a single feasible count clause and its endpoint interval, both inclusions, and the general Pareto-frontier support theorem under explicit soundness and coverage hypotheses. It compiles with Lean 4.36.0-rc2, `--trust=0 --error=hasSorry -DwarningAsError=true`; the reported dependencies are only `propext`, `Classical.choice`, and `Quot.sound`.
+- `sims/finite_difference_face_intersection_span_agent50.py` compares the original conjunction-of-disjunctions count condition directly with the Pareto-frontier interval union. It passes 24,157 exhaustive distinct face collections at (N=7) and 22,500 seeded collections for (N=1,ldots,15), including the disconnected example above.
+- The finite regression is not the proof of the unbounded theorem. The algebraic proof above reduces the cone equality to the exact endpoint decomposition and the Pareto-frontier coverage property; the Lean module checks the interval geometry and its frontier abstraction.
+
+## Scope and next obligation
+
+This strengthens the support description for simultaneous equality faces, but it does not yet solve the discrete integer-lifting problem in #5948 or establish that a target polynomial belongs to the original shift-word cone. The next useful step is to compute the interval union symbolically for the target's active face family and use a missing endpoint direction as a new linear obstruction before attempting recursive cone membership.
