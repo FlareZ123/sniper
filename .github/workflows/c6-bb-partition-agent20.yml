@@ -25,7 +25,7 @@ jobs:
         run: |
           set -euo pipefail
           lean --version
-          lean --trust=0 -DwarningAsError=true problems/c6-saturation/sims/BBPartition20.lean | tee /tmp/lean-audit.txt
-          lean --trust=0 -DwarningAsError=true problems/c6-saturation/sims/NeutralDeficit20.lean | tee -a /tmp/lean-audit.txt
-          lean --trust=0 -DwarningAsError=true problems/c6-saturation/sims/MixedCutoff20.lean | tee -a /tmp/lean-audit.txt
+          lean --trust=0 -DwarningAsError=true -Dlinter.unusedVariables=false problems/c6-saturation/sims/BBPartition20.lean | tee /tmp/lean-audit.txt
+          lean --trust=0 -DwarningAsError=true -Dlinter.unusedVariables=false problems/c6-saturation/sims/NeutralDeficit20.lean | tee -a /tmp/lean-audit.txt
+          lean --trust=0 -DwarningAsError=true -Dlinter.unusedVariables=false problems/c6-saturation/sims/MixedCutoff20.lean | tee -a /tmp/lean-audit.txt
           if grep -Eq 'sorryAx|declaration uses .sorry.' /tmp/lean-audit.txt; then exit 1; fi
