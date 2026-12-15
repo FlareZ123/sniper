@@ -91,12 +91,14 @@ def main():
     grid_cases, max_lower = check_grid_cells()
     adjacent_cases = check_adjacent_recurrence()
     four_cases = check_adjacent_four_residues()
+    genus_cases = check_adjacent_genus_residues()
     print("FULL_GRID_EXCESS_36_PASS "
           f"deuring={deuring_cases} max_v2={max_v2} "
           f"excess_layers={layer_cases}/{layer_space} "
           f"grid_cells={grid_cases} max_lower={max_lower} "
           f"adjacent_even_pairs={adjacent_cases} "
-        f"adjacent_four_pairs={four_cases}")
+        f"adjacent_four_pairs={four_cases} "
+        f"adjacent_genus_pairs={genus_cases}")
 
 if __name__ == "__main__":
     main()
