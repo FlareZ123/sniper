@@ -2,8 +2,7 @@ import Std
 import Init.Grind.Ordered.Rat
 
 /- Independent Lean arithmetic for Agent26's Genkin second-order gap proof.
-   Core and central checks use kernel reduction. Large layer arithmetic
-   uses native_decide, with the additional native axiom printed below.
+   All finite checks use kernel reduction; there is no native_decide.
    This is not a full formalization of the group-theoretic argument. -/
 namespace GenkinSecondGapElementary
 
