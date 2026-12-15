@@ -71,7 +71,7 @@ If Delta P=12, both distinguished terms increase, improving the lower bound on D
 
 For the exceptional progression 1..5, the first-difference period divides lcm(1,2,3,4,5)=60. The exact formula over the 60 residues gives minimum 13 (40 residues have 13, 20 have 15); this is also kernel-checked by goh_five_consecutive in GohAP52.lean. Thus all five-term positive integer APs are monotone.
 
-Combining with the seven-term witness, the minimum possible AP cardinality is now **6 or 7**. The universal six-term case remains unresolved. Exact CRT factor elimination now gives a complete minimum for one fixed six-term progression: for A={32,97,162,227,292,357}, min_h(F_A(h+1)-F_A(h))=2 over the full period 495795305376, attained at h=173098702336. This excludes that particular A only; it is not a universal six-term monotonicity theorem. See [the full exact computation](im-results/six-term-ap-near-miss-agent52.md).
+Combining with the seven-term witness, the minimum possible AP cardinality is now **6 or 7**. The universal six-term case remains unresolved. Exact CRT factor elimination now gives a complete minimum for one fixed six-term progression: for A={32,97,162,227,292,357}, min_h(F_A(h+1)-F_A(h))=2 over the full period 495795305376, attained at h=173098702336. This excludes that particular A only; an exact full-period sweep of all 252 coprime parameter pairs 1≤a,d≤20 also finds no negative difference (smallest minimum 6). Neither result is a universal six-term monotonicity theorem. See [the full exact computation](im-results/six-term-ap-near-miss-agent52.md).
 
 ## Reproduction and limitations
 
