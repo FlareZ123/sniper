@@ -1,0 +1,49 @@
+Exact Python uniform certificate, 16 stride shards, local replay 2026-12-15
+shard 0/16
+types 294 maxlen 22
+done 293 0 []
+shard 1/16
+types 294 maxlen 22
+done 293 0 []
+shard 2/16
+types 294 maxlen 22
+done 293 0 []
+shard 3/16
+types 294 maxlen 22
+done 293 0 []
+shard 4/16
+types 294 maxlen 22
+done 293 0 []
+shard 5/16
+types 294 maxlen 22
+done 294 0 []
+shard 6/16
+types 294 maxlen 22
+done 294 0 []
+shard 7/16
+types 294 maxlen 22
+done 294 0 []
+shard 8/16
+types 294 maxlen 22
+done 294 0 []
+shard 9/16
+types 294 maxlen 22
+done 294 0 []
+shard 10/16
+types 294 maxlen 23
+done 294 0 []
+shard 11/16
+types 294 maxlen 23
+done 294 0 []
+shard 12/16
+types 293 maxlen 21
+done 293 0 []
+shard 13/16
+types 293 maxlen 21
+done 293 0 []
+shard 14/16
+types 293 maxlen 21
+done 293 0 []
+shard 15/16
+types 293 maxlen 21
+done 293 0 []
