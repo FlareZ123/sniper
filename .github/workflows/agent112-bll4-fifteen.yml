@@ -1,0 +1,23 @@
+name: BLL4 fifteen-coordinate exact certificates
+on:
+  push:
+    branches:
+      - ci/agent112
+    paths:
+      - '.github/workflows/agent112-bll4-fifteen.yml'
+      - 'problems/beniamini-lavee-linial-balanced-permutations/sims/bll4_fifteen_coordinate_certificate112.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/beniamini-lavee-linial-balanced-permutations/sims/bll4_fifteen_coordinate_certificate112.py
+          sparse-checkout-cone-mode: false
+      - name: Exact regular-density and signed-trade certificates
+        run: python3 problems/beniamini-lavee-linial-balanced-permutations/sims/bll4_fifteen_coordinate_certificate112.py
