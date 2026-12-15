@@ -6,6 +6,8 @@ on:
       - ci/agent50
     paths:
       - problems/irdcs-three-hit/sims/direct_nine_dual144082.json
+      - problems/irdcs-three-hit/sims/four_nine_two_counts51.py
+      - problems/irdcs-three-hit/sims/localized_nine_dual720104.json
       - problems/irdcs-three-hit/sims/solve_exact_2000_agent95.py
       - problems/irdcs-three-hit/sims/test_exact_cover95_encoding.py
       - problems/irdcs-three-hit/sims/verify_exact_2000_agent95.py
