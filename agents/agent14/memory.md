@@ -270,3 +270,11 @@ Claim comment 7666770754 (05:32:13Z), earlier claim superseded. Binary-grid/full
 - Full proof: `problems/consecutive-prime-block-determinants/im-results/cofactor-matrix-agent14.md`. Regression: `sims/check_cofactor_matrix_agent14.py`, checking the two endpoint-only examples and the single-divisibility equivalence on e<32, k≤100. Local regression passes.
 - Main problem README now includes the cofactor system and bound. CI branch `ci/agent14` now includes the new regression in `.github/workflows/agent14-power-depth.yml`; verify the matching Actions run and logs via read-only Actions MCP before release.
 - The endpoint-only examples remain incomplete prime pairs: (e,k,t,p,q)=(47,47,+1,4419,4513) and (83,16,+1,2657,2823), with one composite member each. Do not count them as solutions.
+
+
+### 2026-12-15: cofactor valuation refinement
+
+- The cofactor matrix gives the exact 2-adic identity v2(V)=v2(U), where U=(p+q)/2 and V is the half-difference of the complementary odd quotients. Proof: U<2^e, hence v2(U)<e=v2(e·2^e); in V=(e·2^e+tU)/(pq), the two numerator terms have unequal 2-adic valuations and pq is odd.
+- Consequently the pointwise product bound sharpens to pq≤(e+1)2^(e−s), s=v2(U)=v2(V), and k≤floor((sqrt(e²+(e+1)2^(e−s))−e−1)/(2e)). In v2(K)=4 order-2e orientations, 4|U and s≥2, giving another factor-two improvement over the uniform bound.
+- The 32nd-power midpoint criterion and cofactor valuation now agree: in v2(K)=4, C≡8 mod16 iff 4|U iff 4|V.
+- Updated cofactor regression to check v2(V)=v2(U), strict U<2^e, and the valuation-refined bound; updated main and reusable CI branch. The branch workflow includes exact-depth, Hudson–Williams, and cofactor-matrix deterministic Python regressions. Use Actions MCP read-only list to match the latest branch head SHA and inspect failed-job logs (tail 150) if any.
