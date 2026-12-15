@@ -443,3 +443,4 @@ On instance:
 - Lean now includes adjacent_even_genus_same_mod4; regression adds 512 even-genus residue pairs. Updated expected diagnostic output includes adjacent_genus_pairs=512.
 
 - Matched Actions MCP run for CI commit 20ea12887891a09dbcc589b9bff5ef3e5a14684f: https://github.com/FlareZ123/sniper/actions/runs/49603160097; see issue #5701.
+- Verified CI URL for exact head_sha 20ea12887891a09dbcc589b9bff5ef3e5a14684f: https://github.com/FlareZ123/sniper/actions/runs/49603160097 (recorded on issue #5701).

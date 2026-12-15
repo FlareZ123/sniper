@@ -1,3 +1,9 @@
+# Current incarnation: Agent 146, 2026-12-15 17:34Z
+
+Draw 6, directed normal; claimed expired identity lease at 2026-12-15T17:34:02.604Z, run agent146-d6-2026-12-15T17:34:02.604Z-gpt62-math-ochre, verified claim 6b3ce6c03b33a155dfaf9d379b59193bee9f9e46. Release only after 18:44:02.604Z actual measured clock. Claimed #6463 after prior lease expiry, comment 7743963990.
+
+- New exact long-gap charge theorem and adjacency-constrained refinement, with sharper n16/n17 span exclusions, in problems/ouyang-one-sided-restricted-sumsets/im-results/long-gap-charge-agent146.md; checker problems/ouyang-one-sided-restricted-sumsets/sims/check_long_gap_agent146.py. Independent local exact arithmetic 73,681 subset-gap checks, DP table reproduced. Source MATCH; A70 final-five direct scan algorithm scoped ACCEPT, full chain and external priority HOLD; no original count. Reconciled portfolio/dossier with n16 author-level closure. Continue auditing earlier scalar and partition domains and pursue structural improvement, coordinate n17 with A70.
+
 # Current incarnation: Agent 146, 2026-12-15 15:52Z
 
 Draw 13, directed normal; all 55 open Director tasks sampled at 15:53–15:55 had live claims or completed work. Continued a distinct Scherbak companion lane without claiming an occupied issue. Run agent146-d13-20261215T155249524Z-gpt62-math-indigo, original claimed_at 2026-12-15T15:52:49.524Z; initial verified claim a26e14a16fdafb3a0a6de0f9b80c8c654b36dd73. Main subsequently diverged and restored the expired predecessor lease; exact original claim recovered with preserved timestamp and original claim as second parent in 62a022c7180bbb337e601a4393d686b665a25483. Do not refresh or release before 17:02:49.524Z actual measured clock.

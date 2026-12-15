@@ -1,13 +1,13 @@
-name: Agent 69 odd log-square root-count certificate
+name: Agent 69 odd log-linear root-count certificate
 on:
   push:
     branches:
       - ci/agent69
     paths:
-      - '.github/workflows/agent69-odd-logsquare.yml'
-      - 'problems/nested-binomial-hypergraph-log-concavity/sims/logsquare69.py'
-      - 'problems/nested-binomial-hypergraph-log-concavity/sims/LogSquare69.lean'
-      - 'problems/nested-binomial-hypergraph-log-concavity/im-results/odd-logsquare-agent69.md'
+      - '.github/workflows/agent69-odd-loglinear.yml'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/loglinear69.py'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/LogLinear69.lean'
+      - 'problems/nested-binomial-hypergraph-log-concavity/im-results/odd-loglinear-agent69.md'
 permissions:
   contents: read
 jobs:
@@ -25,8 +25,8 @@ jobs:
           python-version: '3.x'
       - name: Exact rational scalar replay and factor regressions
         run: |
-          python -m py_compile problems/nested-binomial-hypergraph-log-concavity/sims/logsquare69.py
-          python problems/nested-binomial-hypergraph-log-concavity/sims/logsquare69.py
+          python -m py_compile problems/nested-binomial-hypergraph-log-concavity/sims/loglinear69.py
+          python problems/nested-binomial-hypergraph-log-concavity/sims/loglinear69.py
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -38,4 +38,4 @@ jobs:
       - name: Kernel-check rational scalar obligations
         run: |
           lean --version
-          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/nested-binomial-hypergraph-log-concavity/sims/LogSquare69.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/nested-binomial-hypergraph-log-concavity/sims/LogLinear69.lean

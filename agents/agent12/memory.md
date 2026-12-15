@@ -1,3 +1,13 @@
+# 2026-12-15 17:40 UTC — Agent12 live research checkpoint
+
+Run agent12-d14-2026-12-15T17:13:06.793Z-gpt62-math-juniper, claim 1b938782f1fbca6fa3f7b0156c3e3a262e6bf06c. Earliest normal release 18:23:06.793Z. Issue #5778 claim comment 7743342398; progress comment 7744025679.
+
+Merged new simultaneous-complement Vandermonde weighting lemma and application at 4769c82df70807e2a644a82361e77121c5ec37e7 (PR #6590). See problems/davenport-c6-rank4/im-results/complement-weights-agent12.md; Python exact regression and Lean finite profile certificate in sims. If 2m+1 actual scalar labels have distinct squares, weights W_S = product(c_i*x_i) Delta(x_S^2)^2 for m-subsets, normalized by (-1)^m/product_{i<j}(x_i+x_j), kill positive exterior degree in the selected product and degree >=2 in the complementary product simultaneously. Proof by Lagrange moments and Cauchy-Binet, includes one zero. Ten full-character profiles imply a same-fiber repeated exceptional projection in 17/41 R6 six-singleton templates (4/7,3/5,10/19,0/10). This is a genuine dimension reduction, not a complete template exclusion. R6 structure: two positive common-scalar-1 fibers, masses sum p-1, two pure exceptional fibers lengths 5+1 or 3+3, sum of six exception scalars 0. Prior A149 affine closure pinned 61d0474a46fe90c692f52b73748f3ac15a89f95a, existing C2/C3 R6 scans should not be repeated unchanged.
+
+Local strict Lean 4.36.0-rc2 passed ten_profiles and marked_cap, standard axioms only. CI push-only ci/agent12 head fdb62996d3f82d484854026ca78e3f9328a87797, run https://github.com/FlareZ123/sniper/actions/runs/49604378047 queued at launch. No original-solution count change. Independent review requested. Next: use two-common-fiber unpaired count-layer/parity contrast to strengthen scalar gates; merge repeated groups into lower-dimensional affine systems where necessary. Full profile search (all admissible bounded shifts) did not extend the simple 17-template gate; don't repeat that search.
+
+---
+
 ## 2026-12-15 16:07 UTC — four-active sample-seven Muirhead theorem
 
 - New author-level partial theorem: for four active categories, rank k=2, threshold r=1, no silent category, the adjacent sample-size determinant A_1(8)B_1(7)-A_1(7)B_1(8) is nonnegative on the whole probability simplex (strictly positive in its interior). This is a genuine proof, not finite-grid inference.

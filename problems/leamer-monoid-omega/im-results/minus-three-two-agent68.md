@@ -9,7 +9,7 @@ Let Γ=<m,m+1,...,m+k>, 1≤k<m, and let s be a positive gap. Use the low-residu
 - reverse: (M,W,β,δ)=(m+k,m,m+k-d,m-b);
 - T=floor((M-1)/β).
 
-Write k=pg, p=3h-1≥8, h≥3, and δ=(ap-3)g, a,g≥1, D=ap-3. Assume the standard low-orientation inequalities already established in the denominator proofs, in particular β≥δ, W>δT+k, and M>k. The result below concerns T≥p, so all listed tall heights lie in the pre-wrap range at residue zero.
+Write k=pg, p=3h-1≥8, h≥3, and δ=(ap-3)g, a,g≥1, D=ap-3. Assume the standard low-orientation identities already established in the denominator proofs: β<M/2, β≥δ, β−δ is a nonnegative multiple of k (at least k in reverse orientation), βW−δM=ks, W>δT+k, and M>k. The result below concerns T≥p, so all listed tall heights lie in the pre-wrap range at residue zero.
 
 For a positive start represented as x=qM+B, 0≤B<M, define its deficit A=kq-B. An element of height j is ordinary when A≥δj. Set
 \[
@@ -34,7 +34,7 @@ g,&j=h,\\
 \end{cases}
 \]
 
-**Proof.** If j<h, then 3j<p, so 3j mod p=3j. At j=h, the identity 3h=p+1 gives residue one. If h<j<p, the residue r=3j mod p cannot be zero: that would force p|j, since 3 does not divide p. It cannot be one either: writing 3j=pq+1, the bounds p<3j<3p force q in {1,2}; modulo three, q≡1 (mod 3), hence q=1 and j=h, a contradiction. Thus r≥2. Finally 3p mod p=0. The strict record positions follow. The Lean file proves the same residue bounds with kernel-checked arithmetic. □
+**Proof.** If j<h, then 3j<p, so 3j mod p=3j. At j=h, the identity 3h=p+1 gives residue one. If h<j<p, the residue r=3j mod p cannot be zero: that would force p|j, since 3 does not divide p. It cannot be one either: writing 3j=pq+1, the bounds p<3j<3p force q in {1,2}; modulo three, q≡1 (mod 3), hence q=1 and j=h, a contradiction. Thus r≥2. Finally 3p mod p=0. The strict record positions follow. The Lean file proves the residue bounds and the exact exceptional T mod p threshold with kernel-checked arithmetic. □
 
 ## Consequence: exact ordinary tall-atom spectrum
 
@@ -52,7 +52,7 @@ For T≥p, the ordinary tall atoms are precisely the following two height famili
 
 Here (q,B,j) denotes the endpoint-coordinate element with start qM+B and height j.
 
-**Existence and atomicity of P_R.** Its deficit δh+g-R is nonnegative, so the progression is a member; moreover R≤g<β and h≤T. In a putative split, a horizontal carry is impossible because
+**Existence and atomicity of P_R.** Its deficit A=δh+g-R is at least δh. Since T≥p>h, we have h≤T-1; and R≤g<β gives at least T-1 steps before the first horizontal wrap. Thus every point of the height-h progression stays in Γ. In a putative split, a horizontal carry is impossible because
 \[
 A=\delta h+g-R<\delta T+k<W.
 \]
@@ -63,7 +63,7 @@ The two summand residues add to R, hence each is below β, and their heights are
 \]
 whereas P_R has quotient ah-1. No split exists.
 
-**Existence and atomicity of C.** Its start deficit is kD=δp, so it is a member at height p. In a split, a horizontal carry is impossible since δp<W. Its total residue is zero, so both summand residues must be zero. Their heights are below p≤T, hence pre-wrap. The strict record property e_i>e_p=0 forces the two minimum quotients to sum to D+1, but C has quotient only D.
+**Existence and atomicity of C.** Its start deficit is kD=δp. At residue zero the first wrap is after T steps, so the height-p progression is a member. In a split, a horizontal carry is impossible since δp<W. Its total residue is zero, so both summand residues must be zero. Their heights are below p≤T, hence pre-wrap. The strict record property e_i>e_p=0 forces the two minimum quotients to sum to D+1, but C has quotient only D.
 
 **No other ordinary tall atoms.** For an ordinary element of height j≤T, quotient q, and residue B, we have q≥ceil(δj/k) and B≤kq-δj. If j is not one of the strict record positions, choose i<j with e_i≤e_j. Then
 \[
@@ -100,12 +100,32 @@ T\bmod p\in\{h-1,\,2h-1,\,p-1\}.
 \]
 Indeed, multiplication by 3 is invertible modulo p=3h−1, and these three residues map respectively to p−2, p−1, and p−3, the only residues at least p−3. This pins down the exceptional residue classes that a future a=1 first-wrap/ray proof must handle; it does not by itself establish ray atomicity or any invariant correction.
 
+## Ray shortening and the a=1 height boundary
+
+The low-orientation identities used by the existing ray lemmas are also available here: β<M/2, β−δ is a nonnegative multiple of k (at least k in reverse orientation), and βW−δM=ks. Since W=M+k forward and W=M−k reverse, these identities imply s≥β:
+\[
+ks-k\beta=
+\begin{cases}
+M(\beta-\delta),&\text{forward},\\
+M(\beta-\delta)-2k\beta,&\text{reverse},
+\end{cases}
+\]
+and in reverse β−δ≥k while M−2β>0.
+
+For a≥2, δ=(ap−3)g≥(2p−3)g>pg=k, and W>δT+k>2δ+k because T≥p≥8. Thus the already-proved multi-wrap ray lemma in the [plus-one ratio dossier](plus-one-ratio-agent68.md) applies without a new hypothesis. In particular, at every residue B the least infinite start is atomic at heights at least max(2,t_B+1); any factorization of length at least three containing a nonordinary tall atom shortens to two; and every ordinary sum of height at least T+2 shortens to two.
+
+For a=1, k=pg<2(p−3)g=2δ and W−δ>δT. The first-wrap survival version of the ray argument in the [p≡1 mod 3 minus-three dossier](minus-three-one-agent68.md) applies. At residue zero its least infinite deficit is F_0=δT+e_0, with e_0=(-δT) mod k=g(3T mod p). Since 0≤e_0<k<2δ, the corresponding residue-zero ray atom starts at height T+1 when e_0<δ and at height T+2 when e_0≥δ. The Lean-verified boundary equivalence above therefore gives the exact threshold
+\[
+\eta=\mathbf 1_{\,T\bmod p\in\{h-1,\,2h-1,\,p-1\}},
+\]
+and ordinary sums of height at least T+2+η shorten to two by removing that ray atom and leaving a height-one remainder. The nonordinary-tail shortening also applies: any factorization of length at least three containing a nonordinary tall atom shortens to two.
+
 ## What remains open
 
-This establishes the residue spectrum, the complete ordinary tall-atom alphabet for T≥p, and a length-decreasing normalization move. It does **not** yet classify nonordinary finite atoms, prove the required global shortening/catenary bounds, construct all maximal-gap witnesses, or determine (Δ,μ,c) for this denominator class. Those are the next proof obligations. The small-deficit ray argument from the existing minus-three analysis appears adaptable because k-δ=3g, but the global invariant formulas and boundary corrections must be derived rather than inferred from the p≡1 (mod 3) case.
+This establishes the residue spectrum, the complete ordinary tall-atom alphabet for T≥p, the triple-P normalization, and ray shortening for long factorizations (with the exact a=1 residue-zero height exception). It does **not** determine the exact (Δ,μ,c) triple, prove the remaining short-height boundary shortenings, or construct all maximal-gap witnesses. Those are the next proof obligations; formulas from the p≡1 (mod 3) family must not be extrapolated without proof.
 
 ## Reproduction
 
 - Lean arithmetic core: ../sims/MinusThreeTwo68.lean; run with --trust=0 --error=hasSorry -DwarningAsError=true; only standard propext/Quot.sound dependencies are reported.
-- Exact regression: ../sims/check_minus_three_two68.py; all 37,502,493 residues for 3≤h≤5000, plus literal monoid atom enumerations for eight T=p profiles (p=8,11,14,17; a=1,2 and g=1,2 where listed), confirming the predicted ordinary tall-atom sets. The finite monoid checks are corroboration only, not the proof of the infinite classification.
+- Exact regression: ../sims/check_minus_three_two68.py; 37,502,493 strict-record residues and 37,502,493 a=1 boundary-residue cases for 3≤h≤5000, plus literal monoid atom enumerations for eight forward T=p profiles (p=8,11,14,17; a=1,2 and g=1,2 where listed), confirming the predicted ordinary tall-atom sets. The finite monoid checks are corroboration only, not the proof of the infinite classification.
 - No full monoid simulation is used as proof of the infinite classification.

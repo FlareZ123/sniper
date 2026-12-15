@@ -70,3 +70,13 @@ The remaining audit obligations are:
    its relationship to the broader problem.
 
 Issue: [#6499](https://github.com/FlareZ123/sniper/issues/6499).
+
+
+## Reproducibility hashes
+
+- Pinned source revision: `85239f1c66d98328ebcfc4366b98429e03966054`.
+- Lean source SHA-256: `1d6e0cc1d45f7d88e432beb0d6dc80a152c641cfb1bb012ae2f46debdc49fff8`.
+- Original bitmask verifier SHA-256: `768d4bb3fcb80e6e53d0d3b22f3566234df1902d2d3ac4c0c4fafaa5fc5ab19f`.
+- Independent tuple-graph serialization SHA-256: `08e87c8cc191c502c6f93d0f2b40eec01f42c1d89ddb49a2025ed6d29d79121b`.
+
+These hashes are computed from the exact pinned source blobs and the independent checker’s canonical sorted-state/sorted-adjacency serialization. The CI workflow prints the two source hashes and reruns both graph reconstructions.
