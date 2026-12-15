@@ -1,0 +1,26 @@
+name: agent119 bounded abelian hierarchy
+on:
+  push:
+    branches: [ci/agent119]
+    paths:
+      - '.github/workflows/agent119-online-abelian.yml'
+      - 'problems/online-abelian-thue-game/sims/BoundedHierarchy119.lean'
+      - 'problems/online-abelian-thue-game/sims/OnlineAbelian99.lean'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check pinned proofs and replay both kernels
+        working-directory: problems/online-abelian-thue-game/sims/
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object OnlineAbelian99.lean)" = 8dac0547fe62355c8d9aa7e36a135a6c56bd5b10
+          test "$(git hash-object BoundedHierarchy119.lean)" = a1744fb304278f13f8e03503d8167f60e0232c09
+          for mod in OnlineAbelian99 BoundedHierarchy119; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$mod.olean" "$mod.lean"
+            LEAN_PATH=. leanchecker --verbose "$mod"
+          done
