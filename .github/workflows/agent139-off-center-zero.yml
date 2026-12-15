@@ -1,0 +1,28 @@
+name: Agent139 exact off-center-zero PS4
+on:
+  push:
+    branches: [ci/agent139]
+    paths:
+      - '.github/workflows/agent139-off-center-zero.yml'
+      - 'problems/caterpillar-ps4-reconstruction/sims/check_off_center_zero_full139.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/caterpillar-ps4-reconstruction/sims/check_off_center_zero_full139.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.14.0
+      - name: Replay exact universal identities
+        run: |
+          test "$(git hash-object problems/caterpillar-ps4-reconstruction/sims/check_off_center_zero_full139.py)" = 159ae66df68d87e4682233d1894437175acaeb6d
+          python problems/caterpillar-ps4-reconstruction/sims/check_off_center_zero_full139.py
