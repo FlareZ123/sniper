@@ -1,0 +1,41 @@
+name: Agent41 functional pair incidence cycle classification
+on:
+  push:
+    branches:
+      - ci/agent41
+    paths:
+      - '.github/workflows/agent41-functional-pairs.yml'
+      - 'problems/goddard-henning-planar-fidom-equality/FunctionalPairs41.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/goddard-henning-planar-fidom-equality/IncidenceReduction41.lean
+            problems/goddard-henning-planar-fidom-equality/FunctionalPairs41.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Replay literal functional pair state semantics
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd 'problems/goddard-henning-planar-fidom-equality'
+          export LEAN_PATH="$PWD"
+          check() {
+            local name="$1" sha="$2" n="$3"
+            test "$(git hash-object "$name.lean")" = "$sha"
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$name.olean" "$name.lean" | tee "$name.log"
+            test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' "$name.log")" -eq "$n"
+            if grep -Eq 'sorryAx|ofReduceBool|Lean.ofReduceBool' "$name.log"; then exit 1; fi
+            if grep 'depends on axioms:' "$name.log" | grep -Ev '\[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]$'; then exit 1; fi
+            leanchecker "$name"
+          }
+          check IncidenceReduction41 d499ebcf01441cc50f5de19f7249f427564f1c48 8
+          check FunctionalPairs41 8009c21e0408f59fa3d0c93e8328812addab6d82 6
+          echo "PASS: functional pair IDS semantics and cycle inequalities"
