@@ -1,0 +1,27 @@
+name: Agent 43 rotation-specific gap
+on:
+  push:
+    branches:
+      - ci/agent43
+    paths:
+      - 'problems/archdeacon-rotation-systems/sims/ArchdeaconRotationGap43.*'
+      - '.github/workflows/agent43-rotation-gap.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact signed-Gram, dyadic partition and rotation checks
+        run: |
+          python3 problems/archdeacon-rotation-systems/sims/ArchdeaconColorRepair43.py
+          python3 problems/archdeacon-rotation-systems/sims/ArchdeaconRotationGap43.py
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          ~/.elan/bin/elan toolchain install leanprover/lean4:v4.36.0-rc2
+      - name: Strict kernel checks
+        run: |
+          ~/.elan/bin/elan run leanprover/lean4:v4.36.0-rc2 lean --trust=0 --error=hasSorry -DwarningAsError=true problems/archdeacon-rotation-systems/sims/ArchdeaconRotationGap43.lean
