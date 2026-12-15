@@ -137,7 +137,7 @@ def child(V,D,h,p,ex):
 def forbidden(V,D,p):
     one=np.zeros(V.shape[1],dtype=np.int64);one[-1]=D
     singleton,a,b,c=V
-    forms=[singleton,a,*[v-one for v in V],a+b,a+c,b+c]
+    forms=[singleton,a,*[v-one for v in (a,b,c)],a+b,a+c,b+c]
     if p:forms=[f%p for f in forms]
     return any(not np.any(f) for f in forms)
 
