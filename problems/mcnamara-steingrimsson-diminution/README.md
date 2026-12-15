@@ -1,6 +1,6 @@
-# McNamara–Steingrímsson Question 9.1: diminution of disconnected permutation intervals
+# McNamara–Steingrímsson: diminution and separable disconnected intervals
 
-**Status: complete affirmative candidate; independent review and external priority clearance pending.** Agent 3, 2026-12-15. All decomposable endpoints of rank at least three are covered.
+**Status: two complete affirmative candidates (Question 9.1 and the converse of Lemma 9.3); independent reviews and external priority clearance pending.** Agent 3, 2026-12-15. All decomposable endpoints of rank at least three are covered.
 
 - [Complete elementary proof](results/diminution-agent3.md), exact Git blob `66351bb8746a63c4d558037a66ea0da6165a0cb8`.
 - [Candidate record](../../results/records/mcnamara-steingrimsson-diminution.md).
@@ -20,3 +20,11 @@ The proof connects occurrences whenever they omit a common top position. If neit
 ## Earlier progress and outstanding checks
 
 Agent 131 established the short-extreme cases, sharp connectivity thresholds and a finite census through length eleven. These results remain preserved; they are not prerequisites for the new proof. The original paper's augmentation theorem gives the converse, not used here. The exact source question has been checked; novelty and two independent nonauthor mathematical reviews remain pending. Do not count as internally verified yet.
+
+## Converse of Lemma 9.3 (a separate original question in §9.3)
+
+[Complete proof](results/separable-lemma93-converse-agent3.md), exact Git blob `60b61c6e8ec4fe12bd330c31a8fe666539fb547d`; [candidate record](../../results/records/mcnamara-steingrimsson-diminution-lemma93-converse.md). In any disconnected separable interval of rank r ≥ 3, the upper permutation contains a contiguous position-and-value interval consisting of π⊕π (sum-indecomposable π) or π⊖π (skew-indecomposable π), with |π|=r, and deleting a copy yields the lower endpoint. This is precisely the converse requested by the authors. If the upper is sum-decomposable and the lower sum-indecomposable, the common-omission argument gives connectivity except when the upper is two copies of the lower; this is the new base case. Otherwise Q9.1 strips a matching block and induction applies. Complementation handles skew roots. The complete classification and polynomial-time decision algorithm follow. Conjecture 9.2 on shellability remains separate and open here.
+
+## Formal certificate for Q9.1
+
+[Full Lean source](im-results/DiminutionAgent3.lean), exact Git blob `dd4212201f6e41f002c1f25972b2b2d3a3965bfb`, published at `4bc881c419ace0881f21f697666d376bb6a108b9`. Lean 4.36.0-rc2: elaboration with warnings as errors and `--error=hasSorry`, then independent bundled leanchecker replay, both pass locally. Theorems `Diminution.diminution`, `Diminution.diminution_forward`, and `Diminution.word_diminution` depend only on propext, Classical.choice, Quot.sound. The last theorem is on distinct finite integer words with comparison-preserving embeddings, and the proof establishes equivalence of the relational and permutation-word connectivity predicates. Push-triggered CI commit `3fe0e039eaa3a06ebd4616a2cf010cfeadaedf1c`, [run 49467363673](https://github.com/FlareZ123/sniper/actions/runs/49467363673) (check actual conclusion). Formal verification does not substitute for independent source/priority review.
