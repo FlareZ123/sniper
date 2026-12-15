@@ -1,0 +1,50 @@
+name: Agent16 Dao multiple weighted basepoints
+on:
+  push:
+    branches: [ci/agent16]
+    paths:
+      - '.github/workflows/agent16-dao-multiple-bmy.yml'
+      - 'problems/dao-four-cubes-membership/im-results/multiple-weighted-contact-agent16.md'
+      - 'problems/dao-four-cubes-membership/sims/DaoMultipleBmy16.lean'
+      - 'problems/dao-four-cubes-membership/sims/check_multiple_bmy16.py'
+      - 'problems/dao-four-cubes-membership/sims/dao_arbitrary_contact50.py'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/dao-four-cubes-membership/im-results
+            problems/dao-four-cubes-membership/sims
+      - name: Verify exact certificate inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/dao-four-cubes-membership/im-results/multiple-weighted-contact-agent16.md)" = 36ee4f23d785826757322acff6558481768cbcce
+          test "$(git hash-object problems/dao-four-cubes-membership/sims/DaoMultipleBmy16.lean)" = b902015eb62c7db5274e7a3601e1ae0e85942aa3
+          test "$(git hash-object problems/dao-four-cubes-membership/sims/check_multiple_bmy16.py)" = a8139ad97f5ec00ea99ffdec62c4922556f32f4f
+          test "$(git hash-object problems/dao-four-cubes-membership/sims/dao_arbitrary_contact50.py)" = 927d9cd310f8dec3bdc99c6429b83a95b97049da
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - name: Exact contact and conductor replay
+        working-directory: problems/dao-four-cubes-membership/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 check_multiple_bmy16.py | tee multiple.log
+          grep -Fx 'PASS: 225 double-quadruple penalties, 3 bad local models, 26 coarse degree-15 triples, zero fine survivors' multiple.log
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean and separate kernel replay
+        working-directory: problems/dao-four-cubes-membership/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o DaoMultipleBmy16.olean DaoMultipleBmy16.lean | tee lean-multiple.log
+          LEAN_PATH="$PWD" leanchecker --verbose DaoMultipleBmy16
+          python3 -c 'import re; s=open("lean-multiple.log").read(); a=re.findall(r"depends on axioms: \[(.*?)\]",s); assert len(a)==7 and s.count("does not depend on any axioms")==3 and all(set(x.split(", "))<= {"propext","Classical.choice","Quot.sound"} for x in a), a'
