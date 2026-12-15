@@ -7,6 +7,7 @@ ROOT="problems/online-abelian-thue-game/sims"
 
 test "$(git hash-object "$ROOT/abelian_minimax_critic.cpp")" = c3688ee8f05c4fa60d5ff5244c922cfa4547d713
 "$LEAN" --trust=0 --error=hasSorry -DwarningAsError=true "$ROOT/AbelianBlocked8.lean"
+"$LEAN" --trust=0 --error=hasSorry -DwarningAsError=true "$ROOT/Pack64.lean"
 "$CXX" -O3 -std=c++17 -Wall -Wextra -Werror "$ROOT/abelian_minimax_critic.cpp" -o /tmp/abelian-critic-agent8
 
 /tmp/abelian-critic-agent8 test | tee /tmp/abelian-blocked-test
