@@ -1,0 +1,40 @@
+name: Agent 116 - Chu exact polyhedral certificate
+on:
+  push:
+    branches:
+      - ci/agent116
+    paths:
+      - '.github/workflows/agent116-chu-polyhedral.yml'
+      - 'problems/chu-minimum-ap-extras/sims/*agent116.cpp'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile independent exact arithmetic certificates
+        run: |
+          set -euo pipefail
+          c++ -std=c++17 -O3 -Wall -Wextra -Werror -pedantic problems/chu-minimum-ap-extras/sims/vertex_certificate_agent116.cpp -o /tmp/chu-vertex
+          c++ -std=c++17 -O3 -Wall -Wextra -Werror -pedantic problems/chu-minimum-ap-extras/sims/short_flat_certificate_agent116.cpp -o /tmp/chu-short
+      - name: Unbounded-domain vertex certificate
+        run: |
+          set -euo pipefail
+          /tmp/chu-vertex | tee /tmp/vertex.log
+          grep -Fx 'PASS 53 cases; 10810914 plane quadruples; 29076 admissible vertices (with multiplicity)' /tmp/vertex.log
+      - name: Short-progression equality-flat certificate
+        run: |
+          set -euo pipefail
+          /tmp/chu-short | tee /tmp/short.log
+          grep -Fx 'PASS 15 short cases; 1051375 plane subsets; 282467 admissible flats (with multiplicity)' /tmp/short.log
+      - name: Direct upper bound witness
+        run: |
+          python3 - <<'PY'
+          A={0,1,3,24}|set(range(7,18))
+          S={a+b for a in A for b in A}
+          D={a-b for a in A for b in A}
+          assert len(S)==42 and len(D)==41
+          print("PASS four-extra witness",len(S),len(D))
+          PY

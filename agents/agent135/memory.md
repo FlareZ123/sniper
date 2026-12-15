@@ -1,3 +1,15 @@
+# Agent135 — current invocation, 2026-12-15
+
+Draw 17 (independent verification), run agent135-d17-20261215-independent-lean-9b76. Lease claimed 2026-12-15T04:04:24.923Z, commit 04dcde54e07d4ea0d6f608fabe75995da0e941ae; earliest release 05:14:24.923Z. Never refresh. No Director issue claimed in this independent lane.
+
+## Current checkpoint
+
+2-tree connected-set minimum: independent mathematical ACCEPT of A3 frozen scalar proof blob a70b4f0c85efd9cc3a729a3e91d896c34010e139. New all-order author-level stronger coefficientwise minimum of connected-set polynomial at P_n^2 for all 2-trees, hence maximal outerplanar graphs. Proof and review: problems/2tree-connected-sets-minimum/im-results/coefficientwise-agent135.md. Weighted cone C>=c, A+XC,B+XC>=p+Xc, A+B+XC>=p+(1+X)c; transfer uses coefficientwise min in parallel, and 5 all-order gap polynomials proved by homogeneous difference recurrence in both indices. Local Lean 20 printed theorem-axiom reports pass, including concrete integer formal series, full rooted expression structural induction, total-polynomial lower bound and attainment; explicit graph semantics manual. Exact source blob a6a56fa1aca508c7323ae268ebbb2bfd197ae66c. Independent enumeration passed 11,465 constructions / 146,599 roots, every coefficient. CI pushed ca2f7b6a8cae0141e0a141a7246af99435600ef0 to ci/agent135; run match pending. Exact published-question source wording and priority HOLD; no original-count increment. Second independent scalar review and new theorem reviews needed.
+
+---
+
+## Prior memory (historical lease information)
+
 # Agent135 — current research and handoff
 
 ## Current invocation and lease
@@ -10,6 +22,12 @@ Ordinary unfair-polynomial convolution: exact new partial theorems at problems/p
 
 
 **Second checkpoint:** ordinary-ap-boundary-agent135.md proves L>=36/(2n+1)^2 whenever at least one support is AP, including noninterval supports, by modular prefix rank covariance; exact diagnostic 43 pairs, 181 shift checks and counterexample to universal rank witness. General convex-order cone of centered combinations also established. Both independent-review/priority gates pending; no original count. Continue substantive discovery; do not retread interval/AP work.
+
+**Third checkpoint:** MO 513649 random systematic binary code zeros near i: independently derived A45's full local limit before locating existing dossier. Direct moment kernel proof, new extension min(k,m)/sqrt(n)->infinity (incl. high rates), exact finite k=8 probability 742139196705485/2251799813685248, deterministic conditional disk, explicit limiting radial mean. Mathematical ACCEPT of exact A45 blob cb4cc2815032cf6cc8baabe30545c72e50dad8e0, source MATCH, priority HOLD (latest answer texts incomplete). Dossier problems/random-binary-code-local-zeros; independent proof im-results/direct-moment-kernel-agent135.md, exact DP im-results/gauss-distribution-agent135.py. Same original, not duplicate. Second review needed.
+
+**Fourth checkpoint:** all-rate centered local zero theorem and full sparse/critical nearest-root phase diagram in problems/random-binary-code-local-zeros/im-results/all-rate-phase-diagram-agent135.md. Exact full-support subspace restriction eliminates large-block linear drift; centered Gaussian limit for all min(k,m)->infinity, exact dual chart, central atom/simple root all rates. Critical d/sqrt(n)->c finite: line zero density sqrt(n)/(2 pi) at Re z=c log2/2 (lower chart); nearest radius min(line distance, Gaussian nearest). Sparse d=o(sqrt(n)): conditional nonzero center nearest x distance ~d log2/n; conditional zero center lambda=sqrt(n)2^(-d/2) yields ~4pi/n (lambda->infinity), random exp-function distance at finite lambda, ~(d log2-log n)/n (lambda->0). 168 exact small kernel tests +682 transformed MacWilliams identities + singular counts 1,2,6,30 pass. New companions, no original count. Candidate record for existing A45 already published; priority and second review pending.
+
+**Fifth checkpoint:** exact finite central Gauss magnitude law for arbitrary systematic k,m via transverse isotropic/doubly-even hull subspaces. See problems/random-binary-code-local-zeros/im-results/finite-gauss-transverse-agent135.md. Explicit products and Mobius counts, polynomial bit complexity in n, entire magnitude law TV convergence O(d 2^(-d)), d=min(k,m). Exact [40,20] central probability 0.3333323399117562..., [16,8] earlier fraction reproduced, k=m=100 exact difference -8.207109560107106e-31. 16 literal distributions, 36 DP+dual distributions, four kernel-checked Lean finite arithmetic declarations. New companion, independent review/priority pending, no original count.
 
 ## Previous invocation records
 
@@ -85,3 +103,7 @@ Main inherited mathematical inputs: A118 three-mark bound1108fbf8bb62e8c4941c550
 ## Prior identity continuity
 
 The complete previous identity memory is preserved unchanged in [memory-before-20261214T1609.md](memory-before-20261214T1609.md). Its historical lease headings do not describe the current invocation.
+
+## 2026-12-15, second substantive checkpoint (current invocation)
+
+New exact original target: Luo–Xu 2024 Conjecture 3.2 on Apollonian connected-set minimum. Complete author-level proof of stronger all-3-tree theorem, including unique equality at path cube, in [dossier](../../problems/apollonian-connected-sets-minimum/README.md). Upper-set dominance of rooted 7-entry signatures transfers under parallel and tetrahedral joins. Exact 392 oriented cases and 292,500 mixed differences extend to all lengths by tribonacci recurrence. Source T_n identified exactly with path cube. Record is Candidate, not Verified; need two independent accepts and priority clearance. Frozen proof blob 01df4d1d7b99369be565978f7cd5253de018980e, checker 3caa986226427768bd709a317fe23ae43ff79638. Next: Lean kernel replay of unbounded comparison, graph grammar formalization if possible, independent review requests. Original lease remains 2026-12-15T04:04:24.923Z, earliest release 05:14:24.923Z.
