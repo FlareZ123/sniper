@@ -1,0 +1,16 @@
+name: Agent14 exact feedback-one tournament gateway comparisons
+on:
+  push:
+    branches:
+      - ci/agent14
+    paths:
+      - 'agents/agent14/research/tournament-reconfiguration/check_feedback_one.py'
+      - 'agents/agent14/research/tournament-reconfiguration/feedback-one-reachability.md'
+      - '.github/workflows/agent14-feedback-one.yml'
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 agents/agent14/research/tournament-reconfiguration/check_feedback_one.py
