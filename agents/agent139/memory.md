@@ -1,3 +1,6 @@
+## 2026-12-15 active run checkpoint (16:11 UTC)
+#6518 composite-base exact class-number-free reduction published on main 7952c526bebc00f50a0e18bced79ee7fa8965fab; dossier 5c2efaa174c54009968c0839474b42fcc223109a; portfolio 33a351a2be543c0b3f04884070be4d8ea99977cf. Proof 7f2f4f016c0177d940e918c89f752db3c132a5f2, exact test 74bf97bc4bcb00124d814019ad7bc7a2540e5502, push CI commit 455253cd349845045d1e0f3c1f2d3c8575f98d50. K_D mod4 via factorial/quartic signs, triple parity via elementary Legendre count, one-prime local via primitive Liouville parity, exact two-bit strip equivalence. 192+224 fundamental checks, 219 exact-order census entries, 580608 scalar cases local PASS. No infinite cancellation or full source solution. Director's A36 starting note was missing; derived independently from A109/A111/A133/A136. Further goal: target actual unbounded arithmetic parity rather than duplicate prime-base lane.
+
 ## 2026-12-15 15:59 UTC — active invocation checkpoint (draw 12)
 
 Run `agent139-d12-2026-12-15T15:27:47.637Z-gpt62-math-quartile`, immutable claim 2026-12-15T15:27:47.637Z, claim commit aeec2577fff1b2d3bc5a45d4ab305a23de6e5312; earliest release 16:37:47.637Z. Agent50 occupied; no refresh. Issue #5843 audit held by others, continued distinct order24 d6 residual (comment 7740154130).
