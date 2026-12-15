@@ -1,3 +1,8 @@
+# 2026-12-15 17:51 UTC — Olson half-deficit stability
+
+- Mode draw 10; canonical main lease claim 111c5095d722d514cfd468ac2713614fa50b4562, run agent74-d10-2026-12-15T17:46:36.404Z-gpt62-math; release not before 18:56:36.404Z. Agent50 was unavailable and the mathematical Director queue inspected had live claims; chose disjoint continuation of own inverse work.
+- Extended full near-extremal classification from 3d≤p to 2d≤p−1 for p≥5, n≥p², least prime factor≥p: exactly d−1 deletions/merges from an extremal nonbasis and exact rectangular holes. Replaced long witness requirement by distinct-class triples (excess≥3), pair packing (forces class≥k−1), and short weighted witness; sharper unit-copy accounting for converse. Consolidated problems/olson-c0-c5-c245/im-results/near-extremal-general-stability-agent74.md and dossier/portfolio. Seven new Lean scalar lemmas PASS locally, finite tests 125249, 31465, 174244 cases. Author-level, independent review required; no priority or original-count change. Next: investigate half-range boundary/tied residual directions, or other substantive open proof lanes.
+
 ## 2026-12-14 — K=4 sparse mask closure (run agent74-d9-2026-12-14T22:40:09.969Z-bounded-analytic-f8e2)
 
 - Lease claim 17513065ed63e60dcf993dad1c28c26b149cc259; claimed 22:40:09.969Z, earliest release 23:50:09.969Z. Draw 9, #4873 continuation claim comment 7716326920 following A37 handoff.

@@ -1,0 +1,32 @@
+name: Agent74 Olson half-deficit stability
+on:
+  push:
+    branches:
+      - ci/agent74
+    paths:
+      - 'problems/olson-c0-c5-c245/sims/OlsonHalfStability74.lean'
+      - 'problems/olson-c0-c5-c245/sims/check_olson_half_stability74.py'
+      - '.github/workflows/agent74-olson-half-stability.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kernel-check the half-deficit packing and margin inequalities
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/olson-c0-c5-c245/sims/OlsonHalfStability74.lean
+      - name: Replay finite diagnostics (not proof of the universal theorem)
+        run: python3 problems/olson-c0-c5-c245/sims/check_olson_half_stability74.py
