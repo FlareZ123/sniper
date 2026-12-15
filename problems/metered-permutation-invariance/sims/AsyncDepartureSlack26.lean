@@ -68,4 +68,56 @@ theorem zero_slack_departure_breaks
   rw [hybit, hdom]
   omega
 
+/-- Integer-valued suffix indicator and the exact departure contribution. -/
+def suffixBitInt (h x : Nat) : Int := if h <= x then 1 else 0
+
+def departureDelta (h z y : Nat) : Int := suffixBitInt h z - suffixBitInt h y
+
+/-- The entire post-departure domination test reduces to the interval
+(z,y]: either y<=z, or every cut in that interval had at least one unit
+of pre-existing slack. -/
+theorem departure_safety_iff
+    (slack : Nat → Int) (z y : Nat) :
+    (∀ h, 0 <= slack h + departureDelta h z y) ↔
+      (y <= z ∨ ∀ h, z < h → h <= y → 1 <= slack h) := by
+  constructor
+  · intro hsafe
+    by_cases hyz : y <= z
+    · exact Or.inl hyz
+    · right
+      intro h hzh hhy
+      have hzbit : suffixBitInt h z = 0 := by
+        simp [suffixBitInt, Nat.not_le.mpr hzh]
+      have hybit : suffixBitInt h y = 1 := by
+        simp [suffixBitInt, hhy]
+      have hh := hsafe h
+      simp [departureDelta, hzbit, hybit] at hh
+      omega
+  · intro hs h
+    rcases hs with hyz | hpos
+    · have hbits : 0 <= departureDelta h z y := by
+        unfold departureDelta suffixBitInt
+        by_cases hy : h <= y
+        · have hz : h <= z := Nat.le_trans hy hyz
+          simp [hy, hz]
+        · simp [hy]
+      omega
+    · by_cases hcut : z < h ∧ h <= y
+      · have hp := hpos h hcut.1 hcut.2
+        have hzbit : suffixBitInt h z = 0 := by
+          simp [suffixBitInt, Nat.not_le.mpr hcut.1]
+        have hybit : suffixBitInt h y = 1 := by
+          simp [suffixBitInt, hcut.2]
+        simp [departureDelta, hzbit, hybit]
+        omega
+      · have hbits : 0 <= departureDelta h z y := by
+          unfold departureDelta suffixBitInt
+          by_cases hy : h <= y
+          · have hz : h <= z := by
+              by_contra hn
+              exact hcut ⟨Nat.lt_of_not_ge hn, hy⟩
+            simp [hy, hz]
+          · simp [hy]
+        omega
+
 end AsyncDepartureSlack26
