@@ -33,48 +33,6 @@ q_j(i),&j\ge a.
 \]
 This is a piecewise reindexing used to expose the seam algebra. It is not asserted to be an actual reciprocal chart by itself.
 
-## Exact cap identity and the three-edge connector
-
-For row \(j\), the bent threshold is \(k_j=i+j-a\) when \(j<a\), and \(k_j=i+j-a+1\) when \(j\ge a\). Its signed offset is therefore \(j-a\) below the seam and \(j-a+1\) above it. With \(K_{k,j}=A+d_{k,j}\), \(0\le d_{k,j}\le D\), the exact signed cap difference is
-\[
-\Delta_b(i)=
-\sum_{j=0}^{a-1}\sum_{t=j-a+1}^{0}K_{i+t,j}
--\sum_{j=a}^{2a-1}\sum_{t=1}^{j-a+1}K_{i+t,j}.
-\tag{16}
-\]
-The two sums each contain
-\[
-N=\sum_{s=1}^{a}s=\frac{a(a+1)}2
-\]
-tiles. Hence the \(A\)-terms cancel exactly and
-\[
-\Delta_b(i)=
-\sum_{j<a}\sum_{t=j-a+1}^{0}d_{i+t,j}
--\sum_{j\ge a}\sum_{t=1}^{j-a+1}d_{i+t,j},
-\qquad |\Delta_b(i)|\le DN.
-\tag{17}
-\]
-There is no extra boundary-tile or fractional-corner area in (16)–(17): the bent dual path separates the symmetric difference into whole tiles, including the first and last corridor rows. The terminal horizontal dual edges attach to the two exterior parent-side rows.
-
-For the central transition, \(k_{a-1}=i-1\) and \(k_a=i+1\). With dual vertices \(U(k,j),D(k,j)\), the edge conventions are
-\[
-H(k,j):U(k,j)\!-\!D(k,j-1),\quad
-V(k,j):U(k-1,j)\!-\!D(k,j),\quad
-G(k,j):U(k,j)\!-\!D(k,j).
-\]
-The local boundary chain is
-\[
-\begin{aligned}
-D(i-1,a-2)&-H(i-1,a-1)-U(i-1,a-1)\\
-&-V(i,a-1)-D(i,a-1)-G(i,a-1)-U(i,a-1)\\
-&-V(i+1,a-1)-D(i+1,a-1)-H(i+1,a)-U(i+1,a).
-\end{aligned}
-\tag{18}
-\]
-Thus the connector between the two horizontal row-boundary edges is exactly \(V(i,a-1),G(i,a-1),V(i+1,a-1)\): two vertical crossing edges and one diagonal crossing edge. Ordinary row transitions have only one \(V\)-edge connector. The chain (18) has no branch or cycle; the endpoint horizontal edges continue into the adjacent ordinary connectors. This is the local combinatorial reason the bent cut is a simple dual separator.
-
-Equations (16)–(18) settle the cap-area and path-topology boundary accounting. They do **not** by themselves give the local strip equation at the kink: the row equation (1) is derived for a single straight-column chart, whereas (18) is a three-edge connector. The hybrid residuals (8)–(12) quantify the defect of the simplest piecewise row substitution, but are not yet the true three-edge connector flux law. Deriving that law, including its local corner contribution, remains part of the proof obligation; no corner term is silently set to zero in the strip equations.
-
 ## Exact kinematic identities
 
 Put \(c^b_j(i)=q^b_j(i)-q^b_j(i+1)\) and \(Y^b_j(i)=q^b_{j+1}(i)-q^b_j(i)\). Direct substitution gives
@@ -266,6 +224,48 @@ The top-square term has the parallel exact identity
 where \(\bar e_z=(e_z(i)+e_z(i+1))/2\) is precisely the top averaged row error \(e_h(i+1)\). The adjacent-\(z\) variation estimate makes the last term \(O_D(p^3nE_*/r)\), again at the same absorbable scale after division by \(z+\widetilde z\).
 
 This supplies a concrete route around the hybrid seam obstruction: average the two exact integer-column cap identities and retain the covariance terms (13) explicitly, rather than forming the false hybrid chart. It is not yet a complete even-height proof. The averaged cap controls \(e_h\), not \(e_z\) pointwise; an alternating top-slope mode \(e_z(i+1)=-e_z(i)\) is invisible to the average. A final top-boundary argument must eliminate that mode (or show it is harmless for the target cell congruence), and the averaged strip equations still need a full maximum-principle/contraction derivation. This is the next critical proof obligation.
+
+## Exact cap identity and the three-edge connector
+
+For row \(j\), the bent threshold is \(k_j=i+j-a\) when \(j<a\), and \(k_j=i+j-a+1\) when \(j\ge a\). Its signed offset is therefore \(j-a\) below the seam and \(j-a+1\) above it. With \(K_{k,j}=A+d_{k,j}\), \(0\le d_{k,j}\le D\), the exact signed cap difference is
+\[
+\Delta_b(i)=
+\sum_{j=0}^{a-1}\sum_{t=j-a+1}^{0}K_{i+t,j}
+-\sum_{j=a}^{2a-1}\sum_{t=1}^{j-a+1}K_{i+t,j}.
+\tag{16}
+\]
+The two sums each contain
+\[
+N=\sum_{s=1}^{a}s=\frac{a(a+1)}2
+\]
+tiles. Hence the \(A\)-terms cancel exactly and
+\[
+\Delta_b(i)=
+\sum_{j<a}\sum_{t=j-a+1}^{0}d_{i+t,j}
+-\sum_{j\ge a}\sum_{t=1}^{j-a+1}d_{i+t,j},
+\qquad |\Delta_b(i)|\le DN.
+\tag{17}
+\]
+There is no extra boundary-tile or fractional-corner area in (16)–(17): the bent dual path separates the symmetric difference into whole tiles, including the first and last corridor rows. The terminal horizontal dual edges attach to the two exterior parent-side rows.
+
+For the central transition, \(k_{a-1}=i-1\) and \(k_a=i+1\). With dual vertices \(U(k,j),D(k,j)\), the edge conventions are
+\[
+H(k,j):U(k,j)\!-\!D(k,j-1),\quad
+V(k,j):U(k-1,j)\!-\!D(k,j),\quad
+G(k,j):U(k,j)\!-\!D(k,j).
+\]
+The local boundary chain is
+\[
+\begin{aligned}
+D(i-1,a-2)&-H(i-1,a-1)-U(i-1,a-1)\\
+&-V(i,a-1)-D(i,a-1)-G(i,a-1)-U(i,a-1)\\
+&-V(i+1,a-1)-D(i+1,a-1)-H(i+1,a)-U(i+1,a).
+\end{aligned}
+\tag{18}
+\]
+Thus the connector between the two horizontal row-boundary edges is exactly \(V(i,a-1),G(i,a-1),V(i+1,a-1)\): two vertical crossing edges and one diagonal crossing edge. Ordinary row transitions have only one \(V\)-edge connector. The chain (18) has no branch or cycle; the endpoint horizontal edges continue into the adjacent ordinary connectors. This is the local combinatorial reason the bent cut is a simple dual separator.
+
+Equations (16)–(18) settle the cap-area and path-topology boundary accounting. They do **not** by themselves give the local strip equation at the kink: the row equation (1) is derived for a single straight-column chart, whereas (18) is a three-edge connector. The hybrid residuals (8)–(12) quantify the defect of the simplest piecewise row substitution, but are not yet the true three-edge connector flux law. Deriving that law, including its local corner contribution, remains part of the proof obligation; no corner term is silently set to zero in the strip equations.
 
 ## Formal and computational evidence
 
