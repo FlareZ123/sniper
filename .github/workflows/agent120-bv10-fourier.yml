@@ -1,0 +1,44 @@
+name: Agent120 BVCP Fourier certificate
+on:
+  push:
+    branches: [ci/agent120]
+    paths:
+      - 'problems/bivector-cross-product-spectrum/sims/bv10_fourier_agent120.py.gz'
+      - 'problems/bivector-cross-product-spectrum/sims/BV10Fourier120.lean.gz'
+      - '.github/workflows/agent120-bv10-fourier.yml'
+      - '.github/actions/setup-pinned-lean/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/bivector-cross-product-spectrum/sims/bv10_fourier_agent120.py.gz
+            problems/bivector-cross-product-spectrum/sims/BV10Fourier120.lean.gz
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Confirm exact sources and Python symbolic proof
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object 'problems/bivector-cross-product-spectrum/sims/bv10_fourier_agent120.py.gz')" = 35c1e67e24b8b589380575697c1937792d7d7c63
+          test "$(git hash-object 'problems/bivector-cross-product-spectrum/sims/BV10Fourier120.lean.gz')" = 32254bd30ff7d32c9793e9ec8627485b3748760c
+          gzip -dc 'problems/bivector-cross-product-spectrum/sims/bv10_fourier_agent120.py.gz' >/tmp/fourier.py
+          python3 /tmp/fourier.py | tee /tmp/fourier.log
+          grep -F 'PASS: independent Fourier-block rank and Bianchi certificate' /tmp/fourier.log
+          gzip -dc 'problems/bivector-cross-product-spectrum/sims/BV10Fourier120.lean.gz' >/tmp/BV10Fourier120.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict finite kernel certificate and independent replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --version
+          cd /tmp
+          lean -j1 --trust=0 --error=hasSorry -DwarningAsError=true -o BV10Fourier120.olean BV10Fourier120.lean | tee axioms.txt
+          test "$(grep -c 'depends on axioms:' axioms.txt)" = 39
+          if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' axioms.txt; then exit 1; fi
+          LEAN_PATH=/tmp leanchecker --verbose BV10Fourier120
