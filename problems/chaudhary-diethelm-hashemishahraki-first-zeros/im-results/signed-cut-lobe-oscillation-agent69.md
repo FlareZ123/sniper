@@ -126,6 +126,43 @@ Let \(\tau_k=(\pi/2-\phi+k\pi)/\omega\) be the positive cosine nodes. Consider a
 \]
 Therefore \(\mathcal W\) has exactly one zero in \(I\). The quotient \(R=G/c\) increases then decreases, has a unique strict maximum \(M_k\), and tends to \(-\infty\) at both cell endpoints. Consequently the cell contains exactly zero, one double, or two simple zeros according as \(M_k<0\), \(M_k=0\), or \(M_k>0\). In particular, all sufficiently late zeros occur in negative-cosine cells and occur as a double zero at a lobe threshold or as a pair of simple zeros. The remaining unresolved task is to determine the signs and beta-dependence of the scalar lobe maxima \(M_k(\alpha,\beta)\).
 
+
+
+## Beta monotonicity of sufficiently late lobe thresholds
+
+The tail-lobe minima also have a one-sided parameter monotonicity. Fix \(\alpha\in(1,2)\) and a compact interval \(K\Subset(\alpha,2)\). Write
+\[
+\eta=\alpha+1-\beta,\qquad c_0(\beta)=\frac{\sin(\pi(\beta-\alpha))}{\pi}>0.
+\]
+The near-origin cut expansion and its \(\beta\)-derivative are uniform on \(K\):
+\[
+\rho(u;\beta)=c_0(\beta)u^{\eta-1}+O_K(u^{\eta+\alpha-1}),
+\]
+\[
+\partial_\beta\rho(u;\beta)=c_0(\beta)u^{\eta-1}(-\log u)+O_K(u^{\eta-1})+O_K(u^{\eta+\alpha-1}|\log u|).
+\]
+The cut remainder away from zero is uniformly exponentially small in the Laplace integral, since \(u_0(\beta)\) has a positive minimum on \(K\). Differentiated Watson asymptotics therefore give, uniformly for \(\beta\in K\),
+\[
+\partial_\beta H(t;\beta)=\frac{\alpha}{2}e^{\lambda t}\Gamma(\eta)t^{-\eta}
+\big(c_0(\beta)\log t+O_K(1)\big)>0,
+\]
+\[
+\partial_t H(t;\beta)=\frac{\alpha}{2}e^{\lambda t}\Gamma(\eta)t^{-\eta}
+\big(\lambda c_0(\beta)+O_K(t^{-1})\big)>0
+\]
+for all sufficiently large \(t\), uniformly on \(K\).
+
+Use phase rather than time to identify the same lobe as \(\beta\) varies: for \(x\in J_n=(\pi/2+2\pi n,3\pi/2+2\pi n)\), put
+\[
+t(x,\beta)=\frac{x+(\beta-1)\theta}{\omega},\qquad
+m_n(\beta)=\min_{x\in J_n}\frac{H(t(x,\beta);\beta)}{-\cos x}.
+\]
+For all sufficiently large \(n\), uniformly on \(K\), the preceding tail theorem gives a unique nondegenerate minimizer \(x_n(\beta)\). The envelope theorem and \(\partial_\beta t=\theta/\omega\) yield
+\[
+m_n'(\beta)=\frac{\partial_\beta H(t_n,\beta)+(\theta/\omega)\partial_t H(t_n,\beta)}{-\cos x_n}>0.
+\]
+Thus, on every compact \(K\Subset(\alpha,2)\), all sufficiently late lobe thresholds are strictly increasing in \(\beta\). Their occupancy can disappear at most once as \(\beta\) increases and cannot reappear in a later parameter value. This does not yet control the finitely many early lobes or establish global monotonicity of the complete zero count.
+
 ## Reproducibility and scope
 
 The analytic proof uses the pole-cut identity and signed-cut Q-equation already recorded in the CDH dossier; the new step is the integrating-factor monotonicity (4) and the Wronskian quotient argument (6). The diagnostic sims/verify_signed_cut_oscillation_agent69.py checks the identities at the exact rational pair \((\alpha,\beta)=(3/2,7/4)\), where \(u_0=1\), but is not used in the proof. Its local 80-decimal quadrature confirms the positive integrating-factor derivatives at seven positive times. Lean file formal/PhaseSignedCut69.lean kernel-checks the exact rational identities for W(u)>0 and both signed-cut integrand branches; it does not formalize differentiation under the integral or the Wronskian/Rolle argument.
