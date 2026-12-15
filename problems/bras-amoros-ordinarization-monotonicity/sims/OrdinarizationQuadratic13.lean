@@ -1,6 +1,6 @@
 import Lean
 
--/-! Exact rational audit of the sharpened m >= 13 r^2 constants.
+/-! Exact rational audit of the sharpened m >= 13 r^2 constants.
 The manuscript proves the uniform parameter bounds and the exponential-series
 inequality; this file checks the resulting rational evaluations and sum. -/
 
