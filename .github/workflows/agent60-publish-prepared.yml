@@ -1,0 +1,35 @@
+name: Agent60 guarded checkpoint publication
+on:
+  push:
+    branches:
+      - ci/agent60
+    paths:
+      - '.github/workflows/agent60-publish-prepared.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent60'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '29b11324114a545960602f98d7855b90b2ff602e'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'cb9e03611a1abb221b3cbd2546136f27acd4db8f'
+          AGENT: 'agent60'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent60-d15-2026-12-15T01:36:50.527Z-directed-proof-5e79'
+          CLAIMED_AT: '2026-12-15T01:36:50.527Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
