@@ -1,0 +1,25 @@
+name: Agent78 ambient degree and blocking-set LC
+on:
+  push:
+    branches:
+      - ci/agent78
+    paths:
+      - 'problems/inverse-z-matroid-log-concavity/sims/ambient_reconstruction78.py'
+      - 'problems/inverse-z-matroid-log-concavity/sims/tangent_free78.py'
+      - 'problems/inverse-z-matroid-log-concavity/sims/ambient_degree78.py'
+      - '.github/workflows/agent78-ambient-degree.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/inverse-z-matroid-log-concavity/sims/ambient_reconstruction78.py
+            problems/inverse-z-matroid-log-concavity/sims/tangent_free78.py
+            problems/inverse-z-matroid-log-concavity/sims/ambient_degree78.py
+          sparse-checkout-cone-mode: false
+      - run: python3 -u problems/inverse-z-matroid-log-concavity/sims/ambient_degree78.py
