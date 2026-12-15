@@ -1,0 +1,44 @@
+name: Agent22 cross-cutoff mixture interlacing
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - 'problems/long-cycle-descent-interlacing/sims/cross-agent22/**'
+      - '.github/workflows/agent22-cross-cutoff-interlacing.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/long-cycle-descent-interlacing/sims/cross-agent22
+      - name: Exact rational cross-cutoff bounds
+        run: |
+          set -euo pipefail
+          cd problems/long-cycle-descent-interlacing/sims/cross-agent22
+          test "$(git hash-object check_cross_bounds.py)" = 74291d5f9e66b6d7cd1f03f90a5df986ff93762d
+          python3 check_cross_bounds.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check cross-cutoff arithmetic
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=problems/long-cycle-descent-interlacing/sims/cross-agent22/LongCycleCrossBounds22.lean
+          test "$(git hash-object "$src")" = a2313790304cbeb4d121cd0435e4ad68d0288f96
+          lean --version
+          lean --trust=0 -DwarningAsError=true "$src" | tee "$RUNNER_TEMP/a22-cross.log"
+          if grep -Eq 'sorryAx|Lean.ofReduceBool|depends on axioms' "$RUNNER_TEMP/a22-cross.log"; then exit 1; fi
