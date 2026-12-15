@@ -129,9 +129,9 @@ theorem maximal_chain_endpoint
     (hz : A z) (hmax : ¬ A (z + a)) :
     g - a < z := by
   have hterminal : z + a > g := by
-    by_contra h
-    have hbound : z + a ≤ g := by omega
-    exact hmax (hclosed.2 z hz hbound)
+    by_cases hbound : z + a ≤ g
+    · exact False.elim (hmax (hclosed.2 z hz hbound))
+    · omega
   exact terminal_endpoint_lower_bound ha hterminal
 
 
