@@ -1,0 +1,54 @@
+name: Agent140 odd shifted d8-10 exact
+run-name: Agent140 d8-10 ${{ github.sha }}
+on:
+  push:
+    branches: [ci/agent140]
+    paths:
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/odd_d810_edge140.cpp'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/odd_d810_finite140.cpp'
+      - '.github/workflows/agent140-odd-d810.yml'
+permissions:
+  contents: read
+jobs:
+  continuous:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {d: 8, lo: 2, hi: 27}
+          - {d: 8, lo: 28, hi: 53}
+          - {d: 8, lo: 54, hi: 64}
+          - {d: 9, lo: 2, hi: 27}
+          - {d: 9, lo: 28, hi: 53}
+          - {d: 9, lo: 54, hi: 71}
+          - {d: 10, lo: 2, hi: 27}
+          - {d: 10, lo: 28, hi: 53}
+          - {d: 10, lo: 54, hi: 78}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/nested-binomial-hypergraph-log-concavity/sims
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libgmp-dev
+          g++ -O3 -std=c++17 problems/nested-binomial-hypergraph-log-concavity/sims/odd_d810_edge140.cpp -lgmpxx -lgmp -o edge
+          ./edge ${{ matrix.d }} ${{ matrix.lo }} ${{ matrix.hi }} 640 500
+  finite:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        d: [8, 9, 10]
+        lo: [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/nested-binomial-hypergraph-log-concavity/sims
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libgmp-dev
+          g++ -O3 -std=c++17 problems/nested-binomial-hypergraph-log-concavity/sims/odd_d810_finite140.cpp -lgmpxx -lgmp -o finite
+          hi=765
+          if [ "${{ matrix.d }}" = "10" ]; then hi=893; fi
+          ./finite ${{ matrix.d }} ${{ matrix.lo }} "$hi" 32
