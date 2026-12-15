@@ -1,0 +1,20 @@
+name: Agent145 independent Kemeny midpoint and Newton proof
+on:
+  push:
+    branches:
+      - ci/agent145
+    paths:
+      - 'problems/kemeny-edge-derivative-extrema/sims/midpoint_newton_agent145.py'
+      - '.github/workflows/agent145-kemeny-midpoint-newton.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/kemeny-edge-derivative-extrema/sims
+      - name: Independent exact degree-pair and Newton certificates
+        run: python3 problems/kemeny-edge-derivative-extrema/sims/midpoint_newton_agent145.py
