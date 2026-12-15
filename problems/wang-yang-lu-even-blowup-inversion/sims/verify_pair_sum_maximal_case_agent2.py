@@ -66,10 +66,37 @@ def rows(columns: list[int], n: int) -> list[int]:
             for i in range(n)]
 
 
-def seven_edge_columns(n: int, rng: random.Random) -> list[int]:
-    # Seven pair-sums plus a vector with odd parity on three pair blocks.
-    basis = [(1 << (2*k)) | (1 << (2*k+1)) for k in range(7)]
-    basis.append((1 << 0) | (1 << 2) | (1 << 4))
+def quotient_rank_columns(n: int, m: int, rng: random.Random) -> list[int]:
+    q = 8 - m
+    singleton_count = n - 2*m
+    quotient_length = m + singleton_count
+    if m == 7:
+        codewords = [0b111]
+    elif m == 6:
+        codewords = [0b0000000111, 0b0001110000]
+    elif m == 5:
+        codewords = []
+        for bit in range(3):
+            word = 0
+            for coord in range(7):
+                if ((coord + 1) >> bit) & 1:
+                    word |= 1 << coord
+            codewords.append(word)
+    else:
+        raise ValueError(m)
+    assert len(codewords) == q
+    def lift(word: int) -> int:
+        out = 0
+        for coord in range(quotient_length):
+            if (word >> coord) & 1:
+                if coord < m:
+                    out |= 1 << (2*coord)
+                else:
+                    out |= 1 << (2*m + coord - m)
+        return out
+    basis = [(1 << (2*k)) | (1 << (2*k+1)) for k in range(m)]
+    basis.extend(lift(word) for word in codewords)
+    assert len(basis) == 8
     change = inverse_columns(rng)
     out = []
     for j in range(8):
@@ -82,11 +109,20 @@ def seven_edge_columns(n: int, rng: random.Random) -> list[int]:
     return out
 
 
-def seven_row_condition(columns: list[int], n: int, edges: list[tuple[int, int]]) -> None:
-    rr = rows(columns, n)
-    ztypes = [r & 0xF for r in rr]
-    differences = {ztypes[i] ^ ztypes[j] for i, j in edges}
-    assert len(differences - {0}) <= 1, (n, edges, differences)
+def rank4(values: list[int]) -> int:
+    pivot = [0, 0, 0, 0]
+    result = 0
+    for value in values:
+        x = value
+        for bit in range(3, -1, -1):
+            if (x >> bit) & 1:
+                if pivot[bit]:
+                    x ^= pivot[bit]
+                else:
+                    pivot[bit] = x
+                    result += 1
+                    break
+    return result
 
 
 def check(columns: list[int], n: int) -> tuple[int, bool]:
@@ -95,8 +131,10 @@ def check(columns: list[int], n: int) -> tuple[int, bool]:
     matching = is_matching(edges)
     if matching:
         assert len(edges) <= 8
-        if len(edges) == 7:
-            seven_row_condition(columns, n, edges)
+        if len(edges) >= 5:
+            rr = rows(columns, n)
+            differences = [(rr[i] & 0xF) ^ (rr[j] & 0xF) for i, j in edges]
+            assert rank4(differences) <= 8 - len(edges), (n, len(edges), differences)
         if len(edges) == 8:
             rr = rows(columns, n)
             paired: set[int] = set()
@@ -120,10 +158,12 @@ def main() -> None:
             e = extremal_columns(n, rng)
             m, ok = check(e, n)
             assert ok and m == 8
-        for _ in range(64):
-            e = seven_edge_columns(n, rng)
-            m, ok = check(e, n)
-            assert ok and m == 7
+        for target in (5, 6, 7):
+            reps = 64 if target == 7 else 32
+            for _ in range(reps):
+                e = quotient_rank_columns(n, target, rng)
+                m, ok = check(e, n)
+                assert ok and m == target
         for _ in range(64):
             cols = []
             while rank(cols, n) != 8:
@@ -131,7 +171,7 @@ def main() -> None:
             m, ok = check(cols, n)
             if ok:
                 assert m <= 8
-    print("PASS: 128 constructed 8-edge cases, 128 constructed 7-edge cases, and 128 random full-rank matrices (n=16,17)")
+    print("PASS: 128 constructed 8-edge cases, 256 constructed 5-7-edge cases, and 128 random full-rank matrices (n=16,17)")
 
 
 if __name__ == "__main__":
