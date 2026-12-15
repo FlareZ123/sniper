@@ -1,0 +1,46 @@
+name: Agent 63 sharp two-site separator rank four
+on:
+  push:
+    branches:
+      - ci/agent63
+    paths:
+      - '.github/workflows/agent63-two-site-rank-sharpness.yml'
+      - 'problems/metered-permutation-invariance/sims/two_site_rank_sharp_agent63.py'
+      - 'problems/metered-permutation-invariance/sims/TwoSiteRankSharp63.lean'
+permissions:
+  contents: read
+jobs:
+  exact-witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/two_site_rank_sharp_agent63.py
+            problems/metered-permutation-invariance/sims/TwoSiteRankSharp63.lean
+      - name: Replay literal transfer matrices and exact ranks
+        run: |
+          cd problems/metered-permutation-invariance/sims/
+          test "$(git hash-object two_site_rank_sharp_agent63.py)" = 1180957a272635dff8a0925d8463d677f41b6897
+          test "$(git hash-object TwoSiteRankSharp63.lean)" = 040dd01efdb3df9b639c2bd2a70b53b5c719076b
+          python3 two_site_rank_sharp_agent63.py > "$RUNNER_TEMP/rank-witness.json"
+          grep -q '"maximum_exact_matrix_rank": 4' "$RUNNER_TEMP/rank-witness.json"
+          grep -q '"determinant": 6396' "$RUNNER_TEMP/rank-witness.json"
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check the nonzero determinant
+        run: |
+          file=problems/metered-permutation-invariance/sims/TwoSiteRankSharp63.lean
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true "$file"
