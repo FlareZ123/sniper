@@ -1,0 +1,35 @@
+name: Agent 16 degree-48 four-cubes residue frontier
+
+on:
+  push:
+    branches:
+      - ci/agent16
+    paths:
+      - 'problems/integer-valued-four-cubes-slope/sims/verify_cubes48_lattice_agent16.py'
+      - 'problems/integer-valued-four-cubes-slope/sims/verify_cubes48_frontier_agent16.py'
+      - '.github/workflows/agent16-cubes48-frontier.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-residue-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/integer-valued-four-cubes-slope/sims/verify_cubes48_lattice_agent16.py
+            /problems/integer-valued-four-cubes-slope/sims/verify_cubes48_frontier_agent16.py
+      - name: Replay exact rational Mahler lattice
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 problems/integer-valued-four-cubes-slope/sims/verify_cubes48_lattice_agent16.py
+      - name: Replay exhaustive F3 leading residues
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 problems/integer-valued-four-cubes-slope/sims/verify_cubes48_frontier_agent16.py
