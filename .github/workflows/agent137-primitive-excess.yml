@@ -1,0 +1,46 @@
+name: Agent137 primitive excess kernel and arithmetic audit
+
+on:
+  push:
+    branches:
+      - ci/agent137
+    paths:
+      - '.github/workflows/agent137-primitive-excess.yml'
+      - 'agents/agent137/ci/test_primitive_excess.py'
+      - 'problems/subset-sum-higher-design-strength/sims/PrimitiveExcess137.lean'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            agents/agent137/ci
+            problems/subset-sum-higher-design-strength/sims/PrimitiveExcess137.lean
+          sparse-checkout-cone-mode: false
+      - name: Exact arithmetic fixture audit
+        run: python3 agents/agent137/ci/test_primitive_excess.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay nine strict kernel declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 problems/subset-sum-higher-design-strength/sims/PrimitiveExcess137.lean | tee "$RUNNER_TEMP/a137-kernel.txt"
+          ! grep -Eq 'sorryAx|declaration uses .sorry.' "$RUNNER_TEMP/a137-kernel.txt"
+          test "$(grep -c "^'PrimitiveExcess137\." "$RUNNER_TEMP/a137-kernel.txt")" -eq 9
