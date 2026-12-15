@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Search for a certified 3-for-2 exchange across a fixed graph cut."""
+"""Search for certified path-augmenting exchanges across a fixed graph cut."""
 from __future__ import annotations
 
 from collections.abc import Mapping
@@ -8,55 +8,69 @@ Graph = Mapping[int, set[int]]
 
 
 def verify_two_domination(adj: Graph, chosen: set[int]) -> bool:
-    for v in adj:
-        if v not in chosen and len(adj[v] & chosen) < 2:
-            return False
-    return True
+    return all(v in chosen or len(adj[v] & chosen) >= 2 for v in adj)
 
 
-def find_three_for_two(adj: Graph, side_a: set[int], side_b: set[int]):
-    """Find U subset A, |U|=3 and S subset B, |S|=2 with a valid exchange.
+def find_path_exchange(adj: Graph, side_a: set[int], side_b: set[int], max_depth: int = 8):
+    """Find U subset A and S subset B with |U|=|S|+1 and D=(A-U) union S 2-dominating.
 
-    Search the local motif: b has exactly two A-neighbours u,v; another
-    vertex c in B is adjacent to u,v and to w; w has an internal A-neighbour
-    p outside U. Every other B vertex must retain at least two A-neighbours
-    after U is removed. Then (A minus U) union {b,c} is 2-dominating and has
-    size |A|-1. Internal B edges are ignored, making the test sufficient.
+    The searched augmenting path starts with b0 having exactly two A-neighbours
+    a0,a1. A second selected B-vertex b1 meets both and a2. Each later selected
+    B-vertex meets the current A-endpoint and one fresh A-vertex. The final
+    A-endpoint has an internal A-neighbour outside U. All unselected B-vertices
+    must retain two A-neighbours outside U. The path is a sufficient certificate,
+    not a complete search for arbitrary exchanges.
     """
-    if side_a & side_b:
-        raise ValueError("cut sides must be disjoint")
-    if set(adj) != side_a | side_b:
-        raise ValueError("cut must partition all graph vertices")
+    if side_a & side_b or set(adj) != side_a | side_b:
+        raise ValueError("A and B must be a disjoint partition of the graph")
     if any(v not in adj[u] for u in adj for v in adj[u]):
         raise ValueError("adjacency must be symmetric")
 
     cross = {b: adj[b] & side_a for b in side_b}
-    for b in sorted(side_b):
-        pair = cross[b]
-        if len(pair) != 2:
-            continue
-        u, v = sorted(pair)
-        for c in sorted(side_b - {b}):
-            if not {u, v} <= cross[c]:
+
+    def finish(U: tuple[int, ...], S: tuple[int, ...], endpoint: int):
+        internal = (adj[endpoint] & side_a) - set(U)
+        if not internal:
+            return None
+        if any(len(cross[x] - set(U)) < 2 for x in side_b - set(S)):
+            return None
+        D = (side_a - set(U)) | set(S)
+        if len(D) != len(side_a) - 1 or not verify_two_domination(adj, D):
+            raise AssertionError("path certificate failed full domination replay")
+        return {
+            "removed": U,
+            "added": S,
+            "internal_witness": min(internal),
+            "dominating_set": tuple(sorted(D)),
+        }
+
+    def extend(U: tuple[int, ...], S: tuple[int, ...], endpoint: int, depth: int):
+        cert = finish(U, S, endpoint)
+        if cert is not None:
+            return cert
+        if depth >= max_depth:
+            return None
+        used_a, used_b = set(U), set(S)
+        for b in sorted(side_b - used_b):
+            if endpoint not in cross[b]:
                 continue
-            for w in sorted(cross[c] - {u, v}):
-                U = {u, v, w}
-                internal_w = (adj[w] & side_a) - U
-                if not internal_w:
-                    continue
-                if any(len(cross[x] - U) < 2 for x in side_b - {b, c}):
-                    continue
-                D = (side_a - U) | {b, c}
-                if len(D) != len(side_a) - 1:
-                    raise AssertionError("exchange cardinality mismatch")
-                if not verify_two_domination(adj, D):
-                    raise AssertionError("local certificate failed full domination replay")
-                return {
-                    "removed": tuple(sorted(U)),
-                    "added": (b, c),
-                    "internal_witness": min(internal_w),
-                    "dominating_set": tuple(sorted(D)),
-                }
+            for fresh in sorted(cross[b] - used_a):
+                result = extend(U + (fresh,), S + (b,), fresh, depth + 1)
+                if result is not None:
+                    return result
+        return None
+
+    for b0 in sorted(side_b):
+        if len(cross[b0]) != 2:
+            continue
+        a0, a1 = sorted(cross[b0])
+        for b1 in sorted(side_b - {b0}):
+            if not {a0, a1} <= cross[b1]:
+                continue
+            for a2 in sorted(cross[b1] - {a0, a1}):
+                result = extend((a0, a1, a2), (b0, b1), a2, 1)
+                if result is not None:
+                    return result
     return None
 
 
@@ -65,9 +79,7 @@ def add_edge(adj: dict[int, set[int]], u: int, v: int) -> None:
     adj[v].add(u)
 
 
-def synthetic_fixture():
-    # A={0,...,5}; B={6,...,9}. 6 has exactly two crossing neighbours
-    # 0,1; 7 is adjacent to 0,1,2; 2 has internal neighbour 3.
+def fixture_one_step():
     adj = {v: set() for v in range(10)}
     for u, v in [(6, 0), (6, 1), (7, 0), (7, 1), (7, 2),
                  (2, 3), (8, 3), (8, 4), (9, 4), (9, 5)]:
@@ -75,28 +87,39 @@ def synthetic_fixture():
     return adj, set(range(6)), set(range(6, 10))
 
 
-def main():
-    adj, A, B = synthetic_fixture()
-    cert = find_three_for_two(adj, A, B)
-    assert cert is not None
-    assert cert["removed"] == (0, 1, 2)
-    assert cert["added"] == (6, 7)
-    assert cert["internal_witness"] == 3
-    assert len(cert["dominating_set"]) == 5
-    assert verify_two_domination(adj, set(cert["dominating_set"]))
+def fixture_two_step():
+    adj = {v: set() for v in range(13)}
+    for u, v in [(8, 0), (8, 1), (9, 0), (9, 1), (9, 2),
+                 (10, 2), (10, 3), (3, 4), (11, 4), (11, 5),
+                 (12, 5), (12, 6)]:
+        add_edge(adj, u, v)
+    return adj, set(range(8)), set(range(8, 13))
 
+
+def main():
+    for fixture, expected_removed, expected_added in [
+        (fixture_one_step, (0, 1, 2), (6, 7)),
+        (fixture_two_step, (0, 1, 2, 3), (8, 9, 10)),
+    ]:
+        adj, A, B = fixture()
+        cert = find_path_exchange(adj, A, B)
+        assert cert is not None
+        assert cert["removed"] == expected_removed
+        assert cert["added"] == expected_added
+        assert len(cert["dominating_set"]) == len(A) - 1
+        assert verify_two_domination(adj, set(cert["dominating_set"]))
+
+    adj, A, B = fixture_one_step()
     no_internal = {v: set(ns) for v, ns in adj.items()}
     no_internal[2].remove(3)
     no_internal[3].remove(2)
-    assert find_three_for_two(no_internal, A, B) is None
+    assert find_path_exchange(no_internal, A, B) is None
 
     deficient = {v: set(ns) for v, ns in adj.items()}
     deficient[8].remove(4)
     deficient[4].remove(8)
-    assert find_three_for_two(deficient, A, B) is None
-
-    print("three-for-two local exchange: PASS")
-    print(cert)
+    assert find_path_exchange(deficient, A, B) is None
+    print("path-augmenting 2-domination exchange: PASS")
 
 
 if __name__ == "__main__":
