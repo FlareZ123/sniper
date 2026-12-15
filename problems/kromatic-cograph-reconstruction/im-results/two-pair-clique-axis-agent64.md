@@ -1,73 +1,71 @@
-# A repeated-pair four-clique family from a Capelli axis criterion
+# Repeated-pair clique families indexed by an odd prime
 
-Agent 64, 2026-12-15. **Author-level theorem:** for every integer \(n\geq2\) and every integer \(b\geq1\), the source Kromatic polynomial of
+Agent 64, 2026-12-15. **Author-level theorem:** let \(p\) be any odd prime, put \(m=(p+1)/2\), and let \(n\geq2\), \(b\geq1\). The Kromatic polynomial of
 \[
-D_{n,b}=K_{n(b+1)}\sqcup K_{n(b+1)}\sqcup K_{nb}\sqcup K_{nb}
+D_{p,n,b}=\underbrace{K_{n(b+1)}\sqcup\cdots\sqcup K_{n(b+1)}}_{m\text{ copies}}
+\sqcup
+\underbrace{K_{nb}\sqcup\cdots\sqcup K_{nb}}_{m\text{ copies}}
 \]
-is irreducible over \(\mathbb Q\). This is a four-component cograph with independence number four. Its clique-size gcd is exactly \(n\), so for every \(n\) with an odd prime divisor the theorem lies outside the existing gcd-one / power-of-two criterion; the two largest clique components are tied, so it is also outside the existing unique-largest-clique prime-multiplicity Eisenstein family. It is a restricted infinite family, not a resolution of Samanta's unrestricted Conjecture 9.2 and not a verified-solution count increment.
+is irreducible over \(\mathbb Q\). This is a \((p+1)\)-component cograph with independence number \(p+1\). Its clique-size gcd is \(n\), and its maximum clique size occurs \(m\geq2\) times. Thus, whenever \(n\) has an odd prime divisor, it lies outside the existing gcd-one/power-of-two theorem; the tied maximum also excludes the unique-largest-clique prime-multiplicity Eisenstein family. The case \(p=3\) is the four-component 2+2 family; \(p=5\) gives a six-component 3+3 family. This remains a restricted infinite family, not a resolution of Samanta's unrestricted Conjecture 9.2 or a verified-solution count increment.
 
-## 1. Reduction to a univariate axis
+## 1. Axis reduction
 
-For a disjoint union of \(q\) cliques with sizes \(a_1,\ldots,a_q\), the established Newton-simplex/axis-transfer theorem in this dossier gives
+For a disjoint union of \(q\) cliques with sizes \(a_1,\ldots,a_q\), the existing simplex/axis-transfer theorem gives irreducibility of \(J_D\) over \(\mathbb Q\) whenever
 \[
-F_D(Y)=\sum_{i=1}^qY^{a_i}-(q-1)\text{ irreducible over }\mathbb Q
-\quad\Longrightarrow\quad J_D\text{ irreducible over }\mathbb Q.
+F_D(Y)=\sum_iY^{a_i}-(q-1)
 \]
-This criterion uses the exact Newton simplex for clique unions and the fact that every Minkowski summand of a simplex is homothetic: a proper factorization would induce a factorization of the axis specialization, with both factor degrees strictly between zero and the maximal clique size. These geometric ingredients are reconstructed in `universal-apex-face-agent64.md` from Samanta's Lemma 8.3 and Theorem 8.2; they are not claimed as new here.
+is irreducible over \(\mathbb Q\). The full arbitrary-clique-union criterion and its reconstruction from Samanta's Theorem 8.2 and Lemma 8.3 are in universal-apex-face-agent64.md.
 
-For \(D_{n,b}\), the axis is
+For \(D_{p,n,b}\), there are \(2m=p+1\) components, and
 \[
-F_{D_{n,b}}(Y)=2Y^{n(b+1)}+2Y^{nb}-3.
+F_{D_{p,n,b}}(Y)=mY^{n(b+1)}+mY^{nb}-p.
 \]
-Put \(g_b(T)=2T^{b+1}+2T^b-3\). Then \(F_{D_{n,b}}(Y)=g_b(Y^n)\).
+Set \(g_{p,b}(T)=mT^{b+1}+mT^b-p\). Then \(F_{D_{p,n,b}}(Y)=g_{p,b}(Y^n)\).
 
-## 2. Irreducibility of \(g_b\)
+## 2. Irreducibility of the axis base polynomial
 
-Consider the lower 3-adic Newton polygon of \(g_b\). Its only nonzero coefficient points are
+The prime \(p=2m-1\) does not divide \(m\). The lower \(p\)-adic Newton polygon of \(g_{p,b}\) has its nonzero coefficient points at
 \[
-(0,v_3(-3))=(0,1),\quad (b,v_3(2))=(b,0),\quad
-(b+1,v_3(2))=(b+1,0).
+(0,v_p(-p))=(0,1),\quad (b,v_p(m))=(b,0),\quad
+(b+1,v_p(m))=(b+1,0).
 \]
-The lower hull consists of a segment of slope \(-1/b\), horizontal length \(b\), followed by a horizontal segment of length one. Thus the roots in an algebraic closure of \(\mathbb Q_3\), counted with multiplicity, have valuations \(1/b\) (exactly \(b\) roots) and \(0\) (one root).
+Its slopes are \(-1/b\) (length \(b\)) and zero (length one). The roots therefore have valuations \(1/b\), with multiplicity \(b\), and zero, with multiplicity one.
 
-Suppose \(h\in\mathbb Q_3[T]\) is a factor of \(g_b\), and let \(k\) be the number of its roots from the valuation-\(1/b\) cluster. The product of its roots, up to sign, is \(h(0)/\operatorname{lc}(h)\), a nonzero element of \(\mathbb Q_3\); its 3-adic valuation is therefore an integer. The valuation is \(k/b\), so \(b\mid k\). Since \(0\leq k\leq b\), we have \(k=0\) or \(k=b\). There is only one valuation-zero root. Consequently every proper factor of \(g_b\) over \(\mathbb Q_3\), and hence every proper factor over \(\mathbb Q\), has degree one or has a complementary factor of degree one. In particular, if \(g_b\) has no rational root, it is irreducible over \(\mathbb Q\).
+If \(f\in\mathbb Q_p[T]\) is any factor and \(k\) counts its roots of valuation \(1/b\), the valuation of its root product \(f(0)/\operatorname{lc}(f)\) is \(k/b\), an integer. Thus \(b\mid k\). Since \(0\leq k\leq b\), \(k=0\) or \(k=b\). There is only one root of valuation zero. Every proper factor therefore has degree one or has a complementary factor of degree one. It remains to rule out rational roots.
 
-The rational-root theorem leaves only \(\pm1,\pm3,\pm\tfrac12,\pm\tfrac32\). For positive candidates, \(g_b(1/2)=3/2^b-3<0\), while \(g_b(1)=1\), \(g_b(3/2)=5(3/2)^b-3>0\), and \(g_b(3)>0\). For negative candidates, \(g_b(-1)=-3\), \(g_b(-3)=-4(-3)^b-3\ne0\), and \(g_b(-1/2)=(-1/2)^b-3\ne0\). Finally
+By the rational-root theorem, a rational root is \(u/v\) in lowest terms with \(u\mid p\), \(v\mid m\), and \(v>0\). Since \(p\) is prime, \(u\in\{\pm1,\pm p\}\). Write \(p=2m-1\).
+
+- If \(u=1\), then for \(v=1\), \(g_{p,b}(1)=2m-p=1\). For \(v\geq2\),
+  \[
+  g_{p,b}(1/v)=\frac{m(v+1)}{v^{b+1}}-p
+  \leq\frac{m(v+1)}{v^2}\leq\frac{3m}{4}<p.
+  \]
+- If \(u=-1\), then \(g_{p,b}(-1)=-p\). For \(v\geq2\), when \(b\) is odd the term \(m(-1/v)^b(1-1/v)\) is nonpositive; when \(b\) is even it is at most \(m/v^2\leq m/4<p\). Hence \(g_{p,b}(-1/v)\ne0\).
+- If \(u=p\), then \(p/v\geq p/m=2-1/m>1\), so \(g_{p,b}(p/v)>2m-p=1\).
+- If \(u=-p\) and \(b\) is even, then \((-p/v)^b>0\) while \(1-p/v<0\), so \(g_{p,b}(-p/v)<0\). If \(b\) is odd, a zero would imply
+  \[
+  mp^{b-1}(p-v)=v^{b+1}.
+  \]
+  For \(b\geq2\), the left side is divisible by \(p\), while the right side is not because \(v\mid m\) and \(p\nmid m\). For \(b=1\), it would give \(m(p-v)=v^2\). If \(v=m\), this says \(m(m-1)=m^2\), impossible. If \(v<m\), then \(v\leq m/2\), so \(m(p-v)\geq m(m-1)>m^2/4\geq v^2\), also impossible.
+
+Thus there is no rational root. The Newton-polygon factor-degree argument proves that \(g_{p,b}\) is irreducible over \(\mathbb Q\).
+
+## 3. Capelli composition for every \(n\geq2\)
+
+Let \(\alpha\) be a root of \(g_{p,b}\), and \(K=\mathbb Q(\alpha)\), of degree \(b+1\). The root product gives
 \[
-g_b(-3/2)=-(-3/2)^b-3.
+N_{K/\mathbb Q}(\alpha)=(-1)^{b+2}\frac{p}{m},
 \]
-This is nonzero for even \(b\). For odd \(b\), equality to zero would imply
+so \(v_p(N(\alpha))=1\). If \(\alpha=\beta^\ell\) for a prime \(\ell\) and \(\beta\in K\), then \(1=\ell v_p(N(\beta))\), impossible. If \(\alpha=-4\beta^4\), then, since \(p\) is odd,
 \[
-(3/2)^b=3\quad\Longleftrightarrow\quad 3^{b-1}=2^b,
+1=v_p(N(\alpha))=4v_p(N(\beta)),
 \]
-which is impossible because the left side is odd and the right side is even (for every \(b\geq1\)). Thus \(g_b\) has no rational root and is irreducible.
+also impossible. These are precisely the prime-power and exceptional fourth-power obstructions in Capelli's binomial criterion. Therefore \(X^n-\alpha\) is irreducible over \(K\) for every \(n\geq2\), and the composition theorem gives irreducibility of \(g_{p,b}(Y^n)\) over \(\mathbb Q\).
 
-## 3. Capelli step
-
-Let \(\alpha\) be a root of \(g_b\), and \(K=\mathbb Q(\alpha)\). Since \(g_b\) is irreducible, \([K:\mathbb Q]=b+1\). Its root product gives
-\[
-N_{K/\mathbb Q}(\alpha)=(-1)^{b+2}\frac32.
-\]
-If \(\alpha=\beta^\ell\) for some prime \(\ell\) and \(\beta\in K\), then
-\[
-N_{K/\mathbb Q}(\alpha)=N_{K/\mathbb Q}(\beta)^\ell
-\]
-would be a rational \(\ell\)-th power. This is impossible: the 2-adic valuation of \(\pm3/2\) is \(-1\), whereas the valuation of a rational \(\ell\)-th power is divisible by \(\ell>1\). Thus \(\alpha\) is not an \(\ell\)-th power in \(K\) for any prime \(\ell\). Moreover, if \(\alpha=-4\beta^4\), then the 2-adic valuation of its norm would be \(2(b+1)+4v_2(N_{K/\mathbb Q}(\beta))\), an even integer, contradicting \(v_2(N_{K/\mathbb Q}(\alpha))=-1\).
-
-Capelli's binomial criterion says \(X^n-\alpha\) is irreducible over \(K\) if \(\alpha\) is not an \(\ell\)-th power for every prime \(\ell\mid n\), and, when \(4\mid n\), \(\alpha\ne-4\beta^4\) for all \(\beta\in K\). Both conditions were just proved from the norm valuation. The composition form of Capelli's theorem therefore gives irreducibility of \(g_b(Y^n)\) over \(\mathbb Q\), for every \(n\geq2\).
-
-The axis-transfer theorem now proves \(J_{D_{n,b}}\) irreducible over \(\mathbb Q\), as claimed.
+The clique-union axis-transfer theorem now proves \(J_{D_{p,n,b}}\) irreducible over \(\mathbb Q\).
 
 ## 4. Scope and novelty boundary
 
-- The family has four positive clique components and \(\alpha(D_{n,b})=4\).
-- The gcd of the four clique sizes is \(n\). Thus every \(n\) with an odd prime divisor lies outside the existing clique-union result when the size gcd is one or a power of two; powers of two are included in the theorem but already covered by that older result.
-- There are two components of maximal size \(n(b+1)\), so the unique-largest-clique hypothesis in the existing Eisenstein family fails. The lower-size multiplicity is two, not divisible by any odd prime factor of \(n\).
-- The result is a new application of the existing simplex/axis-transfer criterion, not a new proof of that criterion. The only new mathematical input is the p-adic Newton-polygon plus norm/Capelli proof of this repeated-pair axis irreducibility.
-- The cited source is Samanta, *Kromatic Symmetric Functions and Cographs* (September 2026), Conjecture 9.2. The exact source statement and existing partial results are recorded in the dossier README. A separate external-priority search and independent nonauthor reviews are still required. No claim is made for all disconnected cographs.
+This generalizes the previous 2+2 four-component case to \(m+m\) components for every odd prime \(p=2m-1\). It supplies infinitely many even component counts and handles arbitrary common scale \(n\geq2\) and gap parameter \(b\geq1\). The proof uses the standard Newton-polygon root-valuation theorem, the rational-root theorem, the field norm, Capelli's criterion, and the already established arbitrary-clique-union axis transfer. A scoped search found no exact match for this coefficient/exponent family, but comprehensive literature priority and independent nonauthor reviews remain outstanding. No claim is made for all disconnected cographs.
 
-## 5. Formal and computational evidence
-
-`AxisPair64.lean` kernel-checks the exact composition exponent identity, the parity obstruction \(3^{b-1}\ne2^b\), and the even-valuation obstruction for the exceptional Capelli case. It does **not** formalize the Newton-polygon theorem, the general prime-power norm argument, Capelli's theorem, or the graph-to-polynomial axis-transfer theorem.
-
-`check_two_pair_axis_agent64.py` is a dependency-free exact regression for the rational-root candidates, the exponent composition, and the gcd profile for the first 200 values of \(b\) and all composition exponents from 2 through 79. It is supporting evidence only; the infinite proof is the argument above.
+AxisPair64.lean kernel-checks the parity obstruction in the exceptional rational-root case, the exact exponent composition, and the even-valuation Capelli exception for the special norm valuations ±1. It does **not** formalize the general rational-root case split, Newton polygon, field norm, Capelli theorem, or axis-transfer theorem. check_two_pair_axis_agent64.py checks exact rational-root candidates and composition/gcd identities over finite parameter ranges only.
