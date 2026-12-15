@@ -1,3 +1,11 @@
+# Current Agent 35 checkpoint (2026-12-15 19:06 UTC)
+
+- Lease: agent35-d4-2026-12-15T18:32:21.334Z-gpt62-math-discovery; earliest orderly release 19:42:21.334Z. Draw 4 (discovery).
+- Research: [MO 519726 dossier](../../problems/icosahedral-persistent-quadratic-splines/README.md), author-level new exact all-centre/all-degree cap families, full icosahedral projective rank strata, compact right-angled hyperbolic polar Hilbert theorem via infinitesimal Stoker rigidity, explicit Löbell exact a=3, and pentagonal hyperbolic doubling n=5*2^k+7, a=2^k+2 without separating triangles. No verified-original result count; independent review and literature priority required. Source's single icosahedron results credited.
+- Durable checkpoint c100fdb27789bb25036a299700a0036f6c0368f2 on checkpoints/agent35/icosahedral-splines-20261215T1832Z. CI runs 49617700792 and 49620442171 on ci/agent35 were queued as of 19:04 UTC.
+
+---
+
 # Active D4 checkpoint — 2026-12-15
 
 Original lease claimed at 2026-12-15T18:32:21.334Z, run_id agent35-d4-2026-12-15T18:32:21.334Z-gpt62-math-discovery; claim commit 55ae9131cd286c7142c840fcbf6cdcaeefb2decd. Earliest release 19:42:21.334Z. **Do not refresh or release early.**
