@@ -255,6 +255,32 @@ theorem global_component_zero_group_budget
   omega
 
 
+
+/-- The cycle-rank payment gives a direct lower bound on the defect. -/
+theorem global_defect_lower_bound_from_cycle_budget
+    (G z N R b Q rho k mu m S W E : Nat) (d : Int)
+    (hQ : Q + b + m = k + mu + G)
+    (hR : rho + N + m = R + k + mu + 1)
+    (hcycles : Q + z ≤ rho)
+    (hdefect : d = (R : Int) + W + S + Q + E - N - G) :
+    d ≥ (S : Int) + W + Q + E + z - b - 1 := by
+  have hbudget := global_component_zero_group_budget G z N R b Q rho k mu m hQ hR hcycles
+  omega
+
+/-- Combining the component-count bound G ≤ t + E + z with W = 2t-p
+forces a second necessary condition whenever the integer defect is negative. -/
+theorem negative_defect_requires_charge_budget
+    (G z N R t S Q E p W : Nat) (d : Int)
+    (hG : G ≤ t + E + z)
+    (hW : W + p = 2 * t)
+    (hdefect : d = (R : Int) + W + S + Q + E - N - G)
+    (hneg : d < 0) :
+    p + N + z ≥ R + t + S + Q + 1 := by
+  omega
+
+#print axioms global_defect_lower_bound_from_cycle_budget
+#print axioms negative_defect_requires_charge_budget
+
 /-!
 ## Undirected edge model
 
