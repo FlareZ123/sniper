@@ -1,0 +1,38 @@
+name: Agent91 compact regular double Roman counterexample
+on:
+  push:
+    branches: [ci/agent91]
+    paths:
+      - '.github/workflows/agent91-compact-roman.yml'
+      - 'problems/autographforge-planar-subcubic-double-roman-total/sims/compact_roman91.py'
+      - 'problems/autographforge-planar-subcubic-double-roman-total/sims/CompactRoman91.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/autographforge-planar-subcubic-double-roman-total/sims
+      - name: Exact structural reconstruction and known upper labels
+        working-directory: problems/autographforge-planar-subcubic-double-roman-total/sims
+        run: |
+          set -euo pipefail
+          test "$(git hash-object compact_roman91.py)" = 6a9c82344f2d8b13ad903daec51744bd0d0673a2
+          python3 compact_roman91.py | tee /tmp/roman91.txt
+          grep -F '26805231a6f32f0ae12a7ae563753cfdfa5077ab8ced1a52f40be53c25631620' /tmp/roman91.txt
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel check arithmetic lemmas
+        working-directory: problems/autographforge-planar-subcubic-double-roman-total/sims
+        run: |
+          set -euo pipefail
+          test "$(git hash-object CompactRoman91.lean)" = 39a5537be6fe7e50d2bd98ea7c4f1ef212be253e
+          lean --version
+          lean --error=hasSorry -o /tmp/CompactRoman91.olean CompactRoman91.lean | tee /tmp/roman91-lean.txt
+          test "$(grep -c -E 'depends on axioms|does not depend on any axioms' /tmp/roman91-lean.txt)" = 6
+          ! grep -E 'sorryAx|_native|native_decide' /tmp/roman91-lean.txt
