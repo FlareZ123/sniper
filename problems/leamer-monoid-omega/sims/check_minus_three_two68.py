@@ -19,8 +19,8 @@ def records(p: int) -> list[int]:
     return out
 
 
-def check_residues() -> tuple[int, int]:
-    cases = positions = 0
+def check_residues() -> tuple[int, int, int]:
+    cases = positions = threshold_cases = 0
     for h in range(3, 5001):
         p = 3 * h - 1
         assert records(p) == [1, h, p], (h, records(p))
@@ -35,8 +35,12 @@ def check_residues() -> tuple[int, int]:
             else:
                 assert e == 0
             cases += 1
+        exceptional = {h - 1, 2 * h - 1, p - 1}
+        for t in range(p):
+            assert (error(p, t) >= p - 3) == (t in exceptional), (h, t)
+            threshold_cases += 1
         positions += 3
-    return cases, positions
+    return cases, positions, threshold_cases
 
 
 def check_small_monoid(p: int, a: int, g: int = 1) -> tuple[int, int]:
@@ -86,8 +90,9 @@ def check_small_monoid(p: int, a: int, g: int = 1) -> tuple[int, int]:
 
 
 if __name__ == "__main__":
-    cases, positions = check_residues()
-    print(f"PASS: {cases:,} exact residues; {positions:,} strict-record positions; h=3..5000")
+    cases, positions, threshold_cases = check_residues()
+    print(f"PASS: {cases:,} strict-record residues; {positions:,} record positions; h=3..5000")
+    print(f"PASS: {threshold_cases:,} a=1 small-deficit boundary residues")
     profiles = [
         (8, 1, 1), (8, 2, 1), (8, 1, 2), (8, 2, 2),
         (11, 1, 1), (11, 2, 1), (14, 1, 1), (17, 1, 1),
