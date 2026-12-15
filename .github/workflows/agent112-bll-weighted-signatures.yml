@@ -1,0 +1,26 @@
+name: Agent112 weighted BLL signature certificate
+on:
+  push:
+    branches: [ci/agent112]
+    paths:
+      - '.github/workflows/agent112-bll-weighted-signatures.yml'
+      - 'problems/beniamini-lavee-linial-balanced-permutations/sims/bll_weighted_signatures112.py'
+permissions:
+  contents: read
+jobs:
+  exact-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /problems/beniamini-lavee-linial-balanced-permutations/sims/bll_weighted_signatures112.py
+          sparse-checkout-cone-mode: false
+      - name: Verify source pin and exhaustive integer census
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/beniamini-lavee-linial-balanced-permutations/sims/bll_weighted_signatures112.py')" = 'ee7e9ac90a2672b7db1fa0211dd41b5dd5bff85e'
+          python3 'problems/beniamini-lavee-linial-balanced-permutations/sims/bll_weighted_signatures112.py'
