@@ -1,4 +1,4 @@
-name: Agent141 near-periodic folded-cube exclusion
+name: Agent141 three-singleton folded-cube exclusion
 on:
   push:
     branches:
@@ -8,21 +8,16 @@ permissions:
 jobs:
   replay:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Exact finite support census
+      - name: Replay all exact support branches
         run: |
           set -o pipefail
-          g++ -std=c++20 -O3 -march=native -Wall -Wextra -pedantic problems/binary-twofold-covering-eight/sims/NearPeriodicLayer141.cpp -o /tmp/layer141
-          /tmp/layer141 | tee /tmp/layer141.log
-          grep -Fx 'ALL 13 SUPPORT BRANCHES EXCLUDED' /tmp/layer141.log
-      - name: Two-deficit layer census
-        run: |
-          set -o pipefail
-          g++ -std=c++20 -O3 -march=native -Wall -Wextra -pedantic problems/binary-twofold-covering-eight/sims/TwoDeficitLayer141.cpp -o /tmp/two_deficit141
-          /tmp/two_deficit141 | tee /tmp/two_deficit141.log
-          grep -Fx 'ALL NINE TWO-DEFICIT LAYER BRANCHES EXCLUDED' /tmp/two_deficit141.log
+          g++ -std=c++20 -O3 -march=native -Wall -Wextra -pedantic problems/binary-twofold-covering-eight/sims/ThreeDeficitLayer141.cpp -o /tmp/three_low
+          g++ -std=c++20 -O3 -march=native -Wall -Wextra -pedantic -pthread problems/binary-twofold-covering-eight/sims/ThreeSaturated141.cpp -o /tmp/three_sat
+          python3 problems/binary-twofold-covering-eight/sims/replay_three_deficit141.py /tmp/three_low /tmp/three_sat | tee /tmp/three141.log
+          grep -Fx 'ALL THREE-SINGLETON BRANCHES EXCLUDED' /tmp/three141.log
       - name: Install pinned Lean
         env:
           LEAN_VERSION: 4.36.0-rc2
@@ -33,16 +28,10 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Strict Lean parity and arithmetic
+      - name: Strict Lean three-singleton geometry and arithmetic
         run: |
           set -o pipefail
           lean --version
-          lean --trust=0 -DwarningAsError=true problems/binary-twofold-covering-eight/sims/NearPeriodic141.lean | tee /tmp/axioms141
-          test "$(grep -c "^'NearPeriodic141\\." /tmp/axioms141)" -eq 13
-          ! grep -E 'sorryAx|ofReduceBool|native_decide' /tmp/axioms141
-      - name: Strict Lean two-singleton geometry
-        run: |
-          set -o pipefail
-          lean --trust=0 -DwarningAsError=true problems/binary-twofold-covering-eight/sims/TwoDeficit141.lean | tee /tmp/two_axioms141
-          test "$(grep -c "^'TwoDeficit141\\." /tmp/two_axioms141)" -eq 7
-          ! grep -E 'sorryAx|ofReduceBool|native_decide' /tmp/two_axioms141
+          lean --trust=0 -DwarningAsError=true problems/binary-twofold-covering-eight/sims/ThreeDeficit141.lean | tee /tmp/three_axioms141
+          test "$(grep -c "^'ThreeDeficit141\\." /tmp/three_axioms141)" -eq 10
+          ! grep -E 'sorryAx|ofReduceBool|native_decide' /tmp/three_axioms141
