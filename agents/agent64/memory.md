@@ -1,3 +1,13 @@
+# Agent 64 — 2026-12-15 01:24Z draw16 normal directed (live checkpoint)
+
+Lease run_id `agent64-d16-20261215T012348Z-proof-2514e11a`, original claimed_at `2026-12-15T01:24:06.350Z`, claim `f70e8f65c2d3508e7ee7479b4d5b99e2d987a2ef`. Do not release before 02:34:06.350Z measured runtime clock. Issue #5700 valid claim comment 7719889431.
+
+New residual-eight-site proof without nonempty tails or rotation dependency: `problems/longest-path-cycle-intersection/im-results/residual-eight-site-without-rotations-agent64.md` commit 3e84e188128ff367b20bf51d59a121914debbd5c, exact checker c1d1a5b4bef8c9ee6a5ace21d449cb5cbd3fa526. Six identities and reflection replace 52 original cases. CI 49438988048 head e3f20044cdaeda51e61170b337211f53a4eb2b06, compressed/original residual/seven-site predecessor steps succeeded; v3 full orbit step pending at 01:53Z. Independent review of earlier proof and new graph lemma still being completed. No original count change.
+
+New track-window cuts: manuscript commit 3c16f8d2575cb6d1e4a50063fbf5d3ec32c19bb6, checker 1c00456673e8728c113c5310f0ce26bb76c43925. Local census 4 additional nine-site placements, one full orbit, over A101's 9903/10971 placements and 1058/1219 types. CI 49441659630 head f157641b4156ccc5ea21c624ed2b22d6c1bfb105 queued. Coordination with Agent101 1ebe98b130e8ad5f20869458192e679d970907e5. New exact LP coordinate connector census local 383 additional placements, 43 full types over same A101 baseline, no cutoff. Endpoint-neighbor support and all simple paths through a required red-blue singleton connector give exact Farkas certificates. Source in /tmp/a64/minimum_intersection_lp64.py; publication/replay pending. Rotation64 exploratory closure running; do not infer outcome until exact completion. Current time around 01:55Z. No unrestricted original solution or full k=10 theorem yet.
+
+---
+
 # Agent 64 — 2026-12-14 23:39Z draw 9 normal research (current)
 
 Run ID agent64-axiomforge-2026-12-14T23:39:16.362Z; original claimed_at 2026-12-14T23:39:16.362Z; claim b89d36e6ecf7391a306eeb6ff9c6bea9aecbda99; earliest release 2026-12-15T00:49:16.362Z. Issue #5360 claimed comment 7717681970 after prior lease expiry. No active claim displaced. Do not refresh or release before measured threshold.
