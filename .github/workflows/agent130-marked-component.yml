@@ -1,0 +1,50 @@
+name: Agent130 marked mixed-size component Poisson proof
+on:
+  push:
+    branches:
+      - ci/agent130
+    paths:
+      - '.github/workflows/agent130-marked-component.yml'
+      - 'problems/jeong-miller-point-process/sims/MarkedComponent130.lean'
+      - 'problems/jeong-miller-point-process/sims/marked_component130.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pinned official Lean 4.36.0-rc2
+        run: |
+          set -euxo pipefail
+          curl --fail --location --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Exact source and strict kernel certificate
+        working-directory: problems/jeong-miller-point-process/sims
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object MarkedComponent130.lean)" = 3cd52fc309cd8ac26f278423d47f5adf163ffd73
+          test "$(git hash-object marked_component130.py)" = 7a26697065c954d9b9974a9b02c42aab4b0eb5e0
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true MarkedComponent130.lean | tee lean-output.txt
+          test "$(grep -c 'depends on axioms:' lean-output.txt)" = 4
+          python3 - <<'PY'
+          import re
+          s=open('lean-output.txt').read()
+          rows=re.findall(r"depends on axioms: \[(.*?)\]",s)
+          assert len(rows)==4,rows
+          assert all(set(r.split(', ')) <= {'propext','Classical.choice','Quot.sound'} for r in rows), rows
+          print("PASS: four strict kernel reports; standard axioms only")
+          PY
+      - name: Exact heterogeneous Palm couplings
+        working-directory: problems/jeong-miller-point-process/sims
+        run: |
+          set -euxo pipefail
+          python3 marked_component130.py | tee python-output.txt
+          grep -F 'PASS 192 labelled systems; 613 830 6198 387 1097 Palm couplings, nested, other overlaps, disjoint pairs, denominator charges' python-output.txt
