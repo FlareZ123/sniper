@@ -1,0 +1,38 @@
+name: Agent 18 independent MSTD quotient census
+on:
+  push:
+    branches:
+      - ci/agent18
+    paths:
+      - problems/nathanson-mstd-affine-infinitude/sims/ExactMSTD18.cpp
+      - problems/nathanson-mstd-affine-infinitude/sims/AffineCensus18.lean
+      - .github/workflows/agent18-mstd-census.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nathanson-mstd-affine-infinitude/sims/ExactMSTD18.cpp
+            problems/nathanson-mstd-affine-infinitude/sims/AffineCensus18.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean
+        run: |
+          curl -L --fail --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Lean strict seed, quotient branching and witness
+        run: lean --trust=0 --error=hasSorry problems/nathanson-mstd-affine-infinitude/sims/AffineCensus18.lean
+      - name: Compile independent exact integer quotient code
+        run: g++ -O3 -std=c++20 -Wall -Wextra -Werror problems/nathanson-mstd-affine-infinitude/sims/ExactMSTD18.cpp -o /tmp/census18
+      - name: Exhaust nine-point noncollinear patterns
+        run: /tmp/census18 9 2
+      - name: Exhaust ten-point noncollinear patterns
+        run: /tmp/census18 10 2
+      - name: Exhaust ten-point primitive affine classes
+        run: /tmp/census18 10 1
