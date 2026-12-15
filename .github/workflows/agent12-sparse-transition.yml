@@ -15,3 +15,5 @@ jobs:
         run: python3 problems/random-sumset-fringe-tail/sims/sparse_transition12.py
       - name: Exact fixed-size and functional diagnostics
         run: python3 problems/random-sumset-fringe-tail/sims/fixed_size_functional12.py
+      - name: Finite moment poles and coefficient identities
+        run: python3 problems/random-sumset-fringe-tail/sims/finite_moment_poles12.py
