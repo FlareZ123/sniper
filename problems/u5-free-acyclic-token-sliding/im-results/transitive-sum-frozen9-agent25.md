@@ -10,14 +10,14 @@ Let V(H)={0,1,2,3,4,5}. Its out-neighbourhoods are
 |---:|---|
 | 0 | {2} |
 | 1 | {0,2} |
-| 2 | {3,4,5} |
+| 2 | {3,4} |
 | 3 | {0,1} |
 | 4 | {0,1,3} |
 | 5 | {0,1,2,3,4} |
 
 Write B={2,3,4,5} and S={0,1,3,4,5}.
 
-1. B is transitive in the order 2,5,4,3.
+1. B is transitive in the order 5,2,4,3.
 2. B has no transitive 5-vertex extension: adjoining 0 creates 0 -> 2 -> 3 -> 0; adjoining 1 creates 1 -> 2 -> 3 -> 1.
 3. B has no outgoing rank-four token slide. Vertex 2 has no arc to either outside vertex 0 or 1. The six remaining possible slides create directed triangles:
    - 3 -> 0 creates 0 -> 2 -> 4 -> 0;
