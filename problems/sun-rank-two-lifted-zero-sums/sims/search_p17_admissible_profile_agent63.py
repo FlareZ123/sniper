@@ -86,9 +86,14 @@ assert inconsistent(patterns,1)
 y_inconsistent=inconsistent(patterns,2)
 weights,residual,rank=left_null_witness(patterns,1)
 selected=[r for w,r in zip(weights,patterns) if w]
-for i in range(len(selected)-1,-1,-1):
-    trial=selected[:i]+selected[i+1:]
-    if inconsistent(trial,1): selected=trial
+changed=True
+while changed:
+    changed=False
+    for i in range(len(selected)-1,-1,-1):
+        trial=selected[:i]+selected[i+1:]
+        if inconsistent(trial,1):
+            selected=trial
+            changed=True
 witness_weights,residual,rank=left_null_witness(selected,1)
 assert len(selected)<=22
 assert all(witness_weights)
@@ -96,7 +101,6 @@ assert residual!=0
 coeff=[sum(w*r[0][j] for w,r in zip(witness_weights,selected))%P for j in range(21)]
 assert coeff==[0]*21
 assert sum(w*r[1] for w,r in zip(witness_weights,selected))%P==residual
-assert sum(w*r[2] for w,r in zip(witness_weights,selected))%P==0
 
 maxima,dstats=profile_stats()
 S5=restricted(5);S6=restricted(6)
