@@ -32,7 +32,7 @@ Thus the first nonzero degree depends on the leaf-count vector only through the 
 **Corollaries.**
 - If every \(L_i\geq2\), then \(B=[s]\), \(\tau(B)=\lfloor s/2\rfloor\), and for \(s\geq4\) the formula gives \(s+\lfloor s/2\rfloor+1\), recovering the dense-class formula.
 - If every \(L_i=1\), then \(B=\varnothing\), so the valuation is \(s+3\).
-- More generally, each maximal run of positions with at least two leaves contributes \(\lfloor |R|/2\rfloor\) to the statistic. Isolated such positions do not increase the valuation beyond the universal \(s+3\) floor.
+- More generally, each maximal run of positions with at least two leaves contributes \(\lfloor |R|/2\rfloor\) to the statistic. Isolated such positions do not increase the valuation beyond the universal \(s+3\) floor. In particular, if \(\tau(B)\leq2\), then \(\operatorname{val}(F_4)=s+3\), so PS4 distinguishes any two such positive-leaf caterpillars with different spine lengths.
 
 ## Proof
 
