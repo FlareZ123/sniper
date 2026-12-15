@@ -100,9 +100,29 @@ T\bmod p\in\{h-1,\,2h-1,\,p-1\}.
 \]
 Indeed, multiplication by 3 is invertible modulo p=3h−1, and these three residues map respectively to p−2, p−1, and p−3, the only residues at least p−3. This pins down the exceptional residue classes that a future a=1 first-wrap/ray proof must handle; it does not by itself establish ray atomicity or any invariant correction.
 
+## Ray shortening and the a=1 height boundary
+
+The low-orientation identities used by the existing ray lemmas are also available here: β<M/2, β−δ is a nonnegative multiple of k (at least k in reverse orientation), and βW−δM=ks. Since W=M+k forward and W=M−k reverse, these identities imply s≥β:
+\[
+ks-k\beta=
+\begin{cases}
+M(\beta-\delta),&\text{forward},\\
+M(\beta-\delta)-2k\beta,&\text{reverse},
+\end{cases}
+\]
+and in reverse β−δ≥k while M−2β>0.
+
+For a≥2, δ=(ap−3)g≥(2p−3)g>pg=k, and W>δT+k>2δ+k because T≥p≥8. Thus the already-proved multi-wrap ray lemma in the plus-one ratio dossier applies without a new hypothesis. In particular, at every residue B the least infinite start is atomic at heights at least max(2,t_B+1); any factorization of length at least three containing a nonordinary tall atom shortens to two; and every ordinary sum of height at least T+2 shortens to two.
+
+For a=1, k=pg<2(p−3)g=2δ and W−δ>δT. The first-wrap survival version of the same ray argument applies. At residue zero its least infinite deficit is F_0=δT+e_0, with e_0=(-δT) mod k=g(3T mod p). Since 0≤e_0<k<2δ, the corresponding residue-zero ray atom starts at height T+1 when e_0<δ and at height T+2 when e_0≥δ. The Lean-verified boundary equivalence above therefore gives the exact threshold
+\[
+\eta=\mathbf 1_{\,T\bmod p\in\{h-1,\,2h-1,\,p-1\}},
+\]
+and ordinary sums of height at least T+2+η shorten to two by removing that ray atom and leaving a height-one remainder. The nonordinary-tail shortening also applies: any factorization of length at least three containing a nonordinary tall atom shortens to two.
+
 ## What remains open
 
-This establishes the residue spectrum, the complete ordinary tall-atom alphabet for T≥p, and a length-decreasing normalization move. It does **not** yet classify nonordinary finite atoms, prove the required global shortening/catenary bounds, construct all maximal-gap witnesses, or determine (Δ,μ,c) for this denominator class. Those are the next proof obligations. The small-deficit ray argument from the existing minus-three analysis appears adaptable because k-δ=3g, but the global invariant formulas and boundary corrections must be derived rather than inferred from the p≡1 (mod 3) case.
+This establishes the residue spectrum, the complete ordinary tall-atom alphabet for T≥p, the triple-P normalization, and ray shortening for long factorizations (with the exact a=1 residue-zero height exception). It does **not** determine the exact (Δ,μ,c) triple, prove the remaining short-height boundary shortenings, or construct all maximal-gap witnesses. Those are the next proof obligations; formulas from the p≡1 (mod 3) family must not be extrapolated without proof.
 
 ## Reproduction
 
