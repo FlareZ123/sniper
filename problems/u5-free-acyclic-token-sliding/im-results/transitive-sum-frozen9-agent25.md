@@ -33,6 +33,7 @@ Write B={2,3,4,5} and S={0,1,3,4,5}.
    - 4 -> 0 or 5 -> 0 creates 0 -> 2 -> 3 -> 0;
    - 4 -> 1 or 5 -> 1 creates 1 -> 2 -> 3 -> 1.
 4. S is transitive in the order 5,4,3,1,0. It is the unique transitive 5-set of H, so alpha(H)=5.
+5. H is order-minimal for this r=4 local pattern with alpha(H)=5: on five vertices, alpha=5 forces the whole tournament to be transitive, so every 4-set extends to size 5.
 
 ### U5-freeness of H
 

@@ -1,0 +1,16 @@
+name: Agent69 complete first two diagonal gate strips
+on:
+  push:
+    branches: [ci/agent69]
+    paths:
+      - '.github/workflows/agent69-odd-two-gates.yml'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/odd_two_gates69.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/nested-binomial-hypergraph-log-concavity/sims/odd_two_gates69.py
