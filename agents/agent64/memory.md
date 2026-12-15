@@ -442,3 +442,13 @@ Web literature check found Samanta, *Kromatic Symmetric Functions and Cographs*,
 ## Refined invariant comparison (2026-12-15T21:51:40.472Z)
 
 For an induced subset S, (i_1(G[S])=|S|) and (i_2(G[S])=\binom{|S|}{2}-e(G[S])). Thus P_G retains exactly the first two coordinates of each induced-subgraph independence polynomial and forgets (i_k) for k>=3. Samanta's multivariate stable-set-cover polynomial retains the full independence-polynomial vector and determines the KSF (Theorem 9.8). The open target is whether this two-coordinate projection remains injective on cographs. Added this exact reduction to the dossier. Next useful approach: characterize how cotree operations constrain the forgotten higher independent-set coordinates, or construct two cotrees with identical joint (|S|,e(S)) distributions.
+
+
+## Major computational extension: order 15 (2026-12-15T21:55:09.965Z)
+
+- Added optimized C++ implementation `problems/induced-subgraph-polynomial-cographs/sims/check_cographs.cpp`. It enumerates canonical alternating cotrees by multiset partitions; exact dense coefficient arrays implement union multiplication and join/complement transformation.
+- Exact census finds no repeated P_G among **1,399,068** unlabeled cographs on 15 vertices. It also checked the published counts at n=14 (437,502) and n=15 (1,399,068), matching Jones–Protti–Del-Vecchio, arXiv:1612.05827, Table 1.
+- Direct subset enumeration from the generated adjacency matrices independently verifies the polynomial recurrence for every cograph through order 8. At larger orders, the exact cotree recurrence is exhaustive by the canonical cotree enumeration. Hashes are only lookup accelerators; matching hashes trigger full coefficient comparison, and unequal arrays under a hash collision abort.
+- The previous Python order-14 attempt timed out because it retained/processed larger polynomial objects; the C++ implementation completed orders 14 and 15 within the local 300-second execution window. The earlier note saying n14 was not tested is superseded.
+- Updated the dossier and portfolio to state the order-15 finite extension. Updated CI workflow to run the Python n13 baseline plus compile/run C++ n15.
+- Next: synchronize the latest main revision to `ci/agent64`, inspect the matching Actions run and logs; pursue a structural proof or counterexample beyond order 15. The all-order question remains open; no solution count change.
