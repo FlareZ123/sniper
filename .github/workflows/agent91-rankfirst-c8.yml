@@ -1,0 +1,52 @@
+name: Agent91 C8 ranked-layer LRAT
+on:
+  push:
+    branches: [ci/agent91]
+    paths:
+      - '.github/workflows/agent91-rankfirst-c8.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/wiesner-medial-magma-matching/sims/rankfirst91.py'
+      - 'problems/wiesner-medial-magma-matching/sims/rankfirst_c8_agent91.py'
+      - 'problems/wiesner-medial-magma-matching/sims/replay_rankfirst_c8_agent91.py'
+      - 'problems/wiesner-medial-magma-matching/sims/CheckRankLRAT9.lean'
+      - 'problems/wiesner-medial-magma-matching/sims/census309_agent9.py'
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/wiesner-medial-magma-matching/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Replay disjoint exact C8 support shard
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          cd problems/wiesner-medial-magma-matching/sims/
+          test "$(git hash-object rankfirst91.py)" = 3dc8c3fb881f5b0154d385181f4943730c51968a
+          test "$(git hash-object census309_agent9.py)" = 26a01a72ef4d78b205f22b9af1583cf2fd131b76
+          test "$(git hash-object CheckRankLRAT9.lean)" = 5b35df20fdfb5d457e88c86771504c9face7e35b
+          lean --version
+          cadical --version
+          python3 census309_agent9.py > /tmp/census309.txt
+          echo '96a6eb1a617f9fc6eeadb39b31044347dc1e577acfedf81348f693d9448a3c81  /tmp/census309.txt' | sha256sum -c
+          python3 -u replay_rankfirst_c8_agent91.py /tmp/census309.txt /tmp/c8-ledger.txt --shards 36 --shard "$SHARD" --timeout 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c8-rankfirst-${{ matrix.shard }}
+          path: /tmp/c8-ledger.txt
+          if-no-files-found: warn
+          retention-days: 14
