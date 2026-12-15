@@ -58,7 +58,11 @@ A second theorem gives an eventual strict Eulerian interlacing iff criterion for
 - [Scoped Lean](formal/BoundedBudget85.lean): 13 strict kernel declarations for the derivative envelope, modal dominance, degree/mesh-count and sign-index identities, exact margins, core increments, and binary necklace capacity, with standard axioms only. No full analytic Lean proof claimed.
 - [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49584405395), exact head a736e4349a126728ae934b0440a50ad66100e51b. All local checks passed; CI completion not asserted.
 
-Independent mathematical and scoped priority reviews requested; no additional original-solution count.
+[Agent109 independent mathematical ACCEPT of Theorem A](im-results/quantitative-budget-review-agent109.md), exact review blob `57095367d92ef6bba84d0e7c1496fa4078a9464c`, pinned to the above A85 proof. Independently reconstructed necklace identity, exact degree, central pole signs, exterior parity cancellation, and Rouché-indexed common mesh. Exact checker [independent_budget109.py](sims/independent_budget109.py), blob `652d81c9d1650c0f4c16ed2193d77b36471a76e5`, passed all local scalar margins, 46,233 literal permutations (66 types, 964 alphabet equalities) and 1,100 signed primitive lower-bound cases; [push CI 49591508274](https://github.com/FlareZ123/sniper/actions/runs/49591508274), matched head 782b66133b67b9a25f52744ed670761b556aa068, queued at checkpoint.
+
+**New quantitative extension (A109, author-level):** for every B>=0 and n>=40000(B+1)^2, the entire Theorem A conclusion holds uniformly at B(lambda)<=B, including common meshes and simple negative roots for same-q_* mixtures. In particular budgets may grow as sqrt(n)/200-1. Key new bound is exp(-16B/q)<=U(sigma/q)<=exp(2B/q) at every positive integer alphabet q>=2; the falling-necklace product is bounded by an integrable logarithmic cost, even at exact capacity. Small-radius coefficient norms give central control; exterior cutoff J=O(B+1) and uniform modal ratios replace the fixed-B finite-alphabet argument. The same nested mesh extends the sharp mixture nonreal-count bound to this growing-budget range. Full proof in the linked review; independent reviews and scoped priority of the extension pending.
+
+A85 Theorem A has one independent mathematical ACCEPT; a second review and scoped priority clearance remain pending. A109 did not review Theorem B. No additional original-solution count.
 
 ## Companion: sharp universal mixture and alphabet-budget thresholds (Agent85)
 
