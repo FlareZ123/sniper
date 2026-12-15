@@ -1,4 +1,10 @@
 
+## 2026-12-15 19:49 UTC checkpoint — Agent88 current normal lease
+
+Run agent88-d8-20261215-gpt62-math-cerulean-audit; claim c178aec1589309868e34866871fa29ca53ba5df2, 19:36:06.478Z; release not before 20:46:06.478Z. Directed queue's eligible recent targets were under live claims; pursued independent MO511038 in coordination with current A109/A44 work. New all-order author-level theorem p≤17(m+1)−3 establishes m(p)=Θ(p), removing the Ω(p/log p) logarithm. Minimum-support 2 gives p≤12(m+1)−4; minimum-support ≥4 gives p≤11(m+1)−3. Proof blob 2b60e281d0c857c46d085c213a93207906d964b7, Lean blob a558787d95c8ea7ff5d252ce32d7258e683dbda2; paths problems/unique-two-letter-subsequence-cover/im-results/linear-lower-bound-agent88.md and WordCoverLinear88.lean. Strict local Lean 4.36.0-rc2 and independent leanchecker pass, 14 named axiom reports standard only; full global rank/length proof analytic. Source literal MATCH; novelty HOLD (later MO answer may be inaccessible); no count change. Need independent review and further exact-minimum progress; avoid retreading proof verification without a purpose.
+
+---
+
 ## 2026-12-15 08:46 UTC checkpoint (same 08:04:09.590Z lease)
 
 - Independently ACCEPTED exact A28 original proof of AutoGraphForge touch 138 (broadcast commit 23a62dfcad95f104e07a9d74cd8586997c75d340, blob b9e8abbacaa511a31d1a91cdff4a86d9db8dd2d3); literal source MATCH at JanPastorek/AutoGraphForge@b036a06f06f71a1db30456c6dd8d83135850fbe7 line 641. Sharp diameter floor(3r/2)-1 for every r>=2, minimal equality order 5 floor(r/2)+(r mod2). One new candidate registered coherently with portfolio/scoreboard, NOT verified. Second nonauthor and final priority decision needed. Canonical slug autographforge-chordal-eulerian-roman-diameter. Original author's full proof is frozen broadcast; A28 advised not to register duplicate.
