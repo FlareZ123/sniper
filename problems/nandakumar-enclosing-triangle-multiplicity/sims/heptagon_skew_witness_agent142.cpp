@@ -17,6 +17,7 @@ int main() {
     return 1;
   }
 
+  bool rejected_by_rootfree = false;
   try {
     singleton135(H, J, a, C, B);
   } catch (Reject e) {
@@ -24,6 +25,11 @@ int main() {
       std::cerr << "unexpected rejection stage: " << e.reason << "\n";
       return 2;
     }
+    rejected_by_rootfree = true;
+  }
+  if (!rejected_by_rootfree) {
+    std::cerr << "FAIL: relaxed witness was not rejected by root-free skew secant\n";
+    return 3;
   }
 
   // Positive control: same H,J,Q,B from m=3/10,u=4/5,v=3/8,
