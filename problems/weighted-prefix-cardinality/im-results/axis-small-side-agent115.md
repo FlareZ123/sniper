@@ -76,3 +76,13 @@ The near-window proof does not use a bound on the number of b's in a high word: 
 - [Exact literal SP/rectangle/Parikh replay](../sims/axis_small_side115.py), reusing axis_core_propagation115.py and island_pressure115.py. Local PASS: 1,980 small UD fixtures (1,425 genuinely noncanonical heads, 488 with both high-word classes); 90 large noncanonical fixtures with actual first defect; 2,070 first-type pressure checks (1,208 represented, 862 missing).
 - [Lean exact arithmetic](../sims/AxisSmallSide115.lean): five checked declarations; the four constant comparisons are axiom-free; cross-class arithmetic uses only standard axioms (propext, Classical.choice, Quot.sound). The analytic UD and rectangle arguments are not claimed fully formalized.
 - No increment to verified original open problems. Remaining: rank-one heads whose two axes both contain positive elements in the relevant residual window, mixed rank-one/rank-two low heads outside the canonical/other solved classes, and the separate optimal rank-three question. Recommend bounded successor tasks after review rather than prolonging the old scalar-obstruction or fixed-lane searches.
+
+## All-rank first-core pressure (additional lemma)
+
+For arbitrary finite upper b-rank d>=1, the rank-one head at the actual first deficit e still forces no word of A=e: the coefficient of z^e in Delta is 1 minus the number of degree-e words, and is positive by all-bias Kraft and the definition of first deficit. The same padded one-b factorization argument therefore gives a missing core a^e (j=0 if e not in S) or a^x b a^y (j=1 if e in S), regardless of higher ranks. No uniqueness of missing cores is required here.
+
+Split realized cores at gaps of at least d+1 b's. Put g=q^(d+1)/p, I=1/g and U equal to the short-island mass. The missing short core implies I-U>=p^e q^j. Relaxing all long joins gives G<=U/(1-gU), where G is total realized core mass; this is finite. Thus D=I/(1+gG)>=I-U. As before G=P_T+P_L P_R/delta by unique normalized factorization; if there is a positive-a factor, finiteness forces delta>0 (the code {b} is immediate). Rearrange to delta=g^2 D(P_L P_R+delta/g+delta P_T). With s=p-delta and P_L,P_R>=s, the parentheses are at least s^2+delta/g>=p^2 since 1/g>=6. Consequently
+```
+delta >= p^e q^(2d+2+j).
+```
+This weak but uniform rank-d first-core pressure accompanies the exact arbitrary-high-rank near-window theorem. It does NOT prove a full weighted-axis result at rank d>2: the payment/cutoff criterion used above is specifically rank two. Exact local rational replay on the same 296 arbitrary-rank fixtures after removing degree-e words passes.

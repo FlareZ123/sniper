@@ -132,6 +132,8 @@ def fermat(exe):
     assert a[:4]==(4183,29,147,Counter(A49=147)) and not a[4],a[:4]
     b=test_profile(8,3,3,257,7166,exe)
     assert b[:4]==(606430,568,10114,Counter(A49=2976,linear=7136,missing_middle=2)) and not b[4],b[:4]
+    c=test_profile(8,5,3,257,32252,exe)
+    assert c[:4]==(596441,1172,52434,Counter(A49=10580,linear=41852,missing_middle=2)) and not c[4],c[:4]
     print('FERMAT EXACT LOWER PASS',flush=True)
 
 def main():

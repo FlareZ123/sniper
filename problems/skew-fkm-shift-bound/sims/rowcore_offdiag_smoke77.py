@@ -1,5 +1,6 @@
 """Exact off-diagonal stress tests and local-flux inequality sweeps."""
 import random
+from fractions import Fraction
 from rowcorefull77 import certificate, flux
 
 
@@ -35,14 +36,30 @@ def local_flux_sweep():
     return cases, coefficients
 
 
+def top_previous_sweep():
+    cases = 0
+    for c in range(34, 101):
+        K = c - 1
+        for s in range(33, c + 1):
+            top, previous = flux(c, s, K), flux(c - 1, s, K)
+            assert top.keys() == previous.keys()
+            for S in top:
+                for x, y in zip(top[S], previous[S]):
+                    assert x <= Fraction(3 * K, 4) * y
+            cases += 1
+    return cases
+
+
 def main():
     selected = cases()
     terms = sum(certificate(r, s, b) for r, s, b in selected)
     local_cases, local_coefficients = local_flux_sweep()
+    rank_cases = top_previous_sweep()
     print(
         f"PASS {len(selected)} fixed/seeded global triples; "
         f"{terms} sparse rational terms; {4 * len(selected)} conditional-count checks; "
-        f"{local_cases} local-flux parameter cases and {local_coefficients} exact coefficients."
+        f"{local_cases} local-flux cases/{local_coefficients} exact coefficients; "
+        f"{rank_cases} top/previous comparisons."
     )
 
 
