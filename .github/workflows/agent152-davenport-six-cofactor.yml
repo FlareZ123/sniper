@@ -8,6 +8,7 @@ on:
       - problems/davenport-c6-rank5/sims/six_cofactor152.py
       - problems/davenport-c6-rank5/sims/SixCofactor152.lean
       - problems/davenport-c6-rank5/sims/quotient_322152.py
+      - problems/davenport-c6-rank5/sims/quotient_322_signature152.py
       - problems/davenport-c6-rank5/im-results/quotient-322-agent152.md
       - problems/davenport-c6-rank5/im-results/six-projection-cofactor-normal-form-agent152.md
       - .github/workflows/agent152-davenport-six-cofactor.yml
@@ -27,6 +28,8 @@ jobs:
         run: python problems/davenport-c6-rank5/sims/six_cofactor152.py
       - name: Reproduce canonical 3+2+2 quotient-only reduction
         run: python problems/davenport-c6-rank5/sims/quotient_322152.py
+      - name: Reproduce lossless signature compression of quotient-only pairs
+        run: python problems/davenport-c6-rank5/sims/quotient_322_signature152.py
       - name: Install pinned Lean with elan
         shell: bash
         run: |
