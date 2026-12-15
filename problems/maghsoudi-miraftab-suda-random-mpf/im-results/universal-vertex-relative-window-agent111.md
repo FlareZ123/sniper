@@ -15,19 +15,15 @@ Let G be a finite simple graph on n vertices, with adjacency matrix A. Exact MPF
 
 In particular any noncomplete factorable graph has at least ceil(n/2) complement edges (and the stronger n-1 bound when it has a universal vertex). The general n/2 bound is sharp for even n>=4: K_n minus a perfect matching factors as P(PA), where P is the permutation matrix of the deleted matching, PA is symmetric binary loopless, and P^2=I.
 
-**Theorem 3 (strengthened relative near-complete window).** Define the exact constant
-
-    c_even = inf { y^2/(2 log(cosh(y)-1)) : y>0, cosh(y)-1>1 }.
-
-It satisfies 1/(1/e+1/6) <= c_even < 2 (numerical minimization suggests 1.8952256; no numerical approximation is used in the proof). Put N=binom(n,2), p=1-q. For every fixed 0<c0<c_even, uniformly for 0<=q<=c0/n,
+**Theorem 3 (sharp relative near-complete window).** Put N=binom(n,2), p=1-q. For every fixed 0<c0<e, uniformly for 0<=q<=c0/n,
 
     Pr(G(n,p) is factorable) = p^N * (1_{n=1 mod 4} + o(1)).
 
-Equivalently the probability of a noncomplete factorable graph, divided by p^N, tends to zero uniformly in that interval. This strengthens the earlier sufficient constant 24/29 in the first version of this manuscript. It is not claimed that c_even is the true threshold. For even n, perfect-matching complements give a nonvanishing relative mass at nq=e and exponential growth for fixed nq>e; the remaining interval is c_even <= nq < e.
+Equivalently the probability of a noncomplete factorable graph, divided by p^N, tends to zero uniformly in that interval. The endpoint e is sharp for a statement uniform over all integer orders n: at q=e/n along even n, the relative noncomplete mass has liminf at least sqrt(2)*exp(e/2)>0; for q=c/n with fixed c>e it grows exponentially along even n. This resolves the sharp uniform relative-window question. It strengthens the earlier constants 24/29 and c_even (approximately 1.8952). It is not a claim about the full relative asymptotic at or beyond e, nor the exact finite-n original Table 1 scope.
 
-**Theorem 4 (both-irregular factors are negligible at every fixed near-complete density).** For every fixed c0>0, uniformly for 0<=q<=c0/n, the probability of a target that admits a factorization with both factors irregular is o(p^N). In particular any noncomplete factorable target with minimum complement degree bounded and maximum complement degree below n/2 must either have a regular factor or have at least floor(sqrt(n)/3) vertices with complement degree at least floor(sqrt(n)/3), for all sufficiently large n depending on the bound.
+**Theorem 4 (both-irregular factors are negligible at every fixed near-complete density).** For every fixed c0>0, uniformly for 0<=q<=c0/n, the probability of a target that admits a factorization with both factors irregular is o(p^N). In particular any noncomplete factorable target with minimum complement degree bounded and minimum target degree at least n/2 must either have a regular factor or have at least floor(sqrt(n)/3) vertices with complement degree at least floor(sqrt(n)/3), for all sufficiently large n depending on the bound.
 
-**Theorem 5 (regular factor and complement leaves).** Suppose F has no isolates and G has an a-regular factor B with a>=2. If F has a leaf whose neighbor is not a leaf, then F is the corona of an s-regular graph on h centers, each with r leaves, where r>=1, r=1 mod a, s=0 mod a, h=1 mod a, and either r>=3 or r=1,s>=2. If all leaves occur in K2 components and there is at least one other component, then a=2, n is even, and all other vertices have odd degree >=3. For every fixed c0<e, corona complements have relative mass o(1); the K2-plus-odd-degree case has relative mass o(1) throughout the window c0<c_even.
+**Theorem 5 (regular factor and complement leaves).** Suppose F has no isolates and G has an a-regular factor B with a>=2. If F has a leaf whose neighbor is not a leaf, then F is the corona of an s-regular graph on h centers, each with r leaves, where r>=1, r=1 mod a, s=0 mod a, h=1 mod a, and either r>=3 or r=1,s>=2. If all leaves occur in K2 components and there is at least one other component, then a=2, n is even, and all other vertices have odd degree >=3. For every fixed c0<e, corona complements have relative mass o(1); the K2-plus-odd-degree case also has relative mass o(1) for every fixed c0<e.
 
 ## 2. Proof of Theorem 1
 
@@ -115,62 +111,133 @@ For the corona case n=(r+1)h, choose the h centers and their r-leaf sets. The nu
 
 Here 0^0 is interpreted as 1. The prefactor can be taken polynomial in n because hs<=n^2 and the factorial estimates are applied only to n!, h!, (hs)!, and (hs/2)!. For every integer s>=1, s!>=s^(s/2), by pairing j and s+1-j whose product is >=s (the middle factor for odd s is >=sqrt(s)). If r>=3, (r+1)/r!<=1 and the bracket is <=1. If r=1 and s>=2 the bracket is <=2*2^(-s/2)<=1. Thus summing over at most n^2 integer pairs (r,s) gives Z=o(1) for every fixed c0<e.
 
-## 7. Gaussian pairing bound and the remaining regular cases
+## 7. Equitable-partition weighted enumeration
 
-For any allowed degree set D subset of positive integers, define f_D(y)=sum_{d in D} y^d/d!. For a degree sequence d_1,...,d_n of even sum 2M, the number of labelled simple graphs with those degrees is at most (2M)!/(2^M M! product_i d_i!), since each simple graph corresponds to product_i d_i! distinguishable stub pairings. A standard normal Z has E[Z^(2M)]=(2M)!/(2^M M!), as follows by integration by parts. Enlarging the sum to all positive degree sequences, using absolute moments for odd total degree and monotone convergence, yields
+We prove an elementary counting theorem that closes the gap to the sharp endpoint e. In this section x0=e/n is a weight, not an edge probability. For a class E of labelled graphs F on n vertices let W_n(E)=sum_{F in E} x0^{|E(F)|}. An equitable partition has cells S_i of sizes s_i, with every vertex in S_i having exactly d_ij F-neighbors in S_j. Thus the internal blocks are d_ii-regular, each cross block is biregular, and m_ij=s_i d_ij=s_j d_ji is its edge count. Write alpha_i=s_i/n and d_i=sum_j d_ij.
 
-    sum_{F: d_F(v) in D for all v} x^{|E(F)|}
-       <= E[f_D(sqrt(x)|Z|)^n].                            (2)
+**Lemma 6 (bounded-cell partitions).** For fixed L, all graphs F with min degree at least 2 admitting an equitable partition into at most L nonempty cells have W_n<=poly_L(n).
 
-The same inequality applies to smaller vertex sets without changing x.
+**Lemma 7 (many divisible cells).** Let E_n be the graphs F with min degree at least 2 admitting an equitable partition with every cell of size >=4, every internal degree >=1, and every nonempty cross block having both endpoint degrees >=2. Then W_n(E_n)<=exp(o(n)). If in addition each internal degree is either 1 or at least 3, then the stronger bound is
 
-**No leaves.** The permitted degrees are D={d>=2 : d=n-1 mod a}. For every a>=2 and y>=0,
+    W_n(E_n) <= rho^n exp(o(n)),    rho=2^(-1/6).          (5)
 
-    f_D(y) <= cosh(y)-1.                                    (3)
+Here the strengthened bound refers to the subclass satisfying the additional restriction, not all E_n. The little-o is uniform over all partitions, sizes, and degree matrices.
 
-For a=2 this is equality in the even class, or follows from cosh(y)-1-(sinh(y)-y)=exp(-y)-1+y>=0 in the odd class. For a>=3, keep every selected even index and replace each selected odd d>=3 by its even neighbors d-1,d+1. These sets of even indices are disjoint, because selected indices are spaced by at least 3. If t_j=y^j/j!, then t_(d-1)+t_(d+1)=t_d(d/y+y/(d+1))>=t_d for y>0 by AM-GM, since 2 sqrt(d/(d+1))>=1. All replacement indices are >=2. This proves (3) by summing disjoint contributions; y=0 is immediate.
+### Counting fixed blocks
 
-Let c_even be as in Theorem 3. Its lower bound follows from (2j+1)!>=6^j j! (induction) giving sinh(y/2)<=(y/2) exp(y^2/24), hence
+Define f(d)=d^(d/2)/d! for positive integer d, f(0)=1. Then f(d)<=1 for all d, by pairing factorial factors j and d+1-j. Also f(d)<=sqrt(3)/2<=rho for d>=3: f(3)=sqrt(3)/2, and
 
-    cosh(y)-1=2 sinh(y/2)^2 <= (y^2/2) exp(y^2/12).
-    log(cosh(y)-1) <= y^2/(2e)+y^2/12,
+    f(d+1)/f(d) = (1+1/d)^(d/2)/sqrt(d+1) <= sqrt(e/(d+1))<1
 
-using log(t)<=t/e for t>0 (the maximum of log(t)/t occurs at e). Therefore c_even>=1/(1/e+1/6). At y=2, cosh(2)-1>=2+2/3+4/45>11/4>e by the exponential series, so c_even<2<e.
+for d>=2; the comparison with rho follows from 27/64<=1/2.
 
-Choose c0<c1<c_even. For all y>0, log(cosh(y)-1)-y^2/(2c1)<0: for cosh(y)-1<=1 it is immediate, otherwise it follows from the definition of c_even. The expression tends to -infinity at both zero and infinity, so its supremum is some -eta<0. Equations (2) and (3), with the Gaussian integral E exp(t Z^2)=(1-2t)^(-1/2) for 2t<1, yield
+For an internal block of size s and degree d, the number of simple graphs is at most (sd)!/[2^(sd/2)(sd/2)!(d!)^s] when sd is even. This is the count of pairings of distinguishable stubs divided by (d!)^s, since every simple graph corresponds to exactly that many stub permutations; nonsimple pairings only enlarge the bound. The case d=0 has weight 1. The standard two-sided Stirling bounds give, with an absolute constant C,
 
-    Z <= n exp(-eta n) / sqrt(1-nx/c1) = o(1).
+    I(s,d) := weighted internal count
+      <= C(s+1) (s/n)^(sd/2) f(d)^s.                      (6)
 
-The factor n unions over all possible a, and nx<=c0/(1-c0/n) is eventually bounded away from c1. This handles all regular-factor targets with minimum F-degree at least 2.
+Indeed the pairing factorial ratio is <= C sqrt(sd+1) (sd/e)^(sd/2), with sqrt(sd+1)<=s+1. For a nonempty cross block of sizes s,t, with m edges and degrees d=m/s, d'=m/t, the count is at most m!/[(d!)^s(d'!)^t], by bijections between the two sets of distinguishable stubs. Hence
 
-**K2 components and other odd degrees.** By Theorem 5, the remaining class has a matching on a subset of k vertices (even k), and all other vertices have odd degree >=3. Write g(y)=sinh(y)-y. Summing the upper bound (2) over the possible matching subset sizes, and using a second independent standard normal W to encode the exact matching count M_k=E[W^k] for even k, gives
+    J(s,t,m) := weighted cross count
+      <= C sqrt(m) (st/n^2)^(m/2) f(d)^s f(d')^t.          (7)
 
-    Z <= E[(g(sqrt(x)|Z|)+sqrt(x)|W|)^n].
+This uses x0^m m! <= C sqrt(m)(m/n)^m and the exact identity (m/n)^m=(st/n^2)^(m/2) d^(sd/2) (d')^(td'/2). For m=0 the cross weight is 1. Invalid parity, integrality, or degree values have count zero.
 
-Indeed expansion yields the desired terms for even k, and additional nonnegative terms for odd k. The empty subset and empty remainder are allowed as an overcount. We claim the following deterministic two-variable bound, with R=sqrt(y^2+z^2):
+If the unordered multiset of cell sizes has multiplicities M_s, the number of actual partitions is n!/[product_i s_i! product_s M_s!]. Cells of equal size can be ordered canonically by their least labelled vertex; then all degree matrices refer to that order. Stirling also gives
 
-    g(y)+z <= max{ R, cosh(R)-1 }       (y,z>=0).           (4)
+    (n!/product_i s_i!) product_i alpha_i^s_i <= C sqrt(n).     (8)
 
-For 0<R<=7/4, the positive series for g gives g(y)<=(y/R)^3 g(R). Also g(R)/R <= (R^2/6)/(1-R^2/20)<=2/3: successive terms after the first have ratio <=R^2/20, and the rational inequality holds at R=7/4. Put t=z/R. Then
+We may sum over all admissible partitions even when a graph admits multiple partitions, which is an upper bound.
 
-    g(y) <= (2/3)R(1-t^2)^(3/2) <= R(1-t).
+### Proof of Lemma 6
 
-For the last inequality, t=1 is immediate; otherwise square after dividing by 1-t and use (1-t)(1+t)^3<=27/16, by AM-GM on 1-t and three copies of (1+t)/3. For R>=7/4, instead g(y)<=(y/R)^2 g(R). Completing the square gives
+For a fixed size and degree matrix with k<=L cells, multiply (6), (7) and the partition count, using (8). All prefactors are polynomial in n with degree bounded in terms of L; all f factors are <=1. The remaining alpha powers are
 
-    g(y)+z <= g(R)+ R^2/(4g(R)).
-    R^2/(4g(R)) <= 3/[2R(1+R^2/20)] <= 3/4 <= R-1,
+    product_i alpha_i^[s_i(d_i/2-1)] <= 1
 
-using g(R)>=R^3/6+R^5/120 and the rational inequality at R=7/4. Therefore g(y)+z<=sinh(R)-1<=cosh(R)-1. The zero case is immediate, proving (4).
+because min degree>=2. There are polynomially many size vectors and degree matrices (at most n^L and n^(L^2) respectively for fixed k). Summing establishes the lemma. This argument includes cells with internal degree 0 and arbitrary nonempty cross degrees.
 
-Because c1<c_even<e, log R-R^2/(2c1) also has strictly negative supremum (log R<=R^2/(2e) and the function tends to -infinity at both ends). Taking the smaller of the two uniform positive gaps, (4) and independence give
+### Proof of Lemma 7
 
-    Z <= exp(-eta' n) E exp(nx(Z^2+W^2)/(2c1))
-      = exp(-eta' n)/(1-nx/c1)=o(1).
+We must not assume a bounded number of cells. Divide each internal weight by alpha_i^s_i, reserving those powers for (8). A cell with d_ii>=2 has normalized weight <=C(s_i+1); a cell with d_ii=1 has an extra penalty alpha_i^(-s_i/2). Call the latter cells low. Every low cell must have a nonempty cross block, because total degree>=2. In (7) allocate the power (alpha_i alpha_j)^(m_ij/4) to absorb these penalties. This is sufficient simultaneously at both endpoints: each incident nonempty cross block has m_ij>=2 max(s_i,s_j), so
 
-This completes the proof of Theorems 3 and 5, together with the preceding both-irregular and regular-factor cases. At q=0 the complete-graph classification gives the exact answer. The argument is uniform, uses no independence assumption on degrees, and is analytic beyond the cited Lean structural lemmas.
+    alpha_i^(-s_i/2) product_{j: m_ij>0} alpha_i^(m_ij/4) <= 1
 
-**Sharpness barrier.** For even n the complements that are exactly perfect matchings are factorable: take B=P and C=PA. Their relative weight is M_n x^(n/2), which stays bounded away from zero at q=e/n+O(1/n^2) (for q=e/n exactly, the limit is sqrt(2) exp(e/2)); for fixed nq>e it grows exponentially. Thus a uniform relative window cannot extend past e. The exact threshold below e, especially the minimum-degree>=2 regular-factor class, remains open.
+for each low i. At high cells the allocated power is at most 1. Thus all penalties disappear, and a cross block retains power (alpha_i alpha_j)^(m_ij/4).
 
-## 8. Priority and next obligations
+For the strengthened version, each high cell has d_ii>=3 and contributes f(d_ii)^s_i<=rho^s_i. Of the retained cross power allocate (alpha_i alpha_j)^(m_ij/12). Since alpha_i+alpha_j<=1, their product<=1/4, and m_ij>=s_i+s_j,
 
-Maghsoudi–Miraftab–Suda, arXiv:2312.08615, Table 1 leaves random graph MPF broad; Elahimanesh arXiv:2612.17585v1 (10 Dec 2026) proves fixed-p nonfactorability with high probability. A134's [phase diagram](../all-density-phase-diagram.md) proves uniform additive error, not this relative theorem. The factor-degree transport is prior (Prasad et al.); complete graphs and matching-factor facts are prior. Searches for regular graph factors and universal target vertices did not reveal the block divisibility obstruction or relative bound. This is a scoped search, not an exhaustive priority decision. Request independent review of the finite graph and relative probabilistic theorems; no new original count. Further target: prove or disprove the optimal endpoint e by sharpening the minimum-degree>=2 regular-factor class; the exact finite-n original scope remains unresolved. The strengthened relative theorem and leaf classification await independent nonauthor review.
+    (alpha_i alpha_j)^(m_ij/12) <= 2^(-m_ij/6) <= rho^(s_i+s_j).
+
+Every low cell is incident to at least one such cross block, so these factors supply at least rho^s_i for each low cell (additional factors can be discarded). The overall factor is rho^n. In either version we may retain just (alpha_i alpha_j)^(m_ij/6) for summation: in the first version dropping m_ij/12 only enlarges the bound.
+
+For each actual size multiset, after the above absorption every valid degree matrix has normalized weight at most the product of C(s_i+1), the optional rho^n, and the residual cross terms C sqrt(m)(st/n^2)^(m/6). We may now sum independently over internal degrees and cross edge counts, enlarging the valid domain. The sum for a pair of sizes s,t is at most
+
+    T(s,t)=1+sum_{m=2 max(s,t)}^{st} C sqrt(m) (st/n^2)^(m/6).
+
+Uniformly for all s,t>=4 with s+t<=n, T(s,t)-1=o(n^-2). To see this, if max(s,t)>=20 log n, use st/n^2<=1/4, at most n^2 terms, and sqrt(m)<=n to bound by C n^3 4^(-max(s,t)/3)=o(n^-2). Otherwise st=O(log^2 n), m>=8, and there are O(log^2 n) terms of prefactor O(log n), giving O((log n)^(17/3) n^(-8/3))=o(n^-2). Since there are fewer than n^2 pairs, the product of all T's is exp(o(1)), uniformly. There are at most s_i choices of internal degree at each cell, so the remaining per-cell factor is w_s=C s(s+1).
+
+It remains to sum over the unordered size multisets, with the multiplicity denominators in (8). This gives at most C sqrt(n) exp(o(1)) times the optional rho^n times
+
+    sum_{(M_s): sum s M_s=n} product_s w_s^(M_s)/M_s!.
+
+This last sum is exp(o(n)). For any fixed epsilon>0, choose S so log(w_s)<=epsilon s for s>=S. The large-size product is <=exp(epsilon n) after dropping denominators. For s<S, each factor w_s^(M_s)/M_s!<=exp(w_s), so their product is a constant depending only on S. The number of integer partitions of n is exp(o(n)) (for example, split the part sizes at sqrt(n): small-size multiplicities and the list of large sizes each have at most (n+1)^(sqrt(n)+1) possibilities). Since epsilon is arbitrary the claimed subexponential bound follows. This proves both versions of Lemma 7. In particular no bounded-cell, bounded-degree, or independence assumption is hidden in the argument.
+
+## 8. Applying the enumeration to regular-factor complements
+
+Fix c0<e and choose c0<c1<e. For sufficiently large n and all q<=c0/n, x=q/(1-q)<=c1/n. A family with W_n<=exp(o(n)) and at least n/2 edges in every member consequently has relative mass
+
+    Z <= (c1/e)^(n/2) W_n = o(1).                         (9)
+
+We already disposed of both-irregular factors (Section 4), 1-regular factors, and corona complements (Section 6). A noncomplete target with a regular factor has no universal vertex, by Theorem 1, so its F has no isolates. Factor degree a=0 makes the target empty and is negligible by the high-edge-count tail below. We henceforth take a>=2.
+
+### Minimum complement degree at least two
+
+Use the partition into B-components from Section 5. Call a component exceptional when its size is not divisible by a. For any B-closed component S, equation (1) shows:
+* if S is exceptional, every outside vertex has a positive F-neighbor count into S;
+* if |S| is divisible by a, every internal F-degree is at least a-1, and every positive outside F-neighbor count into S is at least a.
+
+The second assertion follows since 1+d_F(v,S) (inside) or d_F(v,S) (outside) is divisible by a. These statements, together with the equitability itself, are checked directly from the actual adjacency product in [MPFRegular111.lean](../sims/MPFRegular111.lean), blob 5bd33ea1dd61175d21e9823db67e8c4525522cac. The six printed theorem axiom sets are [propext, Quot.sound], local strict Lean 4.36.0-rc2 compilation and kernel replay passed. The equitability proof is a finite-sum energy equality forcing equal values along every B-edge, so no connectivity axiom is assumed.
+
+First restrict to m_F<=K n for a fixed sufficiently large K. The relative mass of larger edge counts is exponentially small, by the binomial tail sum with x<=c1/n (same calculation as Section 4 with k=ceil(Kn)). Also discard graphs having any nonempty set S of size <=epsilon n such that every vertex outside S has an F-neighbor in S. For each size s this requires at least n-s distinct cross edges. Under G(n,q), the union bound gives, for fixed small epsilon with e c0 epsilon<1,
+
+    Pr(exists such S) <= sum_{1<=s<=epsilon n} binom(n,s) binom(s(n-s),n-s) q^(n-s)
+                     <= 2^n (e c0 epsilon)^[(1-epsilon)n].
+
+Since p^N>=exp(-O(n)) uniformly, choose epsilon>0 sufficiently small depending only on c0 to make this relative mass exponentially small. In all remaining graphs every exceptional B-component is of size >epsilon n.
+
+If there is any exceptional component E, its size exceeds epsilon n and there are at most 1/epsilon exceptional components in total. Every divisible-size component S has edges to E (since vertices outside E must meet E); by equitability every vertex of E has the same positive F-neighbor count into S, which is divisible by a and hence >=a>=2. Therefore E has at least 2 epsilon n cross edges to each such S. Since m_F<=K n, there are at most K/(2 epsilon) divisible components. The total number of cells is bounded by a constant depending only on c0 and K. Lemma 6 and (9) now show negligible relative mass.
+
+If there is no exceptional component, all sizes are divisible by a and at least a+1 (a simple a-regular B-component needs at least a+1 vertices), hence at least 2a>=4. Internal F-degrees are >=a-1>=1, and every nonempty cross block has both endpoint degrees >=a>=2. Thus Lemma 7 and (9) apply, with no restriction on the number of cells or degree a. This handles every regular-factor complement of min degree>=2.
+
+### K2 components and an odd-degree remainder
+
+The only remaining possibility after Section 5 is a nonempty matching portion L (all degree-1 vertices, forming K2 components), and a nonempty remainder R of odd degrees >=3, with a=2. Both sets are B-closed, and there are no F-edges between them. No B-component can be exceptional: such a component would lie entirely in one of L,R, but would require every vertex of the other to have an F-neighbor in it. Thus all B-components have even size >=4; on R the induced partition has positive odd internal degrees and every nonempty cross block has endpoint degrees >=2. This is exactly the strengthened subclass of Lemma 7.
+
+Write k=|L|, h=|R|, alpha=k/n, beta=h/n=1-alpha. For h>0, the weighted count on R at weight e/n is at most beta^(3h/2) times its count at weight e/h, since every graph on R has at least 3h/2 edges. By Lemma 7 this is at most beta^(3h/2) rho^h exp(o(h)). Uniformly in h<=n the last error factor is exp(o(n)): any bounded h contributes a bounded constant and the error divided by h tends to zero as h tends to infinity.
+
+There are binom(n,k) choices of L and M_k=k!/[2^(k/2)(k/2)!] matchings on it for even k. The entropy bound binom(n,k)<=alpha^(-k) beta^(-h) follows by bounding a single term of the binomial distribution of parameter alpha. Stirling gives M_k (e/n)^(k/2)<=poly(n) alpha^(k/2). Thus, for fixed k,h, the entire weight at e/n is bounded by poly(n) exp(o(n)) times
+
+    exp(n[-(alpha/2) log(alpha)+(beta/2) log(beta)+beta log(rho)]).    (10)
+
+The bracket is nonpositive for all alpha in [0,1]. Here is a purely analytic rational-margin proof (so no numerical maximization is needed). For 0<alpha<1,
+
+    -(alpha/beta) log(alpha) + log(beta)
+       <= sqrt(alpha) - alpha - alpha^2/2.
+
+Indeed -log(alpha)<=(1-alpha)/sqrt(alpha), by writing alpha=exp(-2t) and using sinh(t)>=t, and log(1-alpha)<=-alpha-alpha^2/2. Put u=sqrt(alpha). From u^4>=4v^3 u-3v^4 for v=2/5 (factor the difference as (u-v)^2(u^2+2uv+3v^2)), completing the square yields
+
+    u-u^2-u^4/2 <= (1-2v^3)^2/4+3v^4/2
+                = 14281/62500 < 56/243 < (log 2)/3.
+
+The final bound is from the positive series log 2=2(1/3+1/(3*3^3)+...), whose first two terms sum to 56/81. Since log(rho)=-(log 2)/6, (10)'s bracket is indeed negative for interior alpha. The endpoints follow by continuity, with 0 log 0 interpreted as zero. Summing over at most n+1 choices of k gives W_n<=exp(o(n)). All these graphs have at least n/2 edges, hence (9) applies. This completes the last remaining case.
+
+## 9. Conclusion and sharpness
+
+For any fixed c0<e, uniformly for q<=c0/n, the combined relative mass Z of all nonempty factorable complements is o(1). The empty complement is the complete graph, factorable exactly when n=1 mod 4 (including n=1), by the known complete-graph classification in the source literature. Thus Theorem 3 follows. All the partition-counting and asymptotic steps above are handwritten, not claimed kernel-verified; the three finite-matrix Lean modules check the structural premises without added axioms. The earlier, weaker Gaussian-pairing proof is retained in the immutable [1.8952-window version](https://github.com/FlareZ123/sniper/blob/275464dbe2d7188c29ce69db63c6392b27bd76a1/problems/maghsoudi-miraftab-suda-random-mpf/im-results/universal-vertex-relative-window-agent111.md).
+
+For even n every complement that is exactly a perfect matching P is factorable, with B=P and C=PA. Its relative weight, summed over all matchings, is M_n x^(n/2). At q=e/n, Stirling gives M_n~sqrt(2)(n/e)^(n/2) and (nx/e)^(n/2)=(1-e/n)^(-n/2) -> exp(e/2). Thus the ratio is asymptotic to sqrt(2) exp(e/2); for q=c/n, c>e fixed, it grows exponentially. This proves that e is the sharp endpoint for the uniform relative-window assertion, not just a sufficient constant. It does not settle the precise critical relative asymptotic or the question along individual odd congruence classes.
+
+## 10. Priority and next obligations
+
+Maghsoudi–Miraftab–Suda, arXiv:2312.08615, Table 1 leaves random graph MPF broad; Elahimanesh arXiv:2612.17585v1 (10 Dec 2026) proves fixed-p nonfactorability with high probability. A134's [phase diagram](../all-density-phase-diagram.md) proves uniform additive error, not this relative theorem. The factor-degree transport is prior (Prasad et al.); complete graphs and matching-factor facts are prior. Searches for regular graph factors and universal target vertices did not reveal the block divisibility obstruction or relative bound. This is a scoped search, not an exhaustive priority decision. Request independent review of the finite graph and relative probabilistic theorems; no new original count. The sharp uniform relative endpoint e is now proved. Next targets are independent nonauthor review of the counting argument and scoped novelty, the precise critical ratio at q=e/n, individual congruence-class thresholds, and the exact finite-n original scope, which remains unresolved. Do not increment the original problem count solely for this companion.
