@@ -133,4 +133,66 @@ theorem exceptional_s_eq_c_left_patch_budget (c : Nat) (hc : 33 <= c) :
   rw [← hsplit] at hsum
   simpa [A,M,K,Nat.pow_succ,Nat.pow_zero,Nat.mul_assoc,Nat.mul_add,Nat.add_mul,Nat.mul_comm,Nat.mul_left_comm,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using hsum
 
+/-- Cross-multiplied budget at the right exceptional patch (k=K-1). -/
+theorem exceptional_s_eq_c_right_patch_budget (K : Nat) (hK : 32 <= K) :
+    2*(K*K+K-2)*(K*K-K+4) + (K-1)*(K-1)*(K*K*K*(K-1))
+      <= (K*K*K*(K-1))*(K*K-K+4) := by
+  let x := K-2
+  let Du := K*K*K*(K-1)
+  let Mv := K*K-K+4
+  let un := 2*(K*K+K-2)
+  let vn := (K-1)*(K-1)
+  have hx : K=x+2 := by dsimp [x]; omega
+  have hK1 : 1 <= K := by omega
+  have hKsq : K <= K*K := by
+    calc
+      K = K*1 := by omega
+      _ <= K*K := Nat.mul_le_mul_left K hK1
+  have hsumK : K*K+K <= K*K+K*K := Nat.add_le_add_left hKsq _
+  have hU' : K*K+K-2 <= K*K+K*K := Nat.le_trans (Nat.sub_le _ _) hsumK
+  have hU : un <= 4*K*K := by
+    dsimp [un]
+    have h := Nat.mul_le_mul_left 2 hU'
+    calc
+      2*(K*K+K-2) <= 2*(K*K+K*K) := h
+      _ = 2*(K*K)+2*(K*K) := by rw [Nat.mul_add]
+      _ = 4*K*K := by grind
+  have hKsub : K-1=x+1 := by omega
+  have hMv : Mv=x*x+3*x+6 := by
+    dsimp [Mv]
+    rw [hx]
+    grind
+  have hxx : 4 <= x*x := by
+    have h := Nat.mul_le_mul (show 2 <= x by omega) (show 2 <= x by omega)
+    simpa using h
+  have hterm : 16 <= 4*(x*x) := Nat.mul_le_mul_left 4 hxx
+  have hpoly : 14 <= x*x*x+4*x*x+5*x := by omega
+  have hfactor : 4*(x*x+3*x+6)+(x*x*x+4*x*x+5*x)
+      = (x+2)*(x+1)*(x+5)+14 := by grind
+  have hbaseX : 4*(x*x+3*x+6) <= (x+2)*(x+1)*(x+5) := by
+    have htmp : 4*(x*x+3*x+6)+14 <= 4*(x*x+3*x+6)+(x*x*x+4*x*x+5*x) := Nat.add_le_add_left hpoly _
+    rw [hfactor] at htmp
+    omega
+  have hbase : 4*Mv <= K*(K-1)*(K+3) := by
+    calc
+      4*Mv = 4*(x*x+3*x+6) := by rw [hMv]
+      _ <= (x+2)*(x+1)*(x+5) := hbaseX
+      _ = K*(K-1)*(K+3) := by rw [hx]; grind
+  have hbase' : un*Mv <= Du*(K+3) := by
+    calc
+      un*Mv <= (4*K*K)*Mv := Nat.mul_le_mul_right Mv hU
+      _ <= Du*(K+3) := by
+        have h := Nat.mul_le_mul_left (K*K) hbase
+        dsimp [Du]
+        simpa [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm] using h
+  have hsplit : Mv=vn+(K+3) := by
+    dsimp [Mv,vn]
+    rw [hKsub]
+    grind
+  have hfinal : un*Mv+vn*Du <= Du*Mv := by
+    calc
+      un*Mv+vn*Du <= Du*(K+3)+vn*Du := Nat.add_le_add_right hbase' _
+      _ = Du*Mv := by rw [hsplit]; grind
+  simpa [Du,Mv,un,vn,Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm] using hfinal
+
 end RowCoreFluxAgent77
