@@ -62,6 +62,19 @@ U-1=(x+1)(x+4),\qquad U+1=(x+2)(x+3),
 \]
 and the same holds for \(V\). There are at most four points at infinity, since they satisfy \(X^4+Y^4=0\). Thus at most 20 rational points are trivial or at infinity. At \(p=71\), \(p+1-6\sqrt p>20\), and this lower bound increases for all larger p. Therefore every \(p\ge71\) has a nontrivial affine point, so is not locally rigid. This proves the classification. \(\square\)
 
+## Index residues forced on levels divisible by 1001
+
+For every prime \(p>4\),
+\[
+B(n)=\binom{n+4}{4}=\frac{(n+1)(n+2)(n+3)(n+4)}{24},
+\]
+and \(24\) is invertible modulo \(p\). Hence
+\[
+p\mid B(n)\quad\Longleftrightarrow\quad
+n\equiv-1,-2,-3,-4\pmod p.
+\]
+If \(1001\mid D\), the local rigidity theorem forces \(B(a),B(b)\) to be divisible by each of 7, 11, and 13. Thus every index in every admissible representation lies in one of exactly \(4^3=64\) residue classes modulo 1001, namely the CRT combinations of \(\{-1,-2,-3,-4\}\) at each prime. The C++ finite census exploits this necessary condition directly by filtering \(1001\mid B(n)\).
+
 ## Higher prime powers add no further local rigidity
 
 For each \(p\in\{5,7,11,13\}\), the map
