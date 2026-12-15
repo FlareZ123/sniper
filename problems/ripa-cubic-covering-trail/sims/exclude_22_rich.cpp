@@ -54,11 +54,20 @@ U cov[23],crossed[23][23];int delta[23],trace[23];
 long long nodes=0,depth[23]={},reachprune=0;
 vector<int> seen,queuev,distv;int stamp=0;chrono::steady_clock::time_point t0;
 bool reach(int k,int e){
+ int active[22],budget[22],na=0;
+ for(int c=1;c<=k;c++){
+  int b=delta[c]+3-pc(crossed[k][c]);
+  if(b<0)return false;
+  if(b<4){active[na]=c;budget[na++]=b;}
+ }
  U potential=cov[k];stamp++;queuev={e};distv={0};seen[e]=stamp;
  for(size_t i=0;i<queuev.size();i++){
   if(distv[i]==22-k)continue;
   for(int j:adj[queuev[i]])if(seen[j]!=stamp){
-   seen[j]=stamp;potential|=es[j].mask;
+   U m=es[j].mask;bool ok=true;
+   for(int z=0;z<na;z++)if(pc(m&cov[active[z]])>budget[z]){ok=false;break;}
+   if(!ok)continue;
+   seen[j]=stamp;potential|=m;
    if(potential==~0ULL)return true;
    queuev.push_back(j);distv.push_back(distv[i]+1);
   }
