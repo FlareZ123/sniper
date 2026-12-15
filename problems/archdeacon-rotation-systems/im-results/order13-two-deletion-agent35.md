@@ -32,6 +32,20 @@ a contradiction. Hence **at least two distinct 12-vertex deletions have (p\ge340
 
 The arithmetic implication, including the exact strict inequality, is kernel-checked in [`Archdeacon13Threshold.lean`](../sims/Archdeacon13Threshold.lean). It formalizes the numerical cut only; it does not formalize the deletion identity, rotation-system encoding, or gluing enumeration.
 
+## Boundary structure at the target value
+
+The deletion sum also isolates the only two-parent boundary distribution. If \(p(R)=491\) and exactly two of the thirteen 12-point deletions have \(p\ge340\), then
+\[
+4419=\sum_v p(R-v)\le2\cdot345+11\cdot339=4419,
+\]
+so equality is forced: the two high deletions have \(p=345\), and the other eleven have \(p=339\). If \(p(R)\ge492\), at least three 12-point deletions must have \(p\ge340\).
+
+A 12-system with \(p=345\) has twelve 11-point deletions whose counts sum to \(8\cdot345=12\cdot230\). Since each is at most 230, all twelve are exactly 230. Consequently, in the exceptional \(p(R)=491\) case with exactly two high 12-deletions, their union exposes 23 distinct 11-subsets with \(p=230\) (the common core plus the 22 one-special-vertex deletions). Each of the other eleven 12-deletions has its ten remaining 11-subsets summing to
+\[
+8\cdot339-2\cdot230=2252,
+\]
+and the 55 remaining 11-subsets sum to \(11\cdot2252/2=12386\). These constraints give a smaller boundary-case target if the full high-family search produces candidates. Their arithmetic is kernel-checked in [\`Archdeacon13Boundary.lean\`](../sims/Archdeacon13Boundary.lean); the combinatorial deletion identities remain mathematical premises.
+
 ## Complete high-family chain
 
 The existing exact grouped gluing engine in [`ArchdeaconOdd24.cpp`](../sims/ArchdeaconOdd24.cpp) builds all high families recursively. For each order (m), it keeps systems with (p\ge q_m). The previous-order cap (M_{m-1}) and parent cut (k_{m-1}) satisfy
