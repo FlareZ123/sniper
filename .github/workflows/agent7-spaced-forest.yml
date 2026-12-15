@@ -1,0 +1,16 @@
+name: Agent7 spaced forest parity construction
+on:
+  push:
+    branches: [ci/agent7]
+    paths:
+      - 'problems/cubic-induced-cycle-half-bound/sims/spaced_forest_agent7.py'
+      - '.github/workflows/agent7-spaced-forest.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/cubic-induced-cycle-half-bound/sims/spaced_forest_agent7.py
