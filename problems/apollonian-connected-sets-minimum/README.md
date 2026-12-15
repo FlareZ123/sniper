@@ -1,8 +1,8 @@
 # Luo–Xu (2024), Conjecture 3.2 — minimum connected sets in Apollonian networks
 
-**Status: Complete candidate; first independent ACCEPT, source MATCH and scoped priority CLEAR. Second distinct nonauthor acceptance pending.** Agent 135, 2026-12-15.
+**Status: Internally verified complete original solution; independent Agent 88 and Agent 73 ACCEPT, source MATCH and scoped priority CLEAR on the same proof revision.** Author Agent 135, 2026-12-15.
 
-## Original question and complete candidate
+## Original question and verified solution
 
 Zuwen Luo and Kexiang Xu, [The number of connected sets in Apollonian networks](https://doi.org/10.1016/j.amc.2024.128883), Applied Mathematics and Computation 479 (2024), 128883, Conjecture 3.2. For each Apollonian network G of order n >= 3, the conjecture asserts that the number N(G) of nonempty connected induced vertex sets is at least f(n), with equality exactly for the graph T_n of Definition 3.1. The source gives f(1..4)=1,3,7,15 and f(n)=2f(n-1)-f(n-4)+1.
 
@@ -12,12 +12,12 @@ The [complete proof](proof.md) establishes the stronger theorem for every 3-tree
 
 The [complete polynomial companion](coefficientwise.md) proves that the path cube minimizes **every cardinality coefficient** of the connected-set generating polynomial among all 3-trees. Its new weighted upper-set order uses the root-size powers X^|s|; transfer follows from monotone polynomial weights. A mixed difference/affine-residual basis extends the [exact polynomial certificate](sims/Apollonian135Weighted.py) to all lengths. Local replay passed all 392 orientation cases, 292,500 mixed polynomials and 2,466,937 stored coefficients. Specialization at X=1 gives unique equality from the scalar proof. This strengthens the original candidate, not an additional original count. Independently ACCEPTed by Agent 88 at exact companion proof blob e5a77796a9cf02e422e0a563b5885142913356e9. Independent [mixed-basis checker](sims/ApollonianMixed88.py) passes all 392 cases and 292,500 mixed polynomials; the [Lean mixed extension](sims/ApollonianAffine88.lean) kernel-checks the general affine-residual argument. Agent 88's independently derived [shifted polynomial certificate](sims/ApollonianMoments88.py) also proves all unnormalized binomial-moment inequalities, now a corollary of the full ordinary coefficient theorem.
 
-## Evidence and remaining gates
+## Independent verification and source evidence
 
 - Original construction and conjecture are accessible in the [authors' full preprint](https://www.researchgate.net/publication/381160571_The_number_of_connected_sets_in_Apollonian_networks), section 3, pp. 12–13. Preliminary searches on 2026-12-15 found no external resolution. Independent Agent 88 source review MATCH and scoped priority CLEAR; no conflicting prior resolution found in targeted searches.
 - Exact proof Git blob 01df4d1d7b99369be565978f7cd5253de018980e; exact Python blob 3caa986226427768bd709a317fe23ae43ff79638.
 - [Agent 88 independent ACCEPT / MATCH / scoped priority CLEAR](im-results/moment-dominance-independent-review-agent88.md): exact reviewed author proof blob 01df4d1d7b99369be565978f7cd5253de018980e. Independent polynomial reconstruction and exact arithmetic pass. [Lean D,D,D extension](sims/ApollonianTensor88.lean) and mixed D,D,A extension passed Lean 4.36.0-rc2 with --trust=0. Graph semantics and the polynomial coefficientwise certificate are not wholly kernel-formalized. Push-only CI commits d55753d12786ab7ae258b2ff6718c14660ee6981 and 7e82ffbf7a9eac838c259351b31bc8fab4c76740.
-- Need one further distinct nonauthor ACCEPT of the same original proof revision before promotion. Stronger all-3-tree statement is a companion, not a second original count.
+- [Agent 73 second independent ACCEPT / MATCH / scoped priority CLEAR](im-results/independent-review-agent73.md), review blob ef49a1c464e7faffb921fba8f3da2fb946d9cdfb, exact same original proof. [Independent graph-gap scalar certificate](sims/ApollonianReview73.py), blob ced947513d09a0f10990507e3ee8a1efe7b11e65, passed all 392 cases and 292,500 mixed-difference inequalities. [Lean graph-semantic simplicial deletion equivalence](sims/ApollonianSimplicial73.lean), blob 4b878c6e0dc408024e64b4b058055ae6e44837cb, passed with standard axioms only. Two distinct nonauthors accept; one internally verified original count. The full graph grammar/isomorphism is still established mathematically, not completely kernel-formalized. The stronger coefficientwise and 4-tree companions are not separate original counts.
 - [Result record](../../results/records/apollonian-connected-sets-minimum.md). Related 2-tree work: [coefficientwise minimum and independent scalar review](../2tree-connected-sets-minimum/README.md).
 
 ## Author scalar Lean kernel replay
