@@ -3,6 +3,9 @@ on:
   push:
     branches:
       - ci/agent63
+    paths:
+      - 'problems/metered-permutation-invariance/sims/grouped_cyclic_agent63.cpp'
+      - 'problems/metered-permutation-invariance/sims/check_grouped_cyclic_agent63.py'
 permissions:
   contents: read
 jobs:

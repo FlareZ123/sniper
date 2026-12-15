@@ -1,0 +1,62 @@
+name: Agent 63 n18 spatial-product certificate
+on:
+  push:
+    branches:
+      - ci/agent63
+    paths:
+      - '.github/workflows/agent63-metered-n18-product.yml'
+      - 'problems/metered-permutation-invariance/sims/product_gate_agent63.py'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd problems/metered-permutation-invariance/sims/
+          test "$(git hash-object parking_product13-code.tar.gz)" = 1caf60e561933f6e354370bad293ef4628096e83
+          test "$(git hash-object prefix_product68.cpp)" = c11bec561921ca31f0629d1e63ccd7fcd43ae044
+          tar xzf parking_product13-code.tar.gz
+          g++ -O3 -march=native -fopenmp prefix_product68.cpp -o /tmp/prefix68
+          /tmp/prefix68 7 4 3 3 2 3 2 4 0 2 -
+          /tmp/prefix68 7 5 3 3 2 3 2 4 1 2 -
+  board:
+    needs: oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - side: lower
+            args: "18 10 9 5 3 5 3 60 0 4 -"
+          - side: upper
+            args: "18 11 9 5 3 5 3 60 1 4 -"
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          cd problems/metered-permutation-invariance/sims/
+          tar xzf parking_product13-code.tar.gz
+          g++ -O3 -march=native -fopenmp prefix_product68.cpp -o /tmp/prefix68
+          cd ../../..
+          /tmp/prefix68 ${{ matrix.args }} 2>&1 | tee artifacts/${{ matrix.side }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent63-product-${{ matrix.side }}
+          path: artifacts/
+  gate:
+    needs: board
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: agent63-product-*
+          merge-multiple: true
+          path: artifacts
+      - run: python3 problems/metered-permutation-invariance/sims/product_gate_agent63.py --lower artifacts/lower.log --upper artifacts/upper.log
