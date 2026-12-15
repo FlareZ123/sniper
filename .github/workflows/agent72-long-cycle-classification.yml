@@ -1,0 +1,49 @@
+name: Agent 72 exact consecutive long-cycle descent classification
+on:
+  push:
+    branches:
+      - ci/agent72
+    paths:
+      - 'problems/long-cycle-descent-interlacing/results/consecutive-interlacing-agent72.md'
+      - 'problems/long-cycle-descent-interlacing/sims/check_consecutive_interlacing_agent72.py'
+      - 'problems/long-cycle-descent-interlacing/formal/LongCycleConstants72.lean'
+      - '.github/workflows/agent72-long-cycle-classification.yml'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/long-cycle-descent-interlacing
+      - name: Pin exact proof and certificate bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:problems/long-cycle-descent-interlacing/results/consecutive-interlacing-agent72.md)" = "13c8e4c929254c26ac0d57f0bd023a3a78b06944"
+          test "$(git rev-parse HEAD:problems/long-cycle-descent-interlacing/sims/check_consecutive_interlacing_agent72.py)" = "41da0a867e3bf81a186a3f0f28b05fe6ac6b24ed"
+          test "$(git rev-parse HEAD:problems/long-cycle-descent-interlacing/formal/LongCycleConstants72.lean)" = "743b0e11b3c9de052d2d51f0f349ad452472beac"
+      - name: Replay all finite and uniform infinite-tail certificates
+        run: python3 problems/long-cycle-descent-interlacing/sims/check_consecutive_interlacing_agent72.py
+      - name: Install pinned Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b" "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-only scalar spectral certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true problems/long-cycle-descent-interlacing/formal/LongCycleConstants72.lean | tee "$RUNNER_TEMP/axioms.txt"
+          test "$(grep -c 'does not depend on any axioms' "$RUNNER_TEMP/axioms.txt")" = 3
+          if grep -q 'depends on axioms:' "$RUNNER_TEMP/axioms.txt"; then exit 1; fi
