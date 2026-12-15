@@ -52,3 +52,9 @@ The accompanying script exhaustively enumerates every regular tournament of orde
 ## Literature and novelty
 
 The motivating source is M. Belavadi, K. Cameron, N. L. D. Sintiari, and S. Spirkl, *Reconfiguration of acyclic sets in tournaments*, arXiv:2612.17245 (10 Dec 2026). It studies TS connectivity for particular tournament classes and supplies the general motivation for further tractable classes. A targeted search did not locate this source/sink escape statement, but that is not an exhaustive novelty review. The conjecture and lemma remain author-level until independent literature and mathematical review.
+
+## Literature boundary: already-solved regular subfamily
+
+The source paper's Section 4 defines (T_n) as a cyclic blow-up of an odd cycle and proves in Lemma 7 that the TS graph is strongly connected whenever all segments are (k)-backward compatible. For singleton blocks, (T_n) is exactly the cyclic regular tournament, every segment is (k)-backward compatible, and all feasible (k) (hence (k=3) for order at least 5) are covered. Theorem 6 says every (D_4)-free tournament is (T_n) or (F(T_n,I)); regularity excludes nonempty (I) and forces all blocks of (T_n) to be singletons. Therefore this dossier's proposed conjecture is not new for the cyclic regular tournament family. Theorem 9 likewise covers the special (G(n,r)) family, including (k=3) for (n\geq3), but does not assume regularity.
+
+The unresolved extension investigated here is arbitrary regular tournaments outside those already-covered structured subclasses. The source itself states that a full characterization for general (D_4)-free and (U_5)-free tournaments remains unknown (Conclusion, p. 19); that statement is broader than, and does not by itself establish the open status of, this regular-tournament conjecture.
