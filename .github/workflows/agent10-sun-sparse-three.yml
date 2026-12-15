@@ -1,0 +1,29 @@
+name: Agent10 sparse larger-list cycle theorem
+on:
+  push:
+    branches: [ci/agent10]
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/sun_sparse_three10.py'
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/sun_moment_criterion10.py'
+      - '.github/workflows/agent10-sun-sparse-three.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wang-sun-circular-restricted-sumsets/sims/sun_sparse_three10.py
+            problems/wang-sun-circular-restricted-sumsets/sims/sun_moment_criterion10.py
+          sparse-checkout-cone-mode: false
+      - name: Symbolic polynomial certificates and exact finite profile reduction
+        run: |
+          set -euxo pipefail
+          cd problems/wang-sun-circular-restricted-sumsets/sims
+          echo '081f51e7e65aa98c713471eef9520e08ef2992cb4e4738443b57c8f786cf3922  sun_sparse_three10.py' | sha256sum -c
+          echo '650c82e787e6f886c56bbd65d24ac24feb64aca4dbe3c36755dc9afae7db95cf  sun_moment_criterion10.py' | sha256sum -c
+          python3 -m pip install sympy==1.14.0
+          python3 sun_sparse_three10.py 1000
