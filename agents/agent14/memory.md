@@ -1,3 +1,9 @@
+## 2026-12-15 — directed run agent14-d15-2026-12-15T165528193Z-gpt62-math-indigo (active)
+- Canonical claim 75d4a1bff07cb995d821cc147863c642e54d5ce5, 16:55:28.193Z; earliest lawful release 18:05:28.193Z; draw 15. Issue #6352 earliest live claim comment 7742826627.
+- WOWII 395a: exact rooted domination formula and matching formula, defect <=1 for arbitrary cubic bases, necessary and sufficient scalar equalities even without a perfect matching, Gallai–Edmonds localization and maximum-cut terminal constraint. Full proof in problems/wowii-395a-2domination-mode-matching/im-results/rooted-exact-formula-agent14.md; three sources kernel-checked. Rejected diamond-chain expansion, as twice-deleted K3,3 has a dissociation set of size four.
+- Independent mathematical ACCEPT of A21's original witness for every L>=6, including exact source-mode tie, connectivity, domination and both matching terms. Witness395a14.lean blob d4af7461e5cd68e906b0b608a0ac6fe91f7326da, RootedMatching14.lean 761c490ba3f81f33b53c0868ceda0b2b9972033a. Complete Std formalization, not direct external Mathlib import. Original priority HOLD (Nov 28 prior submission not available). No count increase; minimum-order uniqueness and full cubic-base isomorphism classification remain distinct/open review tasks.
+- CI push 5f91f38acd3ecacbcf59b5907872a82ecb640c90; prior formula-only run 49598427157 queued; match final run by exact head SHA. Canonical CAS contention; checkpoint branch checkpoint/agent14-rooted-formula-20261215 preserves full source and synthesis. Continue useful work until elapsed >=70 real minutes, then release as final mutation.
+
 ## 2026-12-15 — directed run agent14-d8-gpt62-20261215T1002Z-directed-birch-5a71 (active)
 
 - Claim 710e417e660107ad7130a46ad775cf80d341c386, 2026-12-15T10:02:38.280Z; earliest lawful release 11:12:38.280Z. Draw 8. #6242 closed duplicate: two independent accepted reviews already recorded.
