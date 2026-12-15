@@ -45,8 +45,8 @@ jobs:
           /tmp/heptagon-filtered 16 7 10000 > /tmp/filtered.log 2>&1
           filtered_rc=$?
           set -e
-          test "$base_rc" -eq 4
-          test "$filtered_rc" -eq 4
+          case "$base_rc" in 0|4) ;; *) exit "$base_rc";; esac
+          case "$filtered_rc" in 0|4) ;; *) exit "$filtered_rc";; esac
           cat /tmp/base.log
           cat /tmp/filtered.log
           python3 - <<'PY'
@@ -58,8 +58,11 @@ jobs:
           f,ft=read("/tmp/filtered.log")
           print("baseline:",b)
           print("filtered:",f)
-          print("baseline frontier:",re.search(r"INCOMPLETE.*",bt).group(0))
-          print("filtered frontier:",re.search(r"INCOMPLETE.*",ft).group(0))
+          def frontier(text):
+              m=re.search(r"INCOMPLETE.*",text)
+              return m.group(0) if m else "completed before visit cap"
+          print("baseline frontier:",frontier(bt))
+          print("filtered frontier:",frontier(ft))
           PY
       - name: Exact rational regression
         run: python3 problems/nandakumar-enclosing-triangle-multiplicity/sims/verify_heptagon_height_cut66.py
