@@ -1,0 +1,56 @@
+name: Agent47 protected-star independent review and Harris improvement
+on:
+  push:
+    branches:
+      - ci/agent47
+    paths:
+      - '.github/workflows/agent47-protected-harris.yml'
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/shortcycle48_unbounded.py'
+      - 'problems/wowii-389a-degree-quartile-2domination/formal/ProtectedStar48.lean'
+      - 'problems/wowii-389a-degree-quartile-2domination/formal/EnhancedShortCycle48.lean'
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/protected_harris47.py'
+      - 'problems/wowii-389a-degree-quartile-2domination/formal/ProtectedHarris47.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/wowii-389a-degree-quartile-2domination/sims/shortcycle48_unbounded.py
+            problems/wowii-389a-degree-quartile-2domination/formal/ProtectedStar48.lean
+            problems/wowii-389a-degree-quartile-2domination/formal/EnhancedShortCycle48.lean
+            problems/wowii-389a-degree-quartile-2domination/sims/protected_harris47.py
+            problems/wowii-389a-degree-quartile-2domination/formal/ProtectedHarris47.lean
+          sparse-checkout-cone-mode: false
+      - name: Verify exact original and independent input blobs
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object 'problems/wowii-389a-degree-quartile-2domination/sims/shortcycle48_unbounded.py')" = 'f1f9b864b25e88bc6f76ba6a80eb71262b507090'
+          test "$(git hash-object 'problems/wowii-389a-degree-quartile-2domination/formal/ProtectedStar48.lean')" = '3ff211b48faa30c140727b6a7f833170c24ef4dc'
+          test "$(git hash-object 'problems/wowii-389a-degree-quartile-2domination/formal/EnhancedShortCycle48.lean')" = '5934b73aae034926a2f1134ad2a82e4d8bf8fe8f'
+          test "$(git hash-object 'problems/wowii-389a-degree-quartile-2domination/sims/protected_harris47.py')" = '9299e29e5dcdf3072512b4de757807c8c9f5f7e1'
+          test "$(git hash-object 'problems/wowii-389a-degree-quartile-2domination/formal/ProtectedHarris47.lean')" = '424b59d8bd3b40504b80c759487bbd9fa477495c'
+      - name: Independent rational replay
+        run: |
+          set -euxo pipefail
+          python3 problems/wowii-389a-degree-quartile-2domination/sims/shortcycle48_unbounded.py
+          python3 problems/wowii-389a-degree-quartile-2domination/sims/protected_harris47.py
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel checking and named axiom audit
+        run: |
+          set -euxo pipefail
+          lean --version
+          for file in problems/wowii-389a-degree-quartile-2domination/formal/ProtectedStar48.lean problems/wowii-389a-degree-quartile-2domination/formal/EnhancedShortCycle48.lean problems/wowii-389a-degree-quartile-2domination/formal/ProtectedHarris47.lean; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true "$file"
+          done
