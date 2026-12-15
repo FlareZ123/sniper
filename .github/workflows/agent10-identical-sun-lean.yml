@@ -1,0 +1,62 @@
+name: Agent10 identical-list restricted sumset identities
+on:
+  push:
+    branches: ['ci/agent10']
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/SunIdentical10.lean.gz'
+      - '.github/workflows/agent10-identical-sun-lean.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/wang-sun-circular-restricted-sumsets/sims/SunIdentical10.lean.gz
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay exact identities and audit standard axioms
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object 'problems/wang-sun-circular-restricted-sumsets/sims/SunIdentical10.lean.gz')" = 7c663c8c1105d484444a1e77cc90413a760c0eab
+          mkdir -p result
+          gzip -dc 'problems/wang-sun-circular-restricted-sumsets/sims/SunIdentical10.lean.gz' > "$RUNNER_TEMP/SunIdentical10.lean"
+          printf '%s  %s\n' '41681b40f93c526b53b871e03790fae66bf88de7bb656b7ba680979d6e6a56be' "$RUNNER_TEMP/SunIdentical10.lean" | sha256sum --check
+          lean --version
+          lean -DwarningAsError=true "$RUNNER_TEMP/SunIdentical10.lean" | tee result/kernel.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path('result/kernel.log').read_text().splitlines()
+          names = {'path_iff_adjacent', 'cycle_iff_adjacent_and_close', 'orient_pair', 'insert_pair_cycle', 'odd_cycle_to_blocks', 'wordSum_perm', 'pair_power_iff', 'even_path_identity', 'even_cycle_identity', 'odd_path_identity', 'odd_cycle_identity'}
+          observed = set()
+          for line in lines:
+              match = re.fullmatch(r"'SunIdentical10\.(\w+)' depends on axioms: \[(.*)\]", line)
+              assert match, line
+              name, axioms = match.groups()
+              assert name not in observed, name
+              assert set(axioms.split(', ')) <= {'propext','Classical.choice','Quot.sound'}, line
+              observed.add(name)
+          assert observed == names, (observed, names)
+          print('PASS: all 11 declarations, standard axioms only')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: identical-list-lean-kernel
+          path: result/
+          retention-days: 30
