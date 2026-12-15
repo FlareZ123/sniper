@@ -1,0 +1,46 @@
+name: Agent26 rank-three first-index 10 and 11 exact certificates
+on:
+  push:
+    branches: [ci/agent26]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/im-results/rank-three-a10-a11-complete-agent26.md'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_fixed20_agent26.py'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/sieve_fixed20_agent26.cpp'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/verify_fixed20_agent26.cpp'
+      - '.github/workflows/agent26-scherbak-fixed20.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {a: 10, lo: 11, hi: 199, rows: 87695, sha: '9b2a3ba2c1d2dd1c4815f899308d33500193ba05eb2883ad3aed7ea457f12a3c'}
+          - {a: 11, lo: 12, hi: 219, rows: 106286, sha: '4f8306f3629f828e053ef5069fe9e62784315da1dcebe48d9222928f3074b421'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/scherbak-truncated-binomial-degeneracy/sims
+      - name: Exact parameter bounds and strict C++ build
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd problems/scherbak-truncated-binomial-degeneracy/sims
+          test "$(git hash-object check_fixed20_agent26.py)" = 8a127e70734b4e9a7564cb480a29460349b2fd65
+          test "$(git hash-object sieve_fixed20_agent26.cpp)" = 0ecb49b034d838c725446c8abac71f12398c088b
+          test "$(git hash-object verify_fixed20_agent26.cpp)" = dd189a1665051e29079d18463778904ab1aa0883
+          python3 check_fixed20_agent26.py
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror sieve_fixed20_agent26.cpp -o /tmp/g
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror verify_fixed20_agent26.cpp -o /tmp/v
+      - name: Generate and verify complete residual
+        shell: bash
+        run: |
+          set -euxo pipefail
+          /tmp/g ${{ matrix.a }} ${{ matrix.lo }} ${{ matrix.hi }} 4000 > /tmp/rows.csv
+          test "$(wc -l < /tmp/rows.csv)" = ${{ matrix.rows }}
+          echo "${{ matrix.sha }}  /tmp/rows.csv" | sha256sum -c
+          /tmp/v ${{ matrix.a }} ${{ matrix.lo }} ${{ matrix.hi }} < /tmp/rows.csv
