@@ -1,0 +1,23 @@
+name: Agent 150 staged literal-hole grid exclusions
+on:
+  push:
+    branches: [ci/agent150]
+    paths:
+      - 'problems/davenport-c6-rank5/sims/eleven-grid-staged-agent150/staged.cpp'
+      - '.github/workflows/agent150-davenport-grid-staged.yml'
+jobs:
+  projected:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        rank: [2, 3, 4]
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test "$(git hash-object problems/davenport-c6-rank5/sims/eleven-grid-staged-agent150/staged.cpp)" = 6bebb95e8c303506974c50bc8c945ba13bb64bc5
+          g++ -O3 -std=c++17 problems/davenport-c6-rank5/sims/eleven-grid-staged-agent150/staged.cpp -o /tmp/staged
+          /tmp/staged ${{ matrix.rank }} ${{ matrix.shard }} 6
