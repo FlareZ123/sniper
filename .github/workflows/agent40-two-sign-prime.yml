@@ -1,0 +1,31 @@
+name: Agent40 mod-16 two-sign prime Fourier certificate
+on:
+  push:
+    branches:
+      - ci/agent40
+    paths:
+      - problems/overpartition-missing-integer-dyadic/sims/check_two_sign_prime_level_agent40.py
+      - problems/overpartition-missing-integer-dyadic/sims/check_level2145_agent40.py
+      - problems/overpartition-missing-integer-dyadic/sims/check_level165_agent40.py
+      - .github/workflows/agent40-two-sign-prime.yml
+permissions:
+  contents: read
+jobs:
+  exact-mod16:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/overpartition-missing-integer-dyadic/sims/check_two_sign_prime_level_agent40.py
+            problems/overpartition-missing-integer-dyadic/sims/check_level2145_agent40.py
+            problems/overpartition-missing-integer-dyadic/sims/check_level165_agent40.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact arithmetic dependencies
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+      - name: Verify mod-16 Newton recurrence, matrix traces, period and two-sign lift
+        run: OPENBLAS_NUM_THREADS=1 python problems/overpartition-missing-integer-dyadic/sims/check_two_sign_prime_level_agent40.py
