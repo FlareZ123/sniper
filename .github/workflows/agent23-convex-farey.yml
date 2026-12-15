@@ -1,0 +1,23 @@
+name: Agent23 convex Farey moment lemma
+on:
+  push:
+    branches: [ci/agent23]
+    paths:
+      - 'agents/agent23/research/ConvexFareyAgent23.lean'
+      - '.github/workflows/agent23-convex-farey.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel check
+        run: |
+          lean --version
+          lean --trust=0 -DwarningAsError=true agents/agent23/research/ConvexFareyAgent23.lean
