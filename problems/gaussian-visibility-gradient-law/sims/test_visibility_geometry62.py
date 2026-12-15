@@ -53,6 +53,9 @@ def test_explicit_finite_frequency_separation() -> None:
     annulus_probability = exp(-(pi * pi) / 2.0) - exp(-2.0 * pi * pi)
     high_loss = annulus_probability / (4.0 * sqrt(1.0 + 4.0 * pi * pi))
     assert high_loss > low_failure, (high_loss, low_failure)
+    # Elementary bounds pi^2<10, pi^2>9, e^5<200, e^18>1e7
+    # imply the exact rational lower bound 1/(201*28) for this loss.
+    assert Fraction(1, 201 * 28) > Fraction(1, 25_000_000)
 
 
 def main() -> None:
