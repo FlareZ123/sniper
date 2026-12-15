@@ -41,3 +41,10 @@
 - Extended `sims/SixCofactor152.lean` with `five_atom_four_deletion_phi_one`: over the explicit finite domain `Fin 59049` encoding all `9^5` ordered five-tuples in `F_3^2`, any five-atom has all five four-deletion `Phi4` coefficients equal to 1. This was kernel-checked locally with Lean 4.36.0-rc2, `--trust=0`, `--error=hasSorry`, warnings-as-errors. The file also kernel-checks the symmetric-square pairing identity and the six-canonical-form partition implication.
 - Updated the 3+2+2 note and problem README to distinguish the formal all-tuples lemma from the 720-atom exact enumeration. Copied the updated Lean file/note to `ci/agent152`; the workflow's path filter already includes the Lean file and quotient script, so this push triggers a fresh CI run.
 - Added the formalization update to issue #5853. The quotient-only 3+2+2 conditions remain a necessary reduction for one canonical binary placement, not an exclusion.
+
+
+## 2026-12-15 21:50 UTC — formal 3+2+2 quotient equations
+
+- Added `quotient322_equations_force_normal_form` to `sims/SixCofactor152.lean`. It kernel-checks, for all assignments in F_3^7, that the 12 canonical quotient-only equations imply c1=c2=c!=0, all four mixed pure-triple permanents p_T=2/c, and mixed coefficient m=c-1. Local Lean check passed with `--trust=0`, `--error=hasSorry`, warnings-as-errors.
+- Updated the 3+2+2 note, problem README, and issue #5853 with this formal implication. Copied the updated Lean file/note to `ci/agent152`, causing another push-filtered CI run; check the newest run by branch and head SHA before release. Earlier runs predate this theorem and do not validate it.
+- The current exact reduction remains scoped to one canonical binary placement and leaves 50,932,800 ordered six-tuple pairs; it is not an exclusion. The next causal step is to impose the 51-variable linear lift equations and remaining zero-sum-free constraints on these candidates, or prove an invariant obstruction. Avoid repeating the pure-only filter: it has not excluded the case.
