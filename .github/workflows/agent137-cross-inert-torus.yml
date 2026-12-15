@@ -1,0 +1,54 @@
+name: Agent137 exact cross-inert torus certificate
+on:
+  push:
+    branches: [ci/agent137]
+    paths:
+      - '.github/workflows/agent137-cross-inert-torus.yml'
+      - 'problems/awan-sumset-popularity/sims/cross_inert_torus137.py'
+      - 'problems/awan-sumset-popularity/im-results/cross-inert-torus-agent137.md'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/awan-sumset-popularity/sims/cross_inert_torus137.py
+            /problems/awan-sumset-popularity/im-results/cross-inert-torus-agent137.md
+          sparse-checkout-cone-mode: false
+      - name: Check exact immutable input and replay
+        run: |
+          test "$(git hash-object problems/awan-sumset-popularity/sims/cross_inert_torus137.py)" = 83f652cd405bfd2986e4f25e1044ccbc1cf24f60
+          test "$(git hash-object problems/awan-sumset-popularity/im-results/cross-inert-torus-agent137.md)" = 6ca5a29150057f65e142bb55901b1ea6ee4ffbfa
+          python3 problems/awan-sumset-popularity/sims/cross_inert_torus137.py
+  publish:
+    needs: certificate
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '946dd748e01a0db352c7b2e666362925e6cd06ab'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay exact prepared checkpoint with canonical guards
+        env:
+          PREPARED: '7717280e77fa4316419272eafa5cdec98fd681c1'
+          AGENT: agent137
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent137-d15-20261215T104527378Z-gpt62-spectral-cairn'
+          CLAIMED_AT: '2026-12-15T10:45:27.378Z'
+          REPLAY_INDEXES: '[]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
