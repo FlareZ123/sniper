@@ -83,6 +83,54 @@ def transfer(q):
     return total
 
 
+def gap_multiplicity(q, y):
+    vacancies = [site for site in range(N) if site not in set(q)]
+    i = vacancies.index(y)
+    next_vacancy = vacancies[i + 1] if i + 1 < len(vacancies) else N
+    return next_vacancy - y
+
+
+def four_factor_transfer(q):
+    """Exact rank<=4 decomposition when at least one separator site is vacant."""
+    occupied = set(q)
+    separator_holes = [z for z in (SEP0, SEP1) if z not in occupied]
+    if not separator_holes:
+        return None
+    dropped = q[1:]
+    base_context = context(dropped)
+
+    low_context = base_context + ("L",)
+    low_high = local(dropped, "H")
+    low_sum = 0
+    for y in range(LOW_CAP):
+        if y in occupied:
+            continue
+        successor = dropped + (y,)
+        low_sum += gap_multiplicity(q, y) * v_factor(low_context, local(successor, "L"))
+    low_term = low_sum * w_factor(low_context, low_high)
+
+    high_context = base_context + ("H",)
+    high_low = local(dropped, "L")
+    high_sum = 0
+    for y in range(HIGH_START, N):
+        if y in occupied:
+            continue
+        successor = dropped + (y,)
+        high_sum += gap_multiplicity(q, y) * w_factor(high_context, local(successor, "H"))
+    high_term = v_factor(high_context, high_low) * high_sum
+
+    separator_terms = []
+    for z in separator_holes:
+        successor = dropped + (z,)
+        sz = context(successor)
+        separator_terms.append(
+            v_factor(sz, local(successor, "L"))
+            * gap_multiplicity(q, z)
+            * w_factor(sz, local(successor, "H"))
+        )
+    return low_term + high_term + sum(separator_terms)
+
+
 def matrix_rank(matrix):
     a = [[Fraction(x) for x in row] for row in matrix]
     if not a:
@@ -118,6 +166,13 @@ def det4(a):
     return out
 
 
+nonfull_states_checked = 0
+for q in permutations(range(N), METER):
+    if SEP0 in q and SEP1 in q:
+        continue
+    assert four_factor_transfer(q) == transfer(q)
+    nonfull_states_checked += 1
+
 max_rank = 0
 full_sep_max_rank = 0
 contexts_checked = 0
@@ -152,6 +207,7 @@ for rr in combinations(range(len(lows)), 4):
     if minor:
         break
 
+assert nonfull_states_checked == 1320
 assert contexts_checked == 126
 assert max_rank == 4
 assert both_separator_occupied == 48
@@ -165,6 +221,7 @@ print(json.dumps({
     "low_capacity": LOW_CAP,
     "separator_sites": [SEP0, SEP1],
     "high_sites": list(range(HIGH_START, N)),
+    "nonfull_literal_states_checked": nonfull_states_checked,
     "feasible_contexts_checked": contexts_checked,
     "both_separator_sites_occupied_contexts": both_separator_occupied,
     "maximum_exact_matrix_rank": max_rank,
