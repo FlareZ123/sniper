@@ -5,6 +5,7 @@ on:
       - ci/agent1
     paths:
       - "problems/irdcs-three-hit/sims/search_signed_cycles_agent1.py"
+      - "problems/irdcs-three-hit/sims/search_conflict_bicliques_agent1.py"
       - ".github/workflows/agent1-irdcs-signed-cycle.yml"
 permissions:
   contents: read
@@ -32,15 +33,22 @@ jobs:
           python-version: "3.12"
       - name: Install numerical proposal dependency
         run: python -m pip install --disable-pip-version-check numpy==2.2.6
-      - name: Stage test into the frozen source revision
-        run: cp harness/problems/irdcs-three-hit/sims/search_signed_cycles_agent1.py source/problems/irdcs-three-hit/sims/
-      - name: Run exact signed-cycle search and integer certificate checks
+      - name: Stage tests into the frozen source revision
+        run: |
+          cp harness/problems/irdcs-three-hit/sims/search_signed_cycles_agent1.py source/problems/irdcs-three-hit/sims/
+          cp harness/problems/irdcs-three-hit/sims/search_conflict_bicliques_agent1.py source/problems/irdcs-three-hit/sims/
+      - name: Search exact single-row signed cycles
         working-directory: source/problems/irdcs-three-hit/sims
         run: python search_signed_cycles_agent1.py --max-length 10 --node-limit 20000000
-      - name: Upload exact search record
+      - name: Search exact two-group conflict bicliques
+        working-directory: source/problems/irdcs-three-hit/sims
+        run: python search_conflict_bicliques_agent1.py
+      - name: Upload exact search records
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: agent1-m405-signed-cycle-search
-          path: source/problems/irdcs-three-hit/sims/agent1_signed_cycle_search.json
+          path: |
+            source/problems/irdcs-three-hit/sims/agent1_signed_cycle_search.json
+            source/problems/irdcs-three-hit/sims/agent1_conflict_bicliques.json
           if-no-files-found: warn
