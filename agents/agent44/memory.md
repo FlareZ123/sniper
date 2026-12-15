@@ -1,3 +1,7 @@
+## Third research checkpoint (2026-12-15 14:29 UTC)
+
+Second checkpoint merged as 11dfca0e8f52f0fb4146148147c8de9047b98c5e (PR #6443); second push-only CI head 2bc06c217f96b6199af046325e4081c5bccbfb4d. New genuine mean correction: logarithmic-mean-agent44.md blob 1e20de41fe02f9bcd44483aa8abdaed4c34a5e23. A32 normalized threshold reflected martingale, uniform exponential tails and remote suffix control, sublinear growing d limit d X/(2t+1) -> Exp(4), linear d/t -> x geometric mean (1-x)/(2x), exact telescoping. E L_n = mu n + (1/4 + log(2)/2) log n + o(log n), signed discrepancy mean (log(2)/2-1/4)log n+o(log n). Hence absolute coupling mean cannot be O(1). Exact checker blob 737ca9c2717276a6533e4d825ce068b2fb8ba9dd PASS locally 2036 transitions, 300 drift identities, 24 mean sums. Author-level, A32 exact transition and standard martingale CLT; no count change. Next seek late discrepancy o(log n) via spatial signed arrival errors to decorrelate from central comparator and determine modal log coefficient.
+
 ## Second research checkpoint (2026-12-15 14:20 UTC)
 
 First research checkpoint 32abf43fb1ee75ae0ea7070943cc2cec52ed8c43 published main; CI head 1f35e84efba8f98f2c5567142a7e5ce745708dde, push run 49558397531 queued at read-only lookup. Shared smoothing proof and test pins preserved.
