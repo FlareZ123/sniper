@@ -511,3 +511,8 @@ For t=2p,c=d-1,r=p(c-1), input gamma monomial k, s=r-k, unsigned output gamma po
 ### 2026-12-15 — n22 adjacent meter lane, pair-order gauge
 
 Issue #4208 disjoint n22, run `agent83-d10-20261215T002410968Z-directed-rational-6cd7`, lease claim 39e2b9583e74f76180271f4f2be8fff63afdc6d7. Pair-order factor cancellation and sharp exact-cancellation converse (n≥t+2) proved in `problems/metered-permutation-invariance/im-results/pair-order-fifo-agent83.md`. Validated first exact visible-age/occupancy code, CI 49429847411; bounds 17.25819 (lower) and 21.36761 (upper) overlap. New group-age/visible-mask whole-row theorem; branch `ci/agent83` commit 07c49aadf5a9f07b55e87116b7975eb360c3aedc, CI 49430652821 pending. Continue numerical separation, don't claim n22 or close umbrella. Lease cannot release before 01:34:10.968Z.
+
+
+### 2026-12-15 — pair-order continuation
+
+Exact mask/group CI 49430652821 PASS; best n22 lower growth 556979451/26586412, upper 368903157/17478621, overlap and finite m24..65 comparison not yet certified. Logs, harmonic occupancy-gauge coefficient hull proof, and extremum-normalized Ferrers proof preserved in `problems/metered-permutation-invariance/im-results/pair-gauge-refinements-agent83.md` (main fd1f25d9713f01570a689d54188a171d94fb0515); dossier updated fc7af89bb57ce70697175300b8bb2b7f417d7bf8. Larger one-round group CI 49431347076 underway; harmonic build corrected libc gamma collision at 2c96b06, CI 49432501914; normalized Ferrers build corrected STL norm/detail collisions at 5c54420, new CI pending. No original increment. Keep working n22; lease age threshold 01:34:10.968Z.
