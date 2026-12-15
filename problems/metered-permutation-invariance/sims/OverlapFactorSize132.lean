@@ -64,3 +64,11 @@ theorem factor_formula_small :
       O.val ≤ K.val →
         localClasses b.val K.val O.val = bruteClasses b.val K.val O.val := by
   decide
+
+
+theorem factor_refinement_gap_b4 :
+    localClasses 4 3 2 - localClasses 4 2 1 >= 4 * (4 - 3)^3 + 2 * (4 - 3) := by decide
+theorem factor_refinement_gap_b5 :
+    localClasses 5 3 2 - localClasses 5 2 1 >= 4 * (5 - 3)^3 + 2 * (5 - 3) := by decide
+theorem factor_refinement_gap_b6 :
+    localClasses 6 3 2 - localClasses 6 2 1 >= 4 * (6 - 3)^3 + 2 * (6 - 3) := by decide
