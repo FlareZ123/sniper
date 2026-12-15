@@ -12,14 +12,14 @@ For a marker a^N, no intermediate depth is prescribed. If s_j prefixes of rank j
 
 ## Exhaustive finite result
 
-The scripts `sims/rank_two_joint106.py` and `sims/rank_two_joint106_larger.py` implement Sardinas–Patterson, the exact stock DP, and marker completion. The first enumerates subsets of size 1 through 4 from all binary words of lengths at most K with exactly one or two b's, for K=2,3,4,5. The second extends the census to sizes 5 and 6 for K=3,4. For every UD source it separately checks that adjoining a^(2K+1) remains UD.
+The scripts `sims/rank_two_joint106.py`, `sims/rank_two_joint106_larger.py`, and `sims/rank_two_joint106_deeper.py` implement Sardinas–Patterson, the exact stock DP, and marker completion. The first enumerates subsets of size 1 through 4 for K=2,3,4,5; the second extends to sizes 5 and 6 for K=3,4; the third tests size 5 at K=5 and sizes 1 through 4 at K=6. Every UD source is separately checked after adjoining a^(2K+1).
 
 - 120,856 source subsets tested; 65,977 were UD and passed the marker-extension check.
-- Every exact joint optimum was at most 2|D|, including all 28,004 non-prefix UD sources.
+- Every exact joint optimum was at most 2|D|, including all 261,113 non-prefix UD sources.
 - The largest ratio among non-prefix sources was 3/2, attained by D={b,ba}: demands (1,2), exact joint optimum 3 leaves.
 - The overall largest ratio was 2, attained by D={b}, with one short leaf and one marker leaf.
 
-All arithmetic is integer exact. The finite census is reproducible with Python's standard library; both scripts run in the push-triggered workflow on `ci/agent106`.
+All arithmetic is integer exact. The finite census is reproducible with Python's standard library; all three scripts run in the push-triggered workflow on `ci/agent106`.
 
 ## A scalar obstruction that UD excludes
 
