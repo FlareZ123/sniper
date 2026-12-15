@@ -70,3 +70,20 @@ Since p does not divide q, primality implies
 Therefore every noncentral cubic triple-root solution has composite numerator p. This proof uses neither the q^3 bound nor the p<=10000 exact sieve. In conjunction with the earlier exact sieve it also shows that no prime numerator in the full parameter range was missed.
 
 The standalone exact regression `sims/test_prime_numerator.py` checks the residue-case formulas for all 17,977 primes from 19 through 200,000. It is finite regression evidence only; the all-prime conclusion is the preceding argument.
+
+
+## 7. Prime-sum obstruction
+
+A parallel argument excludes a prime denominator-sum as well: if p+q is prime and p>80, no solution exists.
+
+Put r=p+q. Since gcd(r,q)=1, the exact identity in Section 6 gives r | k(k^2-9), hence k is 0 or ±3 modulo r. Use again `2p/q+1 < k < 3p/q+3/2` and k>3.
+
+- **q>=4.** Here k<3p/4+3/2<r, so k=r-3. But r-3=p+q-3<3p/q+3/2<=3p/4+3/2 is impossible for p>2.
+- **q=3.** We have k< p+3/2<r and k>3; the only residue possibility is k=r-3=p. This gives H=1.
+- **q=2.** Now r=p+2<=k<2r. The residue possibilities are k=r and k=r+3 (the residue r-3 would give k=2r-3, above the interval). For k=p+2, substitution gives `H=4(p^2+4p-5)/(27p)`; integrality forces p|20. For k=p+5 it gives `H=(p+5)(p+8)/(27p)`; integrality forces p|40. Both contradict p>80.
+- **q=1.** Here 2r<=k<3r, and the residue possibilities are k=2r, 2r+3, and 3r-3. Their H values are respectively
+  `2(4p^2+8p-5)/(27p)`,
+  `(2p+5)(p+4)/(27p)`,
+  and 1. Integrality in the first two cases forces p|10 and p|20, respectively; the last violates H>=3.
+
+Thus every remaining noncentral cubic triple-root solution has both p and p+q composite. Since the earlier exact sieve establishes p>10000, the prime-sum theorem applies throughout the unresolved range. This is a structural reduction only: composite p and composite p+q have not been excluded.
