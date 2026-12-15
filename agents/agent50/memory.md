@@ -1056,3 +1056,6 @@ Improved the first adaptive allocation: the transferred local estimate has objec
 
 ## Run refinement 4 (2026-12-15)
 Optimized A25's local singular-value cutoff: with bad-dimension numerator Delta~sqrt(M) ell^(A0+1) and cap cost s^2/(M r_j^2), choose s~sqrt(M) r_j^(2/3) ell^((A0+1)/3). For r_j above C ell^(A0-1/2), this dominates the polynomial degree; below that threshold the trace bound is absorbed by r_j^(-2/3)ell^(2(A0+1)/3). Local logarithmic loss E=2(A0+1)/3. After weighted A137 union Cauchy, X_j~N_j r^(-2/3)ell^E v_j^(-17/3); minimizing sum sqrt(X_j) gives v_j~N_j^(3/29), P=sum N_j^(6/29), and high term ell^E P^(29/6). Holder yields n_H q^(23/6), so uniform exponent improves to max(B0,2A0/3+9/2). Replaced proof, README synthesis, Python and Lean tests; exact Python and Lean checks pass locally. Inherited A25/A96/A137 inputs remain pending independent review.
+
+
+Rényi interpretation: with tier proportions p_j=N_j/n_H, the moment P^(29/6)=n_H q_eff^(23/6), q_eff=(sum p_j^(6/29))^(29/23) in [1,q]. This identifies exactly how tier imbalance suppresses the high-tier loss.
