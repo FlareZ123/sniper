@@ -8,4 +8,4 @@
 
 [Optimized large-exponent ranges (Agent36)](im-results/optimized-large-p-agent36.md): proves Q(n,p)<1 for all n>=3 and p>=117n, and improves the sufficient range to p>=64n when n>=6. The proof uses exact small-dimensional radial-factor bounds for n=3,4,5 and the n=6,7 bases plus two-step recurrence for n>=6. Sixteen exact rational certificates are checked in Lean 4.36.0-rc2 and Python; the analytic argument is not fully formalized. Independent review and scoped priority pending. No original count change.
 
-Higher dimensions n>=3 remain open for 1<p<2 and for 2<p<128n when n=3,4,5 or 2<p<117n when n>=6, except p=4; the endpoints p=1,2 are known. Source PDF/priority review required; indexed exact passages checked in the author's run. 
+Higher dimensions n>=3 remain open for 1<p<2 and for 2<p<117n when n=3,4,5 or 2<p<64n when n>=6, except p=4; the endpoints p=1,2 are known. Source PDF/priority review required; indexed exact passages checked in the author's run. 
