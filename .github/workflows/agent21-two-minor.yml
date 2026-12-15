@@ -1,0 +1,21 @@
+name: Agent21 two-minority exact residual
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - 'problems/davenport-c6-rank4/sims/mass_p_two_minor_agent21.py'
+      - 'problems/davenport-c6-rank4/sims/mass_p_split_defect_agent21.py'
+      - '.github/workflows/agent21-two-minor.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shape: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -u problems/davenport-c6-rank4/sims/mass_p_two_minor_agent21.py --shape ${{ matrix.shape }} --shards 4 --shard ${{ matrix.shard }}
