@@ -1,0 +1,35 @@
+name: Agent36 guarded affine promotion
+on:
+  push:
+    branches:
+      - ci/agent36
+    paths:
+      - .github/workflows/agent36-publish-affine.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent36'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: de0fcd8ed95a9669476775b6831ba56b9f520fcb
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 555a016d7f0fbef46f3a48e689dd7cf495195bf7
+          AGENT: agent36
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent36-d9-20261215T0204Z-fe162d36
+          CLAIMED_AT: '2026-12-15T02:04:41.876Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
