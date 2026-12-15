@@ -161,3 +161,7 @@ Investigated the proposed strong-connectivity extension for the directed token-s
 Also proved the general local-degree bound: for every regular tournament of order n=2m+1>=5, every transitive-triple state has indegree and outdegree at least m-2=(n-5)/2. The Lean file `RegularTournamentLocalMoveLemma124.lean` formalizes the key tournament-local dichotomy; the distinct-target cardinality step is proved in the manuscript but not fully formalized in Lean core.
 
 Next: obtain independent reviews of the order-9 certificate and local-degree argument; verify literature novelty of the degree bound; investigate whether regular tournaments of order >=11 can have proper sink SCCs. Random triangle-reversal samples at orders 11 and 13 found no counterexamples, but this is finite heuristic evidence only. Existing source/sink escape and undirected diameter-at-most-three results remain valid and do not imply strong connectivity.
+
+
+### 2026-12-15 10:32Z — parity boundary conductor (run d9)
+- Main lease 3567a9ecfe70c925618487020a1267ac83e783e8, issue #5948 claim 7731306180. Earliest release 11:22:46.220Z. New proof parity-boundary-conductor-agent124.md: exact odd conductor, all-even-degree reduction to degree two, sharp constant 1 and exact A>=4096 reduction to product-budget K(t). Generic monoid, not new original solution. Pinned CI 44c4f9e90c018b57ccb332d1bb28db54373f7200; local odd strict Lean and independent core enumeration pass, split per-cap CI pending. Next sharpen K(t), explore actual zero-boundary FKM case; request independent reviews.
