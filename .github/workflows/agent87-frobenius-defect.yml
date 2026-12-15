@@ -4,6 +4,7 @@ on:
     branches:
       - ci/agent87-frobenius
     paths:
+      - lean-toolchain
       - problems/rectangular-sandpile-contact-depth/im-results/frobenius_defect_agent87.lean
       - problems/rectangular-sandpile-contact-depth/sims/test_frobenius_defect_agent87.py
       - problems/rectangular-sandpile-contact-depth/im-results/exact-frobenius-defect-agent87.md
@@ -16,9 +17,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean4-action@v1
+      - uses: leanprover/lean-action@v1
         with:
-          lean-version: leanprover/lean4:v4.36.0-rc2
+          auto-config: false
+          build: false
+          test: false
+          lint: false
       - name: Kernel-check exact Frobenius factorization
         run: |
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/rectangular-sandpile-contact-depth/im-results/frobenius_defect_agent87.lean
