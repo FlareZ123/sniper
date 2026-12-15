@@ -105,7 +105,7 @@ Let l be the number of components, d the binary rank of the perturbation at x=1 
 
 For the quadratic prime take x of order 3. If u is the number of components with g_C not divisible by 3, the exact difference is k-c=l-c-u. Therefore A132's border construction (also after any joint witness quotient) gives a full extension with quadratic eigenspace dimension <=max(0,l-c-u). The uniform cap 2 supersedes the older 3; compatible lower-rank classes have cap 0 and compatible higher-rank classes cap 1 even before considering u.
 
-Reverse the target order and complement every diagonal bit. Its endpoint matching and marked edges are identical, but its target wrap direction reverses. Fix component orientations in both descriptions. Only the component containing the target wrap changes g_C, by +2 or -2. For x!=0,1 in characteristic two, x^2!=1, so at most one of those two target orientations has that component trivial. For incompatible classes both orientations have the same binary rank. Hence in each such matching pair, at most one orientation can need the full cap 2; the other has cap at most 1 (and the same decrement applies with additional unmarked nontrivial components). One must not assume which orientation has this stronger bound, because the two orientations may also differ in binary nullity and common-kernel metadata. The current runner does not use this last paired refinement; it is available for further improvement.
+Reverse the target order and complement every diagonal bit. Its endpoint matching and marked edges are identical, but its target wrap direction reverses. Fix component orientations in both descriptions. Only the component containing the target wrap changes g_C, by +2 or -2. For x!=0,1 in characteristic two, x^2!=1, so at most one of those two target orientations has that component trivial. For incompatible classes both orientations have the same binary rank. Hence for the **quadratic root** in each such matching pair, at most one orientation can need the full cap 2; the other has quadratic cap at most 1 (and the same decrement applies with additional unmarked nontrivial components). For other primes the favored orientation may differ, so this pairing argument alone does not lower a uniform all-nonbinary cap of one particular orientation. One must not assume which orientation has this stronger bound, because the two orientations may also differ in binary nullity and common-kernel metadata. The current runner does not use this last paired refinement; it is available for further improvement.
 
 ## 5. Exact factorial-moment gain-aware census
 
@@ -274,3 +274,63 @@ Let Q(n',d',r',g',lo,hi,K') be any valid graph upper count for the indicated nul
 Take the minimum over z, including z=0. If rho/type is unknown, take the maximum of this minimum over all geometrically admissible rho/type, or include any independent active-radical cap by taking a minimum for each *same* profile. The rank budget (7) can drop even when W is coisotropic (r=c, so every external witness lies in R), provided its intersection has positive symmetric rank. In the totally h-null radical case b=0 this specializes to the perpendicular-witness incidence, still with the exact common-kernel intersection and denominator. In impossible profiles the quotient count is zero. This is an upper bound, not a lower count or an enumeration of realizable perturbations.
 
 Implementation and literal small-dimensional diagnostics are provided separately below. The proof of (7)--(11) is analytic and does not depend on a CI pass. No new finite size or original-count result is claimed.
+
+## 8. Rational census of all universal-gain components with one or two cross edges
+
+The size-two deletion in Section 5 extends to unmarked components of arbitrary size with one cross B edge, and unmarked components with two cross B edges and nonzero gain. All have gain of absolute value 1 or 2, lowering the spectral cap at *every* nonbinary root.
+
+### 8.1. Exact component weights
+
+An alternating component on s fixed labeled rainbow A-edges is encoded by a cyclic ordering anchored at one fixed label and one traversal-start color bit at each edge. There are (s-1)! orders and 2^s words; reversal identifies two encodings per matching, including s=1 and s=2. A B edge is cross precisely when consecutive start bits agree. If C is the cross count and w the number of start bits equal to 1, the ordinary absolute gain is |s-2w|. Write s-C=2q for the number of transitions. For q>0 the number of cyclic color words with w ones and 2q transitions is
+
+    (s/q) binom(w-1,q-1) binom(s-w-1,q-1).                   (12)
+
+Indeed a word is an alternating list of q positive one-run lengths and q positive zero-run lengths; choose the position of a distinguished one-run start and divide by q. For q=0 the words are constant. Consequently for positive absolute gain G, where 0<G<=C and C-G even, the exponential component weight (matching count divided by s!) for q>0 is
+
+    (1/q) binom(q+(C-G)/2-1,(C-G)/2)
+          binom(q+(C+G)/2-1,(C+G)/2).                       (13)
+
+The factor 2 for the two signs cancels the reversal factor. At q=0 the weight is 1/s if G=s and zero otherwise. Formula (13) also counts gain divisible by a specified order, or gain a positive power of two, without enumerating words.
+
+For C=1, s odd, necessarily G=1 and the weight is 1 at every odd s (including s=1). For C=2 and G=2, s even, the weight is s/4 (including s=2). The exponential generating functions for these two selected families are exactly
+
+    F_1(z)=z/(1-z^2),
+    F_2(z)=z^2/[2(1-z^2)^2].
+
+The first family uses one odd component and one cross edge; the second uses one even component and two cross edges. Both are active (not counted in the inactive component statistic J).
+
+### 8.2. Exact selected-component factorial moments
+
+Let H count unmarked components in either family. For selecting h_1 first-family and h_2 second-family components, put A=h_1+2h_2 and M=A+2k. Their exponential series is
+
+    F_1(z)^h_1 F_2(z)^h_2/(h_1! h_2!)
+      = z^A/[2^h_2 h_1! h_2! (1-z^2)^A].
+
+Deleting these components preserves both marks, the marked category, inactive count J, q marked inactive components, marked B-edge type, and the special-subset condition of A117. For h_1+h_2>0 the exact contribution of selected components of total size M to the factorial moment is
+
+    [(N-1)!/(N-1-M)!]
+      * binom(k+A-1,k)/(2^h_2 h_1! h_2!)
+      * D(N-M,l-h_1-h_2,o-h_1,cat,C-A,q,kind,J).           (14)
+
+The factorial chooses and labels the deleted component assembly among the N-1 non-A-mark edges; division by factorials forgets the order among components of each family. Equivalently choose a subset of M labels, then a labeled assembly counted by M! times the exponential coefficient. This proves integrality. M<=N-1. Summing (14) over h_1+h_2=h and feasible k gives E_h(J)=sum_B binom(H(B),h). For h=0 use the original D. Exact binomial inversion gives the numbers with H=0,H=1,H>=2 as in Section 5.
+
+An additional free decrement follows from the marked components themselves. When the marks lie in *distinct* components, every inactive marked component has ordinary gain zero and exactly one wrap, hence adjusted gain +/-1. If q of the marked components are inactive, the uniform nonbinary cap is at most
+
+    max(0,l-c-H-q).
+
+When both marks lie on the same component, its inactive ordinary gain is zero but the two wrap exponents can cancel; do not subtract q uniformly. For the quadratic cap only, the two orientations differ by 2 in that component, so one of them loses it. The orientation-pair refinement is distinct from the universal bound and is not used by the current full-spectrum runner.
+
+### 8.3. Safe short-moment relaxation
+
+Exact inversion can be expensive in large classes. The first three moments give certified upper capacities. For each fixed inactive statistic J and each fixed special/non-special class, write T=E_0. Bonferroni inequalities give
+
+    #{H=0} <= T-E_1+E_2,
+    #{H<=1} <= T-E_2+2E_3.
+
+The first follows from the even truncation of (1-1)^H. For the second, the polynomial on the right, evaluated on one H, equals 1 for H=0,1, 0 for H=2,3, and is nonnegative for H>=4 (indeed 1-binomial(H,2)+2 binomial(H,3)). Clip both upper capacities to [0,T], and the first also to the second. Denote the resulting capacities by U_0,U_01. It is safe to use the pseudo-counts
+
+    (U_0, U_01-U_0, T-U_01)
+
+with caps for H=0,1,>=2 respectively: there exists a relabeling of the actual matchings that only moves them to a *smaller* H bin, so each assigned cap is still a valid upper cap. All other metadata remain fixed; no assumption on independence or exact realization of the upper capacities is made. Apply this separately to the special class and its complement, subtracting their moments first, so that one never allocates a special pseudo-bin outside its total capacity. The uniform color sieve applies to each assigned class. For l-c<=1 only the first upper capacity is needed; if l-c is already zero no new moments are needed. Exact inversion is available for smaller classes.
+
+This yields a gain-aware census extension without any new matching enumeration. It retains all-rank coverage and the original denominator of the finite tournament construction. Equations (12)--(14) and the capacity relaxation are analytic; numerical results require a complete executed sum.
