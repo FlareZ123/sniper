@@ -145,6 +145,27 @@ theorem zero_cost_four_cycles_independent_mod_old
     simp [isOldPortOrMarked]
   · exact hbbUnique
 
+def symmetricDifference {E : Type} [DecidableEq E] (xs ys : List E) : List E :=
+  xs.filter (fun e => decide (e ∉ ys)) ++ ys.filter (fun e => decide (e ∉ xs))
+
+def sharedBBExampleOne : List (PortGraphEdge 4 2) := fourCycle 0 1 0 1
+def sharedBBExampleTwo : List (PortGraphEdge 4 2) := fourCycle 2 3 0 1
+
+/-- Two cycles sharing a BB edge can have their symmetric difference entirely
+    in the old port/marked edge set. Thus private marked edges alone do not
+    imply independence modulo the old cycle space. -/
+theorem shared_bb_edge_counterexample_old_cycle :
+    symmetricDifference sharedBBExampleOne sharedBBExampleTwo =
+      [PortGraphEdge.port 0 0, PortGraphEdge.port 1 1,
+       PortGraphEdge.marked 0 1, PortGraphEdge.port 2 0,
+       PortGraphEdge.port 3 1, PortGraphEdge.marked 2 3] := by
+  decide
+
+theorem shared_bb_edge_counterexample_is_old :
+    ∀ e ∈ symmetricDifference sharedBBExampleOne sharedBBExampleTwo,
+      isOldPortOrMarked e = true := by
+  decide
+
 theorem zero_cost_four_cycles_independent
     {n m : Nat} (a b : Fin n → Fin n) (u v : Fin n → Fin m)
     (hpair : ∀ i j, a i = a j → b i = b j → i = j)
@@ -167,5 +188,7 @@ theorem zero_cost_four_cycles_independent
 #print axioms four_cycle_has_private_marked_edge
 #print axioms zero_cost_four_cycles_independent
 #print axioms zero_cost_four_cycles_independent_mod_old
+#print axioms shared_bb_edge_counterexample_old_cycle
+#print axioms shared_bb_edge_counterexample_is_old
 
 end ZeroCostCycle147
