@@ -50,3 +50,23 @@ if [ "$status" -gt 1 ]; then
   exit "$status"
 fi
 echo "no_kneser_exit=$status (0=excluded by parallel constraints alone, 1=Kneser pruning needed)"
+echo "p=17 target-65 conservative control: drop pairwise cross-extrema and Kneser pruning"
+python3 - <<'PY'
+src = "$ROOT/problems/sun-rank-two-lifted-zero-sums/sims/quotient17-plane3-agent146.cpp"
+dst = "/tmp/quotient17-plane3-conservative.cpp"
+s = open(src).read()
+s = s.replace("if(plane3&&!parallel_ok())return;", "if(plane3&&!parallel_ok())return;")
+s = s.replace("for(int i=0;i<(int)layers.size();i++)for(int j=0;j<(int)layers.size();j++)if(i!=j && layers[i].second+layers[j].first>19)return false;", "")
+s = s.replace("if(plane3&&mass>=40&&kneser())return;", "if(false && plane3 && mass>=40 && kneser())return;")
+open(dst, "w").write(s)
+PY
+g++ -O3 -std=c++17 -Wall -Wextra /tmp/quotient17-plane3-conservative.cpp -o /tmp/quotient17-plane3-conservative
+set +e
+/tmp/quotient17-plane3-conservative 6 19 65 1 2 3
+status=$?
+set -e
+if [ "$status" -gt 1 ]; then
+  echo "invalid conservative control exit status: $status" >&2
+  exit "$status"
+fi
+echo "conservative_exit=$status (0=excluded without cross/Kneser pruning, 1=feasible witness)"
