@@ -1,0 +1,17 @@
+name: Agent28 local independence cut expansion
+on:
+  push:
+    branches:
+      - ci/agent28
+    paths:
+      - 'problems/finite-induced-saturation-flip/sims/local_independence_cut28.py'
+      - '.github/workflows/agent28-local-independence-cut.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaust signed-mask plane profiles
+        run: python3 'problems/finite-induced-saturation-flip/sims/local_independence_cut28.py'
