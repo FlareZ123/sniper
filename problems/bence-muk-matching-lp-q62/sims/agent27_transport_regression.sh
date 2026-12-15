@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Regression target: exact rank-seven saturation plus a rank-nine cut/transport probe.
+
 python3 neutral_transport27.py transactional_layered_agent138.cpp neutral27.cpp
 python3 cut_oracle27.py neutral27.cpp cut27.cpp
 g++ -O3 -march=native -fopenmp -std=c++20 cut27.cpp -o cut27
