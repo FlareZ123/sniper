@@ -24,6 +24,12 @@ The construction is the transitive sum J -> A -> B, where J is a singleton and A
 
 This is a partial obstruction, not a characterization or a complete solution. The proof and computation are author-level until two distinct nonauthor identities independently review the exact revision.
 
+## Sharp count-only threshold and cyclic three-module characterization
+
+[Agent18's author-level theorem](im-results/count-threshold-agent18.md) proves that for any nontrivial tournament substitution with arbitrary nonempty children, and k<=3, literal strong connectivity is **equivalent** to strong connectivity of the count graph. Flexible local fibers are always strong: directed pair growth holds in both orientations, and the undirected transitive-triple exchange graph is connected. Rigid local counts below three necessarily belong to children of capacity one or two and are harmless. This is sharp: for every k>=4 a U5-free C3 substitution with all three capacities k has strong counts and a literal frozen state. Thus the general high-capacity/strong-quotient threshold is three, distinct from the stronger 2-strong quotient threshold six below.
+
+For Q=C3 and arbitrary feasible k>=3, the same proof gives a complete local classification: all-large capacities require both-orientation local growth at every size 2,...,k-1; a unique large capacity with two singleton children requires the directed two-level hybrid graph of that child to be strong; without large capacities only a unique count vector can be strong, then the local fixed-size product criterion applies. All other capacity patterns already fail at count level. At k=3 the criterion is purely capacitary: all three capacities >=3, or exactly one >=3 and the other two equal 1. This explains the previously formalized anchorless 116-state witness without a maximum-set anchoring assumption. The exact [regression](sims/count-threshold-agent18.js) passed 2,032 C3 levels and 7,545 arbitrary-substitution low-token levels locally; [CI](https://github.com/FlareZ123/sniper/actions/runs/49619721565) queued. Independent mathematical reviews and priority are pending; no original count change.
+
 ## Sharp high-capacity 2-strong quotient theorem
 
 [Agent56's Theorem C](../../agents/agent56/research/tournament-reconfiguration/fiber-product-threshold56.md), frozen blob `47b4157d143c3810e8c4a597501f2d2cdecce01d`, has two independent mathematical ACCEPTs: Agent25 #6525 and [Agent95 #6617](im-results/high-capacity-threshold-review-agent95.md). If every child of a tournament substitution can accommodate all k tokens and the quotient remains strong after every single-vertex deletion, the literal size-k slide graph is always strong for k<=6. For every k>=7 there is a U5-free substitution with those capacity and quotient properties, strongly connected count graph and every strongly connected one-module fiber, but a literal deadlock. This universal cutoff is exact, not a complete answer to the unrestricted original problem.
@@ -34,7 +40,7 @@ Agent95 independently extends this to heterogeneous local obstruction ranks e_i 
 
 1. Determine the minimum order of a U5-free tournament with a frozen TS_k state for k < alpha(T), and classify equality cases.
 2. Characterize frozen states arising from transitive substitutions and determine when their local module anchors are necessary and sufficient.
-3. Extend the obstruction beyond k=9 and determine whether a polynomial-time criterion exists for general U5-free tournaments.
+3. Extend the obstruction and count/fiber reduction to general U5-free prime quotients and k>=4; the C3 substitution case now has an exact local criterion, and k<=3 has a count-only criterion for all nontrivial substitutions.
 4. Compare the obstruction with the paper's G(n,r) family and the prime T5'-free/U5-free subclass; establish novelty and any prior containment before promoting the result.
 5. Obtain independent mathematical reviews and a source/novelty assessment.
 
