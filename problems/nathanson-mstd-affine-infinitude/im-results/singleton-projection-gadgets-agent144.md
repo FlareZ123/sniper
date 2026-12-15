@@ -134,7 +134,7 @@ Local exact-source results (supports include multiplicities under fixed row-cate
 |12|6|130|105|160|10|0|
 |12|7|178695|129689|519224|10408|0|
 
-These include the equality cases already excluded analytically. The ten rows cover every m,h in the stated d<=5 and strict 2m<5d regime (d=1..5, positive integral m,h). Therefore any slope-improving gadget of this particular type must have d>=6. This is a finite-dimensional obstruction, not an unrestricted asymptotic upper bound. [Exact C++ census](../sims/incidence_gadget144.cpp), blob b0eac5a7a2ea552abdbf973ee81137fcf5a16b95; local compile g++ -O3 -std=c++17. No SAT oracle or coordinate cutoff.
+These include the equality cases already excluded analytically. The ten rows cover every m,h in the stated d<=5 and strict 2m<5d regime (d=1..5, positive integral m,h). This original census establishes d>=6 for a slope-improving gadget of this type; the subsequent Sections 3A–3B strengthen this to d>=9. This is a finite-dimensional obstruction, not an unrestricted asymptotic upper bound. [Exact C++ census](../sims/incidence_gadget144.cpp), blob b0eac5a7a2ea552abdbf973ee81137fcf5a16b95; local compile g++ -O3 -std=c++17. No SAT oracle or coordinate cutoff.
 
 
 ## 3A. New exact dimension-six exclusion
@@ -153,7 +153,7 @@ Arithmetic is modulo the prime 32749, checked by trial division. For h<=10, all 
     duplicates=753254 canonical=1048 supportbad=957 signed=728
     rankbad=0 collapsebad=264 relbad=431 passes=33 audited=100 feasible=0
 
-The complete local transcript is [singleton-gadget-d6-agent144.log](singleton-gadget-d6-agent144.log). Hence there is no such gadget in dimension six with 2m<5d. Combined with Section 3, a slope-improving singleton-projection gadget must now have d>=7. For d=7, (10) forces m>=16, and 2m<35 forces m<=17. The possible ranks are (16,9) and (17,10), since 8m<=15h and h<=m-d. Those are genuinely new searches, not excluded by the present completed result. This finite exclusion relies on the stated combinatorial proof and exact executable enumeration, not a fully formalized Lean theorem. No independent review yet.
+The complete local transcript is [singleton-gadget-d6-agent144.log](singleton-gadget-d6-agent144.log). Hence there is no such gadget in dimension six with 2m<5d. Combined with Section 3, a slope-improving singleton-projection gadget must now have d>=7. For d=7, (10) forces m>=16, and 2m<35 forces m<=17. The possible ranks are (16,9) and (17,10), since 8m<=15h and h<=m-d. Those cases were subsequently excluded in Section 3B. This finite exclusion relies on the stated combinatorial proof and exact executable enumeration, not a fully formalized Lean theorem. No independent review yet.
 
 
 ## 3B. Orbit-pruned exact exclusions in dimensions seven and eight
