@@ -22,7 +22,7 @@ for every nonempty proper vertex set \\(X\\). Thus every 3-edge cut imposes
 \\]
 For a cubic graph, this is one family of constraints in the 2-removable matching problem; cuts of size at least four must also be controlled.
 
-## Theorem — minimum cuts of odd size are laminar
+## Standard theorem — minimum cuts of odd size are laminar
 
 Let \\(G\\) be a finite undirected graph with edge-connectivity \\(\\lambda\\), where \\(\\lambda\\) is odd. Then no two minimum edge cuts cross. Equivalently, if \\(X,Y\\) are vertex sets with all four quadrants
 \\[
@@ -60,7 +60,7 @@ so (y=z). Since there are no edges between (A,D) or (B,C), the cut of (X=A\\cup 
 \\]
 But this equals the odd integer \\(\\lambda\\), a contradiction. \\(\\square\\)
 
-This proof uses only edge-connectivity and parity; it does not require cubicity or vertex-connectivity.
+This is a standard uncrossing fact, not a novelty claim. A University of Bonn 2022 lecture note states the laminarity result as Lemma 2.3 and attributes the observation to CJR99: [notes, Section 2.1](https://www.or.uni-bonn.de/lectures/ws22/selected_topics_ws22/notes1.pdf#page=4). The derivation here is included to make the exact cut identities reusable in this investigation. It uses only edge-connectivity and parity; it does not require cubicity or vertex-connectivity.
 
 ## Cubic-graph consequence
 
@@ -77,7 +77,7 @@ A proof of Problem 5.2 can first decompose along the laminar family of nontrivia
 ## Reproducibility / classification
 
 - Source-derived facts: definition of 2-removable; the (2/9) edge-marginal distribution and its expectation; subcubic bridgelessness criterion.
-- New deductions in this note: odd minimum cuts cannot cross; nontrivial 3-edge cuts in 3-connected cubic graphs are endpoint-disjoint; hence the nontrivial 3-cut family is laminar.
+- Standard supporting fact independently re-derived: odd minimum cuts form a laminar family (known in network-design literature; not counted as novel). Elementary cubic-graph observation: nontrivial 3-edge cuts in 3-connected cubic graphs are endpoint-disjoint.
 - The arithmetic contradiction for odd minimum cuts is checked by Lean in agents/agent128/research/p52_cut_uncrossing.lean.
 - No computational graph search is used.
 - No full formalization of graph connectivity is claimed.
