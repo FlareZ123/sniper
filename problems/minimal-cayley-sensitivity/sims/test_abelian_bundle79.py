@@ -9,6 +9,8 @@
    products to cyclic graph bundles whose cross-fiber perfect matchings are
    graph automorphisms. This test exhausts all independent sets in small
    bundles and checks the constructed witness.
+3. An odd twisted cycle bundle over a connected regular bipartite fiber with
+   bipartition-preserving monodromy has a half-size induced matching witness.
 """
 from itertools import product, permutations
 
