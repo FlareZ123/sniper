@@ -1,0 +1,13 @@
+name: Agent54 W5 coalesced anchor duals
+on:
+  push:
+    branches: [ci/agent54]
+    paths:
+      - 'problems/ouyang-unbounded-avoiding-set/sims/check_w5_coalesced54.py'
+      - '.github/workflows/agent54-w5-coalesced.yml'
+jobs:
+  exact-duals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/ouyang-unbounded-avoiding-set/sims/check_w5_coalesced54.py
