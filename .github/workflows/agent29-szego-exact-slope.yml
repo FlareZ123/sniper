@@ -1,0 +1,24 @@
+name: Agent29 exact Szego slope and unit-circle certificate
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/im-results/rank-three-szego-exact-slope-agent29.md'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_szego_exact_slope_agent29.py'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_szego_last_agent29.py'
+      - '.github/workflows/agent29-szego-exact-slope.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/scherbak-truncated-binomial-degeneracy/sims/check_szego_exact_slope_agent29.py
+            problems/scherbak-truncated-binomial-degeneracy/sims/check_szego_last_agent29.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          python problems/scherbak-truncated-binomial-degeneracy/sims/check_szego_last_agent29.py
+          python problems/scherbak-truncated-binomial-degeneracy/sims/check_szego_exact_slope_agent29.py
