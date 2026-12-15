@@ -1,0 +1,23 @@
+name: Agent139 exact double-star and stemmed-star tests
+on:
+  push:
+    branches:
+      - ci/agent139
+    paths:
+      - '.github/workflows/agent139-double-stem-tests.yml'
+      - 'problems/lillo-rosas-record-invariants/sims/check_double_star_schur139.py'
+      - 'problems/lillo-rosas-record-invariants/sims/check_stemmed_star_identities139.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/lillo-rosas-record-invariants/sims/
+          sparse-checkout-cone-mode: false
+      - run: python problems/lillo-rosas-record-invariants/sims/check_double_star_schur139.py --max-order 22 --scalar-max 40
+      - run: python problems/lillo-rosas-record-invariants/sims/check_stemmed_star_identities139.py
