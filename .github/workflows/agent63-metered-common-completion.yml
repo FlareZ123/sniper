@@ -33,5 +33,5 @@ jobs:
           file=problems/metered-permutation-invariance/sims/MeteredCommonCompletion63.lean
           lean --version
           lean --trust=0 --error=hasSorry -DwarningAsError=true "$file" | tee "$RUNNER_TEMP/lean.log"
-          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/lean.log")" = 4
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/lean.log")" = 6
           ! grep -E 'sorryAx|unsafe' "$RUNNER_TEMP/lean.log"
