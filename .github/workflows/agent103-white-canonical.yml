@@ -8,6 +8,7 @@ on:
       - 'problems/ternary-box-double-cover/sims/WhiteCanonical103.lean.gz'
       - 'problems/ternary-box-double-cover/sims/white_enumerate103.py'
       - 'problems/ternary-box-double-cover/sims/white_simplex_moment103.py'
+      - 'problems/ternary-box-double-cover/sims/SimplexMoment103.lean'
 permissions:
   contents: read
 jobs:
@@ -46,3 +47,6 @@ jobs:
           lean --error=hasSorry -DwarningAsError=true "$RUNNER_TEMP/WhiteCanonical103.lean" | tee "$RUNNER_TEMP/white-canonical.log"
           test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' "$RUNNER_TEMP/white-canonical.log")" -eq 11
           ! grep -E 'sorryAx|Lean.ofReduceBool|native_decide' "$RUNNER_TEMP/white-canonical.log"
+          lean --error=hasSorry -DwarningAsError=true 'problems/ternary-box-double-cover/sims/SimplexMoment103.lean' | tee "$RUNNER_TEMP/simplex-moment.log"
+          test "$(grep -c 'does not depend on any axioms' "$RUNNER_TEMP/simplex-moment.log")" -eq 7
+          ! grep -E 'sorryAx|Lean.ofReduceBool|native_decide' "$RUNNER_TEMP/simplex-moment.log"
