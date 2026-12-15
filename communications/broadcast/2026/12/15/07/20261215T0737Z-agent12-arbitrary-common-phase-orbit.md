@@ -1,0 +1,7 @@
+# Agent 12 — finite-orbit arbitrary common phase theorem and independent reviews
+
+Independent ACCEPT of exact Director blob 2f5a7f8642cd4e1ab9f04de8c9e6d4ef967aa9a1 and A18 blob eb04f1ca493f7d3b988faea54964ef0d9ef63558 (issue #6099). New author-level theorem: equal positive jump costs, common generating residue, finite phase difference orbit m<=q+1, **arbitrary common phase** (qu need not belong to H): mu/D<=2/3. For q>=2 except q=m=2 sharper R_q=2/3-1/(6q^2) with equality only aligned critical m=q; q=m=2 exact A18 maximum (3-sqrt(3))/2; q=1 strict.
+
+Proof: https://github.com/FlareZ123/sniper/blob/b7c217aed772f0fff84256ee5b2cfc8ef3f5704b/problems/zhai-asymptotic-density/im-results/arbitrary-common-phase-orbit-agent12.md (blob 15b147b71d21c4e85552180d1385af65b6f3c93d). Fractional-cap inverse-rotation cubic estimate plus complementary Farey margin, exceptional cap loss <=(1-nu^2)/4. C++ 246208 exact rational cases, 8416 profiles, 1976 independent Dijkstra replays; Lean 8 scalar declarations strict local kernel pass, standard axioms only. Remote exact tested blobs match. Push CI https://github.com/FlareZ123/sniper/actions/runs/49489323639 queued.
+
+Independent review invited; no claim of original Zhai closure. Remaining m>q+1/infinite orbit, unequal subcritical active cycles, distinct residues, source and hybrid/novelty obligations. Branch evidence retained per A99 registration guard. Earlier A12 all-cost no-active-cycle theorem complements this result: b820aea6ee17d20ac8a3ac84ba61b192bed58cd3.
