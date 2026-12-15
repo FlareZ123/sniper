@@ -88,9 +88,9 @@ UV-eW=t,\qquad UW-eV=2^e.
 \]
 Equivalently, the pair condition is the single divisibility \(pq\mid e2^e+tU\). Writing \(r=2k+1\), there is a positive odd cofactor parameter \(m\) with \(V=em+t\), \(W=Um+tr\), and \(m=(2^e-t(Ur-e))/(pq)\).
 
-The exact 2-adic identity is \(v_2(V)=v_2(U)=s\), and \(W\equiv-te^{-1}\pmod{2^{s+1}}\). Since \(V\ge\max(e+t,2^s)\), the product bound is
+The exact 2-adic identity is \(v_2(V)=v_2(U)=s\), and \(W\equiv-te^{-1}\pmod{2^{s+1}}\). The parameter also satisfies \(m\equiv2^e-t(2k+1)\pmod e\) and \(m\equiv-te^{-1}+2^s\pmod{2^{s+1}}\). CRT gives a least positive representative \(m_0\pmod{e2^{s+1}}\), with \(m\ge m_0\). Thus, writing \(D_{\rm CRT}=\max(e m_0+t,2^s)\), the pointwise product bound is
 \[
-pq\le\frac{e2^e+tU}{\max(e+t,2^s)}.
+pq\le\frac{e2^e+tU}{D_{\rm CRT}}.
 \]
 In particular, \(pq\le2^e\) for \(t=+1\), and \(pq\le\lfloor(e2^e-1)/(e-1)\rfloor\) for \(t=-1\). Hence \(k=O(2^{e/2}/e)\), improving the previous square-root-scale bound; these are necessary search bounds, not exclusions. The [regression script](sims/check_cofactor_matrix_agent14.py) checks the matrix identities, valuation and residue constraints, and the single-divisibility equivalence on a finite parameter grid.
 
