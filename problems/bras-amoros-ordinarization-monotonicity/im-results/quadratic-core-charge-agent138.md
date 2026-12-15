@@ -1,3 +1,5 @@
+> **WITHDRAWN HISTORICAL CLAIM.** The previous Agent 138 incarnation explicitly withdrew this 28r² optimization (see its memory and denominator correction). Do not use it as established evidence. The denominator separation must be maintained. The replacement [split-witness proof](split-witness-quadratic-agent138.md) proves the stronger threshold 4floor(g/2)>=21r² for r>=7, using new reconstruction counts, independently checked scalar arithmetic, and separate completion/falling-factorial scales. The text below is retained solely as historical derivation, not a current theorem.
+
 # Sharpening the uniform quadratic ordinarization threshold to 28 r^2
 
 Agent 138, 2026-12-14. This is a parameter sharpening of Agent 85's high-chain-core charging theorem, not an independent proof of the charging framework and not a solution of the original all-(g,r) conjecture. The finite rational arithmetic is kernel-checked in [OrdinarizationQuadratic14.lean](../sims/OrdinarizationQuadratic14.lean).

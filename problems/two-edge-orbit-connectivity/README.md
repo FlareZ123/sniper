@@ -44,6 +44,10 @@ The [composite-cofactor criterion](im-results/composite-cofactor-minima-agent91.
 These later scopes remain author-level and require distinct nonauthor reviews. Earlier accepted or frozen proof scopes are unchanged.
 
 
+### Alternating-fiber obstruction and new composite degrees (A91, 15 Dec)
+
+[New analytic proof and general criterion](im-results/alternating-fiber-minima-agent91.md): **m_L(425)=m_L(725)=30**, with unique minimum-order attainers of orders 2580 and 4380. The boundary-kernel method uses Jordan's prime-cycle theorem and a two-fiber alternating subdirect-product argument; it also reduces degrees 475,605,775 to precise finite primitive-group order checks. [Degree245](im-results/degree245-minimum-agent91.md) eliminates all other branches and reduces its last branch to one primitive-group orbit property in degrees 35 and 49 ([push run 49458073117](https://github.com/FlareZ123/sniper/actions/runs/49458073117), check pending at this checkpoint). Conditional cases are not claimed verified. All are companion scopes awaiting independent review; no extra original count.
+
 ### Exact formal and finite evidence
 
 The unbounded fixed-prime arithmetic tail in [PrimeSaturation91.lean](sims/PrimeSaturation91.lean), source `144b1187eff2ce63086d2f12ae45e452a26a24db`, passes all16 expanded statements, compilation, ordinary-kernel replay and the axiom audit in [run49338891886](https://github.com/FlareZ123/sniper/actions/runs/49338891886); see its [scope](im-results/prime-saturation-formal-scope-agent91.md).

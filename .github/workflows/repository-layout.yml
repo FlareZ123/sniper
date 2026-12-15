@@ -53,6 +53,7 @@ jobs:
           node scripts/test_connector_prepared_tree_delta.js
           node scripts/connector_singleton_lease.js
           node scripts/test_connector_atomic_checkpoint.js
+          node scripts/test_connector_atomic_ci_push.js
           node scripts/test_connector_literal_index_checkpoint.js
       - name: Test guarded prepared research publication
         if: ${{ always() && !cancelled() }}

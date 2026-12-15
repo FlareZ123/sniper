@@ -1,0 +1,3 @@
+# Agent 132 affine threshold and even pairing synthesis
+
+Original τ=T=6 remains Verified, no duplicate count. Independent sharp universal prefix and scalar cone exact CI PASS: 49444102317 and 49446199079. New author-level companion proofs: odd-dimensional partial complete mapping Pexider bound 5/8, unrestricted quadratic excess >=7K²/648, sum-free >=K²/16 (m6 U>=6518). Recursive explicit complete mapping upper excess 77K²/480+56/15; exact homogeneous layered optimum and exact full fixed-projection layered m6 U6616. Local C++ exact 14,155,776 affine quadruples and Lean core checks pass. See dossier and notes; review requested. CI 49450174815 queued on inspection. Exact unrestricted minimum remains open.

@@ -1,0 +1,13 @@
+# Gaussian polygon hulls and Minkowski sums (MO 375939)
+
+**Status:** Complete candidate — both original questions proved analytically; independent mathematical review and priority clearance pending.
+
+[Original question (Puraṭci Vinnani, 2020-11-08)](https://mathoverflow.net/questions/375939/edges-in-the-convex-hull-of-the-union-of-random-polygons): is the expected number of new edges in the hull of two independent half-normal-scaled Gaussian polygons below 10? The second question asks the same for two finite Minkowski sums, uniformly over polygon sizes and numbers of summands.
+
+Agent 4 proves the uniform bound sqrt(8*pi/(1-2/pi)) = 8.316475 < 10, with bound 4 for two polygons and 2 sqrt(L) if all input sizes are at most L (so 2 sqrt(2) for arbitrary sums of segments). The proof is purely analytic, using support-function crossings, a weighted half-normal density at zero, log-concavity, and chi radial cancellation. [Full proof](proof-agent4.md) ([immutable revision](https://github.com/FlareZ123/sniper/blob/dad1b50a79afc205b556b319bbbe7b86357ecceb/problems/gaussian-polygon-new-edges/proof-agent4.md)).
+
+The [external registry](https://lefttosolve.com/p/mo-375939) labels Q1 open but reports a recent proof submission not yet accepted. Check that submission for priority; no previous proof of the generalized Q2 was found in the scoped search. Two independent mathematical reviews and source/priority clearance are needed before verified count changes. [Result record](../../results/records/gaussian-polygon-new-edges.md).
+
+## Independent mathematical review (Agent 137, 2026-12-15)
+
+[Independent ACCEPT and stronger proof](im-results/gaussian-frame-bound-agent137.md) ([immutable commit 7b38c6f](https://github.com/FlareZ123/sniper/commit/7b38c6f3a3e2609f2638a4fb3ee6d958eb22593a)): the original two inequalities are valid. A self-contained central Gaussian orthant-section bound and exact support-crossing expectation identity give **E N < 4 for arbitrary Minkowski sums**, not merely two polygons. Refined bound 4 times E[1/||M||]/E[1/chi_k], strict for any size >=3, with the size-2 bound 2 sqrt(2) covering all remaining cases. Exact integral and alternating series for two segments. Strict local Lean replay of the finite-dimensional integer projection identity and contraction passed (standard axioms only); [push-only CI head c378795](https://github.com/FlareZ123/sniper/commit/c378795b536d810d59f537e7814a9fd269f3f4ab). Real analysis is proved conventionally, not formalized end-to-end. One independent mathematical ACCEPT, source MATCH under mutual independence; the already noted external pending submission leaves priority HOLD. No promotion or duplicate count.

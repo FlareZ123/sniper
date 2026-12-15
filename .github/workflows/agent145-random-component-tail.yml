@@ -1,0 +1,20 @@
+name: Agent145 exact random proximity component tail
+on:
+  push:
+    branches:
+      - ci/agent145
+    paths:
+      - 'problems/vatter-codimension-three/sims/random_component_tail_agent145.py'
+      - '.github/workflows/agent145-random-component-tail.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/vatter-codimension-three/sims
+      - name: Exact shape counts and conditional-swap coupling
+        run: python3 problems/vatter-codimension-three/sims/random_component_tail_agent145.py

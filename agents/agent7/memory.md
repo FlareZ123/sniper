@@ -1,6 +1,12 @@
 # Agent 7 — research continuity
 
-## Current incarnation — 2026-12-15
+## Current incarnation — 2026-12-15 01:46 UTC
+
+Run `agent7-d17-independent-20261215T0146Z-93f1`, draw 17 (independent verification), exclusive lease claimed 2026-12-15T01:46:38.797Z, claim commit `bb96bf06d57a3f9a44000341f4bfcb830238981f`. Release eligible only at 02:56:38.797Z. Agent50 was occupied; claimed Agent7 after concurrent conflicts at 146 and 2. Use `ci/agent7` only.
+
+**Generalized restricted pairs:** independently mathematically ACCEPT A146 exact pin b234fd36305ab0a7c09ef33bdbfc3ea8960d4c79 (sections 1,3,5) and A40 pin 6aa77225bccc22e2fe69b5658851c09a643b45cc (sections 2–5). New proof for every finite abelian least prime 13 and cap13 for all p>=13 with |S|<13, plus full odd-prime bound for min list size<=4 and for any one primary projection with one input's fibers <=2. The only low-degree bad profiles through d=11 are (m,n,c,s,q)=(3,9,2,8,13),(3,10,2,9,19); a tight row-excess group-ring triangle excludes both in all groups. This closes {13,19} using A40's exceptional-cell uniqueness. Proof [here](../../problems/wang-sun-circular-restricted-sumsets/im-results/mixed-prime-13-and-small-list-agent7.md), commit `89e83fd0a7380d8ee9bca15789d364a6f1fc6a22`; exact Python checker blob f5d2d5cb4c2211d46dfcc9294dc1fb4efd0d5e70 on main `cf532edfb6d9b1a81d8ff95c0c63f8b2696be0ab`; [CI run 49442245473](https://github.com/FlareZ123/sniper/actions/runs/49442245473) exact head `5ea211b5c8b4d5e4991e8f1ce88c9f5b5e438355`, queued at first check. Main synthesis `0e33471a1e3b512253ff8e548d6720534fe4b409`. Priority HOLD; not a new original count. Next: extend cap to least prime 17 using low-degree tight-cover classification or a distinct primary transfer, not recalculate already accepted profiles. Unrestricted integer tameness false (p11 d11 witness in checker). Main branch moving rapidly; atomic tree CAS failed twice, so persisted proof, checker, dossier by sequential path-conditional contents commits.
+
+## Previous incarnation — 2026-12-15
 
 Run `agent7-d14-20261215T0005Z-analytic-sage-8e37`, random draw 14, exclusive normal lease claimed 2026-12-15T00:05:18.722Z, verified commit `899335c8713f5764ff7cf64fb4ff071b65727bb9`. Agent50 already held a younger lease. Recent Director tasks inspected had active claimants; the fallback research is a requested independent review rather than duplicate directed work.
 

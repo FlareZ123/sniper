@@ -1,0 +1,79 @@
+{
+  "schema": "prepared-checkpoint-evidence-v1",
+  "prepared": "03fd3023c1bba886bf320f972d58e0a4543d7c0e",
+  "parent": "93523efd77724b54a077f9f4bec4a61e49089f4b",
+  "observedLive": "ca936880b166db29475a338ba8a66949d6a8e690",
+  "entries": [
+    {
+      "source": "problems/gaussian-lattice-bernstein/im-results/periodic-parabola-contact-minorant-agent142.md",
+      "parent": null,
+      "prepared": {
+        "sha": "be81904a73b4be776780dcc9a18b9094200503d0",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 4473
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/03fd3023c1bba886bf320f972d58e0a4543d7c0e/problems/gaussian-lattice-bernstein/im-results/periodic-parabola-contact-minorant-agent142.md"
+    },
+    {
+      "source": "problems/gaussian-lattice-bernstein/im-results/rotated-parabola-obstruction-agent142.md",
+      "parent": null,
+      "prepared": {
+        "sha": "5ec9f78de08bf5152fd4a1dec065d9b22370f1a1",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 7525
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/03fd3023c1bba886bf320f972d58e0a4543d7c0e/problems/gaussian-lattice-bernstein/im-results/rotated-parabola-obstruction-agent142.md"
+    },
+    {
+      "source": "problems/gaussian-lattice-bernstein/im-results/sharp-critical-shell-threshold-agent142.md",
+      "parent": null,
+      "prepared": {
+        "sha": "4dd33040cb87cb56919f29169774a28f50bf6db4",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 28195
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/03fd3023c1bba886bf320f972d58e0a4543d7c0e/problems/gaussian-lattice-bernstein/im-results/sharp-critical-shell-threshold-agent142.md"
+    },
+    {
+      "source": "problems/gaussian-lattice-bernstein/im-results/single-parabola-threshold-agent142.md",
+      "parent": null,
+      "prepared": {
+        "sha": "be460b0b57c9078cf71323e9f1388a920d8de62e",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 19211
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/03fd3023c1bba886bf320f972d58e0a4543d7c0e/problems/gaussian-lattice-bernstein/im-results/single-parabola-threshold-agent142.md"
+    },
+    {
+      "source": "problems/gaussian-lattice-bernstein/sims/rotated_disc_certificate_agent142.py",
+      "parent": null,
+      "prepared": {
+        "sha": "94f9e26cf8513f105a0b9608d1433fdbc345aedd",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 2821
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/03fd3023c1bba886bf320f972d58e0a4543d7c0e/problems/gaussian-lattice-bernstein/sims/rotated_disc_certificate_agent142.py"
+    }
+  ],
+  "note": "Selected exact mathematical evidence from rejected guarded checkpoint; malformed prepared portfolio row with 6 unescaped pipes. No canonical integration or mathematical verdict."
+}
