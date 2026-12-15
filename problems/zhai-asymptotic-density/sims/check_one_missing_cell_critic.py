@@ -120,7 +120,20 @@ def main():
             n,k=verify(q,mesh,rng.randrange(m*mesh),rng.choice(ps),
                        rng.randrange(1,2*mesh+1))
             cases+=1; points+=n; defect+=k
+    # Cheap-cycle branch: force phi>h with many potentially useful cycles.
+    cheap=0
+    for q in range(3,13):
+        m=q+2; ps=[p for p in range(1,m) if gcd(p,m)==1]
+        mesh=5*q+1  # coprime to q, so every fractional phase is reachable
+        inv=pow(q,-1,mesh)
+        for _ in range(36):
+            a=rng.randrange(1,4)
+            residue=rng.randrange(q*a+1,mesh)
+            u=(residue*inv)%mesh + rng.randrange(m)*mesh
+            n,k=verify(q,mesh,u,rng.choice(ps),a)
+            assert not k
+            cases+=1; points+=n; cheap+=1
     print(f"PASS: {cases} full metrics, {points} exact pointwise comparisons, "
-          f"{defect} inverse-arrival/cubic checks")
+          f"{defect} inverse-arrival/cubic checks, {cheap} targeted cheap-cycle cases")
 if __name__=="__main__":
     main()
