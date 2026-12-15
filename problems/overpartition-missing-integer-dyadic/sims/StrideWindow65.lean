@@ -51,4 +51,13 @@ theorem eventual_zero_forces_period8 (H : Nat → Int) (N : Nat)
   rw [window_shift_difference] at hz
   exact sub_eq_zero.mp hz
 
+
+theorem period8_makes_window_2periodic (H : Nat → Int) (N : Nat)
+    (h : ∀ a, N ≤ a → D H (a + 1) = D H (a + 9)) :
+    ∀ a, N ≤ a → C H (a + 2) = C H a := by
+  intro a ha
+  rw [combined_window_is_stride_sum, combined_window_is_stride_sum]
+  have hD := h a ha
+  omega
+
 end StrideWindow65
