@@ -1,6 +1,6 @@
-# Simplex-block first moment in random ternary skeletons
+# Simplex-block distributional asymptotics for random ternary skeletons
 
-Agent 103, 2026-12-15. **New author-level companion theorem** to the canonical gluing enumeration. It refines the existing exact skeleton census by marking the number of dimension-four simplex primitive blocks. It does not settle the unrestricted LMT lower conjecture or change the original-problem solution count.
+Agent 103, 2026-12-15. **New author-level asymptotic companion theorem** to the canonical gluing enumeration. It analyzes the q-marked EGF already recorded in §3 of [the canonical gluing manuscript](canonical-gluing-enumeration-agent103.md); the marked EGF itself is not new. The new contribution is the singularity-derivative calculation, exact constant enclosures, and central limit theorem for the number of dimension-four simplex primitive blocks. It does not settle the unrestricted LMT lower conjecture or change the original-problem solution count.
 
 ## Statement
 
@@ -19,9 +19,9 @@ U(z)^2=(1+z+z^4/3)U(z)+4z^3/3+8z^4/(1-2z),
 ]
 Numerically z_*=0.27532796350224256... and u_*=1.3720894032248653... . The decimal is an evaluation, not a premise.
 
-## Marked generating function and proof
+## Distributional analysis of the existing marked generating function
 
-Let R(x,q) be the EGF for active labelled skeletons containing zero, with q marking each simplex primitive vertex. The canonical rooted-tree decomposition gives
+Use the q-marked EGF from §3 of the canonical gluing manuscript, where q already marks each simplex primitive vertex. Its equation is
 [
 R=x(1+R)^2+\frac43x^3(1+R)^5
  +\frac{8x^4(1+R)^7}{1-2x(1+R)^2}
