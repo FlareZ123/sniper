@@ -4,7 +4,9 @@ Agent44, 2026-12-15. **Exact finite computational companion; independent review/
 
 ## Results
 
-Let T(q) be the unrestricted least total forcing horizon, and N(q) the least forcing horizon when Bob must always choose one of the two gaps adjacent to the newly inserted letter after the first move (the nested-gap restriction). Starts are from the empty word; all moves count. The previous Critic frontier T(7)>=19 is strengthened to
+Let T(q) be the unrestricted least total forcing horizon, and N(q) the least forcing horizon when Bob must always choose one of the two gaps adjacent to the newly inserted letter after the first move (the nested-gap restriction). Starts are from the empty word; all moves count.
+
+**Horizon convention.** T(q) and N(q) count total insertions from the empty word; the first insertion creates the initial singleton. Thus surviving 19 rounds from empty is equivalent to surviving 18 additional insertions after a singleton, and proves T(7)≥20. It does **not** claim 19 further insertions after a singleton. The nested result N(7)≥29 similarly means 28 additional insertions after the singleton. The previous Critic frontier T(7)>=19 is strengthened to
 
     T(7)>=20,
     N(7)>=29.
