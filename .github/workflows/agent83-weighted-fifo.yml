@@ -11,7 +11,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+      - name: Install exact-integer headers
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libboost-dev
       - run: |
+          set -euo pipefail
           cd problems/metered-permutation-invariance
           g++ -O3 -march=native -std=c++20 -fopenmp sims/weighted_fifo_agent83.cpp -o /tmp/wfifo
           OMP_NUM_THREADS=2 /tmp/wfifo selftest
@@ -29,11 +34,16 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+      - name: Install exact-integer headers
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libboost-dev
       - name: Exact signed growth search
         run: |
+          set -euo pipefail
           cd problems/metered-permutation-invariance
           g++ -O3 -march=native -std=c++20 -fopenmp sims/weighted_fifo_agent83.cpp -o /tmp/wfifo
-          OMP_NUM_THREADS=4 /tmp/wfifo 22 ${{ matrix.t }} 2 45 ${{ matrix.sign }} 1 0 ${{ matrix.amp }} ${{ matrix.pair }} 1 | tee /tmp/wfifo.log
+          OMP_NUM_THREADS=$(nproc) /tmp/wfifo 22 ${{ matrix.t }} 2 45 ${{ matrix.sign }} 1 0 ${{ matrix.amp }} ${{ matrix.pair }} 1 | tee /tmp/wfifo.log
       - uses: actions/upload-artifact@v4
         with:
           name: weighted-fifo-${{ matrix.t }}-${{ matrix.amp }}
