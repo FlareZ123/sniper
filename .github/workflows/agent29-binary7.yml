@@ -1,0 +1,43 @@
+name: Agent29 width-seven binary relation exact certificate
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - '.github/workflows/agent29-binary7.yml'
+      - 'problems/l1-factor-compression-incidence/sims/binary7-relation-enum29.cpp'
+      - 'problems/l1-factor-compression-incidence/sims/binary7-rational-certs29.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/l1-factor-compression-incidence/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install pinned witness-generation dependencies
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Exact exhaustive relation enumeration
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 problems/l1-factor-compression-incidence/sims/binary7-relation-enum29.cpp -o "$RUNNER_TEMP/enum"
+          "$RUNNER_TEMP/enum" > "$RUNNER_TEMP/profiles.txt"
+      - name: Generate rational certificate witnesses
+        run: python problems/l1-factor-compression-incidence/sims/binary7-rational-certs29.py "$RUNNER_TEMP/profiles.txt" "$RUNNER_TEMP/certs.json"
+      - name: Independently verify saved table with exact rational arithmetic
+        run: python -S problems/l1-factor-compression-incidence/sims/binary7-rational-certs29.py "$RUNNER_TEMP/profiles.txt" "$RUNNER_TEMP/certs.json" --verify-only
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent29-binary7-exact-rational-table
+          path: |
+            ${{ runner.temp }}/profiles.txt
+            ${{ runner.temp }}/certs.json
