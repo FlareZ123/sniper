@@ -22,7 +22,7 @@ For each point i, U_i counts sum classes all of whose representations contain i;
 
 ## Exact source and certificate replay
 
-Generator [mstd10_sat.py](../sims/mstd10_sat.py), git blob `d32232a70d2d3858578d96f06cc3ad6d26cfb1c7`, SHA256 `f96292e2e87824f7291cff823ae9d87a23d8b17623b063a97bc034975c513c21`. Run with default primes, `--minimal --out /tmp/mstd10min.cnf` (do not use optional support experiments). Formula: 3536 variables, 68,641 clauses; SHA256 `e3d1594d3584d66e2415eda2906444a5dd169de5a4c1f4cc0ab6b388dec662f9`.
+Generator [mstd10_sat.py](../sims/mstd10_sat.py), git blob `d32232a70d2d3858578d96f06cc3ad6d26cfb1c7`, SHA256 `f96292e2e87824f7291cff823ae9d87a23d8b17623b063a97bc034975c513c21`. Run with default primes, `--minimal --out /tmp/mstd10min.cnf` (do not use optional support experiments). Formula: 3536 variables, 71,641 clauses; SHA256 `e3d1594d3584d66e2415eda2906444a5dd169de5a4c1f4cc0ab6b388dec662f9`.
 
 CaDiCaL 3.0.0 bundled in official Lean 4.36.0-rc2 produced a complete binary LRAT proof:
 ```
