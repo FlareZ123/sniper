@@ -8,6 +8,8 @@ on:
       - 'problems/finite-group-label-palette/im-results/odd-special-bundle-two-cut-agent149.md'
       - 'problems/finite-group-label-palette/sims/OddSpecialBundle149.lean'
       - 'problems/finite-group-label-palette/sims/check_odd_special_bundle149.py'
+      - 'problems/finite-group-label-palette/sims/BalancedSeparator149.lean'
+      - 'problems/finite-group-label-palette/sims/check_balanced_separator149.py'
       - '.github/workflows/agent149-odd-special-bundle.yml'
 
 jobs:
@@ -25,3 +27,7 @@ jobs:
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/finite-group-label-palette/sims/OddSpecialBundle149.lean
       - name: Exact incidence and parity replay
         run: python3 problems/finite-group-label-palette/sims/check_odd_special_bundle149.py
+      - name: Strict balanced-boundary Lean check
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/finite-group-label-palette/sims/BalancedSeparator149.lean
+      - name: Balanced separator literal witness
+        run: python3 problems/finite-group-label-palette/sims/check_balanced_separator149.py
