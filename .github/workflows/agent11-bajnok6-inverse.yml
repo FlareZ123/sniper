@@ -1,0 +1,26 @@
+name: Agent11 restricted triple-sum inverse theorem
+on:
+  push:
+    branches:
+      - ci/agent11
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay complete integer-matrix classification
+        run: python3 problems/bajnok-confluent-restricted-sums/sims/bajnok6_inverse_agent11.py
+      - name: Pinned Lean and axiom-free witness
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --retry 3 -fL -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+          lean-4.36.0-rc2-linux/bin/lean --error=hasSorry problems/bajnok-confluent-restricted-sums/sims/Bajnok13Agent11.lean | tee lean-output.txt
+          test "$(grep -c 'does not depend on any axioms' lean-output.txt)" -eq 5
