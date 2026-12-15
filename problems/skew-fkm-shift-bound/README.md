@@ -391,7 +391,8 @@ There is a stronger polynomial-space consequence. Put \(a=N-k+1\), \(b=N-r+1\). 
 \Omega(t)=(t+C)^a A(t)+t^b B(t),\qquad
 \deg A\le k-1,\quad \deg B\le r-1.
 \]
-Because \(a+b>N\), these two polynomial subspaces have zero intersection, so the decomposition is unique. Equivalently, the Taylor coefficients of \(\Omega(t)/(t+C)^a\) at zero of orders \(k,\ldots,N-r\) all vanish. These \(N-k-r+1\) independent linear conditions characterize the sum of the two polynomial subspaces; the scalar finite-difference equality is one linear consequence. For \(\Omega(t)=\sum_{i=0}^N c_i t^i\), the forms are explicitly
+Because \(a+b>N\), these two polynomial subspaces have zero intersection, so the decomposition is unique. For \(C>0\), degree-d shift words span all polynomials of degree at most d: the \(d+1\) powers \((t+s)^d\) at distinct \(s\in[0,C]\) have a Vandermonde coefficient matrix. Thus these are exactly the spans of the two endpoint-heavy word classes.
+ Equivalently, the Taylor coefficients of \(\Omega(t)/(t+C)^a\) at zero of orders \(k,\ldots,N-r\) all vanish. These \(N-k-r+1\) independent linear conditions characterize the sum of the two polynomial subspaces; the scalar finite-difference equality is one linear consequence. For \(\Omega(t)=\sum_{i=0}^N c_i t^i\), the forms are explicitly
 \[
 \sum_{i=0}^{j}c_i(-1)^{j-i}
 \binom{a+j-i-1}{j-i}C^{-a-j+i}=0,
