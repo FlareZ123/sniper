@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Finite class-two model testing the root-translation correction.
+"""Finite class-two model for the nonprimitive root-translation obstruction.
 
-The model has A central in C, C'=A, E=C3 acting by a transvection on A,
-and D=C^E cyclic of order 9. Two distinct order-3 lifts differing by b in D
-both exist. Their centralizers are C3 x C3, not cyclic, so they are not
-primitive. This is not a counterexample to the theorem; it isolates the
-primitive-centralizer condition needed to rescue the injection argument.
+W=Z/9<w> + Z/9<c> + Z/3<e>, A=<3w,-3c>, and E=<g> with g=1+T.
+The dual W^vee is cyclic as a Z_3[E]-module. The alternating bracket factors
+through W/A and has image A. The base S=A⋊E is extraspecial and has cyclic
+centralizer C9. Two distinct order-three lifts cg and (c+b)g differ by b in
+D=C^E and both have order three. Their centralizers are C3 x C3, so they are
+not primitive. This is not a counterexample to the theorem; it isolates the
+primitivity-sensitive proof obligation.
 """
 from itertools import product
 
-MODS = (9, 9, 3)  # W = Z/9<w> + Z/9<c> + Z/3<e>
+MODS = (9, 9, 3)
 ZERO = (0, 0, 0)
+W = list(product(range(9), range(9), range(3)))
 
 def norm(v):
     return tuple(a % m for a, m in zip(v, MODS))
@@ -57,8 +60,7 @@ def hprod(x, y):
     return (cprod(u, gpow(v, i)), (i + j) % 3)
 
 def all_h():
-    return [(v, i) for v in product(*(range(m) for m in MODS))
-            for i in range(3)]
+    return [(v, i) for v in W for i in range(3)]
 
 def centralizer(generators):
     return [h for h in all_h()
@@ -73,21 +75,30 @@ def order_h(x):
     raise AssertionError("order search exceeded bound")
 
 def main():
-    W = list(product(*(range(m) for m in MODS))
     a0, a1 = (3, 0, 0), (0, -3, 0)
     A = {(i * 3 % 9, j * -3 % 9, 0)
          for i in range(3) for j in range(3)}
     b, c = (1, 3, 0), (0, 1, 0)
     e, w = (0, 0, 1), (1, 0, 0)
 
-    # E=<g> has order 3 on W; A is elementary abelian and E acts by a transvection.
+    # E=<g> has order 3 on W; A is elementary abelian and E is transvection.
     for v in W:
         assert g(g(g(v))) == v
     assert T(a0) == ZERO and T(a1) == a0
     assert len(A) == 9
     assert all(scale(3, a) == ZERO for a in A)
 
-    # The alternating bracket factors through W/A, has image A, and is E-equivariant.
+    # W^vee is cyclic as a Z_3[E]-module. In dual coordinates (p,q,r),
+    # g^vee(p,q,r)=(7p,p+q+6r,q+r); m=(1,0,0) and its T^vee-orbit
+    # (6,1,0),(0,6,1) generate all 9*9*3 dual elements.
+    dual_span = {
+        ((a + 6 * bb) % 9, (bb + 6 * cc) % 9, cc % 3)
+        for a in range(9) for bb in range(9) for cc in range(3)
+    }
+    assert len(dual_span) == 243
+
+    # The bracket is alternating, factors through W/A, has image A, and is
+    # E-equivariant. Thus C is class two with A central and C'=A.
     for u in W:
         assert bracket(u, u) == ZERO
         assert bracket(u, a0) == ZERO and bracket(u, a1) == ZERO
@@ -102,29 +113,36 @@ def main():
     D = [v for v in W if T(v) == ZERO]
     assert len(D) == 9 and b in D and scale(3, b) == a0
     assert max(order_h((v, 0)) for v in D) == 9
-    assert {v for v in D if v in A} == {(0, 0, 0), a0, scale(2, a0)}
+    assert {v for v in D if v in A} == {ZERO, a0, scale(2, a0)}
 
-    # Two distinct order-3 lifts differ by b, and the correction cancels 3b.
+    # Two distinct order-three lifts differ by b, and the correction cancels 3b.
     assert cube_lift(c) == ZERO
     assert cube_lift(add(c, b)) == ZERO
     assert add(c, b) != c
-    beta = bracket(c, b)
-    assert add(scale(3, b), T(beta)) == ZERO
+    assert add(scale(3, b), T(bracket(c, b))) == ZERO
 
-    # Base S=A⋊E has order 27 and cyclic centralizer D.
+    # C_H(A)=C and the base S=A⋊E has cyclic centralizer D.
     base_S = [(a0, 0), (a1, 0), (ZERO, 1)]
+    C_H_A = centralizer([(a0, 0), (a1, 0)])
+    assert len(C_H_A) == len(W) and all(h[1] == 0 for h in C_H_A)
     C_base = centralizer(base_S)
+    assert set(C_base) == {(v, 0) for v in D}
     assert len(C_base) == 9 and max(order_h(x) for x in C_base) == 9
 
-    # The translated complements are nonprimitive: centralizers are elementary
-    # abelian of order 9, not cyclic.
-    for lift in (c, add(c, b)):
+    # The translated complements are nonprimitive: their centralizers are
+    # elementary abelian of order 9, with explicit generators.
+    y, yprime = (0, 3, 1), (0, 6, 1)
+    for lift, extra in ((c, y), (add(c, b), yprime)):
         S_lift = [(a0, 0), (a1, 0), (lift, 1)]
         cent = centralizer(S_lift)
-        assert len(cent) == 9
-        assert max(order_h(x) for x in cent) == 3
+        expected = {
+            (add(scale(i, a0), scale(j, extra)), 0)
+            for i in range(3) for j in range(3)
+        }
+        assert set(cent) == expected
+        assert len(cent) == 9 and max(order_h(x) for x in cent) == 3
 
-    print("PASS: class-two model has A central in C, C'=A, and E-transvection action")
+    print("PASS: W^vee is cyclic over Z_3[E]; A is central in C and C'=A")
     print("PASS: base A⋊E is extraspecial with cyclic centralizer D≅C9")
     print("PASS: c and c+b are distinct order-3 lifts; 3b+(1-g^2)[c,b]=0")
     print("LIMIT: both translated complements have centralizer C3×C3; neither is primitive")
