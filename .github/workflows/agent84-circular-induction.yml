@@ -1,4 +1,4 @@
-name: Agent84 universal low-gadget and graph metric proofs
+name: Agent84 actual graph routes and tree-graft resolution
 on:
   push:
     branches:
@@ -22,15 +22,19 @@ jobs:
           echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
           tar --zstd -xf /tmp/lean.tar.zst -C /tmp
           echo "/tmp/lean-$v-linux/bin" >> "$GITHUB_PATH"
-      - name: Universal pair and sign criteria plus actual graph metric theorem
+      - name: Strict graph metric, route and graft resolution
         working-directory: problems/metric-dimension-cyclomatic-fpt/sims/
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object PairExposure84.lean)" = b857126615fa29022398c17e839aba90602df6e9
-          test "$(git hash-object BipartiteGraph84.lean)" = 75504f2702e9559050751fc0b270f006efa9e53e
-          lean --trust=0 --error=hasSorry -DwarningAsError=true PairExposure84.lean | tee /tmp/pair84.log
-          lean --trust=0 --error=hasSorry -DwarningAsError=true BipartiteGraph84.lean | tee /tmp/graph84.log
-          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' /tmp/pair84.log)" -eq 9
-          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' /tmp/graph84.log)" -eq 8
-          if grep 'depends on axioms:' /tmp/pair84.log /tmp/graph84.log | grep -Ev 'depends on axioms: \[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]$'; then exit 1; fi
+          test "$(git hash-object Route84.lean.gz)" = 21cd270927751b750ade53e097169e908353b1db
+          test "$(git hash-object Graft84.lean.gz)" = 15605a756d0972d0d1588df65535a05c2ed850f9
+          gzip -dc Route84.lean.gz > Route84.lean
+          gzip -dc Graft84.lean.gz > Graft84.lean
+          echo "ba94c6f3faa48724c24998caf2a9e5fb271ae1adbcf819fa9796c05605bef43b  Route84.lean" | sha256sum -c
+          echo "28a90df722a1148e3088260272e693e164ff138dbf3d977b622ec4630ceab1a4  Graft84.lean" | sha256sum -c
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Route84.olean Route84.lean | tee /tmp/route84.log
+          LEAN_PATH=. lean --trust=0 --error=hasSorry -DwarningAsError=true Graft84.lean | tee /tmp/graft84.log
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' /tmp/route84.log)" -eq 10
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' /tmp/graft84.log)" -eq 14
+          if grep 'depends on axioms:' /tmp/route84.log /tmp/graft84.log | grep -Ev 'depends on axioms: \[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]$'; then exit 1; fi
