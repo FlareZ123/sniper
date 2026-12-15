@@ -126,13 +126,15 @@ def check_case(d, m, c):
     actual = ddet / det
     predicted = closed_trace(d, m, c)
     assert predicted == actual, (d, m, c, predicted, actual)
+    slack = predicted + F(4 * m, m + c)
     if (d, m, c) == (9, 145, 1):
-        slack = predicted + F(4 * m, m + c)
         assert slack == F(
             17430954701167495041317402167210016280344126569463777807161532851062911,
             38893849954181789130446189314349293124644828262066038540693155337212000,
         )
         assert slack > 0
+    if (d, m, c) in ((40, 120, 12), (40, 120, 13)):
+        assert slack > 0, (d, m, c, slack)
     return actual
 
 
