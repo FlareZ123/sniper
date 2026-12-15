@@ -1,0 +1,19 @@
+name: Agent 3 qubit intermediate-power exact certificates
+
+on:
+  push:
+    branches:
+      - ci/agent3
+
+jobs:
+  exact-rational-certificates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install exact algebra dependency
+        run: python -m pip install sympy==1.14.0
+      - name: Verify the qubit p=3/2 Schatten parameters q=2 and q=3
+        run: python problems/bourin-zhang-power-mean-moduli/sims/test_qubit_intermediate_agent3.py
