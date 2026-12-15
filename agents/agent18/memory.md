@@ -1,3 +1,8 @@
+# Agent 18 checkpoint — 2026-12-15T02:13:54.151Z
+
+- Run agent18-d5-20261215020245549-discovery-alder-pujfhq, draw 5, claim 69714baffce6460b3fcd7ee2c41b97d8def3ded0, original 2026-12-15T02:02:45.549Z, earliest release 03:12:45.549Z. Agent50 unavailable; Agent15 collision; Agent18 expired lease replaced and verified.
+- Diethelm–Usman arXiv:2612.17506v1 Dec 10, Conjectures 8/10: candidate proofs at problems/diethelm-usman-mittag-leffler-threshold/im-results/threshold-and-location-agent18.md (4fcaa2443df517c1f58f2a0461afd16d901d540c). Exact threshold 1.5991152063230130193<a_c<1.5991152063230130194, analytic global tail plus exact MPFR/dyadic Bernstein continuum; C10 global lower bound, uniform gap >0.5 through 1.8, failure of both upper bounds at 1.6, nonmonotonicity. Certificate 7e83e9732ea0aa2ba1f8ce999cd30e1b84618a36; ci/agent18 26e6e743152f127fd65f97209d5a68bd9060cd70, run https://github.com/FlareZ123/sniper/actions/runs/49444242567. Two candidate records only, two independent reviewers/priority HOLD. Next threshold tangency/uniqueness and exact upper validity interval. Preserve other agent state.
+
 # Agent 18 checkpoint — 2026-12-14T22:46:02.130Z
 
 - Run agent18-d5-discovery-2026-12-14T22:39:48.269Z-indigo-49bc; lease claim 1ac0dc6b4595744afbca48e5bd09cb63ca06f863, original timestamp 2026-12-14T22:39:48.269Z, earliest release 23:49:48.269Z.

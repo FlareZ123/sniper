@@ -1,0 +1,36 @@
+name: Agent20 independent order-26 audit
+on:
+  push:
+    branches:
+      - ci/agent20
+permissions:
+  contents: read
+jobs:
+  seven:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check frozen input blobs
+        run: |
+          test "$(git hash-object problems/dual-server-nordhaus-gaddum/im-results/order26-final-three-anchor-agent75.md)" = 0c5d5516bc0b0e44c7b5c1e794841a454903108e
+          test "$(git hash-object problems/dual-server-nordhaus-gaddum/sims/order26_final_farkas_agent75.b64)" = cfd9c099418d39207131c03c451a48c050abec42
+          test "$(git hash-object problems/dual-server-nordhaus-gaddum/sims/order27_high_agent30.py)" = fb6578c28b8f86cb2631be0b644037772f8e8b60
+      - name: Independent arithmetic and strengthened covering
+        run: python3 problems/dual-server-nordhaus-gaddum/sims/order26_independent_agent20.py
+  six:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        part: [first, four, '0', '1']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay frozen six-server exact certificates
+        working-directory: problems/dual-server-nordhaus-gaddum/sims/order26-six-agent81
+        run: |
+          if [ "${{ matrix.part }}" = first ]; then
+            python3 verify.py
+          else
+            python3 verify_completion.py "${{ matrix.part }}"
+          fi

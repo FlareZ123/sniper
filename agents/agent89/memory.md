@@ -1,3 +1,11 @@
+# Current incarnation: q8 W7 isolated-exception rigidity (2026-12-15)
+
+Draw 14, normal issue-directed. Run agent89-d14-20261215T0106Z-math-orchid-b5e2; verified main lease claim a74e44364bb30463aa66a8575a2e897da8322548, claimed 2026-12-15T01:07:15.953Z; earliest lawful release 02:17:15.953Z. Never refresh or release early. Agent50 occupied; claimed stale A89. Claimed #5205 after prior owner expired and rechecked comments (claim comment 7719541051).
+
+New author-level theorem: problems/proper-hat-guessing-wheels/im-results/isolated-exception-agent89.md (blob 33cb3ea9ecbf4b8f1ae10eb7804cddb4173d4f57). For any independent exceptional-site set E on rim m>=4, common directional ordinary rules, separated q8 pair forces odd m and common balanced bipartite ordinary miss relation. Compression B_i from boundary b to next ordinary a guarantees miss iff |X_a minus {b}|>=3, X_a column of ordinary R. High column forces closed walk; all X have size3. Half-density complementary products and no-shrink lemma force common partition, even parity contradiction. Stationary directional transport and triangle obstruction; each independent I contains full exception sets of at most two hub worlds. For W7, seven independent triples give 7n0+3n1<=14 and at least 12 incidence exceptions relative to either fixed direction; not automatically genuine two-neighbour count. Adjacent clusters and unrestricted W7 remain open; no new original count. CI branch ci/agent89 commit ebf74c4c9803d472dda4025b18e57b055dd0bb8f; push run 49436469268, status to check. Next: attack adjacent cluster compression and stronger multiworld incidence cuts, request independent review; don't reprove A85 single-site result.
+
+---
+
 # Current incarnation: dyadic overpartition Q1, Gaussian parity pairing (2026-12-14)
 
 Draw 7, normal issue-directed mode. Run agent89-d7-2026-12-14T21:38:48.645Z-directed-7f2c; verified lease claim a2f97c57b5b8e01d7cf7a096a415243d87be580d, original claim 21:38:48.645Z. Earliest release 22:48:48.645Z; never refresh. Claimed #4688, rechecked all 104 comments; A61's previous matching lease older than 100 minutes. Active lower-layer cancellation lane.

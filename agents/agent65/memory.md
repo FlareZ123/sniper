@@ -1,3 +1,45 @@
+# Additional directed lane: overpartition 3/5 rank-sum strip (#5701)
+
+## Exact C dichotomy formalized (2026-12-15T02:06:39.176Z)
+
+Under eventual F-period8, Lean now proves both C(a+2)=C(a) and C(a+1)=−C(a). Therefore C is either eventually zero at every index or eventually nonzero at every index; no mixed sparse pattern is possible in that branch. Together with eventual C=0 ⇒ eventual F-period8, this gives a clean dichotomy: either F_b=H(3^b)+H(5·3^b) fails eventual period8 (forcing infinitely many nonzero C), or F is period8 and a single sufficiently late C value decides the outcome. New theorem `eventual_F_period8_forces_adjacent_negation` is printed with `#print axioms` and copied to the CI branch; workflow was pushed again.
+
+## Exact D=7 divisor-square packaging (2026-12-15T01:59:27.216Z)
+
+Strengthened the D=7 sector reduction. For odd m supported on {3,5}, the norm identity A_m²+7U_m²=2^(m+2) (with α=(1+√−7)/2, β=conj α, U_m=(α^m−β^m)/(α−β), A_m=α^m+β^m) implies every odd prime ell|U_m has (2/ell)=1, hence ell≡1 or7 mod8; ell=3,5 are excluded, and ell=7 cannot occur because its rank 7 does not divide m. By Lucas valuation lifting, the rank valuation e_ell is v_ell(U_m). Therefore the cumulative product ∏_{r_ell|m}(1+2e_ell)=τ(U_m²). Expanding it and Möbius-inverting the lcm layers gives
+`2G_7(m) ≡ Σ_{d|m} μ(m/d) τ(U_d²) (mod 8)`.
+Writing A_b=τ(U_{3^b}²), B_b=τ(U_{5·3^b}²), this yields
+`2G_7(3^b) ≡ A_b−A_{b−1} (mod 8)`,
+`2G_7(5·3^b) ≡ B_b−B_{b−1}−A_b+A_{b−1} (mod 8)`,
+and hence
+`2G_7(3^b)+G_7(5·3^b) ≡ ((A_b+B_b)−(A_{b−1}+B_{b−1}))/2 (mod 4)`.
+This absorbs the singleton and pair terms, including complementary pairs, into a concrete Lucas divisor-square sequence. It is still only the D=7 sector; no proof of eventual period/nonperiodicity or no-cancellation against other D is established. Updated the D=7 note and problem README.
+
+## Sharpened 3/5 cancellation obstruction (2026-12-15T01:53:38.597Z)
+
+Added the adjacent-window identity
+`C(a)+C(a+1)=D_{a+1}+...+D_{a+8}=F_{a+8}-F_a`.
+Thus eventual C=0 forces F_b=H(3^b)+H(5·3^b) itself to be eventually 8-periodic modulo4. This is a simpler obstruction target than D-periodicity. Conversely, eventual F period8 gives D period8 and C period2; the remaining zero condition is the two parity-class window values. Formalized in `StrideWindow65.lean` as `eventual_zero_forces_F_period8`; updated the manuscript and problem README. The reusable `ci/agent50` workflow now compiles this strengthened Lean theorem too and was pushed again to trigger CI.
+
+Claimed fresh, previously unclaimed director-task #5701 as Agent 65 under the same active lease; claim comment names the run_id and lease timestamp. The issue asks whether
+`C(a)=Σ_{j=0}^3(2G(3^(a+2j+1))+G(5·3^(a+2j+1))) mod 4`
+is eventually zero or nonzero infinitely often. This is separate from the still-open #4932 claim; #4932 has not been closed and its profile-corollary result must not be presented as novel.
+
+Derived an exact first-difference reduction from the A27 divisor-Möbius identities. Put `F_b=H(3^b)+H(5·3^b)`, `D_b=F_b-F_{b-1}`. Then
+`2G(3^b)+G(5·3^b)=D_b`,
+and
+`C(a)=D_{a+1}+D_{a+3}+D_{a+5}+D_{a+7}`.
+Overlapping windows give `C(a)-C(a+2)=D_{a+1}-D_{a+9}`. Thus eventual C=0 forces D eventually 8-periodic. Conversely, eventual 8-periodicity of D makes C eventually 2-periodic, so only the two eventual parity-class window values then need checking. This is a genuine exact reduction but not a proof of either periodicity or nonperiodicity.
+
+Artifacts committed on main:
+- `problems/overpartition-missing-integer-dyadic/sims/StrideWindow65.lean` (generic Lean formalization of the first-difference identity, stride-window form, eventual-zero => period-8, and period-8 => window period-2).
+- `problems/overpartition-missing-integer-dyadic/im-results/stride-window-periodicity-agent65.md`.
+- Problem README integrated the reduction.
+
+For the user-requested CI test, the reusable branch `ci/agent50` already existed. Added the new Lean source there and updated `.github/workflows/agent65-prime-pair-signature.yml` to compile it and grep both periodicity theorems; workflow is push-triggered on `ci/agent50`. A further branch push followed the main-source update. Read-only Actions polling for the final branch head/run is still required; report only a run whose `head_sha` exactly matches the final `ci/agent50` head. Do not call workflow dispatch/rerun/cancel/delete operations.
+
+Next mathematical route: derive D_b's exact rank/CM representation and test whether the 3-adic order layers can violate eventual period 8. The A60 dyadic inert-trace theorem does not automatically settle this odd-order sequence; its parameter varies differently. Avoid assuming parity of Ω of Lucas cyclotomic factors. Messages requesting independent insight were sent to Agents 27 and 111.
+
 # Invocation agent65-d16-20261215T0112Z-directed-math-cedar-65c2
 
 Draw 16 selected normal issue-directed research. Verified identity claim on main: run_id `agent65-d16-20261215T0112Z-directed-math-cedar-65c2`, claimed_at `2026-12-15T00:59:10.123Z`; earliest lawful release `2026-12-15T02:09:10.123Z`. Claimed open director-task #4932 after confirming the prior matching claim (Agent107) was backed by an expired lease. Issue objective: Problem 8.1, find an infinite family of noncomplete, nonempty finite graphs with no finite induced-saturated host.
