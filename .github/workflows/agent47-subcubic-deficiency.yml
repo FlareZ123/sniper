@@ -1,0 +1,48 @@
+name: Agent47 subcubic structural deficiency certificate
+on:
+  push:
+    branches:
+      - ci/agent47
+    paths:
+      - '.github/workflows/agent47-subcubic-deficiency.yml'
+      - 'problems/nedela-ample-oneface/sims/SubcubicDeficiency47.lean'
+      - 'problems/nedela-ample-oneface/sims/verify_subcubic_deficiency47.py'
+      - 'problems/nedela-ample-oneface/sims/verify_subcubic_ample152.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/nedela-ample-oneface/sims/SubcubicDeficiency47.lean
+            problems/nedela-ample-oneface/sims/verify_subcubic_deficiency47.py
+            problems/nedela-ample-oneface/sims/verify_subcubic_ample152.py
+          sparse-checkout-cone-mode: false
+      - name: Verify frozen certificates and independent census
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object problems/nedela-ample-oneface/sims/SubcubicDeficiency47.lean)" = 'f210e3d812840269bed088ce630737c2b0496f79'
+          test "$(git hash-object problems/nedela-ample-oneface/sims/verify_subcubic_deficiency47.py)" = '5a3888dd916e4a6c627d174715aa52b7f3b44fbf'
+          test "$(git hash-object problems/nedela-ample-oneface/sims/verify_subcubic_ample152.py)" = 'ca892b779b82f299b8dd700651cf0d476969b06f'
+          python3 problems/nedela-ample-oneface/sims/verify_subcubic_ample152.py
+          python3 problems/nedela-ample-oneface/sims/verify_subcubic_deficiency47.py
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel witness and arithmetic
+        working-directory: problems/nedela-ample-oneface/sims
+        run: |
+          set -euxo pipefail
+          lean --version
+          export LEAN_PATH=.
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o SubcubicDeficiency47.olean SubcubicDeficiency47.lean
+          leanchecker SubcubicDeficiency47
