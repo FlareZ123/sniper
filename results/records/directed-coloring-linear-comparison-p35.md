@@ -1,6 +1,6 @@
 # Li–Nešetřil–Yang Problem 3.5 — directed coloring-number comparison
 
-**Status:** Candidate
+**Status:** Candidate solution (awaiting independent verification)
 
 **Dossier:** [Directed coloring-number comparison](../../problems/directed-coloring-linear-comparison/README.md)
 
