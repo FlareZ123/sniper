@@ -1,0 +1,87 @@
+name: Agent43 order-21 cap independent audit
+on:
+  push:
+    branches:
+      - ci/agent43
+    paths:
+      - '.github/workflows/agent43-order21-cap-audit.yml'
+      - 'problems/nonbacktracking-stationary-hitting/sims/audit_two_port_transport_agent43.py'
+      - 'problems/nonbacktracking-stationary-hitting/sims/TwoPortTransport43.lean'
+      - 'problems/nonbacktracking-stationary-hitting/sims/cap21_cut2_109.py'
+      - 'problems/nonbacktracking-stationary-hitting/sims/cap21_profiles109.py'
+      - 'problems/nonbacktracking-stationary-hitting/sims/cap21_blocks109.py'
+      - 'problems/nonbacktracking-stationary-hitting/sims/cap21_prefix_catalog109.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            problems/nonbacktracking-stationary-hitting/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned numerical proposal dependency
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check 'numpy==2.1.3'
+      - name: Independent exact transport, inverse-enclosure, and orbit audit
+        working-directory: problems/nonbacktracking-stationary-hitting/sims
+        run: |
+          set -euo pipefail
+          python3 audit_two_port_transport_agent43.py
+      - name: Full minimum-two-cut certificate replay
+        working-directory: problems/nonbacktracking-stationary-hitting/sims
+        run: |
+          set -euo pipefail
+          python3 cap21_cut2_109.py --output "$RUNNER_TEMP/cap21-cut2-results.json"
+      - name: Full minimum-four/six-cut profile replay
+        working-directory: problems/nonbacktracking-stationary-hitting/sims
+        run: |
+          set -euo pipefail
+          python3 cap21_profiles109.py --output "$RUNNER_TEMP/cap21-profile-results.json"
+      - name: Full concentrated-port articulation replay
+        working-directory: problems/nonbacktracking-stationary-hitting/sims
+        run: |
+          set -euo pipefail
+          python3 cap21_blocks109.py | tee "$RUNNER_TEMP/cap21-blocks.log"
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check two-port polynomial identities
+        working-directory: problems/nonbacktracking-stationary-hitting/sims
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true TwoPortTransport43.lean | tee "$RUNNER_TEMP/two-port-axioms.txt"
+          python3 - <<'PY'
+          import os, re
+          path=os.path.join(os.environ["RUNNER_TEMP"],"two-port-axioms.txt")
+          reports=re.findall(r"depends on axioms: \[(.*?)\]",open(path).read())
+          allowed={"propext","Classical.choice","Quot.sound"}
+          assert len(reports)==6 and all(set(x.split(", "))<=allowed for x in reports),reports
+          print("six strict standard-axiom reports PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent43-order21-cap-audit
+          path: |
+            ${{ runner.temp }}/cap21-cut2-results.json
+            ${{ runner.temp }}/cap21-profile-results.json
+            ${{ runner.temp }}/cap21-blocks.log
+            ${{ runner.temp }}/two-port-axioms.txt
+          if-no-files-found: warn
