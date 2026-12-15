@@ -258,6 +258,10 @@ D,H,m,E,ms=data(fixed)
 assert m==1 and not any(ms.values())
 gap1=1-Q*P**4;gap2=1-Q*P**2
 assert Q<=gap1 and Q+P>gap1 and 1>gap2
+front=["aaa","aab","aba","abb"]
+selections=[set(s) for j in range(5) for s in combinations(front,j)
+            if sum(2**w.count("a") for w in s)==6]
+assert len(selections)==2 and all("aab" in s or {"aba","abb"}<=s for s in selections)
 assert effective_candidates(D,H,m,E,ms)
 # All subsets of up to four additional short words, plus seeded larger cases.
 small=["".join(w) for k in range(2,5) for w in product("ab",repeat=k)
