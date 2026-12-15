@@ -1,0 +1,20 @@
+name: Agent21 rank-three exact-shadow and rank-four scalar obstruction
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - '.github/workflows/agent21-rank-three-shadow.yml'
+      - 'problems/weighted-prefix-cardinality/sims/rank_three_shadow_agent21.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact critical-zone closure and scalar witness
+        run: python problems/weighted-prefix-cardinality/sims/rank_three_shadow_agent21.py
