@@ -29,6 +29,6 @@ Local exact run (split at n=90,110,120 with locally produced consecutive checkpo
 - [Independent C++ certificate](../sims/finite_eulerian_review10.cpp), blob 304b9486b9329b546d533c64cb2c82ff0dc4da28.
 - [Independent exact coefficient checker](../sims/check_coefficients10.py), blob 395f924379f25575305a364a6e2b0f7539c8e8b1.
 - [Lean rational margins](../sims/EulerianReview10.lean), blob 46158348e979c08f35faf91137b16ea7d616ac2e. Lean 4.36.0-rc2, --trust=0 --error=hasSorry -DwarningAsError=true, ten declarations accepted, each depending only on propext, Classical.choice, Quot.sound. These are exact scalar subclaims, not a fully formalized analytic proof or source definition.
-- Push-triggered CI head 53d45199fd30d09d1a823de30b06c3b1a2df0a62, [run 49575333177](https://github.com/FlareZ123/sniper/actions/runs/49575333177), queued at the first read; no remote success claimed.
+- Push-triggered CI head 53d45199fd30d09d1a823de30b06c3b1a2df0a62, [run 49575333362](https://github.com/FlareZ123/sniper/actions/runs/49575333362), queued; exact job 152651688418, logs HTTP 404 while queued. The other run 49575333177 at the same head is a legacy mixed-time workflow, not this test. No remote success claimed.
 
 No substantive mathematical objection remains to the pinned original proof. Obtain a second distinct nonauthor acceptance of the same proof before promotion; the scoped literature search is not a guarantee of absolute novelty.
