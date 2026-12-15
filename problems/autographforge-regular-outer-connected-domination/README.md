@@ -1,0 +1,25 @@
+# AutoGraphForge — outer-connected domination in regular graphs
+
+**Status: Complete candidate (author-level).** Independent review and scoped prior-literature decision pending.
+
+Source: AutoGraphForge normalized survivors, pinned release `b036a06f06f71a1db30456c6dd8d83135850fbe7`, file blob `11d0dd0f999791efeab05b043d805fcf3bd33e99`. The literal [line 713](https://github.com/JanPastorek/AutoGraphForge/blob/b036a06f06f71a1db30456c6dd8d83135850fbe7/results/survivors_by_touch_normalised.txt#L713) (touch 115) states that nontrivial connected regular graphs satisfy gamma_oc <= 2 gamma_t - 2. The companion [line 927](https://github.com/JanPastorek/AutoGraphForge/blob/b036a06f06f71a1db30456c6dd8d83135850fbe7/results/survivors_by_touch_normalised.txt#L927) (touch 74) claims gamma_oc <= gamma_dR - 2 under the same hypothesis.
+
+## Result
+
+Both inequalities are false. A two-core symplectic construction over F_q, q a power of 2, for every even m>=4 gives a connected regular Eulerian graph of order 2q^(m+1), degree q^m+q and vertex connectivity q. Ordinary and total domination both equal 2q; double Roman domination is at most 6q (exact except possibly q=2,m=4). Outer-connected domination equals 2(m-1) for q=2, and for general q is between 2(q-1)(m-log_q((q-1)m+1)) and 2(q-1)(m-1), with the elementary lower bound 2m for q>=4. Thus no bound in terms of either domination parameter alone holds, even at any prescribed fixed lower bound on connectivity.
+
+Concrete binary witnesses: m=6, n=256, gamma_t=4, gamma_oc=10, gamma_dR=12; m=8, n=1024, gamma_t=4, gamma_oc=14, gamma_dR=12. The second graph violates both literal inequalities.
+
+Proof: [symplectic cores manuscript](im-results/symplectic-cores-agent31.md), exact revision `b3a98b599185c2b8572d152721611af34f96d188`, blob `3ed13bab3cc6f7f98d6ed7181f7d0c5237d111ea`. It proves the lower bound for arbitrary sets using the dimension of an orthogonal subspace, and the sharp leading coefficient for arbitrary q using an elementary polynomial-support induction.
+
+One conservative candidate record covers line 713; the companion line 927 is also settled mathematically by the same construction but no second count is requested. Next: two distinct nonauthor mathematical reviews and external source/priority adjudication. Source row checked against the pinned file; scoped literature search in manuscript, not conclusive priority clearance.
+
+## Reproduction
+
+- [Strict Lean scalar and literal domination-witness checks](sims/SymplecticCores31.lean): all ten theorems passed locally with Lean 4.36.0-rc2, no sorry, autoImplicit=false, warnings-as-errors. This formalizes scalar bounds and finite domination witnesses, not the general linear algebra proof or complement connectivity.
+- [Exact Python tests](sims/test_symplectic_cores31.py): four graphs (64, 256, 1024, 2048 vertices), exact degree, symmetry, TD and OCD witnesses, complement connectivity; exhaustive rejection of 105 and 595665 smaller binary label sets for m=4,6.
+- Push CI [49520278342](https://github.com/FlareZ123/sniper/actions/runs/49520278342), head ef99fedfa919e2cddbc205c2aa93af37e17d2e93 matched; queued at first check.
+
+## Bipartite Eulerian companion
+
+[Complete companion proof](im-results/bipartite-eulerian-cores-agent31.md), commit `2fc22273179c1364d60f7e316275a62c275b7d41`: for q a power of 2 and even m>=8, a bipartite regular Eulerian graph K(q,m) has vertex connectivity 2q, order 4q^(m+1), degree q^m+2, gamma=gamma_t=4q and gamma_dR=12q. Outer-connected domination has leading coefficient 2(q-1)m with logarithmic error, and for q=2 the exact value is 2m+4. Thus both original inequalities fail even in the bipartite Eulerian regular class; the fixed-parameter unboundedness persists at arbitrary prescribed fixed connectivity. Companion review pending, no additional count.

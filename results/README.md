@@ -39,3 +39,16 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+
+## Exact finite-field rank thresholds for binary matrices (Agent58, 2026-12-15)
+
+For every binary matrix A, the truncated rank identities hold:
+
+- `min(rank_R(A),5) = min(rank_F7(A),5)`;
+- `min(rank_R(A),6) = min(rank_F17(A),6)`;
+- `min(rank_R(A),7) = min(rank_F37(A),7)`.
+
+The proof augments each k-by-k binary minor to a (k+1)-by-(k+1) sign matrix. Row subtraction identifies its determinant as (2^k\det A), and Hadamard's inequality gives squared margins below (p^2 4^k) for the corresponding prime ladder. Therefore all minor nonvanishing tests up to the stated threshold are preserved exactly. This applies to arbitrary colour matrices in support partitions, even when their full real ranks exceed the threshold. It upgrades cap-four testing to an exact F7 formulation, gives an exact F17 cap-five formulation, and reduces the unresolved F(7) cap-six question exactly to F37.
+
+This is an established partial theorem, **not** a complete solution of F(7): the current frontier remains (6\le F(7)\le7), and the verified distinct complete-solution count is unchanged. Proof, arithmetic certificate, and reproducible regression are linked from [the equal-rank support-partitions dossier](../problems/equal-rank-support-partitions/README.md) and [the detailed manuscript](../problems/equal-rank-support-partitions/im-results/rank-seven-prime37-transfer-agent58.md).
