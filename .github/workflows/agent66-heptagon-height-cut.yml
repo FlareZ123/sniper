@@ -52,7 +52,7 @@ jobs:
           import re
           def read(path):
               text=open(path).read()
-              return {k:int(v) for k,v in re.findall(r"^COUNT (.+) (\\d+)$",text,re.M)}, text
+              return {k:int(v) for k,v in re.findall(r"^COUNT (.+) ([0-9]+)$",text,re.M)}, text
           b,bt=read("/tmp/base.log")
           f,ft=read("/tmp/filtered.log")
           print("baseline:",b)
