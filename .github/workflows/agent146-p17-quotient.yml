@@ -1,0 +1,40 @@
+name: Agent146 p17 quotient certificate
+on:
+  push:
+    branches:
+      - ci/agent146
+    paths:
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/quotient17-exact-agent146.cpp'
+      - '.github/workflows/agent146-p17-quotient.yml'
+jobs:
+  scalar-quotient:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check exact source and compile
+        run: |
+          path=problems/sun-rank-two-lifted-zero-sums/sims/quotient17-exact-agent146.cpp
+          test "$(git hash-object "$path")" = 0a38f1a198ff60bd012baa1c4ac9f3c7a92f2ec6
+          g++ -std=c++17 -O3 "$path" -o /tmp/Q
+      - name: Exact negative thresholds
+        run: |
+          set -euo pipefail
+          /tmp/Q 9 11 37 | tee /tmp/q11
+          /tmp/Q 9 18 51 | tee /tmp/q18
+          /tmp/Q 9 19 53 | tee /tmp/q19
+          /tmp/Q 9 27 69 | tee /tmp/q27
+          /tmp/Q 9 34 83 | tee /tmp/q34
+          grep -F 'nodes=3761 result=EXCLUDED' /tmp/q11
+          grep -F 'nodes=3668 result=EXCLUDED' /tmp/q18
+          grep -F 'nodes=3707 result=EXCLUDED' /tmp/q19
+          grep -F 'nodes=3967 result=EXCLUDED' /tmp/q27
+          grep -F 'nodes=4080 result=EXCLUDED' /tmp/q34
+      - name: Positive controls
+        run: |
+          set -euo pipefail
+          for u in 11 18 19 27 34; do
+            rc=0
+            /tmp/Q 9 "$u" "$((2*u+14))" || rc=$?
+            test "$rc" = 1
+          done
