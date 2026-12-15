@@ -6,7 +6,8 @@ from edge leverage and a complete spanning-tree sum on small graphs.
 from fractions import Fraction as F
 from itertools import combinations
 import random
-from cap22_profiles109 import Complement
+from cap22_profiles109 import Complement, profiles
+from cut2_analytic109 import pair as two_port_pair, cap_target
 
 
 def inverse(matrix):
@@ -224,6 +225,35 @@ def main():
         edge_count += len(edges)
     print("PASS: 200 exact complement-energy profiles;",
           edge_count, "present-edge leverage bounds")
+
+
+
+def check_order9_two_cut_boundary_case():
+    a_profiles = profiles(9, 6, 2, 9)
+    b_profiles = profiles(13, 0, 2, 9)
+    expected_a = (1, 1, 0, 0, 0, 0, 0, 0)
+    expected_flags = (0, 0, 1, 1, 1, 1, 1, 1)
+    expected_b = (1, 1) + (0,) * 11
+    a = next((x for x in a_profiles
+              if x.bs == expected_a and x.flags == expected_flags), None)
+    b = next((x for x in b_profiles
+              if x.bs == expected_b and x.flags == (0,) * 13), None)
+    assert a is not None, ("missing valid rooted order-9 profile", len(a_profiles))
+    assert b is not None, ("missing valid root-free order-13 profile", len(b_profiles))
+    bound = two_port_pair(a, b)
+    assert bound is not None
+    assert bound < cap_target(22, 6), (
+        "order-9/13 two-cut profile not closed by current transport bound",
+        bound, cap_target(22, 6)
+    )
+    print("PASS: omitted 9|13 two-cut boundary profile; exact margin",
+          cap_target(22, 6) - bound)
+
+
+_previous_main = main
+def main():
+    _previous_main()
+    check_order9_two_cut_boundary_case()
 
 
 if __name__ == "__main__":
