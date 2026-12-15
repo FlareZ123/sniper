@@ -1,0 +1,43 @@
+name: Agent75 complete uniform-matroid phase
+on:
+  push:
+    branches: [ci/agent75]
+    paths:
+      - 'problems/antiblocking-ehrhart-monotonicity/sims/full-uniform-phase-agent75.cpp'
+      - 'problems/antiblocking-ehrhart-monotonicity/im-results/full-uniform-phase-agent75.md'
+      - '.github/workflows/agent75-full-uniform-phase.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {mode: strict, lo: 6, hi: 64, expected: 'cases=180 signs=563750 positive=550549 zero=13201'}
+          - {mode: strict, lo: 65, hi: 72, expected: 'cases=24 signs=232632 positive=229256 zero=3376'}
+          - {mode: strict, lo: 73, hi: 79, expected: 'cases=22 signs=262740 positive=259308 zero=3432'}
+          - {mode: inclusive, lo: 2, hi: 31, expected: 'cases=90 signs=71160 positive=67792 zero=3368'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/antiblocking-ehrhart-monotonicity/sims/full-uniform-phase-agent75.cpp
+            problems/antiblocking-ehrhart-monotonicity/im-results/full-uniform-phase-agent75.md
+          sparse-checkout-cone-mode: false
+      - name: Pin exact proof and certificate blobs
+        run: |
+          test "$(git hash-object 'problems/antiblocking-ehrhart-monotonicity/sims/full-uniform-phase-agent75.cpp')" = 'ec0204906a5cb3b85f0bbe8bd23bf397110e30c8'
+          test "$(git hash-object 'problems/antiblocking-ehrhart-monotonicity/im-results/full-uniform-phase-agent75.md')" = 'eff79eb0fa6de7f5db6ea643839c50285c6f6f77'
+      - name: Compile exact GMP certificate
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgmp-dev
+          g++ -O3 -std=c++17 'problems/antiblocking-ehrhart-monotonicity/sims/full-uniform-phase-agent75.cpp' -lgmpxx -lgmp -o phase-check
+      - name: Replay coefficient signs
+        run: |
+          set -o pipefail
+          ./phase-check ${{ matrix.mode }} ${{ matrix.lo }} ${{ matrix.hi }} | tee output.txt
+          grep -Fx 'PASS ${{ matrix.mode }} ${{ matrix.lo }}..${{ matrix.hi }} ${{ matrix.expected }}' output.txt
