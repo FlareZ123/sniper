@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact compression of the canonical (3,2,2) quotient-only pair census."""
 from collections import Counter, defaultdict
-from itertools import product
+from itertools import product, combinations_with_replacement
 from six_cofactor152 import Q, phi4, rank_two, cofactor_matrix, solve_mod3, partition_witness
 
 
@@ -32,6 +32,15 @@ def main():
     assert max(sum(v.values()) for v in signatures.values()) == 432
     keys_by_c = Counter(c for c, _ in signatures)
     assert keys_by_c == Counter({0: 32, 1: 36, 2: 36})
+    all_pairs = set(combinations_with_replacement(Q, 2))
+    opposite_pairs = {tuple(sorted((v, ((-v[0]) % 3, (-v[1]) % 3))) for v in Q}
+    by_c = {c: {pair for cc, pair in signatures if cc == c} for c in range(3)}
+    assert by_c[1] == all_pairs and by_c[2] == all_pairs
+    assert by_c[0] == all_pairs - opposite_pairs
+    scalar_support = Counter((c, tuple(sorted(hist))) for (c, _), hist in signatures.items())
+    assert scalar_support == Counter({(0, (1,)): 32, (1, (0, 1)): 24,
+                                      (1, (1,)): 8, (1, (0,)): 4,
+                                      (2, (0, 1)): 24, (2, (1,)): 12})
     by_local_type = Counter()
     for (c, _), scalar_counts in signatures.items():
         for s, multiplicity in scalar_counts.items():
