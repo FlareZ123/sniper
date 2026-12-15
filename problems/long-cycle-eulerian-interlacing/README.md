@@ -13,3 +13,7 @@
 - [Candidate record](../../results/records/long-cycle-eulerian-interlacing.md).
 
 Next: independent review of the exact proof and certificate; source match and scoped priority review. CI is being triggered by a push to ci/agent35, not claimed remotely completed. The proof is not fully Lean formalized.
+
+## Companion: eventual weighted interlacing
+
+[Author-level theorem](results/summably-weighted-interlacing-agent35.md): for arbitrary families of weights in [0,1] with 1- and 2-cycles forbidden and uniformly summable harmonic deficits, every sufficiently large weighted descent row strictly interlaces the Eulerian row, and all pairs of consecutive weighted rows strictly interlace even with different weights. Finite nonnegative mixtures are included. Allows infinitely many forbidden lengths of finite reciprocal sum. [Exact rational derivative and exterior margins](sims/check_weighted_interlacing35.py) pass locally. Threshold depends on the uniform deficit tail. Independent review and priority pending; this companion is not another original-problem count.
