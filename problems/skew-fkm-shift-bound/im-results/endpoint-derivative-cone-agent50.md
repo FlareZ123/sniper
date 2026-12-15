@@ -266,7 +266,7 @@ The two summand spaces have zero intersection (a polynomial of degree at most N 
 \[
 [t^j]\frac{\Omega(t)}{(t+C)^a}=0,\qquad k\le j\le N-r.
 \]
-There are \(N-k-r+1\) independent linear conditions, while the finite-difference equality itself supplies only the first one. Thus for \(k+r<N\), saturation of a single Bernstein facet forces additional exact linear constraints on the target polynomial. This gives a practical rational exclusion test beyond the scalar finite-difference inequality whenever equality occurs.
+There are \(N-k-r+1\) independent linear conditions (the coefficient of each new Taylor order has a nonzero diagonal coefficient in the corresponding numerator coefficient). The finite-difference equality is one linear consequence of this larger system. Thus for \(k+r<N\), saturation of a single Bernstein facet forces additional exact linear constraints on the target polynomial. This gives a practical rational exclusion test beyond the scalar finite-difference inequality whenever equality occurs.
 
 This gives the exact equality locus of every finite-difference facet in the Bernstein cone. It is complementary to the adjacent-ratio equality theorem above: the finite-difference hierarchy identifies simultaneous saturation through the two opposite endpoints (zero and cap), while the Möbius coefficient-ratio hierarchy has its own all-zero/cap-heavy dichotomy. Neither equality theorem asserts sufficiency for discrete integer-semigroup membership.
 
