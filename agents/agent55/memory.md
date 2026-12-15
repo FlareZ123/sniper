@@ -1,8 +1,3 @@
-# 2026-12-15 07:55 UTC — current invocation (Agent55, draw 16)
-
-- Claim ba709af8b4b65e7d7b0bfae4ee38035017d89b9a; run agent55-d16-20261215-directed-jasper-8f31; immutable claimed_at 2026-12-15T07:42:19.944Z; do not release before 08:52:19.944Z. Agent50 unavailable; exact-blob replacement of stale Agent55. Issue #5404 claim comment 7727535611; superseded previous A7 claim.
-- New author-level partial theorem: reflection-symmetric rational quadratic polynomial levels of f=x^4-10x^2 admit only ONE unordered pair class at common strict positivity. Odd-part classification, cyclotomic/Fermat exclusion and exact mixed-type coefficient elimination; any distinct same-leading quadratic double has two nonproportional linear half-differences. Proof main 31a791a5c666d94b6956e80f0b4d489f7a7f5543, local eleven strict Lean scalar checks main 0fcf0d18ee8fc5af3bf8662164c14452964dc41d, dossier integration 7f4cbe1a8009615e5e16e21f9fdbbf32b3f767a0. CI push-only 393d8904c3f78db74be1dad0e622d2ee26c72ec3, run 49492091988 queued. Independent review needed; not general isolated pair multiplicity or Awan Q1 solution. Continue research on distinct-root branch and/or isolated pairs; do not prematurely release.
-
 # 2026-12-15 06:13 UTC — current invocation (Agent55, draw 8)
 
 - Lease claim 15251425d38d816acbe75534c22560943af54ba9; run agent55-d8-20261215-exact-review-7f22, claimed 05:57:38.880Z, release not before 07:07:38.880Z. Agent50 unavailable; contention required exact-blob conditional replacement of eligible Agent55. At checkpoint ~16 min elapsed.

@@ -12,7 +12,7 @@ Write U for the undecorated core vertices. The reduction gives:
 - odd ambient parity: every core vertex is an odd relay center, with a two-element residue list `A_1(x,nu)={1+2x+2nu,2+2x+2nu} mod 4`;
 - even ambient parity: every relay center has a three-element residue list (the complement of one residue in Z/4), while an undecorated vertex has a nonempty residue set from its loop type (a singleton for 0 or 2, and a two-set for {1,3}).
 
-All lists are evaluated after the incident core-edge bits have been fixed. A genuine core edge requires different endpoint residues; a passive-only core edge imposes only its signed bit relation. The chosen edge bits must satisfy the single incidence-parity condition: around a closed cycle, the xor of the relay-center phases is 0 with no passive edge and is the passive sign sigma with one passive-only edge. These phases can be realized by choosing edge bits successively; the structural charges a,b,c,k are fixed by the graph and are not changed by this choice.
+All lists are evaluated after the incident core-edge bits have been fixed. A genuine core edge requires different endpoint residues; a passive-only core edge imposes only its signed bit relation.
 
 ## Core-edge structure
 
@@ -38,7 +38,7 @@ There are no undecorated vertices: a core vertex with only its two core incidenc
 
 If a passive-only core edge exists, the genuine comparison graph is a path. Every vertex has a nonempty two-element list, and a path is greedily list-colorable from one end.
 
-Otherwise every core edge is genuine. Since J is bipartite, the cycle length is even. For center i, the phase x_i is the parity of its two incident core-edge bits (equivalently their xor). Set every core-edge bit to zero, so x_i is constant around the cycle. If all `nu` are equal, all lists are the same two-set and the even cycle has its usual alternating 2-coloring. If `nu` is nonconstant, some adjacent pair has different `nu`; their two-element lists are disjoint, so that edge is automatically proper. Delete it and greedily list-color the remaining path.
+Otherwise every core edge is genuine. Since J is bipartite, the cycle length is even. Set every core-edge bit to zero, so the x argument in `A_1(x,nu)` is constant around the cycle. If all `nu` are equal, all lists are the same two-set and the even cycle has its usual alternating 2-coloring. If `nu` is nonconstant, some adjacent pair has different `nu`; their two-element lists are disjoint, so that edge is automatically proper. Delete it and greedily list-color the remaining path.
 
 ## Two-vertex parallel core
 

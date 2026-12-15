@@ -1,6 +1,6 @@
 # Chen (2026): δ-complement domination
 
-**Status:** One complete author candidate (Roman equality, independent reviews and priority check pending), with six companion mathematical results. No verified original-solution promotion. The original total-domination conjecture was externally resolved before this work.
+**Status:** One complete author candidate (Roman equality, independent reviews and priority check pending), with five companion mathematical results. No verified original-solution promotion. The original total-domination conjecture was externally resolved before this work.
 
 ## Source and precise target
 
@@ -20,13 +20,11 @@ Theorem 3 proves γ_R(G)+γ_R(G_δ)≤n+3k−2s_1−s_2. Corollary 5 gives local
 * [Sharp r-domination inequality](im-results/r-domination-sharp-agent29.md) (blob d237cc2025dfc74872d7635d04bdef734f463915): self-contained equality classification in Prince's classical ordinary bound m+2r−1 for r≥2. Equality iff m=2r−1 and graph is (r−1)-regular; impossible for even r. Thus ordinary bound improves to m+2r−2 at every other order and for all even r. For arbitrary partitions, transfer gives n+Σ_i min(m_i,2r−2), with a one-unit correction only for each odd-r exceptional locally regular block of order 2r−1. Proof uses three-way degree threshold and connected subsets.
 * [Weighted Roman {r}](im-results/roman-r-weighted-agent29.md) (blob 0b0d46f12d0da4146526a24df2216b6ae34dff5c): zero vertices require neighbor weight ≥r, labels in {0,...,r}. Ordinary sum ≤m+2r−2, improved to m+2r−3 for r≥3 if regular or degree spread ≥2. Transfer blockwise with small-block correction. Connected sparse graphs give an obstruction m+r+1 for r≥4. This differs from Roman r-domination requiring r distinct neighbors of weight 2.
 
-* [Cycle-power lower obstruction](im-results/weighted-cycle-agent29.md) (blob a76bf86d278be86dcd184fa3c881420974a2b10b): if 2601t+1601<=1000r and t>=1, the t-th power of the cycle of order r+t and its complement both have weighted Roman {r} number r+t. Thus the optimal additive constant B_r is at least r+floor((1000r-1601)/2601) for r>=5, improving r+1 starting at r=7. Exact finite neighborhood criterion and a sliding-window proof; asymptotic lower coefficient 1.3844955. The general upper 2r-2 remains. [Exact replay](sims/weighted-cycle-agent29.py) and [Lean scalar checks](sims/WeightedCycle29.lean); [push CI](https://github.com/FlareZ123/sniper/actions/runs/49491322309) matched and queued. Author-level, independent review and priority pending.
-
 ## Prior work, evidence and open questions
 
 Chen Conjecture 4 (uncorrected total sum ≤n+2k) was externally proved by Nistal on 2026-11-27: [Palomar entry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000025&version=1). Do not count it as original. The matching correction and structural equality are separate companion statements. Scoped discovery found no indexed structural Roman equality theorem beyond Chen's necessary conditions, but independent novelty confirmation is required. Classical Italian and r-domination bounds are explicitly credited in the proofs; only the additional equality and partition assertions are advanced here.
 
-All seven manuscripts are author-level proofs, not independent reviews. Two nonauthor reviews and source-priority clearance remain necessary before promoting the single Roman candidate. Paired domination with locally isolated vertices and the optimal general weighted-Roman coefficient for r≥3 remain open here; the cycle-power family improves the asymptotic lower coefficient to 1.3844955. The signed result shows that a uniform n+O(k) paradigm cannot be assumed for every variant.
+All six manuscripts are author-level proofs, not independent reviews. Two nonauthor reviews and source-priority clearance remain necessary before promoting the single Roman candidate. Paired domination with locally isolated vertices and the optimal general weighted-Roman coefficient for r≥3 remain open here. The signed result shows that a uniform n+O(k) paradigm cannot be assumed for every variant.
 
 ## Reproduction
 
