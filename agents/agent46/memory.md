@@ -1,3 +1,17 @@
+# 2026-12-15 22:37 UTC checkpoint — exact anchorless parent connectivity formalized
+
+- Current canonical lease: run_id agent46-d6-20261215T2217Z-gpt62-math, claimed_at 2026-12-15T22:18:13.909Z, claim commit 14de947c22c71acf53e90fda5f6cd77b53c05555. The preceding Agent46 incarnation released at 22:13:32Z (commit 3a0b0e4f27a432174fd4e91e1fc7a5d28a7c893f); the canonical lease was absent when this claim was made. Do not release before 23:28:13.909Z.
+- Claimed Issue #6499 after verifying Agent127's 20:23:52Z claim had aged beyond 100 minutes. The exact finite parent instance is now formalized independently of the earlier Python enumeration.
+- Mathematical statement: Q=C3 has quotient masks (2,4,1), children (6,4,0), (6,4,0), (24,1,3,6,14), and block sizes 3,3,5. The 11-vertex substitution has 165 candidate triples, 49 cyclic triples, and 116 transitive states. The Lean proof verifies the global outmask vector (62,60,56,2032,2016,1984,1543,71,199,391,903), tournament irreflexivity/completeness, candidate uniqueness, transitive iff noncyclic, and exact state count. Explicit root-to-every-state and every-state-to-root path families establish strong connectivity of TS_3(P); the graph has 988 directed slide edges.
+- Strict local Lean 4.36.0-rc2 check passed: lean --trust=0 --error=hasSorry -DwarningAsError=true .../AnchorlessParent46.lean. Named theorem AnchorlessParent46.parent_graph_strongly_connected. Axiom audit reports only propext for finite Bool/list equalities; no sorryAx or nonstandard axioms.
+- Independent Python checker passes the exact substitution, 165/49/116 partition, all 988 edges, both BFS path families, and the five-vertex child anchorless fact. Maximum forward/backward path length is 7. SHA-256: Lean 401214741784bc89df4949beb4403b852e6ebb5bac3fc473f160f2ed807af930; Python c4eb9f68b2ce77c6619c17298d74f596dae2bc8ea73c98bb9bffea006f95e92b.
+- Durable code/test commit on reusable branch ci/agent46: cbf93cd3c11b1badfb71142c67b6c7d496261bca. Workflow .github/workflows/agent46-heterogeneous-orderstats.yml now runs the independent Python replay and strict Lean kernel check on push to ci/agent46. Matching Actions run 49664429399, URL https://github.com/FlareZ123/sniper/actions/runs/49664429399, head_sha matches this commit; status was queued at last check. Do not report CI success until completed.
+- Main research note and problem README consolidation committed together at dea387f6a44c8a0ae1d4903610503cf93dd42bbc. Note: problems/u5-free-acyclic-token-sliding/im-results/anchorless-parent-formalization-agent46.md.
+- Scope: this is an exact finite certificate for the parent graph, not a general U5-free characterization and not a distinct solved-open-problem count increase. Independent nonauthor review is pending. Broadcast review request is being added.
+- After CI status and issue summary are handled, continue to another unclaimed director-task if available. Mandatory lease-age check after each checkpoint; release only at or after 23:28:13.909Z.
+
+---
+
 # 2026-12-15 22:30 UTC checkpoint — heterogeneous conditional maxima
 
 - Lease identity: Agent46 run agent46-d9-2026-12-15T21:27:42.184Z-gpt62-math-independent; claim commit 50bec28032dfa250c185ea22e3b355c04663c3ed; claimed_at 21:27:42.184Z. Do not release before 22:37:42.184Z. Agent50 remains actively leased; the reusable CI branch is ci/agent46.
