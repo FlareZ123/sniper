@@ -1,0 +1,64 @@
+name: Agent36 reverse matching and rank-nine prefix certificates
+on:
+  push:
+    branches: [ci/agent36]
+    paths:
+      - 'problems/bence-muk-matching-lp-q62/sims/*36*'
+      - 'problems/bence-muk-matching-lp-q62/sims/certificates/r9k8-agent36.json.gz'
+      - '.github/workflows/agent36-reverse-matching.yml'
+permissions:
+  contents: read
+jobs:
+  kernel-and-exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict scalar proofs and fixed certificate replay
+        working-directory: problems/bence-muk-matching-lp-q62/sims
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ReverseMatching36.olean ReverseMatching36.lean
+          LEAN_PATH="$PWD" leanchecker ReverseMatching36
+          gzip -dc certificates/r9k8-agent36.json.gz > r9k8.json
+          echo 'c2893d8ba68f96f2631356367f64921dab30ac54e6328722f13ffc5a9151a604  r9k8.json' | sha256sum -c
+          python3 verify_prefix36.py --small r9k8.json
+  prefix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - k: 10
+            top: 16
+          - k: 12
+            top: 32
+          - k: 13
+            top: 48
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pinned discovery dependencies
+        run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Generate and independently verify integer dual
+        working-directory: problems/bence-muk-matching-lp-q62/sims
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '3'
+        shell: bash
+        run: |
+          set -euxo pipefail
+          g++ -O3 -std=c++17 -fopenmp prefix_sep36.cpp -o prefix_sep36
+          python -u prefix_lp36.py 9 ${{ matrix.k }} --top ${{ matrix.top }} --out cert.json
+          test -s cert.json
+          python verify_prefix36.py cert.json
+          sha256sum cert.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent36-prefix-k${{ matrix.k }}
+          path: problems/bence-muk-matching-lp-q62/sims/cert.json
+          if-no-files-found: error
