@@ -1,4 +1,4 @@
-name: Organizer exact CI input-pin preflight regression
+name: Organizer exact CI script-input and pin preflight regression
 on:
   push:
     branches: [ci/organizer]
