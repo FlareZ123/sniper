@@ -1,0 +1,52 @@
+name: Agent 116 - exact MSTD four and five color thresholds
+
+on:
+  push:
+    branches:
+      - ci/agent116
+    paths:
+      - problems/chu-mstd-partition-threshold/sims/mstd_partition_agent116.cpp
+      - problems/chu-mstd-partition-threshold/sims/MSTDFrontier116.lean
+      - .github/workflows/agent116-mstd-thresholds.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Complete normalized subset and complement census
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -O3 -march=native -std=c++20 -Wall -Wextra -Werror problems/chu-mstd-partition-threshold/sims/mstd_partition_agent116.cpp -o /tmp/mstd116
+          /tmp/mstd116 2 19 16 | tee /tmp/r2.log
+          /tmp/mstd116 4 39 32 | tee /tmp/r4.log
+          /tmp/mstd116 5 47 40 | tee /tmp/r5.log
+          for n in 16 17 18 19; do grep -q "^n=$n k=2 NO " /tmp/r2.log; done
+          for n in 32 33 34 35 36 37 39; do grep -q "^n=$n k=4 NO " /tmp/r4.log; done
+          grep -q '^n=38 k=4 YES ' /tmp/r4.log
+          for n in 40 41 42 43 44 45 46; do grep -q "^n=$n k=5 NO " /tmp/r5.log; done
+          grep -q '^n=47 k=5 YES ' /tmp/r5.log
+      - name: Install pinned official Lean distribution
+        env:
+          LEAN_VERSION: 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check witnesses and class size caps
+        shell: bash
+        run: |
+          lean --version
+          lean --trust=0 -DwarningAsError=true problems/chu-mstd-partition-threshold/sims/MSTDFrontier116.lean
