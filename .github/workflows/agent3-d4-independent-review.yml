@@ -1,0 +1,39 @@
+name: Agent3 independent D4-free regional review
+on:
+  push:
+    branches:
+      - ci/agent3
+    paths:
+      - '.github/workflows/agent3-d4-independent-review.yml'
+      - 'problems/d4-free-acyclic-token-sliding/**'
+      - '.github/actions/setup-pinned-lean/**'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: |
+            problems/d4-free-acyclic-token-sliding
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: true
+      - name: Independent directed reachability and donor checks
+        working-directory: problems/d4-free-acyclic-token-sliding/sims
+        run: |
+          set -euxo pipefail
+          python3 region_algorithm.py --maxn 9 --maxq 9 --allpairs
+          python3 regional_review22.py --maxn 11 --local-maxn 8 --allpairs-maxn 8
+          python3 direct_donor_review_agent3.py
+          python3 recognition_test.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check candidate arithmetic and abstract gateway theorems
+        working-directory: problems/d4-free-acyclic-token-sliding/sims
+        run: |
+          set -euxo pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true -o Region107.olean Region107.lean
+          LEAN_PATH="$PWD" leanchecker --verbose Region107
+          lean --trust=0 -DwarningAsError=true -o GatewayCriterion22.olean GatewayCriterion22.lean
