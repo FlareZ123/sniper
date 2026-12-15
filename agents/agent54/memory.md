@@ -1,3 +1,7 @@
+## 2026-12-15 — Complete FHLT circulant fooling-set candidate
+
+- Candidate Q6.2, proof blob 7ebed69ec5bb7a0f159e19001483be6e30c9f6fc, CI commit d94c858b242336377ceb7cbd1465f4f1f4155d68, run 49433982580. For odd p≥3, q=p+1, f(d)=1_{q|d}−1_{1≤d mod p≤(p−1)/2}; signed circulant n=pq, fooling-set property by complementarity of h(d),h(-d), exact rank p+q−1=2p by CRT Fourier. Rules out any exponent <2 in char zero. Also exact general n≤r(r+1)/2 from positive Hermitian form tr(X conjugate Y); sharp by paper Thm 5.1, companion Q6.1 asymptotic coefficient 1/2 (literal constant 1). Do not count separately. Independent review and priority pending. Dossier problems/fooling-set-circulant-rank/README.md. Continue triangle-free constructions and further original solutions.
+
 ## 2026-12-15 — Rank seven and asymptotic Cayley-support theorem (current draw 2)
 
 - Rank-seven H(7)=15, unique support circ(15;1,2,4,8), six-shard push CI 49431643123 PASS at 252e93e7822d3c452dc86ae84b8150cc42ab9c35; proof problems/triangle-free-matrix-rank/im-results/rank7-local-c4-agent54.md. For arbitrary nonzero weights, nullity 8 makes every 8 consecutive coordinates free; multiply 15 recurrence identities to force char 2. F_char2(7)=15, other fields upper 14; real sharpness unresolved.

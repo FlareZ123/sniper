@@ -173,3 +173,6 @@ Liu's [2026 follow-up](https://zenodo.org/records/23081770) publicly describes l
 
 
 - A Lean-verified same-word (n=3) example, ([0,1,0,0,1]), leaves meter 1 with occupied set ([2]) and meter 2 with ([0,1]); their rightmost vacancies are 1 and 2. Thus rightmost-vacancy dominance is not an invariant of the coupled process.
+
+
+[A95 exact canonical sliding-window quotient](im-results/canonical-window-agent95.md): the nested window necessary language for t slots and j≤t high categories has an exact deterministic residual quotient with (t+1)_j canonical states (rightmost deficit-minimum raising/erasure, vacancy-rank recursion). For t=j=11 this replaces 275,716,983,698 raw states by 479,001,600. Independent exhaustive oracle CI 49434068875 and corrected native raw cyclic two-row upper transfer CI 49432866205; pending at this checkpoint. The relaxation appears insufficient for actual n18; selective-batch actual-count lower/upper trials CI 49432204912. No closure claimed.

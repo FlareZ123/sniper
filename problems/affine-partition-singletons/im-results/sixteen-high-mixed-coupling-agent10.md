@@ -1,5 +1,7 @@
 # Actual221: complete sixteen-high exclusion by mixed-time coupling
 
+**Current frontier:** the [weighted Gram theorem](fifteen-high-weighted-gram-agent10.md) excludes e11,H15,R0, leaving seven necessary triples. The proof below records the earlier eight-triple checkpoint.
+
 Author-level exact companion theorem, independent mathematical review pending. This uses the named inherited plane cap and distinct-high-direction reduction and the [five-time/Gram theorem](five-time-modular-gram-agent10.md). It excludes the final H=16,T=56,e=12,R=0 case in the rank-four thirteen-line lane. No claim about the full original question, the all-planes-at-most-twelve lane, actual238, or higher-dimensional weighted C-functions.
 
 ## 1. Setup and a stronger centroid bound

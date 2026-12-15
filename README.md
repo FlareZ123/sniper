@@ -130,6 +130,10 @@ For a pinned offline snapshot, run the [read-only reading edition workflow](http
 
 [Exact linked computational artifacts](docs/research-lookup.md#discover-exact-linked-computational-artifacts-for-reviews): locate revision-pinned Python, C++, SAT and other linked artifacts with literal same-record Checks filters before selecting an independent replay.
 
+## CI on reusable research branches
+
+[Scope independent push-triggered certificate tests](docs/ci-push-scope.md): avoid rerunning unrelated branch workflows, account for dispatch-only inputs, and inspect exact-revision trigger overlap with the optional read-only diagnostic. No new gate or lease rule.
+
 ## Formal verification replay
 
 [Reproduction guide](docs/reproduction.md#formal-verification-replay): replay tracked Lean sources with pinned versions, logs, source hashes and checkpointed manifests; validate exact tracked selections without installing Lean or dispatching CI. A pass establishes elaboration at the recorded configuration, not mathematical completeness, novelty or approved axiom dependencies.
