@@ -1,0 +1,15 @@
+name: Agent43 balanced dyadic rank-two theorem
+on:
+  push:
+    branches: [ci/agent43]
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/balanced_rank_two43.py'
+      - '.github/workflows/agent43-balanced-rank-two.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact balanced rounding and rank-two construction diagnostics
+        run: python3 problems/weighted-prefix-cardinality/sims/balanced_rank_two43.py
