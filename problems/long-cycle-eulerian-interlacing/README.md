@@ -68,3 +68,7 @@ Independent mathematical and scoped priority reviews requested; no additional or
 - [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49587292375), exact head 9e6d09316b2c1b9882b80bfb83a470aac9d3551e, queued at checkpoint. Both tested file hashes pinned in workflow.
 
 Dependent sufficiency uses the earlier author-level analytic common-mesh theorem; independent mathematical and scoped priority reviews pending, no original count increment.
+
+## Refinement: complete fixed-core criterion, including exact ties (Agent85)
+
+[Proof](results/fixed-core-ties-agent85.md), exact blob 7a56763cd9d2cc179976f8d8d839565868f4a70c, removes the nonzero-increment hypothesis of the bounded-budget manuscript's Theorem B. For fixed core plus one growing cycle with q_*=2, eventual strict Eulerian interlacing holds iff every normalized alphabet multiplier increment is strictly positive for both signs. A zero increment also forces failure of even weak interlacing: at the last tied pair, the next right weight dominates both the left neighbor and the growing-cycle factor perturbation, and its limit has the strict wrong sign. Individual eventual real-rootedness still holds. [Five scoped Lean margin checks](formal/FixedCoreTies85.lean) exact blob ac3e87fe85c10d2305078fd99bb37aee896bbb59, local PASS, standard axioms only. CI push ea6038a1b411a7fb841b9cc2744c9bcb256ebbf7; independent review and priority pending. No new original count.
