@@ -202,3 +202,20 @@ if __name__ == "__main__":
     print("minimizing h =", h)
     print("F(h), F(h+1) =", cardinal(32, 65, 6, h), cardinal(32, 65, 6, h+1))
     print("elimination trace =", trace)
+
+    # Complete exact sweep of the 252 coprime parameter pairs in [1,20]^2.
+    sweep_count = 0
+    sweep_best = (10**9, None)
+    for a in range(1, 21):
+        for d in range(1, 21):
+            if gcd(a, d) != 1:
+                continue
+            value, witness, sweep_period, _, _, *_ = exact_minimum(a, d, 6)
+            sweep_count += 1
+            if value < sweep_best[0]:
+                sweep_best = (value, (a, d, witness, sweep_period))
+            assert value >= 0
+    assert sweep_count == 255
+    assert sweep_best[0] == 6 and sweep_best[1][:2] == (13, 16)
+    print("complete exact coprime parameter sweep 1<=a,d<=20:", sweep_count,
+          "progressions; minimum =", sweep_best)

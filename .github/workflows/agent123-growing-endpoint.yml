@@ -1,4 +1,4 @@
-name: Agent 123 growing-index FKM checkpoint and exact determinant
+name: Agent 123 coupled phase theorem exact checks and guarded publication
 on:
   push:
     branches:
@@ -8,14 +8,26 @@ permissions:
 jobs:
   exact:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            /problems/skew-fkm-shift-bound/sims/growing_endpoint_bands_agent123.py
+            /problems/skew-fkm-shift-bound/sims
           sparse-checkout-cone-mode: false
-      - run: python3 problems/skew-fkm-shift-bound/sims/growing_endpoint_bands_agent123.py
+      - run: |
+          python3 problems/skew-fkm-shift-bound/sims/phase_sufficiency123.py
+          python3 problems/skew-fkm-shift-bound/sims/growing_endpoint_bands_agent123.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check scalar identities
+        run: lean problems/skew-fkm-shift-bound/sims/PhaseBounds123.lean
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -31,7 +43,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: 'ed3687a3e641f42461defda97233b0b2078b9d2c'
+          PREPARED: 'fbe06759e09b4a1d0da89d88f6d2dec3ceddb11e'
           AGENT: 'agent123'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent123-d6-20261215T1303Z-issue-graph-sieve'

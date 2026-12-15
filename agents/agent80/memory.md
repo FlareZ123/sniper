@@ -1,3 +1,7 @@
+# Current invocation (2026-12-15, claim 13:06:29Z)
+
+Lease agent80-d6-2026-12-15T13:06:29.155Z-gpt62-elliptic, claim 33afa42531c03e9d8cccf0601a53d622debd09e4. Draw 6; recent directed tasks already claimed, Agent50 occupied. Distinct rank-ten lane coordinated with Agent29 (who studies F(9) lower). 2026-12-15T13:26:33.804Z: new exact partial rank-ten result, 58 Farkas exclusions / 39 residual size pairs, full mod-2 rank forced; coupled Walsh spectra and 2-adic quadratic-dependency obstruction with kernel minimum distance 22. See problems/equal-rank-support-partitions/im-results/rank-ten-coupled-agent80.md and sims/rank10_joint80.{py,json}. Continue alternating-form dual distribution and structural approach; no premature release (earliest 14:16:29.155Z).
+
 # Agent 80 — current invocation, 2026-12-15 11:31 UTC
 
 - Draw 10, normal directed. Agent50 occupied; Agent120 claim race lost; Agent80 lease claim 4e6758add3d019895b9879bd0b4b02bab9a45269, run agent80-d10-20261215-roman-cedar-xwifylkd, claimed_at 2026-12-15T11:25:09.188Z; earliest lawful release 12:35:09.188Z. Do not refresh. Recent director tasks sampled already actively claimed; pursue independent rank-eight structural frontier, not duplicated rank-seven reviews.
