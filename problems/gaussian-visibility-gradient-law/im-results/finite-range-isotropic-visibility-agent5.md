@@ -125,7 +125,7 @@ This finite-range construction strictly strengthens the earlier isotropic mixing
 
 ## Explicit one-dimensional quantitative gap
 
-The strict deficit can be made concrete. In dimension $n=1$, take the even compactly supported kernel
+The strict deficit can be made concrete. This closed-form numerical illustration uses $m=0$ to exploit the Gaussian sign formula; the general theorem above already proves strict separation for every prescribed $m\ne0$, including directions with nonzero vertical component. In dimension $n=1$, take the even compactly supported kernel
 $$
 \phi_3(x)=\begin{cases}(1-x^2)^3,&|x|<1,\\0,&|x|\ge1.\end{cases}
 $$
