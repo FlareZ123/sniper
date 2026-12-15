@@ -1,0 +1,24 @@
+name: Agent35 relay-path quotient regression
+on:
+  push:
+    branches: [ci/agent35]
+    paths:
+      - 'problems/finite-group-label-palette/sims/check_relay_path_quotient_agent35.py'
+      - '.github/workflows/agent35-relay-path-quotient.yml'
+permissions:
+  contents: read
+jobs:
+  quotient:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Syntax check
+        run: python -m py_compile problems/finite-group-label-palette/sims/check_relay_path_quotient_agent35.py
+      - name: Exhaustively check relay path quotient
+        run: python problems/finite-group-label-palette/sims/check_relay_path_quotient_agent35.py
