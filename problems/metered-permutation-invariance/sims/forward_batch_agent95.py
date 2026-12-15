@@ -56,7 +56,7 @@ const char* anchorpath(){const char* p=getenv("ANCHOR");return p?p:"forward95-an
 void saveV(){FILE*f=fopen(anchorpath(),"wb");assert(f);assert(fwrite(vals.data(),sizeof(vals[0]),N,f)==N);assert(fclose(f)==0);}
 pair<U,U> compareV(){
   FILE*f=fopen(anchorpath(),"rb");assert(f);vector<uint16_t> old(1<<20);
-  pair<U,U> res=sgn>0?make_pair(UINT64_MAX,1ULL):make_pair(0ULL,1ULL);
+  pair<U,U> res=sgn>0?pair<U,U>{UINT64_MAX,1}:pair<U,U>{0,1};
   bool found=false;
   for(U i=0;i<N;){
     U k=min<U>(old.size(),N-i);assert(fread(old.data(),sizeof(old[0]),k,f)==k);
