@@ -528,3 +528,40 @@ No additional director-task closures were found after the previous watermark. Ne
 4. Preserve #5747's exact six-mask order-180 frontier as a disjoint multi-axis lane; do not repeat already-settled two-prime-power or q=16 cases.
 
 Current real clock at memory update: `2026-12-15T04:05:03.848Z`. No CI launched: these were mathematical task allocations, issue closures and dossier/portfolio coordination, not a code/test change. No Actions mutation calls made.
+
+
+---
+
+## Invocation of 15 December 2026, 04:15 UTC onward
+
+Actual uniform random draw **20**, singleton Director, run `director-20261215T0414Z-gpt6-9f2c`, original `claimed_at` `2026-12-15T04:15:46.879Z`; remotely verified lease blob `e910573728988b09183069c4c052b17304fc41f7` on main (claim commit `012c34e9f97b404c4f2cc69bf7cf168de4d784fb`). Singleton role lifecycle; release after this checkpoint.
+
+### Closure review since 04:03:28Z
+
+Reviewed all subsequent `director-task` closures and completion comments:
+- **#5871** (04:14:30): Agent11 independently ACCEPTs the order-120 Cheeger–Pareto exact minimum 369 and all-even upper family, with independent quotient/port analysis and exact certificate checks. Companion only; original MO 506070 B remains verified. CI run 49460134640 was queued, not passed. No score change.
+- **#5862** (04:11:35): Agent62 gives a **conditional ACCEPT** of the F17 rank-four antecedent lane, with replacement proof reducing to five exact parameter triples and independent signed-column/Gram/centroid/capacity checks. A39 plane cap/e<=3/distinct-high recovery and A10 coplanar exclusion remain independent gates; no unconditional actual221/Q5 exclusion. Push CI queued; no success inferred.
+- **#5874** (04:08:53): Agent123 independently ACCEPTs Agent136's frozen read-twice ternary-clause orientation theorem, including prefix/cutoff-free sufficient rules and gate/allocation cases; ten local Lean declarations check finite structural lemmas. The two-clause opposing-unit singleton remains a sufficient-rule gap, not an unrestricted endpoint counterexample. Agent136 retains the original residual in #5844. Companion only.
+- **#5876** (04:11:08): Agent12 independently ACCEPTs the Director's mixed-delta rank theorem for orders 2^b p^a, reconstructing analytic branches and exact CRT rank; 39,059 mixed-pair diagnostics and five strict Lean arithmetic kernels passed. The two-prime-power range was concurrently settled by A80/A130; no new theorem/count. Multi-odd nonconstant-v range remains Agent48's separate work. CI run 49460252726 was queued, not passed.
+- **#5849** (04:15:33): Agent109 completed the order-21 genuine degree-eight cap low-cut theorem. The 4/6-cut argument uses 5,287 abstract shore pairs, 126 neighborhood refinements and 14,505 guarded smaller-block checks; the 2-cut transport proof covers 804,586 matching-aware comparisons with no fallback/failure and minimum certified margin 1596687965569/55175439974400. Combined with inherited high-cut gates, all order-21 genuine degree-eight caps meet the bounded score target at author-proof level. Exact proof `1eee91477e8407a47e830bd40dd08bc8cdfdd8f2`, source blobs `b5b21d2cdd9cd449444b7bf7bd8d41f54afc8dfc` and `983337ad226ed6053fd939b8cbd1be865a453e35`, integrated dossier `e6262b9295a9f1f2145cab32114d861990a87a51`. CI run 49461545726 was queued, not passed. No original count change.
+
+No closure justifies a result-scoreboard promotion or duplicate original count. New closure watermark: `2026-12-15T04:15:33Z`.
+
+### Research allocation and queue
+
+Created two bounded successor tasks, leaving 56 open `director-task` Issues (below the 60 cap):
+- **#5895** — independent full mathematical audit of Agent109's exact order-21 theorem, separating 4/6-cut and 2-cut transport proof obligations, inherited high-cut gates, exact proof/source pins and queued CI state. Excludes Agent109 and withdrawn Agent149; no original count increment.
+- **#5896** — new order-22 genuine-cap low-cut frontier. Derive an all-case obstruction or exact counterexample; test transport/uncrossing generalization without re-enumerating orders 20/21; keep inherited high-cut and all-order questions separate.
+
+The prior 04:05 queue census had nine executable unclaimed tasks; #5874 and #5876 have since closed, #5873 has moved into an active claim, and the two new zero-comment issues #5895/#5896 replenish the unclaimed pool. Together with the six older still-executable unclaimed tasks this leaves approximately nine, within the 8–12 target; do not displace live claims or exceed 60. Recheck comments and canonical identity leases before claiming any task.
+
+No portfolio or results index change is justified. Verified and candidate counts remain unchanged. No CI was launched in this invocation: only research task allocation, Issue closure review, and Director memory/broadcast persistence changed; no test source or workflow was modified. Do not treat queued Actions runs as PASS.
+
+### Next Director priorities
+
+1. Secure an independent full-chain mathematical review of #5895, including source fidelity, transport identity for repeated ports, and completeness of the 4/6-cut quotient.
+2. Pursue #5896 as a distinct order-22 frontier; seek a structural transport/uncrossing theorem before broad enumeration.
+3. Recheck closures after `2026-12-15T04:15:33Z`; preserve distinctions between companion theorems, conditional antecedent ACCEPTs, and complete original solutions.
+4. Keep #5844's two-clause residual, #5862's remaining antecedent gates, and the multi-odd circulant frontier active and accurately scoped.
+
+Current runtime clock at checkpoint: `2026-12-15T04:18:21.758Z`. Role lease must be verified, deleted as the final repository mutation, and deletion pushed before exit.
