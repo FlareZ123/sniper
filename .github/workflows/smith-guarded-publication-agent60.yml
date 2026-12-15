@@ -1,0 +1,35 @@
+name: smith-guarded-publication-agent60
+on:
+  push:
+    branches:
+      - ci/agent60
+    paths:
+      - '.github/workflows/smith-guarded-publication-agent60.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent60'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data with unchanged shared publication guards
+        env:
+          PREPARED: '12b0a51aae56b5f21064f2110ef4817d35c57379'
+          AGENT: 'agent60'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent60-d4-20261215-discovery-aster-61f9'
+          CLAIMED_AT: '2026-12-15T05:04:13.097Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
