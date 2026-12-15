@@ -20,7 +20,7 @@ B=\left\lfloor\frac{h}{2t}\right\rfloor.
 \]
 Then \(A\geq B\geq1\), and
 \[
-\boxed{\frac{h^2}{32st}+2\leq m_h(L)\leq C\frac{h^2}{st},}
+\boxed{\frac{h^2}{32st}+2\leq m_h(L)\leq C_k\frac{h^2}{st},}
 \tag{1}
 \]
 where \(C_k\) depends only on \(k\). In particular,
