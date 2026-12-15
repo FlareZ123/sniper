@@ -244,7 +244,7 @@ D_{k,r}:=\sum_{\ell=0}^{r}(-1)^\ell\binom r\ell m_{k+\ell}
 \sum_{\substack{S\subseteq U\\|S|=k}}
 \prod_{i\in S}p_i\prod_{j\in U\setminus S}(1-p_j).
 \]
-Every summand is nonnegative. A summand is positive exactly when its selected k indices lie in \(P=\{i:p_i>0\}\) and its remaining r indices lie in \(Q=\{i:p_i<1\}\), disjointly. Since \(P\cup Q=[N]\) and \(k+r\le N\), such a pair of disjoint selections exists exactly when \(|P|\ge k\) and \(|Q|\ge r\). Therefore
+Every summand is nonnegative. A summand is positive exactly when its selected k indices lie in \(P=\{i:p_i>0\}\) and its remaining r indices lie in \(Q=\{i:p_i<1\}\), disjointly. Since \(P\cup Q=[N]\), write the disjoint partition as \(A=P\setminus Q\), \(B=Q\setminus P\), and \(I=P\cap Q\), with sizes a,b,c. If \(|P|=a+c\ge k\) and \(|Q|=b+c\ge r\), choose \(u=\max(0,k-a)\) indices from I and k-u from A to form S. Then u<=c, and u<=b+c-r follows from a+b+c=N>=k+r; hence at least r elements of Q remain outside S, from which T can be chosen. Conversely, any disjoint S,T of sizes k,r immediately implies the two cardinal bounds. Thus such a pair exists exactly when \(|P|\ge k\) and \(|Q|\ge r\). Therefore
 \[
 D_{k,r}=0\quad\Longleftrightarrow\quad
 |P|<k\ \text{or}\ |Q|<r.
