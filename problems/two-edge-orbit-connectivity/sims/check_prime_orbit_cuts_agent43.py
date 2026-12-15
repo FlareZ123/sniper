@@ -30,6 +30,7 @@ def audit(p, cut, u, v):
     assert 2 * atom_order == cut
     assert 2 * atom_degree > atom_order
     assert (u - 2) * (v - 2) > 0
+    assert 2 * atom_order + (u - 2) * (v - 2) > 2 * atom_degree
 
     lower = (p + 3) // 3
     upper = (cut - 1) // 2
