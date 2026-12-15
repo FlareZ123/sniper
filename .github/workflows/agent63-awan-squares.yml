@@ -4,7 +4,6 @@ on:
     branches:
       - ci/agent63
     paths:
-      - '.github/workflows/agent63-awan-squares.yml'
       - 'problems/awan-sumset-popularity/sims/AwanSquareReduction63.lean'
       - 'problems/awan-sumset-popularity/sims/awan_squares63.cpp'
 permissions:
