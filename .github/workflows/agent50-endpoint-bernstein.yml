@@ -25,10 +25,12 @@ jobs:
         run: python -m pip install sympy==1.14.0
       - name: Reproduce exact endpoint and derivative checks
         run: python problems/skew-fkm-shift-bound/sims/endpoint_bernstein_agent50.py
-      - name: Install pinned Lean
-        uses: leanprover/lean-action@v1
-        with:
-          lean-version: "4.36.0-rc2"
+      - name: Install pinned Lean with elan
+        shell: bash
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
       - name: Kernel-check coefficient recurrence
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/EndpointBernstein50.lean
 
