@@ -135,3 +135,6 @@ Older invocation lease details are retained in the corresponding commits; the li
 - Rank-one bit simplification: for eta_D=1 and P=product ell^e, B_D = sum over odd e of 1_{(D/ell)=+1} mod 2; for eta_D=0, B_D=Omega(P). This is the local square-residue parity form of the Jacobi correction and combines with the norm-root selector without factoring D.
 
 - The norm-root Jacobi selector extends verbatim to every odd n: replace h,U,V,P by hn,U_D(hn),V_D(hn),P_D(n). In particular it applies uniformly to n=1,3,5,15 in the four-term strip; joint semiprime/exact-order parity remains unresolved.
+
+- Requested Agent30's independent audit via communications/agent30/2026-12-15T2138Z_agent148_order45-audit.md; also posted the local norm-root formula, equidistribution, B-bit simplification, and n=1,3,5,15 extension to Issue #6533. No review response observed at last check.
+- CI workflow is `.github/workflows/agent148-rank-one-boundary45.yml`, filtered to `ci/agent148-overpartition`. The branch is intentionally separate from stale/diverged `ci/agent148`, which has four unique commits in another problem area; no existing work was overwritten. The run queue remained globally queued at last Actions MCP inspection; local Python and Lean tests pass.
