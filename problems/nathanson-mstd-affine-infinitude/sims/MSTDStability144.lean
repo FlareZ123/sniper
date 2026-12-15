@@ -59,3 +59,25 @@ theorem companion_budget (a b n t : Int)
 
 #print axioms mixed_component_charge
 #print axioms companion_budget
+
+/-- The private support count gives the projected rank lower bound. -/
+theorem projected_rank_charge (s e d t h r q : Nat)
+    (hr : h+d ≤ s+t)
+    (hi : 2*s ≤ 2*r+5*h+q)
+    (hb : 4*r+2*q < e+1) : 10*d < 10*t+6*s+(e+1) := by
+  omega
+
+/-- Integer-scaled exact numerical margins for c=777/2000, x=3263/10000. -/
+theorem slope_radical_margin :
+    48*(12230 : Int)^2 < 21*20000^2 ∧
+    4*(12230 : Int)^2 < 3*20000^2/2 ∧
+    21*20000^2-48*(12230 : Int)^2 > (7*6737-12230)^2 := by decide
+
+/-- The endpoint quadratic is positive, with denominator 80000000000. -/
+theorem slope_endpoint_margin :
+    8*(8850 : Int)*(38850-8850)-11150^2 > 0 ∧
+    8*(15376 : Int)*(38850-15376)-27465^2-2*32630^2 > 0 := by decide
+
+#print axioms projected_rank_charge
+#print axioms slope_radical_margin
+#print axioms slope_endpoint_margin
