@@ -5,6 +5,7 @@ on:
       - ci/agent48
     paths:
       - 'problems/wowii-389a-degree-quartile-2domination/sims/shortcycle48.py'
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/shortcycle48_unbounded.py'
       - '.github/workflows/agent48-shortcycle.yml'
 permissions:
   contents: read
@@ -14,3 +15,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 problems/wowii-389a-degree-quartile-2domination/sims/shortcycle48.py
+      - run: python3 problems/wowii-389a-degree-quartile-2domination/sims/shortcycle48_unbounded.py
