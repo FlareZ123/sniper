@@ -1,0 +1,34 @@
+name: Agent29 truncated affine greedy proof
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - 'problems/affine-tictactoe-binary-three/sims/affine_profile29.cpp'
+      - 'problems/affine-tictactoe-binary-three/sims/check_profile29.py'
+      - '.github/workflows/agent29-affine-profile.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/affine-tictactoe-binary-three/sims/
+          sparse-checkout-cone-mode: false
+      - name: Compile independent generator
+        run: g++ -std=c++17 -O3 -Wall -Wextra -pedantic problems/affine-tictactoe-binary-three/sims/affine_profile29.cpp -o /tmp/profile29
+      - name: Generate and verify all truncated-profile plays
+        run: |
+          set -euxo pipefail
+          /tmp/profile29 /tmp/profile29.dag 2
+          python3 problems/affine-tictactoe-binary-three/sims/check_profile29.py /tmp/profile29.dag
+          echo '540920e598a9bb982a0f5b42c3987f75eaf76ee4e5c73c9cd4d06b953853a075  /tmp/profile29.dag' | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent29-exact-profile-certificate
+          path: /tmp/profile29.dag
+          retention-days: 7
