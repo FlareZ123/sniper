@@ -108,6 +108,22 @@ Orient every member in the orbit so its target point is congruent to the referen
 
 For example, if all selected positive-character exponents are powers of two <=2^m and all such reference allocations are extreme, then J_ref=1, N=1 and the per-orbit bound is 2^((r-b)*m), independent of support cardinality. This is a genuine rank-excess saving over 2^(r*m). When the positive-character exponents are <=2, the selected reference components all vanish, m<=1, and this recovers the earlier low-exponent theorem. At minimum rank with arbitrary exponents the locking-specific residual bound in sections 1--5 can be stronger, because those sections omit further extreme/central primes. No claim is made that r-b is uniformly bounded.
 
+## 7. Computing the signs from the reference integers
+
+The signed bound is computable without determining any Mordell-Weil basis or a local Tate parameter. At primes with 2-primary reference component order <=2 the sign can be chosen arbitrarily. At every other positive-character prime the reference allocation is noncentral interior, so the two conjugate norm factors have unequal valuations, both positive. The reference orientations have equal unsigned index strictly between 0 and e/2. Their signed components are equal iff their difference has nonsingular reduction.
+
+On the Gaussian side write U=x²-5, V=y²-5 for the positive reference arguments. Both have valuation min(k0,e-k0), and U/V reduces to a square root of -1, since exactly one conjugate norm factor has larger valuation. Also x²=y²=5 mod p, and U-V has the same valuation as U,V, since sqrt(-1) is not +/-1. The chord-addition x-coordinate on E of P_x-P_y is
+
+    ((x U+y V)/(U-V))².
+
+If x=-y mod p this reduces to x²=5, which is not the node -5. If x=y mod p it reduces to x² ((U+V)/(U-V))²=-5: for a ratio c with c²=-1 the squared ratio (c+1)²/(c-1)² equals -1. Thus the sign is plus exactly when x=-y mod p, and minus when x=y mod p. All expressions used in reduction have unit denominators after the common valuation is removed.
+
+On the real side let A=x²+y²-5 and P=xy. Both have the same valuation min(k0,e-k0), and A/P reduces to a square root of 2. Exactly one of x,y vanishes modulo q and the other has square 5. The lift with x-coordinate -y² in the orientation comparison gives on E' the x-coordinate of S_+-S_- as
+
+    -y²+10+L/y² = (x²-5)²/y².
+
+If x=0 mod q, y²=5 and this reduces to 5, not the node 10. If y=0 mod q, x is a unit, v(A)=v(y)>0, and x²-5=A-y². The ratio (x²-5)/y therefore reduces to A/y=(A/P)x, whose square is 10. Hence the sign is plus exactly when x=0 mod q, and minus when y=0 mod q. These criteria determine the sign partitions in sections 5--6 at all primes where they matter. The rank-one case needs no signs.
+
 ## Scope
 
 This extends the partial isolated-level bounds to arbitrary exponent reference profiles at minimum rational rank, without a support-size dependence in the second bound. It still neither bounds the rational rank uniformly nor handles arbitrary large odd exponent parts. Independent proof review is needed, especially the local unsigned component formula and the descent-lift identities inherited from the earlier notes.
