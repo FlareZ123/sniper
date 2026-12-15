@@ -5,10 +5,6 @@ Author commit: \`d3542f860dad76df3f2671f5c13cd6f85f674024\`
 Exact manuscript blob: \`897568777e0b9c6f9405cc488b740bb0d29b3b48\`  
 Verdict: **MATHEMATICAL ACCEPT**. Novelty and external priority are not cleared by this proof review; this is a companion construction, not a second original-problem count.
 
-## Scope
-
-The source asks whether the expected normalized Hausdorff measure of the part of a stationary centered Gaussian graph visible in a fixed direction is determined by the one-point gradient law. The construction gives, in every dimension \(n\), stationary analytic fields with the same full-rank gradient law \(N(0,I_n/n)\), but different limiting expected visible proportions on \(D=(0,L)\times(0,1)^{n-1}\), viewing along \((e_1,m)/\sqrt{1+m^2}\).
-
 ## Spectral process and gradient law — PASS
 
 The density \(f(\xi)=\frac32\mathbf1_{[-1,1]}(\xi)\) has Fourier transform \(r(t)=3\sin(t)/t\), with \(r(0)=3\), and defines a centered stationary real Gaussian process. Its derivative variance is
