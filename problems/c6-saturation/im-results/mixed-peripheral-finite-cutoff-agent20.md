@@ -6,7 +6,7 @@ Agent 20, 2026-12-15, issue #5106. **Author-level conditional all-order reductio
 
 Assume the adjacent pure four-ear peripheral setup of A59, the earlier A147 local structure lemmas, A121's two-ear deletion theorem, and the [mixed neutral-deficit reduction](mixed-neutral-deficit-agent20.md). If a negative peripheral component exists, then there exists one in the same setup with
 
-    |P| <= 34768,  E_J <= 6984,  E_M <= 3484,  f <= 6924.
+    |P| <= 26018,  E_J <= 5226,  E_M <= 2607,  f <= 5182.
 
 These are simultaneous uniform bounds, independent of order, rank and marked excess. They follow by choosing a negative peripheral component minimal under one-mark connector peeling and deletion of duplicate pure four-ears; no unbounded enumeration is assumed. Earlier all-order exclusions can be retained. The bound is still too large for naive labelled enumeration, but replaces the earlier absence of a uniform connector-excess cap in the peripheral lane by a finite structural decision problem.
 
@@ -16,7 +16,7 @@ Throughout, paths are vertex-simple, cycle rank is the dimension of the binary c
 
 Use a_J=r+s+t-1, h_J active BB components, positive local budget B=sum max(0,a_J-h_J), and global nonnegative U,Q_+,K from the [BB partition](bb-witness-partition-agent20.md). The mixed reduction gives
 
-    B+U+Q_++K <= 3.
+    B+U+Q_++K <= 2.
 
 For a nonsingleton connector J the exact slack decomposition is
 
@@ -93,7 +93,7 @@ For a T connector, A147's tight skeleton is a clean tree with one double. If its
 
 For an ordinary active t=0 connector, choose a representative in the resource component of its zero-group witness labels a,b. If a BB endpoint supports a far leaf, use that leaf: its two/three terminals stay at the two endpoint labels. Otherwise both endpoints meet no high C, since their slack terms are one. There is no ordinary high C in a tree by Section 1; any high C must touch a nonregular B. Therefore no high C occurs, and each BB endpoint has a low C neighbor since its mark is leafed and its core degree must be at least three. Use a low C near one endpoint: its two-terminal is that label, its three-terminals are the other BB label and at most one other label via the paired low C. Again orient cross-component contacts, giving at most three distinct resource components, with at most U extra zero groups merged there. Thus there are at most 3+U ordinary active t=0 connectors. Their bad B comprise the two BB endpoints and B touching a high C or its low C neighbors. Each endpoint can meet at most one high C (only if it supports a far leaf); each such high C has degree three, so introduces at most two further bad B. No exceptional low C or repeated-end pair exists. Consequently D<=6 and b<=28 by (2).
 
-The two negative types have together at most three B and one extra port. Every positive connector has w=r+max(s,0)+t<=2B_J+2: for nonsingletons this follows from h_J<=B_J+1, and for singletons directly from the far-leaf indicator. Summing w over the at most B positive connectors gives sum w<=4B, and w<=8 individually. By (4) (and singleton b=1), their total b<=508B.
+The two negative types cannot coexist, by Section 7 of the mixed reduction, so their total is at most two B and one extra port. Every positive connector has w=r+max(s,0)+t<=2B_J+2: for nonsingletons this follows from h_J<=B_J+1, and for singletons directly from the far-leaf indicator. Summing w over the at most B positive connectors gives sum w<=4B, and w<=8 individually. By (4) (and singleton b=1), their total b<=508B.
 
 ## 4. A bounded literal profile for every S connector
 
@@ -122,7 +122,7 @@ In the common-element case write m=m_R<=2u+3 where u=u_R. Profiles entirely in R
 
 A profile also using an outside component has one label in R and one outside. For a fixed label a in R and fixed role (T2 or T3) of a, all these profiles must use the SAME outside component: two with different outside components could only contact via the identical one-label same-role restriction to R, impossible. Every outside component has at most 2(U-u)+3 labels. If a is T2 the outside role can be T2 or T3; if a is T3 only T2 is possible. Hence the number of profiles meeting R and another component is at most 3m(2(U-u)+3).
 
-For the triangle case the three components' mark counts m1,m2,m3 sum to at most 2U+9 by (5). For each pair at most 3m_i m_j profiles are possible (two T2 labels, or either orientation of T2/T3). Thus total is at most 3 sum_{i<j} m_i m_j <= (m1+m2+m3)^2 <= (2U+9)^2. In the common-element case substitution of m<=2u+3 into the preceding bound, for 0<=u<=U<=3, also gives at most (2U+9)^2 (the four maxima for U=0,1,2,3 are respectively 39,80,133,198). Therefore
+For the triangle case the three components' mark counts m1,m2,m3 sum to at most 2U+9 by (5). For each pair at most 3m_i m_j profiles are possible (two T2 labels, or either orientation of T2/T3). Thus total is at most 3 sum_{i<j} m_i m_j <= (m1+m2+m3)^2 <= (2U+9)^2. In the common-element case substitution of m<=2u+3 into the preceding bound, for 0<=u<=U<=2, also gives at most (2U+9)^2 (the three maxima for U=0,1,2 are respectively 39,80,133). Therefore
 
     number of S connectors <= (2U+9)^2.                      (6)
 
@@ -133,7 +133,7 @@ This is a finite actual-label count, not a bound inferred from the number of abs
 The base contains all connectors except far-free ordinary singleton doubles. Write b0,t0,r0 for total B, extra ports and internal ranks in these base connectors. Sections 3--5 give
 
     b0 <= 508B + 13(2U+9)^2 + 28(3+U) + 105U
-                + 8(3+U) + U + 3,
+                + 8(3+U) + U + 2,
     t0 <= 4B + 2U + (3+U) + 2U + 1 = 4B+5U+4,
     r0 <= 4B.
 
@@ -148,14 +148,13 @@ By (5) all marks in P number at most 3m0+2U. The omitted far-free singleton doub
     E_M <= m0+U,
     f <= 2b0+2r0.
 
-For E_J use e_J=b+2r-2+2t-p_J<=b+2r+2t in each base connector. For E_M use t+E_M+z=U+G_+. Since B+U<=3, substitute B=3-U for an upper bound and evaluate the four integer values of U:
+For E_J use e_J=b+2r-2+2t-p_J<=b+2r+2t in each base connector. For E_M use t+E_M+z=U+G_+. Since B+U<=2, substitute B=2-U for an upper bound and evaluate the three integer values of U:
 
 | U | b0 bound | t0 bound | r0 bound | order bound | E_J bound | E_M bound | f bound |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 0 | 2688 | 16 | 12 | 27016 | 5448 | 2704 | 5400 |
-| 1 | 2842 | 17 | 8 | 28560 | 5752 | 2860 | 5700 |
-| 2 | 3100 | 18 | 4 | 31144 | 6264 | 3120 | 6208 |
-| 3 | 3462 | 19 | 0 | 34768 | 6984 | 3484 | 6924 |
+| 0 | 2179 | 12 | 8 | 21890 | 4410 | 2191 | 4374 |
+| 1 | 2333 | 13 | 4 | 23434 | 4714 | 2347 | 4674 |
+| 2 | 2591 | 14 | 0 | 26018 | 5226 | 2607 | 5182 |
 
 The claimed uniform cutoff follows. In particular it is sufficient to seek a negative peripheral component with no duplicate pure four-ear and no single-mark connector within this order/connector-excess bound. The proof does not claim that every negative component has this bounded order before safe reductions.
 
