@@ -18,6 +18,7 @@ jobs:
         with:
           sparse-checkout: |
             problems/ouyang-unbounded-avoiding-set/sims/w5_face_integer_optimization_agent95.py
+            problems/ouyang-unbounded-avoiding-set/im-results/w5-pair-excess-finite-bound-agent95.lean
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
