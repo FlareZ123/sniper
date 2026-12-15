@@ -49,6 +49,13 @@ cert_integer = (
 )
 assert s.factor(d**4*cert_rational-cert_integer) == 0
 
+# Independently verify the compact endpoint identity in the issue reviewer's notation.
+# The manuscript's Y is F_y+l; the reviewer's Y is F_y.
+Yf = s.factor(Y - l)
+G = 1-p**2-2*p*q-3*q**2-3*p**2*q**2
+prefactor = 2*p**2*(1-p*q)**2/((p+q)*(1+p**2)**2*(1+q**2))
+assert s.factor(2*A*l-h*(l+Yf)-prefactor*G) == 0
+
 # The original manuscript's P-sign factorization is also correct as written.
 P = 3*p**2*q**4 - 6*p**2*q**2 - p**2 - 4*p*q**3 + 4*p*q + 3*q**4 + 2*q**2 - 1
 bracket = p**3*(1+q**2)**2 + p*(5*q**4-6*q**2-3) - 12*q**3 - 4*q
@@ -70,6 +77,6 @@ assert U0**2 > s.Rational(5,2)
 assert (1+U0**2)*(1+p0**2) > 4
 assert s.ask(s.Q.positive(margin0)) is True
 
-print("PASS: exact coordinate, D, ratio and denominator-clearing identities")
+print("PASS: exact coordinate, D, compact endpoint, stronger ratio and denominator-clearing identities")
 print("PASS: original P-factorization/sign and rational sanity point")
 print(f"sanity point U={U0}; exact endpoint margin={margin0}")
