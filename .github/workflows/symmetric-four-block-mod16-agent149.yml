@@ -40,3 +40,7 @@ jobs:
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/threshold-adjacency-integral-synthesis/sims/MergedRunClassification149.lean
       - name: Replay merged-run classification and unbounded Pell constructions
         run: python3 problems/threshold-adjacency-integral-synthesis/sims/merged_run_classification_agent149.py
+      - name: Check Galois factor product and irreducibility certificates
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/threshold-adjacency-integral-synthesis/sims/ThresholdGalois149.lean
+      - name: Replay exact simultaneous Galois obstruction
+        run: python3 problems/threshold-adjacency-integral-synthesis/sims/threshold_galois_agent149.py
