@@ -1,10 +1,11 @@
-name: Agent 42 - exact Gaussian scale support
+name: Agent 42 - exact mathematical checks
 on:
   push:
     branches:
       - ci/agent42
     paths:
       - problems/gaussian-graph-visibility/sims/verify_scale_support_agent42.py
+      - problems/directed-coloring-linear-comparison/sims/check_path_weak_exact_agent42.py
       - .github/workflows/agent42-optimal-scale-support.yml
 permissions:
   contents: read
@@ -18,5 +19,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Verify exact moment identities and bounds
+      - name: Verify exact Gaussian scale-support identities and bounds
         run: python3 problems/gaussian-graph-visibility/sims/verify_scale_support_agent42.py
+      - name: Verify exact path weak-coloring values
+        run: python3 problems/directed-coloring-linear-comparison/sims/check_path_weak_exact_agent42.py
