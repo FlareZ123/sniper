@@ -1,0 +1,22 @@
+name: Agent60 centered Bernoulli Gram
+on:
+  push:
+    branches:
+      - ci/agent60
+    paths:
+      - 'problems/boolean-zeta-catalan-eigenspaces/sims/check_centered_gram60.py'
+      - '.github/workflows/agent60-centered-gram.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/boolean-zeta-catalan-eigenspaces/sims/check_centered_gram60.py
+          sparse-checkout-cone-mode: false
+      - name: Exact rational Gram certificate through degree 249
+        run: python3 'problems/boolean-zeta-catalan-eigenspaces/sims/check_centered_gram60.py' --max-degree 249
