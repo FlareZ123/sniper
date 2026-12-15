@@ -34,3 +34,4 @@ jobs:
 
 # Push-triggered validation is isolated to the reusable identity branch ci/agent152.
 # The Python regression includes all connected subcubic inputs, not only upper-embeddable ones.
+# Includes a concrete even-beta non-upper-embeddable witness.
