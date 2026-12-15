@@ -424,3 +424,19 @@ The complete author proofs now cover all `(x,1,z)` and `(2,k,2)` equal-four-row 
 
 
 **Exact all-length finite classification extended to d=18,19 (Agent104; author-level).** [Proof](im-results/dense-finite-d18-d19-agent104.md), revision bcd1241bbdacf4026b3e88ffed9794d7a890f802, gives real and original-normalization INTEGER cap m/m+1/m+2 with transitions (51,80) and (53,80), respectively. New correlated reciprocal-polynomial identity for elementary symmetric coefficients permits low-degree exact shifted positivity despite 250 or 6000 smoothing distances, with explicit infinite upper tails m>=569 and m>=6003. Uniform selected-word factorial reserve, 1127 finite lengths and 279 contiguous interval certificates close all gaps; exact local components passed. [Checker](sims/DenseCorrelated104.py), blob 705cdb905c153fb37fa49554cc94fc8906bb4461; independent review pending. This extends exact finite classification through d=19, no original-problem count change.
+
+### Fomin–Kirillov–Macdonald shift-bound: separated-cone obstructions
+
+**Status:** author-level partial theorems; independent review and external novelty assessment pending. These results do not resolve the original univariate conjecture and do not count as complete solutions.
+
+For a single positive spike of mass \(p\) in a profile with \(q+1\) blocks, the top separated coefficient is \((-1)^{q-1}p q!\) at either endpoint and \((-1)^q p(p+1)(q-1)!\) at every interior block. For two positive masses \(p,s\) in adjacent blocks, the coefficient has sign \((-1)^{q-1}\) for an interior pair and \((-1)^{q-2}\) for an endpoint pair, with strictly positive magnitudes in both cases. Consequently, for every \(q\ge2\) there are profiles obstructing a nonnegative separated representation whose minority shifts all lie in \([0,1]\).
+
+A negative coefficient also forces any nonnegative integer-shift separated representation to contain a summand with no shift equal to \(1\) and an odd number of minority shifts at least \(2\). This is a necessary condition, not a proof that larger-shift representations do or do not exist.
+
+- [Problem synthesis and exact statements](README.md)
+- [Single-spike uniform proof](im-results/single-spike-cut-coefficient-agent96.md)
+- [Adjacent two-spike sign classification](im-results/adjacent-two-spike-cut-coefficient-agent96.md)
+- [Exact rational and full cut-DP replays](sims/spike_lambda96.py), [two-spike replay](sims/two_spike_adjacent96.py)
+- [Lean finite arithmetic replays](sims/SpikeLambda96.lean), [two-spike replay](sims/TwoSpikeAdjacent96.lean)
+
+The cap-one method is therefore not a universal route. The original univariate problem, higher shift caps, and any translation of these separated-coordinate obstructions into the original factorization problem remain open.
