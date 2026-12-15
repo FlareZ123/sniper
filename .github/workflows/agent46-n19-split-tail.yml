@@ -1,0 +1,85 @@
+name: Agent46 n19 split hidden group count certificate
+on:
+  push:
+    branches:
+      - ci/agent46
+    paths:
+      - '.github/workflows/agent46-n19-split-tail.yml'
+      - 'problems/metered-permutation-invariance/sims/parking_split_tail_agent46.cpp'
+      - 'problems/metered-permutation-invariance/sims/parking_split_tail_oracle_agent46.cpp'
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims
+      - name: Exhaustive literal rows, both saturation boundaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/metered-permutation-invariance/sims/
+          g++ -O3 -march=native -std=c++17 -fopenmp parking_split_tail_oracle_agent46.cpp -o /tmp/oracle46
+          export OMP_NUM_THREADS=2
+          for sign in 1 -1; do
+            for args in '6 3 2 2 1 1 1' '7 4 3 2 1 0 2' '7 5 3 2 1 1 1' '8 5 4 0 2 1 1' '8 5 4 4 1 2 1' '8 5 4 2 1 0 0' '9 5 5 2 2 1 2'; do
+              /tmp/oracle46 $args "$sign" 2 0 0
+            done
+            /tmp/oracle46 9 5 5 2 1 2 1 "$sign" 2 4 1
+          done
+  rate:
+    needs: oracle
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - t: 10
+            L: 10
+            G1: 2
+            K: 4
+            O: 2
+            Y: 1
+            sign: 1
+          - t: 11
+            L: 9
+            G1: 2
+            K: 3
+            O: 2
+            Y: 1
+            sign: -1
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims
+      - name: Exact signed full-only count rates
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/metered-permutation-invariance/sims/
+          g++ -O3 -march=native -std=c++17 -fopenmp parking_split_tail_agent46.cpp -o /tmp/split46
+          OMP_NUM_THREADS=4 /tmp/split46 19 ${{ matrix.t }} ${{ matrix.L }} ${{ matrix.G1 }} ${{ matrix.K }} ${{ matrix.O }} ${{ matrix.Y }} ${{ matrix.sign }} 65 | tee /tmp/n19-split-t${{ matrix.t }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent46-n19-split-t${{ matrix.t }}
+          path: /tmp/n19-split-t${{ matrix.t }}.log
+  gate:
+    needs: rate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: agent46-n19-split-t*
+          merge-multiple: true
+          path: /tmp/traces
+      - run: python3 problems/metered-permutation-invariance/sims/verify_n19_saturated_agent46.py /tmp/traces/n19-split-t10.log /tmp/traces/n19-split-t11.log
