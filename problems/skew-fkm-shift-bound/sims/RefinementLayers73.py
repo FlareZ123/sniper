@@ -99,7 +99,7 @@ def check_low():
     for m in range(4,9):
         q=m-1
         for a in product((1,2),repeat=m):
-            caps=(None,6*(q-2)) if m>=7 else (None,)
+            caps=(None,6*(q-2)) if m>=7 else ((None,27) if m==6 else (None,))
             for B in caps:
                 assert all(x>=0 for row in aggregate(a,B,3) for x in row),(a,B)
                 count+=1
@@ -107,6 +107,20 @@ def check_low():
             assert all(x>=0 for row in aggregate(a,9*q,3) for x in row),a
             count+=1
     print("third layer:",count,"profiles/caps")
+    # Exploratory finite m=5 diagnostics only; the m>=7 long-block proof does not cover
+    # the (2,2,1) three-block partition. q=4 and B=12 is tested, not proved.
+    count=0
+    for a in product(range(1,5), repeat=5):
+        for B in (None, 12):
+            assert all(x>=0 for row in aggregate(a,B,3) for x in row), (a,B)
+            count+=1
+    print("all-positive m=5 exploratory third layer:",count,"profiles/caps")
+    # The m=6 theorem has the exceptional (2,2,2) partition and uses B>=27.
+    count=0
+    for a in product(range(1,5), repeat=6):
+        assert all(x>=0 for row in aggregate(a,27,3) for x in row), (a,27)
+        count+=1
+    print("all-positive m=6 third layer:",count,"profiles/caps")
 
 def M(s,t,u,v):
     return F(comb(s+t+u+v,s+u),comb(s+t,s)*comb(u+v,u))
