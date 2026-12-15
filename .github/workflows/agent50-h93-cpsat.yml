@@ -23,7 +23,7 @@ jobs:
       - name: Install OR-Tools
         run: python -m pip install --upgrade pip ortools==9.12.4544
       - name: Run the H93 exact-cover model
-        run: python3 problems/irdcs-three-hit/sims/solve_h93_cpsat.py --time-limit 900 --workers 8 --seed 20261215
+        run: python3 problems/irdcs-three-hit/sims/solve_h93_cpsat.py --time-limit 900 --workers 2 --seed 20261215
       - name: Independently verify a candidate partition
         if: success() && hashFiles('h93_solution.json') != ''
         run: python3 problems/irdcs-three-hit/sims/verify_h93_solution.py h93_solution.json
