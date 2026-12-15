@@ -1,0 +1,25 @@
+name: Agent82 centered scalar parity kernel replay
+on:
+  push:
+    branches: [ci/agent82]
+    paths:
+      - '.github/workflows/agent82-defect-parity.yml'
+      - 'problems/subset-sum-higher-design-strength/sims/DefectParity82.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Strict kernel-check odd and even multiplier identities
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true "problems/subset-sum-higher-design-strength/sims/DefectParity82.lean" | tee -a "$GITHUB_STEP_SUMMARY"
