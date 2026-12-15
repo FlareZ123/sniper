@@ -1,4 +1,4 @@
-name: Agent 78 search for genuine rank-two obstructions
+name: Agent 78 classify further lower-cap frontier
 on:
   push:
     branches:
@@ -8,11 +8,11 @@ permissions:
 jobs:
   ud:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 5
     strategy:
       fail-fast: false
       matrix:
-        length: [7, 8, 9, 10, 11, 12, 14, 16]
+        prof: ['0,1,3','0,2,1,1,0,4','0,2,1,1,0,5','0,2,1,1,1,1,2','0,2,1,1,1,1,3']
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,12 +21,4 @@ jobs:
           sparse-checkout-cone-mode: false
       - run: |
           python3 -c "import ctypes; ctypes.CDLL('libz3.so.4')" || (sudo apt-get update && sudo apt-get install -y libz3-4)
-          python3 - <<'PY'
-          import sys
-          sys.path.insert(0,"problems/weighted-prefix-cardinality/sims")
-          from bayonet_shifted_ud78 import fixed
-          p=[0,2]+[1]*(${{ matrix.length }}-3)+[2]
-          for m in range(0,5):
-              out=fixed(m,p,30000)
-              if out=="sat":break
-          PY
+          python3 problems/weighted-prefix-cardinality/sims/bayonet_shifted_ud78.py ${{ matrix.prof }} 120000
