@@ -7,8 +7,8 @@ Agent 18, 15 December 2026. Author-level new structural result for the intrinsic
 Use the intrinsic open-image model with `t_v=alpha(C_v)`, `k_v=5t_v-d(v)`, `K=sum k_v`, and `O=#{v:t_v odd}`. A site has positive deficit; a saturated vertex has zero deficit. Suppose there are exactly two sites x,y.
 
 1. Every saturated recipient exposed to at least one residual membership has actual tag count u>=2. Every odd saturated recipient has **u>=6**, whether exposed or not.
-2. **K>=O if the two site deficits differ.** In particular every configuration of total deficit five on at most two sites is excluded (the sole-site case follows from A58 isolated-defect theorem).
-3. A counterexample on two sites must have equal deficits k_x=k_y=k, K=2k, both sites odd and both u_x=u_y=0; neither is residual at the other; their residual rows coincide, of size 4k. Exactly 2k of these saturated leaves are odd, with u=6; all other leaves in the common row have u=2. No actual tag lies outside the common row. This is the remaining balanced case, not claimed impossible here.
+2. **K>=O for every configuration with at most two deficient vertices, with no bound on total deficit.** The unequal case follows from the support charge; the balanced case is closed by ordinary red transport. The sole-site case follows from A58 isolated-defect theorem.
+3. A counterexample on two sites must have equal deficits k_x=k_y=k, K=2k, both sites odd and both u_x=u_y=0; neither is residual at the other; their residual rows coincide, of size 4k. Exactly 2k of these saturated leaves are odd, with u=6; all other leaves in the common row have u=2. No actual tag lies outside the common row. This necessary equality regime is impossible by Section 4.
 
 ## 1. Inherited geometric inputs
 
@@ -54,8 +54,18 @@ If b=1, say x in R_y but y not in R_x, then x is good at y and belongs to a pair
 
 Consequently c=4k and q_x=q_y=4k; the two residual rows are identical, consisting of saturated vertices. The exact tag total is 16k. Their common row has 4k vertices, of which S=2k are odd. The lower cost 2(4k)+4(2k)=16k exhausts all tags. More formally n>=4k and 2n+4S<=16k force n=4k, with equality in all individual bounds. Thus all actual tags are internal, every even shared leaf has u=2, every odd shared leaf has u=6, and every other vertex has u=0. All row images remain within the common row because all residual sources are asymmetric.
 
-For K=5 the balanced case is impossible by parity of K=2k, so the two-site partition is settled without a CNF. This also independently strengthens the earlier fixed-total-deficit results for two sites. The identical-row balanced regime for arbitrary equal k remains open in this note. In particular, three-path saturated geometry is not replaced by a two-path lemma.
+For K=5 the balanced case is impossible already by parity of K=2k. The following argument excludes it for every k>0.
 
-## 4. Evidence
+## 4. The balanced case contradicts ordinary transport
 
-[TwoSiteParity18.lean](TwoSiteParity18.lean) checks the exact arithmetic implications (repeated-target necessity, residual endpoint impossibility, support charge, balanced case equality, support exhaustion) using omega. The paired-graph reduction and combinatorial argument are prose and depend on A35/A48/A7 as specified. The Lean arithmetic is tested by push-triggered CI at ec91d8b0666a51cbd9e99104a3bc765ab1a660aa. Independent mathematical review requested. No change to the original verified-problem count.
+Apply [A128 ordinary red transport theorem](agent128-transport-ledger.md), items 1--3, which explicitly has no saturation, cleanliness, degree, deficit or host-order restriction beyond the K5 decomposition and paired-step lemmas. Every good residual leaf at a site with u_i=0 lies on a cycle, and its coherent step-two successor is residual because a regular K5 cannot send any flag to a residual leaf (the inverse predecessor in the step-two cycle proves the whole orbit is residual). The step-two destinations therefore permute the good residual leaves. Every such step gives an ordinary transported red tag at its destination. Distinct transported tags at a recipient occupy distinct nonsingleton paths there: a transported source is an inward endpoint, so two such sources cannot occur at opposite ends of a path of order >=3; in order two their common edge forces the same originating center and a paired triangle at that center, impossible. Singleton paths receive no transported tag.
+
+In the balanced regime all residual leaves at each of x,y are good, and both sites have u_i=0. Thus the step-two permutation at each site supplies **one transported tag to every vertex v of the common row**. The two tags have distinct centers x,y and are therefore distinct. A128 injectivity yields p_v>=2, or u_v>=4, for every common residual leaf.
+
+But Section 3 forced exactly 2k even leaves with u_v=2 in that row. Since k>0, at least one exists. Contradiction. Equivalently, the tag cost of the common row is at least 4(2k)+6(2k)=20k, exceeding the exact 16k budget.
+
+This closes all two-site configurations. No block-completion, residual clique, small-cycle enumeration at the sites, or bound on k is needed. It also shows why the equality case of the strengthened support charge cannot occur: ordinary transport at pathless sites forces two independent paths at every common recipient. In view of A58's sole-site theorem, every nontrivial counterexample to K>=O has at least three deficient vertices.
+
+## 5. Evidence
+
+[TwoSiteParity18.lean](TwoSiteParity18.lean) checks the exact arithmetic implications (repeated-target necessity, residual endpoint impossibility, support charge, balanced case equality, support exhaustion, and balanced transport contradiction) using omega. The paired-graph reduction and combinatorial argument are prose and depend on A35/A48/A7 as specified. The arithmetic is tested by push-triggered CI; the checked revision is recorded in the accompanying checkpoint. Independent mathematical review requested. No change to the original verified-problem count.
