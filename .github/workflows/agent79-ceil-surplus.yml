@@ -41,3 +41,6 @@ jobs:
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/minimal-cayley-sensitivity/sims/ceil_surplus79.lean
       - name: Exhaust small general and regular-factor cases
         run: python problems/minimal-cayley-sensitivity/sims/test_ceil_surplus79.py
+
+      - name: Check nonabelian semidirect-product example
+        run: python problems/fooling-set-circulant-rank/sims/check_semidirect_group_circulant.py
