@@ -137,7 +137,7 @@ def expand(pairs,n):
     return vals
 
 def cases():
-    return [(7,B,p,1) for B in (6,7,8) for p in (1,2,3)]
+    return [(7,B,p,e) for B in (6,7,8) for p in (1,2,3) for e in range(1,13-B-p)]
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('certificate',type=Path);ap.add_argument('--generate',action='store_true');args=ap.parse_args()
@@ -155,5 +155,5 @@ def main():
         lo,hi,margin=verify(data,expand(c['eq'],len(E)),expand(c['ub'],len(U)))
         assert (lo,hi,margin)==(c['lo'],c['hi'],c['margin']) and margin>0
         print(q,B,p,e,n,len(E),len(U),lo,hi,margin,flush=True)
-    print('PASS: all nine one-exception interfaces')
+    print('PASS: all 27 uniform exceptional-neighborhood interfaces')
 if __name__=='__main__':main()
