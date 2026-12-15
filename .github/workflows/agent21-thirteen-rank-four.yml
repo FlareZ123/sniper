@@ -1,0 +1,32 @@
+name: Agent21 thirteen-support rank-four exclusion
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - 'problems/davenport-c6-rank5/sims/thirteen-rank-four-agent21/**'
+      - '.github/workflows/agent21-thirteen-rank-four.yml'
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact scalar patterns and puncture equations
+        working-directory: problems/davenport-c6-rank5/sims/thirteen-rank-four-agent21
+        run: |
+          set -euxo pipefail
+          g++ -O3 -std=c++17 scalar.cpp -o /tmp/a21scalar
+          /tmp/a21scalar | tee patterns.log
+          g++ -O3 -std=c++17 puncture.cpp -o /tmp/a21puncture
+          /tmp/a21puncture < patterns.log
+          python3 normalize.py
+      - name: Complete rank-four pair orbit and literal hole scan
+        working-directory: problems/davenport-c6-rank5/sims/thirteen-rank-four-agent21
+        run: |
+          set -euxo pipefail
+          g++ -O3 -std=c++17 orbits.cpp -o /tmp/a21orbits
+          /tmp/a21orbits > /tmp/a21orbits.txt
+          g++ -O3 -std=c++17 -fopenmp literal.cpp -o /tmp/a21literal
+          OMP_NUM_THREADS=4 /tmp/a21literal < /tmp/a21orbits.txt
