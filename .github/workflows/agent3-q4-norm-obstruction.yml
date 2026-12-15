@@ -1,0 +1,27 @@
+name: Agent 3 exact q4 norm obstruction
+
+on:
+  push:
+    branches:
+      - ci/agent3
+
+permissions:
+  contents: read
+
+jobs:
+  exact-q4-witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install exact arithmetic dependency
+        run: python -m pip install sympy==1.14.0
+      - name: Verify exact rational Hessian witness
+        run: python problems/bourin-zhang-power-mean-moduli/sims/qubit_q4_counterexample_agent3.py
+      - name: Install pinned Lean 4.36.0-rc2
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check rational witness arithmetic
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/bourin-zhang-power-mean-moduli/sims/QubitQ4Witness3.lean
