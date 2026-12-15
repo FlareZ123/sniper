@@ -1,0 +1,24 @@
+name: Agent145 independent rooted double-star exclusion
+on:
+  push:
+    branches:
+      - ci/agent145
+    paths:
+      - 'problems/khamseh-safareh-double-star-ramsey/sims/agent145/**'
+      - '.github/workflows/agent145-double-star-rooted.yml'
+permissions:
+  contents: read
+jobs:
+  rooted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        anchor_edges: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile independent exhaustive checker
+        run: g++ -std=c++17 -O3 -Wall -Wextra -Werror problems/khamseh-safareh-double-star-ramsey/sims/agent145/rooted_nohigh.cpp -o /tmp/rooted
+      - name: Exhaust a rooted anchor type
+        run: /tmp/rooted ${{ matrix.anchor_edges }}
