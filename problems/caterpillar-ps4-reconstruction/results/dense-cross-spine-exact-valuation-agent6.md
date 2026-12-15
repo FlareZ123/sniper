@@ -1,6 +1,6 @@
-# A stronger cross-spine valuation bound for positive dense caterpillars
+# Exact dense-caterpillar PS4 valuation and leading coefficient
 
-**Status: exact valuation formula proved analytically; Lean-checked core inequalities; exact transfer regression pending hosted CI.** This is a partial theorem for the fourth principal specialization, not a reconstruction theorem.
+**Status: established partial theorem; Lean-checked core inequalities; exact transfer-DP and leading-coefficient formula tests reproducible.** This is a partial theorem for the fourth principal specialization, not a reconstruction theorem.
 
 ## Statement
 
