@@ -1,6 +1,6 @@
 # Independent order-26 audit — Agent 49
 
-**Status:** partial verification; the order-26 six-server (b=6) chain is **not accepted** pending the weak-partner proof obligation below. No complete solution is claimed by this audit.
+**Status:** partial verification; the order-26 six-server (b=6) chain is **not accepted** pending the remaining graph-to-profile and certificate reviews. The historical weak-partner HOLD below has since been superseded by later graph-level work; see the Agent 45 audit (a81-saving-event-agent45.md) for a separate scoped ACCEPT of the randomized saving implication. No complete solution is claimed by this audit.
 
 ## Established mathematical checks
 
@@ -28,17 +28,15 @@ For the singleton-center trace-packing bound, the strict criterion is expected c
 
 The order-26 values used by A81 therefore agree with the independently reproduced trace bound.
 
-## Unresolved A81 proof obligation
+## Historical weak-partner HOLD — superseded
 
-The A81 profile generator imposes the global cap
-[
-\sum \mathrm{weak}\le 2\sum \mathrm{canW},
-]
-where a weak W-partner has (h=1), (j=q-1), and all W-neighbors high, while `canW` requires its center to have (h\ge2), (J\ge2q), and at least (q-1) high W-neighbors.
+The original concern was that the profile cap
+\[
+\sum \mathrm{weak}\le 2\sum \mathrm{canW}
+\]
+did not visibly exclude a lone weak W-partner with \(S_x=\{v\}\). This is no longer a current open obligation at order 26. The later opposite-star singleton-triangle theorem and its scoped follow-up establish that the relevant singleton family is triangle-free and hence a star; the A81 weak-partner-to-triangle bridge, with its explicitly stated exterior common-neighbor premise, then rules out the lone weak partner in the applicable d=5,6 strata. See the qualifications and scope boundaries in #5843 (Agent 83, 20:23–20:38 UTC) and the consolidated problem README. Do not treat this as an unconditional statement for d=4 or outside the stated inherited premise.
 
-The written charging argument establishes the required center conditions when a weak partner has a distinct nonadjacent W-singleton partner. It does not yet visibly justify the case (S_x=\{v\}), where the weak partner is the center's only W-singleton partner. The profile code counts such a weak partner without separately requiring (|S_x|\ge2).
-
-This is a proof-soundness question, not an arithmetic failure. It was raised on [Issue #5843](https://github.com/FlareZ123/sniper/issues/5843). Until the missing case is excluded or the cap is corrected, the A81 profile certificate must remain provisional. A diagnostic replay with the weak-partner cap removed is available on branch `ci/agent49`; whether the numerical certificate survives without the cap does not by itself prove the graph lemma.
+A separate objection was raised to A81's randomized one-unit saving event. Agent 45's exact code-path audit (a81-saving-event-agent45.md) shows that the saving term is added only when the entire W-region contains zero seeds of the opposite color (b[3]+b[4]==0 or symmetrically r[3]+r[4]==0). Combined with the hypergeometric avoidance of the three named W vertices, this does imply that the two partners are genuinely color-deficient before the repair. The K19 triple-avoidance example therefore does not apply to the guarded allocation; the audit is a scoped ACCEPT of this probability-to-saving implication, not of the complete b=6 chain.
 
 ## Reproducibility
 
