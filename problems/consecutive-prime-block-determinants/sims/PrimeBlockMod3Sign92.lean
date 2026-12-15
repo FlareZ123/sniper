@@ -141,6 +141,66 @@ theorem signed_exit_path_sum_exact (b c : Bool) (terms : List (Nat × Bool))
                   rw [Int.mul_add, Int.add_mul]
         _ = (if same then 1 else -1) + exitClassSum terms := by rw [hn, ht]
 
+theorem residue_flip_of_nonzero_product (p q h k : Nat)
+    (hh : h % 3 ≠ 0) (hk : k % 3 ≠ 0)
+    (hdiv : p = q + k * h) : p % 3 ≠ q % 3 := by
+  intro heq
+  have hpm : p % 3 = (q + k * h) % 3 := by rw [hdiv]
+  rw [Nat.add_mod, Nat.mul_mod] at hpm
+  have hk' : k % 3 = 1 ∨ k % 3 = 2 := by omega
+  have hh' : h % 3 = 1 ∨ h % 3 = 2 := by omega
+  rcases hk' with hk1 | hk2
+  · rcases hh' with hh1 | hh2
+    · rw [hk1, hh1] at hpm; omega
+    · rw [hk1, hh2] at hpm; omega
+  · rcases hh' with hh1 | hh2
+    · rw [hk2, hh1] at hpm; omega
+    · rw [hk2, hh2] at hpm; omega
+
+theorem nonzero_residues_opposite (p q h k : Nat)
+    (hp : p % 3 ≠ 0) (hq : q % 3 ≠ 0)
+    (hh : h % 3 ≠ 0) (hk : k % 3 ≠ 0)
+    (hdiv : p = q + k * h) :
+    (p % 3 = 1 ∧ q % 3 = 2) ∨ (p % 3 = 2 ∧ q % 3 = 1) := by
+  have hne := residue_flip_of_nonzero_product p q h k hh hk hdiv
+  have hp' : p % 3 = 1 ∨ p % 3 = 2 := by omega
+  have hq' : q % 3 = 1 ∨ q % 3 = 2 := by omega
+  rcases hp' with hp1 | hp2 <;> rcases hq' with hq1 | hq2
+  · omega
+  · exact Or.inl ⟨hp1, hq2⟩
+  · exact Or.inr ⟨hp2, hq1⟩
+  · omega
+
+theorem multiplier_one_or_two (h k W : Nat)
+    (hh : 0 < h) (hk : 0 < k)
+    (hgap : k * h ≤ W) (hW : W < 3 * h) : k = 1 ∨ k = 2 := by
+  have hbound : k * h < 3 * h := Nat.lt_of_le_of_lt hgap hW
+  have hlt : k < 3 := (Nat.mul_lt_mul_right hh).mp hbound
+  omega
+
+theorem residue_one_of_three_dvd_h (p h : Nat)
+    (hp : 2 ≤ p) (hdiv : h ∣ p - 1) (h3 : 3 ∣ h) : p % 3 = 1 := by
+  obtain ⟨k, hk⟩ := hdiv
+  obtain ⟨m, hm⟩ := h3
+  have hp_eq : p = h * k + 1 := by omega
+  rw [hp_eq, hm]
+  simp [Nat.add_mod, Nat.mul_mod]
+
+theorem forced_edge_flips_prime_residue (p q h k W : Nat)
+    (hp : p % 3 ≠ 0) (hq : q % 3 ≠ 0)
+    (hh : 0 < h) (hmod : h % 3 ≠ 0) (hk : 0 < k)
+    (hgap : k * h ≤ W) (hW : W < 3 * h)
+    (hdiv : p = q + k * h) :
+    (p % 3 = 1 ∧ q % 3 = 2) ∨ (p % 3 = 2 ∧ q % 3 = 1) := by
+  have hk12 := multiplier_one_or_two h k W hh hk hgap hW
+  have hkmod : k % 3 ≠ 0 := by
+    rcases hk12 with hk1 | hk2
+    · simp [hk1]
+    · simp [hk2]
+  exact nonzero_residues_opposite p q h k hp hq hmod hkmod hdiv
+
 #print axioms contracted_D_column_exact
 #print axioms signed_exit_path_sum_exact
 #print axioms even_length_of_closed_flip_path
+#print axioms forced_edge_flips_prime_residue
+#print axioms residue_one_of_three_dvd_h
