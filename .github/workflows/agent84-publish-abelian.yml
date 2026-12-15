@@ -1,0 +1,34 @@
+name: Agent84 guarded abelian-unbordered checkpoint publication
+on:
+  push:
+    branches: [ci/agent84]
+    paths:
+      - '.github/workflows/agent84-publish-abelian.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent84'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7f3d228344ac9e38c660447049f4ab864dec08a9
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared proof data without executing it
+        env:
+          PREPARED: 'c58a7c02d268bbeb1851f1d9e88bd8b5ee046e4f'
+          AGENT: 'agent84'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent84-d9-20261215T0614Z-directed-sable-6e17'
+          CLAIMED_AT: '2026-12-15T06:14:08.100Z'
+          REPLAY_INDEXES: '[]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
