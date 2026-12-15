@@ -56,26 +56,17 @@ theorem staggered_absolute_offset_total (a : Nat) :
     staggeredAbsoluteSum a = a * (a + 1) := by
   exact tri_pair_double a
 
-theorem bent_staggered_error_bound (a D : Nat) (eLower eUpper : Int)
-    (hLl : -(Int.ofNat D * Int.ofNat (tri (a + 1))) <= eLower)
-    (hLu : eLower <= Int.ofNat D * Int.ofNat (tri (a + 1)))
-    (hUl : -(Int.ofNat D * Int.ofNat (tri (a + 1))) <= eUpper)
-    (hUu : eUpper <= Int.ofNat D * Int.ofNat (tri (a + 1))) :
-    -(2 * (Int.ofNat D * Int.ofNat (tri (a + 1)))) <= eLower + eUpper ∧
-      eLower + eUpper <= 2 * (Int.ofNat D * Int.ofNat (tri (a + 1))) := by
-  constructor <;> omega
-
-theorem bent_staggered_cap_difference_bound (a D : Nat) (A eLower eUpper : Int)
-    (hLl : -(Int.ofNat D * Int.ofNat (tri (a + 1))) <= eLower)
-    (hLu : eLower <= Int.ofNat D * Int.ofNat (tri (a + 1)))
-    (hUl : -(Int.ofNat D * Int.ofNat (tri (a + 1))) <= eUpper)
-    (hUu : eUpper <= Int.ofNat D * Int.ofNat (tri (a + 1))) :
-    -(2 * (Int.ofNat D * Int.ofNat (tri (a + 1)))) <=
-      (Int.ofNat (tri (a + 1)) * A + eLower) +
-        (-(Int.ofNat (tri (a + 1)) * A) + eUpper) ∧
-      (Int.ofNat (tri (a + 1)) * A + eLower) +
-        (-(Int.ofNat (tri (a + 1)) * A) + eUpper) <=
-          2 * (Int.ofNat D * Int.ofNat (tri (a + 1))) := by
+theorem bent_staggered_cap_difference_bound (a D : Nat) (A eAdd eDelete : Int)
+    (hA0 : 0 <= eAdd)
+    (hA : eAdd <= Int.ofNat D * Int.ofNat (tri (a + 1)))
+    (hD0 : 0 <= eDelete)
+    (hD : eDelete <= Int.ofNat D * Int.ofNat (tri (a + 1))) :
+    -(Int.ofNat D * Int.ofNat (tri (a + 1))) <=
+      (Int.ofNat (tri (a + 1)) * A + eAdd) -
+        (Int.ofNat (tri (a + 1)) * A + eDelete) ∧
+      (Int.ofNat (tri (a + 1)) * A + eAdd) -
+        (Int.ofNat (tri (a + 1)) * A + eDelete) <=
+          Int.ofNat D * Int.ofNat (tri (a + 1)) := by
   constructor <;> omega
 
 def errorBudget (a D : Nat) : Int := Int.ofNat D * Int.ofNat (a * a)
