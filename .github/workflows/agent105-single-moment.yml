@@ -1,0 +1,16 @@
+name: Agent 105 mixed matrix factorial exact regression
+on:
+  push:
+    branches: [ci/agent105]
+    paths:
+      - 'problems/random-sumset-fringe-tail/sims/single_moment_105.py'
+      - '.github/workflows/agent105-single-moment.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python problems/random-sumset-fringe-tail/sims/single_moment_105.py
