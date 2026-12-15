@@ -1,0 +1,31 @@
+name: Agent111 exact square-free MPF counts
+on:
+  push:
+    branches: [ci/agent111]
+    paths:
+      - 'problems/maghsoudi-miraftab-suda-random-mpf/sims/**'
+      - '.github/workflows/agent111-mpf-enumeration.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/maghsoudi-miraftab-suda-random-mpf/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean compilation and kernel replay
+        working-directory: problems/maghsoudi-miraftab-suda-random-mpf/sims/
+        run: |
+          set -euo pipefail
+          lean -DwarningAsError=true -o MPFCount111.olean MPFCount111.lean | tee lean-report.txt
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' lean-report.txt)" -eq 12
+          ! grep -E 'sorryAx|native_decide|unsafe' lean-report.txt
+          LEAN_PATH=. leanchecker --verbose MPFCount111
+      - name: Literal all-pairs oracle and component formula
+        working-directory: problems/maghsoudi-miraftab-suda-random-mpf/sims/
+        run: |
+          g++ -O3 -std=c++17 mpf_oracle111.cpp -o mpf_oracle111
+          python3 verify_mpf_count111.py ./mpf_oracle111
