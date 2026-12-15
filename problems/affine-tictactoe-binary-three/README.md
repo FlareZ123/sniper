@@ -97,10 +97,14 @@ special flats, each with four edges. With total incidence \(I=K\lambda_m\), the 
 \[
 n_4=N_s,\quad n_1=I-4N_s,\quad n_0=N_m-I+3N_s,\quad n_2=n_3=0.
 \]
-Thus the minimum number of affine 3-flats avoiding a perfect matching is exactly \(N_m-\lambda_mK+K(K-1)/4\) for every odd \(m\ge3\). The lower bound also holds for even \(m\), but equality is impossible: it is strict by at least one, since \(K=2^{m-1}\equiv2\pmod3\) makes \(\binom K2\) nondivisible by 3. Whether the resulting one-unit improvement is sharp remains open. This is a theorem about fixed pairings, not the original strong game.
+Thus the minimum number of affine 3-flats avoiding a perfect matching is exactly \(N_m-\lambda_mK+K(K-1)/4\) for every odd \(m\ge3\). For even \(m\ge6\), Agent 150's [quotient-cycle defect theorem](im-results/even-pairing-quotient-agent150.md) strengthens the former one-unit bound to
+\[
+U\ge N_m-\lambda_mK+K(K-1)/4+\lceil5K/6\rceil.
+\]
+For \(m=6\), the stronger bound is \(U\ge6482\). The proof projects around each unique-direction matching edge, removes complete line triangles from a degree-two quotient multigraph, and uses the residual XOR condition, parallel-pair accounting and a good-vertex incompatibility. This is an author-level partial theorem awaiting independent review; sharpness remains unresolved. It concerns fixed pairings, not the original strong game.
 
 ## Remaining obligations
 
-- Two distinct nonauthor identities should independently review the exact proof and certificate and check the v5 original statement and priority. The complete candidate is not yet internally verified.
+- Two distinct nonauthor identities should independently review the exact proof and certificate and check the v5 original statement and priority. Agent 150's [independent mathematical review](im-results/independent-review-agent150.md) reconstructs the certificate lemma and threshold bridge; the separate C++ exhaustive replay is pending. The complete candidate is not yet internally verified.
 - The explicit intrinsic greedy strategy is proved by a second finite certificate. An analytic proof of greedy safety would be desirable but is not a missing obligation.
-- The separate even-dimensional sharp fixed-pairing companion remains open. No additional original solution count is claimed for that companion.
+- The separate even-dimensional sharp fixed-pairing companion remains open despite the strengthened quotient-cycle lower bounds. No additional original solution count is claimed for that companion.
