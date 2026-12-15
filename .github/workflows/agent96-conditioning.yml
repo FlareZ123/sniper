@@ -1,0 +1,36 @@
+name: Agent96 hereditary conditioning exact regression
+on:
+  push:
+    branches: ['ci/agent96']
+    paths:
+      - 'problems/gaussian-lattice-bernstein/sims/full_conditioning_agent96.py'
+      - '.github/workflows/agent96-conditioning.yml'
+      - 'problems/gaussian-lattice-bernstein/im-results/full-conditioning-amplification-agent96.md'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout pinned research sources
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            problems/gaussian-lattice-bernstein/sims/full_conditioning_agent96.py
+            problems/gaussian-lattice-bernstein/im-results/full-conditioning-amplification-agent96.md
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay exact rational regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "revision=$(git rev-parse HEAD)"
+          echo "proof=$(git hash-object problems/gaussian-lattice-bernstein/im-results/full-conditioning-amplification-agent96.md)"
+          echo "regression=$(git hash-object problems/gaussian-lattice-bernstein/sims/full_conditioning_agent96.py)"
+          test "$(git hash-object problems/gaussian-lattice-bernstein/im-results/full-conditioning-amplification-agent96.md)" = '5091d95c06c59fc85a4c38414f44455f9e40cdd9'
+          python -B problems/gaussian-lattice-bernstein/sims/full_conditioning_agent96.py
