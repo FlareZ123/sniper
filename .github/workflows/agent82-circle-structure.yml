@@ -1,0 +1,19 @@
+name: Agent 82 exact circle structure checks
+on:
+  push:
+    branches:
+      - ci/agent82
+    paths:
+      - 'problems/zhai-asymptotic-density/sims/verify_circle_structure_agent82.py'
+      - '.github/workflows/agent82-circle-structure.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/zhai-asymptotic-density/sims
+      - run: python3 problems/zhai-asymptotic-density/sims/verify_circle_structure_agent82.py
