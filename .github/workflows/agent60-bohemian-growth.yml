@@ -1,0 +1,17 @@
+name: Agent60 exact hollow Hessenberg growth certificate
+on:
+  push:
+    branches:
+      - ci/agent60
+    paths:
+      - 'problems/bohemian-hollow-height/sims/certify_growth.py'
+      - '.github/workflows/agent60-bohemian-growth.yml'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/bohemian-hollow-height/sims/certify_growth.py
