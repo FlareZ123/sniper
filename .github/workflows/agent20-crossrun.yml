@@ -1,0 +1,82 @@
+name: Agent20 bidirectional run products
+on:
+  push:
+    branches: [ci/agent20]
+    paths:
+      - '.github/workflows/agent20-crossrun.yml'
+      - 'problems/metered-permutation-invariance/sims/crossrun20-source.tar.xz'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/crossrun20-source.tar.xz
+          sparse-checkout-cone-mode: false
+      - run: |
+          set -euo pipefail
+          echo 'fa5b59d23b9699cd9e78500144a0399719b53a75ab1760c1b380c0abddbe6d03  problems/metered-permutation-invariance/sims/crossrun20-source.tar.xz' | sha256sum -c -
+          mkdir -p /tmp/cross20
+          tar -xJf problems/metered-permutation-invariance/sims/crossrun20-source.tar.xz -C /tmp/cross20
+          cd /tmp/cross20
+          g++ -O3 -march=native -std=c++17 -fopenmp crossrun20.cpp -o crossrun20
+          OMP_NUM_THREADS=2 ./crossrun20 --oracle
+  board:
+    needs: oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - meter: 10
+            sign: 1
+            label: lower
+          - meter: 11
+            sign: -1
+            label: upper
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/crossrun20-source.tar.xz
+          sparse-checkout-cone-mode: false
+      - run: |
+          set -euo pipefail
+          mkdir -p /tmp/cross20
+          tar -xJf problems/metered-permutation-invariance/sims/crossrun20-source.tar.xz -C /tmp/cross20
+          cd /tmp/cross20
+          g++ -O3 -march=native -std=c++17 -fopenmp crossrun20.cpp -o crossrun20
+          OMP_NUM_THREADS=4 ./crossrun20 18 ${{ matrix.meter }} 9 2 1 2 1 2 ${{ matrix.sign }} 55 25 5 2 1 | tee ${{ matrix.label }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.label }}-crossrun20
+          path: /tmp/cross20/${{ matrix.label }}.log
+  exact-gate:
+    needs: board
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/crossrun20-source.tar.xz
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: lower-crossrun20
+          path: /tmp/cross20
+      - uses: actions/download-artifact@v4
+        with:
+          name: upper-crossrun20
+          path: /tmp/cross20
+      - run: |
+          set -euo pipefail
+          tar -xJf problems/metered-permutation-invariance/sims/crossrun20-source.tar.xz -C /tmp/cross20
+          cd /tmp/cross20
+          python3 check_crossrun20.py lower.log upper.log
