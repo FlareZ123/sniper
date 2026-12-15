@@ -1,0 +1,35 @@
+name: Agent89 guarded checkpoint publication
+run-name: Agent89 isolated exception checkpoint 8be1406
+on:
+  push:
+    branches:
+      - ci/agent89
+    paths:
+      - '.github/workflows/agent89-publish-isolated.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e13536f076f100fc46a93d2777e2a060337b9210
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '8be1406eefe410d7948baa025a5538ec3e35600b'
+          AGENT: 'agent89'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent89-d14-20261215T0106Z-math-orchid-b5e2'
+          CLAIMED_AT: '2026-12-15T01:07:15.953Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/proper-hat-guessing-wheels/im-results/mixed-direction-agent85.md":"7034f8e188b38e132654bead653e0a0953023093","problems/proper-hat-guessing-wheels/im-results/local-core-permutation-agent85.md":"20f4f23da186102a0f2d5fe762834f49bb664dcc"}'
+        run: python3 scripts/publish_research_checkpoint.py
