@@ -257,6 +257,8 @@ In shift notation this is precisely
 \]
 The edge cases k=0 or r=0 are included. For a finite positive mixture, the difference is the positive weighted sum of the individual differences, so it vanishes iff every constituent word satisfies at least one of these two support conditions. The proof covers arbitrary real shifts in [0,C] and arbitrary positive real weights.
 
+In the endpoint basis \(t^{N-j}(t+C)^j\), the equality face is generated exactly by the rays with \(j\le r-1\) or \(j\ge N-k+1\); the middle endpoint coordinates \(j=r,\ldots,N-k\) vanish. The number of missing rays is \(N-k-r+1\). Only when \(k+r=N\) is this equality face a facet (one missing endpoint ray); for \(k+r<N\) it has higher codimension.
+
 The support classification also forces a stronger polynomial-space condition. Put \(a=N-k+1\) and \(b=N-r+1\). Since \(a+b>N\), a word cannot belong to both support classes. Splitting any positive representation into the two classes gives
 \[
 \Omega(t)=(t+C)^a A(t)+t^b B(t),\qquad
@@ -274,7 +276,7 @@ q_j:= [t^j]\frac{\Omega(t)}{(t+C)^a}
 \binom{a+j-i-1}{j-i}C^{-a-j+i}=0,
 \quad k\le j\le N-r.
 \]
-There are \(N-k-r+1\) independent linear conditions (the coefficient of each new Taylor order has a nonzero diagonal coefficient in the corresponding numerator coefficient). The finite-difference equality is one linear consequence of this larger system. Thus for \(k+r<N\), saturation of a single Bernstein facet forces additional exact linear constraints on the target polynomial. More strongly, let \(\mathcal K_{d,C}\) denote the cone of finite positive combinations of degree-d shift words with shifts in \([0,C]\), and set \(\mathcal K_{-1,C}=\{0\}\). On the facet \(D_{k,r}=0\), first test the Taylor coefficient constraints above; when they hold, the unique decomposition gives the exact recursive membership reduction
+There are \(N-k-r+1\) independent linear conditions (the coefficient of each new Taylor order has a nonzero diagonal coefficient in the corresponding numerator coefficient). The finite-difference equality is one linear consequence of this larger system. Thus for \(k+r<N\), saturation of a finite-difference inequality forces additional exact linear constraints on the target polynomial. More strongly, let \(\mathcal K_{d,C}\) denote the cone of finite positive combinations of degree-d shift words with shifts in \([0,C]\), and set \(\mathcal K_{-1,C}=\{0\}\). On the facet \(D_{k,r}=0\), first test the Taylor coefficient constraints above; when they hold, the unique decomposition gives the exact recursive membership reduction
 \[
 \Omega\in\mathcal K_{N,C}
 \quad\Longleftrightarrow\quad
@@ -285,7 +287,7 @@ The forward direction groups the original words by their forced cap-heavy/zero-h
 This gives a practical rational exclusion test beyond the scalar finite-difference inequality whenever equality occurs. When \(k+r=N\), there is exactly one such condition, so the saturated subspace is precisely the hyperplane \(D_{k,r}=0\). When \(k+r<N\), its codimension is greater than one: the scalar equality hyperplane strictly contains the representation-compatible subspace, and the extra Taylor constraints are genuinely stronger.
 
 
-This gives the exact equality locus of every finite-difference facet in the Bernstein cone. It is complementary to the adjacent-ratio equality theorem above: the finite-difference hierarchy identifies simultaneous saturation through the two opposite endpoints (zero and cap), while the Möbius coefficient-ratio hierarchy has its own all-zero/cap-heavy dichotomy. Neither equality theorem asserts sufficiency for discrete integer-semigroup membership.
+This gives the exact equality locus of every finite-difference inequality in the Bernstein cone. It is complementary to the adjacent-ratio equality theorem above: the finite-difference hierarchy identifies simultaneous saturation through the two opposite endpoints (zero and cap), while the Möbius coefficient-ratio hierarchy has its own all-zero/cap-heavy dichotomy. Neither equality theorem asserts sufficiency for discrete integer-semigroup membership.
 
 The exact checker verifies the subset identity and the iff equality classification for 33,765 integer word/order cases, 11,520 integer positive-mixture/order cases, 5,000 additional rational word/order cases, 5,000 rational positive-mixture/order cases, and 2,000 exact-rational saturated-subspace reconstruction cases and 1,000 exact-rational recursive cone-reduction mixtures, including all k+r<=N and unequal positive rational weights. Run:
 
