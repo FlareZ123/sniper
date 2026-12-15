@@ -1,0 +1,32 @@
+name: Agent93 opposite-sign Mersenne mod-8 filter
+on:
+  push:
+    branches:
+      - ci/agent93
+    paths:
+      - problems/consecutive-prime-block-determinants/sims/check_opposite_sign_mod8_agent93.py
+      - problems/consecutive-prime-block-determinants/sims/Mod8Filter93.lean
+      - .github/workflows/agent93-opposite-sign-mod8.yml
+permissions:
+  contents: read
+jobs:
+  residue-and-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/consecutive-prime-block-determinants/sims
+      - name: Exact mod-8 case split
+        run: python3 problems/consecutive-prime-block-determinants/sims/check_opposite_sign_mod8_agent93.py
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check all four residue classifications
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/consecutive-prime-block-determinants/sims/Mod8Filter93.lean
