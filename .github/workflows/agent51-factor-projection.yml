@@ -1,0 +1,36 @@
+name: Agent 51 actual-factor projection and plane bounds
+on:
+  push:
+    branches:
+      - ci/agent51
+    paths:
+      - 'problems/ternary-orthogonal-full-row/im-results/actual-factor-projection-agent51.md'
+      - 'problems/ternary-orthogonal-full-row/sims/factor_projection51.py'
+      - 'problems/ternary-orthogonal-full-row/sims/FactorProjection51.lean'
+      - '.github/workflows/agent51-factor-projection.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/ternary-orthogonal-full-row/sims/factor_projection51.py
+            problems/ternary-orthogonal-full-row/sims/FactorProjection51.lean
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Exact factor screens and finite-field incidence checks
+        working-directory: problems/ternary-orthogonal-full-row/sims
+        run: |
+          test "$(git hash-object factor_projection51.py)" = 48efbdef0d62127b29fae2ec81c430e4c0114838
+          python3 -u factor_projection51.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict scalar kernel checks
+        working-directory: problems/ternary-orthogonal-full-row/sims
+        run: |
+          test "$(git hash-object FactorProjection51.lean)" = f55c62dd6b543ba7ccbc25ae70e10d2d3cec3fef
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o FactorProjection51.olean FactorProjection51.lean
+          LEAN_PATH=. leanchecker --verbose FactorProjection51
