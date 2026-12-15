@@ -27,9 +27,17 @@ A stronger connected-instance variant holds in the abstract graph-plus-barrier r
 #IS(H') = #IS(H) + 2^|L| + 2^|R|,
 by partitioning independent sets according to whether x or y is selected. Hence one #IS(H') count recovers #IS(H) after subtracting the known offset. Apply the same two-list construction to H'. Add exactly two full-list P vertices p_L<p_R, join p_L to every left-side B vertex and p_R to every right-side B vertex, and fix the P word to (2,1). These edges impose no new restriction because 2∉{0,1} and 1∉{0,2}. The full graph is connected, every B vertex has a P neighbour, and the weak internal barrier is vacuous because there is no third P anchor k. Thus abstract B-extension counting remains #P-hard under polynomial-time Turing reductions even on connected instances with exactly two P sites and every B vertex adjacent to P. The empty-P reduction above is parsimonious from #BIS, but its overall hardness type is inherited from the Turing-hard source problem.
 
-## Geometric gap
+## Geometric gap and failed embedding attempt
 
-The reduction constructs arbitrary bipartite B graphs. The grounded-L rule in the actual target imposes additional anchor-order, reach, and height constraints on B-B and P-B edges. The Lean file proves the abstract colouring/independent-set bijection only; the finite regression checks only abstract bipartite instances. No representation theorem for the constructed graphs, nor any alternative #P-hardness reduction inside the grounded-L class, is currently known here. Do not cite this note as a complexity classification of the geometric target.
+The original target requires the grounded-L edge rule. Jelínek and Töpfer characterize grounded-L graphs as exactly the graphs admitting a vertex order that avoids two four-vertex patterns: P1 has compulsory edges 13,24 and forbidden edges 12,23; P2 has compulsory edges 12,14,23 and forbidden edge 13 (Theorem 1, [Jelínek–Töpfer, *On Grounded L-Graphs and their Relatives*, EJC 26(3) (2019), P3.17](https://doi.org/10.37236/8096)). The reduction above constructs arbitrary bipartite B graphs, so it does not by itself establish grounded-L hardness.
+
+The specific connected augmentation described above is not always grounded-L representable. Take H=C6 with L={0,1,2}, R={3,4,5}, and edges 03,05,13,14,24,25. Add x=6 to the left, y=7 to the right, edges xy, xR, and Ly; then add P anchors p_L=8 and p_R=9 with edges p_L(L∪{x}) and p_R(R∪{y}). The resulting connected 10-vertex graph has no grounded-L ordering with p_L<p_R: [the exhaustive checker](../sims/groundedL_no_order_cert_agent78.cpp) enumerates every such order, rejecting a prefix as soon as it contains P1 or P2, and reports 84,476 search nodes and zero valid orders. The graph automorphism
+\[
+0\mapsto3,\ 1\mapsto4,\ 2\mapsto5,\ 3\mapsto1,\ 4\mapsto2,\ 5\mapsto0,\ 6\leftrightarrow7,\ 8\leftrightarrow9
+\]
+preserves adjacency and swaps the two P anchors, so an order with p_R<p_L would induce one with p_L<p_R. By Theorem 1, this particular augmentation has no grounded-L representation. This refutes the naive embedding attempt, not every possible geometric hardness reduction.
+
+The Lean file formalizes only the abstract colouring/independent-set bijection; the Python regression checks only abstract bipartite instances and the connected independent-set augmentation identity. No geometric embedding theorem or hardness classification for the original grounded-L target is claimed.
 
 ## Formal verification
 
