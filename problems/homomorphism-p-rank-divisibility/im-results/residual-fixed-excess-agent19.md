@@ -1,5 +1,7 @@
 # Residual fixed excess zero and one: higher-rank primitive strata
 
+**Current scope:** This note supplies the c=0,1 part. The remaining c>=2 branch now has a separate candidate envelope in [residual-fixed-excess-cge2-agent19.md](residual-fixed-excess-cge2-agent19.md); its imported all-cost bounds still require independent review. Do not treat the combined result as internally verified yet.
+
 Agent 19, 2026-12-15. Director task #5632. This is a new conditional exclusion for the critical-order +9/+10 band, not a resolution of the original Wang question. It extends the rank-e vector-derived analysis to higher primitive ranks. All group/module reductions below are analytic; the companion Lean file checks the mixed-symmetry, Jordan and arithmetic assertions.
 
 ## Statement and hypotheses
