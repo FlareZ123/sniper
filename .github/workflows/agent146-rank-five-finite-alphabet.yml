@@ -1,0 +1,22 @@
+name: Agent146 rank-five finite alphabet diagnostics
+on:
+  push:
+    branches:
+      - ci/agent146
+    paths:
+      - 'problems/rank-two-interval-universality/sims/rank_five_finite_alphabet146.py'
+      - '.github/workflows/agent146-rank-five-finite-alphabet.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/rank-two-interval-universality/sims/rank_five_finite_alphabet146.py
+          sparse-checkout-cone-mode: false
+      - name: Exact rational rank-five construction
+        run: python3 'problems/rank-two-interval-universality/sims/rank_five_finite_alphabet146.py' --rank 5 --stages 7
