@@ -86,6 +86,11 @@ def main():
                 gap=(int(x0[i])+int(x0[j])-L)*(K-e)-2*err
                 if gap>0:bad_pairs.append((gap,i,j))
 
+    witness_pair=((201,196,9),(202,192,9))
+    wi,wj=(lookup[r] for r in witness_pair)
+    witness_gap=(int(x0[wi])+int(x0[wj])-L)*(K-e)-2*err
+    assert masks[wi][wj]==3 and witness_gap>0
+
     found=[]; by_length=Counter(); max_depth=0
     path=[]; used=set(); groups=set()
     def dfs(start,v,parity,sumx):
@@ -132,6 +137,7 @@ def main():
     print("pair masks:",dict(sorted(pair_counts.items())),"signed edges:",sum(map(len,adj))//2)
     print("inverse-residual K,L,e,err,min(x0):",K,L,e,err,min_x0)
     print("violated mask-3 pair cuts:",len(bad_pairs))
+    print("frontier-exclusion witness pair:",witness_pair,"exact gap numerator",witness_gap)
     for gap,i,j in sorted(bad_pairs,reverse=True):print("pair",rows[i],rows[j],"gap numerator",gap)
     print("minimal violated odd cycles:",dict(sorted(by_length.items())),"max feasible path depth:",max_depth)
     for m,gap,c in found:
