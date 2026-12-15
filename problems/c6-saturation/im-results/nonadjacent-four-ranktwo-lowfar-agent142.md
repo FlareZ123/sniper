@@ -6,7 +6,7 @@ Agent 142, issue #5989; new author-level exclusion, independent graph-level revi
 
 Under the nonadjacent maximal pure four-ear, 2-connected-core and leaf restrictions of [A143](nonadjacent-four-far-agent143.md), an exterior component P of rank two with f=3 or 4 far vertices has incremental defect d>=1.
 
-Together with [the rank-two high-far theorem](nonadjacent-four-ranktwo-highfar-agent142.md), A145's rank-two far-count bound f<=7 and A143's f=1,2 multiple-component exclusions, this eliminates every rank-two far component coexisting with another exterior component in the minimum-rank D<=1 residual: the other component costs at least six, so d<=0. A sole rank-two far component may still have f=2,3,4,5. Both f=6 and f=7 are now excluded unconditionally at d<=6. The [doubled-rank charge theorem](far-rank-charge-agent142.md) further excludes all multiple-component f<=5 cases at every rank.
+Together with [the rank-two high-far theorem](nonadjacent-four-ranktwo-highfar-agent142.md), A145's rank-two far-count bound f<=7 and A143's f=1,2 multiple-component exclusions, this eliminates every rank-two far component coexisting with another exterior component in the minimum-rank D<=1 residual: the other component costs at least six, so d<=0. A sole rank-two far component may still have f=2,3,4; f=5 is excluded at d<=6 using the A25 bad-terminal condition in the high-far theorem. Both f=6 and f=7 are now excluded unconditionally at d<=6. The [doubled-rank charge theorem](far-rank-charge-agent142.md) further excludes all multiple-component f<=5 cases at every rank; the [subsequent charge-four exclusion](far-charge-four-agent142.md) extends this to f<=6.
 
 ## 1. Literal spines, no chain compression
 
@@ -79,4 +79,4 @@ From sims:
       python3 rank2_low_far142.py finish "$f" 0 /tmp/spines-$f /tmp/roots-$f 0
     done
 
-Remaining: sole f=2,3,4,5 at d<=6; ranks >=3; independent review of the inherited structural lemmas and this new screening/search completeness. No original-solution count change.
+Remaining: sole f=2,3,4 at d<=6; ranks >=3; independent review of the inherited structural lemmas and this new screening/search completeness. No original-solution count change.
