@@ -35,7 +35,7 @@ jobs:
         env:
           OPENBLAS_NUM_THREADS: '1'
         run: python 'problems/davenport-c6-rank4/sims/agent4_zero_residual.py' --shape ${{ matrix.shape }} --cmax 2 --require-closed
-      - name: New three-profile nonzero-singleton replay
+      - name: New 30-profile nonzero-singleton replay
         run: python 'problems/davenport-c6-rank4/sims/agent4_nonzero_singleton_profiles.py'
   nonzero-affine-smoke:
     runs-on: ubuntu-latest
