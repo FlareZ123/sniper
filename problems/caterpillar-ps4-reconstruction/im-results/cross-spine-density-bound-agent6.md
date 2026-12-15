@@ -46,6 +46,31 @@ The proof uses only the existence of colour 3 from surjectivity; it does not nee
 - `cross_spine_density_bound_agent6.cpp` reuses the exact transfer DP already checked against direct (4^n) colouring enumeration. It enumerates every reversal-canonical positive leaf vector through total order 22 and now rejects any dense case (s\geq6, L_i\geq2) whose computed valuation violates the stronger bound. This finite regression is supporting evidence, not the proof.
 - The previous exact DP regression remains: 14,466 canonical positive-leaf caterpillars of orders 6–22; direct colouring oracle on nine small instances; the six-spine valuations 9 for all ones and 10 for all twos; and the leading-two-coefficient collision at order 75.
 
+## Leading coefficient: exact minimum-vertex-cover formula
+
+The equality cases in the valuation proof give an explicit formula for the first nonzero coefficient. Write \(L_i\) for the number of leaves at spine position \(i\), and \(b_i=\mathbf 1_{\{L_i=2\}}\). Let \(\mathcal V_s\) be the family of minimum vertex covers of the path \(P_s\), each of size \(m=\lfloor s/2\rfloor\). For \(S\in\mathcal V_s\) and \(p\in S\), let \(N(S,p;b)\) be the number of maps
+\[
+\phi:S\setminus\{p\}\longrightarrow\{0,2\}
+\]
+such that:
+1. \(\phi(i)=0\) is allowed only when \(b_i=1\);
+2. \(\phi(i)\ne\phi(i+1)\) whenever \(i,i+1\in S\setminus\{p\}\);
+3. at least one value of \(\phi\) is 2 (to ensure that colour 2 occurs).
+
+Then
+\[
+[q^{s+\lfloor s/2\rfloor+1}]F_4(q)
+=
+\sum_{S\in\mathcal V_s}\ \sum_{p\in S}N(S,p;b). \tag{3}
+\]
+In particular, the leading coefficient depends on the leaf vector only through the positions having exactly two leaves; it is insensitive to the actual values \(L_i\ge3\).
+
+**Equality-case proof.** In a colouring attaining the minimum degree, equality must hold in every block inequality and in the two global lower bounds. Thus exactly \(m\) spine positions have colour different from 1, so they form a minimum vertex cover \(S\). Exactly one of these positions has colour 3: a spine 3 supplies the single extra unit, whereas a leaf 3 would contribute excess 2 and overshoot the minimum. No leaf can have colour 2 or 3. At a positive spine colour, equality in \(e(y)\le y\) forces every attached leaf to have colour 0. At a zero spine colour, equality in the block inequality forces \(L_i=2\), and the two leaves must both have colour 1. The remaining non-1 spine positions have colour 0 or 2; adjacent such positions must differ, and colour 2 must occur. Conversely every choice counted by the right side of (3) gives exactly one proper surjective colouring of minimum weight. This proves (3).
+
+The formula is a useful same-spine invariant, but not a complete reconstruction invariant. For example, the exact transfer DP finds only 13 distinct leading coefficients among the 64 binary leaf vectors in spine length 6, so collisions remain even before allowing leaf counts greater than 3.
+
+**Reproducibility.** The script leading_coefficient_formula_agent6.py independently compares the minimum-vertex-cover formula with a transfer DP for 1,060 cases: every binary leaf vector for \(6\le s\le9\), plus 25 seeded random vectors with leaf counts in \(\{2,\ldots,6\}\) for each spine length. All comparisons pass. The script is supporting finite evidence; equation (3) is proved by the equality-case classification above.
+
 ## Scope and next obligations
 
 Within the dense class, the exact valuation is strictly increasing in s, so PS4 distinguishes any two such caterpillars with different spine lengths. This is a genuine cross-spine separation theorem, not a full reconstruction theorem: comparisons at the same spine length still require leaf-count information, and comparisons involving a spine position with only one leaf are outside this result. The zero-bearing families and unrestricted cross-spine reconstruction remain open. Next, determine whether the block-cost argument can be iterated using the number and spacing of leaf-count-one positions, and derive a second independent low-degree statistic that controls the remaining excess. Do not infer a full reconstruction result or change the original solution count.
