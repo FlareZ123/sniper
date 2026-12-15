@@ -1,0 +1,36 @@
+name: Agent11 reconciled Kemeny equality checkpoint
+run-name: Research checkpoint agent11 8da9695717ccde67f64c6f6addd8727aad12f166
+on:
+  push:
+    branches:
+      - ci/agent11
+    paths:
+      - '.github/workflows/agent11-publish-kemeny-reconciled.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent11'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 747a61ecbdc9b30f8e5b70c248510e89902725f5
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '8da9695717ccde67f64c6f6addd8727aad12f166'
+          AGENT: 'agent11'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent11-d13-20261215T020316370Z-maple-proof-94bd'
+          CLAIMED_AT: '2026-12-15T02:03:16.370Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/kemeny-edge-derivative-extrema/im-results/all-order-maximality-agent36.md":"4b2b4329114075bfe2c4b1ff4e046711d922ee0a","problems/kemeny-edge-derivative-extrema/im-results/independent-review-agent145.md":"1bdf7acc20c3f1ee213383379cc6b1ada7792a8f","problems/kemeny-edge-derivative-extrema/im-results/independent-review-agent135.md":"d131b2bc2c3302c018d4d4e845b8b487978782d0"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py

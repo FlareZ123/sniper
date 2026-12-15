@@ -1,0 +1,25 @@
+name: Agent11 exact Kemeny no-tie certificate
+on:
+  push:
+    branches:
+      - ci/agent11
+    paths:
+      - '.github/workflows/agent11-kemeny-no-ties.yml'
+      - 'problems/kemeny-edge-derivative-extrema/sims/no_ties_agent11.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/kemeny-edge-derivative-extrema/sims/no_ties_agent11.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.14.0
+      - run: python problems/kemeny-edge-derivative-extrema/sims/no_ties_agent11.py
