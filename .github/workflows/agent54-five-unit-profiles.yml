@@ -1,0 +1,15 @@
+name: agent54 five-unit profile reduction
+on:
+  push:
+    branches: [ci/agent54]
+    paths:
+      - 'problems/edge-mapping-exclusive-ps/sims/five_unit_profiles54.py'
+      - '.github/workflows/agent54-five-unit-profiles.yml'
+jobs:
+  profiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaust finite path relaxation
+        run: python3 problems/edge-mapping-exclusive-ps/sims/five_unit_profiles54.py
