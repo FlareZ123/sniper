@@ -77,7 +77,8 @@ def departureDelta (h z y : Nat) : Int := suffixBitInt h z - suffixBitInt h y
 (z,y]: either y<=z, or every cut in that interval had at least one unit
 of pre-existing slack. -/
 theorem departure_safety_iff
-    (slack : Nat → Int) (z y : Nat) :
+    (slack : Nat → Int) (z y : Nat)
+    (hdom : ∀ h, 0 <= slack h) :
     (∀ h, 0 <= slack h + departureDelta h z y) ↔
       (y <= z ∨ ∀ h, z < h → h <= y → 1 <= slack h) := by
   constructor
@@ -101,6 +102,7 @@ theorem departure_safety_iff
         · have hz : h <= z := Nat.le_trans hy hyz
           simp [hy, hz]
         · simp [hy]
+      have hs := hdom h
       omega
     · by_cases hcut : z < h ∧ h <= y
       · have hp := hpos h hcut.1 hcut.2
@@ -118,6 +120,7 @@ theorem departure_safety_iff
               exact hcut ⟨Nat.lt_of_not_ge hn, hy⟩
             simp [hy, hz]
           · simp [hy]
+        have hs0 := hdom h
         omega
 
 end AsyncDepartureSlack26

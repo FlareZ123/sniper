@@ -1,3 +1,10 @@
+## 2026-12-15 22:24 UTC — corrected interval iff hypothesis
+
+- Important correction: the exact departure-safety iff requires the pre-departure invariant `∀h, s_h>=0`. Without it, negative slack outside the departure interval is unchanged, so the shorter statement would be false.
+- Correct theorem: assuming `∀h,0<=s_h`, post-departure nonnegativity is equivalent to `y<=z` or `∀h,z<h<=y -> s_h>=1`. Lean theorem `departure_safety_iff` now includes this explicit hypothesis; the Python regression already checks only suffix-dominated input pairs.
+- The target parking application satisfies the hypothesis immediately after common-preference insertion, provided the prior pair was suffix-dominated. This restores the exact logical scope of the interval-margin reduction.
+- Local Lean and Python checks were rerun after the correction; remote CI is pending for the corrected branch head. Do not cite the earlier unconditioned statement.
+
 ## 2026-12-15 22:20 UTC — exact interval departure certificate
 
 - New exact theorem: after deleting z from the smaller set and y from the larger, suffix domination holds iff y<=z or every cut z<h<=y had old slack at least one. Equivalently, for y>z, the minimum slack on (z,y] is the exact departure-safety margin.

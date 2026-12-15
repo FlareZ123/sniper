@@ -22,7 +22,7 @@ Thus pointwise success-set inclusion fails at length 2t+4 for every n>=t+2. At t
 
 ## Exact interval safety certificate
 
-For a fixed departure pair (z,y), the post-departure slack is s'_h=s_h+1_{h<=z}-1_{h<=y}. Therefore
+Assume the pre-departure suffix slack is nonnegative at every cut. For a fixed departure pair (z,y), the post-departure slack is s'_h=s_h+1_{h<=z}-1_{h<=y}. Under that hypothesis,
 \[
 \forall h,\ s'_h\ge0
 \quad\Longleftrightarrow\quad
@@ -30,7 +30,7 @@ y\le z\ \text{ or }\ \forall h\ (z<h\le y\Rightarrow s_h\ge1).
 \]
 Equivalently, when y>z, the minimum old slack on the interval (z,y] must be at least one. This interval minimum is the exact scalar certificate needed to decide whether that departure preserves suffix domination; no other cut values affect that particular deletion.
 
-The Lean theorem `departure_safety_iff` proves this equivalence for an arbitrary integer-valued slack profile. The exhaustive Python regression checks the iff over all suffix-dominated finite set pairs through n=7. This suggests a focused refinement of phase/age projections: retain the departure-interval minimum rather than the entire slack profile when evaluating a proposed departure.
+The Lean theorem `departure_safety_iff` proves this equivalence for an arbitrary integer-valued slack profile satisfying the pre-departure nonnegativity hypothesis. The exhaustive Python regression checks the iff over all suffix-dominated finite set pairs through n=7. This suggests a focused refinement of phase/age projections: retain the departure-interval minimum rather than the entire slack profile when evaluating a proposed departure.
 
 ## Sharpness of the same-word containment horizon
 
