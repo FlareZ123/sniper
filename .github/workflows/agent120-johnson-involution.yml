@@ -1,0 +1,44 @@
+name: Agent120 Johnson review and BVCP involution certificates
+on:
+  push:
+    branches: [ci/agent120]
+    paths:
+      - '.github/workflows/agent120-johnson-involution.yml'
+      - 'problems/johnson-rook-scramble/im-results/Johnson120.py.gz'
+      - 'problems/johnson-rook-scramble/im-results/Johnson120.lean.gz'
+      - 'problems/bivector-cross-product-spectrum/im-results/InvolutionBVCP120.lean.gz'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check exact blobs and reduced-strip rational enumeration
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/johnson-rook-scramble/im-results/Johnson120.py.gz')" = a0cb91f09274a1ca1011c5cb33669ca21e56bafc
+          test "$(git hash-object 'problems/johnson-rook-scramble/im-results/Johnson120.lean.gz')" = 0f4ceb61b18b2c0cee9f3a763784490e06dcd18e
+          test "$(git hash-object 'problems/bivector-cross-product-spectrum/im-results/InvolutionBVCP120.lean.gz')" = 78ca4539917f311f2cf4ec58bbe0acee14c2933d
+          gzip -dc 'problems/johnson-rook-scramble/im-results/Johnson120.py.gz' > /tmp/Johnson120.py
+          python3 /tmp/Johnson120.py
+      - uses: leanprover/lean-action@v1
+        with:
+          lean-version: v4.36.0-rc2
+          build: false
+          test: false
+      - name: Strict kernel checks and independent replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          gzip -dc 'problems/johnson-rook-scramble/im-results/Johnson120.lean.gz' > /tmp/Johnson120.lean
+          gzip -dc 'problems/bivector-cross-product-spectrum/im-results/InvolutionBVCP120.lean.gz' > /tmp/InvolutionBVCP120.lean
+          cd /tmp
+          for n in Johnson120 InvolutionBVCP120; do
+            lean -j1 --trust=0 --error=hasSorry -DwarningAsError=true -o "$n.olean" "$n.lean" | tee "$n.log"
+            ! grep -E 'sorryAx|ofReduceBool|native_decide' "$n.log"
+            LEAN_PATH=. leanchecker --verbose "$n"
+          done
+          test "$(grep -c 'Johnson120\.' Johnson120.log)" -eq 30
+          test "$(grep -c 'InvolutionBVCP120\.' InvolutionBVCP120.log)" -eq 5
