@@ -27,7 +27,7 @@ Soham Samanta explicitly asks this question in *Kromatic Symmetric Functions and
 P_{G\sqcup H}=P_GP_H,\qquad
 P_{\overline G}(u,v)=\sum_{k,e}[u^kv^e]P_G\;u^kv^{\binom{k}{2}-e}.
 \]
-Cographs are recursively built by disjoint union and join, and join is complementation of disjoint union of complements. Thus a collision among disconnected cographs is an equality between products of P_C for connected cograph components. A useful sufficient route is to prove that every connected-cograph P_C is irreducible over Q and that distinct connected cographs have distinct P_C; unique factorization would recover components. This is a strategy, not an established equivalence.
+Cographs are recursively built by disjoint union and join, and join is complementation of disjoint union of complements. Thus a collision among disconnected cographs is an equality between products of P_C for connected cograph components. An initially tempting sufficient route—irreducibility of every connected-cograph P_C plus pairwise distinctness—fails already at order 3. Exact factorization gives P_{K3}=(1+uv)(1+3u-uv+u^2v^2), and the connected five-vertex cograph K1 join (K1 disjoint-union K3) has the same factor 1+uv. Thus connected-cograph polynomials need not be irreducible, and distinct connected cographs can share irreducible factors. Any UFD route must establish a more subtle multiplicative-independence or factor-multiset reconstruction theorem.
 
 ## Reproducible baseline and objectives
 
@@ -43,3 +43,16 @@ Research objectives:
 5. Extend exact enumeration only when reproducible and materially useful.
 
 Completion requires either a self-contained all-order proof resolving every cotree case, or nonisomorphic cographs with an exact coefficient-by-coefficient equality certificate. No solution-count change before independent mathematical review and novelty clearance.
+
+
+## Exact factor-sharing obstruction (2026-12-15)
+
+The proposed blanket irreducibility route is false. Exact symbolic factorization gives
+\[
+P_{K_3}(u,v)=(1+uv)(1+3u-uv+u^2v^2).
+\]
+The distinct connected cograph G=K_1 join (K_1 disjoint-union K_3) has
+\[
+P_G(u,v)=(1+uv)(1+5u+3u^2+2u^2v+u^2v^2-uv+u^3v^2+3u^3v^3+u^4v^6).
+\]
+Thus the same irreducible factor 1+uv occurs in two nonisomorphic connected cographs. This is not a collision P_G=P_H; it falsifies the naive irreducibility/pairwise-coprimality route and motivates studying full irreducible-factor multisets or stronger coefficient fingerprints. The factorizations were checked by exact symbolic expansion.
