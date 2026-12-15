@@ -1,0 +1,29 @@
+name: Agent89 kernel terminal-pair certificate
+on:
+  push:
+    branches: [ci/agent89]
+    paths:
+      - 'problems/awan-sumset-popularity/sims/ShortScale89.lean'
+      - '.github/workflows/agent89-awan-lean.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/awan-sumset-popularity/sims/ShortScale89.lean
+            .github/actions/setup-pinned-lean
+      - name: Install pinned official Lean distribution
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel reduction of finite rational certificates
+        run: |
+          set -euxo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/awan-sumset-popularity/sims/ShortScale89.lean
