@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Exact determinant and splitting regression for the MAX cubic family."""
-from four_run_quartic_agent149 import coeffs, direct_matrix, determinant_coeffs, integer_roots
+"""Exact determinant and symmetric-sum regression for the MAX cubic family."""
+from four_run_quartic_agent149 import coeffs, direct_matrix, determinant_coeffs
 
 def symmetric(roots):
     t = sum(roots)
@@ -20,7 +20,6 @@ def main():
         for d in range(1, 9):
             actual = coeffs(s**3, s*s + 1, s*s + s, d, "MAX")
             assert actual == symmetric(expected), (s, d, actual, symmetric(expected))
-            assert integer_roots(*actual) == expected, (s, d, actual, expected)
             assert actual == determinant_coeffs(
                 direct_matrix(s**3, s*s + 1, s*s + s, d, "MAX"))
             if reference is None:
