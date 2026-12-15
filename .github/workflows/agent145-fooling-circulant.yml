@@ -1,0 +1,34 @@
+name: Agent145 parametric signed circulant Lean
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - 'problems/fooling-set-circulant-rank/results/FoolingCirculant145.lean.gz'
+      - '.github/workflows/agent145-fooling-circulant.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pinned Lean 4.36.0-rc2
+        run: |
+          set -euxo pipefail
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Strict kernel and literal row-span witness
+        run: |
+          set -euxo pipefail
+          gzip -dc 'problems/fooling-set-circulant-rank/results/FoolingCirculant145.lean.gz' > /tmp/FoolingCirculant145.lean
+          echo '0133dba7e0d3e2e7b6d90c3d4a48441907609cd7d35954451d4db39b35a745ee  /tmp/FoolingCirculant145.lean' | sha256sum -c
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true /tmp/FoolingCirculant145.lean | tee /tmp/lean.log
+          for thm in residues_injective half_selector offdiag_zero entry_circulant row_span literal_construction quadratic_order family; do
+            grep -F "FoolingCirculant145.$thm" /tmp/lean.log
+          done
+          if grep -E 'sorryAx|ofReduceBool|warning:|error:' /tmp/lean.log; then exit 1; fi
