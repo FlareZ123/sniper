@@ -70,15 +70,17 @@ jobs:
 
             python3 "$SRC/w7_low_exception_residual_agent89.py" "$case" "$case.cnf" | tee "$case.generator.log"
 
+            solver_log="$case.solver-8901.log"
             set +e
-            timeout -k 5 300 cadical --lrat --no-binary --seed=8901 "$case.cnf" "$case.lrat" > "$case.solver-8901.log" 2>&1
+            timeout -k 5 300 cadical --lrat --no-binary --seed=8901 "$case.cnf" "$case.lrat" > "$solver_log" 2>&1
             status=$?
             set -e
 
             if [ "$status" -eq 124 ]; then
               rm -f "$case.lrat"
+              solver_log="$case.solver-8902.log"
               set +e
-              timeout -k 5 300 cadical --lrat --no-binary --seed=8902 "$case.cnf" "$case.lrat" > "$case.solver-8902.log" 2>&1
+              timeout -k 5 300 cadical --lrat --no-binary --seed=8902 "$case.cnf" "$case.lrat" > "$solver_log" 2>&1
               status=$?
               set -e
             fi
@@ -91,9 +93,7 @@ jobs:
               gzip -f "$case.lrat"
               echo "$case UNSAT LRAT_ACCEPT" | tee -a summary.txt
             elif [ "$status" -eq 10 ]; then
-              model="$case.solver-8901.log"
-              if [ ! -s "$model" ]; then model="$case.solver-8902.log"; fi
-              python3 "$SRC/w7_low_exception_residual_agent89.py" "$case" --verify "$model" "$case.witness.json" | tee "$case.check.log"
+              python3 "$SRC/w7_low_exception_residual_agent89.py" "$case" --verify "$solver_log" "$case.witness.json" | tee "$case.check.log"
               sha256sum "$case.cnf" "$case.witness.json" >> hashes.sha256
               rm -f "$case.lrat"
               echo "$case SAT_LITERAL_ACCEPT" | tee -a summary.txt
