@@ -88,19 +88,22 @@ Equivalently, since 2 is invertible modulo 5,
 \end{cases}\pmod5.
 \]
 
-This already combines with the established four-cycle bounds and the existence of \(h=11-q\) mark vertices. Every mark is a distinct non-shore singleton, every cross-shore four-cycle gives a distinct non-shore 4-clique, and every other odd non-shore clique has size at least 3. Therefore:
+Taking the existing geometric bounds \(D_Q\ge7,C_4(E)\ge5\) for \(q=7\), and \(D_Q\ge11,C_4(E)\ge10\) for \(q=8\), gives stronger integer lower bounds. Here \(D_Q=\sum_{z\in Z}|N_Q(z)|\), so its incidences are distinct non-shore 2-cliques; every cross-shore 4-cycle is a distinct non-shore 4-clique. Hence
+\[
+\sum_{j\text{ even}}m_j\ge D_Q+C_4(E),\qquad
+\sum_{j\text{ even}}j m_j\ge2D_Q+4C_4(E).
+\]
+Also \(\sum_{j\text{ odd}}m_j\ge h\), since all mark singletons occur, and every other odd non-shore clique has size at least 3. Combining these raw bounds with the congruence residues gives
 \[
 \begin{array}{c|rrrr}
 q & \sum_{j\text{ even}}m_j & \sum_{j\text{ odd}}m_j &
 \sum_{j\text{ even}}j m_j & \sum_{j\text{ odd}}j m_j\\
 \hline
-7 & \ge 9 & \ge 8 & \ge 23 & \ge 18\\
-8 & \ge 10 & \ge 4 & \ge 40 & \ge 10
+7 & \ge 14 & \ge 8 & \ge 38 & \ge 18\\
+8 & \ge 25 & \ge 4 & \ge 65 & \ge 10
 \end{array}
 \]
-For example, at \(q=7\), the even-clique count is at least 5 from the five 4-cycles and is 4 modulo 5, so it is at least 9. The odd-clique count is at least four mark singletons and is 3 modulo 5, so it is at least 8. The weighted bounds follow from the 4-clique contribution \(4C_4\), and from the fact that non-singleton odd cliques have size at least 3, followed by the corresponding congruences.
-
-These are new necessary integer constraints on the remaining branches, not an exclusion. They can be inserted directly into coefficient-count models without assuming \(Z\) independent.
+These bounds are conditional only on the already established \(D_Q,C_4\) lower bounds and the stated two-clique geometry. They are additional integer constraints, not an exclusion of either branch.
 
 ## Formal and executable artifacts
 
