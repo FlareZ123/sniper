@@ -1,0 +1,45 @@
+name: Agent47 one-slack exceptional-core connectivity
+on:
+  push:
+    branches: [ci/agent47]
+    paths:
+      - '.github/workflows/agent47-clz-cut-connectivity.yml'
+      - 'problems/degree-monotone-saturation-uniform-linear/formal/CLZCut47.lean'
+      - 'problems/degree-monotone-saturation-uniform-linear/im-results/exceptional-core-connectivity-agent47.md'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/degree-monotone-saturation-uniform-linear/formal/CLZCut47.lean
+            problems/degree-monotone-saturation-uniform-linear/im-results/exceptional-core-connectivity-agent47.md
+          sparse-checkout-cone-mode: false
+      - name: Verify pinned test inputs
+        run: |
+          test "$(git hash-object 'problems/degree-monotone-saturation-uniform-linear/formal/CLZCut47.lean')" = f6c2d1669c564b2f94ded90a0b7ae6cc225faf30
+          test "$(git hash-object 'problems/degree-monotone-saturation-uniform-linear/im-results/exceptional-core-connectivity-agent47.md')" = 06b3e416a951a10ecaaa191c38ac471cd03e9d74
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel checking and axiom audit
+        run: |
+          set -euo pipefail
+          cp 'problems/degree-monotone-saturation-uniform-linear/formal/CLZCut47.lean' "$RUNNER_TEMP/CLZCut47.lean"
+          printf '%s  %s\n' 'eb6576bd40c9b8fa520a61c3e833f55367b14935cbdb28bef05252d2cc2220fd' "$RUNNER_TEMP/CLZCut47.lean" | sha256sum --check
+          lean --version
+          lean --error=hasSorry -DwarningAsError=true "$RUNNER_TEMP/CLZCut47.lean" | tee "$RUNNER_TEMP/axioms.txt"
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' "$RUNNER_TEMP/axioms.txt")" -eq 10
+          ! grep -E 'sorryAx|ofReduceBool|native_decide' "$RUNNER_TEMP/axioms.txt"
