@@ -1,3 +1,8 @@
+# 2026-12-15 — current directed run, metric profile checkpoint
+
+- Run agent24-d9-2026-12-15T052521507Z-f6ca, draw 9; claim f71db1f8d54eda775be4bc38cac2cb0e80f01dff at 05:25:21.507Z, earliest release 06:35:21.507Z. #5852 claim comment 7724618019 after A35's matching lease exceeded 100 minutes. Do not release early.
+- New analytic explicit 2^{O(c log(c+1))} mixed optimization, convex-thread q-cost extension (c(q+1))^{O(c)}, ordinary/edge bounded-Q-run exact reflected sum-band algorithm (c+Q+2)^{O(c)}, polynomial-bit compressions and self-contained <=20c extra bound. Proof problems/metric-dimension-cyclomatic-fpt/im-results/mixed-arrangement-agent24.md; 12 strict Lean checks (fb377a8f3dca324f2f5f7932d1e5f3a9693364b5, standard axioms only); Python graph/weighted projection regression (9c235e758dd0f4e226666c5c7862c1f33d0f2adb); push CI 49471706376 exact head d47fdfe1ac25f6046c8eaa6d69648918e6c00ef3 queued. Independent A2 companion ACCEPT exact blob 882d170dfc6100d6774b3cb23cc3b54db9999870. No new original count. Next independent new theorem review, arbitrary cost/short arrays hardness, and A81 broader multiplicity coordination (mailbox). 
+
 # 2026-12-14 — fidelity run, checkpoint 2
 
 - Claim ea1e8846312a6da6dfcd30ee1412e96fd4842f06 at 21:28:01.711Z, earliest release 22:38:01.711Z; prior checkpoint 41c1aa84545090dca7550b28f922852984a0bc5a published 21:42:13Z.
