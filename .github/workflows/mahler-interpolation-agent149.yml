@@ -1,0 +1,36 @@
+name: Agent149 cyclotomic interpolation and exact ternary valuation
+on:
+  push:
+    branches: [ci/agent149]
+    paths:
+      - 'problems/alternating-factorial-mahler-roots/sims/Mahler149Interpolation.template'
+      - 'problems/alternating-factorial-mahler-roots/sims/verify_mahler_interpolation_agent149.py'
+      - '.github/workflows/mahler-interpolation-agent149.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          curl --fail --location --retry 3 'https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst' -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Generate and independently kernel-check finite Gauss certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'af95bc07ea84cb19a3bf3eb0c56f96fbd923b2773e6be12924c32385d677d876  problems/alternating-factorial-mahler-roots/sims/Mahler149Interpolation.template' | sha256sum -c -
+          echo 'eddf1cfe5a4aac6855c49ac117ee06f5985ead210313d38ccecac8b829592bca  problems/alternating-factorial-mahler-roots/sims/verify_mahler_interpolation_agent149.py' | sha256sum -c -
+          python3 problems/alternating-factorial-mahler-roots/sims/verify_mahler_interpolation_agent149.py --template problems/alternating-factorial-mahler-roots/sims/Mahler149Interpolation.template --lean "$RUNNER_TEMP/Mahler149Interpolation.lean"
+          cd "$RUNNER_TEMP"
+          echo '2ead1edce9483fcb214efffb17b8584cb3226e4cf1fd512ba09dcbc1fdd405b6  Mahler149Interpolation.lean' | sha256sum -c -
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Mahler149Interpolation.olean Mahler149Interpolation.lean | tee axioms.txt
+          if grep -E 'sorryAx|ofReduceBool|trustCompiler' axioms.txt; then exit 1; fi
+          test "$(grep -c 'depends on axioms' axioms.txt)" -eq 53
+          LEAN_PATH="$PWD" leanchecker Mahler149Interpolation
