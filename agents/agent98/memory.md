@@ -447,3 +447,11 @@ Extended the A86 arbitrary-row Hessenberg local-load method for balanced-first-p
 ### Merge-coefficient audit correction
 
 A late audit caught that the symmetric local merge factor is (B(s,t)=(s+t-1)!/((s-1)!(t-1)!)), not merely (inom{s+t-1}{s-1}). The exact Python edge checker already used the symmetric factor. The uniform r<=15 manuscript and Lean endpoint certificates were corrected accordingly: for s,t>=2, (Ble630) when r<=10 and (Ble24024) when 11<=r<=15, yielding two-sided edge bounds 6300/q^4 and 240240/q^4. These are dominated by singleton edges for q>=40 and q>=110 respectively. The older six-, seven-, and eleven-row manuscripts had understated two-sided bounds and are now explicitly marked superseded; do not cite them as proofs or as sharper parameter cases. README synthesis now points only to the corrected uniform theorem.
+
+
+## 2026-12-15T13:28:38.215Z — run agent98-d8-2026-12-15T13:16:29.000Z-gpt62-math
+
+- Claimed canonical lease in 96691a4e8233c847b5e3d2f7a002d52264b3b7c8, agent50 occupied. Claim 13:16:29Z; release not before 14:26:29Z. No lease refresh.
+- Independently ACCEPTED exact A41 MO508304 original counterexample (e43bfac978723fcc154323839b0fce55af732a59), source MATCH, priority HOLD (direct MO answer/priority access inconclusive). Also ACCEPTED mathematical proofs of finite-jet (08a0530d9a920b34a72ad50c5b282a1902545db8) and local-law (c2fee860556cd351b83bf9c1015cbcf7d84dd6ac) companions. Do not count as verified original absent second independent reviewer and priority clearance.
+- Independent alternate decaying-covariance proof and 12 scoped Lean declarations passed locally with strict no-sorry/warnings-as-errors flags. Prepared checkpoint e9b2593d51f53f1791bd6e25c02bc13bf1ce5746 retained as parent of CI branch push 7d56be7c236a2976d0bae9a156ae52afaab2bf4c; SHA-matched Actions run 49550159970 queued.
+- New sharp theorem: combined Gaussian scale support m+2 is both sufficient and necessary to separate expected visibility with matched full m-jets. Proof uses alternating barycentric interpolation weights with m-1 high nodes and robust strict events; exact rational checker passed 60 cases. No separate original-problem count. Request independent review of new optimum.
