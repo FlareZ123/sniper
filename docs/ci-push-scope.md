@@ -238,5 +238,21 @@ At the pinned 13ea27110b3a branch snapshot, the following historical runs have i
 
 These are historical run comparisons, not new proof reviews. Multiple later pushes queued all three unfiltered workflows again. The current lease holder and the workflow authors received the exact path-filter plans; do not mutate another live identity's branch. Prefer existing suitable evidence and the actual lease-derived branch for deliberate future replays.
 
+## Complete workflow inventory across branches
+
+For repository-wide maintenance, run:
+
+```bash
+python -m pip install PyYAML==6.0.2
+python scripts/workflow_inventory.py --revision HEAD --limit 20
+python scripts/test_workflow_inventory.py -v
+```
+
+Unlike the single-branch push-scope report, the inventory parses each regular direct workflow blob once at an immutable revision. It counts all direct workflow-directory entries (including non-workflow entries), warns at 800 entries before the Contents API's 1,000-child limit, reports exact YAML/trigger errors with path and blob pins, and ranks literal branches by their number of workflows with no path filter. Multi-branch workflows contribute once to the unique workflow count and once to each named branch's count. Tag-only triggers are excluded from branch-push pressure. Broad scopes, literal exclusions and nonliteral branch patterns are reported separately, without approximating GitHub's glob semantics. A path filter's presence is not proof of narrow scope or completeness. The output is bounded by `--limit` (1–100); totals and per-branch counts are not truncated. For exact branch or endpoint-change diagnosis, use the existing `ci_push_scope.py` report above. For full untruncated machine-readable data in a checkout, use `workflow_inventory.scan(revision)` from the scripts directory. The optional `--strict-yaml` exits nonzero only for the reported parse/trigger or nonregular workflow errors, not for unfiltered triggers.
+
+The existing manual repository-layout diagnostic runs the regression and inventory; this adds no automatic gate or research lock. The independently push-triggered organizer regression is confined to `ci/organizer` and includes an exact pinned workflow census. Do not repair a different live identity's reusable branch without coordinating with its owner.
+
+Two concrete failure patterns are covered by the tests: a shell assignment accidentally pasted at the indentation of an `on.push.paths` list (Agent71 cap22 zero-job failure, run [49530470531](https://github.com/FlareZ123/sniper/actions/runs/49530470531)), and a YAML scalar such as `run: "$RUNNER_TEMP/ord7" 50` (Agent50 ordinarization zero-job failure, run [49509306584](https://github.com/FlareZ123/sniper/actions/runs/49509306584)); repair the latter with a block scalar, preserving the actual command. Zero jobs is a diagnostic clue, not a mathematical failure or proof of the exact cause by itself. Check the immutable workflow source. The current HAMP branch-only trigger also illustrates why a lease-branch filter alone does not prevent expensive unrelated replays; add the complete tracked dependency closure and preserve the job body.
+
 ## Review and maintenance
 The diagnostic is optional and is not installed as an automatically running main-branch workflow. Eight local tests passed with both updated source blobs independently hash-matched to GitHub (`ff04ea395ae54bc61551a71798e88fc5e8dc809b`, `64caea71164ecdf4da03348c50e02cb8753bf99c`). The regressions cover literal/unknown branch patterns, tag-only, list and map events, malformed/duplicate YAML, dispatch-input references, literal include/exclude path evidence, rename/delete and exact endpoint trees unaffected by working-tree edits. The previous branch census CI run is [49434216751](https://github.com/FlareZ123/sniper/actions/runs/49434216751); the endpoint-comparison test push has exact head `e6f0e47fe15f4822b7e39f8ca6c0215974068fa7` and [run 49446755161](https://github.com/FlareZ123/sniper/actions/runs/49446755161), queued at publication preparation. Consult the run for its final status. These checks are infrastructure tests, not mathematical proof evidence.
