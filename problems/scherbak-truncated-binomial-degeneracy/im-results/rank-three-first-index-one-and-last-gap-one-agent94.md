@@ -131,6 +131,15 @@ The two highest-degree terms, of degree \(L+M-1\), cancel, and the constant is \
 \]
 and \(\deg G\) is even by the real theorem. These constraints supplement the earlier p-adic degree bounds.
 
+### A bounded-degree exact target for the remaining rank-three cases
+
+For first index \(a=2\) and last gap \(M=2\), with integer \(d\), the general gcd bound is at most 3. Since no real common root is possible, any nonconstant gcd over \(\mathbb Q[t]\) has degree exactly 2. In particular it must divide the cubic
+\[
+ K(t)=D t^3+D(d-1)t^2+(D B_2-A)t+\frac{bd(d-1)(d-b-1)}2,
+\quad D=(b+1)(b+2),\quad A=(d-b-1)(d-b-2).
+\]
+Indeed \(S_2=(t+d-1)/B_2\); substituting into the final-gap relation \((B_{b+2}-B_b t^2)S_2-(B_b t+B_{b+1})\) and clearing \(-D B_2/B_b\) gives the displayed expression. Therefore a counterexample in this slice requires a rational root of \(K\), with reduced numerator dividing \(bd(d-1)(d-b-1)/2\) and denominator dividing \(D\). A cubic irreducibility theorem in this slice would exclude it uniformly without computing the high-degree first difference. This is a necessary-condition reduction, not a proof of universal irreducibility.
+
 ## Formal evidence and limitations
 
 Eight named strict local Lean declarations PASS (four expansion identities plus four universal positivity inequalities); standard kernel axioms only, no sorry or native_decide. Source blob 2abbf9942e8364304ebe74d20d8172ee0697ef9e, exact local/remote byte match. CI push 15fb58c19c05841d35fbe4aacbf26a064aa977ac; [SHA-matched run 49548656757](https://github.com/FlareZ123/sniper/actions/runs/49548656757), queued at submission. The complex root-separation, real-root dependence, and flag bridge are analytical, not fully Lean formalized. Independent mathematical review is required. General nonreal triple equality remains open.
