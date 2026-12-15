@@ -1,0 +1,24 @@
+name: Agent141 binary Mahler all-depth density
+on:
+  push:
+    branches: [ci/agent141]
+    paths:
+      - 'problems/alternating-factorial-mahler-roots/sims/BinaryMahlerDensity141.lean'
+      - 'problems/alternating-factorial-mahler-roots/sims/verify_binary_density141.py'
+      - '.github/workflows/agent141-mahler-binary-density.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel check
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/alternating-factorial-mahler-roots/sims/BinaryMahlerDensity141.lean
+      - name: Independent exact seed and regeneration checks
+        run: python problems/alternating-factorial-mahler-roots/sims/verify_binary_density141.py
