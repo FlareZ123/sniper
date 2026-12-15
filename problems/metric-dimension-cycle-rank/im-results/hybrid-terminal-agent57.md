@@ -1,0 +1,78 @@
+# Fixed-support hybrid endpoint theorem: arbitrary binary terminal sinks and one higher-degree exception
+
+Agent 57, 2026-12-15. Author-level literal endpoint-rounding theorem. Extends the two-port idea of A2's terminal-merge-boundary theorem and the A5 single-free argument to graphs with arbitrary nonterminal merges and horizontal edges, under a fixed-support condition. It also removes the isolated cotree-star assumption for the residual terminal sinks. This is a sufficient strong-block class, not unrestricted original Q4.
+
+## Statement
+
+Let G be finite, simple, 2-connected, unit-edge, with prescribed distinct vertices r,b and any prescribed BFS tree T rooted at r. Write h(v)=d(r,v). A pure sink has only lower neighbors; all such sinks have degree at least two. Let E be a chosen set of pure sinks disjoint from {r,b}, all binary (degree two) except possibly one higher-degree sink z. Write B=E minus {z}, or E itself if there is no z. The remaining graph H0 of cotree edges omits every cotree edge incident to E; its vertex set contains only remaining edge endpoints.
+
+Choose fixed marks M0 containing r,b and realized by one literal endpoint per edge of H0 plus those gates. Suppose:
+
+* Each connected component of H0 has at most one vertex outside M0.
+* At every vertex v outside E, at most one lower neighbor is both unmarked in M0 and unshielded, where shielded means having a horizontal neighbor.
+* Every vertex v outside E having at least two lower neighbors is fixed-supported: it has a rising path to a vertex in M0 or to a shielded vertex. (All such support paths remain outside E, as E consists of terminal pure sinks disjoint from M0 and from the shielded vertices.)
+
+In particular every pure sink outside E is marked. There is a literal endpoint selection extending M0, of size at most c(G)+2, which doubly resolves G. It marks every binary sink in B by its sole cotree edge. If z exists, put p=T-parent(z), Q=other parents, |Q|>=2. One of these states works:
+* ordinary: mark z and all Q except one q;
+* drop: mark every Q and omit z.
+
+No isolated-star hypothesis is needed: the parents of E sinks may be shared or meet H0. Nonterminal merges may be unmarked if fixed-supported. The fixed-support assumptions need not be obtained by solving a metric-pair CSP.
+
+## 1. Truncated cone lemma
+
+Use any mark set M containing M0 (with arbitrary additional marks in the exceptional terminal stars). For distinct equal-height vertices x,y with equal M-codes, let X,Y be their strictly rising cones with all E vertices removed. Since a pure sink cannot have a rising successor, this truncation does not remove any path between other vertices. Every marked vertex outside E in one cone belongs to both.
+
+If X,Y intersect, choose a common vertex of minimum height m. Its distinct predecessors in the two cones are outside E, unmarked, and at height m-1. The second hypothesis implies at least one is shielded. Thus there is a horizontal contact with a cone below m. If the cones are disjoint, set m=infinity. In either case, if a horizontal contact exists below m choose one of minimum height j, say edge vw with v in X. Vertex v is unmarked and w marked: horizontal edges are all in H0, and H0 components have at most one hole. Vertex w is outside both cones, since j<m. Hence d(x,w)=j-h(x)+1, and equality of codes gives the same distance from y. Its shortest path has exactly one horizontal step and no descending steps (2 down + horizontal = 1). The departure v' of that step is in Y and, by minimality of j, also at height j, so the step ends directly at w. The distinct unmarked v,v' belong to the same H0 component, contradiction. Therefore X,Y are disjoint, and neither has any horizontal contact. In particular neither contains a mark outside E.
+
+Every non-E vertex in these cones has exactly one lower neighbor: a multi-parent vertex would by the third hypothesis force a marked or horizontal contact. Root r is marked. Thus for collision roots outside E, X,Y are disjoint rooted T-subtrees with no non-E marks or horizontal contacts; their only exits are the upper tree edge of each root and edges to E sinks. Indeed every rising edge within non-E is a tree edge by unique lower ancestry. Every such cone vertex has a rising path to an E sink, because any non-E terminal vertex either has a horizontal neighbor or is a marked pure sink. Every marked E sink touched by one cone is touched by the other, since touching means reaching it tightly. A touched marked binary therefore has exactly one parent in each cone. These conclusions hold in the ambient metric, even though external nonterminal merges may have many rising paths.
+
+## 2. Closure and ascent for binary contacts
+
+Write M_* = M0 union B. If no higher-degree exception z exists, mark all of B. Every vertex has slack-one support from a marked rising descendant or a marked horizontal neighbor of a rising descendant. (All pure sinks are marked and horizontal edges covered.) Thus an equal normalized-code pair has equal heights: for a higher vertex x supported by s, equal code to lower y of height gap k gives h(x)+d(x,s)=h(y)+d(y,s)+2k>=h(s)+2k>h(s)+1.
+
+Choose a collision of minimum height. Both roots outside E (all E marked). By Section 1 their truncated cones X,Y and all touched binary sinks form a closed region U whose only exits are the two upper tree edges. Every exterior mark has equal distance from the roots, so a shortest path from one root to an exterior mark cannot exit via the other root (positive travel plus that other root's equal distance would be too long). Thus each upper parent has distance one less than its root to every exterior mark. For each interior binary mark, both upper parents have equal tight distances by height. The upper parents therefore have identical distances to every mark and equal heights. If distinct this contradicts minimal collision height. If identical, removing that parent disconnects U from r (if not r) or from b (if r). Both gates are outside U because they are non-E marks. Contradiction to 2-connectivity.
+
+The same argument applies with one higher exception whenever a minimum-height equal collision does not touch z: all its E contacts are marked binaries, so the same closed region and ascent give a contradiction.
+
+## 3. Ordinary witnesses for a single higher sink
+
+Now let z exist, with parents p,Q at common height k. For each q in Q try M_q=M_* union {z} union (Q minus {q}). All pure sinks are marked, so a failure has equal heights by the same slack-one support argument. If every ordinary state fails, choose for each q a minimum-height collision (x_q,y_q) at height j_q. By Section 2 it must touch z. Both roots are outside E, and the two disjoint truncated cones X_q,Y_q must touch marked z via its only possibly unmarked parents p and q, one in each. Label X_q the p-side. Neither cone contains any other parent of z. Both are pure T-subtrees as in Section 1. In particular every vertex along a path within Y_q from its root to q has unique lower ancestry, even if the global graph above that root has merges.
+
+If none of these witnesses touches a binary sink, each of X_q,Y_q is a private path: every vertex reaches E and the only available contact is z via its single parent p or q. No other exits exist except its upper tree edge. For each s in M_* (outside both paths and z), let a position u be u steps along either path from its root toward z, with total root-to-z length L=k+1-j_q. Its distance to s is
+
+    min(u+d(root,s), L-u+d(z,s)).
+
+This is exact by the two possible first exits (or via the root; using ambient distances is legitimate by concatenation and shortest first-exit paths). Equal distances of x_q,y_q to M_* therefore propagate to p,q. It follows that all p and Q have identical ordinary distances to M_* and equal heights.
+
+Ascend their T ancestors simultaneously, keeping the set of distinct ancestors. At any positive height with at least two distinct roots and equal M_* distances, Section 1 applies to each pair, so their truncated pure subtrees are pairwise disjoint and contain no non-E mark or horizontal contact. Every touched binary mark is touched by every root; for >=3 roots impossible, for two roots it is shared exactly. Sink z has every parent within the union of subtrees, since the current roots are ancestors of all its parents. Adjoining z and all touched binaries therefore leaves only the upper tree exits. Equality propagates to all upper parents exactly as in Section 2, even if some parents coincide. When the distinct roots first all coalesce to one upper parent, deleting that parent disconnects their closed region from r or b, impossible. Coalescence must eventually occur by finite ascent to r. Hence if all ordinary states fail, at least one ordinary witness touches a marked binary t.
+
+## 4. A touched binary certifies the drop state
+
+Assume all ordinary states fail, and let (x_q,y_q) be one such witness touching binary t. Try M_d=M_* union Q, omitting z.
+
+First consider an unequal-height collision with higher root x at height i and lower y. A supported x is impossible by the slack-one argument. If x=z, its at least two distinct marked cotree parents would each have to be y: at every such parent q', equal normalized codes give d(y,q')=1-(h(x)-h(y)), forcing gap one and y=q'. So x!=z. Its rising cone has no mark or horizontal contact and every rising path to a terminal must end at the sole omitted pure sink z. Since all Q marked, it reaches z through p. Every non-E cone vertex has unique lower ancestry (by the third fixed-support hypothesis), so x is the T ancestor of p at depth i. For every q' in Q, d(x,q')=k-i+2: the route via z gives the upper bound, tightness is impossible, and a one-horizontal path of slack one would have to depart horizontally from the rising cone, impossible. Equal normalized code to lower y with gap a now gives
+
+    d(y,q')=k-i+2-a >= k-i+a.
+
+Thus a=1 and y reaches every q' in Q tightly from height i-1.
+
+Next consider a minimum-height equal collision in the drop state. It cannot involve z itself: equal distances of one to z's >=2 marked lower parents would require another vertex at height k+1 with >=2 lower parents. Such a vertex outside E would be fixed-supported and cannot lie in a collision cone by Section 1; inside E it would be another pure sink in B, hence marked. So both roots outside E. By Sections 1-2, they must touch z or ascend to a lower collision/cutvertex. Only p is unmarked among z's parents, so exactly one root x touches it, via p; the other y does not. Again x is the T ancestor of p at depth i, and for each q' in Q, d(x,q')=k-i+2. The equal shortest distance from y to q' has either one descending step or two horizontal steps. Two horizontals are impossible because the first departs from y's rising cone. If the descending step is noninitial at a non-E vertex, unique lower ancestry forces immediate backtracking. If it departs from a touched binary sink, it lands at the other parent in x's truncated cone and the remaining rising suffix cannot reach marked q' outside E. It cannot depart from z, which y does not touch. Thus the first edge descends from y to its unique T-parent a, and the remaining rising suffix reaches q'. This holds for every q' in Q: a at height i-1 reaches all Q tightly.
+
+Both types of putative drop collision therefore yield a vertex at height i-1 reaching every Q (y in the unequal case, parent of y in the equal case). For each ordinary witness at height j_q', that vertex cannot be at height >=j_q': reaching q' tightly at such a height would put it on the pure T suffix from y_q' to q', so its non-E rising cone would remain within Y_q'. But Y_q' contains no other Q, contrary to |Q|>=2. Therefore i<=j_q' for every ordinary witness.
+
+Apply this to the witness touching binary t. Root x is the T ancestor of x_q (both are ancestors of p, i<=j_q). Thus x reaches t through the t-parent in X_q. In the unequal case this gives marked tight support, contradiction. In the equal case y must also reach t tightly. It cannot do so through the t-parent in X_q, which is already reached by x and lies outside E (disjoint truncated cones). Through the other t-parent in Y_q, unique lower ancestry within Y_q and h(y)=i<=j_q force the rising path to pass y_q. Then y reaches q, a marked vertex outside E in the drop state, contradicting Section 1. Thus the drop state cannot have an unequal collision or any minimum-height equal collision. It is a DRS. QED.
+
+Each ordinary or drop state is realized by literal endpoint choices at the cotree edges of z; binary sink marks use their single cotree edge. Since the E sink edges are distinct and disjoint from H0 edges, the total size is at most c(G)+2. Shared parents only reduce the count.
+
+## Construction and strict scope
+
+One convenient way to obtain M0: fill cyclic or gate-anchored H0 components; in each remaining tree component choose a hole with a horizontal neighbor, or a vertex with no outgoing vertical H0 edge that is fixed-supported by its remaining rising descendants. This guarantees the relaxed parent condition at all non-E upper vertices; check fixed support of each omitted multi-parent vertex by reverse BFS-layer reachability from marked or shielded vertices. In particular if every free H0 tree component contains a horizontal edge, all fixed hypotheses are automatic. More generally the exact choices may be sought by the local parent-cover CSP with support checks.
+
+Two strict examples against the preceding horizontal-shield/protected-sink local CSP on the full cotree graph:
+
+1. Binary residual, nonterminal graph on 0..12, edges 01,02,06,12,13,1-10,23,34,39,45,4-12,56,57,78,89,10-11,11-12. Root 0, gate 6, T parents {1:0,2:0,3:2,4:5,5:6,6:0,7:5,8:9,9:3,10:1,11:10,12:11}. Set E={8,12}, M0={0,2,3,4,6}. H0 admits these marks with hole 1, all fixed hypotheses pass. Mark binary 8,12 to obtain {0,2,3,4,6,8,12}, c+2. Full-graph simple protected-sink CSP has no solution. Vertex 3 is a nonterminal merge. 
+2. Higher exception and nonterminal merges: graph on 0..10 with edges 01,09,12,14,19,23,34,36,3-10,45,56,5-10,67,78,89. Root 3, gate 0, T parents {0:1,1:4,2:3,4:3,5:4,6:3,7:6,8:7,9:1,10:3}. E={5}, p=4, Q={6,10}; M0={0,2,3,8,9}. H0 hole 1. Both ordinary states and drop work, whereas full-graph simple protected-sink CSP has no solution. The two examples show new nonterminal scope, not failure of unrestricted literal rounding.
+
+The checker sims/hybrid_terminal57.py checks component-maximal fixed markings, reverse support, actual normalized distances of all ordinary and drop states, and counts eligible cases. Preliminary local atlas through order six: 9,723 fixed choices, 9,453 eligible (6,937 binary-only, 2,516 higher exception). Seeded 5,000 attempts: 17,215 choices, 13,733 eligible (10,405 binary-only, 3,328 higher; 1,888 with binary E sinks present in the higher-exception class (not necessarily contacted by an ordinary witness) and 2,661 nonterminal instances of that class). All succeeded. In these samples no higher exception required drop exclusively; Section 4 is analytic, not supported by a nonvacuous drop-only regression. A separate 50,000-attempt pure-terminal generator yielded 10,835 valid graphs and 138,026 gate choices, also no drop-only case. This does not prove that drop is unnecessary. Full atlas and larger seeded replay requested through push-only CI.
+
+The unrestricted case of several mutually interacting unsupported higher-degree pure sinks or unsupported nonterminal merges remains open. Independent review and external priority not cleared. No original solution count change.

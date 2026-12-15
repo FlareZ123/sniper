@@ -1,0 +1,52 @@
+# A stronger cross-spine valuation bound for positive dense caterpillars
+
+**Status: proved analytically; Lean-checked core inequalities; exact transfer regression pending hosted CI.** This is a partial theorem for the fourth principal specialization, not a reconstruction theorem.
+
+## Statement
+
+Let a caterpillar have (s\geq 6) non-leaf spine vertices, with at least two leaves attached to every spine vertex. In
+\[
+F_4(q)=[t^4]Z_T(1,q,q^2,q^3,0,\ldots;t),
+\]
+every nonzero coefficient ([q^d]F_4(q)) has
+\[
+d\geq s+\lfloor s/2\rfloor+1.
+\]
+Equivalently, every proper vertex-colouring using all four colours (0,1,2,3) has total colour weight at least this bound. This strengthens the earlier universal (s+3) bound in the dense-leaf regime. For (s=6), it gives (d\geq10), agreeing with the exact transfer-DP valuation 10 for leaf vector ((2,2,2,2,2,2)).
+
+## Proof
+
+Write the spine colours as (c_1,\ldots,c_s\in\{0,1,2,3\}), and let (y_{ij}\in\{0,1,2,3\}) be the colours on the (L_i\geq2) leaves attached at spine position (i). Properness gives (y_{ij}\ne c_i), and adjacent spine colours differ.
+
+Put
+\[
+e(a)=\begin{cases}0&a=0,1,\\a-1&a=2,3,\end{cases}
+\qquad
+w(a)=\begin{cases}0&a=1,\\1&a=0,2,\\2&a=3.\end{cases}
+\]
+For each block consisting of its spine vertex and its leaves, we have
+\[
+1+w(c_i)+\sum_j e(y_{ij})\leq c_i+\sum_j y_{ij}. \tag{1}
+\]
+If (c_i=0), every leaf colour is positive, so
+\(\sum_j y_{ij}=L_i+\sum_j e(y_{ij})\), and (L_i\geq2) proves (1). If (c_i=1,2,3), then (1+w(c_i)=c_i) and (e(y)\leq y), which proves (1).
+
+Let (m=|\{i:c_i\ne1\}|). We have \(\sum_iw(c_i)\geq m\), with a strict extra unit if some spine colour is 3. If no spine colour is 3, surjectivity forces a leaf of colour 3; its excess is (e(3)=2). Thus in either case
+\[
+\sum_iw(c_i)+\sum_{i,j}e(y_{ij})\geq m+1. \tag{2}
+\]
+Summing (1) and applying (2), the total colour weight is at least (s+m+1).
+
+Finally, the spine is a path and adjacent spine colours differ. Hence colour 1 occurs at no two adjacent positions, so it occupies at most \(\lceil s/2\rceil\) positions. Therefore (m\geq\lfloor s/2\rfloor), proving the claim.
+
+The proof uses only the existence of colour 3 from surjectivity; it does not need a separate count of colour 2. It also does not assume the leaf colours are distinct or that the leaves are distinguishable beyond their vertex positions.
+
+## Formal and computational evidence
+
+- `CrossSpineLowerBound6.lean` proves, with Lean's kernel and no extra axioms, the path packing inequality (m\geq\lfloor s/2\rfloor), the spine-cost/excess inequalities, and the per-block inequality (1).
+- `cross_spine_density_bound_agent6.cpp` reuses the exact transfer DP already checked against direct (4^n) colouring enumeration. It enumerates every reversal-canonical positive leaf vector through total order 22 and now rejects any dense case (s\geq6, L_i\geq2) whose computed valuation violates the stronger bound. This finite regression is supporting evidence, not the proof.
+- The previous exact DP regression remains: 14,466 canonical positive-leaf caterpillars of orders 6–22; direct colouring oracle on nine small instances; the six-spine valuations 9 for all ones and 10 for all twos; and the leading-two-coefficient collision at order 75.
+
+## Scope and next obligations
+
+This result improves the valuation lower bound but does not yet separate all different spine lengths: two different spines may both have valuations above their respective lower bounds, and the bound is only a necessary condition. The zero-bearing families and unbounded cross-spine reconstruction remain open. Next, determine whether the block-cost argument can be iterated using the number and spacing of leaf-count-one positions, and derive a second independent low-degree statistic that controls the remaining excess. Do not infer a full reconstruction result or change the original solution count.

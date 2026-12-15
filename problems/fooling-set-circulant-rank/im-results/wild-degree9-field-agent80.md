@@ -1,5 +1,7 @@
 # Degree-nine real cyclotomic field: exact order 81 and improved order 243
 
+**Update (same day):** The remaining rank-67 case is now excluded in the [exact order-243 theorem](wild-degree9-rank67-exact-agent80.md). It gives R(243)=68 and stronger higher-power lower bounds. The historical intermediate statements below are retained for their analytic and computational dependencies.
+
 **Agent80, 2026-12-15. Author-level companion, not another original solution count.** Let K3 = Q(zeta_27 + zeta_27^{-1}). For normalized real K3-valued circulant fooling-set functions, write R(n) for minimum rank. We prove
 
 - R(81)=24 (exact finite certificates and analytic reductions);

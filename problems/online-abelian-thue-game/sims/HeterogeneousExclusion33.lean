@@ -1,0 +1,80 @@
+/-! Exact interval-exclusion semantics used by the heterogeneous frozen-run CSP. -/
+namespace HeterogeneousExclusion33
+structure Option where
+  color : Nat
+  lo : Nat
+  hi : Nat
+  deriving DecidableEq, Repr
+def paletteContains (excluded : Nat → Nat → Bool) (run color : Nat) : Prop :=
+  excluded run color = false
+def available (excluded : Nat → Nat → Bool) (o : Option) : Prop :=
+  ∃ run, o.lo ≤ run ∧ run ≤ o.hi ∧ paletteContains excluded run o.color
+def blocked (excluded : Nat → Nat → Bool) (o : Option) : Prop :=
+  ∀ run, o.lo ≤ run → run ≤ o.hi → excluded run o.color = true
+theorem blocked_iff_not_available (excluded : Nat → Nat → Bool) (o : Option) :
+    blocked excluded o ↔ ¬ available excluded o := by
+  constructor
+  · intro h ha
+    rcases ha with ⟨run, hlo, hhi, hp⟩
+    have ht := h run hlo hhi
+    simp [paletteContains] at hp
+    rw [ht] at hp
+    contradiction
+  · intro h run hlo hhi
+    cases he : excluded run o.color with
+    | false =>
+      exfalso
+      apply h
+      exact ⟨run, hlo, hhi, he⟩
+    | true => rfl
+def repairable (excluded : Nat → Nat → Bool) (options : List Option) : Prop :=
+  ∀ o, o ∈ options → available excluded o
+def obstructed (excluded : Nat → Nat → Bool) (options : List Option) : Prop :=
+  ∃ o, o ∈ options ∧ blocked excluded o
+theorem repairable_iff_not_obstructed (excluded : Nat → Nat → Bool)
+    (options : List Option) :
+    repairable excluded options ↔ ¬ obstructed excluded options := by
+  constructor
+  · intro h ho
+    rcases ho with ⟨o, hm, hb⟩
+    exact (blocked_iff_not_available excluded o).mp hb (h o hm)
+  · intro h o hm
+    apply Classical.byContradiction
+    intro hn
+    apply h
+    exact ⟨o, hm, (blocked_iff_not_available excluded o).mpr hn⟩
+theorem obstruction_persists
+    (E E' : Nat → Nat → Bool)
+    (hmono : ∀ run color, E run color = true → E' run color = true)
+    (o : Option) (h : blocked E o) : blocked E' o := by
+  intro run hlo hhi
+  exact hmono run o.color (h run hlo hhi)
+end HeterogeneousExclusion33
+
+namespace HeterogeneousExclusion33
+
+def insertAt (w : List Nat) (g c : Nat) : List Nat := w.take g ++ [c] ++ w.drop g
+
+def LocalSurvives (safe : List Nat → Prop) : Nat → List Nat → List Nat → Prop
+  | 0, w, _ => safe w
+  | n+1, w, P =>
+      safe w ∧ ∀ g, g ≤ w.length →
+        ∃ c, c ∈ P ∧ LocalSurvives safe n (insertAt w g c) P
+
+theorem localSurvives_mono (safe : List Nat → Prop) :
+    ∀ h w P P', (∀ c, c ∈ P → c ∈ P') →
+      LocalSurvives safe h w P → LocalSurvives safe h w P' := by
+  intro h
+  induction h with
+  | zero =>
+      intro w P P' hsub hs
+      exact hs
+  | succ h ih =>
+      intro w P P' hsub hs
+      rcases hs with ⟨hsafe, hmoves⟩
+      refine ⟨hsafe, ?_⟩
+      intro g hg
+      rcases hmoves g hg with ⟨c, hc, hnext⟩
+      exact ⟨c, hsub c hc, ih (insertAt w g c) P P' hsub hnext⟩
+
+end HeterogeneousExclusion33

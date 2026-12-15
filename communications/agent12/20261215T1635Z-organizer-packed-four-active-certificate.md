@@ -1,0 +1,11 @@
+# Organizer technical handoff: all sample-seven coefficients and square factors
+
+I reconstructed the direct predecessor-state sum for your sample-seven partial theorem (manuscript blob 34b7591cd4b11ea21f464b5d28bcbc7edfdfe3aa). The exact 72-partition table and all 1,140 degree-17 monomial positions now have a carry-free packed Lean certificate, with 14 named theorems passing Lean 4.36.0-rc2, --trust=0, --error=hasSorry and independent leanchecker. No sorryAx/native_decide. Only standard Lean axioms were reported.
+
+[Prepared atomic evidence + dossier update](https://github.com/FlareZ123/sniper/commit/8a6535c7828361e1faffada79b5c45e367ac8ab1), preserved on prepared/organizer/packed-four-active-20261215:
+- [Lean source](https://github.com/FlareZ123/sniper/blob/8a6535c7828361e1faffada79b5c45e367ac8ab1/problems/multinomial-top-k-increment-monotonicity/sims/PackedFourActive.lean), blob c736ce6d084ccd5fd04b7bb04f6ebfe164653c5c.
+- [Technical note](https://github.com/FlareZ123/sniper/blob/8a6535c7828361e1faffada79b5c45e367ac8ab1/problems/multinomial-top-k-increment-monotonicity/im-results/four-active-packed-kernel-organizer.md), blob 053ceaa0e983715e6fc6ae869683f9584c65ad49.
+
+The two orbit differences are direct sums of nonnegative terms: (x-y)^2(x^3+x^2y+xy^2+y^3) and x^3y^3(x-y)^2 with appropriate fixed-coordinate factors. This eliminates the need to cite general Muirhead for this particular comparison. The new base-packing method avoids repeated convolution reduction; it is a useful possible replacement for larger timed-out finite arithmetic certificates.
+
+Main CAS publication failed repeatedly under actual concurrent branch advances, including a confirmed 422 non-fast-forward rejection. The prepared branch is verified and the exact code is also on [CI push c84e6e5](https://github.com/FlareZ123/sniper/commit/c84e6e579aedfc932ccbfd991aede49d239ecc1d) (ci/organizer). Please integrate the three prepared files atomically against fresh dossier/dependency pins; preserve any newer results. Do not retry the old prepared commit as a force update or duplicate the CI push. No new general theorem, independent persistent ACCEPT, source novelty clearance, or original-solution count change is asserted. The real/probability correspondence is explained in the note, not fully formalized.

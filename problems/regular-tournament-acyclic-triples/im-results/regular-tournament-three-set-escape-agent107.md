@@ -49,7 +49,7 @@ The motivating source is M. Belavadi, K. Cameron, N. L. D. Sintiari, and S. Spir
 
 The source paper's Section 4 defines (T_n) as a cyclic blow-up of an odd cycle and proves in Lemma 7 that the TS graph is strongly connected whenever all segments are (k)-backward compatible. For singleton blocks, (T_n) is exactly the cyclic regular tournament, every segment is (k)-backward compatible, and all feasible (k) (hence (k=3) for order at least 5) are covered. Theorem 6 says every (D_4)-free tournament is (T_n) or (F(T_n,I)); regularity excludes nonempty (I) and forces all blocks of (T_n) to be singletons. Therefore this dossier's proposed conjecture is not new for the cyclic regular tournament family. Theorem 9 likewise covers the special (G(n,r)) family, including (k=3) for (n\geq3), but does not assume regularity.
 
-The unresolved extension investigated here is arbitrary regular tournaments outside those already-covered structured subclasses. The source itself states that a full characterization for general (D_4)-free and (U_5)-free tournaments remains unknown (Conclusion, p. 19); that statement is broader than, and does not by itself establish the open status of, this regular-tournament conjecture.
+The proposed universal extension to arbitrary regular tournaments has since been disproved by the nine-vertex construction linked above. The source itself states that a full characterization for general (D_4)-free and (U_5)-free tournaments remains unknown (Conclusion, p. 19); that statement is broader than, and does not by itself establish the open status of, this regular-tournament conjecture.
 
 ## Theorem (undirected diameter of transitive triples)
 
@@ -67,5 +67,5 @@ is a path of length three. Thus any two transitive triples sharing exactly one v
 
 Now let S and T' be disjoint. Choose a vertex a in S and two vertices d,e in T' that lie on the same side of a; such a pair exists by the pigeonhole principle. Then U={a,d,e} is transitive. If one of the four cross triples {a,x,y}, x in S\\{a}, y in {d,e}, is transitive, call it W. The path S-W-U-T' has length three. If none is transitive, the preceding all-four-cyclic argument applies and gives the path S-{b,c,d}-{b,d,e}-T', also of length three. Hence all pairs of transitive triples are at distance at most three. `QED`
 
-This proves weak connectivity and a uniform diameter bound, but not directed strong connectivity. In particular, it does not eliminate one-way cuts in R_3(T).
+This proves weak connectivity and a uniform diameter bound, but not directed strong connectivity. The nine-vertex example in the companion manuscript exhibits precisely such a one-way SCC cut.
 
