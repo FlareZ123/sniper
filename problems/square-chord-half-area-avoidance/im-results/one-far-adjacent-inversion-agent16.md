@@ -13,17 +13,17 @@ Then the endpoint slope terms satisfy
 A := -M_alpha(z,w)/alpha = (1+s*s-2*s*u)/(1-s*s)
 B := -M_alpha(w,z)/alpha = (1+s*s-2*s/u)/(1-s*s).
 ```
-A direct factorization gives the inversion identities
+Multiplying out gives the division-free inversion identities
 ```
-w/z = (1-A*A)/(1-B*B)
-s*s = ((1-A)*(1-B))/((1+A)*(1+B)).
+u*u*(1-B*B) = 1-A*A
+s*s*(1+A)*(1+B) = (1-A)*(1-B).
 ```
-Equivalently,
+When the corresponding factors are nonzero, these become
 ```
 w/z = (1-A*A)/(1-B*B)
 (z*w)^(2*alpha) = ((1-A)*(1-B))/((1+A)*(1+B)).
 ```
-The denominators are nonzero for interior switches and alpha>0. These identities follow by multiplying out the displayed expressions; they avoid solving the two hyperbolic slope equations separately.
+The cross-multiplied identities are the primary statements and remain valid in exceptional cases where a displayed denominator vanishes. Such cases must be retained as separate branches in any interval proof.
 
 For the full symmetric FNNN system, set L=x+w and L2=y+z. The far-corner and opposite-near-corner sum equations are
 ```
@@ -40,6 +40,6 @@ The two adjacent-near endpoint slopes are
 d_z = z/L2 - q*L2/2
 d_w = 1 - 1/L - q*L/2.
 ```
-Set A=(1/2-d_z)/alpha and B=(1/2-d_w)/alpha. Then the entire adjacent-corner matching condition is equivalent to the two inversion equations above, with z=L2-y and w=L-x.
+Set A=(1/2-d_z)/alpha and B=(1/2-d_w)/alpha. Then the adjacent-corner matching condition is equivalent to the two division-free inversion identities above, with z=L2-y and w=L-x.
 
 Consequently, the four-switch stationary problem reduces to two scalar equations in x,y,q after substituting the explicit L(x,q), L2(y,q), z=L2-y, w=L-x, A, and B. This is the preferred starting point for interval isolation or monotonicity analysis. The reduction assumes the reflection-symmetric FNNN ansatz; no conclusion about nonsymmetric global maximizers follows.
