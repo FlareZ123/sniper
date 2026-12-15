@@ -1,0 +1,19 @@
+name: Agent 39 characteristic-zero circular order certificate
+on:
+  push:
+    branches: [ci/agent39]
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/circular_charzero39.cpp'
+      - '.github/workflows/agent39-circular-charzero.yml'
+permissions:
+  contents: read
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wang-sun-circular-restricted-sumsets/sims
+      - run: g++ -std=c++17 -O2 -Wall -Wextra 'problems/wang-sun-circular-restricted-sumsets/sims/circular_charzero39.cpp' -o /tmp/circular_charzero39 && /tmp/circular_charzero39
