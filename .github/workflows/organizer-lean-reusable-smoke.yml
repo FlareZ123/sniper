@@ -1,0 +1,38 @@
+name: Organizer reusable Lean audit smoke
+on:
+  push:
+    branches: [ci/organizer]
+    paths:
+      - '.github/workflows/organizer-lean-reusable-smoke.yml'
+      - '.github/workflows/lean-replay.yml'
+      - 'scripts/test_lean_reusable_workflow.py'
+permissions:
+  contents: read
+jobs:
+  interface:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /scripts/ci_push_scope.py
+            /scripts/test_lean_reusable_workflow.py
+            /.github/workflows/lean-replay.yml
+          sparse-checkout-cone-mode: false
+      - run: python3 -m pip install PyYAML==6.0.2
+      - run: python3 scripts/test_lean_reusable_workflow.py -v
+  strict-audit:
+    needs: interface
+    uses: ./.github/workflows/lean-replay.yml
+    with:
+      source: problems/projective-ccz-equivalence/sims/ProjectiveCCZ52.lean
+      audit_revision: '88b75e66aeeb748e42d530622a89d7619d6784e6'
+      audit_blob: '0ad5b49055801ab1c126afe462053328d2703c50'
+      audit_declarations: ProjectiveCCZ52.notAffine
+      audit_allow_axioms: propext,Quot.sound
+      audit_kernel_replay: true
+      audit_expected_statements: >-
+        {"ProjectiveCCZ52.notAffine":"let f : Fin 7 → Fin 7 := fun x => match x.val with\n  | 0 => 0 | 1 => 1 | 2 => 4 | 3 => 5 | 4 => 6 | 5 => 2 | _ => 4\nlet h : Fin 7 → Fin 7 := fun x => match x.val with\n  | 0 => 0 | 1 => 1 | 2 => 3 | 3 => 6 | 4 => 2 | 5 => 2 | _ => 4\n¬ ∃ a b c d e k : Fin 7,\n  (∀ x : Fin 7, h (a*x + b*f x + e) = c*x + d*f x + k) ∧\n  (∀ u : Fin 7, ∃ x : Fin 7, a*x + b*f x + e = u)"}
+      artifact_label: reusable-ccz-smoke
