@@ -238,7 +238,7 @@ theorem zero_cost_four_cycles_independent
   apply private_edge_cycles_independent
     (cycles := fun i => fourCycle (a i) (b i) (u i) (v i))
     (privateEdge := fun i => PortGraphEdge.marked (a i) (b i))
-    (I := I) hI heven
+    (I := I) (hI := hI) (heven := heven)
   · intro i
     simp [fourCycle]
   · exact four_cycle_has_private_marked_edge a b u v hpair
