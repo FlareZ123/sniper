@@ -108,7 +108,7 @@ inline bool gate(const Case& z,State& s,const std::vector<I>& costs,
   int removed=0,forced=0;
   for(int d=0;d<(int)g.size();++d)for(auto o:g[d]){
     int m=encrow(o.id)^bm[d];
-    if(plus(o.cost,ans.outside[d][m],cap)!=inf)continue;
+    if(syn35::plus(o.cost,ans.outside[d][m],cap)!=inf)continue;
     if(o.id>=0){if(s.live[o.id]){s.live[o.id]=false;++removed;}}
     else if(s.h[ds[d]]==1){s.forceHigh(ds[d]);++forced;}
     else if(s.h[ds[d]]==0)return false; // sole omission option
