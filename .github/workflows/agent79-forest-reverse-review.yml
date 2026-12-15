@@ -8,7 +8,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - name: Select Lean 4.36.0-rc2
@@ -26,3 +26,9 @@ jobs:
           lean --error=hasSorry problems/forest-quiver-zeta-residues/sims/ForestReverseGeneral79.lean
       - name: Independently check primitive-lift norms and prefix identities
         run: python3 problems/forest-quiver-zeta-residues/sims/verify_reverse_norm79.py
+      - name: Install exact arithmetic dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgmp-dev
+      - name: Close the previously untested adjacent short-arm masses
+        run: bash problems/forest-quiver-zeta-residues/sims/verify_adjacent_gaps79.sh
