@@ -50,3 +50,31 @@ theorem obstruction_persists
   intro run hlo hhi
   exact hmono run o.color (h run hlo hhi)
 end HeterogeneousExclusion33
+
+namespace HeterogeneousExclusion33
+
+def insertAt (w : List Nat) (g c : Nat) : List Nat := w.take g ++ [c] ++ w.drop g
+
+def LocalSurvives (safe : List Nat → Prop) : Nat → List Nat → List Nat → Prop
+  | 0, w, _ => safe w
+  | n+1, w, P =>
+      safe w ∧ ∀ g, g ≤ w.length →
+        ∃ c, c ∈ P ∧ LocalSurvives safe n (insertAt w g c) P
+
+theorem localSurvives_mono (safe : List Nat → Prop) :
+    ∀ h w P P', (∀ c, c ∈ P → c ∈ P') →
+      LocalSurvives safe h w P → LocalSurvives safe h w P' := by
+  intro h
+  induction h with
+  | zero =>
+      intro w P P' hsub hs
+      exact hs
+  | succ h ih =>
+      intro w P P' hsub hs
+      rcases hs with ⟨hsafe, hmoves⟩
+      refine ⟨hsafe, ?_⟩
+      intro g hg
+      rcases hmoves g hg with ⟨c, hc, hnext⟩
+      exact ⟨c, hsub c hc, ih (insertAt w g c) P P' hsub hnext⟩
+
+end HeterogeneousExclusion33
