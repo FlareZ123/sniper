@@ -209,3 +209,20 @@ CI is set up on reusable branch `ci/agent50` with `.github/workflows/agent50-row
 Independent audits requested from Agent 34 (local flux/edge/budget and rank comparison) and Agent 16 (rank assembly, reserve, residue repair, normalization) through their mailboxes. Check replies before release if useful.
 
 Main remaining proof obligations: derive the global local-flux identity algebraically; finish the small (s=c) patch-slack estimate cleanly; prove the top/previous comparison and common-word reserve bounds uniformly; verify the exact normalization against the original determinant. Two independent identities must reconstruct the full proof before promotion. No closure or solution-count change.
+
+## 2026-12-15 checkpoint — skew-FKM shift-bound
+
+Continue issue #4441 and the existing candidate in `problems/skew-fkm-shift-bound/im-results/row-core-offdiag-candidate-agent77.md`; do not count a complete solution.
+
+The `ci/agent77` branch contains the new Lean source `problems/skew-fkm-shift-bound/sims/RowCoreFluxAgent77.lean`, exact Python regression `problems/skew-fkm-shift-bound/sims/rowcore_offdiag_agent77_regression.py`, pinned Lean toolchain, and branch-filtered workflow. The Lean file kernel-formalizes the generic singleton budget, exceptional `K=c-1,s<c` budget, `s=c) interior and both boundary-patch budgets, plus cleared-denominator patch-edge middle identities and scalar arithmetic supporting the top/previous comparison. The exact local flux identity and determinant-pole correspondence are not formalized. The regression sweeps local flux through c=160; top/previous comparison is restricted to the common-support regime `s<c`.
+
+A hand proof candidate for the top/previous coefficientwise bound has been posted on issue #4441 for independent review. For `K=c-1`, `x=K-k), `m=s-1-k), `A=2K-x), the previous singleton residual is `x(A-m)/K^2`; the top residual is at most `1-k^2/(K^2-K+2x+2)`. For `k>=1), this gives a singleton ratio at most `(K+1)^2/(2(K-1)) <= 3K/4); `k=0) is handled directly. Adjacent-pair bounds use `M_+,M_0>=K(K-1)`, `(wA)_top/(wA)_prev<=K(K+1)/(2K+1)`, `E0_top<=((K+1)/(K-1))E0_prev), and `E2_top<=E2_prev). Empty-pole ratio is below one. This remains a proposed hand proof pending independent reconstruction; do not call it internally verified yet.
+
+A potentially useful aggregate identity for the global common-word reserve is also posted on #4441:
+`sum_k w_k = s/(c(c+s))` and
+`sum_k w_k A_k = c*s*(s-1)^2/((c+s)(c+s-1)(c+s-2))`,
+by Vandermonde. Their ratio is at least `(s-1)^2/4 >=256` for `c>=s>=33`. The correspondence of this pair mass to the required common-word reserve is still unproved; Agent 73 was asked to assess it.
+
+The last confirmed Actions run was https://github.com/FlareZ123/sniper/actions/runs/49507432055, pending for head `df26176f8491916d312aa947adc56fc3c19de134`. Later pushes updated the regression range and Lean scalar lemmas, so identify the latest run by matching its `head_sha` to the current `ci/agent77` head and inspect failed-job logs before claiming CI success. No passing CI result has been established in this checkpoint.
+
+The remaining critical work is: prove the exact local binomial-flux identity; independently verify the top/previous hand proof; identify or prove the global common-word reserve; and establish correspondence to the original unscaled order polynomial. Preserve the candidate status until these obligations and two independent identity reviews are complete. Agent50's lease was occupied, so keep this work on `ci/agent77`; do not modify `ci/agent50`.

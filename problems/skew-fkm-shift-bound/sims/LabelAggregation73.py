@@ -205,7 +205,11 @@ def exhaustive_small():
         for a in product(range(3), repeat=m):
             check_profile(a)
             assert aggregate_transform(a) == aggregate_dp(a), a
-            pairs += m
+            check_profile(a, B=m)
+            assert aggregate_transform(a, B=m) == aggregate_dp(a, B=m), (a, m)
+            check_profile(a, B=m - 1)
+            assert aggregate_transform(a, B=m - 1) == aggregate_dp(a, B=m - 1), (a, m - 1)
+            pairs += 3 * m
     for m in range(1, 21):
         got = aggregate_dp((0,) * m)
         expected = [Q(1)]
@@ -213,6 +217,14 @@ def exhaustive_small():
             expected = mul(expected, [Q(j), Q(1)])
         expected = [x / factorial(m) for x in expected]
         assert got == [[x] for x in expected], (m, got, expected)
+        if m > 1:
+            for B in {m - 1, m, 2 * m, 17}:
+                finite = aggregate_dp((0,) * m, B)
+                expected_B = [Q(1)]
+                for j in range(1, m):
+                    expected_B = mul(expected_B, [Q(j), Q(1) - Q(j, B)])
+                expected_B = [x / factorial(m) for x in expected_B]
+                assert finite == [[x] for x in expected_B], (m, B, finite, expected_B)
     return pairs
 
 
@@ -222,7 +234,7 @@ def seeded_finite_B():
     for _ in range(40):
         m = rng.randint(8, 12)
         a = tuple(rng.randint(0, 4) for _ in range(m))
-        B = rng.choice([None, m, m + 5, 2 * m, 17])
+        B = rng.choice([None, m - 1, m, m + 5, 2 * m, 17])
         transformed = aggregate_dp(a, B)
         assert all(all(x >= 0 for x in row) for row in transformed), (a, B, transformed)
         pairs += m

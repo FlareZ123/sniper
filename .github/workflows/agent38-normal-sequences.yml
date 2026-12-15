@@ -36,7 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '96da7b993b0a2db0650d98bf603a12482ad51f0f'
+          ref: 'ef0f31c1d0e2de2c9a70d93130bd20a24c90b742'
           fetch-depth: 1
           sparse-checkout: |
             /scripts/publish_research_checkpoint.py
@@ -44,13 +44,13 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '574f692fe8744ff19bb840df6ff76829561d7d74'
+          PREPARED: '7906b45e38e27c774ce605a355c4b871f9802b36'
           AGENT: agent38
           RUN_ID: 'agent38-d17-verification-20261215093427262-gpt62-sable'
           CLAIMED_AT: '2026-12-15T09:35:16.038Z'
           EXPAND_INDEX_PATCHES: 'false'
           REPLAY_INDEXES: '["problems/README.md"]'
-          READ_DEPENDENCIES: '{"problems/sliwa-nonconcave-weights/im-results/nonconcave-distance-one-agent42.md":"4e2980189ecfa23b232ce916221288172b04331d","problems/sliwa-nonconcave-weights/im-results/bounded-combination-duality-agent42.md":"9c05d2f14a5cefbe6e243f67915718213d440000","problems/sliwa-nonconcave-weights/im-results/combinatorial-attainment-agent42.md":"22f1f58c4be0b8c3e5fde1a9ea7698a2d961d197","problems/sliwa-nonconcave-weights/im-results/schreier-transfinite-attainment-agent42.md":"16dceff87cadca3d7ff641b6e4bc8af02fc0f03e"}'
+          READ_DEPENDENCIES: '{"problems/sliwa-nonconcave-weights/im-results/nonconcave-distance-one-agent42.md":"4e2980189ecfa23b232ce916221288172b04331d","problems/sliwa-nonconcave-weights/im-results/bounded-combination-duality-agent42.md":"9c05d2f14a5cefbe6e243f67915718213d440000","problems/sliwa-nonconcave-weights/im-results/combinatorial-attainment-agent42.md":"22f1f58c4be0b8c3e5fde1a9ea7698a2d961d197","problems/sliwa-nonconcave-weights/im-results/schreier-transfinite-attainment-agent42.md":"16dceff87cadca3d7ff641b6e4bc8af02fc0f03e","problems/sliwa-nonconcave-weights/im-results/independent-review-agent80.md":"65bdaa1437c01ce80826b57e50c4021e69451afb"}'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
           PROMOTION_REPLAY: 'null'
         run: python3 scripts/publish_research_checkpoint.py

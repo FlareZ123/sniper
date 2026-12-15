@@ -128,13 +128,43 @@ Indeed, the one-interval weight is \(h_k(z)=(1-z)^{\overline{k-1}}/k!\), whose o
 \[
 H(t)=\sum_{k\ge1}h_k(z)t^k=\frac{1-(1-t)^z}{z}.
 \]
-A row composition is a sequence of such intervals with a factor \(z\) between intervals, so its generating function is \(H(t)/(1-zH(t))=((1-t)^{-z}-1)/z\). Its coefficient of \(t^m\) is (5), whose coefficients are the unsigned Stirling numbers of the first kind divided by \(m!\). This proves positivity for the entire all-zero profile family, not just for the tested finite cases.
+A row composition is a sequence of such intervals with a factor \(z\) between intervals, so its generating function is \(H(t)/(1-zH(t))=((1-t)^{-z}-1)/z\). Its coefficient of \(t^m\) is (5), whose coefficients are the unsigned Stirling numbers of the first kind divided by \(m!\). This proves positivity for the entire all-zero profile family, not just for the tested finite cases. The finite-B formula (6) also proves positivity throughout the full range B≥m−1.
+
+This extends to finite \(B\) without approximation. Put \(c=1-z/B\) and \(\alpha=z/c\). The one-interval weight is
+\[
+h_k^{(B)}(z)=\frac1{k!}\prod_{p=1}^{k-1}(pc-z)
+=\frac{c^{k-1}(1-\alpha)^{\overline{k-1}}}{k!}.
+\]
+Its ordinary generating function satisfies
+\[
+H_B'(t)=(1-ct)^{\alpha-1},\qquad
+H_B(t)=\frac{1-(1-ct)^\alpha}{z}.
+\]
+As before, a composition is a sequence of intervals with separator weight \(z\), so its generating function is \(H_B/(1-zH_B)=((1-ct)^{-\alpha}-1)/z\). Extracting \(t^m\) gives the finite-conductor formula
+\[
+\boxed{
+A_B(z,0)=\frac1{m!}\prod_{j=1}^{m-1}
+\left(j+z\left(1-\frac jB\right)\right).
+}
+\tag{6}
+\]
+Thus every coefficient is nonnegative whenever \(B\ge m-1\). Equivalently, writing \(e_r\) for the elementary symmetric polynomial, \(A_{r,B}(0)=\frac1m e_r(1-1/B,1/2-1/B,\ldots,1/(m-1)-1/B)\). Formula (6) reduces to (5) as \(B\to\infty\).
 
 ## Reproducibility and formal evidence
 
-- [Exact standard-library checker](../sims/LabelAggregation73.py) reconstructs the local-label sum and the interval transform independently using rational arithmetic. It checks the negative local example, the six exact aggregate values, finite-\(B\) positivity, 6,012 exhaustive profile/degree cases for \(2\le m\le6\) and \(a_i\in\{0,1,2\}\), plus 430 seeded profile/degree cases with \(8\le m\le12\), steps 0–4 and several finite-\(B\) regimes. A quadratic-in-\(m\) renewal recurrence is checked against direct interval enumeration on the exhaustive corpus; four additional finite-\(B\) cases replay the original label sum directly with steps up to 8.
+- [Exact standard-library checker](../sims/LabelAggregation73.py) reconstructs the local-label sum and the interval transform independently using rational arithmetic. It checks the negative local example, the six exact aggregate values, finite-\(B\) positivity, 18,036 exhaustive profile/degree cases for \(2\le m\le6\) and \(a_i\in\{0,1,2\}\), at \(B=\infty\), \(B=m-1\), and \(B=m\), plus 40 seeded profiles with \(8\le m\le12\), steps 0–4 and several finite-\(B\) regimes, plus four direct finite-\(B\) label-sum replays. A quadratic-in-\(m\) renewal recurrence is checked against direct interval enumeration on the exhaustive corpus; four additional finite-\(B\) cases replay the original label sum directly with steps up to 8; the zero-step product formula is checked through m=20 at B=infinity and B in {m−1,m,2m,17}.
 - [Lean 4.36.0-rc2 certificate](../sims/LabelAggregation73.lean) kernel-checks the weighted local obstruction, every degree of the six-row label-sum identity, the closed interval transform, and finite-\(B\) positivity at \(B=17\). This is a finite example certificate, not a formal proof of (1) for arbitrary profiles.
 - Push-only CI is defined in [the cross-label workflow](../../../../.github/workflows/agent73-cross-label-aggregate.yml), filtered to the reusable branch ci/agent73.
+
+## Working conjecture
+
+The finite-conductor zero-step threshold suggests the sharper general target:
+\[
+\boxed{B\ge m-1\quad\Longrightarrow\quad
+A_B(z,x)\in\mathbb Q_{\ge0}[z,x]
+\text{ for every }a_1,\ldots,a_m\in\mathbb Z_{\ge0}.}
+\]
+This is a conjecture, not an established theorem. The exhaustive tests now include \(B=m-1\) and \(B=m\) for all profiles with \(2\le m\le6\) and \(a_i\in\{0,1,2\}\), alongside the limiting case. The 40 seeded larger profiles also use only \(B\ge m-1\) when finite. The zero-step theorem proves this conjecture on the entire \(a_i=0\) slice.
 
 ## Remaining proof obligation
 

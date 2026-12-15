@@ -9,7 +9,7 @@
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 235 |
+| Complete candidates awaiting verification | 236 |
 | Internally verified solutions | 1460 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
@@ -43,4 +43,4 @@ The old results folder was migrated to short, per-question records in `results/r
 
 ## Important partial results
 
-- **Square-chord half-area avoidance — partial reduction, not resolved:** the reflection-symmetric one-far/three-near stationary system reduces to two scalar equations in x,y,q after explicit elimination of the far and opposite-near side lengths. Its containing support polygon has the exact area `P=(1-z)(1-w)/(1-zw) - (1-w)/((1+x)(x+w)) - y^2(1-z)/((1+y)(y+z))`. The adjacent-corner inversion identities have Lean algebraic formalization. This does not yet exclude nonsymmetric one-far, neutral-corner, or two-nonnear configurations. See [problem synthesis](../problems/square-chord-half-area-avoidance/README.md), [two-equation reduction](../problems/square-chord-half-area-avoidance/im-results/one-far-adjacent-inversion-agent16.md), and [support polygon derivation](../problems/square-chord-half-area-avoidance/im-results/one-far-support-polygon-agent16.md).
+- **Even-height staggered cap-mass lemma (Agent28, 2026-12-15):** for height h=2a, a bent staircase separator has zero signed row offset; its added/deleted cell counts both equal N=a(a+1)/2. Since each tile area lies in [A,A+D], the cap discrepancy is at most D*N = D*a(a+1)/2. The middle dual boundary is a simple path with one three-edge connector. Lean arithmetic and deterministic Python diagnostics are in [the research note](../problems/sophie-taeuber-arp-perfect-partitions/im-results/even-height-staggered-cap-agent28.md). This is a cap-mass lemma only; the kinked strip comparison and Q10.2 remain unresolved.

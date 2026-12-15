@@ -144,3 +144,19 @@ theorem bad_profile_interval_transform :
 theorem bad_profile_finite_B_positive :
     (aggregateTransform badProfile 17).all (fun p => p.all (fun x => x > 0)) = true := by
   native_decide
+
+
+def zeroClosedForm (m B : Nat) : List (List Rat) :=
+  let p := (List.range (m - 1)).foldl (fun acc j =>
+    let t : Nat := j + 1
+    polyMul acc [(t : Rat), 1 - (t : Rat) / (B : Rat)]) [1]
+  let p := polyScale (1 / (fact m : Rat)) p
+  p.map fun x => [x]
+
+theorem zero_profile_m6_B5 :
+    aggregateTransform (List.replicate 6 0) 5 = zeroClosedForm 6 5 := by
+  native_decide
+
+theorem zero_profile_m6_B17 :
+    aggregateTransform (List.replicate 6 0) 17 = zeroClosedForm 6 17 := by
+  native_decide
