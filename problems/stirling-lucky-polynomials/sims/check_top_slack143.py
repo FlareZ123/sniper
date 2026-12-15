@@ -113,6 +113,14 @@ def exact_slack_row(n):
     return full, cutoff_sum
 
 
+def check_terminal_coefficient_drop(max_n=10):
+    for n in range(3, max_n + 1):
+        full, _ = exact_slack_row(n)
+        catalan = comb(2 * n, n) // (n + 1)
+        assert full[n] == catalan
+        assert full[n - 1] >= catalan + 3, (n, full[n - 1], catalan)
+
+
 def check_curvature_counterexample():
     full, cutoff_sum = exact_slack_row(5)
     rho = {k: Fraction(cutoff_sum[k], full[k]) for k in range(1, 6)}
@@ -132,10 +140,12 @@ def main():
     check_ballot_counts()
     check_top_slack_formula()
     check_tail_product()
+    check_terminal_coefficient_drop()
     rho, curvature = check_curvature_counterexample()
     print("PASS: ballot cutoff counts agree with literal Catalan states through n=12")
     print("PASS: rho[n,n] = 2(n-1)/(n+2), exact integer identity for n=1..1000")
     print("PASS: exact product-form slack tail and negative-binomial domination, n=1..100")
+    print("PASS: one-B terminal coefficient bound a[n,n-1] >= Catalan(n)+3, n=3..10")
     print("PASS: exact reverse-history diagnostic refutes global concavity at n=5")
     print("rho_5:", ", ".join(f"{k}:{v}" for k, v in rho.items()))
     print("Delta^2 rho[4] =", curvature)
