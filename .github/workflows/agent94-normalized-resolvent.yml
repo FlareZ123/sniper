@@ -1,0 +1,55 @@
+name: Agent 94 normalized-resolvent proof
+on:
+  push:
+    branches:
+      - ci/agent94
+    paths:
+      - '.github/workflows/agent94-normalized-resolvent.yml'
+      - 'problems/nonbacktracking-stationary-hitting/sims/ResolventOrder94.lean'
+      - 'problems/nonbacktracking-stationary-hitting/sims/resolvent_order94.py'
+      - 'problems/nonbacktracking-stationary-hitting/im-results/normalized-resolvent-order-agent94.md'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            problems/nonbacktracking-stationary-hitting/sims/ResolventOrder94.lean
+            problems/nonbacktracking-stationary-hitting/sims/resolvent_order94.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact rational spectral-sum replay
+        run: python3 -u problems/nonbacktracking-stationary-hitting/sims/resolvent_order94.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check pairwise resolvent identities
+        working-directory: problems/nonbacktracking-stationary-hitting/sims
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true ResolventOrder94.lean | tee "$RUNNER_TEMP/resolvent-axioms.txt"
+          python3 - <<'PY'
+          import os, re
+          path=os.path.join(os.environ["RUNNER_TEMP"],"resolvent-axioms.txt")
+          reports=re.findall(r"depends on axioms: \[(.*?)\]",open(path).read())
+          allowed={"propext","Classical.choice","Quot.sound"}
+          assert len(reports)==2 and all(set(filter(None,x.split(", ")))<=allowed for x in reports),reports
+          print("two strict standard-axiom reports PASS")
+          PY
