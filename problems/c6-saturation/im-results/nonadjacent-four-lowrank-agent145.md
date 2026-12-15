@@ -54,3 +54,5 @@ Maxima refer to the relaxation, not to realized far sets in saturated graphs. Th
 With A143's |P|<=5d+3+6f and the A25 near-component census, D(G)<=1 implies d<=6 for the sole exterior P and d<=0 if a near component is also present. At rank one, |P|<=57 (sole) or <=27 (multiple), f<=4. At rank two, |P|<=75 or <=45, f<=7; figure-eight/dumbbell improve to 69 or 39. This is a finite **rank-kernel profile census**, not a scan of bounded-order saturated graphs. It restricts but does not close the low-rank cases. The profile theorem also applies to the distinct leafed no-direct fan problem whenever all far witnesses stay in P.
 
 Remaining: exploit the bad-terminal restrictions and the rank-profile classification to finish small-rank f>=2 cases; control higher-rank positive connectors. No original solution claimed.
+
+**Subsequent strengthening:** [odd-unicyclic exclusion](nonadjacent-four-rankone-agent145.md) removes every rank-one f>=3 far component in a minimum-rank residual (both sole and multiple), using a rooted-forest charge/matching bound and exhaustive short-witness extension. The rank-two bounds here remain applicable.
