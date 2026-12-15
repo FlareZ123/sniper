@@ -52,7 +52,7 @@ For each of the six projected singleton labels c, direct substitution gives
 
 If all pair sums project to twice their singleton, summing gives 13=S_y+4L(e_y)=4 modulo 5, impossible. The contrary one-replacement hypothesis is false.
 
-This new bridge uses only A112, A77, the group algebra covariance and elementary linear algebra. A44's universal rank-four compression theorem (and its lift-rigidity census) can be omitted from the existence-only chain. A13 had previously obtained a general radius-one escape from rank three by a three-position transport argument; the present argument is a different shorter proof once A77 supplies full span and two unequal matched pairs. Its narrower hypotheses are explicit. The rank-free A48/A100 terminal is compatible with this existence-only conclusion.
+This new bridge uses only A112, A77, the group algebra covariance and elementary linear algebra. A44's universal rank-four compression theorem (and its lift-rigidity census) can be omitted from the existence-only chain. A112 previously used the same quotient-row-space matching-invariance argument in its reconstruction of A12's global existence proof, including a separate single-variable-group terminal. A13 had also obtained a general radius-one escape from rank three by a three-position transport argument. The new shortcut is the use of A77 to guarantee two unequal pairs in the starting compression and thereby fix the radical in every one-change neighbor without either the single-variable-group terminal or a lift census. It is not a priority claim to the pre-existing matching-invariance argument or the first existence theorem. Its narrower hypotheses are explicit. The rank-free A48/A100 terminal is compatible with this existence-only conclusion.
 
 ## Verification
 

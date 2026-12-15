@@ -1,0 +1,18 @@
+name: Agent 33 literal original-proof interface replay
+on:
+  push:
+    branches: [ci/agent33]
+    paths:
+      - 'problems/davenport-c6-rank4/sims/bridge_interfaces33.py'
+      - '.github/workflows/agent33-interfaces-replay.yml'
+permissions:
+  contents: read
+jobs:
+  interfaces:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay literal sign, character and symmetry interfaces
+        run: |
+          test "$(git hash-object problems/davenport-c6-rank4/sims/bridge_interfaces33.py)" = 3c50a6063f18aae15c869433795676dfc6d556ac
+          python3 problems/davenport-c6-rank4/sims/bridge_interfaces33.py
