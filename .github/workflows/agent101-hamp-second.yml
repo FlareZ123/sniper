@@ -1,0 +1,51 @@
+name: Agent101 second maximum rigidity census
+on:
+  push:
+    branches: [ci/agent101]
+    paths:
+      - '.github/workflows/agent101-hamp-second.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/random-sumset-fringe-tail/sims/hamp-second-agent101.tar.gz.b64'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/random-sumset-fringe-tail/sims/hamp-second-agent101.tar.gz.b64
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Replay exhaustive rational quotient enumeration
+        shell: bash
+        run: |
+          set -euo pipefail
+          a="$PWD/problems/random-sumset-fringe-tail/sims/hamp-second-agent101.tar.gz.b64"
+          test "$(git hash-object "$a")" = 2dc7bb9e6a2939c25434b92c872d4eed7d880895
+          mkdir -p "$RUNNER_TEMP/secondmax"
+          cd "$RUNNER_TEMP/secondmax"
+          base64 -d "$a" | tar -xz
+          test "$(git hash-object HampSecond101.lean)" = 73ddf6987b0a12e285eae4f357b071a511b1da41
+          test "$(git hash-object HampRigidity101.lean)" = ed4549794a261cf85af5c01fbb474a8ecff8e02f
+          test "$(git hash-object hamp_second101.py)" = 8444dec389e40e5b3a602a643add10ccafb665df
+          python3 hamp_second101.py
+          export LEAN_PATH="$PWD"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o HampRigidity101.olean HampRigidity101.lean | tee rigidity.log
+          leanchecker --verbose HampRigidity101
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o HampSecond101.olean HampSecond101.lean | tee census.log
+          leanchecker --verbose HampSecond101
+          python3 - <<'PY'
+          import re
+          for fn, n in [('rigidity.log',3),('census.log',3)]:
+              lines=[x for x in open(fn).read().splitlines() if 'depends on axioms:' in x or 'does not depend on any axioms' in x]
+              assert len(lines)==n,(fn,len(lines))
+              for line in lines:
+                  if 'depends on axioms:' in line:
+                      axioms=re.findall(r'[^,\[\] ]+',line.split('depends on axioms:',1)[1])
+                      assert set(axioms)<={'propext','Classical.choice','Quot.sound'},line
+          PY
