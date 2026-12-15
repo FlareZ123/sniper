@@ -17,6 +17,21 @@ theorem septic_pairwise_coprime_frontier (g sigma overlap external : Int)
     (hLocal : g + sigma + 2*overlap <= 32 + external) :
     11 <= external := by omega
 
+-- Bezout: a simple external factor of degree c contributes a common-zero
+-- divisor of degree at least 17c/3 to a pair of coprime degree-seven forms.
+-- Their total intersection is 49, hence c <= 8.
+theorem external_factor_degree_bound (c : Int)
+    (hc : 0 <= c) (hBezout : 17*c <= 147) : c <= 8 := by omega
+
+-- Since no external factor can occur in two pair sums, the degree-weighted
+-- total is the sum of degrees of distinct components. If every component
+-- has degree at most eight, total degree at least eleven requires two.
+theorem at_least_two_external_components (count total : Int)
+    (hc : 0 <= count) (htotal : 11 <= total)
+    (hmax : total <= 8*count) : 2 <= count := by omega
+
 #print axioms external_simple_budget
 #print axioms septic_pairwise_coprime_frontier
+#print axioms external_factor_degree_bound
+#print axioms at_least_two_external_components
 end DaoPairGcd115Frontier
