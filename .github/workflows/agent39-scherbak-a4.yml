@@ -1,0 +1,47 @@
+name: Agent39 Scherbak linear cutoff and complete first-index-four companion
+
+on:
+  push:
+    branches:
+      - ci/agent39
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/im-results/fixed_a_sieve39.cpp'
+      - 'problems/scherbak-truncated-binomial-degeneracy/im-results/verify_fixed_a_sieve39.cpp'
+      - 'problems/scherbak-truncated-binomial-degeneracy/im-results/ScherbakFixedACert39.lean'
+      - 'problems/scherbak-truncated-binomial-degeneracy/im-results/ScherbakLinearCutoff39.lean'
+      - '.github/workflows/agent39-scherbak-a4.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and independent replay
+        run: |
+          for f in ScherbakLinearCutoff39 ScherbakFixedACert39; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$RUNNER_TEMP/$f.olean" "problems/scherbak-truncated-binomial-degeneracy/im-results/$f.lean"
+            LEAN_PATH="$RUNNER_TEMP" leanchecker --verbose "$f"
+          done
+      - name: Generate and independently verify all 299410 prime witnesses
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror 'problems/scherbak-truncated-binomial-degeneracy/im-results/fixed_a_sieve39.cpp' -o "$RUNNER_TEMP/fixed-a-sieve"
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror 'problems/scherbak-truncated-binomial-degeneracy/im-results/verify_fixed_a_sieve39.cpp' -o "$RUNNER_TEMP/fixed-a-verify"
+          "$RUNNER_TEMP/fixed-a-sieve" 4 5 383 2200 > "$RUNNER_TEMP/a4-witnesses.csv"
+          printf '%s  %s\n' 'ed1ad10d8a14be4f1c88780c49939088b04d0b935d47b8e47d73838760e66a04' "$RUNNER_TEMP/a4-witnesses.csv" | sha256sum --check
+          "$RUNNER_TEMP/fixed-a-verify" 4 5 383 2200 < "$RUNNER_TEMP/a4-witnesses.csv"
