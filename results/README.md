@@ -12,12 +12,12 @@ New conditional Awan reduction ((n=5)): in the (S_1\ne0), (r_{\rm pair}\ge1) pur
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
 > Update the dossier, result record, and any affected counts in the same commit.
 
-**1484 internally verified complete original-problem solutions**
+**1485 internally verified complete original-problem solutions**
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 234 |
-| Internally verified solutions | 1484 |
+| Complete candidates awaiting verification | 233 |
+| Internally verified solutions | 1485 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
 
