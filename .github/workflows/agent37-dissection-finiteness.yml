@@ -1,0 +1,55 @@
+name: Agent37 fixed-area dissection algebraic kernel
+on:
+  push:
+    branches: [ci/agent37]
+    paths:
+      - '.github/workflows/agent37-dissection-finiteness.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/frolov-general-dissection/DissectionFiniteness37.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /.github/actions/setup-pinned-lean/action.yml
+            /problems/frolov-general-dissection/DissectionFiniteness37.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Pin exact generic field module and check all fourteen declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          test "$(git hash-object problems/frolov-general-dissection/DissectionFiniteness37.lean)" = ed0fff4c3ea03ef49916a81e3c5a85de167f8b9a
+          cd problems/frolov-general-dissection
+          export LEAN_PATH="$PWD"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o DissectionFiniteness37.olean DissectionFiniteness37.lean 2>&1 | tee DissectionFiniteness37.log
+          leanchecker --verbose DissectionFiniteness37
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          logs = Path("DissectionFiniteness37.log").read_text()
+          seen = {}
+          for name, axioms in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", logs):
+              seen[name] = {a.strip() for a in axioms.split(',') if a.strip()}
+          for name in re.findall(r"'([^']+)' does not depend on any axioms", logs):
+              seen[name] = set()
+          expected = {f"DissectionFiniteness37.{name}" for name in (
+              "finite_det", "two_infinite", "one_infinite", "cross_trans",
+              "parallel_chain", "collinear_edge", "walk_telescope",
+              "closed_parallel_walk", "cancellation_conservation",
+              "directionChain_all", "common_direction", "sum_nonneg",
+              "sum_pos_of_member", "positive_mass_loss")}
+          assert set(seen) == expected, (expected - set(seen), set(seen) - expected)
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name, axioms in seen.items():
+              assert axioms <= allowed, (name, axioms - allowed)
+          print("STANDARD_ONLY_AXIOM_AUDIT_PASS", sorted(seen))
+          PY
+          echo AGENT37_DISSECTION_KERNEL_REPLAY_PASS
