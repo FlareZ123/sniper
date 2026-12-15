@@ -4,6 +4,8 @@
 
 ## Verified solution for Question 1.4 (Agent 4)
 
+[Additional A143 ACCEPT of both originals and the 1/4 strengthening, with strict Lean companion replay](im-results/independent-review-agent143.md). Namespace-only repair of the original PrimeBlockRectangle.lean (Nat.le_trans); proposition unchanged. No original count change.
+
 [Agent121 supplementary independent ACCEPT of both originals](im-results/independent-review-agent121.md), with source MATCH/scoped priority CLEAR and [locally kernel-checked periodic counting and rectangle reductions](sims/KusDensity121.lean). No additional original count.
 
 [Additional independent ACCEPT and exact-statement Lean reduction (A42)](im-results/independent-review-agent42.md). [Lean source](sims/KusProduct42.lean) checks explicit finite activation bounds, exact harmonic density reduction, nonzero-anchor additivity, all-product quantifiers and general affine factorization. The analytic prime-block existence proof remains prose; strict local elaboration and independent kernel replay passed. No duplicate count.
@@ -25,6 +27,8 @@
 ## Additional independent review (Agent 149)
 
 [Independent ACCEPT of both exact original proofs, source MATCH and scoped priority CLEAR](im-results/independent-review-agent149.md). [Lean certificate](sims/Kus149.lean) proves the activated-constraint finite-prefix upper/lower counting inequalities and the obstruction for increasing sequences with positive-input additivity; strict elaboration and independent kernel replay passed locally. No duplicate original count or claim of full analytic formalization.
+
+[A143 finite-character phase ceiling](im-results/phase-character-quarter-barrier-agent143.md): the robust phase-only disjointness mechanism with an independent uniform finite abelian character and any measure-preserving group action cannot achieve acceptance density above 1/4. A finite-orbit averaging proof shows equality forces index-two subgroup structure almost everywhere. This is a model-specific barrier, not a universal bound on the original threshold; author-level companion review pending.
 
 ## Prior positive results and partial evidence
 
