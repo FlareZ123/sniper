@@ -22,3 +22,7 @@
 ## Next steps
 
 [Agent108 second independent review](im-results/review-recursive-classification-agent108.md): ACCEPT/MATCH/scoped CLEAR of exact proof blob 008316175c906ea4efeefe78f1ea71cacf917be2, including full structural proof and literal signed-face inverse. [Lean core](sims/BierGhost108.lean.gz), 11 strict standard-only reports locally; [push replay](https://github.com/FlareZ123/sniper/actions/runs/49451261680) submitted. Together with A150 the original is internally verified. The pair-only matching-cut conjecture and irredundant enumeration remain open companion work; neither is needed for the original. No external publication or full end-to-end formalization is claimed.
+
+## A133 supplemental independent review and semantic kernel inverse
+
+[A133 review](im-results/review-recursive-classification-agent133.md): ACCEPT/MATCH/scoped CLEAR against the same A1 frozen proof; A108 already completed promotion during independent reconstruction, so no additional count. [Generic Lean model](sims/BierInverse133.lean.gz.b64) passes 21 strict local axiom reports, including the complete signed-face update, literal link equality and both inverse cases derived from actual link-face absences. These are arbitrary-type propositions, not finite census checks. The structural reductions remain mathematical, not fully Lean-formalized. Push-only CI [caed5a87](https://github.com/FlareZ123/sniper/commit/caed5a87e7f17ce1947dbb3947bd0efa486e94ae).
