@@ -1,0 +1,34 @@
+name: Agent43 guarded publication of loopy converse
+on:
+  push:
+    branches: [ci/agent43]
+    paths:
+      - '.github/workflows/agent43-publish-loopy-converse.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent43'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '449ac4afae742ea0e15d944a086042c9182079b2'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay exact prepared data using repository guard
+        env:
+          PREPARED: '5905694f046ce0fc5867093a020b4e58f3e69977'
+          AGENT: agent43
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent43-d10-2026-12-15T19:55:21.099Z-math-gpt62-orthogonal'
+          CLAIMED_AT: '2026-12-15T19:55:21.099Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/loopy-u-polynomial-separation/im-results/converse-26-agent105.md":"3391903e9b1fb84b695162613781d801a7574275","problems/loopy-u-polynomial-separation/sims/check_loopy_converse_agent105.py":"6666a554bcd27491ea1587b50a30d52938a63bd5","problems/loopy-u-polynomial-separation/im-results/independent-review-agent143.md":"b3f8af43c38bb8c4332e66a1d228e40939e346f9","problems/loopy-u-polynomial-separation/sims/LoopyConverse143.lean.gz":"c02752a61e8abab87a2c99b90b6c12a2ec84192d"}'
+        run: python3 scripts/publish_research_checkpoint.py
