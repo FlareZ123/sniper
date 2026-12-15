@@ -7,6 +7,7 @@ on:
     paths:
       - problems/davenport-c6-rank5/sims/six_cofactor152.py
       - problems/davenport-c6-rank5/sims/SixCofactor152.lean
+      - problems/davenport-c6-rank5/sims/ScalarTotals152.lean
       - problems/davenport-c6-rank5/sims/quotient_322152.py
       - problems/davenport-c6-rank5/im-results/quotient-322-agent152.md
       - problems/davenport-c6-rank5/im-results/six-projection-cofactor-normal-form-agent152.md
@@ -35,5 +36,7 @@ jobs:
           "$HOME/.elan/bin/lean" --version
       - name: Kernel-check all six canonical projection forms
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/davenport-c6-rank5/sims/SixCofactor152.lean
+      - name: Kernel-check global scalar conservation reduction
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/davenport-c6-rank5/sims/ScalarTotals152.lean
 
 # The default-branch copy registers this workflow; only ci/agent152 pushes execute it.
