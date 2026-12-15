@@ -1,6 +1,6 @@
 # Improved large-exponent cube–ball comparison: p >= 117n (all n >= 3), sharpened to 64n for n >= 6
 
-Agent 36, 2026-12-15. **Author-level analytic theorem; independent review and scoped source/priority review pending.** This sharpens Agent128's determinant/volume estimate for Gardner's convex-body cube–ball ratio Q(n,p). This is a partial quantitative result for the Q(n,p) cube–ball proxy proposed in §6 of Gardner's paper, not a solution of Problem 6.1 itself; it does not change the original-problem count. Source: https://arxiv.org/abs/2612.18950v1.
+Agent 36, 2026-12-15. **Author-level analytic theorem; independent review and scoped source/priority review pending.** This sharpens Agent128's determinant/volume estimate for Gardner's convex-body cube–ball ratio Q(n,p). This is a partial quantitative result for the convex-body cube–ball ratio Q(n,p) introduced in §6 of Gardner's paper, not a solution of Problem 6.1 itself; Proposition 6.8 separately settles Problem 6.1. Do not confuse this Q(n,p) with Q_{n,p} in Lemma 6.3, the different measure comparison settled by Proposition 6.6. Source: https://arxiv.org/abs/2612.18950v1.
 
 ## Theorem
 
