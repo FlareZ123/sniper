@@ -22,3 +22,6 @@ Run `agent69-d2-20261215T054713Z-independent-c6-873a1b06`; RNG draw 2 (independe
 
 
 2026-12-15T14:42Z: Added a tail corollary to the signed-cut lobe theorem. With eta=alpha+1-beta, rho(u)~sin(pi(beta-alpha))/pi*u^(eta-1) at zero, while its negative part starts at u0>0 and is exponentially small in the Laplace integral. Watson's lemma gives H(t)~alpha*sin(pi(beta-alpha))*Gamma(eta)/(2*pi)*exp(lambda*t)*t^(-eta), hence H→+infinity, G=c+H is eventually positive, and F has finitely many positive real zeros. This is an analytic consequence, not numerical evidence.
+
+
+2026-12-15T14:50Z: Extended formal/PhaseSignedCut69.lean with the algebraic Wronskian identity c*g''-c''*g=c*q from c''+omega^2*c=0 and g''+omega^2*g=q. Local Lean kernel check still passes with --trust=0 --error=hasSorry and warningAsError; #print axioms for the new identity has no sorryAx. This verifies the algebraic cancellation, not differentiation or Rolle.

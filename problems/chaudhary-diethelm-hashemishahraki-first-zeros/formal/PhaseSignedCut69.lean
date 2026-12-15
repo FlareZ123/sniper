@@ -87,8 +87,14 @@ theorem integrating_factor_derivative_kernel_positive_right
   rw [← heq]
   exact hp
 
+theorem wronskian_derivative_identity (c c2 g g2 omega q : Rat)
+    (hc : c2 + omega*omega*c = 0)
+    (hg : g2 + omega*omega*g = q) :
+    c*g2 - c2*g = c*q := by grind
+
 #print axioms oscillatorWeight_positive
 #print axioms signed_cut_left
 #print axioms signed_cut_right
 #print axioms integrating_factor_derivative_kernel_positive_right
+#print axioms wronskian_derivative_identity
 end PhaseSignedCut69
