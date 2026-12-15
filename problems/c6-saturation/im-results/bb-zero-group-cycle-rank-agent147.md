@@ -26,7 +26,7 @@ Suppose a nonempty subfamily had zero symmetric difference. Choose C_i in that s
 
 ## Formal verification
 
-The file ZeroCostCycle147.lean proves the stronger finite parity formulation: for a finite duplicate-free subfamily, if every edge occurs an even number of times, the subfamily is empty. The proof uses only Lean Std, --trust=0, and -DwarningAsError=true; it has no admitted declarations or project-specific axioms. The graph-to-cycle encoding is the direct four-edge construction above; the formal theorem abstracts the finite edge-incidence relation and private-edge property.
+The file ZeroCostCycle147.lean proves the stronger finite parity formulation: for a finite duplicate-free subfamily, if every edge occurs an even number of times, the subfamily is empty. It now also encodes the four edge types explicitly (port, BB, marked), proves each proposed four-cycle has four distinct edges when its two marks and two B-vertices are distinct, and derives private-edge uniqueness from pairwise distinct marked pairs. The proof uses only Lean Std and passes --trust=0 with warnings as errors; it contains no admitted declarations or project-specific axioms.
 
 ## What this does and does not resolve
 
