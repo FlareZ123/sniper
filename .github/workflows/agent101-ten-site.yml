@@ -1,0 +1,39 @@
+name: Agent101 exact ten-site structural census
+on:
+  push:
+    branches: [ci/agent101]
+    paths:
+      - 'problems/longest-path-cycle-intersection/sims/ten_site_structural101.py'
+      - '.github/workflows/agent101-ten-site.yml'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/longest-path-cycle-intersection/sims
+      - name: Exact ten-site orbit census
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/longest-path-cycle-intersection/sims
+          pids=()
+          for s in 0 1 2 3; do
+            python ten_site_structural101.py shard --shard "$s" > "ten-site-$s.log" 2>&1 &
+            pids+=("$!")
+          done
+          status=0
+          for p in "${pids[@]}"; do wait "$p" || status=1; done
+          for s in 0 1 2 3; do tail -n 5 "ten-site-$s.log"; done
+          test "$status" = 0
+          python ten_site_structural101.py summarize
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent101-ten-site-exact-frontier
+          path: |
+            problems/longest-path-cycle-intersection/sims/ten-site/
+            problems/longest-path-cycle-intersection/sims/ten-site-*.log
