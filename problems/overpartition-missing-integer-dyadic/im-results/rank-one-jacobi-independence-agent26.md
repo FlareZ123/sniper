@@ -66,6 +66,13 @@ so \(\eta_D=1\) in both cases. The half-factorial formula independently gives th
 \]
 where \(s=(q-1)/4\), \(F_r=((r-1)/2)!\bmod r\), and for \((p/q)=-1\), \(z=-p^{-s}F_q\bmod q\). This is also checked by the Lean module below.
 
+The pair is not isolated within this small shell. The reproduction program exhausts every positive odd \(U\le\sqrt{2^{23}-1}\), filters all semiprime exact-order rows with \(P_D(1)>1\), and computes both \(K_D\bmod4\) by reduced forms and by the half-factorial formula. It finds 30 such fields in 9 groups with the same coarse tuple \(((p/q),K_D\bmod4,a_p,a_q,P_D(1),\Omega(P_D(1))\bmod2)\). Three groups contain both Jacobi signs:
+- \((-1,1,0,0,7,1)\): five \(J=+1\), one \(J=-1\);
+- \((+1,0,0,0,7,1)\): four \(J=+1\), five \(J=-1\);
+- \((-1,3,0,0,7,1)\): two \(J=+1\), two \(J=-1\).
+
+The first group contains the two displayed certificates. This is exhaustive for the finite \(t=21\) shell only; it is not evidence of an asymptotic distribution.
+
 The Jacobi signs, however, are opposite:
 \[
 J_{D_+}(1)=\left(\frac{171151}{7}\right)
