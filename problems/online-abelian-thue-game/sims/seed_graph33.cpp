@@ -85,13 +85,20 @@ int block_component_bound(W comp,int starts,int q){
   for(int y:tree[x])if(y!=parent)best=std::max(best,self(self,y,x,total));
   return best;
  };
- int worst=1;
+ int E=0,O=0;
+ for(int v=0;v<(1<<q);++v)if(comp&(W(1)<<v)){
+  if(__builtin_popcount((unsigned)v)&1)++O;else ++E;
+ }
+ int parity=std::min(2*E+2,2*O+1);
+ int whole=match_bound(comp,q),worst=1;
  for(int c=0;c<q;++c)if(starts&(1<<c)){
   int v=1<<c;if(!(comp&(W(1)<<v)))continue;
   bool is_art=art_node[v]>=0;
   int node=is_art?art_node[v]:membership[v][0];
   int path_vertices=walk(walk,node,-1,0)+(is_art?0:1);
-  worst=std::max(worst,path_vertices+1);
+  int without_start=match_bound(comp&~(W(1)<<v),q);
+  int b=std::min({parity,2*whole+2,2*without_start+3,path_vertices+1});
+  worst=std::max(worst,b);
  }
  return worst;
 }
