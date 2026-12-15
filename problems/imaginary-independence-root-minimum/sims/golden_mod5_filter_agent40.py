@@ -49,6 +49,22 @@ def _is_clique(mask: int, adjacency: list[int]) -> bool:
     return True
 
 
+def cross_four_cycle_count(cross_q_to_k: list[int]) -> int:
+    """Count K_{2,2} subgraphs in the cross-shore bipartite graph."""
+    return sum(
+        comb((cross_q_to_k[i] & cross_q_to_k[j]).bit_count(), 2)
+        for i in range(len(cross_q_to_k))
+        for j in range(i + 1, len(cross_q_to_k))
+    )
+
+
+def cross_four_cycle_degree_upper(cross_q_to_k: list[int], k: int) -> int:
+    """Upper bound C4 <= sum_{j>=2}(j-1)*binom(d_j,2) for sorted K degrees."""
+    degrees = [sum((mask >> v) & 1 for mask in cross_q_to_k) for v in range(k)]
+    degrees.sort(reverse=True)
+    return sum(j * comb(degrees[j], 2) for j in range(1, len(degrees)))
+
+
 def two_clique_shore_polynomial(
     q: int,
     k: int,
@@ -255,6 +271,7 @@ def self_test() -> None:
             coeffs = two_clique_shore_polynomial(q, k, cross, mark_q, mark_k, mark_adj)
             direct = two_clique_shore_mod5_signature(q, k, cross, mark_q, mark_k, mark_adj)
             assert direct == mod5_signature(coeffs)
+            assert cross_four_cycle_count(cross) <= cross_four_cycle_degree_upper(cross, k)
             if quartic_residue(coeffs) == (0, 0, 0, 0):
                 assert direct == (0, 0, 0, 0)
 
