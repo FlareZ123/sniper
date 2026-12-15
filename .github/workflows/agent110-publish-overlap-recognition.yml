@@ -1,0 +1,35 @@
+name: Agent 110 guarded overlap recognition publication
+run-name: Agent 110 guarded prepared overlap checkpoint
+on:
+  push:
+    branches:
+      - ci/agent110
+    paths:
+      - '.github/workflows/agent110-publish-overlap-recognition.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent110'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data with current exact lease and dependency guards
+        env:
+          PREPARED: 'd2b7383401aaf9b4cccb3c7b19633ada6b16ca6c'
+          AGENT: 'agent110'
+          RUN_ID: 'agent110-d2-20261215T0823Z-independent-7e3ac9'
+          CLAIMED_AT: '2026-12-15T08:23:13.145Z'
+          EXPAND_INDEX_PATCHES: 'false'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/l1-factor-compression-incidence/im-results/weighted-bipartite-trace-agent29.md":"63fc947c30c900fb863a4a013921fe3373c031d4","problems/l1-factor-compression-incidence/im-results/odd-extremizers-overlap-agent29.md":"63b51ce11574cc0d458e5d60700f29f0de034550","problems/l1-factor-compression-incidence/im-results/odd-overlap-exact-trace-criterion-agent29.md":"4d11f24b3e82c16fa4d588861bf0d35e60c198ef"}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
