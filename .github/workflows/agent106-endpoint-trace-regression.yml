@@ -1,0 +1,22 @@
+name: Agent106 endpoint trace regression
+on:
+  push:
+    branches:
+      - ci/agent106
+    paths:
+      - .github/workflows/agent106-endpoint-trace-regression.yml
+      - problems/skew-fkm-shift-bound/sims/endpoint_trace_formula_regression_agent106.py
+permissions:
+  contents: read
+jobs:
+  exact-endpoint-trace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact rational endpoint trace regression
+        run: python3 problems/skew-fkm-shift-bound/sims/endpoint_trace_formula_regression_agent106.py
