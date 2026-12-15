@@ -1,0 +1,48 @@
+name: Agent9 literal claw-free two-clique theorem
+on:
+  push:
+    branches:
+      - ci/agent9
+    paths:
+      - '.github/workflows/agent9-typed-odd-cycle.yml'
+      - 'problems/autographforge-planar-subcubic-double-roman-total/sims/TypedOddCycle9.lean'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/autographforge-planar-subcubic-double-roman-total/sims/TypedOddCycle9.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel checking and axiom audit
+        run: |
+          set -euo pipefail
+          lean --version
+          test "$(git hash-object 'problems/autographforge-planar-subcubic-double-roman-total/sims/TypedOddCycle9.lean')" = 2a8da6fff91564b25143b74a355d9a928c86f9b3
+          lean --error=hasSorry 'problems/autographforge-planar-subcubic-double-roman-total/sims/TypedOddCycle9.lean' | tee "$RUNNER_TEMP/typed-odd-cycle-axioms.txt"
+          python3 - "$RUNNER_TEMP/typed-odd-cycle-axioms.txt" <<'PY'
+          import re, sys
+          from pathlib import Path
+          lines = Path(sys.argv[1]).read_text()
+          rows = re.findall(r"'TypedOddCycle9\.(\w+)' depends on axioms: \[(.*?)\]", lines)
+          expected = set("intervalAppend rotateSum pairSum threeSum occurrenceBound everyTypeOccurs noTypedOddCycle periodicWalk closeByChord noOddClosedWalk walkZero walkOne walkAppend walkReverse adjacentReachEqual componentRootReach componentRootEqual evenWalkColoring typedBipartition literalTwoCliques".split())
+          assert len(rows) == len(expected) and {name for name, _ in rows} == expected
+          for name, ax in rows:
+              assert {x.strip() for x in ax.split(",") if x.strip()} <= {"propext", "Classical.choice", "Quot.sound"}, (name, ax)
+          print("PASS: 20 exact named declarations, standard axioms only")
+          PY
