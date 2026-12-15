@@ -6,6 +6,7 @@ on:
     paths:
       - 'ci/agent91/scherbak_review.py'
       - 'ci/agent91/RootFrequency91.lean'
+      - 'ci/agent91/independent_crt_crosscheck.py'
       - '.github/workflows/agent91-scherbak-review.yml'
 
 permissions:
