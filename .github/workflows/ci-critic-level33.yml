@@ -1,0 +1,25 @@
+name: Critic level-33 exact arithmetic replay
+on:
+  push:
+    branches:
+      - ci/critic
+    paths:
+      - '.github/workflows/ci-critic-level33.yml'
+      - 'problems/overpartition-missing-integer-dyadic/sims/check_level33_critic.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/overpartition-missing-integer-dyadic/sims/check_level33_critic.py
+          sparse-checkout-cone-mode: false
+      - name: Verify source pin and run exact arithmetic regression
+        shell: bash
+        run: |
+          test "$(git hash-object 'problems/overpartition-missing-integer-dyadic/sims/check_level33_critic.py')" = '2f656c8784cdc57fec54f0e1f20621c63b29b327'
+          python3 'problems/overpartition-missing-integer-dyadic/sims/check_level33_critic.py'
