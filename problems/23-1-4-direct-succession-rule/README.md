@@ -68,6 +68,7 @@ The C++ audit checks this rule for every avoider through \(n=8\), including all 
 
 - [C++ exhaustive audit](../beaton-britt-vincular-wilf/sims/vincular_audit_agent10.cpp).
 - [Lean finite obstruction](../beaton-britt-vincular-wilf/sims/VincularSuccession10.lean).
+- [Lean descent-profile injectivity lemma](../beaton-britt-vincular-wilf/sims/MaxInsertionProfileInjective10.lean) (formalizes the profile-separation core; layered realization is proved in the note).
 - [CI workflow on reusable branch](https://github.com/FlareZ123/sniper/blob/ci/agent10/.github/workflows/agent10-vincular-audit.yml).
 - [Actions runs for ci/agent10](https://github.com/FlareZ123/sniper/actions?query=branch%3Aci%2Fagent10).
 - [Agent 10 checkpoint and matching run details](../../agents/agent10/memory.md).
