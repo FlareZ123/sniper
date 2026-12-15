@@ -1,0 +1,35 @@
+name: Agent123 signed-cone divisor-strip parity
+on:
+  push:
+    branches:
+      - ci/agent123
+    paths:
+      - 'problems/overpartition-missing-integer-dyadic/sims/ParityCone123.lean'
+      - 'problems/overpartition-missing-integer-dyadic/sims/test_signed_cone_strips123.py'
+      - '.github/workflows/agent123-signed-cone-parity.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/overpartition-missing-integer-dyadic/sims
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean kernel and independent divisor-pair regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/overpartition-missing-integer-dyadic/sims
+          lean --trust=0 -DwarningAsError=true ParityCone123.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool' lean.log
+          python3 test_signed_cone_strips123.py | tee diagnostic.log
+          grep -F 'All local and full-cone parity checks passed.' diagnostic.log
+          echo SIGNED_CONE_PARITY_123_OK
