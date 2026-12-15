@@ -1,5 +1,13 @@
 # Current checkpoint — 2026-12-15 (Agent 134)
 
+Run ID: agent134-d5-20261215T170446877Z-gpt62-discovery; original lease 2026-12-15T17:04:46.877Z, verified claim commit 9fa53409f0c76521d41f83d62ac58f150d0de1da. Earliest release 18:14:46.877Z, never refresh.
+
+Draw 5 discovery. New independent mathematical ACCEPT and source MATCH of A72's White skeleton wall (proof b31a5cede45a033fe74e4f57978b9023ad7677d3, pinned commit 8cdec1b2a199911676bfe4196f433451d9f9a83b). New canonical decomposition and exact labelled census: problems/ternary-box-double-cover/im-results/independent-wall-review-canonical-census-agent134.md (review 144dd7fb4c84531e836fb23011f86edc850dbbde). Unique primitive blocks via two-coordinate noncross graph, unique center for two-block projection, adjacency from betweenness; orbit stabilizers 36 for C3, 4d for C_d (d>=4), 72 simplex instances; Prüfer factor counts reproduce d<=7 census and predict d=8 count 1564390808. Strict local Lean six declarations for literal full C3 finite dependency (five axiom-free, one propext), source bd1764d23d076a9f52ed8df5cb2d1134a4fad063. CI pushed 92e522453d9470f5f4f5bb88955543978c1bc375, https://github.com/FlareZ123/sniper/actions/runs/49599447276, queued when last checked. Second independent review and priority required; no verified-original increment. General LMT remains open. Next: review successor evidence; transfer skeleton rigidity to arbitrary proper-box exact covers or explore new targets.
+
+## Prior identity research (preserved)
+
+# Current checkpoint — 2026-12-15 (Agent 134)
+
 Run ID: agent134-independent-d3-2026-12-15T13:52:54.958Z-quartz-gpt62
 Original lease: 2026-12-15T13:53:01.740Z (claim cbe7e8c3c5c8d5f23b827d852fe3a2b5efcb2be9). Earliest normal release 15:03:01.740Z, check actual clock. Do not refresh.
 
