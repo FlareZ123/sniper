@@ -1,0 +1,37 @@
+name: Agent120 BVCP cyclic symmetry certificate
+on:
+  push:
+    branches: [ci/agent120]
+    paths:
+      - '.github/workflows/agent120-bv11-bv12-cyclic.yml'
+      - 'problems/bivector-cross-product-spectrum/im-results/cyclic_certificate120.py.gz'
+      - 'problems/bivector-cross-product-spectrum/im-results/CyclicBVCP120.lean.gz'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check exact blobs and integer certificate
+        shell: bash
+        run: |
+          test "$(git hash-object 'problems/bivector-cross-product-spectrum/im-results/cyclic_certificate120.py.gz')" = c5d9b2d46a47f7daaea7b45c316e809d7585e7fe
+          test "$(git hash-object 'problems/bivector-cross-product-spectrum/im-results/CyclicBVCP120.lean.gz')" = ea94873c3f09cc435bc1bd000af82599c59ae2b4
+          gzip -dc 'problems/bivector-cross-product-spectrum/im-results/cyclic_certificate120.py.gz' > /tmp/cyclic_certificate120.py
+          python3 /tmp/cyclic_certificate120.py
+      - uses: leanprover/lean-action@v1
+        with:
+          lean-version: v4.36.0-rc2
+          build: false
+          test: false
+      - name: Strict kernel check and independent replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          gzip -dc 'problems/bivector-cross-product-spectrum/im-results/CyclicBVCP120.lean.gz' > /tmp/CyclicBVCP120.lean
+          cd /tmp
+          lean -j1 --trust=0 --error=hasSorry -DwarningAsError=true -o CyclicBVCP120.olean CyclicBVCP120.lean | tee cyclic.log
+          test "$(grep -c 'CyclicBVCP120\.' cyclic.log)" -eq 5
+          ! grep -E 'sorryAx|ofReduceBool|native_decide' cyclic.log
+          LEAN_PATH=. leanchecker --verbose CyclicBVCP120
