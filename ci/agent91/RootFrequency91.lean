@@ -44,4 +44,11 @@ theorem idempotent_root_factor (n k e m l : Int)
       n*(n*k*k + e*k*(1-2*m) - e*e*l) := by
   grind
 
+/-- With e invertible modulo n, the corresponding CRT root forces idempotence. -/
+theorem root_implies_idempotent (n k u e m l k2 : Int)
+    (hroot : (n*k-e*m)*(n*k+e*(1-m)) = n*l)
+    (hinv : e*u = 1+n*k2) :
+    m*m-m = n*(u*u*(l - n*k*k - e*k*(1-2*m)) - (2*k2+n*k2*k2)*(m*m-m)) := by
+  grind
+
 end ScherbakIndependent91
