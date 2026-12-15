@@ -161,4 +161,19 @@ theorem log_concave_top_strict (m e n f : Nat)
         Nat.mul_pos (Nat.mul_pos (Nat.mul_pos hm hn) hepos) hfpos
       omega
 
+
+def linearWeight (w1 w2 w3 w4 m e n f : Nat) : Nat :=
+  w1*c1 m e n f + w2*c2 m e n f + w3*c3 m e n f + w4*c4 m e n f
+
+def hankelWeight (w1 w2 w3 w4 m e n f : Nat) : Nat :=
+  w1*m + w1*n + w2*e + w2*f + w2*m*n + w3*m*f + w3*e*n + w4*e*f
+
+/-- Every linear functional on the four profile coordinates is a symmetric
+    Hankel bilinear form on the two side profiles (1,m,e) and (1,n,f). -/
+theorem support_weight_hankel (w1 w2 w3 w4 m e n f : Nat) :
+    linearWeight w1 w2 w3 w4 m e n f =
+      hankelWeight w1 w2 w3 w4 m e n f := by
+  simp [linearWeight,hankelWeight,c1,c2,c3,c4,profile,Nat.mul_add]
+  ac_rfl
+
 end TwoPlusTwoProfile65
