@@ -96,10 +96,102 @@ theorem low_aggregate_update (p w c : Nat)
       · omega
     omega
 
+/-- The greedy rank-one requirement is monotone in the residual demand. -/
+theorem rank_one_use_mono (r1 r2 v : Nat) (hr : r1 ≤ r2) :
+    rankOneUse r1 v ≤ rankOneUse r2 v := by
+  by_cases h2 : r2 ≤ v
+  · have h1 : r1 ≤ v := by omega
+    simp [rankOneUse, h1, h2]
+  · by_cases h1 : r1 ≤ v
+    · simp [rankOneUse, h1, h2]
+    · simp [rankOneUse, h1, h2]
+      apply (Nat.div_le_iff_le_mul_add_pred (by omega)).2
+      omega
+
+/-- For V>0, greedy maximizes both retained low-rank stock coordinates
+among all exact payments; total doubled mass is invariant. -/
+theorem regular_transition_dominates (H V W c x1 x2 y : Nat)
+    (hV : 0 < V) (hpay : 2*x1 + x2 + y = c)
+    (hx1 : x1 ≤ H) (hx2 : x2 ≤ V) (hy : y ≤ W/2) :
+    let yg := min c (W/2)
+    let rg := c - yg
+    let xg := rankOneUse rg V
+    let zg := rankTwoUse rg V
+    H - xg ≥ H - x1 ∧
+    2*(H-xg)+(V-zg) ≥ 2*(H-x1)+(V-x2) ∧
+    2*(2*(H-xg)+(V-zg)) + (W-2*yg) =
+      2*(2*(H-x1)+(V-x2)) + (W-2*y) := by
+  dsimp
+  have hyc : y ≤ c := by omega
+  have hyg : y ≤ min c (W/2) := (Nat.le_min).2 ⟨hyc, hy⟩
+  have hrcomp : 2*x1+x2 = c-y := by omega
+  have hrgreedy : c-min c (W/2) ≤ 2*x1+x2 := by omega
+  have hcomp : 2*x1+x2 ≤ 2*H+V := by omega
+  have hgreedy : c-min c (W/2) ≤ 2*H+V := by omega
+  have hpayG := regular_payment_exact H V (c-min c (W/2)) hV hgreedy
+  rcases hpayG with ⟨hsumG, hxg, hzg⟩
+  have hxgcomp : rankOneUse (c-min c (W/2)) V ≤ x1 := by
+    exact Nat.le_trans (rank_one_use_mono _ _ _ hrgreedy)
+      (rank_one_use_minimal V (2*x1+x2) x1 x2 (by omega) hx2)
+  constructor
+  · omega
+  constructor
+  · omega
+  · omega
+
+/-- Feasibility criterion for the exceptional V=0 case. H is the sole
+possible rank-one coin and therefore is either absent or a single coin. -/
+def axisFeasible (H q c : Nat) : Prop :=
+  c ≤ q ∨ (H = 1 ∧ 2 ≤ c ∧ c ≤ q + 2)
+
+def axisGreedyY (q c : Nat) : Nat := if c ≤ q then c else c - 2
+def axisGreedyX (q c : Nat) : Nat := if c ≤ q then 0 else 1
+
+theorem axis_greedy_exact (H q c : Nat)
+    (hfeas : axisFeasible H q c) :
+    2 * axisGreedyX q c + axisGreedyY q c = c ∧
+    axisGreedyX q c ≤ H ∧ axisGreedyY q c ≤ q := by
+  unfold axisFeasible at hfeas
+  unfold axisGreedyX axisGreedyY
+  by_cases hc : c ≤ q
+  · simp [hc]
+  · simp [hc]
+    rcases hfeas with h | ⟨hEq, hTwo, hUpper⟩
+    · omega
+    · omega
+
+theorem axis_greedy_dominates (H W c x y : Nat) (hH : H ≤ 1)
+    (hpay : 2*x + y = c) (hx : x ≤ H) (hy : y ≤ W/2)
+    (hfeas : axisFeasible H (W/2) c) :
+    H - axisGreedyX (W/2) c ≥ H - x ∧
+    2*(H-axisGreedyX (W/2) c) ≥ 2*(H-x) ∧
+    2*(2*(H-axisGreedyX (W/2) c)) + (W-2*axisGreedyY (W/2) c) =
+      2*(2*(H-x)) + (W-2*y) := by
+  have hexact := axis_greedy_exact H (W/2) c hfeas
+  rcases hexact with ⟨hrepG, hxG, hyG⟩
+  have hYG : y ≤ axisGreedyY (W/2) c := by
+    unfold axisFeasible at hfeas
+    unfold axisGreedyY
+    by_cases hc : c ≤ W/2
+    · simp [hc]
+      omega
+    · simp [hc]
+      have hxone : x = 1 := by omega
+      omega
+  constructor
+  · omega
+  constructor
+  · omega
+  · omega
+
 #print axioms regular_payment_exact
 #print axioms rankThree_pair_capacity
 #print axioms rankThree_pair_remainder
 #print axioms greedy_rank_three_feasible
 #print axioms rank_one_use_minimal
 #print axioms low_aggregate_update
+#print axioms rank_one_use_mono
+#print axioms regular_transition_dominates
+#print axioms axis_greedy_exact
+#print axioms axis_greedy_dominates
 end Rank3GreedyAgent132
