@@ -1,0 +1,34 @@
+name: Agent145 no-direct fan and five-ear replay
+on:
+  push:
+    branches:
+      - ci/agent145
+    paths:
+      - 'problems/c6-saturation/sims/NoDirectFan145.lean'
+      - 'problems/c6-saturation/sims/single_five_obstruction.py'
+      - '.github/workflows/agent145-fan-replay.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/c6-saturation/sims/NoDirectFan145.lean
+            problems/c6-saturation/sims/single_five_obstruction.py
+          sparse-checkout-cone-mode: false
+      - name: Pinned Lean
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict scalar path and parity declarations
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/c6-saturation/sims/NoDirectFan145.lean
+      - name: Literal two-ear obstruction and anchor replay
+        run: python3 problems/c6-saturation/sims/single_five_obstruction.py
