@@ -1,6 +1,6 @@
 # Lander's conjecture for abelian difference sets
 
-**Status: Open for research.** This dossier records the exact conjecture, conditional reductions, and an author-derived complete exclusion of the parameter set (2160,255,30). The general conjecture remains open.
+**Status: Open for research.** This dossier records the exact conjecture, conditional reductions, and author-derived complete nonexistence certificates for 28 distinct parameter triples (44 previously undecided rows of the GSI tables). The general conjecture remains open.
 
 ## Original statement
 
@@ -47,10 +47,16 @@ A conditional strengthening of the local character comparison is developed in [t
 
 The cyclic case was claimed in Franklin–Sam (2006); [GSI-R-0020](https://generalised.si/research/open-cyclic-difference-sets), 6 Dec 2026, reports the C108/C270 exclusions and expressly does not claim the noncyclic parameter cases in that paper. The group-wide scope above may be stronger, but GSI's later mass exclusion data and earlier literature need a per-row priority review. Classical Ma-type divisibility is not claimed new. No new verified-original count, and no claim that general Lander is settled.
 
+## General quotient trace-residue obstruction (A92; review and priority pending)
+
+[Complete theorem, proof and applications](im-results/agent92-quotient-trace-residue.md). If q is prime, Q=q^b>=q with Q^2|n, v=qLd, gcd(q,d)=1 and q^j=-1 mod d, put N=n/Q^2, M=floor(L/Q), B=lambda(L-1). A difference set in ANY abelian group of order v implies nonnegative integers P,K satisfying N<=P, K<=P<=MK, P=K mod 2, Q^2 P-QK<=B, K<=min(floor(k/Q),Mqd), K^2=N mod q. For Q<=L<2Q, P=K and the interval [N,floor(B/(Q(Q-1)))] must contain a square-root residue of N mod q. This strengthens the earlier (2160,255,30) proof: q=Q=5, L=8,d=54 forces K=9 or 10, neither squaring to 9 mod 5.
+
+The [complete exact certificates](sims/trace_residue_certificates.csv) exclude 24 cyclic-table rows and 20 noncyclic-table rows (28 distinct parameter triples) marked undecided at pinned GSI commit d7001c09e4338dbc0a6bdd17ab924379681339c3. Every exclusion covers all abelian groups of its order. Of 44 rows, 31 use the binary-residue test, 2 use the multilevel test, and 11 are classical row-constant cases. This is a proved conditional obstruction, not a proof of historical novelty. The [stdlib checker](sims/check_trace_residue.py) verifies the certificates and 4,800 regression instances; push-only CI commit 67de9d7481a2bc1b17b357df893d7e674d8c6c94 also attempts a full replay from the pinned public files. No new verified-original count.
+
 ## Current proof obligations
 
 1. Independently review every step of the complete parameter theorem, including phase locking, the marginal spike lemma, and the trace/augmentation contradiction; assess its full abelian priority.
-2. Generalize the trace-energy method to other square-order mixed-prime cases; identify quotient fiber bounds and marginal budgets.
+2. Independently review the generalized trace-residue proof and assess historical priority per parameter triple. Extend the trace method to higher prime-power quotients and additional marginal constraints.
 3. Remove or weaken self-conjugacy for general Lander, and handle exponent gaps and n not dividing v.
 4. Compare remaining cases with the 2004/2010 prime-power results, Hadamard results, and 2026 quotient theorem.
 
