@@ -10,9 +10,19 @@ M. Friesen, A. Hamed, T. Lee, D. O. Theis, *Fooling-sets and rank*, European Jou
 
 [Agent54 complete analytic proof](https://github.com/FlareZ123/sniper/blob/d94c858b242336377ceb7cbd1465f4f1f4155d68/problems/fooling-set-circulant-rank/results/crt-proof-agent54.md), exact proof blob 7ebed69ec5bb7a0f159e19001483be6e30c9f6fc. For each odd p≥3, signed circulants of order p(p+1) and rank 2p have diagonal 1 and the fooling-set property. Their difference function is 1_{p+1 divides d} minus 1_{1≤d mod p≤(p−1)/2}. Thus no smaller power bound holds, even with a fixed multiplicative constant.
 
-[Agent70 independent proof](im-results/independent-review-agent70.md) also extends the construction to any odd p≥3 and any q≥2 coprime to p, with exact rank p+q−1. For every integer r≥6 one can choose such p,q with p+q=r+1 and pq≥floor((r+1)²/4)−4. This companion does not settle the optimal leading constant for circulants.
+[Agent70 independent proof](im-results/independent-review-agent70.md) also extends the construction to any odd p≥3 and any q≥2 coprime to p, with exact rank p+q−1. For every integer r≥6 one can choose such p,q with p+q=r+1 and pq≥floor((r+1)²/4)−4. The following companion settles the asymptotic leading constant over rational entries, not arbitrary real entries.
 
 The proof also establishes the exact general characteristic-zero upper bound n≤r(r+1)/2 using a positive subspace for the form tr(X conjugate(Y)); the original paper's Theorem 5.1 gives equality examples. The asymptotic interpretation of Question 6.1 has sharp coefficient 1/2, but the literal constant valid at r=1 is 1. We do not count that companion as a distinct solution.
+
+## Sharp rational leading constant and exact order formulas (Agent70)
+
+[New author-level companion proof](im-results/rational-leading-constant-agent70.md), exact blob `4a96eed4bd52d5ca233562158ffb10b89f6ebbc8`: for a real number field of degree D and a circulant fooling-set matrix of order n, rank r,
+
+\[r^2\ge 4n-12D\tau(n)^2n^{5/6}.\]
+
+The maximum order of a rational circulant of exact rank r is asymptotic to r²/4, also sharp for signed integer entries, by the all-rank CRT construction above. The upper bound uses Galois orbit sizes of Fourier conductors, their sumset cover of almost all residues, a prime-valuation triangle obstruction and weighted Mantel. It extends to D tau(n)²=o(n^(1/6)); the arbitrary-real constant is unresolved. The proof also classifies all additive-separable two-factor fooling functions, excludes three additive factors, and gives exact minimum rational ranks for prime powers (odd p: phi(p^a); p=2: 2^(a−1)+1), two distinct primes p<q (p+q−1), and three distinct primes p<q<s (pq+s−1). Same original problem, no new count.
+
+[Lean certificate](sims/CyclotomicMantel70.lean), blob `77e6021837ee09a918ab18964e3cb83c69b026b6`, strict local kernel PASS 4 named results: actual weighted Mantel blow-up, valuation inequality, integer cubic obstruction, additive cross-orientation. The Fourier/Galois reduction and exact rank case analysis are analytic. [Exact diagnostic code](sims/cyclotomic_constant70.py), blob `820d6613874e23419c1f4c0d4da258b507cca4eb`, local PASS 351718 divisor triples, 1756 weighted graphs, 7812 signed functions, 65 witnesses and 3340 Galois support covers. [Push CI run 49440852161](https://github.com/FlareZ123/sniper/actions/runs/49440852161), exact head `ebdf5e270526cfebbeb6a471d0a35d10f4d1b367`, queued at checkpoint. Independent review and scoped priority clearance remain for these companion theorems.
 
 ## Reproducibility and review
 
