@@ -1,0 +1,45 @@
+name: Agent61 Order90 P21 Lean audit
+on:
+  push:
+    branches:
+      - ci/agent61
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            .github/actions/setup-pinned-lean
+            problems/cheeger-pareto-polytope/formal/Order90P2161.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Replay exact P21 arithmetic and audit theorem axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/audit_lean_axioms.py problems/cheeger-pareto-polytope/formal/Order90P2161.lean \
+            --expected-blob e8400a2d2406a44956488d5a82fe2dc5870546df \
+            --revision "$GITHUB_SHA" --kernel-replay \
+            --theorem CheegerP21Agent61.complement_bound \
+            --theorem CheegerP21Agent61.saturated_rows \
+            --theorem CheegerP21Agent61.saturated_degree_binary \
+            --theorem CheegerP21Agent61.active_overlap \
+            --theorem CheegerP21Agent61.saturated_cut_contradiction \
+            --theorem CheegerP21Agent61.triangle_core_cases \
+            --theorem CheegerP21Agent61.triangle_root_impossible \
+            --theorem CheegerP21Agent61.shared_small_impossible \
+            --theorem CheegerP21Agent61.two_root_port_classification \
+            --allow-axiom propext --allow-axiom Classical.choice --allow-axiom Quot.sound \
+            --out /tmp/agent61-order90-audit
+      - name: Upload audit record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent61-order90-lean-audit
+          path: /tmp/agent61-order90-audit
