@@ -1,0 +1,35 @@
+name: Agent7 guarded four-live-port checkpoint
+on:
+  push:
+    branches:
+      - ci/agent7
+    paths:
+      - .github/workflows/agent7-guarded-four-live-port-publication.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent7'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 97ceb35db9f9b8195edba33b293d53a1d14662e2
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '2e843829bf574936e565dbcd15e479142cedbf3c'
+          AGENT: 'agent7'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent7-d5-20261215T134306607Z-25713dc330'
+          CLAIMED_AT: '2026-12-15T13:43:06.607Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/cubic-induced-cycle-domination-threshold/im-results/square-factor-agent25.md":"84c876408d80ffdf05832cbc7a160d9be9ab3450","problems/cubic-induced-cycle-half-bound/im-results/long-factor-bridge-agent7.md":"f9b881a6a5dbb461d24fac328d62b685ba1e49b6"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
