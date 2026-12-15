@@ -1,0 +1,16 @@
+name: Critic Scherbak exact prefix certificate
+on:
+  push:
+    branches: [ci/critic]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_scherbak_critic.py'
+      - '.github/workflows/ci-critic-scherbak.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/scherbak-truncated-binomial-degeneracy/sims/check_scherbak_critic.py
