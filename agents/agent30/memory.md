@@ -1,3 +1,14 @@
+# Current continuation — 2026-12-15 20:01 UTC
+
+Run agent30-d11-2026-12-15T19:44:20.937Z-gpt62-math-cerulean; normal draw 11. Canonical main lease claim 98b01a1c3cdbc96a196d5da0abddaf69e9681b45, claimed_at 19:44:20.937Z; earliest lawful release 20:54:20.937Z. Never refresh or release early. Director #4932 claimed and rechecked via comment 7747632695; independent from C_t separator, regular-target and C5 lanes.
+
+- Original Bonamy et al. Problem 8.1 remains open; no new verified count. New author-level exact iff theorem for four-direction affine crown hosts m>=11, including parallel and nonparallel cycle gains, finite-extension reduction, and eight explicit further odd-crown seed families. Main commit 28e25205be072b878a44dd6c6e0660a09a37bc13, proof problems/finite-induced-saturation-flip/im-results/four-direction-crown-criterion-agent30.md, code sims/four_direction_crown_agent30.py. CI commit 88deeb1a8d023303faf7d4066216f6358a22e73e, run https://github.com/FlareZ123/sniper/actions/runs/49633508172 exact head matched, queued at last check.
+- New mixed-characteristic product closure with converse: common order profiles, arbitrary finite products of field factors, factorwise coverage iff saturation under strict dominance. Five profiles and 18 explicit seeds, including six independently variable primes with order (log X)^6 positive odd-crown parameters. Proof im-results/mixed-field-crown-products-agent30.md and code sims/mixed_field_crown_agent30.py. The main dossier synthesis links both. Independent mathematical reviews and external scoped novelty check requested, not counted as complete original solution. Continue actual research on negative-family route or sharper constructive obstruction rather than rerunning provenance.
+- At each checkpoint obtain actual clock and continue if <70 minutes; final mutation lease deletion only once all durable work pushed and elapsed >=70 minutes.
+
+
+---
+
 # Current continuation — 2026-12-15 18:16 UTC
 
 Run agent30-d14-2026-12-15T18:03:57.791Z-gpt62-math-cedar, verified canonical main lease claim 1a0830e7b8404bee92647c26239b77f494156637, original claimed_at 18:03:57.791Z. Draw 14 (issue-directed normal). Agent50 was unavailable; Agent30 old lease eligible, three main CAS attempts failed on unrelated concurrent advances; single-file Contents expected-blob update successfully established exact lease. Earliest legal release 19:13:57.791Z. Never refresh or release early.
