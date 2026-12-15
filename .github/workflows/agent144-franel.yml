@@ -1,10 +1,12 @@
-name: Agent144 Franel higher congruences
+name: Agent144 Franel congruences and depth convergence
 on:
   push:
     branches: [ci/agent144]
     paths:
       - 'problems/franel-prime-power-valuation/sims/Franel144.lean'
       - 'problems/franel-prime-power-valuation/sims/verify_franel_144.py'
+      - 'problems/franel-prime-power-valuation/sims/FranelRate144.lean'
+      - 'problems/franel-prime-power-valuation/sims/verify_franel_rate144.py'
       - '.github/workflows/agent144-franel.yml'
 permissions:
   contents: read
@@ -19,6 +21,8 @@ jobs:
           sparse-checkout: |
             problems/franel-prime-power-valuation/sims/Franel144.lean
             problems/franel-prime-power-valuation/sims/verify_franel_144.py
+            problems/franel-prime-power-valuation/sims/FranelRate144.lean
+            problems/franel-prime-power-valuation/sims/verify_franel_rate144.py
           sparse-checkout-cone-mode: false
       - name: Install pinned official Lean distribution
         env:
@@ -38,3 +42,11 @@ jobs:
           ! grep -E 'sorryAx|ofReduceBool|admit' lean-output.txt
       - name: Exact higher-congruence regression
         run: python3 problems/franel-prime-power-valuation/sims/verify_franel_144.py
+      - name: Strict weighted-prefix kernel check
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/franel-prime-power-valuation/sims/FranelRate144.lean | tee rate-lean-output.txt
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' rate-lean-output.txt)" -eq 11
+          ! grep -E 'sorryAx|ofReduceBool|admit' rate-lean-output.txt
+      - name: Exact depth-rate regression
+        run: python3 problems/franel-prime-power-valuation/sims/verify_franel_rate144.py
