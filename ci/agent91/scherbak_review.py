@@ -53,6 +53,9 @@ def main():
             print(f"PIN PASS {path} {actual}", flush=True)
         local_lean = Path(__file__).with_name("RootFrequency91.lean")
         (work / local_lean.name).write_bytes(local_lean.read_bytes())
+        local_crt = Path(__file__).with_name("independent_crt_crosscheck.py")
+        (work / local_crt.name).write_bytes(local_crt.read_bytes())
+        run(["python3", "independent_crt_crosscheck.py"], cwd=work)
         run(["python3", "verify_root_frequency_agent33.py"], cwd=work)
         run(["python3", "check_root_height_density_agent33.py"], cwd=work)
         env = os.environ.copy()
@@ -60,7 +63,7 @@ def main():
         run(["lean", "--version"])
         compile_lean(work, "RootFrequency33", 10, env)
         compile_lean(work, "RootFrequency91", 5, env)
-        print("PASS: exact source pins, both Python suites, fifteen strict Lean declarations, two independent kernel replays")
+        print("PASS: exact source pins, independent hole/CRT check, both author Python suites, fifteen strict Lean declarations, two independent kernel replays")
 
 if __name__ == "__main__":
     main()
