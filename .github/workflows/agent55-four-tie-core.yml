@@ -1,14 +1,14 @@
-name: Agent 55 four-way fine-core arithmetic
+name: Agent 55 four-way fine-core and transfer certificates
 on:
   push:
     branches: [ci/agent55]
     paths:
-      - 'problems/forest-quiver-zeta-residues/sims/four_tie_*55.*'
+      - 'problems/forest-quiver-zeta-residues/sims/four*55.*'
       - '.github/workflows/agent55-four-tie-core.yml'
 permissions:
   contents: read
 jobs:
-  certificates:
+  characters:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -20,3 +20,12 @@ jobs:
           g++ -O3 -std=c++17 -fopenmp sims/four_tie_upper55.cpp -lgmpxx -lgmp -o /tmp/four55
           OMP_NUM_THREADS=4 /tmp/four55
           OMP_NUM_THREADS=4 /tmp/four55 --mass
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: problems/forest-quiver-zeta-residues
+        run: |
+          python3 sims/four_high55.py 1 119
+          python3 sims/four_low55.py 1 119
