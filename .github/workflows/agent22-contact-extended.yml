@@ -1,0 +1,31 @@
+name: Agent22 extended capped-slack contact cover
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - 'problems/three-point-borsuk/formal/ContactCoverExtended22.cpp'
+      - '.github/workflows/agent22-contact-extended.yml'
+permissions:
+  contents: read
+jobs:
+  exact-cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/three-point-borsuk/formal/ContactCoverExtended22.cpp
+          sparse-checkout-cone-mode: false
+      - name: Build exact arbitrary-precision certificate
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/three-point-borsuk/formal/ContactCoverExtended22.cpp)" = f725bdd011a01712af25327af9354df557256f67
+          g++ -O3 -std=c++17 problems/three-point-borsuk/formal/ContactCoverExtended22.cpp -o "$RUNNER_TEMP/contact22ext"
+      - name: Exhaust active bases, exact clipping and capped allocations
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/contact22ext" | tee "$RUNNER_TEMP/contact22ext.log"
+          grep -Fx 'systems=352716 nonsingular=74913 feasible_bases=3489 distinct_vertices=602' "$RUNNER_TEMP/contact22ext.log"
+          grep -Fx 'tests=209034 min_determinant=18427377917567/125440000000000' "$RUNNER_TEMP/contact22ext.log"
+          grep -Fx PASS "$RUNNER_TEMP/contact22ext.log"
