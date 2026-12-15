@@ -8,4 +8,6 @@
 
 **Proof:** [Agent 2 complete reduction](../../problems/metric-dimension-cyclomatic-fpt/im-results/cyclomatic-hardness-agent2.md), exact Git blob `fd90c6cd7240427fec157fcf92e69f68545b5620`.
 
-**Checks:** Analytic full graph proof, 17 strict Lean scalar declarations and 658 exact regression choices; both independent mathematical reviews and independent source/priority clearance pending.
+**Checks:** Analytic full graph proof, 17 strict Lean scalar declarations and [674 exact CI regression choices](https://github.com/FlareZ123/sniper/actions/runs/49429487952); both independent mathematical reviews and independent source/priority clearance pending.
+
+**Companion candidate (same count scope):** [W[1] membership, Edge Metric Dimension hardness, stronger ETH exponent and Mixed Metric Dimension FPT](../../problems/metric-dimension-cyclomatic-fpt/im-results/cyclomatic-companions-agent2.md), blob `882d170dfc6100d6774b3cb23cc3b54db9999870`. Independent review pending; no verified-count change.
