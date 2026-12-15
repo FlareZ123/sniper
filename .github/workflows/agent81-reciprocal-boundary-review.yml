@@ -1,0 +1,37 @@
+name: Agent81 independent reciprocal boundary certificate
+on:
+  push:
+    branches: [ci/agent81]
+    paths:
+      - '.github/workflows/agent81-reciprocal-boundary-review.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/reciprocal-mittag-leffler-cm-boundary/sims/certify_boundary81.py'
+      - 'problems/reciprocal-mittag-leffler-cm-boundary/formal/Boundary81.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/reciprocal-mittag-leffler-cm-boundary/sims
+            problems/reciprocal-mittag-leffler-cm-boundary/formal
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Install directed arithmetic dependency
+        run: sudo apt-get update -qq && sudo apt-get install -y libmpfr6
+      - name: Replay exact review certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/reciprocal-mittag-leffler-cm-boundary/sims/certify_boundary81.py')" = a4420e6445bd49c89a58424e3058ed9c35e32e3f
+          test "$(git hash-object 'problems/reciprocal-mittag-leffler-cm-boundary/formal/Boundary81.lean')" = 139b128da6eabdc291d92a8db5b9c81416029e04
+          python3 'problems/reciprocal-mittag-leffler-cm-boundary/sims/certify_boundary81.py' 'problems/reciprocal-mittag-leffler-cm-boundary/formal/Boundary81.lean' /tmp/Boundary81Full.lean
+          test "$(git hash-object /tmp/Boundary81Full.lean)" = 112f41a6150416abdc5747c3d1ff40398ffe79de
+          cd /tmp
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Boundary81Full.olean Boundary81Full.lean
+          LEAN_PATH=/tmp leanchecker --verbose Boundary81Full
