@@ -14,122 +14,186 @@ DIGITS = "0123456789abcdefghi"
 A = """03d 03e 03f 04d 05d 06b 06c 06d 07a 07b 08a 08b 13d 13e 13f 13h 13i 14d 15a 15b 15c 15d 16a 16b 16c 16d 17a 17b 18a 1fh 1fi 1gi 24a 24b 24c 24d 25a 25b 25c 25d 269 26a 279 27a 28a 2fh 359 35a 369 36a 379 3di 3ei 3fh 3fi 468 469 479 4di 4eh 4ei 4fh 4fi 5di 5eg 5eh 5ei 5fh 6bi 6ch 6ci 6dg 6dh 6di 6eg 6eh 6ei 7bi 7cf 7cg 7ch 7ci 7df 7dg 7dh 7eg 8ah 8ai 8bh 8bi 8ce 8cf 8cg 8ch 8ci 8df 9bg 9bh 9ce 9cf 9cg 9ch ace acf acg"""
 B = """024 025 06h 07h 08h 09f 09g 09h 0ae 0af 0ag 0ah 0bd 0be 0bf 0bg 0ce 0cf 0cg 15i 16h 16i 17g 17h 18g 18h 19f 19g 19h 1ae 1af 1bd 1be 24i 25h 25i 26g 26h 26i 27g 27h 28g 29e 29f 29g 2ae 2af 2bd 2be 35h 35i 36g 36h 37g 38e 38f 38g 39e 39f 39g 3ad 3ae 3bd 3be 46g 46h 47f 47g 48b 48c 48d 48e 48f 48g 49b 49c 49d 49e 4ac 4ad 4ae 4bd 57b 57c 57d 57e 57f 57g 58b 58c 58d 58e 58f 59b 68b 69b 79b agi bgi cei cfi cgi dfh dfi dgi"""
 
-def decode(s):
+def decode(encoded):
     out = set()
-    for token in s.split():
+    for token in encoded.split():
         face = tuple(DIGITS.index(ch) for ch in token)
         assert len(face) == 3 and tuple(sorted(face)) == face
         out.add(face)
     return out
 
-def separated(f):
-    a, b, c = f
+def separated(face):
+    a, b, c = face
     return min(b - a, c - b, N + a - c) >= 2
 
 def intertwines(a, b):
-    return (a[0] < b[0] < a[1] < b[1] < a[2] < b[2]
-            or b[0] < a[0] < b[1] < a[1] < b[2] < a[2])
+    return (
+        a[0] < b[0] < a[1] < b[1] < a[2] < b[2]
+        or b[0] < a[0] < b[1] < a[1] < b[2] < a[2]
+    )
 
 T, U = decode(A), decode(B)
 faces = [f for f in combinations(range(N), 3) if separated(f)]
 index = {f: i for i, f in enumerate(faces)}
 assert len(faces) == 665 and len(T) == len(U) == K
-assert all(all(not intertwines(x, y) for y in T if x < y) for x in T)
-assert all(all(not intertwines(x, y) for y in U if x < y) for x in U)
+assert all(not intertwines(x, y) for x, y in combinations(sorted(T), 2))
+assert all(not intertwines(x, y) for x, y in combinations(sorted(U), 2))
 assert not (T & U)
 
 def mask(S):
     out = 0
-    for f in S:
-        out |= 1 << index[f]ˆ™]\›ˆİ]‚•KSHHX\ÚÊ
-KX\ÚÊJB˜ÛÛ™ˆHÌH
-ˆ[Š˜XÙ\ÊB™›ÜˆKˆ[ˆ[[Y\˜]J˜XÙ\ÊN‚ˆš]ÈHˆ›Üˆ‹È[ˆ[[Y\˜]J˜XÙ\ÊN‚ˆYˆHOHˆ[™[\Ú[™\Ê‹ÊN‚ˆš]ÈHHšBˆÛÛ™–ÚWHHš]Â‚ˆÈHÛ™KY˜XÙH^Ú[™ÙH\ÈYØ[^XİHÚ[ˆH[œÙ\Y˜XÙHÛÛ™›XİÈÚ]ˆÈÛ™H[™Û›HÛ™Hİ\œ™[˜XÙKˆHÚ^™KLLH[™\[™[Ù]È\™HX^[X[‚™Yˆ™ZYÚ›ÜœÊİ]JN‚ˆİ]H×BˆZ\ÜÚ[™ÈH
+    for face in S:
+        out |= 1 << index[face]
+    return out
 
-H[Š˜XÙ\ÊJHHJHˆİ]BˆÚ[HZ\ÜÚ[™Î‚ˆš]HZ\ÜÚ[™È	ˆ[Z\ÜÚ[™ÂˆZ\ÜÚ[™ÈHš]ˆHHš]˜š]Û[™İ
+TM, UM = mask(T), mask(U)
+conf = [0] * len(faces)
+for i, face in enumerate(faces):
+    bits = 0
+    for j, other in enumerate(faces):
+        if i != j and intertwines(face, other):
+            bits |= 1 << j
+    conf[i] = bits
 
-HHBˆ›ØÚÙ\œÈHÛÛ™–ÚWH	ˆİ]BˆYˆ›ØÚÙ\œÈ[™›ØÚÙ\œÈ	ˆ
-›ØÚÙ\œÈHJHOH‚ˆİ]˜\[™
+def neighbors(state):
+    """All legal one-face exchanges from a size-105 independent set."""
+    out = []
+    missing = ((1 << len(faces)) - 1) ^ state
+    while missing:
+        bit = missing & -missing
+        missing ^= bit
+        i = bit.bit_length() - 1
+        blockers = conf[i] & state
+        if blockers and blockers & (blockers - 1) == 0:
+            out.append((state ^ blockers) | bit)
+    return out
 
-İ]Hˆ›ØÚÙ\œÊHš]
-Bˆ™]\›ˆİ]‚ˆÈ›ÜˆXXÚ\^™XÛÛ\]HÛ™H˜[‹XÛÛ™›XİX]Ú[™Èœ›ÛHÈ]È˜[ˆ[™ˆÈH\[™[˜ŞH\˜ÜÈ\ÙYHH[]YÚÛÛ[[Û‹Z[\˜[[Ü™[K‚™Yˆ˜[—Ù]JŠN‚ˆˆHİ[JHH›ÜˆKˆ[ˆ[[Y\˜]J˜XÙ\ÊHYˆˆ[ˆŠBˆYHÚH›ÜˆH[ˆ˜[™ÙJ[Š˜XÙ\ÊJHYˆHˆH	ˆH[™›İ
-ˆˆH	ˆJWBˆšYÚHÚH›ÜˆH[ˆ˜[™ÙJ[Š˜XÙ\ÊJHYˆˆˆH	ˆH[™›İ
-HˆH	ˆJWBˆYˆHÖÚˆ›Üˆ‹ˆ[ˆ[[Y\˜]JšYÚ
-HYˆ
-ÛÛ™–ÛHˆŠH	ˆWH›Üˆ[ˆYBˆ\ˆHËLWH
-ˆ[ŠšYÚ
-BˆYˆ]YÛY[
-KÙY[ŠN‚ˆ›Üˆˆ[ˆY–ÚWN‚ˆYˆˆ[ˆÙY[ˆÛÛ[YBˆÙY[‹˜Y
-ŠBˆYˆZ—V×H\È›İÜÜÚX›N‚ˆ›ÚYˆYˆ\š–×HÜˆ]YÛY[
-\š–×KÙY[ŠN‚ˆ\š–×HHBˆ™]\›ˆYBˆ™]\›ˆ˜[ÙBˆ\ÜÙ\[ŠY
-HOH[ŠšYÚ
-Bˆ›ÜˆH[ˆ˜[™ÙJ[ŠY
-JN‚ˆ\ÜÙ\]YÛY[
-KÙ]
+def fan_data(apex):
+    F = sum(1 << i for i, face in enumerate(faces) if apex in face)
+    left = [i for i in range(len(faces)) if (TM >> i) & 1 and not ((F >> i) & 1)]
+    right = [i for i in range(len(faces)) if (F >> i) & 1 and not ((TM >> i) & 1)]
+    adj = [[j for j, r in enumerate(right) if (conf[l] >> r) & 1] for l in left]
+    match_right = [-1] * len(right)
 
-JBˆ[HËLWH
-ˆ[ŠY
-Bˆ›Üˆ‹H[ˆ[[Y\˜]J\ŠNˆ[ÚWHH‚˜\˜ÜÈHÖÛ\–Ú—H›Üˆˆ[ˆY–ÚWHYˆˆOH[ÚWWH›ÜˆH[ˆ˜[™ÙJ[ŠY
-JWBˆÈ[š\]Y[™\ÜÈÙˆH\™™XİX]Ú[™È\È\]Z]˜[[ÈXŞXÛXÚ]HÙˆBˆÈ[\›˜][™È\[™[˜ŞHYÜ˜\‚ˆÛÛÜˆHÌH
-ˆ[ŠY
-BˆYˆš\Ú]
-JN‚ˆYˆÛÛÜ–ÚWHOHNˆ™]\›ˆ˜[ÙBˆYˆÛÛÜ–ÚWHOHˆ™]\›ˆYBˆÛÛÜ–ÚWHHBˆYˆ›İ[
-š\Ú]
-ŠH›Üˆˆ[ˆ\˜ÜÖÚWJNˆ™]\›ˆ˜[ÙBˆÛÛÜ–ÚWHH‚ˆ™]\›ˆYBˆ\ÜÙ\[
-š\Ú]
-JH›ÜˆH[ˆ˜[™ÙJ[ŠY
-JJBˆYÜÜÈHŞˆH›ÜˆK[ˆ[[Y\˜]JY
-_Bˆ™]\›ˆ‹YšYÚY‹\‹YÜÜÂ‚‘‘HÙ˜[—Ù]JŠH›Üˆˆ[ˆ˜[™ÙJŠWB‚™YˆÛÛ[[Û—Ù˜[—Ü›İ]Jİ]KŠN‚ˆ‹YšYÚY‹\‹YÜÜÈH‘İ—BˆH
-H	ˆŠK˜š]ØÛİ[
+    def augment(i, seen):
+        for j in adj[i]:
+            if j in seen:
+                continue
+            seen.add(j)
+            if match_right[j] < 0 or augment(match_right[j], seen):
+                match_right[j] = i
+                return True
+        return False
 
-BˆHH
-İ]H	ˆŠK˜š]ØÛİ[
+    assert len(left) == len(right)
+    for i in range(len(left)):
+        assert augment(i, set())
+    match_left = [-1] * len(left)
+    for j, i in enumerate(match_right):
+        match_left[i] = j
+    arcs = [
+        [match_right[j] for j in adj[i] if j != match_left[i]]
+        for i in range(len(left))
+    ]
+    color = [0] * len(left)
 
-BˆÛÛ[[ÛˆHH	ˆİ]H	ˆ‘‚ˆ™[XZ[š[™ÈHÛYÜÜÖÚWH›ÜˆH[ˆYYˆ
-ÛÛ[[ÛˆˆJH	ˆ_BˆÚ[™ÙYHYBˆÚ[HÚ[™ÙY‚ˆÚ[™ÙYH˜[ÙBˆ›ÜˆH[ˆ\J™[XZ[š[™ÊN‚ˆYˆ[J\–Ú—H›İ[ˆ™[XZ[š[™È›Üˆˆ[ˆY–ÚWJN‚ˆ™[XZ[š[™Ëœ™[[İ™JJBˆÚ[™ÙYHYBˆ™]\›ˆˆ
-ˆÈHHHHˆ
-ˆ[Š™[XZ[š[™ÊB‚ˆÈÚXÚÈ]H[š]X[Z\ˆ\ÈH^XİMÍˆ˜[ˆ›İ[™[™›ÈÛ™KY›\ˆÈœšYÙH›İYÚ[H\^]Z[š[™ÈHX^[][H[˜ÚY[˜ÙK‚š[˜ÈHÜİ[Jˆ[ˆˆ›Üˆˆ[ˆJH›Üˆˆ[ˆ˜[™ÙJŠWB˜\ÜÙ\İ[J[˜ÊHOHŒÌ[™X^
-[˜ÊHOHÍ˜\^\ÈHİˆ›Üˆ‹[ˆ[[Y\˜]J[˜ÊHYˆOHÍBš[š]X[Ü›İ]\ÈHØÛÛ[[Û—Ù˜[—Ü›İ]JSKŠH›Üˆˆ[ˆ˜[™ÙJŠWB˜\ÜÙ\Z[Š[š]X[Ü›İ]\ÊHOHMÍ‚›Û™WÙ›\ØœšYÙ\ÈH×B™›Üˆˆ[ˆ\^\Î‚ˆˆH‘İ—VÌBˆ›ÜˆH[ˆ‚ˆZHH[™^ØWBˆYˆ
-ˆˆZJH	ˆNˆÛÛ[YBˆ›ØÚÙ\œÈHÛÛ™–ØZWH	ˆSBˆYˆ›ØÚÙ\œÈ[™›ØÚÙ\œÈ	ˆ
-›ØÚÙ\œÈHJHOH‚ˆˆH›ØÚÙ\œË˜š]Û[™İ
+    def visit(i):
+        if color[i] == 1:
+            return False
+        if color[i] == 2:
+            return True
+        color[i] = 1
+        if not all(visit(j) for j in arcs[i]):
+            return False
+        color[i] = 2
+        return True
 
-HHBˆYˆ›İ
-ˆˆŠH	ˆN‚ˆÛ™WÙ›\ØœšYÙ\Ë˜\[™
+    assert all(visit(i) for i in range(len(left)))
+    left_pos = {face_index: i for i, face_index in enumerate(left)}
+    return F, left, adj, match_right, left_pos
 
-‹K˜XÙ\ÖØ—JJB˜\ÜÙ\›İÛ™WÙ›\ØœšYÙ\Â‚ˆÈ^]\İ[\İ[˜İİ]\È]\İ[˜ÙHLÈœ›ÛHKˆ›Üˆ]™\Hİ]H™XXÚYˆÈØ[İ[]H[NHÛÛ[[Û‹Y˜[ˆ›İ]\Èœ›ÛH[™YH™Yš^[™İ‚œÙY[ˆHÕS_B™œ›ÛY\ˆHÕS_B˜Ûİ[ÈH×B˜™\İH
-L
-ŠK›Û™K›Û™K›Û™JB™›Üˆ\[ˆ˜[™ÙJKŠN‚ˆHÙ]
+FAN = [fan_data(v) for v in range(N)]
 
-Bˆ›Üˆİ]H[ˆœ›ÛY\‚ˆ\]J™ZYÚ›ÜœÊİ]JJBˆ™Y™™\™[˜ÙWİ\]JÙY[ŠBˆÙY[‹\]J
-Bˆœ›Û)er = nxt
+def common_fan_route(state, apex):
+    F, left, adj, match_right, left_pos = FAN[apex]
+    tT = (TM & F).bit_count()
+    tU = (state & F).bit_count()
+    common = TM & state & ~F
+    remaining = {
+        left_pos[i] for i in left if (common >> i) & 1
+    }
+    changed = True
+    while changed:
+        changed = False
+        for i in tuple(remaining):
+            if any(match_right[j] not in remaining for j in adj[i]):
+                remaining.remove(i)
+                changed = True
+    return 2 * K - tT - tU - 2 * len(remaining)
+
+incidence = [
+    sum(v in face for face in T | U)
+    for v in range(N)
+]
+assert sum(incidence) == 630 and max(incidence) == 34
+maximizing_apexes = [v for v, count in enumerate(incidence) if count == 34]
+initial_routes = [common_fan_route(UM, v) for v in range(N)]
+assert min(initial_routes) == 176
+
+# No single exchange from U to a face of T gives the earlier bridge
+# improvement at any apex attaining combined incidence 34.
+one_flip_bridges = []
+for apex in maximizing_apexes:
+    F = FAN[apex][0]
+    for face in T:
+        i = index[face]
+        if (F >> i) & 1:
+            continue
+        blockers = conf[i] & UM
+        if blockers and blockers & (blockers - 1) == 0:
+            j = blockers.bit_length() - 1
+            if not ((F >> j) & 1):
+                one_flip_bridges.append((apex, face, faces[j]))
+assert not one_flip_bridges
+
+# Exhaust every distinct endpoint at prefix distance 1 through 5.
+# For endpoints disjoint from T, the Hall-tight common set is empty, so
+# the fan route is simply 2K - t_apex(T) - t_apex(endpoint).
+seen = {UM}
+frontier = {UM}
+counts = []
+best = (10**9, None, None)
+for depth in range(1, 6):
+    nxt = set()
+    for state in frontier:
+        nxt.update(neighbors(state))
+    nxt.difference_update(seen)
+    seen.update(nxt)
+    frontier = nxt
     counts.append(len(frontier))
     for state in frontier:
-        for v, (F, *_rest) in enumerate(FD):
-            tT = (TM & F).bit_count()
-            tU = (state & F).bit_count()
-            common_count = (TM & state & ~F).bit_count()
-            optimistic = 2 * K - t T - tU - 2 * common_count
-            if depth + optimistic >= best[0]:
-                continue
-            route = common_fan_route(state, v)
-            total = depth + route
-            if total < best[0]:
-                best = (total, depth, v, state)
+        if not (state & TM):
+            for apex, (F, *_rest) in enumerate(FAN):
+                route = 2 * K - (TM & F).bit_count() - (state & F).bit_count()
+                total = depth + route
+                if total < best[0]:
+                    best = (total, depth, apex)
+        else:
+            for apex in range(N):
+                route = common_fan_route(state, apex)
+                total = depth + route
+                if total < best[0]:
+                    best = (total, depth, apex)
 
 assert counts == [38, 720, 9088, 86096, 653735]
 assert best[0] == 176, best
-best_state = best[3]
-added_bits = best_state & ~UM
-removed_bits = UM & ~best_state
-assert added_bits.bit_count() == removed_bits.bit_count() == best[1]
-added_faces = [faces[i] for i in range(len(faces)) if (added_bits >> i) & 1]
-removed_faces = [faces[i] for i in range(len(faces)) if (removed_bits >> i) & 1]
 print(json.dumps({
     "triangulations": 2,
     "faces_per_triangulation": K,
     "universe_faces": len(faces),
-    "incidence": inc,
-    "maximum_incidence": max(inc),
-    "maximizing_apexes": apexes,
+    "incidence": incidence,
+    "maximum_incidence": max(incidence),
+    "maximizing_apexes": maximizing_apexes,
     "initial_best_fan_route": min(initial_routes),
     "one_flip_bridges_at_maximizing_apexes": len(one_flip_bridges),
     "new_states_at_depth_1_2_5": counts,
@@ -137,8 +201,5 @@ print(json.dumps({
     "best_prefix_plus_common_fan_route_through_depth_5": best[0],
     "best_route_depth": best[1],
     "best_route_apex": best[2],
-    "best_route_added_faces": added_faces,
-    "best_route_removed_faces": removed_faces,
-    "best_route_common_faces": (TM & best_state).bit_count(),
     "full_flip_distance": "unknown",
 }, sort_keys=True))
