@@ -1,0 +1,28 @@
+name: Agent61 local three-for-two exchange certificate
+on:
+  push:
+    branches: [ci/agent61]
+    paths:
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/local_exchange61.py'
+      - 'problems/wowii-389a-degree-quartile-2domination/formal/LocalExchange61.lean'
+      - '.github/workflows/agent61-local-exchange.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/wowii-389a-degree-quartile-2domination/sims/local_exchange61.py
+            problems/wowii-389a-degree-quartile-2domination/formal/LocalExchange61.lean
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Replay local exchange search and domination witness
+        run: python3 problems/wowii-389a-degree-quartile-2domination/sims/local_exchange61.py
+      - name: Kernel-check exchange cardinality and 2-domination theorem
+        run: lean problems/wowii-389a-degree-quartile-2domination/formal/LocalExchange61.lean
