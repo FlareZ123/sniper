@@ -1,0 +1,71 @@
+name: Agent89 common adjacent subgroup exact decision
+on:
+  push:
+    branches: [ci/agent89]
+    paths:
+      - 'problems/proper-hat-guessing-wheels/sims/w7_six_world_adjacent_agent89.py'
+      - '.github/workflows/agent89-w7-adjacent-subgroups.yml'
+permissions:
+  contents: read
+jobs:
+  decide:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        hubs: [5, 6]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/proper-hat-guessing-wheels/sims/w7_triple_patterns_agent89.py
+            problems/proper-hat-guessing-wheels/sims/w7_six_world_adjacent_agent89.py
+            problems/proper-hat-guessing-wheels/sims/CheckLRAT54.lean
+          sparse-checkout-cone-mode: false
+      - name: Pinned tools
+        shell: bash
+        run: |
+          set -euxo pipefail
+          curl -fsSL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          git clone --depth 1 --branch rel-2.1.2 https://github.com/arminbiere/cadical.git
+          test "$(git -C cadical rev-parse --short HEAD)" = 3ff42f0
+          cd cadical
+          ./configure
+          make -j2
+          echo "$PWD/build" >> "$GITHUB_PATH"
+      - name: Exact decide and check
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT=problems/proper-hat-guessing-wheels/sims
+          SCRIPT="$ROOT/w7_six_world_adjacent_agent89.py"
+          mkdir -p out
+          n=${{ matrix.hubs }}
+          python "$SCRIPT" "$n" out/case.cnf | tee out/generator.log
+          set +e
+          timeout -k 10 360 cadical --lrat --no-binary out/case.cnf out/case.lrat > out/solver.log 2>&1
+          status=$?
+          set -e
+          if test "$status" -eq 10; then
+            python "$SCRIPT" "$n" --verify out/solver.log out/witness.json | tee out/summary
+            rm -f out/case.lrat
+          elif test "$status" -eq 20; then
+            lean --trust=0 --error=hasSorry -DwarningAsError=true --run "$ROOT/CheckLRAT54.lean" out/case.cnf out/case.lrat | tee out/check.log
+            grep -q 'LRAT ACCEPT' out/check.log
+            echo UNSAT_LRAT_ACCEPTED | tee out/summary
+            gzip -f out/case.lrat
+          else
+            echo "UNKNOWN exit=$status" | tee out/summary
+            rm -f out/case.lrat
+          fi
+          sha256sum out/case.cnf > out/cnf.sha256
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: adjacent-subgroup-${{ matrix.hubs }}
+          path: out
