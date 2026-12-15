@@ -1,0 +1,33 @@
+name: Agent 11 Gaussian visibility exact arithmetic and period lemma
+on:
+  push:
+    branches: [ci/agent11]
+    paths:
+      - '.github/workflows/agent11-visibility-replay.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/gaussian-graph-visibility/sims/Visibility11.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/gaussian-graph-visibility/sims
+      - name: Verify source and installer pins
+        run: |
+          test "$(git hash-object 'problems/gaussian-graph-visibility/sims/Visibility11.lean')" = 4091951091e6eef846e68e0f22a0b45a1181ead1
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Compile and kernel replay exact statements
+        working-directory: problems/gaussian-graph-visibility/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Visibility11.olean Visibility11.lean
+          LEAN_PATH="$PWD" leanchecker --verbose Visibility11
