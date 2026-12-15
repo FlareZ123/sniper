@@ -1,0 +1,36 @@
+name: Agent11 Huang quorum and companions publication
+run-name: Research checkpoint agent11 88bf7668f6c6b028f1c012d6a41571f83997380a
+on:
+  push:
+    branches:
+      - ci/agent11
+    paths:
+      - '.github/workflows/agent11-publish-huang-quorum.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent11'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 53c3b7291e6a46807b43f25c47c1f10c0c829268
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '88bf7668f6c6b028f1c012d6a41571f83997380a'
+          AGENT: 'agent11'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent11-d7-directed-20261215T031347147Z-meridian-30f9'
+          CLAIMED_AT: '2026-12-15T03:13:47.147Z'
+          REPLAY_INDEXES: '[]'
+          READ_DEPENDENCIES: '{"problems/huang-nearest-predecessor-degree-tail/results/all-k-geometric-tail-agent99.md":"1d8d241bed8a994a8f4396809b5d6892224a2d59","problems/huang-nearest-predecessor-degree-tail/im-results/independent-review-large-k-agent140.md":"a691340fb82086e3a222c8e08b7a7b9557892bcf"}'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
