@@ -81,23 +81,24 @@ def core_capacity(m, j):
 
 def partial_representations(code, max_complete=2, max_gap=2):
     positive = [w for w in code if "a" in w]
-    for n in range(max_complete + 1):
-        for complete in product(positive, repeat=n):
-            for gaps in product(range(max_gap + 1), repeat=n):
-                prefix = ""
-                for w, gap in zip(complete, gaps):
-                    prefix += w + "b" * gap
-                for final in positive:
-                    for cut in range(1, len(final)):
-                        x = prefix + final[:cut]
-                        if x.count("a"):
-                            yield x, prefix + final
+    for leading in range(max_gap + 1):
+        for n in range(max_complete + 1):
+            for complete in product(positive, repeat=n):
+                for gaps in product(range(max_gap + 1), repeat=n):
+                    prefix = "b" * leading
+                    for w, gap in zip(complete, gaps):
+                        prefix += w + "b" * gap
+                    for final in positive:
+                        for cut in range(1, len(final)):
+                            x = prefix + final[:cut]
+                            if x.count("a"):
+                                yield x, prefix + final, leading
 
 
-def shell_bound(N, J, t, r):
+def shell_bound(N, J, t, r, leading):
     m = N + t
-    k = J + r
-    return sum(core_capacity(m, j) for j in range(max(0, k - 4), k + 1))
+    k = J + r - leading
+    return sum(core_capacity(m, j) for j in range(max(0, k - 4), k + 1)))
 
 
 def main():
@@ -149,9 +150,12 @@ def main():
     print("PASS distinct partial prefixes:", representation_count)
     print("PASS completion shells:", shell_count)
     print("PASS global core-layer injectivity checks:", core_layer_checks)
-    print("PASS boundary-phase and exterior-padding controls")
+    assert is_ud(("b", "abba"))
+    assert is_ud(("b", "ab", "aab"))
+    assert trim_core("ab")[0] == trim_core("bab")[0] == "a"
+    print("PASS trailing-b phase and exterior-padding controls")
     print("scope: two positive-a codewords, word length <=5,")
-    print("       <=2 completed factors, internal gaps <=2")
+    print("       <=2 completed factors, leading/internal gaps <=2")
 
 
 if __name__ == "__main__":
