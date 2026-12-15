@@ -35,6 +35,10 @@ theorem unit_lower_large (p d M m n q : Int) (hM : M <= 2*m)
     omega
 theorem half_above_third (p h : Int) (hp : 5 <= p) (hodd : p=2*h+1) :
     p <= 3*h := by omega
+theorem three_basis_budget (N p U V W : Int)
+    (hu : N-4*p+4 <= U) (hv : N-4*p+4 <= V)
+    (hw : N-4*p+4 <= W) (hs : U+V+W <= N) : N <= 6*p-6 := by omega
+#print axioms three_basis_budget
 #print axioms prefix_budget
 #print axioms axial_overshoot
 #print axioms diagonal_overshoot

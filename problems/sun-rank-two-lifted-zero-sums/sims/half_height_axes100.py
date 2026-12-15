@@ -9,6 +9,9 @@ counts=Counter()
 for p in range(5,102,2):
     if not prime(p):
         continue
+    slopes={(1,1),(1,p-1),(0,1),(1,pow(2,-1,p)),(1,0),(1,2)}
+    assert len(slopes)==6
+    counts["six_lines"]+=1
     h=(p-1)//2
     d=h+1
     for m in range(2,p+1):

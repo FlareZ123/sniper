@@ -56,7 +56,7 @@ For arbitrary equal-size sublists, pair the occurrences in any order. If their t
 
 Both diagonals are present since their total is >=2p-1 but each has at most 2p-2. If each diagonal has a sign group of size >=ceil(d/2), choose that many occurrences from each: their combined magnitude is >=d, contradicting section 4. Thus the smaller diagonal has total M<=2(ceil(d/2)-1)<=d-1.
 
-Let m be the larger sign-group size in this smaller diagonal. Then 1<=m, M<=2m and 2m<=d-1. Each sign on the larger diagonal has count n>=p-M: the other sign has at most p-1 by section 3. In particular n>=m. Let q be the count of its nonunit magnitudes.
+The larger diagonal has both sign counts at least p-M>=p-(d-1)>ceil(d/2)-1. Consequently neither sign of the smaller diagonal can reach ceil(d/2), by section 4. Let m be its larger sign-group size. Then 1<=m, M<=2m and 2m<=d-1. Each sign on the larger diagonal has count n>=p-M: the other sign has at most p-1 by section 3. In particular n>=m. Let q be the count of its nonunit magnitudes.
 
 Apply section 4 to the m largest magnitudes of this major sign and the m occurrences of the minor sign. We get
 2m+min(m,q)<=d-1.
@@ -65,11 +65,21 @@ If 3m>d-1, the inequality implies q<=d-1-2m. Therefore n-q>=p-M-d+1+2m>=p-d+1=h+
 
 If 3m<=d-1, section 3 and n>=p-2m give 2q<=2m-1, hence q<=m-1. Then n-q>=p-3m+1>=p-d+2>h+1.
 
-Applying this to both signs of the larger diagonal, both of its unit types occur at least h+1 times. Together with the four given axis unit types these are an exact six-type lifted hexagon ±e1, ±e2, ±(e1+e2) or ±(e1-e2), each of height >=h>=ceil(p/3).
+Applying this to both signs of the larger diagonal, both of its unit types occur at least h+1 times. Together with the four given axis unit types these are an exact six-type lifted hexagon ±e1, ±e2, ±(e1+e2) or ±(e1-e2), each of height >=h. By negating e2 if needed take c=a+b, where a=e1 and b=e2.
 
-Invoke Agent 63's exact lower-height hexagonal-core bound (proof: [hexagonal-core-lower-height-agent63.md](hexagonal-core-lower-height-agent63.md), published proof blob 191061561ea8d7b7df102fa2e1024859dd2bf865): a short-bad sequence with such a core has length at most 6p-6. This contradicts the hypothesis. QED.
+## 6. Self-contained finish using three bases
 
-## Dependency and verification status
+In each of the bases (a,b), (a,c), and (b,c), the four signed axis unit types have heights at least h. Each is invertible modulo p². Apply section 2 in each basis: outside its two diagonal residue lines there are at most 4p-4 occurrences. Thus its union of two diagonal residue lines contains at least N-4p+4 occurrences, where N=|S|.
 
-The only external mathematical dependency within this proof is the stated Agent 63 hexagonal-core bound, still an author-level result awaiting independent review. The reduction from crossed antipodal pairs to the hexagonal core is self-contained and does not assume the universal higher correction theorem, rigidity or an a priori height bound. All those needed here follow from the four given types. Lean checks the scalar inequalities; the accompanying Python diagnostic checks finite parameter ranges, not the full structural proof. No original-question count or full Gate A status changes. The remaining problem is to force the four sufficiently heavy antipodal types, or handle obstructions missing them.
+The three diagonal unions are respectively the lines spanned by
+    (c, a-b), (b, 2a+b), (a, a+2b).
+Their six projective slopes in coordinates (a,b) are 1,-1,infinity,1/2,0,2. For p>=5 they are pairwise distinct: the only potentially vanishing differences among the finite slopes require p=2 or p=3. Every sequence residue is nonzero, so the three unions are pairwise disjoint on the indexed occurrences.
+
+Consequently
+    3(N-4p+4) <= N,
+i.e. N<=6p-6. This contradicts N>=6p-5 and proves the theorem without invoking any other short-gate result. QED.
+
+## Verification and scope
+
+The proof is self-contained and does not assume the universal higher correction theorem, a hexagonal-core theorem, rigidity, or an a priori height bound. All those needed here follow from the four given types. Lean checks the scalar inequalities; the accompanying Python diagnostic checks finite parameter ranges, not the full structural proof. Independent mathematical review is pending. No original-question count or full Gate A status changes. The remaining problem is to force the four sufficiently heavy antipodal types, or handle obstructions missing them.
 
