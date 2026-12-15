@@ -1,0 +1,39 @@
+name: Agent 75 minority detector exact checks
+on:
+  push:
+    branches:
+      - ci/agent75
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/quantum-memory-biased-transitions/sims
+      - name: Exact rational-quadratic projector tests
+        run: python3 problems/quantum-memory-biased-transitions/sims/detector_minority75.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check frozen A143 and new A75 arithmetic
+        run: |
+          set -euo pipefail
+          cd problems/quantum-memory-biased-transitions/sims
+          test "$(git hash-object IntegralMinority143.lean)" = 84afd09940733c969a27d39e445dff12c3d6d2ff
+          lean --version
+          for source in IntegralMinority143.lean DetectorMinority75.lean; do
+            lean "$source" | tee "$RUNNER_TEMP/$source.log"
+            if grep -q 'sorryAx' "$RUNNER_TEMP/$source.log"; then exit 1; fi
+          done
