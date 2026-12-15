@@ -1,0 +1,25 @@
+name: Agent 65 exact equal-row separated coefficient signs
+
+on:
+  push:
+    branches:
+      - ci/agent65
+    paths:
+      - .github/workflows/agent65-equal-row-cut-sign.yml
+      - problems/skew-fkm-shift-bound/sims/equal_row_cut_sign65.py
+
+permissions:
+  contents: read
+
+jobs:
+  exact-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/skew-fkm-shift-bound/sims/equal_row_cut_sign65.py
+      - name: Exact reciprocal coefficient and Darboux interval checks
+        run: python3 problems/skew-fkm-shift-bound/sims/equal_row_cut_sign65.py
