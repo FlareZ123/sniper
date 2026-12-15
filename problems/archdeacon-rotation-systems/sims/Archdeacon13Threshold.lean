@@ -79,22 +79,29 @@ theorem order13_two_high_deletions
   omega
 
 
+/-- The old order-10 bound omitted one of the ten deletion terms. -/
+theorem old_order10_at_most_one_high_not_strict :
+    6 * 144 <= 90 + 9 * 87 := by
+  decide
+
+/-- Corrected complete two-parent inequalities, counting all m deletions. -/
 theorem high_chain_two_parent_cuts :
-    4 + 5 * 3 < 2 * 11 ∧
-    12 + 5 * 10 < 3 * 25 ∧
-    26 + 6 * 24 < 4 * 49 ∧
-    52 + 7 * 48 < 5 * 88 ∧
-    90 + 8 * 87 < 6 * 144 ∧
+    4 + 5 * 3 < 2 * 10 ∧
+    12 + 6 * 9 < 3 * 24 ∧
+    26 + 7 * 23 < 4 * 48 ∧
+    52 + 8 * 47 < 5 * 86 ∧
+    90 + 9 * 85 < 6 * 144 ∧
     150 + 10 * 143 < 7 * 227 ∧
     230 + 11 * 226 < 8 * 340 ∧
     345 + 12 * 339 < 9 * 491 := by
   decide
 
+/-- Exact average-deletion ceilings for the corrected cut vector. -/
 theorem high_chain_largest_parent_ceilings :
-    6 * 4 >= 2 * 11 ∧ 6 * 3 < 2 * 11 ∧
-    7 * 11 >= 3 * 25 ∧ 7 * 10 < 3 * 25 ∧
-    8 * 25 >= 4 * 49 ∧ 8 * 24 < 4 * 49 ∧
-    9 * 49 >= 5 * 88 ∧ 9 * 48 < 5 * 88 ∧
+    6 * 4 >= 2 * 10 ∧ 6 * 3 < 2 * 10 ∧
+    7 * 11 >= 3 * 24 ∧ 7 * 10 < 3 * 24 ∧
+    8 * 24 >= 4 * 48 ∧ 8 * 23 < 4 * 48 ∧
+    9 * 48 >= 5 * 86 ∧ 9 * 47 < 5 * 86 ∧
     10 * 87 >= 6 * 144 ∧ 10 * 86 < 6 * 144 ∧
     11 * 145 >= 7 * 227 ∧ 11 * 144 < 7 * 227 ∧
     12 * 227 >= 8 * 340 ∧ 12 * 226 < 8 * 340 ∧

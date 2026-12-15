@@ -77,7 +77,7 @@ A conservative corrected chain avoids that gap without relying on parity or any 
 
 Thus every system at the new cut has at least two distinct deletions in the previous high family. The high command now uses the cut vector 4, 10, 24, 48, 86, 144, 227, 340, 491 from orders 5 through 13. For every generated pair, minOne filters only those pairs for which at least one parent fails the average-deletion lower bound; the two-parent inequality guarantees the second parent is also in the previous family.
 
-The order-11 and order-12 caps remain author-level exact computer-assisted results from A24, not independently reviewed premises. The corrected arithmetic does not strengthen those results or establish the original conjecture.
+The corrected strict inequalities, the exact average-deletion ceilings, and the failure of the old m=10 inequality are kernel-checked in Archdeacon13Threshold.lean using Lean 4.36.0-rc2. The order-11 and order-12 caps remain author-level exact computer-assisted results from A24, not independently reviewed premises. The corrected arithmetic does not strengthen those results or establish the original conjecture.
 
 ## Gluing completeness audit and regression
 
