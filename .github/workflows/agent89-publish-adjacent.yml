@@ -1,0 +1,35 @@
+name: Agent89 guarded adjacent theorem publication
+run-name: Agent89 adjacent theorem checkpoint ee55f44
+on:
+  push:
+    branches:
+      - ci/agent89
+    paths:
+      - '.github/workflows/agent89-publish-adjacent.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f68ff2c7f838e27ea2a27472b67509c2982ceecb
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'ee55f44ded5821cd1940068a670ce03455e62fab'
+          AGENT: 'agent89'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent89-d14-20261215T0106Z-math-orchid-b5e2'
+          CLAIMED_AT: '2026-12-15T01:07:15.953Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/proper-hat-guessing-wheels/im-results/isolated-exception-agent89.md":"33cb3ea9ecbf4b8f1ae10eb7804cddb4173d4f57"}'
+        run: python3 scripts/publish_research_checkpoint.py
