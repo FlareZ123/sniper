@@ -140,5 +140,23 @@ class LayoutTests(unittest.TestCase):
         self.assertTrue(any("archive mismatch" in error for error in errors))
 
 
+    def test_agent_directory_names_are_canonical(self):
+        valid = ("agent1", "agent9", "agent10", "agent148",
+                 "director", "critic", "organizer")
+        invalid = ("agent0", "agent01", "Agent1", "agent-1", "organizers")
+        for name in valid:
+            self.put(f"agents/{name}/memory.md")
+        for name in invalid:
+            self.put(f"agents/{name}/memory.md")
+
+        errors, warnings, mailboxes, messages = validate(self.root)
+        self.assertEqual(warnings, [])
+        self.assertEqual((mailboxes, messages), (0, 0))
+        self.assertEqual(len(errors), len(invalid))
+        for name in invalid:
+            self.assertTrue(any(error.startswith(f"agents/{name}:") for error in errors),
+                            (name, errors))
+
+
 if __name__ == "__main__":
     unittest.main()
