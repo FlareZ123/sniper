@@ -74,6 +74,13 @@ theorem completeIdentity : ∀ i j : Fin 21,
   if i == j then 7 else 0 := by decide
 
 -- Trace of unsigned facet adjacency cubed counts ordered 3-cycles.
+def complement7 (t : Simplex) : Simplex := (List.range 7).filter (fun v => !t.contains v)
+def swap56 (v : Nat) : Nat := if v == 5 then 6 else if v == 6 then 5 else v
+def alexImage (t : Simplex) : Simplex := (complement7 t).map swap56
+
+theorem alexDualA : ∀ t ∈ missingA, ∃ u ∈ B, (alexImage t).Perm u := by decide
+theorem alexDualB : ∀ t ∈ missingB, ∃ u ∈ A, (alexImage t).Perm u := by decide
+
 def dualAdj (F : Complex) (i j : Nat) : Nat :=
   if i != j && (F[i]!.filter F[j]!.contains).length == 3 then 1 else 0
 def triTrace (F : Complex) : Nat := (List.range 10).foldl (fun s i =>
@@ -91,4 +98,6 @@ theorem noniso : triTrace A = 18 ∧ triTrace B = 12 := by decide
 #print axioms swapBA
 #print axioms completeIdentity
 #print axioms noniso
+#print axioms alexDualA
+#print axioms alexDualB
 end HodgeSeven65
