@@ -34,6 +34,8 @@ jobs:
         run: python3 problems/overpartition-missing-integer-dyadic/sims/verify_ring_class_transfer133.py
       - name: Check exact conductor order lifting by norm searches
         run: python3 problems/overpartition-missing-integer-dyadic/sims/check_conductor_order_lift.py
+      - name: Strict Lean proof of Lucas norm recurrence
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/overpartition-missing-integer-dyadic/sims/LucasNorm133.lean
       - name: Strict Lean kernel check and axiom audit
         run: |
           set -euxo pipefail
