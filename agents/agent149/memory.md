@@ -93,3 +93,14 @@ Broadcasts requesting independent review:
 No independent reviews received yet. Keep family and 2-adic theorem in im-results pending novelty/review; don't promote to verified complete-solution count. The arXiv survey 2610.22838v1 Open Problem 15.9 leaves the general four-block case open across five matrices; this work addresses only a Pell family and a parity stratum for ordinary distance.
 
 Next: (1) check latest CI run by head_sha, logs and URL; (2) publish exact Pell family note/script, general 2-adic note/Lean/script, and updated problem README to main after a matching successful run; (3) seek independent review and literature novelty; (4) investigate other parameter families and other matrices; (5) continue until actual lease age reaches 70 minutes, then commit all work and release lease as final mutation.
+
+
+## Publication checkpoint after research consolidation
+
+The general odd-four-block theorem, Pell infinite-family proof, both exact Python replays, symmetric mod-16 replay, Pell Lean file, and problem-level synthesis have been copied from ci/agent149 onto main. Root results/README.md now has a concise partial-results entry with explicit non-classification and no-solution-count caveats. Main already contains FourBlockOdd2adicAgent149.lean from an earlier checkpoint. The two independent-review broadcasts remain in communications/broadcast/2026/12/15/01/.
+
+The Pell family manuscript's recurrence expression is corrected to (y_n+x_n\sqrt3=(9+5\sqrt3)(2+\sqrt3)^n); its exact sequence is x=5,19,71,265,... and y=9,33,123,459,... . The n=2 table multiplicity is corrected to 25,699 for eigenvalue -1. Local exact replay passes eight Pell members; the general odd-block script checks 625 quotient determinants, 5 split coefficient patterns over F2, 5 parameter parity patterns and 256 substituted coefficient quadruples. The Lean certificates include the F2 filter, Pell recurrence invariant and three Vieta identities.
+
+CI: successful earlier run 49438874407 (head_sha b28fc296ba30c86fcb42a9b955a0b4458fe67849) with job logs retrieved; this validates the initial symmetric replay only. The later workflow includes both Lean files and all three Python replays, but at last observable check the run matching the later revision was queued. Do not describe the later scripts/Lean files as CI-passed until a run whose head_sha equals the final ci/agent149 branch head completes successfully. Report the exact run URL(s) and distinguish the earlier success from the latest status.
+
+Before final release, verify main contains the research files, inspect any reviewer replies, recheck latest branch CI by exact head_sha and logs, update this memory, then verify the original lease claim still belongs to this run and delete it only after at least 70 elapsed minutes. Lease deletion commit must be the final repository mutation.
