@@ -109,3 +109,30 @@ There are four operations on the two-root-child tree \(T\). The left-leaf operat
 The recursive maps and growth operation are those of Beaton and Britt, *23-1-4 avoiding permutations and the powered Catalan numbers*, arXiv:2612.16039v1, Definitions 3--7 and Section 6.1.
 
 The colocated checker transcribes \(\theta,\phi,\Psi,\Lambda,\Omega_T\). Its layered audit checks all 255 layered parents of sizes 1--8 and 3,071 successors. Its general audit enumerates all 3,893 23-1-4 avoiders of sizes 1--7, checks \(\Lambda(\Psi(P))=P\), and checks the rightmost-branch and forced-prefix statements for all 2,075 avoiders whose prefix before 1 is decreasing, covering 16,958 successor trees. It also checks the exact \(k=1\) and \(k=2\) formulas on every relevant avoider through size 7, together with Callan validity, distinctness, 23-1-4 avoidance, and \(\theta(\phi(T))=T\) on generated successors. These finite computations corroborate the all-size proofs; they do not replace them.
+
+## Theorem 4: four universal successors for every parent with at least two minima
+
+Let \(P=L1R\) be any 23-1-4 avoider with \(k=\operatorname{rmin}(P)\ge2\). Its exact successor set always contains the following four distinct permutations:
+\[
+\begin{aligned}
+Q_{\mathrm{leaf}}&=(L+1)\,1\,2\,(R+1),\\
+Q_{\mathrm{all}\ U}&=(L+1)\,1\,(R+1)\,2,\\
+Q_{\mathrm{right}}&=(L+1)\,2\,1\,(R+1),\\
+Q_{\mathrm{all}}&=(L+1)\,2\,(R+1)\,1.
+\end{aligned}
+\]
+They correspond, respectively, to left-leaf growth, the interval consisting of all root children of \(U=\theta(\Psi(\overline R))\) but not \(V\), the interval consisting only of \(V=\Psi(\overline L)\), and the interval consisting of all root children of \(T=\Psi(P)=U\cdot V\).
+
+**Proof.** The leaf case follows from the identity
+\[
+\Lambda(\phi(U_{\mathrm{leaf}}))=1\,(\Lambda(\phi(U))+1),
+\]
+which is immediate from the first inverse step: \(\phi\) removes the new left leaf and appends the new rightmost sentinel, and \(\Lambda\) then splits that sentinel. Since \(\phi(U)=\Psi(\overline R)\), the local right factor is \(\overline R\); the local new value 1 maps to ambient value 2 and the remaining values map to \(R+1\). Splitting off \(V^+\) contributes \(L+1\), followed by the global pivot 1. This gives \(Q_{\mathrm{leaf}}\).
+
+For the interval containing all root children of \(U\), but not \(V\), the new rightmost root child is the inserted parent of the whole \(U\)-forest. Applying \(\phi\) contracts that parent, applies \(\phi\) to \(U\), and reinserts a parent above all root children of \(\phi(U)=\Psi(\overline R)\). The inverse image of this all-child operation is \((\overline R+1)1\); when embedded as the right factor, its local value 1 becomes ambient 2. Thus the right factor is \((R+1)2\), giving \(Q_{\mathrm{all}\ U}\).
+
+For the interval consisting only of \(V\), the new rightmost subtree is a parent of \(V^+\). Its inverse image is \((L+1)2\); the global pivot 1 follows, and the remaining \(U\)-factor contributes \(R+1\). This gives \(Q_{\mathrm{right}}\).
+
+For the interval consisting of all root children of \(T\), the new root child contains both the \(U\)-forest and \(V^+\). Its inverse split gives \((L+1)2(R+1)\), and the global pivot 1 follows, giving \(Q_{\mathrm{all}}\). The four operations are distinct when \(k\ge2\), because \(R\) is nonempty and the positions of 1 and 2 differ. \(\square\)
+
+When \(k=2\), these are all four growth operations, so Theorem 3 follows immediately. For \(k\ge3\), the other interval operations remain to be characterized.
