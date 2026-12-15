@@ -1,0 +1,42 @@
+name: Agent 14 exact 2-primary power-depth proof
+
+on:
+  push:
+    branches:
+      - ci/agent14
+    paths:
+      - 'problems/consecutive-prime-block-determinants/sims/PowerDepth14.lean'
+      - 'problems/consecutive-prime-block-determinants/sims/check_power_depth_agent14.py'
+      - '.github/workflows/agent14-power-depth.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  power-depth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Replay exact cyclic power-depth regression
+        run: python3 problems/consecutive-prime-block-determinants/sims/check_power_depth_agent14.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check exact power-depth arithmetic
+        run: |
+          lean --version
+          lean problems/consecutive-prime-block-determinants/sims/PowerDepth14.lean
