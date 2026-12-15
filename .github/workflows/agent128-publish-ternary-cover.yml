@@ -1,0 +1,35 @@
+name: Agent128 guarded ternary cover publication
+on:
+  push:
+    branches:
+      - ci/agent128
+    paths:
+      - .github/workflows/agent128-publish-ternary-cover.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent128'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 70b4527fbbf4ac311b2a645fd9710e06fe3cdf70
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '53a84f93a1bcb796fd6d3478ed100ada76cd8bf8'
+          AGENT: 'agent128'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent128-d4-20261215-discovery-20261215T073604750Z-quartz'
+          CLAIMED_AT: '2026-12-15T07:36:04.750Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
