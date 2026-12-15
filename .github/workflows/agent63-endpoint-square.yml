@@ -1,0 +1,17 @@
+name: Agent63 endpoint square replay
+on:
+  push:
+    branches:
+      - 'ci/agent63'
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/endpoint_square63.py'
+      - '.github/workflows/agent63-endpoint-square.yml'
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/weighted-prefix-cardinality/sims/endpoint_square63.py
