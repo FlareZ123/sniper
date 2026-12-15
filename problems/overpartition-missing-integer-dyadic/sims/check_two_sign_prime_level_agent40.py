@@ -36,7 +36,7 @@ class Jump16:
         cp = list(map(int, raw))
         coeff = np.zeros(d + 1, dtype=np.int64)
         for j, a in enumerate(cp):
-            for k in range(min(2, n - j) + 1):
+            for k in range(min(3, n - j) + 1):
                 coeff[j + 2 * k] = (
                     int(coeff[j + 2 * k]) + a * comb(n - j, k) * (2 ** k)
                 ) % MOD
