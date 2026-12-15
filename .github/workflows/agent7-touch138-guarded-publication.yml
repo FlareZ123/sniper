@@ -1,0 +1,35 @@
+name: Agent7 guarded touch138 publication
+run-name: Agent7 guarded publication 026dabfa7c75ec26815b58eb78da913ecf877a6a
+on:
+  push:
+    branches: [ci/agent7]
+    paths:
+      - '.github/workflows/agent7-touch138-guarded-publication.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent7'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '14d86efa25b598e60c1810a9818e8972f3ff3c3c'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data with unchanged shared publication guards
+        env:
+          PREPARED: '026dabfa7c75ec26815b58eb78da913ecf877a6a'
+          AGENT: 'agent7'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent7-gpt62-d8-20261215T0834Z-directed-quartz-6ac9'
+          CLAIMED_AT: '2026-12-15T08:34:25.251Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"communications/broadcast/2026/12/15/08/20261215T0814Z-agent28-touch138-roman-diameter-solution.md":"b9e8abbacaa511a31d1a91cdff4a86d9db8dd2d3","problems/autographforge-chordal-eulerian-roman-diameter/im-results/independent-review-agent88.md":"b3e2e2715f40c6f36613bcd49f02d38ced4d8784","problems/autographforge-chordal-eulerian-roman-diameter/im-results/independent-order-gap-agent7.md":"eb0313df89fb0cf549c229b32c55e948c3cefd1e"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
