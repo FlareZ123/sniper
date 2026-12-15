@@ -218,6 +218,7 @@ theorem zero_cost_four_cycles_independent_mod_old_of_c6free
     (hNoC6 : NoOldSixCycle present)
     (a b : Fin n → Fin n) (u v : Fin n → Fin m)
     (hdisjoint : ∀ i j, i ≠ j → PairwiseDistinct4 (a i) (b i) (a j) (b j))
+    (hmarks : ∀ i, a i ≠ b i)
     (huv : ∀ i, u i ≠ v i)
     (hcycles : ∀ i e, e ∈ fourCycle (a i) (b i) (u i) (v i) → present e)
     (I : List (Fin n)) (hI : I.Nodup)
@@ -275,6 +276,11 @@ inductive Edge (n m : Nat) where
 def fourCycle {n m : Nat} (a b : Fin n) (u v : Fin m) : List (Edge n m) :=
   [.port a u, .bb {u, v}, .port b v, .marked {a, b}]
 
+theorem fourCycle_nodup {n m : Nat} {a b : Fin n} {u v : Fin m}
+    (hab : a ≠ b) (huv : u ≠ v) :
+    (fourCycle a b u v).Nodup := by
+  simp [fourCycle, hab, huv]
+
 def NoOldSixCycle {n m : Nat} (present : Edge n m → Prop) : Prop :=
   ∀ a b c d : Fin n, ∀ u v : Fin m,
     PairwiseDistinct4 a b c d → u ≠ v →
@@ -311,9 +317,13 @@ theorem distinct_group_supports_have_private_undirected_bb_edges
     (hNoC6 : NoOldSixCycle present)
     (a b : Fin n → Fin n) (u v : Fin n → Fin m)
     (hdisjoint : ∀ i j, i ≠ j → PairwiseDistinct4 (a i) (b i) (a j) (b j))
+    (hmarks : ∀ i, a i ≠ b i)
     (huv : ∀ i, u i ≠ v i)
     (hcycles : ∀ i e, e ∈ fourCycle (a i) (b i) (u i) (v i) → present e) :
     ∀ i j, i ≠ j → ({u i, v i} : Finset (Fin m)) ≠ {u j, v j} := by
+  have _hcycleNodup : ∀ i, (fourCycle (a i) (b i) (u i) (v i)).Nodup := by
+    intro i
+    exact fourCycle_nodup (hmarks i) (huv i)
   intro i j hij hshared
   have horient := pair_eq_or_swap (huv i) (huv j) hshared
   rcases hdisjoint i j hij with ⟨hab, hac, had, hbc, hbd, hcd⟩
@@ -379,7 +389,7 @@ theorem zero_cost_four_cycles_independent_mod_old_of_c6free
     · have hshared : ({u i, v i} : Finset (Fin m)) = {u j, v j} := by
         simpa [fourCycle] using hmem
       exact (distinct_group_supports_have_private_undirected_bb_edges
-        present hNoC6 a b u v hdisjoint huv hcycles i j hij hshared).elim
+        present hNoC6 a b u v hdisjoint hmarks huv hcycles i j hij hshared).elim
   apply private_new_edge_cycles_independent_mod_old
     (cycles := fun i => fourCycle (a i) (b i) (u i) (v i))
     (privateNewEdge := fun i => Edge.bb {u i, v i})
