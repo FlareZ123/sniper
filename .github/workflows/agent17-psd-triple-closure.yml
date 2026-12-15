@@ -1,0 +1,31 @@
+name: Agent17 exact PSD triple closure
+on:
+  push:
+    branches:
+      - ci/agent17
+    paths:
+      - 'problems/psd-fast-join-conjecture/sims/psd_triple_closure_agent17.cpp'
+      - '.github/workflows/agent17-psd-triple-closure.yml'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay pinned Agent5 core and pair reduction
+        run: |
+          cd problems/psd-fast-join-conjecture/sims/
+          g++ -O3 -std=c++17 psd_order126_base_agent5.cpp -o /tmp/base
+          /tmp/base
+          g++ -O3 -std=c++17 psd_order126_pairs_agent5.cpp -o /tmp/pairs
+          /tmp/pairs
+      - name: Exact ternary consistency and PSD witness closure
+        run: |
+          cd problems/psd-fast-join-conjecture/sims/
+          g++ -O3 -std=c++17 psd_triple_closure_agent17.cpp -o /tmp/triple
+          /tmp/triple 5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: psd-triple-closure
+          path: problems/psd-fast-join-conjecture/sims/tripletypes.txt
