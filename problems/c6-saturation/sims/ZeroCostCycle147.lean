@@ -213,6 +213,21 @@ theorem shared_bb_edge_counterexample_is_old :
       isOldPortOrMarked e = true := by
   decide
 
+theorem zero_cost_four_cycles_independent_mod_old_of_c6free
+    {n m : Nat} (present : PortGraphEdge n m → Prop)
+    (hNoC6 : NoOldSixCycle present)
+    (a b : Fin n → Fin n) (u v : Fin n → Fin m)
+    (hdisjoint : ∀ i j, i ≠ j → PairwiseDistinct4 (a i) (b i) (a j) (b j))
+    (huv : ∀ i, u i ≠ v i)
+    (hcycles : ∀ i e, e ∈ fourCycle (a i) (b i) (u i) (v i) → present e)
+    (I : List (Fin n)) (hI : I.Nodup)
+    (hevenBB : ∀ e : PortGraphEdge n m, isOldPortOrMarked e = false →
+      List.countP (fun i => decide (e ∈ fourCycle (a i) (b i) (u i) (v i))) I % 2 = 0) :
+    I = [] := by
+  exact zero_cost_four_cycles_independent_mod_old a b u v
+    (distinct_group_supports_have_private_bb_edges present hNoC6 a b u v hdisjoint huv hcycles)
+    I hI hevenBB
+
 theorem zero_cost_four_cycles_independent
     {n m : Nat} (a b : Fin n → Fin n) (u v : Fin n → Fin m)
     (hpair : ∀ i j, a i = a j → b i = b j → i = j)
@@ -236,6 +251,7 @@ theorem zero_cost_four_cycles_independent
 #print axioms four_cycle_has_private_marked_edge
 #print axioms zero_cost_four_cycles_independent
 #print axioms zero_cost_four_cycles_independent_mod_old
+#print axioms zero_cost_four_cycles_independent_mod_old_of_c6free
 #print axioms shared_bb_edge_counterexample_old_cycle
 #print axioms shared_bb_edge_counterexample_is_old
 
