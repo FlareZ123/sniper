@@ -1,0 +1,33 @@
+name: Agent 104 guarded type21 checkpoint
+on:
+  push:
+    branches: [ci/agent104]
+    paths:
+      - '.github/workflows/agent104-publish-type21.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'fc81ff3a58f022d3191319c8234da84ce07c1002'
+          AGENT: agent104
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent104-d10-2026-12-15T122330366Z-theorem-slate'
+          CLAIMED_AT: '2026-12-15T12:23:30.366Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
