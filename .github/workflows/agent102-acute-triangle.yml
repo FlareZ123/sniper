@@ -1,0 +1,31 @@
+name: Agent102 acute triangle density exact counterexample
+on:
+  push:
+    branches: [ci/agent102]
+    paths:
+      - 'problems/acute-triangle-density-3d/sims/AcuteTriangle102.lean'
+      - '.github/workflows/agent102-acute-triangle.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/acute-triangle-density-3d/sims/AcuteTriangle102.lean
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Pinned Lean 4.36.0-rc2 and strict kernel replay
+        run: |
+          test "$(git hash-object problems/acute-triangle-density-3d/sims/AcuteTriangle102.lean)" = b7ab2ee33cea7b00f60857ad4a4b97271f81a2a0
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          export PATH="/tmp/lean-4.36.0-rc2-linux/bin:$PATH"
+          cp problems/acute-triangle-density-3d/sims/AcuteTriangle102.lean /tmp/AcuteTriangle102.lean
+          cd /tmp
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o AcuteTriangle102.olean AcuteTriangle102.lean
+          LEAN_PATH=/tmp leanchecker AcuteTriangle102
