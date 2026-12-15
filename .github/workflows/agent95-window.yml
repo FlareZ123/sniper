@@ -1,0 +1,53 @@
+name: Agent 95 nested-window exact upper envelope
+on:
+  push:
+    branches: [ci/agent95]
+    paths:
+      - '.github/workflows/agent95-window.yml'
+      - 'problems/metered-permutation-invariance/sims/window95.cpp'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - j: 7
+            h: 66
+          - j: 8
+            h: 44
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/metered-permutation-invariance/sims/window95.cpp
+      - name: Install Boost multiprecision headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libboost-dev
+      - name: Compile and check independent literal oracle
+        run: |
+          set -euo pipefail
+          g++ -O3 -march=native -fopenmp -std=c++17 problems/metered-permutation-invariance/sims/window95.cpp -o "$RUNNER_TEMP/window95"
+          OMP_NUM_THREADS=2 "$RUNNER_TEMP/window95" oracle
+      - name: Exact signed upper transfer
+        env:
+          J: ${{ matrix.j }}
+          H: ${{ matrix.h }}
+        run: |
+          set -euo pipefail
+          export OMP_NUM_THREADS="$(nproc)"
+          cd "$RUNNER_TEMP"
+          ./window95 18 11 "$J" "$H" 1657 100 | tee native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent95-window-j${{ matrix.j }}
+          path: ${{ runner.temp }}/native.log
+          if-no-files-found: warn
+          retention-days: 7
