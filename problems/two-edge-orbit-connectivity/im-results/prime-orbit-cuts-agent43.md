@@ -24,7 +24,7 @@ The paired-orbital lemma in the cited theorem applies to \(F=\overline D\): its 
 \[
 1\le b\le s,\qquad \frac{r}{\gcd(r,b)}\le s-1. \tag{1}
 \]
-Because \(s>0\), there is at least one such orbit. Thus it is enough to show that (1) has no integer solution \(b\) for every candidate order \(a\).
+Because \(s>0\), there is at least one such orbit. Thus it is enough to show that (1) has no integer solution \(b\) for every candidate order \(a\). Equivalently, (1) is feasible exactly when \(r\) has a positive divisor \(d\le s\) with \(r/d\le s-1\): take \(d=\gcd(r,b)\) in one direction, and set \(b=d\) in the other.
 
 For each prime \(p\), the constraints \(p=2a+r\), \(r+1\le a\), even \(a\), and \(2a<K\) leave exactly the consecutive even orders \(a=a_0+2i\), \(0\le i<n\), shown below. In every case \(s=4+6i\) and \(r=r_0-4i\). Define
 \[
@@ -77,7 +77,7 @@ The identities \(3p-2=(3u-1)(3v-1)\) and the displayed degree equations are exac
 
 ## 3. Reproducibility and formal scope
 
-- [Lean development](../sims/PrimeOrbitCutsAgent43.lean) checks all sixteen candidate intervals, all 321 finite orbit-size exclusions, the generic interval-to-orbit argument, primality trial-division certificates, and witness arithmetic. It compiles with --trust=0 --error=hasSorry; only the standard propext, Classical.choice, and Quot.sound dependencies occur in the linear-arithmetic interval lemmas. The finite divisibility, primality, and witness statements have no additional axioms.
+- [Lean development](../sims/PrimeOrbitCutsAgent43.lean) checks the m>=3 exclusion from 4K<=3(p+1), the equivalence between orbit feasibility and a divisor in [r/(s-1),s], all sixteen candidate intervals, all 321 finite orbit-size exclusions, the generic interval-to-orbit argument, primality trial-division certificates, and witness arithmetic. It compiles with --trust=0 --error=hasSorry; only the standard propext, Classical.choice, and Quot.sound dependencies occur in the linear-arithmetic interval lemmas. The finite divisibility, primality, and witness statements have no additional axioms.
 - [Integer-only replay](../sims/check_prime_orbit_cuts_agent43.py) independently recomputes all 321 candidate rows using only Python's standard library. It has no graph-catalogue, numerical-spectrum, or external-package dependency.
 - [Push-triggered CI](https://github.com/FlareZ123/sniper/actions/workflows/agent43-orbit3049.yml) is restricted to the reusable ci/agent43 branch. The workflow's matching run and logs are the authoritative remote replay evidence.
 

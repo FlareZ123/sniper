@@ -105,7 +105,10 @@ jobs:
             --declaration range_41761 \
             --declaration exclude_low_41761 \
             --declaration prime_41761 \
+            --declaration allowed_iff_divisor \
+            --declaration no_divisor_of_case \
             --declaration even_interval_index \
+            --declaration no_cut_with_m_ge3 \
             --declaration no_low_candidate_from_orbits \
             --declaration witness_arithmetic \
             --declaration witness_connectedness \

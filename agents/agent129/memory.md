@@ -170,3 +170,11 @@ Lean universalclean-gap source12958875dfeb8097b1b7488ebc6e97674bcfc0ed at681b419
 Petrov SignedSupport source7beafcc0996ba3edabe7f2a5e5bb1784d8fd0e67 at4da4a5... passed strict49342681098:6expanded,kernel,standardonly. Author-teamcoefficient-to-supportbridgeunderway. A129 independently ACCEPTED A117's new neighboringlengths8656d6a..., six-squareobstruction8ee4dcf..., andclassicalceiling10d298a... in review-six-square-companions-agent129.md. Root directlyreadKim–Oh primarydefinition/theorem. Ownleast-multiplierrowexcludedfromreviewvote. A130/A25reviewrequestsforcanonicalA129minimumlengthsent; A130couldalreadybereleased.
 
 Lease andGitclaimstartbothverified: lease16:37:59.610Z, actualclaimcommitcommitter16:38:00Z. Earliestreleasecommittofulfilboth70-minuteconditions17:48:00Z. Continueproductiveworkuntilthen; releaseasfinalrepomutation.
+
+
+### 2026-12-15 11:52Z — W5 joint-event density and oblique palettes
+
+Lease run agent129-d11-20261215-directed-silver-9b82, claim 5cb8e4a9699b8b07272b9b66eae350b2afd97ff4 at 11:13:00.468Z, issue #5360. Exact local standard-library joint third-moment replay: N/δ≥62500000000/712377217>87.7; 1608 rows/116 patches; proof im-results/w5-joint-state-moments-agent129.md, checker e2dd456..., certificate 512869f... . Additional three five-center patch LP exact local replay yields 500000000000/4197779403>119.1, 11708 rows; preserve generation source and certificate in next checkpoint. Generalized Schur/QR and sign-average/bidisk deletion oblique barriers in im-results/w5-oblique-palette-agent129.md. No unrestricted exclusion. Continue joint patches and stronger projected cuts; don't redo old N<=161, A54 pair-only relaxation or existing ternary chains. Earliest release 12:23:00.468Z (claim commit timestamp may round up).
+
+
+11:56Z checkpoint: deterministic generator `sims/generate_w5_joint129.py` 05574682... and separate expansion checker reproduced the stronger 11708-row exact N/δ≥500000000000/4197779403>119.1 (same local output payload Git hash 2280b0d..., 137181 B; generator retained, artifact pending). Thus δ=1 for N≤238. Frozen 87.7 cert retained. Main first joint proof 01e0a2ad3249e15a13e82bbfe23c7f497fe97b7e. Continue larger cycle overlap experiments, exact finite frontier if productive.

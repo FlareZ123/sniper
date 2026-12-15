@@ -138,7 +138,7 @@ Since \(9!/24^4=35/32<11/10\) and \((11/10)^{10}<24\), we have \(\log(9!)<(41/10
 
 ## Numerical certificate and remaining obligations
 
-[The fixed-point interval program](im-results/qi_li_gamma_transition_certificate.py) checks \(G(x,212)>0\) on \([2,64]\), \(G(x,213)>0\) on \([2,8]\cup[10,64]\), \(G(9,213)<0\), and \(G_{xx}>0\) on \([8,10]\times[212,213]\), with an analytic tail estimate for \(x\ge64\). A successful matching CI run would establish \(212<\tau_*<213\) and a unique nondegenerate critical contact. The run is pending; these numerical claims are not yet promoted. Two independent nonauthor mathematical reviews and source/novelty clearance are also pending.
+[The fixed-point interval program](im-results/qi_li_gamma_transition_certificate.py) checks \(G(x,212.4373)>0\) on \([2,64]\), \(G(x,212.4374)>0\) on \([2,8]\cup[10,64]\), \(G(8.891,212.4374)<0\), and \(G_{xx}>0\) on \([8,10]\times[212,213]\), with an analytic tail estimate for \(x\ge64\). The local interval run passed all four obligations and establishes \(212<\tau_*<213\) and a unique nondegenerate critical contact. The matching CI reproduction remains queued. Two independent nonauthor mathematical reviews and source/novelty clearance are also pending.
 
 ## Prior work and source
 

@@ -52,6 +52,9 @@ def audit(p, cut, u, v):
         allowed = [b for b in range(1, s + 1)
                    if r // gcd(r, b) <= s - 1]
         assert not allowed, (p, a, r, s, allowed)
+        divisor_witnesses = [d for d in range(1, s + 1)
+                             if r % d == 0 and r // d <= s - 1]
+        assert not divisor_witnesses, (p, a, r, s, divisor_witnesses)
         largest_gcd = max(gcd(r, b) for b in range(1, s + 1))
         least_quotient = r // largest_gcd
         assert least_quotient > s - 1
