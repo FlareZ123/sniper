@@ -17,7 +17,7 @@ After removing the common coefficient gcd, the degree margins improve by (10h,7h
 
 The primitive weighted tuple defines a nonconstant rational map from \(\mathbf P^2\) to the plane \(\sum Z_i=0\). If its image were a curve, restriction to a general line and Riemann–Hurwitz make its normalization rational, so the map factors through a pencil \([U:V]\) of degree (s\). Writing the curve map by basepoint-free binary forms \(Q_i\) of degree (m\), primitivity gives \(\widehat F_i=Q_i(U,V)\) and (N=ms\). At every basepoint of the pencil, basepoint-freeness of the four (B_i) supplies an index with (B_i\) a unit. Restriction to a generic pencil member then forces (L_i\) to vanish to order at least (m\) times the pencil intersection multiplicity. Summing Bezout bounds gives (E_0s\ge ms^2\), contradicting (N>E_0). Thus the weighted map is dominant and its Jacobian is nonzero in characteristic zero.
 
-For an external prime dividing a pair sum simply, the two complementary pair identities give disjoint common-zero divisors on the normalization of that prime. Their total forced divisor degree exceeds the degree of a nonzero partial derivative precisely when (n+3>2E_0), so no such simple external factor exists. The Jacobian argument then uses (i) the repeated (B_i^3) factors, (ii) the three pair-sum gradient rows, and (iii) their lcm overlap. I checked the degree bookkeeping:
+For an external prime dividing a pair sum simply, the two complementary pair identities give disjoint common-zero divisors on the normalization of that prime. Their total forced divisor degree exceeds the degree of a nonzero partial derivative precisely when (n+3>2E_0), so no such simple external factor exists under that inequality. The Jacobian argument then uses (i) the repeated (B_i^3) factors, (ii) the three pair-sum gradient rows, and (iii) their lcm overlap. I checked the degree bookkeeping:
 \[
 \deg V\ge 2D_0-2g,\qquad
 \deg D\ge (3N-\sigma)/2,
@@ -34,19 +34,23 @@ The mixed-degree argument yields a quantitative necessary condition even where i
 \[
 g+\sigma+2O\ge 4(28)-3(25)+6=43.
 \]
-For every nonexternal prime, the local cost is at most (2E_0=32) after summation. An external prime contributes to the left side only when it occurs simply in a reduced pair sum; factors of multiplicity at least two have (V_R=0) and (min(V_R,D_R)=0). Consequently any hypothetical full syzygy must have
+For every nonexternal prime, the local cost is at most (2E_0=32) after summation. An external prime contributes to the left side only when it occurs simply in a reduced pair sum; factors of multiplicity at least two have (V_R=0) and (\min(V_R,D_R)=0). Consequently any hypothetical full syzygy must have
 \[
 \sigma_{\rm ext}:=
-\sum_{R\ {r\rm external}}\deg(R)\,
+\sum_{R\text{ external}}\deg(R)\,
 \#\{s:v_R(\widehat P_s)=1\}\ge 11.
 \]
-This is a degree-weighted count across the three pair sums, not a count of distinct components. It is a new necessary condition, not an exclusion or a solution. Its arithmetic consequence is kernel-checked in `DaoPairGcd115Frontier.lean`; the underlying geometric decomposition remains an ordinary mathematical proof.
+This is a degree-weighted count across the three pair sums, not a count of distinct components.
+
+There are two further constraints on this external divisor. First, an external prime cannot divide two different pair sums. If it did, the four restricted weighted terms would be equal up to signs on the normalization of (R). For each of the six pairs (i<j), the divisor identity (3A_i+M_i=3A_j+M_j) would force a common-zero divisor (B_{ij}=\min(A_i,A_j)) of degree at least (7c-4c/3=17c/3), where (c=\deg R). Summing over six pairs gives at least (34c). But at every point of (R), at most three (B_i) vanish (basepoint-freeness), and for at most three nonnegative orders (a_i) one has (\sum_{i<j}\min(a_i,a_j)\le\sum_i a_i). Thus the sum of all six common-zero divisors is at most (4\cdot7c=28c), a contradiction. So each external prime is counted in at most one pair sum, and (\sigma_{\rm ext}\) is the degree sum of distinct external simple components.
+
+Second, because the (B_i) are pairwise coprime, Bezout bounds the common-zero divisor of any pair by (7\cdot7=49). Since it is at least (17c/3), every external simple component has degree (c\le8). Together with (\sigma_{\rm ext}\ge11), this forces at least two distinct external simple components. These are new necessary conditions on a hypothetical residual syzygy, not an exclusion or a solution. The arithmetic consequences are kernel-checked in `DaoPairGcd115Frontier.lean`; the divisor and Bezout arguments remain mathematical proofs.
 
 ## Reproducible checks
 
 - Re-ran the committed Python exact envelope checker locally: **9 degree lanes, 13,292 local valuation states, PASS**. This checks arithmetic after the geometric hypotheses; it is not a proof of those hypotheses.
 - Reconstructed the committed Lean declarations and compiled with Lean 4.36.0-rc2 using `--trust=0 --error=hasSorry -DwarningAsError=true`; all 12 declarations passed. The reported dependencies are standard `propext`, `Classical.choice`, and `Quot.sound`. Independently ran `leanchecker` on the generated `.olean`; PASS.
-- The additional degree-budget reduction compiles and passes `leanchecker`; it formalizes the arithmetic implication from the geometric Jacobian and nonexternal-cost bounds.
+- The additional degree-budget reductions compile and pass `leanchecker`; they formalize the arithmetic implications from the geometric Jacobian and nonexternal-cost bounds.
 - The full geometric proof is not formalized in Lean. The local checks do not replace the projective-intersection, pencil, or Jacobian arguments above.
 
 ## Expository correction
