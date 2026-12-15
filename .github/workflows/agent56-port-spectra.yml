@@ -1,0 +1,17 @@
+name: Agent56 substitution port spectra
+on:
+  push:
+    branches: [ci/agent56]
+    paths:
+      - 'problems/u5-free-acyclic-token-sliding/sims/port_spectra56.py'
+      - '.github/workflows/agent56-port-spectra.yml'
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/u5-free-acyclic-token-sliding/sims
+      - run: python3 problems/u5-free-acyclic-token-sliding/sims/port_spectra56.py --cases 600
