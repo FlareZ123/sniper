@@ -130,8 +130,8 @@ def main():
     for k in range(4):
         ca = charpoly_from_power_sums(powers_trace(lapsA[k],len(lapsA[k])))
         cb = charpoly_from_power_sums(powers_trace(lapsB[k],len(lapsB[k])))
-        if k == 3:
-            assert ca != cb
+        if k in (1,3):
+            assert ca != cb, (k,ca,cb)
         else:
             assert ca == cb, (k,ca,cb)
     dim = sum(len(x) for x in fsA)
