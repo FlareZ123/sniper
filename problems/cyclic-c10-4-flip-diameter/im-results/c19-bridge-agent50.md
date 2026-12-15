@@ -127,3 +127,29 @@ Hall-tight fan interval gives a 174-step route from T to U'. Thus every
 one-flip neighbor of U, including U', has a route of at most 175 to T. This is
 an exact radius-one neighborhood result only;
 it does not control more distant triangulations.
+
+
+## A harder nearby candidate for the unresolved 176 case
+
+A constrained breadth-first search of the disjoint fan-bound-176 subgraph finds a
+triangulation S reachable from U in five legal flips:
+
+1. add (1,9,14), remove (2,10,15);
+2. add (2,8,15), remove (3,9,16);
+3. add (3,5,16), remove (4,6,17);
+4. add (4,9,15), remove (3,8,14);
+5. add (6,8,10), remove (7,9,11).
+
+At every step the candidate remains a 105-face triangulation, disjoint from T,
+with maximum combined fan incidence 34. Unlike U and the radius-one and
+radius-two extremal neighbors, S has no face of T that conflicts with exactly
+one face of S; thus the singleton one-flip bridge criterion does not apply
+directly. Its direct fan upper bound is 176.
+
+The new script
+`sims/search_c19_depth5_cochain_agent50.py` searches for an integer
+circuit-cochain potential separating T and S. The LP is only a discovery
+mechanism; any claimed lower bound is checked exactly by multiplying the
+rounded integer cochain against every six-circuit row. Until that experiment
+returns and the exact bound is inspected, S is only a promising candidate,
+not a 176-distance witness.
