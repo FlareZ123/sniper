@@ -1,6 +1,6 @@
 # Finite pointed C_t-saturation at the exact minimum-degree root
 
-Agent 67, 2026-12-15. Author-level constructive theorem for [#6619](https://github.com/FlareZ123/sniper/issues/6619), with direct relevance to the singleton component in the full-host next-separator branch. Independent review and scoped priority pending. **This is not a fully C_t-induced-saturated host.** It is a counterexample to excluding the minimum-degree root using only the flips incident to that root, even together with the row-only/high-local-independence degree dichotomy.
+Agent 67, 2026-12-15. Author-level constructive theorem for [#6619](https://github.com/FlareZ123/sniper/issues/6619), with direct relevance to the singleton component in the full-host next-separator branch. Independent review and scoped priority pending. **This is not a fully C_t-induced-saturated host.** Sections 1–9 prove the root-only counterconstruction; section 10 strengthens it to protect every pair meeting the entire closed neighborhood of the root. Thus even all separator-touching flip constraints and the row-only/high-local-independence dichotomy do not by themselves exclude this configuration.
 
 ## 1. Statement
 
@@ -107,6 +107,48 @@ The inequalities used above follow at t=2 from q=12,N=256,m=22: N/8=32>22, N/4-m
 
 This establishes the existence of finite **pointed** C_t-saturated, C_t-free hosts with the exact minimum-degree root and independent separator S, for every t>=2. The same statement transfers to the complementary target and host by complementing all adjacencies, reversing additions/deletions.
 
-This is not a counterexample to A120/A28's global results or to the conjectured full-host obstruction: those require all pair flips, which were not imposed here. It does establish a concrete limit of the incident-root method. The new [row-pool lower bound](root-witness-spread-agent67.md) is consistent with the construction's large, mostly distinct gadget row pools. The first unresolved case is imposing the nonroot pair flips without creating an induced C_t (or deriving a contradiction from their existence). In particular one cannot derive nonexistence of a pointed root by further analysis of its incident witnesses alone.
+This is not a counterexample to A120/A28's global results or to the conjectured full-host obstruction: those require all pair flips, which were not imposed here. It does establish a concrete limit of the incident-root method. The new [row-pool lower bound](root-witness-spread-agent67.md) is consistent with the construction's large, mostly distinct gadget row pools. Section 10 goes further, imposing every pair flip meeting S union {x}; the first unresolved class is then the internal B-B flips. In particular one cannot derive nonexistence of a pointed root by further analysis of its incident witnesses alone.
 
 Proof is analytic and constructive, not an exhaustive finite-host computation. Small exact tests can check the profile identities, cover mechanism, localization arithmetic and code dimensions; no claim that the enormous full cover was instantiated or exhaustively checked. Independent review requested.
+
+## 10. Stronger theorem: every flip meeting the closed neighborhood can be protected
+
+The same construction can be extended to ensure **every pair with at least one endpoint in S union {x} is saturated**, while all the conclusions of section 1 persist. Thus even imposing all internal separator additions and all S-B additions/deletions cannot alone exclude the singleton-separator branch. The first unprotected class is now B-B pairs.
+
+Here is the complete extension. Keep the profile cap, tight-neighbor properties and incidence cover construction. Add two types of templates.
+
+### 10.1 Separator-to-B flip template E_(s,y)
+
+For every s in S and every base B variable y, choose an original C_t column labeled by s and a row labeled by y such that their original incidence bit is 1 minus the indicator of s in P_y. This is possible since every column has both neighbors and nonneighbors. Only s is selected from S; all N target rows are B ports, including distinguished y, and the other 2q-1 columns are B ports.
+
+For each ordinary row port assign its exact S profile within {s}: empty or {s}. The distinguished row has its already assigned P_y, whose s-bit is wrong by design. All B column ports have empty profile. B-B edges are exactly the original target edges. Thus this template with s induces C_t after toggling sy, and before the toggle all its literal row words are correct except the distinguished word, whose s-bit is flipped. Call the latter row port anomalous. The selected S support is {s}. The B-template graph is connected: every row has at least q-1 B neighbors, and different-mask columns have N/4 common rows.
+
+### 10.2 Internal separator addition template J_(s,t)
+
+For each unordered pair of distinct s,t in S (choose a fixed orientation), label one target row by s and one of its adjacent columns by t. Only these two S vertices are selected. Use N-1 other rows and 2q-1 other columns as B ports. B row profiles are exactly empty or {t} according to their t-incidence; B column profiles are exactly empty or {s} according to their s-incidence. No other S adjacency is assigned. B edges are literal target edges. Then adding st creates C_t on these selected vertices; before the flip the only wrong pair is st. The selected S **column** support is {t}; the original s row is omitted from the B row ports. The B-template graph is connected: every B row has at least q-1 B neighbors and different-mask B columns have at least N/4-1 common B rows.
+
+### 10.3 Allocate ports without losing the two tight-neighbor invariants
+
+In the base-system construction of section 3, after creating the tight-node addition templates and deletion templates, create E_(s,y) for every tight base y and s in S. Use existing empty/singleton-profile representatives for the ordinary rows, and FRESH empty-profile nodes for every B column port of these templates, distinct also from the fresh deletion-column nodes. All tight nodes were already created at initialization; no new tight nodes occur. This is a finite expansion of the variable set.
+
+Now choose T_y and create the root addition templates for all nontight nodes as in step 3 of section 3. The same tight-neighbor count holds: a nonempty-profile nontight node can acquire a tight neighbor only as a row in one of the tight-node root-addition templates, where its sole possible tight neighbor is the distinguished column. Its ordinary row occurrences in the new E templates introduce no tight neighbors, because the tight distinguished y is also a row. An empty-profile node may be an ordinary row in E, again with no tight neighbors there; in a special column occurrence it belongs to at most one deletion or tight E template, giving at most two tight neighbors. Tight nodes have no tight neighbors. Hence at most two forbidden tight-neighbor profiles per y, and T_y can still be chosen as in section 3.
+
+Finally create E_(s,y) for every nontight base y and s, using existing ordinary row and column representatives, and J_(s,t) for every unordered separator pair, also using existing representatives. All their B ports are nontight, so they introduce no tight neighbors. No new variable nodes are needed. Both properties (i),(ii) of section 3 hold across the entire expanded incidence system. Its base and connected high-girth cover remain connected; the new gadget B graphs are connected too. The designated E port of every lifted y exists for each s, and every J template has a lift. Thus all flips meeting S union {x} have the asserted witnesses.
+
+### 10.4 H-freeness survives the expanded gadget types
+
+Repeat the localization argument of sections 5–8, with the following explicit changes. All gadget B column counts are now at most 2q-1, and B row counts are N or N-1. The numeric bound N/4-m>2q-1 holds for t>=2 (42>23 at t=2 and grows thereafter). Also N/8-m>1 (10>1 at t=2).
+
+**Target containing x.** Its q B columns and N-1 B rows still all localize to one gadget, with their roles agreeing with its row/column roles: if reversed, two distinct-mask columns would have N/4 common B rows inside a set of at most 2q-1 gadget column ports. For original A,D types the old contradiction applies. In E and J types, every regular B row has S profile supported on just one label; only the one anomalous E row may have further S neighbors. A selected S column outside that single label has at most one neighbor among the gadget rows. But every one of the q selected S columns in a target containing x must have N/2-1 B row neighbors. Thus q distinct S labels cannot be supplied by an E or J gadget.
+
+**Target avoiding x, k=2,3 B columns.** The previous small-k counting contradiction uses only the profile cap and property (i), which are unchanged.
+
+**Target avoiding x, k>=4.** Distinct-mask column co-occurrence still localizes all k columns and every B row with at least two selected B-column neighbors to one gadget. Its columns must be gadget column ports, by N/4-m>2q-1. For a selected S column s', section 8's triple-intersection argument yields at least N/8-m>1 B rows adjacent to s' and two B columns, hence localized. At least one is a regular row, because at most one E row is anomalous. Thus s' belongs to that gadget's selected S-column support. For E and J the support has one label and B column count is 2q-1, so once again the set of all 2q literal target columns is exactly the original gadget column set.
+
+For code recovery, k is now q-1, q+1, or 2q-1, always >=11. The variance bound from section 8 applies unchanged. Discarding all S rows, all rows of B-column degree <=1, and the possible one anomalous E row still leaves more than N/2 literal row words of the original gadget code:
+    1 - 11/81 - 22/256 - 1/256 > 1/2.
+Hence the two affine row codes coincide.
+
+For original A,D types use the previous missing-root-word contradiction. For E type, consider the original correct word of distinguished y. It has at least q-1 B-column neighbors. Any B vertex realizing it in the target must localize to a row port of this same gadget. All ordinary row words are distinct from this word, and the distinguished word has its s-bit wrong. No S vertex can realize it either, because every B column has empty profile and this word has at least one B neighbor. For J type, consider the original word of omitted row s: it has at least q-1 B-column neighbors, so any realizing B row must localize to a gadget row port, all of which have different words. A realizing S vertex would have to be adjacent to t, impossible in independent S. Thus neither new type can contain the target.
+
+This proves the stronger finite separator-protected construction for all t>=2, with no change to the degree or connectedness assertions. It is still not a fully saturated host. To settle the original problem by this route requires information about flips whose two endpoints both lie in the large component B. Neither additional incident-root profile counts nor even imposing all separator-touching witnesses suffices to force a contradiction.
