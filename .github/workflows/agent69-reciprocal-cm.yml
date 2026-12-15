@@ -1,0 +1,62 @@
+name: Agent 69 reciprocal Mittag-Leffler global boundary disproof
+on:
+  push:
+    branches: [ci/agent69]
+    paths:
+      - '.github/workflows/agent69-reciprocal-cm.yml'
+      - 'problems/reciprocal-mittag-leffler-cm-boundary/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/reciprocal-mittag-leffler-cm-boundary
+      - name: Pinned directed and arbitrary-precision certificates
+        shell: bash
+        run: |
+          set -euxo pipefail
+          p=problems/reciprocal-mittag-leffler-cm-boundary
+          test "$(git rev-parse HEAD:$p/candidate-disproof-agent69.md)" = 83959b50f93e0c31df20626dd78eb749adc2c576
+          test "$(git rev-parse HEAD:$p/sims/certify_boundary69.py)" = 85ae67aa9b4cd98f0dfe0010bf06f5d291fa7117
+          test "$(git rev-parse HEAD:$p/sims/complex_boundary69.py)" = 8899eac501b0ad657a8cf4e2b72066b088039b63
+          test "$(git rev-parse HEAD:$p/formal/ReciprocalBoundary69.lean)" = e2fed596edebb6318886e886866d04aa1019dbd8
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libmpfr6
+          python -m pip install mpmath==1.3.0
+          python -u "$p/sims/certify_boundary69.py"
+          python -u "$p/sims/complex_boundary69.py"
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel-check five rational statements
+        shell: bash
+        run: |
+          set -euxo pipefail
+          p=problems/reciprocal-mittag-leffler-cm-boundary/formal
+          lean --trust=0 --error=hasSorry -DwarningAsError=true "$p/ReciprocalBoundary69.lean" | tee boundary.log
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          allowed={"propext","Classical.choice","Quot.sound"}
+          reports=[line for line in Path("boundary.log").read_text().splitlines() if "depends on axioms:" in line or "does not depend on any axioms" in line]
+          assert len(reports)==5,reports
+          for line in reports:
+              m=re.search(r"depends on axioms: \[(.*?)\]",line)
+              if m: assert set(x.strip() for x in m[1].split(",") if x.strip())<=allowed,line
+          print("Five kernel-checked scalar inequalities; standard axioms only")
+          PY
