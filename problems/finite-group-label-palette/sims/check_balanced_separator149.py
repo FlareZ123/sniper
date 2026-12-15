@@ -83,9 +83,13 @@ R = [(D[v] // 2 + red[v] + 2*N[v]) % 4 for v in range(18)]
 expected = [2,2,1,0,2,3,3,2,2,3,3,3,1,2,1,1,2,1]
 assert R == expected, (R, expected)
 assert all(R[u] != R[v] for u,v in edges)
+q0 = sum(red[v] for v in C0) % 2
+q1 = sum(red[v] for v in C1) % 2
+assert q0 != q1  # e(C_i,{a,b})=4 and all indexed signs are positive.
 
 print("PASS: valid even-order compatible instance (n=18, E=28, C=9, N=5, F=0)")
 print("PASS: simple connected bipartite genuine graph; all physical degrees even")
 print("PASS: compressed core is 4-edge-connected with balanced 2+2 / 2+2 separator")
 print("PASS: exact residue witness satisfies every genuine-edge comparison")
+print("component signatures:", (q0,q1))
 print("residues:", R)
