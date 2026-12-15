@@ -104,7 +104,7 @@ The far corner is acute and smaller than pi-gamma, hence x<1/u<1, where u is the
 \[
 (1+x^2)y^2=1+\frac{2k-x^2}{k^2}>1.
 \]
-This is an exact necessary condition for **any** complementary far singleton sharing its far label with a double, regardless of the other far or truncation incidence. In particular any proof of (1+x²)y²<=1 for all admissible far singletons would eliminate both one-double shared-far cases and both remaining two-double cases. That uniform bound is open; finite floating-point exploration is not a proof.
+This is an exact necessary condition for **any** complementary far singleton sharing its far label with a double, regardless of the other far or truncation incidence. In particular any proof of (1+x²)y²<=1 for all admissible far singletons would eliminate both one-double shared-far cases and both remaining two-double cases. **Resolved by exact continuous interval computation:** [the far-interval theorem](perimeter-pentagon-far-interval-agent26.md) proves the stronger strict reverse inequality for every admissible far singleton. All cases sharing a far label, including both remaining two-double patterns, are excluded. The all-singleton triple and the one-double plus shared-C singleton plus opposite far singleton remain.
 
 ## Exact one-flush contact system for the residual
 

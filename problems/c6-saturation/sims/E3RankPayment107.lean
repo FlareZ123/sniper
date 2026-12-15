@@ -1,37 +1,20 @@
 import Lean
 
-/-- If all k ports meet one old component, attachment raises rank by r+k-1. -/
+/-- Adding a connected connector of internal cycle rank r by k port edges
+    to one existing connected anchor raises cycle rank by r+k-1. -/
 theorem connected_connector_rank_increment
     (r k s : Nat) (hs : 1 <= s) (hsk : s <= k) :
     r + k - 1 = (r + s - 1) + (k - s) := by
   omega
 
-/-- A special-bearing connector is already attached to the anchor; its
-    additional uncharged port pays one further cycle-rank unit. -/
-theorem extra_port_paid_when_special_present
-    (r k s : Nat) (hs : 1 <= s) (hsk : s + 1 <= k) :
-    r + k - 1 >= (r + s - 1) + 1 := by
+/-- Every port beyond the s charged special incidences contributes one
+    additional rank unit above the A36 baseline. -/
+theorem extra_ports_are_extra_rank_payment
+    (r k s m : Nat) (hs : 1 <= s) (hsk : s + m <= k) :
+    r + k - 1 >= (r + s - 1) + m := by
   omega
 
-/-- For a one-port E=1 connector, the excess identity forces rank one. -/
-theorem one_port_e1_forces_rank_one
-    (b t U r : Nat)
-    (hb : 1 <= b) (ht : t + b = 1) (hU : U = 1)
-    (he : t + U + 2 * r = 3) :
-    b = 1 /\ t = 0 /\ r = 1 := by
-  omega
-
-/-- With one B and a unicyclic connected connector, if every C has an
-    internal C-C incidence, there are exactly two C vertices: the triangle. -/
-theorem one_port_unicyclic_connector_has_two_C
-    (c cc : Nat)
-    (hedges : c + cc = c + 1)
-    (hmin : c <= 2 * cc)
-    (hsize : 2 <= c) :
-    c = 2 := by
-  omega
-
-/-- Large-Y: at most 2+R bare special charges and R<=3. -/
+/-- Large-Y (l>=3): bare special charges are bounded by 2+R. -/
 theorem e3_large_y_effective_charge
     (R p Sbare Sunpaid Seff Q : Nat)
     (hR : R <= 3) (hp : 1 <= p) (hp3 : p <= 3)
@@ -42,7 +25,8 @@ theorem e3_large_y_effective_charge
     Q <= 29 - p := by
   omega
 
-/-- Small-Y: at most two bare X and two Y connector charges. -/
+/-- Small-Y (l<=2): use the separate bound of at most two bare X and two
+    Y connector charges; do not import the large-Y 2+R estimate. -/
 theorem e3_small_y_effective_charge
     (p Sbare Sunpaid Seff Q : Nat)
     (hp : 1 <= p) (hp3 : p <= 3)
@@ -53,7 +37,7 @@ theorem e3_small_y_effective_charge
     Q <= 28 - p := by
   omega
 
-/-- Large-Y seed order with h<=3 and S<=8. -/
+/-- Large-Y seed bound after substituting h<=3 and S<=8. -/
 theorem e3_large_y_seed_bound
     (p Q nseed : Nat)
     (hp : 1 <= p) (hp3 : p <= 3)
@@ -62,7 +46,7 @@ theorem e3_large_y_seed_bound
     nseed <= 1944 - 46 * p := by
   omega
 
-/-- Small-Y seed order with h<=3 and S<=6. -/
+/-- Small-Y seed bound after substituting h<=3 and S<=6. -/
 theorem e3_small_y_seed_bound
     (p Q nseed : Nat)
     (hp : 1 <= p) (hp3 : p <= 3)
@@ -71,7 +55,8 @@ theorem e3_small_y_seed_bound
     nseed <= 1870 - 46 * p := by
   omega
 
-/-- If p_s=0, there are no special charges on positive connectors. -/
+/-- With no special-bearing positive connector, S_exp=0 by definition,
+    and A36's badness inequality gives Q<=21. -/
 theorem e3_no_special_bearing_q_bound
     (Q Sexp : Nat) (hS : Sexp = 0) (hQ : Q <= 21 + Sexp) :
     Q <= 21 := by
