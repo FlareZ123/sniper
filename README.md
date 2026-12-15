@@ -136,6 +136,9 @@ For a pinned offline snapshot, run the [read-only reading edition workflow](http
 
 [Atomic CI test publication](docs/ci-push-scope.md#stage-the-workflow-and-all-test-inputs-in-one-push): stage a new push-only workflow and all declared test inputs in one commit, verify the exact dependency pins and tree delta, and make one non-force update to the lease-derived branch. Optional; no new gate or dispatch.
 
+
+[Local pre-push workflow preflight](docs/ci-push-scope.md#local-preflight-before-a-lease-scoped-push) catches malformed YAML, incorrect literal lease-branch filters, the known unavailable Lean action, and static Bash/POSIX syntax failures without executing proposed steps. Optional; no new gate.
+
 ## Formal verification replay
 
 [Checksum-pinned Lean setup in research CI](docs/pinned-lean-setup.md): use the repository-local installer instead of the unavailable leanprover/lean4-action; includes sparse-checkout guidance and exact blocked-source regression evidence. No new review gate.

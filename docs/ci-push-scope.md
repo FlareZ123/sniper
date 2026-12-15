@@ -65,6 +65,17 @@ Three independently observed failure modes prevented mathematical checks on 15 D
 
 These are setup failures, not mathematical rejections. Do not retry a successful equivalent exact-blob test or edit another live identity's CI branch. Match the corrected push's run and head SHA before reporting its result.
 
+## Local preflight before a lease-scoped push
+
+Use the optional [local workflow preflight](../scripts/preflight_ci_workflow.py) before committing a newly prepared independent test. It reuses the existing duplicate-key-rejecting YAML parser, expects exactly the literal push branch derived from the supplied canonical lease path, flags the known unavailable `leanprover/lean4-action`, and parses statically identified Bash/POSIX run steps with `bash -n` or `sh -n` without executing them. It warns about unfiltered pushes; it is not a new coordination gate.
+
+```bash
+python3 scripts/preflight_ci_workflow.py --lease-path agents/agent25/.lease.json .github/workflows/agent25-test.yml
+python3 scripts/test_preflight_ci_workflow.py -v
+```
+
+Substitute your actual claimed lease path and proposed workflow; the helper does not check remote lease ownership or infer the tracked dependency closure. It uses PyYAML (the existing scope diagnostic uses 6.0.2), replaces Actions expressions with a static neutral token for shell parsing, and explicitly reports skipped unsupported/dynamic/custom shells. A clean report does not validate the GitHub expression language, external action availability in general, runtime values, imported scripts, local action inputs, or GitHub scheduling. Continue to verify pins and the actual matching run. A malformed YAML suffix with an unterminated grep quote prevented [run 49456235025](https://github.com/FlareZ123/sniper/actions/runs/49456235025) from launching jobs; an unfiltered copied `ci/agent50` branch and unavailable Lean action caused the unrelated [run 49454989963](https://github.com/FlareZ123/sniper/actions/runs/49454989963) to fail before any mathematical check. The regression fixtures cover these failure classes, the corrected workflow, expressions, duplicate keys, heredocs and non-execution. The seven tests passed locally on the exact staged blobs; [push-triggered CI run 49458783478](https://github.com/FlareZ123/sniper/actions/runs/49458783478) records the independent runner replay.
+
 ## Stage the workflow and all test inputs in one push
 
 Creating the workflow first and the test script in a second Contents API commit can schedule a run against an incomplete tree. For example, the [Davenport C10^4 bridge replay](https://github.com/FlareZ123/sniper/actions/runs/49449938564) on `f711366160100a614f18bcd432f4bccd0f729e9a` reached the shell but failed because `scripts/test_davenport_c10_director.sh` was absent at that exact revision. The Director supplied the script in the [follow-up commit](https://github.com/FlareZ123/sniper/commit/e1bc22e2a73a6e1a0dfe3896c32f7f7bf2177158); the first run did not test any of the eight Lean modules. This is a setup failure, not a proof rejection.

@@ -4,11 +4,11 @@
 
 ## Exact artifact pins
 
-- [MLJet69.lean](../sims/MLJet69.lean), blob `8dac407a7dfb0cc14b7bc7001d277769bb90f1c`.
-- [make_jet_data69.py](../sims/make_jet_data69.py), blob `7960c5ba052f3a5cc527b0919c34e5120c558c49`.
+- [MLJet69.lean](../sims/MLJet69.lean), blob `442124d078cd10eb4e8496f71fd58075a4453746`.
+- [make_jet_data69.py](../sims/make_jet_data69.py), blob `369fed0e2c4607750ceed6acbfca44742f24499d`.
 - Original exact rational analytic coefficient engine [rigorous_ml69.py](../sims/rigorous_ml69.py), `41fd958f78ddef76942dd10bcd89433c9335ef8b`; polynomial semantics [MLPoly69.lean](../sims/MLPoly69.lean), `3c522f38ae7f24591c5357c0f6b08d4aa45541f8`; CDHSlope69 interval semantics `5592a8e4a363aea7a33c41b80988b0133d607541` in the CDH dossier.
-- Generated MLJetData69.lean, exact Git blob `f5a0541d04d5f4020f4e3e347c4b8c792db633c`.
-- [Push-only CI 49458457077](https://github.com/FlareZ123/sniper/actions/runs/49458457077), exact head `359bfeb70425a4a3e52b46b6e1190847c58ac4a`, checks these pins and all eight final axiom reports. Earlier workflow untouched at its immutable old commit; reusable lease-branch workflow now runs this efficient concrete replay only.
+- Generated MLJetData69.lean, exact Git blob `2678ce82c39cd5b6126c627ccc0d888cfb4bc95d`.
+- [Push-only CI 49459090925](https://github.com/FlareZ123/sniper/actions/runs/49459090925), exact head `3b11720106573a1e145c78e40f2261a0618e1d99`, checks these pins and all eight final axiom reports. Earlier workflow untouched at its immutable old commit; reusable lease-branch workflow now runs this efficient concrete replay only.
 
 ## Sound certificate design
 

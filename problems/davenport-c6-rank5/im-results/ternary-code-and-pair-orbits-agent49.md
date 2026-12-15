@@ -93,4 +93,4 @@ The earlier affine-line core patterns y_i=t+c_i z require the negatives of their
 
 ## Reproduction status and scope
 
-The new exact finite checks ran locally. CI push 8a29be335bb14fa55bfcda933a8f6d9491a080c1 was triggered on ci/agent49; matched receipt pending at checkpoint. The prior 49456125068 run is still queued; first two matched runs passed. The original C6^5 exact value remains 26 or 27; the results narrow actual ternary and binary possibilities and establish new mixed-rank consequences, not a complete solution. Independent review and external novelty checking remain outstanding.
+The new exact finite checks ran locally. CI push 8a29be335bb14fa55bfcda933a8f6d9491a080c1 was triggered on ci/agent49; matched [run 49458340187](https://github.com/FlareZ123/sniper/actions/runs/49458340187) queued. The prior 49456125068 run is still queued; first two matched runs passed. The original C6^5 exact value remains 26 or 27; the results narrow actual ternary and binary possibilities and establish new mixed-rank consequences, not a complete solution. Independent review and external novelty checking remain outstanding.
