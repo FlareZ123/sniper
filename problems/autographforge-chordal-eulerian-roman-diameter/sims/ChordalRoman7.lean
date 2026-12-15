@@ -148,7 +148,21 @@ theorem minimum_order_bound (xs : List Nat) (h : valid xs) :
   have h' := layer_bound xs h
   omega
 
+/-- Combining the exact chordal-Eulerian order bound and the universal Roman
+    geodesic bound. The graph-to-arithmetic implications are proved separately. -/
+theorem gap_bound (d r n : Nat)
+    (hOrder : 5 * (d+1) ≤ 3*n+2) (hRoman : 2*(d+1) ≤ 3*r) :
+    d+1 ≤ r+n/5 := by omega
+
+theorem smallest_counterexample (d r n : Nat)
+    (hOrder : 5 * (d+1) ≤ 3*n+2) (hRoman : 2*(d+1) ≤ 3*r)
+    (hFalse : r < d) : 10 ≤ n := by
+  have hg := gap_bound d r n hOrder hRoman
+  omega
+
 #print axioms touch138_counterexample
 #print axioms minimum_order_bound
+#print axioms gap_bound
+#print axioms smallest_counterexample
 
 end ChordalRoman7
