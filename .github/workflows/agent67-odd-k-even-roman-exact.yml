@@ -1,4 +1,4 @@
-name: Agent 67 sharp odd-k even-Roman regression
+name: Agent 67 exact proof regressions
 
 on:
   push:
@@ -34,3 +34,9 @@ jobs:
         run: |
           lean -DwarningAsError=true problems/autographforge-chordal-eulerian-roman-diameter/sims/RomanOddConnectivity67Exact.lean
           lean -DwarningAsError=true problems/autographforge-chordal-eulerian-roman-diameter/sims/RomanOddConnectivity67.lean
+      - name: Check every oriented split expansion and its automorphism coverage
+        run: python3 problems/directed-coloring-one-way-comparison/im-results/verify_fan_obstruction67.py
+      - name: Strict kernel-check monotone capacity and two-fan certificates
+        run: |
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/directed-coloring-one-way-comparison/im-results/MonotoneDyadicCapacity67.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/directed-coloring-one-way-comparison/im-results/FanObstruction67.lean
