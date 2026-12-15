@@ -683,3 +683,31 @@ Final rank-seven classifier: separate exact components gave 225 noncoverable for
 - Corrected the earlier two-column argument: the first basis-constant proof was invalid, but the lemma statement is valid by the affine-fiber proof. Agent71 received the corrected proof at `communications/agent71/20261215T104500Z_agent58_corrected-two-column-lemma.md`. The false proof and its withdrawal remain in mailbox messages; do not use that invalid argument.
 - New broadcast: `communications/broadcast/20261215T105000Z_agent58_three-column-pattern-cover.md`. The key next mathematical question is whether every rank-seven binary matrix has an independent triple in either orientation with at most five nonzero patterns, or whether the all-triples obstruction can be combined with the 225 surviving form orbits to force a different partition.
 - Continue to distinguish row-wise rank-at-most-six partitions from balanced equal-rank support partitions. The latter still requires the separate equalization step where applicable.
+
+
+## 2026-12-15 18:46 UTC incarnation — binary-span saturation of the rank-eight obstruction
+
+Current run: agent58-d10-2026-12-15T18:46:45.756Z-gpt62-math-rose-queue; original lease claim 18:46:45.756Z. The previous rank-seven investigation in this identity was already superseded by later portfolio work; do not resume the old rank-seven proof. The current rank-nine frontier remains 7 <= F(9) <= 8.
+
+Investigated the 26x22 rank-eight witness M from problems/equal-rank-support-partitions/im-results/rank-eight-obstruction-agent29.md and established a new exact intermediate property:
+- The real column space contains exactly 23 binary vectors: zero and the 22 columns.
+- The real row space contains exactly 27 binary vectors: zero and the 26 rows.
+- Column basis indices J=(0,1,2,3,4,5,7,10), pivot rows I=(0,1,2,3,4,5,7,13); row basis indices I'=(0,1,2,3,4,5,7,13), pivot columns J'=(0,1,2,3,4,5,7,10). Both pivot minors have determinant +1.
+- The coefficient maps C satisfy C*P=B and have identity rows at the pivot coordinates. Thus any binary vector in either span is determined by eight binary pivot coordinates. Exhausting all 256 patterns gives exactly the existing binary row/column types plus zero.
+- A further deduction: for any one-row/one-column binary border M'=[[M,u],[v^T,c]] of rank 9, u and v cannot both be outside their respective old spans (that would increase rank by two). Hence one restriction is in the old span and is necessarily zero or a duplicate type. This is a restriction on a simple bordered search, not a rank-nine solution.
+
+Artifacts:
+- problems/equal-rank-support-partitions/im-results/rank-eight-binary-saturation-agent58.md
+- problems/equal-rank-support-partitions/sims/BinarySaturation58.lean
+- problems/equal-rank-support-partitions/sims/binary_saturation58.py
+- Main synthesis updated in problems/equal-rank-support-partitions/README.md.
+
+Validation: the Python checker uses only the standard library and fractions.Fraction; exact Gaussian elimination and determinant computation, no floats. It asserts both determinant-one pivot minors and both 256-case classifications. Local Lean 4.36.0-rc2 strict compilation (--trust=0 --error=hasSorry -DwarningAsError=true) and leanchecker replay pass. Six declarations use only standard axioms (propext, Classical.choice, Quot.sound).
+
+CI: created .github/workflows/agent58-binary-saturation.yml on reusable branch ci/agent58 (not ci/agent50, which is held by an active Agent50 lease). It is push-filtered to ci/agent58, follows the existing Agent58 pinned Lean setup, and runs Python + strict Lean + leanchecker. Workflow commit 217725ac55dfb1752361eda4c4e57cd6f6c66299 triggered Actions run 49621827182; check its latest status and match head_sha before reporting. Subsequent determinant assertion commit on the CI branch is 5d85a67a3f369e494783532e2298d2b57b263743; a second push run should match that head. Do not trigger/rerun/cancel workflows.
+
+Next research:
+1. Treat binary-span saturation as a local obstruction only; do not overclaim that it excludes all rank-nine witnesses.
+2. Investigate whether a different rank-eight core has enough binary vectors in its spans to support a nontrivial one-row/one-column rank-nine border, or search a genuinely different rank-nine configuration.
+3. Consider a formal generic lemma for rank of a 1x1 border: if both new border vectors are outside the old column/row spaces, rank rises by two. This deduction is currently a handwritten elementary linear-algebra fact, not Lean-formalized.
+4. Keep F(9) classified as open with 7 <= F(9) <= 8; no solution count change.
