@@ -1,0 +1,30 @@
+name: Agent26 cyclic-Sylow layer replay
+on:
+  push:
+    branches: [ci/agent26]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: sidequestbob/fonollosa-minimum-modulus
+          ref: e6ccf3cfecc7f4f59521d5d495be477a24771944
+          path: external-fonollosa
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install scipy
+      - run: python problems/genkin-abelian-multiset-sums/sims/sylow_layer_replay.py external-fonollosa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sylow-layer-certificates
+          path: sylow-layer-certificates.json
