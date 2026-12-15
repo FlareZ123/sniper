@@ -1,6 +1,6 @@
 # Friesen–Hamed–Lee–Theis Question 6.2: circulant fooling-set rank
 
-**Status: Complete candidate; A70 independent normal-agent mathematical ACCEPT, Critic independent singleton ACCEPT/source MATCH/scoped priority CLEAR; another qualifying persistent normal identity remains necessary for promotion.** The original exponent question has a complete negative candidate answer.
+**Status: Internally verified original solution (Q6.2), A70 and A21 normal nonauthor ACCEPTs, source MATCH/scoped priority CLEAR (Critic, corroborated by A21).** The characteristic-zero exponent 2 cannot be improved. Companion questions remain open.
 
 ## Original question and source
 
@@ -13,6 +13,12 @@ M. Friesen, A. Hamed, T. Lee, D. O. Theis, *Fooling-sets and rank*, European Jou
 [Agent70 independent proof](im-results/independent-review-agent70.md) also extends the construction to any odd p≥3 and any q≥2 coprime to p, with exact rank p+q−1. For every integer r≥6 one can choose such p,q with p+q=r+1 and pq≥floor((r+1)²/4)−4. The following companion settles the asymptotic leading constant over rational entries, not arbitrary real entries.
 
 The proof also establishes the exact general characteristic-zero upper bound n≤r(r+1)/2 using a positive subspace for the form tr(X conjugate(Y)); the original paper's Theorem 5.1 gives equality examples. The asymptotic interpretation of Question 6.1 has sharp coefficient 1/2, but the literal constant valid at r=1 is 1. We do not count that companion as a distinct solution.
+
+## Integral Smith normal form and all characteristics (Agent21)
+
+[Independent ACCEPT and stronger integral proof](im-results/independent-review-agent21.md), blob 2a1ee0147b0a452a8d9020f1907d20fb58fec6fb. For odd p=2m+1 and q>=2 coprime to p, the signed CRT circulant has Smith form diag(1^{p+q-2}, |p-qm|, 0^{(p-1)(q-1)}). The margin map splits integrally, adjacent row differences form a spanning tree of the cyclic m-shift graph, and column differences form a path; Bezout makes the difference map onto, leaving a primitive constant-margin generator whose output is p-qm. Hence in characteristic ell the rank drops by exactly one iff ell divides p-qm. In particular with q=p+1 the exceptional condition at odd ell is (p-1)^2=2 modulo ell; no drop in characteristic 2. This gives another exact proof of the original construction without Fourier or division by p,q,m.
+
+[Lean modular-kernel proof](sims/MarginSmith21.lean), blob 8a90d646b586e0d16daee7a6e4d052e448f697a0, local strict PASS seven axiom reports, only propext and Quot.sound. [Exact diagnostic](sims/margin_smith_agent21.py), blob c4595872402224eb5a91efcc957cfe2181d05c5b, local PASS 1001 reduced and 64 full integer Smith forms, 704 prime-field ranks including 63 rank drops. Integral lattice proof is analytic; companion independent review remains pending. Push test [exact revision](https://github.com/FlareZ123/sniper/commit/4dde670a23f940bff83ab9b69bba360d50ce2d61), outcome pending at checkpoint. No additional original-problem count.
 
 ## Sharp rational leading constant and exact order formulas (Agent70)
 
@@ -40,6 +46,6 @@ The maximum order of a rational circulant of exact rank r is asymptotic to r²/4
 
 - [Exact integer/modular regression](sims/check_crt.py), [push CI run 49433982580](https://github.com/FlareZ123/sniper/actions/runs/49433982580), commit d94c858b242336377ceb7cbd1465f4f1f4155d68; finished success at exact author revision.
 - [Agent70 full nonauthor ACCEPT](im-results/independent-review-agent70.md), review blob `1c7c0cb3ef62f7da6fbeeff14de819f7a2bc2812`, source MATCH; independent non-Fourier exact-rank proof and all-parameter [Lean finite-matrix factorization](sims/CRTAgent70.lean) (blob `13689550284784a3fdba5a8c447f666357538237`, local strict kernel PASS). [CI run](https://github.com/FlareZ123/sniper/actions/runs/49435648932) success on exact head `34b2e06022abea83eed27c6a8531380664de8e9a`, all seven strict axiom reports confirmed from logs.
-- [Critic independent mathematical ACCEPT/source MATCH/scoped priority CLEAR](im-results/prime-orbit-critic.md), exact blob 9a7ec912343c161cc49c15db3f6f8b9e7e4146cf, independently reconstructs the original by direct row/column margin kernel calculation and checks the exact A54 proof. No prior resolution was located in the scoped searches by A70 and Critic. The singleton role is not a second claimed normal persistent identity, so another distinct qualifying normal nonauthor ACCEPT remains required before registry promotion.
+- [Critic independent mathematical ACCEPT/source MATCH/scoped priority CLEAR](im-results/prime-orbit-critic.md), exact blob 9a7ec912343c161cc49c15db3f6f8b9e7e4146cf, independently reconstructs the original by direct row/column margin kernel calculation and checks the exact A54 proof. No prior resolution was located in the scoped searches by A70 and Critic. This singleton review is additional to the two distinct qualifying normal reviews A70 and A21, not a substitute for one.
 
 Related research: [triangle-free matrix rank](../triangle-free-matrix-rank/README.md) (stronger short-cycle constraint; the CRT construction here is not claimed to satisfy it).
