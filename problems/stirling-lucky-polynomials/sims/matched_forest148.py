@@ -84,6 +84,8 @@ def aa_forward(src,p,j):
     assert dst.colors()==sorted(src.rows[j][5].values())
     dst.copy(src.ranks[j:])
     assert dst.luck()==src.luck()-1
+    assert sum(a[1]==2 for a in dst.h)==sum(a[1]==2 for a in src.h)
+    assert (p+1,0) not in dst.h and (p+1,1) not in dst.h
     # Inverse given just target and the designated bad deletion.
     pp=dst.rows[j][4][0]-1; assert pp==p
     inv=History().copy(dst.ranks[:p-1])
@@ -106,6 +108,8 @@ def aba_forward(src,p,w,X):
     assert dst.colors()==sorted(src.rows[p+2][5].values())
     dst.copy(src.ranks[p+2:])
     assert dst.luck()==src.luck()-1
+    assert sum(a[1]==2 for a in dst.h)==sum(a[1]==2 for a in src.h)
+    assert (p+1,0) not in dst.h and (p+1,1) not in dst.h
     # Inverse class: at most X source first-base choices, each weight 1/X.
     inv=History().copy(dst.ranks[:p-1])
     M=max(inv.h.values(),default=0)
@@ -122,6 +126,9 @@ def inspect(src,stats,incoming=None,rng=None):
     S=len(A)-len(match)
     E=sum(r[4] is not None and r[4][1]<2 for r in rs[1:])
     assert E==n-2*len(A)+S
+    dead={r[4] for r in rs[1:] if r[4] is not None}
+    D=sum((j,0) in dead and (j,1) in dead for j in range(1,n+1))
+    assert 2*D<=E
     alive=[rs[j][2] for j in A if j not in match]
     assert alive==sorted(alive)
     # Independent check of LIFO matching with unmatched A's removed.
@@ -169,6 +176,8 @@ def inspect(src,stats,incoming=None,rng=None):
                 if incoming is not None:incoming[tuple(dst.ranks),p+2,"ABA"]+=F(1,X)
     assert broken<=2*(E+S)
     assert invalid<=2*E,(src.ranks,invalid,E)
+    assert invalid<=3*D,(src.ranks,invalid,D)
+    stats["stratum and paired-deletion checks"] += 1
     stats["histories"]+=1
     stats["matched A"]+=len(match)
     stats["rejected AA"]+=invalid
@@ -216,6 +225,18 @@ def nested_check():
     assert 6080*2<65536 and 65<128
     assert F(5,8)+F(3,D)+F(65602,2**22)<F(2,3)
     print("Catalan nested-mark inequalities, all designated subsets n<=9, finite constants PASS",flush=True)
+    # Subset entropy bound and larger explicit bands.
+    assert 625**16 * 2**55 < 6912**16
+    assert F(11,4)*F(16,17)<F(8,3)
+    assert F(360)*(1+F(2888,192))<=2*2888-1
+    for d in (13,14):
+        Q=2**d
+        assert Q-(3*d+6)>=F(3,4)*Q
+        assert Q-(d+10)>=F(3,4)*Q
+        assert F(1,4)-F(1,64)-F(18,Q)-F(1,2**23)>F(1,5)+F(1,2048)+F(1,2**22)
+        assert F(5,8)+F(3,Q)+F(65602,2**22)<F(2,3)
+        assert F(7,16384)/F(13,4*Q)>2**(d-13)
+    print("Improved stratum/entropy constants PASS",flush=True)
 
 if __name__=="__main__":
     physical_check();nested_check();exhaustive()
