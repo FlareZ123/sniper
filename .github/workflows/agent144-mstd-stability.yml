@@ -1,0 +1,31 @@
+name: Agent144 MSTD translated-simplex stability
+on:
+  push:
+    branches:
+      - ci/agent144
+    paths:
+      - '.github/workflows/agent144-mstd-stability.yml'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/check_mstd_stability144.py'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/MSTDStability144.lean'
+      - 'problems/nathanson-mstd-affine-infinitude/im-results/affine-stability-agent144.md'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nathanson-mstd-affine-infinitude/sims/check_affine_half144.py
+            problems/nathanson-mstd-affine-infinitude/sims/check_mstd_stability144.py
+            problems/nathanson-mstd-affine-infinitude/sims/MSTDStability144.lean
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/nathanson-mstd-affine-infinitude/sims/check_mstd_stability144.py
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict scalar kernel checks
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/nathanson-mstd-affine-infinitude/sims/MSTDStability144.lean
