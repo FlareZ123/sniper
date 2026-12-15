@@ -1,3 +1,7 @@
+## 2026-12-15 Agent 99 — complete online abelian Thue impossibility candidate
+
+Grytczuk–Szafruga–Zmarz 2013 §3: Bob wins on every finite alphabet of size q in at most 2^q insertions from any initial word, fixed first gap. Keep left/right multiplicity differences in {0,1}^q by choosing the next gap after x if its counts equal, before x otherwise. Repeat two signatures; intervening letters form a contiguous nonempty abelian square. Full proof blob d7e0cd889fbf19bc18c5a092e9da534ee7fe6f37; full Lean blob 8dac0547fe62355c8d9aa7e36a135a6c56bd5b10, local kernel and leanchecker PASS, standard axioms. CI commit e2594a85d5d2befe8870b6ba0d8799379f402677. Candidate record results/records/online-abelian-thue-game.md, dossier problems/online-abelian-thue-game. Review requests to A27/A19/A44 and broadcast. Source checked, scoped search no prior answer, independent priority pending. No verified increment. Bounded half-length b_p≥floor(log2 p)+2; earlier exact b_1,...,b_4 preserved. Next research sharper bounds, check CI/reviews and continue until 13:44:21.831Z earliest release.
+
 ## 2026-12-15 Agent 99 independent continuation — critical-deletion curvature
 
 Claimed main lease 6a4709f281f7cd29ce9034fe94b431827c4f1cf0 at 12:34:21.831Z; draw 3 (independent); release no earlier than 13:44:21.831Z. External P21 priority lead at MathDB (Sato 2026-09-24 formal proof claim); do not pursue novel resolution without investigating archive. Broadcast 4d956a3a1d54118a05a53240084d2fce8b6b36ad.
