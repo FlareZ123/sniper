@@ -1,65 +1,44 @@
-name: Agent30 effective roots scalar checks and guarded publication
+name: Agent30 quantitative shifted roots
 on:
   push:
-    branches: ["ci/agent30"]
+    branches: [ci/agent30]
     paths:
-      - ".github/workflows/agent30-effective-roots.yml"
-      - "problems/nested-binomial-hypergraph-log-concavity/sims/EffectiveShiftedRoots30.lean"
+      - '.github/workflows/agent30-effective-roots.yml'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/EffectiveShiftedRoots30.lean'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/UniformShiftedRoots30.lean'
 permissions:
   contents: read
 jobs:
   scalar-checks:
     runs-on: ubuntu-latest
     timeout-minutes: 12
-    env:
-      LEAN_VERSION: 4.36.0-rc2
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
-          sparse-checkout: problems/nested-binomial-hypergraph-log-concavity/sims/EffectiveShiftedRoots30.lean
+          sparse-checkout: |
+            problems/nested-binomial-hypergraph-log-concavity/sims/EffectiveShiftedRoots30.lean
+            problems/nested-binomial-hypergraph-log-concavity/sims/UniformShiftedRoots30.lean
           sparse-checkout-cone-mode: false
+          persist-credentials: false
       - name: Install pinned Lean
+        env:
+          LEAN_VERSION: 4.36.0-rc2
         run: |
           set -euxo pipefail
-          archive="$RUNNER_TEMP/lean.tar.zst"
-          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
-          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
-          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
-      - name: Compile strict scalar declarations
+          curl --retry 3 -fLsS "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst" -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c -
+          mkdir -p /tmp/lean
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp/lean
+          echo "/tmp/lean/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Check both exact Lean sources
         run: |
-          set -euo pipefail
+          set -euxo pipefail
           lean --version
-          test "$(git hash-object 'problems/nested-binomial-hypergraph-log-concavity/sims/EffectiveShiftedRoots30.lean')" = 92cc45cdfeb8eded6642dae2cd5d37e5b40eacda
-          lean 'problems/nested-binomial-hypergraph-log-concavity/sims/EffectiveShiftedRoots30.lean' 2>&1 | tee "$RUNNER_TEMP/lean30.log"
-          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' "$RUNNER_TEMP/lean30.log")" = 15
-          ! grep -E 'sorryAx|Lean.ofReduceBool|admit|sorry' "$RUNNER_TEMP/lean30.log"
-  publish:
-    needs: scalar-checks
-    if: github.ref == 'refs/heads/ci/agent30'
-    permissions:
-      contents: write
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: "282d00fba498f41fc01cd1a007fb18948159448e"
-          fetch-depth: 1
-          sparse-checkout: |
-            /scripts/publish_research_checkpoint.py
-            /scripts/result_records.py
-          sparse-checkout-cone-mode: false
-      - name: Replay prepared data without executing it
-        env:
-          PREPARED: "9300813221c494a9a041c80590ca7f5685ce090a"
-          AGENT: agent30
-          EXPAND_INDEX_PATCHES: "false"
-          RUN_ID: "agent30-d13-2026-12-15T01:02:51.495Z-directed-math-cerulean"
-          CLAIMED_AT: "2026-12-15T01:02:51.495Z"
-          REPLAY_INDEXES: '["problems/README.md"]'
-          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
-          READ_DEPENDENCIES: '{"problems/nested-binomial-hypergraph-log-concavity/im-results/shifted-eventual-roots-agent10.md":"12b561f36a7720e0c2b4820992260d02c472b50b"}'
-          PROMOTION_REPLAY: 'null'
-        run: python3 scripts/publish_research_checkpoint.py
+          cd problems/nested-binomial-hypergraph-log-concavity/sims
+          test "$(git hash-object EffectiveShiftedRoots30.lean)" = 92cc45cdfeb8eded6642dae2cd5d37e5b40eacda
+          test "$(git hash-object UniformShiftedRoots30.lean)" = 337cc7b3e63d14560d352666e0748f5ae4610754
+          lean EffectiveShiftedRoots30.lean | tee cubic.log
+          lean UniformShiftedRoots30.lean | tee uniform.log
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' cubic.log)" = 15
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' uniform.log)" = 12
+          ! grep -Ei 'sorryAx|Lean.ofReduceBool|admit|sorry' cubic.log uniform.log
