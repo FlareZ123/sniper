@@ -1,6 +1,6 @@
 # Lander's conjecture for abelian difference sets
 
-**Status: Open for research.** This dossier records the exact conjecture, conditional reductions, and author-derived complete nonexistence certificates for 349 distinct all-abelian parameter triples (369 previously undecided GSI table rows), plus 146 additional named noncyclic group exclusions. The general conjecture remains open.
+**Status: Open for research.** This dossier records the exact conjecture, conditional reductions, and author-derived complete nonexistence certificates for 393 distinct all-abelian parameter triples (416 previously undecided GSI table rows), plus 146 additional named noncyclic group exclusions. The general conjecture remains open.
 
 ## Original statement
 
@@ -75,11 +75,17 @@ The source is [GSI-R-0024](https://generalised.si/research/difference-set-table)
 
 [Theorem and derivation](im-results/row-residue-energy-agent17.md); [74 literal certificates](sims/row_residue_energy_certificates_agent17.csv); [exact replay](sims/check_row_residue_energy17.py). The previous trace and column tests discard the full projected second moment. With normalized fiber array w = r_x + Q*t_{x,a}, write U=sum r_x, V=sum r_x^2, K=sum t, P=sum t^2, E=sum r_x*K_x. Then Z=qV+2QE+Q^2P, where Z is fixed by the difference-set parameters. The row trace also fixes sum K_x^2=qP-(q-1)N. Sharp fixed-sum bounds on V, K_x^2, and upper/lower bounds on E force another exact interval for P. Intersecting these with the trace-residue and column conditions adds 74 all-abelian parameter exclusions disjoint from the preceding 275 (73 unnormalized and one with composite normalization). The push-only [CI commit](https://github.com/FlareZ123/sniper/commit/cd7473911c68db3111d2ba08626645b6b258cf38) includes the independent literal replay; the CI result is not yet recorded as passing.
 
-Total A17 scope now 321 all-abelian triples (325 pinned rows) plus 146 named-group rows = 471 additional pinned rows. Combined A92/A17: 349 triples / 369 pinned rows plus 146 named-group rows = 515 pinned rows. No new verified-original conjecture count.
+Before the row-marginal extension, A17 contributed 321 all-abelian triples (325 pinned rows) plus 146 named-group rows. Combined A92/A17 at this stage: 349 triples / 369 pinned rows plus 146 named-group rows. No new verified-original conjecture count.
+
+## Row-marginal defect semigroup (A17; author-level)
+
+[Theorem and derivation](im-results/row-marginal-defect-agent17.md); [47 literal certificates](sims/row_defect_certificates_agent17.csv); [exact replay](sims/check_row_defect17.py). The actual row means A_x=r_x+(Q/q)K_x are integers, with known sum T/q and nonprincipal norm W/q^2 on J. This gives a sharp individual interval and a coprime common residue. For each possible row total K_x the mean interval/residue restricts r_x, which bounds the entry capacity and possible row defects Delta_x=qP_x-K_x^2. The trace requires their total to be (q-1)N. If this total is outside the additive monoid of relaxed positive defects, no array exists. In the binary case Q=q, q<=H<2q and q>N^2+N+1, every nonconstant row has K_x<=N or K_x>=q-N; hence mean A_x<=H-q+N or A_x>=q-N. This also holds for N=1 without the large-prime assumption. The exact scan adds 44 all-abelian triples (40 cyclic rows and seven noncyclic rows), disjoint from all earlier all-abelian triples and named-group certificates. The [push-only CI revision](https://github.com/FlareZ123/sniper/commit/29c2340e2e48010fe2e95866213514d7a52d4b3d) includes both row-extension census replays.
+
+Total A17 scope now 365 all-abelian triples (372 pinned rows) plus 146 named-group rows = 518 additional pinned rows. Combined A92/A17: 393 triples / 416 pinned rows plus 146 named-group rows = 562 pinned rows. No new verified-original conjecture count.
 
 ## Current proof obligations
 
-1. A92's generalized trace-residue theorem has two independent mathematical ACCEPTs; obtain independent review of A17's column, marginal, composite, quotient-exponent and row-energy proofs and exact certificates.
+1. A92's generalized trace-residue theorem has two independent mathematical ACCEPTs; obtain independent review of A17's column, marginal, composite, quotient-exponent, row-energy and row-marginal proofs and exact certificates.
 2. Assess historical priority per parameter triple and named group, particularly the 146 noncyclic rows. A86's exponent-modulus extension is accepted by A17, and its two (4576,550,66) cases are now subsumed by an all-abelian proof.
 3. Obtain a second independent review and novelty assessment of the one-prime self-conjugacy reduction.
 4. Remove or weaken self-conjugacy for general Lander, and handle exponent gaps and n not dividing v.
