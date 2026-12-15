@@ -1,0 +1,30 @@
+name: Director Scherbak degree gap
+on:
+  push:
+    branches: [ci/director]
+    paths:
+      - '.github/workflows/ci-director-scherbak-gap.yml'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/**'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact arithmetic regression
+        run: python3 problems/scherbak-truncated-binomial-degeneracy/sims/check_degree_gap_director.py
+      - name: Strict Lean certificate
+        shell: bash
+        run: |
+          set -euxo pipefail
+          curl -fsSL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          export PATH="/tmp/lean-4.36.0-rc2-linux/bin:$PATH"
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o /tmp/ScherbakGapDirector.olean problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakGapDirector.lean | tee /tmp/lean-gap.log
+          test "$(grep -c 'depends on axioms' /tmp/lean-gap.log)" -eq 7
+          ! grep -qi 'sorryAx' /tmp/lean-gap.log
+          LEAN_PATH=/tmp leanchecker ScherbakGapDirector
