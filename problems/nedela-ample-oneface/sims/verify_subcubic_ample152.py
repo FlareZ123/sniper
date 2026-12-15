@@ -162,7 +162,7 @@ def main():
     # Include loops and parallel edges in the multigraph census. Loops count
     # twice in degree; all edge multiplicities are bounded by three.
     multi_checked = 0
-    for n in range(2, 5):
+    for n in range(2, 6):
         types = [(u, v) for u in range(n) for v in range(u, n)]
         def visit(i, edges, deg):
             nonlocal multi_checked
@@ -188,7 +188,7 @@ def main():
                 visit(i + 1, edges + [(u, v)] * mult, newdeg)
         visit(0, [], [0] * n)
     print(f"PASS: {checked} connected upper-embeddable simple subcubic graphs through n=6; {ample_count} ample")
-    print(f"PASS: {multi_checked} connected upper-embeddable subcubic multigraphs through n=4")
+    print(f"PASS: {multi_checked} connected upper-embeddable subcubic multigraphs through n=5")
 
 
 if __name__ == "__main__":
