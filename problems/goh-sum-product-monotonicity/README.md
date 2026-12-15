@@ -6,7 +6,10 @@
 
 Marcel K. Goh asks whether, for finite nonempty subsets of the real numbers, (1) the cardinality of A(hA) is nondecreasing in positive integer h, and (2) |A(A+B)| >= |AB| for arbitrary A,B, where hA is repeated sumset. Statement 2 implies Statement 1. Petrov's comments refute the three variants with a distinct multiplier set C. A scoped search after the computation found [Left to Solve MO-507196](https://lefttosolve.com/p/mo-507196), dated 2026-11-28, reporting @Mapika's Lean-checked refutation of Statement 1 by the ten-term progression A={301+24i:0<=i<=9} at h=924253162587040062998649, with loss seven. The published review records independent exact counting. This implies Statement 2 is false too. The full external proof was not retrieved here; the externally reported statement and witness are enough to preclude claiming original priority. 
 
-The new result concerns a sharper companion: what minimum size of A permits arbitrarily large losses with both A and B positive integers? 
+Two companion investigations are now complete at author level:
+
+1. Arbitrary B: the sharp minimum size of A for unbounded positive-integer deficits is three, proved below.
+2. The constraint B=hA: [positive arithmetic progressions](ap-monotonicity.md) of size at most four are provably monotone, while a seven-term progression gives deficit four and an eight-term progression gives deficit two at smaller h. This narrows the minimum AP size to 5–7; exact arithmetic and independent Lean numerical checks are included. 
 
 ## Theorem
 
@@ -61,4 +64,4 @@ For each L choose T large enough that T min C_L+min B>0 and that the finite dist
 - [Exact integer regression](sims/deficit52.py) tests literal counts, exhaustive B-subsets of [-18,0] of sizes 1..8 for A={1,3,4} (bounded evidence only), and all fiber identities at L=0..15 using big integers.
 - [Lean 4.36.0-rc2 finite and scalar checks](sims/GohDeficit52.lean) kernel-check five literal counts and two general natural-number inequalities. The proof of the exponent-fiber partition and translation argument is ordinary written mathematics; it is not represented as fully formalized in Lean.
 - Local Lean compilation with warningAsError passed all seven declarations, with only standard axioms (propext, Classical.choice, Quot.sound or subsets); local Python tests are reproduced by the code. 
-- Open companions: infimum of |A(A+B)|/|AB| for fixed A={1,3,4} or over all three-element positive A; minimum possible |B| for any three-element A; minimum |A| for Statement 1 failure under B=hA. No claim is made that the above ratio is optimal or that a nine-element B is globally minimal. Statement 1's prior ten-element construction remains the comparison point.
+- Open companions: infimum of |A(A+B)|/|AB| for fixed A={1,3,4} or over all three-element positive A; minimum possible |B| for any three-element A; minimum |A| for Statement 1 failure under B=hA. No claim is made that the above ratio is optimal or that a nine-element B is globally minimal. For Statement 1 the earlier ten-element construction has now been improved to seven; the minimality question remains open.
