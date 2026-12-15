@@ -1,0 +1,62 @@
+name: Agent49 joint spectral dijoin bound
+on:
+  push:
+    branches: [ci/agent49]
+    paths:
+      - '.github/workflows/agent49-joint-spectral.yml'
+      - 'problems/dijoin-inversion-direction-symmetry/sims/agent49/run_joint_spectral49.py'
+      - 'problems/dijoin-inversion-direction-symmetry/sims/agent49/test_pencil_descent49.py'
+permissions:
+  contents: read
+jobs:
+  bound:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/dijoin-inversion-direction-symmetry/sims/agent49
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 394b6d1e29f91b5c312b24f86c58c327ae1bc426
+          path: deps
+          sparse-checkout: problems/dijoin-inversion-direction-symmetry/sims
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact quotient test and rank range
+        env:
+          SHARD: ${{ matrix.shard }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=problems/dijoin-inversion-direction-symmetry/sims/agent49
+          cp "$base"/{run_joint_spectral49,test_pencil_descent49}.py "deps/$base/"
+          python -B "deps/$base/test_pencil_descent49.py"
+          n=45; g=2; top=$((2*n))
+          case "$SHARD" in
+            0) first=2; last=$((top-31)) ;;
+            1) first=$((top-30)); last=$((top-25)) ;;
+            2) first=$((top-24)); last=$((top-21)) ;;
+            3) first=$((top-20)); last=$((top-17)) ;;
+            4) first=$((top-16)); last=$((top-13)) ;;
+            5) first=$((top-12)); last=$((top-9)) ;;
+            6) first=$((top-8)); last=$((top-5)) ;;
+            7) first=$((top-4)); last=$top ;;
+          esac
+          python -B "deps/$base/run_joint_spectral49.py" "$n" --g "$g" --first "$first" --last "$last" --output "$RUNNER_TEMP/rank-$SHARD.json" --quiet
+          cat "$RUNNER_TEMP/rank-$SHARD.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spectral49-rank-${{ matrix.shard }}
+          path: ${{ runner.temp }}/rank-${{ matrix.shard }}.json
+          if-no-files-found: warn
+          retention-days: 30
