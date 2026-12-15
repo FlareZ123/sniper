@@ -19,6 +19,7 @@ GR = 3
 GC = 59
 Q_C = 5 * 2677
 Q_C_FACTORS = (5, 2677)
+Q_R = (R - 1) // 2
 Q_R_FACTORS = (3, 29, 67, 2551, 8539)
 START = 12
 
