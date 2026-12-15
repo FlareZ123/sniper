@@ -5,7 +5,8 @@ Orders below are the ranks (0..3) of a,b,c,d, not their inverse permutation.
 """
 from collections import Counter
 from itertools import permutations, combinations_with_replacement
-from math import comb
+from math import comb, factorial
+from fractions import Fraction
 import argparse
 import random
 
@@ -171,6 +172,57 @@ def subleading(rows,tight,kmax):
     return out
 
 
+def euler_coefficients(k):
+    p=[1]+[0]*k
+    for j in range(1,k+1):
+        for d in range(k,j-1,-1):
+            p[d]-=p[d-j]
+    return p
+
+
+def elementary_symmetric(values,degree):
+    e=[0]*(degree+1);e[0]=1
+    for value in values:
+        for j in range(degree,0,-1):
+            e[j]+=value*e[j-1]
+    return e[degree]
+
+
+def lexicographic_singleton_gate(rows,k):
+    """All-order coefficient gate, using singleton families at every motif count."""
+    counts=[weight_counts(rows,k-t)[k] for t in range(k+1)]
+    if counts[0]>1:
+        return {"status":"violation","order":0,"gap":Fraction(1-counts[0],factorial(k)),"saturated":[],"counts":counts}
+    if counts[0]==0:
+        return {"status":"inactive","order":0,"gap":None,"saturated":[],"counts":counts}
+    p=euler_coefficients(k);saturated=[]
+    for s in range(1,k+1):
+        rhs=Fraction(0);lhs=Fraction(0)
+        for t in range(s+1):
+            r=k-t
+            rhs+=Fraction(p[t]*elementary_symmetric(range(r),s-t),factorial(r))
+            m=6+2*r
+            lhs+=Fraction(counts[t]*(-1)**(s-t)*elementary_symmetric(range(m,m+r),s-t),factorial(r))
+        gap=rhs-lhs
+        if gap<0:
+            return {"status":"violation","order":s,"gap":gap,"saturated":saturated,"counts":counts}
+        if gap==0:
+            saturated.append(s)
+        else:
+            return {"status":"slack","order":s,"gap":gap,"saturated":saturated,"counts":counts}
+    return {"status":"saturated","order":k,"gap":Fraction(0),"saturated":saturated,"counts":counts}
+
+
+def lexicographic_singleton_violations(rows,tight,kmax):
+    out=[]
+    for k,items in tight.items():
+        if 1<=k<=kmax and sum(x[-1] for x in items)==1:
+            gate=lexicographic_singleton_gate(rows,k)
+            if gate["status"]=="violation":
+                out.append(("lexicographic",k,gate["order"],str(gate["gap"])))
+    return out
+
+
 def separator_vector():
     V=[0]*50
     b=[4,2,2,4,2,0]
@@ -247,11 +299,11 @@ def selftest():
     assert any(v[0]=="tight" and v[1]==1 for v in bad)
     print("A14 separator: at least",len(s),"score-one words at n=16; target",mahonian(16,1))
     rows=list(data([0]*50));bad,tight=degree_gate(rows)
-    assert not bad and not subleading(rows,tight,6),(bad,tight)
+    assert not bad and not subleading(rows,tight,6) and not lexicographic_singleton_violations(rows,tight,6),(bad,tight)
     for n in range(6,19):
         for k in range(7):
             assert fiber_count(rows,n,k)<=mahonian(n,k),(n,k)
-    print("MAK degree, tight and subleading gates and finite fibre checks PASS")
+    print("MAK degree, tight, all-order lexicographic singleton gates and finite fibre checks PASS")
 
 
 if __name__=="__main__":
@@ -264,7 +316,7 @@ if __name__=="__main__":
     else:
         for name,V in (("lower",args.vector),("upper",reverse_complement(args.vector))):
             rows=list(data(V));bad,tight=degree_gate(rows)
-            print(name,"zero-slope chambers",len(rows),"violations",bad+subleading(rows,tight,args.kmax))
+            print(name,"zero-slope chambers",len(rows),"violations",bad+subleading(rows,tight,args.kmax)+lexicographic_singleton_violations(rows,tight,args.kmax))
             for k in range(args.kmax+1):
                 val=fiber_count(rows,args.n,k);target=mahonian(args.n,k)
                 if val>target:print("fibre violation",args.n,k,val,target)
