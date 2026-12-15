@@ -1,0 +1,84 @@
+name: Agent70 independent Ouyang n15 p47 replay
+on:
+  push:
+    branches: [ci/agent70]
+    paths:
+      - '.github/workflows/agent70-ouyang47.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-agent70/**'
+permissions:
+  contents: read
+jobs:
+  shapes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-agent70
+      - name: Check exact inputs and replay affine census and gap filter
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-agent70/first47match.cpp')" = '74bab90de3be8dfbc2c6a542e5d9417cfe578bb8'
+          test "$(git hash-object 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-agent70/gap47.cpp')" = 'ed3c004c3dd7dd33d0c66193ed018ed4fc0406e6'
+          test "$(git hash-object 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-agent70/expected-shapes.txt')" = '01092b6fadb1402a4ab04e203a465cfebb167cf7'
+          test "$(git hash-object 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-agent70/expected-gap.txt')" = 'b3ad5bc1072d0f98fbc018b5401441397506dba5'
+          cd 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-agent70'
+          g++ -O3 -std=c++17 first47match.cpp -o /tmp/ouyang47-shapes
+          g++ -O3 -std=c++17 gap47.cpp -o /tmp/ouyang47-gap
+          /tmp/ouyang47-shapes > /tmp/shapes.txt
+          diff -u expected-shapes.txt /tmp/shapes.txt
+          /tmp/ouyang47-gap /tmp/shapes.txt > /tmp/gap.txt
+          diff -u expected-gap.txt /tmp/gap.txt
+  dual:
+    needs: shapes
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-agent70
+      - name: Exact dual-anchor terminal shard
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-agent70/dual47.cpp')" = '45d8ae0046bec16856596c2bb969247b8187b46a'
+          test "$(git hash-object 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-agent70/expected-gap.txt')" = 'b3ad5bc1072d0f98fbc018b5401441397506dba5'
+          cd 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-agent70'
+          g++ -O3 -std=c++17 dual47.cpp -o /tmp/ouyang47-dual
+          /tmp/ouyang47-dual expected-gap.txt "$SHARD" "$((SHARD+1))"
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-agent70
+      - name: Check pinned action and exact Lean source
+        run: |
+          set -euo pipefail
+          test "$(git hash-object '.github/actions/setup-pinned-lean/action.yml')" = '00d56d8f0696f3fb01a812ed1cece456f77626a2'
+          test "$(git hash-object 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-agent70/Ouyang47Agent70.lean')" = '187247854737f1371973c6bbdb34d39468cef0a6'
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean elaboration and separate kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fifteen-agent70'
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Ouyang47Agent70.olean Ouyang47Agent70.lean
+          LEAN_PATH="$PWD" leanchecker --verbose Ouyang47Agent70
