@@ -1,4 +1,4 @@
-name: Agent 123 concentric-sphere elasticity kernel checks
+name: Agent 123 broken-cycle finite ancestor lemma kernel checks
 on:
   push:
     branches:
@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: problems/greenwell-concentric-sphere-triangles/sims
+          sparse-checkout: problems/broken-cycle-mean-asymptotics/sims
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -24,19 +24,19 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Check pairwise derivative and clipped-density lemmas
+      - name: Check finite large ancestor prefix theorem
         shell: bash
         run: |
           set -euo pipefail
-          source=problems/greenwell-concentric-sphere-triangles/sims/ConcentricSpherePair123.lean
-          printf '%s  %s\n' '3f8c1c7fde9230cf0a365ead6857a44c8a6b8f8f780d83708cb51cd4f3b62d4d' "$source" | sha256sum --check
+          source=problems/broken-cycle-mean-asymptotics/sims/BrokenPrefix123.lean
+          printf '%s  %s\n' 'c33083ee007754ea99616cd3ccd5c3f6d77500980e635dc90bd5b6856717c745' "$source" | sha256sum --check
           lean --version
-          lean --trust=0 --error=hasSorry "$source" | tee "$RUNNER_TEMP/sphere.log"
-          python3 - "$RUNNER_TEMP/sphere.log" <<'PY'
+          lean --trust=0 --error=hasSorry "$source" | tee "$RUNNER_TEMP/prefix.log"
+          python3 - "$RUNNER_TEMP/prefix.log" <<'PY'
           import sys,re
           s=open(sys.argv[1]).read()
           rows=[line for line in s.splitlines() if 'depends on axioms:' in line or 'does not depend on any axioms' in line]
-          assert len(rows)==9, (len(rows),rows)
+          assert len(rows)==6, (len(rows),rows)
           for row in rows:
               if 'depends on axioms:' in row:
                   tail=row.split('depends on axioms:',1)[1].strip()
@@ -44,5 +44,5 @@ jobs:
                   names=set(x.strip() for x in tail[1:-1].split(',') if x.strip())
                   assert names <= {'propext','Classical.choice','Quot.sound'}, row
           assert not re.search(r'\b(sorryAx|native_decide|error:|warning: declaration uses)',s), s
-          print('PASS: 9 named declarations; only standard axioms')
+          print('PASS: 6 named declarations; only standard axioms')
           PY
