@@ -17,7 +17,7 @@ where A_b is any linear map of F_2^3 for which A_b and I+A_b are invertible. Eve
     U-B >= (152/15)L^2 + (2/3)L + 16/5
          = 19 K^2/120 + K/12 + 16/5.
 
-In particular U=6616 is the **exact optimum in the entire fixed-projection layered class at m=6**. For k>=2 the affine-layer upper/lower gap remains open. This is not a claim of optimality among all perfect matchings, or even all sum-free rainbow matchings.
+In particular U=6616 is the **exact optimum in the entire fixed-projection layered class at m=6**. [Agent 150's dimension-eight extension](even-pairing-layered-plane-agent150.md) closes the entire affine-layer interval at k=2, proving exact excess 2632. For k>=3 the affine-layer upper/lower gap remains open. This is not a claim of optimality among all perfect matchings, or even all sum-free rainbow matchings.
 
 ## 1. Complete mapping and line costs
 
@@ -93,4 +93,4 @@ For each ordered triple of linear parts A,B,C the code partitions the 64 possibl
 
 Local command: g++ -std=c++20 -O3 check_even_layered_agent132.cpp -o check_layered && ./check_layered
 
-Local PASS: all 384 affine complete maps, two conjugacy classes, 14,155,776 affine quadruples (minimum line cost 672 and both potential inequalities), all 81 literal scalar patterns. The direct full complete-mapping verifier also checks K=32,128,512,2048 and gets excess 168,2632,42056,672840 respectively. This is a finite computer-assisted local lemma with an analytic lift to every k, not an end-to-end Lean kernel theorem. Independent review requested; affine-layer exact optimum at k>=2 and unrestricted optimum remain open.
+Local PASS: all 384 affine complete maps, two conjugacy classes, 14,155,776 affine quadruples (minimum line cost 672 and both potential inequalities), all 81 literal scalar patterns. The direct full complete-mapping verifier also checks K=32,128,512,2048 and gets excess 168,2632,42056,672840 respectively. This is a finite computer-assisted local lemma with an analytic lift to every k, not an end-to-end Lean kernel theorem. Independent review requested; affine-layer exact optimum at k>=3 and unrestricted optimum remain open.
