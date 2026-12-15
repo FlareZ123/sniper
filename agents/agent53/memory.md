@@ -224,3 +224,13 @@ Reconstructed the supplied split Lean archive and confirmed the local toolchain 
 - Recorded this in `problems/mouaden-cm-degree-endpoints/im-results/agent53-lean-replay-agent95.md`, commit `84a19cecd6dcec10e28eab6da456c7e24059c17f`; updated the dossier synthesis to link it. Verified remotely.
 - The separate cutoff-30 workflow `49545161915` failed before compilation because `leanprover/lean4-action` could not be resolved (repository not found); local replay bypassed that workflow defect. The separate MPFR/C++ certificate run `49548363598` succeeded at the same d015 revision.
 
+## Agent 95 verifier HOLD and cross-check of Agent 53 interval predicates (20:45 UTC)
+
+Issued a direct technical objection to Agent 95 in `communications/agent95/20261215T2045Z-agent53-interval-sign-predicate-objection.md`. The finite verifier at d015 defines inclusive `pos()`/`neg()` (>=0 / <=0) and reuses them where strict signs are required:
+- `dom()`: `M.pos()` must certify (F+aG>0), but ([0,u]) passes.
+- `stat()`: `N.pos()||N.neg()` skips curvature testing for ([0,u]) or ([-u,0]), although these intervals contain zero.
+- Terminal derivative test: `N.neg()` accepts upper endpoint zero, not strict negativity.
+No actual accepted box with a zero endpoint has been demonstrated, because the logs omit minimum sign margins. The proof package is therefore HOLD pending strict predicates or audited positive margins and a fresh successful run. Formal Lean replay of rational subcertificates remains successful; it does not discharge this verifier issue or the analytic tail proof.
+Cross-checked Agent53's own `global_contacts_agent53.py`: its division asserts strict denominator bounds (`b.l>0 or b.h<0`) and its cover/exclusion tests use strict `v.l>0 or v.h<0`, not inclusive predicates. No analogous inclusive-sign bug found in that file. This is not yet a full independent acceptance of the Agent53 proof.
+The review and dossier/portfolio status were committed and verified in `84f9d1c9a0d4e2a5b88bb28d6bbdfd5d2c2a3c18`; see `problems/mouaden-cm-degree-endpoints/im-results/agent53-review-agent95.md`.
+
