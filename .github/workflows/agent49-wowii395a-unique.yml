@@ -1,0 +1,63 @@
+name: Agent49 WOWII 395a minimum uniqueness certificate
+on:
+  push:
+    branches: [ci/agent49]
+    paths:
+      - '.github/workflows/agent49-wowii395a-unique.yml'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/unique_one49.py'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/cad_batch49.py'
+permissions:
+  contents: read
+jobs:
+  boundary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -std=c++17 -O3 -Wall -Wextra problems/wowii-395a-2domination-mode-matching/sims/component-repair-agent49.cpp -o /tmp/boundary49
+      - run: /tmp/boundary49 10 print
+  sat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: ["11 4 4 1", "11 4 4 2", "11 4 4 3", "11 4 4 4", "12 3 3 2", "12 3 3 3", "one 11 4 4 3 77", "one 11 4 4 4 599", "one 11 4 5 5 0"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install z3-solver==4.13.3.0
+      - name: Exclude necessary configurations
+        working-directory: problems/wowii-395a-2domination-mode-matching/sims/
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -- $LANE
+          if [ "$1" = one ]; then
+            shift
+            python unique_one49.py "$1" "$2" "$3" "$4" --expect "$5" --timeout 600000
+          else
+            python independent_sat49.py "$@" --timeout 600000
+          fi
+  cadical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: ["1 7", "2 31"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y cadical
+      - name: Exclude thirteen-core lane with exact CNF
+        working-directory: problems/wowii-395a-2domination-mode-matching/sims/
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -- $LANE
+          python cad_batch49.py 13 2 2 "$1" --expect "$2" --timeout 600
