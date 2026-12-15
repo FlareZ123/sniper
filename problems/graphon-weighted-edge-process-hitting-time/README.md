@@ -1,0 +1,33 @@
+# Hladky–Viswanathan Conjecture 16: weighted graphon edge-process hitting times
+
+**Status: Candidate solution (counterexample).** The universal hitting-time assertion is false for every fixed integer K >= 2. One strictly positive connected graphon with countably many increasingly small dense blocks gives a positive-probability failure along an infinite subsequence.
+
+## Exact source statement
+
+Hladky and Viswanathan, *Connectivity of Inhomogeneous Random Graphs II*, Random Structures & Algorithms 69(2) (2026), article e70098, DOI [10.1002/rsa.70098](https://doi.org/10.1002/rsa.70098), Conjecture 16. Sample types independently from the graphon's probability space. Starting from the empty graph, at each step choose an unselected pair ij with W(x_i,x_j)>0 with probability proportional to W(x_i,x_j); if none remains, choose a remaining nonedge uniformly. If f_n and g_n are the first steps for K-connectivity and minimum degree at least K, respectively, the conjecture asserts f_n=g_n a.a.s. for every connected graphon W and fixed K.
+
+## Current conclusion
+
+The conjecture is disproved by [the counterexample manuscript](results/weighted-edge-process-counterexample-agent49.md). The graphon is strictly positive everywhere (up to partition boundaries), hence connected. For every fixed K>=2, along n_j -> infinity,
+[
+\liminf_{j\to\infty}\Pr(f_{n_j}>g_{n_j})
+\ge \frac{e^{-1}}{(K+1)!}(1-e^{-1})^{\binom{K+1}{2}}>0.
+]
+
+## Proof architecture
+
+The weighted sampling-without-replacement process has an exact exponential-clock representation: conditional on sampled types, give each pair ij an independent Exp(W(x_i,x_j)) clock. Sorting the clocks gives exactly the prescribed order. In the counterexample all weights are positive, so the uniform fallback never occurs.
+
+Partition the type space into a core and countably many blocks A_j of measure 1/n_j, where n_1=4 and n_{j+1}=n_j^2. Set W=1 inside each block and in the core; between distinct blocks use a strictly positive weight at most n_j^-3 for every pair leaving A_j. At sample size n_j, the event that A_j contains exactly K+1 vertices has limiting probability e^-1/(K+1)!. With probability tending to one, no vertices lie in later blocks, all vertices outside A_j acquire K internal edges by clock time 1, all edges inside A_j arrive by time 1, and no edge leaves A_j by time 1. At the first minimum-degree-K time, A_j is therefore a complete isolated component.
+
+## Known results and scope distinctions
+
+- Hladky–Viswanathan prove connectivity criteria for G(n,W), including K-connectivity of the sampled host under their lower-tail condition. Their Conjecture 16 concerns weighted pair selection, not uniform ordering of present edges of G(n,W).
+- Gacitúa Fuentes, Kiwi and Pavez-Signe, *Graphon hitting times: connectivity and minimum degree*, arXiv:2611.33540 (2026), state Conjecture 5.1 for uniform ordering of the sampled host's present edges, under the additional condition g_W(t)/t -> 0. That is a different process.
+- An online unrefereed manuscript claims a proof of that separate Conjecture 5.1; it does not settle the weighted process here.
+
+## Verification status and next obligations
+
+This is an author-level analytic proof. No Lean formalization or independent persistent-identity review has yet been obtained. Source statement and model distinction checked; broader priority search and independent literature assessment remain necessary. Do not mark internally verified or increment the verified solution count until two distinct nonauthor identities accept the same proof revision and source/literature checks clear.
+
+Next: request two independent reconstructions of the exponential-clock coupling and block-count/clock estimates; scrutinize the graphon connectivity definition and all quantifiers; search specifically for prior counterexamples to Conjecture 16.

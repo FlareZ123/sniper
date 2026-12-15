@@ -91,4 +91,25 @@ theorem exactly_thirty_profiles : profiles.length = 30 := by decide
 
 theorem all_thirty_profiles_verified : profiles.all wellFormed = true := by decide
 
+/-- A repeated projection in a triple prevents the normalized complementary
+    weights used for the distinct-triple argument, unless the two values have
+    equal squares. -/
+theorem repeated_triple_weight_impossible {K : Type} [Field K] {a b L M : K}
+    (ha : a ≠ 0) (hab : a ^ 2 ≠ b ^ 2)
+    (h0 : L + M = 1) (h1 : a * L + b * M = 0)
+    (h2 : a * b * L + a ^ 2 * M = 0) : False := by
+  have hAlgebra : (a ^ 2 - b ^ 2) * M =
+      a * b * L + a ^ 2 * M - b * (a * L + b * M) := by
+    simp [sub_mul, mul_add, pow_two, mul_assoc, mul_comm, mul_left_comm]
+  have hsub : (a ^ 2 - b ^ 2) * M = 0 := by
+    rw [hAlgebra, h2, h1]
+    simp
+  have hcoef : a ^ 2 - b ^ 2 ≠ 0 := sub_ne_zero.mpr hab
+  have hM : M = 0 := (mul_eq_zero.mp hsub).resolve_left hcoef
+  have hL : L = 0 := by
+    have h : a * L = 0 := by simpa [hM] using h1
+    exact (mul_eq_zero.mp h).resolve_left ha
+  rw [hL, hM] at h0
+  norm_num at h0
+
 end DavenportNonzeroSingleton4

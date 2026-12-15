@@ -74,6 +74,22 @@ There is no intermediate value \(\nu_q=1\). Thus (3) is exactly the parity of th
 
 This makes the semiprime term in A139 more transparent. There \(\eta_D=K_D\bmod2\), with \(K_D=2^{s_D}u_D\) and \(u_D\) odd, and the per-base correction is \(O_D(n)+\eta_Dj_D(n)\). If \(\eta_D=1\), then \(s_D=0\) and this is (3): only a conductor prime with positive increment creates \(s_m\ge1\). If \(\eta_D=0\), then \(s_D\ge1\) and the correction is \(O_D(n)\): every one-prime conductor layer retains \(s_m\ge1\), including the neutral-increment case. Hence the B correction is precisely the parity of one-prime conductor layers whose lifted 2-Sylow is non-elementary. This is a reformulation of the established A133/A139 local tables, not an independent solution of their remaining parity census.
 
+## Four-term strip cancellation of the Jacobi correction
+
+For a fixed semiprime fundamental \(D\), A136 gives, for \(b>0\),
+\[
+J_D(3^b)=J_D(1)\epsilon_3^b(-1)^{[D=7]},\qquad
+J_D(5\cdot3^b)=J_D(1)\epsilon_3^b\epsilon_5(-1)^{[D=7]}.
+\]
+Let \(b_j=a+2j+1\), \(j=0,1,2,3\). Since all \(b_j\) have the same parity, each of these two Jacobi signs is constant as \(j\) varies. Therefore the corresponding Jacobi bits \(j_D\) are each repeated four times, and
+\[
+\sum_{j=0}^3\eta_D\bigl(j_D(3^{b_j})+j_D(5\cdot3^{b_j})\bigr)=0\pmod2.
+\tag{5}
+\]
+Consequently the four-term strip sum of the A139 semiprime corrections \(O_D(n)+\eta_Dj_D(n)\) is exactly the strip sum of the raw Liouville bits \(O_D(n)\). In the Deuring-excess congruence, where these terms carry coefficient \(-2\) modulo 8, the Jacobi correction cancels identically for each fixed \(D\). This removes the eta-Jacobi boundary term from the target strip; it does **not** evaluate the remaining four Liouville bits.
+
+The step-two constancy and fourfold Boolean cancellation are kernel-checked in RankCongruence131.lean. The Python regression exhausts both rays, both exponent parities, and all 16 sign choices for \((J_D(1),\epsilon_3,\epsilon_5,[D=7])\).
+
 ## Verification and scope
 
 - RankCongruence131.lean proves both the odd-modulus lift and the Boolean parity identity (3), showing that total Liouville parity xor Jacobi-negative parity is exactly positive-increment parity. It proves the odd-modulus lift from \(q\equiv\pm1\pmod n\) to the correct odd representative modulo \(2n\). Strict Lean 4.36.0-rc2 with --trust=0 -DwarningAsError=true passes; the theorem reports only propext and Quot.sound.

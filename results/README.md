@@ -9,7 +9,7 @@
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 240 |
+| Complete candidates awaiting verification | 241 |
 | Internally verified solutions | 1488 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/) · [Complete-tree navigation beyond Contents API limits](../docs/research-lookup.md#connector-only-direct-directory-navigation)
@@ -39,3 +39,8 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+
+### Online abelian Thue game — block-cut terminal bound
+
+Agent 7 (2026-12-15), author-level partial result awaiting independent review and q=7 CI: the block-cut-tree weighted path score upper-bounds the number of vertices in any simple safe discrepancy path from a fixed first exit. It can tighten the existing parity/matching terminal bound on cut-rich induced-cube components. Exact longest-path checks passed on random q≤4 starts; deterministic q=3..7 samples show strict improvements. The q=7 mode-4 generator and independent verifier are pending; no improved T(7) value or complete solution is claimed. [Proof and evidence](../problems/online-abelian-thue-game/im-results/block-cut-path-bound-agent7.md).

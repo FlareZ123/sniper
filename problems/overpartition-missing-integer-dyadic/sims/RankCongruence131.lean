@@ -82,7 +82,41 @@ theorem total_xor_jacobi_is_positive_increment (xs : List (Bool × Nat)) :
       cases negative <;> cases h : decide (e % 2 = 1) <;>
         simp [totalBit, jacobiBit, positiveIncrementBit, h, ih, ih', Bool.xor_comm]
 
+def jacobiStripBit (base e3 e5 d7 mixed bOdd : Bool) : Bool :=
+  Bool.xor (Bool.xor base (Bool.xor (e3 && bOdd) (if mixed then e5 else false))) d7
+
+theorem exponent_parity_step_two (a j : Nat) :
+    (a + 2 * j + 1) % 2 = (a + 1) % 2 := by omega
+
+theorem jacobi_bit_constant_on_step_two (base e3 e5 d7 mixed : Bool)
+    (a j : Nat) :
+    jacobiStripBit base e3 e5 d7 mixed (decide ((a + 2 * j + 1) % 2 = 1)) =
+      jacobiStripBit base e3 e5 d7 mixed (decide ((a + 1) % 2 = 1)) := by
+  have h := exponent_parity_step_two a j
+  simp [jacobiStripBit, h]
+
+theorem fourfold_xor_same_bit (x : Bool) :
+    Bool.xor x (Bool.xor x (Bool.xor x x)) = false := by
+  cases x <;> rfl
+
+theorem fourfold_jacobi_strip_cancels (base e3 e5 d7 mixed : Bool) (a : Nat) :
+    Bool.xor
+      (jacobiStripBit base e3 e5 d7 mixed (decide ((a + 1) % 2 = 1)))
+      (Bool.xor
+        (jacobiStripBit base e3 e5 d7 mixed (decide ((a + 3) % 2 = 1)))
+        (Bool.xor
+          (jacobiStripBit base e3 e5 d7 mixed (decide ((a + 5) % 2 = 1)))
+          (jacobiStripBit base e3 e5 d7 mixed (decide ((a + 7) % 2 = 1)))) = false := by
+  have h1 := jacobi_bit_constant_on_step_two base e3 e5 d7 mixed a 1
+  have h2 := jacobi_bit_constant_on_step_two base e3 e5 d7 mixed a 2
+  have h3 := jacobi_bit_constant_on_step_two base e3 e5 d7 mixed a 3
+  rw [h1, h2, h3]
+  exact fourfold_xor_same_bit _
+
 end RankCongruence131
 
 #print axioms RankCongruence131.odd_modulus_sign_lift
 #print axioms RankCongruence131.total_xor_jacobi_is_positive_increment
+
+#print axioms RankCongruence131.jacobi_bit_constant_on_step_two
+#print axioms RankCongruence131.fourfold_jacobi_strip_cancels

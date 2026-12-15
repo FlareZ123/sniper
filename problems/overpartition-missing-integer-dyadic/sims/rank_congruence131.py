@@ -99,13 +99,34 @@ def verify_increment_characterization() -> int:
     return cases
 
 
+
+def jacobi_strip_bit(base: int, e3: int, e5: int, d7: int, mixed: int, b: int) -> int:
+    return base ^ (e3 & (b % 2)) ^ (e5 if mixed else 0) ^ d7
+
+
+def verify_step_two_jacobi_cancellation() -> int:
+    cases = 0
+    for base in (0, 1):
+        for e3 in (0, 1):
+            for e5 in (0, 1):
+                for d7 in (0, 1):
+                    for a in (0, 1):
+                        for mixed in (0, 1):
+                            bits = [jacobi_strip_bit(base, e3, e5, d7, mixed, a + 2*j + 1)
+                                    for j in range(4)]
+                            assert len(set(bits)) == 1, (base, e3, e5, d7, a, mixed, bits)
+                            assert sum(bits) % 2 == 0
+                            cases += 1
+    return cases
+
 def main() -> None:
     verify_example(15, {89: 1}, 1)
     verify_example(75, {151: 1, 1049: 1}, 0)
     assert 89 % 30 == 29
     assert 158399 % 150 == 149
     cases = verify_increment_characterization()
-    print(f"RANK_CONGRUENCE_131_PASS examples=2 prime_rank_checks=3 increment_cases={cases}")
+    strip_cases = verify_step_two_jacobi_cancellation()
+    print(f"RANK_CONGRUENCE_131_PASS examples=2 prime_rank_checks=3 increment_cases={cases} strip_cases={strip_cases}")
 
 
 if __name__ == "__main__":

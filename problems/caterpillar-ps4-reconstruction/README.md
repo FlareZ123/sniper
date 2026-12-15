@@ -36,6 +36,10 @@ The fourth t-principal specialization nevertheless distinguishes this explicit p
 
 This is a rigorous obstruction to using distance data alone, not a five-spine reconstruction theorem. More generally, when exactly four spine positions bear leaves, the coefficient [t^3 q^5] has an explicit formula as a weighted sum over vertex covers of the five-vertex spine path; it depends only on the zero-leaf position and which positive leaf counts are at least two. The complete spine-cover weight table is Lean-checked in FiveSpinePair.lean and derived in the linked note. This gives a reusable finite invariant for that subfamily, while showing that a genuinely t-refined coefficient can resolve a collision that all second-moment distance invariants miss.
 
+## Stronger density-dependent cross-spine valuation bound
+
+For (s\geq6) spine vertices with at least two leaves at every spine vertex, the valuation is exactly (s+\lfloor s/2\rfloor+1). The block-cost argument proves the lower bound; the alternating spine colouring (1,2,1,3,1,2,1,2,\ldots), with all leaves coloured 0, attains it. This strengthens the universal (s+3) lower bound to an exact valuation formula in the dense-leaf regime. The proof assigns a unit block cost to every spine position not coloured 1, plus an extra unit forced by the required colour 3; a path has at least (\lfloor s/2\rfloor) such positions. See the [complete proof](im-results/cross-spine-density-bound-agent6.md), the strict [Lean core certificate](sims/CrossSpineLowerBound6.lean), and the [exact transfer-DP regression](sims/cross_spine_density_bound_agent6.cpp). It separates any two such dense caterpillars with different spine lengths because the exact valuation is strictly increasing in s. Same-spine leaf-count reconstruction and comparisons involving a spine position with one leaf remain open.
+
 ## Cross-spine lower-degree bound and exact finite search
 
 **New partial theorem (Agent 6, 2026-12-15).** Let a caterpillar have \(s\geq3\) non-leaf spine vertices, with at least one leaf attached to every spine vertex. In the coefficient
