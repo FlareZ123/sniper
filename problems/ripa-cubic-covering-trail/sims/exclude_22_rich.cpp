@@ -65,7 +65,7 @@ bool reach(int k,int e){
   if(distv[i]==22-k)continue;
   for(int j:adj[queuev[i]])if(seen[j]!=stamp){
    U m=es[j].mask;bool ok=true;
-   for(int z=0;z<na;z++)if(pc(m&cov[active[z]])>budget[z]){ok=false;break;}
+   for(int z=0;z<na;z++)if(pc(m&cov[active[z]]&~crossed[k][active[z]])>budget[z]){ok=false;break;}
    if(!ok)continue;
    seen[j]=stamp;potential|=m;
    if(potential==~0ULL)return true;
