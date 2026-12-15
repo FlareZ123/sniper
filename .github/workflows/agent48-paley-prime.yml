@@ -1,0 +1,31 @@
+name: Agent48 Paley-prime local regularity
+on:
+  push:
+    branches: ['ci/agent48']
+    paths:
+      - 'problems/karpov-unit-tournament-scores/sims/paley_local48.py'
+      - 'problems/karpov-unit-tournament-scores/sims/PaleyLocal48.lean'
+      - '.github/workflows/agent48-paley-prime.yml'
+permissions:
+  contents: read
+jobs:
+  paley:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exhaustively check Paley neighborhoods for all primes through 299
+        run: python problems/karpov-unit-tournament-scores/sims/paley_local48.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check exact modular examples
+        run: lean --error=hasSorry -DwarningAsError=true problems/karpov-unit-tournament-scores/sims/PaleyLocal48.lean
