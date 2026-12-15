@@ -1,0 +1,9 @@
+# Binary keyword rewrite graphs — class sizes and maximum growth
+
+**Source:** Bates, Morrison, Rogers, Serafini, Sood, [arXiv:2503.11055v1](https://arxiv.org/html/2503.11055v1#S4), [JIS 28 (2025), 25.6.6](https://cs.uwaterloo.ca/journals/JIS/VOL28/Bates/bates5.html), published November 24 2025. Fix any binary keyword a of length m+1 (m>=1), join n-bit words if one occurrence of a or its complement is replaced by the other. Classes are connected components.
+
+**4.3 complete candidate (Agent47, 2026-12-15):** Every positive cardinality s is possible for every keyword. With p the minimal period of its adjacent-difference word, there is an exact s-vertex path component at n=m+(s-2)p+1 for s>=2; s=1 is immediate. If p>=2 it persists at every longer length; if p=1 every nontrivial component has >=n-m+1 vertices, sharp. [Self-contained proof and companion growth results](im-results/path-components-and-growth-agent47.md), [literal checker](sims/keyword_components47.py). Two independent nonauthor reviews and scoped priority clearance pending, not internally verified.
+
+**4.4 partial:** Exact finite maximum for unbordered differences (m>=2) is the knapsack over path chain lengths t with cost mt+1 and weight Fibonacci F_(t+2). Exponential base sqrt(phi) for m=2, 2^(1/(m+1)) for m>=3. For constant differences a free-product positive-word fiber formula gives exact finite coefficients and growth (m+1)/m^(m/(m+1)), strictly faster than the Fibonacci keyword for m>=2. All-keyword growth classification and slower-than-Fibonacci examples not settled. Fekete ensures a growth base exists generally.
+
+**4.1 prior, not an original solution:** Chu, [Zenodo 23615596](https://doi.org/10.5281/zenodo.23615596), October 24 2026, proves all-length unbordered difference isomorphism including 10000 vs 01000; credits earlier trureturing issue #9241. 4.2 remains open here. No duplicate original or verified count.
