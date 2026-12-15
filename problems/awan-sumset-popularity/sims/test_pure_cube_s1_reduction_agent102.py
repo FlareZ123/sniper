@@ -17,8 +17,8 @@ assert -2 * b == 64 * s
 B_over_A2 = F(18, 29)
 D_over_S2 = F(10)
 D_over_sA2 = -F(279, 58)
-assert 10 == F(9, 2) + F(1, 2) * B_over_A2 + D_over_S2 * 0
-assert -60 == -9 - 32 * B_over_A2 + 6 * F(279, 58)
+assert 0 == F(9, 2) + F(1, 2) * B_over_A2 + D_over_sA2
+assert 0 == -9 - 32 * B_over_A2 - 6 * D_over_sA2
 
 # z-degree-three comparison at T^2=2 forces C=cA^3.
 c = F(162, 899)
