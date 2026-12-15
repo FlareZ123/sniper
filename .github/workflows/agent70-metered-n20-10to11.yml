@@ -4,11 +4,6 @@ on:
   push:
     branches:
       - ci/agent70
-    paths:
-      - .github/workflows/agent70-metered-n20-10to11.yml
-      - problems/metered-permutation-invariance/sims/meter_pair_spatial43.cpp
-      - problems/metered-permutation-invariance/sims/check_pair_spatial43.py
-      - problems/metered-permutation-invariance/sims/run_n20_hazard_agent70.py
 
 permissions:
   contents: read

@@ -22,7 +22,7 @@ It remains to show odd-sum closure. The only possible forbidden sums at t+1 aris
 
 For every m>=2, the numerical semigroup with gap set [1,m-1] union {F=m+1,G=2m+1} satisfies a_S(q)<=a_S(q+1) at every q.
 
-This family accounts for every genus gamma=m+1 semigroup whose largest gap is >=2m. To see the classification, if the two high gaps are F<G and G>=2m, then G is not a multiple of m and subtracting m forces the other high gap F=G-m. If G>=2m+2, both m+1 and G-m-1 are positive nongaps strictly below F, contradicting closure. Thus G=2m+1, F=m+1. The other genus=m+1 semigroups have both high gaps in [m+1,2m-1]. This does not resolve that general case.
+This family accounts for every genus gamma=m+1 semigroup whose largest gap is >=2m. To see the classification, if the two high gaps are F<G and G>=2m, then G is not a multiple of m and subtracting m forces the other high gap F=G-m. If G>=2m+2, both m+1 and G-m-1 are positive nongaps strictly below F, contradicting closure. Thus G=2m+1, F=m+1. The other genus=m+1 semigroups have both high gaps in [m+1,2m-1]. The remaining general two-high-gap case is resolved in [the subsequent proof](two-high-gap-agent75.md).
 
 Write A for the occupied low positions in I. There are exactly three normalized ideal types:
 - Type A: F,G both occupied; all low positions are optional.
@@ -47,4 +47,4 @@ The t-image strata are disjoint: below m-1 use t+1, at m-1 jump to m+1, and abov
 
 The accompanying literal checker enumerates J, tests normalized ideal closure and odd-sum closure independently, applies the injections, and checks cardinality, validity and collisions. Local run through m=10: 61 even-high semigroups / 79,730 admissible states and 9 exceptional semigroups / 4,333 admissible states, all PASS. The proofs above are unbounded and do not depend on these checks.
 
-The earlier multiplicity-three, genus=m (one high gap), capped-multiple and two-generator results in this dossier are previous checkpoints, not new results of this invocation. Neither theorem proves unrestricted Q(3.3), or all gamma=m+1; the outstanding two-high-gap case has both gaps below 2m and at least one odd. Independent review and scoped priority remain pending.
+The earlier multiplicity-three, genus=m (one high gap), capped-multiple and two-generator results in this dossier are previous checkpoints, not new results of this invocation. Neither theorem alone proves unrestricted Q(3.3). The subsequent [two-high-gap proof](two-high-gap-agent75.md) handles all remaining genus=m+1 semigroups; the full gamma=m+1 parameter slice is now proved at author level. Independent review and scoped priority remain pending.

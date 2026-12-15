@@ -56,7 +56,9 @@ Define the alternating 4-form σ=σ_β by
 
 σ(i,j,k,l)=Σ_m [β(i,j,m)β(k,l,m)+β(i,k,m)β(l,j,m)+β(i,l,m)β(j,k,m)].
 
-The checker below directly verifies that σ solves the D equations in the branches where it is needed. It has coefficient σ(0,1,5,8)=ab, which is nonzero whenever a,b are active (the second product has common index 6 and the other two have no common index).
+**Analytic Jacobiator lemma.** For any balanced real 3-form β (in any dimension), with contraction Gram λI, the form σ solves the D equations. Let J_i be the skew matrix (J_i)_{pq}=β(i,p,q). The first term in the definition of σ gives λβ(i,j,k) in D_σ. The remaining two terms agree after interchanging p and q, so their sum over p<q is the full sum Σ_{p,q,m} β(i,p,q)β(j,p,m)β(q,k,m), which is −tr(J_i J_j J_k)=tr(J_i J_k J_j). This trace is alternating by cyclicity and transposition of the three skew matrices. Hence D_σ is alternating. This proves the kernel membership without an elimination computation.
+
+In the Cartan case, σ(0,1,5,8)=ab: the first product has common index 2, and the other two have no common index. Thus σ is nonzero whenever a,b are active.
 
 ## 4. All parameter cases
 
@@ -66,7 +68,14 @@ If k=4, the exact linear certificate gives 125 distinct monomial pivots, with no
 
 If k=3 and d=0, the certificate gives 122 monomial pivots. Every residual row involves only one of the four remaining variables. For each of three of these variables there are residual rows whose coefficients, up to sign, are a²−b², a²−c² and b²−c². Whenever the three squared magnitudes are not all equal, one of these coefficients is nonzero, and hence those three variables are zero. Again the kernel has dimension at most one and contains the nonzero σ, so γ=uσ.
 
-The exceptional equal-magnitude triple has |a|=|b|=|c|=1/√3. Partition U's coordinate basis into the three missing-direction lines 057,138,246. In each of these three disjoint groups take a unit vector with all three entries ±1/√3. They are orthonormal. Evaluating β on such a triple of vectors gives an integer numerator divided by 9: there are nine active lines, each crossing the three missing-direction lines once. For each of the eight sign patterns of (a,b,c), the maximum absolute numerator over the 2^9 coordinate sign patterns is either 7 or 9. The finite certificate explicitly enumerates them and verifies 2 numerator²>81. Thus β, and therefore F evaluated on x and those three vectors, violates the comass bound.
+The exceptional equal-magnitude triple has |a|=|b|=|c|=1/√3. Partition U's coordinate basis into the three missing-direction lines 057,138,246. In each of these three disjoint groups take a unit vector with all three entries ±1/√3. They are orthonormal. Evaluating β on such a triple of vectors gives an integer numerator divided by 9: there are nine active lines, each crossing the three missing-direction lines once. For each of the eight sign patterns of (a,b,c), the maximum absolute numerator over the 2^9 coordinate sign patterns is either 7 or 9. The finite certificate explicitly enumerates them and verifies 2 numerator²>81. More simply, up to simultaneous sign reversal of a,b,c the following four witnesses suffice (the nine signs are in group order 057,138,246):
+
+| signs of a,b,c | signs of vector coordinates | numerator |
+| --- | --- | ---: |
+| + − − | − − + − + + − + − | −7 |
+| + − + | − − + − − + − − + | −7 |
+| + + − | − − − − − − − − − | −9 |
+| + + + | − − + − + − − + + | −7 | Thus β, and therefore F evaluated on x and those three vectors, violates the comass bound.
 
 If k=2, normalization and the bound on coefficient magnitudes force |a|=|b|=1/√2. For each of the six active lines L, the plane spanned by x and L is a maximizing four-plane. The equality statement from §1 forces every γ coordinate disjoint from L, or containing all of L, to vanish. Consequently only the 45 four-sets meeting but not containing each of the six lines can support γ. After a nonzero common scaling, the homogeneous D equations have β=p_1+p_2 or p_1−p_2. On these 45 variables the exact certificate gives 44 pivots and no residual rows for both signs; σ has support among these variables and is nonzero. Rescaling back, again γ=uσ.
 
@@ -95,6 +104,8 @@ The self-contained standard-library Python program [bv10_cartan_agent34.py](../s
 - final PASS.
 
 The code's exact check has been executed locally. This is a finite algebraic certificate within a mathematical proof, not a search over possible real 4-forms.
+
+A second implementation [BV10Cartan.lean](../sims/BV10Cartan.lean), blob ac7fe1f222b6f5149088f63cc6829e5f77ec7dc9, builds the Cartan coefficients from affine-plane coordinates and replays selected sparse integer-polynomial pivot sequences. The four-active witness uses 125 rows, the three-active witness uses 122 pivot rows plus nine residual witnesses, and the two-active witnesses use 44 rows apiece. All eighteen finite declarations (rank witnesses, Bianchi differences, nonzero Jacobiator coordinates, equal-triple witnesses and grid agreement) passed local Lean 4.36.0-rc2 with --trust=0 and warnings as errors, in separate batches because the combined invocation exceeded the local command timeout. The printed dependencies are only the usual Lean axioms (propext, Classical.choice, Quot.sound). No native_decide or sorry is used. This is a kernel-checked finite calculation; the semantic connection to real polynomial elimination, the analytic lemmas and the published real Cartan classification are proved or cited in prose, not formalized end-to-end.
 
 ## Scope and consequences
 

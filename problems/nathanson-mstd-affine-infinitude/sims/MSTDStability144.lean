@@ -34,3 +34,28 @@ theorem max_mass (s m Q : Int) (hm : m ≥ 0) (hQ : Q ≤ s*m)
 #print axioms mixed_rank_charge
 #print axioms half_dim_final
 #print axioms max_mass
+
+/-- Component connectivity replaces the private-column charge. -/
+theorem mixed_component_charge (k s e z d h u v : Nat)
+    (hk : k = 2*s+e+z)
+    (hh : h+d ≤ s+e)
+    (hc : s+e ≤ 3*h+u+v+1)
+    (huv : 4*(u+v) < e+1) : 12*d < 4*k+5*e+5 := by
+  omega
+
+/-- Positive companion imbalance cancels all but one sixth of the leftover
+    square: the identity is 2 t^2 - 12 a t + 18 a^2 + 6 b^2. -/
+theorem companion_budget (a b n t : Int)
+    (ha : a ≥ 0) (hn : a+b+n ≤ t) :
+    6*(2*a*n-(a-b)*(a-b)) ≤ 2*t*t := by
+  have h1 : a*(t-a-b-n) ≥ 0 := Int.mul_nonneg ha (by omega)
+  have h2 : (t-3*a)*(t-3*a) ≥ 0 := by simpa [Int.pow_succ] using Int.sq_nonneg (t-3*a)
+  have h3 : b*b ≥ 0 := by simpa [Int.pow_succ] using Int.sq_nonneg b
+  have h4 : 2*t*t-6*(2*a*n-(a-b)*(a-b)) =
+      2*(t-3*a)*(t-3*a)+6*b*b+12*(a*(t-a-b-n)) := by grind
+  have h5 : 2*(t-3*a)*(t-3*a) = 2*((t-3*a)*(t-3*a)) := by grind
+  have h6 : 6*b*b = 6*(b*b) := by grind
+  omega
+
+#print axioms mixed_component_charge
+#print axioms companion_budget
