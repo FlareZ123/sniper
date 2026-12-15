@@ -1,0 +1,28 @@
+name: Agent49 WOWII 395a exact core census
+on:
+  push:
+    branches: [ci/agent49]
+    paths:
+      - '.github/workflows/agent49-wowii395a-core.yml'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/core-classification-agent49.cpp'
+permissions:
+  contents: read
+jobs:
+  classify-nine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: g++ -std=c++17 -O3 -Wall -Wextra problems/wowii-395a-2domination-mode-matching/sims/core-classification-agent49.cpp -o /tmp/core49
+      - name: Exact all-order small-core classification
+        run: /tmp/core49 9 14 9 print
+  advance-ten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: g++ -std=c++17 -O3 problems/wowii-395a-2domination-mode-matching/sims/core-classification-agent49.cpp -o /tmp/core49
+      - name: Explore order-ten core profiles
+        run: /tmp/core49 10 14 10 print
