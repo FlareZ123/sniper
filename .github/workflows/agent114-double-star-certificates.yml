@@ -1,0 +1,18 @@
+name: Agent114 double-star exact certificates
+on:
+  push:
+    branches: [ci/agent114]
+    paths:
+      - 'problems/khamseh-safareh-double-star-ramsey/sims/agent114/**'
+      - '.github/workflows/agent114-double-star-certificates.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/khamseh-safareh-double-star-ramsey/sims/agent114
+      - run: python3 -I problems/khamseh-safareh-double-star-ramsey/sims/agent114/verify_certificates.py
