@@ -1,0 +1,36 @@
+name: Agent133 scale-one rank-two forcing
+on:
+  push:
+    branches:
+      - ci/agent133
+    paths:
+      - 'problems/rubei-rational-rank-realization/im-results/ScaleOne133.lean.gz.b64'
+      - '.github/workflows/agent133-scale-one.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/rubei-rational-rank-realization/im-results
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Check exact decoded proof and axiom closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          base64 -d 'problems/rubei-rational-rank-realization/im-results/ScaleOne133.lean.gz.b64' | gzip -dc > "$RUNNER_TEMP/ScaleOne133.lean"
+          echo "d04cb2c2611c5c7f738d9654574184df1f3675606800462bf61fbc27d0fe7b3c  $RUNNER_TEMP/ScaleOne133.lean" | sha256sum -c -
+          lean --trust=0 -DwarningAsError=true "$RUNNER_TEMP/ScaleOne133.lean" | tee "$RUNNER_TEMP/scale-one.log"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/scale-one.log")" = 10
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' "$RUNNER_TEMP/scale-one.log")" = 10
+          echo "SCALE_ONE_133_KERNEL_OK"
