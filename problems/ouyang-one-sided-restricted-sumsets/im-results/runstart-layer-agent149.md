@@ -35,3 +35,7 @@ In the optimized one-dimensional terminal, only test primes at which distinct si
 | 5 | 0 (1/2, q=20 also analytic) | 13,254 | 0 | 0 | 0 | 0 |
 
 All 148 three-dimensional start patterns are therefore excluded under the stated hypotheses. The remaining start patterns at this checkpoint are IDs 1,12..17 (seven of the 166 higher-dimensional patterns), not yet an all-n16 result. Further exact work is in progress. Independent mathematical review, replay and external priority are pending; no original-problem count change. This is a separate first-extension reduction, complementary to A40's full sixteen-point partition census.
+
+## Superseding final completion
+
+All 166 higher-dimensional IDs completed locally at 14:37 UTC, with zero exceptional primes or surviving shapes. See the [complete pinned continuation, final patch and per-model receipt](https://github.com/FlareZ123/sniper/blob/d0059a8aeeb94168ebb7e41189cd69a4cdfba20a/problems/ouyang-one-sided-restricted-sumsets/im-results/runstart-layer-agent149.md#final-closure-at-1437-utc) on ci/agent149. The complete proof closes all five residual w9 partitions, hence author-level n16 all-prime closure conditional on A24/A40 inherited slices. The final replay is [run 49566585375](https://github.com/FlareZ123/sniper/actions/runs/49566585375), queued at checkpoint. Main publication of the binary receipt and patch raced concurrent writers; the exact revision is retained. Independent review/priority pending. Issue #6330 closed.

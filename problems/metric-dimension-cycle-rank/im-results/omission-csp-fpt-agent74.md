@@ -41,7 +41,12 @@ Run:
     python3 problems/metric-dimension-cycle-rank/sims/rounding_fpt_agent74.py
     lean --trust=0 --error=hasSorry -DwarningAsError=true problems/metric-dimension-cycle-rank/sims/RoundingFPT74.lean
 
-The Python regression reconstructs the exact A61 27-vertex graph/CSP, reconstructs the exact 16 forbidden tuples and checks all 192 component-maximal assignments, recovers the seven resolving assignments, and checks the parallel-ear family for k=2,3,4,8,16,32,64. At k=64 it verifies 4,160 omission assignments against 2^71 raw endpoint choices. It also checks the product bound for every composition of c≤18 and compares the unit-propagating CSP solver against literal Cartesian-product enumeration on 1,000 deterministic random CSPs. These finite checks validate the implementation and examples; the assignment bound itself is proved for all finite lists in Lean.
+The Python regression reconstructs the exact A61 27-vertex graph/CSP, reconstructs the exact 16 forbidden tuples and checks all 192 component-maximal assignments, recovers the seven resolving assignments, and checks the parallel-ear family for k=2,3,4,8,16,32,64 and exhausts all 2,628 ordered BFS-root/gate pairs on its k=2,3,4 members. At k=64 it verifies 4,160 omission assignments against 2^71 raw endpoint choices. It also checks the product bound for every composition of c≤18 and compares the unit-propagating CSP solver against literal Cartesian-product enumeration on 1,000 deterministic random CSPs. These finite checks validate the implementation and examples; the assignment bound itself is proved for all finite lists in Lean.
+
+## Candidate minimum-gate-potential rule (conjecture only)
+
+Let F_b(v)=d(b,v)-d(r,v). A simple candidate is to choose the omitted vertex o_i in every free tree component K_i as a minimizer of F_b on K_i, and mark all other cotree endpoints. This is not proved and is not part of the established FPT theorem. It passes all 2,628 ordered BFS-root/gate pairs on the k=2,3,4 A61 parallel-ear graphs, and a separate 5,000-trial random ear-generation experiment reported no failure among its retained 2-connected cases (the exact accepted-case count was not retained). The regression now checks the rule on all 2,628 exhaustive family pairs. The immediate research priority is to prove this rule or find a small graph/root/gate counterexample; do not treat finite testing as evidence of universal validity.
+
 
 ## Status
 

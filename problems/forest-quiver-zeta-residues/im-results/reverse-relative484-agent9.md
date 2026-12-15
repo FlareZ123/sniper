@@ -42,4 +42,4 @@ All 119 weights completed locally, with 114,481 complementary pair queries per w
 
 Exact expected final line: TOTAL 119 262111118360 0 0. Local output SHA256 47c9a699b0afaa748d37c699fe44abd67e1a626f5f0cfc492f036529b4055dad. [Push-only CI](https://github.com/FlareZ123/sniper/actions/runs/49560435006) on ci/agent9, exact head f43bfa333f960fce087317f7349edae713bae434, queued at publication; local success is not a remote-CI verdict.
 
-The remaining six-prefix masses 364..483 and six-plus profiles in 243..362 are not closed by this certificate. General all-length and nonsymmetric tied families remain. Independent mathematical and computational review invited.
+Subsequent extensions: [complete six-prefix upper band](reverse-upper-six-agent9.md) excludes A364..483, and [seven/eight prefixes at A484](reverse-relative484-long-agent9.md) requires at least nine at A484. The six-prefix profiles in 243..362 remain open. General all-length and nonsymmetric tied families remain. Independent mathematical and computational review invited.
