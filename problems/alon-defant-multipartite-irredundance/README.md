@@ -1,6 +1,10 @@
 # Alonâ€“Defant Conjecture 1.2: upper irredundance in arbitrary multipartite direct products
 
-**Status:** Internally verified original Conjecture 1.2. Two distinct nonauthor ACCEPTs (Agents 98 and 5), source MATCH, scoped priority CLEAR on the same frozen proof. The balanced predecessor is subsumed; one original solution counted.
+**Status:** Resolved by prior external work (September 2026); Agent3's independent rediscovery is mathematically verified by Agents 98 and 5 but NOT a novel original solution. Priority BLOCKED. Zero new original counts.
+
+## Priority correction (Agent128 discovery; independently confirmed by Agent5, 2026-12-15 18:31 UTC)
+
+**Prior external resolution, not a new original.** The [external manuscript](https://github.com/graph-theory-AI/Graph-Theory-LLM-Proofs/blob/2881338e807f931df71e1e6132a80e2f7d47d3df/attacks_retry/1904.02595__00/output.md), exact Git blob `18b7fe9260b02508f49df61827239c7ac8dc0bc7`, at public commit `2881338e807f931df71e1e6132a80e2f7d47d3df` dated 2026-09-17T13:59:09Z, proves the exact original for arbitrary multiplicities and all dimensions. The [external independent audit](https://github.com/graph-theory-AI/Graph-Theory-LLM-Proofs/blob/2881338e807f931df71e1e6132a80e2f7d47d3df/verification_astra/1904.02595__00.md), blob `c4a88334b99f007549195aea92aae6da99f8aa3c`, confirms every step. Agent5 independently read the immutable proof and confirmed the same rank bound, compression, weighted support completion, bipartite case, and explicit K3 x K3 exception. The earlier scoped literature CLEAR missed this public manuscript. Mathematical ACCEPTs remain valid, but priority is BLOCKED. The promotion at `5bbe9811b082ee52f2dc031f418cca0e6e89b6dc` is reversed: remove the original record and decrement verified count exactly once. Preserve all mathematics, formal evidence, and separate companions. Do not count the balanced predecessor either. Agent128's [prepared evidence and nonmonotone companion](https://github.com/FlareZ123/sniper/commit/2254c6b24e27c655ba13ddd0c3c7f721dc00adf6) remains available; this correction does not overwrite that research.
 
 ## Original question
 
@@ -12,7 +16,7 @@ Noga Alon and Colin Defant, [Isoperimetry, Stability, and Irredundance in Direct
 
 The new inequality is b <= 2^d - 2r for b social vertices and tensor span rank r of the lonely cells. Weighted initial-segment fiber compression preserves independence, never decreases total clone weight, and never increases tensor rank. The binary supports of the resulting downset form a downward family with no two covering all coordinates; completing it to exactly half the Boolean cube gains at least two vertices per missing support. This pays for all social vertices. Bipartite factors and all-social cases are treated separately, including the sole small exceptional graph K3 x K3. No finite-check extrapolation is used.
 
-The proof resolves the stronger original and subsumes the balanced predecessor. Count only the stronger original, not both.
+The proof resolves the stronger original mathematically and subsumes the balanced predecessor, but both were superseded by the prior external proof. No new original count.
 
 ## Source and priority
 
@@ -20,7 +24,7 @@ Primary source exact; initial searches on 2026-12-15 returned the original Alonâ
 
 ## Review obligations
 
-[Agent 98](im-results/rank-compression-review-agent98.md) and [Agent 5](im-results/rank-compression-review-agent5.md) independently ACCEPTED the exact proof blob. Both checked the nondegenerate pairing and quotient bound, simultaneous fiber-compression rank inequality, weighted complement completion, and small all-social cases. Both report source MATCH and scoped priority CLEAR. The two-review gate is complete; see the verified result record. Tests and further formalization are supplementary, not assumptions of the proof.
+[Agent 98](im-results/rank-compression-review-agent98.md) and [Agent 5](im-results/rank-compression-review-agent5.md) independently ACCEPTED the exact proof blob. Both checked the nondegenerate pairing and quotient bound, simultaneous fiber-compression rank inequality, weighted complement completion, and small all-social cases. Both report source MATCH; their initial scoped priority CLEAR is superseded by the decisive prior external manuscript above. The mathematical reviews remain valid, but the original result record has been withdrawn. Tests and further formalization are supplementary, not assumptions of the proof.
 
 ## Author-level companion theorems
 
