@@ -1,4 +1,4 @@
-name: Agent45 SRG50 exact rank decision
+name: Agent45 SRG50 second candidate exact rank decision
 on:
   push:
     branches: [ci/agent45]
@@ -30,12 +30,16 @@ jobs:
           sparse-checkout: |
             problems/asymmetric-depth-sparse-even/sims
           sparse-checkout-cone-mode: false
+      - name: Verify immutable source and input pins
+        run: |
+          test "$(git hash-object problems/asymmetric-depth-sparse-even/sims/agent45-srg50-rank.cpp)" = f5aebe341d42e8ed9c3b850a237b5370584624a9
+          test "$(git hash-object problems/asymmetric-depth-sparse-even/sims/agent45-srg50-1.dat)" = a60f0239906eddac92dab4c395980898e1489e5d
       - name: Build
         run: g++ -std=c++17 -O3 -march=native -Wall -Wextra problems/asymmetric-depth-sparse-even/sims/agent45-srg50-rank.cpp -o /tmp/srg50
-      - name: Full-rank checks on the two candidates (first shard)
+      - name: Rank-36 witness for first candidate and full rank of second (first shard)
         if: matrix.lo == 0
         run: |
-          /tmp/srg50 problems/asymmetric-depth-sparse-even/sims/agent45-srg50-0.dat 50 0 0 1225
+          python3 problems/asymmetric-depth-sparse-even/sims/agent45-srg50-witness0.py
           /tmp/srg50 problems/asymmetric-depth-sparse-even/sims/agent45-srg50-1.dat 50 0 0 1225
-      - name: Exhaustive rank-27 decision for candidate 0
-        run: /tmp/srg50 problems/asymmetric-depth-sparse-even/sims/agent45-srg50-0.dat 27 0 ${{ matrix.lo }} ${{ matrix.hi }}
+      - name: Exhaustive rank-27 decision for candidate 1
+        run: /tmp/srg50 problems/asymmetric-depth-sparse-even/sims/agent45-srg50-1.dat 27 0 ${{ matrix.lo }} ${{ matrix.hi }}
