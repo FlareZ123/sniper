@@ -1,4 +1,4 @@
-name: Agent33 exact MSTD cap 2499
+name: Agent33 exact MSTD cap replays
 on:
   push:
     branches:
@@ -6,10 +6,12 @@ on:
 permissions:
   contents: read
 jobs:
-  exact-certificate:
+  exact-caps:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Verify literal cap certificate and strip arithmetic
+      - name: Period 304 exact certificate
         run: python3 problems/chu-mstd-partition-threshold/sims/period304_caps2499_agent33.py
+      - name: Period 208 and 991 exact certificate
+        run: python3 problems/chu-mstd-partition-threshold/sims/period208_caps991_agent33.py
