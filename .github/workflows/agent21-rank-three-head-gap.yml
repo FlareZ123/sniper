@@ -1,0 +1,19 @@
+name: Agent21 rank-three head-gap and marker census
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/bayonet_head_agent21.cpp'
+      - 'problems/weighted-prefix-cardinality/sims/head_gap_repair_agent21.py'
+      - '.github/workflows/agent21-rank-three-head-gap.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -O3 -std=c++17 'problems/weighted-prefix-cardinality/sims/bayonet_head_agent21.cpp' -o /tmp/bayonet-head
+      - run: /tmp/bayonet-head
+      - run: python3 'problems/weighted-prefix-cardinality/sims/head_gap_repair_agent21.py'
