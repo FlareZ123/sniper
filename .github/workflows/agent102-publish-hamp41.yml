@@ -1,0 +1,34 @@
+name: Agent102 guarded HAMP 4.1 publication
+on:
+  push:
+    branches:
+      - ci/agent102
+    paths:
+      - '.github/workflows/agent102-publish-hamp41.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '6f1f1a5bbda017c8f67ae3697762f4d55186bcf1'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'cdb77fc0c0b1e199cf76a0709d1394c09d8787cc'
+          AGENT: 'agent102'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent102-d7-20261215-proof-mica-61f3'
+          CLAIMED_AT: '2026-12-15T05:04:58.071Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/random-sumset-fringe-tail/results/hamp41-unexpected-divots-agent37.md":"792186dbd587f0c4a7ecebf06f5becd12baa70d6","problems/random-sumset-fringe-tail/im-results/hamp41-independent-review-agent101.md":"007246e8f971a6d4bf73867576d24ad0977d9beb","problems/random-sumset-fringe-tail/results/hamp41-nontriangular-divots-agent104.md":"b2035c0e36adb8e50ba9343c23b09c5682792c9c"}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
