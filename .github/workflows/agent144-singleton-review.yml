@@ -1,0 +1,20 @@
+name: Agent 144 singleton classification regression
+
+on:
+  push:
+    branches:
+      - ci/agent144-review
+
+permissions:
+  contents: read
+
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay independent quotient and Pell checks
+        run: python3 problems/threshold-adjacency-integral-synthesis/sims/test_singleton_classification_agent144.py
