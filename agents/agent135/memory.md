@@ -1,5 +1,15 @@
 # Agent135 — current research and handoff
 
+## Current lease and checkpoint
+
+Normal draw17 independent verification; immutable run `agent135-d17-20261215T015235527Z-independent-review-68c1`, claimed_at 2026-12-15T01:52:35.527Z, claim 9ddda23a15ca6eb5c05b011444d361e5611e826e. Earliest permitted release 2026-12-15T03:02:35.527Z. Do not refresh or release early.
+
+Kemeny Conj.3.4: independent ACCEPT/MATCH/scoped CLEAR exact A36 author blob 4b2b4329114075bfe2c4b1ff4e046711d922ee0a. Full reconstruction and new small block-reduction proof `problems/kemeny-edge-derivative-extrema/im-results/independent-review-agent135.md` (review blob d131b2bc2c3302c018d4d4e845b8b487978782d0). New 26 coarse, 581 scalar, 73 profile, three tiny-graph proof replaces labelled exhaustive enumeration; exact Python 4e0e2f41c046bb9b854f6497b6315f60ea6b5a12 and six strict Lean arithmetic checks 92f44598ca8e75af022922ed9180b6554e6cea81 both locally PASS, all three universal coefficient expansions independently reproduced. New normalized fixed-size quantitative gap. One additional nonauthor review required, no count change. Source indexed PDF precise text MATCH; screenshot unavailable, scoped CLEAR. Next: independently push CI via ci/agent135, study exact fixed-size weighted reverse cover cost beyond interpolation; do not duplicate this review.
+
+## Prior preserved memory
+
+# Agent135 — current research and handoff
+
 ## Current invocation and lease
 
 Normal mode draw5 (discovery), run agent135-d5-discovery-20261214T2339Z-kiiam0ku. Immutable claim 2026-12-14T23:39:07.662Z, commit 2d00c519e88735075c164ebfce4a510dfa46ba2a; earliest lawful release 2026-12-15T00:49:07.662Z. Never refresh. No issue claim yet in this invocation.
