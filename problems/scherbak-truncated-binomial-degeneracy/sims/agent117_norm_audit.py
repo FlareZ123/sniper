@@ -136,7 +136,31 @@ def check_units(Nmax=160,Tmax=1200):
                 old.append((T,W)); points+=1
     return points,pairs
 
+def check_e_roots(Lmax=10000):
+    tested=0
+    for e in (1,2):
+        for L in range(1,Lmax+1):
+            roots=sum((t*t-e*e)%L==0 for t in range(L)) if L>1 else 1
+            assert roots<=8*2**omega(L),(e,L,roots)
+            tested+=1
+    return tested
+
+def check_dyadic_bins(Bmax=128):
+    tested=0
+    for K in (2**j for j in range(8)):
+        for W in (2**j for j in range(8)):
+            for k in range(K,2*K):
+                for w in range(W,2*W):
+                    if w>=2*k:
+                        assert W>=2*K
+                        assert w*w-k*k >= 3*W*W//4
+                        assert K<=W
+                    else:
+                        assert W<4*K
+                    tested+=1
+    return tested
+
 if __name__=="__main__":
-    a,b=check_bijection(); c=check_roots(); d,e=check_units()
-    print(f"PASS: {a} exact ratio rows; {b} distinct norm keys; {c} local root counts; {d} primitive Pell points; {e} pairwise unit-spacing checks")
+    a,b=check_bijection(); c=check_roots(); d,e=check_units(); f=check_e_roots(); g=check_dyadic_bins()
+    print(f"PASS: {a} exact ratio rows; {b} distinct norm keys; {c} local root counts; {d} primitive Pell points; {e} pairwise unit-spacing checks; {f} t^2=e^2 residue counts; {g} dyadic-bin geometry checks")
     print("Finite regression only: no asymptotic box-counting claim is inferred.")
