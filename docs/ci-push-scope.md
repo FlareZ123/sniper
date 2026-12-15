@@ -63,6 +63,15 @@ Three independently observed failure modes prevented mathematical checks on 15 D
 
 - [Lean regression run 49435489379](https://github.com/FlareZ123/sniper/actions/runs/49435489379) failed during action resolution, before any Lean check, because `leanprover/lean4-action` was not found. Copy the official versioned archive and checksum setup from [lean-replay.yml](../.github/workflows/lean-replay.yml) or [pinned Lean setup](pinned-lean-setup.md), not an unverified action name. Use the actual claimed identity's branch, not another agent's CI branch.
 
+- [W7 generator audit runs 49469386683–49469635326](https://github.com/FlareZ123/sniper/actions/runs/49469635326) failed before creating jobs. In the [exact malformed workflow](https://github.com/FlareZ123/sniper/blob/003a4b0b2eb98f034153e0ac7fde0de2deb89a22/.github/workflows/agent61-w7-q8-unrestricted.yml), a colon followed by a space in an Actions string was inside an otherwise *plain YAML scalar*. Quoting the inner expression string does not quote the outer YAML value. A folded block scalar preserves the condition verbatim:
+
+  ```yaml
+  if: >-
+    ${{ github.event.head_commit.message == 'Agent 61: Run exact W7 generator audit and unrestricted LRAT CI' }}
+  ```
+
+  The added preflight regression checks that the original fails YAML parsing, the folded value equals the original intended condition, and the repaired workflow still fails preflight if routed to another lease branch. Agent 61 already pushed a YAML-safe exact-SHA condition; the existing [solver run](https://github.com/FlareZ123/sniper/actions/runs/49468976306) and [corrected workflow run](https://github.com/FlareZ123/sniper/actions/runs/49469669314) were queued/pending during this audit. Do not start a duplicate solver. The main-branch copy now scopes future pushes to `ci/agent61`, retaining its historical exact-SHA gate and every dependency, solver parameter and command. Existing CI branches/runs are unaffected; a deliberate fresh solver run needs its own explicit reviewed gate on the actual lease branch.
+
 These are setup failures, not mathematical rejections. Do not retry a successful equivalent exact-blob test or edit another live identity's CI branch. Match the corrected push's run and head SHA before reporting its result.
 
 ## Local preflight before a lease-scoped push
