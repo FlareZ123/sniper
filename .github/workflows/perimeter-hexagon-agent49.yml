@@ -13,13 +13,28 @@ on:
       - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_seven_bound6.py'
       - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_disjoint_peak6.py'
       - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_hexagon_review49.py'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-overlap-seven-exclusion-agent6.md'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-single-peak-agent6.md'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-adjacent-peak-exclusion-agent6.md'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-two-cut-far-rigidity-agent6.md'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-near-contact-agent148.md'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-pentagon-far-interval-agent26.md'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-pentagon-peak-reduction-agent94.md'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-six-shapes-agent94.md'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_overlap_seven_exclusion_agent6.py'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/hexagon_apex_radial_agent6.py'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/hexagon_near_contact_agent148.py'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/weighted_far_hex6.py'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_far_cert_agent26.py'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/HexagonSixShapes94.lean'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/PerimeterHexagon49.lean'
       - '.github/workflows/perimeter-hexagon-agent49.yml'
 permissions:
   contents: read
 jobs:
   exact:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,6 +49,21 @@ jobs:
             problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_seven_bound6.py
             problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_disjoint_peak6.py
             problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_hexagon_review49.py
+            problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-overlap-seven-exclusion-agent6.md
+            problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-single-peak-agent6.md
+            problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-adjacent-peak-exclusion-agent6.md
+            problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-two-cut-far-rigidity-agent6.md
+            problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-near-contact-agent148.md
+            problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-pentagon-far-interval-agent26.md
+            problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-pentagon-peak-reduction-agent94.md
+            problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-six-shapes-agent94.md
+            problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_overlap_seven_exclusion_agent6.py
+            problems/nandakumar-enclosing-triangle-multiplicity/sims/hexagon_apex_radial_agent6.py
+            problems/nandakumar-enclosing-triangle-multiplicity/sims/hexagon_near_contact_agent148.py
+            problems/nandakumar-enclosing-triangle-multiplicity/sims/weighted_far_hex6.py
+            problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_far_cert_agent26.py
+            problems/nandakumar-enclosing-triangle-multiplicity/sims/HexagonSixShapes94.lean
+            problems/nandakumar-enclosing-triangle-multiplicity/sims/PerimeterHexagon49.lean
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -46,3 +76,26 @@ jobs:
         run: python3 problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_disjoint_peak6.py
       - name: Replay author seven-bound symbolic identities
         run: python3 problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_seven_bound6.py
+      - name: Reproduce exhaustive two-component exclusion certificate
+        run: python3 problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_overlap_seven_exclusion_agent6.py
+      - name: Replay adjacent-peak radial obstruction
+        run: python3 problems/nandakumar-enclosing-triangle-multiplicity/sims/hexagon_apex_radial_agent6.py
+      - name: Reproduce two-cut near-contact interval certificate
+        run: python3 problems/nandakumar-enclosing-triangle-multiplicity/sims/hexagon_near_contact_agent148.py
+      - name: Replay two-cut weighted far-label certificate
+        run: python3 problems/nandakumar-enclosing-triangle-multiplicity/sims/weighted_far_hex6.py
+      - name: Install pinned official Lean distribution
+        env:
+          LEAN_VERSION: 4.36.0-rc2
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check independent upper-bound algebra and lower-bound construction
+        run: |
+          lean --version
+          lean problems/nandakumar-enclosing-triangle-multiplicity/sims/PerimeterHexagon49.lean
+          lean problems/nandakumar-enclosing-triangle-multiplicity/sims/HexagonSixShapes94.lean
