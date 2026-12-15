@@ -6,6 +6,7 @@ on:
       - 'problems/qi-li-gamma-monotonicity-transition/im-results/global_critical_agent6.py'
       - 'problems/qi-li-gamma-monotonicity-transition/im-results/export_global_critical_agent6.py'
       - 'problems/qi-li-gamma-monotonicity-transition/im-results/QiLiGlobal6Base.lean'
+      - 'problems/qi-li-gamma-monotonicity-transition/im-results/contact_high_agent6.py'
       - '.github/workflows/agent6-qi-li-global.yml'
 permissions:
   contents: read
@@ -34,6 +35,8 @@ jobs:
         run: |
           python problems/qi-li-gamma-monotonicity-transition/im-results/export_global_critical_agent6.py "$RUNNER_TEMP/qili"
           test "$(find "$RUNNER_TEMP/qili" -name '*.lean' | wc -l)" -eq 19
+      - name: Independent high-precision contact certificate
+        run: python problems/qi-li-gamma-monotonicity-transition/im-results/contact_high_agent6.py
       - name: Kernel check every shard and whole-band coverage
         run: |
           lean --version
