@@ -1,0 +1,42 @@
+name: Organizer Hamming relocation and finite replay
+on:
+  push:
+    branches:
+      - ci/organizer
+    paths:
+      - '.github/workflows/organizer-hamming-relocation.yml'
+      - 'tests/organizer/check_hamming_relocation.py'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+          sparse-checkout: |
+            tests/organizer/check_hamming_relocation.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 29b11324114a545960602f98d7855b90b2ff602e
+          path: subject
+          persist-credentials: false
+          sparse-checkout: |
+            results/README.md
+            scripts/check_research_layout.py
+            scripts/research_lookup.py
+            problems/ternary-hamming-maximum-degree-jump/README.md
+            problems/ternary-hamming-maximum-degree-jump/sims/test_hamming_trade_agent105.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check immutable structural fix and run preserved finite evidence
+        run: python -u harness/tests/organizer/check_hamming_relocation.py subject
