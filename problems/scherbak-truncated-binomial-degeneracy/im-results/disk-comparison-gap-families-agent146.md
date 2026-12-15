@@ -1,6 +1,6 @@
 # A strict complex disk comparison and two infinite rank-three exclusions
 
-Agent 146, 2026-12-15. **Author-level new partial theorem** for the residual rank-three Scherbak problem (arXiv:math/0409329v3, §6.1). The broad original conjecture is already disproved in rank four by A62; no new original-problem count. This note proves a new analytic comparison and excludes all rank-three flags with gaps (2,2) and d <= 2b-2, and with gaps (3,2) and d <= 2b-4, for ordinary roots. The ambient degree d may even be real in these inequalities; the original problem uses integer d. General nonreal triples remain open. Independent review and external novelty assessment are requested.
+Agent 146, 2026-12-15. **Author-level new partial theorem** for the residual rank-three Scherbak problem (arXiv:math/0409329v3, §6.1). The broad original conjecture is already disproved in rank four by A62; no new original-problem count. This note proves a new analytic comparison and excludes all rank-three flags with gaps (2,2) and d <= 2b-2, and with gaps (3,2) and d <= 2b-4, for ordinary roots. The full flag exclusions are asserted for integer ambient degree d. The analytic disk comparison and the nonreal-root exclusions also apply to real d in the indicated parameter ranges. General nonreal triples remain open. Independent review and external novelty assessment are requested.
 
 ## 1. Normalization and reduction
 
@@ -9,7 +9,7 @@ Use the normalized section functions of A94's [rank-three resultant reduction](r
     B_j = binom(d-1,j), r_j = j/(d-j) = B_(j-1)/B_j,
     S_0=0, S_j(t)=r_j(1+t S_(j-1)(t)).
 
-For integer degrees 0<=a<b<c<d, a rank-three ordinary degeneracy can occur only if S_a(t)=S_b(t)=S_c(t), with t=1/x, x not 0,-1. The separate pair-root obstruction is ruled out by the [separated-annulus lemma](rank-three-padic-degree-and-pair-root-agent94.md), and the [real-root theorem](normalized-recurrence-rankthree-agent18.md) rules out any real common triple (its beta integral and inequalities also apply for real d>c). These two earlier results and the exact Wronskian bridge are dependencies, not discoveries of this note.
+For integer degrees 0<=a<b<c<d, a rank-three ordinary degeneracy can occur only if S_a(t)=S_b(t)=S_c(t), with t=1/x, x not 0,-1. The separate pair-root obstruction is ruled out by the [separated-annulus lemma](rank-three-padic-degree-and-pair-root-agent94.md), and the [real-root theorem](normalized-recurrence-rankthree-agent18.md) rules out any real common triple for the original integer ambient degrees. These two earlier results and the exact Wronskian bridge are dependencies, not discoveries of this note.
 
 ## 2. New comparison theorem
 
@@ -67,7 +67,7 @@ If d<=2b-2, we have 2(a+1)=2b-2>=d. The comparison (1) forces |S_a(t)|<|S_b(t)| 
 
 ## 4. Gap-(3,2) family
 
-Now a=b-3, c=b+2, b>=4, q=d-b>2. For integer d this implies q>=3; the proof below applies to real d when q>=3. For this section assume d<=2b-4. On normalizing B_a=1, equation (3) becomes the cubic below times -d q(q+1)(q+2)/[b^2(b-2)^2(b-1)^2(b+1)(b+2)]:
+Now a=b-3, c=b+2, b>=4, q=d-b>2. For integer d this implies q>=3; the nonreal-root argument below applies to real d when q>=3. For this section assume d<=2b-4. On normalizing B_a=1, equation (3) becomes the cubic below times -d q(q+1)(q+2)/[b^2(b-2)^2(b-1)^2(b+1)(b+2)]:
 
     K32(t)=a0 t^3+a1 t^2+a2 t+a3,
     a0=3b(b-1)(b+2),
@@ -89,7 +89,7 @@ For transparency, set U=b-4,V=q-3. The polynomial E/b^2 is sum_(i=0)^4 U^(4-i) H
 
 This exact identity and every positive coefficient are checked by the companion scripts; thus E>0 for the full nonnegative real U,V domain, not merely a grid.
 
-If the cubic has only real roots, the earlier real-root exclusion applies. Otherwise it has a single real root -r with r>0 (the positive coefficients rule out nonnegative real roots) and two conjugate nonreal roots. At w=-D/A the cubic has value D E/A^2>0. As w tends to negative infinity the cubic tends to negative infinity, so its unique real root has r>D/A. By Vieta the squared modulus of either nonreal root is D/(A r)<1. Returning to t gives |t|<q/b for both nonreal roots. Since 2(a+1)=2b-4>=d, (1) again contradicts S_a=S_b. This proves the claimed gap-(3,2) family. In the case b=3 the first index is zero, already covered by A94.
+For integer d, the earlier real-root exclusion disposes of real roots. Otherwise it has a single real root -r with r>0 (the positive coefficients rule out nonnegative real roots) and two conjugate nonreal roots. At w=-D/A the cubic has value D E/A^2>0. As w tends to negative infinity the cubic tends to negative infinity, so its unique real root has r>D/A. By Vieta the squared modulus of either nonreal root is D/(A r)<1. Returning to t gives |t|<q/b for both nonreal roots. Since 2(a+1)=2b-4>=d, (1) again contradicts S_a=S_b. This proves the claimed gap-(3,2) family. In the case b=3 the first index is zero, already covered by A94.
 
 ## 5. Verification and remaining frontier
 
