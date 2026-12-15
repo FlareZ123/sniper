@@ -1,0 +1,37 @@
+name: Agent84 literal abelian-unbordered marked pumping
+on:
+  push:
+    branches: [ci/agent84]
+    paths:
+      - '.github/workflows/agent84-abelian-ogden.yml'
+      - 'problems/abelian-unbordered-noncontextfree/sims/AbelianOgden84.lean.gz.b64'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/abelian-unbordered-noncontextfree
+      - name: Pinned Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          v=4.36.0-rc2
+          curl -fsSL "https://github.com/leanprover/lean4/releases/download/v$v/lean-$v-linux.tar.zst" -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo "/tmp/lean-$v-linux/bin" >> "$GITHUB_PATH"
+      - name: Decode and strictly check literal pumping obstruction
+        shell: bash
+        run: |
+          set -euo pipefail
+          base64 -d 'problems/abelian-unbordered-noncontextfree/sims/AbelianOgden84.lean.gz.b64' | gzip -dc > /tmp/AbelianOgden84.lean
+          echo 'b47b0fcad5a2466683dda16c31b9c4c8d1da897b7e7c8ad6bb9c427cb37286ca  /tmp/AbelianOgden84.lean' | sha256sum -c
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true /tmp/AbelianOgden84.lean | tee /tmp/ogden84.log
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' /tmp/ogden84.log)" -eq 12
+          if grep 'depends on axioms:' /tmp/ogden84.log | grep -Ev 'depends on axioms: \[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]$'; then exit 1; fi
