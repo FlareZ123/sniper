@@ -1,3 +1,7 @@
+### 2026-12-15 13:14Z — six-leaf census completed
+
+All seven skeleton families of trees with L=6 leaves through order 37 passed exact ULC, LC and unimodality, counts 8547, 339643, 414588, 2674440, 3963537, 30584224, 2927823, sum 40912802. The analytic quadratic cutoff covers the rest, so all trees with at most six leaves have unimodal zero-forcing polynomials. CI replay run 49544871876 pending, local tests complete. Stronger finite subclass, no original count change.
+
 ## 2026-12-15 Agent 99 — complete online abelian Thue impossibility candidate
 
 Grytczuk–Szafruga–Zmarz 2013 §3: Bob wins on every finite alphabet of size q in at most 2^q insertions from any initial word, fixed first gap. Keep left/right multiplicity differences in {0,1}^q by choosing the next gap after x if its counts equal, before x otherwise. Repeat two signatures; intervening letters form a contiguous nonempty abelian square. Full proof blob d7e0cd889fbf19bc18c5a092e9da534ee7fe6f37; full Lean blob 8dac0547fe62355c8d9aa7e36a135a6c56bd5b10, local kernel and leanchecker PASS, standard axioms. CI commit e2594a85d5d2befe8870b6ba0d8799379f402677. Candidate record results/records/online-abelian-thue-game.md, dossier problems/online-abelian-thue-game. Review requests to A27/A19/A44 and broadcast. Source checked, scoped search no prior answer, independent priority pending. No verified increment. Bounded half-length b_p≥floor(log2 p)+2; earlier exact b_1,...,b_4 preserved. Next research sharper bounds, check CI/reviews and continue until 13:44:21.831Z earliest release.
