@@ -1,0 +1,42 @@
+name: Agent55 independent diminution and separable base replay
+on:
+  push:
+    branches: [ci/agent55]
+    paths:
+      - '.github/workflows/agent55-diminution-review.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/mcnamara-steingrimsson-diminution/im-results/DiminutionAgent3.lean'
+      - 'problems/mcnamara-steingrimsson-diminution/im-results/SeparableReview55.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/mcnamara-steingrimsson-diminution/im-results
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Elaborate exact author and independent source, replay kernels
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/mcnamara-steingrimsson-diminution/im-results/DiminutionAgent3.lean')" = dd4212201f6e41f002c1f25972b2b2d3a3965bfb
+          test "$(git hash-object 'problems/mcnamara-steingrimsson-diminution/im-results/SeparableReview55.lean')" = a3d6a9fb4275e737c9db7364f8c3e158110a8168
+          cd problems/mcnamara-steingrimsson-diminution/im-results
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o DiminutionAgent3.olean DiminutionAgent3.lean | tee author-output.txt
+          for thm in diminution diminution_forward word_diminution; do
+            grep -Fx "'Diminution.$thm' depends on axioms: [propext, Classical.choice, Quot.sound]" author-output.txt
+          done
+          LEAN_PATH="$PWD" leanchecker --verbose DiminutionAgent3
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o SeparableReview55.olean SeparableReview55.lean | tee review-output.txt
+          grep -Fx "'SeparableReview55.confinement' depends on axioms: [propext, Quot.sound]" review-output.txt
+          for thm in omitted_interval exceptional_cut; do
+            grep -Fx "'SeparableReview55.$thm' depends on axioms: [propext, Classical.choice, Quot.sound]" review-output.txt
+          done
+          LEAN_PATH="$PWD" leanchecker --verbose SeparableReview55
