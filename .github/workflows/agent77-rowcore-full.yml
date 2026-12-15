@@ -1,0 +1,45 @@
+name: Agent 77 full NW row-core exact certificate and guarded checkpoint
+on:
+  push:
+    branches: ['ci/agent77']
+    paths:
+      - '.github/workflows/agent77-rowcore-full.yml'
+      - 'problems/skew-fkm-shift-bound/sims/rowcorefull77.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact sparse flux and rounding certificate
+        run: python3 problems/skew-fkm-shift-bound/sims/rowcorefull77.py
+  publish:
+    needs: exact
+    if: github.ref == 'refs/heads/ci/agent77'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'a4513323616844119fa3edadffc1b96a09763c6e'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '6e86a025c3b6eb8b07d832182cefad02ad6d186b'
+          AGENT: agent77
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent77-d11-20261215T0126Z-directed-cobalt-938a
+          CLAIMED_AT: '2026-12-15T01:26:21.403Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
