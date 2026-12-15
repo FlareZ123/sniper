@@ -1,0 +1,18 @@
+name: Agent104 antipodal gap transfer exact certificate
+on:
+  push:
+    branches: [ci/agent104]
+    paths:
+      - 'problems/completely-mobile-torus/sims/torus_transfer104.py'
+      - 'problems/completely-mobile-torus/im-results/finite-dimensional-transfer-agent104.md'
+      - '.github/workflows/agent104-torus-transfer.yml'
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact circular betweenness, gap sweep and 28-robot construction
+        run: python3 -u problems/completely-mobile-torus/sims/torus_transfer104.py
