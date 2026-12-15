@@ -72,7 +72,7 @@ struct Model{
   assert(visited==N);
  }
  U literal_index(const vector<int>&q)const{
-  uint32_t m=0;U w=0;int k=0;for(int i=0;i<t;i++)if(q[i]){m|=1u<<i;w+=(q[i]-1)*pow[k++];}
+  uint32_t m=0;U w=0;int k=0;for(int i=0;i<t;i++)if(q[i]){if(k==j)return UINT64_MAX;m|=1u<<i;w+=(q[i]-1)*pow[k++];}
   if(k>j||rank[k][w]<0)return UINT64_MAX;return index(m,k,rank[k][w]);
  }
  bool allowed(const vector<int>&q,int a)const{
