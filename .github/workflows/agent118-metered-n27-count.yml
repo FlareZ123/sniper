@@ -1,0 +1,49 @@
+name: Agent118 n27 direct count growth
+on:
+  push:
+    branches: [ci/agent118]
+    paths:
+      - 'problems/metered-permutation-invariance/sims/raw_ratio_ferrers118.cpp'
+      - 'problems/metered-permutation-invariance/sims/check_raw_ratio_ferrers118.py'
+      - '.github/workflows/agent118-metered-n27-count.yml'
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/raw_ratio_ferrers118.cpp
+            problems/metered-permutation-invariance/sims/check_raw_ratio_ferrers118.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          cd problems/metered-permutation-invariance/sims
+          g++ -O3 -std=c++17 -fopenmp -DORACLE raw_ratio_ferrers118.cpp -o /tmp/raw-ratio-oracle
+          python3 check_raw_ratio_ferrers118.py /tmp/raw-ratio-oracle
+  count:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {t: 10, L: 12, K: 5, old: 2, sign: 1, label: lower}
+          - {t: 11, L: 11, K: 5, old: 1, sign: -1, label: upper}
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/raw_ratio_ferrers118.cpp
+          sparse-checkout-cone-mode: false
+      - name: Exact signed count-growth envelopes
+        run: |
+          set -o pipefail
+          cd problems/metered-permutation-invariance/sims
+          g++ -O3 -std=c++17 -fopenmp raw_ratio_ferrers118.cpp -o /tmp/raw-ratio
+          mkdir -p /tmp/result
+          OMP_NUM_THREADS=4 /tmp/raw-ratio 27 ${{ matrix.t }} ${{ matrix.L }} ${{ matrix.K }} 0 0 ${{ matrix.old }} 0 ${{ matrix.sign }} 132 5 80 | tee /tmp/result/count.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n27-${{ matrix.label }}
+          path: /tmp/result/count.log
