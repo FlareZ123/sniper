@@ -1,90 +1,69 @@
 #!/usr/bin/env python3
-"""Exact transfer-DP regression for the dense caterpillar PS4 valuation."""
+"""Exact transfer-DP check of the weighted-cover valuation theorem."""
 from collections import defaultdict
 from itertools import product
 
 
 def transfer(L):
-    s = len(L)
     states = {}
-    for c in range(4):
-        d = {(1 << c, c): 1}
+    for first in range(4):
+        d = {(1 << first, first): 1}
         for _ in range(L[0]):
             nxt = defaultdict(int)
             for (mask, weight), count in d.items():
-                for y in range(4):
-                    if y != c:
-                        nxt[(mask | (1 << y), weight + y)] += count
+                for leaf in range(4):
+                    if leaf != first:
+                        nxt[(mask | (1 << leaf), weight + leaf)] += count
             d = nxt
         for (mask, weight), count in d.items():
-            states[(c, mask, weight)] = count
-    for i in range(1, s):
+            states[(first, mask, weight)] = count
+    for leaves in L[1:]:
         nxt_states = defaultdict(int)
         for (last, mask, weight), count in states.items():
-            for c in range(4):
-                if c == last:
+            for spine in range(4):
+                if spine == last:
                     continue
-                d = {(mask | (1 << c), weight + c): count}
-                for _ in range(L[i]):
+                d = {(mask | (1 << spine), weight + spine): count}
+                for _ in range(leaves):
                     nxt = defaultdict(int)
                     for (m, w), n in d.items():
-                        for y in range(4):
-                            if y != c:
-                                nxt[(m | (1 << y), w + y)] += n
+                        for leaf in range(4):
+                            if leaf != spine:
+                                nxt[(m | (1 << leaf), w + leaf)] += n
                     d = nxt
                 for (m, w), n in d.items():
-                    nxt_states[(c, m, w)] += n
+                    nxt_states[(spine, m, w)] += n
         states = nxt_states
-    terms = [(w, n) for (_, mask, w), n in states.items() if mask == 15]
-    degree = min(w for w, _ in terms)
-    return degree, sum(n for w, n in terms if w == degree)
+    return min(w for (_, mask, w) in states if mask == 15)
 
 
-def cover_formula(L):
-    s = len(L)
-    m = s // 2
-    covers = []
-    for bits in product((0, 1), repeat=s):
-        if sum(bits) != m:
-            continue
-        if all(bits[i] or bits[i + 1] for i in range(s - 1)):
-            covers.append([i for i, bit in enumerate(bits) if bit])
-    coefficient = 0
-    for cover in covers:
-        for p in cover:
-            rest = [i for i in cover if i != p]
-            for values in product((0, 2), repeat=len(rest)):
-                assignment = dict(zip(rest, values))
-                if any(assignment[i] == 0 and L[i] != 2 for i in rest):
-                    continue
-                if 2 not in values:
-                    continue
-                if any(i + 1 in assignment and assignment[i] == assignment[i + 1]
-                       for i in rest):
-                    continue
-                coefficient += 1
-    return s + m + 1, coefficient
+def predicted(L):
+    run = tau = 0
+    for leaves in (*L, 1):
+        if leaves >= 2:
+            run += 1
+        else:
+            tau += run // 2
+            run = 0
+    return len(L) + max(3, tau + 1)
 
 
 def cases():
     for s in range(4, 7):
-        # Exhaust all binary L_i=2/3 patterns; these are all equality-relevant.
-        yield from product((2, 3), repeat=s)
-    # Include larger leaf counts and nonuniform vectors.
+        yield from product((1, 2, 3), repeat=s)
     for s in range(7, 10):
-        for seed in range(24):
-            yield tuple(2 + ((7 * i + 5 * seed + i * seed) % 7)
+        for seed in range(60):
+            yield tuple(1 + ((7 * i + 5 * seed + i * seed) % 3)
                         for i in range(s))
 
 
 def main():
     count = 0
     for L in cases():
-        actual = transfer(L)
-        predicted = cover_formula(L)
-        assert actual == predicted, (L, actual, predicted)
+        actual, expected = transfer(L), predicted(L)
+        assert actual == expected, (L, actual, expected)
         count += 1
-    print(f"PASS: {count} exact transfer-DP / minimum-cover comparisons")
+    print(f"PASS: weighted-cover valuation matched exact transfer DP in {count} cases")
 
 
 if __name__ == "__main__":
