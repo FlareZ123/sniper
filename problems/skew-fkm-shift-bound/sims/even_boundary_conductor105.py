@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
-"""Exact checks for a two-word improvement to the boundary-pair conductor.
-
-For even D=2n, the old one-word conductor is (A-1)^(n+1). The new
-construction uses two words with n-1 and n copies of A-1, respectively.
-"""
+"""Exact checks for improved even-degree boundary-pair conductors."""
 from itertools import product
+from math import isqrt
 
 
 def boundary_pair(A, factors):
@@ -31,8 +28,20 @@ def two_word_bound(A, D):
     return two_word_coefficient(A) * (A - 1) ** (D // 2 - 1)
 
 
+def four_square_coefficient(A):
+    # Exact integer ceiling of 2*A*sqrt(A-1).
+    q = 4 * A * A * (A - 1)
+    r = isqrt(q)
+    return r if r * r == q else r + 1
+
+
+def four_square_bound(A, D):
+    assert D >= 2 and D % 2 == 0
+    return four_square_coefficient(A) * (A - 1) ** (D // 2 - 1)
+
+
 def improved_bound(A, D):
-    return min(old_bound(A, D), two_word_bound(A, D))
+    return min(old_bound(A, D), two_word_bound(A, D), four_square_bound(A, D))
 
 
 def two_word_base(A, D, rho):
@@ -58,6 +67,37 @@ def two_word_base(A, D, rho):
     return (w1, w2), (U, V)
 
 
+def four_square_decomposition(t):
+    squares = {x*x: x for x in range(isqrt(t) + 1)}
+    for x1 in range(isqrt(t) + 1):
+        for x2 in range(isqrt(t - x1*x1) + 1):
+            for x3 in range(isqrt(t - x1*x1 - x2*x2) + 1):
+                rem = t - x1*x1 - x2*x2 - x3*x3
+                if rem in squares:
+                    return (x1, x2, x3, squares[rem])
+    raise AssertionError("Lagrange four-square decomposition not found")
+
+
+def four_square_base(A, D, rho):
+    assert A >= 2 and D >= 2 and D % 2 == 0 and 1 <= rho < A
+    L = A - 1
+    n = D // 2
+    t = rho if n % 2 == 0 else A - rho
+    xs = four_square_decomposition(t)
+    total = 0
+    words = []
+    for x in xs:
+        word = [x, A-x] + [z for _ in range(n-1) for z in (1, L)]
+        assert len(word) == D
+        u, v = boundary_pair(A, word)
+        assert u == v == x * (A-x) * L ** (n-1)
+        total += u
+        words.append(word)
+    assert total % A == rho
+    assert total <= four_square_coefficient(A) * L ** (n-1)
+    return tuple(words), (total, total)
+
+
 def old_single_base(A, D, rho):
     L = A - 1
     n = D // 2
@@ -78,6 +118,8 @@ def construct_pair(A, D, U, V):
     rho = U % A
     if rho == 0:
         words, (u0, v0) = (), (0, 0)
+    elif four_square_bound(A, D) < min(old_bound(A, D), two_word_bound(A, D)):
+        words, (u0, v0) = four_square_base(A, D, rho)
     elif two_word_bound(A, D) < old_bound(A, D):
         words, (u0, v0) = two_word_base(A, D, rho)
     else:
@@ -133,11 +175,13 @@ def main():
         for D in range(2, 42, 2):
             B = improved_bound(A, D)
             for rho in range(1, A):
-                if two_word_bound(A, D) < old_bound(A, D):
+                if four_square_bound(A, D) == B and B < min(old_bound(A, D), two_word_bound(A, D)):
+                    words, (u, v) = four_square_base(A, D, rho)
+                elif two_word_bound(A, D) == B and B < old_bound(A, D):
                     words, (u, v) = two_word_base(A, D, rho)
-                    assert max(u, v) <= B
                 else:
                     words, (u, v) = old_single_base(A, D, rho)
+                assert max(u, v) <= B
                 U0 = B + ((rho - B) % A)
                 V0 = B + ((rho - B) % A)
                 for i in range(3):
