@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact residue-table regression for the opposite-sign Mersenne prime-pair filter."""
+"""Exact residue-table and power-map divisibility checks for the Mersenne prime-pair filter."""
 from itertools import product
 
 LEGENDRE_2 = {1: 1, 3: -1, 5: -1, 7: 1}
@@ -20,4 +20,15 @@ for sign in (1, -1):
             survivors.add((e4, k4, p8, q8))
     assert survivors == expected[sign], (sign, survivors)
     print(f"sign={sign:+d}: {sorted(survivors)}")
-print("PASS: sign forced by e mod 4; k is 0 or 3 mod 4.")
+
+for e in range(1, 32, 2):
+    for K in range(16, 257, 16):
+        exponent16 = (2 * e * K) // 16
+        assert exponent16 % e == 0
+        assert exponent16 % (2 * e) == 0
+    for K in range(32, 257, 32):
+        exponent32 = (2 * e * K) // 32
+        assert exponent32 % e == 0
+        assert exponent32 % (2 * e) == 0
+
+print("PASS: sign table and 16th/32nd-power order divisibility.")
