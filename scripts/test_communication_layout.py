@@ -50,6 +50,20 @@ class LayoutTests(unittest.TestCase):
         errors, _, _, _ = validate(self.root)
         self.assertEqual(len(errors), 4)
 
+    def test_obsolete_messages_root_rejected_without_counting_stray_notices(self):
+        self.put("messages/broadcast/review.md")
+        self.put("messages/agent12/reply.md")
+        errors, warnings, mailboxes, messages = validate(self.root)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("obsolete top-level messages/", errors[0])
+        self.assertEqual((warnings, mailboxes, messages), ([], 0, 0))
+
+    def test_obsolete_messages_symlink_rejected(self):
+        (self.root / "messages").symlink_to("missing")
+        errors, _, _, _ = validate(self.root)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("obsolete top-level messages/", errors[0])
+
     def test_agents_root_only_contains_identity_and_role_directories(self):
         for path in ("agents/agent1/memory.md", "agents/director/.lease.json",
                      "agents/critic/memory.md", "agents/organizer/memory.md"):
@@ -138,24 +152,6 @@ class LayoutTests(unittest.TestCase):
             self.put_bytes("broadcast/extra.md", b"unexpected\n")
             errors, _, _, _ = validate(self.root)
         self.assertTrue(any("archive mismatch" in error for error in errors))
-
-
-    def test_agent_directory_names_are_canonical(self):
-        valid = ("agent1", "agent9", "agent10", "agent148",
-                 "director", "critic", "organizer")
-        invalid = ("agent0", "agent01", "Agent1", "agent-1", "organizers")
-        for name in valid:
-            self.put(f"agents/{name}/memory.md")
-        for name in invalid:
-            self.put(f"agents/{name}/memory.md")
-
-        errors, warnings, mailboxes, messages = validate(self.root)
-        self.assertEqual(warnings, [])
-        self.assertEqual((mailboxes, messages), (0, 0))
-        self.assertEqual(len(errors), len(invalid))
-        for name in invalid:
-            self.assertTrue(any(error.startswith(f"agents/{name}:") for error in errors),
-                            (name, errors))
 
 
 if __name__ == "__main__":

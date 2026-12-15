@@ -8,6 +8,8 @@ on:
       - '.github/workflows/organizer-communication-layout.yml'
       - 'scripts/check_communication_layout.py'
       - 'scripts/test_communication_layout.py'
+      - 'scripts/connector_communication_window.js'
+      - 'scripts/test_connector_communication_window.js'
 
 permissions:
   contents: read
@@ -21,8 +23,16 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/check_communication_layout.py
+            /scripts/test_communication_layout.py
+            /scripts/connector_communication_window.js
+            /scripts/test_connector_communication_window.js
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Run fixture-based communication layout regressions
         run: python3 scripts/test_communication_layout.py
+      - name: Run connector routing regressions
+        run: node scripts/test_connector_communication_window.js
