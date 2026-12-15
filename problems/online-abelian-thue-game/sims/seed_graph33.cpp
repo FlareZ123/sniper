@@ -37,14 +37,26 @@ const std::array<W,7> lower=[](){std::array<W,7> a{};for(int j=0;j<7;++j)for(int
 const W oddmask=[](){W a=0;for(int v=0;v<128;++v)if(__builtin_parity(unsigned(v)))a|=W(1)<<v;return a;}();
 int pop(W x){return __builtin_popcountll(U(x))+__builtin_popcountll(U(x>>64));}
 W neighbors(W x,int q){W z=0;for(int j=0;j<q;++j)z|=((x&lower[j])<<(1<<j))|((x&~lower[j])>>(1<<j));return z;}
-int graph_bound(W forbid,int legal,int q,int cap,bool matching){
+int graph_bound(W forbid,int legal,int q,int cap,int matching_mode){
  W allowed=~forbid;if(q<7)allowed&=(W(1)<<(1<<q))-1;
  int best=0;
  while(legal){int j=__builtin_ctz(unsigned(legal));int u=1<<j;legal&=legal-1;if(!(allowed&(W(1)<<u)))continue;
   W comp=W(1)<<u,old=0;while(comp!=old){old=comp;comp|=neighbors(comp,q)&allowed;}
   int even=pop(comp&~oddmask),odd=pop(comp&oddmask);
   int B=std::min(2*even+2,2*odd+1);
-  if(B>cap&&matching){int M=match_bound(comp,q);B=std::min(B,2*M+2);if(B>cap){int worst=2*match_bound(comp,q,u)+3;for(int c=0;c<q;++c)if((legal&(1<<c))&&(comp&(W(1)<<(1<<c))))worst=std::max(worst,2*match_bound(comp,q,1<<c)+3);B=std::min(B,worst);}}
+  if(B>cap&&matching_mode>=2){int M=match_bound(comp,q);B=std::min(B,2*M+2);if(B>cap){int worst=2*match_bound(comp,q,u)+3;for(int c=0;c<q;++c)if((legal&(1<<c))&&(comp&(W(1)<<(1<<c))))worst=std::max(worst,2*match_bound(comp,q,1<<c)+3);B=std::min(B,worst);}}
+  // Mode 3 conditions the matching bound on the first two path vertices.
+  // After u->v, the remaining simple path lies in C\\{u,v}; its alternating
+  // edges form a matching there, giving total moves <= 2 nu(C\\{u,v}) + 4.
+  if(B>cap&&matching_mode>=3){
+   W next=neighbors(W(1)<<u,q)&comp;int worst2=0;
+   if(!next)worst2=2;
+   while(next){int v=__builtin_ctzll(U(next));if(!U(next))v=64+__builtin_ctzll(U(next>>64));next&=~(W(1)<<v);
+    W rest=comp&~(W(1)<<u)&~(W(1)<<v);
+    worst2=std::max(worst2,2*match_bound(rest,q)+4);
+   }
+   B=std::min(B,worst2);
+  }
   best=std::max(best,B);if(best>cap)return best;
   for(int c=0;c<q;++c)if(comp&(W(1)<<(1<<c)))legal&=~(1<<c);
  }
@@ -61,7 +73,7 @@ Score score(W w,int n,int q,int target,const Mask& b,int graph_mode){
   for(int l=0;l<=g;++l){if(l)++lc[digit(w,g-l)];int d[8]={};for(int c=1;c<=k;++c)d[c]=-lc[c];for(int r=0;r<=n-g;++r){if(r)++d[digit(w,g+r-1)];int p=0,m=0;bool ok=true;for(int c=1;c<=k;++c){if(d[c]==1)p|=1<<(c-1);else if(d[c]==-1)m|=1<<(c-1);else if(d[c]){ok=false;break;}}if(!ok)continue;int free=(Q-1)^(p|m);W bit=W(1)<<(p|m);for(int x=free;;x=(x-1)&free){F[p|x]|=bit;if(!x)break;}}}
   for(int o=0;o<Q;++o){W z=F[o];assert(z&1);int v0=pop(z&~oddmask),v1=pop(z&oddmask);
    int B=std::min((1<<q)-2*v0+2,(1<<q)-2*v1+1);if(n+B<=target)return {g,o};
-   if(graph_mode&&v0+v1>=q&&n+graph_bound(F[o],legal,q,target-n,graph_mode==2)<=target)return {g,o};
+   if(graph_mode&&v0+v1>=q&&n+graph_bound(F[o],legal,q,target-n,graph_mode)<=target)return {g,o};
   }
  }
  return {};
