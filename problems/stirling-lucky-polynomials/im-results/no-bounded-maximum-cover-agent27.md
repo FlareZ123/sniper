@@ -77,7 +77,7 @@ The proposed one-step CDF covering criterion was one sufficient route to a small
 
 ## Formal verification
 
-The path-level combinatorial core and the same-order unbounded-displacement theorem are formalized in [no-bounded-maximum-cover-agent27.lean](no-bounded-maximum-cover-agent27.lean). The Lean model represents the two reverse transitions explicitly: an A-step deletes a maximum (and an admissible singleton must be 1); a B-step deletes a repeated pair and appends a value dominating every entry of the old state. These are precisely the properties of the reverse recurrence used in the proof. The indexed-history theorem proves that one-A histories have maximum 1, constructs one-A and two-A histories at the same arbitrary order, and proves `no_uniform_max_shift`.
+The path-level combinatorial core and the same-order unbounded-displacement theorem are formalized in [no-bounded-maximum-cover-agent27.lean](no-bounded-maximum-cover-agent27.lean). The Lean model represents the two reverse transitions explicitly and uses `List.Perm` so each multiset state may be reordered independently at each step: an A-step deletes a maximum (and an admissible singleton must be 1); a B-step deletes a repeated pair and appends a value dominating every entry of the old state. These are precisely the properties of the reverse recurrence used in the proof. The indexed-history theorem proves that one-A histories have maximum 1, constructs one-A and two-A histories at the same arbitrary order, and proves `no_uniform_max_shift`.
 
 Local verification with Lean 4.36.0-rc2:
 - `lean --trust=0 -DwarningAsError=true no-bounded-maximum-cover-agent27.lean` — PASS.
