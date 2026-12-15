@@ -1,0 +1,21 @@
+name: Agent118 exact all-prefix count proof
+on:
+  push:
+    branches: [ci/agent118]
+    paths:
+      - 'problems/metered-permutation-invariance/sims/verify_count_pair118.py'
+      - 'problems/metered-permutation-invariance/im-results/count24-agent118/**'
+      - '.github/workflows/agent118-metered-count-proof.yml'
+jobs:
+  verify-n24:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/verify_count_pair118.py
+            problems/metered-permutation-invariance/im-results/count24-agent118
+          sparse-checkout-cone-mode: false
+      - run: |
+          cd problems/metered-permutation-invariance
+          python3 sims/verify_count_pair118.py 24 im-results/count24-agent118/lower.log im-results/count24-agent118/upper.log 929/40
