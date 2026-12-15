@@ -26,7 +26,17 @@ In a unit triangular-lattice face complex, a Euclidean disk of radius \(\rho\) c
 \]
 Summing over the arrangement cells gives an area bound proportional to \(W\) times the total cell-boundary length. The usual line-arrangement estimate then reduces the remaining issue to bounding that total length by the number of supporting lines times the reciprocal boundary length.
 
-This argument does **not** rely on a nonconvex cell's global axial width controlling its inscribed square. It is applicable when each clipped arrangement component is simply connected; if a component has holes, split it along noncrossing cuts and account for the added cut perimeter, or establish a direct boundary-net version for that topology before using the conclusion. This topology check is an explicit remaining obligation for the Q-dependent corridor route.
+This argument does **not** rely on a nonconvex cell's global axial width controlling its inscribed square. More importantly, for the reciprocal graph one can avoid clipped arrangement cells altogether.
+
+Let \(G\) be the connected plane reciprocal graph and let \(K\) be the union of the closures of all bounded faces. Each bounded face is an elementary lattice triangle. Take the connected components \(K_\alpha\) of \(K\), grouping closures that meet even at a cut vertex or along a nested cycle. Every bounded component of the complement of \(K_\alpha\) would be a bounded face of \(G\); its closure would be included in \(K\) and, if enclosed by \(K_\alpha\), would meet \(K_\alpha\) along the separating graph cycle. This contradicts maximality of the component. Thus each \(K_\alpha\) is a polygonal region with no holes (pinch vertices are harmless for the boundary-net argument).
+
+The boundary edges of these components are incident to the unbounded face. Therefore their total boundary length \(\sum_\alpha P_\alpha\) is at most the length \(P\) of the unbounded-face boundary walk, which counts bridges with multiplicity two. Any disk contained in \(K_\alpha\) is tiled by bounded elementary faces, so a sufficiently large disk would contain a full-neighbor lattice square in \(G\). The A18 no-square theorem therefore gives \(\rho(K_\alpha)=O(W)\). Applying the boundary-net lemma componentwise yields the stronger global estimate
+\[
+  F=O(WP),
+\]
+where \(F\) is the number of bounded elementary faces. This eliminates the factor \(Q+1\) from the arrangement-cell perimeter argument entirely, provided the reciprocal graph has the stated connected plane embedding and all bounded faces are elementary triangles.
+
+Combining \(F=2r-P-2\) with \(F\le CWP\) gives \(P\ge (2r-2)/(CW+1)\). This is stronger than the proposed \(P\gg r/((Q+1)W)\). The subsequent long-corridor extraction still needs a separate proof: the global perimeter lower bound alone does not identify a long straight exterior run with the precise A104 endpoint/cap hypotheses.
 
 ## Finite regression
 
