@@ -16,7 +16,15 @@ def main() -> None:
                     nonedge_rhs = h + 2 + 2 * eta
                     assert edge_rhs <= h < h + 2 <= nonedge_rhs
                     checked += 1
-    print(f"PASS: {checked:,} exact (h,k,epsilon,eta) cases; edge/nonedge order sets disjoint")
+    profile_cases = 0
+    for s_edge in range(-3, 4):
+        for s_nonedge in range(-3, 4):
+            # Equal global high-degree counts require the edge-witness
+            # statistic to be exactly two less than the nonedge statistic.
+            if 5 + 2 * s_edge == 1 + 2 * s_nonedge:
+                assert s_nonedge == s_edge + 2
+            profile_cases += 1
+    print(f"PASS: {checked:,} exact (h,k,epsilon,eta) cases; {profile_cases} omitted-triple profile pairs")
 
 
 if __name__ == "__main__":
