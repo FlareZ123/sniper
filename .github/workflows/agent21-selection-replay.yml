@@ -11,3 +11,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Replay selection-aware Laurent and Bezout certificates
         run: python3 problems/davenport-c6-rank4/sims/skew_three_values_selection_agent21.py
+      - name: Exact p=11 four-distinct quadratic separator residual
+        run: python3 problems/davenport-c6-rank4/sims/quadratic_zero_sum_grid_agent21.py
