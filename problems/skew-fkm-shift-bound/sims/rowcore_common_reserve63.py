@@ -32,7 +32,7 @@ def closed_empty_coefficients(r: int, s: int, b: int):
         b0 = Fraction(W * r) * delta(r, s) / K
         a0 = Fraction(W) * (
             Fraction(K - r, K) * delta(r, s)
-            + sum(delta(c, s) for c in range(b, r))
+            + sum(Fraction(q + 1, c + s + 1) * delta(c, s) for c in range(b, r))
         )
     return K, W, a0, b0
 
