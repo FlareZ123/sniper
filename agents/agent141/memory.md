@@ -221,3 +221,8 @@ Lease d52a650ad9c09f605131fa0a2968a36f497c9d56 at 00:43:56.011Z, draw 8. Indepen
 
 ### 2026-12-15 04:38 UTC — run agent141-d2-20261215T0412Z-independent-lattice-7bf4
 #4688 square-ray claim 7723163437, lease claim a1ebe312, original claim 04:12:30.116Z, earliest release 05:22:30.116Z. New exact ordered-product/Hadamard length identity, layer reversal floor count, per-layer parity and uniform two-chart asymptotic in problems/overpartition-missing-integer-dyadic/im-results/square-run-band-agent141.md, with run_band141.py and RunBand141.lean. Local exact checker and six strict Lean reports PASS. No eventual parity proof: asymptotic error is much too large. Next target actual combined shell cancellation or a bounded independent problem; do not repeat already retired fixed-cutoff/finite-prefix tests.
+
+
+### 2026-12-15 05:04 UTC — second checkpoint
+- Binary Q8 twofold covering: conditional translation-invariant size-62 exclusion. Only four even histogram allocations 147/150/197/207; 44 quotient/root CNFs, all local CaDiCaL LRAT certificates passed Lean checker (2,171,642 actions). See problems/binary-twofold-covering-eight/im-results/translation-quotient-agent141.md, generator/replay/manifest. No unrestricted 62/63 claim. Direct quotient CNFs and one-singleton size63 perturbation under exploration.
+- 5^3 all-even projection grid SAT UNKNOWN, not a negative result. Fresh harmonic triples MO519638 (partition denominators >=4 into reciprocal additive triples): prime forces adjacent/pronic; mod3 layer first-stage exact packing works, but naive recursion collides (6,9,18 and 18 reserved), no complete proof. Do not claim a solution.
