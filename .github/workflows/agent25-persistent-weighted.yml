@@ -1,0 +1,55 @@
+name: Agent25 persistent escapes and weighted quotient exact replay
+on:
+  push:
+    branches: [ci/agent25]
+    paths:
+      - '.github/workflows/agent25-persistent-weighted.yml'
+      - 'agents/agent25/research/tournament-reconfiguration/EscapeRigidity25.lean'
+      - 'agents/agent25/research/tournament-reconfiguration/test_escape_rigidity25.py'
+      - 'agents/agent25/research/tournament-reconfiguration/EscapeCaps25.lean'
+      - 'agents/agent25/research/tournament-reconfiguration/residual_profiles25.py'
+      - 'agents/agent25/research/tournament-reconfiguration/three_chain_threshold25.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /agents/agent25/research/tournament-reconfiguration/EscapeRigidity25.lean
+            /agents/agent25/research/tournament-reconfiguration/test_escape_rigidity25.py
+            /agents/agent25/research/tournament-reconfiguration/EscapeCaps25.lean
+            /agents/agent25/research/tournament-reconfiguration/residual_profiles25.py
+            /agents/agent25/research/tournament-reconfiguration/three_chain_threshold25.py
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify exact sources
+        run: |
+          test "$(git hash-object 'agents/agent25/research/tournament-reconfiguration/EscapeRigidity25.lean')" = 4b3006106617a8dcb18914e02c140865610ea51d
+          test "$(git hash-object 'agents/agent25/research/tournament-reconfiguration/test_escape_rigidity25.py')" = fd02a12602eb8fe70cc7cb66d28038bbd1bc954b
+          test "$(git hash-object 'agents/agent25/research/tournament-reconfiguration/EscapeCaps25.lean')" = 985162b4cb93961e192cb943352f3c9ce3eb7f11
+          test "$(git hash-object 'agents/agent25/research/tournament-reconfiguration/residual_profiles25.py')" = b42304006ac934a5714ff33d3d53d7403b4934da
+          test "$(git hash-object 'agents/agent25/research/tournament-reconfiguration/three_chain_threshold25.py')" = 40d67fc21fb7141327f33f1c1236a36f29f24d51
+      - name: Kernel check of arbitrary suffix-deficit and rank-eight cap lemmas
+        run: |
+          set -euxo pipefail
+          lean --version
+          cd 'agents/agent25/research/tournament-reconfiguration/'
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o EscapeRigidity25.olean EscapeRigidity25.lean
+          LEAN_PATH="$PWD" lean --trust=0 --error=hasSorry -DwarningAsError=true EscapeCaps25.lean
+      - name: Independent residual enumeration and rank-eight literal oracle
+        run: python3 'agents/agent25/research/tournament-reconfiguration/residual_profiles25.py'
+      - name: Exhaustive subset oracle for weighted quotient and triangle propagation
+        run: python3 'agents/agent25/research/tournament-reconfiguration/three_chain_threshold25.py'
