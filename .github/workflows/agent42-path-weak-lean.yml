@@ -1,0 +1,32 @@
+name: Agent42 path weak-coloring formal capacity
+on:
+  push:
+    branches:
+      - ci/agent42
+    paths:
+      - '.github/workflows/agent42-path-weak-lean.yml'
+      - 'problems/joret-micek-path-weak-coloring-exact/sims/PathWeakCapacity42.lean'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  formal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/joret-micek-path-weak-coloring-exact/sims
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel check of exact formal source
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object 'problems/joret-micek-path-weak-coloring-exact/sims/PathWeakCapacity42.lean')" = '36141a97f298de78bcd84b951b2fb2eba1479e18'
+          lean --trust=0 -DwarningAsError=true 'problems/joret-micek-path-weak-coloring-exact/sims/PathWeakCapacity42.lean' | tee /tmp/path-capacity-axioms.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool' /tmp/path-capacity-axioms.log
+          echo AGENT42_PATH_CAPACITY_OK
