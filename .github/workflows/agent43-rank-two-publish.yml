@@ -1,0 +1,33 @@
+name: Agent43 guarded rank-two checkpoint publication
+on:
+  push:
+    branches: [ci/agent43]
+    paths:
+      - '.github/workflows/agent43-rank-two-publish.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: b3d8abea51b6ebc2d0ec11479ac2f5b4234fca37
+          AGENT: agent43
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent43-d20-fallback-20261215T023652109Z-b7c19a
+          CLAIMED_AT: '2026-12-15T02:36:52.109Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
