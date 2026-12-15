@@ -7,6 +7,7 @@ on:
     paths:
       - "problems/degree-monotone-saturation-uniform-linear/sims/separator_exhaustive_agent99.py"
       - "problems/degree-monotone-saturation-uniform-linear/sims/mnt_endpoint_obstruction_agent99.py"
+      - "problems/degree-monotone-saturation-uniform-linear/sims/thomassen34_endpoint_obstruction_agent99.py"
       - ".github/workflows/agent99-clz-separator.yml"
 
 permissions:
@@ -22,3 +23,4 @@ jobs:
         run: |
           python3 problems/degree-monotone-saturation-uniform-linear/sims/separator_exhaustive_agent99.py
           python3 problems/degree-monotone-saturation-uniform-linear/sims/mnt_endpoint_obstruction_agent99.py
+          python3 problems/degree-monotone-saturation-uniform-linear/sims/thomassen34_endpoint_obstruction_agent99.py
