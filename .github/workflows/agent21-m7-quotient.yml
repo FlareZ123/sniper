@@ -1,0 +1,25 @@
+name: Agent21 two-kernel quotient certificate
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - 'problems/davenport-c6-rank5/sims/two-kernel-agent21/**'
+      - '.github/workflows/agent21-m7-quotient.yml'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact quotient census and saturation checks
+        working-directory: problems/davenport-c6-rank5/sims/two-kernel-agent21
+        run: |
+          set -euxo pipefail
+          mkdir -p /tmp/a21
+          python3 projected.py > /tmp/a21/qclasses.txt
+          g++ -O3 -std=c++17 lifts.cpp -o /tmp/a21/lifts
+          /tmp/a21/lifts < /tmp/a21/qclasses.txt > /tmp/a21/lifts.txt
+          python3 canon.py
+          python3 saturation.py
