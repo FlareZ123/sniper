@@ -31,3 +31,5 @@ theorem BinTree.size_lt_pow_height (t : BinTree) : t.size < 2 ^ t.height := by
           Nat.succ (max l.height r.height) by omega, Nat.pow_succ]
       rw [hp]
       omega
+
+#print axioms BinTree.size_lt_pow_height
