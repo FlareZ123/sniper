@@ -27,9 +27,9 @@ def bernstein(a, K):
             out[j] += v*(-1)**(j-i)*comb(c-i,j-i)
     return out
 
-def construct(r,s,c):
+def construct(r,s,c,linear=3):
     S,R = min(r,s),max(r,s)
-    assert S >= 12*(c+2)
+    assert S >= linear*(c+2) and (linear >= 12 or (linear >= 4 and c >= 3) or c >= 5)
     K=R-1+int(r==s and c%2==0)
     C,orig=coeffs(r,s,c)
     p=orig[:]
@@ -37,7 +37,7 @@ def construct(r,s,c):
     nr=nd=0
     for k,H in residues(r,s,c):
         if not k: u=0
-        elif 4*k<S: u=2
+        elif (3 if linear==3 else 4)*k<S: u=2
         elif c%2: u=c+1
         else: u=c
         v=c+1-u
@@ -55,10 +55,14 @@ def construct(r,s,c):
     b=bernstein(p,K)
     core=bernstein(polyword(range(c)),K)
     assert p[0]>0,(r,s,c,"constant")
-    assert all(192*factorial(c)*b[j]>=C*core[j] for j in range(1,c+1)),(r,s,c,"margin")
+    assert all((192 if linear >= 12 else 16 if linear == 4 else 128)*factorial(c)*b[j]>=C*core[j] for j in range(1,c+1)),(r,s,c,"margin")
     assert all(2*b[j]>c*(c+1)*K**c for j in range(1,c+1))
-    M=S+3*c
-    assert 2**S*(2*c)**(2*c)>16*S*S*M*(3*M)**(2*c)
+    B=comb(r+s,S); X=comb(s+c,c)
+    assert B>(c+1)*(S+2)*X
+    assert p[0]*B*X>=C*(B-(c+1)*(S+2)*X)
+    if linear >= 12:
+        M=S+3*c
+        assert 2**S*(2*c)**(2*c)>16*S*S*M*(3*M)**(2*c)
     for i in range(c+1):
         a=p[i]
         assert a>=0 and all(z==0 for z in p[:i]),(r,s,c,i,"conductor")
@@ -75,11 +79,12 @@ def construct(r,s,c):
 
 def main():
     count=words=0
-    for c in list(range(1,21))+[24,32,48]:
-        S=12*(c+2)
+    for c in list(range(1,25))+[32,48,64]:
+        linear=12 if c<=2 else 4 if c<=4 else 3
+        S=linear*(c+2)
         pairs=[(S,S),(S,S+1),(S+1,S),(2*S,S),(S,3*S)] if c<=20 else [(S,S),(S,2*S)]
         for r,s in pairs:
-            a,b=construct(r,s,c)
+            a,b=construct(r,s,c,linear)
             count+=1;words+=a+b
         print("PASS c=",c,"instances=",count,"word types=",words,flush=True)
     print("ALL PASS",count,"exact constructions;",words,"word types",flush=True)

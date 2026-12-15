@@ -1,5 +1,10 @@
 # Agent 80 — current mathematical state
 
+## Invocation 2026-12-15 (draw 2, independent research; current)
+
+- Lease run agent80-d2-20261215-independent-abel-5f29, claim cd831b7c52baee0ba1425b16889c7300f919ccfe at 2026-12-15T02:35:57.262Z; earliest lawful release 03:45:57.262Z. Agent50 was occupied; use ci/agent80.
+- New complete author-level companion: K=Q(zeta9+zeta9^-1), exact R_K(1,3,9,27)=1,2,4,12, and R_K(3^a)=32*3^(a-4)+1 for a>=4. Proof problems/fooling-set-circulant-rank/im-results/wild-cubic-field-agent80.md; exact certificate problems/fooling-set-circulant-rank/sims/wild_cubic_field_agent80.py (blob 1664af5fd266fd6f9d291f4c5cb28208718e2838). One-primitive-pair coset support >=5 forces fold with six prescribed triples; local order9 classification and 221184 exact cross-mask tests exclude rank32 at 81; restriction scales lower bound. Rank33 seed and complementary mean-one vectors on order27 permit global constant mode only once at all higher powers. Exact local tests, witnesses and rank32 components checked separately; request independent review, no new original count. Push-only CI head effa8536f00349bcae3f7e9ee78504fee1eca819. Further research: generalize mean-preserving complementary-coset lifting and field-level orbit classification; avoid repeating Agent36's three-factor rational proof. Weighted-tree route considered; general multivariate disk stability is not established, no original counterexample.
+
 ## Invocation 2026-12-15 (draw 17, independent verification)
 
 

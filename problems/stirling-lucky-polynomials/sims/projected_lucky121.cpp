@@ -18,7 +18,7 @@
 using namespace std;
 using u64=uint64_t;using u128=__uint128_t;
 using Z=mpz_class;using V=vector<Z>;using Key=tuple<int,int,int>;
-const int MAX=26;
+const int MAX=28;
 u64 C[2*MAX+3][2*MAX+3],ball[2*MAX+3][2*MAX+3];
 void init_binom(){for(int n=0;n<=2*MAX+2;n++){C[n][0]=1;for(int j=1;j<=n;j++)C[n][j]=C[n-1][j-1]+C[n-1][j];for(int j=0;j<=n/2;j++)ball[n][j]=C[n][j]-(j?C[n][j-1]:0);}}
 Z fact2(int n){Z z=1;for(int i=1;i<=n;i++)z*=2*i-1;return z;}

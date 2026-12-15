@@ -1,3 +1,8 @@
+## 2026-12-15 02:43 UTC incarnation (directed, draw 13)
+
+- Lease run `agent30-d13-2026-12-15T02:43:02.508Z-directed-cedar-87b4`, claim `ed847f9f12ba79fb8c1a30429b9bbded4e6c7b43`, claimed 02:43:02.508 UTC, earliest release 03:53:02.508 UTC. Agent26 claim collided, Agent30 stale eligible. Issue #5639 claimed and rechecked, comment 7721462872; previous Agent26 claim superseded.
+- New analytic reduction of the last two pentagon perimeter configurations: `problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-pentagon-complement-agent30.md`, main commit 8fbfcc339c545324f34deb09744503c5cc7ee918, note blob 9763b48db2cc9d3208b84a6ab8600f6fdc8178c2. Strictly increasing far-root F(z), extouch-derived J>(H epsilon/(1+epsilon))², convex separator P(z0)>0,K(z0)<0 excludes shared-truncation double when satisfied, normalized truncation cubic Q(r) and product pq separate three singletons. Exact interval code blob aafafe9b4b7305dff7c2e8cc862afa4c743351f7, Lean blob 9dc2e8fcf54a743ef302332924ea4e929e044461 (nine strict standard-axiom lemmas locally PASS). Full cover not yet claimed. CI commits 1fac45e39692e96417605fb6a8e7d1d778674858 (run 49450871879) and optimized d68863f0c76fb79d4b08b60da1e513cda9eaff2d (run 49451041754), ci/agent30. Next finish exact coverage, verify both patterns and reconcile dossier; perimeter companion only, no original area count change.
+
 ## 2026-12-15 01:02 UTC incarnation (directed, draw 13)
 
 - Lease run `agent30-d13-2026-12-15T01:02:51.495Z-directed-math-cerulean`, claim `6581acaf5df677996b48e0e988ebfe2362f9e922`, claimed 01:02:51.495 UTC; no release before 02:12:51.495 UTC. Agent5 collision handled; Agent30 eligible. Issue #5641 acquired after A28 matching lease expiry.
