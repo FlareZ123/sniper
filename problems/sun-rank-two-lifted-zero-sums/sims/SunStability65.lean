@@ -79,6 +79,26 @@ theorem expanded_interior (b x : Int) (hb : 0 < b ∧ b ≤ 6) (hx : x ≤ b-1) 
 theorem triple_budget (p : Nat) (hp : 100000 ≤ p) : 2*(p/80+p/28)+1 ≤ p/10 := by omega
 theorem seed_bound (p : Nat) (hp : 100000 ≤ p) : p ≤ 81*(p/80) ∧ p ≤ 29*(p/28) := by omega
 theorem half_remaining (p : Nat) (hp : 100000 ≤ p) : 18*p ≤ 10*((4*p-4-6*(p/80))/2-2*(p/28)) := by omega
+-- Exact integer checks for the rich-line heavy-type extraction (L=10^4).
+def lineL : Nat := 10000
+def poolHeight (p : Nat) : Nat := p/(8*lineL^2)
+def poolMass (p : Nat) : Nat := p/lineL-2
+theorem pool_mass_lower (p : Nat) (hp : 16*lineL^2 ≤ p) : 3*p/(4*lineL) ≤ poolMass p := by
+  dsimp [poolMass, lineL] at *
+  omega
+theorem pool_height_lower (p : Nat) (hp : 16*lineL^2 ≤ p) : p/(16*lineL^2) ≤ poolHeight p := by
+  dsimp [poolHeight, lineL] at *
+  omega
+theorem pool_length_budget (p : Nat) (hp : 100000 ≤ p) : poolMass p/2+1 ≤ p/10 := by
+  dsimp [poolMass, lineL] at *
+  omega
+theorem pool_excludes_single_type (p : Nat) (hp : 16*lineL^2 ≤ p) : poolHeight p ≤ poolMass p := by
+  dsimp [poolHeight, poolMass, lineL] at *
+  omega
+theorem pool_cauchy_margin (p : Nat) (hp : 16*lineL^2 ≤ p) :
+    9*p/8-p/(32*lineL^2) > p-1 := by
+  dsimp [lineL] at *
+  omega
 theorem growth_factor : 8^9 > 81^2*3^9 ∧ 4500 > 9*17*29 := by decide
 
 def betaInv : Nat := 1600000000
