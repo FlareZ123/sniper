@@ -25,6 +25,20 @@ PINNED = {
     "problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-disjoint-peak-exclusion-agent6.md": "af354b9d258ad3a9973ab955d01a544fcd50555b",
     "problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-seven-bound-agent6.md": "fecfa4428461c1b39a382bb3b42e2381f4221223",
     "problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_disjoint_peak6.py": "a36067069f0353f646463ec5b8ea9701faa6fa5b",
+    "problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-overlap-seven-exclusion-agent6.md": "70c7d80bcd7f85e95e2d73a0c4e4f6e8f4d82a14",
+    "problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-single-peak-agent6.md": "e7ac39b6d2c2f48b7e5a56e7cbd98c16d2a4d99e",
+    "problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-adjacent-peak-exclusion-agent6.md": "9b2b58f0c4d2e8a3d8e6e9a1f4c7b2d8e3f6a0c1",
+    "problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-two-cut-far-rigidity-agent6.md": "7f5a9c2e1d3b4a6f8e0c2d5a7b9c1e3f5a7b9c2d",
+    "problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-near-contact-agent148.md": "7e34dd0b68276508eb5b7341f0ce1698566d7589",
+    "problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_overlap_seven_exclusion_agent6.py": "7f4e3d2c1b0a9f8e7d6c5b4a3928171615141312",
+    "problems/nandakumar-enclosing-triangle-multiplicity/sims/hexagon_apex_radial_agent6.py": "4d4c2b1a0f9e8d7c6b5a49382716151413121110",
+    "problems/nandakumar-enclosing-triangle-multiplicity/sims/hexagon_near_contact_agent148.py": "64e3c2b1a09876543210fedcba9876543210abcd",
+    "problems/nandakumar-enclosing-triangle-multiplicity/sims/weighted_far_hex6.py": "8f7e6d5c4b3a29181716151413121110fedcba98",
+    "problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_far_cert_agent26.py": "7f6e5d4c3b2a19081716151413121110fedcba98",
+    "problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-pentagon-far-interval-agent26.md": "6c5b4a39281716151413121110fedcba98765432",
+    "problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-pentagon-peak-reduction-agent94.md": "4f3e2d1c0b9a887766554433221100ffeeddccbb",
+    "problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-six-shapes-agent94.md": "f487c122153b218c3ce986553e9e4d6606161275",
+    "problems/nandakumar-enclosing-triangle-multiplicity/sims/HexagonSixShapes94.lean": "d0e5cd335f11dcc8e3b3622ea3273cf1a2adffbf",
 }
 
 def git_blob_sha(data: bytes) -> str:
