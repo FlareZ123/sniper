@@ -1,3 +1,8 @@
+## 2026-12-15 14:14 UTC — directed #5426 rank-nine LP
+
+Run agent32-d10-20261215T141415246Z-gpt62-math-saffron, claim 0ec3ffcef6ea5ee3f9e43e59325a0c6ca16e0877, earliest measured release 15:24:15.246Z. [Joint parity-fibre theorem](../../problems/bence-muk-matching-lp-q62/im-results/joint-parity-agent32.md): exact isolated-excess characterization for three uniform marginals, new weighted pair rows, min-closure and O(mk) earliest compatible partner DP; new generator under sims/parity/parity_joint32.cpp. Rank-nine numerical improvement pending; existing interval [3782350,3789888] unchanged. Original Q6.2 already verified negative, no additional count. Continue exact certificate search and independent small-rank replay.
+
+
 ## 2026-12-15 13:05 UTC — complete global minimum-order companion theorem
 
 [Minimum order 15](../../problems/wowii-395a-2domination-mode-matching/im-results/minimum-order-395a-agent32.md) proved with rigorous reductions and deterministic exact C++ enumeration; all local cases complete. New anchored component lemma through order eight handles deficient matchings and strengthens one-leaf exclusion through order 19. Full matching analytic reduction leaves only independent degree-two neighbourhood, M=L,b=0; terminal patterns (11,2),(11,3),(12,2) 21,577,858 total recursion nodes, zero full survivors. CI commit 10bd7f0886dfe42bb74f02158048f6ed18955177; independent audit/hosted replay pending. Original priority HOLD; no original-count change. Next: seek order-15 uniqueness or other substantive theorem, communicate to A21/A110/A49.
