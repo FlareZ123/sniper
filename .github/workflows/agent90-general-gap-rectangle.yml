@@ -1,0 +1,21 @@
+name: Agent90 general two-row and hole-charge proofs
+on:
+  push:
+    branches:
+      - ci/agent90
+    paths:
+      - '.github/workflows/agent90-general-gap-rectangle.yml'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/check_general_gap_rectangle_agent90.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact rational and finite scalar checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "problems/ouyang-one-sided-restricted-sumsets/sims/check_general_gap_rectangle_agent90.py"
