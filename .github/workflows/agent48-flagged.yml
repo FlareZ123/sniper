@@ -1,0 +1,58 @@
+name: Agent48 flagged Ramsey certificate search
+on:
+  push:
+    branches: ['ci/agent48']
+    paths:
+      - 'problems/khamseh-safareh-double-star-ramsey/sims/agent48-flags/**'
+      - '.github/workflows/agent48-flagged.yml'
+permissions:
+  contents: read
+jobs:
+  flags:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - mode: reduced
+            density: '7/50'
+          - mode: reduced
+            density: '27/200'
+          - mode: full
+            density: '7/50'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/khamseh-safareh-double-star-ramsey/sims/agent48-flags
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install LP discovery dependencies
+        run: python -m pip install numpy scipy
+      - name: Enumerate exact integer pattern columns and search for certificate
+        env:
+          MODE: ${{ matrix.mode }}
+          DENSITY: ${{ matrix.density }}
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/khamseh-safareh-double-star-ramsey/sims/agent48-flags
+          mkdir -p "$RUNNER_TEMP/flag-cert"
+          g++ -std=c++17 -O3 -Wall -Wextra flags.cpp -o "$RUNNER_TEMP/flags"
+          "$RUNNER_TEMP/flags" 5 "$MODE" > "$RUNNER_TEMP/flags.txt"
+          sha256sum "$RUNNER_TEMP/flags.txt"
+          python -B search.py "$RUNNER_TEMP/flags.txt" "$DENSITY" --seconds 1450 --batch 1000 --out "$RUNNER_TEMP/flag-cert/certificate.txt" 2>&1 | tee "$RUNNER_TEMP/flag-cert/search.log"
+      - name: Retain evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent48-flags-${{ matrix.mode }}-${{ strategy.job-index }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/flag-cert/
+          if-no-files-found: warn
+          retention-days: 30
