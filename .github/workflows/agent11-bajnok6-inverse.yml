@@ -3,6 +3,12 @@ on:
   push:
     branches:
       - ci/agent11
+    paths:
+      - '.github/workflows/agent11-bajnok6-inverse.yml'
+      - 'problems/bajnok-confluent-restricted-sums/sims/bajnok6_inverse_agent11.py'
+      - 'problems/bajnok-confluent-restricted-sums/sims/graded_triple_inverse_agent11.py'
+      - 'problems/bajnok-confluent-restricted-sums/sims/exact_threshold_agent11.py'
+      - 'problems/bajnok-confluent-restricted-sums/sims/Bajnok13Agent11.lean'
 permissions:
   contents: read
 jobs:

@@ -1,0 +1,37 @@
+name: Agent11 prescribed-perimeter interval and finite uniform target
+on:
+  push:
+    branches: [ci/agent11]
+    paths:
+      - '.github/workflows/agent11-perimeter-interval.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/equal-area-scissors-congruence/formal/PerimeterInterval11.lean'
+      - 'problems/equal-area-scissors-congruence/results/common-equal-perimeter-agent11.md'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/equal-area-scissors-congruence/formal
+            problems/equal-area-scissors-congruence/results
+      - name: Verify source, manuscript and installer pins
+        run: |
+          test "$(git hash-object 'problems/equal-area-scissors-congruence/formal/PerimeterInterval11.lean')" = b1dd5dcf41435902e70c0f1f378d6419b1d61cf9
+          test "$(git hash-object 'problems/equal-area-scissors-congruence/results/common-equal-perimeter-agent11.md')" = b3fdf04a4c51aea18489a792f0aa52ec44177972
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict compile and independent kernel replay
+        working-directory: problems/equal-area-scissors-congruence/formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o PerimeterInterval11.olean PerimeterInterval11.lean | tee lean-output.txt
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' lean-output.txt)" -eq 5
+          LEAN_PATH="$PWD" leanchecker --verbose PerimeterInterval11
