@@ -4,11 +4,11 @@
 
 ## 1. Statement
 
-Let G be a finite connected subcubic multigraph; loops count twice in degree. For a spanning tree T, its cotree is the spanning subgraph consisting of the edges outside T; cotree components are classified by their number of edges. A component is **heavy** when it has at least three edges. A connected graph is upper-embeddable precisely when it has a spanning tree with at most one odd cotree component. If its cycle rank β is even, upper embeddability means zero odd components; if β is odd, it means exactly one.
+Let G be any finite connected subcubic multigraph; loops count twice in degree. For a spanning tree T, its cotree is the spanning subgraph consisting of the edges outside T; cotree components are classified by their number of edges. A component is **heavy** when it has at least three edges. A connected graph is upper-embeddable precisely when it has a spanning tree with at most one odd cotree component. If its cycle rank β is even, upper embeddability means zero odd components; if β is odd, it means exactly one. No upper-embeddability assumption is imposed on G itself.
 
 Call an edge uv a *removable cubic edge* if it is simple, non-bridge, both endpoints have degree three, and G - {u,v} is nonempty, connected, and upper-embeddable. Say that G is *subcubically ample* if it has such an edge.
 
-**Theorem.** Suppose G is upper-embeddable and subcubic, with cycle rank β. Then G is subcubically ample if and only if it has a spanning tree whose cotree has exactly
+**Theorem.** For any connected subcubic multigraph G of cycle rank β, G has a removable cubic edge if and only if it has a spanning tree whose cotree has exactly
 
 \[
 2-(\beta\bmod 2)
@@ -16,7 +16,7 @@ Call an edge uv a *removable cubic edge* if it is simple, non-bridge, both endpo
 
 odd components, at least one of which is a heavy odd component.
 
-Thus for even β (the one-face case) the criterion is exactly two odd components, one heavy; for odd β (the two-face case) it is exactly one heavy odd component. The original cubic one-face characterization is the even-β special case. The condition that the deleted pair has degree three is part of the definition; other vertices may have degree one or two.
+Thus for even β the criterion is exactly two odd components, one heavy; for odd β it is exactly one heavy odd component. In the odd-β case the criterion itself implies that G is upper-embeddable; in the even-β case G need not be upper-embeddable. The original cubic one-face characterization is the even-β special case, and the cubic two-face criterion is the odd-β special case. The condition that the deleted pair has degree three is part of the definition; other vertices may have degree one or two.
 
 ## 2. Proof
 
@@ -55,4 +55,4 @@ The original source problem is Remark 9.1 of Nedela–Seifrtová–Škoviera, *D
 ## 4. Formal and computational evidence
 
 - sims/SubcubicAmple152.lean formalizes the local degree/leaf implication and exact parity/count transitions for attachment, deletion, and the three Type-I-to-Type-II exchange cases. It kernel-checks with Lean 4.36.0-rc2 under --trust=0 --error=hasSorry -DwarningAsError=true. It does not purport to formalize graph connectivity, Jungerman–Xuong, or the full graph theorem.
-- sims/verify_subcubic_ample152.py independently enumerates every connected simple subcubic graph through order six and every connected upper-embeddable subcubic multigraph (including loops and parallel edges, loops counted twice in degree) through order five. It independently enumerates spanning trees and cotree component sizes, then compares existence of a removable cubic edge with the unified single-alternative criterion. Exact run: 7,965 simple graphs and 1,908 multigraphs checked; 1,091 of the simple examples are subcubically ample; no mismatch. These finite checks are regressions, not proof premises.
+- sims/verify_subcubic_ample152.py independently enumerates every connected simple subcubic graph through order six and every connected subcubic multigraph (including loops and parallel edges, loops counted twice in degree) through order five, without filtering G for upper embeddability. It independently enumerates spanning trees and cotree component sizes, then compares existence of a removable cubic edge with the unified single-alternative criterion. Exact run: 8,055 simple graphs and 3,650 multigraphs checked; 1,091 of the simple examples are subcubically ample; no mismatch. These finite checks are regressions, not proof premises.
