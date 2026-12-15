@@ -2,6 +2,7 @@
 from fractions import Fraction as F
 import random
 from audit_two_port_transport_agent43 import inverse, grounded_laplacian, lap_inv, connected
+from cap21_profiles109 import Complement
 
 def hh_graph(degrees,rng):
     n=len(degrees);rem=list(degrees);edges=[]
@@ -58,6 +59,24 @@ def trial(rng,K,k):
     for u in vs:
         for v in vs:G[u][v]=G0[ix[u]][ix[v]]
     GA=lap_inv(ma+1,A,root);GB=lap_inv(mb,eb,0)
+    # Independently validate the profile proof's Complement energy/edge upper bounds.
+    HA=lap_inv(ma,ea,0);HB=lap_inv(mb,eb,0)
+    CA=Complement(ma,tuple(ba[i]+flags[i] for i in range(ma)))
+    CB=Complement(mb,tuple(2+x for x in bb))
+    def exact_energy(G,x):
+        return sum((x[i]*G[i][j]*x[j] for i in range(len(x)) for j in range(len(x))),F(0))
+    for m,comp,Glocal in ((ma,CA,HA),(mb,CB,HB)):
+        for _ in range(2):
+            x=[F(rng.randrange(-2,3)) for _ in range(m-1)]
+            x.append(-sum(x))
+            if comp.energy(x)<exact_energy(Glocal,x):
+                return ("COMPLEMENT_ENERGY",K,k,m,x,comp.energy(x),exact_energy(Glocal,x))
+    for u,v in ea:
+        actual=HA[u][u]+HA[v][v]-2*HA[u][v]
+        if CA.edge(u,v)<actual:return ("COMPLEMENT_EDGE_A",K,k,(u,v),actual,CA.edge(u,v))
+    for u,v in eb:
+        actual=HB[u][u]+HB[v][v]-2*HB[u][v]
+        if CB.edge(u,v)<actual:return ("COMPLEMENT_EDGE_B",K,k,(u,v),actual,CB.edge(u,v))
     bA=ba+[b0]
     def local_energy(G,b,port):
         xi=[F(i==port)-F(x,K) for i,x in enumerate(b)]
