@@ -87,3 +87,20 @@ The exceptional event contributes o(n^{-1/2}) by D=O_k(1). On a unique short loo
 absorbing cycle multiplicities in C_k. Consequently the limsup as n->infinity of |sqrt(n) E D-lambda_k sum_{3<=ell<=L}delta_ell| is at most C_k(L^2 2^{-L}+sum_{ell>L}ell^2 2^{-ell}). Let L tend to infinity afterwards. This proves c_k=lambda_k S, completing the proof.
 
 Standard kernel/forest enumeration is established combinatorics; the new ingredient here is its use with the quantitative NBC deficit to extract this observable's first correction. Specific literature priority not settled. No fully formalized Lean proof is claimed. Fixed k only; growing sublinear excess and finite positive limiting excess density require further work. No original-solution count increment.
+
+
+## Explicit recurrence for the constants without enumerating multigraph isomorphism classes
+
+Let v=2k-2. Take three distinguishable stubs at each of v labeled vertices. Write T_v=(3v-1)!! for all pairings and C_v for pairings inducing a connected graph, with T_0=1. Each kernel has v!(3!)^v/gamma(K) such pairings by orbit-stabilizer, so the inverse-automorphism weighted mean loop count equals the connected-pairing mean. All components have even order by degree sum. Splitting off the component of vertex 1 gives the exact recurrence
+\[
+ C_v=T_v-\sum_{\substack{2\le j<v\\j\ {\rm even}}}
+       \binom{v-1}{j-1} C_j T_{v-j},\qquad C_2=15.
+\]
+At v=2, all pairings are connected, 6 give the triple edge and 9 give the two-loop kernel joined by one edge, so the mean loop count is 6/5.
+
+For v>=4 fix a particular pair of stubs at vertex 1. Count connected pairings containing this loop. Its free stub joins some other vertex w. Choose w (v-1 choices) and its connecting stub (3 choices). Delete these two vertices and suppress the resulting degree-two vertex w by pairing the former external partners of its other two stubs. The two remaining stubs of w cannot have been paired to each other, since that would make the two deleted vertices an isolated component, impossible for connected v>=4. Suppression produces a connected cubic pairing on v-2 vertices (a loop may result). Conversely choose such a pairing, choose any of its 3(v-2)/2 edges, and assign the two distinguished endpoints of that edge in either of two orders to the remaining stubs of w. This is a bijection. Thus there are 9(v-1)(v-2) C_{v-2} connected pairings containing the fixed loop. Since there are 3v possible pairs of stubs at the same vertex, linearity gives
+\[
+ \mathbb E[\#\text{loops}\mid\text{connected}]
+ =\frac{27v(v-1)(v-2)C_{v-2}}{C_v}\quad(v\ge4).
+\]
+In particular C_4=11!!-3(15)^2=9720, and the mean loop count at v=4 is exactly 1. The theorem's coefficient specializes to c_2=(6/5)I_2 S and c_3=5I_5 S/I_6. This recurrence computes every c_k by finite integer arithmetic and the elementary Gaussian moments, without kernel isomorphism testing.
