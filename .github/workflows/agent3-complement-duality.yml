@@ -1,0 +1,29 @@
+name: Agent 3 complement-duality regression
+
+on:
+  push:
+    branches:
+      - ci/agent3
+    paths:
+      - 'problems/finite-induced-saturation-flip/im-results/complement-cycle-regular-family-agent3.md'
+      - 'problems/finite-induced-saturation-flip/sims/ComplementInducedSaturation3.lean'
+      - 'problems/finite-induced-saturation-flip/sims/test_complement_saturation.py'
+      - '.github/workflows/agent3-complement-duality.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean toolchain
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check complement and saturation duality
+        run: lean problems/finite-induced-saturation-flip/sims/ComplementInducedSaturation3.lean
+      - name: Exhaustively test complement duality on small graphs
+        run: python3 problems/finite-induced-saturation-flip/sims/test_complement_saturation.py
