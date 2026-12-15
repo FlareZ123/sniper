@@ -1,0 +1,76 @@
+name: Agent 77 independent Li composition log-concavity review
+
+on:
+  push:
+    branches: [ci/agent77]
+    paths:
+      - '.github/workflows/agent77-li-composition-review.yml'
+      - 'problems/li-fixed-length-composition-mode/sims/verify_cap_transfer77.py'
+      - 'problems/li-fixed-length-composition-mode/sims/CapTransfer77.lean'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout review tests at the triggering commit
+        uses: actions/checkout@v4
+        with:
+          ref: \${{ github.sha }}
+          path: review
+          persist-credentials: false
+          sparse-checkout: |
+            problems/li-fixed-length-composition-mode/sims/verify_cap_transfer77.py
+            problems/li-fixed-length-composition-mode/sims/CapTransfer77.lean
+          sparse-checkout-cone-mode: false
+
+      - name: Checkout exact proof revision under review
+        uses: actions/checkout@v4
+        with:
+          ref: 6827e118fe2a6fe4f9dd0c5fb0ad6345c71821fb
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            problems/li-fixed-length-composition-mode/results/universal-logconcavity-agent17.md
+          sparse-checkout-cone-mode: false
+
+      - name: Checkout pinned Lean setup action
+        uses: actions/checkout@v4
+        with:
+          ref: 73b4bb71e745cc160d5e1bed940eda0061103433
+          path: control
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Confirm exact reviewed source pin
+        env:
+          REVIEWED_REVISION: 6827e118fe2a6fe4f9dd0c5fb0ad6345c71821fb
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = "$REVIEWED_REVISION"
+          test -s source/problems/li-fixed-length-composition-mode/results/universal-logconcavity-agent17.md
+          grep -q "$REVIEWED_REVISION" review/problems/li-fixed-length-composition-mode/sims/verify_cap_transfer77.py
+
+      - name: Run independent exact combinatorial checks
+        run: python3 -B review/problems/li-fixed-length-composition-mode/sims/verify_cap_transfer77.py
+
+      - uses: ./control/.github/actions/setup-pinned-lean
+
+      - name: Elaborate arithmetic lemmas and replay with Lean kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd review/problems/li-fixed-length-composition-mode/sims
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o CapTransfer77.olean CapTransfer77.lean
+          LEAN_PATH="$PWD" leanchecker --verbose CapTransfer77
