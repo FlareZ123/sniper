@@ -92,14 +92,17 @@ def chunk(rows):
         if k=='residual':out.append(row)
     return c,out,large,small
 
-def main(path,workers):
+def init_worker(primes):
     global PRIMES
+    PRIMES=primes
+
+def main(path,workers):
     rows=[tuple(map(int,l.split())) for l in open(path) if l.strip()]
     assert len(rows)==len(set(rows))
-    PRIMES=prime_table(max((r[0]+r[3] for r in rows),default=2)+1)
+    primes=prime_table(max((r[0]+r[3] for r in rows),default=2)+1)
     chunks=[rows[i:i+1000] for i in range(0,len(rows),1000)]
     allc=Counter();res=[];large=Counter();small=Counter()
-    with Pool(workers) as pool:
+    with Pool(workers,initializer=init_worker,initargs=(primes,)) as pool:
         for c,out,l,s in pool.imap_unordered(chunk,chunks):allc.update(c);res.extend(out);large.update(l);small.update(s)
     print('counts:',sorted(allc.items()));print('large:',sorted(large.items()));print('small/lower-density:',sorted(small.items()));print('residual:',sorted(res));return res
 if __name__=='__main__':
