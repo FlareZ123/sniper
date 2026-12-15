@@ -21,7 +21,7 @@ theorem septic_pairwise_coprime_frontier (g sigma overlap external : Int)
 -- freeness of four B_i implies at least one of their vanishing orders is 0.
 -- The six pairwise minima are then bounded by the sum of all four orders.
 theorem six_pairwise_minima_le_sum (a b c d : Nat)
-    (hzero : a = 0 \\or b = 0 \\or c = 0 \\or d = 0) :
+    (hzero : a = 0 \∨ b = 0 \∨ c = 0 \∨ d = 0) :
     min a b + min a c + min a d + min b c + min b d + min c d
       <= a + b + c + d := by
   rcases hzero with ha | hb | hc | hd
