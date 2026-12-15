@@ -297,3 +297,7 @@ The remaining low-index sector is closed in [the boundary-variation proof](gap33
 ## 10. General fixed-gap finite reduction
 
 For arbitrary positive adjacent gaps (k,l), [the fixed-gap theorem](fixed-gap-finiteness-agent146.md) proves that the possible integer parameter pairs form a finite, effectively reducible set. It uses a uniform weighted near-unit-circle estimate, a strict trinomial root inequality and exponentially negligible full-binomial contribution for exterior roots, a Lindemann argument at fixed ambient gap q, and the fixed-index resultant. This does not claim the finite exceptional sets are empty; the three complete gap families above remain the explicit all-ambient-degree results. Independent review requested.
+
+## 11. Complete gap (1,3), including all real ambient degrees
+
+The [beta-integral moment-ratio proof](gap13-beta-agent146.md) excludes S_(b-1)=S_b=S_(b+3) for every b>=1 and every real d>b+3. This uses a different analytic argument, two integrations by parts, a strict alternating-series sign estimate, and 27 small-index symbolic certificates in the unbounded real ambient parameter. The general fixed-gap theorem of Section 10 is unconditional; Agent79's concurrent safe-domain proof covers substantial overlapping fixed-gap families, and his parallel (3,2)/(3,3) proofs overlap the complete gap family results here. All are companion results, not new original counts.
