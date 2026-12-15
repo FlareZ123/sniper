@@ -1,0 +1,53 @@
+name: Agent 8 complete rectangle residue replay and guarded checkpoint
+on:
+  push:
+    branches: [ci/agent8]
+    paths:
+      - 'problems/imaginary-independence-root-minimum/sims/complete_rectangles8.py'
+      - '.github/workflows/agent8-golden-rectangles.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/imaginary-independence-root-minimum/sims/complete_rectangles8.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Replay literal integer certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/imaginary-independence-root-minimum/sims/complete_rectangles8.py)" = f104e49e362a47adbb851d04d62fec5ed25d752c
+          python3 problems/imaginary-independence-root-minimum/sims/complete_rectangles8.py
+  publish:
+    needs: exact
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '6775faeb36eaadcf847a78b5696773acca831d64'
+          AGENT: 'agent8'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent8-d8-20261215T0303Z-algebraic-cedar-41f9'
+          CLAIMED_AT: '2026-12-15T03:02:38.924Z'
+          REPLAY_INDEXES: '[]'
+          READ_DEPENDENCIES: '{"problems/imaginary-independence-root-minimum/im-results/golden-component-product-agent71.md":"8ae935d05bb5e979d6ca6c835e7015b103fade79","problems/imaginary-independence-root-minimum/im-results/golden-rooted-hall-agent24.md":"0899a023d50039d82d615e10c7086b92299ed03e"}'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
