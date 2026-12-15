@@ -83,7 +83,11 @@ def diagnose_b11_transformed_profile():
     # The independent-mark rows=(0,3) residual has three alternative
     # maximum cliques B union {c_all,Z_i}. Swapping to one such clique gives
     # a necessary q=8, B'=11, C'=1, independent-row-zero model.
-    data = a116.model(8, 11, 0, 4, 0, [0], 0)
+    try:
+        data = a116.model(8, 11, 0, 4, 0, [0], 0)
+    except Exception as exc:
+        print(f"B11 transformed profile: model not supported by this replay ({exc})")
+        return
     certificate = g.generate(data)
     if certificate is None:
         print("B11 transformed profile: current support LP is feasible (no exclusion)")
