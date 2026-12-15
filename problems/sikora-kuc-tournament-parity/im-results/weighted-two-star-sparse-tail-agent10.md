@@ -135,7 +135,7 @@ For any fixed \(t>0\), use \(x^\ell/\ell!\le e^{-t\ell}e^{xe^t}\), then sum over
 \sqrt2\left(\frac{e k C(t)}{2s}\right)^{2s}e^{-t\ell},
 \tag{7}
 \]
-where \(C(t)=e^{SL e^{SD e^t}}-1<\infty\). Since \(\ell\ge(a-\eta)k\), choose \(t=1\) and then \(\eta>0\) sufficiently small; the right side is \(e^{-c k}\), uniformly over \(1\le s<\eta k\). Thus the two-star tail does not require a per-core occupancy cutoff.
+where \(C(t)=e^{SL e^{SD e^t}}-1<\infty\). Since \(\ell\ge(a-\eta)k\), choose \(t=1\) and then \(\eta>0\) sufficiently small; the right side is \(e^{-c k}\), uniformly over \(1\le s<\eta k\). Summing over the at most \(k\) possible values of \(s\) only changes the constant in the exponential. Thus the two-star tail does not require a per-core occupancy cutoff.
 
 For the active-active core graph, a maximal matching of size \(s<\eta k\) has at most \(2s\) endpoint cores, and all but \(2s\) bad cores supply distinct candidate-label leaves in the union of the endpoint neighborhoods. Here \(\ell\ge(a-2\eta)k\). The same calculation, with \(\ell\ge(a-2\eta)k\), proves an exponential cover tail without an occupancy cutoff.
 
