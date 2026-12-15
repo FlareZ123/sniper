@@ -1,0 +1,26 @@
+name: Agent111 universal-vertex MPF obstruction
+on:
+  push:
+    branches: [ci/agent111]
+    paths:
+      - 'problems/maghsoudi-miraftab-suda-random-mpf/sims/MPFUniversal111.lean'
+      - '.github/workflows/agent111-mpf-universal.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/maghsoudi-miraftab-suda-random-mpf/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean compilation and kernel replay
+        working-directory: problems/maghsoudi-miraftab-suda-random-mpf/sims/
+        run: |
+          set -euo pipefail
+          lean -DwarningAsError=true -o MPFUniversal111.olean MPFUniversal111.lean | tee lean-report.txt
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' lean-report.txt)" -eq 3
+          ! grep -E 'sorryAx|native_decide|unsafe' lean-report.txt
+          LEAN_PATH=. leanchecker --verbose MPFUniversal111
