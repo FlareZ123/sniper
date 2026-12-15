@@ -42,3 +42,9 @@ theorem order12_maximum_deletion_sum : 8 * 345 = 12 * 230 := by decide
 theorem order13_boundary_low_row_residual : 8 * 339 - 2 * 230 = 2252 := by decide
 
 theorem order13_boundary_low_rows_total : 11 * 2252 = 2 * 12386 := by decide
+
+
+theorem order13_many_high_11_cut_arithmetic :
+    11 * 230 + 67 * 226 < 36 * 491 ∧
+    25 * 230 + 53 * 225 < 36 * 491 := by
+  decide
