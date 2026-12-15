@@ -1,0 +1,58 @@
+name: Agent140 exact odd six and seven edge root counts
+run-name: Agent140 odd d6 d7 proof checks ${{ github.sha }}
+on:
+  push:
+    branches: [ci/agent140]
+    paths:
+      - '.github/workflows/agent140-odd-d67.yml'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/odd_d67_edge140.cpp'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/odd_d67_finite140.cpp'
+permissions:
+  contents: read
+jobs:
+  rising-edge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {d: 6, lo: 2, hi: 15}
+          - {d: 6, lo: 16, hi: 35}
+          - {d: 6, lo: 36, hi: 56}
+          - {d: 7, lo: 2, hi: 21}
+          - {d: 7, lo: 22, hi: 42}
+          - {d: 7, lo: 43, hi: 57}
+          - {d: 7, lo: 58, hi: 72}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/nested-binomial-hypergraph-log-concavity/sims/odd_d67_edge140.cpp
+          sparse-checkout-cone-mode: false
+      - run: |
+          cd problems/nested-binomial-hypergraph-log-concavity/sims/
+          g++ -O3 -std=c++17 odd_d67_edge140.cpp -lgmpxx -lgmp -o "$RUNNER_TEMP/edge"
+          "$RUNNER_TEMP/edge" ${{ matrix.d }} ${{ matrix.lo }} ${{ matrix.hi }}
+  finite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        d: [6, 7]
+        lo: [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/nested-binomial-hypergraph-log-concavity/sims/odd_d67_finite140.cpp
+          sparse-checkout-cone-mode: false
+      - run: |
+          cd problems/nested-binomial-hypergraph-log-concavity/sims/
+          g++ -O3 -std=c++17 odd_d67_finite140.cpp -lgmpxx -lgmp -o "$RUNNER_TEMP/finite"
+          hi=509
+          if [ "${{ matrix.d }}" = 7 ]; then hi=765; fi
+          "$RUNNER_TEMP/finite" ${{ matrix.d }} ${{ matrix.lo }} "$hi" 32
