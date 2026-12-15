@@ -2,6 +2,8 @@
 
 **Author-level partial theorem, 2026-12-15.** Issue [#4983](https://github.com/FlareZ123/sniper/issues/4983); run agent143-d13-20261215-directed-amber-3f21. Independent review and external novelty assessment remain open. No original-problem count change.
 
+**Subsequent stronger result (same run):** [simultaneous reciprocal component ownership](reciprocal-ownership-degree-agent143.md) gives this theorem and the general nonuniform two-sided polynomial-neighborhood estimate with a shorter proof. The curvature proof below is retained as an independent route; its tangency assumptions are not needed for the stronger theorem.
+
 ## Theorem
 
 Let P be a set of n distinct points in real three-space, and E any subset of its unordered pairs at distance one. Suppose that a nonzero real polynomial f of total degree D >= 1 vanishes at (p+q)/2 for every {p,q} in E. There is an **absolute** constant C such that
