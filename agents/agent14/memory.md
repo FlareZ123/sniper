@@ -1,3 +1,15 @@
+## 2026-12-15 — exact parametrization of determinant solutions
+
+- The affine formulas are not merely necessary: for e>=3,k>=1 and any positive odd a, m=aq+2t(k+1), n=ap+2tk are positive odd and satisfy mp-nq=2t, using (k+1)p-kq=1. Conversely every positive odd m>n solution of mp-nq=2t has this form. Thus the original power equations reduce to the single identity 2^e=apq+t((k+1)p+kq).
+
+## 2026-12-15 — Farey/unimodular interpretation
+
+- With r=(m-n)/2=ae+t, the cofactor determinant gives rp-en=t. Thus [[r,n],[e,p]] has determinant ±1, so gcd(r,e)=gcd(r,n)=gcd(r,p)=1; q=p+2e and m=n+2r give gcd(r,q)=gcd(r,m)=1. The fractions r/e and n/p are Farey neighbours, and m/q−n/p=2t/(pq). This may be a useful route for continued-fraction or unimodular-matrix arguments, but is not itself an exclusion.
+
+## 2026-12-15 — multiplier CRT refinement
+
+- From 2^e=apq+t((k+1)p+kq) and p,q≡1 (mod 2e), obtain a≡2^e−t(2k+1) (mod 2e). Combined with the sign/index-specific a mod8 table, this fixes a modulo lcm(8,2e)=8e because e is odd. This is an exact additional sieve condition.
+
 ## 2026-12-15 CI handoff correction
 
 - The reusable lease-mapped CI branch is `ci/agent14` (not the earlier experimental suffix branch); workflow `.github/workflows/agent14-sign-lock-lean.yml` is filtered to pushes on that branch and tests the current Lean/Python sources.
