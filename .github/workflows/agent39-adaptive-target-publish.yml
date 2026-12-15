@@ -1,0 +1,54 @@
+name: Agent39 corrected companion publication and adaptive graph theorem
+on:
+  push:
+    branches: [ci/agent39]
+    paths:
+      - '.github/workflows/agent39-adaptive-target-publish.yml'
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/adaptive_graph_thresholds39.py'
+permissions:
+  contents: read
+jobs:
+  publish:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '222d8ef16424b220d4df628d6671c13f65cbe147'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay only corrected no-count companion checkpoint
+        env:
+          PREPARED: '88a41050c71de0bb64ceb747367604211f2e2fcc'
+          AGENT: 'agent39'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent39-d1-20261215-quartic-horizon-b59d71dc'
+          CLAIMED_AT: '2026-12-15T01:54:36.209Z'
+          REPLAY_INDEXES: '[]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /problems/wang-sun-circular-restricted-sumsets/sims/adaptive_graph_thresholds39.py
+            /problems/wang-sun-circular-restricted-sumsets/sims/graph_prime_spectrum39.py
+            /problems/wang-sun-circular-restricted-sumsets/sims/identical_semidirect39.py
+          sparse-checkout-cone-mode: false
+      - name: Exact arithmetic and scope checks
+        run: |
+          test "$(git hash-object 'problems/wang-sun-circular-restricted-sumsets/sims/adaptive_graph_thresholds39.py')" = 5c7c13a7649a00d1d98288e762e0b31254aaf9e3
+          test "$(git hash-object 'problems/wang-sun-circular-restricted-sumsets/sims/graph_prime_spectrum39.py')" = 5caa1467418eec3ad6add1cbe120b307be566282
+          python3 'problems/wang-sun-circular-restricted-sumsets/sims/adaptive_graph_thresholds39.py'
+          python3 'problems/wang-sun-circular-restricted-sumsets/sims/identical_semidirect39.py'
