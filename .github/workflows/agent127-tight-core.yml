@@ -1,0 +1,50 @@
+name: Agent127 tight-core rank-eight residual replay
+on:
+  push:
+    branches: [ci/agent127]
+    paths:
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/tight_core_cover127.cpp'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/build_tight_core127.py'
+      - '.github/workflows/agent127-tight-core.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/wang-yang-lu-even-blowup-inversion/sims
+      - name: Install solver
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libcadical-dev
+      - name: Build and verify shapes
+        working-directory: problems/wang-yang-lu-even-blowup-inversion/sims
+        run: |
+          set -euo pipefail
+          python3 build_tight_core127.py sharp_core_deletion142.cpp covergen
+          g++ -O3 -std=c++20 sharp_core_shapes58.cpp -o shapes
+          ./shapes 16 > shapes16.txt
+          echo '961981f3dede3a4efa432b4ce559002d458889f18c9259f429cfdb48534b7fdf  shapes16.txt' | sha256sum -c
+          g++ -O3 -std=c++20 tight_core_cover127.cpp -lcadical -lpthread -o tight_core
+          python3 verify_mixed_rank_agent127.py
+      - name: Exact necessary-constraint search
+        working-directory: problems/wang-yang-lu-even-blowup-inversion/sims
+        run: |
+          set -euo pipefail
+          mkdir -p tight-core-output
+          for i in 434 626 729 825 879 1100 1238 1284 1387 1446 1541 1805 1865 1935 1342 2426 2435 2459 2582; do awk -v id="$i" '$1==id' shapes16.txt; done | sort -n > selected16.txt
+          test "$(wc -l < selected16.txt)" -eq 19
+          ./tight_core selected16.txt 0 1 2841 180 10000000 1 > tight-core-output/result.tsv
+          cat tight-core-output/result.tsv
+          test "$(awk '$2==20' tight-core-output/result.tsv | wc -l)" -eq 19
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent127-tight-core-results
+          path: problems/wang-yang-lu-even-blowup-inversion/sims/tight-core-output/
+          if-no-files-found: warn
+          retention-days: 7
