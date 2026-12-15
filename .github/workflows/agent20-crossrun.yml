@@ -1,10 +1,11 @@
 name: Agent20 bidirectional run products
+run-name: Agent20 exact n18 crossrun oracle and paired boards
 on:
   push:
-    branches: [ci/agent20]
+    branches:
+      - ci/agent20
     paths:
       - '.github/workflows/agent20-crossrun.yml'
-      - 'problems/metered-permutation-invariance/sims/crossrun20-source.tar.xz'
 permissions:
   contents: read
 jobs:
