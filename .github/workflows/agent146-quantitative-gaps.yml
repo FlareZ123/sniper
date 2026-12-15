@@ -1,0 +1,19 @@
+name: Agent146 quantitative growing-gap arithmetic
+on:
+  push:
+    branches: [ci/agent146]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_quantitative_gaps_agent146.py'
+      - '.github/workflows/agent146-quantitative-gaps.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sympy==1.14.0
+      - run: python problems/scherbak-truncated-binomial-degeneracy/sims/check_quantitative_gaps_agent146.py
