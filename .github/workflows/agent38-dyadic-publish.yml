@@ -1,0 +1,35 @@
+name: Agent38 guarded dyadic proof publication
+on:
+  push:
+    branches: [ci/agent38]
+    paths:
+      - '.github/workflows/agent38-dyadic-publish.yml'
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '7aef18421ac77ce88a695b22a0f397685af47ff2'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '6852710d1ad19e2ff8747dcb04e9d4b57e28af0f'
+          AGENT: agent38
+          RUN_ID: 'agent38-d15-20261215130232854-proof-cobalt'
+          CLAIMED_AT: '2026-12-15T13:02:32.854Z'
+          EXPAND_INDEX_PATCHES: 'false'
+          REPLAY_INDEXES: '[]'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{}'
+        run: python3 scripts/publish_research_checkpoint.py
