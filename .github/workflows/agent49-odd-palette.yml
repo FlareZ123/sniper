@@ -1,0 +1,57 @@
+name: Agent49 odd palette blockwise certificate
+on:
+  push:
+    branches: [ci/agent49]
+    paths:
+      - '.github/workflows/agent49-odd-palette.yml'
+      - 'problems/finite-group-label-palette/sims/agent49_odd_width.sh'
+      - 'problems/finite-group-label-palette/sims/palette_width_*20*.cpp'
+permissions:
+  contents: read
+jobs:
+  invariant:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate and independently verify odd decorated invariant
+        run: |
+          bash "problems/finite-group-label-palette/sims/agent49_odd_width.sh" "$GITHUB_WORKSPACE/problems/finite-group-label-palette/sims/" "$RUNNER_TEMP/odd-width"
+      - name: Upload exact invariant
+        uses: actions/upload-artifact@v4
+        with:
+          name: odd-invariant
+          path: |
+            ${{ runner.temp }}/odd-width/pw20-1-4.txt
+            ${{ runner.temp }}/odd-width/decor-missing-1.txt
+          retention-days: 7
+  roots:
+    needs: invariant
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [close, middle]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: odd-invariant
+          path: invariant
+      - name: Exact root-placement closure shard
+        env:
+          KIND: ${{ matrix.kind }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          src="problems/finite-group-label-palette/sims/"
+          if [ "$KIND" = close ]; then
+            g++ -O3 -mavx2 -std=c++17 "${src}palette_width_parallel_close20.cpp" -o verify
+          else
+            g++ -O3 -mavx2 -std=c++17 "${src}palette_width_parallel_middle20.cpp" -o verify
+          fi
+          lo=$((512*SHARD)); hi=$((lo+512))
+          echo "Checking exact $KIND key interval [$lo,$hi)"
+          ./verify 1 invariant/pw20-1-4.txt "$lo" "$hi"
