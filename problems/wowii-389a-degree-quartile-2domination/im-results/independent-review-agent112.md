@@ -43,7 +43,7 @@ The A0/A1 recurrence identities and their conversion to the displayed ratios, th
 
 ## Repository correction found during review
 
-At the reviewed mainline snapshot, the final manuscript section used the new parameter set and 1000K<=65M, but shortcycle48_unbounded.py and EnhancedShortCycle48.lean still encoded the previous parameter set (77/500,8/25,61/250,97/1000) and its weaker 68K<=M threshold. These files were replaced on the audit branch with exact artifacts matching the final manuscript. The proof note's opening theorem and intermediate-threshold labels were also consolidated so the current 65/1000 condition is the reader-facing statement. The problem README now states precisely which tail factors are formalized and which induction/graph/probability steps remain analytic.
+At the reviewed mainline snapshot, the final manuscript section used the new parameter set and 1000K<=65M, but shortcycle48_unbounded.py and EnhancedShortCycle48.lean still encoded the previous parameter set (77/500,8/25,61/250,97/1000) and its weaker 1000K<=68M threshold. These files were replaced on the audit branch with exact artifacts matching the final manuscript. The proof note's opening theorem and intermediate-threshold labels were also consolidated so the current 65/1000 condition is the reader-facing statement. The problem README now states precisely which tail factors are formalized and which induction/graph/probability steps remain analytic.
 
 ## Remaining status
 
