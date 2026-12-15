@@ -5,6 +5,7 @@ on:
       - ci/agent141
     paths:
       - 'problems/symmetric-unitary-orthogonal-bases/sims/verify_matching.py'
+      - 'problems/symmetric-unitary-orthogonal-bases/sims/verify_four_vertex.py'
       - '.github/workflows/agent141-symmetric-unitary-matching.yml'
 permissions:
   contents: read
@@ -16,3 +17,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Exact matching and Hadamard checks
         run: python3 problems/symmetric-unitary-orthogonal-bases/sims/verify_matching.py
+      - name: Exact four-vertex structure and phase counts
+        run: python3 problems/symmetric-unitary-orthogonal-bases/sims/verify_four_vertex.py
