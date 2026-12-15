@@ -138,6 +138,30 @@ theorem series_full_of_one_hole
   obtain ⟨middle, hm1, hm2⟩ := choose_avoids_two_optional_holes h1 h2
   exact ⟨middle, (hh1 middle).2 hm1, (hh2 middle).2 hm2⟩
 
+
+/-- Three optional holes can always be avoided among four residues. -/
+theorem choose_avoids_three_optional_holes (a b c : Option Color) :
+    ∃ x : Color, avoidsOption a x ∧ avoidsOption b x ∧ avoidsOption c x := by
+  let x := choose3 (a.getD c0) (b.getD c0) (c.getD c0)
+  refine ⟨x, ?_, ?_, ?_⟩ <;>
+    cases a <;> cases b <;> cases c <;>
+    simp [avoidsOption, x, choose3_avoids]
+
+def TwoHoleRows (R : Color → Color → Prop) : Prop :=
+  ∀ s, ∃ a b : Option Color, ∀ t,
+    R s t ↔ avoidsOption a t ∧ avoidsOption b t
+
+theorem series_full_of_two_holes
+    (R S : Color → Color → Prop)
+    (hR : TwoHoleRows R) (hS : OneHoleCols S) :
+    ∀ s t, ∃ middle : Color, R s middle ∧ S middle t := by
+  intro s t
+  obtain ⟨a, b, hhR⟩ := hR s
+  obtain ⟨c, hhS⟩ := hS t
+  obtain ⟨middle, h1, h2, h3⟩ := choose_avoids_three_optional_holes a b c
+  exact ⟨middle, (hhR middle).2 ⟨h1, h2⟩, (hhS middle).2 h3⟩
+
+
 theorem two_nonfull_paths_series_full
     (odd₁ odd₂ : Bool) (a b c d s t : Color) :
     ∃ middle : Color,
@@ -252,6 +276,7 @@ theorem two_nonfull_path_relations_series_full
 #print axioms RelayPathColoring35.colorPath_good
 #print axioms RelayPathColoring35.alternating_eq_alt
 #print axioms RelayPathColoring35.series_full_of_one_hole
+#print axioms RelayPathColoring35.series_full_of_two_holes
 #print axioms RelayPathColoring35.two_nonfull_paths_series_full
 #print axioms RelayPathColoring35.two_nonfull_path_relations_series_full
 #print axioms RelayPathColoring35.two_parallel_bundles_series_full
