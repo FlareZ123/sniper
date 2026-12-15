@@ -1,0 +1,39 @@
+name: Critic - smaller Hodge-isospectral torsion complexes
+on:
+  push:
+    branches: [ci/critic]
+    paths:
+      - '.github/workflows/critic-smaller-hodge-torsion.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/simplicial-hodge-torsion/sims/HodgeTorsionCritic.lean'
+      - 'problems/simplicial-hodge-torsion/sims/check_smaller_torsion.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/simplicial-hodge-torsion/sims/
+      - name: Literal lifted presentation and mod-2 homology
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/simplicial-hodge-torsion/sims/
+          test "$(git hash-object check_smaller_torsion.py)" = 6a6b8f1a4bfbd5b3b59a8f8105c67b500f314ad4
+          python3 check_smaller_torsion.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/simplicial-hodge-torsion/sims/
+          test "$(git hash-object HodgeTorsionCritic.lean)" = 67e7d19197c7b923288c56ea801fac3d1c64b60f
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o HodgeTorsionCritic.olean HodgeTorsionCritic.lean
+          LEAN_PATH="$PWD" leanchecker --verbose HodgeTorsionCritic
