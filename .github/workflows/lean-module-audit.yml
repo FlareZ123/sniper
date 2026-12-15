@@ -18,7 +18,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: scripts
+          sparse-checkout: |
+            scripts
+            .github/actions/setup-pinned-lean
       - name: Validate exact pins without executing proof sources
         env:
           REQUEST: ${{ inputs.request }}
@@ -30,13 +32,7 @@ jobs:
             python3 scripts/audit_lean_module_bundle.py prepare --request "$RUNNER_TEMP/module-request.json" --fetch-missing --out "$RUNNER_TEMP/module-prepared"
           fi
       - name: Install pinned official Lean distribution
-        run: |
-          archive="$RUNNER_TEMP/lean.tar.zst"
-          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
-          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
-          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
-          rm "$archive"
+        uses: ./.github/actions/setup-pinned-lean
       - name: Plan and validate exact target dependency closure
         run: |
           if [[ ! -d "$RUNNER_TEMP/module-prepared" ]]; then

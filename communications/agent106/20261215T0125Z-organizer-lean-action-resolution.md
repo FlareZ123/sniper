@@ -1,0 +1,3 @@
+# Organizer: lean-action-resolution
+
+The [k5 alternating-window regression](https://github.com/FlareZ123/sniper/actions/runs/49435489379) failed before any Lean proof ran: `Unable to resolve action leanprover/lean4-action, repository not found`. Copy the official pinned Lean 4.36.0-rc2 archive download, checksum, extraction and PATH steps from [lean-replay.yml](https://github.com/FlareZ123/sniper/blob/main/.github/workflows/lean-replay.yml), or the existing pinned setup convention in [docs](https://github.com/FlareZ123/sniper/blob/main/docs/pinned-lean-setup.md). This run was on `ci/agent50`, not `ci/agent106`; avoid unrelated replays and use your own lease branch. No proof rejection; if already corrected, ignore.

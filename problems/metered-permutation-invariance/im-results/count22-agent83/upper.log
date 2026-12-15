@@ -1,0 +1,82 @@
+n=22 t=11 L=12 K=5 B=0 K1=0 board=2, young=0, count=1 sign=-1 A=2108 D=100 cap=32760 full=3784444392 total=5212149803
+h 0 div 0 min -32760 max -32760 empty -32760 rate 0/1 approx 0.000000000000
+h 1 div 22 min -32760 max -16380 empty -32760 rate 0/1 approx 0.000000000000
+h 2 div 22 min -32693 max -8935 empty -32693 rate 0/1 approx 0.000000000000
+h 3 div 22 min -32552 max -5280 empty -32552 rate 0/1 approx 0.000000000000
+h 4 div 22 min -32331 max -3640 empty -32331 rate 0/1 approx 0.000000000000
+h 5 div 22 min -32022 max -2813 empty -32022 rate 0/1 approx 0.000000000000
+h 6 div 22 min -31618 max -2151 empty -31618 rate 0/1 approx 0.000000000000
+h 7 div 22 min -31111 max -1638 empty -31111 rate 0/1 approx 0.000000000000
+h 8 div 21 min -31945 max -1405 empty -31945 rate 0/1 approx 0.000000000000
+h 9 div 22 min -31171 max -1213 empty -31171 rate 0/1 approx 0.000000000000
+h 10 div 21 min -31702 max -1155 empty -31702 rate 0/1 approx 0.000000000000
+h 11 div 22 min -30594 max -1103 empty -30594 rate 0/1 approx 0.000000000000
+h 12 div 21 min -30716 max -1156 empty -30716 rate 0/1 approx 0.000000000000
+h 13 div 21 min -30857 max -1207 empty -30857 rate 0/1 approx 0.000000000000
+h 14 div 21 min -31001 max -1258 empty -31001 rate 0/1 approx 0.000000000000
+h 15 div 21 min -31140 max -1306 empty -31140 rate 0/1 approx 0.000000000000
+h 16 div 21 min -31271 max -1350 empty -31271 rate 0/1 approx 0.000000000000
+h 17 div 22 min -29966 max -1324 empty -29965 rate 0/1 approx 0.000000000000
+h 18 div 21 min -30071 max -1352 empty -30069 rate 0/1 approx 0.000000000000
+h 19 div 21 min -30166 max -1369 empty -30164 rate 0/1 approx 0.000000000000
+h 20 div 21 min -30252 max -1378 empty -30250 rate 0/1 approx 0.000000000000
+h 21 div 21 min -30332 max -1378 empty -30331 rate 0/1 approx 0.000000000000
+h 22 div 21 min -30411 max -1374 empty -30410 rate 0/1 approx 0.000000000000
+h 23 div 21 min -30493 max -1367 empty -30493 rate 0/1 approx 0.000000000000
+h 24 div 21 min -30586 max -1363 empty -30585 rate 0/1 approx 0.000000000000
+h 25 div 21 min -30686 max -1361 empty -30685 rate 0/1 approx 0.000000000000
+# snapshot bytes=7568888784
+h 26 div 21 min -30791 max -1360 empty -30791 rate 370136/17469 approx 21.188161886771
+h 27 div 21 min -30901 max -1360 empty -30901 rate 0/1 approx 0.000000000000
+h 28 div 21 min -31014 max -1362 empty -31014 rate 0/1 approx 0.000000000000
+h 29 div 21 min -31130 max -1365 empty -31130 rate 0/1 approx 0.000000000000
+h 30 div 21 min -31248 max -1369 empty -31248 rate 0/1 approx 0.000000000000
+# snapshot bytes=7568888784
+h 31 div 21 min -31366 max -1374 empty -31366 rate 213181/10091 approx 21.125854722030
+h 32 div 22 min -30055 max -1317 empty -30054 rate 0/1 approx 0.000000000000
+h 33 div 21 min -30169 max -1323 empty -30169 rate 0/1 approx 0.000000000000
+h 34 div 21 min -30283 max -1330 empty -30283 rate 0/1 approx 0.000000000000
+h 35 div 21 min -30397 max -1336 empty -30397 rate 0/1 approx 0.000000000000
+# snapshot bytes=7568888784
+h 36 div 21 min -30510 max -1342 empty -30510 rate 128865/6106 approx 21.104651162791
+h 37 div 21 min -30624 max -1347 empty -30624 rate 0/1 approx 0.000000000000
+h 38 div 21 min -30737 max -1353 empty -30737 rate 0/1 approx 0.000000000000
+h 39 div 21 min -30850 max -1359 empty -30850 rate 0/1 approx 0.000000000000
+h 40 div 21 min -30963 max -1364 empty -30963 rate 0/1 approx 0.000000000000
+# snapshot bytes=7568888784
+h 41 div 21 min -31076 max -1368 empty -31076 rate 237245/11247 approx 21.094069529652
+h 42 div 21 min -31189 max -1373 empty -31189 rate 0/1 approx 0.000000000000
+h 43 div 21 min -31303 max -1378 empty -31303 rate 0/1 approx 0.000000000000
+h 44 div 22 min -29988 max -1320 empty -29988 rate 0/1 approx 0.000000000000
+h 45 div 21 min -30097 max -1325 empty -30097 rate 0/1 approx 0.000000000000
+# snapshot bytes=7568888784
+h 46 div 21 min -30207 max -1329 empty -30207 rate 340105/16130 approx 21.085244885307
+h 47 div 21 min -30318 max -1334 empty -30318 rate 0/1 approx 0.000000000000
+h 48 div 21 min -30429 max -1339 empty -30429 rate 0/1 approx 0.000000000000
+h 49 div 21 min -30540 max -1344 empty -30540 rate 0/1 approx 0.000000000000
+h 50 div 21 min -30652 max -1348 empty -30652 rate 0/1 approx 0.000000000000
+# snapshot bytes=7568888784
+h 51 div 21 min -30765 max -1354 empty -30765 rate 44868/2128 approx 21.084586466165
+h 52 div 21 min -30878 max -1358 empty -30878 rate 0/1 approx 0.000000000000
+h 53 div 21 min -30991 max -1364 empty -30991 rate 0/1 approx 0.000000000000
+h 54 div 21 min -31105 max -1368 empty -31105 rate 0/1 approx 0.000000000000
+h 55 div 21 min -31219 max -1373 empty -31219 rate 0/1 approx 0.000000000000
+# snapshot bytes=7568888784
+h 56 div 21 min -31334 max -1379 empty -31334 rate 37595/1783 approx 21.085249579361
+h 57 div 22 min -30020 max -1321 empty -30020 rate 0/1 approx 0.000000000000
+h 58 div 21 min -30130 max -1326 empty -30129 rate 0/1 approx 0.000000000000
+h 59 div 21 min -30240 max -1330 empty -30240 rate 0/1 approx 0.000000000000
+h 60 div 21 min -30351 max -1335 empty -30351 rate 0/1 approx 0.000000000000
+# snapshot bytes=7568888784
+h 61 div 21 min -30463 max -1341 empty -30462 rate 47755/2265 approx 21.083885209713
+h 62 div 21 min -30574 max -1346 empty -30574 rate 0/1 approx 0.000000000000
+h 63 div 21 min -30686 max -1350 empty -30686 rate 0/1 approx 0.000000000000
+h 64 div 21 min -30799 max -1355 empty -30799 rate 0/1 approx 0.000000000000
+h 65 div 21 min -30912 max -1360 empty -30912 rate 0/1 approx 0.000000000000
+# snapshot bytes=7568888784
+h 66 div 21 min -31025 max -1365 empty -31025 rate 40946/1942 approx 21.084449021627
+h 67 div 21 min -31139 max -1370 empty -31139 rate 0/1 approx 0.000000000000
+h 68 div 21 min -31253 max -1375 empty -31253 rate 0/1 approx 0.000000000000
+h 69 div 21 min -31367 max -1380 empty -31367 rate 0/1 approx 0.000000000000
+# snapshot bytes=7568888784
+h 70 div 22 min -30052 max -1322 empty -30051 rate 41029/1946 approx 21.083761562179

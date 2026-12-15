@@ -119,6 +119,55 @@ def check(k,r):
     assert val(xx)<=-6-2*v2(r)
     print(f"PASS k={k} r={r} m={m}: 16 projectors, 128 cross-compressions, trace val={val(xx)}")
 
+def check_rich(k,free=False):
+    a= -F(2**k-1,2**k)
+    Q.rad=1-a*a
+    b=Q((0,1,0,0))
+    i=Q((0,0,1,0))
+    I=ident(2)
+    I4=ident(4)
+    Z=mat([[1,0],[0,-1]])
+    X=mat([[0,1],[1,0]])
+    Wplus=add(scale(a,Z),scale(b,X))
+    Wminus=sub(scale(a,Z),scale(b,X))
+    W=[Z,scale(-1,Z),Wplus,scale(-1,Wplus)] if free else [Z,Wplus,Wminus]
+    w=[F(1,4)]*4 if free else [-a/(1-a),F(1,2)/(1-a),F(1,2)/(1-a)]
+    phase=[Q(1),Q(a)+i*b,Q(a)-i*b]
+    weights=[-a/(1-a),F(1,2)/(1-a),F(1,2)/(1-a)]
+    forward=[kron(scale(F(1,2),mat([[1,z.conj()],[z,1]])),I) for z in phase]
+    backward=[scale(F(1,2),add(I4,kron(Z,u))) for u in W]
+    for u in W:
+        assert mul(u,u)==I and adj(u)==u and tr(u)==0
+    assert msum([scale(v,u) for v,u in zip(w,W)])==scale(0,I)
+    for S,ws in ((forward,weights),(backward,w)):
+        assert sum(ws)==1
+        assert msum([scale(v,u) for v,u in zip(ws,S)])==scale(F(1,2),I4)
+        for u in S:
+            assert mul(u,u)==u and adj(u)==u and tr(u)==2
+    for u,v in product(forward,backward):
+        assert mul(mul(u,v),u)==scale(F(1,2),u)
+        assert mul(mul(v,u),v)==scale(F(1,2),v)
+    if not free:
+        assert k==2
+        assert scale(1/(2*a),add(Wplus,Wminus))==Z
+        assert val(Q(1/(2*a)))==1
+        assert tr(mul(Wplus,Wminus))==F(1,4)
+        overlap=tr(mul(backward[1],backward[2]))*F(1,2)
+        assert overlap==F(9,16) and val(overlap)==-4
+        assert all(val(tr(mul(u,v))*F(1,2))>=-4 for j,u in enumerate(backward) for v in backward[j+1:])
+        print("PASS rich threshold: W0 in 2L, normalized overlap 9/16, valuation -4")
+    else:
+        assert k>=5
+        assert Wplus[0][1]!=0
+        assert val(Q(weights[0]))==0 and val(Q(weights[1]))==k-1
+        assert tr(mul(backward[0],backward[2]))==F(1,2**k)
+        assert val(tr(mul(backward[0],backward[2]))*F(1,4))==-k-2
+        assert val(tr(mul(forward[1],forward[2]))*F(1,4))==-2*k-1
+        print(f"PASS rich free antipodal k={k}: both old entry budgets fail; scalar detector applies")
+
 if __name__=="__main__":
     for r in (1,2,3):
         check(8+v2(r),r)
+    check_rich(2)
+    check_rich(5,True)
+    check_rich(8,True)

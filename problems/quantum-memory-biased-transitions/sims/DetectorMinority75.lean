@@ -14,7 +14,6 @@ theorem boundary_budget (C A b skips : Int)
     (h : C - A - b < skips) : C < skips + A + b := by omega
 
 theorem trace_budget_impossible (scale A B r k pairVal : Int)
-    (hscale : 0 < scale)
     (hB : B <= 2 * scale + r)
     (hgap : -scale < A + B)
     (hpair : pairVal = -k - r)
@@ -33,4 +32,28 @@ theorem selected_test_unit (a b c d : Int)
 #print axioms trace_budget_impossible
 #print axioms complement_test
 #print axioms selected_test_unit
+-- Centered lattice square-trace obstruction (scaled integer valuations).
+theorem diagonal_trace_budget (scale r c : Int)
+    (hs : 0 < scale) (hc : scale <= c) : r < 2*c+r := by omega
+
+theorem cross_trace_budget (scale r c d t : Int)
+    (hc : scale <= c) (hd : scale <= d)
+    (ht : r - 3*scale < t) : r < scale+c+d+t := by omega
+
+theorem normalized_overlap_threshold (scale r t : Int)
+    (hs : 0 < scale) (ht : t <= r - 3*scale) :
+    t-scale-r <= -4*scale ∧ t-scale-r < -scale := by omega
+
+theorem approximate_cross_budget (scale r c d t eps : Int)
+    (hc : scale-eps <= c) (hd : scale-eps <= d)
+    (ht : r-3*scale+2*eps < t) : r < scale+c+d+t := by omega
+
+theorem simplex_gap (w a b : Int) (hmin : a = w) (hgap : w+1 <= b) :
+    a < b := by omega
+
+#print axioms diagonal_trace_budget
+#print axioms cross_trace_budget
+#print axioms normalized_overlap_threshold
+#print axioms approximate_cross_budget
+#print axioms simplex_gap
 end DetectorMinority75
