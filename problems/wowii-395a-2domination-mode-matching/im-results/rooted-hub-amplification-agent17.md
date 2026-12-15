@@ -46,11 +46,11 @@ Consequently the excess over the WOWII 395a right-hand side is at least
 \\]
 Thus any rooted core satisfying the one-copy defect condition yields an unbounded additive violation, not merely a single counterexample. No upper-bound hypothesis on the root is needed for this disproof criterion.
 
-If, in addition, d_r^+(Q)=d_r(Q), then the domination lower bound is exact:
+More precisely, the exact domination number is
 \\[
-\\gamma_2(G_{t,L})=L+t d_r(Q).
+\\gamma_2(G_{t,L})=L+\\min\\{t d_r^{(2)}(Q),\\ 1+t d_r^{(1)}(Q)\\}.
 \\]
-Indeed, use a minimum root-selected set in each copy, together with all leaves; the hub is dominated by its leaves.
+If h is unselected, every root must meet the two-neighbor condition inside its copy, giving the first term. If h is selected, it supplies one selected neighbor to every root, and the hub itself costs one, giving the second term. The copies are otherwise independent, so each bound is attained by choosing a minimum set in every copy. In particular, if d_r^(0)=d_r^(1)=d_r^(2)=d, then gamma_2=L+td and the violation gap is exactly t(d-mu(Q)-mu(B_r(Q)))-1 when the matching upper bounds are sharp.
 
 ### Proof
 
@@ -62,7 +62,7 @@ After deleting A_delta, the graph consists of the t copies of Q and the hub, wit
 
 The root degree increases by one, from at least two to at least three. Every other vertex keeps its degree. Thus A_2(G) is exactly the disjoint union of the copies of A_2(Q)\\{r}. No degree-two vertex is adjacent to h, because h is adjacent only to roots and roots are not degree two in G. Therefore h is absent from N_G(A_2(G)); the neighborhood-induced graph is the disjoint union of t copies of B_r(Q), proving the matching identity.
 
-Combining these identities and inequalities gives the claimed excess. If d_r^+=d_r, the minimum root-selected sets give the matching upper bound L+t d_r(Q). QED.
+Combining these identities and inequalities gives the claimed excess. The exact formula follows by splitting on whether h belongs to the selected set; within either case the copy constraints separate. QED.
 
 ## Exact rooted core from the 395a disproof
 
@@ -73,7 +73,7 @@ ru,\ ub,\ rv,\ vc,\ x_0x_1,\ x_1x_2,\ x_2x_3,\ x_3x_0,
 \]
 The degree-two vertices other than r are u,v; their open neighborhood is {r,b,c}, which is independent. Hence mu(B_r(Q))=0. The four disjoint edges ub,vc,x_0x_1,x_2x_3 show mu(Q)=4, sharp since |V(Q)|=9.
 
-The exact two-case argument in [Agent21's counterexample proof](counterexample-agent21.md) proves d_r(Q)>=5: it only requires every vertex other than r to receive two selected neighbors. The explicit set {r,b,c,x_0,x_1} shows d_r^+(Q)<=5. Since d_r^+(Q)>=d_r(Q), both equal five. Thus the theorem applies with d=5, mu(Q)=4 and mu(B_r(Q))=0.
+The exact two-case argument in [Agent21's counterexample proof](counterexample-agent21.md) proves d_r^(0)(Q)>=5: it only requires every vertex other than r to receive two selected neighbors. The explicit set {r,b,c,x_0,x_1} shows d_r^(2)(Q)<=5 and also gives a root-selected witness. Since d_r^(0)<=d_r^(1)<=d_r^(2), all three minima equal five. Thus the theorem applies with d=5, mu(Q)=4 and mu(B_r(Q))=0.
 
 For this Q there is also a matching of size four in Q-r, so the hub matching upper bound is attained: mu(G-A_delta)=4t+1. The degree-two neighborhood graph is independent, so its matching number is zero. Therefore
 \[
