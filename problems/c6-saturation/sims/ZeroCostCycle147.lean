@@ -218,7 +218,6 @@ theorem zero_cost_four_cycles_independent_mod_old_of_c6free
     (hNoC6 : NoOldSixCycle present)
     (a b : Fin n → Fin n) (u v : Fin n → Fin m)
     (hdisjoint : ∀ i j, i ≠ j → PairwiseDistinct4 (a i) (b i) (a j) (b j))
-    (hmarks : ∀ i, a i ≠ b i)
     (huv : ∀ i, u i ≠ v i)
     (hcycles : ∀ i e, e ∈ fourCycle (a i) (b i) (u i) (v i) → present e)
     (I : List (Fin n)) (hI : I.Nodup)
@@ -327,6 +326,12 @@ inductive Edge (n m : Nat) where
 
 def fourCycle {n m : Nat} (a b : Fin n) (u v : Fin m) : List (Edge n m) :=
   [.port a u, .bb (unorderedPair u v), .port b v, .marked (unorderedPair a b)]
+
+theorem fourCycle_nodup {n m : Nat} {a b : Fin n} {u v : Fin m}
+    (hab : a ≠ b) (huv : u ≠ v) :
+    (fourCycle a b u v).Nodup := by
+  have _hbbEnds := unorderedPair_ne_diag u v huv
+  simp [fourCycle, hab]
 
 def NoOldSixCycle {n m : Nat} (present : Edge n m → Prop) : Prop :=
   ∀ a b c d : Fin n, ∀ u v : Fin m,
