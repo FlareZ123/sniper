@@ -1,0 +1,17 @@
+name: Agent3 opposite endpoint exact certificate
+on:
+  push:
+    branches: ['ci/agent3']
+    paths:
+      - '.github/workflows/agent3-opposite-endpoint.yml'
+      - 'problems/skew-fkm-shift-bound/sims/OppositeEndpoint3.py'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay exact dyadic interval cover
+        run: python3 problems/skew-fkm-shift-bound/sims/OppositeEndpoint3.py
