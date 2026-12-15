@@ -73,7 +73,7 @@ def deuringFifteen (b : Nat) : Nat :=
 
 /-- The Deuring sums on both rays are divisible by eight for b >= 2. -/
 theorem deuring_rays_dvd_eight (b : Nat) (hb : 2 <= b) :
-    8 ∣ deuringThree b /\\ 8 ∣ deuringFifteen b := by
+    8 ∣ deuringThree b ∧ 8 ∣ deuringFifteen b := by
   have hprev : 3 <= 3 ^ (b - 1) := three_pow_prev_ge_three b hb
   have hcur : 3 <= 3 ^ b := by
     have hb' : 1 <= b := by omega
