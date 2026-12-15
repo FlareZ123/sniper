@@ -6,18 +6,23 @@ on:
     paths:
       - .github/workflows/agent73-homogeneous-cumulants.yml
       - problems/skew-fkm-shift-bound/sims/HomogeneousCumulants73.py
+      - problems/skew-fkm-shift-bound/sims/HomogeneousIntegerTail73.py
       - problems/skew-fkm-shift-bound/im-results/homogeneous-cumulant-cone-agent73.md
+      - problems/skew-fkm-shift-bound/im-results/homogeneous-integer-tail-agent73.md
 permissions:
   contents: read
 jobs:
   exact:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
           sparse-checkout: |
             problems/skew-fkm-shift-bound/sims/HomogeneousCumulants73.py
+            problems/skew-fkm-shift-bound/sims/HomogeneousIntegerTail73.py
       - name: Signed cumulants, Kruskal groups, reciprocal and independent cut recurrence
         run: python3 problems/skew-fkm-shift-bound/sims/HomogeneousCumulants73.py
+      - name: Growing-record budget, full endpoint reserves and exact integer carry
+        run: python3 problems/skew-fkm-shift-bound/sims/HomogeneousIntegerTail73.py
