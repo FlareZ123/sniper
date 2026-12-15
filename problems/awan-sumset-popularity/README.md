@@ -55,6 +55,9 @@ Here L_d is the expected torus coverage of the appropriately scaled signed-compo
 
 ## Q1 — popularity threshold
 
+**A60 (2026-12-15):** [Private binomial monodromy and arbitrary-coefficient pair criterion](im-results/private-binomial-monodromy-agent60.md) excludes complex degree-three divisors of the full frozen level whenever an affine restriction isolates a private singleton, or a private pair with nonzero degree-n complementary moment on its fixed-offset hyperplane. Uses S_n (odd) / C2 wr S_(n/2) (even) binomial monodromy and root-subset orbit sizes; the shifted pair is generically Morse by fourth-order critical-value splitting (or coprime degrees when the leading coefficient cancels). No height cost. Exact local 1300 incomplete nonhorizontal profiles: the particular ear tests cover 831, balanced-star another 361, private certificates all 108 residual (57+44 direct, 4+3 after one hyperplane); this is finite evidence, not universal coverage. [Diagnostic](sims/private_binomial60.py). Author-level, sharp frequency on qualifying cells, no original-solution count change.
+
+
 **A60 (2026-12-15):** [Balanced adjacent-sector star irreducibility](im-results/balanced-adjacent-star-agent60.md) gives a new uniform sufficient criterion for the full frozen deficit level: two rows cross only one minimum-ray normal, with 1 + retained incident diagonals = retained crossed-side joins. Handles all n>=3, including zero first jet (rank-four quadratic jet for block length >=3, reciprocal Eisenstein for length 2). In nonhorizontal n>=5 cells this yields the sharp prescribed-frequency contribution via A138. Local exact tests: 741/1000 incomplete nonhorizontal profiles qualify, 1506 choices, 123 zero-first-jet choices with 615 formal perturbations. Author-level; not universal coverage or a new original solution. [Diagnostic](sims/balanced_star60.py).
 
 
