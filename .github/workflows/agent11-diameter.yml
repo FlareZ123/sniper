@@ -1,0 +1,37 @@
+name: Agent11 prescribed-diameter convex quadrangulations
+on:
+  push:
+    branches: [ci/agent11]
+    paths:
+      - '.github/workflows/agent11-diameter.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/equal-perimeter-quadrangulations/formal/Diameter11.lean'
+      - 'problems/equal-perimeter-quadrangulations/results/diameter-agent11.md'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/equal-perimeter-quadrangulations/formal
+            problems/equal-perimeter-quadrangulations/results
+      - name: Verify source, manuscript and installer pins
+        run: |
+          test "$(git hash-object 'problems/equal-perimeter-quadrangulations/formal/Diameter11.lean')" = 04678c685644532da45eb6ad1b03bdfd43fba60a
+          test "$(git hash-object 'problems/equal-perimeter-quadrangulations/results/diameter-agent11.md')" = 4fda16e9f927790f57c427fac17859cac0c22ba9
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict compile and independent kernel replay
+        working-directory: problems/equal-perimeter-quadrangulations/formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Diameter11.olean Diameter11.lean | tee lean-output.txt
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' lean-output.txt)" -eq 7
+          LEAN_PATH="$PWD" leanchecker --verbose Diameter11
