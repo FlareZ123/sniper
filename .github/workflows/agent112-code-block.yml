@@ -1,0 +1,54 @@
+name: Agent112 random-code six-block exact algebra
+on:
+  push:
+    branches: ['ci/agent112']
+    paths:
+      - '.github/workflows/agent112-code-block.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/random-binary-code-local-zeros/im-results/CodeBlock112.lean'
+      - 'problems/random-binary-code-local-zeros/im-results/code_block112.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /.github/actions/setup-pinned-lean/action.yml
+            /problems/random-binary-code-local-zeros/im-results/CodeBlock112.lean
+            /problems/random-binary-code-local-zeros/im-results/code_block112.py
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact generator and block identities
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/random-binary-code-local-zeros/im-results/code_block112.py')" = ae0f41900cd738f092e891962f789b82213ac70d
+          python3 'problems/random-binary-code-local-zeros/im-results/code_block112.py'
+      - name: Exact Lean source, kernel replay and axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/random-binary-code-local-zeros/im-results/CodeBlock112.lean')" = 51482845911ec72a916020a076b5bb38254f1cd9
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          cd problems/random-binary-code-local-zeros/im-results
+          lean --trust=0 -DwarningAsError=true -o CodeBlock112.olean CodeBlock112.lean | tee axioms112.log
+          LEAN_PATH="$PWD" leanchecker --verbose CodeBlock112
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path("axioms112.log").read_text().splitlines()
+          names = set()
+          for line in lines:
+              match = re.fullmatch(r"'CodeBlock112\.(\w+)' (does not depend on any axioms|depends on axioms: \[(.*)\])", line)
+              assert match, line
+              names.add(match.group(1))
+              assert set((match.group(3) or "").split(", ")) - {""} <= {"propext", "Classical.choice", "Quot.sound"}, line
+          expected = set("weight_mod_four flip_involution flip_coordinates real_block imaginary_block neutral_block neutral_first zero_cross singleton_cross radical_projection".split())
+          assert names == expected and len(lines) == len(expected), (names, expected)
+          print("PASS: ten exact named declarations, strict kernel replay, standard axioms only")
+          PY
