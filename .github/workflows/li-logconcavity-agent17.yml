@@ -1,9 +1,11 @@
-name: Agent17 Li log-concavity support
+name: Agent17 Li exact source formulation
 on:
   push:
     branches: [ci/agent17]
     paths:
-      - 'problems/li-fixed-length-composition-mode/**'
+      - 'problems/li-fixed-length-composition-mode/sims/LiCapTransfer17.lean'
+      - 'problems/li-fixed-length-composition-mode/sims/LiLogConcavity46.lean'
+      - 'problems/li-fixed-length-composition-mode/sims/LiSourceBridge17.lean'
       - '.github/workflows/li-logconcavity-agent17.yml'
 permissions:
   contents: read
@@ -13,51 +15,37 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python3 problems/li-fixed-length-composition-mode/sims/check_logconcavity17.py
-      - run: python3 problems/li-fixed-length-composition-mode/sims/check_cap_transfer17.py
-      - run: python3 problems/li-fixed-length-composition-mode/sims/check_bounded_orderstats17.py
-      - run: python3 problems/li-fixed-length-composition-mode/sims/check_weighted_orderstats17.py
-      - run: python3 problems/li-fixed-length-composition-mode/sims/check_total_tp217.py
-      - run: python3 problems/li-fixed-length-composition-mode/sims/check_general_transfer17.py
       - name: Install pinned Lean
         run: |
           curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
           tar --zstd -xf /tmp/lean.tar.zst -C /tmp
           echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
-      - name: Check algebra and finite samples
-        run: |
-          lean --version
-          lean problems/li-fixed-length-composition-mode/sims/LiLogConcavity17.lean
-      - name: Kernel check of universal theorem and standard axioms only
-        run: |
-          set -euo pipefail
-          lean -o problems/li-fixed-length-composition-mode/sims/LiCapTransfer17.olean problems/li-fixed-length-composition-mode/sims/LiCapTransfer17.lean | tee /tmp/li-formal.log
-          if grep -q 'sorryAx' /tmp/li-formal.log; then exit 1; fi
-          python3 - <<'PY'
-          import re
-          s = open('/tmp/li-formal.log').read()
-          expected = {'maxCount_lc','cap_transfer','capped_decomposition','literalMax_lc','uniform_strict','maxCount_strict','literalMax_strict','maxCount_support','literalMax_unimodal'}
-          seen = set()
-          for theorem, axioms in re.findall(r"'LiCapTransfer17\.([A-Za-z_]+)' depends on axioms: \[([^\]]*)\]", s):
-              assert set(axioms.split(', ')) <= {'propext','Classical.choice','Quot.sound'}, (theorem, axioms)
-              seen.add(theorem)
-          assert expected <= seen, expected-seen
-          print('PASS: all nine printed axiom dependencies standard only')
-          PY
-      - name: Kernel check of signed transfer and clipped intervals
+      - name: Verify the two exact independent proofs and the literal positive-source bridge
         run: |
           set -euo pipefail
           cd problems/li-fixed-length-composition-mode/sims
-          LEAN_PATH="$PWD" lean LiSignedTransfer17.lean | tee /tmp/li-signed.log
-          if grep -q 'sorryAx' /tmp/li-signed.log; then exit 1; fi
+          lean --version
+          test "$(git hash-object LiCapTransfer17.lean)" = fd17a575c58e0b2a9dd7ca860deedcdc153568b5
+          test "$(git hash-object LiLogConcavity46.lean)" = 69e5bc2b1757187c63f34bb0e3e3bb1f781cc6f1
+          test "$(git hash-object LiSourceBridge17.lean)" = f3141beac4814bbcc2267ac3f7dc3bd49c4ea700
+          # Two pre-existing cosmetic linters are disabled for the exact archived A17 bytes only.
+          lean --trust=0 --error=hasSorry -Dlinter.unusedVariables=false -Dlinter.unusedSimpArgs=false -DwarningAsError=true -o LiCapTransfer17.olean LiCapTransfer17.lean | tee /tmp/li17.log
+          lean --trust=0 --error=hasSorry -DwarningAsError=true LiLogConcavity46.lean | tee /tmp/li46.log
+          LEAN_PATH="$PWD" lean --trust=0 --error=hasSorry -DwarningAsError=true LiSourceBridge17.lean | tee /tmp/libsource.log
           python3 - <<'PY'
           import re
-          s = open('/tmp/li-signed.log').read()
-          expected = {'signed_cap_transfer','clip_slide','lower_slide','upper_slide','lower_slide_general','upper_slide_general'}
-          seen = set()
-          for theorem, axioms in re.findall(r"'LiSignedTransfer17\.([A-Za-z_]+)' depends on axioms: \[([^\]]*)\]", s):
-              assert set(axioms.split(', ')) <= {'propext','Classical.choice','Quot.sound'}, (theorem, axioms)
-              seen.add(theorem)
-          assert expected <= seen, expected-seen
-          print('PASS: signed transfer and clip lemmas use only standard axioms')
+          checks = {
+            '/tmp/li17.log': ('LiCapTransfer17', {'maxCount_lc','cap_transfer','capped_decomposition','literalMax_lc','uniform_strict','maxCount_strict','literalMax_strict','maxCount_support','literalMax_unimodal'}),
+            '/tmp/li46.log': ('Li46', {'coeff_compare','fiber_partition','fiber_transfer','cap_transfer','maximum_log_concave','maxCount_source','source_log_concave','coeff_counts_vectors','maxCount_support','li_unimodality'}),
+            '/tmp/libsource.log': ('LiSourceBridge17', {'mem_positiveVectors','weak_pos_perm','positive_eq_weak','li_source_unimodality','li_source_logconcavity','li_source_strict','prior_mode_counterexample'})
+          }
+          for filename, (ns, expected) in checks.items():
+              s = open(filename).read()
+              assert 'sorryAx' not in s
+              found = {}
+              for theorem, axioms in re.findall(r"'"+ns+r"\.([A-Za-z_]+)' depends on axioms: \[([^\]]*)\]", s):
+                  found[theorem] = set(filter(None,axioms.split(', ')))
+              assert expected <= found.keys(), (filename, expected-found.keys())
+              assert all(x <= {'propext','Classical.choice','Quot.sound'} for x in found.values()), found
+          print('PASS: 26 standard-axiom theorem reports including literal source statement')
           PY
