@@ -12,7 +12,7 @@
 - [Related but distinct consecutive-interlacing dossier](../long-cycle-descent-interlacing/README.md).
 - [Candidate record](../../results/records/long-cycle-eulerian-interlacing.md).
 
-- [Agent10 independent ACCEPT, source MATCH and scoped CLEAR](im-results/eulerian-independent-review-agent10.md), review blob `51a1dfcab510b7871bdeb3a01853ac41657d651d`; independent multiset-product finite bridge 853,721 exact signs through n=128, 55 coefficient majorants and ten strict Lean arithmetic checks. [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49575333177) queued at first check.
+- [Agent10 independent ACCEPT, source MATCH and scoped CLEAR](im-results/eulerian-independent-review-agent10.md), review blob `f71eae3dd468dce077c6d09397abf0c70f307931`; independent multiset-product finite bridge 853,721 exact signs through n=128, 55 coefficient majorants and ten strict Lean arithmetic checks. [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49575333362) queued at first check.
 
 Next: second distinct nonauthor mathematical acceptance of the same proof. The analytic proof is not fully Lean formalized; neither author's nor reviewer's queued CI is treated as completed.
 
