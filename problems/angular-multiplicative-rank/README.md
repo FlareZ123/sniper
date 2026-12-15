@@ -64,6 +64,10 @@ This is currently an author-level derivation from the source's Proposition 8.1 a
 
 The two height estimates can be written in terms of the average projective height \(\overline H=D^{-1}\sum_iH_i\): the general algebraic bound gives \(D-1\ll d\rho(1+\overline H)\), while the conjugate-sector case gives \(D-1\ll\rho(1+\overline H)\). Thus a near-quadratic algebraic example would require large degree/average height, and controlling that arithmetic complexity is a concrete route toward improving the exponent in algebraic subfamilies. It does not cover transcendental configurations.
 
+## Remaining arithmetic bottleneck
+
+The interpolation isolates two quantities for algebraic configurations: the proportion (s/d) of archimedean places preserving the sector gap, and the average projective height (overline H). A hypothetical near-quadratic family must have ((d/s)(1+overline H)gtrsimho). Useful next work is to control the Galois distribution of good places or the average height in terms of (ho); the present argument does not address transcendental configurations.
+
 ## Research priorities
 
 - Identify whether the second rank budget in Proposition 3.4 can be replaced by a sharper structural quantity than unrestricted algebraic height.
