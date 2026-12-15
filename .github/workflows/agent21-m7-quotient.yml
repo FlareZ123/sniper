@@ -8,9 +8,21 @@ on:
 permissions:
   contents: read
 jobs:
-  certificate:
+  scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lo: 1
+            hi: 124
+          - lo: 125
+            hi: 248
+          - lo: 249
+            hi: 372
+          - lo: 373
+            hi: 496
     steps:
       - uses: actions/checkout@v4
       - name: Exact quotient census and saturation checks
@@ -23,3 +35,10 @@ jobs:
           /tmp/a21/lifts < /tmp/a21/qclasses.txt > /tmp/a21/lifts.txt
           python3 canon.py
           python3 saturation.py
+      - name: Exhaustive projected-hole and actual pair-lift scan
+        working-directory: problems/davenport-c6-rank5/sims/two-kernel-agent21
+        run: |
+          set -euxo pipefail
+          g++ -O3 -std=c++17 projected_holes.cpp -o /tmp/a21/scan
+          /tmp/a21/scan ${{ matrix.lo }} ${{ matrix.hi }} < /tmp/a21/canon.txt | tee /tmp/a21/scan.log
+          python3 check_scan.py ${{ matrix.lo }} ${{ matrix.hi }} < /tmp/a21/scan.log
