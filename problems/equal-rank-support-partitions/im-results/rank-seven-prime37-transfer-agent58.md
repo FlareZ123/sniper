@@ -59,7 +59,7 @@ This is stronger for the upper-bound search than the existing \(\mathbb F_3\) ob
 
 ## Reproducible checks and limitations
 
-- `sims/verify_prime37_58.py` uses exact rational and modular Gaussian elimination. It checks the seven squared Hadamard margins, exhausts 37,458 binary matrices through size (3\times5), and checks every nonempty submatrix of eight deterministic sampled matrices (including (8\times8) and (9\times9) matrices). These are regression checks, not the universal proof.
+- `sims/verify_prime37_58.py` uses exact rational and modular Gaussian elimination. It checks the seven squared Hadamard margins, exhausts 37,458 binary matrices through size 3-by-5, checks every nonempty submatrix of eight smaller deterministic matrices, and checks 5,000 deterministic submatrices each of one 8-by-8 and one 9-by-9 matrix. These are regression checks, not the universal proof.
 - `sims/RankSevenPrime37.lean` kernel-checks the seven integer margins and the implication from the squared determinant bound to nonvanishing modulo 37. It has no `sorry`; the reported dependencies are only `propext` and `Quot.sound`. The analytic Hadamard inequality and matrix-rank correspondence are proved above, not claimed as end-to-end Lean formalization.
 - Local strict Lean command: `lean --trust=0 --error=hasSorry -DwarningAsError=true RankSevenPrime37.lean`.
 
