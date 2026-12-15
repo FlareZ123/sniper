@@ -72,6 +72,16 @@ The graph G is regular of degree deg(H)+2. It is non-bipartite: a bipartition of
 
 Consequently, if a minimal abelian Cayley graph has an odd private quotient whose kernel Cayley graph is nontrivial, connected, regular, and bipartite, then its sensitivity is exactly one, including when the extension has nontrivial monodromy. The monodromy must preserve the fiber bipartition, since a swapping monodromy would extend a bipartition around the odd cycle and make the full Cayley graph bipartite. If the kernel is trivial, the graph is an odd cycle and again has sensitivity one. The remaining case is more nested: every usable odd-private-quotient kernel remains non-bipartite. Theorem 3.1 propagates a complement-surplus certificate through such a kernel, but σ(H)≤k alone does not supply the all-independent-sets property P_H(k,t) needed to start that propagation. Establishing a suitable stronger invariant, or finding a sensitive family in this residual case, remains open.
 
+A concrete residual test case is
+\[
+G=C_2^4\times C_3^6,
+\]
+with six generators \(g_i=(v_i,e_i)\), where \(e_i\) is the i-th standard basis vector of \(C_3^6\) and
+\[
+(v_1,\ldots,v_6)=(e_1,e_2,e_1+e_2,e_3,e_4,e_3+e_4)\in (C_2^2)^2.
+\]
+The tuple is minimal because each generator has a private \(C_3\)-coordinate, and it generates because the six \(C_3\)-coordinates are independent while the \(v_i\) span \(C_2^4\). Every deletion quotient is exactly \(C_3\): deleting \(g_i\) removes its private \(C_3\)-coordinate but the remaining five \(v_j\) still span \(C_2^4\). Every deletion kernel remains non-bipartite, since the untouched triple among \((v_1,v_2,v_3)\) and \((v_4,v_5,v_6)\) has an odd zero-sum relation, preventing a character taking value one on all remaining generators. The full graph is therefore a non-bipartite minimal abelian Cayley graph of order 11,664 and degree 12 for which every one-step odd-quotient kernel is still non-bipartite. No sensitivity value is claimed; this is a concrete target for the residual nested-kernel problem.
+
 ## 5. Relation to the literature and status
 
 García-Marco and Knauer, *On sensitivity in bipartite Cayley graphs*, J. Combin. Theory Ser. B 154 (2022), Section 8, Theorem 8.1 and Question 8.2, exhibit Z_3^r examples with sensitivity one and ask for non-bipartite minimal sensitive Cayley families. The present results do not settle Question 8.2. They give (i) an odd-private-quotient criterion for minimal abelian generating tuples and (ii) an automorphism-twisted extension of complement-surplus propagation. The literature search for this checkpoint was limited and does not establish novelty. Independent review and a broader current-literature search are pending; no priority or novelty claim is made.
