@@ -255,14 +255,19 @@ def beta3(coeff,theta):
     return sum(((b-a)*(f(a)+4*f((a+b)/2)+f(b))/6 for a,b in zip(c,c[1:])),F(0))
 
 def pair_count3(n,coeff,b):
-    # Enumerate ordered solutions and quotient by identical coefficient rows.
+    # Enumerate ordered solutions, both unrestricted and injective.
     u,v,w=coeff; labels=set()
+    unrestricted=[Counter() for _ in range(3)]
+    injective=[Counter() for _ in range(3)]
     for x in range(n+1):
         for y in range(n+1):
             t=b-u*x-v*y
             if t%w: continue
             z=t//w
-            if not 0<=z<=n or len({x,y,z})<3: continue
+            if not 0<=z<=n: continue
+            for i,a in enumerate((x,y,z)): unrestricted[i][a]+=1
+            if len({x,y,z})<3: continue
+            for i,a in enumerate((x,y,z)): injective[i][a]+=1
             labels.add(tuple(sorted(zip((x,y,z),coeff))))
     inc=[Counter() for _ in range(4)]
     for lab in labels:
@@ -271,7 +276,7 @@ def pair_count3(n,coeff,b):
             inc[t].update(combinations(a,t))
     # Inclusion-exclusion counts each pair with intersection size one.
     B=sum((-1)**(t-1)*t*sum(comb(d,2) for d in inc[t].values()) for t in range(1,4))
-    return B,len(labels)
+    return B,len(labels),inc[1],unrestricted,injective
 
 def profile_checks():
     assert beta3((1,1,1),F(3,2))==F(7,96)
@@ -279,13 +284,47 @@ def profile_checks():
     for coeff,theta in [((1,1,1),F(3,2)),((2,3,6),F(11,2)),((-2,3,6),F(7,2)),((1,-1,2),F(1))]:
         beta=beta3(coeff,theta)
         assert beta>0
+        rem=[[v for j,v in enumerate(coeff) if j!=i] for i in range(3)]
+        gs=[gcd(*map(abs,v)) for v in rem]
+        G=lcm(*gs)
+        aut=reduce(lambda a,b:a*b,(factorial(x) for x in Counter(coeff).values()),1)
+        # A two-uniform density has sup <=1/max(|a|,|b|)
+        # and Lipschitz constant <=1/|ab|.  On each residue class,
+        # the squared sum divided by 2 aut^2 is thus bounded/Lipschitz.
+        M0=sum(F(g,max(map(abs,v))) for g,v in zip(gs,rem))
+        L0=sum(F(g*abs(u),abs(v[0]*v[1])) for g,u,v in zip(gs,coeff,rem))
+        sup=M0*M0/(2*aut*aut);lip=M0*L0/(aut*aut)
         for n in (60,120,240,480):
-            B,M=pair_count3(n,coeff,int(theta*n))
-            err=abs(F(B,n**3)-beta)
-            # Explicit loose O(1/N) regression envelope; analytic proof
-            # establishes the asymptotic, not these finite approximations.
-            assert err<=F(3,n),(coeff,n,B,M,err,beta)
-            count+=1
+            b=int(theta*n)
+            assert F(b,n)==theta
+            B,M,deg,U,I=pair_count3(n,coeff,b)
+            predicted={}
+            for x in range(n+1):
+                vals=[]
+                for i,(u,g,v) in enumerate(zip(coeff,gs,rem)):
+                    dstar=n*g*density(v,theta-F(u*x,n)) if (b-u*x)%g==0 else F(0)
+                    # Exact line-lattice rounding: the real interval of
+                    # integer parameters has length dstar, so count error <=1.
+                    assert abs(U[i][x]-dstar)<=1,(coeff,n,i,x,U[i][x],dstar)
+                    # At most three collisions, except the opposite-
+                    # coefficient collapse when the remaining RHS is zero.
+                    if not (sum(v)==0 and b-u*x==0):
+                        assert abs(I[i][x]-dstar)<=4
+                    vals.append(dstar)
+                    count+=2
+                predicted[x]=sum(vals)/aut
+                assert sum(I[i][x] for i in range(3))==aut*deg[(x,)]
+            ideal=sum(v*v for v in predicted.values())/(2*n**3)
+            # Residue-class Riemann bound, from a mesh G/n:
+            # two endpoint pieces plus Lipschitz error, divided by G.
+            assert abs(ideal-beta)<=G*(2*sup+lip)/n
+            # Explicit finite error decomposition, using the exact
+            # overlap overcount correction and coordinate rounding errors.
+            d2=sum(F(deg[(x,)]**2,2) for x in range(n+1))
+            assert d2>=B
+            coord_error=sum(abs(deg[(x,)]**2-predicted[x]**2)/2 for x in range(n+1))
+            assert abs(F(B,n**3)-beta)<=((d2-B)+coord_error)/n**3+G*(2*sup+lip)/n
+            count+=3
     return count
 
 def main():
