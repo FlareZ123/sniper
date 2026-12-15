@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/agent17-lander-column-residue.yml'
       - 'problems/landers-conjecture/sims/check_column_residue17.py'
+      - 'problems/landers-conjecture/sims/trace_residue_certificates.csv'
       - 'problems/landers-conjecture/sims/check_composite_residue17.py'
       - 'problems/landers-conjecture/sims/composite_residue_certificates_agent17.csv'
       - 'problems/landers-conjecture/im-results/composite-residue-moments-agent17.md'
