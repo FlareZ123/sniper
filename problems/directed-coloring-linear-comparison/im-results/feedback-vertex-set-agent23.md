@@ -42,6 +42,22 @@ W^{+,k}_{\vec G,\sigma}(v)\subseteq S_C\cup\{v\},
 
 where C is the component containing v. Hence its cardinality is at most t+1. The orientation was arbitrary, and the ordering may be chosen separately for each orientation, exactly as required by the max-over-orientations/min-over-orderings definition. This proves the claimed graph-level bound.
 
+## Strong-parameter companion bound
+
+The same bounded-feedback-vertex-number hypothesis also gives, for every radius k,
+
+\[
+\overrightarrow{\mathrm{col}}_k^+(G)\le t+1,
+\qquad
+\overrightarrow{\mathrm{col}}_k(G)\le t+2.
+\]
+
+For the first inequality, fix an orientation and put each S_C first, followed by topological orders of the oriented forest components of C-S_C. A directed path avoiding S_C strictly increases in this order, so it cannot have its endpoint x earlier than its start y, as required for (+)-strong reachability. If it meets S_C, its minimum endpoint must be in S_C. Thus the (+)-strong set is contained in S_C union {y}.
+
+For the two-sided inequality, use a different order: put S_C first, then order each rooted tree of C-S_C in preorder (each parent before its descendants, with every rooted subtree contiguous). If a strongly reachable endpoint x is obtained by a path meeting S_C, then x lies in S_C. If the path avoids S_C, it is the unique tree path. Since x must be earlier than y and every internal vertex must be at least y in the order, x can only be the parent of y: an earlier ancestor at distance at least two has an internal ancestor before y, and a vertex in another branch has the lowest common ancestor with y as an internal vertex before y; descendants are later than y. Therefore every two-sided strong-reachability set is contained in S_C union {parent(y), y}, of size at most t+2 (with the parent omitted at a root). The ordering is independent of the orientation, so the max-over-orientations bound follows.
+
+This is an additive-one comparison in terms of the structural parameter t, not yet a comparison in terms of \(\overrightarrow{\mathrm{col}}_k^+(G)\); no universal strong-half conclusion for Problem 3.5 is claimed. It does show that bounded-feedback-vertex-number classes cannot furnish a counterexample to the strong half by making the two-sided strong parameter unbounded.
+
 ## Proof of the two-sided radius lower bound
 
 Fix 1≤k≤D and choose k+1 consecutive vertices v_0,v_1,\ldots,v_k on a diametral path in a component of diameter D. Orient these k path edges consistently from v_0 toward v_k; orient all other edges arbitrarily. No induced-path assumption is needed.
