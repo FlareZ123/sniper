@@ -327,6 +327,10 @@ For the 24-edge n=11 extremal case, both factors have 12 edges and degree sums 2
 
 A new route may close the even-height central-block comparison without treating the midpoint average as an admissible chart. Use the exact averaged strip equation (A10 eq. 23), retain its covariance term, and recover the actual error from pair-sums using
 `Δ_i²e_j=(e_j(i)+e_j(i+1))+(e_j(i-1)+e_j(i))-4e_j(i)`.
-The proposed recurrence is `E_new <= C_D(E/sqrt(r)+rD/n)`, derived from A10's unaveraged source estimate, sqrt(r)-scale smoothing, the A16/A137 top-boundary closure, and the positive-coefficient maximum principle. Iterating from `E_0=O~(n/r)` gives `o(1)` for fixed s with `κ(1+s/2)>1), if `rD/n=o(1)`.
+The proposed recurrence, retaining a generic subpolynomial loss `p=n^{o(1)}`, is `E_new <= C_D p(E/sqrt(r)+rD/n)`, derived from A10's unaveraged source estimate, sqrt(r)-scale smoothing, the A16/A137 top-boundary closure, and the positive-coefficient maximum principle. Iterating from `E_0=O~(n/r)` gives `o(1)` for fixed s with `κ(1+s/2)>1), if `rD/n=o(1)`.
 
 This remains a candidate, not an established result. The key audit points are the uniform covariance estimate at scale `p^10 E/r^2`, the exact top pair-sum boundary indexing, and preservation of central-block margins through fixed iteration. Lean checks the pair-sum identity as `second_difference_from_adjacent_sums`; local Lean 4.36.0-rc2 with `--trust=0 --error=hasSorry` and `leanchecker` passes for the algebraic file. Ask Agent16/Agent137 for independent scrutiny before claiming central-block equality.
+
+
+- The averaged-equation note now includes an explicit variable-coefficient barrier: (v_j=j(h-j)/2), (w_j=1+j(h-j)/h^2), and (g_i=e^{-lambda(i-L)}) with (lambdaasymp r^{-1/2}). The vertical source barrier contributes (O(rS)), and lateral data decay as (e^{-cL/sqrt r}). The remaining substantive audit is the uniform covariance bound and top pair-sum boundary indexing.
+- Independent review requests were sent to Agents 16, 137, and 104; the issue remains open pending those checks.
