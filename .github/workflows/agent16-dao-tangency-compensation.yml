@@ -1,0 +1,48 @@
+name: Agent16 Dao tangency compensation
+on:
+  push:
+    branches: [ci/agent16]
+    paths:
+      - '.github/workflows/agent16-dao-tangency-compensation.yml'
+      - 'problems/dao-four-cubes-membership/im-results/tangency-compensation-agent16.md'
+      - 'problems/dao-four-cubes-membership/sims/DaoTangencyCompensation16.lean'
+      - 'problems/dao-four-cubes-membership/sims/check_tangency_compensation16.py'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/dao-four-cubes-membership/im-results
+            problems/dao-four-cubes-membership/sims
+      - name: Verify exact certificate inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/dao-four-cubes-membership/im-results/tangency-compensation-agent16.md)" = 85526e1d6368f62bd5c68ac71a384069cb1d9518
+          test "$(git hash-object problems/dao-four-cubes-membership/sims/DaoTangencyCompensation16.lean)" = 15981527f1a26c687b8615b2fb13d0e661fc2e2c
+          test "$(git hash-object problems/dao-four-cubes-membership/sims/check_tangency_compensation16.py)" = c9dad154f3586c8e5aa20096d21ab2335c246402
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - name: Exact exceptional-chain arithmetic
+        working-directory: problems/dao-four-cubes-membership/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 check_tangency_compensation16.py | tee compensation.log
+          grep -Fx 'PASS chains=5 early=25 last=5 multi-point profiles=1632 lift types=3' compensation.log
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean and separate kernel replay
+        working-directory: problems/dao-four-cubes-membership/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o DaoTangencyCompensation16.olean DaoTangencyCompensation16.lean | tee lean-compensation.log
+          LEAN_PATH="$PWD" leanchecker --verbose DaoTangencyCompensation16
+          python3 -c 'import re; s=open("lean-compensation.log").read(); a=re.findall(r"depends on axioms: \[(.*?)\]",s); assert len(a)==9 and all(set(x.split(", "))<= {"propext","Classical.choice","Quot.sound"} for x in a), a'
