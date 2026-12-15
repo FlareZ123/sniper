@@ -1,0 +1,42 @@
+name: Agent79 golden one-exception exact certificate
+on:
+  push:
+    branches:
+      - ci/agent79
+    paths:
+      - 'problems/imaginary-independence-root-minimum/sims/golden-one-exception-agent79.py'
+      - '.github/workflows/agent79-golden-one-exception.yml'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - q: 7
+            z1: 1
+          - q: 7
+            z1: 2
+          - q: 7
+            z1: 3
+          - q: 8
+            z1: 1
+          - q: 8
+            z1: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Discover and independently replay integer certificate
+        run: |
+          python problems/imaginary-independence-root-minimum/sims/golden-one-exception-agent79.py ${{ matrix.q }} ${{ matrix.z1 }} --certificate certificate.json
+          python -S problems/imaginary-independence-root-minimum/sims/golden-one-exception-agent79.py ${{ matrix.q }} ${{ matrix.z1 }} --certificate certificate.json --verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: golden-certificate-q${{ matrix.q }}-z${{ matrix.z1 }}
+          path: certificate.json
