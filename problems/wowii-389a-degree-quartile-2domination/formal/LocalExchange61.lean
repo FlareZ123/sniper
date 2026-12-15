@@ -3,8 +3,8 @@ import Std
 /-!
 A compact kernel-checked certificate for path-augmenting cut exchanges.
 The graph-specific path motif is checked by the companion exact Python
-search; this file proves that any valid strict exchange preserves 2-domination
-and reduces the cut-side 2-dominating set by exactly one when |U|=|S|+1.
+search; this file proves that any strict exchange preserves 2-domination
+and improves the cut-side 2-dominating set whenever |U|>|S|.
 -/
 namespace LocalExchange61
 
@@ -109,6 +109,23 @@ theorem strict_exchange_certificate {n : Nat}
     (adj : Fin n → Fin n → Bool) (A U S : Fin n → Bool)
     (hUA : ∀ x, U x = true → A x = true)
     (hSA : ∀ x, S x = true → A x = false)
+    (hSize : count S < count U)
+    (hU : ∀ x, U x = true →
+      2 ≤ adjCount adj (exchanged A U S) x)
+    (hB : ∀ x, A x = false → S x = false →
+      2 ≤ adjCount adj (exchanged A U S) x) :
+    twoDom adj (exchanged A U S) ∧
+      count (exchanged A U S) < count A := by
+  constructor
+  · exact exchange_two_dom adj A U S hU hB
+  · have hle : count U ≤ count A := count_mono (vertices n) U A hUA
+    rw [count_exchange A U S hUA hSA]
+    omega
+
+theorem one_vertex_exchange_certificate {n : Nat}
+    (adj : Fin n → Fin n → Bool) (A U S : Fin n → Bool)
+    (hUA : ∀ x, U x = true → A x = true)
+    (hSA : ∀ x, S x = true → A x = false)
     (hSize : count U = count S + 1)
     (hU : ∀ x, U x = true →
       2 ≤ adjCount adj (exchanged A U S) x)
@@ -133,7 +150,7 @@ theorem three_for_two_certificate {n : Nat}
       2 ≤ adjCount adj (exchanged A U S) x) :
     twoDom adj (exchanged A U S) ∧
       count (exchanged A U S) + 1 = count A := by
-  apply strict_exchange_certificate adj A U S hUA hSA
+  apply one_vertex_exchange_certificate adj A U S hUA hSA
   · omega
   · exact hU
   · exact hB
