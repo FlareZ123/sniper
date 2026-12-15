@@ -1,0 +1,43 @@
+name: Agent41 exact closure and subdivision theorems
+on:
+  push:
+    branches:
+      - ci/agent41
+    paths:
+      - '.github/workflows/agent41-fidom-closure.yml'
+      - 'problems/goddard-henning-planar-fidom-equality/FidomClosure41.lean'
+      - 'problems/goddard-henning-cubic-fidom/sims/SubdivisionFIDOM41.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/goddard-henning-planar-fidom-equality/FidomClosure41.lean
+            problems/goddard-henning-cubic-fidom/sims/SubdivisionFIDOM41.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Replay literal graph semantics and exact arithmetic
+        shell: bash
+        run: |
+          set -euo pipefail
+          check() {
+            local dir="$1" name="$2" sha="$3" n="$4"
+            (
+              cd "$dir"
+              test "$(git hash-object "$name.lean")" = "$sha"
+              lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$name.olean" "$name.lean" | tee lean.log
+              test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' lean.log)" -eq "$n"
+              if grep -Eq 'sorryAx|ofReduceBool|Lean.ofReduceBool' lean.log; then exit 1; fi
+              if grep 'depends on axioms:' lean.log | grep -Ev '\[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]$'; then exit 1; fi
+              LEAN_PATH="$PWD" leanchecker "$name"
+            )
+          }
+          check 'problems/goddard-henning-planar-fidom-equality' FidomClosure41 a6dffc54bbf5b56dc74dfef63ec4ef43d28e7c39 13
+          check 'problems/goddard-henning-cubic-fidom/sims' SubdivisionFIDOM41 061386ce8e5657552dabc2b03a856264d2245c27 11
+          echo "PASS: exact closure, nested pair, K33-free bridge and subdivision certificates"
