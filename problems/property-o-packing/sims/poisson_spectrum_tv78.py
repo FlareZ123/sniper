@@ -63,6 +63,15 @@ def verify():
             for i in range(j):
                 product_value *= Fraction(k - j + 1 + 2 * i, k + 1 + i)
             assert 1 - product_value <= Fraction(j * (j + 1), 2 * (k + 1))
+            A = Fraction(j * (j + 1), 2)
+            B = Fraction(j * (j + 1) * (j * j + j + 2), 8)
+            second_order_error = abs(product_value - (1 - A / k + B / (k * k)))
+            assert k * k * second_order_error <= 3 * (j + 1) ** 6, (k, j)
+        for j in range(k + 1, k + 6):
+            A = Fraction(j * (j + 1), 2)
+            B = Fraction(j * (j + 1) * (j * j + j + 2), 8)
+            second_order_error = abs(1 - A / k + B / (k * k))
+            assert k * k * second_order_error <= 3 * (j + 1) ** 6, (k, j)
         for r in range(1, k + 1):
             tail_from_spectrum = sum(t[r:], Fraction(0))
             tail_from_inversion = sum(((-1) ** (j - r) * comb(j - 1, r - 1) * a[j]
@@ -119,7 +128,7 @@ def verify():
                               Decimal("0.008") if k == 200 else Decimal("0.004"))
             assert tail_error < tail_tolerance, (k, r, tail_error)
 
-    print("PASS: composition identity k<=12; exact spectra and tail inversion k<=100; TV bound k=3..100; two-term coefficient, TV, and separated-tail asymptotics k=100,200,400")
+    print("PASS: composition identity k<=12; exact spectra, first/second product bounds, and tail inversion k<=100; TV bound k=3..100; two-term coefficient, TV, and separated-tail asymptotics k=100,200,400")
 
 
 if __name__ == "__main__":
