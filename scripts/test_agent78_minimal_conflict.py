@@ -62,3 +62,13 @@ for relative, expected_blob, required in SOURCES:
     print(f"PASS: {relative} ({blob})")
     print(f"PASS: {len(required)} declarations kernel-checked")
 print(version)
+
+python_test = ROOT / "problems/priority-queue-layout-density-conflicts/sims/check_BExtensionHardness78.py"
+result = subprocess.run(
+    ["python3", str(python_test)], cwd=ROOT, text=True, capture_output=True
+)
+if result.returncode:
+    sys.stderr.write(result.stdout)
+    sys.stderr.write(result.stderr)
+    raise SystemExit(result.returncode)
+print(result.stdout, end="")
