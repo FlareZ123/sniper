@@ -12,6 +12,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # The exact valuation assertion is checked against the full transfer-DP coefficient table.
     steps:
       - uses: actions/checkout@v4
       - name: Compile exact transfer-DP regression
