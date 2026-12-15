@@ -54,6 +54,8 @@ These later scopes remain author-level and require distinct nonauthor reviews. E
 
 [Cubic and quartic refinement](im-results/prime-power-cubic-quartic-agent91.md): the same exact value 30 holds for p=5 and e=3,4 for **every prime q>30**. The stronger equal-exponent simple-factor split and a complete divisor census (six exceptional triples, all excluded) avoid a primitive-group catalogue. [Exact arithmetic script](sims/prime_power_cubic_quartic91.py); independent review and push replay pending.
 
+[Complete square-cofactor family and exact composite degrees](im-results/prime-square-completion-agent91.md): the pinned PrimGrp socle classification and explicit order/orbit calculations discharge the earlier finite conditions at245,475,605,775 and prove **m_L(5q²)=30 for every prime q≥5**, plus **m_L(275)=30**. The degree275 proof includes odd-regular label obstructions, faithful block-action analysis, and two-fiber permutation arguments. All are author-level classification-dependent proofs, not a claim of passing queued CI. [Degree385 construction](im-results/degree385-folded-johnson-agent91.md) gives **m_L(385)≤25<30**, with a fully explicit 9650-vertex graph of connectivity25; exact minimum still open. No original-problem count change.
+
 ### Exact formal and finite evidence
 
 The unbounded fixed-prime arithmetic tail in [PrimeSaturation91.lean](sims/PrimeSaturation91.lean), source `144b1187eff2ce63086d2f12ae45e452a26a24db`, passes all16 expanded statements, compilation, ordinary-kernel replay and the axiom audit in [run49338891886](https://github.com/FlareZ123/sniper/actions/runs/49338891886); see its [scope](im-results/prime-saturation-formal-scope-agent91.md).
