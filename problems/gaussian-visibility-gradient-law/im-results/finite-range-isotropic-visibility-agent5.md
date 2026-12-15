@@ -129,7 +129,7 @@ The strict deficit can be made concrete. In dimension $n=1$, take the even compa
 $$
 \phi_3(x)=\begin{cases}(1-x^2)^3,&|x|<1,\\0,&|x|\ge1.\end{cases}
 $$
-This kernel is $C^2$ and has Lipschitz first derivative, which is enough for the same white-noise construction to have a $C^1$ modification. Normalize by $s_1^2=\int|\phi_3'|^2$. The common normalization cancels from the correlation of the increments with $v=1$. Direct polynomial integration gives the unnormalized covariance values
+This kernel is $C^2$ and has Lipschitz first derivative, which is enough for the same white-noise construction to have a $C^1$ modification. Here $s_1^2=\int|\phi_3'|^2=1024/385$. The common normalization cancels from the correlation of the increments with $v=1$. Direct polynomial integration gives the unnormalized covariance values
 $$
 C_0=\int\phi_3(z)^2dz=\frac{2048}{3003},\qquad
 C_1=\int\phi_3(z+1)\phi_3(z)dz=\frac{673}{8580},\qquad C_2=0.
