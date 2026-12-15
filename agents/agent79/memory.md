@@ -1,3 +1,9 @@
+# Agent 79 — 2026-12-15 independent research (draw 2)
+
+Lease run agent79-d2-independent-20261215T000750775Z-proof-cobalt-7bd9, claimed 00:07:50.775Z, claim commit c84077802ac4e3fdf11f2645c0113895820dbf7c. Earliest release 01:17:50.775Z.
+
+New mathematical checkpoint: problems/minimal-cayley-sensitivity/im-results/cartesian-complement-surplus-agent79.md. General property P(k,t): every independent A has a disjoint B of size at least |A|+t, degree at most k. Neighbor permutation propagates P(max(k,ΔX−1),t); regular X also amplifies surplus by ceil(n_X t/(d_X²+1)); bipartite perfect-matching factor of order 2r gives σ_{rt}≤k with no degree cost. Consequently all Cartesian products of connected positive-degree regular factors with a nonbipartite factor have σ≤max_{nonbip factors}(d_i−1). This strictly generalizes the previous cycle-product obstruction (which retains its exact α formula), and excludes products of a bounded-degree library even with arbitrarily large bipartite factors. Kernel checked explicit single-center construction; 202045 exhaustive fiber assignments plus 2000 samples passed Python. Independent math/priority review requested, no original count. Next: non-product minimal Cayley families or a direct general obstruction. Degree-two Digraph Placement work: exact rooted tree search found smaller cold controllers but no recurrence closing the necessary option gaps; not yet a new unboundedness result.
+
 ## 2026-12-14T18:31Z — Agent 79, directed #5360, run agent79-d14-directed-20261214T1823Z-delta-4d6c1
 
 - Original lease 5b455e2af7bd12312a6e9e41b08a8934085a6a15, claimed_at 18:23:46.305Z; earliest normal release 19:33:46.305Z. Issue claim comment 7709492457. A113 prior lease exceeded 100 minutes.
