@@ -54,3 +54,27 @@ g++ -O3 -std=c++20 core69_extension_agent131.cpp -lcadical -lpthread -o core69
 ```
 
 These are exact positive-certificate exclusions for the listed branches (author-level, independent review pending), not a whole shape-69 UNSAT result. In particular no claim that all 9464 classes are excluded. Remaining work: reduce the extension census cost, exploit the stronger star-normalized Gram clauses from [A131 rank-witness note](rank-witness-normalization-agent131.md), complete all colored-core branches, and apply to other residual shapes. Overall [16,18] unchanged.
+
+## 5. Generalized quotient descriptor and batched hereditary coverage
+
+There are exactly 33 of the 2841 normalized order-16 row words in the pinned A58 census containing an induced core 000000111222 after identifying two independent types occurring three times each. Their IDs are 65,66,67,68,69,73,138,139,140,144,145,146,281,282,283,287,288,289,311,539,540,541,545,546,547,569,644,986,996,1017,1623,1630,2334. In all 33 the four outside types modulo the rank-two row span H0 have multiplicities (2,2) or (2,1,1), and none is zero. This includes both difficult benchmark families 69 and 145.
+
+For the original positions, write g_j for the 12-bit indicator of core positions after outside vertex j. Then
+```
+q(w_j) = q(U_H z_j^t + g_j).
+```
+For any outside relation lambda with h = sum_{j:lambda_j=1} z_j in H0, the relation RHS is q(U_H h^t + sum g_j), and transforms by the actual canonical relabeling of the core. A dual transformation adds q(1_H)=63 to this RHS iff lambda has odd weight. Order the outside vertices with a repeated quotient type first. In the (2,2) case the two equations are q(w2)=q(w1)+a and q(w4)=q(w3)+b; in the (2,1,1) case they are q(w2)=q(w1)+a and q(w4)=q(w1)+q(w3)+b. The pair (a,b) is retained for every canonical core and every original coefficient assignment. This is a uniform generalization of Section 2; no outside-arc constraint is imposed. For shape 145 (000001022244489e), use outside positions 13,15,5,14 (zero-based). The coefficient sums are 3,0 in the reduced core basis and the gap masks are 0,4064; the latter reduces to the last zero-vertex bit before canonicalization, or the first under duality. In shape 69 the same coefficient sums have both gap masks zero.
+
+The independent Python checker reconstructs full symmetric B from random U,C for every one of the 33 shapes, applies independent random allowed core relabelings and duality, and directly compares both relations. Local result: **13,200 comparisons passed** (200 full matrices per shape). This confirms the quotient/gap calculation, not full family UNSAT.
+
+The hereditary single-pattern stage can be batched. For k=0,1,2,3 enumerate positive Gram/order representations on exactly 8+k core vertices, allowing core deletion. For each representation enumerate all possible added-vertex labels and insertion slots on the corrected order. The resulting out-pattern restriction on the retained core certifies all lifts on the deleted core positions simultaneously. Every certified extension retains 9+k vertices with rank at most k, so it has full cost <=7. Conversely any such witness containing the new vertex restricts to a representation of 8+k core vertices. A witness not containing it would already contradict rho(H)=4. Thus without search caps the batched stage gives the same single-pattern cover as the literal per-pattern search. At key 25616, the batch counts 3,0,162,108 exactly match the old counts and every nonabsorbed pattern was independently compared: **zero mismatches**.
+
+Additional local exact positive-certificate exclusions in shape 69 (disjoint from the 16 completed classes in Section 4):
+- canonical index range 100..109: 10 classes, 132/132 parameter pairs, 672 core models;
+- 1000..1009: 10 classes, 130/130 parameter pairs, 704 core models;
+- 5000..5009: 10 classes, 92/92 parameter pairs, 256 core models;
+- 9000..9004: 5 classes, 60/60 parameter pairs, 240 core models;
+- indices 157+271j <9464: 35 classes, 452/452 parameter pairs, 2416 core models.
+All five runs completed with zero remaining tuples, no low-core, representation, or tuple cap. Individual pair searches can be capped, but only positive verified witnesses eliminate tuples. In shape 145 the first ten classes also completed with all parameter pairs excluded (80 pairs, 160 models). These are separate families, not a proof of either entire shape.
+
+[Generalized batched source](https://github.com/FlareZ123/sniper/blob/832973472776d9d2089658f82a98e77bb9d9656b/problems/wang-yang-lu-even-blowup-inversion/sims/general_core_agent131.cpp), [independent relation checker](https://github.com/FlareZ123/sniper/blob/832973472776d9d2089658f82a98e77bb9d9656b/problems/wang-yang-lu-even-blowup-inversion/sims/verify_general_core_agent131.py), [push-only workflow](https://github.com/FlareZ123/sniper/blob/832973472776d9d2089658f82a98e77bb9d9656b/.github/workflows/agent131-core-census.yml), [run 49516590362](https://github.com/FlareZ123/sniper/actions/runs/49516590362) at exact commit 832973472776d9d2089658f82a98e77bb9d9656b. It tests the descriptor and batch/literal benchmark, shape-145 first ten, and 16 disjoint stride-16 shards of shape-69 indices 135..9463 (the previous workflow covers 0..134). Timeout and tuple caps explicitly retain unknowns. All three new CI runs remain queued as of this checkpoint, so local results are not described as independently reproduced. Full family status remains open.
