@@ -10,6 +10,7 @@ on:
       - 'problems/bivector-cross-product-spectrum/sims/bv10_cartan_independent34.py'
       - 'problems/bivector-cross-product-spectrum/sims/bvcp11_cyclic_extension_agent34.py'
       - 'problems/bivector-cross-product-spectrum/sims/so5_cartan_comass_agent34.py'
+      - 'problems/bivector-cross-product-spectrum/sims/k5_triangle_comass_agent34.py'
       - 'problems/bivector-cross-product-spectrum/sims/BV10Cartan.lean'
       - 'problems/bivector-cross-product-spectrum/sims/BVCPComass34.lean'
       - '.github/actions/setup-pinned-lean/**'
@@ -53,6 +54,13 @@ jobs:
           python3 problems/bivector-cross-product-spectrum/sims/so5_cartan_comass_agent34.py | tee so5-cartan.log
           grep -F 'PASS: so(5) Cartan 3-form has contraction Gram 3I' so5-cartan.log
           grep -F 'CONCLUSION: the so(5) Cartan contraction cannot extend to an 11D BVCP' so5-cartan.log
+      - name: Exhaustively check all signed K5-triangle contractions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 problems/bivector-cross-product-spectrum/sims/k5_triangle_comass_agent34.py | tee k5-triangle.log
+          grep -F 'PASS: all 1024 signings have a four-set comass witness squared 2/3' k5-triangle.log
+          grep -F 'CONCLUSION: no signed K5-triangle form extends to an 11D BVCP' k5-triangle.log
       - uses: ./.github/actions/setup-pinned-lean
       - name: Kernel-check exact finite rank and identity certificates
         shell: bash
