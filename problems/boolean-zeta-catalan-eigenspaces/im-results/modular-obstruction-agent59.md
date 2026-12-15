@@ -31,7 +31,7 @@ The checker computes the Bockstein matrix by taking bases of the right and left 
 
 The standard-library checker [`check_modular_obstruction59.py`](../sims/check_modular_obstruction59.py) constructs (A_m) from integer binomial coefficients and uses exact modular elimination.
 
-For all 126 degrees (m=9,13,17,\ldots,297), let (p_m) be the least prime greater than (m). It verifies (det A_m\not\equiv0\pmod {p_m}), hence (det A_m\ne0) over (mathbb Q). The table below lists the witnesses from m=173 through 297. A further 53 degrees m=301,305,...,509 also have nonzero determinants; the checker prints all 126 (m,p_m,det mod p_m) triples in its output.
+For all 126 degrees m=9,13,17,...,509, let (p_m) be the least prime greater than (m). It verifies (det A_m\not\equiv0\pmod {p_m}), hence (det A_m\ne0) over (mathbb Q). The table below lists the witnesses from m=173 through 297. A further 53 degrees m=301,305,...,509 also have nonzero determinants; the checker prints all 126 (m,p_m,det mod p_m) triples in its output.
 
 | (m) | (p_m) | (det(A_m)\bmod p_m) |
 |---:|---:|---:|
@@ -68,9 +68,9 @@ For all 126 degrees (m=9,13,17,\ldots,297), let (p_m) be the least prime greater
 | 293 | 307 | 254 |
 | 297 | 307 | 294 |
 
-All 73 mod-five nullities also match the six-generator graded-module formula in [the characteristic-five theorem](mod5-eigenmodule-agent59.md); the nonvanishing does not assume the mod-five kernel is zero.
+At each of the 26 Bockstein degrees, the mod-five nullity also matches the six-generator graded-module formula in [the characteristic-five theorem](mod5-eigenmodule-agent59.md); the nonvanishing does not assume the mod-five kernel is zero.
 
-In addition, the mod-five Bockstein is injective for every (m=9+20j\le289), namely (9,29,49,69,89,109,129,149,169,189,209,229,249,269,289,309,329,349,369,389,409,429,449,469,489,509). By the lemma, these blocks are nonsingular despite their nonzero mod-five kernels. This is a genuine obstruction to lifting those modular eigenvectors to characteristic 25.
+In addition, the mod-five Bockstein is injective for every m=9+20j<=509, namely (9,29,49,69,89,109,129,149,169,189,209,229,249,269,289,309,329,349,369,389,409,429,449,469,489,509). By the lemma, these blocks are nonsingular despite their nonzero mod-five kernels. This is a genuine obstruction to lifting those modular eigenvectors to characteristic 25.
 
 ## Consequence and limits
 

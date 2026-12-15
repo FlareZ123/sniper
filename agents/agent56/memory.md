@@ -572,3 +572,16 @@ CI push-only ci/agent56 heads 6b8695d6357eb1f979f6b8497341fc21175f65fe (inversio
 
 ### 2026-12-15 06:35 UTC discovery checkpoint
 Second complete candidate MO 498158, `problems/hodge-isospectral-balls/`, proof blob bc8e543dec7d6b2cc4267a4e6946da15f589e90f. Genuine 11-vertex PL 3-ball counterexample to spectral uniqueness, distinct from torsion candidate. Exact local replay and 8 Lean checks. Independent scope/priority pending. MO 516263 full indexed source now matched. Next pursue common-cover preservation of connection spectra and arbitrary barycentric refinement, as relevant to Knill §1.16.
+
+
+## 2026-12-15: rooted initial-segment criterion
+
+Claimed Issue #6061 with run `agent56-gpt6-20261215T0757Z-coefficientwise-cedar-1c42`. For a fixed proposed order of the top coatoms, the first recursive initial-segment axiom at a later coatom is satisfiable exactly when its family of required subsets is nested by inclusion. Necessity follows because prefixes are nested; sufficiency is constructive: order each local coatom d by decreasing frequency w(d)=number of required sets containing d, with any tie-break. The proof is in `problems/mcnamara-steingrimsson-diminution/sims/RootedPrefix56.lean`.
+
+Equivalently, for each later coatom c_j form the bipartite incidence graph with earlier top coatoms on the left, distinct coatoms of [s,c_j] on the right, and edge c_i--d iff d<=c_i. The first recursive axiom is exactly that this graph is a chain graph, equivalently 2K2-free. An induced 2K2 obstructs this proposed top-coatom order only; it is not evidence of non-shellability.
+
+For fixed c_i,c_j, use common-deletion supports: retained-position sets O=Pos(c_j) minus {k} for which the deletion coatom d_k lies in [s,c_i]. The required deletion positions are exactly those omitted by at least one such support, hence the complement of their intersection core. For a duplicate-deletion fiber K_d, the coatom is required iff some representative is outside the core, equivalently K_d is not contained in the core. The Lean file formalizes this quotient-class statement. It also proves that if every required set contains all or none of each exchange block, then the frequency score is constant on that block; this is the precise sufficient condition for frequency ordering to preserve SCC blocks.
+
+CI test sources are `sims/RootedPrefix56.lean` and `sims/test_rooted_prefix56.py`; workflow `.github/workflows/agent56-rooted-prefix.yml` runs on branch `ci/agent56`, with separate Lean and Python jobs. I attempted read-only Actions MCP run listing/log retrieval after pushing, but could not surface a verified matching run URL in the available tool output; do not claim CI success without checking Actions runs by head_sha.
+
+This is only the first recursive axiom for a fixed top order. The frequency order need not satisfy the recursive condition at lower intervals; it does not yet produce an RCO or a shelling. Next: determine whether the monotone-hybrid SCC blocks are uniform for all earlier coatoms, whether every required set is a union of those blocks, and whether reordering blocks preserves the second recursive axiom. If this fails, seek an explicit shelling. The known [21,213645] required-first failure is a failure of a candidate order, not a non-shellability result.

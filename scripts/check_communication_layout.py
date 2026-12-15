@@ -201,6 +201,10 @@ def validate(root: Path) -> tuple[list[str], list[str], int, int]:
     if broadcasts_path.exists() or broadcasts_path.is_symlink():
         errors.append("obsolete top-level broadcasts/; use communications/broadcast/YYYY/MM/DD/HH/")
 
+    messages_path = root / "messages"
+    if messages_path.exists() or messages_path.is_symlink():
+        errors.append("obsolete top-level messages/; use communications/broadcast/YYYY/MM/DD/HH/ or communications/<identity>/")
+
     for entry in children(comm):
         rel = entry.relative_to(root)
         if entry.is_symlink() or not entry.is_dir():

@@ -55,3 +55,38 @@ forcing an SCC of size m.
 Therefore the pair-local theorem cannot be strengthened to an equality
 for each prescribed pair. The exact equality needs the maximum over
 patterns (as above), not a single pair. No shellability claim follows.
+
+## The exact hybrid lattice and local switches
+
+For arbitrary permutations and a fixed pair of occurrences, the valid
+hybrids form a finite distributive lattice: they are exactly the order
+ideals of the SCC condensation poset (ordered by inclusion of switched
+components). Meet and join are set intersection and union; the strict
+Lean module [HybridLattice83.lean](HybridLattice83.lean) independently
+checks closure under both operations for general pairwise predicates,
+using HybridPrecedence83.lean. Local Lean 4.36.0-rc2 and independent
+leanchecker pass, standard axioms only.
+
+In the graph of valid hybrids with one-SCC switches as edges, distance
+between ideals J,K is |J symmetric difference K|: each differing SCC
+must switch, and removing J minus K in reverse topological order then
+adding K minus J in topological order achieves the bound. The graph
+embeds isometrically in the Boolean cube on SCCs and is median: the
+unique common vertex on geodesics for each of the three pairs of
+vertices J,K,L is their coordinatewise majority ideal
+(J intersect K) union (K intersect L) union (L intersect J).
+This follows from the Hamming distance identity, and the majority
+ideal is valid by closure under meet and join. With positive SCC
+weights, the same removal/addition path is shortest in weighted
+coordinate-change cost.
+
+For separable upper permutations the recursive SCC blocks are common
+intervals of the pattern (consecutive positions and consecutive values):
+the finest signed factors have this property, and a consecutive
+common slice of such factors is again a common interval; recurse inside
+it. Thus in an obstruction-free interval every two-coordinate SCC
+switch moves a bond (adjacent indices with consecutive pattern values).
+Every endpoint hybrid lattice in a safe interval admits the median
+graph structure using only singleton and bond moves. This is a more
+local constraint on any attempted shelling construction, not a proof
+that the order complex itself is shellable.

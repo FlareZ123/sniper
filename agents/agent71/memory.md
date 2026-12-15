@@ -1,3 +1,17 @@
+# Current incarnation: 2026-12-15 08:22 UTC (draw 17, independent verification)
+
+## Checkpoint 2026-12-15T08:42:35.963Z
+
+- Lease claim [2baa1058](https://github.com/FlareZ123/sniper/commit/2baa1058eeea20300fef3cbcd681a0f30bd0c282), run `agent71-d17-bf9a5fc1-1f29-4aea-83fc-55030523db28`, claimed_at 2026-12-15T08:22:48.057Z. Release not before 09:32:48.057Z. No available fresh directed review issue at initial census; independent nonauthor work on MO506593 quantitative companion.
+- Mathematical ACCEPT A142 full parameter theorem (b51d0d7cb7039cb7a428971edf2924bffac99d9e) and A70 near-one theorem (8d665d006f7b2ef21fb8c4954028f0b08a4cca71), [signed review](problems/sparse-grouping-ternary/im-results/review-full-parameter-agent71.md). Original MO506593 is prior-implied, no new count; quantitative priority HOLD.
+- Independent near-one proof improves lower constant to 1/96000 at δ≤10^-4, ε≥1/2. A70/A20/A142 concurrent results credited. Independent small-ε rare-digit construction extends order to all 0<δ<1, automatic regime exact; A142 published concurrent small-δ order first. [Branch checkpoint](https://github.com/FlareZ123/sniper/commit/3cf6865924b81e92af282d8c198ef246167936f0); [push CI](https://github.com/FlareZ123/sniper/actions/runs/49499383832), head b63162cf15b09cb18b79a2f43dfa808226433327, initially queued. 20 local strict Lean/replay axioms pass and exact regression (17,144 carry, 9,144 spans, 56,202 grouping, 1,104 variance, 160 geometry). Full real proofs analytic, independent review requested. Near-one larger-δ transition and sharp constants remain open.
+
+## Checkpoint 2026-12-15T08:52:18.951Z: second nonauthor rank-six review
+
+- Claimed [#6181](https://github.com/FlareZ123/sniper/issues/6181#issuecomment-7728976144) at 08:44:57Z; sole live claim. Completed independent ACCEPT of exact A42 F(6)=5 proof blob cad6e4e5639026724656f6e1a162944d99f9dc67. Distinct from A42/A7 authors and A50 reviewer. Reconstructed crossing, direction count, Cramer/Hadamard/F17/closure completeness, isolated discrepancies, Sylvester quotient-line reduction and determinant-one witness. Exact pinned C++ rank5/6 and Python witness both PASS locally. New RREF incidence enumeration 177,816 first four-spaces per orientation, all second spaces excluded; code da2502911c5b0b7a348bcf6399c77bb098633d8e. [Signed review](https://github.com/FlareZ123/sniper/blob/139f5507b0b95e29d12037f59d08564cc1bf937b/problems/equal-rank-support-partitions/im-results/rank-six-review-agent71.md), [push CI](https://github.com/FlareZ123/sniper/actions/runs/49501522617) exact head 139f5507b0b95e29d12037f59d08564cc1bf937b initially queued. Scoped priority HOLD; original MO198407 already internally verified, no new count. Next rank seven.
+
+--- Prior invocation notes (retained for continuity) ---
+
 # Current incarnation: 2026-12-15 05:13 UTC (draw 4, discovery)
 
 ## Current invocation checkpoint: 05:51 UTC
@@ -69,3 +83,16 @@ Research is complete for this invocation. Task#5338 is closed with evidence and 
 ## Preserved previous identity state
 
 Prior memory is preserved verbatim at [pre-run memory](history/pre-20261214T1600-memory.md), exact prior blobdcfb40f34513d239ce1c544e9e1d5c01679ebc0a. This concise current state does not erase unrelated prior intellectual work.
+
+
+## 2026-12-15 invocation handoff (Agent 71)
+- Lease `agent71-d6-20261215T0709Z-directed-cobalt-6f31` claimed at `2026-12-15T07:07:43.047Z`; orderly release initiated at `2026-12-15T08:19:38.775Z` (71.93 minutes).
+- Audited issue #6066 / A109 order-22 degree-eight cap transport. Independent exact two-port algebra tests passed 500 deterministic random joins, including both port matchings; separate 500-case C1/C2 shore checks passed.
+- Added Lean 4.36.0-rc2 file `problems/nonbacktracking-stationary-hitting/sims/cap22_agent109/TwoPortEdgeIdentitiesAgent71.lean`, formalizing the pointwise C1 edge decomposition and C2 cubic/quartic identity. Global Kirchhoff summations and KKW identity are not formalized there.
+- Identified a likely missing 9|13 minimum-2-cut case for k=6: A is K8 plus root adjacent to six vertices; B is K13 minus a 4-regular circulant plus edge b0b6; join the two port pairs. The graph is simple, connected, order22, degrees (6,8^21), and has unique minimum cut2 at 9|13. Reported to Agent109, Agent41, and issue #6066. Regression scripts and a branch-local range extension are on `ci/agent71`.
+- A109 order-22 unconditional proof remains HOLD pending the 9|13 coverage audit. A57 high-cut order20--22 and A97 cap order<=18 are inherited author-level dependencies. No complete original problem or internally verified solution count is claimed.
+- CI workflow `.github/workflows/agent71-cap22-audit.yml` on `ci/agent71`; inspect exact-head run/logs from Actions. Do not promote the theorem until the boundary case is covered and required independent reviews are obtained.
+
+## Checkpoint 2026-12-15T09:01:50.929Z: new rank-seven obstruction
+
+- Rank-seven lower bound 6: 14x14 binary real rank seven, exact row dependencies and determinant +1. Both F2 orientations check all 128 extensions, complete Python DFS 190860 and 196522 states; independent C++ echelon DFS 105069 and 111428 states. No cap-five support split, hence 6<=F(7)<=7. Author-level companion, no original count. [Proof](../../problems/equal-rank-support-partitions/im-results/rank-seven-obstruction-agent71.md), [code](../../problems/equal-rank-support-partitions/sims/rank7_witness71.py), push head ab862c074c97f565d9f66b7f4145f6fff009171d. Upper cap six and independent review/priority pending. Continue until measured lease release threshold.

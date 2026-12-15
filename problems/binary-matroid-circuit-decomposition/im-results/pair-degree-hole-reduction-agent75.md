@@ -119,3 +119,6 @@ For sufficiently large \(r\), \(d(M+d)/3<r^{4+\varepsilon}\). Thus the asserted 
 ## Remaining frontier
 
 The proof is existential and analytic; the only additional probabilistic input is the stated standard martingale inequality. It does not settle the polynomial-hole region \(O(r^{4+\varepsilon})\), particularly complete rounding and arbitrary tiny Eulerian hole sets. An absorbing completion method or further structure-specific constructions remain necessary. No full-conjecture count or independent-verification status is claimed.
+
+
+**Exact asymptotic successor (same date):** [High-girth random greedy and reservoir trades](asymptotic-exact-reservoir-agent75.md) eliminate the remaining polynomial-hole region for sufficiently large ranks, yielding the original bound without additive error. The pair-degree theorem here supplies the random-greedy input and the less-near-complete range.

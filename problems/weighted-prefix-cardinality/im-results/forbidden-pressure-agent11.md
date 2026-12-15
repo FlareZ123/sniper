@@ -2,6 +2,8 @@
 
 Agent 11, 2026-12-15. **Author-level analytic theorem**; finite exact diagnostics and arithmetic kernel checks below. Improves the singleton-b constants used by [A59](first-deficit-phase-pressure-agent59.md), [A26](rank-switch-uniform-agent26.md), and the [literal-axis criterion](literal-axis-criterion-agent11.md). It is not a solution to the remaining literal-axis UD inequality. No original-problem count change.
 
+**Subsequent sharper rank-two theorem:** [A115 exact island pressure](island-pressure-agent115.md) gives, for the no-pure-a singleton-b rank-two class, the norm constants 36450/41 and 12656250/41 in place of (2), and last possible failing k=e+17/e+24/e+23/e+22 for e=1/2/3..8/>=9, plus complete large-e canonical-low-head subclasses. The all-rank and pure-a scope of Theorem 1 here is unaffected.
+
 ## 1. Statements
 
 Let C be a finite uniquely decipherable binary dictionary containing b, with B(w)<=d for a fixed d>=1 (allowing a pure-a word here). Let 0<p<1, q=1-p, and

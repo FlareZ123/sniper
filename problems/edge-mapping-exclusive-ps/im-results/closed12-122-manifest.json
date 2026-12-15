@@ -1,0 +1,122 @@
+{
+  "generator_commit": "aee7dc026ad3ef856ae94f4ab69e09e6174616fa",
+  "dependency_commit": "9e43301b719b8a2ecc59f02e611bf3eb5f1c845a",
+  "checker_blob": "b2009d49053c698eda8f7f8c0e87de0cca367e82",
+  "lean": "4.36.0-rc2",
+  "cadical": "2.1.2",
+  "environment": "local strict Lean Std.LRAT checker",
+  "rows": [
+    {
+      "shape": [
+        1,
+        11,
+        0
+      ],
+      "level": 1,
+      "vars": 102604,
+      "clauses": 524946,
+      "cnf_sha256": "dbb119af6df7e3843dd0f1d21f9cc4c1a391da5581d0b17d86f3e64d17087149",
+      "lrat_sha256": "6326a9c2d4eb6393415b7ea2a32ae72355f7ab3ef34e604ee85a60713f83b6be",
+      "steps": 97150,
+      "status": "LEAN_UNSAT"
+    },
+    {
+      "shape": [
+        2,
+        10,
+        0
+      ],
+      "level": 1,
+      "vars": 102606,
+      "clauses": 524910,
+      "cnf_sha256": "7c23fb088e8bbea0ce6c94e1cdbd2b9b5976b9c39164787004c915e8db2cefe5",
+      "lrat_sha256": "797652bd0aa384d519202b39812364bacc5609dd18b0468b50f753b9fb6d0aa1",
+      "steps": 61732,
+      "status": "LEAN_UNSAT"
+    },
+    {
+      "shape": [
+        3,
+        9,
+        0
+      ],
+      "level": 1,
+      "vars": 102606,
+      "clauses": 524875,
+      "cnf_sha256": "ad43454f6dbc527ddf53441ec669752f641009f5a7086726338aa30d932ff294",
+      "lrat_sha256": "d0f0b755b01fe0c0893edf9fe831c544c60413fcc8efb1fb1be1ce5984855639",
+      "steps": 71547,
+      "status": "LEAN_UNSAT"
+    },
+    {
+      "shape": [
+        4,
+        8,
+        0
+      ],
+      "level": 1,
+      "vars": 102606,
+      "clauses": 524843,
+      "cnf_sha256": "ce7efb77d8876b8d40198e8cc9a39f6db59e9afe9d3b831529ee248d9860a3c3",
+      "lrat_sha256": "d47b79feb8ca6103cc1206f30687de55b1dfa62acdfaf59f4fee3419b76d6b01",
+      "steps": 56155,
+      "status": "LEAN_UNSAT"
+    },
+    {
+      "shape": [
+        5,
+        7,
+        0
+      ],
+      "level": 1,
+      "vars": 102606,
+      "clauses": 524811,
+      "cnf_sha256": "0f9b09055129e4e63b793876962bde1a0be51441bd89d82ee49673424167e551",
+      "lrat_sha256": "31ed6f4a4b4adc4a13e15c41fa78794ec0a9f0144174e78d41ac0c95e6a4e669",
+      "steps": 96282,
+      "status": "LEAN_UNSAT"
+    },
+    {
+      "shape": [
+        6,
+        6,
+        0
+      ],
+      "level": 1,
+      "vars": 102606,
+      "clauses": 524779,
+      "cnf_sha256": "94afd5c1a6c608ee3a9808d574162032c51e2f3c0210f2ed979ad34d781f1cdd",
+      "lrat_sha256": "95fb2f1e095ebfd49a17c53df27a3919b828bc43c05c531bcbac7f451388728d",
+      "steps": 90326,
+      "status": "LEAN_UNSAT"
+    },
+    {
+      "shape": [
+        12,
+        0,
+        0
+      ],
+      "level": 1,
+      "vars": 102606,
+      "clauses": 524587,
+      "cnf_sha256": "ec376f22814970df166eeaf77e8f95c97e8e37bc5a1e63122a11bd8a78e8845d",
+      "lrat_sha256": "f8ab8b95a5d80c372c87e9d9817fb7f58639e6799fe5fce82ffc3db9d0d01d84",
+      "steps": 59114,
+      "status": "LEAN_UNSAT"
+    },
+    {
+      "shape": [
+        2,
+        0,
+        2
+      ],
+      "level": 1,
+      "vars": 102516,
+      "clauses": 525550,
+      "cnf_sha256": "bd7d72124589197a1ef998278ec6d9d70566914e6b0a779f586cba4f9cb3f6a0",
+      "lrat_sha256": "1079cee83f566c756c2cb010ad0d3feb6d1a6ed3d66b445e26f8460d2f24e88a",
+      "steps": 68519,
+      "status": "LEAN_UNSAT"
+    }
+  ]
+}
