@@ -1,0 +1,42 @@
+name: Agent105 peripheral tight rigidity
+on:
+  push:
+    branches: [ci/agent105]
+    paths:
+      - '.github/workflows/agent105-peripheral-tight.yml'
+      - 'problems/c6-saturation/sims/PeripheralTight105.lean'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/c6-saturation/sims/PeripheralTight105.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean
+        env:
+          LEAN_VERSION: 4.36.0-rc2
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and axiom replay
+        run: |
+          lean --version
+          set -o pipefail
+          lean --trust=0 -DwarningAsError=true problems/c6-saturation/sims/PeripheralTight105.lean 2>&1 | tee "$RUNNER_TEMP/lean-output.txt"
+          ! grep -E 'sorryAx|declaration uses .sorry.' "$RUNNER_TEMP/lean-output.txt"
+          test "$(grep -c "^'PeripheralTight105\..*' depends on axioms:" "$RUNNER_TEMP/lean-output.txt")" -eq 9
+          for name in no_three_to_single pendant_same_mark_missing internal_four_impossible consecutive_links_missing repeat_and_link_missing only_repeats_missing; do
+            grep -F "'PeripheralTight105.$name' depends on axioms: [propext]" "$RUNNER_TEMP/lean-output.txt"
+          done
+          for name in triple_singletons_missing no_four_same_mark clean_requires_four; do
+            grep -F "'PeripheralTight105.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/lean-output.txt"
+          done
