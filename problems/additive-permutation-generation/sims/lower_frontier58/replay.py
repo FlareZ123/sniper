@@ -1,93 +1,176 @@
 """Exact certificate replay. SMT only proposes lemmas; Lean and RUP check them."""
-import argparse,json,pathlib,re,subprocess,sys,concurrent.futures as cf
-from frontier_model import build_near,CASES
-BASE=pathlib.Path(__file__).resolve().parent
-sys.path.insert(0,str(BASE.parent/'three_gap58'))
-from theory import cert,genlean,Z3
+import argparse
+import concurrent.futures as cf
+import json
+import pathlib
+import re
+import subprocess
+import sys
+
+from frontier_model import build_near, CASES
+
+BASE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE.parent / "three_gap58"))
+from theory import cert, genlean, Z3
 from rup import CNF
-def thin(C,lems):
-    z=Z3()
-    raw='\n'.join(['(set-option :produce-unsat-cores true)','(set-option :timeout 60000)']+
-      [f'(declare-const u{i} Bool)' for i in range(len(C.atoms))]+
-      [f'(declare-const {n} Bool)' for n in C.props]+
-      ['(assert '+C.fmt(f)+')' for f in C.base]+
-      [f'(assert (! {C.fmt(f)} :named thm_{i}))' for i,f in enumerate(lems)]+['(check-sat)'])
-    status=z.eval(raw)
-    if status!='unsat':raise RuntimeError('Boolean core '+status)
-    inds=sorted(set(map(int,re.findall(r'\bthm_(\d+)\b',z.eval('(get-unsat-core)')))));z.close()
-    ans=[lems[i] for i in inds];z=Z3();assert z.eval(C.sat_raw(ans))=='unsat';z.close()
-    print('theory lemmas',len(lems),'->',len(ans),flush=True);return ans
-def check_arithmetic(lp,lean,expected):
-    """Kernel-check each arithmetic tautology separately. Boolean validity is
-    already checked by the independent RUP-only LRAT verifier.
-    This avoids the large monolithic bv_decide elaboration and native axiom."""
-    src=lp.read_text()
-    header=src[:src.index('theorem boolean_unsat')]
-    body=src[src.index('theorem arith0 '):src.index('theorem contradiction ')]
-    decls=re.findall(r'^theorem arith\d+ .*?(?=^theorem arith\d+ |\Z)',body,flags=re.M|re.S)
-    assert ''.join(decls)==body and len(decls)==expected
-    names=[re.match(r'theorem (arith\d+) ',d)[1] for d in decls]
-    assert names==[f'arith{i}' for i in range(expected)]
-    namespace=re.search(r'^namespace (\w+)
-    case,choice=CASES[shape];m=build_near(case,0,den=6,choice=choice)
-    inds=json.loads((BASE/'cores.json').read_text())[shape]
-    assert len(inds)==len(set(inds)) and all(0<=i<len(m.constraints) for i in inds)
-    # Pin original unflattened core and independently check the final contradiction.
-    z=Z3();assert z.eval(m.script(timeout=60000,inds=inds))=='unsat';z.close()
-    data=m.certificate_input(inds);(out/(shape+'-input.json')).write_text(json.dumps(data))
-    C,lems=cert(data);lems=thin(C,lems)
-    cnf=CNF(C,lems);lrat=cnf.solve(cadical);_,n=cnf.replay(lrat,False)
-    (out/(shape+'.cnf')).write_text(cnf.dimacs());(out/(shape+'.lrat')).write_text(lrat)
-    obj=dict(ints=C.ints,props=C.props,atoms=[[[k,int(v)] for k,v in a] for a in C.atoms],base=C.base,lemmas=lems)
-    (out/(shape+'.json')).write_text(json.dumps(obj,separators=(',',':')))
-    lp=out/(shape+'.lean');lp.write_text(genlean(C,lems,'b'+shape))
-    check_arithmetic(lp,lean,len(lems))
-    print(f'{shape} PASS core={len(inds)} atoms={len(C.atoms)} theory={len(lems)} CNF={len(cnf.clauses)} RUP={n}',flush=True)
-if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--shape',choices=sorted(CASES),required=True);p.add_argument('--out',required=True);p.add_argument('--lean',default='lean');p.add_argument('--cadical',default='cadical');a=p.parse_args()
-    out=pathlib.Path(a.out).resolve();out.mkdir(parents=True,exist_ok=True);run(a.shape,out,a.lean,a.cadical)
-,header,re.M)[1]
-    chunks=lp.parent/(lp.stem+'-chunks')
+
+
+def thin(C, lemmas):
+    z = Z3()
+    raw = "\\n".join(
+        ["(set-option :produce-unsat-cores true)", "(set-option :timeout 60000)"]
+        + [f"(declare-const u{i} Bool)" for i in range(len(C.atoms))]
+        + [f"(declare-const {name} Bool)" for name in C.props]
+        + ["(assert " + C.fmt(formula) + ")" for formula in C.base]
+        + [
+            f"(assert (! {C.fmt(formula)} :named thm_{i}))"
+            for i, formula in enumerate(lemmas)
+        ]
+        + ["(check-sat)"]
+    )
+    status = z.eval(raw)
+    if status != "unsat":
+        raise RuntimeError("Boolean core " + status)
+    core = sorted(
+        set(map(int, re.findall(r"\\bthm_(\\d+)\\b", z.eval("(get-unsat-core)"))))
+    )
+    z.close()
+    answer = [lemmas[i] for i in core]
+    z = Z3()
+    if z.eval(C.sat_raw(answer)) != "unsat":
+        raise RuntimeError("Thinned Boolean core is not UNSAT")
+    z.close()
+    print(f"theory lemmas {len(lemmas)} -> {len(answer)}", flush=True)
+    return answer
+
+
+def check_arithmetic(lean_file, lean, expected):
+    """Kernel-check each arithmetic tautology separately.
+
+    Boolean validity is checked independently by the RUP-only LRAT verifier.
+    Splitting avoids one oversized monolithic Lean elaboration.
+    """
+    source = lean_file.read_text()
+    marker = "theorem boolean_unsat"
+    if marker not in source:
+        raise RuntimeError("Generated Lean file lacks boolean_unsat marker")
+    header = source[: source.index(marker)]
+    start = source.find("theorem arith0 ")
+    end = source.find("theorem contradiction ")
+    if start < 0 or end < 0 or end < start:
+        raise RuntimeError("Generated Lean file lacks arithmetic proof block")
+    body = source[start:end]
+    declarations = re.findall(
+        r"^theorem arith\\d+ .*?(?=^theorem arith\\d+ |\\Z)",
+        body,
+        flags=re.M | re.S,
+    )
+    if "".join(declarations) != body or len(declarations) != expected:
+        raise RuntimeError(
+            f"Arithmetic declaration parse mismatch: {len(declarations)} != {expected}"
+        )
+    names = [re.match(r"theorem (arith\\d+) ", declaration)[1] for declaration in declarations]
+    if names != [f"arith{i}" for i in range(expected)]:
+        raise RuntimeError("Arithmetic theorem names are not consecutive")
+    namespace_match = re.search(r"^namespace (\\w+)\\s*$", header, re.M)
+    if not namespace_match:
+        raise RuntimeError("Could not identify generated Lean namespace")
+    namespace = namespace_match.group(1)
+    chunks = lean_file.parent / (lean_file.stem + "-chunks")
     chunks.mkdir(exist_ok=True)
-    jobs=[]
-    for i in range(0,expected,24):
-        p=chunks/f'part{i//24:03}.lean'
-        ns=names[i:i+24]
-        p.write_text(header+''.join(decls[i:i+24])+''.join(f'#print axioms {n}\n' for n in ns)+'end '+namespace+'\n')
-        jobs.append((p,len(ns)))
-    def check(pn):
-        p,n=pn
-        result=subprocess.run([lean,str(p)],capture_output=True,text=True,timeout=300)
-        log=result.stdout+result.stderr
-        p.with_suffix('.log').write_text(log)
-        axioms=re.findall(r'depends on axioms: \[(.*?)\]',log,re.S)
-        none=log.count('does not depend on any axioms')
-        good=all(set(x.strip() for x in a.split(',')) <= {'propext','Classical.choice','Quot.sound'} for a in axioms)
-        if result.returncode or not good or len(axioms)+none!=n or 'sorryAx' in log or 'error:' in log:
-            raise RuntimeError(f'{p.name} arithmetic replay failed: {log[-4000:]}')
-        print(p.name,'PASS',n,flush=True)
-        return n
+    jobs = []
+    for i in range(0, expected, 24):
+        part = chunks / f"part{i // 24:03}.lean"
+        selected = declarations[i : i + 24]
+        part.write_text(
+            header
+            + "".join(selected)
+            + "".join(f"#print axioms {name}\\n" for name in names[i : i + 24])
+            + "end "
+            + namespace
+            + "\\n"
+        )
+        jobs.append((part, len(selected)))
+
+    def check(job):
+        part, count = job
+        result = subprocess.run(
+            [lean, str(part)], capture_output=True, text=True, timeout=300
+        )
+        log = result.stdout + result.stderr
+        part.with_suffix(".log").write_text(log)
+        axioms = re.findall(r"depends on axioms: \\[(.*?)\\]", log, re.S)
+        no_axioms = log.count("does not depend on any axioms")
+        allowed = {"propext", "Classical.choice", "Quot.sound"}
+        good = all(set(x.strip() for x in item.split(",")) <= allowed for item in axioms)
+        if (
+            result.returncode
+            or not good
+            or len(axioms) + no_axioms != count
+            or "sorryAx" in log
+            or "error:" in log
+        ):
+            raise RuntimeError(f"{part.name} arithmetic replay failed: {log[-4000:]}")
+        print(f"{part.name} PASS {count}", flush=True)
+        return count
+
     with cf.ThreadPoolExecutor(max_workers=2) as pool:
-        done=sum(pool.map(check,jobs))
-    assert done==expected
-    print('ALL ARITHMETIC PASS',done,flush=True)
-def run(shape,out,lean,cadical):
-    case,choice=CASES[shape];m=build_near(case,0,den=6,choice=choice)
-    inds=json.loads((BASE/'cores.json').read_text())[shape]
-    assert len(inds)==len(set(inds)) and all(0<=i<len(m.constraints) for i in inds)
-    # Pin original unflattened core and independently check the final contradiction.
-    z=Z3();assert z.eval(m.script(timeout=60000,inds=inds))=='unsat';z.close()
-    data=m.certificate_input(inds);(out/(shape+'-input.json')).write_text(json.dumps(data))
-    C,lems=cert(data);lems=thin(C,lems)
-    cnf=CNF(C,lems);lrat=cnf.solve(cadical);_,n=cnf.replay(lrat,False)
-    (out/(shape+'.cnf')).write_text(cnf.dimacs());(out/(shape+'.lrat')).write_text(lrat)
-    obj=dict(ints=C.ints,props=C.props,atoms=[[[k,int(v)] for k,v in a] for a in C.atoms],base=C.base,lemmas=lems)
-    (out/(shape+'.json')).write_text(json.dumps(obj,separators=(',',':')))
-    lp=out/(shape+'.lean');lp.write_text(genlean(C,lems,'b'+shape))
-    res=subprocess.run([lean,str(lp)],capture_output=True,text=True,timeout=900);log=res.stdout+res.stderr
-    (out/(shape+'.log')).write_text(log)
-    if res.returncode or 'sorryAx' in log or 'error:' in log:raise RuntimeError(shape+' Lean failed: '+log[-4000:])
-    print(log[-1000:],flush=True);print(f'{shape} PASS core={len(inds)} atoms={len(C.atoms)} theory={len(lems)} CNF={len(cnf.clauses)} RUP={n}',flush=True)
-if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--shape',choices=sorted(CASES),required=True);p.add_argument('--out',required=True);p.add_argument('--lean',default='lean');p.add_argument('--cadical',default='cadical');a=p.parse_args()
-    out=pathlib.Path(a.out).resolve();out.mkdir(parents=True,exist_ok=True);run(a.shape,out,a.lean,a.cadical)
+        checked = sum(pool.map(check, jobs))
+    if checked != expected:
+        raise RuntimeError(f"Only {checked} of {expected} arithmetic proofs checked")
+    print("ALL ARITHMETIC PASS", checked, flush=True)
+
+
+def run(shape, output, lean, cadical):
+    case, choice = CASES[shape]
+    model = build_near(case, 0, den=6, choice=choice)
+    indices = json.loads((BASE / "cores.json").read_text())[shape]
+    if len(indices) != len(set(indices)) or not all(
+        0 <= i < len(model.constraints) for i in indices
+    ):
+        raise RuntimeError("Invalid or duplicate core indices")
+
+    z = Z3()
+    if z.eval(model.script(timeout=60000, inds=indices)) != "unsat":
+        raise RuntimeError("Pinned unflattened integer core is not UNSAT")
+    z.close()
+
+    data = model.certificate_input(indices)
+    (output / (shape + "-input.json")).write_text(json.dumps(data))
+    C, lemmas = cert(data)
+    lemmas = thin(C, lemmas)
+    cnf = CNF(C, lemmas)
+    lrat = cnf.solve(cadical)
+    _, additions = cnf.replay(lrat, False)
+    (output / (shape + ".cnf")).write_text(cnf.dimacs())
+    (output / (shape + ".lrat")).write_text(lrat)
+    obj = {
+        "ints": C.ints,
+        "props": C.props,
+        "atoms": [[[key, int(value)] for key, value in atom] for atom in C.atoms],
+        "base": C.base,
+        "lemmas": lemmas,
+    }
+    (output / (shape + ".json")).write_text(
+        json.dumps(obj, separators=(",", ":"))
+    )
+    lean_file = output / (shape + ".lean")
+    lean_file.write_text(genlean(C, lemmas, "b" + shape))
+    check_arithmetic(lean_file, lean, len(lemmas))
+    print(
+        f"{shape} PASS core={len(indices)} atoms={len(C.atoms)} "
+        f"theory={len(lemmas)} CNF={len(cnf.clauses)} RUP={additions}",
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--shape", choices=sorted(CASES), required=True)
+    parser.add_argument("--out", required=True)
+    parser.add_argument("--lean", default="lean")
+    parser.add_argument("--cadical", default="cadical")
+    args = parser.parse_args()
+    output = pathlib.Path(args.out).resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    run(args.shape, output, args.lean, args.cadical)
