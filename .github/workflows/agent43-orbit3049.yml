@@ -81,6 +81,7 @@ jobs:
             --declaration no_low_candidate_from_orbits \
             --declaration witness_arithmetic \
             --declaration witness_connectedness \
+            --declaration edge_orbit_separation \
             --declaration prime_square_bounds \
             --allow-axiom propext --allow-axiom Classical.choice --allow-axiom Quot.sound
       - uses: actions/upload-artifact@v4
