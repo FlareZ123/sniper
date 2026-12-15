@@ -1,0 +1,56 @@
+name: Agent80 seeded discrepancy upper bounds
+on:
+  push:
+    branches: [ci/agent80]
+    paths:
+      - 'problems/online-abelian-thue-game/sims/SeedCube80.lean'
+      - 'problems/online-abelian-thue-game/sims/seed_generic80.cpp'
+      - 'problems/online-abelian-thue-game/sims/verify_seed80.py'
+      - '.github/workflows/agent80-seed-cube.yml'
+permissions:
+  contents: read
+jobs:
+  seed-cube:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/online-abelian-thue-game/sims
+          sparse-checkout-cone-mode: false
+      - name: Verify source hashes and independent finite certificate
+        run: |
+          cd 'problems/online-abelian-thue-game/sims'
+          test "$(git hash-object Frozen80.lean)" = 817f9e73abc8af52e83d5f36211a798b746c1c6a
+          test "$(git hash-object Horizon80.lean)" = 0cbb138c342c14a2b6fad664e0f777a3f1731bc8
+          test "$(git hash-object SeedCube80.lean)" = 06b0de1e3464ee4748f6ab7bda01f20e781061e1
+          test "$(git hash-object seed_generic80.cpp)" = 83a749133f83a5d899bab0ff99a236a8bfe5c965
+          test "$(git hash-object verify_seed80.py)" = 68d7759a526eb9c69d8ba7b42343c3df3f919f4e
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror seed_generic80.cpp -o seed80
+          ./seed80 13 13 11 > seed.cert
+          python3 verify_seed80.py seed.cert 13 13 11 --uniform
+      - name: Install pinned Lean
+        run: |
+          curl -L --fail --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel and independent replay
+        run: |
+          cd 'problems/online-abelian-thue-game/sims'
+          export LEAN_PATH="$PWD"
+          set -o pipefail
+          for mod in Frozen80 Horizon80 SeedCube80; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$mod.olean" "$mod.lean" | tee "$mod.log"
+            leanchecker "$mod"
+          done
+          python3 - <<'PY'
+          import re
+          for mod, count in [('Frozen80',4),('Horizon80',5),('SeedCube80',5)]:
+              rows=re.findall(r'depends on axioms: \[(.*?)\]',open(mod+'.log').read())
+              assert len(rows)==count,rows
+              for row in rows:
+                  assert set(row.split(', ')) <= {'propext','Classical.choice','Quot.sound'},row
+          print('PASS: all pinned game-level and arbitrary-seed theorems')
+          PY
