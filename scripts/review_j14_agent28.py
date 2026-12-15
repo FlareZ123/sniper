@@ -5,8 +5,13 @@ import subprocess
 import sys
 
 REV = "bab2f6c3f308289b34ce71b6cdfedc1dedc1f905"
+STATEMENT_REV = "4443cfdefb6de0b2066e4b19f34ec5fbe41cbace"
 root = Path(sys.argv[1]).resolve()
+statement = Path(sys.argv[2]).resolve()
 sims = root / "problems/affine-partition-singletons/sims"
+assert subprocess.check_output(["git", "-C", str(statement), "rev-parse", "HEAD"], text=True).strip() == STATEMENT_REV
+note = statement / "problems/affine-partition-singletons/im-results/seventeen-204-j14-complete-agent104.md"
+assert subprocess.check_output(["git", "-C", str(statement), "hash-object", str(note)], text=True).strip() == "14a8fdd6bc88d3c7c8cc0b4e95d6317e16a72592"
 
 def run(args, cwd=None, capture=False):
     p = subprocess.run(args, cwd=cwd, text=True, capture_output=capture, check=True)
