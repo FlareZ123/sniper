@@ -1,0 +1,24 @@
+name: agent119 rational common-perimeter interval
+on:
+  push:
+    branches: [ci/agent119]
+    paths:
+      - 'problems/triangle-equal-perimeter-quadrilaterals/sims/test_fair_perimeter_interval_119.py'
+      - '.github/workflows/agent119-fair-perimeter-interval.yml'
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.14.0
+      - name: Replay exact rational implicit-derivative certificate
+        working-directory: problems/triangle-equal-perimeter-quadrilaterals/sims/
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object test_fair_perimeter_interval_119.py)" = 0b2542016575155f55e6d49c5e3e035b08dd4465
+          python test_fair_perimeter_interval_119.py
