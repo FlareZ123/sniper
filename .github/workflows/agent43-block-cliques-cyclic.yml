@@ -50,7 +50,7 @@ jobs:
             --declaration BlockVD43Cyclic.anchor_row_cover \
             --declaration BlockVD43Cyclic.local_row_unique \
             --declaration BlockVD43Cyclic.anchor_row_unique \
---declaration BlockVD43Cyclic.double_mod_ne_self \
+            --declaration BlockVD43Cyclic.double_mod_ne_self \
             --declaration BlockVD43Cyclic.full_row_cover \
             --declaration BlockVD43Cyclic.full_row_unique \
             --declaration BlockVD43Cyclic.local_omissions_distinct \
