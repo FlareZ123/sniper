@@ -4,7 +4,7 @@
 #include <iostream>
 #include <string>
 #include <unordered_map>
-#include <vector>
+#include <utility>
 
 class InsertionGame {
  public:
@@ -14,9 +14,10 @@ class InsertionGame {
     if (has_abelian_square(word)) return true;
     if (remaining == 0) return false;
 
-    std::string key = std::to_string(remaining);
-    key.push_back('|');
-    key += word;
+    // Word length determines the remaining depth from the fixed empty root;
+    // append the depth byte to make the memo key explicit and unambiguous.
+    std::string key = word;
+    key.push_back(static_cast<char>(remaining));
     const auto found = memo_.find(key);
     if (found != memo_.end()) return found->second != 0;
 
@@ -26,8 +27,7 @@ class InsertionGame {
         std::string next = word.substr(0, gap);
         next.push_back(static_cast<char>(letter));
         next += word.substr(gap);
-        if (!has_abelian_square(next) &&
-            !bob_wins(canonicalize(next), remaining - 1)) {
+        if (!bob_wins(canonicalize(next), remaining - 1)) {
           every_reply_loses = false;
           break;
         }
@@ -63,10 +63,10 @@ class InsertionGame {
 
   bool has_abelian_square(const std::string& word) const {
     const std::size_t n = word.size();
-    std::vector<std::array<int, 8>> prefix(n + 1);
-    prefix[0].fill(0);
+    int prefix[22][8] = {};
     for (std::size_t i = 0; i < n; ++i) {
-      prefix[i + 1] = prefix[i];
+      for (int letter = 0; letter < q_; ++letter)
+        prefix[i + 1][letter] = prefix[i][letter];
       ++prefix[i + 1][static_cast<unsigned char>(word[i])];
     }
     for (std::size_t half = 1; 2 * half <= n; ++half) {
