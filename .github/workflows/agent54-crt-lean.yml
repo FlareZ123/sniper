@@ -1,0 +1,20 @@
+name: Agent54 CRT circulant parametric Lean certificate
+on:
+  push:
+    branches: [ci/agent54]
+    paths:
+      - 'problems/fooling-set-circulant-rank/results/CRTProof.lean'
+      - '.github/workflows/agent54-crt-lean.yml'
+jobs:
+  formal-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean_version: "4.36.0-rc2"
+      - name: Check parametric signed support and periodic decomposition
+        run: |
+          lean --version
+          lean problems/fooling-set-circulant-rank/results/CRTProof.lean
