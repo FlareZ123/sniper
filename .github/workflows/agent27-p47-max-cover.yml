@@ -5,14 +5,20 @@ on:
       - ci/agent27
     paths:
       - 'problems/stirling-lucky-polynomials/sims/check_max_cover_agent27.py'
+      - 'problems/stirling-lucky-polynomials/im-results/no-bounded-maximum-cover-agent27.lean'
       - '.github/workflows/agent27-p47-max-cover.yml'
 permissions:
   contents: read
 jobs:
-  exact:
+  exact-python:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: Reproduce exact conditional-maximum obstruction
         run: python3 problems/stirling-lucky-polynomials/sims/check_max_cover_agent27.py
+  lean-kernel:
+    uses: FlareZ123/sniper/.github/workflows/lean-replay.yml@main
+    with:
+      source: problems/stirling-lucky-polynomials/im-results/no-bounded-maximum-cover-agent27.lean
+      artifact_label: agent27-p47-max-cover
