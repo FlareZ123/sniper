@@ -1,10 +1,10 @@
 import Std
 
 /-!
-A compact kernel-checked certificate for the three-for-two cut exchange.
-The graph-specific local motif is checked by the companion exact Python
-search; this file proves that any valid three-removed/two-added exchange
-strictly improves the cut-side 2-dominating set.
+A compact kernel-checked certificate for path-augmenting cut exchanges.
+The graph-specific path motif is checked by the companion exact Python
+search; this file proves that any valid strict exchange preserves 2-domination
+and reduces the cut-side 2-dominating set by exactly one when |U|=|S|+1.
 -/
 namespace LocalExchange61
 
@@ -105,14 +105,22 @@ theorem exchange_two_dom {n : Nat} (adj : Fin n → Fin n → Bool)
   · exact hU x hu
   · exact hB x ha hs
 
-theorem three_for_two_size {n : Nat} (A U S : Fin n → Bool)
+theorem strict_exchange_certificate {n : Nat}
+    (adj : Fin n → Fin n → Bool) (A U S : Fin n → Bool)
     (hUA : ∀ x, U x = true → A x = true)
     (hSA : ∀ x, S x = true → A x = false)
-    (hUcount : count U = 3) (hScount : count S = 2) :
-    count (exchanged A U S) + 1 = count A := by
-  have hle : count U ≤ count A := count_mono (vertices n) U A hUA
-  rw [count_exchange A U S hUA hSA]
-  omega
+    (hSize : count U = count S + 1)
+    (hU : ∀ x, U x = true →
+      2 ≤ adjCount adj (exchanged A U S) x)
+    (hB : ∀ x, A x = false → S x = false →
+      2 ≤ adjCount adj (exchanged A U S) x) :
+    twoDom adj (exchanged A U S) ∧
+      count (exchanged A U S) + 1 = count A := by
+  constructor
+  · exact exchange_two_dom adj A U S hU hB
+  · have hle : count U ≤ count A := count_mono (vertices n) U A hUA
+    rw [count_exchange A U S hUA hSA]
+    omega
 
 theorem three_for_two_certificate {n : Nat}
     (adj : Fin n → Fin n → Bool) (A U S : Fin n → Bool)
@@ -125,8 +133,9 @@ theorem three_for_two_certificate {n : Nat}
       2 ≤ adjCount adj (exchanged A U S) x) :
     twoDom adj (exchanged A U S) ∧
       count (exchanged A U S) + 1 = count A := by
-  constructor
-  · exact exchange_two_dom adj A U S hU hB
-  · exact three_for_two_size A U S hUA hSA hUcount hScount
+  apply strict_exchange_certificate adj A U S hUA hSA
+  · omega
+  · exact hU
+  · exact hB
 
 end LocalExchange61
