@@ -31,6 +31,6 @@ jobs:
       - name: Check exact light-zero arithmetic
         run: |
           set -euo pipefail
-          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/im-results/LightZero55.lean')" = '900aba880865d0b2675b438514e5005b7f5210f2'
+          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/im-results/LightZero55.lean')" = 'af67fa3d560f34e49466c950e41355507b395ecc'
           lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/edge-mapping-exclusive-ps/im-results/LightZero55.lean' | tee /tmp/lightzero55.txt
           ! grep -q 'sorryAx' /tmp/lightzero55.txt
