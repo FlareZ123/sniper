@@ -16,7 +16,7 @@ Write E_n={M_n>=1/2}, K* for the explicitly constructed symmetric body of area h
 
 Here K* is the explicit, strictly interior, piecewise smooth body from [the symmetric construction](symmetric-fixed-area-optimum-agent102.md); the proof of (L2) does not assume its global optimality.
 
-**Conditional on the unrestricted global certificate** (equivalently on its conclusion c(1/2)=p*), these combine to give the sharp order
+**Using the unrestricted global certificate (passed exact-source local replay; independent review pending)** (equivalently on its conclusion c(1/2)=p*), these combine to give the sharp order
 
        log Pr(E_n) = n log p* + Theta(n^(1/3)).             (L3)
 
@@ -105,4 +105,4 @@ for d_H(K_n,K*)>=r and M_n-1/2>=z respectively. Choose epsilon=n^(-2/3). This pr
 
 ## Status and remaining problem
 
-The entropy upper bound, geometric lower bound (L2), and uniform circumscribed-cell excess lemma are unconditional analytic results. Identifying the common exponential base in (L3) and using the stability theorem in (L4) depend on the unrestricted optimizer certificate. No exact constant multiplying n^(1/3), matching lower stochastic fluctuation scale, or limiting conditioned process is asserted. The lower bound (L2) proves that a sharp asymptotic of the form polynomial(n) times p*^n cannot hold if p* is the global base.
+The entropy upper bound, geometric lower bound (L2), and uniform circumscribed-cell excess lemma are unconditional analytic results. Identifying the common exponential base in (L3) and using the stability theorem in (L4) depend on the unrestricted optimizer certificate, now passed in exact-source local replay; independent acceptance is still pending. No exact constant multiplying n^(1/3), matching lower stochastic fluctuation scale, or limiting conditioned process is asserted. The lower bound (L2) proves that a sharp asymptotic of the form polynomial(n) times p*^n cannot hold if p* is the global base.
