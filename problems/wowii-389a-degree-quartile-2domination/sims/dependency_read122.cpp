@@ -11,7 +11,7 @@
 using namespace std;
 using I=__int128_t;
 using L=long long;
-const int N=6, MAXD=40;
+const int N=8, MAXD=40;
 struct State {array<int,N> j; L w;};
 struct Prof {int n=0; array<array<array<L,3>,MAXD+1>,MAXD+1> maxq{}; vector<array<L,3>> q;};
 Prof pp[5];
@@ -49,7 +49,7 @@ void visit(){
 int main(){
  ios::sync_with_stdio(false);cin.tie(nullptr);
  int cap,maxr;cin>>pn>>pd>>R>>cap>>maxr;
- assert(pn==1&&pd==4&&R==1000&&cap<=3&&maxr<=6);
+ assert(pn==1&&pd==4&&R==1000&&cap<=3&&maxr<=8);
  for(int k=1;k<=cap;k++){
   auto &v=pp[k];cin>>v.n;assert(v.n>0&&v.n<MAXD);v.q.resize(v.n);
   for(auto &q:v.q)for(int j=0;j<3;j++){cin>>q[j];assert(q[j]>=0&&q[j]<=R);}
@@ -59,7 +59,7 @@ int main(){
   int count,initialA,initialB;cin>>count>>initialA>>initialB;capA=initialA;capB=initialB;nodes=0;
   auto start=chrono::steady_clock::now();
   for(int t=0;t<count;t++){
-   int m;cin>>m;assert(m<=9);vector<int> pat(m);for(int &v:pat)cin>>v;
+   int m;cin>>m;assert(m<=12);vector<int> pat(m);for(int &v:pat)cin>>v;
    h.fill(0);for(int v:pat)for(int i=0;i<r;i++)h[i]+=(v>>i)&1;
    for(int i=0;i<r;i++){assert(h[i]>0&&h[i]<=cap);lo[i]=0;hi[i]=pp[h[i]].n;}
    map<array<int,N>,L> ws;
