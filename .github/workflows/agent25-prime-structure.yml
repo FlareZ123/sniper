@@ -1,0 +1,50 @@
+name: Agent25 path maxrank, augmentation interface, prime SCC obstruction
+on:
+  push:
+    branches: [ci/agent25]
+    paths:
+      - '.github/workflows/agent25-prime-structure.yml'
+      - 'problems/u5-free-acyclic-token-sliding/sims/path_maxrank25.js'
+      - 'problems/u5-free-acyclic-token-sliding/sims/augmentation_interface25.js'
+      - 'problems/u5-free-acyclic-token-sliding/sims/prime_nofrozen25.js'
+      - 'problems/u5-free-acyclic-token-sliding/sims/PrimeNoFrozen25.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/u5-free-acyclic-token-sliding/sims/path_maxrank25.js
+            /problems/u5-free-acyclic-token-sliding/sims/augmentation_interface25.js
+            /problems/u5-free-acyclic-token-sliding/sims/prime_nofrozen25.js
+            /problems/u5-free-acyclic-token-sliding/sims/PrimeNoFrozen25.lean
+          sparse-checkout-cone-mode: false
+      - name: Verify exact sources
+        run: |
+          test "$(git hash-object 'problems/u5-free-acyclic-token-sliding/sims/path_maxrank25.js')" = 3f9c66191373e74d83648d7a670e303f191c7bc8
+          test "$(git hash-object 'problems/u5-free-acyclic-token-sliding/sims/augmentation_interface25.js')" = 02ec044572784a9082f86b7bd1dd874b732eb416
+          test "$(git hash-object 'problems/u5-free-acyclic-token-sliding/sims/prime_nofrozen25.js')" = 5b541dea4d855aff3341ec23c8b3cdb942a95370
+          test "$(git hash-object 'problems/u5-free-acyclic-token-sliding/sims/PrimeNoFrozen25.lean')" = 8df017e001dfd474660055d35ee969cb6177a0d6
+      - name: Literal and signature differentials
+        run: |
+          node 'problems/u5-free-acyclic-token-sliding/sims/path_maxrank25.js'
+          node 'problems/u5-free-acyclic-token-sliding/sims/augmentation_interface25.js'
+          node 'problems/u5-free-acyclic-token-sliding/sims/prime_nofrozen25.js'
+      - name: Install pinned Lean
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel check prime obstruction
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/u5-free-acyclic-token-sliding/sims/PrimeNoFrozen25.lean'
