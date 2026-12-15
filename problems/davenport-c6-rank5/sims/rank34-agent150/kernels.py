@@ -49,7 +49,7 @@ def project(B,S,q):
     D=sorted({proj[neg[h]] for h in range(81) if h not in S})
     W=sorted({proj[x] for x in range(81) if Q[x]==2})
     assert all((q[h]==0) for h in range(81) if h not in S)
-    assert {proj[A[Z][x]] for x in range(81) if proj[x] in D}=={proj[neg[x]] for x in range(81) if proj[x] in D}
+    assert {proj[A[Z][neg[x]]] for x in range(81) if proj[x] in D}==set(D)
     return d,proj,Z,D,W
 I=(2,3,5)
 seen=set(); counts={}; kernels={}; groups={}
