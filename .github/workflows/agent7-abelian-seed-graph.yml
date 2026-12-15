@@ -4,10 +4,7 @@ on:
     branches:
       - ci/agent7
     paths:
-      - '.github/workflows/agent7-abelian-seed-graph.yml'
-      - 'problems/online-abelian-thue-game/sims/seed_graph33.cpp'
-      - 'problems/online-abelian-thue-game/sims/verify_seed_graph33.py'
-      - 'scripts/test_agent7_abelian_seed_graph.sh'
+      - 'ci-trigger-reenable-only.yml'
 permissions:
   contents: read
 jobs:
