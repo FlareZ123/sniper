@@ -168,3 +168,12 @@ The exact [root_leaves.py](../sims/root_leaves.py) independently compared the me
 ## Scope, evidence, and remaining target
 
 All theorems above are mathematical proofs; simulations are independent exact regression checks, not the proof of all-order claims. Theorem 1 removes the prime-order restriction for height-two record-PGF reconstruction. Theorem 2 leaves unknown trunk length open in composite total order; the extra-root example explains why one obvious route fails. Theorems 3 and 4 establish large-root-leaf separation for arbitrary cores with explicit reconstruction and collision bounds. General trees and forests remain open, as do the unrestricted source conjectures; no complete-original count should be incremented. Independent reviews and external priority confirmation remain pending.
+
+
+## 5. Kernel-checked coefficient digit extraction
+
+The all-order height-two decoder uses the signed integer \(D_k=E_k-\binom nk c_k\), where \(E_k\) is the kth elementary symmetric function of the positive branch sizes and \(c_k\) is the number of branches of size \(k\). The proof needs the strict digit range \(0\le E_k<\binom nk\), not merely integrality: this is what makes Euclidean division of the negative integer recover quotient \(-c_k\) and remainder \(E_k\).
+
+[RecordRadix25.lean](../sims/RecordRadix25.lean) now kernel-checks this arithmetic layer without Mathlib. It defines binomial coefficients by Pascal recursion and the elementary-symmetric list recurrence, then proves \(e_k(s_1,\ldots,s_d)\le\binom{s_1+\cdots+s_d}{k}\), strict growth of the binomial radix for \(1\le k\le n\), and therefore \(E_k<\binom{n}{k}\) when \(n=1+\sum_i s_i\). It also proves the signed quotient/remainder identity and injectivity of the decoded pair. The combined theorem decode_elementary_digit connects the branch-size bound directly to the Euclidean decoder.
+
+**Formalization boundary:** this verifies the elementary-symmetric bound and final signed radix extraction only. The probability-generating-function coefficient identity (1), the derivation of \(D_k\), and the correspondence between the recovered multiset and rooted-tree isomorphism remain in the mathematical manuscript, not in Lean. The original reconstruction theorem's proof obligations are not all formalized by this file.
