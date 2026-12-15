@@ -1,4 +1,4 @@
-name: Agent 149 symmetric four-block mod-16 replay
+name: Agent 149 four-block 2-adic replay and Lean certificate
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
       - ci/agent149
 
 jobs:
-  exact-residue-replay:
+  exact-replay:
     runs-on: ubuntu-latest
     steps:
       - name: Check out revision under test
@@ -15,5 +15,13 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run exact mod-16 residue replay
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check finite F2 coefficient-pattern theorem
+        run: lean problems/threshold-adjacency-integral-synthesis/sims/FourBlockOdd2adicAgent149.lean
+      - name: Replay general odd four-block 2-adic restrictions
+        run: python3 problems/threshold-adjacency-integral-synthesis/sims/four_block_odd_2adic_agent149.py
+      - name: Replay symmetric four-block mod-16 filter
         run: python3 problems/threshold-adjacency-integral-synthesis/sims/symmetric_four_block_mod16_agent149.py
