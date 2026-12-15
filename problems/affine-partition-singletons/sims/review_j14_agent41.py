@@ -72,8 +72,12 @@ def scalar_checks():
     assert 5*34 <= 608-17*25 and 5*34 > 608-17*26
     assert 14+24 <= 38 and 38-6 == 32
 
-def main():
+def main(catalog_path="lacunary.out"):
     scalar_checks()
+    unit={tuple(map(int,line.split()[1:7])) for line in open(catalog_path) if line.startswith("P ")}
+    assert len(unit)==367 and unit.isdisjoint(EXCLUDED)
+    assert all(sum((i+1)*x for i,x in enumerate(p))==29 and sum(p)<=18 and sum(p[:5])>0 and local_cut(1,p)<0 for p in EXCLUDED)
+    assert all(local_cut(1,p)>=0 for p in unit)
     assert len(EXCLUDED)==38
     six_counts=[]
     for t in range(3):
@@ -96,6 +100,7 @@ def main():
       +5*c2(H[0])+80*c2(H[2])+4*c2(H[4])-11*H[0]*H[2]-5*H[0]*H[4]
       -10*H[2]*H[5]-19*267-3*20+5*7*22+(13*13+17*13))
     assert rhs==-206,rhs
+    print("PASS regenerated 367-profile Frobenius catalog; 38 excluded profiles are disjoint and negative")
     print("PASS scalar e=9/e<=5/e=5/e=2 inequalities")
     print("PASS six-type local separator; profile counts:",six_counts,"excluded:",len(EXCLUDED))
     print("PASS marked local separator; profile counts:",marked_counts,"aggregate RHS:",rhs)
