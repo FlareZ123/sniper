@@ -56,5 +56,5 @@ int main(int argc, char** argv){
  }
  cout<<"range "<<LO<<".."<<HI<<" tested composite pairs "<<tested<<" solutions "<<found.size()<<"\n";
  for(auto x:found)cout<<get<0>(x)<<","<<get<1>(x)<<" H="<<get<2>(x)<<" k="<<get<3>(x)<<" a="<<get<4>(x)<<" b="<<get<5>(x)<<" c="<<get<6>(x)<<"\n";
- if(LO==10001 && HI==30000 && (tested!=676403 || !found.empty())) return 1;
+ if(LO==10001 && HI==100000 && (tested!=4326330 || !found.empty())) return 1;
 }
