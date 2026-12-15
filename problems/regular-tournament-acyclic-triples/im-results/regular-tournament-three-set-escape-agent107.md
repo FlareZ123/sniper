@@ -10,36 +10,28 @@ A tournament T is regular of order n=2m+1 if every vertex has outdegree m (and h
 
 For a transitive triple S there is a unique ordering a,b,c with a->b, b->c, and a->c. Thus a is its source and c its sink.
 
-## Theorem (extreme-token escape)
+## General degree-sum obstruction
 
-Let T be a regular tournament of order 2m+1>=5, and let S={a,b,c} be transitive in the order a->b->c with a->c. Then at least one of the following exists:
+The counting argument gives a useful statement for arbitrary tournaments, not just regular ones. Let S={a,b,c} be transitive in the order a->b->c with a->c.
 
-- a vertex x outside S with a->x such that {x,b,c} is transitive; or
-- a vertex x outside S with c->x such that {a,b,x} is transitive.
-
-In particular, every vertex of R_3(T) has positive outdegree. Applying the theorem to the reversed regular tournament shows that every vertex of R_3(T) also has positive indegree.
-
-## Proof
-
-Suppose, for a contradiction, that neither extreme token can move. Put X=V(T)\\S and define
+**Lemma.** If neither the source a nor the sink c has a legal outgoing slide, then
 ```
-A = {x in X : c->x and x->b},
-C = {x in X : b->x and x->a}.
+d+(a) + d+(c) <= n-1,
 ```
+and equality forces `d+(b) >= d+(c)+1`.
 
-If a->x for x in X, then {x,b,c} cannot be transitive by the supposition. Since b->c, the only cyclic orientation on these three vertices is b->c->x->b. Hence N+(a) intersect X is a subset of A.
+Indeed, with X=V\\S, A={x in X:c->x->b}, and C={x in X:b->x->a}, the no-slide assumptions give N+(a) intersect X subset A and N+(c) intersect X subset C. The sets A,C are disjoint, while |A|>=d+(a)-2 and |C|>=d+(c). Since |X|=n-3, the degree-sum inequality follows. In the equality case all bounds are tight, C=N+(c) intersect X, and every x in C is also an out-neighbor of b; adding c gives d+(b)>=d+(c)+1.
 
-Likewise, if c->x, then {a,b,x} must be cyclic. Since a->b, this forces a->b->x->a, so N+(c) intersect X is a subset of C.
+Applying the lemma to the reversed tournament gives the incoming analogue: if neither extreme has a legal incoming slide, then d+(a)+d+(c)>=n-1, and equality forces d+(a)>=d+(b)+1. Thus a transitive triple with no incoming or outgoing moves from either extreme would have d+(a)>d+(b)>d+(c) and d+(a)+d+(c)=n-1. In a regular tournament this is impossible, recovering positive in- and out-degree at every state.
 
-The sets A and C are disjoint: A requires x->b, whereas C requires b->x. Regularity and the transitive orientation inside S give
-```
-|N+(a) intersect X| = m-2,
-|N+(c) intersect X| = m,
-|X| = 2m-2.
-```
-Consequently |A|>=m-2 and |C|>=m. Since A and C are disjoint subsets of X, equality is forced throughout: A union C=X, |C|=m, and C=N+(c) intersect X.
+## Corollary (extreme-token escape in regular tournaments)
 
-But every x in C satisfies b->x by definition of C. Thus b has at least m out-neighbors outside S, in addition to its out-neighbor c inside S. This gives d+(b)>=m+1, contradicting regularity d+(b)=m. The contradiction proves the theorem. The reverse-tournament argument gives positive indegree. `QED`
+Let T be regular of order 2m+1>=5, and let S={a,b,c} be transitive in the order a->b->c with a->c. Then at least one of the following exists:
+
+- x outside S with a->x such that {x,b,c} is transitive; or
+- x outside S with c->x such that {a,b,x} is transitive.
+
+**Proof.** If neither extreme can slide, the degree-sum lemma gives d+(a)+d+(c)<=n-1. Regularity makes this an equality, and the equality clause forces d+(b)>=d+(c)+1, contradicting d+(b)=d+(c)=m. Apply the same argument to the reversed regular tournament to obtain a legal incoming move at one of the extremes. Thus every vertex of R_3(T) has positive indegree and outdegree. `QED`
 
 ## What this does and does not establish
 
@@ -57,11 +49,11 @@ The motivating source is M. Belavadi, K. Cameron, N. L. D. Sintiari, and S. Spir
 
 The source paper's Section 4 defines (T_n) as a cyclic blow-up of an odd cycle and proves in Lemma 7 that the TS graph is strongly connected whenever all segments are (k)-backward compatible. For singleton blocks, (T_n) is exactly the cyclic regular tournament, every segment is (k)-backward compatible, and all feasible (k) (hence (k=3) for order at least 5) are covered. Theorem 6 says every (D_4)-free tournament is (T_n) or (F(T_n,I)); regularity excludes nonempty (I) and forces all blocks of (T_n) to be singletons. Therefore this dossier's proposed conjecture is not new for the cyclic regular tournament family. Theorem 9 likewise covers the special (G(n,r)) family, including (k=3) for (n\geq3), but does not assume regularity.
 
-The unresolved extension investigated here is arbitrary regular tournaments outside those already-covered structured subclasses. The source itself states that a full characterization for general (D_4)-free and (U_5)-free tournaments remains unknown (Conclusion, p. 19); that statement is broader than, and does not by itself establish the open status of, this regular-tournament conjecture.
+The proposed universal extension to arbitrary regular tournaments has since been disproved by the nine-vertex construction linked above. The source itself states that a full characterization for general (D_4)-free and (U_5)-free tournaments remains unknown (Conclusion, p. 19); that statement is broader than, and does not by itself establish the open status of, this regular-tournament conjecture.
 
 ## Theorem (undirected diameter of transitive triples)
 
-Let T be any tournament on n>=5 vertices. Form U_3(T) with the transitive 3-sets as vertices, joining two sets when they differ in exactly one vertex. Then U_3(T) is connected; its diameter is at most 3 when n=5 and at most 4 for all n>=6.
+Let T be any tournament on n>=5 vertices. Form U_3(T) with the transitive 3-sets as vertices, joining two sets when they differ in exactly one vertex. Then U_3(T) is connected and has diameter at most three.
 
 ### Proof
 
@@ -73,7 +65,7 @@ Suppose all four cross triples are cyclic. For {a,x,y} to be cyclic, x and y mus
 ```
 is a path of length three. Thus any two transitive triples sharing exactly one vertex are at distance at most three. Triples sharing two vertices are adjacent.
 
-If S and T' are disjoint, choose a vertex a in S. Among the three vertices of T', two, say d,e, are both out-neighbors of a or both in-neighbors of a. Hence U={a,d,e} is transitive. The share-one case connects S to U in at most three steps, and U is adjacent to T'. The total distance is at most four. For n=5 disjoint triples cannot occur, giving the sharper bound three. `QED`
+Now let S and T' be disjoint. Choose a vertex a in S and two vertices d,e in T' that lie on the same side of a; such a pair exists by the pigeonhole principle. Then U={a,d,e} is transitive. If one of the four cross triples {a,x,y}, x in S\\{a}, y in {d,e}, is transitive, call it W. The path S-W-U-T' has length three. If none is transitive, the preceding all-four-cyclic argument applies and gives the path S-{b,c,d}-{b,d,e}-T', also of length three. Hence all pairs of transitive triples are at distance at most three. `QED`
 
-This proves weak connectivity and a uniform diameter bound, but not directed strong connectivity. In particular, it does not eliminate one-way cuts in R_3(T).
+This proves weak connectivity and a uniform diameter bound, but not directed strong connectivity. The nine-vertex example in the companion manuscript exhibits precisely such a one-way SCC cut.
 

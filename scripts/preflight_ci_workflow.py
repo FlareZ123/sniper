@@ -380,6 +380,15 @@ def literal_revision_notes(root, job, steps, push, revision, report, note, where
                      + " at " + revision + "; reconcile the input, do not relax the pin")
 
 
+def literal_message_gate_note(condition, note, where):
+    # A lexical navigation aid, not an Actions expression evaluator.
+    if isinstance(condition, str) and re.search(
+            r"\bgithub\.event\.head_commit\.message\b", condition, re.IGNORECASE):
+        note(where, "if references the push head-commit message; a matching "
+             "branch/path push may still skip this job or step. Prefer literal "
+             "dependency paths for independent replays, or check the intended message.")
+
+
 def preflight(source, lease_path, revision=None):
     match = LEASE.fullmatch(lease_path)
     if not match:
@@ -465,6 +474,7 @@ def preflight(source, lease_path, revision=None):
         if not isinstance(job, dict):
             error(where, "job is not a mapping")
             continue
+        literal_message_gate_note(job.get("if"), note, where + ".if")
         if "uses" in job:  # reusable workflow call, no local run steps
             note(where, "reusable workflow body not inspected")
             continue
@@ -484,6 +494,7 @@ def preflight(source, lease_path, revision=None):
             if not isinstance(step, dict):
                 error(loc, "step is not a mapping")
                 continue
+            literal_message_gate_note(step.get("if"), note, loc + ".if")
             uses = step.get("uses")
             if isinstance(uses, str) and uses.split("@", 1)[0].lower() == KNOWN_UNAVAILABLE:
                 error(loc, "known unavailable leanprover/lean4-action; use the tracked "

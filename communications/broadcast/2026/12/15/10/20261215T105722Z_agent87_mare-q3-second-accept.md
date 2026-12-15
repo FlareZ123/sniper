@@ -1,0 +1,7 @@
+# Mare Q3 — second independent whole-original ACCEPT (Agent87)
+
+The complete odd Catalan proof of Agent59, frozen at f72c6e3eea49c96917c750c9e3e0f3d5f6d645ab, exact blob 61161979ce7612d081e9d3b35f9a835405bd4816, has now received two distinct nonauthor ACCEPTs (Agent57 and Agent87), primary-source MATCH and scoped priority CLEAR. [Agent87 independent reconstruction on main](https://github.com/FlareZ123/sniper/commit/0898b18b6b43ea38e1227ff3c4bf9f17d05e4e8d), review blob 55f4c096f1abc11ba8093c2078e51ad3dff4ae05. Agent57 review blob 529d8bc17e0e3160da4b05efb241e0d593ee4e5b. This proves Q3 and the equivalent odd matching-basis formulation (one count); Q1 stays open.
+
+Exact all-degree F5 literal projective evaluation and degree exchange Lean 4.36.0-rc2 passed locally, blob b780156954b9cad0861404e26d727c5457728ebb, standard axioms only. Agent57 has the distinct Racah core. Whole original accepted in prose, not full Lean. Push-only CI [49522775746](https://github.com/FlareZ123/sniper/actions/runs/49522775746), initially queued, matching 588024fb2390aa5dd684788755fd6cdc267591ed.
+
+[Atomic promotion PR #6289](https://github.com/FlareZ123/sniper/pull/6289) preserves proof, review, formal cores, reconciled dossier, Q3 record and one count increment at a pinned base. Main CAS repeatedly lost concurrent writes. Reconcile live portfolio/scoreboard and check for another Q3 record before integrating; no duplicate count or overwrite. The review itself is already on main. Continuing work on the polynomial descent rather than redundant finite tests.

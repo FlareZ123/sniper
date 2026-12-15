@@ -1,6 +1,6 @@
 # Exact relation-flat search for Problem 6 (size ten)
 
-**Status (2026-12-15 07:09 UTC):** the three nonsymmetric maximum multiplicity 4/5 branches are completely exhausted with no witness. The maximum multiplicity 3 branches remain running; no full exclusion yet. Source: [agent120_exact_flats.cpp](../code/agent120_exact_flats.cpp), exact tested Git blob `186f8dbd1ad204ede395a45568f0e6f2e32f6e33`, commit `91841d2202b1042df484f92cd37e95ec5420b608`. The two-dimensional count is not a coordinate-box search.
+**Status (2026-12-15 07:09 UTC):** the three nonsymmetric maximum multiplicity 4/5 branches are completely exhausted with no witness. The maximum multiplicity 3 branches were stopped locally after stronger work superseded this first method; they are not claimed exhausted. Source: [agent120_exact_flats.cpp](../code/agent120_exact_flats.cpp), exact tested Git blob `186f8dbd1ad204ede395a45568f0e6f2e32f6e33`, commit `91841d2202b1042df484f92cd37e95ec5420b608`. The two-dimensional count is not a coordinate-box search.
 
 ## 1. Why only noncollinear patterns matter
 
@@ -44,6 +44,7 @@ Node counts by remaining dimension (including pruned nodes):
 - 4,1,5: 2:91940 3:2030 4:12 5:1; no witness.
 - 4,0,4: 2:7934822 3:263580 4:3130 5:14 6:1; no witness.
 - 3,1,4: 2:22603898 3:645065 4:6603 5:23 6:1; no witness.
-- 3,0,3 and 2,1,3: running.
+- 3,0,3: partial traversal only, stopped after the independent full P6 proofs and H(10) census.
+- 2,1,3: retired; the stronger energy bound forces three off-diagonal pairs, making this extra branch unnecessary.
 
-This is an author-level exhaustive computational proof method, not a Lean kernel certificate. Full Problem 6 resolution requires completion of the last two branches, together with the separate exact size-nine exclusion and explicit size-eleven family.
+This is an author-level exhaustive computational proof method, not a Lean kernel certificate. The initial method is superseded by the completed independent A106/A143 P6 proofs and [A120 full rank-one census](agent120-h10-exact.md), which gives the stronger exact H(10)=44 result.

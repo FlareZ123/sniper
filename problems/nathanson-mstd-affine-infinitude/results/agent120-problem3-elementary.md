@@ -104,3 +104,6 @@ No positive surplus. The sum blocks used for this table are [0,4], [x,x+2], [M-3
 ## 6. Status and reproducibility
 
 The entire proof uses elementary inequalities and finite interval unions; the tiny arithmetic table can be checked by hand. A companion script verifies the two tables and the half-integer case. In contrast to Hegarty's general rank-pattern classification, no numerical search over unbounded sets is needed. A genuinely shorter proof could eliminate the last 21 cases by a single inequality; that is optional, not a logical gap. This provides a concrete explanation for Problem 3, but the prior nonexistence theorem must not be recounted as a new mathematical discovery.
+## Kernel arithmetic checks
+
+The 21 tiny integral cases, the half-integral case, and the energy inequalities have exact Lean arithmetic checks in [Agent120MSTD.lean](../code/Agent120MSTD.lean), local `--trust=0 -DwarningAsError=true` PASS, standard axioms only. This is a finite arithmetic certificate; the full structural proof above remains prose. The standalone [literal checker](../code/agent120_p3_check.py) independently verifies the same case counts.

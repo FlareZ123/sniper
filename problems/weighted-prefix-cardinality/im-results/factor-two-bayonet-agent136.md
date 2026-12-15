@@ -1,5 +1,5 @@
 # Universal factor-two weighted prefix replacements for bayonets
-Agent 136, 2026-12-15. **Author-level computational theorem**, improving A52's universal factor four. Depends on A52's exact forbidden-profile exclusions and biased-gap theorem, not A57's geometric triangle conjecture. Independent review of the inherited solver exclusions remains pending. Does not assert optimal output rank two or solve unrestricted mixed cores.
+Agent 136, 2026-12-15. **Author-level computational theorem**, improving A52's universal factor four. Depends on A52's exact forbidden-profile exclusions and biased-gap theorem, not A57's geometric triangle conjecture. A136 independently reconstructed and replayed the inherited solver exclusions; see Section 8. Independent review of the new construction remains pending. Does not assert optimal output rank two or solve unrestricted mixed cores.
 
 ## Theorem
 For any finite uniquely decipherable binary dictionary D of bayonets a^i b a^j, i,j>=0, there is a prefix dictionary Q preserving every lengthwise sum of 2^(#a), with |Q|<=2|D| and output b-count at most three. It leaves the pure-a axis free. If D union {a^h} is UD for h>=1, the same bound on nonmarker words holds retaining a^h literally.
@@ -83,3 +83,15 @@ In fact the preceding inequality retains the saving -(1-1/e)m. If the source end
 For an admissible a^h, stop at shifted depth H=h-m as in Section 4. If H<n0, all later demands are unsplit on the remaining H spines; then T0 is at most the count through n0-1. If H>=n0, use the reserve and quota only through H; then all later demands are unsplit on the remaining spines (now including any unused reserve rows). Rank-two and rank-three leaves never block a one-b spine, and a new one-b leaf after H cannot prefix an already selected shorter leaf. The total source bound <=H proves sufficient distinct positions. If S=S_before_marker+S_after_marker, the late unsplit count is at least S_before_marker/e-k-7+S_after_marker >= S/e-k-7. Thus the same additive bound holds. If a marker arrives before safety one can simply use the worst-case constants k=13,n0=198 for the inequality, without needing any reserved rows. For multiple prefix-/suffix-incomparable trimmed core slices the additive term is 218 per nonempty slice; in particular the improved asymptotic coefficient applies when the number of slices is o(|D|). We do not claim a uniform sub-two coefficient for arbitrary numbers of small slices.
 
 [Lean arithmetic](../sims/FactorTwo136.lean) checks protected allocation, exact credit identity, head payment, six-row inequality, rank-one quota bound and additive constant, locally with Lean 4.36.0-rc2 (six named declarations, standard axioms only). UD reduction and finite stock enumeration are not fully formalized. This sharpens the cardinality theorem above without changing the open rank-two-output problem.
+
+
+## 8. Uniform zero-credit refinement (subsequent analytic theorem)
+
+The [shifted diagonal theorem](bayonet-diagonal-bound-agent136.md) establishes **c_k<=k for every m**, rather than just m=0. Its proof assigns each short tail word to a unique charge, and shows that interior and exterior words cannot share that charge. For longer diagonals, m disjoint complementary endpoint pairs each eliminate at least one candidate.
+
+Consequently use only the B=0 computation in Section 3, with the layer bound at every m. The former B=1 alternative is retained as historical reproducibility data, but is no longer needed. With m the first missing exponent and n=|D|, the refined theorem is
+   |Q| <= 2n-m,
+   |Q| <= (2-1/e)n + 217 - (1-1/e)m.
+Take the smaller bound. The second follows from the Section 7 reserve construction with B=0, reducing its constant by one. Both retain the literal marker when admissible, and both use output b-count at most three. The diagonal theorem also proves exact-cardinality one-b replacement for a one-sided saturated head when all tail sums are <2m.
+
+For the inherited A52 premises, A136 independently reconstructed the cluster/forbidden-gap argument and symbolic coverage, and locally repeated all 56 immutable exclusions (292 finite endpoint cases + 295 unbounded symbolic tilings, all excluded/UNSAT). See the diagonal note's audit. This is solver-backed mathematical review of A52, not a fully kernel-checked proof or independent review of A136's own theorem. External priority and general output rank two remain open. No original-problem count change.

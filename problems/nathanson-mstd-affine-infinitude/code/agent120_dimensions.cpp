@@ -92,4 +92,26 @@ void dfs(const AType&A,int d){
 using Path=pair<int,int>;using Type=array<Path,PATHS>;
 vector<Type> types(){vector<Path> opts{{0,0}};for(int l=1;l<=6;l++){opts.push_back({l,0});if(l%2)opts.push_back({l,1});}vector<Type> out;Type a;auto gen=[&](auto&&self,int i,int lo,int z,int o)->void{if(i==PATHS){if(z==3&&o==3)out.push_back(a);return;}for(int j=lo;j<(int)opts.size();j++){auto[l,c]=opts[j];int nz=z,no=o;for(int k=0;k<l;k++)((c+k)%2==0?nz:no)++;if(nz<=3&&no<=3){a[i]=opts[j];self(self,i+1,j,nz,no);}}};gen(gen,0,0,0,0);return out;}
 AType root(int type){AType A{};if(type<0){BD=8;ROOTD=MAXD;for(int i=0;i<4;i++){A[2*i][i]=1;A[2*i+1][i]=P-1;}for(int i=8;i<N;i++)A[i][i-4]=1;return A;}BD=6;ROOTD=PATHS+1;auto ts=types();assert(type<(int)ts.size());vector<V>B,C;for(int j=0;j<PATHS;j++){auto[l,c]=ts[type][j];V v{};v[j+1]=1;for(int i=0;i<=l;i++){bool inB=(i>0&&(c+i-1)%2==0)||(i<l&&(c+i)%2==0);(inB?B:C).push_back(v);for(int k=0;k<ROOTD;k++)if(v[k])v[k]=P-v[k];if((c+i)%2==1)v[0]=add(v[0],1);}}assert(B.size()==6&&C.size()==PATHS);int j=0;for(auto v:B)A[j++]=v;for(auto v:C)A[j++]=v;return A;}
-int main(int argc,char**argv){ROOTTYPE=argc>1?atoi(argv[1]):-1;if(ROOTTYPE==-2){cout<<types().size()<<'\n';return 0;}if(argc>2)shard=atoi(argv[2]);if(argc>3)nshards=atoi(argv[3]);assert(shard>=0&&shard<nshards);for(int i=2;i*i<=P;i++)assert(P%i);inv[1]=1;for(int i=2;i<P;i++)inv[i]=P-int64_t(P/i)*inv[P%i]%P;AType A=root(ROOTTYPE);start=chrono::steady_clock::now();dfs(A,ROOTD);report();cout<<"EXHAUSTED type "<<ROOTTYPE<<" shard "<<shard<<"/"<<nshards<<" roots "<<rootchildren<<'\n';}
+// For N=12, dimension >=3 and no four-pair centre, the energy lower bound
+// forces at least three distinct triple centres. Impose a third matching
+// before general uncovered-difference descent. Every target occurs in one.
+void third_centres(const AType&A){
+ struct Pair{int i,j;K s;};vector<Pair> ps;K t=1;
+ int ti=-1,tj=-1;
+ for(int i=0;i<N;i++)for(int j=i+1;j<N;j++){K z=sum(A[i],A[j],ROOTD);if(z==t){ti=i;tj=j;}if(z!=0&&z!=t)ps.push_back({i,j,z});}
+ assert(ti>=0);
+ uint64_t candidates=0,retained=0;set<Key, bool(*)(const Key&,const Key&)> seen([](const Key&a,const Key&b){return a.a<b.a;});
+ for(size_t i=0;i<ps.size();i++)for(size_t j=i+1;j<ps.size();j++){
+  auto p=ps[i],q=ps[j];if(p.i==q.i||p.i==q.j||p.j==q.i||p.j==q.j)continue;
+  for(size_t k=j+1;k<ps.size();k++){auto r=ps[k];if(r.i==p.i||r.i==p.j||r.i==q.i||r.i==q.j||r.j==p.i||r.j==p.j||r.j==q.i||r.j==q.j)continue;candidates++;
+   AType B=A;int d=ROOTD;K h=dir(p.s,q.s,d);if(h){B=quotient(B,d,h);d--;}
+   h=dir(sum(B[p.i],B[p.j],d),sum(B[r.i],B[r.j],d),d);if(h){B=quotient(B,d,h);d--;}
+   K z=sum(B[p.i],B[p.j],d),tt=sum(B[ti],B[tj],d);if(!tt||!z||z==tt)continue;
+   array<K,N> pts;for(int u=0;u<N;u++)pts[u]=pack(B[u],d);sort(pts.begin(),pts.end());if(adjacent_find(pts.begin(),pts.end())!=pts.end())continue;
+   array<array<K,N>,N>S;for(int u=0;u<N;u++)for(int v=u;v<N;v++)S[u][v]=S[v][u]=sum(B[u],B[v],d);
+   if(!seen.insert(partkey(S)).second)continue;retained++;dfs(B,d);
+  }
+ }
+ cerr<<"third matching candidates "<<candidates<<" retained "<<retained<<'\n';
+}
+int main(int argc,char**argv){ROOTTYPE=argc>1?atoi(argv[1]):-1;if(ROOTTYPE==-2){cout<<types().size()<<'\n';return 0;}if(argc>2)shard=atoi(argv[2]);if(argc>3)nshards=atoi(argv[3]);assert(shard>=0&&shard<nshards);for(int i=2;i*i<=P;i++)assert(P%i);inv[1]=1;for(int i=2;i<P;i++)inv[i]=P-int64_t(P/i)*inv[P%i]%P;AType A=root(ROOTTYPE);start=chrono::steady_clock::now();if(N==12&&TARGET==3&&ROOTTYPE>=0)third_centres(A);else dfs(A,ROOTD);report();cout<<"EXHAUSTED type "<<ROOTTYPE<<" shard "<<shard<<"/"<<nshards<<" roots "<<rootchildren<<'\n';}

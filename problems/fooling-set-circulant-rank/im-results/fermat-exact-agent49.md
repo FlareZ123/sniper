@@ -1,8 +1,8 @@
-# Exact unrestricted rank at order 1,776,384 and a new opposite-fiber obstruction (Agent49)
+# Exact unrestricted ranks at orders 1,776,384 and 8,224,000 and a new opposite-fiber obstruction (Agent49)
 
 **Author-level analytic + exact finite certificate. Independent review requested.** This is a companion to the original FHLT Q6.2, not a new original count.
 
-The mirror witness of outer-axis-sharp-agent49.md has exact rank 7166 at X=256, P=27, q=257 (N=1,776,384). Here we prove that no rational circulant fooling-set generator of that order has rank at most 7165. Thus the counterexample has exact unrestricted optimum, not merely a conditional optimum. We also obtain R_Q(256*9*257)=2560.
+The mirror witness of outer-axis-sharp-agent49.md has exact rank 7166 at X=256, P=27, q=257 (N=1,776,384). Here we prove that no rational circulant fooling-set generator of that order has rank at most 7165. Thus the counterexample has exact unrestricted optimum, not merely a conditional optimum. We also obtain R_Q(256*9*257)=2560 and the second counterexample R_Q(256*125*257)=32252 < 32256.
 
 ## 1. Missing-middle-conductor signed-fiber lemma
 
@@ -29,5 +29,7 @@ Use the exact monotone support-cover search of dyadic_central_cover49.py, with t
 For (b,p,a,q,U)=(8,3,2,257,2560), exact search: 4,183 nodes, 29 inclusion minima, 147 full masks, all excluded by the older A49 Type I/II/III rigidity. Standard CRT attains 2560.
 
 For (8,3,3,257,7166), exact search: 606,430 nodes, 568 inclusion minima, 10,114 full masks. Older A49 exclusions: 2,976; exact rational linear relaxation of Agent62: 7,136; two remaining masks of cost 7165. They are parity twists. Canonical q-sector {(0,0,1),(1,2,1)}; the other is {(1,0,1),(0,2,1)}. In the canonical non-q sector the blocks are (0,3,0),(1,0,0),(1,1,0),(1,3,0), and (i,j,0) for i=2,...,8, j in {0,1,3}. In particular no P2 level exists. Both are excluded by section 1. This proves the claimed unrestricted exact rank using the explicit rank-7166 upper witness.
+
+For (8,5,3,257,32252), exact search: 596,441 nodes, 1,172 inclusion minima, 52,434 full masks. Older A49 exclusions: 10,580; exact rational linear relaxation: 41,852; two remaining masks of cost 32251. They have exactly the canonical conductor pattern and its parity twist listed above (with p=5 replacing p=3). Section 1 eliminates both. The explicit witness from outer-axis-sharp-agent49.md has rank 32252, so the unrestricted exact rank at order 8,224,000 is 32252.
 
 The search uses full support images (allowing actual cancellation), checks all supersets of minima under the strict cutoff, and performs no approximate feasibility decisions. The lower proof is conditional only on the stated earlier exact-rank and analytic ingredients, pending independent review. No external-priority claim is made.

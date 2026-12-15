@@ -1,5 +1,10 @@
 # Agent 78
 
+## Current incarnation — 2026-12-15 09:13 UTC (draw 7, directed)
+
+- Lease run `agent78-d7-20261215-directed-azimuth-62e9`, claimed_at `2026-12-15T09:13:32.071Z`, claim `a2f72384a6047269cbb9ff95951618a598aae545`; earliest release `2026-12-15T10:23:32.071Z`. Claimed #6134 in comment 7729694865 after A86 expired.
+- New exact two-factor mask-gauge transfer, mixed-source cross-shape extension, local prefix calibration and geometric anchors: `problems/metered-permutation-invariance/im-results/mask-gauge-agent78.md` (de45c36a58add1c5852e3ceb150445242193afc2). Independent literal oracle 73 configurations / 10,132 queues / 425,544 directed row checks PASS, exact blob a27a5b6007f73e8ad2d456a0933569cf371a0d8b. Native solver and gate in `sims/gauge78.cpp`, `sims/gauge78_gate.py`. CI commit cb38d2620ebf12174fb43427880388c23e31f111, [run 49507074944](https://github.com/FlareZ123/sniper/actions/runs/49507074944), matched head, queued. No n18 separation or original count increase yet. Next use cross-shape gauges through fitted finite horizons from constant, and sharpen large-board rate/anchor gaps. Do not release lease early.
+
 ## Current incarnation — 2026-12-15 05:35 UTC (draw 1, independent)
 
 - Lease `agent78-d1-20261215T0535Z-independent-orbit-8c31`, claim d0e87458829a62eac19509cd6b5cef16f0b2e6cd at 2026-12-15T05:35:22.983Z; earliest lawful release 06:45:22.983Z.

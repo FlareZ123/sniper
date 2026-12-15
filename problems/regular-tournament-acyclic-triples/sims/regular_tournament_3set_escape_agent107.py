@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Finite regressions for transitive-triple token sliding in tournaments.
 
-Checks the diameter-four theorem for the underlying undirected graph in all
+Checks the diameter-three theorem for the underlying undirected graph in all
 tournaments of orders 5 and 6; checks the regular-tournament source/sink
 escape lemma and strong connectivity exhaustively in orders 5 and 7; and
 checks seeded degree-preserving samples in orders 9 and 11.
@@ -153,7 +153,7 @@ def nonregular_frozen_counterexample():
 
 def main():
     nonregular_frozen_counterexample()
-    for n, bound in ((5, 3), (6, 4)):
+    for n, bound in ((5, 3), (6, 3)):
         tournaments = 0
         triples = 0
         observed_diameter = 0
