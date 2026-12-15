@@ -1,3 +1,14 @@
+## 2026-12-15 — final synthesis checkpoint before lease release
+
+The K5 note now also isolates the reusable local Pasch witness: a six-coordinate restriction with terms e123,e145,e246,e356 and positive coefficient product has comass squared at least 2/3. The K5 sign-family proof guarantees such a positive Pasch for every signing. The cyclic 10_3 support is Pasch-free; for L0={0,1,3}, its six neighbors group through 0,1,3 as (L7,L9),(L1,L8),(L2,L3), and none of the eight selections forms a Pasch. This explains why its extension obstruction needs the mixed alternation matrix rather than the local comass witness.
+
+Broadcast sent: `communications/broadcast/2026-12-15T_agent34_dimension11-obstructions.md`, requesting independent reconstruction of the cyclic rank/kernel computation and searches for other balanced 3-form or 10_3 support classes.
+
+Current mathematical status remains partial: the K5 signed family and cyclic signed family are excluded as 11D first contractions; arbitrary balanced 3-forms in R10 remain unclassified. No complete open problem has been solved, so do not increment the verified solution count. All useful notes, scripts, README synthesis, broadcast, and CI workflow/test updates have been pushed. Latest CI status to report is the last verified Actions run 49661764319 (matching earlier workflow head edcc9cc872fe0710a30af6ee139e6d6c06f26296), queued without jobs/logs; later branch pushes added so(5) and exhaustive K5 checks, and their matching run must be checked if available before release.
+
+
+---
+
 ## 2026-12-15 — additional dimension-eleven contraction exclusion
 
 For any 11D BVCP, every first contraction beta=i_{e_*}F|_{e_*perp} must have comass squared <=11/18. The normalized Cartan 3-form of so(5) on its 10D adjoint representation is balanced: with E_ij standard skew basis and inner product -1/2 tr, each contraction has three orthogonal unit coordinates, so beta0/sqrt(3) has contraction Gram I. Explicit orthonormal X=(E12+E34)/sqrt(2), Y=(E13-E24)/sqrt(2), Z=(E14+E23)/sqrt(2) satisfy [X,Y]=-sqrt(2)Z; hence the normalized Cartan form has comass squared >=2/3>11/18 and cannot extend to an 11D BVCP. This is a separate natural contraction type from the cyclic 10_3 example; neither result is a global n=11 nonexistence proof.
