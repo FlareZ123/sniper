@@ -58,3 +58,50 @@ It first follows \(U=pL+O_J(\log L)\); therefore \(\log U=\log L+\log p+O_J(\log
 The exact lobe-count estimate gives the theorem. Finally \(C\sim\pi(2-\alpha)/4,\ s\to1\), p tends uniformly to \(3-\beta\), and \(L=\log(1/(2-\alpha))+O(1)\), yielding the stated leading constant.
 
 The uniformity deliberately excludes beta=3 and beta=2 endpoints. Connecting this growing-count regime to the bounded-c wedge requires a different uniform asymptotic in which p, K, and beta vary together. This proof uses only the previously established cut representation, elementary gamma tails and strict convexity; no numerical evidence is used. It is not a full Lean formalization.
+
+## Uniform crossover when beta also tends to 3
+
+The fixed-beta assumption can be weakened considerably. Let \(\alpha\uparrow2\), \(2<\beta<1+\alpha\), \(p=1+\alpha-\beta\), and assume \(0<p\le p_*<1\) and \(\lambda=p/C\to\infty\), allowing \(p\to0\) at any rate compatible with this last condition. With K and s as above, one has
+\[
+ N_{\alpha,\beta}=\frac{s\lambda}{\pi}
+ \left[\log\lambda+\log\log\lambda-\frac{\log K}{p}
+       +O_{p_*}\left(\frac{\log\log\lambda}{\log\lambda}\right)\right]+O(1).
+\]
+In the joint \(p\to0,\lambda\to\infty\) regime, \(-\log K/p\to\gamma_E\). In particular when \(\beta=3-c\epsilon,\ \epsilon=2-\alpha,\ c\to\infty,\ c\epsilon\to0\), this yields \(N\sim (4/\pi^2)c\log c\), matching inversion of the fixed-index large-n transition slopes. This is an actual growing-index zero-count theorem; it does not assert uniform Taylor remainders for individual branches.
+
+Proof: the convex-cut lobe argument still applies pointwise, with the same O(1) count error independent of parameters. In the tail estimate retain the small parameter p explicitly. The ratio of the two positive numerator coefficients is
+\[
+ R=\frac{\sin(\pi\beta)}{\sin(\pi(\beta-\alpha))}
+ =\frac{\sin(\pi(p+\epsilon))}{\sin(\pi p)}.
+\]
+It is bounded uniformly under \(p\le p_*<1\) and \(\lambda\to\infty\), since \(\epsilon/p=O(1/\lambda)\), \(\sin(\pi p)\ge c_{p_*}p\). For all u>0 the relative density error compared to the leading \(u^{p-1}\) is bounded by \(M u^\alpha\): for u<=1 use the denominator estimate as above and bounded R; for u>=1 the ratio is bounded by \(1+R\), hence so is the error, and \(u^\alpha\ge1\). Thus the relative integrated error is bounded by \(M\Gamma(p+\alpha)t^{-\alpha}/\Gamma(p)\). On \(0<p\le p_*\), alpha near 2, the gamma ratio is \(O_{p_*}(p)\) because \(p\Gamma(p)=\Gamma(1+p)\) is bounded away from zero. This supplies the stronger uniform estimate
+\[
+ h(t)=K e^{Ct}t^{-p}(1+O_{p_*}(p\,t^{-\alpha})).
+\]
+Also \(\log K/p=\{\log(\alpha/2)-\log\Gamma(1-p)\}/p\) is uniformly bounded, and tends to \(-\gamma_E\) if p→0 and \(\lambda\to\infty\). For t large the logarithmic error divided by p is therefore \(O(t^{-\alpha})\), crucial when p→0.
+
+Evaluate \(\log h(t)/p=t/\lambda-\log t+\log K/p+O(t^{-\alpha})\) at \(t_-=(\lambda/2)\log\lambda,\ t_+=2\lambda\log\lambda\). These give strictly negative and positive signs respectively, uniformly for large lambda (no assumption that the undivided log tends to infinity). The unique crossing T is bracketed accordingly. Setting X=T/lambda gives
+\[
+ X-\log X=\log\lambda-\log K/p+O(T^{-\alpha}).
+\]
+The bracket yields \(X=\log\lambda+O(\log\log\lambda)\), and a second substitution yields the displayed expansion. Combining with \(N=sT/\pi+O(1)\) proves the theorem. No new numerical or formal certificate is required for this direct uniform gamma bound. Independent mathematical and prior-art review remain pending.
+
+## Resolving the possible final lobe away from a vanishing transition margin
+
+In the same uniform \(\lambda=p/C\to\infty\) regime, let m be the first negative cosine-lobe center strictly after T, the cut crossing. Put \(\delta=m-T>0\). Then, for any fixed \(0<\eta<1/2\), the extra lobe contributes two zeros if \(\delta/C<1/2-\eta\), and contributes none if \(\delta/C>1/2+\eta\), for all sufficiently large lambda and alpha sufficiently close to 2. A double root can occur only in the intervening shrinking margin. In particular the O(1) uncertainty in the count is confined to a center lying within O(C) after T, not a whole lobe.
+
+Proof: let \(w=h'(T)>0\). The uniform tail density estimate also gives the first two moments of the tilted cut distribution at \(t\), by inserting \(u^j\) in the integral. The main moment is \(\Gamma(p+j)/(\Gamma(p)t^j)\) with relative error \(O(t^{-\alpha})\) for j=1,2, since \(\Gamma(p+j+\alpha)/\Gamma(p+j)\) stays bounded. Thus
+\[
+ w=C-\frac{p}{T}(1+O(T^{-\alpha}))=C(1-o(1))
+\]
+because \(T/\lambda\sim\log\lambda\). Uniformly for \(|t-T|\le O(1)\), \(h(t)=O(1)\) from the tail estimate and \(h''(t)=O(C^2+p/T^2)=o(C)\), since \(p/T^2=C/(\lambda (T/\lambda)^2)\). These statements follow by differentiating the positive exponential mixture and using its moments.
+
+Any additional zero must be in the lobe centered at m with left endpoint before T, hence occurs at \(t=m-y\), \(0<y\le\pi/(2s)\). Convexity at T gives \(h(t)\ge1+w(t-T)\); therefore
+\[
+ G(t)\ge1-\cos(sy)+w(\delta-y)\ge (2s^2/\pi^2)y^2-wy+w\delta.
+\]
+If G has a zero, maximizing the negative linear-quadratic term implies \(\delta\le\pi^2 w/(8s^2)=O(C)\), and also \(y\le\pi^2 w/(2s^2)=O(C)\). In this window,
+\[
+ G(m-y)=s^2 y^2/2+w(\delta-y)+o(C^2)
+\]
+uniformly by Taylor's theorem and the h'' estimate. Completing the square gives a lower bound \(w\delta-w^2/(2s^2)+o(C^2)\); taking \(y=w/s^2\) attains it to \(o(C^2)\) and is inside the lobe. Since \(w/C\to1,s\to1\), the sign is determined by \(\delta/C-1/2\) whenever separated from zero by eta. Negative sign implies two simple roots by strict convexity and positive lobe endpoints; positive sign excludes every possible zero by the necessary window bounds. This proves the claimed terminal-lobe refinement, including exclusion of a tangent away from the margin.
