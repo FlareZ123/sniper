@@ -62,6 +62,8 @@ The implied constant is absolute. This extends the explicit integer-vector heigh
 
 This is currently an author-level derivation from the source's Proposition 8.1 and Theorems 4.1–4.2, not an independently reviewed theorem and not a novelty-cleared original solution. Independent reconstruction is requested.
 
+The two height estimates can be written in terms of the average projective height \(\overline H=D^{-1}\sum_iH_i\): the general algebraic bound gives \(D-1\ll d\rho(1+\overline H)\), while the conjugate-sector case gives \(D-1\ll\rho(1+\overline H)\). Thus a near-quadratic algebraic example would require large degree/average height, and controlling that arithmetic complexity is a concrete route toward improving the exponent in algebraic subfamilies. It does not cover transcendental configurations.
+
 ## Research priorities
 
 - Identify whether the second rank budget in Proposition 3.4 can be replaced by a sharper structural quantity than unrestricted algebraic height.

@@ -96,24 +96,20 @@ for an absolute \(C'\). Absorbing \(2/g\) into the constant proves the claim. \(
 
 
 
-## Stronger special case: all real conjugates remain in a sector
+## Stronger special case: an archimedean gap at every place
 
-There is a sharper consequence when \(K\) is totally real and every real embedding preserves the angular-sector hypothesis projectively.
-
-Assume that for every embedding \(\sigma:K\hookrightarrow\mathbb R\), the projective directions
+Let \(K\) be any number field with a distinguished real embedding \(\sigma_0\) satisfying the original sector hypothesis. For \(i\ne j\), put \(c_{ij}=x_ix_j+y_iy_j\) and \(\Delta_{ij}=x_iy_j-y_ix_j\). Suppose that at **every** archimedean place \(v\mid\infty\),
 \[
-[\sigma(x_i):\sigma(y_i)]\in\mathbb{RP}^1
+|c_{ij}|_v<1,\qquad |c_{ij}/\Delta_{ij}|_v\ge\sqrt3.
+\tag{5}
 \]
-are distinct and lie in some projective arc of width at most \(\pi/6\) (the arc may depend on \(\sigma\)). Equivalently, for every \(i\ne j\) and every \(\sigma\),
-\[
-|\sigma(c_{ij})|\ge\sqrt3/2,\qquad
-|\sigma(\Delta_{ij})|\le1/2,
-\]
-where \(\Delta_{ij}=x_iy_j-y_ix_j\); distinctness also gives \(|\sigma(c_{ij})|<1\). Then
+Then the degree-free estimate
 \[
 \boxed{D(D-1)\le C\rho\left(D+\sum_i h([x_i:y_i])\right)}
 \]
-with an absolute constant independent of \(d=[K:\mathbb Q]\).
+holds with an absolute constant independent of \(d=[K:\mathbb Q]\).
+
+A concrete sufficient condition is that \(K\) is totally real and, under every real embedding \(\sigma\), the projective directions \([\sigma(x_i):\sigma(y_i)]\in\mathbb{RP}^1\) are distinct and lie in some projective arc of width at most \(\pi/6\). The arc may depend on \(\sigma\). Then \(|\sigma(c_{ij})|\ge\sqrt3/2\), \(|\sigma(\Delta_{ij})|\le1/2\), and distinctness gives \(|\sigma(c_{ij})|<1\), so (5) follows. The modulus condition (5) also allows suitable number fields with complex places.
 
 ### Proof
 
@@ -131,20 +127,20 @@ Therefore
 \sum_{\mathfrak p}\mu_{\mathfrak p}m_-(W_{\mathfrak p})
 \le\sum_i\sum_{\mathfrak p}\mu_{\mathfrak p}\log M_{i,\mathfrak p}
 \le d\sum_iH_i+\frac{dD}{2}\log2,
-\tag{4}
+\tag{6}
 \]
 where the last inequality follows from the projective-height formula and
 \[
-2^{-1/2}\le\max(|\sigma(x_i)|,|\sigma(y_i)|)\le1
+\max(|\sigma(x_i)|,|\sigma(y_i)|)\ge2^{-1/2}
 \]
-at every real embedding.
+at every archimedean embedding. This lower bound follows from \(x_i^2+y_i^2=1\) and the ordinary triangle inequality, and also holds at complex embeddings.
 
 For the \(F\)-condition in Proposition 8.1, the product formula gives
 \[
 -\sum_{\mathfrak p}\mu_{\mathfrak p}W_{\mathfrak p}(i,j)
-=-\sum_{\sigma:K\hookrightarrow\mathbb R}\log|\sigma(c_{ij})|\ge0,
+=-\sum_{v\mid\infty}\mu_v\log|c_{ij}|_v\ge0
 \]
-because every conjugate cosine has modulus strictly below \(1\).
+by the first condition in (5).
 
 For the \(Q\)-gap, Theorem 4.1 gives
 \[
@@ -154,24 +150,36 @@ Q_{\mathfrak p}(i,j)\le
 Summing over finite places and applying the product formula,
 \[
 \sum_{\mathfrak p}\mu_{\mathfrak p}Q_{\mathfrak p}(i,j)
-\le-\sum_{\sigma:K\hookrightarrow\mathbb R}
-\log\left|\sigma(c_{ij}/\Delta_{ij})\right|
+\le-\sum_{v\mid\infty}\mu_v
+\log\left|c_{ij}/\Delta_{ij}\right|_v
 \le-dg,\qquad g=\frac12\log3,
 \]
-since every conjugate satisfies \(|\sigma(c_{ij}/\Delta_{ij})|\ge\sqrt3\).
+because the total archimedean multiplicity is \(d\) and the second condition in (5) holds at each archimedean place.
 
-The span of the finite-place matrices has dimension at most \(\rho\), as in the source's rank argument. Apply Proposition 8.1 with \(\theta=1/2\), gap \(dg\), and zero defect sum. Using (4),
+The span of the finite-place matrices has dimension at most \(\rho\), as in the source's rank argument. Apply Proposition 8.1 with \(\theta=1/2\), gap \(dg\), and zero defect sum. Using (6),
 \[
 \frac{dg}{2}D(D-1)
 \le2C_1\rho\,d\left(\sum_iH_i+\frac D2\log2\right).
 \]
-Cancel \(d\) and absorb the absolute constants. This proves the claimed bound. \(\square\)
+Cancel \(d\) and absorb the absolute constants. This proves the claim. \(\square\)
 
 ### Why the extra hypothesis matters
 
-The all-embeddings sector condition is much stronger than the original one-embedding hypothesis. It is precisely what makes the product-formula gap grow like \(d\), allowing the degree factor to cancel while using only finite-place certificates. General number fields may have complex embeddings, and even totally real conjugates need not preserve the sector. Thus this result is a structured subcase, not a resolution of the original exponent question.
+The all-archimedean gap condition (5) is much stronger than the original one-embedding hypothesis. It is precisely what makes the product-formula gap grow like \(d\), allowing the degree factor to cancel while using only finite-place certificates. General algebraic configurations need not satisfy (5), and arbitrary real configurations need not lie in a number field. This is a structured subcase, not a resolution of the original exponent question.
 
-The finite-place matching estimate is already formalized in the source companion project. The new all-embeddings product-formula assembly is not yet formalized here. Independent review and novelty assessment remain pending.
+The finite-place matching estimate is already formalized in the source companion project. The new all-archimedean product-formula assembly is not yet formalized here. Independent review and novelty assessment remain pending.
+
+### Average-height interpretation
+
+Write \(\overline H=D^{-1}\sum_iH_i\). Dividing the general estimate by \(D\) gives
+\[
+D-1\ll d\rho(1+\overline H).
+\]
+In the totally-real conjugate-sector case, the degree-free estimate gives
+\[
+D-1\ll\rho(1+\overline H).
+\]
+Thus a near-quadratic example \(D\asymp\rho^2\) must have \(d(1+\overline H)\gtrsim\rho\) in the general algebraic setting, and \(\overline H\gtrsim\rho\) in the conjugate-sector setting. Conversely, a uniform bound \(d(1+\overline H)\ll\rho^\gamma\) with \(\gamma<1\) would yield \(D\ll\rho^{1+\gamma}\) for that algebraic subfamily. No such uniform arithmetic-complexity bound is known here; this does not address transcendental configurations.
 
 ## Scope and limitations
 
