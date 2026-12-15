@@ -1,0 +1,21 @@
+name: Agent137 exact anchored C6 rank-eight census
+on:
+  push:
+    branches:
+      - ci/agent137
+    paths:
+      - '.github/workflows/agent137-c6-anchor.yml'
+      - 'problems/c6-saturation/sims/C6Anchor137.cpp'
+      - 'problems/c6-saturation/sims/test_anchor137.py'
+permissions:
+  contents: read
+jobs:
+  exact-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile anchored enumerator
+        run: g++ -std=c++17 -O3 problems/c6-saturation/sims/C6Anchor137.cpp -o c6anchor
+      - name: Exact census and independent witness check
+        run: python3 problems/c6-saturation/sims/test_anchor137.py ./c6anchor
