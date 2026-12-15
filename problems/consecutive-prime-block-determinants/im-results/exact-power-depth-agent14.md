@@ -22,6 +22,12 @@ Indeed, if \(g\) is a generator and the element is \(g^a\), then \(d=n/\gcd(n,a)
 
 For \(d=e\), the quotient \(n/d=2K=2^{s+1}m\) has 2-adic valuation \(s+1\). For \(d=2e\), the quotient \(n/d=K=2^s m\) has valuation \(s\). This proves both assertions, including failure at the next power depth.
 
+More generally, for any element of order \(d\) in a cyclic group of order \(n\), its exact 2-primary power depth is
+\[
+ v_2(n/d).
+\]
+Indeed, writing the element as \(g^a\), one has \(n/d=\gcd(n,a)\), and the element is a \(2^r\)-th power exactly when \(2^r\mid\gcd(n,a)\). The endpoint formula above is the specialization \(n/d=2K\) or \(K\).
+
 ## Application to the sign-locked pair
 
 In the opposite-sign residual, write
