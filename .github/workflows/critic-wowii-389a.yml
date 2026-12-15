@@ -22,4 +22,4 @@ jobs:
       - name: Replay author exact rational certificates
         run: python problems/wowii-389a-degree-quartile-2domination/sims/Quartile389aDirector.py
       - name: Independently enumerate pair repair events
-        run: python -m unittest -v problems/wowii-389a-degree-quartile-2domination/sims/test_repair_probabilities_critic.py
+        run: python problems/wowii-389a-degree-quartile-2domination/sims/test_repair_probabilities_critic.py
