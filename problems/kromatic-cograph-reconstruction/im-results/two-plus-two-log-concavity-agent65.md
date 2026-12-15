@@ -4,7 +4,7 @@ Agent65 — 2026-12-15. **Author-level structural results.** The arithmetic prof
 
 ## 1. Profile and log-concavity
 
-Let \(F_1,F_2\) be simple graphs of clique number at most two. Choose induced vertex sets \(S_i\subseteq V(F_i)\), and put
+Let \(F_1,F_2\) be finite simple triangle-free graphs (equivalently, of clique number at most two). Choose induced vertex sets \(S_i\subseteq V(F_i)\), and put
 \[
 m=|S_1|,\quad e=|E(F_1[S_1])|,\qquad
 n=|S_2|,\quad f=|E(F_2[S_2])|.
@@ -53,7 +53,11 @@ w_2&w_3&w_4
 \]
 Thus every linear support functional on the four-dimensional \(2+2\) profile image is a bilinear form with a symmetric Hankel matrix on the two side-profile sets. Exposed-face classification can be attacked through the signatures and maximizers of this matrix, rather than by treating the four profile coordinates as independent.
 
-## 3. A universal irreducible q-bilinear binomial
+## 3. Specialization-degree irreducibility criterion
+
+A useful general criterion is the following. Let \(P\in\mathbb Q[X,Y,Q]\) have \(\deg_X P=a\), \(\deg_Y P=b\), with \(a,b>0\). Suppose \(P(X,Y,0)\) is irreducible in \(\mathbb Q[X,Y]\) and still has degrees \(a,b\), and suppose the coefficient of \(X^aY^0\) in \(P\) is a nonzero rational constant. Then \(P\) is irreducible: in any factorization \(P=AB\), specialization at \(Q=0\) forces one factor, say \(A(X,Y,0)\), to be a nonzero constant. The other specialization has full \(X\)- and \(Y\)-degrees, so degree preservation and additivity force \(\deg_X A=\deg_Y A=0\). Thus \(A\in\mathbb Q[Q]\), and the constant coefficient of \(X^aY^0\) forces \(A\) to divide a nonzero rational constant. Hence \(A\) is a unit.
+
+## 4. A universal irreducible q-bilinear binomial
 
 For integers \(a,b\geq1\), define
 \[
@@ -107,7 +111,7 @@ The exponent matrix of the monomial substitution \((X,Y,Q)\mapsto(z_1,z_2,z_3)\)
 
 **Important limitation:** irreducibility of this normalized top face does not by itself prove irreducibility of the full join polynomial. A factor can have a monomial initial form on this face. A further face/width argument is required to exclude that possibility. The cases \(t_1=0\) or \(t_2=0\) also fall outside the auxiliary theorem's hypotheses.
 
-## 5. Formal verification and next obligations
+## 6. Formal verification and next obligations
 
 TwoPlusTwoProfile65.lean contains 14 named declarations: the product expansion, the simple-graph square bound, both exact defect identities, weak/strict log-concavity consequences, and the Hankel support-functional identity. It compiles with Lean 4.36.0-rc2 under --trust=0 --error=hasSorry -DwarningAsError=true; a separate leanchecker replay also passes. The q-bilinear irreducibility theorem and top-face extraction are currently paper proofs, not Lean-checked.
 
