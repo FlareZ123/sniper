@@ -1,0 +1,23 @@
+name: Agent106 k5 alternating-window Lean regression
+on:
+  push:
+    branches:
+      - ci/agent50
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean_version: "4.36.0-rc2"
+      - name: Kernel-check the single-window tail reduction
+        run: |
+          set -euxo pipefail
+          lean --version
+          lean problems/overpartition-missing-integer-dyadic/sims/AlternatingWindow16.lean
