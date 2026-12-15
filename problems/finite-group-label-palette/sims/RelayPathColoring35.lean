@@ -27,6 +27,47 @@ theorem choose2_avoids (a b : Color) :
     choose2 a b != a ∧ choose2 a b != b := by
   cases a <;> cases b <;> decide
 
+
+/-- A relation with at most one forbidden intermediate color. -/
+def avoidsOption (forbidden : Option Color) (c : Color) : Prop :=
+  match forbidden with
+  | none => True
+  | some x => c != x
+
+/-- The unique intermediate color forbidden by a constant two-color path
+    when its left endpoint is fixed. `odd = true` means an odd number
+    of internal vertices; otherwise the number is even. -/
+def pathForbidden (odd : Bool) (a b endpoint : Color) : Option Color :=
+  if odd then
+    if endpoint == a then some b else if endpoint == b then some a else none
+  else
+    if endpoint == a then some a else if endpoint == b then some b else none
+
+def pathAllows (odd : Bool) (a b endpoint middle : Color) : Prop :=
+  avoidsOption (pathForbidden odd a b endpoint) middle
+
+theorem choose_avoids_two_optional_holes (a b : Option Color) :
+    ∃ c : Color, avoidsOption a c ∧ avoidsOption b c := by
+  cases a with
+  | none =>
+      cases b with
+      | none => exact ⟨c0, trivial, trivial⟩
+      | some y => exact ⟨choose2 c0 y, by trivial, (choose2_avoids c0 y).2⟩
+  | some x =>
+      cases b with
+      | none => exact ⟨choose2 x c0, (choose2_avoids x c0).1, by trivial⟩
+      | some y => exact ⟨choose2 x y, (choose2_avoids x y).1, (choose2_avoids x y).2⟩
+
+/-- Any two nonfull constant-two-list path factors have a full series
+    composition: each factor forbids at most one middle residue, so two
+    optional holes cannot exhaust four residues. -/
+theorem two_nonfull_paths_series_full
+    (odd₁ odd₂ : Bool) (a b c d s t : Color) :
+    ∃ middle : Color,
+      pathAllows odd₁ a b s middle ∧ pathAllows odd₂ c d t middle := by
+  exact choose_avoids_two_optional_holes
+    (pathForbidden odd₁ a b s) (pathForbidden odd₂ c d t)
+
 theorem choose3_avoids (a b c : Color) :
     choose3 a b c != a ∧ choose3 a b c != b ∧ choose3 a b c != c := by
   cases a <;> cases b <;> cases c <;> decide
@@ -120,5 +161,6 @@ theorem alternating_eq_alt (xs : List Bool) (h : Alternating xs) :
 
 #print axioms RelayPathColoring35.colorPath_good
 #print axioms RelayPathColoring35.alternating_eq_alt
+#print axioms RelayPathColoring35.two_nonfull_paths_series_full
 
 end RelayPathColoring35
