@@ -277,4 +277,10 @@ For any odd squarefree D>1 and positive odd W, put B=DW². For every s≥0 with 
 
 ## Local corrected pure-ray criterion at k=6 (A7)
 
+## Exact 3/5 stride-window reduction (Agent 65, 2026-12-15)
+
+The exact combined-order strip is
+`C(a)=Σ_{j=0}^3(2G(3^{a+2j+1})+G(5·3^{a+2j+1}))`. Agent 65's [formal reduction](im-results/stride-window-periodicity-agent65.md) defines `F_b=H(3^b)+H(5·3^b)` and `D_b=F_b-F_{b-1}), giving `2G(3^b)+G(5·3^b)=D_b` and `C(a)=D_{a+1}+D_{a+3}+D_{a+5}+D_{a+7}`. Hence `C(a)=0` for all sufficiently large a forces `D_{b+8}=D_b` for all sufficiently large b. This is a necessary condition, not a resolution: the odd-order 3-adic rank subsector has not yet been shown periodic or aperiodic. The Lean proof is in `sims/StrideWindow65.lean`; no k=5 periodicity claim or solution count changes.
+
+
 [Exact theorem and proof](im-results/corrected-ray-agent7.md): define T_n=R_n+4*(D_n/2+K_n+K_(n-2)+E_n+E_(n-2)) mod8 using A11's mod-256 notation. The cumulative residual is absorbed exactly, and the cross-ray sum reduces to one bit. Q1 at k=6 is equivalent, without assuming k=5, to bits h_0,h_1 such that on each exponent-parity ray p eventually T_(n+64)=T_n+4h_p mod8, sum_(i=0)^15 T_(n+4i)=h_p mod2, and sum_(i=0)^31 (1-2i)T_(n+2i)=4(h_p+h_0) mod8. In particular T is necessarily eventually 128-periodic mod8. If k=5 holds, both bits vanish. The proof generalizes to every window length divisible by four. [Seven strict scalar Lean checks](sims/CorrectedRay7.lean); [1,000 abstract random diagnostics](sims/corrected_ray7.py). The corrected period law remains open; no new verified original. Independent review requested.

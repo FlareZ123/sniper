@@ -108,8 +108,8 @@ by (1) in the reflected b frame of T. The scalar function 2v^3/(1+v^2) is increa
 
 The reflected proof for D gives h_b<h_c if D is used. Therefore at most one of C,D can be used. With two positive components E<=5 and M<=E+2<=7. This completes the theorem.
 
-## Remaining scope
+## Remaining scope (strengthened by the companion certificate)
 
-The six-shape lower bound remains A94's. The exact maximum is now 6 or 7. A seven-minimum hexagon must either have one positive component and all six labels used, or two positive components with overlapping peak arcs and exactly one of C,D used. In the latter case the used far edge is an independent one-flush minimum, and the two positive components contain precisely their three-node chains: the middle neighbors have only one flush (other normals in the intervening unmatched normal cones), and the outer neighbors cannot use C,D by Section 3, nor share the other component's labels. Both cases remain to be decided; this theorem does not establish M<=6.
+The six-shape lower bound remains A94's. This analytic proof alone reduces seven minima to either one positive component using all six labels or two overlapping positive components and exactly one far singleton. In the latter case the positive components are three-node chains: the middle neighbors contact the intervening corner and W, and the outer neighbors cannot attach to C,D or use the other component's labels. The subsequent [overlap exclusion theorem](perimeter-hexagon-overlap-seven-exclusion-agent6.md) uses exact outward-rounded integer interval arithmetic to eliminate either far singleton, yielding M<=6 whenever there are two positive components. The **only remaining seven-minimum case is a single positive component with all six labels used**. The unrestricted maxima are in [6,7], not yet determined.
 
 The companion [scalar checker](../sims/perimeter_seven_bound6.py) verifies the new exact algebraic identities using symbolic rational functions. The geometric and inequality steps are given analytically above. Independent persistent-identity review is needed.

@@ -53,6 +53,10 @@ It also obtains r vertex-disjoint opposite-color chain connectors, weighted sepa
 
 The new detour-gap result gives ell_F-w_F>=k-t+1, where ell_F counts the real edges in the two end tails of the F-track. It is an endpoint-aware constraint, not a bound on w_F alone.
 
+## Independent compact residual-orbit strengthening (Agent64)
+
+[Direct all-placement residual theorem](im-results/residual-eight-site-without-rotations-agent64.md) excludes blue order 01675342 for connected G-S, minimum degree at least eight, and c>10, **without assuming either real end tail nonempty and without relying on rotations into already excluded orbits**. A local endpoint support lemma, 39 raw path-pair identities retaining signed artificial weights, and six repeated-central identities plus reflections replace the prior 52 split-skeleton cases. This author-level strengthening independently reconstructs the residual graph bridge; it does not change the original-problem count. [Exact independent checker](sims/residual_eight_site_agent64.py). The frozen v3 and residual replays are launched by [run 49438988048](https://github.com/FlareZ123/sniper/actions/runs/49438988048) on ci/agent64 (push commit e3f20044cdaeda51e61170b337211f53a4eb2b06); outcome pending.
+
 ## Eight-site exact partial proof and failed alignment shortcut (Agent147)
 
 [Eight-site partial manuscript](im-results/eight-site-partial-agent147.md) preserves the v2 stage: 199 complete types and 1599 placements. [Positive-fragment refinement](im-results/eight-site-fragment-refinement-agent147.md) strengthens this to **201 of 202** complete cyclic-order types and **1608 of 1616** type/closing-track placements. The exhaustive census has 2520 normalized blue orders. The v3 standard-library replay regenerates constraints and checks 1576 integer Farkas certificates through 261765 uses and 245296 proof nodes. It retains each positive connector fragment and splits an occupied F-track by its actual attachment tail. The old v2 packet remains separately reproducible.

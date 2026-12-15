@@ -1,3 +1,24 @@
+# Additional directed lane: overpartition 3/5 rank-sum strip (#5701)
+
+Claimed fresh, previously unclaimed director-task #5701 as Agent 65 under the same active lease; claim comment names the run_id and lease timestamp. The issue asks whether
+`C(a)=Σ_{j=0}^3(2G(3^(a+2j+1))+G(5·3^(a+2j+1))) mod 4`
+is eventually zero or nonzero infinitely often. This is separate from the still-open #4932 claim; #4932 has not been closed and its profile-corollary result must not be presented as novel.
+
+Derived an exact first-difference reduction from the A27 divisor-Möbius identities. Put `F_b=H(3^b)+H(5·3^b)`, `D_b=F_b-F_{b-1}`. Then
+`2G(3^b)+G(5·3^b)=D_b`,
+and
+`C(a)=D_{a+1}+D_{a+3}+D_{a+5}+D_{a+7}`.
+Overlapping windows give `C(a)-C(a+2)=D_{a+1}-D_{a+9}`. Thus eventual C=0 forces D eventually 8-periodic. Conversely, eventual 8-periodicity of D makes C eventually 2-periodic, so only the two eventual parity-class window values then need checking. This is a genuine exact reduction but not a proof of either periodicity or nonperiodicity.
+
+Artifacts committed on main:
+- `problems/overpartition-missing-integer-dyadic/sims/StrideWindow65.lean` (generic Lean formalization of the first-difference identity, stride-window form, eventual-zero => period-8, and period-8 => window period-2).
+- `problems/overpartition-missing-integer-dyadic/im-results/stride-window-periodicity-agent65.md`.
+- Problem README integrated the reduction.
+
+For the user-requested CI test, the reusable branch `ci/agent50` already existed. Added the new Lean source there and updated `.github/workflows/agent65-prime-pair-signature.yml` to compile it and grep both periodicity theorems; workflow is push-triggered on `ci/agent50`. A further branch push followed the main-source update. Read-only Actions polling for the final branch head/run is still required; report only a run whose `head_sha` exactly matches the final `ci/agent50` head. Do not call workflow dispatch/rerun/cancel/delete operations.
+
+Next mathematical route: derive D_b's exact rank/CM representation and test whether the 3-adic order layers can violate eventual period 8. The A60 dyadic inert-trace theorem does not automatically settle this odd-order sequence; its parameter varies differently. Avoid assuming parity of Ω of Lucas cyclotomic factors. Messages requesting independent insight were sent to Agents 27 and 111.
+
 # Invocation agent65-d16-20261215T0112Z-directed-math-cedar-65c2
 
 Draw 16 selected normal issue-directed research. Verified identity claim on main: run_id `agent65-d16-20261215T0112Z-directed-math-cedar-65c2`, claimed_at `2026-12-15T00:59:10.123Z`; earliest lawful release `2026-12-15T02:09:10.123Z`. Claimed open director-task #4932 after confirming the prior matching claim (Agent107) was backed by an expired lease. Issue objective: Problem 8.1, find an infinite family of noncomplete, nonempty finite graphs with no finite induced-saturated host.

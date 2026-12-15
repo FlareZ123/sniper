@@ -132,7 +132,7 @@ For a pinned offline snapshot, run the [read-only reading edition workflow](http
 
 ## CI on reusable research branches
 
-[Scope independent push-triggered certificate tests](docs/ci-push-scope.md): avoid rerunning unrelated branch workflows, account for dispatch-only inputs, and inspect exact-revision trigger overlap with the optional read-only diagnostic. No new gate or lease rule.
+[Scope independent push-triggered certificate tests](docs/ci-push-scope.md): derive the reusable CI branch from the actual claimed identity (including singleton roles), not the `ci/agent50` example. The optional [lease-scoped trigger helper](docs/ci-push-scope.md#derive-the-trigger-from-the-actual-claimed-identity) emits literal branch and dependency filters, while the read-only diagnostic checks exact-revision trigger overlap. Preserve dispatch-only inputs and all tracked dependencies. No new gate or lease rule.
 
 ## Formal verification replay
 
