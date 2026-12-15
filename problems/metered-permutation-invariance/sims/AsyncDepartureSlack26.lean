@@ -32,17 +32,33 @@ theorem deletion_preserves_slack
     split <;> omega
   omega
 
-/-- A right departure strictly to the right of z consumes exactly one unit
-at cuts z < h <= y. In particular zero slack is lost at that cut. -/
+/-- A right departure strictly to the right of z consumes one unit
+at cuts z < h <= y, provided positive slack was available. -/
 theorem right_departure_consumes_one
     (c d slack h z y : Nat)
     (hdom : c + slack = d)
     (hz : suffixBit h z <= c)
     (hy : suffixBit h y <= d)
     (hcut : z < h)
-    (hright : h <= y) :
+    (hright : h <= y)
+    (hpositive : 0 < slack) :
     (d - suffixBit h y) - (c - suffixBit h z) = slack - 1 := by
-  simp [suffixBit, Nat.not_le.mpr hcut, Nat.le_of_lt hcut, hright]
+  have hzbit : suffixBit h z = 0 := by simp [suffixBit]; omega
+  have hybit : suffixBit h y = 1 := by simp [suffixBit]; omega
+  rw [hzbit, hybit]
+  omega
+
+/-- If the available slack is zero, a right departure across the cut
+destroys tail domination rather than producing a negative natural slack. -/
+theorem zero_slack_departure_breaks
+    (c d h z y : Nat)
+    (hdom : c = d)
+    (hy : suffixBit h y <= d)
+    (hcut : z < h)
+    (hright : h <= y) :
+    ¬ c <= d - suffixBit h y := by
+  have hybit : suffixBit h y = 1 := by simp [suffixBit]; omega
+  rw [hybit, hdom]
   omega
 
 end AsyncDepartureSlack26
