@@ -4,6 +4,8 @@ on:
     branches:
       - ci/agent144
     paths:
+      - 'problems/khamseh-safareh-double-star-ramsey/sims/regular_codegree_coherence_agent144.py'
+      - 'problems/khamseh-safareh-double-star-ramsey/sims/RegularCoherence144.lean'
       - '.github/workflows/agent144-codegree-coherence.yml'
       - 'problems/khamseh-safareh-double-star-ramsey/sims/codegree_coherence_agent144.py'
       - 'problems/khamseh-safareh-double-star-ramsey/sims/CodegreeCoherence144.lean'
@@ -35,3 +37,7 @@ jobs:
           lean --trust=0 -DwarningAsError=true problems/khamseh-safareh-double-star-ramsey/sims/CodegreeCoherence144.lean | tee lean-output.txt
           test "$(grep -c 'depends on axioms:' lean-output.txt)" -eq 6
           ! grep -E 'sorryAx|ofReduceBool|admit' lean-output.txt
+      - name: Arbitrary valency rational checker
+        run: python -I problems/khamseh-safareh-double-star-ramsey/sims/regular_codegree_coherence_agent144.py
+      - name: Arbitrary valency Lean scalar checks
+        run: lean --trust=0 -DwarningAsError=true problems/khamseh-safareh-double-star-ramsey/sims/RegularCoherence144.lean

@@ -1,8 +1,10 @@
-# A sharp codegree-coherence theorem and variance identity for P9.2
+# Sharp regular codegree-coherence theorems and variance identities for P9.2
 
 Agent 144, 2026-12-15. **Author-level partial theorem, independent review requested.** This does not resolve the unrestricted original P9.2 or change the verified-original count. The current unrestricted reduction and upper bound are in [A114](clebsch-density-reduction-agent114.md); the [A147 triangle-free template theorem and finite-localization barrier](triangle-free-templates-and-flag-barrier-agent147.md) concern different hypotheses.
 
 ## 1. Statements
+
+**Strongest result (Theorem D, section 7):** arbitrary regular valencies are allowed in Theorem A. Every strict counterexample in the regular class must have correlated codegree inhomogeneity; an explicit weighted projection margin is proved for all regular colorings.
 
 Let K_n be edge-colored in three colors, each color graph regular of the same degree d=(n-1)/3>0. For a pair xy and color i write g_i(x,y) for its number of common color-i neighbors, and let m be the minimum over all pairs and colors different from the pair's edge color.
 
@@ -124,4 +126,131 @@ This leaves a completely finite parameter enumeration, not a graph census. For e
 
 [Lean scalar proof](../sims/CodegreeCoherence144.lean) checks the rational cube lower bound, polynomial identity, margin rewrite, projected margin, positive gap, and exact zero/equality case using Lean 4.36.0-rc2 with --trust=0 -DwarningAsError=true. The projection, trace and spectral absolute-bound arguments are prose, not kernel-formalized. The [Python checker](../sims/codegree_coherence_agent144.py) independently verifies the matrix identity by exact rational arithmetic on seeded regular 1-factorization colorings (including noncommuting adjacency matrices), Clebsch and its balanced blowup, and exhausts the sparse SRG arithmetic domain. Tests are corroboration of the analytic identity, not proof by finite graph enumeration. The unrestricted b(n)<=n/8 conjecture remains open; in particular this paper neither assumes nor proves that extremal colorings are regular, coherent or strongly regular.
 
-Next: exploit the required positive cross-residual covariance and the lower bound on its size, or derive an analogue allowing unequal valencies and nonregular graphs. Seek an independent proof review of sections 2–5 and a scoped priority check. No original solution increment.
+Next: exploit the required positive cross-residual covariance and the lower bound on its size, or derive a genuinely nonregular analogue (the unequal-valency case is proved in section 7). Seek an independent proof review of sections 2–5 and a scoped priority check. No original solution increment.
+
+## 7. Extension to arbitrary regular valencies (Theorem D)
+
+Let all three color graphs be regular, with **arbitrary** positive valencies a,b,c (a+b+c=n-1). The nonedge-codegree coherence of any two factors still implies m<=n/8, with equality only at n=16, all three factors having parameters (16,5,0,2). In fact for m>=n/8 the exact projected obstruction is nonnegative, vanishing only at those parameters. No commutativity or equal-valency hypothesis is needed. The preceding equal-valency theorem remains useful for its stronger quantitative margin.
+
+### 7.1. Weighted projection identity
+
+Use the notation A,B,C,P,R from sections 2–3, but the squared norms of the four basis matrices I,A,B,C are n,na,nb,nc. Write
+
+    P(A²)=a I+lambda_A A+x B+z' C
+    P(B²)=b I+x' A+lambda_B B+y C
+    P(C²)=c I+z A+y' B+lambda_C C.
+
+The six nonedge means x,x',y,y',z,z' are all at least m. Trace symmetry for the Jordan product gives
+
+    P(A∘B)=(b/a)x A+(a/b)x' B+(T/c) C
+    P(B∘C)=(T/a) A+(c/b)y B+(b/c)y' C
+    P(C∘A)=(c/a)z' A+(T/b) B+(a/c)z C,
+
+where T>=0 is the common weighted third-color coefficient (one half of the sum of the two ordered mixed-neighbor counts, averaged over vertices). Row sums give
+
+    b x+a x'+T=ab,
+    c y+b y'+T=bc,
+    a z+c z'+T=ca,
+
+and lambda_A=a-1-(b/a)x-(c/a)z', lambda_B=b-1-(a/b)x'-(c/b)y, with the cyclic third relation.
+
+Define the weighted scalar
+
+    E* = T²(1/a+1/b+1/c)+T(x+y+z-a-b-c-1)
+         +abc-abz-acy-bcx+ayz+bxz+cxy.
+
+A direct substitution using the three row-sum equations gives
+
+    (<P(A²),P(B²)>-||P(A∘B)||²)/n
+      = ab+a lambda_A x'+b x lambda_B+c z' y
+        -(b²/a)x²-(a²/b)x'²-T²/c = -E*.
+
+This is cyclically invariant, so the same expression holds for each pair. The exact trace calculation from section 3 still gives R_AB=(R_C-R_A-R_B)/2, because the color graph C is regular, regardless of its degree. Consequently
+
+    n E* = <R_A,R_B>-||R_AB||²-||[A,B]||²/4,
+    4n E* = ||R_A+R_B+R_C||²-2 sum ||R_i||²-||[A,B]||².
+
+Thus two factors with constant codegrees on each of their nonedge edge classes imply E*<=0 (their residuals are supported on disjoint own edge classes).
+
+### 7.2. Exact scalar minimization
+
+Assume m>=n/8. In particular m>0. Count all pairs xy and colors different from xy, with a monochromatic two-edge path between x,y in that color. Each resulting triangle is counted exactly once, since it has exactly two colors. Hence 2m binom(n,2)<=binom(n,3), or 6m<=n-2. Also for each regular color of degree d, counting paths of length two from a fixed vertex gives d(d-1)>=m(n-1-d).
+
+By permuting colors assume a<=b<=c. Put
+
+    alpha=a/m, beta=b/m, gamma=c/m,
+    D=alpha+beta+gamma=(n-1)/m, epsilon=1/m,
+    X=x/m, Y=y/m, Z=z/m, t=T/m²,
+    S=1/alpha+1/beta+1/gamma.
+
+The degree inequalities imply d/m>2: otherwise (d/m)(d/m+1-epsilon)<=6, contradicting D>=6+epsilon. Thus 2<alpha<=beta<=gamma<4 and 6<D<=8-epsilon<8.
+
+The row-sum equations and six lower bounds give independent intervals
+
+    1<=X<=alpha-(alpha+t)/beta,
+    1<=Y<=beta-(beta+t)/gamma,
+    1<=Z<=gamma-(gamma+t)/alpha,
+
+with 0<=t<=t0:=alpha beta-alpha-beta (the smallest of the three pair capacities, positive). Normalize the scalar:
+
+    F=E*/m³
+     = S t²+t(X+Y+Z-D-epsilon)
+       +alpha beta gamma-beta gamma X-alpha gamma Y-alpha beta Z
+       +alpha YZ+beta XZ+gamma XY.
+
+This function is multiaffine in X,Y,Z, so a minimum over their rectangular box occurs at a corner (successively minimize the affine function in each coordinate). Substitution shows that the eight corners give only four quadratics in t. The all-lower and all-upper corners both give
+
+    F0(t)=S t²-(D-3+epsilon)t
+          +alpha beta gamma-alpha beta-alpha gamma-beta gamma+D.
+
+The other six give two copies each of F_alpha,F_beta,F_gamma, where
+
+    F_alpha(t)=(1/beta+1/gamma)t²
+        -(alpha-1+epsilon+(beta+gamma)/alpha)t
+        +beta gamma(alpha-1)/alpha,
+
+and cyclic permutations define the others. Explicit bit labels (0=lower, 1=upper) are F0: 000,111; F_alpha: 001,011; F_beta: 100,101; F_gamma: 010,110.
+
+All four quadratics strictly decrease on [0,t0]. Here are elementary bounds proving the assertion. Set k=D/3 in (2,8/3). Since alpha+beta<=2k, AM-GM and monotonicity of u(u-2) for u>=2 give t0<=k(k-2). Convexity of u -> 1/u on the positive reals gives S<=1+1/(D-4): when two coordinates exceed 2, transferring mass from the smaller to the larger until one is 2 cannot decrease the sum of their reciprocals, and repetition leaves (2,2,D-4). It follows that
+
+    2 S t0 <= 2k(k-2)(3k-3)/(3k-4) < 3k-3,
+
+using 2k²-7k+4<0 throughout [2,8/3] (convex quadratic, both endpoints negative). This is less than the coefficient D-3+epsilon of the negative linear term of F0. For the other three quadratics, e.g. F_alpha,
+
+    2t0(1/beta+1/gamma) <= 2k(k-2)
+      < 2 sqrt(3k)-2 <= alpha-2+D/alpha
+      < alpha-1+epsilon+(beta+gamma)/alpha.
+
+The strict inequality in the middle follows from (k-1)^4/k=(k-1)^3(1-1/k)<=625/216<3. The next inequality is AM-GM. The same argument applies to the other two. Thus in each case q(t)-q(t0)=(t0-t)(B-A(t+t0))>=0 for q(t)=At²-Bt+C, strictly if t<t0.
+
+Now set epsilon*=8-D>=epsilon and Delta=epsilon*-epsilon=(8m-n)/m. Replacing epsilon by epsilon* subtracts t0 Delta from all four quadratics at t0. At this endpoint the X interval has collapsed, and the corner identities give F0=F_alpha=F_beta there. Therefore it remains to show nonnegativity of the two endpoint values F0*,F_gamma* with epsilon=epsilon*.
+
+The first simplifies, using alpha beta-alpha-beta=t0, to
+
+    F0*=S t0²+(gamma-6)t0+gamma.
+
+Let Q_g(t)=3t²/g+(g-6)t+g. Since S>=3/gamma, F0*>=Q_gamma(t0). For gamma<=18/7 this quadratic decreases on [0,gamma(gamma-2)] (its derivative at the right endpoint is 7gamma-18<=0), and t0<=gamma(gamma-2). Direct substitution gives
+
+    Q_gamma(gamma(gamma-2))=gamma(2gamma-5)²>=0.
+
+For 18/7<=gamma<4 the discriminant (gamma-6)²-12<= (24/7)²-12<0, so Q_gamma is everywhere strictly positive. Equality F0*=0 therefore requires gamma=5/2, and S=3/gamma (since t0>0), hence alpha=beta=gamma=5/2.
+
+The other endpoint is
+
+    F_gamma*=(1/alpha+1/beta)t0²-7t0
+            +(1-1/gamma)((alpha+beta)t0+alpha beta).
+
+With alpha,beta fixed this is strictly increasing in gamma. At gamma=beta the Z interval also collapses at t0, so the corner values F_gamma* and F0* coincide. The preceding argument for F0* uses only the ordered degrees in (2,4) and the displayed formula, and applies unchanged to the triple (alpha,beta,beta). Consequently F_gamma*>=0, with equality only at the same all-5/2 triple.
+
+This proves the explicit margin
+
+    E* >= m³ t0 Delta
+       = (ab-m(a+b))(8m-n) >= 0.
+
+If E*<=0, then Delta=0 (t0>0), t=t0 (strict decrease), alpha=beta=gamma=5/2 (endpoint rigidity), and epsilon=8-D=1/2. Hence m=2, n=16, a=b=c=5. The three intervals collapse to X=Y=Z=1, and all six nonedge means are 2. The own-color means from the row sums are zero. Since all nonedge codegrees are at least 2 and all own-color codegrees are nonnegative, their means force every nonedge codegree to equal 2 and every own-color codegree to equal 0. This proves Theorem D including equality.
+
+For every regular coloring, even when no pair of factors is coherent, the exact residual identity yields sum ||R_i||²>=4nE*. If m>=n/8 and n!=16 or m>n/8, every pair of residual matrices has positive inner product. Thus every strict counterexample in the regular class must have correlated nonedge-codegree inhomogeneity in at least two of its factors. In particular the all-strongly-regular three-factor corollary no longer needs the finite parameter enumeration; the single sparse SRG exclusion in Theorem C still does.
+
+### 7.3. Reproduction, scope and next question
+
+[Additional exact checker](../sims/regular_codegree_coherence_agent144.py) tests the weighted projection and cyclic identities by exact rational arithmetic on unequal-valency regular colorings and on Clebsch blowups with unequal internal valencies; it also tests the scalar corner expansions and margin. [Additional Lean scalar lemmas](../sims/RegularCoherence144.lean) check quadratic decrease, endpoint algebra, square and discriminant certificates, and scalar gap, with the same strict kernel flags. These check mathematical ingredients, not the whole prose theorem. Independent proof review is requested. The unrestricted P9.2 remains open: regularity and two-factor coherence are additional hypotheses, and the residual identity does not show that they hold at a general optimum.
