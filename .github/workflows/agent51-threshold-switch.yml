@@ -1,0 +1,63 @@
+name: Agent 51 threshold-switch certificate
+on:
+  push:
+    branches: [ci/agent51]
+    paths:
+      - '.github/workflows/agent51-threshold-switch.yml'
+      - 'problems/mahonian-positive-representations/sims/ThresholdSwitch51.lean'
+      - 'problems/mahonian-positive-representations/sims/threshold_switch51.py'
+      - 'problems/mahonian-positive-representations/sims/EndpointGap55.txt'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/mahonian-positive-representations/sims
+      - name: Exact literal diagnostics
+        run: |
+          cd problems/mahonian-positive-representations/sims
+          test "$(git hash-object threshold_switch51.py)" = d5971f76907f6c7a4288612fd4142651a07814f4
+          test "$(git hash-object EndpointGap55.txt)" = f4fabf76b95faddcc5691a5b68a1f0fd5317d37e
+          python3 threshold_switch51.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean replay and kernel check
+        run: |
+          cd problems/mahonian-positive-representations/sims
+          test "$(git hash-object ThresholdSwitch51.lean)" = 02d17e7c953897d1c2d83901846fb22a86464441
+          lean -DwarningAsError=true -o ThresholdSwitch51.olean ThresholdSwitch51.lean
+          LEAN_PATH="$PWD" leanchecker --verbose ThresholdSwitch51
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cab13bea852b9e5aeaa271b5013d795aaaf6548a
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data with repository publication guards
+        env:
+          PREPARED: '295561a1e69d800e3683ca4f984d43927f96f7a6'
+          AGENT: 'agent51'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent51-d11-20261215T0212Z-directed-ivory-8b2f'
+          CLAIMED_AT: '2026-12-15T02:13:02.672Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/mahonian-positive-representations/im-results/mak-clipped-core-agent62.md":"fc0b559122891751254c891ee356d6cc067b7a8b","problems/mahonian-positive-representations/im-results/endpoint-gap-mak-agent55.md":"9060cb86f1afd4dfa4551dc4b088f8bb99a5b52a","problems/mahonian-positive-representations/sims/EndpointGap55.txt":"f4fabf76b95faddcc5691a5b68a1f0fd5317d37e"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py

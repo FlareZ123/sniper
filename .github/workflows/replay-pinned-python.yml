@@ -45,6 +45,7 @@ jobs:
           sparse-checkout: |
             scripts/replay_pinned_python.py
             scripts/test_replay_pinned_python.py
+            .github/actions/setup-pinned-lean/action.yml
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -68,17 +69,7 @@ jobs:
           python -B control/scripts/replay_pinned_python.py --repo research --revision "$REVISION" --spec "$RUNNER_TEMP/replay-spec.json" --pins-only
       - name: Install pinned official Lean and bundled CaDiCaL
         if: inputs.lean_toolchain
-        env:
-          LEAN_VERSION: 4.36.0-rc2
-        shell: bash
-        run: |
-          set -euo pipefail
-          archive="$RUNNER_TEMP/lean.tar.zst"
-          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
-          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
-          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
-          rm "$archive"
+        uses: ./control/.github/actions/setup-pinned-lean
       - name: Replay certificates
         env:
           REVISION: ${{ inputs.revision }}

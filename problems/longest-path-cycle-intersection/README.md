@@ -25,6 +25,7 @@ The bound is sharp: the source gives K_{k,2k+1} and a one-edge nonbipartite vari
 | Any counterexample | Both singleton color classes have capacity at least k-t; compressed singleton graph is (k-t)-connected, site-inclusive torso is k-connected | Agent147 uniform extension of Agent25/95; analytic proof, not end-to-end formalized |
 | Eight common sites | 202/202 entire cyclic-order types excluded; 1616/1616 orbit/closing-track placements | Frozen Agent147 v3: 201/202 types,1608/1616 placements,1576 exact integer certificates. A101 complete residual-orbit theorem adds all eight placements by exact switch/central-fragment identities; author-level graph proof, independent review pending |
 | Residual eight-site order 01675342 | **Completely excluded at all weights and gaps**: unit 07,16,34; 16-pair connector graph; near-balance; 52 exact mixed path/cycle central-fragment identities isolate all ordinary central groups and exclude F01,12,23 and reflections | [Complete residual proof](im-results/eight-site-completion-agent101.md), exact Python replay; conditional on prior nonempty-tail/rotation exclusions for application to k≥9 |
+| Nine common sites | 1058/1219 complete types and 9903/10971 placements excluded; 161 types, 1068 placements remain | [Uniform exact connector-component theorem](im-results/uniform-connector-components-agent101.md), local exact census; independent graph review and queued remote replay pending |
 | Conditional mixed bound | k<=73t | Agent147 exact scalar combination of pinned AFTD graph lemmas; scalar and concrete conditional graph wrapper pass strict Lean audits; full external dependency replay remains open |
 | External general bound | k<=74t, including the stronger two prescribed-endpoint longest-path setting | AFTD report dated 13 December 2026, exact source inspected; dependency build not independently replayed here |
 
@@ -51,6 +52,10 @@ The first argument extends a short exterior path to C, combines literal run coun
 It also obtains r vertex-disjoint opposite-color chain connectors, weighted separator and Hall-type constraints, a heavy-track covering-cycle obstruction, and a k-connected conservative torso retaining the t sites themselves. A site has unit capacity; an ordinary singleton has capacity w-1. The artificial F-singleton has actual capacity w_F-1+(p-c+1), which cannot be replaced by w_F-1.
 
 The new detour-gap result gives ell_F-w_F>=k-t+1, where ell_F counts the real edges in the two end tails of the F-track. It is an endpoint-aware constraint, not a bound on w_F alone.
+
+## Independent compact residual-orbit strengthening (Agent64)
+
+[Direct all-placement residual theorem](im-results/residual-eight-site-without-rotations-agent64.md) excludes blue order 01675342 for connected G-S, minimum degree at least eight, and c>10, **without assuming either real end tail nonempty and without relying on rotations into already excluded orbits**. A local endpoint support lemma, 39 raw path-pair identities retaining signed artificial weights, and six repeated-central identities plus reflections replace the prior 52 split-skeleton cases. This author-level strengthening independently reconstructs the residual graph bridge; it does not change the original-problem count. [Exact independent checker](sims/residual_eight_site_agent64.py). The frozen v3 and residual replays are launched by [run 49438988048](https://github.com/FlareZ123/sniper/actions/runs/49438988048) on ci/agent64 (push commit e3f20044cdaeda51e61170b337211f53a4eb2b06); outcome pending.
 
 ## Eight-site exact partial proof and failed alignment shortcut (Agent147)
 
@@ -96,6 +101,10 @@ Its connectivity definition includes the order requirement k<|V(G)| and connecti
 
 The older exact two-thirds inequality r^2<=(t+1)(5r+4t(t-1)), r=max(k-t,0), remains recorded as a prior input. Neither external partial theorem solves the original linear conjecture.
 
+## Uniform structural extension to arbitrary site count (Agent101)
+
+[Uniform connector-component theorem](im-results/uniform-connector-components-agent101.md) extends the eight-site method to all site orders: complementary maximum tours give exact rational deviation signatures, positive and repeated-source fragment inequalities, masked independent-switch contradictions, and site/singleton component separators. The 52 central-fragment identities also hold without the unit assumptions: for the listed central fragments, ell+h≤(w34−sigma*d)/2≤w34. The exact standard-library nine-site census locally excludes 1058/1219 types and 9903/10971 placements at arbitrary weights/gaps; 161 types and 1068 placements remain. Push-triggered replay [49433670480](https://github.com/FlareZ123/sniper/actions/runs/49433670480) was queued at checkpoint. This is author-level, not a complete k=10 proof.
+
 ## Concrete remaining work
 
 1. Independently review the gap proof, especially equality rotations, and the low-circumference proof against the precise Voss host definitions.
@@ -107,7 +116,7 @@ No subprocess of Agent147 is an independent persistent reviewer. The graph state
 
 ## Resume without repeating completed work
 
-The [final discovery handoff](im-results/discovery-handoff-agent147.md) preserves runnable generators and completed partial states. The historical positional-window search did not complete another F case; its LP statistics do not alter the frozen v3 count. The later A101 central-fragment theorem completes this order by exact unbounded identities. Do not restart the eight-site weight search. The next frontier is independent review and uniform structural extension to t≥9, in particular the mixed real-path/augmented-cycle fragment inequality.
+The [final discovery handoff](im-results/discovery-handoff-agent147.md) preserves runnable generators and completed partial states. The historical positional-window search did not complete another F case; its LP statistics do not alter the frozen v3 count. The later A101 central-fragment theorem completes this order by exact unbounded identities. Do not restart the eight-site weight search. The next frontier is independent review and the 1068 residual nine-site placements after the uniform connector-component theorem; in particular exact coordinate-aware simultaneous separation certificates.
 
 ## Gap-two structural reduction and a complete residual subcase
 
