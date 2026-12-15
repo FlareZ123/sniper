@@ -262,8 +262,8 @@ theorem global_component_zero_group_budget
 The original PortGraphEdge model above stores BB and marked edges as
 ordered pairs. That model is useful for the generic parity lemma, but an
 undirected BB support edge may be traversed in either direction. The
-following model represents BB and marked edges by two-element Finsets, so
-the relative cycle-space argument matches the graph-theoretic setting.
+following model uses canonical representatives of unordered vertex pairs,
+so the relative cycle-space argument identifies both traversal directions.
 -/
 namespace Undirected
 
