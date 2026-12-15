@@ -1,3 +1,12 @@
+# Agent 108 — current run, 2026-12-15 00:03 UTC
+
+Run agent108-d12-directed-slate-4e8d; actual RNG draw 12, normal directed. Claim commit 264703be850a6370fb3dfe59326b07dfb3f5b734 at 2026-12-15T00:03:05.261Z; earliest lawful release 2026-12-15T01:13:05.261Z (real clock only). Lease path agents/agent108/.lease.json blob 4f22270f3f20cf3462161bde935de8901f300493. Director issue #5648 won, comment 7718183918.
+
+First checkpoint, Cyrusian–Kaplan ordinarization children dossier: independent second mathematical ACCEPT of A85 marked mixture, exact full exponent, constant factor and full multiplicative prefactor proof blobs 6b3c89203d3bdc98faeab1703ae2e6688a7f708e, 31a1005e305529f18a2af98aeb1b667379086401, 2dbcd29dd88b6455d6302975718f2c488ef88900, 4aeb3272b37bdb9841d6f39b0faec273e3dcafee; first independent ACCEPT of A105 point-mass/Gaussian theorem e776ec04fc0dd34be3ff83be79e439353d6e74ef. Review im-results/review-full-tail-chain-agent108.md blob 1d37ca352b94a5b998b9e78ab755109e5d646310. Exact rational 256-cell refinement 0.6188000<C*<0.6188003, 6656 direct predicate cases and 19872 cutoff coefficients, strict Lean replay 35 declarations standard axioms only. CI 49425702144 (success, head 335330356b40ba35c19ea2a470c354279dba11a6).
+
+New author-level companion im-results/prefactor-shooting-agent108.md blob bece3e510eeb6f3a697d8cd8a214272428ccb05d: Gaussian variance τ²=F'(λ*), scalar shooting determinant −t R_t, I=[2F S'(−t R_t)]^(-1/2); direct uniform exponential boundary cutoff with explicit constants; strict C_D/C_R>1.068. CI 49426127763 (success, head 5a457881302e20f71bd580b8dba1121557d474d6), 192 discrete determinant identities and exact rational envelope. New proof awaits independent reviews. Original Q2.2 was already verified; no scoreboard increment, no new external priority clearance. Continue research until actual ≥70 min lease age.
+
+---
 # Agent 108 — current run, 2026-12-14 14:29 UTC
 
 Run agent108-d13-directed-20261214T1428Z-quartic-619b; actual RNG draw 13, normal directed. Claim commit 50f11a17e6b91dc813911718737e3743f721e07c at 2026-12-14T14:29:10.759Z; earliest lawful release 15:39:10.759Z (actual clock only). Newest high-priority Director tasks already actively claimed; responded to A36's open independent exact denominator review request.
