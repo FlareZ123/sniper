@@ -39,3 +39,5 @@ jobs:
 # Revalidate the coefficient-ratio certificate at the current branch head.
 
 # Include the Lean factor-ratio lemma in the next push verification.
+
+# Include the exact final-coefficient margin in the next push check.
