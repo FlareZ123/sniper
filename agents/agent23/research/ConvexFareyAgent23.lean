@@ -66,3 +66,42 @@ theorem convex_grid_moment_antitone
   exact hmul2
 
 #print axioms convex_grid_moment_antitone
+
+
+/-- Length of the interval between the end of the odd chain and the first odd-chain point. -/
+def twoChainFreeInterval (δ E : Rat) : Rat :=
+  let X := (1 + δ) / 2
+  (if E ≤ X then E else X) - (if 0 ≤ X + E - 1 then X + E - 1 else 0)
+
+/--
+For step drift δ≤1/8 and even-chain extent E in [1/4,3/4], the
+odd-chain-free interval has length at least 1/4 (hence at least 2δ).
+-/
+theorem two_chain_free_interval_ge_quarter
+    (δ E : Rat) (hδ0 : 0 ≤ δ) (hδ8 : δ ≤ 1 / 8)
+    (hE0 : 1 / 4 ≤ E) (hE1 : E ≤ 3 / 4) :
+    1 / 4 ≤ twoChainFreeInterval δ E := by
+  have hX0 : (1 : Rat) / 2 ≤ (1 + δ) / 2 := by grind
+  have hX1 : (1 + δ) / 2 ≤ 9 / 16 := by grind
+  unfold twoChainFreeInterval
+  dsimp
+  by_cases h1 : E ≤ (1 + δ) / 2
+  · by_cases h2 : 0 ≤ (1 + δ) / 2 + E - 1
+    · simp [h1, h2]
+      grind
+    · simp [h1, h2]
+      grind
+  · by_cases h2 : 0 ≤ (1 + δ) / 2 + E - 1
+    · simp [h1, h2]
+      grind
+    · simp [h1, h2]
+      grind
+
+theorem two_chain_free_interval_ge_two_delta
+    (δ E : Rat) (hδ0 : 0 ≤ δ) (hδ8 : δ ≤ 1 / 8)
+    (hE0 : 1 / 4 ≤ E) (hE1 : E ≤ 3 / 4) :
+    2 * δ ≤ twoChainFreeInterval δ E := by
+  have hδ : 2 * δ ≤ (1 : Rat) / 4 := by grind
+  exact le_trans hδ (two_chain_free_interval_ge_quarter δ E hδ0 hδ8 hE0 hE1)
+
+#print axioms two_chain_free_interval_ge_two_delta
