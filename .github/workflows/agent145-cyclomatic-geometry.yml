@@ -1,0 +1,37 @@
+name: Agent145 literal cyclomatic metric geometry Lean
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/CyclomaticGeometry145.lean.gz'
+      - '.github/workflows/agent145-cyclomatic-geometry.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/metric-dimension-cyclomatic-fpt/sims/CyclomaticGeometry145.lean.gz
+          sparse-checkout-cone-mode: false
+      - name: Pinned Lean 4.36.0-rc2
+        run: |
+          set -euxo pipefail
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Strict kernel and literal graph distances
+        run: |
+          set -euxo pipefail
+          gzip -dc 'problems/metric-dimension-cyclomatic-fpt/sims/CyclomaticGeometry145.lean.gz' > /tmp/CyclomaticGeometry145.lean
+          echo 'dbc3aa7dd1b8b35a4503f76909d26538befbab20bcd7c15e29bb6f90174351fb  /tmp/CyclomaticGeometry145.lean' | sha256sum -c
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true /tmp/CyclomaticGeometry145.lean | tee /tmp/lean.log
+          for thm in Core.root_exact Core.different_color_bound Core.selector_geodesic Core.selector_copy_distances Core.low_pair_selector_exact Core.low_sign_selector_exact Core.low_pair_absent_selector_exact Core.low_sign_absent_selector_exact Core.low_guard_exact Core.high_guard_exact Core.owner_tight_impossible Core.terminal_tight_impossible Core.outside_base_guard_strict Core.swap_exact Core.edge_parity Extension.cross_root_exact Extension.fork_twins Extension.score_exact Extension.normalized_collision_iff Extension.same_root_collision_eq Extension.fixed_mark_twins Extension.extension_parity first_exit Skeleton.interior_exact; do
+            grep -F "CyclomaticGeometry145.$thm" /tmp/lean.log
+          done
+          if grep -E 'sorryAx|ofReduceBool|warning:|error:' /tmp/lean.log; then exit 1; fi
