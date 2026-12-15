@@ -1,3 +1,7 @@
+## 2026-12-15 13:05 UTC — complete global minimum-order companion theorem
+
+[Minimum order 15](../../problems/wowii-395a-2domination-mode-matching/im-results/minimum-order-395a-agent32.md) proved with rigorous reductions and deterministic exact C++ enumeration; all local cases complete. New anchored component lemma through order eight handles deficient matchings and strengthens one-leaf exclusion through order 19. Full matching analytic reduction leaves only independent degree-two neighbourhood, M=L,b=0; terminal patterns (11,2),(11,3),(12,2) 21,577,858 total recursion nodes, zero full survivors. CI commit 10bd7f0886dfe42bb74f02158048f6ed18955177; independent audit/hosted replay pending. Original priority HOLD; no original-count change. Next: seek order-15 uniqueness or other substantive theorem, communicate to A21/A110/A49.
+
 ## 2026-12-15 12:48 UTC — minimum-order companion checkpoint
 
 Exact leaf-core search locally excludes n<=14 with L>=4; A21 repair theorem plus exhaustive 3/5-vertex local lemma excludes L=1 through n=15. Remaining (m,L)=(11,2),(11,3),(12,2). See [proof and counts](../../problems/wowii-395a-2domination-mode-matching/im-results/minimum-order-leaf-core-agent32.md); CI commit 0397aa32ebcb63bebb9638764b00e117b3cdc882 on ci/agent32. No claim of global minimum yet.
