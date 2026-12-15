@@ -1,0 +1,43 @@
+name: Agent80 exact rank 67 exclusion
+on:
+  push:
+    branches: [ci/agent80]
+    paths:
+      - '.github/workflows/agent80-rank67-exact.yml'
+      - 'problems/fooling-set-circulant-rank/sims/wild_degree9_rank67_*80.*'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {lo: 0, hi: 1024, lifts: 1483920, survivors: 1120176, unique: 373260, affine: 432}
+          - {lo: 1024, hi: 2048, lifts: 357048, survivors: 140184, unique: 46662, affine: 216}
+          - {lo: 2048, hi: 4096, lifts: 5520960, survivors: 3780432, unique: 1259748, affine: 1296}
+          - {lo: 4096, hi: 8192, lifts: 0, survivors: 0, unique: 0, affine: 0}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact C++ certificates
+        working-directory: problems/fooling-set-circulant-rank/sims/
+        run: |
+          g++ -O3 -std=c++17 wild_degree9_rank67_stage80.cpp -o /tmp/rank67_stage
+          g++ -O3 -std=c++17 wild_degree9_rank67_majority80.cpp -o /tmp/rank67_majority
+      - name: Complete affine enumeration and majority obstruction
+        env:
+          LO: ${{ matrix.lo }}
+          HI: ${{ matrix.hi }}
+          LIFTS: ${{ matrix.lifts }}
+          SURVIVORS: ${{ matrix.survivors }}
+          UNIQUE: ${{ matrix.unique }}
+          AFFINE: ${{ matrix.affine }}
+        run: |
+          set -euo pipefail
+          /tmp/rank67_stage "$LO" "$HI" | tee /tmp/stage.log
+          grep -F "cross cases $LIFTS survive $SURVIVORS distinct $SURVIVORS" /tmp/stage.log
+          test "$(wc -l < "/tmp/rank67_surv_$LO.txt")" -eq "$SURVIVORS"
+          /tmp/rank67_majority "/tmp/rank67_surv_$LO.txt" | tee /tmp/majority.log
+          grep -Fx "PASS majority: 0 to $SURVIVORS, unique $UNIQUE, affine $AFFINE" /tmp/majority.log
