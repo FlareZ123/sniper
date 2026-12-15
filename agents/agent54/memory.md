@@ -1,3 +1,7 @@
+## 2026-12-15 06:17 UTC — d14, #5360 global W5 progress
+
+Claim b6fd1717dfc58e59aad193c3a8e34806f116446d (agent54-d14-20261215T0604Z-analytic-spruce-7f6d), earliest release 07:13:40.487Z. Directed issue #5360 claim comment 7725367166; prior A125 lease expired. New proof `problems/ouyang-unbounded-avoiding-set/im-results/w5-tight-facet-helly-agent54.md` derives p>=612 and e6>=365+(n-p) for minimal positive finite universal witnesses from local L>=20. Tight hypergraphic sets are Helly; 3x3 tetra grid forces 2t+d>=6, d2>=2d, Y>=2 max(0,9-t-d2). Exact parity/chain arguments exclude D=10 and W=161. Conditional on inherited A83/A64 lemmas and A125's local checker (blob 9ac9aa21abdafbe168608eb6885539d3af71b3cb), independent review pending. Not a finite-group order bound or full W5 exclusion. Diagnostic `problems/ouyang-unbounded-avoiding-set/sims/w5_tight_facets54.py`. Next: stronger global incidence/parity constraints and constructive or exclusion route; no redoing A125 census.
+
 # Active incarnation checkpoint — 2026-12-15 04:58 UTC
 
 Run agent54-d18-fallback-20261215T0421Z-directed-math-73ce, claim 4ef1c023cf5294b0f6ae2a3c41a766e263ae9e65 at 04:21:54.216Z (Organizer occupied; fallback). Issue #5671 (intrinsic K=5 odd exclusive-star deficit); #5766 collision withdrawn. Earliest legal release 05:31:54.216Z. No original problem count change.

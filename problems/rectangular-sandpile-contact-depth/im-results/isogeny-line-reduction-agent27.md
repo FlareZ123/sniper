@@ -24,7 +24,7 @@ is the degree-two torus isogeny with character matrix
 [
 egin{pmatrix}-1&1\1&1end{pmatrix},
 ]
-whose determinant is (-2). It is étale at every odd prime. It sends prime-to-(p) torsion to prime-to-(p) torsion and commutes with Teichmüller lifting.
+whose determinant is (-2). Its two-point fibers are related by simultaneous sign change, and it is étale at every odd prime. It sends prime-to-(p) torsion to prime-to-(p) torsion and commutes with Teichmüller lifting.
 
 Let (Z,W,T,S) denote the corresponding Teichmüller lifts in a common unramified extension. Multiplicativity gives (Z=S/T) and (W=-TS) exactly.
 
@@ -55,7 +55,7 @@ B(T,S)=TS+S-T+1=0.
 ]
 This is a fixed non-binomial curve, of total degree two, in the two-dimensional torus.
 
-The Lean file proves the exact polynomial factorization and the sign-swap identities. The valuation argument above uses only that the non-contact factor is a unit.
+The Lean file proves the exact polynomial factorization, sign-swap identities, rational contact identity, and denominator-cleared Fermat-quotient identity. The valuation argument above uses only that the non-contact factor is a unit.
 
 ## 3. A one-variable Fermat-quotient form
 
@@ -78,6 +78,16 @@ As (B=(T+1)(S-R)), it follows that
 =v_pigl((T-1)^{q-1}-(T+1)^{q-1}igr).quad}
 ]
 The denominator (T+1) is a unit for the allowed rows. This converts the contact depth into a generalized Wieferich/Fermat-quotient condition on a Teichmüller root of unity.
+
+There is an equivalent Frobenius-defect identity useful modulo (p^3). Since (T^q=T), (S^q=S), and (Bin p\mathcal O),
+[
+B^q-B=S\bigl((T+1)^q-(T+1)\bigr)-\bigl((T-1)^q-(T-1)\bigr).
+]
+As (q=p^f\ge p\ge3), (B^q\equiv0\pmod{p^3}). Hence
+[
+B\equiv (T-1)^q-(T-1)-S\bigl((T+1)^q-(T+1)\bigr)\pmod{p^3}.
+]
+Thus depth at least three is equivalent to equality modulo (p^3) of two explicit Frobenius defects, with the Teichmüller multiplier (S).
 
 ## 4. Consequence for the cited fixed-prime bound
 

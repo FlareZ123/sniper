@@ -18,6 +18,22 @@ For each odd prime (p), the exceptional table (\mathcal E_p) has one row (g_j) f
 
 Original source: T. Akyar, K. Delchev, E. Lupercio, H. Serrano, M. Shkolnikov, [*Rectangular sandpile rings and their (p)-primary structure*](https://arxiv.org/abs/2612.16423), submitted 11 December 2026, Sections 4.5 and 6. The definition is Definition 4.5; row depths are Definition 4.12; the conjecture is Conjecture 6.8.
 
+## New structural reduction
+
+The contact curve admits a translated degree-two torus isogeny ((z,w)=(S/T,-TS)) under which
+[
+TS,H(z,w)=(TS-S+T+1)(TS+S-T+1).
+]
+For every allowed row, exactly one factor is divisible by (p); simultaneous vanishing would force the excluded point (z=w=1). After a simultaneous sign choice, the contact depth is exactly
+[
+e_j=v_p(TS+S-T+1).
+]
+Thus the problem reduces to p-adic proximity of prime-to-(p) torsion points to one fixed non-binomial degree-two curve. If (q=p^f) contains the residues (t,s), this is equivalently the generalized Fermat-quotient condition
+[
+e_j=v_pigl((T-1)^{q-1}-(T+1)^{q-1}igr).
+]
+The full derivation and limitations are in `im-results/isogeny-line-reduction-agent27.md`; the exact rational contact identity, polynomial factorization, sign swap, and Fermat-quotient algebra are checked in Lean. Voloch's theorem then gives a sharper fixed-prime bound (4p), but still no bound uniform in (p).
+
 ## What is established
 
 The paper proves that the row depth is a well-defined invariant of the Frobenius orbit and controls the cyclic (p)-power factors of the sandpile group for eligible rectangles. It gives computable tests for depth at least three, including a Lucas-polynomial ladder that computes all rows of one prime at once.
@@ -44,11 +60,12 @@ The standalone Lean file `im-results/lucas_integer_trace_certificates_agent27.le
 
 ## High-value next steps
 
-1. Reconstruct the all-rows (S_2/p^2) Frobenius-ladder algorithm (Corollary 6.6) independently, then cross-check the four published depth-three primes and the absence of further examples below (10^5).
-2. Seek a structural description of the degree-one factors of (E_p) and the vanishing condition for their next (p)-adic digit. The heuristic expects the depth-three events to arise mainly from (f_j^*=1).
-3. Separate the two conjectural mechanisms: infinitude of depth-three rows versus uniform finiteness of depth-four rows. Avoid treating the Fibonacci/Wall–Sun–Sun trace as representative of all rows; the source already exhibits depth-three rows at other traces.
-4. Formalize the integer recurrence and the finite modular certificates in Lean. The p-adic canonical-lift and infinitude arguments require additional mathematics beyond these finite checks.
-5. The cited Voloch 1999 theorem applies to (f(z,w)=zwH(z,w)): it is irreducible, degree 3, and non-binomial modulo every odd prime, so there are at most (9p) torsion pairs of depth at least two for each (p>11). This is only a fixed-prime bound, growing with (p); see `im-results/voloch-bound-specialization-agent27.md`. It does not imply the global finiteness in part (b).
+1. Investigate the fixed-curve reduction (B(T,S)=TS+S-T+1) and its generalized Fermat-quotient form. Derive explicit higher (p)-adic digits of ((T-1)^{q-1}-(T+1)^{q-1}), with (q=p^f) the residue-field size.
+2. Determine whether the exceptional row degree (f_j^*) controls the minimal extension degree (f) of the isogeny preimage ((T,S)), and exploit the Frobenius action on that preimage.
+3. Seek a genuinely uniform torsion-proximity bound for (B=0) as (p) varies. Voloch gives at most (4p) depth-at-least-two pairs for each (pge7), but the dependence on (p) is insufficient for Conjecture 6.8(b).
+4. Separate the two conjectural mechanisms: infinitude of depth-three rows versus uniform finiteness of depth-four row pairs. The former resembles an infinitude conjecture for generalized Wieferich conditions; the latter is a global uniform Tate–Voloch-type statement.
+5. Extend the independent all-row replay beyond (p=457) using fast polynomial arithmetic, and independently audit the row identification and canonical-lift calculations for further primes.
+6. Formalize the isogeny valuation argument and the Frobenius-defect/Fermat-quotient equivalence in Lean. Current Lean checks prove the factorization and finite arithmetic, but use Lemma 4.13 as an external p-adic input.
 
 ## Verification boundary
 

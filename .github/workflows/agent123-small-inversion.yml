@@ -1,0 +1,25 @@
+name: Agent123 exact small tournament inversion
+on:
+  push:
+    branches:
+      - ci/agent123
+    paths:
+      - '.github/workflows/agent123-small-inversion.yml'
+      - 'problems/dijoin-inversion-direction-symmetry/sims/small_tournament123.cpp'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/dijoin-inversion-direction-symmetry/sims/small_tournament123.cpp
+          sparse-checkout-cone-mode: false
+      - name: Exhaustive exact certificate
+        run: |
+          set -eux
+          sha256sum problems/dijoin-inversion-direction-symmetry/sims/small_tournament123.cpp
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror problems/dijoin-inversion-direction-symmetry/sims/small_tournament123.cpp -o /tmp/small123
+          /tmp/small123

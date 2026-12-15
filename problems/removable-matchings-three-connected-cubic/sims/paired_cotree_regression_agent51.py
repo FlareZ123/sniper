@@ -144,3 +144,70 @@ for ch in W6:
 print("K5: 125 spanning trees; all 243 pairings have optimum 2")
 print(f"K6-minus-matching: 384 spanning trees; pairing histogram {H6}")
 print(f"Both exceptional pairings lift to 3-connected cubic graphs; path {example}")
+
+
+# A tempting path-cover strengthening is false: a traceable 2-connected
+# subcubic graph with three degree-two vertices need not have a Hamilton
+# path whose two endpoints are both degree two.
+V9 = tuple(range(9))
+E9 = {(i, (i + 1) % 9) for i in V9} | {(0, 4), (1, 6), (3, 7)}
+G9 = {v: set() for v in V9}
+for u, v in E9:
+    G9[u].add(v)
+    G9[v].add(u)
+B9 = {v for v in V9 if len(G9[v]) == 2}
+assert B9 == {2, 5, 8}
+assert all(len(G9[v]) in (2, 3) for v in V9)
+assert connected(G9)
+assert all(connected(G9, (v,)) for v in V9)
+assert all(i + 1 in G9[i] for i in range(8))
+
+
+def terminal_hamilton_path(G, terminals):
+    n = len(G)
+    def extend(v, start, seen, path):
+        if len(path) == n:
+            return path if v in terminals and v != start else None
+        for w in sorted(G[v] - seen):
+            answer = extend(w, start, seen | {w}, path + [w])
+            if answer is not None:
+                return answer
+        return None
+    for start in sorted(terminals):
+        answer = extend(start, start, {start}, [start])
+        if answer is not None:
+            return answer
+    return None
+
+
+assert terminal_hamilton_path(G9, B9) is None
+print("Path-cover caution: the 9-vertex 2-connected example has 3 degree-2 vertices but no Hamilton path between two of them")
+
+
+def two_factor_cycle_count(G, M):
+    F = {v: set(ns) for v, ns in G.items()}
+    for u, v in M:
+        F[u].remove(v)
+        F[v].remove(u)
+    assert all(len(F[v]) == 2 for v in F)
+    unseen, count = set(F), 0
+    while unseen:
+        count += 1
+        stack = [unseen.pop()]
+        while stack:
+            u = stack.pop()
+            for v in F[u] & unseen:
+                unseen.remove(v)
+                stack.append(v)
+    return count
+
+
+G = split(V6, E6, W6[0])
+path = hamilton_path(G)
+alternate_matching = {
+    tuple(sorted((path[i], path[i + 1])))
+    for i in range(0, 12, 2)
+}
+print("2-factor cycle counts: fixed matching",
+      two_factor_cycle_count(G, M),
+      "alternate matching", two_factor_cycle_count(G, alternate_matching))
