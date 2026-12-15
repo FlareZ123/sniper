@@ -1,0 +1,44 @@
+name: Agent137 dense primitive lift-line proof checks
+on:
+  push:
+    branches:
+      - ci/agent137
+    paths:
+      - '.github/workflows/agent137-dense-primitive-line.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/DensePrimitiveLine137.lean'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/dense_primitive_line137.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/sun-rank-two-lifted-zero-sums/sims
+      - name: Check exact input blobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/sun-rank-two-lifted-zero-sums/sims/DensePrimitiveLine137.lean')" = '9b4876a20b566140fda2b77d7454b56f901a7a29'
+          test "$(git hash-object 'problems/sun-rank-two-lifted-zero-sums/sims/dense_primitive_line137.py')" = '6a4846be089c63dbb425b09865b813249228c003'
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = '00d56d8f0696f3fb01a812ed1cece456f77626a2'
+      - name: Exact cyclic profile and path regressions
+        run: python3 'problems/sun-rank-two-lifted-zero-sums/sims/dense_primitive_line137.py'
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Lean elaboration and kernel replay
+        shell: bash
+        working-directory: problems/sun-rank-two-lifted-zero-sums/sims
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o DensePrimitiveLine137.olean DensePrimitiveLine137.lean | tee /tmp/dense137.log
+          test "$(grep -c "^'DensePrimitiveLine137\." /tmp/dense137.log)" -eq 10
+          ! grep -E 'sorryAx|ofReduceBool|ofReduceNat|declaration uses .sorry.' /tmp/dense137.log
+          test "$(grep -Ec "depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]$" /tmp/dense137.log)" -eq 10
+          LEAN_PATH="$PWD" leanchecker --verbose DensePrimitiveLine137
