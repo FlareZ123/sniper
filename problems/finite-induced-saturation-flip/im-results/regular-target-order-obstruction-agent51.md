@@ -55,6 +55,8 @@ Now toggle an arbitrary pair x,y.
 
 The column case in the first bullet is symmetric to the row case. Hence R is induced-C5-saturated. Combining this 9-vertex host with the order-eight exhaustive exclusion proves that the **minimum order of a finite induced-C5-saturated graph is exactly 9**. This is a complete target-specific result, not a solution of Problem 8.1's infinite-family objective; the finite order-eight computation remains part of the lower-bound proof.
 
+**Novelty qualification.** A literature search surfaced the paper *Graphs with Induced-Saturation Number Zero*, whose Construction 6.1 already reports a 9-vertex C5-induced-saturated construction. The rook-graph construction should therefore be treated as a rediscovery/independent realization, not as a novel construction. The order-eight census and the general regular-target bound are independently established here; whether the minimum-order statement itself was already explicitly settled in that paper's small-order discussion remains to be checked before any novelty claim or promotion.
+
 ### Exact reduction at the next order `n=h+3`
 
 The same degree inequalities give `k+1 <= d_G(v) <= k+2` for every vertex. Let `T` be the set of vertices of degree `k+2`, and put `t=|T|`. For a toggle witness, let `U=V(G)\\W` be the omitted triple, `t_U=|T∩U|`, and `e_U=e(G[U])`. Summing the degrees of the three vertices in `U` gives the following exact identities:
