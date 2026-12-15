@@ -15,8 +15,8 @@ jobs:
         run: python3 -m py_compile problems/fooling-set-circulant-rank/sims/audit_dyadic7_agent9.py
       - name: Compile independent support engines
         run: |
-          g++ -std=c++17 -O3 -DNDEBUG problems/fooling-set-circulant-rank/sims/dyadic_cover_partition45.cpp -o /tmp/cover45
-          g++ -std=c++17 -O3 -DNDEBUG problems/fooling-set-circulant-rank/sims/dyadic_cover_next49.cpp -o /tmp/cover49
+          g++ -std=c++17 -O3 problems/fooling-set-circulant-rank/sims/dyadic_cover_partition45.cpp -o /tmp/cover45
+          g++ -std=c++17 -O3 problems/fooling-set-circulant-rank/sims/dyadic_cover_next49.cpp -o /tmp/cover49
       - name: Compare all adjacent strict supports, twist orbits, and linear checks
         run: |
           python3 problems/fooling-set-circulant-rank/sims/audit_dyadic7_agent9.py /tmp/cover45 /tmp/cover49
