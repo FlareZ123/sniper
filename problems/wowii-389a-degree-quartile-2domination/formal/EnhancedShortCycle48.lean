@@ -27,11 +27,11 @@ infix:50 " ≈q " => eqQ
 
 def qmin (a b : Q) : Q := if a ≤ b then a else b
 def fromNat (n : Nat) : Q := ⟨(n : Int),1⟩
-def p : Q := 3/20
-def s : Q := 17/20
-def u : Q := 31/100
-def v : Q := 6/25
-def lam : Q := 9/100
+def p : Q := 77/500
+def s : Q := 423/500
+def u : Q := 8/25
+def v : Q := 61/250
+def lam : Q := 97/1000
 
 def F1 (c : Nat) : Q := 1-s^c
 def F2 (c : Nat) : Q := F1 c-(fromNat c)*p*s^(c-1)
@@ -52,13 +52,13 @@ def value (d c : Nat) (r : Bool) : Q :=
 
 def weight (i : Fin 7) : Q :=
   match i.val with
-  | 0 => 251889/500000
-  | 1 => 50443843/400000000
-  | 2 => 368143279/25000000000
-  | 3 => -250746907037/4000000000000
-  | 4 => -1029622609933/8000000000000
-  | 5 => -257731947392417/1600000000000000
-  | _ => -1309567424927269/8000000000000000
+  | 0 => 508079227/976562500
+  | 1 => 4186868923/31250000000
+  | 2 => 57792826341/3906250000000
+  | 3 => -207678789629289/3125000000000000
+  | 4 => -6489963257854207/48828125000000000
+  | 5 => -3167725097301263/19073486328125000
+  | _ => -403015620197524339/2384185791015625000
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -95,17 +95,21 @@ theorem tail_base_ratios : A0 10 < 1 ∧ A1 9 < 1 := by decide
 theorem tail_protected_slack : lam-(u-v) > s*B 6 0 u := by decide
 
 def total : Q := weight 0+weight 1+weight 2+weight 3+weight 4+3*(p-u)
-theorem exact_sum : total ≈q -214209714727/8000000000000 := by decide
-theorem strict_sixteen_margin : total+(51/125)/16 < 0 := by decide
-theorem strict_65_per_1000_margin : total+(51/125)*(65/1000) < 0 := by decide
+theorem exact_sum : total ≈q -11063969794894781/390625000000000000 := by decide
+theorem strict_sixteen_margin : total+(25803/62500)/16 < 0 := by decide
+theorem strict_65_per_1000_margin : total+(25803/62500)*(65/1000) < 0 := by decide
+theorem strict_68_per_1000_margin : total+(25803/62500)*(68/1000) < 0 := by decide
+theorem exact_threshold :
+    total+(25803/62500)*(11063969794894781/161268750000000000) ≈q 0 := by decide
 
-theorem short_cycle_charge : s*(2*v) ≈q 51/125 := by decide
+theorem short_cycle_charge : s*(2*v) ≈q 25803/62500 := by decide
 theorem charge_dominates_other_case : 2*v > 3*u/2 := by decide
 
 #print axioms dual_types
 #print axioms dual_denominators
 #print axioms degree8_tail
 #print axioms degree9_tail
+#print axioms degree_histogram_order
 #print axioms constants
 #print axioms tail_gain_constants
 #print axioms tail_contraction
@@ -114,7 +118,8 @@ theorem charge_dominates_other_case : 2*v > 3*u/2 := by decide
 #print axioms exact_sum
 #print axioms strict_sixteen_margin
 #print axioms strict_65_per_1000_margin
-#print axioms degree_histogram_order
+#print axioms strict_68_per_1000_margin
+#print axioms exact_threshold
 #print axioms short_cycle_charge
 #print axioms charge_dominates_other_case
 end EnhancedShortCycle48

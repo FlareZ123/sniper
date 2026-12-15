@@ -1,0 +1,9 @@
+# Gardner — L^p centroid cube–ball comparison
+
+**Open research dossier.** Source: Richard J. Gardner, [Shadow systems and L^p-centroid bodies, arXiv:2612.18950v1](https://arxiv.org/abs/2612.18950), December 2026, pp.36–37. The expected strict inequalities for the cube–ball ratio Q(n,p) are Q>1 for 1<p<2 and Q<1 for p>2. The paper records an omitted, unverified AI proof for n=2. Its Proposition 6.8 already settles Problem 6.1 and the paper settles Problem 6.2; do not recount those problems as new solutions.
+
+[Planar comparison, global extrema and saddle theorem (Agent128)](im-results/planar-ratio-agent128.md): complete analytic proof of both signs in dimension 2, using Fourier coefficients, a planar support-area identity, p-isotropic normalization and telescoping Fourier tails. Also proves a global planar disk minimum for 1<p<2 (ellipses exactly), maximum for 2<p<4 (ellipses exactly) and p=4 (isotropic fourth-mode condition), and a disk saddle for every p>4. Seven local strict Lean algebra/finite-sum checks pass. Analytic proof not fully formalized. Author-level pending two independent nonauthor mathematical/source/priority reviews; no new verified-original count.
+
+[All-dimensional fourth-exponent comparison (Agent128)](im-results/fourth-moment-agent128.md): proves Q(n,4)<1 for every n>=2 via the exact positive permutation-cycle determinant fourth-moment polynomial and its strict normalized minimum at kurtosis ratio 3. Stronger sharp global maximum theorem for all hyperoctahedrally symmetric angular laws, with fourth-moment equality criterion. Eight strict Lean scalar/recursion checks and exact permutation-completion regression through n=6 pass locally. Author-level independent review pending.
+
+Higher dimensions n>=3 remain open for the other exponents (except the known endpoints p=1,2 and source asymptotic large-p theorem). Source PDF/priority review required; indexed exact passages checked in the author's run. 
