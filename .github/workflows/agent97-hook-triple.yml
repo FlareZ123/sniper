@@ -1,0 +1,62 @@
+name: Agent97 higher-Lie multiplicity-three certificates
+on:
+  push:
+    branches:
+      - ci/agent97
+    paths:
+      - '.github/workflows/agent97-hook-triple.yml'
+      - 'problems/higher-lie-hook-unimodality/sims/HookTriple97.lean'
+      - 'problems/higher-lie-hook-unimodality/sims/hook-triple-agent97.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/higher-lie-hook-unimodality/sims/HookTriple97.lean
+            problems/higher-lie-hook-unimodality/sims/hook-triple-agent97.py
+          sparse-checkout-cone-mode: false
+      - name: Pin exact checked-in proof files
+        run: |
+          set -euo pipefail
+          echo "Checkout: $(git rev-parse HEAD)"
+          test "$(git hash-object problems/higher-lie-hook-unimodality/sims/HookTriple97.lean)" = 529944f58b0a1676a3b7f19e505973f7095f1ca5
+          test "$(git hash-object problems/higher-lie-hook-unimodality/sims/hook-triple-agent97.py)" = 94fe203b46e067ccbfe27d2eb4c4bc08a42d72fc
+      - name: Exact Newton and finite determinant certificate
+        run: |
+          set -euo pipefail
+          python3 problems/higher-lie-hook-unimodality/sims/hook-triple-agent97.py | tee "$RUNNER_TEMP/hook-triple97-python.log"
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean replay and compiled kernel checker
+        run: |
+          set -euo pipefail
+          lean --version
+          cp problems/higher-lie-hook-unimodality/sims/HookTriple97.lean "$RUNNER_TEMP/"
+          cd "$RUNNER_TEMP"
+          export LEAN_PATH="$RUNNER_TEMP"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o HookTriple97.olean HookTriple97.lean | tee "$RUNNER_TEMP/hook-triple97-lean.log"
+          leanchecker HookTriple97
+          ! grep -E 'sorryAx|_native|native_decide' "$RUNNER_TEMP/hook-triple97-lean.log"
+      - name: Preserve exact logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent97-hook-triple
+          path: |
+            ${{ runner.temp }}/hook-triple97-lean.log
+            ${{ runner.temp }}/hook-triple97-python.log
+          if-no-files-found: warn
