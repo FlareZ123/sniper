@@ -47,3 +47,26 @@ d=M+h > H(lambda+1)-1 >= p+q+2p/q+1 >= p+1+2*sqrt(2p).
 The last step is the elementary AM-GM inequality for q and 2p/q. The exact sieve establishes p>=10001, so the right side is strictly greater than 10284 (since 2*sqrt(20002)>282). Integrality gives d>=10285. Thus for every cubic residual in every ambient degree d<=10284, a triple root occurs only in the two central generalized-pentagonal families classified in the preceding note. This corollary does not restrict triple roots of residual degree greater than three.
 
 [AmbientCore.lean](../sims/AmbientCore.lean), blob bd004932925c84f32c58fad3989bb7c2cdb52bf3, kernel-checks both exact integer inequalities in Section 5 without invoking square roots, using (q-141)^2>=0, and the combined full_ambient theorem directly from the divisibility, sum, ordering and ambient-degree hypotheses. Strict local Lean 4.36.0-rc2 PASS, standard axioms only. This additional three-lemma certificate was checked locally; the previously queued CI replay does not include it.
+
+
+## 6. Prime-numerator obstruction
+
+In fact the remaining numerator cannot be prime; this removes the entire prime-numerator case without extending the finite sieve.
+
+Let p>18 be prime, 1<=q<p, gcd(p,q)=1, and retain the middle-root integer k. Equation (1), with lambda=p/q and A=Hp(p+q)/q^2, gives the exact integer identity
+`q^3 k(k^2-9)=27H p(p+q)(qk-2p-q)`.
+Since p does not divide q, primality implies
+`k(k^2-9) = 0 mod p`, hence `k = 0, 3, or -3 mod p`. Also
+`2p/q+1 < k < 3p/q+3/2` and k>3. The four denominator cases now collapse:
+
+- **q>=4.** We have k<p because `3p/q+3/2 <= 3p/4+3/2 < p` for p>18. Thus k=p-3. But then `p-3 < 3p/4+3/2` forces p<18, contradiction.
+- **q=3.** The interval is `2p/3+1 < k < p+3/2`; the only residue possibility is k=p. Substitution in the identity gives H=1, contrary to H>=3.
+- **q=2.** Since p is odd, the interval and residue condition force k=p+3. Then `H=2(p+3)(p+6)/(27(p+2))`. If H were integral, p+2 would divide `2(p+3)(p+6)`, hence would divide 8 after reduction modulo p+2. This contradicts p>18.
+- **q=1.** The interval leaves exactly k=2p+3, 3p-3, or 3p. Their respective H values are
+  `4(2p+3)(p+3)/(27(p+1))`,
+  `(p-1)(p-2)/((p+1)(p-4)) = 1+6/((p+1)(p-4))`,
+  and 1. The first cannot be integral because integrality would imply p+1 divides 8; the second lies strictly between 1 and 2; the third violates H>=3.
+
+Therefore every noncentral cubic triple-root solution has composite numerator p. This proof uses neither the q^3 bound nor the p<=10000 exact sieve. In conjunction with the earlier exact sieve it also shows that no prime numerator in the full parameter range was missed.
+
+The standalone exact regression `sims/test_prime_numerator.py` checks the residue-case formulas for all 17,977 primes from 19 through 200,000. It is finite regression evidence only; the all-prime conclusion is the preceding argument.

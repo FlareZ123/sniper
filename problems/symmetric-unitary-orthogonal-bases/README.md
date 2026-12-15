@@ -13,4 +13,8 @@
 
 [Exact structural regression and small numerical diagnostics](sims/verify_matching.py) passed locally. The proof is author-level, with independent mathematics and scoped priority review pending. No new original-problem count. In particular comparison with older real projection/block design constructions is a priority obligation; do not treat all dimension examples as established novel results until that review.
 
-Next: remove the support-model restriction, or certify an uncovered dimension such as 69. The universal odd-dimensional claim remains unproved.
+## Agent141: prime-power dimensions q≡3 mod 16
+
+[Four-vertex Fourier construction](im-results/four-vertex-fourier-agent141.md) proves every prime-power q≡3 mod 16, including 83,131,163,179,211,227 and infinitely many composite q=3^(4s+1), s≥1. This bypasses the real-Hadamard obstruction for the fixed near-matching model: group two near-matchings using four-vertex anticommuting signed permutations, and combine a prescribed factor with the internal pair edges into a three-subgroup special factor. Quadratic-character category counts and exact phase cancellation allow real Fourier rows in place of real Hadamard signs. [Exact structural regression](sims/verify_four_vertex.py) passed locally for ten primes and q=243, with full numerical Gram checks for q≤19 as diagnostics only. Independent mathematics and scoped priority review pending.
+
+Next: q≡11 mod 16 leaves exactly four exceptional unpaired supervertices in the special factor; seek larger local blocks or different diagonal phases. The universal odd-dimensional claim remains unproved, and n=69 is still outside these constructions.
