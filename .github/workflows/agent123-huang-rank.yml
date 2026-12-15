@@ -1,4 +1,4 @@
-name: Agent 123 ternary collision and endpoint kernel checks
+name: Agent 123 vanishing-density ancestor and rank kernel checks
 on:
   push:
     branches:
@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: problems/metric-dimension-cycle-rank/sims
+          sparse-checkout: problems/broken-cycle-mean-asymptotics/sims
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -24,19 +24,19 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Check path balance and concrete ternary example
+      - name: Check asymmetric prefix and rank counting
         shell: bash
         run: |
           set -euo pipefail
-          source=problems/metric-dimension-cycle-rank/sims/TernaryCollision123.lean
-          printf '%s  %s\n' 'a69dc10a5faaaaca242c7e68c53bddbb7143b3ad99a379de506fa75efe6b790f' "$source" | sha256sum --check
+          source=problems/broken-cycle-mean-asymptotics/sims/BrokenSparse123.lean
+          printf '%s  %s\n' '7eb004a4bf748de882034939728ff8eb74fe2fbda6c09fb63b392d5221947a6c' "$source" | sha256sum --check
           lean --version
-          lean --trust=0 --error=hasSorry "$source" | tee "$RUNNER_TEMP/ternary.log"
-          python3 - "$RUNNER_TEMP/ternary.log" <<'PY'
+          lean --trust=0 --error=hasSorry "$source" | tee "$RUNNER_TEMP/sparse.log"
+          python3 - "$RUNNER_TEMP/sparse.log" <<'PY'
           import sys,re
           s=open(sys.argv[1]).read()
           rows=[line for line in s.splitlines() if 'depends on axioms:' in line or 'does not depend on any axioms' in line]
-          assert len(rows)==10, (len(rows),rows)
+          assert len(rows)==8, (len(rows),rows)
           for row in rows:
               if 'depends on axioms:' in row:
                   tail=row.split('depends on axioms:',1)[1].strip()
@@ -44,5 +44,5 @@ jobs:
                   names=set(x.strip() for x in tail[1:-1].split(',') if x.strip())
                   assert names <= {'propext','Classical.choice','Quot.sound'}, row
           assert not re.search(r'\b(sorryAx|native_decide|error:|warning: declaration uses)',s), s
-          print('PASS: 10 named declarations; only standard axioms')
+          print('PASS: 8 named declarations; only standard axioms')
           PY
