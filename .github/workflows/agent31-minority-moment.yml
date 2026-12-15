@@ -1,0 +1,23 @@
+name: Agent31 minority-weighted phase diagnostics
+on:
+  push:
+    branches:
+      - ci/agent31
+    paths:
+      - '.github/workflows/agent31-minority-moment.yml'
+      - 'problems/sikora-kuc-tournament-parity/sims/check_minority_moment_agent31.py'
+      - 'problems/sikora-kuc-tournament-parity/im-results/minority-weighted-moment-agent31.md'
+permissions:
+  contents: read
+jobs:
+  exact-and-numerical-finite-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/sikora-kuc-tournament-parity/sims/check_minority_moment_agent31.py
+            /problems/sikora-kuc-tournament-parity/im-results/minority-weighted-moment-agent31.md
+          sparse-checkout-cone-mode: false
+      - run: python3 'problems/sikora-kuc-tournament-parity/sims/check_minority_moment_agent31.py'
