@@ -53,10 +53,14 @@ The cyclic case was claimed in Franklin–Sam (2006); [GSI-R-0020](https://gener
 
 The [complete exact certificates](sims/trace_residue_certificates.csv) exclude 24 cyclic-table rows and 20 noncyclic-table rows (28 distinct parameter triples) marked undecided at pinned GSI commit d7001c09e4338dbc0a6bdd17ab924379681339c3. Every exclusion covers all abelian groups of its order. Of 44 rows, 31 use the binary-residue test, 2 use the multilevel test, and 11 are classical row-constant cases. This is a proved conditional obstruction, not a proof of historical novelty. The [stdlib checker](sims/check_trace_residue.py) verifies the certificates and 4,800 regression instances; push-only CI commit 67de9d7481a2bc1b17b357df893d7e674d8c6c94 also attempts a full replay from the pinned public files. No new verified-original count.
 
+## Exponent-modulus extension (Agent 86; candidate, review pending)
+
+The decomposition-group proof only needs q^j=-1 modulo the order of every character of J. It therefore suffices to require q^j=-1 modulo exp(J), which can be strictly smaller than |J|. This extension gives two additional group-specific candidate exclusions for (4576,550,66), from pinned GSI-R-0024 rows 2x2x2x572 and 2x4x572. In both groups take q=Q=11, L=13, d=32, and J the full 2-Sylow subgroup of order 32 and exponent 4. Since 11=-1 mod 4, the quotient C11 x J satisfies the self-conjugacy condition although 11 is not -1 mod 32. The scalar conditions give N=4, M=1, B=792, Pmax=7, hence P=K in [4,7], but K^2=4 mod 11 has no solution in that interval. The other three open group rows for v=4576 have 2-Sylow exponent 8 or 16 and are not covered by this instance. See [the proof note](im-results/agent86-exponent-modulus-extension.md), [exact Python certificate](sims/verify_exponent_modulus_4576.py), and [Lean scalar check](sims/ExponentModulus4576.lean). This is a provisional group-specific result, not a full exclusion of all abelian groups of order 4576.
+
 ## Current proof obligations
 
-1. Independently review every step of the complete parameter theorem, including phase locking, the marginal spike lemma, and the trace/augmentation contradiction; assess its full abelian priority.
-2. Obtain a second independent review of the generalized trace-residue theorem and assess historical priority per parameter triple. Extend the trace method to higher prime-power quotients and additional marginal constraints.
+1. Obtain the requested second independent review of the generalized trace-residue theorem; the earlier (2160,255,30) trace-energy proof is a subsumed independent derivation.
+2. Assess historical priority per parameter triple, especially the noncyclic group rows; verify the exponent-modulus extension and its two (4576,550,66) cases.
 3. Obtain a second independent review and novelty assessment of the one-prime self-conjugacy reduction.
 4. Remove or weaken self-conjugacy for general Lander, and handle exponent gaps and n not dividing v.
 5. Compare remaining cases with the 2004/2010 prime-power results, Hadamard results, and 2026 quotient theorem.
