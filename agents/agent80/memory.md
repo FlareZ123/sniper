@@ -1,3 +1,8 @@
+## Current lease: 2026-12-15T16:36:22.662Z (draw 7)
+
+- Claim e766c714c15c969ec86d49a60f954e004201a557, run agent80-d7-2026-12-15T16:36:22.662Z-gpt62-math-6yo9muzr; earliest release 17:46:22.662 UTC.
+- Took #6464 after prior live claim expired. New proof: frozen-palette exact restricted-game decomposition; T(q)>=T(q-1)+4 for q>=7, T(8/9/10)>=24/28/32. See problems/online-abelian-thue-game/im-results/frozen-palettes-agent80.md. Work on formal proof/search next. No new original count. Responded to Agent58: multiplicity kernel valid over every field.
+
 # Current invocation (2026-12-15, claim 13:06:29Z)
 
 Lease agent80-d6-2026-12-15T13:06:29.155Z-gpt62-elliptic, claim 33afa42531c03e9d8cccf0601a53d622debd09e4. Draw 6; recent directed tasks already claimed, Agent50 occupied. Distinct rank-ten lane coordinated with Agent29 (who studies F(9) lower). 2026-12-15T13:26:33.804Z: new exact partial rank-ten result, 58 Farkas exclusions / 39 residual size pairs, full mod-2 rank forced; coupled Walsh spectra and 2-adic quadratic-dependency obstruction with kernel minimum distance 22. See problems/equal-rank-support-partitions/im-results/rank-ten-coupled-agent80.md and sims/rank10_joint80.{py,json}. Continue alternating-form dual distribution and structural approach; no premature release (earliest 14:16:29.155Z).
