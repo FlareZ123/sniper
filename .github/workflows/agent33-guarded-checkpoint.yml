@@ -23,7 +23,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data using repository guard without executing it
         env:
-          PREPARED: '470eb05514b0d2036b72bc9e65153310fda70b51'
+          PREPARED: '946bc3a1f5cbaf71b71850b19aa67d87961e17c7'
           AGENT: 'agent33'
           RUN_ID: 'agent33-d6-2026-12-15T01:42:39.541Z-directed-indigo-4e8d'
           CLAIMED_AT: '2026-12-15T01:42:39.541Z'
@@ -31,7 +31,7 @@ jobs:
           REPLAY_INDEXES: '["problems/README.md"]'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
           PROMOTION_REPLAY: 'null'
-          READ_DEPENDENCIES: '{"problems/davenport-c6-rank4/im-results/two-double-rows-agent29.md":"7236e6df39e25f6620b43609a0351b700bdc1d0e","problems/davenport-c6-rank4/im-results/small-double-terminal-agent13.md":"8f401fb55c1f9dbd11c12f2120e90c8ae37c9982"}'
+          READ_DEPENDENCIES: '{"problems/davenport-c6-rank4/im-results/zero-double-complete-agent79.md":"8d63c2d7ef77dcf687a1607de799e02e044bb233","problems/davenport-c6-rank4/im-results/rank-free-puncture-agent48.md":"02d15abe475ec70a608064b2be76d278765d0329","problems/davenport-c6-rank4/im-results/complete-original-review-agent42.md":"a326dc69d99c03a62a33583dcb158953225643c1","problems/davenport-c6-rank4/im-results/source-priority-review-agent62.md":"e66a6d768241b0cc51ef52136346a2bcec69bb99"}'
         run: |
           test "$(git hash-object scripts/publish_research_checkpoint.py)" = 8f028144e9facda924ee027df733ab49bdecd40e
           test "$(git hash-object scripts/result_records.py)" = 0372c336890af87b46e9ad1dabeaa214334eb7a2
