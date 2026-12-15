@@ -67,27 +67,46 @@ For each row, exact enumeration of all positive odd (V\le\lfloor\sqrt{(2^{47}-1)
 
 The half-factorial computations give the displayed signs (\lambda_p,z), and therefore (K_D\equiv45(-\lambda_p+1-z)\equiv1\pmod4) in every case. Finally, (D\equiv1\pmod7) in four rows and (D\equiv-1\pmod7) in eight rows, proving the asserted split in (J_D(1)).
 
-## A norm-coordinate selector for the Jacobi boundary
+## A local norm-root formula for the rank-one Jacobi boundary
 
-There is a useful exact refinement when the rank-one primitive factor is a prime. Suppose (P_D(1)=\ell) is prime, (a_p=a_q=0), and the primitive norm equation is
+Write (V=V_D(h_D)), (P=P_D(1)), and let (ell^e\parallel P) be an unramified prime-power factor. Put (R_\ell=V/\ell^e). Since \(\ell\nmid D R_\ell\), the primitive norm equation
 \[
-U^2+D\ell^2=2^{h_D+2}.
+U^2+D V^2=2^{h_D+2}
 \]
-Then
+gives the exact identity
 \[
-J_D(1)=\left(\frac D\ell\right),\qquad
-D\equiv\frac{2^{h_D+2}-U^2}{\ell^2}\pmod\ell.
+D R_\ell^2=\frac{2^{h_D+2}-U^2}{\ell^{2e}}.
 \]
-Because the quotient is integral, its residue modulo \(\ell\) is determined by (U\bmod\ell^3): replacing (U) by (U+k\ell^3) changes the numerator by a multiple of \(\ell^3\). Thus the rank-one Jacobi bit can be read from a local norm-root residue, without factoring (D).
+Consequently
+\[
+D\equiv\left(\frac{2^{h_D+2}-U^2}{\ell^{2e}}\right)R_\ell^{-2}\pmod\ell.
+\]
+The quotient is integral. Its residue modulo \(\ell\) is determined by \(U\bmod\ell^{2e+1}\): replacing \(U\) by \(U+k\ell^{2e+1}\) changes the numerator by a multiple of \(\ell^{2e+1}\). Since
+\[
+J_D(1)=\left(\frac D P\right)
+=\prod_{\ell^e\parallel P}\left(\frac D\ell\right)^e,
+\]
+the entire rank-one Jacobi bit is determined by these local norm-root residues once \(P\) is factored. Even \(e\) factors contribute trivially. This replaces a symbol involving the unknown semiprime factorization of \(D\) by explicit congruence data on the primitive norm root \(U\); it still requires the exact norm coefficient and its factorization.
 
-For \(\ell=7,h_D=45\), the twelve examples above have
+### Local equidistribution of the Jacobi sign
+
+There is also a general obstruction to obtaining a bias from these congruences alone. Let \(\ell\) be an odd prime with \((N/\ell)=+1\), and let \(e\ge1\). The congruence \(u^2\equiv N\pmod{\ell^{2e}}\) has exactly two roots modulo \(\ell^{2e}\), by Hensel lifting from its two nonzero roots modulo \(\ell\). Each root has \(\ell\) lifts modulo \(\ell^{2e+1}\). For a lift \(u=r+k\ell^{2e}\),
 \[
-U\bmod343\in\{89,254\}\Longrightarrow D\equiv1\pmod7,\ J_D(1)=+1,
+\frac{N-u^2}{\ell^{2e}}
+\equiv\frac{N-r^2}{\ell^{2e}}-2rk\pmod\ell.
+\]
+As \(2r\not\equiv0\pmod\ell\), this runs through every residue modulo \(\ell\) exactly once for each root. Thus among the \(2\ell\) admissible norm-root classes, exactly two give \(D\equiv0\pmod\ell\), \(\ell-1\) give a quadratic-residue value, and \(\ell-1\) give a nonresidue value (after multiplication by the known unit \(R_\ell^{-2}\)). For the primes dividing \(P_D(1)\), the dossier's 1-or-7 mod 8 restriction implies \((2/\ell)=+1\), so \(N=2^{h_D+2}\) satisfies the required square condition. The local Jacobi signs are therefore exactly balanced before imposing semiprimality and exact-order selection. Any aggregate bias must come from those global restrictions, not from this local congruence sieve by itself.
+
+### The order-45, \(P=7\) instance
+
+For \(h_D=45\), \(N=2^{47}\), and \(P=7\), the twelve fields above have
+\[
+U\bmod343\in\{89,254\}\Longrightarrow D\equiv1\pmod7,\quad J_D(1)=+1,
 \]
 \[
-U\bmod343\in\{107,236\}\Longrightarrow D\equiv6\pmod7,\ J_D(1)=-1.
+U\bmod343\in\{107,236\}\Longrightarrow D\equiv6\pmod7,\quad J_D(1)=-1.
 \]
-The regression checks these quotient residues for every row, and the Lean module kernel-checks all twelve \(U\bmod343\) and \(D\bmod7\) identities. This gives a concrete local sieve for future exact-order counts. It is not yet an aggregate parity theorem: counting norm roots in these classes while enforcing semiprimality and exact order remains the next obstacle.
+The full 14-class local census modulo \(343\) has six positive, six negative, and two zero residues for \(D\bmod7\); the Lean module kernel-checks this census. The exact classes are periodic in the exponents: \(2^{147}\equiv1\pmod{343}\), while \(3^{42}\equiv5^{42}\equiv1\pmod{49}\). Hence on the \(3^b5^c\) lattice with \(b\ge1\), the local selector depends only on \((b,c)\bmod42\); the \(b=0\) boundary has period 42 in \(c\). This is a finite-state local sieve for future strip counts, not an aggregate parity theorem.
 
 ## Consequence for the unresolved two-bit input
 
