@@ -1,0 +1,45 @@
+name: Agent54 exact order-13 support and weight classification
+on:
+  push:
+    branches:
+      - ci/agent54
+    paths:
+      - .github/workflows/agent54-rank7-order13.yml
+      - problems/triangle-free-matrix-rank/sims/rank7_order13_54.cpp
+      - problems/triangle-free-matrix-rank/sims/rank7_order13_weights54.py
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/triangle-free-matrix-rank/sims/rank6_allcores54.cpp
+            problems/triangle-free-matrix-rank/sims/rank7_order13_54.cpp
+            problems/triangle-free-matrix-rank/sims/rank7_order13_weights54.py
+      - name: Reproduce exhaustive census and Schur-Laurent reduction
+        shell: bash
+        working-directory: problems/triangle-free-matrix-rank/sims
+        run: |
+          set -euo pipefail
+          echo '3458e2462dc26b3d30972f5760b132bc3d5547cd55d8c754d1ce9bc59c17bb9f  rank7_order13_54.cpp' | sha256sum --check
+          echo '5276ee20baf55d73ee219aa3f9d8ffb36f345575221be9ddf148d49932c81b6d  rank7_order13_weights54.py' | sha256sum --check
+          g++ -std=c++17 -O3 rank6_allcores54.cpp -o /tmp/core10
+          g++ -std=c++17 -O3 rank7_order13_54.cpp -o /tmp/rank13
+          /tmp/core10 > /tmp/raw10
+          grep '^TYPE ' /tmp/raw10 | cut -d' ' -f2 > /tmp/cores10
+          test "$(wc -l < /tmp/cores10)" -eq 57
+          /tmp/rank13 core9 > /tmp/raw9 2>/tmp/core9.log
+          grep '^CORES 9961$' /tmp/raw9
+          tail -n +2 /tmp/raw9 > /tmp/cores9
+          /tmp/rank13 min2 /tmp/cores10 > /tmp/min2 2>/tmp/min2.log
+          /tmp/rank13 min3 /tmp/cores9 > /tmp/min3 2>/tmp/min3.log
+          /tmp/rank13 reg4 > /tmp/reg4
+          grep '^TYPES 4$' /tmp/min2
+          grep '^TYPES 3$' /tmp/min3
+          grep '^TYPES 0$' /tmp/reg4
+          cat /tmp/min2 /tmp/min3 /tmp/reg4 | tee /tmp/all13
+          python3 rank7_order13_weights54.py /tmp/all13
