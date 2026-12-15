@@ -107,3 +107,13 @@ theorem high_chain_largest_parent_ceilings :
     12 * 227 >= 8 * 340 ∧ 12 * 226 < 8 * 340 ∧
     13 * 340 >= 9 * 491 ∧ 13 * 339 < 9 * 491 := by
   decide
+/-- Every order-11 system with p >= 226 has two order-10 deletions with p >= 144. -/
+theorem order11_226_requires_two_order10_parents :
+    150 + 10 * 143 < 7 * 226 := by
+  decide
+
+/-- Incidence ceilings: 26 (respectively 29) high 11-sets force 18 (20) high 10-sets. -/
+theorem high_order11_incidence_ceilings :
+    3 * 18 >= 2 * 26 ∧ 3 * 17 < 2 * 26 ∧
+    3 * 20 >= 2 * 29 ∧ 3 * 19 < 2 * 29 := by
+  decide

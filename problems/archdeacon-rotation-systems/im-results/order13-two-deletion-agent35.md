@@ -38,7 +38,7 @@ Every 4-subset lies in exactly \(\binom{9}{2}=36\) of the 78 eleven-subsets, hen
 \[
 \sum_{S\in\binom{V}{11}}p(R[S])=36p(R)\ge17676.
 \]
-Using \(p(R[S])\le230\), at least 12 of the 78 eleven-subsets must have \(p\ge227\): otherwise the total is at most \(11\cdot230+67\cdot226=17672\). Similarly, at least 26 must have \(p\ge226\), since \(25\cdot230+53\cdot225=17675<17676\). This is an independent consistency condition on any retained counterexample; it is not required for completeness of the current two-parent gluing search.
+Using \(p(R[S])\le230\), at least 12 of the 78 eleven-subsets must have \(p\ge227\): otherwise the total is at most \(11\cdot230+67\cdot226=17672\). Similarly, at least 26 must have \(p\ge226\), since \(25\cdot230+53\cdot225=17675<17676\). This is an independent consistency condition on any retained counterexample; it is not required for completeness of the current two-parent gluing search. Every such 11-subset with p>=226 has ten 10-point deletions whose p-sum is at least 7*226=1582. If at most one had p>=144, the sum would be at most 150+10*143=1580, so at least two of its 10-subsets have p>=144. Each 10-subset lies in exactly three 11-subsets. Therefore the 26 high 11-subsets force at least ceil(2*26/3)=18 distinct 10-subsets with p>=144. In the p=491 boundary case, the 29 subsets with p>=226 force at least ceil(2*29/3)=20 such 10-subsets. The integer inequalities and incidence ceilings are kernel-checked in Archdeacon13Threshold.lean. This is a necessary-condition filter for any retained counterexample, not an additional completeness assumption.
 
 ## Boundary structure at the target value
 
