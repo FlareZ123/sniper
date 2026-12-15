@@ -48,4 +48,16 @@ w*w*(1-B*B) = z*z*(1-A*A)
 ```
 These are the division-free form of the inversion identities; they avoid both square roots of w/z and divisions by 1-A^2 or 1-B^2. The remaining domain conditions are 0<x,y,z,w<1 and 0<q<1/4.
 
+On the regular subdomain |A|<1 and |B|<1, put U=atanh(A), V=atanh(B). The same two equations become
+```
+U + V = alpha*log(1/(z*w))
+log(w/z) = log(cosh(V)/cosh(U)).
+```
+Thus the adjacent switches are reconstructed explicitly:
+```
+z = exp(-(U+V)/(2*alpha))*sqrt(cosh(U)/cosh(V))
+w = exp(-(U+V)/(2*alpha))*sqrt(cosh(V)/cosh(U)).
+```
+The cross-multiplied equations remain primary at the exceptional boundary |A|=1 or |B|=1.
+
 Consequently, the four-switch stationary problem reduces to two scalar equations in x,y,q after substituting the explicit L(x,q), L2(y,q), z=L2-y, w=L-x, A, and B. This is the preferred starting point for interval isolation or monotonicity analysis. The reduction assumes the reflection-symmetric FNNN ansatz; no conclusion about nonsymmetric global maximizers follows.
