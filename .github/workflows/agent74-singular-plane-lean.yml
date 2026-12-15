@@ -23,6 +23,7 @@ jobs:
             problems/awan-sumset-popularity/sims/SingularPlane74.lean
             problems/awan-sumset-popularity/sims/BalancedEar74.lean
             problems/awan-sumset-popularity/sims/ConcaveKernel74.lean
+            problems/awan-sumset-popularity/sims/StarGradient74.lean
           sparse-checkout-cone-mode: false
       - name: Install pinned official Lean distribution
         run: |
@@ -58,5 +59,14 @@ jobs:
           lean --trust=0 --error=hasSorry 'problems/awan-sumset-popularity/sims/ConcaveKernel74.lean' | tee "$RUNNER_TEMP/concave-result.txt"
           test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' "$RUNNER_TEMP/concave-result.txt")" -eq 8
           if grep 'depends on axioms:' "$RUNNER_TEMP/concave-result.txt" | grep -Ev '\[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]$'; then
+            exit 1
+          fi
+      - name: One-sided star gradient verification
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/awan-sumset-popularity/sims/StarGradient74.lean')" = 327695e5094691ee263dfb2f853447f6fbe0aec0
+          lean --trust=0 --error=hasSorry 'problems/awan-sumset-popularity/sims/StarGradient74.lean' | tee "$RUNNER_TEMP/star-result.txt"
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' "$RUNNER_TEMP/star-result.txt")" -eq 7
+          if grep 'depends on axioms:' "$RUNNER_TEMP/star-result.txt" | grep -Ev '\[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]$'; then
             exit 1
           fi
