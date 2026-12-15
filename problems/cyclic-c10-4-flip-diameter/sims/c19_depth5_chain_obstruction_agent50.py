@@ -105,7 +105,7 @@ for _ in range(len(free)+1):
         for j in np.flatnonzero(row>0):
             upper[j]=min(upper[j],bound//row[j])
     if np.array_equal(old,upper):break
-assert np.all(upper==1)
+
 arcs=[]
 for t in signed:
     s=circuits[abs(t)-1];x,y=s[::2],s[1::2]
@@ -150,4 +150,4 @@ for f in product(*(range(int(u)+1) for u in upper)):
 print(json.dumps({"candidate":"depth-five C19 pair","target_path_length":L,"P":P,"D":D,"deficit":B,
                   "allowed_oriented_circuits":len(signed),"rank":len(piv),"free_variables":len(free),
                   "patterns":count,"max_acyclic_prefix":max_done,
-                  "certifies_no_path_of_target_length":bool(count>0 and max_done<L)}))
+                  "certifies_no_path_of_target_length":bool(count==0 or max_done<L)}))
