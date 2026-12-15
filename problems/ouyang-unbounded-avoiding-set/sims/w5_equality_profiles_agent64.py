@@ -75,6 +75,21 @@ def enumerate_equality_profiles():
     assert all(2 * A + 3 * B + 4 * C == 24 + C - A
                for A, B, C, *_ in survivors)
 
+    # In (2,2,4), the four face inequalities are all equalities. Exactly
+    # one pair has x_E=2; the two faces containing it have y=0, and the
+    # two opposite faces are minimal (3,3) hexagon faces.
+    p224 = [r for r in survivors if r[:3] == (2, 2, 4)]
+    assert len(p224) == 6
+    for A, B, C, x, y, face_x, minimal in p224:
+        doubled = [j for j, value in enumerate(x) if value]
+        assert len(doubled) == 1 and x[doubled[0]] == 2
+        pair = set(PAIRS[doubled[0]])
+        zero_faces = [i for i, face in enumerate(FACES) if pair <= set(face)]
+        assert len(zero_faces) == 2
+        assert all(y[i] == 0 and face_x[i] == 2 for i in zero_faces)
+        assert all(y[i] == 1 and face_x[i] == 0 for i in range(4) if i not in zero_faces)
+        assert set(minimal) == set(i for i in range(4) if i not in zero_faces)
+
     # The m>=2 center-gluing bound is saturated in every such survivor.
     for A, B, C, x, y, face_x, minimal in survivors:
         if len(minimal) >= 2:
@@ -86,6 +101,7 @@ def enumerate_equality_profiles():
         rows = [r for r in survivors if r[:3] == profile]
         min_counts = Counter(len(r[6]) for r in rows)
         print(f"{profile}: {len(rows)} assignments; minimal-face counts {dict(sorted(min_counts.items()))}")
+    print("geometric cross-face alignment excludes profile (2,2,4)")
     print("PASS: exact equality-profile enumeration")
 
 
