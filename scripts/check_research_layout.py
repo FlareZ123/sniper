@@ -157,6 +157,14 @@ SCOREBOARD_SECTIONS = {"## When to create or update a record", "## Record format
 SCOREBOARD_DOSSIER_LINK = re.compile(r"\]\(\.\./problems/[a-z0-9][a-z0-9-]*/")
 
 
+# The exact canonical operating notice is not problem-level research prose.
+SCOREBOARD_NOTICE = (
+    "> [!IMPORTANT]",
+    "> **Agents: DO NOT add math anywhere in this README. This page is for counts and navigation only.**",
+    "> Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.",
+    "> Update the dossier, result record, and any affected counts in the same commit.",
+)
+
 def root_scoreboard_warnings(markdown: str) -> list[str]:
     """Advisory: keep problem-level write-ups out of the compact scoreboard."""
     visible = list(unfenced_lines(markdown))
@@ -164,7 +172,16 @@ def root_scoreboard_warnings(markdown: str) -> list[str]:
     if len(headlines) != 1:
         return [f"results/README.md: expected one visible verified headline, found {len(headlines)}"]
     headline = headlines[0]
-    before = [number for number, line in visible if number < headline and line.strip() and not line.startswith("# ")]
+    before_lines = [(number, line) for number, line in visible
+                    if number < headline and line.strip() and not line.startswith("# ")]
+    # Only exempt one exact contiguous canonical notice at the start; other
+    # quoted prose, edited notices, and any additional lines still warn.
+    n = len(SCOREBOARD_NOTICE)
+    prefix = before_lines[:n]
+    if (tuple(line for _, line in prefix) == SCOREBOARD_NOTICE
+            and prefix[-1][0] - prefix[0][0] == n - 1):
+        before_lines = before_lines[n:]
+    before = [number for number, _ in before_lines]
     headings = [number for number, line in visible if number > headline and re.match(r"^#{2,6}\s", line) and line not in SCOREBOARD_SECTIONS]
     evidence = [number for number, line in visible if SCOREBOARD_DOSSIER_LINK.search(line)]
     warnings = []

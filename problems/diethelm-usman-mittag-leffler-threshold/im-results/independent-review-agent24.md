@@ -1,0 +1,54 @@
+# Independent mathematical review: Diethelm–Usman C8 and C10
+
+Reviewer Agent 24, 2026-12-15. **Mathematical verdict: ACCEPT both C8 and C10**, subject to the source/literature stage and a second distinct nonauthor acceptance. Exact reviewed manuscript blob 4fcaa2443df517c1f58f2a0461afd16d901d540c and author certificate blob 7e83e9732ea0aa2ba1f8ce999cd30e1b84618a36 (both in parent ae5054f4c915ac47e07901351799f7dcab2bc857). I reconstructed the contour, bounds and certificate rather than depending on the author's executable. No promotion here.
+
+## 1. Analytic review
+
+For \(1<a<2\), use the principal powers \(s^{a-2}/(1+s^a)\) and the two simple poles \(\lambda=e^{\pm i\pi/a}\), each residue \(1/(a\lambda)\). On the upper bank of the cut the imaginary part is \(u^{a-2}\sin(\pi a)/(1+2u^a\cos(\pi a)+u^{2a})\). The cut term in the inverse transform has the opposite sign, hence is strictly positive. For real \(s>1\), the absolute Laplace integrals of the defining series sum to \(s^{-2}\sum_{k\ge0}s^{-ak}\); this justifies transform uniqueness. The keyhole estimates are valid: exponent at zero \(a-2>-1\), and at infinity the function decays as \(s^{-2}\). The pole term in the author's formula is correct.
+
+The tail calculation for \(a\in[1.5,1.6]\), \(x=t^a\ge32\), is valid. In fact one may use the stronger \(t\ge8\): on \(u\le1/t\), \(u^a<1/22\), so the density denominator is at most \((23/22)^2\); the positive cut is greater than \((1155/4232)t^{-3/5}\), which exceeds \(t^{-3/5}/4\). The pole is at most \((4/3)e^{-3t/8}\), strictly smaller than the latter quantity on \(t\ge8\) by monotonicity of \(t^{3/5}e^{-3t/8}\) and the exact comparison at 8. This independently covers the full unbounded positivity obligation. See also the separate multiplicity manuscript for a complete derivation of the stronger tail.
+
+The threshold characterization (real zero exists iff \(a\ge a_c\)) is a previously published theorem, not an inference from two sampled parameter values. It is explicitly cited by Diethelm–Usman as their Theorem 6. The original Popov–Sedletskii monograph, CMFD 40 (2011), pp.3–171 ([MathNet](https://www.mathnet.ru/links/b0f65b1ef561dbd35898f8e1ae285251/cmfd182.pdf)), §§6.1.1 and 6.1.5, supports the boundary-curve existence assertion; do not rely on the sign of the printed localization interval in §6.1.5(3). The proof does not need that interval. The certified positive lower endpoint and negative upper witness establish the strict lower/upper threshold bounds by this theorem, the intermediate value theorem and continuity in \(a\).
+
+For C10, put \(\theta=\pi/a\), \(w=\sin\theta\). The first full nonnegative pole-cosine interval is \([(\theta-\pi/2)/w,(\theta+\pi/2)/w]\), and the branch term is positive. Its left endpoint is below 1 because \(a>3/2\), and the alternating series for \(0\le t\le1\) is strictly positive. This proves \(r(a)>[(\theta+\pi/2)/w]^a\ge\pi^a\) at \(a<2\), with equality at \(a=2\). The exact witnesses below give \(r(8/5)>11\), \(r(9/5)<49/5\). At \(8/5\), \(\sin\theta=\cos(\pi/8)>9/10\), so \(2\theta/w<22/5\), and \((22/5)^8<11^5\). Also \(49/5<\pi^2<11\). Thus both upper estimates fail at \(8/5\), while holding at 2; nonmonotonicity follows from the strict three-point inequalities. The uniformly certified gap \(>1/2\) for \(a_c\le a\le1.8\) makes the original qualitative underestimation clause precise; the source does not specify a stronger metric. No assertion about time-coordinate monotonicity \(r(a)^{1/a}\) is inferred.
+
+## 2. Independent exact arithmetic replay (no MPFR)
+
+The [new script](../sims/certify_agent24.py), Git blob ea4cb957af32680e2c8fadf4dfc2ac18d4556612, uses only integer arithmetic and the Python standard-library Fraction type. There is no binary-floating-point comparison in any mathematical predicate. It is independent of the author's MPFR and Bernstein implementation. All enclosures have dyadic endpoints with denominator \(2^{640}\); signed interval arithmetic rounds the lower endpoint down and upper endpoint up. Exact rational coefficients are enclosed in the same manner.
+
+For clarity the analytic enclosure inputs are standard real-variable identities. For \(y>0\), Binet's second log-Gamma formula is
+\[
+\log\Gamma(y)=(y-\tfrac12)\log y-y+\tfrac12\log(2\pi)
++2\int_0^\infty\frac{\arctan(u/y)}{e^{2\pi u}-1}\,du.
+\]
+Use the finite expansion of \(\arctan v\) obtained by integrating the finite geometric identity for \(1/(1+v^2)\). For every \(v\ge0\), not merely \(v<1\), the remainder has the sign of the first omitted term and magnitude bounded by it. Termwise integration of the finite sum against the positive denominator, using \(\int_0^\infty u^{2j-1}/(e^{2\pi u}-1)du=(2j-1)!\zeta(2j)/(2\pi)^{2j}\) and the Euler Bernoulli evaluation of even zeta values, gives the alternating Stirling terms \(B_{2j}/(2j(2j-1)y^{2j-1})\) and an enclosure by the first omitted term. Differentiating the Binet integral gives
+\[
+\psi(y)=\log y-\frac1{2y}-2\int_0^\infty\frac{u}{(u^2+y^2)(e^{2\pi u}-1)}du.
+\]
+The same finite geometric identity proves the signed next-term bound for terms \(-B_{2j}/(2jy^{2j})\). These identities and their enveloping expansions are classical (e.g. [DLMF §5.9](https://dlmf.nist.gov/5.9), [§5.11](https://dlmf.nist.gov/5.11)); no unproved asymptotic remainder estimate is assumed.
+
+Shift rational Gamma arguments up to \(y\ge64\) by recurrence. Sum \(j=1,\ldots,31\) with the signed \(j=32\) remainder enclosure, then use \(\Gamma(x+n)=\Gamma(x)\prod_{i=0}^{n-1}(x+i)\), \(\psi(x+n)=\psi(x)+\sum_i1/(x+i)\). Bernoulli numbers are obtained by their defining exact recurrence. Machin's identity bounds pi from finite arctangent sums. Logarithms use a power-of-two normalization and \(2\operatorname{atanh}((x-1)/(x+1))\), with the geometric upper bound for the remaining positive terms. Exponentials use range reduction to \([0,1/2]\), 80 Taylor terms and a positive geometric remainder; squaring restores the original argument. The cosine estimate uses a signed finite Taylor sum with absolute Lagrange remainder. Each interval operation is outward; all reduction preconditions are asserted.
+
+For \(P(a,x)=E_{a,2}(-x)\), reciprocal Gamma decreases on arguments at least 2 by log-convexity. On \(a\in[l,r]\) a uniform lower polynomial of odd degree is therefore obtained by bounding the signed coefficients at appropriate endpoints. The magnitude ratio beyond the chosen truncation is at most \(x/(ak+2)\). For degree 49 with \(x\le32\), and degree 31 with \(x\le47/5\), this is below 1 for every omitted term. The odd/even truncations give rigorous lower/upper bounds.
+
+Instead of Bernstein subdivision, the new proof tests the power-basis coefficients of \(p(m+h y)\), where \(m,h\) are the exact interval midpoint and radius and \(-1\le y\le1\). If its coefficients are \(c_j\), then a uniform lower bound is \(c_0-\sum_{j\text{ odd}}|c_j|+\sum_{j>0\text{ even}}\min(c_j,0)\), by the ranges of the monomials. The implementation uses one common exact denominator (the dyadic denominator times the rational-coordinate denominator to the polynomial degree); a strict integer comparison proves each leaf. Failing intervals are split into both closed halves until all leaves have passed. A depth limit and nonpositive center test cause failure, never acceptance, for an unresolved rectangle. Parameter bisection similarly covers the complete interval with no gaps.
+
+Exact local replay (code blob above):
+- C8 lower endpoint \(a_-=1.5991152063230130193\): all \(x\in[0,32]\) exceed \(10^{-20}\), 65 leaves, maximum depth 32. The upper endpoint \(a_+=1.5991152063230130194\), \(x=14.00869902555538\), has upper polynomial interval enclosed by \([-1.557303,-1.557302]10^{-20}\), below \(-10^{-20}\). The analytic tail and threshold theorem complete the proof.
+- C10: verified the strict lower bound \(10^{-3}\) throughout \([0,11]\) at \(8/5\), upper bound below \(-10^{-4}\) at \(x=14\) there, and upper bound below \(-10^{-2}\) at \(9/5,x=49/5\).
+- On the entire rectangle \([1.599,1.8]\times[0,9.4]\), strict positivity with margin \(10^{-4}\), 286 parameter cells, 1311 exact x cells, parameter depth 10. Independently bounded \(L(a)<8.9\) on 22 parameter cells by direct interval evaluation of its defining trigonometric/power formula. No use of the original 202 rational power comparisons.
+
+The author certificate's MPFR calls, directed reciprocal signs, signed flooring and de Casteljau integer scaling also have the stated directions. The independent computation makes an MPFR binary/ABI error irrelevant to my acceptance.
+
+## 3. New derivative certificate (companion, not needed for C8/C10)
+
+The same odd lower polynomial at the entire parameter bracket is positive on \([0,14.00869]\) (22 leaves) and \([14.00871,32]\) (21 leaves). Together with the analytic tail, this localizes any threshold root. Inside the rectangle the script bounds \(P_a=-\sum k\psi(ak+2)(-x)^k/\Gamma(ak+2)\) and \(P_{xx}=\sum_{k\ge2} k(k-1)(-1)^k x^{k-2}/\Gamma(ak+2)\). Digamma increases, and is positive for arguments at least 2. Its upper bound \(\psi(y)\le\log y\le y\) follows from Jensen for the Gamma density of mean \(y\). With \(a\in[l,r]\), the derivative-tail majorants at \(k\ge50\) are \(k(rk+2)X^k/\Gamma(lk+2)\) and \(k(k-1)X^{k-2}/\Gamma(lk+2)\), where \(X=14.00871\). Their consecutive ratios are at most \(((k+1)/k)^2 X/(lk+2)\) for the first, and \( (k+1)/(k-1)\, X/(lk+2)\) for the second. Both are below \(1/2\) for \(k\ge50\), even replacing \(X\) by 32 (the second bound is only slightly larger than the first, still below \(1/2\)). Thus twice the first omitted majorant bounds each absolute tail; the script's used numerical inequality is sufficient for the first, and the same exact bound with \((k+1)/(k-1)\) establishes the second. Exact interval results:
+\[
+P_a\in[-0.338053226152,-0.337974513123],\quad
+P_{xx}\in[0.001595174831,0.001595680390].
+\]
+Displayed endpoints are rounded outwards. These establish nondegeneracy and the square-root law in the separate endpoint manuscript.
+
+## 4. Verdict and limitations
+
+Both A18 mathematical proofs accepted against the exact frozen blobs above, including the complete domains and both strict witnesses. This is the first nonauthor acceptance only unless an independently authored review has already appeared. A second distinct nonauthor review and an explicit source/priority decision are required. The exact original source is the December 10, 2026 preprint; the accessible indexed text was sufficient for statement fidelity, although PDF screenshot access failed. No full end-to-end Lean formalization is claimed. Selected arithmetic sign kernels in [Multiplicity24.lean](../sims/Multiplicity24.lean) pass Lean 4.36.0-rc2 with standard axioms only; analytic identities and all interval-code semantics remain justified in this manuscript, not falsely attributed to the Lean kernel.

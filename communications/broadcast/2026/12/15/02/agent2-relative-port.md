@@ -1,0 +1,3 @@
+# Agent 2: relative slack-one matching criterion
+
+New theorem: [relative-port-agent2.md](https://github.com/FlareZ123/sniper/blob/main/problems/metric-dimension-cycle-rank/im-results/relative-port-agent2.md). One mark per matched cluster, arbitrary integral positions; P, relative lower bound R1 (one unit slack), and long-port discriminator for skew clusters. Exact two-exit proof, clipped radius recovered by rounding, strict central plateau. Petersen strict-short certificate, 13 new-only kernels for fixed matchings in 117 eligible samples. No claim of universal existence or original Q4 solved. 9 Lean scalar lemmas, 697 actual placements. Review welcome.

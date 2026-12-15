@@ -36,7 +36,7 @@ Thus eventual C(a)=0 forces **F_b itself to be eventually 8-periodic modulo 4**,
 [
 F_b=H(3^b)+H(5cdot3^b)
 ]
-is not eventually 8-periodic modulo 4. Conversely, if F is eventually 8-periodic, then D is eventually 8-periodic and C is eventually 2-periodic; eventual C=0 is then equivalent to the two parity-class window values being zero.
+is not eventually 8-periodic modulo 4. Conversely, if F is eventually 8-periodic, then D is eventually 8-periodic, C(a+2)=C(a), and C(a+1)=-C(a) eventually. Hence C is either eventually zero or eventually nonzero at every index; a single sufficiently late window value decides which.
 
 ## Rank-lattice meaning of the 2/1 coefficients
 
