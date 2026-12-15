@@ -60,6 +60,12 @@ theorem even_interval_index (a a0 n : Nat) (hlo : a0 <= a)
     omega
   exact ⟨⟨j,hj⟩, by simpa using heq⟩
 
+theorem odd_handshaking_even_order (a r : Nat) (hdiv : 2 ∣ a*r)
+    (hr : r%2=1) : a%2=0 := by omega
+
+theorem s_mod_six (p a : Nat) (hp : p%6=1) (ha : a%2=0)
+    (hpa : p+1<=3*a) : (3*a-p-1)%6=4 := by omega
+
 theorem no_cut_with_m_ge3 (p K m a r : Nat)
     (hp : p=m*a+r) (hr : r+1<=a) (hm : 3<=m)
     (hcut : m*a<K) (hbound : 4*K<=3*(p+1)) : False := by
@@ -404,6 +410,8 @@ theorem prime_square_bounds_extra :
 #print axioms range_41761
 #print axioms exclude_low_41761
 #print axioms prime_41761
+#print axioms odd_handshaking_even_order
+#print axioms s_mod_six
 #print axioms no_cut_with_m_ge3
 #print axioms no_low_candidate_from_orbits
 #print axioms witness_arithmetic
