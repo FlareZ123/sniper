@@ -1,0 +1,24 @@
+name: Agent19 ordered-batch kernel check
+on:
+  push:
+    branches:
+      - ci/agent19
+    paths:
+      - 'problems/sibling-tuft-unlabeled-bijection/sims/SiblingBatch19.lean'
+      - '.github/workflows/agent19-sibling-batch.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict theorem and independent kernel replay
+        working-directory: problems/sibling-tuft-unlabeled-bijection/sims/
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o SiblingBatch19.olean SiblingBatch19.lean | tee axioms.txt
+          test "$(grep -c 'depends on axioms:' axioms.txt)" -eq 8
+          ! grep -E 'sorryAx' axioms.txt
+          LEAN_PATH=. leanchecker SiblingBatch19
