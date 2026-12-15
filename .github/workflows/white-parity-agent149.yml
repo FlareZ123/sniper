@@ -1,0 +1,32 @@
+name: Agent149 White all-dimensional odd-rainbow certificate
+on:
+  push:
+    branches: [ci/agent149]
+    paths:
+      - 'problems/ternary-box-double-cover/sims/WhiteParity149.lean'
+      - '.github/workflows/white-parity-agent149.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          curl --fail --location --retry 3 'https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst' -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Exact source and strict independent kernel checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '744c032f82042b0218f44fb79c66595b3dad465b2bce5e34a49b88c2b883e1f3  problems/ternary-box-double-cover/sims/WhiteParity149.lean' | sha256sum -c -
+          cp 'problems/ternary-box-double-cover/sims/WhiteParity149.lean' "$RUNNER_TEMP/"
+          cd "$RUNNER_TEMP"
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o WhiteParity149.olean WhiteParity149.lean | tee axioms.txt
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' axioms.txt)" -eq 8
+          LEAN_PATH="$PWD" leanchecker WhiteParity149
