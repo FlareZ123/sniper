@@ -1,0 +1,53 @@
+name: Agent19 Davenport literal support and compression
+on:
+  push:
+    branches: [ci/agent19]
+    paths:
+      - '.github/workflows/agent19-davenport-cover.yml'
+      - 'problems/davenport-c6-rank4/sims/Cover*.lean'
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/davenport-c6-rank4/sims/Coefficient117.lean
+            problems/davenport-c6-rank4/sims/OriginalDavenport42.lean
+            problems/davenport-c6-rank4/sims/Compression42.lean
+            problems/davenport-c6-rank4/sims/BinaryCoverKernel48.lean
+            problems/davenport-c6-rank4/sims/Cover*19.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check actual imported proof modules
+        working-directory: problems/davenport-c6-rank4/sims
+        run: |
+          set -euo pipefail
+          lean --version
+          test "$(git hash-object CoverTransfer19.lean)" = 4c85555e926568743d3942dc6a0f26b914a7c291
+          test "$(git hash-object CoverTags19.lean)" = 8bab28ea9a90d769d8c4cd592fa2ba1670100c6d
+          test "$(git hash-object CoverMask19.lean)" = 84813129c535e09457a7f42d71cd4cbd43b332c9
+          test "$(git hash-object CoverShapes19.lean)" = dccad63e73224a36430743c91bb99ec70129f8cb
+          test "$(git hash-object CoverLiteral19.lean)" = 870545f97eafbc3472abdf16c14c557786763736
+          test "$(git hash-object CoverNormalize19.lean)" = 11aee2739354dd7f4e065627b5837bb3c6238e5a
+          test "$(git hash-object CoverCompression19.lean)" = 20a916f455903820c9fe6a2ebf05da61656a0a34
+          export LEAN_PATH=.
+          for src in Coefficient117 OriginalDavenport42 Compression42 CoverTransfer19 CoverTags19 CoverMask19 CoverShapes19 CoverLiteral19 CoverNormalize19 CoverCompression19 BinaryCoverKernel48 CoverClassification19; do
+            echo "Checking $src"
+            lean --trust=0 -o "$src.olean" "$src.lean" | tee -a "$RUNNER_TEMP/cover.log"
+          done
+          if grep -Eq 'sorryAx|ofReduceBool|ofReduceNat|_native\.' "$RUNNER_TEMP/cover.log"; then exit 1; fi
+          grep -F 'DavenportClassification19.atom38_compressed' "$RUNNER_TEMP/cover.log"
