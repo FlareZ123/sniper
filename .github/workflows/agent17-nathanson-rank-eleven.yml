@@ -1,0 +1,63 @@
+name: Agent17 exact rank-eleven exclusion
+on:
+  push:
+    branches:
+      - ci/agent17
+    paths:
+      - 'problems/nathanson-mstd-affine-infinitude/sims/rank_eleven_agent17.cpp'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/RankEleven17.lean'
+      - '.github/workflows/agent17-nathanson-rank-eleven.yml'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/nathanson-mstd-affine-infinitude/
+      - name: Exhaust symmetric-eight seed and sixteen matching orbits
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=problems/nathanson-mstd-affine-infinitude/sims/rank_eleven_agent17.cpp
+          test "$(git hash-object "$src")" = 7221b3d3cf9738b5834e5d7a2f9c022526f65454
+          g++ -std=c++20 -O3 "$src" -o rank11
+          ./rank11 seed 4 3 0 | tee seed.log
+          grep -Fx 'terminalRelations=39514538 wins=0' seed.log
+          expected=(0 0 0 11153735 12590962 13002112 13292846 15459214 13838730 13041946 13421145 12883995 14584169 12264283 13568423 13528509)
+          for i in {0..15}; do
+            ./rank11 "$i" "$((i+1))" 1 | tee "orbit-$i.log"
+            grep -Fx 'matchings=5858 perms=5760 reps=16' "orbit-$i.log"
+            grep -Fx "terminalRelations=${expected[i]} wins=0" "orbit-$i.log"
+            if (( i < 3 )); then grep -Fx 'ran=0 skipped=1' "orbit-$i.log"; else grep -Fx 'ran=1 skipped=0' "orbit-$i.log"; fi
+          done
+          g++ -std=c++20 -O3 -DREFERENCE_TERMINAL "$src" -o rank11ref
+          ./rank11ref 3 4 1 | tee ref.log
+          diff -u orbit-3.log ref.log
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/nathanson-mstd-affine-infinitude/
+      - name: Install pinned Lean
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Verify rank-three scalar gap and planar witness
+        run: |
+          set -eu
+          lean --version
+          test "$(git hash-object problems/nathanson-mstd-affine-infinitude/sims/RankEleven17.lean)" = bd7f61c957dd42551775798d7602aad297f902d6
+          lean --trust=0 --error=hasSorry problems/nathanson-mstd-affine-infinitude/sims/RankEleven17.lean
