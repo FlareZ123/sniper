@@ -1,0 +1,48 @@
+name: Agent16 Dao transverse weighted basepoints
+on:
+  push:
+    branches: [ci/agent16]
+    paths:
+      - '.github/workflows/agent16-dao-transverse-basepoints.yml'
+      - 'problems/dao-four-cubes-membership/im-results/transverse-weighted-basepoints-agent16.md'
+      - 'problems/dao-four-cubes-membership/sims/DaoTransverseBasepoints16.lean'
+      - 'problems/dao-four-cubes-membership/sims/check_transverse_basepoints16.py'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/dao-four-cubes-membership/im-results
+            problems/dao-four-cubes-membership/sims
+      - name: Verify exact certificate inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/dao-four-cubes-membership/im-results/transverse-weighted-basepoints-agent16.md)" = b4c34dcf67979c431c43d8d285e38074eab780b6
+          test "$(git hash-object problems/dao-four-cubes-membership/sims/DaoTransverseBasepoints16.lean)" = 346939c76c88e63d0af6296e49ce6c58baacf52a
+          test "$(git hash-object problems/dao-four-cubes-membership/sims/check_transverse_basepoints16.py)" = 28ecd7bd387a8a630cab0ce536cb5254b59d8edb
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - name: Exact scalar enumeration
+        working-directory: problems/dao-four-cubes-membership/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 check_transverse_basepoints16.py | tee transverse.log
+          grep -Fx 'PASS canonical cases=4 lift types=3 smooth relaxed ordered triples=75 singular=0' transverse.log
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean and separate kernel replay
+        working-directory: problems/dao-four-cubes-membership/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o DaoTransverseBasepoints16.olean DaoTransverseBasepoints16.lean | tee lean-transverse.log
+          LEAN_PATH="$PWD" leanchecker --verbose DaoTransverseBasepoints16
+          python3 -c 'import re; s=open("lean-transverse.log").read(); a=re.findall(r"depends on axioms: \[(.*?)\]",s); assert len(a)==8 and s.count("does not depend on any axioms")==1 and all(set(x.split(", "))<= {"propext","Classical.choice","Quot.sound"} for x in a), a'
