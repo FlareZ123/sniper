@@ -1,0 +1,22 @@
+name: Agent102 area-interval certificate
+on:
+  push:
+    branches:
+      - ci/agent102
+    paths:
+      - 'problems/square-random-lines-largest-cell/sims/switch_slabs102.cpp'
+      - '.github/workflows/agent102-switch-slabs.yml'
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        slab: ["8 9","9 10","10 11","11 12","12 13","13 14","14 15","15 16","16 17","17 18","18 19","19 20","20 21","21 22","22 23","23 26","26 29","29 32","32 35","35 38","38 41","41 44","44 47","47 50"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -O3 -std=c++17 -fno-fast-math -ffp-contract=off -frounding-math -Wall -Wextra problems/square-random-lines-largest-cell/sims/switch_slabs102.cpp -o /tmp/slabs
+      - run: /tmp/slabs ${{ matrix.slab }}
