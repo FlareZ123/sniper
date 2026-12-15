@@ -1,0 +1,20 @@
+name: Agent130 three-point Hurwitz formula
+on:
+  push:
+    branches:
+      - ci/agent130
+    paths:
+      - problems/bt-monotone-hurwitz-interlacing/sims/check_three_point_legendre.py
+      - .github/workflows/agent130-three-point.yml
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/bt-monotone-hurwitz-interlacing
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python problems/bt-monotone-hurwitz-interlacing/sims/check_three_point_legendre.py 30
