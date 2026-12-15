@@ -38,3 +38,10 @@ Local result: **PASS, 124,424 exact greedy-vs-DP comparisons.** This is reproduc
 ## Audit conclusion and limits
 
 I find no defect in the degree-slot lower-bound rule itself. Its greedy cost is the exact minimum over all assignments consistent with the partial degree intervals, so pruning when this cost exceeds the remaining leaf budget is sound. The separate interval construction, canonical graph generation, row-orbit pruning, and all other proof steps in Agent32's global minimum-order candidate are outside this audit and remain unverified here. No claim is made about the correctness of the full order-15 theorem or the novelty/priority of the original 395a counterexample.
+
+
+## Independent kernel formalization of the one-leaf local component lemma
+
+A second critical finite lemma in the same minimum-order candidate concerns components of order three or five with one exceptional internal-degree-two vertex and no exterior selected-neighbour credit. For every other vertex, the guaranteed exterior credit is max(0, 3 - d_C(v)). The manuscript reduces the order-five case to the 64 possible edge patterns among the other four vertices, after fixing the exceptional vertex's two neighbours; the order-three case has two patterns.
+
+[SmallComponent114.lean](../sims/SmallComponent114.lean) encodes exactly these labelled cases, enumerates every two-element selected set, and kernel-checks the universal assertions by decide. The order-three assertion uses the fixed singleton witness consisting of the exceptional vertex. Local Lean 4.36.0-rc2 replay passed with --trust=0 and warnings as errors; the five-vertex theorem depends only on propext, and the three-vertex theorem is axiom-free. This independently validates the finite local lemma used in the one-leaf exclusion, not the surrounding barrier reduction or the global minimum-order theorem.
