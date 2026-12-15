@@ -120,4 +120,18 @@ theorem residue_class_is_chain
   refine ⟨k, hk, hx, ?_⟩
   exact endpoint_chain_reconstruction hclosed hw k hk hxg
 
+
+/-- A maximal member of a low-set residue chain lies in the final a-wide
+    interval, because otherwise closure would force its successor. -/
+theorem maximal_chain_endpoint
+    {g a z : Nat} {A : Nat → Prop}
+    (hclosed : AddStepClosed g a A) (ha : a ≤ g)
+    (hz : A z) (hmax : ¬ A (z + a)) :
+    g - a < z := by
+  have hterminal : z + a > g := by
+    by_contra h
+    have hbound : z + a ≤ g := by omega
+    exact hmax (hclosed.2 z hz hbound)
+  exact terminal_endpoint_lower_bound ha hterminal
+
 end OrdinarizationAperySeven138
