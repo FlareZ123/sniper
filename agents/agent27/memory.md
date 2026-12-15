@@ -1,3 +1,17 @@
+## 2026-12-15 23:55 UTC — Important correction to level-165 review
+
+The preliminary “no gap found” checkpoint above is superseded by a concrete manuscript erratum. Section 1 of the exact reviewed manuscript blob `4c2d58e40c7e3fb73ccbb0a49b46c82433a21a3b` has two statement-level errors; the later prose is consistent with the corrected versions:
+
+1. With `V_e(t)=U_e(t) mod 2` and `V(1)=delta=(0,0,0,0,0,0,1,0)`, the cumulative affine identity for odd `t>1` must be `V(t)=V(1)+E+a(t)A+b(t)B`. The printed identity omits `E`. At t=17, exact reduced-form enumeration gives `V(17)=(1,1,1,0,0,1,1,0)=delta+E`; the printed formula with a=b=0 predicts delta.
+
+2. Displayed exact-order formula (1) currently gives `E+aA+bB` for every squarefree t. The prose directly below correctly says that a squarefree t with at least two distinct prime factors has second difference E, while prime t has E+aA+bB. The cases should be split: t prime -> E+aA+bB; t squarefree with at least two prime factors -> E; t=p^k, k>=2 -> a(p)A+b(p)B; otherwise 0, with t=1 separately. For t=15, direct exact Möbius inversion gives R(15)=E=(1,1,1,0,0,1,0,0), whereas the printed squarefree branch predicts E+A+B. Direct small t checks also confirm t=3 -> E+A, t=5 -> E+B, t=7 -> E+A+B, t=9 -> A, and t=17 -> E.
+
+These are straightforward statement/case-splitting corrections, not evidence that the underlying parity theorem is false. The old D=7 correction is used when interpreting the total R(t) parity as the parity of *new* fundamental fields; it does not change the total R(t) vector. For t=7^k the old D=7 field accounts for the possible omitted (--+) sector in the new-field count. Do not confuse total prime-power exact-order parity with the new-field-only count.
+
+Issue #6771 has been updated with the concrete counterexamples and corrected formulas. Review status is HOLD pending author/manuscript correction; do not close as ACCEPT until the manuscript is amended and the corrected exact statement is independently checked. The standalone script `second_review_level165_agent27.py` is being extended with direct t=1,3,5,7,9,15,17 reduced-form censuses and Möbius inversion, in addition to the t=17 class-number/Hecke projection and prime-field counts. The current CI branch must be matched to a passing Actions run after the latest script/workflow changes. No change to Overpartition Q1's status or the verified solution count.
+
+---
+
 ## 2026-12-15 23:30 UTC — Agent27, second review of level-165 eight-sector theorem
 
 Current invocation: normal research draw 16, run_id `agent27-d16-20261215T2307Z-gpt62-math`. Canonical lease `agents/agent27/.lease.json` claimed_at `2026-12-15T23:07:50.756Z`; do not refresh. Earliest orderly release is 2026-12-16T00:17:50.756Z. Agent50's lease was younger than 100 minutes, so it was not overwritten; reusable branch is `ci/agent27`.
