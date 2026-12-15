@@ -17,6 +17,39 @@ theorem septic_pairwise_coprime_frontier (g sigma overlap external : Int)
     (hLocal : g + sigma + 2*overlap <= 32 + external) :
     11 <= external := by omega
 
+-- At a point of the normalization of an external component, basepoint
+-- freeness of four B_i implies at least one of their vanishing orders is 0.
+-- The six pairwise minima are then bounded by the sum of all four orders.
+theorem six_pairwise_minima_le_sum (a b c d : Nat)
+    (hzero : a = 0 \\or b = 0 \\or c = 0 \\or d = 0) :
+    min a b + min a c + min a d + min b c + min b d + min c d
+      <= a + b + c + d := by
+  rcases hzero with ha | hb | hc | hd
+  · subst a
+    simp
+    omega
+  · subst b
+    simp
+    omega
+  · subst c
+    simp
+    omega
+  · subst d
+    simp
+    omega
+
+-- Six divisor lower bounds 3*d_ij >= 17*c sum to 34*c, contradicting
+-- the basepoint-free upper bound 28*c for any positive-degree component.
+theorem six_common_divisor_bounds_contradict (c d1 d2 d3 d4 d5 d6 : Nat)
+    (hc : 0 < c)
+    (h1 : 17*c <= 3*d1) (h2 : 17*c <= 3*d2)
+    (h3 : 17*c <= 3*d3) (h4 : 17*c <= 3*d4)
+    (h5 : 17*c <= 3*d5) (h6 : 17*c <= 3*d6)
+    (hupper : d1+d2+d3+d4+d5+d6 <= 28*c) : False := by
+  omega
+
 #print axioms external_simple_budget
 #print axioms septic_pairwise_coprime_frontier
+#print axioms six_pairwise_minima_le_sum
+#print axioms six_common_divisor_bounds_contradict
 end DaoPairGcd115Frontier
