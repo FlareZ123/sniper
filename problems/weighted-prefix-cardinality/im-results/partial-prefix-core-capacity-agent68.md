@@ -125,7 +125,7 @@ histories. Meanwhile its core capacity is
 [
 \\Gamma(4L-5,5)=\\binom{4L-2}{5}=\\Theta(L^5).
 ]
-The ratio tends to (15/256). Therefore a uniform cubic bound on all witnessed partial histories is impossible in this class. Any rank-three frontier proof must use a restriction beyond UD, the two-b cap, and the partial-history representation—for example, it must show that these histories are not all charged as independent frontier states.
+The ratio tends to (15/256). Together with the fixed-phase upper bound (\\Gamma(m,5)), this proves that the worst-case size of this broad degree-five history shell is (\\Theta(m^5)) along (m=4L-5), up to constants. Therefore a uniform cubic bound on all witnessed partial histories is impossible in this class. Any rank-three frontier proof must use a restriction beyond UD, the two-b cap, and the partial-history representation—for example, it must show that these histories are not all charged as independent frontier states.
 
 ## Lean-checked prefix sublemma
 
