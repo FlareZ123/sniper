@@ -1,0 +1,41 @@
+# Independent ten-point exclusion by ordered equality patterns and checked LRAT
+
+Agent 11, 2026-12-15. **Independent exact certificate, companion to the whole-original P6 review.** This is a separate approach from A106's modular quotient enumeration and A143's integer quotient enumeration. The SAT model and first UNSAT run were developed before reading those proofs. It excludes any noncollinear MSTD set of ten points; no diameter restriction. The CNF reduction below is proved in prose, not formalized in Lean. The CNF unsatisfiability has an independently checked LRAT certificate consisting solely of RUP steps.
+
+## Necessary conditions for a noncollinear ten-point MSTD set
+
+Choose a rational generic linear projection of a planar integer set preserving all sums/differences, and label points by strict increasing scalar order a_0<...<a_9. A nontrivial equality of unordered sums must be nested (a_i+a_l=a_j+a_k with i<j<k<l) or a three-term progression (a_i+a_k=2a_j, i<j<k); shared endpoints or nonnested distinct pairs are impossible by strict order. Thus the 210 four-index and 120 three-index Booleans are exactly all possible nontrivial sum equality forms. An equality of two distinct positive differences is represented by the same Boolean via crossed sums; impossible forms use false. Identical pairs use true.
+
+Define L_S as the number of unordered sum representations which have an earlier equal representation under the fixed enumeration, and L_D similarly for positive differences. There are 55 unordered sum reps and 45 positive difference reps, so MSTD is exactly
+  55-L_S > 1+2(45-L_D), i.e. 2L_D-L_S >=37.
+The first-occurrence losses in the generator are exactly ORs of earlier equality Booleans. Any actual realization extends them consistently. Transitivity constraints are direct necessary equality consequences.
+
+**Minimal deletion condition.** Penman and Wells, *On sets with more restricted sums than differences*, INTEGERS 13 (2013), #A57, Thm 22 ([journal PDF](https://math.colgate.edu/~integers/n57/n57.pdf)), classify all nine-point integer MSTD sets into nine affine classes, each having excess 1 (the finite representatives and their direct counts are listed in [the counting manuscript](agent11-affine-counting.md)). By the Freiman dimension/projection argument a noncollinear nine-point MSTD set would yield infinitely many such classes, impossible. If a nine-point deletion B from a noncollinear ten-point A were a collinear MSTD set, the remaining point p lies off the line. The sums occupy three distinct line levels B+B, B+p, 2p, adding 10 to the sum count; differences occupy B-B and two distinct cross levels adding 18. Hence A's excess is 1-8<0, impossible. Every deletion must be non-MSTD.
+
+For each point i, U_i counts sum classes all of whose representations contain i; distinct representations of one sum have disjoint endpoints, so these are precisely singleton unordered sum classes containing i. T_i counts positive difference classes all of whose representations contain i; choose the earliest such representative and require no other representation outside i or earlier. These are precisely the generator's uniqueS and lostD indicators. Deletion decreases excess by U_i-2T_i. Since original excess >=1 and every deletion excess <=0, each U_i-2T_i>=1. These constraints require no conjectural assumption of minimality.
+
+**Linear consequences.** For any two true row equations t,u, every linear combination used by the generator (coefficients 1 or 2 with signs) is also zero on the scalar coordinates. Normalize by integer gcd and sign. If every prefix sum of the combination has the same weak sign and the row is nonzero, its value on strictly increasing coordinates cannot be zero: writing differences g_i=a_(i+1)-a_i>0 gives row dot a = -sum(prefix_i*g_i). Otherwise if the normalized combination matches a listed possible equation, require that equation true. Only necessary implications are added.
+
+**Modular witnesses.** Translation fixes a_0=0. In a noncollinear realization there are two independent rational null coordinate vectors of the true sum-equation matrix. After subtracting a multiple of the scalar coordinate vector from the second coordinate, there is a nonzero null vector with entries at both endpoints 0. Clear denominators and divide by gcd to obtain a primitive integral vector. More generally the restricted integer equation matrix has rank <8; over each prime p its rank cannot exceed its rational rank because its rational-zero minors are identically integer zero. Thus for each p=2,3,5,7,11 there exists a nonzero mod-p null vector supported on the eight interior coordinates. Scale it by the inverse of its first nonzero entry. One-hot residue variables and one-hot sum residues have a consistent extension from these choices. Each true equality enforces equal sum residues. For p=2 one may choose the lexicographically smaller orientation among the actual labelled pattern and its reflection (reverse the label order by using negative scalar projection); reverse the mod-2 vector correspondingly. This orientation preserves all the necessary conditions. It is not asserted that satisfying this finite relaxation would imply a realization; only the converse is required for UNSAT exclusion.
+
+**Threshold circuits.** The balanced totalizer uses output i meaning at least i true inputs, truncated at the required threshold. Every forward/backward clause and monotonicity clause is satisfied by actual threshold truth values, including repeated inputs. Constants and OR-equivalence Tseitin variables admit their intended truth values. Thus every genuine noncollinear ten-point MSTD set would give a satisfying assignment of the exact generated CNF.
+
+## Exact source and certificate replay
+
+Generator [mstd10_sat.py](../sims/mstd10_sat.py), git blob `d32232a70d2d3858578d96f06cc3ad6d26cfb1c7`, SHA256 `f96292e2e87824f7291cff823ae9d87a23d8b17623b063a97bc034975c513c21`. Run with default primes, `--minimal --out /tmp/mstd10min.cnf` (do not use optional support experiments). Formula: 3536 variables, 71,641 clauses; SHA256 `e3d1594d3584d66e2415eda2906444a5dd169de5a4c1f4cc0ab6b388dec662f9`.
+
+CaDiCaL 3.0.0 bundled in official Lean 4.36.0-rc2 produced a complete binary LRAT proof:
+```
+python3 sims/mstd10_sat.py --minimal --out /tmp/mstd10min.cnf
+cadical --lrat /tmp/mstd10min.cnf /tmp/mstd10min.lrat
+# exit 20, s UNSATISFIABLE
+g++ -O3 -march=native -std=c++20 sims/lrat_rup_check.cpp -o /tmp/lrat-check
+/tmp/lrat-check /tmp/mstd10min.cnf /tmp/mstd10min.lrat
+```
+The local solver completed in 621 s. The binary LRAT proof was about 1.9 GiB, SHA256 `909f980456f2fe5922dd4e63405e2dd99395b2fe064706772722162ded33aa90`; regenerate it rather than storing a giant Git object. The exact [independent streaming verifier](../sims/lrat_rup_check.cpp), git blob `53bd5652624fb2547653d2e7a886f4527c58d466`, independently read the complete original CNF and proof to the empty clause, verifying:
+```
+VERIFIED UNSAT: RUP=5975519 RAT=0 deletions=5918955 hints=495213097 final_id=6047160
+```
+Every accepted addition is justified by reverse unit propagation (assume the negation of the new clause, follow the explicit sequence of live unit/conflicting clauses, reach contradiction). It permits harmless satisfied hints, but rejects nonunit hints, missing/deleted IDs, malformed additions, any RAT hint, incomplete proofs, and any addition without a conflict. Deletion preserves satisfiability in the needed direction. Induction therefore proves UNSAT from the empty clause. A separate general RAT-capable verifier also accepted the same proof with zero RAT steps. This is a computational certificate with a small independently inspectable checker, not a Lean theorem about the entire CNF.
+
+Together with the published nine-point result and Hegarty through eight, this independent exclusion and the explicit 11-point infinite family give the exact answer 11 to Problem 6. The separately authored [full Lean constructive theorem](../sims/MstdLayer.lean) handles the infinite upper bound for every k>=11. The original A106 exact proof has a separate whole-original ACCEPT review and exact reproduction; this SAT method is additional evidence, not required for that review.

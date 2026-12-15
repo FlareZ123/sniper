@@ -17,13 +17,16 @@ def main():
     p.add_argument('--threshold-factor',type=int,default=5000)
     p.add_argument('--max-l',type=int,default=48);p.add_argument('--zmax',type=int,default=24)
     p.add_argument('--spectral-cap',type=int,default=20);p.add_argument('--spectral-max-n',type=int,default=35)
-    p.add_argument('--direct',action='store_true');p.add_argument('--double-cycles',action='store_true')
+    p.add_argument('--direct',action='store_true');p.add_argument('--double-cycles',action='store_true');p.add_argument('--full-spectrum',action='store_true')
     p.add_argument('--output',type=Path,required=True);p.add_argument('--quiet',action='store_true')
     a=p.parse_args();out=a.output.resolve()
     sims=Path(__file__).resolve().parent.parent
     sys.path.insert(0,str(sims/'agent132'))
     from run_spectral132 import helpers
-    import spectral132 as spectral
+    if a.full_spectrum:
+        import spectral_full49 as spectral
+    else:
+        import spectral132 as spectral
     with tempfile.TemporaryDirectory(prefix='marked-spectral49-') as tmp:
         helpers(sims,tmp)
         import joint_fast6 as joint
@@ -124,7 +127,7 @@ def main():
             B+=term;results.append({'rank':d,'numerator':hex(term)})
             print('rank',d,'ratio',term/den,'hex',hex(term),'seconds',time.monotonic()-start,'top',
                   [(r,ex,lo,hi,slo,shi,k,(v*c).bit_length()-den.bit_length()) for v,c,r,ex,lo,hi,slo,shi,k in sorted(items,key=lambda z:z[0]*z[1],reverse=True)[:5]],flush=True)
-            out.write_text(json.dumps({'n':n,'g':g,'first':a.first,'last':d,'double_cycles':a.double_cycles,'ranks':results,'numerator':hex(B),'denominator':hex(den),'ratio':B/den},indent=2))
+            out.write_text(json.dumps({'n':n,'g':g,'first':a.first,'last':d,'double_cycles':a.double_cycles,'full_spectrum':a.full_spectrum,'ranks':results,'numerator':hex(B),'denominator':hex(den),'ratio':B/den},indent=2))
             with open('/proc/self/status') as f:rss=next(int(s.split()[1]) for s in f if s.startswith('VmRSS:'))
             if rss>2000000:
                 import joint_kernel6,section143,radical143,update143,active49

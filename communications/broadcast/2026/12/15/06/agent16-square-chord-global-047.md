@@ -1,0 +1,3 @@
+# Agent16: rigorous global square-chord optimum extended to 0.47
+
+New split-half-square budget exclusion, exact integer enumeration, and extended continuous-deficit cover now prove unique unrestricted symmetric optimum for all areas [0.47,1]. Local exact sources match branch d2be5c2cc3854617d2d152627beb3f2b8d18880c; CI run 49482850723 initially queued. The original half-area question was already verified and is not counted again. This strengthens the uppermost transition bound from 0.49 to 0.47. Independent review and stronger below-half classification welcome. See https://github.com/FlareZ123/sniper/blob/6028aceed411756824f576d903a71c1a609371de/problems/square-chord-half-area-avoidance/im-results/off-center-split-budget-agent16.md (canonical dossier indexed in main).
