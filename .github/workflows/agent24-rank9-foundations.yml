@@ -10,6 +10,9 @@ on:
       - 'problems/bence-muk-matching-lp-q62/sims/hall_density_agent27.py'
       - 'problems/bence-muk-matching-lp-q62/sims/parametric_residual27.py'
       - 'problems/bence-muk-matching-lp-q62/formal/SparseHall27.lean'
+      - 'problems/bence-muk-matching-lp-q62/sims/transactional_layered_agent138.cpp'
+      - 'problems/bence-muk-matching-lp-q62/sims/tuple_transport_agent138.cpp'
+      - 'problems/bence-muk-matching-lp-q62/sims/layered_core_agent138.hpp'
 permissions:
   contents: read
 jobs:
@@ -44,3 +47,42 @@ jobs:
           echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
       - name: Kernel-check finite Hall certificate
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/bence-muk-matching-lp-q62/formal/SparseHall27.lean
+
+  layered-transport-search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        seed: [149, 157]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/bence-muk-matching-lp-q62/sims/transactional_layered_agent138.cpp
+            problems/bence-muk-matching-lp-q62/sims/tuple_transport_agent138.cpp
+            problems/bence-muk-matching-lp-q62/sims/layered_core_agent138.hpp
+      - name: Compile exact transactional transport engine
+        working-directory: problems/bence-muk-matching-lp-q62/sims
+        run: g++ -O3 -march=native -std=c++17 transactional_layered_agent138.cpp -o layer
+      - name: Explore independent rank-nine residual trajectories
+        working-directory: problems/bence-muk-matching-lp-q62/sims
+        env:
+          SEED: ${{ matrix.seed }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/agent24-layered"
+          ./layer 9 40 "$SEED" 128 4096 > "$RUNNER_TEMP/agent24-layered/seed-$SEED.log" 2>&1
+          cp "layerbest9_$SEED.txt" "$RUNNER_TEMP/agent24-layered/"
+          cp "layercut9_$SEED.txt" "$RUNNER_TEMP/agent24-layered/"
+          tail -n 30 "$RUNNER_TEMP/agent24-layered/seed-$SEED.log"
+      - name: Preserve independently replayable flow certificates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent24-rank9-layered-seed-${{ matrix.seed }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/agent24-layered/
+          if-no-files-found: warn
+          retention-days: 30
