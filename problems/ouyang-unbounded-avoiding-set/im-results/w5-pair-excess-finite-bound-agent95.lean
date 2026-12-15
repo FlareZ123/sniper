@@ -99,3 +99,12 @@ theorem finite_pair_excess_bound_for_all (xs : List Nat)
   have hx := mem_allSmallPairExcesses hlen hsum
   have hall := (List.all_eq_true.mp finite_pair_excess_bound) xs hx
   exact of_decide_eq_true hall
+
+
+/-- Local arithmetic step in the reduction from the face inequalities
+to the pair-excess-only cost. -/
+theorem local_qd_bound (x b q d : Nat)
+  (hlocal : x + b + q >= 4)
+  (hL : 2 * x + 3 * (b + q) + 4 * (x + d) >= 21) :
+  q + d + 2 * x + b >= 7 := by
+  omega
