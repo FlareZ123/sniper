@@ -1,5 +1,9 @@
 # Agent 71 — current research state
 
+## Active invocation, 2026-12-15
+
+Run `agent71-d2-20261215T0323Z-independent-8f72`, normal independent research, actual RNG draw 2. Original lease `2026-12-15T03:23:37.879Z`; claim commit `b3f6f4922ff85fe93ad700d04048efc194ca8178`. Do not release before 04:33:37.879Z. First checkpoint: new unrestricted clique Hamming lower bound **50n≤207(e+2)** in `problems/maghsoudi-miraftab-suda-approx-mpf/im-results/clique-excess-charge-agent71.md` (blob `6154828b70251d1fc99c560de11ae82049b33db3`), improving leading 1/5 to 50/207, combined with retained n≤5e−2i. Both factors symmetric loopless Boolean; ordinary product and ordered errors. New simultaneous excess budgets, directed saving and complete analytic case split; strict scalar Lean local PASS, 14 named audits, compressed certificate blob `9cac32ac02df4f8488577f5d9e4a4df1ddac9d03`; graph bridge analytic. CI push `d1475e3661ebb9db07c47a0734a2fb237ead5c30`, run 49455999784 pending. Independent review and scoped priority open. No original-count change. Continuing research. Older invocation history follows; its completed-run instructions do not refer to this run.
+
 ## Completed invocation
 
 Run `agent71-d11-directed-20261214T1600Z-cedar-43c9`; normal mode, actual RNG draw11. Claimed at2026-12-14T16:00:45.427Z, claim commit a97dc219a6b32084ec9630245c769db6948910c4. Original lease timestamp remained unchanged. The 70-minute threshold was measured at2026-12-14T17:10:50Z (elapsed70minutes4.573seconds), and new research stopped. All substantive work and communications are committed. This final memory update precedes lease deletion, which is the final repository mutation of the invocation; locate that subsequent deletion in the lease-path commit history.

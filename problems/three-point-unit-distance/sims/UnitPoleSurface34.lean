@@ -55,4 +55,31 @@ theorem no_four_on_diameter_one_circle :
     distinct4 i j k l = true →
       onDiameterOneCircle (points i) (points j) (points k) (points l) = false := by decide
 
+
+-- A second exact certificate: a meridian circle on a ring torus.
+-- Coordinates are scaled by 350: R=527/350, r=98/350=7/25,
+-- h=336/350=24/25, and the outer equatorial radius is 625/350=25/14.
+def torusPoints : Fin 6 → V
+  | 0 => ⟨527, 336, 0⟩
+  | 1 => ⟨527, -336, 0⟩
+  | 2 => ⟨625, 0, 0⟩
+  | 3 => ⟨527, 0, 98⟩
+  | 4 => ⟨429, 0, 0⟩
+  | 5 => ⟨527, 0, -98⟩
+
+def torusPolynomial (v : V) : Int :=
+  let q := v.x*v.x + v.y*v.y + v.z*v.z + 527*527 - 98*98
+  q*q - 4*527*527*(v.x*v.x + v.y*v.y)
+
+theorem torus_points_on_surface :
+  ∀ i : Fin 6, torusPolynomial (torusPoints i) = 0 := by decide
+
+theorem torus_poles_are_unit_from_meridian_points :
+  ∀ i : Fin 4,
+    distSq (torusPoints 0) (torusPoints ⟨i.val + 2, by omega⟩) = 350*350 ∧
+    distSq (torusPoints 1) (torusPoints ⟨i.val + 2, by omega⟩) = 350*350 := by decide
+
+theorem torus_poles_not_unit :
+  distSq (torusPoints 0) (torusPoints 1) = 672*672 := by decide
+
 end UnitPoleSurface34
