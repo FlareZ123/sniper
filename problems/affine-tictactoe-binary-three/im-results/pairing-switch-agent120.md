@@ -64,3 +64,17 @@ Source blobs:
 - PairLower120.cpp: `346bb2141e16f3033f7b8a7b5f1f0dc519676319`
 
 Push-only CI head [3d8d81e](https://github.com/FlareZ123/sniper/commit/3d8d81e94406b7a3d03e80b84f33a7cbe085cc73), branch ci/agent120. Initial original exact Lean checker CI [49445931939](https://github.com/FlareZ123/sniper/actions/runs/49445931939) succeeded. New pairing companion needs independent nonauthor review and external novelty search if considered for publication. The original source threshold was already independently promoted; no duplicate count.
+
+## Stronger form: pure matching cover of every unblocked flat
+
+The upper strategy can in fact be required to cover every flat not intersecting Breaker, without the reachability exemption above. The exact same minimum of eleven complete rounds holds. A second untrusted generator [PurePairCutoff120.cpp](../sims/PurePairCutoff120.cpp) keeps all unblocked flats as residual edges, including those with too many missing points. It emits 50,628 nodes, 120,521 transitions, 28,950 explicit Q terminals (depths 17/19/21: 42/8985/19923), 7925 Maker and 13753 Breaker states. Exact witness SHA-256 `ec0a7c0e890409b65d735091397da045cc286d6e0174a1e19b81bbbb974ecf30`. The full native-compiled Lean check PASS on [0,50628), 23.19s locally. This is only 126 extra nodes compared with the relaxed upper. The same dual lower excludes the stronger requirement, since a pure cover implies a relaxed cover for any remaining-turn bound.
+
+[PurePair120.lean](../formal/PurePair120.lean) (blob `22a634bf1a38f4006db2b3dc0c6b70681f239d90`) proves the precise stronger statement:
+```lean
+theorem pure_pairing_switch_exact_minimum (upper : List PairRow) (lower : List Node)
+    (hu : pureUpperCheck flatMasks upper = true) (hl : lowerCheck flatMasks lower = true) :
+    ForcePair 8 22 true empty ∧ ∀ k ≤ 10, ¬ ForcePair 8 (2*k) true empty
+```
+The fixed 8 parameter is not a turn-count assertion: every three-flat has exactly eight points, so the unreachable alternative in PairCover at 8 is impossible. The proof of pureCover_any uses the bound missing <= flat length=8, and pureForce_any lifts this implication to all strategies. At an early shortcut we check the cover at 8+t, where t is the number of rounds until the 22-ply horizon, and use the previously proved pairing_force to obtain the target parameter 8. This likewise permits no unreachable exemption. All three added theorem axiom reports are standard only, bringing the proof chain to 70. [RunPure120.lean](../formal/RunPure120.lean), blob `dd5d944e11bb60ac55330dfc1b276984c2383c3b`, checks every upper row with the stronger checker as well as the ordinary compressed defense checker; generator blob `e22e2373cdeaa35834129b9c56171d47da5eda21`.
+
+The push-only [CI head 7908f34](https://github.com/FlareZ123/sniper/commit/7908f340496af39ab3c5f3e9b4faacacb4058b01) includes all three exact witness generators and replays the full proof chain and both upper variants plus the lower witness. Author-level complete companion; independent nonauthor review pending. No new source-question count.
