@@ -1,0 +1,57 @@
+name: Agent17 one-saving classification and projected-cover replay
+on:
+  push:
+    branches: [ci/agent17]
+    paths:
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/nine_class17.*'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/projected_cover17.cpp'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/build_projected_cover17.py'
+      - '.github/workflows/agent17-nine-classification.yml'
+permissions:
+  contents: read
+jobs:
+  nine-classification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/wang-yang-lu-even-blowup-inversion/sims/
+      - name: Exhaustive one-saving classification
+        working-directory: problems/wang-yang-lu-even-blowup-inversion/sims/
+        run: |
+          set -euo pipefail
+          python3 nine_class17.py nine17_constraints.txt
+          g++ -O3 -std=c++17 nine_class17.cpp -o nine_class17
+          ./nine_class17 nine17_constraints.txt | tee nine17_results.txt
+          python3 nine_class17.py verify nine17_results.txt
+  projected-cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/wang-yang-lu-even-blowup-inversion/sims/
+      - name: Install solver
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libcadical-dev
+      - name: Build exact projected constraints
+        working-directory: problems/wang-yang-lu-even-blowup-inversion/sims/
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++20 sharp_core_shapes58.cpp -o shapes
+          ./shapes 16 > shapes16.txt
+          echo '961981f3dede3a4efa432b4ce559002d458889f18c9259f429cfdb48534b7fdf  shapes16.txt' | sha256sum -c
+          python3 build_projected_cover17.py sharp_core_deletion142.cpp build
+          g++ -O3 -std=c++20 -Ibuild projected_cover17.cpp -lcadical -lpthread -o projected
+      - name: Replay previously unresolved order-16 families
+        working-directory: problems/wang-yang-lu-even-blowup-inversion/sims/
+        run: |
+          set -euo pipefail
+          for i in 780 1988 2468 2473 2483 2505; do
+            ./projected shapes16.txt "$i" 1 "$((i+1))" 90 10000000 1 1
+          done | tee projected-results.txt
+          awk '$2==20 {n++} END {if(n!=6)exit 1}' projected-results.txt
