@@ -1,0 +1,21 @@
+name: Agent110 admissible core completion
+on:
+  push:
+    branches:
+      - ci/agent110
+    paths:
+      - 'problems/nathanson-mstd-affine-infinitude/sims/CompleteCore110.py'
+      - '.github/workflows/agent110-nathanson-completion.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/nathanson-mstd-affine-infinitude/
+      - name: Construct and check seven integer completions
+        run: python3 problems/nathanson-mstd-affine-infinitude/sims/CompleteCore110.py
