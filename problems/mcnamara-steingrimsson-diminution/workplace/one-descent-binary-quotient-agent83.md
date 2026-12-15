@@ -44,3 +44,12 @@ For each m, let M_m(w) be the set of monotone subwords 1^a2^(m-a) of w. Before q
 Collapsing M_m(w) to I_m identifies vertices whose links are joins of these lower and upper interval complexes. A possible proof strategy is to collapse one rank fiber at a time and show that the union of the links in each fiber is shellable, with a pure codimension-one intersection order. The upper parts are the filters K_m = union_{u in M_m(w)} [u,w]. The unresolved combinatorics is the intersection/nerve structure of these upper intervals. The forbidden subwords 222111 and 221211 may constrain that structure, but no such implication has been proved.
 
 This identifies a sharper target than arbitrary quotient preservation: prove a shellable vertex-identification lemma for these particular monotone fibers, or exhibit a fiber whose link union violates the required purity/shelling condition.
+
+
+## Refuted shortcut: a lower-descent coatom need not exist
+
+A proposed descent-gap-one RAO shortcut would order all coatoms of t with des(c)=des(s) before those with des(c)=des(t), and try to give every upper-descent coatom a rank-two neighbor in the lower-descent group whenever the common lower x has des(x)=des(s). This is false even for a safe separable interval.
+
+Take t=3412=12 skew-sum 12 and s=x=1. Then des(t)=1, des(x)=0, and rank(t,x)=3. Deleting any one position gives either 312 or 231, both with one descent; there is no zero-descent coatom. Nevertheless G_x(t) is complete on the four deletion positions, since deleting any two positions leaves a two-letter pattern containing 1. The two distinct coatoms 312 and 231 share both 12 and 21 as rank-two lower patterns. The interval [1,3412] has no other lower element of rank gap at least three, so it is safe. Thus the bridge diagnostic is expected to report this as a counterexample to the *shortcut*, not to shellability.
+
+This example forces any descent-layer argument to use the same-descent coatom graph for lower x, rather than assuming a lower-descent coatom anchor exists.
