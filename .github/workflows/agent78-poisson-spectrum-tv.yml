@@ -1,0 +1,28 @@
+name: Agent 78 quantitative Property-O spectrum
+
+on:
+  push:
+    branches:
+      - ci/agent78
+    paths:
+      - 'problems/property-o-packing/im-results/poisson-spectrum-total-variation-agent78.md'
+      - 'problems/property-o-packing/sims/poisson_spectrum_tv78.py'
+      - '.github/workflows/agent78-poisson-spectrum-tv.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-spectrum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/property-o-packing/im-results/poisson-spectrum-total-variation-agent78.md
+            /problems/property-o-packing/sims/poisson_spectrum_tv78.py
+          sparse-checkout-cone-mode: false
+      - name: Run exact rational and high-precision spectrum regression
+        run: python3 problems/property-o-packing/sims/poisson_spectrum_tv78.py
