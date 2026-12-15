@@ -18,12 +18,30 @@ theorem max_pell_four_run_integral (s y : Int)
       (MaxQuarticV s (s+1) (2*s)) 0 := by
   refine ⟨-2*(s+1), 0, 4*s-1-y, 4*s-1+y, ?_, ?_, ?_, ?_⟩
   · dsimp [MaxQuarticT]
-    nlinarith [hp]
+    ring
   · dsimp [MaxQuarticU]
-    nlinarith [hp]
+    have hy : y*y = 8*(s*s)+1 := by
+      calc
+        y*y = (y*y - 8*s*s) + 8*s*s := by ring
+        _ = 1 + 8*s*s := by rw [hp]
+        _ = 8*(s*s)+1 := by ring
+    rw [hy]
+    ring
   · dsimp [MaxQuarticV]
-    nlinarith [hp]
+    have hy : y*y = 8*(s*s)+1 := by
+      calc
+        y*y = (y*y - 8*s*s) + 8*s*s := by ring
+        _ = 1 + 8*s*s := by rw [hp]
+        _ = 8*(s*s)+1 := by ring
+    rw [hy]
+    ring
   · ring
+
+theorem max_pell_step (y s : Int) (hp : y*y - 8*s*s = 1) :
+    (3*y+8*s)*(3*y+8*s) - 8*(y+3*s)*(y+3*s) = 1 := by
+  calc
+    (3*y+8*s)*(3*y+8*s) - 8*(y+3*s)*(y+3*s) = y*y - 8*s*s := by ring
+    _ = 1 := hp
 
 def maxPellPair : Nat → Int × Int
   | 0 => (3, 1)
@@ -37,8 +55,8 @@ theorem max_pell_pair_invariant (n : Nat) :
   induction n with
   | zero => decide
   | succ n ih =>
-      simp only [maxPellPair]
-      nlinarith [ih]
+      simpa only [maxPellPair] using
+        max_pell_step (maxPellPair n).1 (maxPellPair n).2 ih
 
 theorem max_pell_pair_positive (n : Nat) :
     0 < (maxPellPair n).1 ∧ 0 < (maxPellPair n).2 := by
@@ -46,7 +64,8 @@ theorem max_pell_pair_positive (n : Nat) :
   | zero => decide
   | succ n ih =>
       simp only [maxPellPair]
-      omega
+      rcases ih with ⟨hy, hs⟩
+      exact ⟨by omega, by omega⟩
 
 theorem max_pell_s_strict (n : Nat) :
     (maxPellPair n).2 < (maxPellPair (n+1)).2 := by
