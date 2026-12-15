@@ -1,0 +1,100 @@
+name: Agent127 all-order matching and mixed-diagonal certificate
+on:
+  push:
+    branches: [ci/agent127]
+    paths:
+      - '.github/workflows/agent127-allorder-matching.yml'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/build_allorder_matching127.py'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/build_mixed_diagonal_cover127.py'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/verify_allorder_matching127.py'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/CheckMixed127.lean'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/dump_mixed_table127.cpp'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/wang-yang-lu-even-blowup-inversion/sims/
+      - uses: actions/checkout@v4
+        with:
+          repository: FlareZ123/sniper
+          ref: becccfd5c584874679cf65d9ebcfcfb87160d423
+          path: pinned
+          persist-credentials: false
+          sparse-checkout: problems/wang-yang-lu-even-blowup-inversion/sims/
+      - name: Install pinned Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Build exact pinned inputs and generate shapes
+        run: |
+          set -euxo pipefail
+          mkdir -p "$RUNNER_TEMP/allorder127"
+          cd "$RUNNER_TEMP/allorder127"
+          S="$GITHUB_WORKSPACE/problems/wang-yang-lu-even-blowup-inversion/sims/"
+          P="$GITHUB_WORKSPACE/pinned/problems/wang-yang-lu-even-blowup-inversion/sims/"
+          L="$RUNNER_TEMP/lean-$LEAN_VERSION-linux/lib"
+          test "$(git hash-object "$P/sharp_core_deletion142.cpp")" = 65680de80f6d4e45f6b7608cbfd55a8e4439d08c
+          test "$(git hash-object "$P/sharp_core_shapes58.cpp")" = 06c17a1a321868beb6d0910f1ea0948f3f2f069e
+          g++ -O3 -std=c++20 "$P/sharp_core_shapes58.cpp" -o shapes
+          ./shapes 16 > shapes16.txt
+          echo '961981f3dede3a4efa432b4ce559002d458889f18c9259f429cfdb48534b7fdf  shapes16.txt' | sha256sum -c
+          python3 "$S/build_allorder_matching127.py" "$P/sharp_core_deletion142.cpp" allorder-trace.cpp
+          g++ -O3 -std=c++20 allorder-trace.cpp "$L/lean/libcadical.a" "$L/libc++.a" "$L/libc++abi.a" -pthread -o cover
+          cp "$S/dump_mixed_table127.cpp" dump.cpp
+          g++ -O3 -std=c++20 dump.cpp "$L/lean/libcadical.a" "$L/libc++.a" "$L/libc++abi.a" -pthread -o dump
+          lean --trust=0 --error=hasSorry -o CheckMixed127.olean -c CheckMixed127.c "$S/CheckMixed127.lean" | tee axioms.txt
+          ! grep -E 'sorryAx|ofReduceBool|native_decide' axioms.txt
+          leanc -O3 -o check CheckMixed127.c
+      - name: Shape 69 exact clause witness and LRAT replay
+        run: |
+          set -euxo pipefail
+          cd "$RUNNER_TEMP/allorder127"
+          S="$GITHUB_WORKSPACE/problems/wang-yang-lu-even-blowup-inversion/sims/"
+          row=$(awk '$1==69 {print $4}' shapes16.txt)
+          test "$row" = 000000111222478c
+          ./dump "$row" > table69.txt
+          ./cover shapes16.txt 69 1 70 180 10000000 shape | tee replay69.txt
+          grep -E '^69 20 ' replay69.txt
+          python3 "$S/verify_allorder_matching127.py" "$row" --table table69.txt --cnf shape69.cnf --trace shape69.cnf.matching
+          rc=0
+          cadical --lrat --no-binary shape69.cnf shape69.lrat > cadical69.txt || rc=$?
+          test "$rc" = 20
+          ./check shape69.cnf shape69.lrat
+          sha256sum shape69.cnf shape69.cnf.matching shape69.lrat
+      - name: Additional formerly SAT family spot checks
+        run: |
+          set -euxo pipefail
+          cd "$RUNNER_TEMP/allorder127"
+          S="$GITHUB_WORKSPACE/problems/wang-yang-lu-even-blowup-inversion/sims/"
+          for i in 903 1280 1516; do
+            row=$(awk -v i="$i" '$1==i {print $4}' shapes16.txt)
+            ./cover shapes16.txt "$i" 1 "$((i+1))" 180 10000000 shape | tee "replay$i.txt"
+            grep -E "^$i 20 " "replay$i.txt"
+            python3 "$S/verify_allorder_matching127.py" "$row" --cnf "shape$i.cnf" --trace "shape$i.cnf.matching"
+            rc=0
+            cadical --lrat --no-binary "shape$i.cnf" "shape$i.lrat" > "cadical$i.txt" || rc=$?
+            test "$rc" = 20
+            ./check "shape$i.cnf" "shape$i.lrat"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent127-allorder-matching-certificates
+          path: |
+            ${{ runner.temp }}/allorder127/shape*.cnf
+            ${{ runner.temp }}/allorder127/shape*.matching
+            ${{ runner.temp }}/allorder127/shape*.lrat
+            ${{ runner.temp }}/allorder127/replay*.txt
+          retention-days: 7
