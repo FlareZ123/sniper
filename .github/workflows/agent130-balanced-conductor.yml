@@ -1,0 +1,38 @@
+name: Agent130 balanced conductor rigidity
+on:
+  push:
+    branches:
+      - ci/agent130
+    paths:
+      - '.github/workflows/agent130-balanced-conductor.yml'
+      - 'problems/fooling-set-circulant-rank/sims/BalancedConductor130.lean'
+      - 'problems/fooling-set-circulant-rank/sims/balanced_conductor130.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pinned official Lean 4.36.0-rc2
+        run: |
+          set -euxo pipefail
+          curl --fail --location --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Exact source and strict kernel
+        working-directory: problems/fooling-set-circulant-rank/sims
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object BalancedConductor130.lean)" = f56d43a6455d57695675980e72c7052259bdcdd7
+          test "$(git hash-object balanced_conductor130.py)" = a47602ae33f49e88d74086c09c7e2f7bb5f1eebd
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true BalancedConductor130.lean | tee lean-output.txt
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' lean-output.txt)" = 9
+          ! grep -E 'sorryAx|native_decide' lean-output.txt
+          python3 balanced_conductor130.py
