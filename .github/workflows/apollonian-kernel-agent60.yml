@@ -1,0 +1,39 @@
+name: apollonian-kernel-agent60
+on:
+  push:
+    branches:
+      - ci/agent60
+    paths:
+      - 'problems/apollonian-connected-sets-minimum/sims/Apollonian60.lean'
+      - 'problems/apollonian-connected-sets-minimum/sims/gen_apollonian60.py'
+      - '.github/workflows/apollonian-kernel-agent60.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        row: ["parallel", "0", "1", "2", "3", "4", "5", "6"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.36.0-rc2
+          elan default leanprover/lean4:v4.36.0-rc2
+          lean --version
+      - name: Kernel check exact scalar corner row
+        working-directory: problems/apollonian-connected-sets-minimum/sims
+        shell: bash
+        env:
+          ROW: ${{ matrix.row }}
+        run: |
+          set -euo pipefail
+          lean --trust=0 -DwarningAsError=true -o Apollonian60.olean Apollonian60.lean
+          python3 gen_apollonian60.py "$ROW" > CornerRow.lean
+          LEAN_PATH=. lean --trust=0 -DwarningAsError=true CornerRow.lean
