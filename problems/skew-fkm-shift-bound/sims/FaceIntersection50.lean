@@ -194,3 +194,45 @@ theorem suffixCandidate_covers_feasible_count
       omega
 
 #print axioms suffixCandidate_covers_feasible_count
+
+
+/-- Classify a shift as the zero endpoint. -/
+def isZeroShift (x : Nat) : Bool := decide (x = 0)
+
+/-- Classify a shift as the cap endpoint. -/
+def isCapShift (C x : Nat) : Bool := decide (x = C)
+
+/-- Shifts strictly between the two distinct endpoints. -/
+def isInteriorShift (C x : Nat) : Bool := decide (x ≠ 0 ∧ x ≠ C)
+
+/-- For a positive cap, zero, cap, and interior positions partition every word.
+This is the word-level disjointness behind simultaneous endpoint-factor removal. -/
+theorem endpoint_count_partition (C : Nat) (hC : 0 < C) (xs : List Nat) :
+    List.countP isZeroShift xs + List.countP (isCapShift C) xs +
+      List.countP (isInteriorShift C) xs = xs.length := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+      simp only [List.countP_cons, List.length_cons]
+      by_cases h0 : x = 0
+      · subst x
+        have hne : 0 ≠ C := by omega
+        simp [isZeroShift, isCapShift, isInteriorShift, hne]
+        omega
+      · by_cases hcap : x = C
+        · subst x
+          have hne : C ≠ 0 := by omega
+          simp [isZeroShift, isCapShift, isInteriorShift, hne]
+          omega
+        · simp [isZeroShift, isCapShift, isInteriorShift, h0, hcap]
+          omega
+
+/-- After removing A of the c cap shifts and B of the z zero shifts, the
+remaining positions split into unremoved endpoints and interior shifts. -/
+theorem residual_degree (N c z A B : Nat)
+    (hcz : c + z ≤ N) (hA : A ≤ c) (hB : B ≤ z) :
+    N - A - B = (N - c - z) + (c - A) + (z - B) := by
+  omega
+
+#print axioms endpoint_count_partition
+#print axioms residual_degree
