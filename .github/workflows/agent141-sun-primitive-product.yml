@@ -1,0 +1,24 @@
+name: Agent141 Sun primitive-product exception classification
+on:
+  push:
+    branches: [ci/agent141]
+    paths:
+      - 'problems/sun-primitive-product-exceptions/sims/verify_exceptions141.cpp'
+      - '.github/workflows/agent141-sun-primitive-product.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/sun-primitive-product-exceptions/sims
+      - name: Exact arithmetic and finite field certificates
+        working-directory: problems/sun-primitive-product-exceptions/sims
+        run: |
+          set -euxo pipefail
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all verify_exceptions141.cpp -o check
+          ./check | tee check.log
+          grep -q 'unique exception=(11,2)' check.log
