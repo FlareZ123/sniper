@@ -1,0 +1,21 @@
+name: Agent37 universal increment finite certificate
+on:
+  push:
+    branches: [ci/agent37]
+    paths:
+      - 'problems/locally-colored-rooted-forest-ratio-conjecture/sims/universal_cut_extension_agent37.py'
+      - 'problems/locally-colored-rooted-forest-ratio-conjecture/sims/universal_increment_gmp_agent37.cpp'
+      - '.github/workflows/agent37-universal-increment.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libgmp-dev
+      - name: Exact rational scalar comparisons
+        run: python3 'problems/locally-colored-rooted-forest-ratio-conjecture/sims/universal_cut_extension_agent37.py'
+      - name: GMP coefficient certificate through 3000
+        run: |
+          g++ -O3 -std=c++17 'problems/locally-colored-rooted-forest-ratio-conjecture/sims/universal_increment_gmp_agent37.cpp' -lgmpxx -lgmp -o /tmp/universal37
+          /tmp/universal37
