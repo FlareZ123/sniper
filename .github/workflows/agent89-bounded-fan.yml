@@ -1,0 +1,36 @@
+name: Agent 89 bounded shortest-scale fan certificate
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - problems/awan-sumset-popularity/sims/BoundedFan89.lean
+      - problems/awan-sumset-popularity/sims/check_bounded_fan89.py
+      - .github/workflows/agent89-bounded-fan.yml
+
+permissions:
+  contents: read
+
+jobs:
+  bounded-fan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay exact integer census
+        run: python3 problems/awan-sumset-popularity/sims/check_bounded_fan89.py
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check the coefficient bound and finite census
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/awan-sumset-popularity/sims/BoundedFan89.lean
