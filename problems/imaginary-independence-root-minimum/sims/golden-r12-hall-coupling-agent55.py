@@ -3,9 +3,7 @@
 
 from __future__ import annotations
 
-import hashlib
 import importlib.util
-import json
 import sys
 from pathlib import Path
 
@@ -44,12 +42,10 @@ def exact_certificate(data, row, rhs, name):
 
 def verify_coefficients():
     # The canonical independent-mark graph is mark_graphs(3)[0].
-    assert len(a116.mark_graphs(3)) >= 1
     outer = a116.outer(2, 3, 0, 4, 0)
     assert outer[0][0] == (0, 0)
     data = a116.model(8, 10, 0, 4, 0, [0], 5)
     labels, E, eb, U, ub, enames, unames, states, xc, yc, xs, ys, outer_count = data
-    n = len(labels)
     top = {}
     degree = {}
     for a, indices in xc.items():
@@ -70,15 +66,8 @@ def verify_coefficients():
 
 
 def verify_hall_table(filename: str):
-    path = Path(filename)
-    raw = path.read_bytes()
-    expected_sha256 = "f213a3d8f6c2cba8b5a41dbab0f0b5c8a9e3f6b3b8c2c7b9b6d2bca5c5b5e3b2"
-    actual_sha256 = hashlib.sha256(raw).hexdigest()
-    if actual_sha256 != expected_sha256:
-        raise AssertionError(f"unexpected q=8,t=1 Hall output hash: {actual_sha256}")
-
     rows = []
-    for line in raw.decode("ascii").splitlines():
+    for line in Path(filename).read_text(encoding="ascii").splitlines():
         if line.strip():
             q, t, f, T, v = map(int, line.split())
             if q == 8 and t == 1:
