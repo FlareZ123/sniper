@@ -115,6 +115,29 @@ theorem two_parallel_bundles_series_full
   · rw [bundleRelation_symm odd₂ has02 has12 middle t]
     exact (bundleRelation_iff odd₂ has02 has12 t middle).2 hright
 
+
+/-- A binary relation has one row hole if each fixed left endpoint excludes
+    at most one right-endpoint color. -/
+def OneHoleRows (R : Color → Color → Prop) : Prop :=
+  ∀ s, ∃ h : Option Color, ∀ t, R s t ↔ avoidsOption h t
+
+/-- A binary relation has one column hole if each fixed right endpoint excludes
+    at most one left-endpoint color. -/
+def OneHoleCols (R : Color → Color → Prop) : Prop :=
+  ∀ t, ∃ h : Option Color, ∀ s, R s t ↔ avoidsOption h s
+
+/-- Any two four-color relations with one hole per row/column compose to a
+    full relation in series. -/
+theorem series_full_of_one_hole
+    (R S : Color → Color → Prop)
+    (hR : OneHoleRows R) (hS : OneHoleCols S) :
+    ∀ s t, ∃ middle : Color, R s middle ∧ S middle t := by
+  intro s t
+  obtain ⟨h1, hh1⟩ := hR s
+  obtain ⟨h2, hh2⟩ := hS t
+  obtain ⟨middle, hm1, hm2⟩ := choose_avoids_two_optional_holes h1 h2
+  exact ⟨middle, (hh1 middle).2 hm1, (hh2 middle).2 hm2⟩
+
 theorem two_nonfull_paths_series_full
     (odd₁ odd₂ : Bool) (a b c d s t : Color) :
     ∃ middle : Color,
@@ -228,6 +251,7 @@ theorem two_nonfull_path_relations_series_full
 
 #print axioms RelayPathColoring35.colorPath_good
 #print axioms RelayPathColoring35.alternating_eq_alt
+#print axioms RelayPathColoring35.series_full_of_one_hole
 #print axioms RelayPathColoring35.two_nonfull_paths_series_full
 #print axioms RelayPathColoring35.two_nonfull_path_relations_series_full
 #print axioms RelayPathColoring35.two_parallel_bundles_series_full
