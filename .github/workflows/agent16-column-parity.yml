@@ -1,0 +1,26 @@
+name: Agent16 exact kink and column parity
+on:
+  push:
+    branches:
+      - ci/agent16
+    paths:
+      - problems/sophie-taeuber-arp-perfect-partitions/sims/HexColumnParity16.lean
+      - problems/sophie-taeuber-arp-perfect-partitions/sims/InterleavedMod16.cpp
+      - .github/workflows/agent16-column-parity.yml
+jobs:
+  exact-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out tested revision
+        uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel-check integer identities and small-prime ranks
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/sophie-taeuber-arp-perfect-partitions/sims/HexColumnParity16.lean
+      - name: Exhaustive directed-edge rank certificates
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/sophie-taeuber-arp-perfect-partitions/sims/InterleavedMod16.cpp -o /tmp/interleaved16
+          /tmp/interleaved16
