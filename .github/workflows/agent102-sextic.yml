@@ -1,0 +1,23 @@
+name: Agent 102 sextic certificate replay
+on:
+  push:
+    branches:
+      - ci/agent102
+    paths:
+      - '.github/workflows/agent102-sextic.yml'
+      - 'problems/dao-four-cubes-membership/sims/DaoSextic102.lean'
+      - 'problems/dao-four-cubes-membership/sims/dao_sextic102.py'
+      - 'problems/dao-four-cubes-membership/sims/ci_sextic_agent102.sh'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Replay scalar certificates and finite valuation audit
+        run: bash problems/dao-four-cubes-membership/sims/ci_sextic_agent102.sh
