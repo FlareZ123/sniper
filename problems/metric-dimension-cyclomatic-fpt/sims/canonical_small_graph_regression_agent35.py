@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Independent exhaustive regression of the canonical reductions on the Graph Atlas.
 
-Checks the exact optimum formulas in the companion manuscript against brute-force
-vertex, edge, and mixed metric dimensions for every connected cyclic simple graph
-on at most seven vertices. This is finite evidence, not a proof of the lemmas.
+Checks the exact optimum formulas against brute-force dimensions on every
+connected cyclic simple graph of order at most seven. Mixed vertex-to-edge
+distance is the minimum distance to either endpoint (no added unit). This is
+finite evidence, not a proof of the lemmas.
 """
 from itertools import combinations
 import networkx as nx
