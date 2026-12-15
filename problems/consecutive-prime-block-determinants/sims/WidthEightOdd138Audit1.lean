@@ -45,3 +45,22 @@ theorem triangle_resultant_rederived (r d g m U s t v : Int) (hs : s*s = 1) :
 #print axioms triangle_resultant_rederived
 
 end WidthEightOdd138Audit1
+
+
+/- Arithmetic sublemma for the proposed logarithmic width-slack extension.
+   This proves only that the old uniqueness threshold remains above the
+   distinguished low order; it does not discharge the band/error estimates. -/
+theorem logarithmic_slack_threshold
+    (L K W h : Int)
+    (hW : W <= 8 * L - 64 * K)
+    (hh : 2 * h <= W) :
+    30 * K - 4 <= (4 * L - 2 * K - 4) - h := by
+  omega
+
+theorem logarithmic_slack_threshold_strict
+    (L K W h : Int)
+    (hK : 1 <= K)
+    (hW : W <= 8 * L - 64 * K)
+    (hh : 2 * h <= W) :
+    0 < (4 * L - 2 * K - 4) - h := by
+  omega
