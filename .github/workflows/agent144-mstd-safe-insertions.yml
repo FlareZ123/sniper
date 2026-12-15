@@ -1,0 +1,24 @@
+name: Agent144 sparse MSTD safe insertions
+on:
+  push:
+    branches: [ci/agent144]
+    paths:
+      - 'problems/nathanson-mstd-affine-infinitude/sims/check_safe_insertions144.py'
+      - '.github/workflows/agent144-mstd-safe-insertions.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/nathanson-mstd-affine-infinitude/sims/check_safe_insertions144.py
+          sparse-checkout-cone-mode: false
+      - name: Exact finite regression of difference-preserving insertions and overlap inequalities
+        run: |
+          set -euo pipefail
+          python3 problems/nathanson-mstd-affine-infinitude/sims/check_safe_insertions144.py
