@@ -7,6 +7,7 @@ on:
       - 'problems/symmetric-unitary-orthogonal-bases/sims/verify_matching.py'
       - 'problems/symmetric-unitary-orthogonal-bases/sims/verify_four_vertex.py'
       - 'problems/symmetric-unitary-orthogonal-bases/sims/verify_distributed.py'
+      - 'problems/symmetric-unitary-orthogonal-bases/sims/verify_cyclotomic.py'
       - '.github/workflows/agent141-symmetric-unitary-matching.yml'
 permissions:
   contents: read
@@ -22,3 +23,5 @@ jobs:
         run: python3 problems/symmetric-unitary-orthogonal-bases/sims/verify_four_vertex.py
       - name: Exact distributed-factor finite witnesses and phase counts
         run: python3 problems/symmetric-unitary-orthogonal-bases/sims/verify_distributed.py
+      - name: Exact cyclotomic difference-family certificates
+        run: python3 problems/symmetric-unitary-orthogonal-bases/sims/verify_cyclotomic.py
