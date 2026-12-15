@@ -18,6 +18,15 @@ def bfs(adj,s):
    if w not in d:d[w],p[w]=d[v]+1,v;q.append(w)
  return d,p
 
+def connected_without(adj,removed):
+ start=1 if removed==0 else 0
+ seen,queue={start},deque([start])
+ while queue:
+  v=queue.popleft()
+  for w in adj[v]:
+   if w!=removed and w not in seen:seen.add(w);queue.append(w)
+ return len(seen)==len(adj)-1
+
 def family(k):
  assert k>=2
  edges,cot=set(BASE),set(BASE_COTREE)
@@ -25,6 +34,7 @@ def family(k):
   edges.update({(3,t),(t,t+1),(t+1,t+2),(17,t+2)});cot.add((17,t+2))
  n=27+3*(k-2);adj=[set() for _ in range(n)]
  for u,v in edges:adj[u].add(v);adj[v].add(u)
+ assert all(connected_without(adj,v) for v in range(n))
  return adj,cot
 
 def build_csp(adj,root,gate,cotree):
