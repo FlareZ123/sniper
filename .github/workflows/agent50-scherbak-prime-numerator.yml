@@ -1,4 +1,4 @@
-name: Agent 50 Scherbak prime-numerator regression
+name: Agent 18 Scherbak regression (shared ci/agent50 branch)
 
 on:
   push:
@@ -27,5 +27,5 @@ jobs:
         run: python problems/scherbak-truncated-binomial-degeneracy/sims/test_prime_numerator.py
       - name: Compile exact refined divisor census
         run: g++ -O3 -std=c++17 problems/scherbak-truncated-binomial-degeneracy/sims/noncentral_refined_census.cpp -o /tmp/noncentral_refined_census
-      - name: Reproduce the 676403-pair exact census
-        run: /tmp/noncentral_refined_census 10001 30000
+      - name: Reproduce the 4,326,330-pair exact census
+        run: /tmp/noncentral_refined_census 10001 100000
