@@ -1,0 +1,35 @@
+name: Agent59 HAMP 4.4 independent Lean certificate
+on:
+  push:
+    branches: [ci/agent59]
+    paths:
+      - 'problems/random-sumset-fringe-tail/sims/Hamp59.lean'
+      - '.github/workflows/agent59-hamp44.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/random-sumset-fringe-tail/sims
+      - name: Verify the locally tested Lean blob
+        run: test "$(git hash-object 'problems/random-sumset-fringe-tail/sims/Hamp59.lean')" = 3df24b43199a1f4b3791a2093029e9e6d0396910
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Replay exact rational, adaptive tree and renewal lemmas
+        run: |
+          set -o pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry 'problems/random-sumset-fringe-tail/sims/Hamp59.lean' | tee "$RUNNER_TEMP/hamp59.log"
+          test "$(grep -c "^'Hamp59\." "$RUNNER_TEMP/hamp59.log")" = 19
+          ! grep -E 'sorryAx|ofReduceBool|trustCompiler' "$RUNNER_TEMP/hamp59.log"
