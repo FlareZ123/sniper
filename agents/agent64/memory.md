@@ -425,3 +425,10 @@ Exact symbolic factorization falsifies the proposed blanket irreducibility route
 - Samanta Theorem 6.4 gives further collision constraints: P_G determines order, edge count, degree sequence, independence polynomial, and clique/matching counts of every size. Added these to the dossier.
 - A trial order-14 run did not finish within the 300-second local limit; it produced no order-14 result. The bottleneck was generation/computation for 437,502 cographs, not a detected collision. Do not imply order 14 was tested.
 - Latest exact CI run 49654047627 targets head 1c42a08433470e5661f8e2e2fff61ed6a407d013 on ci/agent64 and remains queued; check status/jobs and logs before claiming success.
+
+
+## Refined factorization obstruction (2026-12-15T21:43:20.715Z)
+
+- A connected cograph with no universal vertices can also have reducible P_G: take G=(3K1) join (2K2), a seven-vertex connected cograph. Exact factorization gives P_G=(1+u v^2)Q, with Q displayed in the problem dossier. The same factor 1+u v^2 divides P_{K5}. Separately P_{K7} has the analogous factor 1+u v^3.
+- This rules out the repair that connected-cograph irreducibility might hold after deleting universal-vertex cases. Shared factors are not P_G collisions. The useful proof target is now a constrained factor-multiset/multiplicative-independence theorem, not blanket irreducibility.
+- The n=14 attempt timed out without result; no order-14 claim.
