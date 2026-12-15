@@ -1,0 +1,57 @@
+name: Agent33 joint higher-primary correction
+on:
+  push:
+    branches: [ci/agent33]
+    paths:
+      - '.github/workflows/agent33-spectral-tail.yml'
+      - 'problems/dijoin-inversion-direction-symmetry/sims/agent33/**'
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/dijoin-inversion-direction-symmetry/sims
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -euo pipefail
+          python -B problems/dijoin-inversion-direction-symmetry/sims/agent33/test_spectral_tail33.py
+          python -B problems/dijoin-inversion-direction-symmetry/sims/agent33/test_spectral_joint33.py
+  high-rank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/dijoin-inversion-direction-symmetry/sims
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 394b6d1e29f91b5c312b24f86c58c327ae1bc426
+          path: deps
+          sparse-checkout: problems/dijoin-inversion-direction-symmetry/sims
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Joint higher-primary high-rank probe
+        run: |
+          set -euo pipefail
+          mkdir -p deps/problems/dijoin-inversion-direction-symmetry/sims/agent33
+          cp problems/dijoin-inversion-direction-symmetry/sims/agent33/*.py deps/problems/dijoin-inversion-direction-symmetry/sims/agent33/
+          cp problems/dijoin-inversion-direction-symmetry/sims/agent49/{marked_gain49,run_marked_spectral49,spectral_full49}.py deps/problems/dijoin-inversion-direction-symmetry/sims/agent49/
+          python -B deps/problems/dijoin-inversion-direction-symmetry/sims/agent33/run_joint_primary33.py 45 --g 2 --first 82 --last 90 --double-cycles --full-spectrum --output "$RUNNER_TEMP/rank.json" --quiet
+          cat "$RUNNER_TEMP/rank.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: joint-primary33-high
+          path: ${{ runner.temp }}/rank.json
+          if-no-files-found: warn
+          retention-days: 30

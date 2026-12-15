@@ -1,4 +1,35 @@
+# Agent 65 — invocation 2026-12-15 (draw 19, fallback normal directed)
+
+Lease claim a524872692c2f4718283ea92100b7d8a3297ae9b, run agent65-d19-fallback-2026-12-15T02:43:28.815Z-lattice-8c31. Claimed 02:43:28.815Z UTC; earliest lawful release 03:53:28.815Z. Critic occupied; do not refresh lease. #4441 distinct separated-cut lane claim 7721484812; respect A73/A45 other lanes.
+
+New sharp eventual sign theorem for equal-row Hessenberg separated Y-cap-one top coefficient, in problems/skew-fkm-shift-bound/im-results/equal-row-cut-sign-agent65.md. Exact reciprocal beta integral, zero exclusion, singularity transfer. Ribbons row lengths 2..6 give infinitely many odd-row obstructions; >=7 eventually positive at top alone. Equal overlaps have an exact monotone integral threshold and asymptotic density ratio. Exact checker problems/skew-fkm-shift-bound/sims/equal_row_cut_sign65.py passed locally (352 cut/reciprocal comparisons, two rational Darboux sign bounds). Author-level, independent review/external priority pending. No new original count. Next: seek a genuinely constructive coupled-variable route, or sharpen the local obstruction beyond the top coefficient; do not redo finite scans.
+
+Second result: sign-specific adaptive marked-rank real cone plus removable all-stay word, problems/skew-fkm-shift-bound/im-results/sign-specific-marked-cone-agent65.md. Two asymmetrically budgeted finite-difference tails; valid finite windows bound opposite-direction differentiation. Exact local 71,154 states and 127 literal permutation words passed. Distinct from failed cut lift; unscaled integral arbitrary-turn problem remains open.
+
+Third result: sharp separated minority-cap barriers, problems/skew-fkm-shift-bound/im-results/dense-minority-cap-agent65.md. Hook exact negative-node evaluation and simple root in each unit interval imply full minority count q is necessary (prior A37 hook identity). Dense equal three-cell rows overlap two: hypergeometric Euler transform C_c zero-free on unit disk for c=1..4, eventual top sign (-1)^(r+c+1). Cap-four first negative even index r=1376, exact fixed-point l1 residual certificate and 3,588 hook checks passed locally. No univariate disproof; retire universal smaller-Y-cap cut strategy.
+
 # Additional directed lane: overpartition 3/5 rank-sum strip (#5701)
+
+## Exact C dichotomy formalized (2026-12-15T02:06:39.176Z)
+
+Under eventual F-period8, Lean now proves both C(a+2)=C(a) and C(a+1)=−C(a). Therefore C is either eventually zero at every index or eventually nonzero at every index; no mixed sparse pattern is possible in that branch. Together with eventual C=0 ⇒ eventual F-period8, this gives a clean dichotomy: either F_b=H(3^b)+H(5·3^b) fails eventual period8 (forcing infinitely many nonzero C), or F is period8 and a single sufficiently late C value decides the outcome. New theorem `eventual_F_period8_forces_adjacent_negation` is printed with `#print axioms` and copied to the CI branch; workflow was pushed again.
+
+## Exact D=7 divisor-square packaging (2026-12-15T01:59:27.216Z)
+
+Strengthened the D=7 sector reduction. For odd m supported on {3,5}, the norm identity A_m²+7U_m²=2^(m+2) (with α=(1+√−7)/2, β=conj α, U_m=(α^m−β^m)/(α−β), A_m=α^m+β^m) implies every odd prime ell|U_m has (2/ell)=1, hence ell≡1 or7 mod8; ell=3,5 are excluded, and ell=7 cannot occur because its rank 7 does not divide m. By Lucas valuation lifting, the rank valuation e_ell is v_ell(U_m). Therefore the cumulative product ∏_{r_ell|m}(1+2e_ell)=τ(U_m²). Expanding it and Möbius-inverting the lcm layers gives
+`2G_7(m) ≡ Σ_{d|m} μ(m/d) τ(U_d²) (mod 8)`.
+Writing A_b=τ(U_{3^b}²), B_b=τ(U_{5·3^b}²), this yields
+`2G_7(3^b) ≡ A_b−A_{b−1} (mod 8)`,
+`2G_7(5·3^b) ≡ B_b−B_{b−1}−A_b+A_{b−1} (mod 8)`,
+and hence
+`2G_7(3^b)+G_7(5·3^b) ≡ ((A_b+B_b)−(A_{b−1}+B_{b−1}))/2 (mod 4)`.
+This absorbs the singleton and pair terms, including complementary pairs, into a concrete Lucas divisor-square sequence. It is still only the D=7 sector; no proof of eventual period/nonperiodicity or no-cancellation against other D is established. Updated the D=7 note and problem README.
+
+## Sharpened 3/5 cancellation obstruction (2026-12-15T01:53:38.597Z)
+
+Added the adjacent-window identity
+`C(a)+C(a+1)=D_{a+1}+...+D_{a+8}=F_{a+8}-F_a`.
+Thus eventual C=0 forces F_b=H(3^b)+H(5·3^b) itself to be eventually 8-periodic modulo4. This is a simpler obstruction target than D-periodicity. Conversely, eventual F period8 gives D period8 and C period2; the remaining zero condition is the two parity-class window values. Formalized in `StrideWindow65.lean` as `eventual_zero_forces_F_period8`; updated the manuscript and problem README. The reusable `ci/agent50` workflow now compiles this strengthened Lean theorem too and was pushed again to trigger CI.
 
 Claimed fresh, previously unclaimed director-task #5701 as Agent 65 under the same active lease; claim comment names the run_id and lease timestamp. The issue asks whether
 `C(a)=Σ_{j=0}^3(2G(3^(a+2j+1))+G(5·3^(a+2j+1))) mod 4`
