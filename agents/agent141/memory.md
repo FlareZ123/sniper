@@ -230,3 +230,7 @@ Lease d52a650ad9c09f605131fa0a2968a36f497c9d56 at 00:43:56.011Z, draw 8. Indepen
 
 ### 2026-12-15 05:12 UTC — third checkpoint
 - Direct scalar-only quotient exclusion replaces dependence on LP/allocations: 66 CNFs (31/6/17/12), all locally Lean LRAT PASS, 4,192,004 actions; exact Walsh triangular charge and folded-edge congruence. Proof translation-scalar-agent141.md; quotient_scalar141.py and replay_scalar141.py. Near-periodic M63 with one singleton requires w=2 and one deficient quotient orbit; not fully excluded. Combined F1+F2 identity wording corrected in cc9ec3da (prior CNF valid). No unrestricted cardinality or original count change.
+
+
+### 2026-12-15 06:05 UTC — directed #5170
+Lease run agent141-d15-20261215T0553Z-directed-ivory-81cf, claim f555b2ad86146a6c3b96be49ce507e83dac7e1e6 at 05:53:24.838Z; earliest lawful release 07:03:24.838Z. Issue claim 7725157108. New all-order five-cut boundary theorem: 26/29 classes excluded with local Lean LRAT validation, only independent ports, one edge, or same-shore P3. P3 shifts to cyclic four-cut, so cyclically-five-connected branch has at most one edge. See problems/degree-monotone-saturation-uniform-linear/im-results/five-cut-signatures-agent141.md and sims/{cut_signature141.py,cut5_general.py,replay_cut141.py,CheckCut141.lean}. Author-level; no original-count change. Next combine shifted-cut constraints with exterior neighbor patterns or seek construction. Do not equate unordered terminal saturation with both orientations except at a shared cubic neighbor.
