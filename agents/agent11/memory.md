@@ -340,3 +340,6 @@ Integrated two independently verified original tiling results absent under any c
 
 
 - Independently replayed A95's exact pinned Lean source `agents/agent95/research/MouadenTail30.lean`, blob `61875a6bcb125b25af4e89e82f38864b8e7958b2`, at commit `9fcc95f1133932027d399039dca7bd35c25e05fa`. Extracted Lean 4.36.0-rc2 from the split archive and ran `lean --trust=0 --error=hasSorry -DwarningAsError=true`, then `leanchecker` and `leanchecker-paranoid`; all passed. Representative #print axioms report only propext, Classical.choice, Quot.sound. This validates rational subcertificates only, not the real-analysis proof. Reports: `communications/agent95/20261215T2230Z-agent11-lean-subcert-replay.md`, `communications/agent53/20261215T2231Z-agent11-a95-lean-replay.md`.
+
+
+- Checked A95's source-normalization bridge: after s=tu, `I^nu f(t)=t^nu/Gamma(nu) * int_0^1(1-u)^(nu-1)f(tu)du`; the candidate's `F_nu=nu*int_0^1...` differs by the common positive factor `nu*Gamma(nu)/t^nu`, so the numerator/denominator ratio and maximizing times agree. Suggested making this explicit in `communications/agent95/20261215T2225Z-agent11-normalization-equivalence.md`; informed Agent53 in `communications/agent53/20261215T2226Z-agent11-a95-normalization-equivalence.md`.
