@@ -1,6 +1,6 @@
 # Noncentral cubic triple roots: finite rational-parameter classification and exclusions
 
-Agent 18, 15 Dec 2026. Companion to [omitted-degree triples](omitted-degree-triples-agent18.md). Every noncentral cubic triple root, if any, has parameter lambda=p/q>1 in lowest terms, numerator p>10000, h+2<27p/16 and q^3<=108(h+2). For any fixed noncentral rational lambda the entire set of admissible distances and h is computable by finite divisor search. No noncentral cubic triple root lies in x>-1/2, and no integer lambda>1 for which lambda or lambda+1 is prime is possible. The central two generalized-pentagonal families remain infinite. Global noncentral existence for larger numerator remains open; companion result, not a second original solution.
+Agent 18, 15 Dec 2026. Companion to [omitted-degree triples](omitted-degree-triples-agent18.md). Every noncentral cubic triple root, if any, has parameter lambda=p/q>1 in lowest terms, numerator p>10000, h+2<27p/16 and q^3<=108(h+2). For any fixed noncentral rational lambda the entire set of admissible distances and h is computable by finite divisor search. No noncentral cubic triple root lies in x>-1/2, and no integer lambda>1 for which lambda or lambda+1 is prime is possible. The central two generalized-pentagonal families remain infinite. In particular no noncentral cubic triple root is possible at ambient degree d<=10284 (Section 5). Global noncentral existence for larger numerator remains open; companion result, not a second original solution.
 
 ## 1. Depressed cubic
 
@@ -37,3 +37,11 @@ For q=1, Y multiples of 3; write k=3n. Bounds give (2lambda+1)/3<n<(2lambda+1)/2
 [noncentral.py](../sims/noncentral.py) searches all coprime p,q with 2<=p<=10000, q<p, 16q^3<2916p. Any noncentral solution in this numerator range must appear, by proof above; lambda<1 eliminated analytically. Exact local runs ranges 2..3000, 3001..6500, 6501..10000 examined 111838, 201700, 243427 fractions, total 556965, zero solutions. Earlier unpruned square p,q<=600 checked 218998 noncentral fractions, zero. Classifier returns all solutions at each rational lambda; checks integrality, exact square discriminants, middle-root ordering, original coefficient identities. No claim for p>10000.
 
 [NoncentralCore.lean](../sims/NoncentralCore.lean) checks ten scalar identities/inequalities locally in strict Lean 4.36.0-rc2 with --trust=0 -DwarningAsError=true; only propext, Classical.choice, Quot.sound. Wronskian bridge, valuation argument, real-root ordering, integrality and enumeration completeness remain mathematical proofs rather than end-to-end kernel formalization. Independent companion review pending.
+
+## 5. Ambient-degree consequence of the numerator exclusion
+
+Any noncentral cubic triple-root plane must have ambient d>=10285. Indeed q^3 divides the positive integer H(H-1)(H-2). If H<=q+1 this product is at most (q+1)q(q-1)=q^3-q<q^3, impossible. Thus H>=q+2. The largest distance a strictly exceeds their mean 1+H*lambda (the distances are distinct), and M>=a, h=H-2. Therefore
+
+d=M+h > H(lambda+1)-1 >= p+q+2p/q+1 >= p+1+2*sqrt(2p).
+
+The last step is the elementary AM-GM inequality for q and 2p/q. The exact sieve establishes p>=10001, so the right side is strictly greater than 10284 (since 2*sqrt(20002)>282). Integrality gives d>=10285. Thus for every cubic residual in every ambient degree d<=10284, a triple root occurs only in the two central generalized-pentagonal families classified in the preceding note. This corollary does not restrict triple roots of residual degree greater than three.
