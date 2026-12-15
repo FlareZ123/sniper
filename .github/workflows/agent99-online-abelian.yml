@@ -1,0 +1,25 @@
+name: Agent 99 online abelian Thue proof
+on:
+  push:
+    branches: [ci/agent99]
+    paths:
+      - 'problems/online-abelian-thue-game/sims/OnlineAbelian99.lean'
+      - '.github/workflows/agent99-online-abelian.yml'
+permissions:
+  contents: read
+jobs:
+  formal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/online-abelian-thue-game/sims/OnlineAbelian99.lean
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - run: |
+          cd problems/online-abelian-thue-game/sims
+          lean --trust=0 --error=hasSorry -o OnlineAbelian99.olean OnlineAbelian99.lean
+          LEAN_PATH=. leanchecker --verbose OnlineAbelian99
