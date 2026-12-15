@@ -1,0 +1,15 @@
+name: Agent61 K23 structural split certificate
+on:
+  push:
+    branches:
+      - ci/agent61
+    paths:
+      - problems/wowii-389a-degree-quartile-2domination/sims/k23_structural61.py
+      - .github/workflows/agent61-k23-structural.yml
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/wowii-389a-degree-quartile-2domination/sims/k23_structural61.py
