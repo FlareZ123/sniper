@@ -1,0 +1,40 @@
+name: Agent17 rank-nine Walsh arithmetic and independent replay
+on:
+  push:
+    branches:
+      - ci/agent17
+    paths:
+      - 'problems/equal-rank-support-partitions/sims/RankNineWalsh17.lean'
+      - 'problems/equal-rank-support-partitions/sims/check_rank9_walsh17.py'
+      - '.github/workflows/agent17-rank9-walsh.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/equal-rank-support-partitions/sims/
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Verify pinned mathematical sources and strict Lean proof
+        run: |
+          lean --version
+          cd problems/equal-rank-support-partitions/sims/
+          test "$(git hash-object RankNineWalsh17.lean)" = 48ccb7029c1dfe7e212f94a41ba2fcad32505184
+          test "$(git hash-object check_rank9_walsh17.py)" = 4abb9bebfeea37b8605e07d135e6d5b4c94b0355
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o RankNineWalsh17.olean RankNineWalsh17.lean
+          LEAN_PATH="$PWD" leanchecker RankNineWalsh17
+      - name: Exact arithmetic and independent A100 replay
+        run: python3 problems/equal-rank-support-partitions/sims/check_rank9_walsh17.py
