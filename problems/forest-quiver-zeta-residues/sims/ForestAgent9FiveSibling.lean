@@ -15,5 +15,5 @@ theorem five_sibling_mass_high_A (A c : Int)
     (hA : 363 < A)
     (hc : 0 < c)
     (h : c + 5 * A = 726)
-    (hblock : 121 <= c + 2 * A) : False := by
+    (_hblock : 121 <= c + 2 * A) : False := by
   omega
