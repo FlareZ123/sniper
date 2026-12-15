@@ -116,6 +116,7 @@ def search(r):
             print("COUNTEREXAMPLE", r, "columns=", columns, "rows=", selected)
             return False
 
+    assert checked > 0, f"no viable candidate column sets reached for rank {r}"
     print("NO COUNTEREXAMPLE", r, "candidate column sets checked=", checked)
     return True
 
