@@ -1,0 +1,68 @@
+name: Agent36 adaptive parity averaging and K14 replay
+on:
+  push:
+    branches: [ci/agent36]
+    paths:
+      - 'problems/bence-muk-matching-lp-q62/sims/parity/**'
+      - '.github/workflows/agent36-parity.yml'
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/bence-muk-matching-lp-q62/sims/parity
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Exact census and unrestricted rank-seven certificate
+        working-directory: problems/bence-muk-matching-lp-q62/sims/parity
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '2'
+        run: |
+          set -euxo pipefail
+          g++ -O3 -std=c++17 -fopenmp -mbmi2 parity_couple36.cpp -o parity_couple36
+          python parity_counts36.py
+          python -u parity_lp36.py 7 --dir cert7 --rounds 8 --initial 2 --tries 32 --limit 240
+          python parity_lp36.py 7 --dir cert7 --verify
+          python -c "import json; assert json.load(open('cert7/best.json'))['gap']==0"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent36-parity-r7
+          path: |
+            problems/bence-muk-matching-lp-q62/sims/parity/cert7/best.json
+            problems/bence-muk-matching-lp-q62/sims/parity/cert7/best-lam.npy
+            problems/bence-muk-matching-lp-q62/sims/parity/cert7/seed*.bin
+          if-no-files-found: error
+  prefix14:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/bence-muk-matching-lp-q62/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Generate and verify K14 dual
+        working-directory: problems/bence-muk-matching-lp-q62/sims
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '3'
+        run: |
+          set -euxo pipefail
+          g++ -O3 -std=c++17 -fopenmp prefix_sep36.cpp -o prefix_sep36
+          python -u prefix_lp36.py 9 14 --top 32 --out cert14.json
+          python verify_prefix36.py cert14.json
+          sha256sum cert14.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent36-prefix-k14
+          path: problems/bence-muk-matching-lp-q62/sims/cert14.json
+          if-no-files-found: error
