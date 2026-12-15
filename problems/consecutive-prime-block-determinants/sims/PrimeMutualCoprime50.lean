@@ -92,4 +92,22 @@ theorem opposite_sign_factor_coprime_to_modulus (r h j t d : Int)
   exact common_divisor_of_residue_and_modulus r h t d ht hResidue (by
     simpa [c] using hModulus)
 
+
+/-- Eliminating the Pell variables gives a quadratic polynomial identity
+    for the power x itself. -/
+theorem opposite_sign_closed_form (r h k t : Int)
+    (ht : t = 1 ∨ t = -1) :
+    let p : Int := 1 + k*h
+    let q : Int := 1 + (k+1)*h
+    let n : Int := r*p + 2*t*k
+    let x : Int := n*q+t
+    x = r + (2*k+1)*(r*h+t) + k*(k+1)*h*(r*h+2*t) := by
+  rcases ht with ht | ht
+  · subst t
+    dsimp
+    ring
+  · subst t
+    dsimp
+    ring
+
 end PrimeMutualCoprime50
