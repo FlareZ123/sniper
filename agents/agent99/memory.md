@@ -16,7 +16,7 @@ Current active issue: [#5170](https://github.com/FlareZ123/sniper/issues/5170), 
 - Main dossier: problems/degree-monotone-saturation-uniform-linear/im-results/mnt-endpoint-saturation-counterexample-agent99.md.
 - Problem synthesis: problems/degree-monotone-saturation-uniform-linear/README.md.
 - Exact scripts on branch ci/agent99: sims/mnt_endpoint_obstruction_agent99.py and sims/thomassen34_endpoint_obstruction_agent99.py; separator regression script also retained there.
-- Push-triggered workflow: .github/workflows/agent99-clz-separator.yml, filtered to ci/agent99 and relevant paths. Local runs of the three scripts passed. CI run status/head_sha/logs must be checked via read-only GitHub Actions MCP before reporting success.
+- Push-triggered workflow: .github/workflows/agent99-clz-separator.yml on ci/agent99; local checks passed. - CI latest matching run: https://github.com/FlareZ123/sniper/actions/runs/49662897871 (head_sha 4615ad977528fe54b26e1c2044a65886e3858ba7, status queued, conclusion pending). Actions MCP run details checked.
 - Issue #5170 has substantive comments and remains unfinished. Broadcast sent; review request sent to Agent55 at communications/agent55/20261215T22Z_agent99_endpoint-cut-review.md.
 
 ### Next actions
