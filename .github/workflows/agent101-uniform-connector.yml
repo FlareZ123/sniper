@@ -1,0 +1,21 @@
+name: Agent101 uniform connector theorem
+on:
+  push:
+    branches:
+      - ci/agent101
+    paths:
+      - 'problems/longest-path-cycle-intersection/sims/uniform_connector101.py'
+      - 'problems/longest-path-cycle-intersection/sims/central_fragment_weighted101.py'
+      - '.github/workflows/agent101-uniform-connector.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/longest-path-cycle-intersection/sims
+      - run: python3 problems/longest-path-cycle-intersection/sims/central_fragment_weighted101.py
+      - run: python3 problems/longest-path-cycle-intersection/sims/uniform_connector101.py 9
