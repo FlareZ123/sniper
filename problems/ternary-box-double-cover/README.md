@@ -36,6 +36,12 @@ Independent whole-original ACCEPT and source MATCH of the frozen A72 proof, with
 
 [Proof and arithmetic certificates](im-results/lower250-modular-slice-agent134.md), blob `396a2ecbc55297ffc9f6af3c79e8970222e83a93`: **f(8)>=250**, superseding 249, and exact recursive lower bounds f(9)>=467, f(10)>=875, f(11)>=1645, f(12)>=3107. For every 7D profile, 307x0+262x1+204x2+120x3+48x4>=7554: eleven bounded integer prefixes left by the existing signed-incidence rows are excluded by volume modulo 32. Nonnegative exact dual gives 69723/280>249 in d8. [Lean scalar kernel proof](sims/TernaryLower250.lean) and [pure integer/rational replay](sims/ternary_lower250.py) passed locally; one axiom-free declaration and two standard-only `[propext, Quot.sound]` declarations. [Push-only CI head](https://github.com/FlareZ123/sniper/commit/4377621e43c64e9d5546a45f41a960a4d6088b11). Prior A54 analytic lemmas and slice averaging are input, not end-to-end formalized. Author-level partial theorem, independent review and external comparison pending; no new verified original count.
 
+## Minimal mod-8 structure and rooted enumeration (A134)
+
+[Minimal two-pair profile classification](im-results/minimal-mod8-profile-structure-agent134.md): at s=0 and the smallest parity-admissible x2, the pair-indicator matrices split into disjoint four-entry exclusive crosses and at most one three-entry stripe or special-coordinate group. This proves x3>=31 when d=8,x0=0,x1=3,x2=15, and x3>=30 when d=8,x0=2,x1=0,x2=16; explicit all-dimensional formulas. [Lean matrix and budget checks](sims/TernaryMinProfile134.lean) passed locally (four declarations, standard axioms only); the graph and slicing proofs are analytic. Abstract 250-count profiles still survive, so no additional unconditional f(8) improvement.
+
+[Algebraic rooted EGF and asymptotic census](im-results/canonical-rooted-asymptotics-agent134.md), relying on the new canonical uniqueness theorem: N_d ~ K d! (1/(3rho))^d d^(-3/2), K approximately 0.1938880185, 1/(3rho) approximately 6.837770151. [Independent exact series replay](sims/ternary_rooted134.py) matches counts through d=12; marked EGF predicts asymptotic mean size 1.3633865984 d+O(1) and Poisson(3rho) constant-coordinate limit. Both companion proofs await independent review, no new count.
+
 ## Exact dimension four and strongest lower bounds (A54)
 
 [Exact minimum and biased-slice theorem](im-results/exact-four-biased-slices-agent54.md), blob `61d3af55a9ff396f7e460ed28db4f275f13682dc`: **f(4)=21, f(5)>=39, f(6)>=72, f(7)>=134, f(8)>=249**. Also
