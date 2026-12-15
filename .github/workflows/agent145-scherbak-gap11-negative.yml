@@ -1,0 +1,121 @@
+name: Agent145 total gap at most eleven and negative specialization
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/negative_specialization_agent145.py'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/NegativeSpecialization145.lean'
+      - '.github/workflows/agent145-scherbak-gap11-negative.yml'
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {l: 7, m: 2, a: 2000, q: 500, engine: 'c', sha: 'b3348ce496e4323ebe6d73a419ade916f249a23ea72c1b033e88a5d6b5657846'}
+          - {l: 7, m: 3, a: 2000, q: 500, engine: 'c', sha: '557ca61e725aeb640c64aa8bb561c8b5ad77280dc963382a7d9bbf95f808395b'}
+          - {l: 5, m: 6, a: 2000, q: 500, engine: 'c', sha: '26be395caf661e536a84d2f0d4777529d708de3ad8ff73065e805f334701a45d'}
+          - {l: 6, m: 5, a: 2000, q: 500, engine: 'c', sha: '5ab22132f626e0d066bd12b61a53e4b9e8b75d69bf80f0aae9e39a9479aeba50'}
+          - {l: 4, m: 7, a: 2000, q: 500, engine: 'c', sha: '9c9cf973224060e53142fc2de46f1994a805292294bec7f79fa2b78aeefdc9f6'}
+          - {l: 7, m: 4, a: 2000, q: 500, engine: 'c', sha: '5f005910b3f4e7fc25a6c66c547ce56dd26ea9c3ceaf54d433c62f11f243ceac'}
+          - {l: 8, m: 3, a: 2000, q: 500, engine: 'c', sha: 'd80b2134b55b0b4597173b86ac7d4505f9a9d31815ee41246f89d0b8c25b3acf'}
+          - {l: 9, m: 2, a: 2000, q: 500, engine: 'c', sha: '1a0ac2fe2601f87a9ba3a5756fb69be71146ff09a53899f64a2d5f8d9f2f3ede'}
+          - {l: 1, m: 10, a: 2000, q: 500, engine: 'c', sha: '15095bbc10121277257c66be6004b1302de3d458d2e9a22a719a50eef347abfd'}
+          - {l: 8, m: 2, a: 4000, q: 1000, engine: 'split', sha: '4f2904e64a62e999e439e147f6560047b8caf307fff4390ae3a610be2c9d3a8a'}
+          - {l: 6, m: 4, a: 4000, q: 1000, engine: 'n', sha: '683e0f9feca33d2f0baa2f69f41d1f2d37f83d03f57e87e3ea8a5ed1faaa5f40'}
+          - {l: 2, m: 4, a: 1000, q: 250, engine: 'n', sha: '770f4541600be21d844416ddf26160698ff03999145f6de8e3fd164050f49905'}
+          - {l: 4, m: 2, a: 1000, q: 250, engine: 'n', sha: 'f7c905ce81d8c824b27d1099230044b3e894001fc7e3613e38a1d5813d8ad23d'}
+          - {l: 2, m: 6, a: 1000, q: 250, engine: 'n', sha: '1445912a35d8b8f737d709407fbef50aeac994dade0e97feef5bd3d28c2add41'}
+          - {l: 3, m: 6, a: 1000, q: 250, engine: 'n', sha: '262ad2dd225b8b6e31fa1948bcbf8482f3d2a163c5102a7f9a971389b5abc3e4'}
+          - {l: 6, m: 2, a: 2000, q: 500, engine: 'n', sha: 'dcba0ac05c60b802cfebf02f153c0ddf231491b3ab699a66dbdef43966e712f8'}
+          - {l: 6, m: 3, a: 2000, q: 500, engine: 'n', sha: 'bbe1412260f046280a1eca710895a75742c9b9b17ff1b80ac8296366242ee2a6'}
+          - {l: 4, m: 4, a: 2000, q: 500, engine: 'n', sha: '58292f659555ed83ae23a1fd4d010f1c03df515104a2acba3ddf9fb917867913'}
+          - {l: 5, m: 5, a: 2000, q: 500, engine: 'n', sha: 'a506081c5b00b581b64fd3b6f576ac800dc5df9633803dafc2dd818d044f10cd'}
+          - {l: 2, m: 8, a: 2000, q: 500, engine: 'n', sha: '0053e24ff02abed677f5c4898f1486df1f45fd817eeac332798d7ff4919eedb8'}
+          - {l: 4, m: 6, a: 2000, q: 500, engine: 'n', sha: '1f09ca81b5f6e3351ed84c3147d529a6408237184d3a4886c40fc813d9ad8c92'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/scherbak-truncated-binomial-degeneracy/sims/fixedgaps_clustered_agent145.py
+            problems/scherbak-truncated-binomial-degeneracy/sims/fixedgaps_ode_agent145.py
+            problems/scherbak-truncated-binomial-degeneracy/sims/fixedgaps_correlated_agent145.py
+            problems/scherbak-truncated-binomial-degeneracy/sims/fixedgaps_noncoprime_sieve_agent145.cpp
+            problems/scherbak-truncated-binomial-degeneracy/sims/fixedgaps_noncoprime_verify_agent145.cpp
+            problems/scherbak-truncated-binomial-degeneracy/sims/fixedgaps_sieve_agent145.cpp
+            problems/scherbak-truncated-binomial-degeneracy/sims/fixedgaps_verify_agent145.cpp
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy
+      - name: Exact rational analytic and all-residue checks
+        working-directory: problems/scherbak-truncated-binomial-degeneracy/sims/
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object fixedgaps_clustered_agent145.py)" = 88ffd3cab464f3eebeb4be39f920b8ef0fc13672
+          test "$(git hash-object fixedgaps_ode_agent145.py)" = deb85140b47ea4e99bfe910a5f8427c3f58f1618
+          test "$(git hash-object fixedgaps_correlated_agent145.py)" = c0324149e57cc8b2909e6a962f3e0a1ad29f3f20
+          test "$(git hash-object fixedgaps_noncoprime_sieve_agent145.cpp)" = a57b31e378d80e7978d196245bfa8c4d01c64861
+          test "$(git hash-object fixedgaps_noncoprime_verify_agent145.cpp)" = c684348419ffc41884f0b0e10172084470409f7d
+          test "$(git hash-object fixedgaps_sieve_agent145.cpp)" = e8ea37f0422c47a82cb1e76d5ea0450cfce1c661
+          test "$(git hash-object fixedgaps_verify_agent145.cpp)" = ea0eb9bef1a11ed3841e976890c6871dbebb934b
+          l=${{ matrix.l }}; m=${{ matrix.m }}; a=${{ matrix.a }}; q=${{ matrix.q }}; engine='${{ matrix.engine }}'
+          python fixedgaps_clustered_agent145.py "$l" "$m" "$a" "$q"
+          if [ "$engine" = c ]; then
+            g++ -std=c++17 -O3 -Wall -Wextra -Werror fixedgaps_sieve_agent145.cpp -o /tmp/sieve
+            g++ -std=c++17 -O3 -Wall -Wextra -Werror fixedgaps_verify_agent145.cpp -o /tmp/verify
+          else
+            g++ -std=c++17 -O3 -Wall -Wextra -Werror fixedgaps_noncoprime_sieve_agent145.cpp -o /tmp/sieve
+            g++ -std=c++17 -O3 -Wall -Wextra -Werror fixedgaps_noncoprime_verify_agent145.cpp -o /tmp/verify
+          fi
+          hi=$((a-1))
+          if [ "$engine" = split ]; then
+            /tmp/sieve "$l" "$m" 1 1 16000 > /tmp/part1.csv
+            /tmp/sieve "$l" "$m" 3 "$hi" 16000 > /tmp/part2.csv
+            /tmp/verify "$l" "$m" 1 1 < /tmp/part1.csv
+            /tmp/verify "$l" "$m" 3 "$hi" < /tmp/part2.csv
+            cat /tmp/part1.csv /tmp/part2.csv > /tmp/witness.csv
+          else
+            /tmp/sieve "$l" "$m" 1 "$hi" 16000 > /tmp/witness.csv
+            /tmp/verify "$l" "$m" 1 "$hi" < /tmp/witness.csv
+          fi
+          echo '${{ matrix.sha }}  /tmp/witness.csv' | sha256sum -c
+  negative-specialization:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/scherbak-truncated-binomial-degeneracy/sims/negative_specialization_agent145.py
+            problems/scherbak-truncated-binomial-degeneracy/sims/NegativeSpecialization145.lean
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.14.0
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact negative resultant and shifted positivity; strict Lean replay
+        working-directory: problems/scherbak-truncated-binomial-degeneracy/sims/
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object negative_specialization_agent145.py)" = 02b005730e411c71203e33d3d547eeeac8f95d3f
+          test "$(git hash-object NegativeSpecialization145.lean)" = 0798d8f310b8be3609f7b89e1169ad50cf848003
+          python negative_specialization_agent145.py | tee negative.log
+          grep -Fx 'PASS exact negative gcd and derivative checks 84' negative.log
+          grep -Fx 'PASS gap (8,2), a=2: all real d>12; degree 22, 23 positive shifted coefficients' negative.log
+          export LEAN_PATH="$PWD"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o NegativeSpecialization145.olean NegativeSpecialization145.lean | tee lean-negative.log
+          leanchecker --verbose NegativeSpecialization145
+          test "$(grep -c '^.NegativeSpecialization145\.' lean-negative.log)" = 5
+          ! grep -E 'sorryAx|ofReduceBool|admit' lean-negative.log
