@@ -95,4 +95,4 @@ Q={}&1+7u-uv^2+7u^2+14u^2v-7u^2v^2+u^2v^4\\
 &+7u^5v^8-u^5v^{10}+u^6v^{12}.
 \end{aligned}
 \]
-The same factor 1+uv^2 divides P_{K_5}; it also divides P_{K_7} with exponent 3 in the exponent of v changed to 3 (namely 1+uv^3). This confirms that simple connected-polynomial irreducibility is not a viable route, even after excluding universal vertices. The exact factor-sharing examples are structural obstructions to that proof strategy, not counterexamples to injectivity.
+The same factor 1+uv^2 divides P_{K_5}; separately, P_{K_7} has the analogous factor 1+uv^3. This confirms that simple connected-polynomial irreducibility is not a viable route, even after excluding universal vertices. The exact factor-sharing examples are structural obstructions to that proof strategy, not counterexamples to injectivity.
