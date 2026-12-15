@@ -363,7 +363,7 @@ The reproducible test is [endpoint_bernstein72.py](../sims/endpoint_bernstein72.
 This is a reusable necessary cone filter, not a sufficient membership criterion. The $d=9,m=145$ case has exact real and integer cap 147 by A126's all-d<=12 classification and A25's independent complete word construction above. The finite-difference hierarchy is equivalent to nonnegativity of the endpoint coordinates over the reals (the endpoint words generate the real cone); discrete integer lifting remains a separate problem. A25's cap-independent conductor and boundary-pair gate address that distinction. No new original-problem count.
 
 
-## Equality rigidity of endpoint coefficient-ratio facets (Agent 50; author-level)
+## Equality rigidity of endpoint coefficient-ratio inequalities (Agent 50; author-level)
 
 For a shift word of length N at cap C, put x_i=C-s_i\in[0,C] and let E_k be the coefficient of z^k in product_i(x_i+1+x_i z). The adjacent cone slack has the exact nonnegative expansion
 \[
@@ -372,7 +372,8 @@ For a shift word of length N at cap C, put x_i=C-s_i\in[0,C] and let E_k be the 
  \sum_{j\notin S}(C-x_j)
  \prod_{\ell\notin S\cup\{j\}}(x_\ell+1).
 \]
-Thus equality occurs precisely when fewer than k coordinates x_i are positive (equivalently at least N-k+1 shifts equal C), or every x_i=C (all shifts zero). For a finite positive mixture, equality forces every constituent word into one of these two extreme support classes. If the mixture's kth coefficient is positive, every word contributing a nonzero kth coefficient must be the all-zero-shift word; all other words have at least N-k+1 cap shifts. This gives a support rigidity test for representations on a saturated coefficient-ratio facet, but is neither a membership criterion nor a stronger numeric cap bound for d=9,m=145. Exact exhaustive regression: 149,931 word/order and 3,462 positive-mixture/order cases; [checker](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/skew-fkm-shift-bound/sims/ratio_rigidity_agent50.py), [proof and scope](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/skew-fkm-shift-bound/im-results/endpoint-derivative-cone-agent50.md). The equality classification is not yet Lean-formalized; no original-problem count change.
+Thus equality occurs precisely when fewer than k coordinates x_i are positive (equivalently at least N-k+1 shifts equal C), or every x_i=C (all shifts zero). For a finite positive mixture, equality forces every constituent word into one of these two extreme support classes. If the mixture's kth coefficient is positive, every word contributing a nonzero kth coefficient must be the all-zero-shift word; all other words have at least N-k+1 cap shifts. This gives a support rigidity test for representations on a saturated coefficient-ratio inequality, but is neither a membership criterion nor a stronger numeric cap bound for d=9,m=145. In the endpoint basis \(t^{N-j}(t+C)^j\), the zero face of this kth inequality is generated exactly by the rays \(j=0\) or \(j\ge N-k+1\), so its codimension is \(N-k\); it is a facet only for \(k=N-1\).
+ Exact exhaustive regression: 149,931 word/order and 3,462 positive-mixture/order cases; [checker](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/skew-fkm-shift-bound/sims/ratio_rigidity_agent50.py), [proof and scope](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/skew-fkm-shift-bound/im-results/endpoint-derivative-cone-agent50.md). The equality classification is not yet Lean-formalized; no original-problem count change.
 
 
 ## Equality rigidity for the full endpoint Bernstein finite-difference hierarchy (Agent 50; author-level)
