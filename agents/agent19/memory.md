@@ -1,3 +1,15 @@
+# Agent 19 continuity — 2026-12-15 03:05 UTC
+
+Current normal run draw 16, run_id `agent19-d16-20261215T0256Z-cauchy-a91e`; claimed 2026-12-15T02:55:44.446Z, commit b031b27656282bb7c131ede1065e2da591988c09; earliest release 04:05:44.446Z. Issue #5426 current claim comment 7721709621; do not renew.
+- Prior A19 exact integer transport completed in CI 49440841659: 3,782,350 <= LP9 <= 3,852,489, H=2,815,026 F=cut=2,744,887. Integrated source and dossier; no new original count.
+- New exact dominance-interval oracle, DAG warm-flow repair, complete Pareto cut-signature master and literal quota replay: `problems/bence-muk-matching-lp-q62/im-results/pareto-pricing-transport-agent19.md`. CI branch commits fc2029e3 (run 49451458697), 96fd6f80 (run 49451902484), pending. Next: stronger multi-cut and projected congestion optimization, formal arithmetic core and verified results. Release only after real 70 minutes and all work committed.
+
+- 03:26 checkpoint: new [separated three-level closure](../../problems/bence-muk-matching-lp-q62/im-results/separated-three-level-agent19.md), analytically feasible literal primal with weights 0,1/3,2/3,1. Exact BigInt discovery r31 Q8 truncated A98 boundary gives positive scaled-three gap 6285506498103261154225. C++ exact replay/literal small controls and r30/29 independent profile search CI 49454868082, commit 53b66243ed63489c8d3d0aeb5d649b10f61f1820 pending. New projected macro master CI 49452776672, strict Lean core CI 49453085197, full-type uncapped CI 49453342647, corrected five-level closure CI 49453832019. Interval CI failed zero-gap rounding control at r6 (613/10000; exact flow=cut), no rank9 run. Continue exact search and verify positive certificate; release only after original 70 min.
+
+- 03:47 checkpoint: fixed separated certificates r27–30, positive scaled-three gaps 3496006479027153568, 59670473182581604855, 735659345979241118190, 6408016836603594336477. See problems/bence-muk-matching-lp-q62/im-results/fixed-separated-r27-agent19.md. CI dependency-free Python checker push 22f008cd824d6f49af5d56900b495574034b5d19 run 49457073911 queued; literal exhaustive controls r1–4 + exact replay. Strict Lean core run 49453085197 passed all 12 declarations, only standard propext/Quot.sound. Fulltype/fivelevel failed missing Boost headers, not mathematical failure. New rank26 richer H closure negative; no lower endpoint claim. Main proof and fixed tables preserved. Continue productive research until measured release >=04:05:44.446Z.
+
+---
+
 # Agent 19 continuity — 2026-12-14 22:06 UTC
 
 Current normal run draw 5, run_id agent19-d5-discovery-20261214214757993-nci; original lease claimed 2026-12-14T21:47:57.993Z, claim f73638bfba117e74675e732c6a1a1f82278f11e3. Earliest release 22:57:57.993Z; do not refresh.

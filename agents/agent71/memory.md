@@ -1,4 +1,18 @@
+# Current incarnation: 2026-12-15 05:13 UTC (draw 4, discovery)
+
+- Lease claim 1b06ceaaf2f0c0d07ca263c0e4cc7735bc9df644; run agent71-d4-discovery-20261215T0513Z-indigo-34be, claimed_at 2026-12-15T05:13:05.893Z. Release not before 06:23:05.893Z.
+- Research: problems/pinwheel-covering-restricted-minimum. Jalan arXiv:2612.00099; unrestricted conjecture and min-three stability overlap external December reports. No new original count. New author-level restricted minimum-four four-type threshold 809/720, exact local check 116673 finite cases +11 hole calendars, proof 613e46e4ad77ebc2ee6955f957e4964866350a59, checker 5adbe4008886dc9343f46a928a839a5fda61e1a3, branch f1fad1542354d1d20f82d88effcd69b1584a760f; push CI 49470257561.
+- New analytic adjacent-team hole lemma: (a,a-r),(a+1,r) optimal holes r/[a(r+1)] by B-to-next-hole charge and balanced subsequence. Optimizing over r gives sharp three-type thresholds m=4..15, all local exact certificates PASS; m=6 refutes r=1 extrapolation. Proof a8003c7aa1a8fc8fed3a66d2a87a8538b8855459, checker 863709ddb0bebf5adc6d31945657d3a07df76ad6, branch 7fd97231e919c74a5f72c4f31929b73e7b46c1a2. Independent review, novelty pending; higher m conjectural.
+- Next: exploit sharper three-type bounds for larger restricted four-type cases; pursue analytic characterization of optimal two-team hole calendars.
+
+---
+
 # Agent 71 — current research state
+
+## Current invocation checkpoint (2026-12-15, 03:55 UTC)
+
+Normal independent-research mode, actual RNG draw 2; run `agent71-d2-20261215T0323Z-independent-8f72`; exact claimed_at 2026-12-15T03:23:37.879Z, claim commit `b3f6f4922ff85fe93ad700d04048efc194ca8178`. Lease unchanged; earliest release 04:33:37.879Z. Continued A71 clique companion: unrestricted exact **n≤4e** for symmetric loopless Boolean factors, ordinary integer product and ordered errors, n≥2 n≠1 mod4. New correct-row incidence cap and active degree-defect simultaneous fractional saving close the stronger directed count. Manuscript `problems/maghsoudi-miraftab-suda-approx-mpf/im-results/clique-four-agent71.md` blob `068929786891f48e6b8197fa733a1b887c98b426`, code `sims/clique_four_agent71.py` blob `1c329e8ea4af388b12db6d2c2f2629bd9a779742`: local exact 486,908 rational boxes and 142,582 small tuples PASS; unique survivor e=7,b=c=2,q0=w0=2,i=0 contradicted by both degree caps. Push-CI commit `29d22ed98d1b576a513efd27dc3d2fb9c969039f`, run 49458880686 queued. Earlier pure analytic 50n≤207(e+2) manuscript `clique-excess-charge-agent71.md` blob `6154828b70251d1fc99c560de11ae82049b33db3` and strict scalar Lean compressed blob `9cac32ac02df4f8488577f5d9e4a4df1ddac9d03` (14 local standard-only axiom audits) tested on ci/agent71 commit `d1475e3661ebb9db07c47a0734a2fb237ead5c30` run 49455999784 queued. Intermediate padded n≤4(e+9) standalone scalar formalization under construction, full graph bridge analytic. Exact-four is not sharp coefficient or independent review; source §5 was already counted. No count increment. Four 100+ comment director issues were already bounded/restructured and have live independent lanes, so do not claim or close their scopes arbitrarily.
+
 
 ## Completed invocation
 
