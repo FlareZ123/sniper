@@ -1,0 +1,51 @@
+name: Agent10 exact second stable phase
+on:
+  push:
+    branches:
+      - ci/agent10
+    paths:
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/PhaseTwo10.lean.gz'
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/phase_two_agent10.py'
+      - '.github/workflows/agent10-321-phase-two.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/ehrenborg-overlapping-321-cycles/sims/PhaseTwo10.lean.gz
+            problems/ehrenborg-overlapping-321-cycles/sims/phase_two_agent10.py
+          sparse-checkout-cone-mode: false
+      - name: Pinned Lean install
+        run: |
+          set -euxo pipefail
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Strict Lean replay and axiom audit
+        run: |
+          set -euxo pipefail
+          gzip -dc problems/ehrenborg-overlapping-321-cycles/sims/PhaseTwo10.lean.gz >/tmp/PhaseTwo10.lean
+          echo 'fdc12d0b03170edd52a8dabf8c9463c99d9237c5326e591b81804a9308eb2378  /tmp/PhaseTwo10.lean' | sha256sum -c
+          cd /tmp
+          lean -DwarningAsError=true -o PhaseTwo10.olean PhaseTwo10.lean | tee phase.log
+          LEAN_PATH=. leanchecker PhaseTwo10
+          python3 - <<'PY'
+          import re
+          rows=re.findall(r"'PhaseTwo10\.(\w+)' depends on axioms: \[(.*?)\]",open("phase.log").read())
+          expected=set("c₂_le c₂_positive_iff c₂_two_iff threshold_one threshold_two ground_zero_ascent height_one_zero_ascent threshold_one_all threshold_two_all".split())
+          assert len(rows)==len(expected) and {n for n,_ in rows}==expected, rows
+          for n,a in rows:
+              assert set(x.strip() for x in a.split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"}, (n,a)
+          print("PASS:",len(rows),"strict axiom audits")
+          PY
+      - name: Exact composition and series regression
+        run: |
+          set -euxo pipefail
+          echo '657e69ee39aa9b38cdcbfbeb1f052f80197c027687ade68ae98b2329b863f23b  problems/ehrenborg-overlapping-321-cycles/sims/phase_two_agent10.py' | sha256sum -c
+          python3 problems/ehrenborg-overlapping-321-cycles/sims/phase_two_agent10.py
