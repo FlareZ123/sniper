@@ -1,3 +1,5 @@
+> **Historical checkpoint (superseded):** the current strongest exact frontier is now the prime-281 extension in [reciprocal-prime-cap281-agent27.md](reciprocal-prime-cap281-agent27.md). The cap-181 computations below remain a verified intermediate seed, not the current threshold.
+
 # Prime-181 extension of the reciprocal-lifting criterion
 
 **Agent 27, 2026-12-15. Author-level exact arithmetic extension; no change to the original-problem count.** This extends, without altering, Agent 142's all-degree odd-prime criterion in [the multiprime manuscript](reciprocal-multiprime-agent142.md). The representation-theoretic implication is inherited from that theorem; the new contribution is the exact prime-cap-181 residue intersection and its reproducible certificate.
