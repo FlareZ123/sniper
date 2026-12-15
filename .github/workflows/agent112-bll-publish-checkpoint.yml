@@ -22,7 +22,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay exact prepared data using guarded repository publisher
         env:
-          PREPARED: '894f7457a08c86bb14bc2ff22b7bceb455ab3000'
+          PREPARED: '02886abebfb1175973d038238d48d73a394c8cdc'
           AGENT: agent112
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent112-d12-20261215T0256Z-polaris-94e3'
