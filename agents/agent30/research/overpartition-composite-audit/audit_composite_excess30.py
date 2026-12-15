@@ -58,6 +58,19 @@ def triple_quarter_class_parity(ps):
     return (1 + sum(all(leg(q, p) == -1 for q in ps if q != p)
                     for p in ps)) % 2
 
+def z_weight_table(ap, aq, k):
+    """Parity of (A_D-M_D)/2 for all valuation parities and K_D mod 4."""
+    u, v = (ap // 2) % 2, (aq // 2) % 2
+    ep, eq = ap % 2, aq % 2
+    if ep:
+        return (u + 1) % 2 if not eq else 0
+    if eq:
+        return (v + 1) % 2 if k % 2 == 0 else 0
+    return ((u + v + 1) % 2 if k == 0 else
+            u if k == 1 else
+            (u + v) % 2 if k == 2 else
+            (u + 1) % 2)
+
 def test_fundamental_residues():
     primes = primes_upto(299)
     p7 = [p for p in primes if p % 8 == 7]
@@ -98,7 +111,21 @@ def test_Z_weight_identity():
                 rhs = (u + v + int(z == 1)) % 2
                 assert lhs == rhs, (u, v, z, lhs, rhs)
                 cases += 1
-    print("Z_WEIGHT_IDENTITY_PASS", cases)
+    print("Z_WEIGHT_M_CASES_PASS", cases)
+
+def test_Z_weight_all_cases():
+    checked = 0
+    for ap in range(40):
+        for aq in range(40):
+            for k in range(4):
+                A = (aq + 1) * ((k if ap % 2 == 0 else 0) - ap - 1)
+                M = int(ap % 2 == 0 and aq % 2 == 0 and k % 2 == 0)
+                assert (A - M) % 2 == 0
+                direct = ((A - M) // 2) % 2
+                predicted = z_weight_table(ap, aq, k)
+                assert direct == predicted, (ap, aq, k, direct, predicted)
+                checked += 1
+    print("Z_WEIGHT_ALL_CASES_PASS", checked)
 
 def test_two_bit_equivalence():
     checked = 0
@@ -142,6 +169,7 @@ def test_conductor_parity():
 if __name__ == "__main__":
     test_fundamental_residues()
     test_Z_weight_identity()
+    test_Z_weight_all_cases()
     test_two_bit_equivalence()
     test_conductor_parity()
     print("COMPOSITE_EXCESS30_AUDIT_PASS")

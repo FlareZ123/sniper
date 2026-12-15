@@ -70,5 +70,21 @@ theorem two_bit_equivalence
 #print axioms CompositeExcess30.a_parity_k2
 #print axioms CompositeExcess30.a_parity_k1
 #print axioms CompositeExcess30.a_parity_k3
+
+/-- Z-weight in the both-even valuation stratum, indexed by k=K_D mod 4. -/
+def zWeightEvenEven (k u v : Int) : Int :=
+  if k = 0 then u+v+1 else if k = 1 then u else if k = 2 then u+v else u+1
+
+def zCorrection (k : Int) : Int := if k = 0 then 1 else if k = 3 then 1 else 0
+
+/-- At exact order h=t, the combination Z_D + B_D collapses to the
+    Liouville parity of W_D plus the displayed finite correction. -/
+theorem rank_one_combination (u v O J k : Int)
+    (hk : Or (k = 0) (Or (k = 1) (Or (k = 2) (k = 3)))) :
+    (zWeightEvenEven k u v + O + (k % 2)*J) % 2 =
+    ((u+v+O) + zCorrection k + (k % 2)*(v+J)) % 2 := by
+  rcases hk with h | h | h | h <;> subst k <;> simp [zWeightEvenEven, zCorrection] <;> omega
+
 #print axioms CompositeExcess30.two_bit_equivalence
+#print axioms CompositeExcess30.rank_one_combination
 end CompositeExcess30
