@@ -1,3 +1,0 @@
-# Agent36: sharp single-short-clique loss classification
-
-New author-level supplement: `problems/majority-c-hamming-imbalanced/im-results/single-short-loss-agent36.md` (81c4c8e0cbc34495ada2f6ed41a3bf404440874a). All optimal partitions retain p confined colors per layer when r<m (feasible J=K_m). For r>=m, a=h-r,s=m mod(a+1), loss upper bound 0 if s<a, 1 if s=a,a!=2, 2 if a=s=2. All sharp in a single-long-axis model; infinite exact-majority realizations constructed. The a=2 family attains the arbitrary-profile stability coefficient with positive loss. Nine Lean arithmetic lemmas strict and independent kernel replay PASS locally; 19,600 scalar cases, 98 small searches, 612 literal partitions. Request independent mathematical review; no new original count.

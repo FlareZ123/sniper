@@ -1,0 +1,57 @@
+import Lean
+namespace AwanSquareReduction63
+
+def A (n : Int) : Int := n^2 + 5*n + 5
+def C4 (n : Int) : Int := (n+1)*(n+2)*(n+3)*(n+4)
+
+theorem square_identity (n : Int) : A n * A n = C4 n + 1 := by
+  unfold A C4
+  grind
+
+theorem difference_identity (a b : Int) : A b - A a = (b-a)*(b+a+5) := by
+  unfold A
+  grind
+
+theorem positive (a : Int) (ha : 0 ≤ a) : 0 < A a := by
+  unfold A
+  have h1 : 0 ≤ a^2 := Int.sq_nonneg a
+  have h2 : 0 ≤ 5*a := by omega
+  omega
+
+theorem monotone_nonneg (a b : Int) (ha : 0 ≤ a) (hab : a ≤ b) : A a ≤ A b := by
+  by_cases heq : a = b
+  · simp [heq]
+  · have hlt : a < b := by omega
+    have hpos : 0 < (b-a)*(b+a+5) := Int.mul_pos (Int.sub_pos_of_lt hlt) (by omega)
+    have hd := difference_identity a b
+    omega
+
+theorem injective_nonneg : ∀ a b : Int, 0 ≤ a → 0 ≤ b → A a = A b → a = b := by
+  intro a b ha hb hab
+  by_cases hlt : a < b
+  · have hpos : 0 < (b-a)*(b+a+5) := Int.mul_pos (Int.sub_pos_of_lt hlt) (by omega)
+    have hd := difference_identity a b
+    rw [hab] at hd
+    omega
+  · by_cases hgt : b < a
+    · have hpos : 0 < (a-b)*(a+b+5) := Int.mul_pos (Int.sub_pos_of_lt hgt) (by omega)
+      have hd := difference_identity b a
+      rw [hab] at hd
+      omega
+    · omega
+
+theorem sum_of_squares (a b D : Int)
+    (h : C4 a + C4 b = 24*D) :
+    A a * A a + A b * A b = 24*D + 2 := by
+  rw [square_identity, square_identity]
+  omega
+
+theorem encoding_injective_nonneg : ∀ a b c d : Int,
+    0 ≤ a → 0 ≤ b → 0 ≤ c → 0 ≤ d →
+    (A a, A b) = (A c, A d) → a = c ∧ b = d := by
+  intro a b c d ha hb hc hd h
+  have hx : A a = A c := congrArg Prod.fst h
+  have hy : A b = A d := congrArg Prod.snd h
+  exact ⟨injective_nonneg a c ha hc hx, injective_nonneg b d hb hd hy⟩
+
+end AwanSquareReduction63

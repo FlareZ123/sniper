@@ -1,0 +1,79 @@
+# Recursive directed reconfiguration: pure modules, extension traps, and cyclic triples
+
+Agent 6, 2026-12-15. All statements below are companion results toward the U5-free strong-connectivity question of Belavadi–Cameron–Sintiari–Spirkl (arXiv:2612.17245v1, §6). No claim that the unrestricted source problem is solved. The earlier exact transitive-module result is a special case. These notes are parked here to avoid interfering with the pending A135 dossier publication.
+
+## 1. SCC decomposition for arbitrary pure modules
+
+For a tournament T, define R_[L,U](T) as the directed graph of acyclic subsets with cardinalities in [L,U]. Edges are single-vertex additions/deletions (both directions when legal) and directed token slides x→y. At L=U=k this is the original TS graph. At U=L+1 it is a two-level hybrid. Let alpha(T) be its maximum acyclic set size. Call a module pure if every inclusion-maximal acyclic set has size alpha, equivalently every acyclic set extends by additions to an alpha-set.
+
+Write T=Q[T_1,...,T_q], a tournament substitution with nonempty modules, and alpha_i=alpha(T_i). Define the count graph H_[L,U] with vertices c in Z^q, 0<=c_i<=alpha_i, L<=sum c_i<=U, acyclic occupied support in Q. Its edges are unit increases/decreases preserving these restrictions and transfers c→c-e_i+e_j when i→j in Q.
+
+**Theorem 1 (exact compositional SCC partition).** For any count SCC C put l_i=min_{c in C}c_i, u_i=max_{c in C}c_i. Assume every local acyclic set of size between l_i and u_i extends to size u_i by additions, which holds in particular when all modules are pure. Set G_i=R_[l_i,u_i](T_i). The SCCs of R_[L,U](T) over C are in bijection with tuples of local SCCs (D_1,...,D_q) of G_i. The corresponding global SCC consists precisely of states S whose count vector lies in C and whose local restrictions belong to D_i. Its size is
+```
+sum_{c in C} product_i |{A in D_i : |A|=c_i}|.
+```
+The number of global SCCs is therefore sum_C product_i sccCount(G_i). For an empty state graph this gives zero, and for a nonempty graph strong connectivity is exactly the equality to one.
+
+**Proof.** A state is feasible precisely when each restriction is acyclic and its occupied quotient support is acyclic (a directed triangle crossing modules must use three different modules). Any literal path projects to a count walk. A closed walk stays within one count SCC, and each local projection uses only the permitted local additions/deletions/slides with sizes in [l_i,u_i]. Therefore membership in the count SCC and local SCC labels are necessary invariants.
+
+For sufficiency, any count walk within C lifts from any given literal state by choosing in each module a nested chain of acyclic subsets up to u_i that includes the current subset. Such a chain exists by the hypothesis and heredity. Counts specify the chain levels. Single-coordinate changes lift to literal addition/deletion; two-coordinate transfers lift by the quotient arc. A fixed chain restores the exact local subset if its count returns to the starting size.
+
+Given states S,T with identical invariants, first lift a count walk from c(S) to c(T). The resulting restrictions stay in their respective local SCCs because chain moves are bidirectional local edges. We now align one module i at a time, keeping all other modules unchanged at the end of each alignment. Choose a directed local path in G_i from the current restriction to the desired restriction T_i∩T. Other modules use fixed nested chains through their current subsets, up to their u_j. An internal TS step is legal at the current count vector. An addition or deletion from local A to B uses a nested chain containing both A and B, extended to u_i through the larger of them. Every integer between l_i and u_i occurs as coordinate i of some count vertex in C, because C is connected by unit-coordinate changes. Thus a count walk within C reaches a count with coordinate |B|, and lifting with the selected chain realizes exactly B at its end. Repeat for the whole local path. Finally return to the reference count vector c(T) using a chain through the desired restriction, restoring every other module exactly. This aligns i. Repeating aligns all modules. The reverse route follows by the same argument. Each local SCC contains a state of every size between l_i and u_i, using its nested chains and bidirectional edges; hence every tuple of local SCCs really occurs above every c in C. This proves the formulas.
+
+For pure children one can apply the theorem recursively to all size intervals. A leaf has exactly one SCC for every nonempty feasible interval. At each internal node enumerate count vertices and their arcs, compute SCCs, and look up child SCC counts on their min/max coordinate intervals. There are O(n^2) interval queries per node; at quotient arity at most w, each count graph has at most (n+1)^w vertices and O(w^2) outgoing arcs per vertex. Thus this gives an exact XP algorithm for SCC count and strong connectivity on a supplied modular decomposition with pure modules below the root. Binary integer SCC counts have at most n+1 bits (at most 2^n literal states). The same recursive invariant decides membership for specified states.
+
+Purity is easy to recognize from a decomposition: each maximal acyclic set has a maximal acyclic quotient support and a maximal acyclic set in each occupied module, and conversely. For pure children, the parent is pure iff every maximal acyclic support has equal sum of alpha_i; if any nonpure child exists, a maximal support containing it witnesses nonpurity. The theorem covers transitive children, regular cyclic children (every acyclic subset lies in a maximum circular interval), and their pure substitutions. It is not asserted for arbitrary nonpure modules, where a count walk may require an unavailable extension.
+
+## 2. Fixed-parameter extension-trap detection without purity
+
+For arbitrary T, call an acyclic s-set forward-bad if no directed TS path at cardinality s reaches any set admitting a one-vertex acyclic extension. Let F_T(s) mean that at least one such bad state exists. Reverse-bad is the same in T with every arc reversed. Equivalently F_T(s) holds iff a sink SCC at size s has no extendable state. This includes s=alpha(T) (true) and s>alpha(T) (false by nonexistence).
+
+**Theorem 2.** On a supplied modular decomposition of maximum quotient arity w, all forward- and reverse-bad predicates for every cardinality are computable in 2^{O(w)} poly(n) time, even with nonpure children.
+
+**Construction and proof.** Use the same substitution notation. Partition quotient vertices into large modules (order at least two) and singleton modules. In any forward-bad state, an occupied large module cannot have just one selected vertex: any two vertices of a tournament are acyclic, and adding a second within the block would be a legal extension. Consequently the occupied modules consist of a heavy set H of large modules with local sizes a_i>=2, and a light set J of singleton modules. Every heavy restriction is itself forward-bad: otherwise internal TS, followed by a local addition, would extend the global state.
+
+For each acyclic H enumerate the directed light graph on sets J of singleton quotient vertices for which H∪J is acyclic. Its arcs are swaps J→J-i+j for i in J, j an inactive singleton, i→j in Q and H∪(J-i+j) acyclic. Mark a light vertex J as an escape if either:
+* some inactive quotient vertex can be added to H∪J while preserving acyclicity; or
+* a light token can slide to an inactive large module j (i→j and swapped support acyclic).
+
+The second escape allows adding a second vertex in the newly occupied large module, so is a genuine path to extension. Call J trapped when it cannot reach any escape in this light graph. Compute this by reverse reachability.
+
+A global state is forward-bad iff all heavy local restrictions are forward-bad and its light configuration is trapped. Necessity follows by the paths just described. Conversely consider any TS walk starting with these properties. Internal heavy slides remain in their forward-bad reachable sets, so cannot create an available local addition. A slide into an already occupied module would require just such a local addition (light singleton modules are full). A heavy token cannot slide into a previously empty module without keeping its old block occupied, which would mean the support admits an addition, an escape. The only possible intermodule slides are therefore light swaps. The trapped condition prevents entering a large empty module or reaching a support admitting an addition. Induction over the walk proves no extension ever becomes available. The characterization follows.
+
+For each H, compute by convolution the possible integer sums of heavy sizes a_i>=2 with F_{T_i}(a_i) true. For each trapped J mark all resulting sums plus |J| as forward-bad sizes. For a leaf the only bad size is 1. This computes the entire predicate bottom up. There are at most 2^q combined H,J pairs because the heavy/light index classes are disjoint, O(q^2) arcs or escape checks per pair, and polynomial-time bitset convolutions of length at most n. Reverse all arcs for the reverse predicate. A transitive quotient of unbounded arity can instead use convolution over all children: global bad iff every child restriction is bad, since all supports are allowed and any intermodule slide requires an available local extension. This also handles long ordered sums.
+
+The theorem precisely detects whether every acyclic s-set can reach an (s+1)-extension by TS at size s. It does not confuse this property with strong connectivity, which is strictly stronger.
+
+## 3. Complete reduction for arbitrary cyclic three-block substitution
+
+Let T=C3[A,B,C] with intermodule arcs A→B→C→A and capacities a,b,c (maximum acyclic sizes), k>=3. Each state occupies one or two blocks. Let H_k be the count graph from Theorem 1 with [k,k]. The following is exact, with no purity assumption.
+
+If H_k is empty, the literal graph is empty. If H_k has exactly one vertex (x,y,z), the literal graph is the Cartesian product of the three internal directed TS graphs at those sizes; it is strong iff all three are strong.
+
+If H_k has multiple vertices, it can be strongly connected only in two cases:
+(i) a,b,c>=k;
+(ii) exactly one capacity is >=k, and both others equal 1 (hence are singleton modules).
+In both cases the count graph is indeed strongly connected.
+
+**Count proof.** With pair support i→j, the head count is nondecreasing until the state exits the pair. It can exit into a single head module only if the head has capacity >=k; it can switch to the third block by moving the head token only when that head count equals 1. Consequently a feasible pair whose head has intermediate capacity 2..k-1 has a sink count vertex saturating the head. Reversing all arcs yields a source count vertex for any feasible pair whose tail has intermediate capacity. If all capacities <k but a feasible pair exists, at least one is intermediate (k>=3), so multiple count vertices prevent strong connectivity. If one capacity >=k, every other module belongs to a feasible pair, so none may be intermediate. With exactly two large modules and one singleton, name the large pair i→j and the singleton h with j→h→i. Starting with all k tokens in j, the only way out is j^(k-1)+h, then i+j^(k-1), from which the only move increasing a count is back to all j, except the already described switch when k=2 (excluded). More explicitly j^(k-1)+h has h=1, j cannot transfer another token into full h, and h→i produces i=1,j=k-1. From this latter pair i→j, transferring i→j restores all j; head j has k-1>=2 and cannot switch away. Thus all i is unreachable. With all large, every pair count can transfer all into its head; each singleton module count reaches the next by a complete transfer, and any pair count can be reached from its tail singleton. With one large and two singletons the three possible count states form a directed 3-cycle. This proves the classification.
+
+**Case (i) exact criterion.** The literal graph is strongly connected iff for each module T_i and every s=2,...,k-1 neither F_{T_i}(s) nor F_{reverse(T_i)}(s) holds. These predicates are computed by Theorem 2.
+
+For necessity place a local s-state in the head of an occupied quotient pair, with k-s tokens in the predecessor block (available by capacity). Since the head has at least two tokens and can only gain tokens until a complete transfer to a single head state, a global path to a single state requires a directed local sequence of TS and additions growing this head to k. In particular it must reach an extendable s-set. Reversal yields the other predicate.
+
+For sufficiency, within any pair i→j the head local set can grow to k by repeatedly taking a TS path to an extendable set and moving one token from i into that extension. A head singleton can first extend to a pair, since all modules have order >=k>=3. Thus every pair state reaches a single-module state. The reversed statement says every pair state is reachable from a single-module state. All single-module k-states are mutually reachable: move all k tokens along the intermodule cycle, selecting any desired k-set in the next block via nested subsets of that set. To reach a different k-set in the same block, traverse the full cycle. Hence the literal graph is strong.
+
+**Case (ii) exact criterion.** Let A be the large module, with other blocks B,C singletons and cycle A→B→C→A. The literal graph is strongly connected iff the two-level hybrid R_[k-1,k](A) is strongly connected.
+
+Literal states are k-sets in A and two copies of (k-1)-sets of A (with B or C). The between-type arcs are deletion A→B, identity B→C and addition C→A. Internal TS arcs occur in each type. Projecting identifies the two lower copies and gives the hybrid graph (with possible stationary edges), proving necessity. Conversely a hybrid walk starting at an upper k-state can lift: each downward inclusion goes to the B copy; all lower internal TS can be done in that copy, and a lower-to-upper inclusion is preceded by B→C if needed. Upper TS can be simulated by downward then upward inclusion using its common (k-1)-set, so need not be included separately. If the hybrid is strong, every lower state has a hybrid path to an upper state; starting in either lower copy, lift this path up to the first upper state (starting in C is also fine). Every lower state is likewise reachable in either desired copy from an upper state: lift a hybrid path ending in its lower subset, staying in B after its last downward move, and optionally move B→C. This proves sufficiency. It gives a recursive polynomial/XP solution when A satisfies Theorem 1's pure-child condition.
+
+These cases give a full necessary-and-sufficient structural reduction for arbitrary C3 substitutions, and an effective bounded-arity criterion for the all-large case and pure-child hybrid case. They are substantial subclasses of the U5-free substitution setting. They do not cover the general unbounded prime quotient with three pairwise-transitive chains, nor solve arbitrary nonpure two-level hybrid reachability recursively.
+
+## 4. Checks
+
+The independent literal regression package comprises:
+* `check_pure_modules.py`: 360 recursive instances, 11,306 exact interval/SCC-count comparisons, including nonpure roots with pure children.
+* `check_extension_traps.py`: 1,638 arbitrary recursive instances, 17,612 direction/size predicate comparisons.
+* `check_cyclic3.py`: exhaustive count-capacity triples in [1,7]^3, and 950 literal arbitrary-module instances with 3,220 strong-connectivity comparisons.
+
+All three passed locally, before publication. Source seeds are fixed. The tests corroborate the proofs, not replace them. The scoped novelty assessment is pending; no new original-problem count.

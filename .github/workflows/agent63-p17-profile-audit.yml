@@ -1,0 +1,42 @@
+name: Agent63 p17 profile and carry-certificate audit
+on:
+  push:
+    branches:
+      - 'ci/agent63'
+    paths:
+      - '.github/workflows/agent63-p17-profile-audit.yml'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/P17LiftCertificate72.lean'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/P17SupportAudit63.lean'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/audit_p17_agent63.py'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/search_p17_admissible_profile_agent63.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Independent exact support, pattern, carry, and orbit audit
+        run: python3 problems/sun-rank-two-lifted-zero-sums/sims/audit_p17_agent63.py
+      - name: Search and certify admissible p17 profile
+        run: python3 problems/sun-rank-two-lifted-zero-sums/sims/search_p17_admissible_profile_agent63.py
+      - name: Strict Lean kernel check
+        run: |
+          sims=problems/sun-rank-two-lifted-zero-sums/sims
+          export LEAN_PATH="$PWD/$sims"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$sims/ShortBadLiftModel.olean" "$sims/ShortBadLiftModel.lean"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$sims/P17LiftCertificate72.olean" "$sims/P17LiftCertificate72.lean" | tee "$RUNNER_TEMP/p17-lean.log"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true "$sims/P17SupportAudit63.lean" | tee -a "$RUNNER_TEMP/p17-lean.log"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$sims/P17AdmissibleProfile63Generated.olean" "$sims/P17AdmissibleProfile63Generated.lean" | tee -a "$RUNNER_TEMP/p17-lean.log"
+          ! grep -E 'sorryAx|unsafe' "$RUNNER_TEMP/p17-lean.log"

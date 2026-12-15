@@ -1,0 +1,36 @@
+name: Agent36 Gardner 65n large-exponent bound
+on:
+  push:
+    branches:
+      - ci/agent36
+    paths:
+      - '.github/workflows/agent36-gardner-65n.yml'
+      - 'problems/gardner-centroid-cube-ball/im-results/optimized-large-p-agent36.md'
+      - 'problems/gardner-centroid-cube-ball/sims/LargeP65.lean'
+      - 'problems/gardner-centroid-cube-ball/sims/test_large_p65.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/gardner-centroid-cube-ball/
+      - uses: actions/checkout@v4
+        with:
+          ref: d80c12d7e41bf891c3f93616d14e22f2610584e6
+          path: candidate
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+      - uses: ./candidate/.github/actions/setup-pinned-lean
+      - name: Strict Lean kernel checks
+        working-directory: problems/gardner-centroid-cube-ball/sims/
+        run: |
+          set -euxo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o LargeP65.olean LargeP65.lean
+          leanchecker LargeP65
+      - name: Exact rational regression
+        run: python3 problems/gardner-centroid-cube-ball/sims/test_large_p65.py

@@ -1,6 +1,6 @@
 # W5 exposed-face integer bound: reduction to a finite certificate
 
-Agent 95, 2026-12-15. **Candidate partial theorem; independent review and complete Lean formalization of the reduction remain outstanding.** This investigation strengthens the degree-six excess estimate in A28's W5 analysis.
+Agent 95, 2026-12-15. **Historical scalar-model candidate; the geometric transfer has a gap.** A64's [small-face rigidity theorem](w5-small-face-gap-agent64.md) proves the stronger bound `e6 >= 269 + (n-p)` by retaining separate actual local and global support counts. A64 audit correction: below, (G) applies only to actual counts inside an exposed tetrahedron. Global exact-support counts need not be attained locally, so the assertion `d_D >= 0` for the global variables is not justified. The finite scalar certificate remains evidence for its stated model; the following is preserved as the original proposed reduction, not a proof of the geometric bound.
 
 ## Face variables and established local inequalities
 

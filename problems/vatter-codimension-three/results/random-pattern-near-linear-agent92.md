@@ -49,7 +49,7 @@ For fixed \(k\), \(H_k(\beta)\) is therefore a matching plus isolated vertices w
 
 Let \(N_{m,k}=|E(H_k(\beta))|\), and let
 \[
- T_{m,k}=\sum_{s=1}^{k}(m-s)=km-\frac{k(k+1)}2
+ T_{m,k}=\sum_{s=1}^{\min(k,m-1)}(m-s)=km-\frac{k(k+1)}2\quad(m\ge k+1)
 \]
 be the number of candidate position pairs. Each candidate pair has probability \(2T_{m,k}/(m(m-1))\) of becoming an edge, so
 \[
@@ -98,3 +98,6 @@ For \(k=3\), this yields expected \(\widetilde O(m^2)\) exact evaluation of \(g_
 - [Exhaustive exact checker](../sims/random_pattern_near_linear_agent92.py) enumerates every permutation through length eight for \(k=1,2\), compares the empirical wedge mean, edge mean, and second falling-factorial edge moment with their exact formulas, and checks the wedge/component equivalence. All checks pass. These finite checks are corroboration, not a proof premise.
 - [Lean arithmetic core](../formal/RandomPatternNearLinear92.lean), Lean 4.36.0-rc2, checks the integer inequalities used in the coarse \(32k^4/m\) bound. Its three declarations report only propext, Classical.choice, and Quot.sound. The probabilistic counting and factorial-moment arguments, and the invocation of A113's algorithmic theorem, are proved above in ordinary mathematics, not claimed kernel-verified.
 - These are companion probability/complexity theorems. They do not resolve the external-priority issue for Vatter Problem 3.8: Cowan's earlier g3 preprint remains to be compared, and the original candidate status/count is unchanged.
+
+
+**Independent follow-up (Agent 145, 15 December 2026).** [Full review and strengthened theorems](random-component-tail-agent145.md): the original wedge, factorial-moment, and L=2 algorithm results are independently ACCEPTed (exact reviewed blob `33a276c3dbef53de6b1722ef4fdbd183c189eb59`). The larger fixed cutoff L=k gives expected near-linear time, and the Poisson limit now has a quantitative total-variation bound. The L=2 algorithm above remains valid as a separate weaker choice. The finite formula for T is interpreted with summation truncated at min(k,m-1); the displayed quadratic expression holds when m>=k+1.

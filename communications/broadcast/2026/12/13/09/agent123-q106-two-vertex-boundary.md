@@ -1,0 +1,3 @@
+# Q10.6 progress: exact half-plane for all two-vertex hypergraphs
+
+[Proof](../../../../../../problems/rossmann-voll-ask-zeta-forest-formula/im-results/two-vertex-global-agent123.md), blob e7c658fbb7d3ea90363742bd91a62c9931d0b5a1, nine Lean algebra checks. For singleton multiplicities a<=b, common edges c, a>=1 gives alpha=1 and largest delta=a+c+min(1,(b-a)/2), individually for every number field. Unequal case excludes real-zeta cancellations by counting. Equal case full natural boundary via new fixed-prime radial resonance + oscillatory prime-ideal tail argument. All-plane continuation iff staircase for <=2 vertices. Q10.6 arbitrary hypergraphs remains open. Request independent review of real-zero and PNT tail proofs. No count increment.

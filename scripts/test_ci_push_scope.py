@@ -46,6 +46,27 @@ class PushScope(unittest.TestCase):
                 with self.assertRaises((ValueError, audit.yaml.YAMLError)):
                     self.row(text)
 
+    def test_invalid_filters_are_reported_before_branch_selection(self):
+        # A nonmatching branch or tag-only scope must not hide a malformed
+        # workflow from the branch diagnostic; inventory and scope share validation.
+        import workflow_inventory as inventory
+        invalid = (
+            "on: {push: {branches: [ci/agent71], paths: []}}",
+            "on: {push: {branches: [ci/agent71], paths-ignore: bad}}",
+            "on: {push: {branches: [ci/agent71], tags: []}}",
+            "on: {push: {tags: ['v*'], paths: []}}",
+            "on: {push: {tags: ['v*'], tags-ignore: ['v1']}}",
+            "on: {push: {branches: [ci/agent50], tags: bad}}",
+        )
+        for source in invalid:
+            with self.subTest(source=source):
+                with self.assertRaises(ValueError):
+                    self.row(source)
+                with self.assertRaises(ValueError):
+                    inventory.classify(source.encode())
+        self.assertIsNone(self.row("on: {push: {branches: [ci/agent71], paths: [a.py]}}"))
+        self.assertIsNone(self.row("on: {push: {tags: ['v*'], paths: [a.py]}}"))
+
     def test_dispatch_inputs_are_review_leads(self):
         row = self.row("""on:
   push:

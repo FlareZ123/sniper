@@ -35,7 +35,7 @@ theorem weakStarGapPositive (k r q u v w : Int)
     have h2 : 0 <= r*k*(k-1) := Int.mul_nonneg (Int.mul_nonneg hr0 hk0) hk1
     exact Int.mul_nonneg (Int.mul_nonneg hq0 hu) (by omega)
   have hqv : 0 <= q*v*(4*r^2+4*r*k) := by
-    have h1 : 0 <= 4*r^2 := Int.mul_nonneg (Int.mul_nonneg (by decide) (Int.pow_nonneg hr0)) hk0
+    have h1 : 0 <= 4*r^2 := Int.mul_nonneg (by decide) (Int.pow_nonneg hr0)
     have h2 : 0 <= 4*r*k := Int.mul_nonneg (Int.mul_nonneg (by decide) hr0) hk0
     exact Int.mul_nonneg (Int.mul_nonneg hq0 hv) (by omega)
   have huu : 0 <= u^2*(r*k^2+r*k+k^3+k^2) := by

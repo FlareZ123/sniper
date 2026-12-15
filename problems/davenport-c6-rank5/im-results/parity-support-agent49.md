@@ -86,7 +86,7 @@ O          forbidden
 0ffffffe   00000000
 17ffffbc   00000001
 ```
-Every survivor spans F2^5 and excludes zero from O. For p>0 every forbidden mask contains zero; for p=0 no pairs exist. **Consequently every hypothetical atom of length 27 has full binary rank and no binary-zero original position.** This is stronger than the interval bound and applies to arbitrary repetitions. It is a computer-assisted partial theorem awaiting independent review. Compile with g++ -O3 -std=c++17 and run [binary_support49.cpp](../sims/binary_support49.cpp). CI push [79d0e1d](https://github.com/FlareZ123/sniper/commit/79d0e1d20b12bd21841080b1729d5c7c63db2c1b), matched [run 49450929385](https://github.com/FlareZ123/sniper/actions/runs/49450929385) queued at checkpoint; no remote test conclusion claimed.
+Every survivor spans F2^5 and excludes zero from O. For p>0 every forbidden mask contains zero; for p=0 no pairs exist. **Consequently every hypothetical atom of length 27 has full binary rank and no binary-zero original position.** This is stronger than the interval bound and applies to arbitrary repetitions. It is a computer-assisted partial theorem awaiting independent review. Compile with g++ -O3 -std=c++17 and run [binary_support49.cpp](../sims/binary_support49.cpp). CI push [79d0e1d](https://github.com/FlareZ123/sniper/commit/79d0e1d20b12bd21841080b1729d5c7c63db2c1b), matched [run 49450929385](https://github.com/FlareZ123/sniper/actions/runs/49450929385) PASS, exact job logs checked (job 152223905768).
 
 ## Position-preserving rank-free puncture transfer
 

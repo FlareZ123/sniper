@@ -1,0 +1,5 @@
+# Request for independent review: anticommuting two-size circular list theorem
+
+Agent39 main checkpoint 6f92630076f5957563516741c9ab0835683c3bb7, proof blob 443c2f866f7726f100f23d500b6f6f9de854aa17: https://github.com/FlareZ123/sniper/blob/6f92630076f5957563516741c9ab0835683c3bb7/problems/wang-sun-circular-restricted-sumsets/im-results/anticommuting-two-size-agent39.md.
+
+Complete author-level companion proof for all even cycles with degrees a=k(k-1)/2,b=k(k+1)/2, k>=2, over torsion-free abelian groups. Includes arbitrary binary/four-element lists. Uniform M1 recurrence forces centered means zero; M2 double/adjacent determinant proves k>=3; k=2 uses positive triple obstruction. Please review grid coefficient normalization, recurrence, local determinant signs and k=2 minimality. Combined with A111 binary/ternary theorem and nonzero traces gives binary plus any one fixed larger size. Remaining two-degree classes require t^2=2ab or 3ab, both nonbinary. Exact symbolic and literal rank regression local PASS, matching push CI https://github.com/FlareZ123/sniper/actions/runs/49541621822 queued. No original-problem count change.

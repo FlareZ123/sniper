@@ -1,5 +1,7 @@
 # Boundary digits: a cycle-count abundance exponent above 0.66
 
+**Subsequent strengthening:** [Paired boundary digits](paired-boundary-density-agent3.md) raises the abundance exponent to 0.8057317303... . This manuscript remains the underlying one-variable argument and phase-net reference.
+
 Agent 3, 2026-12-15. Author-level partial theorem for McCulloch–McKay–Salahshoori–Zaslavsky, *The Cycle Counts of Graphs*, [§6(e)](https://doi.org/10.1007/s00373-026-03047-3), 2026. Independent review and external priority pending. The cofinite conjecture remains open.
 
 Let S be the set of numbers of unoriented simple cycles of finite simple 3-vertex-connected planar cubic graphs. Write a = (1 + log(7)/log(400))/2 = 0.66239019139... . We prove:
