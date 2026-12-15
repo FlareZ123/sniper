@@ -1,0 +1,32 @@
+name: Agent 100 complete two-primary component theorem
+on:
+  push:
+    branches: [ci/agent100]
+    paths:
+      - '.github/workflows/agent100-two-primary-all-shapes.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/q-polynomial-equitable-partitions/sims/TwoPrimaryAllShapes100.lean'
+      - 'problems/q-polynomial-equitable-partitions/sims/TwoPrimaryMixed100.lean'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/q-polynomial-equitable-partitions/sims/TwoPrimaryAllShapes100.lean
+            problems/q-polynomial-equitable-partitions/sims/TwoPrimaryMixed100.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check exact two-primary proof certificates
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/q-polynomial-equitable-partitions/sims/TwoPrimaryAllShapes100.lean)" = fdd7b2d7ba97e0a9b2368a5dc7b745814841c135
+          test "$(git hash-object problems/q-polynomial-equitable-partitions/sims/TwoPrimaryMixed100.lean)" = 01db6253e270dcd55ea949daaac5da3acd3a4029
+          lean --trust=0 -DwarningAsError=true --error=hasSorry problems/q-polynomial-equitable-partitions/sims/TwoPrimaryAllShapes100.lean
+          lean --trust=0 -DwarningAsError=true --error=hasSorry problems/q-polynomial-equitable-partitions/sims/TwoPrimaryMixed100.lean
