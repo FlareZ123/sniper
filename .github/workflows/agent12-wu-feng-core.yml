@@ -1,0 +1,35 @@
+name: Agent 12 independent Wu Feng core and hardness review
+on:
+  push:
+    branches:
+      - ci/agent12
+    paths:
+      - problems/nonuniform-biased-complete-intersection/lean/WuFengCore12.lean
+      - problems/nonuniform-biased-complete-intersection/lean/WuFengHardness12.lean
+      - problems/nonuniform-biased-complete-intersection/sims/core_review12.py
+      - .github/workflows/agent12-wu-feng-core.yml
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Literal maximal-clique and exact rational replay
+        run: python problems/nonuniform-biased-complete-intersection/sims/core_review12.py
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Strict kernel-check core theorem and counting arithmetic
+        run: |
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/nonuniform-biased-complete-intersection/lean/WuFengCore12.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/nonuniform-biased-complete-intersection/lean/WuFengHardness12.lean
