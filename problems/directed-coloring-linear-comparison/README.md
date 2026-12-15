@@ -69,6 +69,14 @@ Together with the one-sided value 1, this makes any universal g impossible.
 - This does not settle a linear comparison for directed strong coloring numbers alone, nor the proposed strong factor-two inequality.
 - The max-over-orientations convention is essential; do not replace the graph parameter by a single selected orientation.
 
+## Forest strengthening
+
+The path obstruction extends to every forest $F$. All orientations of a forest are acyclic, so \(\overrightarrow{\mathrm{wcol}}_k^+(F)=1\) for every \(k\). If a component has diameter $D$, choose a diameter path and orient it coherently; orient the remaining forest edges arbitrarily. For any global vertex order, restrict the least-vertex/two-component argument to that path. Its witness paths stay within the path, so
+\[
+\overrightarrow{\mathrm{wcol}}_D(F)\ge\lceil\log_2(D+2)\rceil.
+\]
+Thus any family of forests with unbounded component diameter has identically-one one-sided weak parameter and unbounded two-sided directed weak parameter. Full independent derivation: [Agent 55 research synthesis](../../agents/agent55/research/lny-path-family-review.md).
+
 ## Formal and computational support
 
 - sims/PathWeakBound.lean kernel-checks the numerical binary-split lemma |T|≤2^{height(T)}−1. The path-order-to-split-tree correspondence and weak-reachability ancestor argument are proved above; the Lean file formalizes the numerical lemma, not the entire graph-theoretic correspondence.
