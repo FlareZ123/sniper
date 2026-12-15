@@ -1,0 +1,119 @@
+name: Agent 47 W7 return-row obstruction and local deficit
+on:
+  push:
+    branches:
+      - ci/agent47
+    paths:
+      - '.github/workflows/agent47-w7-return-cut.yml'
+      - 'problems/proper-hat-guessing-wheels/sims/adjacent_full_rows_agent47.py'
+      - 'problems/proper-hat-guessing-wheels/sims/adjacent_local_budget_agent47.py'
+      - 'problems/proper-hat-guessing-wheels/sims/w7_return_cut_agent47.py'
+permissions:
+  contents: read
+jobs:
+  local-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/proper-hat-guessing-wheels/sims/adjacent_full_rows_agent47.py
+          sparse-checkout-cone-mode: false
+      - name: Exhaust all maximal stars and full-column choices
+        run: python3 problems/proper-hat-guessing-wheels/sims/adjacent_full_rows_agent47.py
+  certificate:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [local-free, local-tail, wheel]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/proper-hat-guessing-wheels/sims/adjacent_local_budget_agent47.py
+            problems/proper-hat-guessing-wheels/sims/w7_return_cut_agent47.py
+            problems/proper-hat-guessing-wheels/sims/w7_triple_patterns_agent89.py
+            problems/proper-hat-guessing-wheels/sims/w7_low_exception_triples_agent89.py
+            problems/proper-hat-guessing-wheels/sims/CheckLRAT54.lean
+          sparse-checkout-cone-mode: false
+      - name: Install checksum-pinned Lean and CaDiCaL
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          git clone --depth 1 --branch rel-2.1.2 https://github.com/arminbiere/cadical.git "$RUNNER_TEMP/cadical"
+          test "$(git -C "$RUNNER_TEMP/cadical" rev-parse --short HEAD)" = "3ff42f0"
+          cd "$RUNNER_TEMP/cadical"
+          ./configure
+          make -j2
+          echo "$PWD/build" >> "$GITHUB_PATH"
+      - name: New local deficit and strengthened equality-profile search
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          SRC="$GITHUB_WORKSPACE/problems/proper-hat-guessing-wheels/sims"
+          mkdir -p "$RUNNER_TEMP/return47"
+          cd "$RUNNER_TEMP/return47"
+          solve() {
+            local case="$1"; shift
+            local gen="$1"; shift
+            python3 "$SRC/$gen" "$@" "$case.cnf" | tee "$case.generator.log"
+            set +e
+            timeout -k 5 180 cadical --lrat --no-binary --seed=4701 "$case.cnf" "$case.lrat" > "$case.solver.log" 2>&1
+            local status=$?
+            set -e
+            if [ "$status" -eq 20 ]; then
+              set +e
+              timeout -k 5 180 lean --trust=0 --error=hasSorry -DwarningAsError=true --run "$SRC/CheckLRAT54.lean" "$case.cnf" "$case.lrat" > "$case.check.log" 2>&1
+              local checked=$?
+              set -e
+              if [ "$checked" -eq 0 ] && grep -q 'LRAT ACCEPT' "$case.check.log"; then
+                sha256sum "$case.cnf" "$case.lrat" >> hashes.sha256
+                gzip -f "$case.lrat"
+                echo "$case UNSAT LRAT_ACCEPT" | tee -a summary.txt
+                LAST=UNSAT
+              else
+                echo "$case UNKNOWN certificate_exit=$checked" | tee -a summary.txt
+                LAST=UNKNOWN
+                rm -f "$case.lrat"
+              fi
+            elif [ "$status" -eq 10 ]; then
+              python3 "$SRC/$gen" "$@" --verify "$case.solver.log" "$case.witness.json" | tee "$case.check.log"
+              sha256sum "$case.cnf" "$case.witness.json" >> hashes.sha256
+              rm -f "$case.lrat"
+              echo "$case SAT_WITNESS_ACCEPT" | tee -a summary.txt
+              LAST=SAT
+            else
+              rm -f "$case.lrat"
+              echo "$case UNKNOWN solver_exit=$status" | tee -a summary.txt
+              LAST=UNKNOWN
+            fi
+          }
+          if [ "$MODE" = wheel ]; then
+            for case in 000-003-006 000-003-012 000-003-024; do
+              solve "$case" w7_return_cut_agent47.py "$case"
+              if [ "$LAST" = UNSAT ]; then break; fi
+            done
+          else
+            steps=0
+            if [ "$MODE" = local-tail ]; then steps=4; fi
+            for d in 3 4 5 6 7 8 9 10 11 12; do
+              solve "deficit-$d-tail-$steps" adjacent_local_budget_agent47.py --deficit "$d" --tail-steps "$steps"
+              if [ "$LAST" = SAT ]; then break; fi
+            done
+          fi
+          cat summary.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent47-return-${{ matrix.mode }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/return47/
+          if-no-files-found: warn
+          retention-days: 30
