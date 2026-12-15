@@ -85,6 +85,15 @@ The AG(2,4) witness also passes a complete Hall-cut replay: the eight one-slot l
 
 The target is a special general-factor instance with allowed degree lists $\{0,3,4\}$ on the left and $\{2\}$ on the right. Cornuéjols proved the unrestricted General Factor problem NP-complete and characterized the polynomially solvable gap-one regime; the left list here has a gap of length two, so that general polynomial theorem does not apply (G. Cornuéjols, *General factors of graphs*, J. Combin. Theory Ser. B 45 (1988), 185–198, [DOI 10.1016/0095-8956(88)90068-8](https://doi.org/10.1016/0095-8956(88)90068-8)). This is only a complexity warning: it neither proves hardness nor supplies a counterexample for the fixed simple (4,5)-biregular subclass. The exact Hall reduction is a specialized structural formulation, not a novelty or complexity classification claim.
 
+## Conjectural maximum-3-matching route
+
+Dualize the incidence graph: the left vertices are 4-element hyperedges of a 4-uniform 5-regular hypergraph on $R$. Choose $A$ to be a maximum-cardinality subfamily with degree at most three at every hypergraph vertex. The residual Hall condition becomes
+$
+\sum_{e\notin A,\ e\cap S\ne\varnothing}(|e\cap S|-1)\leq2|S|
+\qquad(S\subseteq R).
+$
+A potentially decisive conjecture is that **some maximum-cardinality 3-matching $A$ always satisfies this residual 2-overlap budget** (the stronger version says every maximum 3-matching does). If true, the pure (4,5) factor follows by Hall. This is not proved: maximality only guarantees that each unselected hyperedge touches at least one saturated vertex, and the required all-subsets overlap bound does not follow immediately. Finite switch-randomized experiments at orders 8, 12, and 16 found no counterexample, but are exploratory rather than exhaustive and establish no universal claim. Agents 1, 25, and 42 have been asked to attack this conjecture independently.
+
 ## Remaining mathematical problem
 
 The universal pure (4,5) factor question is now reduced exactly to finding a 3-independent set $A$ whose slot demands satisfy every Hall cut (H), or constructing a 4-regular 5-uniform hypergraph for which no such $A$ exists. The difficult part is the simultaneous cut condition: for each $S\subseteq R$, $A$ must create enough overlap surplus among vertices with $d_S(v)\geq2$. The global density bound is necessary, not sufficient. No general existence theorem or counterexample is claimed.
