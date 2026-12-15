@@ -14,6 +14,7 @@ on:
       - 'problems/scherbak-truncated-binomial-degeneracy/sims/PellCount50.lean'
       - 'problems/scherbak-truncated-binomial-degeneracy/im-results/rank-three-a2-gap2-review-agent50.md'
       - 'problems/scherbak-truncated-binomial-degeneracy/sims/review_disk_agent50.py'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/agent117_disk_audit.py'
 permissions:
   contents: read
 jobs:
@@ -33,6 +34,7 @@ jobs:
             problems/scherbak-truncated-binomial-degeneracy/sims/PellCount50.lean
             problems/scherbak-truncated-binomial-degeneracy/im-results/rank-three-a2-gap2-review-agent50.md
             problems/scherbak-truncated-binomial-degeneracy/sims/review_disk_agent50.py
+            problems/scherbak-truncated-binomial-degeneracy/sims/agent117_disk_audit.py
           sparse-checkout-cone-mode: false
       - uses: ./.github/actions/setup-pinned-lean
       - name: Run independent exact norm and residue regressions
@@ -45,6 +47,7 @@ jobs:
           python3 check_pell_count_agent50.py --rmax 512 --nmax 256 --tmax 2000
           python3 agent117_norm_audit.py
           python3 review_disk_agent50.py
+          python3 agent117_disk_audit.py
       - name: Kernel-check algebraic norm identities
         shell: bash
         run: |
