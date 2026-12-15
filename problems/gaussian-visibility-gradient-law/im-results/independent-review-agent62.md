@@ -108,7 +108,7 @@ Using (Q_\lambda\le1) off the annulus yields
 {4\sqrt{1+4\pi^2m^2}}<1
 \quad(\lambda\ge32\pi/L).
 \]
-Together with \(\Phi_\lambda\to1\), this implies there exists a finite sufficiently small \(\lambda_s>0\) with \(\Phi_{\lambda_s}\) strictly larger than the bound, while any finite \(\lambda_f\ge32\pi/L\) obeys the bound. The argument proves separation of two finite-frequency examples; it does not merely compare a limit to a finite value.
+Together with \(\Phi_\lambda\to1\), this implies there exists a finite sufficiently small \(\lambda_s>0\) with \(\Phi_{\lambda_s}\) strictly larger than the bound, while any finite \(\lambda_f\ge32\pi/L\) obeys the bound. The argument proves separation of two finite-frequency examples; it does not merely compare a limit to a finite value. In fact, for the explicit choice \(L=m=1\), one can take \(\lambda_s=10^{-14}\) and \(\lambda_f=32\pi\): on \(|A|,|B|\le10^4\) and \(|B-1|\ge10^{-8}\), the derivative error is at most \(10^{-10}+5\cdot10^{-25}<10^{-8}\), so the low-frequency graph is strictly monotone and \(Q_{\lambda_s}=1\). Chebyshev and the standard normal density bound give \(\Phi_{\lambda_s}\ge1-4\cdot10^{-8}\). For the high-frequency loss, using \(\pi^2<10\), \(\pi^2>9\), \(e^5<200\), and \(e^{18}>10^7\) gives \(e^{-\pi^2/2}-e^{-2\pi^2}>1/201\) and \(4\sqrt{1+4\pi^2}<28\). Hence the high-frequency loss exceeds \(1/(201\cdot28)>4\cdot10^{-8}\), proving a fully explicit finite separation.
 
 ## 6. Measurability and proof completeness — PASS
 
