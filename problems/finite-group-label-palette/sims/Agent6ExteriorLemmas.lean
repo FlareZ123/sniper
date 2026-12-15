@@ -21,4 +21,42 @@ theorem cTester_exact : ∀ (x : Fin 4) (e : Fin 2),
     (∃ u v w z : Fin 2, cTester x.val e.val u.val v.val w.val z.val) ↔ x.val ≠ 2 := by
   decide
 
+/-- Charge data for the root-matching case omitted by the written L-tester
+    branch of the even articulation reduction. All fields are mod 2. -/
+structure BranchCharge where
+  k : Nat
+  d : Nat
+  edgeCount : Nat
+  colorSum : Nat
+  passiveSign : Nat
+  negativeLoops : Nat
+  positiveLoops : Nat
+  passiveAtRoot : Bool
+  deriving DecidableEq, Repr
+
+abbrev alpha (b : BranchCharge) := (b.colorSum + b.passiveSign + b.negativeLoops) % 2
+abbrev beta (b : BranchCharge) := (b.edgeCount + b.colorSum + b.passiveSign + b.positiveLoops) % 2
+
+def oddBranch : BranchCharge :=
+  { k := 3, d := 2, edgeCount := 4, colorSum := 0, passiveSign := 1,
+    negativeLoops := 1, positiveLoops := 0, passiveAtRoot := true }
+
+def evenBranch : BranchCharge :=
+  { k := 2, d := 2, edgeCount := 3, colorSum := 0, passiveSign := 1,
+    negativeLoops := 1, positiveLoops := 0, passiveAtRoot := false }
+
+theorem root_matching_charge_witness :
+    oddBranch.k % 2 = 1 ∧ evenBranch.k % 2 = 0 ∧
+    oddBranch.d = 2 ∧ evenBranch.d = 2 ∧
+    alpha oddBranch = 0 ∧ beta oddBranch = 1 ∧
+    alpha evenBranch = 0 ∧ beta evenBranch = 0 ∧
+    oddBranch.passiveAtRoot = true ∧ evenBranch.passiveAtRoot = false ∧
+    (alpha oddBranch + alpha evenBranch) % 2 = 0 ∧
+    (beta oddBranch + beta evenBranch) % 2 = 1 := by
+  decide
+
+theorem root_matching_edges_are_disjoint :
+    (0 : Nat) ≠ 4 ∧ 0 ≠ 5 ∧ 3 ≠ 4 ∧ 3 ≠ 5 := by
+  decide
+
 end Agent6Exterior
