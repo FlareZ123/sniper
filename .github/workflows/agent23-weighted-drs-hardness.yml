@@ -1,0 +1,43 @@
+name: Agent23 weighted DRS hardness graph and Lean replay
+on:
+  push:
+    branches: [ci/agent23]
+    paths:
+      - '.github/workflows/agent23-weighted-drs-hardness.yml'
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/weighted_drs_hardness_agent23.js'
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/WeightedDRSGadget23.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/metric-dimension-cyclomatic-fpt/sims/weighted_drs_hardness_agent23.js
+            /problems/metric-dimension-cyclomatic-fpt/sims/WeightedDRSGadget23.lean
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Explicit unit-graph and code-sum replay
+        run: node 'problems/metric-dimension-cyclomatic-fpt/sims/weighted_drs_hardness_agent23.js' --full
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean replay and axiom checks
+        run: |
+          set -euxo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/metric-dimension-cyclomatic-fpt/sims/WeightedDRSGadget23.lean' | tee "$RUNNER_TEMP/lean.log"
+          python3 -c 'import re,sys; s=open(sys.argv[1]).read(); rows=re.findall(r"depends on axioms: \[(.*?)\]",s); assert len(rows)==5,rows; assert all(set(map(str.strip,r.split(","))) <= {"propext","Classical.choice","Quot.sound"} for r in rows),rows' "$RUNNER_TEMP/lean.log"
