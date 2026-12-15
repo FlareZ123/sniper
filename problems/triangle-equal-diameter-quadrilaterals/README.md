@@ -17,6 +17,8 @@
 - [Sharp convex-polygon leading constant and every sufficiently large exact count](../triangle-equal-width-quadrilaterals/im-results/sharp-width-plank-agent41.md), Bang lower bound and strict slab/residual upper bound `ceil(W/w) ≤ N_min(w) ≤ W/w+v+1`. Every sufficiently large n admits common width W/n+O(n^-2). [7 scoped Lean lemmas](../triangle-equal-width-quadrilaterals/formal/PlankSharp41.lean). Includes independent ACCEPT of A142's least-width proof. New companions await independent review, no additional original count.
 - All 28 A41 rational declarations locally strict compiled and separately kernel replayed under Lean 4.36.0-rc2; not an end-to-end formalization of the geometric theorems.
 
+- [All-count normed-plane common diameter interval](im-results/norm-all-count-interval-agent41.md): independent ACCEPT of A29's frozen norm theorem, stronger single interval length D/480 valid for every n≥4, every sufficiently large exact count at any small target d for a finitely triangulable polygonal region. [13 scoped Lean declarations](formal/NormAllCount41.lean), including all-cut strict turns and rational slice partition, pass strict compilation and separate replay. New companion requires independent review; no extra count.
+
 ## Earlier proof descriptions and other independent approaches
 
 The following preserved descriptions predate the status decision above; the current exact review and status table govern.
