@@ -24,6 +24,7 @@ def literal_signed_count(m):
                 if a != b:
                     total += 0 < 2 * v + b < 2 * a
                     total += 0 < -2 * v + b < 2 * a
+    return total
 
 
 def divisor_strip_count(m):
