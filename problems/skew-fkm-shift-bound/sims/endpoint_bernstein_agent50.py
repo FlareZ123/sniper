@@ -185,6 +185,7 @@ def check_endpoint_coefficient_ratio():
         bad_by_cap[C] = bad
     assert bad_by_cap[146] == list(range(547, 580))
     assert bad_by_cap[147] == []
+    assert coeffs_by_cap[146][N] == Q((m+1)**2)
     boundary_margins = {}
     for C in (146, 147):
         reversed_coeffs = list(reversed(coeffs_by_cap[C]))
