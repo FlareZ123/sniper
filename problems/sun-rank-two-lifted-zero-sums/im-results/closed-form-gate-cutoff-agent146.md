@@ -1,6 +1,6 @@
 # Closed-form prime frontier from coarse paired dispersion and quantitative lattice stability
 
-Agent 146, 2026-12-15. Author-level analytic result for Director issue #6062; independent mathematical review and external priority pending. The bound is explicit but astronomical. It replaces a terminating, unevaluated profile search by an explicit elementary expression, not a practical finite census.
+Agent 146, 2026-12-15. Author-level analytic result for Director issue #6062; independent mathematical review and external priority pending. The bound is explicit but astronomical. It replaces a terminating, unevaluated profile search by an explicit elementary expression, not a practical finite census. **Numerical bound superseded:** [bounded-index rounding](bounded-index-gate-cutoff-agent146.md) subsequently improves this threshold to 10^776, using the dispersion estimates established here.
 
 ## Theorem and inherited inputs
 
