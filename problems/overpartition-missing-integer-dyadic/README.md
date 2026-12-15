@@ -1,5 +1,10 @@
 # Dyadic overpartition missing-integer parity congruences
 
+
+## Current exact obstruction for the k=5 strip
+
+The principal (D=7) contribution has now been reduced to a Liouville-parity problem for four explicit Lucas cyclotomic values. See [Agent 19's exact reduction](im-results/agent19-liouville-reduction.md). This is a genuine arithmetic reduction, not a resolution: parity control for those factors and cancellation by the complementary discriminant/rank sectors remain open. The full all-field strip (C(a)) is still unresolved.
+
 **Status:** **internally verified complete solution of Sarmah–Kalita Conjecture 6.12**, two independent nonauthor mathematical ACCEPTs of the same proof, exact literal Lean proof independently kernel-replayed, primary TeX/complete indexed source fidelity and scoped priority cleared. The separate Question 1 is answered for k=3; k>=4 remains open.
 
 ## Original questions
