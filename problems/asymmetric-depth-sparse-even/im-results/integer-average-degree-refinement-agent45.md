@@ -22,7 +22,7 @@ then its asymmetric depth satisfies
 D(G)\le 2q-2.
 \]
 
-In particular, if |E(G)|≤(21/2)n and n≥24, then D(G)≤40. The source sparse bound with c=21/2 tends to 42 as n grows, so this gives a strict asymptotic improvement by two in this integer-average-degree regime. For finite n, combine this with the source bound by taking the stronger of the two.
+In particular, when α=0, the threshold reduces to n≥q+3: if |E(G)|≤qn/2 and n≥q+3, then D(G)≤2q−2. Taking q=21 gives |E(G)|≤(21/2)n and n≥24 ⇒ D(G)≤40. The source sparse bound with c=21/2 tends to 42 as n grows, so this gives a strict asymptotic improvement by two in this integer-average-degree regime. For finite n, combine this with the source bound by taking the stronger of the two.
 
 ## Proof
 
