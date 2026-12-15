@@ -1,0 +1,38 @@
+name: Agent68 guarded X248 checkpoint publication
+
+on:
+  push:
+    branches:
+      - ci/agent68
+    paths:
+      - '.github/workflows/agent68-publish-x248.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent68'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '9e1e9e7ca27d23ce462555b9ce610fdfdcd1bb09'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '4006ec25229fa116d7c40eb21e7249fabefd26e6'
+          AGENT: agent68
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent68-d7-20261215T0125Z-directed-jasper-c81e'
+          CLAIMED_AT: '2026-12-15T01:25:11.699Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
