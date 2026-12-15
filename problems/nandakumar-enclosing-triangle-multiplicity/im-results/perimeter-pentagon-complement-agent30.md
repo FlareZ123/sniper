@@ -58,6 +58,27 @@ JK=J[-2+2/(1+z^2)-Jx+2Jz]
 +d2[2J(Y-X)+(H-J)(2/(1+z^2)-Jx)].
 The verifier tries z0 in {6/5,5/4,7/6,4/3,3/2,8/5,2}; a failure to find a separator never constitutes rejection. Reflect and test the other orientation separately.
 
+
+### Calculus-free strict comparisons
+
+For 1<=l<r in the far cone, put x0=J(1+l^2)/2, x1=J(1+r^2)/2<1 and t=x0/x1=(1+l^2)/(1+r^2)<1. The difference F(r)-F(l) is decreasing in C, because both positive factors (1+z^2)/z and x/(1+x^2) increase on this range. Its minimum over the cone occurs at C=(1-x1^2)/(2*x1), where
+
+F(r)-F(l)=(r-l)[1-t(l+r)/(2*l)*(1+t*x1^2)/(1+t^2*x1^2)].
+
+Now tr<=l by l(1+r^2)-r(1+l^2)=(r-l)(lr-1)>0. Also (1+t*x1^2)/(1+t^2*x1^2)<=(1+t)/(1+t^2), by the factor t(1-t)(1-x1^2)>=0. The subtracted product is at most (1+t)^2/[2(1+t^2)]<1. Hence F(r)>F(l), even at a limiting upper cone boundary.
+
+For the double separator, write h=h_B0, A=1+l^2, B=1+r^2. Direct subtraction gives
+
+K(r)-K(l)=(r-l)[2J-h(l+r)(J/2+2/(JAB))].
+
+The difference between (l+r)(J/2+2/(JAB)) and Jr(1+1/x1^2), multiplied by 2JAB^2, is exactly
+
+4(r-l)[2lr+r^2-1-x1^2 A]>0,
+
+since r>l>=1 and x1<1. At a putative double with z=r, weighted stationarity implies 2J<=h Jr(1+1/x1^2). Thus K(r)<K(l). Taking l=z0 from the separator test gives 0=K(r)<K(z0)<0, a contradiction. This proves the separator without differentiation or convexity theory. In particular no numerical derivative signs are needed.
+
+The rational factorization and signs, stable base-cubic elimination, cap r(1-r)^2<=4/27, and cut-height cancellations are additionally checked in [Secant30.lean](../sims/Secant30.lean) (blob 1ea97a4358970b513b50c539c1a29533235a7d13, fifteen declarations, Lean 4.36.0-rc2 with --trust=0 and -DwarningAsError=true, standard axioms only). These are scalar checks, not a fully formalized geometric proof.
+
 ## 4. A normalized cubic/product obstruction for the three singletons
 
 The two far roots give both d1 and d2, so a0=a(1-d1), b0=b(1-d2) and the truncation side length ell=sqrt(a0^2+b0^2+2Qa0b0). Orient B0A0 inward. Its required unique contacts B,A have respective heights
