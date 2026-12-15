@@ -1,0 +1,49 @@
+name: Agent90 q12 B0 closed one-path obstruction
+on:
+  push:
+    branches:
+      - ci/agent90
+    paths:
+      - '.github/workflows/agent90-q12-closed.yml'
+      - 'problems/edge-mapping-exclusive-ps/sims/closed12_onepath90.py'
+      - 'problems/edge-mapping-exclusive-ps/sims/pure12_four90.py'
+      - 'problems/edge-mapping-exclusive-ps/im-results/closed12-onepath90-manifest.json'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {index: 0, level: 1}
+          - {index: 1, level: 1}
+          - {index: 2, level: 1}
+          - {index: 3, level: 1}
+          - {index: 4, level: 0}
+          - {index: 5, level: 1}
+          - {index: 6, level: 1}
+          - {index: 7, level: 1}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pinned Lean distribution
+        run: |
+          curl -L --fail --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Reproduce and check exact projection
+        shell: bash
+        env:
+          SHAPE: ${{ matrix.index }}
+          LEVEL: ${{ matrix.level }}
+        run: |
+          set -euxo pipefail
+          lean --version
+          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/sims/pure12_four90.py')" = 317a189bd36d49c381fe9a10da86f068edc39874
+          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/sims/Mask594LRAT33.lean')" = b2009d49053c698eda8f7f8c0e87de0cca367e82
+          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/sims/closed12_onepath90.py')" = b0f354c32f2c10a0ddbb5b9495f2118c1007361f
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -c /tmp/check.c 'problems/edge-mapping-exclusive-ps/sims/Mask594LRAT33.lean'
+          leanc -O2 -o /tmp/check /tmp/check.c
+          python3 'problems/edge-mapping-exclusive-ps/sims/closed12_onepath90.py' --shape "$SHAPE" --level "$LEVEL" --root /tmp/closed --checker /tmp/check --cadical "$(command -v cadical)" --timeout 600
+          python3 -c 'import json; r=json.load(open("/tmp/closed/manifest.json"))[0]; a=json.load(open("problems/edge-mapping-exclusive-ps/im-results/closed12-onepath90-manifest.json")); assert r["status"]=="LEAN_UNSAT" and any(x["shape"]==r["shape"] and x["level"]==r["level"] and x["cnf_sha256"]==r["cnf_sha256"] for x in a); print("PASS exact necessary formula")'
