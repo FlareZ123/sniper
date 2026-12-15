@@ -250,6 +250,14 @@ theorem adjacent_four_excess_same_mod8 (f g : Nat)
   obtain ⟨k, hk⟩ := hfg
   omega
 
+
+theorem adjacent_even_genus_same_mod4 (s t : Nat)
+    (hs : 2 ∣ s) (ht : 2 ∣ t) (hst : 8 ∣ 2 * s + 2 * t) : s % 4 = t % 4 := by
+  obtain ⟨a, ha⟩ := hs
+  obtain ⟨b, hb⟩ := ht
+  obtain ⟨k, hk⟩ := hst
+  omega
+
 end FullGridExcess36
 #print axioms FullGridExcess36.rank_one_even
 #print axioms FullGridExcess36.higher_genus_even
@@ -268,3 +276,5 @@ end FullGridExcess36
 #print axioms FullGridExcess36.adjacent_even_excess_same_mod4
 
 #print axioms FullGridExcess36.adjacent_four_excess_same_mod8
+
+#print axioms FullGridExcess36.adjacent_even_genus_same_mod4
