@@ -80,3 +80,8 @@ Supporting derivation and exact predecessor conditions: [short-chain predecessor
 ### Cograph induced-subgraph polynomial
 
 The open cograph reconstruction question now has an exact exhaustive computational extension through 15 vertices: all 1,399,068 unlabeled cographs of order 15 have distinct polynomials. Any counterexample must have at least 16 vertices. This is finite evidence, not an all-order solution; the problem remains open. See [the problem dossier](../problems/induced-subgraph-polynomial-cographs/README.md) for the source statement, methods, reproducible code, structural reductions, and unresolved proof obligations.
+## Davenport `C_6^5`: exact quotient-stage structure (partial)
+
+For the canonical rank-three `(3,2,2)` placement, the twelve quotient-only identities admit a symmetric-square reduction. With `q(a,b)=(a_1b_1,a_2b_2,a_1b_2+a_2b_1)` and `B(u,v)=u_1v_2+u_2v_1+u_3v_3`, the four-form factorization is kernel-checked in `problems/davenport-c6-rank5/sims/SymmetricSquare152.lean`. The ordered six-tuple census compresses to 56 `(c,q)` keys and 144 compatible unordered key pairs; restoring scalar histograms and orientations gives exactly 50,932,800 ordered candidates. The `GL_2(3)` orbit structure, pair-fiber sizes, and 72/72 compatibility edge counts are kernel-checked in `SymmetricSquareOrbits152.lean`.
+
+This is an exact compression of the twelve quotient-only equations, not an exclusion or a complete solution: the other 180 position-sensitive cross-socle identities and the 216-by-51 lift system remain open. Full evidence and reproduction are in `problems/davenport-c6-rank5/README.md` and `im-results/quotient-322-agent152.md`.
