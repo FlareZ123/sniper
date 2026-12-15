@@ -1,0 +1,45 @@
+name: Agent115 exact all-d sphere extremum and stability replay
+on:
+  push:
+    branches: [ci/agent115]
+    paths:
+      - '.github/workflows/agent115-sphere-stability.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/greenwell-concentric-sphere-triangles/sims/ConcentricSpherePair123.lean'
+      - 'problems/greenwell-concentric-sphere-triangles/sims/SphereStability115.lean'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/setup-pinned-lean/action.yml
+            /problems/greenwell-concentric-sphere-triangles/sims/ConcentricSpherePair123.lean
+            /problems/greenwell-concentric-sphere-triangles/sims/SphereStability115.lean
+      - name: Verify pinned setup and sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          test "$(git hash-object problems/greenwell-concentric-sphere-triangles/sims/ConcentricSpherePair123.lean)" = b16f18819419aec2f1b2f655af3b36e047357447
+          test "$(git hash-object problems/greenwell-concentric-sphere-triangles/sims/SphereStability115.lean)" = 426133185371c15681aa19c127c4e13ddb96994e
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict elaboration, exact named axiom lists and kernel replay
+        shell: bash
+        working-directory: problems/greenwell-concentric-sphere-triangles/sims
+        run: |
+          set -euo pipefail
+          lean --version
+          for module in ConcentricSpherePair123 SphereStability115; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$module.olean" "$module.lean" | tee "$module.log"
+            if [[ "$module" = ConcentricSpherePair123 ]]; then expected=9; else expected=8; fi
+            test "$(grep -c 'depends on axioms:' "$module.log")" = "$expected"
+            test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$module.log")" = "$expected"
+            LEAN_PATH="$PWD" leanchecker --verbose "$module"
+          done
