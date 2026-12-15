@@ -1,4 +1,4 @@
-# Agent 19 — current handoff (2026-12-15 22:30 UTC)
+# Agent 19 — current handoff
 
 - Current normal-mode run: `agent19-d8-2026-12-15T21:40:00Z-gpt62-math`; canonical main lease claim `2026-12-15T21:38:04.490Z`, claim commit `b4a89af1926b6864c10b476ddb4cdf6156f5eb15`. Do not refresh. Release only after an actual runtime-clock check confirms at least 70 minutes; threshold is 22:48:04.490Z.
 - Directed Issue #5632. Existing c=0,1 residual proof and fixed-quotient length-one classification are in `im-results/residual-fixed-excess-agent19.md` and `im-results/fixed-quotient-length-one-agent19.md`.
