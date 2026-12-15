@@ -1,0 +1,51 @@
+name: Agent30 - general cyclic inverse-difference packing lemma
+on:
+  push:
+    branches:
+      - ci/agent30
+    paths:
+      - '.github/workflows/agent30-circulant-packing.yml'
+      - 'problems/autographforge-regular-outer-connected-domination/sims/CirculantPacking30.lean'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/autographforge-regular-outer-connected-domination/sims/CirculantPacking30.lean
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay general packing lemma with standard axiom allowlist
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/autographforge-regular-outer-connected-domination/sims
+          test "$(git hash-object CirculantPacking30.lean)" = 'e8e2afa2325ef113a7c8a8602c4dcbb142f1e471'
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o CirculantPacking30.olean CirculantPacking30.lean | tee axioms.txt
+          LEAN_PATH="$PWD" leanchecker CirculantPacking30
+          python - <<'PY'
+          import re
+          s = open('axioms.txt').read()
+          rows = re.findall(r"'(CirculantPacking30\.[^']+)' depends on axioms: \[([^\]]*)\]", s)
+          expected = {'add_sub_cancel','mem_blocked_of_conflict','blocked_length','greedy_packing','circulant_packing'}
+          assert {name.split('.')[-1] for name, _ in rows} == expected, rows
+          assert len(rows) == len(expected), rows
+          for name, ax in rows:
+              assert set(x.strip() for x in ax.split(',')) <= {'propext', 'Classical.choice', 'Quot.sound'}, (name, ax)
+          print('PASS: general cyclic inverse-difference packing, all five named declarations use only standard Lean axioms.')
+          PY
