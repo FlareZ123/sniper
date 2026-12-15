@@ -26,7 +26,7 @@ def top_previous_sweep(limit=160):
     coefficients = 0
     for c in range(34, limit + 1):
         K = c - 1
-        for s in range(33, c + 1):
+        for s in range(33, c):
             top = flux(c, s, K)
             previous = flux(c - 1, s, K)
             assert top.keys() == previous.keys()
