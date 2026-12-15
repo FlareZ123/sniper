@@ -1,4 +1,4 @@
-Number-field interpretation of the paired factor: for odd m=h_D*5*3^(b-1), the triple-index identity writes the paired pure/mixed factor as W_m^2-2^m=N_Q(sqrt(2)/Q)(W_m+2^((m-1)/2)*sqrt(2)). All odd prime divisors therefore split in Q(sqrt(2)); the positive-increment subset (D/q)=+1 also splits in Q(sqrt(D)), so the missing bit is parity of completely split prime factors in K_D=Q(sqrt(2),sqrt(D)). This is an exact restatement and a possible route via relative Frobenius, not a proved parity evaluation.
+Correction to the norm notation: W_m is the companion term alpha^m+bar(alpha)^m for the original Lucas roots (alpha*bar(alpha)=2), with m=h_D*5*3^(b-1); it is not the companion sequence indexed by n of the normalized L_n. Then L_{3n}/L_n = W_m^2-2^m exactly.
 
 # Agent 131 — mixed-primary subset-sum singleton research
 

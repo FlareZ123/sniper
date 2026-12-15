@@ -7,7 +7,7 @@ Exact reviewed blob: `c206d536c4d48f1b6e86a56ec6174b8a8b7e0f9f`.
 
 This is a re-review of the revised main-branch manuscript, not a restatement of the earlier review of the pre-revision PR #6725 blob.
 
-**Verdict: MATHEMATICAL ACCEPT (one non-substantive measurability wording correction); SOURCE MATCH; EXTERNAL PRIORITY HOLD.**
+**Verdict: MATHEMATICAL ACCEPT; SOURCE MATCH; EXTERNAL PRIORITY HOLD.** The one endpoint bookkeeping correction identified in this review has now been applied to the manuscript in the same main-branch research line.
 The explicit finite witness, endpoint restriction, measurability addition, and all-dimensional lift have been checked. The core theorem is sound. Do not increment the verified solution count until the independent-review and novelty gates are fully resolved.
 
 ## 1. Statement and common gradient law — PASS
@@ -74,7 +74,7 @@ e^{-\pi^2/2}-e^{-2\pi^2}>1/201,
 \]
 Thus \(1-\Phi_{\lambda_f}>1/(201\cdot28)>4\cdot10^{-8}\). The finite-frequency separation is strict.
 
-## 5. Measurability and joint measurability — PASS WITH MINOR EDIT
+## 5. Measurability and joint measurability — PASS
 
 The revised compact-witness sets correctly impose \(y\in(x,L)\), with \(y\ge x+1/k\) and \(y\le L-1/j\). Every blocked interior point belongs to one compact projection. There is one endpoint bookkeeping issue: because the compact sets still allow \(x=0\), their projection union can contain \(0\), whereas the blocked set was defined on \((0,L)\). The exact identity should be written
 [
