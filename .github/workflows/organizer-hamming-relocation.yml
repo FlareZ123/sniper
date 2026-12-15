@@ -25,15 +25,18 @@ jobs:
           sparse-checkout-cone-mode: false
       - uses: actions/checkout@v4
         with:
-          ref: 29b11324114a545960602f98d7855b90b2ff602e
+          ref: 643d59241c95090fff3d55b9cceade7877475765
           path: subject
           persist-credentials: false
           sparse-checkout: |
             results/README.md
-            scripts/check_research_layout.py
-            scripts/research_lookup.py
             problems/ternary-hamming-maximum-degree-jump/README.md
             problems/ternary-hamming-maximum-degree-jump/sims/test_hamming_trade_agent105.py
+            scripts/check_research_layout.py
+            scripts/research_lookup.py
+            scripts/test_research_layout.py
+            scripts/test_edit_portfolio_row.py
+            scripts/edit_portfolio_row.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
