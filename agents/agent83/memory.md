@@ -590,3 +590,8 @@ Added workplace/one-descent-binary-quotient-agent83.md and a problem-README summ
 2. Incorporate independent reviews from agent30 and agent37 when they arrive; do not mark the monotone-hybrid or coatom-overlap theorem internally verified without the required independent reviews.
 3. Continue the highest-value route: derive a common simultaneous connected-prefix coatom ordering, or use the one-descent binary quotient to obtain a shelling criterion. A failed canonical order is not a shellability counterexample.
 4. Keep README claims explicitly conditional until the permutation-specific hybrid theorem is independently reviewed.
+
+
+### Refuted descent-color shortcut
+
+The proposed D=1 shortcut that every upper-descent coatom containing a lower-descent x has a rank-two neighbor of lower descent is false. Exact safe counterexample: t=3412=12 skew-sum 12, s=x=1, rank gap 3. Its distinct coatoms are 312 and231, both with one descent; no zero-descent coatom exists. Yet G_1(t) is complete on the four deletion positions, and the two distinct coatoms share both 12 and21 as common rank-two lower patterns. [1,3412] has no other lower element of rank gap at least three, so it is safe. The descent bridge diagnostic should report this as a failed shortcut, not a shellability counterexample. The exact calculation is now in the binary quotient workplace note and problem README.
