@@ -1,0 +1,21 @@
+name: Agent90 Pell-orbit multiplicity regression
+on:
+  push:
+    branches:
+      - ci/agent90
+    paths:
+      - '.github/workflows/agent90-pell-orbit.yml'
+      - 'problems/awan-sumset-popularity/sims/pell_orbit_agent90.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact Pell identities and orbit regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "problems/awan-sumset-popularity/sims/pell_orbit_agent90.py"
