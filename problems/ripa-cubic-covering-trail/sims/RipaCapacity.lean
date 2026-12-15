@@ -116,6 +116,27 @@ theorem opposite_face_counts
 #print axioms deficit_22
 #print axioms low_link_budget
 #print axioms saturated_low_link_budget
+
+/-- Extending a high run by one link can lower its capacity deficit by at most one:
+the new link contributes at most four new grid points against a capacity increment of three. -/
+theorem run_deficit_one_link_lower (d newPoints : Nat)
+    (hnew : newPoints <= 4) :
+    d - 1 <= d + 3 - newPoints := by omega
+
+/-- After a high final link, every new high run needs a preceding low link. -/
+theorem separator_defect_future_high_lower (L R futureLow futureRuns : Nat)
+    (h : futureRuns <= futureLow) :
+    L + 1 - R <= L + futureLow + 1 - (R + futureRuns) := by omega
+
+/-- After a low final link, at most one new high run can start without
+    an additional future low link. -/
+theorem separator_defect_future_low_lower (L R futureLow futureRuns : Nat)
+    (h : futureRuns <= futureLow + 1) :
+    L + 1 - R <= L + futureLow + 1 - (R + futureRuns) + 1 := by omega
+
+#print axioms run_deficit_one_link_lower
+#print axioms separator_defect_future_high_lower
+#print axioms separator_defect_future_low_lower
 #print axioms cut21
 #print axioms cut22
 #print axioms two_link_interval
