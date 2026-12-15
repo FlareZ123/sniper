@@ -1,0 +1,19 @@
+name: Agent56 tournament fiber audit
+on:
+  push:
+    branches: [ci/agent56]
+    paths:
+      - 'agents/agent56/research/tournament-reconfiguration/fiber_audit56.js'
+      - '.github/workflows/agent56-tournament-fiber-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: agents/agent56/research/tournament-reconfiguration
+      - run: node agents/agent56/research/tournament-reconfiguration/fiber_audit56.js
