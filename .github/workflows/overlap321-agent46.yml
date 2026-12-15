@@ -1,0 +1,48 @@
+name: Agent 46 exact overlap 321 diagonal
+on:
+  push:
+    branches: ['ci/agent46']
+    paths:
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/count321_agent46.py'
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/Overlap321Diagonal46.lean'
+      - 'problems/ehrenborg-overlapping-321-cycles/im-results/closed-diagonal-agent46.md'
+      - '.github/workflows/overlap321-agent46.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/ehrenborg-overlapping-321-cycles
+      - name: Pin mathematical inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/ehrenborg-overlapping-321-cycles/sims/count321_agent46.py)" = b0ceccc55d27debc459cd1d0e248b97fb73a6cac
+          test "$(git hash-object problems/ehrenborg-overlapping-321-cycles/sims/Overlap321Diagonal46.lean)" = 1ccf167af841cd41252c8e88eeac9cb6bbf2a65e
+          test "$(git hash-object problems/ehrenborg-overlapping-321-cycles/im-results/closed-diagonal-agent46.md)" = a8ab2cb8ee9189422c929f55e13c713ec05924b8
+      - name: Exact independent census
+        run: python3 problems/ehrenborg-overlapping-321-cycles/sims/count321_agent46.py
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/ehrenborg-overlapping-321-cycles/sims/Overlap321Diagonal46.lean | tee "$RUNNER_TEMP/axioms.txt"
+          test "$(grep -c 'depends on axioms' "$RUNNER_TEMP/axioms.txt")" -eq 5
+          if grep -E 'sorryAx|native_decide|Lean.ofReduceBool' "$RUNNER_TEMP/axioms.txt"; then exit 1; fi
