@@ -50,3 +50,17 @@ This proves the comass lower bound uniformly over all \(2^{10}\) sign assignment
 The general dimension-eleven comass inequality gives \(\|i_{e_*}F|_{e_*^\perp}\|_*^2\le11/18\) for every 11D BVCP 4-form \(F\). Since \(2/3=12/18>11/18\), the displayed \(\beta\) cannot be such a contraction.
 
 This excludes the entire signed K5-triangle incidence family, including the normalized Cartan 3-form of \(\mathfrak{so}(5)\). It does not classify all balanced 3-forms on \(\mathbb R^{10}\), nor prove dimension-eleven nonexistence. The distinct cyclic \(10_3\) support is excluded by the linear extension obstruction in [the companion note](cyclic-10_3-extension-obstruction-agent34.md).
+
+## Reusable local form (Pasch witness)
+
+The comass argument only uses the following six-coordinate pattern. Suppose the restriction of a 3-form to an orthonormal 6-space is
+\[
+\frac1{\sqrt3}(\epsilon_1 e^{123}+\epsilon_2 e^{145}+\epsilon_3 e^{246}+\epsilon_4 e^{356}),
+\]
+with no other terms supported entirely on those six coordinates. If \(\epsilon_1\epsilon_2\epsilon_3\epsilon_4=+1\), then
+\[
+X=\frac{e_1+\epsilon_3e_6}{\sqrt2},\quad
+Y=\frac{e_2-\epsilon_2e_5}{\sqrt2},\quad
+Z=\frac{e_4+\epsilon_1e_3}{\sqrt2}
+\]
+are orthonormal and give evaluation \(\sqrt{2/3}\). Thus any such positive Pasch subsystem is by itself enough to violate the dimension-eleven comass bound. The K5 argument above guarantees at least one positive subsystem among its five four-vertex subsets.
