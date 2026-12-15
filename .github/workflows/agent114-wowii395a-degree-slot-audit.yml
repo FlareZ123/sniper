@@ -1,0 +1,36 @@
+name: Agent114 WOWII 395a degree-slot greedy audit
+on:
+  push:
+    branches: [ci/agent114]
+    paths:
+      - 'problems/wowii-395a-2domination-mode-matching/sims/GreedyDegreeSlots114.lean'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/degree_slot_greedy114.py'
+      - '.github/workflows/agent114-wowii395a-degree-slot-audit.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact assignment optimum
+        run: python3 problems/wowii-395a-2domination-mode-matching/sims/degree_slot_greedy114.py
+      - name: Install pinned Lean
+        env:
+          LEAN_VERSION: 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true problems/wowii-395a-2domination-mode-matching/sims/GreedyDegreeSlots114.lean
