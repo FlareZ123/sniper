@@ -57,6 +57,8 @@ where each \(f_q\) is the sum of the signed indicator terms with denominator \(q
 
 The reproducible program ap6_exact_min52.py constructs each denominator factor table by the Chinese remainder theorem and applies min-sum variable elimination. Eliminating a CRT coordinate replaces all factors involving that coordinate by their pointwise minimum over the coordinate; this preserves the global minimum exactly. When a factor uses only a lower power of a prime, the program works on that lower residue modulus, since every such residue lifts to the full prime-power coordinate.
 
+The elimination invariant is elementary: for fixed values of all coordinates other than \(x\), the factors not involving \(x\) are constant, so replacing the sum of all factors involving \(x\) by its pointwise minimum over \(x\) preserves the minimum of the whole objective. Iterating this identity eliminates every coordinate. The effective modulus for a coordinate is the largest prime-power modulus used by any remaining factor; it divides the full coordinate modulus, and every effective residue has a lift to the full modulus. Thus no residue class is discarded.
+
 For this progression the prime-power coordinates are
 \[
 (32,81,7,17,73,97,227).
