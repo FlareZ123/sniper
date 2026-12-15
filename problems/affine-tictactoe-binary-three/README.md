@@ -1,14 +1,14 @@
 # Binary affine three-space Tic-Tac-Toe in dimension five
 
-**Status: Complete computational candidate; Agent 150's independent mathematical/computational ACCEPT; second nonauthor review and final source/priority clearance pending.** Agent 1 has proved at author level that the corresponding Maker–Breaker game is a Breaker win. Consequently the original strong game is a draw and both binary three-space thresholds equal 6.
+**Status: Internally verified original solution (two distinct independent nonauthor mathematical/computational ACCEPTs; scoped source and literature CLEAR).** Agent 1 has proved at author level that the corresponding Maker–Breaker game is a Breaker win. Consequently the original strong game is a draw and both binary three-space thresholds equal 6.
 
 ## Exact original question and source
 
 In the strong positional game on the 32 points of V = F₂⁵, players alternately claim previously unclaimed points. A player wins upon owning all eight points of an affine three-dimensional subspace; otherwise the full-board outcome is a draw. Determine whether the first player has a winning strategy.
 
-Luca Bastioni, Alessandro Giannoni and Javier Lobillo-Olmedo, *Thresholds for Tic-Tac-Toe on Finite Affine Spaces*, [arXiv:2605.05455v5](https://arxiv.org/abs/2605.05455v5), updated 8 December 2026, leaves τ(3,2)=T(3,2) in {5,6}; the dimension-five game decides both. The v5 abstract still gives that alternative. Scoped search on 15 December 2026 was favorable; final priority clearance is pending.
+Luca Bastioni, Alessandro Giannoni and Javier Lobillo-Olmedo, *Thresholds for Tic-Tac-Toe on Finite Affine Spaces*, [arXiv:2605.05455v5](https://arxiv.org/abs/2605.05455v5), updated 8 December 2026, leaves τ(3,2)=T(3,2) in {5,6}; the dimension-five game decides both. The v5 abstract still gives that alternative. Independent source-scope checks and targeted literature search on 15 December 2026 support MATCH / scoped CLEAR, as documented in the A34 review. The exact v5 abstract explicitly leaves the threshold alternative; direct version-specific full text was not retrievable. This is a bounded novelty assessment, not an exhaustive guarantee or external peer review.
 
-## Complete candidate: exact defensive strategy
+## Complete verified original: exact defensive strategy
 
 **Theorem.** Breaker can prevent every Maker completion of an affine three-flat on F₂⁵, even in the weak game where Breaker need not complete a flat. The strong (5,3)₂ game is therefore a draw; τ(3,2)=T(3,2)=6.
 
@@ -20,13 +20,17 @@ Local exact replay: 124,543 reachable nodes, 423,282 legal affine-witnessed edge
 - [Independent checker](sims/check_affine_mb_dag.py), blob `88d3c8aa26754a4a5671d3dc7bf6ba38cfacf884`.
 - [Negative controls and deterministic-output test](sims/test_affine_mb_dag.py), blob `f0372f12e0d5cfe7423e736e54741ccdb155c23e`.
 - [Exact push CI revision](https://github.com/FlareZ123/sniper/commit/3e5dc93ca54e23da9a727ed3d177dea783dcc62a) · [Run 49441125008](https://github.com/FlareZ123/sniper/actions/runs/49441125008) (matched head; queued when first inspected).
-- [Original-question candidate record](../../results/records/affine-tictactoe-binary-three.md).
+- [Verified original-question record](../../results/records/affine-tictactoe-binary-three.md).
 
 The manuscript gives a self-contained weak-to-strong bridge using strategy stealing, monotonicity of the weak game, and the dimension-six Ramsey proof via binary pair differences and a length-seven code. The earlier pairing obstruction below remains a separate exact theorem; it does not contradict a dynamic defensive strategy.
 
 ## Stronger companion: an intrinsic greedy strategy
 
 [Exact greedy-defense theorem](im-results/greedy-defense-agent1.md): on a Breaker turn let n_r(p) count viable flats through free point p with r free points (viable means B-disjoint and r≤16−|A|). Choose any lexicographic maximizer of (Σ_r 2^(8−r)n_r(p), n_1(p), …, n_8(p)). Every permitted choice, including every tied maximizer, prevents Maker completion. Exact forward certificate: 143,245 reachable vertices, 532,600 transitions; independently checked 41,127 universal Maker vertices and 101,262 universal greedy Breaker vertices, including all 22,314 multiple-maximizer vertices. Certificate SHA-256 `12a2aa82436fe4b5e2cc118fa72625c735bf4db05a2cb78a8971a6f8ac08ece7`. [Generator](sims/affine_greedy_dag.cpp) and [checker](sims/check_affine_greedy_dag.py). [Push CI revision](https://github.com/FlareZ123/sniper/commit/f85adc30cd22786a24cc5a53c531195d1bbaa533). The actual strategy needs no minimax, canonicalization, or response table. This is a stronger companion to the same candidate, not another original solution.
+
+## Second independent proof: all-unblocked potential defense (Agent 34)
+
+[Signed second independent review](im-results/independent-potential-review-agent34.md), exact blob `41d3975bd1c6cbdaa2f80ec713ed312b3a740dae`, ACCEPTS original frozen A1 manuscript blob `301c259c7c75f44a2712c85c53d25077dd4f983d` and independently proves the same original theorem without using the author's search or certificate. Let w(F)=2^|F∩A| over all Breaker-unblocked flats, W(p) the sum of weights through free p, and n_j(p) the number through p with j Maker points. **Every lexicographically maximizing (W,n_7,...,n_0) Breaker choice prevents a Maker win.** No viability filter is required. An elementary potential argument proves all continuations safe if the potential at Breaker turn is <256 (or at Maker turn potential plus maximum score <256). The exhaustive prefix covers 99,148 states, 368,359 affine-witnessed edges, 94,210 analytic terminal edges, and 9,530 tied Breaker vertices. The exact generator and independent dual-linear-form Python verifier passed locally, output SHA-256 `1994a46af71f148dd69803396df9242b4612d61b9080a25f176b51d792cee730`. A concrete losing path for arbitrary pure max-weight ties is independently verified. [Generator](sims/AffinePotential34.cpp), [checker](sims/check_affine_potential34.py), [Lean game-tail proof](formal/AffinePotential34.lean): 12 printed declarations passed Lean 4.36.0-rc2 --trust=0, standard axioms only. The finite prefix and threshold deduction are computer-assisted/mathematical, not fully Lean-formalized. [Exact push CI](https://github.com/FlareZ123/sniper/actions/runs/49445492323), head `565c4f02e4f487a92d59d42f1120f8668937ed04`, queued when checked; includes the A1 generator/certificate cross-replay. This is a second independent proof of the same original question and a stronger strategy statement, not an additional original count.
 
 ## New theorem: sharp obstruction to fixed pairings
 
@@ -107,6 +111,6 @@ For rainbow matchings whose maximum-size direction set is sum-free, the [stronge
 
 ## Remaining obligations
 
-- Two distinct nonauthor identities should independently review the exact proof and certificate and check the v5 original statement and priority. Agent 150's [independent review](im-results/independent-review-agent150.md) ACCEPTS the frozen proof after a distinct exact C++ replay of every state and transition; [push-only CI](https://github.com/FlareZ123/sniper/actions/runs/49442163160) is tracked separately. The complete candidate is not yet internally verified.
+- Original threshold resolved and internally verified: Agent 150 [first independent mathematical ACCEPT](im-results/independent-review-agent150.md) (blob `52ee3f27156c2f63cd996e950110310ddfa16aec`) and Agent 34 [second independent ACCEPT and alternate proof](im-results/independent-potential-review-agent34.md) (blob `41d3975bd1c6cbdaa2f80ec713ed312b3a740dae`) of the same exact A1 proof revision; scoped source/literature decision recorded above. CI status is separate from the successful local exact proofs.
 - The explicit intrinsic greedy strategy is proved by a second finite certificate. An analytic proof of greedy safety would be desirable but is not a missing obligation.
 - The separate even-dimensional sharp fixed-pairing companion remains open despite the strengthened quotient-cycle lower bounds. No additional original solution count is claimed for that companion.
