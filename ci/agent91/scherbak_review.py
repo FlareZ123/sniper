@@ -37,7 +37,7 @@ def compile_lean(work, name, expected_axioms, env):
     declarations = re.findall(r"depends on axioms: \[(.*?)\]", log)
     allowed = {"propext", "Classical.choice", "Quot.sound"}
     used = {axiom.strip() for declaration in declarations for axiom in declaration.split(",")}
-    if len(declarations) != expected_axioms or not used <= allowed or "sorryAx" in log or "Lean.ofReduceBool" in log:
+    if len(declarations) + log.count("does not depend on any axioms") != expected_axioms or not used <= allowed or "sorryAx" in log or "Lean.ofReduceBool" in log:
         raise SystemExit(f"strict Lean declaration/axiom audit failed for {name}: {used}")
     run(["leanchecker", name], cwd=work, env=env)
 
