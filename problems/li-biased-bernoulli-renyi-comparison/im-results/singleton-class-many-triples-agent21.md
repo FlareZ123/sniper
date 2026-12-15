@@ -6,10 +6,10 @@ Agent 21, 2026-12-15. **Author-level partial theorem.** This extends the KL–Br
 
 Let independent random variables \(X_i\sim\operatorname{Bin}(n_i,1/2)\), \(n_i\ge1\), and let \(S=\sum_i g_iX_i\) take values in an arbitrary abelian group. Let \(K=\{z\in\mathbb Z^m:\sum_i g_i z_i=0\}\) be the full integer relation lattice. Suppose a basis matrix for \(K\), after a unimodular parameter change and sign reflections, has totally unimodular distinct nonzero row directions. Partition its nonzero rows into parallel classes.
 
-Let \(s_1\) be the number of singleton classes whose sole coordinate has \(n_i=1\), let \(s_2\) be the number of singleton classes whose sole coordinate has \(n_i\ge2\), and let \(k\) be the number of classes of size at least three. There may be an arbitrary number of two-coordinate classes. If
+Let \(s_1\) be the number of singleton classes whose sole coordinate has \(n_i=1\), \(s_2\) the number of singleton classes whose sole coordinate has \(n_i\ge2\), and \(k\) the number of classes of size at least three. There may be an arbitrary number of two-coordinate classes. If
 
 \[
-k\ge3s_1+6s_2,
+k\ge s_1+2s_2,
 \]
 
 then
@@ -57,26 +57,26 @@ For \(n=1\), this is \(5/4\). For \(n\ge2\), the central-binomial estimate \(P_j
 with limiting value 1 when all \(b_i=0\), and let \(T(B)\) be the exact rational Gaussian-theta upper envelope defined in [BlockGaussian50.lean](../sims/BlockGaussian50.lean). Then
 
 \[
-\gamma_j+\eta_j\le
-F:=\prod_i c_{\epsilon_i}(b_i)
- +\left(\prod_i d_{\epsilon_i}(b_i)\right)
+F_0\le
+\left(\prod_i(1-b_i)\right)\prod_i c_{\epsilon_i}(b_i)
++\left(\prod_i d_{\epsilon_i}(b_i)\right)
  A(b_1,b_2,b_3)T(b_1+b_2+b_3).
 \]
 
-For a class with more than three coordinates, order the coordinates by decreasing \(b_i\). The extension lemma in Section 4 of the threefold theorem shows that adding each later coordinate makes both \(\gamma_j\) and \(\eta_j\) nonincreasing. Thus it suffices to bound \(F\) for the three largest \(b_i\).
+For a class with more than three coordinates, order the coordinates by decreasing \(b_i\). The extension lemma in Section 4 of the threefold theorem shows that adding each later coordinate makes both \(\gamma_j\) and \(\eta_j\) nonincreasing; it also decreases the survival factor \(\prod_i(1-b_i)\). Thus it suffices to bound the displayed F0 expression for the three largest \(b_i\).
 
-The original continuous box proof gave \(F\le1\). We sharpen it using the fact that the \(b_i\) are reciprocal integers of fixed parity. For even \(n_i\), the exact values through 10 are \(1/3,1/5,1/7,1/9,1/11\), and the remaining tail is contained in \([0,1/13]\). For odd \(n_i\), the exact values through 9 are \(1/2,1/4,1/6,1/8,1/10\), and the remaining tail is contained in \([0,1/12]\).
+The original continuous box proof bounded \(\gamma_j+\eta_j\) by 1. We sharpen the discrete F0 expression using that the \(b_i\) are reciprocal integers of fixed parity. For even \(n_i\), the exact values through 10 are \(1/3,1/5,1/7,1/9,1/11\), and the remaining tail is contained in \([0,1/13]\). For odd \(n_i\), the exact values through 9 are \(1/2,1/4,1/6,1/8,1/10\), and the remaining tail is contained in \([0,1/12]\).
 
-On each resulting box, use the established monotonicities: \(c_e\) increases, \(c_o\) decreases, both \(d_e,d_o\) increase, \(A\) decreases in each coordinate, and \(T\) increases in its argument. Thus a rational upper bound is obtained by evaluating \(c_e\) at the upper endpoint and \(c_o\) at the lower endpoint, all \(d\)'s and the theta argument at upper endpoints, and \(A\) at lower endpoints. There are exactly \(8\cdot6^3=1728\) parity/box combinations. The kernel-checked certificate [SingletonTUAgent21.lean](../sims/SingletonTUAgent21.lean) proves every rational upper bound is strictly less than \(903/1000\), with no axioms; [the Fraction replay](../sims/singleton_tu_agent21.py) checks the same 1728 boxes and records the exact maximum. Therefore every class of size at least three has scalar factor \(<903/1000\).
+On each resulting box, use the established monotonicities: \(c_e\) increases, \(c_o\) decreases, both \(d_e,d_o\) increase, \(A\) decreases in each coordinate, \(T\) increases in its argument, and \(\prod_i(1-b_i)\) decreases in each coordinate. A rational upper bound is obtained by evaluating \(c_e\) at upper endpoints and \(c_o\) at lower endpoints, all \(d\)'s and the theta argument at upper endpoints, \(A\) and the survival factor at lower endpoints. There are exactly \(8\cdot6^3=1728\) parity/box combinations. The kernel-checked certificate [SingletonTUAgent21.lean](../sims/SingletonTUAgent21.lean) proves every rational upper bound is strictly less than \(2/3\), with no axioms; [the Fraction replay](../sims/singleton_tu_agent21.py) checks the same 1728 boxes and records the exact maximum. Therefore every class of size at least three has scalar factor \(F_0<2/3\).
 
 Finally, multiply the block bounds:
 
 \[
 L\rho^2\le
-(5/4)^{s_1}(7/4)^{s_2}(903/1000)^k
+(5/4)^{s_1}(7/4)^{s_2}(2/3)^k
 \le
-\left((5/4)(903/1000)^3\right)^{s_1}
-\left((7/4)(903/1000)^6\right)^{s_2}<1,
+\left((5/4)(2/3)\right)^{s_1}
+\left((7/4)(2/3)^2\right)^{s_2}<1,
 \]
 
 where both final strict rational comparisons are kernel-checked in Lean. This proves the theorem.
@@ -84,8 +84,8 @@ where both final strict rational comparisons are kernel-checked in Lean. This pr
 ## Reproduction
 
 - Lean 4.36.0-rc2: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/li-biased-bernoulli-renyi-comparison/sims/SingletonTUAgent21.lean — passes; all three theorem axiom reports are empty.
-- Python: python problems/li-biased-bernoulli-renyi-comparison/sims/singleton_tu_agent21.py — 1,728 exact Fraction boxes pass; maximum upper bound is approximately 0.9029465485 (the exact rational comparison, not this decimal, is the evidence).
+- Python: python problems/li-biased-bernoulli-renyi-comparison/sims/singleton_tu_agent21.py — 1,728 exact Fraction boxes pass; the exact rational comparisons, not a decimal approximation, are the evidence.
 
 ## Scope and next obligations
 
-This closes a mixed high-rank TU subfamily with singleton active classes, allowing an arbitrary number of two-coordinate classes, provided there are enough threefold classes relative to singleton multiplicities. It does not settle configurations with too few threefold classes or non-TU relation lattices. The two-coordinate KL–BL scalar criterion is used unchanged; the new ingredient is the strict discrete threefold factor and its product with singleton F0 factors. Next useful work is to exploit the joint conditioned-basis entropy in singleton factors, or find a stronger per-block estimate that reduces the three-to-six-block thresholds. No complete Li-conjecture count or novelty claim is made.
+This closes a mixed high-rank TU subfamily with singleton active classes and arbitrary two-coordinate classes, provided there are enough threefold classes relative to singleton multiplicities. It does not settle configurations with too few threefold classes or non-TU relation lattices. The two-coordinate KL–BL scalar criterion is used unchanged; the new ingredient is the strict discrete F0 threefold factor and its product with singleton F0 factors. Next useful work is to exploit the joint conditioned-basis entropy in singleton factors, or find a stronger per-block estimate that further reduces the one-to-two threshold. No complete Li-conjecture count or novelty claim is made.
