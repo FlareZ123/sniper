@@ -1,0 +1,51 @@
+name: Agent8 expanded three-shore exact component theorem
+on:
+  push:
+    branches:
+      - ci/agent8
+    paths:
+      - 'problems/imaginary-independence-root-minimum/sims/golden-coarse-support-agent8.inc'
+      - '.github/workflows/agent8-golden-three-shore-expanded.yml'
+permissions:
+  contents: read
+jobs:
+  integer-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - q: 7
+            large: 4
+            old: 2
+            coarse: '--coarse'
+            count: 52065
+          - q: 8
+            large: 5
+            old: 4
+            coarse: ''
+            count: 177750
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/imaginary-independence-root-minimum/sims
+      - name: Replay exact incremental component theorem
+        shell: bash
+        env:
+          Q: ${{ matrix.q }}
+          LARGE: ${{ matrix.large }}
+          OLD: ${{ matrix.old }}
+          COARSE: ${{ matrix.coarse }}
+          COUNT: ${{ matrix.count }}
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          cd problems/imaginary-independence-root-minimum/sims
+          test "$(git hash-object golden-small-shore-agent8.cpp.gz)" = 7bffb7a12a763ce849eaff7fcd856c1510ee6590
+          python3 golden-three-shore-agent8.py "$RUNNER_TEMP/three_shore.cpp" --max-large "$LARGE" --old-large "$OLD" $COARSE
+          g++ -std=c++17 -O3 -Wall -Wextra "$RUNNER_TEMP/three_shore.cpp" -o "$RUNNER_TEMP/three_shore"
+          "$RUNNER_TEMP/three_shore" "$Q" 3 2 | tee "$RUNNER_TEMP/result.txt"
+          grep -F "tested=$COUNT pass=$COUNT miss=0" "$RUNNER_TEMP/result.txt"
+          cat "$RUNNER_TEMP/result.txt" >> "$GITHUB_STEP_SUMMARY"
