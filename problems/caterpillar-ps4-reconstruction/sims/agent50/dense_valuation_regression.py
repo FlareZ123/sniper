@@ -62,10 +62,19 @@ def predicted(L):
 
 def leading_coefficient(L):
     s = len(L)
+    if s == 1:
+        leaves = L[0]
+        if leaves < 3:
+            return None
+        return 3 * leaves * (leaves - 1) + (6 if leaves == 3 else 0)
+    if s == 2:
+        a, b = L
+        return 6 * (a + b) + 6 * (
+            (b if a == 1 else 1 if a == 2 else 0)
+            + (a if b == 1 else 1 if b == 2 else 0)
+        )
     B = {i for i, leaves in enumerate(L) if leaves >= 2}
     tau = tau_value(L)
-    if len(L) < 3:
-        return None
     if tau <= 1:
         total = 0
         for bits in product((0, 1), repeat=s):
@@ -139,7 +148,7 @@ def main():
         expected = predicted(L)
         assert degree == expected, (L, degree, expected)
         count += 1
-        if len(L) >= 3:
+        if expected is not None:
             formula = leading_coefficient(L)
             assert coefficient == formula, (L, degree, coefficient, formula)
             leading_count += 1
