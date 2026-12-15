@@ -1,0 +1,43 @@
+name: Agent102 HAMP rank bounds
+on:
+  push:
+    branches: [ci/agent102]
+    paths:
+      - 'problems/random-sumset-fringe-tail/sims/hamp-rank-bounds-102.tar.gz.b64'
+      - '.github/workflows/agent102-hamp-rank-bounds.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/random-sumset-fringe-tail/sims/hamp-rank-bounds-102.tar.gz.b64
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euxo pipefail
+          curl --retry 4 -fsSL "https://github.com/leanprover/lean4/releases/download/v${LEAN_VERSION}/lean-${LEAN_VERSION}-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          printf '%s  %s\n' 0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b "$RUNNER_TEMP/lean.tar.zst" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Replay exact rank-two volumes and rank-three/four certificates
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object 'problems/random-sumset-fringe-tail/sims/hamp-rank-bounds-102.tar.gz.b64')" = 0701366503caca46fc3a674eda6517ca33f8a3fe
+          mkdir -p "$RUNNER_TEMP/hamp102"
+          base64 -d 'problems/random-sumset-fringe-tail/sims/hamp-rank-bounds-102.tar.gz.b64' > "$RUNNER_TEMP/hamp102.tar.gz"
+          printf '%s  %s\n' 4aed9f8aeaf5d32dd8d55005137beabfa4620ddecae1784666e2f56d45b28224 "$RUNNER_TEMP/hamp102.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/hamp102.tar.gz" -C "$RUNNER_TEMP/hamp102"
+          cd "$RUNNER_TEMP/hamp102"
+          lean --version
+          bash replay_hamp102.sh
