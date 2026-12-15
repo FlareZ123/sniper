@@ -3,6 +3,8 @@
 **Status:** Candidate completion of the remaining c>=2 branch, conditional only on the already-pinned vector-derived stratification, one-rank-per-stratum, within-stratum scalar-derived count, and central-derived all-cost lemmas. The arithmetic envelope has an exact integer regression. Independent mathematical review is requested; this is not yet internally verified and does not change the original-problem solution count.
 
 ## Setup and imported lemmas
+This route intentionally does **not** assume an exceptional-coordinate estimate such as |E|<=c. The explicit quotient-module example in [exceptional-tensor-agent19.md](exceptional-tensor-agent19.md) shows that such a module-only estimate is false even at c=2. Instead, the present envelope retains the full M_3(q) count of possible strata.
+
 
 Use the notation of [Residual fixed excess zero and one](residual-fixed-excess-agent19.md). A maximal primitive subgroup P has rank s=e+t, residual fixed excess c>=2, and nonfixed quotient size 3^q, so
 
