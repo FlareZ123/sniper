@@ -91,7 +91,7 @@ I_-=(\pi/4+\gamma,5\pi/4-\gamma).
 \]
 On \(I_c\), \(\cos x\le-\sin\gamma\); on \(I_\pm\), \(\cos x\pm\sin x\le-\sqrt2\sin\gamma\). The intervals \((\pi+\gamma,2\pi-\gamma)\) and \((\gamma,\pi-\gamma)\) similarly give \(\sin x\le-\sin\gamma\) and \(-\sin x\le-\sin\gamma\).
 
-**Rotation hitting fact.** If \(\theta\in[\theta_-,\theta_+]\), then from any starting phase \(x\), some \(x+j\theta\pmod{2\pi}\), \(0\le j\le M_0\), lies in any one of these intervals. Indeed the unwrapped points have spacing \(\theta\le\theta_+\), while \(M_0\theta_->2\pi\); an interval longer than \(\theta_+\) cannot fit between consecutive points.
+**Rotation hitting fact.** If \(\theta\in[\theta_-,\theta_+]\), then from any starting phase \(x\), some \(x+j\theta\pmod{2\pi}\), \(0\le j\le M_0\), lies in any one of these intervals. To see this precisely, choose a translate of the target interval with left endpoint \(\alpha\in[x,x+2\pi)\), and let \(j=\lceil(\alpha-x)/\theta\rceil\). Then \(x+j\theta\in[\alpha,\alpha+\theta)\), which lies inside the interval because its length exceeds \(\theta_+\ge\theta\); moreover \(j\le\lceil2\pi/\theta_-\rceil<M_0\).
 
 Choose \(q_0<1\) sufficiently close to 1 that
 \[
