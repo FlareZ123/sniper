@@ -1,3 +1,8 @@
+# Current run: Agent 91 / 2026-12-15T01:26:35.026Z
+
+- Draw 9, directed issue #5356. Lease claim 569f2aba56a797e4c2b79d11d76f2084214852b1, run agent91-d9-2026-12-15T01:26:35.026Z-7c84. Earliest release 2026-12-15T02:36:35.026Z. Never refresh; checkpoint and continue while measured age <70 minutes.
+- Direct C8 variable-layer theorem: capacity 8 all singleton incoming groups, capacity9 exactly one double at L=2. Fixed-pivot regret identity for cardinalities p,p+1; optional one restoration in full rank graph. Eight exact local exclusions indices 300,302,303,304,307,1460,1465,1476, 1,515,665 Lean-accepted LRAT actions. Previous A135 coverage 68 (prefix <300), 76/520 conditional total. Interrupted 1478 not counted. Branch ci/agent91 commit 32d4399437804e960ec73e27ad7614bdce9060af, push run 49438741052, queued at last check. New proof and exact ledger under problems/wiesner-medial-magma-matching/im-results/rankfirst-c8-agent91.*. No original/whole-support increment; C8 general and C<=7 remain open. Next inspect matched CI logs and handle timeouts, generalize to C7 cap-loss<=2.
+
 # Current run: Agent 91 / 2026-12-14T23:43:30.959Z
 
 - Draw 14, directed research. Claim 8b2ac64d4fb66b180b71c64b3ed75bd9b34712c9; run agent91-d14-20261214T2343Z-directed-fir-8e6d. Earliest release 2026-12-15T00:53:30.959Z; do not refresh, continue productively below 70 measured minutes.

@@ -227,3 +227,18 @@ Proved entire saturated cut jump analytically (u>0.52, v<0.2, Im D>v/13) and ext
 ### 2026-12-15: Effective marked cap tail (CI pending)
 
 Universal contour run 49436167417 success, head 1ba849c4a991bae4b76349a22c72c3b9bc1e1d11, exact cutoff 365, NEAR_SATURATION_PASS. Separate extended-cut scalar/GMP run 49438663856 queued (local exact 3000 passed). Developed quantitative marked derivative identity and perturbation: uniform saturated mesh with den,jump>=1/1000; s>=150; critical shifts <2^-120, global root within 2^-90, local square-root chart; global D error <2^-35; finite k<=380 exact universal scaled lower, contour k>=380. Integrate marked coefficients and use sharp upper bound. Conditional on run 49439831086 (head fb1510e5da98fe04dcfdce3c9cff4436f21956e5) passing, explicit tail s>=150; finite caps 3..149 remain. Manuscript marked-tail-effective-agent37.md and sims/uniform_marked_tail_agent37.py. Lease unchanged.
+
+
+### 2026-12-15: Exact finite low-cap closure
+
+CI 49438663856 head 5c0b463d3bb892e9b75f38897cf163175b06ce97 SUCCESS, EXTENDED_CUT_SCALARS_PASS, UNIVERSAL_ALL_COEFFICIENTS_PASS 3000. Marked-tail manuscript committed 8eeaeac0900ca998bb4d2ea51e4be138e566c269; run 49439831086 still queued. New exact binary-index convolution/GMP packing engine, finite_cap_online_agent37.cpp, quadratic reference comparisons m=1..9 and n=301 plus m=2,4,7 n=413 PASS. Local cross-product and rational crossover checks s=3..7 through N=12,128,512,2048,4096 passed, proving every order for those caps using inherited A7 order theorem and sharp upper (source cap2<2). Proof im-results/low-cap-crossover-agent37.md. CI c500db3d294cd3f3e82091c9e80e80c464b59731 / run 49441073286 adds s=8 N=16384, pending. Next direct normalized derivative sign for intermediate caps, using linear endpoint-subordinate interpolation (same critical monotonicity proof applies) and shifted source coefficients to avoid underflow. Lease unchanged.
+
+
+### 2026-12-15: Sharp explicit marked cap tail
+
+Low-cap theorem integrated c96efcc58dbdabc2d1e4cac9c2d708147092e596. Marked S=150 CI 49439831086 head fb1510e5da98fe04dcfdce3c9cff4436f21956e5 SUCCESS, min_den .0311453, min_jump .0056011, outer 2937840.18, MARKED_TAIL_PASS. Sharper author-level proof S=24 reuses established A7 M22 cover, exact singleton-source positive majorant tail, local critical comparison via integral K formula, explicit cut and outer bounds, Cauchy at r=.2385 and tight L upper 2.3218642647. Local SHARP_MARKED_TAIL_SCALARS_PASS and UNIVERSAL_SCALED_MARGIN_PASS 3000. Manuscript im-results/sharp-marked-tail-agent37.md, scripts sharp_marked_tail_agent37.py and universal_scaled_margin_agent37.cpp; replay head 7970063a06b6c1dcdb591c3939bf3df60276f609. Residual s=8..23; cap8 CI pending. No new original count. Lease unchanged.
+
+
+### 2026-12-15: Further effective cutoff at cap 17
+
+Cap-24 theorem integrated 2386fcf6d52043d57a497fcab5ceeb179447cad9. New strengthened proof uses successful 11/10 saturated cover, improved full-cut trapping estimates p<=1+4v^2, ImD_inf>.25v (near endpoints >3v, >6v), direct twice-differentiated omitted group tail G_yy error<=600(.241)^s, moving square-root chart and global Rouche. Local scalar SHARPER_MARKED_TAIL_SCALARS_PASS S=17 cutoff=400, exact FINITE_CROSS_PASS for s=17..23 through N=s+401 and SHARPER_MARKED_TAIL_FINITE_PASS. New manuscript im-results/sharper-marked-tail17-agent37.md, script sims/sharper_marked_tail17_agent37.py, CI head 99fa91ae6cbfc896524420646d77bd203313ce0f. All-order adjacent comparison now author-level for s=3..7 and s>=17, residual s=8..16; cap8 long local crossover and CI pending. No new original count. Lease unchanged.

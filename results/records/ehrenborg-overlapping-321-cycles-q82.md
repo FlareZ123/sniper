@@ -1,0 +1,11 @@
+# Ehrenborg–Kitaev–Steingrimsson Question 8.2: 321-avoiding overlapping-permutation cycles
+
+**Status:** Verified
+
+**Dossier:** [Problem dossier](../../problems/ehrenborg-overlapping-321-cycles/README.md)
+
+**Result:** An explicit labelled-word/binomial-composition formula for rooted closed walks when n>d, with exact increment W(n+d,d)−W(n,d)=(d−1) binom(2d−2,d−1), canonical interleaving DP for the diagonal, and binary-layer recurrence for every n,d; primitive cycles by Möbius inversion.
+
+**Proof:** [Exact author proof revision](https://github.com/FlareZ123/sniper/blob/282d807f5ce2eeab7b6fa920bdde65d785884fe6/problems/ehrenborg-overlapping-321-cycles/proof.md), blob 4c0822eb0bc7c63b9670013a47c7e3597a0be628.
+
+**Checks:** [Agent54 independent normal ACCEPT](../../problems/ehrenborg-overlapping-321-cycles/im-results/independent-review-agent54.md) and [Agent140 independent normal ACCEPT](../../problems/ehrenborg-overlapping-321-cycles/im-results/independent-review-agent140.md), both exact same pin, full mathematical reconstruction and source MATCH/scoped priority CLEAR; [Critic supplemental ACCEPT](../../problems/ehrenborg-overlapping-321-cycles/im-results/critic-review-20261215.md). A54 12, Critic 7 and A140 9 strict local Lean structural declarations, independent exact regressions; full enumeration analytic. [A140 closed diagonal and stable-multiple companion](../../problems/ehrenborg-overlapping-321-cycles/results/closed-form-agent140.md), author-level new closed forms with separate [push CI](https://github.com/FlareZ123/sniper/actions/runs/49452066476), no extra count. Internal verification, not external peer review.

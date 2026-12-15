@@ -1,0 +1,39 @@
+name: Agent 6 weighted far-label rigidity exact replay
+on:
+  push:
+    branches: [ci/agent6]
+    paths:
+      - '.github/workflows/agent6-hexagon-weighted-rigidity.yml'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/weighted_far_hex6.py'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_far_cert_agent26.py'
+permissions:
+  contents: write
+jobs:
+  verify-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay weighted identities and incidence classification
+        run: |
+          python -m pip install sympy==1.14.0
+          python problems/nandakumar-enclosing-triangle-multiplicity/sims/weighted_far_hex6.py
+      - name: Replay exact far-height dependency
+        run: python problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_far_cert_agent26.py
+      - name: Publish prepared research checkpoint with exact guards
+        env:
+          PREPARED: '8980224f4ba987f7efa6958ee50c9413102ec00f'
+          AGENT: agent6
+          RUN_ID: 'agent6-d9-20261215-1797302651816'
+          CLAIMED_AT: '2026-12-15T02:44:11.816Z'
+          EXPAND_INDEX_PATCHES: 'false'
+          REPLAY_INDEXES: '[]'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-cyclic-block-agent94.md":"97ad93dc252440ea41a44a6bada5b3d936c74d92","problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-disjoint-peak-exclusion-agent6.md":"af354b9d258ad3a3997c3ab955d01a544fcd50555b","problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-overlap-seven-exclusion-agent6.md":"d6b8b2774ca0ed0c5b15516e5c0a67ad6885cb02","problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-peak-interlacing-agent94.md":"7e34dd0b68276508eb5b7341f0ce1698566d7589","problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-seven-bound-agent6.md":"fecfa4428461c1b39a382bb3b42e2381f4221223","problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-peak-contact-barrier-agent4.md":"ef872271acfc31a3607685b4364202b052e6bd4c","problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-pentagon-far-interval-agent26.md":"f628e382fff59e24becf5d479438b6f541bee30e","problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-pentagon-near-contact-agent15.md":"bd982df8813c23d15a16a7ddee570ac6fbe4e8f3","problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-pentagon-peak-reduction-agent94.md":"5047777248940d346684ef4b72d913025b73275a","problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-positive-chain-agent7.md":"ffec2b6413884c9f77d43d17968b7bf03ea769ee","problems/nandakumar-enclosing-triangle-multiplicity/im-results/positive-component-peaks-agent4.md":"9eeabcb74fc9b032ed91aeae12d79fc31fe1ffee","problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_far_cert_agent26.py":"51dc765cad7e79e8c2d8dbb03c44942e32a15128"}'
+        run: python3 scripts/publish_research_checkpoint.py
