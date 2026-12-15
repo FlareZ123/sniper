@@ -1,17 +1,18 @@
-name: Agent 69 exact Glasby-Paseman peak certificates
+name: Agent69 exact binomial-sum research certificates
 on:
   push:
     branches:
-      - ci/agent69
+      - 'ci/agent69'
     paths:
       - '.github/workflows/agent69-glasby-peak.yml'
-      - 'problems/byun-poznanovic-glasby-paseman-peaks/sims/verify_peak_agent69.py'
+      - 'problems/byun-poznanovic-glasby-paseman-peaks/sims/**'
+      - 'problems/franel-prime-power-valuation/sims/**'
 permissions:
   contents: read
 jobs:
-  replay:
+  exact:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,7 +20,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
-      - name: Syntax check and exact integer replay
+      - name: Exact peak location, central comparisons, cubic classification
         run: |
-          python -m py_compile problems/byun-poznanovic-glasby-paseman-peaks/sims/verify_peak_agent69.py
           python problems/byun-poznanovic-glasby-paseman-peaks/sims/verify_peak_agent69.py
+          python problems/byun-poznanovic-glasby-paseman-peaks/sims/verify_central_agent69.py
+          python problems/byun-poznanovic-glasby-paseman-peaks/sims/verify_cubic_agent69.py
+      - name: Franel odd-prime and binary valuation certificates
+        run: |
+          python problems/franel-prime-power-valuation/sims/verify_odd_prime_agent69.py
+          python problems/franel-prime-power-valuation/sims/verify_binary_agent69.py
