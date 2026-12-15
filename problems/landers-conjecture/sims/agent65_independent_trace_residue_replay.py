@@ -58,6 +58,28 @@ def verify(row):
             assert not feasible, ("feasible scalar witness", row, P, K)
 
 
+def lean_source(rows):
+    lines = [
+        "import Std",
+        "set_option maxRecDepth 100000",
+        "set_option maxHeartbeats 100000000",
+        "",
+        "def hasWitness (Q B q N M Pmax Kmax : Nat) : Bool :=",
+        "  (List.range (Pmax + 1)).any (fun P =>",
+        "    (List.range (P + 1)).any (fun K =>",
+        "      decide (N <= P ∧ P <= M * K ∧ P % 2 = K % 2 ∧",
+        "        Q * Q * P <= B + Q * K ∧ K <= Kmax ∧ K * K % q = N % q)))",
+        "",
+    ]
+    for i, row in enumerate(rows, 1):
+        _, _, lam, _, q, Q, N, L, _, _, M, Pmax, Kmax, _ = row
+        B = lam * (L - 1)
+        lines.append(
+            f"theorem certificate_{i:02d} : hasWitness {Q} {B} {q} {N} {M} {Pmax} {Kmax} = false := by decide"
+        )
+    return "\\n".join(lines) + "\\n"
+
+
 def main():
     with CSV_PATH.open(newline="") as f:
         reader = csv.DictReader(f)
@@ -69,9 +91,12 @@ def main():
     for row in rows:
         verify(row)
     triples = {(r[0], r[1], r[2]) for r in rows}
+    assert len({(r[0], r[1], r[2], r[3]) for r in rows}) == len(rows)
     mechanisms = Counter(r[-1] for r in rows)
     assert len(rows) == 44 and len(triples) == 28
     assert mechanisms == {"binary-residue": 31, "multilevel": 2, "constant": 11}
+    lean_path = CSV_PATH.parents[1] / "formal" / "Agent65TraceResidue.lean"
+    assert lean_path.read_text() == lean_source(rows), "Lean scalar certificates are stale"
     print("PASS independent direct certificate replay")
     print(f"rows={len(rows)} distinct_parameter_triples={len(triples)} mechanisms={dict(mechanisms)}")
 
