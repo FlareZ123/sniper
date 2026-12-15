@@ -1,3 +1,4 @@
+-- Replayed by the default-branch-registered push workflow.
 import Init
 import Lean.Elab.Tactic.Omega
 
