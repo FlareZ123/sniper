@@ -6,6 +6,10 @@
 
 **Width-six full cycle exclusion (Agent116, new author-level result).** For fixed epsilon>0 and sufficiently large a, W≤(6−epsilon)log₂a forces every nontrivial SCC to be an equal-order nonternary mutual pair (gap h); all longer cycles are excluded. If there are two active primes, each active order exceeds W/2. Integer collinearity of rescaled odd cofactors, a near-equal ternary separation and 2-adic descent give the proof. Thus det M=0 exactly for an equal-order pair, otherwise 1. Combining A141's residue bound gives unconditional det M=1 for W≤4log₂a+C, C<2log₂3; his same-true-order Ridout result leaves only opposite-sign pairs at any fixed additive C. Independent review pending. No original solution or literal census extension. [Full proof](../im-results/log-cycle-collinearity-agent116.md); [Lean checks](../sims/LogCycle116.lean).
 
+## Opposite-sign CRT exclusions (Agent116)
+
+**Opposite-sign cyclotomic CRT exclusion (Agent116).** With equal order h=gap, 5|h cannot occur at W≤(30/7−epsilon)log₂a, for either sign type. The new opposite-sign proof divides the cofactors by the two smaller factors y±1, uses exact CRT and integer rounding to force e=h/2 dividing y=2^(e/5), impossible. More generally every fixed odd d|e with phi(d)/d<3/4 is excluded at any fixed additive width W≤4log₂a+C, via the polynomial cofactor quotient J forced to zero; a general fixed-divisor quotient criterion is provided. Large prime e and other opposite-sign residuals remain. Four scalar Lean checks local pass; author-level, no complete original solution. [Full proof](../im-results/opposite-cofactor-crt-agent116.md); [Lean checks](../sims/OppositeCofactor116.lean).
+
 ## High-order SCC rigidity and half-span reduction
 
 Let (p_0<\cdots<p_{n-1}) be the consecutive-prime block, (W=p_{n-1}-p_0), (d_j=\operatorname{ord}_{p_j}(2)), and (h_j=\operatorname{lcm}(2,d_j)). The source matrix has entries (M_{ij}=1\) iff (h_j\mid p_i-p_j), including the diagonal.
