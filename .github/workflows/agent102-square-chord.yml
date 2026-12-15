@@ -1,0 +1,23 @@
+name: Agent 102 quantitative square-chord diagnostics
+on:
+  push:
+    branches:
+      - ci/agent102
+    paths:
+      - '.github/workflows/agent102-square-chord.yml'
+      - 'problems/square-random-lines-largest-cell/sims/quantitative102.py'
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/square-random-lines-largest-cell/sims/quantitative102.py
+          sparse-checkout-cone-mode: false
+      - name: Run exact rational and sampled local-law diagnostics
+        run: python3 'problems/square-random-lines-largest-cell/sims/quantitative102.py'
