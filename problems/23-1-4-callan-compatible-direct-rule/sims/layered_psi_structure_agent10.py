@@ -314,6 +314,7 @@ def decreasing_prefix_before_one(p):
 
 def check_general(max_n):
     total_avoiders = 0
+    total_k1 = 0
     total_targets = 0
     total_successors = 0
     for n in range(1, max_n + 1):
@@ -326,6 +327,12 @@ def check_general(max_n):
             t = psi_general(list(p))
             assert is_callan(t), (p, "Psi did not produce a Callan tree")
             assert inverse_psi(t) == list(p), (p, inverse_psi(t))
+            if p[-1] == 1:
+                k1_children = [inverse_psi(child) for child in grow_callan(t)]
+                expected_k1 = [[x + 1 for x in p[:-1]] + [1, 2],
+                               [x + 1 for x in p[:-1]] + [2, 1]]
+                assert k1_children == expected_k1, (p, k1_children, expected_k1)
+                total_k1 += 1
             if not decreasing_prefix_before_one(p):
                 continue
 
@@ -363,7 +370,7 @@ def check_general(max_n):
         total_targets += target_count
         print(f"n={n}: {avoider_count} avoiders; {target_count} with decreasing prefix before 1")
     print(
-        f"PASS: {total_avoiders} avoiders; {total_targets} target parents; "
+        f"PASS: {total_avoiders} avoiders; {total_k1} exact k=1 cases; {total_targets} target parents; "
         f"{total_successors} exact successors checked through n={max_n}"
     )
 
