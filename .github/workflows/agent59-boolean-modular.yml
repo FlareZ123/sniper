@@ -1,0 +1,23 @@
+name: Agent59 Boolean modular certificate
+on:
+  push:
+    branches:
+      - ci/agent59
+    paths:
+      - 'problems/boolean-zeta-catalan-eigenspaces/sims/check_mod5_module59.py'
+      - '.github/workflows/agent59-boolean-modular.yml'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify fixed-size certificate and direct regressions
+        run: python3 problems/boolean-zeta-catalan-eigenspaces/sims/check_mod5_module59.py --max-degree 150
