@@ -112,7 +112,17 @@ q & \sum_{j\text{ even}}m_j & \sum_{j\text{ odd}}m_j &
 8 & \ge 35 & \ge 4 & \ge 85 & \ge 10
 \end{array}
 \]
-These are additional integer constraints, not an exclusion of either branch.
+The aggregate consequences are \(M(1)\ge32\) and \(M'(1)\ge71\) for q=7, and \(M(1)\ge39\), \(M'(1)\ge95\) for q=8. Thus the total clique counts and total vertex--clique incidences satisfy
+\[
+\begin{array}{c|rr}
+q & P_H(1) & P_H'(1)\\
+\hline
+7 & \ge 4255 & \ge 25095\\
+8 & \ge 4390 & \ge 25695
+\end{array}
+\]
+(the displayed lower bounds are themselves multiples of 5, as required).
+\nThese are additional integer constraints, not an exclusion of either branch.
 
 ## Formal and executable artifacts
 
