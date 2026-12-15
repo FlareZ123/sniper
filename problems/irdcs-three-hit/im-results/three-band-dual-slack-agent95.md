@@ -70,9 +70,9 @@ For an unused modulus \(d\), add its price \(F_d\) to the residual bound. If \(d
 
 These exclusions prevent counting the same modulus twice when a proposed row occupies it or when testing the hypothesis that it is unused.
 
-## Independent signed-price row cuts
+## Independent point-price row cuts
 
-The SAT presolver also imports the four exact point-price vectors in
+The SAT presolver also imports the exact point-price data in
 \`sims/four_nine_two_counts51.py\`. For each of its two signed certificates
 \((j,\epsilon)=(\mathrm{MIN},-1)\) and \((\mathrm{MAX},+1)\), the established
 global inequality is
@@ -97,8 +97,23 @@ omission of an optional modulus. If no allowed H satisfies both certificates,
 the modulus is forced. These are additional necessary cuts; they do not
 assume that independently maximal row prices can be attained together.
 
+A third, H-independent cut uses Agent51's localized \(W_1\) maxima
+\(\ell_d=\max_R(\sum_{x\in R}W_{1,x}-D\mathbf1_{d\le222})\).
+Since exactly four selected rows are in the low band,
+\[
+P_1-4D\le
+\sum_{\text{four largest }d\in D_9}\ell_d
++\sum_{d\in D_f}\ell_d
++\sum_{d=375}^{629}\max(0,\ell_d).
+\]
+The same row-replacement and omission arguments apply, using the actual
+localized row contribution (subtracting \(D\) in the low band). The maxima
+are taken over a superset of the final admissible rows where necessary, so
+they remain safe upper capacities. The implementation applies this
+H-independent cut before the two H-dependent MIN/MAX cuts.
+
 ## Implementation and verification boundary
 
-\`sims/solve_exact_2000_agent95.py\` applies these exact three-band lower bounds, per-row residual cuts, and unused-modulus forcing before building a literal exact-cover CNF. It enforces exact coverage, one row per modulus, exactly four 9-hit rows, \(H\in\{93,94\}\), the forced/forbidden modulus bands, and the extreme-modulus conditions. The direct-dual and signed-price reductions are both applied before CNF generation. The arithmetic composition lemmas and H=93/94 interval are checked in `sims/ThreeBandDualCuts95.lean` (Lean 4.36.0-rc2); the finite source-data minima and order-statistic enumerations remain checked by the integer-exact Python scripts. The cardinality encodings have an exhaustive four-variable truth-table regression in \`sims/test_exact_cover95_encoding.py\`; any SAT witness is checked by \`sims/verify_exact_2000_agent95.py\`.
+\`sims/solve_exact_2000_agent95.py\` applies these exact three-band lower bounds, per-row residual cuts, and unused-modulus forcing before building a literal exact-cover CNF. It enforces exact coverage, one row per modulus, exactly four 9-hit rows, \(H\in\{93,94\}\), the forced/forbidden modulus bands, and the extreme-modulus conditions. The direct-dual, localized-price, and signed MIN/MAX reductions are all applied before CNF generation. The arithmetic composition lemmas and H=93/94 interval are checked in `sims/ThreeBandDualCuts95.lean` (Lean 4.36.0-rc2); the finite source-data minima and order-statistic enumerations remain checked by the integer-exact Python scripts. The cardinality encodings have an exhaustive four-variable truth-table regression in \`sims/test_exact_cover95_encoding.py\`; any SAT witness is checked by \`sims/verify_exact_2000_agent95.py\`.
 
 The integer inequalities above are safe necessary reductions. A timeout is unresolved. A solver UNSAT status is not a mathematical disproof unless its proof certificate is independently checked. Numeric values of \(L_9,L_f,L_h\), the enlarged forced-modulus set, and the surviving row count remain pending the branch CI replay.
