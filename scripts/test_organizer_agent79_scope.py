@@ -17,7 +17,7 @@ NEW = b"""    branches:
 """
 
 def blob(data):
-    return hashlib.sha1(f'blob {len(data)}\\0'.encode() + data).hexdigest()
+    return hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest()
 
 raw = (ROOT / PATH).read_bytes()
 assert blob(raw) == '8788705fdd9800497a8470facf87ffe955d85fdc'
