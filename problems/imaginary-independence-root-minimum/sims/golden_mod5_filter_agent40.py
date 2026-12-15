@@ -38,6 +38,15 @@ def mod5_signature(coeffs: list[int]) -> tuple[int, int, int, int]:
     return p1 % 5, pm1 % 5, dp1 % 5, dpm1 % 5
 
 
+def shore_subtracted_mod5_targets(q: int, k: int = 12) -> tuple[int, int, int, int]:
+    """Necessary signature of P_H - ((1+x)^k + (1+x)^q - 1)."""
+    degree = max(k, q)
+    pure = [comb(k, j) + comb(q, j) for j in range(degree + 1)]
+    pure[0] -= 1
+    signature = mod5_signature(pure)
+    return tuple((-value) % 5 for value in signature)
+
+
 def _is_clique(mask: int, adjacency: list[int]) -> bool:
     remaining = mask
     while remaining:
@@ -251,6 +260,8 @@ def _brute_clique_polynomial(
 def self_test() -> None:
     f = [1, 0, 3, 0, 1]
     assert quartic_residue(f) == (0, 0, 0, 0)
+    assert shore_subtracted_mod5_targets(7) == (2, 1, 1, 0)
+    assert shore_subtracted_mod5_targets(8) == (4, 1, 0, 0)
     rng = random.Random(40)
     for _ in range(250):
         quotient = [rng.randint(-5, 5) for _ in range(rng.randint(1, 12))]
