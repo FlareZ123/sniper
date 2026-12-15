@@ -1,10 +1,12 @@
-name: Agent 69 independent cyclomatic graph proof
+name: Agent 69 subcubic bipartite vertex and edge hardness
 on:
   push:
     branches: [ci/agent69]
     paths:
       - '.github/workflows/agent69-cyclomatic-review.yml'
-      - 'problems/metric-dimension-cyclomatic-fpt/sims/**'
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/MetricGate69.lean'
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/SubcubicRouter69.lean'
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/subcubic_router69.py.gz'
 permissions:
   contents: read
 jobs:
@@ -18,18 +20,18 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: problems/metric-dimension-cyclomatic-fpt
-      - name: Pin and extract reviewed sources
+      - name: Pin and extract sources
         shell: bash
         run: |
           set -euxo pipefail
           p=problems/metric-dimension-cyclomatic-fpt/sims
-          test "$(git rev-parse HEAD:$p/CyclomaticHardness2.lean.gz)" = f4eff9ff2fd8aaf58468236a2a62ffd27eb4b2db
-          test "$(git rev-parse HEAD:$p/CyclomaticCompanions.lean.gz)" = 3f253fbb435d34b0139aaadb4f6d46ecc6cc78b1
-          test "$(git rev-parse HEAD:$p/cyclomatic_hardness.py.gz)" = ee26f9d50d92fa0c79e2a3b2986c6c217c39baa6
-          test "$(git rev-parse HEAD:$p/edge_cyclomatic.py.gz)" = 858d121d31d20873546b4494cc10bdac1e4ca96a
-          test "$(git rev-parse HEAD:$p/metric_companions_check.py.gz)" = b27a5319ab19a478a460c42afa7feb1b9b4ae301
-          for f in CyclomaticHardness2.lean CyclomaticCompanions.lean cyclomatic_hardness.py edge_cyclomatic.py metric_companions_check.py; do gzip -dc "$p/$f.gz" > "$RUNNER_TEMP/$f"; done
-          cp "$p/MetricGate69.lean" "$RUNNER_TEMP/"
+          test "$(git rev-parse HEAD:$p/MetricGate69.lean)" = b2249d496f38efc7f4d6831d54cb01701092d56e
+          test "$(git rev-parse HEAD:$p/SubcubicRouter69.lean)" = 3f39c536192646433125d872a3fbcff2fb048a90
+          test "$(git rev-parse HEAD:$p/subcubic_router69.py.gz)" = b2ff0cedf69ff8e446cb16609f399a92b73ab4ea
+          cp "$p/MetricGate69.lean" "$p/SubcubicRouter69.lean" "$RUNNER_TEMP/"
+          gzip -dc "$p/subcubic_router69.py.gz" > "$RUNNER_TEMP/subcubic_router69.py"
+          cd "$RUNNER_TEMP"
+          printf '%s  %s\n' 'b770dac3f170d24d2b395077fdd9a10bc7060f4b4f6bbe302318e2a32cd3f9d2' subcubic_router69.py '922b15c45eefdc72515db78225231c5c358438fde2e4cd90832ffe0b8ee05f2e' SubcubicRouter69.lean | sha256sum --check
       - name: Install pinned Lean
         shell: bash
         run: |
@@ -40,34 +42,28 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Kernel check author and independent graph lemmas
+      - name: Strict graph and simultaneous collision proof checks
         shell: bash
         run: |
           set -euxo pipefail
           cd "$RUNNER_TEMP"
           lean --version
-          lean --trust=0 --error=hasSorry -DwarningAsError=true -o CyclomaticHardness2.olean CyclomaticHardness2.lean | tee base-lean.log
-          LEAN_PATH="$RUNNER_TEMP" lean --trust=0 --error=hasSorry -DwarningAsError=true CyclomaticCompanions.lean | tee companion-lean.log
-          lean --trust=0 --error=hasSorry -DwarningAsError=true MetricGate69.lean | tee gate-lean.log
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o MetricGate69.olean MetricGate69.lean | tee gate.log
+          LEAN_PATH="$RUNNER_TEMP" lean --trust=0 --error=hasSorry -DwarningAsError=true SubcubicRouter69.lean | tee subcubic.log
           python - <<'PY'
           import re
           from pathlib import Path
           allowed={"propext","Classical.choice","Quot.sound"}
-          for f in ("base-lean.log","companion-lean.log","gate-lean.log"):
-              lines=Path(f).read_text().splitlines()
-              reports=[line for line in lines if "depends on axioms:" in line or "does not depend on any axioms" in line]
-              assert reports,f
+          for f,n in (("gate.log",18),("subcubic.log",19)):
+              reports=[line for line in Path(f).read_text().splitlines() if "depends on axioms:" in line or "does not depend on any axioms" in line]
+              assert len(reports)==n,(f,len(reports))
               for line in reports:
                   m=re.search(r"depends on axioms: \[(.*?)\]",line)
-                  if m: assert set(x.strip() for x in m[1].split(",") if x.strip()) <= allowed,line
-              if f=="gate-lean.log": assert len(reports)==18,len(reports)
-              print(f,len(reports),"standard-axiom or axiom-free reports")
+                  if m: assert set(x.strip() for x in m[1].split(",") if x.strip())<=allowed,line
+              print(f,n,"standard-axiom or axiom-free reports")
           PY
-      - name: Verify finite literal BFS regressions
+      - name: Literal all-vertex and all-edge BFS regressions
         shell: bash
         run: |
           set -euxo pipefail
-          cd "$RUNNER_TEMP"
-          python cyclomatic_hardness.py
-          python edge_cyclomatic.py
-          python metric_companions_check.py
+          python -u "$RUNNER_TEMP/subcubic_router69.py" --full
