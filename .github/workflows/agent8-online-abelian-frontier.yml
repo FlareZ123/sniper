@@ -7,6 +7,7 @@ on:
     paths:
       - 'problems/online-abelian-thue-game/sims/AbelianBlocked8.lean'
       - 'problems/online-abelian-thue-game/sims/abelian_minimax_critic.cpp'
+      - 'problems/online-abelian-thue-game/sims/verify_blocked_seven_colors_agent8.cpp'
       - 'problems/online-abelian-thue-game/sims/test_critic_frontier_agent8.sh'
       - 'problems/online-abelian-thue-game/im-results/blocked-mask-lean-agent8.md'
       - '.github/workflows/agent8-online-abelian-frontier.yml'
@@ -25,6 +26,7 @@ jobs:
           sparse-checkout: |
             problems/online-abelian-thue-game/sims/AbelianBlocked8.lean
             problems/online-abelian-thue-game/sims/abelian_minimax_critic.cpp
+            problems/online-abelian-thue-game/sims/verify_blocked_seven_colors_agent8.cpp
             problems/online-abelian-thue-game/sims/test_critic_frontier_agent8.sh
           sparse-checkout-cone-mode: false
       - name: Install pinned Lean 4.36.0-rc2
