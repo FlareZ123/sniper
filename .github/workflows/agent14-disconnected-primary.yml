@@ -1,0 +1,24 @@
+name: Agent 14 isolated primary residue gates
+on:
+  push:
+    branches: [ci/agent14]
+    paths:
+      - '.github/workflows/agent14-disconnected-primary.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/q-polynomial-equitable-partitions/sims/DisconnectedPrimary14.lean'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/q-polynomial-equitable-partitions/sims/DisconnectedPrimary14.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - run: lean --trust=0 -DwarningAsError=true --error=hasSorry problems/q-polynomial-equitable-partitions/sims/DisconnectedPrimary14.lean
