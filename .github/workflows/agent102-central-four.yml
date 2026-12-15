@@ -9,19 +9,27 @@ on:
 permissions:
   contents: read
 jobs:
-  census:
+  verify:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    strategy:
-      matrix:
-        center: [0, 1]
     steps:
       - uses: actions/checkout@v4
-      - run: |
+        with:
+          sparse-checkout: |
+            problems/random-sumset-fringe-tail/sims/central_corank4_agent102.cpp
+            problems/random-sumset-fringe-tail/sims/CentralCorank102.lean
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Exact census
+        run: |
+          test "$(git hash-object problems/random-sumset-fringe-tail/sims/central_corank4_agent102.cpp)" = 9393920731450ace57da9c6cb6da69caa1a72309
+          test "$(git hash-object problems/random-sumset-fringe-tail/sims/CentralCorank102.lean)" = 30184d6185e2675ca8b6b7953512c62823f9164e
           g++ -std=c++20 -O3 -Wall -Wextra problems/random-sumset-fringe-tail/sims/central_corank4_agent102.cpp -o /tmp/corank4
-          /tmp/corank4 ${{ matrix.center }} 4
-  lean:
-    uses: ./.github/workflows/lean-replay.yml
-    with:
-      source: problems/random-sumset-fringe-tail/sims/CentralCorank102.lean
-      artifact_label: agent102-central-four
+          /tmp/corank4 0 4
+          /tmp/corank4 1 4
+      - name: Lean 4.36.0-rc2
+        run: |
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          /tmp/lean-4.36.0-rc2-linux/bin/lean --trust=0 --error=hasSorry problems/random-sumset-fringe-tail/sims/CentralCorank102.lean
