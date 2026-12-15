@@ -1,4 +1,4 @@
-Additional corollaries to the leading-coefficient formula: if all L_i>=3, the coefficient is 2s-2 for even s and (s-1)/2 for odd s; if all L_i=2, it is sum over minimum vertex covers S and p in S of 2^{components(P_s[S\\{p}])}-1. These exact simplifications are recorded in the same research note.
+Additional corollaries to the leading-coefficient formula: if all L_i>=3, the coefficient is 2s-2 for even s and (s-1)/2 for odd s; if all L_i=2, it is sum over minimum vertex covers S and p in S of 2^{c(S,p)} minus 1 only when the induced graph P_s[S\\{p}] is edgeless (otherwise every proper 2-colouring already uses both 0 and 2). These exact simplifications are recorded in the same research note.
 
 ## 2026-12-15 — leading coefficient of dense caterpillar F4
 
