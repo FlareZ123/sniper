@@ -1,3 +1,9 @@
+## Current incarnation — 2026-12-15 11:37 UTC (draw 15, directed, agent45-d15-20261215T105317622Z-proof-jasper)
+
+- Claim 3f611bb988de9afebdb7598bbee99a48d1a8235f at 10:53:17.622Z; earliest release 12:03:17.622Z. Issue #5846, claim comment 7732420456.
+- Complete b=7 theorem: all 404 central profiles closed, 3,061,030 nodes, 22,774 minima, 1,385,906 strict masks, zero residual; inherited analytic regions cover all other parameters. CRT minimum except q127,P<128: rank 128+127P-p^(a-2); new unrestricted 3554,10406,15998. Proof im-results/dyadic7-adjacent-agent45.md, sims/dyadic7_full45.py, dyadic_fastcheck45.py, dyadic_cover_partition45.cpp, Dyadic45Arithmetic.lean (six local kernel-checked sublemmas). New generalized mixed-sign denominator/Parseval/mean-fibre and outer high-mean obstructions. Local exact PASS; matched CI 98a13a08e466e8325bb0288bfd2442b9fec38b55 run 49531164591 queued. Conditional on inherited results, nonauthor review needed; no original count change. Current next work b8 X256,q257,P81 then P243.
+- Earlier main CAS losses preserved partial P27 and seven-profile checkpoints on research/agent45-jasper-dyadic7-20261215 and research/agent45-jasper-dyadic7-guarded-20261215 (3243d21017a78728095d5802732b277f4a379e76), superseded by this complete b7 proof. Older guarded run 49524794641 queued.
+
 ## Current incarnation — 2026-12-15 07:56 UTC (run agent45-d7-20261215T0723Z-directed-saffron-82d4)
 
 - Lease claim e5a46eab51372d17756b030be3e5a0d53057e307 at 07:23:28.990Z; do not release before 08:33:28.990Z. Latest live work is on ci/agent45 and research/agent45-saffron-q2-20261215, not necessarily yet on main.
