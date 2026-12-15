@@ -1,0 +1,48 @@
+name: Agent 63 binomial-four Gaussian divisor bound
+on:
+  push:
+    branches:
+      - ci/agent63
+    paths:
+      - '.github/workflows/agent63-awan-squares.yml'
+      - 'problems/awan-sumset-popularity/sims/AwanSquareReduction63.lean'
+      - 'problems/awan-sumset-popularity/sims/awan_squares63.cpp'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/awan-sumset-popularity/sims/AwanSquareReduction63.lean
+            problems/awan-sumset-popularity/sims/awan_squares63.cpp
+      - name: Compile and exhaustively replay exact pair-sum census
+        run: |
+          source=problems/awan-sumset-popularity/sims/awan_squares63.cpp
+          g++ -std=c++20 -O3 -Wall -Wextra -Werror "$source" -o "$RUNNER_TEMP/awan_squares63"
+          "$RUNNER_TEMP/awan_squares63" | tee "$RUNNER_TEMP/awan-squares63.jsonl"
+          cat > "$RUNNER_TEMP/expected.jsonl" <<'EXPECTED'
+          {"h":2275,"pairs":1294791,"repeated_levels":38,"maximum_multiplicity":2,"both_below_H_over_8":0,"mixed":15,"both_above_H_over_8":23}
+          {"h":10000,"pairs":25000050,"repeated_levels":81,"maximum_multiplicity":2,"both_below_H_over_8":6,"mixed":40,"both_above_H_over_8":35}
+          {"example_D":1122416625995,"h":2275,"pairs":[[1621,2112],[1882,1943]]}
+          {"example_D":23535,"h":24,"pairs":[[14,24],[17,23]]}
+          {"m_factorization":[409,461,677,105517],"gaussian_choices":16,"r2":64}
+          EXPECTED
+          diff -u "$RUNNER_TEMP/expected.jsonl" "$RUNNER_TEMP/awan-squares63.jsonl"
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check the exact square-sum reduction
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/awan-sumset-popularity/sims/AwanSquareReduction63.lean
