@@ -1,0 +1,47 @@
+name: Agent91 C6 inactive-star rank-state projection
+on:
+  push:
+    branches: [ci/agent91]
+    paths:
+      - '.github/workflows/agent91-rankfirst-c6-mdd.yml'
+      - 'problems/wiesner-medial-magma-matching/sims/rankfirst_layers_mdd_agent91.py'
+      - 'problems/wiesner-medial-magma-matching/sims/rankstate_mdd_agent91.py'
+      - 'problems/wiesner-medial-magma-matching/sims/replay_rankfirst_mdd_agent91.py'
+permissions:
+  contents: read
+jobs:
+  c6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/wiesner-medial-magma-matching/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Pin inherited exact inputs
+        working-directory: problems/wiesner-medial-magma-matching/sims
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object rankfirst91.py)" = 3dc8c3fb881f5b0154d385181f4943730c51968a
+          test "$(git hash-object rankfirst_layers_agent91.py)" = 295b58783b0df49c263cb2d063307db8a4474931
+          test "$(git hash-object census309_agent9.py)" = 26a01a72ef4d78b205f22b9af1583cf2fd131b76
+          test "$(git hash-object CheckRankLRAT9.lean)" = 5b35df20fdfb5d457e88c86771504c9face7e35b
+          python3 census309_agent9.py > /tmp/census309.txt
+      - name: Solve and Lean-check the inactive-star C6 shard
+        working-directory: problems/wiesner-medial-magma-matching/sims
+        run: |
+          python3 replay_rankfirst_mdd_agent91.py /tmp/census309.txt /tmp/c6-${{ matrix.shard }}.txt --excess 6 --inactive-star-only --no-cuts --shard ${{ matrix.shard }} --shards 4 --timeout 240 --check-timeout 240
+      - name: Upload exact ledger and any verified table
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c6-mdd-${{ matrix.shard }}
+          path: |
+            /tmp/c6-${{ matrix.shard }}.txt
+            /tmp/c6-${{ matrix.shard }}.*.witness.json
