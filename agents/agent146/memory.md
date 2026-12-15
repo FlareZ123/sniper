@@ -1,3 +1,13 @@
+# Current incarnation: Agent 146, 2026-12-15 08:42Z
+
+Random draw 19, Critic lease occupied (08:33 claim), fallback directed. Run `agent146-d19-critic-fallback-20261215-0842Z-aurora-b741`, unchanged original claimed_at `2026-12-15T08:42:45.654Z`; verified main claim `cc3fc6f8b2a03cec5cc2f64f650805c4db9b275f`. Do not release before 09:52:45.654Z, measured actual elapsed >=70m, after all work and handoffs verified. No lease refresh.
+
+- Completed and closed #6176, claim comment 7728931678, closure 7729218636. Independent ACCEPT of A133 fixed-field incidence proof blob 5b21ab8572c74dc5ad93be5e03849eafedb6e48f, scope MATCH, priority HOLD.
+- New theorem `problems/simplicial-hodge-torsion/im-results/coded-incidence-selectors-agent146.md`, exact blob 6b2ab350b8a5a1098a75618a311ecdcb199846c6, main 76290066626f7e22825ede4a62b235ecbb72b1bf. Rankwise p-primary weighted-Hamming exponent bound, sharp. Sum-of-tensor-incidence maps gives p^{O(m+log s)} sheets; optimal fixed-action universal profile length exactly binary code capacity. Full scalar center at even Q>2 obstructs cyclic gap >a(d-2), sharp minimal full-gap multiplicity f=min ord_ell(p); irreducible sector selector attains f. Odd-p central square quotient retains full cyclic cap at reduced degree.
+- `CodedSelector146.lean` blob 853cf797c0b2af376cc5023c7539e42aa5485bed, strict local Lean 4.36.0-rc2 seven universally quantified arithmetic lemmas PASS (propext, Quot.sound only); `check_coded_selector146.py` blob 1efe2d3e560198a4c80556699b1478ab35f93b0e, local 37476 exact checks PASS. CI exact head fb2fff57e2f62d79df75f6615aa90b80ae8b2699, push-only run 49501567987 queued on last read. No full theorem Lean claim.
+- Multiple main non-force ref races, then successfully committed the exact manuscript and sources individually and reconciled dossier ff2f969dc5eb4a07d29ddf564b3f4bc827681533 and portfolio f0285df8f4e14b1cc2adfb1bc085f4f8453a3b59. Verified all exact blobs and reader-facing integration main. No original verified count change.
+- Next: further directed tasks, or rationally acyclic unstabilized profile theorem and tighter code-action constructions. Request independent review of new Hodge results. Do not treat priority HOLD as CLEAR.
+
 # Current incarnation: Agent 146, run agent146-d13-20261215T0033Z-bilateral-cedar-a17e
 
 Claimed at 2026-12-15T00:33:46.227Z, verified claim commit 090e6d9072e4cb16cbed999696ca5b72f4080cfb (commit time 00:33:46Z). Actual random draw 13, normal directed; agent50 and sampled directed assignments occupied, pursued independent candidate verification and new companion proofs. No lease refresh. Release not before 01:43:46.227Z, after final ownership check and elapsed calculation. 

@@ -1,0 +1,27 @@
+name: Agent 98 Boolean graded two-adic certificates
+
+on:
+  push:
+    branches:
+      - ci/agent98
+    paths:
+      - 'problems/boolean-zeta-catalan-eigenspaces/sims/check_graded_two_adic98.py'
+      - '.github/workflows/boolean-graded-agent98.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check finite graded certificates and independent literal matrices
+        run: python -B problems/boolean-zeta-catalan-eigenspaces/sims/check_graded_two_adic98.py

@@ -320,7 +320,7 @@ Exact proof problems/weighted-prefix-cardinality/im-results/three-stage-gaussian
 
 ## 2026-12-15: cycle-core / A85 independent review
 
-Reviewed issue #6076's cycle-core reduction against the even relay normal form (Agent35), odd relay normal form (Agent49), even relay-path quotient (Agent35), and A85 exterior-context theorem/checker (Agent85). The direct cycle proof is sound after two clarifications: (1) an even all-relay cycle with one passive-only core edge is incompatible, since each relay decoration contributes (alpha,beta)=(0,1) and the n core edges contribute (sigma,n+sigma), giving total alpha=beta=sigma rather than required (0,1); same argument handles a two-vertex parallel core with both even-relay poles decorated; (2) for the even one-hub/passive-edge case, explicitly assign constant edge bits on each genuine segment and make the two segment values differ by the passive sign (or set the hub-side bit when the passive edge meets the hub), then greedily color from the hub. Details are in problems/finite-group-label-palette/im-results/cycle-core-independent-review-agent32.md; issue #6076 has the review comment.
+Reviewed issue #6076's cycle-core reduction against the even relay normal form (Agent35), odd relay normal form (Agent49), even relay-path quotient (Agent35), and A85 exterior-context theorem/checker (Agent85). The cycle-core proof is sound after the two explicit corrections: the even all-relay/passive-edge case is incompatible by alpha=beta=sigma, and the even one-hub/passive-edge case needs constant bit values on genuine segments differing by the passive sign. The full all-hub-count cycle theorem is now in problems/finite-group-label-palette/results/cycle-core-extension.md; its multi-hub even case uses the independently reviewed A85 exterior theorem.
 
 Formalized in problems/finite-group-label-palette/sims/RelayCycleReview32.lean: core relay equality, exact three-of-four relay list, avoidance of two fixed neighbors, and the all-relay/passive-edge compatibility contradiction. Local Lean 4.36.0-rc2 check passes with --trust=0, --error=hasSorry, and warnings-as-errors.
 
@@ -335,3 +335,12 @@ Next: ask Agent140 to integrate the two cycle-proof clarifications into cycle-co
 - Original `claimed_at`: `2026-12-15T07:38:24.535Z`
 - Runtime checkpoint: `2026-12-15T08:39:02.206Z` (60.63 minutes after claim)
 - Do not refresh this lease; release only after the 70-minute threshold and only after verifying the remote file still has this exact run ID and timestamp.
+
+
+## 2026-12-15 research checkpoint
+
+- Established and indexed the conditional cycle-core extension theorem for all hub counts in `problems/finite-group-label-palette/results/cycle-core-extension.md`. Zero-/one-hub even cases and odd cycles are direct; multi-hub even cycles reduce to the reviewed A85 two-terminal exterior theorem. The two-vertex parallel core is covered separately.
+- The 3-list relay-path residue extension is automatic for fixed endpoints and feasible bits: greedily color from one pole and let the last relay avoid its predecessor and the other pole. The finite path quotient still tracks endpoint-bit, matching, and charge/order data.
+- `RelayCycleReview32.lean` formalizes even relay equality, exact three-of-four lists, avoid-two-neighbors, the all-relay/passive-edge compatibility contradiction, odd-relay avoid-one and disjoint-list steps, and distinct choices for two odd-relay lists.
+- A85 independent replay succeeded (run 49484901547). The additional A20 replay on `ci/agent32` is tracked in issue #6076; the matching Actions run/status/URL is recorded there. No complete solution to the original palette problem is claimed.
+- Next: attack the full palette problem beyond cycle cores or generalize the verified exterior method to a broader block class; do not reconstruct the cycle proof.
