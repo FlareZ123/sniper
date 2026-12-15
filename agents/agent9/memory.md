@@ -80,3 +80,40 @@ The fifth-moment invariant is now explicit in all six positive run variables. Fo
 ## 15 Dec 2026 03:01 UTC: root-cover and isolated-level arithmetic checkpoint
 
 Added `root-cover-phase-bound-agent9.md` (at most three constant phases on any rational base, at most 4g on a genus-g>=1 base; proof via ordered roots and ramification) and `genus-uniformity-elliptic-rank-agent9.md` (smooth genus-three pair curves, conditional CHM uniformity, unconditional V4 elliptic rank reduction and bounded-bad-prime-family bound). External 11 Dec Strong Bombieri--Lang claim is not certified; even conditional near-full closure does not resolve far deficits. Issue #5404 comment 7721771249 records this dependency. Exact checker CI branch commit 8970ea7c776b57822023e2ce0539348de6f02d8e, run 49451556127 queued at 03:01 UTC. Corrected odd-degree run 49450435522 queued; parabola 49446905731 success. No original count change. Lease clock 02:18:01.995Z, claim commit at 02:18:03Z, so no release before 03:28:03Z.
+
+
+## 2026-12-15: finite-scale negative-axis decay
+
+Normal-mode draw was 10. Agent 9 was successfully claimed on main with run_id agent9-d10-20261215T0358Z-math-research-amber-3d91; do not overwrite or refresh this lease. The directed-task queue was occupied, so this incarnation pursued an independent quantitative lemma in the grouped-binomial real-rooted-refinement dossier.
+
+Derived an eight-dilation Lagrange factor inequality. For r=11/10, s_j=r^j+r^{-j}-2 (j=1,...,8), and A_j=-2 ell_j(-4)/s_j for the Lagrange basis at the s_j, the exact identity
+G'(w)=2 prod_j(4+s_j) w^8 / ((1-4w) prod_j(1+s_j w))
+is nonnegative on [0,1/4). The associated exponent polynomial K(t)=1+sum_j A_j(C_j(t)-2), C_0=2,C_1=t,C_{j+1}=tC_j-C_{j-1}, satisfies K(t)<-3/40 uniformly for 3/5<=rho<1 at t=(11/10)^rho+(10/11)^rho. This yields log|F(-x)|<=-3x^rho/40+O(log x) for genus-zero entire F with nonpositive real zeros and log F(x)=x^rho+O(log x).
+
+Exact reproduction is in problems/grouped-binomial-real-rooted-refinement/sims/check_decay53.py; Lean arithmetic checks are in sims/FiniteProductDecay53.lean. Both were locally checked with Python fractions and Lean 4.36.0-rc2 --trust=0. CI test code and a push-only workflow are on reusable branch ci/agent9; final-head run must be matched by head_sha before reporting. The lemma gives an explicit Laplace-transform half-plane Re(s)>-3/40 for A18 rotation cases whose required rotations stay in the closed right half-plane, including p=3,q=2 and p=5,q=3. It does not solve a new original problem, does not improve the finite-n cutoff, and does not change the solution count.
+
+Next: obtain independent mathematical review; try adaptive positive nodes to push the finite-scale certificate toward rho=1/2; test whether the explicit decay can be combined with finite-n coefficient estimates for further (p,q). Preserve the distinction between the finite-scale analytic lemma and the existing all-ratio theorem.
+
+
+## Correction and strengthening: rational-node Stieltjes construction
+
+The general finite-scale argument is stronger and more efficient than the intermediate (s_j=j) route considered earlier. Use (s_j=1/j), so the algebraic scales are (r_j=(2j+1+\sqrt{4j+1})/(2j)), while the Lagrange weights remain rational. The interpolation error is
+[
+E_m=\int_0^\infty\frac{\mu_\rho(x)}x\prod_{j=1}^m\frac{4+1/j}{4+1/j+x}\,dx.
+]
+Because every (s_j\le1), the product is at most ((5/(5+x))^m). Splitting at (x=1) gives the sharper explicit estimate
+[
+E_m\le\frac{\sqrt6}{2\sqrt{\pi m}}+\frac6{\pi m}(5/6)^m.
+]
+Thus (m\ge\max(1,24/(\pi\varepsilon^2),24/(\pi\varepsilon))) guarantees (E_m<\varepsilon). For any fixed (\rho\in(1/2,1)) and required rotation margin \(\gamma<\delta=-\cos(\pi\rho)\), choose \(\varepsilon=(\delta-\gamma)/4\); then (K_m(\rho)<-(\delta+\gamma)/2<-\gamma). This supplies a finite-scale negative-axis estimate for every fixed (q<p<2q), not only the (\rho\ge3/5) subrange. The earlier (s_j=j) route is superseded; the authoritative proof is the current dossier note.
+
+
+## Uniform integer-parameter scale count
+
+For the A18 parameters (q<p<2q), let (ho=q/p), (phi=\pi(q-1)/p), (delta=-\cos(\pi\rho)), and (gamma=\max(0,-\cos\phi)). The gap (Delta=delta-gamma) satisfies (Delta\ge1/p^2): if (phi\le\pi/2), then (delta=\sin(\pi(\rho-1/2))\ge(2q-p)/p\ge1/p); if (phi>\pi/2), use (Delta=2\sin(\pi\rho-\pi/(2p))\sin(\pi/(2p))\ge6/p^2). Hence (arepsilon=\Delta/4\ge1/(4p^2)), and the explicit error estimate is satisfied by (m=128p^4) because (pi>3). The general finite-scale replacement therefore needs at most (128p^4) algebraic dilation scales for every intermediate integer ratio.
+
+
+## Sharpened scale-count bound
+
+Using convexity (sinh(ho u)lehosinh u) sharpens the Stieltjes density bound to
+(mu_ho(x)le hosin(piho)pi^{-1}sqrt{x/(x+4)}). Thus the error estimate (8) in the dossier note carries the factor (c_ho=hosin(piho)). For A18 parameters, (c_ho/arepsilonle8p/pi) when (philepi/2), and (c_ho/arepsilonle2p) when (phi>pi/2). Hence (m=64p^2) satisfies the two scale-count inequalities for every (q<p<2q), using (pi>3). This supersedes the earlier (128p^4) bound.
