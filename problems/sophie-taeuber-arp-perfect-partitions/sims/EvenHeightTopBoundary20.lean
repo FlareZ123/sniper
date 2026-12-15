@@ -86,3 +86,21 @@ theorem near_midpoint_interpolation_below_band
   have hpen : 4 * H^2 * (p * (q - p) * w) >= 3 * q^2 * A := by
     nlinarith [hwgt, hW]
   nlinarith [hinterp, hchord, hpen, hlarge]
+
+
+/--
+If a quadratic row interpolant stays within defect D and has positive
+commutator w, its rational parameter must lie close to one endpoint.
+The two disjuncts correspond to t near 0 or t near 1.
+-/
+theorem rowwise_parameter_near_endpoint (p q w D : Int)
+    (hq : 0 < q) (hp0 : 0 <= p) (hpq : p <= q)
+    (hw : 0 < w)
+    (hdefect : p * (q - p) * w <= q^2 * D) :
+    p * w <= 2 * q * D \/ (q - p) * w <= 2 * q * D := by
+  by_cases hmid : 2 * p <= q
+  · left
+    nlinarith
+  · right
+    have hmid' : q <= 2 * p := by omega
+    nlinarith

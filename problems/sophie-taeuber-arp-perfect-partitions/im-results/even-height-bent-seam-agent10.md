@@ -320,6 +320,21 @@ This is the local row commutator, with both incident clip-square contributions r
 
 The identity is algebraic and exact for the row formula. It does **not** by itself identify W with the Euclidean area of the diagonal G-edge cell; that geometric identification remains a separate proof obligation. Its immediate use is to show exactly which deterministic forcing must be retained in any interpolated row equation, rather than silently treating the interpolant as an actual chart.
 
+
+## Agent20: admissible rowwise interpolation must be endpoint-near
+
+For a row with positive quadratic commutator W, the exact interpolation law gives
+\[
+K(t)=(1-t)K(0)+tK(1)-t(1-t)W.
+\]
+If both endpoint areas and the interpolated row area are all required to lie in [A,A+D], then the chord is at most A+D while K(t)>=A. Consequently t(1-t)W<=D. Since max(t,1-t)>=1/2, this forces
+\[
+\min(t,1-t)\le \frac{2D}{W}. \tag{25}
+\]
+The integer-scaled form is kernel-checked by rowwise_parameter_near_endpoint in EvenHeightTopBoundary20.lean.
+
+For the bottom row, A137's W_0>=4A/H^2 and A/H^2->infinity imply that every admissible rowwise interpolant must choose one endpoint up to o(1); it cannot use a near-midpoint parameter. This gives a structural reason the bent cut is a rowwise step with a localized V-G-V transition, rather than a globally interpolated chart. It does not identify the G-edge's Euclidean area; that remains the local geometric proof obligation.
+
 ## Formal and computational evidence
 
 - The Lean file EvenHeightBentSeam10.lean contains 19 strict kernel-checked declarations for the hybrid height/drop identities, the single seam flux-numerator formula, longitudinal/transverse seam identities, the two linear residual decompositions, and the exact adjacent-column product/square covariance identities, and the homogeneous D=0 residual values 0, +5/3, and -5/3. It compiles with Lean 4.36.0-rc2, --trust=0, warnings-as-errors, and no sorry.
