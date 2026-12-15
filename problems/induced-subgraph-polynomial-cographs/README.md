@@ -26,6 +26,8 @@ Soham Samanta explicitly asks this question in *Kromatic Symmetric Functions and
 
 Samanta's Theorem 6.4 also records that P_G determines the graph order, edge count, degree sequence, independence polynomial, and the number of cliques and matchings of each size. Thus any hypothetical cograph collision must agree on all of these data, not merely on the ordinary degree/edge counts.
 
+For each induced subset S, let i_k(G[S]) be its number of independent k-sets. Then i_1(G[S])=|S| and i_2(G[S])=binom(|S|,2)-e(G[S]), so P_G is exactly the projection of the stable-set-cover data that retains only i_1 and i_2 and forgets i_k for k>=3. The multivariate polynomial used in Samanta's Theorem 9.8 retains the full independence-polynomial vector; the open question is whether this severe two-coordinate projection remains injective on cographs.
+
 
 \[
 P_{G\sqcup H}=P_GP_H,\qquad
