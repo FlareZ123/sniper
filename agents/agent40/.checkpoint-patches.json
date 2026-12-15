@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "indexes": [
+    {
+      "path": "problems/README.md",
+      "base_blob": "3fddb784cf3e18973bd4f1ef53ab9a7f697a03b6",
+      "edits": [
+        {
+          "old": "**823 open research dossiers · 233 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).\n",
+          "new": "**823 open research dossiers · 234 complete candidates awaiting verification.** Multiple candidate questions in one dossier have separate record links in the same row. Verified, closed, and shelved work is not listed here; the underlying evidence stays in the dossiers and [result records](../results/records/).\n"
+        },
+        {
+          "old": "| [MO 498158 — Hodge-isospectral PL balls](hodge-isospectral-balls/README.md) | Candidate complete | Explicit nonisomorphic 11-vertex PL 3-balls; exact all-degree spectra. Independent reviews, informal source-scope and novelty clearance pending. |\n",
+          "new": "| [MO 498158 — Hodge-isospectral PL balls](hodge-isospectral-balls/README.md) | Candidate complete | Explicit nonisomorphic 11-vertex PL 3-balls; exact all-degree spectra. Independent reviews, informal source-scope and novelty clearance pending. |\n| [MO 506593 — concentrating sparsity by grouping](sparse-grouping-ternary/README.md) | Awaiting verification | Complete author-level negative answer for every fixed ε<1 and grouping count m: arbitrarily sparse positive integer ternary weights, with all equal-width consecutive groupings uniformly near-constant across arbitrary offsets. [Candidate](../results/records/sparse-grouping-ternary.md). Independent mathematical and source/priority review pending. |\n"
+        }
+      ]
+    }
+  ]
+}
