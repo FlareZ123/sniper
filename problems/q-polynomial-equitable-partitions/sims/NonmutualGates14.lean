@@ -12,7 +12,11 @@ theorem twoForeignPairsImpossible : ∀ p q r : Fin 17,
     p.val ≥ 3 → q.val ≥ 3 → r.val ≥ 3 →
     p.val%2=1 → q.val%2=1 → r.val%2=1 →
     p.val≠q.val → p.val≠r.val → q.val≠r.val →
-    ¬ (p.val*r.val ≤ 16 ∧ q.val*r.val ≤ 16) := by decide
+    ¬ (p.val*r.val ≤ 16 ∧ q.val*r.val ≤ 16) := by
+  intro p q r hp hq hr hop hoq hor hpq hpr hqr h
+  have h1 := foreignPair16 p r hp hr hop hor hpr h.1
+  have h2 := foreignPair16 q r hq hr hoq hor hqr h.2
+  rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2 <;> omega
 
 theorem smallPrivateSizes (a b : Nat) (ha : 2 ≤ a) (hb : 2 ≤ b)
     (hs : 1+a+b ≤ 6) : (a=2 ∧ b=2) ∨ (a=2 ∧ b=3) ∨ (a=3 ∧ b=2) := by omega
