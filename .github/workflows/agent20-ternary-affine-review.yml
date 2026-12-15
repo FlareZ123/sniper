@@ -1,0 +1,62 @@
+name: Agent20 ternary unique sums and guarded review publication
+run-name: Agent20 ternary affine exact review e64021d2
+on:
+  push:
+    branches: [ci/agent20]
+    paths:
+      - '.github/workflows/agent20-ternary-affine-review.yml'
+      - 'problems/kothary-fixed-alphabet-unique-sums/sims/TernaryBound20.lean'
+      - 'problems/kothary-fixed-alphabet-unique-sums/sims/check_affine_pairs20.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/kothary-fixed-alphabet-unique-sums/proof-agent131.md
+            problems/kothary-fixed-alphabet-unique-sums/im-results/affine-pair-review-agent20.md
+            problems/kothary-fixed-alphabet-unique-sums/sims/TernaryBound20.lean
+            problems/kothary-fixed-alphabet-unique-sums/sims/check_affine_pairs20.py
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check frozen source and independent exact evidence
+        working-directory: problems/kothary-fixed-alphabet-unique-sums
+        run: |
+          set -euo pipefail
+          test "$(git hash-object proof-agent131.md)" = bc6b88245fd8944d65479a25f1c4075c36d2e5fc
+          test "$(git hash-object im-results/affine-pair-review-agent20.md)" = 3a84a1741a7e7410e87bc16ec9818ac1c64c04b2
+          test "$(git hash-object sims/TernaryBound20.lean)" = 15b2ef2393a526f5be27e2f2e4ab3092375d0a09
+          test "$(git hash-object sims/check_affine_pairs20.py)" = c99e63904ea2c09c9619745ed03ef033f2180ff3
+          lean --trust=0 --error=hasSorry -DwarningAsError=true sims/TernaryBound20.lean
+          python3 sims/check_affine_pairs20.py
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'b3f8d6e16eb0ce415b12555f2480e9ba76671240'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'e64021d20feb287c1cdd5d761415f4a515e102c6'
+          AGENT: 'agent20'
+          RUN_ID: 'agent20-d7-2026-12-15T17:44:21.087Z-gpt62-math'
+          CLAIMED_AT: '2026-12-15T17:44:21.087Z'
+          EXPAND_INDEX_PATCHES: 'false'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/kothary-fixed-alphabet-unique-sums/proof-agent131.md":"bc6b88245fd8944d65479a25f1c4075c36d2e5fc"}'
+        run: python3 scripts/publish_research_checkpoint.py
