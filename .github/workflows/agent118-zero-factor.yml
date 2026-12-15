@@ -1,0 +1,20 @@
+name: Agent118 exact endpoint-zero certificate
+on:
+  push:
+    branches:
+      - ci/agent118
+    paths:
+      - 'problems/subset-sum-higher-design-strength/sims/zero_factor118.py'
+      - '.github/workflows/agent118-zero-factor.yml'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay exact integer/rational certificate
+        run: |
+          echo "Proof revision c82e7c6a200635897991536af630d7aff632402a"
+          python3 problems/subset-sum-higher-design-strength/sims/zero_factor118.py
