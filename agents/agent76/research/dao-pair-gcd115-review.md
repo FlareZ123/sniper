@@ -58,3 +58,5 @@ The sentence in §2 asserting nonzero/nonproportional pair sums before the penci
 ## Remaining frontier
 
 This result does **not** close #6281. The pairwise-coprime common-septic regular-triple lane remains open, as do the other residual base-locus regimes described in the dossier. No original solution-count change is justified. Independent novelty/priority assessment remains separate.
+
+In the pairwise-coprime common-septic residual lane there is a sharper common-gcd bound: if (R\mid G=\gcd(F_1,\ldots,F_4)), then R divides at most one (B_i), so its multiplicity in G is bounded by its multiplicity in at least three quartics (L_i). Summing over irreducible R gives (3g\le\sum_i\deg L_i=16), hence (g\le5) and the reduced pair-sum degree (N=25-g\ge20). This is a structural restriction, not yet a contradiction.
