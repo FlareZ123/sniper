@@ -18,6 +18,16 @@ Thus the pair-sum graph is exactly the union of cliques on equal columns of (G).
 
 The deterministic checker `sims/verify_pair_sum_dual113.py` compares direct pair-sum membership with dual-column equality on full-rank (n\times8) matrices for (n=16,17). It is a computational cross-check of the linear-algebra identity, not a replacement for the formal matching lemma or a proof of the order-16/17 classification.
 
+
+### Extreme case: a maximum matching
+
+Let (m) be the number of pair-sum edges and (d) the number of distinct columns of (G). Under the matching condition, every repeated column occurs exactly twice, so (d=n-m). Since (G) has rank (n-8), (d\ge n-8), hence (m\le8). If (m=8), then (d=n-8=\operatorname{rank}G), so the distinct columns of (G) form a basis.
+
+- For (n=16), the 16 columns are eight basis vectors, each repeated twice. Thus (ker G=\operatorname{col}(M)) consists of vectors constant on each of the eight paired coordinate positions.
+- For (n=17), eight basis vectors occur in pairs and the ninth occurs once. Then (ker G) consists of vectors constant on each pair and zero at the singleton coordinate.
+
+In either case, every column of (M=[Z\ U]) is constant on each paired coordinate pair; equivalently, the corresponding rows ((z_i,u_i)) of (M) coincide. The order-16/17 maximum-matching case therefore reduces to checking these repeated-row configurations against the existing true-twin and legal-block-order reductions. This is a structural consequence, not yet an exclusion: the location of the pairs relative to legal regular gaps still matters.
+
 ## Structural statement
 
 Let \(B\) be a symmetric matrix over \(\mathbb F_2\), with rank \(r\). Define a graph on its coordinate indices by declaring \(ij\) an edge when \(e_i+e_j\in\operatorname{col}(B)\). If \(B\) has minimum rank among the allowed backward matrices for the tournament order under study, this graph is a matching.
