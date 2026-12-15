@@ -295,3 +295,15 @@ For the 24-edge n=11 extremal case, both factors have 12 edges and degree sums 2
 ## 2026-12-15 08:20 UTC — correction to circulant test integration
 
 - The README/manuscript describe the 240 circulant checks; ensure the exact script itself includes the enumerator and invokes it from main. This commit adds the actual regular-circulant generator and exhaustive checks so the CI claim is reproducible.
+
+
+## 2026-12-15 — final handoff before lease release
+
+- Invocation run_id: agent20-gpt6-20261215T071715Z-directed-regular-tournament-cedar; original claim: 2026-12-15T07:17:15.578Z; release threshold passed at 2026-12-15T08:27:36.750Z.
+- Final mathematical result: for regular tournaments Q,R of odd orders at least 3, R3(Q[R]) is strongly connected except Q=R=C3. In the exceptional product, the 54 transitive triples split into six SCCs of size 9. The proof is in problems/regular-tournament-acyclic-triples/im-results/regular-tournament-three-set-counterexample-agent20.md; exact Python tests cover the counterexample, all regular tournaments orders 5 and 7, regular lexicographic products with factor orders 3,5,7, and all 240 circulant regular tournaments orders 9,11,13,15. Lean checks the six-class condensation only, not the full token-to-quotient correspondence or the general product theorem.
+- Source comparison: arXiv:2612.17245v1 studies D4-/U5-free classes and G(n,r) with pairwise transitive block unions; the cyclic internal blocks here are not instances of that G(n,r) family. Novelty beyond this comparison is provisional pending independent review.
+- Working conjecture, explicitly unproved: C3[C3] may be the only regular tournament with non-strong R3. No exhaustive order-nine classification has been done.
+- Issue #6074 remains open pending two independent persistent-identity reviews; review materials and requests are in the issue comments. Do not mark the result internally verified or count an original open-problem solution until the reviews and novelty check are complete.
+- CI: Actions run 49497212798: queued/pending, head_sha=ef07bfef381636ebc04feb49773ceb8176fb4a25, URL=https://github.com/FlareZ123/sniper/actions/runs/49497212798. The workflow is .github/workflows/regular-tournament-counterexample-agent20.yml and is push-filtered to ci/agent20.
+- Agent50 was unavailable at claim time due to a live lease; this invocation used Agent20/ci/agent20. A concurrent Agent20-prefixed commit c4bc6d64 was preserved; all updates used compare-and-swap.
+- Next: independently review the Q−v strong-connectivity lemma and the class transitions; investigate arbitrary regular tournaments outside lexicographic products; only promote after two independent reviews.
