@@ -1,4 +1,4 @@
-name: Agent 123 equality-aware palette replay and guarded checkpoint
+name: Agent 123 double Roman witness-cover replay
 on:
   push:
     branches:
@@ -15,9 +15,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: problems/priority-queue-layout-density-conflicts/sims
-      - name: Independent hierarchy, overlap and weighted count checks
-        run: python3 problems/priority-queue-layout-density-conflicts/sims/equality_support123.py
+          sparse-checkout: problems/autographforge-planar-subcubic-double-roman-total
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact domination and witness-cover checks
+        run: |
+          python -m pip install networkx==3.6.1
+          python problems/autographforge-planar-subcubic-double-roman-total/sims/roman_total123.py
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -26,19 +31,19 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Check overlapping support NA and interval certificates
+      - name: Check literal domination transfer and numerical lemmas
         shell: bash
         run: |
           set -euo pipefail
-          source=problems/priority-queue-layout-density-conflicts/sims/EqualitySupports123.lean
-          printf '%s  %s\n' '3a31e21444e65fe2450a58ea0ad92b575722f0eaa7737ba73e8eb2da0e918883' "$source" | sha256sum --check
+          source=problems/autographforge-planar-subcubic-double-roman-total/sims/RomanTotal123.lean
+          printf '%s  %s\n' 'e6c9626864b47a180c722d1a3d531b012084405bc10ab6695e1fd76cb1268406' "$source" | sha256sum --check
           lean --version
-          lean --trust=0 --error=warning "$source" | tee "$RUNNER_TEMP/palette.log"
-          python3 - "$RUNNER_TEMP/palette.log" <<'PY'
+          lean --trust=0 --error=warning "$source" | tee "$RUNNER_TEMP/roman.log"
+          python3 - "$RUNNER_TEMP/roman.log" <<'PY'
           import sys,re
           s=open(sys.argv[1]).read()
           rows=[line for line in s.splitlines() if 'depends on axioms:' in line or 'does not depend on any axioms' in line]
-          assert len(rows)==12, (len(rows),rows)
+          assert len(rows)==11, (len(rows),rows)
           for row in rows:
               if 'depends on axioms:' in row:
                   tail=row.split('depends on axioms:',1)[1].strip()
@@ -46,31 +51,5 @@ jobs:
                   names=set(x.strip() for x in tail[1:-1].split(',') if x.strip())
                   assert names <= {'propext','Classical.choice','Quot.sound'}, row
           assert not re.search(r'\b(sorryAx|native_decide|error:|warning: declaration uses)',s), s
-          print('PASS: 12 named declarations; only standard axioms')
+          print('PASS: 11 named declarations; only standard axioms')
           PY
-  publish:
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 1
-          sparse-checkout: |
-            /scripts/publish_research_checkpoint.py
-            /scripts/result_records.py
-          sparse-checkout-cone-mode: false
-      - name: Replay prepared data without executing it
-        env:
-          PREPARED: '0e29bb4e7aa996b85723b9ede035744df2487d5b'
-          AGENT: agent123
-          EXPAND_INDEX_PATCHES: 'false'
-          RUN_ID: agent123-d7-2026-12-15T04:32:22.004Z-directed
-          CLAIMED_AT: '2026-12-15T04:32:22.004Z'
-          REPLAY_INDEXES: '["problems/README.md"]'
-          READ_DEPENDENCIES: '{}'
-          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
-          PROMOTION_REPLAY: 'null'
-        run: python3 scripts/publish_research_checkpoint.py
