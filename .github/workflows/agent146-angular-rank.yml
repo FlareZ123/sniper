@@ -1,0 +1,33 @@
+name: Agent 146 angular multiplicative-rank exponent
+on:
+  push:
+    branches: [ci/agent146]
+    paths:
+      - 'problems/angular-multiplicative-rank/sims/ExponentMap146.lean'
+      - 'problems/angular-multiplicative-rank/sims/check_exponent_map.py'
+      - '.github/workflows/agent146-angular-rank.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/angular-multiplicative-rank/sims/ExponentMap146.lean
+            problems/angular-multiplicative-rank/sims/check_exponent_map.py
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact rational exponent map
+        run: python3 problems/angular-multiplicative-rank/sims/check_exponent_map.py
+      - name: Strict Lean kernel check
+        run: |
+          set -euo pipefail
+          cd problems/angular-multiplicative-rank/sims/
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ExponentMap146.olean ExponentMap146.lean | tee lean-audit.txt
+          LEAN_PATH=. leanchecker AngularMultiplicityRank
+          ! grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' lean-audit.txt
