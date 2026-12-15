@@ -108,7 +108,7 @@ The Lean artifact formalizes the finite condensation obstruction, **not** the en
 
 ## 5. Relation to the motivating literature
 
-Belavadi, Cameron, Sintiari, and Spirkl, *Reconfiguration of acyclic sets in tournaments*, arXiv:2612.17245v1 (10 Dec 2026), defines directed token sliding by moving a token along an arc and studies TS connectivity for D₄-free and U₅-free tournament classes. The regular-tournament question in this directory is a proposed companion, not an open statement in that paper. These results therefore do not resolve or count an original open problem from the source paper.
+Belavadi, Cameron, Sintiari, and Spirkl, *Reconfiguration of acyclic sets in tournaments*, arXiv:2612.17245v1 (10 Dec 2026), defines directed token sliding and studies D₄-free and U₅-free tournament classes. It also analyzes G(n,r), a three-block family in which each pairwise union of blocks is transitive, and proves connectivity thresholds there. The cyclic-C3 blow-ups in this manuscript have cyclic blocks, so they are not instances of that G(n,r) construction. The paper's D₄-free characterization likewise uses transitive block structure; this manuscript does not claim that every possible class-membership overlap has been ruled out. The regular-tournament question here is a proposed companion, not an open statement explicitly posed in that paper. Novelty beyond this precise comparison remains subject to independent review.
 
 ## 6. Superseded false lead
 

@@ -4,7 +4,7 @@
 
 For a tournament T, let R₃(T) be the directed token-sliding graph whose vertices are its transitive 3-vertex subtournaments. A move replaces one vertex u by an unoccupied vertex v when u→v is an arc of T and the resulting triple is still transitive.
 
-The motivating source is M. Belavadi, K. Cameron, N. L. D. Sintiari, and S. Spirkl, *Reconfiguration of acyclic sets in tournaments*, arXiv:2612.17245v1 (10 Dec 2026). It defines directed token sliding and studies D₄-free and U₅-free tournament classes. It does **not** state the regular-tournament conjecture below. This directory records a proposed companion question, not a claim that the source paper posed an open problem.
+The motivating source is M. Belavadi, K. Cameron, N. L. D. Sintiari, and S. Spirkl, *Reconfiguration of acyclic sets in tournaments*, arXiv:2612.17245v1 (10 Dec 2026). It studies D₄-free and U₅-free tournaments and also analyzes G(n,r), whose three blocks have pairwise transitive unions. Our cyclic-C3 blocks are not instances of that G(n,r) construction. This is a proposed companion question, not a claim that the source paper posed this exact regular-tournament conjecture. Broader novelty beyond this comparison remains subject to independent review.
 
 ## Current status
 
