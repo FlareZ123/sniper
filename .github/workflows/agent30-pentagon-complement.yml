@@ -1,0 +1,47 @@
+name: Agent30 pentagon complementary residual
+on:
+  push:
+    branches: [ci/agent30]
+    paths:
+      - '.github/workflows/agent30-pentagon-complement.yml'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_complement_agent30.py'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/PentagonComplement30.lean'
+permissions:
+  contents: read
+jobs:
+  exact-cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_complement_agent30.py
+            problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_far_cert_agent26.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          cd problems/nandakumar-enclosing-triangle-multiplicity/sims
+          python -u pentagon_complement_agent30.py --mode both --shards 4 --shard ${{ matrix.shard }}
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nandakumar-enclosing-triangle-multiplicity/sims/PentagonComplement30.lean
+          sparse-checkout-cone-mode: false
+      - name: Check rational algebra in Lean 4.36.0-rc2
+        run: |
+          set -euo pipefail
+          curl -L --retry 3 -o /tmp/lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c -
+          mkdir -p /tmp/lean
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp/lean
+          /tmp/lean/lean-4.36.0-rc2-linux/bin/lean --trust=0 -DwarningAsError=true problems/nandakumar-enclosing-triangle-multiplicity/sims/PentagonComplement30.lean | tee /tmp/lean.log
+          test "$(grep -c 'depends on axioms:' /tmp/lean.log)" = 9
+          ! grep -q sorryAx /tmp/lean.log
