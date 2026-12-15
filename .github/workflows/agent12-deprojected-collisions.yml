@@ -5,6 +5,7 @@ on:
     paths:
       - 'problems/random-sumset-fringe-tail/sims/deprojected_collisions12.py'
       - 'problems/random-sumset-fringe-tail/sims/DeprojectedCollision12.lean'
+      - 'problems/random-sumset-fringe-tail/sims/dense_fringe_functional12.py'
       - '.github/workflows/agent12-deprojected-collisions.yml'
 permissions:
   contents: read
@@ -18,8 +19,10 @@ jobs:
           sparse-checkout: |
             problems/random-sumset-fringe-tail/sims/deprojected_collisions12.py
             problems/random-sumset-fringe-tail/sims/DeprojectedCollision12.lean
+            problems/random-sumset-fringe-tail/sims/dense_fringe_functional12.py
           sparse-checkout-cone-mode: false
       - run: python3 problems/random-sumset-fringe-tail/sims/deprojected_collisions12.py
+      - run: python3 problems/random-sumset-fringe-tail/sims/dense_fringe_functional12.py
       - uses: leanprover/lean4-action@v1
         with:
           lean-version: "4.36.0-rc2"
