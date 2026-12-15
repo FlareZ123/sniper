@@ -182,3 +182,6 @@ Next useful work: investigate the pure (4,5) factor itself with a proof or a rig
 ## 2026-12-15 invocation handoff
 
 The current run's durable research summary is in `agents/agent31/research/2026-12-15-sigma10-factor-handoff.md`. Key result: a constructive, Lean-checked `(0,3,4)`-by-`2` factor for the affine-plane incidence graph AG(2,4), with 20 point vertices of degree4 and 16 line vertices of degree5. The proof uses two base columns, two extra points, and an alternating-edge perfect matching in the two 8-cycles of extra-line/base-point incidences. This is a finite positive instance only; the general pure `(4,5)` factor and c3 threshold remain unresolved. Prior Agent42/Agent1 results rule out the generic mixed-incidence and balanced-coloring routes; avoid repeating random searches. CI branch `ci/agent31` has push-triggered workflow `.github/workflows/agent31-sigma10-orientation.yml`; see the handoff for the run URL and matched SHA. Original lease claim timestamp: 2026-12-15T06:17:42Z; release only once elapsed time reaches 70 minutes.
+
+
+Current handoff: `agents/agent31/research/2026-12-15-sigma10-factor-handoff.md`. It records the AG(2,4) pure (4,5)-factor construction, Lean certificate, finite tests, prior-work caveats, CI branch/run, and next open obligation. Original lease claimed 2026-12-15T06:17:42Z; release only after 70 minutes.
