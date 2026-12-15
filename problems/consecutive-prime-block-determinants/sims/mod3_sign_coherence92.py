@@ -91,26 +91,34 @@ def inspect_window(ps, hs):
         ancestry(y)
 
     core = [u for u in range(n) if u not in forced]
-    d_targets = [v for v in core if hs[v] % 3 == 0]
-    checked = 0
+    d_targets = {v for v in core if hs[v] % 3 == 0}
+    checked = d_checked = 0
     for u in core:
         row_sign = 1 if ps[u] % 3 == 1 else -1
-        for v in d_targets:
+        for v in core:
+            col_sign = 1 if ps[v] % 3 == 1 else -1
             direct = int(u == v or arcs[u][v])
-            if direct:
-                assert row_sign == 1, (ps, hs, u, v, "direct")
             total = direct
+            expected = 0
+            if direct:
+                gap = ps[u] - ps[v]
+                expected += 1 if gap % 3 == 0 else -1
             for y in forced - cycle_nodes:
                 root, depth = memo[y]
                 if root == u and arcs[y][v]:
-                    assert ps[y] % 3 == 1, (ps, hs, y, v, "exit")
-                    assert (ps[u] % 3 == 1) == (depth % 2 == 0), (ps, hs, u, y, depth)
+                    assert (1 if ps[u] % 3 == 1 else -1) * (1 if depth % 2 == 0 else -1) == (1 if ps[y] % 3 == 1 else -1), (ps, hs, u, y, depth)
                     total += 1 if depth % 2 == 0 else -1
-            assert row_sign * total >= 0, (ps, hs, u, v, total, row_sign)
-            if u == v:
-                assert total >= 1, (ps, hs, u, total)
+                    gap = ps[y] - ps[v]
+                    expected += 1 if gap % 3 == 0 else -1
+            transformed = row_sign * total * col_sign
+            assert transformed == expected, (ps, hs, u, v, transformed, expected)
+            if v in d_targets:
+                assert transformed >= 0, (ps, hs, u, v, transformed)
+                if u == v:
+                    assert transformed >= 1, (ps, hs, u, transformed)
+                d_checked += 1
             checked += 1
-    return len(cycles), checked
+    return len(cycles), checked, d_checked
 
 
 def main():
@@ -119,16 +127,17 @@ def main():
     for p in ps:
         d = order2(p)
         hs.append(2 * d // gcd(2, d))
-    windows = cycle_count = column_checks = 0
+    windows = cycle_count = entry_checks = column_checks = 0
     for length in range(3, 25):
         for start in range(0, len(ps) - length + 1):
-            c, k = inspect_window(ps[start:start+length], hs[start:start+length])
+            c, k, d = inspect_window(ps[start:start+length], hs[start:start+length])
             windows += 1
             cycle_count += c
-            column_checks += k
+            entry_checks += k
+            column_checks += d
     print(
         f"PASS: {windows} exact prime windows, {cycle_count} even forced cycles, "
-        f"{column_checks} contracted D-column checks"
+        f"{entry_checks} general contracted-entry checks, {column_checks} contracted D-column checks"
     )
 
 

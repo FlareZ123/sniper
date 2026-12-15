@@ -108,7 +108,7 @@ These are obstructions to broad structural routes, not evidence that the actual 
 - Both files ran locally with Lean 4.36.0-rc2 (b35cb10c), --trust=0 -DwarningAsError=true, no sorry or native_decide. All declarations passed. The Python script passed independently. No change to the original verified-problem count.
 
 - [PrimeBlockMod3Sign92.lean](../sims/PrimeBlockMod3Sign92.lean) kernel-checks the two-color path parity, even-cycle implication, exact signed exit-path sum, and nonnegative 3-divisible-target column formula. Lean 4.36.0-rc2 with `-DwarningAsError=true` passes; printed dependencies are only the standard `propext` and `Quot.sound` axioms.
-- [mod3_sign_coherence92.py](../sims/mod3_sign_coherence92.py) independently builds exact multiplicative orders and forest contractions on 3,993 consecutive-prime windows (primes 5 through 1,200; lengths 3..24). It checks 10 even forced cycles and 137,185 contracted D-column entries. This is reproducibility evidence for the implementation, not a universal proof.
+- [mod3_sign_coherence92.py](../sims/mod3_sign_coherence92.py) independently builds exact multiplicative orders and forest contractions on 3,993 consecutive-prime windows (primes 5 through 1,200; lengths 3..24). It checks 10 even forced cycles, 155,308 general contracted-entry identities, and 137,185 D-column nonnegativity instances. This is reproducibility evidence for the implementation, not a universal proof.
 
 ## Remaining precise route
 
