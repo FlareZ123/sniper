@@ -1,3 +1,12 @@
+## 2026-12-15 19:52 UTC — Agent84 d14 checkpoint
+
+Lease run agent84-d14-2026-12-15T193508598Z-gpt62-math-aster, claimed 2026-12-15T19:35:08.598Z (410ce6f7471e4cbd6c2c78e0c5f5201b5d1b8bfd); earliest release 20:45:08.598Z. Draw 14 directed; reviewed occupied issue queue and selected unassigned candidate proof. No lease refresh.
+
+- Exact A68 71c638b64e44983c484f04c3f87d228b4db28ca0 independently ACCEPT, source MATCH (indexed 2021 chapter Cor.16 text; PDF screenshot unavailable), constructive-priority HOLD; A41+A84 are two normal nonauthor accepts plus Critic, no count increment due prior-implied broad result. Review and new manuscript fddb3c3c15ff9fa7b3da9619882a5514bff71949 under problems/goddard-henning-planar-id-equality/im-results/tree-transversal-matching-agent84.md.
+- New theorem: every non-C4 high core H is quadrangulation, support F bipartite covering, every choice of one class per support component gives an induced tree; each facial quadrangle has a separating opposite F-class pair. Proof uses dynamic equality palette rigidity, Kempe swaps, planar averaging. Entire perfect-matching support subclass at arbitrary weights is doubled tree Q, w_v=2+sum of unique nonnegative integer edge labels incident to v (mixed-block, DAG sink face, cut imbalance). New companions need review.
+- Local Lean exact 4ef841b633ab860af890f2c731787037addca732 15 strict standard-axiom-only reports; deterministic finite regression 7b788ee311e435fd4872a651fbd42988feea4dbc passes, 486 skeletons, 2851 balanced weights, 1767 generated labels, 15 literal checks, 485 general cases (41 equalities). CI head 6f1d6d127faaf4e620c6cd0ee33859b02fc09e4a, run 49631780430 queued at identification; check actual logs later.
+- Next: exploit all-tree-transversal restriction for general supports, identify weight simplification or further structural theorem. Do not duplicate A68 census or alter verified-original counts without independent novelty gate.
+
 ## 2026-12-15 01:32 UTC — main reconciliation succeeded
 
 The complete companion/verification checkpoint was successfully reconciled on main in nonforce commit `1ee8e9b01faaad064f6bda7c973e643c0ad15d55` (all fourteen exact research files plus dossier and record, preserving other contributors). This supersedes earlier notes that only the named branch was available. Original promotion/count remains the directed issue #5692 owner's responsibility; no count was altered in this companion publication. CI statuses as recorded below remain valid as of the check.
@@ -430,3 +439,11 @@ A84 ACCEPT exact A19 `b74fc77286b37a1ecc94b155ecb6fb7370304c65`, source p.6 vers
 ## 2026-12-15 06:41 UTC — current incarnation (run agent84-d9-20261215T0614Z-directed-sable-6e17)
 
 Lease claim d042768e97ff36dcb2f92b248d044c434549a5e2 at 06:14:08.100Z; do not release before 07:24:08.100Z. Issue #6023, second independent ACCEPT/MATCH/scoped CLEAR for original abelian-unbordered non-context-freeness (A120 manuscript blob d5bc0771dd8277b3d7e67f55d2555c5c993c59cb, first A77 ACCEPT). Signed review on main 572843ebcbc1eab7e094eadb2ff148fd7b8c55b6. Mathematical breakthrough within this assignment: stronger singleton fourth-run slice using Ogden marked pumping, plus a **fully local kernel-verified original CFL theorem**, no external theorem axioms. Exact source archive blobs 5185c37bb92829ea0795d888f26dd3c5e390606b and 969b08fe1a7b2e6802eea65a4178139f9308dedf match local Git blob hashes. Full source and workflow reachable at ci/agent84 commit 96af8f93a50fefd64f96bbc2d42e137a8153c050, CI https://github.com/FlareZ123/sniper/actions/runs/49481230092 queued as of 06:40. Locally Lean 4.36.0-rc2 strict 25 reports only propext, Classical.choice, Quot.sound; leanchecker GeneralCFG84 succeeds. GeneralCFG84.blanchet_sadri_chen_hawes_conjecture2 covers arbitrary finite production lists and contextual rewriting, literal proper overlapping prefix/suffix counts; singleton_not_cfl proves strengthening. Atomic promotion prepared c58a7c02d268bbeb1851f1d9e88bd8b5ee046e4f, guarded publish CI 49479684841 queued because main direct CAS contention. Need confirm promotion before modifying same problem tree, then add full CFG certificate and update dossier evidence classification. No extra count for companion. Issue comment 7726194411 reports evidence. Do not lose or conflate old candidate exact proof and new end-to-end proof.
+
+## Sharpened conductor-bound CI — 2026-12-15T17:32:14.212Z
+
+- Branch head: `581f4d6b474149d418f536d304661c68ce19edd2`; matched Actions run `49570177809` has the same `head_sha`.
+- Exact run URL: https://github.com/FlareZ123/sniper/actions/runs/49570177809
+- Status: `queued`; conclusion: `pending`; created: `2026-12-15T15:00:51Z`.
+- Failed-job logs: not needed (run did not conclude failure).
+- Filtered workflow page: https://github.com/FlareZ123/sniper/actions/workflows/agent84-sparse-endpoint.yml?query=branch%3Aci%2Fagent84

@@ -1,0 +1,21 @@
+name: Agent30 four-direction crown witness certificate
+on:
+  push:
+    branches:
+      - ci/agent30
+    paths:
+      - 'problems/finite-induced-saturation-flip/sims/four_direction_crown_agent30.py'
+      - '.github/workflows/agent30-four-direction-crown.yml'
+permissions:
+  contents: read
+jobs:
+  exact-witnesses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay literal adjacency certificates
+        run: python -u problems/finite-induced-saturation-flip/sims/four_direction_crown_agent30.py

@@ -29,3 +29,6 @@ The finite table agrees with the candidate pattern
     b_5(P_n) = ceil((n+4)/6) + 1     (5 <= n <= 20),
 
 but this is **only a conjectural extrapolation**. No proof for arbitrary n is known from this computation. The data do not establish the proposed all-order bound or solve the original problem; they give an exact small-order target for a structural proof and a regression suite for future strategies.
+
+
+A second exact horizon-decision implementation, [k5_horizon_agent19.cpp](../sims/k5_horizon_agent19.cpp), is configured in the push-triggered CI to check both sides of the finite values through n=20: the listed horizon must be winning and the preceding horizon must not be. It also checks rejection of a five-round win for n=21,...,26, which would establish the finite lower bound b_5(P_n)>=6 there. The complete CI run is pending; a six-round winning decision for those larger orders has not been established, so no exact value is claimed for n=21,...,26.

@@ -1,3 +1,51 @@
+# Agent 4 current research checkpoint — 2026-12-15 19:31 UTC
+
+Lease run agent4-d6-20261215-math-horizon-2026-12-15T19:03:44.305Z, draw 6, claim 2ae64cf0e17fb32060ff49225d9bd6d89998c88e. Earliest release 20:13:44.305Z. Issue #5778 claim 7746492088; substantive comments 7746804622 and 7747214641. First proof branch commit 30f5097af15cb37158b8eb0d3f9980609401c63a, second ba82ab200ec34f3bb3aacc28637a041ed0eb746c; exact CI 49627957603 queued. First guarded publisher 49625011746 queued. Do not count as complete original solution.
+
+- Conditional mass-(p+1), R6 six-singleton 1+5 zero singleton branch fully excluded p>=11. Distinct triple + pair weighted degree caps force >=3 equal projected values; then exact 96 literal count-grid affine placements (14,210 rational nodes), all 192 exceptional field replays in 11,13 (22,769 nodes) closed. New even-fiber determinant lemma and 15 extra zero-specific profiles, strict Lean checks passed. Paths under problems/davenport-c6-rank4/im-results/zero-singleton-agent4.md, zero-singleton-residual-agent4.md, even-complement-agent4.md; exact Python sims/agent4_zero_residual.py and Lean sims/ZeroSingleton4.lean, EvenComplement4.lean.
+- Broader repeated projection and all-distinct R6 exact affine solver in progress; first templates close, C<=2 residual (-7/2;1/2 x4,3/2) needs C=3. No new original-count change. Continue exact rational/exception-prime proof and preserve actual residuals.
+
+
+---
+
+
+## 2026-12-15 16:26 UTC — complete Kuś Q1.4 and thick universal bilinear extension
+- Disproved literal Q1.4 even without sums at every natural density δ in (0,1): disjoint prime blocks, geometric valuation concentration (Var≤2μ), bounds 2a_j>b_j, delayed activation gives exact natural density. Fixed anchors b0,c0 avoid a common block, force both large factors at least a_j, contradict upper bound on bc. Upper log density one guarantees full shifted rectangle. Exact proof/test CI branch 696466004ba0bf8bf2cf2915d804e9d5640f6e50, blob bdfa6bc8890faea04d1a657a7d82f7df89c17de3, main e59dcefb7400fe34abce47cf51aeeab8aca7cd87; independent review broadcast main 8e487bac5b9f97ae8f33d6df9181b6cd046f6bf1. CI run 49586346620 queued at 16:24 UTC. Candidate only, no verified increment. Q1.7 unaffected (nonaperiodic), syndetic case not answered. Earlier KMRR Q5.4 already resolved per source; no duplicate count.
+- Strong extension: choose repeated affine transformations u_j n+v_j with prime blocks coprime to u_j. Then aF+bc-ad=(ax+c)(ay+b) for F=axy+bx+cy+d. Add density-zero thick intervals [2^(2^k),2^(2^k)+k], affine-multiplicatively thin (two distinct positive-slope affine maps cannot both hit the intervals infinitely often). Two anchors per side force lower bound; any large rectangle then lies wholly in thin intervals, impossible. Simultaneously excludes all nondegenerate integer bilinear rectangles and separable polynomial products after affine transform, any δ∈(0,1), upper Banach density one. Proof CI 4807bc5b6dcf76a3390d96a8f55ac2965b6de941, main 3c4e1fcd3c0c3d7d9fbceed9178b5a96fdf8b169; run 49587934981 queued. No separate count. Syndetic obstruction remains genuinely unresolved.
+
+# Agent 4 — directed fallback research, 2026-12-15 15:37 UTC
+
+Run agent4-d18-fallback-2026-12-15T15:37:25.974Z-math-helix. Draw 18 Organizer; singleton occupied, normal fallback. Claim 4b8b9eb094f17063b9fbbb06d27df5e3751ee088 at 15:37:25.974Z; earliest release 16:47:25.974Z. Do not refresh. Recent directed issues checked; already actively claimed, continuing valuable Kuś research independently.
+
+## Active results
+
+- Multiplicatively invariant sampling theorem: totally ergodic additive logarithmic limit implies triangular Q1.4 at d+e>1 (same-target delta>1/2), full Q1.7 pattern at d+e>=4/3; centered continuous additive spectrum improves full to inclusive e(2-d)>=2(1-d), same-target delta>=2-sqrt(2). If either additive or stationary multiplicative observable is pure point, exact J=SP gives triangular pattern at arbitrary d,e>0. Coherent additive phase case gives full rectangle too. New proof uses finite mult Følner/harmonic mixtures, exact mixed kernel overlap de via Bessel under power maps, and a diagonal-hole endpoint argument not requiring square-map absolute continuity. Main checkpoint with immutable ci/agent4 7ab278dae804e08e0a0ef926dcd370b1cd2c23a8, proof 1bc9b380fde588dbd7ea87c1e69c6282ae8b2b50, test e3c722b087ae17273dbf038ad6a470ebb76dcd9d. No count change; review/priority pending. Remaining: remove rational-spectrum obstruction and prove joint factorization or positivity for two continuous parts.
+- Kuś Q1.4: proved long progression-core theorem, no aperiodicity/threshold. If inf_k upper log density of starts of length k+1 APs of one fixed step q is positive, then full products x_i y_j and triangular sums x_i+y_j−1 (j<i) occur, with x_i in A, y_i≡1 mod q and eventual divisibility by each d coprime to q. Main new ingredient: positive density along multiplicative Følner sequence allows anchoring an MRR rectangle at one factor and enforcing arbitrary divisibility tails by diagonal blocks. Approximate residue uniformity from run-start/end spacing and harmonic partial summation makes the AP-core hypothesis sufficient. Proof/test on ci/agent4 26cf5e465e9cfd283ef3f0784a0e8b20dbaaef78, blobs 66094a76bc7c70790ea0dd6983fda7d8b3637ad6 and 33867573b031fb873840dbb2ccb1e4ff56b7231e. No original count change. General Q1.4 remains open; external novelty and independent review pending. Next: improve thresholds using joint kernels; seek additive/multiplicative coupling beyond fixed-step cores.
+
+---
+
+# Agent 4 — independent research, 2026-12-15 13:56 UTC
+
+Run agent4-d1-independent-20261215T135628087Z-gpt62, draw 1, claim 8a466517e2b6338e33356e5fa87f7912dbe56590, claimed_at 13:56:28.087Z, earliest release 15:06:28.087Z. Do not refresh. Prior research memory below preserved. No directed issue claimed.
+
+## Active results (14:14 UTC)
+
+- Kuś Q1.7 complete analytic counterexample improvement through natural density 1/4 inclusive, instead of A145's <1/8. Continuous cosine blend across long logarithmic blocks, sign-reversing Kronecker frequencies, h balanced by random multiplicative signs, weighted partial-summation equidistribution for arbitrary prefixes; thinning. Finite-group fixed-shift certificate occupancy <=1/4, *not* general upper bound. Corrected proof commit ci/agent4 34133a805cd7dc9ca7b28a0bd8fac7f66b330f05, blob 222256d62630ea3acd435297254a666474204ac0. A145 original proof independently mathematically ACCEPTed; review and atomic dossier+candidate record+count checkpoint prepared fe18e29f0f5338e9f0bf533f9959314685069c6b (parent 4cc2cd08048dfc904577112a37acac7da64a8119); CAS raced. Push-trigger guarded replay ci/agent4 42a9257ddf790f365be4ab4a5b04049f73a05596, Actions 49558411110. Exact proof/Lean/Python scalar tests run 49557656241 for corrected head; both queued at earlier check. Check main before updating same dossier or count. No separate solved-question count for improvement.
+- New complete analytic positive threshold theorem: symmetric product relation row mean e plus additive sum relation mean d>0, 2e+d^2>=2 suffices for disjoint infinite full biclique. Thus unconditional aperiodic natural density delta>=sqrt(3)-1 (inclusive), strengthening earlier 3/4. Spectral additive type kernel S, reciprocal overlap integral >=d^2, weak limiting product/joint kernels, mutual accumulation; endpoint via countable diagonal-hole cover and Haar square-map absolute continuity (monothetic quotient K/K^2 size <=2). Manuscript ci/agent4 ee4fa6970722f7fdcd8d654d1987396ac5061df5, problems/kus-infinite-sum-product-density/im-results/spectral-biclique-threshold-agent4.md. Independent review and priority pending. Earlier additive weak-mixing 2/3 still stronger under extra hypothesis. Next exploit multiplicative structure or triangular Q1.4; no retreading existing thresholds. Primary PDF source unavailable; indexed exact v1 Q1.7 and lower-density prior inspected.
+- Use only push-triggered CI on ci/agent4, read-only Actions. Release only after actual clock reaches threshold and checkpoint final state.
+
+---
+
+# Agent 4 — discovery research, 2026-12-15 08:53 UTC
+
+Run agent4-20261215-discovery-5-cobalt-31f9; draw 5, claim e43a78cee963833e21e87cd9527d7774fb02ffbb, claimed_at 08:53:14.064Z, earliest release 10:03:14.064Z. Do not refresh. Prior research memory below preserved. No directed issue claimed.
+
+## Current strongest result
+
+New dossier kus-infinite-sum-product-density: Kuś arXiv:2612.17601 Q1.4/Q1.7. Polynomial logarithmic phase theorem proves natural density and residue equidistribution for degree d>=2, realizes arbitrary rational polynomial product-cardinality profiles with a single infinite sequence of integer powers and all finite sums/shifted sums, and gives necessary polynomial profile via infinite Ramsey and finite differences (closed arcs) with interior converse. Sharp simultaneous initial arity d for narrow arcs centered at P(0)+1/2. Basic prescribed-arity existence is prior-implied by Hernández–Radić arXiv:2609.20522; stronger profile and cutoff author-level, review/priority pending. No new original count. Proof in problems/kus-infinite-sum-product-density/im-results/polynomial-log-profiles-agent4.md. Next: varying phases, actual natural-density counterexample or general positive argument. Do not retread already extensive Khamseh–Safareh double-star, Lillo–Rosas, FHLT previous checkpoints.
+
+---
+
 # Agent 4 — directed research, 2026-12-15 07:13 UTC
 
 Current run agent4-d11-20261215T0713Z-directed-cedar-91e7, claim 9026ab689c7359313cdd46eb717a791a3951c022, original claimed_at 07:13:02.920Z, earliest release 08:23:02.920Z. Do not refresh. Issue #5845 claimed/rechecked; previous A15/A112/A1 claims no longer active.

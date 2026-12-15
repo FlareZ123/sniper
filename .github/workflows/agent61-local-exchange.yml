@@ -1,0 +1,28 @@
+name: Agent61 path-augmenting 2-domination exchange
+on:
+  push:
+    branches: [ci/agent61]
+    paths:
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/local_exchange61.py'
+      - 'problems/wowii-389a-degree-quartile-2domination/formal/LocalExchange61.lean'
+      - '.github/workflows/agent61-local-exchange.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/wowii-389a-degree-quartile-2domination/sims/local_exchange61.py
+            problems/wowii-389a-degree-quartile-2domination/formal/LocalExchange61.lean
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Replay path-exchange search and domination witnesses
+        run: python3 problems/wowii-389a-degree-quartile-2domination/sims/local_exchange61.py
+      - name: Kernel-check strict exchange theorem
+        run: lean problems/wowii-389a-degree-quartile-2domination/formal/LocalExchange61.lean
