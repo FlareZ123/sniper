@@ -40,13 +40,17 @@ x = r + (2*k+1)*(r*h+t) + k*(k+1)*h*(r*h+2*t)
   = r*p*q + t*(2*k*q+1).
 ```
 
-For h >= 6, r,k >= 1, r odd and t = +/-1, all terms in the first expression are positive and r*h+2*t >= h-2. Hence
-
+A sharper bound follows from the second form. For h >= 6 and r,k >= 1, the minimum over t=+/-1 occurs at r=1,t=-1:
 ```
-x >= k*(k+1)*h*(r*h+2*t) >= 2*h*(h-2).
+x = r*p*q + t*(2*k*q+1)
+  >= p*q - 2*k*q - 1
+  = (p-2*k)*q - 1
+  = (1+k*(h-2))*q - 1
+  >= (h-1)*(2*h+1)-1
+  = 2*h^2-h-2.
 ```
 
-In an actual opposite-sign mutual pair, x = 2^(h/2). The bound excludes the four smallest admissible gaps h = 6, 10, 14, 18, since 2^(h/2) < 2*h*(h-2) in each case. It does not exclude h >= 22; no global conclusion is claimed.
+In an actual opposite-sign mutual pair, x = 2^(h/2). The bound excludes the four smallest admissible gaps h = 6, 10, 14, 18, since 2^(h/2) < 2*h^2-h-2 in each case. It does not exclude h >= 22; no global conclusion is claimed.
 
 The two factors are coprime. Indeed, if an integer d divides both A and B, then d divides B-A=M and AB. Since A*B-M*x=1, d divides 1. In particular, gcd(A,B)=1.
 
