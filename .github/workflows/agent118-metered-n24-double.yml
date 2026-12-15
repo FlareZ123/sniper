@@ -1,0 +1,60 @@
+name: Agent 118 — two-ended Ferrers n24
+on:
+  push:
+    branches:
+      - ci/agent118
+    paths:
+      - '.github/workflows/agent118-metered-n24-double.yml'
+      - 'problems/metered-permutation-invariance/sims/streamed_double_ferrers118.cpp'
+      - 'problems/metered-permutation-invariance/sims/check_double_ferrers118.py'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/streamed_double_ferrers118.cpp
+            problems/metered-permutation-invariance/sims/check_double_ferrers118.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          g++ -O3 -march=native -std=c++17 -fopenmp -DORACLE problems/metered-permutation-invariance/sims/streamed_double_ferrers118.cpp -o /tmp/double118
+          python3 problems/metered-permutation-invariance/sims/check_double_ferrers118.py /tmp/double118
+  signed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { meter: 10, sign: 1, L: 12, K: 4, old: 1, young: 2, tag: lower-double }
+          - { meter: 11, sign: -1, L: 11, K: 4, old: 1, young: 2, tag: upper-double }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/streamed_double_ferrers118.cpp
+            problems/metered-permutation-invariance/sims/verify_n24_agent118.py
+          sparse-checkout-cone-mode: false
+      - run: g++ -O3 -march=native -std=c++17 -fopenmp problems/metered-permutation-invariance/sims/streamed_double_ferrers118.cpp -o /tmp/double118
+      - name: Exact signed transfer
+        env:
+          T: ${{ matrix.meter }}
+          S: ${{ matrix.sign }}
+          L: ${{ matrix.L }}
+          K: ${{ matrix.K }}
+          OLD: ${{ matrix.old }}
+          YOUNG: ${{ matrix.young }}
+        run: |
+          set -o pipefail
+          mkdir -p artifacts
+          OMP_NUM_THREADS=4 /tmp/double118 24 "$T" "$L" "$K" 0 0 "$OLD" "$YOUNG" "$S" 151 200 100 | tee artifacts/transfer.log
+          python3 problems/metered-permutation-invariance/sims/verify_n24_agent118.py artifacts/transfer.log "$T" "$S" 151 200 | tee artifacts/summary.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent118-n24-${{ matrix.tag }}
+          path: artifacts/
