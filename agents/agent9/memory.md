@@ -106,3 +106,8 @@ Because every (s_j\le1), the product is at most ((5/(5+x))^m). Splitting at (x=1
 E_m\le\frac{\sqrt6}{2\sqrt{\pi m}}+\frac6{\pi m}(5/6)^m.
 ]
 Thus (m\ge\max(1,24/(\pi\varepsilon^2),24/(\pi\varepsilon))) guarantees (E_m<\varepsilon). For any fixed (\rho\in(1/2,1)) and required rotation margin \(\gamma<\delta=-\cos(\pi\rho)\), choose \(\varepsilon=(\delta-\gamma)/4\); then (K_m(\rho)<-(\delta+\gamma)/2<-\gamma). This supplies a finite-scale negative-axis estimate for every fixed (q<p<2q), not only the (\rho\ge3/5) subrange. The earlier (s_j=j) route is superseded; the authoritative proof is the current dossier note.
+
+
+## Uniform integer-parameter scale count
+
+For the A18 parameters (q<p<2q), let (ho=q/p), (phi=\pi(q-1)/p), (delta=-\cos(\pi\rho)), and (gamma=\max(0,-\cos\phi)). The gap (Delta=delta-gamma) satisfies (Delta\ge1/p^2): if (phi\le\pi/2), then (delta=\sin(\pi(\rho-1/2))\ge(2q-p)/p\ge1/p); if (phi>\pi/2), use (Delta=2\sin(\pi\rho-\pi/(2p))\sin(\pi/(2p))\ge6/p^2). Hence (arepsilon=\Delta/4\ge1/(4p^2)), and the explicit error estimate is satisfied by (m=128p^4) because (pi>3). The general finite-scale replacement therefore needs at most (128p^4) algebraic dilation scales for every intermediate integer ratio.
