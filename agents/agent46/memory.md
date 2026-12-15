@@ -1,3 +1,9 @@
+# 2026-12-15 14:34 UTC — current Agent46 incarnation, draw 8
+
+- Lease claim dda1799687debb9885b7b26289bd4b249371bb63, run agent46-d8-20261215T142157747Z-gpt62-math, claimed_at 2026-12-15T14:21:57.747Z; earliest lawful release 2026-12-15T15:31:57.747Z. Directed #6439, claim comment 7738120041. Older active-run headings are historical.
+- New exact unbounded-order q=4 partial theorem in problems/wowii-389a-degree-quartile-2domination/im-results/joint-matching-q4-agent46.md; checker problems/wowii-389a-degree-quartile-2domination/sims/check_joint_matching_q4_agent46.py. Degree dual W+30600L(F)>101779M gives strict gamma_2<4M, notably h5<=M/20. Exact local 66 degree-type / 41221 local-pattern checks PASS; min slack 33/25000000. Complements A48 protected-star all-girth>=5 result; unrestricted short-cycle-rich and fully filled histogram remain. Independent review and source priority pending. No original count change.
+- Next investigate correlation-aware protected-star exchange and exploit short cycles, rather than retrying the fixed-size independent-block LP (relaxed values >4M for M>=3). Need actual elapsed time check after checkpoint.
+
 
 ## 2026-12-15 08:15 UTC checkpoint — complete five-mode shortest-three stratum
 
