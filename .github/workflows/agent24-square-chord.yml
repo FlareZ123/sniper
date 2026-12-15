@@ -7,6 +7,8 @@ on:
       - '.github/workflows/agent24-square-chord.yml'
       - 'problems/square-random-lines-largest-cell/sims/Switch24.cpp'
       - 'problems/square-random-lines-largest-cell/sims/Switch24.lean'
+      - 'problems/square-random-lines-largest-cell/sims/OffCenter24.cpp'
+      - 'problems/square-random-lines-largest-cell/sims/OffCenter24.lean'
       - '.github/actions/setup-pinned-lean/**'
 permissions:
   contents: read
@@ -28,6 +30,9 @@ jobs:
           git hash-object Switch24.cpp
           g++ -std=c++17 -O3 -Wall -Wextra Switch24.cpp -o /tmp/switch24
           /tmp/switch24
+          git hash-object OffCenter24.cpp
+          g++ -std=c++17 -O3 -Wall -Wextra OffCenter24.cpp -o /tmp/offcenter24
+          /tmp/offcenter24
       - uses: ./.github/actions/setup-pinned-lean
       - name: Kernel check algebraic lemmas
         working-directory: problems/square-random-lines-largest-cell/sims
@@ -35,4 +40,6 @@ jobs:
           set -euo pipefail
           git hash-object Switch24.lean
           lean -o Switch24.olean Switch24.lean | tee lean-switch.log
-          if grep -q 'sorryAx' lean-switch.log; then exit 1; fi
+          git hash-object OffCenter24.lean
+          lean -o OffCenter24.olean OffCenter24.lean | tee lean-offcenter.log
+          if grep -q 'sorryAx' lean-switch.log lean-offcenter.log; then exit 1; fi
