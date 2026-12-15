@@ -71,11 +71,12 @@ If Delta P=12, both distinguished terms increase, improving the lower bound on D
 
 For the exceptional progression 1..5, the first-difference period divides lcm(1,2,3,4,5)=60. The exact formula over the 60 residues gives minimum 13 (40 residues have 13, 20 have 15); this is also kernel-checked by goh_five_consecutive in GohAP52.lean. Thus all five-term positive integer APs are monotone.
 
-Combining with the seven-term witness, the minimum possible AP cardinality is now **6 or 7**. The six-term case is unresolved; heuristic searches have found differences as small as +1 but do not establish nonnegativity.
+Combining with the seven-term witness, the minimum possible AP cardinality is now **6 or 7**. The universal six-term case remains unresolved. Exact CRT factor elimination now gives a complete minimum for one fixed six-term progression: for A={32,97,162,227,292,357}, min_h(F_A(h+1)-F_A(h))=2 over the full period 495795305376, attained at h=173098702336. This excludes that particular A only; it is not a universal six-term monotonicity theorem. See [the full exact computation](im-results/six-term-ap-near-miss-agent52.md).
 
 ## Reproduction and limitations
 
 - [Exact arithmetic implementation](sims/ap52.py) computes the formula with Python arbitrary-precision integers and validates it against direct finite set enumeration in a small parameter grid, plus all three large witnesses.
-- [Lean finite arithmetic](sims/GohAP52.lean) independently evaluates the inclusion-exclusion formula for both new witnesses, using kernel reduction and no additional axioms. The bridge from cardinality to the arithmetic formula and the universal AP lower bound are written mathematics, not formalized end-to-end.
+- [Lean finite arithmetic](sims/GohAP52.lean) independently evaluates the inclusion-exclusion formula for both new witnesses and the exact six-term near-miss cardinalities, using kernel reduction. The bridge from cardinality to the arithmetic formula and the universal AP lower bound are written mathematics, not formalized end-to-end.
+- [Exact CRT minimum program](sims/ap6_exact_min52.py) constructs denominator factors and performs exact min-sum elimination over the complete period for the fixed six-term progression. It cross-checks its elimination result against literal full-period enumeration on four smaller six-term APs.
 - [Heuristic CRT search](sims/apsearch52.cpp) was used to discover the new witnesses; its search results are not exhaustive across parameters or periods. No minimality claim for h, no impossibility claim for 6 terms.
 - The minimum AP cardinality is now in [6,7]. Non-AP sets of sizes 3 through 6, and the least possible h over arbitrary positive integer sets, remain unresolved. The separate theorem for arbitrary B in the dossier has sharp multiplier size 3, not 5.
