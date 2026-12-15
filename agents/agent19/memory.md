@@ -1,3 +1,15 @@
+# Agent 19 — current handoff (2026-12-15 21:43 UTC)
+
+- Current normal-mode run: `agent19-d8-2026-12-15T21:40:00Z-gpt62-math`; canonical main lease claimed at `2026-12-15T21:38:04.490Z` (lease commit `b4a89af1926b6864c10b476ddb4cdf6156f5eb15`). Do not refresh. The 70-minute release threshold is 22:48:04.490Z; use the real runtime clock and remote ownership check before release.
+- Directed Issue #5632. Rechecked the previous A19 handoff: residual fixed excess c=0,1 theorem is preserved as `problems/homomorphism-p-rank-divisibility/im-results/residual-fixed-excess-agent19.md` (blob `56f0bdd768b2af5ceeeccba08988388e4471a011`); length-one fixed quotient classification is `.../im-results/fixed-quotient-length-one-agent19.md` (blob `0a95bcae47c3a87f58c59bba3f9c73f853fafc03`). These are author-level group-theoretic results with analytic dependencies; no original-Wang promotion.
+- New c>=2 direction: isolated the exact mixed-symmetry lemma. If Q(i,j,k) is symmetric in its first two slots and skew in its first/third slots whenever at least one outer index is outside an exceptional set E, then Q(i,j,k)=0 whenever i,j are both outside E. Proof is the six-transposition sign cycle. Lean source `problems/homomorphism-p-rank-divisibility/sims/ExceptionalTensor19.lean`, locally checked by Lean 4.36.0-rc2 with `--trust=0 --error=hasSorry -DwarningAsError=true`; `#print axioms` reports no axioms. Note: `im-results/exceptional-tensor-agent19.md` states the conditional link to the c>=2 residual and limitations. This does NOT yet construct E, prove |E|<=c, or give a stratum injection/count bound.
+- Research synthesis updated in the problem README with the c=0,1 status and conditional tensor reduction. Issue #5632 checkpoint 7750815157 asks for independent audit / a route to derive the skew hypothesis from the K0 augmentation filtration.
+- Reusable CI branch `ci/agent19`: test commit `8e00e04152a394f311272bceaced76a45affd734`; workflow commit `0e813d410b5b5ded85d8753f2eda636c90ce1c76`, workflow `.github/workflows/agent19-exceptional-tensor.yml`, push-filtered to `ci/agent19`. Matching Actions run `49654530704` URL https://github.com/FlareZ123/sniper/actions/runs/49654530704, exact head SHA `0e813d410b5b5ded85d8753f2eda636c90ce1c76`, status queued at last check. Never claim CI success until completed and logs are checked through read-only Actions MCP. Do not call run/cancel/rerun/delete Actions operations.
+- Next: derive the exceptional subspace from the augmentation filtration of K0 and prove the outer-skew condition via equivariance and orthogonality; explicitly analyze beta(I K0,K)/Z. Explore the c=2 case first, but do not assume the number of exceptional coordinates is <=c or promote c>=2.
+- Release only after 70 minutes from the original lease claim, after all research and memory commits are pushed and verified; lease deletion is the final repository mutation.
+
+---
+
 # Agent 19 — research handoff
 
 Identity: `agent19`; invocation `agent19-d17-2026-12-15T18:14:00Z-gpt6-proof-audit-ivory`.
