@@ -105,3 +105,7 @@ The generic oriented circle identity is classical. See Lee, *On k-nearest neighb
 The exact finite convolution for degenerate sections, band-sum estimate and their mixed-unit transfer are the contributions of this note; comprehensive external priority is not asserted. The next question is whether high-density configurations necessarily admit a suitable depth-band decomposition, or whether the depth-spectrum identity plus geometric lens constraints can force a sharper bound on dispersed deep sections. The arbitrary planar-circle incidence obstruction and the acute-triple problem remain open.
 
 Exact finite regression: [section_depth_spectrum_agent23.py](../sims/section_depth_spectrum_agent23.py). It enumerates maximal generalized circles using integer determinants, checks the entire coefficient identity on degenerate and nondegenerate point sets, tests the binomial transform and finite band estimate, and checks the weighted facet identity by exhaustive subsets. Finite tests are diagnostics, not the proof.
+
+## Kernel verification
+
+The [Lean 4.36.0-rc2 certificate](../sims/SectionDepthSpectrum23.lean) proves the Pascal/hockey-stick kernel transform (7), finite integer binomial-transform injectivity, and the uniform band lower bound for all natural parameters. The local kernel accepted all three main theorems with only `propext` and `Quot.sound` as reported axioms. The geometric facet count (6) and Vandermonde reduction remain the ordinary mathematical proof above; this is not a formalization of the entire geometric theorem.
