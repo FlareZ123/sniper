@@ -8,6 +8,7 @@ on:
       - 'problems/long-cycle-descent-interlacing/sims/scan_agent23.py'
       - 'problems/long-cycle-descent-interlacing/sims/test_complete23_ci.py'
       - 'problems/directed-coloring-linear-comparison/sims/check_fvs_agent23.py'
+      - 'problems/directed-coloring-linear-comparison/sims/PathWeakBound.lean'
       - '.github/workflows/agent23-long-cycle-complete.yml'
 permissions:
   contents: read
@@ -34,3 +35,4 @@ jobs:
         run: |
           lean --version
           lean --trust=0 -DwarningAsError=true problems/long-cycle-descent-interlacing/sims/LongCycleComplete23.lean
+          lean --trust=0 -DwarningAsError=true problems/directed-coloring-linear-comparison/sims/PathWeakBound.lean
