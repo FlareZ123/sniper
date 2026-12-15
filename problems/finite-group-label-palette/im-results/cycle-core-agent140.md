@@ -9,13 +9,7 @@ Let the biconnected core be a simple cycle of length at least three. Every core 
 - an undecorated even vertex (write `U`), whose loop-derived residue set is nonempty and has size one or two; or
 - a rigid relay center from the A49 odd form or A35 even L/C form.
 
-For a fixed choice of the two core-incidence bits at a relay center, its available residue list in `Z/4` is
-
-\[
-A_\pi(x,\nu)=1+2x+2\nu+\begin{cases}\{0,1\},&\pi=1,\\\{1,2,3\},&\pi=0,\end{cases}\pmod 4,
-\]
-
-where `x` is the xor of the two incident endpoint bits and `nu` is the negative-loop indicator. Thus odd relay lists have size two and are one of the complementary pairs `{1,2}` and `{3,0}`; even relay lists have size three. A genuine core edge requires different endpoint residues. A passive-only core edge imposes its signed bit relation but no residue comparison.
+For a fixed choice of the two core-incidence bits at a relay center, let `x` denote the xor of the two incident endpoint bits and `nu` the negative-loop indicator. The A49 odd relay form has a two-element list; at fixed `x`, changing `nu` exchanges the complementary pairs `{1,2}` and `{3,0}`. The A35 even L/C relay form has a three-element subset of `Z/4`. The proof uses only these exact cardinality and complementary-pair properties, not the identity of the omitted residue in the even case. A genuine core edge requires different endpoint residues. A passive-only core edge imposes its signed bit relation but no residue comparison.
 
 The structural reductions give exactly two physical core incidences at each decorated center. A passive copy overlapping a genuine cycle edge would add a third physical core incidence and violate the prescribed ambient degree parity. The same parity argument excludes such an overlap at an undecorated even vertex. Hence every passive core edge is passive-only. There is at most one: two passive-only edges cut the cycle's genuine edges into at least two nonempty components, and the pendant decorations attach only to their own centers, contradicting connectedness of the genuine graph `J`.
 
