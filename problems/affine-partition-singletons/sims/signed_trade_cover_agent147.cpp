@@ -45,7 +45,7 @@ struct Cover{
   Mask a=avail&c[best];choose(a,kbest,0,avail^a,selected);
  }
 };
-int rot(int m,int t){return ((m<<t)|(m>>(17-t)))&131071;}
+int rot(int m,int t){return int(((uint64_t(m)<<t)|(uint64_t(m)>>(17-t)))&131071);}
 int main(){
  set<array<int,4>> Bset;
  for(int a=0;a<17;a++)for(int b=a+1;b<17;b++)for(int c=b+1;c<17;c++)for(int d=c+1;d<17;d++){
