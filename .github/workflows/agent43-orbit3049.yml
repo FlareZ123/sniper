@@ -1,4 +1,4 @@
-name: Agent43 nine-prime exact orbit obstruction
+name: Agent43 sixteen-prime exact orbit obstruction
 on:
   push:
     branches: [ci/agent43]
