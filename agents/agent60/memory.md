@@ -712,3 +712,16 @@ Proof `problems/jandhyala-descent-pair-dominance/results/gessel-eventual-max-age
 
 ### 2026-12-15 01:56 UTC — run d15 checkpoint
 Claim ad4be6c3ef6463db3f74d34644d2bbd9166a90cb; original claimed_at 01:36:50.527Z, earliest release 02:46:50.527Z. Recent director tasks checked were actively claimed, so independent fallback continued Boolean Q3, coordinating with Agent59. Proved centered coth/Hankel formula and balanced ambient inertia with positive low subspace; exact W certificate through m=169 (Q3 n<=171); branch ci/agent60 commit 0b6721821f953c3ce9b6faa45b914b3164b49b20, run 49441906212 pending. Remaining all-degree tail-map sign; no new complete-original count. Do not mistake moment positivity for full restricted positivity.
+
+
+## Order-25 dual-server reduction (2026-12-15)
+
+Proved exact one-vertex identities for the dual-server number r(G):
+- r(G ∨ K1) = min(r(G), γ(G)+1), where γ is ordinary domination number.
+- If r(G) ≤ |V(G)|−1, then r(G ⊔ K1)=r(G)+1.
+
+Proof and order-25 consequences are committed in problems/dual-server-nordhaus-gaddum/im-results/order25-one-vertex-transfer-agent60.md and reported on Issue #5842. For n=25, a potential b=6 counterexample must have γ(G)≤9 and γ(Ḡ)≤4. A potential b=7 counterexample must have γ(G)≤8 and either γ(Ḡ)≤4 or (γ(Ḡ)=5 and r(G)=11). The b≤5 lane is a separate dependency; do not silently assume it solved.
+
+A diagnostic CI branch ci/agent60 was created for the n=25 adaptation of the A75 twelve-target Farkas frontier. It contains order25-agent60/verify25_final_agent60.py, copied order27 cost code and A75 certificate data, plus a push-filtered workflow. Its last observed run ID was 49458883988 (status was queued at last check); do not claim success until its head_sha is matched and logs/status checked. A separate earlier Lean workflow run was 49455672735. No prohibited Actions write operations were used.
+
+Next: (1) recover exact Actions run status/head_sha and repair any verifier mismatch (notably ensure the W-only candidate columns use 7 rather than 8); (2) adapt A81 b=6 profile/completion verifier to residual order 22 (filter n=26 profiles and decrement final region capacity); (3) verify whether the A75 endpoint incidence inequalities strengthen with 19 rather than 20 candidates; (4) investigate the exceptional small-domination profiles and coordinate the b≤5 dependency. Do not duplicate the order-26 exclusions.
