@@ -94,7 +94,7 @@ The equality face is a codimension-one facet, but its endpoint support has two c
 
 - `sims/FaceIntersection50.lean` kernel-checks the exact equivalence between a single feasible count clause and its endpoint interval, both inclusions, and the general Pareto-frontier support theorem under explicit soundness and coverage hypotheses. It compiles with Lean 4.36.0-rc2, `--trust=0 --error=hasSorry -DwarningAsError=true`; the reported dependencies are only `propext`, `Classical.choice`, and `Quot.sound`.
 - `sims/finite_difference_face_intersection_span_agent50.py` compares the original conjunction-of-disjunctions count condition directly with the Pareto-frontier interval union. It passes 24,157 exhaustive distinct face collections at (N=7) and 22,500 seeded collections for (N=1,ldots,15), including the disconnected example above.
-- The finite regression is not the proof of the unbounded theorem. The algebraic proof above reduces the cone equality to the exact endpoint decomposition and the Pareto-frontier coverage property; the Lean module checks the interval geometry and its frontier abstraction.
+- The finite regression is not the proof of the unbounded theorem. The algebraic proof above reduces the cone equality to the exact endpoint decomposition and the Pareto-frontier coverage property; the Lean module checks the interval geometry, the abstract frontier coverage theorem, and the suffix-max candidate coverage lemma.
 
 ## Scope and next obligation
 
