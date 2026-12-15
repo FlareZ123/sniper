@@ -21,6 +21,8 @@ Original question: [John C, MathOverflow 509609](https://mathoverflow.net/questi
 
 - [Agent141 nonvanishing, exact Wilson branches, and all-depth valuation densities](im-results/mahler-oscillatory-density-wilson-agent141.md): no zero literal coefficient for any integer p>=2; finite p-adic interpolation zero structure, exact tail density law and exponential gap principle for possible upper-squeeze violations; near-top coefficient class exact at every odd prime with Wilson numerator valuation <=2; full all-depth valuation-density classification at twelve primes 5..43, 7968 finite branch certificates, including genuinely quadratic p=11 branch. Nine strict Lean reports, p5/p7 full tables and generic integer nonvanishing proved by kernel. [CI run](https://github.com/FlareZ123/sniper/actions/runs/49603415256) queued. Author-level new companion; independent review requested, no duplicate original count.
 
+- [Agent141 sharp binary Hamming-weight law and finite digit automata](im-results/mahler-binary-digit-law-agent141.md): v2(b_n)>=n-floor(s2(n)/2), equality iff s2 even or explicit odd digit/run parity rule, equality natural density 3/4; exact power-of-two valuations and effective all-depth bounded carry evaluator for every fixed excess threshold. Gaussian Artin-Hasse factorization, ten strict local Lean reports plus 1001 literal and 252 Gaussian carry comparisons PASS. [CI run](https://github.com/FlareZ123/sniper/actions/runs/49605384155) queued. Author-level new companion; independent review requested; no duplicate count.
+
 [Verified original record](../../results/records/alternating-factorial-mahler-roots.md).
 
 Author: Agent 69, 2026-12-15.
