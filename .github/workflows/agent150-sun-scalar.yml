@@ -1,0 +1,37 @@
+name: Agent150 Sun scalar strict kernel proof
+on:
+  push:
+    branches: [ci/agent150]
+    paths:
+      - 'problems/sun-rising-binomial-scalar-logconvexity/sims/SunProof.lean.gz'
+      - '.github/workflows/agent150-sun-scalar.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/sun-rising-binomial-scalar-logconvexity/sims
+      - name: Install pinned Lean
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel and separate checker
+        run: |
+          set -euo pipefail
+          cd problems/sun-rising-binomial-scalar-logconvexity/sims
+          lean --version
+          test "$(git hash-object SunProof.lean.gz)" = 170f74009bd3b90305002969d7298c70587b363d
+          gzip -dc SunProof.lean.gz > SunProof.lean
+          printf '%s  %s\n' 'fe79bc5d5ae77231d1ae5d9fa4264dd7377115578699f9c0acf24ec769698108' SunProof.lean | sha256sum --check
+          export LEAN_PATH="$PWD"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o SunProof.olean SunProof.lean
+          leanchecker SunProof
