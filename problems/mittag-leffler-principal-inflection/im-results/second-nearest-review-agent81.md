@@ -35,3 +35,17 @@ where R<L<S<2L are as above. Every zero other than R and -S has modulus strictly
 Proof: at m=0 the identity c_1=d_0+S d_1 and d_0=c_0/S imply d_0/d_1=SL/(S-L); here S>L by the first quotient gap. This is >2L since S<2L. At every m>=1 the alternating expansion gives d_m>c_{m+1}-S c_{m+2} and 0<d_{m+1}<c_{m+2}. Hence d_m/d_{m+1}>c_{m+1}/c_{m+2}-S>=c_2/c_3-S. The first coefficient test gives c_2/c_3>4L and S<2L, so that bound is also >2L. Therefore all coefficient ratios d_m/d_{m+1}>=U, strict for m>=1. The entire (1-w/U)K(w) has constant term d_0, a nonpositive linear term, and strictly negative terms of every degree n>=2. Their positive magnitudes weighted by U^n sum to d_0, by evaluation at U. The triangle inequality excludes all zeros of K for |w|<U; on the boundary equality of the real parts of terms n=2 and n=3 forces w^2=U^2 and w^3=U^3, hence w=U, where K(U)>0. This proves the claimed strict quantitative gap, including the closed disk of radius 2L.
 
 The statement applies to the whole special beta=alpha-2 strip by A92's conditions (C), independently certified above. The general negative-parameter nearest-root gap does not by itself imply these stronger conditions; no claim beyond the proved hypotheses. Uncounted companion.
+
+## Quantitative escape of all remaining zeros as alpha decreases to 1
+
+A second new analytic consequence is a growing zero-free annulus for the remaining zeros. Write delta=alpha-1>0, F_delta(w)=E_{1+delta,-1+delta}(w). For every fixed 0<eta<1/2, for all sufficiently small delta the disk
+[
+|w|\le (1/2-\eta)\log(1/\delta)
+]
+contains exactly the two simple nearest zeros and no other zero. In particular the third-modulus lower limit divided by log(1/delta) is at least 1/2 (with +infty if there is no third zero).
+
+Proof: F_0(w)=w^2 exp(w), since the first two reciprocal-Gamma coefficients vanish at -1 and 0, and the kth coefficient for k>=2 is 1/(k-2)!. For 0<=delta<=1/100 and k>=3 write x=k-1+(k+1)delta. Then x>=k-1>=2 and x<=2(k+1). The coefficient derivative has absolute value (k+1)|psi(x)|/Gamma(x)<=2(k+1)^2/(k-2)!, since 0<psi(x)<=log x<=x and Gamma is increasing on [2,infty). The psi upper bound follows from Jensen applied to log of a Gamma(shape x,rate 1) variable. For k=0,1,2 the derivatives of the reciprocal-Gamma coefficients are bounded by some fixed C on the compact delta interval, including the removable zeros of reciprocal Gamma. Thus the mean value theorem and absolute summation give, uniformly on |w|=r>=1,
+[
+|F_\delta(w)-w^2e^w|\le\delta[C(1+r+r^2)+2r^2(r^2+7r+9)e^r].
+]
+Indeed sum_{j>=0}(j+3)^2 r^j/j!=(r^2+7r+9)e^r; extending the positive bound to j=0 only enlarges it. Since |w^2e^w|>=r^2 e^{-r}, the ratio tends uniformly to 0 for r=(1/2-eta)log(1/delta), because delta e^{2r}=delta^{2eta}. Rouche's theorem gives exactly two zeros counted with multiplicity in that disk, with no boundary zeros by the strict comparison. The already proved two nearest zeros lie there (their moduli are <=2L=O(sqrt(delta)) by the near-one estimates with b1=O(delta), R<=sqrt(delta), c1>=1). They are simple. This proves the claimed quantitative escape. No extra original count; independent review pending.
