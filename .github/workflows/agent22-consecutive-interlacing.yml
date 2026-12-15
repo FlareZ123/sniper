@@ -1,0 +1,58 @@
+name: Agent22 corrected long-cycle descent interlacing
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - 'problems/long-cycle-descent-interlacing/sims/consecutive-agent22/**'
+      - '.github/workflows/agent22-consecutive-interlacing.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/long-cycle-descent-interlacing/sims/consecutive-agent22
+      - name: Exact rational and finite sign certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/long-cycle-descent-interlacing/sims/consecutive-agent22
+          if ! test -f /usr/include/gmpxx.h; then
+            sudo apt-get update
+            sudo apt-get install -y libgmp-dev
+          fi
+          python3 check_constants.py
+          g++ -O3 -std=c++17 finite_interlace.cpp -lgmpxx -lgmp -o "$RUNNER_TEMP/finite_interlace"
+          python3 long_cycle_coefficients.py 128 | "$RUNNER_TEMP/finite_interlace"
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/long-cycle-descent-interlacing/sims/consecutive-agent22
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check arithmetic and separator-order lemma
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=problems/long-cycle-descent-interlacing/sims/consecutive-agent22/LongCycleBounds22.lean
+          test "$(git hash-object "$src")" = b2df5b938c6c8050c3807c924f6bd2ef1904aad4
+          lean --version
+          lean --trust=0 -DwarningAsError=true "$src" | tee "$RUNNER_TEMP/a22-bounds.log"
+          if grep -Eq 'sorryAx|Lean.ofReduceBool' "$RUNNER_TEMP/a22-bounds.log"; then exit 1; fi
