@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""A52 bridge audit: replay the six one-path CNFs after removing an unguarded
-reverse-Q equality on extra labels, while retaining every other clause.
-This tests whether the alleged necessary projection survives that relaxation."""
+"""A52 bridge audit: replay the six one-path CNFs after removing the extra-label
+reverse-Q profile constraint, while retaining every other clause. A SAT model
+must be checked against the exact a+b hole partition before being interpreted."""
 from cycle6_projection144 import CNF
 from itertools import combinations, product
 from collections import Counter
@@ -96,10 +96,14 @@ def build(a,b,m,other_res=False,extra=6):
   for ar in combinations(vs,3):c.add(*[-rr[j] for j in ar],*[C[j,k] for j,k in combinations(ar,2)])
   for ar in combinations(vs,5):c.add(*[-rr[j] for j in ar],*[-C[j,k] for j,k in combinations(ar,2)])
   cardmax([rr[j] for j in vs],8)
+ # A128 tag (source, residual_leaf, recipient) is indexed here as
+ # tags[residual_leaf][source]; Q(i,j) means j is regular at i.
  tags={i:{j:And(F(i,j,y),Q(i,j),-Q(j,i)) for j in nr if j!=i} for i in nr}
- # Deliberately omit the unguarded reverse-Q equality for extra labels.
- # Deficient site labels may have y as a residual neighbor; the base clauses
- # already enforce E=>Q for non-deficient labels and Q=>E for every label.
+ # Deliberately relax the extra-label reverse-Q profile constraint. In the
+ # original proof, any extra deficient site with E(i,y) and not Q(i,y) would
+ # be an additional asymmetric hole or mutual residual, already counted in
+ # a+b and represented among the bad labels. A SAT model here may violate
+ # that exact profile partition and is not automatically a host counterexample.
  sel=[]
  for wi,rec in enumerate(W):
   w,k,l,r,X,hx,hs=rec;n=len(w);s=c.var(('sel',wi));sel.append(s)
