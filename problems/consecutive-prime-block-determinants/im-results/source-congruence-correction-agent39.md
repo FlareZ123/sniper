@@ -10,10 +10,10 @@ They do **not** by themselves reconstruct the original opposite-sign prime pair.
 
 ## Exact crossed reconstruction and finite audit
 
-For each relaxed tuple, define `p=gcd(x,a+t), n=gcd(x,a-t), m=gcd(y,a+t), q=gcd(y,a-t)`. Since `a+t` and `a-t` are coprime odd integers and `xy=(a-1)(a+1)`, prime-power valuations give `x=np, y=mq, a+t=mp, a-t=nq`. The identities `x+y-2a=(m-n)(q-p)` and `y-x=(m+n)(q-p)+2t` show that the original source gap is exactly `q-p=2e`; then `m-n=4s` and the midpoint relation follows with `V=(m+n)/2`. This is the prime-pair reconstruction condition, before additionally requiring p,q to be prime and their exact effective orders.
+For each divisor pair, and either sign t, define `p=gcd(x,a+t), n=gcd(x,a-t), m=gcd(y,a+t), q=gcd(y,a-t)`. Since `a+t` and `a-t` are coprime odd integers and `xy=(a-1)(a+1)`, prime-power valuations give `x=np, y=mq, a+t=mp, a-t=nq`. The identities `x+y-2a=(m-n)(q-p)` and `y-x=(m+n)(q-p)+2t` follow. Thus the original source gap is exactly `q-p=2e`; then `m-n=4s` and the midpoint relation follows with `V=(m+n)/2`. This is the prime-pair reconstruction condition, before additionally requiring p,q to be prime and their exact effective orders.
 
-The exact standard-library regression `sims/check_divisor_pair_source_congruence39.py` enumerates all positive factor pairs x<y of 2^(2e)-1 for 1≤e≤20:
-- 594 factor pairs are checked;
+The exact standard-library regression `sims/check_divisor_pair_source_congruence39.py` enumerates all positive factor pairs x<y of 2^(2e)-1 for 1≤e≤20 and checks both crossed reconstructions on every pair:
+- 594 factor pairs and 1,188 crossed reconstructions are checked;
 - eight satisfy the relaxed s-congruence;
 - seven of those eight also satisfy the necessary midpoint congruence `v ≡ t (mod 2e)`;
 - only five satisfy the exact reconstructed gap `q-p=2e`;
