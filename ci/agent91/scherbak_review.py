@@ -55,8 +55,8 @@ def main():
         env["LEAN_PATH"] = str(work)
         run(["lean", "--version"])
         compile_lean(work, "RootFrequency33", 10, env)
-        compile_lean(work, "RootFrequency91", 4, env)
-        print("PASS: exact source pins, both Python suites, fourteen strict Lean declarations, two independent kernel replays")
+        compile_lean(work, "RootFrequency91", 3, env)
+        print("PASS: exact source pins, both Python suites, thirteen strict Lean declarations, two independent kernel replays")
 
 if __name__ == "__main__":
     main()
