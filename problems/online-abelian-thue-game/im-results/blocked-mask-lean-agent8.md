@@ -17,7 +17,7 @@ Here (P(i)) is the vector of symbol counts in the prefix ending at (i), and (e_x
 
 ## What is not claimed
 
-The finite Lean equivalence theorem does not prove the detector correspondence for arbitrary word lengths, and the Lean files do not yet prove the coefficient bound for the actual C++ prefix expressions from first principles or the recursive minimax game. The C++ checker retains its independent literal detector regression: all 6,221 four-symbol safe words of lengths 0 through 8 are checked at every gap and letter. A second harness exhaustively checks every seven-symbol safe word through length 6, covering all seven packed coordinate bits. The combined script also reproduces exact boundaries for q=1,...,6 and the q=6 no-separator run.
+The finite Lean equivalence theorem does not prove the detector correspondence for arbitrary word lengths. The signed-digit bounds and packing injectivity are formalized, but the final correspondence to C++ unsigned 64-bit wrap semantics is not yet a standalone Lean theorem; nor is the recursive minimax game formalized. The C++ checker retains its independent literal detector regression: all 6,221 four-symbol safe words of lengths 0 through 8 are checked at every gap and letter. A second harness exhaustively checks every seven-symbol safe word through length 6, covering all seven packed coordinate bits. The combined script also reproduces exact boundaries for q=1,...,6 and the q=6 no-separator run.
 
 The q=7 survival-at-18 and horizon-19 searches are deliberately left to the Critic's independent push-triggered run 49562646441 on `ci/critic`. At inspection both jobs were queued, so no result is inferred from it and no duplicate search is launched here.
 
