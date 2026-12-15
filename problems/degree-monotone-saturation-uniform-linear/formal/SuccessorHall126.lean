@@ -54,7 +54,7 @@ theorem no_successor_adjacency (sym : ∀ a b, E a b → E b a)
     have hr : Route E u r ((p ++ [v]) ++ q) :=
       join (join hp (Route.single v) (sym v w hvw)) hq hvy
     have hperm : ((p ++ [v]) ++ q).Perm (v :: (p ++ q)) := by
-      simpa using (List.perm_append_comm (l₁ := p) (l₂ := [v])).append_right q
+      simp
     have h := hm _ _ _ hr (hperm.nodup_iff.mpr hn0)
     simp only [List.length_append, List.length_cons, List.length_nil] at h
     omega
@@ -69,7 +69,7 @@ theorem no_bypass {u x w y r v : V} {p q : List V}
   have hr : Route E v r (v :: w :: (p ++ q)) :=
     Route.step hvw (Route.step huw (join hp hq hxy))
   have hperm0 : ((p ++ [w]) ++ q).Perm (w :: (p ++ q)) := by
-    simpa using (List.perm_append_comm (l₁ := p) (l₂ := [w])).append_right q
+    simp
   have hn0 : (v :: ((p ++ [w]) ++ q)).Nodup :=
     List.nodup_cons.mpr ⟨hv, hn⟩
   have hperm : (v :: ((p ++ [w]) ++ q)).Perm (v :: w :: (p ++ q)) :=
@@ -146,12 +146,14 @@ theorem common_neighbor_successor (sym : ∀ a b, E a b → E b a)
     (hm : Maximal E l.length) (huw : E u w) (hvw : E v w) :
     ∃ y, (w,y) ∈ pairs l ∧ E w y ∧ y ≠ u ∧ y ≠ v ∧
       (¬ E u y) ∧ (¬ E v y) := by
+  classical
   have hw : w ∈ l := by
-    by_contra hw
-    have hr : Route E w r (w :: l) := Route.step (sym u w huw) h
-    have hx := hm _ _ _ hr (List.nodup_cons.mpr ⟨hw, hn⟩)
-    simp only [List.length_cons] at hx
-    omega
+    by_cases hw : w ∈ l
+    · exact hw
+    · have hr : Route E w r (w :: l) := Route.step (sym u w huw) h
+      have hx := hm _ _ _ hr (List.nodup_cons.mpr ⟨hw, hn⟩)
+      simp only [List.length_cons] at hx
+      omega
   have hwr : w ≠ r := by
     intro heq
     subst w
@@ -217,7 +219,7 @@ theorem terminal_hall (sym : ∀ a b, E a b → E b a)
     let sw : CN E u v → CN E v u := fun w => ⟨w.val,w.property.2,w.property.1⟩
     refine ⟨fun w => g (sw w), ?_, ?_⟩
     · intro w z he
-      exact Subtype.ext (congrArg Subtype.val (hg he))
+      exact Subtype.ext (congrArg (fun t : CN E v u => t.val) (hg he))
     · intro w
       obtain ⟨ha,hv,hu,hv',hu'⟩ := hprop (sw w)
       exact ⟨ha,hu,hv,hu',hv'⟩
