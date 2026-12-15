@@ -288,22 +288,32 @@ def check_endpoint_coefficient_ratio():
         zero = [j for j, value in enumerate(alpha) if value == 0]
         print(f"endpoint-basis cone test at C={C}: {len(negative)} negative coefficients, "
               f"{len(zero)} zero coefficients; negative indices={negative[:20]}")
+        if C == 146:
+            assert negative == [1, 2] and zero == [580]
+        if C == 147:
+            assert negative == [] and zero == [580]
     print("endpoint coefficient-ratio cone: cap146 violates exactly k=547..579; exact k=579 margin and boundary r=1,2 failures verified; cap147 passes all k")
 
 def endpoint_basis_coefficients_from_transform(coeffs, C):
     """Recover alpha_j in Omega=sum alpha_j*t^(N-j)*(t+C)^j exactly."""
-    from math import comb
+    from math import comb, lcm
     N = len(coeffs) - 1
     assert C > 0
-    # B(z)=(-1)^N sum_j alpha_j*(C+1+C*z)^(N-j).
-    # Substitute z=(x-(C+1))/C; the coefficient of x^ell is alpha_(N-ell).
+    # Clear one common denominator first. If B(z)=(-1)^N sum alpha_j
+    # (C+1+Cz)^(N-j), then C^N*alpha_j has this integer numerator.
+    denominator = 1
+    for value in coeffs:
+        denominator = lcm(denominator, value.denominator)
+    integers = [value.numerator * (denominator // value.denominator)
+                for value in coeffs]
     transformed = []
     for ell in range(N + 1):
-        value = sum(((-1)**N * coeffs[k] * comb(k, ell) *
-                     (-(C + 1))**(k - ell) / C**k
-                     for k in range(ell, N + 1)), Q(0))
+        value = sum((integers[k] * comb(k, ell) * (-(C + 1))**(k - ell)
+                     * C**(N - k) for k in range(ell, N + 1)), 0)
         transformed.append(value)
-    return [transformed[N - j] for j in range(N + 1)]
+    common_denominator = denominator * C**N
+    return [Q(((-1)**N) * transformed[N - j], common_denominator)
+            for j in range(N + 1)]
 
 
 def check_derivative_cone():
