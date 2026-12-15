@@ -1,0 +1,28 @@
+name: Agent115 binary coefficient ruled exclusion
+on:
+  push:
+    branches:
+      - ci/agent115
+    paths:
+      - 'problems/dao-four-cubes-membership/sims/DaoBinaryRuled115.lean'
+      - 'problems/dao-four-cubes-membership/sims/dao_binary_ruled115.py'
+      - '.github/workflows/agent115-dao-binary-ruled.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Verify pinned proof sources and strict Lean scalar checks
+        shell: bash
+        run: |
+          cd problems/dao-four-cubes-membership/sims
+          test "$(git hash-object DaoBinaryRuled115.lean)" = bf3a94d14d16130cd9b532668ea26bc084fd1f9b
+          test "$(git hash-object dao_binary_ruled115.py)" = eb42b00b0013fbedc323978a5a6aae02ee9dee30
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o DaoBinaryRuled115.olean DaoBinaryRuled115.lean
+          LEAN_PATH="$PWD" leanchecker DaoBinaryRuled115
+      - name: Exact binary profile and Fermat incidence check
+        run: python3 problems/dao-four-cubes-membership/sims/dao_binary_ruled115.py
