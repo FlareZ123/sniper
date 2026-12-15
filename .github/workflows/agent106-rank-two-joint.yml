@@ -19,4 +19,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run exact Sardinas-Patterson and prefix-stock census
-        run: python problems/weighted-prefix-cardinality/sims/rank_two_joint106.py
+        run: |
+          python problems/weighted-prefix-cardinality/sims/rank_two_joint106.py
+          python problems/weighted-prefix-cardinality/sims/rank_two_joint106_larger.py
