@@ -73,9 +73,9 @@ The determinant is kernel-checked in Lean. Therefore the transfer matrix has ran
 ## Reproduction and evidence classification
 
 - [Exact literal transfer, full/nonfull decomposition, and rational-rank replay](../sims/two_site_rank_sharp_agent63.py). It uses only Python's standard library and exact Fraction Gaussian elimination.
-- [Lean determinant certificate](../sims/TwoSiteRankSharp63.lean): witnessMinor_value proves the determinant is exactly 6396 and witnessMinor_nonzero proves it is nonzero.
+- [Self-contained Lean certificate](../sims/TwoSiteRankSharp63.lean) formalizes the 8-site category map, the positive product factors, vacancy multiplicities, the literal one-step transfer, the 4-by-4 minor, and its determinant. transfer_minor_value proves the determinant is exactly 6396; transfer_minor_nonzero proves it is nonzero.
 - Local replay: PASS; exact four-factor identity checked on all 1,320 nonfull and 360 full-separator meter-four queues; 126 feasible chronological contexts checked for exact matrix rank, with maximum rank four. The 48 contexts with both separator sites occupied had maximum observed rank three. These finite scans are reproducibility evidence; the general decomposition is proved above.
-- Push-triggered CI on ci/agent63: see the matching-head run linked from the workflow record when available. It runs the exact Python replay and strict Lean kernel check.
+- Push-triggered CI: [run 49577512091](https://github.com/FlareZ123/sniper/actions/runs/49577512091), exact head 917f3e3d519277c43c2a1a3e7c9c6125248b42de. It runs the exact Python replay (including all 1,680 queue states) and strict Lean kernel check; queued at last inspection.
 
 ## Consequence and boundary
 
