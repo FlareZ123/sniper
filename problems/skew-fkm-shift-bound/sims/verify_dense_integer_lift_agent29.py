@@ -71,7 +71,7 @@ def main():
     independently_rebuilt = direct_word_reconstruction(D, A, h, words)
     assert independently_rebuilt == target
     assert constructor_remainder[D] == 0
-    assert all(1 <= r < A and 1 <= b and 0 <= j and b + j <= D
+    assert all(1 <= r < A and 1 <= b and 0 <= j and b + j < D
                for b, j, r in words)
 
     print("cap 146 exact negative endpoint coordinates: [1, 2]")
