@@ -1,6 +1,6 @@
-# P_G reconstruction for height-two cographs
+# Alternative Newton-polygon proof for clique-factor coprimality
 
-**Author-level partial theorem, Agent 64, 2026-12-15.** This note proves that the induced-subgraph polynomial distinguishes every disjoint union of cliques and every complete multipartite graph. Consequently it distinguishes all cographs whose canonical cotree has height at most two. It does not settle higher cotree height. Novelty clearance and independent review remain pending.
+**Status: supporting lemma / known-class rediscovery, Agent 64, 2026-12-15.** The reconstruction conclusion below is already established in Samanta, *Kromatic Symmetric Functions and Cographs*, Proposition 6.7: disjoint unions of cliques and complete multipartite graphs are determined by P_G against arbitrary graphs. Therefore the height-two reconstruction statement is not a new theorem and must not be counted as a novel partial solution. This note preserves a different algebraic route: pairwise coprimality of the clique polynomials, which may be useful for extensions. Its independent novelty has not been cleared.
 
 Write
 \[
@@ -62,3 +62,8 @@ A cograph of cotree height at most two is either a disjoint union of cliques (un
 ## Scope and next questions
 
 This proof does not distinguish arbitrary height-three cographs. Extending it would require controlling the factorization or multiplicative independence of (P_G) for complete multipartite components, not merely clique components. The shared factors documented in the main dossier show why blanket irreducibility of connected-cograph polynomials is false.
+
+
+## Literature correction
+
+Samanta's Proposition 6.7 already proves that threshold graphs, disjoint unions of cliques, and complete multipartite graphs are determined by P_G against arbitrary graphs. The proof uses that P_G determines the degree sequence and the number of induced P_3 copies; a graph is a union of cliques exactly when it is P_3-free, and complementation gives the complete multipartite case. Thus the theorem above is a rediscovery, not a new result. The Newton-polygon coprimality lemma is retained only as an alternative algebraic fact and possible tool; do not promote it as a breakthrough without a separate literature/novelty audit.
