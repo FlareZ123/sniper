@@ -10,7 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Replay literal valley-motif identities
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Replay literal valley-motif identities and singleton gate
         run: python3 problems/mahonian-positive-representations/sims/valley_motif_fibers51.py
       - name: Check all lexicographic fibre coefficients
         run: python3 problems/mahonian-positive-representations/sims/verify_motif_second_subleading51.py
+      - name: Reconstruct the 186-law narrow packet
+        run: node problems/mahonian-positive-representations/sims/conditional_twin_seeds67.js > /tmp/seed67.txt
+      - name: Apply first and second subleading gates to the packet
+        run: python3 problems/mahonian-positive-representations/sims/analyze_seed_motif_budget51.py /tmp/seed67.txt
