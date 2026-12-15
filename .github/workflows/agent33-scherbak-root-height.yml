@@ -1,0 +1,19 @@
+name: Agent33 Scherbak root-height arithmetic
+on:
+  push:
+    branches:
+      - ci/agent33
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_root_height_density_agent33.py'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/verify_root_frequency_agent33.py'
+      - '.github/workflows/agent33-scherbak-root-height.yml'
+permissions:
+  contents: read
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact Euler coefficient, parity, CRT error, lower bound checks
+        run: python3 problems/scherbak-truncated-binomial-degeneracy/sims/check_root_height_density_agent33.py
