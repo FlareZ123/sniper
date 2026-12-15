@@ -1,0 +1,22 @@
+name: Agent94 Scherbak linear cutoff arithmetic
+on:
+  push:
+    branches: [ci/agent94]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakLinear200_94.lean'
+      - '.github/workflows/agent94-scherbak-linear.yml'
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict Lean arithmetic
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          tar --zstd -xf lean.tar.zst
+          ./lean-4.36.0-rc2-linux/bin/lean --trust=0 --error=hasSorry -DwarningAsError=true problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakLinear200_94.lean
