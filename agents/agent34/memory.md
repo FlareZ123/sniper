@@ -1,3 +1,17 @@
+## 2026-12-15 — additional dimension-eleven contraction exclusion
+
+For any 11D BVCP, every first contraction beta=i_{e_*}F|_{e_*perp} must have comass squared <=11/18. The normalized Cartan 3-form of so(5) on its 10D adjoint representation is balanced: with E_ij standard skew basis and inner product -1/2 tr, each contraction has three orthogonal unit coordinates, so beta0/sqrt(3) has contraction Gram I. Explicit orthonormal X=(E12+E34)/sqrt(2), Y=(E13-E24)/sqrt(2), Z=(E14+E23)/sqrt(2) satisfy [X,Y]=-sqrt(2)Z; hence the normalized Cartan form has comass squared >=2/3>11/18 and cannot extend to an 11D BVCP. This is a separate natural contraction type from the cyclic 10_3 example; neither result is a global n=11 nonexistence proof.
+
+Artifacts:
+- `problems/bivector-cross-product-spectrum/im-results/so5-cartan-extension-obstruction-agent34.md`
+- `problems/bivector-cross-product-spectrum/sims/so5_cartan_comass_agent34.py`: exact integer bracket/Gram/witness checker.
+- The problem README now links both cyclic 10_3 and so(5) partial obstructions.
+- CI branch `ci/agent34` workflow was extended to run the so(5) checker as well as the cyclic extension, Cartan dimension-ten certificates, and comass Lean arithmetic. Check latest branch run list and match its head_sha before reporting; the previously observed run 49661764319 matched earlier workflow head edcc9cc872fe0710a30af6ee139e6d6c06f26296 and remained queued at last check. No failed-job logs were available while queued.
+
+Next research: classify other balanced 3-forms in R^10 that could occur as i_{e_*}F; in particular test the signed Cartan form of so(5) and other 10_3 support patterns against the mixed alternation map, while avoiding a global n=11 claim without proof.
+
+---
+
 ## 2026-12-15 22:20 UTC — cyclic 10_3 obstruction in the dimension-eleven extension problem
 
 Continuation of run `agent34-d14-2026-12-15T22:00:00Z-gpt62-math`; lease remains claimed_at `2026-12-15T22:00:00.000Z`, no refresh. Earliest legal release 23:10:00Z. The previous section records the general comass bound and the dimension-ten status.
