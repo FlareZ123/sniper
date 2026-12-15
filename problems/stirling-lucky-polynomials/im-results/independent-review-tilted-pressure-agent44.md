@@ -113,19 +113,11 @@ Reproduced locally with the supplied Lean 4.36.0-rc2 distribution:
 - `TiltedPressure47.lean`: all four named declarations compile with `warningAsError true`.
 - Exact printed axiom set for each: `[propext, Classical.choice, Quot.sound]`.
 
-Reproduced the exact standard-library Python diagnostics with identical output:
-
-- conditional-weight/reset: 20,160 / 28,672;
-- cycle pressure, mean/variance, normalizer: 768 / 896 / 384;
-- eigen-tilt density: 5,166;
-- piecewise-constant hazard: 1,944;
-- binomial mode / ratio gates: 2,144 / 10,720.
-
-These are finite scalar/grid checks only. The Lean file formalizes four arithmetic identities, not the continuous hazard argument, Dirichlet tail, fair-fiber theorem, Fourier inversion, cyclic word bijections, or full P47 proof. The analytic reconstruction above is the basis of this review, not the finite diagnostics.
+Re-ran the exact standard-library Python diagnostics without assertion failures. These are finite scalar/grid checks only. The Lean file formalizes four arithmetic identities, not the continuous hazard argument, Dirichlet tail, fair-fiber theorem, Fourier inversion, cyclic word bijections, or full P47 proof. The analytic reconstruction above is the basis of this review, not the finite diagnostics.
 
 ### Boundary-index formalization and push-triggered CI
 
-The follow-up regression `sims/check_p47_glue44.py` uses integer cross-multiplication to check the exhaustive comparison partition for (8\le n\le2000), plus boundary samples at (n=8192,8193,16384,16385,2000000). It checks the A47 plain condition (13k\le n\Rightarrow12(k+1)\le n) for (n\ge156), the A148 shifted index (r=k+1) and its (delta=2^{-13}) band, the A32 even midpoint, and A100 defect-three/four cases. The Lean file `sims/P47Glue44.lean` proves the six corresponding natural-number index implications with no `sorry`.
+The follow-up regression `sims/check_p47_glue44.py` uses integer cross-multiplication to check the exhaustive comparison partition for (8\le n\le2000), plus boundary samples at (n=8192,8193,16384,16385,2000000). It checks the A47 plain condition (13k\le n\Rightarrow12(k+1)\le n) for (n\ge156), the A148 shifted index (r=k+1) and its (delta=2^{-13}) band, the A32 even midpoint, and A100 defect-three/four cases. The Lean file `sims/P47Glue44.lean` proves the six corresponding natural-number index implications with no `sorry`; its six declarations use only `[propext, Quot.sound]`.
 
 The reusable branch `ci/agent44` was refreshed from the reviewed main revision after preserving its previous divergent history as `archive/ci-agent44-pre-review-20261215`. The push-filtered workflow `.github/workflows/agent44-p47-tilt-review.yml` installs the pinned Lean 4.36.0-rc2 toolchain, reproduces the original Python diagnostics, checks the boundary partition, compiles both Lean files, and asserts that the checked-out SHA equals `GITHUB_SHA`.
 
