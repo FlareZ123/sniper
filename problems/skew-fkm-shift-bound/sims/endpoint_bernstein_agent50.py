@@ -282,6 +282,12 @@ def check_endpoint_coefficient_ratio():
     assert margin == Q(
         1272459693185227138016170358206331188465121239570855779922791898127592503,
         134110432146385883894154387061581584005507359601325475358460636014500)
+    for C in (146, 147):
+        alpha = endpoint_basis_coefficients_from_transform(coeffs_by_cap[C], C)
+        negative = [j for j, value in enumerate(alpha) if value < 0]
+        zero = [j for j, value in enumerate(alpha) if value == 0]
+        print(f"endpoint-basis cone test at C={C}: {len(negative)} negative coefficients, "
+              f"{len(zero)} zero coefficients; negative indices={negative[:20]}")
     print("endpoint coefficient-ratio cone: cap146 violates exactly k=547..579; exact k=579 margin and boundary r=1,2 failures verified; cap147 passes all k")
 
 def endpoint_basis_coefficients_from_transform(coeffs, C):
@@ -298,19 +304,6 @@ def endpoint_basis_coefficients_from_transform(coeffs, C):
                      for k in range(ell, N + 1)), Q(0))
         transformed.append(value)
     return [transformed[N - j] for j in range(N + 1)]
-
-
-def check_endpoint_basis_nonnegativity():
-    d, m, N = 9, 145, 580
-    for C in (146, 147):
-        transformed = endpoint_transform_of_determinant(d, m, C)
-        alpha = endpoint_basis_coefficients_from_transform(transformed, C)
-        negative = [j for j, value in enumerate(alpha) if value < 0]
-        zero = [j for j, value in enumerate(alpha) if value == 0]
-        print(f"endpoint-basis cone test at C={C}: {len(negative)} negative coefficients, "
-              f"{len(zero)} zero coefficients; negative indices={negative[:20]}")
-        # Any negative alpha_j is a rigorous shift-word-cone separator because
-        # each factor t+s=(1-s/C)t+(s/C)(t+C) has nonnegative coefficients.
 
 
 def check_derivative_cone():
@@ -340,5 +333,4 @@ if __name__ == "__main__":
     check_endpoint_trace_formula()
     check_trace_finite_bridges()
     check_endpoint_coefficient_ratio()
-    check_endpoint_basis_nonnegativity()
     check_derivative_cone()
