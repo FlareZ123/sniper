@@ -1,0 +1,34 @@
+name: Agent63 conic correction and coefficient descent
+on:
+  push:
+    branches:
+      - 'ci/agent63'
+    paths:
+      - '.github/workflows/agent63-conic-correction.yml'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/conic_correction63.py'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/ConicPoolExchange63.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Exact Hall and moment rank diagnostics
+        run: python3 problems/sun-rank-two-lifted-zero-sums/sims/conic_correction63.py
+      - name: Kernel check of abstract coefficient descent
+        run: |
+          set -o pipefail
+          lean --trust=0 problems/sun-rank-two-lifted-zero-sums/sims/ConicPoolExchange63.lean | tee lean63.log
+          if grep -F 'sorryAx' lean63.log; then exit 1; fi
