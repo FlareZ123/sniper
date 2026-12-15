@@ -167,3 +167,39 @@ for a in range(p):
 assert stabilizer == [(1,0,0,1)]
 assert len(orbit) == (p*p-1)*(p*p-p) == 78336
 print({"GL2_17_order":78336,"stabilizer_order":len(stabilizer),"distinct_orbit_supports":len(orbit)})
+
+# Redundant six-term rigidity witnesses and exact Freiman-2 relation rank.
+zero_six = [ids for ids in combinations(range(len(X)), 6)
+            if sum(X[i][0] for i in ids) % p == 0
+            and sum(X[i][1] for i in ids) % p == 0]
+rigidity_counts = [sum(i in ids for ids in zero_six) for i in range(len(X))]
+assert len(zero_six) == 172 and min(rigidity_counts) == 17 and max(rigidity_counts) == 155
+
+def det_mod17(matrix):
+    a = [[v % p for v in row] for row in matrix]
+    n = len(a)
+    det = 1
+    for col in range(n):
+        pivot = next((r for r in range(col, n) if a[r][col]), None)
+        if pivot is None:
+            return 0
+        if pivot != col:
+            a[col], a[pivot] = a[pivot], a[col]
+            det = -det
+        value = a[col][col]
+        det = det * value % p
+        inv = pow(value, -1, p)
+        a[col] = [v * inv % p for v in a[col]]
+        for r in range(col + 1, n):
+            q = a[r][col]
+            if q:
+                a[r] = [(u - q*v) % p for u,v in zip(a[r], a[col])]
+    return det % p
+
+MINOR_ROWS = [0,1,4,2,3,7,6,19,11,9,8,10,13,14,15,12,17,20]
+minor = [[rows[r][0][c] for c in range(18)] for r in MINOR_ROWS]
+assert det_mod17(minor) == 5
+for vector in ([1] * 21, [z[0] for z in X], [z[1] for z in X]):
+    assert all(sum(a*b for a,b in zip(row[0], vector)) % p == 0 for row in rows)
+assert det_mod17([[1, X[i][0], X[i][1]] for i in (0,1,2)]) == 3
+print({"six_term_zero_sum_subsets":len(zero_six),"min_witnesses_per_type":min(rigidity_counts),"max_witnesses_per_type":max(rigidity_counts),"freiman_relation_rank":18,"freiman_kernel_basis":"1,x,y","rank_minor_det_mod_17":5})
