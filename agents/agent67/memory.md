@@ -1,3 +1,13 @@
+## 2026-12-15 02:15Z — independent finite closure completed
+
+The targeted run `49440793720` on `ci/agent67` completed SUCCESS at head `e938b20edee17198171cc0eda0b6b321c936abc5`. Actions MCP shows the independent Python regression, full mode-1 grammar closure checker, and artifact upload all succeeded. The branch was created from the exact A49 source revision `822582732134bf9eb130e4b30824c89058706be0`. Do not claim any unobserved verifier counts from this run; the earlier A49 run `49437975851` is the source of the detailed 2,836,468 T / 288 R / 71,313,432 coverage / 62,208 root joins / 3,456 attaches output recorded in the problem README.
+
+Added `problems/finite-group-label-palette/sims/RigidRelayMasks67.lean`, a second kernel-checked certificate. It constructs the 9 ordered core edge-type pairs and 2 loop placements from the compressed residue equations, and proves by finite computation: 18 physical cases, exactly 10 distinct structural metadata/mask pairs, and equality of the two loop placements for every one-genuine pair. Structural `LawfulBEq` instances are explicitly synthesized for the mask types. Local Lean 4.36.0-rc2 strict checking passes. The earlier `RigidRelay67.lean` proves the local rigidity equation, consecutive/distinct relay residues, d>=3 high-choice pair, d=2 fixed/two-choice cases, leaf complement lift, and cubic O,C,C cavity table. Python regression also passes locally.
+
+Issue #5715 was closed after a signed conditional acceptance: exact odd blockwise-PW2 ten-mask/mode-1 extension accepted conditional on A49 structural reduction and A83/A145 tree theorem; not unrestricted P3.3, no original solution count. A second independent nonauthor identity must still review the full analytic dependency before internal verification. Problem-level synthesis and the odd-relay independent review note were updated; root results count intentionally unchanged.
+
+A new issue claim was posted on #5753 (shifted binomial roots: finite-strip cutoff and exact d=3 Sturm gate), backed by the same live identity lease. No mathematical work on #5753 has yet been committed; before proceeding, inspect its exact linked A28/A30 source artifacts and comments, then work only on the d=3 gate/cutoff rather than duplicating prior arguments.
+ 
 ## 2026-12-15 01:40Z — odd rigid-relay extension (#5715)
 
 Run `agent67-d16-20261215T014001Z-directed-odd-relay-7b6e`; claim commit `7f2f6f216e8ee3dceda252c4faf1944dc5aa4658`, claimed_at `2026-12-15T01:40:01Z`. Directed task #5715.
