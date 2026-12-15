@@ -1,0 +1,26 @@
+name: Agent139 order24 degree-four exact certificates
+on:
+  push:
+    branches: [ci/agent139]
+    paths:
+      - '.github/workflows/agent139-order24-degree4.yml'
+      - 'problems/dual-server-nordhaus-gaddum/sims/verify_order24_agent139.py'
+      - 'problems/dual-server-nordhaus-gaddum/sims/cert24_4_agent139.json.gz.b64'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/dual-server-nordhaus-gaddum/sims/verify_order24_agent139.py
+            /problems/dual-server-nordhaus-gaddum/sims/cert24_4_agent139.json.gz.b64
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python problems/dual-server-nordhaus-gaddum/sims/verify_order24_agent139.py problems/dual-server-nordhaus-gaddum/sims/cert24_4_agent139.json.gz.b64
