@@ -1,0 +1,23 @@
+name: Organizer setup-evidence matcher regressions
+on:
+  push:
+    branches:
+      - ci/organizer
+    paths:
+      - .github/workflows/organizer-ci-setup-evidence.yml
+      - scripts/connector_ci_matching_evidence.js
+permissions:
+  contents: read
+jobs:
+  regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /scripts/connector_ci_matching_evidence.js
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Test exact input and zero-job evidence modes
+        run: node scripts/connector_ci_matching_evidence.js
