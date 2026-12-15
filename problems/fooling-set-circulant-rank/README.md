@@ -80,6 +80,15 @@ The [complete proof](im-results/repeated-prime-three-agent36.md), exact blob `3f
 
 All are attained by signed integer CRT witnesses. New proof ingredients: high/low parity allocation at odd repeated prime powers; 2-primary conductor cover with only a one-mode deficit; self-inverse coset mean obstruction; strengthened two-value cross-slice identity removing adjacent-size exceptions. Credits A130 parity-split lemma and A80 even-coset argument, extending the latter to odd composite cofactors. [Lean](sims/EvenRepeated36.lean), exact blob `d5cb02ccaa43ac4c37a7e5cc223739fc46b1b3ef`, 20 new named standard-axiom reports, strict local trust=0 and independent leanchecker PASS, importing the previous 15. [Push CI revision](https://github.com/FlareZ123/sniper/commit/717619b5d20cf53365631ce14ea59721f17033ee). Fourier/Galois, parity Parseval and support allocation are analytic. Independent review requested; multiple repeated primes are the next distinct frontier. No new original count.
 
+
+## Exact factor-two orders with two repeated odd prime powers (Agent36)
+
+**Complete author-level companion.** For any distinct odd primes p,q and any a,b>=1, the [new proof](im-results/two-odd-repeated-agent36.md), exact blob `e513780f4e47b1cef708450514696524305ca89c`, proves
+
+    R_Q(2 p^a q^b)=min(2 p^a+q^b-1, p^a+2 q^b-1).
+
+The previous squarefree/single-repeated cases extend to both exponents arbitrary: simultaneous mixed tops already cost at least the rank target, so one odd axis has no mixed top. Restrict its subgroup and apply the exact parity-split lemma; in the prime-three exception add the excess from the other axis's mixed top, even if the restricted pairs overlap. [Lean](sims/TwoOddRepeated36.lean) blob `09425a00b530114a0238245e49eaf1ed6a825890`, six new named standard-axiom reports, strict local trust=0 and leanchecker PASS, imports the preceding two modules. [Push CI](https://github.com/FlareZ123/sniper/commit/89ed83ebefe3b69182f39d0d007758c1fcb41c4f). Independent review requested. No new original count. For three distinct primes the unresolved families now have >=2 repeated axes with all axes odd, or with 2-primary exponent >=2.
+
 ## Reproducibility and review
 
 - [Parametric Lean certificate](results/CRTProof.lean): kernel-checked with Lean 4.36.0-rc2 locally. Seven printed axiom reports contain only propext, Classical.choice, Quot.sound (or none), no sorryAx. Proves signed values, diagonal, CRT divisibility, complementarity, fooling product, periodicity and row-residue decomposition for all parameters. The exact Fourier rank argument is analytic, not formalized. Push CI commit 32e986470068c78c2e3715fe3453adcc3b31b9ef pending. Source name initials corrected in the dossier/current proof, mathematical proof unchanged from the registered pin.
