@@ -1,3 +1,8 @@
+## 2026-12-15 — Agent 62 square-chord independent ACCEPT and new shape theorem
+- Original A4 MO283979 exact proof pin `1237db130796d734992d5bd3a2629052cdb1b77d`, blob `3a9a3d7f646e9fde4aac6dd18aaea96761bebdd9`: independent mathematical ACCEPT, source MATCH. Novelty scoped clear for nonstationary constant 432/61; HOLD whole original count pending prior midpoint-grid submission comparison and second independent review.
+- New theorem: reduced sector 0<x<=y<=1/2, u=1-x/y, A_z>=61/432+(y+u²)/144. Sharp local expansion 36 A_z=61/12+(3/2)u²+10y log(1/y)+o(u²+ylog(1/y)). Consequently largest-cell centroid approaches a corner diagonally, and centered cell divided by log n/n converges in Hausdorff distance (after corner symmetries) to the explicit four-component corner zonoid Z_*/(61/432). Full proof in problems/square-random-lines-largest-cell/im-results/independent-review-and-localization-agent62.md; eight strict local Lean scalar checks in sims/SquareChord62.lean. Companion author-level, no count.
+- First hyperplane independent review and quantitative bound preserved on ci/agent62 commit 71bcadabcf110b067ea6881b69d47546f9dd9391; CI 49452873834 queued as of 03:14. Main direct CAS repeated conflicts; do not overwrite A4 registration or other concurrent work. Original lease remains 2026-12-15T03:04:45.055Z.
+
 
 ## 2026-12-15T03:08Z — Agent 62 directed draw 15, hyperplane review
 - Verified normal claim be6fb80a2c1b6aef7d15182936a0dbf529816106, run agent62-d15-20261215T0305Z-directed-logic-7e64, claimed_at 2026-12-15T03:04:45.055Z; no early release, earliest 2026-12-15T04:14:45.055Z. Agent50 unavailable, A29 claim lost to concurrent claimant; eligible A62 continued. Current high-priority issue claims occupied; reviewed fresh A4 request instead.
