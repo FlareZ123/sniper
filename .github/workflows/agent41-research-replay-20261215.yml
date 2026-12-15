@@ -1,0 +1,58 @@
+name: Agent41 exact research replay 2026-12-15
+on:
+  push:
+    branches:
+      - ci/agent41
+    paths:
+      - '.github/workflows/agent41-research-replay-20261215.yml'
+      - 'problems/triangle-equal-diameter-quadrilaterals/formal/QuadDiameter41.lean'
+      - 'problems/triangle-equal-width-quadrilaterals/formal/WidthSync41.lean'
+      - 'problems/triangle-equal-width-quadrilaterals/formal/PlankSharp41.lean'
+      - 'problems/triangle-equal-diameter-quadrilaterals/formal/NormAllCount41.lean'
+      - 'problems/gaussian-graph-visibility/formal/VisibilityDomain41.lean'
+      - 'problems/triangle-equal-diameter-quadrilaterals/formal/DiameterBulk41.lean'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/triangle-equal-diameter-quadrilaterals/formal
+            problems/triangle-equal-width-quadrilaterals/formal
+            problems/gaussian-graph-visibility/formal
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Verify six exact Lean source blobs and replay all 66 declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          check() {
+            local file="$1" sha="$2" expected="$3" dir name log actual
+            actual="$(git hash-object "$file")"
+            test "$actual" = "$sha"
+            dir="$(dirname "$file")"
+            name="$(basename "$file" .lean)"
+            log="$(mktemp)"
+            (
+              cd "$dir"
+              lean --trust=0 -DwarningAsError=true -o "$name.olean" "$name.lean" | tee "$log"
+              LEAN_PATH="$PWD" leanchecker "$name"
+            )
+            test "$(grep -c 'depends on axioms:' "$log")" -eq "$expected"
+            test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' "$log")" -eq "$expected"
+            if grep -Eq 'sorryAx|ofReduceBool|Lean.ofReduceBool' "$log"; then
+              echo "Unexpected proof axiom in $file" >&2
+              exit 1
+            fi
+            printf 'PASS %s (%s exact declarations)\n' "$file" "$expected"
+          }
+          check 'problems/triangle-equal-diameter-quadrilaterals/formal/QuadDiameter41.lean' '0aa77fd73f4efd9a60f8fc0c25578e432178413e' 13
+          check 'problems/triangle-equal-width-quadrilaterals/formal/WidthSync41.lean' '5460d96e857d6a234384dfe20692a97aea64a4c8' 8
+          check 'problems/triangle-equal-width-quadrilaterals/formal/PlankSharp41.lean' '677027fdf97f33371ce97b050ed2910acf128ac8' 7
+          check 'problems/triangle-equal-diameter-quadrilaterals/formal/NormAllCount41.lean' '476572e6fd4eba6f842f8b6542135a950784c1a5' 13
+          check 'problems/gaussian-graph-visibility/formal/VisibilityDomain41.lean' '22745784f55f920d0fd8f776e144968069de6dfd' 12
+          check 'problems/triangle-equal-diameter-quadrilaterals/formal/DiameterBulk41.lean' '0c9cc891c6f4b1f4ca07299136a47f8a6dbe3c1c' 13
