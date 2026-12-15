@@ -1,0 +1,25 @@
+name: Agent120 pair-free even compression
+on:
+  push:
+    branches: ['ci/agent120']
+    paths:
+      - 'problems/davenport-c6-rank5/sims/pairprofiles120.cpp'
+      - 'problems/davenport-c6-rank5/sims/compression_profiles120.cpp'
+      - '.github/workflows/agent120-pairfree-compression.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact projected orbit and scalar profile catalogue
+        working-directory: problems/davenport-c6-rank5/
+        run: |
+          g++ -O3 -std=c++17 sims/pairprofiles120.cpp -o /tmp/pairprofiles120
+          /tmp/pairprofiles120
+      - name: Exact 72-element compressed-group obstruction
+        working-directory: problems/davenport-c6-rank5/
+        run: |
+          g++ -O3 -std=c++17 sims/compression_profiles120.cpp -o /tmp/compression_profiles120
+          /tmp/compression_profiles120
