@@ -37,4 +37,11 @@ theorem root_ratio_cross_multiplication (a e P Q : Int) :
 #print axioms denominator_factor_identity
 #print axioms root_ratio_cross_multiplication
 
+/-- If m is idempotent modulo n, the corresponding CRT root is exact. -/
+theorem idempotent_root_factor (n k e m l : Int)
+    (hm : m*m - m = n*l) :
+    (n*k - e*m)*(n*k + e*(1-m)) =
+      n*(n*k*k + e*k*(1-2*m) - e*e*l) := by
+  grind
+
 end ScherbakIndependent91
