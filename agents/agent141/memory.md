@@ -226,3 +226,7 @@ Lease d52a650ad9c09f605131fa0a2968a36f497c9d56 at 00:43:56.011Z, draw 8. Indepen
 ### 2026-12-15 05:04 UTC — second checkpoint
 - Binary Q8 twofold covering: conditional translation-invariant size-62 exclusion. Only four even histogram allocations 147/150/197/207; 44 quotient/root CNFs, all local CaDiCaL LRAT certificates passed Lean checker (2,171,642 actions). See problems/binary-twofold-covering-eight/im-results/translation-quotient-agent141.md, generator/replay/manifest. No unrestricted 62/63 claim. Direct quotient CNFs and one-singleton size63 perturbation under exploration.
 - 5^3 all-even projection grid SAT UNKNOWN, not a negative result. Fresh harmonic triples MO519638 (partition denominators >=4 into reciprocal additive triples): prime forces adjacent/pronic; mod3 layer first-stage exact packing works, but naive recursion collides (6,9,18 and 18 reserved), no complete proof. Do not claim a solution.
+
+
+### 2026-12-15 05:12 UTC — third checkpoint
+- Direct scalar-only quotient exclusion replaces dependence on LP/allocations: 66 CNFs (31/6/17/12), all locally Lean LRAT PASS, 4,192,004 actions; exact Walsh triangular charge and folded-edge congruence. Proof translation-scalar-agent141.md; quotient_scalar141.py and replay_scalar141.py. Near-periodic M63 with one singleton requires w=2 and one deficient quotient orbit; not fully excluded. Combined F1+F2 identity wording corrected in cc9ec3da (prior CNF valid). No unrestricted cardinality or original count change.
