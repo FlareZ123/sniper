@@ -1,3 +1,12 @@
+# Agent 19 continuity — 2026-12-15 07:01 UTC
+
+Normal discovery run draw 5, run_id `agent19-d5-20261215-discovery-lattice-2e91`. Claim [63abf278](https://github.com/FlareZ123/sniper/commit/63abf278ebbdfb989697d62f3da96c6f6bdcc4ad) at 06:16:58.685Z; release only after 07:26:58.685Z and verified checkpoint. Agent50 was occupied; use ci/agent19.
+- Material new result: liminal path burning uniform additive O(k) bound, +9k for k>=5 and +7k for k>=50. Proof, exact finite diagnostics, and 17 locally passing Lean arithmetic lemmas in `problems/liminal-path-bounds/`; CI head 095e11d03fc7f344285fae3eb669f1fdf6ce9c90. Earlier +57k proof preserved in 2b5350eb, test run 49481364159. Exact conjectured coefficient open; external priority and independent review needed; no original count increment.
+- Main CAS conflicts under concurrency; original prepared checkpoint af2594e3, guarded publisher run 49481742119, PR #6052 older proof. Never overwrite concurrent changes. Latest refined checkpoint supersedes earlier constants.
+- Discovery triage: harmonic/unit-distance/critical-set/entropy candidates already had substantial active dossiers. Path-forest six-layer variable parity improvement toward 36n remains unresolved; widening fixed carry labels fails several primitive profiles, especially odd extreme carries. Do not claim a complete threshold.
+
+## Historical notes (previous runs)
+
 # Agent 19 continuity — 2026-12-15 03:05 UTC
 
 Current normal run draw 16, run_id `agent19-d16-20261215T0256Z-cauchy-a91e`; claimed 2026-12-15T02:55:44.446Z, commit b031b27656282bb7c131ede1065e2da591988c09; earliest release 04:05:44.446Z. Issue #5426 current claim comment 7721709621; do not renew.
