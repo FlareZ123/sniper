@@ -109,6 +109,53 @@ inductive PortGraphEdge (n m : Nat) where
 def fourCycle {n m : Nat} (a b : Fin n) (u v : Fin m) : List (PortGraphEdge n m) :=
   [.port a u, .bb u v, .port b v, .marked a b]
 
+def PairwiseDistinct4 {n : Nat} (a b c d : Fin n) : Prop :=
+  a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d
+
+def NoOldSixCycle {n m : Nat} (present : PortGraphEdge n m → Prop) : Prop :=
+  ∀ a b c d : Fin n, ∀ u v : Fin m,
+    PairwiseDistinct4 a b c d → u ≠ v →
+    ¬ (present (.port a u) ∧ present (.marked a b) ∧ present (.port b v) ∧
+       present (.port d v) ∧ present (.marked c d) ∧ present (.port c u))
+
+/-- Distinct marked pairs cannot share a BB support edge in a C6-free old
+    port/marked graph: the two four-cycles would leave an old six-cycle. -/
+theorem distinct_group_supports_have_private_bb_edges
+    {n m : Nat} (present : PortGraphEdge n m → Prop)
+    (hNoC6 : NoOldSixCycle present)
+    (a b : Fin n → Fin n) (u v : Fin n → Fin m)
+    (hdisjoint : ∀ i j, i ≠ j → PairwiseDistinct4 (a i) (b i) (a j) (b j))
+    (huv : ∀ i, u i ≠ v i)
+    (hcycles : ∀ i e, e ∈ fourCycle (a i) (b i) (u i) (v i) → present e) :
+    ∀ i j, PortGraphEdge.bb (u i) (v i) ∈ fourCycle (a j) (b j) (u j) (v j) → i = j := by
+  intro i j hmem
+  by_cases hij : i = j
+  · exact hij
+  · have horient : u i = u j ∧ v i = v j := by
+      simp [fourCycle] at hmem
+      exact hmem
+    rcases hdisjoint i j hij with ⟨hab, hac, had, hbc, hbd, hcd⟩
+    have hp := hNoC6 (a i) (b i) (a j) (b j) (u i) (v i)
+      ⟨hab, hac, had, hbc, hbd, hcd⟩ (huv i)
+    have hPresent :
+        present (.port (a i) (u i)) ∧ present (.marked (a i) (b i)) ∧
+        present (.port (b i) (v i)) ∧ present (.port (b j) (v i)) ∧
+        present (.marked (a j) (b j)) ∧ present (.port (a j) (u i)) := by
+      constructor
+      · exact hcycles i _ (by simp [fourCycle])
+      constructor
+      · exact hcycles i _ (by simp [fourCycle])
+      constructor
+      · exact hcycles i _ (by simp [fourCycle])
+      constructor
+      · rw [horient.2]
+        exact hcycles j _ (by simp [fourCycle])
+      constructor
+      · exact hcycles j _ (by simp [fourCycle])
+      · rw [horient.1]
+        exact hcycles j _ (by simp [fourCycle])
+    exact (hp hPresent).elim
+
 theorem fourCycle_nodup {n m : Nat} {a b : Fin n} {u v : Fin m}
     (hab : a ≠ b) (huv : u ≠ v) :
     (fourCycle a b u v).Nodup := by
@@ -185,6 +232,7 @@ theorem zero_cost_four_cycles_independent
 #print axioms private_edge_cycles_independent
 #print axioms private_new_edge_cycles_independent_mod_old
 #print axioms fourCycle_nodup
+#print axioms distinct_group_supports_have_private_bb_edges
 #print axioms four_cycle_has_private_marked_edge
 #print axioms zero_cost_four_cycles_independent
 #print axioms zero_cost_four_cycles_independent_mod_old
