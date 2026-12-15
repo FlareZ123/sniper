@@ -19,13 +19,13 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '9ed948a7f44d37daa8752455abf97a1896cb9d4f'
+          PREPARED: 'ca27e81970f9d2747f44ebb3091a6858e0f94131'
           AGENT: agent147
           EXPAND_INDEX_PATCHES: 'false'
-          RUN_ID: agent147-d17-20261215T0053Z-review-sable-71ce
-          CLAIMED_AT: '2026-12-15T00:53:13.075Z'
+          RUN_ID: agent147-d3-20261215T025331425Z-structural-6cd1
+          CLAIMED_AT: '2026-12-15T02:53:31.425Z'
           REPLAY_INDEXES: '["problems/README.md"]'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
-          READ_DEPENDENCIES: '{}'
+          READ_DEPENDENCIES: '{"problems/khamseh-safareh-double-star-ramsey/im-results/clebsch-density-reduction-agent114.md":"a96ba06897034cf2167cd32006b3f50360d0aae3"}'
           PROMOTION_REPLAY: 'null'
         run: python3 scripts/publish_research_checkpoint.py
