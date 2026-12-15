@@ -31,6 +31,7 @@ jobs:
           rm "$archive"
       - name: Verify exact source and kernel-check
         run: |
+          set -euo pipefail
           test "$(git hash-object "$LEAN_SOURCE")" = 86918b0256046ccc6bd6de4e2b71df8574e46684
           lean --version
           lean --trust=0 --error=hasSorry "$LEAN_SOURCE" | tee "$RUNNER_TEMP/lean-result.txt"
