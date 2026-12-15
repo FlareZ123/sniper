@@ -835,4 +835,157 @@ theorem slice_block_width {d k t : Nat} (p : SlicePartition d k t)
 #print axioms slice_live
 #print axioms slice_block_width
 
+
+theorem literal_extend_counts {d k : Nat} (req : List (Lit d))
+    (hk : (req.filter Prod.snd).length ≤ k)
+    (hq : (req.filter (fun l => !l.2)).length + k ≤ d)
+    (hc : ∀ l ∈ req, litFlip l ∉ req) :
+    ∃ r : SliceRow d k, ∀ l ∈ req, litHolds l r := by
+  let P := (List.finRange d).filter (fun i => decide ((i,true) ∈ req))
+  let N := (List.finRange d).filter (fun i => decide ((i,false) ∈ req))
+  have hp : ∀ i, i ∈ P ↔ (i,true) ∈ req := by
+    intro i
+    simp [P]
+  have hn : ∀ i, i ∈ N ↔ (i,false) ∈ req := by
+    intro i
+    simp [N]
+  have hpn : P.Nodup := (List.nodup_finRange d).sublist (List.filter_sublist ..)
+  have hnn : N.Nodup := (List.nodup_finRange d).sublist (List.filter_sublist ..)
+  have hpl := nodup_subset_length P ((req.filter Prod.snd).map Prod.fst) hpn (by
+    intro i hi
+    exact List.mem_map.mpr ⟨(i,true),List.mem_filter.mpr ⟨(hp i).mp hi,rfl⟩,rfl⟩)
+  have hnl := nodup_subset_length N ((req.filter (fun l => !l.2)).map Prod.fst) hnn (by
+    intro i hi
+    exact List.mem_map.mpr ⟨(i,false),List.mem_filter.mpr ⟨(hn i).mp hi,rfl⟩,rfl⟩)
+  simp at hpl hnl
+  have hd : ∀ i ∈ P, i ∉ N := by
+    intro i hi hni
+    exact hc (i,true) ((hp i).mp hi) ((hn i).mp hni)
+  obtain ⟨r,hpr,hnr⟩ := slice_extend (k:=k) P N hpn hnn hd (by omega) (by omega)
+  refine ⟨r,?_⟩
+  rintro ⟨i,b⟩ hl
+  cases b
+  · simpa [litHolds] using hnr i ((hn i).mpr hl)
+  · simpa [litHolds] using hpr i ((hp i).mpr hl)
+
+namespace RectSystem
+variable {L Row : Type} [DecidableEq L] (S : RectSystem L Row)
+
+theorem rect_full (i : Fin S.t) (r : Row) :
+    S.rows i r ↔ ∀ l ∈ S.cols i, S.holds l r := by
+  constructor
+  · intro hr l hl
+    exact S.allOne i l r hl hr
+  · intro h
+    rcases S.width_one_or_two i with hw | hw
+    · obtain ⟨l,hl⟩ : ∃ l, l ∈ S.cols i := by
+        cases hh : S.cols i with
+        | nil => simp [hh] at hw
+        | cons a as => exact ⟨a,by simp [hh]⟩
+      exact (S.singleton_full hl hw r).mpr (h l hl)
+    · obtain ⟨l,hl⟩ : ∃ l, l ∈ S.cols i := by
+        cases hh : S.cols i with
+        | nil => simp [hh] at hw
+        | cons a as => exact ⟨a,by simp [hh]⟩
+      obtain ⟨m,hm,hml⟩ := other_of_two _ (S.nodupCols i) hw hl
+      exact (S.pair_full hl hm (Ne.symm hml) r).mpr ⟨h l hl,h m hm⟩
+
+end RectSystem
+
+theorem cross_pattern_compatible {d : Nat} (P Q : List (Lit d))
+    (hp : ∀ l ∈ P, litFlip l ∉ P) (hq : ∀ l ∈ Q, litFlip l ∉ Q)
+    (hd : ∀ l ∈ P, ∀ m ∈ Q, l.1 ≠ m.1) :
+    ∀ l ∈ P ++ Q, litFlip l ∉ P ++ Q := by
+  intro l hl hf
+  rcases List.mem_append.mp hl with hl | hl <;>
+    rcases List.mem_append.mp hf with hf | hf
+  · exact hp l hl hf
+  · exact hd l hl (litFlip l) hf rfl
+  · exact hd (litFlip l) hf l hl rfl
+  · exact hq l hl hf
+
+theorem cross_patterns_intersect {d k : Nat} (P Q : List (Lit d))
+    (hp : P.length ≤ 2) (hq : Q.length ≤ 2)
+    (hk : 4 ≤ k) (hcomp : k+4 ≤ d)
+    (hP : ∀ l ∈ P, litFlip l ∉ P) (hQ : ∀ l ∈ Q, litFlip l ∉ Q)
+    (hd : ∀ l ∈ P, ∀ m ∈ Q, l.1 ≠ m.1) :
+    ∃ r : SliceRow d k, (∀ l ∈ P, litHolds l r) ∧ (∀ m ∈ Q, litHolds m r) := by
+  obtain ⟨r,hr⟩ := literal_extend (d:=d) (k:=k) (P++Q)
+    (by simp; omega) (by simp; omega) (cross_pattern_compatible P Q hP hQ hd)
+  exact ⟨r,fun l hl => hr l (List.mem_append.mpr (Or.inl hl)),
+    fun m hm => hr m (List.mem_append.mpr (Or.inr hm))⟩
+
+theorem boundary_patterns_intersect {d : Nat} (P Q : List (Lit d))
+    (hp : P.length ≤ 2) (hq : Q.length ≤ 2) (hdim : 7 ≤ d)
+    (hpos : (P.filter Prod.snd).length ≤ 1 ∨ (Q.filter Prod.snd).length ≤ 1)
+    (hP : ∀ l ∈ P, litFlip l ∉ P) (hQ : ∀ l ∈ Q, litFlip l ∉ Q)
+    (hd : ∀ l ∈ P, ∀ m ∈ Q, l.1 ≠ m.1) :
+    ∃ r : SliceRow d 3, (∀ l ∈ P, litHolds l r) ∧ (∀ m ∈ Q, litHolds m r) := by
+  have hp1 := List.length_filter_le Prod.snd P
+  have hq1 := List.length_filter_le Prod.snd Q
+  have hp0 := List.length_filter_le (fun l : Lit d => !l.2) P
+  have hq0 := List.length_filter_le (fun l : Lit d => !l.2) Q
+  obtain ⟨r,hr⟩ := literal_extend_counts (d:=d) (k:=3) (P++Q)
+    (by rw [List.filter_append,List.length_append]; omega)
+    (by rw [List.filter_append,List.length_append]; omega)
+    (cross_pattern_compatible P Q hP hQ hd)
+  exact ⟨r,fun l hl => hr l (List.mem_append.mpr (Or.inl hl)),
+    fun m hm => hr m (List.mem_append.mpr (Or.inr hm))⟩
+
+theorem augmentation_single_block_gate {d k t : Nat} (p : SlicePartition d k t)
+    (hk : 4 ≤ k) (hq : k+4 ≤ d) (ht : t = 2*d)
+    (ho : ∀ l, ((List.finRange t).filter (fun i => decide (l ∈ p.cols i))).length ≤ 2)
+    (i j : Fin t)
+    (hdisj : ∀ r, p.rows i r → ¬p.rows j r) :
+    ∃ l ∈ p.cols i, ∃ m ∈ p.cols j, l.1 = m.1 := by
+  let S := p.toSystem (by omega) (by omega) ht ho
+  have hi : (p.cols i).length ≤ 2 := by
+    have hh := S.width_one_or_two i
+    change (p.cols i).length = 1 ∨ (p.cols i).length = 2 at hh
+    omega
+  have hj : (p.cols j).length ≤ 2 := by
+    have hh := S.width_one_or_two j
+    change (p.cols j).length = 1 ∨ (p.cols j).length = 2 at hh
+    omega
+  by_cases h : ∃ l ∈ p.cols i, ∃ m ∈ p.cols j, l.1 = m.1
+  · exact h
+  · have hd : ∀ l ∈ p.cols i, ∀ m ∈ p.cols j, l.1 ≠ m.1 := by
+      intro l hl m hm hcoord
+      exact h ⟨l,hl,m,hm,hcoord⟩
+    obtain ⟨r,hir,hjr⟩ := cross_patterns_intersect (p.cols i) (p.cols j) hi hj hk hq
+      (fun l hl => S.no_complements hl) (fun l hl => S.no_complements hl) hd
+    exact False.elim (hdisj r ((S.rect_full i r).mpr hir) ((S.rect_full j r).mpr hjr))
+
+theorem augmentation_boundary_gate {d t : Nat} (p : SlicePartition d 3 t)
+    (hd : 7 ≤ d) (ht : t = 2*d)
+    (ho : ∀ l, ((List.finRange t).filter (fun i => decide (l ∈ p.cols i))).length ≤ 2)
+    (i j : Fin t)
+    (hdisj : ∀ r, p.rows i r → ¬p.rows j r)
+    (hcoords : ∀ l ∈ p.cols i, ∀ m ∈ p.cols j, l.1 ≠ m.1) :
+    ((p.cols i).filter Prod.snd).length = 2 ∧ ((p.cols j).filter Prod.snd).length = 2 := by
+  let S := p.toSystem (by omega) (by omega) ht ho
+  have hi : (p.cols i).length ≤ 2 := by
+    have hh := S.width_one_or_two i
+    change (p.cols i).length = 1 ∨ (p.cols i).length = 2 at hh
+    omega
+  have hj : (p.cols j).length ≤ 2 := by
+    have hh := S.width_one_or_two j
+    change (p.cols j).length = 1 ∨ (p.cols j).length = 2 at hh
+    omega
+  have hp := List.length_filter_le Prod.snd (p.cols i)
+  have hq := List.length_filter_le Prod.snd (p.cols j)
+  by_cases h : ((p.cols i).filter Prod.snd).length = 2 ∧ ((p.cols j).filter Prod.snd).length = 2
+  · exact h
+  · have hpos : ((p.cols i).filter Prod.snd).length ≤ 1 ∨ ((p.cols j).filter Prod.snd).length ≤ 1 := by omega
+    obtain ⟨r,hir,hjr⟩ := boundary_patterns_intersect (p.cols i) (p.cols j) hi hj hd hpos
+      (fun l hl => S.no_complements hl) (fun l hl => S.no_complements hl) hcoords
+    exact False.elim (hdisj r ((S.rect_full i r).mpr hir) ((S.rect_full j r).mpr hjr))
+
+#print axioms literal_extend_counts
+#print axioms RectSystem.rect_full
+#print axioms cross_patterns_intersect
+#print axioms boundary_patterns_intersect
+#print axioms augmentation_single_block_gate
+#print axioms augmentation_boundary_gate
+
 end SignedSlice76

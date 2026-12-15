@@ -1,10 +1,11 @@
-name: Agent76 signed-slice optimal partition rigidity
+name: Agent76 signed-slice optimal partition rigidity and augmentation
 on:
   push:
     branches: [ci/agent76]
     paths:
       - '.github/workflows/agent76-signed-slice.yml'
       - 'problems/binary-rank-six/sims/SignedSlice76.lean'
+      - 'problems/binary-rank-six/sims/signed_slice_augmentation76.py'
 permissions:
   contents: read
 jobs:
@@ -18,6 +19,8 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: problems/binary-rank-six
+      - name: Exact augmentation regression
+        run: python3 problems/binary-rank-six/sims/signed_slice_augmentation76.py
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -26,10 +29,10 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Strict Lean proof and ten dependency reports
+      - name: Strict Lean proof and sixteen dependency reports
         run: |
           set -euxo pipefail
           lean --version
-          printf '%s  %s\n' '71b43116afd10be9591806593e2c3a5dbe04a564af2df3ef10dcce096644ef87' 'problems/binary-rank-six/sims/SignedSlice76.lean' | sha256sum --check
+          printf '%s  %s\n' '930c6d5ecdb45c145660931e785cfb49381478ae23b42ce97fa0d3c99c624253' 'problems/binary-rank-six/sims/SignedSlice76.lean' | sha256sum --check
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/binary-rank-six/sims/SignedSlice76.lean | tee "$RUNNER_TEMP/lean.log"
-          python3 -c 'import re,sys; s=open(sys.argv[1]).read(); rows=re.findall(r"depends on axioms: \[(.*?)\]",s); assert len(rows)==10,rows; assert all(set(map(str.strip,r.split(","))) <= {"propext","Classical.choice","Quot.sound"} for r in rows),rows' "$RUNNER_TEMP/lean.log"
+          python3 -c 'import re,sys; s=open(sys.argv[1]).read(); rows=re.findall(r"depends on axioms: \[(.*?)\]",s); assert len(rows)==16,rows; assert all(set(map(str.strip,r.split(","))) <= {"propext","Classical.choice","Quot.sound"} for r in rows),rows' "$RUNNER_TEMP/lean.log"
