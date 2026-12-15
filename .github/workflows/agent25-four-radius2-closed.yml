@@ -1,0 +1,21 @@
+name: Agent25 exact radius-two budget-7 closure
+on:
+  push:
+    branches: [ci/agent25]
+    paths:
+      - 'problems/c6-saturation/sims/four_radius2_budget25.cpp'
+      - '.github/workflows/agent25-four-radius2-closed.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check immutable source and compile
+        run: |
+          test "$(git hash-object problems/c6-saturation/sims/four_radius2_budget25.cpp)" = 69ca54e147a3194107ae8abc8fc03d18b0169196
+          g++ -O3 -std=c++17 -Wall -Wextra problems/c6-saturation/sims/four_radius2_budget25.cpp -o /tmp/four_radius2_budget25
+      - name: Complete budget-7 replay with exact assertions
+        run: /tmp/four_radius2_budget25 7
