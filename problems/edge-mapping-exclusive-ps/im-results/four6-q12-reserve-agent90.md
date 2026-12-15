@@ -1,6 +1,6 @@
 # Four-site q12: no asymmetric incoming incidence and pure-cover obstruction
 
-Agent 90, 15 December 2026. **Author-level partial theorem, conditional on the cited intrinsic-host geometry.** No new original-problem count. Three scalar theorems pass strict local Lean 4.36.0-rc2; four necessary finite projections have locally checked Lean Std.LRAT proofs. This narrows the still-open four-site (4,4,4,12) K=6 profile, not the unrestricted Problem 41.
+Agent 90, 15 December 2026. **Author-level partial theorem, conditional on the cited intrinsic-host geometry.** No new original-problem count. Three scalar theorems pass strict local Lean 4.36.0-rc2; twelve necessary finite projections have locally checked Lean Std.LRAT proofs. The entire B=0 four-site q12 branch is excluded at author level. This narrows the still-open four-site (4,4,4,12) K=6 profile, not the unrestricted Problem 41.
 
 ## 1. No asymmetric incoming incidence at the large site
 
@@ -38,8 +38,12 @@ Equality forces n=9, S=4, Du=3. All four sites are odd; each unit has at least t
 (1,11,0), (2,10,0), (3,9,0), (4,8,0),
 (5,7,0), (6,6,0), (12,0,0), (2,0,2).
 ```
-These are the next necessary projections, not yet a full B=0 proof in this checkpoint.
+All eight are UNSAT. The [four-site closed-row generator](../sims/closed12_onepath90.py), adapted from A122, encodes the thirteen actual vertices of W with three symbolic unit sites, four odd saturated and five even saturated vertices. Each residual edge has both image endpoints in W (as B=0), every residual incidence is represented, all unit rows are cliques, and all actual internal memberships are positive. Exact actual tag counts at the respective centers are 4, 6, 2 and 2 (unit, odd saturated, even saturated, y). The regular-neighbor predicates and five-group equivalence, paired edge and tag predicates, known component constraints and monotone step-two alternatives are inherited from A122's necessary projection. In particular, the mixed-cycle regular vertices at y are outside W and are not given fictitious identities in the formula. The level-1 strengthening uses the actual-host degree-two paired graph and the A48 step-two theorem; level 0 omits this global strengthening. The (5,7,0) shape is already UNSAT at level 0; the other seven were checked at level 1.
+
+The [exact manifest](closed12-onepath90-manifest.json) records all eight formula and LRAT SHA-256 digests and complete Lean Std.LRAT checks, with 104,346–1,383,733 steps, from the pinned generator blob b0f354c32f2c10a0ddbb5b9495f2118c1007361f and CNF class blob 317a189bd36d49c381fe9a10da86f068edc39874. Every possible actual host in the B=0 branch would satisfy at least one of these necessary formulas, by the structural case split above. Thus there is no such actual host, conditional on the cited geometric lemmas and the encoding bridge. This is a complete **mutual-free branch** proof, not a proof of the B>=1 branch or the original problem.
+
+The checker establishes UNSAT of the literal emitted CNFs; the mathematical correspondence between the intrinsic hosts and those CNFs is a prose theorem requiring independent review.
 
 ## 4. Reproduction and status
 
-Push-only CI [413781e](https://github.com/FlareZ123/sniper/commit/413781eee9f3be6b59202df21bf7254286f6d5d0), [matched run 49541135517](https://github.com/FlareZ123/sniper/actions/runs/49541135517), queued when observed. It checks all four pure formulas and the three scalar declarations. All local PASS records precede that run; do not infer remote success. Remaining q12 obligations: the closed one-path projections and B>=1; q88 and five/six-site cases remain open. No internally verified original count change.
+Push-only CI [413781e](https://github.com/FlareZ123/sniper/commit/413781eee9f3be6b59202df21bf7254286f6d5d0), [matched run 49541135517](https://github.com/FlareZ123/sniper/actions/runs/49541135517), queued when observed. It checks all four pure formulas and the three scalar declarations. All local PASS records precede that run; do not infer remote success. A second push-only CI commit [000587c](https://github.com/FlareZ123/sniper/commit/000587c611c41921d93d036fd5bb42cbb74d73ef) replays all eight closed-row formulas. Remaining q12 obligation: B>=1; q88 and five/six-site cases remain open. No internally verified original count change.
