@@ -1,0 +1,60 @@
+name: Agent113 exact phase bridge obstruction
+on:
+  push:
+    branches: [ci/agent113]
+    paths:
+      - '.github/workflows/agent113-phase-bridges.yml'
+      - 'problems/ouyang-unbounded-avoiding-set/sims/chain_bridges113.cpp'
+      - 'problems/ouyang-unbounded-avoiding-set/sims/check_chain_bridges113.cpp'
+      - 'problems/ouyang-unbounded-avoiding-set/sims/TernaryBridgeLedger113.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/ouyang-unbounded-avoiding-set/sims/chain_bridges113.cpp
+            problems/ouyang-unbounded-avoiding-set/sims/check_chain_bridges113.cpp
+            problems/ouyang-unbounded-avoiding-set/sims/TernaryBridgeLedger113.lean
+          sparse-checkout-cone-mode: false
+      - name: Check frozen source
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          test "$(git hash-object 'problems/ouyang-unbounded-avoiding-set/sims/chain_bridges113.cpp')" = 2b0e52efa0d8cd7087811aaeb130edff8aa42cbc
+          test "$(git hash-object 'problems/ouyang-unbounded-avoiding-set/sims/check_chain_bridges113.cpp')" = b49209912020ca072c532f903d51a5e2f6739d03
+          test "$(git hash-object 'problems/ouyang-unbounded-avoiding-set/sims/TernaryBridgeLedger113.lean')" = 026056764c923ff8ea686cf5da5c49f7feec8aa1
+      - name: Complete two exact searches
+        run: |
+          set -euo pipefail
+          cd problems/ouyang-unbounded-avoiding-set/sims/
+          g++ -O3 -std=c++17 chain_bridges113.cpp -o /tmp/bridges
+          g++ -O3 -std=c++17 check_chain_bridges113.cpp -o /tmp/check
+          /tmp/bridges 3 100 1 30000000 | tee /tmp/r3gen
+          /tmp/check 3 100 | tee /tmp/r3check
+          grep -q 'best1=40 best2=26' /tmp/r3check
+          /tmp/bridges 4 242 1 30000000 | tee /tmp/r4gen
+          /tmp/check 4 242 | tee /tmp/r4check
+          grep -qx 'EXHAUSTED cap=242 best1=-1 best2=-1 states=8468982 settled=8468982 transitions=10569420' /tmp/r4gen
+          grep -qx 'EXACT cap=242 best1=-1 best2=-1 states=8468982 transitions=10569420' /tmp/r4check
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean defect ledger
+        run: |
+          set -euo pipefail
+          cd problems/ouyang-unbounded-avoiding-set/sims/
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o TernaryBridgeLedger113.olean TernaryBridgeLedger113.lean | tee /tmp/ledger.audit
+          LEAN_PATH="$PWD" leanchecker --verbose TernaryBridgeLedger113
+          python3 - <<'PY'
+          import re
+          a=re.findall(r"depends on axioms: \[(.*)\]",open('/tmp/ledger.audit').read())
+          assert len(a)==3,a
+          for line in a:
+              assert {x.strip() for x in line.split(',') if x.strip()} <= {'propext','Quot.sound','Classical.choice'},line
+          PY
