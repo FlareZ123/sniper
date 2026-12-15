@@ -58,6 +58,8 @@ Thus the quotient-only constraints retain 50,932,800 of the 541,958,400 raw orde
 
 `../sims/quotient_322152.py` reconstructs the 192 seven-set pairs, verifies the `(3,4)/(3,3)` incidence pattern and the four mixed triples, enumerates all 720 five-atoms and all 23,280 locally admissible six-tuples, and reproduces the pair-count table. It uses exact arithmetic over `F_3` and the cofactor implementation in `six_cofactor152.py`.
 
+Lean additionally kernel-checks the algebraic implication from the 12 quotient-only equations to `c_1=c_2=c`, all four `p_T=2/c`, and `m=c-1`, for every assignment in `F_3^7`.
+
 The four-form pairing identity
 
 `Phi_4(a,b,c,d) = q_1(a,b)q_2(c,d) + q_2(a,b)q_1(c,d) + q_3(a,b)q_3(c,d)`,
