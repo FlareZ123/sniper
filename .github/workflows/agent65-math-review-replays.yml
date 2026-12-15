@@ -1,0 +1,45 @@
+name: Agent65 independent exact mathematical review replays
+on:
+  push:
+    branches: [ci/agent65]
+    paths:
+      - '.github/workflows/agent65-math-review-replays.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/rfz-xor-interval-count/sims/XorCount.lean'
+      - 'problems/rfz-xor-interval-count/sims/Multiplicity5.lean'
+      - 'problems/rfz-xor-interval-count/sims/XorMasks65.lean'
+      - 'problems/kothary-fixed-alphabet-unique-sums/sims/TernaryTrees65.lean'
+      - 'problems/sun-rising-binomial-scalar-logconvexity/sims/SunScalar65.lean'
+      - 'problems/rfz-xor-interval-count/sims/xor_masks65.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/rfz-xor-interval-count/sims
+            problems/kothary-fixed-alphabet-unique-sums/sims
+            problems/sun-rising-binomial-scalar-logconvexity/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict exact-blob Lean builds and independent kernel replays
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          test "$(git hash-object 'problems/rfz-xor-interval-count/sims/XorCount.lean')" = 748d9715edab2500e64c242e04f01ad6e22896cf
+          (cd 'problems/rfz-xor-interval-count/sims' && lean --trust=0 --error=hasSorry -DwarningAsError=true -o 'XorCount.olean' 'XorCount.lean' | tee 'XorCount.lean.axioms.txt' && ! grep -E 'sorryAx|ofReduceBool|trustCompiler' 'XorCount.lean.axioms.txt' && LEAN_PATH=. leanchecker --verbose 'XorCount')
+          test "$(git hash-object 'problems/rfz-xor-interval-count/sims/Multiplicity5.lean')" = 4f89ecbc11fa0b2a365000f7d7e3afa5c0162d2f
+          (cd 'problems/rfz-xor-interval-count/sims' && lean --trust=0 --error=hasSorry -DwarningAsError=true -o 'Multiplicity5.olean' 'Multiplicity5.lean' | tee 'Multiplicity5.lean.axioms.txt' && ! grep -E 'sorryAx|ofReduceBool|trustCompiler' 'Multiplicity5.lean.axioms.txt' && LEAN_PATH=. leanchecker --verbose 'Multiplicity5')
+          test "$(git hash-object 'problems/rfz-xor-interval-count/sims/XorMasks65.lean')" = 4ae8e24ad93b404ca5538c1bb31ba54b5482d689
+          (cd 'problems/rfz-xor-interval-count/sims' && lean --trust=0 --error=hasSorry -DwarningAsError=true -o 'XorMasks65.olean' 'XorMasks65.lean' | tee 'XorMasks65.lean.axioms.txt' && ! grep -E 'sorryAx|ofReduceBool|trustCompiler' 'XorMasks65.lean.axioms.txt' && LEAN_PATH=. leanchecker --verbose 'XorMasks65')
+          test "$(git hash-object 'problems/kothary-fixed-alphabet-unique-sums/sims/TernaryTrees65.lean')" = 5e558ecf788157c6a124884bee12f4a15b8cfa75
+          (cd 'problems/kothary-fixed-alphabet-unique-sums/sims' && lean --trust=0 --error=hasSorry -DwarningAsError=true -o 'TernaryTrees65.olean' 'TernaryTrees65.lean' | tee 'TernaryTrees65.lean.axioms.txt' && ! grep -E 'sorryAx|ofReduceBool|trustCompiler' 'TernaryTrees65.lean.axioms.txt' && LEAN_PATH=. leanchecker --verbose 'TernaryTrees65')
+          test "$(git hash-object 'problems/sun-rising-binomial-scalar-logconvexity/sims/SunScalar65.lean')" = 0b63f220ae7a1ec348f2255d7b1b6c9ff3c06037
+          (cd 'problems/sun-rising-binomial-scalar-logconvexity/sims' && lean --trust=0 --error=hasSorry -DwarningAsError=true -o 'SunScalar65.olean' 'SunScalar65.lean' | tee 'SunScalar65.lean.axioms.txt' && ! grep -E 'sorryAx|ofReduceBool|trustCompiler' 'SunScalar65.lean.axioms.txt' && LEAN_PATH=. leanchecker --verbose 'SunScalar65')
+          python3 'problems/rfz-xor-interval-count/sims/xor_masks65.py'
