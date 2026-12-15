@@ -1,0 +1,26 @@
+name: Ouyang fifteen dense exact replay (Agent 24)
+on:
+  push:
+    branches: [ci/agent24]
+    paths:
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/**'
+      - '.github/workflows/agent24-ouyang-fifteen-dense.yml'
+jobs:
+  dense:
+    timeout-minutes: 90
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        prime: [53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101]
+    defaults:
+      run:
+        working-directory: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 make_threshold24cap.py
+          g++ -O3 -march=native -std=c++17 -DSIZE=15 histthreshold24cap.cpp -o histthreshold24cap
+          g++ -O3 -march=native -std=c++17 runs24-dense.cpp -o runs24-dense
+          g++ -O3 -march=native -std=c++17 witness24-bit.cpp -o witness24-bit
+      - run: python3 replay24-dense.py ${{ matrix.prime }}
