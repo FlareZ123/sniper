@@ -45,42 +45,36 @@ Since \(d_i\le2k\), \(S_{m,k}\le m\binom{2k}{2}\le2mk^2\), and \(\binom{m-1}{2}\
 \]
 For fixed \(k\), \(H_k(\beta)\) is therefore a matching plus isolated vertices with probability \(1-O_k(m^{-1})\).
 
-## Poisson limit for the number of edges
+## Joint Poisson law for local gap types
 
-Let \(N_{m,k}=|E(H_k(\beta))|\), and let
+For each \(1\le a,b\le k\) and sign \(\epsilon\in\{-1,+1\}\), let \(X_{a,b}^{\epsilon}\) count pairs \(i<j\) with \(j-i=a\) and \(\beta(j)-\beta(i)=\epsilon b\). There are \(2k^2\) types. Each type has exact mean
 \[
- T_{m,k}=\sum_{s=1}^{k}(m-s)=km-\frac{k(k+1)}2
-\]
-be the number of candidate position pairs. Each candidate pair has probability \(2T_{m,k}/(m(m-1))\) of becoming an edge, so
-\[
- \mathbb E N_{m,k}=\frac{2T_{m,k}^{\,2}}{m(m-1)}\longrightarrow 2k^2.
+ \mathbb E X_{a,b}^{\epsilon}
+ =\frac{(m-a)(m-b)}{m(m-1)}\longrightarrow1.
 \]
 
-**Theorem 2.** For every fixed \(k\ge1\),
+**Theorem 2 (independent Poisson local types).** For fixed \(k\), the vector \((X_{a,b}^{\epsilon})\) converges jointly in distribution to \(2k^2\) independent \(\operatorname{Poisson}(1)\) variables. Consequently, \(N_{m,k}=|E(H_k(\beta))|\) converges to \(\operatorname{Poisson}(2k^2)\).
+
+*Proof (mixed factorial moments).* Fix a multi-index of nonnegative integers \((r_{a,b}^{\epsilon})\), and let \(r\) be their sum. The corresponding mixed falling-factorial moment expands as a sum over ordered tuples of \(r\) typed candidate position edges. Tuples whose \(2r\) endpoints are pairwise distinct number \(m^r+O_{k,r}(m^{r-1})\): each specified gap \(a\) gives \(m-a=m+O_k(1)\) starts, and tuples with any shared endpoint have only \(O_{k,r}(m^{r-1})\) choices because each position has at most \(2k\) candidate neighbors.
+
+For one such disjoint tuple with signed value gaps \(\epsilon_1b_1,\ldots,\epsilon_rb_r\), the unconstrained number of value assignments is \(\prod_{t=1}^r(m-b_t)=m^r+O_{k,r}(m^{r-1})\). Requiring all \(2r\) values to be distinct removes only \(O_{k,r}(m^{r-1})\) assignments: choose a colliding pair of coordinates, choose the first value-edge in \(O_k(m)\) ways, the second edge sharing that value in \(O_k(1)\) ways, and the remaining \(r-2\) edges in \(O_k(m^{r-2})\) ways. Since images of the \(2r\) distinct positions are a uniform injection, the probability for a fixed disjoint tuple is
 \[
- \boxed{N_{m,k}\xrightarrow[m\to\infty]{d}\operatorname{Poisson}(2k^2).}
+ \frac{m^r+O_{k,r}(m^{r-1})}{(m)_{2r}}
+ =m^{-r}+O_{k,r}(m^{-r-1}).
 \]
+The disjoint contribution therefore tends to one, the product of the corresponding unit Poisson factorial moments.
 
-*Proof (factorial moments).* Fix \(r\ge1\). The \(r\)-th falling-factorial moment is the sum, over ordered \(r\)-tuples of distinct candidate position edges, of the probability that all chosen edges occur.
+Tuples with a repeated underlying position pair assigned two different types are mutually incompatible and contribute zero. For every other overlapping tuple, its union graph has \(v\) vertices and \(c\) connected components, with at least one component of size at least three; hence \(v\ge2c+1\). For each fixed overlap type, there are \(O_{k,r}(m^c)\) position tuples: choose a root per component and add vertices along a spanning tree, with at most \(2k\) choices at each step. The probability that all signed value-gap constraints hold is \(O_{k,r}(m^{c-v})\), by the same root-and-spanning-tree count for value assignments divided by \((m)_v\). The total overlapping contribution is therefore \(O_{k,r}(m^{2c-v})=O_{k,r}(m^{-1})\). Every mixed falling-factorial moment tends to one, exactly the mixed factorial moments of independent unit-mean Poisson variables. Tightness follows from the bounded coordinate means, and the independent Poisson vector is moment-determinate. This proves joint convergence. Summing the \(2k^2\) coordinates gives the stated Poisson \((2k^2)\) edge-count limit. \(\square\)
 
-First consider tuples whose \(2r\) endpoints are pairwise distinct. Their number is \(T_{m,k}^r+O_{k,r}(m^{r-1})\): among all ordered choices, tuples with a shared endpoint have only \(O_{k,r}(m^{r-1})\) possibilities because each position has at most \(2k\) candidate neighbors. For any one disjoint tuple, the number of unconstrained ordered value-pair assignments is \((2T_{m,k})^r\). Requiring all \(2r\) values to be distinct removes only \(O_{k,r}(m^{r-1})\) assignments: choose a colliding pair of coordinates, choose the first value-edge in \(O_k(m)\) ways, the second edge sharing that value in \(O_k(1)\) ways, and the remaining \(r-2\) edges in \(O_k(m^{r-2})\) ways. Since the images of \(2r\) distinct positions are a uniform injection, the probability for a fixed disjoint tuple is
-\[
- \frac{(2T_{m,k})^r+O_{k,r}(m^{r-1})}{(m)_{2r}}
- =\frac{(2k)^r}{m^r}+O_{k,r}(m^{-r-1}).
-\]
-The total disjoint contribution therefore tends to \(k^r(2k)^r=(2k^2)^r\).
+Combining Theorems 1 and 2, the entire proximity graph is asymptotically a matching with a Poisson \((2k^2)\) number of edges: the probability of any component larger than an edge is \(O_k(m^{-1})\), while the counts of each position-gap/value-gap/sign type become asymptotically independent.
 
-It remains to bound tuples with overlapping position edges. Their union graph has \(v\) vertices and \(c\) connected components. At least one component has at least three vertices, while every component has at least two, so \(v\ge2c+1\). For each fixed overlap type (there are finitely many for fixed \(r\)), the number of such position tuples is \(O_{k,r}(m^c)\): choose one root position per component and add each other vertex along a spanning tree, with at most \(2k\) choices per step. The probability that all corresponding value edges occur is \(O_{k,r}(m^{c-v})\), by the same root-and-spanning-tree count for value assignments divided by \((m)_v\). Their total contribution is \(O_{k,r}(m^{2c-v})=O_{k,r}(m^{-1})\). Thus every falling-factorial moment tends to \((2k^2)^r\), the factorial moments of a Poisson variable of mean \(2k^2\). The Poisson law is moment-determinate, so the claimed convergence follows. \(\square\)
-
-Combining Theorems 1 and 2, the entire proximity graph is asymptotically a matching with a Poisson \((2k^2)\) number of edges: the probability of any component larger than an edge is \(O_k(m^{-1})\), while the edge count has the stated Poisson limit.
-
-For an additional finite check, when \(m\ge4\) put \(D_{m,k}=\sum_i d_i^2\), \(S=S_{m,k}\), \(T=T_{m,k}\), and \(Q=(2T)^2-4D_{m,k}+4T\). Inclusion-exclusion over the four possible cross-equalities shows that \(Q\) counts ordered pairs of ordered value-edges with four distinct endpoints. Separating ordered candidate-edge pairs that share a position from disjoint pairs gives
+For an additional finite check, when \(m\ge4\) put \(D_{m,k}=\sum_i d_i^2\), \(S=S_{m,k}\), \(T=\sum_{s=1}^k(m-s)\), and \(Q=(2T)^2-4D_{m,k}+4T\). Inclusion-exclusion over the four possible cross-equalities shows that \(Q\) counts ordered pairs of ordered value-edges with four distinct endpoints. Separating ordered candidate-edge pairs that share a position from disjoint pairs gives
 \[
  \mathbb E[(N_{m,k})_2]
  =\frac{2S^2}{m\binom{m-1}{2}}
  +\frac{(T(T-1)-2S)Q}{(m)_4}.
 \]
-This tends to \(4k^4\), as required by Theorem 2.
+This tends to \(4k^4\), as required by the Poisson limit.
 
 ## Algorithmic consequence
 
@@ -95,6 +89,6 @@ For \(k=3\), this yields expected \(\widetilde O(m^2)\) exact evaluation of \(g_
 
 ## Reproduction and formal scope
 
-- [Exhaustive exact checker](../sims/random_pattern_near_linear_agent92.py) enumerates every permutation through length eight for \(k=1,2\), compares the empirical wedge mean, edge mean, and second falling-factorial edge moment with their exact formulas, and checks the wedge/component equivalence. All checks pass. These finite checks are corroboration, not a proof premise.
+- [Exhaustive exact checker](../sims/random_pattern_near_linear_agent92.py) enumerates every permutation through length eight for \(k=1,2\), compares the empirical wedge mean, typed edge means, total edge mean, and second falling-factorial edge moment with their exact formulas, and checks the wedge/component equivalence. All checks pass. These finite checks are corroboration, not a proof premise.
 - [Lean arithmetic core](../formal/RandomPatternNearLinear92.lean), Lean 4.36.0-rc2, checks the integer inequalities used in the coarse \(32k^4/m\) bound. Its three declarations report only propext, Classical.choice, and Quot.sound. The probabilistic counting and factorial-moment arguments, and the invocation of A113's algorithmic theorem, are proved above in ordinary mathematics, not claimed kernel-verified.
 - These are companion probability/complexity theorems. They do not resolve the external-priority issue for Vatter Problem 3.8: Cowan's earlier g3 preprint remains to be compared, and the original candidate status/count is unchanged.

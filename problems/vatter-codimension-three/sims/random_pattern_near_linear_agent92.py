@@ -23,6 +23,19 @@ def edge_count(pi, k):
                for i in range(m)
                for j in range(i + 1, min(m, i + k + 1)))
 
+def typed_edge_counts(pi, k):
+    m = len(pi)
+    counts = {(a, b, sign): 0
+              for a in range(1, k + 1)
+              for b in range(1, k + 1)
+              for sign in (-1, 1)}
+    for a in range(1, k + 1):
+        for i in range(m - a):
+            delta = pi[i + a] - pi[i]
+            if 1 <= abs(delta) <= k:
+                counts[(a, abs(delta), 1 if delta > 0 else -1)] += 1
+    return counts
+
 def wedge_count(pi, k):
     m = len(pi)
     deg = [0] * m
@@ -53,9 +66,16 @@ def verify():
             if m >= 2 * k + 1:
                 assert S == closed_S(m, k), (m, k, S, closed_S(m, k))
             wedge_sum = large_component_count = edge_sum = factorial2_sum = 0
+            typed_sums = {(a, b, sign): 0
+                          for a in range(1, k + 1)
+                          for b in range(1, k + 1)
+                          for sign in (-1, 1)}
             for pi in permutations(range(m)):
                 w = wedge_count(pi, k)
                 n = edge_count(pi, k)
+                typed = typed_edge_counts(pi, k)
+                for key, value in typed.items():
+                    typed_sums[key] += value
                 wedge_sum += w
                 large_component_count += (w > 0)
                 edge_sum += n
@@ -65,6 +85,10 @@ def verify():
             assert mean_wedge == predicted_wedge, (m, k, mean_wedge, predicted_wedge)
             bad = Fraction(large_component_count, nperm)
             assert bad <= mean_wedge, (m, k, bad, mean_wedge)
+            for (a, b, sign), count_sum in typed_sums.items():
+                observed = Fraction(count_sum, nperm)
+                expected = Fraction((m - a) * (m - b), m * (m - 1))
+                assert observed == expected, (m, k, a, b, sign, observed, expected)
             T = candidate_edge_count(m, k)
             mean_edges = Fraction(edge_sum, nperm)
             predicted_edges = Fraction(2 * T * T, m * (m - 1))
@@ -73,7 +97,7 @@ def verify():
             predicted_second = exact_second_factorial_moment(m, k)
             assert second == predicted_second, (m, k, second, predicted_second)
             print(f"m={m} k={k}: E[W]={predicted_wedge}; E[N]={predicted_edges}; "
-                  f"E[(N)_2]={predicted_second}; PASS", flush=True)
+                  f"E[(N)_2]={predicted_second}; typed means PASS", flush=True)
     print("all exhaustive random-pattern proximity-graph checks PASS")
 
 if __name__ == "__main__":
