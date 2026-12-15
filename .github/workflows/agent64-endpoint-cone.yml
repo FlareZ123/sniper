@@ -18,6 +18,7 @@ jobs:
             problems/skew-fkm-shift-bound/sims/endpoint_coeff_phase81.py
             problems/skew-fkm-shift-bound/sims/endpoint_cone64.py
             problems/skew-fkm-shift-bound/sims/digit_reserve64.py
+            problems/skew-fkm-shift-bound/sims/boundary_pair_conductor64.py
             problems/skew-fkm-shift-bound/sims/EndpointCone64.lean
             problems/skew-fkm-shift-bound/sims/DigitReserve64.lean
       - name: Install exact symbolic dependency
@@ -32,6 +33,8 @@ jobs:
         run: python3 problems/skew-fkm-shift-bound/sims/endpoint_cone64.py
       - name: Verify sharpened digit-reserve envelope
         run: python3 problems/skew-fkm-shift-bound/sims/digit_reserve64.py
+      - name: Verify large-box boundary-pair conductor
+        run: python3 problems/skew-fkm-shift-bound/sims/boundary_pair_conductor64.py
       - name: Install pinned Lean 4.36.0-rc2
         shell: bash
         run: |
