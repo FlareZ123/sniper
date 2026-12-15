@@ -1,4 +1,4 @@
-name: Agent108 ordinarization prefactor arithmetic
+name: Agent108 small-order ideal-moment bridge
 on:
   push:
     branches:
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  prefactor:
+  bridge:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -14,6 +14,6 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            problems/cyrusian-kaplan-ordinarization-children
-      - name: Check rational envelope and discrete determinant identity
-        run: python3 problems/cyrusian-kaplan-ordinarization-children/sims/prefactor_shooting_agent108.py
+            problems/bernardini-torres-even-gap-asymptotic
+      - name: Exact rational rays and direct missing-sum inequalities
+        run: python3 problems/bernardini-torres-even-gap-asymptotic/sims/small_order_ideal_moments_agent108.py
