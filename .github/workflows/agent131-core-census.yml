@@ -1,0 +1,86 @@
+name: Agent 131 batched tight-core census
+on:
+  push:
+    branches: [ci/agent131]
+    paths:
+      - '.github/workflows/agent131-core-census.yml'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/general_core_agent131.cpp'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/verify_general_core_agent131.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/wang-yang-lu-even-blowup-inversion/sims/
+      - name: Install solver
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libcadical-dev
+      - name: Check all 33 descriptors and batched-vs-literal benchmark
+        working-directory: problems/wang-yang-lu-even-blowup-inversion/sims/
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD:problems/wang-yang-lu-even-blowup-inversion/sims/sharp_core_deletion142.cpp)" = 65680de80f6d4e45f6b7608cbfd55a8e4439d08c
+          test "$(git rev-parse HEAD:problems/wang-yang-lu-even-blowup-inversion/sims/build_projected_cover17.py)" = 4c3bbdc7d2c33ec86111caf13edf4f1d79c6b86b
+          g++ -O3 -std=c++20 sharp_core_shapes58.cpp -o shapes
+          ./shapes 16 > shapes16.txt
+          echo '961981f3dede3a4efa432b4ce559002d458889f18c9259f429cfdb48534b7fdf  shapes16.txt' | sha256sum -c
+          python3 verify_general_core_agent131.py shapes16.txt
+          python3 build_projected_cover17.py sharp_core_deletion142.cpp corebuild
+          g++ -O3 -std=c++20 general_core_agent131.cpp -lcadical -lpthread -o core
+          A131_COMPARE=1 ./core 1 2 1 1000000 2>&1 | tee benchmark.txt
+          grep -F 'batch comparison mismatches=0' benchmark.txt
+          grep -E 'TOTAL cores=1 .*params=8 eliminated=8 .*remain=0' benchmark.txt
+          A131_SHAPE=000001022244489e ./core 0 10 1 1000000 2>&1 | tee shape145.txt
+  census69:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        start: [135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/wang-yang-lu-even-blowup-inversion/sims/
+      - name: Install solver
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libcadical-dev
+      - name: Run bounded disjoint census shard
+        working-directory: problems/wang-yang-lu-even-blowup-inversion/sims/
+        env:
+          START: ${{ matrix.start }}
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD:problems/wang-yang-lu-even-blowup-inversion/sims/sharp_core_deletion142.cpp)" = 65680de80f6d4e45f6b7608cbfd55a8e4439d08c
+          test "$(git rev-parse HEAD:problems/wang-yang-lu-even-blowup-inversion/sims/build_projected_cover17.py)" = 4c3bbdc7d2c33ec86111caf13edf4f1d79c6b86b
+          python3 build_projected_cover17.py sharp_core_deletion142.cpp corebuild
+          g++ -O3 -std=c++20 general_core_agent131.cpp -lcadical -lpthread -o core
+          mkdir -p core-output
+          set +e
+          timeout 30m ./core "$START" 9464 16 1000000 > core-output/result.txt 2> core-output/progress.txt
+          status=$?
+          set -e
+          echo "$status" > core-output/exit-status.txt
+          tail -n 50 core-output/progress.txt
+          if [ "$status" = 124 ]; then
+            echo 'Shard timed out; partial results only.'
+          elif [ "$status" != 0 ]; then
+            exit "$status"
+          else
+            grep '^TOTAL ' core-output/progress.txt
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core69-census-${{ matrix.start }}
+          path: problems/wang-yang-lu-even-blowup-inversion/sims/core-output/
+          retention-days: 7
