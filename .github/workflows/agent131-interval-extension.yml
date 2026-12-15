@@ -1,0 +1,67 @@
+name: Agent 131 rank-five interval extension
+on:
+  push:
+    branches: [ci/agent131]
+    paths:
+      - '.github/workflows/agent131-interval-extension.yml'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/interval_core_agent131.cpp'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/verify_interval_extension_agent131.py'
+permissions:
+  contents: read
+jobs:
+  independent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/wang-yang-lu-even-blowup-inversion/sims/
+      - run: python3 problems/wang-yang-lu-even-blowup-inversion/sims/verify_interval_extension_agent131.py
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shape: "000001022244489e"
+            start: 6661
+            end: 6662
+            key: 5083283
+          - shape: "000001022244489e"
+            start: 2184
+            end: 2185
+            key: 1614864
+          - shape: "000000111222478c"
+            start: 1
+            end: 2
+            key: 25616
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/wang-yang-lu-even-blowup-inversion/sims/
+      - name: Install solver
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libcadical-dev
+      - name: Exact benchmark
+        working-directory: problems/wang-yang-lu-even-blowup-inversion/sims/
+        env:
+          A131_SHAPE: ${{ matrix.shape }}
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD:problems/wang-yang-lu-even-blowup-inversion/sims/sharp_core_deletion142.cpp)" = 65680de80f6d4e45f6b7608cbfd55a8e4439d08c
+          test "$(git rev-parse HEAD:problems/wang-yang-lu-even-blowup-inversion/sims/build_projected_cover17.py)" = 4c3bbdc7d2c33ec86111caf13edf4f1d79c6b86b
+          python3 build_projected_cover17.py sharp_core_deletion142.cpp corebuild
+          g++ -O3 -std=c++20 interval_core_agent131.cpp -lcadical -lpthread -o core
+          ./core ${{ matrix.start }} ${{ matrix.end }} 1 1000000 2>&1 | tee interval.txt
+          grep -F 'core ${{ matrix.key }} ' interval.txt
+          grep -E 'TOTAL cores=1 .*remain=0 .*lowcap=0 tuplecap=0' interval.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: interval-${{ matrix.key }}
+          path: problems/wang-yang-lu-even-blowup-inversion/sims/interval.txt
+          retention-days: 7
