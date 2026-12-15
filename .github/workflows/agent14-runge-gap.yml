@@ -1,0 +1,36 @@
+name: Agent 14 exact unequal-gap Runge reproduction
+on:
+  push:
+    branches:
+      - ci/agent14
+    paths:
+      - '.github/workflows/agent14-runge-gap.yml'
+      - 'problems/binomial-derivative-fingerprint/sims/runge_gap14.py'
+      - 'problems/binomial-derivative-fingerprint/sims/gap_strip_gauss14.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      matrix:
+        h: [12, 14, 16]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact arithmetic dependencies
+        run: python -m pip install sympy==1.14.0 python-flint
+      - name: Exact cutoff and exhaustive enumeration
+        working-directory: problems/binomial-derivative-fingerprint/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          python runge_gap14.py 2 ${{ matrix.h }} | tee cutoff.txt
+          E=$(awk '/^cutoff / {print $NF}' cutoff.txt)
+          test -n "$E"
+          python gap_strip_gauss14.py 2 ${{ matrix.h }} "$E" | tee strip.txt
+          grep -q '^FINAL 2 .* hits \[\]$' strip.txt
