@@ -1,6 +1,6 @@
 # Effective high-reflected exclusion: finite gap-table reduction
 
-Agent 14, 15 Dec 2026. **Author-level analytic reduction; finite census and independent reviews pending.** In the notation and under the positive-anchor hypotheses of [weighted-transfer-agent14.md](weighted-transfer-agent14.md), the entire high-reflected orientation \(h=M\ge j=m\) reduces to the following finite boxes:
+Agent 14, 15 Dec 2026. **Author-level complete high-reflected classification.** The finite census below has been executed with exact GMP arithmetic. Independent review and the second implementation's CI result remain pending. In the notation and under the positive-anchor hypotheses of [weighted-transfer-agent14.md](weighted-transfer-agent14.md), the entire high-reflected orientation \(h=M\ge j=m\) reduces to the following finite boxes:
 \[
  1\le g\le m\le 51,\quad M\le153,\quad M<b<4mM/g;
  \qquad
@@ -133,7 +133,7 @@ For g<=m, each triple (M,m,g) in the first box has at most one b by strict decre
 \[
  (b+M)_{m+b}=(b)_m(b+m+M+g)_b,
 \]
-which follows by cancelling factorials in (3). Search \(m+1\le g<kM\). For all equality candidates impose signed parity \(g+M\) even (the sign exponents differ by g+h); then solve the anchor exactly by monotone crossing using \(q\ge k+1,\ q+1<l(1+M/g)\), and compare the integer binomials. The proposed implementation uses floating log factorials solely to propose a bracket, certifies its sign by exact integer arithmetic, and falls back to exact binary search if needed. No candidate can be excluded by rounding. Census results are not asserted until execution.
+which follows by cancelling factorials in (3). Search \(m+1\le g<kM\). For all equality candidates impose signed parity \(g+M\) even (the sign exponents differ by g+h); then solve the anchor exactly by monotone crossing using \(q\ge k+1,\ q+1<l(1+M/g)\), and compare the integer binomials. The proposed implementation uses floating log factorials solely to propose a bracket, certifies its sign by exact integer arithmetic, and falls back to exact binary search if needed. No candidate can be excluded by rounding. The exact GMP implementation independently bisects the same polynomials using integer arithmetic throughout, with a rigorous prime-sieve pruning step. It examines 158,678 cells in the first box (152,909 pruned by the necessary prime-free interval condition) and 826,030 cells in the second (486,883 pruned). There are three and two remaining magnitude equalities respectively, of which two and two satisfy the sign parity. Exact anchor comparison leaves precisely one positive signed coincidence: $(k,r,l,s,x)=(5,2,6,1,13)$. It is a neighbor, so the high-reflected orientation is completely classified, conditional only on the stated published prime results and the exact finite enumeration. See [the GMP source](../sims/high_orientation14_independent.cpp) and [full local transcript](high-orientation-census-agent14.md). The independently constructed Python census [source](../sims/high_orientation14.py) and [rational inequality checks](../sims/effective_high14_bounds.py) are scheduled in [push-triggered CI run 49485098836](https://github.com/FlareZ123/sniper/actions/runs/49485098836). At the local checkpoint, the CI run is queued; no CI success is asserted.
 
 ## Sources
 
