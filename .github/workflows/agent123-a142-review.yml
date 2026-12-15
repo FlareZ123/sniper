@@ -1,0 +1,55 @@
+name: Agent123 frozen A142 exact review
+on:
+  push:
+    branches:
+      - ci/agent123
+    paths:
+      - '.github/workflows/agent123-a142-review.yml'
+      - 'problems/dijoin-inversion-direction-symmetry/sims/check_a142_split123.py'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/dijoin-inversion-direction-symmetry/sims/check_a142_split123.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: d3fb037de359fb73bb96f7fcf372c8e75978e8b1
+          path: frozen
+          sparse-checkout: |
+            problems/dijoin-inversion-direction-symmetry/sims
+      - name: Reconstruct exact frozen dependencies
+        run: |
+          set -euxo pipefail
+          mkdir replay
+          cd replay
+          p="../frozen/problems/dijoin-inversion-direction-symmetry/sims"
+          cat "$p"/a38-polar-certificate.tar.gz.part* > a38.tar.gz
+          echo 'bec15f550c6126e08e2a54494b7136a46ceff91daf11ee14c3a0a52c12d168be  a38.tar.gz' | sha256sum -c
+          echo '53907fed7e3f6fe3e2d4db2fb9e92d60f7ea69c2c912b502f80ef88714d32979  '"$p"/a142-radical-certificate.tar.gz | sha256sum -c
+          tar xzf a38.tar.gz
+          tar xzf "$p"/a61-primary-certificate.tar.gz
+          tar xzf "$p"/a142-radical-certificate.tar.gz
+          cp "$p"/update143.py .
+      - name: Literal small forms and signed orders
+        working-directory: replay
+        run: |
+          python checkradical142.py
+          python checkbins142.py
+      - name: Exact disjoint-rank split and sum
+        working-directory: replay
+        run: |
+          set -euo pipefail
+          python -u replay38.py 49 --g 2 --first 2 --last 79 --detail > low.log &
+          low=$!
+          python -u runfast142.py 49 --g 2 --first 80 --last 98 --start 80 --maxcap 6 --band 4 --no-kernel --detail > high.log &
+          high=$!
+          wait "$low"
+          wait "$high"
+          tail -n 2 low.log
+          tail -n 3 high.log
+          python "../problems/dijoin-inversion-direction-symmetry/sims/check_a142_split123.py" low.log high.log
