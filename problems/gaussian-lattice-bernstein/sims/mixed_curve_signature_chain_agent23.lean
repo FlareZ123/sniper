@@ -35,3 +35,5 @@ theorem no_long_chain
     apply Fin.ext
     exact congrArg id (hpt heq)
   exact (hcap c d hcd hmem) hcomp
+
+#print axioms no_long_chain
