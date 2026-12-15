@@ -3,6 +3,12 @@ on:
   push:
     branches:
       - ci/agent12
+    paths:
+      - 'problems/random-sumset-fringe-tail/sims/sparse_transition12.py'
+      - 'problems/random-sumset-fringe-tail/sims/fixed_size_functional12.py'
+      - 'problems/random-sumset-fringe-tail/sims/finite_moment_poles12.py'
+      - 'problems/random-sumset-fringe-tail/sims/subcritical_collisions12.py'
+      - 'problems/jeong-miller-point-process/sims/point_process_clumps12.py'
 permissions:
   contents: read
 jobs:
