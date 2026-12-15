@@ -94,6 +94,21 @@ theorem tail_contraction : q*(3/2) < 1 := by decide
 theorem tail_base_ratios : A0 10 < 1 ∧ A1 9 < 1 := by decide
 theorem tail_protected_slack : lam-(u-v) > s*B 6 0 u := by decide
 
+theorem F1_step (c : Nat) : (F1 (c+1)-F1 c) ≈q p*s^c := by
+  simp [F1, eqQ, pow_succ, s, p, Q]
+
+theorem F2_step (c : Nat) : (F2 (c+1)-F2 c) ≈q (fromNat c)*p^2*s^(c-1) := by
+  simp [F2, F1, eqQ, pow_succ, s, p, Q]
+
+theorem A0_step (c : Nat) :
+    A0 (c+1) ≈q A0 c*q*(u+(fromNat (c+1))*(1-u))/(u+(fromNat c)*(1-u))*(fromNat c-1)/(fromNat c) := by
+  simp [A0, q, eqQ, pow_succ, fromNat, Q]
+
+theorem A1_step (c : Nat) :
+    A1 (c+1) ≈q A1 c*q*(s*(u+(fromNat (c+1))*(1-u))+u*p)/(s*(u+(fromNat c)*(1-u))+u*p) := by
+  simp [A1, q, eqQ, pow_succ, fromNat, Q]
+
+
 def total : Q := weight 0+weight 1+weight 2+weight 3+weight 4+3*(p-u)
 theorem exact_sum : total ≈q -11063969794894781/390625000000000000 := by decide
 theorem strict_sixteen_margin : total+(25803/62500)/16 < 0 := by decide
@@ -115,6 +130,10 @@ theorem charge_dominates_other_case : 2*v > 3*u/2 := by decide
 #print axioms tail_contraction
 #print axioms tail_base_ratios
 #print axioms tail_protected_slack
+#print axioms F1_step
+#print axioms F2_step
+#print axioms A0_step
+#print axioms A1_step
 #print axioms exact_sum
 #print axioms strict_sixteen_margin
 #print axioms strict_65_per_1000_margin
