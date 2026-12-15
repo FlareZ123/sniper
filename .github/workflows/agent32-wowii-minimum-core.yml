@@ -1,0 +1,28 @@
+name: Agent32 WOWII 395a leaf core census
+on:
+  push:
+    branches: [ci/agent32]
+    paths:
+      - 'problems/wowii-395a-2domination-mode-matching/sims/leafcore14_agent32.cpp'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/small_component32.py'
+      - '.github/workflows/agent32-wowii-minimum-core.yml'
+permissions:
+  contents: read
+jobs:
+  exact-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wowii-395a-2domination-mode-matching/sims/
+      - name: Compile and enumerate connected leaf cores
+        run: |
+          g++ -std=c++17 -O3 problems/wowii-395a-2domination-mode-matching/sims/leafcore14_agent32.cpp -o /tmp/core
+          /tmp/core --small /tmp/parents
+          for j in $(seq 0 31); do
+            /tmp/core --shard /tmp/parents "$j" 32
+          done
+      - name: Exhaustive small-component lemma
+        run: python3 problems/wowii-395a-2domination-mode-matching/sims/small_component32.py
