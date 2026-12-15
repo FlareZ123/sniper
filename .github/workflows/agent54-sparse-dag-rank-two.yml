@@ -1,0 +1,13 @@
+name: agent54 sparse DAG rank-two dichotomy
+on:
+  push:
+    branches: [ci/agent54]
+    paths:
+      - 'problems/dau-skachek-chee-near-extreme-digraph-minrank/sims/sparse-dag54.js'
+      - '.github/workflows/agent54-sparse-dag-rank-two.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node problems/dau-skachek-chee-near-extreme-digraph-minrank/sims/sparse-dag54.js
