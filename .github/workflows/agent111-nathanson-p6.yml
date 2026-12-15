@@ -1,0 +1,37 @@
+name: Agent111 Nathanson P6 independent replay
+on:
+  push:
+    branches: [ci/agent111]
+    paths:
+      - 'problems/nathanson-mstd-affine-infinitude/sims/NathansonReview111.lean'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/NathansonAxioms111.lean'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/freiman_minimum106.cpp'
+      - '.github/workflows/agent111-nathanson-p6.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/nathanson-mstd-affine-infinitude/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact author-source replay and Lean checks
+        working-directory: problems/nathanson-mstd-affine-infinitude/sims
+        run: |
+          set -euo pipefail
+          test "$(git hash-object freiman_minimum106.cpp)" = 752da441c225b2a96da14440389c78597aec0b80
+          g++ -O3 -std=c++20 freiman_minimum106.cpp -o /tmp/freiman111
+          /tmp/freiman111 9 | tee /tmp/n9.log
+          /tmp/freiman111 10 | tee /tmp/n10.log
+          grep -F 'terminal=991846 examined=397551' /tmp/n9.log
+          grep -F 'terminal=122330469 examined=33441558' /tmp/n10.log
+          grep -F 'NO MSTD noncollinear n=9' /tmp/n9.log
+          grep -F 'NO MSTD noncollinear n=10' /tmp/n10.log
+          lean -DwarningAsError=true -o NathansonReview111.olean NathansonReview111.lean
+          LEAN_PATH=. lean -DwarningAsError=true NathansonAxioms111.lean | tee lean-report.txt
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' lean-report.txt)" = 15
+          ! grep -E 'sorryAx|native_decide|unsafe' lean-report.txt
+          LEAN_PATH=. leanchecker --verbose NathansonReview111
