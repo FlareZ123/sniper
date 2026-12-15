@@ -1,0 +1,48 @@
+name: Agent91 five-unit active-support LRAT
+on:
+  push:
+    branches: [ci/agent91]
+    paths:
+      - '.github/workflows/agent91-five-unit-mutual.yml'
+      - 'problems/edge-mapping-exclusive-ps/sims/five_mutual91_base.py'
+permissions:
+  contents: read
+jobs:
+  certify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {B: 5, ns: '2,3,4,5'}
+          - {B: 4, ns: '2,3,4,5'}
+          - {B: 4, ns: '6,7'}
+          - {B: 3, ns: '2,3,4'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/edge-mapping-exclusive-ps/sims/
+            .github/actions/setup-pinned-lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Reproduce actual-support CNF and check LRAT
+        working-directory: problems/edge-mapping-exclusive-ps/sims/
+        env:
+          B: ${{ matrix.B }}
+          NS: ${{ matrix.ns }}
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object five_mutual91_base.py)" = f23859921b310b2e42581e5c81a0d8ee5bce31cc
+          test "$(git hash-object five_unit_profiles54.py)" = c985b23af779c5331d411a5e9c56b2187f6e386c
+          test "$(git hash-object Mask594LRAT33.lean)" = b2009d49053c698eda8f7f8c0e87de0cca367e82
+          python3 -c 'from five_unit_profiles54 import minzero; from five_mutual91_base import MINZERO; assert all(MINZERO[a,b]==tuple(minzero(a,b,p) for p in (0,1)) for a,b in MINZERO); print("PASS exact inherited one-path table")'
+          lean --trust=0 -DwarningAsError=true -c "$RUNNER_TEMP/check.c" Mask594LRAT33.lean
+          leanc -O2 -o "$RUNNER_TEMP/check" "$RUNNER_TEMP/check.c"
+          python3 five_mutual91_base.py --B "$B" --support "$NS" --level 0 --limit 420 --workers 2 --root "$RUNNER_TEMP/five-mutual" --cadical "$(command -v cadical)" --checker "$RUNNER_TEMP/check"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: five-mutual-${{ matrix.B }}-${{ matrix.ns }}
+          path: ${{ runner.temp }}/five-mutual/manifest.json
