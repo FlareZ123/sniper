@@ -27,7 +27,7 @@ More precisely, if \(H_9=0\), then
 \[
 H_{13}=-(1,561,012,992c^4+22,885,632c^3t)\,X\ne0,
 \]
-where \(X\) is the nonzero amplitude monomial of one of the two shortest returns. Thus the associated recurrence has no nonzero bilateral \(\ell^2(\mathbb Z)\) solution for all sufficiently large positive imaginary \(k\), for every nonzero amplitude tuple. Since \(q\) is arbitrary, this gives examples at every support cardinality \(N\ge9\).
+where \(X\) is the nonzero amplitude monomial of one of the two shortest returns. Thus the associated recurrence has no nonzero bilateral \(\ell^2(\mathbb Z)\) solution for all sufficiently large positive imaginary \(k\), for every nonzero amplitude tuple. For any prescribed \(N\ge9\), take \(q=N-9\), \(c=4q+1\), and \(t=0\); this gives an explicit support of cardinality exactly \(N\).
 
 ## 1. Exact shortest-return structure
 
