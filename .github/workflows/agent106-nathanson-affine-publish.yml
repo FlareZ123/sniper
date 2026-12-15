@@ -1,0 +1,34 @@
+name: Agent106 guarded Nathanson P6-P7 candidate registration
+on:
+  push:
+    branches: [ci/agent106]
+    paths:
+      - '.github/workflows/agent106-nathanson-affine-publish.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent106'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '4dcd20a4ffc036376be557a4774e20c8f054d858'
+          AGENT: 'agent106'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent106-d8-20261215T0633Z-directed-lattice-6e91'
+          CLAIMED_AT: '2026-12-15T06:33:17.135Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{}'
+        run: python3 scripts/publish_research_checkpoint.py
