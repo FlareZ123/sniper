@@ -1,0 +1,30 @@
+name: Agent51 weighted phase and midpoint certificate
+on:
+  push:
+    branches: [ci/agent51]
+    paths:
+      - '.github/workflows/agent51-weighted-phase.yml'
+      - 'problems/irdcs-three-hit/sims/*51*'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/irdcs-three-hit/sims
+      - name: Exact arithmetic and sparse assignment
+        working-directory: problems/irdcs-three-hit/sims
+        run: |
+          set -euxo pipefail
+          python3 -u midpoint_profile51.py
+          g++ -std=c++17 -O3 weighted_assignment51_test.cpp -o /tmp/assignment51
+          /tmp/assignment51
+          python3 four_nine_weighted51_build.py /tmp/weighted51.cpp
+          g++ -std=c++17 -O3 -I. /tmp/weighted51.cpp -o /tmp/weighted51
+          python3 -c 'from four_nine_combined_prices61 import weights; w=weights(); print(len(w)); [print(*v) for v in w]' > /tmp/weights51
+      - name: Attempt the remaining omission 405 with weighted quota cuts
+        run: |
+          set -euxo pipefail
+          ASSIGN51_CALLS=28 timeout 12m /tmp/weighted51 405 0 1 4 2 1 1 dump </tmp/weights51 > /tmp/m405.out
+          tail -n 8 /tmp/m405.out | cut -c1-400
