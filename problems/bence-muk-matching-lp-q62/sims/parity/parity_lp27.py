@@ -69,7 +69,7 @@ def solve(args):
     manifest=[('base','-',0,0,'base.bin')];mats=[A]
     for i in range(args.initial):
         f=f'rows0_{i}.bin'
-        cc,B=generate(args,'init','seed0.bin',args.tries,57+i*9871,wd/f)
+        cc,B=generate(args,'init',wd/'seed0.bin',args.tries,57+i*9871,wd/f)
         assert np.array_equal(c,cc);mats.append(B)
         manifest.append(('init','seed0.bin',args.tries,57+i*9871,f))
     A=sp.vstack(mats,format='csr');del mats
@@ -100,7 +100,7 @@ def solve(args):
         x=np.clip(np.rint(res.x*10**9),0,10**9).astype('<i8')
         sf=f'seed{it+1}.bin';x.tofile(wd/sf)
         f=f'rows{it+1}.bin';tries=min(12870,args.tries*(2**min(6,it)))
-        cc,B=generate(args,'sep',sf,tries,3636+it*12345,wd/f)
+        cc,B=generate(args,'sep',wd/sf,tries,3636+it*12345,wd/f)
         assert np.array_equal(c,cc)
         manifest.append(('sep',sf,tries,3636+it*12345,f))
         print('ADD',B.shape[0],B.nnz,flush=True)
