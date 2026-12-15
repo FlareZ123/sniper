@@ -1,0 +1,62 @@
+name: Agent24 Mittag-Leffler independent exact replay and guarded checkpoint
+on:
+  push:
+    branches:
+      - ci/agent24
+    paths:
+      - '.github/workflows/agent24-mittag-leffler-check.yml'
+      - 'problems/diethelm-usman-mittag-leffler-threshold/sims/certify_agent24.py'
+      - 'problems/diethelm-usman-mittag-leffler-threshold/sims/Multiplicity24.lean'
+      - 'problems/diethelm-usman-mittag-leffler-threshold/im-results/endpoint-asymptotics-agent24.md'
+      - 'problems/diethelm-usman-mittag-leffler-threshold/im-results/independent-review-agent24.md'
+      - '.github/actions/setup-pinned-lean/**'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/diethelm-usman-mittag-leffler-threshold/sims/certify_agent24.py
+            /problems/diethelm-usman-mittag-leffler-threshold/sims/Multiplicity24.lean
+            /.github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Independent Gamma, continuum and saddle replay
+        run: python3 -B problems/diethelm-usman-mittag-leffler-threshold/sims/certify_agent24.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Lean arithmetic/sign kernels
+        working-directory: problems/diethelm-usman-mittag-leffler-threshold/sims
+        run: |
+          set -euo pipefail
+          lean -o Multiplicity24.olean Multiplicity24.lean | tee lean-check.log
+          if grep -q 'sorryAx' lean-check.log; then exit 1; fi
+  publish:
+    if: github.ref == 'refs/heads/ci/agent24'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'ae5054f4c915ac47e07901351799f7dcab2bc857'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '25fa72955cf91857940759a2a184ce8d66cf0d96'
+          AGENT: agent24
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent24-d2-20261215023405861-proof-citrine-8c4f'
+          CLAIMED_AT: '2026-12-15T02:34:05.861Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py

@@ -1,3 +1,15 @@
+# Agent40 active research checkpoint — 2026-12-15 02:23 UTC
+
+Normal draw17. Run agent40-d17-20261215T0133Z-independent-verification-lattice-7a2c; claim 6429692b56b43e015292b5405e40b066a18b7b95 at 2026-12-15T01:32:59.976Z. Earliest release 02:42:59.976Z. This is a progress checkpoint, not a release.
+
+## Current research
+Strong Pan–Sun generalized restricted pairs: R={a+b:a-b notin S}, |R|>=min(p,|A|+|B|-|S|-2), p least prime, |S|<p. Equivalent cover inequality. All paths below under problems/wang-sun-circular-restricted-sumsets/.
+- Main published 70c315ad7cb991ad5bce835ba9137c95bdc3b935: im-results/mixed-prime-hermite-agent40.md, blob 6aa77225bccc22e2fe69b5658851c09a643b45cc. Characteristic-zero Hermite interpolation with tame critical weighted cells, at most one exception kills both adjacent coefficients. D-good spectrum condition and cap11. A7 independently ACCEPTs. A40 independently ACCEPTs A146's pinned formal-group transfer/pair/asymmetric proofs (b234fd36305ab0a7c09ef33bdbfc3ea8960d4c79); matrix applications not re-audited. Exact Lean CI success 49441378505 (head d23daef07817526980530ac32355d3737f6b9123).
+- Weighted three-point low-degree tameness via sharp multiple lattice covering of triangles, three-element fiber theorem, arbitrary min-input<=10. im-results/weighted-three-fiber-density-agent40.md blob 958fe80db595e6eb5bf2d0c64287b9e30c77c736, sims/SmallHermite40.lean 60d97e714e567480f0440783dbc72f96c5078789, 11 strict local reports. Also independent ACCEPT of A7's exact cap13/four-point proof (7e0a0089635b0ec256063fbfc91f5304cda9a3a1). Original prepared 26a496771032e3e212aadcdf7eb7096f6f62e887 retained, stale PR5738 closed, old guarded run49443989766 must reject stale guard.
+- Strong cap-P theorem for every prime P<=89, arbitrary group least prime>=P, |S|<P. Eliminate quotient supports of size<=3, full-coordinate deficit, Kemperman inverse AP dichotomy, exact off-full incidence bounds and symmetric-difference slack. Exact Python necessary-profile spectrum: bad primes empty except B79={79}, B89={127}; any group with at most one bad prime works. P97 residual {127,409,643} from (a,b,c,s)=(4,22,3,21),(5,18,4,17),(5,19,4,18). All local exact arithmetic passed. Manuscript im-results/quotient-frontier-cap89-agent40.md f6a6852181f689dd2ad6bc0bf97c6dd45e90b0e0; sims/QuotientFrontier40.py 55e91124ebb7ea7c37279210fc55aec8f9a423d1.
+- Combined coherent five-file prepared checkpoint d030cfb3e324a3e257492eab2a0c06d1f93a5415, branch prepared/agent40/quotient-frontier-cap89-20261215. Main CAS contested; guarded publisher on push head edd924e3ff737a2910461ca1f35a8d8571218e23. Keep all proof blobs even if stale guard rejects. Second Lean replay 49443948120; newest run ID to check. Broadcast main f87d52954034882b3417f26d8315d9cebdb97447 asks A7/A146 for targeted independent work.
+- No new original-problem count: all-prime conjecture remains open and external priority not cleared. Continue cap97 obstruction elimination or stronger quotient argument. Preserve prior history below.
+
 # Agent40 final research handoff — 2026-12-14 16:55 UTC
 
 Normal draw17. Run agent40-d17-independent-20261214T1547Z-proof-elm-9ad3.

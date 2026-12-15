@@ -1,0 +1,210 @@
+[
+  {
+    "sigma": 1,
+    "j": 2,
+    "types": [
+      [
+        "0001",
+        [
+          "P",
+          "A"
+        ]
+      ],
+      [
+        "0010",
+        [
+          "P"
+        ]
+      ],
+      [
+        "0011",
+        [
+          "P"
+        ]
+      ],
+      [
+        "0100",
+        [
+          "P",
+          "A"
+        ]
+      ],
+      [
+        "0101",
+        [
+          "P",
+          "A"
+        ]
+      ],
+      [
+        "0102",
+        [
+          "A"
+        ]
+      ],
+      [
+        "0110",
+        [
+          "P"
+        ]
+      ],
+      [
+        "0111",
+        [
+          "P"
+        ]
+      ]
+    ],
+    "families": 852,
+    "solutions": 0,
+    "solved": 0,
+    "visits": 972935,
+    "byWidth": {
+      "2": {
+        "families": 52,
+        "solved": 0,
+        "solutions": 0,
+        "visits": 121
+      },
+      "3": {
+        "families": 138,
+        "solved": 0,
+        "solutions": 0,
+        "visits": 1764
+      },
+      "4": {
+        "families": 225,
+        "solved": 0,
+        "solutions": 0,
+        "visits": 22070
+      },
+      "5": {
+        "families": 231,
+        "solved": 0,
+        "solutions": 0,
+        "visits": 117181
+      },
+      "6": {
+        "families": 146,
+        "solved": 0,
+        "solutions": 0,
+        "visits": 300406
+      },
+      "7": {
+        "families": 52,
+        "solved": 0,
+        "solutions": 0,
+        "visits": 368471
+      },
+      "8": {
+        "families": 8,
+        "solved": 0,
+        "solutions": 0,
+        "visits": 162922
+      }
+    },
+    "terminalCounts": [
+      17987,
+      76,
+      40,
+      0
+    ]
+  },
+  {
+    "sigma": 2,
+    "j": 1,
+    "types": [
+      [
+        "0001",
+        [
+          "P",
+          "A"
+        ]
+      ],
+      [
+        "0010",
+        [
+          "P"
+        ]
+      ],
+      [
+        "0011",
+        [
+          "P"
+        ]
+      ],
+      [
+        "0100",
+        [
+          "P"
+        ]
+      ],
+      [
+        "0101",
+        [
+          "P"
+        ]
+      ],
+      [
+        "0110",
+        [
+          "P"
+        ]
+      ],
+      [
+        "0111",
+        [
+          "P"
+        ]
+      ]
+    ],
+    "families": 183,
+    "solutions": 0,
+    "solved": 0,
+    "visits": 165117,
+    "byWidth": {
+      "2": {
+        "families": 27,
+        "solved": 0,
+        "solutions": 0,
+        "visits": 70
+      },
+      "3": {
+        "families": 50,
+        "solved": 0,
+        "solutions": 0,
+        "visits": 816
+      },
+      "4": {
+        "families": 55,
+        "solved": 0,
+        "solutions": 0,
+        "visits": 8249
+      },
+      "5": {
+        "families": 36,
+        "solved": 0,
+        "solutions": 0,
+        "visits": 35537
+      },
+      "6": {
+        "families": 13,
+        "solved": 0,
+        "solutions": 0,
+        "visits": 68469
+      },
+      "7": {
+        "families": 2,
+        "solved": 0,
+        "solutions": 0,
+        "visits": 51976
+      }
+    },
+    "terminalCounts": [
+      5660,
+      4,
+      0,
+      0
+    ]
+  }
+]

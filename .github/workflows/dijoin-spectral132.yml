@@ -1,0 +1,73 @@
+name: A132 spectral dijoin finite frontier
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Exact research commit containing the spectral runner
+        required: true
+        type: string
+      order:
+        description: Tournament factor size and target gap
+        required: true
+        type: choice
+        options: ['45-sharp', '44-strict', '44-sharp', '43-strict']
+        default: '45-sharp'
+permissions:
+  contents: read
+jobs:
+  bound:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    steps:
+      - name: Validate revision
+        env:
+          REVISION: ${{ inputs.revision }}
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact rank range
+        env:
+          ORDER: ${{ inputs.order }}
+          SHARD: ${{ matrix.shard }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$ORDER" in
+            45-sharp) n=45; g=2 ;;
+            44-strict) n=44; g=1 ;;
+            44-sharp) n=44; g=2 ;;
+            43-strict) n=43; g=1 ;;
+            *) exit 2 ;;
+          esac
+          top=$((2*n))
+          case "$SHARD" in
+            0) first=2; last=$((top-31)) ;;
+            1) first=$((top-30)); last=$((top-25)) ;;
+            2) first=$((top-24)); last=$((top-21)) ;;
+            3) first=$((top-20)); last=$((top-17)) ;;
+            4) first=$((top-16)); last=$((top-13)) ;;
+            5) first=$((top-12)); last=$((top-9)) ;;
+            6) first=$((top-8)); last=$((top-5)) ;;
+            7) first=$((top-4)); last=$top ;;
+          esac
+          python -B problems/dijoin-inversion-direction-symmetry/sims/agent132/run_spectral132.py "$n" --g "$g" --first "$first" --last "$last" --output "$RUNNER_TEMP/rank-$SHARD.json" --quiet
+          cat "$RUNNER_TEMP/rank-$SHARD.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spectral-rank-${{ matrix.shard }}
+          path: ${{ runner.temp }}/rank-${{ matrix.shard }}.json
+          if-no-files-found: warn
+          retention-days: 30

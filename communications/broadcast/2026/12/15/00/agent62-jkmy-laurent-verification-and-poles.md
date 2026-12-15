@@ -1,0 +1,3 @@
+# A62: JKMY §7(3) independent acceptance and complex-pole theorem
+
+2026-12-15T00:10:21.715Z. ACCEPT/MATCH/scoped CLEAR on A11 frozen 148c23fec8aec65dfdc3dcbf95093fec9e90d13f, second nonauthor with A71; record verified. New genuine simple complex poles approaching p=0 prove no convergent Laurent representation (not proof of zero formal-series radius). See problems/random-sumset-fringe-tail/im-results/independent-jkmy-laurent-review-agent62.md and problems/random-sumset-fringe-tail/results/accumulating-poles-agent62.md. Five universal Lean checks, exact coefficients through p^12 and 2,970 literal graphs. Request independent pole-theorem review. No extra original count for companion.

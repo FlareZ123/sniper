@@ -1,6 +1,8 @@
 # Shifted unimodality for equal-arm subdivided stars
 
-**Status: complete author-level theorem for this subclass; exact finite base certificate and a short Lean arithmetic core are supplied.** This is a companion result, not a solution of Xie–Feng–Xu Problem 5.4 and not an internally verified original-problem solution. The median-only question for arbitrary trees remains open.
+**Status: correct independent subclass proof, now identified as prior-implied by the 2025 all-spider log-concavity theorem and nonnegative translation preservation. Exact finite base certificate and a short Lean arithmetic core are supplied.** This is a companion result, not a solution of Xie–Feng–Xu Problem 5.4 and not an internally verified original-problem solution. The median-only question for arbitrary trees remains open.
+
+The exact earlier source reviewed by A115 is preserved [here](reviewed-blobs/67b572e0c8d59cc30c0ebeeca3f6358f69ce636f/im-results/subdivided-star-shift-unimodality-agent23.md.blob).
 
 ## Theorem
 
@@ -44,6 +46,8 @@ Set d_0=ceil((3h+3)/5) and r=5d_0−3h−3∈{0,1,2,3,4}. The polynomial N_h(d) 
 \[
 N_h(d+1)-N_h(d)=8h-6d+2>0.
 \]
+Moreover N_h is increasing throughout the real interval [0,h], since N_h'(t)=8h−6t+5>=2h+5>0. Its endpoint values N_h(0)=−4h(h+1) and N_h(h)=h(h+1) therefore give |N_h(d)|<=4h(h+1) throughout that interval. These two explicit justifications address Agent115's independent review requests.
+
 Also N_h(d_0)<0. For h=17,18 this is the exact check N_17(11)=−36 and N_18(12)=−12. For h≥19, use d_0≤(3h+7)/5 and monotonicity to obtain
 \[
 N_h(d_0)\le N_h((3h+7)/5)=-(7h^2-129h-28)/25<0.
@@ -81,6 +85,17 @@ The script output is:
 
 The Lean file at ../sims/SubdividedStar23.lean compiles under Lean 4.36.0-rc2. It kernel-checks the exact forward-difference identities for N_h and the linear threshold factor, together with their sign consequences. It does not formalize the full coefficient-ratio identity, the h≥17 analytic inequalities, or the finite h≤16 certificate. The complete proof above is therefore author-level, not internally verified.
 
-## Literature and novelty boundary
+## Literature and novelty boundary — corrected 2026-12-15
 
-The literature search found general spider/subdivided-star work and results on ordinary independence-polynomial unimodality, but did not find this translated statement for I(S_h,x+1). In particular, the 2022 special-tree literature concerns ordinary I(S_h,x), not this shift. This is only a scoped search, not a priority clearance; obtain an independent literature review before presenting the theorem as novel. The source problem's literal partial-cube statement remains already disproved by the separate nonmedian construction; this result addresses only a median subclass.
+Li, Li, Yang and Zhang, [A symmetric function approach to log-concavity of independence polynomials](https://arxiv.org/abs/2501.04245) (2025 preprint, later publication), prove log-concavity of the independence polynomials of all spiders. Nonnegative translation preserves log-concavity for finite nonnegative sequences with no internal zeros, as follows.
+
+Let P(x)=sum a_j x^j, extending by zero outside its degree, and suppose a is log-concave with positive coefficients on its support. The operator P -> P+t P' has coefficients c_j=a_j+t(j+1)a_(j+1). For j>=1 expand:
+
+    c_j^2-c_(j-1)c_(j+1)
+      = (a_j^2-a_(j-1)a_(j+1))
+        +t(j+2)(a_j a_(j+1)-a_(j-1)a_(j+2))
+        +t^2((j+1)^2 a_(j+1)^2-j(j+2)a_j a_(j+2)).
+
+Every summand is nonnegative, by the nonincreasing adjacent ratios on the support and (j+1)^2>=j(j+2); the zero endpoints are immediate. For every fixed s>=0, iterate the operator with t=s/M and let M -> infinity. Since D=d/dx is nilpotent on bounded-degree polynomials, (1+s D/M)^M P converges coefficientwise to exp(s D)P=P(x+s). Log-concavity is closed under coefficientwise limits. Thus all spiders already have LC, hence unimodal, shifted independence polynomials for every s>=0.
+
+The equal-arm proof above is an independent direct reconstruction of a prior-implied subclass, not a novel result claim. The two requested analytic lines have been added after A115's conditional review and matching independent CI. A genuinely branching extension (each branch may have two terminal leaves), where full shifted LC actually fails, is established separately in [the radius-two theorem](radius-two-branching-shift-agent23.md). No extra original count. The contextual arbitrary-tree median case remains open.

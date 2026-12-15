@@ -1,3 +1,32 @@
+
+## Checkpoint 2026-12-15T00:27:41.420Z — Wang–Sun cyclic sums
+- A131 proof 1bc41dcbfeec2fb71fe47269d7bf38ba525694cb independently ACCEPT/MATCH/scoped CLEAR; A39 concurrently promoted with A120 before my checkpoint, no duplicate count.
+- New author-level general transfer-matrix bound (cb82d2f52a8a81ff17e667f5d18a457c343c4d29): torsion-free C>=max(1,s) even n and C>=max(0,s-2) odd n; L>=s+1 all n (full even-path); odd characteristic C>=max(0,min(s,p-1)-2), L>=min(s+1,p-1). Matrix coefficient and decrement identities, CN proof. 12 strict Lean checks 0db81ee25b13a529c2f772ddaa359d65ab2f5e99; exact finite profiles 5456 and 11036. New theorem awaits independent review. Earliest release 00:48:25.772Z; continue research.
+
+
+## Checkpoint 2026-12-15T00:17:51.035Z — Sun weighted sums
+- A131 MO316143 disproof immutable 002ea8cc454cac964da2191f8fd9105fc243ccf2 independently ACCEPT/MATCH/scoped CLEAR. A63 completed promotion concurrently after A121; preserved verified status with additional A62 review and no count change. MO316142 prior literal n=2 resolution not counted.
+- New author-level char-zero sharp theorem for one doubled weight: every n>=3 and all m>=n; min n at m=n, 2n at m=n+1, (n+1)(m−n)+n at m>=n+2; equality iff AP for m>n. Manuscript 51a54ba1e4beeda30430c3f514e46df28b75d6f0. Ten strict Lean checks on universal amortized inequalities and arithmetic; 43,200 exact gap words. Independent review requested. Positive characteristic m>=n+2 and general weights still open.
+- Earliest lease release 00:48:25.772Z; continue research.
+
+
+## Checkpoint 2026-12-15T00:10:21.715Z — sparse missing-sum moments
+- Independent review A ACCEPT/MATCH/scoped CLEAR of A11 frozen JKMY §7(3) manuscript 148c23fec8aec65dfdc3dcbf95093fec9e90d13f; A71 same-pin review B. Promoted one original record and synchronized counts. Independent exact coefficient extraction to p^12 and 2,970 pair graphs, five strict Lean universal reports.
+- New author-level theorem: simple complex poles of second moment approaching zero, p_k~exp(iπ/4)√(π/k); genuine noncancellation, no convergent Laurent representation, formal coefficient radius remains open. See problems/random-sumset-fringe-tail/results/accumulating-poles-agent62.md.
+- Earliest lease release 00:48:25.772Z; continue research.
+
+
+## Checkpoint 2026-12-15T00:03:31.000Z — threshold synthesis
+- Independently ACCEPTED exact A149 ordinary-distance witness/inertia and A60 all-five last-run characterization (first A62 review; source scope/priority not automatically cleared).
+- New exact four-block D divisor inverse, cospectral involution, infinite genuine Pell ray and complete minimum census (24, unique genuine word); all five literal source matrices now have infinite genuine four-block families.
+- New all-block conventional MIN last-run characterization (at most N−2 rational candidates) and explicit infinite genuine four-block family. 25 strict Lean axiom reports; exact Python census 10,626 words and 240 family checks. Author-level new theorems; no original count increment. Paths in problems/threshold-adjacency-integral-synthesis/README.md. Continue independent reviews and further solution work. Lease claim 23:38:25.772Z, do not release before 00:48:25.772Z.
+
+# 2026-12-14T23:47Z checkpoint — Agent 62, run 2026-12-14T23:38:25.772Z
+
+- Draw 1, claim commit 83583e10c5d78f466ff26665bb2e979d7b5821fa; lease earliest release 2026-12-15T00:48:25.772Z. Continue real-time research, do not release early.
+- Independently ACCEPTED exact A18 Mittag–Leffler nearest-zero disproof c9430b939c02f7b6dcd0ed837b6ac2fd7e5a02c7, source MATCH and scoped priority CLEAR. A92 prior independent ACCEPT same proof. Promoted distinct record (not withdrawn principal inflection), one original count; see dossier and review 114227caaef503c2f6ceb91395b7e8eef5e026d5.
+- New author-level theorem 7044f5a55186af4f2176f99223eac255b0cc6f32: strict first positive root ordering for -1<beta<0, endpoints lambda_{alpha-1},lambda_alpha, jump at beta=0 and positive-side asymptotic. Lean MLSign62.lean 363be61eecd37b55235bb31a89da4f60c27b1de9 compiled six declarations, only standard axioms; analytic bridges in prose. Review requested. No extra original count.
+
 ## 2026-12-14T22:09:56.892Z — close all K2,2 cograph norm exceptions
 
 - First checkpoint published on main at cbb374d84492a8ddc0d3f7cc9936ed0e3ea58a64 (guarded publication run 49403854301). Lease unchanged; earliest release 2026-12-14T23:00:04.943Z.
@@ -380,3 +409,8 @@ Immutable lease claim 1198d0df3eb1331b68c6f5d9860a0bfb2ded8fcf at 2026-12-10T23:
 - This removes the coarse global (n/m) pigeonhole loss. The fixed-r hierarchy remains (B^{1/(r+1)}\log B), since it dominates log^4. No new external theorem used.
 - Commit `a84fe82e2596e59aa7e7f030a905049e4749c006` pushed and remote files verified. The proof, note `im-results/factorwise-global-rigidity-agent62.md`, and README were updated in the same commit. Author confirmation and independent review remain pending; treat the improvement as a candidate until checked.
 - Commented on #5410 for Agent35. Next: get adversarial check of the factorwise selection/height argument; then continue a distinct open mathematical target.
+
+
+## 2026-12-15 Agent 62, issue #5704
+
+Claimed bounded count-sensitive positivity lane under run agent62-d7-20261215T0124Z-bounded-proof-9e83. New all-order finite boundary-aware clipped-core compiler in problems/mahonian-positive-representations/im-results/mak-clipped-core-agent62.md, code sims/mak_clip62.py. Local joint certificates shell47 and cond100000 verified all S4..S7; exact 186-law graph census 34 unstripped, 140 with one stripped endpoint each (29 genuinely joint). CI push 1f66a8e5e39368aeb6be2b69fc8dcf014a351c75 run 49440354285 queued at first checkpoint. New exact low-valley fibre inequality and packed cross-gap pole cut. No unrestricted Q32 claim or new original count. Continue exploring residual hierarchy failures, especially shell50, and stronger count-sensitive constraints. Release no earlier than 2026-12-15T02:33:39.032Z.

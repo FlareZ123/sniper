@@ -112,9 +112,39 @@ K_{uv}=\delta_{uv}+\mathbf 1_{u\to v}
 \]
 Each summand corresponds to exactly one low-to-low path with internal vertices in \(H\); uniqueness follows from the unique-parent property. Thus one can compute \(K\) by traversing the high-order forest once and accumulating signed exit edges at low-order vertices, rather than forming matrix powers or enumerating all paths. Multiple high vertices may exit to the same low vertex, so the sum can have magnitude greater than one; no cancellation or sign claim is implicit.
 
+## Complete classification when the low-order core is empty
+
+As an immediate special case, if \(L=\varnothing\) after removing the standard-basis columns \(h_j>W\), then the entire active graph is \(H\). If it is acyclic, its adjacency matrix is nilpotent and \(I+A\) has determinant \(1\). If it contains a cycle, the high-only SCC theorem gives determinant \(0\). Thus for every block with no active order at or below \(W/2\),
+\[
+\boxed{\det M\in\{0,1\},\quad
+\det M=1\iff G[H]\text{ is acyclic}.}
+\]
+This is a complete classification of that structural regime, not a claim that the regime occurs for infinitely many blocks.
+
+A reference implementation of the exact reduction is provided in [forest_schur.py](../sims/forest_schur.py). It constructs the active graph by enumerating the arithmetic progressions for each target, detects high-order cycles, propagates low roots/depths through the high forest, assembles K by signed exit accumulation, checks the general indegree stratification and every two-edge segment ending at high vertices against the gcd obstruction, and computes its determinant with fraction-free Bareiss elimination. Its self-tests use synthetic even divisibility labels to check the graph algebra and Schur identity; they are not additional prime-block data or a new finite scan.
+
+## General indegree stratification
+
+The high-order uniqueness lemma is the first case of a general bound. For any target \(j\), every source satisfies \(p_i=p_j+k h_j\) for a nonzero integer \(k\). Hence
+\[
+\deg^-(j)\le
+\left\lfloor\frac{p_j-a}{h_j}\right\rfloor+
+\left\lfloor\frac{b-p_j}{h_j}\right\rfloor
+\le \left\lfloor\frac{W}{h_j}\right\rfloor.
+\]
+Thus targets with \(h_j>W/r\) have at most \(r-1\) incoming off-diagonal edges. The high-order forest is the \(r=2\) stratum; lower-order layers have quantitatively bounded indegree even when uniqueness fails.
+
+## Divisor bound on high-order branching
+
+For any source vertex \(x\), every high-order target \(y\in H\) of an outgoing edge satisfies \(h_y\mid p_x-1\), since \(h_y\mid(p_x-p_y)\) and \(h_y\mid(p_y-1)\). Distinct high targets of the same source have distinct effective orders: if \(h_y=h_z>W/2\), then both \(p_y,p_z\) would be at distance \(h_y\) from \(p_x\), but at most one of \(p_x-h_y,p_x+h_y\) lies in the block. Consequently
+\[
+\deg^+_H(x)\le \#\{d\mid p_x-1: W/2<d\le W\}\le \tau(p_x-1).
+\]
+This is an exact local bound on branching in the high-order forest. It is not a uniform constant bound, but it reduces every branch count to a divisor-counting question for the source prime minus one.
+
 ## Exact two-edge arithmetic obstruction
 
-A two-edge path \(z\to x\to y\) inside the high-order forest gives more than alternating sides. Since every high edge crosses the midpoint, \(z\) and \(y\) lie in the same half and
+A two-edge segment \(z\to x\to y\) whose two targets \(x,y\) lie in \(H\) (the source \(z\) may be low or high) gives more than alternating sides. Since every high edge crosses the midpoint, \(z\) and \(y\) lie in the same half and
 \[
 |p_z-p_y|=|h_x-h_y|.
 \]
