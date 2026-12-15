@@ -51,12 +51,29 @@ def endpoint_coefficients(C, shifts):
         coeffs = mul_linear(coeffs, Q(C + 1 - s), Q(C - s))
     return coeffs
 
+def endpoint_coefficients_by_subsets(C, shifts):
+    # Independent coefficient formula: choose the z-term positions.
+    from itertools import combinations
+    n = len(shifts)
+    out = []
+    for k in range(n + 1):
+        total = Q(0)
+        for selected_tuple in combinations(range(n), k):
+            selected = set(selected_tuple)
+            term = Q(1)
+            for i, s in enumerate(shifts):
+                term *= (C - s) if i in selected else (C + 1 - s)
+            total += term
+        out.append(total)
+    return out
+
 def check_word_identity():
     cases = 0
     for C in range(1, 5):
         for n in (2, 4, 6):
             for shifts in product(range(C + 1), repeat=n):
                 coeffs = endpoint_coefficients(C, shifts)
+                assert coeffs == endpoint_coefficients_by_subsets(C, shifts)
                 assert all(x >= 0 for x in coeffs)
                 for z in (Q(0), Q(1, 3), Q(2), Q(7, 5)):
                     lhs = (1 + z) ** n
