@@ -39,3 +39,7 @@ where (t(y)\ge1) counts the high vertices from low root (u) through (y). This co
 ## Remaining bottleneck
 
 The low-core matrix (K) is not known to be triangular, nonnegative, or diagonally dominant. Signed exit counts from distinct branches can accumulate in one entry. The next decisive target is a structural restriction on low-to-low signed path exits using arithmetic relations among consecutive high effective orders, or a direct proof that the resulting low-core determinant is one. The two-edge gcd inequality is necessary but does not yet bound accumulated exits. No universal determinant-one claim, counterexample, or original-solution count follows.
+
+## Additional Lean strengthening
+
+Added [ForestPathUniqueness81.lean](../sims/ForestPathUniqueness81.lean), which imports the pinned Agent109 formalization and strengthens unique path length to a unique endpoint-walk witness: two directed walks with the same endpoints must have equal lengths and are heterogeneous-equal. The new declaration compiles with Lean 4.36.0-rc2 and reports only `propext` and `Quot.sound`. Reproduce by compiling `HighOrder109.lean` to an `.olean` in the same directory, then compiling the extension with that directory on `LEAN_PATH`.
