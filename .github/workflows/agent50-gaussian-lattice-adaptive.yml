@@ -7,6 +7,8 @@ on:
     paths:
       - 'problems/gaussian-lattice-bernstein/sims/adaptive_contraction_moments_agent50.py'
       - 'problems/gaussian-lattice-bernstein/sims/AdaptiveContractionAgent50.lean'
+      - 'problems/gaussian-lattice-bernstein/sims/cutoff_balance_agent50.py'
+      - 'problems/gaussian-lattice-bernstein/im-results/cutoff-balance-agent50.md'
       - '.github/workflows/agent50-gaussian-lattice-adaptive.yml'
 
 permissions:
@@ -22,6 +24,8 @@ jobs:
           persist-credentials: false
       - name: Run exact integer moment regression
         run: python3 -u problems/gaussian-lattice-bernstein/sims/adaptive_contraction_moments_agent50.py
+      - name: Run exact rational cutoff-balance regression
+        run: python3 -u problems/gaussian-lattice-bernstein/sims/cutoff_balance_agent50.py
       - name: Install Lean 4.36.0-rc2
         run: |
           curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
