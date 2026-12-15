@@ -1,0 +1,28 @@
+name: Agent130 ternary five-factor exact residual tests
+on:
+  push:
+    branches: [ci/agent130]
+    paths:
+      - '.github/workflows/agent130-prism-five.yml'
+      - 'problems/alon-defant-multipartite-irredundance/sims/prism_five_agent130.py'
+      - 'problems/alon-defant-multipartite-irredundance/sims/PrismFive130.template.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/alon-defant-multipartite-irredundance/sims
+      - name: Exhaustive exact Python replay and certificate generation
+        run: python3 problems/alon-defant-multipartite-irredundance/sims/prism_five_agent130.py --lean-template problems/alon-defant-multipartite-irredundance/sims/PrismFive130.template.lean --lean-output PrismFive130.lean
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Strict kernel-check and independent replay
+        run: |
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o PrismFive130.olean PrismFive130.lean 2>&1 | tee lean-prism-five.log
+          if grep -E 'sorryAx|_native|native_decide' lean-prism-five.log; then exit 1; fi
+          LEAN_PATH=. leanchecker PrismFive130
