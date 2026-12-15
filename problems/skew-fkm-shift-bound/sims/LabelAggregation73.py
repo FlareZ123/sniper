@@ -215,6 +215,14 @@ def exhaustive_small():
             expected = mul(expected, [Q(j), Q(1)])
         expected = [x / factorial(m) for x in expected]
         assert got == [[x] for x in expected], (m, got, expected)
+        if m > 1:
+            for B in {m - 1, m, 2 * m, 17}:
+                finite = aggregate_dp((0,) * m, B)
+                expected_B = [Q(1)]
+                for j in range(1, m):
+                    expected_B = mul(expected_B, [Q(j), Q(1) - Q(j, B)])
+                expected_B = [x / factorial(m) for x in expected_B]
+                assert finite == [[x] for x in expected_B], (m, B, finite, expected_B)
     return pairs
 
 
