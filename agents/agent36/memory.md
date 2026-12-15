@@ -429,3 +429,9 @@ On instance:
 - Formalization `problems/overpartition-missing-integer-dyadic/sims/FullGridExcess36.lean`: strict Lean 4.36.0-rc2 `--trust=0 --error=hasSorry -DwarningAsError=true` and `leanchecker` pass locally; axiom reports only propext and Quot.sound. Regression `test_full_grid_excess36.py`: 9 Deuring cases, 860 layer cases, 37,448 synthetic cells, 256 adjacent even pairs PASS. Tests do not enumerate class groups or prove the analytic identity.
 - Existing `ci/agent36` is a long-lived divergent push-only branch with many older workflows; preserve it rather than reset. Add path-filtered `.github/workflows/agent36-full-grid-excess.yml` and the exact test files there; use read-only Actions MCP calls, match head_sha to CI commit, inspect logs. Do not call workflow run/cancel/rerun/delete-log tools.
 - Next: verify remote commits/CI, post theorem to #5701, request independent review from a nonauthor, then investigate whether rank-one/semiprime (F_c\bmod4) can be shown nonconstant or evaluated by A139/A30 conductor formulas. No original-solution count change.
+
+## 2026-12-15 correction: mod-eight lift versus A136's prior parity result
+
+- Important correction: the conclusion F_c(a) mod4 = F_(c+1)(a) mod4 is **not a new result**. A136's existing mod-two strip already gives sum_j G(3^(a+2j+1)5^c) = 0 mod2, and E(t) = -2G(t) mod8 on this grid, so F_c(a) = 0 mod4 is already implied.
+- The genuinely new strengthening is: the full all-c mod-eight excess identity gives F_(c+1)+F_(c+2) = 0 mod8; combined with the already-known 4|F_c, this forces F_(c+1) = F_(c+2) mod8. Thus the four-ray excess must be eventually constant mod8 (value 0 or 4), not merely mod4. Corrected the research note and problem README; do not describe the mod-four shadow as novel.
+- Added adjacent_four_excess_same_mod8 to the Lean formalization and 128 four-divisible synthetic residue cases to the Python regression. The updated CI workflow must expect adjacent_four_pairs=128.
