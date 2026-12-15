@@ -137,7 +137,7 @@ Thus the cap \(m+1\) first-order endpoint obstruction is the explicit rational/h
 T(d,m)+\frac{4m}{m+1}>0.
 \]
 This is the strict failure condition because the required word-cone inequality is
-\(-\Omega'(-C)\ge (4m/C)\Omega(-C)\). The updated exact Python checker compares this closed form against the full determinant derivative at \((d,m)=(9,145)\); both sides equal
+\(-\Omega'(-C)\ge (4m/C)\Omega(-C)\). The updated exact Python checker compares this closed form against the literal full determinant derivative at six pairs \((d,m)=(2,8),(3,12),(4,20),(5,30),(6,45),(9,145)\); both sides agree, and at \((d,m)=(9,145)\) equal
 \[
 -\frac{137078860185308105613879788259657038598381903512716375299701686981697089}
 {38893849954181789130446189314349293124644828262066038540693155337212000}.
