@@ -6,6 +6,8 @@ New sharp eventual sign theorem for equal-row Hessenberg separated Y-cap-one top
 
 Second result: sign-specific adaptive marked-rank real cone plus removable all-stay word, problems/skew-fkm-shift-bound/im-results/sign-specific-marked-cone-agent65.md. Two asymmetrically budgeted finite-difference tails; valid finite windows bound opposite-direction differentiation. Exact local 71,154 states and 127 literal permutation words passed. Distinct from failed cut lift; unscaled integral arbitrary-turn problem remains open.
 
+Third result: sharp separated minority-cap barriers, problems/skew-fkm-shift-bound/im-results/dense-minority-cap-agent65.md. Hook exact negative-node evaluation and simple root in each unit interval imply full minority count q is necessary (prior A37 hook identity). Dense equal three-cell rows overlap two: hypergeometric Euler transform C_c zero-free on unit disk for c=1..4, eventual top sign (-1)^(r+c+1). Cap-four first negative even index r=1376, exact fixed-point l1 residual certificate and 3,588 hook checks passed locally. No univariate disproof; retire universal smaller-Y-cap cut strategy.
+
 # Additional directed lane: overpartition 3/5 rank-sum strip (#5701)
 
 ## Exact C dichotomy formalized (2026-12-15T02:06:39.176Z)
