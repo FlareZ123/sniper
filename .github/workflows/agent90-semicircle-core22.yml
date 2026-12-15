@@ -1,0 +1,52 @@
+name: Agent90 cap22 core and independent finite bridges
+on:
+  push:
+    branches:
+      - ci/agent90
+    paths:
+      - '.github/workflows/agent90-semicircle-core22.yml'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/patch_core22_agent90.py'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/semicircle_core22_agent90.py'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/check_finite_bridges_agent90.py'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/check_rectangle_matching_agent90.py'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/check_finite16_receipt_domain_agent90.py'
+permissions:
+  contents: read
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact small gap bridges, graph matching and receipt coverage
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "problems/ouyang-one-sided-restricted-sumsets/sims"
+          python3 check_finite_bridges_agent90.py
+          python3 check_rectangle_matching_agent90.py
+          python3 check_finite16_receipt_domain_agent90.py
+  core22:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay pinned rational core enlarged to unsigned cap22
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$GITHUB_WORKSPACE/problems/ouyang-one-sided-restricted-sumsets/sims"
+          archive="$root/ouyang-thirteen/models13-source.tar.gz"
+          test "$(git hash-object "$archive")" = d5197c60c8ec3eaac51ecca6be11be48e62085f7
+          work="$(mktemp -d)"
+          cd "$work"
+          tar xzf "$archive"
+          cd models
+          python3 "$root/patch_core22_agent90.py"
+          g++ -O3 -std=c++17 core9.cpp -o core9
+          g++ -O3 -std=c++17 classify.cpp -o classify
+          g++ -O3 -std=c++17 extend.cpp -o extend
+          ./core9 core9.txt
+          ./classify core9.txt model9.txt
+          for k in 9 10 11 12 13; do ./extend model"$k".txt "$k" model"$((k+1))".txt; done
+          python3 "$root/semicircle_core22_agent90.py" model14.txt
