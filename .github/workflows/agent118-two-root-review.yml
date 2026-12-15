@@ -1,0 +1,32 @@
+name: Agent118 independent two-root compiler audit
+on:
+  push:
+    branches: [ci/agent118]
+    paths:
+      - 'problems/mahonian-positive-representations/sims/two_root_review118.py'
+      - '.github/workflows/agent118-two-root-review.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/mahonian-positive-representations/sims/two_root_review118.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 8b32158c46cc4ff620c57a8d26ade27d4d9024cd
+          path: frozen
+          sparse-checkout: |
+            problems/mahonian-positive-representations/sims
+          persist-credentials: false
+      - name: Independent exact rank graphs and asymmetric identities
+        run: |
+          test "$(git -C frozen rev-parse HEAD)" = 8b32158c46cc4ff620c57a8d26ade27d4d9024cd
+          test "$(git -C frozen hash-object problems/mahonian-positive-representations/sims/conditional_twin_seeds67.js)" = 530d73ce825958f0bcdf59ee3e0a7faabe1ccdd0
+          python3 -u problems/mahonian-positive-representations/sims/two_root_review118.py --catalogue frozen/problems/mahonian-positive-representations/sims/conditional_twin_seeds67.js --maxn 8
