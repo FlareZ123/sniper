@@ -1,0 +1,43 @@
+name: Agent121 independent exact rank-seven review
+on:
+  push:
+    branches:
+      - ci/agent121
+    paths:
+      - 'problems/equal-rank-support-partitions/sims/rank7_review121.cpp'
+      - 'problems/equal-rank-support-partitions/sims/RankSevenReview121.lean'
+      - 'problems/equal-rank-support-partitions/sims/rank7_witness121.py'
+      - '.github/workflows/agent121-rank-seven-review.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/equal-rank-support-partitions/sims/rank7_review121.cpp
+            problems/equal-rank-support-partitions/sims/RankSevenReview121.lean
+            problems/equal-rank-support-partitions/sims/rank7_witness121.py
+          sparse-checkout-cone-mode: false
+      - name: Verify locally tested Git blobs
+        run: |
+          test "$(git hash-object problems/equal-rank-support-partitions/sims/rank7_review121.cpp)" = f84d4f83afeed84112bde2f2e787165a537578bf
+          test "$(git hash-object problems/equal-rank-support-partitions/sims/RankSevenReview121.lean)" = c82bcd12b7ed7ebf6dfdc6830bfb443289e13e76
+          test "$(git hash-object problems/equal-rank-support-partitions/sims/rank7_witness121.py)" = a2f4520823e8a3503879522fe37777a010aaba07
+      - name: Independent modular hyperplanes and capacity certificate
+        run: |
+          g++ -O3 -mpopcnt -std=c++17 problems/equal-rank-support-partitions/sims/rank7_review121.cpp -o /tmp/rank7_review
+          /tmp/rank7_review
+      - name: Independent lower witness
+        run: python3 problems/equal-rank-support-partitions/sims/rank7_witness121.py
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel checks
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/equal-rank-support-partitions/sims/RankSevenReview121.lean
