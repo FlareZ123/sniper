@@ -79,6 +79,13 @@ L(s)=3\sum_{i=0}^{s-1}\left(\frac1{3i+1}+\frac1{3i+2}\right)
 +\frac2{3s+1}+\frac1{3s+2},
 \quad L(0)=\frac52.
 \]
+
+A compact equivalent form, useful for symbolic work, is
+\[
+L(s)=3H_{3s}-H_s+\frac2{3s+1}+\frac1{3s+2},
+\]
+where \(H_n=\sum_{j=1}^n j^{-1}\) and \(H_0=0\).
+
 Its forward difference is
 \[
 L(s+1)-L(s)=\frac1{3s+1}+\frac2{3s+2}
@@ -193,6 +200,11 @@ To compute \(a_\infty-a_q\) modulo \(3^{q+t+2}\), only the first two tail increm
 \pmod{3^{q+t+2}},
 \]
 proving (3).
+
+
+## Next sharpening target
+
+The present precision is limited by the weak weighted moment for the explicit quadratic residue \(Q_q(s)\bmod3=s(s+1)/2\), together with the \(N^2G_{s,b}\) block term. A further digit would require a stronger evaluation of \(\sum_sD_sQ_q(s)\) and a mod-9 analysis of the aggregated \(G\)-term; the q=2 prefix depth is likely exceptional. These are concrete next proof obligations, not established claims.
 
 ## Reproducibility and status
 
