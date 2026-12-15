@@ -3,6 +3,10 @@ on:
   push:
     branches:
       - ci/agent50
+    paths:
+      - .github/workflows/agent106-h10-rank-screen.yml
+      - problems/pythapotent-hl-pairs/sims/rank_screen_h10.gp
+      - problems/pythapotent-hl-pairs/sims/degree10_pythagorean_search_agent106.cpp
 permissions:
   contents: read
 jobs:
