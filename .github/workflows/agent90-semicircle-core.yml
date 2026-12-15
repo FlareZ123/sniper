@@ -1,0 +1,35 @@
+name: Agent90 mixed-energy semicircle core
+on:
+  push:
+    branches:
+      - ci/agent90
+    paths:
+      - '.github/workflows/agent90-semicircle-core.yml'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/semicircle_core_agent90.py'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-thirteen/models13-source.tar.gz'
+permissions:
+  contents: read
+jobs:
+  core21:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay pinned rational core and new exact determinant certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$GITHUB_WORKSPACE"
+          archive="$root/problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-thirteen/models13-source.tar.gz"
+          test "$(git hash-object "$archive")" = d5197c60c8ec3eaac51ecca6be11be48e62085f7
+          work="$(mktemp -d)"
+          cd "$work"
+          tar xzf "$archive"
+          cd models
+          g++ -O3 -std=c++17 core9.cpp -o core9
+          g++ -O3 -std=c++17 classify.cpp -o classify
+          g++ -O3 -std=c++17 extend.cpp -o extend
+          ./core9 core9.txt
+          ./classify core9.txt model9.txt
+          for k in 9 10 11 12 13; do ./extend model"$k".txt "$k" model"$((k+1))".txt; done
+          python3 "$root/problems/ouyang-one-sided-restricted-sumsets/sims/semicircle_core_agent90.py" model14.txt
