@@ -63,3 +63,38 @@ Thus an incoming-clean q3 site necessarily has u>=4. This result uses the q3 res
 ## Status
 
 The analytic exclusions and equality obstruction are new author-level deductions from A35/A11/A58 and the actual-tag identity. They materially reduce the four-site small-residual frontier; B=0,1,2 masks are not yet all resolved. The exact parity-witness lemma of [A54](agent54-parity-witness.md) also applies to all of these remaining clique masks.
+
+
+## 4. Strengthening: light odd recipients are impossible in every remaining mask
+
+The companion x of a light odd saturated vertex v from Section 1 satisfies the much stronger bound
+
+    u_x >= 8 if t_x is even, and u_x >= 14 if t_x is odd.       (2)
+
+Indeed, x is residual at exactly C,D: the two actual tags at v have source x and origins C,D, while (1) excludes x from A,B. Write H={v,A,B,C,D} for the regular group at x containing v. Its good leaves are exactly v,A,B, with v a singleton. All other regular groups contain no deficient leaves; as before all cycles at x are full ten-cycles.
+
+Neither A nor B can be a singleton of L_x. Each has only v as a saturated residual leaf, hence has at least two of the other three sites in its own residual row. It can therefore be a good residual source at at most one other site (an incoming asymmetric incidence). This supplies at most one actual unmatched tag at x, not the two required for a singleton. Thus A,B lie on nonsingleton paths.
+
+Every nonsingleton path at saturated x has an ordinary transported red tag at its inward endpoint: A11/A36 give one per path, since duals need a deficient recipient and companions cannot originate from clique rows. The paired neighbor of this inward endpoint belongs to the group of the tag's origin. Every origin is a deficient site, and all four sites lie in H. Therefore each nonsingleton path uses a good leaf of H distinct from the singleton v. There are at most two nonsingleton paths, say k<=2.
+
+Let p=u_x/2. Every anomaly target at x is a good deficient site, hence lies in H, and an anomalous source cannot lie in the same regular group as its target. A nonsingleton path with h leaves in H retains all h after deleting its at most one anomalous source. The remaining alternating word has at most h+1 other leaves. Restoring the anomalous source adds at most one. Across the k nonsingleton paths, h sums to two (A,B). All other p-1-k paths are singletons outside H. The total number of path vertices outside H is therefore at most
+
+    2+2k+(p-1-k) = p+1+k <= p+3.                           (3)
+
+The visited groups outside H each supply all five of their leaves. There is at least one such group, since A,B lie on nonsingleton paths and cannot pair to another member of H. Let their number be m. The unvisited full groups pair off, so t_x has parity 1+m. If t_x is odd, m is even and positive, thus 5m>=10; (3) implies p>=7.
+
+If t_x is even and p<=3, then m is odd and positive and (3) implies m=1. Only two group labels occur on paths, so all paths alternate those labels and no anomaly is possible (two positions at distance two have the same label and must conflict). Without the anomaly allowance, the non-H visit bound improves to 2+k+(p-1-k)=p+1<=4, contrary to the five leaves of the one full visited group. This proves (2).
+
+Consequently if a light odd recipient exists, its forced companion costs at least six additional saturated tags relative to the baseline of four per odd saturated vertex. If x is even, the saving of two at v is offset by at least eight at x. If x is odd, its excess over four is at least ten, again offsetting the saving of two. In both cases
+
+    sum_{sat} u_v >= 4S+6   whenever a light odd recipient exists. (4)
+
+For B=2 the sites consume at least eight of the 22 tags, and S>=3, making (4) impossible. For B=0 the light recipient's two zero rows A,B cannot both have zero internal actual tags to v: at least one is a q4 row, and with no mutual source every q4 leaf receives an actual internal hit.
+
+For B=1 there are exactly 26 tags; (4), S>=3 and the eight site tags force equality, D=4, S=3 and u_i=2 at all four sites. Each of the three odd q4 one-path sites must have at least one zero incoming membership. To see the required zero condition, A35's four-clique word theorem excludes odd one-path profiles for a+b<=1, and its proof uses only that the other site residual rows are cliques (so applies here). If a+b>=3 and u_i=2, some incoming row must supply zero actual tags. If a+b=2 and there are no zeros, both tags are internal and no anomalous endpoint is possible. There is no mixed short cycle, which would require two other good sites. All 4-b residual leaves lie on the path. Odd t_i requires an even number of visited regular labels, hence exactly two (zero is impossible with 4-b>=2). The two parity strands each have one regular label and both sinks are regular, so no direction switch (RR edge) is possible. In uniform orientation, residual leaves are prefixes on the strands, and cannot occur on both because the first positions are adjacent. But if all 4-b residual leaves are in one strand, its length exceeds the other by at least 4-b-a=2: the regular capacities are 5-h_1 and 5-h_2 with h_1+h_2=a. Strand lengths differ by at most one. This contradiction proves the zero condition.
+
+Thus three distinct site zero memberships are needed. In a q4 row with b=0 no leaf can have zero actual internal tags. With b=1 the sole bad (mutual) leaf cannot have zero, since its three clique neighbors are all good sources and at least one hits it. At most one good leaf in any clique row can have zero actual internal tags, since a pair of good leaves must conflict. A q3 row with b=1 may additionally have one bad zero.
+
+If both zero rows A,B are q4, their mutual edge is the unique mutual pair; each uses its only allowed zero on v. The remaining q4 row has no zero, and the q3 row can supply at most one site zero. If one zero row is q3, call the other A (q4). Its zero at v forces A to be incident with the unique mutual pair. If the q3 row is the other endpoint, its good zero at v leaves at most the one bad site zero, and all other q4 rows have b=0. If the q3 row is not that endpoint, its sole good zero is used on v, and the other q4 endpoint supplies at most one site zero. In either case at most one site zero is possible, contradicting the three required.
+
+**Strengthened conclusion.** In every remaining B=0,1,2 mask of the (4,4,4,3) partition, every odd saturated recipient has actual u_v>=4; no restored-charge light exception survives. Every exposed saturated recipient has u_v>=2. For B=2, D=4, S=3 and the site tag total is at most ten, so at most one site has more than two tags. This improves the finite support and scalar ledger bounds without imposing a hidden-host cutoff.
