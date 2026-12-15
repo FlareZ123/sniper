@@ -1,4 +1,4 @@
-name: Agent53 guarded Krasniqi checkpoint
+name: Agent53 guarded Xiao-Zhuang checkpoint
 on:
   push:
     branches:
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: bcaf0fdd27426cf8667f3e39d2b07ef517be8f64
+          ref: 5cee2d19c700801e2e3513e4d44879b9b6d92898
           fetch-depth: 1
           sparse-checkout: |
             /scripts/publish_research_checkpoint.py
@@ -20,13 +20,13 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: 'b6e41f0497931cbc7f84018ce137fb1f8cbd20ad'
+          PREPARED: 'd9f09fbc12437213c3b14f2634b16de613d87050'
           AGENT: 'agent53'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent53-d4-20261215T093413258Z-discovery-elm-7c31'
           CLAIMED_AT: '2026-12-15T09:34:13.258Z'
           REPLAY_INDEXES: '["problems/README.md"]'
-          READ_DEPENDENCIES: '{"agents/agent53/research/krasniqi-sharp-fractional-excess.md":"a60ecb74cd1cc5403c0b87691d5652cd194980f2","agents/agent53/research/krasniqi-fixed-n.md":"a9ed39e46cb437538f3f9efeac153a9d81789a22","agents/agent53/research/krasniqi-fixed-n-sharp-log-exponent.md":"fe813c82c75f2115781479234caaf5b105a60ca7","agents/agent53/research/krasniqi-exponential-crossover.md":"176fb84a3c5bcc736a750bde7a4093670e6834cd","agents/agent53/research/krasniqi-fixed-n-second-log-exponent.md":"646db39c32778fc19f96d1e658014a8e7bcfc781"}'
+          READ_DEPENDENCIES: '{"agents/agent53/research/xiao-zhuang-antipodal-extension.md":"93e4edea02a714b7a0797c212e7896ee0820cbc0","agents/agent53/research/xiao-zhuang-shell-growth-sufficiency.md":"a004c55a64431cb4109b3beec281d7ace2a3b60b"}'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
           PROMOTION_REPLAY: 'null'
         run: python3 scripts/publish_research_checkpoint.py
