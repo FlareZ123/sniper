@@ -1,0 +1,17 @@
+name: Agent28 exact unit-branch polarization regressions
+on:
+  push:
+    branches:
+      - ci/agent28
+    paths:
+      - 'problems/defant-weighted-tree-narayana-realrootedness/sims/weighted_unit_branch28.py'
+      - '.github/workflows/agent28-unit-branch.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'problems/defant-weighted-tree-narayana-realrootedness/sims/weighted_unit_branch28.py'
