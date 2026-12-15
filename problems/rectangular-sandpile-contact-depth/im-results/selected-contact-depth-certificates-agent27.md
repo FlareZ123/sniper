@@ -87,4 +87,4 @@ The new script `sims/replay_canonical_depths.py` uses Lemma 4.13 directly: start
 | 101 | (X+31, X+70) | 750821550740 | 25 |
 | 39103 | (X+12100, X+27003) | 1657402869992044030837262560 | 33879 |
 
-The witness is the (p^3)-quotient (or its constant coordinate) modulo (p), so its nonzero value certifies divisibility by (p^3) but not (p^4). Thus this independent computation confirms exact depth three for every row in the paper's four-prime table. It remains finite evidence and does not address the conjectured infinitude or finiteness.
+The witness is the (p^3)-quotient (or its constant coordinate) modulo (p), so its nonzero value certifies divisibility by (p^3) but not (p^4). Thus this independent computation confirms exact depth three for every row in the paper's four-prime table. The companion Lean file `canonical_depths_agent27.lean` kernel-checks the same four finite modular computations (including the quadratic quotient); it treats Lemma 4.13 as the bridge from the iteration count to canonical lifts, rather than formalizing that lemma. It remains finite evidence and does not address the conjectured infinitude or finiteness.
