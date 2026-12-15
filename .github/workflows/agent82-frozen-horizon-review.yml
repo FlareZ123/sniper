@@ -1,0 +1,39 @@
+name: Agent 82 independent frozen-palette horizon replay
+
+on:
+  push:
+    branches:
+      - ci/agent82-review-20261215
+    paths:
+      - 'problems/online-abelian-thue-game/sims/Frozen80.lean'
+      - 'problems/online-abelian-thue-game/sims/Horizon80.lean'
+      - 'problems/online-abelian-thue-game/sims/Review82.lean'
+      - '.github/workflows/agent82-frozen-horizon-review.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  lean-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout exact tested commit
+        uses: actions/checkout@v4
+      - name: Install pinned Lean distribution
+        run: |
+          version=4.36.0-rc2
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$version-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile source formalization and independent regression
+        working-directory: problems/online-abelian-thue-game/sims
+        env:
+          LEAN_PATH: .
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Frozen80.olean Frozen80.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Horizon80.olean Horizon80.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true Review82.lean
