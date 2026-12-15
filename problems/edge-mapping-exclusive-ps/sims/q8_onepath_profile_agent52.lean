@@ -24,3 +24,14 @@ theorem q8_anomaly_budget
     (hlr : l + r <= 2 - a - b) :
     a + b + l + r <= 2 := by
   omega
+
+/-- The extra-label reverse-Q equality is justified by the exact site profile:
+non-sites are regular at every neighbor; a deficient site with y in its
+residual row is one of the already represented a+b bad labels. -/
+theorem q8_extra_reverse_eq
+    (d e q bad extra : Bool)
+    (hqE : q = true -> e = true)
+    (hregular : d = false -> e = true -> q = true)
+    (hprofile : d = true -> e = true -> q = false -> bad = true)
+    (hextra : extra = true -> bad = false) : q = e := by
+  cases e <;> cases q <;> simp_all
