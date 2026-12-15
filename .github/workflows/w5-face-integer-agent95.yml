@@ -1,0 +1,26 @@
+name: W5 exposed-face integer model (Agent 95)
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - problems/ouyang-unbounded-avoiding-set/sims/w5_face_integer_optimization_agent95.py
+      - .github/workflows/w5-face-integer-agent95.yml
+permissions:
+  contents: read
+jobs:
+  integer-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/ouyang-unbounded-avoiding-set/sims/w5_face_integer_optimization_agent95.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact integer optimization dependency
+        run: python -m pip install scipy==1.17.0
+      - name: Reproduce exposed-face model
+        run: python problems/ouyang-unbounded-avoiding-set/sims/w5_face_integer_optimization_agent95.py
