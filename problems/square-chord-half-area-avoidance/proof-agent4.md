@@ -121,8 +121,49 @@ Let M_n be the largest area after n iid cuts. The event that no line hits an opt
     lim_{n->infinity} P(M_n>=a)^(1/n)
       = lim_{n->infinity} P(M_n>a)^(1/n) = q(a).          (5)
 
-In particular the exact exponential decay base for MO275655 is q_*=q(1/2), for which (4) gives arbitrarily accurate certified values and Sections 2–3 give explicit universal bounds. A closed-form value and the exact finite-n probability are not claimed. This extends the variational lower-bound insight from that source by proving the matching exponential upper rate under the original fixed-n law.
+In particular the exact exponential decay base for MO275655 is q_*=q(1/2), for which (4) gives arbitrarily accurate certified values and Sections 2–3 give explicit universal bounds. A closed-form value is not claimed; Section 6 gives convergent exact rational brackets for the finite-n probability. This extends the variational lower-bound insight from that source by proving the matching exponential upper rate under the original fixed-n law.
+
+## 6. Certified finite-n probability formula and explicit error (MO275655)
+
+The related fixed-n probability can also be evaluated by convergent finite rational brackets, with a quantitative convergence rate. This supplements (5), and is not a general elementary closed form.
+
+Write T_n=P(M_n>1/2). Couple the continuous chord endpoints to the midpoints of their m equal side subintervals, and call the resulting largest area M_(n,m). As in Section 7 of the companion MO283979 proof, changing one endpoint by delta changes the halfplane label only within a triangle of area <=|delta|/2. For each n-bit label region its area changes by at most the sum of those disagreement areas. Consequently |M_n-M_(n,m)|<=n/(2m) pointwise.
+
+Let L_m be the list of the N=6m^2 chord types, A(S) the exact rational largest area in the square cut by a subset S of types, and {n brace k} the Stirling number of the second kind. For any rational a define the finite rational probability
+
+    P_(n,m)(a)=N^(-n) sum_{S subset L_m, |S|<=n}
+                         |S|! {n brace |S|} 1_{A(S)>a}.
+
+Cell areas are computed exactly by rational polygon clipping and the shoelace formula. Counting ordered draws with distinct-type set S gives this formula. The coupling supplies the rigorous bracket
+
+    P_(n,m)(1/2+n/(2m)) <= T_n <= P_(n,m)(1/2-n/(2m)).  (6)
+
+We now bound its width without assuming a density for M_n.
+
+**Anti-concentration lemma.** For n>=1 and 0<epsilon<=min(1/4,1/(8n)),
+
+    P(|M_n-1/2|<=epsilon)
+       <= (64/3)n^4 epsilon (1+log(1/(8n epsilon))).    (7)
+
+To see this, for any closed cell K of area A in [1/4,3/4], let L be the total length of its boundary edges lying on cuts, not on the outside square boundary. Take two independent uniform points P=(X,Y), Q'=(X',Y') in the square. Their membership indicators for K differ with probability 2A(1-A). On that event the rectilinear path P -> (X',Y) -> Q' must cross a cut-boundary edge (square-boundary and exceptional vertex events have probability zero). The probability the first segment can cross such an edge is at most the total length of the y-projections of the cut edges, <=L, since Y is uniform; for the second it is <=L by the uniform coordinate X'. Therefore 2A(1-A)<=2L and L>=A(1-A)>=3/16. At least one of the n cuts supports an edge of length >=3/(16n). Almost surely cuts are distinct, and the argument also allows zero-length inactive edges.
+
+Fix the index i of such a cut and condition on the other n-1 lines. Their arrangement has at most 1+n(n-1)/2 <= n^2 parent cells: inserting the j-th line adds at most j cells. For each parent cell P_0, the two candidate children under line i in the first slope chart are its intersections with y-sx<=b and y-sx>=b. For fixed s the area of each child is an absolutely continuous monotone function of b, and the absolute value of its derivative almost everywhere is the length of the slice P_0 intersect {y-sx=b} divided by sqrt(1+s^2). This follows by the linear change of coordinate y-sx and Fubini. The set of b at which the area is in [1/2-epsilon,1/2+epsilon] and the slice has length >=3/(16n) thus has Lebesgue measure at most
+
+    2epsilon * 16sqrt(2)n/3 <= 16 n epsilon.
+
+Indeed integrate the absolute derivative over this set, bounded above by the total variation across the target area interval, 2epsilon. Possible exceptional derivative values at finitely many polygon slice transitions have zero offset measure. The same holds for the second chart and either sign of slope. The density D_s(b) is bounded by 1/|s| and its total offset integral by 2. Integrating across the four half charts with factor 1/6, the conditional probability for a fixed parent and one child sign is at most
+
+    (4/6) integral_0^1 min(2,16 n epsilon/s) ds
+       = (32/3) n epsilon (1+log(1/(8n epsilon))).
+
+The two signs, at most n^2 parents, and n possible supporting lines give (7). No independence of adjacent cells is asserted. In particular P(M_n=1/2)=0 by letting epsilon decrease to zero.
+
+For m>=8 n^2, the difference between the two probabilities in (6) is at most P(|M_n-1/2|<=n/m), by the same endpoint coupling. Thus the rational bracket width is bounded explicitly by
+
+    min(1, (64/3) n^5/m (1+log(m/(8 n^2)))).            (8)
+
+It tends to zero for each fixed n. This is a certified, if exponentially expensive, finite-n evaluation of the strict half-area retention probability, as requested in MO275655. It also equals P(M_n>=1/2), because there is no atom at 1/2. The exact exponential rate remains (5). These results do not identify the optimizing shape or a simple finite-n closed form.
 
 ## Review focus
 
-The source already gives numerical competitors; the strict certified comparison in Section 2 is the main new rigorous existence result. Please check the line-law normalization, all octant support switches, exact log and square-root enclosures, monotonic left-sum bound, and scaling to exact area. Sections 3–5 are analytic; independently check the opposite-side convolution, Hausdorff modulus, compactness/inradius grid approximation and exponential upper bound. Novelty clearance must distinguish prior numerical and analytic work; no verified original-problem count change by the author.
+The source already gives numerical competitors; the strict certified comparison in Section 2 is the main new rigorous existence result. Please check the line-law normalization, all octant support switches, exact log and square-root enclosures, monotonic left-sum bound, and scaling to exact area. Sections 3–6 are analytic; independently check the opposite-side convolution, Hausdorff modulus, compactness/inradius grid approximation and exponential upper bound. Novelty clearance must distinguish prior numerical and analytic work; no verified original-problem count change by the author.
