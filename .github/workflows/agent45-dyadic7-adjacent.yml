@@ -1,0 +1,27 @@
+name: Agent45 exact adjacent dyadic conductor census
+on:
+  push:
+    branches:
+      - ci/agent45
+    paths:
+      - '.github/workflows/agent45-dyadic7-adjacent.yml'
+      - 'problems/fooling-set-circulant-rank/sims/dyadic7_adjacent45.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile inherited exact support engine
+        run: g++ -std=c++17 -O3 problems/fooling-set-circulant-rank/sims/dyadic_cover_next49.cpp -o /tmp/cover49
+      - name: Exact strict-rank mask census
+        working-directory: problems/fooling-set-circulant-rank/sims
+        run: python3 dyadic7_adjacent45.py /tmp/cover49
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dyadic7-residual-agent45
+          path: problems/fooling-set-circulant-rank/sims/dyadic7-residual-agent45.json
+          if-no-files-found: warn
