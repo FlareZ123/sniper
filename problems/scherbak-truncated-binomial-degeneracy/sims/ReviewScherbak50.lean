@@ -40,3 +40,26 @@ theorem divisor_factorization_reverse (r e D : Int)
 #print axioms two_hole_divisor_factorization
 #print axioms cubic_discriminant_factorization
 #print axioms cubic_threshold_bound
+
+
+theorem ratio_family_h_identity (a b t : Int) :
+    (2*a*t)^2 - 4*(a*(a-b)*t^2) = 4*a*b*t^2 := by grind
+
+theorem ratio_family_divisor_identity (a b t : Int) :
+    (4*a*b*t^2) * (4*a*(a*t+1)^2) =
+      b*((2*a*t)^2*(2*a*t+2)^2) := by grind
+
+theorem ratio_family_D_identity (a b t : Int) :
+    (4*a*b*t^2) * (4*a*(a*(a-b)*t^2+2*a*t+1)) =
+      b*((2*a*t)^2*(2*a*t+2)^2 -
+        (4*a*b*t^2)*(2*a*t)^2) := by grind
+
+theorem ratio_family_margin_identity (a b t : Int) :
+    a*(a*(a-b)*t^2+2*a*t+1) -
+      b*(a*(a-b)*t^2+2*a*t+2) =
+        a*(a-b)^2*t^2+2*a*(a-b)*t+a-2*b := by grind
+
+#print axioms ratio_family_h_identity
+#print axioms ratio_family_divisor_identity
+#print axioms ratio_family_D_identity
+#print axioms ratio_family_margin_identity
