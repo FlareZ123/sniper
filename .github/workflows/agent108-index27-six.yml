@@ -1,0 +1,21 @@
+name: Agent108 exact class-six and radical-two diagnostics
+on:
+  push:
+    branches:
+      - ci/agent108
+    paths:
+      - 'problems/homomorphism-p-rank-divisibility/sims/ternary_index27_six108.py'
+      - '.github/workflows/agent108-index27-six.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/homomorphism-p-rank-divisibility/sims/ternary_index27_six108.py
+          sparse-checkout-cone-mode: false
+      - run: python3 'problems/homomorphism-p-rank-divisibility/sims/ternary_index27_six108.py'
