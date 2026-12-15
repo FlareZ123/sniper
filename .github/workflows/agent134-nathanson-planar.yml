@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/agent134-nathanson-planar.yml'
       - 'problems/nathanson-mstd-affine-infinitude/sims/MSTDAffine134.lean.gz.b64'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/MSTDLayerExtension134.lean.gz.b64'
 permissions:
   contents: read
 jobs:
@@ -34,4 +35,8 @@ jobs:
           base64 -d problems/nathanson-mstd-affine-infinitude/sims/MSTDAffine134.lean.gz.b64 | gzip -d > "$RUNNER_TEMP/MSTDAffine134.lean"
           printf '%s  %s\n' '2313424e930c4e05694f5eb0542998a460d77b337c4f0eecbf6be91ad1d1bc70' "$RUNNER_TEMP/MSTDAffine134.lean" | sha256sum --check
           lean --version
-          lean --trust=0 --error=hasSorry -DwarningAsError=true "$RUNNER_TEMP/MSTDAffine134.lean"
+          base64 -d problems/nathanson-mstd-affine-infinitude/sims/MSTDLayerExtension134.lean.gz.b64 | gzip -d > "$RUNNER_TEMP/MSTDLayerExtension134.lean"
+          printf '%s  %s\n' 'acbe14ac6eca584a0fd069943c18da58ba45d688e0706f053745d521f5a0cd3d' "$RUNNER_TEMP/MSTDLayerExtension134.lean" | sha256sum --check
+          cd "$RUNNER_TEMP"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o MSTDAffine134.olean MSTDAffine134.lean
+          LEAN_PATH="$RUNNER_TEMP" lean --trust=0 --error=hasSorry -DwarningAsError=true MSTDLayerExtension134.lean
