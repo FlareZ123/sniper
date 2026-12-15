@@ -1,0 +1,37 @@
+name: Agent 113 C6 exact profile and matching certificates
+on:
+  push:
+    branches:
+      - ci/agent113
+    paths:
+      - 'problems/c6-saturation/sims/degree4_agent113.py'
+      - 'problems/c6-saturation/sims/DegreeFourScalar113.lean'
+      - 'problems/c6-saturation/sims/FourChainMatching113.lean'
+      - '.github/workflows/agent113-c6-cutoff.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/c6-saturation
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Replay exact profile certificates and kernel-check scalar arithmetic
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          cd problems/c6-saturation/sims
+          git hash-object degree4_agent113.py DegreeFourScalar113.lean FourChainMatching113.lean
+          lean --version
+          python3 degree4_agent113.py --lean /tmp/DegreeFourProfiles113.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true DegreeFourScalar113.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true FourChainMatching113.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true /tmp/DegreeFourProfiles113.lean > /tmp/degree4-axioms.txt
+          tail -10 /tmp/degree4-axioms.txt
+          if grep -Ei 'sorryAx|ofReduceBool|trustCompiler' /tmp/degree4-axioms.txt; then exit 1; fi
+          echo "All generated profile batches kernel checked"
