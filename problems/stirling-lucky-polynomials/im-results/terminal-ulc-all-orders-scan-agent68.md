@@ -39,7 +39,7 @@ For an irreducible H, write A=H without its final maximum and define the weighte
 
 A tempting stronger compatibility shortcut is false. The coefficient ratio c_j/a_j (where a_j=[z^j]B_A and c_j=[z^j]C_H) need not be nonincreasing. Already at n=8, H=(1,1,1,2,2,4,4,4) gives
 A=(1,36,156,212,77,6), C_H=(20,355,1002,885,274,24);
-the last ratio rises from 274/77 to 24/6. Thus a proof cannot rely on global monotonicity of C_H/A. The exact diagnostic is included in the scan script.
+the last ratio rises from 274/77 to 24/6. Thus a proof cannot rely on global monotonicity of C_H/A. The exact parent-mixture diagnostic is reproducible with sims/terminal_parent_mixture_scan_agent68.py.
 
 ## Sharp observed irreducible margin
 
