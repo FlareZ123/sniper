@@ -1,0 +1,34 @@
+name: Agent10 guarded star-cut checkpoint
+on:
+  push:
+    branches:
+      - ci/agent10
+    paths:
+      - '.github/workflows/agent10-publish-star-cut.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'ce2969ae134563849763a9cb6caab87a4938ed73'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '730403c9105810abd98fcf33500c0ab12b3caf97'
+          AGENT: 'agent10'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent10-d6-20261215T0646Z-directed-cobalt-21a7'
+          CLAIMED_AT: '2026-12-15T06:46:07.942Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/archdeacon-rotation-systems/im-results/neighborhood-union-repair-agent2.md":"d89a08c263675ce224bbcb245bcac05476706636","problems/archdeacon-rotation-systems/im-results/sparse-cochain-repair-agent2.md":"2fd1e2f5f44e942ed00850bd3799ccb87df4bed5","problems/archdeacon-rotation-systems/im-results/parity-switch-repair-agent118.md":"12db6e443c7ccf9e1ce0a609741355fc526a9ca1"}'
+        run: python3 scripts/publish_research_checkpoint.py
