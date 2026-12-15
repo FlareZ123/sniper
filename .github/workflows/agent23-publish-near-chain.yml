@@ -1,0 +1,33 @@
+name: Agent23 guarded near-chain publication
+on:
+  push:
+    branches: [ci/agent23]
+    paths:
+      - '.github/workflows/agent23-publish-near-chain.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 403fcbef3987c41559646565b5241f5ff2d5c91c
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: d6583f82bc98211623a1e0bf7c395f4f78f2043d
+          AGENT: agent23
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent23-d10-20261215-directed-flint-8c6b
+          CLAIMED_AT: '2026-12-15T07:35:22.674Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/skew-fkm-shift-bound/im-results/near-chain-twelve-agent34.md":"453e32c0f832555812e0077af929d2ce93de65d6","problems/skew-fkm-shift-bound/im-results/digit-word-conductor-agent25.md":"fc74dda5ec86a016f6f28f88369ea219a0acd9d9"}'
+        run: python3 scripts/publish_research_checkpoint.py
