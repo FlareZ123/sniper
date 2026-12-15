@@ -284,6 +284,35 @@ def check_endpoint_coefficient_ratio():
         134110432146385883894154387061581584005507359601325475358460636014500)
     print("endpoint coefficient-ratio cone: cap146 violates exactly k=547..579; exact k=579 margin and boundary r=1,2 failures verified; cap147 passes all k")
 
+def endpoint_basis_coefficients_from_transform(coeffs, C):
+    """Recover alpha_j in Omega=sum alpha_j*t^(N-j)*(t+C)^j exactly."""
+    from math import comb
+    N = len(coeffs) - 1
+    assert C > 0
+    # B(z)=(-1)^N sum_j alpha_j*(C+1+C*z)^(N-j).
+    # Substitute z=(x-(C+1))/C; the coefficient of x^ell is alpha_(N-ell).
+    transformed = []
+    for ell in range(N + 1):
+        value = sum(((-1)**N * coeffs[k] * comb(k, ell) *
+                     (-(C + 1))**(k - ell) / C**k
+                     for k in range(ell, N + 1)), Q(0))
+        transformed.append(value)
+    return [transformed[N - j] for j in range(N + 1)]
+
+
+def check_endpoint_basis_nonnegativity():
+    d, m, N = 9, 145, 580
+    for C in (146, 147):
+        transformed = endpoint_transform_of_determinant(d, m, C)
+        alpha = endpoint_basis_coefficients_from_transform(transformed, C)
+        negative = [j for j, value in enumerate(alpha) if value < 0]
+        zero = [j for j, value in enumerate(alpha) if value == 0]
+        print(f"endpoint-basis cone test at C={C}: {len(negative)} negative coefficients, "
+              f"{len(zero)} zero coefficients; negative indices={negative[:20]}")
+        # Any negative alpha_j is a rigorous shift-word-cone separator because
+        # each factor t+s=(1-s/C)t+(s/C)(t+C) has nonnegative coefficients.
+
+
 def check_derivative_cone():
     d, m, N = 9, 145, 580
     u = Q(21, 20)
@@ -311,4 +340,5 @@ if __name__ == "__main__":
     check_endpoint_trace_formula()
     check_trace_finite_bridges()
     check_endpoint_coefficient_ratio()
+    check_endpoint_basis_nonnegativity()
     check_derivative_cone()
