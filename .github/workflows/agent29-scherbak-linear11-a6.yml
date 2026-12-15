@@ -1,0 +1,54 @@
+name: Agent29 stronger cutoff and a6 deformation certificate
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - '.github/workflows/agent29-scherbak-linear11-a6.yml'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_linear11_agent29.py'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/scherbak_deformation29.cpp'
+      - 'problems/scherbak-truncated-binomial-degeneracy/im-results/rank-three-linear11-agent29.md'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lo: 7
+            hi: 20
+          - lo: 21
+            hi: 34
+          - lo: 35
+            hi: 48
+          - lo: 49
+            hi: 61
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/scherbak-truncated-binomial-degeneracy/sims/check_linear11_agent29.py
+            problems/scherbak-truncated-binomial-degeneracy/sims/scherbak_deformation29.cpp
+      - name: Exact rational coefficient diagnostics
+        run: python 'problems/scherbak-truncated-binomial-degeneracy/sims/check_linear11_agent29.py'
+      - name: Compile independent divided-difference verifier
+        run: g++ -std=c++17 -O3 -Wall -Wextra -Werror 'problems/scherbak-truncated-binomial-degeneracy/sims/scherbak_deformation29.cpp' -o "$RUNNER_TEMP/deformation"
+      - name: Cover every ambient residue for all a6 index pairs
+        shell: bash
+        run: |
+          set -euxo pipefail
+          "$RUNNER_TEMP/deformation" 6 ${{ matrix.lo }} ${{ matrix.hi }} 5 2000 1 > "$RUNNER_TEMP/witnesses.csv"
+          python - "$RUNNER_TEMP/witnesses.csv" ${{ matrix.lo }} ${{ matrix.hi }} <<'PY'
+          import csv,sys,math
+          rows=[tuple(map(int,r)) for r in csv.reader(open(sys.argv[1]))]
+          lo,hi=map(int,sys.argv[2:])
+          expect=[(6,b,c) for b in range(lo,hi+1) for c in range(b+1,5*(b+5))]
+          assert [r[:3] for r in rows]==expect
+          assert all(p>c and all(p%q for q in range(2,math.isqrt(p)+1)) for a,b,c,p in rows)
+          print("PASS exact index coverage",len(rows),"max prime",max(p for a,b,c,p in rows))
+          PY
+          sha256sum "$RUNNER_TEMP/witnesses.csv"
