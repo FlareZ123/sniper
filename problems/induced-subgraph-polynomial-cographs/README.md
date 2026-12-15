@@ -106,7 +106,7 @@ The C++ census is in `sims/check_cographs.cpp`; the Python implementation remain
 
 ## Reduction to cographs with no isolated or universal vertices
 
-This is a useful structural reduction for future proof attempts. The source's Theorem 6.4 gives that P_G determines the degree sequence, so the number of isolated vertices and the number of universal vertices are both known from P_G.
+This is a useful structural reduction for future proof attempts. The degree sequence is directly recoverable from P_G: if n=|V(G)| and m=e(G), then the top u-degree slice is u^n v^m, while the coefficient of u^{n-1} is \(\sum_{x\in V(G)}v^{m-d(x)}\), since each (n-1)-vertex subset is V(G)\\{x}. Thus P_G determines the degree multiset, including the numbers of isolates and universal vertices.
 
 If G has s isolated vertices, then
 \[
