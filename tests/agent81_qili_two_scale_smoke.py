@@ -95,4 +95,33 @@ for exponent in (4,5,6):
         f"lambda*error={mp.nstr(scaled_error,18)}"
     )
 
-print("third-term two-scale asymptotic smoke test: PASS")
+
+def J(x):
+    return mp.loggamma(x)*(2*x-1)-x*(x-1)*mp.digamma(x)
+
+a=mp.findroot(J,(mp.mpf("3.5"),mp.mpf("5.5")))
+Jprime=mp.diff(J,a)
+assert Jprime>0
+lower_coefficient=(2*a+1)*a*(a-1)*mp.loggamma(a)/(2*Jprime)
+
+def actual_lower_critical_point(tau):
+    def equation(x):
+        h=x*(x-1)
+        y=h/(x+tau)
+        q=x*mp.digamma(x)/mp.loggamma(x)
+        e=(2*x-1-y)/((x-1)*chi(y))
+        return q-e
+    delta=lower_coefficient/tau
+    return mp.findroot(equation,(a+delta/2,a+3*delta/2))
+
+for exponent in (4,5,6):
+    tau=mp.mpf(10)**exponent
+    x_lower=actual_lower_critical_point(tau)
+    scaled_lower=tau*(x_lower-a)
+    assert abs(scaled_lower-lower_coefficient)<mp.mpf("0.1"), (exponent,scaled_lower,lower_coefficient)
+    print(
+        f"tau=1e{exponent}: lower coefficient={mp.nstr(lower_coefficient,18)} "
+        f"tau*(x_minus-a)={mp.nstr(scaled_lower,18)}"
+    )
+
+print("upper and lower critical-branch asymptotic smoke tests: PASS")
