@@ -58,5 +58,6 @@ theorem e3_small_y_seed_bound
 /-- With no special-bearing positive connector, S_exp=0 by definition,
     and A36's badness inequality gives Q<=21. -/
 theorem e3_no_special_bearing_q_bound
-    (Q : Nat) (hQ : Q <= 21 + 0) : Q <= 21 := by
+    (Q Sexp : Nat) (hS : Sexp = 0) (hQ : Q <= 21 + Sexp) :
+    Q <= 21 := by
   omega
