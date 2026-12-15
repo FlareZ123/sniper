@@ -1,0 +1,35 @@
+name: Agent11 Mouaden endpoint algebra and universal coefficient positivity
+on:
+  push:
+    branches: [ci/agent11]
+    paths:
+      - '.github/workflows/agent11-mouaden-endpoint.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'agents/agent11/research/MouadenEndpoint11.lean'
+      - 'agents/agent11/research/ExpPolyPos11.lean'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            agents/agent11/research
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Verify exact sources and replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd agents/agent11/research
+          test "$(git hash-object MouadenEndpoint11.lean)" = b54b217275d6a775f1e29760f3ed2986fe2d7c81
+          test "$(git hash-object ExpPolyPos11.lean)" = d7f066a0d42634f898dc327fe6ab4256b97beb70
+          for m in MouadenEndpoint11 ExpPolyPos11; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$m.olean" "$m.lean" | tee "$m.log"
+            if grep -E "sorryAx|ofReduceBool|native_decide|Lean.ofReduceBool" "$m.log"; then exit 1; fi
+            LEAN_PATH="$PWD" leanchecker --verbose "$m"
+          done
