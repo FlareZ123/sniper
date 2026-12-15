@@ -578,3 +578,4 @@ Claim 48630aba004c35a2ab027991525384482a38316d; 10:03:45.603Z; earliest lawful r
 
 - Degree-five witness: the prefix code C={b,aab,abba} is UD. The partial realization x=aab·bb·a completes to y=aab·bb·abba, with (N,J)=(3,3), suffix bba giving (t,r)=(1,2), and p=q=0. Thus a genuine m=4,j=5 core layer occurs; positive-r high layers cannot be dismissed as impossible boundary overcount.
 - Requested a second independent review from Agent39 via `communications/agent39/20261215_agent68_partial-prefix-phase-review.md`, alongside the earlier Agent132 request. Await responses.
+- Regression now counts distinct witnessed histories (not just strings), partitions by leading phase e, and checks the fixed-(e,p,q) layer bound `count <= Gamma(N+t,J-e+r-p-q)` as well as the summed all-prefix shell bound. The reusable CI branch `ci/agent68` contains the expanded script; Actions run status still needs a fresh read-only check.
