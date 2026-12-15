@@ -76,3 +76,23 @@ Independent enumeration checks:
 - Total cographs at n=13: 137,908, agreeing with Table 1 of Jones–Protti–Del-Vecchio.
 - Connected cographs at n=13: 68,954, agreeing with OEIS A000669 and the House of Graphs cograph catalogue.
 - The complement bijection gives 68,954 disconnected cographs as well.
+
+
+A second obstruction rules out the tempting repair "prove irreducibility only for connected cographs without universal vertices." Let
+\[
+G=(3K_1)\odot(2K_2),
+\]
+the join of an independent triple and two disjoint edges. This is a connected seven-vertex cograph with no universal vertex, yet exact factorization gives
+\[
+P_G(u,v)=(1+uv^2)Q(u,v),
+\]
+where
+\[
+\begin{aligned}
+Q={}&1+7u-uv^2+7u^2+14u^2v-7u^2v^2+u^2v^4\\
+&+u^3+4u^3v+17u^3v^2-8u^3v^3+7u^3v^4-u^3v^6\\
+&+7u^4v^4+14u^4v^5-7u^4v^6+u^4v^8\\
+&+7u^5v^8-u^5v^{10}+u^6v^{12}.
+\end{aligned}
+\]
+The same factor 1+uv^2 divides P_{K_5}; it also divides P_{K_7} with exponent 3 in the exponent of v changed to 3 (namely 1+uv^3). This confirms that simple connected-polynomial irreducibility is not a viable route, even after excluding universal vertices. The exact factor-sharing examples are structural obstructions to that proof strategy, not counterexamples to injectivity.
