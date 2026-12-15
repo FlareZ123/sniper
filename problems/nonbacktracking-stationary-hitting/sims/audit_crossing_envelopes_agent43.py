@@ -46,7 +46,7 @@ def trial(rng,K,k):
     cross=bipartite([b0]+ba,bb,rng)
     if cross is None:return None
     A=ea+[(i,ma) for i,f in enumerate(flags) if f]
-    B=[(ma+1+u,ma+1+v) for u,v in eb]
+    Bglobal=[(ma+1+u,ma+1+v) for u,v in eb]
     X=[(ma if u==ma else u,ma+1+v) for u,v in cross]
     edges=A+B+X;n=ma+1+mb;root=ma
     if not connected(n,edges):return None
@@ -57,7 +57,7 @@ def trial(rng,K,k):
     G=[[F(0)]*n for _ in range(n)]
     for u in vs:
         for v in vs:G[u][v]=G0[ix[u]][ix[v]]
-    GA=lap_inv(ma+1,A,root);GB=lap_inv(mb,B,0)
+    GA=lap_inv(ma+1,A,root);GB=lap_inv(mb,eb,0)
     bA=ba+[b0]
     def local_energy(G,b,port):
         xi=[F(i==port)-F(x,K) for i,x in enumerate(b)]
