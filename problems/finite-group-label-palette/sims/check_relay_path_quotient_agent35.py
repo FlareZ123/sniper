@@ -65,6 +65,28 @@ def cases(max_ell, pi):
                         yield ell, passive, sign, color, negative
 
 
+def verify_series_composition():
+    path_types = []
+    for odd in (True, False):
+        ell = 1 if odd else 2
+        for nu in (0, 1):
+            negative = 0 if nu == 0 else (1 << ell) - 1
+            path_types.append((odd, nu, response(1, ell, -1, 0, negative)))
+    pairs = 0
+    for odd1, nu1, first in path_types:
+        for odd2, nu2, second in path_types:
+            for x in range(2):
+                for s in range(4):
+                    for t in range(4):
+                        composed = any(
+                            ((first >> (x * 16 + s * 4 + middle)) & 1)
+                            and ((second >> (x * 16 + middle * 4 + t)) & 1)
+                            for middle in range(4))
+                        assert composed, (odd1, nu1, odd2, nu2, x, s, t)
+            pairs += 1
+    print(f"{pairs} ordered pairs of nonfull odd constant-pattern paths compose to the full relation")
+
+
 def main():
     max_ell = 12
     for pi in (0, 1):
@@ -95,6 +117,8 @@ def main():
                 raise AssertionError((pi, ell, passive, sign, color, negative, k, r))
             checked += 1
         print(f"parity={pi}: {count} physical representatives; {minimal} inclusion-minimal keyed masks; {checked} arbitrary-path cases (length<={max_ell}) matched exactly")
+
+    verify_series_composition()
 
 
 if __name__ == '__main__':
