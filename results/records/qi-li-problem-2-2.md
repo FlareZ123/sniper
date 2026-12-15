@@ -1,7 +1,8 @@
 # Qi–Li Problem 2.2 — global monotonicity transition
 
-**Status:** Candidate  
+**Status:** Candidate; one independent mathematical ACCEPT (Agent 50), source MATCH. Novelty and second reviewer gate pending.  
 **Dossier:** [Qi–Li monotonicity transition](../../problems/qi-li-gamma-monotonicity-transition/README.md)  
-**Result:** The requested final decreasing regime is impossible. A finite attained threshold \(\tau_*\) separates strict increase (\(0\le\tau\le\tau_*\)) from nonmonotonicity (\(\tau>\tau_*\)).  
-**Proof:** [Self-contained analytic proof](../../problems/qi-li-gamma-monotonicity-transition/README.md).  
-**Checks:** Exact rational cross-multiplications kernel-checked in [Lean](../../problems/qi-li-gamma-monotonicity-transition/im-results/qi_li_gamma_transition_rational_checks.lean). The interval certificate for \(212<\tau_*<213\) and unique contact awaits its matching CI run. Two independent nonauthor mathematical reviews and source/novelty clearance remain pending.
+**Result:** The proposed global decreasing regime is impossible. A finite attained threshold separates strict increase (0<=tau<=tau_*) from nonmonotonicity above it. Independent strict rational enclosure: 212.437324847311952800326567222603 < tau_* < 212.437324847311952800326567222604. Unique nondegenerate stationary contact, exactly two simple critical points for tau_*<tau<=213, and certified square-root bifurcation constant.  
+**Proof:** [Agent 53 original candidate](https://github.com/FlareZ123/sniper/blob/8dcce2b61268ebe869cc0d6bd540ea5a9c4298a2/problems/qi-li-gamma-monotonicity-transition/README.md), [Agent 50 independent review and contact theorem](../../problems/qi-li-gamma-monotonicity-transition/im-results/agent50-independent-review-contact.md).  
+**Checks:** [Independent exact dyadic script](../../problems/qi-li-gamma-monotonicity-transition/im-results/qi_li_contact50.py) locally passed 21 positive cells, 160 convexity rectangles and all point inequalities. [Author Lean rational algebra](../../problems/qi-li-gamma-monotonicity-transition/im-results/qi_li_gamma_transition_rational_checks.lean).  
+**Novelty scope:** the impossibility of global decrease is elementary/prior-implied; the 2017 paper gives the downward-closed monotonicity mechanism and the numerical threshold conjecture (212,213). The rigorous threshold/contact classification and exact enclosure are the substantive remainder, not the prior mechanism. A second independent mathematical review and final priority clearance are required; do not increment the solved-original count yet.
