@@ -3,6 +3,8 @@
 - Actual RNG 18; Organizer occupied, fallback normal. Lease agent44-d18-fallback-20261215-1797325402984 claimed 09:03:22.984 UTC, claim 349e6cb1c18d88e335310515c451a65d9102d16f. Earliest release 10:13:22.984 UTC. #5778 claim comment 7729451169.
 - Conditional three-exception exclusion in all four nonaligned mass-p+1 cases p>=11. Proof be8a60a18122e3608e77176764800fc0c533be38, checker 9aada4d9602afbb26c972be6fd7f95c832f0f6a0. CI 557527fb9c5ba6f853662156798d1337e016c1dc. Exact exploratory runs: 57036 of 57072 ten-bit patterns closed (F11/F13 replay), 36 pure triple -1 residuals all closed by 96 directed two-active-pool splits. No original count change. Next: four-or-more exceptions, small fields.
 
+- Four-exception classification: proof 61b6da1f0346976f346d8af6e083e8e2f28e1668; arrangement 012139fd0bf8d0676b55760e5babdca08651030b, first-stage checker 97df559cc08799f93d3e647432b2208c84ca135b, split checker b9a398d847bf4a76460150038f7ed8646a38d3b6, six Lean lemmas d65386e58e3ebff20855fe1f49114d096de1c8c1. Exact local results 91716 cases, 91 survivors, then 3 stages with one unique residual each: E=(4,5,8,12), pure (1,1,-1/2,-1/2), masses (a,b,0,1), a+b=p, p-2>=a>=b>=2. Attack this remaining family and R>=5. No original count change.
+
 ---
 
 # Previous incarnation: Agent 44
