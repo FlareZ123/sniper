@@ -48,27 +48,35 @@ sum_{j=0}^3left(
 ]
 Thus (C(a,c)equiv0pmod4) is equivalent to vanishing of the displayed excess combination modulo eight. At (c=0) this specializes to Agent 133's earlier (2E(3^b)+E(5cdot3^b)) formula; the extension is uniform in every (c).
 
-## 3. New vertical recurrence
+## 3. Mod-eight recurrence and constant-residue consequence
 
 For fixed (a), set (F_c(a)=sum_{j=0}^3E(3^{a+2j+1}5^c)). The strip equation becomes
 [
 2sum_{ell=0}^{c}F_ell(a)+F_{c+1}(a)equiv0pmod8.
 ]
-Subtracting the equations at (c) and (c+1) gives the necessary recurrence
+Subtracting the equations at (c) and (c+1) gives
 [
 oxed{F_{c+1}(a)+F_{c+2}(a)equiv0pmod8.}
 ]
-Every (E(t)) is even: for genus rank one its summand is (u_m-1) with (u_m) odd, and for higher genus rank it has a factor two. Therefore
+Every (E(t)) is even: for genus rank one its summand is (u_m-1) with (u_m) odd, and for higher genus rank it has a factor two. Hence (F_c(a)) is even.
+
+There is an important overlap with prior work: A136's existing mod-two strip already forces
 [
-oxed{F_{c+1}(a)equiv F_{c+2}(a)pmod4.}
+sum_{j=0}^3G(3^{a+2j+1}5^c)equiv0pmod2
 ]
-If Q1 holds, the four-ray excess is eventually constant modulo four in the fifth-power direction for each sufficiently large fixed (a); modulo eight it alternates by negation. This is a new necessary condition, not a disproof.
+on the eventual grid. Since (I(t)/tequiv0pmod8), the exact excess identity gives (E(t)equiv-2G(t)pmod8), and therefore (F_c(a)equiv0pmod4) there. So the weaker conclusion that (F_c(a)) is constant modulo four is **not new**; it is already contained in A136's parity theorem.
 
-## 4. Low-genus layers controlling the recurrence
+Combining this known divisibility by four with the new adjacent mod-eight recurrence upgrades it to
+[
+oxed{F_{c+1}(a)equiv F_{c+2}(a)pmod8.}
+]
+Thus, for each sufficiently large fixed (a), Q1 forces (F_c(a)) to be eventually constant modulo eight in (c), with the only possible residues (0) and (4). This is the genuinely new mod-eight refinement. It remains a necessary condition, not a disproof.
 
-Write (K_m=2^{s_m}u_m) with (u_m) odd. A summand of (E(t)) is (2^{omega(m)-1}(2^{s_m}u_m-1)). Its residues are:
+## 4. Which class groups can affect the recurrence?
 
-| (omega(m)) | (s_m) | modulo 8 | modulo 4 |
+Write (K_m=2^{s_m}u_m), with (u_m) odd. A summand of (E(t)) is (2^{omega(m)-1}(2^{s_m}u_m-1)). Its residues are:
+
+| (omega(m)) | (s_m) | contribution modulo 8 | modulo 4 |
 |---:|---:|---:|---:|
 | 1 | 0 | (u_m-1) | (u_m-1) |
 | 2 | 0 | (2(u_m-1)) | 0 |
@@ -78,7 +86,7 @@ Write (K_m=2^{s_m}u_m) with (u_m) odd. A summand of (E(t)) is (2^{omega(m)-1}(2^
 | 3 | at least 1 | 4 | 0 |
 | at least 4 | any | 0 | 0 |
 
-Consequently (F_c(a)mod4) depends only on the odd class-number quotients in genus rank one and the parity of genus-rank-two fields with (s_mge1). Three-prime and higher-genus layers vanish from this projection, though some still affect the terminal mod-eight equation. This isolates a smaller obstruction: evaluate or disprove eventual constancy of this rank-one/semiprime statistic as (c) varies. Existing semiprime/triple and local conductor formulas are possible inputs, not yet a solution.
+The already-known mod-four shadow sees only genus-rank-one odd quotients and genus-rank-two fields with (s_mge1). The new mod-eight constant (F_c(a)in{0,4}) can also receive the (omega=3,s_mge1) contribution. Thus the outstanding task is to evaluate this low-genus weighted four-ray excess as the fifth-power exponent varies; the exact mod-eight lift is now available, but no noncancellation proof follows yet.
 
 ## 5. Formal and computational scope
 
