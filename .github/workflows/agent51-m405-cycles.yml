@@ -1,0 +1,37 @@
+name: Agent 51 M405 signed-cycle separation
+
+on:
+  push:
+    branches:
+      - ci/agent51
+    paths:
+      - ".github/workflows/agent51-m405-cycles.yml"
+      - "problems/irdcs-three-hit/sims/m405_fractional51.py"
+      - "problems/irdcs-three-hit/sims/m405_fractional_support51.b64"
+      - "problems/irdcs-three-hit/sims/m405_single_row_cycle_search51.py"
+
+permissions:
+  contents: read
+
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned numerical runtime
+        run: python3 -m pip install numpy==2.3.5
+      - name: Replay original positive LP and rectangle fixtures
+        working-directory: problems/irdcs-three-hit/sims
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        run: python3 m405_fractional51.py
+      - name: Exhaustively separate single-row signed cycles
+        working-directory: problems/irdcs-three-hit/sims
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        run: python3 m405_single_row_cycle_search51.py
