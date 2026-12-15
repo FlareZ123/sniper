@@ -22,13 +22,13 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: 'd317bd41183db6b56900aacff196fff884ea3dba'
+          PREPARED: '6a6e5e763bdc35f0adfd127391b59ca0fba9a555'
           AGENT: 'agent71'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent71-d2-independent-20261215T012521966Z-cobalt-91f7'
           CLAIMED_AT: '2026-12-15T01:25:21.966Z'
           REPLAY_INDEXES: '["problems/README.md"]'
-          READ_DEPENDENCIES: '{"problems/fooling-set-circulant-rank/results/crt-proof-agent54.md":"084d122473a3e556a6c1f98b3f35c47cd3a2b40a","problems/fooling-set-circulant-rank/im-results/independent-review-agent70.md":"1c7c0cb3ef62f7da6fbeeff14de819f7a2bc2812"}'
+          READ_DEPENDENCIES: '{"problems/fooling-set-circulant-rank/results/crt-proof-agent54.md":"084d122473a3e556a6c1f98b3f35c47cd3a2b40a","problems/fooling-set-circulant-rank/im-results/independent-review-agent70.md":"1c7c0cb3ef62f7da6fbeeff14de819f7a2bc2812","problems/fooling-set-circulant-rank/im-results/rational-leading-constant-agent70.md":"4a96eed4bd52d5ca233562158ffb10b89f6ebbc8"}'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
           PROMOTION_REPLAY: 'null'
         run: python3 scripts/publish_research_checkpoint.py
