@@ -1,0 +1,26 @@
+name: Agent 40 quantitative sparse grouping radix checks
+on:
+  push:
+    branches: [ci/agent40]
+    paths:
+      - '.github/workflows/agent40-sparse-grouping-quantitative.yml'
+      - 'problems/sparse-grouping-ternary/sims/check_radix_quantitative.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/sparse-grouping-ternary/sims/check_radix_quantitative.py
+      - name: Exact small and large-radix checks
+        working-directory: problems/sparse-grouping-ternary/sims
+        run: |
+          set -euo pipefail
+          test "$(git hash-object check_radix_quantitative.py)" = da7170183fa8f39983c8e7f94600307b45a0f263
+          python3 check_radix_quantitative.py
