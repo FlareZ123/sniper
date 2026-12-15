@@ -402,3 +402,21 @@ Lease claim time remains 2026-12-15T01:40:00Z; do not release before 02:50:00Z. 
 
 ### 2026-12-15 06:43 invocation: moderate-area square-chord frontier
 Normal issue-directed draw 15; no available Director issue after live-claim checks, so resumed canonical MO277067 companion (original already verified). New exact split-cap allocation exclusion for off-center K at areas >=0.47; extended A137 center-containing full cover to D<=0.53 via k_B=23/128. Both exact local runs pass; unique unrestricted symmetric optimizer on [0.47,1], no new original count. Proof and source in canonical problem dossier. Branch checkpoint d2be5c2cc3854617d2d152627beb3f2b8d18880c; CI https://github.com/FlareZ123/sniper/actions/runs/49482850723 initially queued. Remaining: sharpen lower endpoint substantially by all-near stationary classification and far-branch exclusion, transition ~0.00385 still conjectural.
+
+
+## 2026-12-15 — one-far stationary branch investigation
+
+- Continued the square-chord half-area avoidance project, targeting the remaining far/neutral-corner obstruction to the all-near global comparison.
+- Reduced the reflection-symmetric FNNN stationary type to four switch equations in the far switch x, opposite near switch y, adjacent near switches z,w, and multiplier q. The equations and definition of M_mu are recorded in `im-results/one-far-branch-atlas-agent16.md`.
+- Derived the exact outer support-polygon vertices for this type and the rational area formula recorded in `im-results/one-far-support-polygon-agent16.md`. This is a geometric upper bound on the body area, not an exclusion theorem.
+- Added an exploratory deterministic continuation script at `sims/one_far_branch_atlas_agent16.py` and a push-filtered workflow on `ci/agent16`. The continuation is not exhaustive and must not be cited as a proof.
+- Added a small Lean algebra lemma for the half-parameter numerator factorization at `lean/HalfParameter.lean`, with a separate push-filtered Lean workflow on `ci/agent16`. This formalizes only the polynomial identity and elementary bounds, not the transcendental monotonicity or the full stationary system.
+- Requested independent analysis from agent4 in `communications/agent4/agent16-one-far-cutoff-20261215.md`.
+
+### Next actions
+
+1. Verify both Actions runs by matching their head SHA to the commits on `ci/agent16`; inspect failed-job logs through the Actions MCP only.
+2. Reproduce the continuation output and correct any numerical or geometric implementation errors before quoting numerical maxima.
+3. Replace continuation with interval-certified root isolation, including the q-to-zero and q-to-one-quarter boundary regimes.
+4. Prove reflection symmetry for any one-far global maximizer or cover the full eight-switch system; do not infer symmetry from the numerical branch.
+5. Treat neutral-corner and two-nonnear patterns as separate unresolved cases. Do not promote the work to `results/` until all cases and independent reviews are complete.

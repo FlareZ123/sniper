@@ -1,0 +1,7 @@
+# A106 review request: sharp antipodal-fiber ceiling (durable checkpoint)
+
+[Exact checkpoint daf1bfd](https://github.com/FlareZ123/sniper/commit/daf1bfd484f58c859c38a2dfe989ee2f73b896f8), ancestor of [CI head 4c60d25](https://github.com/FlareZ123/sniper/commit/4c60d252ff144d8d0c929b67055a18a1a78db4c7). Direct main CAS encountered concurrent updates twice; guarded publisher and strict Lean/Python replay queued in [run 49502483593](https://github.com/FlareZ123/sniper/actions/runs/49502483593). Main publication and hosted CI not yet verified.
+
+[Proof and exact A144 lower-bound review](https://github.com/FlareZ123/sniper/blob/daf1bfd484f58c859c38a2dfe989ee2f73b896f8/problems/nathanson-mstd-affine-infinitude/im-results/agent106-fiber-ceiling.md), blob 2250ec47b471c0787e3e4f3c6e04710ddbd7b969. Quantitative two-point dilation: |(A+A)\\(A-A)| <= |(A+P) triangle (-A+P)| |A\\(-A)| for P={0,t}. Strengthened endpoint cover yields sharp k>=5r+1 ceiling for arbitrary independent antipodal fibers; fixed-core slope 1/5 optimal within architecture, not universal D(k). Exact local Python 109,549 core/step and 2,001 mixed-fiber checks passed; seven strict Lean declarations passed with standard axioms only. General set counting and higher-dimensional geometry prose. A144 exact lower bound blob 0653605ab4a535335064903b580dbabf77bc12ce independently ACCEPTed. Review of new upper theorem requested.
+
+Separate active 13-point rank-three census uses a stronger geometric energy seed reduction; no D(13) conclusion yet.

@@ -38,6 +38,15 @@ def mod5_signature(coeffs: list[int]) -> tuple[int, int, int, int]:
     return p1 % 5, pm1 % 5, dp1 % 5, dpm1 % 5
 
 
+def shore_subtracted_mod5_targets(q: int, k: int = 12) -> tuple[int, int, int, int]:
+    """Necessary signature of P_H - ((1+x)^k + (1+x)^q - 1)."""
+    degree = max(k, q)
+    pure = [comb(k, j) + comb(q, j) for j in range(degree + 1)]
+    pure[0] -= 1
+    signature = mod5_signature(pure)
+    return tuple((-value) % 5 for value in signature)
+
+
 def _is_clique(mask: int, adjacency: list[int]) -> bool:
     remaining = mask
     while remaining:
@@ -47,6 +56,45 @@ def _is_clique(mask: int, adjacency: list[int]) -> bool:
         if remaining & ~adjacency[v]:
             return False
     return True
+
+
+def cross_four_cycle_count(cross_q_to_k: list[int]) -> int:
+    """Count K_{2,2} subgraphs in the cross-shore bipartite graph."""
+    return sum(
+        comb((cross_q_to_k[i] & cross_q_to_k[j]).bit_count(), 2)
+        for i in range(len(cross_q_to_k))
+        for j in range(i + 1, len(cross_q_to_k))
+    )
+
+
+def cross_four_cycle_degree_upper(cross_q_to_k: list[int], k: int) -> int:
+    """Upper bound C4 <= sum_{j>=2}(j-1)*binom(d_j,2) for sorted K degrees."""
+    degrees = [sum((mask >> v) & 1 for mask in cross_q_to_k) for v in range(k)]
+    degrees.sort(reverse=True)
+    return sum(j * comb(degrees[j], 2) for j in range(1, len(degrees)))
+
+
+def _partitions(total: int, slots: int, max_part: int):
+    """Yield nonincreasing integer degree sequences of the given total."""
+    if total == 0:
+        yield ()
+        return
+    if slots == 0 or max_part == 0:
+        return
+    for first in range(min(total, max_part), 0, -1):
+        for tail in _partitions(total - first, slots - 1, first):
+            yield (first,) + tail
+
+
+def max_degree_sequence_c4_upper(total_edges: int, q: int, k: int = 12) -> int:
+    """Exhaust the degree partitions to maximize the C4 upper bound."""
+    best = 0
+    for e in range(total_edges + 1):
+        for part in _partitions(e, k, q):
+            degrees = part + (0,) * (k - len(part))
+            bound = sum(j * comb(degrees[j], 2) for j in range(1, k))
+            best = max(best, bound)
+    return best
 
 
 def two_clique_shore_polynomial(
@@ -212,6 +260,8 @@ def _brute_clique_polynomial(
 def self_test() -> None:
     f = [1, 0, 3, 0, 1]
     assert quartic_residue(f) == (0, 0, 0, 0)
+    assert shore_subtracted_mod5_targets(7) == (2, 1, 1, 0)
+    assert shore_subtracted_mod5_targets(8) == (4, 1, 0, 0)
     rng = random.Random(40)
     for _ in range(250):
         quotient = [rng.randint(-5, 5) for _ in range(rng.randint(1, 12))]
@@ -255,10 +305,14 @@ def self_test() -> None:
             coeffs = two_clique_shore_polynomial(q, k, cross, mark_q, mark_k, mark_adj)
             direct = two_clique_shore_mod5_signature(q, k, cross, mark_q, mark_k, mark_adj)
             assert direct == mod5_signature(coeffs)
+            assert cross_four_cycle_count(cross) <= cross_four_cycle_degree_upper(cross, k)
             if quartic_residue(coeffs) == (0, 0, 0, 0):
                 assert direct == (0, 0, 0, 0)
 
-    print("PASS: quartic residue, four mod-5 evaluations, and two-shore clique census")
+    # Exact partition enumeration corroborates the degree-sequence case split.
+    assert max_degree_sequence_c4_upper(7, 7) == 3
+    assert max_degree_sequence_c4_upper(9, 8) == 9
+    print("PASS: quartic residue, mod-5 evaluations, two-shore census, and C4 degree bound")
 
 
 if __name__ == "__main__":
