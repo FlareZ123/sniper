@@ -1,0 +1,34 @@
+name: Agent4 Davenport guarded canonical checkpoint
+on:
+  push:
+    branches:
+      - ci/agent4
+    paths:
+      - '.github/workflows/agent4-davenport-guarded-publication.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e782f6f05c9f08ca001fbd9a0bf0c0dd5b303bb2
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: b5836e17923366c9310ae83ea7f5fa6c90ef2164
+          AGENT: agent4
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent4-d6-20261215-math-horizon-2026-12-15T19:03:44.305Z
+          CLAIMED_AT: '2026-12-15T19:03:44.305Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/davenport-c6-rank4/im-results/inactive-exterior-equality-agent17.md":"3d7df89672e82f6865012666fe7278d14548658c"}'
+        run: python3 scripts/publish_research_checkpoint.py
