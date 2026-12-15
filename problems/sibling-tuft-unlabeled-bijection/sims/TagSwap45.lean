@@ -87,3 +87,42 @@ theorem valid_swap_iff_swapClosed {V : Type u} (sib leaf : V → V → Prop)
       · intro u v huv hnone
         have hnone' : tag u = Tag.none := (Tag.swap_none_iff (tag u)).mp hnone
         exact (hnoLeaf u v ⟨huv, hnone'⟩).elim
+
+
+/-- Concrete simple-graph predicates used to instantiate the abstract theorem. -/
+def ClosedNeighborhoodEq {V : Type u} (adj : V → V → Prop) (u v : V) : Prop :=
+  ∀ w, (w = u ∨ adj u w) ↔ (w = v ∨ adj v w)
+
+def IsolatedBy {V : Type u} (adj : V → V → Prop) (v : V) : Prop :=
+  ∀ w, ¬ adj v w
+
+def HasUniqueNeighbor {V : Type u} (adj : V → V → Prop) (u v : V) : Prop :=
+  adj u v ∧ ∀ w, adj u w → w = v
+
+theorem valid_swap_iff_graphCriteria {V : Type u} (adj : V → V → Prop)
+    (tag : V → Tag) :
+    (ValidDecoration (ClosedNeighborhoodEq adj) (HasUniqueNeighbor adj)
+        (IsolatedBy adj) tag ∧
+      ValidDecoration (ClosedNeighborhoodEq adj) (HasUniqueNeighbor adj)
+        (IsolatedBy adj) (fun v => Tag.swap (tag v))) ↔
+    (ValidDecoration (ClosedNeighborhoodEq adj) (HasUniqueNeighbor adj)
+        (IsolatedBy adj) tag ∧
+      SwapClosed (ClosedNeighborhoodEq adj) (HasUniqueNeighbor adj) tag) := by
+  exact valid_swap_iff_swapClosed (ClosedNeighborhoodEq adj)
+    (HasUniqueNeighbor adj) (IsolatedBy adj) tag
+
+
+theorem swapClosed_invariant {V : Type u} (sib leaf : V → V → Prop)
+    (isolated : V → Prop) (tag : V → Tag)
+    (hvalid : ValidDecoration sib leaf isolated tag)
+    (hclosed : SwapClosed sib leaf tag) :
+    SwapClosed sib leaf (fun v => Tag.swap (tag v)) := by
+  rcases hvalid with ⟨hi, hsib, hleaf⟩
+  rcases hclosed with ⟨hsibS, hnoLeaf⟩
+  constructor
+  · intro u v huv hne
+    have ht := hsib u v huv hne
+    simpa only [Tag.isS_swap_iff_isT] using ht
+  · intro u v hpair
+    have hnone : tag u = Tag.none := (Tag.swap_none_iff (tag u)).mp hpair.2
+    exact (hnoLeaf u v ⟨hpair.1, hnone⟩).elim
