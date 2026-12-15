@@ -209,7 +209,7 @@ On the arc |v|=.5, |K|<=3: if -Im v>=.1 then denominator magnitude >=1-exp(-.2pi
        <= .5 + .5 sum_{k=1}^t [1/k-1/(v_real+k)]
        <= 1.5+.5log(v_real+1) <= 2+.5log r.
 
-For the sum split at ceil(v_real), use harmonic integral bound on first part and sum v_real/k^2 on second. For upper saddle v_real+1<=1.2r; for centered near-real v_real<=M/x, r>.832|V0|, x/|w|>.99 and t>=6, q>3.93 give v_real+1<=1.3r. In the far regime simply log|B(v)|<=1+.5log t<=1+.5log r. The second entropy bound gives a gap >=.5log r-.2. Split the arc again at |B|=5d. In the large part |P|<=exp(.1d) leaves gap .5log r-.3>1.2. In the small part use the AM-GM bound and the first entropy gap .09d. The relative arc prefactor 6/(rG0)<4 follows from (4.1). Each part contributes <.001.
+For the sum, the decreasing positive function f(x)=v_real/[x(x+v_real)] gives sum_{k>=1} f(k)<=f(1)+integral_1^infinity f(x) dx=v_real/(1+v_real)+log(1+v_real)<1+log(1+v_real). This proves the displayed harmonic bound directly. For upper saddle v_real+1<=1.2r; for centered near-real v_real<=M/x, r>.832|V0|, x/|w|>.99 and t>=6, q>3.93 give v_real+1<=1.3r. In the far regime simply log|B(v)|<=1+.5log t<=1+.5log r. The second entropy bound gives a gap >=.5log r-.2. Split the arc again at |B|=5d. In the large part |P|<=exp(.1d) leaves gap .5log r-.3>1.2. In the small part use the AM-GM bound and the first entropy gap .09d. The relative arc prefactor 6/(rG0)<4 follows from (4.1). Each part contributes <.001.
 
 The sum of all errors is at most .2932 <1/3, giving the uniform real-part approximation
 
