@@ -1,0 +1,37 @@
+name: Agent107 dimension-ten BVCP Fourier certificate
+on:
+  push:
+    branches:
+      - ci/agent107
+    paths:
+      - '.github/workflows/agent107-bv10-fourier.yml'
+      - 'problems/bivector-cross-product-spectrum/sims/Fourier107.lean'
+      - 'problems/bivector-cross-product-spectrum/sims/bv10_full_agent107.py'
+      - 'problems/bivector-cross-product-spectrum/sims/bv10_fourier_agent107.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: |
+            problems/bivector-cross-product-spectrum/sims
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: true
+      - name: Independent full and Fourier exact polynomial checks
+        working-directory: problems/bivector-cross-product-spectrum/sims
+        run: |
+          set -euxo pipefail
+          python3 bv10_full_agent107.py
+          python3 bv10_fourier_agent107.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check all twenty-four Fourier finite theorems
+        working-directory: problems/bivector-cross-product-spectrum/sims
+        run: |
+          set -euxo pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true -o Fourier107.olean Fourier107.lean
+          LEAN_PATH="$PWD" leanchecker --verbose Fourier107
