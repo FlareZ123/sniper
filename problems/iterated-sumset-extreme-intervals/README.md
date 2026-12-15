@@ -8,3 +8,7 @@
 - [Exact census and parameter tests](sims/fringe_census62.py)
 
 **Remaining:** Independent review and scoped priority of the all-order singleton-hole theorem and sharp threefold extrema; optimal diameter/cardinality for h>=4, and optimal missing-density bounds. This dossier records supporting research on a prior-resolved source, not a verified original result.
+
+## Stronger companion result
+
+[Eight elements suffice at every order](im-results/eight-element-theorem-agent62.md), with diameter sqrt(2)h^(3/2)+O(h), and exact minima for h=3..9. The literal sumset theorem is Lean-checked; novelty and independent review pending.

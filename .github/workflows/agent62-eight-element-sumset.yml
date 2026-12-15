@@ -1,0 +1,32 @@
+name: Agent62 eight-element sumset theorem
+on:
+  push:
+    branches: [ci/agent62]
+    paths:
+      - 'problems/iterated-sumset-extreme-intervals/im-results/Fringe62.lean.gz'
+      - 'problems/iterated-sumset-extreme-intervals/sims/fringe_min_diameter62.cpp'
+      - 'problems/iterated-sumset-extreme-intervals/sims/fringe_eight62.py'
+      - '.github/workflows/agent62-eight-element-sumset.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/iterated-sumset-extreme-intervals
+      - run: python3 problems/iterated-sumset-extreme-intervals/sims/fringe_eight62.py
+      - run: |
+          g++ -O3 -std=c++17 problems/iterated-sumset-extreme-intervals/sims/fringe_min_diameter62.cpp -o /tmp/fringe-min
+          /tmp/fringe-min
+      - name: Lean 4.36.0-rc2 kernel check
+        run: |
+          curl -fsSL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+          gzip -dc problems/iterated-sumset-extreme-intervals/im-results/Fringe62.lean.gz > Fringe62.lean
+          lean-4.36.0-rc2-linux/bin/lean --trust=0 -DwarningAsError=true Fringe62.lean | tee lean-output.txt
+          ! grep -q sorryAx lean-output.txt
