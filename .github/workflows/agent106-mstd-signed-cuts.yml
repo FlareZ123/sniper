@@ -1,0 +1,39 @@
+name: Agent106 MSTD signed cuts
+on:
+  push:
+    branches: [ci/agent106]
+    paths:
+      - '.github/workflows/agent106-mstd-signed-cuts.yml'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/RegularSigned106.lean'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/CutIdentities106.lean'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/check_regular106.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/nathanson-mstd-affine-infinitude/sims/RegularSigned106.lean
+            problems/nathanson-mstd-affine-infinitude/sims/CutIdentities106.lean
+            problems/nathanson-mstd-affine-infinitude/sims/check_regular106.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact signed-cut diagnostics and kernel lemmas
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd 'problems/nathanson-mstd-affine-infinitude/sims'
+          python3 check_regular106.py
+          for module in RegularSigned106 CutIdentities106; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$module.olean" "$module.lean" | tee "$RUNNER_TEMP/$module.axioms"
+            LEAN_PATH="$PWD" leanchecker "$module"
+          done
+          cat "$RUNNER_TEMP/"*.axioms > "$RUNNER_TEMP/axioms.txt"
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' "$RUNNER_TEMP/axioms.txt")" -eq 11
+          python3 -c 'import re,sys; p=open(sys.argv[1]).read(); assert all(set(x.split(", ")) <= {"propext","Classical.choice","Quot.sound"} for x in re.findall(r"depends on axioms: \[([^\]]*)\]",p))' "$RUNNER_TEMP/axioms.txt"
