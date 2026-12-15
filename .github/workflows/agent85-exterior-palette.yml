@@ -1,0 +1,39 @@
+name: Agent85 exterior-context palette certificate
+on:
+  push:
+    branches:
+      - ci/agent85
+    paths:
+      - '.github/workflows/agent85-exterior-palette.yml'
+      - 'problems/finite-group-label-palette/sims/exterior_pruning85.hpp'
+      - 'problems/finite-group-label-palette/sims/exterior_palette85.cpp'
+      - 'problems/finite-group-label-palette/sims/verify_exterior85.cpp'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        pi: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate and independently verify certificate
+        shell: bash
+        env:
+          PI: ${{ matrix.pi }}
+        run: |
+          set -euxo pipefail
+          src="$GITHUB_WORKSPACE/problems/finite-group-label-palette/sims"
+          mkdir -p "$RUNNER_TEMP/a85"
+          cd "$RUNNER_TEMP/a85"
+          g++ -O3 -mavx2 -std=c++17 "$src/exterior_palette85.cpp" -o generator
+          g++ -O3 -mavx2 -std=c++17 "$src/verify_exterior85.cpp" -o verifier
+          ./generator "$PI" 1
+          ./verifier "$PI" "ext85-$PI.txt" 1
+          sha256sum "ext85-$PI.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exterior-palette-certificate-${{ matrix.pi }}
+          path: ${{ runner.temp }}/a85/ext85-${{ matrix.pi }}.txt
+          if-no-files-found: error
