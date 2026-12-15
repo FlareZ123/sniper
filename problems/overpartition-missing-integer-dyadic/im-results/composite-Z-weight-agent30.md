@@ -42,7 +42,7 @@ For b>=1, every divisor h of t is either 3^i or 5*3^i, 0<=i<=b. Put n=t/h. Agent
 - h=3^i with i<b: n=5*3^(b-i) is mixed, so J_D(n)=0.
 - h=3^b: n=5, so J_D(n)=[(5/D)=-1].
 - h=5*3^i with i<b: n=3^(b-i), so J_D(n)=[(3/D)=-1].
-- h=t=5*3^b: n=1; the cited pure-power/mixed identity does not determine J_D(1), so this boundary term must remain explicit.
+- h=t=5*3^b: n=1; the cited pure-power/mixed identity does not determine J_D(1), so this boundary term must remain explicit. The explicit symbols (3/D) and (5/D) depend only on D mod 12 and D mod 5, respectively.
 
 Consequently, modulo two,
 [
