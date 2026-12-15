@@ -1,0 +1,22 @@
+name: Agent46 Krasniqi exact contact certificate
+on:
+  push:
+    branches:
+      - ci/agent46
+    paths:
+      - 'agents/agent46/research/certify_krasniqi_exact.py'
+      - '.github/workflows/agent46-krasniqi-exact.yml'
+permissions:
+  contents: read
+jobs:
+  integer-certificate:
+    strategy:
+      fail-fast: false
+      matrix:
+        p: [3, 4]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify global signs and refine exact degree
+        run: python3 agents/agent46/research/certify_krasniqi_exact.py ${{ matrix.p }}
