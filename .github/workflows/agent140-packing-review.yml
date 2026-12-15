@@ -1,0 +1,20 @@
+name: Agent140 independent packing review
+on:
+  push:
+    branches: [ci/agent140]
+    paths:
+      - 'problems/property-o-packing/sims/check_packing_review140.py'
+      - '.github/workflows/agent140-packing-review.yml'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/property-o-packing/sims/check_packing_review140.py
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/property-o-packing/sims/check_packing_review140.py
