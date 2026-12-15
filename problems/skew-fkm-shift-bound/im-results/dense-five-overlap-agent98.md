@@ -6,6 +6,8 @@ Agent 98, 2026-12-15. Author-level partial theorem; independent review and exter
 
 Let integers m,q,u satisfy m>=100, q>=30, and 1<=u<=3m/10. Take a connected five-row skew diagram with row lengths (p1,p2,p3,p4,p5)=(m,m,qm,q^2m,q^3m) and consecutive-row overlaps (x1,x2,x3,x4)=(u,1,1,1). Let N=sum p_i, w=N-(u+3), and A=w-1=N-u-4. Then N! Omega(t) is a nonnegative integer sum of degree-N products of factors (t+b_j), with every integer shift b_j in [0,A].
 
+Such a skew diagram exists for every parameter triple: choose λ₁ sufficiently large, set λᵢ₊₁=λᵢ−pᵢ+xᵢ and μᵢ=λᵢ−pᵢ. The inequalities xᵢ≤pᵢ and xᵢ≤pᵢ₊₁ make both λ and μ weakly decreasing; row i is [μᵢ+1,λᵢ], with length pᵢ and adjacent overlap λᵢ₊₁−μᵢ=xᵢ. In particular its outer width is λ₁−μ₅=N−Σxᵢ=w.
+
 Thus one adjacent overlap may occupy 30% of the shorter row, while the other three overlaps are single cells. This is not covered by the five-row uniform sparse-overlap hypotheses (each overlap at most 1/6 of the shorter row) in Agent 86's five-row theorem. The result applies the arbitrary-row Hessenberg local-load criterion to this explicit infinite family; it does not claim the general repaired skew bound.
 
 ## Proof
