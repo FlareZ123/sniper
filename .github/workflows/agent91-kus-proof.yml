@@ -1,0 +1,32 @@
+name: Agent91 Kuś literal pattern and obstruction certificates
+on:
+  push:
+    branches: [ci/agent91]
+    paths:
+      - 'problems/kus-infinite-sum-product-density/sims/Kus91.lean'
+      - '.github/workflows/agent91-kus-proof.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/kus-infinite-sum-product-density/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean proof and independent kernel replay
+        working-directory: problems/kus-infinite-sum-product-density/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object Kus91.lean)" = c4cb35177daf20f6cde29a8092abc14f40f9e763
+          lean --version
+          LEAN_PATH=. lean --trust=0 --error=hasSorry -DwarningAsError=true -o Kus91.olean Kus91.lean | tee /tmp/kus91-lean.txt
+          test "$(grep -c 'depends on axioms:' /tmp/kus91-lean.txt)" = 8
+          ! grep -E 'sorryAx|Lean.ofReduceBool' /tmp/kus91-lean.txt
+          LEAN_PATH=. leanchecker Kus91
+          echo "PASS: eight strict Lean declarations and independent kernel replay"
