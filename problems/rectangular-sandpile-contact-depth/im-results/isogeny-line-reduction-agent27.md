@@ -24,7 +24,7 @@ is the degree-two torus isogeny with character matrix
 [
 egin{pmatrix}-1&1\1&1end{pmatrix},
 ]
-whose determinant is (-2). It is étale at every odd prime. It sends prime-to-(p) torsion to prime-to-(p) torsion and commutes with Teichmüller lifting.
+whose determinant is (-2). Its two-point fibers are related by simultaneous sign change, and it is étale at every odd prime. It sends prime-to-(p) torsion to prime-to-(p) torsion and commutes with Teichmüller lifting.
 
 Let (Z,W,T,S) denote the corresponding Teichmüller lifts in a common unramified extension. Multiplicativity gives (Z=S/T) and (W=-TS) exactly.
 
