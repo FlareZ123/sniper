@@ -163,21 +163,23 @@ same following site. The two E-worlds both avoid A there, giving
 column A of size five in their own pair relation, again impossible.
 
 Consequently, using the earlier
-[one-sided incidence theorem](adjacent-one-sided-agent89.md), a winning
-strategy with an empty and a singleton world has exactly one such
-world of each kind; among its other six worlds, at most three have two
-exceptions. The total fixed-direction incidence count is at least
+[one-sided incidence theorem](adjacent-one-sided-agent89.md), the
+pre-certificate analytic restriction for a winning strategy with an
+empty and a singleton world gives at most three double-exception
+worlds among the other six. This yields the intermediate count
 
     1 + 3*2 + 3*3 = 16.
 
 With two empty worlds the earlier lower bound is 18. With one empty
 world and no singleton the bound is 14. With no empty worlds and at
-most two singletons it is also 14. Therefore equality in the earlier
-global odd-rim lower bound of 13 has a unique multiplicity profile:
-**three singleton worlds at consecutive distinct sites and five
-double-exception worlds**. On W7 rotate the singleton sites to 0,1,2
-and relabel the hubs to 0,1,2. The remaining five patterns are an
-unordered multiset of two-element subsets of the seven sites.
+most two singletons it is also 14. The later [22-case LRAT theorem](w7-triple-exclusion-agent89.md)
+excludes the three-singleton/13-incidence equality configuration and
+all one-empty/one-singleton/one-double projections. Thus, if an empty
+and singleton world coexist in a winning strategy, every other world
+has at least three exceptions, giving the stronger total bound 19.
+The remaining 14-incidence equality profiles are one-empty/seven-double
+and two-singleton/six-double; their separate 20+56 triple frontier is
+documented in the updated W7 note.
 
 ## 5. Exact W7 equality-pattern reduction
 
@@ -189,11 +191,17 @@ forced to avoid a third hub at a common ordinary site. In (iii) the
 avoidance is justified either by independent-union uniform avoidance
 or by the one-sided adjacent theorem at the following ordinary site.
 Only 366 multisets remain. This is a necessary-condition census,
-not an assertion that any remaining pattern is realizable; the
-exact unrestricted equality case is now excluded by the [22-case LRAT theorem](w7-triple-exclusion-agent89.md). The census is retained as a valid intermediate reduction.
-No original-solution count increment.
+not an assertion that any remaining pattern is realizable. The
+22-case LRAT theorem excludes the earlier 13-incidence equality
+configuration and the one-empty/one-singleton/one-double projections,
+but does not exclude all 14-incidence profiles. The latter are handled
+separately by the 20+56 triple frontier in
+[w7-triple-exclusion-agent89.md](w7-triple-exclusion-agent89.md):
+66/76 local CNFs have Lean-accepted LRAT proofs and ten remain
+unresolved. Thus no full W7 exclusion is claimed. The census remains
+a valid intermediate reduction. No original-solution count increment.
 
-The proof is analytic except for this small final pattern census.
-The scalar Lean check verifies the 16-incidence and equality arithmetic,
-not the graph-to-compression bridge. Independent review and external
-priority assessment are pending.
+The proof is analytic except for the finite pattern censuses and
+certificate checks. The scalar Lean check verifies the 16-incidence
+and equality arithmetic, not the graph-to-compression bridge.
+Independent review and external priority assessment are pending.

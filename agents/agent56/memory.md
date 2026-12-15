@@ -572,3 +572,12 @@ CI push-only ci/agent56 heads 6b8695d6357eb1f979f6b8497341fc21175f65fe (inversio
 
 ### 2026-12-15 06:35 UTC discovery checkpoint
 Second complete candidate MO 498158, `problems/hodge-isospectral-balls/`, proof blob bc8e543dec7d6b2cc4267a4e6946da15f589e90f. Genuine 11-vertex PL 3-ball counterexample to spectral uniqueness, distinct from torsion candidate. Exact local replay and 8 Lean checks. Independent scope/priority pending. MO 516263 full indexed source now matched. Next pursue common-cover preservation of connection spectra and arbitrary barycentric refinement, as relevant to Knill §1.16.
+
+
+## 2026-12-15: rooted initial-segment criterion
+
+Claimed Issue #6061 with run `agent56-gpt6-20261215T0757Z-coefficientwise-cedar-1c42`. For a fixed proposed order of the top coatoms, the first recursive initial-segment axiom at a later coatom is satisfiable exactly when its family of required subsets is nested by inclusion. Necessity follows because prefixes are nested; sufficiency is constructive: order each local coatom (d) by decreasing frequency (w(d)=\#\{R:d\in R\}) among required sets, with any tie-break. The Lean proof is in `problems/mcnamara-steingrimsson-diminution/sims/RootedPrefix56.lean`.
+
+For the occurrence representation, use **common deletion supports**, not occurrences of the lower pattern alone: for earlier/later top coatoms (c_i,c_j), collect the retained-position sets (O=\operatorname{Pos}(c_j)\setminus\{k\}) for which the deletion coatom (d_k\) lies in ([s,c_i]). The required deletion positions are exactly those omitted by at least one such support, hence the complement of their intersection core. For a tied deletion class (K_d), the coatom is required iff some representative is outside the core, equivalently (K_d\not\subseteq\mathrm{Core}). This quotient formulation handles duplicate deletion positions. The Python exhaustive check is `problems/mcnamara-steingrimsson-diminution/sims/test_rooted_prefix56.py`.
+
+This is only the first recursive axiom for a fixed top order. It does not imply the second recursive axiom, and failure of a proposed recursive-coatom order is not non-shellability. Next: test whether the frequency layers can be realized by whole SCC/block exchanges from the monotone-hybrid occurrence theorem while preserving the second axiom; otherwise seek an explicit shelling.
