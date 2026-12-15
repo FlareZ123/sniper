@@ -72,15 +72,20 @@ def bound(w,g,o,q,mode):
                     reached.add(y);todo.append(y)
         E=sum(v.bit_count()%2==0 for v in reached);O=len(reached)-E
         B=min(2*E+2,2*O+1)
-        if mode==2:
+        if mode>=2:
             B=min(B,2*matching(reached,q)+2,2*matching(reached-{u},q)+3)
+        if mode>=3:
+            nxt=[u^(1<<k) for k in range(q) if (u^(1<<k)) in reached]
+            prefix_bound=(max(2*matching(reached-{u,v},q)+4 for v in nxt)
+                          if nxt else 2)
+            B=min(B,prefix_bound)
         result=max(result,B)
     return min(parity,result)
 
 
 def verify(path,q,depth,target,mode):
     raw=Path(path).read_bytes();nodes={}
-    assert 1<=q<=7 and 0<=depth<target and mode in (0,1,2)
+    assert 1<=q<=7 and 0<=depth<target and mode in (0,1,2,3)
     for ln,line in enumerate(raw.decode().splitlines(),1):
         p=line.split();assert len(p) in (3,4),(ln,line)
         w=() if p[0]=='-' else tuple(map(int,p[0]))
