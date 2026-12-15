@@ -68,7 +68,9 @@ def has_spanning_code_subset(words, d, r):
             continue
         chosen = [words[i] for i in range(n) if (mask >> i) & 1]
         if rank(chosen) == r and min_distance_at_least(chosen, d):
-            return chosen
+            selected_columns = [tuple(row[j] for row in chosen) for j in range(len(chosen[0]))]
+            if min_distance_at_least(selected_columns, d):
+                return chosen
     return None
 
 
