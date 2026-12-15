@@ -90,3 +90,107 @@ theorem frontier_support_iff_feasible_word
 #print axioms word_interval_subset_endpoint_interval
 #print axioms endpoint_interval_has_endpoint_word
 #print axioms frontier_support_iff_feasible_word
+
+/-- Largest left threshold among constraints already met at count c. -/
+def maxAUnder (faces : List (Nat × Nat)) (c : Nat) : Nat :=
+  match faces with
+  | [] => 0
+  | f :: fs => max (if f.1 ≤ c then f.1 else 0) (maxAUnder fs c)
+
+/-- Suffix maximum of right thresholds for constraints whose left threshold
+strictly exceeds A. -/
+def suffixMaxB (faces : List (Nat × Nat)) (A : Nat) : Nat :=
+  match faces with
+  | [] => 0
+  | f :: fs => if A < f.1 then max f.2 (suffixMaxB fs A) else suffixMaxB fs A
+
+theorem maxAUnder_le (faces : List (Nat × Nat)) (c : Nat) :
+    maxAUnder faces c ≤ c := by
+  induction faces with
+  | nil => simp [maxAUnder]
+  | cons f fs ih =>
+      simp only [maxAUnder]
+      by_cases h : f.1 ≤ c <;> simp [h] <;> omega
+
+theorem maxAUnder_ge_member (faces : List (Nat × Nat)) (c : Nat)
+    (f : Nat × Nat) (hf : f ∈ faces) (hfc : f.1 ≤ c) :
+    f.1 ≤ maxAUnder faces c := by
+  induction faces with
+  | nil => simp at hf
+  | cons g gs ih =>
+      simp only [maxAUnder]
+      simp only [List.mem_cons] at hf
+      rcases hf with hfg | hfg
+      · subst g
+        simp [hfc]
+        exact Nat.le_max_left _ _
+      · by_cases hg : g.1 ≤ c
+        · simp [hg]
+          exact Nat.le_trans (ih hfg) (Nat.le_max_right g.1 (maxAUnder gs c))
+        · simp [hg]
+          exact ih hfg
+
+theorem suffixMaxB_ge_member (faces : List (Nat × Nat)) (A : Nat)
+    (f : Nat × Nat) (hf : f ∈ faces) (hAf : A < f.1) :
+    f.2 ≤ suffixMaxB faces A := by
+  induction faces with
+  | nil => simp at hf
+  | cons g gs ih =>
+      simp only [List.mem_cons] at hf
+      simp only [suffixMaxB]
+      rcases hf with hfg | hfg
+      · subst g
+        simp [hAf]
+        exact Nat.le_max_left _ _
+      · by_cases hg : A < g.1
+        · simp [hg]
+          exact Nat.le_trans (ih hfg) (Nat.le_max_right g.2 (suffixMaxB gs A))
+        · simp [hg]
+          exact ih hfg
+
+theorem suffixMaxB_le_of_all_above (faces : List (Nat × Nat)) (A z : Nat)
+    (h : ∀ f, f ∈ faces → A < f.1 → f.2 ≤ z) :
+    suffixMaxB faces A ≤ z := by
+  induction faces with
+  | nil => simp [suffixMaxB]
+  | cons f fs ih =>
+      have ht : suffixMaxB fs A ≤ z := by
+        apply ih
+        intro g hg hAg
+        exact h g (by simp [hg]) hAg
+      by_cases hAf : A < f.1
+      · have hb := h f (by simp) hAf
+        simp [suffixMaxB, hAf]
+        omega
+      · simp [suffixMaxB, hAf]
+        exact ht
+
+/-- The suffix-max candidate is sound and dominated by any feasible count pair.
+This is the key O(m log m) Pareto-frontier coverage lemma. -/
+theorem suffixCandidate_covers_feasible_count
+    (N : Nat) (faces : List (Nat × Nat)) (c z : Nat)
+    (hcz : c + z ≤ N)
+    (hfaces : allFacesSatisfied faces c z) :
+    let A := maxAUnder faces c
+    let B := suffixMaxB faces A
+    A ≤ c ∧ B ≤ z ∧ A + B ≤ N ∧ allFacesSatisfied faces A B := by
+  dsimp
+  have hA : maxAUnder faces c ≤ c := maxAUnder_le faces c
+  have hB : suffixMaxB faces (maxAUnder faces c) ≤ z := by
+    apply suffixMaxB_le_of_all_above
+    intro f hf hAf
+    have hs := hfaces f hf
+    rcases hs with hc | hz
+    · have hmem := maxAUnder_ge_member faces c f hf hc
+      omega
+    · exact hz
+  refine ⟨hA, hB, ?_, ?_⟩
+  · omega
+  · intro f hf
+    by_cases hfa : f.1 ≤ maxAUnder faces c
+    · exact Or.inl hfa
+    · right
+      have hb := suffixMaxB_ge_member faces (maxAUnder faces c) f hf (by omega)
+      omega
+
+#print axioms suffixCandidate_covers_feasible_count
