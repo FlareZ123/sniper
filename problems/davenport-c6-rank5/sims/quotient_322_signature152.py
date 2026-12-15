@@ -55,6 +55,10 @@ def main():
     assert len(all_q) == 20
     by_c = {c: {q for cc, q in signatures if cc == c} for c in range(3)}
     assert len(by_c[0]) == 16 and by_c[1] == all_q and by_c[2] == all_q
+    equal_q = {pair_q(a, a) for a in Q}
+    opposite_q = {pair_q(a, ((-a[0]) % 3, (-a[1]) % 3)) for a in Q}
+    assert len(equal_q) == len(opposite_q) == 4 and equal_q.isdisjoint(opposite_q)
+    assert by_c[0] == all_q - opposite_q
     assert Counter(pair_pairing(q, q) for q in all_q) == Counter({0: 8, 1: 12})
     gl2 = [((a, b), (c, d)) for a, b, c, d in product(range(3), repeat=4)
            if (a*d-b*c) % 3]
@@ -68,6 +72,7 @@ def main():
             orbits.append(orbit)
     orbits.sort(key=lambda o: (-len(o), min(o)))
     assert sorted(len(o) for o in orbits) == [4, 4, 12]
+    assert equal_q in orbits and opposite_q in orbits
     assert any(by_c[0] == all_q - orbit for orbit in orbits if len(orbit) == 4)
     orbit_id = {q: i for i, orbit in enumerate(orbits) for q in orbit}
     orbit_edges = {}
