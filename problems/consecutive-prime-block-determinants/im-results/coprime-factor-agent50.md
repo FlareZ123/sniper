@@ -24,6 +24,20 @@ because v-z=cp-t, v+z=cq-t and 2z=ch.
 
 ## Consequences
 
+The factorization also eliminates the Pell variables entirely. Expanding the same identity gives
+\[
+x=r+(2k+1)(rh+t)+k(k+1)h(rh+2t).
+\]
+Equivalently, since (p q=1+(2k+1)h+k(k+1)h^2),
+\[
+x=rpq+t(2kq+1).
+\]
+For (h\ge6), (r,k\ge1), (r) odd and (t=\pm1), all terms in the first expression are positive and (rh+2t\ge h-2). Hence
+\[
+x\ge k(k+1)h(rh+2t)\ge 2h(h-2).
+\]
+In an actual opposite-sign mutual pair, (x=2^{h/2}). The bound excludes the four smallest admissible gaps (h=6,10,14,18), since (2^{h/2}<2h(h-2)) in each case. It does not exclude (h\ge22); no global conclusion is claimed.
+
 The two factors are coprime. Indeed, if an integer d divides both A and B, then d divides B-A=M and AB. Since AB-Mx=1, d divides 1. In particular,
 [
 gcd(A,B)=1,qquad gcd(A,M)=gcd(B,M)=1.
