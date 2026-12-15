@@ -2,6 +2,22 @@ import Std
 
 namespace Agent127Laminar
 
+/-- The two-residue separation is at least q/10 in the prime case. -/
+theorem prime_delta_bound (q h : Nat)
+    (hq : 200 <= q)
+    (hlo : q <= 10 * h)
+    (hhi : 2 * h <= q) :
+    q <= 10 * min (q - 1) (min (h + 1) (min (h + 2) (q - h - 2))) := by
+  omega
+
+/-- The higher-prime-power residue window has separation at least 49q/100. -/
+theorem higher_delta_bound (q h : Nat)
+    (hq : 200 <= q)
+    (hlo : 49 * q <= 100 * h)
+    (hhi : 2 * h <= q) :
+    49 * q <= 100 * min (q - 1) (min (h + 1) (min (h + 2) (q - h - 2))) := by
+  omega
+
 /-- In a finite rooted forest with C components, L leaves, U unary nodes,
     and B branching nodes, the outdegree sum is the number of vertices
     minus C. Since leaves contribute zero, unary nodes one, and branch
@@ -29,6 +45,8 @@ theorem forest_cardinality
     _ = 2 * (delta * (L + U)) := by simp [Nat.mul_assoc, Nat.mul_comm]
     _ <= 2 * n := Nat.mul_le_mul_left 2 hresidual
 
+#print axioms prime_delta_bound
+#print axioms higher_delta_bound
 #print axioms branching_leaves
 #print axioms forest_cardinality
 
