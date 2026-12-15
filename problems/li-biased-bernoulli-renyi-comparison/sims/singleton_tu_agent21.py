@@ -38,7 +38,8 @@ def upper(box, parities):
                for l, h, odd in zip(lo, hi, parities))
     gamma = (prod(d(h, odd) for h, odd in zip(hi, parities))
              * a_over_B(lo) * theta(sum(hi)))
-    return eta + gamma
+    survival = prod(1 - b for b in lo)
+    return survival * eta + gamma
 
 
 def choices(odd):
@@ -50,7 +51,7 @@ def choices(odd):
 
 
 def run():
-    cutoff = Q(903, 1000)
+    cutoff = Q(2, 3)
     boxes_checked = 0
     maximum = Q(0)
     maximizing_box = None
@@ -64,22 +65,22 @@ def run():
                 maximum, maximizing_box = bound, (parities, box)
 
     singleton_factor = Q(7, 4)
-    six_block_product = singleton_factor * cutoff**6
-    binary_singleton_product = Q(5, 4) * cutoff**3
-    assert six_block_product < 1
+    two_block_product = singleton_factor * cutoff**2
+    binary_singleton_product = Q(5, 4) * cutoff
+    assert two_block_product < 1
     assert binary_singleton_product < 1
     assert boxes_checked == 1728
     print({
         "boxes_checked": boxes_checked,
-        "strict_block_bound": str(cutoff),
+        "strict_F0_block_bound": str(cutoff),
         "largest_box_upper_bound": str(maximum),
         "largest_box_upper_bound_decimal": float(maximum),
         "maximizing_box": maximizing_box,
         "singleton_factor": str(singleton_factor),
-        "six_block_product": str(six_block_product),
+        "two_block_product": str(six_block_product),
         "six_block_product_decimal": float(six_block_product),
-        "binary_singleton_three_block_product": str(binary_singleton_product),
-        "binary_singleton_three_block_product_decimal": float(binary_singleton_product),
+        "binary_singleton_one_block_product": str(binary_singleton_product),
+        "binary_singleton_one_block_product_decimal": float(binary_singleton_product),
     })
 
 
