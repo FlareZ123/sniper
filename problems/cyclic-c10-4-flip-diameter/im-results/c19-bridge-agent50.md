@@ -103,3 +103,24 @@ incidence bound admits such a one-face bridge at at least one apex with
 combined incidence 34, or to find a different argument for pairs where this
 criterion fails. The current computation establishes the criterion for this
 one pair only.
+
+
+## One-flip neighborhood check
+
+The exact test also enumerates all 665 separated triples that could be inserted
+into U. There are 36 legal one-flip neighbors of U that remain disjoint from T.
+Exactly four of these still have maximum combined fan incidence 34, so their
+best direct fan route remains 176. They are obtained by the following
+(add, remove) pairs:
+
+- (0,3,5) replacing (2,4,18);
+- (1,5,18) replacing (0,2,6);
+- (1,9,14) replacing (2,10,15);
+- (2,8,15) replacing (3,9,16).
+
+Each of these four neighbors has the same next bridge to U': replace
+(6,8,11) by (5,7,9). At one of its equality apices, the same singleton
+Hall-tight fan interval gives a 174-step route from T to U'. Thus every
+one-flip neighbor in this four-element incidence-34 subfamily also has a
+175-step route to T. This is an exact radius-one neighborhood result only;
+it does not control more distant triangulations.
