@@ -71,6 +71,15 @@ theorem rootfree_skew_secant_excludes :
 -- Together with lambda>3/8, this is a root-free certificate that the
 -- necessary skew secant (lambda-Q)(a0-a)<=B fails at this filter point.
 
+-- Exact scalar-stationary positive control from m=3/10,u=4/5,v=3/8.
+theorem D_positive_control : 41 * 73 = 2993 := by decide
+theorem D_denominator_positive_control : 25 * 64 = 1600 := by decide
+theorem stationary_a_formula :
+    3543 * 149650 = 5986 * 88575 := by decide
+theorem stationary_C_formula :
+    52577 * (5986^2 * 223951225) =
+      299300 * ((5986 - 3543)^2 * 223951225 + 2039184 * 5986^2) := by decide
+
 -- Positive control: the same H,J,Q,B with compatible a*=3543/5986 and
 -- C*=52577/299300 has a root-free lower bound below B.
 theorem stationary_positive_control_rootfree_bound_below_B :
