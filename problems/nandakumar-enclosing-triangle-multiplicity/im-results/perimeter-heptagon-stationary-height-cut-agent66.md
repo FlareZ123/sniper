@@ -36,7 +36,11 @@ For the elimination, put A=a^2-7a+9, U=(5-a)Q-4A, and V=(1-a)Q+12a-4a^2. The bou
     Pi(a,Q)=4Q^2+(a^2+18a-27)Q+4a^3.
 
 For 0<a,Q<1, Pi is strictly increasing in a and strictly decreasing in Q:
-`dPi/da=(2a+18)Q+12a^2>0` and `dPi/dQ=8Q+a^2+18a-27<0`. Moreover Pi(a,0)>0 and Pi(a,1)<0 for a<1, so there is a unique root Q0(a) in (0,1). Since a0(Q) is increasing, a<=a0(Q) is equivalent to Q>=Q0(a), hence Pi(a,Q)<=0. This gives a root-free endpoint precheck: a box may be rejected before the m0 bisection when Pi(a.lo,Q.hi)>0. It is exactly equivalent to the existing minheight bound, not a stronger mathematical restriction; its potential benefit is avoiding root-solve work. It has not yet been benchmarked or added to the checker.
+`dPi/da=(2a+18)Q+12a^2>0` and `dPi/dQ=8Q+a^2+18a-27<0`. Moreover Pi(a,0)>0 and Pi(a,1)<0 for a<1, so there is a unique root Q0(a) in (0,1). Since a0(Q) is increasing, a<=a0(Q) is equivalent to Q>=Q0(a), hence Pi(a,Q)<=0. The discriminant factors as (a^2+18a-27)^2-64a^3=(1-a)(9-a)^3. Hence the smaller root is
+
+    Q0(a)=(27-18a-a^2-sqrt((1-a)*(9-a)^3))/8.
+
+Since Pi(a,0)>0 and Pi(a,1)<0, this is the unique root in (0,1), and Pi<=0 iff Q>=Q0(a). Also Q0 is increasing because Pi increases in a and decreases in Q. Thus a box may be rejected before the m0 bisection when Q.hi<Q0(a.lo), using one square root instead of the root solve. This is exactly equivalent to the existing minheight bound, not a stronger mathematical restriction; it has not yet been benchmarked or added to the checker.
 
 ## Why evaluate it separately?
 

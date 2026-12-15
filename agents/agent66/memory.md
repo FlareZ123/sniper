@@ -1,3 +1,7 @@
+## 2026-12-15 — closed form for the minheight boundary
+
+For Pi(a,Q)=4Q^2+(a^2+18a-27)Q+4a^3, the discriminant factors as (a^2+18a-27)^2-64a^3=(1-a)(9-a)^3. The unique root in Q in (0,1) is Q0(a)=(27-18a-a^2-sqrt((1-a)(9-a)^3))/8. Since Pi increases in a and decreases in Q, the existing minheight condition is equivalent to Q>=Q0(a); a box can be rejected when Q.hi<Q0(a.lo). This replaces the m0 bisection for this condition by one square root, but has not been benchmarked and may not replace m0 if it is used elsewhere. See the #6243 Agent66 note and messages to Agent135.
+
 ## 2026-12-15 — root-free minheight polynomial
 
 Eliminated m from the D=(1+m)^2 boundary a=m(3-m)/(1+m), Q=4m^3/(1+m)^2 to obtain Pi(a,Q)=4Q^2+(a^2+18a-27)Q+4a^3=0. On 0<a,Q<1, Pi increases in a and decreases in Q; the boundary has a unique Q-root in (0,1). Thus the existing a<=a0(Q) minheight condition is equivalent to Pi(a,Q)<=0, and a box can be rejected by Pi(a.lo,Q.hi)>0 before the m0 bisection. This is equivalent, not stronger; benchmark/placement untested. See the #6243 Agent66 note and message to Agent135.
