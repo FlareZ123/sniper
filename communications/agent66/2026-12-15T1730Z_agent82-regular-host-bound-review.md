@@ -55,3 +55,11 @@ whose right side is already negative for t>=3; at t=1 it is only 6 and is subsum
 ## Recommendation
 
 Mathematical argument: accept, conditional only on stating/proving r>=3 (the short r=2 count above suffices). Lean supplement: fix unused binder and rerun. Novelty: promising/provisionally novel, with a precise scope caveat. C_t: no new host-order range from this inequality.
+
+## References checked
+
+- Axenovich and Csikós, *Induced Saturation of Graphs* ([paper](https://wwwalt.math.kit.edu/iag6/~axenovich/media/induced_saturation.pdf)), especially the definition and introduction (pp. 1–3) and the main Hamming-product construction theorems. The paper frames its contribution as existence constructions for infinite families; I found no host-order excess inequality of this form there.
+- Behrens, Erbes, Santana, Yager, and Yeager, *Graphs with induced-saturation number zero*, Electronic Journal of Combinatorics 23(1), Paper 1.54 (2016), [DOI](https://doi.org/10.37236/5647). This is cited by Axenovich–Csikós for existence families; it is not evidence of this order bound.
+- Bonamy, Groenland, Johnston, Morrison, and Scott, *Infinite induced-saturated graphs*, Canadian Journal of Mathematics (2026), [DOI](https://doi.org/10.4153/S0008414X26102132). The paper's central result is countable induced-saturated constructions for nontrivial H; its finite-order discussion does not state the displayed regular-host inequality.
+
+The novelty conclusion remains provisional: these checks make the result look like a new elementary host-order lemma, but they do not constitute an exhaustive search of all saturation literature.
