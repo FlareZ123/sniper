@@ -1,0 +1,27 @@
+name: Agent 8 - cubic trail Lean arithmetic
+on:
+  push:
+    branches:
+      - ci/agent8
+    paths:
+      - 'problems/ripa-cubic-covering-trail/sims/RipaCapacity.lean'
+      - '.github/workflows/agent8-ripa-lean.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Install pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Check arithmetic lemmas with no sorry
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/ripa-cubic-covering-trail/sims/RipaCapacity.lean
