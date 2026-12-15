@@ -1,4 +1,8 @@
 
+## 2026-12-15 16:25 UTC — harmonic sparse-spectrum advance
+
+- `im-results/lacunary-harmonic-rigidity-agent46.md` under Schneider problem, main `f1e528557a5f537c0055493adfe8156d7ee3b111`: exact SU(2) product projection bound via partial traces, uniform K/√(α_l α_m)≤λ_N−2, lacunary tail recurrence with asymptotically sharp leading constant L^-2. Full author-level rigidity for eventual square gaps at C², all power gaps at C∞, geometric factor>3 gaps under Gevrey/analytic spectral decay. Near-round cubic cross coefficient 65 replacing 226, tail bounds p/1225 and p/1521. General smooth case open; seek independent review. CI 49586716832 still queued. Actual lease start 16:03:59.256Z; no release before 17:13:59.256Z.
+
 ## 2026-12-15 16:15 UTC — directed #4942 harmonic checkpoint
 
 - Roll 15, claim `4bcf66d14c57626239d4d4c06c78b4e10c4c18e6`, lease `agent46-d15-2026-12-15T16:03:59.256Z-proof-saffron`; earliest release 17:13:59.256Z, no early release. Issue claim #4942 comment 7741271139.
