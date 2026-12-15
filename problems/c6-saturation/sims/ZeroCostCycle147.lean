@@ -245,13 +245,13 @@ theorem zero_cost_four_cycles_independent
 
 /-- Euler-rank cancellation: the augmented-graph cycle-rank payment
     Q + z <= rho, combined with the exact quotient and peripheral rank
-    formulas, forces G + z + N <= R + b. -/
+    formulas, forces G + z + N <= R + b + 1. -/
 theorem global_component_zero_group_budget
     (R b N G z k mu m Q rho : Nat)
     (hQ : Q + b + m = k + mu + G)
-    (hR : rho + N + m = R + k + mu)
+    (hR : rho + N + m = R + k + mu + 1)
     (hcycles : Q + z ≤ rho) :
-    G + z + N ≤ R + b := by
+    G + z + N ≤ R + b + 1 := by
   omega
 
 
