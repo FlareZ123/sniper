@@ -2,11 +2,10 @@
 """Independent finite regression for Agent150's mixed-conductor certificate.
 
 The exact lower bound is analytic; these tests check the strict Lean arithmetic
-certificate and independently reconstruct the matching CRT upper witnesses.
+certificate and independently reconstruct CRT upper witnesses.
 """
 from pathlib import Path
 import subprocess
-
 from sympy import Poly, Symbol, cyclotomic_poly, totient
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -46,7 +45,7 @@ def divisors(n):
 
 
 def upper_witness(q, m):
-    assert q >= 2 and q & (q - 1) == 0 and m >= 3 and m % 2 == 1
+    assert q >= 2 and q % 2 == 0 and m >= 3 and m % 2 == 1
     n = q * m
 
     def H(y):
@@ -76,7 +75,7 @@ def upper_witness(q, m):
 def main():
     check_lean()
     cases = [(q, m) for q in (2, 4, 8, 16) for m in (3, 9, 27, 81)]
-    cases += [(32, 3), (64, 3), (32, 9)]
+    cases += [(32, 3), (64, 3), (32, 9), (20, 9)]
     for q, m in cases:
         rank = upper_witness(q, m)
         print(f"PASS: q={q}, m={m}, order={q*m}, exact CRT rank={rank}")
