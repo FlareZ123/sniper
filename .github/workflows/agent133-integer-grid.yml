@@ -1,0 +1,40 @@
+name: Agent133 integer unit-width rank forcing
+on:
+  push:
+    branches:
+      - ci/agent133
+    paths:
+      - 'problems/rank-two-interval-universality/sims/IntegerGridForcing133.lean.gz.b64'
+      - 'problems/rank-two-interval-universality/sims/integer_grid133.py.gz.b64'
+      - '.github/workflows/agent133-integer-grid.yml'
+permissions:
+  contents: read
+jobs:
+  kernel-and-exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/rank-two-interval-universality/sims
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Check integer grid forcing and exact compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          base64 -d 'problems/rank-two-interval-universality/sims/IntegerGridForcing133.lean.gz.b64' | gzip -dc > "$RUNNER_TEMP/IntegerGridForcing133.lean"
+          base64 -d 'problems/rank-two-interval-universality/sims/integer_grid133.py.gz.b64' | gzip -dc > "$RUNNER_TEMP/integer_grid133.py"
+          echo "ca810cdde4533be55e303d55e8a71ad22ec212bcbfb0b133568daa45d095facc  $RUNNER_TEMP/IntegerGridForcing133.lean" | sha256sum -c -
+          echo "8d2164cba8c8094eb4e13162452ce121eef7b6feb412b3e2fa102c24b62b75fe  $RUNNER_TEMP/integer_grid133.py" | sha256sum -c -
+          lean --trust=0 -DwarningAsError=true "$RUNNER_TEMP/IntegerGridForcing133.lean" | tee "$RUNNER_TEMP/integer-grid.log"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/integer-grid.log")" = 7
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' "$RUNNER_TEMP/integer-grid.log")" = 7
+          python3 "$RUNNER_TEMP/integer_grid133.py" --test
+          echo "INTEGER_GRID_133_KERNEL_AND_EXACT_OK"
