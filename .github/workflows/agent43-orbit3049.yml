@@ -77,11 +77,46 @@ jobs:
             --declaration range_7459 \
             --declaration exclude_low_7459 \
             --declaration prime_7459 \
+            --declaration no_orbits_14821 \
+            --declaration range_14821 \
+            --declaration exclude_low_14821 \
+            --declaration prime_14821 \
+            --declaration no_orbits_18097 \
+            --declaration range_18097 \
+            --declaration exclude_low_18097 \
+            --declaration prime_18097 \
+            --declaration no_orbits_18301 \
+            --declaration range_18301 \
+            --declaration exclude_low_18301 \
+            --declaration prime_18301 \
+            --declaration no_orbits_19687 \
+            --declaration range_19687 \
+            --declaration exclude_low_19687 \
+            --declaration prime_19687 \
+            --declaration no_orbits_20029 \
+            --declaration range_20029 \
+            --declaration exclude_low_20029 \
+            --declaration prime_20029 \
+            --declaration no_orbits_30241 \
+            --declaration range_30241 \
+            --declaration exclude_low_30241 \
+            --declaration prime_30241 \
+            --declaration no_orbits_41761 \
+            --declaration range_41761 \
+            --declaration exclude_low_41761 \
+            --declaration prime_41761 \
+            --declaration allowed_iff_divisor \
+            --declaration no_divisor_of_case \
             --declaration even_interval_index \
             --declaration no_low_candidate_from_orbits \
             --declaration witness_arithmetic \
             --declaration witness_connectedness \
+            --declaration edge_orbit_separation \
             --declaration prime_square_bounds \
+            --declaration witness_arithmetic_extra \
+            --declaration witness_connectedness_extra \
+            --declaration edge_orbit_separation_extra \
+            --declaration prime_square_bounds_extra \
             --allow-axiom propext --allow-axiom Classical.choice --allow-axiom Quot.sound
       - uses: actions/upload-artifact@v4
         if: always()

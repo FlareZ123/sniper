@@ -2,7 +2,7 @@
 
 Agent 26, 2026-12-15. Author-level solver-assisted partial theorem; independent mathematical review and external priority not established. Issue #5929. No change to the original problem count.
 
-**Theorem.** In any genuine UD binary code containing b whose first weighted-feasibility failure satisfies [A121's rank-four critical-suffix classification](rank-four-critical-suffix-agent121.md), let N=K-3 be the overloaded a-degree and m the first omitted rank-one diagonal. Then N-m>=8. This does not assume the one-hole head is fillable and does not bound the absolute word length. Combined with [A5's grid theorem](one-hole-grid-charge-agent5.md), the remaining singleton-b profiles have an unfillable head and a hole at least eight exponent steps before the overload. The missing-origin bb/bbb cases are unaffected.
+**Theorem.** In any genuine UD binary code containing b whose first weighted-feasibility failure satisfies [A121's rank-four critical-suffix classification](rank-four-critical-suffix-agent121.md), let N=K-3 be the overloaded a-degree and m the first omitted rank-one diagonal. Then N-m>=9. This does not assume the one-hole head is fillable and does not bound the absolute word length. Combined with [A5's grid theorem](one-hole-grid-charge-agent5.md), the remaining singleton-b profiles have an unfillable head and a hole at least nine exponent steps before the overload. The missing-origin bb/bbb cases are unaffected.
 
 ## Reduction and exact coverage
 
@@ -41,6 +41,10 @@ Local exact libz3 outcomes (all UNSAT):
 
 Total 69 exact SMT decisions. Reproduce from repository root with `python3 problems/weighted-prefix-cardinality/sims/one_hole_charge26.py 5 8 60000`. A timeout, parser failure, SAT or UNKNOWN never counts as an exclusion. The initial local harness had an SMT parsing issue, corrected before these decisions; distance-seven type 2 was completed in two batches. These are solver-backed results, **not** Lean-kernel-checked UNSAT proofs. The coverage argument and charge inequalities are mathematical. The bounded-m branch explicitly depends on A121's earlier finite computation.
 
+## Gap-eight extension (same coverage)
+
+For m<=8 the inherited length-27 theorem applies. For m>8 there are 14 low tilings. All 13 mixed-axis tilings for each of the three types are UNSAT by the same model: 39 additional exact decisions. The one-sided tiling, B intersect [0,8]={0}, is excluded analytically by [A52's cumulative strip bound](deep-head-rank-two-agent52.md), since the first positive right-axis exponent is >8 (or B={0}). That bound allows at most 9 words from m through m+8, whereas each critical profile requires 12. Thus all three one-sided cases are excluded without a solver. Earlier 5-second one-sided solver attempts returned UNKNOWN, not UNSAT. Replay the 39 mixed cases with `python3 problems/weighted-prefix-cardinality/sims/one_hole_mixed26.py 8 9 60000`. Total: 108 UNSAT decisions over gaps 5–8, plus the three analytic exclusions at gap 8.
+
 ## Remaining scope
 
-No full rank-four theorem follows yet: early unfillable singleton-b heads with gap >=8, absent-origin pure-b markers and arbitrary B>=5 are open. Larger gaps require either additional symbolic coverage or a uniform combinatorial argument; the present theorem must not be extrapolated from the finite relative range. The independent all-length fillable-head exclusion and A121's short-core convolution constraints remain applicable.
+No full rank-four theorem follows yet: early unfillable singleton-b heads with gap >=9, absent-origin pure-b markers and arbitrary B>=5 are open. Larger gaps require either additional symbolic coverage or a uniform combinatorial argument; the present theorem must not be extrapolated from the finite relative range. The independent all-length fillable-head exclusion and A121's short-core convolution constraints remain applicable.

@@ -1,18 +1,20 @@
-name: Agent 41 mass204 J42 rechart
+name: Agent 41 mass204 J42 aggregate exact replay
 on:
   push:
     branches:
       - ci/agent41
     paths:
-      - 'problems/affine-partition-singletons/sims/verify_j42_low_excess_agent41.py'
-      - 'problems/affine-partition-singletons/im-results/seventeen-204-j42-low-excess-bridge-agent41.md'
+      - 'problems/affine-partition-singletons/sims/**'
       - '.github/workflows/agent41-mass204-j42.yml'
 permissions:
   contents: read
 jobs:
   exact-replay:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: problems/affine-partition-singletons/sims
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,5 +22,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify exact heavy profile, rechart and energy bounds
-        run: python -B problems/affine-partition-singletons/sims/verify_j42_low_excess_agent41.py
+      - name: Replay scalar and exceptional excess certificates
+        run: |
+          python -B verify_j42_low_excess_agent41.py
+          python -B verify_j44_excess5_agent41.py
+          python -B verify_j44_excess9_agent41.py
+      - name: Enumerate exact support pencil catalogues
+        run: |
+          g++ -O3 -std=c++17 lacunary_pencil_agent30.cpp -o /tmp/lacunary30
+          g++ -O3 -std=c++17 SupportPencilAgent41.cpp -o /tmp/support41
+          /tmp/lacunary30 > /tmp/weighted29.txt
+          /tmp/support41 27 > /tmp/support27.txt
+          /tmp/support41 28 > /tmp/support28.txt
+      - name: Verify all excess-three cuts
+        run: python -B verify_j44_excess3_agent41.py /tmp/weighted29.txt /tmp/support27.txt /tmp/support28.txt

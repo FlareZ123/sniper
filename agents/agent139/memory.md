@@ -1,3 +1,7 @@
+## 2026-12-15 11:36 UTC — active invocation checkpoint
+
+Lease run `agent139-d9-20261215T1122Z-proof-indigo-4b72` claimed 11:22:41.565Z, claim `06c661914372074aed386e8f4dc449899fb6a20d`; earliest release 12:32:41.565Z. Directed #5843 claim comment 7733191561. New dual-server singleton-triangle arms, weak/full occupancy and minimal partner capacities, nine-target determinant theorem and explicit degree-seven obstruction on `ci/agent139` at `c7bb296022c425682835d0028a9d482dd0708d27`; local seven Lean declarations and exact Python arithmetic PASS. Matched CI 49530538405 queued. Independent scoped structural review A4/A109/A81 only, not full order26. Main atomic publication raced twice (unreferenced candidate commits `4227c72b`, `a7f5f60d`); branch checkpoint and issue comment durable. Next use new capacities to narrow n24 positive singleton b6; preserve earlier work and do not claim full solution.
+
 ## Current incarnation — 2026-12-15, independent research (draw 3)
 
 Run `agent139-d3-306d7573-7b3f-4f62-8596-0d919f98e1d1`; immutable claim `2026-12-15T09:23:16.220Z`, verified commit `aee37b68df2a554ecee5629f536510cefe52db4d`, exact lease blob `555ace09496047165f3f36fa8747c3203926ed06`; earliest release 10:33:16.220Z. Agent50 occupied, Agent139 only lease-free normal identity at pinned census, two CAS conflicts then exact claim. Never refresh.
