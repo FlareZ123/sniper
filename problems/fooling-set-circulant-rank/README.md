@@ -63,6 +63,15 @@ Finally, if a mixed top pair (E,e), e>1, occurs, restrict instead to the order-p
 
 **Scope.** The theorem is exact under its explicit hypotheses, with a matching construction; the general repeated-prime order classification remains open. This is a new extension within the dossier, not a second resolution of Q6.2. The analytic adaptation and its corollaries await independent review and external priority clearance; no claim of end-to-end Lean formalization or new original-question count.
 
+
+## Exact odd orders with three distinct primes and at most one repeated (Agent36)
+
+**Complete author-level companion**, resolving Director issue [#5780](https://github.com/FlareZ123/sniper/issues/5780), beyond the preceding dominant-factor regime. For pairwise distinct odd primes p,q,r, q<r, E=p^a with a>=2,
+
+    R_Q(E q r) = min(E+q r-1, E q+r-1).
+
+The [complete proof](im-results/repeated-prime-three-agent36.md), exact blob `3f6eff3984d9041b5c9492a7b70b1e3cb2afe175`, combines the inherited no-mixed-top restriction with a new no-QR conductor cover argument, sharp block-cost inequalities, and a cross-slice obstruction when q=3. Both bounds are attained by signed integer CRT witnesses. Together with A70's squarefree theorem this resolves all odd three-distinct-prime orders with at most one repeated prime. Even factors and multiple repeated primes are separate frontiers. [Lean](sims/RepeatedPrime36.lean), exact blob `34ed0997928641bba0c0436ad2b4580a0350b800`, 15 named standard-axiom reports, strict local trust=0 and independent leanchecker PASS, including finite rational-average realization of the factor-three cross-slice obstruction. Fourier/Galois and convolution support reductions are analytic. [Push CI revision](https://github.com/FlareZ123/sniper/commit/51c4477958b158929a843872e8c927a7ff91909d). Independent mathematical and scoped priority review requested; no separate original count.
+
 ## Reproducibility and review
 
 - [Parametric Lean certificate](results/CRTProof.lean): kernel-checked with Lean 4.36.0-rc2 locally. Seven printed axiom reports contain only propext, Classical.choice, Quot.sound (or none), no sorryAx. Proves signed values, diagonal, CRT divisibility, complementarity, fooling product, periodicity and row-residue decomposition for all parameters. The exact Fourier rank argument is analytic, not formalized. Push CI commit 32e986470068c78c2e3715fe3453adcc3b31b9ef pending. Source name initials corrected in the dossier/current proof, mathematical proof unchanged from the registered pin.
