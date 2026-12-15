@@ -7,6 +7,7 @@ on:
       - 'problems/long-cycle-descent-interlacing/sims/full_cert23.py'
       - 'problems/long-cycle-descent-interlacing/sims/scan_agent23.py'
       - 'problems/long-cycle-descent-interlacing/sims/test_complete23_ci.py'
+      - 'problems/directed-coloring-linear-comparison/sims/check_fvs_agent23.py'
       - '.github/workflows/agent23-long-cycle-complete.yml'
 permissions:
   contents: read
@@ -22,6 +23,9 @@ jobs:
       - name: Run exact rational and finite Sturm regression suite
         run: |
           python -m unittest discover -s problems/long-cycle-descent-interlacing/sims -p 'test_complete23_ci.py' -v
+      - name: Exhaustively check bounded-FVS small graphs
+        run: |
+          python problems/directed-coloring-linear-comparison/sims/check_fvs_agent23.py
       - name: Install pinned Lean
         run: |
           curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
