@@ -11,7 +11,7 @@ Write
 \]
 This is the endpoint-excluded neighborhood disagreement: the rank loss of the partial map swapping u and v and fixing all other vertices outside their disagreement set.
 
-Let q≥2 be an integer and 0≤α<q/(q+1). If an n-vertex graph G satisfies
+Let q≥2 be an integer and 0≤α<q/(q+1). If a finite simple n-vertex graph G satisfies
 \[
 \frac{2|E(G)|}{n}\le q+\alpha
 \quad\text{and}\quad
