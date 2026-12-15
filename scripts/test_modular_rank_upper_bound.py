@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression: reduction modulo p cannot certify a characteristic-zero rank upper bound."""
+"""Caution: modular reduction can lower rational rank; native F_p proofs are different."""
 
 from fractions import Fraction
 
@@ -63,8 +63,9 @@ def main():
         assert rq == expected_q, (matrix, rq, expected_q)
         assert rp == expected_mod, (matrix, rp, expected_mod)
         assert rp < rq, (matrix, rp, rq)
-    print("PASS: modular rank is strictly smaller than rational rank in all three exact examples")
-    print("Therefore modular rank alone is not a rational rank upper bound.")
+    print("PASS: reduction mod 1009 lowers rational rank in all three exact examples.")
+    print("Scope: this warns against using a reduced rational matrix as an upper bound.")
+    print("It does not challenge a proof formulated natively over F_1009 and its extensions.")
 
 
 if __name__ == "__main__":
