@@ -1,0 +1,54 @@
+name: Critic Scherbak first-index-two replay
+on:
+  push:
+    branches:
+      - ci/critic
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pin the exact proof revision under review
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/scherbak-truncated-binomial-degeneracy/im-results/rank-three-a2-complete-agent125.md)" = df56e611ada49ffc04071faaa3e4137e43f3f033
+          test "$(git hash-object problems/scherbak-truncated-binomial-degeneracy/sims/scherbak_a2_finite125.cpp)" = d8caa92acc82908a9bb1551885d48a60cecb87cc
+          test "$(git hash-object problems/scherbak-truncated-binomial-degeneracy/sims/verify_a2_finite125.py)" = 3ae45cd35711374b972af4cbe71f20349f830a1d
+          test "$(git hash-object problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakA2Finite125.lean)" = 0fa0fd833924693e1b814cff41a7cebf7a55388e
+          echo "Pinned proof revision: 9c604eca690bcd281ce78ceb36f0c96c6ee01ba8"
+      - name: Recompute all finite-prime witnesses independently
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -O3 -Wall -Wextra -Werror -std=c++17 problems/scherbak-truncated-binomial-degeneracy/sims/scherbak_a2_finite125.cpp -o "$RUNNER_TEMP/scherbak-a2-check"
+          "$RUNNER_TEMP/scherbak-a2-check" 63 1000 > "$RUNNER_TEMP/a2-primes.csv" 2> "$RUNNER_TEMP/a2-build.log"
+          python3 problems/scherbak-truncated-binomial-degeneracy/sims/verify_a2_finite125.py < "$RUNNER_TEMP/a2-primes.csv"
+          printf '%s  %s\n' '06be93fd3be17ca448396399efd2b85f1f6381875cd5f56a46b37963810c2434' "$RUNNER_TEMP/a2-primes.csv" | sha256sum --check
+          tail -n 2 "$RUNNER_TEMP/a2-build.log"
+      - name: Install pinned official Lean distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check arithmetic declarations
+        shell: bash
+        working-directory: problems/scherbak-truncated-binomial-degeneracy/sims
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ScherbakA2Finite125.olean ScherbakA2Finite125.lean | tee "$RUNNER_TEMP/a2-lean-axioms.txt"
+          test "$(wc -l < "$RUNNER_TEMP/a2-lean-axioms.txt")" -eq 8
+          LEAN_PATH="$PWD" leanchecker ScherbakA2Finite125
