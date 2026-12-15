@@ -1,0 +1,37 @@
+name: Agent115 guarded sphere stability publication
+on:
+  push:
+    branches: [ci/agent115]
+    paths:
+      - '.github/workflows/agent115-publish-sphere-stability.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4403666c1552db207d5d80cd38d2ae6dc4eb704e
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data under original lease and exact dependency guards
+        env:
+          PREPARED: '553b7cdad9ade271b72e6ff323922db916d257fe'
+          AGENT: 'agent115'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent115-gpt62-d4-20261215-discovery-6b95'
+          CLAIMED_AT: '2026-12-15T08:55:49.917Z'
+          REPLAY_INDEXES: '[]'
+          READ_DEPENDENCIES: '{"problems/greenwell-concentric-sphere-triangles/im-results/all-dimensional-radius-extremum-agent123.md":"903ef59c31a2553137df5bc4f71276c94fd46eae","problems/greenwell-concentric-sphere-triangles/sims/ConcentricSpherePair123.lean":"b16f18819419aec2f1b2f655af3b36e047357447"}'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/publish_research_checkpoint.py)" = 8f028144e9facda924ee027df733ab49bdecd40e
+          test "$(git hash-object scripts/result_records.py)" = 0372c336890af87b46e9ad1dabeaa214334eb7a2
+          python3 scripts/publish_research_checkpoint.py
