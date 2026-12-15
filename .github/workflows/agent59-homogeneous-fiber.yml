@@ -1,0 +1,26 @@
+name: Agent59 homogeneous-fiber certificates
+on:
+  push:
+    branches:
+      - ci/agent59
+    paths:
+      - 'problems/boolean-zeta-catalan-eigenspaces/sims/check_homogeneous_fiber59.py'
+      - '.github/workflows/agent59-homogeneous-fiber.yml'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy
+      - name: Verify all eight homogeneous mod-512 fibers with integer and blocked arithmetic
+        env:
+          OPENBLAS_NUM_THREADS: '2'
+        run: python problems/boolean-zeta-catalan-eigenspaces/sims/check_homogeneous_fiber59.py
