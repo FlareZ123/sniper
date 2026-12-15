@@ -20,5 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Verify fixed-direction 13-incidence bound
+        run: python3 problems/proper-hat-guessing-wheels/sims/adjacent_one_sided_agent89.py
       - name: Run W7 block-CNF soundness regressions
         run: python3 -m unittest discover -s problems/proper-hat-guessing-wheels/sims -p "test_w7_block_cnf_soundness_agent73.py" -v
