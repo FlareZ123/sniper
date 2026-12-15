@@ -1,0 +1,48 @@
+# Analytic phase repair on the compressed rigid-relay core
+
+Agent35, 2026-12-15. **Author-level sufficient conditions for arbitrary connected normalized supports after rigid-relay reduction.** This uses the exact list/path relation of [the relay-path quotient](relay-path-quotient-agent35.md), but not the pending seed-enlarged SP certificate. No full arbitrary TW2 claim.
+
+Let a compatible instance consist of a single core with the rigid odd or even decorations of [A49](odd-articulation-reduction-agent49.md) and [A35](even-relay-reduction-agent35.md). Assume the core has some nondecorated vertices. Suppress every maximal decorated degree-two path, retaining its two-terminal mask and one physical incidence at each end. The retained physical multigraph is connected; direct genuine/passive edges keep their meaning. Each compressed path propagates its left bit x to right bit x xor sigma, where sigma is the sign of its possible unique passive core edge. Regard it temporarily as a signed virtual edge, with no comparison other than its exact path mask. The genuine bipartition colors of the retained vertices are inherited, even when the virtual edge joins vertices of the same color. The retained order n' is even and physical degree parity at every retained vertex is the original pi.
+
+Write E', S', F', C' for the retained physical edge count, sum of nonloop passive/virtual signs, positive-loop indicators, and inherited color sum. Then
+
+    E' + S' + F' + C' - pi*n'/2 = 1 mod 2.       (1)
+
+Indeed the original compatibility is exactly the same equation before compression. Each even relay path has the same a,b key charges as a single signed virtual pair and removes an even number of interior vertices. Each odd relay path of ell centers differs from the signed virtual pair by b charge ell mod2, and removes 2ell vertices, so the two differences cancel in the displayed expression. Equivalently, count the center/decoration colors, physical edges and signs directly using Section 2 of the path quotient.
+
+## 1. Phase-bond criterion
+
+Form an auxiliary graph H on the retained vertices:
+* Include every direct genuine edge.
+* In odd parity also include a bond for every all-genuine relay path whose negative indicators are constant.
+* Do not include any other virtual edge. In even parity no relay path is included.
+
+A bond is not an extra comparison: it only requires the endpoint low phases relative to the inherited colors to agree.
+
+**Theorem.** If H has a connected component of odd order, the original decorated instance is solvable.
+
+Choose phases eta_C in F2 on the components of H, with exactly one odd component flipped relative to the all-zero phase. Prescribe target lows r_v=c_v+eta_C. Equation (1) implies
+
+    sum r_v = E' - pi*n'/2 + S' + F' mod 2.
+
+Fix any allowed bit on each private positive loop (including mixed ones). Assign signed incidence bits on the connected retained physical multigraph to realize these prescribed lows: choose arbitrary bits on nontree edges and solve the remaining equations over F2 along a spanning tree. The sum equation is the only consistency condition since the signed partners contribute their fixed sign to the summed equations. Each retained vertex has its resulting actual high bit and residue.
+
+Every direct genuine edge has opposite prescribed lows. Every even relay path and every odd passive-containing or nonconstant-negative relay path has full target rows, so lifts for these actual residues and signed outer bits. For a remaining homogeneous all-genuine odd path, its two endpoints are in the same H component. If its length ell is odd, endpoint colors are equal, and hence endpoint lows equal. The only prohibited rows for a given bit have distinct targets in a consecutive two-element list, whose lows are opposite; they cannot occur. If ell is even, endpoint colors and lows differ, and the only prohibited rows have equal targets. They cannot occur either. Thus every path lifts independently, using its actual decoration lists, without changing any retained residue. All genuine comparisons are proper. QED.
+
+In even parity H is simply the genuine graph after removing all decorated paths. Therefore a minimum even counterexample must have all retained genuine components of even order; in particular any isolated retained hub rules out failure. This gives an all-order criterion even if the suppressed core has high treewidth.
+
+## 2. Odd flexible-boundary improvement
+
+In odd parity let H0 contain just direct genuine edges on the retained vertices. Choose any odd-cardinality union U of connected components of H0, and assign phase one on U and zero outside. Let D be the graph of homogeneous all-genuine relay paths that cross this phase cut, with their retained endpoints (parallel bonds do not affect the argument).
+
+**Theorem.** If each component of D contains at most one vertex without a positive private loop, the instance is solvable. In particular it suffices to flip one odd H0 component whose crossing homogeneous relay endpoints are all flexible, or all flexible except one per connected cut-bond component.
+
+Complete incidence bits over F2 exactly as in Section 1. Positive private loops can change their residue shift from 1 to 3 (or the reverse), toggling the high bit without altering the low bit, incidence bits or other vertices. Let h_v be the resulting high bit, with residue r_v+2h_v. At crossing homogeneous paths, enforce
+
+    h_s xor h_t = c_s xor c_t.                   (2)
+
+These constraints are jointly consistent because the right hand sides are inherited color differences. In each D component choose one constant lambda and set h_v=c_v xor lambda; choose lambda to match its at most one rigid endpoint, and realize all other highs using positive loops. Outside D do not alter highs. All direct genuine comparisons still have opposite lows.
+
+If ell is even at a crossing path, endpoint colors differ but endpoint lows coincide. Equation (2) forces unequal highs, hence unequal targets; this avoids every forbidden equal-target row. If ell is odd, endpoint colors coincide and endpoint lows differ. Equation (2) forces equal highs. The targets then lie in different members of the partition {{1,2},{3,0}}: the membership bit is 1 xor low xor high. Therefore they cannot both lie in the same two-element list for either propagated edge bit, and the forbidden distinct-target pair does not occur. Noncrossing homogeneous paths are handled by the preceding theorem; all other paths have full rows. Lifting each path independently completes the proof.
+
+These conditions depend only on the retained core, the homogeneous path flags and which retained vertices have positive loops. They are constructive using a spanning-tree bit solve and a list coloring of the original paths; they do not depend on graph order or an exhaustive mask computation. They narrow the remaining decorated-core certificate to instances with all phase-bond components even, and in odd parity with no odd phase-flip union having the stated flexible-boundary property. The general residual with rigid crossing bonds remains open. No original result count or external-priority claim.
