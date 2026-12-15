@@ -1,12 +1,12 @@
 # Classification of the exceptional shifts in Sun's primitive-product problem
 
-**Status (2026-12-15):** complete author-level candidate theorem, not yet independently reviewed; the original universal statement was already refuted externally. Exact finite exploration produced the counts below; the consolidated checker is being replayed in CI. Do not count this as a new refutation of Sun's original conjecture.
+**Status (2026-12-15):** independent simplified proof candidate for an externally claimed complete classification, not a new original solution. Exact finite exploration produced the counts below; the consolidated checker is being replayed in CI. Do not count this as a new refutation or as first classification.
 
 ## Theorem
 
 Let F be a finite field of order q>7 and a in F. There is a cyclic ordering of F* in which a+xy is primitive for every consecutive pair x,y **if and only if (q,a) is not (11,2)** (where 2 denotes the prime-field element).
 
-This strengthens the already published/documented partial results to a classification of the full exception set. It uses no numerical eigenvalue computations, heuristic Hamilton search, or unproved graph conjecture. The infinite part uses the classical Chvátal–Erdős theorem, the standard Jacobi-sum estimates, and elementary arithmetic. The finite part has deterministic exact arithmetic and constructive certificates.
+This gives a compact independent constructive replay of the externally claimed full exception set. It uses no numerical eigenvalue computations, heuristic Hamilton search, or unproved graph conjecture. The infinite part uses the classical Chvátal–Erdős theorem, the standard Jacobi-sum estimates, and elementary arithmetic. The finite part has deterministic exact arithmetic and constructive certificates.
 
 ### 1. Source and priority
 
@@ -16,7 +16,7 @@ Luo and She, *A Conjecture on Circular Permutations over Finite Fields*, arXiv:2
 
 Sai Smaran S B, *Primitive-Product Circular Permutations over Finite Fields: The Shifts Minus One and Plus One in Sun's Conjecture*, arXiv:2612.16111v1 (10 Dec 2026), proves all q>7 for shifts ±1 and gives a stronger analytic threshold for nonprimitive nonzero shifts (Remark 1.2). https://arxiv.org/html/2612.16111v1 . The arbitrary primitive shifts are not claimed covered by that work.
 
-The Omega Institute's *trureturing* formal result, snapshot 131bffa (page last changed 9 Oct 2026), already refutes Sun at (11,2), and explicitly leaves the complete exception classification open: https://the-omega-institute.github.io/trureturing-mdbook/Problems/sun-2013-circular-primitive-permutation-refutation.html . It reports direct checks through fields of order 19. We do not claim priority for this counterexample or the partial results. The present theorem classifies every admissible pair, including primitive shifts; a bounded source/title/exception search on 15 Dec 2026 found no prior all-pair classification. Independent priority review remains necessary.
+The Omega Institute's *trureturing* formal result, snapshot 131bffa (page last changed 9 Oct 2026), already refutes Sun at (11,2), and explicitly leaves the complete exception classification open: https://the-omega-institute.github.io/trureturing-mdbook/Problems/sun-2013-circular-primitive-permutation-refutation.html . It reports direct checks through fields of order 19. A broader title search subsequently located Evidence Press, *A primitive circle—with one exception*, version 1.1.0-candidate, 12 Oct 2026, DOI 10.5281/zenodo.23307915, https://evidencepress.org/releases/sun-circular-primitive-permutation/ . It states the identical all-pair classification as Theorem 2, using 510 residual field orders, 3,472,147 regenerated cycles and 84,645,360,506 cyclic adjacency checks, with the infinite branch imported from Luo–She. It is an unrefereed internally checked computer-assisted candidate. Therefore classification priority is **REJECTED**, irrespective of whether the prior authors' verification is complete. Our contribution is independent evidence and a materially shorter proof: the elementary all-large-q estimate avoids the imported numerical threshold; the exact stronger cut inequality reduces the field residual to 141; and two-reflection certificates cover all but 22 positive pairs without generating millions of explicit cycles. This is precisely the direct-construction direction their report leaves as further work. Novelty of the sharper method, not the classification, remains to be reviewed.
 
 ### 2. Analytic reduction for nonzero shifts
 
