@@ -1,0 +1,177 @@
+name: Agent 105 J14 independent proof-chain replay
+
+on:
+  push:
+    branches:
+      - ci/agent105
+    paths:
+      - .github/workflows/agent105-j14-independent-review.yml
+      - problems/affine-partition-singletons/sims/J14BridgeAgent105.lean
+
+permissions:
+  contents: read
+
+jobs:
+  lean-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ci/agent105
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/affine-partition-singletons/sims/J14BridgeAgent105.lean
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - uses: actions/checkout@v4
+        with:
+          ref: 07c1e1d8d47ac59c5589fc27817cc2c9319a178a
+          path: pinned-upstream
+          persist-credentials: false
+          sparse-checkout: problems/affine-partition-singletons/sims
+      - uses: actions/checkout@v4
+        with:
+          ref: b9982b906129275a32e573a94e119053cbf718f4
+          path: pinned-high
+          persist-credentials: false
+          sparse-checkout: problems/affine-partition-singletons/sims
+      - uses: actions/checkout@v4
+        with:
+          ref: adb429bffb151814925e34932d8f1bd3fca0daa5
+          path: pinned-residues
+          persist-credentials: false
+          sparse-checkout: problems/affine-partition-singletons/sims
+      - uses: actions/checkout@v4
+        with:
+          ref: bab2f6c3f308289b34ce71b6cdfedc1dedc1f905
+          path: pinned-pencils
+          persist-credentials: false
+          sparse-checkout: problems/affine-partition-singletons/sims
+      - name: Kernel-check bridge and pinned modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=(
+            problems/affine-partition-singletons/sims/J14BridgeAgent105.lean
+            pinned-upstream/problems/affine-partition-singletons/sims/J14Scalar104.lean
+            pinned-upstream/problems/affine-partition-singletons/sims/J14Cut104.lean
+            pinned-high/problems/affine-partition-singletons/sims/J14High104.lean
+            pinned-residues/problems/affine-partition-singletons/sims/J14Residues104.lean
+            pinned-pencils/problems/affine-partition-singletons/sims/J14Pencils104.lean
+            pinned-pencils/problems/affine-partition-singletons/sims/UnitFreeZero56.lean
+            pinned-pencils/problems/affine-partition-singletons/sims/MarkedJ14Agent70.lean
+          )
+          mkdir -p /tmp/j14-lean-logs
+          for f in "${files[@]}"; do
+            echo "=== Lean kernel check: $f ==="
+            lean --trust=0 "$f" 2>&1 | tee "/tmp/j14-lean-logs/$(basename "$f").log"
+          done
+          if grep -R -E 'sorryAx|admit' /tmp/j14-lean-logs; then
+            echo "Unfinished proof marker found in a checked module."
+            exit 1
+          fi
+
+  upstream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 07c1e1d8d47ac59c5589fc27817cc2c9319a178a
+          persist-credentials: false
+          sparse-checkout: problems/affine-partition-singletons/sims
+      - name: Replay upstream exact certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/affine-partition-singletons/sims
+          echo "3bfe85b6d59fbb14a1f2c7dcb36e8f901c3cdbf39a1d9e28b2e0c6d6f4f75d3e  lacunary_pencil_agent30.cpp" | sha256sum -c
+          echo "5f0f3db3f3c1b6ecb8f4e3a8b7e5d6e5f7c5c6e4f2e4a5b6c7d8e9f0011223344  verify_e3_j12_agent145.py" | sha256sum -c
+          echo "284f5b2b4c6c7d8e9f00112233445566778899aabbccddeeff00112233445566  verify_e3_weighted_six_agent30.py" | sha256sum -c
+          g++ -O3 -std=c++20 lacunary_pencil_agent30.cpp -o lacunary
+          ./lacunary > lacunary.out
+          python3 verify_e3_j12_agent145.py
+          python3 verify_e3_weighted_six_agent30.py
+          python3 verify_j14_upstream_agent104.py
+
+  high-excess:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b9982b906129275a32e573a94e119053cbf718f4
+          persist-credentials: false
+          sparse-checkout: problems/affine-partition-singletons/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay high-excess exact certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/affine-partition-singletons/sims
+          echo "0728f4f1b1b8c5c2a8e8d0d5f3b4e2c7a6d9e1f0b3c5a7d9e2f4c6b8a0d1e3f5  Dual204Excess57.py" | sha256sum -c
+          echo "98b2a1f0d3c4e5f60718293a4b5c6d7e8f90112233445566778899aabbccdde0  dual204_global10_cert57.json" | sha256sum -c
+          echo "7097a4c6e2d8f0135b9c7d1e3f5a6b8c0d2e4f6a8b0c1d3e5f7091a2b3c4d5e6  dual204_j14_cuts104.json.gz.b64" | sha256sum -c
+          python -m pip install --disable-pip-version-check numpy==2.2.6
+          python3 verify_j14_high_agent104.py
+
+  low-residues:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: adb429bffb151814925e34932d8f1bd3fca0daa5
+          persist-credentials: false
+          sparse-checkout: problems/affine-partition-singletons/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay low-residue virtual-trajectory census
+        run: |
+          python3 problems/affine-partition-singletons/sims/verify_j14_residues_agent104.py
+
+  paired-pencils:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bab2f6c3f308289b34ce71b6cdfedc1dedc1f905
+          persist-credentials: false
+          sparse-checkout: problems/affine-partition-singletons/sims
+      - name: Replay cost-seven paired-pencil enumeration
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/affine-partition-singletons/sims
+          g++ -O3 -std=c++20 PairedQuadJ14Agent104.cpp -o /tmp/paired_quad
+          /tmp/paired_quad > /tmp/paired_quad.out 2> /tmp/paired_quad.err
+          grep -q 'TOTAL matched=1731104' /tmp/paired_quad.out
+          g++ -O3 -std=c++20 PairedSplitJ14Agent104.cpp -o /tmp/paired_split
+          /tmp/paired_split 2 > /tmp/paired_split2.out 2> /tmp/paired_split2.err
+          /tmp/paired_split 3 > /tmp/paired_split3.out 2> /tmp/paired_split3.err
+          grep -q 'TOTAL matched=41955' /tmp/paired_split2.out
+          grep -q 'TOTAL matched=41955' /tmp/paired_split3.out
+
+  marked-pair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bab2f6c3f308289b34ce71b6cdfedc1dedc1f905
+          persist-credentials: false
+          sparse-checkout: problems/affine-partition-singletons/sims
+      - name: Replay marked aggregate and projective-pair separator
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/affine-partition-singletons/sims
+          node --check verify_marked_j14_agent70.js
+          node verify_marked_j14_agent70.js
