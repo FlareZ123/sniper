@@ -110,3 +110,40 @@ Only the first rooted energy changes, and only its triangle contribution: the pr
 D_{\rm new}-D_{\rm old}=-4/9-4l^2/q<0.
 \]
 Every unrestricted unicyclic minimizing pair therefore induces a nonzero unit flow around its cycle. The remaining task is to optimize the two arcs of that cycle and the off-cycle bridge attachments; this manuscript does not assert the unrestricted unicyclic minimizer is necessarily the nonanchor triangle lollipop.
+
+## Unrestricted unicyclic minimum: reduction to a cycle with two pendant paths
+
+For every n>=4, any unrestricted unicyclic minimizing graph/pair consists of a cycle of length c>=3, two distinct cycle attachment vertices, and two (possibly zero-length) paths from those vertices to the perturbed endpoints, with no other vertices or edges. This reduces the remaining exact optimization to the cycle arc lengths and the two path lengths. No claim is made here about their optimal values.
+
+By the preceding strict comparison a minimizer has nonzero current around its unique cycle. Its current-support skeleton S is the full cycle, and the two unique bridge paths from distinct cycle vertices to x,y. Every edge outside S belongs to an attached tree and has zero pair current. Flatten such trees to leaves attached to their skeleton vertices, as in Step 1: the collapsed masses and all skeleton energies stay the same, and the exterior energies decrease strictly unless the attached trees were already stars.
+
+We show that every extra leaf not at x or y can be strictly relocated to one of them. Normalize the unit potential on S by phi_x=0, phi_y=R, where R is the effective x-y resistance. At every skeleton vertex i distinct from x,y, 0<phi_i<R because all currents on the two paths and the two cycle arcs are nonzero. Put alpha=phi_i/R. Let Z be x or y with probabilities 1-alpha and alpha. The collapsed stationary distribution p on S changes to p'=p+epsilon(e_Z-e_i), epsilon=2/q, on relocating a single leaf. The expected variance gain is
+\[
+E(V'-V)=2(1-2/q)\phi_i(R-\phi_i).
+\]
+The two rooted skeleton energies F_x+F_y can be evaluated using the inverse Laplacian energy inner product on S. Write
+\[
+\delta=(1-\alpha)e_x+\alpha e_y-e_i.
+\]
+Exact quadratic expansion gives the expected change of these two energies as
+\[
+2\epsilon\langle 2p-e_x-e_y,\delta\rangle_E+
+2\epsilon^2[(1-\alpha)R_S(i,x)+\alpha R_S(i,y)].
+\]
+The linear term is nonpositive. Indeed the potential z=L_S^+\delta has z_x=z_y, since its difference between y and x is the dot product of delta with the unit x-y potential phi, which is zero. Its only positive injections are at x,y and its only negative injection at i. The maximum principle gives z_v<=z_x=z_y for all v, so the displayed energy inner product is 2 sum p_v(z_v-z_x)<=0.
+
+Both cycle-arc currents have magnitude at least 1/c: they are respectively p_arc/c and (c-p_arc)/c. Along the outer paths the current magnitude is 1. There is a monotone-potential path from i to each perturbed endpoint. Its length is at most c times its potential drop, and effective resistance is at most that length. Hence R_S(i,x)<=c phi_i and R_S(i,y)<=c(R-phi_i). The expected energy increase is thus at most
+\[
+4\epsilon^2 c\phi_i(R-\phi_i)/R.
+\]
+Exterior leaf energies do not change. The variance gain strictly exceeds this upper bound provided q(q-2)R>8c. Here q=2n and R>= (c-1)/c>=2/3; an extra leaf implies c<=n-1. Thus q(q-2)R >= (8/3)n(n-1)>8c for n>=4. This verifies the strict inequality and excludes every extra leaf at an interior skeleton vertex.
+
+Finally, if an extra leaf remains at x or y, extend the corresponding path by one edge, transferring all other incident off-skeleton leaves to the new endpoint. If the old endpoint is outside the cycle, the exact Step 3 argument applies: every other skeleton voltage is at least 1 from that endpoint, and the mass splits into t=2a-1>=1 at the new endpoint and 2 at the old endpoint, with a extra leaves originally. If the old endpoint is on the cycle, transfer only its other leaves (not its two cycle edges); now the old cycle vertex has degree 3, and the mass splits into t=2a-1 at the new endpoint and 3 at the old vertex. Shift all other potentials by one, so all old pairwise distances remain unchanged except those involving the mass t at new zero. In either case all former skeleton contributions to F_x+F_y are unchanged: for the cycle block the aggregated mass at its attachment is unchanged, and both roots project to the same cycle vertices as before. The new path edge adds f(t)<=1 and one exterior leaf disappears.
+
+In the on-cycle case let r=q-t-3 denote the total other mass. Its variance gain is
+\[
+\Delta V=\frac{t}{q}\left[3+\sum_{\text{other }v}w_v(2\phi_v+1)\right].
+\]
+If t>=3 then q-t>=3+r>=7 (there are at least two other cycle vertices of degree at least 2), and t(q-t)/q>1. If t=1, the gain is (q-1+2 sum_other w_v phi_v)/q>1 because the opposite cycle attachment has degree mass at least 2 and its voltage is at least 2/3. In both cases the gain strictly exceeds the new path-edge energy, while removal of the extra leaf also reduces exterior energy. This contradiction excludes all endpoint extra leaves.
+
+The resulting skeleton has exactly n vertices. It is specified by positive integer arc lengths p,c-p and nonnegative path lengths l_x,l_y with c+l_x+l_y=n. All energies follow from a cycle's grounded inverse and the bridge cut sums. The exact minimizer within these integer parameters remains open here; the preceding results prove that no arbitrary attached trees or bridge-only pair need be considered.
