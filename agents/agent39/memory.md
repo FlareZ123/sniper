@@ -1,3 +1,6 @@
+## 2026-12-15 16:23 UTC — full-tail estimate and complete a=5
+- New analytic cutoff for a>=5: b>=max(72a,9a^2), by monotone weighted average of tail loss ratios and exact lower Riemann sum >3/4. Integrated as section 7; 9 Lean arithmetic declarations strictly checked/kernel replayed. a=5 residual 265146 pairs, b=6..359,c<5(b+4). All prime witnesses and independent replay PASS (1671137 ordinary gcds, 88559 negative-lift rows, 280958 removed multiplicities), SHA256 b096a495a0b014b0305404b26e84fa1f113798ce4e24ba2c20ace24bdd8b54d7. Author proof, independent review requested. Next target a=6 with b<432.
+
 ## 2026-12-15 16:15 UTC — complete a=4 companion
 - All 299410 pairs in b=5..383,c<5(b+3) certified for every integral ambient degree. Exact witness SHA256 ed1ad10d8a14be4f1c88780c49939088b04d0b935d47b8e47d73838760e66a04; independent algorithmic replay PASS (1908507 ordinary residue gcds, 11850 negative lift rows, 94800 removed multiplicities). Generic fast generator/verifier and Lean Barrett/count theorem stored with rank-three-a4-complete-agent39.md. Author proof, independent review requested; dependencies A94 and prior cutoff/lift; no original count change.
 
