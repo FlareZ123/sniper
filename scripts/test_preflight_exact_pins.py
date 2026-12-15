@@ -166,6 +166,15 @@ echo ./scripts/not-executed.sh
         self.assertTrue(report["script_input_checks_truncated"])
         self.assertEqual(report["git_pin_checks"][0]["status"], "match")
 
+    def test_git_pin_cap_does_not_hide_later_script_input(self):
+        body = '      - run: |\n' + 65 * f'          test "$(git hash-object proof.lean)" = {self.pin}\n'
+        body += "      - run: bash later.sh\n"
+        report = self.report(body)
+        self.assertEqual(len(report["git_pin_checks"]), 64)
+        self.assertTrue(report["git_pin_checks_truncated"])
+        self.assertEqual([(x["path"], x["status"]) for x in report["script_input_checks"]],
+                         [("later.sh", "missing")])
+
     def test_cap(self):
         body = '      - run: |\n' + 65 * f'          test "$(git hash-object proof.lean)" = {self.pin}\n'
         report = self.report(body)

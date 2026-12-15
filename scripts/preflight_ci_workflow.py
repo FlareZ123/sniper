@@ -251,8 +251,10 @@ def literal_revision_notes(root, job, steps, revision, report, note, where):
             if not literal_path(path):
                 continue
             if len(report["git_pin_checks"]) >= 64:
-                note(loc, "literal Git pin audit capped at 64 checks")
-                return
+                if not report.get("git_pin_checks_truncated"):
+                    report["git_pin_checks_truncated"] = True
+                    note(loc, "literal Git pin audit capped at 64 checks")
+                break
             actual = tracked_regular_blob(revision, path)
             status = "match" if actual == expected else "missing" if actual is None else "mismatch"
             report["git_pin_checks"].append({"where": loc, "path": path, "expected": expected,

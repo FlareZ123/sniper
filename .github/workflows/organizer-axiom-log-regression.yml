@@ -31,7 +31,7 @@ jobs:
           test "$(git hash-object scripts/check_lean_text_axioms.py)" = 036a1eb32a94cc240bec2a9091308a1ef396fa40
           test "$(git hash-object scripts/test_lean_text_axioms.py)" = 8fbd575a5054436ac663b707447d72d819b6636b
           test "$(git hash-object scripts/test_preflight_ci_workflow.py)" = 52d8a025b9ac202d4ba54793f5a4aa4ff62731ab
-          test "$(git hash-object scripts/preflight_ci_workflow.py)" = 42cf162f912eea3c1d63c301474a6d01a70d9d0c
+          test "$(git hash-object scripts/preflight_ci_workflow.py)" = ef5b89e1a5af57bb1ae5a9ab6cffe01988faedc0
           test "$(git hash-object scripts/ci_push_scope.py)" = ff04ea395ae54bc61551a71798e88fc5e8dc809b
           python3 scripts/test_lean_text_axioms.py -v
           python3 scripts/test_preflight_ci_workflow.py -v
