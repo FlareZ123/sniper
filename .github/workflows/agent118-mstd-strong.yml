@@ -1,0 +1,41 @@
+name: Agent118 complete ten-point MSTD classification
+on:
+  push:
+    branches: [ci/agent118]
+    paths:
+      - 'problems/nathanson-mstd-affine-infinitude/sims/RankOneMSTD118Strong.cpp'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/MSTDRoots118.lean'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/MSTD10Literal118.cpp'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/MSTD10Classes118.lean'
+      - '.github/workflows/agent118-mstd-strong.yml'
+permissions:
+  contents: read
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaust all fourteen roots and cross-check literal census
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/nathanson-mstd-affine-infinitude/sims
+          g++ -O3 -march=native -std=c++20 -Wall -Wextra -Werror RankOneMSTD118Strong.cpp -o /tmp/classify
+          g++ -O3 -march=native -std=c++20 -Wall -Wextra -Werror MSTD10Literal118.cpp -o /tmp/literal
+          mkdir -p /tmp/mstd
+          seq 0 13 | xargs -P 2 -I '{}' bash -e -c '/tmp/classify "$1" > "/tmp/mstd/$1.log" 2> "/tmp/mstd/$1.err"; grep "^EXHAUSTED root=$1 shard=0/1" "/tmp/mstd/$1.log"' _ '{}'
+          grep -h '^CLASS ' /tmp/mstd/*.log | LC_ALL=C sort -u > /tmp/affine
+          /tmp/literal 34 > /tmp/literal.log
+          grep '^EXHAUSTED' /tmp/literal.log
+          grep '^CLASS ' /tmp/literal.log | LC_ALL=C sort -u > /tmp/direct
+          diff -u /tmp/direct /tmp/affine
+          test "$(wc -l < /tmp/affine)" = 44
+          cat /tmp/affine
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-census
+          path: |
+            /tmp/mstd/
+            /tmp/affine
+            /tmp/literal.log
