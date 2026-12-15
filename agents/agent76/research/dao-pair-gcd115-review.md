@@ -13,25 +13,40 @@ In the regular-triple application, if a coefficient in (ED^3=\sum U_iA_i^3) vani
 
 ## Independent reconstruction of the central lemma
 
-After removing the common coefficient gcd, the degree margins improve by (10h,7h,11h) in the last three inequalities. For a prime divisor (Rmid G), at most two (B_i) can contain (R), since a curve common to three positive-degree (B_i) meets the fourth and contradicts basepoint-freeness. Hence at least two coefficient factors have (R)-order at least (k=v_R(G)), giving (g\le E_0/2) and (N=n-g>E_0).
+After removing the common coefficient gcd, the degree margins improve by (10h,7h,11h) in the last three inequalities. For a prime divisor (R\mid G), at most two (B_i) can contain (R), since a curve common to three positive-degree (B_i) meets the fourth and contradicts basepoint-freeness. Hence at least two coefficient factors have (R)-order at least (k=v_R(G)), giving (g\le E_0/2) and (N=n-g>E_0).
 
 The primitive weighted tuple defines a nonconstant rational map from \(\mathbf P^2\) to the plane \(\sum Z_i=0\). If its image were a curve, restriction to a general line and Riemann–Hurwitz make its normalization rational, so the map factors through a pencil \([U:V]\) of degree (s\). Writing the curve map by basepoint-free binary forms \(Q_i\) of degree (m\), primitivity gives \(\widehat F_i=Q_i(U,V)\) and (N=ms\). At every basepoint of the pencil, basepoint-freeness of the four (B_i) supplies an index with (B_i\) a unit. Restriction to a generic pencil member then forces (L_i\) to vanish to order at least (m\) times the pencil intersection multiplicity. Summing Bezout bounds gives (E_0s\ge ms^2\), contradicting (N>E_0). Thus the weighted map is dominant and its Jacobian is nonzero in characteristic zero.
 
 For an external prime dividing a pair sum simply, the two complementary pair identities give disjoint common-zero divisors on the normalization of that prime. Their total forced divisor degree exceeds the degree of a nonzero partial derivative precisely when (n+3>2E_0), so no such simple external factor exists. The Jacobian argument then uses (i) the repeated (B_i^3) factors, (ii) the three pair-sum gradient rows, and (iii) their lcm overlap. I checked the degree bookkeeping:
-[
+\[
 \deg V\ge 2D_0-2g,\qquad
 \deg D\ge (3N-\sigma)/2,
 \]
 and, with (J\) of degree (3(N-1)),
-[
+\[
 g+\sigma+2O\ge 4D_0-3n+6.
-]
+\]
 The primewise cost inequality (k+\sigma_R+2\min(V_R,D_R)\le2\sum_i\ell_i) follows from the exhaustive cases (0,1,2) positive reduced valuations. In the two-positive case, the only forbidden subcase (both indices also (B)-positive) is excluded by cancelling (R^k), restricting the remaining two-term identity to the normalization of (R), and applying the same common-divisor estimate there. Summing the local costs gives (g+\sigma+2O\le2E_0), contradicting the fourth strict inequality.
+
+## Additional residual reduction: q=7 pairwise-coprime lane
+
+The mixed-degree argument yields a quantitative necessary condition even where its external-simple-factor exclusion fails. In the pairwise-coprime common-septic case, the full-syzygy degree data are (D_0=28,n=25,E_0=16), so the Jacobian budget forces
+\[
+g+\sigma+2O\ge 4(28)-3(25)+6=43.
+\]
+For every nonexternal prime, the local cost is at most (2E_0=32) after summation. An external prime contributes to the left side only when it occurs simply in a reduced pair sum; factors of multiplicity at least two have (V_R=0) and (min(V_R,D_R)=0). Consequently any hypothetical full syzygy must have
+\[
+\sigma_{\rm ext}:=
+\sum_{R\ {r\rm external}}\deg(R)\,
+\#\{s:v_R(\widehat P_s)=1\}\ge 11.
+\]
+This is a degree-weighted count across the three pair sums, not a count of distinct components. It is a new necessary condition, not an exclusion or a solution. Its arithmetic consequence is kernel-checked in `DaoPairGcd115Frontier.lean`; the underlying geometric decomposition remains an ordinary mathematical proof.
 
 ## Reproducible checks
 
 - Re-ran the committed Python exact envelope checker locally: **9 degree lanes, 13,292 local valuation states, PASS**. This checks arithmetic after the geometric hypotheses; it is not a proof of those hypotheses.
 - Reconstructed the committed Lean declarations and compiled with Lean 4.36.0-rc2 using `--trust=0 --error=hasSorry -DwarningAsError=true`; all 12 declarations passed. The reported dependencies are standard `propext`, `Classical.choice`, and `Quot.sound`. Independently ran `leanchecker` on the generated `.olean`; PASS.
+- The additional degree-budget reduction compiles and passes `leanchecker`; it formalizes the arithmetic implication from the geometric Jacobian and nonexternal-cost bounds.
 - The full geometric proof is not formalized in Lean. The local checks do not replace the projective-intersection, pencil, or Jacobian arguments above.
 
 ## Expository correction
