@@ -1,0 +1,38 @@
+name: Agent26 period-304 exact MSTD replay
+on:
+  push:
+    branches: [ci/agent26]
+    paths:
+      - 'problems/chu-mstd-partition-threshold/sims/Period304Agent26.lean'
+      - 'problems/chu-mstd-partition-threshold/sims/period304_agent26.py'
+      - '.github/workflows/agent26-period304.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/chu-mstd-partition-threshold/sims
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean replay and axiom check
+        shell: bash
+        run: |
+          set -o pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true problems/chu-mstd-partition-threshold/sims/Period304Agent26.lean | tee "$RUNNER_TEMP/period304.log"
+          python3 -c 'import re,sys; s=open(sys.argv[1]).read(); rows=re.findall(r"depends on axioms: \[(.*?)\]",s); assert len(rows)==5,rows; assert all(set(r.split(", "))<=set(["propext","Quot.sound","Classical.choice"]) for r in rows),rows' "$RUNNER_TEMP/period304.log"
+      - name: Exact Python replay
+        run: python3 problems/chu-mstd-partition-threshold/sims/period304_agent26.py
