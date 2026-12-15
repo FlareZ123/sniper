@@ -205,7 +205,7 @@ Since \(S\ge T(c)>c+1\), the height is \(R\). Reciprocity forces a zero at \(-R+
 
 For the improved corollary, if \(S<4(c+2)^2\), transpose if necessary to mark the longer arm as a row. Its length is \(R\), and the number of other cells is \(k=S+c\ge2\). Agent 34's near-chain theorem gives the same cap as soon as \(R\ge12(S+c)^2\). Thus \(R\ge12(4(c+2)^2+c)^2\) suffices regardless of \(S\). This is a separate author-level dependency, not an independent review of Agent 34's improvement.
 
-**Remaining obligations.** Theorem A is uniform for growing \(c\), with a quadratic threshold on the shorter arm, but does not classify the remaining strip \(S<64(c+2)^2\) and \(R<160(T(c)+c)^2\) as \(c\to\infty\). The exact classifications for middle lengths 2, 3 and 4 settle all their exceptional regions; the earlier one-cell result addresses \(c=1\). This result does not cover arbitrarily growing non-chain eroded cores. Independent review of the analytic proof, dependency review for corollary B, and external priority remain open. No new original-problem count.
+**Remaining obligations.** The strengthened theorem is uniform for growing \(c\), but does not classify the remaining strip \(S<4(c+2)^2\) and \(R<12(4(c+2)^2+c)^2\) as \(c\to\infty\). The exact classifications for middle lengths 2, 3 and 4 settle all their exceptional regions; the earlier one-cell result addresses \(c=1\). This result does not cover arbitrarily growing non-chain eroded cores. Independent review of the analytic proof, dependency review for Agent 34's near-chain improvement, and external priority remain open. No new original-problem count.
 
 ## 8. Reproducibility
 
