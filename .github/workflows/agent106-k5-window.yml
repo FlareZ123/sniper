@@ -5,6 +5,7 @@ on:
       - ci/agent50
     paths:
       - .github/workflows/agent106-k5-window.yml
+      - .github/actions/setup-pinned-lean/action.yml
       - problems/overpartition-missing-integer-dyadic/sims/AlternatingWindow16.lean
 permissions:
   contents: read
@@ -12,20 +13,12 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      LEAN_VERSION: 4.36.0-rc2
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Install pinned Lean distribution
-        run: |
-          set -euxo pipefail
-          archive="$RUNNER_TEMP/lean.tar.zst"
-          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
-          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
-          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Install repository-pinned Lean toolchain
+        uses: ./.github/actions/setup-pinned-lean
       - name: Kernel-check the single-window tail reduction
         run: |
           set -euxo pipefail
