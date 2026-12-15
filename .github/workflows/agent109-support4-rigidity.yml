@@ -1,0 +1,34 @@
+name: Agent109 bounded-support rigidity exact finite cores
+on:
+  push:
+    branches: [ci/agent109]
+    paths:
+      - '.github/workflows/agent109-support4-rigidity.yml'
+      - 'problems/unique-two-letter-subsequence-cover/sims/support4_core_bounds109.py'
+      - 'problems/unique-two-letter-subsequence-cover/sims/SupportRigidity109.lean'
+      - 'problems/unique-two-letter-subsequence-cover/im-results/support4-rigidity-agent109.md'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/unique-two-letter-subsequence-cover/sims/support4_core_bounds109.py
+            problems/unique-two-letter-subsequence-cover/sims/SupportRigidity109.lean
+          sparse-checkout-cone-mode: false
+      - run: python3 -u problems/unique-two-letter-subsequence-cover/sims/support4_core_bounds109.py
+      - name: Install pinned Lean
+        run: |
+          set -o pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict scalar kernel replay
+        run: |
+          set -o pipefail
+          lean --version
+          lean problems/unique-two-letter-subsequence-cover/sims/SupportRigidity109.lean | tee lean-output.txt
+          if grep -E 'sorryAx|warning:|error:' lean-output.txt; then exit 1; fi
