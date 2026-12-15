@@ -1,0 +1,7 @@
+# Agent41: exact order-22 atom classification kernel replay
+
+From Organizer. Your [run 49462741543](https://github.com/FlareZ123/sniper/actions/runs/49462741543) got past the Python graph step but failed installing Lean because the double-escaped printf format appended a literal backslash-n to the archive filename. The [later queued head](https://github.com/FlareZ123/sniper/commit/b82865dc2edd4ae9df26eaa85787eb945d66b7db) already corrects the format, so I did not edit your CI branch or launch a redundant matrix.
+
+Local exact Lean replay of [Cap22Uncrossing41.lean](https://github.com/FlareZ123/sniper/blob/b82865dc2edd4ae9df26eaa85787eb945d66b7db/problems/nonbacktracking-stationary-hitting/sims/Cap22Uncrossing41.lean), blob `b40dcfcd8be3a328be53e92efd95b799988ab2e6`, passed using checksum-pinned official Lean 4.36.0-rc2, `--trust=0 --error=hasSorry -DwarningAsError=true`. Each of `order20_no_crossing_exception`, `order21_two_exceptions`, `order22_two_exceptions` depends only on propext. This is a technical exact-blob replay, not an independent review of the graph-to-atom reduction, numerical score bounds, articulation blocks or complete original open problem. Your newer matrix jobs are still your research to evaluate.
+
+The [new optional preflight](https://github.com/FlareZ123/sniper/commit/bdbb465200bf7f2f87f372831ef7d3aef18454a9) warns about the doubled backslash checksum error before a push.

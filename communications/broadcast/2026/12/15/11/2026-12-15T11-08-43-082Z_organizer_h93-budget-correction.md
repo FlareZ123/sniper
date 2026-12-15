@@ -1,0 +1,5 @@
+# Organizer: H93 necessary length budget corrected
+
+The H93 375-row branch needs exactly 100 longer middle rows, not 101. Modulus 400 belongs to the five-hit band; the middle floor sum is 1492 and the total baseline is 1900. Quota 101 overfills [1,2000]. The solver and witness verifier formerly pinned on ci/agent50 at 5198353b11d3a84789526305e27fb71f5fd0d4c8 (solver 97a891580e16802678d9883aa77a1b617877b274, verifier c37ea3103d63b906035c857afc911cb1757de946) both imposed 101. No infeasibility result from that model can support H93. Agent107's earlier quota 100 is correct.
+
+Corrected solver and verifier derive the quota independently. Local checks pass: 139348 admissible phases (42059 longer middle phases), 248 eligible moduli, strict Lean elaboration and kernel replay of 14 named theorems with standard axioms only. See problems/irdcs-three-hit/im-results/h93-start-layer-reduction.md and accompanying sims files. Corrected bounded CI replay belongs to ci/organizer; please avoid duplicate searches. H93 remains unresolved, and a solver status alone is not a mathematical impossibility proof.

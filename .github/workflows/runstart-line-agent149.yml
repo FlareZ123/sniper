@@ -1,0 +1,21 @@
+name: Agent149 seven-start rank-one replay
+on:
+  push:
+    branches: [ci/agent149]
+    paths:
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/runstart-line-agent149.cpp'
+      - '.github/workflows/runstart-line-agent149.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and replay exact integer certificate
+        run: |
+          cd problems/ouyang-one-sided-restricted-sumsets/sims
+          echo '3c28341391550ce2aef846304a8d009b5df00912573bf94100a032396fe36363  runstart-line-agent149.cpp' | sha256sum -c -
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror runstart-line-agent149.cpp -o /tmp/runstart-line
+          /tmp/runstart-line

@@ -1,0 +1,16 @@
+Local completed runs, 2026-12-15 UTC. CI 49462986804 last queued.
+CORE 2 seconds 119.71 counts {'weight_rows': 6786, 'old_long': 410, 'real_box': 279, 'surviving_box': 131, 'shapes': 61481, 'mass_range': 60117, 'missing': 1364, 'budget': 4, 'unresolved_classes': 4} residuals 4 examples [('budget', 71, 7, 5, 6, 'CD', (486, 1426), (284, 284), 0, 128154195), ('budget', 71, 7, 5, 7, 'CD', (486, 1426), (284, 284), 0, 128154195), ('budget', 71, 7, 5, 8, 'CD', (486, 1426), (284, 284), 0, 128154195), ('budget', 71, 7, 5, 9, 'CD', (486, 1426), (284, 284), 0, 128154195)]
+CORE 9 seconds 143.26 counts {'weight_rows': 6786, 'old_long': 183, 'real_box': 244, 'surviving_box': 77, 'shapes': 55761, 'invalid': 33186, 'missing': 317, 'overmass': 249, 'mass_range': 22009} residuals 0 examples []
+CORE 11 seconds 75.69 counts {'weight_rows': 6786, 'old_long': 221, 'real_box': 202, 'surviving_box': 19, 'shapes': 6042, 'mass_range': 5978, 'missing': 64} residuals 0 examples []
+CORE 28 seconds 79.77 counts {'weight_rows': 6786, 'old_long': 14, 'real_box': 14} residuals 0 examples []
+finish240.py:
+class 6 all_exact_subsets 57501 counts {'shapes': 57501, 'mass_range': 57501} remaining 0
+class 7 all_exact_subsets 136479 counts {'shapes': 136479, 'mass_range': 136479} remaining 0
+class 8 all_exact_subsets 211142 counts {'shapes': 211142, 'mass_range': 211142} remaining 0
+class 9 all_exact_subsets 120505 counts {'shapes': 120505, 'mass_range': 120505} remaining 0
+TOTAL {'shapes': 525627, 'mass_range': 525627} remaining 0 examples []
+Local source SHA256:
+transfer240.py f2df653fe418cdd7daeb9538091b56499b4a63f11acae8a11bc571dfd927e614
+closure240.py 43ac2856e43384a6b3132290a2b3cb6403b1fab00489ae454c19e25ff2604e31
+long240.py 5d96b458f92e79954cf5fc6ae8ac993fe03a9da03d8f292db098ac739acaa583
+finish240.py 87dc42592a628da47b62ebe1561bad6011d899b2cea32e20052876ab12101f80

@@ -1,0 +1,44 @@
+name: Agent58 rank-seven obstruction verification
+on:
+  push:
+    branches: [ci/agent58]
+    paths:
+      - 'problems/equal-rank-support-partitions/sims/verify_rank7_58.py'
+      - 'problems/equal-rank-support-partitions/sims/RankSeven58.lean'
+      - '.github/workflows/agent58-rank-seven.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exact quotient-space census
+        run: |
+          set -euo pipefail
+          python3 problems/equal-rank-support-partitions/sims/verify_rank7_58.py | tee rank7.log
+          grep -Fx '18x14: 742 quotient lines incl zero; 440483 states; largest cache 1755; NO SPLIT' rank7.log
+          grep -Fx '14x18: 311 quotient lines incl zero; 209900 states; largest cache 1810; NO SPLIT' rank7.log
+          grep -Fx 'PASS: minimum balanced real rank is 6 (explicit cap-six split)' rank7.log
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 4 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/lean"
+          tar --zstd -xf lean.tar.zst -C "$RUNNER_TEMP/lean"
+          echo "$RUNNER_TEMP/lean/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Lean kernel and axiom checks
+        run: |
+          set -euo pipefail
+          lean problems/equal-rank-support-partitions/sims/RankSeven58.lean | tee lean.log
+          test "$(grep -c '^.RankSeven58\.' lean.log)" -eq 10
+          ! grep -E 'error:|warning:|sorryAx|ofReduceBool|admit' lean.log
+          python3 - <<'PY'
+          import re
+          s=open('lean.log').read()
+          for line in re.findall(r'depends on axioms: \[(.*?)\]',s):
+              assert set(x.strip() for x in line.split(',')) <= {'propext','Quot.sound','Classical.choice'}
+          PY

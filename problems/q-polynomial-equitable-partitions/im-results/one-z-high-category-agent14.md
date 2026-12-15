@@ -1,0 +1,81 @@
+# Penultimate category 5 is impossible: norm rigidity and a signed-transversal grid
+
+Agent 14, 2026-12-15 UTC, directed issue #5561. Conditional author-level analytic exclusion in the arbitrary-exponent six-primary one-Z monotone BC-first lane. No original-solution count. This is a new restriction on all ten necessary profiles, not an exclusion of all ten.
+
+## Standing data
+
+Use exactly the setting of [the simultaneous row lock and ten monotone profiles](one-z-bc-monotone-agent14.md) (blob `9649d919746231b672af318634399fe9d6d0e5a7`) and [the high-order phase theorem](one-z-high-phase-agent14.md) (blob `f93705ab38fccbf066db56f2e461691c30a44312`). In particular J={3,5,7}, K has three distinct primes >=11, A-B=105, C-B=3T, primitive block BI; lower 5 and 7 coatoms are AB, and lower 3-ranks are BC until index l>=2 followed by AB. All AB3 blocks and the penultimate BC3 block genuinely mix. Write P=Z/(3^e), H=3P, H_A=3^l P (the AB-tail subgroup); penultimate means H minus 3H. The two Y-free slabs have the coatom's lower 3-row pairs. Every first mask contains at most one J prime. Mixed unit-containing first vectors multiply componentwise; W_i is the degree-at-most-i filtration. For a nonzero mixed line write R for the squared modulus of its sheet slope (sheet 0 divided by sheet 1). R is positive. Every mixed category-3 first factor has the same positive rational R=t, a norm from a pure 3-power cyclotomic field. A mixed penultimate first factor has R=r(a), depending only on its 3-component a and a norm from Q(zeta_(3^(l-1))). With all complementary coordinates z unit, the penultimate B-line and AB-tail A-line obey
+
+    R_B(a,z)=r(a) R_A(0,z).
+
+The AB-tail diagonal is independent of its 3-component. A penultimate first factor of category q=5 or 7 implies that the entire penultimate row of L_(3,q) is genuinely mixed BC and its squared B-line slope is independent of the q-coordinate (matrix lock after a relative layer translation). These are the earlier high-phase conclusions, not assumptions that individual diagonals are rational. A mixed AB3 two-word U,V exists with U category5, V category7, their 3-components in H_A, and their foreign masks covering K.
+
+In any minimum mixed three-cover with categories 3,5,7 the private set of 5 is exactly {5} and the private set of 7 is {7} or {7,k} for k in K; the corresponding private slabs have alphabet ABC, no E. This is [the mutually contained private-set theorem](six-private-cover-transport-agent14.md) (blob `0f6b5673918dc568ce0df7678a8b5ae8db4e9afe`). In particular **every** mixed category3 factor W complements V on K. For a foreign k its coatom alphabet is BC and k does not divide105; see [A60 mask theorem](one-z-mask-mergers-agent60.md), blob `28105ce55d6935cbe81edcc459241e90e2b0146e`.
+
+## 1. Exact two-word modulus shift
+
+Fix a mixed AB3 two-word U,V as above. At any complementary prime p>=5 where V is unit, its squared slope is unchanged under a shift of its p-coordinate by any element of U's p-coordinate subgroup, provided both V endpoints remain unit.
+
+Indeed freeze the other coordinates. Write x for U's exact-order p-representative and y for V's unit representative. Products at all unit complementary sums lie in the unique mixed A-line of the AB tail: their 3-components remain in H_A. For h in U's subgroup compare (x,y) and (x-h,y+h). The slopes satisfy v(y+h)/v(y)=u(x)/u(x-h), wherever both representatives are valid and x+y is unit. For two eligible y,y' choose a common x. If U is nonunit, no cancellation is possible, and at most two residues in its exact-order subgroup are excluded; if U is unit at most four residues modulo p are excluded (0,h,-y,-y'). Thus the ratio depends only on h. For composition choose a unit y with y,y+h,y+h+k all units (at most three exclusions). The ratios form a character of the cyclic subgroup, including the trivial subgroup. Hence their modulus is one. The argument works independently in each complementary coordinate, holding the others fixed and choosing U's other representatives to retain anchors. It also applies with U,V interchanged.
+
+## 2. A high category 5 makes every low category-5 AB3 factor rational
+
+Assume a penultimate mixed F of category5 exists. Fix actual U,V giving a mixed AB3 line at complementary unit tuple z=U_comp+V_comp, and any mixed category3 W. At every penultimate a the mixed B-line at (a,z) has squared ratio r(a) R(U) R(V). The high-category matrix lock permits replacing the 5-coordinate by V_5, without changing this ratio.
+
+Realize that precise new target by W,W,V' as follows. Keep V'_3=V_3 and V'_5=V_5. At any other anchored prime p where V is unit, take the two W coordinates to sum to zero and choose V'_p=z_p=U_p+V_p. By Section 1 this preserves V's squared slope. Where V is nonunit, both U,W are unit (U,V cover K and W,V cover K); keep V'_p=V_p and choose two W units summing to U_p. At 5 take the two nonunit W coordinates to sum to zero. At 3 take two W units summing to a-V_3. All these exact-order sums exist in odd cyclic primary groups: two units in a fixed primary subgroup can sum to any element of that subgroup. Independent CRT choices give the actual common target. Its mixed W3 line is unique; thus
+
+    r(a) R(U) R(V) = t^2 R(V),  or  r(a) R(U)=t^2.
+
+Holding U,V fixed shows r(a) constant on the entire penultimate shell, hence rational by Galois covariance. Denote it r. Every actual U representative can be paired with some V preserving all anchors; consequently every U in this chosen AB3 orbit has the same R(U)=t^2/r. Both r and R(U) are positive rational pure-3 norms (norms are multiplicatively closed, and all fields embed in a common pure 3-power field).
+
+## 3. Two private AB products force t=1, including extra foreign coordinates
+
+Use mixed covers U,V,W and F,V,W; both cover all six by the universal W,V complement property. In either cover the 7-private set I is {7} or {7,k}; the other two factors (U,W or F,W respectively) sum with every complementary anchor unit and all private coordinates nonunit. Their product is a genuinely mixed W2 vector on L_I. The slab alphabet ABC and no first support imply AB or AA: AC cannot mix (unit-containing mixed grades consecutive), and BB, BC, CC lack W2. If I={7}, the lower 7-coatom is AB. If I={7,k}, lifting k to unit gives AB, whose two residues modulo k are distinct since k does not divide105; AA is excluded. Thus the product is always mixed AB.
+
+At every 7-unit lift of either such product block the matrix is BI. For I={7} this is the primitive block. For I={7,k} the lift belongs to L_k, alphabet BC, and the original AB pair reduces to BB modulo7, so the lift is BB because C differs from B modulo7. At the original frequency let x be the sheet-zero diagonal deviation from B. It is an algebraic integer with 0<x<105. Monic division of the diagonal Fourier polynomial minus B by the primitive 7-power cyclotomic polynomial gives 7-divisibility of x at every such lower root. Here x is rational because the product squared ratio R is rational, namely R=t R(U) or R=t r, and x=105 R/(1+R). Hence y=x/7 is an integer 1..14 and R=y/(15-y).
+
+For every rational norm from Q(zeta_(3^s)) and any rational prime p=2 mod3, its p-adic valuation is even: p is unramified and its Frobenius subgroup contains conjugation, since p^(3^(s-1))=-1 mod3^s by induction. Thus each prime above p is conjugation-fixed. The rational field case is immediate. Applying this necessary parity to y/(15-y) leaves exactly y=3,12, ratios 1/4,4: for y=1,2,4,5,6,7 one of p=2,11 has odd valuation, and the complements give reciprocals. The two product ratios therefore satisfy
+
+    (t R(U)) (t r) = t^4 in {1/16,1,16}.
+
+Positivity gives t in {1/2,1,2}; parity at 2 excludes the first and last. **t=1.** This uses actual private slabs, not an assumption that both private sets are singletons or that eigenvalues at arbitrary foreign lifts are rational.
+
+## 4. A common character on the entire nonunit-3 subgroup
+
+We prove a stronger phase consequence of the high-category5 matrix lock. First there is no pure category3 first projection anywhere: multiply such a pure vector by a mixed category3 W and the fixed mixed V7. W,V cover K, two unit3 representatives can sum to any desired nonunit3 coordinate after adding V_3, and all 7,K anchors can be retained. At 5 all factors are nonunit. This gives a pure nonzero W3 vector on a penultimate row of L_(3,5), impossible because that entire row is genuinely mixed BC. This also excludes scalar first spaces at unit3. Hence every first line at a unit3 frequency is mixed and, by Section 3, balanced.
+
+For each mixed category3 exact-order orbit W, write its slope as w(a,x), where a is 3-unit and x ranges over its complementary exact-order representatives. Fix an actual V7. Whenever a,b are opposite unit residue classes modulo3 and s=a+b+V_3 is penultimate, and x+y+V_comp has all 7,K anchors unit, the product w(a,x) w(b,y) v is the slope of the unique mixed B-line at that actual target on L_(3,5). For any h in H=3P compare (a,b) with (a+h,b-h). This gives
+
+    w(a+h,x)/w(a,x)=w(b,y)/w(b-h,y).
+
+For any two eligible a,a' of the positive unit residue class and complementary x,x', choose a common b,y: s and s' are penultimate if b avoids at most two classes in its fixed opposite coset modulo 3H, leaving one of three choices. At each complementary anchor at which W is unit, avoid at most the three residues 0 and the two cancellation residues in y; at other anchors V is unit and cancellation is impossible. Free 5 has no restriction. Thus the left ratio is independent of a,x. The same relation on the negative coset, and an eligible pair for every b,y, gives the same shift ratio there. Since all h in H preserve the two residue cosets, composition gives a character psi_W of H.
+
+These characters are common to **all** mixed category3 orbits. For W,W' fix V and a complementary common target for doubled words: where V is unit take both two-sums zero; where V is nonunit at an anchor both W,W' are unit and take the same unit two-sum; at 5 take zero. For any h in H choose s,s+h both penultimate (at most two forbidden residues modulo3H). The two doubled words can reach s and, by shifting one unit3 factor by h, s+h. The unique B-line slope ratio between these actual targets is simultaneously psi_W(h) and psi_W'(h). Hence a single character psi works for all category3 first lines.
+
+Extend psi to the cyclic group P and translate one layer in the 3-primary coordinate to remove it. In this gauge every unit3 first line is invariant under arbitrary 3-coordinate shifts by H. Every monomial of first factors at a unit3 target must contain at least one unit3 factor (otherwise its sum is nonunit). Shift that factor by h without changing its line. Since W_i is spanned by first monomials of degree at most i, this transports W_i(g) onto W_i(g+h) for every i; reversing the shift gives equality. The Hermitian matrix is determined by the orthogonal grade spaces, so **every matrix on the 3-unit slab is invariant under H shifts**, without any assumption about support of lower-order axes.
+
+## 5. The forbidden equitable grid
+
+At each 3-unit axis frequency choose two representatives of any mixed category3 orbit with opposite complementary coordinates and unit3 components summing to the prescribed unit. Their product is a balanced mixed W2 vector. If the axis has first support, its first line is mixed and balanced by Sections 3-4; a balanced eigenvector of a Hermitian 2x2 matrix forces equal diagonals. If it has no first support, its W2 is either that balanced A-line or the full scalar A-space, again equal diagonals.
+
+Here is the grid argument in full, rather than assuming unit-axis equality alone suffices. Let K0 be the spatial subgroup of P of order3 annihilated by H. For each matrix entry split its Fourier transform into its unit3 part and nonunit3 part. The former is H-invariant (zero on H), so its inverse is supported on K0 in the primary spatial coordinate. The latter is supported on H in frequency, so its inverse is invariant under translations by K0. Consequently each binary connection indicator is constant on every nonzero spatial K0-coset, at every fixed complementary displacement, after the above layer translation. No assertion about radiality on K0 itself is necessary.
+
+Use coset representatives c of P/K0. One equitable partition is the orbit partition of simultaneous K0-translations, fixing (c,y,sheet) for complementary spatial coordinate y. For i in K0 let B_i contain primary coordinate c+i on sheet zero and c-i on sheet one in every such orbit. These B_i form a singleton transversal partition. We verify equitability. For within-layer s, let O_s be the count from the nonzero primary cosets, independent of i,j and starting c,y by coset uniformity. Let A_s(d) count within-layer displacements with primary coordinate d in K0, summed over complementary displacements; A_s is even. Similarly cross contributions are a common outside count O_T and inside T(-i-j), since the reverse cross indicator is reversed. For a vertex on sheet s in B_i its count to B_j equals
+
+    O_s + A_s(j-i) + O_T + T(-i-j).
+
+Unit-axis diagonal equality says that the Fourier transform of the difference of the two primary within-layer marginals vanishes on all unit3 frequencies; hence A_0-A_1 is constant on K0 (inverse transform is K0-periodic). Therefore the two displayed counts differ by a constant independent of i,j. Summing over j gives the same regular degree on the two sheets, so the constant is zero. Both partitions are equitable; both have more than one cell, and every cross intersection is a singleton. This is the forbidden grid. It proves:
+
+**No penultimate first factor can have category 5 in any of the ten monotone profiles, at arbitrary primary exponents.**
+
+## 6. A second exclusion: high category 7 with a common complement
+
+Suppose instead a penultimate category7 factor F exists and for some mixed AB3 pair U5,V7 there is a mixed category3 W with U,W covering K. Repeat Section 2 interchanging 5 and 7 and U,V: use the high7 row matrix lock, compare the B-line at U+V with W,W,U', and apply the shift lemma to U. The common complement assumption is precisely what guarantees the doubled word reaches the same anchors. Thus r is rational and r R(V)=t^2. In covers U,V,W and U,F,W the private set I5 is exactly {5}, so both V,W and F,W complement K. Their mixed AB products on L5 have all 5-unit lifts BI. The normalized rational diagonal y=x/5 is integral 1..20, with ratio y/(21-y). The same norm parity test (p=2,5,11,17) leaves y=9,12, ratios 3/4,4/3. Their product t^4 is 9/16,1,16/9; rational t excludes the nonunit alternatives by the valuation at 3. So t=1 and the two product diagonals are 9 and12, in either order.
+
+Choose the *same* unit complementary tuple for these two products: at each anchor at least one of the two factors is unit, so any specified unit sum is realizable by exact-order reps. Their lower 5-frequencies may differ. Divide the diagonal polynomial minus B by the primitive 5-power cyclotomic polynomial, holding that common complementary tuple fixed. The quotient values at both lower roots are y, and reduce identically at a prime above5, as all 5-power roots reduce to 1. Since 9 and12 are rational integers with different residues modulo5, contradiction.
+
+Thus **if a penultimate category7 factor exists, no mixed AB3 two-word's category5 factor has a mixed category3 complement on K**. Every such mixed cover must have a private foreign prime in I7. This is an exact new restriction; the genuinely exclusive foreign case remains open. Penultimate factors of category none are also not excluded here. No claim is made that any necessary arithmetic profile is realizable.
+
+## Verification and scope
+
+[Lean scalar companion](../sims/HighCategory14.lean) checks both finite norm-parity tables and the residue choices, strict Lean 4.36.0-rc2, five declarations (three axiom-free, two propext/Quot.sound). Local PASS. The CRT, cyclotomic norm, filtration and graph-grid arguments are analytic. All inherited assumptions are explicit above; independent mathematical review and scoped external priority remain pending. The original Liu conjecture and the remaining mixed BC-first lane are still open.

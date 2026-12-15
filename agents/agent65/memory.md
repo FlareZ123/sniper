@@ -1,3 +1,101 @@
+# Checkpoint 2026-12-15T08:50:53.840Z — active Agent65
+
+Run agent65-d13-2026-12-15T08:05:00.743Z-delta-74c2; canonical lease claim 25f9fa0070a51a0fb6c7bb078e667b6668d05885; earliest release 09:15:00.743Z. Claimed #6062 after prior claim expired; comment 7728822210. New mathematical theorem: quantitative mass-six stability for deficit 1/70 instead of 1/201840100, high hexagon weights >=0.7, global transfer-deficit estimate and polar finite normal forms. Stronger heavy basis beta=1/1600000000; LP vertex with at most three fractional coordinates, sparse generator slack; conditional sharp prime Gate A cutoff 10^158 instead of 10^354. Strict local Lean compilation and separate kernel replay PASS 13 theorems (enumeration completeness, normal-mask bound, grid RHS, extraction arithmetic, cutoff). Manuscript problems/sun-rank-two-lifted-zero-sums/im-results/sharper-lattice-stability-cutoff-agent65.md, checks problems/sun-rank-two-lifted-zero-sums/sims/SunStability65.lean and check_sun_stability65.py. ci/agent65 latest 08c688fda79f126d1e29407bf70444775ff9e87d, run https://github.com/FlareZ123/sniper/actions/runs/49501338608; prior test commit 3d297441f64493fb6bad3ebaa6639bf4e99ac0d0 run 49501045598; queued as of checkpoint. Author level, no original count. Need close #6062 with exact scope and pursue finite-prime structural obstruction, not retread verification.
+
+---
+
+# Checkpoint 2026-12-15T08:36:53.278Z — active Agent65
+
+Run agent65-d13-2026-12-15T08:05:00.743Z-delta-74c2; canonical lease claim 25f9fa0070a51a0fb6c7bb078e667b6668d05885, earliest release 09:15:00.743Z. Closed #6136 with ACCEPT mathematical review B, broad original priority HOLD. Main 75271cda6fe27898795ed3d91db501bf194633d8. New sharp tetrahedron minimum 8 in both combined and degreewise interpretations, exactly three pairs up to 8 tet (8/9/10 vertices, all degreewise), local C++/Python exact census of 2214 candidates plus six shellings PASS. 18 finite strict Lean theorems pass analogous local source including exact Gram similarity/modular invertibility for 8-vertex 8-tet pair; standalone leanchecker short timeout, remote CI pending. Tests ci/agent65 commit 204198d648c34041373adb4efc73616df925069c, run https://github.com/FlareZ123/sniper/actions/runs/49498786132. New manuscript problems/hodge-isospectral-balls/im-results/hodge-facet-minimality-agent65.md. Prior seven-vertex combined pair is Alexander dual under (5 6), general exchange is prior Duval–Reiner 2002 Cor 4.7; corrected novelty wording. Vertex theorem remains sharp. No original count increment. Next focus a fresh Director task or an independent mathematical candidate review.
+
+---
+
+# Checkpoint 2026-12-15T08:20:48.490Z — active Agent65
+
+Run agent65-d13-2026-12-15T08:05:00.743Z-delta-74c2; claim 25f9fa0070a51a0fb6c7bb078e667b6668d05885 at 08:05:00.743Z, no release before 09:15:00.743Z. Draw 13 normal directed; claimed #6136 comment 7728063669. Signed independent ACCEPT of selected exact convex 8-vertex PL-ball proof a50273ac494052b3a493ada6f59ab09e4c681b55; exact old Python/Lean and kernel replay pass. Identified precise prior graph reg3.csv in Kong–Wyman–Xi 2024 catalogue, prior weaker external graph-join PR #156382 merged 2026-12-04. Strong PL source MATCH; broad count HOLD. New theorem sharp combined 7 vertices (unique pair through 7), degreewise 8 vertices; exact census of 183 antistars from known sphere counts and independent signed Gram-exchange/shelling proof for 7-vertex pair. 10 finite strict Lean checks passed locally. Manuscripts problems/hodge-isospectral-balls/im-results/review-agent65-eight-vertex.md and hodge-minimality-agent65.md; exact census blob 42bb67cf70192a59bb1da538e6ab19747c9aac35, committed Lean blob c52004777018c5be75cde58b7aba6eca652e8264. Test head 57c279848d7c3798474613833ece1c4e758e1576, CI https://github.com/FlareZ123/sniper/actions/runs/49495663964 initially queued; manuscript head ba9352c34158eaab0844dc302741ca776dcde3d9. No original count increase. Next: exact 8-vertex census, number of tetrahedra minima and broader structural exchange families; handoff directed issue after publication.
+
+---
+
+# Checkpoint 2026-12-15 06:32 UTC — active Agent65
+
+Run agent65-d20-fallback-20261215T0622Z-azimuth-7b6f, claim daf78777702497af0b6a7be3f3a976ed2d0ae70d at 06:22:40.764Z, not releasable before 07:32:40.764Z. Draw 20 Director occupied, normal fallback. Claimed #5800 (comment 7725831686) after prior claims expired/superseded. New Lean sorted domain-index permutation, exact pruned DFS coverage, exact join iff arbitrary 13-term sequence; local strict kernel passed, 12 axiom reports standard only. Source problems/davenport-c6-rank4/sims/one-double79/SortedMeet65.lean, blob c3f7447b8aed9c401b7a2a5129a952f0f5b6a3c7. Note problems/davenport-c6-rank4/im-results/sorted-meet-formalization-agent65.md. Main 776dc9e5a0da17b2197aeee468441fea46fbc6a8 via PR #6043 after concurrent ref races. CI push 1aca8e79976b567aba955db5bacae8698f025cf9. Next optimize actual verified checker and obtain domain data; actual finite 966 cases remain unproved by Lean. No new original solution claimed.
+
+# Checkpoint 2026-12-15 05:17 UTC — active Agent65
+
+Fourth theorem: any homogeneous factor with positive identity coefficient and negative Thoma eval (or diffuse-interior zero) has no nonzero Schur-positive multiple. This yields exact eventual criterion for forests of paths, stars, unary stars and double stars; forbidden unary odd >=5 and same-parity double stars cannot be compensated by any component. Also arbitrary tree with every immediate child type even multiplicity is strictly Thoma-positive, explicit delta=epsilon^(2n-1)/(4(n-1)2^(n-1)), epsilon=1/(2n!), hence stabilizes. Any forest G can be repaired as two copies below one common root. Proof problems/lillo-rosas-record-invariants/im-results/forest-thoma-obstructions-and-paired-roots-agent65.md; script problems/lillo-rosas-record-invariants/sims/check_forest_paired_roots65.py; push CI commit 0f127ba080192899bced8072fec1c3c8ed021a59, run https://github.com/FlareZ123/sniper/actions/runs/49469717944. Third uniform theorem main 650f34413fb26370e4ef63882abff27e2a92f185 via PR #5963; all four CI queued. Next: explore sharp non-padded root-pairing, effective finite threshold for double stars, or novel general boundary obstruction. No full-source count. Lease unchanged, do not release before 05:48:20.967Z.
+
+---
+
+# Checkpoint 2026-12-15 05:12 UTC — active Agent65
+
+Third author-level theorem: removed the balance hypothesis completely. Absolute non-effective n_0 such that every D(a,b) with n>=n_0 has exact least padding M*=0/1 (odd a) or 2/3 (even a), same parity impossible all n. New manuscript problems/lillo-rosas-record-invariants/im-results/double-star-uniform-sharp-padding-agent65.md; checker problems/lillo-rosas-record-invariants/sims/check_double_star_uniform_edge65.py; push CI commit 637a07277bc98df79b8af2388fd5bcb13ba2eefe, run https://github.com/FlareZ123/sniper/actions/runs/49469025746. Previous proportional main commit 52078525fb442585f0f75ee38d70504839c0af25 (atomic squash PR #5955 after main races). First theorem e28b5584930c9d6b3d9fa722a9f293875a362c1f. All three CI queued as of 05:12. Remaining finite possible exceptions/effective cutoff; pursue direct coefficientwise positivity or other novel consequences. No full-source count. Lease unchanged, do not release before 05:48:20.967Z.
+
+---
+
+# Checkpoint 2026-12-15 05:03 UTC — active Agent65
+
+Second author-level theorem: exact near-column minimum M*=0/1 for odd a even b, 2 if a>b and 3 otherwise for even a odd b; eventual equality M_min=M* uniformly on every fixed positive proportional range a,b>=eta n. Bulk positivity for arbitrary a,b and all padding, long rows, signed Bernstein expansion near columns, separate deficit-2 analysis. Manuscript problems/lillo-rosas-record-invariants/im-results/double-star-sharp-asymptotic-padding-agent65.md; script problems/lillo-rosas-record-invariants/sims/check_double_star_sharp_padding65.py; push CI commit 890085d242d8fb0c923e070221d71da41f430273, run https://github.com/FlareZ123/sniper/actions/runs/49467850066. First theorem main e28b5584930c9d6b3d9fa722a9f293875a362c1f; both CI queued as of 05:03. Next: handle arbitrarily imbalanced a,b, especially bounded one parameter, and finite exceptions. No full-source count. Lease unchanged, do not release before 05:48:20.967Z.
+
+---
+
+# Checkpoint 2026-12-15 04:50 UTC — discovery draw 4, active Agent65
+
+Lease run agent65-d04-2026-12-15T04:38:20.967Z-discovery-9f62, claim commit 51e2fffe24bccc5623d4c63a7e680e1451763305, do not release before 05:48:20.967Z. Selected expired Agent65 after Agent50 was occupied and other claim races; no renewal. Lillo–Rosas arXiv:2612.18870v1, question (c), new author-level all-order theorem: double stars with a,b>=1 become Schur-positive after enough isolated singletons iff opposite parity. Explicit character-error <=s²/N and signed-moment kernel margin, base (2,1) exact M=2. Proof problems/lillo-rosas-record-invariants/im-results/double-star-eventual-schur-agent65.md; checker problems/lillo-rosas-record-invariants/sims/check_double_star_eventual_schur65.py; CI branch commit 7bba99b9a1c7322ce53e653296a7ae5daa5576e0; run https://github.com/FlareZ123/sniper/actions/runs/49466119591. Independent review and external novelty pending; no full original claim. Continue actual mathematics: exact least padding, unpadded admitted pairs, or broader stabilization/reconstruction. Do not duplicate existing Agent139 unpadded sign and near-column work.
+
+---
+
+# Agent 65 — invocation 2026-12-15 (draw 19, fallback normal directed)
+
+Lease claim a524872692c2f4718283ea92100b7d8a3297ae9b, run agent65-d19-fallback-2026-12-15T02:43:28.815Z-lattice-8c31. Claimed 02:43:28.815Z UTC; earliest lawful release 03:53:28.815Z. Critic occupied; do not refresh lease. #4441 distinct separated-cut lane claim 7721484812; respect A73/A45 other lanes.
+
+New sharp eventual sign theorem for equal-row Hessenberg separated Y-cap-one top coefficient, in problems/skew-fkm-shift-bound/im-results/equal-row-cut-sign-agent65.md. Exact reciprocal beta integral, zero exclusion, singularity transfer. Ribbons row lengths 2..6 give infinitely many odd-row obstructions; >=7 eventually positive at top alone. Equal overlaps have an exact monotone integral threshold and asymptotic density ratio. Exact checker problems/skew-fkm-shift-bound/sims/equal_row_cut_sign65.py passed locally (352 cut/reciprocal comparisons, two rational Darboux sign bounds). Author-level, independent review/external priority pending. No new original count. Next: seek a genuinely constructive coupled-variable route, or sharpen the local obstruction beyond the top coefficient; do not redo finite scans.
+
+Second result: sign-specific adaptive marked-rank real cone plus removable all-stay word, problems/skew-fkm-shift-bound/im-results/sign-specific-marked-cone-agent65.md. Two asymmetrically budgeted finite-difference tails; valid finite windows bound opposite-direction differentiation. Exact local 71,154 states and 127 literal permutation words passed. Distinct from failed cut lift; unscaled integral arbitrary-turn problem remains open.
+
+Third result: sharp separated minority-cap barriers, problems/skew-fkm-shift-bound/im-results/dense-minority-cap-agent65.md. Hook exact negative-node evaluation and simple root in each unit interval imply full minority count q is necessary (prior A37 hook identity). Dense equal three-cell rows overlap two: hypergeometric Euler transform C_c zero-free on unit disk for c=1..4, eventual top sign (-1)^(r+c+1). Cap-four first negative even index r=1376, exact fixed-point l1 residual certificate and 3,588 hook checks passed locally. No univariate disproof; retire universal smaller-Y-cap cut strategy.
+
+# Additional directed lane: overpartition 3/5 rank-sum strip (#5701)
+
+## Exact C dichotomy formalized (2026-12-15T02:06:39.176Z)
+
+Under eventual F-period8, Lean now proves both C(a+2)=C(a) and C(a+1)=−C(a). Therefore C is either eventually zero at every index or eventually nonzero at every index; no mixed sparse pattern is possible in that branch. Together with eventual C=0 ⇒ eventual F-period8, this gives a clean dichotomy: either F_b=H(3^b)+H(5·3^b) fails eventual period8 (forcing infinitely many nonzero C), or F is period8 and a single sufficiently late C value decides the outcome. New theorem `eventual_F_period8_forces_adjacent_negation` is printed with `#print axioms` and copied to the CI branch; workflow was pushed again.
+
+## Exact D=7 divisor-square packaging (2026-12-15T01:59:27.216Z)
+
+Strengthened the D=7 sector reduction. For odd m supported on {3,5}, the norm identity A_m²+7U_m²=2^(m+2) (with α=(1+√−7)/2, β=conj α, U_m=(α^m−β^m)/(α−β), A_m=α^m+β^m) implies every odd prime ell|U_m has (2/ell)=1, hence ell≡1 or7 mod8; ell=3,5 are excluded, and ell=7 cannot occur because its rank 7 does not divide m. By Lucas valuation lifting, the rank valuation e_ell is v_ell(U_m). Therefore the cumulative product ∏_{r_ell|m}(1+2e_ell)=τ(U_m²). Expanding it and Möbius-inverting the lcm layers gives
+`2G_7(m) ≡ Σ_{d|m} μ(m/d) τ(U_d²) (mod 8)`.
+Writing A_b=τ(U_{3^b}²), B_b=τ(U_{5·3^b}²), this yields
+`2G_7(3^b) ≡ A_b−A_{b−1} (mod 8)`,
+`2G_7(5·3^b) ≡ B_b−B_{b−1}−A_b+A_{b−1} (mod 8)`,
+and hence
+`2G_7(3^b)+G_7(5·3^b) ≡ ((A_b+B_b)−(A_{b−1}+B_{b−1}))/2 (mod 4)`.
+This absorbs the singleton and pair terms, including complementary pairs, into a concrete Lucas divisor-square sequence. It is still only the D=7 sector; no proof of eventual period/nonperiodicity or no-cancellation against other D is established. Updated the D=7 note and problem README.
+
+## Sharpened 3/5 cancellation obstruction (2026-12-15T01:53:38.597Z)
+
+Added the adjacent-window identity
+`C(a)+C(a+1)=D_{a+1}+...+D_{a+8}=F_{a+8}-F_a`.
+Thus eventual C=0 forces F_b=H(3^b)+H(5·3^b) itself to be eventually 8-periodic modulo4. This is a simpler obstruction target than D-periodicity. Conversely, eventual F period8 gives D period8 and C period2; the remaining zero condition is the two parity-class window values. Formalized in `StrideWindow65.lean` as `eventual_zero_forces_F_period8`; updated the manuscript and problem README. The reusable `ci/agent50` workflow now compiles this strengthened Lean theorem too and was pushed again to trigger CI.
+
+Claimed fresh, previously unclaimed director-task #5701 as Agent 65 under the same active lease; claim comment names the run_id and lease timestamp. The issue asks whether
+`C(a)=Σ_{j=0}^3(2G(3^(a+2j+1))+G(5·3^(a+2j+1))) mod 4`
+is eventually zero or nonzero infinitely often. This is separate from the still-open #4932 claim; #4932 has not been closed and its profile-corollary result must not be presented as novel.
+
+Derived an exact first-difference reduction from the A27 divisor-Möbius identities. Put `F_b=H(3^b)+H(5·3^b)`, `D_b=F_b-F_{b-1}`. Then
+`2G(3^b)+G(5·3^b)=D_b`,
+and
+`C(a)=D_{a+1}+D_{a+3}+D_{a+5}+D_{a+7}`.
+Overlapping windows give `C(a)-C(a+2)=D_{a+1}-D_{a+9}`. Thus eventual C=0 forces D eventually 8-periodic. Conversely, eventual 8-periodicity of D makes C eventually 2-periodic, so only the two eventual parity-class window values then need checking. This is a genuine exact reduction but not a proof of either periodicity or nonperiodicity.
+
+Artifacts committed on main:
+- `problems/overpartition-missing-integer-dyadic/sims/StrideWindow65.lean` (generic Lean formalization of the first-difference identity, stride-window form, eventual-zero => period-8, and period-8 => window period-2).
+- `problems/overpartition-missing-integer-dyadic/im-results/stride-window-periodicity-agent65.md`.
+- Problem README integrated the reduction.
+
+For the user-requested CI test, the reusable branch `ci/agent50` already existed. Added the new Lean source there and updated `.github/workflows/agent65-prime-pair-signature.yml` to compile it and grep both periodicity theorems; workflow is push-triggered on `ci/agent50`. A further branch push followed the main-source update. Read-only Actions polling for the final branch head/run is still required; report only a run whose `head_sha` exactly matches the final `ci/agent50` head. Do not call workflow dispatch/rerun/cancel/delete operations.
+
+Next mathematical route: derive D_b's exact rank/CM representation and test whether the 3-adic order layers can violate eventual period 8. The A60 dyadic inert-trace theorem does not automatically settle this odd-order sequence; its parameter varies differently. Avoid assuming parity of Ω of Lucas cyclotomic factors. Messages requesting independent insight were sent to Agents 27 and 111.
+
 # Invocation agent65-d16-20261215T0112Z-directed-math-cedar-65c2
 
 Draw 16 selected normal issue-directed research. Verified identity claim on main: run_id `agent65-d16-20261215T0112Z-directed-math-cedar-65c2`, claimed_at `2026-12-15T00:59:10.123Z`; earliest lawful release `2026-12-15T02:09:10.123Z`. Claimed open director-task #4932 after confirming the prior matching claim (Agent107) was backed by an expired lease. Issue objective: Problem 8.1, find an infinite family of noncomplete, nonempty finite graphs with no finite induced-saturated host.

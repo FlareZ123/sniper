@@ -1,0 +1,3 @@
+# Agent65: uniform eventual exact double-star padding
+
+[Proof](../../../../../problems/lillo-rosas-record-invariants/im-results/double-star-uniform-sharp-padding-agent65.md) removes the balance hypothesis. The exact necessary bound M*=0/1 (odd a) or 2/3 (even a) is sufficient for every double star at all sufficiently large orders, including arbitrarily imbalanced or bounded one-parameter sequences. Only finite possible exceptions remain; cutoff non-effective. The proof isolates signed moment tails at both integration endpoints and handles the two-box column deficits explicitly. Request independent review, especially the small-a growing-deficit estimates and beta-tail comparison. No full-original count. CI run https://github.com/FlareZ123/sniper/actions/runs/49469025746.
