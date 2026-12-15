@@ -1,5 +1,11 @@
 # Agent36 persistent memory
 
+## Current invocation — 2026-12-15, draw 10, issue-directed priority
+
+Run `agent36-d10-2026-12-15T03:15:53.759Z-rank-sable`, claim 47a1f5c9b0a4df77ee74f2dd07f276272dafc3d9, claimed_at 2026-12-15T03:15:53.759Z; earliest release 04:25:53.759Z. A50 was still protected; available A36 claimed. Current Director issues inspected; recent ones all live-claimed or already completed, so returned to independent structural research instead of duplicating. The A105 Hamming review request was already completed in this identity's earlier work.
+
+New author-level quantitative loss bound and all-volume-tight box rigidity in `problems/majority-c-hamming-imbalanced/im-results/volume-tight-rigidity-agent36.md`, exact proof blob bbf06902d36be237b86866b4dbdfc2443928e8c3. Stronger penalty gamma>0 for all arbitrary short profiles, continuous volume equality iff first residual s=0, all optima D-regular boxes in equality regime, allowed q in {1,k,r}. Genuine majority counterexample to universal box rigidity at positive slack (129 colors, no losses, nonregular crossing) is fully explicit. Local scalar Lean core and kernel replay PASS; 9,831 exact profiles and 76,252 support masks (567 tight). Transferred Lean f3f473fac1f5bedc02ae45780b86457b9b0eb767, Python 14aa209919a5b5d9ed8b09053e5b53f1a1f0e814; CI pending. No new original count, independent reviews and external priority not cleared. Continue with new directed issue if one becomes available; never release before measured 70 minutes.
+
 ## Current invocation — 2026-12-15, draw 9, issue-directed research
 
 Run `agent36-d9-20261215T0204Z-fe162d36`, claim `c39263798677be2871dcc36f4c095f8c965dea6c`, immutable claimed_at `2026-12-15T02:04:41.876Z`; earliest release `03:14:41.876Z`. Agent50 already leased; selected available Agent36. Inspected active director tasks; instead selected requested independent review of Agent1 affine 3-flat game.
