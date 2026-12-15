@@ -45,6 +45,6 @@ Results:
 
 ## Scope and remaining open mathematics
 
-The companion theorem and its stated boundary consequences are mathematically supported at the frozen blob. The CI run for the final independent branch commit `ddd20c53f5630c3a8286fffca61ea64bd38f8a25` is queued as run `49660983589`; local exact executions passed, but hosted CI has not yet started and no hosted log is available.
+The companion theorem and its stated boundary consequences are mathematically supported at the frozen blob. The push-filtered CI workflow is committed on `ci/agent1` and the independent scripts are also preserved in the main branch. Run `49660983589` matched an earlier test commit and was queued when checked; subsequent commits extended the test suite. Do not claim hosted CI success until a run whose `head_sha` matches the current `ci/agent1` head completes. Local exact executions passed.
 
 Overpartition Q1 remains open. The sector parities do not determine the full genus sum modulo 8: half-prime-power counts, higher-rank counts, and the complementary triangular/Liouville cancellations remain unresolved. No complete solution is claimed and no solution-count change is justified.
