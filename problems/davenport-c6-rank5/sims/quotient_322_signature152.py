@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Exact compression of the canonical (3,2,2) quotient-only pair census."""
-from collections import Counter
+from collections import Counter, defaultdict
 from itertools import product
 from six_cofactor152 import Q, phi4, rank_two, cofactor_matrix, solve_mod3
 
 
 def main():
-    signatures = Counter()
+    signatures = defaultdict(Counter)
     ordered = 0
     for z in product(Q, repeat=6):
         if tuple(sum(v[k] for v in z) % 3 for k in range(2)) != (0, 0):
@@ -20,18 +20,19 @@ def main():
         assert len(scalar_totals) == 1
         s = next(iter(scalar_totals))
         c = phi4(z[2:])
-        # The twelve quotient-only identities see only (s,c) and the
-        # distinguished unordered pair; the other four enter only through c.
-        signature = (s, c, tuple(sorted(z[:2])))
-        signatures[signature] += 1
+        # The twelve quotient-only identities see only c and the distinguished
+        # unordered pair. Keep the scalar-total histogram as a weight per key.
+        signature = (c, tuple(sorted(z[:2])))
+        signatures[signature][s] += 1
         ordered += 1
 
     assert ordered == 23280
-    assert len(signatures) == 152
-    assert max(signatures.values()) == 432
+    assert len(signatures) == 104
+    assert max(sum(v.values()) for v in signatures.values()) == 432
     by_local_type = Counter()
-    for (s, c, _), multiplicity in signatures.items():
-        by_local_type[s, c] += multiplicity
+    for (c, _), scalar_counts in signatures.items():
+        for s, multiplicity in scalar_counts.items():
+            by_local_type[s, c] += multiplicity
     assert by_local_type == Counter({(1, 2): 8064, (1, 1): 7344,
                                      (1, 0): 4992, (0, 1): 1728,
                                      (0, 2): 1152})
@@ -40,18 +41,20 @@ def main():
     pair_counts = Counter()
     signature_pairs = 0
     for i, (left, left_weight) in enumerate(items):
-        s, c, pair = left
+        c, pair = left
         if c not in (1, 2):
             continue
         for right, right_weight in items[i:]:
-            s2, c2, pair2 = right
+            c2, pair2 = right
             if c2 != c or phi4((*pair, *pair2)) != (c - 1) % 3:
                 continue
             signature_pairs += 1
-            weight = left_weight * right_weight
-            pair_counts[c, s, s2] += weight
-            if left != right:
-                pair_counts[c, s2, s] += weight
+            for s, wa in left_weight.items():
+                for s2, wb in right_weight.items():
+                    weight = wa * wb
+                    pair_counts[c, s, s2] += weight
+                    if left != right:
+                        pair_counts[c, s2, s] += weight
 
     expected = Counter({
         (1, 0, 0): 967680, (1, 0, 1): 3697920,
@@ -60,7 +63,7 @@ def main():
         (2, 1, 0): 3428352, (2, 1, 1): 22947840,
     })
     assert pair_counts == expected
-    assert signature_pairs == 1182
+    assert signature_pairs == 450
     assert sum(pair_counts.values()) == 50932800
     print('ordered six-tuples:', ordered)
     print('distinct quotient signatures:', len(signatures))
