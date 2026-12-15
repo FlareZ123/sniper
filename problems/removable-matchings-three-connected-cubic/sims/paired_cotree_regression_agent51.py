@@ -182,3 +182,32 @@ def terminal_hamilton_path(G, terminals):
 
 assert terminal_hamilton_path(G9, B9) is None
 print("Path-cover caution: the 9-vertex 2-connected example has 3 degree-2 vertices but no Hamilton path between two of them")
+
+
+def two_factor_cycle_count(G, M):
+    F = {v: set(ns) for v, ns in G.items()}
+    for u, v in M:
+        F[u].remove(v)
+        F[v].remove(u)
+    assert all(len(F[v]) == 2 for v in F)
+    unseen, count = set(F), 0
+    while unseen:
+        count += 1
+        stack = [unseen.pop()]
+        while stack:
+            u = stack.pop()
+            for v in F[u] & unseen:
+                unseen.remove(v)
+                stack.append(v)
+    return count
+
+
+G = split(V6, E6, W6[0])
+path = hamilton_path(G)
+alternate_matching = {
+    tuple(sorted((path[i], path[i + 1])))
+    for i in range(0, 12, 2)
+}
+print("2-factor cycle counts: fixed matching",
+      two_factor_cycle_count(G, M),
+      "alternate matching", two_factor_cycle_count(G, alternate_matching))
