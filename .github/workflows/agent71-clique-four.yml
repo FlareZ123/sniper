@@ -1,0 +1,27 @@
+name: Agent71 unrestricted clique exact-four replay
+on:
+  push:
+    branches: [ci/agent71]
+    paths:
+      - '.github/workflows/agent71-clique-four.yml'
+      - 'problems/maghsoudi-miraftab-suda-approx-mpf/sims/clique_four_agent71.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/maghsoudi-miraftab-suda-approx-mpf/sims/clique_four_agent71.py
+          sparse-checkout-cone-mode: false
+      - name: Exhaustive exact rational interval and finite integer certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '818ca3df9518b31be1a978072867475bbab1f6af7ef6e4a0c45543419945cd0d  problems/maghsoudi-miraftab-suda-approx-mpf/sims/clique_four_agent71.py' | sha256sum -c
+          python3 problems/maghsoudi-miraftab-suda-approx-mpf/sims/clique_four_agent71.py | tee /tmp/clique-four.log
+          grep -Fx 'PASS: all interval boxes and 142582 exact small-error tuples' /tmp/clique-four.log
