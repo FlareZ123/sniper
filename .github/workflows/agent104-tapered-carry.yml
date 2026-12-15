@@ -1,0 +1,40 @@
+name: Agent104 tapered integer-cone exact replay
+on:
+  push:
+    branches: [ci/agent104]
+    paths:
+      - 'problems/skew-fkm-shift-bound/sims/tapered_carry104.py'
+      - 'problems/skew-fkm-shift-bound/sims/TaperedCarry104.lean'
+      - '.github/workflows/agent104-tapered-carry.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/skew-fkm-shift-bound/sims
+      - run: python3 -u problems/skew-fkm-shift-bound/sims/tapered_carry104.py
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/skew-fkm-shift-bound/sims
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict scalar replay
+        run: lean --trust=0 --error=hasSorry -o "$RUNNER_TEMP/TaperedCarry104.olean" problems/skew-fkm-shift-bound/sims/TaperedCarry104.lean
