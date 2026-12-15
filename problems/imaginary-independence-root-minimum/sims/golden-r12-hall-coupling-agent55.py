@@ -95,6 +95,33 @@ def diagnose_b11_transformed_profile():
     print(f"B11 transformed profile: exact infeasibility certificate, margin {margin}")
 
 
+def diagnose_switched_one_edge_profile():
+    # The original one-edge rows=(0,2) profile has a 12-clique
+    # B union {c_2,z_1}. Switching to it leaves three independent
+    # outer vertices and two disjoint singleton incidence rows.
+    one_edge = a116.mark_graphs(3)[1]
+    if not (one_edge[1] & ~(1 << 1)):
+        raise AssertionError("zid=1 row-mask bit 1 is not an endpoint of the mark edge")
+    shapes = a116.outer(2, 3, 0, 4, 0)
+    candidates = [
+        i for i, (rows, _sig) in enumerate(shapes)
+        if len(rows) == 2
+        and all(x > 0 and (x & (x - 1)) == 0 for x in rows)
+        and rows[0] != rows[1]
+    ]
+    if not candidates:
+        raise AssertionError("could not locate the switched independent-mark outer shape")
+    data = a116.model(8, 10, 0, 4, 0, [candidates[0]], 0)
+    certificate = g.generate(data)
+    if certificate is None:
+        raise AssertionError("switched one-edge (0,2), state-0 support model is feasible")
+    eq, upper = certificate
+    lo, hi, margin = g.check(data, eq, upper)
+    if margin <= 0:
+        raise AssertionError(f"invalid switched one-edge certificate: {lo}, {hi}")
+    print(f"switched one-edge (0,2) profile: exact infeasibility certificate, margin {margin}")
+
+
 def verify_hall_table(filename: str):
     rows = []
     for line in Path(filename).read_text(encoding="ascii").splitlines():
@@ -132,5 +159,6 @@ def verify_hall_table(filename: str):
 if __name__ == "__main__":
     verify_coefficients()
     diagnose_b11_transformed_profile()
+    diagnose_switched_one_edge_profile()
     if len(sys.argv) > 1:
         verify_hall_table(sys.argv[1])
