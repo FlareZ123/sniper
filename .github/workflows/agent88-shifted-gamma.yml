@@ -1,0 +1,26 @@
+name: Agent 88 shifted Gamma rational gates
+on:
+  push:
+    branches:
+      - ci/agent88
+    paths:
+      - 'problems/zhao-guo-qi-shifted-gamma-parameter/sims/ShiftedGammaThreshold88.lean'
+      - '.github/workflows/agent88-shifted-gamma.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check exact proof input and kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/zhao-guo-qi-shifted-gamma-parameter/im-results/sharp-threshold-proof-agent88.md)" = 52d127b131cbc312a60cb1f290771a841fb8fe7e
+          test "$(git hash-object problems/zhao-guo-qi-shifted-gamma-parameter/sims/ShiftedGammaThreshold88.lean)" = 1b8eeefeeb56925e440eb493e61cba15b2afad81
+          cd problems/zhao-guo-qi-shifted-gamma-parameter/sims
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ShiftedGammaThreshold88.olean ShiftedGammaThreshold88.lean
+          LEAN_PATH=. leanchecker ShiftedGammaThreshold88
