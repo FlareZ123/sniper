@@ -1,0 +1,36 @@
+name: Agent 140 periodic visibility kernel audit
+on:
+  push:
+    branches: [ci/agent140]
+    paths:
+      - '.github/workflows/agent140-periodic-visibility.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/gaussian-graph-visibility/sims/PeriodicVisibility140.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/gaussian-graph-visibility/sims/PeriodicVisibility140.lean
+          sparse-checkout-cone-mode: false
+      - name: Check immutable input blobs
+        run: |
+          test "$(git hash-object '.github/actions/setup-pinned-lean/action.yml')" = '00d56d8f0696f3fb01a812ed1cece456f77626a2'
+          test "$(git hash-object 'problems/gaussian-graph-visibility/sims/PeriodicVisibility140.lean')" = 'b68f29d8c594f79b44491ddf90a57b21ff4c1698'
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict compile and standard axiom report
+        shell: bash
+        run: |
+          cd problems/gaussian-graph-visibility/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o PeriodicVisibility140.olean PeriodicVisibility140.lean | tee axioms.log
+          test "$(grep -c 'depends on axioms\|does not depend on any axioms' axioms.log)" -eq 12
+          test "$(grep -c 'does not depend on any axioms' axioms.log)" -eq 2
+          if grep 'depends on axioms' axioms.log | grep -vF '[propext, Classical.choice, Quot.sound]'; then exit 1; fi
+          LEAN_PATH="$PWD" leanchecker --verbose PeriodicVisibility140
