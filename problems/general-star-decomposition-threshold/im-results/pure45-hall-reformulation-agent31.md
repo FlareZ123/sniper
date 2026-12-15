@@ -63,6 +63,16 @@ The arithmetic consequence is kernel-checked in \`sims/Pure45Necessary31.lean\`;
 
 The existing affine-plane construction has $|L|=20$, $|R|=16$, with $|A|=10$, $|B|=8$, and $|C|=2$. Eight right neighborhoods have $a_r=2$ and one slot each; the other eight have $a_r=3$ and no slots. The eight distinct $B$-vertices match the eight slots. Hence the criterion recovers the explicit factor and gives $12|A|=120\geq112=7|R|$.
 
+
+
+## Forced saturation on the right
+
+Let $a_r=|N(r)\cap A|$. We have $0\leq a_r\leq3$ and $\sum_{r\in R}a_r=4|A|\geq7|R|/3$. Since each $a_r\leq2+\mathbf 1_{a_r=3}$,
+$
+\left|\{r\in R:a_r=3\}\right|\geq |R|/3.
+$
+Thus at least one third of all right neighborhoods must contain exactly three vertices of $A$; those right vertices have no residual matching slots. Also the total number of slots is $\sum_r(3-a_r)=3|R|-4|A|\leq2|R|/3$. Both consequences are kernel-checked in the extended Lean file, and the exact profile regression now exhausts all $4^n$ right-incidence profiles for $1\leq n\leq8$ (87,380 profiles).
+
 ## Remaining mathematical problem
 
 The universal pure (4,5) factor question is now reduced exactly to finding a 3-independent set $A$ whose slot demands satisfy every Hall cut (H), or constructing a 4-regular 5-uniform hypergraph for which no such $A$ exists. The difficult part is the simultaneous cut condition: for each $S\subseteq R$, $A$ must create enough overlap surplus among vertices with $d_S(v)\geq2$. The global density bound is necessary, not sufficient. No general existence theorem or counterexample is claimed.
