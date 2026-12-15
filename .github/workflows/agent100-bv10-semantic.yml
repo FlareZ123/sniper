@@ -1,0 +1,32 @@
+name: Agent 100 semantic BVCP field contradictions
+on:
+  push:
+    branches: [ci/agent100]
+    paths:
+      - 'problems/bivector-cross-product-spectrum/sims/bv10_semantic_agent100.py'
+      - '.github/workflows/agent100-bv10-semantic.yml'
+permissions:
+  contents: read
+jobs:
+  semantic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        stratum: [four, three, two-pos, two-neg]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/bivector-cross-product-spectrum/sims
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Install exact arithmetic dependency
+        run: python3 -m pip install sympy==1.14.0
+      - name: Generate and check field semantics
+        env:
+          STRATUM: ${{ matrix.stratum }}
+        run: python3 problems/bivector-cross-product-spectrum/sims/bv10_semantic_agent100.py --stratum "$STRATUM" --out "$RUNNER_TEMP/bv10-$STRATUM"
