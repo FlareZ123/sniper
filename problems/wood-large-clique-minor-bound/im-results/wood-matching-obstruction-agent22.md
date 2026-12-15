@@ -4,7 +4,7 @@
 
 ## Theorem
 
-Let \\(\\varphi^{-1}=(\\sqrt5-1)/2\\). For every fixed real \\(\\lambda\\) with \\(0<\\lambda<\\varphi^{-1}\\), there are arbitrarily large integers \\(t\\), integers \\(k=\\lfloor\\lambda t\\rfloor+1\\), and \\(K_t\\)-minor-free graphs \\(G_t\\) on \\(n_t\\geq t-1\\) vertices such that
+Let \\(\\varphi^{-1}=(\\sqrt5-1)/2\\). For every fixed real \\(\\lambda\\) with \\(0<\\lambda<\\varphi^{-1}\\), there are arbitrarily large integers \\(t\\), integers \\(k=\\lfloor\\lambda t\\rfloor+1\\), and \\(K_t\\)-minor-free graphs \\(G_t\\) on \\(n_t>t-1\\) vertices such that
 \\[
 \\#K_k(G_t)>\\binom{t-2}{k-1}\\left(n_t-\\frac{(k-1)(t-1)}{k}\\right).
 \\]
@@ -33,7 +33,7 @@ Write \\(h(x)=-x\\log x-(1-x)\\log(1-x)\\) for binary entropy with natural logar
 \\]
 Choose the single summand with \\(j=\\lfloor2\\varepsilon\\theta t\\rfloor\\), where \\(k=\\lfloor\\lambda t\\rfloor+1\\) so the strict source hypothesis \\(k>\\lambda t\\) is met. Stirling's formula gives
 \\[
-\\liminf_{t\\to\\infty}\\frac1t\\log C_t(\\lceil\\lambda t\\rceil)
+\\liminf_{t\\to\\infty}\\frac1t\\log C_t(\\lfloor\\lambda t\\rfloor+1)
 \\geq F_\\lambda(\\varepsilon),
 \\]
 where
