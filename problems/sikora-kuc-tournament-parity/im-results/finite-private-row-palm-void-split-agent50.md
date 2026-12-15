@@ -117,15 +117,15 @@ For \(\gamma=1/2\) the bits are fair and the bound is immediate. Otherwise, writ
 \]
 Thus once the problem-specific parity matrix has linear rank, the local two-atom bound yields exponential suppression without requiring perfectly fair core bits. This lemma does not establish the needed rank for the Sikora--Kuc constraints; that incidence/rank statement remains problem-specific.
 
-### Conditional rank shortcut for the all-even-outdegree event
+### Conditional rank shortcut for the event fixing every vertex's outdegree parity
 
-If the event \(E\) in the original problem is exactly that every vertex has even outdegree, and if the two candidate points used in each count toggle have identical orientations to **every** vertex outside their core (including exceptional residual rows), then the required rank statement has a simple proof. For each core \(M_i\), sum the outdegrees of its vertices modulo two:
+If the event \(E\) in the original problem fixes the outdegree parity of every vertex (in particular, if every vertex has even outdegree), and if the two candidate points used in each count toggle have identical orientations to **every** vertex outside their core (including exceptional residual rows), then the required rank statement has a simple proof. For each core \(M_i\), sum the outdegrees of its vertices modulo two:
 \[
 D_i=\sum_{v\in M_i}d^+(v)\pmod2.
 \]
-The event \(E\) forces every \(D_i=0\). Changing the total candidate count in core \(i\) from \(n\) to \(n+2\) adds \(2n+1\) internal edges, an odd number. The identical outside orientations make the two new vertices contribute either zero or two outgoing edges to each outside vertex, so all external contributions to \(D_i\) are even. For another core \(M_j\), each of its vertices gains either zero or two outgoing edges to the two new vertices, so \(D_j\) is unchanged. Thus the core two-atom bits act on \((D_1,\ldots,D_K)\) by the identity matrix, giving rank \(K\).
+The event \(E\) fixes every \(D_i\) to the sum of its prescribed vertex parities. Changing the total candidate count in core \(i\) from \(n\) to \(n+2\) adds \(2n+1\) internal edges, an odd number. The identical outside orientations make the two new vertices contribute either zero or two outgoing edges to each outside vertex, so all external contributions to \(D_i\) are even. For another core \(M_j\), each of its vertices gains either zero or two outgoing edges to the two new vertices, so \(D_j\) is unchanged. Thus the core two-atom bits act on \((D_1,\ldots,D_K)\) by the identity matrix, giving rank \(K\).
 
-This is conditional on both the all-even-outdegree definition of \(E\) and homogeneity of the selected cell against every outside vertex, not merely the other cores. Homogeneous inter-core orientations alone do not control exceptional residual rows; if those rows can distinguish the two new vertices, this rank argument does not apply. Confirm these premises against the original problem statement and the selected signature partition before using this as the problem-specific rank proof.
+This is conditional on \(E\) fixing every vertex's outdegree parity and homogeneity of the selected cell against every outside vertex, not merely the other cores. Homogeneous inter-core orientations alone do not control exceptional residual rows; if those rows can distinguish the two new vertices, this rank argument does not apply. Confirm these premises against the original problem statement and the selected signature partition before using this as the problem-specific rank proof.
 
 
 
