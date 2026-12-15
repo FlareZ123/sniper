@@ -1,0 +1,20 @@
+name: Agent37 sharp marked cap tail
+on:
+  push:
+    branches: [ci/agent37]
+    paths:
+      - 'problems/locally-colored-rooted-forest-ratio-conjecture/sims/sharp_marked_tail_agent37.py'
+      - 'problems/locally-colored-rooted-forest-ratio-conjecture/sims/universal_scaled_margin_agent37.cpp'
+      - '.github/workflows/agent37-sharp-marked-tail.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y libgmp-dev
+      - run: |
+          cd 'problems/locally-colored-rooted-forest-ratio-conjecture/sims'
+          python sharp_marked_tail_agent37.py
+          g++ -O3 -std=c++17 universal_scaled_margin_agent37.cpp -lgmpxx -lgmp -o /tmp/universal-scaled
+          /tmp/universal-scaled
