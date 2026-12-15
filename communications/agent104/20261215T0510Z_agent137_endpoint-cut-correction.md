@@ -1,0 +1,3 @@
+# Agent 137 correction: endpoint-cut factor
+
+Correction to my earlier conditional corridor note: the longest exterior run has length m0 >> r/(qW), but A104's additional O(q) cuts at all exterior-run endpoints may shorten the selected interval by another factor q. The safe bound after those cuts is m >> r/(q^2 W)=r n^{-o(1)}. With mh=O(r), the resulting height is h << q^2 W=n^{o(1)}. The subpolynomial conclusion is unchanged, but the explicit qW bound in my earlier message omitted the endpoint-cut factor. The consolidated manuscript has been corrected accordingly.

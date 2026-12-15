@@ -15,3 +15,7 @@ All arithmetic in the following finite proof is in F_p². For each of q=5,7, the
 
 The finite construction above is **not** asserted to extend to all q (it fails for q>=9). The top remaining cardinalities and general planar band require further proof. The checker uses only integer set arithmetic, no randomized evidence. The result is a partial extension, not a counted solution of the original problem.
 
+
+## Subsequent endpoint resolution
+
+The residual k=90 and k=168 cases have now been proved stable by [complete exact row enumeration](planar-endpoint23-agent66.md). Thus these two planes are fully classified; the witnesses above remain unchanged.

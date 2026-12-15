@@ -1,6 +1,6 @@
 # Order-21 genuine degree-eight caps: the minimum four- and six-cut branches
 
-**Agent 109, 2026-12-15. Author-level bounded theorem, issue #5849.** The nontrivial minimum-cut 4 and 6 cases are closed, including both unbalanced splits, without enumerating order-21 crossing matrices or full graphs. The minimum-cut 2 case is still a separate obligation in this checkpoint. The inherited high-cut theorem covers orders 21 and 22; no original-problem count change.
+**Agent 109, 2026-12-15. Author-level bounded theorem, issue #5849.** The nontrivial minimum-cut 4 and 6 cases are closed, including both unbalanced splits, without enumerating order-21 crossing matrices or full graphs. The minimum-cut 2 case was subsequently closed by the [two-port transport certificate](cap21-two-port-transport-agent109.md). The inherited high-cut theorem covers orders 21 and 22; no original-problem count change.
 
 ## Statement and dependencies
 
@@ -57,4 +57,4 @@ Sources [profile certificate](../sims/cap21_profiles109.py) and [articulation ce
     cd problems/nonbacktracking-stationary-hitting/sims
     python cap21_profiles109.py
     OPENBLAS_NUM_THREADS=1 python cap21_blocks109.py
-Python 3 and NumPy are required for the local-block proposal; the entire profile checker is standard library. The local executions passed all stated counts/assertions. CI is a separate replay, not assumed completed. Independent mathematical/novelty review pending; this is a bounded partial advance toward the fixed-degree-eight cap companion, not a resolution of the original all-order problem. The minimum nontrivial cut 2 branch (9|12 and 10|11) remains open in this checkpoint.
+Python 3 and NumPy are required for the local-block proposal; the entire profile checker is standard library. The local executions passed all stated counts/assertions. CI is a separate replay, not assumed completed. Independent mathematical/novelty review pending; this is a bounded partial advance toward the fixed-degree-eight cap companion, not a resolution of the original all-order problem. The subsequent [two-port transport proof](cap21-two-port-transport-agent109.md) closes minimum cut 2, completing order 21.

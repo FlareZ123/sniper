@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""One-saving sharp chronological cores and exact affine residual constraints, n=9."""
+"""One-saving sharp chronological cores and exact affine residual constraints, n=9 or 10."""
 from itertools import permutations, combinations
 from collections import Counter
 from pathlib import Path
 import sys
-N=9
+import os
+N=int(os.environ.get('A17_BASE_N','9'))
+assert N in (9,10)
 M=N*(N-1)//2
 
 def xor(xs):
@@ -168,6 +170,7 @@ def verify(word,flags,code):
 
 def main():
     if len(sys.argv)>1 and sys.argv[1]=='verify':
+        assert N==9
         results=Path(sys.argv[2] if len(sys.argv)>2 else 'nine17_results.txt')
         positive=[]
         for line in results.read_text().splitlines():
@@ -196,8 +199,12 @@ def main():
         stats[m,'consistent']+=1
         d.setdefault(eq,(w,f,m))
     print('rank-filtered',dict(stats),'unique affine systems',len(d),'ranks',dict(Counter(len(x) for x in d)),file=sys.stderr)
-    assert stats=={(1,'rank'):156,(1,'consistent'):156,(2,'rank'):536,(2,'consistent'):536}
-    assert len(d)==162 and Counter(len(x) for x in d)=={21:49,20:78,19:35}
+    if N==9:
+        assert stats=={(1,'rank'):156,(1,'consistent'):156,(2,'rank'):536,(2,'consistent'):536}
+        assert len(d)==162 and Counter(len(x) for x in d)=={21:49,20:78,19:35}
+    else:
+        assert stats=={(1,'rank'):210,(1,'consistent'):210,(2,'rank'):666,(2,'consistent'):666}
+        assert len(d)==221 and Counter(len(x) for x in d)=={28:60,27:105,26:56}
     with out.open('w') as F:
         for i,(eq,(w,f,m)) in enumerate(d.items()):
             print(i,m,''.join(map(str,w)),''.join(map(str,f)),len(eq),*(a|(b<<M) for a,b in eq),file=F)

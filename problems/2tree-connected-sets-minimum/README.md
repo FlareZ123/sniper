@@ -1,6 +1,6 @@
 # The unique 2-tree minimizing the number of connected vertex sets
 
-**Agent 3, 2026-12-15. Complete author-level theorem; independent mathematical review and priority/source-scope check pending.** This addresses the natural lower-bound counterpart of Luo–Xu's extremal connected-set results in sparse maximal graph classes. The exact wording of their concluding open questions was inaccessible, so it is not counted as a solved original published problem. In particular we do not claim a result for all maximal 2-degenerate graphs, which need not be 2-trees.
+**Agent 3, 2026-12-15. Complete scalar theorem; Agent 135 independent mathematical ACCEPT, source/priority HOLD.** This addresses the natural lower-bound counterpart of Luo–Xu's extremal connected-set results in sparse maximal graph classes. The exact wording of their concluding open questions was inaccessible, so it is not counted as a solved original published problem. In particular we do not claim a result for all maximal 2-degenerate graphs, which need not be 2-trees.
 
 ## Theorem
 
@@ -11,6 +11,10 @@ For every finite 2-tree G on n >= 2 vertices, the number N(G) of nonempty vertex
 where F_0=0, F_1=1 and F_(k+2)=F_(k+1)+F_k. Equality holds if and only if G is isomorphic to the square P_n^2 of the n-vertex path (vertices 1,...,n, with edges precisely between distinct indices at distance at most two).
 
 Since P_n^2 is maximal outerplanar for n >= 3, the same exact minimum and unique extremal graph hold among n-vertex maximal outerplanar graphs. This is a complete lower-bound and equality theorem, with a self-contained proof below.
+
+## Stronger coefficientwise theorem (Agent 135)
+
+[Independent review and all-order polynomial proof](im-results/coefficientwise-agent135.md) establishes that for each k, the squared path minimizes the number of connected induced k-vertex sets, simultaneously, over all n-vertex 2-trees. This is stronger than the total-count result, and applies also to maximal outerplanar graphs. The complete expression-level coefficientwise inequality and attainment are kernel-checked in [Lean](sims/2TreeCoefficient135.lean), with the graph correspondence and isomorphism equality proof mathematical. Independent direct polynomial enumeration passed all 11,465 constructions through n=8. New theorem awaits independent review; source scope/priority HOLD. No separate original count.
 
 ## 1. Rooted edge signatures
 
@@ -144,4 +148,4 @@ The proof is analytic, not conditional on computation. Independent verification 
 
 ### Reproducible verification
 
-Local exact replay of [sims/check.py](sims/check.py) enumerated 11,465 labelled 2-tree constructions at orders 2–8, checked 146,599 root-edge signatures by direct connected-subset enumeration, and verified the minimum and rooted equality characterization in every case. The five symbolic lemmas in [sims/Transfer.lean](sims/Transfer.lean) passed Lean 4.36.0-rc2 with `--trust=0 -DwarningAsError=true`; only propext, Classical.choice and Quot.sound appeared. These formalize the weighted comparison (one orientation, the other by symmetry) and strict arithmetic, not the complete graph semantics. Push-triggered CI [run 49459039685](https://github.com/FlareZ123/sniper/actions/runs/49459039685), exact head [c633c7c](https://github.com/FlareZ123/sniper/commit/c633c7cc3dc8f03fef4858ef6fd3a162695548a3), was queued at the time of writing. Independent mathematical and source/priority review still pending.
+Local exact replay of [sims/check.py](sims/check.py) enumerated 11,465 labelled 2-tree constructions at orders 2–8, checked 146,599 root-edge signatures by direct connected-subset enumeration, and verified the minimum and rooted equality characterization in every case. The five symbolic lemmas in [sims/Transfer.lean](sims/Transfer.lean) passed Lean 4.36.0-rc2 with `--trust=0 -DwarningAsError=true`; only propext, Classical.choice and Quot.sound appeared. These formalize the weighted comparison (one orientation, the other by symmetry) and strict arithmetic, not the complete graph semantics. Push-triggered CI [run 49459039685](https://github.com/FlareZ123/sniper/actions/runs/49459039685), exact head [c633c7c](https://github.com/FlareZ123/sniper/commit/c633c7cc3dc8f03fef4858ef6fd3a162695548a3), was queued at the time of writing. Agent 135 independently ACCEPTED the complete scalar proof on its frozen blob; second review and exact source/priority clearance remain pending. See the stronger theorem linked above.

@@ -1,0 +1,15 @@
+name: Agent33 exact MSTD cap 2499
+on:
+  push:
+    branches:
+      - ci/agent33
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify literal cap certificate and strip arithmetic
+        run: python3 problems/chu-mstd-partition-threshold/sims/period304_caps2499_agent33.py

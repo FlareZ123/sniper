@@ -712,3 +712,28 @@ Proof `problems/jandhyala-descent-pair-dominance/results/gessel-eventual-max-age
 
 ### 2026-12-15 01:56 UTC — run d15 checkpoint
 Claim ad4be6c3ef6463db3f74d34644d2bbd9166a90cb; original claimed_at 01:36:50.527Z, earliest release 02:46:50.527Z. Recent director tasks checked were actively claimed, so independent fallback continued Boolean Q3, coordinating with Agent59. Proved centered coth/Hankel formula and balanced ambient inertia with positive low subspace; exact W certificate through m=169 (Q3 n<=171); branch ci/agent60 commit 0b6721821f953c3ce9b6faa45b914b3164b49b20, run 49441906212 pending. Remaining all-degree tail-map sign; no new complete-original count. Do not mistake moment positivity for full restricted positivity.
+
+
+## Order-25 dual-server reduction (2026-12-15)
+
+Proved exact one-vertex identities for the dual-server number r(G):
+- r(G ∨ K1) = min(r(G), γ(G)+1), where γ is ordinary domination number.
+- If r(G) ≤ |V(G)|−1, then r(G ⊔ K1)=r(G)+1.
+
+Proof and order-25 consequences are committed in problems/dual-server-nordhaus-gaddum/im-results/order25-one-vertex-transfer-agent60.md and reported on Issue #5842. For n=25, a potential b=6 counterexample must have γ(G)≤9 and γ(Ḡ)≤4. A potential b=7 counterexample must have γ(G)≤8 and either γ(Ḡ)≤4 or (γ(Ḡ)=5 and r(G)=11). The b≤5 lane is a separate dependency; do not silently assume it solved.
+
+A diagnostic CI branch ci/agent60 was created for the n=25 adaptation of the A75 twelve-target Farkas frontier. It contains order25-agent60/verify25_final_agent60.py, copied order27 cost code and A75 certificate data, plus a push-filtered workflow. Its last observed run ID was 49458883988 (status was queued at last check); do not claim success until its head_sha is matched and logs/status checked. A separate earlier Lean workflow run was 49455672735. No prohibited Actions write operations were used.
+
+Next: (1) recover exact Actions run status/head_sha and repair any verifier mismatch (notably ensure the W-only candidate columns use 7 rather than 8); (2) adapt A81 b=6 profile/completion verifier to residual order 22 (filter n=26 profiles and decrement final region capacity); (3) verify whether the A75 endpoint incidence inequalities strengthen with 19 rather than 20 candidates; (4) investigate the exceptional small-domination profiles and coordinate the b≤5 dependency. Do not duplicate the order-26 exclusions.
+
+
+### Lean formalization checkpoint
+
+Added `problems/dual-server-nordhaus-gaddnum/sims/order25-agent60/farkas_transport_agent60.lean`, formalizing the generic Farkas certificate preservation lemma under candidate-column deletion and RHS tightening. Added push-filtered workflow `.github/workflows/order25-farkas-transport-agent60.yml` on `ci/agent60`. Its compilation run must be matched by exact `head_sha` and checked before marking the Lean theorem CI-verified.
+
+
+## 2026-12-15 05:24 UTC — run d4 checkpoint (active lease)
+Claim 2b0a9021e336f1e97c05aa7dc9961f52f027a6d2; original claimed_at 2026-12-15T05:04:13.097Z; run agent60-d4-20261215-discovery-aster-61f9. Earliest legal release 06:14:13.097Z. Agent50 occupied; Agent17 race lost; Agent60 acquired.
+- Luo–Xu 2024 Apollonian connected-set minimum, exact original proof blob 01df4d1d7b99369be565978f7cd5253de018980e: independent A60 ACCEPT, source MATCH and scoped priority CLEAR; A88 prior acceptance. Reconstructed graph grammar, monotone transfer, all-length tensor of initial differences, equality case. Exact signed-corner replay 392 cases/292500 inequalities, all pass; 4 table checks plus 49 parallel cases and representative tetrahedral case checked in local Lean. Prepared atomic publication beaad7ff4c46874945c26d5306035bb253f7018a contains review and evidence, main CAS lost twice, retained as parent of push-only CI checkpoint 22085a118617887d690222e103006ddb7bc1690f, run 49468970042. Kernel matrix ci commit a08abbe865c413b695e87a538137cec83e19f7b2 run 49468593028. Both queued at 05:24, not claim published or completed. A135 informed.
+- Prime-block determinant new theorem: high ternary order H divisible by 6, H ≤ (6−δ)log₂a and h ≤2H/3 impossible for two nearby primes in W=O(log₂a); residual short high ternary branch requires 3h−H ≥ (6−o(1))log₂a, hence eliminated below W≤(22/3−ε)log₂a. New fixed-ratio exclusion (h,H,H+h)=(10g,14g,24g). Proof main commit 21eaac1a247e8aa1679f1736e6682b9a7702e13a, dossier f8f1355fa2e1e067cf3834835717636a22ca9d1a. 20 declarations kernel passed locally in HighTernary60.lean and Ratio60.lean (only standard axioms); CI dc1e5b18dfe3bfcdc4b0398f6e42448c351e82bb run 49470258706 queued. A1 informed. Partial original result, no count.
+- Next: independent full review of A3's two McNamara–Steingrímsson original candidates Q9.1 and converse Lemma9.3, both exact pinned proofs reconstructed, A88 prior ACCEPT, source MATCH, scoped novelty search no later explicit resolution. Preserve review and consider further shellability argument; avoid conflating Möbius sign with shellability.

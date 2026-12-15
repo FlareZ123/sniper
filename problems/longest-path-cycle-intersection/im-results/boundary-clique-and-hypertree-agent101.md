@@ -63,3 +63,32 @@ The prior exact structural census excluded 86,675/94,680 placements, leaving 8,0
 The exact disjoint local identity union gives **86,772/94,680** excluded, **7,908** placements remain, and 8,443/9,468 complete types. [Targeted replay code](../sims/ten_site_targeted101.py) specifies all 97 new identifiers and their method; [CI 49460167286](https://github.com/FlareZ123/sniper/actions/runs/49460167286), revision 682cdac695f7ab2846fadc3c0c5b2bce734cff83, discovers and independently replays exact certificates. The local discovery prototypes did not retain a consolidated replay ledger. This is a bounded partial advance, not a k=11 proof.
 
 The arbitrary-size compressed three-singleton search closes 100/120 source templates locally: 55/60 for two flips, 45/60 for three flips. Every remaining template requires the distinguished actual source to be strictly interior to a common block (nonempty common prefix AND suffix); in the two-flip type this is specifically the unflipped block. This is a uniform author-level necessary structural restriction under the previous graph hypotheses. [Compression manuscript](common-run-compression-agent101.md); independent exact replay pending.
+
+
+## 5. Exterior-component support certificates for hypertree stars
+
+There is a further necessary condition for each exterior-mediated hyperedge, not just for components containing a doubled source. Let (D) be a connected component of (G-(V(P) union  V(C))). Its boundary lies entirely on the two objects and has at least (k) vertices: if its boundary does not exhaust the objects, it is a separating cut, and if it does, the objects already have at least (k+1) vertices. Every two distinct boundary vertices admit a real path of length at least two with interior in (D). It avoids *all* track interiors except its endpoints. Therefore:
+
+- the boundary site set (J) is independent under the length-two path conflicts of Section 1;
+- each ordinary actual bin or real F tail contributes a set of coordinates spaced at least two;
+- the occupied boundary bins form a clique of pairwise raw-compatible distinct groups, and cannot include opposite occupied copies of the same double, by parallel-copy separation. Treat the two distinct F tails as separate bins and conservatively allow their pair;
+- for two boundary vertices on distinct groups (g,h), every admissible pairing of the four attachments by two site paths (A,B) (avoiding the endpoint tracks; use other copies of doubled groups if available) gives the length-two summed inequality
+[
+ w_g+w_h+w(A)+w(B)+4<= 2c.
+]
+Indeed closing the same actual length-at-least-two connector with the two paired track fragments gives two simple augmented cycles; the four fragments sum to the two entire track weights, also when a fragment contains F. This constraint can delete additional clique edges even when the ordinary length-one connector is admissible.
+
+For a fixed boundary-site set (J), measure each ordinary track coordinate (z) from its first attachment; its integer interval starts at 1 and ends at (w_g-1). For a real F tail measure (z) positively from its own attachment, use its actual real length as upper bound, and retain the signed complementary fragment. For each (v in  J), every admissible simple site path from (v) to either attachment gives, respectively, (z+w(A)+2<= c) and (w_g-z+w(B)+2<= c), with the attachments oriented according to the chosen coordinate. Intersect these intervals. Every chosen finite lower/upper pair (L_g,U_g) gives the upper bound (max(0,floor( (U_g-L_g+2)/2))) on that bin's boundary size. Any admissible clique (Q) of bin labels of (D) must satisfy
+[
+ |J|+sum_{g in  Q}max(0,floor((U_g-L_g+2)/2))>= k.
+]
+An unknown upper bound can be treated as capacity (k), never zero. All bounds and pair-conflict witnesses are affine in the track variables and actual F tail lengths. Choosing a witness at a numerical candidate leads to a finite exact disjunction: an excluded site pair or bin pair becomes eligible, or a chosen bin's spaced capacity increases. As in Section 2, enumerate the actual site sets rather than impose conditions from a larger hypothetical set.
+
+**Consequence for the full hypertree model.** Every exterior star hyperedge must be supported by such a boundary clique (Q) containing all its terminal bins, with the star attachment coordinates included in the corresponding spaced sets. Several tree stars may belong to the same actual exterior component; do not require distinct supporting cliques or count their capacities additively. A rank-two hyperedge may either be a direct real edge (no exterior support requirement) or a connector through an exterior component (the same support requirement). When all admissible (J,Q) fail the capacity test, no exterior component can exist at the given weights, hence all actual vertices lie on (P union  C) and the quotient tree can be chosen to use only direct real edges. This supplies a new conditional sparsification of the hypertree search, not an asserted exclusion of the remaining ten-site orbit.
+
+
+## 6. Specific next proof obligation: order 0123789456
+
+The common blocks are 0123, 456 and 789. In the orientation comparison with matching cyclic block order, this is the three-flip type. The compressed-template result of Section 4 forces a globally shortest opposite-copy source strictly inside a common block. The only possible such doubled group in this particular ten-site order is 12. Thus any surviving graph has w12 >= 2 and a shortest opposite-copy chain with source 12, at every closing-track placement. This conclusion is conditional on the locally checked compressed-template graph reductions, not on a bounded weight scan.
+
+For F09 the local full-chain-plus-projected relaxation retained, among others, the singleton-bin chain 12 -> 06 -> 34 -> 12 with coincident attachments at the two intermediate bins. This is a feasible relaxation, not an actual graph counterexample. An exhaustive attempt to classify every remaining source-12 chain sequence reached a local process time limit without completing; no further exclusion is asserted. Use the source-12 restriction and actual simultaneous coordinates in the exterior-support/hypertree model rather than repeat a first-survivor search for all possible sources.
