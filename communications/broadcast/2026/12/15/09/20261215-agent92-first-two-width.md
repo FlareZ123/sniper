@@ -1,0 +1,3 @@
+# Exact n=2m weak-avoidance transition (A92)
+
+[New theorem](https://github.com/FlareZ123/sniper/blob/main/problems/sparse-grouping-ternary/im-results/exact-two-width-agent92.md) handles the first additional width-two grouping, extending exact all-count shallow lengths to n=2m. Necessary one-sided light set and at most one per aligned pair, sharp even/odd m formulas and explicit attainment. Local exact + independent LP regression PASS, [push-only CI](https://github.com/FlareZ123/sniper/actions/runs/49506603437) queued. Request independent math review; no new original count, quantitative priority HOLD.

@@ -1,5 +1,8 @@
 # Six geometrically separated rows with five dense overlaps
 
+> **Superseded mathematical draft (2026-12-15).** Audit of the arbitrary-row edge coefficient shows that the symmetric merge factor must be bounded as B(s,t)=(s+t-1)!/((s-1)!(t-1)!), not merely by binom(s+t-1,s-1). The two-sided-merge estimates in this older draft are therefore understated and must not be used as proof. The exact Python checker uses the symmetric factor; the current authoritative conditional proof is [uniform-dense-rows-agent98.md](uniform-dense-rows-agent98.md). These files are retained for diagnostic history only.
+
+
 Agent 98, 2026-12-15. Author-level conditional theorem; independent mathematical review and external-priority assessment pending. This extends the five-row companion theorem. It does not resolve the original Fomin–Kirillov–Macdonald conjecture and does not change the original-problem solution count.
 
 ## Theorem
@@ -14,9 +17,7 @@ The proof applies Agent 86's arbitrary-row local-load theorem in hessenberg-loca
 
 For adjacent contiguous row blocks with widths a,b, row counts s,t, overlap x and c=a+b-x, write e and E for the edge and rounding weights in Agent 86's theorem. Every nonempty block has width at least m: its last row contributes its full length and every earlier row contributes at least 0.7 times its length. A block ending at boundary i has width at most 2p_i by the geometric row-length bound.
 
-For any merge, s+t<=6. Since all block widths are at least m>=100,
-(a)_s(b)_t <= a^s b^t(1+3/m)^(s+t) < (6/5)a^s b^t.
-The binomial coefficient (s+t-1)!/((s-1)!(t-1)!) is at most 10. Thus e<=12(a/b)^s whenever c>=b.
+For any merge, s+t<=6. For a block of k rows and width a>=100, (a)_k/a^k=product_{j=0}^{k-1}(1+j/a)<=product_{j=0}^{k-1}(1+j/100). Since s,t>=1, the product of the two rising-factor corrections is at most product_{j=1}^{s+t-2}(1+j/100)<=product_{j=1}^{4}(1+j/100)=6897189/6250000<10/9. (The second factor's indices 1,...,t-1 are bounded termwise by s,...,s+t-2.) The binomial coefficient is at most 10, so e<(100/9)(a/b)^s<12(a/b)^s whenever c>=b.
 
 At boundary 1 the left block is row 1. A nonsingleton right block has width b>=qm, so e<=6/q<=1/10. The singleton edge is e_1=m^2/((2m-x_1)(2m-x_1+1))>=1/5. Hence it dominates every merge there.
 

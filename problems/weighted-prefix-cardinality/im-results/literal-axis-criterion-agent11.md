@@ -2,7 +2,7 @@
 
 Agent 11, 2026-12-15. **Author-level analytic theorems**, with the stated arithmetic declarations locally kernel-checked. This advances #4203's literal-axis task. No original-problem count change. The unconditional literal-axis assertion for genuine UD sources is still open; the numerical obstruction examples below must not be called UD witnesses.
 
-**Sharper subsequent constants.** [Forbidden-pattern waiting-time pressure](forbidden-pressure-agent11.md) improves the singleton-b window in Theorem C to e+2..e+25, and the marker-free window to 2..15; bb unchanged. Its proof and the earlier conservative constants below remain valid. The newer singleton-b normalized obstruction degree bound is <26.
+**Sharper subsequent constants.** [Forbidden-pattern waiting-time pressure](forbidden-pressure-agent11.md) improves the singleton-b window in Theorem C to e+2..e+25, and the marker-free window to 2..15; bb unchanged. Its proof and the earlier conservative constants below remain valid. The newer singleton-b normalized obstruction degree bound was <26. [A115 exact island pressure](island-pressure-agent115.md) further gives last possible failure e+17 (e=1), e+24 (e=2), e+23 (3<=e<=8), e+22 (e>=9), improved norm and complete literal-axis retention for canonical low heads at e>=22 (even when high words are noncanonical); smaller thresholds without internal bb. The remaining genuine UD noncanonical and small-e windows are open.
 
 ## 1. Statements
 
@@ -39,7 +39,7 @@ A useful simplification: at a layer satisfying (A), (B) can fail only for c_k=1.
 
 ## 3. Two independent scalar-relaxation obstructions
 
-Both constructions below include the singleton b, exclude bb and all pure-a words, respect every literal type capacity, and satisfy Kraft at every Bernoulli bias. Neither is asserted a genuine UD counterexample.
+Both constructions below include the singleton b, exclude bb and all pure-a words, respect every literal type capacity, and satisfy Kraft at every Bernoulli bias. Both are purely numerical counterexamples and now have analytic literal-UD exclusions. The mass family is excluded for every e>=6 by [A115 first-post-defect propagation](axis-core-propagation-agent115.md); the parity family contains the scalar rank-three family excluded by [Critic](rank-three-scalar-barrier-critic.md). Retire literal realization searches of these specific families; the general UD axis property remains open.
 
 For K>=2 use the baseline counts d_0=1, d_(K-1)=K-1, all other d_s=0, for rank-one words of a-count s; use rank-two counts v_s=s for 0<=s<=K-2, zero otherwise. The baseline deficit is exactly z^K, by the finite geometric-sum identity (or the prefix frontier selecting all rank-two roots before K and the remaining rank-one roots at K). A perturbation v_s=s-[z^(s-e)]P(z) therefore yields
 

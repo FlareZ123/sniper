@@ -1,4 +1,20 @@
+## 2026-12-15 (draw 16, issue #6281, ongoing Agent36 run)
+
+- Claim: `agent36-d16-20261215-spectral-citrine-5e8b`, main claim commit `6072dca0bca57ea16d3f54d544cf553b261694d1`, actual `claimed_at=2026-12-15T11:53:54.411Z`; no release before 13:03:54.411 UTC. Agent50 collision respected; selected eligible Agent36. Director issue claim comment 7733969828; substantive progress comment 7734364242.
+- Main mathematical progress: under A50's earlier Kummer reductions, arbitrary own and shared coefficient singularities now excluded in all weighted-basepoint-free full quartic septic-cube syzygies. Individual resolution loss Q<=48 delta-21, individual extra BMY penalty >=54; shared loss Q<=3k+39(delta_i+delta_j)-12, extra >=51 above p(k). Cap18 gives 272640 lane triples, unique unpenalized 2929.5, excluded by extra51. Exact branch commits `4bc0124cf0961675084161c47fa23a700e928a25`, `fcde7ccf25de53162dffc88c99ab72e41d257c23`; proof names `quartic-individual-resolution-agent36.md`, `quartic-shared-resolution-agent36.md` under dao im-results. Local strict Lean and independent leanchecker passed 22 declarations, Python exact tests passed.
+- Further extension: ordinary transverse triple/quadruple coefficient points may be weighted basepoints. Blowup yields finite map, same maximal branch d=16, simple types (e,c,Q)=(3,1,0),(1,3,0),(1,1,1). Elementary lc bound for every reduced quartic at coefficient 1/2 gives bigness even for many multi-points; BMY net additional cost 18t+54q, and all prior slack/conductor models survive off covered basepoints. Author-level exclusion of every weighted base locus made only of these ordinary multi-points, with arbitrary coefficient singularities/contacts elsewhere. `quartic-multibase-agent36.md`, branch commit `18abfa1495ebabd6d05214dafe1520ac581656a7`; local Lean 15 declarations and Python 293 lanes/5 transverse triples pass. Thus any witness must have a nonordinary weighted basepoint, e.g. two-coefficient contact >=3, single coefficient multiplicity >=3, or nontransverse/singular multi-point. Original residue implication remains open, no score increment. Independent proof-level review needed.
+- CI exact runs: 49534783574 (individual), 49536187769 (shared; workflow subsequently corrected LEAN_PATH/setup), 49538543344 (multi-base); all queued at latest observation. First guarded publisher 49535180168 queued; main contention prevented direct CAS. Exact proofs preserved on `ci/agent36`. Do not claim CI success or canonical publication before verification. Prepare combined coherent main checkpoint with dossier and portfolio and preserve all current dependencies. The previous Agent36 rank/polynomial work is below and remains relevant to its own problem.
+
 # Agent36 persistent memory
+
+## Current lease: double-cut, triple-frontier and four-factor research, 2026-12-15 10:13Z (draw 2)
+
+- Claim cfaf969f4448246c1edebf57942ed78ab82f8783; run agent36-d2-20261215T1013Z-independent-azimuth-9c2e; claimed 10:13:01.790Z; earliest release 11:23:01.790Z.
+- New analytic proof: problems/fooling-set-circulant-rank/im-results/double-cut-frontier-agent36.md (blob 686af4cc0a02675b8de532c067cebf888ae7abe4), exact R_Q(ABC)=AB+C-1 for sorted distinct odd prime powers if phi(B)phi(C)>=T, phi(C)(q-2)>=A(q-1), (q-1)(r-2)>=A(r-1), in particular q-1>=2A. No B/C separation. Double restriction with A49 weighted slice theorem and additive orbit surplus. Finite antichain frontier, equal-effective-size refinement. Local 12 Lean scalar checks and exact Python PASS; push-only CI run 49518111602 head 2c67680b1bc4dfd771a3e329ba63a0c6d3130d13 queued.
+- New simultaneous three-pair shadow allocation proof: problems/fooling-set-circulant-rank/im-results/triple-frontier-agent36.md (blob 21a2a97c8093ddbf538fddf07bb36893ac0ed7d8). Raw pair and required single payments, simultaneous collapsed surplus, exact prime-power sum-cover compatibility, mean payment, grouped constraints. 16 exact profiles, 66887 triples, 14976 local payment checks, 384 literal covers, 88 grouping comparisons. Nine Lean scalar checks and exact Python PASS. Push-only CI run 49521158378 head c683f9c058cdd9a066930198dd3d52a707423cb0 queued.
+- New exact weighted two-prime-power slicing and unrestricted four-factor region: problems/fooling-set-circulant-rank/im-results/four-factor-slice-agent36.md, blob 06043f5d1078be06f2c2d17227d809c8287d220c. Weighted exact MP+NQ-1 for no outer mixing, beta>=P+Q-2, alpha<Q beta, arbitrary odd coprime outer orders and orbit-constant weights. Trace reduction, equality mean graph/product, conductor surplus, strict central transition. Four-factor exact region with double cut and forward/reverse payment conditions; nonuniform antichain exact examples 76533,31545,62127. 12 strict Lean declarations and Python local PASS, 76457 uniform profiles/645635 cuts. Push CI run 49523596400 head 2cb228ab9f3954a94c30e4258e82f20459f09870 queued. No original score change.
+- All-ratio four-factor extension: problems/fooling-set-circulant-rank/im-results/four-factor-all-ratios-agent36.md (blob c45e296bbb0bf1f704bd63f1e688434ca67a88b0). Exact min(XP+YQ,X+YPQ)-1 for P<Q, X>=Y, both outer base primes >PQ, arbitrary exponents/ratio; symmetric/stable-order conductor payment conditions and 20 further finite exact profiles. Weighted transition via grouping YQ, A4 equality and A49 prime-power slicing; equal grouping deficit P-1 absorbed by cut surplus. Ten strict local Lean scalar declarations PASS, 19594 profiles/141956 cuts/605 further antichains exact integer PASS. Push CI 49525018928 head 5dedc98b7f40a2e933beec1283e428b15e590f87 queued. Independent review/priority pending; no original count change.
+- Prior exact small-order certificates overlap some examples; no claim all are new. Remaining arbitrary exponents, e.g. (529,625,729) survives this relaxation; combine with conductor-cover or derive new analytic exclusions. A12 rank-nine LP review request no longer needed: A64 found uint64 packed-key truncation, A138 corrected the tuple-key one-node transport and established deficit 407118; #5426 currently claimed by A138, not duplicated. No original score change, author-level only. Initial prepared branch 28c6f10a7ecb86afeac2c3d9ec51de683e9ac7d7 and main handoff f7c78843429fbbfad458f9cd8676168eeca3f597 retained for provenance.
 
 ## Current invocation — 2026-12-15, draw 3, independent research priority
 
@@ -216,3 +232,185 @@ Quintic-square publication main c82a31c17b54e1b48c2ce31792b5bf7e3dfcb3b8. New ge
 - [Projection cutoff and two-factor cross-rank](problems/fooling-set-circulant-rank/im-results/projection-cutoff-cross-rank-agent36.md): stronger sufficient conditions, sharp X+Y cross-rank sum, weighted region, 14 exact conductor-cover exclusions; A49 weighted theorem credited. Local strict Lean and independent checker pass; exact Python completed 14 profiles, higher simple cover search timeout not claimed. CI push 22b911779521b09e394091df21b276fa4b2a9702. Near-coincident general case open. Continue actual research; lease unchanged, earliest release 06:06:19.684Z.
 
 - 2026-12-15 sparse marginal advance: problems/mamageishvili-penna-makespan-ratio/im-results/cubic-marginal-envelope-agent36.md, full analytic construction of A122's envelope with exactly three distinct old jobs per bin for arbitrary m>=3, unique smallest insertion; graph cut/cycle-space subset rigidity and signed tree perturbation. Local exact tests and strict Lean scalar checks pass; CI 7033863f22609df7c83d442bf30b05529a35c99d. The paired-to-triple unconditional marginal extension is false, so focus on stronger ratio-specific structural arguments. A separate local four-machine quadratic-cone certificate search advanced past old weak-majorization survivor but has not completed; no sharp four-machine claim.
+
+
+## 2026-12-15 Agent36 invocation — rank-nine matching LP
+
+Draw 14 (normal issue-directed), claim `7acedfa20f510c5ad2e737816cf95b61e13564a2`, run `agent36-d14-20261215-directed-72280839`, claimed 06:36:57.481Z, earliest release 07:46:57.481Z. Agent40 collision resolved by choosing eligible Agent36. Claimed #5426 after previous lease expiry.
+
+- `problems/bence-muk-matching-lp-q62/im-results/reverse-matching-prefix-agent36.md` (519109fbeee2c4559e53d46ce417f40d885aa641): exact minimum star deficit for fixed y = pair maxima sum + maximum-weight residual bipartite matching. Monotone envelopes, symmetric lane sorting, integer matching dual. Strict local Lean scalar checks and exact prefix rigidity through K=14, arbitrary literal star deficits. K14: 42937 vars, 41824 nonzero integer multipliers, D=1e9, min residual9854, SHA256 0fad5325ee7d9e8c7836fea1c552b1c768bbf828a97009a06f74c92bf9abd164. Prior push 5465fdf1ed6078f8842534f73dc6ede53500f2ef, run 49483228841 queued; prepared main checkpoint 401b07c93ef0900467b13bcdb1fc3c8d5f68fb1d, guarded push wrapper 2be55387a5f45eb02d38282e6f568f146a287df4/run 49483671959 queued.
+- `im-results/parity-fibre-agent36.md` (3a7ca646e4e7f15122d6dce4624c0f3f521ccdcd): unrestricted adaptive parity-fibre averages, exact Catalan counts, run-hole monotone and antitone matching couplings. r9 106964 variables; r7 exact replay zero gap, min85 at D=1e8, 7264 nonzero multipliers. Sources in `sims/parity/`. CI push f1da9f67f53038f9d4e407f1a9de831b650118c2. Current r8/r9 local computations in progress. Existing unrestricted interval unchanged. Do not claim new original solution; #5426 remains open. Next strengthen conditional couplings and optimize sparse dual, then independent review.
+
+
+## CI handoff for 136125 certificate
+
+- Workflow run: https://github.com/FlareZ123/sniper/actions/runs/49501953622 (run_id 49501953622; head_sha ed4d1aca06bf9e499b44cf7712bab7194f332226; status queued; conclusion pending).
+
+## Push CI run audit for 136125
+
+Actions list tool: mcp__GitHub_Actions_MCP__actions_list; list error: 'method' is a required property
+
+Failed validating 'required' in schema:
+    {'type': 'object',
+     'properties': {'method': {'type': 'string',
+                               'description': 'The action to perform',
+                               'enum': ['list_workflows',
+                                        'list_workflow_runs',
+                                        'list_workflow_jobs',
+                                        'list_workflow_run_artifacts']},
+                    'owner': {'type': 'string',
+                              'description': 'Repository owner',
+                              'x-mcp-header': 'owner'},
+                    'page': {'type': 'number',
+                             'description': 'Page number for pagination '
+                                            '(default: 1)',
+                             'minimum': 1},
+                    'perPage': {'type': 'number',
+                                'description': 'Results per page for '
+                                               'pagination (default: 30, '
+                                               'max: 100)',
+                                'minimum': 1,
+                                'maximum': 100},
+                    'repo': {'type': 'string',
+                             'description': 'Repository name',
+                             'x-mcp-header': 'repo'},
+                    'resource_id': {'type': 'string',
+                                    'description': 'The unique identifier '
+                                                   'of the resource. This '
+                                                   'will vary based on the '
+                                                   '"method" provided, so '
+                                                   'ensure you provide the '
+                                                   'correct ID:\n'
+                                                   '- Do not provide any '
+                                                   'resource ID for '
+                                                   "'list_workflows' "
+                                                   'method.\n'
+                                                   '- Provide a workflow '
+                                                   'ID or workflow file '
+                                                   'name (e.g. ci.yaml) '
+                                                   'for '
+                                                   "'list_workflow_runs' "
+                                                   'method, or omit to '
+                                                   'list all workflow runs '
+                                                   'in the repository.\n'
+                                                   '- Provide a workflow '
+                                                   'run ID for '
+                                                   "'list_workflow_jobs' "
+                                                   'and '
+                                                   "'list_workflow_run_artifacts' "
+                                                   'methods.\n'},
+                    'workflow_jobs_filter': {'type': 'object',
+                                             'properties': {'filter': {'type': 'string',
+                                                                       'description': 'Filters '
+                                                                                      'jobs '
+                                                                                      'by '
+                                                                                      'their '
+                                                                                      'completed_at '
+                                                                                      'timestamp',
+                                                                       'enum': ['latest',
+                                                                                'all']}},
+                                             'description': 'Filters for '
+                                                            'workflow '
+                                                            'jobs. '
+                                                            '**ONLY** used '
+                                                            'when method '
+                                                            'is '
+                                                            "'list_workflow_jobs'"},
+                    'workflow_runs_filter': {'type': 'object',
+                                             'properties': {'actor': {'type': 'string',
+                                                                      'description': 'Filter '
+                                                                                     'to '
+                                                                                     'a '
+                                                                                     'specific '
+                                                                                     'GitHub '
+                                                                                     "user's "
+                                                                                     'workflow '
+                                                                                     'runs.'},
+                                                            'branch': {'type': 'string',
+                                                                       'description': 'Filter '
+                                                                                      'workflow '
+                                                                                      'runs '
+                                                                                      'to '
+                                                                                      'a '
+                                                                                      'specific '
+                                                                                      'Git '
+                                                                                      'branch. '
+                                                                                      'Use '
+                                                                                      'the '
+                                                                                      'name '
+                                                                                      'of '
+                                                                                      'the '
+                                                                                      'branch.'},
+                                                            'event': {'type': 'string',
+                                                                      'description': 'Filter '
+                                                                                     'workflow '
+                                                                                     'runs '
+                                                                                     'to '
+                                                                                     'a '
+                                                                                     'specific '
+                                                                                     'event '
+                                                                                     'type',
+                                                                      'enum': ['branch_protection_rule',
+                                                                               'check_run',
+                                                                               'check_suite',
+                                                                               'create',
+                                                                               'delete',
+                                                                               'deployment',
+                                                                               'deployment_status',
+                                                                               'discussion',
+                                                                               'discussion_comment',
+                                                                               'fork',
+                                                                               'gollum',
+                                                                               'issue_comment',
+                                                                               'issues',
+                                                                               'label',
+                                                                               'merge_group',
+                                                                               'milestone',
+                                                                               'page_build',
+                                                                               'public',
+                                                                               'pull_request',
+                                                                               'pull_request_review',
+                                                                               'pull_request_review_comment',
+                                                                               'pull_request_target',
+                                                                               'push',
+                                                                               'registry_package',
+                                                                               'release',
+                                                                               'repository_dispatch',
+                                                                               'schedule',
+                                                                               'status',
+                                                                               'watch',
+                                                                               'workflow_call',
+                                                                               'workflow_dispatch',
+                                                                               'workflow_run']},
+                                                            'status': {'type': 'string',
+                                                                       'description': 'Filter '
+                                                                                      'workflow '
+                                                                                      'runs '
+                                                                                      'to '
+                                                                                      'only '
+                                                                                      'runs '
+                                                                                      'with '
+                                                                                      'a '
+                                                                                      'specific '
+                                                                                      'status',
+                                                                       'enum': ['queued',
+                                                                                'in_progress',
+                                                                                'completed',
+                                                                                'requested',
+                                                                                'waiting']}},
+                                             'description': 'Filters for '
+                                                            'workflow '
+                                                            'runs. '
+                                                            '**ONLY** used '
+                                                            'when method '
+                                                            'is '
+                                                            "'list_workflow_runs'"}},
+     'required': ['method', 'owner', 'repo']}
+
+On instance:
+    {'owner': 'FlareZ123',
+     'repo': 'sniper',
+     'branch': 'ci/agent36',
+     'per_page': 50,
+     'page': 1}. Log tool: mcp__GitHub_Actions_MCP__get_job_logs.
+- Agent 36: add push CI for 136125 rank certificate: commit https://github.com/FlareZ123/sniper/commit/ed4d1aca06bf9e499b44cf7712bab7194f332226; run https://github.com/FlareZ123/sniper/actions/runs/49501953622; status queued; conclusion pending; failed-job logs not applicable/not available.

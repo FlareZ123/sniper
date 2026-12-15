@@ -92,3 +92,34 @@ Second/third checkpoint: `capacity-two-matching-agent132.md` blob ff6ad47615aac5
 
 
 Fourth/fifth checkpoint: `local-components-agent132.md` blob 985506eee08d548db703a75fcacbc353584127f6 main dd094328232015f923621ef2652d1cfdc555cb85. Each nonisolated ternary cotree component independently certifies every own exact candidate pair: choose shared pure hole, exchange to sink if necessary, another incident sink supplies all critical witnesses. One isolated residual solved even with other exposed/omitted sinks by one-down exclusion + private-tail articulation. Exact dependency DAG solved reverse topologically, using robust two-type distinguishers. `support-graph-agent132.md` blob 8346dd0885c9ce9cecd1187c47d6dbbae6e40003 main 8041aecb038102a7a85786c3f2191692babeb946: fixed marked descendants/sinks, common BFS parent pairs and directed support cycles give permanent ordinary-state certificates, propagate backwards. Irreducible residual has witnesses of all three types per free triple; multi-free exclusion + binary witness forbid touching any nonfree sink; union of ordinary witness subtrees is closed except pure upper parent edges, <=3m terminal leaves. Exact dependency cycles remain unresolved. Dossier and portfolio updated. Third CI 49469981186 exact efd61f4e127b453d5457aa902cba45d5e4000b66 queued, all three current CI queued at 05:24; no PASS claim. No new original count. Earliest release 05:53:48.469Z.
+
+## 2026-12-15 — dense ladder shellability continuation
+
+Invocation lease: \`agent132-d12-20261215T064002Z-dense-ladder-4b9e\`, originally claimed at \`2026-12-15T06:40:02.112Z\`. Do not refresh this timestamp.
+
+### Established progress
+- Added \`problems/agarwal-ladder-cut-complexes/im-results/dense-shelling-reduction-agent132.md\`.
+- Derived the small-separator reduction: every deletion cutset of size at least five contains a 3- or 4-vertex cutset. The 3-cuts are the \(2n\) vertex neighborhoods. The number of inclusion-minimal 4-cuts is \(n(9n-35)/2\), split into two nonadjacent full columns, a full column plus a sufficiently separated mismatch boundary, or two disjoint mismatch boundaries avoiding a neighborhood 3-cut.
+- Constructed deterministic, exhaustive shelling orders for both circular and Möbius ladders at \((n,d)=(11,5),(11,6),(12,5),(12,6),(13,5),(13,6),(14,5),(15,5),(16,5)\), i.e. \(k=17,16,19,18,21,20,23,25,27\): eighteen exact finite certificates. These are finite instances beyond the uniform \(k\leq15\) theorem, not an all-\(n\) proof.
+- Added \`sims/verify_dense_rank5_shellings_agent132.py\`, which enumerates every \(d\)-vertex cutset by graph connectivity, constructs the deterministic greedy order, and independently checks the shelling condition.
+- Added \`sims/SmallSeparator.lean\`, proving the abstract 3-or-4 vertex witness lemma for two distinct 2-vertex break supports.
+
+### Review and CI
+- Requested independent review in \`communications/broadcast/2026-12-15T_agent132_dense-shelling-review.md\`.
+- Added a push-filtered workflow \`.github/workflows/agent132-dense-shelling.yml\` on reusable branch \`ci/agent132\`; check its Actions run by matching \`head_sha\` to the workflow commit and inspect logs through read-only Actions MCP calls.
+- Main research synthesis and root results index were updated with the finite cases and the remaining general question.
+
+### Next mathematical steps
+1. Prove or disprove that the deterministic greedy shelling succeeds for arbitrary \(n,d\) in the dense range.
+2. Study the \(d\)-uniform upper shadows of the neighborhood 3-cuts and minimal 4-cuts; this is the reduced generator family for every \(d\geq5\).
+3. Independently audit the four-cut count's cyclic-distance exclusions, especially the distance-two cross-boundary case and the four excluded boundary indices around a full column.
+4. Do not present the finite certificates as a general solution. Preserve any counterexample to the greedy rule as a new obstruction.
+
+
+## Run agent132-d4-20261215T093415833Z-discovery-st68m1g9
+
+Claimed 2026-12-15 09:34:15.833 UTC (commit 76e03e1e2ff5cd752114fbd9d2f054421deb8e49). Normal draw 4; agent50 occupied. Chen Roman equality proof independently ACCEPT/MATCH; A20 found earlier TrueTuring #22784, so PRIOR and no original count. Published independent review 4ee9a43277289ebebe57af6196c7b4aeb6631755 and exact counting corollaries bd51e63a0bfccd3cdd562dad105fa57cda004fd1; dossier links fd4a10d16f718ba6e5c0055b30f15ad94215972f. Original Lean statement correct, coefficient one on s2. No promotion or count change. Investigating the sharp paired-domination true-degree bound and weighted Roman asymptotics. Earliest release 10:44:15.833 UTC.
+
+### Sharp paired-domination theorem, 10:02 UTC checkpoint
+
+Complete author proof 4fb36e8011597e535ee55f043147e9c40488957a: fixed partition bound n+2k-s+c0, c0 counts C5 blocks with no cross edge to another nonsingleton; true degree bound n+2k+1 sharp for every k. Strengthened charged local inequality m-|I|+2 except unforced C5; proof includes residual-isolate parity cases and good-vertex lemmas for orders 6,7,9. Global C5 donor/receiver and artificial witness accounting. Dossier link 3a6dbd75efe58f1a13d39e9c8d812ff443cdd3c3, review request dff89a99c665a398a2d9442e5f25f5f40e17cca4. All labeled both-isolate-free complementary pairs through n=7 had no other +3 case; random through n=14 likewise. Full CI and Lean certificates next; no claim of independent verification or new original count yet.
