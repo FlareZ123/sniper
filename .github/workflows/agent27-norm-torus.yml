@@ -1,0 +1,35 @@
+name: Agent 27 norm torus height certificate
+on:
+  push:
+    branches: [ci/agent27]
+    paths:
+      - '.github/workflows/agent27-norm-torus.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/awan-sumset-popularity/sims/NormTorus27.lean'
+      - 'problems/awan-sumset-popularity/sims/norm_torus27.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/awan-sumset-popularity/sims/NormTorus27.lean
+            problems/awan-sumset-popularity/sims/norm_torus27.py
+          sparse-checkout-cone-mode: false
+      - name: Exact arithmetic and finite field regressions
+        run: |
+          test "$(git hash-object problems/awan-sumset-popularity/sims/norm_torus27.py)" = 38c31cdf1d5dcd872fa163bed1d170c781e10ecb
+          python3 problems/awan-sumset-popularity/sims/norm_torus27.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean and independent kernel replay
+        working-directory: problems/awan-sumset-popularity/sims
+        run: |
+          test "$(git hash-object NormTorus27.lean)" = a9bcabb0c5eff5eebc0ee6891e4fa2736c16256e
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o NormTorus27.olean NormTorus27.lean
+          LEAN_PATH="$PWD" leanchecker --verbose NormTorus27
