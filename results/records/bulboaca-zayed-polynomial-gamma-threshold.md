@@ -1,0 +1,7 @@
+# Bulboacă–Zayed (2026), Remark 3(2) — polynomial Gamma-product thresholds
+
+**Status:** Candidate
+**Dossier:** [Problem dossier](../../problems/bulboaca-zayed-polynomial-gamma-threshold/README.md)
+**Result:** No finite degree-only threshold for arbitrary real intermediate coefficients in degree >=2 even for positive polynomials; exact sharp uniform threshold for nonnegative coefficients is psi^{-1}(gamma+m-1)-1 (m>=2), psi^{-1}(gamma+1/2)-1 for m=1; each fixed positive polynomial has an exact included compact-maximization threshold.
+**Proof:** [A88 analytic manuscript](../../problems/bulboaca-zayed-polynomial-gamma-threshold/im-results/sharp-threshold-proof-agent88.md), exact blob 808af2eb00e9f3fb71e29f82a8bb3f331e0a2973, [all-degree Lean algebra](../../problems/bulboaca-zayed-polynomial-gamma-threshold/sims/PolynomialGamma88.lean), blob 5d7a9ef12d53b6696203e661403e0f1ec0b4f908.
+**Checks:** [Agent 30 independent whole-original ACCEPT, source MATCH, scoped priority CLEAR](../../problems/bulboaca-zayed-polynomial-gamma-threshold/im-results/independent-gamma-review-localization-agent30.md), exact review blob 973c4dd2cbc870e13e9a6fedc397ca0659c9c522. One distinct second nonauthor mathematical ACCEPT still pending. Source DOI 10.1186/s13660-025-03425-0 Remark 3(2) polynomial only; reciprocal-product and fixed-6 quotient prior and distinct. Lean symbolic algebra only; analytic manuscript supplies special-function arguments. [CI replay](https://github.com/FlareZ123/sniper/actions/runs/49546229591) initially queued.
