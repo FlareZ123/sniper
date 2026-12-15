@@ -1,0 +1,33 @@
+name: Agent81 coherent context MDD census
+on:
+  push:
+    branches: [ci/agent81]
+    paths:
+      - 'problems/nedela-coherent-cubic-3connected/sims/CoherentMDD81.cpp'
+      - 'problems/nedela-coherent-cubic-3connected/sims/generate_coherent_atoms81.py'
+      - '.github/workflows/agent81-coherent-mdd.yml'
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        maxn: [12, 14]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nedela-coherent-cubic-3connected/sims/CoherentMDD81.cpp
+            problems/nedela-coherent-cubic-3connected/sims/generate_coherent_atoms81.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install networkx==3.6.1
+      - run: |
+          g++ -O3 -std=c++17 problems/nedela-coherent-cubic-3connected/sims/CoherentMDD81.cpp -o /tmp/coherent_mdd
+          python problems/nedela-coherent-cubic-3connected/sims/generate_coherent_atoms81.py --maxn ${{ matrix.maxn }} --out /tmp/atoms.in
+          /tmp/coherent_mdd < /tmp/atoms.in | tee /tmp/census.log
+          grep -q '^ALL INPUTS CERTIFIED$' /tmp/census.log
+          if [ "${{ matrix.maxn }}" = 12 ]; then test "$(grep -c ' PASS$' /tmp/census.log)" = 75; else test "$(grep -c ' PASS$' /tmp/census.log)" = 661; fi
