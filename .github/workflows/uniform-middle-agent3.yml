@@ -3,7 +3,7 @@ name: Uniform-middle skew FKM exact regressions
 on:
   push:
     branches:
-      - ci/agent3
+      - ci/agent100
     paths:
       - .github/workflows/uniform-middle-agent3.yml
       - problems/skew-fkm-shift-bound/sims/FourOffset3.py
