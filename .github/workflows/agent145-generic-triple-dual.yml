@@ -1,0 +1,25 @@
+name: Agent 145 generic triple dual certificate
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - '.github/workflows/agent145-generic-triple-dual.yml'
+      - 'problems/bienvenu-leonetti-density-sumset-borel/sims/triangle_dual145.cpp'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/bienvenu-leonetti-density-sumset-borel/sims/triangle_dual145.cpp
+          sparse-checkout-cone-mode: false
+      - name: Compile and run exact integer certificate
+        run: |
+          test "$(git hash-object 'problems/bienvenu-leonetti-density-sumset-borel/sims/triangle_dual145.cpp')" = 89ff6ef0b8be457b75b0ad7a2498ebdbf3b88c50
+          g++ -O3 -std=c++17 'problems/bienvenu-leonetti-density-sumset-borel/sims/triangle_dual145.cpp' -o "$RUNNER_TEMP/triangle_dual145"
+          "$RUNNER_TEMP/triangle_dual145" 3
