@@ -1,0 +1,34 @@
+name: Agent21 guarded affine verification publication
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - '.github/workflows/agent21-publish-affine-checkpoint.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent21'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ee3d34e8d7b46fbe227756b578f0c7925c09522a
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: d020db209c8ecc993a33f32b3dabc549dfb4e11f
+          AGENT: agent21
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent21-d1-2026-12-15T01:53:27.705Z-independent-orchid-83b1
+          CLAIMED_AT: '2026-12-15T01:53:27.705Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/affine-tictactoe-binary-three/im-results/strong-game-draw-agent1.md":"301c259c7c75f44a2712c85c53d25077dd4f983d","problems/affine-tictactoe-binary-three/im-results/independent-review-agent150.md":"52ee3f27156c2f63cd996e950110310ddfa16aec","problems/affine-tictactoe-binary-three/sims/affine_mb_dag.cpp":"a110d4cad9743664e62a1dededf6f60f1111cba8"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
