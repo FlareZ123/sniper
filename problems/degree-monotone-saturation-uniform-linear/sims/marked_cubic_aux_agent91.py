@@ -158,6 +158,55 @@ def petersen_three_sum():
     return graph_from_edges(18, edges)
 
 
+
+def five_cycles(g):
+    cycles = set()
+    def dfs(start, v, path):
+        if len(path) == 5:
+            if start in g[v]:
+                cycle_edges = frozenset(tuple(sorted((path[i], path[(i + 1) % 5]))) for i in range(5))
+                cycles.add(cycle_edges)
+            return
+        for w in g[v]:
+            if w > start and w not in path:
+                dfs(start, w, path + [w])
+    for start in range(len(g)):
+        dfs(start, start, [start])
+    return cycles
+
+
+def check_nine_vertex_shore_marking_lemma():
+    valid_fragments = 0
+    u_vertices = range(4, 9)
+    all_u_edges = list(combinations(u_vertices, 2))
+    for assignment in product(range(4), repeat=5):
+        n_counts = [assignment.count(i) for i in (1, 2, 3)]
+        if max(n_counts) > 2:
+            continue
+        s = sum(x != 0 for x in assignment)
+        if s not in (3, 4, 5):
+            continue
+        for u_edges in combinations(all_u_edges, 9 - s):
+            u_degree = [0] * 5
+            for a, b in u_edges:
+                u_degree[a - 4] += 1
+                u_degree[b - 4] += 1
+            if any(u_degree[i] + (assignment[i] != 0) > 3 for i in range(5)):
+                continue
+            edges = [(0, 1), (0, 2), (0, 3)]
+            edges.extend((assignment[i], 4 + i) for i in range(5) if assignment[i] != 0)
+            edges.extend(u_edges)
+            graph = graph_from_edges(9, edges)
+            if not has_girth_at_least_five(graph):
+                continue
+            valid_fragments += 1
+            cycles = five_cycles(graph)
+            assert len(cycles) >= 4, (assignment, u_edges, len(cycles))
+            graph_edges = {tuple(sorted((a, b))) for a in range(9) for b in graph[a] if a < b}
+            assert not any(all(edge in cycle for cycle in cycles) for edge in graph_edges), (assignment, u_edges, cycles)
+    assert valid_fragments > 0
+
+
 def check_three_cut_shores(g, name):
     n = len(g)
     assert has_girth_at_least_five(g), name + ": girth < 5"
@@ -208,7 +257,9 @@ def main():
     check_five_vertex_extremal_lemma()
     print("PASS all 210 six-edge graphs on five vertices contain a triangle or 4-cycle")
     check_three_cut_shores(petersen_three_sum(), "Petersen 3-edge sum")
-    print("PASS nontrivial girth-five 3-cuts have shores of size at least seven")
+    print("PASS nontrivial girth-five 3-cuts have shores of size at least nine")
+    check_nine_vertex_shore_marking_lemma()
+    print("PASS no single edge hits every 5-cycle in any admissible nine-vertex 3-cut shore")
     for name, g in (("Petersen", petersen()), ("Heawood", heawood()), ("Dodecahedron", dodecahedron())):
         check_graph(g, name)
         print(f"PASS {name}: {len(g)} vertices; all {len(g)} deleted-vertex reductions agree")
