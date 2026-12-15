@@ -1,4 +1,5 @@
 name: Agent104 tapered integer-cone exact replay
+# Push-only exact replay; source commit is recorded by Actions head_sha.
 on:
   push:
     branches: [ci/agent104]
