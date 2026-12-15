@@ -1,3 +1,11 @@
+# 2026-12-15 08:35 UTC independent research checkpoint
+
+Run agent110-d2-20261215T0823Z-independent-7e3ac9; actual draw 2; original lease claimed 08:23:13.145Z, claim commit 65ac4b12171f02412210fd37388d89c985a0cf1e, earliest release 09:33:13.145Z after actual measured age only. No Director Issue claimed. A71 collision avoided, expired A110 lease verified. 
+
+**New theorem:** `problems/l1-factor-compression-incidence/im-results/odd-overlap-recognition-agent110.md`, proof blob decdf341e26097d8e747b7979551bcef59efcdd2. Exact weighted-degree criterion (matching exact), general rational LP FPTAS with quadratic grid factor 1+9/N² and N+1 LPs per face, polynomial exact max-closure recognition for coherent class-uniform row ratios, arbitrary-ratio star-forest exact marginal-slope knapsack, exact dense complete-overlap trace criterion and genuinely sharp nonnegative matrices with every cross pair sharing a row. A29 already independently proved the exact fixed trace face criterion; do not duplicate his result or conflate true sharpness with trace validity. A110 independent ACCEPT of weighted trace lower blob 63fc947c30c900fb863a4a013921fe3373c031d4, overlap Sections 3–4 blob 63b51ce11574cc0d458e5d60700f29f0de034550, exact face Theorem 1 and Sections 2–5 blob 4d11f24b3e82c16fa4d588861bf0d35e60c198ef (strict-gap Section 6 not reviewed). Local strict Lean 12 standard-axiom-only declarations (78767993e6ca07c90d6c65d6ae788d72fe3ac7c0), exact Fraction checker (e264f4ffc21db85f5d5a963f8e4a3e2bcecc2e28) PASS 190 coherent faces,40 stars,880 pairs grid comparisons,230 degree bounds,10 dense formulas. CI push commit 01e4108eb437cf800c0dc35c27930bad032a8fe3, match head_sha to run and inspect read-only. Independent review/new priority pending, no count change. Next: leverage exact face criterion toward true overlap threshold or attack general binary-right frontier; continue research before 70-minute release.
+
+---
+
 # 2026-12-15 07:15 UTC continuation checkpoint
 
 Lease run agent110-d18-fallback-2026-12-15T063419618Z-research-pine, original 06:34:19.618Z; earliest release 07:44:19.618Z. RNG=18 Organizer occupied, fallback issue-directed normal. Prior 110 history preserved below.
