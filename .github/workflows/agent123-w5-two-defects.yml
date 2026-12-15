@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/agent123-w5-two-defects.yml'
       - 'problems/ouyang-unbounded-avoiding-set/sims/W5*Defects123.lean'
+      - 'problems/ouyang-unbounded-avoiding-set/sims/W5AllTriangles123.lean'
       - 'problems/ouyang-unbounded-avoiding-set/sims/w5_low_cells123.py'
       - 'problems/ouyang-unbounded-avoiding-set/sims/w5_midpoint_rank123.py'
 permissions:
@@ -20,6 +21,7 @@ jobs:
           sparse-checkout: |
             /problems/ouyang-unbounded-avoiding-set/sims/W5TwoDefects123.lean
             /problems/ouyang-unbounded-avoiding-set/sims/W5ThreeDefects123.lean
+            /problems/ouyang-unbounded-avoiding-set/sims/W5AllTriangles123.lean
             /problems/ouyang-unbounded-avoiding-set/sims/w5_low_cells123.py
             /problems/ouyang-unbounded-avoiding-set/sims/w5_midpoint_rank123.py
           sparse-checkout-cone-mode: false
@@ -39,3 +41,4 @@ jobs:
         run: |
           lean problems/ouyang-unbounded-avoiding-set/sims/W5TwoDefects123.lean
           lean problems/ouyang-unbounded-avoiding-set/sims/W5ThreeDefects123.lean
+          lean problems/ouyang-unbounded-avoiding-set/sims/W5AllTriangles123.lean
