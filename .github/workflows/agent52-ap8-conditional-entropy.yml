@@ -7,6 +7,7 @@ on:
     paths:
       - 'problems/weighted-bernoulli-entropy/sims/ap8_conditional_entropy.py'
       - 'problems/weighted-bernoulli-entropy/sims/AP8DiscreteConcavity.lean'
+      - 'problems/weighted-bernoulli-entropy/sims/ap8_integer_weights_interval.py'
       - '.github/workflows/agent52-ap8-conditional-entropy.yml'
 
 permissions:
@@ -24,6 +25,8 @@ jobs:
           persist-credentials: false
       - name: Recompute all subset fibres and exact integer inequalities
         run: python3 problems/weighted-bernoulli-entropy/sims/ap8_conditional_entropy.py
+      - name: Recompute exact rational curvature intervals for weights 1 through 8
+        run: python3 problems/weighted-bernoulli-entropy/sims/ap8_integer_weights_interval.py
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -36,3 +39,4 @@ jobs:
         run: |
           lean --version
           lean --trust=0 -DwarningAsError=true problems/weighted-bernoulli-entropy/sims/AP8DiscreteConcavity.lean
+          lean --trust=0 -DwarningAsError=true problems/weighted-bernoulli-entropy/sims/AP8IntegerWeightsCurvature.generated.lean
