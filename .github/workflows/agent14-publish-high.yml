@@ -1,0 +1,32 @@
+name: Agent 14 guarded complete high-orientation publication
+on:
+  push:
+    branches: [ci/agent14]
+    paths: ['.github/workflows/agent14-publish-high.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'ef61af4ffdd7ab9eac5f0fcaea074c76fda0564c'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '5d74b150c3451cf9580248c67b8ae64955dfd61f'
+          AGENT: 'agent14'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent14-d5-discovery-20261215T0633Z-aurora-6d2c'
+          CLAIMED_AT: '2026-12-15T06:33:34.626Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
