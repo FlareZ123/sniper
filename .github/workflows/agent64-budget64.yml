@@ -1,0 +1,42 @@
+name: Agent64 exact boundary conductor exception classification
+on:
+  push:
+    branches:
+      - ci/agent64
+    paths:
+      - '.github/workflows/agent64-budget64.yml'
+      - 'problems/skew-fkm-shift-bound/sims/Budget64.lean'
+      - 'problems/skew-fkm-shift-bound/sims/budget64.py'
+permissions:
+  contents: read
+jobs:
+  lean-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/skew-fkm-shift-bound/sims/Budget64.lean
+            /problems/skew-fkm-shift-bound/sims/budget64.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Independent exact finite checks
+        run: python3 problems/skew-fkm-shift-bound/sims/budget64.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and named axioms
+        run: |
+          set -o pipefail
+          f=problems/skew-fkm-shift-bound/sims/Budget64.lean
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true "$f" | tee "$RUNNER_TEMP/budget64.log"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/budget64.log")" = 3
+          ! grep -F 'sorryAx' "$RUNNER_TEMP/budget64.log"
+          ! grep -F 'ofReduceBool' "$RUNNER_TEMP/budget64.log"
