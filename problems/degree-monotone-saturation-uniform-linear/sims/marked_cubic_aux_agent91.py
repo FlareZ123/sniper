@@ -13,18 +13,26 @@ def graph_from_edges(n, edges):
     return g
 
 
-def has_girth_at_least_five(g):
-    for a, b, c in combinations(range(len(g)), 3):
-        if b in g[a] and c in g[b] and a in g[c]:
-            return False
-    for a, b, c, d in combinations(range(len(g)), 4):
-        if b in g[a] and c in g[b] and d in g[c] and a in g[d]:
-            return False
-        if c in g[a] and b in g[c] and d in g[b] and a in g[d]:
-            return False
-        if b in g[a] and d in g[b] and c in g[d] and a in g[c]:
+def has_girth_at_least(g, minimum):
+    for start in range(len(g)):
+        def search(v, path):
+            if len(path) >= 3 and start in g[v] and len(path) < minimum:
+                return False
+            if len(path) >= minimum:
+                return True
+            for w in g[v]:
+                if w == start or w in path or w < start:
+                    continue
+                if not search(w, path + [w]):
+                    return False
+            return True
+        if not search(start, [start]):
             return False
     return True
+
+
+def has_girth_at_least_five(g):
+    return has_girth_at_least(g, 5)
 
 
 def build_marked_auxiliary(g, v):
@@ -121,6 +129,12 @@ def check_graph(g, name):
         rhs = endpoint_pairs(k, marked)
         assert lhs == rhs, (name, v, lhs, rhs)
         assert len(k) == len(g) - 4
+        if has_girth_at_least(g, 6):
+            marked_vertices = {x for edge in marked for x in edge}
+            for a, b in combinations(sorted(marked_vertices), 2):
+                if (a, b) not in marked:
+                    assert b not in k[a], (name, v, "marked matching is not induced")
+            assert has_girth_at_least_five(k), (name, v, "auxiliary graph has girth below five")
     return True
 
 
