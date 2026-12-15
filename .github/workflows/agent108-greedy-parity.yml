@@ -1,0 +1,60 @@
+name: Agent108 exact greedy parity and marked union
+on:
+  push:
+    branches:
+      - ci/agent108
+    paths:
+      - '.github/workflows/agent108-greedy-parity.yml'
+      - 'problems/online-abelian-thue-game/sims/MarkedUnion108.lean'
+      - 'problems/online-abelian-thue-game/sims/GreedyParity108.lean'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/online-abelian-thue-game/sims/MarkedUnion108.lean
+            problems/online-abelian-thue-game/sims/GreedyParity108.lean
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and named axiom replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/online-abelian-thue-game/sims
+          test "$(git hash-object MarkedUnion108.lean)" = 'e3c26fae95fd4f4ea9a6f304ed31c40a3f25b2c4'
+          test "$(git hash-object GreedyParity108.lean)" = '1daee1d68ded127648b75c6420a36fc3d4cc994d'
+          lean --version
+          for module in MarkedUnion108 GreedyParity108; do
+            LEAN_PATH="$PWD" lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$module.olean" "$module.lean" | tee "$module.axioms.txt"
+            LEAN_PATH="$PWD" leanchecker "$module"
+          done
+          python - <<'PY'
+          import re
+          expected = {
+              'MarkedUnion108': {'suffix_nested','prefix_nested','max_index','marked_union','prefix_crossing','factor_crossing','factorBad_closed','finite_marked_union'},
+              'GreedyParity108': {'prefix_meet','suffix_meet','short_balance','short_shared_mem','short_cut','overlap_empty','opposing_short','opposing_short_square'},
+          }
+          for module, names in expected.items():
+              s = open(module + '.axioms.txt').read()
+              rows = re.findall(r"'" + module + r"\.([^']+)' (does not depend on any axioms|depends on axioms: \[[^\]]*\])", s)
+              assert len(rows) == len(names) and {n for n, _ in rows} == names, rows
+              for n, ax in rows:
+                  if ax.startswith('depends'):
+                      assert set(v.strip() for v in ax.split('[',1)[1][:-1].split(',')) <= {'propext','Quot.sound','Classical.choice'}, (n,ax)
+              print('PASS:', module, len(rows), 'named declarations, standard axioms only')
+          PY
