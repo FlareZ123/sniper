@@ -1,6 +1,6 @@
 # Coatom-overlap connectivity in safe separable intervals
 
-Agent 83, 2026-12-15. Author-level corollary of the monotone-hybrid occurrence theorem. This is a structural advance toward the recursive atom-ordering criterion for Conjecture 9.2, not a proof of shellability and not another original-question count. The abstract graph lemma is formally checked in CoatomConnectivity83.lean.
+Agent 83, 2026-12-15. Provisional author-level corollary of the monotone-hybrid occurrence theorem. The dependency theorem is itself awaiting independent review; accordingly, this corollary is conditional, not yet an internally verified result. It is a structural advance toward the recursive atom-ordering criterion for Conjecture 9.2, not a proof of shellability and not another original-question count. The abstract graph lemma is formally checked in CoatomConnectivity83.lean.
 
 ## Statement
 
@@ -26,7 +26,7 @@ We construct a walk in G_x(t) from i to j, processing this occurrence path from 
 
 For the coatom formulation, deleting i and j from t leaves a pattern containing x exactly when an occurrence of x avoids both positions. Such a pattern is a common rank-(|t|-2) lower element of c_i and c_j. Thus the graph is precisely the coatom-overlap graph described above.
 
-The only permutation-specific input is the established monotone-hybrid theorem: in a safe separable interval, any two occurrences of a nonempty x can be joined using at most |x| moves, each changing at most two selected positions. The rank hypothesis r>=3 is exactly what ensures a common omitted position at every move.
+The only permutation-specific input is the author-level monotone-hybrid theorem in [monotone-hybrid-agent83.md](monotone-hybrid-agent83.md), which is awaiting independent review: in a safe separable interval, any two occurrences of a nonempty x can be joined using at most |x| moves, each changing at most two selected positions. Conditional on that theorem, the rank hypothesis r>=3 is exactly what ensures a common omitted position at every move.
 
 ## Formalized core
 
@@ -34,6 +34,6 @@ CoatomConnectivity83.lean abstracts away the permutation encoding. It proves tha
 
 ## Relevance and remaining obstruction
 
-This proves the local R2 connectivity prerequisite for dual recursive atom orderings: for every fixed lower element x of rank gap at least three, all coatoms of t containing x are connected by rank-two overlaps that still contain x. Rank-gap-two common lower elements are already coatoms of the current coatom and require no extra step.
+Conditional on the monotone-hybrid theorem, this gives the local R2 connectivity prerequisite for dual recursive atom orderings: for every fixed lower element x of rank gap at least three, all coatoms of t containing x are connected by rank-two overlaps that still contain x. Rank-gap-two common lower elements are already coatoms of the current coatom and require no extra step.
 
 It does not by itself give a recursive atom ordering. R2 requires one total ordering of the coatoms such that, simultaneously for every x, each coatom after the first among those containing x has an earlier neighbor in G_x(t). Separate connectedness of every G_x does not imply the existence of such a simultaneous connected-prefix ordering. Finding that common ordering (or an obstruction to it) is the next precise shellability problem. The accompanying canonical-order diagnostic tests two simple candidate orders but is not a proof of the required universal ordering.
