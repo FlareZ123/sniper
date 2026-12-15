@@ -1,0 +1,18 @@
+name: Agent8 exact nested subset-moment replay
+on:
+  push:
+    branches: [ci/agent8]
+    paths:
+      - '.github/workflows/agent8-golden-subset-moments.yml'
+      - 'problems/imaginary-independence-root-minimum/sims/golden-subset-moments-agent8.*'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact integer certificate
+        working-directory: problems/imaginary-independence-root-minimum
+        run: python3 sims/golden-subset-moments-agent8.py sims/golden-subset-moments-agent8.txt
