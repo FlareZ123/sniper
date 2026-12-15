@@ -35,6 +35,21 @@ theorem common_divisor_divides_gap_resultant
           rw [hu, hv]
     _ = g * (4 * d^2 * u - (v - u) * d * (w - d)) := by grind
 
+/-- The same common divisor also divides the first-difference factor. -/
+theorem common_divisor_divides_gap_difference
+    (a b g : Int) (ha : g ∣ A a) (hb : g ∣ A b) :
+    g ∣ (b - a) * (a + b + 5) := by
+  rcases ha with ⟨u, hu⟩
+  rcases hb with ⟨v, hv⟩
+  have hdiff : A b - A a = (b - a) * (a + b + 5) := by
+    dsimp [A]
+    grind
+  refine ⟨v - u, ?_⟩
+  calc
+    (b - a) * (a + b + 5) = A b - A a := hdiff.symm
+    _ = g * (v - u) := by rw [hu, hv]; grind
+
 end AwanOddPrimeGap41
 
 #print axioms AwanOddPrimeGap41.common_divisor_divides_gap_resultant
+#print axioms AwanOddPrimeGap41.common_divisor_divides_gap_difference

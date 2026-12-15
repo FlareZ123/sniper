@@ -32,6 +32,7 @@ def check_pair(a: int, b: int) -> None:
     r = resultant(a, b)
     assert r % g == 0, (a, b, g, r)
     d = b - a
+    assert (d * (a + b + 5)) % g == 0, (a, b, g)
     w = 2 * a + 5
     assert r == 4 * d * d * A(a) - (A(b) - A(a)) * d * (w - d)
 
@@ -48,6 +49,7 @@ def check_level(a: int, b: int) -> None:
             assert p % 20 in (11, 19), (a, b, p, e)
             q3 *= p ** (e // 2)
     assert resultant(a, b) % q3 == 0, (a, b, m, q3, resultant(a, b))
+    assert gcd((b - a) * (a + b + 5), resultant(a, b)) % q3 == 0
 
 
 def main() -> None:
@@ -56,10 +58,10 @@ def main() -> None:
         for b in range(a + 1, 301):
             check_pair(a, b)
             pairs += 1
-    for a, b in [(1621, 2112), (1882, 1943), (14, 24), (17, 23), (5, 10), (1, 5)]:
+    for a, b in [(1621, 2112), (1882, 1943), (14, 24), (17, 23), (5, 10), (1, 5), (10, 16), (1, 12)]:
         check_pair(a, b)
         check_level(a, b)
-    print(f"PASS: {pairs} exact pair checks; 6 named level checks; resultant and 3-mod-4 square-part divisibility")
+    print(f"PASS: {pairs} exact pair checks; 8 named level checks; resultant and 3-mod-4 square-part divisibility")
 
 
 if __name__ == "__main__":
