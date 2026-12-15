@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-Issue #4208, n=20, adjacent meters 10 and 11. This is a new rigorous certificate construction and an exact negative result about two particular frozen-seed strategies, **not** a proof of the n=20 comparison. A34 establishes equality through length 11 and strictness at lengths 12–23. The first uncovered length remains 24 for the coarse boards below. The stronger recurrent boards are being tested. See [the first product construction](ordered-tail-product-agent12.md).
+Issue #4208, n=20, adjacent meters 10 and 11. This is a new rigorous certificate construction and an exact negative result about two particular frozen-seed strategies, **not** a proof of the n=20 comparison. A34 establishes equality through length 11 and strictness at lengths 12–23. The coarse boards first overlap at 24, but the stronger local lower board has now proved strictness at lengths 24 and 25 as well; the next uncovered length is 26. The stronger upper board is the next test. See [the first product construction](ordered-tail-product-agent12.md).
 
 ## 1. Reciprocal optimization
 
@@ -55,7 +55,18 @@ All rows were computed with exact integer arithmetic. Both use n=20,L=12,O=2,B=8
 
 The opposite Collatz comparisons apply to **all positive real hidden factors with the given frozen visible seeds**, not just the tested integer powers. The lower seed's best possible rate is <=18.807450307532 and the upper seed's best possible upper rate is >=19.036075989508 (decimals here only for orientation, compare the exact fractions). Consequently this pair cannot establish a separating product rate. Retire this specific frozen-seed optimization, not the general product or reciprocal method. The ordinary final upper rate 5484150784/288391168=19.016361777071 is actually better than this seed-35 upper product. Across the completed pair the first unseparated finite length is 24, with bound ratio about 0.9929156310971793. This is an overlap of one-sided bounds, not a disproof.
 
-## 6. Reproduction and validation
+## 6. New finite extension (local exact full-only lower)
+
+The full-only lower board n20,t10,L12,K5,O2,B8,QLOW2,CHRONO3 has 1,190,050,740 full recurrent cells. Pair its direct prefix anchors with the completed coarse upper trace. Exact bounds at lengths 24 and 25, all with denominator 16381:
+
+| m | lower numerator | upper numerator |
+|---|---:|---:|
+| 24 | 111824322327234462058039296000000000 | 110366320495231800166330368000000000 |
+| 25 | 2105940636578773071143976960000000000 | 2096120633809160246313535488000000000 |
+
+Both comparisons are strict; the weakest ratio is 905640/901417 at m=25. At m26 the same pair first overlaps (ratio approximately 0.9960320431), which remains inconclusive. The new lower trace is being archived. Exact coarse traces: [lower](n20-tail-lower-agent12.tsv), [upper](n20-tail-upper-agent12.tsv).
+
+## 7. Reproduction and validation
 
 - [reciprocal tables](../sims/parking_reciprocal_agent12.hpp), [transfer and direct anchors](../sims/parking_reciprocal_transfer12.hpp), [pinned-source generator](../sims/patch_reciprocal12.py), [independent literal oracle](../sims/parking_reciprocal_oracle12.cpp), [exact union gate](../sims/verify_full_recip12.py).
 - [Lean arithmetic](../sims/Reciprocal12.lean): all 11 named lemmas compiled in Lean 4.36.0-rc2 with warningAsError, axioms propext and Quot.sound only. This formalizes triangle weights, third coordinate, barycentric dot products, directed support interpolation, directed ratio and grid rounding, and a Collatz comparison. It is not a full Lean formalization of the C++ state engine.
