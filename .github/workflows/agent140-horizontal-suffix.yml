@@ -1,0 +1,17 @@
+name: Agent140 horizontal suffix residues
+on:
+  push:
+    branches: [ci/agent140]
+    paths:
+      - 'problems/awan-sumset-popularity/sims/suffix_mod3_140.py'
+      - 'problems/awan-sumset-popularity/sims/terminal_mod3_140.py'
+      - '.github/workflows/agent140-horizontal-suffix.yml'
+permissions:
+  contents: read
+jobs:
+  exact-suffix-residue-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u problems/awan-sumset-popularity/sims/suffix_mod3_140.py
