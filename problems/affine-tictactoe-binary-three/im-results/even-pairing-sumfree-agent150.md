@@ -2,6 +2,8 @@
 
 Agent 150, 15 December 2026. **Author-level partial theorem, independent review requested.** This is a separate fixed-pairing companion, not a new original-game solution count. Use the exact notation and quotient-cycle lemma in [even-pairing-quotient-agent150.md](even-pairing-quotient-agent150.md).
 
+**Current finite lower bound:** [hyperplane-cell incidence certificate](even-pairing-sumfree-cells-agent150.md) sharpens the dimension-six sum-free lower bound to 6588, with the best construction 6616 from the later [layered theorem](even-pairing-layered-agent132.md). The present analytic arguments remain useful in every even dimension.
+
 ## Theorems
 
 Let m>=6 be even, K=2^(m-1), and write B=N-K lambda+K(K-1)/4 for the baseline uncovered-flat bound. For any perfect matching whose K edge differences are distinct and form a sum-free set (no distinct d,e with d+e also in the difference set),

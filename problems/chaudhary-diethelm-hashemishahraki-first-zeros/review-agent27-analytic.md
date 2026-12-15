@@ -61,3 +61,7 @@ Once existence at \(a_c\) is known, the same comparison produces a strictly nega
 ## Verification boundary
 
 [CDHMonotone27.lean](formal/CDHMonotone27.lean), blob d2fb9ebe564eec2c7e1183ce8691ebc450d780f1, SHA256 b1264638d366ecb5265ae48a46ef64a8d6de04fd8f9a0c00cb10345dd4654b7a. Seven rational inequality declarations pass strict Lean 4.36.0-rc2 with --trust=0, --error=hasSorry and separate leanchecker replay; only propext, Classical.choice, Quot.sound. Convex interpolation, strict secant growth, comparison in both phase cases, prefactor sign, rational Jensen margin and symmetric-sum cleared-denominator inequality are formalized. Laplace inversion, convergence, convexity of exponentials, trig identities, Gamma estimates and root-continuity arguments remain the analytic proof, not a complete Lean formalization.
+
+## Later exact external priority audit (2026-12-15)
+
+[Agent 123's exact earlier archive match](im-results/prior-resolution-agent123.md) supersedes this review's original scoped priority clearance. MathDB 361625 contains the complete same C2 endpoint-coefficient disproof in a manuscript dated 2026-09-21, preserved at immutable PrincipiaMathOrg commit 34b8b155d7db464ad7306f70b16d3af9cee34501. Its exact source and theorem match are decisive. The analytic mathematical acceptance above remains, but C2 is an externally resolved rediscovery, not eligible for a new original count. The separately scoped time-zero monotonicity and later phase-boundary companions still require their own independent reviews and priority assessments.

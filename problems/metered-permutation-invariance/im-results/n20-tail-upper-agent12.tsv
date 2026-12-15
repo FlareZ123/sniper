@@ -1,0 +1,53 @@
+n=20 t=11 L=12 K=3 old=2 count=1 sign=-1 cap=536772608 full=1069335900 total=1590654429 B=8 QLOW=2 CHRONO=3
+# Selected exact native rows and final weight iterate; intermediate tail improvements and storage diagnostics omitted.
+h 0 div 0 min -536772608 max -536772608 empty -536772608 rate 0/1 approx omitted
+h 1 div 20 min -536772608 max -241549312 empty -536772608 rate 0/1 approx omitted
+h 2 div 20 min -535461888 max -120774656 empty -535461888 rate 0/1 approx omitted
+h 3 div 20 min -532643840 max -66428928 empty -532643840 rate 0/1 approx omitted
+h 4 div 20 min -528220160 max -43843584 empty -528220160 rate 0/1 approx omitted
+h 5 div 20 min -522027008 max -33918976 empty -522027008 rate 0/1 approx omitted
+h 6 div 20 min -513900544 max -27138048 empty -513900544 rate 0/1 approx omitted
+h 7 div 20 min -503644160 max -21444608 empty -503644160 rate 0/1 approx omitted
+h 8 div 19 min -516947968 max -17723392 empty -516915200 rate 0/1 approx omitted
+h 9 div 20 min -501186560 max -15063040 empty -501022720 rate 0/1 approx omitted
+h 10 div 19 min -507936768 max -14270464 empty -507641856 rate 0/1 approx omitted
+h 11 div 19 min -510263296 max -14271488 empty -510066688 rate 0/1 approx omitted
+h 12 div 20 min -482050048 max -14271488 empty -482050048 rate 0/1 approx omitted
+h 13 div 18 min -506691584 max -15806464 empty -506691584 rate 0/1 approx omitted
+h 14 div 19 min -504528896 max -16517120 empty -504528896 rate 0/1 approx omitted
+h 15 div 19 min -502759424 max -17170432 empty -502497280 rate 0/1 approx omitted
+h 16 div 19 min -501252096 max -17739776 empty -500793344 rate 1162182656/59183104 approx omitted
+h 17 div 19 min -499875840 max -18200576 empty -499253248 rate 0/1 approx omitted
+h 18 div 19 min -498499584 max -18513920 empty -497811456 rate 0/1 approx omitted
+h 19 div 19 min -497123328 max -18663424 empty -496369664 rate 0/1 approx omitted
+h 20 div 19 min -495779840 max -18640896 empty -494993408 rate 0/1 approx omitted
+h 21 div 19 min -494534656 max -18493440 empty -493682688 rate 3983613952/206438400 approx omitted
+h 22 div 19 min -493420544 max -18264064 empty -492535808 rate 0/1 approx omitted
+h 23 div 19 min -492568576 max -18022400 empty -491618304 rate 0/1 approx omitted
+h 24 div 19 min -492077056 max -17829888 empty -491126784 rate 0/1 approx omitted
+h 25 div 19 min -491913216 max -17684480 empty -490930176 rate 0/1 approx omitted
+h 26 div 19 min -492077056 max -17573888 empty -491028480 rate 5262917632/275283968 approx omitted
+h 27 div 19 min -492437504 max -17496064 empty -491323392 rate 0/1 approx omitted
+h 28 div 19 min -492896256 max -17434624 empty -491749376 rate 0/1 approx omitted
+h 29 div 19 min -493453312 max -17397760 empty -492240896 rate 0/1 approx omitted
+h 30 div 19 min -493977600 max -17383424 empty -492732416 rate 0/1 approx omitted
+h 31 div 19 min -494469120 max -17393664 empty -493191168 rate 1442635776/75644928 approx omitted
+h 32 div 19 min -494927872 max -17422336 empty -493617152 rate 0/1 approx omitted
+h 33 div 19 min -495255552 max -17463296 empty -493944832 rate 0/1 approx omitted
+h 34 div 19 min -495550464 max -17504256 empty -494239744 rate 0/1 approx omitted
+h 35 div 19 min -495747072 max -17543168 empty -494469120 rate 0/1 approx omitted
+h 36 div 19 min -495910912 max -17575936 empty -494665728 rate 2382184448/125067264 approx omitted
+h 37 div 19 min -496074752 max -17602560 empty -494829568 rate 0/1 approx omitted
+h 38 div 19 min -496173056 max -17620992 empty -494960640 rate 0/1 approx omitted
+h 39 div 19 min -496271360 max -17633280 empty -495091712 rate 0/1 approx omitted
+h 40 div 19 min -496369664 max -17639424 empty -495190016 rate 0/1 approx omitted
+h 41 div 19 min -496467968 max -17641472 empty -495288320 rate 4903124992/257687552 approx omitted
+h 42 div 19 min -496566272 max -17641472 empty -495386624 rate 0/1 approx omitted
+h 43 div 19 min -496697344 max -17637376 empty -495517696 rate 0/1 approx omitted
+h 44 div 19 min -496795648 max -17635328 empty -495648768 rate 0/1 approx omitted
+h 45 div 19 min -496926720 max -17633280 empty -495779840 rate 0/1 approx omitted
+h 46 div 19 min -497090560 max -17631232 empty -495910912 rate 5484150784/288391168 approx omitted
+# ordered-tail states 32989969 hull vertices 148377 scale 16384 seed 35
+# tail improvement iter=80 rate=41710599592272/2191068938240 min=133434513 max=134217323 approx=19.036644107500
+# PRODUCT seed=35 rate=41710599592272/2191068938240 min=133434513 max=134217323 iter=80
+# PRODUCT_OUTER seed=35 rate=41641350014399/2187496521728 approx=19.036075989508

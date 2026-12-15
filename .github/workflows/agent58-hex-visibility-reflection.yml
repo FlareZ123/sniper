@@ -1,0 +1,38 @@
+name: Agent58 exact visibility and wedge reflection checks
+on:
+  push:
+    branches: [ci/agent58]
+    paths:
+      - '.github/workflows/agent58-hex-visibility-reflection.yml'
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/HexVisibilityReflection58.lean'
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/check_visibility_reflection58.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/sophie-taeuber-arp-perfect-partitions
+      - name: Exhaustive small graph and exact wedge diagnostics
+        run: python3 problems/sophie-taeuber-arp-perfect-partitions/sims/check_visibility_reflection58.py --full
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel check arithmetic with strict axiom audit
+        run: |
+          set -euxo pipefail
+          lean --version
+          lean problems/sophie-taeuber-arp-perfect-partitions/sims/HexVisibilityReflection58.lean | tee lean-audit.txt
+          test "$(grep -c 'depends on axioms\|does not depend on any axioms' lean-audit.txt)" -eq 13
+          if grep -Eq 'sorryAx|warning:|error:' lean-audit.txt; then exit 1; fi
+          python3 -c 'import re; s=open("lean-audit.txt").read(); axioms=[set(x.split(", ")) for x in re.findall(r"depends on axioms: \[(.*?)\]",s,re.S)]; assert all(a <= {"propext","Classical.choice","Quot.sound"} for a in axioms), axioms'

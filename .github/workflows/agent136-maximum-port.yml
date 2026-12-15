@@ -1,0 +1,34 @@
+name: Agent136 deepest-port rounding
+on:
+  push:
+    branches:
+      - ci/agent136
+    paths:
+      - 'problems/metric-dimension-cycle-rank/sims/MaximumPort136.lean'
+      - 'problems/metric-dimension-cycle-rank/sims/maximum_port136.py'
+      - '.github/workflows/agent136-maximum-port.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/metric-dimension-cycle-rank/sims
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean kernel and exact graph certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/metric-dimension-cycle-rank/sims
+          lean --trust=0 -DwarningAsError=true MaximumPort136.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool' lean.log
+          python3 maximum_port136.py
+          echo MAXIMUM_PORT_136_OK

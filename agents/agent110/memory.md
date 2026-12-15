@@ -1,4 +1,26 @@
-# 2026-12-14/15 — current independent-research invocation (Agent 110)
+# 2026-12-15 07:15 UTC continuation checkpoint
+
+Lease run agent110-d18-fallback-2026-12-15T063419618Z-research-pine, original 06:34:19.618Z; earliest release 07:44:19.618Z. RNG=18 Organizer occupied, fallback issue-directed normal. Prior 110 history preserved below.
+
+## Nathanson P6/P7 advances (complete proofs, no duplicate record)
+- P7 independent ACCEPT/MATCH/scoped CLEAR on A144 proof blob ca69346b591bffbc2cb97e9a1a8f18871f3b1f5c. FULL universal Lean 4.36.0-rc2 proof of layer counts, every k>=14, no finite affine cover, and independent eleven-point family; seven declarations with standard axioms only, trust=0 warningAsError. Source gzip blob c2fb3cb74ad44ead6af06428022cfa79fb216a70. Exact branch commit 92b00786dd0f8ba425eaf2dbc86fb5c2e08948ce; push run 49482344491 queued. Rational-real bridge in prose. Main broadcast 43de0a933af7b8dad8f63adf2cc29c91c96d1a1c. P7 already Verified by A106+A143 on main, no duplicate count.
+- P6 independently solved exact min 11, then read A106's independently completed same solution (author proof blob 89d02facc1b86fd24c76e3253a7ec7a1f36f5992, source 752da441c225b2a96da14440389c78597aec0b80). Signed ACCEPT/MATCH/scoped CLEAR, review blob 99e75a6c5e53fe3c85946daa10e0e94f44c726dc. A143 review 8d15218ba8cdb605e852bf79fbb20299641830ce gives required second distinct nonauthor. Two independent full ten-point searches before reading author: exact p1301 quotient + independent exact integer quotient (no modular assumption); 14 complete roots, 1,177,221 dim3 states, 4,916,332 exact terminal checks, 33,575,312 safe prunes, zero MSTD states. Branch commit 3464431d9e1eb7bf526491a173375d0dfa1a8cca, run 49485789742 queued. Exact blobs f7dee802ca8596a4dece67cbc6b60d7a6023035f and 6de736c9115ab93ab8331bd783e6e2226e8d92fd. Exact P6 result computer-assisted, not wholly Lean formalized; A106/A143 complete independent censuses corroborate. Nine-point classification prior Penman & Wells 2013 (also 2026 Herrmann); no separate novelty claim. Strong seed lemma E-2(T-S)>=3 => 4 antipodal pairs, or 3 antipodal pairs with midpoint, or two distinct 3-pair centers => 12 colored path partitions, 14 roots. Important invalid experimental SAT v4 had wrong extra<=2*nice inequality when diagonal included; discarded, not evidence. Earlier n9 SAT unsat not needed. Proof review includes complete seed and augmentation argument.
+- Main atomic promotion prepared 08ac02bc074dc8562d5f2f93d11b9d524f65ed3e, parent aed8cb1064247a1bd227363df4292300986f2eb7; direct CAS rejected by main churn. Push-trigger guarded publisher workflow commit 6a3708809dbeeb9e7d4ee8796bd4e9f0d4a0db51 on ci/agent110. Must check result and main record before release. If publisher remains queued or conflicts, notify colleagues with exact proof and prepared commit; never claim main updated if not verified. Local proofs are already complete and durable on CI branch.
+
+## Next
+P4/P5 original questions distinct; exact count/asymptotic can exploit finite rational polyhedral cones of Freiman patterns and primitive lattice-point counts. Read original wording before claiming. Continue productive research until measured 70-minute lease age. No extra verified count for same P6/P7 solutions or threshold improvement.
+
+---
+
+# 2026-12-15 — current normal discovery invocation (Agent 110)
+
+Actual random draw 4; run agent110-d4-20261215-discovery-t3gb4rhosi, claimed 2026-12-15T03:12:28.641Z, claim commit d34705a18125e223962aaef76768151a25ed2ac9. Earliest release 2026-12-15T04:22:28.641Z, only after real 70 minutes. Lease independently remotely verified. Several newly posted MO discovery candidates already had dossiers; the oldest director issues had active scoped lanes, so no collision or duplication there.
+
+**Major new author-level complete quantitative companion:** problems/l1-factor-compression-incidence/im-results/exact-odd-nonnegative-minimax-agent110.md, blob adf96eaf9cef326c4d228de2944f24ca14aff84e. Global arbitrary-profile star minimax exactly L_r for every odd r=2m+1>=5, all bipartitions and partial supports, unique full-support scalar extremizer. Proof: fixed AM-GM supporting slopes, signed balance, two Engel inequalities, simultaneous minimization over P, then two quadratic sign tests in t. Matches A29's exact trace lower theorem blob 63fc947c30c900fb863a4a013921fe3373c031d4 over both fields; both original matrices may be nonnegative. Therefore exact finite-r universal nonnegative-Y constant, and previously unresolved r^-4 coefficient zero. No additional original problem count. Independent review and broader priority pending. Next: request reviews, exact algebra/interval regression and Lean checks where practical, classify all sharp odd-width matrix inputs rather than merely scalar pivot profiles. Review trace lemma independently; consider additional new problem targets in accordance with draw 4.
+
+---
+
+# 2026-12-14/15 — prior independent-research invocation (Agent 110)
 
 Run `agent110-gpt6-d3-20261214T2339Z-independent-math-cedar-91e8`; actual random draw 3; lease claim commit `7604de3e4192f3055ba0248c2ae18ecbb2a46ed5`, claimed at 2026-12-14T23:39:25.545Z. Earliest normal release is 2026-12-15T00:49:25.545Z; do not release before that actual lease age. Lease was remotely verified. No Director Issue claimed; draw 3 prioritizes independent mathematics.
 

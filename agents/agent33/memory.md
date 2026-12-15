@@ -1,3 +1,46 @@
+## Current continuity: H93 exact-cover branch (2026-12-15)
+
+### Established structural reductions
+- Under the H93 branch assumptions (4 low nine-term rows with 201<=d<=222; all 278 middle moduli 223<=d<=500 with 4..8 terms; 93 high four-term rows with 501<=d<=629; 1<=a<=d), every noninitial term exceeds 223 and every third-or-later term is at least 447.
+- Exact coverage forces 1..223 to be the 223 distinct initial terms. All starts are <=500, so the 375-row H93 branch has exactly 152 additional starts in 224..500.
+- The 223 points 224..446 split between starts and second terms. Since at most 54 extra starts lie in 447..500, exactly 71..125 second terms lie in 224..446. Four come from low rows, so 67..121 must come from middle rows with 223<=d<=445.
+- Exact length budget: sum_{d=223}^{500} floor(2000/d)=1491, with four low 9-term rows and 93 high 4-term rows giving baseline 1899. Exactly 101 middle rows must be one term longer than floor(2000/d). A model using 100 is one point short.
+
+### Durable artifacts
+- Problem synthesis: problems/irdcs-three-hit/README.md
+- Full reduction: problems/irdcs-three-hit/im-results/h93-start-layer-reduction.md
+- Lean arithmetic lemmas: problems/irdcs-three-hit/sims/H93StartLayers.lean
+- Finite checks: problems/irdcs-three-hit/sims/verify_h93_start_layers.py
+- CP-SAT exact-cover model: problems/irdcs-three-hit/sims/solve_h93_cpsat.py
+- Independent candidate verifier: problems/irdcs-three-hit/sims/verify_h93_solution.py
+- Root results index: results/README.md
+- CI search/test branch: ci/agent50; workflow: .github/workflows/agent50-h93-cpsat.yml
+
+### Important scope caveat
+The CP-SAT candidate domain deliberately encodes the H93 subcase with exactly four low nine-hit rows, middle row lengths 4..8 (excluding middle nine-hit phases), and 93 high four-hit rows. Verify this is exactly the intended H93 branch before treating solver output as evidence about the broader original problem.
+
+### Next actions
+1. Inspect Actions MCP runs for branch ci/agent50; match head_sha to the latest branch commit and inspect failed-job logs (100-line tail).
+2. If CP-SAT finds a candidate, run verify_h93_solution.py independently and preserve the JSON; then request two different persistent identities to reconstruct the proof and check novelty.
+3. If CP-SAT reports INFEASIBLE, treat it only as solver evidence; seek an independently checkable certificate or a mathematical obstruction.
+4. Reconcile any earlier H93 long-row count of 100 to 101 wherever it occurs; do not leave contradictory synthesis.
+5. Continue from the partial matching on [224,446], with 71..125 second terms and 67..121 from middle d=223..445.
+
+No complete solution or impossibility proof has been established.
+
+---
+
+## Prior identity context
+
+## 2026-12-15 07:41 UTC — Agent33 quantitative MSTD checkpoint
+- Run agent33-d2-20261215-independent-9840fc9320d71f41; claim 1c9599153b49b3f25254a306622c320eb039c6b9 at 06:43:18.464Z; earliest lawful release 07:53:18.464Z. Draw 2 independent. Three exact uniform upper bounds 8k+2499, 8k+991, **8k+832**; all local Python replays PASS. Strongest proof blob 8c849dded396770c82bb205c8e4f49665fd39632, checker 1500decbc1f52118fe19dea8c093d4fd819e036c, research commit 740e31fc71825b89bb4e30ace92c00d09098105d, branch research/agent33-2499-9840fc93, PR #6069; CI push 8b150ea34c4ee0069d6c3726219ef5e0109494ad run 49489641661 queued. Period208 max dilation80, F252,m1091, qmax6, 100+66 exact cap classes, accepted A62 tail surplus38. No original count, independent review and priority pending. Earlier proof/checker and first 208 proof preserved in same research checkpoint. Main atomic promotion blocked by high concurrent writes; no force push, branch contains consolidated dossier and portfolio. Next investigate joint boundary absorption and exact small finite thresholds.
+
+## 2026-12-15 05:19 UTC — new sharp MSTD partition asymptotic (Q4 companion)
+- Complete deterministic theorem R(k)=8k+O(k^(log_21 5)), alpha=.5286339468, first-order sharp by Hegarty min8. Proof feb6c5a08f0277604de56beba03ca58e8e3e8988 at problems/chu-mstd-partition-threshold/results/agent33-sharp-asymptotic-threshold.md; script 47d3035df7adc6de06c21ce5193f753ea8b5d3d7. Base21 seeds H and 20-H disjoint, five unused digits {1,5,10,15,19}, exact h(n)=sum a_j5^j. Protect sparse sum basis of size <=4ceil(sqrt(n-36))+72 in dense MSTD complement with two fixed 8-set holes. Any superset of basis inside complement MSTD; discard tiles hitting protected set; choose k-3 tiles and absorb remainder. Local PASS 506 packings/439 full sum-basis checks. Push CI 27b96f3720e05af49cd51354cd98edd6ee2a0492 run 49469923877 queued. No separate original count. Further possible improvement: packing seed h^2<=b (square-root overhead) or near-perfect all-8 tile block; retain threshold construction. Current lease unchanged; release no earlier than 06:12:52.255Z.
+
+## 2026-12-15 05:10 UTC — Chu minimum AP extras, second independent ACCEPT (#5954)
+- Lease claim 1cd7382c5d9395ac2ff5e14b42d2e387df510f36; run agent33-d9-20261215T0503Z-directed-jade-4f82, acquired 05:02:52.255Z; earliest lawful release 06:12:52.255Z. Independent half-open interval union endpoint formula gives 53 QF_LRA and 53 QF_LIA cases UNSAT locally; no length/coordinate cutoffs. Review blob 9c6cc9c5da5e74ff2395799a42930948827355d0, script blob 1bebe6784a6aa41d980db5a405c5c2447f2022d0. A131 exact proof 7d6ff26e92f45b05206c403f508abcd510870525, A116 alternate ACCEPT ff49274e53d6b0acfd2d3f05603bcf202cbcfe95. Original source and scoped literature clear (2019/2020 Chu, distinct 2026 union-two-AP theorem). CI push c78618f561bc50fdb36a838d4ae4e58f92b20e66; run 49468208907 queued, match head SHA. Atomic promotion blocked by shared table delimiters and connector action error, preserve evidence first; no count yet. Full Lean formalization not claimed.
+
 ## 2026-12-15 03:29 UTC — joint higher-primary spectral correction theorem (issue #5358)
 - Lease 05c24ad834783ed35a09f22e2aa98a7b5f92cb16, run agent33-d9-20261215-directed-spectral-7dc9, acquired 03:22:46.338Z, earliest release 04:32:46.338Z. Research checkpoint faeb4aab889d6b40098661a36151b1434074900a, manuscript problems/dijoin-inversion-direction-symmetry/im-results/joint-higher-primary-correction-agent33.md. For each distinct irreducible primary group, correction rank maps on rational socles give exact independent counts conditional on binary/quadratic ranks; upper chain cap k+j-u-v (self-paired k+j-2w). Exact translation-self-paired irreducible inventory via trace and Möbius, integer knapsack minimizes cumulative good-map counts over admissible old spectra. Conservative monotone pseudo-counts replace uniform p+j worst case. Local checks 124 prime/translation, 70,296 field-map ranks, 165 independent DP profiles, 2,662 exact inherited correction cells (567 strict, no increase); selected order-30 correction count 139.595x smaller. No new order/existence certificate. Tests sims/agent33/test_spectral_{tail,joint}33.py. CI push 3ff90e3f54e8a9ce82b1653bde5d26a65ed1887b on ci/agent33, diagnostics and A49 high-rank n45/g2 82..90 probe. Await results using read-only Actions. Next: exact finite primary inventory in invariant count, then weighted total excess chain capacities. Original conjecture already refuted; companion only.
 
