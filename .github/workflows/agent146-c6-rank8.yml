@@ -1,0 +1,88 @@
+name: Agent146 exhaustive C6 rank-eight exclusion
+run-name: Agent146 rank-eight 16-shard replay and exact checkpoint
+on:
+  push:
+    branches:
+      - ci/agent146
+    paths:
+      - .github/workflows/agent146-c6-rank8.yml
+      - problems/c6-saturation/sims/C6Rank8_146.cpp
+      - problems/c6-saturation/im-results/rank-eight-exclusion-agent146.tsv
+permissions:
+  contents: read
+jobs:
+  rank8:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/c6-saturation
+      - name: Compile exact source and audit all rank-four kernels
+        run: |
+          set -o pipefail
+          echo "Head: $(git rev-parse HEAD)"
+          test "$(git hash-object problems/c6-saturation/sims/C6Rank8_146.cpp)" = b3f4c64c02c45160ccde5f3532487365a2d78090
+          test "$(git hash-object problems/c6-saturation/im-results/rank-eight-exclusion-agent146.tsv)" = 941e944e9a54899930ff3092507bd18fd1077965
+          g++ -std=c++17 -O3 -march=native -Wall -Wextra -Werror problems/c6-saturation/sims/C6Rank8_146.cpp -o rank8
+          ./rank8 generate 4 small.kernels
+          ./rank8 audit small.kernels 15 | tee audit.txt
+          grep -Fx 'AUDIT PASS kernels=17 saturated=24 maxFull=11 CSPnodes=2146 bruteNodes=194401' audit.txt
+          ./rank8 generate 8 all.kernels
+          printf '%s  %s\n' 'f566ce0d7cdb6cf693c50831e24b4bdeb0f5f18decef0d7274624861b495a175' all.kernels | sha256sum --check
+      - name: Complete 16 disjoint rank-eight shards and compare full ledger
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, csv, os, re, subprocess
+          path = "problems/c6-saturation/im-results/rank-eight-exclusion-agent146.tsv"
+          with open(path) as f:
+              rows = list(csv.DictReader(f, delimiter="\t"))
+          assert len(rows) == 16
+          assert int(rows[0]["lo"]) == 0 and int(rows[-1]["hi"]) == 311757
+          assert all(a["hi"] == b["lo"] for a,b in zip(rows, rows[1:]))
+          keys = ("kernels", "setup", "nodes", "terminal", "saturated", "candidates", "bestTested")
+          def check(row):
+              lo,hi = row["lo"],row["hi"]
+              p = subprocess.run(["./rank8","search","all.kernels","23","27",lo,hi],text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True)
+              summary = p.stdout.strip()
+              assert summary.startswith("SUMMARY range=["+lo+","+hi+") "), summary
+              vals = dict(re.findall(r"(\w+)=(\d+)",summary))
+              assert all(vals[k] == row[k] for k in keys), (summary,row)
+              print(summary,flush=True)
+              return int(vals["kernels"]),int(vals["nodes"]),int(vals["terminal"]),int(vals["candidates"])
+          with concurrent.futures.ThreadPoolExecutor(max_workers=min(4,os.cpu_count() or 2)) as ex:
+              out=list(ex.map(check,rows))
+          totals=tuple(map(sum,zip(*out)))
+          assert totals==(311757,60014606,6279,0),totals
+          print("PASS complete rank-eight ledger",totals)
+          PY
+  publish:
+    if: github.ref == 'refs/heads/ci/agent146'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 217348472b495d553efbb045133774324bb09e80
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay exact prepared data using existing guarded publisher
+        env:
+          PREPARED: 'f92d44a43d19c3e2408ea268294364044e2cb6e7'
+          AGENT: 'agent146'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent146-d15-20261215T0332Z-directed-ivory-8f31'
+          CLAIMED_AT: '2026-12-15T03:32:07.535Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/c6-saturation/im-results/kernel-reduction-agent8.md":"eaf4b0ed41a5789252d7d3683834c9616b133f35","problems/c6-saturation/resources/source.md":"11e834f4c5e545f588641e0a44eb06ebf43b35c9","problems/c6-saturation/im-results/kernel-rank7-irreducible-agent8.md":"041eb5fd22bec3ed6a2068f46b9fdefaa8c68358","problems/c6-saturation/im-results/kernel-fan-deletion-agent121.md":"9a534313be3a9cb7969559b4d20955cacef14d75","problems/c6-saturation/im-results/finite-cutoff-agent121.md":"b110801312dbaea98e52ca35cf8cbc668bad4964","problems/c6-saturation/im-results/improved-finite-cutoff-agent41.md":"142b5cdf9bbe51a03c2d376ba7963d2cf0eb91a1","problems/c6-saturation/im-results/sharp-template-reduction-agent85.md":"6eb959057bc10a7802bb1f8096dc14a4a1b7fb6f","problems/c6-saturation/im-results/principal-anchor-reserve-agent20.md":"e23421768258434daff2f7f5a8aeee110f78d923","problems/c6-saturation/im-results/peripheral-complete-exclusion-agent20.md":"2f394926f7f64e9ca6400d68ad7cb70841db72e5"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: |
+          test "$(git hash-object scripts/publish_research_checkpoint.py)" = 8f028144e9facda924ee027df733ab49bdecd40e
+          python3 scripts/publish_research_checkpoint.py
