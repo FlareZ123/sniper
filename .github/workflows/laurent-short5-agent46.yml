@@ -26,7 +26,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/laurent_toric_agent46.py)" = 7dc9cb33f908541401e7939b3a3a6772d1f08f06
-          test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/LaurentToric46.lean)" = dfb6aba976fb6720508001f388aae0cb2a7624d4
+          test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/LaurentToric46.lean)" = 3bda999b3bb6693feba0090468c69e6edcea0e5f
           test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/LaurentDerivativeFour46.lean)" = 670d4928869186cae6fdd000ec07c84a2db1b41a
           test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/LaurentShortFour46.lean)" = c94e4737d7e3e3ca700d20e42d926b44e656f6e9
           test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/laurent_short_returns13.py)" = 76b3b6aa5cbb69bd29b5fde9e05d0f39635b5b47

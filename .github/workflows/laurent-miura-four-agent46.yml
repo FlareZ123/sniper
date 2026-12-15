@@ -1,0 +1,70 @@
+name: Agent 46 exact Miura shortest-even-four certificates
+on:
+  push:
+    branches: ['ci/agent46']
+    paths:
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/laurent_miura_four_agent46.py'
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/LaurentMiuraFour46.lean'
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/laurent_miura_agent46.py'
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/LaurentMiura46.lean'
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/laurent_toric_agent46.py'
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/laurent_short_returns13.py'
+      - '.github/workflows/laurent-miura-four-agent46.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/papanicolaou-universal-bilateral-coupling/sims
+      - name: Pin mathematical inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/laurent_miura_four_agent46.py)" = fa1984df647a673140a847e995f0adacca5504bf
+          test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/LaurentMiuraFour46.lean)" = bf7a4d3c28e8c086dad55510290a2c30a344d85e
+          test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/laurent_miura_agent46.py)" = 2d65e8ccd69920f2ba77322f834af55bf77c838f
+          test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/LaurentMiura46.lean)" = d5278d6e2fdf3f3264e9f5698056e25fa87fe139
+          test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/laurent_toric_agent46.py)" = 7dc9cb33f908541401e7939b3a3a6772d1f08f06
+          test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/laurent_short_returns13.py)" = 76b3b6aa5cbb69bd29b5fde9e05d0f39635b5b47
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Generate and verify all certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 problems/papanicolaou-universal-bilateral-coupling/sims/laurent_miura_four_agent46.py --output "$RUNNER_TEMP/miura4.json" --lean-dir "$RUNNER_TEMP/miura4-lean" --batch 10 | tee "$RUNNER_TEMP/miura4-python.log"
+      - name: Independently replay exact Lean calculations
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          find "$RUNNER_TEMP/miura4-lean" -name '*.lean' -print0 | xargs -0 -P 2 -I '{}' bash -euo pipefail -c 'lean --trust=0 --error=hasSorry -DwarningAsError=true "$1" > "$1.log" 2>&1 || { cat "$1.log"; exit 1; }' _ '{}'
+          grep -h -E "^'(coeff|map|id)_[0-9]+" "$RUNNER_TEMP"/miura4-lean/Batch*.lean.log > "$RUNNER_TEMP/miura4-strict.log"
+          for label in coeff map id; do test "$(grep -c "^'${label}_" "$RUNNER_TEMP/miura4-strict.log")" = 226; done
+          if grep -E "native_decide|sorryAx" "$RUNNER_TEMP/miura4-strict.log"; then exit 1; fi
+          tail -n 8 "$RUNNER_TEMP/miura4-strict.log"
+          cat "$RUNNER_TEMP/miura4-lean/Census.lean.log"
+          echo 'Verified 226 strict coefficient reconstructions, coordinate maps and polynomial identities.'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: miura-shortest-even-four-certificates
+          path: |
+            ${{ runner.temp }}/miura4.json
+            ${{ runner.temp }}/miura4-lean
+            ${{ runner.temp }}/miura4-python.log
+            ${{ runner.temp }}/miura4-strict.log
