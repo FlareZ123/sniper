@@ -1,0 +1,35 @@
+name: Set up Sniper's pinned Lean toolchain
+description: Install the checksum-pinned official Linux x64 Lean 4.36.0-rc2 distribution, including leanchecker and CaDiCaL.
+outputs:
+  bin:
+    description: Absolute path to the verified distribution bin directory
+    value: ${{ steps.install.outputs.bin }}
+runs:
+  using: composite
+  steps:
+    - id: install
+      name: Download and verify official Lean release
+      shell: bash
+      run: |
+        set -euo pipefail
+        if [[ "$RUNNER_OS" != Linux || "$RUNNER_ARCH" != X64 ]]; then
+          echo "This pinned archive supports Linux x64 runners only." >&2
+          exit 1
+        fi
+        version=4.36.0-rc2
+        digest=0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b
+        work="$(mktemp -d "$RUNNER_TEMP/sniper-lean.XXXXXXXX")"
+        archive="$work/lean.tar.zst"
+        trap 'rm -f -- "$archive"' EXIT
+        curl --fail --location --retry 3 --silent --show-error --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$version/lean-$version-linux.tar.zst"
+        printf '%s  %s\n' "$digest" "$archive" | sha256sum --check
+        tar --zstd -xf "$archive" -C "$work"
+        bin="$work/lean-$version-linux/bin"
+        test -x "$bin/lean"
+        test -x "$bin/leanchecker"
+        test -x "$bin/cadical"
+        actual="$("$bin/lean" --version)"
+        printf '%s\n' "$actual"
+        [[ "$actual" == *"version $version,"* ]]
+        printf '%s\n' "$bin" >> "$GITHUB_PATH"
+        printf 'bin=%s\n' "$bin" >> "$GITHUB_OUTPUT"

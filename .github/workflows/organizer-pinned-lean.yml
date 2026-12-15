@@ -1,0 +1,46 @@
+name: Organizer pinned Lean installer and blocked source replays
+on:
+  push:
+    branches: [ci/organizer]
+    paths:
+      - '.github/workflows/organizer-pinned-lean.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'scripts/test_setup_pinned_lean.sh'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            scripts/test_setup_pinned_lean.sh
+          sparse-checkout-cone-mode: false
+      - name: Install official pinned toolchain
+        id: install
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Smoke-test Lean, leanchecker and CaDiCaL
+        id: smoke
+        run: bash scripts/test_setup_pinned_lean.sh
+      - name: Replay A54 exact CRT source
+        if: ${{ always() && !cancelled() && steps.smoke.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --silent --show-error --output CRTProof.lean 'https://raw.githubusercontent.com/FlareZ123/sniper/32e986470068c78c2e3715fe3453adcc3b31b9ef/problems/fooling-set-circulant-rank/results/CRTProof.lean'
+          test "$(git hash-object --no-filters CRTProof.lean)" = 9c296f86abf140c0130a0499a7f8eb4a265be487
+          lean -o CRTProof.olean CRTProof.lean
+          LEAN_PATH="$RUNNER_TEMP" leanchecker --verbose CRTProof
+      - name: Replay A106 exact alternating-window source
+        if: ${{ always() && !cancelled() && steps.smoke.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --silent --show-error --output AlternatingWindow16.lean 'https://raw.githubusercontent.com/FlareZ123/sniper/ba5970ccfac22229de3d6fe7eee27b5488804e71/problems/overpartition-missing-integer-dyadic/sims/AlternatingWindow16.lean'
+          test "$(git hash-object --no-filters AlternatingWindow16.lean)" = a0224b95dbf6f15d8be8f701a8022353000d5260
+          lean -o AlternatingWindow16.olean AlternatingWindow16.lean
+          LEAN_PATH="$RUNNER_TEMP" leanchecker --verbose AlternatingWindow16
