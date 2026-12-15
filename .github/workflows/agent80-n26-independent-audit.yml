@@ -1,0 +1,62 @@
+name: Agent80 n26 independent FIFO and Lean audit
+on:
+  push:
+    branches: [ci/agent80]
+    paths:
+      - '.github/workflows/agent80-n26-independent-audit.yml'
+      - 'problems/metered-permutation-invariance/im-results/N26Audit80.lean'
+      - 'problems/metered-permutation-invariance/sims/check_n26_agent80.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/metered-permutation-invariance
+      - uses: actions/checkout@v4
+        with:
+          ref: 8981b94c197121116841ce5bf19fdaafde6e0724
+          path: frozen
+          persist-credentials: false
+          sparse-checkout: problems/metered-permutation-invariance
+      - name: Check exact pins and independent arithmetic and literal oracle
+        run: |
+          p=problems/metered-permutation-invariance
+          test "$(git hash-object "$p/im-results/N26Audit80.lean")" = 165d9f969868400df2bd164279604cd8515b731e
+          test "$(git hash-object "$p/sims/check_n26_agent80.py")" = 430002e8f724c8cef0359484211d82975cb0400d
+          test "$(git hash-object "frozen/$p/im-results/n26-count-growth-agent124.md")" = 5ab2ee029f1e93bf3dd06244d5e92bd2256be850
+          test "$(git hash-object "frozen/$p/im-results/n26-shifted-agent124-t10.tsv")" = 86af46ecb65e7dca94efd39cc03970b25a3d9101
+          test "$(git hash-object "frozen/$p/im-results/n26-shifted-agent124-t11.tsv")" = 6a52fbd9610281e512c3e4a55f46195bcd4aef97
+          test "$(git hash-object "frozen/$p/sims/parking_adaptive_agent124.cpp")" = d62dfc7337462adebb013307b5ea7d23936d38d6
+          test "$(git hash-object "frozen/$p/sims/parking_oracle_agent124.cpp")" = b54472ba6305f8d2cf676c4195b48bdb6cc69d8a
+          test "$(git hash-object "frozen/$p/sims/verify_n26_shifted_agent124.py")" = c0e5a759848dad502401e24bc2bb8cba60e7c3f3
+          python3 "$p/sims/check_n26_agent80.py" --archives "frozen/$p/im-results"
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean compilation and kernel replay
+        run: |
+          cd problems/metered-permutation-invariance/im-results
+          lean --version
+          lean -DwarningAsError=true -o N26Audit80.olean N26Audit80.lean | tee "$RUNNER_TEMP/agent80-n26-axioms.log"
+          LEAN_PATH="$PWD" leanchecker N26Audit80
+          python3 - "$RUNNER_TEMP/agent80-n26-axioms.log" <<'PY'
+          import sys,re
+          s=open(sys.argv[1]).read()
+          rows=re.findall(r"depends on axioms: \[(.*?)\]",s)
+          assert len(rows)==21,rows
+          allowed={"propext","Classical.choice","Quot.sound"}
+          assert all(set(map(str.strip,r.split(",")))<=allowed for r in rows),rows
+          print("PASS 21 exact declarations, allowed axioms only, leanchecker")
+          PY
