@@ -1,23 +1,26 @@
-name: Agent 1 higher-gap exact replay
+name: Agent 1 scalar C3 exact replay
 on:
   push:
-    branches: [ci/agent1]
+    branches:
+      - ci/agent1
 jobs:
   replay:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Exact cover censuses
+      - name: Independent finite cover censuses
         run: |
           python3 problems/q-polynomial-equitable-partitions/sims/four_gap_covers1.py
           python3 problems/q-polynomial-equitable-partitions/sims/three_z_covers1.py
-      - name: Install Lean
+          python3 problems/q-polynomial-equitable-partitions/sims/three_z_low_covers1.py
+          python3 problems/q-polynomial-equitable-partitions/sims/two_z_low_covers1.py
+      - name: Install Lean 4.36.0-rc2
         run: |
-          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Strict arithmetic certificates
         run: |
           elan toolchain install leanprover/lean4:v4.36.0-rc2
-          elan run leanprover/lean4:v4.36.0-rc2 lean --trust=0 -DwarningAsError=true --error=hasSorry problems/q-polynomial-equitable-partitions/sims/FourGap1.lean
-          elan run leanprover/lean4:v4.36.0-rc2 lean --trust=0 -DwarningAsError=true --error=hasSorry problems/q-polynomial-equitable-partitions/sims/ThreeZHighGap1.lean
+          for f in FourGap1 ThreeZHighGap1 ThreeZLowGap1 TwoZLowGap1 DoubleY1; do
+            elan run leanprover/lean4:v4.36.0-rc2 lean --trust=0 -DwarningAsError=true --error=hasSorry problems/q-polynomial-equitable-partitions/sims/$f.lean
+          done
