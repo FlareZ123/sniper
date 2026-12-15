@@ -100,6 +100,8 @@ def exact_minimum(a, d, k):
             values += c * (((residue*n) % den) >= den-n)
         factors.append((scope, moduli, values))
 
+    table_entries = sum(f[2].size for f in factors)
+    max_table_entries = max(f[2].size for f in factors)
     records, constant = [], 0
     remaining = set(range(len(q)))
     trace = []
@@ -167,7 +169,7 @@ def exact_minimum(a, d, k):
             for i, qi in enumerate(q)) % period
     assert delta_profile(base, by_den, h) == minimum
     assert cardinal(a, d, k, h+1) - cardinal(a, d, k, h) == minimum
-    return minimum, h, period, q, trace
+    return minimum, h, period, q, trace, base, constant, table_entries, max_table_entries
 
 
 def brute_minimum(a, d, k):
@@ -178,16 +180,17 @@ def brute_minimum(a, d, k):
 if __name__ == "__main__":
     # Independent exhaustive-period checks validate the elimination code.
     for a, d in ((1, 1), (1, 2), (3, 2), (5, 2)):
-        got, _, period, _, _ = exact_minimum(a, d, 6)
+        got, _, period, _, _, *_ = exact_minimum(a, d, 6)
         assert got == brute_minimum(a, d, 6)
         print("small full-period check", (a, d), "P", period, "min", got)
 
-    minimum, h, period, q, trace = exact_minimum(32, 65, 6)
+    minimum, h, period, q, trace, base, constant, table_entries, max_table_entries = exact_minimum(32, 65, 6)
     assert (minimum, h, period) == (2, 173098702336, 495795305376)
     assert cardinal(32, 65, 6, 144324867649) == 4285885890268
     assert cardinal(32, 65, 6, 144324867650) == 4285885890270
     print("A =", [32 + 65*i for i in range(6)])
-    print("exact global minimum Delta F =", minimum)
+    print("exact global minimum Delta F =", minimum, "base =", base, "eliminated factor minimum =", constant)
+    print("CRT factor tables =", len(profile(32, 65, 6)[2]), "entries =", table_entries, "largest =", max_table_entries)
     print("period =", period, "prime powers =", q)
     print("minimizing h =", h)
     print("F(h), F(h+1) =", cardinal(32, 65, 6, h), cardinal(32, 65, 6, h+1))
