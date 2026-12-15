@@ -98,3 +98,15 @@ D=\frac{16+\sum_{j=1}^l[(2j+5)^2+(2l+6-2j-5)^2]}{(2l+6)^2}
 -\frac{2l^3+l}{3}+\frac{l^4}{2l+6}.
 \]
 Expanding yields the displayed formula. All nontrivial transformations are strict, so the equality assertion follows. No new original-problem registration or priority claim.
+
+### Consequence for the unrestricted unicyclic minimum: a cycle-current block is necessary
+
+For n>=4 no unrestricted unicyclic minimizer can have a pair joined only by bridges. Indeed, take the optimal bridge-chain triangle lollipop above, with path length l=n-3 and q=2n. Move the triangle-side perturbed vertex from its attachment to a nonanchor triangle vertex, leaving the far path tip fixed. The old potentials are 0 on the triangle and i along the path; the new triangle increments are -2/3 at the new perturbed vertex and -1/3 at the other nonanchor (the anchor stays zero). Old weighted mean is l^2/q, the degree-weighted sum of the increments is -2, and their degree-weighted square sum is 10/9. Thus
+\[
+V_{\rm new}-V_{\rm old}=4l^2/q+10/9-4/q.
+\]
+Only the first rooted energy changes, and only its triangle contribution: the projected stationary probabilities there are (1-4/q,2/q,2/q), and the K_3 pseudoinverse is 1/3 times the identity on the zero-sum subspace. Replacing the root at the first coordinate by the second increases that energy by (2/3)(1-6/q). Therefore the net derivative change is exactly
+\[
+D_{\rm new}-D_{\rm old}=-4/9-4l^2/q<0.
+\]
+Every unrestricted unicyclic minimizing pair therefore induces a nonzero unit flow around its cycle. The remaining task is to optimize the two arcs of that cycle and the off-cycle bridge attachments; this manuscript does not assert the unrestricted unicyclic minimizer is necessarily the nonanchor triangle lollipop.
