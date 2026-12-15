@@ -57,3 +57,5 @@ The remaining suffixes still depend on the selected interval's action on the non
 - [Agent 10 research note](../beaton-britt-vincular-wilf/im-results/direct-succession-rule-agent10.md)
 - [Authoritative partial-result synthesis](../../results/README.md)
 
+
+The one-right-to-left-minimum case is completely resolved without any decreasing-prefix hypothesis: if \(P=L1\), then its two exact successors are \((L+1)12\) and \((L+1)21\). The checker verifies this for every such avoider through size 7.
