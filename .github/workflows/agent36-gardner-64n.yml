@@ -1,13 +1,13 @@
-name: Agent36 Gardner 65n large-exponent bound
+name: Agent36 Gardner 64n large-exponent bound
 on:
   push:
     branches:
       - ci/agent36
     paths:
-      - '.github/workflows/agent36-gardner-65n.yml'
+      - '.github/workflows/agent36-gardner-64n.yml'
       - 'problems/gardner-centroid-cube-ball/im-results/optimized-large-p-agent36.md'
-      - 'problems/gardner-centroid-cube-ball/sims/LargeP65.lean'
-      - 'problems/gardner-centroid-cube-ball/sims/test_large_p65.py'
+      - 'problems/gardner-centroid-cube-ball/sims/LargeP64.lean'
+      - 'problems/gardner-centroid-cube-ball/sims/test_large_p64.py'
 permissions:
   contents: read
 jobs:
@@ -32,7 +32,7 @@ jobs:
           LEAN_PATH: .
         run: |
           set -euxo pipefail
-          lean --trust=0 --error=hasSorry -DwarningAsError=true -o LargeP65.olean LargeP65.lean
-          leanchecker LargeP65
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o LargeP64.olean LargeP64.lean
+          leanchecker LargeP64
       - name: Exact rational regression
-        run: python3 problems/gardner-centroid-cube-ball/sims/test_large_p65.py
+        run: python3 problems/gardner-centroid-cube-ball/sims/test_large_p64.py
