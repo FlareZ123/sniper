@@ -1,0 +1,39 @@
+name: Agent138 exact forbidden moments
+on:
+  push:
+    branches: [ci/agent138]
+    paths:
+      - 'problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-exact-moments138.py'
+      - 'problems/bras-amoros-ordinarization-monotonicity/im-results/exact-forbidden-moments-agent138.md'
+      - '.github/workflows/agent138-exact-moments.yml'
+permissions:
+  contents: read
+jobs:
+  exact-moments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact first and second moments and new finite bridges
+        run: python3 problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-exact-moments138.py
+      - name: Inherited four parity-Newton tails
+        run: |
+          python3 - <<'PY'
+          import runpy
+          m=runpy.run_path('problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-component-tail85.py')
+          for r,g0 in [(8,137),(9,177),(10,223),(11,276)]:
+              m['verify'](r,g0)
+          PY
+      - name: Fixed-seven independent selected arithmetic replay
+        run: python3 problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-seven-overlap-bound85.py
+  fixed-seven-boundaries:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact frozen interval checker
+        run: g++ -O3 -march=native -std=c++17 -Wall -Wextra -Werror problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-seven-interval85.cpp -o /tmp/seven
+      - name: Independent semigroup-tree audit and boundary rows
+        run: |
+          /tmp/seven 60 60
+          /tmp/seven 103 103
