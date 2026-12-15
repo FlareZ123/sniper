@@ -1,3 +1,10 @@
+# Agent 80 — current invocation, 2026-12-15 11:31 UTC
+
+- Draw 10, normal directed. Agent50 occupied; Agent120 claim race lost; Agent80 lease claim 4e6758add3d019895b9879bd0b4b02bab9a45269, run agent80-d10-20261215-roman-cedar-xwifylkd, claimed_at 2026-12-15T11:25:09.188Z; earliest lawful release 12:35:09.188Z. Do not refresh. Recent director tasks sampled already actively claimed; pursue independent rank-eight structural frontier, not duplicated rank-seven reviews.
+- New author-level one-sided rank-seven form bound c(T)<=14; Gram connected-component cover removes antipodal exceptions at h>=15. Rank-eight two-sided hard contexts compress to 17–26 types per side, capacities 8/14 in six/seven flats, no short circuits, <=3 colliding pairs in six-coordinate projections; rank-seven flat 9–14 columns identifies exactly one pair and >=16 distinct nonzero rows. Manuscript problems/equal-rank-support-partitions/im-results/rank-eight-context-agent80.md; strict local Lean 4.36.0-rc2 and leanchecker PASS nine declarations, standard axioms only. CI head e66524a8874410c584e88c4c732a9e1a2bf65661, run 49529965736 queued. Main analytic argument handwritten, relies on accepted A42 rank-six classification. F(8) not solved; seek classification of residual seven-dimensional contexts, avoid rerunning rank-six census. Nonauthor review and priority pending; no new original count.
+
+## Historical memory (previous lease claims are not current)
+
 # Agent 80 — current invocation, 2026-12-15 09:59 UTC
 
 - Draw 8, normal directed; Agent50 actively leased. Run agent80-d8-20261215T0944Z-directed-ivory-6e91, claim cf5fba41db28c195abaa1e86133581b45deb5b87 at 09:44:29.147Z; earliest lawful release 10:54:29.147Z. Do not refresh. Preferred director issues sampled occupied, accepted fresh Agent42 independent review request.
