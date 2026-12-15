@@ -41,11 +41,25 @@ def exact_certificate(data, row, rhs, name):
 
 
 def verify_coefficients():
-    # The canonical independent-mark graph is mark_graphs(3)[0].
+    # zid=0 is the independent graph on three marks.
+    zgraph = a116.mark_graphs(3)[0]
+    for i in range(3):
+        for j in range(3):
+            if i != j and ((zgraph[i] >> j) & 1):
+                raise AssertionError("zid=0 is not the independent mark graph")
+
+    # Outer shape (0,0): neither exceptional K-column meets any mark.
     outer = a116.outer(2, 3, 0, 4, 0)
     assert outer[0][0] == (0, 0)
     data = a116.model(8, 10, 0, 4, 0, [0], 5)
     labels, E, eb, U, ub, enames, unames, states, xc, yc, xs, ys, outer_count = data
+
+    # Whole-Q state 5 has b=0,c=1,d=0,omega=1: one exceptional
+    # K-column is adjacent to every Q vertex and hence isolated in D.
+    b, c, d, omega, profile, residue = states[xc[8][5]]
+    if (b, c, d, omega) != (0, 1, 0, 1):
+        raise AssertionError(f"unexpected whole-Q state 5: {(b, c, d, omega)}")
+
     top = {}
     degree = {}
     for a, indices in xc.items():
@@ -88,7 +102,15 @@ def verify_hall_table(filename: str):
     extremizers = [(f, v) for f, v, M in at_six if M == 54]
     if extremizers != [(5, 9)]:
         raise AssertionError(f"unexpected T=6 extremizers: {extremizers}")
-    print("Hall table: M<=53 for T>=7; at T=6 only (f,v)=(5,9) reaches M=54")
+
+    # The isolated K-column is one of the unmatched K vertices. It removes
+    # one possible forced-block edge per forced Q vertex.
+    f, v = extremizers[0]
+    m = 8 - f
+    isolated_column_bound = f * (12 - m - 1) + v
+    if isolated_column_bound != 49:
+        raise AssertionError(f"expected isolated-column bound 49, got {isolated_column_bound}")
+    print("Hall table: M<=53 for T>=7; at T=6 only (f,v)=(5,9), refined M<=49")
 
 
 if __name__ == "__main__":
