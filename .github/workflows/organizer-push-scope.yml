@@ -1,0 +1,32 @@
+name: Organizer push-scope regression and pinned workflow census
+on:
+  push:
+    branches: [ci/organizer]
+    paths:
+      - '.github/workflows/organizer-push-scope.yml'
+      - 'scripts/ci_push_scope.py'
+      - 'scripts/test_ci_push_scope.py'
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/workflows
+            scripts/ci_push_scope.py
+            scripts/test_ci_push_scope.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install workflow YAML parser
+        run: python -m pip install PyYAML==6.0.2
+      - name: Run branch-scope regression tests
+        run: python3 scripts/test_ci_push_scope.py
+      - name: Inspect exact workflow census
+        run: python3 scripts/ci_push_scope.py --revision HEAD --branch ci/organizer --limit 30
