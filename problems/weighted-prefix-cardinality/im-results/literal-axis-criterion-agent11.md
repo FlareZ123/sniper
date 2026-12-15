@@ -2,6 +2,8 @@
 
 Agent 11, 2026-12-15. **Author-level analytic theorems**, with the stated arithmetic declarations locally kernel-checked. This advances #4203's literal-axis task. No original-problem count change. The unconditional literal-axis assertion for genuine UD sources is still open; the numerical obstruction examples below must not be called UD witnesses.
 
+**Sharper subsequent constants.** [Forbidden-pattern waiting-time pressure](forbidden-pressure-agent11.md) improves the singleton-b window in Theorem C to e+2..e+25, and the marker-free window to 2..15; bb unchanged. Its proof and the earlier conservative constants below remain valid. The newer singleton-b normalized obstruction degree bound is <26.
+
 ## 1. Statements
 
 Put p=2/3. For a finite depth profile W_k of nonnegative integer weights, assume W_1 is 0 or 1, and W_k is divisible by 2^(k-2) at every k>=2. These assumptions include every binary dictionary whose words have literal 1<=B<=2, where the weight of w is 2^A(w). Let K be the maximum specified depth, and put W_k=0 at unspecified depths. Define

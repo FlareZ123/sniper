@@ -96,3 +96,41 @@ Local Python 3 execution:
     FINAL limit 65536 tested 371479 excluded 1610257640 blocks 1849415 max 1188 4722 fast 739943 slow 19287 hits []
 
 The 371,479 singleton root checks and 1,610,257,640 block exclusions cover every pair in the finite region. No hits. The largest singleton displacement M was 4722. Combined with Section 2 this proves the theorem, with the usual computer-assisted proof obligations (independent review and formal verification pending). The earlier erroneous long-block deletion was discarded before publication; only the disjoint equation (1) is used here. No new original-problem count.
+
+
+## 4. Strengthening to \(M>5m\)
+
+The above method proves the stronger uniform degree-two theorem \(M>5m\). For \(M\ge131072\), \(m\ge M/5\), write \(x=M/m\in[1,5]\), \(L=\log M>11.75\). Since \(B>mM/2\), \(m\ge26215\), and \(\pi(P)/m\le(x+1+1/m)/(L-1.1)\), (2) would imply
+\[
+\frac{t}{m}\log B>
+\log m+L-\log2-\frac{(x+1+1/m)(2L-\log(2x))}{L-1.1}.
+\]
+The numerator of the last fraction, with \(1/m\) replaced by \(0.001\), is increasing in \(x\in[1,5]\), since its derivative \(2L-\log(2x)-1-(1.001)/x\) is positive. Using \(\log2<0.7\) and \(\log10>2.3\) yields the lower bound
+\[
+\log m+L-0.7-\frac{6.001(2L-2.3)}{L-1.1}>\log m-0.9.
+\]
+The expression after \(\log m\) is increasing for \(L\ge11.75\) and exceeds \(-0.9\) at the left endpoint (exact rational comparison). But as before \(\log((m+1)!)/m<\log m-0.99\), a contradiction. Thus \(M<131072\).
+
+For the refined finite sieve, when \(m\ge6\) and \(M\le5m\), high factors are less than \(10m^2+6m+1<(m+2)^3\), so the at-most-four-term deletion and all other block and root tests remain valid. The updated [multi-ratio code](../sims/degree2_deletion5_14.py) only enlarges the cutoff and ratio in the previous exact code; it retains all integer certificates and the same lower bounds. Its actual run:
+
+    python degree2_deletion5_14.py
+    FINAL limit 131072 tested 1809529 excluded 6870164358 blocks 6615663 max 2365 11797 fast 3614860 slow 26321 hits []
+
+All 6,871,973,887 pairs are accounted for. Thus every magnitude coincidence with positive orientation at degree gap two requires \(M>5m\), even without the sign or anchor requirement. This supersedes the earlier factor four, without changing its historical certificate. Independent review pending.
+
+
+## 5. Strengthening to \(M>6m\)
+
+For \(M\ge2^{20}\), \(m\ge M/6\), use the same increasing-numerator estimate with \(x=M/m\in[1,6]\), \(L=\log M>13.8\), \(\log12>2.48\). The lower bound is
+\[
+\frac{t}{m}\log B>
+\log m+L-0.7-\frac{7.001(2L-2.48)}{L-1.1}>\log m-0.8.
+\]
+The expression after \(\log m\) is increasing for \(L\ge13.8\) and exceeds \(-0.8\) at the left endpoint by rational arithmetic. The factorial upper bound remains \(<\log m-0.99\), so \(M<2^{20}\). The refined deletion is valid for \(m\ge8,M\le6m\), since each high factor is \(<12m^2+7m+1<(m+2)^3\).
+
+The [multi-ratio implementation](../sims/degree2_deletion_multi14.py) retains the same block bounds and certified root signs. It uses exact prime prefix counts, grows the power-sum tables only to the largest actually needed index, and bounds large factorial logs by \((n+1)\log(n+1)-n\), rounding the log argument **upward** to the mantissa table and using the upper log bound. This is an upper bound by the integral of increasing \(\log\); it is only a memory optimization and never changes the exclusion criterion.
+
+    python degree2_deletion_multi14.py 6
+    FINAL ratio 6 limit 1048576 tested 6452275 excluded 458123567393 blocks 33066089 max 3903 23325 fast 12897236 slow 35438 hits []
+
+The total 458,130,019,668 pairs are all exhausted; no hits. Consequently \(M>6m\) for every degree-gap-two magnitude equality in the positive orientation, strictly strengthening factor five. Review pending.

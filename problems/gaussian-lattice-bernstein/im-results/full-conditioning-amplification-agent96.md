@@ -14,9 +14,9 @@ on X of polynomials of total degree at most d is onto. Then every
 complex value vector v on X has an exact interpolant F with
 
 \[
- \deg F\le C_1 d\log^2(q+2),\qquad
+ \deg F\le C_1 d\log(q+2),\qquad
  \|F\|_{\mathrm{coeff},1}
- \le \exp\left(C_1[d\log(2CZ_0)+\log(q+2)+1]\log^2(q+2)\right)
+ \le \exp\left(C_1[d\log(2CZ_0)+\log(q+2)+1]\log(q+2)\right)
        \|v\|_\infty.                                      \tag{1}
 \]
 
@@ -67,34 +67,46 @@ degree <=d with these exact values and coefficient l1 norm
 
 ### 1.2 Exact correction and localization to the bad set
 
-Take k=ceil(log(100m)/log(5/3)), a positive integer of order
-log(m+2). Put g_i=f_i^k. Its value at i is one; at every other
-node of S it has modulus <=1/(100m). The square value matrix
-H=(g_i(x_j))_{j,i in G} satisfies ||H-I||_{infty->infty}<=1/100.
-Therefore H is invertible, ||H^(-1)||_{infty->infty}<=100/99.
+A constant power suffices, because the projection controls the
+row sums of squared entries as well as individual coordinates.
+For any row j (including j in B), symmetry and idempotence give
+
+\[
+ \sum_{i\in G,\ i\ne j}|(w_i)_j|^2
+ \le (4/3)^2 \sum_{i\ne j}|P_{ji}|^2
+ =(16/9)P_{jj}(1-P_{jj})\le4/9.
+\]
+
+Every summand has modulus squared <=1/3 by Section 1.1.
+Take the fixed power k=4 and put g_i=f_i^4. Its value at i
+is one, and for every row j the sum of absolute values over
+all other columns i in G is <=4/27. The square value matrix
+H=(g_i(x_j))_{j,i in G} therefore satisfies
+||H-I||_{infty->infty}<=4/27. It is invertible with
+||H^(-1)||_{infty->infty}<=27/23.
 For arbitrary complex data v_G, set
 
 \[
  L_G(v_G)=\sum_{i\in G}(H^{-1}v_G)_i g_i .
 \]
 
-This has degree <=kd, matches v_G exactly on G, and has modulus
-<=||v_G||_infty/99 on every point of B. Its coefficient norm is
+This has degree <=4d, matches v_G exactly on G, and has modulus
+<= (4/23)||v_G||_infty on every point of B. Its coefficient norm is
 at most A_m ||v_G||_infty, where
-A_m=2m(2 sqrt(m) exp(s))^k>=1. These estimates follow by the
-submultiplicativity of the coefficient l1 norm and the off-diagonal
-value bound, not by a claim of polynomial smallness everywhere
+A_m=2m(2 sqrt(m) exp(s))^4>=1. These estimates follow by the
+submultiplicativity of the coefficient l1 norm and the row-sum
+bound, not by a claim of polynomial smallness everywhere
 in the real box.
 
 Define W=1-L_G(1). Then W is *exactly* zero on G, and
-|W-1|<=1/99 on B. In particular W is nonzero on B.
+|W-1|<=4/23 on B. In particular W is nonzero on B.
 If B is empty we are done. Otherwise prescribe on B
 
 \[
   v'_j={v_j-L_G(v_G)(x_j)\over W(x_j)} .
 \]
 
-Its sup norm is at most (100/98)||v||_infty<2||v||_infty.
+Its sup norm is at most (27/19)||v||_infty<2||v||_infty.
 Recursively interpolate v' on B by a polynomial F_B. The final
 polynomial is
 
@@ -112,7 +124,7 @@ can be handled by its constant polynomial.
 
 At each nontrivial stage the remaining cardinality decreases by
 at least a factor 16. Thus there are O(log(q+2)) stages. Degrees
-add at most kd at a stage of (2). For coefficient bounds, if
+add at most 4d at a stage of (2). For coefficient bounds, if
 ||F_B||_coeff,1<=C_B||v'||_infty with C_B>=1, then
 
 \[
@@ -121,7 +133,7 @@ add at most kd at a stage of (2). For coefficient bounds, if
  \le5(1+A_m)C_B\|v\|_\infty .
 \]
 
-Now log(5(1+A_m))<=C[d log(2CZ0)+log(q+2)+1]log(q+2)
+Now log(5(1+A_m))<=C[d log(2CZ0)+log(q+2)+1]
 uniformly over the stages. Summing these logarithms and the
 degrees proves (1). All steps are exact, including the final
 interpolation; singular vectors are used only for existence of
@@ -301,10 +313,10 @@ Apply (1) with C=128 and Z0=kappa'h. Since
 log(m+2), log(2CZ0)=O(ell),
 
 \[
- B_{\rm pol}+D\le C(d+1)\ell^3=o(r^2).
+ B_{\rm pol}+D\le C(d+1)\ell^2=o(r^2).
 \]
 
-The inequality b>a/2+3 suffices. This gives
+The inequality b>a/2+2 suffices. This gives
 I_{r,c'}(A_P)<=C_c |A_P| r exp(-r²/2). Unlike the earlier
 determinant cutoff, no mass-proportional bad-rank contribution
 appears. This step does not need the recent independent
@@ -333,12 +345,12 @@ has surjective evaluation at
 Indeed m>=H=L², so sqrt Z=O(r²)<=C sqrt m ell^b;
 the cubic term is smaller for large r, and b>=a/2.
 Apply (1) to obtain full interpolation with
-D_j+B_j<=C sqrt m ell^(b+3). The analytic dual cost therefore
-has K_j<=C sqrt m ell^(b+3) and
+D_j+B_j<=C sqrt m ell^(b+2). The analytic dual cost therefore
+has K_j<=C sqrt m ell^(b+2) and
 
 \[
- T_j\le C[\sqrt m\,\ell^{b+3}
-               +m\ell^{2b+6}t/r^2].
+ T_j\le C[\sqrt m\,\ell^{b+2}
+               +m\ell^{2b+4}t/r^2].
 \]
 
 This estimate is valid at the contracted scale even though
@@ -349,8 +361,8 @@ its density ratio need not be small. The unrestricted cap
  \begin{split}
  I_{r_j,c'}(S'_j)
  &\le C_c N_j\left[r_j^2/m+
-            {\ell^{b+3}\over\sqrt m}
-               +{\ell^{2b+6}t\over r^2}\right]\\
+            {\ell^{b+2}\over\sqrt m}
+               +{\ell^{2b+4}t\over r^2}\right]\\
  &\quad + C_c N_j[r_j e^{-c_0r_j^2}
                           +e^{-c_1(c)\sqrt{r_j}}]\\
  &\le C_c N_j r^{-2}\ell^{2b+8}.

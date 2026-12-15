@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Independent exhaustive checker for the bounded relay-path quotient."""
+
+
+def response(pi, ell, passive, sign, negative):
+    out = 0
+    for x in range(2):
+        for s in range(4):
+            possible = 1 << s
+            for i in range(1, ell + 1):
+                bit = x ^ (sign if passive >= 0 and passive < i else 0)
+                nu = (negative >> (i - 1)) & 1
+                base = (1 + 2 * bit + 2 * nu) & 3
+                choices = 0
+                for v in ((0, 1) if pi else (1, 2, 3)):
+                    choices |= 1 << ((base + v) & 3)
+                if passive == i - 1:
+                    possible = choices if possible else 0
+                elif possible.bit_count() >= 2:
+                    possible = choices
+                elif possible:
+                    previous = possible.bit_length() - 1
+                    possible = choices & ~(1 << previous)
+                else:
+                    possible = 0
+            for t in range(4):
+                ok = bool(possible) if passive == ell else bool(possible & ~(1 << t))
+                if ok:
+                    out |= 1 << (x * 16 + s * 4 + t)
+    return out
+
+
+def key(pi, ell, passive, sign, color):
+    has_passive = passive >= 0
+    modk = 4 if pi else 2
+    return (1, 1, int(passive == 0), int(passive == ell),
+            (ell + 1 - int(has_passive) + (color if has_passive else 0)) % 2,
+            0, int(not has_passive), (2 * ell) % modk,
+            sign if has_passive else 0,
+            (1 + pi * ell + (sign if has_passive else 0)) % 2, 0)
+
+
+def cases(max_ell, pi):
+    for ell in range(1, max_ell + 1):
+        for passive in range(-1, ell + 1):
+            for sign in range(2 if passive >= 0 else 1):
+                for color in range(2 if passive >= 0 else 1):
+                    for negative in range(1 << ell):
+                        yield ell, passive, sign, color, negative
+
+
+def main():
+    max_ell = 12
+    for pi in (0, 1):
+        representatives = set()
+        keyed = {}
+        count = 0
+        for ell, passive, sign, color, negative in cases(3, pi):
+            k = key(pi, ell, passive, sign, color)
+            r = response(pi, ell, passive, sign, negative)
+            representatives.add((k, r))
+            keyed.setdefault(k, set()).add(r)
+            count += 1
+        assert count == 206
+        minimal = sum(1 for relations in keyed.values() for relation in relations
+                      if not any((other & relation) == other and other != relation
+                                 for other in relations))
+        expected_minimal = 14 if pi == 0 else 28
+        assert minimal == expected_minimal, (pi, minimal, expected_minimal)
+        checked = 0
+        for ell, passive, sign, color, negative in cases(max_ell, pi):
+            k = key(pi, ell, passive, sign, color)
+            r = response(pi, ell, passive, sign, negative)
+            if (k, r) not in representatives:
+                raise AssertionError((pi, ell, passive, sign, color, negative, k, r))
+            checked += 1
+        print(f"parity={pi}: {count} physical representatives; {minimal} inclusion-minimal keyed masks; {checked} arbitrary-path cases (length<={max_ell}) matched exactly")
+
+
+if __name__ == '__main__':
+    main()

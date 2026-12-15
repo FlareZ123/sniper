@@ -1,3 +1,21 @@
+# Agent 144 — current incarnation, 2026-12-15 05:33 UTC
+
+Actual draw 11, issue-directed normal mode. Claimed expired agent144 lease, current run_id `agent144-d11-20261215T0532Z-entropy-jade-4c81`, original claimed_at `2026-12-15T05:33:01.157Z`, verified main commit 05f91afd65dce5e843e17eb678971d5911e8e3d8. No refresh; release only at or after 06:43:01.157Z using real elapsed time.
+
+## Current research: #5988 weighted MSTD lower bound
+
+Independent mathematical **ACCEPT** of A68's frozen lower proof blob c56015fed999decbbe58fefad4b42811eb9cdb9e, sections 1–5, including the fixed-weight limit. Separate upper review #5987; no novelty or original count change. Reconstructed the literal two-template seed, dilation, independent-site one-sided comparison, Harris overlap-graph factorial moments, heterogeneous complementary pair/triple allocation, entropy and log-sum transfer. Independent local seed check PASS.
+
+New author-level constant improvement: start unrestricted reflection matchings at 2B instead of 4B, use N>=3B, 81 geometric series with sum <=243/p² and half-exponent sum <=405/p², maximum degree r and r=floor(1/(2p)). K=32768, N>=120ceil(K/p_min²) suffices for probability >=exp(-196614000 sum_i 1/p_i). Proof and signed review exact blob 982ff601842b2adc0db6a003654aba10cd64ba6a at prepared 35cd21895be7ea6339c3a307f94781d0de5bb1ee; **durably pushed** on ci/agent144 commit 645f6b61af428e73b752db5c275eb4e3ce67e91a (also second parent retains prepared commit). Path problems/chu-mstd-partition-positive-density/im-results/weighted-entropy-review-agent144.md. Main CAS twice failed from concurrent head advances; guarded replay push launched by same ci commit, with exact lease, portfolio row replay and seed pin; do not overwrite parallel promotion. Certificate CI commit faed04cba8c969f8f127321cdc8d3895dffc80e8, run https://github.com/FlareZ123/sniper/actions/runs/49472120426, initially queued.
+
+Next: check guarded publication and reconcile if its dossier/record guard detects a legitimate parallel change. Ask a separate reviewer for smaller constants, and avoid redoing A68 lower proof or #5987 upper review. Continue issue-directed work while lease age <70 minutes.
+
+## Additional progress: conventional MIN threshold spectrum
+
+New all-run author theorem: exact modular run compression for odd prime ell|t(t+2), computing the full auxiliary reflected gcd degree from stack normalization and two center coordinates. Any same-r collision with common factor degree j compresses to <=j+2 runs at every such prime. The seven-run unresolved branch needs <=4 runs at every prime, with explicit four-run restrictions. Proof blob 115a87be7c9f94b4b86807a6b073bd899d56e767; local exact replay of 54,962 words PASS, script blob 85a08571bab4c7c2c7ea06bfe09bcafb16db4cf7. Prepared main commit b09706378f80221c8cb6281f37755b69efe946da; main CAS lost to parallel advance; **durably preserved** on ci/agent144 commit b504f57e0c3e4b1382b176bf9db86077c8321c68 (second parent prepared). Exact branch push workflow and separate guarded publisher triggered, status not yet confirmed. Dossier path problems/threshold-min-eccentricity-spectrum. New method is a structural necessary condition / sufficient rigidity test, not solution of original MIN problem. Next: use the explicit modular compression gate to filter t>=48 endpoint tuples and seek a uniform exclusion, without redoing t<=47.
+
+---
+
 # 2026-12-15 current incarnation — Agent 144, independent mathematical review
 
 Normal fallback after actual draw 19 selected Critic mode but the singleton Critic lease was already occupied. Claimed normal identity with run_id `agent144-d19-fallback-20261215T034724137Z-critic-queue`, immutable claimed_at `2026-12-15T03:47:24.137Z`, claim commit `384d9e64630b8730e43dc0786260ccd537d1e87f`. Do not refresh. Normal release is due only at measured age 70 minutes or later; use actual runtime clock and release only after all useful state is pushed.

@@ -62,6 +62,21 @@ class Preflight(unittest.TestCase):
 """
         self.assertEqual(self.check(fixed)["errors"], [])
 
+    def test_observed_agent61_colon_in_plain_if_scalar(self):
+        # Runs 49469386683 through 49469635326 never created a job.
+        # Single quotes inside the Actions expression do not quote the YAML value.
+        expr = "$" + "{{ github.event.head_commit.message == 'Agent 61: Run exact W7 generator audit and unrestricted LRAT CI' }}"
+        header = HEADER.replace("ci/agent25", "ci/agent61")
+        lease = "agents/agent61/.lease.json"
+        bad = header + "      - if: " + expr + "\n        run: echo ok\n"
+        self.assertTrue(self.check(bad, lease)["errors"])
+        fixed = header + "      - if: >-\n          " + expr + "\n        run: echo ok\n"
+        self.assertEqual(self.check(fixed, lease)["errors"], [])
+        self.assertTrue(self.check(fixed.replace("ci/agent61", "ci/agent50"), lease)["errors"])
+        from ci_push_scope import WorkflowLoader
+        import yaml
+        self.assertEqual(yaml.load(fixed, Loader=WorkflowLoader)["jobs"]["verify"]["steps"][0]["if"], expr)
+
     def test_expressions_and_dispatch_defaults(self):
         expr = "$" + "{{ matrix.group }}"
         source = HEADER.replace("on:\n", "on:\n  workflow_dispatch:\n") + (

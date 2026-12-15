@@ -30,6 +30,10 @@ This is an inclusion-minimal generating tuple (the respective private coordinate
 
 This gives a precise reduction of the abelian part of Question 8.2: every non-bipartite minimal abelian Cayley graph has an essential generator whose deletion leaves a cyclic quotient of odd order. The oddness is in its private quotient modulo all the other generators, not merely in the order of the generator in G.
 
+**Lemma 2.2 (character-defect bound).** Suppose G admits a nontrivial homomorphism χ:G→C_2, and let q be the number of generators g_i for which χ(g_i)=0. If the Cayley graph is non-bipartite, then σ(G)≤2q. Indeed, the kernel B=ker χ has exactly |G|/2 vertices. Every vertex of B has at most two neighbors in B for each generator with χ(g_i)=0 and none for the other generators, so Δ(G[B])≤2q. Since G is regular and non-bipartite, α(G)<|G|/2, and B is a valid sensitivity witness.
+
+For a fixed generating tuple, define q_* as the minimum q over nontrivial characters G→C_2. In terms of the binary matrix whose columns are the images of the generators in G/2G, q_* is the Hamming distance from the all-ones vector to the row space, with the zero character excluded. Thus coding-theoretic bounds on this distance give sensitivity upper bounds σ(G)≤2q_* whenever G has even order.
+
 ## 3. Twisted cyclic-bundle propagation
 
 A twisted cyclic bundle of length m ≥ 3 over a finite graph H consists of fibers V_i ≅ V(H), indexed by i in Z/mZ, with the following edges:
@@ -62,11 +66,29 @@ Choose the odd quotient from Theorem 2.1, say G/H_i ≅ C_m with m odd. The Cayl
 
 **Corollary 4.1.** If the kernel Cayley graph on H_i has P_H(k,t) for some k ≥ 1, then the original non-bipartite minimal abelian Cayley graph has the same property P_G(k,t), and hence σ(G) ≤ k.
 
-The corollary is a genuine reduction, not a complete classification. If the kernel is non-bipartite and has a complement-surplus certificate, the certificate lifts unchanged. If the kernel is connected, regular, and bipartite, it cannot have P_H(k,t) with positive t: a bipartition class has size α(H)=|V(H)|/2, so no disjoint set can be larger. Thus Theorem 3.1 does not start in that case. The remaining difficult case is a twisted odd cyclic extension of a bipartite minimal Cayley graph. The split/untwisted case is covered by Cartesian-product results; nontrivial monodromy is the new obstruction.
+The corollary is a genuine reduction, not a complete classification. If the kernel is nontrivial, connected, regular, and bipartite, it cannot have P_H(k,t) with positive t: a bipartition class has size α(H)=|V(H)|/2, so no disjoint set can be larger. However, the sensitivity of a single odd-cycle extension of such a kernel can be settled by a different argument.
+
+**Theorem 4.2 (bipartite-kernel case).** Let H be a finite connected d-regular bipartite graph with d≥1, and let G be a twisted cyclic bundle of odd length m over H. If the monodromy preserves the two bipartition classes of H, then σ(G)=1.
+
+*Proof.* Write the bipartition as L,R. Each matching isomorphism θ_i either preserves or swaps these two classes. Choose B_0=L. For i=0,...,m−2, recursively choose B_{i+1} to be the bipartition class opposite θ_i(B_i). Each B_i is a side of the bipartition, so |B_i|=|V(H)|/2, and no selected cross-edge occurs between layers i and i+1 for i<m−1. To check the seam, let ε_i=0 if θ_i preserves the sides and ε_i=1 if it swaps them. The recursive choice gives side(B_{m−1}) = side(B_0)+(m−1)+Σ_{i<m−1}ε_i mod 2. Applying θ_{m−1} adds ε_{m−1}; since m−1 is even and the monodromy preserves the sides (Σ_i ε_i=0 mod 2), the resulting side is exactly side(B_0). Thus θ_{m−1}(B_{m−1})=B_0. Thus the wraparound matching is the only selected cross-edge set, and it is a perfect matching between B_{m−1} and B_0. The union B of all B_i therefore has |B|=|V(G)|/2 and Δ(G[B])=1.
+
+The graph G is regular of degree deg(H)+2. It is non-bipartite: a bipartition of G would restrict on each connected fiber to one of L,R, and every cross matching would have to send the chosen side to its opposite; after an odd number of layers this would force the monodromy to swap the sides, contrary to hypothesis. In any d'-regular graph, α(G)≤|V(G)|/2. If an independent set I has exactly half the vertices, all d'|I| incident edges run from I to its complement, whose total degree is also d'|V(G)|/2; hence the complement has no internal edges and is independent. Equality therefore forces bipartiteness. Hence |B|>|α(G)| and σ(G)≤1. Non-bipartiteness forces σ(G)≥1, so σ(G)=1. □
+
+Consequently, if a minimal abelian Cayley graph has an odd private quotient whose kernel Cayley graph is nontrivial, connected, regular, and bipartite, then its sensitivity is exactly one, including when the extension has nontrivial monodromy. The monodromy must preserve the fiber bipartition, since a swapping monodromy would extend a bipartition around the odd cycle and make the full Cayley graph bipartite. If the kernel is trivial, the graph is an odd cycle and again has sensitivity one. The remaining case is more nested: every usable odd-private-quotient kernel remains non-bipartite. Theorem 3.1 propagates a complement-surplus certificate through such a kernel, but σ(H)≤k alone does not supply the all-independent-sets property P_H(k,t) needed to start that propagation. Establishing a suitable stronger invariant, or finding a sensitive family in this residual case, remains open.
+
+A concrete residual test case is
+\[
+G=C_2^4\times C_3^6,
+\]
+with six generators \(g_i=(v_i,e_i)\), where \(e_i\) is the i-th standard basis vector of \(C_3^6\) and
+\[
+(v_1,\ldots,v_6)=(e_1,e_2,e_1+e_2,e_3,e_4,e_3+e_4)\in (C_2^2)^2.
+\]
+The tuple is minimal because each generator has a private \(C_3\)-coordinate, and it generates because the six \(C_3\)-coordinates are independent while the \(v_i\) span \(C_2^4\). Every deletion quotient is exactly \(C_3\): deleting \(g_i\) removes its private \(C_3\)-coordinate but the remaining five \(v_j\) still span \(C_2^4\). Every deletion kernel remains non-bipartite, since the untouched triple among \((v_1,v_2,v_3)\) and \((v_4,v_5,v_6)\) has an odd zero-sum relation, preventing a character taking value one on all remaining generators. The full graph is therefore a non-bipartite minimal abelian Cayley graph of order 11,664 and degree 12 for which every one-step odd-quotient kernel is still non-bipartite. No sensitivity value is claimed; this is a concrete target for the residual nested-kernel problem.
 
 ## 5. Relation to the literature and status
 
-García-Marco and Knauer, *On sensitivity in bipartite Cayley graphs*, J. Combin. Theory Ser. B 154 (2022), Section 8, Theorem 8.1 and Question 8.2, exhibit Z_3^r examples with sensitivity one and ask for non-bipartite minimal sensitive Cayley families. The present results do not settle Question 8.2. They give (i) an odd-private-quotient criterion for minimal abelian generating tuples and (ii) an automorphism-twisted extension of complement-surplus propagation. The literature search performed for this checkpoint did not locate either statement in this form; this is not a comprehensive novelty review. Independent review and a broader search are pending.
+García-Marco and Knauer, *On sensitivity in bipartite Cayley graphs*, J. Combin. Theory Ser. B 154 (2022), Section 8, Theorem 8.1 and Question 8.2, exhibit Z_3^r examples with sensitivity one and ask for non-bipartite minimal sensitive Cayley families. The present results do not settle Question 8.2. They give (i) an odd-private-quotient criterion for minimal abelian generating tuples and (ii) an automorphism-twisted extension of complement-surplus propagation. The literature search for this checkpoint was limited and does not establish novelty. Independent review and a broader current-literature search are pending; no priority or novelty claim is made.
 
 The strongest current conclusion is structural: the abelian problem can be recursively reduced through odd cyclic quotients, and any kernel already carrying P(k,t) passes that bound to the full group. The bipartite-kernel/nontrivial-monodromy case remains open here.
 

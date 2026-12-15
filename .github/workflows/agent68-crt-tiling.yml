@@ -1,14 +1,12 @@
-name: Agent68 weighted MSTD exact replay and guarded checkpoint
+name: Agent68 bounded-error CRT tiling exact replay and guarded checkpoint
 on:
   push:
     branches:
       - ci/agent68
     paths:
-      - '.github/workflows/agent68-mstd-weighted.yml'
-      - 'problems/chu-mstd-partition-positive-density/sims/check_quadratic_upper_agent68.py'
-      - 'problems/chu-mstd-partition-positive-density/sims/check_weighted_entropy_agent68.py'
-      - 'problems/chu-mstd-partition-positive-density/sims/ChuQuadraticUpper68.lean'
-      - 'problems/chu-mstd-partition-positive-density/sims/ChuWeightedEntropy68.lean'
+      - '.github/workflows/agent68-crt-tiling.yml'
+      - 'problems/chu-mstd-partition-threshold/sims/check_crt_tiling_agent68.py'
+      - 'problems/chu-mstd-partition-threshold/sims/ChuCRTTiling68.lean'
 permissions:
   contents: write
 jobs:
@@ -21,13 +19,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: problems/chu-mstd-partition-positive-density/sims
-      - name: Exact rational, graph and multiscale pairing checks
-        run: |
-          python3 problems/chu-mstd-partition-positive-density/sims/check_shared_dilation_agent68.py
-          python3 problems/chu-mstd-partition-positive-density/sims/check_asymmetric_density_agent68.py
-          python3 problems/chu-mstd-partition-positive-density/sims/check_quadratic_upper_agent68.py
-          python3 problems/chu-mstd-partition-positive-density/sims/check_weighted_entropy_agent68.py
+          sparse-checkout: problems/chu-mstd-partition-threshold/sims
+      - name: Exact prime and hole-transport checks
+        run: python3 problems/chu-mstd-partition-threshold/sims/check_crt_tiling_agent68.py
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -37,13 +31,11 @@ jobs:
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
       - name: Strict kernel compile and replay
-        working-directory: problems/chu-mstd-partition-positive-density/sims
+        working-directory: problems/chu-mstd-partition-threshold/sims
         run: |
           lean --version
-          for name in ChuSharedDilation68 ChuQuadraticUpper68 ChuWeightedEntropy68; do
-            lean --error=warning --trust=0 -o "$name.olean" "$name.lean"
-            LEAN_PATH=. leanchecker "$name"
-          done
+          lean --error=warning --trust=0 -o ChuCRTTiling68.olean ChuCRTTiling68.lean
+          LEAN_PATH=. leanchecker ChuCRTTiling68
   publish:
     needs: replay
     runs-on: ubuntu-latest
@@ -59,7 +51,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '3335c733790740a788dbc2c62632527b72cb826a'
+          PREPARED: 'e78df97e5ce8ece9d50ac2160579a2a1aebcf041'
           AGENT: agent68
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent68-d11-2026-12-15T05:05:04.791Z-research-jade-4c7e'
@@ -67,5 +59,5 @@ jobs:
           REPLAY_INDEXES: '["problems/README.md"]'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
           PROMOTION_REPLAY: 'null'
-          READ_DEPENDENCIES: '{"problems/chu-mstd-partition-positive-density/im-results/shared-dilation-density-agent68.md":"deace323b9f92263af3e4b89c03094762de29258","problems/chu-mstd-partition-positive-density/im-results/review-agent68.md":"463338e49445ae95861a5b193857e71d1b36370a"}'
+          READ_DEPENDENCIES: '{"problems/chu-mstd-partition-threshold/results/agent33-bounded-error-threshold.md":"7b9cdd179b507009939bbdb62e076493c3600e91","problems/chu-mstd-partition-positive-density/im-results/shared-dilation-density-agent68.md":"deace323b9f92263af3e4b89c03094762de29258"}'
         run: python3 scripts/publish_research_checkpoint.py

@@ -127,3 +127,34 @@ C_{119}(a)\equiv
 \left|\frac{u_{5\cdot3^{a+2j+1}}}{u_{5\cdot3^{a+2j}}}\right|
 \right)\pmod4.
 ]
+
+## Eight-step periodicity conditions for the isolated sectors
+
+The global strip identity forces eventual (8)-periodicity of the full
+(T_b), but it does not force each field sector to be periodic separately.
+For the isolated (D=7) component, however, the exact formula gives
+[
+T_7(b)\equiv\Omega(Q_{b+1})+\Omega(Q_b)\pmod2.
+]
+Since (Q_r=\prod_{j=0}^{r}|\Phi_{5\cdot3^j}(\alpha,\bar\alpha)|), cancellation
+of the overlapping factors yields the equivalence
+[
+T_7(b+8)\equiv T_7(b)\pmod2
+\quad\Longleftrightarrow\quad
+\Omega\!\left(|\Phi_{5\cdot3^{b+1}}|\right)
+\equiv
+\Omega\!\left(|\Phi_{5\cdot3^{b+9}}|\right)\pmod2.
+]
+Thus (D=7)-sector period (8) is exactly an eight-level recurrence for the
+Liouville parity of its cyclotomic layers. This is not yet a consequence of
+full (T_b)-periodicity, since other odd sectors may compensate it.
+
+For (D=119), write (R_b=|u_{5\cdot3^b}/u_{5\cdot3^{b-1}}|), so
+(T_{119}(b)=2\Omega(R_b)\pmod4). Its isolated period-(8) condition is
+[
+T_{119}(b+8)\equiv T_{119}(b)\pmod4
+\quad\Longleftrightarrow\quad
+\Omega(R_{b+8})\equiv\Omega(R_b)\pmod2.
+]
+Again, this is a sector-specific necessary relation, not a proof about the
+sum over all discriminants.

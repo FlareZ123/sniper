@@ -1,0 +1,10 @@
+rank 2 connected bases: considered=129 dependent=2 coincident=16 valid=111 fast_bound=0 exact=127 max=6
+  support=6 loss=5 max_equal_sum_pairs=2 count=8
+  support=6 loss=6 max_equal_sum_pairs=3 count=2
+rank 3 connected bases: considered=25797 dependent=268 coincident=4137 valid=21392 fast_bound=0 exact=25529 max=12
+  support=7 loss=9 max_equal_sum_pairs=3 count=274
+  support=8 loss=9 max_equal_sum_pairs=2 count=48
+  support=8 loss=9 max_equal_sum_pairs=3 count=240
+  support=8 loss=12 max_equal_sum_pairs=4 count=6
+rank 4 connected bases: considered=11799669 dependent=88376 coincident=1997035 valid=9714258 fast_bound=0 exact=11711293 max=20
+  support=10 loss=20 max_equal_sum_pairs=5 count=24
