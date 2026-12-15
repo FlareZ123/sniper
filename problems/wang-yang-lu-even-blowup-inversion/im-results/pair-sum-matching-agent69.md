@@ -5,6 +5,19 @@
 
 **Status:** exact necessary condition proved; quotient-SAT encoding committed; full order-16 census pending. This does not resolve the remaining order-16/17 existence problem and does not add a complete-solution count. The structural obstruction itself was already derived in Agent 127's [tight-core extension analysis](tight-core-extension-agent127.md); this contribution independently kernel-checks its local cancellation algebra and integrates the condition into the exact coefficient SAT search.
 
+
+## Dual-code interpretation
+
+Let (M=[Z\ U]) have full column rank eight and let (K=\ker(M^T)=\operatorname{col}(M)^\perp). Choose any generator matrix (G) whose rows form a basis of (K). Then
+[
+e_i+e_j\in\operatorname{col}(M)
+\iff \forall y\in K,\ y_i=y_j
+\iff G_{*i}=G_{*j}.
+]
+Thus the pair-sum graph is exactly the union of cliques on equal columns of (G). The matching condition is equivalent to **every column value of (G) occurring at most twice**. This characterization is basis-independent and provides an independent way to audit any extracted SAT model without reusing the quotient-map/Tseitin implementation.
+
+The deterministic checker `sims/verify_pair_sum_dual113.py` compares direct pair-sum membership with dual-column equality on full-rank (n\times8) matrices for (n=16,17). It is a computational cross-check of the linear-algebra identity, not a replacement for the formal matching lemma or a proof of the order-16/17 classification.
+
 ## Structural statement
 
 Let \(B\) be a symmetric matrix over \(\mathbb F_2\), with rank \(r\). Define a graph on its coordinate indices by declaring \(ij\) an edge when \(e_i+e_j\in\operatorname{col}(B)\). If \(B\) has minimum rank among the allowed backward matrices for the tournament order under study, this graph is a matching.
