@@ -63,11 +63,7 @@ we obtain \\(C_t(k)>(t+m)\\binom{t-2}{k-1}\\) for all sufficiently large \\(t\\)
 
 ## Exact finite certificate
 
-The executable test uses \\(t=50000,m=2500,k=30000,n=52500\\). This finite witness has \\(k/t=0.6\\), so it directly excludes every threshold \\(\\lambda<0.6\\) (not \\(\\lambda=0.6\\)); the asymptotic theorem uses \\(k=\\lfloor\\lambda t\\rfloor+1\\) and excludes every fixed \\(\\lambda<\\varphi^{-1}\\). Thus \\(G_t\\) has 5001 parts of size two and 42498 singleton parts. The exact integer sum has 5002 terms and satisfies
-\\[
-C_t(30000)>52500\\binom{49998}{29999},
-\\]
-which implies strict failure of Wood's conjectured right-hand side. The Python script checks the exact inequality using arbitrary-precision integers and a divisibility-checked term recurrence. It reports bit lengths 48588 for \\(C_t(k)\\) and 48554 for \\(n\\binom{t-2}{k-1}\\); the script itself performs the definitive integer comparison.
+The executable test includes two exact witnesses: \\(t=50000,m=2500,k=30000,n=52500\\), and \\(t=1000000,m=10000,k=615000,n=1010000\\). The latter has \\(k/t=0.615\\), so it directly excludes every threshold \\(\\lambda<0.615\\) (not \\(\\lambda=0.615\\)); the asymptotic theorem uses \\(k=\\lfloor\\lambda t\\rfloor+1\\) and excludes every fixed \\(\\lambda<\\varphi^{-1}\\). Thus \\(G_t\\) has 5001 parts of size two and 42498 singleton parts. The first exact integer sum has 5002 terms and satisfies \\(C_t(30000)>52500\\binom{49998}{29999}\\). The stronger second witness has 20002 terms and satisfies \\(C_t(615000)>1010000\\binom{999998}{614999}\\); its clique count and comparison bound have bit lengths 961514 and 961505. Both inequalities are checked directly with arbitrary-precision integers and a divisibility-checked term recurrence; no floating-point calculation is used.
 
 ## Lean scope
 

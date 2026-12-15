@@ -29,7 +29,7 @@ References: [Shi–Wei arXiv record](https://arxiv.org/abs/2408.12082) · [publi
 
 1. For each fixed \\(0<\\lambda<\\varphi^{-1}\\), a family of complete multipartite \\(K_t\\)-minor-free graphs violates Wood's inequality for all sufficiently large \\(t\\) at \\(k=\\lfloor\\lambda t\\rfloor+1\\). Hence any admissible threshold in Conjecture 20 must satisfy \\(\\lambda\\geq\\varphi^{-1}\\).
 2. The construction is \\(H_{t,m}=K_{\\underbrace{2,\\ldots,2}_{2m+1},\\underbrace{1,\\ldots,1}_{t-2-3m}}\\), with \\(m=\\lfloor\\varepsilon t\\rfloor\\), for a sufficiently small fixed \\(\\varepsilon>0\\). It has \\(t+m\\) vertices and \\(t-m-1\\) parts. Wood's complete-multipartite minor criterion gives Hadwiger number exactly \\(t-1\\).
-3. An exact integer computation certifies a finite counterexample at \\((t,k,n,m)=(50000,30000,52500,2500)\\). The script uses no floating-point arithmetic.
+3. Exact integer computations certify counterexamples at \\((t,k,n,m)=(50000,30000,52500,2500)\\) and \\((1000000,615000,1010000,10000)\\). The latter has \\(k/t=0.615\\), so it excludes every threshold strictly below 0.615. The script uses no floating-point arithmetic.
 4. A Lean 4 core proof checks the polynomial identity underlying the entropy-threshold calculation. It does not formalize Stirling's theorem, the coefficient asymptotics, or the graph-minor criterion.
 
 ## Remaining obligations

@@ -286,3 +286,8 @@ Next: obtain two independent mathematical reviews; check exact floor/ceiling han
 Strict-source correction: Wood 2016, Conjecture 20, states k > lambda*t and n > t-1 (not weak inequalities). The asymptotic construction uses k=floor(lambda*t)+1. The finite witness at k/t=0.6 alone excludes thresholds lambda<0.6, not lambda=0.6. Wood's complete multipartite minor criterion is T=min(floor((n+c)/2)+1,n-n1+2); our construction has T=t.
 
 Further exact optimization: within the matching-deletion family, coefficient upper bound at x=phi gives exponent <=(2-lambda)log(phi). For lambda in [4/(3phi^2),1/phi], epsilon*=(lambda-1/phi)/(4/phi^2-3/phi) makes x=phi the saddlepoint, so this exponent is attained. It is above h(lambda) exactly below phi^{-1}; the transition is sharp for this family at exponential scale, not for all K_t-minor-free graphs.
+
+
+Exact finite obstruction strengthened: in addition to (t,m,k)=(50000,2500,30000), the integer recurrence certifies (t,m,k)=(1000000,10000,615000), with n=1010000. The latter has 20002 summands and C_k(H)>n*binom(t-2,k-1), with bit lengths 961514 versus 961505; it excludes every strict threshold lambda<0.615.
+
+The matching-deletion family has an exact saddlepoint optimization at exponential scale. With phi=(1+sqrt(5))/2 and epsilon*=(lambda-1/phi)/(4/phi^2-3/phi), the choice x=phi is the coefficient saddlepoint for lambda in [4/(3phi^2),1/phi]. Since 1+phi=phi^2 and 1+2phi=phi^3, the optimized exponent is (2-lambda)log(phi). The coefficient upper bound at x=phi proves no larger exponent is possible in this family. Its gap over h(lambda) is positive exactly below phi^{-1}; this does not establish the full conjecture for arbitrary K_t-minor-free graphs.
