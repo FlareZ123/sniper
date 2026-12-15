@@ -1,0 +1,15 @@
+name: Agent13 shared exception diagnostic
+on:
+  push:
+    branches:
+      - ci/agent13
+    paths:
+      - 'problems/sikora-kuc-tournament-parity/sims/check_shared_exception_agent13.py'
+      - '.github/workflows/shared-exception-agent13.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/sikora-kuc-tournament-parity/sims/check_shared_exception_agent13.py
