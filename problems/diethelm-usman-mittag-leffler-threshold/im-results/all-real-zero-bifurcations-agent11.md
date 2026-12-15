@@ -123,3 +123,15 @@ Counting multiplicity, R(a)=2(j+1) also at a=a_j. This gives the stated sharp co
 ## Status and source context
 
 This provides an analytic all-lobe parameter-monotonicity and strict-ordering theorem plus explicit logarithmic threshold and counting asymptotics. It is an independent companion, not part of C8/C10's original counts. Scoped search found earlier numerical observations of conjugate zero-pair collapse (Hilfer et al., Computation of the generalized Mittag-Leffler function, 2006, especially the E_{a,1} illustration), broad zero-distribution results in Popov–Sedletskii and references, and a 2026 paper on simplicity of zeros explicitly treating the first E_{a,2} double zero as numerically unresolved. The exact Popov–Sedletskii monograph and all comparable asymptotic theorems have not been independently checked in full, so external novelty remains HOLD. Regardless of priority, the proof above is self-contained conditional on the cited pole-cut representation and certified threshold bracket. The negative-lobe method uses no unbounded numerical exploration.
+
+## 6. Phase monotonicity and endpoint slopes (additional analytic corollary)
+
+For every j, the two phase roots s_{j,-}(a)<s_{j,+}(a) in the interior of J_j, for a_j<a<2, are simple and satisfy s'=-partial_a q/partial_s q. Section 2 gives partial_a q<0, whereas strict convexity gives negative and positive partial_s q at the left and right root, respectively. Hence s_{j,-} strictly decreases and s_{j,+} strictly increases in a. Uniform convergence g_a(s)->0 on J_j forces the phase roots to approach its left and right endpoints as a->2. Because t=(s+theta)/w has strictly negative a derivative at fixed phase and strictly positive s derivative, the left t-root is strictly decreasing all the way to (2j+1)pi. In particular this proves strict monotonicity of the first real zero in the t variable, not of its magnitude x=t^a.
+
+For fixed j there are also exact endpoint slopes. With delta=2-a, theta=pi/2+(pi/4)delta+O(delta²), w=1+O(delta²), and K(a)=delta+O(delta²), smooth integral domination gives g_a(s)=delta I(2,s+pi/2)+O(delta²) locally at both endpoints. Since the cosine has derivative -1 at the left endpoint and +1 at the right, the root expansions are s_{j,-}=(2j+1/2)pi+delta I(2,(2j+1)pi)+O(delta²), s_{j,+}=(2j+3/2)pi-delta I(2,(2j+2)pi)+O(delta²). Therefore, in the t coordinate,
+
+  t_{j,-}(a)=(2j+1)pi+delta [pi/4+I(2,(2j+1)pi)]+O(delta²),
+  t_{j,+}(a)=(2j+2)pi+delta [pi/4-I(2,(2j+2)pi)]+O(delta²),
+  I(2,T)=integral_0^infty exp(-Tu)/(1+u²)^2 du.
+
+Both coefficients are positive: for the right branch use 0<I(2,T)<1/T<=1/(2pi)<pi/4. This gives an explicit analytic slope for the first t-root in the related 2024 Chaudhary–Diethelm–Hashemishahraki Conjecture 2 endpoint problem, without a numerical approximation. The left t-root decreases throughout, while the right t-root increases just after birth by its positive square-root split and decreases near 2 by this slope, so the latter attains an interior maximum. No claim of uniqueness of that maximum; no additional original count or cleared novelty claim.
