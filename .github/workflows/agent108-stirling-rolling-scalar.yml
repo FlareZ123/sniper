@@ -1,0 +1,30 @@
+name: Agent108 rolling scalar finite Stirling interior
+on:
+  push:
+    branches:
+      - ci/agent108
+    paths:
+      - 'problems/stirling-lucky-polynomials/sims/rolling_scalar108.cpp'
+      - 'problems/stirling-lucky-polynomials/sims/check_rolling108.py'
+      - '.github/workflows/agent108-stirling-rolling-scalar.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y g++ libgmp-dev
+      - name: Exact rolling diagonal replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 problems/stirling-lucky-polynomials/sims/rolling_scalar108.cpp -lgmpxx -lgmp -o /tmp/rolling108
+          /tmp/rolling108 150 rows > /tmp/rolling108.log
+          python3 problems/stirling-lucky-polynomials/sims/check_rolling108.py /tmp/rolling108.log
+          test "$(grep -c '^PASS n .* LC 1 ' /tmp/rolling108.log)" -eq 150
+          test "$(grep '^ROW ' /tmp/rolling108.log | sha256sum | cut -d' ' -f1)" = 3aecf62c48568ff76ac2fd1af753d1f9708b7d199c60acc28bc0a8b75b3bc806
+          grep -Fx 'DIAG cutoff_lc_bad=0 cutoff_tp2_bad=0 strata_lc_bad=0 strata_tp2_bad=2640 first=26,2,2' /tmp/rolling108.log
+          grep '^STRATUM-WITNESS ' /tmp/rolling108.log
+          grep '^PASS n 150 ' /tmp/rolling108.log
