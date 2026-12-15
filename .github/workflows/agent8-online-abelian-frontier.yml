@@ -1,0 +1,44 @@
+name: Agent 8 online abelian blocked-mask formalization and frontier regression
+
+on:
+  push:
+    branches:
+      - ci/agent8
+    paths:
+      - 'problems/online-abelian-thue-game/sims/AbelianBlocked8.lean'
+      - 'problems/online-abelian-thue-game/sims/abelian_minimax_critic.cpp'
+      - 'problems/online-abelian-thue-game/sims/test_critic_frontier_agent8.sh'
+      - 'problems/online-abelian-thue-game/im-results/blocked-mask-lean-agent8.md'
+      - '.github/workflows/agent8-online-abelian-frontier.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/online-abelian-thue-game/sims/AbelianBlocked8.lean
+            problems/online-abelian-thue-game/sims/abelian_minimax_critic.cpp
+            problems/online-abelian-thue-game/sims/test_critic_frontier_agent8.sh
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean proof and exact minimax regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash problems/online-abelian-thue-game/sims/test_critic_frontier_agent8.sh
