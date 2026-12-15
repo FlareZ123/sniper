@@ -1,0 +1,35 @@
+name: Agent 25 guarded skew descent checkpoint publication
+on:
+  push:
+    branches:
+      - ci/agent25
+    paths:
+      - '.github/workflows/agent25-skew-ordinary-guarded-publication.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent25'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 60200918b23ce429de283a7c737fd31bedc91505
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay immutable prepared checkpoint with existing lease and dependency guards
+        env:
+          PREPARED: c174b7550f89f926f98d6eb6c54ca323331948ae
+          AGENT: agent25
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent25-d4-20261215T125232189Z-skew-ordinary'
+          CLAIMED_AT: '2026-12-15T12:52:32.189Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
