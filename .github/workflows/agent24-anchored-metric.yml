@@ -1,0 +1,38 @@
+name: Agent24 anchored ordered-domain metric certificates
+on:
+  push:
+    branches: [ci/agent24]
+    paths:
+      - '.github/workflows/agent24-anchored-metric.yml'
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/AnchoredMetric24.lean'
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/anchored_metric24.py'
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/weighted_canonical24.py'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/metric-dimension-cyclomatic-fpt/sims/AnchoredMetric24.lean
+            /problems/metric-dimension-cyclomatic-fpt/sims/anchored_metric24.py
+            /problems/metric-dimension-cyclomatic-fpt/sims/weighted_canonical24.py
+            /.github/actions/setup-pinned-lean/action.yml
+      - name: Ordered-domain solver versus literal BFS
+        run: python3 problems/metric-dimension-cyclomatic-fpt/sims/anchored_metric24.py 120
+      - name: Weighted canonical optima versus full graph brute force
+        run: python3 problems/metric-dimension-cyclomatic-fpt/sims/weighted_canonical24.py 120
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict scalar proofs
+        run: |
+          cd problems/metric-dimension-cyclomatic-fpt/sims/
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o AnchoredMetric24.olean AnchoredMetric24.lean | tee lean24.log
+          test "$(grep -c 'depends on axioms:' lean24.log)" = 11
+          ! grep -q 'sorryAx' lean24.log
+          LEAN_PATH="$PWD" leanchecker --verbose AnchoredMetric24
