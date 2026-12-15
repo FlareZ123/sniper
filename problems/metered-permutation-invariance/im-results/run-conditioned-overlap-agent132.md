@@ -101,8 +101,22 @@ are exact directed integer inequalities. Store grid ray extrema per tree node; u
 
 Optional interpolation mode uses the root bound itself if it is sufficiently close to a feasible incumbent. With requested tolerance epsilon, a lower bound L is accepted only when L >= (1-epsilon) times an actual-point upper incumbent; an upper bound U only when U <= (1+epsilon) times an actual-point lower incumbent. Thus every accepted bound is directed and differs from the true support extremum by at most epsilon relative. Otherwise evaluate/cache exact ray extrema at 2Q,4Q,8Q (rational rays reduced by gcd), and if necessary fall back to exact tree search. The tolerance controls performance/strength, **not correctness**. All divisions round in the certificate's direction and the acceptance inequalities use exact wide integers. Set PARK_PPM=0 for exact support, or 250 for at most 250 parts per million local support error.
 
-## 4. Status and next gate
+## 4. Exact block witness without extra Cartesian states
 
-The two new sources and shared header are compiled locally. Git blob hashes for the compiled base versions: header 211a4735d450887f9eb8dcc275dfd873cfd8d914; run f4c553f1c0f271277286b9898703d5412c79979e; two-site 790550e4bc185812f4db15dd59399ffc65411184. Independent literal small-board regression is committed with push-triggered CI; do not describe it as passed until the matching run logs are available.
+One-step rate extrema can be weak while the fitted factors are changing. The positive operator instead permits a periodic block certificate. The [snapshot-ratio wrapper](../sims/overlap_block132.cpp) retains a single earlier factor pair at horizon a. Let W_h be the positive product after h fits, d_h the directed step divisors, and alpha_h=CAP^-2 product_{j<h}(d_j/D). We have T^h 1 >= alpha_h W_h for lower, <= for upper.
+
+For b>a take the exact pointwise minimum (or maximum) R of W_b/W_a. At each context and leading-run feature the literal completions are independent, so the extremum of the product ratio is the product of the separate local ratio extrema. Restrict the high factor ratio to its feature class and then fold over all contexts/features. This costs linear factor-board work, not a Cartesian product. In particular no approximate logarithm is involved.
+
+Put k=b-a and C=(alpha_b/alpha_a) R. Iterating the directed fits gives T^k W_a >= C W_a (or <= for upper). By positivity and commutation of T^k with T^r, for every j>=0 and 0<=r<k,
+
+    A_t(t+a+jk+r,n) >= C^j alpha_{a+r} E_t(W_{a+r})
+
+with the reversed inequality for upper. This preserves a distinct finite-prefix anchor for **every residue**, not just the multiples of k. If an intermediate prefix is unavailable, the one-step permanent rate of W_a supplies a weaker but valid residue anchor.
+
+For a lower and upper block witness of possibly different periods k_l,k_u, let p=lcm(k_l,k_u). Their exact multiplicative growth over p is C_l^(p/k_l), C_u^(p/k_u). If the former is at least the latter and the lower bound is strictly greater at each of p consecutive lengths, then the strict inequality holds at every later length, residue by residue. Check the finite gap before that block with the strongest available direct and periodic witnesses. The [rational block gate](../sims/check_overlap_blocks132.py) performs this exact comparison using fractions; its displayed approximate growth is diagnostic only. This extends the cyclic snapshot idea of A63 to product factors with shared boundary features; no new claim of priority for the general periodic Collatz argument.
+
+## 5. Status and next gate
+
+The two new sources and shared header are compiled locally. Git blob hashes for the compiled base versions: header 211a4735d450887f9eb8dcc275dfd873cfd8d914; run f4c553f1c0f271277286b9898703d5412c79979e; two-site 790550e4bc185812f4db15dd59399ffc65411184. Independent literal small-board regression (including the four-coordinate support and snapshot ratio) is committed on the reusable branch [push e09c7f6](https://github.com/FlareZ123/sniper/commit/e09c7f6bcdcf966524b27e8a80462ba96352597a), oracle-gated before n18 counts. Do not describe it as passed until the matching run logs are available.
 
 The target is still the exact separation of n18 meter 10 and 11 counts for every m>=24, using the established short containment below that. Both new factor classes are mathematically stronger than the old one-site product, but a particular fitting run need not yield stronger numerical bounds. The all-length rational gate, not a floating rate or a finite run, decides closure. In particular, lack of separation is inconclusive, not a counterexample.

@@ -1,0 +1,78 @@
+name: Agent132 literal puncture certificates
+on:
+  push:
+    branches: [ci/agent132]
+    paths:
+      - 'problems/davenport-c6-rank4/sims/Puncture*132.lean'
+      - 'problems/davenport-c6-rank4/sims/cert132.py'
+      - '.github/workflows/agent132-puncture.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL --retry 4 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/lean"
+          tar --zstd -xf lean.tar.zst -C "$RUNNER_TEMP/lean"
+          echo "$RUNNER_TEMP/lean/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile exact repository dependency closure and audit axioms
+        working-directory: problems/davenport-c6-rank4/sims
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$PWD"
+          python3 - <<'PY'
+          import pathlib, re, subprocess
+          done = set()
+          required = {
+              'PunctureDual132': ['word_mem','annihilates_poly','check_sound','fourthDifferenceCheck','fourthDifferenceImpossible'],
+              'PunctureSparse132': ['rowAt_holds','sparseCheck_sound'],
+              'PunctureBridge132': ['literal_rows_hold','canonical_endpoint_rows','canonical_endpoint_not_rejected'],
+              'PunctureSample132': ['sample_zero_rejection']
+          }
+          def build(mod):
+              if mod in done:
+                  return
+              path = pathlib.Path(mod.replace('.', '/') + '.lean')
+              if not path.exists():
+                  if mod.split('.')[0] not in {'Std','Init','Lean'}:
+                      raise RuntimeError(f'missing local import {mod}')
+                  return
+              src = path.read_text()
+              for imports in re.findall(r'^\s*import\s+([^\n]+)', src, re.M):
+                  for imp in imports.split('--')[0].split():
+                      build(imp)
+              print(f'Building {mod}', flush=True)
+              proc = subprocess.run(['lean','--trust=0','-o',str(path.with_suffix('.olean')),str(path)],
+                                    text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+              print(proc.stdout, flush=True)
+              proc.check_returncode()
+              for ax in re.findall(r'depends on axioms: \[([^\]]*)\]', proc.stdout, re.S):
+                  assert {x.strip() for x in ax.split(',') if x.strip()} <= {'propext','Quot.sound','Classical.choice'}, (mod,ax)
+              for thm in required.get(mod,[]):
+                  assert re.search(r"'[^']*\." + re.escape(thm) + r"' (?:depends on axioms:|does not depend on any axioms)", proc.stdout), (mod,thm)
+              done.add(mod)
+          build('PunctureSample132')
+          assert set(required) <= done
+          print('PASS: literal Family B endpoint duals and 11 named new axiom audits')
+          PY
+      - name: Generate and verify all endpoint duals on two aligned sample fibers
+        working-directory: problems/davenport-c6-rank4/sims
+        run: |
+          python3 -m pip install numpy
+          python3 cert132.py puncture47-aligned-labels.txt --case 0 --g 0 --output /tmp/duals0.jsonl
+          python3 cert132.py puncture47-aligned-labels.txt --case 13 --g 0 --output /tmp/duals13.jsonl
+          python3 - <<'PY'
+          import json
+          for n in (0,13):
+              d=json.load(open(f'/tmp/duals{n}.jsonl'))
+              assert d['allowed']==[1] and len(d['rejected'])==624
+          print('PASS: 1248 exact independently checked duals')
+          PY

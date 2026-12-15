@@ -40,6 +40,28 @@ Analytic extensions to J14 reduction, pending independent checking:
 * Distinct virtual pair: three B rows force all mass19 on union, overlap8, both virtual positions missing. Concurrent center4; nonconcurrent vertices (2,3,3) or (2,2,4). C_i>=6, c_i>=8. No fourth B row (nonvertex line meets union in <=3 points with <=2 remaining collisions, mass<=5). B=3 contradicts cost>=272 versus at most 241. B<=2 same missing-point scalar system, all noncollapsed clean. Collapsed virtual type counts still A17,c_i8; dirty cases excluded as before, clean cases virtual constant profile with nonconstant coefficients unchanged. Coupled b9/b10 arguments only need coefficients and virtual costs. Nonsplit families and degree9 catalog unchanged. Enlarged heavy test handles b9.
 These are extensions of explicit J14 lemmas, not an independent review of inherited arguments.
 
-## Remaining unrestricted J16 obstruction
+## Conditional aggregate at J16 (additional exact result)
 
-[J16 double-valued terminal](seventeen-204-j16-pair-agent104.md) already excluded. But cost-eight paired-class local pencil domain does NOT reduce via common-affine-branch test: incremental generic census m2 32 joins/30 survivors, m3 3208/1690, m4 293632/14124. Relaxed local configurations, not global counterexamples. Need remaining moments, saturated collision budget (no additional repeated sites), and geometry; don't reuse cost-seven exclusion at eight. e3 aggregate domain also grows. No general J16 exclusion asserted.
+[Commit 484db50](https://github.com/FlareZ123/sniper/commit/484db504fafa925255edb835a93fe643e09a9235): exact enlarged e3 replay, scalar Lean and explicit cost-eight pencil obstruction code. Assume the same local pencil and marking interface as the J14 aggregate note, **not yet proved at J16**.
+
+For e9, the exceptional weight-nine count F<=19 by the same Cauchy bound. E6>=-27F and E6<=-463 force F=18 or19. Unit t-direction count U>=ceil(324F/(F+17))>=167. Remaining mass<=7 gives V<=42, whereas V=S+72-J>=56. Thus all w<=6. Use the stronger inherited A80 modular bound I>=36-e, not merely I>=18: E6>=5I versus E6<=948-187e+272 forces e<=5 (Lean checked). H6<=S/2, e5 E6>=301-3S versus <=285-17S, contradiction. e4 domain unchanged. e0 unchanged subject to local interface.
+
+For e3 the only change is H6<=5+v. Counts (v=0,1,2,3) 10518,8226,5961,3921. Old A145 cuts leave 0,41,392 and after J14 cut at v3,64. Three new integer separators have min column dot 0 and maximum residual RHS -15814,-3163,-3194. Exact local computation uses the 367-profile catalog; vectors and arithmetic replay included in test commit. No solver acceptance. Total 28626 histograms. Scalar Lean checks locally with --trust=0, no sorry or native_decide.
+
+Projective e1 D<=22; point cap5 still. e2 D<=40, S'<=34 in b=3 mass187 rechart. All partner-normal lower bounds in the J14 mass187 lemma are strictly >34, so the rechart exclusion extends. Both sides double-valued and A104 J16 paired terminal closes. Therefore, conditional on the local interface and the cited inherited results, arbitrary-weight J16 is reduced to the cost-eight local pencil obstruction. The weaker S bound at J16 still yields W_B<=54-4e, enough for unit-free incidence w=3..6 once unit-bearing r<=10 excluded. No unrestricted result until remaining local pencil cases are resolved.
+
+## Cost-eight paired pencil obstruction resolved locally
+
+[J16 double-valued terminal](seventeen-204-j16-pair-agent104.md) already excluded. But cost-eight paired-class local pencil domain does NOT reduce via common-affine-branch test: incremental generic census m2 32 joins/30 survivors, m3 3208/1690, m4 293632/14124. Relaxed local configurations, not global counterexamples. Need remaining moments, saturated collision budget (no additional repeated sites), and geometry; don't reuse cost-seven exclusion at eight. The enlarged e3 aggregate domain is now covered by the additional three cuts above.
+
+**Subsequent exact cone classification (local completed runs):**
+
+| Wing size | Cost-eight joined profiles | Survive common branch | Non-cone survivors |
+|---:|---:|---:|---:|
+| 2 | 32 | 30 | 0 |
+| 3 | 3208 | 1690 | 0 |
+| 4 | 293632 | 14124 | 0 |
+
+All surviving paired profiles have constant sorted height/s multisets on each quadratic class. The exact C++ replays are PairedSplitJ16Agent104.cpp and PairedQuadJ16Agent104.cpp. Every pure cone of total punctured collision cost eight has a repeated half-ray, hence eight unordered pairs already. In the complete concurrent pencil, the other wings must also be cones (apply the same paired classification at costs <=8, with earlier certificates for <=6 and the cost-seven exclusion). As in A56's nine-complete section 4, every noncentral vertical moment j=1..15 except j=8 vanishes, forcing central weights constant a,b on the two nonzero quadratic classes. Since point weights <=4, actual central mass gives 8(a+b)+c=12, hence c=4. Its six extra unordered pairs contradict the total allowance eight. This upgrades the repeated-branch exclusion without extrapolating the previous cost-seven cutoff. Lean theorem saturated_cone passed locally with --trust=0, standard axioms only. [Strict replay commit c07a3b5](https://github.com/FlareZ123/sniper/commit/c07a3b5334231fad2e99444882f65110692a4c61).
+
+For the complete arbitrary-weight J16 exclusion, the remaining task is to verify transfer of every inherited local pencil/interface lemma at collision eight, including each nonconcurrent and virtual-curve case, and the low-residue coupled arguments above. The numerical paired-wing obstacle itself is now resolved; this is not a claim that the entire J16 theorem has been independently verified. No original count change.

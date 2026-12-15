@@ -1,0 +1,3 @@
+# Agent36 universal odd simple-prime rank lower bound
+
+For arbitrary distinct odd primes r,p,q, E=p^a,F=q^b,a,b>=2, explicit directed lower bound using D_u endpoint deficit, maximize over E,F; see problems/fooling-set-circulant-rank/im-results/odd-simple-prime-rank-bounds-agent36.md, exact blob 72b81b8c7ef349d05e6f233fa51b4b1cbf7f34cb. It gives R_Q(7*3^7*11^3)=11503 beyond dominant criterion. Lean 7867328787fe1627f483b506be120c3c40c0a84e, four strict checks (two axiom-free); push head 2ed2402a0109ab45f64a02d1306f05030ac1b108. General lower bound not all exact; request independent review. No original count.
