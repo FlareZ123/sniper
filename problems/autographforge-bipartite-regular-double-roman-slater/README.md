@@ -15,3 +15,6 @@
 
 ## Companion exact ordinary Roman formula
 [Proof](im-results/roman-bilinear-agent123.md) and [exhaustive C++17 check](sims/roman_bilinear123.cpp): Roman domination is 2 at d=1, 4 and 7 for binary d=2,3, 4d-6 for binary d>=4, and 4d-4 for q>=3,d>=2. The support-span lower bound includes the exact excess codimension penalty; the coordinate construction attains the minimum. The order62 binary graph has ordinary Roman domination 14, with 69,529,992 supports visited locally. Companion, no count change.
+
+## All-field degree-sum companions
+For B(d,q), order n=2p_d and regular degree k=q^(d-1), the sub-total degree-sum bound is ceil(n/k) and Slater is ceil(n/(k+1)). Sub-total is 2 at d=1, 3 at d=2, 4 for binary d>=3, and 3 for q>=3,d>=2. Slater is 1 at d=1, 2 at d=2, 3 at binary d=3, 4 for binary d>=4, and 3 for q>=3,d>=3. Indeed p_d=k+p_(d-1), so 2p_d>2k for d>=2; for q>=3, 2p_d<=3k, and for q=2,d>=3, 3k<2p_d<=4k. For Slater, p_(d-1)>1 exactly when d>=3, and the binary inequality 3(k+1)<2p_d holds exactly for d>=4. Thus for every fixed field, DR is unbounded while both degree-sum quantities stay constant; in nonbinary fields d>=4 already gives DR=4d>4*Slater=12. Companion arithmetic, no count change.
