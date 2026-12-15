@@ -1,0 +1,37 @@
+name: Agent144 cyclic template improvement search
+on:
+  push:
+    branches:
+      - ci/agent144
+    paths:
+      - 'problems/khamseh-safareh-double-star-ramsey/sims/cyclic_lower144.cpp'
+      - '.github/workflows/agent144-cyclic.yml'
+permissions:
+  contents: read
+jobs:
+  cyclic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [31,37,38,39,43,44,45,49,50,51,54,55,56,57,60,61,62,63]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/khamseh-safareh-double-star-ramsey/sims/cyclic_lower144.cpp
+          sparse-checkout-cone-mode: false
+      - run: g++ -std=c++17 -O3 -march=native -Wall -Wextra problems/khamseh-safareh-double-star-ramsey/sims/cyclic_lower144.cpp -o cyclic
+      - name: Known positive control and exact family search
+        run: |
+          ./cyclic 13 1 | tee control.txt
+          grep -q 'RESULT FOUND' control.txt
+          ./cyclic ${{ matrix.n }} | tee result.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cyclic-n${{ matrix.n }}
+          path: |
+            control.txt
+            result.txt
+          retention-days: 30
