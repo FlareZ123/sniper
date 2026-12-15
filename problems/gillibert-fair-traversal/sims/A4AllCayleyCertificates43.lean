@@ -18,6 +18,8 @@ def weightedCount (coeffs : List Nat) (counts : List (List Nat)) (i : Nat) : Nat
 def validCertificate (c : Certificate) : Bool :=
   c.orbitSizes.foldl (· + ·) 0 == 6 * c.q &&
   c.coefficients.length == c.pathCounts.length &&
+  c.coefficients.all (fun n => n > 0) &&
+  c.pathCounts.all (fun xs => xs.length == c.orbitSizes.length && xs.foldl (· + ·) 0 == 11) &&
   c.coefficients.foldl (· + ·) 0 == c.denominator * c.q &&
   c.orbitSizes.all (fun s => s == 6 || s == 12) &&
   (List.range c.orbitSizes.length).all (fun i =>
