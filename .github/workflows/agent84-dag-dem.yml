@@ -1,0 +1,25 @@
+name: Agent84 route DAG and weighted DEM regression
+on:
+  push:
+    branches: [ci/agent84]
+    paths:
+      - 'problems/isometric-path-partition-cyclomatic/sims/route_dag84.py'
+      - 'problems/geodetic-cyclomatic-fpt/sims/dem_fpt84.py'
+      - 'problems/geodetic-cyclomatic-fpt/sims/geodetic_core84.py'
+      - '.github/workflows/agent84-dag-dem.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/isometric-path-partition-cyclomatic/sims/route_dag84.py
+            problems/geodetic-cyclomatic-fpt/sims/dem_fpt84.py
+            problems/geodetic-cyclomatic-fpt/sims/geodetic_core84.py
+          sparse-checkout-cone-mode: false
+      - run: python3 'problems/isometric-path-partition-cyclomatic/sims/route_dag84.py'
+      - run: python3 'problems/geodetic-cyclomatic-fpt/sims/dem_fpt84.py'
