@@ -1,0 +1,34 @@
+name: Agent65 signed characteristic-height exact mode
+on:
+  push:
+    branches: [ci/agent65]
+    paths:
+      - 'problems/bohemian-height-asymptotic/sims/CPDBMode65.lean'
+      - '.github/workflows/agent65-signed-height-mode.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/bohemian-height-asymptotic/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Verify exact quadratic-field arithmetic and replay kernel
+        working-directory: problems/bohemian-height-asymptotic/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object CPDBMode65.lean)" = 9fd8c0966c434bb0bcd6acf4459f5788cea28bac
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o CPDBMode65.olean CPDBMode65.lean | tee axioms.txt
+          for theorem in lambda_series_check amplitude_series_check dStar_check B_check shift_check norm_identity negative_norm_gap positive_shift_square upper_shift_square; do
+            grep -Fx "'CPDBMode65.$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" axioms.txt
+          done
+          LEAN_PATH=. leanchecker --verbose CPDBMode65
