@@ -1,0 +1,41 @@
+name: Agent59 independent quadratic ribbon replay
+on:
+  push:
+    branches: [ci/agent59]
+    paths:
+      - 'problems/skew-fkm-shift-bound/sims/QuadraticRibbon73.py'
+      - 'problems/skew-fkm-shift-bound/sims/QuadraticRibbon73.lean'
+      - 'problems/skew-fkm-shift-bound/sims/UniversalComparableRibbon73.py'
+      - '.github/workflows/agent59-ribbon-review.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/skew-fkm-shift-bound/sims
+      - name: Verify source object pins
+        run: |
+          test "$(git hash-object problems/skew-fkm-shift-bound/sims/QuadraticRibbon73.py)" = 9c843a108290c8919d0aca6102a6c8dd562c0e13
+          test "$(git hash-object problems/skew-fkm-shift-bound/sims/QuadraticRibbon73.lean)" = 2ecf14b6e5e627a480c85a21ab1160ec23940a82
+          test "$(git hash-object problems/skew-fkm-shift-bound/sims/UniversalComparableRibbon73.py)" = d42b95e13089bb87484105a1897a9fd9c54a5363
+      - name: Replay exact scalar and compressed integer certificates
+        run: python3 problems/skew-fkm-shift-bound/sims/QuadraticRibbon73.py --rows 2 3 4 5 6 7 --round 2 3 4 5
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay Lean scalar checks and axiom inventory
+        run: |
+          lean --version
+          lean --trust=0 -DwarningAsError=true problems/skew-fkm-shift-bound/sims/QuadraticRibbon73.lean
