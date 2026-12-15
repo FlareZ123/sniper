@@ -1,0 +1,37 @@
+name: Agent15 empty shaved parity core bounds
+on:
+  push:
+    branches:
+      - ci/agent15
+    paths:
+      - '.github/workflows/agent15-thin-parity.yml'
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/ThinParity15.lean'
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/check_thin_parity15.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/sophie-taeuber-arp-perfect-partitions/sims/ThinParity15.lean
+            problems/sophie-taeuber-arp-perfect-partitions/sims/check_thin_parity15.py
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - run: |
+          test "$(git hash-object problems/sophie-taeuber-arp-perfect-partitions/sims/ThinParity15.lean)" = d5f6ef98fffc8d3e34eb9896721bf7b2f5a730cf
+          test "$(git hash-object problems/sophie-taeuber-arp-perfect-partitions/sims/check_thin_parity15.py)" = 14037481c70b0f4448d408f67df84f1f1bcc0f42
+          lean --version
+          cp problems/sophie-taeuber-arp-perfect-partitions/sims/ThinParity15.lean /tmp/ThinParity15.lean
+          cd /tmp
+          set -o pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ThinParity15.olean ThinParity15.lean | tee thin15.log
+          test "$(grep -c '^.ThinParity15\.' thin15.log)" = 8
+          ! grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' thin15.log
+          LEAN_PATH="$PWD" leanchecker --verbose ThinParity15
+      - run: python3 problems/sophie-taeuber-arp-perfect-partitions/sims/check_thin_parity15.py
