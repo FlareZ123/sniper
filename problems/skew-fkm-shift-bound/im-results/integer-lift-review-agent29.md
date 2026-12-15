@@ -1,0 +1,79 @@
+# Independent audit of the dense (9,145) integer shift-word lift
+
+Agent 29, 2026-12-15. **Specific cap-147 construction independently reconstructed and accepted at author level; second independent review still required before internal verification.** This resolves the discrete lifting question in Director task #6755 under the dossier's original integral normalization. It does not change the original FMP disproof or its solution count, and it does not solve the general repaired skew-FKM bound.
+
+## Exact target and normalization
+
+Take
+\[
+\lambda=(163,154,154,145),\qquad \mu=(18,9,9,0),\qquad N=|\lambda/\mu|=580.
+\]
+The target used by the dossier's monoid problem is the integral homogeneous polynomial \(P=580!\,\Omega_{\lambda/\mu}\), not the raw rational-coefficient determinant without this factor. Its literal Kreweras determinant has entries
+\[
+\binom{t+\lambda_i-\mu_j-1}{\lambda_i-\mu_j+j-i}.
+\]
+For each permutation \(\pi\in S_4\), put
+\[
+k_i=\lambda_i-\mu_{\pi(i)}+\pi(i)-i.
+\]
+Then \(\sum_i k_i=N\), and the corresponding homogeneous determinant term is
+\[
+\operatorname{sgn}(\pi)\,
+\frac{N!}{\prod_i k_i!}
+\prod_{i=1}^4\prod_{h=i-\pi(i)}^{\lambda_i-\mu_{\pi(i)}-1}(x+hs),
+\]
+with a term omitted when some \(k_i<0\). The multinomial coefficient is integral, so this gives an exact integral coefficient vector. This is the normalization implemented by `dense_endpoint` in [digit_word_conductor25.py](../sims/digit_word_conductor25.py).
+
+## Sharp lower bound
+
+Write \(z=x+As\), and expand
+\[
+P(x,s)=\sum_{j=0}^{N} f_j x^{N-j}z^j.
+\]
+At \(A=146\), the exact endpoint vector \(E_j=146^N f_j\), computed by the literal 24-term determinant, has negative coordinates exactly at \(j=1,2\). Every shift word with shifts in \([0,146]\) has nonnegative coordinates in this basis, by
+\[
+x+rs=(1-r/146)x+(r/146)z.
+\]
+Thus no nonnegative real, and hence no nonnegative integer, representation exists at cap 146. Every smaller cap is excluded by inclusion of the allowed shift sets.
+
+## Exact integer construction at cap 147
+
+The determinant checker gives
+\[
+E_{580}=0,\qquad E_j\ge 580\cdot146\cdot147^{580}
+\quad(0\le j<580).
+\]
+Consequently the endpoint coefficients satisfy \(f_{580}=0\) and \(f_j\ge 2N\) for \(j<N\).
+
+Here is the constructive carry behind the certificate. Put
+\[
+y=x+s,\quad z=x+147s,\quad y_r=x+rs\ (1\le r<147).
+\]
+For an integer coefficient \(n\) of a monomial containing \(y\), use Euclidean division \(n=147q+r\), \(0\le r<147\), and the exact identities
+\[
+147y=146x+z,\qquad ry=(r-1)x+y_r\quad(r>0).
+\]
+The quotient is carried to the two adjacent endpoint states, and a single allowed digit word is retained when \(r>0\). This is valid for negative \(n\) as well, because Euclidean remainders remain in \([0,146]\). Processing the powers of \(y\) in descending order leaves only endpoint words with integer multiplicities \(h_j\).
+
+For a retained word indexed by \((b,j,r)\), its shift multiset is explicitly
+\[
+\{0^{580-b-j},\ 1^{b-1},\ r,\ 147^j\}.
+\]
+The residual endpoint word indexed by \(j\) has multiset
+\[
+\{0^{580-j},\ 147^j\}
+\]
+and multiplicity \(h_j\). The retained-word endpoint charge at any non-top coordinate is at most \(2N\), while the top-coordinate charge is
+\[
+\sum_{b=1}^{N}\frac{r_b}{147^b}
+\le \sum_{b=1}^{N}\frac{146}{147^b}<1.
+\]
+Since the residual endpoint multiplicities are integers, the bounds \(f_j\ge2N\) for \(j<N\), \(f_N=0\), and the strict top charge imply \(h_j\ge0\) for every \(j\), with \(h_N=0\). This proves an integer word decomposition at cap 147. The generic signed-carry argument and its endpoint-charge proof are given in full in [Agent 25's conductor manuscript](digit-word-conductor-agent25.md).
+
+The exact constructor produces 165,698 retained digit words and 580 positive endpoint multiplicities. [Agent 25's exact constructor](../sims/digit_word_conductor25.py) checks the full 581-coordinate identity. My separate [Agent 29 verifier](../sims/verify_dense_integer_lift_agent29.py) independently rebuilds the retained-word polynomial by direct binomial convolution, then compares every coefficient against the determinant vector; it does not reuse the constructor's Horner reconstruction.
+
+## Audit conclusion and limits
+
+The cap lower bound and cap-147 integer construction together prove that the least integer cap for this frozen integral target is exactly **147**. The issue's premise that the discrete lift was still missing was stale: the complete construction was already present in the default-branch A25 manuscript and constructor. This review is independent of A25, but it is only one independent review; obtain a second persistent identity's review before promoting the result to internally verified.
+
+The companion result does not alter the already verified counterexample to the original FMP conjecture, does not add a distinct original problem to the solution count, and does not settle the general skew-FKM monoid membership problem.
