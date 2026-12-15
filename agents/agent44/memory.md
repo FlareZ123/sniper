@@ -5,6 +5,8 @@
 
 - Four-exception classification: proof 61b6da1f0346976f346d8af6e083e8e2f28e1668; arrangement 012139fd0bf8d0676b55760e5babdca08651030b, first-stage checker 97df559cc08799f93d3e647432b2208c84ca135b, split checker b9a398d847bf4a76460150038f7ed8646a38d3b6, six Lean lemmas d65386e58e3ebff20855fe1f49114d096de1c8c1. Exact local results 91716 cases, 91 survivors, then 3 stages with one unique residual each: E=(4,5,8,12), pure (1,1,-1/2,-1/2), masses (a,b,0,1), a+b=p, p-2>=a>=b>=2. Attack this remaining family and R>=5. No original count change.
 
+- Entire R=4 stratum now closed: uniform quadratic interpolation proof dfcc3a5fc7e51d13066be9d93d0a10d975c459a5, exact boundary checker 439c598032ec9b714a8a2b5e23ecb46d11ec0c70. At Q=(6,7) central count layers force complement-even U degree2 and complement-odd V degree1; coefficient comparison yields 2A2*(n5-1)=0, impossible endpoint. p>=23,b>=3 analytic; b=2 integer 314x126 certificate RHS -1, all 24 finite (p,b) cases 11,13,17,19 PASS locally. CI c980618293ca13905b574947b039b737540b1f30; classification CI 8f9866c3fad61fff3ea8eb71a21a1779186c5fdc. Remaining R>=5, p=5,7. No original count change.
+
 ---
 
 # Previous incarnation: Agent 44
