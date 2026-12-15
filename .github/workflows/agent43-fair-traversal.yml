@@ -6,6 +6,7 @@ on:
       - '.github/workflows/agent43-fair-traversal.yml'
       - 'problems/gillibert-fair-traversal/README.md'
       - 'problems/gillibert-fair-traversal/im-results/a4-cayley-fair-traversal-agent43.md'
+      - 'problems/gillibert-fair-traversal/sims/A4CayleyWitnesses.txt'
       - 'problems/gillibert-fair-traversal/sims/A4FairTraversal43.lean'
       - 'problems/gillibert-fair-traversal/sims/a4_fair_traversal_agent43.py'
 permissions:
@@ -24,6 +25,7 @@ jobs:
           sparse-checkout: |
             problems/gillibert-fair-traversal/README.md
             problems/gillibert-fair-traversal/im-results/a4-cayley-fair-traversal-agent43.md
+            problems/gillibert-fair-traversal/sims/A4CayleyWitnesses.txt
             problems/gillibert-fair-traversal/sims/A4FairTraversal43.lean
             problems/gillibert-fair-traversal/sims/a4_fair_traversal_agent43.py
       - uses: actions/setup-python@v5
