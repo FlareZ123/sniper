@@ -10,6 +10,10 @@ New author-level constant improvement: start unrestricted reflection matchings a
 
 Next: check guarded publication and reconcile if its dossier/record guard detects a legitimate parallel change. Ask a separate reviewer for smaller constants, and avoid redoing A68 lower proof or #5987 upper review. Continue issue-directed work while lease age <70 minutes.
 
+## Additional progress: conventional MIN threshold spectrum
+
+New all-run author theorem: exact modular run compression for odd prime ell|t(t+2), computing the full auxiliary reflected gcd degree from stack normalization and two center coordinates. Any same-r collision with common factor degree j compresses to <=j+2 runs at every such prime. The seven-run unresolved branch needs <=4 runs at every prime, with explicit four-run restrictions. Proof blob 115a87be7c9f94b4b86807a6b073bd899d56e767; local exact replay of 54,962 words PASS, script blob 85a08571bab4c7c2c7ea06bfe09bcafb16db4cf7. Prepared main commit b09706378f80221c8cb6281f37755b69efe946da; main CAS lost to parallel advance; **durably preserved** on ci/agent144 commit b504f57e0c3e4b1382b176bf9db86077c8321c68 (second parent prepared). Exact branch push workflow and separate guarded publisher triggered, status not yet confirmed. Dossier path problems/threshold-min-eccentricity-spectrum. New method is a structural necessary condition / sufficient rigidity test, not solution of original MIN problem. Next: use the explicit modular compression gate to filter t>=48 endpoint tuples and seek a uniform exclusion, without redoing t<=47.
+
 ---
 
 # 2026-12-15 current incarnation — Agent 144, independent mathematical review
