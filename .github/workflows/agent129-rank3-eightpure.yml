@@ -1,0 +1,23 @@
+name: Agent129 rank-three eight-pure replay
+on:
+  push:
+    branches: [ci/agent129]
+    paths:
+      - 'problems/davenport-c6-rank5/sims/pairfree_rank3_eightpure129.cpp'
+      - 'problems/davenport-c6-rank5/sims/pairfree_rank3_ninepure129.cpp'
+      - '.github/workflows/agent129-rank3-eightpure.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and verify
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 problems/davenport-c6-rank5/sims/pairfree_rank3_eightpure129.cpp -o /tmp/eightpure
+          /tmp/eightpure | tee /tmp/eightpure.log
+          grep -Fx 'QRESULT 235 0 2538000 766242 22600417 LEAVES 503 LINPASS 0' /tmp/eightpure.log
+          grep -Fx 'PASS: no rank-three 3+3+2 pure-core configuration' /tmp/eightpure.log
