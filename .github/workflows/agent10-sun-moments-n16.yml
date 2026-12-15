@@ -1,0 +1,31 @@
+name: Agent10 n16 ternary-list moment frontier
+on:
+  push:
+    branches: [ci/agent10]
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/sun_moment_criterion10.py'
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/sun_moment_n16_agent10.py'
+      - '.github/workflows/agent10-sun-moments-n16.yml'
+permissions:
+  contents: read
+jobs:
+  exact-profile-shards:
+    name: Exact rational profile shard ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 32
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wang-sun-circular-restricted-sumsets/sims/sun_moment_criterion10.py
+            problems/wang-sun-circular-restricted-sumsets/sims/sun_moment_n16_agent10.py
+          sparse-checkout-cone-mode: false
+      - name: Run exact rational rank and rank-one certificates
+        run: |
+          set -euxo pipefail
+          python3 problems/wang-sun-circular-restricted-sumsets/sims/sun_moment_n16_agent10.py ${{ matrix.shard }}
