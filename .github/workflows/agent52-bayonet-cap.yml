@@ -1,0 +1,18 @@
+name: Agent 52 bayonet cap frontier
+on:
+  push:
+    branches: [ci/agent52]
+permissions:
+  contents: read
+jobs:
+  cap:
+    strategy:
+      fail-fast: false
+      matrix:
+        rank: [3, 4, 5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact frontier and deadline-envelope search
+        run: python3 problems/weighted-prefix-cardinality/sims/bayonet_cap_frontier52.py ${{ matrix.rank }} 30
