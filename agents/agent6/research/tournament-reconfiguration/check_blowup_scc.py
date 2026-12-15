@@ -97,7 +97,28 @@ def positive_parts(n,q):
     for p in combinations(range(1,n),q-1):
         x=(0,)+p+(n,);yield tuple(b-a for a,b in zip(x,x[1:]))
 
+def obstruction():
+    a=(110,12,120,96,107,66,2)
+    assert len(scc(range(7),lambda i:[j for j in range(7) if a[i]>>j&1]))==1
+    for order in [(0,1,2,3),(2,4,3,5,6),(4,0,5,6,1)]:
+        assert all(a[i]>>j&1 for i,j in combinations(order,2))
+    from itertools import permutations
+    u=[sum(1<<j for j in range(5) if (j-i)%5 in (1,2)) for i in range(5)]
+    u[0]^=1<<1;u[1]^=1
+    def code(a,vs):
+        return tuple((a[i]>>j)&1 for i,j in combinations(vs,2))
+    U={code(u,p) for p in permutations(range(5))}
+    assert all(code(a,p) not in U for p in combinations(range(7),5))
+    C=literal_components(a,4);assert sorted(map(len,C))==[3,15]
+    V=set().union(*C)
+    edges={s:{s^(1<<i)^(1<<j) for i in range(7) if s>>i&1 for j in range(7) if not s>>j&1 and a[i]>>j&1 and s^(1<<i)^(1<<j) in V} for s in V}
+    assert all(edges[s] for s in V) and set().union(*edges.values())==V
+    sink={105,108,120}
+    assert frozenset(sink) in C and all(edges[s]<=sink for s in sink)
+    print("PASS 7-vertex U5-free obstruction")
+
 def main():
+    obstruction()
     instances=states=0
     for q in range(1,5):
         for b in range(1<<(q*(q-1)//2)):

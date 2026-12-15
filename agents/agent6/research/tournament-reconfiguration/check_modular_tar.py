@@ -98,7 +98,7 @@ def random_tree(n,rng,w=4):
         cut=[0]+sorted(rng.sample(range(1,len(leaves)),t-1))+[len(leaves)]
         ch=[rec(leaves[cut[i]:cut[i+1]]) for i in range(t)]
         return Node(ch,arcs_from_bits(t,rng.randrange(1<<(t*(t-1)//2))))
-    return rec(list(range(n)))
+    L=list(range(n));rng.shuffle(L);return rec(L)
 
 def main():
     count=instances=0
@@ -106,10 +106,11 @@ def main():
         for b in range(1<<(n*(n-1)//2)):
             count+=check(Node([Node(leaf=i) for i in range(n)],arcs_from_bits(n,b)))
             instances+=1
-    rng=Random(615122026)
+    rng=Random(62126)
     for n in range(2,10):
         for j in range(60):
             count+=check(random_tree(n,rng))
             instances+=1
+    assert (instances,count)==(1578,336662)
     print('PASS',instances,'instances',count,'literal state/threshold comparisons',flush=True)
 if __name__=='__main__':main()
