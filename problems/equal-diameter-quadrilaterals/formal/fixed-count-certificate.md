@@ -4,8 +4,10 @@ The two all-count proofs for MO507850 use real compactness and continuity to obt
 
 - [Strip135.lean.gz, exact source on pinned CI commit](https://github.com/FlareZ123/sniper/blob/854fba707b8c925271fdbffb443b9cb814b3111f/problems/equal-diameter-quadrilaterals/formal/Strip135.lean.gz), Git blob 670ecf3f6e24477970e93fdefd3f59585fd747a0, uncompressed SHA-256 dde0235cd3a60ecafc9c86e7d66fa6b93a6c7df4e5ba18674ca369f46eb021bb.
 - Depends only on [Diameter135.lean.gz](Diameter135.lean.gz), Std, and arbitrary linearly ordered field structures. The original source SHA-256 is 4ad1283275ce4428866464a22559710e8ee97453752b6139c8a2b0468fb253f5.
-- Local Lean 4.36.0-rc2: both modules compile with --trust=0 --error=hasSorry -DwarningAsError=true; separate leanchecker passed. All 18 new axiom reports contain only propext, Classical.choice, Quot.sound. No sorry or unsafe axiom.
-- [Push-only CI replay](https://github.com/FlareZ123/sniper/actions/runs/49572331610) at head 854fba707b8c925271fdbffb443b9cb814b3111f; queued when observed, not a claimed CI pass.
+- Local Lean 4.36.0-rc2: both modules compile with --trust=0 --error=hasSorry -DwarningAsError=true; separate leanchecker passed. All 19 new axiom reports contain only propext, Classical.choice, Quot.sound. No sorry or unsafe axiom.
+- [Corrected push-only CI replay](https://github.com/FlareZ123/sniper/actions/runs/49574929348), head b6d0323772290d5c051a6528db90d2ae4d0d4433, checks all 19 reports; original run 49572331610 had an incorrect expected count of 18, not a proof failure. Both queued when observed.
+
+Numerical diagnostic source: [check_fixed.py](check_fixed.py).
 
 ## Exact formal scope
 
