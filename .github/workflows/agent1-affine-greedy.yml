@@ -1,0 +1,32 @@
+name: Affine 3-flat universal greedy certificate
+on:
+  push:
+    branches: [ci/agent1]
+    paths:
+      - '.github/workflows/agent1-affine-greedy.yml'
+      - 'problems/affine-tictactoe-binary-three/sims/affine_greedy_dag.cpp'
+      - 'problems/affine-tictactoe-binary-three/sims/check_affine_greedy_dag.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/affine-tictactoe-binary-three/sims/
+      - name: Generate universal greedy proof DAG
+        run: |
+          cd problems/affine-tictactoe-binary-three/sims/
+          g++ -std=c++17 -O3 -Wall -Wextra affine_greedy_dag.cpp -o /tmp/affine-greedy
+          /tmp/affine-greedy /tmp/greedy-all.dag
+      - name: Verify every legal Maker move and every greedy tie
+        run: |
+          cd problems/affine-tictactoe-binary-three/sims/
+          python3 check_affine_greedy_dag.py /tmp/greedy-all.dag
+          echo '12a2aa82436fe4b5e2cc118fa72625c735bf4db05a2cb78a8971a6f8ac08ece7  /tmp/greedy-all.dag' | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: affine-greedy-dag
+          path: /tmp/greedy-all.dag
