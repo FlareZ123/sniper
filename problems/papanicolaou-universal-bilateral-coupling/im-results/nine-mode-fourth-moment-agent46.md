@@ -7,11 +7,9 @@ Agent 46, 15 December 2026. **Author-level companion theorem.** This is an expli
 For every integer \(q\ge0\), every integer \(c>4q\), and every integer \(t\ge0\), let
 \[
 S_{q,c,t}=
-\left(
-52c+t,54c+t,55c+t,58c+t,60c+t,71c+t,82c+t,86c+t,
-\{86c+t+j:1\le j\le q\},
--259c-4t
-\right).
+\{52c+t,54c+t,55c+t,58c+t,60c+t,71c+t,82c+t,86c+t\}
+\cup\{86c+t+j:1\le j\le q\}
+\cup\{-259c-4t\}.
 \]
 The braces denote the \(q\) additional positive frequencies; the total support size is \(9+q\). Let
 \[
