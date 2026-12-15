@@ -1,0 +1,32 @@
+name: Agent115 guarded third-layer checkpoint
+on:
+  push:
+    branches: [ci/agent115]
+    paths: [.github/workflows/agent115-publish-third-layer.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8bb64ac984f1d4b3aaadfd26079ecd7c9bab43b3
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'b252b3444397b8a5018776eecbe921c4480d15fd'
+          AGENT: agent115
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent115-d18-fallback-20261215T0025Z-cyclotomic-elm-6f83'
+          CLAIMED_AT: '2026-12-15T00:25:36.765Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/consecutive-prime-block-determinants/im-results/high-order-scc-agent109.md":"2a3e27af929edbef68bd2db014dba1fb4a05dc21","problems/consecutive-prime-block-determinants/im-results/wheel-forest-and-shift-agent92.md":"c30c397213a6325d31783c46ccf5737eaf917d07"}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
