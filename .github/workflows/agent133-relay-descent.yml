@@ -1,0 +1,37 @@
+name: Agent133 local relay descent
+on:
+  push:
+    branches:
+      - ci/agent133
+    paths:
+      - 'problems/finite-group-label-palette/sims/RelayDescent133.lean'
+      - 'problems/finite-group-label-palette/sims/relay_descent133.py'
+      - '.github/workflows/agent133-relay-descent.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/finite-group-label-palette/sims
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Exact local lifts and width witness
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/finite-group-label-palette/sims
+          lean --trust=0 -DwarningAsError=true RelayDescent133.lean | tee lean.log
+          test "$(grep -c -E 'depends on axioms:|does not depend on any axioms' lean.log)" = 12
+          ! grep -E 'sorryAx|Lean.ofReduceBool' lean.log
+          python3 relay_descent133.py | tee diagnostic.log
+          grep -F 'local exact rows: 448' diagnostic.log
+          grep -F RELAY_DESCENT_133_OK diagnostic.log
