@@ -38,7 +38,7 @@ jobs:
           from fractions import Fraction as F
           import re
           def rate(s,p):
-              return F(re.search(r'SUM (\d+/\d+)',open(f'case-{s}-{p}.log').read())[1])
+              return F(re.findall(r'SUM (\d+/\d+)',open(f'case-{s}-{p}.log').read())[-1])
           assert rate(1,2)>F(611,100)>F(567,100)>rate(1,0)
           assert rate(-1,2)<F(722,100)<F(723,100)<rate(-1,0)
           print('PASS both exact h30 coupled gains')
