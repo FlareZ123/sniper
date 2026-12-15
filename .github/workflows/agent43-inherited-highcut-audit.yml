@@ -1,0 +1,65 @@
+name: Agent43 inherited high-cut audit
+on:
+  push:
+    branches:
+      - ci/agent43
+    paths:
+      - '.github/workflows/agent43-inherited-highcut-audit.yml'
+      - 'problems/nonbacktracking-stationary-hitting/sims/nb_cap_highcut20to22_agent57.py'
+      - 'problems/nonbacktracking-stationary-hitting/sims/NBCapHighcut20to22Agent57.lean'
+      - 'problems/nonbacktracking-stationary-hitting/sims/HighcutQ8Addendum43.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            problems/nonbacktracking-stationary-hitting/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay inherited high-cut scalar and exceptional-template certificate
+        working-directory: problems/nonbacktracking-stationary-hitting/sims
+        run: |
+          set -euo pipefail
+          python3 nb_cap_highcut20to22_agent57.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check inherited scalar certificates
+        working-directory: problems/nonbacktracking-stationary-hitting/sims
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true NBCapHighcut20to22Agent57.lean | tee "$RUNNER_TEMP/inherited-highcut-axioms.txt"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true HighcutQ8Addendum43.lean | tee "$RUNNER_TEMP/highcut-q8-axioms.txt"
+          python3 - <<'PY'
+          import os, re
+          allowed={"propext","Classical.choice","Quot.sound"}
+          for name,count in [("inherited-highcut-axioms.txt",6),("highcut-q8-axioms.txt",2)]:
+              path=os.path.join(os.environ["RUNNER_TEMP"],name)
+              reports=re.findall(r"depends on axioms: \[(.*?)\]",open(path).read())
+              assert len(reports)==count and all(set(x.split(", "))<=allowed for x in reports),(name,reports)
+          print("eight strict standard-axiom reports PASS")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent43-inherited-highcut-audit
+          path: |
+            ${{ runner.temp }}/inherited-highcut-axioms.txt
+            ${{ runner.temp }}/highcut-q8-axioms.txt
+          if-no-files-found: warn
