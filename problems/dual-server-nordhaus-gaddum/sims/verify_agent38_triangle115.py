@@ -2,8 +2,7 @@
 """Independent arithmetic and finite set-family checks for SingletonTriangle115."""
 from itertools import combinations
 
-SOURCE_MAIN_REVISION = "8f4e0426737cfaa997dfa62eb6f4a082213fb0fc"
-
+SOURCE_MAIN_REVISION = "ac21209aaa2a0c6a6d7c240c00604a2208165397"
 
 def main():
     threshold_cases = 0
@@ -17,7 +16,6 @@ def main():
             threshold_cases += 1
     assert ((26 - 1) // 2) == 12
     assert ((2 * 26 + 9) // 5) == 12
-
     arm_cases = 0
     for n in range(6, 81):
         for la in range(n - 3):
@@ -29,7 +27,6 @@ def main():
                     rmax = min(n - s, 3 + la + lb, 3 + la + lc, 3 + lb + lc)
                     assert 5 * rmax <= 2 * n + 9, (n, la, lb, lc, rmax)
                     arm_cases += 1
-
     family_cases = 0
     for m in range(3, 7):
         edges = list(combinations(range(m), 2))
@@ -38,8 +35,7 @@ def main():
             if not family:
                 family_cases += 1
                 continue
-            pairwise_intersecting = all(set(e) & set(f) for e, f in combinations(family, 2))
-            if not pairwise_intersecting:
+            if not all(set(e) & set(f) for e, f in combinations(family, 2)):
                 family_cases += 1
                 continue
             common = set(family[0])
@@ -50,13 +46,7 @@ def main():
                 assert len(vertices) == 3, (m, family)
                 assert set(family) == set(combinations(vertices, 2)), (m, family)
             family_cases += 1
-
-    print(
-        f"PASS: {threshold_cases} threshold cases; {arm_cases} arm-length cases; "
-        f"{family_cases} pair-family cases; order 26 gives A=12 and triangle bound 12; "
-        f"source revision {SOURCE_MAIN_REVISION}."
-    )
-
+    print(f"PASS: {threshold_cases} threshold cases; {arm_cases} arm-length cases; {family_cases} pair-family cases; order 26 gives A=12 and triangle bound 12.")
 
 if __name__ == "__main__":
     main()
