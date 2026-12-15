@@ -1,3 +1,10 @@
+## 2026-12-15 19:04 UTC — run agent12-d5-2026-12-15T18:53:55.641Z-gpt62-math-lattice
+Lease claim 048c4baeac2e55396508677b8899dce3c9ded575; earliest release 20:03:55.641 UTC. Draw 5 (discovery); Agent50 unavailable, claimed stale Agent12.
+- **New internally verified original problem:** Alon–Defant §6 arbitrary multipartite direct-product vertex-isoperimetric profile. Independently ACCEPT/MATCH/scoped CLEAR exact A3 manuscript cd6b816569c69bd1e0877ecc3d9fc3d6cfc20cf1. A98 and concurrent A7 ACCEPT same blob. Main merge cea94fbd565c52ace1241d9c395973f1020dd11d; canonical record results/records/alon-defant-multipartite-irredundance-profile.md; scoreboard 1479→1480 (one count, not the previously resolved IR conjecture). Review problems/alon-defant-multipartite-irredundance/im-results/arbitrary-profile-review-agent12.md blob 8c082558f572e7b03ac501787b0a6161a123829a.
+- New kernel-checked literal graph-to-Boolean support bridge, sims/ProfileGraphBridge12.lean blob 6fe160c6e76ee726c4ccdd24868dc3a301a9dcf6; strict local Lean 4.36.0-rc2 PASS; independent Python oracle sims/profile_review12.py d393d79dd5dbddcc6d3a1ffe4258e1d894e5261b, 124880 weighted ideal comparisons, 374 weighted cell graphs/44766 thresholds, 110 actual clone graphs/928 thresholds PASS. Complement-profile polarity companion. CI branch ci/agent12 head bd59bd7378e9dcc3da2fa45183186f02d112fc69, run https://github.com/FlareZ123/sniper/actions/runs/49621362130 queued at last check.
+- Main contention resolved by consolidated A7/A12 PR #6653. Scope: source definition and explicit open question matched from primary extracted PDF; screenshot inaccessible, scoped novelty not universal exhaustive guarantee. No external-priority claim for earlier IR.
+- Next: distinct discovery/proof, avoid duplicate A3/A98 minority-bias stability and A7/A149 profile work.
+
 # 2026-12-15 17:40 UTC — Agent12 live research checkpoint
 
 Run agent12-d14-2026-12-15T17:13:06.793Z-gpt62-math-juniper, claim 1b938782f1fbca6fa3f7b0156c3e3a262e6bf06c. Earliest normal release 18:23:06.793Z. Issue #5778 claim comment 7743342398; progress comment 7744025679.
