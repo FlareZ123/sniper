@@ -1,8 +1,8 @@
-"""Uniform two-value four-mark mass p+1 residual search, Agent57.
+"""Uniform two-value three- and four-mark mass p+1 residual search, Agent57.
 
 The fixed actual majority theorem gives r_i noncommon actual positions.
 Both scalars are nonzero: the zero-minority sector is handled by the
-two-exterior p+1 bound. The normalized doubled scalar x=(R-6)/R is fixed
+two-exterior p+1 bound. The normalized doubled scalar x=(R-2-|E|)/R is fixed
 by total projection, so no affine branching is needed. This checker
 uses the transpose of the count-grid system: forbidden Fourier columns
 are equations on the *missing* count rows, often much smaller than the
@@ -15,7 +15,13 @@ from functools import lru_cache
 from fractions import Fraction
 from itertools import product, combinations
 from math import comb, gcd, lcm, prod, isqrt
-from mass_p_affine_agent21 import SHAPES, symmetries
+from mass_p_affine_agent21 import SHAPES as FOUR, symmetries
+
+TRIPLES=((4,5,6),(4,5,8),(4,8,12),(4,8,13))
+SHAPES=FOUR+((4,5,8,9),)+TRIPLES
+
+def capacity_limit(E):
+    return 1 if E in (TRIPLES[0],TRIPLES[2]) else 2
 
 def parity(w):return w.bit_count()%2
 
@@ -38,20 +44,20 @@ def patterns(E,max_R):
     g is the largest common-pair pool type, necessarily in A.
     smax is a uniform lower bound on its available common pairs (capped 4).
     """
-    seen={};G=symmetries(E)
-    for r in product(range(10),repeat=4):
+    seen={};G=symmetries(E);n=len(E);D=capacity_limit(E)
+    for r in product(range(10),repeat=n):
         R=sum(r);q=sum(x//2 for x in r)
-        if not 1<=R<=max_R or R==6 or q>4:continue
-        for mask in range(1,16):
-            A=tuple(i for i in range(4) if mask>>i&1)
-            B=tuple(i for i in range(4) if i not in A)
+        if not 1<=R<=max_R or R==n+2 or q>4:continue
+        for mask in range(1,1<<n):
+            A=tuple(i for i in range(n) if mask>>i&1)
+            B=tuple(i for i in range(n) if i not in A)
             da=sum(r[i] for i in A)
-            if da>2 or any(r[i]==0 for i in B):continue
-            for cs in product(*(tuple(c for c in range(3)
+            if da>D or any(r[i]==0 for i in B):continue
+            for cs in product(*(tuple(c for c in range(D+1)
                                       if (c+r[i])%2==1) for i in B)):
                 mb=tuple((r[i]+c-1)//2 for i,c in zip(B,cs))
                 if any(m>=r[i] for i,m in zip(B,mb)):continue
-                if da+sum(cs)>2 or da+sum(mb)>4:continue
+                if da+sum(cs)>D or da+sum(mb)>4:continue
                 if len(A)==1 and sum(mb)<3:continue # m_g<=p-2
                 pb=sum(c//2 for c in cs)
                 # p>=11, total pure common pairs p+1-q.
@@ -60,7 +66,7 @@ def patterns(E,max_R):
                 for g in A:
                     orb=[]
                     for h in G:
-                        rr=[0]*4
+                        rr=[0]*n
                         for i,j in enumerate(h):rr[j]=r[i]
                         orb.append((tuple(rr),h[g]))
                     key=min(orb)
@@ -72,7 +78,7 @@ def patterns(E,max_R):
 def profiles(E):
     U=tuple(t for t in range(4,16) if t not in E)
     out=[]
-    for r in (2,1,0):
+    for r in (3,2,1,0):
         for Q in combinations(U,r):
             G=tuple(sum(parity(w&t)*(1-2*(t in Q)) for t in U) for w in range(16))
             if min(G)>=0:out.append((Q,G))
@@ -114,7 +120,7 @@ def forbidden_profiles(E,types,sizes,C):
     return sorted(out,key=lambda a:-len(a[1]))
 
 def option_groups(E,r,g,smax):
-    R=sum(r);q=sum(x//2 for x in r)
+    R=sum(r);q=sum(x//2 for x in r);L=len(E)+2
     out=[]
     for s in range(max(0,2-q),smax+1):
         C=q+s-1
@@ -122,12 +128,12 @@ def option_groups(E,r,g,smax):
         for pair in product(*(range(x//2+1) for x in r)):
             types=[];sizes=[];num=[]
             if sum(pair):
-                types.append(0);sizes.append(sum(pair));num.append(2*(R-6))
+                types.append(0);sizes.append(sum(pair));num.append(2*(R-L))
             for i,t in enumerate(E):
                 a=1-r[i]%2+2*s*(i==g)
                 b=r[i]-2*pair[i]
                 if a:types.append(t);sizes.append(a);num.append(R)
-                if b:types.append(t);sizes.append(b);num.append(R-6)
+                if b:types.append(t);sizes.append(b);num.append(R-L)
             types,sizes,num=tuple(types),tuple(sizes),tuple(num)
             assert all(0<n<11 for n in sizes)
             assert sum(n*v for n,v in zip(sizes,num))==2*C*R
@@ -166,7 +172,7 @@ def fcoef(sizes,x,j):
 def checked_dual(E,P,p=0):
     r,g,smax=P;R=sum(r)
     if p and R%p==0:
-        assert 6%p
+        assert (len(E)+2)%p
         return ("total",),set()
     for cost,s,pair,C,types,sizes,num in option_groups(E,r,g,smax):
         _,reps=grids(sizes)
@@ -214,7 +220,7 @@ def checked_dual(E,P,p=0):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('--shape',type=int,choices=range(4),required=True)
+    ap.add_argument('--shape',type=int,choices=range(len(SHAPES)),required=True)
     ap.add_argument('--max-R',type=int,default=5,choices=range(1,12))
     ap.add_argument('--min-R',type=int,default=1)
     ap.add_argument('--shards',type=int,default=1)
