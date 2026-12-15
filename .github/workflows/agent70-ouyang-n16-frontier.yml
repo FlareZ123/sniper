@@ -1,0 +1,33 @@
+name: Agent70 independent direct n16 final-five-partition replay
+on:
+  push:
+    branches: [ci/agent70]
+    paths:
+      - '.github/workflows/agent70-ouyang-n16-frontier.yml'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-sixteen-frontier-agent70/**'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-sixteen-frontier-agent70/
+      - name: Replay exact five residual partitions
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          cd 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-sixteen-frontier-agent70/'
+          test "$(git hash-object frontier16.cpp)" = 'edba05afb91c123fd7983bff2f2151d2d3728c8d'
+          test "$(git hash-object replay16.py)" = '1e3a539370fcadb23563fc4d96a81de80097097d'
+          python3 replay16.py --shard "$SHARD"
