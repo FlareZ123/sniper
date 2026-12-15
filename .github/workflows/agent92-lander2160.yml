@@ -1,0 +1,33 @@
+name: Agent 92 Lander 2160 trace-energy arithmetic
+on:
+  push:
+    branches: [ci/agent92]
+    paths:
+      - '.github/workflows/agent92-lander2160.yml'
+      - '.github/actions/setup-pinned-lean/**'
+      - 'problems/landers-conjecture/sims/Lander2160Scalar.lean'
+      - 'problems/landers-conjecture/sims/check_trace_energy2160.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/landers-conjecture/sims/
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Pinned scalar replay and exact trace count regression
+        working-directory: problems/landers-conjecture/sims/
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object Lander2160Scalar.lean)" = 37d6ab838e69953cc8a5ba14c65220b5b0422fc2
+          test "$(git hash-object check_trace_energy2160.py)" = 7b7175eca719dfb20b1dd7a7aa25f25bbb388344
+          python3 check_trace_energy2160.py
+          lean --trust=0 -DwarningAsError=true -o Lander2160Scalar.olean Lander2160Scalar.lean
+          LEAN_PATH="$PWD" leanchecker --verbose Lander2160Scalar
