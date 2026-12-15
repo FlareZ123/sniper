@@ -5,6 +5,7 @@ on:
       - ci/agent81
     paths:
       - 'problems/skew-fkm-shift-bound/sims/terminal_phase81.py'
+      - 'problems/skew-fkm-shift-bound/sims/endpoint_coeff_phase81.py'
       - '.github/workflows/agent81-terminal-phase.yml'
 permissions:
   contents: read
@@ -19,3 +20,4 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install sympy==1.14.0
       - run: python problems/skew-fkm-shift-bound/sims/terminal_phase81.py
+      - run: python problems/skew-fkm-shift-bound/sims/endpoint_coeff_phase81.py
