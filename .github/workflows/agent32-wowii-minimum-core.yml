@@ -1,15 +1,17 @@
-name: Agent32 WOWII 395a leaf core census
+name: Agent32 WOWII 395a minimum-order proof
 on:
   push:
     branches: [ci/agent32]
     paths:
       - 'problems/wowii-395a-2domination-mode-matching/sims/leafcore14_agent32.cpp'
       - 'problems/wowii-395a-2domination-mode-matching/sims/small_component32.py'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/anchored_components32.cpp'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/independent_neighborhood32.cpp'
       - '.github/workflows/agent32-wowii-minimum-core.yml'
 permissions:
   contents: read
 jobs:
-  exact-census:
+  leaf-core-census:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -24,5 +26,23 @@ jobs:
           for j in $(seq 0 31); do
             /tmp/core --shard /tmp/parents "$j" 32
           done
-      - name: Exhaustive small-component lemma
+      - name: One-leaf local lemma
         run: python3 problems/wowii-395a-2domination-mode-matching/sims/small_component32.py
+  barrier-and-terminal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wowii-395a-2domination-mode-matching/sims/
+      - name: Anchored barrier components through eight vertices
+        run: |
+          g++ -std=c++17 -O3 problems/wowii-395a-2domination-mode-matching/sims/anchored_components32.cpp -o /tmp/anchor
+          /tmp/anchor
+      - name: Exhaust independent degree-two neighbourhood patterns
+        run: |
+          g++ -std=c++17 -O3 problems/wowii-395a-2domination-mode-matching/sims/independent_neighborhood32.cpp -o /tmp/terminal
+          /tmp/terminal 11 2
+          /tmp/terminal 11 3
+          /tmp/terminal 12 2
