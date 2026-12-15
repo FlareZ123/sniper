@@ -69,4 +69,4 @@ The sign is fixed by e modulo four; two of four progression-index classes are im
 
 The companion script check_sign_lock_agent14.py enumerates all 16 sign/exponent/index residue cases, checks the exact Legendre-character constraints, and confirms the four surviving tuples and the endpoint/power-exponent classification. This verifies the modular case split, not the existence or nonexistence of prime pairs.
 
-No Lean formalization is claimed: the Legendre-symbol and quartic-residuacity inputs are outside the repository's Std-only Lean environment.
+The finite 16-case residue table and cyclic power-map divisibility checks are kernel-checked by sims/SignLockResidues.lean using only Std and decide. This does not formalize the number-theoretic inputs (Euler's criterion, the supplementary law, Gauss's quartic criterion, or Whiteman's octic criterion); those remain explicit classical dependencies.

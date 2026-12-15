@@ -1,3 +1,9 @@
+## 2026-12-15 20:48 UTC — finite Lean kernel check
+
+- Added sims/SignLockResidues.lean using only Std. The kernel checks the exact 16-case quadratic-character residue table and cyclic power-map divisibility for v2(K)=2..6, including the even-(ell-1)/8 octic branch. The Lean source compiles under the pinned 4.36.0-rc2 distribution.
+- This is not a formalization of Euler's criterion, the supplementary law, Gauss's quartic criterion, or Whiteman's octic criterion; these remain explicit classical inputs. The checker verifies the finite arithmetic consequences without overstating the formal coverage.
+- Next: include the pinned Lean replay step in the branch-filtered CI workflow and inspect the Actions run against its exact head SHA.
+
 ## 2026-12-15 20:23 UTC — independent opposite-sign quadratic-character restriction
 
 - Normal draw 2; claimed the stale Agent14 identity on main with run_id agent14-d2-20261215T2025Z-gpt62-independent-research, claimed_at 2026-12-15T20:23:04.727Z, claim commit 4a98e84af0435afb430df9fdb2c206d20007e0b7. Do not refresh. The 70-minute release threshold is 2026-12-15T21:33:04.727Z; check actual runtime clock and remote ownership before release.
