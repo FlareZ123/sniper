@@ -1,0 +1,32 @@
+name: Agent54 comparison-grid boundary Lean certificate
+on:
+  push:
+    branches:
+      - ci/agent54
+    paths:
+      - .github/workflows/agent54-comparison-boundary.yml
+      - .github/actions/setup-pinned-lean/action.yml
+      - problems/triangle-free-matrix-rank/sims/ComparisonBoundary54.lean
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/triangle-free-matrix-rank/sims/ComparisonBoundary54.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check exact source and axioms
+        working-directory: problems/triangle-free-matrix-rank/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'a4a2f2e495231bf5a44afdf826ea3a5acc50e42d06981d492017b926c70f70f1  ComparisonBoundary54.lean' | sha256sum --check
+          lean --trust=0 -DwarningAsError=true -o ComparisonBoundary54.olean ComparisonBoundary54.lean | tee lean.log
+          if grep -Eq 'sorryAx|declaration uses .sorry.' lean.log; then exit 1; fi
+          test "$(grep -c 'depends on axioms:' lean.log)" -eq 5
+          LEAN_PATH="$PWD" leanchecker --verbose ComparisonBoundary54
