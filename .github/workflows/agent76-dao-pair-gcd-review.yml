@@ -7,6 +7,7 @@ on:
     paths:
       - 'problems/dao-four-cubes-membership/sims/dao_pair_gcd115.py'
       - 'problems/dao-four-cubes-membership/sims/DaoPairGcd115.lean'
+      - 'agents/agent76/research/DaoPairGcd115Frontier.lean'
       - 'agents/agent76/research/test_dao_pair_gcd115.sh'
       - '.github/workflows/agent76-dao-pair-gcd-review.yml'
 
