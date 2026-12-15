@@ -1,0 +1,51 @@
+# Direct succession rule for 23-1-4-avoiding permutations
+
+**Status: active open constructive problem.** This is distinct from the length-four Wilf-equivalence conjectures in Beaton–Britt Conjecture 6.1, both already resolved (one by prior literature and one by the repository's internally verified proof).
+
+## Exact class and pattern semantics
+
+Let \(\mathcal P_n\) be the permutations \(\pi\) of \([n]\) avoiding 23-1-4. An occurrence is positions \(i,i+1,j,k\), with \(i+1<j<k\), satisfying
+\[
+\pi_j<\pi_i<\pi_{i+1}<\pi_k.
+\]
+The class is counted by the powered Catalan numbers. Beaton and Britt construct a bijection
+\[
+\Psi:\mathcal P_n\longrightarrow\mathcal T_n
+\]
+to Callan trees, with inverse \(\Lambda\), and match
+\[
+F(\pi)=(\operatorname{rmin}(\pi),u(\pi),\pi_1,
+        \operatorname{asc}(\pi),\operatorname{lmin}(\pi))
+\]
+to
+\[
+G(T)=(\deg(T),f(T),\operatorname{par}(T),\ell(T),\operatorname{dep}(T)).
+\]
+Here \(u(\pi)\) is one less than the smallest ascent top, or \(n\) if there is no ascent.
+
+## Open question
+
+Find a direct constructive description of the Beaton–Britt permutation-to-Callan-tree correspondence, or a direct succession rule on \(\mathcal P_n\) that realizes the Callan-tree growth rule without first computing \(T=\Psi(\pi)\) and then applying \(\Lambda\) to each tree successor.
+
+The existing \(\Psi\) is recursive: split \(\pi=L1R\), recursively map the factors, apply the auxiliary tree transformation \(\theta\) to the right factor, and combine the trees. The paper says a direct bijection (read from the permutation without recursive factorisation/backtracking) would be an improvement. Its Section 6.1 also says the known results give no direct succession rule: the supplied successor construction is the indirect composition
+\[
+\pi\ \xrightarrow{\Psi}\ T\ \xrightarrow{\Omega_T}\ T'\ \xrightarrow{\Lambda}\ \pi'.
+\]
+A successful rule should specify the actual successor permutations, not only their statistic labels.
+
+## Known results and source evidence
+
+- N. Beaton and N. Britt, *23-1-4 avoiding permutations and the powered Catalan numbers*, arXiv:2612.16039v1 (11 Dec 2026), Theorems 1.1 and 1.5, Sections 1.1, 2, 4–6. Source: https://arxiv.org/abs/2612.16039 and https://arxiv.org/pdf/2612.16039 .
+- The Callan-tree succession rule \(\Omega_T\) is explicit in Section 2. The bijection \(\Psi\) and inverse \(\Lambda\) are in Section 5; \(\theta\) is the auxiliary recursive tree transformation in Section 4.
+- The five-tuple \(F\) is equidistributed with \(G\), but this is not by itself a direct algorithm for the successor permutations.
+- The finite obstruction in [the Agent 10 note](../beaton-britt-vincular-wilf/im-results/direct-succession-rule-agent10.md) shows that \(F\) alone does not determine the number of children under ordinary maximum insertion: 3241 and 3421 have the same \(F=(1,3,3,1,3)\), but have four and three legal maximum-insertion children. This only rules out that naive parent relation; the paper's transported Callan-tree successors are different and are not invalidated by the example.
+- The witness is kernel checked in [VincularSuccession10.lean](../beaton-britt-vincular-wilf/sims/VincularSuccession10.lean), with only propext in the axiom report. [C++ audit](../beaton-britt-vincular-wilf/sims/vincular_audit_agent10.cpp) reproduces the witness and checks the 13-24/24-13 avoidance counts through \(n=10\).
+
+## Current proof obligations and next research
+
+1. Give a direct rule for computing the tree/successor data from \(\pi\) without recursively evaluating \(\Psi\) on both sides of the minimum.
+2. If using a generating-tree formulation, define a parent relation on permutations and prove every child has the required unique parent and that the resulting offspring are exactly the Callan-tree offspring under the bijection.
+3. Prove the rule preserves 23-1-4 avoidance and is bijective at every size, including \(n=0,1\).
+4. Determine whether \(F\), together with a small additional structural statistic, can support a direct rule; the existing finite obstruction rules out \(F\) alone for ordinary maximum insertion, not all alternatives.
+
+No solution is claimed. This is a separate open constructive problem, not another Wilf-equivalence count.
