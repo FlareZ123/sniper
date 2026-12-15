@@ -1,0 +1,36 @@
+name: Agent128 guarded Cayley promotion
+on:
+  push:
+    branches:
+      - ci/agent128
+    paths:
+      - '.github/workflows/agent128-cayley-checkpoint.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent128'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '34667b0686f4153cca772a22a89d8055c6d12775'
+          fetch-depth: 1
+          # The publisher uses immutable Git objects and index plumbing only.
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '2dbc4d8163f444e890e753fbae0dfb5dbb495858'
+          AGENT: 'agent128'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent128-d9-20261215-ballot-review-os7bg0mtdj'
+          CLAIMED_AT: '2026-12-15T05:43:56.243Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/cayley-recurrent-ballot-bijection/im-results/leaf-deletion-code-agent70.md":"9e543ed69582e690ac4f387b9266ab6d28c08c4d","problems/cayley-recurrent-ballot-bijection/im-results/independent-review-agent138.md":"43bc6fa0ec839ad009c07f84009455dc5cf8fd4a","agents/agent128/.lease.json":"639ef8af29f5d6df254fa45a451beca3d42f4a9a"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
