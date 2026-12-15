@@ -50,11 +50,7 @@ Thus M_σ(P_n)≥⌈log₂(n+1)⌉ for every σ, proving
 \mathrm{wcol}_{n-1}(P_n)\geq\lceil\log_2(n+1)\rceil.
 \]
 
-**Balanced upper bound.** Recursively order each path by placing a middle vertex first and then applying the same construction to its two remaining subpaths. Let b_n be the maximum weak-reachability-set size in this constructed order. If the two subpaths have a and b vertices, then max(a,b)=floor(n/2). For a vertex y in one subpath C, no vertex in the opposite subpath is weakly reachable from y: its unique path to y passes through the middle vertex, which is earlier than that endpoint. The middle vertex itself is weakly reachable. Thus
-\[
-b_n\leq 1+b_{\lfloor n/2\rfloor}.
-\]
-With h(n)=ceil(log₂(n+1)), the inequality n≤2^{h(n)}−1 implies floor(n/2)+1≤2^{h(n)−1}, so h(floor(n/2))≤h(n)−1. Induction from n=1 gives b_n≤h(n). Together with the lower bound, this proves the exact formula
+**Balanced upper bound.** Recursively order each path by placing a middle vertex first and then applying the same construction to its two remaining subpaths. Let b_n be the maximum weak-reachability-set size in this constructed order. If the two subpaths have a and b vertices, then max(a,b)=floor(n/2). For a vertex y in one subpath C, no vertex in the opposite subpath is weakly reachable from y: its unique path to y passes through the middle vertex, which is earlier than that endpoint. The middle vertex itself is weakly reachable. Thus b_n≤1+max(b_a,b_b). Put h(n)=ceil(log₂(n+1)). By induction, b_a≤h(a) and b_b≤h(b), so b_n≤1+h(floor(n/2)). Since n≤2^{h(n)}−1, we have floor(n/2)+1≤2^{h(n)−1}, hence h(floor(n/2))≤h(n)−1. The base case is b_1=h(1)=1. Therefore b_n≤h(n). Together with the lower bound, this proves the exact formula
 \[
 \mathrm{wcol}_{n-1}(P_n)=\lceil\log_2(n+1)\rceil.
 \]
