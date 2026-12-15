@@ -42,7 +42,7 @@ The direct 2-for-1 exchange and the longer path exchanges have one common form. 
 a_0,a_1,\ldots,a_{k+1}\in A,\qquad b_0,b_1,\ldots,b_k\in B,
 \]
 where k>=0. Assume:
-- b_0 is adjacent to a_0,a_1 and has no other A-neighbour;
+- b_0 is adjacent to a_0,a_1 (additional A-neighbours of selected b_i are harmless);
 - for every 1<=i<=k, b_i is adjacent to a_i,a_{i+1};
 - both endpoints a_0,a_{k+1} have internal A-neighbours outside U={a_0,...,a_{k+1}};
 - every x in B\{b_0,...,b_k} has at least two neighbours in A\U.
