@@ -65,7 +65,7 @@ def run():
 
     singleton_factor = Q(7, 4)
     six_block_product = singleton_factor * cutoff**6
-    binary_singleton_product = Q(3, 2) * cutoff**4
+    binary_singleton_product = Q(5, 4) * cutoff**3
     assert six_block_product < 1
     assert binary_singleton_product < 1
     assert boxes_checked == 1728
@@ -78,8 +78,8 @@ def run():
         "singleton_factor": str(singleton_factor),
         "six_block_product": str(six_block_product),
         "six_block_product_decimal": float(six_block_product),
-        "binary_singleton_four_block_product": str(binary_singleton_product),
-        "binary_singleton_four_block_product_decimal": float(binary_singleton_product),
+        "binary_singleton_three_block_product": str(binary_singleton_product),
+        "binary_singleton_three_block_product_decimal": float(binary_singleton_product),
     })
 
 
