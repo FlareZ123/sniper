@@ -1,0 +1,60 @@
+name: Agent47 independent SRG50 checked-cover search and Lean
+on:
+  push:
+    branches:
+      - ci/agent47
+    paths:
+      - '.github/workflows/agent47-srg50-review.yml'
+      - 'problems/asymmetric-depth-sparse-even/sims/matching47.cpp'
+      - 'problems/asymmetric-depth-sparse-even/sims/SRG50Review47.lean'
+      - 'problems/asymmetric-depth-sparse-even/sims/SparseFixedGap47.lean'
+      - 'problems/asymmetric-depth-sparse-even/sims/agent45-srg50-1.dat'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/asymmetric-depth-sparse-even/sims/matching47.cpp
+            problems/asymmetric-depth-sparse-even/sims/SRG50Review47.lean
+            problems/asymmetric-depth-sparse-even/sims/SparseFixedGap47.lean
+            problems/asymmetric-depth-sparse-even/sims/agent45-srg50-1.dat
+          sparse-checkout-cone-mode: false
+      - name: Verify immutable independent source and graph blobs
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object 'problems/asymmetric-depth-sparse-even/sims/matching47.cpp')" = 'd5ec1087f8a167adc5730fc14c4129175e7cb6d0'
+          test "$(git hash-object 'problems/asymmetric-depth-sparse-even/sims/SRG50Review47.lean')" = '5359f4b387361285935f91c47d336b7aaa002fa7'
+          test "$(git hash-object 'problems/asymmetric-depth-sparse-even/sims/SparseFixedGap47.lean')" = 'dcd59a8b88ee3d69ab4fb7947e3a6591c5a5d824'
+          test "$(git hash-object 'problems/asymmetric-depth-sparse-even/sims/agent45-srg50-1.dat')" = 'a60f0239906eddac92dab4c395980898e1489e5d'
+      - name: Compile strict and test both decision modes
+        run: |
+          set -euxo pipefail
+          cd problems/asymmetric-depth-sparse-even/sims
+          g++ -std=c++17 -O3 -march=native -pthread -Wall -Wextra -Werror matching47.cpp -o matching47
+          ./matching47 selftest
+          status=0
+          ./matching47 agent45-srg50-1.dat 26 0 1 1 1 > positive.log || status=$?
+          test "$status" = 2
+          grep '^WITNESS 0 ' positive.log
+          ./matching47 agent45-srg50-1.dat 27 0 4 1 2
+          ./matching47 agent45-srg50-1.dat 27 1200 1225 1 2
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel checking and named axiom audits
+        run: |
+          set -euxo pipefail
+          lean --version
+          for file in problems/asymmetric-depth-sparse-even/sims/SRG50Review47.lean problems/asymmetric-depth-sparse-even/sims/SparseFixedGap47.lean; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true "$file"
+          done
