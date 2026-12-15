@@ -23,8 +23,7 @@ theorem defect_identity (A B C : Nat)
     2 * A + 3 * B + 4 * C = 24 + (C - A) := by
   omega
 
-/-- A rank-three displacement vector, used for the cross-face alignment
-obstruction in the scalar profile (A,B,C)=(2,2,4). -/
+/-- A rank-three displacement vector, used for cross-face alignment. -/
 structure V3 where
   x : Int
   y : Int
@@ -32,6 +31,8 @@ structure V3 where
   deriving DecidableEq
 
 def vadd (a b : V3) : V3 := ⟨a.x + b.x, a.y + b.y, a.z + b.z⟩
+def vsub (a b : V3) : V3 := ⟨a.x - b.x, a.y - b.y, a.z - b.z⟩
+def vneg (a : V3) : V3 := ⟨-a.x, -a.y, -a.z⟩
 def vzero : V3 := ⟨0, 0, 0⟩
 
 /-- The two cross-face edge alignments force the third labels to coincide;
@@ -43,5 +44,19 @@ theorem pair_edge_alignment_conflict (u w c : V3)
   cases c
   simp [vadd, vzero] at hW hU ⊢
   omega
+
+/-- In a basis of the tetrahedral difference lattice, the direction v is
+neither of the two possible cross-pair directions u-v and v-w, even up to
+reversal. This is the final edge-direction obstruction for (4,0,4). -/
+def basisU : V3 := ⟨1, 0, 0⟩
+def basisV : V3 := ⟨0, 1, 0⟩
+def basisW : V3 := ⟨0, 0, 1⟩
+
+theorem cross_edge_direction_mismatch :
+    (basisV ≠ vsub basisU basisV ∧
+     basisV ≠ vneg (vsub basisU basisV)) ∧
+    (basisV ≠ vsub basisV basisW ∧
+     basisV ≠ vneg (vsub basisV basisW)) := by
+  decide
 
 end W5EqualityProfiles64
