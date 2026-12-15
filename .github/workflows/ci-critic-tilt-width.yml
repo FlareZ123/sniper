@@ -1,0 +1,39 @@
+name: Critic tilted least-width kernel replay
+on:
+  push:
+    branches: [ci/critic]
+    paths:
+      - 'problems/triangle-equal-width-quadrilaterals/formal/TiltWidthCritic.lean'
+      - '.github/workflows/ci-critic-tilt-width.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/triangle-equal-width-quadrilaterals/formal/TiltWidthCritic.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check exact proof and kernel replay
+        working-directory: problems/triangle-equal-width-quadrilaterals/formal
+        run: |
+          set -euo pipefail
+          test "$(git hash-object TiltWidthCritic.lean)" = a47656b6a49906601eeed9514ab0c9d51a248a90
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o TiltWidthCritic.olean TiltWidthCritic.lean | tee "$RUNNER_TEMP/tilt-axioms.txt"
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' "$RUNNER_TEMP/tilt-axioms.txt")" = 5
+          LEAN_PATH="$PWD" leanchecker TiltWidthCritic
