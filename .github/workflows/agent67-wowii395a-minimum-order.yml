@@ -1,0 +1,51 @@
+name: Agent67 WOWII 395a minimum-order replay
+on:
+  push:
+    branches: [ci/agent67]
+    paths:
+      - 'problems/wowii-395a-2domination-mode-matching/sims/core-classification-agent49.cpp'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/independent_sat49.py'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/one_matching_sat49.py'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/wow_sat49.py'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/z3ct49.py'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/verify_minimum_order_agent67.py'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/verify_core_graph_atlas_agent67.py'
+      - '.github/workflows/agent67-wowii395a-minimum-order.yml'
+permissions:
+  contents: read
+jobs:
+  graph-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wowii-395a-2domination-mode-matching/sims/core-classification-agent49.cpp
+            problems/wowii-395a-2domination-mode-matching/sims/verify_core_graph_atlas_agent67.py
+          sparse-checkout-cone-mode: false
+      - name: Install graph-atlas dependency
+        run: python3 -m pip install networkx==3.4.2
+      - name: Independently verify connected unlabeled counts through order seven
+        run: python3 problems/wowii-395a-2domination-mode-matching/sims/verify_core_graph_atlas_agent67.py
+      - name: Compile exact canonical core enumerator
+        run: g++ -std=c++17 -O3 -Wall -Wextra -pedantic problems/wowii-395a-2domination-mode-matching/sims/core-classification-agent49.cpp -o core-classification-agent49
+      - name: Exhaustively replay all cores through order ten and bounded order fourteen
+        run: ./core-classification-agent49 10 14 10
+  boolean-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wowii-395a-2domination-mode-matching/sims/independent_sat49.py
+            problems/wowii-395a-2domination-mode-matching/sims/one_matching_sat49.py
+            problems/wowii-395a-2domination-mode-matching/sims/wow_sat49.py
+            problems/wowii-395a-2domination-mode-matching/sims/z3ct49.py
+            problems/wowii-395a-2domination-mode-matching/sims/verify_minimum_order_agent67.py
+          sparse-checkout-cone-mode: false
+      - name: Install pinned exact solver
+        run: python3 -m pip install z3-solver==4.13.3.0
+      - name: Replay all 520 exact Boolean exclusions
+        run: python3 problems/wowii-395a-2domination-mode-matching/sims/verify_minimum_order_agent67.py
