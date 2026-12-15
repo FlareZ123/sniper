@@ -1,0 +1,46 @@
+name: Agent41 dimension-free rate-ratio TP2 replay
+on:
+  push:
+    branches: [ci/agent41]
+    paths:
+      - '.github/workflows/agent41-tp2-near-uniform.yml'
+      - 'problems/multinomial-top-k-increment-monotonicity/sims/NearUniformRankTwo41.lean'
+      - 'problems/multinomial-top-k-increment-monotonicity/sims/near_uniform_rank_two41.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/multinomial-top-k-increment-monotonicity/sims/NearUniformRankTwo41.lean
+            problems/multinomial-top-k-increment-monotonicity/sims/near_uniform_rank_two41.py
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay literal source norms and exact scalar tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/multinomial-top-k-increment-monotonicity/sims
+          test "$(git hash-object near_uniform_rank_two41.py)" = 4a24403cbb6363f769908a694ec6ca9b5b596303
+          python near_uniform_rank_two41.py
+      - name: Strict Lean compilation and separate kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/multinomial-top-k-increment-monotonicity/sims
+          test "$(git hash-object NearUniformRankTwo41.lean)" = 3898aef2cc7d5376f962da8c0a0ffc7a4cfac714
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o NearUniformRankTwo41.olean NearUniformRankTwo41.lean | tee lean.log
+          test "$(grep -c 'depends on axioms:' lean.log)" -eq 6
+          ! grep -Eq 'sorryAx|ofReduceBool' lean.log
+          ! grep 'depends on axioms:' lean.log | grep -Ev '\[(propext, Classical.choice, Quot.sound|propext, Quot.sound)\]
+          LEAN_PATH="$PWD" leanchecker NearUniformRankTwo41
+
+          LEAN_PATH="$PWD" leanchecker NearUniformRankTwo41
