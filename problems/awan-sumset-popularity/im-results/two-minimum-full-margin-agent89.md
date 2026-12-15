@@ -104,3 +104,66 @@ For k=5 the all-population threshold equivalence is already established at autho
 ## Exact diagnostic
 
 [awan89_two_minima_full_domain.py](../sims/awan89_two_minima_full_domain.py) constructs finite integer matrices, checks saturation by gcd of all minors, independently bounds all active coefficient rays by the largest nonzero row minor, and checks minimum corners and their disjointness in every anchor. Local deterministic run --trials 2000 --seed 89 across k=5,...,12: realized all 2,770 tested admissible small-offset pairs, including 32 with a+b=k; 14,019 generic saturated random constructions including 945 with g=3, 932 with b=1, and 4,402 with a<=h/10. These are exact finite checks, not substitutes for the analytic density proof.
+
+
+## 7. All-weight sharpening: arbitrary skew with s above an absolute k-dependent constant
+
+The comparable-weight hypothesis can be removed, except for finitely many bounded shortest weights. More precisely, for every fixed k>=5 there are s0(k),h0(k),c_k,C_k such that for every h>=h0(k) and 2<=s<=t<=h, the unconditional upper bound is
+
+    N_dom <= C_k q^(k-2) (s^(k-4)/t) a^(k-3) min(a,g)min(b,g),
+             q>=C_k h^2.
+
+If s>=s0(k) and b>=1,g>=3,a+b>=k, the reverse inequality with c_k holds for
+
+    q>=C_k st h^(k-4).
+
+In particular the exact existence domain holds for all unbounded shortest weights, even when s/h tends to zero arbitrarily fast. The upper bound and the necessary domain hold without a lower restriction on s. We make no uniform existence assertion for the remaining bounded s<s0(k).
+
+### 7.1 Upper count retaining individual weight scales
+
+In Section 1 retain the s-scale for u-positive entries on I and A_l on K, and the t-scale for v-negative magnitudes on J. This gives O_k(s^(i+m-2)t^(j-1)) long choices, rather than O_k(h^(k-3)). After division by the shortest-basis determinant asymp_k st, the resulting bound is
+
+    C_k q^(k-2) s^(k-j-3)t^(j-2) a^(k-j-2)b^(j-1)
+        min(a,g)min(b,g).
+
+Its ratio for j+1 versus j is tb/(sa)<=1, because t=a+g,s=b+g and a>=b. Hence j=1 is maximal and gives the asserted all-weight upper. This is valid even when s and t are very unequal.
+
+### 7.2 Skew family
+
+If s>=h/4, Sections 2-5 apply with delta=1/4; their required scale q>=C_k h^(k-2) is comparable to st h^(k-4) in this region. It remains to construct s<h/4, so b=s-g<s, t=h-b>3h/4, a=h-s>3h/4 and a asymp t.
+
+Use again coprime c,d in the rectangles of Section 2; they are bounded by small multiples of s (apart from the rounding to 1), and c+d<g. Use the rows
+
+    (s,c), (-d,-t), (-A_1,B_1), ..., (-A_m,B_m),
+
+with sum A_l=s-d and sum B_l=t-c. Independently choose the first r=m-1 A_l in intervals of radius epsilon*s about (s-d)/m and the first r B_l in intervals of radius epsilon*t about (t-c)/m. The last entries are forced. For s>=s0(k), all A_l and B_l are positive, comparable to s and t respectively, and B_l>A_l because t>3s. The weights satisfy
+
+    w(u+v)=t+d<=h,   w(u-v)=s+t-c-d>h,
+
+with both mediants strictly heavier than t. The Farey monotonicity proof gives shortest independent columns. There are Theta_k(s^r t^r min(a,g)min(b,g)) matrices in the family before sieving.
+
+### 7.3 Skew saturation and exact genericity without bounded coefficient count
+
+As in Section 3, only primes p|N=st-cd can prevent saturation, and the two fixed rows determine a nonzero line L_p. For small fixed p, uniform CRT in the s- and t-length intervals gives the same positive product over (1-p^(-r)), now uniformly as s grows (t>=s). For larger primes, distinguish the projection of L_p onto the A-coordinate of a free row (-A_l,B_l). If it is nonzero, fixing A_l determines B_l mod p, giving bad fraction O_k(p^(-r)) for p<=t. For p>t at most one divides N<t^2, and the fraction is O_k(t^(-r)). If the projection is zero then A_l must vanish mod p; the probability is O_k(p^(-r)) for p<=s and is zero for p>s, since 0<A_l<s. Summable tails and the fixed CRT lower bound yield positive density for all s>=s0(k), uniformly in t/s.
+
+It is not valid to exclude genericity hyperplanes by counting all active coefficient vectors in a fixed rectangle here: h/s can be unbounded. Instead the shortest-independent rounding estimate gives
+
+    w(Au+Bv)>=|B|(t-s/2).
+
+Since 2t-s>h, every active non-axis primitive direction, up to simultaneous sign, has B=1. The crossing first mediant v-u is inactive, so all active non-axis directions are v+j u with integers j>=0. Their evaluations on the first fixed row are c+js, all distinct positive and distinct from s (0<c<s), and on the second are -t-jd, with absolute values all distinct and >d. At each K row the evaluations are B_l-jA_l, while u evaluates to -A_l. All are nonzero and have distinct absolute values as long as
+
+    A_l does not divide 2B_l.
+
+Indeed a zero, equality with |u_l|, or equal absolute values at j!=j' would respectively imply B_l=jA_l, B_l=(j+/-1)A_l, or 2B_l=(j+j')A_l. This divisibility test controls arbitrarily long active horizontal fans in one step. Conditional on the A_l, each B_l varies over an interval of length asymp_k t (for the last row, fix all but one free B), and the forbidden fraction is O_k(1/A_l+1/t)=O_k(1/s). The finite union over rows loses O_k(1/s), which is smaller than the positive saturation density for s0(k) sufficiently large. Thus the generic saturated fraction remains uniformly positive.
+
+All non-axis rays in this construction are strictly heavier than t, so the two axes are the only active primitive rays of weight <=t. A fixed saturated plane can therefore arise from at most eight choices of signed/swapped basis, even in this skew regime. We obtain Omega_k(s^r t^r min(a,g)min(b,g)) distinct planes with determinant asymp_k st.
+
+### 7.4 Sharp realization scale
+
+The complementary-lattice proof in Section 4 of the all-k theorem works for any determinant Delta asymp st: the main tuple count is Omega(q^(k-2)/Delta) when q>=C_k Delta, and the extra-active-relation exclusion is O_k(q^(k-3) h^(k-4)) when q>=C_k Delta h. Taking q>=C_k st h^(k-4), with k>=5, meets both requirements and makes the error at most half the main count. This gives the lower bound
+
+    Omega_k(q^(k-2) (st)^(k-4) min(a,g)min(b,g)).
+
+Since a asymp t in the skew regime, it agrees with the all-weight upper from Section 7.1. Together with the comparable construction this proves the claimed all-weight extension.
+
+This is a uniform theorem for every sufficiently large shortest weight; the proof explicitly avoids an assumption that the number of active rays stays bounded as h/s grows. It does not impose any unproved bound on scalar pair sums.
