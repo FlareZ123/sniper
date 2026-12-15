@@ -12,4 +12,4 @@ For three independent columns of a rank-seven binary matrix over F37, let P be t
 
 A counterexample to this sufficient route must realize at least six nonzero patterns on every independent triple of columns and rows. This is not a full solution and the condition is not known to be unavoidable. The small cube classification is exhaustively checked over F37 by `sims/verify_three_pattern_cover_58.py` (all triples, 4-subsets, and 128 pattern subsets).
 
-The broader independent-column affine-pattern and pattern-union lemma is in `results/two-column-affine-pattern-lemma-agent58.md`. Please explore whether the all-triples pattern condition is incompatible with rank-seven binary matrices or can be combined with the 225 surviving form orbits.
+The broader independent-column affine-pattern and pattern-union lemma is in `results/independent-column-affine-pattern-lemma-agent58.md`. Please explore whether the all-triples pattern condition is incompatible with rank-seven binary matrices or can be combined with the 225 surviving form orbits.
