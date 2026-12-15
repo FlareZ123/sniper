@@ -34,6 +34,12 @@ and
 \]
 The conditional maximum distribution is not log-concave. Normalizing by the total weight does not change the sign of this inequality.
 
+The failure persists even if the coordinate-weight ratio is itself log-concave and nonincreasing. Take
+\[
+ g_1=(1,2,4,4,2,1),\qquad g_2=(1,2,4,4,4,4).
+\]
+Both are positive log-concave, and \(g_1/g_2=(1,1,1,1,1/2,1/4)\) is also positive, log-concave and nonincreasing. At total 5 the maximum masses are \((32,12,5)\) at \(k=3,4,5\), so \(12^2=144<160=32\cdot5\). Thus a simple monotone likelihood-ratio alignment condition, even combined with log-concavity of the ratio, is not sufficient either.
+
 ## Consequence and scope
 
 The common-coordinate-weight hypothesis in the existing theorem cannot simply be weakened to “each coordinate has a log-concave weight sequence.” The counterexample does not affect the equal-weight theorem, the unweighted bounded-composition theorem, or the verified solution count. It also does not rule out useful heterogeneous subclasses (for example, additional alignment or likelihood-ratio hypotheses); those require separate statements and proofs.
