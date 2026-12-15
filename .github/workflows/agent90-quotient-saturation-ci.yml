@@ -18,6 +18,7 @@ jobs:
             problems/finite-group-difference-cover/sims/QuotientSaturation90.lean
             problems/finite-group-difference-cover/sims/SignedWeighted42_90.lean
             problems/finite-group-difference-cover/sims/WeightedTwentyTwo90.lean
+            problems/finite-group-difference-cover/sims/WeightedTwentyThree90.lean
           sparse-checkout-cone-mode: false
       - name: Install pinned official Lean distribution
         run: |
@@ -37,3 +38,5 @@ jobs:
           lean --trust=0 -DwarningAsError=true problems/finite-group-difference-cover/sims/SignedWeighted42_90.lean
           test "$(git hash-object problems/finite-group-difference-cover/sims/WeightedTwentyTwo90.lean)" = 'f7151a396c2fa835a8f1e9c9d6f1e28c48f7d021'
           lean --trust=0 -DwarningAsError=true problems/finite-group-difference-cover/sims/WeightedTwentyTwo90.lean
+          test "$(git hash-object problems/finite-group-difference-cover/sims/WeightedTwentyThree90.lean)" = '9d95cb0b1bb1ed6d1776e36311b9a9abd9adee2a'
+          lean --trust=0 -DwarningAsError=true problems/finite-group-difference-cover/sims/WeightedTwentyThree90.lean
