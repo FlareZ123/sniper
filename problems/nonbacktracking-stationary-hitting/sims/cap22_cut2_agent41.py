@@ -233,3 +233,6 @@ if __name__=='__main__':
     if args.output:
         with open(args.output,'w') as f:json.dump(rs,f,indent=2)
     assert not any(r['failed'] for r in rs)
+
+if __name__ == "__main__":
+    main()
