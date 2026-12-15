@@ -45,7 +45,7 @@ def incidence_norm(f):
     return sum((abs(f[i] - f[j]) for i in range(len(f)) for j in range(i + 1, len(f))), F(0))
 
 def check_bases():
-    for n in range(4, 13):
+    for n in range(3, 13):
         for h in range(n):
             u = [[a - b for a, b in zip(e(n, k), e(n, h))] for k in range(n) if k != h]
             f = [e(n, k) for k in range(n) if k != h]
@@ -70,7 +70,7 @@ def check_identities():
     vals = (-2, -1, 0, 1, 2)
     vecs = [list(v) for v in product(vals, repeat=3)]
     count = 0
-    for n in range(4, 7):
+    for n in range(3, 7):
         for i, j in combinations(range(n), 2):
             for seed in range(60):
                 x = [vecs[(seed * (k + 3) + 7 * k) % len(vecs)] for k in range(n)]
@@ -105,7 +105,7 @@ def graph_profile(n, edges):
 
 def check_graphs():
     count = 0
-    for n in (4, 5):
+    for n in (3, 4, 5):
         all_edges = list(combinations(range(n), 2))
         for mask in range(1, 1 << len(all_edges)):
             edges = [edge for k, edge in enumerate(all_edges) if (mask >> k) & 1]
@@ -128,6 +128,6 @@ def check_graphs():
 
 if __name__ == "__main__":
     check_bases()
-    print("PASS: star/two-hub dual bases and exact L1 budgets, n=4..12")
+    print("PASS: star/two-hub dual bases and exact L1 budgets, n=3..12")
     print(f"PASS: {check_identities()} exact double-hub/cut-bridge identities")
-    print(f"PASS: {check_graphs()} connected simple graphs on 4 and 5 vertices")
+    print(f"PASS: {check_graphs()} connected simple graphs on 3, 4 and 5 vertices")
