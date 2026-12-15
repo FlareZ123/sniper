@@ -1,0 +1,21 @@
+name: Agent115 fractional near-cover algebra
+on:
+  push:
+    branches: [ci/agent115]
+    paths:
+      - 'problems/sikora-kuc-tournament-parity/im-results/fractional-near-code-cover-agent115.md'
+      - 'problems/sikora-kuc-tournament-parity/im-results/check_fractional_near_cover115.py'
+      - '.github/workflows/agent115-fractional-near-cover.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/sikora-kuc-tournament-parity/im-results
+          sparse-checkout-cone-mode: true
+      - name: Exact rational moment, Gram, matching, and localized overlap diagnostics
+        run: python3 problems/sikora-kuc-tournament-parity/im-results/check_fractional_near_cover115.py
