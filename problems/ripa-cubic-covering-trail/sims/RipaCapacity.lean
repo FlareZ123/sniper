@@ -29,7 +29,7 @@ theorem saturated_low_link_budget (s e sep low high overlap : Nat)
     (hcost : s + 2*e <= low)
     (htotal : sep + low + high + overlap = 3)
     (hsat : s + 2*e = 3) :
-    sep = 0 /\\ low = 3 /\\ high = 0 /\\ overlap = 0 := by omega
+    sep = 0 ∧ low = 3 ∧ high = 0 ∧ overlap = 0 := by omega
 
 /-- Prefix and suffix cardinalities, with inclusion-exclusion for their union. -/
 theorem cut21 (k p s o : Nat) (hk : k ≤ 21)
