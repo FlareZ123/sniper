@@ -1,0 +1,59 @@
+name: Agent18 three-site K5 sink-strengthened certificates
+on:
+  push:
+    branches:
+      - ci/agent18
+    paths:
+      - 'problems/edge-mapping-exclusive-ps/sims/three5_strong.py'
+      - 'problems/edge-mapping-exclusive-ps/sims/three_ledger_strong.py'
+      - '.github/workflows/agent18-three-k5-strong.yml'
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: 4
+            label: q12-hard
+            keys: '4:48:10,4:48:11,4:48:12,4:49:10,4:49:11,4:49:12'
+          - profile: 5
+            label: q8-dense-a
+            keys: '5:23:7,5:23:8,5:31:7,5:31:8,5:45:7,5:45:8'
+          - profile: 5
+            label: q8-dense-b
+            keys: '5:47:7,5:47:8,5:61:6,5:61:7,5:61:8'
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/edge-mapping-exclusive-ps/sims
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Compile strict Lean checker and verify all residual CNFs
+        run: |
+          set -euxo pipefail
+          lean --version
+          cadical --version
+          cd problems/edge-mapping-exclusive-ps/sims
+          lean --trust=0 -DwarningAsError=true -c "$RUNNER_TEMP/check.c" Mask594LRAT33.lean
+          leanc -O2 -o "$RUNNER_TEMP/check" "$RUNNER_TEMP/check.c"
+          python3 three5_strong.py --profiles ${{ matrix.profile }} --keys '${{ matrix.keys }}' --root /tmp/three5-strong --limit 120 --level 6 --cadical "$(command -v cadical)" --checker "$RUNNER_TEMP/check" --workers 2
+      - name: Preserve exact manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: three5-strong-${{ matrix.label }}-manifest
+          path: /tmp/three5-strong/manifest.json
