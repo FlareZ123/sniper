@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Add the extremal row-multiplicity cut to Agent 113's corrected matcher."""
+from __future__ import annotations
+import argparse
+from pathlib import Path
+import matching_support_agent113 as base
+
+ROW_PARITY_CUT = r"""
+ // If eight pair-sum edges form a matching, their disjoint supports are
+ // a basis of col([Z,U]). Hence every [Z,U] column is constant on pairs;
+ // at n=17 the singleton coordinate is zero. This forces the Z-row parity.
+ int zcount[16] = {};
+ for (int i=0; i<c.n; ++i) {
+   int type = 0;
+   for (int bit=0; bit<4; ++bit) if ((c.z[bit]>>i)&1) type |= 1<<bit;
+   ++zcount[type];
+ }
+ bool max_pair_parity = true;
+ if (c.n == 16) {
+   for (int type=0; type<16; ++type) if (zcount[type]&1) max_pair_parity = false;
+ } else if (c.n == 17) {
+   if (!(zcount[0]&1)) max_pair_parity = false;
+   for (int type=1; type<16; ++type) if (zcount[type]&1) max_pair_parity = false;
+ }
+ if (!max_pair_parity) {
+   vector<int> edge_vars;
+   int constant_edges = 0;
+   for (int i=0; i<c.n; ++i) for (int j=i+1; j<c.n; ++j) {
+     if (member[i][j] == -1) ++constant_edges;
+     else edge_vars.push_back(member[i][j]);
+   }
+   int bound = 7 - constant_edges;
+   if (bound < 0) s.clause({});
+   else if (bound == 0) {
+     for (int v : edge_vars) s.clause({-v});
+   } else if (bound < (int)edge_vars.size()) {
+     // Sequential counter: seq[i][j] is forced by >=j true inputs
+     // among edge_vars[0..i]. The overflow clauses forbid input k+1.
+     int count = (int)edge_vars.size();
+     vector<vector<int>> seq(count, vector<int>(bound+1, 0));
+     for (int i=0; i<count-1; ++i) {
+       int upto = min(bound, i+1);
+       for (int j=1; j<=upto; ++j) {
+         seq[i][j] = s.var();
+         if (j == 1) {
+           s.clause({-edge_vars[i], seq[i][j]});
+           if (i > 0 && seq[i-1][j]) s.clause({-seq[i-1][j], seq[i][j]});
+         } else {
+           if (i > 0 && seq[i-1][j]) s.clause({-seq[i-1][j], seq[i][j]});
+           if (i > 0 && seq[i-1][j-1]) s.clause({-edge_vars[i], -seq[i-1][j-1], seq[i][j]});
+         }
+       }
+     }
+     for (int i=1; i<count; ++i)
+       if (seq[i-1][bound]) s.clause({-edge_vars[i], -seq[i-1][bound]});
+   }
+ }
+"""
+
+
+def allows_maximum(row_types: list[int], n: int) -> bool:
+    counts = [row_types.count(t) for t in range(16)]
+    if n == 16:
+        return all(c % 2 == 0 for c in counts)
+    if n == 17:
+        return counts[0] % 2 == 1 and all(c % 2 == 0 for c in counts[1:])
+    return True
+
+
+def selftest() -> None:
+    base.selftest()
+    assert "int bound = 7 - constant_edges;" in ROW_PARITY_CUT
+    assert "if (c.n == 16)" in ROW_PARITY_CUT and "else if (c.n == 17)" in ROW_PARITY_CUT
+    assert allows_maximum([0]*8+[1]*2+[2]*2+[3]*2+[4]*2, 16)
+    assert not allows_maximum([0]*7+[1]*3+[2]*2+[3]*2+[4]*2, 16)
+    assert allows_maximum([0]*9+[1]*2+[2]*2+[3]*2+[4]*2, 17)
+    assert not allows_maximum([0]*8+[1]*3+[2]*2+[3]*2+[4]*2, 17)
+    print("ROW-PARITY SELFTEST PASS: extremal multiplicity conditions for n=16,17")
+
+
+def patch(source: Path, output: Path) -> None:
+    base.patch(source, output)
+    text = output.read_text()
+    if text.count(base.ANCHOR) != 1:
+        raise SystemExit("base patch did not preserve the unique SAT-save anchor")
+    output.write_text(text.replace(base.ANCHOR, ROW_PARITY_CUT + "\\n" + base.ANCHOR))
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="command", required=True)
+    sub.add_parser("selftest")
+    p = sub.add_parser("patch")
+    p.add_argument("--source", type=Path, required=True)
+    p.add_argument("--output", type=Path, required=True)
+    args = ap.parse_args()
+    if args.command == "selftest":
+        selftest()
+    else:
+        patch(args.source, args.output)
+
+
+if __name__ == "__main__":
+    main()
