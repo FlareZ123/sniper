@@ -7,8 +7,8 @@ def life(rank, length, v):
     return min(rank[v], length)
 
 def compatible(a, b):
-    ra, ma = a
-    rb, mb = b
+    ma, ra = a
+    mb, rb = b
     for v in range(len(ra)):
         for w in range(len(ra)):
             if life(ra, ma, v) > life(ra, ma, w) and life(rb, mb, v) > life(rb, mb, w):
@@ -42,7 +42,6 @@ def check_case(k, arms):
     if all(good):
         assert total <= k + 1, (k, arms, total)
         return True
-    # Merge the third arm into the first member of a nonpath pair.
     i, j = next(pair for pair, ok in zip(pairs, good) if not ok)
     third = 3 - i - j
     merged = merge_first(arms[i], arms[third])
@@ -50,8 +49,7 @@ def check_case(k, arms):
     return False
 
 def main():
-    exhaustive = 0
-    all_path = 0
+    exhaustive = all_path = 0
     for k in (2, 3):
         ps = list(permutations(range(k + 1)))
         for lengths in product(range(1, k + 3), repeat=3):
@@ -63,7 +61,6 @@ def main():
     rng = Random(430617)
     sampled = 0
     for k in range(4, 11):
-        ps = list(permutations(range(k + 1)))
         for _ in range(5000):
             arms = tuple((rng.randint(1, 2 * k + 4), tuple(rng.sample(range(k + 1), k + 1))) for _ in range(3))
             all_path += check_case(k, arms)
