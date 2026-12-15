@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from itertools import combinations
 
 Graph = Mapping[int, set[int]]
 
@@ -14,8 +15,8 @@ def verify_two_domination(adj: Graph, chosen: set[int]) -> bool:
 def find_path_exchange(adj: Graph, side_a: set[int], side_b: set[int], max_depth: int = 8):
     """Find U subset A and S subset B with |U|=|S|+1 and D=(A-U) union S 2-dominating.
 
-    Start with b0 whose two A-neighbours are a0,a1. One endpoint of this
-    initial pair is the fixed start; the other is extended along a simple
+    Start with b0 and any two distinct A-neighbours a0,a1. One endpoint
+    of this initial pair is fixed; the other is extended along a simple
     alternating path b1-a2, b2-a3, ... . Both A-endpoints must have an
     internal A-neighbour outside U. Every unselected B-vertex must retain
     two A-neighbours outside U. This gives direct 2-for-1 exchanges (depth 0)
@@ -71,13 +72,11 @@ def find_path_exchange(adj: Graph, side_a: set[int], side_b: set[int], max_depth
         return None
 
     for b0 in sorted(side_b):
-        if len(cross[b0]) != 2:
-            continue
-        a0, a1 = sorted(cross[b0])
-        for start, endpoint in ((a0, a1), (a1, a0)):
-            result = extend((a0, a1), (b0,), start, endpoint, 0)
-            if result is not None:
-                return result
+        for a0, a1 in combinations(sorted(cross[b0]), 2):
+            for start, endpoint in ((a0, a1), (a1, a0)):
+                result = extend((a0, a1), (b0,), start, endpoint, 0)
+                if result is not None:
+                    return result
     return None
 
 
