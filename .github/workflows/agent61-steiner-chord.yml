@@ -1,0 +1,19 @@
+name: Agent61 exact Steiner-centered chord optimum
+on:
+  push:
+    branches:
+      - ci/agent61
+    paths:
+      - 'problems/square-chord-half-area-avoidance/sims/steiner_optimizer_agent61.py'
+      - 'problems/square-chord-half-area-avoidance/sims/symmetric_optimizer_agent61.py'
+      - '.github/workflows/agent61-steiner-chord.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact rational Fourier energy margins
+        run: python3 problems/square-chord-half-area-avoidance/sims/steiner_optimizer_agent61.py
