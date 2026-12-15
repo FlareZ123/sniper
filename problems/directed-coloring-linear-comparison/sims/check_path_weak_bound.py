@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Finite regression checks for the path-family weak-coloring argument.
-
-The proof for all n is in the dossier and the binary-split arithmetic is
-kernel-checked in PathWeakBound.lean. These checks are finite sanity tests,
-not a substitute for the induction proof.
-"""
+"""Finite regression checks for the path-family weak-coloring argument."""
 from itertools import permutations, product
 
 
@@ -32,6 +27,15 @@ def expected(n):
     return m
 
 
+def balanced_order(vertices):
+    if not vertices:
+        return []
+    middle = len(vertices) // 2
+    return ([vertices[middle]]
+            + balanced_order(vertices[:middle])
+            + balanced_order(vertices[middle + 1:]))
+
+
 def topological_order(n, directions):
     outgoing = [[] for _ in range(n)]
     indegree = [0] * n
@@ -53,7 +57,7 @@ def topological_order(n, directions):
     for i, v in enumerate(order):
         rank[v] = i
     assert all(rank[u] < rank[v] for u in range(n) for v in outgoing[u])
-    return order, outgoing
+    return rank, outgoing
 
 
 def main():
@@ -61,12 +65,13 @@ def main():
         optimum = min(weak_count(order) for order in permutations(range(n)))
         assert optimum == expected(n), (n, optimum, expected(n))
 
+    for n in range(1, 129):
+        constructed = weak_count(balanced_order(list(range(n))))
+        assert constructed == expected(n), (n, constructed, expected(n))
+
     for n in range(2, 8):
         for directions in product((0, 1), repeat=n - 1):
-            order, outgoing = topological_order(n, directions)
-            rank = [0] * n
-            for i, v in enumerate(order):
-                rank[v] = i
+            rank, outgoing = topological_order(n, directions)
             plus_sizes = []
             for y in range(n):
                 seen, stack = {y}, [y]
@@ -80,6 +85,7 @@ def main():
             assert max(plus_sizes) == 1
 
     print("PASS: exact weak coloring numbers of P_n for 1 <= n <= 8")
+    print("PASS: balanced median orders attain the bound through P_128")
     print("PASS: all 126 orientations of P_n, 2 <= n <= 7, are acyclic")
     print("PASS: topological order forces one-sided weak parameter 1")
 
