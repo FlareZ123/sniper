@@ -1,0 +1,33 @@
+name: Agent81 Li-Morgan-Siegrist proof cores
+on:
+  push:
+    branches:
+      - ci/agent81
+    paths:
+      - 'problems/li-morgan-siegrist-mittag-leffler/sims/LiMorgan81.lean'
+      - '.github/workflows/agent81-li-morgan.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/li-morgan-siegrist-mittag-leffler/sims/LiMorgan81.lean
+            /.github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Replay exact series and curvature lemmas
+        shell: bash
+        run: |
+          set -euo pipefail
+          proof=problems/li-morgan-siegrist-mittag-leffler/sims/LiMorgan81.lean
+          test "$(git hash-object "$proof")" = 2995462ff2a365c6f8054c187546aaaaf414209a
+          lean -DwarningAsError=true -t0 "$proof" | tee "$RUNNER_TEMP/li-morgan-axioms.txt"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/li-morgan-axioms.txt")" = 4
+          ! grep -E 'sorryAx|native_decide|Lean.ofReduceBool' "$RUNNER_TEMP/li-morgan-axioms.txt"
