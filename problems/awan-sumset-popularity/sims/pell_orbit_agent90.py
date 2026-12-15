@@ -21,6 +21,32 @@ def pell_coordinates(a: int, b: int):
     return d, t, v, x, y
 
 
+def factorization(n: int):
+    out = {}
+    d = 2
+    while d * d <= n:
+        while n % d == 0:
+            out[d] = out.get(d, 0) + 1
+            n //= d
+        d += 1
+    if n > 1:
+        out[n] = out.get(n, 0) + 1
+    return out
+
+
+def pell_ideal_bound(n: int) -> int:
+    assert n > 0 and n % 2 == 1
+    count = 1
+    for p, exponent in factorization(n).items():
+        if p % 8 in (3, 5):
+            if exponent % 2:
+                return 0
+        else:
+            assert p % 8 in (1, 7)
+            count *= exponent + 1
+    return count
+
+
 def same_unit_orbit(x1: int, y1: int, x2: int, y2: int) -> bool:
     norm = x1 * x1 - 8 * y1 * y1
     assert norm < 0
@@ -104,6 +130,9 @@ def main():
     d = 1821
     n = 384 * d + 7
     assert n == 699271 and n % 8 == 7
+    assert pell_ideal_bound(n) == 2
+    assert pell_ideal_bound(175) == 2  # 5^2 is inert; 7 splits.
+    assert pell_ideal_bound(35) == 0   # inert 5 has odd valuation.
     assert all(n % p for p in range(2, 837))
     assert binom4(0) + binom4(12) == d
     assert pell_coordinates(0, 12)[3:] == (1151, 503)
@@ -112,7 +141,7 @@ def main():
     gaussian_P = (1 + 1) * (2 + 1)
     assert (gaussian_P + 1) // 2 == 3
     print(f"PASS: binomial identities; 24 same-orbit and 24 conjugate-unit powers; "
-          f"{levels} levels; {comparisons} exact same-level orbit comparisons; D=1821")
+          f"{levels} levels; {comparisons} exact same-level orbit comparisons; ideal counts; D=1821")
 
 
 if __name__ == "__main__":
