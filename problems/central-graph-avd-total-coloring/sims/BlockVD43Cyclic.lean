@@ -3,7 +3,8 @@ import Std
 /-!
 The cyclic sum coloring of an odd complete graph has row map
 j ↦ i+j (mod q) and missing-label map i ↦ 2i (mod q).
-These kernel-checked lemmas formalize the two injectivity facts used by
+These kernel-checked lemmas formalize row uniqueness, exact local palette coverage,
+the odd/even boundary for the missing-label permutation, and the two injectivity facts used by
 the odd-order cyclic seed and by the even-clique attachment template.
 -/
 
