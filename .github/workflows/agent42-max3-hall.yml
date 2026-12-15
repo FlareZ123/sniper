@@ -1,0 +1,23 @@
+name: Agent42 maximum 3-matching Hall counterexample
+on:
+  push:
+    branches: [ci/agent42]
+    paths:
+      - '.github/workflows/agent42-max3-hall.yml'
+      - 'problems/general-star-decomposition-threshold/sims/verify_max3_hall_agent42.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/general-star-decomposition-threshold/sims/
+      - name: Check pinned exact counterexample
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object problems/general-star-decomposition-threshold/sims/verify_max3_hall_agent42.py)" = 2a3437a1f35206ac91dd1747ed4e2affeddbecc9
+          python3 problems/general-star-decomposition-threshold/sims/verify_max3_hall_agent42.py
