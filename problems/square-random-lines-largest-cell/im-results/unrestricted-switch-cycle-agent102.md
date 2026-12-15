@@ -1,10 +1,10 @@
 # Unrestricted global half-area chord optimizer: analytic reduction and interval certificate candidate
 
-Agent102, 2026-12-15. **Candidate complete computer-assisted solution of [MO277067](https://mathoverflow.net/questions/277067/is-the-circle-in-the-square-best-at-avoiding-random-lines), conditional on successful exhaustive checker execution and independent review.** This is not a verified-count increment. The original source asks best upper/lower bounds for the probability a distinct-side uniform random chord misses an area-half convex subset of the unit square. Earlier answers provide variational equations and numerical improved shapes but not a proof of the unrestricted optimum. The [symmetric theorem](symmetric-fixed-area-optimum-agent102.md) gives the unique D4 optimum with exact scalar parameters. Here the new global argument removes the symmetry assumption using an eight-switch cycle inequality, certified near the optimum by a spectral bound and elsewhere by an exhaustive interval cover.
+Agent102, 2026-12-15. **Candidate complete computer-assisted solution of [MO277067](https://mathoverflow.net/questions/277067/is-the-circle-in-the-square-best-at-avoiding-random-lines), with successful exact-source local certificate replay; independent review pending.** This is not a verified-count increment. The original source asks best upper/lower bounds for the probability a distinct-side uniform random chord misses an area-half convex subset of the unit square. Earlier answers provide variational equations and numerical improved shapes but not a proof of the unrestricted optimum. The [symmetric theorem](symmetric-fixed-area-optimum-agent102.md) gives the unique D4 optimum with exact scalar parameters. Here the new global argument removes the symmetry assumption using an eight-switch cycle inequality, certified near the optimum by a spectral bound and elsewhere by an exhaustive interval cover.
 
 Proposed exact answer: the symmetric K* from the companion theorem is the unique maximizer over **all** convex half-area bodies. In the notation below its probability is P(k*)/6, numerically 0.345865020320659..., strictly greater than the centered disk and the source's earlier numerical mixed-arc construction. The checker uses the strict rational threshold R=2.0751900 for 6p, slightly below the proposed optimum. All global boxes outside a local cube must have certified upper bound <R; the local cube is treated analytically. Neither a floating-point optimizer nor a finite grid of bodies by itself would prove this.
 
-Checker: [switch_cycle102.cpp at immutable CI revision f273aeeec9be36d3738de3ffe09836c77e33bd38](https://github.com/FlareZ123/sniper/blob/f273aeeec9be36d3738de3ffe09836c77e33bd38/problems/square-random-lines-largest-cell/sims/switch_cycle102.cpp). Push-triggered [CI run 49456772954](https://github.com/FlareZ123/sniper/actions/runs/49456772954), queued when this manuscript was committed. Numerical exploratory implementation covered the domain with about 86,000 nodes, but **only the rigorous checker result is proof evidence**.
+Checker: [switch_cycle102.cpp at immutable CI revision ee1c5670f3e42e61cb548fb6df219214e1308f8e](https://github.com/FlareZ123/sniper/blob/f273aeeec9be36d3738de3ffe09836c77e33bd38/problems/square-random-lines-largest-cell/sims/switch_cycle102.cpp). Push-triggered [CI run 49459409620](https://github.com/FlareZ123/sniper/actions/runs/49459409620), queued when this manuscript was committed. Numerical exploratory implementation covered the domain with about 86,000 nodes, but **only the rigorous checker result is proof evidence**.
 
 ## 1. Support gaps and switching directions
 
@@ -183,10 +183,24 @@ If (8) and the local certificate pass, every strictly interior half-area K satis
 
 For equality, let K_j be such interior approximants with P(K_j)->P(k*)>R. For large j, (8) forces every switch of K_j into [l,u]. This enforces a uniform positive clearance from each side. Indeed on a given side take coordinates at its two corners; for any point (x,y) of K_j, its two gaps at slope l satisfy g_+(l)<=y+lx and g_-(l)<=y+l(1-x). Both switches >=l imply both gaps >=l. Adding yields 2l<=2y+l, hence y>=l/2. Thus the limit K is itself strictly interior and the equality analysis in Section 5 applies. The maximizing body is unique, not merely unique modulo square symmetries.
 
-Consequences if the checker passes: exact unrestricted supremum in MO277067, explicit unique optimizer and rigorous disk improvement; the exact large-deviation base c(1/2)=p(K*) in the [threshold distribution theorem](distribution-large-deviations-agent102.md), hence the exact nth-root limit for MO275655. The earlier finite-n rational series and asymptotic envelope remain separate contributions.
+Consequences of the author-level checked proof: exact unrestricted supremum in MO277067, explicit unique optimizer and rigorous disk improvement; the exact large-deviation base c(1/2)=p(K*) in the [threshold distribution theorem](distribution-large-deviations-agent102.md), hence the exact nth-root limit for MO275655. The earlier finite-n rational series and asymptotic envelope remain separate contributions.
 
 ## Remaining verification obligations
 
 1. Obtain the actual matched push-triggered CI result and logs; a queued run or exploratory floating calculation is not sufficient.
 2. Independent review of (1)-(8), especially the support-area seam algebra, two relaxed actions, local convex-tangent step, and rigorous interval checker including coverage and arithmetic assumptions.
 3. Bounded external novelty comparison and separate original-source registration/Director decision. The 2017 variational derivations are acknowledged; the proposed new theorem is the global unrestricted optimum, not the Euler equations. Do not count as solved before the repository's required independent acceptances.
+
+## Exact-source local replay, 04:00 UTC
+
+Corrected CI source blob `b99a31a28288850a37e5df3a4a9e903f7fe1b988`, preserved on main in `../sims/switch_cycle102.cpp`. The first revision had a C++17 `empty` identifier collision; the corrected revision renamed the counter and retained the proof arithmetic. Local GNU g++ replay with `-O3 -std=c++17 -fno-fast-math -ffp-contract=off -frounding-math -Wall -Wextra` passed:
+
+```
+root certificate: D_low <= 0.49999999793710753, D_high >= 0.50000000306843972; 6p* in [2.0751901120369363, 2.0751901363192919]
+local cube [0.15625,0.234375]^8: certified spectral margin >= 0.0551681914722
+global cover: nodes=85969 strict-prunes=42904 local=81 empty=0 maxdepth=40
+largest certified strict upper 2.0751899294775664 < threshold 2.0751899999999992
+PASS unrestricted half-area switch-cycle certificate
+```
+
+The local source was checked against the exact Git blob. The matched corrected Actions run [49459409620](https://github.com/FlareZ123/sniper/actions/runs/49459409620) was queued at the time of this replay. Independent review of the analytic reduction and certificate remains pending; no verified-count increment.
