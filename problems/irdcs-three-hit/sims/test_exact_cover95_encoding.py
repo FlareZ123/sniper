@@ -7,7 +7,7 @@ from pathlib import Path
 
 import solve_exact_2000_agent95 as model
 
-N, LO, HI = 2000, 497, 1504
+N, LO, HI = 2000, 500, 1501
 
 
 def read_cnf(path):
@@ -89,28 +89,19 @@ def crt_point(a, d, b, e):
 
 
 def test_crt_interval_theorem():
-    forced = range(223, 375)
-    high = range(501, 630)
-    nine = range(201, 223)
-    for d in forced:
-        for a in range(1, d + 1):
-            k = 1 + (N - a) // d
-            if 4 <= k <= 8:
-                assert a <= LO and a + (k - 1) * d >= HI
-    for d in high:
-        for a in range(1, d + 1):
-            if 1 + (N - a) // d == 4:
-                assert a <= LO and a + 3 * d >= HI
-    for d in nine:
-        for a in range(1, d + 1):
-            if 1 + (N - a) // d == 9:
-                assert a <= LO and a + 8 * d >= HI
-
-    moduli = list(forced) + list(high) + list(nine)
+    moduli = range(201, 630)
     pairs = 0
     compatible_start_pairs = 0
-    for i, d in enumerate(moduli):
-        for e in moduli[i + 1:]:
+    for d in moduli:
+        for a in range(1, d + 1):
+            k = 1 + (N - a) // d
+            if 4 <= k <= 9:
+                b = a + (k - 1) * d
+                assert a <= LO and b >= HI, (d, a, k, b)
+
+    ds = list(moduli)
+    for i, d in enumerate(ds):
+        for e in ds[i + 1:]:
             g = math.gcd(d, e)
             period = d // g * e
             if period > HI - LO + 1:
@@ -123,29 +114,21 @@ def test_crt_interval_theorem():
                         assert x is not None, (d, e, g, period, a, b)
                         assert x % d == a % d and x % e == b % e
                         compatible_start_pairs += 1
-    assert pairs == 118
-    assert compatible_start_pairs == 77218
+    assert pairs == 207
+    assert compatible_start_pairs == 133413
     print(json.dumps({"crt_pairs": pairs,
                       "compatible_start_pairs_checked": compatible_start_pairs,
                       "common_interval": [LO, HI],
-                      "max_period": 1008}, sort_keys=True))
+                      "max_period": 1002}, sort_keys=True))
+
 
 
 def test_model_hook():
     rows = []
-    for d in range(223, 375):
-        a = d
+    for d in range(201, 630):
+        a = d if d <= 500 else 1
         k = 1 + (N - a) // d
-        rows.append((a, d, k, tuple(range(a, N + 1, d)), 0))
-    for d in range(501, 630):
-        a = 1
-        k = 1 + (N - a) // d
-        assert k == 4
-        rows.append((a, d, k, tuple(range(a, N + 1, d)), 0))
-    for d in range(201, 223):
-        a = d
-        k = 1 + (N - a) // d
-        assert k == 9
+        assert 4 <= k <= 9, (d, a, k)
         rows.append((a, d, k, tuple(range(a, N + 1, d)), 0))
     with tempfile.TemporaryDirectory() as td:
         p = Path(td) / "crt.cnf"
@@ -153,7 +136,7 @@ def test_model_hook():
         cnf.variables = len(rows)
         stats = model.add_crt_residue_conflicts(cnf, rows)
         cnf.close()
-    assert stats["crt_modulus_pairs"] == 118
+    assert stats["crt_modulus_pairs"] == 207
     assert stats["crt_residue_groups"] > 0
     assert stats["crt_row_occurrences"] >= 2 * stats["crt_residue_groups"]
     print(json.dumps({"synthetic_crt_encoding": stats}, sort_keys=True))

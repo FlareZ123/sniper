@@ -375,21 +375,17 @@ def signed_price_cuts(rows):
 
 
 def add_crt_residue_conflicts(cnf, rows):
-    """Add exact CRT interval-conflict AMOs for mandatory row families.
+    """Add exact CRT interval-conflict AMOs for all candidate row moduli.
 
-    Every forced 223..374 row (4..8 hits), high 501..629 four-hit row,
-    and low 201..222 nine-hit row contains [629,1497]. If two such rows
-    have starts congruent modulo gcd(d,e) and lcm(d,e)<=1008, CRT gives
-    a common point in that interval. Hence their residue choices conflict.
+    Every allowed row with 201<=d<=629 and 4<=k<=9 contains [500,1501].
+    If two such rows have starts congruent modulo gcd(d,e) and
+    lcm(d,e)<=1002, CRT gives a common point in that interval.
     """
     from math import gcd
 
-    eligible = {d: [] for d in
-                list(range(201, 223)) + list(range(223, 375)) + list(range(501, 630))}
+    eligible = {d: [] for d in range(201, 630)}
     for rid, (a, d, k, points, slack) in enumerate(rows, 1):
-        if (223 <= d <= 374 and 4 <= k <= 8) or \
-           (501 <= d <= 629 and k == 4) or \
-           (201 <= d <= 222 and k == 9):
+        if 201 <= d <= 629 and 4 <= k <= 9:
             eligible[d].append((rid, a))
 
     pairs = groups = occurrences = 0
@@ -397,7 +393,7 @@ def add_crt_residue_conflicts(cnf, rows):
     for i, d in enumerate(mods):
         for e in mods[i + 1:]:
             g = gcd(d, e)
-            if d // g * e > 1008:
+            if d // g * e > 1002:
                 continue
             pairs += 1
             left_by_residue = {}
@@ -417,6 +413,7 @@ def add_crt_residue_conflicts(cnf, rows):
         "crt_residue_groups": groups,
         "crt_row_occurrences": occurrences,
     }
+
 
 
 def encode(n, rows, forced, cnf_path):
