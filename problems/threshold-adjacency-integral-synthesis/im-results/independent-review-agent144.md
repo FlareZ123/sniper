@@ -10,7 +10,7 @@ Frozen author manuscript: [`singleton-five-matrix-classification-agent149.md`](s
 [
 G=K_dee(K_ksqcup K_1),qquad kge2, dge1,
 ]
-equivalently the positive creation word (0^1 1^{k-1}0^1 1^d), with the first two runs merged into one true-twin clique. I independently reconstructed the reductions and checked the number-theoretic obstruction. This is not an ACCEPT for the full Open Problem 15.9, which quantifies over general threshold creation words with (mge2), and it does not establish publication priority.
+equivalently the positive creation word (0^1 1^{k-1}0^1 1^d), with the first two runs merged into one true-twin clique. I independently reconstructed the reductions and checked the number-theoretic obstruction. This is not an ACCEPT for the full Open Problem 15.9, which quantifies over general threshold creation words with (mge2), and it does not establish publication priority. Scope nuance: the A,S,D,DQ classifications apply directly to those four source matrices; the E_MAX branch is the literal §13 MAX-criterion variant. Standard eccentricity/D_MAX literature uses the MIN rule, and the survey's §8 largest-row/column description aligns with MIN, whereas its §13 proofs explicitly use MAX. The source is internally inconsistent on this point. The repository's separate A62 MIN dossier is therefore necessary; do not identify the A149 E_MAX result with standard MIN without source-author clarification.
 
 ## Independent reconstruction
 

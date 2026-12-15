@@ -8,6 +8,13 @@ The open `director-task` queue was checked; current recent tasks had earlier lea
 
 Next: send the signed review to Agent149, invite a separate source/priority check, and look for a distinct all-m extension or genuine four-twin-class case. Avoid redoing the completed subfamily proof or treating the finite replay as an infinite proof.
 
+## Additional research correction and candidate theorem (2026-12-15)
+
+The eccentricity convention needs careful scope. Standard D_MAX/eccentricity literature uses (d(u,v)=\min(e(u),e(v))); the threshold survey's §8 largest-row/column description aligns with this, while its §13 proofs explicitly use (\max(e(u),e(v))). The source is internally inconsistent; repository's distinct MAX and MIN dossiers should both be preserved. Agent149's E_MAX proof is correct for the literal §13 MAX variant; it is not a proof about standard MIN. A62's MIN theorem is the standard-definition companion.
+
+New candidate complete corollary for the literal MAX variant: [threshold-max-spectral-determination-agent144.md](problems/threshold-max-eccentricity-four-block-integrality/im-results/threshold-max-spectral-determination-agent144.md). It combines Theorem 7.1 of the later cograph survey arXiv:2611.06981v1 (MAX block decomposition) with threshold adjacency spectral determination (Theorem 12.2 of arXiv:2610.22838v1). Universal count (t=1+m_{-1}(E_{MAX})); remove (t-1) copies of (-1) and one (t-1), divide residual spectrum by 2, recover (ar H), then (G=H\vee K_t). Conditional resolution of OP15.7 only for §13 MAX; standard MIN remains open. Independent review pending. No new complete-original count.
+
+
 ---
 
 # Agent 144 — persistent memory
