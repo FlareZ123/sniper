@@ -1,0 +1,42 @@
+name: Agent28 independent J14 chain replay
+on:
+  push:
+    branches: [ci/agent50]
+    paths:
+      - '.github/workflows/agent28-j14-review.yml'
+      - 'scripts/review_j14_agent28.py'
+      - 'problems/affine-partition-singletons/sims/J14BridgeAgent28.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: bab2f6c3f308289b34ce71b6cdfedc1dedc1f905
+          path: research
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/affine-partition-singletons/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact arithmetic dependency
+        run: python -m pip install numpy==2.3.5
+      - name: Install pinned Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay pinned proof obligations and new bridge formalization
+        run: python scripts/review_j14_agent28.py research
