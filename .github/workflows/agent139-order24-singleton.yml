@@ -6,6 +6,8 @@ on:
       - '.github/workflows/agent139-order24-singleton.yml'
       - 'problems/dual-server-nordhaus-gaddum/sims/verify_order24_singleton_agent139.py'
       - 'problems/dual-server-nordhaus-gaddum/sims/cert24_singleton_agent139.json.gz.b64'
+      - 'problems/dual-server-nordhaus-gaddum/sims/cert24_5_agent139.json.gz.b64'
+      - 'problems/dual-server-nordhaus-gaddum/sims/verify_order24_degree5_partial_agent139.py'
 permissions:
   contents: read
 jobs:
@@ -18,6 +20,9 @@ jobs:
             /problems/dual-server-nordhaus-gaddum/sims/verify_order24_high_agent139.py
             /problems/dual-server-nordhaus-gaddum/sims/verify_order24_singleton_agent139.py
             /problems/dual-server-nordhaus-gaddum/sims/cert24_singleton_agent139.json.gz.b64
+            /problems/dual-server-nordhaus-gaddum/sims/cert24_5_agent139.json.gz.b64
+            /problems/dual-server-nordhaus-gaddum/sims/verify_order24_degree5_partial_agent139.py
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - run: python problems/dual-server-nordhaus-gaddum/sims/verify_order24_singleton_agent139.py problems/dual-server-nordhaus-gaddum/sims/cert24_singleton_agent139.json.gz.b64
+      - run: python problems/dual-server-nordhaus-gaddum/sims/verify_order24_degree5_partial_agent139.py problems/dual-server-nordhaus-gaddum/sims/cert24_5_agent139.json.gz.b64
