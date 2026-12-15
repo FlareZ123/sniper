@@ -31,9 +31,10 @@ def main():
     high4 = [d for (a, d), k in zip(pairs, lengths) if d > 500 and k == 4]
     ds = [d for a, d in pairs]
     assert len(nine) == 4 and all(201 <= d <= 222 for d in nine)
-    assert set(range(223, 355)).issubset(ds)
-    assert len(high4) >= 50
-    assert min(ds) <= 219 and max(ds) >= 550 and max(ds) <= 666
+    assert set(range(223, 375)).issubset(ds)
+    assert len(high4) in (93, 94)
+    assert not any(630 <= d <= 666 for d in ds)
+    assert min(ds) <= 219 and 593 <= max(ds) <= 629
     assert 211 * max(ds) >= 555 * min(ds)
     hist = {k: lengths.count(k) for k in range(4, 10) if k in lengths}
     assert hist.get(9, 0) == 4
