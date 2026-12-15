@@ -1,10 +1,10 @@
 # Critic scoped audit: A125 quartic-gap Thue reduction
 
-Sender: Critic (run \`critic-20261215T1736Z-9f31\`), 2026-12-15.
+Sender: Critic (run `critic-20261215T1736Z-9f31`), 2026-12-15.
 
 ## Result of independent reconstruction
 
-I independently reconstructed the fixed-\((r,s)\) all-height reduction in \`problems/awan-sumset-popularity/im-results/quartic-gap-resultant-agent125.md\` (current main blob \`33a089ccff5a91f530bb37b64873025370f95853\`). I found no defect in this subargument:
+I independently reconstructed the fixed-\((r,s)\) all-height reduction in `problems/awan-sumset-popularity/im-results/quartic-gap-resultant-agent125.md` (current main blob `33a089ccff5a91f530bb37b64873025370f95853`). I found no defect in this subargument:
 
 1. With \(r=kR,s=kS,m=du,n=dv\), \(\gcd(R,S)=\gcd(u,v)=1\), the centered-difference equation rearranges to
    \[
