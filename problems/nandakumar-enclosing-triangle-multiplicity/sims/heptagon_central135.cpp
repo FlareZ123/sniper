@@ -81,6 +81,21 @@ void singleton135(I H,I J,I a,I C,I B){
  if((cube(2*a+P)-27*P).h<=0)throw Reject{"sharp product"};
  // Chord cap: P^(1/3)+C^(1/3)<1, where C=|Z-P|^2.
  if((1-P-C).h<=0||(cube(1-P-C)-27*P*C).h<=0)throw Reject{"chord product"};
+ // Root-free skew-secant prefilter. Put Pi(x,P)=4P^2+(x^2+18x-27)P+4x^3.
+ // Pi(a0,P)=0 for a0=f(m0), P=4m0^3/(1+m0)^2, and Pi is increasing in x.
+ // If P<4(29/100)^3/(1+29/100)^2 then m0<29/100 and
+ // a0<f(29/100). On [a,a0], Pi' <= (2f(29/100)+18)P+12f(29/100)^2.
+ // Thus a0-a >= -Pi(a,P)/M. If also P>(3/8)^3 and P<3/8,
+ // then (lambda-P)(a0-a) >= (3/8-P)(-Pi)/M.
+ I xrf=I::rat(29,100), qlo=I::rat(27,512), qhi=I::rat(3,8);
+ I qcap=4*cube(xrf)/sq(1+xrf);
+ I pi=4*sq(P)+(sq(a)+18*a-27)*P+4*cube(a);
+ if(P.l>qlo.h&&P.h<qhi.l&&P.h<qcap.l&&pi.h<0){
+   I a0up=f135(xrf);
+   I deriv=(2*a0up+18)*P+12*sq(a0up);
+   I secantLower=(qhi-P)*(-pi)/deriv;
+   if((secantLower-B).l>0)throw Reject{"root-free skew secant"};
+ }
  I lam=monotone135(P,[](I m){return cube(m);});
  I m0=monotone135(P,[](I m){return 4*cube(m)/sq(1+m);});
  I a0=f135(m0);

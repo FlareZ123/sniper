@@ -1,4 +1,4 @@
-// Exact regression for the independent skew-secant filter in #6243.
+// Exact regression for the independent root-free skew-secant filter in #6243.
 #define HEPTAGON_CENTRAL135_NO_MAIN
 #include "heptagon_central135.cpp"
 #undef HEPTAGON_CENTRAL135_NO_MAIN
@@ -20,13 +20,13 @@ int main() {
   try {
     singleton135(H, J, a, C, B);
   } catch (Reject e) {
-    if (std::string(e.reason) == "skew secant") {
-      std::cout << "PASS: old filters and sharp min-height pass; skew secant rejects exact rational witness\n";
+    if (std::string(e.reason) == "root-free skew secant") {
+      std::cout << "PASS: earlier filters pass; root-free skew secant rejects without m0/lambda bisection\n";
       return 0;
     }
     std::cerr << "unexpected rejection stage: " << e.reason << "\n";
     return 2;
   }
-  std::cerr << "FAIL: exact rational witness passed the skew secant\n";
+  std::cerr << "FAIL: exact rational witness passed the root-free skew secant\n";
   return 3;
 }
