@@ -27,7 +27,7 @@ jobs:
         run: |
           cd problems/metered-permutation-invariance/sims/
           test "$(git hash-object two_site_rank_sharp_agent63.py)" = fe866849823eb14ebc82128261272c2a5003d445
-          test "$(git hash-object TwoSiteRankSharp63.lean)" = 2a391cdeaed9b4b870d0246690833c8189b4c233
+          test "$(git hash-object TwoSiteRankSharp63.lean)" = 4456f3e09be74119482063a1eeb23ce0f87aeefa
           python3 two_site_rank_sharp_agent63.py > "$RUNNER_TEMP/rank-witness.json"
           grep -q '"nonfull_literal_states_checked": 1320' "$RUNNER_TEMP/rank-witness.json"
           grep -q '"full_literal_states_checked": 360' "$RUNNER_TEMP/rank-witness.json"
