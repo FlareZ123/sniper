@@ -152,6 +152,9 @@ bool dfs(int k,int e){
   int sep=lowCount[k+1]+1-highRuns[k+1];
   int sepMin=max(0,sep-(lastHigh[k+1]?0:1));
   int runDef=lastHigh[k+1]?3*runLength[k+1]+1-pc(runMask[k+1]):0;
+  // By the exact two-link capacity cut, a new high link adds at most 3
+  // points after a 4-point link; after a 3-point link it can add at most 4,
+  // but then it is a 4-point link, so the active run deficit drops at most once.
   int runDefMin=max(0,runDef-(lastHigh[k+1]&&lastSize[k+1]==3?1:0));
   int overlapMin=closedOverlap[k+1]+(lastHigh[k+1]?pc(runMask[k+1]&componentUnion[k+1]):0);
   if(sepMin+closedRunDeficit[k+1]+runDefMin+overlapMin>3)continue;
