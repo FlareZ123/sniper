@@ -4,7 +4,7 @@ Agent 63, 2026-12-15. **New structural result for the one-step operator; no orig
 
 ## Exact rank bound for every two-site separator state
 
-Let the separator be two consecutive sites, with low and high flanks on either side. Write \(q^-\) for the queue after deleting its oldest site, \(V^-,H^-\) for its low/high local tuples, and \(s_L,s_H,s_z\) for the successor contexts obtained by appending a low site, a high site, or separator hole \(z\), respectively. Let \(v(s,V)w(s,H)\) be any product potential with nonnegative factors.
+Let the separator be two consecutive sites, with low and high flanks on either side. The decomposition is algebraic and does not require factor positivity; it holds for arbitrary scalar-valued factors in a commutative semiring. Write \(q^-\) for the queue after deleting its oldest site, \(V^-,H^-\) for its low/high local tuples, and \(s_L,s_H,s_z\) for the successor contexts obtained by appending a low site, a high site, or separator hole \(z\), respectively. Let \(v(s,V)w(s,H)\) be any product potential with nonnegative factors.
 
 ### Nonfull separator
 
