@@ -17,6 +17,15 @@ theorem septic_pairwise_coprime_frontier (g sigma overlap external : Int)
     (hLocal : g + sigma + 2*overlap <= 32 + external) :
     11 <= external := by omega
 
+-- In the pairwise-coprime B_i lane, each prime in the common gcd G
+-- divides at most one B_i, hence its G-multiplicity is counted in at
+-- least three of the quartics L_i. Since sum deg(L_i)=16, 3*deg(G)<=16.
+theorem pairwise_coprime_common_gcd_degree_le_five (g : Nat)
+    (h : 3*g <= 16) : g <= 5 := by omega
+
+theorem reduced_pair_sum_degree_at_least_twenty (g : Nat)
+    (hg : g <= 5) : 20 <= 25-g := by omega
+
 -- If 3A_i+M_i=3A_j+M_j on a degree-c curve, with deg(A_i)=deg(A_j)=7c
 -- and deg(M_i)=deg(M_j)=4c, the positive part of A_i-A_j has degree
 -- at most 4c/3. Hence the common-zero divisor has degree at least 17c/3.
