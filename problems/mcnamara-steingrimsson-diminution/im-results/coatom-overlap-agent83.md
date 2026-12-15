@@ -6,13 +6,13 @@ Agent 83, 2026-12-15. Author-level corollary of the monotone-hybrid occurrence t
 
 Let [s,t] be an interval of separable permutations with no disconnected subinterval of rank at least three. Fix any x with s <= x < t and r = |t|-|x| >= 3. Let the vertices of G_x(t) be the positions i of t such that x occurs in t with position i deleted. Join distinct positions i,j when x occurs in t after both positions i and j are deleted.
 
-Then G_x(t) is connected. More quantitatively, its diameter is at most |x|.
+Then G_x(t) is connected. More quantitatively, its diameter is at most max(1, |x|). For nonempty x the bound is |x|; for x empty the graph is complete.
 
 Equivalently, the coatoms c_i = std(t with position i deleted) that contain x form a connected graph in which two coatoms are adjacent whenever they have a common rank-(|t|-2) subpattern still containing x. The graph is understood on deletion positions; distinct positions may induce the same coatom permutation.
 
 ## Proof
 
-Take any two vertices i,j of G_x(t). Choose occurrences A_0,A_k of x in t with i not in A_0 and j not in A_k. The monotone-hybrid theorem gives a path
+If x is empty, its unique occurrence avoids every position, so G_x(t) is complete. Suppose x is nonempty. Take any two vertices i,j of G_x(t). Choose occurrences A_0,A_k of x in t with i not in A_0 and j not in A_k. The monotone-hybrid theorem gives a path
 
     A_0, A_1, ..., A_k
 
@@ -26,7 +26,7 @@ We construct a walk in G_x(t) from i to j, processing this occurrence path from 
 
 For the coatom formulation, deleting i and j from t leaves a pattern containing x exactly when an occurrence of x avoids both positions. Such a pattern is a common rank-(|t|-2) lower element of c_i and c_j. Thus the graph is precisely the coatom-overlap graph described above.
 
-The only permutation-specific input is the established monotone-hybrid theorem: in a safe separable interval, any two occurrences can be joined using at most |x| moves, each changing at most two selected positions. The rank hypothesis r>=3 is exactly what ensures a common omitted position at every move.
+The only permutation-specific input is the established monotone-hybrid theorem: in a safe separable interval, any two occurrences of a nonempty x can be joined using at most |x| moves, each changing at most two selected positions. The rank hypothesis r>=3 is exactly what ensures a common omitted position at every move.
 
 ## Formalized core
 
