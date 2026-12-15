@@ -1,0 +1,47 @@
+name: HAMP high-rank exact census and kernel check
+
+on:
+  push:
+    branches:
+      - ci/agent85
+    paths:
+      - .github/workflows/hamp-high-agent85.yml
+      - problems/random-sumset-fringe-tail/sims/HampHigh85.lean
+      - problems/random-sumset-fringe-tail/sims/rank4_divots_agent85.cpp
+
+permissions:
+  contents: read
+
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify source hashes and reproduce rank-four connected census
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' '86e8624c800548b7c1fa9de0fbb3d3995a756b0312f92c5cf0bc959b760b7a1c' 'problems/random-sumset-fringe-tail/sims/rank4_divots_agent85.cpp' '946ad31dda25f09566c7b6e6c766257f3c2d4cc76cb9f3f6491aa6a8e4b41f35' 'problems/random-sumset-fringe-tail/sims/HampHigh85.lean' | sha256sum --check
+          g++ -O3 -std=c++20 -fopenmp problems/random-sumset-fringe-tail/sims/rank4_divots_agent85.cpp -o "$RUNNER_TEMP/rank4"
+          OMP_NUM_THREADS=2 "$RUNNER_TEMP/rank4" 4
+          OMP_NUM_THREADS=2 "$RUNNER_TEMP/rank4" 4 exact | tee "$RUNNER_TEMP/rank4.log"
+          diff -u problems/random-sumset-fringe-tail/im-results/rank4_exact_replay.txt "$RUNNER_TEMP/rank4.log"
+      - name: Check nine Lean declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true problems/random-sumset-fringe-tail/sims/HampHigh85.lean | tee "$RUNNER_TEMP/kernel.log"
+          diff -u problems/random-sumset-fringe-tail/im-results/HampHigh85-lean-replay.txt "$RUNNER_TEMP/kernel.log"
