@@ -9,7 +9,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 RESEARCH = ROOT / "agents" / "agent142" / "research"
 RUNS = [
     [sys.executable, str(RESEARCH / "zhai_phasefree142.py"),
