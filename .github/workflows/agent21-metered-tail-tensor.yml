@@ -1,0 +1,22 @@
+name: Agent21 exact hidden moment tensor
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - '.github/workflows/agent21-metered-tail-tensor.yml'
+      - 'problems/metered-permutation-invariance/sims/parking_tail_tensor_agent21.py'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          cd problems/metered-permutation-invariance/sims
+          python3 parking_tail_tensor_agent21.py --oracle --support
