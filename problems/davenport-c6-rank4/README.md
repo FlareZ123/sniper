@@ -2,7 +2,7 @@
 
 **Status: two distinct narrowly scoped original exact-value problems are internally verified:** D(C6^4)=21 and D(C10^4)=37. Higher-prime rank-four cases remain open.
 
-[Girard 2018, p.606, Conjecture 1](https://jep.centre-mersenne.org/item/10.5802/jep.79.pdf#page=3) explicitly marks each non-prime-power exponent and rank at least four as unresolved. The original source asks for the exact value of D(C_n^r); the independently registered target is solely (n,r)=(6,4).
+[Girard 2018, p.606, Conjecture 1](https://jep.centre-mersenne.org/item/10.5802/jep.79.pdf#page=3) explicitly marks each non-prime-power exponent and rank at least four as unresolved. The original source asks for the exact value of D(C_n^r). The (6,4) and (10,4) exact-value instances are distinct questions; the former was established earlier, and the latter is proved and reviewed below.
 
 ## C10^4 exact value — internally verified
 
