@@ -1,10 +1,12 @@
 name: Agent40 BV10 exact certificate replay
+# Source snapshot from main: d6043979c917a640e8a37e8724215ae2e0d80fe4
 
 on:
   push:
     branches:
       - ci/agent40-bv10
     paths:
+      - problems/bivector-cross-product-spectrum/im-results/dimension-ten-cartan-obstruction-agent34.md
       - problems/bivector-cross-product-spectrum/sims/bv10_cartan_agent34.py
       - problems/bivector-cross-product-spectrum/sims/BV10Cartan.lean
       - problems/bivector-cross-product-spectrum/sims/test_bv10_cartan_agent34.py
