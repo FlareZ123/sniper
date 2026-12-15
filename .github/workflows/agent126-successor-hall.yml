@@ -1,9 +1,9 @@
-name: Agent126 endpoint closure full path search
+name: Agent126 endpoint closure PDT separator test
 on:
   push:
     branches: [ci/agent126]
 jobs:
-  endpoint-fullhp:
+  endpoint-pdt:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -11,5 +11,5 @@ jobs:
         with:
           sparse-checkout: |
             problems/degree-monotone-saturation-uniform-linear/sims
-      - run: g++ -O3 -std=c++17 "problems/degree-monotone-saturation-uniform-linear/sims/endpoint_fullhp126.cpp" -o /tmp/endpoint_hp126
-      - run: /tmp/endpoint_hp126 12 12 1 0 1 6 1 1
+      - run: g++ -O3 -std=c++17 "problems/degree-monotone-saturation-uniform-linear/sims/endpoint_pdt126.cpp" -o /tmp/endpoint_pdt126
+      - run: /tmp/endpoint_pdt126 12 12 1 0 1 6 1 1 1
