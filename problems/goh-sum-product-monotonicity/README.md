@@ -9,7 +9,7 @@ Marcel K. Goh asks whether, for finite nonempty subsets of the real numbers, (1)
 Two companion investigations are now complete at author level:
 
 1. Arbitrary B: the sharp minimum size of A for unbounded positive-integer deficits is three, proved below.
-2. The constraint B=hA: [positive arithmetic progressions](ap-monotonicity.md) of size at most four are provably monotone, while a seven-term progression gives deficit four and an eight-term progression gives deficit two at smaller h. This narrows the minimum AP size to 5–7; exact arithmetic and independent Lean numerical checks are included. 
+2. The constraint B=hA: [positive arithmetic progressions](ap-monotonicity.md) of size at most five are provably monotone, while a seven-term progression gives deficit four and an eight-term progression gives deficit two at smaller h. This narrows the minimum AP size to 6–7; exact arithmetic and independent Lean numerical checks are included. 
 
 ## Theorem
 
