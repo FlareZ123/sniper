@@ -1,0 +1,23 @@
+name: Agent31 sigma-ten orientation probe
+on:
+  push:
+    branches: [ci/agent31]
+    paths:
+      - '.github/workflows/agent31-sigma10-orientation.yml'
+      - 'problems/general-star-decomposition-threshold/sims/sigma10_orientation_probe_agent31.py'
+permissions:
+  contents: read
+jobs:
+  orientation-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install exact-search dependencies
+        run: python -m pip install --disable-pip-version-check numpy scipy networkx
+      - name: Check finite sigma-ten orientation corpus
+        run: python problems/general-star-decomposition-threshold/sims/sigma10_orientation_probe_agent31.py
