@@ -1,0 +1,47 @@
+name: Agent101 third maximum and almost-full support
+on:
+  push:
+    branches: [ci/agent101]
+    paths:
+      - '.github/workflows/agent101-hamp-third.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/random-sumset-fringe-tail/sims/hamp-third-agent101.tar.gz.b64'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/random-sumset-fringe-tail/sims/hamp-third-agent101.tar.gz.b64
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Replay structural support arithmetic and exact quotient tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          a="$PWD/problems/random-sumset-fringe-tail/sims/hamp-third-agent101.tar.gz.b64"
+          test "$(git hash-object "$a")" = c634198f51c4873df4b4572854c190218097899a
+          mkdir -p "$RUNNER_TEMP/thirdmax"
+          cd "$RUNNER_TEMP/thirdmax"
+          base64 -d "$a" | tar -xz
+          test "$(git hash-object HampThird101.lean)" = 28f4640568343a8adc29b1a29f1f24207e8adf0d
+          test "$(git hash-object hamp_third101.py)" = 72f6725ab4139ae1774cf40f4835aae581282359
+          export LEAN_PATH="$PWD"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o HampThird101.olean HampThird101.lean | tee third.log
+          leanchecker --verbose HampThird101
+          python3 - <<'PY'
+          import re
+          lines=[x for x in open('third.log').read().splitlines() if 'depends on axioms:' in x or 'does not depend on any axioms' in x]
+          assert len(lines)==14,len(lines)
+          for line in lines:
+              if 'depends on axioms:' in line:
+                  axioms=re.findall(r'[^,\[\] ]+',line.split('depends on axioms:',1)[1])
+                  assert set(axioms)<={'propext','Classical.choice','Quot.sound'},line
+          PY
+          python3 hamp_third101.py --max-q 5
