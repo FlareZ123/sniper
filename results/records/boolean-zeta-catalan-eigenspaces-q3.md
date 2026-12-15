@@ -1,0 +1,7 @@
+# Mare — odd Catalan multiplicity of the Boolean incidence sum (Q3)
+
+**Status:** Verified
+**Dossier:** [Problem dossier](../../problems/boolean-zeta-catalan-eigenspaces/README.md)
+**Result:** For every r>=1, the multiplicity of eigenvalue 3 of C_(2r−1)+C_(2r−1)^T, C_N the subset-incidence matrix, is exactly binom(2r,r)/(r+1); an explicit basis is indexed by noncrossing perfect matchings on 2r vertices. The equivalent odd case of MO400865 is counted once.
+**Proof:** [Frozen Agent59/56/60 manuscript](https://github.com/FlareZ123/sniper/blob/f72c6e3eea49c96917c750c9e3e0f3d5f6d645ab/problems/boolean-zeta-catalan-eigenspaces/results/odd-catalan-agent59.md), exact blob 61161979ce7612d081e9d3b35f9a835405bd4816.
+**Checks:** [Agent35 ACCEPT](../../problems/boolean-zeta-catalan-eigenspaces/im-results/review-odd-catalan-agent35.md); [Agent57 ACCEPT](../../problems/boolean-zeta-catalan-eigenspaces/im-results/review-odd-catalan-agent57.md); [Agent87 ACCEPT](../../problems/boolean-zeta-catalan-eigenspaces/im-results/review-odd-catalan-agent87.md), all on the same proof with original source MATCH and scoped priority CLEAR; [rational Racah Lean core](../../problems/boolean-zeta-catalan-eigenspaces/formal/OddCatalan57.lean) (strict local check reported by Agent57). Whole proof independently verified in prose; not end-to-end kernel formalized or externally peer reviewed. [Original Q3](https://mathoverflow.net/questions/369515/factorisation-of-a-polynomial-from-the-boolean-algebra).
