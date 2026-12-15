@@ -30,7 +30,7 @@ Define
 
 hold over both fields for all u,f if and only if epsilon<=e0. In particular every X_epsilon B in this range is genuinely sharp, not just approximately sharp. The certificate fails at larger epsilon, which alone is not a basis-level obstruction.
 
-**Theorem B (strict gap for the complete graph).** For the unit complete bipartite graph, the actual sharp interval of epsilon is [0,e_actual], with e_actual>e0. At epsilon=e0 all optimal bases are exactly the diagonal optimal bases described in the preceding optimal-basis theorem. A mixed pair can saturate (II) at e0 but cannot belong to a full optimal basis. Compactness together with the separation of its tangent parameter from all original tight parameters proves the strict extension beyond e0, not merely equality at the endpoint.
+**Theorem B (strict gap for every sharp weighted graph).** For every weighted graph satisfying (C), the actual sharp interval of epsilon is [0,e_actual], with e_actual>e0 (the endpoint may depend on the graph and overlap vertices). At epsilon=e0 all optimal bases are exactly the diagonal optimal bases described in the preceding optimal-basis theorem. A mixed pair can saturate (II) at e0 but cannot belong to a full optimal basis. Compactness together with the separation of its tangent parameter from all original tight parameters proves the strict extension beyond e0, not merely equality at the endpoint.
 
 **Theorem C (finite upper bound and exact cross-hub family).** For the unit complete graph, define e_hub as the unique root in (0,1) of
 
@@ -42,7 +42,7 @@ Then e_actual<=e_hub. The minimum over all real two-anchor interpolations at i,j
 
     e0 ~ 1/(32*m^4),   e_hub ~ 1/(16*m^3).
 
-The actual threshold is not identified by these bounds.
+The actual threshold is not identified by these bounds. Theorem B gives the strict lower bound on every sharp weighted graph; the explicit upper bound here applies to the unit complete graph.
 
 **Theorem D (arbitrary cross-overlap patterns).** For any sharp weighted graph, a finite sign-cone ray/cut test decides whether (I),(II) hold for an arbitrary row-gauged cross-overlap norm of the necessary structural form. Moreover, if the sum, over all cross-overlap rows, of the larger of the two entry magnitudes is at most e0, that profile is sharp. This is a sufficient condition, not a necessary classification of all sharp inputs.
 
@@ -101,15 +101,30 @@ For a real tight pair expand u in the norm-additive rays of Section 2 and f into
     u proportional to w_k, f proportional to e_k^*
     (modulo constants), k in L outside i.                      (3)
 
-For unit K_{m,n}, no full dual basis can contain such a pair. Suppose it contains h>=1 distinct new pairs at k_1,...,k_h. For m>=3, the original four types have functionals with either one exceptional vertex (singleton) or two exceptional vertices in the same part, respectively strict maximum and strict minimum, with a common strictly intermediate value elsewhere. This follows from the minimum-cut classification in the diagonal theorem. A functional of either form which vanishes on w_k must be constant on the three vertices i,j,k. Indeed a single exceptional vertex in this triple makes the pairing nonzero, and the only possible two exceptional vertices inside are i,k in L: their values are opposite extremes while the value at j is strictly intermediate, so f(i)+f(j)-2*f(k) cannot vanish. Therefore every other original-type functional is constant on the set {i,j,k_1,...,k_h}. Modulo constant functionals this subspace has dimension r-(h+2), whereas the number of original-type functionals needed is (r-1)-h, one more. This contradicts linear independence. For m=2, h can only be one, and any original LL pair has vector proportional to e_i-e_k and violates orthogonality with the new singleton f_k. All remaining types then have the singleton/two-exceptional forms just used, so the same dimension contradiction applies.
+No full dual basis on **any** graph satisfying (C) can contain such a pair. This follows from three projection traces, without any classification of weighted minimum cuts. Let P_L project onto the left-supported zero-sum subspace by subtracting the mean on L and deleting R; define P_R symmetrically. Let P_0=I-P_L-P_R. The ranks/traces are m-1,n-1,1. For a normalized pair f(u)=1, direct substitution in the four original types and (3) gives the table of diagonal entries:
 
-Consequently every optimal basis at e0 is an old optimal basis. Conversely each old basis has no overlap loss: for same-part two-anchor interpolation the only cross pair of coordinates with both entries nonzero has opposite signs, and this includes the exceptional width-five interpolation family. Equivalently, every original tight pair from the four types has zero single-overlap loss. Thus all old optimal bases remain optimal at e0.
+    type       f(P_L u)       f(P_R u)       f(P_0 u)
+    LL         1              0              0
+    RR         0              1              0
+    LR-L       1-1/m          0              1/m
+    LR-R       0              1-1/n          1/n
+    mixed      1-1/(2*m)      0              1/(2*m)
+
+For instance in LR-L, f is a singleton left coordinate and all left mass of u is at this vertex, so f(P_0 u)=1/m; similarly for LR-R. In the mixed pair set u=w_k and f=-e_k^*/2. Its total left mass is -1, so f(P_0 u)=1/(2*m), and its P_R pairing is zero.
+
+Write ell,b,c,d,h for the nonnegative integer counts of the five types. The P_R trace is
+
+    b+(1-1/n)*d=n-1.
+
+Multiplication by n shows n divides d, and nonnegativity implies d=0 or d=n. If d=n the P_0 trace is already 1, hence c=h=0 and the P_L trace gives ell=m-1. If d=0 the P_0 trace says c+h/2=m, while the P_L trace gives ell+c+h=m. Subtraction gives ell+h/2=0, forcing h=ell=0 and c=m. Thus h=0 in every case. This also proves a new exact count theorem for **all** diagonal optimal bases of arbitrary sharp weighted graphs: either m-1 LL and n LR-R pairs, or n-1 RR and m LR-L pairs. Mixtures of these two regimes are impossible, even though the graph can have additional minimum cuts.
+
+Consequently every optimal basis at e0 is an old optimal basis. Conversely every original tight pair from the four types has zero single-overlap loss: its u is supported on just one part, or on one vertex of one part and opposite-signed coordinates of the other. Hence every old optimal basis remains optimal at e0.
 
 We now prove a strict extension in epsilon. The only parameter at which a mixed ray/cut combination has zero (II) slack at e0 is lambda_*, strictly between C_L/2 and alpha/2. Take closed small neighborhoods in [0,beta] of the four original parameters, disjoint from lambda_*. On their union the finitely many mixed ray/cut slacks have strictly positive minimum by continuity. The mixed (I) slacks likewise have strictly positive minimum. Therefore, for epsilon in [e0,e0+eta] for some eta>0, (I) still holds universally and (II) holds for every lambda in these neighborhoods, over both fields. Ordinary atoms are unchanged, and the same norm-additive decomposition and projection prove these conclusions.
 
 If there were improving bases for a sequence epsilon_s decreasing to e0, normalize each vector by A_*(u)=1 and its dual reciprocally, and choose representatives f with f(r)=0. Take epsilon_s bounded above by a fixed b<1. Then A_epsilon>= (1-b)A_* and any improving basis has D(f)<=S^2/(1-b). Connectivity makes that variation bound imply uniform coordinate bounds on f. Thus a subsequence of the finite tuples converges to a dual basis; the identities f_j(u_k)=delta_jk persist. The balanced cost at the limit is at most S and by Theorem A at least S. It is an old optimal basis, so all its tangent parameters lie in the interior (relative to [0,beta]) of the chosen neighborhoods. By continuity, the same is true eventually for the improving bases. Use (I) and cost<=S to keep their tangent parameters in [0,beta], and then (II) at these parameters. The trace argument forces cost>=S, contradiction. Thus there is a strictly positive extension beyond e0.
 
-Finally A_epsilon decreases pointwise as epsilon grows, and star costs stay S. The sharp interval is closed: it is the intersection over all dual bases of their closed cost>=S inequalities. X_epsilon is injective even at epsilon=1 (the extra row and the positive left diagonal still detect the right coordinate), so every basis represents the factorization throughout [0,1]. Hence the interval is [0,e_actual], with e_actual>e0. This proves Theorem B once the strict upper obstruction of Section 5 is included.
+Finally A_epsilon decreases pointwise as epsilon grows, and star costs stay S. The sharp interval is closed: it is the intersection over all dual bases of their closed cost>=S inequalities. X_epsilon is injective even at epsilon=1 (the extra row and the positive left diagonal still detect the right coordinate), so every basis represents the factorization throughout [0,1]. Hence the interval is [0,e_actual], with e_actual>e0. This proves Theorem B; Section 5 gives an additional strict upper obstruction for the unit complete graph.
 
 ## 4. General finite ray test and arbitrary small overlap
 
@@ -162,4 +177,4 @@ The midpoint sum at epsilon=0 minus S is a sum of root-mean-square minus arithme
 
 ## 6. Status and remaining task
 
-The certificate threshold is now exact for every extremal weighted graph, and its insufficiency for a complete classification is proved by a genuine strict basis-level gap over both R and C. The finite ray test and nine upper-obstruction expressions are exact analytic results. The actual overlap threshold for even a single equal cross row remains open between these bounds; arbitrary unequal rows and larger overlap patterns have the finite sufficient certificate but no full necessity theorem. These results concern the quantitative companion, not a distinct original MO177286 solution. No claim of full Lean formalization or independent verification for these new proofs.
+The certificate threshold is now exact for every extremal weighted graph, and its insufficiency for a complete classification is proved by a genuine strict basis-level gap on every such graph over both R and C. The projection-count theorem also gives precisely two possible tight-pair inventories for arbitrary weighted graph optimal bases. The finite ray test and nine upper-obstruction expressions are exact analytic results. The actual overlap threshold for even a single equal cross row remains open between these bounds; arbitrary unequal rows and larger overlap patterns have the finite sufficient certificate but no full necessity theorem. These results concern the quantitative companion, not a distinct original MO177286 solution. No claim of full Lean formalization or independent verification for these new proofs.
