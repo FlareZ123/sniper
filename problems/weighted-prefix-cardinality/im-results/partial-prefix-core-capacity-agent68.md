@@ -30,31 +30,47 @@ For (m\ge2), this counts the words with (m) copies of (a), exactly (j) internal 
 
 ## Theorem (partial-prefix completion-shell inequality)
 
-For any selected family (\mathcal P_{N,J,t,r}) of distinct normalized partial realizations with the same ((N,J)), and with the chosen completion suffix having exactly ((t,r)), one has
+For any selected family (\\mathcal P_{N,J,t,r}) of distinct normalized partial realizations with the same ((N,J)), and with the chosen completion suffix having exactly ((t,r)), one has
 [
-|\mathcal P_{N,J,t,r}|
-\le
-\sum_{p=0}^{2}\sum_{q=0}^{2}
-\Gamma(N+t,J+r-p-q).
-\tag{1}
+|\\mathcal P_{N,J,t,r}|\\le\\sum_{j=\\max(0,J+r-4)}^{J+r}\\Gamma(N+t,j).
+\\tag{1}
 ]
-In particular, summing over (0\le t\le K) and (0\le r\le2) gives a finite bound for all selected partial realizations with fixed ((N,J)).
 
 ## Proof
 
 Complete each (x) by its chosen suffix to obtain
 [
-y=w_1b^{g_1}w_2\cdots w_sb^{g_s}w_{s+1}.
+y=w_1b^{g_1}w_2\\cdots w_sb^{g_s}w_{s+1}.
 ]
-This is a full concatenation of codewords: each internal (b^{g_i}) is the concatenation of (g_i) copies of the codeword (b). Its counts are (A(y)=N+t) and (B(y)=J+r). Since the first and last positive-(a) factors each contain at most two (b)'s and there are no exterior standalone gaps, the leading and trailing (b)-run lengths (p,q) of (y) each lie in ({0,1,2}). Removing those runs gives a core with (N+t) copies of (a) and (J+r-p-q) internal (b)'s.
+This is a full concatenation of codewords: each internal (b^{g_i}) is the concatenation of (g_i) copies of the codeword (b). Its counts are (A(y)=N+t) and (B(y)=J+r). Since the first and last positive-a factors each contain at most two b's and there are no exterior singleton-b factors, the leading and trailing b-run lengths (p,q) of (y) each lie in ({0,1,2}). Removing those runs gives a core with (N+t) a's and (j=J+r-p-q) internal b's. Thus (\\max(0,J+r-4)\\le j\\le J+r).
 
-The completion map (x\mapsto y) is injective within a fixed ((N,J,t,r)) shell. Indeed, if two selected prefixes complete to the same (y), both are prefixes of (y) at the unique position where the cumulative counts are exactly ((N,J)). The pair of cumulative counts increases by one in exactly one coordinate at each letter, so this position is unique; hence the prefixes coincide.
+The completion map (x\\mapsto y) is injective within a fixed shell. If two selected prefixes complete to the same (y), both are prefixes of (y) at the unique position where the cumulative counts are exactly ((N,J)). The pair of cumulative counts increases by one in exactly one coordinate at each letter, so this position is unique and the prefixes coincide.
 
-For fixed (m=N+t) and internal count (j=J+r-p-q), distinct completed realizations cannot have the same trimmed core. If they did, padding their leading and trailing (b)-runs to the same lengths would make the full words equal. Both paddings are concatenations of codewords because (b\in C); distinct realizations would therefore give two factorizations of the same word, contradicting unique decipherability. Thus the number of possible cores in that ((m,j)) layer is at most (\Gamma(m,j)). Summing over the at most nine boundary pairs ((p,q)) proves (1).
+The map from completed realizations (y) to trimmed cores is also injective within this normalized class, across all boundary lengths and internal-b layers. If two distinct completed realizations had the same core, pad their leading and trailing b-runs to common lengths using singleton-(b) codewords. The resulting full words are equal and both are concatenations of codewords. Their factorizations must differ, since the original completed realizations differ; this contradicts unique decipherability. Hence the number of possible cores in each exact internal-b layer (j) is at most (\\Gamma(N+t,j)). Summing over the possible layers proves (1).
 
 ## Why the shell must retain total b-count
 
 The internal-b count alone does not identify a partial prefix. For example, in the valid UD code (C=\{b,abba\}\), the three proper prefixes (a,ab,abb) of the source word (abba) all have one (a) and the same trimmed core (a), but their total (b)-counts are (0,1,2), respectively. Thus a partial-prefix map that records only the trimmed internal core is not injective even in the smallest nontrivial setting. The shell parameter (J=B(x)), together with the completion suffix count (r) and the boundary lengths (p,q), retains exactly the information discarded by that naive map. This example is also a warning that the complete-core injection cannot simply be applied to an unfinished factor without phase data.
+
+## Why exterior leading b-padding is excluded
+
+The normalization is substantive. In the valid prefix code (C=\\{b,ab,aab\\}), the source word (ab) and the exterior-padded realization (b\\cdot ab=bab) have the same trimmed core (a). Padding the shorter word produces the same factorization, not a UD contradiction. Thus the core-to-realization injection above cannot be applied to arbitrary leading b-only factors. Any use of (1) for the rank-three frontier must justify removing or quotienting exterior singleton-b padding while preserving the relevant phase.
+
+## Explicit cumulative shell form
+
+For (m\\ge1), set
+[
+\\Psi_k(m)=\\sum_{j=\\max(0,k-4)}^k\\Gamma(m,j).
+]
+The hockey-stick identity yields
+[
+\\Psi_k(m)=
+\\begin{cases}
+\\binom{m+k-1}{k},&0\\le k\\le4,\\\\
+\\binom{m+k-1}{k}-\\binom{m+k-6}{k-5},&k\\ge5.
+\\end{cases}
+]
+Thus (1) is (|\\mathcal P_{N,J,t,r}|\\le\\Psi_{J+r}(N+t)). In particular, if (J+r\\le4), the bound is exactly the cumulative internal-b core capacity. The (r=0) shells with (J\\le3) have degree at most three; positive-(r) shells can introduce the degree-four/five terms that still need to be controlled against the rank-three frontier.
 
 ## Why this is useful, and what it does not prove
 
