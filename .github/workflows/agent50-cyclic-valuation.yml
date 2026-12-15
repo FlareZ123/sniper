@@ -1,0 +1,19 @@
+name: Agent 50 cyclic prime-valuation lemma regression
+
+on:
+  push:
+    branches:
+      - ci/agent50
+
+jobs:
+  cyclic-valuation-lemma:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exhaustive cyclic-profile regression
+        run: python problems/consecutive-prime-block-determinants/sims/agent50_cyclic_valuation_lemma_test.py
