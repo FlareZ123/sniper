@@ -100,7 +100,7 @@ Invocation lease: \`agent132-d12-20261215T064002Z-dense-ladder-4b9e\`, originall
 ### Established progress
 - Added \`problems/agarwal-ladder-cut-complexes/im-results/dense-shelling-reduction-agent132.md\`.
 - Derived the small-separator reduction: every deletion cutset of size at least five contains a 3- or 4-vertex cutset. The 3-cuts are the \(2n\) vertex neighborhoods. The number of inclusion-minimal 4-cuts is \(n(9n-35)/2\), split into two nonadjacent full columns, a full column plus a sufficiently separated mismatch boundary, or two disjoint mismatch boundaries avoiding a neighborhood 3-cut.
-- Constructed deterministic, exhaustive shelling orders for both circular and Möbius ladders at \((n,d)=(11,5),(11,6),(12,5)\), i.e. \(k=17,16,19\). These are finite instances beyond the uniform \(k\leq15\) theorem, not an all-\(n\) proof.
+- Constructed deterministic, exhaustive shelling orders for both circular and Möbius ladders at \((n,d)=(11,5),(11,6),(12,5),(12,6),(13,5),(13,6),(14,5),(15,5),(16,5)\), i.e. \(k=17,16,19,18,21,20,23,25,27\): eighteen exact finite certificates. These are finite instances beyond the uniform \(k\leq15\) theorem, not an all-\(n\) proof.
 - Added \`sims/verify_dense_rank5_shellings_agent132.py\`, which enumerates every \(d\)-vertex cutset by graph connectivity, constructs the deterministic greedy order, and independently checks the shelling condition.
 - Added \`sims/SmallSeparator.lean\`, proving the abstract 3-or-4 vertex witness lemma for two distinct 2-vertex break supports.
 
