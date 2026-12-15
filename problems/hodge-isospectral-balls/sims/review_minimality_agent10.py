@@ -152,3 +152,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Trigger exact replay after registering the branch-filtered workflow on main.
