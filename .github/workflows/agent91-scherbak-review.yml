@@ -5,6 +5,7 @@ on:
     branches: [ci/agent91]
     paths:
       - 'ci/agent91/scherbak_review.py'
+      - 'ci/agent91/RootFrequency91.lean'
       - '.github/workflows/agent91-scherbak-review.yml'
 
 permissions:
