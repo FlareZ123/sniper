@@ -1,0 +1,52 @@
+name: Agent16 exact Eulerian interlacing review
+on:
+  push:
+    branches: [ci/agent16]
+    paths:
+      - '.github/workflows/agent16-eulerian-review.yml'
+      - 'problems/long-cycle-eulerian-interlacing/results/eulerian-interlacing-agent35.md'
+      - 'problems/long-cycle-eulerian-interlacing/sims/finite_eulerian_interlacing35.cpp'
+      - 'problems/long-cycle-eulerian-interlacing/sims/check_eulerian_constants35.py'
+      - 'problems/long-cycle-eulerian-interlacing/sims/EulerianRobust16.lean'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/long-cycle-eulerian-interlacing/results
+            problems/long-cycle-eulerian-interlacing/sims
+      - name: Verify exact original and review input blobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/long-cycle-eulerian-interlacing/results/eulerian-interlacing-agent35.md)" = 5f80e07eec1fce1f5aa83d87a5041d8a743bf98c
+          test "$(git hash-object problems/long-cycle-eulerian-interlacing/sims/finite_eulerian_interlacing35.cpp)" = 816351a53465f0676097ebf412a34d30737f94ab
+          test "$(git hash-object problems/long-cycle-eulerian-interlacing/sims/check_eulerian_constants35.py)" = b8d5501b386bf097d831cc100c6e7b55e089dda2
+          test "$(git hash-object problems/long-cycle-eulerian-interlacing/sims/EulerianRobust16.lean)" = a4e280e301a5a969ac4455ee20a6817f4e1f093f
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - name: Replay exact finite bridge and coefficient bounds
+        shell: bash
+        working-directory: problems/long-cycle-eulerian-interlacing/sims
+        run: |
+          set -euo pipefail
+          python3 check_eulerian_constants35.py
+          if ! pkg-config --exists gmpxx; then sudo apt-get update && sudo apt-get install -y libgmp-dev; fi
+          g++ -std=c++17 -O3 finite_eulerian_interlacing35.cpp -lgmpxx -lgmp -o finite_eulerian35
+          ./finite_eulerian35 128
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Lean exact arithmetic and literal small cases
+        shell: bash
+        working-directory: problems/long-cycle-eulerian-interlacing/sims
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o EulerianRobust16.olean EulerianRobust16.lean | tee lean-review.log
+          LEAN_PATH="$PWD" leanchecker --verbose EulerianRobust16
+          python3 -c 'import re; s=open("lean-review.log").read(); a=re.findall(r"depends on axioms: \[(.*?)\]",s); assert len(a)==12 and all(set(x.split(", "))<= {"propext","Classical.choice","Quot.sound"} for x in a), a'
