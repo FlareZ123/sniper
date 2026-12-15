@@ -1,0 +1,53 @@
+name: Agent58 order-16 rank-eight regression
+on:
+  push:
+    branches: [ci/agent58]
+    paths:
+      - '.github/workflows/agent58-rank8-order16.yml'
+      - 'ci/agent58/verify_order16.py'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/sharp_core_shapes58.cpp'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/sharp_core_cover58.cpp'
+permissions:
+  contents: read
+jobs:
+  order16:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+      SOURCE_REVISION: a6054dfa89ee4b284b7ed73a7b11a4b7928ac5b0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: ci/agent58/verify_order16.py
+      - name: Checkout exact mathematical source revision
+        uses: actions/checkout@v4
+        with:
+          ref: a6054dfa89ee4b284b7ed73a7b11a4b7928ac5b0
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            problems/wang-yang-lu-even-blowup-inversion/sims/sharp_core_shapes58.cpp
+            problems/wang-yang-lu-even-blowup-inversion/sims/sharp_core_cover58.cpp
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "LEAN_HOME=$RUNNER_TEMP/lean-$LEAN_VERSION-linux" >> "$GITHUB_ENV"
+          rm "$archive"
+      - name: Verify macro census and first 32 exact coefficient exclusions
+        run: |
+          echo "workflow head $(git rev-parse HEAD)"
+          echo "source head $(git -C source rev-parse HEAD)"
+          python3 ci/agent58/verify_order16.py --source source --lean "$LEAN_HOME" --expected-revision "$SOURCE_REVISION" --out "$RUNNER_TEMP/order16"
+      - name: Preserve exact census and solver output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent58-order16-${{ github.run_id }}
+          path: ${{ runner.temp }}/order16/
+          if-no-files-found: ignore
+          retention-days: 30
