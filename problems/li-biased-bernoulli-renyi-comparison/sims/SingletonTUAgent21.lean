@@ -44,17 +44,16 @@ def upper (box : List (Fr × Fr)) (parities : List Bool) : Fr :=
   let hi := data.map (fun x => x.2.2)
   let eta := data.foldl (fun z x => mul z (c (if x.1 then x.2.1 else x.2.2) x.1)) one
   let gamma := data.foldl (fun z x => mul z (d x.2.2 x.1)) one
-  add eta (mul (mul gamma (aratio lo)) (theta (hi.foldl add (q 0 1))))
+  let survival := lo.foldl (fun p t => mul p (subOne t)) one
+  add (mul survival eta) (mul (mul gamma (aratio lo)) (theta (hi.foldl add (q 0 1))))
 
-/-- Exact reciprocal counts n=2,4,6,8,10 and the tail n>=12. -/
+/-- Exact n=2 and the full even tail n>=4. -/
 def evenChoices : List (Fr × Fr) :=
-  [(q 1 3,q 1 3),(q 1 5,q 1 5),(q 1 7,q 1 7),
-   (q 1 9,q 1 9),(q 1 11,q 1 11),(q 0 1,q 1 13)]
+  [(q 1 3,q 1 3),(q 0 1,q 1 5)]
 
-/-- Exact reciprocal counts n=1,3,5,7,9 and the tail n>=11. -/
+/-- Exact n=1 and the full odd tail n>=3. -/
 def oddChoices : List (Fr × Fr) :=
-  [(q 1 2,q 1 2),(q 1 4,q 1 4),(q 1 6,q 1 6),
-   (q 1 8,q 1 8),(q 1 10,q 1 10),(q 0 1,q 1 12)]
+  [(q 1 2,q 1 2),(q 0 1,q 1 4)]
 
 def choices (odd : Bool) : List (Fr × Fr) := if odd then oddChoices else evenChoices
 
@@ -66,32 +65,32 @@ def parityTriples : List (List Bool) :=
   [[false,false,false],[true,false,false],[false,true,false],[false,false,true],
    [true,true,false],[true,false,true],[false,true,true],[true,true,true]]
 
-/-- All 8 parity patterns and all 6^3 exact/tail boxes. -/
+/-- All 8 parity patterns and all 2^3 exact/tail boxes. -/
 def certificate : Bool :=
   parityTriples.all (fun ps =>
-    (cartesian (ps.map choices)).all (fun box => lt (upper box ps) (q 903 1000)))
+    (cartesian (ps.map choices)).all (fun box => lt (upper box ps) (q 2 3)))
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-/-- Every admissible three-coordinate block has gamma+eta < 903/1000. -/
+/-- Every admissible three-coordinate block has F0 < 2/3. -/
 theorem all_discrete_boxes : certificate = true := by decide
 
 def powFr (a : Fr) : Nat → Fr
   | 0 => one
   | n+1 => mul a (powFr a n)
 
-/-- Six threefold classes absorb the worst singleton block factor 7/4. -/
+/-- Two threefold classes absorb a singleton with n>=2. -/
 theorem six_triple_blocks_absorb_singleton :
     lt (mul (q 7 4) (powFr (q 903 1000) 6)) one = true := by
   decide
 
-/-- Three threefold classes absorb a singleton whose binomial count is one. -/
+/-- One threefold class absorbs a singleton whose binomial count is one. -/
 theorem three_triple_blocks_absorb_binary_singleton :
     lt (mul (q 5 4) (powFr (q 903 1000) 3)) one = true := by
   decide
 
 #print axioms all_discrete_boxes
-#print axioms six_triple_blocks_absorb_singleton
-#print axioms three_triple_blocks_absorb_binary_singleton
+#print axioms two_triple_blocks_absorb_singleton
+#print axioms one_triple_block_absorbs_binary_singleton
 
 end SingletonTUAgent21

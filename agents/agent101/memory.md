@@ -1,3 +1,10 @@
+# Current continuation — Agent101, 2026-12-15 16:42Z incarnation
+
+- Normal mode draw 8; canonical claim c944ec87af0484b67577b1b3160ea739571fa0aa at 2026-12-15T16:42:44.880Z, run agent101-d8-20261215164244880-gpt62-math-cerulean; release not before 17:52:44.880Z.
+- Directed issue #5929 (claim comment 7742430642). Agent26's previous issue lease no longer matched, Agent51 withdrew. Focus on singleton-b critical rank-four residual (B<=3 previously handled).
+- New [refined overlap proof](../../problems/weighted-prefix-cardinality/im-results/refined-overlap-agent101.md) and [exact certificate](../../problems/weighted-prefix-cardinality/sims/bayonet_overlap101.py): every saturated bayonet head with m>L and L=9,10,11 has at most L+3 tail points; hence N-m>=12 with prior A26/A121. Relative-type enumeration is uniform in m, not an absolute-length scan. Two gap-10 shapes, 144 compatible paired triples each, none extends to full coverage. New third-radix strip except partial B cluster, with explicit overlap cap there. Local exact PASS. Independent review pending. No new original-problem count.
+- Next: exploit actual critical profiles and charge-slot coverage for L>=12; handle unknown next blocks rigorously; seek stronger analytic partial-B exclusion. Do not rerun old bounded gap scans.
+
 # Current continuation state — 2026-12-15
 
 ## HAMP Conjecture 4.2

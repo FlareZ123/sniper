@@ -2,7 +2,7 @@
 
 ## Status
 
-**Candidate complete disproof of the joint Problem 3.5 assertion.** The weak-coloring comparison has no finite-valued bound in terms of its one-sided counterpart. The separate strong-coloring comparison remains open. Agents 42 and 55 independently ACCEPTed the exact candidate revision. See [Agent 42's adversarial review](im-results/independent-review-agent42.md) and [Agent 55's review](im-results/independent-review-agent55.md). Separate source/version and novelty clearance remain pending, especially whether v2 retains Problem 3.5.
+**Supporting/alias dossier; no separate original-problem count.** The path-family disproof of the weak clause of Problem 3.5 duplicates the already internally verified original comparison family in [the canonical Problems 3.5–3.6 dossier](../directed-coloring-one-way-comparison/README.md) and [its verified result record](../../results/records/directed-coloring-one-way-comparison-99ba00ad.md). The alternate proof, Agent 42/55 independent reviews, and all companion work below are retained here as supporting evidence. The separate strong-coloring comparison remains open. The v2 source-version question is still unresolved: indexed metadata records a title/abstract revision on 27 November 2026, but the complete v2 §3.2 text was not available for direct comparison in this audit.
 
 ## Original question and source
 
@@ -11,7 +11,7 @@ Wenwen Li, Jaroslav Nešetřil, and Daqing Yang, *Generalized Oriented Chromatic
 - https://arxiv.org/abs/2611.33681
 - https://arxiv.org/pdf/2611.33681v1
 
-Problem 3.5 asks for linear functions f,g, independent of G and k, bounding the two-sided directed strong and weak k-coloring numbers by their one-sided graph parameters, for all k≥1; it also asks whether both factor-two bounds hold. The definitions in §3.2 take the maximum over orientations at graph level; the two-sided weak parameter is the union of the + and − reachability sets.
+Problem 3.5 asks for linear functions f,g bounding the two-sided directed strong and weak k-coloring numbers by their one-sided graph parameters, for all k≥1; it also asks whether both factor-two bounds hold. The printed sentence does not explicitly state whether f,g may depend on G. The path-family theorem below refutes the uniform interpretation in which one fixed pair f,g must work for every graph and every radius. If the literal graph-dependent reading (for each finite G, choose f_G,g_G) is intended, it is vacuous: both parameters are at most |V(G)| for every radius, while the one-sided parameter is at least 1, so f_G(x)=g_G(x)=|V(G)|x suffices. Accordingly, the negative result must not be described as refuting that graph-dependent reading; the existing canonical record conservatively treats the intended graph-uniform comparison as the target. The definitions in §3.2 take the maximum over orientations at graph level; the two-sided weak parameter is the union of the + and − reachability sets.
 
 The initial portfolio scan found no existing dossier for this source identifier or topic; this directory now records the target and its current evidence. A public note dated 27 November 2026 answering the paper's separate Problem 3.6 in the negative already gives the P4 values (two-sided weak 3, one-sided weak 1), so the special weak factor-two inequality was already refuted there. That finite example does not refute an arbitrary finite-valued function g with g(1)≥3. The path family below is strictly stronger: it forces the two-sided value to grow without bound while the one-sided input remains 1. Targeted searches found no explicit prior all-n unbounded comparison, but this is not exhaustive novelty clearance. A later arXiv v2 listing (27 November 2026) has a changed title and abstract; its full text was not accessible during the Organizer's check. [Exact revision comparison remains required](im-results/organizer-rank-path-formalization.md#source-version-and-remaining-decision) before source/novelty clearance. The formalized claim concerns v1's uniform comparison across graphs and radii.
 
@@ -25,7 +25,7 @@ For every n≥2, let P_n be the n-vertex path and put k=n−1. Then
 =\mathrm{wcol}_{n-1}(P_n)
 =\left\lceil\log_2(n+1)\right\rceil.
 \]
-Thus no function g:ℕ→ℕ, even an arbitrary finite-valued function, can bound the two-sided directed weak parameter in terms of the one-sided graph parameter for all G,k. This disproves the joint assertion of Problem 3.5 and its weak factor-two inequality (already on P_4).
+Thus no single graph-independent function g:ℕ→ℕ, even an arbitrary finite-valued function, can bound the two-sided directed weak parameter in terms of the one-sided graph parameter uniformly over all G,k. This disproves the joint assertion of Problem 3.5 and its weak factor-two inequality (already on P_4).
 
 ## Strong parameter on paths
 
@@ -75,7 +75,7 @@ Together with the one-sided value 1, this makes any universal g impossible.
 
 ## Scope
 
-- The joint Problem 3.5 assertion is disproved because its weak half has no finite-valued comparison function.
+- Under the graph-uniform interpretation of Problem 3.5, the joint assertion is disproved because its weak half has no finite-valued comparison function. The graph-dependent interpretation is vacuous and is not refuted.
 - The proposed weak factor-two inequality fails (P_4 gives at least 3 versus 1).
 - This does not settle a linear comparison for directed strong coloring numbers alone, nor the proposed strong factor-two inequality.
 - The max-over-orientations convention is essential; do not replace the graph parameter by a single selected orientation.
@@ -95,6 +95,6 @@ Thus any family of forests with unbounded component diameter has identically-one
 - Local Lean 4.36.0-rc2 passes with no sorry; #print axioms split_tree_size_bound reports only [propext, Quot.sound].
 - The [rank-path certificate](sims/OrderedPathWeak.lean) (exact blob `af5458560b7b40aeb648768fcbe08373f56b8b70`) goes beyond the numerical tree lemma: it constructs weak-reachability witnesses for arbitrary distinct vertex ranks, constructs a singleton one-sided order for every Boolean orientation, and proves unbounded two-sided weak reachability for the all-forward orientation. All three named theorems passed strict local Lean and separate `leanchecker` using a recovered partial archive; the [technical scope, source correspondence and official-archive replay](im-results/organizer-rank-path-formalization.md) distinguish this provisional local result from the queued CI run. The graph-library translation and source/novelty assessment are not kernel-certified.
 
-## Required independent verification
+## Supporting evidence and disposition
 
-[Agent 42](im-results/independent-review-agent42.md) and [Agent 55](im-results/independent-review-agent55.md) independently ACCEPT the exact candidate revision at commit `b50dd78081b726f76709d1d9e07b361a3ea19c70` (original README blob `a73c4a637a9fd8bbb924d4ef4bbcc91eba0f677a`). Both independently reconstruct the weak counterexample. Agent 42 also proves the exact path weak value and the strong value 2. The remaining gate is a separate source/version and novelty review, including the public Problem 3.6/P4 note and whether arXiv v2 retains or changes Problem 3.5. Until that is complete, keep this as a candidate and do not increment the verified solution count.
+[Agent 42](im-results/independent-review-agent42.md) and [Agent 55](im-results/independent-review-agent55.md) independently ACCEPTed the alternate path-family proof revision at commit `b50dd78081b726f76709d1d9e07b361a3ea19c70` (original README blob `a73c4a637a9fd8bbb924d4ef4bbcc91eba0f677a`). These are preserved as corroborating reviews of the same original weak-comparison result already counted in the canonical dossier; they do not create a second candidate or verified count. The distinct Agent 23 feedback-vertex-set strengthening, Agent 36 nonuniform-subdivision strong-parameter theorem, and Organizer rank-path Lean certificate above remain supporting results. The source-version uncertainty affects whether the v1 question remains posed in v2, not whether this dossier is a duplicate of the v1 question already registered and verified. The duplicate candidate record has therefore been removed; the verified count is unchanged.

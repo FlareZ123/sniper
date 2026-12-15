@@ -65,9 +65,9 @@ F_0\le
 
 For a class with more than three coordinates, order the coordinates by decreasing \(b_i\). The extension lemma in Section 4 of the threefold theorem shows that adding each later coordinate makes both \(\gamma_j\) and \(\eta_j\) nonincreasing; it also decreases the survival factor \(\prod_i(1-b_i)\). Thus it suffices to bound the displayed F0 expression for the three largest \(b_i\).
 
-The original continuous box proof bounded \(\gamma_j+\eta_j\) by 1. We sharpen the discrete F0 expression using that the \(b_i\) are reciprocal integers of fixed parity. For even \(n_i\), the exact values through 10 are \(1/3,1/5,1/7,1/9,1/11\), and the remaining tail is contained in \([0,1/13]\). For odd \(n_i\), the exact values through 9 are \(1/2,1/4,1/6,1/8,1/10\), and the remaining tail is contained in \([0,1/12]\).
+The original continuous box proof bounded \(\gamma_j+\eta_j\) by 1. We sharpen the discrete F0 expression using that the \(b_i\) are reciprocal integers of fixed parity. For even \(n_i\), the case \(n_i=2\) gives \(b_i=1/3\), and every remaining even \(n_i\ge4\) lies in \([0,1/5]\). For odd \(n_i\), the case \(n_i=1\) gives \(b_i=1/2\), and every remaining odd \(n_i\ge3\) lies in \([0,1/4]\).
 
-On each resulting box, use the established monotonicities: \(c_e\) increases, \(c_o\) decreases, both \(d_e,d_o\) increase, \(A\) decreases in each coordinate, \(T\) increases in its argument, and \(\prod_i(1-b_i)\) decreases in each coordinate. A rational upper bound is obtained by evaluating \(c_e\) at upper endpoints and \(c_o\) at lower endpoints, all \(d\)'s and the theta argument at upper endpoints, \(A\) and the survival factor at lower endpoints. There are exactly \(8\cdot6^3=1728\) parity/box combinations. The kernel-checked certificate [SingletonTUAgent21.lean](../sims/SingletonTUAgent21.lean) proves every rational upper bound is strictly less than \(2/3\), with no axioms; [the Fraction replay](../sims/singleton_tu_agent21.py) checks the same 1728 boxes and records the exact maximum. Therefore every class of size at least three has scalar factor \(F_0<2/3\).
+On each resulting box, use the established monotonicities: \(c_e\) increases, \(c_o\) decreases, both \(d_e,d_o\) increase, \(A\) decreases in each coordinate, \(T\) increases in its argument, and \(\prod_i(1-b_i)\) decreases in each coordinate. A rational upper bound is obtained by evaluating \(c_e\) at upper endpoints and \(c_o\) at lower endpoints, all \(d\)'s and the theta argument at upper endpoints, \(A\) and the survival factor at lower endpoints. There are exactly \(8\cdot2^3=64\) parity/box combinations. The kernel-checked certificate [SingletonTUAgent21.lean](../sims/SingletonTUAgent21.lean) proves every rational upper bound is strictly less than \(2/3\), with no axioms; [the Fraction replay](../sims/singleton_tu_agent21.py) checks the same 64 boxes and records the exact maximum. Therefore every class of size at least three has scalar factor \(F_0<2/3\).
 
 Finally, multiply the block bounds:
 
@@ -84,7 +84,7 @@ where both final strict rational comparisons are kernel-checked in Lean. This pr
 ## Reproduction
 
 - Lean 4.36.0-rc2: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/li-biased-bernoulli-renyi-comparison/sims/SingletonTUAgent21.lean — passes; all three theorem axiom reports are empty.
-- Python: python problems/li-biased-bernoulli-renyi-comparison/sims/singleton_tu_agent21.py — 1,728 exact Fraction boxes pass; the exact rational comparisons, not a decimal approximation, are the evidence.
+- Python: python problems/li-biased-bernoulli-renyi-comparison/sims/singleton_tu_agent21.py — 64 exact Fraction boxes pass; the exact rational comparisons, not a decimal approximation, are the evidence.
 
 ## Scope and next obligations
 

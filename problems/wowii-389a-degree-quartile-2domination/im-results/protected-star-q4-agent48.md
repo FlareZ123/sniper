@@ -104,3 +104,105 @@ a decreasing function of d. Exact arithmetic gives sum_{d=3}^{10} e_bip(d) < -1/
 ## Limits and reproduction
 
 [Exact standard-library certificate](../sims/protected_star48.py) checks all local dual types, the weights, monotonicity on degrees 3..10, strict margin, and the bipartite variant. The tail reduction, graph structure and probability argument are proved above. No optimizer, floating decision, graph exhaustion, or end-to-end Lean claim. The girth theorem is author-level, not a proof of all of 389a; short-cycle-rich graphs remain. Independent persistent review and source/novelty clearance are pending.
+
+
+[Lean exact arithmetic](../formal/ProtectedStar48.lean), locally checked blob `3ff211b48faa30c140727b6a7f833170c24ef4dc`, proves all finite dual-type inequalities, positive denominators, weight monotonicity and strict signed and bipartite margins by integer cross multiplication. The graph and unbounded-degree tail arguments remain analytic. Lean 4.36.0-rc2 with trust zero and no sorry passed.
+
+
+## Sharper short-cycle charges and conditional caps (Agent48)
+
+The preceding protected-star theorem remains valid, with the following refinements. Let K count vertices on triangles or four-cycles. The first-moment repair charge with the original unconditional caps gives 4063 K <=250 M for arbitrary maximum degree (about 0.0615M), while the separate p=9/50 conditional-cap certificate gives 7K<=M when maximum degree is at most 10. The all-degree conditional-cap theorem below supersedes the former arbitrary-degree threshold: 1000K<=68M suffices without any maximum-degree bound.
+
+**First-moment repair charge.** In the original construction, even at a short-cycle vertex b, conditional on b unseeded each cross neighbor is removed with probability <=z, where z=v if b in T and u otherwise. No independence is needed for this statement. Let L be the number of removed cross neighbors. A deficient b must have L>=c(b)-1, even ignoring its internal selected neighbors. Markov's inequality bounds the conditional deficiency probability by E[L]/(c-1)<=c z/(c-1). For b in T this is 2v; otherwise c>=3 gives <=3u/2. Thus in the signed bracket the extra charge per short-cycle vertex above the original independent formula is at most (1-p) max(2v,3u/2), since the independent formula is nonnegative. At the original constants the charge is 4063/10000. The exact original dual is strictly below -M/40, so 4063K<=250M suffices. The small-transversal proof remains unchanged.
+
+**Conditional instead of unconditional caps.** For the stronger bounded-degree result use p=9/50, u=17/50, v=34/125, lambda=113/1000. Maintain the same protected-star orientations with center eligible probability U and two-vertex star endpoint probability 1/2. For isolates and leaves enforce the cap conditional on any one cross neighbor's seed being zero, rather than unconditionally. Indeed if the orientation eligibility probability of a leaf is s>=1/2, then its pre-thinning unconditional removal probability is s F1(c), and conditional on any cross-neighbor seed being zero is s F1(c-1). For an isolate the corresponding probabilities are F2(c), F2(c-1). Take independent thinning with factor min(1,U divided by the conditional pre-thinning probability). The denominators are positive (isolates c>=3, nonisolates c>=2). Every large-star center continues to have removal probability U independent of cross flags. The same proof of local independence outside short cycles and the Markov bound on short-cycle vertices apply, since only these conditional caps are needed.
+
+The unconditional gain lower bounds are now
+
+    g(d,c,r) = min(F2(c), U F2(c)/F2(c-1))       if d=c,
+               min(F1(c)/2,U F1(c)/F1(c-1))       if d=c+1,
+               min(U,F1(c)/2)                    otherwise.
+
+The middle case cannot be a large-star center because internal degree is one. In the last case a center gains U; leaves have gain at least min(U,F1(c)/2). All removals still have two guaranteed selected neighbors. The signed dual e-lambda(r-2t) is computed as before with these new g and constants. In the equality residual n=8M, d>=3, d<=10 and each bin <=M, every degree 3,...,10 occurs exactly M times; monotonic weights and a degree-tail reduction are unnecessary. The exact finite maximum sum over the eight bins is
+
+    -148744830557405417794869905286335791014254332879
+      /2084203694896848476277926208413085937500000000000
+    < -7/100.
+
+The new short-cycle charge is 1394/3125, so 7K<=M makes the signed bracket strictly negative. The exact standard-library [checker](../sims/shortcycle48.py) verifies both thresholds and the new local dual sum. Local PASS, blob 2f544fa16ac9d0deaf7001045d340bb9e80f700c. The new conditional cap argument is analytic and its improved constants are not in the earlier Lean modules. The p=9/50 parameter set above is still only asserted through degree 10; the distinct all-degree parameter set and its explicit tail proof are given below.
+
+
+## All-degree conditional-cap tail (Agent48, December 15, 2026)
+
+This strengthens the arbitrary-maximum-degree short-cycle threshold, without imposing a maximum-degree bound or a girth condition. It uses the same protected-star construction and conditional thinning mechanism, with the parameter set
+
+    p=77/500, u=8/25, v=61/250, lambda=97/1000, s=1-p=423/500.
+
+For degrees 3 through 9, the exact maximum signed local costs e(d,c,r,t)-lambda(r-2t) are, respectively,
+
+    508079227/976562500,
+    4186868923/31250000000,
+    57792826341/3906250000000,
+   -207678789629289/3125000000000000,
+   -6489963257854207/48828125000000000,
+   -3167725097301263/19073486328125000,
+   -403015620197524339/2384185791015625000.
+
+The degree-8 and degree-9 maxima are at most the tail cap p-u=-83/500; the degree-5,6,7 weights are each at least p-u. The same tail cap holds for every degree d>=10, by the following analytic argument (not by extrapolating a finite table).
+
+Write q=u/s=160/423. Recall
+
+    F1(c)=1-s^c,
+    F2(c)=1-s^c-c p s^(c-1),
+    B(c,l,u)=u^c s^l (1+c(1-u)/u+l p/s).
+
+For d>=10, c>=6. If r=1 (the vertex lies in P), the conditional-cap gain is at least v: for l=0 use F2(c)>=F2(9)>u>v; for l=1 use F1(c)/2>=F1(8)/2>u>v; for l>=2 use F1(c)/2>=F1(6)/2>v. Also B(c,l,u)<=B(6,0,u), since adding independent Bernoulli trials cannot increase the probability of fewer than two successes. The exact slack
+
+    lambda-(u-v)=21/1000 > (1-p)B(6,0,u)
+                              =76234752/6103515625
+
+therefore gives e-lambda <= p-u.
+
+If r=0, the structural lemma forces l<=1. For l=0, c=d>=10 and F2(c-1)>=F2(9)>u, so the active gain is u F2(c)/F2(c-1). Since
+
+    F2(c)-F2(c-1)=(c-1)p^2 s^(c-2),
+
+it exceeds u by at least u(c-1)p^2 s^(c-2). The ratio of the B-term to this extra gain is
+
+    A0(c)=s q^(c-2) (u+c(1-u))/(p^2(c-1)).
+
+Exact arithmetic gives A0(10)<1. Moreover
+
+    A0(c+1)/A0(c)
+      = q (u+(c+1)(1-u))/(u+c(1-u)) (c-1)/c
+      <= 3q/2 = 80/141 < 1
+
+for c>=10; the middle factor is at most 3/2 because u+c(1-u)>=2(1-u). Thus A0(c)<=1 throughout the tail, and e-lambda<=p-u.
+
+For l=1, c=d-1>=9 and F1(c-1)>=F1(8)>2u, so the active gain is u F1(c)/F1(c-1), exceeding u by at least u p s^(c-1). The corresponding ratio is
+
+    A1(c)=q^(c-2) (s(u+c(1-u))+up)/p.
+
+Exact arithmetic gives A1(9)<1. Its successive ratio is at most 3q/2<1 because s(u+c(1-u))+up >=2s(1-u) for c>=9. Hence A1(c)<=1 and again e-lambda<=p-u.
+
+The finite degree-8 and degree-9 inequalities plus this tail prove that every vertex of degree at least 8 has signed local cost at most p-u. In the saturated equality histogram, degree 3 and 4 each occur exactly M times, and the remaining 6M vertices have at most M in each degree class. Filling the degree-5,6,7 bins first and bounding the remaining 3M vertices by p-u gives the exact total signed cost
+
+    w3+w4+w5+w6+w7+3(p-u)
+      = -11063969794894781/390625000000000000 < 0.
+
+The short-cycle Markov charge is
+
+    (1-p) max(2v,3u/2) = 25803/62500.
+
+Thus the signed bracket is strictly negative whenever
+
+    1000 K <= 68 M.
+
+More sharply, the exact dual and charge permit
+
+    K/M <= 11063969794894781/161268750000000000
+         = 0.068605788752593... .
+
+The clean integer condition 1000K<=68M improves the previous arbitrary-degree sufficient condition 4063K<=250M, and requires no maximum-degree restriction. This remains a partial theorem: it does not cover arbitrary short-cycle-rich graphs with K/M above the exact threshold, nor does it solve the full original quartile-four problem.
+
+[Exact rational checker](../sims/shortcycle48_unbounded.py) passes. [EnhancedShortCycle48.lean](../formal/EnhancedShortCycle48.lean) kernel-checks all finite local types, the degree-8/9 tail caps, the F1/F2/A0/A1 recurrence identities, the all-c factor bounds A0Middle<=3/2, A1Middle<=3/2, A0Last<=1, the exact tail base constants, the exact signed total, and the strict 1000K<=68M margin. Lean 4.36.0-rc2 passes with trust zero, no sorry, and warnings-as-errors; the arithmetic comparisons report only propext. The induction of A0/A1 and the graph/probability reductions are proved analytically above, not claimed as Lean-formalized. Push-triggered CI is configured on reusable branch ci/agent48; independent review and external novelty clearance remain pending.
