@@ -1,4 +1,4 @@
-name: Agent108 ternary high-class incidence
+name: Agent108 Bier literal ghost inversion
 on:
   push:
     branches:
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  checks:
+  verify:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -16,9 +16,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            problems/homomorphism-p-rank-divisibility
-      - name: Exact permutation module and incidence checks
-        run: python3 problems/homomorphism-p-rank-divisibility/sims/ternary_index27_high_class108.py
+            problems/bier-nestohedra
       - name: Install pinned Lean
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -27,11 +25,15 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Lean arithmetic
+      - name: Check literal deleted-join ghost inversion
         shell: bash
         run: |
           set -euo pipefail
           lean --version
-          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/homomorphism-p-rank-divisibility/sims/TernaryIndex27HighClass108.lean | tee "$RUNNER_TEMP/result.txt"
-          test "$(grep -c 'depends on axioms' "$RUNNER_TEMP/result.txt")" -eq 3
+          test "$(git hash-object problems/bier-nestohedra/sims/BierGhost108.lean.gz)" = 81e5b703c2057d91f32a3a61dc0dc5273a303db3
+          gzip -dc problems/bier-nestohedra/sims/BierGhost108.lean.gz > "$RUNNER_TEMP/BierGhost108.lean"
+          printf '%s  %s\n' 7e0ac78f70c475285a3ae53fc7988909d6a1ae5c6be350a785571e76ad377743 "$RUNNER_TEMP/BierGhost108.lean" | sha256sum --check
+          lean --trust=0 --error=hasSorry -DwarningAsError=true "$RUNNER_TEMP/BierGhost108.lean" | tee "$RUNNER_TEMP/result.txt"
+          test "$(grep -c 'depends on axioms' "$RUNNER_TEMP/result.txt")" -eq 11
+          test "$(grep -cF 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$RUNNER_TEMP/result.txt")" -eq 11
           ! grep -q 'sorryAx' "$RUNNER_TEMP/result.txt"
