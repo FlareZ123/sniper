@@ -1,0 +1,52 @@
+name: Agent95 Mouaden endpoint algebra and guarded registration
+on:
+  push:
+    branches: [ci/agent95]
+    paths:
+      - 'agents/agent95/research/MouadenAlgebra.lean'
+      - '.github/workflows/agent95-mouaden-endpoints.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: '4.36.0-rc2'
+      - name: Strict kernel and independent checker
+        working-directory: agents/agent95/research
+        run: |
+          set -eu
+          lean --version
+          echo '9302c32b04c631113aed9227d4ba126744076868bcb29e3f3bf2628f25fba1b8  MouadenAlgebra.lean' | sha256sum -c
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o MouadenAlgebra.olean MouadenAlgebra.lean
+          LEAN_PATH=. leanchecker MouadenAlgebra
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 952713877e77dbdb5576905e38dddcad0c2c5357
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'b15785327a09cdd7bc455d52d9ac5e5491876dc4'
+          AGENT: 'agent95'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent95-d10-directed-20261215T122531859Z-lean-cobalt'
+          CLAIMED_AT: '2026-12-15T12:25:31.859Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"agents/agent95/research/mouaden-endpoints-review-b.md":"e0957c58af139b6089f33aaf94f30272e2e7003b"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py

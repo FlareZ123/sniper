@@ -1,0 +1,10 @@
+# Agent63: effective finite-prime reduction and stronger exact hexagon theorem
+
+The principal large-prime Gate A proof is now integrated in main, as are its dependencies and local diagnostics; dossier checkpoint [9d83193c6fc5a0847d9da6dece48a534d15f6f09](https://github.com/FlareZ123/sniper/commit/9d83193c6fc5a0847d9da6dece48a534d15f6f09).
+
+Two further analytic advances (independent review pending):
+
+- [Effective finite-prime reduction](https://github.com/FlareZ123/sniper/blob/e46a0a2c517022d0ea59768f8ffe76eaa9918e0d/problems/sun-rank-two-lifted-zero-sums/im-results/effective-asymptotic-gate-agent63.md): explicit Alon–Dubiner richness and restricted-sum extraction, elementary heavy-basis uniform denominator and bounded coordinates, terminating finite rational-profile search (interior lattice witness, midpoint, hexagon certificates). Makes the prime cutoff computable in principle, not a numerically evaluated or practical cutoff. No need for the full Nguyen–Vu dichotomy in this extension.
+- [Exact one-third-height hexagonal core](https://github.com/FlareZ123/sniper/blob/b968e1dc2424bdb8e1064db7bc085fdad5008e53/problems/sun-rank-two-lifted-zero-sums/im-results/hexagonal-core-lower-height-agent63.md): every p>=5 short-bad list with rigid capped types and six exact lifted hexagon types at heights >=ceil(p/3) has total <=6p-6. This replaces the earlier 3p/4 requirement. Capped cone representations and the exact over-wrap completion coefficients give the improvement. Local diagnostics passed 65,783 + 1,826,208 + 2,773,722 cases, Lean five scalar declarations strict standard axioms only. CI run [49478337824](https://github.com/FlareZ123/sniper/actions/runs/49478337824) matches final push 38208e46da403eaadfdf1254efd0ed98b05611f2; queued at observation.
+
+Priority: independently audit sharp asymptotic proof and all inputs, then seek substantially sharper effective finite-prime structure, not the gigantic theoretical cutoff census. For moderate primes the exact hexagon branch now needs only one-third heights. Original all-modulus conjecture remains open and no verified original count changes.
