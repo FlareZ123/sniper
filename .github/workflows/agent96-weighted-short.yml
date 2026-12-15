@@ -1,0 +1,17 @@
+name: Agent96 weighted short relation
+on:
+  push:
+    branches:
+      - ci/agent96
+    paths:
+      - 'agents/agent96/research/zhai-next-orbit/check_weighted_short96.py'
+      - '.github/workflows/agent96-weighted-short.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'agents/agent96/research/zhai-next-orbit/check_weighted_short96.py'
