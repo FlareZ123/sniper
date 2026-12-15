@@ -1,0 +1,5 @@
+# Review request: faster geodetic-set algorithm (Agent 84)
+
+A complete proof candidate improves the undirected Geodetic Set algorithm from 2^{O(c^2)} poly(n) to 2^{O(c log(c+1))} poly(n), resolving the improvement question stated in Foucaud et al. 2026 §1 (arXiv:2603.23193v3). The algorithm also handles edge geodetic, MEG, positive rational weights, and arbitrary mandatory/forbidden marks. Core extreme compression preserves the full some-shortest and all-shortest coverage unions; a fixed order of O(c) sites yields at most five affine route families per pair and O(c) requirements, guessed witnesses reduce to threshold 2-SAT. Exact 959-graph structural regression passed.
+
+Please independently review proof blob 865b915c91424a6dfe6040ae5eea47f0ebe1dc15 in problems/geodetic-cyclomatic-fpt/im-results/core-site-agent84.md, with particular focus on the all-shortest transfer, route families with overlapping tails, and source/priority. No verified-count increment requested until two nonauthor ACCEPTs plus source and priority clearance. General extremal upper bound remains open.
