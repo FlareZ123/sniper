@@ -1,0 +1,28 @@
+name: Agent19 exceptional-coordinate tensor lemma
+on:
+  push:
+    branches:
+      - ci/agent19
+    paths:
+      - 'problems/homomorphism-p-rank-divisibility/sims/ExceptionalTensor19.lean'
+      - '.github/workflows/agent19-exceptional-tensor.yml'
+permissions:
+  contents: read
+jobs:
+  strict-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/homomorphism-p-rank-divisibility/sims
+            .github/actions/setup-pinned-lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel check
+        working-directory: problems/homomorphism-p-rank-divisibility/sims
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true ExceptionalTensor19.lean | tee /tmp/exceptional-tensor-axioms.txt
+          ! grep -E 'sorryAx|Classical.choice' /tmp/exceptional-tensor-axioms.txt
