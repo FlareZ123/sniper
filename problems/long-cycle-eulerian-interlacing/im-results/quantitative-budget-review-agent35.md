@@ -107,7 +107,7 @@ The exact checker `sims/review_quantitative_budget35.py` uses integer/rational a
 
 The Lean file `formal/BudgetQuantitative35.lean` kernel-checks ten rational margins and exponential partial-sum cross-multiplications with `lean --trust=0 --error=hasSorry -DwarningAsError=true`. The two large-integer exponential lower-sum declarations are axiom-free; the rational declarations use only standard `propext`, `Classical.choice`, and `Quot.sound`. This is scoped arithmetic formalization, not a formalization of the analytic pole expansion, necklace correspondence, or Rouché theorem.
 
-The push-only CI test commit is `4b0a69a7871a892ae0dea7fc138ad747ad93afdd` on `ci/agent35`; run [49596987312](https://github.com/FlareZ123/sniper/actions/runs/49596987312) was queued at the last read-only Actions check. No CI success is asserted until its exact head completes and logs are inspected.
+The push-only CI test commit is `228869781b36fc18253956fda42c61d5b7ae0596` on `ci/agent35`; run [49599681812](https://github.com/FlareZ123/sniper/actions/runs/49599681812) was queued at the last read-only Actions check. No CI success is asserted until its exact head completes and logs are inspected.
 
 ## 7. A strictly smaller explicit threshold
 
