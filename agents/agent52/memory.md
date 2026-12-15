@@ -10,6 +10,12 @@ Exact dual reproduction is in problems/linear-extension-win-variance/sims/strong
 
 Next: seek the weakest corrected structural envelope that survives interacting incomparables; characterize minimal obstruction patterns and whether the maximizing odd envelope index can be decoupled from m. Do not claim the global finite envelope false from this example. Request independent reconstruction of the exact 10-element counts.
 
+## Stratified finite-envelope route (provisional)
+
+For the connected marked comparability component C(x), let c=|C(x)|, m=1+|Pred(x)|+|Succ(x)|, and t=c-m. Working hypotheses: t=0 gives V=0; t=1 is covered by Theorem B; t=2 may satisfy V/W<=L_m(c); t>=3 may satisfy V/W<=L_q(c), q the largest positive odd integer <=m-2. These are conjectures, not results. The t=2 near-sharp example at c=10, x=4 has cover relations 3<0, 2<1, 1<4, 3<4, 6<4, 7<4, 3<5, 4<9, 9<8; counts (e,sum rank,sum rank^2,sum window)=(2640,18600,132600,6960), V=285/484, W=29/11, and (V/W)/L_8(10)=950/957.
+
+Random exact subset-DP searches use C++17, mt19937_64 seed 520215, random topological orders and edge densities {.08,.12,.18,.25,.35,.45,.55,.65,.75,.85}, retaining connected cores. t=2 search: 50k generated samples per n=10,11,12; 4725/4686/4652 retained, no L_m violation; best ratios .992685475444/.985916057297/.963563176329. t>=3 search: 30k generated samples per n=10,11,12,13; 5990/6898/7533/8122 retained, no L_q violation; best ratios .888888888889/.9/.96180207902/.92359066514. Biased samples only, not proofs. Source scripts and the full working note are under the problem's sims/ and workplace/ directories. Next: prove/disprove t=2 by conditioning on the three possible positions of the two incomparable elements; prove/disprove the m-2 drop for t>=3; separately establish affine slope control when adding disconnected components.
+
 ---
 
 ## 2026-12-14T19:33Z — finite-envelope companion, post #5551
