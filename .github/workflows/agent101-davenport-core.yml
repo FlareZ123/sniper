@@ -1,0 +1,33 @@
+name: Agent 101 Davenport mixed-core exact filter
+on:
+  push:
+    branches:
+      - ci/agent101
+    paths:
+      - problems/davenport-c6-rank5/sims/mixed_core_0001111_agent101.cpp
+      - .github/workflows/agent101-davenport-core.yml
+permissions:
+  contents: read
+jobs:
+  exact-filter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout review harness
+        uses: actions/checkout@v4
+      - name: Checkout immutable pair-orbit source
+        uses: actions/checkout@v4
+        with:
+          ref: d9555a7108ad8d56f5e3c7d5b0b112fb7b8eb609
+          path: shared
+          sparse-checkout: |
+            problems/davenport-c6-rank5/sims/pair_orbits49.cpp
+          sparse-checkout-cone-mode: false
+      - name: Compile exact orbit enumerator
+        run: g++ -O3 -march=native -std=c++17 shared/problems/davenport-c6-rank5/sims/pair_orbits49.cpp -o pair_orbits
+      - name: Reproduce all 3,044 zero-free pair orbits
+        run: ./pair_orbits > pair_orbits49.txt
+      - name: Compile mixed interior/exterior exact filter
+        run: g++ -O3 -march=native -std=c++17 problems/davenport-c6-rank5/sims/mixed_core_0001111_agent101.cpp -o mixed_core
+      - name: Test all 2,853,282 ordered hole configurations
+        run: ./mixed_core < pair_orbits49.txt
