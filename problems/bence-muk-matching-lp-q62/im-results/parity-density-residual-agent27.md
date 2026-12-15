@@ -34,6 +34,43 @@ The exact parametric oracle gives f=F/U, tau=V/U at each positive breakpoint (U=
 
 Select any valid such row separately for every literal s in a star fibre and sum them, with standard pair rows or d_s>=0 as fallback. The result is a valid averaged star-deficit constraint; numerical prices only select it. This supplies asymmetric and genuinely partial matching rows on both sides of the parity tangent relaxation. Candidate sampling is not a complete global separation oracle.
 
+## Heterogeneous reverse residual completion
+
+The common residual gain \(g\) above can be sharpened atom by atom. Fix a literal outside fibre \(E=\{e_i\}_{i=1}^{w_E}\), a star \(s\), and an other-star fibre \(B=\{b_j\}_{j=1}^{w_B}\). At a density breakpoint \((p,q)\), put
+\[
+A=q w_E,\qquad C=p w_B,\qquad
+F=\sum_\ell \min(qp_\ell,pq_\ell).
+\]
+The exact relation graph between \(E\) and \(B\), with source capacity \(q\) at each \(e_i\) and target capacity \(p\) at each \(b_j\), has maximum flow \(F\). Let \(u_i\in\{0,\ldots,q\}\) be the source load in any maximum flow, so \(\sum_i u_i=F\). For each outside atom choose any valid cap \(g_i\ge y_{e_i}\); in the implementation \(g_i\) is the minimum-priced variable among the earliest outside image and the available predecessor / two star-partner bounds.
+
+Every matched pair obeys \(y_{e_i}\le d_s+d_{b_j}\). Hence
+\[
+q\sum_i y_{e_i}
+=\sum_i u_i y_{e_i}+\sum_i(q-u_i)y_{e_i}
+\le Fd_s+p\sum_jd_{b_j}+\sum_i(q-u_i)g_i.
+\]
+Writing \(\bar y_E=w_E^{-1}\sum_i y_{e_i}\) and \(\bar d_B=w_B^{-1}\sum_jd_{b_j}\), this is
+\[
+A\bar y_E\le Fd_s+C\bar d_B+\sum_i(q-u_i)g_i.
+\]
+At integer scale \(Q\), the row
+\[
+c_y\bar y_E-c_B\bar d_B-\sum_i c_i g_i\le Qd_s,
+\quad
+c_y=\left\lfloor\frac{QA}{F}\right\rfloor,\quad
+c_B=\left\lceil\frac{QC}{F}\right\rceil,\quad
+c_i=\left\lceil\frac{Q(q-u_i)}{F}\right\rceil
+\]
+is valid: the positive coefficient is rounded down and every subtracted nonnegative term is rounded up. Summing these rows over the complete star fibre gives an exact aggregate star-deficit inequality. This strictly refines the uniform residual row whenever the uncovered atoms have different useful caps; if it does not improve the seed score, the generator retains the simpler row.
+
+The loads \(u_i\) are chosen to minimize the residual penalty \(\sum_i(q-u_i)g_i\), equivalently to maximize \(\sum_i u_i g_i\) among maximum flows. The source-subset max-flow rank
+\[
+r(S)=\min_{T\subseteq S}\{q|S\setminus T|+p|N(T)|\}
+\]
+is a capacitated transversal-polymatroid rank. Sorting sources by decreasing \(g_i\), adding their capacity \(q\) one at a time, and augmenting to maximum flow after each addition produces the greedy rank increments and therefore a maximum-weight maximum flow. This is exact integer optimization, not a heuristic assignment. The explicit graph is only built for small fibre products (at most 512 in the current implementation); larger cases fall back to the uniform residual row. Numerical seed prices select rows but do not enter their validity proof.
+
+[weighted_residual27.cpp](../sims/parity/weighted_residual27.cpp) implements this heterogeneous completion at scale 1024. Its \`test\` mode compares the greedy weighted maximum flow with exhaustive b-matching optimization on 1,200 small random bipartite instances. The independent exact DP test [test_weighted_residual27.py](../sims/parity/test_weighted_residual27.py), seed 27093, checks the greedy loads and integer row on 1,200 additional small instances (1,103 have positive flow). The adaptive driver [parity_lp27.py](../sims/parity/parity_lp27.py) adds these rows alongside the base and partial-Hall separators and exact-replays every retained integer dual. CI execution is pending; no rank-nine numerical improvement is claimed.
+
 ## Reproducible evidence
 
 - [density27.hpp](../sims/parity/density27.hpp): exact integer connected-component density oracle.
