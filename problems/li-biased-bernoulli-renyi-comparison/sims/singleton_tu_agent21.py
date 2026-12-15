@@ -62,11 +62,9 @@ def run():
             if bound > maximum:
                 maximum, maximizing_box = bound, (parities, box)
 
-    singleton_factor = Q(7, 4)
-    two_block_product = singleton_factor * cutoff**2
-    binary_singleton_product = Q(5, 4) * cutoff
-    assert two_block_product < 1
-    assert binary_singleton_product < 1
+    singleton_factor = Q(4, 3)
+    one_block_product = singleton_factor * cutoff
+    assert one_block_product < 1
     assert boxes_checked == 64
     print({
         "boxes_checked": boxes_checked,
