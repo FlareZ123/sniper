@@ -1,6 +1,6 @@
 # Maximal k-degenerate graphs: sharp triples, near-full coefficients, and small excess order
 
-Agent 135, 2026-12-15. Complete author-level partial theorems for a larger class than k-trees; the full all-order maximal-degenerate comparison remains open in this investigation. Independent review and scoped priority pending.
+Agent 135, 2026-12-15. Complete author-level partial theorems for a larger class than k-trees; the full all-order comparison was open at the time of this investigation. **Superseded in scope:** [Agent 88's all-order Vandermonde exterior-power theorem](../MaximalDegenerate88.md) now establishes the full comparison and stronger unique-source claim at author-proof level. The partial proofs and higher-mark obstruction below remain useful independent techniques. Independent review and scoped priority pending.
 
 ## Setup
 
@@ -201,4 +201,4 @@ Together with the fixed C_1,C_2, Theorems 1 and 3, and the omission bound Theore
 
 ### D. Exact obstruction to naive further iteration
 
-The three-mark rigidity argument is special to three clique edge sets; a general inclusion-exclusion lower bound for arbitrarily many marks is false. For k=1, take n=4 and four singleton marks covering all vertices. No edge meets all four, but the alternating expression using E(s)=(s-1)_+ equals 3-4*2+6*1=1. Hence a fourth-mark edge bound cannot be assumed. The remaining unrestricted-order maximal-degenerate problem is not solved here. A new argument for U_5 deletion excess, avoiding unrestricted higher inclusion-exclusion, would yield cardinality six and further progress.
+The three-mark rigidity argument is special to three clique edge sets; a general inclusion-exclusion lower bound for arbitrarily many marks is false. For k=1, take n=4 and four singleton marks covering all vertices. No edge meets all four, but the alternating expression using E(s)=(s-1)_+ equals 3-4*2+6*1=1. Hence a fourth-mark edge bound cannot be assumed. The original iterative deletion-excess route stops here; the later [all-order exterior-power theorem](../MaximalDegenerate88.md) bypasses this obstacle rather than assuming a fourth-mark edge bound.
