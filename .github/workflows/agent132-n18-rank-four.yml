@@ -1,0 +1,71 @@
+name: Agent132 n18 rank-four overlap and block witness
+on:
+  push:
+    branches: [ci/agent132]
+    paths:
+      - '.github/workflows/agent132-n18-rank-four.yml'
+      - 'problems/metered-permutation-invariance/sims/grid_support132.hpp'
+      - 'problems/metered-permutation-invariance/sims/overlap_run132.cpp'
+      - 'problems/metered-permutation-invariance/sims/overlap_two132.cpp'
+      - 'problems/metered-permutation-invariance/sims/overlap_block132.cpp'
+      - 'problems/metered-permutation-invariance/sims/check_overlap_blocks132.py'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+      - name: Compile and independently enumerate literal rows
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd problems/metered-permutation-invariance/sims
+          g++ -O3 -std=c++17 -fopenmp overlap_run132.cpp -o /tmp/run132
+          g++ -O3 -std=c++17 -fopenmp overlap_two132.cpp -o /tmp/two132
+          g++ -O3 -std=c++17 -fopenmp overlap_block132.cpp -o /tmp/block132
+          PARK_PPM=250 /tmp/run132 --oracle
+          PARK_PPM=250 /tmp/two132 --oracle
+          PARK_PPM=250 /tmp/block132 --oracle
+  count:
+    needs: oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {t: 10, sign: 1, label: lower, kl: 2, kh: 2}
+          - {t: 11, sign: -1, label: upper, kl: 1, kh: 2}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+      - name: Directed rank-four fit and exact snapshot ratios
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd problems/metered-permutation-invariance/sims
+          g++ -O3 -std=c++17 -fopenmp overlap_block132.cpp -o /tmp/block132
+          PARK_PPM=250 PARK_BLOCK=10 /tmp/block132 18 ${{ matrix.t }} 8 ${{ matrix.kl }} 1 ${{ matrix.kh }} 1 ${{ matrix.sign }} 34 1048576 1048576 10 1 4 | tee /tmp/${{ matrix.label }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank-four-${{ matrix.label }}
+          path: /tmp/${{ matrix.label }}.log
+  gate:
+    needs: count
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rank-four-*
+          merge-multiple: true
+      - run: python3 problems/metered-permutation-invariance/sims/check_overlap_blocks132.py lower.log upper.log
