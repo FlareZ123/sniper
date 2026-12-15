@@ -6,7 +6,7 @@ by 2048; all signed-slice square sums are in units of 512.
 """
 from itertools import product
 
-def surviving_rows(K, extra):
+def surviving_rows(K, extra, Mmax=16, block=0, collision=False):
     """Enumerate every necessary row of the independent-XOR case."""
     budget = (K+32)//4
     msum = (360-3*K//2+7)//8
@@ -40,6 +40,8 @@ def surviving_rows(K, extra):
                     er=erbase+ep+eq
                     if not 0<=er<=K//2 or er%2:
                         continue
+                    if collision and (ep<ap*b or eq<a*bq or er<ar*br):
+                        continue
                     if 8*(a+b)<360-3*K//2+ep+eq+er:
                         continue
                     S0=K+2*(ep+eq+er)
@@ -65,15 +67,15 @@ def surviving_rows(K, extra):
                     EB1=4*c1*c1*W1+9216*n1
                     EB2=16*W2+20736*n2
                     EA2=4*c2*c2*W2+9216*n2
-                    EA0=800+4*S0+352
-                    EB0=1352+4*S0+352
-                    joint0=2496+8*S0
+                    EA0=800+4*S0-32+24*Mmax
+                    EB0=1352+4*S0-32+24*Mmax
+                    joint0=2152+8*S0-40+24*Mmax
                     ua=2048*EA0+EA1+EA2+512*EA3
                     ub=2048*EB0+EB1+EB2+512*EB3
                     uj=2048*joint0+EA1+EB1+EA2+EB2+512*(EA3+EB3)
-                    if (ua>=2048*40*(64+extra)
-                        and ub>=2048*52*(64+extra)
-                        and uj>=2048*92*(64+extra)):
+                    if (ua>=2048*(40*(64+extra)+block)
+                        and ub>=2048*(52*(64+extra)+block)
+                        and uj>=2048*(92*(64+extra)+2*block)):
                         yield (a,b,ap,bq,ar,br,ep,eq,er,n1,n2,ua,ub,uj)
 
 def profiles():

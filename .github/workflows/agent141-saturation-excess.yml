@@ -1,0 +1,36 @@
+name: Agent141 rank-two saturation excess
+on:
+  push:
+    branches:
+      - ci/agent141
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay exact divisor cover
+        working-directory: problems/subset-sum-higher-design-strength/sims
+        shell: bash
+        run: |
+          g++ -O3 -std=c++17 saturation_excess141.cpp -o /tmp/excess141
+          /tmp/excess141 3000 3 > /tmp/part1
+          /tmp/excess141 3199 3001 > /tmp/part2
+          python3 saturation_terminal141.py < /tmp/part1 | tee /tmp/result1
+          python3 saturation_terminal141.py < /tmp/part2 | tee /tmp/result2
+          grep -F "FINAL terminal 1766 divisors 2296688 size gate 858229 integer z 0" /tmp/result1
+          grep -F "FINAL terminal 143 divisors 244608 size gate 89441 integer z 0" /tmp/result2
+      - name: Install pinned Lean
+        env:
+          LEAN_VERSION: 4.36.0-rc2
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check Lean algebra
+        run: lean --trust=0 -DwarningAsError=true problems/subset-sum-higher-design-strength/sims/SaturationInverse141.lean

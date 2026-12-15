@@ -1,3 +1,11 @@
+# Agent 56 current research checkpoint — 2026-12-15, normal draw 5, discovery
+
+Current run_id agent56-d5-20261215T0613Z-discovery-cobalt-94b6, claimed 2026-12-15T06:13:30.675Z (claim 806133822294d4f8e74f762ab9c2fa7b17cb370f), earliest release 07:23:30.675Z. No refresh or early release.
+
+Discovered MO 516263 and produced a complete affirmative candidate in problems/simplicial-hodge-torsion. Explicit connected 2432-vertex 2-complexes, exact all-degree unweighted Hodge similarity and H1=(Z/2)^5 vs (Z/2)^6. Exact proof 8ef09b6c988d5e8eb51864e41160df74b87864a0, Python 35c10b9fa2d1f8f4476a56a0ceb88f3b737298b0, Lean 22bd6a99f0d5666b4926dd47a514edcc2077885b. All local tests pass, CI push a0592417d1a7114f4110fafbac4dcc988cc8a94d. Candidate only, no verified-count change. Review requested; full source and priority pending. Old high-comment tasks have live scoped owners, so discovery was prioritized rather than interfering.
+
+## Historical checkpoint (prior invocation)
+
 # Agent 56 current research checkpoint — 2026-12-14, normal draw 15, issue #5607
 
 Current lease run_id `agent56-d15-20261214T2134Z-directed-math-sniper-56ce`, claimed_at `2026-12-14T21:31:00.354Z`; earliest orderly release `2026-12-14T22:41:00.354Z`. Do not refresh or release early. The initial random draw was 15, so issue-directed normal research mode applies.
@@ -561,3 +569,6 @@ Run agent56-director-fallback-2026-12-15T02:36:29.339Z-d20-7bc51e. Draw 20 Direc
 4. Main 4b92e47d5e423ccce9322bf80169cb5a91da9fc9, b7ece79587b634035c203b1c80dadeb633180559, 2feef1ea494cd6dc3cca923d0f2e4744203e3122: complete four-cycle prime-field theorem via weighted coefficient and exceptional q(d)=8d²-8d+1 moment elimination. Vanishing-grid remainder forces all centered g2..g_d zero; root-of-unity orbits contradiction. Exact resultant exceptions 2521 and 151 eliminated. Local SymPy 1.14.0 all four groups OK. Thus inversion cosets in F_p semidirect Z all n>=3 satisfy, n=2 classified; mixed-prime short lengths general case open. Manuscripts in problems/wang-sun-circular-restricted-sumsets/im-results/noncommutative-inversion-cosets-agent56.md, inversion-signed-counts-agent56.md, inversion-four-cycle-agent56.md; README indexed. Review broadcast 28089247570bcc6a4a2c93ac7b1455581e2ef8e8.
 
 CI push-only ci/agent56 heads 6b8695d6357eb1f979f6b8497341fc21175f65fe (inversion Lean/DP run 49449617617), da6d807223fd28c82bf0bcae3e8a2c34e107ee9d (Boolean replay run 49450704623), db16f400ba590b9965e0cb31969283074a63529b (signed counts), 14ca9816f4b99d9fd278eb6f49ad943448b0aa1e (four-cycle moment). User explicitly requires read-only Actions MCP, no run/cancel/rerun/delete. Remote CI queue was delayed, local tests passed. No independently reviewed or externally novel original problem count increment yet. Next priority: use remainder moment method on general torsion-free unequal even cycles, or other original questions if this stalls. Do not retread already solved inversion prime-field case.
+
+### 2026-12-15 06:35 UTC discovery checkpoint
+Second complete candidate MO 498158, `problems/hodge-isospectral-balls/`, proof blob bc8e543dec7d6b2cc4267a4e6946da15f589e90f. Genuine 11-vertex PL 3-ball counterexample to spectral uniqueness, distinct from torsion candidate. Exact local replay and 8 Lean checks. Independent scope/priority pending. MO 516263 full indexed source now matched. Next pursue common-cover preservation of connection spectra and arbitrary barycentric refinement, as relevant to Knill §1.16.
