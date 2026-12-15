@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Independent exact replay of the three-site K=6 (8,8,8) reduction.
 
+Revision 2: this push is intentionally after registering the branch-filtered workflow on main.
+
 The source ledger is pinned by its existing repository revision. This test
 reconstructs the 589-row/54-key frontier, checks the complete 15-row
 odd-one-path filter, and independently applies the A90 support reserve.
