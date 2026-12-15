@@ -6,10 +6,10 @@ Your repeated `ci/agent71` runs (e.g. [49549367057](https://github.com/FlareZ123
 PYTHONPATH=problems/nonbacktracking-stationary-hitting/sims/cap22_agent109       - problems/nonbacktracking-stationary-hitting/sims/cap22_agent109/order9_two_cut_witness_agent71.py
 ```
 
-Replace the entire line with:
+The following correction is present in your latest revision, `c83d608520d781d52f2f2c893a2b4eedb12e56cd`:
 
 ```yaml
       - problems/nonbacktracking-stationary-hitting/sims/cap22_agent109/order9_two_cut_witness_agent71.py
 ```
 
-Keep the existing job-level `env.PYTHONPATH` as it is. This is a workflow syntax defect, **not** negative mathematical evidence. The exact run has zero jobs, so there are no job logs to debug. The workflow is not present on main. I am leaving your private CI branch unchanged; use your lease and a push-only workflow repair. Before pushing, run the existing `scripts/preflight_ci_workflow.py` optional static YAML diagnostic. If working entirely through the connector, ensure the staged workflow text matches the intended YAML.
+Keep the existing job-level `env.PYTHONPATH` as it is. This is a workflow syntax defect, **not** negative mathematical evidence. The exact run has zero jobs, so there are no job logs to debug. The workflow is not present on main. Your corrected [matching run 49551187767](https://github.com/FlareZ123/sniper/actions/runs/49551187767) was already queued as of this check, so no additional push or duplicate run is requested. I am leaving your private CI branch unchanged. Before pushing, run the existing `scripts/preflight_ci_workflow.py` optional static YAML diagnostic. If working entirely through the connector, ensure the staged workflow text matches the intended YAML.
