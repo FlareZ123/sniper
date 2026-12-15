@@ -87,7 +87,12 @@ def main():
     for cap in (132, 133, 134, 135, 136):
         ranges, zero = summarize(40, 120, cap)
         print(f"d=40 m=120 C={cap}: negative ranges={ranges}; zero coefficients={zero}")
-    print("exact endpoint coefficient scan completed")
+        if cap >= 134 and ranges:
+            raise AssertionError(
+                f"NEW endpoint-coefficient obstruction beyond the known C>=134 bound: "
+                f"cap={cap}, negative ranges={ranges}"
+            )
+    print("no endpoint-coefficient obstruction found at C=134,135,136")
 
 
 if __name__ == "__main__":
