@@ -201,6 +201,24 @@ def non_upper_even_witness():
     assert criterion(graph, 8)
     print("PASS: beta-4 non-upper-embeddable 8-vertex witness has a removable cubic edge")
 
+def cubic_non_upper_even_witness():
+    # Two once-subdivided K4 blocks (each beta 3) joined by a bridge.
+    block = [(0, 4), (4, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+    graph = block + [(u + 5, v + 5) for u, v in block] + [(4, 9)]
+    degree = [0] * 10
+    for u, v in graph:
+        degree[u] += 1
+        degree[v] += 1
+    assert degree == [3] * 10
+    assert len(graph) - 10 + 1 == 6
+    assert connected(graph, 10)
+    assert not upper_embeddable(graph, 10)
+    assert ample(graph, 10)
+    assert criterion(graph, 10)
+    print("PASS: beta-6 non-upper cubic 10-vertex witness has a removable cubic edge")
+
+
 if __name__ == "__main__":
     main()
     non_upper_even_witness()
+    cubic_non_upper_even_witness()
