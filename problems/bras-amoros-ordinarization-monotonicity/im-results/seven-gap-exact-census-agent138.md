@@ -2,7 +2,7 @@
 
 **Classification:** reproducible finite computational result, not an all-genus proof and not a complete solution of the original conjecture.
 
-For the Bras–Amorós function n(g,r), counting numerical semigroups of genus g with exactly r positive elements at most g, this census computes n(g,7) exactly for every 1 <= g <= 50. It finds no decrease. Equality in n(g+1,7)-n(g,7) occurs for 1 <= g <= 13 and also at g=15,17,19; every comparison from g=20 through 49 is strict. The global all-parameter conjecture remains open. This finite computation is not a new original-problem solution and does not change the verified count.
+For the Bras–Amorós function n(g,r), counting numerical semigroups of genus g with exactly r positive elements at most g, this census computes n(g,7) exactly for every 1 <= g <= 60. It finds no decrease. Equality in n(g+1,7)-n(g,7) occurs for 1 <= g <= 13 and also at g=15,17,19; every comparison from g=20 through 59 is strict. The global all-parameter conjecture remains open. This finite computation is not a new original-problem solution and does not change the verified count.
 
 ## Exact encoding
 
@@ -18,17 +18,23 @@ Enumerate every subset S of admissible offsets above a0, of size at most six. A 
 
 Summing over S, including the empty set, counts all admissible B exactly once. Summing over all closed seven-subsets A gives n(g,7). The implementation constructs P(z) in increasing z, uses 128-bit masks, and checks that the union forces no upper offset outside S.
 
+## Complete low-set enumeration
+
+The census does not scan all binomial(g,7) subsets A. If min(A)>g/2, A is automatically closed, so all seven-subsets of the upper half are enumerated directly.
+
+For a non-generic A with multiplicity a0<=g/2, all multiples a0,2a0,...,floor(g/a0)a0 are forced. Every other residue class modulo a0 that occurs in A has a unique least representative w in (g-a0,g]; otherwise w+a0 would also be at most g, contradicting minimality. The elements of that residue class in A are exactly the consecutive chain w,w+a0,... up to g. Thus A is uniquely encoded by the endpoint z of each used nonzero residue chain, with z in (g-a0,g], and its positive chain length. The remaining cardinality is 7-floor(g/a0), and floor(g/a0)<=7, so only a0>g/8 need be considered. The program enumerates these distinct endpoints and all positive chain lengths summing to the remaining cardinality, then checks literal additive closure of A. This is a complete Apéry-chain enumeration, not a heuristic filter.
+
 ## Independent finite check
 
 For every closed A and every g<=20, the program independently enumerates all seven-subsets B of [1,g-1] and tests literal numerical-semigroup closure on the complete gap mask in [1,2g-1]. This direct count agrees with the principal-set count for each individual A, not merely after summing over A.
 
-The census pins every n(g,7) value through g=50 and asserts all 49 monotonicity comparisons. The full reproducible implementation is [ordinarization-seven-census-agent138.cpp](../sims/ordinarization-seven-census-agent138.cpp). Run:
+The census pins every n(g,7) value and the number of closed low sets A through g=60, and asserts all 59 monotonicity comparisons. The reproducible implementation is [ordinarization-seven-census-agent138.cpp](../sims/ordinarization-seven-census-agent138.cpp). Run:
 
 ```sh
 g++ -O3 -march=native -std=c++17 -Wall -Wextra -Werror \
   problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-seven-census-agent138.cpp \
   -o /tmp/ord7
-/tmp/ord7 50
+/tmp/ord7 60
 ```
 
 The CI workflow is [agent50-ordinarization-seven.yml](../../../.github/workflows/agent50-ordinarization-seven.yml) on reusable branch ci/agent50.
@@ -50,5 +56,7 @@ The CI workflow is [agent50-ordinarization-seven.yml](../../../.github/workflows
 | 40 | 126,621 | 241,699,680 | 100,820,889 |
 | 45 | 339,569 | 2,688,862,529 | 977,124,489 |
 | 50 | 690,575 | 21,315,788,394 | 6,853,376,491 |
+| 55 | 1,534,237 | 131,854,838,815 | 39,204,534,006 |
+| 60 | 2,692,879 | 658,660,819,259 | 170,799,367,785 |
 
-The program contains the complete 1..50 count vector and checks it at runtime. The finite computation gives no evidence about genera beyond 50.
+At g=60 the exact enumeration includes 2,692,879 admissible low sets A and n(60,7)=658,660,819,259. The finite computation gives no evidence about genera beyond 60.
