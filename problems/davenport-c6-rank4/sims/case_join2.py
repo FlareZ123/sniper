@@ -11,6 +11,7 @@ from cert132 import V,FIVE,MASK,base_rows,domain
 from pencil132 import solve,pencil,emit as pencil_emit,arr
 from residual132 import residual,emit as residual_emit
 from universal2 import universal,emit as universal_emit
+from dense2 import dense,emit as dense_emit
 
 sys.path.insert(0,str(Path(__file__).resolve().parent/"quotient96-lean"))
 from gensplit import gen as terminal_gen
@@ -65,7 +66,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("direct",type=Path); ap.add_argument("pairs",type=Path); ap.add_argument("cert",type=Path)
     ap.add_argument("--row",type=int,required=True); ap.add_argument("--output-dir",type=Path,required=True)
-    ap.add_argument("--method",choices=("universal","legacy"),default="universal"); ap.add_argument("--pencil-nullity",type=int,default=2); ap.add_argument("--cross-check",action="store_true")
+    ap.add_argument("--method",choices=("dense","universal","legacy"),default="dense"); ap.add_argument("--pencil-nullity",type=int,default=2); ap.add_argument("--cross-check",action="store_true")
     args=ap.parse_args(); row=args.row
     ys,expected=read_direct(args.direct,row)
     case=next(c for c in parse_domains(args.pairs) if c[0]==row)
@@ -78,7 +79,10 @@ def main():
     for g in range(12):
         k=len(solve(base_rows(ys,g)[0])['free'])
         name=prefix+f'Fiber{g}'; names.append(name)
-        if args.method=='universal':
+        if args.method=='dense':
+            d=dense(ys,g)
+            source=dense_emit(ys,g,d).replace('DavenportDenseSample2',name)
+        elif args.method=='universal':
             d=universal(ys,g)
             source=universal_emit(ys,g,d).replace('DavenportUniversalSample2',name)
         elif k<=args.pencil_nullity:
