@@ -1,0 +1,32 @@
+name: Agent130 guarded polylog research checkpoint
+on:
+  push:
+    branches: [ci/agent130]
+    paths: ['.github/workflows/agent130-guarded-polylog.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '658e6c09814dbade9c7e108ba11eefe03169f6b7'
+          AGENT: agent130
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent130-d11-2026-12-15T15:47:20.187Z-proof-lichen
+          CLAIMED_AT: '2026-12-15T15:47:20.187Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/nested-binomial-hypergraph-log-concavity/im-results/odd-joint-log-regime-agent140.md":"e73a82382299de37f816d43d27b578f855b5a605","problems/nested-binomial-hypergraph-log-concavity/im-results/odd-diagonal-boundary-agent77.md":"225c9150def63884e4e5067ca3ac8ec14a86470f"}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
