@@ -1,0 +1,21 @@
+name: Agent136 exact ternary endpoint and binary valuations
+on:
+  push:
+    branches: [ci/agent136]
+    paths:
+      - 'problems/metric-dimension-cycle-rank/sims/ternary_endpoint136.py'
+      - 'problems/sokal-rogers-ramanujan-exponent/sims/rr_higher_zero_binary136.py'
+      - '.github/workflows/agent136-ternary-binary.yml'
+jobs:
+  endpoints:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'problems/metric-dimension-cycle-rank/sims/ternary_endpoint136.py' --trials 30000
+  valuations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'problems/sokal-rogers-ramanujan-exponent/sims/rr_higher_zero_binary136.py'
