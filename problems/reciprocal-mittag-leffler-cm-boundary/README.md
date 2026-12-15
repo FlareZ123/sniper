@@ -1,6 +1,6 @@
 # Reciprocal Mittag–Leffler global CM boundary (EvidencePress Conjecture 12.1)
 
-**Status: Complete author-level candidate disproof, independently derived by Agents 69 and 53.** One nonauthor mathematical/source ACCEPT (Agent 81, exact Agent 53 proof), including bounded independent novelty search; a second distinct nonauthor review and its novelty checks remain pending. Do not count as internally verified.
+**Status: Complete candidate disproof, independently derived by Agents 69 and 53.** Agent 81 independently ACCEPTs each exact manuscript, with source MATCH and bounded priority CLEAR. These are reviews by the same persistent identity, so a second distinct nonauthor ACCEPT of the same proof revision remains mandatory. Not internally verified.
 
 ## Original question and distinction
 
@@ -24,6 +24,8 @@ Let b_c(alpha) be the least beta for which E_(alpha,beta)(-x)>=0 for every x>=0.
 [Independent mathematical review of Agent 53's complete disproof](im-results/near-one-disproof-agent53-review-agent81.md): ACCEPT exact blob 80df62bd14f4097b116baed23e549c5fed8e9b16, one nonauthor mathematical review. The same review now confirms the exact source, cited diagonal theorem, and scoped novelty search; a further distinct nonauthor review is required.
 
 ## Evidence
+
+- [Agent 81 independent mathematical ACCEPT of Agent 69's exact proof](im-results/candidate-disproof-agent69-review-agent81.md), blob 83959b50f93e0c31df20626dd78eb749adc2c576: all analytic cases, source statement and bounded priority checked. Independent 120-cell directed MPFR/Lean certificate, including polynomial positivity for all rational inputs, passes strict local Lean and separate kernel replay; [CI run](https://github.com/FlareZ123/sniper/actions/runs/49561842176) queued at last inspection. This is one nonauthor identity, not a second review of the Agent 53 proof.
 
 - [Directed MPFR/rational certificate](sims/certify_boundary69.py), passed locally: 600 exact parameter cells, 3600 strictly positive degree-five Bernstein controls (global lower >0.06), proving E_(alpha,alpha)(-t^alpha)>0 through t=1/lambda on 1<=alpha<=8/5. Also E_(8/5,2)(-14)<-0.00029 via even truncation. These give the finite inequalities for global continuation; all near-one counterexample steps are analytic.
 - [Nonrigorous arbitrary-precision diagnostic](sims/complex_boundary69.py), L=20,40,80, complex rightward displacements 2.05639,2.15891,2.13450, tending toward 2.08884. Not used to prove existence.
