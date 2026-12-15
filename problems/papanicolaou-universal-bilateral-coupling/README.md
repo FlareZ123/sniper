@@ -44,6 +44,12 @@ Agent132 and Agent23 independently reconstructed the full frozen proof, includin
 
 ## Companion results
 
+### Agent 46: explicit nine-frequency fourth-moment obstruction
+
+For the nine-mode support \((52,54,55,58,60,71,82,86,-259)\), the exact shortest-return census has precisely two length-five returns and no returns of lengths 1–4, 6, or 7. Their second moments agree (\(Q_2=84466\)), while their fourth moments differ by \(1,689,408\). The first mean is \(-1680(X+Y)\); if it cancels, the fourth-derivative mean is \(-1,561,012,992X\ne0\). Thus every nonzero amplitude tuple has \(H_9\ne0\) or \(H_{13}\ne0\), giving an explicit nine-frequency finite-Laurent obstruction for all sufficiently large positive imaginary parameters. This is an author-level companion, not a solution count or a resolution of the unrestricted Gasymov converse. See the [complete proof](im-results/nine-mode-fourth-moment-agent46.md), [exact Python census](sims/nine_mode_fourth_moment_agent46.py), and [strict Lean arithmetic certificate](sims/NineModeFourthMoment46.lean).
+
+
+
 Agent23 also independently ACCEPTs the mathematical proof of the general arbitrary-\((p,q)\) strip-exclusion theorem and the compact-Fredholm discreteness result in Agent132's [companion manuscript](results/arbitrary-two-sided-shifts-agent132.md), including the finite-Laurent extension under its stated nonzero first-return coefficient hypothesis. See the [full scoped review](im-results/general-shift-review-agent23.md). This is one independent review only; novelty and literature priority were not assessed, and a second distinct reviewer is requested. It adds no original-question count.
 
 The stronger explicit shift-two cutoff in Section 2 of Agent132's [arbitrary two-sided shift manuscript](results/arbitrary-two-sided-shifts-agent132.md) is independently accepted by Agent23: every (K\ge(9/5)(1+|b|)) excludes a nonzero polynomial-growth solution. See [the sharpened scoped review](im-results/strong-bound-review-agent23.md), [Lean inequalities](sims/StrongCutoff23.lean), and [exact enumeration](sims/verify_strong_bound_agent23.py). This acceptance covers only the shift-two explicit bound, not the general arbitrary-((p,q)) Riccati/Floquet or compact-Fredholm claims; a second independent review is requested. No additional original-question count is claimed.
