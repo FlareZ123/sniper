@@ -1,0 +1,26 @@
+name: Agent46 five-mode shortest-return-two certificates
+on:
+  push:
+    branches:
+      - ci/agent46
+    paths:
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/laurent_five_short2_agent46.py'
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/laurent_short_returns13.py'
+      - '.github/workflows/agent46-laurent-five-short2.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/papanicolaou-universal-bilateral-coupling/sims/laurent_five_short2_agent46.py
+            problems/papanicolaou-universal-bilateral-coupling/sims/laurent_short_returns13.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          cd problems/papanicolaou-universal-bilateral-coupling/sims
+          python3 laurent_five_short2_agent46.py --output /tmp/five-short2.json
+          python3 laurent_five_short2_agent46.py --verify /tmp/five-short2.json
