@@ -1,0 +1,35 @@
+name: Agent70 projected cohort length-24 exact bridge
+on:
+  push:
+    branches:
+      - ci/agent70
+    paths:
+      - '.github/workflows/agent70-cohort-projected.yml'
+      - 'problems/metered-permutation-invariance/sims/cohort70.cpp'
+      - 'problems/metered-permutation-invariance/sims/check_cohort70.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            /problems/metered-permutation-invariance/sims/cohort70.cpp
+            /problems/metered-permutation-invariance/sims/check_cohort70.py
+          sparse-checkout-cone-mode: false
+      - name: Verify source pins and compile
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/metered-permutation-invariance/sims/cohort70.cpp')" = '4d2e0a99153f8dd0a621c245cb5fe236bf505de4'
+          test "$(git hash-object 'problems/metered-permutation-invariance/sims/check_cohort70.py')" = 'f67c7e30e5ad2834ecd6351af47af5961ee0e4ae'
+          g++ -std=c++17 -O3 'problems/metered-permutation-invariance/sims/cohort70.cpp' -o /tmp/cohort70
+      - name: Literal FIFO and exact integer finite bridge
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 'problems/metered-permutation-invariance/sims/check_cohort70.py' /tmp/cohort70
