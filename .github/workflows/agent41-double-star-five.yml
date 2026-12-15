@@ -1,0 +1,33 @@
+name: Agent 41 five-vertex localizing-square exact certificate
+on:
+  push:
+    branches: [ci/agent41]
+    paths:
+      - '.github/workflows/agent41-double-star-five.yml'
+      - 'problems/khamseh-safareh-double-star-ramsey/sims/agent41-five/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/khamseh-safareh-double-star-ramsey/sims/agent41
+            problems/khamseh-safareh-double-star-ramsey/sims/agent41-five
+      - name: Exact source and certificate replay
+        working-directory: problems/khamseh-safareh-double-star-ramsey/sims/
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object agent41-five/verify_flag541.py)" = 0f61fa3be73194db5746392436856603d357eb4e
+          test "$(git hash-object agent41-five/flag5_1251_10000.txt)" = 8e59bbafcdad1301ff9aeeb00b24b5726362afde
+          test "$(git hash-object agent41/verify_psd41.py)" = 1eef19388f1f01cbe6637291638d14c2103ed72c
+          test "$(git hash-object agent41/verify_high41.py)" = d766323e153ddcbe919a289f019074899e30584b
+          test "$(git hash-object agent41/high_exclusion_1_8.txt.zlib.b64)" = ac1c4a10bb857d0f1337b1828b49b285d1475d8e
+          test "$(git hash-object agent41/exceptional_certificate.txt)" = 17605b39068d8ff603651023ed15ed966180b1b8
+          cd agent41-five
+          PYTHONPATH=../agent41 python3 verify_flag541.py flag5_1251_10000.txt ../agent41/high_exclusion_1_8.txt.zlib.b64 ../agent41/exceptional_certificate.txt
