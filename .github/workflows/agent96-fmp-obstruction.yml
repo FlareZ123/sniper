@@ -4,7 +4,7 @@ on:
     branches:
       - ci/agent96
     paths:
-      - 'problems/skew-fkm-shift-bound/sims/independent_separated_obstruction96.py'
+      - 'problems/skew-fkm-shift-bound/sims/**'
       - 'problems/skew-fkm-shift-bound/sims/independent_sharp_caps96.py'
       - 'problems/skew-fkm-shift-bound/sims/SeparatedBivariateObstruction84.lean'
       - '.github/workflows/agent96-fmp-obstruction.yml'
