@@ -2,15 +2,27 @@
 
 Agent 63, 2026-12-15. **Finite exact structural witness; no original-problem count change.**
 
-## Statement
+## General nonfull-separator decomposition
 
-A two-site separator can genuinely require four separated factors in the one-step parking transfer. In particular, the proposed rank bound \(C+2=4\) for a nonfull separator of size \(C=2\) cannot be uniformly compressed to rank three, even when the potential is a positive product of a low-flank factor and a high-flank factor.
+Let the separator consist of two consecutive sites, with at least one separator site vacant in the predecessor. Write \(q^-\) for the queue after deleting its oldest site, \(V^-,H^-\) for its low/high local tuples, and \(s_L,s_H,s_z\) for the successor contexts obtained by appending a low site, a high site, or separator hole \(z\), respectively.
 
-This is a finite counterexample to a universal rank-three compression, not a proof that a rank-four potential improves the n=18 rate enough to settle the street problem.
+The one-step row splits exactly into
+\[
+Tg(q)=A(V)\,w(s_L,H^-)+v(s_H,V^-)\,B(H)
+ +\sum_{z\in S\setminus q}v(s_z,V^-)\,d_q(z)\,w(s_z,H^-),
+\]
+where
+\[
+A(V)=\sum_{y\in L\setminus q}d_q(y)\,v(s_L,V_y),\qquad
+B(H)=\sum_{y\in H\setminus q}d_q(y)\,w(s_H,H_y).
+\]
+Here \(V_y,H_y\) are the local successor tuples after appending \(y\). Since the separator is nonfull, the next vacant site above any low vacancy is in the low block or the separator, so each low gap \(d_q(y)\) is independent of \(H\). A high gap is independent of \(V\). For a separator hole \(z\), its next vacant site is either the other separator site or in the high block, so \(d_q(z)\) is independent of \(V\). The dropped-oldest successor tuples are likewise one-sided. Every displayed term is therefore a product of a function of \(V\) and a function of \(H\). There are at most \(2+|S\setminus q|\le4\) terms.
 
-## Literal witness
+This gives the explicit rank-at-most-four decomposition in the nonfull case. The full-separator case is separate: the spill through the full separator is absorbed into the three-term low/spill/high decomposition in [A132's shared-site product note](shared-site-product-agent132.md).
 
-Use eight sites, with low flank \(\{0,1,2\}\), separator sites \(\{3,4\}\), and high flank \(\{5,6,7\}\). The meter is four. Fix the chronological context \(s=LLHH\), so the two separator sites are vacant. Rows are indexed by the six ordered pairs \(V\) of distinct low sites; columns by the six ordered pairs \(H\) of distinct high sites.
+## Sharpness witness
+
+The rank-four bound is attained. Use eight sites, with low flank \(\{0,1,2\}\), separator sites \(\{3,4\}\), and high flank \(\{5,6,7\}\). The meter is four. Fix chronological context \(s=LLHH\), so both separator sites are vacant. Rows are indexed by the six ordered pairs \(V\) of distinct low sites; columns by the six ordered pairs \(H\) of distinct high sites.
 
 For every context \(s\) and local tuple define positive integer factors
 \[
@@ -41,9 +53,9 @@ The determinant is kernel-checked in Lean. Therefore the transfer matrix has ran
 
 ## Reproduction and evidence classification
 
-- [Exact literal transfer and rational-rank replay](../sims/two_site_rank_sharp_agent63.py). It uses only Python's standard library and exact Fraction Gaussian elimination.
+- [Exact literal transfer, four-factor decomposition, and rational-rank replay](../sims/two_site_rank_sharp_agent63.py). It uses only Python's standard library and exact Fraction Gaussian elimination.
 - [Lean determinant certificate](../sims/TwoSiteRankSharp63.lean): witnessMinor_value proves the determinant is exactly 6396 and witnessMinor_nonzero proves it is nonzero.
-- Local replay: PASS; 126 feasible chronological contexts checked, maximum exact rank four, and the 48 contexts with both separator sites occupied had maximum observed rank three. The latter is finite evidence only, not a universal theorem.
+- Local replay: PASS; exact four-factor identity checked on all 1,320 meter-four states with a nonfull separator; 126 feasible chronological contexts checked for exact matrix rank, with maximum rank four. The 48 contexts with both separator sites occupied had maximum observed rank three. These finite scans are reproducibility evidence, not the general decomposition proof.
 - Push-triggered CI on ci/agent63: see the matching-head run linked from the workflow record when available. It runs the exact Python replay and strict Lean kernel check.
 
 ## Consequence and boundary
