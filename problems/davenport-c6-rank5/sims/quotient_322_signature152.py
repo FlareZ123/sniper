@@ -2,7 +2,7 @@
 """Exact compression of the canonical (3,2,2) quotient-only pair census."""
 from collections import Counter, defaultdict
 from itertools import product
-from six_cofactor152 import Q, phi4, rank_two, cofactor_matrix, solve_mod3
+from six_cofactor152 import Q, phi4, rank_two, cofactor_matrix, solve_mod3, partition_witness
 
 
 def main():
@@ -16,6 +16,7 @@ def main():
         solutions = solve_mod3(cofactor_matrix(z), [2] * 6)
         if not solutions:
             continue
+        assert all(partition_witness(z, a) is not None for a in solutions)
         scalar_totals = {sum(a) % 3 for a in solutions}
         assert len(scalar_totals) == 1
         s = next(iter(scalar_totals))
@@ -29,6 +30,8 @@ def main():
     assert ordered == 23280
     assert len(signatures) == 104
     assert max(sum(v.values()) for v in signatures.values()) == 432
+    keys_by_c = Counter(c for c, _ in signatures)
+    assert keys_by_c == Counter({0: 32, 1: 36, 2: 36})
     by_local_type = Counter()
     for (c, _), scalar_counts in signatures.items():
         for s, multiplicity in scalar_counts.items():
