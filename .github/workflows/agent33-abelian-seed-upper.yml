@@ -1,0 +1,32 @@
+name: Agent33 abelian seven-color upper and heterogeneous tests
+on:
+  push:
+    branches: ['ci/agent33']
+    paths:
+      - 'problems/online-abelian-thue-game/sims/seed_graph33.cpp'
+      - 'problems/online-abelian-thue-game/sims/verify_seed_graph33.py'
+      - 'problems/online-abelian-thue-game/sims/heterogeneous_freeze33.py'
+      - '.github/workflows/agent33-abelian-seed-upper.yml'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check pinned source and heterogeneous theorem
+        run: |
+          test "$(git hash-object problems/online-abelian-thue-game/sims/seed_graph33.cpp)" = 4a39a331a369f62dd772c929b2d90a540188ebfd
+          test "$(git hash-object problems/online-abelian-thue-game/sims/verify_seed_graph33.py)" = 7aa09cdbc628e9d432d86be5d81194d492154d48
+          test "$(git hash-object problems/online-abelian-thue-game/sims/heterogeneous_freeze33.py)" = bfa6cb85ca672738a6e34cc812405d56bbe42af8
+          python3 -u problems/online-abelian-thue-game/sims/heterogeneous_freeze33.py
+      - name: Generate and independently verify T(7) <= 116
+        run: |
+          g++ -O3 -march=native -std=c++17 -Wall -Wextra -Werror problems/online-abelian-thue-game/sims/seed_graph33.cpp -o /tmp/seed_graph33
+          timeout 20m /tmp/seed_graph33 7 15 116 0 > /tmp/seed116.cert
+          python3 problems/online-abelian-thue-game/sims/verify_seed_graph33.py /tmp/seed116.cert 7 15 116
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seven-color-upper-116-certificate
+          path: /tmp/seed116.cert
