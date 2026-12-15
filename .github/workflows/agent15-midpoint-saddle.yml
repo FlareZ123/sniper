@@ -1,0 +1,58 @@
+name: Agent15 midpoint saddle completion
+on:
+  push:
+    branches:
+      - ci/agent15
+    paths:
+      - '.github/workflows/agent15-midpoint-saddle.yml'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/midpoint15_cert.py'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/finite_fast15.cpp'
+permissions:
+  contents: read
+jobs:
+  scalar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nested-binomial-hypergraph-log-concavity/sims/midpoint15_cert.py
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/nested-binomial-hypergraph-log-concavity/sims/midpoint15_cert.py
+  finite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {lo: 11, hi: 11, offset: 0, stride: 4}
+          - {lo: 11, hi: 11, offset: 2, stride: 4}
+          - {lo: 12, hi: 13, offset: 0, stride: 2}
+          - {lo: 14, hi: 16, offset: 0, stride: 2}
+          - {lo: 17, hi: 27, offset: 0, stride: 2}
+          - {lo: 28, hi: 45, offset: 0, stride: 2}
+          - {lo: 46, hi: 63, offset: 0, stride: 2}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nested-binomial-hypergraph-log-concavity/sims/finite_fast15.cpp
+            problems/nested-binomial-hypergraph-log-concavity/sims/midpoint15_cert.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libgmp-dev
+          g++ -std=c++17 -O3 problems/nested-binomial-hypergraph-log-concavity/sims/finite_fast15.cpp -lgmpxx -lgmp -o /tmp/finite15
+          python3 - <<'PY'
+          import sys, subprocess
+          sys.path.insert(0,"problems/nested-binomial-hypergraph-log-concavity/sims")
+          from midpoint15_cert import PARAM
+          lo,hi,offset,stride = ${{ matrix.lo }},${{ matrix.hi }},${{ matrix.offset }},${{ matrix.stride }}
+          for d in range(lo,hi+1):
+              T=PARAM[d][0]
+              start=12+offset
+              if start<T:
+                  subprocess.run(["/tmp/finite15",str(d),str(start),str(T-2),str(stride)],check=True)
+          PY
