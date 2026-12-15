@@ -2,7 +2,7 @@
 
 **Classification:** exact reduction for a restricted spanning-tree class; finite obstruction to a tempting stronger lemma. This does not solve Chu–Fujita Problem 5.1 and does not change the original-problem count.
 
-**Original source:** the target is Conjecture 3.4 in Goedgebeur–Ozeki–Van Cleemput–Wiener, *On the minimum leaf number of cubic graphs* (2018); the short-path result discussed below is their Lemma 4.1.
+**Related source:** the minimum-leaf bound motivating this investigation appears as Conjecture 3.4 in Goedgebeur–Ozeki–Van Cleemput–Wiener, *On the minimum leaf number of cubic graphs* (2018); the short-path result discussed below is their Lemma 4.1. The repository's 1-removable-matching target is related by the one-way tree-to-matching extraction below; no equivalence is asserted.
 
 ## Construction
 
