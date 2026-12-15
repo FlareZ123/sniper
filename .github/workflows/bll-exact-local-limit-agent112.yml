@@ -7,6 +7,7 @@ on:
       - '.github/workflows/bll-exact-local-limit-agent112.yml'
       - 'problems/beniamini-lavee-linial-balanced-permutations/sims/test_exact_three_balance_local_limit112.py'
       - 'problems/beniamini-lavee-linial-balanced-permutations/sims/BalanceLocalLimit112.lean'
+      - 'problems/beniamini-lavee-linial-balanced-permutations/sims/bll4_thirteen_coordinate_certificate112.py'
 permissions:
   contents: read
 jobs:
@@ -22,9 +23,12 @@ jobs:
           sparse-checkout: |
             /problems/beniamini-lavee-linial-balanced-permutations/sims/test_exact_three_balance_local_limit112.py
             /problems/beniamini-lavee-linial-balanced-permutations/sims/BalanceLocalLimit112.lean
+            /problems/beniamini-lavee-linial-balanced-permutations/sims/bll4_thirteen_coordinate_certificate112.py
           sparse-checkout-cone-mode: false
       - name: Exact rational and combinatorial certificate
         run: python3 problems/beniamini-lavee-linial-balanced-permutations/sims/test_exact_three_balance_local_limit112.py
+      - name: Exact rational thirteen-coordinate root certificate
+        run: python3 problems/beniamini-lavee-linial-balanced-permutations/sims/bll4_thirteen_coordinate_certificate112.py
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
