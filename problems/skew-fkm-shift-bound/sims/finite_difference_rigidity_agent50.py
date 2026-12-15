@@ -2,6 +2,7 @@
 from fractions import Fraction as Q
 from itertools import product, combinations
 from math import comb
+import random
 
 
 def elementary(xs):
@@ -101,8 +102,25 @@ def main():
                             check_mixture(C, (left, right), weights, k, r)
                             mixture_cases += 1
 
-    print(f"finite-difference word equality: PASS ({word_cases} cases)")
-    print(f"positive-mixture equality: PASS ({mixture_cases} cases)")
+    rng = random.Random(506)
+    rational_word_cases = 0
+    rational_mixture_cases = 0
+    for _ in range(5000):
+        C = rng.choice((Q(1), Q(3, 2), Q(2), Q(5, 2)))
+        n = rng.randrange(1, 9)
+        xs1 = tuple(C * Q(rng.randrange(0, 7), 6) for _ in range(n))
+        xs2 = tuple(C * Q(rng.randrange(0, 7), 6) for _ in range(n))
+        k = rng.randrange(n + 1)
+        r = rng.randrange(n - k + 1)
+        check_word(C, xs1, k, r)
+        rational_word_cases += 1
+        weights = (Q(rng.randrange(1, 5), rng.randrange(1, 5)),
+                   Q(rng.randrange(1, 5), rng.randrange(1, 5)))
+        check_mixture(C, (xs1, xs2), weights, k, r)
+        rational_mixture_cases += 1
+
+    print(f"finite-difference word equality: PASS ({word_cases} integer cases; {rational_word_cases} rational cases)")
+    print(f"positive-mixture equality: PASS ({mixture_cases} integer cases; {rational_mixture_cases} rational cases)")
 
 
 if __name__ == "__main__":
