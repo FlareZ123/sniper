@@ -1,0 +1,37 @@
+name: Agent70 Schneider antipodal spectral collisions
+on:
+  push:
+    branches: [ci/agent70]
+    paths:
+      - 'problems/schneider-blaschke-central-symmetral/sims/SchneiderSpectralCollisions70.lean'
+      - 'problems/schneider-blaschke-central-symmetral/im-results/antipodal-spectral-collisions-agent70.md'
+      - '.github/workflows/agent70-schneider-spectral-collisions.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/schneider-blaschke-central-symmetral/sims/SchneiderSpectralCollisions70.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check standalone exact scalar lemmas
+        run: |
+          set -euo pipefail
+          lean --version
+          source="problems/schneider-blaschke-central-symmetral/sims/SchneiderSpectralCollisions70.lean"
+          git hash-object "$source"
+          lean --error=hasSorry -DwarningAsError=true "$source"
