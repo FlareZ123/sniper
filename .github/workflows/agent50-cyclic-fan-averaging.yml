@@ -7,6 +7,8 @@ on:
     paths:
       - 'problems/cyclic-c10-4-flip-diameter/sims/FanAveraging50.lean'
       - 'problems/cyclic-c10-4-flip-diameter/im-results/fan-averaging-lean-agent50.md'
+      - 'problems/cyclic-c10-4-flip-diameter/sims/verify_c19_fanbalanced_agent50.py'
+      - 'problems/cyclic-c10-4-flip-diameter/im-results/c19-fanbalanced-pair-agent50.md'
       - '.github/workflows/agent50-cyclic-fan-averaging.yml'
 
 permissions:
@@ -33,3 +35,5 @@ jobs:
       - name: Kernel-check fan-incidence averaging
         run: |
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/cyclic-c10-4-flip-diameter/sims/FanAveraging50.lean
+      - name: Check fan-balanced C(19,4) candidate
+        run: python3 problems/cyclic-c10-4-flip-diameter/sims/verify_c19_fanbalanced_agent50.py
