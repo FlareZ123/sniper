@@ -1,0 +1,37 @@
+name: Agent71 guarded minimum-four covering checkpoint
+on:
+  push:
+    branches: [ci/agent71]
+    paths:
+      - '.github/workflows/agent71-publish-pinwheel-min4.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent71'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          AGENT: 'agent71'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent71-d4-discovery-20261215T0513Z-indigo-34be'
+          CLAIMED_AT: '2026-12-15T05:13:05.893Z'
+          PREPARED: '72eb094c028a701100830545d390852d933a955a'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/publish_research_checkpoint.py
