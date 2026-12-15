@@ -1,0 +1,14 @@
+name: Agent136 ternary orientation theorem certificate
+on:
+  push:
+    branches: [ci/agent136]
+    paths:
+      - 'problems/metric-dimension-cycle-rank/sims/ternary_clause_orientation136.py'
+      - '.github/workflows/agent136-ternary-orient.yml'
+jobs:
+  constructive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'problems/metric-dimension-cycle-rank/sims/ternary_clause_orientation136.py' --trials 30000
