@@ -53,7 +53,7 @@ Power-series term ratios give
 sinh(7/8)<=7/8+(7/8)^3/(6(1-(7/8)^2/20))
 and
 cosh(7/8)<=1+(7/8)^2/(2(1-(7/8)^2/12)).
-The resulting strict rational inequality, the rising-factor bound, and the elementary edge comparisons are kernel-checked in sims/ElevenDenseRows98.lean. Thus the arbitrary-row criterion proves the required integer shift-word representation.
+Lean kernel-checks the rational inequalities after the displayed finite rising-factor product has been expanded, together with the elementary edge comparisons and analytic-budget endpoints, in sims/ElevenDenseRows98.lean. Thus the arbitrary-row criterion proves the required integer shift-word representation.
 
 ## Reproducible evidence and limitations
 
