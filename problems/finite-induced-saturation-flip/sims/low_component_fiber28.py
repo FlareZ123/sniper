@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact mask-Sidon, near-row, and arithmetic checks for Agent28's fiber theorem."""
+"""Exact mask-Sidon, near-row, and degree-bound checks for Agent28."""
 MASKS=(3,7,11,12,13,14)
 def dot(a,b): return (a&b).bit_count()&1
 def mask_set(t): return tuple(m << (4*j) for j in range(t) for m in MASKS)
@@ -24,16 +24,14 @@ def check(t):
    assert sum(dot(x,z)==0 for z in MASKS if z!=local_s)==3
   assert 6*(t-1)+len(u)==q-2
  a0=(2*q-3)*(n//2+2*q-2)
- b0=ceildiv(a0-1,q-2)+1
- assert b0==n+4*q-1+ceildiv(n//2+1,q-2)
- d0=b0-1
- assert (q-2)*d0>=a0-1
- assert (q-2)*(d0-1)<a0-1
- return {"t":t,"q":q,"N":n,"A_min":a0,"B_min":b0,"d_B_min":d0,
-         "host_min":a0+b0+2*q-3}
+ d0=ceildiv(a0-1,q)
+ assert q*d0>=a0-1
+ assert q*(d0-1)<a0-1
+ return {"t":t,"q":q,"N":n,"A_min":a0,"d_B_min":d0}
 def main():
  rows=[check(t) for t in range(2,101)]
- assert rows[0]["B_min"]==316 and rows[0]["host_min"]==3487
- print("PASS: global Sidon masks, near-row fibers, and improved bounds for t=2..100")
- print("t=2:",rows[0]); print("t=100:",rows[-1])
+ assert rows[0]["d_B_min"]==263
+ assert rows[1]["d_B_min"]==3817
+ print("PASS: global Sidon masks, near-row fibers, and degree bounds for t=2..100")
+ print("t=2:",rows[0]); print("t=3:",rows[1]); print("t=100:",rows[-1])
 if __name__=="__main__": main()
