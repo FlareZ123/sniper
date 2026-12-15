@@ -39,6 +39,12 @@ theorem N0_coefficient_margin (T : Rat) :
 theorem N0_final_margin (T : Rat) :
   3*T^2+2*T-1-(6*T+3)=3*T^2-4*T-4 := by grind
 
+theorem N0_final_factor (T : Rat) :
+  3*T^2-4*T-4=(3*T+2)*(T-2) := by grind
+
+theorem high_base_margin_identity (T p : Rat) :
+  (1+T)*(1+p^2)-4=T-3+(T+1)*p^2 := by grind
+
 /-- The cubic threshold substitution s=(1-v)/(1+v), cross-multiplied. -/
 theorem peak_threshold_cubic (v : Rat) :
   2*(1-v)^3 + 2*(1-v)^2*(1+v)
