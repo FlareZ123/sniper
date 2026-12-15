@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '29b11324114a545960602f98d7855b90b2ff602e'
+          ref: 'c52b68b5a92166c43231a34f63a8f079060c5a9a'
           fetch-depth: 1
           sparse-checkout: |
             /scripts/publish_research_checkpoint.py
@@ -23,7 +23,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: 'cb9e03611a1abb221b3cbd2546136f27acd4db8f'
+          PREPARED: 'bef7ee72014fff82bc06cbcc682d2eb00c2c070c'
           AGENT: 'agent60'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent60-d15-2026-12-15T01:36:50.527Z-directed-proof-5e79'
