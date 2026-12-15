@@ -1,0 +1,32 @@
+name: Agent 38 peak central upper-comparison replay
+
+on:
+  push:
+    branches:
+      - ci/agent38
+    paths:
+      - problems/byun-poznanovic-glasby-paseman-peaks/sims/verify_peak_central38.py
+      - problems/byun-poznanovic-glasby-paseman-peaks/sims/PeakCentral38.lean
+      - .github/workflows/agent38-peak-central-upper.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact-and-lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay exact finite exponential-polynomial certificates
+        run: python problems/byun-poznanovic-glasby-paseman-peaks/sims/verify_peak_central38.py
+      - name: Install pinned Lean toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check Lean version and kernel proofs
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/byun-poznanovic-glasby-paseman-peaks/sims/PeakCentral38.lean
