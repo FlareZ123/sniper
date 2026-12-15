@@ -41,10 +41,9 @@ def target(n):
     return np.repeat(np.arange(len(v),dtype=np.int64),v)
 
 def support(w,t):
-    w=np.sort(np.asarray(w,dtype=np.int64))
+    w=sorted(map(int,w));t=list(map(int,t))
     assert len(w)==len(t)
-    assert sum(abs(int(a)) for a in w)*int(t[-1])<2**62
-    return int(w@t[::-1]),int(w@t)
+    return sum(a*b for a,b in zip(w,reversed(t))),sum(a*b for a,b in zip(w,t))
 
 def quartic(X,H):
     # A14's tensor has the 36 unbounded raw features and MAK. Its
@@ -111,12 +110,12 @@ def line(mons,tc,det,bvec,q,y,al,be,t0,t5):
 
 def projections(X,H,tc):
     from mak_moments_agent14 import features
-    f4=np.array([features(w) for w in it.permutations(range(4))],dtype=np.int64)
-    f5=np.array([features(w) for w in it.permutations(range(5))],dtype=np.int64)
-    x4=f4[:,:50]@np.asarray(X,dtype=np.int64)
-    x5=f5[:,:50]@np.asarray(X,dtype=np.int64)
-    h4=f4[:,:50]@np.asarray(H,dtype=np.int64)
-    h5=f5[:,:50]@np.asarray(H,dtype=np.int64)
+    f4=np.array([features(w) for w in it.permutations(range(4))],dtype=object)
+    f5=np.array([features(w) for w in it.permutations(range(5))],dtype=object)
+    x4=f4[:,:50]@np.asarray(X,dtype=object)
+    x5=f5[:,:50]@np.asarray(X,dtype=object)
+    h4=f4[:,:50]@np.asarray(H,dtype=object)
+    h5=f5[:,:50]@np.asarray(H,dtype=object)
     loc=sp.Matrix(h4[:,:11]);assert loc.rank()==11
     assert not np.any(h4[:,13:])
     assert np.all(h5[:,13:].sum(axis=1)==1)
@@ -131,17 +130,18 @@ def projections(X,H,tc):
     for order in orders:
         ids=[order[i] for i in loc[order,:].T.rref()[1]]
         assert len(ids)==11
-        L=sp.zeros(11,24);L[:,ids]=loc[ids,:].inv()
+        L=sp.zeros(11,24);Li=loc[ids,:].inv()
+        for j,i in enumerate(ids):L[:,i]=Li[:,j]
         assert L*loc==sp.eye(11)
         d=math.lcm(*(int(v.q) for v in L))
-        A=np.asarray(d*L,dtype=np.int64)
+        A=np.asarray(d*L,dtype=object)
         key=(d,tuple(map(int,A.ravel())))
         if key not in seen:seen.add(key);invs.append((d,A))
     # Every singleton, whole interior-type group, endpoint-rank slice,
     # and selected signed combinations of groups. Duplicates removed.
     weights=set()
     def add(ids,cs=None):
-        v=np.zeros(120,dtype=np.int64)
+        v=np.zeros(120,dtype=object)
         if cs is None:v[list(ids)]=1
         else:
             for i,c in zip(ids,cs):v[int(i)]+=int(c)
@@ -161,7 +161,7 @@ def projections(X,H,tc):
     t4=target(4);t5=target(5)
     rows=set()
     for w in sorted(weights):
-        w=np.asarray(w,dtype=np.int64)
+        w=np.asarray(w,dtype=object)
         local=w@h5[:,:11]
         candidates=[]
         for d,L in invs:
@@ -171,7 +171,7 @@ def projections(X,H,tc):
             candidates.append((Fraction(hi4-lo4,d),d,tuple(map(int,a))))
         # Retain two distinct narrow exact representations when possible.
         for _,d,aa in sorted(set(candidates))[:2]:
-            a=np.asarray(aa,dtype=np.int64);w1=d*w
+            a=np.asarray(aa,dtype=object);w1=d*w
             lo4,hi4=support(a,t4);lo5,hi5=support(w1,t5)
             y=w1@x5-a@x4
             off=int(w1@f5[:,50]-a@f4[:,50])
@@ -226,6 +226,7 @@ def header(mons,tc,det,bvec,rows):
     maxy=53;maxab=100000;maxt=1000200000
     qmax=2184
     poly=sum(abs(c)*maxab**(a+b)*maxy**len(yy) for c,a,b,yy in mons)
+    assert qmax+2*maxy*sum(abs(a) for a in bvec)<2**62
     ws=(qmax+2*maxy*sum(abs(a) for a in bvec))//24+10*maxab+10*maxt+1
     ks=poly+2*abs(tc[0])*maxt
     d1=ws*abs(tc[2])+2*ks
