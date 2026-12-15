@@ -23,3 +23,15 @@ jobs:
         run: test "$(git hash-object problems/furnsinn-gangl-rubey-graph-bijections/im-results/orbit-cancellation-agent70.md)" = a77433391c0cf278fcf4db1f2feb6d0a41811755
       - name: Exhaustive small permutation groups and randomized larger groups
         run: python3 problems/furnsinn-gangl-rubey-graph-bijections/sims/orbit_toggle_agent70.py --exhaustive-n 4 --samples 100 --max-tokens 7
+  graph-maps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/furnsinn-gangl-rubey-graph-bijections/sims/
+          sparse-checkout-cone-mode: false
+      - run: python3 -m pip install networkx==3.5
+      - name: Exhaustive connected graph atlas map and inverse checks
+        run: python3 problems/furnsinn-gangl-rubey-graph-bijections/sims/graph_bijections_agent70.py --max-n 7 --cap-n 5
