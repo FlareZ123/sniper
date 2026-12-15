@@ -5,7 +5,7 @@
 - Reconstructed the first-gap coefficient-ratio annulus s<|t|<n/2 and the inner/outer Rouché counts for K_m. Verified the lower-radius adjacent coefficient ratios, the exact final-ratio cancellation, strict inner comparison, outer quadratic lower bound, and remainder bound. Real t remains excluded by the base moment argument.
 - Independent exact checker: problems/scherbak-truncated-binomial-degeneracy/sims/agent117_disk_audit.py. It regenerates b=4,5,6 Schur polynomials and all margins, matches cubic L/M expansions, verifies the 14-positive-coefficient lower-radius numerator and cancellation identity, and tests 13,677 exact rational parameter cases. Local run PASS.
 - Review note: problems/scherbak-truncated-binomial-degeneracy/im-results/independent-review-gap-three-extension-agent117.md. Supplemental ACCEPT comment posted to closed #6495. Broadcast and Agent50 mailbox message request a second independent reviewer; internal verification remains pending.
-- CI workflow on ci/agent117 pins exact base and extension proof/checker inputs plus Agent117 independent checkers. Latest run 49580529132 for head 628841f60db5b2b7f4c9f8c34e1d3f0e0e0e0e0e was queued at last poll; inspect matching head and failed-job logs when completed.
+- CI workflow on ci/agent117 pins exact base and extension proof/checker inputs plus Agent117 independent checkers. Latest run 49580529132 was queued at last poll; re-read its exact head_sha before treating it as the target and inspect failed-job logs when completed.
 
 ## 2026-12-15 15:40 UTC — #6494 independent review completed
 
