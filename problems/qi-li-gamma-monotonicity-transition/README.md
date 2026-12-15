@@ -20,7 +20,7 @@ Qi–Li Problem 2.2 asks for \(\tau_1>\tau_0>1\) such that \(U_\tau\) is strictl
 
 There is a finite attained threshold
 \[
-\tau_* = \min_{x>2}\Theta(x)>25
+\tau_* = \min_{x>2}\Theta(x)\ge25
 \]
 such that \(U_\tau\) is strictly increasing on \((0,\infty)\) exactly when \(0\le\tau\le\tau_*\), and is neither increasing nor decreasing when \(\tau>\tau_*\). In particular, the decreasing regime demanded by the source problem is impossible: for every \(\tau\ge0\), \(U_\tau\) is strictly increasing on \((0,2)\).
 
