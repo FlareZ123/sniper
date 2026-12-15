@@ -1,0 +1,26 @@
+name: Agent145 Scherbak gap (2,3) exact certificate
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/gap23_*_agent145.*'
+      - '.github/workflows/agent145-scherbak-gap23.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact rational uniform large-index certificate
+        run: python3 problems/scherbak-truncated-binomial-degeneracy/sims/gap23_analytic_agent145.py
+      - name: Compile strict finite-index generator and independent verifier
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/scherbak-truncated-binomial-degeneracy/sims/gap23_sieve_agent145.cpp -o /tmp/gap23-gen
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/scherbak-truncated-binomial-degeneracy/sims/gap23_verify_agent145.cpp -o /tmp/gap23-verify
+      - name: All-ambient certificate for every first index 1 through 3999
+        run: |
+          /tmp/gap23-gen > /tmp/gap23-witnesses.csv
+          /tmp/gap23-verify < /tmp/gap23-witnesses.csv
+          echo '3cabf15a544c24a4d0a5ce25cb91604b0cdb10d430d1b1756226de731e53deb5  /tmp/gap23-witnesses.csv' | sha256sum -c
