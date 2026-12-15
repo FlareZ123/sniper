@@ -40,6 +40,20 @@ The failure persists even if the coordinate-weight ratio is itself log-concave a
 \]
 Both are positive log-concave, and \(g_1/g_2=(1,1,1,1,1/2,1/4)\) is also positive, log-concave and nonincreasing. At total 5 the maximum masses are \((32,12,5)\) at \(k=3,4,5\), so \(12^2=144<160=32\cdot5\). Thus a simple monotone likelihood-ratio alignment condition, even combined with log-concavity of the ratio, is not sufficient either.
 
+## Stronger obstruction: unimodality itself fails
+
+A smaller witness disproves even unimodality, at the same minimal total \(S=5\):
+\[
+ f=(1,2,3,4,4,4),\qquad g=(6,5,4,3,2,1).
+\]
+Both are positive log-concave. The three possible maximum values have masses
+\[
+ D(3)=4\cdot4+3\cdot3=25,\quad
+ D(4)=4\cdot5+2\cdot2=24,\quad
+ D(5)=4\cdot6+1\cdot1=25.
+\]
+The strict valley \(25>24<25\) is not unimodal. This is stronger than merely failing log-concavity and supersedes the earlier larger-support exploratory witness. The exact pair enumeration and valley inequalities are included in the Python and Lean certificates.
+
 ## Infinite family from a pure exponential tilt
 
 There is a particularly simple infinite family. For any integer \(q\ge2\), use the two coordinate weights
