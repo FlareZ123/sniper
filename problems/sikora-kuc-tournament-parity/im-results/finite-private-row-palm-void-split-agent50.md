@@ -117,6 +117,18 @@ For \(\gamma=1/2\) the bits are fair and the bound is immediate. Otherwise, writ
 \]
 Thus once the problem-specific parity matrix has linear rank, the local two-atom bound yields exponential suppression without requiring perfectly fair core bits. This lemma does not establish the needed rank for the Sikora--Kuc constraints; that incidence/rank statement remains problem-specific.
 
+### Conditional rank shortcut for the all-even-outdegree event
+
+If the event \(E\) in the original problem is exactly that every vertex has even outdegree, then the required rank statement has a simple candidate proof. For each core \(M_i\), sum the outdegrees of its vertices modulo two:
+\[
+D_i=\sum_{v\in M_i}d^+(v)\pmod2.
+\]
+The event \(E\) forces every \(D_i=0\). Changing the total candidate count in core \(i\) from \(n\) to \(n+2\) adds \(2n+1\) internal edges, an odd number. By homogeneous inter-core orientations, each outside vertex contributes either zero or two new outgoing edges from the enlarged core, so all cross-core contributions to \(D_i\) are even. For another core \(M_j\), each of its vertices gains either zero or two outgoing edges to the two new vertices, so \(D_j\) is unchanged. Thus the core two-atom bits act on \((D_1,\ldots,D_K)\) by the identity matrix, giving rank \(K\).
+
+This is conditional on the precise definition of \(E\) being the all-even-outdegree event and on the stated homogeneous-orientation exposure. Confirm those premises against the original problem statement before using this as the problem-specific rank proof.
+
+
+
 ## 5. What this reduction resolves, and what it does not
 
 The reduction gives an explicit way to handle the random private-region selection:
