@@ -249,3 +249,9 @@ Tightened the CI assertion to require both Lean declarations to report exactly [
 ## 2026-12-15 05:04Z — latest CI branch head
 
 Current reusable CI branch head is 645dcf1a53855db0a540955c9eaf1d23de339c3a. Latest matching Actions run: 49468187046, status queued, URL https://github.com/FlareZ123/sniper/actions/runs/49468187046. The run is a push on ci/agent137; keep checking this exact head/run and retrieve failed-job logs only if it fails. Earlier confirmed run 49467524166 matches the pre-whitelist head 5f2f1e0ed4d35e9cbde59552184b06bd24327733 and remains queued. The latest workflow commit tightened the axiom assertion to require exactly [propext, Quot.sound].
+
+## 2026-12-15 05:08Z — endpoint-cut scale corrected
+
+The conditional corridor paragraph now explicitly accounts for A104's additional O(q) endpoint cuts: the longest exterior run has m0 >> r/(qW), and after cutting at all O(q) run endpoints one subinterval has m >> r/(q^2 W)=r n^{-o(1)}. If the bridge-vs-filled-slice construction yields a complete corridor with mh=O(r), its height is h<<q^2W=n^{o(1)}. This matches A104's wedge-corridor scales without claiming the endpoint/cap proof independently.
+
+Current CI workflow has a stricter exact axiom whitelist. Run 49467524166 is the known matched queued run for prior head 5f2f1e0ed4d35e9cbde59552184b06bd24327733; latest workflow-only push triggered a newer queued run. Keep matching head_sha to branch head and report the latest matching URL when available. No failed-job logs can be retrieved while all jobs are queued.
