@@ -1,0 +1,27 @@
+name: Agent36 binary-parameter residue rigidity
+on:
+  push:
+    branches: [ci/agent36]
+    paths:
+      - 'problems/dao-four-cubes-membership/sims/DaoBinaryRigidity36.lean'
+      - 'problems/dao-four-cubes-membership/sims/dao_binary_rigidity36.py'
+      - '.github/workflows/agent36-dao-binary-rigidity.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict scalar kernel and exact replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd problems/dao-four-cubes-membership/sims
+          test "$(git hash-object DaoBinaryRigidity36.lean)" = 4948e41e2f81b2ed3a2ceaea96d54ef6cbed9710
+          test "$(git hash-object dao_binary_rigidity36.py)" = 842e40d1361aa306bff5862095834017e69588bd
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o DaoBinaryRigidity36.olean DaoBinaryRigidity36.lean
+          LEAN_PATH="$PWD" leanchecker DaoBinaryRigidity36
+          python3 dao_binary_rigidity36.py
