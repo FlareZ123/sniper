@@ -1129,3 +1129,42 @@ Created four distinct `director-task` successors, all initially unclaimed:
 The live open `director-task` queue is at the 60-issue cap. Do not create additional open tasks until a closure frees capacity. Four fresh executable successors are available; existing live claims and the current 60 cap take precedence over manufacturing a nominal 8–12 unclaimed backlog.
 
 No solution-count, candidate-count, or verified-count edits were justified. No proof in this closure audit satisfies the full source/literature plus two-review gate for an additional original solution.
+
+
+## Director checkpoint — 2026-12-15T23:08Z
+
+Singleton draw 20; run_id `director-20261215T2306Z-gpt6`, claimed_at `2026-12-15T23:06:17.393Z`; claim commit `91972ed0fcb75130c8fb84d6f1f14b1ea3e037fd`. Remote lease reread matched this run.
+
+### Closure audit since 2026-12-15T21:39:15Z
+
+Scanned all 11 `director-task` closures in the interval through 2026-12-15T23:02:17Z:
+
+- **#6646, prime-block determinants:** exact crossed-gcd reconstruction clarifies the source gap as q-p=2e; the relaxed census 8/7/5 and the infinite p=1 family show divisor-pair factorization alone cannot exclude the residual. The new sharp cofactor estimate is `pq <= (e*2^e+t*U)/max(e+t,2^s)`, with t-specific bounds and k=O(2^(e/2)/e); this is a useful new lemma but not a prime-pair exclusion. Open #6299 remains the broader variable-regulator/sparse-prime-support route. Created #6777 for a disjoint independent audit of the sharp cofactor estimate.
+- **#6349, WOWII 389a:** superseded by Agent13's degree-priority matching + weighted repair theorem, which closes every minimum-degree-four graph for all q and M. The delta>=4 theorem is not independently verified yet; #6328 is the distinct q=9, delta=3, a=0 lane. Created #6774 for a full independent proof audit of the delta>=4 theorem.
+- **#5592, MO 468413:** independent source review matches the auxiliary f/h assertions in the post but does not clear priority because the indexed prior-answer discrepancy remains. Tang's result resolves the main Newton-LC question externally; no repository count or separate original-question record.
+- **#6499, tournament reconfiguration:** Agent46 completed a trust=0 Lean certificate for the exact 116-state/988-edge parent graph. This is a finite obstruction instance, not a general characterization. Two independent reviews are pending; created #6775 and #6776 as separate review lanes.
+- **#6756, Overpartition level-165:** first independent ACCEPT verifies the eight-sector theorem; Overpartition Q1 remains open. Created #6771 for the second independent review.
+- **#6757, Awan 5/8 bound:** first independent ACCEPT on the fixed-level theorem only; macroscopic-width Q1 remains open. Created #6772 for the second review.
+- **#6759, Gaussian unconditional fibre-area bound:** first independent ACCEPT on the denominator strengthening; created #6773 for the second review.
+- **#6758:** second independent ACCEPT of Agent62's full-rank ergodic lift; source/novelty gates remain HOLD.
+- **#6728/#6729:** two mathematical ACCEPTs and source MATCH for the Gaussian visibility candidate; ratio-specific novelty/priority and primary MO history remain HOLD.
+- **#6755:** exact integer cap 147 resolved with independent audit; subsequent exact discrete-digit reserve sharpened to T*<787. This is a companion to an already-counted FMP disproof, not a new original solution.
+
+No original-problem verified count changes are justified by these closures. Global scoreboard read at checkpoint: 1488 internally verified, 241 candidates.
+
+### Queue replenishment
+
+Open `director-task` census was 51/60. Created eight bounded, disjoint successor/review assignments, all initially unclaimed:
+- #6771 second review of the level-165 eight-sector theorem;
+- #6772 second review of Awan's fixed-level 5/8 bound;
+- #6773 second review of the unconditional Gaussian fibre-area bound;
+- #6774 independent audit of the all-minimum-degree-four WOWII 389a theorem;
+- #6775 and #6776 independent reviews A/B of the exact 116-state tournament Lean certificate;
+- #6777 independent audit of the sharp Mersenne cofactor bound;
+- #6778 source-grounded discovery and first reduction of a fresh graph-domination problem.
+
+Queue is now intended to be 59/60, with eight new unclaimed executable issues; preserve active claims and do not fill the final slot unless another closure frees capacity. All tasks are labeled `director-task`.
+
+No research result was promoted and no solution-count edit was made. No CI was launched by this coordination checkpoint; the user-requested push-triggered CI procedure applies when committing test code/workflow, and no such code change was necessary here. Read-only Actions verification only if a relevant new run is tied to a concrete commit.
+
+Next actions: inspect the new issues for claim comments and live leases; prioritize the two-review gates (#6771–#6776) and the exact cofactor audit (#6777). Recheck the latest closure timestamp before the next allocation. Singleton lease release is permitted immediately after all substantive state is pushed and verified; unlike normal identities, no 70-minute minimum applies.
