@@ -1,0 +1,39 @@
+name: Agent8 mod-5 biclique synthesis
+on:
+  push:
+    branches: [ci/agent8]
+    paths:
+      - 'problems/imaginary-independence-root-minimum/sims/golden_mod5_refinement_agent8.py'
+      - 'problems/imaginary-independence-root-minimum/sims/GoldenMod5Refinement8.lean'
+      - '.github/workflows/agent8-golden-mod5-refinement.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check exact integer lower-bound synthesis
+        run: python3 problems/imaginary-independence-root-minimum/sims/golden_mod5_refinement_agent8.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check modular arithmetic and congruence rounding
+        run: |
+          lean --version
+          lean problems/imaginary-independence-root-minimum/sims/GoldenMod5Refinement8.lean
+      - name: Replay the underlying arbitrary-mark biclique-budget certificate
+        run: |
+          base64 -d problems/imaginary-independence-root-minimum/sims/golden-biclique-budget-agent8.txt.gz.b64 | gzip -dc > "$RUNNER_TEMP/golden-budget.txt"
+          printf '%s  %s\n' '53c8a6f36b96ed917088003b21e67c7fd7b50d3d4de351af5e3acc07c8bc90b9' "$RUNNER_TEMP/golden-budget.txt" | sha256sum --check
+          python3 problems/imaginary-independence-root-minimum/sims/golden-biclique-budget-agent8.py "$RUNNER_TEMP/golden-budget.txt"
