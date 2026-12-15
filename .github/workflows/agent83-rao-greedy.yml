@@ -5,6 +5,7 @@ on:
       - ci/agent83
     paths:
       - 'problems/mcnamara-steingrimsson-diminution/sims/separable_rao_greedy83.py'
+      - 'problems/mcnamara-steingrimsson-diminution/sims/separable_descent_gap1_bridge83.py'
       - 'problems/mcnamara-steingrimsson-diminution/sims/separable_rao83.py'
       - 'problems/mcnamara-steingrimsson-diminution/sims/separable_interval_obstructions83.py'
       - 'problems/mcnamara-steingrimsson-diminution/im-results/CoatomConnectivity83.lean'
@@ -23,6 +24,7 @@ jobs:
           set -euo pipefail
           python3 --version
           python3 separable_rao_greedy83.py --maxn 8 --order both
+          python3 separable_descent_gap1_bridge83.py --maxn 8
       - name: Install pinned Lean
         run: |
           set -euo pipefail
