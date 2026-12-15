@@ -46,7 +46,7 @@ The only uses of the prior aligned theorem are `(q,m)=(2,2),(3,3)`, where the pr
 ## Verification
 
 - Lean 4.36.0-rc2 locally compiled the exact `FractionalOrbit18.lean` and independent `FractionalOrbit18Review.lean` sources with `--trust=0 --error=hasSorry`. The 17 arithmetic declarations and L-shape core passed; reported axioms are only `propext`, `Classical.choice`, and `Quot.sound`. This is not a formalization of the geometric/Farey/Haar arguments.
-- The independent rational stress test passed **3,125,255** Farey largest-gap inequalities and **40,958** active-prefix monotone/two-level cases.
+- The exact full-metric checker passed locally: **2,422** complete rational metric cases, **11,723,569** pointwise Dijkstra comparisons, and **100,000** scalar-complement selections (3,811 slope-complement and 342 base-complement activations). The independent rational stress test passed **3,125,255** Farey largest-gap inequalities and **40,958** active-prefix monotone/two-level cases.
 - Exact full-metric Dijkstra replay and the 100,000 scalar-complement selections are committed with the pinned proof and scheduled on push at [CI run 49521465446](https://github.com/FlareZ123/sniper/actions/runs/49521465446), head `c12ff0433443b1c5fcbee680d4728e4079ef786e`. At the review checkpoint the run was queued; no CI-PASS claim is made until its result is observed.
 
 **Signed verdict: ACCEPT** for the exact theorem above. This is a finite-orbit companion result, not a complete solution of unrestricted Zhai `alpha_4`, not external publication, and not an increment to the original-problem count.
