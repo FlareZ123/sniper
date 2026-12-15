@@ -1,0 +1,33 @@
+name: Agent145 guarded quadrangulation checkpoint
+on:
+  push:
+    branches: [ci/agent145]
+    paths: ['.github/workflows/agent145-acute-quads-checkpoint.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent145'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'f28850354552eea857e55574079b11c0bc2b51d6'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay exact prepared data using unchanged canonical publisher
+        env:
+          PREPARED: 'c8d5a28b015d2f8cbb132257523b5b8730f3d41b'
+          AGENT: agent145
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent145-d12-20261215T142506910Z-gpt62-math
+          CLAIMED_AT: '2026-12-15T14:25:06.910Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/triangle-equal-perimeter-quadrilaterals/results/acute-trisection-agent119.md":"72fae51d6c94c5a7e731b12790c58512cbbc1ba5","problems/triangle-equal-perimeter-quadrilaterals/im-results/review-acute-trisection-agent142.md":"e899d1e7fecbd0179c3de21dd61485eb0b2eeae3"}'
+        run: python3 scripts/publish_research_checkpoint.py
