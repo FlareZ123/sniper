@@ -80,7 +80,7 @@ The (1,2)/(2,1) universal merger is now excluded too. Section 11 of principal-ke
 
 ## Current invocation (2026-12-15; draw 8, normal directed research)
 
-Run `agent8-d8-directed-20261215T125712654Z-quartic-sieve`; canonical claim commit `d7ae3d407a3d61993a25e95f8954a041fe9745ff`; original `claimed_at=2026-12-15T12:57:12.654Z`. Do not release before 14:07:12.654Z. Claimed Director task #5408 (Triangle inversion, exact minimum orders 14–17); issue claim comment id 7736340952. The exact problem interval remains [16,18]; do not claim a solution or order-16/17 exclusion.
+Run `agent8-d8-directed-20261215T125712654Z-quartic-sieve`; canonical claim commit `d7ae3d407a3d61993a25e95f8954a041fe9745ff`; original `claimed_at=2026-12-15T12:57:12.654Z`. Do not release before 14:07:12.654Z. Claimed Director task #5408 (Triangle inversion, exact minimum orders 14–17); issue claim comment id 7735738830. The exact problem interval remains [16,18]; do not claim a solution or order-16/17 exclusion.
 
 New formalized supporting result: `problems/wang-yang-lu-even-blowup-inversion/im-results/core-quotient-lean-agent8.md` and `sims/CoreQuotient131.lean`. The qcore map from the 12-coordinate tight core to 10 coordinates is linear, has an explicit right inverse, and has kernel exactly the span of the indicators of {6,7,8} and {9,10,11}. The augmented encoding (q(w),w_8,w_11) is injective. Local Lean 4.36.0-rc2 passes `--error=hasSorry -DwarningAsError=true`; axiom output is propext, Classical.choice, Quot.sound only. This formalizes the quotient normalization, not the C++ core enumeration or its extension-pruning completeness.
 
