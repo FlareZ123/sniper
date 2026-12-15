@@ -95,11 +95,13 @@ bool check_table(){
 bool closure(){
     long long tested=0;
     for(unsigned S=1;S<(1u<<16);++S){
-        if(pc(S)!=13)continue;unsigned P=paired(S);
+        if(pc(S)!=13)continue;
+        unsigned P=paired(S);
         Basis B;for(auto e:pairs)if((S&e.mask)==e.mask){int x=B.add(e.row);assert(x!=-2);}
         vector<Eq>T;for(auto e:triples)if((S&e.mask)==e.mask)T.push_back(e);
         for(unsigned H=S;H;H=(H-1)&S){
-            if(pc(H)!=8)continue;++tested;Basis C=B;unsigned U=P;vector<bool>seen(T.size(),false);
+            if(pc(H)!=8)continue;
+            ++tested;Basis C=B;unsigned U=P;vector<bool>seen(T.size(),false);
             bool ok=true,changed=true;
             while(changed&&ok){
                 changed=false;
