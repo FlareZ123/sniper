@@ -20,6 +20,10 @@ theorem cubicCoeff_divisible : (3 * 30251 : Int) % 3 = 0 := by omega
 theorem primitiveHarmonicSquare : (0 + 1 + 0 : Int) % 3 = 1 := by omega
 theorem primitiveHarmonicKSum : (0 + 1 + 2 : Int) % 3 = 0 := by omega
 
+theorem cancel_three_power (u x n : Nat) (hu : (3 : Nat).Coprime u)
+    (hdiv : 3^n ∣ u*x) : 3^n ∣ x := by
+  exact Nat.Coprime.dvd_of_dvd_mul_left (Nat.Coprime.pow_left n hu) hdiv
+
 #print axioms Franel3adic144.blockCoeff0
 #print axioms Franel3adic144.blockCoeff1
 #print axioms Franel3adic144.blockCoeff2
@@ -33,5 +37,6 @@ theorem primitiveHarmonicKSum : (0 + 1 + 2 : Int) % 3 = 0 := by omega
 #print axioms Franel3adic144.cubicCoeff_divisible
 #print axioms Franel3adic144.primitiveHarmonicSquare
 #print axioms Franel3adic144.primitiveHarmonicKSum
+#print axioms Franel3adic144.cancel_three_power
 
 end Franel3adic144
