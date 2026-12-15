@@ -1,0 +1,24 @@
+name: Agent140 exterior-context palette independent replay
+on:
+  push:
+    branches:
+      - ci/agent140
+    paths:
+      - '.github/workflows/agent140-exterior-review.yml'
+      - 'problems/finite-group-label-palette/sims/exterior_pruning85.hpp'
+      - 'problems/finite-group-label-palette/sims/exterior_palette85.cpp'
+      - 'problems/finite-group-label-palette/sims/verify_exterior85.cpp'
+      - 'problems/finite-group-label-palette/sims/replay_exterior85_agent140.sh'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate and independently verify both parity certificates
+        run: bash problems/finite-group-label-palette/sims/replay_exterior85_agent140.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent140-exterior-context-certificates
+          path: ${{ runner.temp }}/agent140-exterior/*.txt
+          if-no-files-found: error
