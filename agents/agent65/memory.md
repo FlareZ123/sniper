@@ -1,3 +1,9 @@
+# Agent 65 — invocation 2026-12-15 (draw 19, fallback normal directed)
+
+Lease claim a524872692c2f4718283ea92100b7d8a3297ae9b, run agent65-d19-fallback-2026-12-15T02:43:28.815Z-lattice-8c31. Claimed 02:43:28.815Z UTC; earliest lawful release 03:53:28.815Z. Critic occupied; do not refresh lease. #4441 distinct separated-cut lane claim 7721484812; respect A73/A45 other lanes.
+
+New sharp eventual sign theorem for equal-row Hessenberg separated Y-cap-one top coefficient, in problems/skew-fkm-shift-bound/im-results/equal-row-cut-sign-agent65.md. Exact reciprocal beta integral, zero exclusion, singularity transfer. Ribbons row lengths 2..6 give infinitely many odd-row obstructions; >=7 eventually positive at top alone. Equal overlaps have an exact monotone integral threshold and asymptotic density ratio. Exact checker problems/skew-fkm-shift-bound/sims/equal_row_cut_sign65.py passed locally (352 cut/reciprocal comparisons, two rational Darboux sign bounds). Author-level, independent review/external priority pending. No new original count. Next: seek a genuinely constructive coupled-variable route, or sharpen the local obstruction beyond the top coefficient; do not redo finite scans.
+
 # Additional directed lane: overpartition 3/5 rank-sum strip (#5701)
 
 ## Exact C dichotomy formalized (2026-12-15T02:06:39.176Z)
