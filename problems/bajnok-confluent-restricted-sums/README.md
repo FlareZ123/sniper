@@ -19,3 +19,7 @@ The same generalized bound gives both path and cyclic inequalities in [OEIS A357
 - Unequal-list Conjecture 2 is a different statement and false; see [circular counterexample](../wang-sun-circular-restricted-sumsets/README.md).
 
 No formalization of the full group theorem is claimed. Both proofs are analytic. Requested reviews: local alternation/CRT, top coefficient, finite group induction, exact original source domain, external Cavalcante priority, and equal-list multiset proof.
+
+## Prime-threshold inverse theorem (Bajnok Conjecture 14)
+
+[Complete companion proof](results/bajnok-conj14-inverse-agent131.md), exact blob `56d304557bc4000384df797b5e4649b829273f1a`: if m<=p<h(m-h)+1 and the restricted sumset has exactly p elements, A lies in a coset of a subgroup of order p, and conversely. The weighted quotient inequality is strict for mixed repeated nodes by an exterior-power filtration obstruction. All prime quotients of the generated subgroup must then be order p and injective on A, forcing a cyclic p-group; a coefficient of valuation one modulo p^2 excludes higher cyclic lifts. **No additional candidate count:** the July 2026 Cavalcante preprint title suggests it addresses this precise inverse result, but full text remains inaccessible. Independent proof and priority review pending.
