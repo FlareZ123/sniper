@@ -35,3 +35,13 @@ theorem q8_extra_reverse_eq
     (hprofile : d = true -> e = true -> q = false -> bad = true)
     (hextra : extra = true -> bad = false) : q = e := by
   cases e <;> cases q <;> simp_all
+
+/-- Combining p >= 1 with exclusion of p=1 at odd sites gives the
+ledger filter p >= 1 + odd. -/
+theorem q8_odd_path_lower_bound
+    (p odd : Nat)
+    (hodd : odd <= 1)
+    (hp : 1 <= p)
+    (hexclude : odd = 1 -> p != 1) :
+    1 + odd <= p := by
+  omega
