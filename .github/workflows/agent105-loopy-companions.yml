@@ -1,0 +1,37 @@
+name: Agent105 compact and high-girth loopy separation
+on:
+  push:
+    branches: [ci/agent105]
+    paths:
+      - '.github/workflows/agent105-loopy-companions.yml'
+      - 'problems/loopy-u-polynomial-separation/sims/check_loopy_companions_agent105.py'
+      - 'problems/loopy-u-polynomial-separation/sims/LoopyAlgebra105.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/loopy-u-polynomial-separation
+      - run: python3 problems/loopy-u-polynomial-separation/sims/check_loopy_companions_agent105.py
+      - name: Install pinned Lean
+        env:
+          LEAN_VERSION: 4.36.0-rc2
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and axiom replay
+        run: |
+          lean --version
+          set -o pipefail
+          lean --trust=0 problems/loopy-u-polynomial-separation/sims/LoopyAlgebra105.lean 2>&1 | tee "$RUNNER_TEMP/lean-output.txt"
+          ! grep -E 'sorryAx|declaration uses .sorry.' "$RUNNER_TEMP/lean-output.txt"
+          test "$(grep -cE '^.((loopy_root_dependence_int)|(broom_top_cancel)|(ordinary_cycle_next_coefficient)|(det3_dependent)|(original_tutte_certificate)|(original_tutte_difference)|(original_tutte_nonzero)). (depends on axioms: \[propext, Classical.choice, Quot.sound\]|does not depend on any axioms)$' "$RUNNER_TEMP/lean-output.txt")" -eq 7
