@@ -7,9 +7,18 @@ def B : List (Fin 7) := [0,1,3,4]
 def C : List (Fin 7) := [3,4,6]
 def D : List (Fin 7) := [0,1,3,4,6]
 
+def inA (x : Fin 7) : Prop := x ∈ A
+def inB (x : Fin 7) : Prop := x ∈ B
+def inC (x : Fin 7) : Prop := x ∈ C
+def inD (x : Fin 7) : Prop := x ∈ D
+instance (x : Fin 7) : Decidable (inA x) := by unfold inA; infer_instance
+instance (x : Fin 7) : Decidable (inB x) := by unfold inB; infer_instance
+instance (x : Fin 7) : Decidable (inC x) := by unfold inC; infer_instance
+instance (x : Fin 7) : Decidable (inD x) := by unfold inD; infer_instance
+
 -- Literal cyclic adjacency, finite group addition (not a precomputed image).
 def attains (s : Fin 7) : Prop :=
-  ∃ a b c d : Fin 7, a ∈ A ∧ b ∈ B ∧ c ∈ C ∧ d ∈ D ∧
+  ∃ a b c d : Fin 7, inA a ∧ inB b ∧ inC c ∧ inD d ∧
   a ≠ b ∧ b ≠ c ∧ c ≠ d ∧ d ≠ a ∧ a+b+c+d=s
 instance (s : Fin 7) : Decidable (attains s) := by
   unfold attains
