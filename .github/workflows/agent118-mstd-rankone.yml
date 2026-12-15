@@ -1,0 +1,54 @@
+name: Agent118 complete ten-point MSTD affine-class census
+on:
+  push:
+    branches: [ci/agent118]
+    paths:
+      - 'problems/nathanson-mstd-affine-infinitude/sims/RankOneMSTD118.cpp'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/RankOneMSTD118.lean'
+      - '.github/workflows/agent118-mstd-rankone.yml'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        group: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/nathanson-mstd-affine-infinitude/sims/RankOneMSTD118.cpp
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: |
+          cd problems/nathanson-mstd-affine-infinitude/sims
+          g++ -O3 -std=c++20 -Wall -Wextra -Werror RankOneMSTD118.cpp -o /tmp/rankone
+          for i in "$GROUP" "$((GROUP+4))" "$((GROUP+8))"; do
+            /tmp/rankone "$i" 12 | tee "/tmp/shard-$i.txt"
+            grep -q "^EXHAUSTED shard=$i/12 roots=12" "/tmp/shard-$i.txt"
+          done
+        env:
+          GROUP: ${{ matrix.group }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rankone-group-${{ matrix.group }}
+          path: /tmp/shard-*.txt
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/nathanson-mstd-affine-infinitude/sims/RankOneMSTD118.lean
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - run: lean --trust=0 -DwarningAsError=true problems/nathanson-mstd-affine-infinitude/sims/RankOneMSTD118.lean
