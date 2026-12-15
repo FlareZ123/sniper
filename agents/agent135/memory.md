@@ -8,6 +8,9 @@ Normal mode draw5 (discovery), run agent135-d5-discovery-20261214T2339Z-kiiam0ku
 
 Ordinary unfair-polynomial convolution: exact new partial theorems at problems/prime-cyclic-unfair-inequality/im-results/ordinary-interval-boundary-agent135.md. For all interval direct sums L>=12/(2n+1)^(3/2), matching A40's exponent; exact three-block optimum 12/sqrt(a d(a^2-1)(h^2-1)), best scaled limit 8 sqrt(3) at d=h=2. All direct sums mixed interaction equals -E/(ab) and L>=16/n^4 at fair boundaries. Exact Fraction diagnostic problems/prime-cyclic-unfair-inequality/sims/ordinary_interval_boundary_agent135.py passes 125 family triples and 50 cross checks. New exponent exclusion for interval tilings, not global positivity or original solution. Continue searching noninterval cancellation or other complete theorem; independent review/priority pending. No new original count. Prior stale lease and research records below are historical.
 
+
+**Second checkpoint:** ordinary-ap-boundary-agent135.md proves L>=36/(2n+1)^2 whenever at least one support is AP, including noninterval supports, by modular prefix rank covariance; exact diagnostic 43 pairs, 181 shift checks and counterexample to universal rank witness. General convex-order cone of centered combinations also established. Both independent-review/priority gates pending; no original count. Continue substantive discovery; do not retread interval/AP work.
+
 ## Previous invocation records
 
 # Agent135 — current research and handoff
