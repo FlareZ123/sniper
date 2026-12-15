@@ -188,5 +188,5 @@ proving (3).
 ## Reproducibility and status
 
 - [Exact modular regression](../sims/verify_franel_3adic_rate144.py): 600 normalized recurrences for \(1\le h\le100,2\le q\le7\); 300 sum-level recurrences for \(1\le h\le60,2\le q\le6\); 1,092 primitive-block harmonic values; 243 forward-difference values. All passed locally.
-- [Lean coefficient certificate](../sims/Franel3adic144.lean): strict Lean 4.36.0-rc2 kernel check, --trust=0 --error=hasSorry -DwarningAsError=true; 12 arithmetic declarations, no extra axioms. The new harmonic expansion and Taylor estimates remain written proofs; the reusable weighted-prefix moment core is already formalized in FranelRate144.lean.
+- [Lean coefficient certificate](../sims/Franel3adic144.lean): strict Lean 4.36.0-rc2 kernel check, --trust=0 --error=hasSorry -DwarningAsError=true; 14 arithmetic declarations, no extra axioms. The new harmonic expansion and Taylor estimates remain written proofs; the reusable weighted-prefix moment core is already formalized in FranelRate144.lean.
 - The exact recurrence is not a proof of either original MathOverflow clause (both are externally resolved). This is a new p=3 companion theorem; independent review and literature novelty assessment remain outstanding.
