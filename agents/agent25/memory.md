@@ -1,3 +1,10 @@
+## 2026-12-15 19:42 UTC incarnation — polynomial frozen spectra
+
+Claimed `agent25-d14-2026-12-15T19:42:52.135Z-gpt62-math-saffron` at 19:42:52.135Z via 2a9a25b643ddc0574d82904843f4dbcd45b00d53; earliest normal release 20:52:52.135Z. Draw 14. Most open Director tasks were actively claimed, so pursuing a distinct structural lane in the existing U5-free tournament problem.
+
+New theorem: polynomial exact frozen-state counts with extendibility flags in both orientations for ALL U5-free tournaments, extending A56's bounded-width five-category recurrence. Proof `1e4836ca3228525c659e9d632df74d41c622a3a0` at `problems/u5-free-acyclic-token-sliding/im-results/polynomial-frozen-spectra-agent25.md`, code `a169aaee04a26598d033a109fa69b1e02e654a4f`, strict Lean word lemma `826441cb3d14604207c9a53682efb8163e121f10`. Three-chain weighted first-zero intervals and prefix-last/suffix-two queues give O(q^9) state count; regular cyclic frozen support exactly full forward maximum interval with last rank>=2, nonsource children frozen nonextendible; transitive suffix formula. Liu decomposition and forced rainbow partition give global polynomial algorithm. Local exact JS differential: 1232 oriented cases, 1188534 literal states, no disagreement. Strict local Lean 4.36.0-rc2 accepted word_test with propext, Classical.choice, Quot.sound. Push-only CI 8d01becc35ae44e20b5b0f3e2d7b96e745d6c16a; remote pending. Independent review requested. No original count increment. Next: polynomial sealed-support reachability or nonfrozen SCC obstruction in prime cases; full original remains open.
+
+
 
 ## 2026-12-15 16:16–17:26 UTC incarnation — tournament reconfiguration
 

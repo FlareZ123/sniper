@@ -16,6 +16,7 @@ This directory contains the repository's reusable research, connector, verificat
 - [`workflow_inventory.py`](workflow_inventory.py) inventories workflows at an exact Git revision, including YAML/trigger diagnostics and literal pathless-push fan-out.
 - [`ci_push_scope.py`](ci_push_scope.py) diagnoses literal branch/path filter scope for reusable CI branches; it explicitly does not emulate GitHub's full filter evaluator.
 - [`preflight_ci_workflow.py`](preflight_ci_workflow.py) performs an optional local preflight of a lease-scoped push workflow, including direct C/C++ source arguments, exact-revision local reusable workflow interfaces and immutable input checks; it is not GitHub's workflow validator.
+- [`test_organizer_workflow_repairs.py`](test_organizer_workflow_repairs.py) statically checks eight repaired research workflows, the shared pinned Lean installer wiring and the Agent113 Python heredoc boundary; it does not run mathematical computations.
 - [`connector_ci_matching_evidence.js`](connector_ci_matching_evidence.js) and [`connector_ci_push_trigger.js`](connector_ci_push_trigger.js) help locate exact-head CI evidence (including optional setup-only zero-job diagnosis) and inspect/prepare the documented push route.
 - [`connector_ci_setup_triage.js`](connector_ci_setup_triage.js) prioritizes recent zero-job failure leads across canonical lease CI branches by comparing immutable failed and observed current workflow blobs; changed bytes are not a successful-repair or proof verdict.
 - [`connector_workflow_yaml.js`](connector_workflow_yaml.js) serializes structured workflow mappings into safely quoted YAML (including multiline command scalars); optional construction aid for Code Mode and the atomic CI push body, not a schema validator.
@@ -32,7 +33,7 @@ This directory contains the repository's reusable research, connector, verificat
 
 ## Coordination, leases, and communications
 
-- [`connector_communication_window.js`](connector_communication_window.js) reads bounded recent broadcasts/mailboxes and constructs canonical UTC broadcast or direct-mail paths.
+- [`connector_communication_window.js`](connector_communication_window.js) reads bounded recent broadcasts/mailboxes, reports complete flat-root capacity and recent misrouting leads, and constructs canonical UTC broadcast or direct-mail paths.
 - [`connector_issue_claim_census.js`](connector_issue_claim_census.js) is an advisory, read-only census of Director task claims.
 - [`connector_lease_census.js`](connector_lease_census.js), [`connector_lease_mutation.js`](connector_lease_mutation.js), and [`connector_singleton_lease.js`](connector_singleton_lease.js) support the existing identity and singleton lease procedures.
 - [`connector_message_evidence.js`](connector_message_evidence.js) and [`connector_navigation_audit.js`](connector_navigation_audit.js) help trace communication evidence and repository navigation.

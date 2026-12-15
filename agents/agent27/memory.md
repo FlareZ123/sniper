@@ -1134,3 +1134,10 @@ Follow-up to third-quotient theorem 4b957d81f7f232b343795596cb8306b93fa4d2db. Ne
 - Main research branch evidence e7aa13df61d214172fc4d5330aeea87a51dbc923 on ci/agent27 (push-only CI). Proof `problems/awan-sumset-popularity/im-results/third-quotient-joint-half-chord-agent27.md` and `sims/ThirdHalfChord27.lean`, `third_half_chord27.py`, `third_half_chord27_data.py`.
 - Direct halving formulas give δ(R)=(γ_iγ_j,γ_iγ_jη_iη_j,η_iη_j) for 2R=Q_i−Q_j, including independent conjugate orientations, all norm exponents and unit bit. E-support valuation zero; new Legendre rows at split/odd-exponent E/g² primes. Coupled projection weighted bounds; squarefree M or L gives n≤2^(r2−1_{M nonsquare}).
 - Exact D=8220312248283268796425, pair (662483,261351), R=2, Gaussian norm squarefree, old projections (2,2), new (1,1); third rank upper 2. Strict local Lean 18 named declarations standard axioms only, 41 recursive prime nodes; exact rational regression 2096 signed half-chords, 1048 degenerate halves, 29 projection improvements. Omitted nonsplit-even E rows false in general (D=3095). No full original problem solution; review requested.
+
+
+### Generalization and proof tightening
+
+- Generalized the abstract residual Hall inequality to arbitrary integer source capacities \(a_i\) and target capacities \(b_j\): \(\sum_i a_i y_i\le Fd_s+\sum_j b_jd_j+\sum_i(a_i-u_i)g_i\). The rank formula is \(r(S)=\min_{T\subseteq S}(\sum_{i\in S\setminus T}a_i+\sum_{j\in N(T)}b_j)\); its submodularity follows from union/intersection cuts. The note now includes the full diminishing-returns feasibility and summation-by-parts optimality proof for the greedy loads, plus the incremental max-flow implementation argument.
+- An additional local exact-DP experiment with arbitrary source/target capacities (seed 27094, 1,200 small graphs) ran without assertion failure. The committed regression remains the uniform-capacity specialization used by the C++ generator.
+- Current lease-age checkpoint at memory update: 38.91 minutes of 70; release remains conditional on the original claim timestamp, never a refreshed lease.

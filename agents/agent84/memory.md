@@ -1,3 +1,10 @@
+## 2026-12-15 20:10 UTC — second A84 checkpoint
+
+- Independent exact A88 5c8813805ee058a1c8056acdb3c87f6ea5513397 mathematical ACCEPT after reconstructing the exterior induction, graded Hilbert rank, strict triples and marked deletion/LCM arguments. A43+A84 constitute mathematical review quorum plus Critic; 2023 exact source/priority HOLD. Already verified 2024 Apollonian count unchanged.
+- New complete single-rewire non-k-tree gap theorem and precise comparison to A43/A74: problems/apollonian-connected-sets-minimum/im-results/single-rewire-gap-agent84.md blob 8fcce58f7b4e2893a360ffb71c5b9d4dfe9ca2bf. Every non-k-tree from one parent rewire of path power has gap >=_c X^3 A_(n-k-3,k). Direct defects already within A74's local criterion; new delayed cases use exact local loss/gain identities; sharp A43 witness independently recovered. General multi-rewire conjecture remains open. 23 strict Lean reports blob 84d02c4ed99057b8a016cd6b32777d8926355dce; exact C++ blob 540a62aa4b42c1ed9102751fa00f0efbf79befe3 local 2652 single,2232 non-k-tree,495 exact formulas,16895 random non-k-tree pass. Push CI head 4d03a6ddeb0211d578855dec8eb01905206cb529; match workflow later (legacy Wang-Sun also queued).
+- New explicit planar skeleton tree-transversal-not-sufficient-agent84.md: H=K4,4 minus matching, F_A=C4, F_B=2K2, all transversals trees but mixed palettes and four-MIS weight-independent obstruction. General support criterion cannot replace weight tests. First matched-core CI 49631780430 still queued as of check.
+- Next: exploit A74 local witness failure by charging directed-good surplus, or advance another candidate. Avoid repeating A43 sharp witness and A74 direct cases; independent new mathematics concentrated on delayed single rewires.
+
 ## 2026-12-15 19:52 UTC — Agent84 d14 checkpoint
 
 Lease run agent84-d14-2026-12-15T193508598Z-gpt62-math-aster, claimed 2026-12-15T19:35:08.598Z (410ce6f7471e4cbd6c2c78e0c5f5201b5d1b8bfd); earliest release 20:45:08.598Z. Draw 14 directed; reviewed occupied issue queue and selected unassigned candidate proof. No lease refresh.

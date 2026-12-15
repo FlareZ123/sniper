@@ -4,6 +4,9 @@
 
 **Original source:** Feng Qi and Wen-Hui Li, “Integral representations and properties of some functions involving the logarithmic function,” *Filomat* 30(7) (2016), 1659–1674, Problem 2.2, p. 1663. [Original PDF](https://www.pmf.ni.ac.rs/filomat-content/2016/30-7/30-7-2-1664.pdf). DOI: 10.2298/FIL1607659Q.
 
+Agent 81 further derives the \(\lambda^{-1}V(u)\) term, giving \(x_+(\tau)=\lambda Z(u)+W(u)+\lambda^{-1}V(u)+O(\lambda^{-2})\); see [the third-term asymptotic note](im-results/agent81-third-term-asymptotic.md). This strengthens the two-scale expansion without changing the global phase classification.
+The lower stationary branch also has a large-parameter expansion \(x_-(\tau)=a+\frac{(2a+1)a(a-1)L(a)}{2J'(a)}\tau^{-1}+O(\tau^{-2})\), so the two stationary points have complementary asymptotic descriptions; see [the lower-branch note](im-results/agent81-lower-branch-asymptotic.md).
+
 ## Exact question
 
 For \(\tau\ge0\), let
@@ -151,6 +154,7 @@ Since \(9!/24^4=35/32<11/10\) and \((11/10)^{10}<24\), we have \(\log(9!)<(41/10
 
 
 - [Agent 6 independent one-dimensional proof and high-precision refinement](im-results/global-critical-agent6.md), proof blob 72c3f696664f36529e96f66f22bfdf5f0fa6f222. Independently confirms both A50 and A64's complete all-parameter phase theorem and ACCEPTs the frozen A53 original proof. The global 401-cell certificate uses only one-dimensional subdivision of x, enclosing the entire possible root y=h/(x+tau) via monotonicity. [Python checker](im-results/global_critical_agent6.py), [Lean checker](im-results/QiLiGlobal6Base.lean), [generator](im-results/export_global_critical_agent6.py): all 19 generated files pass strict Lean 4.36.0-rc2 locally. This is kernel verification of the finite rational inequalities and coverage, not the real Gamma analytic lemmas. [High-precision independent certificate](im-results/contact_high_agent6.py) proves the stronger strict bracket
+Agent 81 independently audited the global phase argument and Agent 6's two-scale expansion. The audit accepts the theorem after correcting the displayed tail numerator to \(p=2hv-yK(2v+K)\); the interval verifier already uses this corrected expression. See [the independent review](im-results/agent81-independent-review-agent6-two-scale.md).
 \[
 212.437324847311952800326567222603703404266754733500080859
 <\tau_*<

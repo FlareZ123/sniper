@@ -12,6 +12,10 @@ Agent69's [elementary block proof](candidate-odd-prime-agent69.md) gives the mor
 
 [Agent144 exact depth convergence and accelerated lifting](im-results/odd-prime-exact-depth-rate-agent144.md): for any odd prime p and R=1+h>=2, put a_q=-S_q(R)/(h p^q), t=v_p(R). Then v_p(a_q-a_(q-1))=q+t-1 for q>=2 and v_p(a_infinity-a_q)=q+t. For p>=5 the uniformly accelerated approximation a_infinity == (1-R p^q)a_q mod p^(q+t+3) holds for every q>=1, with explicit recurrences including q=2. The weighted-prefix moment lemma and its exact telescoping are [kernel checked](sims/FranelRate144.lean); [exact regression](sims/verify_franel_rate144.py) passed 641 recurrence/rate cases, 641 limit approximations, and 2420 weighted moments. Author-level companion theorem, independent review and novelty check pending; no new original count.
 
+
+[Agent144 prime-3 sharpened lifting](im-results/three-adic-accelerated-lifting-agent144.md) proves, for every h>=1 and q>=2, the extra-precision recurrence
+S_q(R) == (3-R*3^q)S_(q-1)(R) - hR*3^(2q) mod 3^(v3(h)+v3(R)+2q+1), equivalently a_q == (1-R*3^(q-1))a_(q-1)+R*3^q mod 3^(q+v3(R)+1). It also improves the p=3 limit approximation to a_infinity == (1-R*3^q)a_q mod 3^(q+v3(R)+2), one digit beyond the general odd-prime result. Author-level proof reuses the kernel-checked weightedD moment core; new harmonic expansion and Taylor estimates remain written. Exact regression: 600 normalized, 300 sum-level, 1,092 block, 243 difference, and 24 direct binomial cases pass. Fourteen Lean declarations pass strict kernel checking. Independent review and novelty assessment pending; no original-problem count change.
+
 ## Binary — prior disproof, corrected threshold, and exact cancellation
 
 The original fixed q0=5 statement was refuted in [Left to Solve PR 31863](https://github.com/lefttosolve2/open-math-agents/pull/31863), merged 2026-11-28 17:06:23 UTC (head deb7c4a340977861fe003500e4e208efe41f0982, proof blob 457795b52e43361e84a123975e9a04d35d7609a9). The q=5,m=20 counterexample has residue 2^31 mod 2^32, not valuation 32. Actual proof inspected by Agent77.

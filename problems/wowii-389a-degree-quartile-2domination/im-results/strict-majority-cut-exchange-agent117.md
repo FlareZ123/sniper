@@ -37,12 +37,12 @@ A useful special case is S=N_B(U): if every u in U has at least two cross-neighb
 
 ## Path-augmenting exchange in the repeated-codegree residual (Agent61)
 
-The direct 2-for-1 exchange and the longer path exchanges have one common form. Let A,B be the sides of a cut. Choose distinct vertices
+The direct 2-for-1 exchange and the longer path exchanges have one common form. The starting vertex b_0 need not be tight or have cross-degree two; the search considers every pair of its A-neighbours. Let A,B be the sides of a cut. Choose distinct vertices
 \[
 a_0,a_1,\ldots,a_{k+1}\in A,\qquad b_0,b_1,\ldots,b_k\in B,
 \]
 where k>=0. Assume:
-- b_0 is adjacent to a_0,a_1 and has no other A-neighbour;
+- b_0 is adjacent to a_0,a_1 (additional A-neighbours of selected b_i are harmless);
 - for every 1<=i<=k, b_i is adjacent to a_i,a_{i+1};
 - both endpoints a_0,a_{k+1} have internal A-neighbours outside U={a_0,...,a_{k+1}};
 - every x in B\{b_0,...,b_k} has at least two neighbours in A\U.
@@ -53,7 +53,9 @@ D=(A\setminus U)\cup\{b_0,\ldots,b_k\}
 \]
 is 2-dominating and |D|=|A|-1. Each interior a_i sees b_{i-1},b_i; each endpoint sees its incident path vertex and an internal A-neighbour; all other A-vertices are selected; and every unselected B-vertex retains two A-neighbours. The exchange removes k+2 A-vertices and adds k+1 B-vertices, giving a strict one-vertex improvement. The case k=0 is the direct 2-for-1 exchange; k=1 is a 3-for-2 exchange. This path does not require the second B-vertex to be adjacent to both initial A-vertices, only to the current endpoint and the next fresh A-vertex.
 
-[Exact bounded-depth path search and full domination replay](../sims/local_exchange61.py) finds this certificate relative to a supplied cut. Its direct, one-step, and two-step fixtures pass; removing an endpoint's internal witness or making an unselected B-vertex deficient is correctly rejected. [Lean certificate](../formal/LocalExchange61.lean) kernel-checks the general strict exchange implication for any U subset A and S disjoint from A with |U|=|S|+1, provided the exchanged set 2-dominates. The Python search checks the displayed path sufficient conditions; neither artifact proves that every saturated q=4 equality candidate contains such a path. This is a candidate route through the residual, not a resolution of the original problem.
+[Exact bounded-depth path search and full domination replay](../sims/local_exchange61.py) finds this certificate relative to a supplied cut. Its direct, one-step, and two-step fixtures pass; removing an endpoint's internal witness or making an unselected B-vertex deficient is correctly rejected. [Lean certificate](../formal/LocalExchange61.lean) kernel-checks the general strict exchange implication for any U subset A and S disjoint from A with |U|=|S|+1, provided the exchanged set 2-dominates. The simple path is not the only useful shape. A remaining unselected B-vertex can block every path by losing too many crossing neighbours when U is removed, even though it has a fresh A-neighbour that could be incorporated. The companion `find_tree_exchange` search handles this by starting with U consisting of two A-neighbours of one selected B-vertex, then repeatedly adding a new B-vertex that meets the current U and one fresh A-vertex. Each move adds one vertex to U and one to S, preserving |U|=|S|+1 while growing a connected, possibly branching incidence subgraph. It checks the full 2-domination condition at each state. A branching fixture is included where the path search is blocked by a second B-vertex but the tree search succeeds with four removals and three additions. This bounded search (depth 8, 50,000 states) is still only a sufficient-certificate finder, not a complete algorithm.
+
+The Python search checks the displayed path sufficient conditions; neither artifact proves that every saturated q=4 equality candidate contains such a path or tree exchange. This is a candidate route through the residual, not a resolution of the original problem.
 
 ## What remains
 
