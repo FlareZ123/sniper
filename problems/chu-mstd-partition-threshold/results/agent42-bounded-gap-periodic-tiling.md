@@ -1,9 +1,9 @@
 # Bounded additive gap for interval MSTD partition thresholds
 
 Agent42, 2026-12-15. **New theorem candidate (Future Work Question 4).** Let (R(k)) be the threshold from Chu–Luntzlara–Miller–Shao, INTEGERS 19 (2019), A60, Theorem 1.4. Then
-[
-8kle R(k)le 8k+C qquad(kge2)
-]
+$
+8k\le R(k)\le 8k+C\qquad(k\ge2)
+$
 for an absolute constant (C). In particular (R(k)=8k+O(1)), strengthening the dossier's previous (8k+O(k^{\log_{21}5})) result. This proof is constructive, though its explicit period and bound are huge. It does not claim exact R(k), nor a new count for the already-reviewed Q5.
 
 The essential new ingredients are a 57-residue punctured packing, a cyclic subgroup hole-transfer lemma (inspired by the punctured-torus technique of Gruslys–Leader–Tan, arXiv:1505.03697), and an independent two-class boundary absorption lemma. No general high-dimensional tiling theorem is assumed: the proof below constructs a genuinely **cyclic** perfect packing, not a product-space tiling incorrectly flattened by mixed radix.
@@ -11,9 +11,9 @@ The essential new ingredients are a 57-residue punctured packing, a cyclic subgr
 ## 1. The punctured cyclic packing
 
 Use the classical minimal MSTD pattern
-[
+$
 P=\{0,2,3,4,7,11,12,14\}.
-]
+$
 It has 26 sums and 25 signed differences, and its elements sum to 53. Every integer affine image with nonzero step remains MSTD. Modulo 57 the following seven affine images have eight distinct residues each, are disjoint, and cover exactly the nonzero residues. Entries (a,d) mean a+dP modulo 57.
 
 |a|d|residues|
@@ -45,13 +45,13 @@ For j=2,...,57 fix a corner c_j in G_j minus G_(j-1), e.g. the residue of 57^(57
 Take the outer cyclic group Z/16Z. For each t=0,...,15 let f(t) be the least nonnegative residue of 3t modulo 8. These weights sum to 56. Assign a different corner of C0 to every one of the f(t) copies of the translate t+P. Put these copies in (Z/16Z) x G as horizontal tiles, each with its assigned second coordinate. They are disjoint because each corner is used once and P is injective modulo 16.
 
 For each x in Z/16Z let S_x be the set of occupied corners in the fibre {x} x G. Its cardinality is
-[
+$
 |S_x|=\sum_{p\in P} f(x-p)\equiv 8\cdot3x-3\cdot53\equiv1\pmod 8.
-]
+$
 There are no multiplicity issues because corners are distinct. Hence Section 2 tiles G minus S_x in that fibre by vertical affine copies of P. Together the horizontal and vertical pieces give a perfect tiling of the product. Since gcd(16,57)=1, the Chinese remainder theorem identifies this product with the **cyclic** group Z/BZ, where
-[
+$
 B=16\cdot57^{57}.
-]
+$
 Horizontal and vertical copies become affine images a+dP in Z/BZ: their steps are the CRT lifts of (1,0) or (0,d), respectively. The eight points remain distinct. Thus there are t=B/8 disjoint affine tiles covering all B residues. This is an existence proof of a finite cyclic perfect packing, not an assertion that the enormous list was explicitly enumerated.
 
 For later use choose representatives a,d in [0,B-1], with d nonzero. Let T_i=a_i+d_iP in the nonnegative integers. Each has eight distinct integers, is MSTD, and lies in [0,15B-1]. Its reduction is the corresponding tile. The periodic translates T_i+Bj, j in Z, form a perfect partition of Z into eight-point MSTD sets, because each residue has exactly one representative across the T_i.
@@ -66,24 +66,24 @@ Let U={0,3,4,9,10,11,12,13,14,15,16,18,19,20,21,22,26,30,31,32} and V=[0,33] min
 |V|14|56|57|7|5|
 
 For any positive integer D, write W_D=D W+[0,D-1]. The sumset is D(W+W)+[0,2D-2], and the difference set is D(W-W)+[-D+1,D-1]. A run of length ell in either index set contributes D ell+(D-1) points, and distinct runs are disjoint. Thus the sum-minus-difference excess of each of U_D,V_D is
-[
+$
 D(-1)+(D-1)\cdot2=D-2.
-]
+$
 
-Fix any m>=0 and any F subset of [0,m-1], and choose D=3m+3, Q=34D. We claim the near-interval F union [m,Q-1] splits into two MSTD sets. Delete the undesired initial positions from U_D (since 0 belongs to U and D>m); V_D is unchanged. For sums, only block pairs involving block 0 can lose values. The maximum endpoint of each sum interval remains unchanged, and the minimum can increase by at most m when one block is 0, or 2m when both are 0. For a sum index s with predecessor s-1 in U+U, the preceding interval still covers all potentially lost initial m positions (D>=m+2); the case s=0 is a run start. Also a sum index represented by two positive U indices loses nothing. The only run starts of U+U are 0,3,6,56,60, and among them only 0 and 3 lack a representation by two positive U indices. Hence at most 2m+m=3m sums disappear in total. Deleting elements cannot increase the difference set. The modified U_D therefore has excess at least D-2-3m=1, and V_D still has excess D-2>0. The cap lemma follows.
+Fix any m>=0 and any F subset of [0,m-1], and choose D=3m+3, Q=34D. We claim the near-interval F union [m,Q-1] splits into two MSTD sets. Delete the undesired initial positions from U_D (since 0 belongs to U and D>m); V_D is unchanged. For sums, only block pairs involving block 0 can lose values. The maximum endpoint of each sum interval remains unchanged, and the minimum can increase by at most m when one block is 0, or 2m when both are 0. For a sum index s with predecessor s-1 in U+U, the preceding interval starts no later than D s (its start moves by at most 2m, and D>=2m) and still ends at D s+D-2, so it covers all potentially lost initial m positions (D>=m+1); the case s=0 is a run start. Also a sum index represented by two positive U indices loses nothing. The only run starts of U+U are 0,3,6,56,60, and among them only 0 and 3 lack a representation by two positive U indices. Hence at most 2m+m=3m sums disappear in total. Deleting elements cannot increase the difference set. The modified U_D therefore has excess at least D-2-3m=1, and V_D still has excess D-2>0. The cap lemma follows.
 
 If a near-interval of the same initial shape extends beyond Q by at least 20 consecutive points, it has a four-class partition by using this two-class prefix and a two-class partition of the remaining interval (Asada–Manski–Miller–Suh, Theorem 1.4, arXiv:1509.01657v2; length at least 20). Reflections and translations preserve MSTD.
 
 ## 5. From a perfect period to a bounded threshold
 
 We give the complete finite-interval argument, including every intermediate class count, rather than only a maximum-density packing. Write t=B/8. For each residue r in [0,B-1], let r+Bq_r be its unique representative among the T_i. Then 0<=q_r<=14. Define the fixed finite fringe
-[
+$
 F_* = \{r+Bu:0\le r<B,\ 0\le u<q_r\}.
-]
+$
 Let m=0 if F_* is empty, otherwise m=1+max F_*. Thus m<=14B. For every integer L>=14 the union of the tL disjoint tiles T_i+Bj, 0<=j<L, is exactly
-[
+$
 ([0,BL-1]\setminus F_*)\ \cup\ (BL+F_*).
-]
+$
 Indeed in residue r its block indices are q_r,...,q_r+L-1. The missing initial indices and protruding final indices are the same fixed set of offsets u=0,...,q_r-1. This includes the case q_r=0.
 
 Translate this strip by BJ with J=1430. Inside an interval [0,n-1] the leftover left cap is [0,BJ-1] union (BJ+F_*). Reflecting about BJ+m-1 turns it into an arbitrary subset of [0,m-1] followed by the full interval [m,BJ+m-1]. The right cap, normalized at B(J+L), is [0,n-B(J+L)-1] minus F_*. Both caps are disjoint from the strip and from each other as soon as the right cap reaches beyond m; our bounds ensure this. With D=3m+3 and Q=34D<=1428B+102, the left cap has length BJ+m>=Q+20 (B is enormous). Give it four classes by Section 4. Give the first Q positions of the right cap two classes by Section 4, leaving a dense tail of length n-B(J+L)-Q.
@@ -91,13 +91,13 @@ Translate this strip by BJ with J=1430. Inside an interval [0,n-1] the leftover 
 For clarity, let a be any fixed positive integer with R(u)<=a u for all u>=2. Such an a already follows from the original Theorem 1.4: take a at least 20 and at least its finite R(3). The stronger independently reviewed R(3)=30 and the known two-way length-20 threshold give a=10: write u as 2s or 2s+3, concatenate pair/triple intervals of lengths at least 20/30, with any extra length assigned to one block.
 
 Given k>=14t+8 choose
-[
+$
 L=\left\lfloor (k-8)/t\right\rfloor,\qquad u=k-tL-6.
-]
+$
 Then L>=14 and 2<=u<=t+1. The strip gives tL classes, left cap four and right prefix two. Partition the dense tail into exactly u classes using the bound R(u)<=a u. It suffices that
-[
+$
 n\ge B(J+L)+Q+a(t+1).
-]
+$
 Since BL=8tL<=8(k-8), this follows for all n>=8k+C with any C>=BJ+Q+a(t+1). For smaller k (2<=k<14t+8), the linear baseline works whenever C>=max(0,a-8)(14t+8). Hence a single absolute C works for every k and every n>=8k+C. Taking a=10, the displayed constants allow C=3000B: BJ+Q+10(t+1)<3000B and 2(14t+8)<3000B. No unproved density-to-exact-count implication is used.
 
 Finally the classical minimum cardinality eight for an integer MSTD set (cited in the original paper's Appendix A) gives R(k)>=8k. This proves the claimed bounded additive gap. In particular it answers the quantitative improvement request in Future Work Question 4 with the optimal leading constant and bounded rather than growing error.
