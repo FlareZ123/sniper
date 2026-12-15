@@ -30,7 +30,7 @@ def falling(n, r):
 
 def check_single_words():
     words = 0
-    for cap in range(1, 5):
+    for cap in range(0, 5):
         for degree in (2, 4, 6):
             for shifts in product(range(cap + 1), repeat=degree):
                 constants = tuple(cap - s for s in shifts)
@@ -45,7 +45,7 @@ def check_single_words():
                     # e_(N-order)(A)=0 iff at least order+1 constants vanish.
                     assert ((coeff[order] == 0)
                             == (sum(a > 0 for a in constants) < degree - order))
-                for multiplicity in range(1, degree + 1):
+                for multiplicity in range(0, degree + 1):
                     vanishes = all(coeff[k] == 0 for k in range(multiplicity))
                     boundary_support = sum(a == 0 for a in constants) >= multiplicity
                     assert vanishes == boundary_support
@@ -61,13 +61,15 @@ def check_positive_mixtures():
         for i, left in enumerate(words):
             for j in range(i, len(words)):
                 right = words[j]
-                total = [a + b for a, b in zip(coeffs[i], coeffs[j])]
-                for multiplicity in range(1, degree + 1):
-                    vanishes = all(total[k] == 0 for k in range(multiplicity))
-                    support = (sum(a == 0 for a in left) >= multiplicity
-                               and sum(a == 0 for a in right) >= multiplicity)
-                    assert vanishes == support
-                mixtures += 1
+                for weight_left, weight_right in ((1, 1), (1, 2), (2, 3)):
+                    total = [weight_left * a + weight_right * b
+                             for a, b in zip(coeffs[i], coeffs[j])]
+                    for multiplicity in range(0, degree + 1):
+                        vanishes = all(total[k] == 0 for k in range(multiplicity))
+                        support = (sum(a == 0 for a in left) >= multiplicity
+                                   and sum(a == 0 for a in right) >= multiplicity)
+                        assert vanishes == support
+                    mixtures += 1
     print(f"positive two-word mixtures: PASS ({mixtures} mixtures; all multiplicities)")
 
 
