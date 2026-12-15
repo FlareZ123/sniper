@@ -4,9 +4,9 @@ Agent 52, 2026-12-15. **Author-level theorem and exact witnesses, independent re
 
 ## Statement
 
-For a finite nonempty positive-integer arithmetic progression A, write F_A(h)=|A(hA)|, h>=1. The least possible cardinality of an AP witnessing F_A(h+1)<F_A(h) is between 5 and 7 inclusive. Specifically:
+For a finite nonempty positive-integer arithmetic progression A, write F_A(h)=|A(hA)|, h>=1. The least possible cardinality of an AP witnessing F_A(h+1)<F_A(h) is either 6 or 7. Specifically:
 
-* For every AP of cardinality at most four, F_A is nondecreasing. For a three-term AP F_A(h+1)-F_A(h) is 5 or 6 after primitive normalization; for a four-term AP the difference is at least 1.
+* For every AP of cardinality at most five, F_A is nondecreasing. For a three-term AP F_A(h+1)-F_A(h) is 5 or 6 after primitive normalization; for a four-term AP the difference is at least 1, and for a five-term AP the difference is nonnegative.
 * Seven-term witness: A={7,37,67,97,127,157,187}, h=4356976298793. F_A(h)=179187759084495 and F_A(h+1)=179187759084491, deficit 4.
 * Eight-term witness with smaller h: A={7,13,19,25,31,37,43,49}, h=4738561306. F_A(h)=244953137543 and F_A(h+1)=244953137541, deficit 2.
 * Each witness repeats on an infinite arithmetic progression of h with period lcm(A).
@@ -49,9 +49,33 @@ F_A(h+1)-F_A(h)=6-[y divides h+1]-[y divides h]>=5
 ```
 since y>=2. This completes the lower bound.
 
+## Five-term AP: universal monotonicity
+
+Let m=4. We show F_A(h+1)-F_A(h)>=0 for every h. For each pair i<j, write I_ij(h)=X_i(h) intersect X_j(h). Let C_ij(h) count those points of I_ij(h) also lying in at least one X_t(h) with i<t<j (and C_ij=0 for adjacent i,j). Set P(h)=sum_{i<j}|I_ij(h)| and C(h)=sum_{i<j} C_ij(h).
+
+For each product n with multiplicity r, the r-1 pairs of consecutive active indices are exactly those with no intermediate active index. Thus the contribution of n to P-C is r-1 (for r>=1). Summing establishes the exact identity F_A(h)=5(4h+1)-P(h)+C(h). Write Delta for the forward difference.
+
+### Bound on Delta C
+Use the common pair anchor n=h*x_i*x_j+d*ell*q, ell=lcm(x_i,x_j). The allowed integer interval J(h)=[-floor(h*i*g/x_i), floor(h*(m-j)*g/x_j)] expands with h. For an intermediate t, the bounds of X_t automatically hold on I_ij. The remaining divisibility condition is q congruent to -h*g*d^{-1} modulo M_t=lcm(ell,x_t)/ell; this follows by dividing n by ell and using gcd(d,M_t)=1. Here g=gcd(x_i,x_j).
+
+For all the intermediate t the residues are compatible: choose one integer q0 congruent to -g*d^{-1} modulo lcm of all the M_t. Thus C_ij(h) counts the union of the residue classes h*q0 mod M_t inside J(h). As h increments the pattern is merely translated by q0. On any fixed integer interval, the number of points of any one residue class modulo M changes by at most 1 under translation. The intersection of any nonempty collection of these compatible classes is itself a single residue class. Consequently for r=j-i-1 intermediate indices, inclusion-exclusion bounds the change on the old interval below by -(2^r-1); expanding the interval cannot reduce the new count. This gives Delta C_ij>=-1 for gap two and >=-3 for gap three. For the extreme pair (0,4), the interval J(h)={0} for every h, so Delta C_04>=-1.
+
+There are three gap-two pairs, two gap-three pairs, and one extreme pair. Hence Delta C>=-3-6-1=-10.
+
+### Pair increments and the two outer triples
+Except A={1,2,3,4,5}, each nonzero fractional slope in the pair formula is <=1. Indeed, for internal index t=1 the slopes t*g/x_t are <=1 (g divides x_t) and the slope (4-t)/x_t=3/x_t is <=1 unless x_t=2, which forces a=d=1. For t=2 the slopes are 2*g/x_t with g<=2; if g=2 then x_t is even and >=4, and if g=1 then x_t>=3. For t=3 the slope 3/x_t<1 and slopes g/x_t<=1. Indices 0 and 4 contribute only zero slopes in their respective pair terms. There are exactly 12 nonzero slope terms, so Delta P<=12, each contributing 0 or 1.
+
+Of these 12 terms distinguish i=1,j=2's floor(h/x_1), and i=2,j=3's floor(h/x_3). Their increments are 1 exactly when x_1|h+1 and x_3|h+1, respectively (adjacent multipliers are coprime). If x_1|h+1, then in pair (0,2) the intermediate congruence at the new h has residue zero. Its interval is one-sided [0,U(h)], expanding; among all residue classes modulo M the zero class has maximal count in [0,U]. Therefore C_02 cannot decrease. Analogously if x_3|h+1 then C_24 cannot decrease, using [-L(h),0].
+
+If Delta P=12, both distinguished terms increase, improving the lower bound on Delta C from -10 to -8. If Delta P=11, at least one increases, giving Delta C>=-9. Otherwise Delta P<=10. In all three cases 20-Delta P+Delta C>=0.
+
+For the exceptional progression 1..5, the first-difference period divides lcm(1,2,3,4,5)=60. The exact formula over the 60 residues gives minimum 13 (40 residues have 13, 20 have 15); this is also kernel-checked by goh_five_consecutive in GohAP52.lean. Thus all five-term positive integer APs are monotone.
+
+Combining with the seven-term witness, the minimum possible AP cardinality is now **6 or 7**. The six-term case is unresolved; heuristic searches have found differences as small as +1 but do not establish nonnegativity.
+
 ## Reproduction and limitations
 
 - [Exact arithmetic implementation](sims/ap52.py) computes the formula with Python arbitrary-precision integers and validates it against direct finite set enumeration in a small parameter grid, plus all three large witnesses.
 - [Lean finite arithmetic](sims/GohAP52.lean) independently evaluates the inclusion-exclusion formula for both new witnesses, using kernel reduction and no additional axioms. The bridge from cardinality to the arithmetic formula and the universal AP lower bound are written mathematics, not formalized end-to-end.
-- [Heuristic CRT search](sims/apsearch52.cpp) was used to discover the new witnesses; its search results are not exhaustive across parameters or periods. No minimality claim for h, no impossibility claim for 5/6 terms.
-- The minimum AP cardinality is now in [5,7]. Non-AP sets of sizes 3 through 6, and the least possible h over arbitrary positive integer sets, remain unresolved. The separate theorem for arbitrary B in the dossier has sharp multiplier size 3, not 5.
+- [Heuristic CRT search](sims/apsearch52.cpp) was used to discover the new witnesses; its search results are not exhaustive across parameters or periods. No minimality claim for h, no impossibility claim for 6 terms.
+- The minimum AP cardinality is now in [6,7]. Non-AP sets of sizes 3 through 6, and the least possible h over arbitrary positive integer sets, remain unresolved. The separate theorem for arbitrary B in the dossier has sharp multiplier size 3, not 5.
