@@ -53,3 +53,5 @@ jobs:
             /tmp/irdcs2000-agent95.json
             /tmp/irdcs2000-agent95.sol
           if-no-files-found: ignore
+
+# Re-push after registering this workflow on the default branch.
