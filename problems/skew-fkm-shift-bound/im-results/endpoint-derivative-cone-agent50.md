@@ -262,7 +262,8 @@ The support classification also forces a stronger polynomial-space condition. Pu
 \Omega(t)=(t+C)^a A(t)+t^b B(t),\qquad
 \deg A\le k-1,\quad \deg B\le r-1.
 \]
-The two summand spaces have zero intersection (a polynomial of degree at most N divisible by both coprime factors \((t+C)^a\) and \(t^b\) must vanish), so this decomposition is unique. Equivalently, the Taylor coefficients of \(\Omega(t)/(t+C)^a\) at t=0 of orders \(k,k+1,\ldots,b-1=N-r\) must all vanish:
+The two summand spaces have zero intersection (a polynomial of degree at most N divisible by both coprime factors \((t+C)^a\) and \(t^b\) must vanish), so this decomposition is unique. For \(C>0\), degree-d shift words span all polynomials of degree at most d: the \(d+1\) words \((t+s)^d\) at \(d+1\) distinct shifts \(s\in[0,C]\) have a Vandermonde coefficient matrix. Thus the two summand spaces are exactly the spans of their respective endpoint-heavy word classes.
+ Equivalently, the Taylor coefficients of \(\Omega(t)/(t+C)^a\) at t=0 of orders \(k,k+1,\ldots,b-1=N-r\) must all vanish:
 \[
 [t^j]\frac{\Omega(t)}{(t+C)^a}=0,\qquad k\le j\le N-r.
 \]
