@@ -99,10 +99,10 @@ theorem high_choices (d : Nat) (p : Bool) (hd : 3 <= d) :
     all_goals try simp [Bool.toNat]
     all_goals omega
 
-theorem d2_beta_zero (m : Nat) (hm : m <= 2) (hp : m % 2 = 1) :
+theorem d2_beta_zero (m : Nat) (_hm : m <= 2) (hp : m % 2 = 1) :
     (1 + m) % 4 = 2 := by omega
 
-theorem d2_beta_one (m : Nat) (hm : m <= 2) (hp : m % 2 = 0) :
+theorem d2_beta_one (m : Nat) (_hm : m <= 2) (hp : m % 2 = 0) :
     (1 + m) % 4 = 1 \/ (1 + m) % 4 = 3 := by omega
 
 #print axioms rigid_relay_iff
@@ -110,3 +110,7 @@ theorem d2_beta_one (m : Nat) (hm : m <= 2) (hp : m % 2 = 0) :
 #print axioms relay_choices_distinct
 #print axioms leaf_adjustment
 #print axioms cubic_cavity_adjustment
+
+#print axioms high_choices
+#print axioms d2_beta_zero
+#print axioms d2_beta_one
