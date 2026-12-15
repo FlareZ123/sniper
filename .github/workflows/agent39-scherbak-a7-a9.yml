@@ -1,0 +1,30 @@
+name: Agent39 Scherbak a7-a9 exact finite residual
+on:
+  push:
+    branches: [ci/agent39]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/a4_sieve_agent94.cpp'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/verify_a4_sieve_agent94.cpp'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/run_fixed_a7_a9_agent39.py'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakA7A9Finite39.lean'
+      - '.github/workflows/agent39-scherbak-a7-a9.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reproduce all finite residue witnesses and independent verification
+        run: |
+          set -euo pipefail
+          python3 problems/scherbak-truncated-binomial-degeneracy/sims/run_fixed_a7_a9_agent39.py
+      - name: Lean kernel-check exact residual cardinalities
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+          ./lean-4.36.0-rc2-linux/bin/lean --trust=0 --error=hasSorry -DwarningAsError=true problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakA7A9Finite39.lean
