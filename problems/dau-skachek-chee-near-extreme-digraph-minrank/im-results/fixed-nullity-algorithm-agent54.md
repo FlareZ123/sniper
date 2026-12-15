@@ -85,6 +85,24 @@ This covers all digraphs and all individual fixed finite fields. It does not ass
 
 **Bounded-path witness corollary.** For bounded feedback vertex set t, whenever h(T)=1 is achievable, there is an achieving edge assignment whose support lies in the union of at most t²(q−1) source-to-sink paths in the split DAG. Indeed select a nonzero coefficient of R_F. At least one contributing labelled tuple exists, and the support of its reduced monomial is precisely its union of paths (rho(a)>0 iff a>0). Set every variable outside that support to zero. The selected monomial survives with the same nonzero coefficient; the reduced polynomial remains a nonzero function, giving the assignment. In particular for fixed k,q, every g_q≥k digraph has a witnessing subgraph which either consists of k disjoint cycles or has a bounded feedback set and, outside that set, lies in the union of a bounded number of directed paths. The latter union has bounded cutwidth in the common topological order, since each path has at most one edge crossing each prefix cut. Adding the bounded terminal set yields bounded undirected pathwidth. This is a useful structural restriction on witnesses, not a bounded number of vertices or branch vertices.
 
+### Support-pathwidth corollary
+
+Every accepting path in the block for exponent matrix \(\alpha=(a_{ij})\) encodes
+\[
+s=\sum_{i,j}a_{ij}\le t^2(q-1)
+\]
+directed source-to-sink paths in the split DAG. Let \(H\) be the union of these paths, and restrict a topological ordering to the vertices of \(H\), writing it as \(v_1,\ldots,v_N\). For each cut \(i\), let
+\[
+F_i=\{v_j:j\le i\text{ and }v_jv_\ell\in E(H)\text{ for some }\ell>i\}.
+\]
+Each of the \(s\) path labels crosses a fixed cut at most once, so every path contributes at most one tail to \(F_i\); hence \(|F_i|\le s\).
+
+The bags \(B_i=F_{i-1}\cup\{v_i\}\) form a path decomposition of the underlying undirected graph of \(H\). An edge \(v_jv_\ell\) with \(j<\ell\) is covered by \(B_\ell\), since \(v_j\in F_{\ell-1}\). A vertex \(v_j\) occurs in \(B_j\) and then in consecutive bags through the largest index of an out-neighbor of \(v_j\), so its bag set is an interval. Each bag has size at most \(s+1\), proving
+\[
+\operatorname{pw}(H)\le s\le t^2(q-1).
+\]
+Also \(|E(H)|\le s(N-1)\). Thus every nonzero witness has a support subgraph of pathwidth at most \(t^2(q-1)\). This is a structural witness bound; it does not by itself improve the XP running time of the identity test, since finding the witness still uses the path-tuple program.
+
 ## 7. Relationship to the literature and exact scope
 
 - Reed, Robertson, Seymour, Thomas, “Packing directed circuits,” Combinatorica 16 (1996), 535–554, DOI 10.1007/BF01271272: directed cycle packing/feedback-set dichotomy (Theorem (1.3)); Theorem (5.2) in §5 also gives the polynomial-time fixed-k decision algorithm for ν(D)≥k, making the first stage of Section 1 algorithmic.
