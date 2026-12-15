@@ -1,0 +1,30 @@
+name: Agent131 at-most-two minimum classification
+on:
+  push:
+    branches:
+      - ci/agent131
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/bhanja-at-most-distinct-minima
+      - name: Exact Python replay
+        run: python3 problems/bhanja-at-most-distinct-minima/sims/replay_agent131.py
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean_version: "4.36.0-rc2"
+      - name: Check finite omissions and universal arithmetic
+        shell: bash
+        run: |
+          set -o pipefail
+          lean --version
+          lean problems/bhanja-at-most-distinct-minima/sims/AtMostTwo131.lean | tee lean-report.txt
+          test "$(grep -c 'does not depend on any axioms' lean-report.txt)" = 8
+          test "$(grep -c 'depends on axioms: \[propext, Quot.sound\]' lean-report.txt)" = 3
+          ! grep -Eq 'sorryAx|Lean.ofReduceBool|Classical.choice' lean-report.txt
