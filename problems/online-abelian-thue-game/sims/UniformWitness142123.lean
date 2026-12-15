@@ -73,4 +73,15 @@ def localFailureF30 : Bool :=
 theorem F1_local_hminus1_failure : localFailureF1 = true := by decide
 theorem F30_local_hminus1_failure : localFailureF30 = true := by decide
 
+def uniformObstruction (F : Nat) : Bool :=
+  if F = 0 then true
+  else if F = 1 then localFailureF1
+  else if F = 30 then localFailureF30
+  else hasLowCut 5 F 2 word
+
+def allUniformObstructed : Bool :=
+  (List.range 31).all uniformObstruction
+
+theorem no_uniform_frozen_certificate : allUniformObstructed = true := by decide
+
 end UniformWitness142123
