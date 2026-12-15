@@ -3,6 +3,14 @@ on:
   push:
     branches:
       - ci/agent9
+    paths:
+      - 'problems/fooling-set-circulant-rank/sims/audit_dyadic7_agent9.py'
+      - 'problems/fooling-set-circulant-rank/sims/dyadic7_full45.py'
+      - 'problems/fooling-set-circulant-rank/sims/dyadic_cover_partition45.cpp'
+      - 'problems/fooling-set-circulant-rank/sims/dyadic_cover_next49.cpp'
+      - 'problems/fooling-set-circulant-rank/sims/dyadic_fastcheck45.py'
+      - 'problems/fooling-set-circulant-rank/sims/dyadic7_adjacent45.py'
+      - 'problems/fooling-set-circulant-rank/sims/dyadic_residual62.py'
 permissions:
   contents: read
 jobs:

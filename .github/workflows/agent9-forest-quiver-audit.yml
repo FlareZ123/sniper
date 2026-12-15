@@ -3,6 +3,9 @@ on:
   push:
     branches:
       - ci/agent9
+    paths:
+      - 'tests/forest-quiver-agent9/**'
+      - 'problems/forest-quiver-zeta-residues/**'
 jobs:
   forest-quiver-audit:
     runs-on: ubuntu-latest

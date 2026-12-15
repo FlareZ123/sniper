@@ -1,0 +1,24 @@
+name: Agent9 exact outer-fibre trace regression
+on:
+  push:
+    branches:
+      - ci/agent9
+    paths:
+      - 'problems/fooling-set-circulant-rank/sims/outer_fibre_agent9.py'
+      - '.github/workflows/agent9-outer-fibre-trace.yml'
+permissions:
+  contents: read
+jobs:
+  exact-traces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/fooling-set-circulant-rank/sims/outer_fibre_agent9.py
+          sparse-checkout-cone-mode: false
+      - name: Exact rational projected witnesses and support contradictions
+        run: |
+          python3 -m py_compile problems/fooling-set-circulant-rank/sims/outer_fibre_agent9.py
+          python3 problems/fooling-set-circulant-rank/sims/outer_fibre_agent9.py --self-test
