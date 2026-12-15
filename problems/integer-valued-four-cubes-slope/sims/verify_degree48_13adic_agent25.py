@@ -11,6 +11,9 @@ A0=((1,0,2),(1,1,0),(1,1,0),(1,1,1))
 B0=((1,1,1),(0,0,1),(0,0,2),(2,1,2))
 C0=((0,1,1),(0,0,0),(0,1,2),(1,0,0))
 X1=[1,2,0,1,1,1,2,1,2,2,1,1,2,1,0,2,1,2,1,1,2,1,2,0,2,2,0,1,1,1,2,1,1,0,1,0]
+EXPECTED_A=((174736621345,148088770008,12969090857),(94548911251,211318348090,1367850054),(21835680595,103819405891,44233963440),(90163497616,154337253772,57402309073))
+EXPECTED_B=((226660572376,236732654812,162557563870),(124188442512,162600960513,76924799593),(170345045217,163408288332,145586218949),(197298043736,253026885940,225348578237))
+EXPECTED_C=((3055138557,181174081165,269108500888),(46189921278,31669116393,65895398364),(6691216425,54319913779,181990404860),(190614911266,8090282586,48024027828))
 
 def padd(*ps,mod):
     n=max((len(p) for p in ps),default=0)
@@ -143,6 +146,7 @@ def main():
         else:raise AssertionError(f"no extension at digit {k}")
     rhs=lift_rhs(A,B,C,max_digit)
     assert rhs is not None and solve(J,rhs)[0] is not None
+    assert tuple(A)==EXPECTED_A and tuple(B)==EXPECTED_B and tuple(C)==EXPECTED_C
     print(f"PASS: exact coefficient equations compatible through modulus 3^{max_digit}; next digit liftable")
     print("Finite local evidence only; not an exact Z_3 lift or a global polynomial solution.")
 
