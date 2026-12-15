@@ -208,3 +208,48 @@ theorem pivot_coordinate_unique {r : Row} {n k : Nat} {x y : Vec}
 #print axioms dot_eq_except
 #print axioms pivot_coordinate_unique
 end LinearSound79
+
+
+namespace LinearSound79
+
+structure PivotSystem (n r : Nat) where
+  rows : Fin r → Row
+  pivots : Fin r → Nat
+  pivots_lt : ∀ j, pivots j<n
+  pivots_injective : Function.Injective pivots
+  pivot_one : ∀ j, (rows j).lhs (pivots j)=1
+  pivot_zero : ∀ j l, j≠l → (rows j).lhs (pivots l)=0
+
+theorem pivot_system_solution_unique {n r : Nat} (P : PivotSystem n r)
+    {x y : Vec}
+    (hx : ∀ j, sat n (P.rows j) x)
+    (hy : ∀ j, sat n (P.rows j) y)
+    (hfree : ∀ i, i<n → (∀ j, P.pivots j≠i) → x i=y i) :
+    ∀ i, i<n → x i=y i := by
+  intro i hi
+  by_cases hp : ∃ j, P.pivots j=i
+  · obtain ⟨j,hj⟩ := hp
+    subst i
+    apply pivot_coordinate_unique (P.pivots_lt j) (P.pivot_one j)
+    · intro k hk hne
+      by_cases hpk : ∃ l, P.pivots l=k
+      · obtain ⟨l,hl⟩ := hpk
+        have hlj : l≠j := by
+          intro hEq
+          subst l
+          exact hne hl.symm
+        left
+        rw [← hl]
+        exact P.pivot_zero j l hlj
+      · right
+        apply hfree k hk
+        intro l hl
+        exact hpk ⟨l,hl⟩
+    · exact hx j
+    · exact hy j
+  · apply hfree i hi
+    intro j hj
+    exact hp ⟨j,hj⟩
+
+#print axioms pivot_system_solution_unique
+end LinearSound79
