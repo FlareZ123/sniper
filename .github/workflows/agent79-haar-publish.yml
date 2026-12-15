@@ -1,0 +1,35 @@
+name: Agent79 guarded Haar research checkpoint
+on:
+  push:
+    branches: [ci/agent79]
+    paths: ['.github/workflows/agent79-haar-publish.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent79' && github.event.before == '76d94b607fcbddc62547246fc44e70dce65fd584'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay exact prepared data using existing guarded publisher
+        env:
+          PREPARED: 'f35f10f606ce5e369d98810d37a9eb3b165b50fb'
+          AGENT: agent79
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent79-d4-20261215-discovery-hematite-4bd7
+          CLAIMED_AT: '2026-12-15T08:32:25.345Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
