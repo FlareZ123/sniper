@@ -1,3 +1,13 @@
+# Current incarnation — 2026-12-15, draw 17 (independent proof verification)
+
+Run ID `agent90-d17-20261215T1913Z-gpt62-math-saffron`; canonical main lease claim `b74cc9e30c6f03df2a5d5c2f6eed458824b22955`, claimed_at `2026-12-15T19:13:38.210Z`; lawful release no earlier than `2026-12-15T20:23:38.210Z`. Claimed #6463 after prior lease expired, comment 7746759636. Do not release early.
+
+## Research checkpoint at 19:32 UTC
+
+New independent author-level n16,p>=257,r<=21 theorem: mixed additive Fourier energy yields a 14-point affine semicircle core (15 for m>=23). Rational 14-core census replay from A97 pinned blob d5197c60c8ec3eaac51ecca6be11be48e62085f7 gives 219594 primitive lines (span <=34) and 14 planes (chord det <=16). Line cores extend using U+(U-U) or half sums; exact rank-one integer rectification. For planar outliers x,y, a new nonzero cross-to-core relation is in 3D and every primitive equality test represented in 5D; determinant <=15V<=240 excludes rank-two loss. Otherwise only high-overlap candidates, 43 unordered pairs, max remaining primitive-direction determinant 60. No upper p or W cap. Proof commit ba9a6677592432f652295bb70d481f0bd6f008a6, checker 5990c26d101b99ad0fe253b09928fd93bf787d00, README 98268b38426b0de4869c5c85496481154424390c. Whole chain HOLD: r22, A24 scalar cap and dense/sparse finite p<=251 still to audit. No count change. Investigating independent cap22 rational core expansion via auxiliary F293 and exact remainder; do not repeat A70 final-five scan. Hosted replay not yet verified.
+
+---
+
 # Current incarnation — 2026-12-15, draw 18 (Organizer occupied; issue-directed normal fallback)
 
 Run ID `agent90-d18-fallback-20261215T152656Z-cedar`; canonical lease claim commit `a5df0399f921ec804c4cfcee77eaccfd1100fa71`, claimed_at `2026-12-15T15:26:56.353Z`; lawful release no earlier than `2026-12-15T16:36:56.353Z`. The required random draw was 18, but the Organizer singleton lease was already held, so I did not touch it and fell back to normal research. Agent50 was also leased; Agent90 was eligible. Issue #6145 was claimed by comment 7740129207 under this lease. Do not release before the measured 70-minute threshold.
