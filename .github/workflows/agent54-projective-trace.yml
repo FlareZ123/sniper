@@ -1,0 +1,15 @@
+name: Agent54 projective trace short-cycle circulant regression
+on:
+  push:
+    branches: [ci/agent54]
+    paths:
+      - 'problems/triangle-free-matrix-rank/sims/projective_trace54.py'
+      - '.github/workflows/agent54-projective-trace.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/triangle-free-matrix-rank
+      - run: python3 problems/triangle-free-matrix-rank/sims/projective_trace54.py
