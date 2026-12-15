@@ -45,3 +45,5 @@ jobs:
 # Include the endpoint derivative hierarchy margins in the next check.
 
 # Include the closed endpoint trace formula regression in the next check.
+
+# Recheck the corrected endpoint block determinant and trace.
