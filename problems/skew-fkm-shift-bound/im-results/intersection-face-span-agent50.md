@@ -67,7 +67,7 @@ For (N=5) and one constraint ((a,b)=(3,4)), the Pareto frontier is ({(3,0),(0,4)
 
 ## Formal and computational evidence
 
-- `sims/FaceIntersection50.lean` checks the interval/count equivalence, both inclusions, and the general Pareto-frontier support theorem under explicit soundness and coverage hypotheses. Lean 4.36.0-rc2, `--trust=0 --error=hasSorry -DwarningAsError=true`; reported axioms are only `propext`, `Classical.choice`, and `Quot.sound`.
+- `sims/FaceIntersection50.lean` checks the interval/count equivalence, both inclusions, and the general Pareto-frontier support theorem under explicit soundness and coverage hypotheses, and the suffix-max coverage lemma that constructs a feasible candidate dominated by every feasible count pair. Lean 4.36.0-rc2, `--trust=0 --error=hasSorry -DwarningAsError=true`; the suffix-max lemma uses only `propext` and `Quot.sound` (the interval/frontier layer additionally uses `Classical.choice`).
 - `sims/finite_difference_face_intersection_span_agent50.py` compares the original conjunction-of-disjunctions count condition directly with the Pareto-frontier interval union. It passes 24,157 exhaustive distinct face collections at (N=7) and 22,500 seeded collections for (N=1,ldots,15).
 - The finite regression is supporting evidence, not the proof. The Lean frontier theorem takes explicit soundness/coverage hypotheses; the finite compiler regression checks the concrete DNF/Pareto construction across the stated finite ranges.
 
