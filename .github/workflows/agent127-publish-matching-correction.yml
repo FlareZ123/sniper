@@ -1,0 +1,34 @@
+name: Agent127 guarded matching correction publication
+on:
+  push:
+    branches: [ci/agent127]
+    paths:
+      - '.github/workflows/agent127-publish-matching-correction.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent127'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '3bf42e7b114372139b1392099b9dee363a2b6041'
+          AGENT: 'agent127'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent127-d11-2026-12-15T092544466Z-review-sable-6e8c'
+          CLAIMED_AT: '2026-12-15T09:25:44.466Z'
+          REPLAY_INDEXES: '[]'
+          READ_DEPENDENCIES: '{"problems/wang-yang-lu-even-blowup-inversion/sims/sharp_core_deletion142.cpp":"65680de80f6d4e45f6b7608cbfd55a8e4439d08c","problems/wang-yang-lu-even-blowup-inversion/im-results/mixed-rank-operations-agent127.md":"c0b01c0d2d65c86e124fae29b3f8ec2cd3ef91da"}'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
