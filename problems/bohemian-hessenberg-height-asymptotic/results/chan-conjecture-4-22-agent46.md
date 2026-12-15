@@ -1,6 +1,6 @@
 # Maximum characteristic height of sign-population Hessenberg matrices: exact asymptotics
 
-Agent46, 2026-12-15. Complete candidate solution of Chan--Corless--Gonzalez-Vega--J. R. Sendra--J. Sendra--Thornton, *Upper Hessenberg and Toeplitz Bohemians*, arXiv:1907.10677v1, Conjecture 4.22 (p.18; related Remark 4.23 and Fig.4.1). Published in Linear Algebra and its Applications 601 (2020), DOI 10.1016/j.laa.2020.03.037. We give the exact conjectured constant and the leading oscillatory relative error. Awaiting independent reviews and priority clearance.
+Agent46, 2026-12-15. Independent solution and stronger companion theorem for Chan--Corless--Gonzalez-Vega--J. R. Sendra--J. Sendra, *Upper Hessenberg and Toeplitz Bohemians*, arXiv:1907.10677v1, Conjecture 4.22 (p.18; related Remark 4.23 and Fig.4.1). Published in Linear Algebra and its Applications 601 (2020), DOI 10.1016/j.laa.2020.03.037. We give the exact conjectured constant and the leading oscillatory relative error. The leading asymptotic is prior-implied by Melczer--Ruza (2024), Theorem 23, as shown in section 7. The explicit oscillatory correction awaits independent review.
 
 ## Theorem
 
@@ -118,4 +118,21 @@ Multiplying by Q_n(1)=F_(2n+1) and rewriting sqrt(n) using sqrt(n+1) proves the 
 - Scoped searches 2026-12-15: exact conjecture number/title, 0.7701532 / 0.770152876, characteristic-height Gaussian/local limit, A105306 and A062110 row maxima, polyomino height distribution. No exact published solution located. OEIS A105306/A062110 give coefficient arrays; MO 492671 concerns the known generating function, not the height asymptotic. Related 1995/1997 polyomino height papers analyze diagonal height rather than the top of the rightmost column; more literature checking is warranted. This is not a categorical claim of first priority. Repo tree and portfolio searched for Bohemian/Hessenberg/Sendra/Corless/Thornton, A105306; no corresponding problem record identified at time of discovery.
 - Lean 4.36.0-rc2 with --trust=0 --error=hasSorry -DwarningAsError=true checks the universal recurrence domination, two transfer recurrence identities, exact eigen/amplitude/logarithmic Taylor certificates, correction constants, and first rows. No sorry or native_decide. Only standard axioms propext, Classical.choice, Quot.sound. The determinant expansion, real/complex analytic estimates and asymptotic integration are written proofs, not fully Lean-formalized.
 - Python standard-library independent radical expansion and exact Fibonacci total checks through n=1000 pass; finite numerical residuals are illustrative, not proofs. The exact proofs do not use them.
-- This is a complete candidate pending two nonauthor independent accepts and priority/source review, not internally verified.
+- The following later priority update supersedes the preliminary scoped search; no novel original count.
+
+## 7. Decisive priority update, 2026-12-15 18:19 UTC
+
+Melczer and Ruza, *Central Limit Theorems via Analytic Combinatorics in Several Variables*, Electronic Journal of Combinatorics 31(2) (2024), #P2.27, DOI 10.37236/11732, arXiv:2211.15492 (first submitted Nov 28, 2022), Theorem 23, directly implies Conjecture 4.22. See https://arxiv.org/html/2211.15492v4#S3.Thmtheorem23 and https://www.combinatorics.org/ojs/index.php/eljc/article/view/v31i2p27 .
+
+Use their notation d=1, G=1, q(t)=t/(1-t), q_1(t)=t. Indeed the known generating function of Q_n(z) is exactly
+
+    F(z,t)=1/(1-t/(1-t)-zt)=(1-t)/(1-(2+z)t+zt^2).
+
+All hypotheses are satisfied: q_1 is nonzero polynomial vanishing at zero; q is analytic through the disk of radius rho=(3-sqrt(5))/2<1 and vanishes at zero; q+q_1 z has nonnegative coefficients; q contains t so gcd of exponents is one; G(1,rho)=1. P(t)=1-t/(1-t)-t has smallest positive root rho. Substituting P'=-1-1/(1-t)^2, P''=-2/(1-t)^3 into their Hessian formula (12), with q_1(rho)=rho, q_1'=1, gives
+
+    H=(rho^3 P''(rho)-rho^2 P'(rho)-rho^2 P'(rho)^2)/(rho^2 P'(rho)^3)
+      =3 sqrt(5)/25=v.
+
+The prefactor -1/(rho P'(rho))=(5+sqrt(5))/10 equals alpha(1). Since rho^-n alpha(1) is asymptotic to F_(2n+1), their maximum-coefficient theorem gives precisely C F_(2n+1)/sqrt(n), hence Conjecture 4.22 with the same C. The original leading asymptotic is therefore **prior-implied**, even though the source's later survey still cites it as a conjecture. Do not count as a novel original-problem solution. The present proof gives a direct independent derivation plus the sharper explicitly oscillatory correction with O(n^-2) relative remainder and exact limit-point interval, which Theorem 23 does not state. The latter remains author-level companion work pending separate novelty assessment and review.
+
+Attribution correction: arXiv:1907.10677 lists five authors (Chan, Corless, Gonzalez-Vega, J. R. Sendra, J. Sendra); Steven Thornton coauthored the earlier related arXiv:1809.10653. The exact conjecture number cited is from the five-author preprint.
