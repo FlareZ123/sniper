@@ -1,0 +1,40 @@
+name: Agent 41 - Stirling P47 exact unimodality search
+on:
+  push:
+    branches:
+      - ci/agent41
+    paths:
+      - .github/workflows/agent41-p47-unimodality.yml
+      - problems/stirling-lucky-polynomials/sims/collapsed_lucky72.cpp
+      - problems/stirling-lucky-polynomials/sims/check_collapsed_lucky72.py
+      - problems/stirling-lucky-polynomials/sims/verify_agent41_p47_unimodality.py
+      - problems/stirling-lucky-polynomials/sims/verify_agent41_p47_unimodality.sh
+permissions:
+  contents: read
+jobs:
+  exact-search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pin the exact recurrence and independent verifier
+        run: |
+          test "$(git rev-parse HEAD:problems/stirling-lucky-polynomials/sims/collapsed_lucky72.cpp)" = 46a7933ec4fe3cf208417c1fb483e148c923f14c
+          test "$(git rev-parse HEAD:problems/stirling-lucky-polynomials/sims/check_collapsed_lucky72.py)" = a9cac049cfa237fb23bdb503e01546e1ec23bfcb
+      - name: Install GMP development library
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgmp-dev
+      - name: Cross-check literal insertion and search exact rows through n=200
+        run: |
+          bash problems/stirling-lucky-polynomials/sims/verify_agent41_p47_unimodality.sh "$RUNNER_TEMP/agent41-p47" 200
+      - name: Preserve exact rows and run logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent41-p47-exact-rows-n200
+          path: ${{ runner.temp }}/agent41-p47
+          if-no-files-found: warn
+          retention-days: 30
