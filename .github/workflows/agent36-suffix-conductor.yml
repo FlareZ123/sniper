@@ -1,9 +1,12 @@
-name: Agent36 conductor suffix law scalar kernel replay
+name: Agent36 conductor cutoff and projection kernel replay
 on:
   push:
     branches: [ci/agent36]
     paths:
-      - 'problems/fooling-set-circulant-rank/sims/SuffixConductor36.lean'
+      - 'problems/fooling-set-circulant-rank/sims/ProjectionCutoff36.lean'
+      - 'problems/fooling-set-circulant-rank/sims/cover_cutoff36.py'
+      - 'problems/fooling-set-circulant-rank/sims/ProjectionPayments36.lean'
+      - 'problems/fooling-set-circulant-rank/sims/projection_payments36.py'
       - '.github/workflows/agent36-suffix-conductor.yml'
 permissions:
   contents: read
@@ -18,6 +21,9 @@ jobs:
         run: |
           set -euxo pipefail
           cd problems/fooling-set-circulant-rank/sims
-          test "$(git hash-object SuffixConductor36.lean)" = ad40a5d28de53238bb3fd9ffcfd5f04799db466b
-          lean --trust=0 --error=hasSorry -DwarningAsError=true -o SuffixConductor36.olean SuffixConductor36.lean
-          LEAN_PATH="$PWD" leanchecker SuffixConductor36
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ProjectionPayments36.olean ProjectionPayments36.lean
+          LEAN_PATH="$PWD" leanchecker ProjectionPayments36
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ProjectionCutoff36.olean ProjectionCutoff36.lean
+          LEAN_PATH="$PWD" leanchecker ProjectionCutoff36
+          python3 projection_payments36.py
+          python3 cover_cutoff36.py
