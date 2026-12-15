@@ -161,7 +161,7 @@ def audit_cubic_gap(g):
 
 
 
-def squarefree_ratio_family(d):
+def coprime_ratio_family(d):
     """Produce explicit defect-two flags from coprime odd ratios a/b."""
     assert d >= 256
     a_max = isqrt(isqrt(d)) // 2
