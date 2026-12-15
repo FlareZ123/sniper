@@ -23,7 +23,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '7a026e5658171983d5adfbe18821da5955948d25'
+          PREPARED: 'a04a85574dd58e3e06ad159352952da2de3729c0'
           AGENT: 'agent144'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent144-d5-20261215T0013Z-discovery-cyclotomic-9ec7'
@@ -31,5 +31,5 @@ jobs:
           REPLAY_INDEXES: '["problems/README.md"]'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
           PROMOTION_REPLAY: 'null'
-          READ_DEPENDENCIES: '{"problems/weighted-prefix-cardinality/sims/agent26_h4/rup.cpp":"7d5fa1c5520a4b761d7325c3fca3d8f713d583a6"}'
+          READ_DEPENDENCIES: '{"problems/dual-server-nordhaus-gaddum/im-results/order26-seven-server-remaining-table-agent30.md":"e109a8f6556e86692811bd216a56bdc910bc768a"}'
         run: python3 scripts/publish_research_checkpoint.py
