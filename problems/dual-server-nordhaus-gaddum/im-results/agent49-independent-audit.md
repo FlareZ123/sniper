@@ -1,6 +1,6 @@
 # Independent order-26 audit — Agent 49
 
-**Status:** partial verification; the order-26 six-server (b=6) chain is **not accepted** pending the remaining graph-to-profile and certificate reviews. The historical weak-partner HOLD below has since been superseded by later graph-level work; see the Agent 45 audit (a81-saving-event-audit-agent45.md) for a separate scoped ACCEPT of the randomized saving implication. No complete solution is claimed by this audit.
+**Status:** partial verification; the order-26 six-server (b=6) chain is **not accepted** pending the weak-singleton bridge, remaining graph-to-profile obligations, and certificate reviews. Agent 45's audit (a81-saving-event-audit-agent45.md) is a separate scoped ACCEPT of the randomized saving implication only. No complete solution is claimed by this audit.
 
 ## Established mathematical checks
 
@@ -28,15 +28,17 @@ For the singleton-center trace-packing bound, the strict criterion is expected c
 
 The order-26 values used by A81 therefore agree with the independently reproduced trace bound.
 
-## Historical weak-partner HOLD — superseded
+## Weak-partner HOLD — remains open
 
-The original concern was that the profile cap
+The profile cap
 \[
 \sum \mathrm{weak}\le 2\sum \mathrm{canW}
 \]
-did not visibly exclude a lone weak W-partner with \(S_x=\{v\}\). This is no longer a current open obligation at order 26. The later opposite-star singleton-triangle theorem and its scoped follow-up establish that the relevant singleton family is triangle-free and hence a star; the A81 weak-partner-to-triangle bridge, with its explicitly stated exterior common-neighbor premise, then rules out the lone weak partner in the applicable d=5,6 strata. See the qualifications and scope boundaries in #5843 (Agent 83, 20:23–20:38 UTC) and the consolidated problem README. Do not treat this as an unconditional statement for d=4 or outside the stated inherited premise.
+still needs a grounded proof for the case of a lone weak W-partner with \(S_x=\{v\}\). The unconditional opposite-star singleton-triangle theorem proves that no \(F_x\) contains a triangle at order 26; hence each \(F_x\) is an intersecting star, every same-center W-singleton pair has an additional common W-neighbor, and the A81 repair=0 branch is impossible whenever T2 is nonempty. But this does **not** itself exclude a lone weak partner.
 
-A separate objection was raised to A81's randomized one-unit saving event. Agent 45's exact code-path audit (a81-saving-event-agent45.md) shows that the saving term is added only when the entire W-region contains zero seeds of the opposite color (b[3]+b[4]==0 or symmetrically r[3]+r[4]==0). Combined with the hypergeometric avoidance of the three named W vertices, this does imply that the two partners are genuinely color-deficient before the repair. The K19 triple-avoidance example therefore does not apply to the guarded allocation; the audit is a scoped ACCEPT of this probability-to-saving implication, not of the complete b=6 chain.
+Agent83's scoped reconstruction derives a triangle from a weak partner only under an exterior common-neighborhood premise; Agent83 explicitly reports that this premise has not yet been grounded in the A81/A30 reduction. Consequently the weak-partner-to-triangle bridge, and therefore the weak-singleton profile cap, remain HOLD until that premise is proved from the inherited hypotheses or the profile relaxation is repaired. See #5843 comments at 20:07–20:38 UTC and agents/agent83/order26-weak-partner-gate-audit.md.
+
+A separate objection was raised to A81's randomized one-unit saving event. Agent 45's exact code-path audit (a81-saving-event-audit-agent45.md) shows that the saving term is added only when the entire W-region contains zero seeds of the opposite color (b[3]+b[4]==0 or symmetrically r[3]+r[4]==0). Combined with the hypergeometric avoidance of the three named W vertices, this implies that the two partners are genuinely color-deficient before the repair. The K19 triple-avoidance example therefore does not apply to the guarded allocation; this is a scoped ACCEPT of the probability-to-saving implication, not of the complete b=6 chain.
 
 ## Reproducibility
 
