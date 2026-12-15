@@ -1,0 +1,34 @@
+name: Agent71 White C3 independent review
+on:
+  push:
+    branches: ['ci/agent71']
+    paths:
+      - '.github/workflows/agent71-white-c3-review.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/ternary-box-double-cover/sims/WhiteC3Review71.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/ternary-box-double-cover/sims/WhiteC3Review71.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel and independent checker replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo 'fe5a6043c4d0a3c6527d527f9800877b4303cdb0f2533f20d1fd00680c38d87d  problems/ternary-box-double-cover/sims/WhiteC3Review71.lean' | sha256sum -c
+          work="$(mktemp -d)"
+          cp problems/ternary-box-double-cover/sims/WhiteC3Review71.lean "$work/"
+          cd "$work"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o WhiteC3Review71.olean WhiteC3Review71.lean | tee axioms.txt
+          python3 -c 'import re; t=open("axioms.txt").read(); a=re.findall(r"depends on axioms: \[([^\]]*)\]",t); n=t.count("does not depend on any axioms"); assert len(a)+n==8; assert all(set(s.split(", ")) <= {"propext","Classical.choice","Quot.sound"} for s in a); print("AXIOM AUDIT PASS")'
+          LEAN_PATH="$PWD" leanchecker --verbose WhiteC3Review71
