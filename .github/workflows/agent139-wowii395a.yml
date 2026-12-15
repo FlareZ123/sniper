@@ -1,0 +1,41 @@
+name: Agent139 WOWII 395a independent review
+on:
+  push:
+    branches: [ci/agent139]
+    paths:
+      - '.github/workflows/agent139-wowii395a.yml'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/Wowii395a139.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/wowii-395a-2domination-mode-matching/sims/Wowii395a139.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and independent leanchecker replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          cp problems/wowii-395a-2domination-mode-matching/sims/Wowii395a139.lean "$RUNNER_TEMP/"
+          cd "$RUNNER_TEMP"
+          export LEAN_PATH="$RUNNER_TEMP"
+          lean --error=hasSorry --trust=0 -DwarningAsError=true -o Wowii395a139.olean Wowii395a139.lean | tee Wowii395a139.log
+          ! grep -q 'sorryAx' Wowii395a139.log
+          leanchecker Wowii395a139
