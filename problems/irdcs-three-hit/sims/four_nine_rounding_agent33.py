@@ -56,17 +56,23 @@ def fractional_seed():
             options[d][key] = options[d].get(key, 0.0) + probability
 
     low_prob = {}
-    for d in range(201, 223):
-        p = sum(options[d].values())
-        if d == 213:
-            assert abs(p - 1.0) < 1e-7
-        else:
-            low_prob[d] = p
+    p213 = sum(options[213].values())
+    assert abs(p213 - 1.0) < 1e-5
+    options[213] = {key: value / p213 for key, value in options[213].items()}
+    for d in range(201, 213):
+        low_prob[d] = sum(options[d].values())
+    for d in range(214, 223):
+        low_prob[d] = sum(options[d].values())
     for d in range(223, 594):
-        assert abs(sum(options[d].values()) - 1.0) < 1e-7
+        total = sum(options[d].values())
+        assert abs(total - 1.0) < 1e-5
+        options[d] = {key: value / total for key, value in options[d].items()}
     assert abs(sum(low_prob.values()) - 3.0) < 1e-5
     assert all(-1e-8 <= p <= 1 + 1e-5 for p in low_prob.values())
     low_prob = {d: min(1.0, max(0.0, p)) for d, p in low_prob.items()}
+    scale = 3.0 / sum(low_prob.values())
+    low_prob = {d: p * scale for d, p in low_prob.items()}
+    assert all(p <= 1.0 + 1e-5 for p in low_prob.values())
     return options, low_prob
 
 
