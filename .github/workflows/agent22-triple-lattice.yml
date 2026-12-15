@@ -1,0 +1,50 @@
+name: Agent22 affine connector lattice
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - 'problems/forest-quiver-zeta-residues/sims/triple-light-lattice-agent22/**'
+      - 'problems/forest-quiver-zeta-residues/sims/ForestTripleLattice22.lean'
+      - '.github/workflows/agent22-triple-lattice.yml'
+permissions:
+  contents: read
+jobs:
+  exact-cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned exact arithmetic library
+        run: python3 -m pip install sympy==1.14.0
+      - name: Regenerate and verify all seventeen character projections
+        working-directory: problems/forest-quiver-zeta-residues/sims/triple-light-lattice-agent22
+        run: |
+          python3 ../triple-light-agent22/project_light.py > projected.txt
+          echo '7b463bf64ab8995be57d80dbfe2017ad7e04a9ea02ff3ecfc6caec1e7f4063d1  projected.txt' | sha256sum -c -
+          g++ -O3 -std=c++17 -Wall -Wextra subfield-dlog.cpp -o subfield-dlog
+          PYTHONPATH=../triple-light-agent22 python3 subfield.py 4499415031 5669871130991
+          echo '42e2947732ba5718deb78f8af0df8561d984108ee02a0c834b33c234061f0b35  char-4499415031.txt' | sha256sum -c -
+          echo 'b69a463058c0f0190bdc3837394a3839e83e3b63695a9da963d15df5f945554d  char-5669871130991.txt' | sha256sum -c -
+      - name: Exhaust mandatory-boundary mass229 threshold cover
+        working-directory: problems/forest-quiver-zeta-residues/sims/triple-light-lattice-agent22
+        run: python3 run_affine.py 13 5 2 mandatory ${{ matrix.shard }} 3
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/forest-quiver-zeta-residues/sims/ForestTripleLattice22.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check threshold and lattice-bound lemmas
+        run: |
+          lean --version
+          lean --trust=0 -DwarningAsError=true --error=hasSorry problems/forest-quiver-zeta-residues/sims/ForestTripleLattice22.lean
