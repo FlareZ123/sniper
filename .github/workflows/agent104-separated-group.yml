@@ -1,0 +1,16 @@
+name: Agent104 separated group and complete path 21
+on:
+  push:
+    branches: [ci/agent104]
+    paths:
+      - 'problems/awan-sumset-popularity/sims/separated_group104.py'
+      - '.github/workflows/agent104-separated-group.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u problems/awan-sumset-popularity/sims/separated_group104.py --type21
