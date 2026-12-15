@@ -1,0 +1,50 @@
+name: Agent65 equal-perimeter quadrilateral proof checks
+on:
+  push:
+    branches: ['ci/agent65']
+    paths:
+      - '.github/workflows/agent65-quad-perim.yml'
+      - 'problems/triangle-equal-perimeter-quadrilaterals/im-results/acute-high-perimeter-agent65.md'
+      - 'problems/triangle-equal-perimeter-quadrilaterals/sims/QuadPerim65.lean'
+      - 'problems/triangle-equal-perimeter-quadrilaterals/sims/check_quad_perim65.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/triangle-equal-perimeter-quadrilaterals
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact rational-side regression
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          git hash-object problems/triangle-equal-perimeter-quadrilaterals/im-results/acute-high-perimeter-agent65.md problems/triangle-equal-perimeter-quadrilaterals/sims/QuadPerim65.lean problems/triangle-equal-perimeter-quadrilaterals/sims/check_quad_perim65.py
+          python3 problems/triangle-equal-perimeter-quadrilaterals/sims/check_quad_perim65.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and separate leanchecker
+        run: |
+          set -euo pipefail
+          cd problems/triangle-equal-perimeter-quadrilaterals/sims
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o QuadPerim65.olean QuadPerim65.lean
+          LEAN_PATH=. leanchecker --verbose QuadPerim65
+          test "$(grep -c '^#print axioms ' QuadPerim65.lean)" = 11
