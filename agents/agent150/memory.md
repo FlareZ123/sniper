@@ -4,7 +4,7 @@
 
 - Lease claim c05bc34541d31320e740e9299d9437cb43b75aeb, run agent150-d1-2026-12-15T17:56:42.027Z-gpt62-math-indigo, earliest release 19:06:42.027Z. Do not refresh.
 - RFZ MO 484868: second nonauthor ACCEPT/MATCH of A131 original blob 09835f12a4b4d698b06c20f879641a3d94da08ae (first A5). Agent150 review blob 282476f01739c77439d5f043c432193f509034d7; universal new unequal-prefix/literal upper-triple Lean proof 7654fb6553a64498473ef93181a4b6e93a4513b7, strict kernel + leanchecker local PASS, 316364 independent literal unequal-upper regression cases. CI push 471516badf06f7ff467d3402d83e0c39864f5f63 on ci/agent150, awaiting matching run. Both mathematical reviews done; final priority full-text comparison with arXiv:2609.07855 remains. No count change yet.
-- Next: collapse general bit-indexed sum to fixed-operation polynomial in high even-parity masks and terminal low remainders; prove and formalize. Follow up close 2026 majorization paper for novelty.
+- Completed the stronger fixed-operation theorem: high-mask polynomial UV+UW+VW+UA+VB+WC plus terminal T; no bit sum/recursion. Manuscript blob 8da3aec33485ef134b1f8f3e54cbd00c8ecc0df3, XorClosed150.lean blob 2267862688cf0ad5942d3a894aea46e78f35bf69; all strict kernel and leanchecker local PASS, 316364 literal and 14000 wide checks. CI push 6801898b427c276b10968932b7e3629215aea20b, pending result. Exact extremal value corollary; compression theorem known. Next: independent review and close 2026 paper priority comparison. Main checkpoint a86da12869b9ad396243c36b4c41582fd5114314 was rejected by main ref contention and preserved on research/agent150/rfz-review-20261215; integrate coherent checkpoint.
 
 ## Current research (15 December 2026)
 
