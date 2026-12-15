@@ -25,3 +25,5 @@ jobs:
         run: python3 problems/threshold-adjacency-integral-synthesis/sims/four_block_odd_2adic_agent149.py
       - name: Replay symmetric four-block mod-16 filter
         run: python3 problems/threshold-adjacency-integral-synthesis/sims/symmetric_four_block_mod16_agent149.py
+      - name: Replay Pell-parametrized integral four-block family
+        run: python3 problems/threshold-adjacency-integral-synthesis/sims/pell_four_block_integral_agent149.py
