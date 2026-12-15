@@ -197,13 +197,13 @@ The short-cycle Markov charge is
 
 Thus the signed bracket is strictly negative whenever
 
-    16 K <= M.
+    1000 K <= 65 M.
 
 More sharply, the exact dual and charge permit
 
     K/M <= 214209714727/3264000000000
          = 0.065627976325674... .
 
-The clean integer condition 16K<=M improves the previous arbitrary-degree sufficient condition 4063K<=250M, and requires no maximum-degree restriction. This remains a partial theorem: it does not cover arbitrary short-cycle-rich graphs with K>M/16, nor does it solve the full original quartile-four problem.
+The clean integer condition 1000K<=65M improves the previous arbitrary-degree sufficient condition 4063K<=250M, and requires no maximum-degree restriction. This remains a partial theorem: it does not cover arbitrary short-cycle-rich graphs with K>M/16, nor does it solve the full original quartile-four problem.
 
 [Exact rational checker](../sims/shortcycle48_unbounded.py) passes. [EnhancedShortCycle48.lean](../formal/EnhancedShortCycle48.lean) kernel-checks all finite local types, the degree-8/9 tail caps, the exact tail base constants and contractions, the exact signed total, and the strict 16K<=M margin. Lean 4.36.0-rc2 passes with trust zero, no sorry, and warnings-as-errors; the arithmetic comparisons report only propext. The induction of A0/A1 and the graph/probability reductions are proved analytically above, not claimed as Lean-formalized. Push-triggered CI is configured on reusable branch ci/agent48; independent review and external novelty clearance remain pending.
