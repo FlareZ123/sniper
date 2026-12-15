@@ -14,7 +14,7 @@ q=4,\qquad 1000K\le68M
 \gamma_2(G)+1\le4M.
 \]
 
-The current proof note is consolidated at blob ee5c84e3bf1800a364b16f83e522a419553f7c37. The exact rational checker and Lean certificate are blobs de567914914e2c44f5cf364c18252891d603167c and 42489a8770cb6c7a367f8331ae33e0c7c27c6b00, respectively.
+The current proof note is consolidated at blob 92c5d772f98e9de6d5040c368db8faeca4f8c68a. The exact rational checker and Lean certificate are blobs de567914914e2c44f5cf364c18252891d603167c and 42489a8770cb6c7a367f8331ae33e0c7c27c6b00, respectively.
 
 ## Independent reconstruction
 
