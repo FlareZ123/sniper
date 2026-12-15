@@ -1,0 +1,30 @@
+name: Agent150 Sun coefficient partial certificate
+on:
+  push:
+    branches: [ci/agent150]
+    paths:
+      - 'problems/sun-rising-binomial-scalar-logconvexity/sims/check_coeff_low.py'
+      - 'problems/sun-rising-binomial-scalar-logconvexity/sims/SunCoeff.lean'
+      - '.github/workflows/agent150-sun-coeff.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install sympy==1.14.0
+      - run: python problems/sun-rising-binomial-scalar-logconvexity/sims/check_coeff_low.py
+      - name: Install pinned Lean
+        run: |
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict Lean quadratic certificate
+        working-directory: problems/sun-rising-binomial-scalar-logconvexity/sims
+        run: |
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o SunCoeff.olean SunCoeff.lean
+          LEAN_PATH=. leanchecker SunCoeff
