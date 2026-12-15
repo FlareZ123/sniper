@@ -191,6 +191,7 @@ def optimize(k,T,sc,D=4096):
     return P,val,nc,len(cs)
 
 def run(scorefile,outfile,k=8,D=4096):
+    k,D=int(k),int(D)
     rows={}
     for line in open(scorefile):
         a,b,c,cat,p0,p1,p2,p3,*w=map(int,line.split())
