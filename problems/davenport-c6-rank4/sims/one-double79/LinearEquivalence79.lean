@@ -154,3 +154,57 @@ theorem row_coefficient_equivalent_sat {input output : List Row} {n : Nat} {x : 
 #print axioms coefficientCombinationOf_sat
 #print axioms row_coefficient_equivalent_sat
 end LinearSound79
+
+
+namespace LinearSound79
+
+theorem dot_eq_of_support_eq (n : Nat) (a x y : Vec)
+    (h : ∀ i, i<n → (a i=0 ∨ x i=y i)) : dot n a x=dot n a y := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    have hpre : dot n a x=dot n a y := ih (fun i hi => h i (by omega))
+    have hlast := h n (by omega)
+    rw [dot,dot,hpre]
+    rcases hlast with hz|heq
+    · simp [hz]
+    · simp [heq]
+
+theorem dot_eq_except (n k : Nat) (a x y : Vec)
+    (hk : k<n) (ha : a k=1)
+    (h : ∀ i, i<n → i≠k → (a i=0 ∨ x i=y i))
+    (hd : dot n a x=dot n a y) : x k=y k := by
+  induction n with
+  | zero => omega
+  | succ n ih =>
+    by_cases hkn : k=n
+    · subst k
+      have hpre : dot n a x=dot n a y :=
+        dot_eq_of_support_eq n a x y (fun i hi => h i (by omega) (by omega))
+      have hsum : dot n a x + a n*x n = dot n a y + a n*y n := by
+        simpa [dot] using hd
+      rw [hpre,ha] at hsum
+      exact add_left_cancel hsum
+    · have hlast := h n (by omega) (by omega)
+      have htail : a n*x n = a n*y n := by
+        rcases hlast with hz|heq
+        · simp [hz]
+        · simp [heq]
+      have hpre : dot n a x=dot n a y := by
+        have hsum : dot n a x + a n*x n = dot n a y + a n*y n := by
+          simpa [dot] using hd
+        rw [htail] at hsum
+        exact add_right_cancel hsum
+      exact ih (by omega) ha (fun i hi hne => h i (by omega) hne) hpre
+
+theorem pivot_coordinate_unique {r : Row} {n k : Nat} {x y : Vec}
+    (hk : k<n) (ha : r.lhs k=1)
+    (h : ∀ i, i<n → i≠k → (r.lhs i=0 ∨ x i=y i))
+    (hx : sat n r x) (hy : sat n r y) : x k=y k := by
+  apply dot_eq_except n k r.lhs x y hk ha h
+  exact hx.trans hy.symm
+
+#print axioms dot_eq_of_support_eq
+#print axioms dot_eq_except
+#print axioms pivot_coordinate_unique
+end LinearSound79
