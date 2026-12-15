@@ -33,6 +33,16 @@ S = (U - remove) | add
 assert len(T) == len(U) == len(S) == K
 assert not (T & S)
 
+# Reproduce a five-flip path from U to S, staying in the fan-bound-176
+# subgraph and remaining disjoint from T at every intermediate state.
+path = [
+    ((1, 9, 14), (2, 10, 15)),
+    ((2, 8, 15), (3, 9, 16)),
+    ((3, 5, 16), (4, 6, 17)),
+    ((4, 9, 15), (3, 8, 14)),
+    ((6, 8, 10), (7, 9, 11)),
+]
+
 
 def separated(face):
     a, b, c = face
@@ -52,6 +62,19 @@ assert all(
     for i, x in enumerate(sorted(S))
     for y in sorted(S)[i + 1:]
 )
+current = set(U)
+for added, removed in path:
+    blockers = [face for face in current if intertwines(added, face)]
+    assert blockers == [removed]
+    current.remove(removed)
+    current.add(added)
+    assert len(current) == K and not (T & current)
+    assert all(
+        not intertwines(x, y)
+        for i, x in enumerate(sorted(current))
+        for y in sorted(current)[i + 1:]
+    )
+assert current == S
 incidence = [
     sum(v in f for f in T) + sum(v in f for f in S)
     for v in range(N)
