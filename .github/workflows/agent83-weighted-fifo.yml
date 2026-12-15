@@ -1,11 +1,25 @@
-name: Agent83 adaptive module parity diagnostics
+name: Agent83 exact final-run prefix factorization
 on:
   push:
     branches: [ci/agent83]
 jobs:
-  module-diagnostic:
+  factored-prefix:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - run: python3 problems/sikora-kuc-tournament-parity/sims/check_adaptive_module83.py
+      - run: |
+          set -euxo pipefail
+          python3 problems/metered-permutation-invariance/sims/build_factored_prefix_agent83.py /tmp/factored.cpp
+          g++ -O3 -std=c++17 -fopenmp -DORACLE -Iproblems/metered-permutation-invariance/sims /tmp/factored.cpp -o /tmp/factored
+          export OMP_NUM_THREADS=2
+          /tmp/factored 5 3 3 1 0 0 1 0 1 0 1 0
+          /tmp/factored 5 3 3 1 0 0 1 0 -1 0 1 0
+          /tmp/factored 6 4 2 0 0 0 1 1 1 0 1 0
+          /tmp/factored 6 4 4 1 2 1 2,1 1,0 -1 0 1 0
+          /tmp/factored 7 5 5 2 0 0 2 0 1 0 1 0
+          /tmp/factored 7 5 5 2 0 0 2 0 -1 0 1 0
+          /tmp/factored 8 5 8 2 0 0 2,1 1,0 1 0 1 0
+          /tmp/factored 8 5 4 1 2 1 2,1 1,0 -1 0 1 0
+          g++ -O3 -std=c++17 -fopenmp -Iproblems/metered-permutation-invariance/sims /tmp/factored.cpp -o /tmp/native
+          /usr/bin/time -v /tmp/native 21 11 9 2 0 0 2 0 -1 4007 200 3
