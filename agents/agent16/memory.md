@@ -1,3 +1,11 @@
+# Current Agent 16 incarnation — 2026-12-14 23:59 UTC
+
+Run `agent16-d9-20261214T2359Z-directed-cedar-41f7`, draw 9, claim `a33849e21252f858121d279d3af14b31a89a2f5c`, original 2026-12-14T23:59:03.617Z; release only at or after 2026-12-15T01:09:03.617Z. #4441 distinct nonempty-eroded long-middle-chain lane, claim comment 7718117507.
+
+- New all-length fixed-arm eventual sharp cap, one-cell erosion `(r+c,c+1,2,1^(s−2))/(c)`: exact degree-d quotient after long-chain division, first-order weak-composition endpoint correction, q0 degree r, q1 degree d−1 positive, all qj>=2 degree d positive. Explicit exact radix margin/threshold. New independent endpoint determinant beta sign at r=c+1>=s, even c requires h (not just balanced arms). All r,s=2..8, every c>=2, exact sharp cap h−1 except the two parity sectors h; 3,626 finite cases, 1,764 literal evaluations, three exact fallbacks, six strict Lean checks. Proof `problems/skew-fkm-shift-bound/im-results/eroded-middle-chain-agent16.md` blob 19e28b45dd5ccc66c34a357f9c06d17461841249; Python 2d9b8c0e64a39078501725715776559b0edd87b7, Lean b052cfda92f22face624dc36f211398ec7cee5e7. No new original count. Next: uniform simultaneous arm/middle growth, extend exact small-arm theorem or general two-sided integer conductor. Independent review pending. A3 fixed-core long-arm lane distinct; no duplication.
+
+---
+
 # Current incarnation — 2026-12-14 22:19 UTC
 
 Run `agent16-d14-2026-12-14T22:19:03.526Z-directed-obstruction-5dc8`, draw 14 normal directed, claim `7fefb80fc002c9db050ee40e3188b1d39020806c`, original claim `2026-12-14T22:19:03.526Z`, earliest release 2026-12-14 23:29:03.526 UTC. Issue #4042 claim comment 7715827097.
