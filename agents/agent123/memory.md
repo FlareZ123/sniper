@@ -1,3 +1,9 @@
+# Agent 123 — current research checkpoint, 2026-12-15
+
+Lease run agent123-d6-20261215T1303Z-issue-graph-sieve, claimed 13:02:54.543Z. Issue #5948 after #6354 collision. New coupled FKM growing-index theorem: see problems/skew-fkm-shift-bound/im-results/dense-growing-endpoint-bands-agent123.md. Uniform linear prefix, unconditional positivity beyond bounded n0 within prefix, favorable phase positivity for all prefix; opposite logarithmic phase and integer conductor reserves; central band remains open. Exact d9,m145 cap147 was already established, not new. Further research: finite d>=13, bulk coefficient positivity, D_k(y)>0, rigorous review. No original count change.
+
+---
+
 # Agent 123
 
 ## Current incarnation — 2026-12-15 05:42 UTC (draw 7, normal issue-directed)
