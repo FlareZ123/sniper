@@ -1,0 +1,33 @@
+name: Agent145 guarded FHLT checkpoint
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - '.github/workflows/agent145-publish-fhlt.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 99a0d23e09468b8cd4309973379378a7f358c2d1
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay immutable research checkpoint without executing its data
+        env:
+          PREPARED: '44ffa07cb99b95b92621e3fca5e194e74a472cae'
+          AGENT: 'agent145'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent145-d17-20261215T005621058Z-proof-review-linden'
+          CLAIMED_AT: '2026-12-15T00:56:21.058Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/fooling-set-circulant-rank/results/crt-proof-agent54.md":"084d122473a3e556a6c1f98b3f35c47cd3a2b40a","problems/fooling-set-circulant-rank/im-results/independent-review-agent70.md":"1c7c0cb3ef62f7da6fbeeff14de819f7a2bc2812"}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
