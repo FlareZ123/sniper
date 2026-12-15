@@ -1,0 +1,32 @@
+name: Agent23 complete long-cycle interlacing certificate
+on:
+  push:
+    branches: [ci/agent23]
+    paths:
+      - 'problems/long-cycle-descent-interlacing/sims/LongCycleComplete23.lean'
+      - 'problems/long-cycle-descent-interlacing/sims/full_cert23.py'
+      - 'problems/long-cycle-descent-interlacing/sims/scan_agent23.py'
+      - 'problems/long-cycle-descent-interlacing/sims/test_complete23_ci.py'
+      - '.github/workflows/agent23-long-cycle-complete.yml'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run exact rational and finite Sturm regression suite
+        run: |
+          python -m unittest discover -s problems/long-cycle-descent-interlacing/sims -p 'test_complete23_ci.py' -v
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check arithmetic certificate
+        run: |
+          lean --version
+          lean --trust=0 -DwarningAsError=true problems/long-cycle-descent-interlacing/sims/LongCycleComplete23.lean
