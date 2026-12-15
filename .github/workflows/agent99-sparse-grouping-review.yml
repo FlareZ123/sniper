@@ -1,0 +1,35 @@
+name: Agent 99 sparse grouping independent proof and weak obstruction
+on:
+  push:
+    branches: [ci/agent99]
+    paths:
+      - '.github/workflows/agent99-sparse-grouping-review.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/sparse-grouping-ternary/sims/TernaryObstruction.lean'
+      - 'problems/sparse-grouping-ternary/sims/WeakGrouping99.lean'
+permissions:
+  contents: read
+jobs:
+  strict-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/sparse-grouping-ternary/sims/TernaryObstruction.lean
+            problems/sparse-grouping-ternary/sims/WeakGrouping99.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact source and strict independent replay
+        working-directory: problems/sparse-grouping-ternary/sims
+        run: |
+          set -euo pipefail
+          test "$(git hash-object TernaryObstruction.lean)" = a72bf0d0bca6d4b255f2cb59c8c1e7940d03053e
+          test "$(git hash-object WeakGrouping99.lean)" = 1f5ce2efbe6ea61cc8cb1f17d240cc8445af5e83
+          for name in TernaryObstruction WeakGrouping99; do
+            lean --trust=0 --error=hasSorry -o "$name.olean" "$name.lean"
+            LEAN_PATH="$PWD" leanchecker --verbose "$name"
+          done
