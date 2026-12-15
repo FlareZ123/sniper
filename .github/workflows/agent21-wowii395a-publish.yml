@@ -1,0 +1,33 @@
+name: Agent21 guarded 395a candidate publication
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - '.github/workflows/agent21-wowii395a-publish.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: f64dc7402db04854254075165095ae01f2a54a3e
+          AGENT: agent21
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent21-d1-2026-12-15T120257267Z-independent-azimuth
+          CLAIMED_AT: '2026-12-15T12:02:57.267Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/wowii-395a-2domination-mode-matching/im-results/counterexample-agent21.md":"2c69c5752ee2a13fa52daf2effabb0b4cef4d1e8"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py

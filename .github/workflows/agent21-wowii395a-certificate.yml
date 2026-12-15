@@ -1,0 +1,27 @@
+name: Agent21 exact WOWII 395a counterexample
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - 'problems/wowii-395a-2domination-mode-matching/sims/Counterexample395a.lean'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/counterexample_agent21.py'
+      - '.github/workflows/agent21-wowii395a-certificate.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install networkx==3.6.1
+      - run: python -u problems/wowii-395a-2domination-mode-matching/sims/counterexample_agent21.py
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel check finite certificate
+        run: lean problems/wowii-395a-2domination-mode-matching/sims/Counterexample395a.lean
