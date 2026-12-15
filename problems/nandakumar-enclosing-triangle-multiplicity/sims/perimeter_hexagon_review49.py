@@ -1,0 +1,128 @@
+"""Exact symbolic regression tests for the perimeter-hexagon upper-bound algebra.
+
+Pinned mathematical inputs (Git blob SHA-1):
+- perimeter-cyclic-block-agent94.md: 97ad93dc252440ea41a44a6bada5b3d936c74d92
+- positive-component-peaks-agent4.md: 9eeabcb74fc9b032ed91aeae12d79fc31fe1ffee
+- perimeter-peak-contact-barrier-agent4.md: ef872271acfc31a3607685b4364202b052e6bd4c
+- perimeter-hexagon-eight-bound-agent4.md: 78839fdfc8de09f61c138e318cc1086e1438f076
+- perimeter-hexagon-peak-interlacing-agent94.md: 7e34dd0b68276508eb5b7341f0ce1698566d7589
+- perimeter-hexagon-disjoint-peak-exclusion-agent6.md: af354b9d258ad3a9973ab955d01a544fcd50555b
+- perimeter-hexagon-seven-bound-agent6.md: fecfa4428461c1b39a382bb3b42e2381f4221223
+"""
+from fractions import Fraction
+from hashlib import sha1
+from pathlib import Path
+import random
+import sympy as s
+
+ROOT = Path(__file__).resolve().parents[3]
+PINNED = {
+    "problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-cyclic-block-agent94.md": "97ad93dc252440ea41a44a6bada5b3d936c74d92",
+    "problems/nandakumar-enclosing-triangle-multiplicity/im-results/positive-component-peaks-agent4.md": "9eeabcb74fc9b032ed91aeae12d79fc31fe1ffee",
+    "problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-peak-contact-barrier-agent4.md": "ef872271acfc31a3607685b4364202b052e6bd4c",
+    "problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-eight-bound-agent4.md": "78839fdfc8de09f61c138e318cc1086e1438f076",
+    "problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-peak-interlacing-agent94.md": "7e34dd0b68276508eb5b7341f0ce1698566d7589",
+    "problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-disjoint-peak-exclusion-agent6.md": "af354b9d258ad3a9973ab955d01a544fcd50555b",
+    "problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-seven-bound-agent6.md": "fecfa4428461c1b39a382bb3b42e2381f4221223",
+}
+
+def git_blob_sha(data: bytes) -> str:
+    return sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+
+def exact(a, b):
+    assert s.cancel(a - b) == 0, (s.factor(a-b), s.factor(a), s.factor(b))
+
+def source_pins():
+    for path, expected in PINNED.items():
+        data = (ROOT / path).read_bytes()
+        actual = git_blob_sha(data)
+        assert actual == expected, (path, expected, actual)
+
+def scalar_identities():
+    p, U, v, V = s.symbols("p U v V")
+    q = (1-U*p)/(U+p)
+    T = U**2
+    k = 2*T/(1+T)
+    h = 2*U*p**2/(1+p**2)
+    ell = U*p*(1-p**2)/(1+p**2)-p*q
+    N0 = (
+        U*(T-3)*(T+1)
+        + p*(3*T**2+2*T-1)
+        + U*p**2*(2*T**2-4*T-2)
+        + 4*T**2*p**3
+    )
+
+    # The exact rational-function identity in Agent 6's one-peak projection lemma.
+    exact(2*ell*k*p-h*(1-k**2*p**2),
+          2*U*p**2*N0/((U+p)*(1+U**2)**2*(1+p**2)))
+
+    # The strict lower-bound reduction of N0 uses exactly the high-base margin.
+    reduced = p*(3*T**2+2*T-1) + U*p**2*(T**2-6*T-3) + 4*T**2*p**3
+    exact(N0-reduced, U*(T+1)*(T-3+(T+1)*p**2))
+    exact((T**2-6*T-3)+(6*T+3), T**2)
+    exact(3*T**2+2*T-1-(6*T+3), 3*T**2-4*T-4)
+
+    # Monotonicity and endpoint estimate for the second half of the projection lemma.
+    f = p*(1+p**2)/(1+k**2*p**2)
+    exact(s.diff(f,p), (1+(3-k**2)*p**2+k**2*p**4)/(1+k**2*p**2)**2)
+    exact((k**3*p*(1+p**2)/(U*(1+k**2*p**2))).subs(p,1/U),
+          8*T/(T**2+6*T+1))
+    exact(T**2+6*T+1-8*T, (T-1)**2)
+
+    # Fixed-base smooth height inequality used in the seven-bound argument.
+    H = 2*v*U**2/(1+U**2)
+    J = 2*U*v**2/(1+v**2)
+    exact(H**2/J, 2*U**3*(1+v**2)/(1+U**2)**2)
+    exact((1+U**2)**3-8*U**3,
+          (U-1)**2*((1+U**2)**2+2*U*(1+U**2)+4*U**2))
+
+    # Extouch-angle formula in the peak-contact barrier.
+    x, y, z, u = s.symbols("x y z u", positive=True)
+    X = (y-z)/(1-x)
+    height = 2*u*x/(1-x)
+    cot_phi = (X**2+height**2-u**4)/(2*u**2*height)
+    exact(s.factor(cot_phi.subs(z, 1-x-y)),
+          ((1-u**4)*(1-x)-4*u**2*x)/(4*u**3*x))
+
+    # The peak threshold polynomial becomes the sharp kite polynomial under
+    # s=(1-V)/(1+V), with no omitted denominator or sign.
+    ss = (1-V)/(1+V)
+    exact(s.factor(s.together(2*ss**3+2*ss**2-2*ss-1)),
+          (V**3+3*V**2-13*V+1)/(V+1)**3)
+
+    # Diameter barrier: t^2-t-1 >= 0 implies t^2-1 >= t.
+    t, xx = s.symbols("t xx", positive=True)
+    exact((t**2-1)**2-t**2, (t**2-t-1)*(t**2+t-1))
+    # Exact positive difference in the final cotangent comparison.
+    exact((1-xx)-(1-2*xx)**2, xx*(3-4*xx))
+
+def rational_domain_regression():
+    # Finite exact-rational checks of the strict inequalities on their stated
+    # domain. This is regression evidence, not a proof of the universal claim.
+    rng = random.Random(4905644)
+    checked = 0
+    for _ in range(5000):
+        U = Fraction(rng.randint(17, 100), rng.randint(5, 20))
+        if U*U <= Fraction(5, 2):
+            continue
+        p = Fraction(rng.randint(1, 100), rng.randint(150, 500))
+        T = U*U
+        if U*p >= 1 or (1+T)*(1+p*p) <= 4:
+            continue
+        k = 2*T/(1+T)
+        N0 = (U*(T-3)*(T+1)
+              + p*(3*T*T+2*T-1)
+              + U*p*p*(2*T*T-4*T-2)
+              + 4*T*T*p*p*p)
+        assert N0 > 0
+        ratio = k**3*p*(1+p*p)/(U*(1+k*k*p*p))
+        assert ratio < 1
+        checked += 1
+    assert checked >= 100, checked
+    print(f"PASS: {checked} exact-rational domain samples")
+
+if __name__ == "__main__":
+    source_pins()
+    scalar_identities()
+    rational_domain_regression()
+    print("PASS: pinned perimeter-hexagon symbolic identities")
