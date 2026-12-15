@@ -73,3 +73,13 @@ for d in range(1,6):
         assert Q(high,2**d)<=bound
         high_checks+=1
 print("HIGH IDEAL LEVEL direct Kunz checks PASS",high_checks)
+
+# Negative-order depth cutoff: delta=19/120, alpha_min=-11/100.
+delta=Q(19,120)
+lamlo=Q(15315,10000)
+assert Q(120)**120/(19**19*101**101)<Q(31,20)**120
+assert 2**11*(lamlo*lamlo/(1+lamlo))**100<1
+assert (Q(31,20)/lamlo)**12000<2**209
+assert lamlo>Q(3,2)
+assert (1-delta)/delta>2
+print("NEGATIVE ORDER -11/100 exact entropy and pressure margin PASS")
