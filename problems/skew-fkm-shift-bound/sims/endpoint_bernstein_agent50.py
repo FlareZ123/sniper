@@ -1,4 +1,4 @@
-"""Exact endpoint-Mobius coefficient and derivative-cone checks.
+"""Exact endpoint-Mobius coefficient, ratio, and derivative-cone checks.
 Requires sympy==1.14.0. All decisive comparisons are rational.
 """
 from fractions import Fraction as Q
