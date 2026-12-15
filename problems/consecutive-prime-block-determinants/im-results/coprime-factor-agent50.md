@@ -56,7 +56,7 @@ This converts the unresolved opposite-sign case into a constrained coprime facto
 
 ## Formal and computational evidence
 
-- sims/PrimeMutualCoprime50.lean formalizes the factorization for both signs t=+/-1, the common-divisor lemma for A and B, and the modulus-coprimality residue lemma.
+- sims/PrimeMutualCoprime50.lean kernel-checks the two abstract divisor lemmas: AB=1+Mx and B-A=M force gcd(A,B)=1, and any common divisor of rh+t and (rh+2t)h is a unit. The displayed factorization and closed form are verified by the exact arithmetic regression, not asserted as Lean theorems.
 - sims/check_prime_mutual_coprime50.py checks the exact factorization, quadratic closed form, lower bound, positivity, pairwise coprimality and modular residues on a deterministic grid of parameters. This is a regression of the algebra, not evidence that all prime configurations are excluded.
 - The previous exact parameterization and Pell regression remains separate. No original-problem count or status promotion follows.
 
