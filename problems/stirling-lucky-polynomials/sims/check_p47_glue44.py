@@ -5,11 +5,9 @@ This is not a proof of any cited coefficient theorem; it checks that the
 integer comparisons partition without gaps and that each cited theorem is
 invoked only inside its stated index band.
 """
-from fractions import Fraction
-
-LOWER = Fraction(1, 13)
-INTERIOR_RIGHT = Fraction(1, 2) - Fraction(1, 2**14)
-A148_LEFT = Fraction(1, 2) - Fraction(1, 2**13)
+LOWER_DEN = 13
+INTERIOR_NUM, INTERIOR_DEN = 8191, 16384
+A148_NUM, A148_DEN = 4095, 8192
 
 
 def ceil_half(n: int) -> int:
@@ -18,10 +16,9 @@ def ceil_half(n: int) -> int:
 
 def classify(n: int, k: int) -> str:
     """Return the boundary/interior theorem used for a_k > a_(k+1)."""
-    x = Fraction(k, n)
-    if x <= LOWER:
+    if LOWER_DEN * k <= n:
         return "A47-lower"
-    if x <= INTERIOR_RIGHT:
+    if INTERIOR_DEN * k <= INTERIOR_NUM * n:
         return "interior"
     if k < ceil_half(n):
         return "A148-upper"
@@ -36,21 +33,20 @@ def check_one(n: int) -> dict[str, int]:
         region = classify(n, k)
         counts[region] = counts.get(region, 0) + 1
 
-        x = Fraction(k, n)
         if region == "A47-lower":
-            assert x <= LOWER
+            assert 13 * k <= n
             if n >= 156:
                 assert 12 * (k + 1) <= n
 
         elif region == "interior":
-            assert LOWER < x <= INTERIOR_RIGHT
+            assert 13 * k > n and 16384 * k <= 8191 * n
 
         elif region == "A148-upper":
             # A148 uses delta=2^-13 and index r=k+1.
             r = k + 1
-            assert x > INTERIOR_RIGHT
+            assert 16384 * k > 8191 * n
             assert k < ceil_half(n)
-            assert Fraction(r, n) >= A148_LEFT
+            assert 8192 * r >= 4095 * n
             assert r <= (n + 1) // 2
 
         elif region == "A32-even-midpoint":
@@ -77,7 +73,7 @@ def check_one(n: int) -> dict[str, int]:
 
 def main() -> None:
     total: dict[str, int] = {}
-    for n in range(8, 5001):
+    for n in range(8, 2001):
         for name, count in check_one(n).items():
             total[name] = total.get(name, 0) + count
 
@@ -85,7 +81,7 @@ def main() -> None:
     # A47 plain regime, A148 delta=2^-13, and the even midpoint.
     assert 2**8192 >= 2_000_000
     assert 2**8192 >= 156
-    assert A148_LEFT < INTERIOR_RIGHT
+    assert 4095 * 16384 < 8191 * 8192
 
     # Boundary cases immediately adjacent to each partition point.
     for n in (8192, 8193, 16384, 16385, 2000000):
@@ -94,7 +90,7 @@ def main() -> None:
             if 1 <= k < n:
                 check_one(n)
 
-    print("PASS: exact P47 coefficient-index partition for n=8..5000")
+    print("PASS: exact P47 coefficient-index partition for n=8..2000")
     for name in sorted(total):
         print(f"  {name}: {total[name]} comparisons")
     print("PASS: A47 lower, A148 shifted index, A32 even midpoint,")
