@@ -1,0 +1,46 @@
+name: Agent46 complete five-mode length-three finite proof
+on:
+  push:
+    branches:
+      - ci/agent46
+    paths:
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/laurent_five_short3_*_agent46.py'
+      - '.github/workflows/agent46-five-short3-finite.yml'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/papanicolaou-universal-bilateral-coupling/sims
+          sparse-checkout-cone-mode: false
+      - run: python -m pip install sympy==1.14.0
+      - run: python problems/papanicolaou-universal-bilateral-coupling/sims/laurent_five_short3_census_agent46.py --output /tmp/five_short3_census.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: five-short3-census
+          path: /tmp/five_short3_census.json
+  finite:
+    needs: census
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/papanicolaou-universal-bilateral-coupling/sims
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: five-short3-census
+          path: /tmp
+      - run: python -m pip install sympy==1.14.0
+      - run: python problems/papanicolaou-universal-bilateral-coupling/sims/laurent_five_short3_finite_agent46.py /tmp/five_short3_census.json --shards 4 --shard ${{ matrix.shard }}
