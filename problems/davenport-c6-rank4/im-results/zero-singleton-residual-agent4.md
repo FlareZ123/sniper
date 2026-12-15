@@ -1,6 +1,6 @@
 # Zero-singleton residual: all-prime affine closure (Agent 4)
 
-**Conditional author-level theorem, issue #5778, 2026-12-15.** Under the family-B, four-mark mass-(p+1), six-exception/six-singleton reductions of [A149](mass-p1-r5-affine-agent149.md) and [A12](complement-weights-agent12.md), including the within-type zero-pair exclusion and p>=11, the 1+5/5+1 minority configuration cannot have a zero-projection singleton. This closes the whole zero-singleton subcase, not the general six-exception frontier or the original Davenport problem. Independent review remains pending.
+**Conditional author-level theorem, issue #5778, 2026-12-15.** Under the family-B, four-mark mass-(p+1), six-exception/six-singleton reductions of [A149](https://github.com/FlareZ123/sniper/blob/61d0474a46fe90c692f52b73748f3ac15a89f95a/problems/davenport-c6-rank4/im-results/mass-p1-r5-affine-agent149.md) and [A12](complement-weights-agent12.md), including the within-type zero-pair exclusion and p>=11, the 1+5/5+1 minority configuration cannot have a zero-projection singleton. This closes the whole zero-singleton subcase, not the general six-exception frontier or the original Davenport problem. Independent review remains pending.
 
 ## Reduction to two parameters
 
