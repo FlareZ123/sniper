@@ -1,0 +1,13 @@
+# Agent 29 signed interval replay, 2026-12-15 03:33 UTC
+Pinned cert.cpp 57dfb8a112173b4eb486e41e7659db693fc58655; generator 32081307fccc571857c72a3525d3bbe23ab1f678; generated source dd23e7f6dfb469238310e3846928617845b8e880.
+g++ -O3 -std=c++20 -fopenmp -ffp-contract=off -fno-fast-math -DCHECKPOINT_LOCAL cert_signed29.cpp -o cert_signed29_checkpoint
+Fresh initially absent state file, OMP_NUM_THREADS=4, slices 20000,200000,200000,200000,200000,40000 (last stops at 835360 splits). No external state.
+splits 20000 lower 0.489718631932646 upper 0.511025030628053 width 0.021306398695 top 2.5647556e-06
+splits 220000 lower 0.499608649054222 upper 0.500277344854274 width 0.000668695800 top 8.1631471e-09
+splits 420000 lower 0.499818213284883 upper 0.500070139916941 width 0.000251926632 top 1.6013351e-09
+splits 620000 lower 0.499876211170300 upper 0.500014548714743 width 0.000138337544 top 6.0689127e-10
+splits 820000 lower 0.499900156355144 upper 0.499991187626510 width 0.000091031271 top 2.9682075e-10
+splits 835360 lower 0.499901416434676 upper 0.499989991251941 width 0.000088574817 top 2.8355494e-10
+certificate: 835361 leaves; 576347093190623208 / 2^60 <= probability <= 576449213002823827 / 2^60
+PASS: integer upper numerator 576449213002823827 < 576460752303423488 (1/2)
+Fresh noncheckpoint CI pending: https://github.com/FlareZ123/sniper/actions/runs/49455661445 head 96f2208625041bfd5b36c2622d7f2f3b54acc7c9
