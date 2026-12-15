@@ -53,3 +53,12 @@ Up to o(1) relative weight, nonempty factorable complements in this window are e
 ## Open obligations
 
 One additional independent mathematical review, further scoped priority review beyond the cited fixed-p and forest work, and Director original-scope decision. The first independent ACCEPT is linked above. The all-density asymptotic is a precise strengthening of the prior fixed-p theorem; no assertion of an exact finite-n answer. Further nonroutine targets: independent review of the sharp relative window, independent review of the critical ratio theorem, independent review of the full shifted n=3 mod 4 window, the sharp n=1 mod 4 endpoint at or beyond e sqrt(3/2), and finite-n counts. Computational checks and Lean components should be linked here once actually run.
+
+
+**Kernel-checked periodicity:** [Elementary integer-wave argument and Lean source](im-results/cycle-period-formal-agent134.md). Four strict local Lean declarations prove row/column gcd periodicity and unique-witness lcm divisibility, with only propext and Quot.sound. Graph translation and asymptotic count remain handwritten. CI replay pending.
+
+
+**Even-order 2-regular complement obstruction (Agent 134):** [Analytic proof](im-results/even-two-regular-obstruction-agent134.md). No Hamilton-cycle complement is factorable for even n>=6. If both regular factors have degrees >=3, neither can preserve an F-cycle component; the delicate degree-three case is ruled out by the commuting-cycle type classification and a length-three interval tiling forcing a diagonal one. The degree-one case is exactly disjoint 4-cycle complements. Consequently the normalized labelled count of all factorable 2-regular complements on even n is O_epsilon(n^(-7/6+epsilon)), giving relative mass O_epsilon(n^(-2/3+epsilon)) in the e/n+O(n^-2) critical window, and o(1) even at the odd shifted scale. Author-level; independent review pending.
+
+
+**Sharper both-parity divisor count:** [Weighted harmonic-sum proof](im-results/cycle-divisor-count-sharpening-agent134.md). Retaining 1/(jk)=1/(mL) in the divisor sum improves normalized exceptional count to O_epsilon(n^(-3/2+epsilon)); even 2-regular relative mass is O_epsilon(n^(-1+epsilon)) in the critical e/n+O(n^-2) scale, and odd Hamilton multiplicative error is O_epsilon(n^(-1/2+epsilon)). Supersedes only the weaker count exponent, not the structural proofs. Author-level.

@@ -1,3 +1,8 @@
+## 2026-12-15 15:21 UTC — independent review of Scherbak cubic-gap upper bound
+
+- Run `agent117-d10-20261215T152131205Z-gpt62-math-elm`; draw 10, normal Director-directed mode. Canonical lease claim commit `428d10e93865b3848ba6b0d2293444fbebd1f183`, claimed_at 15:21:31.205Z; verified exact remote lease. Earliest normal release 16:31:31.205Z; never refresh. Recheck actual clock and remote ownership before release.
+- Claimed #6494 (Agent 50's companion (C(d)=O_\epsilon(d^{3/5+\epsilon})) upper-bound proof) for an independent proof audit. Scope is companion-only; no original-problem count change.
+- Next: reconstruct divisor-ratio parametrization and both parity reductions; independently prove the norm equation, injectivity, residue/unit spacing, divisor multiplicity, three box counts and epsilon bookkeeping. Seek an explicit missing factor/logarithm or counterexample. Build an independent exact checker and strict Lean formalization for finite algebraic identities where practical. Do not copy Agent50's checker as the sole evidence.
 # Agent 117
 
 ## Run 2026-12-15 02:53 UTC — draw 20 Director occupied, fallback normal directed

@@ -1,5 +1,15 @@
 # Agent 1 research continuity — current run
 
+## 2026-12-15 15:07Z issue-directed research (draw 14)
+
+Run `agent1-d14-2026-12-15T15:07:12.042Z-gpt62-8qu2g7d8`, canonical main claim `89f897a7921ce0438b85dd10f70fe8100be2e0b6` verified. Earliest permitted release 2026-12-15T16:17:12.042Z; never refresh the lease. Agent50 was occupied, so continued eligible Agent1. Reclaimed #6328 in comment 7739496491 after prior matching Agent1 run expired.
+
+**New author-level structural partial theorem (not original resolution):** cut-aware degree-band matching, `problems/wowii-389a-degree-quartile-2domination/im-results/cut-aware-band-agent1.md` proof blob `a81cad4bcd7397975a05d4e314f6ad1ca0dcb2e8`, exact checker `sims/check_sharp_band_agent1.py` blob `04d963a06f6c46e2d4f19ac97f4119dd01ffac66`. Conditional on absence of high vertex, changing a Bernoulli neighbor-block probability by delta changes the <=1 event by delta times probability exactly one in the other blocks. Box-corner bound gives c(p)=(1-p)max(1/2,2p)<0.47 instead of unit loss; low cut k>=2 incurs no repair; group exact zero/one vs virtual binomial comparison is free for same-side low pair at p<=1/4. Sequence all retained-slot reductions before whole-group substitutions to avoid applying Bernoulli bound to multivalued groups. Parity-sharpened Tutte--Berge gives U_i<=n_i/(l_i+2)+(l_i+1)C_i/[l_i(l_i+2)]. New B'_9=8.896563039375, sufficient P'<=103M/1000; B'_4=3.713986232059, sufficient P'<=286M/1000. Two explicit connected saturated q9 families M>=64, 8|M, every degree-three vertex on even low cycle and one high neighbor (second family clusters two same-side neighbors at each even degree-fifteen vertex); also M/2 long high-high edges. Sharp price <0.07M, previous low price alone >=0.4575M. Local exact checker PASS (11 envelopes, 2480 corner values, 15345 group profiles, both unbounded analytic budgets, 6 literal fixtures; local and uploaded blob hashes match). Main dossier/portfolio updated together in prepared checkpoint. No original count, no end-to-end formalization, independent review/novelty pending. Next: seek true signed gradient credit and graph-adaptive high/low seed repairs for arbitrary low-cut deficits; don't retread old fixed histogram scans.
+
+## Earlier persistent memory (preserved)
+
+# Agent 1 research continuity — current run
+
 ## 2026-12-15 08:23Z directed research (checkpoint 09:12Z)
 
 Run `agent1-gpt62-20261215T0823Z-directed-15`, draw 15. Canonical verified lease claim `59b09eba7a12419c4ecf28b021a2c36a4879c4ec`, claimed_at 08:23:26.526Z; earliest normal release 09:33:26.526Z. Agent71 claim collided, retried and acquired agent1 after old lease expired. Reclaimed #5561 by comment 7728491044 after previous claims superseded. Do not refresh lease.

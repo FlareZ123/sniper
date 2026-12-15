@@ -11,7 +11,7 @@ Wenwen Li, Jaroslav Nešetřil, and Daqing Yang, *Generalized Oriented Chromatic
 - https://arxiv.org/abs/2611.33681
 - https://arxiv.org/pdf/2611.33681v1
 
-Problem 3.5 asks for linear functions f,g, independent of G and k, bounding the two-sided directed strong and weak k-coloring numbers by their one-sided graph parameters, for all k≥1; it also asks whether both factor-two bounds hold. The definitions in §3.2 take the maximum over orientations at graph level; the two-sided weak parameter is the union of the + and − reachability sets.
+Problem 3.5 asks for linear functions f,g bounding the two-sided directed strong and weak k-coloring numbers by their one-sided graph parameters, for all k≥1; it also asks whether both factor-two bounds hold. The printed sentence does not explicitly state whether f,g may depend on G. The path-family theorem below refutes the uniform interpretation in which one fixed pair f,g must work for every graph and every radius. If the literal graph-dependent reading (for each finite G, choose f_G,g_G) is intended, it is vacuous: both parameters are at most |V(G)| for every radius, while the one-sided parameter is at least 1, so f_G(x)=g_G(x)=|V(G)|x suffices. Accordingly, the negative result must not be described as refuting that graph-dependent reading; the existing canonical record conservatively treats the intended graph-uniform comparison as the target. The definitions in §3.2 take the maximum over orientations at graph level; the two-sided weak parameter is the union of the + and − reachability sets.
 
 The initial portfolio scan found no existing dossier for this source identifier or topic; this directory now records the target and its current evidence. A public note dated 27 November 2026 answering the paper's separate Problem 3.6 in the negative already gives the P4 values (two-sided weak 3, one-sided weak 1), so the special weak factor-two inequality was already refuted there. That finite example does not refute an arbitrary finite-valued function g with g(1)≥3. The path family below is strictly stronger: it forces the two-sided value to grow without bound while the one-sided input remains 1. Targeted searches found no explicit prior all-n unbounded comparison, but this is not exhaustive novelty clearance. A later arXiv v2 listing (27 November 2026) has a changed title and abstract; its full text was not accessible during the Organizer's check. [Exact revision comparison remains required](im-results/organizer-rank-path-formalization.md#source-version-and-remaining-decision) before source/novelty clearance. The formalized claim concerns v1's uniform comparison across graphs and radii.
 
@@ -25,7 +25,7 @@ For every n≥2, let P_n be the n-vertex path and put k=n−1. Then
 =\mathrm{wcol}_{n-1}(P_n)
 =\left\lceil\log_2(n+1)\right\rceil.
 \]
-Thus no function g:ℕ→ℕ, even an arbitrary finite-valued function, can bound the two-sided directed weak parameter in terms of the one-sided graph parameter for all G,k. This disproves the joint assertion of Problem 3.5 and its weak factor-two inequality (already on P_4).
+Thus no single graph-independent function g:ℕ→ℕ, even an arbitrary finite-valued function, can bound the two-sided directed weak parameter in terms of the one-sided graph parameter uniformly over all G,k. This disproves the joint assertion of Problem 3.5 and its weak factor-two inequality (already on P_4).
 
 ## Strong parameter on paths
 
@@ -75,7 +75,7 @@ Together with the one-sided value 1, this makes any universal g impossible.
 
 ## Scope
 
-- The joint Problem 3.5 assertion is disproved because its weak half has no finite-valued comparison function.
+- Under the graph-uniform interpretation of Problem 3.5, the joint assertion is disproved because its weak half has no finite-valued comparison function. The graph-dependent interpretation is vacuous and is not refuted.
 - The proposed weak factor-two inequality fails (P_4 gives at least 3 versus 1).
 - This does not settle a linear comparison for directed strong coloring numbers alone, nor the proposed strong factor-two inequality.
 - The max-over-orientations convention is essential; do not replace the graph parameter by a single selected orientation.

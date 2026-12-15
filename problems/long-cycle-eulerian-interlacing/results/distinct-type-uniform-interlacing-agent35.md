@@ -75,3 +75,7 @@ Subtract h(b) and orient by (-1)^a sgn(a-b). We use m>=256.
 Thus the two signed moments have the same strict sign in all cases for m>=256.
 
 Combining with the central comparison and the reciprocal transform proves the common sign at every Eulerian root. The degree and alternating signs give strict interlacing, and the same sign test proves the mixture claim. The only finite computations in this proof are explicit rational bounds on the universal logarithmic derivative and exterior margins; no numerical root checking or assertion about an unresolved small range is used. The existing all-cutoff result covers all sizes for its particular family; the range n<257 for distinct classes is not certified here.
+
+## 4. Exact partial finite bridge
+
+The standalone [GMP checker](../sims/finite_distinct_type35.cpp) uses the same exact projective dyadic Eulerian brackets as the all-cutoff checker. It enumerates distinct partitions with every part >=3, evaluates the product of primitive-necklace polynomials at integer alphabets, extracts the numerator with exact integer arithmetic, and verifies strict signs in all Eulerian root gaps. The local run through n=60 passed 29,929 represented classes and 2,974,370 exact sign evaluations (n=5 excluded because weak interlacing is the known double-root case). The analytic theorem covers n>=257; n=61..256 remains uncertified here. This is partial finite evidence, not an all-size theorem. Build: g++ -O3 -std=c++17 finite_distinct_type35.cpp -lgmpxx -lgmp -o finite_distinct && ./finite_distinct 60.
