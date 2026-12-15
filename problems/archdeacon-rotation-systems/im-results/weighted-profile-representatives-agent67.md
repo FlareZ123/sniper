@@ -68,9 +68,10 @@ For equal multiplicities s on each of the five types 01356 or 12467, the combine
 
 ## 5. Reproduction, scope and next target
 
-Archive [weighted-profile67.tar.gz](../sims/weighted-profile67.tar.gz), git blob b3678eaad059ef3dd3ea11e1d94c0657a38eea42; SHA256 64f38cd10ab3efcc8802bcc3c88a21c4409fe292316760cc0e36e2d62a7c7d87. It contains exact C++ source, frontier, Python antichain/witness checker and Lean source. In an empty directory:
+Archive [weighted-profile67.tar.gz.b64](../sims/weighted-profile67.tar.gz.b64) (base64 transport of the gzip archive; decoded git blob b3678eaad059ef3dd3ea11e1d94c0657a38eea42); decoded SHA256 64f38cd10ab3efcc8802bcc3c88a21c4409fe292316760cc0e36e2d62a7c7d87. It contains exact C++ source, frontier, Python antichain/witness checker and Lean source. In an empty directory:
 
-    tar xzf /path/to/weighted-profile67.tar.gz
+    base64 -d /path/to/weighted-profile67.tar.gz.b64 > weighted-profile67.tar.gz
+    tar xzf weighted-profile67.tar.gz
     g++ -O3 -std=c++17 -Wall -Wextra -Werror weighted_profiles67.cpp -o weighted67
     ./weighted67 > recomputed.txt
     cmp frontier67.txt recomputed.txt
