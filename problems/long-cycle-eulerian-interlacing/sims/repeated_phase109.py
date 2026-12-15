@@ -111,8 +111,13 @@ def ratio(N,r):
     return Q(comb(n3+r-1,r)**2,comb(n2+r-1,r)*comb(n4+r-1,r))
 
 def cutoff(N):
-    assert ratio(N,1)>=4
-    lo,hi=1,2
+    n2,n3,n4=N
+    # Finite small lengths can start below 4; start at a maximum.
+    a=n2+n4-2*n3
+    b=n3*n3-n2*n4
+    peak=max(1,(b+a-1)//a)
+    if ratio(N,peak)<4: return None
+    lo,hi=peak,2*peak
     while ratio(N,hi)>=4:
         lo,hi=hi,2*hi
     while hi-lo>1:
@@ -123,13 +128,16 @@ def cutoff(N):
 
 def check_cutoffs():
     n=0
-    for l in range(5,13):
+    for l in range(5,14):
         cuts=[]
         for sigma in ([1,-1] if l%2==0 else [1]):
             N=values(l,sigma)
             n2,n3,n4=N
             assert n2+n4-2*n3>0
             c=cutoff(N)
+            if c is None:
+                cuts.append(c)
+                continue
             assert ratio(N,c)>=4>ratio(N,c+1)
             for r in range(max(1,c-3),c+4):
                 step=Q((n3+r)**2,(n2+r)*(n4+r))
