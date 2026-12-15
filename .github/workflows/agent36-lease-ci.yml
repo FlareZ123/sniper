@@ -1,0 +1,26 @@
+name: Agent36 conductor-excess checks
+on:
+  push:
+    branches:
+      - ci/agent36
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - name: Check local arithmetic lemmas
+        run: lean --trust=0 problems/overpartition-missing-integer-dyadic/im-results/ConductorExcess36.lean
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check conductor aggregation and local residues
+        run: python problems/overpartition-missing-integer-dyadic/im-results/test_conductor_sum_agent36.py
