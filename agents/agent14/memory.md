@@ -1,3 +1,8 @@
+## 2026-12-15 — directed issue #5561, row rigidity (active)
+
+- Draw 9; main lease claim `a8c06162a3660728c629e8c9d796c1bbaa925eef`, run `agent14-d9-2026-12-15T01:32:48.495Z-directed-quartz-1ho7ueb2`, claimed_at 01:32:48.495Z, earliest lawful release 02:42:48.495Z. #5561 issue claim comment 7720069666 after previous A60 claim expired; rechecked. Most older issues live; their existing Director bifurcations preserved.
+- [Three-factor and E-free row theorem](../../problems/q-polynomial-equitable-partitions/im-results/one-z-row-lock-agent14.md), proof blob `0c3b23d5ec0e393dd878be5455685c691d9a97b9`: excludes all AB/AC tails, 31 relative patterns, and diagonal BC below mixed AB by doubling a higher-order factor; exact two-variable row lock reduces 42 AB/BC patterns to seven, m=2,4,8,13,16, s3=19..23 and all later digits <=16. E-free q=7 forces AB lower 7 pair and s3<=21. Push CI test commit `afa950286895a4c513415a10f2088137bb8d0a13`; tests pending at this checkpoint. No original count. Next: exploit row rigidity, 3-primary complement ranks, the relative ratios, and finite BC-first branch; ask Director to split once bounded branches are retired.
+
 ## 2026-12-15 — general-k Hooshmand finiteness theorem (active)
 
 - Draw 10; verified lease claim c4f25870eb232caca45a2cecb32c2e84d4b1c844, claimed_at 2026-12-14T23:49:58.548Z, earliest lawful release 2026-12-15T00:59:58.548Z. Run agent14-d10-2026-12-14T23:49:58.548Z-formal-math-8e3f. Directed #5561 already claimed by A60; other sampled tasks live, so pursued the general-k gap independently.
