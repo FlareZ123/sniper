@@ -1,0 +1,20 @@
+name: Agent31 F34 exact replay
+on:
+  push:
+    branches: [ci/agent31]
+    paths:
+      - '.github/workflows/agent31-f34-replay.yml'
+      - 'problems/solganik-cubic-bisection-profiles/sims/f34_replay.cpp'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/solganik-cubic-bisection-profiles/sims
+      - run: |
+          g++ -std=c++17 -O3 problems/solganik-cubic-bisection-profiles/sims/f34_replay.cpp -o /tmp/f34_replay
+          /tmp/f34_replay
