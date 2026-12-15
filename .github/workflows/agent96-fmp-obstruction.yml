@@ -32,3 +32,8 @@ jobs:
 
       - name: Kernel-check rational cubic root bracket
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/SeparatedCapRoot96.lean
+
+      - name: Enumerate all balanced 4+4 top-coordinate signs
+        run: python3 problems/skew-fkm-shift-bound/sims/all_4x4_top_coeff96.py
+      - name: Kernel-check exhaustive 4+4 profile census
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/FourByFourSeparatedCutCount96.lean
