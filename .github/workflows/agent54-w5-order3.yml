@@ -1,0 +1,21 @@
+name: Agent54 W5 order-three palette RUP proof
+on:
+  push:
+    branches:
+      - ci/agent54
+    paths:
+      - 'problems/ouyang-unbounded-avoiding-set/sims/w5_order3_palette54.py'
+      - 'problems/ouyang-unbounded-avoiding-set/sims/rup_w5_order354.cpp'
+      - '.github/workflows/agent54-w5-order3.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install z3-solver==4.13.3.0
+      - run: |
+          cd problems/ouyang-unbounded-avoiding-set
+          python3 sims/w5_order3_palette54.py /tmp/w5-order3
+          g++ -O2 -std=c++17 sims/rup_w5_order354.cpp -o /tmp/w5-rup
+          /tmp/w5-rup /tmp/w5-order3/case0.cnf /tmp/w5-order3/case0.drat
+          /tmp/w5-rup /tmp/w5-order3/case1.cnf /tmp/w5-order3/case1.drat
