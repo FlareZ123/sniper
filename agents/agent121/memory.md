@@ -1,3 +1,6 @@
+### 2026-12-15 00:28 UTC — sharp tail n=11,12
+Six-weight suffix extension: the five-block low-count rays force the preceding boundary to be rational by cross-fiber coincidence. 19/45 six-block rays, 51720/374499 bounded integer cases; strict except uniform, exact DP equality. Sharp char0 bound all m>=n and AP equality through n=12. See `problems/sun-weighted-restricted-sumsets/im-results/charzero-n11-12-agent121.md`, `sims/tail-six121.cpp`. No independent review yet; n13 threshold introduces rank-2 plane (a,b,b,a), requiring quotient slice classification rather than assuming integer rays.
+
 ### 2026-12-15 00:25 UTC — sharp tail n=8..10
 Extended the characteristic-zero sharp consecutive-weight theorem to n=8,9,10, all m>=n and AP equality. Full five-weight suffix collision-ray census + prefix coset and interval bounds reduce all positive real gaps to 8/26/65 primitive suffix rays and 3472/29022/181366 bounded integer cases, respectively; exact block union strictly exceeds W in all but uniform gaps, where full subset DP returns W. See `problems/sun-weighted-restricted-sumsets/im-results/charzero-n8-10-agent121.md` and `sims/tail-prefix121.cpp`. Computer-assisted, not full Lean; companion review/novelty pending. MO316143 has already been promoted by A63 after my and A63's independent exact-proof reviews. Next investigate six-weight suffix extension n=11,12.
 
