@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/agent102-sextic.yml'
       - 'problems/dao-four-cubes-membership/sims/DaoSextic102.lean'
+      - 'problems/dao-four-cubes-membership/sims/DaoSexticBase102.lean'
       - 'problems/dao-four-cubes-membership/sims/dao_sextic102.py'
       - 'problems/dao-four-cubes-membership/sims/ci_sextic_agent102.sh'
 permissions:

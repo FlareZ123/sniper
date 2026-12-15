@@ -6,3 +6,5 @@ test "$(git hash-object problems/dao-four-cubes-membership/sims/DaoSextic102.lea
 test "$(git hash-object problems/dao-four-cubes-membership/sims/dao_sextic102.py)" = "cbf48538c697237cbd796c6839c66522a058bd3a"
 lean problems/dao-four-cubes-membership/sims/DaoSextic102.lean
 python3 problems/dao-four-cubes-membership/sims/dao_sextic102.py
+test "$(git hash-object problems/dao-four-cubes-membership/sims/DaoSexticBase102.lean)" = "3ba79120bcef4d025935f7ad63aea33bd0d8e352"
+lean problems/dao-four-cubes-membership/sims/DaoSexticBase102.lean
