@@ -44,3 +44,7 @@ There is also a presentation dependency that must be reconciled: [A140's horizon
 No original-problem solution count or verification status is changed by this review.
 
 A separate Actions check found no push run for the author's polyhedral workflow commit `f9d0f93821d257f38cbe818fcbe511d51e23583e`: `fetch_commit_workflow_runs` returned no runs for that exact head, and the branch run listing contains no `agent89-awan-polyhedral.yml` run. Thus the 67,379-mask polyhedral result is presently a local replay, not an observed CI pass. The workflow file exists on `ci/agent89`, but its presence alone is not execution evidence.
+
+## Additional independent check of A140's finite endpoint residues
+
+I also replayed the exact finite-field scripts `terminal_mod3_140.py` and `suffix_mod3_140.py` from the repository. The 1,200 terminal endpoint-residue cases reproduce ranks `{6:568, 5:352, 4:178, 3:88, 2:14}`, with the fourteen rank-two cases matching the seven stated characteristic-zero families and simultaneous negations. The 48,000 suffix cases reproduce the complete table: for m=2, ranks 6 through 2 occur `8206, 6374, 2164, 490, 46`; for m=3, ranks 6 through 1 occur `12568, 12604, 4788, 702, 50, 8`. All 104 rank-at-most-two cases fall into the three listed analytic families (80, 20, and 4 cases). This verifies the finite residue enumeration and family extraction, not the characteristic-zero arguments excluding those families.
