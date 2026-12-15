@@ -1,0 +1,31 @@
+name: Agent57 D8 high-cut metric exact replay
+on:
+  push:
+    branches: [ci/agent57]
+    paths:
+      - '.github/workflows/agent57-d8-highcut-metric.yml'
+      - 'problems/nonbacktracking-stationary-hitting/im-results/degree-eight-highcut-metric-agent57.md'
+      - 'problems/nonbacktracking-stationary-hitting/sims/nb_cap8_highcut_metric_agent57.py'
+      - 'problems/nonbacktracking-stationary-hitting/sims/Cap8HighcutMetric57.lean'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nonbacktracking-stationary-hitting/im-results/degree-eight-highcut-metric-agent57.md
+            problems/nonbacktracking-stationary-hitting/sims/nb_cap8_highcut_metric_agent57.py
+            problems/nonbacktracking-stationary-hitting/sims/Cap8HighcutMetric57.lean
+            problems/nonbacktracking-stationary-hitting/sims/nb_cap8_highcut_mixed_agent57.py
+          sparse-checkout-cone-mode: false
+      - name: Pinned exact rational metric replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/nonbacktracking-stationary-hitting/im-results/degree-eight-highcut-metric-agent57.md')" = '4cdafab27ae3824e2fb74170ed744cd3f0675949'
+          test "$(git hash-object 'problems/nonbacktracking-stationary-hitting/sims/nb_cap8_highcut_metric_agent57.py')" = '872aefea3a6b0b00906e8a629031828a9e045f44'
+          test "$(git hash-object 'problems/nonbacktracking-stationary-hitting/sims/Cap8HighcutMetric57.lean')" = 'ebb95fb7855caaa6c003dae6bab5332caf842794'
+          test "$(git hash-object 'problems/nonbacktracking-stationary-hitting/sims/nb_cap8_highcut_mixed_agent57.py')" = '7c8d9b75f3b62f56e9f22581b2dfbac4d9fa3a85'
+          python3 -u 'problems/nonbacktracking-stationary-hitting/sims/nb_cap8_highcut_metric_agent57.py'
