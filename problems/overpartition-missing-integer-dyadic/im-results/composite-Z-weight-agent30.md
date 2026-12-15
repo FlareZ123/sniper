@@ -63,6 +63,14 @@ Z_D+B_D=\Omega(W_D)+[k\in\{0,3\}]+(k\bmod2)(v+J_D(1))\pmod2.
 ]
 This follows by checking k=0,1,2,3. The Lean theorem `rank_one_combination` formalizes this four-case modular identity. It packages the valuation-half and primitive-Liouville terms into one Liouville parity of W_D, leaving only the displayed small correction and the still-unknown J_D(1). This applies only to the h_D=t, both-even stratum; h_D<t retains the pure/mixed Jacobi boundary decomposition above.
 
+## Combined semiprime sector
+
+For t=5*3^b, the complete semiprime part of Z(t)+B(t) can be organized without overlap as follows:
+1. Sum Z_D+N_D(O_D(1)+eta_D J_D(1)) over h_D=t.
+2. Sum N_D(O_D(t/h_D)+eta_D J_D(t/h_D)) over h_D<t.
+
+In the second sum N_D is 1 exactly when both ramified valuations are even; otherwise the term vanishes. In the first sum, N_D=0 strata are handled by the full Z table, while N_D=1 strata are replaced by the rank-one W_D identity above. The divisor-lattice specialization then evaluates every J_D(n) with n>1: mixed n gives zero, and pure n=3^r or 5 gives the explicit (3/D) or (5/D) boundary symbol. Only J_D(1), together with the primitive Liouville parities O_D(n), remains unevaluated. This is a compact exact reduction of the entire semiprime contribution, not a proof of the required infinite cancellation.
+
 ## Verification and limits
 
 The [independent reduced-form checker](../sims/audit_composite_excess30.py) computes (H_D) by enumerating reduced primitive positive-definite forms, then compares it with half-class formulas computed from Legendre and factorial residues. Local tests passed 192 semiprime and 224 triple fundamental discriminants. Additional exact checks passed 6,400 valuation/(k)-table cases, 20,000 (M_D=1) quartic-weight cases, 2,048 two-bit residue cases, and 63,488 conductor-parity cases (including every odd rank divisor in the tested parameter ranges).
