@@ -24,6 +24,10 @@ def symbol(a, p):
     return 1 if pow(a, (p - 1) // 2, p) == 1 else -1
 
 
+def is_prime(n):
+    return n >= 2 and all(n % p for p in range(2, isqrt(n) + 1))
+
+
 def proper_h(m):
     # Reduced primitive positive forms [a,b,c], b^2-4ac=-m.
     count = 0
@@ -57,6 +61,7 @@ def norm_census():
     values = Counter()
     prime_power_parity = Counter()
     prime_power_counts = Counter()
+    new_fundamental_even_a = Counter()
     seen = {}
     for v in range(1, isqrt(NORM // 7) + 1, 2):
         vv = v*v
@@ -79,14 +84,26 @@ def norm_census():
             if omega == 1:
                 prime_power_parity[e] += 1
                 prime_power_counts[e] += 1
+            if m != 7 and is_prime(m):
+                # Since h_m divides the prime 17 and m>7, its order is 17.
+                # The row coefficient v is V_D(1), so v_D(v)=a_D.
+                a_D = 0
+                vv0 = v
+                while vv0 % m == 0:
+                    vv0 //= m
+                    a_D += 1
+                if a_D % 2 == 0:
+                    new_fundamental_even_a[e] += 1
     cumulative = tuple(values[e] % 2 for e in SECTORS)
     pp = tuple(prime_power_parity[e] % 2 for e in SECTORS)
     counts = tuple(prime_power_counts[e] for e in SECTORS)
-    return len(seen), sum(values.values()), cumulative, pp, counts, seen
+    fundamental_counts = tuple(new_fundamental_even_a[e] for e in SECTORS)
+    fundamental_parity = tuple(n % 2 for n in fundamental_counts)
+    return len(seen), sum(values.values()), cumulative, pp, counts, fundamental_counts, fundamental_parity, seen
 
 
 def main():
-    rows, class_total, cumulative, prime_power, prime_power_counts, seen = norm_census()
+    rows, class_total, cumulative, prime_power, prime_power_counts, fundamental_counts, fundamental, seen = norm_census()
     exact = tuple((x + d) % 2 for x, d in zip(cumulative, DELTA))
     exact_prime_power = tuple((x + d) % 2 for x, d in zip(prime_power, DELTA))
     print("t=17 norm rows:", rows)
@@ -97,10 +114,13 @@ def main():
     print("cumulative omega(m)=1 sector counts:", prime_power_counts)
     print("cumulative omega(m)=1 parity:", prime_power)
     print("exact-order omega(m)=1 parity:", exact_prime_power)
+    print("new prime fundamental fields with even a_D counts:", fundamental_counts)
+    print("new prime fundamental fields with even a_D parity:", fundamental)
     assert rows == 381
     assert class_total == 131071
     assert exact == EXPECTED, (exact, EXPECTED)
     assert exact_prime_power == EXPECTED, (exact_prime_power, EXPECTED)
+    assert fundamental == EXPECTED, (fundamental, EXPECTED)
 
     D = NORM - 1
     assert D == 524287 and all(D % p for p in range(2, isqrt(D) + 1))
