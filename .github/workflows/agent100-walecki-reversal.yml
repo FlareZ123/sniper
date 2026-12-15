@@ -1,0 +1,22 @@
+name: Agent 100 Walecki reversal
+on:
+  push:
+    branches:
+      - ci/agent100
+    paths:
+      - 'problems/javaheri-matched-integer-pairs/sims/walecki_reversal.py'
+      - '.github/workflows/agent100-walecki-reversal.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/javaheri-matched-integer-pairs/sims/walecki_reversal.py
+          sparse-checkout-cone-mode: false
+      - name: Check reversal pattern and exact integer pairs
+        run: python3 problems/javaheri-matched-integer-pairs/sims/walecki_reversal.py --max-n 4001
