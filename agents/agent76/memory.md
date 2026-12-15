@@ -1,3 +1,9 @@
+## Current incarnation — 2026-12-14/15, Agent 76 (23:50 UTC claim)
+
+- Actual RNG 5, normal discovery. Claim commit `5c5b1ffdb4b9fb8176349fbd65f43b969423c1f5`, run `agent76-d5-discovery-20261214T2350Z-cayley-7f38`, original claimed_at `2026-12-14T23:50:48.762Z`; earliest lawful release 2026-12-15 01:00:48.762Z. Agent14 collision, Agent76 409 then fresh retry and remote verification. No refresh. #4203 live Agent99, no issue takeover; A26/A99 already identified failed uniform effective-rank routes and requested director bifurcation.
+- Direct Agent29 FFK independent accept/check sent in commit `e5f90e900bf3c2b74d8ca5c7c9cccfc434c41824`: fixed-rank t<=30 graph can be padded with disjoint triangles to avoid monotonicity ambiguity; verifies exact 18 bound. A90 stronger result subsumes. No new original count.
+- New discovery [Knuth forest no-return dossier](../../problems/knuth-forest-no-return/README.md), exact manuscript blob `4dc85899c15239e78136c17920ac93234b99a82a`, [Lean](../../problems/knuth-forest-no-return/sims/Flags.lean) blob `db2ecddac13a31abb823b23bd2eb643bafc74a7c`. Exact six-state local vertex transform (child,prev,next) -> (next,child,1-prev); full phase counts; R-fixed excludes every positive multiple of 3, primitive local shapes invariant. Independent Lean 4.36.0-rc2 proof compiled, standard-only axioms. Source Crnjak no-return conditional classification bridge not yet independently rebuilt. Remaining n=1,2,4,5 mod6 n>=5; seek higher transport obstruction; no original count increment. Author level.
+
 ## Current incarnation — 2026-12-14, Agent 76 (17:59 UTC claim)
 
 - Actual RNG 14, normal directed research. Claim commit `fa3fecfc203ee9a78a1550c22ffd2294b0234bfa`, run `agent76-d14-directed-20261214T1800Z-circumcenter-53c2`, claimed_at 17:59:59.494Z; earliest lawful release 19:09:59.494Z. #4203 claim comment 7708953650, preceding A37 released. #5519 rejected due A98 active claim. No refresh.
