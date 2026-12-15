@@ -1,9 +1,11 @@
-name: Agent10 directional extraspecial gap arithmetic
+name: Agent10 normal extraspecial gap certificates
 on:
   push:
     branches: ['ci/agent10']
     paths:
       - 'problems/homomorphism-p-rank-divisibility/sims/NormalIndex81_10.lean'
+      - 'problems/homomorphism-p-rank-divisibility/sims/NormalElementary729_10.lean'
+      - 'problems/homomorphism-p-rank-divisibility/sims/normal_elementary_polar10.py'
       - '.github/workflows/agent10-normal-index81.yml'
 permissions:
   contents: read
@@ -19,6 +21,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             problems/homomorphism-p-rank-divisibility/sims/NormalIndex81_10.lean
+            problems/homomorphism-p-rank-divisibility/sims/NormalElementary729_10.lean
+            problems/homomorphism-p-rank-divisibility/sims/normal_elementary_polar10.py
           sparse-checkout-cone-mode: false
       - name: Install pinned official Lean distribution
         run: |
@@ -29,31 +33,43 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Replay scalar bounds and finite exponent patterns
+      - name: Replay scalar certificates and audit standard axioms
         run: |
           set -euxo pipefail
           test "$(git hash-object 'problems/homomorphism-p-rank-divisibility/sims/NormalIndex81_10.lean')" = aa89fe0090ca698a77c4a4a972f008719b6d8f6e
+          test "$(git hash-object 'problems/homomorphism-p-rank-divisibility/sims/NormalElementary729_10.lean')" = d12490d28a09f43495a7d96994ffc9c9ff720a32
+          test "$(git hash-object 'problems/homomorphism-p-rank-divisibility/sims/normal_elementary_polar10.py')" = f2038fcb8afbc4026822d8486311f19ced3fc41c
           mkdir -p result
           lean --version
-          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/homomorphism-p-rank-divisibility/sims/NormalIndex81_10.lean' | tee result/kernel.log
+          for name in NormalIndex81_10 NormalElementary729_10; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true "problems/homomorphism-p-rank-divisibility/sims/$name.lean" | tee "result/$name.log"
+          done
           python3 - <<'PY'
           import re
           from pathlib import Path
-          names = {'leading_patterns6','five_ones','lift_saving_five','lift_saving_six','all_ones_five','all_ones_six','below_square_five','below_square_six','gaussian_bounds','five_absorbs','six_absorbs','sum_three','sum_four','leading_patterns','lift_saving_three','lift_saving_four','three_absorbed','gap_expansion','below_offset','below_square','hyperplane_count','absorbed_sum'}
-          observed = set()
-          for line in Path('result/kernel.log').read_text().splitlines():
-              match = re.fullmatch(r"'NormalIndex81_10\.(\w+)' depends on axioms: \[(.*)\]", line)
-              assert match, line
-              name, axioms = match.groups()
-              assert name not in observed, name
-              assert set(filter(None, axioms.split(', '))) <= {'propext','Classical.choice','Quot.sound'}, line
-              observed.add(name)
-          assert observed == names, (observed, names)
-          print('PASS: all 22 declarations, standard axioms only')
+          expected = {
+            'NormalIndex81_10': {'leading_patterns6','five_ones','lift_saving_five','lift_saving_six','all_ones_five','all_ones_six','below_square_five','below_square_six','gaussian_bounds','five_absorbs','six_absorbs','sum_three','sum_four','leading_patterns','lift_saving_three','lift_saving_four','three_absorbed','gap_expansion','below_offset','below_square','hyperplane_count','absorbed_sum'},
+            'NormalElementary729_10': {'constrained_table','ordinary_table','constrained_induction','ordinary_induction','bound_high_constrained','bound_ordinary','gaussian_cancel','gaussian_zero','polar_counts'},
+          }
+          for module, names in expected.items():
+              observed = set()
+              for line in Path('result/'+module+'.log').read_text().splitlines():
+                  match = re.fullmatch(r"'"+module+r"\.(\w+)' (?:depends on axioms: \[(.*)\]|does not depend on any axioms)", line)
+                  assert match, line
+                  name, axioms = match.groups()
+                  assert name not in observed, name
+                  assert set(filter(None, (axioms or '').split(', '))) <= {'propext','Classical.choice','Quot.sound'}, line
+                  observed.add(name)
+              assert observed == names, (observed, names)
+          print('PASS: all 31 declarations, standard axioms only')
           PY
+      - name: Independently enumerate finite polar covers
+        run: |
+          set -euxo pipefail
+          python3 'problems/homomorphism-p-rank-divisibility/sims/normal_elementary_polar10.py' | tee result/polar.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: directional-gap-lean-kernel
+          name: normal-extraspecial-kernel
           path: result/
           retention-days: 30
