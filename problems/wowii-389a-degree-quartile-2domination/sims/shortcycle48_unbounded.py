@@ -74,6 +74,7 @@ assert signed_sum == F(-214209714727, 8000000000000)
 charge = s*max(2*v, F(3, 2)*u)
 assert charge == F(51, 125)
 assert signed_sum + charge/16 < 0
+assert signed_sum + charge*F(65, 1000) < 0
 exact_K_ratio = -signed_sum/charge
 assert exact_K_ratio == F(214209714727, 3264000000000)
 assert F(1, 16) > F(250, 4063)
@@ -84,4 +85,4 @@ print("tail cap p-u:", tail)
 print("signed degree-histogram margin:", signed_sum)
 print("short-cycle charge:", charge)
 print("exact K/M threshold:", exact_K_ratio)
-print("clean sufficient condition: 16*K <= M (improves 4063*K <= 250*M)")
+print("clean sufficient condition: 1000*K <= 65*M (improves 4063*K <= 250*M)")
