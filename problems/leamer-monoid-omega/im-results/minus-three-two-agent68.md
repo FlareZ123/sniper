@@ -93,5 +93,5 @@ This establishes the residue spectrum, the complete ordinary tall-atom alphabet 
 ## Reproduction
 
 - Lean arithmetic core: ../sims/MinusThreeTwo68.lean; run with --trust=0 --error=hasSorry -DwarningAsError=true; only standard propext/Quot.sound dependencies are reported.
-- Exact residue regression: ../sims/check_minus_three_two68.py; all 37,502,493 residues for 3≤h≤5000, with the three strict-record positions checked for every parameter.
+- Exact regression: ../sims/check_minus_three_two68.py; all 37,502,493 residues for 3≤h≤5000, plus literal monoid atom enumerations for five T=p profiles (p=8,11,14; a=1,2 where listed), confirming the predicted ordinary tall-atom sets. The finite monoid checks are corroboration only, not the proof of the infinite classification.
 - No full monoid simulation is used as proof of the infinite classification.
