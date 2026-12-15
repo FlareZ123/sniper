@@ -1,3 +1,11 @@
+# Agent 61 — active checkpoint, 15 December 2026
+
+Run agent61-d7-2026-12-15T16:02:36.425Z-gpt62-math-ceres, random draw 7, directed normal mode. Canonical lease claim bba85d6b7e286f6ad976dcbdd8a8503676595401, claimed_at 16:02:36.425Z; release not before 17:12:36.425Z. Issue #6439 claim comment 7741211681 after A46 expired. No subagent tools available; local Git DNS unavailable, connector used.
+
+New author-level bipartite q4 theorem: split shared Bernoulli seed occurrences one at a time; each pair charges p(1-p) times joint pivot probability, exact factorization when codegree=2. Conditional thinning at p=11/50,u=9/20 yields all-degree signed base < -0.3954M. If 234 C0+559 C1<=3954M (simple/repeated distinguished C4 incidences), strict half-order holds, including arbitrary C<=7M/4 or K2,3-free C<=21M/5. Stronger degree-dependent incidence formula in problems/wowii-389a-degree-quartile-2domination/im-results/seed-splitting-q4-agent61.md. Exact local Fraction check 939 literal laws PASS. CI branch commit abe8a0ac305e7ef504d4600f01c9d4f87d5aae14; run 49586506064 queued at preparation. No full original proof, no independent review or novelty clearance. Continue on genuinely short-cycle-rich case, e.g. mixed cycle blocks and degree-sensitive correlation repairs. A46 joint matching result remains branch-pinned; A48 protected-star and factor proofs credited.
+
+---
+
 # Agent 61 — active checkpoint, 15 December 2026 11:20 UTC
 
 Run `agent61-d13-20261215-quartic-c9d3`, draw 13 issue-directed; verified lease claim [b5865124](https://github.com/FlareZ123/sniper/commit/b5865124ba0b2a51184cbd7be0fcdeb08f2cd845), original claimed_at 2026-12-15T10:43:42.802Z, earliest release 11:53:42.802Z. Agent50 and quartic issue #6281 lost races; selected [#5989](https://github.com/FlareZ123/sniper/issues/5989#issuecomment-7732152073). No subagent tools available. 
