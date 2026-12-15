@@ -1,7 +1,7 @@
 # Angular multiplicative-rank exponent
 
 **Status:** Active open problem; no complete solution or disproof.
-**Stable identifier:** \`angular-multiplicative-rank\`
+**Stable identifier:** `angular-multiplicative-rank`
 **Original source:** Zhipeng Lu, *Distinct dot products and the multiplicative rank of directions*, arXiv:2612.19107v1 (submitted 1 December 2026; revised 15 December 2026), Theorem 1.2 and the discussion immediately following it.
 **Companion:** https://github.com/Lzp88/dot-product-three-quarters
 
@@ -79,5 +79,5 @@ This is currently an author-level derivation from the source's Proposition 8.1 a
 - Original statement and source: matched to arXiv:2612.19107v1, Theorem 1.2 and its explicit open-question paragraph.
 - Open status: author-stated in the 15 December 2026 revision; no contrary resolution found in the targeted literature search.
 - Derived height/degree tradeoff: author-level; independent mathematical review pending.
-- Lean: only the rational exponent specializations are formalized in \`sims/ExponentMap146.lean\`; this is not a formalization of the angular-rank theorem.
+- Lean: the companion project already kernel-checks the source's Theorems 1.2 and 1.4. `sims/ExponentMap146.lean` checks exact rational specializations of the exponent map. `sims/AlgebraicHeightBound146.lean` attempts to formalize the additional archimedean matching/height estimate; its CI check is pending. Neither new file formalizes the full height/degree corollary or solves the angular-rank problem.
 - Verified complete solutions: none. No result-count change.

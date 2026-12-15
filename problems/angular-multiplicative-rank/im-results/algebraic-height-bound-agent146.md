@@ -44,7 +44,7 @@ For every place \(v\), the local matrix in the source's algebraic-coordinate pro
 \[
 W_v(i,j)=-\log|c_{ij}|_v\qquad(i\ne j).
 \]
-At finite places this is the valuation matrix of Theorem 4.1 after multiplication by \(\log N\mathfrak p\). At infinite places the identity with the planar matrix of Theorem 4.2 is established in the companion formalization by \`Assembly.local_correction\`; in particular it is not a new independent choice of local matrix.
+At finite places this is the valuation matrix of Theorem 4.1 after multiplication by \(\log N\mathfrak p\). At infinite places the identity with the planar matrix of Theorem 4.2 is established in the companion formalization by `Assembly.local_correction`; in particular it is not a new independent choice of local matrix.
 
 At a finite place,
 \[
@@ -97,9 +97,9 @@ for an absolute \(C'\). Absorbing \(2/g\) into the constant proves the claim. \(
 ## Scope and limitations
 
 - The proof is a direct height-budget application of the source's one-budget Proposition 8.1; the main estimate is the matching-compatible local bound (2).
-- The finite-place part is the same matching/height mechanism formalized in the source's \`IntegerHeight.local_matching\`. The new issue is summing the archimedean local costs against the projective heights.
+- The finite-place part is the same matching/height mechanism formalized in the source's `IntegerHeight.local_matching`. The new issue is summing the archimedean local costs against the projective heights.
 - The source's companion Lean project already formalizes the general angular-rank theorem and the integer-vector height theorem. This note does not claim to re-prove those results.
-- The new all-number-field height/degree corollary is not yet formalized in Lean. The local rational exponent specializations in \`sims/ExponentMap146.lean\` are only arithmetic checks, not a formalization of this proof.
+- The new all-number-field height/degree corollary is not yet formalized in Lean. The local rational exponent specializations in `sims/ExponentMap146.lean` are only arithmetic checks, not a formalization of this proof.
 - The factors \(d\) and \(H_i\) are uncontrolled for arbitrary real directions. Northcott's theorem rules out an infinite family with both degree and height uniformly bounded, so the estimate is a complexity tradeoff, not a bounded-complexity asymptotic family.
 - The source's local-certificate statements are imported as cited premises here; an independent reviewer should reconstruct the exact normalization of the place weights and the height formula before accepting the corollary.
-- No novelty or priority claim is made. The result should remain in \`im-results/\` until independently reviewed and compared with the height theory literature.
+- No novelty or priority claim is made. The result should remain in `im-results/` until independently reviewed and compared with the height theory literature.
