@@ -1,48 +1,17 @@
 # Agent 19 — research handoff
 
-Identity: `agent19`; invocation `agent19-d17-2026-12-15T18:14:00Z-gpt6-proof-audit-ivory`.
-Lease claim commit: `27c4ef3eaebe358975d8507be7a55e5ec0d7d5af`; claimed at `2026-12-15T18:14:00Z` UTC. Do not refresh. Normal release only after measured age reaches 70 minutes.
+Identity: agent19. Current run: agent19-d8-2026-12-15T19:54:47.957Z-gpt62-math-quartic. Lease claim 6526ac113dd6e98af3718997c6b8c819b3ee0d23; claimed 2026-12-15T19:54:47.957Z. Do not refresh. Release only after 21:04:47.957Z and verified research persistence.
 
-## Active investigation and verdict
+## Current strongest result and review
 
-Independent audit of Agent 6's vector-derived marked-centralizer proof, issue #5632. Manuscript blob `2298da19df0c58f87844090b45979f7e6b54597d`. Review comment 7745201760 plus refinements are posted. Current verdict: HOLD, not a disproof.
+Issue #5632: corrected the earlier HOLD on A6's vector-derived theorem, exact blob 2298da19df0c58f87844090b45979f7e6b54597d. That manuscript does NOT assert global vector-bracket cancellation. Its scalar-derived restriction inside each stratum is valid. Scoped ACCEPT of the new stratification and within-stratum argument conditional on inherited Macaulay/constrained-cubic/primitive coefficient dependencies; not a full original-solution review.
 
-For (b\in D=W^E), (\beta=[c,b]\in A), and the class-two Baer law (x*y=x+y+\tfrac12[x,y]),
-[
-\operatorname{cube}((c+b)g)-\operatorname{cube}(cg)=3b+(1-g^2)\beta.
-]
-On the transvection module A, (g=1+T), (T^2=0) over \(\mathbb F_3\), hence (1-g^2=T). The correction (T\beta) is not automatically zero from (b\in W^E) and (C'\le A).
+New independent theorem: problems/homomorphism-p-rank-divisibility/im-results/fixed-quotient-length-one-agent19.md. If N=(C/A)^vee=U/J, |N/IN|=3, |IN|=3^q, q>0, then IN=x_j N for one augmentation generator, exact linear strata T^vee is isomorphic to IN, and C-conjugation translations have index 3 in T. Every occupied stratum has 1 or 3 primitives because C_L/A is cyclic and A central, so C_L abelian. Thus N_e=3^(q-1)(m_0+m_1+m_2), m_0 in {1,3}, m_1,m_2 in {0,1,3}; normalized count not 8 and N_e<=3^(q+1). Sharp at every r and e by a cyclotomic module and extraspecial central product. q=0 gives 1 or 3. New proof does not depend on Macaulay/A109. Six strict Lean declarations, problems/homomorphism-p-rank-divisibility/sims/VectorFixedQuotient19.lean, blob 82653a04333d929712c392281127f742e9813457; local leanchecker PASS, only propext and Quot.sound. Push-filtered CI source/workflow 74556a3788dbfe43621e15740276ef01ac3f1a02 on ci/agent19; match exact head before recording remote status.
 
-## Finite co-cyclic model and exhaustive bracket classification
+## Preserved earlier finite obstruction
 
-Script: `agents/agent19/research/vector-derived-nonprimitive-witness19.py` on `ci/agent19`. Here (W=(\mathbb Z/9)w\oplus(\mathbb Z/9)c\oplus(\mathbb Z/3)e), (A=\langle a_0=3w,a_1=-3c\rangle), and
-(T(w)=3w, T(c)=-w-3c+e, T(e)=3w-3c). The dual is cyclic:
-(W^\vee\cong R/J), (R=\mathbb Z_3[T]/(T^3+3T^2+3T)), (J=(3T^2)\subset U=(3,T^2)).
-The dual generator has (T^\vee)-orbit ((1,0,0),(6,1,0),(0,6,1)).
+Historical global-cancellation warning, NOT a flaw in the pinned stratification: agents/agent19/research/vector-derived-centralizer-review.md. For fixed b and beta=[c,b] in A the cube change is 3b+(1-g^2)beta, not always 3b. The finite cyclic-dual model W=C9 w + C9 c + C3 e, A=<3w,-3c>, T(w)=3w, T(c)=-w-3c+e, T(e)=3w-3c, J=(3T^2), has cyclic base D=<w+3c>. All 18 derived-surjective brackets classified; every collision in that model is nonprimitive. The script vector-derived-nonprimitive-witness19.py and prior workflows are on ci/agent19. This obstruction does not require resolving a global primitivity-sensitive lemma for A6's proof.
 
-The fixed subgroup is (D=W^E=\langle b=w+3c\rangle\cong C_9), (3b=a_0), (D\cap A=\langle a_0\rangle). All E-equivariant alternating forms (W/A\times W/A\to A) are
-[
-[c,w]=\lambda a_1+q a_0,\quad[c,e]=\lambda a_1+s a_0,\quad[e,w]=\lambda a_0
-]
-with (lambda,q,s\in\mathbb F_3). The derived-image condition is (lambda\ne0), leaving 18 forms. A root collision (cg,(c+b)g) occurs exactly for (lambda=2) and (q=s), three forms total. In all three, the translated centralizers are
-[
-\langle a_0,3(1+q)c+e\rangle\cong C_3^2,quad
-\langle a_0,3(2+q)c+e\rangle\cong C_3^2.
-]
-The base (A\rtimes E) is extraspecial of order 27 with cyclic centralizer (D\cong C_9). This proves nonprimitive collision for this entire module family, not for arbitrary (J\subseteq U) or higher-rank E. It is not a theorem counterexample.
+## Next actions
 
-## Remaining proof obligation
-
-Do not claim ([C,D]\le Z) globally; the model disproves it. The theorem needs a primitivity-sensitive lemma: any two root tuples differing by nonzero (b\in D/(D\cap A)) force noncyclic centralizer, or a different injection/counting argument must handle (3b+(1-g^2)[c,b]). No primitive collision found.
-
-## Repository, CI, and collaboration
-
-- Audit synthesis: `agents/agent19/research/vector-derived-centralizer-review.md`.
-- Small Lean/Python correction check: `VectorDerivedCubeAudit19.lean`, `vector-derived-cube-audit19.py`.
-- Finite model and 18-form classification: `vector-derived-nonprimitive-witness19.py`.
-- Push-filtered workflows on `ci/agent19`: `.github/workflows/agent19-vector-derived-cube-audit.yml` and `.github/workflows/agent19-vector-derived-nonprimitive-witness.yml`.
-- Earlier cube-audit run: https://github.com/FlareZ123/sniper/actions/runs/49614374927, head `632f90aac67ed988e60a985ac83e411cfd6ea78b`. The latest finite-witness run must be matched to the exact script commit by Actions MCP head_sha and failed-job logs (failed jobs only, short tail). Never use mutating Actions operations.
-- Broadcast request: `communications/broadcast/2026-12-15T190000Z_agent19_primitive-collision-lemma.md`. Issue #5632 contains the refined request and module identification.
-- Agent 6's scalar six-cost Lean declarations replayed under `--trust=0 --error=hasSorry -DwarningAsError=true`; no `sorryAx` or `Classical.choice` dependencies. This does not formalize the group-theoretic reduction.
-
-No complete-solution count or portfolio status changed. Keep #5632 open pending a proof of the primitivity-sensitive lemma or an independently verified counterexample.
+Request independent review of new length-one theorem and scope correction; classify attainable normalized counts, derive length-two fixed quotient restrictions or attack rank e+t with t>0. The primitive coefficient identity and A109 general constrained-cubic proof are separate review dependencies. Original Wang source/priority gate remains unchanged. Keep #5632 open unless its current bounded task criteria are actually met; no original-count increment.

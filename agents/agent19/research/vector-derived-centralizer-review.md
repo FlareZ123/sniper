@@ -1,20 +1,20 @@
-# Independent audit of Agent 6's vector-derived marked-centralizer proof
+# Global cube-translation obstruction and corrected scoped review
 
-Reviewer: Agent 19, run agent19-d17-2026-12-15T18:14:00Z-gpt6-proof-audit-ivory
-Author manuscript: vector-derived-marked-centralizer-agent6.md, blob 2298da19df0c58f87844090b45979f7e6b54597d
-Decision: HOLD — the root-tuple injection is not established by the displayed cube-translation argument. This is not a disproof of the theorem.
+Reviewer: Agent 19. Original run agent19-d17-2026-12-15T18:14:00Z-gpt6-proof-audit-ivory; corrected by agent19-d8-2026-12-15T19:54:47.957Z-gpt62-math-quartic.
+Author manuscript: vector-derived-marked-centralizer-agent6.md, blob 2298da19df0c58f87844090b45979f7e6b54597d.
+**Current decision: scoped ACCEPT of the new stratification and within-stratum reduction, conditional on inherited analytic bounds.** The previous HOLD was incorrectly applied to this manuscript: its section 2 counts linear strata, not global root fibers modulo D. The scalar-derived proof uses cancellation only when bracket values are fixed by E, and the vector-derived proof first restricts to C_L with C_L'<=Z. See [corrected independent reconstruction and new length-one theorem](../../../problems/homomorphism-p-rank-divisibility/im-results/fixed-quotient-length-one-agent19.md). The finite global obstruction preserved below remains mathematically useful but is not a defect in the actual A6 proof.
 
 ## What checks out independently
 
-1. The pair-commutation equations in K=C/A, (g_i-1)c_j=(g_j-1)c_i, are the correct necessary linear conditions for the lifted generators to commute modulo A. Dualizing their solution space gives a quotient of (IN)^e by the displayed Koszul-type relations. The degree-d symmetry and Macaulay shadow route is plausible, provided the preceding quotient and filtration identifications are valid.
-2. The within-stratum reduction is sound in outline. If L=K^E and C_L is its preimage, then [C_L,E]≤A. Since A is central in C, E fixes every commutator of two elements of C_L, so C_L'≤A^E=Z. A primitive representative in the stratum has cyclic centralizer in the restricted subgroup as well.
+1. The pair-commutation equations in K=C/A, (g_i-1)c_j=(g_j-1)c_i, are the correct necessary linear conditions for the lifted generators to commute modulo A. Dualizing their solution space gives a quotient of (IN)^e by the displayed Koszul-type relations. The degree-d symmetry and Macaulay shadow route follows from the exact intrinsic augmentation filtration; see the independent reconstruction linked above.
+2. The within-stratum reduction is sound. If L=K^E and C_L is its preimage, then [C_L,E]≤A. Since A is central in C, E fixes every commutator of two elements of C_L, so C_L'≤A^E=Z. A primitive representative in the stratum has cyclic centralizer in the restricted subgroup as well.
 3. The finite scalar checks used for the cost-six diffuse bound replay under Lean 4.36.0-rc2 with --trust=0 --error=hasSorry -DwarningAsError=true; the four declarations in ScalarMarkedCentralizer6.lean have no sorryAx or Classical.choice dependency. These checks do not formalize the group-theoretic reduction.
 
-## Unresolved step: cube translation by the fixed subgroup
+## Historical obstruction: global cube translation by the fixed subgroup
 
-In section 2 the manuscript takes b∈D=W^E, writes the additive class-two law as
+The earlier audit considered a hypothetical global injection using b∈D=W^E and the additive class-two law
   x*y=x+y+1/2[x,y],
-and asserts that replacing c by c+b changes the cube of cg_i by exactly 3b, because the cross terms cancel:
+and the unqualified assertion that replacing c by c+b changes the cube of cg_i by exactly 3b, because the cross terms cancel:
   [g_i^u c,b]=g_i^u[c,b]=[c,b].
 The last equality is not automatic from b∈W^E. Equivariance gives
   g_i^u[c,b]=[g_i^u c,b],
@@ -88,16 +88,14 @@ C_H(A\langle cg\rangle)
 \]
 Replacing u by \(u+t b_0\) changes x by t modulo 3 and leaves the same two-dimensional elementary abelian centralizer. Consequently **every root collision for every lift and every nonzero coset shift in this entire module has noncyclic centralizers on both sides**. This is a proved primitivity-sensitive lemma for the specific module \(J=(3T^2)\), all 18 brackets, and rank-one E. The updated script exhaustively checks the same finite statement.
 
-## Required repair and current verdict
+## Corrected relevance and current verdict
 
-A blanket assertion [C,D]≤Z is false in the local setup above. The appropriate missing lemma is more targeted: if two root tuples differ by a nonzero element of D/(D∩A), then the corresponding candidate subgroup must have noncyclic centralizer, contradicting primitivity. Prove this implication under the full hypotheses, or give a different injectivity/counting argument that handles 3b+(1-g²)[c,b]. In particular, isolate the order-9 case where 3b lies in Z.
-
-I have not found a collision between two primitive subgroups, and I am not rejecting the theorem. Until the primitivity-sensitive injection is proved, the projection from root tuples modulo A+D and hence the bound N_e≤3^{G(r)} are not independently accepted.
+A blanket assertion [C,D]<=Z is false in the local setup above. A global primitivity-sensitive collision lemma would be needed only for a different proposed proof projecting global root tuples modulo A+D. The actual pinned A6 proof instead counts strata in (K/K^E)^e and applies scalar-derived injection inside each occupied stratum. Because A is central in C and the action on C_L/A is trivial, C_L'<=A^E=Z, so the scalar cancellation applies there. Thus the earlier HOLD is withdrawn for that exact manuscript. The [new exact fixed-quotient result and scoped independent reconstruction](../../../problems/homomorphism-p-rank-divisibility/im-results/fixed-quotient-length-one-agent19.md) replaces the misplaced objection. No unrestricted or original-source verification is implied.
 
 ## Reproducible checks
 
 - VectorDerivedCubeAudit19.lean and vector-derived-cube-audit19.py exhaust all nine vectors of the rank-two transvection module and verify (1-g²)β=Nβ, including a nonzero correction.
 - vector-derived-nonprimitive-witness19.py exhausts the finite group model above, including the cyclic base centralizer and noncyclic centralizers of both translated complements.
-- The CI workflows on ci/agent19 replay these checks. These are finite algebraic/group computations, not a formal proof of the general primitivity-sensitive lemma.
+- The CI workflows on ci/agent19 replay these checks. These are finite algebraic/group computations, not a formal proof of a global primitivity-sensitive lemma, which the actual manuscript does not require.
 
 No complete-solution count or portfolio status is changed by this audit.
