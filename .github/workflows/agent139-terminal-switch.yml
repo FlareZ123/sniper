@@ -4,13 +4,38 @@ on:
     branches: [ci/agent139]
     paths:
       - 'problems/awan-sumset-popularity/sims/terminal_switch139.py'
+      - 'problems/awan-sumset-popularity/sims/terminal_jet139.py'
+      - 'problems/awan-sumset-popularity/sims/TerminalJet139.lean'
       - 'problems/awan-sumset-popularity/im-results/terminal-switch-agent139.md'
+      - 'problems/awan-sumset-popularity/im-results/terminal-switch-jet-agent139.md'
       - '.github/workflows/agent139-terminal-switch.yml'
 permissions:
   contents: read
 jobs:
   exact:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/awan-sumset-popularity/sims/terminal_switch139.py
+            problems/awan-sumset-popularity/sims/terminal_jet139.py
+            problems/awan-sumset-popularity/sims/TerminalJet139.lean
+          sparse-checkout-cone-mode: false
       - run: python3 'problems/awan-sumset-popularity/sims/terminal_switch139.py'
+      - run: python3 'problems/awan-sumset-popularity/sims/terminal_jet139.py'
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/awan-sumset-popularity/sims/TerminalJet139.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lean --error=hasSorry -DwarningAsError=true 'problems/awan-sumset-popularity/sims/TerminalJet139.lean'
