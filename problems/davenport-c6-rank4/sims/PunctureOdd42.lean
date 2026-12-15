@@ -206,6 +206,74 @@ theorem centered_cubic_odd_probe (p : List Monomial) (c : Point)
   ∀ x, polyEval p (addPoint c (negPoint x))= -(polyEval p (addPoint c x)) := by
   exact odd_probe (fun x => polyEval p (addPoint c x)) (polySymPart p c) (poly_sym p c) h0 he hp
 
+-- Complements of literal indexed masks: the total is independent of which
+-- occurrences are selected, even if labels repeat.
+def compMask {n : Nat} (b : Fin n → Bool) : Fin n → Bool := fun i => !(b i)
+
+def maskSum {n : Nat} (ys : Fin n → Point) (b : Fin n → Bool) (is : List (Fin n)) : Point :=
+  fun k => is.foldr (fun i r => (if b i then ys i k else 0)+r) 0
+
+def totalSum {n : Nat} (ys : Fin n → Point) (is : List (Fin n)) : Point :=
+  maskSum ys (fun _ => true) is
+
+theorem complement_sum {n : Nat} (ys : Fin n → Point) (b : Fin n → Bool) (is : List (Fin n)) :
+  addPoint (maskSum ys b is) (maskSum ys (compMask b) is) = totalSum ys is := by
+  funext k
+  induction is with
+  | nil => rfl
+  | cons i is ih =>
+    simp only [addPoint,maskSum,totalSum,List.foldr_cons,compMask] at ih ⊢
+    have hc : b i = false ∨ b i = true := by cases b i <;> simp
+    simp at ih
+    rcases hc with h|h <;> simp [h,Fin.zero_add] <;> rw [← ih] <;> ac_rfl
+
+theorem fcenter_reflect : ∀ c a b : F, a+b= -(c+c) → c+(-( -b + (-c))) = -a := by decide
+
+theorem fcenter_unshift : ∀ c a : F, c+(-a+(-c)) = -a := by decide
+
+def reflected {n : Nat} (c : Point) (ys : Fin n → Point) (b : Fin n → Bool) (is : List (Fin n)) : Point :=
+  addPoint (negPoint (maskSum ys (compMask b) is)) (negPoint c)
+
+theorem mask_reflect {n : Nat} (c : Point) (ys : Fin n → Point) (b : Fin n → Bool) (is : List (Fin n))
+  (hc : totalSum ys is = negPoint (addPoint c c)) :
+  addPoint c (negPoint (reflected c ys b is)) = negPoint (maskSum ys b is) ∧
+  addPoint c (reflected c ys b is) = negPoint (maskSum ys (compMask b) is) := by
+  constructor
+  · funext k
+    apply fcenter_reflect
+    have h := congrFun (complement_sum ys b is) k
+    rw [hc] at h
+    exact h
+  · funext k
+    exact fcenter_unshift (c k) (maskSum ys (compMask b) is k)
+
+/-- The omitted-position masks plus centered oddness determine every mask
+containing that position. The admissibility predicate can be binary-zero;
+only closure under taking the complement is needed. -/
+theorem puncture_completion {n : Nat} (g : Fin n) (ys : Fin n → Point) (is : List (Fin n))
+  (p : List Monomial) (c : Point) (hc : totalSum ys is = negPoint (addPoint c c))
+  (adm : (Fin n → Bool) → Prop) (hcomp : ∀ b, adm b → adm (compMask b))
+  (odd : ∀ x, polyEval p (addPoint c (negPoint x)) = -(polyEval p (addPoint c x)))
+  (known : ∀ b, adm b → b g = false → polyEval p (negPoint (maskSum ys b is)) = if ∀ i, b i = false then 1 else 0) :
+  ∀ b, adm b → polyEval p (negPoint (maskSum ys b is)) =
+    if b g = false then (if ∀ i, b i = false then 1 else 0) else
+      -(if ∀ i, compMask b i = false then 1 else 0) := by
+  intro b hb
+  cases h : b g
+  · simp only [ite_true]
+    exact known b hb h
+  · have hnot : compMask b g = false := by simp [compMask,h]
+    have he := known (compMask b) (hcomp b hb) hnot
+    have hr := mask_reflect c ys b is hc
+    have hs := odd (reflected c ys b is)
+    rw [hr.1,hr.2,he] at hs
+    simp only [Bool.true_eq_false,ite_false]
+    exact hs
+
+#print axioms complement_sum
+#print axioms mask_reflect
+#print axioms puncture_completion
+
 #print axioms eval_symPart
 #print axioms poly_sym
 #print axioms centered_cubic_odd_probe
