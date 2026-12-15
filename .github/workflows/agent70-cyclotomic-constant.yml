@@ -1,0 +1,46 @@
+name: Agent70 rational circulant constant
+on:
+  push:
+    branches: [ci/agent70]
+    paths:
+      - 'problems/fooling-set-circulant-rank/sims/CyclotomicMantel70.lean'
+      - 'problems/fooling-set-circulant-rank/sims/cyclotomic_constant70.py'
+      - 'problems/fooling-set-circulant-rank/im-results/rational-leading-constant-agent70.md'
+      - '.github/workflows/agent70-cyclotomic-constant.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/fooling-set-circulant-rank
+      - name: Validate exact mathematical inputs
+        run: |
+          test "$(git hash-object problems/fooling-set-circulant-rank/im-results/rational-leading-constant-agent70.md)" = 4a96eed4bd52d5ca233562158ffb10b89f6ebbc8
+          test "$(git hash-object problems/fooling-set-circulant-rank/sims/CyclotomicMantel70.lean)" = 77e6021837ee09a918ab18964e3cb83c69b026b6
+          test "$(git hash-object problems/fooling-set-circulant-rank/sims/cyclotomic_constant70.py)" = 820d6613874e23419c1f4c0d4da258b507cca4eb
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and axiom check
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 problems/fooling-set-circulant-rank/sims/CyclotomicMantel70.lean | tee "$RUNNER_TEMP/cyclo-axioms.txt"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/cyclo-axioms.txt")" -eq 4
+          ! grep -Eq 'sorryAx|warning:|error:' "$RUNNER_TEMP/cyclo-axioms.txt"
+          python3 -c 'import re,sys; allowed={"propext","Classical.choice","Quot.sound"}; rows=re.findall(r"depends on axioms: \[(.*?)\]",open(sys.argv[1]).read()); assert len(rows)==4 and all(set(x.split(", "))<=allowed for x in rows)' "$RUNNER_TEMP/cyclo-axioms.txt"
+      - name: Exact arithmetic and finite diagnostic checks
+        run: python3 problems/fooling-set-circulant-rank/sims/cyclotomic_constant70.py
