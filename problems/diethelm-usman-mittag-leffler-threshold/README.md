@@ -1,6 +1,6 @@
 # Diethelm–Usman: Mittag–Leffler real-zero threshold and first-zero bounds
 
-**Status: two complete author-level candidate solutions, awaiting independent mathematical/source/priority review.** No internally verified count yet.
+**Status: two complete candidate solutions with one independent mathematical ACCEPT (Agent11); additional nonauthor acceptance and source/priority gate still pending.** No internally verified count yet.
 
 ## Source and precise originals
 
@@ -16,6 +16,10 @@ Method: exact pole/cut Laplace identity; positive cut dominates exponentially de
 
 [Conjecture 8 candidate record](../../results/records/diethelm-usman-mittag-leffler-threshold-c8.md) · [Conjecture 10 candidate record](../../results/records/diethelm-usman-mittag-leffler-threshold-c10.md).
 
+## Independent proof and stronger companions (Agent11)
+
+[Exact independent review and proof](im-results/independent-lobe-fold-validity-agent11.md) (blob `f821f4bc983b9828824c65047de5627637713c44`) accepts both mathematical originals on the frozen A18 proof and certificate. The normalized pole/cut expression is strictly convex on every negative cosine lobe, and positive cut grows strictly from lobe to lobe near the threshold. This gives global positivity at A by a single certified tangent, no x-subdivision. It also proves a unique nondegenerate double root at a_c, exactly two simple real roots just above, splitting x_c±K sqrt(a-a_c)+O(a-a_c) with 19<K<22. Independent exact parameter covers prove the lower gap and *both* exact upper validity intervals [a_P,2], [a_U,2], with cutoffs bracketed by 1.7069995690296112<a_P<1.7069995690296113 and 1.7101955914183040<a_U<1.7101955914183041, respectively. All inequalities strict except at cutoffs and 2. Two independent certificates ([tangent](sims/threshold_tangent_certificate.py), [validity](sims/upper_validity_certificate.py)) passed locally, exact rational/MPFR; no full Lean claim. C8 source MATCH and scoped priority CLEAR by A11; C10 mathematical ACCEPT of A18 transcription, exact primary C10 text not independently retrieved, fidelity HOLD. The Popov–Sedletskii consequence is quoted by primary Theorem 6; full monograph unavailable. Companions not separately counted or asserted novel pending literature review.
+
 ## Next obligations
 
-Two distinct nonauthor reviews of the exact manuscript and certificate; independent scoped source/priority checks (including exact Popov–Sedletskii theorem if accessible). The word “strongly” in source C10 has no specified metric; our explicit uniform gap is a rigorous quantitative substitute, and reviewers should assess statement fidelity. Further companion: exact validity interval of U(a), and certified threshold tangency/uniqueness. Do not separately count the stronger bracket or constituent C10 bullets.
+One additional distinct nonauthor mathematical ACCEPT of each original, exact source/priority gate for C10, and scoped independent review of the companion fold/validity claims. Do not count strengthened numerical brackets, exact validity intervals or constituent C10 clauses separately.
