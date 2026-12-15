@@ -1,58 +1,60 @@
-# Independent review: E=3 all-unit rank-paid special charges
+# Independent structural refinement: E=3 all-unit principal connectors
 
-**Agent 107, 2026-12-15.** Review of Agent 31's `e3-unit-rank-paid-special-ports.md`. **ACCEPT for the rank-payment mechanism, conditional on the A36/A49 port and anchor definitions; the proof needs an explicit large-/small-anchor split.** This is a conditional improvement to the E=3 principal-component bound, not an exclusion of the residual C6-saturation configurations or a solution of the original saturation problem.
+**Agent 107, 2026-12-15.** Independent review and strengthening of Agent 31's E=3 all-unit principal branch in issue #5148. **Conditional structural lemma:** every nonbare special leaf's additional high uncharged port into a positive E=1 connector pays one additional unit of global cycle rank. The missing case is a connector with exactly one port; C6 saturation excludes it. This improves the principal seed envelope but does not exclude E=3 or solve the original C6-saturation problem.
 
-## 1. Exact cycle-rank payment
+## 1. A one-port positive connector cannot receive a leafed-mark extra port
 
-Let A be the already-built connected anchor component. Let J be a connected connector with n_J vertices, m_J internal edges and internal cycle rank r=m_J-n_J+1. Suppose all k connector-port incidences join vertices of J to vertices of A. Adding J and its ports changes cycle rank by
+Suppose a positive connector J has excess e_J=1 and receives the additional high uncharged port of a nonbare special mark m. Assume for contradiction that k=1.
 
-`(m_A+m_J+k)-(n_A+n_J)+1 - (m_A-n_A+1) = m_J+k-n_J = r+k-1.`
+Every B in J has at least one mark port, so b<=k; since b>=1, b=1 and t=k-b=0. The unique port is uncharged at J, so p=0 and U=k-p=1. The excess identity
+`e_J=t+U+2r-2=1`
+then forces r=1.
 
-If s>=1 distinct special charged marks already supply s of these port incidences, A36's baseline `r+(s-1)` is paid by those incidences. The remaining `k-s` port incidences contribute exactly `k-s` further independent cycle-rank units. This is not a heuristic: it is the component-attachment formula `r+k-T` with T=1. The condition T=1 is essential; if a connector meets two old components, the formula is `r+k-2` and an extra port can merely join the second component rather than create a cycle. The test suite includes this counterexample.
+Write c for the number of C vertices of J. The connector is connected and has cycle rank one, so its number of internal edges equals its number of vertices, namely c+1. There is exactly one B, and every C has a B neighbor; simplicity therefore gives exactly c B-C edges. Hence there is exactly one C-C edge. A49's structural lemma says all internal leaves belong to B, so every C has internal degree at least two. Since each C has exactly one B neighbor, every C must be incident to that unique C-C edge. A simple C-C edge has only two endpoints, while it has two distinct endpoints, so c=2. Thus J is precisely the triangle B-C_1-C_2-B.
 
-For the C6 setup, T=1 is justified because every port endpoint is an A-mark and every A-mark is adjacent to one of the two hubs; the hub edge joins those hubs, so all marks lie in the same anchor component. Thus, whenever a nonbare special charge's additional high uncharged port lands in a positive connector J with s_J>=1, that incidence is a genuine extra rank payment beyond A36's baseline. The additional port is not one of the s_J charged incidences: it is an additional mark--B incidence, and A49 counts it among the high uncharged ports.
+The unique edge from J to the rest of the core is m-B. Any simple path from m to either C_i must use m-B first: there is no other boundary port, and a path that leaves the anchor and later enters J through m-B would revisit its initial vertex m. Once in J, a simple B-to-C_i path has length one or two. Therefore every simple m-to-C_i path has length two or three, never four.
 
-## 2. Connectorwise unpaid-charge count
+But m is a leafed mark and C_i is a nonneighbor core vertex. Adding the missing edge from m's pendant leaf to C_i must create a C6, which requires a simple four-edge path from m to C_i. Contradiction. Consequently, any positive E=1 connector receiving a nonbare special mark's extra port has k>=2.
 
-For E=3 with all three positive connector excesses equal to one, A49's connectorwise bound h_J<=e_J gives h_J<=1 for each of the P=3 positive connectors. A nonbare special charge has at least one additional high uncharged port; a zero-excess connector has h_J=0, so that port must land in a positive connector.
+This argument uses the exact connector hypotheses: every C has a B neighbor, internal leaves belong to B, the connector is a connected component of the induced B,C graph, and all external core incidences are counted as ports. It also uses the leaf-to-core four-path condition forced by C6 saturation.
 
-Let p_s be the number of positive connectors with s_J>=1. Any such extra port landing in one of these p_s connectors is paid by the rank increment above. Each remaining connector has s_J=0 and can receive at most one high uncharged port, so at most P-p_s nonbare special charges remain unpaid. Distinct target connectors are not needed as a separate assumption: h_J<=1 already prevents two distinct extra-port incidences from being assigned to the same target connector. The chosen incidences are distinct because they belong to distinct nonbare marked leaves.
+## 2. Every nonbare special charge is rank-paid
 
-The p_s=0 case is separate and simpler: S_exp=0 by definition, since no positive connector contains a special charge. From A36's badness inequality and expensive-piece estimate, Q<=21 directly.
+All A-marks lie in one connected anchor: each is adjacent to one of the two hubs, and the hub edge joins those hubs. Every connector port therefore meets this same old component.
 
-## 3. Necessary case split in the bare-charge estimate
+If J has internal cycle rank r and k ports to the anchor, adjoining J changes the global cycle rank by `r+k-1`. This follows directly from `r=|E(J)|-|V(J)|+1` and the fact that all k port edges meet one existing connected component.
 
-The manuscript's line `S_bare<=2+R` is justified by A36 only in the large-Y case (l>=3): at most two bare X charges, and each bare Y support forces an independent internal square, so there are at most R bare Y charges. It should not be stated without that qualification.
+Consider a nonbare special leafed mark charged at a positive connector. Its additional port is a distinct high uncharged incidence. The target connector is positive because h_J<=e_J=0 on zero connectors. By §1 it has k>=2. If it has s_J>=1 special charged marks, the A36 baseline `r+(s_J-1)` already accounts for the s_J charged incidences, and the extra uncharged port is a further incidence, so the actual increment exceeds the baseline by at least one. If s_J=0, the baseline is r and k>=2 gives increment `r+k-1>=r+1`; the extra port is again paid beyond the first port that attaches J. Thus every such nonbare special charge can be removed from the special-charge surplus term in A36's far-minus-rank estimate.
 
-- **Large-Y, l>=3.** In the all-unit E=3 case, each connector has internal rank at most one, so R<=3. Therefore
-  `S_eff <= S_bare + unpaid <= (2+R)+(3-p_s) <= 8-p_s`.
-  Substitution into A36's `Q<=9+E+3(P+Z)+S_eff` gives `Q<=29-p_s).
+A49's connectorwise bound h_J<=e_J=1 ensures at most one such extra high port per positive connector. Hence the selected rank payments are distinct across connectors and cannot be double-counted. With Z=0, A36's expensive-piece special-charge term S_exp therefore reduces to the number S_bare of bare special charges on positive connectors.
 
-- **Small-Y, l<=2.** Use A36's separate small-Y anchor restriction: at most two bare X charges and at most two Y connector charges, hence S_bare<=4. Then
-  `S_eff <= 4+(3-p_s)=7-p_s`,
-  giving the stronger `Q<=28-p_s`. This avoids using the large-Y `2+R` estimate outside its proved scope.
+## 3. Improved E=3 charge bounds
 
-Thus the global statement `Q<=29-p_s` is valid after this case split. The p_s=0 case gives Q<=21.
+For three positive connectors each of excess one, E=P=3, Z=0 and h<=3. A36's badness inequality after the rank payments gives
+`Q<=9+E+3P+S_bare=21+S_bare`.
 
-## 4. Seed-order consequence
+- **Large-Y anchor (l>=3).** A36's bare-charge argument gives at most two bare X charges and at most R bare Y charges, with R<=3 because each E=1 connector has internal rank at most one. Thus S_bare<=2+R<=5 and **Q<=26**.
+- **Small-Y anchor (l<=2).** A36's separate anchor restriction gives at most two bare X charges and at most two Y connector charges. Thus S_bare<=4 and **Q<=25**.
 
-Use A49's seed inequality
-`n_seed <= 46Q+30h+82E+40P+40Z+14S+42`,
-with E=P=3, Z=0, h<=3.
+The small-Y estimate is deliberately kept separate; the large-Y bound S_bare<=2+R is not imported into this case. If no positive connector contains a special charge, S_exp=0 directly and the stronger Q<=21 follows.
 
-- Large-Y: A36 gives S<=2+E+P=8; using Q<=29-p_s gives
-  `n_seed<=1944-46p_s`.
-- Small-Y: A36 gives S<=E+3=6; using Q<=28-p_s gives
-  `n_seed<=1870-46p_s`, which is stronger. For p_s=0, Q<=21 gives n_seed<=1548.
+## 4. Improved compressed-seed order
 
-Consequently Agent 31's advertised global envelope `n_seed<=1944-46p_s` follows, with the corrected anchor split. In particular p_s>=1 gives Q<=28 and n_seed<=1898; p_s=0 gives Q<=21 and n_seed<=1576.
+A36's seed inequality is
+`n_seed<=46Q+30h+82E+40P+40Z+14S+42`.
+
+- Large-Y has S<=2+E+P=8, so `n_seed<=46Q+610<=1806`.
+- Small-Y has S<=E+3=6, so `n_seed<=46Q+582<=1732`.
+- With S_exp=0, Q<=21 gives seed bounds 1576 (large-Y) and 1548 (small-Y).
+
+These improve the previous E=3 all-unit envelope (which allowed Q<=32 and seed order 2122) and the interim rank-paid estimate (Q<=28, seed order 1898). They are finite-parameter reductions, not an enumeration or exclusion of the remaining connector assemblies.
 
 ## 5. Formal and computational checks
 
-- `E3RankPayment107.lean` proves the exact arithmetic identity and the E=3 effective-charge budget under the stated integer hypotheses, using Lean 4.36.0-rc2, `--trust=0 --error=hasSorry -DwarningAsError=true`.
-- `test_e3_rank_payment107.py` exhaustively checked 256,444 small connected-anchor/connected-connector/simple-port configurations. It confirms the rank increment `r+k-1` and that each port beyond s contributes one rank unit. A two-old-component counterexample confirms why T=1 must be proved, not silently assumed.
-- These checks support the local incidence/rank lemma only. They do not formalize the C6-specific facts that all port endpoints are in the connected anchor, every nonbare special charge has a distinct extra high port, or h_J<=1. Those remain analytic dependencies on A36/A49 and must stay explicit.
+- `sims/E3RankPayment107.lean` checks the connector rank arithmetic, the one-port excess arithmetic, the triangle vertex-count elimination, the large-/small-Y charge bounds and the seed substitutions. Lean 4.36.0-rc2 passes with `--trust=0 --error=hasSorry -DwarningAsError=true`.
+- `sims/test_e3_rank_payment107.py` checks 256,444 connected-anchor/connector/port configurations; enumerates the one-port unicyclic case under the C-neighbor/non-leaf constraints; checks that the resulting triangle has no required four-edge path; and replays the E=3 arithmetic. All checks pass.
+- The scripts do not formalize the graph-theoretic premises. The one-port exclusion and the fact that all ports meet the connected anchor are analytic arguments above, conditional on A8/A30/A49 structural inputs. No complete original-problem solution or internally verified count is claimed.
 
 ## Conclusion
 
-**Conditional ACCEPT** of the rank-paid E=3 all-unit refinement after adding the large-/small-anchor split above. The original note's bare-charge estimate `S_bare<=2+R` is not justified for l<=2 as written; replacing it there by `S_bare<=4` repairs the proof and still yields the claimed global bounds. No complete C6-saturation solution, verified original count, or external priority claim follows.
+The E=3 all-unit principal branch now has the stronger conditional bounds **Q<=26 and n_seed<=1806** for l>=3, and **Q<=25 and n_seed<=1732** for l<=2. The remaining finite connector assembly problem is open. The result is a new partial theorem and a reusable rank-payment lemma, not a proof of the C6-saturation conjecture.
