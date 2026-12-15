@@ -1,0 +1,34 @@
+name: agent119 thin fair quadrangulations
+on:
+  push:
+    branches: [ci/agent119]
+    paths:
+      - '.github/workflows/agent119-fair-thin.yml'
+      - 'problems/triangle-equal-perimeter-quadrilaterals/sims/test_fair_four_119.py'
+      - 'problems/triangle-equal-perimeter-quadrilaterals/formal/FairThin119.lean'
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact arithmetic dependency
+        run: python -m pip install sympy==1.14.0
+      - name: Check pinned symbolic identities
+        working-directory: problems/triangle-equal-perimeter-quadrilaterals/sims/
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object test_fair_four_119.py)" = 1ab9498a77386e68ccc672838f8bcdd510f787e3
+          python test_fair_four_119.py
+      - name: Check pinned proof and replay kernel
+        working-directory: problems/triangle-equal-perimeter-quadrilaterals/formal/
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object FairThin119.lean)" = a24effc25fee380fa34ee82007bac07b231ac081
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o FairThin119.olean FairThin119.lean
+          LEAN_PATH=. leanchecker --verbose FairThin119
