@@ -3,7 +3,7 @@ on:
   push:
     branches: [ci/agent50]
     paths:
-      - '.github/workflows/agent133-two-primary-excess.yml'
+      - '.github/workflows/agent50-two-primary-excess.yml'
       - 'problems/overpartition-missing-integer-dyadic/sims/TwoPrimaryExcess133.lean'
       - 'problems/overpartition-missing-integer-dyadic/sims/test_two_primary_excess133.py'
 permissions:
