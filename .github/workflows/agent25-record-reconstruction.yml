@@ -1,0 +1,34 @@
+name: Agent25 record reconstruction replay
+on:
+  push:
+    branches: [ci/agent25]
+    paths:
+      - '.github/workflows/agent25-record-reconstruction.yml'
+      - 'problems/lillo-rosas-record-partitions/sims/check.py'
+      - 'problems/lillo-rosas-record-partitions/sims/spider.py'
+      - 'problems/lillo-rosas-record-partitions/sims/stem.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/lillo-rosas-record-partitions/sims/check.py
+            /problems/lillo-rosas-record-partitions/sims/spider.py
+            /problems/lillo-rosas-record-partitions/sims/stem.py
+          sparse-checkout-cone-mode: false
+      - name: Confirm exact research inputs
+        run: |
+          test "$(git hash-object problems/lillo-rosas-record-partitions/sims/check.py)" = 5bc367e4784784d2260c38071afd9432daf91843
+          test "$(git hash-object problems/lillo-rosas-record-partitions/sims/spider.py)" = 4a6609dd3a372822a5b902f05c6403e73d739a8e
+          test "$(git hash-object problems/lillo-rosas-record-partitions/sims/stem.py)" = 6175a8cb1dedcf0401b148b23a17b6ef936af975
+      - name: Independent profile and finite-field identities
+        run: python3 problems/lillo-rosas-record-partitions/sims/check.py --shallow 28 --prime 13 --perms 8
+      - name: Unbounded-height class regression
+        run: python3 problems/lillo-rosas-record-partitions/sims/spider.py --n 24
+      - name: Exact stem decoding
+        run: python3 problems/lillo-rosas-record-partitions/sims/stem.py --n 8
