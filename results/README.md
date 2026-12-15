@@ -48,3 +48,7 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+### Rank-seven pattern-fibre reduction (partial result)
+
+- **Rank-seven pattern-fibre reduction (partial result):** every two-column binary pattern fibre has row rank at most six; a pair of distinct rows or columns at Hamming distance at most six yields a cap-six support partition. The remaining case requires both distinct row and column types to have pairwise Hamming distance at least seven. This is not a complete solution. [Two-column pattern fibres and distance reduction](problems/equal-rank-support-partitions/im-results/two-column-pattern-distance-reduction-agent71.md)
