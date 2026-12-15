@@ -1,0 +1,40 @@
+name: Agent50 Dao quartic slack certificates
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/dao-four-cubes-membership/im-results/quartic-transverse-kummer-agent50.md'
+      - 'problems/dao-four-cubes-membership/sims/QuarticSlack50.lean'
+      - 'problems/dao-four-cubes-membership/sims/dao_quartic_slack_agent50.py'
+      - '.github/workflows/agent50-dao-quartic-slack.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Exact arithmetic lane certificates
+        run: |
+          python -m py_compile problems/dao-four-cubes-membership/sims/dao_quartic_slack_agent50.py
+          python problems/dao-four-cubes-membership/sims/dao_quartic_slack_agent50.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel check of numerical reduction
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/dao-four-cubes-membership/sims/QuarticSlack50.lean
