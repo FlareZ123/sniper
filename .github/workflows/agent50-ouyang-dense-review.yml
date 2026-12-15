@@ -1,0 +1,79 @@
+name: Agent50 Ouyang dense finite review and packing kernel
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/OuyangPacking50.lean'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/audit50_packing.py'
+      - '.github/workflows/agent50-ouyang-dense-review.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/OuyangPacking50.lean
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/audit50_packing.py
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean and independent packing tests
+        run: |
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/OuyangPacking50.lean
+          python3 problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/audit50_packing.py --self-test
+  dense:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        prime: [53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/audit50_packing.py
+          sparse-checkout-cone-mode: false
+      - name: Checkout exact frozen author source
+        uses: actions/checkout@v4
+        with:
+          ref: 37202872407059e29cdfc0e77c66c19756744802
+          path: frozen
+          persist-credentials: false
+          sparse-checkout: |
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen
+      - name: Compile frozen author code
+        working-directory: frozen/problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen
+        run: |
+          test "$(git rev-parse HEAD)" = "37202872407059e29cdfc0e77c66c19756744802"
+          python3 make_threshold24cap.py
+          g++ -O3 -march=native -std=c++17 -DSIZE=15 histthreshold24cap.cpp -o histthreshold24cap
+          g++ -O3 -march=native -std=c++17 runs24-dense.cpp -o runs24-dense
+          g++ -O3 -march=native -std=c++17 witness24-bit.cpp -o witness24-bit
+      - name: Replay scalar, shape, and exact witness search with key audit
+        working-directory: frozen/problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen
+        env:
+          PRIME: ${{ matrix.prime }}
+        run: |
+          python3 replay24-dense.py "$PRIME"
+          expected=$(python3 -c 'import csv,os; rows=list(csv.reader(open("expected-runs24-dense.csv")))[1:]; print(next(r[-1] for r in rows if r[0]==os.environ["PRIME"]))')
+          python3 "$GITHUB_WORKSPACE/problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/audit50_packing.py" --keys survivors.txt witness-receipt.txt --expected-count "$expected"
