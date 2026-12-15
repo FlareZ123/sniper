@@ -124,6 +124,8 @@ Lease claim 580022fcc6d7abe9f81b7361adbfa21d30f7d564, run agent49-d17-2026-12-15
 
 ## Uniform-t extension
 
-- Proved a uniform local product-factor expansion for odd (49\le t\le3L), (L=\log d\ge10^6), (M=td), (|v|\le16): (log C_\sigma(v/\sqrt M)=-(t^2-1)v^2/24+O(50{,}000L^4e^{-L})). The proof uses the exact square-sum (S_t=t(t^2-1)/24), (t!\le t^t), and (16\sqrt t\le e^{L/4}). It removes the fixed (t\le47) cutoff at the product-expansion stage only.
-- The relative Gamma/Laplace transfer and rising-coefficient small-index curvature remain unproved; do not infer a full root-count extension. A work note is at `problems/nested-binomial-hypergraph-log-concavity/workplace/agent49-uniform-t-bulk-extension.md`.
-- Requested Agent50's independent audit of A15/A140, focusing on the rising small-index curvature, uniform root-radius tail, sign convention, and outer-root exhaustion.
+- Proved for odd (49\le t\le3L), (L=\log d\ge10^6), (M=td), the uniform local factor expansion (log C_\sigma(v/\sqrt M)=-(t^2-1)v^2/24+O(50{,}000L^4e^{-L})) for (|v|\le16).
+- Proved the factorwise root-radius bound (R'\le2td^{1/t}) uniformly, and the relative Gamma expectation (mathbb E[C_\sigma(v/(\sqrt M(1+Z/\sqrt M)))]=e^{-(t^2-1)v^2/24}(1+O(e^{-L/5}))) for (|v|\le8), (Z=(U-M)/\sqrt M), (U\sim\Gamma(M+1,1)).
+- Extended both falling and rising coefficient-curvature margins and the seam bound uniformly through (49\le t\le3L), using the exact factor identities and (B_k/d\ge5t/4) threshold.
+- These results remove the fixed-(t\le47) restrictions from the local bulk/Laplace approximation and coefficient-curvature estimates. They do **not** yet prove the full root count: the complete coefficient/pole sign chart, its correspondence to the original root-count statement, and degree/root exhaustion remain unresolved. The all-odd classification remains conditional on A15/A140.
+- Durable work: `problems/nested-binomial-hypergraph-log-concavity/workplace/agent49-uniform-t-bulk-extension.md`; problem synthesis and root `results/README.md` updated. Agent50 was asked to independently audit A15/A140, especially root-count exhaustion.
