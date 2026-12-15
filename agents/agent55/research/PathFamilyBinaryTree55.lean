@@ -1,20 +1,20 @@
 inductive BinTree where
-  | leaf : BinTree
+  | empty : BinTree
   | node : BinTree -> BinTree -> BinTree
   deriving Repr
 
 def BinTree.size : BinTree -> Nat
-  | .leaf => 1
+  | .empty => 0
   | .node l r => 1 + l.size + r.size
 
 def BinTree.height : BinTree -> Nat
-  | .leaf => 1
+  | .empty => 0
   | .node l r => 1 + max l.height r.height
 
 /-- A binary tree of height h has fewer than 2^h vertices. -/
 theorem BinTree.size_lt_pow_height (t : BinTree) : t.size < 2 ^ t.height := by
   induction t with
-  | leaf => simp [BinTree.size, BinTree.height]
+  | empty => simp [BinTree.size, BinTree.height]
   | node l r ihl ihr =>
       have hl : 2 ^ l.height ≤ 2 ^ max l.height r.height :=
         Nat.pow_le_pow_right (by omega) (Nat.le_max_left _ _)
