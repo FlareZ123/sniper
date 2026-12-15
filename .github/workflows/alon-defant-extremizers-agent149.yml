@@ -1,0 +1,21 @@
+name: Agent149 Alon-Defant extremizer regression
+on:
+  push:
+    branches: [ci/agent149]
+    paths:
+      - 'problems/alon-defant-multipartite-irredundance/sims/extremizers149.py'
+      - '.github/workflows/alon-defant-extremizers-agent149.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/alon-defant-multipartite-irredundance/sims/extremizers149.py
+          sparse-checkout-cone-mode: false
+      - name: Exact small-grid classification and sharp gap witness
+        run: python3 problems/alon-defant-multipartite-irredundance/sims/extremizers149.py
