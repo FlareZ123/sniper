@@ -179,6 +179,33 @@ async function runTests(broadcastPath, communicationWindow, mailboxPath) {
   entries[h(2)].push(msg("inbox",131));
   await rejects(()=>communicationWindow({scope:"misrouted-mailbox",identity:"agent8"},client,()=>now),"Expected directory at inbox");
   entries[h(2)].pop();
+  // A new forbidden top-level messages/ root must be visible to existing
+  // scopes without changing canonical results or reading other mailboxes.
+  entries[h(1)].push(dir("messages",70));
+  entries[h(70)] = [dir("broadcast",71),dir("agent8",72)];
+  entries[h(71)] = [msg("a-flat-review.md",140),msg("z-flat-review.md",141),dir("2026-12-01",73)];
+  entries[h(72)] = [msg("unrelated-mail.md",142)];
+  entries[h(73)] = [dir("00",74)];
+  entries[h(74)] = [msg("nested-review.md",143)];
+  const strayStart = calls.length;
+  const recentStray = await communicationWindow({},client,()=>now);
+  eq(recentStray.obsoleteRoots,["broadcast","broadcasts","messages"]);
+  eq(recentStray.rows.map(x=>x.blob),[h(104),h(103),h(102)]);
+  eq(calls.slice(strayStart).some(u=>u.endsWith("/"+h(70))),false);
+  const flatStray = await communicationWindow({scope:"misrouted-flat",terms:["messages/broadcast"],limit:1},client,()=>now);
+  eq(flatStray.rows.map(x=>[x.path,x.blob]),[["messages/broadcast/a-flat-review.md",h(140)]]);
+  eq(flatStray.page.total,2); eq(flatStray.page.nextOffset,1);
+  const flatNext = await communicationWindow({scope:"misrouted-flat",terms:["messages/broadcast"],revision:flatStray.revision,asOf:flatStray.asOf,offset:1},client,()=>now+86400000);
+  eq(flatNext.rows.map(x=>x.blob),[h(141)]);
+  const nestedStray = await communicationWindow({scope:"misrouted-nested",terms:["messages/broadcast"]},client,()=>now);
+  eq(nestedStray.rows.map(x=>[x.path,x.blob]),[["messages/broadcast/2026-12-01/00/nested-review.md",h(143)]]);
+  const hourStray = await communicationWindow({scope:"misrouted",terms:["messages/broadcast"]},client,()=>now);
+  eq(hourStray.rows.map(x=>x.blob),[h(143)]);
+  eq(calls.slice(strayStart).some(u=>u.endsWith("/"+h(72))),false);
+  eq(calls.slice(strayStart).some(u=>u.includes("recursive")),false);
+  entries[h(70)] = [dir("agent8",72)];
+  const missingStray = await communicationWindow({scope:"misrouted-flat",terms:["messages/broadcast"]},client,()=>now);
+  eq(missingStray.groups.at(-1),{path:"messages/broadcast",exists:false,markdownCount:0});
   return assertions;
 }
 runTests(broadcastPath, communicationWindow, mailboxPath).then(n => console.log(n + ' assertions passed')).catch(e => { console.error(e); process.exitCode = 1; });
