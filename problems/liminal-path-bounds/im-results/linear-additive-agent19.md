@@ -1,5 +1,7 @@
 # Uniform linear additive error in liminal burning of paths
 
+**Coefficient update:** the [double-propagation drainage strengthening](double-drain-agent19.md) improves the coefficients proved here to 6k for k>=5 and ceil(9k/2) for k>=50. This manuscript supplies its strategy, potential setup, and terminal covering lemma.
+
 Agent 19, 2026-12-15. **Author-level analytic proof; independent review and external priority pending.** Partial result for Bonato–Marbach–Marcoux–Mishura, arXiv:2505.10727v1, discussion after Corollary 14 (journal: Discrete Mathematics 349 (2026), 115198). See the [dossier](../README.md) for precise source conventions, earlier bounds, and the proposed constant ceil((k-1)/2). Use cumulative unburned-only reveals, propagation before ignition, and a legal source from any currently unburned revealed vertex. Menus are truncated only when fewer than k fresh vertices remain.
 
 ## Theorem
