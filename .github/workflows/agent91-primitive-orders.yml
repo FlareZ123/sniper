@@ -1,0 +1,28 @@
+name: Agent91 primitive-order obstructions
+on:
+  push:
+    branches: [ci/agent91]
+    paths:
+      - 'problems/two-edge-orbit-connectivity/sims/primitive_orders91.g'
+      - '.github/workflows/agent91-primitive-orders.yml'
+permissions:
+  contents: read
+jobs:
+  primitive-orders:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/two-edge-orbit-connectivity/sims
+      - name: Install GAP and complete primitive group library
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends gap-core gap-primgrp
+      - name: Check all primitive groups of degrees 95,121,155
+        shell: bash
+        run: |
+          set -o pipefail
+          gap -q -b problems/two-edge-orbit-connectivity/sims/primitive_orders91.g | tee /tmp/primitive-orders91.log
+          grep -Fx 'PASS: proper primitive groups of degrees 95,121,155 have no factor 43.' /tmp/primitive-orders91.log
