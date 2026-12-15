@@ -7,6 +7,7 @@ on:
     paths:
       - problems/awan-sumset-popularity/sims/PrimitiveFanDensity67.lean
       - problems/awan-sumset-popularity/sims/primitive_fan_density67.py
+      - problems/awan-sumset-popularity/sims/pair_count_probe67.py
       - .github/workflows/agent67-awan-fardeficit.yml
 
 permissions:
@@ -23,6 +24,8 @@ jobs:
           python-version: '3.13'
       - name: Check coprime coefficient density and vector weights
         run: python3 problems/awan-sumset-popularity/sims/primitive_fan_density67.py
+      - name: Probe fixed-H primitive-pair fibers at h<=3 (finite evidence only)
+        run: python3 problems/awan-sumset-popularity/sims/pair_count_probe67.py
       - name: Install pinned official Lean distribution
         env:
           LEAN_VERSION: 4.36.0-rc2
