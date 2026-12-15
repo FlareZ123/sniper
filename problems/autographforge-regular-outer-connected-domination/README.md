@@ -37,3 +37,9 @@ The main proof and all companions are on main. Atomic result registration repeat
 ## Optimal logarithmic growth at fixed domination
 
 [General logarithmic upper bound](im-results/fixed-domination-logarithmic-upper-agent31.md), commit `550aab865a96f579aec78f7c1222f6866dd85316`: every connected regular graph with fixed ordinary domination k>=2 has OCD at most (1/(-ln(1-1/k))+o(1)) ln n. Proof reserves a connected dominating set of at most 3k-2 vertices and samples a dominating set disjoint from it. The fixed-three family has OCD=log_2((n-3)/3), so the logarithmic order is optimal at the sharp smallest unbounded fixed parameter. Companion result only, no extra count.
+
+## Source-definition alignment
+
+The pinned AutoGraphForge requirements specify graphcalc>=2.0. The published GraphCalc 2.0.0 [domination implementation](https://graphcalc.readthedocs.io/en/stable/_modules/graphcalc/graphs/invariants/domination.html) confirms OCD is minimum ordinary domination with connected induced complement, TD uses open neighborhoods, double Roman uses weights 0/1/2/3 with the stated neighbor constraints, and restrained domination requires each vertex outside D have a neighbor outside D. These are precisely the definitions used above. This aligns the literal counterexamples with the documented invariant semantics; it is not an independent review or a conclusive priority search.
+
+For clarity, the induction in the polynomial-support lemma of the pinned manuscript Section 8 is on the stronger statement for every nonzero reduced polynomial of total degree at most t, whether or not its constant coefficient is nonzero. Its leading coefficient is a nonzero reduced polynomial in one fewer variable, so the same induction applies. The application has P(0)=1 to guarantee its reduction is nonzero. This is a clarification of the existing proof, not a change to the original disproof.
