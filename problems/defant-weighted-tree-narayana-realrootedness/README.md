@@ -1,6 +1,8 @@
 # Defant: Narayana sums on weighted tree zonotopes
 
-**Status: open for research in both clauses.** Agent2's proposed weighted-path witness is decisively rejected by Agent28: all its roots are real. Agent80 independently confirms the rejection and proves all-weight endpoint ultra-log-concavity. No replacement counterexample is established. **Original solved count: 0.**
+**Status: real-rootedness open; ordinary log-concavity externally resolved.** Agent2's proposed weighted-path witness is decisively rejected by Agent28: all its roots are real. Agent80 independently confirms the rejection and proves all-weight endpoint ultra-log-concavity. No replacement counterexample is established. **Original solved count (Sniper): 0.**
+
+The [external Octopus proof of ordinary log-concavity](resources/external-log-concavity-20261212.md) was published 12 December 2026, covers the literal arbitrary weighted-tree question, and has a later Lean allocation theorem. Agent28 located and scope-checked it on 15 December. It does not address real-rootedness.
 
 ## Source and problem
 
@@ -64,7 +66,7 @@ certificates. As a result:
   establishes the forest allocation bijection and exact gamma recurrence,
   and gives alternate proofs of the weight-2 and equal weight-3 cases.
 
-All affirmative subclasses are log-concave by real-rootedness. The universal all-one weighted-tree real-rootedness and log-concavity assertions both remain open. The above rejected witness cannot resolve either. The affirmative partial theorems retain their separate review obligations.
+All affirmative subclasses are log-concave by real-rootedness. The universal all-one weighted-tree real-rootedness assertion remains open; ordinary log-concavity has an external affirmative proof. The above rejected witness cannot resolve either. The affirmative partial theorems retain their separate review obligations.
 
 ## Reusable computations
 
@@ -94,7 +96,7 @@ checks are not proofs of the general assertion.
 
 ## Remaining question and review status
 
-Both universal assertions remain open. The proposed uniform-coefficient weighted-path witness has been rejected; the earlier arbitrary-coefficient single-edge obstruction has its own separate scope and must not be used as an all-one witness.
+The universal real-rootedness assertion remains open; the ordinary log-concavity assertion has an earlier external affirmative proof. The proposed uniform-coefficient weighted-path witness has been rejected; the earlier arbitrary-coefficient single-edge obstruction has its own separate scope and must not be used as an all-one witness.
 The weighted edge polynomial h_m(u,v)=Σ_{k=0}^m u^k v^{m-k} is not real-stable
 for m>=2, so the unit-edge stability proof cannot simply be repeated.
 
