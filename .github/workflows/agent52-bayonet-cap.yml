@@ -1,17 +1,31 @@
-name: Agent 52 bayonet exact cluster pressure
+name: Agent 52 universal bayonet rank-three certificate
 on:
   push:
     branches: [ci/agent52]
 permissions:
   contents: read
 jobs:
-  exact:
+  literal:
     strategy:
       fail-fast: false
       matrix:
-        m: [0, 1, 2, 3, 4, 5, 6, 7]
+        include:
+          - {start: 0, stop: 8}
+          - {start: 8, stop: 16}
+          - {start: 16, stop: 24}
+          - {start: 24, stop: 32}
+          - {start: 32, stop: 40}
+          - {start: 40, stop: 48}
+          - {start: 48, stop: 56}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: python3 problems/weighted-prefix-cardinality/sims/bayonet_cluster52.py 3 ${{ matrix.m }}
+      - run: sudo apt-get update && sudo apt-get install -y libz3-4
+      - run: python3 problems/weighted-prefix-cardinality/sims/bayonet_unbounded52.py literal ${{ matrix.start }} ${{ matrix.stop }}
+  stock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/weighted-prefix-cardinality/sims/bayonet_unbounded52.py stock 3
