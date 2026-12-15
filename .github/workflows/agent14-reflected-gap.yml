@@ -1,0 +1,26 @@
+name: Agent 14 exact reflected-gap census
+on:
+  push:
+    branches:
+      - ci/agent14
+    paths:
+      - '.github/workflows/agent14-reflected-gap.yml'
+      - 'problems/binomial-derivative-fingerprint/sims/degree2_deletion14.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exhaust the finite comparable-gap region
+        shell: bash
+        run: |
+          set -euo pipefail
+          python problems/binomial-derivative-fingerprint/sims/degree2_deletion14.py | tee census.txt
+          grep -F 'FINAL limit 65536 tested 371479 excluded 1610257640 blocks 1849415 max 1188 4722' census.txt
+          grep -E '^FINAL .* hits \[\]$' census.txt
