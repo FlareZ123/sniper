@@ -19,6 +19,16 @@ def A(n: int) -> int:
 def B(n: int) -> int:
     return comb(n + 4, 4)
 
+# Finite regression for the Hensel-surjectivity statement (the proof is in the note).
+prime_power_lifts_checked = 0
+for prime in RIGID:
+    for exponent in range(1, 5):
+        modulus = prime ** exponent
+        image = {A(n) ** 2 % modulus for n in range(modulus)}
+        targets = {1 + prime * t for t in range(prime ** (exponent - 1))}
+        assert targets <= image, (prime, exponent, targets - image)
+        prime_power_lifts_checked += len(targets)
+
 def primes_through(n: int) -> list[int]:
     sieve = [True] * (n + 1)
     sieve[0:2] = [False, False]
@@ -76,6 +86,7 @@ print({
     "rigid_primes_through_67": list(RIGID),
     "nonrigid_witness_count": len(WITNESSES),
     "finite_prime_cases_checked": len(small_odd_primes),
+    "prime_power_lift_targets_checked": prime_power_lifts_checked,
     "exact_1001_divisible_double_levels": [
         {"h": h, "D": D, "pairs": [list(pairs[0]), list(pairs[1])],
          "primitive_rotation": list(rotation)}
