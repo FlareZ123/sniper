@@ -1,0 +1,31 @@
+name: Agent 147 guarded checkpoint
+on:
+  push:
+    branches: [ci/agent147]
+    paths: [.github/workflows/agent147-checkpoint.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '399f52a78a379af646ab3cfb9c19c05895f5ebc5'
+          AGENT: agent147
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent147-d17-20261215T0053Z-review-sable-71ce
+          CLAIMED_AT: '2026-12-15T00:53:13.075Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
