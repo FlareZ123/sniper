@@ -1,0 +1,64 @@
+name: Agent90 q12 low mutual closure and mixed zero cap
+on:
+  push:
+    branches:
+      - ci/agent90
+    paths:
+      - '.github/workflows/agent90-q12-low-closure.yml'
+      - 'problems/edge-mapping-exclusive-ps/sims/one_mutual_q12_90_v4.py'
+      - 'problems/edge-mapping-exclusive-ps/sims/low_mutual_q12_90_v4.py'
+      - 'problems/edge-mapping-exclusive-ps/sims/q12_tight90.py'
+      - 'problems/edge-mapping-exclusive-ps/sims/mixed_closed90.py'
+      - 'problems/edge-mapping-exclusive-ps/sims/mixed_path_orbit90.py'
+      - 'problems/edge-mapping-exclusive-ps/im-results/FourSiteQ12ZeroCap90.lean'
+      - 'problems/edge-mapping-exclusive-ps/im-results/q12-low-closure90-manifest.json'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pinned Lean distribution
+        run: |
+          curl -L --fail --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Reproduce and check exact projection
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euxo pipefail
+          lean --version
+          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/sims/pure12_four90.py')" = 317a189bd36d49c381fe9a10da86f068edc39874
+          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/sims/Mask594LRAT33.lean')" = b2009d49053c698eda8f7f8c0e87de0cca367e82
+          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/sims/closed12_onepath90.py')" = b0f354c32f2c10a0ddbb5b9495f2118c1007361f
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/edge-mapping-exclusive-ps/im-results/FourSiteQ12ZeroCap90.lean'
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -c /tmp/check.c 'problems/edge-mapping-exclusive-ps/sims/Mask594LRAT33.lean'
+          leanc -O2 -o /tmp/check /tmp/check.c
+          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/sims/q12_cnf90.py')" = f22ebf6ef597d22aa4f268fc04901d61a5866e73
+          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/sims/one_mutual_q12_90_v4.py')" = f274a22dfead36672a8b33b3dc7c0ac71a8e2a70
+          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/sims/low_mutual_q12_90_v4.py')" = 8f41afd049db4ef28a1327d4a78d6d79c378e08a
+          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/sims/mixed_hidden90.py')" = 0987c2ac17f16a27caa371c5737ae50ae7b78f1c
+          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/sims/mixed_closed90.py')" = d2c9f9ece46d5729f99e37db268b33f7d44c1fdc
+          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/sims/q12_tight90.py')" = f42b10f72e2984af187f43c6f653da115dafaa34
+          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/sims/mixed_path_orbit90.py')" = cff8a7b121ae53d22914fd42f2b34f4b01b36baa
+          python3 - <<'PY'
+          import json, os, subprocess
+          p='problems/edge-mapping-exclusive-ps/'
+          rows=json.load(open(p+'im-results/q12-low-closure90-manifest.json'))
+          for k,x in enumerate(rows):
+              if k%2!=int(os.environ['SHARD']): continue
+              root='/tmp/replay-'+x['mode']+'-'+str(x['index'])
+              args=['python3',p+'sims/'+('mixed_path_orbit90.py' if x['mode']=='orbit' else x['mode']+'_mutual_q12_90_v4.py'),'--level',str(x['level']),'--root',root,'--checker','/tmp/check','--limit','600']
+              if x['mode']!='orbit': args+=['--index',str(x['index'])]
+              subprocess.run(args,check=True)
+              r=json.load(open(root+'/manifest.json'))
+              assert r['status']=='LEAN_UNSAT' and r['cnf_sha256']==x['cnf_sha256']
+              print('PASS exact necessary formula',x['mode'],x['index'],flush=True)
+          PY
