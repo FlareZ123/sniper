@@ -1,0 +1,31 @@
+name: Agent71 twin-pair capture
+on:
+  push:
+    branches: [ci/agent71]
+    paths:
+      - 'problems/wowii-389a-degree-quartile-2domination/formal/TwinPairCapture71.lean'
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/check_twin_pair_capture71.py'
+      - '.github/workflows/agent71-twin-pair.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check exact artifact identities
+        run: |
+          echo 'bb46b156bea8a6eafed5cfa989898c3df0163c28e41c998f16b5fe10833bc09e  problems/wowii-389a-degree-quartile-2domination/formal/TwinPairCapture71.lean' | sha256sum -c
+          echo '2c8b8415df43fb548dafdafc7a5e052067f5a99bd90e66f5328337e5e02d9a72  problems/wowii-389a-degree-quartile-2domination/sims/check_twin_pair_capture71.py' | sha256sum -c
+      - name: Strict Lean replay and axiom audit
+        run: |
+          set -euo pipefail
+          cd problems/wowii-389a-degree-quartile-2domination/formal
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o TwinPairCapture71.olean TwinPairCapture71.lean | tee axioms.txt
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' axioms.txt)" = 8
+          ! grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' axioms.txt
+          LEAN_PATH=. leanchecker --verbose TwinPairCapture71
+      - name: Exact local profiles and saturated graph witnesses
+        run: python3 problems/wowii-389a-degree-quartile-2domination/sims/check_twin_pair_capture71.py
