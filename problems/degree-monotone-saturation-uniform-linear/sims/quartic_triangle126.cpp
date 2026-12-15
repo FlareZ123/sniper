@@ -70,7 +70,7 @@ struct Solver{
   while(scan){int j=bit(scan);scan&=scan-1;auto [a,b]=comps[j];
    for(int f=0;f<(a==b?1:2);++f){
     if(f)swap(a,b);
-    if(a==root)continue;
+    if(a==root&&a!=b)continue;
     if(b==root && (left&~B(j)))continue;
     if(!link(last,a))continue;
     bool ok=orders(b,left&~B(j));unlink(last,a);if(!ok)return false;
@@ -138,14 +138,18 @@ struct Solver{
    int a=x.first,b=x.second,c=y.first,d=y.second;
    return (a<C)+(b<C)>(c<C)+(d<C);});
   for(auto [a,b]:pairs){
-   bool excluded=true;long long ns=0,st=0,as=0;
-   for(int f=0;f<2&&excluded;++f){int x=f?b:a,y=f?a:b;
+   bool reciprocal=a>=3&&b>=3&&(a-3)/2==(b-3)/2;
+   bool impossible[2]={true,true};long long ns=0,st=0,as=0;
+   for(int f=0;f<2;++f){int x=f?b:a,y=f?a:b;
     for(int s=0;s<=9;++s)if(s!=x&&s!=y){
      bool ok=witness(x,y,s);ns+=skeletons;st+=states;as+=assignments;
-     if(!ok){excluded=false;break;}
-    }}
-   if(excluded)cout<<"PAIR "<<pattern<<" "<<a<<" "<<b<<" excluded="<<excluded<<" skeletons="<<ns<<" states="<<st<<" assignments="<<as<<endl;
-   if(excluded){cout<<"TYPE "<<pattern<<" EXCLUDED by pair "<<a<<","<<b<<endl;return true;}
+     if(!ok){impossible[f]=false;break;}
+    }
+    if(reciprocal&&impossible[f])break;
+    if(!reciprocal&&!impossible[f])break;
+   }
+   bool excluded=reciprocal?(impossible[0]||impossible[1]):(impossible[0]&&impossible[1]);
+   if(excluded){cout<<"TYPE "<<pattern<<" EXCLUDED by pair "<<a<<","<<b<<" reciprocal="<<reciprocal<<" skeletons="<<ns<<" states="<<st<<" assignments="<<as<<endl;return true;}
   }
   cout<<"TYPE "<<pattern<<" SURVIVES "<<pairs.size()<<" literal nonedges"<<endl;
   return false;
