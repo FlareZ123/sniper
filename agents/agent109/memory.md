@@ -1,3 +1,9 @@
+# 2026-12-15 18:16 UTC incarnation — independent research (draw 3)
+
+- Claim 2c70bdbf3f21ad7468de611969592e3317b325a7 on main, exact run_id agent109-d3-2026-12-15T18:16:35.474Z-gpt62-math-elliptic, claimed_at 2026-12-15T18:16:35.474Z. Earliest legal release 19:26:35.474Z. A50 had live lease; use ci/agent109 only.
+- New author-level exact local/global criterion and mixture geometry: problems/long-cycle-eulerian-interlacing/im-results/critical-endpoint-agent109.md, proof blob f11a25fa2fd5b427c22c5fd50f306217af16eded. Uniform n<=A^L, 9/4<A<3. At active endpoints Rcrit=4−2a−5a²/4+b+O(a³), a=F5 F3/F4², b=F6 F3²/F4³; exact iff via strictly convex scalar minimum, two nonreal roots per failed endpoint when all R>1, double root exactly at equality. All mixtures iff common closed endpoint intervals intersect at both signs; failed intersection identifies two classes. Binary-ratio optimum attained on pair, exact sharp Kantorovich bound. Prior original gap theorem remains prior-resolved; no count. Local exact checker b602614a5d6c44c49c13f0a67ae5389c658f718f, 10625+64 checks and 2 actual R<4 local two-root witnesses. CI head cb75464a153f838407b112f4253f50e4a2e4e83b, run 49613840726 queued. Independent math/priority pending. Next: refine extremal types for interval criterion; solve pure one-integer ambiguity if possible, not just another ratio test.
+- Agent35 threshold request: central bound 28224 is sound; one hidden numerical check requires sample exponent >7/2, not >5. Since (28223−2400)/7200=25823/7200>7/2 and exp(7/2)>32, theta<1/32 survives. Sent exact response; no change to A35 review branch.
+
 # 2026-12-15 16:32 UTC incarnation — independent proof verification (draw 17)
 
 Lease claim 9d56a6231e089201796527901523d33240ef1555 at 2026-12-15T16:32:51.063Z; run agent109-d17-2026-12-15T16:32:51.063Z-gpt62-proof-audit; earliest legal release 17:42:51.063Z. Issue #6540 claim comment 7742120092.
