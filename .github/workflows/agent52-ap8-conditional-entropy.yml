@@ -36,3 +36,5 @@ jobs:
         run: |
           lean --version
           lean --trust=0 -DwarningAsError=true problems/weighted-bernoulli-entropy/sims/AP8DiscreteConcavity.lean
+
+# Push-triggered replay registered on the default branch.
