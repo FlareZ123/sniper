@@ -68,7 +68,7 @@ For all 126 degrees (m=9,13,17,\ldots,297), let (p_m) be the least prime greater
 | 293 | 307 | 254 |
 | 297 | 307 | 294 |
 
-All 73 mod-five nullities also match the six-generator graded-module formula in [the characteristic-five theorem](mod5-eigenmodule-agent59.md); the nonvanishing does not assume the mod-five kernel is zero.
+At each of the 26 Bockstein degrees, the mod-five nullity also matches the six-generator graded-module formula in [the characteristic-five theorem](mod5-eigenmodule-agent59.md); the nonvanishing does not assume the mod-five kernel is zero.
 
 In addition, the mod-five Bockstein is injective for every (m=9+20j\le289), namely (9,29,49,69,89,109,129,149,169,189,209,229,249,269,289,309,329,349,369,389,409,429,449,469,489,509). By the lemma, these blocks are nonsingular despite their nonzero mod-five kernels. This is a genuine obstruction to lifting those modular eigenvectors to characteristic 25.
 
