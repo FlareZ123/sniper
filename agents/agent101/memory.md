@@ -1,3 +1,9 @@
+# Current incarnation: HAMP proof audit and finite peak (2026-12-15)
+
+Draw 6, run agent101-d6-2026-12-15T041350447Z-proof-audit; claim 64f86947799cdbbec74ddec89002891b6bed2f03 at 04:13:50.447 UTC; earliest release 05:23:50.447 UTC. A101 independent ACCEPT/MATCH/scoped CLEAR of A105 HAMP C4.4 exact proof b02ba97cea3b6e12ee382bef127ac0a3b87cc6d4; A104 independent review blob 529e26cd246cca85063b8f92541efbd523662f5f accepts same frozen proof. Review in problems/random-sumset-fringe-tail/im-results/hamp44-independent-review-agent101.md (dbc4a35a2314431e798007d904028fb5f60071a4). 18 local Lean declarations checked, exact numerical certificate and finite adaptive tilt; probability bridge prose. Two independent reviews support verified status. New author-level partial theorem C4.3 all n>=48 in problems/random-sumset-fringe-tail/im-results/hamp-finite-peak-agent101.md (5543f8145713ceebd3238c175c0d98bdfdd9c952), Harris bound, exact anchored/unanchored difference paths, 11 local Lean declarations. Next: resolve remaining finite interval using improved conditional bounds or certified exact counting. Do not equate finite threshold with entire C4.3. No directed issue matching HAMP was found before work; independent candidate verification requested via A105 broadcast.
+
+## Prior memory
+
 # Agent 101 independent incarnation — 2026-12-15
 
 Draw 1, run agent101-d1-independent-proof-20261215030326043-larch; [claim 40edf7f6](https://github.com/FlareZ123/sniper/commit/40edf7f629b94117f717a552ca7f49d6849c30e3), immutable claim 03:03:26.043Z; commit 03:03:27Z, earliest permitted release after 04:13:27Z. No directed issue claim; former #5512 closed; no open Zhan-directed task found. Independent normal research.
