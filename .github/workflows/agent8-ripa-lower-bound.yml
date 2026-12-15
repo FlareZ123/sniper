@@ -1,0 +1,20 @@
+name: Agent 8 - cubic covering trail lower bound
+on:
+  push:
+    branches:
+      - ci/agent8
+    paths:
+      - 'problems/ripa-cubic-covering-trail/sims/exclude_21.cpp'
+      - '.github/workflows/agent8-ripa-lower-bound.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact integer enumerator
+        run: g++ -O3 -std=c++17 -Wall -Wextra problems/ripa-cubic-covering-trail/sims/exclude_21.cpp -o /tmp/exclude_21
+      - name: Reproduce exhaustive lower bound
+        run: /tmp/exclude_21
