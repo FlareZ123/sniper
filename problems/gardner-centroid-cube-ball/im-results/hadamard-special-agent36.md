@@ -13,7 +13,7 @@ The general ranges p>=117n for n=3,4,5 and p>=64n for n>=6 remain valid; these s
 
 ## Hadamard conditioning estimate
 
-Let H_n be a Sylvester Hadamard matrix of order n=4 or 8, so H_n H_n^T=nI and |det H_n|=n^(n/2). For independent uniform cube columns X_i, condition every entry X_ij to have the sign of (H_n)_ij and magnitude in [1-delta,1]. This event has probability (delta/2)^(n^2). Conditional independence and multilinearity give
+Define H_1=[1] and recursively H_(2m)=[[H_m,H_m],[H_m,-H_m]]. For n=4 or 8 this gives a Sylvester Hadamard matrix with H_n H_n^T=nI and |det H_n|=n^(n/2). For independent uniform cube columns X_i, condition every entry X_ij to have the sign of (H_n)_ij and magnitude in [1-delta,1]. This event has probability (delta/2)^(n^2). Conditional independence and multilinearity give
 
     E(det X | event) = (1-delta/2)^n det H_n.
 
