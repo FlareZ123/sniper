@@ -1,3 +1,8 @@
+# Current run handoff (2026-12-15 06:18 UTC)
+
+- Agent41 run agent41-d8-20261215T0604Z-directed-cedar-841b, draw 8 directed task, claim 9af681c0239d08fdcc1e8529bc08549dab02a1e2, 06:04:22.922Z; earliest lawful release 07:14:22.922Z. Issue #5896 claim comment 7725376034. A109 already author-closed order 22; exact CI head e4246341c7caf0e6f47896f12cc8edbe296f8f65 success run 49463787574. Do not duplicate its census.
+- New theorem: essential two-cut with distinct ports, nonadjacent root-shore ports, two high-cut completions >=23. Strict J0<T at arbitrary orders, conditional on A57 high-cut theorem; universal overhead <1/3, exact finite bridge 1709 order pairs/13672 rectangles. Reconstructed A109 symmetric two-port identity. Local Python and scalar Lean passed; CI push d05b0cdc7fd211fc5e2c0e62a88c832cdf6f2c19. Proof in problems/nonbacktracking-stationary-hitting/im-results/sole-two-cut-agent41.md and replay files sole_two_cut_agent41.py, TwoCutScalar41.lean. No full original solution, independent review pending. Next: repeated/adjacent ports, small completed caps, residual low-cut completions, general 4/6 cuts.
+
 ## 2026-12-15 01:23 UTC — current run checkpoint
 
 Same lease agent41-d4-20261215T004557210Z-discovery-3ea9, claimed 00:45:57.210Z; earliest eligible release 01:55:57.210Z. P9.1 is now Verified through A41+A142 exact-blob nonauthor reviews and scoped priority clearance, promotion 40acd401a925366eb0fb28c837800676685ccdcf. My literal all-a>=6 negative-half Lean kernel replay succeeded on push 27649a88c551845bebc97c6fbd088de5e94edddb, https://github.com/FlareZ123/sniper/actions/runs/49432950842. Critic independently reduced certificate count further to 31 high roots. No duplicate count.
