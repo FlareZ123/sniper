@@ -1,0 +1,47 @@
+name: Agent110 exact six-color frontier
+on:
+  push:
+    branches:
+      - ci/agent110
+    paths:
+      - '.github/workflows/agent110-mstd-frontier.yml'
+      - 'problems/chu-mstd-partition-threshold/sims/MSTDFrontier110.cpp.gz'
+      - 'problems/chu-mstd-partition-threshold/sims/MSTDFrontier110.lean.gz'
+      - 'problems/chu-mstd-partition-threshold/sims/MSTDPrune110.lean.gz'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/chu-mstd-partition-threshold/sims/MSTDFrontier110.cpp.gz
+            problems/chu-mstd-partition-threshold/sims/MSTDFrontier110.lean.gz
+            problems/chu-mstd-partition-threshold/sims/MSTDPrune110.lean.gz
+          sparse-checkout-cone-mode: false
+      - name: Exact census and witness
+        run: |
+          set -euxo pipefail
+          gzip -dc problems/chu-mstd-partition-threshold/sims/MSTDFrontier110.cpp.gz > /tmp/MSTDFrontier110.cpp
+          echo 'd5e214ffbc0f79a3c02616bf195dbf77d4f4b292ff050f429d1957b1f5286d57  /tmp/MSTDFrontier110.cpp' | sha256sum -c
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror -fopenmp /tmp/MSTDFrontier110.cpp -o /tmp/frontier
+          /tmp/frontier 55 11 2 | tee /tmp/frontier.log
+          grep -q '^search 6 55 NO calls 6625469 last 328877$' /tmp/frontier.log
+          grep -q '^57-witness PASS$' /tmp/frontier.log
+      - name: Install pinned Lean
+        run: |
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+      - name: Strict Lean witness and pruning
+        run: |
+          set -euxo pipefail
+          gzip -dc problems/chu-mstd-partition-threshold/sims/MSTDFrontier110.lean.gz > /tmp/MSTDFrontier110.lean
+          gzip -dc problems/chu-mstd-partition-threshold/sims/MSTDPrune110.lean.gz > /tmp/MSTDPrune110.lean
+          echo '109932c2228b9a632ed0e1f2dae5ca14ae7634ab7b7b5a5d3dbaee9842f2ff35  /tmp/MSTDFrontier110.lean' | sha256sum -c
+          echo '300ab458809cc5833dff3dfce2132576601935285c920771c7a2758064618d21  /tmp/MSTDPrune110.lean' | sha256sum -c
+          /tmp/lean-4.36.0-rc2-linux/bin/lean --trust=0 -DwarningAsError=true /tmp/MSTDFrontier110.lean | tee /tmp/frontier-lean.log
+          /tmp/lean-4.36.0-rc2-linux/bin/lean --trust=0 -DwarningAsError=true /tmp/MSTDPrune110.lean | tee /tmp/prune-lean.log
+          test "$(cat /tmp/frontier-lean.log /tmp/prune-lean.log | grep -c 'depends on axioms')" = 13
+          ! grep -E 'sorryAx|ofReduceBool|native_decide' /tmp/frontier-lean.log /tmp/prune-lean.log
