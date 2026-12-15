@@ -15,7 +15,7 @@
 #include <string>
 #include <cstdlib>
 using namespace std;
-constexpr int M=28,H=12,P=32749,S=1024;
+constexpr int M=28,H=12,P=65521,S=1024;
 using R=array<int,M>;
 struct Mat { vector<R> rows,coef; vector<int> piv; };
 int m,h,invs[P],audit=0;
@@ -186,7 +186,7 @@ void heavycols(vector<int>&cap,int z,int unused){
 }
 void partitions(int extra,int maxpart,int maxcols,const function<void()>&f){if(!extra){f();return;}if(!maxcols)return;for(int x=min(extra,maxpart);x>=1;x--){heavy.push_back(x+2);partitions(extra-x,x,maxcols-1,f);heavy.pop_back();}}
 int main(int argc,char**argv){
- m=argc>1?atoi(argv[1]):14;h=argc>2?atoi(argv[2]):8;assert(m<=M&&h<=10&&m<32&&h>0);
+ m=argc>1?atoi(argv[1]):14;h=argc>2?atoi(argv[2]):8;assert(m<=M&&h<=11&&m<32&&h>0);
  for(int i=3;i<argc;i++){string a=argv[i];if(a=="--connected")connected_only=true;else if(a=="--stopfirst")stopfirst=true;else if(a.rfind("--audit=",0)==0)audit=stoi(a.substr(8));else return 2;}
  for(int i=2;i*i<=P;i++)assert(P%i);invs[1]=1;for(int i=2;i<P;i++)invs[i]=P-(P/i)*invs[P%i]%P;
  if(audit)init_brute();int delta=4*h-2*m;if(delta<0){cerr<<"private bound excludes\n";return 0;}
