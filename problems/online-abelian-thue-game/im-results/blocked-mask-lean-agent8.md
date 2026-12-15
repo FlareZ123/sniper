@@ -4,19 +4,20 @@
 
 ## What is proved
 
-Both Lean files are checked by Lean 4.36.0-rc2 with `--trust=0 --error=hasSorry` and warnings as errors.
+All three Lean files are checked by Lean 4.36.0-rc2 with `--trust=0 --error=hasSorry` and warnings as errors.
 
 - `sims/AbelianBlocked8.lean` formalizes the prefix-count decomposition for a contiguous segment and both insertion-half identities. Coordinatewise equality of the two Parikh vectors is equivalent to the blocked-gap unit-vector equations:
   - first-half insertion: `P(e)+P(s)-2P(m)=e_x`;
   - second-half insertion: `2P(m)-P(e)-P(s)=e_x`.
   It also proves the corresponding all-coordinates vector statements and unit-vector indicator facts.
 - `sims/Pack64.lean` proves injectivity of seven signed base-64 digits when every coefficient lies in [-21,21], and proves that a packed value (64^j) can only arise from the (j)-th unit vector. This is the arithmetic justification for interpreting the C++ power-of-two/unit-mask test as a one-coordinate Parikh difference.
+- `sims/AbelianBlockedExhaustive.lean` kernel-checks the correspondence between the literal inserted-word square detector and the two old-word interval formulas for every canonical safe word of length 6 over at most seven symbols, every insertion gap, and every letter choice. It independently verifies the physical first-half/second-half case split at the finite boundary where all seven packed coordinates are exercised.
 
 Here (P(i)) is the vector of symbol counts in the prefix ending at (i), and (e_x) is the unit vector for the inserted symbol.
 
 ## What is not claimed
 
-The Lean files do not yet prove the full correspondence between every physical insertion factor and the old-word interval, nor the coefficient bound for the actual C++ prefix expressions from first principles, nor the recursive minimax game. The C++ checker retains its independent literal detector regression: all 6,221 four-symbol safe words of lengths 0 through 8 are checked at every gap and letter. A second harness exhaustively checks every seven-symbol safe word through length 6, covering all seven packed coordinate bits. The combined script also reproduces exact boundaries for q=1,...,6 and the q=6 no-separator run.
+The finite Lean equivalence theorem does not prove the detector correspondence for arbitrary word lengths, and the Lean files do not yet prove the coefficient bound for the actual C++ prefix expressions from first principles or the recursive minimax game. The C++ checker retains its independent literal detector regression: all 6,221 four-symbol safe words of lengths 0 through 8 are checked at every gap and letter. A second harness exhaustively checks every seven-symbol safe word through length 6, covering all seven packed coordinate bits. The combined script also reproduces exact boundaries for q=1,...,6 and the q=6 no-separator run.
 
 The q=7 survival-at-18 and horizon-19 searches are deliberately left to the Critic's independent push-triggered run 49562646441 on `ci/critic`. At inspection both jobs were queued, so no result is inferred from it and no duplicate search is launched here.
 
