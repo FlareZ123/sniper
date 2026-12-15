@@ -80,6 +80,75 @@ def find_path_exchange(adj: Graph, side_a: set[int], side_b: set[int], max_depth
     return None
 
 
+
+def find_tree_exchange(adj: Graph, side_a: set[int], side_b: set[int],
+                       max_depth: int = 8, max_states: int = 50000):
+    """Search connected branching exchanges with |U|=|S|+1.
+
+    Begin with two A-neighbours of one selected B-vertex. Each subsequent
+    move selects a new B-vertex meeting the current U and adds one fresh
+    A-neighbour of it. Thus the incidence subgraph on U union S stays
+    connected; unlike find_path_exchange, additions may branch from any
+    previously removed A-vertex. The search is bounded and sufficient, not
+    complete for arbitrary strict exchanges.
+    """
+    if side_a & side_b or set(adj) != side_a | side_b:
+        raise ValueError("A and B must be a disjoint partition of the graph")
+    if any(v not in adj[u] for u in adj for v in adj[u]):
+        raise ValueError("adjacency must be symmetric")
+    cross = {b: adj[b] & side_a for b in side_b}
+    seen = set()
+    states = 0
+
+    def finish(U: frozenset[int], S: frozenset[int]):
+        if len(U) != len(S) + 1:
+            return None
+        if any(len(cross[x] - U) < 2 for x in side_b - S):
+            return None
+        D = (side_a - U) | S
+        if not verify_two_domination(adj, D):
+            return None
+        witnesses = {u: tuple(sorted(adj[u] & D))[:2] for u in U}
+        if any(len(witnesses[u]) != 2 for u in U):
+            raise AssertionError("missing two-neighbour witness")
+        return {"removed": tuple(sorted(U)), "added": tuple(sorted(S)),
+                "domination_witnesses": witnesses,
+                "dominating_set": tuple(sorted(D))}
+
+    def dfs(U: frozenset[int], S: frozenset[int], depth: int):
+        nonlocal states
+        key = (U, S)
+        if key in seen:
+            return None
+        seen.add(key)
+        states += 1
+        cert = finish(U, S)
+        if cert is not None:
+            cert["states_examined"] = states
+            return cert
+        if depth >= max_depth or states >= max_states:
+            return None
+        for b in sorted(side_b - S, key=lambda x: (len(cross[x] - U), x)):
+            if not (cross[b] & U) or not (cross[b] - U):
+                continue
+            for fresh in sorted(cross[b] - U):
+                result = dfs(U | {fresh}, S | {b}, depth + 1)
+                if result is not None:
+                    return result
+                if states >= max_states:
+                    return None
+        return None
+
+    for b0 in sorted(side_b):
+        for pair in combinations(sorted(cross[b0]), 2):
+            result = dfs(frozenset(pair), frozenset({b0}), 0)
+            if result is not None:
+                return result
+            if states >= max_states:
+                return None
+    return None
+
+
 def add_edge(adj: dict[int, set[int]], u: int, v: int) -> None:
     adj[u].add(v)
     adj[v].add(u)
@@ -110,6 +179,17 @@ def fixture_two_step():
     return adj, set(range(8)), set(range(8, 13))
 
 
+
+def fixture_branching():
+    # b0 meets two A-vertices; two further B-vertices branch from the
+    # shared A-vertex. Each branch has its own internal A witness.
+    adj = {v: set() for v in range(14)}
+    for u, v in [(9, 0), (9, 3), (10, 0), (10, 1), (11, 0), (11, 2),
+                 (1, 4), (2, 5), (3, 6), (12, 4), (12, 5), (13, 5), (13, 6)]:
+        add_edge(adj, u, v)
+    return adj, set(range(9)), set(range(9, 14))
+
+
 def main():
     for fixture, expected_removed, expected_added in [
         (fixture_direct, (0, 1), (4,)),
@@ -135,7 +215,14 @@ def main():
     deficient[8].remove(4)
     deficient[4].remove(8)
     assert find_path_exchange(deficient, A, B) is None
-    print("path-augmenting 2-domination exchange: PASS")
+
+    adj, A, B = fixture_branching()
+    assert find_path_exchange(adj, A, B) is None
+    tree_cert = find_tree_exchange(adj, A, B)
+    assert tree_cert is not None
+    assert len(tree_cert["removed"]) == len(tree_cert["added"]) + 1
+    assert verify_two_domination(adj, set(tree_cert["dominating_set"]))
+    print("path and branching-tree 2-domination exchanges: PASS")
 
 
 if __name__ == "__main__":
