@@ -23,4 +23,4 @@ jobs:
       - name: Verify fixed-size characteristic-five module certificate
         run: python3 problems/boolean-zeta-catalan-eigenspaces/sims/check_mod5_module59.py --max-degree 150
       - name: Verify modular lifting and prime-above-degree certificates
-        run: python3 problems/boolean-zeta-catalan-eigenspaces/sims/check_modular_obstruction59.py --max-degree 297
+        run: python3 problems/boolean-zeta-catalan-eigenspaces/sims/check_modular_obstruction59.py --max-degree 509
