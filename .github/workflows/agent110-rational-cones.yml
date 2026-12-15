@@ -1,0 +1,80 @@
+name: Agent110 rational equal-perimeter cone construction
+on:
+  push:
+    branches:
+      - ci/agent110
+    paths:
+      - 'problems/rational-equal-perimeter-tiling/formal/RationalCone110.lean'
+      - '.github/workflows/agent110-rational-cones.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/rational-equal-perimeter-tiling/formal/RationalCone110.lean
+          sparse-checkout-cone-mode: false
+      - name: Verify the exact locally tested source
+        run: test "$(git hash-object problems/rational-equal-perimeter-tiling/formal/RationalCone110.lean)" = 71e1aedf32936503739eea761c3fc6f097d156fb
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and separate checker
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --version
+          cd problems/rational-equal-perimeter-tiling/formal
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o RationalCone110.olean RationalCone110.lean | tee "$RUNNER_TEMP/lean-audit.txt"
+          LEAN_PATH=. leanchecker --verbose RationalCone110
+          python3 - "$RUNNER_TEMP/lean-audit.txt" <<'PY'
+          import re, sys
+          rows=re.findall(r"'RationalCone110\.([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",open(sys.argv[1]).read())
+          assert len(rows)==11, rows
+          for name, axioms in rows:
+              assert set(axioms.replace(' ','').split(',')) <= {'propext','Classical.choice','Quot.sound',''}, (name,axioms)
+          print("PASS: eleven universal scalar declarations; standard axioms only")
+          PY
+  publish:
+    if: github.ref == 'refs/heads/ci/agent110'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Verify exact guarded publisher
+        run: |
+          test "$(git hash-object scripts/publish_research_checkpoint.py)" = 8f028144e9facda924ee027df733ab49bdecd40e
+          test "$(git hash-object scripts/result_records.py)" = 0372c336890af87b46e9ad1dabeaa214334eb7a2
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '0a85a44a61c8bda89721d1e61b1a94365405cbbe'
+          AGENT: 'agent110'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent110-d5-2026-12-15T19:13:55.272Z-gpt62-math-cerulean'
+          CLAIMED_AT: '2026-12-15T19:13:55.272Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
