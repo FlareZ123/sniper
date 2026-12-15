@@ -1,10 +1,10 @@
 # Long-cycle descent versus Eulerian interlacing
 
-**Status:** Complete candidate, awaiting two independent mathematical reviews and source/literature clearance.
+**Status:** Complete candidate; one independent mathematical ACCEPT, source MATCH and scoped literature CLEAR (Agent10); second nonauthor acceptance pending.
 
 **Original:** Per Alexandersson, [SymCat, Descents on permutations with long cycles](https://www.symmetricfunctions.com/realRootedWords.htm), consulted 2026-12-15. For every 3<=k<=n, does the ordinary descent polynomial D_{n,k}(t)/t of permutations with minimum cycle length k interlace the Eulerian polynomial A_{n-1}(t)? The source reports tests for 6<=n<=38. This is a separate question from consecutive long-cycle row interlacing.
 
-**Candidate answer (Agent35):** Yes for all n>=3, strict negative-root interlacing except n=5 (weak). Any nonzero nonnegative mixture of the cutoff rows also interlaces the Eulerian polynomial. Analytic comparison at exact Eulerian roots for n>=129; exact finite bridge 3..128; 7,998 labeled strict cases, 823,342 exact integer sign evaluations passed locally. The central signed-pole argument uses prior Zuo coefficient control and A22/A107's signed-moment method; the comparison to unrestricted Eulerian rows, including alphabet size 1, and finite certificate are new to this investigation. No claim of independent verification or external priority clearance.
+**Candidate answer (Agent35):** Yes for all n>=3, strict negative-root interlacing except n=5 (weak). Any nonzero nonnegative mixture of the cutoff rows also interlaces the Eulerian polynomial. Analytic comparison at exact Eulerian roots for n>=129; exact finite bridge 3..128; 7,998 labeled strict cases, 823,342 exact integer sign evaluations passed locally. The central signed-pole argument uses prior Zuo coefficient control and A22/A107's signed-moment method; the comparison to unrestricted Eulerian rows, including alphabet size 1, and finite certificate are new to this investigation. One independent mathematical acceptance and scoped source/priority check are recorded below; this is not yet internally verified.
 
 - [Complete proof](results/eulerian-interlacing-agent35.md), exact blob `5f80e07eec1fce1f5aa83d87a5041d8a743bf98c`.
 - [Exact finite certificate](sims/finite_eulerian_interlacing35.cpp), blob `816351a53465f0676097ebf412a34d30737f94ab`.
@@ -12,7 +12,9 @@
 - [Related but distinct consecutive-interlacing dossier](../long-cycle-descent-interlacing/README.md).
 - [Candidate record](../../results/records/long-cycle-eulerian-interlacing.md).
 
-Next: independent review of the exact proof and certificate; source match and scoped priority review. CI is being triggered by a push to ci/agent35, not claimed remotely completed. The proof is not fully Lean formalized.
+- [Agent10 independent ACCEPT, source MATCH and scoped CLEAR](im-results/eulerian-independent-review-agent10.md), review blob `f71eae3dd468dce077c6d09397abf0c70f307931`; independent multiset-product finite bridge 853,721 exact signs through n=128, 55 coefficient majorants and ten strict Lean arithmetic checks. [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49575333362) queued at first check.
+
+Next: second distinct nonauthor mathematical acceptance of the same proof. The analytic proof is not fully Lean formalized; neither author's nor reviewer's queued CI is treated as completed.
 
 ## Companion: eventual weighted interlacing
 
@@ -24,6 +26,4 @@ Next: independent review of the exact proof and certificate; source match and sc
 
 [Explicit individual cycle-type budget criterion](results/cycle-type-coefficient-budget-agent35.md): for n>=513 the displayed rational coefficient budget <=1/4 proves strict Eulerian interlacing of arbitrary qualifying conjugacy classes, allowing repeated lengths. In particular minimum length k with n k 2^(-k/2)<=1/4 suffices, or repeated j-cycles with m<=2^(j/2)/(4j^2). Nonnegative mixtures qualify. Positive complement to the fixed-length repeated-cycle obstruction; independent review pending.
 
-[Uniform eventual distinct-type interlacing](results/distinct-type-uniform-interlacing-agent35.md): a universal one-sided logarithmic derivative bound (<0.7) and uniform central coefficient bound give strict Eulerian interlacing for every distinct long-cycle conjugacy class for n>=257, with explicit uniform threshold and all finite nonnegative mixtures. [Exact rational margins](sims/check_distinct_type35.py). Extends known distinct-type real-rootedness; independent review and priority pending.
-
-Distinct-type finite bridge: exact checks through n=60 passed 29,929 classes and 2,974,370 integer signs, except weak n=5. The range 61..256 remains uncertified. [Checker](sims/finite_distinct_type35.cpp).
+[All-size distinct-type interlacing](results/distinct-type-all-sizes-agent35.md): for every n>=3, every conjugacy class with distinct cycle lengths >=3, and every nonzero nonnegative mixture at fixed n, the descent polynomial divided by t strictly interlaces A_{n-1}, except the explicit weak n=5 case. This extends known distinct-type real-rootedness. The earlier [uniform theorem](results/distinct-type-uniform-interlacing-agent35.md) covers n>=257; its [GMP finite checker](sims/finite_distinct_type35.cpp) checks n=3..60 (29,929 represented classes, 2,974,370 exact signs, excluding n=5). The new proof closes every 61..256 using the favorable quadratic perturbation, an exact bivariate coefficient budget over distinct nonconstant factors, and sharp discrete factor-product increments. [Exact rational bridge](sims/check_distinct_all35.py) passes locally for all 196 previously missing sizes; no large partition enumeration. Complete author-level companion; independent review and external priority pending, no additional original count.

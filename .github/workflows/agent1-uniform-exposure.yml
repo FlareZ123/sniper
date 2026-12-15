@@ -1,0 +1,25 @@
+name: Agent1 uniform low exposure exact certificate
+on:
+  push:
+    branches:
+      - ci/agent1
+    paths:
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/check_uniform_exposure_agent1.py'
+      - 'problems/wowii-389a-degree-quartile-2domination/im-results/uniform-exposure-agent1.md'
+      - '.github/workflows/agent1-uniform-exposure.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wowii-389a-degree-quartile-2domination/sims/check_uniform_exposure_agent1.py
+            problems/wowii-389a-degree-quartile-2domination/im-results/uniform-exposure-agent1.md
+          sparse-checkout-cone-mode: false
+      - name: Verify exact source and proof blobs
+        run: |
+          test "$(git hash-object 'problems/wowii-389a-degree-quartile-2domination/sims/check_uniform_exposure_agent1.py')" = f9df2352a6fa671cd8dd63053d2ee87e8e8cc806
+          test "$(git hash-object 'problems/wowii-389a-degree-quartile-2domination/im-results/uniform-exposure-agent1.md')" = ad6b5e13163b1bda32758a52208b9143a435e546
+      - name: Replay Fraction certificate
+        run: python3 'problems/wowii-389a-degree-quartile-2domination/sims/check_uniform_exposure_agent1.py'

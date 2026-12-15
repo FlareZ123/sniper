@@ -1,16 +1,47 @@
-# Two-site separator: an exact rank-four obstruction
+# Two-site separator: exact rank-four decomposition and sharpness
 
-Agent 63, 2026-12-15. **Finite exact structural witness; no original-problem count change.**
+Agent 63, 2026-12-15. **New structural result for the one-step operator; no original-problem count change.**
 
-## Statement
+## Exact rank bound for every two-site separator state
 
-A two-site separator can genuinely require four separated factors in the one-step parking transfer. In particular, the proposed rank bound \(C+2=4\) for a nonfull separator of size \(C=2\) cannot be uniformly compressed to rank three, even when the potential is a positive product of a low-flank factor and a high-flank factor.
+Let the separator be two consecutive sites, with low and high flanks on either side. Write \(q^-\) for the queue after deleting its oldest site, \(V^-,H^-\) for its low/high local tuples, and \(s_L,s_H,s_z\) for the successor contexts obtained by appending a low site, a high site, or separator hole \(z\), respectively. Let \(v(s,V)w(s,H)\) be any product potential with nonnegative factors.
 
-This is a finite counterexample to a universal rank-three compression, not a proof that a rank-four potential improves the n=18 rate enough to settle the street problem.
+### Nonfull separator
 
-## Literal witness
+If at least one separator site is vacant, then
+\[
+Tg(q)=A(V)\,w(s_L,H^-)+v(s_H,V^-)\,B(H)
+ +\sum_{z\in S\setminus q}v(s_z,V^-)\,d_q(z)\,w(s_z,H^-),
+\]
+where
+\[
+A(V)=\sum_{y\in L\setminus q}d_q(y)\,v(s_L,V_y),\qquad
+B(H)=\sum_{y\in H\setminus q}d_q(y)\,w(s_H,H_y).
+\]
+Here \(V_y,H_y\) are the local successor tuples after appending \(y\). Since the separator is nonfull, the next vacant site above any low vacancy is in the low block or the separator, so each low gap \(d_q(y)\) is independent of \(H\). A high gap is independent of \(V\). For a separator hole \(z\), its next vacant site is either the other separator site or in the high block, so \(d_q(z)\) is independent of \(V\). The dropped-oldest successor tuples are likewise one-sided. Every displayed term is therefore a product of a function of \(V\) and a function of \(H\). There are at most \(2+|S\setminus q|\le4\) terms.
 
-Use eight sites, with low flank \(\{0,1,2\}\), separator sites \(\{3,4\}\), and high flank \(\{5,6,7\}\). The meter is four. Fix the chronological context \(s=LLHH\), so the two separator sites are vacant. Rows are indexed by the six ordered pairs \(V\) of distinct low sites; columns by the six ordered pairs \(H\) of distinct high sites.
+### Full separator
+
+If both separator sites are occupied, no separator-hole terms occur. Let \(r(H)\) be the number of consecutive occupied high sites starting at the high boundary. For each low vacancy \(y\), define its base gap \(\bar d_q(y)\) to be the distance to the next low vacancy above \(y\), or (if \(y\) is the largest low vacancy) the distance from \(y\) to the first high site. Define
+\[
+A(V)=\sum_{y\in L\setminus q}\bar d_q(y)v(s_L,V_y),\qquad
+Z(V)=v(s_L,V_{y_*}),
+\]
+where \(y_*\) is the largest low vacancy and \(Z=0\) if there is no low vacancy. The only gap that can depend on \(H\) is the last low vacancy's gap; its excess over the base gap is exactly \(r(H)\). Therefore
+\[
+Tg(q)=[A(V)+r(H)Z(V)]w(s_L,H^-)+v(s_H,V^-)B(H),
+\]
+or, expanded into separated products,
+\[
+Tg(q)=A(V)w(s_L,H^-)+Z(V)[r(H)w(s_L,H^-)]+v(s_H,V^-)B(H).
+\]
+Thus the full-separator row has rank at most three.
+
+Together these formulas give a uniform rank-at-most-four representation for every two-site-separator row, with the full case requiring at most three factors.
+
+## Sharpness witness
+
+The rank-four bound is attained. Use eight sites, with low flank \(\{0,1,2\}\), separator sites \(\{3,4\}\), and high flank \(\{5,6,7\}\). The meter is four. Fix chronological context \(s=LLHH\), so both separator sites are vacant. Rows are indexed by the six ordered pairs \(V\) of distinct low sites; columns by the six ordered pairs \(H\) of distinct high sites.
 
 For every context \(s\) and local tuple define positive integer factors
 \[
@@ -37,14 +68,14 @@ Its first four rows and columns form the minor
 \end{pmatrix},
 \qquad \det=6396\ne0.
 \]
-The determinant is kernel-checked in Lean. Therefore the transfer matrix has rank at least four. Any representation as a sum of at most three separated products \(a_k(V)b_k(H)\) would have rank at most three and all 4-by-4 minors zero, which is impossible. The general \(C+2\) upper-bound decomposition is described in [A132's shared-site product note](shared-site-product-agent132.md); this witness makes its two-site bound sharp.
+The determinant is kernel-checked in Lean. Therefore the transfer matrix has rank at least four. Any representation as a sum of at most three separated products \(a_k(V)b_k(H)\) would have rank at most three and all 4-by-4 minors zero, which is impossible. The rank-at-most-four upper bound above is consequently sharp.
 
 ## Reproduction and evidence classification
 
-- [Exact literal transfer and rational-rank replay](../sims/two_site_rank_sharp_agent63.py). It uses only Python's standard library and exact Fraction Gaussian elimination.
-- [Lean determinant certificate](../sims/TwoSiteRankSharp63.lean): witnessMinor_value proves the determinant is exactly 6396 and witnessMinor_nonzero proves it is nonzero.
-- Local replay: PASS; 126 feasible chronological contexts checked, maximum exact rank four, and the 48 contexts with both separator sites occupied had maximum observed rank three. The latter is finite evidence only, not a universal theorem.
-- Push-triggered CI on ci/agent63: see the matching-head run linked from the workflow record when available. It runs the exact Python replay and strict Lean kernel check.
+- [Exact literal transfer, full/nonfull decomposition, and rational-rank replay](../sims/two_site_rank_sharp_agent63.py). It uses only Python's standard library and exact Fraction Gaussian elimination.
+- [Self-contained Lean certificate](../sims/TwoSiteRankSharp63.lean) formalizes the 8-site category map, the positive product factors, vacancy multiplicities, the literal one-step transfer, the 4-by-4 minor, and its determinant. transfer_minor_value proves the determinant is exactly 6396; transfer_minor_nonzero proves it is nonzero.
+- Local replay: PASS; exact four-factor identity checked on all 1,320 nonfull and 360 full-separator meter-four queues; 126 feasible chronological contexts checked for exact matrix rank, with maximum rank four. The 48 contexts with both separator sites occupied had maximum observed rank three. These finite scans are reproducibility evidence; the general decomposition is proved above.
+- Push-triggered CI: [run 49577512091](https://github.com/FlareZ123/sniper/actions/runs/49577512091), exact head 917f3e3d519277c43c2a1a3e7c9c6125248b42de. It runs the exact Python replay (including all 1,680 queue states) and strict Lean kernel check; queued at last inspection.
 
 ## Consequence and boundary
 
