@@ -36,6 +36,14 @@ def survive(w,P,h):
     return survive_canonical(canonical_palette_word(w),P.bit_count(),h)
 
 @lru_cache(None)
+def survive_literal(w,P,h):
+    if not safe(w): return False
+    if h==0: return True
+    return all(any(survive_literal(insert(w,g,c),P,h-1)
+                   for c in range(P.bit_length()) if P>>c&1)
+               for g in range(len(w)+1))
+
+@lru_cache(None)
 def frozen_square(w,F):
     for k in range(1,len(w)//2+1):
         for s in range(len(w)-2*k+1):
@@ -172,7 +180,20 @@ def verify():
                             checked+=1; feasible+=csp
     print(f'PASS {checked} exact CSP-vs-brute certificate decisions; {feasible} feasible')
 
-    examples=(
+    symchecks=0
+    for q,nmax in ((2,4),(3,3),(4,3)):
+        for n in range(nmax+1):
+            for w in product(range(q),repeat=n):
+                if not safe(w): continue
+                support=sum(1<<c for c in set(w))
+                for P in range(1<<q):
+                    if P&support!=support: continue
+                    for h in range(3):
+                        assert survive(w,P,h)==survive_literal(w,P,h),(q,w,P,h)
+                        symchecks+=1
+    print(f'PASS {symchecks} canonical-palette vs literal minimax checks')
+
+    examples=
         ((0,1,0,2,3,1,3,4,2),5,2),
         ((0,1,2,0,1,3,4,5,0,2,0,4,2),6,3),
     )
