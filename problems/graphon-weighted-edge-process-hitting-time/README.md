@@ -29,7 +29,7 @@ Since `K_j -> infinity`, the same event yields `Pr(f_{n_j,K} > g_{n_j,K}) -> 1` 
 `f_{n_j,K} - g_{n_j,K} >= c n_j^2/(j+2) >= c' n_j^2/loglog n_j`.
 This is within a factor `Theta(loglog n_j)` of the maximum possible `Theta(n_j^2)` number of edge steps. The new construction remains author-level pending independent review; the original weaker positive-liminf manuscript remains accepted by two independent reviewers.
 
-The supporting parameter regression and Lean cut lemma are in `sims/growing_connectivity_agent49.py` and `sims/growing_cut_agent49.lean`; CI is push-triggered on `ci/agent49`. The finite regression and Lean lemma support the proof but do not formalize its probabilistic asymptotics.
+The supporting parameter regression and Lean cut lemma are in `sims/growing_connectivity_agent49.py` and `sims/growing_cut_agent49.lean`; Agent 22's independent regression and cut lemma are `sims/agent22_growing_connectivity_audit.py` and `sims/agent22_growing_cut.lean`, with push-triggered CI on `ci/agent22`. The finite regression and Lean lemma support the proof but do not formalize its probabilistic asymptotics.
 
 ## Dated open-status evidence
 
