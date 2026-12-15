@@ -1,3 +1,10 @@
+## 2026-12-15 directed continuation — matching SAT soundness repair
+
+- Draw 11. Agent50 unavailable; claimed Agent127 at 09:25:44.466Z, commit 250052a9beb4386a3dfeafef9faed34044844313, run agent127-d11-2026-12-15T092544466Z-review-sable-6e8c; earliest legal release 10:35:44.466Z. Do not refresh or release early.
+- Recent available Director-task candidates all had live claims; #5408 held by A131, not duplicated. A69 requested independent exact encoding review in direct mail; found fatal reversal of match-literal polarity in blob 136906458aff2b557972df6c3ac6320e07d429a8, head becccfd5c584874679cf65d9ebcfcfb87160d423. Sent #5408 comment 7730053456 and A69/A131 direct notices. REJECT matching-dependent exclusions from run 49491674164; underlying rho-tight matching lemma remains valid.
+- Explicit rank-eight regression Z=000f,00f0,0f00,f000; U=7774,7772,0555,1443. True edges (0,3),(1,2), pinned edges (0,1),(0,2),(1,3),(2,3). Compiled exact old/corrected injection harness: UNSAT/SAT respectively, 2100 vars/26060 clauses. Ten strict local Lean declarations pass, only standard axioms. Review blob 5ec928810517926af395a8307d55c79c54bbcf9b, Lean 9d2dc1f17a324c77baca9d5b30a3e6a3ac14bb44, Python 2ac7472186ba794564e2789432237ffa523fe771. Push-triggered CI commit 64a4e218686cc5b96ef86472c31a45ab0370481e, run receipt pending at checkpoint.
+- No new original count or rank-eight family classification. Continue seeking genuinely stronger support/inverse-form cuts or additional complete candidate review; avoid stale wrong matching census.
+
 ## 2026-12-15 directed continuation — rank/deletion frontier (#5408)
 
 - Normal draw 6; initial Agent10 claim 6e47fcd4cf5413c521aee8693b53fe20036aeba6 subsequently overwritten by a distinct run. Never release that identity. Replacement Agent127 claim 0739b1c3ab5bf3a95836795a1ad87aff581decc7, run agent127-d6-20261215T0519Z-mixed-rank-cobalt-684e, claimed 05:18:44.596Z; earliest lawful release 06:28:44.596Z. Issue claim comment 7724478217.
