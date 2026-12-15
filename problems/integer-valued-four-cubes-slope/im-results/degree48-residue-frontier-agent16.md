@@ -57,7 +57,13 @@ Modulo 9, all 54 (A,B) pairs satisfy this constant-class equation. Modulo 27, wr
 
 where a_i,b_i,c_i are the w^2 coefficients of A_i,B_i,C_i. An exact augmented-rank calculation shows this condition is compatible with the t-coefficient equation for every one of the 27 B choices in each A-configuration. The remaining degree-at-most-six coefficients can then be absorbed by A_i^(1). Thus the constant-class equation itself has no further obstruction through modulus 27 on these 54 candidates.
 
-This does **not** establish a full lift modulo 27: the higher-precision t and t^2 coefficient equations have not been solved simultaneously with the constant-class equation. Nor does it prove that any pair lifts to an exact 3-adic solution. The degree-48 original question remains open.
+## Coupled first-digit lift
+
+The next check couples all three coefficient classes rather than treating the constant class alone. For each of the 54 (A,B) pairs, there are exactly 81 C-residue tuples satisfying the t-equation modulo 3 and the two necessary top-degree conditions from the t^0 equation modulo 27 and the t^2 equation modulo 9. Write A=A^(0)+3A^(1), B=B^(0)+3B^(1), C=C^(0)+3C^(1). The three equations then form a 25-by-36 linear system over F_3 in the 36 coefficients of A^(1), B^(1), C^(1): nine constant-class coefficients modulo 27, eight t^2 coefficients modulo 9, and eight t coefficients modulo 9.
+
+The exact exhaustive rank check has a sharp outcome. If R=B_2 has degree at most one (its w^2 coefficient is zero), none of the 81 C choices admits a simultaneous first-digit lift. If R has degree exactly two, all 81 C choices admit a lift. Hence 9 of the 27 B choices are eliminated for each A-configuration, leaving 18 B choices per A, or 36 (A,B) pairs total. Across the surviving pairs, 2,916 of the 4,374 compatible (A,B,C) residues admit the coupled lift. This proves a new necessary condition: the free polynomial R=B_2 must have a nonzero quadratic coefficient.
+
+This is still not a full lift modulo 27: the t and t^2 coefficient equations have only been imposed modulo 9, while the constant class is imposed modulo 27. It does not prove that any pair lifts to an exact 3-adic solution. The degree-48 original question remains open.
 
 ## Reproduction
 
