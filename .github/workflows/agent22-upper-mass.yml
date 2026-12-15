@@ -1,0 +1,35 @@
+name: Agent22 stronger mixed 241 upper mass certificate
+on:
+  push:
+    branches:
+      - ci/agent22
+    paths:
+      - 'problems/forest-quiver-zeta-residues/sims/mixed241_upper_mitm22.cpp'
+      - '.github/workflows/agent22-upper-mass.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {k: 7, lo: 1, hi: 240}
+          - {k: 8, lo: 1, hi: 240}
+          - {k: 9, lo: 1, hi: 12}
+          - {k: 9, lo: 13, hi: 24}
+          - {k: 9, lo: 25, hi: 40}
+          - {k: 9, lo: 41, hi: 240}
+          - {k: 10, lo: 1, hi: 240}
+          - {k: 11, lo: 1, hi: 240}
+          - {k: 12, lo: 1, hi: 240}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construct and verify exact finite-field projections
+        run: python3 problems/forest-quiver-zeta-residues/sims/mixed241_mass_projection22.py > /tmp/agent22-projections.txt
+      - name: Exhaust new mass range
+        run: |
+          g++ -O3 -std=c++17 problems/forest-quiver-zeta-residues/sims/mixed241_upper_mitm22.cpp -o /tmp/agent22-upper
+          /tmp/agent22-upper ${{ matrix.k }} ${{ matrix.lo }} ${{ matrix.hi }} < /tmp/agent22-projections.txt
