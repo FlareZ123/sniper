@@ -37,28 +37,23 @@ A useful special case is S=N_B(U): if every u in U has at least two cross-neighb
 
 ## Path-augmenting exchange in the repeated-codegree residual (Agent61)
 
-A direct 2-for-1 base case is also available: if b_0 in B has exactly two A-neighbours a_0,a_1, each of a_0,a_1 has an internal A-neighbour outside {a_0,a_1}, and every x in B\\{b_0} retains at least two A-neighbours in A\\{a_0,a_1}, then (A\\{a_0,a_1}) union {b_0} is 2-dominating of size |A|-1. This is the k=0 exchange; it needs no second common crossing neighbour.
-
-The local 3-for-2 exchange extends to an arbitrary augmenting path for k>=1. Let A,B be the sides of a cut. Choose distinct vertices
+The direct 2-for-1 exchange and the longer path exchanges have one common form. Let A,B be the sides of a cut. Choose distinct vertices
 \[
-a_0,a_1,\ldots,a_{k+1}\in A,\qquad b_0,b_1,\ldots,b_k\in B.
+a_0,a_1,\ldots,a_{k+1}\in A,\qquad b_0,b_1,\ldots,b_k\in B,
 \]
-Assume:
-- b_0 is adjacent to a_0,a_1;
-- b_1 is adjacent to a_0,a_1,a_2;
-- for every 2<=i<=k, b_i is adjacent to a_i,a_{i+1};
-- the endpoint a_{k+1} has an internal neighbour p in A\{a_0,...,a_{k+1}};
-- every x in B\{b_0,...,b_k} has at least two neighbours in A\{a_0,...,a_{k+1}}.
+where k>=0. Assume:
+- b_0 is adjacent to a_0,a_1 and has no other A-neighbour;
+- for every 1<=i<=k, b_i is adjacent to a_i,a_{i+1};
+- both endpoints a_0,a_{k+1} have internal A-neighbours outside U={a_0,...,a_{k+1}};
+- every x in B\{b_0,...,b_k} has at least two neighbours in A\U.
 
 Then
 \[
-D=(A\setminus\{a_0,\ldots,a_{k+1}\})\cup\{b_0,\ldots,b_k\}
+D=(A\setminus U)\cup\{b_0,\ldots,b_k\}
 \]
-is 2-dominating and |D|=|A|-1. The first two A-vertices each see b_0,b_1; every interior a_i sees its two consecutive path vertices in B; the last endpoint sees b_k and p; all other A-vertices are selected; and every unselected B-vertex retains two A-neighbours. Thus an open augmenting path, unlike a closed alternating cycle, gives a strict one-vertex improvement.
+is 2-dominating and |D|=|A|-1. Each interior a_i sees b_{i-1},b_i; each endpoint sees its incident path vertex and an internal A-neighbour; all other A-vertices are selected; and every unselected B-vertex retains two A-neighbours. The exchange removes k+2 A-vertices and adds k+1 B-vertices, giving a strict one-vertex improvement. The case k=0 is the direct 2-for-1 exchange; k=1 is a 3-for-2 exchange. This path does not require the second B-vertex to be adjacent to both initial A-vertices, only to the current endpoint and the next fresh A-vertex.
 
-The case k=1 is the 3-for-2 motif: b_0 has exactly the two A-neighbours a_0,a_1, b_1 is a second common neighbour and also sees a_2, and a_2 has an internal witness. The general path formulation permits arbitrary extra neighbours on selected b_i; only the stated residual-degree condition is required of unselected B vertices.
-
-[Exact bounded-depth path search and full domination replay](../sims/local_exchange61.py) finds this certificate relative to a supplied cut. Its one-step and two-step fixtures pass; removing the endpoint's internal witness or making an unselected B vertex deficient is correctly rejected. [Lean certificate](../formal/LocalExchange61.lean) kernel-checks the general strict exchange implication for any U subset A and S disjoint from A with |U|=|S|+1, provided the exchanged set 2-dominates. The Python search checks the displayed path sufficient conditions; neither artifact proves that every saturated q=4 equality candidate contains such a path. This is a new candidate route through repeated codegrees, not a resolution of the original problem.
+[Exact bounded-depth path search and full domination replay](../sims/local_exchange61.py) finds this certificate relative to a supplied cut. Its direct, one-step, and two-step fixtures pass; removing an endpoint's internal witness or making an unselected B-vertex deficient is correctly rejected. [Lean certificate](../formal/LocalExchange61.lean) kernel-checks the general strict exchange implication for any U subset A and S disjoint from A with |U|=|S|+1, provided the exchanged set 2-dominates. The Python search checks the displayed path sufficient conditions; neither artifact proves that every saturated q=4 equality candidate contains such a path. This is a candidate route through the residual, not a resolution of the original problem.
 
 ## What remains
 
