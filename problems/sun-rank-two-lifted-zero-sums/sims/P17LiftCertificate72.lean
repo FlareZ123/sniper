@@ -1,4 +1,4 @@
-import Std
+import ShortBadLiftModel
 namespace P17LiftCertificate72
 def p : Nat := 17
 def X : Array (Nat × Nat) := #[(0,16),(16,3),(10,7),(9,7),(1,9),(15,9),(15,5),
@@ -78,5 +78,14 @@ def certValid : Bool :=
   (List.range 21).all (fun t => coeffSum t == 0) &&
   rhsX == 8 && rhsY == 0
 example : certValid = true := by native_decide
+/-- The repository's swap-rigidity lemma turns equal short-bad pattern sums
+    into equality of the occurrence carries modulo p. -/
+theorem swapCarriesFromShortBadModel (prime : Int) (hprime : prime ≠ 0)
+    (b₁ b₂ : ShortBadLiftModel.V)
+    (h : ShortBadLiftModel.zmod (prime * prime)
+      (ShortBadLiftModel.scale prime (ShortBadLiftModel.vsub b₁ b₂))) :
+    ShortBadLiftModel.zmod prime (ShortBadLiftModel.vsub b₁ b₂) :=
+  ShortBadLiftModel.swap_carries_equal hprime b₁ b₂ h
 #print axioms certValid
+#print axioms swapCarriesFromShortBadModel
 end P17LiftCertificate72
