@@ -1,0 +1,36 @@
+name: Agent62 record PGF independence
+on:
+  push:
+    branches: [ci/agent62]
+    paths:
+      - 'problems/lillo-rosas-record-partitions/im-results/record-pgf-independence-agent62.md'
+      - 'problems/lillo-rosas-record-partitions/sims/record_mod_factor62.cpp'
+      - 'problems/lillo-rosas-record-partitions/sims/record_factor_search62.py'
+      - '.github/workflows/agent62-record-pgf.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/lillo-rosas-record-partitions/sims/record_mod_factor62.cpp
+            problems/lillo-rosas-record-partitions/sims/record_factor_search62.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          g++ -std=c++17 -O3 -Wall -Wextra problems/lillo-rosas-record-partitions/sims/record_mod_factor62.cpp -o /tmp/record_mod_factor62
+          /tmp/record_mod_factor62 16
+  independent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/lillo-rosas-record-partitions/sims/record_factor_search62.py
+          sparse-checkout-cone-mode: false
+      - run: python -m pip install sympy==1.14.0
+      - run: python problems/lillo-rosas-record-partitions/sims/record_factor_search62.py --n 12
