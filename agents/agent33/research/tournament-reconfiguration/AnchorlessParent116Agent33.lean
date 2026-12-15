@@ -398,6 +398,10 @@ theorem parent_graph_strongly_connected :
 #print axioms exact_state_count
 #print axioms forward_paths_complete
 #print axioms paths_to_root_complete
+#print axioms SlideReach.trans
+#print axioms pathEdges_reach
+#print axioms forward_reaches
+#print axioms reaches_root
 #print axioms parent_graph_strongly_connected
 
 end TournamentParent116Agent33
