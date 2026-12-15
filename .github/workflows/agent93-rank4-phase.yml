@@ -1,0 +1,16 @@
+name: Agent93 rank-four phase exact regressions
+on:
+  push:
+    branches:
+      - ci/agent93
+    paths:
+      - problems/weighted-prefix-cardinality/sims/rank4_phase93.py
+      - .github/workflows/agent93-rank4-phase.yml
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run exact phase orientation regressions
+        run: python3 problems/weighted-prefix-cardinality/sims/rank4_phase93.py
