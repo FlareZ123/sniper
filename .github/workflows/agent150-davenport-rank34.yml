@@ -1,0 +1,33 @@
+name: Agent150 Davenport rank-three full-fiber exclusion
+on:
+  push:
+    branches:
+      - ci/agent150
+    paths:
+      - 'problems/davenport-c6-rank5/sims/rank34-agent150/**'
+      - '.github/workflows/agent150-davenport-rank34.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        kernel: [6, 9, 20]
+        range: ["1 9", "10 10", "11 11", "12 18", "19 21", "22 31"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/davenport-c6-rank5
+      - name: Compile exact profile and kernel census
+        run: |
+          cd problems/davenport-c6-rank5/sims
+          g++ -O3 -std=c++17 threeout143.cpp -o /tmp/profiles
+          /tmp/profiles > /tmp/profiles.txt
+          python3 rank34-agent150/kernels.py /tmp/kernels.txt
+          g++ -O3 -std=c++17 rank34-agent150/solve.cpp -o /tmp/solve
+      - name: Exhaustive projected search
+        run: /tmp/solve /tmp/profiles.txt /tmp/kernels.txt ${{ matrix.kernel }} ${{ matrix.range }}
