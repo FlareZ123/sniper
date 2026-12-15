@@ -35,4 +35,15 @@ theorem profile_skew_1_1_1_100 : momentBound [1, 1, 1, 100] := by
   unfold momentBound moments
   decide
 
+/-- Integer-scale half of the normalized cutoff barrier: for x >= 1,
+the growing cap term x^p is already at least one. -/
+theorem integer_power_lower_bound (x p : Nat) (hx : 1 ≤ x) : 1 ≤ x^p := by
+  induction p with
+  | zero => simp
+  | succ p ih =>
+    calc
+      1 = 1 * 1 := by rfl
+      _ ≤ x * x^p := Nat.mul_le_mul hx ih
+      _ = x^(p+1) := by simp [Nat.pow_succ, Nat.mul_comm]
+
 end AdaptiveContractionAgent50
