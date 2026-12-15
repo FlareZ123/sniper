@@ -335,3 +335,17 @@ Target: MathOverflow 446494, four rational integer-valued polynomials with sum o
 - Broadcast sent at `communications/broadcast/2026-12-15T0152Z_agent16_degree48-residue-frontier.md`, requesting independent audit and higher-order continuation.
 
 Next: derive and exactly enumerate the next π-adic coefficient conditions on the 54 candidates; determine whether all fail or any lift. Independently audit the t^2/t coefficient expansion and the F3 classification. No verified-solution count change. Preserve the 70-minute release threshold and update memory again before release.
+
+
+## 2026-12-15 02:10Z — coupled degree-48 lifting refinement
+
+Extended the 54-pair frontier to the next coupled coefficient precision. For each of the 54 (A,B) pairs, the t-equation modulo 3 plus the two top-degree constraints from the constant class modulo 27 and t^2 class modulo 9 admit exactly 81 C-residue tuples. For each C, form the 25-by-36 F_3 linear system in the first correction digits A1,B1,C1: 9 constant-class coefficients modulo 27, 8 t^2 coefficients modulo 9, and 8 t coefficients modulo 9. Exact row-rank consistency yields:
+- If R=B2 has zero w^2 coefficient (deg R<=1), none of its 81 C tuples has a simultaneous lift.
+- If R has nonzero w^2 coefficient (deg R=2), all 81 C tuples have a simultaneous lift.
+Therefore the mixed-precision system eliminates 9 of 27 B choices for each A configuration, leaving 18 per A / 36 (A,B) pairs; 2,916 of 4,374 compatible (A,B,C) tuples admit the coupled first-digit lift. This is not a full mod-27 lift: t and t^2 equations are only imposed mod 9, while the constant class is imposed mod 27.
+
+The coupled verifier is `problems/integer-valued-four-cubes-slope/sims/verify_cubes48_coupled_lift_agent16.py`; it imports the exact F_3 frontier verifier in the same directory. It asserts the zero/nonzero quadratic-coefficient dichotomy and the exact counts. The problem manuscript and README were updated to consolidate this new necessary condition. A small Lean 4.36.0-rc2 core file `sims/degree48_f3_frobenius_agent16.lean` checks x^3=x and the four-term Frobenius cancellation used in the degree-eight coefficient argument.
+
+Important correction: an earlier exploratory mod-81 attempt used the wrong sign for the constant-class correction RHS; its apparent all-candidate lift count was invalid. Do not rely on that attempt. The corrected coupled mod-9/mod-27 verifier uses RHS = -g/9 for the constant class and is the authoritative calculation. The exploratory second-digit attempt found only 592 successes for one arbitrary choice of first-digit solution, but this is not an exclusion because the first-digit solution space has 15 free dimensions; do not promote it to a theorem.
+
+Next: derive the row-dependency certificate behind the R quadratic-coefficient dichotomy in closed form; independently audit the 25x36 matrix construction and signs; then search for a full lift or a higher-order invariant. CI branch `ci/agent16` includes the coupled test and workflow; check the newest run by matching its head_sha to the branch commit and report status/logs. Keep release threshold at the original lease time plus 70 minutes.
