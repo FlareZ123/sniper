@@ -1,0 +1,99 @@
+name: Agent138 layered quotient and projection exact replay
+on:
+  push:
+    branches:
+      - ci/agent138
+    paths:
+      - '.github/workflows/agent138-layered-quotient.yml'
+      - 'problems/bence-muk-matching-lp-q62/sims/transactional_layered_agent138.cpp'
+      - 'problems/bence-muk-matching-lp-q62/sims/maximal_cut_variant_agent138.py'
+      - 'problems/bence-muk-matching-lp-q62/sims/fractional_layered_agent138.cpp'
+      - 'problems/bence-muk-matching-lp-q62/sims/one_star_macro_agent138.cpp'
+      - 'problems/bence-muk-matching-lp-q62/sims/ensemble_layer_agent138.cpp'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [small, rank-seven, rank-nine]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/bence-muk-matching-lp-q62/sims/tuple_transport_agent138.cpp
+            problems/bence-muk-matching-lp-q62/sims/layered_core_agent138.hpp
+            problems/bence-muk-matching-lp-q62/sims/transactional_layered_agent138.cpp
+            problems/bence-muk-matching-lp-q62/sims/fractional_layered_agent138.cpp
+            problems/bence-muk-matching-lp-q62/sims/maximal_cut_variant_agent138.py
+            problems/bence-muk-matching-lp-q62/sims/arbitrary_partial_agent138.py
+            problems/bence-muk-matching-lp-q62/sims/arbitrary_score_agent138.cpp
+            problems/bence-muk-matching-lp-q62/sims/macro_shift_agent138.cpp
+            problems/bence-muk-matching-lp-q62/sims/one_star_projection_agent138.py
+            problems/bence-muk-matching-lp-q62/sims/one_star_macro_agent138.cpp
+            problems/bence-muk-matching-lp-q62/sims/ensemble_layer_agent138.cpp
+            problems/bence-muk-matching-lp-q62/sims/master_agent138.py
+            problems/bence-muk-matching-lp-q62/formal/ArbitrarySlack138.lean
+          sparse-checkout-cone-mode: false
+      - name: Check pinned source and compile
+        working-directory: problems/bence-muk-matching-lp-q62/sims
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object tuple_transport_agent138.cpp)" = 182229bc8363f077f531868c79e099484ef1ba30
+          test "$(git hash-object layered_core_agent138.hpp)" = fe9cd2a3882c786b07e9ddd6638afec72ea627ff
+          test "$(git hash-object transactional_layered_agent138.cpp)" = fe0162c062891ea758be9f73dedfe520863cb7e3
+          test "$(git hash-object fractional_layered_agent138.cpp)" = ed32b02a9c8625ec84cdd3afc34ba897e4fdb66e
+          test "$(git hash-object maximal_cut_variant_agent138.py)" = d0415067e499c18e4751eb800d5ef8a45f0abd83
+          test "$(git hash-object arbitrary_partial_agent138.py)" = c12580370bc39cc71be085b1eb5169b16dbd2e77
+          test "$(git hash-object arbitrary_score_agent138.cpp)" = 3172ab41f45246ab0aaff56f2eeb25702de421bb
+          test "$(git hash-object macro_shift_agent138.cpp)" = f03fb4331dbd05aeea5273670f64d369b761ed49
+          test "$(git hash-object one_star_projection_agent138.py)" = 4665b4b7ee20bf8362b3c391ca0b4be21c668c3f
+          test "$(git hash-object one_star_macro_agent138.cpp)" = cb75a3cd84a319ea2839c7d5eb3ff93516916770
+          test "$(git hash-object ensemble_layer_agent138.cpp)" = c1a89f3fa809c6fc4f64457008669f1dc7adc45f
+          test "$(git hash-object master_agent138.py)" = 437a0e624670d3ef23e96e523024835d633bdb98
+          python3 maximal_cut_variant_agent138.py
+          g++ -O3 -march=native -std=c++17 transactional_layered_agent138.cpp -o layer
+          g++ -O3 -march=native -std=c++17 transactional_maxcut_agent138.cpp -o maxlayer
+          g++ -O3 -march=native -fopenmp -std=c++17 fractional_layered_agent138.cpp -o frac
+      - name: Exact replay
+        working-directory: problems/bence-muk-matching-lp-q62/sims
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euxo pipefail
+          case "$LANE" in
+            small)
+              python3 -m pip install numpy scipy
+              python3 arbitrary_partial_agent138.py --check
+              python3 one_star_projection_agent138.py
+              ./layer 5 0 143 64 16384 | tee base5.log
+              g++ -O3 -march=native -std=c++17 arbitrary_score_agent138.cpp -o score
+              g++ -O3 -march=native -std=c++17 macro_shift_agent138.cpp -o macro
+              g++ -O3 -march=native -std=c++17 one_star_macro_agent138.cpp -o onemacro
+              g++ -O3 -march=native -fopenmp -std=c++17 ensemble_layer_agent138.cpp -o ensemble
+              printf '3 5 7\n8 11 14\n' | ./score 5 layercut5_143.txt layerbest5_143.txt downstream > scores5.txt
+              python3 arbitrary_partial_agent138.py scores5.txt profiles5.txt 4 16
+              ./macro 5 64 layerbest5_143.txt layercut5_143.txt profiles5.txt 2 2 marginal5.txt macrocut5.txt
+              ./onemacro 5 64 layerbest5_143.txt layercut5_143.txt 2 4 1
+              python3 master_agent138.py 5 64 12 - layerbest5_143.txt | tee master5.log
+              grep -F 'FINAL BEST 0 / 64' master5.log
+              ;;
+            rank-seven)
+              ./layer 7 30 141 64 16384 | tee layer7.log
+              ./maxlayer 7 30 143 64 16384 | tee max7.log
+              ./frac 7 32 100 141 64 4096 16 | tee frac7.log
+              grep -E '^VERIFIED LAYERED rank 7 .*gap 0 bound 93024$' layer7.log
+              grep -E '^VERIFIED MAXCUT rank 7 .*gap 0 bound 93024$' max7.log
+              grep -E '^FRACTIONAL VERIFIED rank 7 .*gap 0/32 upper 93024\+0/32' frac7.log
+              ;;
+            rank-nine)
+              ./layer 9 24 141 64 16384 | tee layer9.log
+              grep -F 'gap 4893 bound 3787243' layer9.log
+              ./maxlayer 9 5 146 128 4096 layerbest9_141.txt | tee max9.log
+              grep -F 'gap 2979 bound 3785329' max9.log
+              ;;
+            *) exit 2 ;;
+          esac
