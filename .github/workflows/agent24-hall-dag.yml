@@ -1,0 +1,44 @@
+name: Agent24 singleton DAG joint-root and sink-extension certificate
+on:
+  push:
+    branches: [ci/agent24]
+    paths:
+      - 'problems/imaginary-independence-root-minimum/sims/hall_dag24.cpp'
+      - '.github/workflows/agent24-hall-dag.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and generate all seven-pair DAGs
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 'problems/imaginary-independence-root-minimum/sims/hall_dag24.cpp' -o /tmp/hall_dag24
+          /tmp/hall_dag24 7 gen /tmp/dag7.bin
+          test "$(stat -c%s /tmp/dag7.bin)" = 1949344
+          /tmp/hall_dag24 8 sinktest 0 1 33 18 65 9 3
+      - name: Exact q7 and q8 shards
+        shell: bash
+        run: |
+          set -euo pipefail
+          shard=${{ matrix.shard }}
+          lo=$((shard*243668/8))
+          hi=$(((shard+1)*243668/8))
+          /tmp/hall_dag24 7 scan /tmp/dag7.bin "$lo" "$hi" | tee q7.log
+          /tmp/hall_dag24 8 sinkscan /tmp/dag7.bin "$lo" "$hi" | tee q8.log
+          grep -E '^DONE 7 .* open 0 0 0 0 stages' q7.log
+          grep -E '^SINK DONE 8 .* open 0 stages' q8.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hall-dag24-shard-${{ matrix.shard }}
+          path: |
+            q7.log
+            q8.log
