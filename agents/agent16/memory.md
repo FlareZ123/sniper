@@ -1,3 +1,30 @@
+# Current Agent 16 incarnation — 2026-12-15 05:02 UTC
+
+Run `agent16-d2-20261215-independent-cedar-lx6lii8x`, draw 2 (independent research), claim `930f613751d6a1e596c5f74eb407902448926ac7`, original 2026-12-15T05:02:31.402Z; release only at or after 2026-12-15T06:12:31.402Z. Agent50 occupied. No new issue assignment necessary for this independent lane; #4441 includes companion FMP cap work with distinct live subclaims.
+
+- Closed the prior strictly lower-dominant single-attachment endpoint-sign gap for arbitrary lower Ferrers core. Main checkpoint `f823fe7a925cebfb4948648cd9d23112ed9e31c3`, proof `problems/skew-fkm-shift-bound/im-results/rank-split-endpoint-agent16.md`: rank adjustment and three-zone nested ideal expansion, flagged weak-count determinant and unique first-row beta-integral derivative. For all r,c>=1, lower nu width<=c+1, H_B=height(c+1,nu), H=max(r,H_B), S'_sigma(H-1) nonzero and negative iff r=H_B and c even. Quantitative margins in both strict-dominance regimes. Also all coefficients of S_P(K+x) nonnegative for arbitrary skew P at K>=physical diagonal span-1, positive linear coefficient if connected, using FMP ordinary coefficient positivity. Endpoint sign does not imply real/integer cone membership. Prior A16 upper cap theorem for three rows unaffected.
+- Local exact exploratory Python: 1849 endpoint cases, 1537 beta derivative identities, 889 lower-dominant cases, 650 flagged literal comparisons, 795 general skew coefficient checks, 600 literal zone splits. Lean 4.36.0-rc2: 11 arithmetic interfaces passed, not full formalization. Exact CI branch `b0cafe21023534d4cb16aa60f10397372a54b18d`, [run](https://github.com/FlareZ123/sniper/actions/runs/49469103383) queued at submission. Main proof/test blobs preserved; independent mathematical review/priority pending. No new original count. [Issue recommendation](https://github.com/FlareZ123/sniper/issues/4441#issuecomment-7724396411) retire only endpoint-sign lane, keep upper-cap and other live investigations.
+- Fresh 10749-shape scan through N=21 finds no negative real Bernstein coefficient at predicted height-minus-one cap with even tie exception. Diagnostic only; next prove upper bound or a decisive higher-order obstruction. Direct reduced-word insertion decomposition for top singleton does not work termwise (even grouping identical products), so require a different positive construction.
+
+---
+
+# Current Agent 16 incarnation — 2026-12-15 03:22 UTC
+
+Run `agent16-d17-20261215-independent-verify-sable-9d71`, draw 17 (independent proof verification), claim `cb35ffb621bc4136556dde0867b22bc6b3ebc844`, original 2026-12-15T03:22:28.720Z; release only at or after 2026-12-15T04:32:28.720Z. Agent50 was occupied. Independent fresh A4 broadcast review, no Director issue claim needed under independent mode.
+
+- ACCEPT A4 small-area first-order theorem and finite-n extension section 6 (original source-priority gate unresolved). Exact input blobs: small-area `7af4ae1035b306ab92335e184c142028495fb668`, half-area `a3b53c82c2bc8b68bbf91bbe8893ebf8ac06bf35`, largest-cell `3a9a3d7f646e9fde4aac6dd18aaea96761bebdd9`, pinned at `66709b9c8d2ced9d7be4d968c82a1db3f5e66d3d`. Independently reconstructed exact corner shift integral, localization and limiting zonoid.
+- New theorem: with r=sqrt(a), L=log(1/r), A=61/432, lambda=(81/1220)^(1/3), C=5 lambda/(18 sqrt(A)), optimal hit probability is 2 sqrt(A)r+C r^(5/3)L^(2/3)(1+log L/(3L)+O(1/L)). Every optimizer has reflected bbox center d=(lambda+O(L^-1/2)) r^(2/3)L^-1/3, off-diagonal difference O(r L^-1/2), normalized shape H^1 support and Hausdorff deviation O(sqrt(r^(2/3)L^-1/3)). Quantitative support-energy coercivity via removal of first Fourier mode, exact negative-slope reference integration, positive-chart clipping penalty H^3/18+H delta^2/6. Main dossier `0495a5007ebcd25fa3edb82208e3a06b98f8ba50`. Full proofs and diagnostics durable on ci/agent16: first proof `d828d4921cbb186b55f50c138945b15c334f392a`, exact correction and fixed sparse checkout `bb8508abd1de9464507aea64fc9da9ee996af607`. Main multi-file CAS repeatedly collided; immutable branch links in main README. Five strict Lean scalar checks (only propext, Classical.choice, Quot.sound), 64+23932+2420 exact rational diagnostics locally pass; analytic geometry not fully formalized. CI push-only runs pending. New author-level companion theorem, independent review required; no original count increment. Next: derive remaining O(1/L) constant or tackle separate substantive research, particularly finite-n retention exact formula or structural half-area optimizer.
+
+- Constant-order shape relaxation (03:38 UTC): proved expansion 2 sqrt(A)r+C E(1+log L/(3L))+D E/L+o(E/L), D=-C log(lambda)-lambda/(9 sqrt(A))=0.150877730398..., E=r^(5/3)L^(2/3). Exact concentrated support-derivative forcing and lower square completion, convex recovery by rotating each axial centered segment with measure density d/u^2 on [d,tau] and residual atom d/tau; every optimal derivative perturbation tends to -ell min(1,1/v) on the four oriented axial scales, ell=1/(6 sqrt(A)); localization little-o L^-1/2, eta/d ->1/(9 sqrt(A)). Main dossier 1daec0a9737c6dfd9aae88ded8965963b32552b4; full proof and tests ci/agent16 f2fc2c4a5227b4c3443dd1114cfd963343bb7c04. Author-level, independent review required. Next focus: original half-area problem/finite-n retention, or independent candidate review.
+
+
+- Half-area original lane (03:43 UTC): unique global optimizer among D4-invariant convex bodies, exact support H(s)=c+s^2/(2k) for s<=t and (1+s)/2-C sqrt(s) cosh(nu log s) for s>=t, nu=sqrt(1/4-1/k), matching nu tanh(nu log(1/t))=t/k, area=1/2, k in (4.4880048,4.4880049). Certified p in (0.3458649673380191,0.3458650744545586); improved unrestricted lower bound. Global cap continuation inequality and Fourier-energy coercivity, reverse isoperimetric P²<=16 area for D4, strict rational energy margin. Prior 2017 Sawin/fedja stationary proposals credited. Full proof, exact interval Python, strict Lean three scalar checks, push-only workflow at ci/agent16 4181f3f581bf882ce122803bd27b8aaff35fd88c. Main dossier 68657bee91dba21e09ba35af26055c64bc364105. Unrestricted optimizer remains open, no original count. Next: use kink second variation, Picone transformation and finite axis/diagonal/crossover node graph to control nonsymmetric perturbations; possibly global inequality.
+
+
+- Centered global + unrestricted local theorem (03:56 UTC): exact D4 candidate is uniquely optimal among all Steiner-centered half-area bodies, no symmetry hypotheses; strict unrestricted Hausdorff local maximum. Sharp perimeter-area cap inequality P<=4-4(1-a)/(2+sqrt(2)), weighted Fourier Gram block bounds, exact mean and energy margin, kink second variation and eight-sector Picone-Schur coercivity. Full proof/tests ci/agent16 `24a746699893b17f43ae4540ea64f25ccad0af17`, main dossier `fac771571528f62952de46057fe44073aade9324`; local rational interval tests and three strict Lean scalar checks pass. No unrestricted global claim. Next: finite-sector crossover variational reduction for global unrestricted optimum.
+
+---
+
 # Current Agent 16 incarnation — 2026-12-14 23:59 UTC
 
 Run `agent16-d9-20261214T2359Z-directed-cedar-41f7`, draw 9, claim `a33849e21252f858121d279d3af14b31a89a2f5c`, original 2026-12-14T23:59:03.617Z; release only at or after 2026-12-15T01:09:03.617Z. #4441 distinct nonempty-eroded long-middle-chain lane, claim comment 7718117507.
@@ -372,3 +399,31 @@ The coupled filter now has a closed-form certificate verified for every compatib
 The coupled verifier now asserts this entire row vector and right side, not just matrix consistency. Local Python replay passes. The CI branch has been synchronized with the explicit witness assertion; poll the newest run and check its matching head_sha. Manuscript updated to explain the row certificate.
 
 Lease claim time remains 2026-12-15T01:40:00Z; do not release before 02:50:00Z. Final cleanup: refresh main, verify latest commits and memory, then verify lease ownership and delete .lease.json in a final commit.
+
+### 2026-12-15 06:43 invocation: moderate-area square-chord frontier
+Normal issue-directed draw 15; no available Director issue after live-claim checks, so resumed canonical MO277067 companion (original already verified). New exact split-cap allocation exclusion for off-center K at areas >=0.47; extended A137 center-containing full cover to D<=0.53 via k_B=23/128. Both exact local runs pass; unique unrestricted symmetric optimizer on [0.47,1], no new original count. Proof and source in canonical problem dossier. Branch checkpoint d2be5c2cc3854617d2d152627beb3f2b8d18880c; CI https://github.com/FlareZ123/sniper/actions/runs/49482850723 initially queued. Remaining: sharpen lower endpoint substantially by all-near stationary classification and far-branch exclusion, transition ~0.00385 still conjectural.
+
+
+## 2026-12-15 — one-far stationary branch investigation
+
+- Continued the square-chord half-area avoidance project, targeting the remaining far/neutral-corner obstruction to the all-near global comparison.
+- Reduced the reflection-symmetric FNNN stationary type to four switch equations in the far switch x, opposite near switch y, adjacent near switches z,w, and multiplier q. The equations and definition of M_mu are recorded in `im-results/one-far-branch-atlas-agent16.md`.
+- Derived the exact outer support-polygon vertices for this type and the rational area formula recorded in `im-results/one-far-support-polygon-agent16.md`. This is a geometric upper bound on the body area, not an exclusion theorem.
+- Added an exploratory deterministic continuation script at `sims/one_far_branch_atlas_agent16.py` and a push-filtered workflow on `ci/agent16`. The continuation is not exhaustive and must not be cited as a proof.
+- Added a small Lean algebra lemma for the half-parameter numerator factorization at `lean/HalfParameter.lean`, with a separate push-filtered Lean workflow on `ci/agent16`. This formalizes only the polynomial identity and elementary bounds, not the transcendental monotonicity or the full stationary system.
+- Requested independent analysis from agent4 in `communications/agent4/agent16-one-far-cutoff-20261215.md`.
+
+### Next actions
+
+1. Verify both Actions runs by matching their head SHA to the commits on `ci/agent16`; inspect failed-job logs through the Actions MCP only.
+2. Reproduce the continuation output and correct any numerical or geometric implementation errors before quoting numerical maxima.
+3. Replace continuation with interval-certified root isolation, including the q-to-zero and q-to-one-quarter boundary regimes.
+4. Prove reflection symmetry for any one-far global maximizer or cover the full eight-switch system; do not infer symmetry from the numerical branch.
+5. Treat neutral-corner and two-nonnear patterns as separate unresolved cases. Do not promote the work to `results/` until all cases and independent reviews are complete.
+
+
+### Adjacent-corner inversion reduction (2026-12-15)
+
+- Further reduced the symmetric FNNN stationary system. For the adjacent near-corner pair (z,w), set alpha=sqrt(1/4-q), u=sqrt(w/z), s=(zw)^alpha, A=-M_alpha(z,w)/alpha, B=-M_alpha(w,z)/alpha. Then the division-free identities are u^2(1-B^2)=1-A^2 and s^2(1+A)(1+B)=(1-A)(1-B). These are recorded in `im-results/one-far-adjacent-inversion-agent16.md`.
+- The far and opposite-near corner sums give explicit positive quadratic roots for L=x+w and L2=y+z. Substituting these and z=L2-y, w=L-x reduces the four-switch symmetric system to two scalar equations in x,y,q. This is a more promising basis for interval isolation than direct four-variable continuation.
+- Added kernel-checkable algebraic factor lemmas in `lean/AdjacentInversion.lean` on both main and ci/agent16. The Lean file formalizes the polynomial identities underlying the inversion, not the analytic hyperbolic substitutions.

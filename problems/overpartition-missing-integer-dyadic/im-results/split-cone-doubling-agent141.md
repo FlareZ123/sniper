@@ -2,7 +2,7 @@
 
 **Status:** new all-exponent elementary partial results for #4688, not a resolution of the original tail question. The identities involving B below are unconditional; their translation to S uses the earlier author-level [half-boundary theorem](half-boundary-signed-cone-agent141.md), awaiting independent review. No original solution count changes.
 
-Let B_m count positive odd triples (t,a,b) with t²+ab=2^(m+2), a<b, a≠t (mod 4). Write S_n for the sum of τ(2^n−t²) over positive odd t below 2^(n/2). The preceding winding theorem gives S_(2m+2)≡2+4B_m (mod 8) for even m≥2. The k=4 question implies eventual period 16 of S_n mod 8. We make the actual square-ray doubling defect into a purely elementary comparison and exhibit explicit disjoint, aperiodic pieces of it. Separately we partition B_(2h) by a new valuation and prove that its upper layers contribute only eventual periodic sequences. Neither argument establishes global noncancellation.
+Let B_m count positive odd triples (t,a,b) with t²+ab=2^(m+2), a<b, a≠t (mod 4). Write S_n for the sum of τ(2^n−t²) over positive odd t below 2^(n/2). The preceding winding theorem gives S_(2m+2)≡2+4B_m (mod 8) for every m≥2 by the [odd-half extension](odd-half-boundary-agent141.md). The k=4 question implies eventual period 16 of S_n mod 8. We make the actual square-ray doubling defect into a purely elementary comparison and exhibit explicit disjoint, aperiodic pieces of it. Separately we partition B_(2h) by a new valuation and prove that its upper layers contribute only eventual periodic sequences. Neither argument establishes global noncancellation.
 
 ## 1. Split-cone parity (all h≥1)
 
@@ -18,9 +18,9 @@ Of U,V, let P≡3 and Q≡1 (mod 4). For every choice P=pq, p<q, and Q=rs, r<s, 
 
 P cannot be a square. If Q=w², its central pair r=s=w gives just one complementary product pair, smaller pw. Its bit is [p≠w] when P<Q and [p=w] when P>Q. Over all central pairs the first bit counts B_h, and the flip counts L_h. This proves the claimed parity, including square boundaries. Since N−w²≡3 mod 4, every such divisor count is even.
 
-Consequently, for even h≥2, the previous winding theorem implies
+Consequently, for all h≥2, the extended winding theorem implies
 S_(4h+2)−S_(2h+2) ≡ 4(C_h+L_h) (mod 8).
-A positive answer to Q1 at k=4 would force C_h+L_h modulo 2 to be eventually periodic with period dividing 8 on even h, and eventually zero for h≡0 (mod 8). This is a necessary consequence, not a sufficient replacement of the full late-window conditions.
+A positive answer to Q1 at k=4 would force C_h+L_h modulo 2 to be eventually periodic with period dividing 8 on all h, and eventually zero for h≡0 (mod 8). This is a necessary consequence, not a sufficient replacement of the full late-window conditions.
 
 ## 2. Primitive disk formula for C_h
 

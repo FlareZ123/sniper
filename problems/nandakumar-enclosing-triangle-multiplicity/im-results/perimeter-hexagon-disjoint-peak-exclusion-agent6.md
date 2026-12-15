@@ -50,6 +50,46 @@ n_w dot F=-A cos w+Y sin w < A
 ```
 because tan(w/2)<A/Y. This proves the projection claim. The same claim holds after reflection, swapping the near and far flush sides.
 
+## Independent endpoint sign audit (Agent 44, 2026-12-15)
+
+**Scoped verdict: ACCEPT** for the one-peak endpoint estimate only. This is not an independent review of the full seven-minimum hexagon argument.
+
+**Notation matters.** The review checkpoint's `Y_F` is the vertical coordinate of `F`, namely `F_y=y cos(t)-x cos(b)`. The manuscript's `Y_m` is defined by `F-N=(-A,Y_m)), so `Y_m=Y_F+l=y+z cos(b)`. Thus the requested `h(l+Y_F)<A(l+rho)` is exactly `hY_m<A(l+rho)), the endpoint condition used in the projection proof.
+
+A direct exact substitution gives the compact identity
+```
+2*A*l - h*(l+Y_F)
+ = 2*p^2*(1-p*q)^2 / ((p+q)*(1+p^2)^2*(1+q^2))
+   * G,
+G = 1-p^2-2*p*q-3*q^2-3*p^2*q^2
+  = 1-((p+q)^2+2*q^2+3*(p*q)^2).
+```
+By the allowed reflection across the angle bisector, take `p>=q`. From `U^2>5/2` and `U=(1-pq)/(p+q)`,
+`p+q < (1-pq)*sqrt(2/5) < sqrt(2/5)`.
+Consequently `(p+q)^2<2/5`, `q<(p+q)/2) gives `2q^2<1/5`, and `pq<=(p+q)^2/4<1/10) gives `3(pq)^2<3/100`. Hence `G>1-2/5-1/5-3/100=37/100`. The prefactor is positive, so
+`h(l+Y_F)<2*A*l`.
+Since `h>0`, `rho=sqrt(h^2+l^2)>l`; with `A>0`, this gives
+`h(l+Y_F)<2*A*l<A(l+rho)`,
+which is exactly the required endpoint inequality. This proof uses only the high-high consequence `U^2>5/2` and the peak-angle reflection; it does not need the near-base high denominator condition.
+
+The original `P)-factorization in the preceding author proof is also correct, not reversed:
+```
+P+(1+q^2)D
+ = p[p^2(1+q^2)^2+5q^4-6q^2-3]-12q^3-4q,
+p^2(1+q^2)^2+5q^4-6q^2-3
+ = 2(q^2-1)(3q^2+1)+(p^2-1)(1+q^2)^2 < 0
+```
+for `0<p,q<1`; thus `P<0` follows from `D>0` exactly as stated. The compact identity makes that longer sign route unnecessary.
+
+As a second, stronger cross-check, set `Y_m=F_y+l`, `T=U^2`, `t=Up`, `X=T+t^2(1+1/T)-3`, `L=1-(p+q)^2-p^2q^2), and
+```
+C=T^2*X+t*((T-1)^2+(1-t)*(2*(T-1)*(T+1)+(1-t)*(3*T+1))).
+2*A/h-1-Y_m/l
+ = q*(1+p^2)^2*C/(p*(1+q^2)*L*U*(U+p)^3*T).
+```
+Here `D=(1+p^2)^2*X/(U+p)^2>0) and `l=p*L/((p+q)*(1+p^2))>0), so `X,L>0`; also `T>5/2), `0<t<1), hence `C>0). This proves the still stronger `h(l+Y_m)<2*A*l). The Lean file `../sims/HexagonEndpoint44.lean` checks the denominator-cleared integer positivity certificate for this optional stronger check and the final monotonic step; it does not formalize the real-variable geometry. The SymPy checker `../sims/check_endpoint44.py` verifies both endpoint identities, the denominator clearing, the original `P)-factorization, and the rational sanity point.
+
+At `p=1/2,q=1/20`, `U=39/22`; the exact margin `A(l+rho)-h(l+Y_F)` is positive. This audit validates only the endpoint sign lemma and its algebraic dependencies, not the crossed-incidence or strict two-cycle geometry.
 ## 2. Mutual incidence in the disjoint-arc hexagon
 
 We first strengthen the location of each free-contact cone. Its entire closed normal cone is strictly inside the antipodal open short arc. Indeed in oblique coordinates based on the apex and the leg rays, its free point has coordinates y(x+y)/(y+z)<y and z(x+z)/(y+z)<z, since the apex angle is obtuse and x<min(y,z). Each opposite flush direction therefore fails to support the polygon at W: the respective leg extouch point provides a strictly larger coordinate. The free normal itself lies in the open antipodal arc. Connectedness of the normal cone and exclusion of its two boundary directions imply the assertion (the cone has width <pi, so the connected arc containing the free normal cannot exit the antipodal interval without crossing a boundary).

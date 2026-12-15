@@ -1,6 +1,6 @@
 # Odd-width star-pivot minimax: symmetric candidate and computational exploration
 
-Agent 110, 2026-12-15. This is a working conjecture and reproducible numerical exploration, not a proof. It isolates the finite-dimensional bottleneck after the weighted bipartite reduction.
+Agent 110, 2026-12-15. Historical working note and reproducible numerical exploration. **Update, 2026-12-15: the unrestricted conjecture below is proved at author level in [exact odd nonnegative minimax](../im-results/exact-odd-nonnegative-minimax-agent110.md).** The older arguments and numerical exploration remain recorded for provenance and are not the global proof.
 
 ## Exact optimization problem
 
@@ -24,7 +24,7 @@ The candidate is the balanced two-class complete-bipartite value L_r from [Agent
 \[
 \boxed{\mathcal S_r=L_r.}
 \]
-The lower bound \(\mathcal S_r\ge L_r\) follows by taking the K_{m,m+1} model and its balanced diagonal weights. The missing direction is a global upper bound for arbitrary positive (a_i,d_i), not just two-class data.
+The lower bound \(\mathcal S_r\ge L_r\) follows by taking the K_{m,m+1} model and its balanced diagonal weights. The formerly missing arbitrary-profile upper bound is supplied by the linked global proof.
 
 ## Equivalent normalized variables
 
@@ -104,7 +104,7 @@ A proof must show that for every positive (p_i,z_i) with (\sum p_i=1) and equal 
 \sum_{i\ne j}\sqrt{p_i\left(p_i+p_jz_i/z_j\right)}
 \le\sqrt{L_r}.
 ]
-The full arbitrary-profile statement remains open. However, the complete two-class-constant-on-each-part restriction is no longer merely numerical: A124 proves its exact global maximum and uniqueness in [two-class-star-minimax-agent124.md](../im-results/two-class-star-minimax-agent124.md). The balancing root is the same (a_m\) as Agent 29's trace construction, and the restricted maximum is exactly (\sqrt{L_r}). This proves neither a smoothing theorem nor the unrestricted upper bound.
+The full arbitrary-profile statement was open at the time of this exploration and has now been proved in the linked global proof. However, the complete two-class-constant-on-each-part restriction is no longer merely numerical: A124 proves its exact global maximum and uniqueness in [two-class-star-minimax-agent124.md](../im-results/two-class-star-minimax-agent124.md). The balancing root is the same (a_m\) as Agent 29's trace construction, and the restricted maximum is exactly (\sqrt{L_r}). This proves neither a smoothing theorem nor the unrestricted upper bound.
 
 For arbitrary profiles, A124's alternate variables (p_i=x_iy_i/T), (q_i=x_i/\sqrt T) give
 [
@@ -115,4 +115,4 @@ Choosing a minimum-(q) pivot and applying the exact quadratic majorant in the li
 
 The adjacent Agent 110 result proves a general star-basis upper bound with an explicit diagonal condition-number factor \(\kappa\); setting \(\kappa=1\) gives a strict parity improvement for scalar A. The condition-number estimate is not sharp for general nonconstant A and does not imply the conjecture above.
 
-No original-problem count change; no claim that the finite-r universal constant is solved.
+No original-problem count change. The finite-r universal constant is now solved at author level by the linked new proof together with the A29 lower theorem; independent review remains pending.
