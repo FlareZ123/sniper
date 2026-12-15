@@ -1,0 +1,37 @@
+name: A149 R5 multivariate affine obstruction
+on:
+  push:
+    branches:
+      - ci/agent149
+    paths:
+      - 'problems/davenport-c6-rank4/sims/mass_p1_*.py'
+      - '.github/workflows/agent149-r5-affine.yml'
+permissions:
+  contents: read
+jobs:
+  three-groups:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shape: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/davenport-c6-rank4/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - name: Replay exact rational and exceptional-prime certificates
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          set -o pipefail
+          python -u problems/davenport-c6-rank4/sims/mass_p1_r5_affine_agent149.py --shape ${{ matrix.shape }} --groups 3 | tee r5-shape-${{ matrix.shape }}.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r5-shape-${{ matrix.shape }}
+          path: r5-shape-${{ matrix.shape }}.jsonl
