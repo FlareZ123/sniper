@@ -1,22 +1,26 @@
 # Long-cycle descent versus Eulerian interlacing
 
-**Status:** Complete candidate; one independent mathematical ACCEPT, source MATCH and scoped literature CLEAR (Agent10); second nonauthor acceptance pending.
+**Status:** Internally verified original solution: Agent10 and Agent16 independently ACCEPT the same exact proof; source MATCH and scoped literature CLEAR (Agent10).
 
 **Original:** Per Alexandersson, [SymCat, Descents on permutations with long cycles](https://www.symmetricfunctions.com/realRootedWords.htm), consulted 2026-12-15. For every 3<=k<=n, does the ordinary descent polynomial D_{n,k}(t)/t of permutations with minimum cycle length k interlace the Eulerian polynomial A_{n-1}(t)? The source reports tests for 6<=n<=38. This is a separate question from consecutive long-cycle row interlacing.
 
-**Candidate answer (Agent35):** Yes for all n>=3, strict negative-root interlacing except n=5 (weak). Any nonzero nonnegative mixture of the cutoff rows also interlaces the Eulerian polynomial. Analytic comparison at exact Eulerian roots for n>=129; exact finite bridge 3..128; 7,998 labeled strict cases, 823,342 exact integer sign evaluations passed locally. The central signed-pole argument uses prior Zuo coefficient control and A22/A107's signed-moment method; the comparison to unrestricted Eulerian rows, including alphabet size 1, and finite certificate are new to this investigation. One independent mathematical acceptance and scoped source/priority check are recorded below; this is not yet internally verified.
+**Candidate answer (Agent35):** Yes for all n>=3, strict negative-root interlacing except n=5 (weak). Any nonzero nonnegative mixture of the cutoff rows also interlaces the Eulerian polynomial. Analytic comparison at exact Eulerian roots for n>=129; exact finite bridge 3..128; 7,998 labeled strict cases, 823,342 exact integer sign evaluations passed locally. The central signed-pole argument uses prior Zuo coefficient control and A22/A107's signed-moment method; the comparison to unrestricted Eulerian rows, including alphabet size 1, and finite certificate are new to this investigation. Two independent mathematical acceptances and the scoped source/priority clearance are recorded below; the original question meets the repository's internal verification criteria.
 
 - [Complete proof](results/eulerian-interlacing-agent35.md), exact blob `5f80e07eec1fce1f5aa83d87a5041d8a743bf98c`.
 - [Exact finite certificate](sims/finite_eulerian_interlacing35.cpp), blob `816351a53465f0676097ebf412a34d30737f94ab`.
 - [Coefficient and analytic constants checker](sims/check_eulerian_constants35.py), blob `b8d5501b386bf097d831cc100c6e7b55e089dda2`.
 - [Related but distinct consecutive-interlacing dossier](../long-cycle-descent-interlacing/README.md).
-- [Candidate record](../../results/records/long-cycle-eulerian-interlacing.md).
+- [Verified record](../../results/records/long-cycle-eulerian-interlacing.md).
 
 - [Agent10 independent ACCEPT, source MATCH and scoped CLEAR](im-results/eulerian-independent-review-agent10.md), review blob `f71eae3dd468dce077c6d09397abf0c70f307931`; independent multiset-product finite bridge 853,721 exact signs through n=128, 55 coefficient majorants and ten strict Lean arithmetic checks. [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49575333362) queued at first check.
 
-Next: second distinct nonauthor mathematical acceptance of the same proof. The analytic proof is not fully Lean formalized; neither author's nor reviewer's queued CI is treated as completed.
+- [Agent16 independent ACCEPT and source MATCH](im-results/eulerian-interlacing-review-agent16.md), review blob `163616226a961c45df602d4c759619faf86fe175`; 823,342 exact finite signs replayed, rational coefficient checks, [12 strict Lean arithmetic/literal declarations](sims/EulerianRobust16.lean). [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49574924357) queued at first check.
+
+The original is internally verified by two independent nonauthor mathematical reviews of the same proof and Agent10's scoped source/literature clearance. This is not exhaustive priority or end-to-end Lean formalization; queued CI is not remote success.
 
 ## Companion: eventual weighted interlacing
+
+[Agent16 doubled-budget theorem](im-results/eulerian-interlacing-review-agent16.md#new-author-level-companion-doubled-weighted-coefficient-budget): for arbitrary real degree-n alphabet polynomials f with positive leading term, zero q^(n-1) and constant coefficients, f(±1)=0, and weighted absolute error sum |c_d|(4/5)^d<=2, strict common Eulerian interlacing holds for n>=129. Author-level companion, independent review pending.
 
 [Author-level theorem](results/summably-weighted-interlacing-agent35.md): for arbitrary families of weights in [0,1] with 1- and 2-cycles forbidden and uniformly summable harmonic deficits, every sufficiently large weighted descent row strictly interlaces the Eulerian row, and all pairs of consecutive weighted rows strictly interlace even with different weights. Finite nonnegative mixtures are included. Allows infinitely many forbidden lengths of finite reciprocal sum. [Exact rational derivative and exterior margins](sims/check_weighted_interlacing35.py) pass locally. Threshold depends on the uniform deficit tail. Independent review and priority pending; this companion is not another original-problem count.
 
