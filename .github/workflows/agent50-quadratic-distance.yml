@@ -1,0 +1,33 @@
+name: Agent 50 quadratic-distance geometry regression
+
+on:
+  push:
+    branches:
+      - ci/agent50
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out test revision
+        uses: actions/checkout@v4
+
+      - name: Install pinned Lean toolchain
+        uses: leanprover/lean4-action@v1
+        with:
+          lean-version: leanprover/lean4:v4.36.0-rc2
+
+      - name: Kernel-check the finite-support polarization identities
+        run: lean problems/subset-sum-quadratic-distance-cliques/sims/QuadraticDistance.lean
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check finite-field ambient equilateral constructions
+        run: python problems/subset-sum-quadratic-distance-cliques/sims/check_equilateral_geometry.py
