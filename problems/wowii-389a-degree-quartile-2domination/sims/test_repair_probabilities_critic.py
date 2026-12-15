@@ -13,7 +13,6 @@ import Quartile389aDirector as source
 
 
 def enumerate_success(H, s, adjacent, i, j, c):
-    # Build the literal two-vertex neighborhood incidence pattern.
     u, v = 0, 1
     common = list(range(2, 2 + c))
     if adjacent:
@@ -75,8 +74,10 @@ class RepairProbabilityTests(unittest.TestCase):
             net, baseline, saving = source.bernoulli_bound(q, p)
             self.assertLess(net, q)
             self.assertGreater(saving, 0)
-        for k, D in ((4, 23), (4, 39)):
-            source.pair_data(k, D, lambda L, r: Fraction(1, 2**L))
+        source.pair_data(4, 23,
+                         lambda L, r: Fraction(7, 25)**r * Fraction(18, 25)**(L-r))
+        source.pair_data(4, 39,
+                         lambda L, r: Fraction(11, 50)**r * Fraction(39, 50)**(L-r))
 
 
 if __name__ == "__main__":
