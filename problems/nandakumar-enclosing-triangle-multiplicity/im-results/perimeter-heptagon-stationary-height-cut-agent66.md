@@ -42,6 +42,8 @@ For 0<a,Q<1, Pi is strictly increasing in a and strictly decreasing in Q:
 
 Since Pi(a,0)>0 and Pi(a,1)<0, this is the unique root in (0,1), and Pi<=0 iff Q>=Q0(a). Also Q0 is increasing because Pi increases in a and decreases in Q. Thus a box may be rejected before the m0 bisection when Q.hi<Q0(a.lo), using one square root instead of the root solve. This is exactly equivalent to the existing minheight bound, not a stronger mathematical restriction; it has not yet been benchmarked or added to the checker.
 
+An exact rational box illustrates why the endpoint precheck could avoid the bisection. On a in [3/5,99/100], Q in [1/100,1/20], monotonicity gives min Pi=Pi(3/5,1/20)=41/500>0. The cubic-product interval upper bound is (203/100)^3-27/100=8,095,427/1,000,000>0; the cube-root-product upper bound is >137/100 because (1/100)^(1/3)<11/50; and the height-expression upper bound is 7,757,019/1,000,000>0. Thus none of those three cheap cuts rejects this box, whereas Pi(a.lo,Q.hi)>0 does. The existing exact minheight root check would also reject it; the possible gain is avoiding that root solve.
+
 ## Why evaluate it separately?
 
 Although logically redundant, the second expression can be a better interval preconditioner because natural interval arithmetic loses dependencies differently. For the exact rational box
