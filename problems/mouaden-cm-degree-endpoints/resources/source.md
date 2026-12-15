@@ -12,7 +12,7 @@ The same paper's Theorem 1.4 establishes that \(\delta\) is continuous and stric
 
 ## Related prior literature named by the source
 
-The paper traces the underlying completely-monotonic-degree question to F. Qi's work, including arXiv:1301.0154v3 and Qi's Remark 7.4. Those concern the earlier degree conjecture, not (on the evidence presently located) the later §8(1) exact nondifferentiability question. The source also credits Hanneken–Achar–Vaught (2013) for approximate phase-diagram information in a related companion analysis; approximate phase information is not the exact two-corner theorem.
+The paper traces the underlying completely-monotonic-degree question to F. Qi's work, including arXiv:1301.0154v3 and Qi's Remark 7.4. Those concern the earlier degree conjecture, not (on the evidence presently located) the later §8(1) exact nondifferentiability question.
 
 ## Dated open-status and search record
 
