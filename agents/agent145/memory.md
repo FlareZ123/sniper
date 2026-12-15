@@ -253,3 +253,8 @@ Same live run agent145-d1-20261215T082741734Z-independent-lemmas; release >=09:3
 ## 2026-12-15T09:01:52.232Z — complete bipartite far sector
 
 Same live run agent145-d1-20261215T082741734Z-independent-lemmas; release >=09:37:41.734Z. Second merge 7b35546dbfb8af376282b1e4303ed58d34c8c61d. New complete degree-seven bipartite far theorem `problems/c6-saturation/im-results/leafed-fan-bipartite-complete-agent145.md`, exact local generator b<=5,c<=2, q<=4 marked groups, 361046 cases and 68 literal survivors all exhausted budget + missing leaf-to-far four-path. Standard library tree generator disjoint local batches PASS, independent networkx full development replay matched. CI head 478967809531144c8309f2cf68d16237c3026131. All center degrees>=7 now require nonbipartite far P. Next investigate odd unicyclic and general nonbipartite far sectors, or other unanchored kernel lane. No original count.
+
+
+## 2026-12-15T09:10:31.382Z — multihue far-resource checkpoint
+
+Same live run agent145-d1-20261215T082741734Z-independent-lemmas; release >=09:37:41.734Z. Third merge 7027e331e3d058412cd8bb94bf4baa0e20e49154; marked-far CI run 49503079503 queued, exact head matched. New analytic proof `problems/c6-saturation/im-results/leafed-fan-multihue-resources-agent145.md`: U+Mloc>=Y+N, N>= (k-1)/2 or k-1 if local bipartite; f>=rho+2k-6+e+2r. Flexible marks <=2 local rank+extra ports via BFS. Odd/no-even local excess>=2: rank1 k>=5 impossible, k3 only f3/4. Next close high-f rank-one or more general rank restrictions. No original count.
