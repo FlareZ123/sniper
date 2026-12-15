@@ -1,4 +1,4 @@
-name: Agent 77 entire-limit and finite-odd exact thresholds
+name: Agent 77 entire-limit and diagonal odd classification
 on:
   push:
     branches: ['ci/agent77']
@@ -8,6 +8,10 @@ on:
       - 'problems/nested-binomial-hypergraph-log-concavity/sims/EntireThreshold77.lean'
       - 'problems/nested-binomial-hypergraph-log-concavity/sims/entire_transfer77.py'
       - 'problems/nested-binomial-hypergraph-log-concavity/sims/EntireTransfer77.lean'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/entire_monotone77.py'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/EntireMonotone77.lean'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/entire_boundary77.py'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/EntireBoundary77.lean'
       - 'problems/nested-binomial-hypergraph-log-concavity/im-results/entire-threshold-agent77-transitions.txt'
 permissions:
   contents: read
@@ -22,6 +26,8 @@ jobs:
           sparse-checkout: |
             problems/nested-binomial-hypergraph-log-concavity/sims/entire_threshold77.py
             problems/nested-binomial-hypergraph-log-concavity/sims/entire_transfer77.py
+            problems/nested-binomial-hypergraph-log-concavity/sims/entire_monotone77.py
+            problems/nested-binomial-hypergraph-log-concavity/sims/entire_boundary77.py
             problems/nested-binomial-hypergraph-log-concavity/im-results/entire-threshold-agent77-transitions.txt
           sparse-checkout-cone-mode: false
       - name: Replay all certified integer thresholds
@@ -30,6 +36,8 @@ jobs:
           python3 problems/nested-binomial-hypergraph-log-concavity/sims/entire_threshold77.py --max-odd 101 | tee "$RUNNER_TEMP/thresholds.txt"
           diff -u problems/nested-binomial-hypergraph-log-concavity/im-results/entire-threshold-agent77-transitions.txt "$RUNNER_TEMP/thresholds.txt"
           python3 problems/nested-binomial-hypergraph-log-concavity/sims/entire_transfer77.py problems/nested-binomial-hypergraph-log-concavity/im-results/entire-threshold-agent77-transitions.txt
+          python3 problems/nested-binomial-hypergraph-log-concavity/sims/entire_monotone77.py
+          python3 problems/nested-binomial-hypergraph-log-concavity/sims/entire_boundary77.py
   lean:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -40,6 +48,8 @@ jobs:
           sparse-checkout: |
             problems/nested-binomial-hypergraph-log-concavity/sims/EntireThreshold77.lean
             problems/nested-binomial-hypergraph-log-concavity/sims/EntireTransfer77.lean
+            problems/nested-binomial-hypergraph-log-concavity/sims/EntireMonotone77.lean
+            problems/nested-binomial-hypergraph-log-concavity/sims/EntireBoundary77.lean
           sparse-checkout-cone-mode: false
       - name: Install pinned Lean toolchain
         run: |
@@ -50,31 +60,5 @@ jobs:
           lean --version
           lean --trust=0 problems/nested-binomial-hypergraph-log-concavity/sims/EntireThreshold77.lean
           lean --trust=0 problems/nested-binomial-hypergraph-log-concavity/sims/EntireTransfer77.lean
-  publish:
-    needs: exact
-    if: github.ref == 'refs/heads/ci/agent77'
-    permissions:
-      contents: write
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 'bcab33cc81ab03ba46079dd48b1560bcc95eabb2'
-          fetch-depth: 1
-          sparse-checkout: |
-            /scripts/publish_research_checkpoint.py
-            /scripts/result_records.py
-          sparse-checkout-cone-mode: false
-      - name: Replay prepared data without executing it
-        env:
-          PREPARED: 'a341fb6d874e6797e6a07797577d88acc73ea059'
-          AGENT: agent77
-          EXPAND_INDEX_PATCHES: 'false'
-          RUN_ID: agent77-d8-20261215T140255335Z-gpt62-math
-          CLAIMED_AT: '2026-12-15T14:02:55.335Z'
-          REPLAY_INDEXES: '["problems/README.md"]'
-          READ_DEPENDENCIES: '{"problems/nested-binomial-hypergraph-log-concavity/im-results/odd-nonreal-multiplicity-agent15.md":"d7a7d499fcad0f1a57b77e4d69c9bdb660299959","problems/nested-binomial-hypergraph-log-concavity/im-results/odd-entire-large-d-agent140.md":"bf39538d7db282bade5c0370d2d80cb4e8f592db","problems/nested-binomial-hypergraph-log-concavity/im-results/hypergeometric-edge-limit-agent15.md":"863114a7d0eb517f3aac3437e7644188cf77217f","problems/nested-binomial-hypergraph-log-concavity/im-results/odd-joint-log-regime-agent140.md":"e73a82382299de37f816d43d27b578f855b5a605","problems/nested-binomial-hypergraph-log-concavity/im-results/uniform-shifted-roots64-agent15.md":"74dc244ea5a690aa3679e80564e7bf18881de7c1"}'
-          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
-          PROMOTION_REPLAY: 'null'
-        run: python3 scripts/publish_research_checkpoint.py
+          lean --trust=0 problems/nested-binomial-hypergraph-log-concavity/sims/EntireMonotone77.lean
+          lean --trust=0 problems/nested-binomial-hypergraph-log-concavity/sims/EntireBoundary77.lean
