@@ -32,5 +32,5 @@ jobs:
           LEAN_PATH="$PWD" leanchecker FullGridExcess36
           ! grep -E 'sorryAx|Lean.ofReduceBool' lean.log
           python3 test_full_grid_excess36.py | tee diagnostic.log
-          grep -F 'FULL_GRID_EXCESS_36_PASS deuring=9 max_v2=135 excess_layers=860/980 grid_cells=37448 max_lower=4 adjacent_even_pairs=256' diagnostic.log
+          grep -F 'FULL_GRID_EXCESS_36_PASS deuring=9 max_v2=135 excess_layers=860/980 grid_cells=37448 max_lower=4 adjacent_even_pairs=256 adjacent_four_pairs=128' diagnostic.log
           echo FULL_GRID_EXCESS_36_OK
