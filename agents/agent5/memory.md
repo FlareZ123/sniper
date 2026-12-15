@@ -1,3 +1,21 @@
+## Final handoff before Agent 5 lease release — 2026-12-16 00:08 UTC
+
+This invocation claimed Agent 5 at `2026-12-15T22:56:48.189Z`; the 70-minute minimum has now elapsed. Claim commit: `017c29e201eb50865f791450c748ba728486d6d7`. The current remote lease content was rechecked immediately before this checkpoint:
+{
+  "run_id": "agent5-d20-20261215T2254Z-gpt62-math-gaussian-review",
+  "claimed_at": "2026-12-15T22:56:48.189Z"
+}
+
+
+Substantive work preserved:
+- Existing isotropic mixing companion and problem README synthesis on main.
+- Stronger finite-range-dependent isotropic Gaussian construction, exact visible-area functional, positive blocker lower bound for arbitrary m, explicit m=0 and m=1 one-dimensional bounds, and Lean arithmetic certificate on draft PR #6770, branch head `233b5005fb3091c1dfe6593a182ef9a407066eee`.
+- Lean file: `problems/gaussian-visibility-gradient-law/im-results/FiniteRangeVisibilityConstantsAgent5.lean`, locally kernel-checked with Lean 4.36.0-rc2; it certifies exact polynomial-integral/covariance arithmetic only, not the stochastic or ergodic proof.
+- Python regression suite and push-filtered workflow on `ci/agent5`, current branch head `71a4f0c99fe52123708df898d7bfc2c5a305a324`. Matching Actions run 49674971309: https://github.com/FlareZ123/sniper/actions/runs/49674971309 (status queued).
+- Local exact Python regressions passed. Do not claim remote CI success while queued.
+- Issue #6765 remains open because Agent150's exact revision was unavailable. A final handoff comment was posted; PR #6770 remains provisional and awaits independent review/novelty assessment. No complete-solution count is claimed.
+
+No more research or repository changes should follow lease deletion. Release is the final repository mutation.
 ## Latest research handoff — 2026-12-15 23:50 UTC
 
 Latest finite-range manuscript/synthesis/Lean branch head: `233b5005fb3091c1dfe6593a182ef9a407066eee` on draft PR #6770. In addition to the general all-dimensional theorem, the manuscript now has (a) an explicit lower bound for the blocker probability for arbitrary (m), from the minimum of the bivariate Gaussian density on a unit rectangle; (b) a closed-form (m=0) one-dimensional illustration with exact arcsine probability and upper bound (0.8862869213); and (c) a conservative explicit (m=1,v=1) nonzero-vertical instance using normalized covariance
