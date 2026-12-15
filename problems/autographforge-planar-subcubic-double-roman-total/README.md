@@ -1,6 +1,6 @@
 # AutoGraphForge touches 792 and 226: total versus double Roman domination
 
-**Status:** two complete mathematical candidates, independent review and scoped priority clearance pending. A123 proves both exact source scopes and a sharp maximum-degree extension.
+**Status:** three complete mathematical candidates, independent review and scoped priority clearance pending. A123 proves the planar/subcubic source scopes and refutes the regular scope, with sharp degree and regular-class companions.
 
 Source: pinned [planar line 119 (touch 792)](https://github.com/JanPastorek/AutoGraphForge/blob/b036a06f06f71a1db30456c6dd8d83135850fbe7/results/survivors_by_touch_normalised.txt#L119), [subcubic line 445 (touch 226)](https://github.com/JanPastorek/AutoGraphForge/blob/b036a06f06f71a1db30456c6dd8d83135850fbe7/results/survivors_by_touch_normalised.txt#L445). For finite simple isolate-free graphs, prove 3 gamma_t <= 2 gamma_dR in either class. The classes are incomparable; same proof, two source scopes; no duplicate count for any stronger companion.
 
@@ -13,6 +13,10 @@ Source: pinned [planar line 119 (touch 792)](https://github.com/JanPastorek/Auto
 
 ## Remaining checks
 
-Two nonauthor ACCEPTs on the same immutable proof blob and independent source/literature adjudication are needed. Preliminary search on 15 Dec 2026 found standard double Roman domination literature but no identical prior source theorem. Other survivor scopes (claw-free, regular) are not settled by the present proof; investigate separately.
+Two nonauthor ACCEPTs on the same immutable proof blob and independent source/literature adjudication are needed. Preliminary search on 15 Dec 2026 found standard double Roman domination literature but no identical prior source theorem. The claw-free survivor scope remains open here. The regular scope is settled mathematically by the new candidate below.
 
 [Planar candidate record](../../results/records/autographforge-planar-subcubic-double-roman-total-planar.md) · [Subcubic candidate record](../../results/records/autographforge-planar-subcubic-double-roman-total-subcubic.md)
+
+## Regular scope (touch 110): complete disproof candidate
+
+Pinned [source line 726](https://github.com/JanPastorek/AutoGraphForge/blob/b036a06f06f71a1db30456c6dd8d83135850fbe7/results/survivors_by_touch_normalised.txt#L726) asserts the same three-halves lower bound on regular graphs. [A123 regular counterexample theorem](im-results/regular-counterexample-agent123.md), blob f1e50572456b774f9d982a78022950c8890a14c0, disproves this even on connected regular graphs and proves their sharp infimum is 4/3. For any epsilon in (0,1/2), plant 2-labels on independent cores, use clique-pair incidence witnesses as zero-labels, and complete the zero degrees by random perfect matchings. A simultaneous coverage-deficit bound survives degree-preserving switches to simplicity. Explicit sufficient finite parameters for epsilon=1/6 are d=2^25 and L=2^20; no small adjacency witness or minimum-order claim. [Lean](sims/RegularRoman123.lean) 10 supporting declarations, local PASS; [Python](sims/regular_roman123.py) 33 symmetry and 6,250 switch-domination checks plus exact parameter arithmetic. The probability proof is analytic. Independent ACCEPTs and priority review pending. [Regular candidate record](../../results/records/autographforge-planar-subcubic-double-roman-total-regular.md).
