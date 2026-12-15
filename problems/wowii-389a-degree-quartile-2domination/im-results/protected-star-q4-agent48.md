@@ -107,3 +107,26 @@ a decreasing function of d. Exact arithmetic gives sum_{d=3}^{10} e_bip(d) < -1/
 
 
 [Lean exact arithmetic](../formal/ProtectedStar48.lean), locally checked blob `3ff211b48faa30c140727b6a7f833170c24ef4dc`, proves all finite dual-type inequalities, positive denominators, weight monotonicity and strict signed and bipartite margins by integer cross multiplication. The graph and unbounded-degree tail arguments remain analytic. Lean 4.36.0-rc2 with trust zero and no sorry passed.
+
+
+## Sharper short-cycle charges and conditional caps (Agent48)
+
+The preceding protected-star theorem remains valid, with the following stronger thresholds. Let K count vertices on triangles or four-cycles. For arbitrary maximum degree it suffices that 4063 K <=250 M (about 0.0615M, improving M/34). If maximum degree is at most 10, it suffices that 7K<=M. Both are unbounded in M.
+
+**First-moment repair charge.** In the original construction, even at a short-cycle vertex b, conditional on b unseeded each cross neighbor is removed with probability <=z, where z=v if b in T and u otherwise. No independence is needed for this statement. Let L be the number of removed cross neighbors. A deficient b must have L>=c(b)-1, even ignoring its internal selected neighbors. Markov's inequality bounds the conditional deficiency probability by E[L]/(c-1)<=c z/(c-1). For b in T this is 2v; otherwise c>=3 gives <=3u/2. Thus in the signed bracket the extra charge per short-cycle vertex above the original independent formula is at most (1-p) max(2v,3u/2), since the independent formula is nonnegative. At the original constants the charge is 4063/10000. The exact original dual is strictly below -M/40, so 4063K<=250M suffices. The small-transversal proof remains unchanged.
+
+**Conditional instead of unconditional caps.** For the stronger bounded-degree result use p=9/50, u=17/50, v=34/125, lambda=113/1000. Maintain the same protected-star orientations with center eligible probability U and two-vertex star endpoint probability 1/2. For isolates and leaves enforce the cap conditional on any one cross neighbor's seed being zero, rather than unconditionally. Indeed if the orientation eligibility probability of a leaf is s>=1/2, then its pre-thinning unconditional removal probability is s F1(c), and conditional on any cross-neighbor seed being zero is s F1(c-1). For an isolate the corresponding probabilities are F2(c), F2(c-1). Take independent thinning with factor min(1,U divided by the conditional pre-thinning probability). The denominators are positive (isolates c>=3, nonisolates c>=2). Every large-star center continues to have removal probability U independent of cross flags. The same proof of local independence outside short cycles and the Markov bound on short-cycle vertices apply, since only these conditional caps are needed.
+
+The unconditional gain lower bounds are now
+
+    g(d,c,r) = min(F2(c), U F2(c)/F2(c-1))       if d=c,
+               min(F1(c)/2,U F1(c)/F1(c-1))       if d=c+1,
+               min(U,F1(c)/2)                    otherwise.
+
+The middle case cannot be a large-star center because internal degree is one. In the last case a center gains U; leaves have gain at least min(U,F1(c)/2). All removals still have two guaranteed selected neighbors. The signed dual e-lambda(r-2t) is computed as before with these new g and constants. In the equality residual n=8M, d>=3, d<=10 and each bin <=M, every degree 3,...,10 occurs exactly M times; monotonic weights and a degree-tail reduction are unnecessary. The exact finite maximum sum over the eight bins is
+
+    -148744830557405417794869905286335791014254332879
+      /2084203694896848476277926208413085937500000000000
+    < -7/100.
+
+The new short-cycle charge is 1394/3125, so 7K<=M makes the signed bracket strictly negative. The exact standard-library [checker](../sims/shortcycle48.py) verifies both thresholds and the new local dual sum. Local PASS, blob 2f544fa16ac9d0deaf7001045d340bb9e80f700c. The new conditional cap argument is analytic and its improved constants are not in the earlier Lean modules. In the unbounded degree case the enhanced gain need not be monotone (its cap ratio tends to one), so no unjustified degree-10 tail extrapolation is claimed.
