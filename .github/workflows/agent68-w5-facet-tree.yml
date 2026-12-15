@@ -1,4 +1,4 @@
-name: Agent 68 - W5 facet tree arithmetic
+name: Agent 68 - W5 clean facet and tree arithmetic
 
 on:
   push:
@@ -7,18 +7,38 @@ on:
     paths:
       - .github/workflows/agent68-w5-facet-tree.yml
       - problems/ouyang-unbounded-avoiding-set/sims/W5FacetTree68.lean
+      - problems/ouyang-unbounded-avoiding-set/sims/W5CleanFacet68.lean
 
 permissions:
   contents: read
 
 jobs:
-  facet-tree:
+  scalar-kernel:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
         with:
-          lean-version: '4.36.0-rc2'
-      - name: Kernel-check arithmetic consequences
-        run: lean problems/ouyang-unbounded-avoiding-set/sims/W5FacetTree68.lean
+          persist-credentials: false
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check both scalar implications
+        run: |
+          set -euo pipefail
+          lean --version
+          for source in problems/ouyang-unbounded-avoiding-set/sims/W5FacetTree68.lean problems/ouyang-unbounded-avoiding-set/sims/W5CleanFacet68.lean; do
+            timeout 120 lean "$source" | tee "$RUNNER_TEMP/$(basename "$source").log"
+            if grep -Eq 'sorryAx|Classical.choice' "$RUNNER_TEMP/$(basename "$source").log"; then
+              echo "Unexpected axiom in scalar certificate" >&2
+              exit 1
+            fi
+          done
