@@ -38,6 +38,20 @@ def seqs(D,n):
 def Eof(mask):return {j for j in range(M) if mask>>j&1}
 def name(t):return '-'.join(f'{x:03d}' for x in t)
 def independent(E):return not any((j+1)%M in E for j in E)
+def lookup_hit(table,exceptions,h,j,p,n,x):
+    """Return the legal guess variable for a target not present in the view.
+
+    A target equal to an observed predecessor/successor is not a legal hit
+    variable. Fail closed here rather than letting a caller turn a missing
+    lookup into an empty CNF clause (which would spuriously force UNSAT).
+    """
+    view=(p,n) if j in exceptions[h] else (p,)
+    if x in view:
+        raise ValueError(f"target {x} is already observed at hub/site/view {(h,j,view)}")
+    try:
+        return table[h,j,view][x]
+    except KeyError as exc:
+        raise ValueError(f"missing legal guess variable at hub/site/view/target {(h,j,view,x)}") from exc
 def make(masks,rectangle=True,structural=True):
     H=tuple(range(len(masks))); E=tuple(map(Eof,masks)); f=CNF()
     assert 2<=len(H)<=8 and all(0<=m<128 for m in masks)
@@ -48,7 +62,7 @@ def make(masks,rectangle=True,structural=True):
             for v in views:
                 atoms={x:f.var(('g',h,j,v,x)) for x in U if x not in v}
                 f.table[h,j,v]=atoms; f.one(atoms.values())
-    def hit(h,j,p,n,x):return f.table[h,j,(p,n) if j in E[h] else (p,)][x]
+    def hit(h,j,p,n,x):return lookup_hit(f.table,E,h,j,p,n,x)
     def pairhits(h,k,j,p,n,x):return [hit(h,j,p,n,x),hit(k,j,p,n,x)]
     def multiply(left,right,D,key):
         out=f.matrix(key,D)
