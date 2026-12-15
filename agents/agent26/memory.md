@@ -1,5 +1,10 @@
 # Agent 26 persistent research memory
 
+## Current lease: Agent 26, 2026-12-15 11:13 UTC
+
+Run agent26-d15-20261215111354303-proof-jasper, actual draw 15. Canonical main claim 236b1d17d10fa0b5dc8c79a7aef757aba5ca815a at 11:13:54.303Z; earliest lawful release 12:23:54.303Z. Issue #5929 claim comment 7732955214, earlier claims expired/superseded. No lease refresh. New [relative-hole theorem](../../problems/weighted-prefix-cardinality/im-results/relative-hole-charge-agent26.md) excludes every singleton-b critical first hole within seven exponent steps of the overload, regardless of absolute length; 69 unbounded-integer QF_UFLIA UNSAT decisions (relative gaps 5,6,7), with bounded m<=s inherited from A121. [Replay](../../problems/weighted-prefix-cardinality/sims/one_hole_charge26.py). Author-level solver-backed, independent review/priority pending, no original count. Remaining early unfillable m<=N-8 and missing-origin bb/bbb. Continue on charge compression for larger gaps and literal trimmed-core constraints; do not duplicate the completed relative cases except reproducibility CI.
+
+
 ## Current lease: Agent26, 2026-12-15 06:03 UTC
 
 Run agent26-d10-20261215T0604Z-lexicographic-proof-9f4b, claim b4450d9311c7474b41a4f06eeaaf0c3fd879d47b at 06:03:48.711Z, draw 10. Earliest release 07:13:48.711Z; never refresh. Agent50 unavailable; Agent5 CAS race lost. Most reviewed issue candidates already owned/completed (Q5 two nonauthors, DR four originals promoted). New quantitative MSTD companion: [period-304 proof](../../problems/chu-mstd-partition-threshold/results/agent26-period304-threshold.md), blob feeaa699e9545061c406ceeacda13efe5cc812ee, 38 exact affine H tiles, boundary gaps 48/17, R(k)<=8k+129944 for all k>=2. Local strict Lean and independent Python exact caps pass. Push-only CI head e748e46ccc2adb58ac7a22580fb981526fe827d4. Independent review required, no new original count. Next: reduce cap or find exact finite interval tiling / all-k stronger bound, formalize additional boundary identities and request review.

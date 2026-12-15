@@ -78,4 +78,88 @@ theorem large_arm_margin (s : Nat) (hs : 35 <= s) :
         s^29*s^5 = s^(29+5) := by rw [← Nat.pow_add]
         _ = s^34 := by rfl
 
+
+/-- Capacity for the final affine remainder after flooring and repairing
+    nonempty residues. Tplus/Tminus bound the positive/negative fractional
+    constants, R is residual pole mass, and Z is the repair constant cost. -/
+theorem affine_completion_capacity (K M a0 b0 R Tp Tm Z F : Nat)
+    (hK : 2 <= K)
+    (hA : 2*M+4*M*K^3 <= a0)
+    (hB : 2*M+4*M*K^3 <= b0)
+    (hR : R <= 2*M*K^3)
+    (hTp : Tp <= 3*K*M)
+    (hTm : Tm <= 3*K*M)
+    (hZ : Z <= (K+1)*R) :
+    R <= a0+b0+F /\ Tm+Z <= K*b0 /\ K*R+Tp <= K*a0 := by
+  let x := M*K^3
+  let y := M*K
+  let z := K*x
+  have hKsq : 1 <= K^2 := Nat.one_le_pow 2 K (by omega)
+  have h2pow : 2*K^2 <= K^3 := by
+    calc
+      2*K^2 <= K*K^2 := Nat.mul_le_mul_right (K^2) hK
+      _ = K^3 := by simp [Nat.pow_succ, Nat.mul_assoc]
+  have hKpow : 1+2*K^2 <= 2*K^3 := by
+    have h1 : 1+2*K^2 <= 3*K^2 := by omega
+    have h2 : 3*K^2 <= 4*K^2 := by omega
+    have h3 : 4*K^2 <= 2*K^3 := by
+      calc
+        4*K^2 = 2*(2*K^2) := by omega
+        _ <= 2*K^3 := Nat.mul_le_mul_left 2 h2pow
+    omega
+  have hfactor : y+2*x <= 2*z := by
+    have h := Nat.mul_le_mul_left (M*K) hKpow
+    dsimp [x,y,z]
+    simpa [Nat.mul_add, Nat.add_mul, Nat.pow_succ, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm] using h
+  have hZbound : Z <= 2*z+2*x := by
+    have h := Nat.mul_le_mul_left (K+1) hR
+    dsimp [x,z] at h ⊢
+    calc
+      Z <= (K+1)*(2*M*K^3) := Nat.le_trans hZ h
+      _ = 2*(K*(M*K^3))+2*(M*K^3) := by simp [Nat.mul_add, Nat.add_mul, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+  have hBmul : 2*y+4*z <= K*b0 := by
+    have h := Nat.mul_le_mul_left K hB
+    dsimp [x,y,z]
+    calc
+      2*(M*K)+4*(K*(M*K^3)) <= K*(2*M+4*M*K^3) := by simp [Nat.mul_add, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+      _ <= K*b0 := h
+  have hconst : Tm+Z <= K*b0 := by
+    have hsum : Tm+Z <= 3*y+2*z+2*x := by
+      calc
+        Tm+Z <= 3*K*M+(2*z+2*x) := Nat.add_le_add hTm hZbound
+        _ = 3*y+2*z+2*x := by simp [y, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm, Nat.add_assoc]
+    have htarget : 3*y+2*z+2*x <= 2*y+4*z := by omega
+    exact Nat.le_trans (Nat.le_trans hsum htarget) hBmul
+  have hA4 : 4*x <= a0 := by
+    have h : 4*(M*K^3) <= 2*M+4*M*K^3 := by
+      calc
+        4*(M*K^3) = 4*M*K^3 := by simp [Nat.mul_assoc]
+        _ <= 2*M+4*M*K^3 := by omega
+    dsimp [x]
+    exact Nat.le_trans h hA
+  have hR4 : R <= 4*x := by
+    have h : 2*M*K^3 <= 4*(M*K^3) := by
+      calc
+        2*M*K^3 = 2*(M*K^3) := by simp [Nat.mul_assoc]
+        _ <= 4*(M*K^3) := by omega
+    dsimp [x]
+    exact Nat.le_trans hR h
+  have hA4mul : 2*y+4*z <= K*a0 := by
+    have h := Nat.mul_le_mul_left K hA
+    dsimp [x,y,z]
+    calc
+      2*(M*K)+4*(K*(M*K^3)) = K*(2*M+4*M*K^3) := by simp [Nat.mul_add, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+      _ <= K*a0 := h
+  have hlead : K*R+Tp <= K*a0 := by
+    have hsum : K*R+Tp <= 2*z+3*y := by
+      calc
+        K*R+Tp <= K*(2*M*K^3)+3*K*M := Nat.add_le_add (Nat.mul_le_mul_left K hR) hTp
+        _ = 2*z+3*y := by simp [x,y,z, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+    have htarget : 2*z+3*y <= 2*y+4*z := by omega
+    exact Nat.le_trans (Nat.le_trans hsum htarget) hA4mul
+  have hRle : R <= a0 := Nat.le_trans hR4 hA4
+  have h1 : a0 <= a0+b0 := Nat.le_add_right a0 b0
+  have h2 : a0+b0 <= (a0+b0)+F := Nat.le_add_right (a0+b0) F
+  exact ⟨Nat.le_trans hRle (Nat.le_trans h1 h2), hconst, hlead⟩
+
 end RowCoreCommonReserve63

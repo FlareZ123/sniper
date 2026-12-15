@@ -25,7 +25,7 @@ The diameter is the remaining obstruction. For j>=2 the old lower bounds `D >= (
 
 ## Exact rational grid evidence
 
-The reproducible exact-integer Dijkstra grid probe is [probe_zhai_mqplus2.py](probe_zhai_mqplus2.py). For a grid of spacing 1/L, the continuous remainder is exact: Haar mean adds 1/(2L), and the supremum adds 1/L to the maximum grid distance. Every listed case scans all primitive p mod m, all positive costs a=j/L below m/q (the subcritical range), and all common phases phi=i/L with i congruent to 0 mod q, so u=phi/q is on the same grid. The script also checks the pointwise shift identity `b2-b1=c(s-phi)` and its exact integrated missing-cell correction.
+The reproducible exact-integer Dijkstra grid probe is [probe_zhai_mqplus2.py](probe_zhai_mqplus2.py). For a grid of spacing 1/L, the continuous remainder is exact: Haar mean adds 1/(2L), and the supremum adds 1/L to the maximum grid distance. Every listed case scans all primitive p mod m, all positive costs a=j/L below m/q (the subcritical range), and all common phases phi=i/L with i congruent to 0 mod q, so u=phi/q is on the same grid. The script also checks the pointwise shift identity `b2-b1=c(s-phi)`, the exact integrated missing-cell mean correction, and the missing-cell diameter lower bound `D>=h+K_1-min(a,delta)`; all passed at the **52,726** parameter points in the table.
 
 | q,m | L | Cases | Maximum mu/D | Maximizer (p,a,phi) | R_q - max |
 |---|---:|---:|---:|---|---:|

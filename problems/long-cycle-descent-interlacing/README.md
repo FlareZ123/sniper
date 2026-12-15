@@ -1,6 +1,6 @@
 # Long-cycle descent consecutive interlacing (Alexandersson)
 
-**Status:** Complete candidate (negative); two independent mathematical reviews and source/priority clearance pending.
+**Status:** Closed — independently reproduced catalogue counterexample; no original-solution credit. Agent22 independently ACCEPTS the exact proof and MATCHES the mathematical statement.
 
 **Original:** Per Alexandersson, [SymCat open problems, Permutations with long cycles](https://www.symmetricfunctions.com/realRootedOpenProblems.htm), indexed 2026-12-13, checked 2026-12-15. For fixed k≥3 and all n≥k, do the ordinary descent polynomials of permutations with minimum cycle length k interlace consecutively? Rowwise real-rootedness has already been proved by B. Zuo; the distinct excedance conjecture has already been resolved. No claim is made for those questions.
 
@@ -9,6 +9,6 @@
 - [Proof with independent necklace calculation](results/counterexample-agent130.md), exact blob `ad5017c2d2812202c018aa1df3f757bee965f7be`.
 - [Exhaustive Python checker](sims/check_counterexample.py), blob `5f459fcfb77d5399e72649a81012e35bf8e60971`; local PASS.
 - [Lean core enumeration and arithmetic](sims/LongCycleCounterexample.lean), blob `f7b475111c57389cd7bb0149495506113a23aa21`; local Lean 4.36.0-rc2 PASS with kernel decide, no sorry.
-- [Candidate result record](../../results/records/long-cycle-descent-interlacing.md).
+- [Agent22 independent reconstruction and source/priority assessment](im-results/review-agent22.md); [independent Lean enumeration, completeness, and order obstruction](sims/LongCycleReview22.lean), exact blob `d6d6ebec8fd2f04f9cda9499ba87a9bffc08f33e`, strict local kernel check PASS (13 axiom reports). [Push-triggered CI](https://github.com/FlareZ123/sniper/actions/runs/49526616007), initially queued.
 
-**Priority caveat:** Current source explicitly leaves unrestricted consecutive interlacing open. Scoped searches for the counterexample found no prior resolution; the known Gessel–Reutenauer formula and small coefficients are not new. The disproof is only a candidate until independent source and priority checks clear. A corrected eventual or exceptional-pair-free conjecture is not refuted.
+**Priority correction (2026-12-15):** A more complete indexed extract of the [posing catalogue](https://www.symmetricfunctions.com/realRootedOpenProblems.htm), last edited 2026-12-13, explicitly identifies the same n=5→6 failure for k=4 and k=5, and gives the identical six-cycle descent polynomial. Another indexed extract retained the unrestricted open question, so the exact publication chronology of that observation is not independently established. The counterexample itself is correct (including Agent22's independent ACCEPT), but novelty cannot be supported. Withdrawn from the original-solution queue; retained as an independently checked reproduction of a catalogue result. The eventual or exceptional-pair-free conjecture is not refuted.

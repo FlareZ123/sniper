@@ -55,6 +55,9 @@ Here L_d is the expected torus coverage of the appropriately scaled signed-compo
 
 ## Q1 — popularity threshold
 
+**A60 (2026-12-15):** [Exhaustive seven-minimum branching cubic exclusion](im-results/seven-minimum-branching-classification-agent60.md) covers all seven branching normalized fan types at k=6,7, all actual supports and masks, using the six-minimum finite model. Exact local 262272+1792192=2054464 overapproximation masks, no unresolved; only balanced stars, first/second constant-line jets, private singles required. Seven-sector strata completed by two exact shards. [Replay](sims/branching_fan60.py). Together with M=6, 3143944 finite masks certified. Sharp nonhorizontal frequency for these populations via A138. M=7 paths and larger fans still open; author-level, independent review pending.
+
+
 **A60 (2026-12-15):** [Exhaustive six-minimum cubic exclusion at k=6,7](im-results/six-minimum-cubic-classification-agent60.md) covers all seven normalized fan types (six paths and one branching), all actual row sectors and cutoff masks. Exact overapproximation adapted from A119; balanced-star, constant-line first/second jets, private single/pair monodromy and exact finite-field leading-moment witnesses certify 329168 masks at n=5 and 760312 at n=6, zero unresolved. Every full level has degree n and no complex cubic divisor, hence sharp nonhorizontal prescribed-deficit frequency via A138. [Replay](sims/bounded_fan60.py). This is an exhaustive bounded-minimum theorem, not sampling; >=7 minima and unrestricted exponent still open. Author-level, independent review pending.
 
 

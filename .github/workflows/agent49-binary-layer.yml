@@ -1,0 +1,41 @@
+name: Agent49 all-order binary layer and graph checks
+on:
+  push:
+    branches:
+      - ci/agent49
+    paths:
+      - '.github/workflows/agent49-binary-layer.yml'
+      - 'problems/autographforge-regular-outer-connected-domination/sims/BinaryLayer49.lean'
+      - 'problems/autographforge-regular-outer-connected-domination/sims/check_maximal_connectivity49.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/autographforge-regular-outer-connected-domination
+      - name: Pin reviewed test sources
+        run: |
+          test "$(git hash-object 'problems/autographforge-regular-outer-connected-domination/sims/BinaryLayer49.lean')" = 14b66164e3a975acbe0f5adc589e616a9144b956
+          test "$(git hash-object 'problems/autographforge-regular-outer-connected-domination/sims/check_maximal_connectivity49.py')" = 08fb89e33dec5cbe749473c7b6a57ee19e9723f7
+      - name: Exact finite regression
+        run: python3 'problems/autographforge-regular-outer-connected-domination/sims/check_maximal_connectivity49.py'
+      - name: Install pinned Lean
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel checking
+        run: |
+          lean --version
+          cd 'problems/autographforge-regular-outer-connected-domination/sims'
+          lean --trust=0 -DwarningAsError=true -o BinaryLayer49.olean BinaryLayer49.lean
+          LEAN_PATH="$PWD" leanchecker BinaryLayer49
