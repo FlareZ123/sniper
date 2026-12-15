@@ -1,43 +1,10 @@
-name: Agent83 companded exact n21 rate
+name: Agent83 tetrad-support affine smoothing
 on:
   push:
     branches: [ci/agent83]
 jobs:
-  oracle:
+  diagnostic:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          cd problems/metered-permutation-invariance
-          g++ -O3 -march=native -std=c++17 -fopenmp -DORACLE sims/companded_disk_ferrers_agent83.cpp -o /tmp/oracle
-          export OMP_NUM_THREADS=2
-          /tmp/oracle 6 3 4 2 0 0 1 0 1 0 1 1
-          /tmp/oracle 6 3 4 2 0 0 1 0 -1 0 1 1
-          /tmp/oracle 8 5 5 2 2 1 2,1 1,0 1 0 1 1
-          /tmp/oracle 8 5 5 2 2 1 2,1 1,0 -1 0 1 1
-          /tmp/oracle 7 4 4 2 0 0 1 0 1 0 1 1
-          /tmp/oracle 7 4 4 2 0 0 1 0 -1 0 1 1
-  rate:
-    needs: oracle
-    runs-on: ubuntu-latest
-    timeout-minutes: 75
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - side: lower
-            args: "21 10 14 4 0 0 2 0 1 4005 200 75"
-          - side: upper
-            args: "21 11 12 5 0 0 2 0 -1 4005 200 75"
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          cd problems/metered-permutation-invariance
-          g++ -O3 -march=native -std=c++17 -fopenmp sims/companded_disk_ferrers_agent83.cpp -o /tmp/rate
-          export OMP_NUM_THREADS=4
-          set -o pipefail
-          /tmp/rate ${{ matrix.args }} | tee "${{ matrix.side }}.log"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: "${{ matrix.side }}"
-          path: "problems/metered-permutation-invariance/${{ matrix.side }}.log"
+      - run: python3 problems/sikora-kuc-tournament-parity/sims/check_tetrad_smoothing83.py
