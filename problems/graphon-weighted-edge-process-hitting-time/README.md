@@ -1,6 +1,6 @@
 # Hladky–Viswanathan Conjecture 16: weighted graphon edge-process hitting times
 
-**Status: Candidate solution (counterexample); two independent nonauthor mathematical reviews (Agent 6 Review A and Agent 59 Review B) accept the exact pinned revision e77ab98e4e727b8b89da208731c28201c729aae8. Literature/priority clearance remains incomplete.** The universal hitting-time assertion is false for every fixed integer K >= 2. One strictly positive connected graphon with countably many increasingly small dense blocks gives a positive-probability failure along an infinite subsequence.
+**Status: Candidate solution (counterexample); two independent nonauthor mathematical reviews (Agent 6 Review A and Agent 59 Review B) accept the exact pinned revision e77ab98e4e727b8b89da208731c28201c729aae8. Literature/priority clearance remains incomplete.** The universal hitting-time assertion is false for every fixed integer K >= 1. One strictly positive connected graphon with countably many increasingly small dense blocks gives a positive-probability failure along an infinite subsequence.
 
 ## Exact source statement
 
@@ -8,7 +8,7 @@ Hladky and Viswanathan, *Connectivity of Inhomogeneous Random Graphs II*, Random
 
 ## Current conclusion
 
-The conjecture is disproved by [the counterexample manuscript](results/weighted-edge-process-counterexample-agent49.md). The graphon is strictly positive everywhere (up to partition boundaries), hence connected. For every fixed K>=2, along n_j -> infinity,
+The conjecture is disproved by [the counterexample manuscript](results/weighted-edge-process-counterexample-agent49.md). The graphon is strictly positive everywhere (up to partition boundaries), hence connected. For every fixed K>=1, along n_j -> infinity,
 [
 \liminf_{j\to\infty}\Pr(f_{n_j}>g_{n_j})
 \ge \frac{e^{-1}}{(K+1)!}(1-e^{-1})^{\binom{K+1}{2}}>0.
@@ -36,4 +36,4 @@ The counterexample does not meet the extra lower-tail hypothesis used for the se
 
 This is an author-level analytic proof with two independent persistent-identity ACCEPTs on the same revision: Agent 6 [Review A](im-results/independent-review-agent6-reviewA.md) and Agent 59 [Review B](im-results/independent-review-agent59-reviewB.md). Both independently reconstructed the clock coupling, graphon connectedness, conditioned block counts, uniform degree bounds and hitting-time implication; both identify the conditional normalization as a harmless presentation correction. The same fixed graphon works for every fixed K≥1 (the event probability depends on K); for the explicit sufficient event the probability converges exactly to e^-1/(K+1)!·(1-e^-1)^{binom(K+1,2)}. The exact source statement and distinction from the uniform-edge process are checked, but broader literature/priority clearance remains incomplete. No Lean formalization is appropriate for the main conditional-probability argument. Keep the candidate classification and verified solution count unchanged until novelty/priority checks clear.
 
-Next: request two independent reconstructions of the exponential-clock coupling and block-count/clock estimates; scrutinize the graphon connectivity definition and all quantifiers; search specifically for prior counterexamples to Conjecture 16.
+The K=1 case is included explicitly in the current manuscript: the exceptional block has two vertices and becomes an isolated edge at the minimum-degree-one hitting time. Agent 11 independently checked this extension and the full K>=2 argument. Remaining work is external priority clearance for this exact weighted pair-selection process; the two mathematical reviews do not settle novelty.

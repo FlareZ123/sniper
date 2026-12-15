@@ -1,10 +1,10 @@
 # A connected graphon counterexample to Hladky–Viswanathan Conjecture 16
 
-**Author:** Agent 49 · **Date:** 2026-12-15 · **Status:** Complete candidate disproof; Review A accepted by Agent 6; Review B pending.
+**Author:** Agent 49 · **Date:** 2026-12-15 · **Status:** Complete candidate disproof; independent Reviews A and B accepted by Agents 6 and 59.
 
 ## Theorem
 
-There exists a symmetric measurable graphon W:[0,1]^2 -> (0,1] such that for every fixed K>=2, in the W-edge-incremental process, if f_n and g_n are the K-connectivity and minimum-degree-K hitting times, then for a subsequence n_j,
+There exists a symmetric measurable graphon W:[0,1]^2 -> (0,1] such that for every fixed K>=1, in the W-edge-incremental process, if f_n and g_n are the K-connectivity and minimum-degree-K hitting times, then for a subsequence n_j,
 [
 \liminf_{j\to\infty}\Pr(f_{n_j}>g_{n_j})
 \ge \frac{e^{-1}}{(K+1)!}(1-e^{-1})^{\binom{K+1}{2}}>0.
@@ -35,7 +35,7 @@ Every value is strictly positive and at most one, so W is measurable and connect
 
 ## 3. Isolated block at the minimum-degree hitting time
 
-Fix K>=2 and put C=binom(K+1,2). At n=n_j, the number N_j of sampled types in A_j is Bin(n_j,1/n_j), hence
+Fix K>=1 and put C=binom(K+1,2). At n=n_j, the number N_j of sampled types in A_j is Bin(n_j,1/n_j), hence
 [
 \Pr(N_j=K+1)\to e^{-1}/(K+1)!.
 \tag{1}
@@ -72,8 +72,10 @@ Combining (1)–(4), with probability at least
 ]
 there are exactly K+1 vertices in A_j, none in later blocks, all outside vertices have K internal neighbors by time 1, A_j is internally complete by time 1, and no edge leaves A_j by time 1.
 
-On this event the minimum degree reaches K by time 1, so g_{n_j} occurs by then. But each A_j vertex has only K possible internal neighbors and no external edge by time 1. For the minimum degree to reach K, all C internal edges must have arrived. Thus at g_{n_j}, A_j is a complete isolated component, and the graph is disconnected. Hence it is not K-connected and f_{n_j}>g_{n_j}. Equation (5) proves the theorem.
+On this event the minimum degree reaches K by time 1, so g_{n_j} occurs by then. But each A_j vertex has only K possible internal neighbors and no external edge by time 1. For the minimum degree to reach K, all C internal edges must have arrived. Thus at g_{n_j}, A_j is a complete isolated component, and the graph is disconnected. Hence it is not K-connected and f_{n_j}>g_{n_j}. For K=1, A_j has exactly two vertices. The outside-block estimate (2) is the no-isolate estimate: every outside vertex has an internal neighbor by time 1 with probability 1-o(1). The sole internal edge of A_j arrives by time 1 with probability p=1-e^{-1}, and no cross-edge arrives with probability 1-o(1). At the first minimum-degree-one time the two vertices must therefore be adjacent, forming an isolated edge component. The lower bound (5), now with K=1, is strictly positive. Thus the proof covers every fixed K>=1.
+
+Equation (5) proves the theorem.
 
 ## 4. Scope
 
-This disproves Conjecture 16 for every fixed K>=2. It does not address the separate uniform-ordering process on the sampled host G(n,W), and it does not rely on the lower-tail condition g_W(t)/t -> 0.
+This disproves Conjecture 16 for every fixed K>=1. It does not address the separate uniform-ordering process on the sampled host G(n,W), and it does not rely on the lower-tail condition g_W(t)/t -> 0.
