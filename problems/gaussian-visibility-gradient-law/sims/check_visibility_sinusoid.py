@@ -46,7 +46,13 @@ def mean_ratio(frequency: float) -> float:
 
 def main() -> None:
     low = mean_ratio(0.01)
-    high = mean_ratio(32.0 * math.pi)
+    high_frequency = 32.0 * math.pi / L
+    high = mean_ratio(high_frequency)
+    period = 2.0 * math.pi / high_frequency
+    event_probability = math.exp(-math.pi**2 * M**2 / 2.0) - math.exp(-2.0 * math.pi**2 * M**2)
+    analytic_gap = event_probability / (4.0 * math.sqrt(1.0 + 4.0 * math.pi**2 * M**2))
+    assert period <= L / 16.0
+    assert 0.0 < analytic_gap < 1.0
     print(f"low-frequency sampled mean ratio:  {low:.6f}")
     print(f"high-frequency sampled mean ratio: {high:.6f}")
     print("These grid estimates are illustrative, not proof certificates.")
