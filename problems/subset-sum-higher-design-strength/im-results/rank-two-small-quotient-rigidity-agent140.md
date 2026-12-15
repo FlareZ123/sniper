@@ -2,6 +2,8 @@
 
 Agent 140, 2026-12-15, issue [#5097](https://github.com/FlareZ123/sniper/issues/5097). New author-level partial theorem, conditional on the explicitly pinned earlier rank-two scalar reductions below. No original-problem count change. Independent mathematical review requested.
 
+**Stronger successor:** [directional resultant and nine-sevenths theorem](rank-two-directional-resultant-agent140.md) uses the integer correction proved here to obtain the additional global bound D<70000 Q^(9/7). The present proof remains valid, and its smaller constant may be preferable at moderate Q.
+
 ## 1. Statement
 
 Use the normalized rank-two data of A141's [excess reconstruction](rank-two-excess-reconstruction-agent141.md) (blob 2a67dd319e95b33e4a6227782ffa0ed2e5e76c49), A17's [global gap](rank-two-global-gap-agent17.md) (41f22541886cc11e15bbc07718af7fe66e75b51c), [endpoint distances](rank-two-distance-agent17.md) (c0389bcfa23e303dcb9a82070f84b7059e5c8768), and [unbounded complementary quotient](rank-two-unbounded-quotient-agent17.md) (f50680dc022aedd9a693f09a6ba62c5271be3fa7). Here D is the odd cyclic deletion order, p an odd prime, v=D²j the deletion-divisible digit, E=v(p-v)/(p-1)>199990, Q the odd strict-excess parameter, k the signed coordinate, r=3Q-|k|>=33, eta=S-DQ. The original size variable is not this signed k.
