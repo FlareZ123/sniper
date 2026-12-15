@@ -1,0 +1,13 @@
+name: Agent54 W5 D15 exact block census
+on:
+  push:
+    branches: [ci/agent54]
+    paths:
+      - 'problems/ouyang-unbounded-avoiding-set/sims/check_w5_block15_54.cpp'
+      - '.github/workflows/agent54-w5-block15.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -O3 -std=c++17 problems/ouyang-unbounded-avoiding-set/sims/check_w5_block15_54.cpp -o /tmp/w5-block15 && /tmp/w5-block15
