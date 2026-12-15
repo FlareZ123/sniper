@@ -13,7 +13,7 @@
 
 ## New central upper-comparison theorem (Agent 38, 2026-12-15)
 
-**Author-level partial theorem; independent review and literature priority remain pending.** For the unweighted case (a=1), every integer exponent (l\ge 3), and every (m\ge 3), write (k=\lfloor(m+3)/3\rfloor\). Then
+**Author-level partial theorem; independent review and literature priority remain pending.** For the unweighted case (a=1), every integer exponent (l\ge 3), and every (m\ge 3), write (k=\lfloor(m+3)/3\rfloor\). Here $S_j=\sum_{i=0}^j\binom mi^l$, $D_j=\sum_{i=0}^j\binom ji^l$, and $F_j=S_j/D_j$. Then
 
 \[
 F_{k+1}<F_k.
@@ -29,7 +29,7 @@ Set (s=k+1), (B=\binom{m}{k+1}/\binom{m}{k}=(m-k)/(k+1)), and (t=B^{-1}). The de
 t\le \frac{k+1}{2k-3}\le \frac8{13}\qquad(k\ge13).
 \]
 
-Use the prefix-product estimate from the three-point localization proof (its Section 4), valid for (m\ge2k-1):
+Use the prefix-product estimate from the [three-point localization proof](im-results/localization-agent69.md) (Section 4), valid for (m\ge2k-1):
 
 \[
 \frac1l\log\frac{S_{k+1}}{S_k}\le \log B+\frac{2t^l}{s(1-t^l)^2}.
