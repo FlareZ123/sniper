@@ -45,6 +45,9 @@ jobs:
           set -euo pipefail
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/central-graph-avd-total-coloring/sims/BlockVD43Cyclic.lean | tee "$RUNNER_TEMP/block-cliques-cyclic-axioms.txt"
           python3 scripts/check_lean_text_axioms.py "$RUNNER_TEMP/block-cliques-cyclic-axioms.txt" \
+            --declaration BlockVD43Cyclic.cyclic_add_inverse \
+            --declaration BlockVD43Cyclic.local_row_cover \
+            --declaration BlockVD43Cyclic.anchor_row_cover \
             --declaration BlockVD43Cyclic.add_mod_injective_right \
             --declaration BlockVD43Cyclic.double_mod_injective \
             --declaration BlockVD43Cyclic.cyclic_row_injective \

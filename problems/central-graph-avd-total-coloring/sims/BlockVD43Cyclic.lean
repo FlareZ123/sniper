@@ -102,6 +102,51 @@ theorem cyclic_missing_injective {q : Nat} (hq : q % 2 = 1) :
   apply Fin.ext
   exact double_mod_injective hq i.isLt j.isLt h
 
+theorem cyclic_add_inverse {q i c : Nat}
+    (hi : i < q) (hc : c < q) :
+    (i + ((c + q - i) % q)) % q = c := by
+  have hsum : i + (c + q - i) = c + q := by omega
+  have h1 : (i + ((c + q - i) % q)) % q = (i + (c + q - i)) % q := by
+    simp [Nat.add_mod, Nat.mod_eq_of_lt hi]
+  have h2 : (i + (c + q - i)) % q = c := by
+    rw [hsum, Nat.add_mod_right, Nat.mod_eq_of_lt hc]
+  exact h1.trans h2
+
+theorem local_row_cover {q u c : Nat} (huq : u < q)
+    (hc : c < q) (hcu : c ≠ u) (hc2 : c ≠ (2 * u) % q) :
+    ∃ v, 0 < v ∧ v < q ∧ v ≠ u ∧ (u + v) % q = c := by
+  have hq : 0 < q := by omega
+  let v := (c + q - u) % q
+  have hvlt : v < q := Nat.mod_lt _ hq
+  have hval : (u + v) % q = c := cyclic_add_inverse huq hc
+  have hv0 : v ≠ 0 := by
+    intro hv
+    have heq : u = c := by simpa [v, hv, Nat.mod_eq_of_lt huq] using hval
+    exact hcu heq.symm
+  have hvu : v ≠ u := by
+    intro hv
+    have heq : (2 * u) % q = c := by simpa [v, hv, Nat.two_mul] using hval
+    exact hc2 heq.symm
+  exact ⟨v, Nat.pos_of_ne_zero hv0, hvlt, hvu, hval⟩
+
+theorem anchor_row_cover {q c : Nat} (hq3 : 3 ≤ q)
+    (hc : c < q) (hc1 : c ≠ 1) (hc2 : c ≠ 2) :
+    ∃ v, 2 ≤ v ∧ v < q ∧ (1 + v) % q = c := by
+  have hq : 0 < q := by omega
+  have h1q : 1 < q := by omega
+  let v := (c + q - 1) % q
+  have hvlt : v < q := Nat.mod_lt _ hq
+  have hval : (1 + v) % q = c := cyclic_add_inverse h1q hc
+  have hv0 : v ≠ 0 := by
+    intro hv
+    have heq : 1 = c := by simpa [v, hv, Nat.mod_eq_of_lt h1q] using hval
+    exact hc1 heq.symm
+  have hv1 : v ≠ 1 := by
+    intro hv
+    have heq : 2 = c := by simpa [v, hv, Nat.mod_eq_of_lt (by omega : 1 < q), Nat.mod_eq_of_lt (by omega : 2 < q)] using hval
+    exact hc2 heq.symm
+  exact ⟨v, by omega, hvlt, hval⟩
+
 theorem double_mod_not_injective_of_even {q : Nat}
     (hq0 : q % 2 = 0) (hq2 : 2 ≤ q) :
     ∃ i j, i < q ∧ j < q ∧ i ≠ j ∧ (2 * i) % q = (2 * j) % q := by
@@ -147,6 +192,9 @@ theorem double_mod_ne_two {q i : Nat} (hq : q % 2 = 1)
 
 end BlockVD43Cyclic
 
+#print axioms BlockVD43Cyclic.cyclic_add_inverse
+#print axioms BlockVD43Cyclic.local_row_cover
+#print axioms BlockVD43Cyclic.anchor_row_cover
 #print axioms BlockVD43Cyclic.add_mod_injective_right
 #print axioms BlockVD43Cyclic.double_mod_injective
 #print axioms BlockVD43Cyclic.cyclic_row_injective
