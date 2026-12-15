@@ -1,0 +1,7 @@
+# Nathanson (2017), affinely inequivalent MSTD sets — Problem 7
+
+**Exact source:** [Nathanson, Problems in additive number theory, V](https://www.theoryofnumbers.com/melnathanson/pdfs/nath2017-169.pdf#page=14), p. 136, [arXiv:1609.01700](https://arxiv.org/abs/1609.01700). Problem 7 asks whether infinitely many affine classes of MSTD integer sets exist at each sufficiently large cardinality. Problem 6 asks for the first such cardinality; Problem 4 asks for fixed-cardinality counting/asymptotics.
+
+**Status:** Complete Problem 7 candidate, author-level. [Proof](results/agent144-problem7.md) proves H(k)=infinity for every k>=14 using a two-fringe layer construction with eight explicit certificates, and H(k,n)=Omega_k(n). It uses the classical 8-point seed but does not depend on the classification of minimal sets. The optional consequence for Problem 6 is 9<=k_min<=14; exact k_min and Problem 4 remain open here. [Literal diagnostic](sims/check_problem7_agent144.py). Two distinct independent reviews and source/priority decision pending. No new internally verified count.
+
+**Review obligations:** Check the exact source's affine equivalence convention; independently reconstruct the sum/difference layer identities (including ell=1), eight fringe counts, and primitive diameter argument. Search independently for earlier complete answers to Problem 7, not just for infinite families whose sizes grow. Author scoped search found no complete fixed-cardinality answer.
