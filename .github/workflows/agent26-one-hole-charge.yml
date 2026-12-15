@@ -1,0 +1,31 @@
+name: Agent26 relative-hole charge replay
+on:
+  push:
+    branches: [ci/agent26]
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/one_hole_charge26.py'
+      - '.github/workflows/agent26-one-hole-charge.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        gap: [5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/weighted-prefix-cardinality/sims
+      - name: Install Z3 library
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libz3-dev
+      - name: Exact unbounded-integer solver replay
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 problems/weighted-prefix-cardinality/sims/one_hole_charge26.py ${{ matrix.gap }} $((${{ matrix.gap }} + 1)) 60000
