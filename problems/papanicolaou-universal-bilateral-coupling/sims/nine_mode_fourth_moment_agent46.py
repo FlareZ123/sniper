@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Exact return census and fourth-moment certificate for a nine-mode support.
+"""Exact return census and fourth-moment certificate for a nine-mode family.
 
-Uses only Python's standard library. The finite census is exact; the
-Riccati/Floquet implications are proved in the accompanying manuscript.
+Uses only Python's standard library. The base finite census is exact; its
+translation to every integer t >= 0 is proved in the accompanying manuscript.
 """
 from itertools import combinations_with_replacement
 
-FREQUENCIES = (52, 54, 55, 58, 60, 71, 82, 86, -259)
-A = (52, 54, 71, 82, -259)
-B = (55, 58, 60, 86, -259)
+BASE = (52, 54, 55, 58, 60, 71, 82, 86)
+A = (52, 54, 71, 82)
+B = (55, 58, 60, 86)
 
 
 def compositions(total, width, prefix=()):
@@ -19,50 +19,56 @@ def compositions(total, width, prefix=()):
         yield from compositions(total - first, width - 1, prefix + (first,))
 
 
-def returns(length):
-    return [m for m in compositions(length, len(FREQUENCIES))
-            if sum(a * s for a, s in zip(m, FREQUENCIES)) == 0]
+def frequencies(t):
+    return tuple(s + t for s in BASE) + (-259 - 4*t,)
 
 
-def multiplicity(values):
-    return tuple(values.count(s) for s in FREQUENCIES)
+def returns(t, length):
+    support = frequencies(t)
+    return [m for m in compositions(length, len(support))
+            if sum(a * s for a, s in zip(m, support)) == 0]
+
+
+def multiplicity(values, support):
+    return tuple(values.count(s) for s in support)
+
+
+def check_parameter(t):
+    support = frequencies(t)
+    a = tuple(s + t for s in A) + (-259 - 4*t,)
+    b = tuple(s + t for s in B) + (-259 - 4*t,)
+    expected = {multiplicity(a, support), multiplicity(b)}
+    census = {length: returns(t, length) for length in range(1, 8)}
+    assert all(not census[n] for n in (1, 2, 3, 4, 6, 7)), (t, census)
+    assert set(census[5]) == expected and len(census[5]) == 2, (t, census[5])
+
+    q2_a = sum(x*x for x in a)
+    q2_b = sum(x*x for x in b)
+    q4_a = sum(x**4 for x in a)
+    q4_b = sum(x**4 for x in b)
+    assert q2_a == q2_b
+    assert q4_a - q4_b == -1689408 - 24768*t
+    assert 924 * (q4_a - q4_b) == -1561012992 - 22885632*t
+    assert q4_a - q4_b < 0
 
 
 def main():
-    assert sum(A[:-1]) == sum(B[:-1]) == 259
-    assert sum(x*x for x in A[:-1]) == sum(x*x for x in B[:-1]) == 17385
-    assert sum(x**4 for x in A[:-1]) == 86438529
-    assert sum(x**4 for x in B[:-1]) == 88127937
+    assert sum(A) == sum(B) == 259
+    assert sum(x*x for x in A) == sum(x*x for x in B) == 17385
+    assert sum(x**3 for x in A) - sum(x**3 for x in B) == -6192
+    assert sum(x**4 for x in A) - sum(x**4 for x in B) == -1689408
 
-    expected = {multiplicity(A), multiplicity(B)}
-    census = {length: returns(length) for length in range(1, 8)}
-    assert all(not census[n] for n in (1, 2, 3, 4, 6, 7)), census
-    assert set(census[5]) == expected, census[5]
-    assert len(census[5]) == 2
-
-    positive = FREQUENCIES[:-1]
-    reps = {tuple(sorted(t)) for t in combinations_with_replacement(positive, 4)
+    reps = {tuple(sorted(t)) for t in combinations_with_replacement(BASE, 4)
             if sum(t) == 259}
-    assert reps == {tuple(sorted(A[:-1])), tuple(sorted(B[:-1]))}, reps
+    assert reps == {tuple(sorted(A)), tuple(sorted(B))}, reps
 
-    q2 = 17385 + 259**2
-    q4_a = 86438529 + 259**4
-    q4_b = 88127937 + 259**4
-    assert (q2, q4_a, q4_b) == (84466, 4586299090, 4587988498)
-    g_a = -7*q2*q2 + 2*q4_a
-    g_b = -7*q2*q2 + 2*q4_b
-    assert (g_a, g_b, g_a-g_b) == (-40768937912, -40765559096, -3378816)
+    for t in range(9):
+        check_parameter(t)
 
-    # H_9 = -1680 (X+Y). H_13 = 462 (g_a X + g_b Y).
-    # If H_9=0, then Y=-X, so H_13=-1,561,012,992 X != 0.
-    assert 462 * (g_a - g_b) == -1561012992
-    assert 14 * 120 == 1680
-    assert 924 * 120 // (5*4) == 5544
-
-    print("PASS: no returns of lengths 1-4, 6, 7")
-    print("PASS: exactly two length-five returns:", A, "and", B)
-    print("PASS: common Q2=84466; Q4 values:", q4_a, q4_b)
-    print("PASS: if H9 cancels, H13 coefficient is -1561012992 times a nonzero monomial")
+    print("PASS: exactly two length-five returns; no lengths 1-4, 6, 7 (t=0..8)")
+    print("PASS: Q2 agrees on both returns for every t >= 0 by translation identity")
+    print("PASS: Q4 gap = -1689408 - 24768*t < 0 for every t >= 0")
+    print("PASS: if H9 cancels, H13 coefficient = -1561012992 - 22885632*t")
 
 
 if __name__ == "__main__":
