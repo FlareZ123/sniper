@@ -1,0 +1,39 @@
+name: Agent34 direct all-height wedge algebra audit
+on:
+  push:
+    branches:
+      - ci/agent34
+    paths:
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/HexWedgeAlgebra136.lean'
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/HexWedgeAudit136.lean'
+      - '.github/workflows/agent34-wedge-audit.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/sophie-taeuber-arp-perfect-partitions/sims
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel-check source algebra and independent cap regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/sophie-taeuber-arp-perfect-partitions/sims
+          export LEAN_PATH=.
+          lean --trust=0 -DwarningAsError=true HexWedgeAlgebra136.lean | tee algebra.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool' algebra.log
+          lean --trust=0 -DwarningAsError=true HexWedgeAudit136.lean | tee audit.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool' audit.log
+          grep -F 'audit_cap_without_internal_rows' audit.log
+          grep -F 'audit_cap_with_quadratic_internal_row' audit.log
+          grep -F 'audit_cap_with_constant_internal_row' audit.log
+          echo DIRECT_WEDGE_136_AUDIT_OK
