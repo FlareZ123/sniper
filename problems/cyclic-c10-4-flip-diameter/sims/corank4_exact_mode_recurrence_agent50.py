@@ -138,7 +138,7 @@ def verify(L):
 
 if __name__ == "__main__":
     total = 0
-    for L in range(2, 25):
+    for L in range(2, 61):
         N, count = verify(L)
         total += count
         print(f"L={L:2d} N={N:2d} eligible_orbits={count:4d} exact_recurrence=PASS")
