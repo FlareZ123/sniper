@@ -58,7 +58,15 @@ def check_prime_sum(r: int) -> None:
     assert 4 * (p + 1) > 3 * p + 6
 
 
+def check_denominator_constants() -> None:
+    assert Fraction(729, 4) * 512_000 < 10_000**2
+    assert 28 * 3_375_000 < 10_000**2
+    assert Fraction(483, 160) ** 3 < 28
+    assert Fraction(301, 100) ** 3 == Fraction(27_270_901, 1_000_000)
+
+
 def main() -> None:
+    check_denominator_constants()
     primes = [p for p in range(19, 200_001) if is_prime(p)]
     for p in primes:
         check_prime_numerator(p)

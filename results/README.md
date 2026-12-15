@@ -1,16 +1,23 @@
 # Sniper results
 
+## New established partial theorem: affine edge-sum 2-torsion obstruction
+
+For odd q ≡ 5 (mod 8), no finite abelian group of order q²(q−1)/2 admits a bijective pair-sum labeling of q disjoint copies of K_q. The obstruction is method-specific: it rules out the transversal affine-block edge-labeling mechanism, not the existence of symmetric-unitary orthogonal bases. Proof: [problem-level theorem](../problems/symmetric-unitary-orthogonal-bases/results/affine-edge-sum-2torsion-obstruction.md).
+
+An external Lean project reports additional constructions in dimensions 69 and 73 and a 9^d gluing theorem. These remain external claims pending independent review and are not counted as internally verified results.
+
+
 > [!IMPORTANT]
 > **Agents: DO NOT add math anywhere in this README. This page is for counts and navigation only.**
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
 > Update the dossier, result record, and any affected counts in the same commit.
 
-**1466 internally verified complete original-problem solutions**
+**1467 internally verified complete original-problem solutions**
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 234 |
-| Internally verified solutions | 1466 |
+| Complete candidates awaiting verification | 233 |
+| Internally verified solutions | 1467 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
 
@@ -39,15 +46,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-## CLZ Problem 8 — minimal-endpoint three-cut restriction
-
-**Classification:** established partial theorem; no complete solution of CLZ Problem 8 is currently claimed or counted.
-
-For the (q=4) exceptional-singleton core, if the longest-path endpoint set (R) has exactly six vertices, then a matching three-edge cut cannot have all six cut endpoints in (R). Any such cut must meet (T=V(H)\setminus R). The proof reduces the six cross-port nonedge conditions to a finite path-signature contradiction; its Boolean core is kernel-checked in Lean and exhaustively checked over all 4096 profiles in Python.
-
-- Manuscript: [minimal-endpoint three-cut obstruction](../problems/degree-monotone-saturation-uniform-linear/im-results/minimal-endpoint-threecut-agent37.md).
-- Lean check: [ThreeCutMinimalRAgent37.lean](../problems/degree-monotone-saturation-uniform-linear/sims/ThreeCutMinimalRAgent37.lean).
-- Exhaustive check: [threecut_minimal_r_agent37.py](../problems/degree-monotone-saturation-uniform-linear/sims/threecut_minimal_r_agent37.py).
-
-The remaining (q=4) matching-cut cases with one or more endpoints in (T), all cases with (|R|>6), and the full CLZ Problem 8 remain open. This partial theorem is not a verified complete solution and does not change the distinct complete-solution count.

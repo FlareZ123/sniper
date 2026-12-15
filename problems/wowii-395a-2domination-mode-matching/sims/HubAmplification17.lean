@@ -45,6 +45,10 @@ def validRootOne (mask : Fin 512) : Bool :=
       decide ((if v == root then 1 else 2) ≤ selectedCount v mask)
     else true)
 
+def validRootTwo (mask : Fin 512) : Bool :=
+  vertices.all (fun v =>
+    if selected mask v == false then decide (2 ≤ selectedCount v mask) else true)
+
 def validRootSelected (mask : Fin 512) : Bool :=
   selected mask root && vertices.all (fun v =>
     if selected mask v == false then decide (2 ≤ selectedCount v mask) else true)
@@ -59,6 +63,10 @@ theorem root_one_lower :
     ∀ mask ∈ masks, validRootOne mask = true → 5 ≤ selectedSize mask := by
   native_decide
 
+theorem root_two_lower :
+    ∀ mask ∈ masks, validRootTwo mask = true → 5 ≤ selectedSize mask := by
+  native_decide
+
 theorem root_selected_lower :
     ∀ mask ∈ masks, validRootSelected mask = true → 5 ≤ selectedSize mask := by
   native_decide
@@ -67,6 +75,9 @@ theorem witness_root_exempt : validRootExempt witness = true := by
   native_decide
 
 theorem witness_root_one : validRootOne witness = true := by
+  native_decide
+
+theorem witness_root_two : validRootTwo witness = true := by
   native_decide
 
 theorem witness_root_selected : validRootSelected witness = true := by
@@ -85,6 +96,7 @@ theorem hub_gap_arithmetic (t d m b : Nat)
 
 #print axioms root_exempt_lower
 #print axioms root_one_lower
+#print axioms root_two_lower
 #print axioms root_selected_lower
 #print axioms witness_root_selected
 #print axioms hub_gap_arithmetic

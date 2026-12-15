@@ -1,0 +1,17 @@
+name: Agent134 odd-order MPF constructions
+on:
+  push:
+    branches:
+      - ci/agent134
+    paths:
+      - 'problems/maghsoudi-miraftab-suda-random-mpf/sims/odd_degree_two_agent134.py'
+      - '.github/workflows/agent134-odd-mpf.yml'
+permissions:
+  contents: read
+jobs:
+  explicit-integer-products:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/maghsoudi-miraftab-suda-random-mpf/sims/odd_degree_two_agent134.py
