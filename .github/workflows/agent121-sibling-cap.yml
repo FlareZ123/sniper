@@ -1,0 +1,33 @@
+name: Agent121 Direct exact sibling tuft cancellation
+on:
+  push:
+    branches:
+      - ci/agent121
+    paths:
+      - 'problems/sibling-tuft-unlabeled-bijection/sims/SiblingCap121.lean'
+      - '.github/workflows/agent121-sibling-cap.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/sibling-tuft-unlabeled-bijection/sims/SiblingCap121.lean
+          sparse-checkout-cone-mode: false
+      - name: Check exact locally tested blob
+        run: test "$(git hash-object problems/sibling-tuft-unlabeled-bijection/sims/SiblingCap121.lean)" = b92a0e98fd11fe4b67a981e7df3aa22458589a85
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel and independent checker
+        working-directory: problems/sibling-tuft-unlabeled-bijection/sims
+        run: |
+          lean --version
+          export LEAN_PATH=.
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o SiblingCap121.olean SiblingCap121.lean
+          leanchecker SiblingCap121
