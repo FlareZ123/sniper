@@ -1,0 +1,48 @@
+name: Agent93 independent derangement and mixture threshold certificates
+on:
+  push:
+    branches:
+      - ci/agent93
+    paths:
+      - problems/long-cycle-eulerian-interlacing/sims/derangement_projective93.cpp
+      - problems/long-cycle-eulerian-interlacing/sims/mixture_threshold93.py
+      - problems/long-cycle-eulerian-interlacing/sims/MixtureThreshold93.lean
+      - .github/workflows/agent93-derangement-threshold.yml
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/long-cycle-eulerian-interlacing/sims
+      - name: Independent projective recurrence and exact finite signs
+        run: |
+          cd problems/long-cycle-eulerian-interlacing/sims
+          g++ -O3 -std=c++17 derangement_projective93.cpp -lgmpxx -lgmp -o /tmp/derangement93
+          /tmp/derangement93 128
+      - name: Sharp mixture threshold finite and scalar gates
+        run: python3 problems/long-cycle-eulerian-interlacing/sims/mixture_threshold93.py
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/long-cycle-eulerian-interlacing/sims
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check exact scalar margins
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/long-cycle-eulerian-interlacing/sims/MixtureThreshold93.lean
