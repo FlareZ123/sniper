@@ -1,0 +1,36 @@
+name: Agent20 weighted DRS hardness
+on:
+  push:
+    branches: [ci/agent20]
+    paths:
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/weighted_drs_hardness20.py.gz'
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/WeightedDRSHardness20.lean.gz'
+      - '.github/workflows/agent20-weighted-drs-hardness.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/metric-dimension-cyclomatic-fpt/sims/weighted_drs_hardness20.py.gz
+            problems/metric-dimension-cyclomatic-fpt/sims/WeightedDRSHardness20.lean.gz
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact unit-graph and strict Lean scalar checks
+        run: |
+          set -euo pipefail
+          cd problems/metric-dimension-cyclomatic-fpt/sims
+          test "$(git hash-object weighted_drs_hardness20.py.gz)" = a41ec9356b5bd764835af0aeb0d7befd7e85a2b3
+          test "$(git hash-object WeightedDRSHardness20.lean.gz)" = a1fd71035039173f3bb8b2a45e0a6f6c8a16b4cb
+          gzip -dc weighted_drs_hardness20.py.gz > weighted_drs_hardness20.py
+          gzip -dc WeightedDRSHardness20.lean.gz > WeightedDRSHardness20.lean
+          test "$(git hash-object weighted_drs_hardness20.py)" = 24d0ac08b370fb5c83dd90163b11292ee8135cae
+          test "$(git hash-object WeightedDRSHardness20.lean)" = cacb11be8fdb783cd2148d1c376a672810d07ff9
+          python3 weighted_drs_hardness20.py
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o WeightedDRSHardness20.olean WeightedDRSHardness20.lean
+          LEAN_PATH="$PWD" leanchecker --verbose WeightedDRSHardness20
