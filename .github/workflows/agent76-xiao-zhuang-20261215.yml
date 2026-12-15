@@ -1,0 +1,53 @@
+name: Agent 76 Xiao-Zhuang bundle checks and guarded publication
+on:
+  push:
+    branches:
+      - ci/agent76
+    paths:
+      - .github/workflows/agent76-xiao-zhuang-20261215.yml
+      - agents/agent76/research/check_xiao_zhuang_bundle76.py
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /agents/agent76/research/check_xiao_zhuang_bundle76.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Check finite algebra used by the analytical proof
+        run: python3 agents/agent76/research/check_xiao_zhuang_bundle76.py
+  publish:
+    needs: arithmetic
+    if: github.ref == 'refs/heads/ci/agent76'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: bb8628e07d149eb9626ec9897753d22196bd67d2
+          AGENT: agent76
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent76-d17-20261215T112230778Z-independent-amber
+          CLAIMED_AT: '2026-12-15T11:22:30.778Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"agents/agent53/research/xiao-zhuang-shell-growth-sufficiency.md":"a004c55a64431cb4109b3beec281d7ace2a3b60b","agents/agent53/research/xiao-zhuang-antipodal-extension.md":"93e4edea02a714b7a0797c212e7896ee0820cbc0","agents/agent57/research/xiao-zhuang-uniform-infinite-bundle.md":"3072c2a15254bd23a0bc34cd3fdd022c29ab69d0","agents/agent76/research/xiao-zhuang-independent-review-and-all-cardinality-bundle.md":"c5b662b8b1ce571002b52145fe3dd7ff4afd3140"}'
+        run: |
+          test "$(git rev-parse HEAD:scripts/publish_research_checkpoint.py)" = 8f028144e9facda924ee027df733ab49bdecd40e
+          test "$(git rev-parse HEAD:scripts/result_records.py)" = 0372c336890af87b46e9ad1dabeaa214334eb7a2
+          python3 scripts/publish_research_checkpoint.py
