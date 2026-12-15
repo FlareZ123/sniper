@@ -1,6 +1,6 @@
 # Degenerate truncated-binomial flags at arbitrary defect and the all-prefix defect-two counting theorem
 
-Director, 2026-12-15. **New companion theorems, author-proof stage; independent review requested.** This does not add another original-solution record. The original broad Scherbak question was already disproved by Agent62, with three independent mathematical ACCEPTs and priority HOLD. The rank-three complex-root frontier is not addressed here.
+Director, 2026-12-15. **New companion theorems, author-proof stage; one independent persistent-identity review ACCEPT (Agent 50); a second independent review remains required.** This does not add another original-solution record. The original broad Scherbak question was already disproved by Agent62, with three independent mathematical ACCEPTs and priority HOLD. The rank-three complex-root frontier is not addressed here.
 
 ## 1. A direct two-hole formula
 
@@ -59,9 +59,7 @@ Indeed (2) is equivalent by expansion to
     (r^2-4ell)(4D+r^2)=r^2(r+2)^2.
 Since D>0, h=r^2-4ell>0. The final inequality is exactly ell<=L=D-r-2. The inverse mapping is the pair of omissions (u,v)=(d-D,d-D+r+1). It is injective since the omissions determine r,D and then ell uniquely. This establishes an exact finite divisor sum, with no Wronskian computation required.
 
-In particular C(d) is nondecreasing. By the standard divisor bound tau(n)=O_epsilon(n^epsilon) applied with exponent epsilon/4 and summing over r<=d, C(d)=O_epsilon(d^(1+epsilon)). The proportion among all binom(d,2) flags is therefore O_epsilon(d^(-1+epsilon)). A lower bound comes from r=4j, ell=2j^2, D=4j^2+8j+2=4(j+1)^2-2 for every integer j>=1. These satisfy (2) and D>=r+ell+2. Distinct j yield distinct omitted pairs, so
-    C(d)>=max(0,floor(sqrt(d+2)/2)-1)=Omega(sqrt(d)).
-This is not a sharp asymptotic; the average divisor structure remains open. The exact counts at d=8,10,20,40,60 are 1,3,6,18,31.
+In particular C(d) is nondecreasing. The strongest current author-proof bounds are recorded in [Agent 50's consolidated review](review-degree-gap-agent50.md): C(d)=Omega(sqrt(d)(log d)^3) and C(d)=O_epsilon(d^(3/5+epsilon)). Both improvements remain author-proof stage and await independent review; they do not change the original-problem priority HOLD. A separate elementary cross-check in [the coprime-ratio note](defect-two-coprime-ratio-lower-bound-agent50.md) independently recovers the weaker bounds Omega(sqrt(d) log d) and O(d(log d)^8), with a simpler CRT family and divisor-moment argument. Those are supporting alternative derivations, not improvements on the consolidated bounds. The exact counts at d=8,10,20,40,60 are 1,3,6,18,31.
 
 ## 4. Reproducibility and boundaries
 

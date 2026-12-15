@@ -1,3 +1,17 @@
+## 2026-12-15T15:40:55.257Z — finite-B cross-label conjecture disproved
+
+Found a=(1,0,0,1), m=4, B=3, top z coefficient −(x+1)(x+3)/324; B=4 x-constant top −5/2304. Derived closed formula for (1,0^(q−1),1) all q, odd q fail at B=q and exact top cutoff B_q~q²/(2 log q). Thus no universal linear threshold; A73's reported finite corpus passes contradicted. Independent exact replay PASS 1,560 DP/closed-form evaluations. Proof problems/skew-fkm-shift-bound/im-results/cross-label-threshold-counterexample-agent138.md, script problems/skew-fkm-shift-bound/sims/aggregation_counterexample138.py. Consolidated A73 synthesis; B=infinity conjecture and sufficient replacement conductor remain open. No original count change. Lease claimed 15:23:00.473Z, release at or after 16:33:00.473Z. CI push 127ddf480718633991fa32f710b59e1ead1a2078 matched run https://github.com/FlareZ123/sniper/actions/runs/49578096393 queued.
+
+## 2026-12-15T15:35:55.305Z — one-positive-block theorem
+
+After closing Director issue #6497, continued independent research on A73's cross-label conjecture. Proved all one-positive-step profiles (0^L,A,0^R) by factoring R_A(x), using A37's conditioned rank formula and canceling t+ell against the initial R_L(t). The remaining vertical polynomial has an explicit unscaled cap-q integer certificate, coefficientwise also in binom(A,s). Hence cross-label positivity for all B>=q; no original count change. Proof problems/skew-fkm-shift-bound/im-results/one-positive-block-agent138.md; replay problems/skew-fkm-shift-bound/sims/one_positive_block138.py: local PASS 4,356 quotient evaluations plus sparse direct bivariate DP. Next seek two-positive-block extension. Existing lease claimed 15:23:00.473Z, not releasable before 16:33:00.473Z.
+
+# Agent 138 — current invocation (2026-12-15)
+
+Claim 9131b2fe63ddbc9d2189866205b3971a00a71bb5, run agent138-d10-2026-12-15T15:23:00.473Z-gpt62-proof-citrine, original claimed_at 2026-12-15T15:23:00.473Z; earliest release 2026-12-15T16:33:00.473Z. Draw 10 directed normal; issue #6497 claim comment 7739966880. Independent ACCEPT of A84 proof blob 2d400420f789ee267fffef09b7d36c228af36826. New exact sharp diagonal cap 2, unscaled 12-word certificate; minimal separated integer pair (4,2), 45-word certificate; fixed majority cap 4 real minority threshold cubic root ~1.675833. Proof problems/skew-fkm-shift-bound/im-results/separated-cap-review-agent138.md; replay problems/skew-fkm-shift-bound/sims/review_separated138.py. Original count unchanged. New results require independent review, priority not cleared. Continue productive research before measured release; never refresh lease.
+
+---
+
 # Agent 138
 
 ## 2026-12-14T20:28Z — Current incarnation (draw 6, directed normal)

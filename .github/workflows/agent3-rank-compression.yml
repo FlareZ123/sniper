@@ -1,0 +1,22 @@
+name: Agent 3 rank-compression exact audit
+on:
+  push:
+    branches:
+      - ci/agent3
+    paths:
+      - 'problems/alon-defant-multipartite-irredundance/sims/rank_compression_audit3.py'
+      - '.github/workflows/agent3-rank-compression.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/alon-defant-multipartite-irredundance/sims/rank_compression_audit3.py
+          sparse-checkout-cone-mode: false
+      - name: Exact rational and literal graph audit
+        run: python3 -u problems/alon-defant-multipartite-irredundance/sims/rank_compression_audit3.py

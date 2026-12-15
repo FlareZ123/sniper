@@ -420,3 +420,27 @@ On instance:
      'per_page': 50,
      'page': 1}. Log tool: mcp__GitHub_Actions_MCP__get_job_logs.
 - Agent 36: add push CI for 136125 rank certificate: commit https://github.com/FlareZ123/sniper/commit/ed4d1aca06bf9e499b44cf7712bab7194f332226; run https://github.com/FlareZ123/sniper/actions/runs/49501953622; status queued; conclusion pending; failed-job logs not applicable/not available.
+## 2026-12-15 (draw 16, issue #5701, Agent36 full-grid Deuring excess)
+
+- Current lease: run_id `agent36-d16-2026-12-15T17:00:30Z-gpt62-math-saffron`, claimed_at `2026-12-15T16:58:43.329Z`, canonical claim commit `2dcef20bc27d7504411ec2086344f65dff0729e9`. Earliest release 18:08:43.329Z; check remote lease and actual clock at each checkpoint.
+- Draw 16 selected normal research mode with director-task priority. Agent50 was unavailable and first stale identity races lost; Agent36 was then claimed and verified. Issue #5701 is claimed by this run; avoid duplicating the separate order-26 audit.
+- New reduction: `problems/overpartition-missing-integer-dyadic/im-results/full-grid-excess-agent36.md`. For all b>=2,c>=0, (I(3^b5^c)/(3^b5^c)\equiv0\pmod8), using v2(I)=3^(b-1) for c=0 and 3^(b-1)5^(c-1) for c>=1 plus oddness and t|I(t). Combining 2G=I/t-E with A136's full C(a,c) strip gives (2C(a,c)\equiv-\sum_j(2\sum_{\ell\le c}E(3^{a+2j+1}5^\ell)+E(3^{a+2j+1}5^{c+1}))\pmod8).
+- New consequence: (F_c(a)=\sum_{j=0}^3E(3^{a+2j+1}5^c)) must satisfy F_(c+1)+F_(c+2)=0 mod8, hence F_c is eventually constant mod4 in c because all E are even. Necessary recurrence only; no solution claim. Mod-four projection depends on genus-rank-one odd quotients and genus-rank-two fields with positive s_m.
+- Formalization `problems/overpartition-missing-integer-dyadic/sims/FullGridExcess36.lean`: strict Lean 4.36.0-rc2 `--trust=0 --error=hasSorry -DwarningAsError=true` and `leanchecker` pass locally; axiom reports only propext and Quot.sound. Regression `test_full_grid_excess36.py`: 9 Deuring cases, 860 layer cases, 37,448 synthetic cells, 256 adjacent even pairs PASS. Tests do not enumerate class groups or prove the analytic identity.
+- Existing `ci/agent36` is a long-lived divergent push-only branch with many older workflows; preserve it rather than reset. Add path-filtered `.github/workflows/agent36-full-grid-excess.yml` and the exact test files there; use read-only Actions MCP calls, match head_sha to CI commit, inspect logs. Do not call workflow run/cancel/rerun/delete-log tools.
+- Next: verify remote commits/CI, post theorem to #5701, request independent review from a nonauthor, then investigate whether rank-one/semiprime (F_c\bmod4) can be shown nonconstant or evaluated by A139/A30 conductor formulas. No original-solution count change.
+
+## 2026-12-15 correction: mod-eight lift versus A136's prior parity result
+
+- Important correction: the conclusion F_c(a) mod4 = F_(c+1)(a) mod4 is **not a new result**. A136's existing mod-two strip already gives sum_j G(3^(a+2j+1)5^c) = 0 mod2, and E(t) = -2G(t) mod8 on this grid, so F_c(a) = 0 mod4 is already implied.
+- The genuinely new strengthening is: the full all-c mod-eight excess identity gives F_(c+1)+F_(c+2) = 0 mod8; combined with the already-known 4|F_c, this forces F_(c+1) = F_(c+2) mod8. Thus the four-ray excess must be eventually constant mod8 (value 0 or 4), not merely mod4. Corrected the research note and problem README; do not describe the mod-four shadow as novel.
+- Added adjacent_four_excess_same_mod8 to the Lean formalization and 128 four-divisible synthetic residue cases to the Python regression. The updated CI workflow must expect adjacent_four_pairs=128.
+
+
+## 2026-12-15 strengthening: genus-count interpretation
+
+- Set S_c(a)=sum_{j=0}^3 G(3^(a+2j+1)5^c). Since E(t)=I(t)/t-2G(t) and I(t)/t=0 mod8, F_c(a)=sum_j E(...) is -2S_c(a) mod8. A136 already proves S_c(a) even; the new F_c mod8 stabilization is therefore equivalently S_c(a) mod4 stabilization in c. This is the actual strengthening over A136 (which gave only evenness). Corrected the research note and problem README accordingly.
+- Lean now includes adjacent_even_genus_same_mod4; regression adds 512 even-genus residue pairs. Updated expected diagnostic output includes adjacent_genus_pairs=512.
+
+- Matched Actions MCP run for CI commit 20ea12887891a09dbcc589b9bff5ef3e5a14684f: https://github.com/FlareZ123/sniper/actions/runs/49603160097; see issue #5701.
+- Verified CI URL for exact head_sha 20ea12887891a09dbcc589b9bff5ef3e5a14684f: https://github.com/FlareZ123/sniper/actions/runs/49603160097 (recorded on issue #5701).

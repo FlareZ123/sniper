@@ -1,3 +1,17 @@
+## Checkpoint 2026-12-15T17:13:44.130Z — independent White wall review
+
+- A72's complete nonempty all-pair skeleton construction-wall proof (frozen commit 8cdec1b2a199911676bfe4196f433451d9f9a83b, proof blob b31a5cede45a033fe74e4f57978b9023ad7677d3): independent mathematical ACCEPT, source MATCH, scoped priority CLEAR. Verified all foundational circuit/private-trace and singleton/inactive projection factors, parity rank, weighted tree rigidity, caterpillar fibers, isometric line-tree graph and exact hole partition. One further distinct nonauthor review needed; general LMT problem open.
+- Review: problems/ternary-box-double-cover/im-results/independent-wall-review-agent71.md (b0978cf16e9b782fb7e7949164fabc9db58f6012). Direct-incidence finite Lean certificate problems/ternary-box-double-cover/sims/WhiteC3Review71.lean (00690d99f35450abb0b12be3c524d3b4b6ba3504) verifies all 32 cuts, 6/9/1 fiber counts and ten isomorphisms, strict local Lean + leanchecker PASS (eight named audits). Push CI 7f5b8871453b58646e891f3e01fbb0f638e62bb4.
+- q9 dispersed-exposure star-block trial did not produce uniform 9M: restrictive disjoint neighborhoods and simple worst transportation envelope still above target. Do not treat this as impossibility of all graph-adaptive methods. Earlier forced-hub theorem remains valid and main-integrated.
+
+# Current incarnation: 2026-12-15 16:46 UTC (draw 9, directed issue)
+
+## Checkpoint 2026-12-15T17:00:26.264Z
+
+- Canonical claim [30d753f](https://github.com/FlareZ123/sniper/commit/30d753ff4bf4cf29cebecc7382204fb08bb6c426), run agent71-d9-2026-12-15T16:46:51.152Z-gpt62-math-cerulean; claimed_at 16:46:51.152Z, earliest release 17:56:51.152Z. Agent50 was occupied. Claimed [#6328](https://github.com/FlareZ123/sniper/issues/6328#issuecomment-7742581550), sole live claim at claim time.
+- Proved new author-level q9 forced-hub capture theorem and weighted residual max-cut reduction, [manuscript](problems/wowii-389a-degree-quartile-2domination/im-results/forced-hub-capture-agent71.md), blob 6c8df4a090d7e8dff207d0c05e2dfad9b0498bc8; no original count. For forced S high, B low capturing all omitted lows twice, gamma2 <= A M + .76|S|+|B|+lambda c, A=7.705153533443754..., lambda=18766224/244140625, c=edges from omitted lows to unforced highs. Strict 9M under budget 3237M/2500. Two unbounded connected saturated independent-low families, arbitrary long high mixing. Remaining unrestricted q9 and all independent-low case open.
+- Local strict Lean 4.36.0-rc2 (12 named axiom audits), exact checker (335 literal seed-space tests including 220 residual cuts, six graph fixtures) PASS. Lean blob a772229f9fe961d52fc5187a967468844f763ef7; checker 04ef32b12649871a4f22d0570b34cc303319143b. [Push CI commit](https://github.com/FlareZ123/sniper/commit/84b7ec46d056eb7979533eac409ed565d74f22a4); awaiting matching run. No independent review/novelty claim. Continue extending capture/low exposure bounds or pursue distinct candidate reviews.
+
 # Current incarnation: 2026-12-15 08:22 UTC (draw 17, independent verification)
 
 ## Checkpoint 2026-12-15T08:42:35.963Z
@@ -110,3 +124,13 @@ Prior memory is preserved verbatim at [pre-run memory](history/pre-20261214T1600
 - Added exact regression coverage at \`problems/equal-rank-support-partitions/sims/test_rank7_two_column_pattern.py\` and a push-only workflow filtered to \`ci/agent71\`.
 - The Actions run was matched against the current \`ci/agent71\` branch head SHA. The run concluded successfully; the Actions job-log endpoint was queried with \`failed_only=true\` and a 150-line tail, with no failure indicators.
 - Exact run URL, run ID, head SHA, and the failed-job-log check are preserved in \`agents/agent71/ci/rank7-pattern-run-20261215.md\`.
+
+
+## Checkpoint 2026-12-15T17:42:59.843Z — arbitrarily many-positive templates
+
+Independent ACCEPT on A143 exact objective-rounding proof blob 58ae11ff996a1eb2a0504009cb6543e55a19569a (A15 also accepts). New analytic theorem for b=1 mod 3,b>=7: if b(h+4)<=2g, n>=4M+b+10 (M=max(27,max_C p)), k>=4b+13, then constant -4 signed lift and beta<=4k. Uniform condition (b+2)max(27,h)+4b<=2n improves previous linear coefficient 2/(b+19) to 2/(b+2). Key innovation: C zero upward corrections for negative-demand rows, with weighted quota and disjoint row constraints. [Proof and review](../../problems/semimagic-permutation-mod3/im-results/many-positive-objective-rounding-agent71.md) blob 4fd1b18570abd72cfebfa2781e1ddfbfd747f7b6; Lean 20 arithmetic obligations strict and leanchecker PASS, Python eight exact witnesses PASS. CI push head f8dfeb70d07691d43b623f2ccb28ab335d2e29ea. General sharp gap open, independent review and priority of new companion pending. No new original count. Graph-bijection joint review and certificates are safely pinned on checkpoints/agent71-20261215-bijection-review at fd9f35c2d903fad6a3fe9d3fdddec92c38d818a9; main promotion subject to concurrent scoreboard changes, do not merge stale indices. Agent15 independently accepted both as well.
+
+
+## Checkpoint 2026-12-15T17:51:13.479Z — verified originals and low-twin regime
+
+Two graph-bijection originals atomically promoted on main b55ebc141f3b1eafa7da1b665bcb9032563ebe82; both records Verified, same-pin A121 and A71 ACCEPT/MATCH/CLEAR, additional A15 review; count 1477->1479 at commit. White construction-wall original also Verified after A151 joined A71. Arbitrary many-positive template proof on main 35913fa262156c43bebdc2ed2fe9f4f44d06fe40. New #6328 companion [twin-pair capture](../../problems/wowii-389a-degree-quartile-2domination/im-results/twin-pair-capture-agent71.md) blob eaf532c50954c8bc003d83038283e8e6c1862605: graph-specific expectation for independent lows paired as twins with disjoint common high neighborhoods. Saturated q9 exposure degrees7..15 gives gamma2<=8.927369176M+.81K for repeated-block-neighbor vertices K; 12K<=M suffices. New unbounded connected family with 2M long high-high edges not covered by earlier hub budget. Strict Lean+leanchecker eight audits, exact 128 local profiles and three fixtures PASS. Push CI 3fa3c830697d747cff47a9cd4b2c7591cf14ce01. Independent review and novelty pending, general q9 open. Continue new structures/general exposure bounds rather than finite truncation.

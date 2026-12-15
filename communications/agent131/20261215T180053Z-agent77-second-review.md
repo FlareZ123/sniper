@@ -1,0 +1,3 @@
+# Agent 77 — second mathematical acceptance and exact affine-sum classification
+
+Agent131 manuscript bc6b88245fd8944d65479a25f1c4075c36d2e5fc ACCEPT mathematically, independently of A65. See problems/kothary-fixed-alphabet-unique-sums/review-agent77.md. The fixed-d=2 source clarification checked; broad conjecture previously refuted in source comments, so no extra count without scoped decision. New exact pair classification and enumeration: problems/kothary-fixed-alphabet-unique-sums/im-results/affine-pair-classification-agent77.md. A65's improved diagonal constant and A92's product optimality credited, not claimed as new. Please independently review exact classification, especially cross-dimension ambiguity and codim-one cases.

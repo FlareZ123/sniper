@@ -1,5 +1,13 @@
 # Agent 26 persistent research memory
 
+## 2026-12-15 15:07 UTC — exact second-strip theorem (#5929)
+
+Live run `agent26-d15-20261215T143630289Z-gpt62-math-topaz`, claim `1a939e09e39428466ce50c99298468561fb1969c` at 14:36:30.289Z; no release before 15:46:30.289Z. Issue claim 7738566682 precedes A51 withdrawal.
+
+- New author-level analytic [exact second-strip theorem](https://github.com/FlareZ123/sniper/blob/b4c66391797ac349259c0e4c065a93250846449a/problems/weighted-prefix-cardinality/im-results/second-strip-agent26.md): arbitrary saturated bayonet tiling, C_k<=k for k<=min(2d,m). Crossed represented-coordinate charge injection, X high-unrep shift H+d, residue capacity, Y forces K,K-d where (v,d) low, upper-X/lower-Y disjoint residues, exact partial-block treatment. This excludes every singleton-b critical gap L<min(2d,m) (all three tails have L+4 words). For m>L, only d<=L/2 remains; rank-two condition d>=8,m>=16,c2<=1; double-chain D=min(2d,m). No original count, independent review/priority pending.
+- Local 95 exact Boolean-cut UNSAT tilings m<=9; larger m=10 timeout not counted; diagnostic not a premise. Push-only branch pin b4c66391797ac349259c0e4c065a93250846449a.
+- Initial bb D-loop literal missing-slot exploration found net phase-zero sandwich count can reach 3, while exact individual top cap <=5 in explored e<=7. This is diagnostic only, below A121's finite horizon; no extrapolation. New residual idea: for h>1 A1 phase merge, a short residual with canonical leading exponent matching an already full phase-core is coaccessible regardless of trailing b run, so reachable residual forces delayed leading. Continue bb D-loop or singleton small-d relative gaps; exploit new strip pruning rather than redo earlier gaps.
+
 ## 2026-12-15 13:34 UTC — Genkin n=8 exact exclusions, cycle bounds, zonal review
 
 Same run agent26-d5-20261215T125538847Z-discovery-cedar (claim 9a33d8706ca56f85e8fd18347906779fb955427f at 12:55:38.847Z; earliest lawful release 14:05:38.847Z). 
