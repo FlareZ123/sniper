@@ -63,6 +63,8 @@ Source: P.-Y. Bienvenu and P. Leonetti, *Sumsets modulo ideals: Baire category a
 
 **Generic-triple dual (A145, author-level).** [Exact local certificate](im-results/generic-triple-dual-agent145.md), [integer census](sims/triangle_dual145.cpp): for all three-element summands the distance is >87/1000; for primitive diameter >6 the new certificate gives 147412404933420000/1683935043287777280. The earlier finite-diameter theorem covers smaller diameters. Combined with A105's other size bounds, the universal lower gap increases to 7/100. No claim of the sharp 1/10 or independent priority.
 
+**Multilevel false-positive encoding (A145, author-level).** [Proof and exact parameters](im-results/multilevel-encoding-agent145.md), [rational checker](sims/multilevel_encoding145.py). For finite size 4 the gap is >77/1000; size 5 >43/500; sizes 6 and 7 >1/10. The universal gap is now >77/1000; only non-pair-covered primitive shapes of sizes 3--5, diameter >=10, remain for sharpness. Independent review requested.
+
 ## Additional partial theorems
 
 1. [Finite opening and quantitative separation](im-results/finite-opening-complexity-agent105.md): fixed finite summand reducibility is Pi^0_3-complete; existence of any finite summand is Sigma^0_4-complete, even on exact sparse-sparse sumsets. Genuinely infinite-only representations are Pi^0_4-hard.
