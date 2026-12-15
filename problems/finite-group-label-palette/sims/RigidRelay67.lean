@@ -85,6 +85,26 @@ theorem cubic_cavity_adjustment (d : Fin 3) (t : Bool) :
         | true => exact ⟨false, true, true, by decide⟩
       | succ d => exact Fin.elim0 d
 
+theorem high_choices (d : Nat) (p : Bool) (hd : 3 <= d) :
+    exists m0 m1 : Nat, m0 <= d /\ m1 <= d /\
+      m0 % 2 = p.toNat /\ m1 % 2 = p.toNat /\
+      Not ((d / 2 + m0) % 4 = (d / 2 + m1) % 4) := by
+  cases p with
+  | false =>
+    refine ⟨0, 2, ?_, ?_, ?_, ?_, ?_⟩
+    all_goals try simp [Bool.toNat]
+    all_goals omega
+  | true =>
+    refine ⟨1, 3, ?_, ?_, ?_, ?_⟩
+    all_goals try simp [Bool.toNat]
+    all_goals omega
+
+theorem d2_beta_zero (m : Nat) (hm : m <= 2) (hp : m % 2 = 1) :
+    (1 + m) % 4 = 2 := by omega
+
+theorem d2_beta_one (m : Nat) (hm : m <= 2) (hp : m % 2 = 0) :
+    (1 + m) % 4 = 1 \/ (1 + m) % 4 = 3 := by omega
+
 #print axioms rigid_relay_iff
 #print axioms relay_choices_consecutive
 #print axioms relay_choices_distinct
