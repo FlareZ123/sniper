@@ -1,0 +1,21 @@
+name: Agent28 WOWII 299 exact regressions
+on:
+  push:
+    branches:
+      - ci/agent28
+    paths:
+      - 'problems/wowii-299-total-domination-annihilation/sims/wowii299_agent28.cpp'
+      - 'problems/wowii-299-total-domination-annihilation/formal/Wowii299Arithmetic.lean'
+      - '.github/workflows/agent28-wowii299.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact checker
+        run: g++ -std=c++20 -O3 -Wall -Wextra -pedantic problems/wowii-299-total-domination-annihilation/sims/wowii299_agent28.cpp -o /tmp/wowii299
+      - name: Exhaustive labelled graph and hypergraph regression
+        run: /tmp/wowii299
