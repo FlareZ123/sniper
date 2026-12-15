@@ -71,4 +71,10 @@ theorem rootfree_skew_secant_excludes :
 -- Together with lambda>3/8, this is a root-free certificate that the
 -- necessary skew secant (lambda-Q)(a0-a)<=B fails at this filter point.
 
+-- Positive control: the same H,J,Q,B with compatible a*=3543/5986 and
+-- C*=52577/299300 has a root-free lower bound below B.
+theorem stationary_positive_control_rootfree_bound_below_B :
+    114083553738822009705 * 223951225 <
+      2039184 * 24764391829422919232164 := by decide
+
 end NandakumarCentralSkewAgent142

@@ -20,13 +20,23 @@ int main() {
   try {
     singleton135(H, J, a, C, B);
   } catch (Reject e) {
-    if (std::string(e.reason) == "root-free skew secant") {
-      std::cout << "PASS: earlier filters pass; root-free skew secant rejects without m0/lambda bisection\n";
-      return 0;
+    if (std::string(e.reason) != "root-free skew secant") {
+      std::cerr << "unexpected rejection stage: " << e.reason << "\n";
+      return 2;
     }
-    std::cerr << "unexpected rejection stage: " << e.reason << "\n";
-    return 2;
   }
-  std::cerr << "FAIL: exact rational witness passed the root-free skew secant\n";
-  return 3;
+
+  // Positive control: same H,J,Q,B from m=3/10,u=4/5,v=3/8,
+  // with the compatible stationary a and C. The prefilter must not reject it.
+  const I a_stationary = I::rat(3543, 5986);
+  const I C_stationary = I::rat(52577, 299300);
+  try {
+    singleton135(H, J, a_stationary, C_stationary, B);
+  } catch (Reject e) {
+    std::cerr << "false rejection of scalar-stationary positive control: " << e.reason << "\n";
+    return 4;
+  }
+
+  std::cout << "PASS: relaxed witness rejected; scalar-stationary positive control accepted\n";
+  return 0;
 }

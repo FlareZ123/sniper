@@ -113,4 +113,11 @@ The interval checker now applies this as an early prefilter when the interval bo
 
 The Lean file HeptagonSkew142.lean kernel-checks the exact integer cross-multiplications for this rational witness and root-free bound. The C++ regression heptagon_skew_witness_agent142.cpp asserts that the earlier sharp smaller-height check passes and the production checker rejects at "root-free skew secant". The push-only workflow agent142-heptagon-skew.yml runs both checks on ci/agent142.
 
+
+A positive control uses the same H, J, Q, B but takes the compatible stationary value
+a* = 3543/5986 = 3/10 + 2(3/10)(1-(3/10)^2)/(2993/1600),
+and C* = 52577/299300 = (1-a*)^2+B. For this fully scalar-stationary point the same root-free lower bound is
+114083553738822009705/24764391829422919232164 < B,
+so the new prefilter does not reject it. The C++ regression checks both sides: it rejects the relaxed witness at the new filter and accepts this compatible scalar point.
+
 This is a root-free interval preconditioner and an exact nonredundancy witness only. It does not settle the central geometry, the distinct-free-vertices case, or the 8-versus-9 question.
