@@ -8,6 +8,8 @@ on:
       - 'problems/dao-four-cubes-membership/sims/check_additive_jacobian76.py'
       - 'problems/dao-four-cubes-membership/sims/DaoLowBranch76.lean'
       - 'problems/dao-four-cubes-membership/sims/check_low_branch76.py'
+      - 'problems/dao-four-cubes-membership/sims/DaoCubeClass76.lean'
+      - 'problems/dao-four-cubes-membership/sims/check_cube_grid76.py'
 permissions:
   contents: read
 jobs:
@@ -26,6 +28,7 @@ jobs:
         run: |
           python3 'problems/dao-four-cubes-membership/sims/check_additive_jacobian76.py'
           python3 'problems/dao-four-cubes-membership/sims/check_low_branch76.py'
+          python3 'problems/dao-four-cubes-membership/sims/check_cube_grid76.py'
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -38,9 +41,11 @@ jobs:
         run: |
           set -eux
           mkdir -p "$RUNNER_TEMP/dao76"
-          cp 'problems/dao-four-cubes-membership/sims/DaoAdditiveJacobian76.lean' 'problems/dao-four-cubes-membership/sims/DaoLowBranch76.lean' "$RUNNER_TEMP/dao76/"
+          cp 'problems/dao-four-cubes-membership/sims/DaoAdditiveJacobian76.lean' 'problems/dao-four-cubes-membership/sims/DaoLowBranch76.lean' 'problems/dao-four-cubes-membership/sims/DaoCubeClass76.lean' "$RUNNER_TEMP/dao76/"
           cd "$RUNNER_TEMP/dao76"
           lean --trust=0 --error=hasSorry -DwarningAsError=true -o DaoAdditiveJacobian76.olean DaoAdditiveJacobian76.lean
           LEAN_PATH="$PWD" leanchecker DaoAdditiveJacobian76
           lean --trust=0 --error=hasSorry -DwarningAsError=true -o DaoLowBranch76.olean DaoLowBranch76.lean
           LEAN_PATH="$PWD" leanchecker DaoLowBranch76
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o DaoCubeClass76.olean DaoCubeClass76.lean
+          LEAN_PATH="$PWD" leanchecker DaoCubeClass76
