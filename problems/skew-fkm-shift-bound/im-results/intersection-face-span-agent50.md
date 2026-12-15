@@ -84,6 +84,14 @@ Expanding expresses (W) as a positive combination of exactly those endpoint basi
 
 Conversely, for (jin[B,N-A]), the endpoint word with (N-j) zero shifts and (j) cap shifts has counts ((N-j,j)), which dominate ((A,B)); it satisfies every equality constraint and equals (E_j). This proves equality of cones. The endpoint basis is linearly independent (its coefficient matrix in the monomial basis is triangular with nonzero diagonal), giving the dimension and codimension formulas.
 
+## Exact classification of the frozen (d=9,m=145,N=580) target in the real cone
+
+The endpoint-basis transform was evaluated with exact rational arithmetic using the existing determinant coefficient array (the basis inversion clears one common denominator before its integer binomial transform). At cap (C=146), the endpoint-basis coefficients have exactly two negative entries, (alpha_1) and (alpha_2), and (alpha_{580}=0). Either negative coefficient is an exact separating functional, so the target is outside (mathcal K_{580,146}). At cap (C=147), all 580 coefficients (alpha_0,ldots,alpha_{579}) are strictly positive and (alpha_{580}=0). Hence the target belongs to (mathcal K_{580,147}), on the facet opposite (E_{580}).
+
+Therefore **the minimum integer cap for the real shift-word cone is exactly 147**. The previously established derivative obstruction (Cge147) is sharp for the real cone and cannot be strengthened by any further real-cone separating functional. This closes the real-cone separation lane for this instance. It does not establish a representation with nonnegative integer coefficients on integer shift words; the original monoid/integer-lifting question remains open.
+
+The exact check is part of `sims/endpoint_bernstein_agent50.py`: it reuses the already computed (C=146,147) transformed determinant coefficient arrays, converts them to endpoint-basis coefficients with a common integer denominator, and asserts the exact sign patterns ({1,2}) and (arnothing) respectively, with zero index ({580}) at both caps. Local optimized exact-rational computation independently confirmed these sign patterns.
+
 ## Disconnected sharp example
 
 For (N=5) and one constraint ((a,b)=(3,4)), the Pareto frontier is ({(3,0),(0,4)}). The endpoint intervals are ([0,2]) and ([4,5]), so (J={0,1,2,4,5}). This is a codimension-one facet whose endpoint support is disconnected and omits (E_3). Facet status does not imply contiguous endpoint support.
