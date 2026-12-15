@@ -1,0 +1,47 @@
+name: Agent95 weighted minrank evaluation span
+on:
+  push:
+    branches: [ci/agent95]
+    paths:
+      - '.github/workflows/agent95-minrank-span.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'agents/agent95/certificates/MinrankSpan95.lean.gz'
+      - 'agents/agent95/certificates/minrank_span95.py.gz'
+permissions:
+  contents: read
+jobs:
+  kernel-and-exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            agents/agent95/certificates
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Replay weighted evaluation span and direct F2 optimum oracle
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          gzip -dc agents/agent95/certificates/MinrankSpan95.lean.gz > "$work/MinrankSpan95.lean"
+          gzip -dc agents/agent95/certificates/minrank_span95.py.gz > "$work/minrank_span95.py"
+          cd "$work"
+          echo "4a62ef89a08d0e9400d7ba7c33fced88a06d136286abdd4e784d4198645e7ccc  MinrankSpan95.lean" | sha256sum -c
+          echo "6e83f52859cc2f2d31ef9d81af846ba4f0f0b45950fd9d6f849bee20902c589b  minrank_span95.py" | sha256sum -c
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o MinrankSpan95.olean MinrankSpan95.lean 2>&1 | tee MinrankSpan95.log
+          LEAN_PATH="$PWD" leanchecker --verbose MinrankSpan95
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          txt = Path("MinrankSpan95.log").read_text()
+          rows = re.findall(r"depends on axioms: \[(.*?)\]", txt, re.S)
+          assert txt.count("axioms") == 7, txt
+          for row in rows:
+              assert set(x.strip() for x in row.split(",") if x.strip()) <= {"propext", "Classical.choice", "Quot.sound"}
+          print("7 checked axiom reports")
+          PY
+          python3 minrank_span95.py
