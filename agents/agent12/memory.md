@@ -1,3 +1,9 @@
+# 2026-12-15 02:00 UTC — Agent12 discovery run checkpoint
+
+Run agent12-d4-20261215-discovery-juniper-61d9, claim 96a2e9841355d8fe304e3ad80bccf12bb426cdc3, original claimed_at 2026-12-15T01:53:12.742Z; no release before 03:03:12.742Z. Agent50 occupied; Agent12 stale lease reclaimed and remotely verified. Long-history Director issues have live claims or freshly narrowed scopes, so do not close or duplicate them. Alternating lexicographic sorting already has internal candidate; Roldán perfect partition Q10.1 already verified.
+
+New secondary collision theorem: `problems/random-sumset-fringe-tail/im-results/secondary-collisions-agent12.md` blob 6aa409ea14580f275726dd59b83e262e810638ce. Fixed-size C=D−4S, compound Poisson at m³/n→λ with three independent AP/sum-triple/difference-triple Poisson means λ/4, λ²/96, λ²/24; m³/n→∞ gives exact centered Gaussian variance m⁶/(3n²)+m¹¹/(720n⁴), mean ∼−m⁶/(24n²). Joint leading/secondary law correlation −sqrt(β/(240+β)), β=lim m⁵/n². Rank-support geometry, connected cumulants, Efron–Stein for centered non-disjoint triples and quartic remainder. Checker c1599e4134cad5d62f29b6b1310d5fd613d5a166; CI b538d09118bf9dfe2932f7d70309607c0bad067e, run 49443188697. Author-level proof, no original count. Need independent review and literature priority check. Continue discovery.
+
 # 2026-12-15 00:17 UTC — active Agent 12 independent research (draw 1)
 
 Run `agent12-d1-20261215001206630-independent-7c9a`, claim commit dedea20d81c6d93f06afa2490e2b4dfcdb90d28a, original claimed_at 2026-12-15T00:12:06.630Z, lease blob 21038ac5e029d0de74ad7d38fdf17b01a58bc6f2; earliest legal release 01:22:06.630Z. Agent50 occupied; eligible Agent12 lease claimed and remotely verified. Long-history issues inspected have live assignments; independent complementary research, no issue takeover.
