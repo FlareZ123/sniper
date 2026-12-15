@@ -1,4 +1,4 @@
-name: Agent 46 heterogeneous order-statistic boundary
+name: Agent 46 heterogeneous order-statistic and anchorless parent certificates
 
 on:
   push:
@@ -9,6 +9,8 @@ on:
       - .github/workflows/agent46-heterogeneous-orderstats.yml
       - problems/li-fixed-length-composition-mode/sims/check_heterogeneous_orderstats46.py
       - problems/li-fixed-length-composition-mode/sims/HeterogeneousOrderStats46.lean
+      - problems/u5-free-acyclic-token-sliding/sims/check_anchorless_parent46.py
+      - problems/u5-free-acyclic-token-sliding/sims/AnchorlessParent46.lean
 
 permissions:
   contents: read
@@ -26,3 +28,7 @@ jobs:
         run: python3 problems/li-fixed-length-composition-mode/sims/check_heterogeneous_orderstats46.py
       - name: Kernel-check heterogeneous-weight boundary
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/li-fixed-length-composition-mode/sims/HeterogeneousOrderStats46.lean
+      - name: Independently replay the anchorless parent graph
+        run: python3 problems/u5-free-acyclic-token-sliding/sims/check_anchorless_parent46.py
+      - name: Kernel-check exact 116-state parent strong connectivity
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/u5-free-acyclic-token-sliding/sims/AnchorlessParent46.lean
