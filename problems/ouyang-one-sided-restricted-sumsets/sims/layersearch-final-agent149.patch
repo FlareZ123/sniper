@@ -1,0 +1,64 @@
+--- layersearch_opt.cpp
++++ layersearch_final.cpp
+@@ -109,12 +109,35 @@
+   A7 sortedcap=cap;sort(sortedcap.begin(),sortedcap.end());bool capok=false;for(auto l:parts){bool ok=true;for(int i=0;i<N;i++)if(l[i]>sortedcap[i])ok=false;if(ok)capok=true;}if(!capok){st.gap++;return;}
+   ds.assign(D.begin(),D.end());ds.push_back(Vec{});if(volsmall(c,ds)){st.vol++;return;}
+   if(d==1){st.term++;for(int p:lineprimes(c))project(c,p,m.q,mid);return;}
++  // q=19 leaves exactly one new unsigned class, namely the step.
++  // Every cross difference of a long start must therefore be in D.
++  if(m.q==19){
++   Vec stepdir=primitive(c.e);map<Vec,Vec> sd;for(int i=0;i<N;i++)for(int j=0;j<N;j++)if(i!=j)sd.emplace(sub(c.s[i],c.s[j]),sub(i?unit(i-1):Vec{},j?unit(j-1):Vec{}));
++   vector<Vec> dd{Vec{}};for(auto [x,a]:sd)dd.push_back(x);set<Vec> forbid;map<Vec,int> badlong;
++   for(int i=1;i<(int)dd.size();i++)for(int j=0;j<i;j++)forbid.insert(primitive(sub(dd[i],dd[j])));
++   for(int i=0;i<N;i++)for(int j=0;j<N;j++)if(i!=j){Vec x=sub(c.s[j],c.s[i]);forbid.insert(primitive(sub(x,c.e)));Vec y=primitive(sub(x,mul(c.e,2)));if(y!=Vec{})badlong[y]|=1<<i;}
++   vector<vector<Vec>> alternatives;int good=0;
++   for(int i=0;i<N;i++)if(allowed>>i&1){
++    vector<Vec> best;bool has=false;
++    for(int j=0;j<N;j++)if(i!=j){Vec x=add(sub(c.s[i],c.s[j]),c.e);if(sd.count(x))continue;
++     Vec a=add(sub(i?unit(i-1):Vec{},j?unit(j-1):Vec{}),unit(STEP));map<Vec,Vec> stable;set<Vec> kills;
++     for(auto [y,b]:sd){Vec u=primitive(sub(x,y)),v=primitive(sub(a,b));assert(u!=Vec{});if(u==stepdir){if(d<=2)kills.insert(v);continue;}if(forbid.count(u))continue;auto it=badlong.find(u);if(it!=badlong.end()&&(it->second>>i&1))continue;stable.emplace(u,v);}
++     vector<Vec> v(kills.begin(),kills.end());for(auto [u,b]:stable)v.push_back(b);if(!has||v.size()<best.size()){best=move(v);has=true;}if(best.empty())break;
++    }
++    if(!has)good++;else if(!best.empty())alternatives.push_back(move(best));
++   }
++   int feasible=good+alternatives.size();if(feasible<5){st.empty++;return;}
++   if(good>=5){assert(d<=2);st.term++;for(int p:primes)project(c,p,m.q,mid);return;}
++   sort(alternatives.begin(),alternatives.end(),[](auto&a,auto&b){return a.size()<b.size();});set<Vec> rows;for(int i=0;i<feasible-4;i++)rows.insert(alternatives[i].begin(),alternatives[i].end());set<int> exceptional;
++   for(auto a:rows){W z=append(w,r,a);int g=normalize(z,r+1);assert(g);if(!stepalive(z,r+1)){st.kill++;for(int p:primes)if(g%p==0){assert(d<=2);exceptional.insert(p);}continue;}run(z,r+1);}
++   for(int p:exceptional){st.exceptions++;project(c,p,m.q,mid);}return;
++  }
+   // All 14 potential base/first-extension points. A five-long subset has 12 points.
+   array<Vec,2*N>x,a;for(int i=0;i<N;i++){x[i]=c.s[i];a[i]=i?unit(i-1):Vec{};x[N+i]=add(c.s[i],c.e);a[N+i]=add(a[i],unit(STEP));}
+   map<Vec,int> ids;vector<Class>cls;vector<Pair>pairs;
+   for(int i=1;i<2*N;i++)for(int j=0;j<i;j++){
+     Vec u=sub(x[i],x[j]),v=sub(a[i],a[j]);if(neg(u)<u){u=neg(u);v=neg(v);}assert(u!=Vec{});int z;
+-    auto it=ids.find(u);if(it==ids.end()){z=cls.size();ids[u]=z;cls.push_back({v,u,i<N});}else z=it->second;
++    auto it=ids.find(u);if(it==ids.end()){z=cls.size();ids[u]=z;cls.push_back({v,u,i<N||u==c.e||u==neg(c.e)});}else z=it->second;
+     int req=0;if(i>=N)req|=1<<(i-N);if(j>=N)req|=1<<(j-N);pairs.push_back({z,req});
+   }
+   assert(cls.size()<=91);set<Vec>rows;bool possible=false;
+@@ -148,7 +171,7 @@
+    bool fits=false;for(auto l:parts){int n=0;for(int x:l)n+=x>=2;if(n!=nlong)continue;bool ok=true;int k=0;for(int x:l)if(x>=2){if(x>caps[k++])ok=false;}if(ok)fits=true;}if(!fits)continue;
+    int cnt[91]{},s=0;bool fail=false;for(auto t:pairs)if((t.req&mask)==t.req){if(!cnt[t.id]++)s++;if(cnt[t.id]>9){fail=true;break;}}if(fail)continue;possible=true;
+    if(s<=20){assert(d<=2);st.term++;for(int p:primes)project(c,p,m.q,mid);return;}
+-   vector<int> chosen,extra;for(int i=0;i<(int)cls.size();i++)if(cnt[i]){if(cls[i].base)chosen.push_back(i);else extra.push_back(i);}assert((int)chosen.size()==m.q);
++   vector<int> chosen,extra;for(int i=0;i<(int)cls.size();i++)if(cnt[i]){if(cls[i].base)chosen.push_back(i);else extra.push_back(i);}assert((int)chosen.size()==m.q+1);
+    // Greedily choose a pigeonhole family with few feasible collision directions.
+    // The heuristic changes only which 21 classes are chosen, never coverage.
+    while(chosen.size()<21){int best=-1,bscore=10000;
+@@ -170,9 +193,15 @@
+   for(int p:exceptional){st.exceptions++;project(c,p,m.q,mid);}
+  }
+  void start(){
++  if(m.q==20)return; // the step is a new difference class
+   Coord c(m.base,m.rank);assert(c.d==m.d+1);map<Vec,Vec> D;
+   for(int i=0;i<N;i++)for(int j=0;j<N;j++)D.emplace(sub(c.s[i],c.s[j]),sub(i?unit(i-1):Vec{},j?unit(j-1):Vec{}));
+   assert((int)D.size()==2*m.q+1);int minc=100;for(int mask:masks[5]){set<Vec>u;for(int i=0;i<N;i++)if(mask>>i&1)for(int j=0;j<N;j++)u.insert(sub(c.s[i],c.s[j]));minc=min(minc,(int)u.size());}assert((int)D.size()+minc>41);
++  // With 19 unsigned start differences, the sole extra class is the step.
++  // Every listed partition has a run of length at least 3, hence 2*step
++  // must be a start difference. These root equations are still differences
++  // of two first-layer incidence rows (step coefficients at most two).
++  if(m.q==19){for(auto [x,a]:D)if(x!=Vec{}){W z=append(m.base,m.rank,sub(a,mul(unit(STEP),2)));int g=normalize(z,m.rank+1);assert(g&&stepalive(z,m.rank+1));st.roots++;run(z,m.rank+1);}return;}
+   // C0 and C1 must meet, so delta is a nonzero difference of start differences.
+   map<Vec,Vec> roots;for(auto [x,a]:D)for(auto [y,b]:D){Vec h=sub(x,y);if(h==Vec{}||D.count(h))continue;roots.emplace(h,sub(sub(a,b),unit(STEP)));}
+   for(auto [h,a]:roots){W z=append(m.base,m.rank,a);int g=normalize(z,m.rank+1);assert(g&&stepalive(z,m.rank+1));st.roots++;run(z,m.rank+1);}

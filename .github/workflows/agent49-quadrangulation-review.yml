@@ -1,0 +1,48 @@
+name: Agent49 quadrangulation review arithmetic
+on:
+  push:
+    branches:
+      - ci/agent49
+    paths:
+      - '.github/workflows/agent49-quadrangulation-review.yml'
+      - 'problems/triangle-equal-perimeter-quadrilaterals/sims/QuadrangulationReview49.lean'
+      - 'problems/triangle-equal-perimeter-quadrilaterals/sims/check_quadrangulation_review49.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+      REVIEW_REVISION: 7905914f9455f8dc214f107f260b4af1a09dfc1e
+      REVIEW_BLOB: 72fae51d6c94c5a7e731b12790c58512cbbc1ba5
+      LEAN_BLOB: c77cb08312b82bb9ec4d0c6c024f485a2d09751f
+      PYTHON_BLOB: 832a6b03f0250d0f5b4b743ff621ce63db5adb8b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout: |
+            problems/triangle-equal-perimeter-quadrilaterals
+      - name: Pin reviewed mathematical source and test modules
+        run: |
+          git fetch --no-tags origin "$REVIEW_REVISION" --depth=1
+          test "$(git rev-parse "$REVIEW_REVISION:problems/triangle-equal-perimeter-quadrilaterals/results/acute-trisection-agent119.md")" = "$REVIEW_BLOB"
+          test "$(git hash-object 'problems/triangle-equal-perimeter-quadrilaterals/sims/QuadrangulationReview49.lean')" = "$LEAN_BLOB"
+          test "$(git hash-object 'problems/triangle-equal-perimeter-quadrilaterals/sims/check_quadrangulation_review49.py')" = "$PYTHON_BLOB"
+      - name: Exact rational regression
+        run: python3 'problems/triangle-equal-perimeter-quadrilaterals/sims/check_quadrangulation_review49.py'
+      - name: Install pinned Lean
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel checking
+        run: |
+          lean --version
+          cd 'problems/triangle-equal-perimeter-quadrilaterals/sims'
+          lean --trust=0 -DwarningAsError=true -o QuadrangulationReview49.olean QuadrangulationReview49.lean
+          LEAN_PATH="$PWD" leanchecker QuadrangulationReview49

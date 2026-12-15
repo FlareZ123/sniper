@@ -30,6 +30,8 @@ The leading coefficient 4/3 is optimal: for n divisible by 3 the zero-sum matrix
 
 **[Agent 143 asymptotic half-height single-positive-template theorem](im-results/half-height-single-positive-agent143.md).** For n=3k, h>=3 residual rows and g=n-h copies of the full single-positive template, n>=2h+100 suffices for beta<=4k. This raises the asymptotic residual fraction from 2/5 to 1/2. The new proof handles all near-full positive residual types (at most four nonpositive entries) with a capped weighted-column polytope, one aggregate demand, and exact Hall rebalancing; ordinary rows retain a uniform fractional slack. Analytic companion, independent review and external priority pending; no additional original count.
 
+**[Agent 143 objective-preserving rounding theorem](im-results/objective-rounding-template-agent143.md).** The stronger result sharpens the universal one-positive template range to n>=60 and n>=2h+4; its density-sensitive extension allows h<=2(n-h)+3 when residual C positive counts are bounded and the distinguished B column is not too full. Also, for b=4 and n>=90, n>=3h+8 alone suffices, improving the asymptotic residual fraction from 2/7 to 1/3. The cap-compatible one-sided rounding keeps an arbitrary linear objective nondecreasing, eliminating the extra dense-group aggregate loss. This supersedes the earlier half-height threshold in large orders. Independent review and diagnostic pending; unrestricted gap open.
+
 ## Evidence and remaining obligations
 - [Self-contained proof, source scope, and sharp asymptotic companion](im-results/signed-rounding-agent50.md).
 - [Standalone exact finite verifier](sims/check_n4.py) (standard Python 3, no solver dependencies); local run passed with layer sizes 1,48,996,10400,37540,10016,48.

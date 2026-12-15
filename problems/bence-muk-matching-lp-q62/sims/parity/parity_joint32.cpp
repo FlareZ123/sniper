@@ -69,10 +69,16 @@ struct Earliest32{
  }
 };
 int type32(U a){if(!a)return -1;int i=stid[rankm(a)];assert(i>=0&&star[i]==a);return i;}
+#ifdef AGENT32_CAPS
+#include "parity_caps32.hpp"
+U earliestPartner32(U e,U a,int k){return capsPartner32(e,a,k,K);}
+#else
+U earliestPartner32(U e,U a,int k){return Earliest32(e,a,k).get();}
+#endif
 void jointPairRows32(Writer &w){
  int counts[2]{},extra[2]{};
  for(int t=0;t<NY;t++)for(int k=0;k<2;k++){
-  U a=Earliest32(ys[t],0,k).get();if(!a)continue;
+  U a=earliestPartner32(ys[t],0,k);if(!a)continue;
   counts[k]++;extra[k]+=!pv(a,ys[t],1,k==1);
   w.row({{yvar(t),1},{type32(a)+k*NS,-1}});
  }
@@ -88,7 +94,7 @@ struct Search32{
  // Fixed-lane optimum for nondecreasing x; always a valid row otherwise.
  void fixed(int i,bool lane){
   if(x[i+int(lane)*NS]>=best.cost)return;
-  U b=Earliest32(e,star[i],2).get();if(!b)return;
+  U b=earliestPartner32(e,star[i],2);if(!b)return;
   int j=type32(b);if(lane)test(j,i);else test(i,j);
  }
  Option solve(int tries,int seed,const vector<int>&asc){
@@ -154,7 +160,11 @@ void test32(){
  cout<<"EARLIEST32 exhaustive feasible pairs "<<pairn<<" triples "<<trin<<"\n";
 }
 int main(int argc,char**argv){
- if(argc==3&&string(argv[2])=="test"){assert(atoi(argv[1])<=5);prepare(atoi(argv[1]));test32();return 0;}
+ if(argc==3&&string(argv[2])=="test"){assert(atoi(argv[1])<=5);prepare(atoi(argv[1]));test32();
+#ifdef AGENT32_CAPS
+ if(atoi(argv[1])<=4)capsTest32();
+#endif
+ return 0;}
  if(argc!=7||atoi(argv[1])<3||atoi(argv[1])>9)return 2;
  prepare(atoi(argv[1]));string mode=argv[2];vector<I>x(V);
  if(mode!="base"){ifstream f(argv[3],ios::binary);f.read((char*)x.data(),8*V);assert(f&&f.peek()==EOF);for(auto a:x)assert(a>=0&&a<=1000000000);}
@@ -164,6 +174,9 @@ int main(int argc,char**argv){
   assert(mode=="init"||mode=="sep");
   conditionalRows(w,x,atoi(argv[4]),atoi(argv[5]),mode=="init");
   jointRows32(w,x,atoi(argv[4]),atoi(argv[5]),mode=="init");
+#ifdef AGENT32_CAPS
+  if(mode=="sep")starConditionRows32(w,x,min(64,atoi(argv[4])),atoi(argv[5]));
+#endif
  }
  w.finish();return 0;
 }

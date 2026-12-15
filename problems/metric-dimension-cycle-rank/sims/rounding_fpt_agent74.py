@@ -135,18 +135,38 @@ def resolving(adj,root,gate,cotree,holes):
 def self_test():
  adj,cot=family(2);domains,clauses,_=build_csp(adj,4,14,cot)
  assert domains==((1,2,7,9),(3,6),(8,26),(11,13),(15,16),(17,20,21))
- assert len(clauses)==16
+ expected={
+  ((0,2),(1,3),(2,8),(3,11),(4,15),(5,17)),
+  ((0,2),(1,3),(2,8),(3,11),(4,15),(5,20)),
+  ((0,2),(1,3),(2,8),(3,11),(4,15),(5,21)),
+  ((1,3),(5,20)),((1,3),(5,21)),((1,6),(5,17)),
+  ((1,6),(5,20)),((1,6),(5,21)),
+  ((0,2),(1,3),(2,8),(3,13),(5,17)),
+  ((0,2),(1,3),(2,26),(3,11),(4,15),(5,17)),
+  ((2,26),),((3,13),),
+  ((0,2),(1,3),(2,8),(3,13),(5,20)),
+  ((0,2),(1,3),(2,26),(3,11),(4,15),(5,20)),
+  ((0,2),(1,3),(2,8),(3,13),(5,21)),
+  ((0,2),(1,3),(2,26),(3,11),(4,15),(5,21)),
+ }
+ assert set(clauses)==expected
  count=1
  for d in domains:count*=len(d)
  c=sum(len(d)-1 for d in domains);assert (count,c)==(192,9) and count<=2**c
  sols=solve(domains,clauses,True)
  assert len(sols)==7 and all(s[1]==3 and s[5]==17 for s in sols)
  for s in sols:assert resolving(adj,4,14,cot,s)
- for k in (2,3,4,8,16):
+ for k in (2,3,4,8,16,32,64):
   g,ct=family(k);ds,cs,_=build_csp(g,4,14,ct);s=solve(ds,cs)
   assert s is not None and resolving(g,4,14,ct,s)
   from math import prod
-  assert prod(map(len,ds))<=2**len(ct)
+  domain_count=prod(map(len,ds))
+  assert list(map(len,ds))==[4,2,2,2,2,k+1]
+  assert len(ct)==k+7 and domain_count==64*(k+1)
+  assert domain_count<=2**len(ct)
+  if k==64:
+   assert 2**len(ct)//domain_count>10**17
+   print("PASS: k=64 reduces 2^71 endpoint choices to 4160 omission assignments")
  def compositions(n):
   if n==0:yield ();return
   for x in range(1,n+1):
@@ -165,7 +185,7 @@ def self_test():
   brute=[a for a in product(*ds) if not any(all(a[i]==v for i,v in q.items()) for q in cs)]
   assert set(solve(ds,cs,True))==set(brute)
  print("PASS: A61 graph-level CSP: 192 assignments, 16 clauses, 7 DRSs")
- print("PASS: A61 parallel-ear family k=2,3,4,8,16")
+ print("PASS: A61 parallel-ear family k=2,3,4,8,16,32,64")
  print("PASS: all component-edge compositions through c=18")
  print("PASS: 1000 deterministic random CSP comparisons")
 

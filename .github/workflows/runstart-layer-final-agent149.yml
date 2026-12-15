@@ -1,0 +1,39 @@
+name: Agent149 final seven-start residual replay
+on:
+  push:
+    branches: [ci/agent149]
+    paths:
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/layersearch-final-agent149.patch'
+      - '.github/workflows/runstart-layer-final-agent149.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {lo: 1, hi: 1, version: final}
+          - {lo: 12, hi: 14, version: opt}
+          - {lo: 15, hi: 17, version: final}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay remaining model ranges
+        run: |
+          echo '481d344359703c7f461c9cdd923cb973a3b82a2fc3a2575ac4575a606a5ae3d4  problems/ouyang-one-sided-restricted-sumsets/sims/runstart-layer-agent149.tar.gz' | sha256sum -c -
+          mkdir -p /tmp/a149-layer
+          tar -xzf problems/ouyang-one-sided-restricted-sumsets/sims/runstart-layer-agent149.tar.gz -C /tmp/a149-layer
+          cp problems/ouyang-one-sided-restricted-sumsets/sims/layersearch-final-agent149.patch /tmp/a149-layer/
+          cd /tmp/a149-layer
+          sha256sum -c SHA256SUMS
+          patch -o layersearch_final.cpp layersearch_opt.cpp < layersearch-final-agent149.patch
+          echo '3eda17d29f291f7f41e2746cba1b5dcd59bae0a8da3f0873175a97865872a609  layersearch_final.cpp' | sha256sum -c -
+          if [ '${{ matrix.version }}' = final ]; then
+            g++ -std=c++17 -O3 -Wall -Wextra -Werror layersearch_final.cpp -o layersearch_final
+            ./layersearch_final ${{ matrix.lo }} ${{ matrix.hi }} < models345.txt | tee /tmp/receipt
+          else
+            sh replay.sh opt ${{ matrix.lo }} ${{ matrix.hi }} | tee /tmp/receipt
+          fi
+          grep -E 'survivors=0$' /tmp/receipt

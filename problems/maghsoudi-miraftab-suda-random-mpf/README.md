@@ -53,3 +53,6 @@ Up to o(1) relative weight, nonempty factorable complements in this window are e
 ## Open obligations
 
 One additional independent mathematical review, further scoped priority review beyond the cited fixed-p and forest work, and Director original-scope decision. The first independent ACCEPT is linked above. The all-density asymptotic is a precise strengthening of the prior fixed-p theorem; no assertion of an exact finite-n answer. Further nonroutine targets: independent review of the sharp relative window, independent review of the critical ratio theorem, independent review of the full shifted n=3 mod 4 window, the sharp n=1 mod 4 endpoint at or beyond e sqrt(3/2), and finite-n counts. Computational checks and Lean components should be linked here once actually run.
+
+
+**Kernel-checked periodicity:** [Elementary integer-wave argument and Lean source](im-results/cycle-period-formal-agent134.md). Four strict local Lean declarations prove row/column gcd periodicity and unique-witness lcm divisibility, with only propext and Quot.sound. Graph translation and asymptotic count remain handwritten. CI replay pending.
