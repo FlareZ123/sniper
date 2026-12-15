@@ -1,0 +1,25 @@
+name: Pure-cube S1 reduction checks
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/awan-sumset-popularity/sims/PureCubeS1Reduction102.lean'
+      - 'problems/awan-sumset-popularity/sims/test_pure_cube_s1_reduction_agent102.py'
+      - '.github/workflows/pure-cube-s1-reduction-agent102.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up pinned Lean toolchain
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check coefficient derivation
+        run: lean problems/awan-sumset-popularity/sims/PureCubeS1Reduction102.lean
+      - name: Recompute exact rational identities independently
+        run: python3 problems/awan-sumset-popularity/sims/test_pure_cube_s1_reduction_agent102.py
