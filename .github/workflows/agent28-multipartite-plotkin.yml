@@ -1,0 +1,35 @@
+name: Agent28 balanced multipartite both-toggle code bound
+on:
+  push:
+    branches: [ci/agent28]
+    paths:
+      - '.github/workflows/agent28-multipartite-plotkin.yml'
+      - 'problems/finite-induced-saturation-flip/sims/MultipartitePlotkin28.lean.gz'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  formal-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/finite-induced-saturation-flip/sims/MultipartitePlotkin28.lean.gz
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict elaboration and independent kernel replay
+        working-directory: problems/finite-induced-saturation-flip/sims
+        run: |
+          set -euo pipefail
+          test "$(git hash-object MultipartitePlotkin28.lean.gz)" = 3068d8a4816806077fa8579f0520b59136822a10
+          gzip -dc MultipartitePlotkin28.lean.gz > MultipartitePlotkin28.lean
+          echo "33249989d43012356dd34fc889b4dd25e08720aa033aec1fc96acb3e04d33c7b  MultipartitePlotkin28.lean" | sha256sum -c -
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o MultipartitePlotkin28.olean MultipartitePlotkin28.lean | tee lean-axioms.txt
+          test "$(grep -c 'depends on axioms\|does not depend on any axioms' lean-axioms.txt)" = 11
+          ! grep -E 'sorryAx|Lean.ofReduceBool|implementedBy' lean-axioms.txt
+          LEAN_PATH="$PWD" leanchecker --verbose MultipartitePlotkin28
