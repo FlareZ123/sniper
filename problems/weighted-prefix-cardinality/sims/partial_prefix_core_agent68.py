@@ -103,6 +103,7 @@ def shell_bound(N, J, t, r):
 def main():
     candidates = words()
     dictionary_count = representation_count = shell_count = 0
+    global_core_realizations = defaultdict(dict)
     for pair in combinations(candidates, 2):
         code = ("b",) + pair
         if not is_ud(code):
@@ -129,17 +130,16 @@ def main():
                 assert p <= 2 and q <= 2
                 assert core.count("a") == N + t
                 assert core.count("b") == J + r - p - q
-            # For fixed core layer and fixed boundary pair, UD forbids
-            # two different full realizations from sharing the same core.
-            by_layer_boundary = defaultdict(list)
-            for _, y in entries:
-                core, p, q = trim_core(y)
-                by_layer_boundary[core.count("a"), core.count("b"), p, q].append(core)
-            for cores in by_layer_boundary.values():
-                assert len(cores) == len(set(cores))
+                layer = (core.count("a"), core.count("b"), p, q)
+                previous = global_core_realizations[layer].get(core)
+                assert previous is None or previous == y
+                global_core_realizations[layer][core] = y
             representation_count += len(entries)
             shell_count += 1
         dictionary_count += 1
+
+    for (m, j, p, q), cores in global_core_realizations.items():
+        assert len(cores) <= core_capacity(m, j)
 
     print("PASS exact-SP dictionaries:", dictionary_count)
     print("PASS distinct partial prefixes:", representation_count)
