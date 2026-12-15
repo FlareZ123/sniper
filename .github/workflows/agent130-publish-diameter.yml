@@ -1,0 +1,35 @@
+name: Agent130 guarded candidate checkpoint
+on:
+  push:
+    branches:
+      - ci/agent130
+    paths:
+      - '.github/workflows/agent130-publish-diameter.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f060780cb810b93f820aa0c215938b002e62c624
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '5fa44eb6ac278af9b7770e0381bf3c38daa78c3e'
+          AGENT: 'agent130'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent130-d13-20261215T140514305Z-proof-sapphire'
+          CLAIMED_AT: '2026-12-15T14:05:14.305Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
