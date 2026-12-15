@@ -5,6 +5,10 @@ on:
       - ci/agent50
     paths:
       - 'agents/agent50/.lease.json'
+      - 'problems/overpartition-missing-integer-dyadic/sims/rank_one_boundary26.py'
+      - 'problems/overpartition-missing-integer-dyadic/sims/RankOneBoundary26.lean'
+      - 'problems/overpartition-missing-integer-dyadic/sims/test_rank_one_boundary26.py'
+      - '.github/workflows/agent50-rank-one-boundary26.yml'
 permissions:
   contents: read
 jobs:
@@ -17,12 +21,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Python certificate and reduced-form census
+      - name: Python regression tests and exhaustive certificate
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m py_compile problems/overpartition-missing-integer-dyadic/sims/rank_one_boundary26.py
-          python3 problems/overpartition-missing-integer-dyadic/sims/rank_one_boundary26.py | tee "$RUNNER_TEMP/rank-one-boundary.log"
+          cd problems/overpartition-missing-integer-dyadic/sims
+          python3 -m py_compile rank_one_boundary26.py test_rank_one_boundary26.py
+          python3 -m unittest -v test_rank_one_boundary26.py
+          python3 rank_one_boundary26.py | tee "$RUNNER_TEMP/rank-one-boundary.log"
           grep -F 'SAME_COARSE_DATA_OPPOSITE_J_AND_B_PASS' "$RUNNER_TEMP/rank-one-boundary.log"
       - name: Install pinned official Lean distribution
         run: |
