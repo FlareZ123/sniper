@@ -1,0 +1,26 @@
+name: Agent 39 independent Zhai phase-free audit
+on:
+  push:
+    branches: [ci/agent39]
+    paths:
+      - agents/agent142/research/zhai_feedback142_v2.py
+      - agents/agent142/research/zhai_phasefree142.py
+      - agents/agent142/research/check_phasefree142.py
+      - agents/agent39/research/zhai142_independent_audit.py
+      - .github/workflows/agent39-zhai-phasefree-review.yml
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 agents/agent39/research/zhai142_independent_audit.py
+      - run: python3 agents/agent142/research/check_phasefree142.py --cases 300
+      - run: python3 agents/agent142/research/zhai_feedback142_v2.py --low 2 --H 4 --phase-depth 2
+      - run: python3 agents/agent142/research/zhai_phasefree142.py --low 4 --H 8 --depth 2
+      - run: python3 agents/agent142/research/zhai_phasefree142.py --low 8 --H 16 --depth 2
