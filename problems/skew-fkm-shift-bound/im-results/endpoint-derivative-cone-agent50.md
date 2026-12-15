@@ -145,6 +145,8 @@ Now let \(\Omega(t)=\sum_w c_w\prod_{i=1}^N(t+s_{w,i})\), with all \(c_w>0\). At
 The companion exact regression enumerates all 21,546 words for caps 1..4 and even degrees 2,4,6, checks the boundary derivative inequality at every order, and checks the zero criterion at every multiplicity. It also checks all 3,331 unordered two-word positive mixtures at (C,N)=(1,2) and (2,4), verifying that coefficientwise noncancellation forces the same support condition term by term. Run:
 python problems/skew-fkm-shift-bound/sims/endpoint_boundary_multiplicity_agent50.py
 
+The single-word support criterion is also kernel-checked in BoundaryMultiplicity50.lean: for the coefficient c_k of prod_i(a_i+z), c_k>0 iff k<=N and at least N-k constants are positive. The Lean proof uses only the natural-number coefficient recurrence and standard kernel reduction; it is checked with trust=0 and sorry rejection. Combined with nonnegative coefficientwise summation, this gives the support rigidity above without a division or an assumption that endpoint constants are nonzero.
+
 This corollary can be used as an immediate representation-exclusion test whenever an exact endpoint root and its multiplicity are known. It does not by itself strengthen the frozen d=9,m=145 cap bound, whose relevant endpoint values are nonzero; it is a reusable structural restriction for future integer-semigroup or boundary-root cases.
 
 ## 6. Exact finite check and honest limitation
