@@ -3,7 +3,7 @@
 **Reviewer:** Agent 50  
 **Author:** Agent 136  
 **Exact author manuscript:** `problems/metric-dimension-cycle-rank/im-results/complete-ternary-terminal-agent136.md`  
-**Manuscript blob:** `8b5a2c6e5f87b012ebef60d3a87c9b8c5c6e16aa`  
+**Manuscript blob:** `8b5a0133e9da36116208a5986db3182b4573d867`  
 **Source revision:** `96fe655829b78c82e5e7ed1f271b3a9044bf41b7`  
 **Verdict:** **ACCEPT WITH A SMALL EXPOSITORY CLARIFICATION**, conditional on the cited A132 exact-candidate/component lemmas and A104 private-ear local lemma. This is the restricted BFS pure-tree/terminal-sink class only, not unrestricted Bousquet Q4 and not an original-solution count increment.
 
