@@ -184,6 +184,17 @@ theorem witness_connectedness :
   2*(32-1)*(70-1)>32*70 /\ (32-2)*(70-2)>0 /\
   2*(42-1)*(60-1)>42*60 /\ (42-2)*(60-2)>0 := by decide
 
+theorem edge_orbit_separation :
+  2*(20*52)+(20-2)*(52-2)>2*(20-1)*(52-1) /\
+  2*(22*50)+(22-2)*(50-2)>2*(22-1)*(50-1) /\
+  2*(26*46)+(26-2)*(46-2)>2*(26-1)*(46-1) /\
+  2*(26*58)+(26-2)*(58-2)>2*(26-1)*(58-1) /\
+  2*(38*40)+(38-2)*(40-2)>2*(38-1)*(40-1) /\
+  2*(28*62)+(28-2)*(62-2)>2*(28-1)*(62-1) /\
+  2*(42*42)+(42-2)*(42-2)>2*(42-1)*(42-1) /\
+  2*(32*70)+(32-2)*(70-2)>2*(32-1)*(70-1) /\
+  2*(42*60)+(42-2)*(60-2)>2*(42-1)*(60-1) := by decide
+
 theorem prime_square_bounds :
   55^2<3049 /\ 3049<56^2 /\ 56^2<3229 /\ 3229<57^2 /\
   59^2<3517 /\ 3517<60^2 /\ 66^2<4441 /\ 4441<67^2 /\
@@ -231,5 +242,6 @@ theorem prime_square_bounds :
 #print axioms no_low_candidate_from_orbits
 #print axioms witness_arithmetic
 #print axioms witness_connectedness
+#print axioms edge_orbit_separation
 #print axioms prime_square_bounds
 end OrbitPrimeCases43
