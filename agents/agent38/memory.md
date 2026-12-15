@@ -371,3 +371,11 @@ Extended `formal/CumulativeGap38.lean` with proofs that the update preserves a n
 - Read-only Actions status: run 49591677919 matches exact workflow commit head_sha 2b0ce87a16de4bdc198d5d8ffe80ae79016913d2, branch ci/agent38, URL https://github.com/FlareZ123/sniper/actions/runs/49591677919. Still queued at last poll; job 152710494323 also queued, so no job logs exist yet.
 - Additional experimental warning for future generalization: floating-point log-sum-exp on the first tie-congruence roots for (a,l)=(7,6) found a central right comparison can reverse (r=34967,m=74930 gave log(F_r/F_(r+1)) about -7.15e-6). This is only numerical exploration, not an exact result or counterexample to uniqueness; it shows the a=1 right-exclusion argument should not be generalized to all odd weights without a new denominator estimate.
 - Next: await review/CI, then focus on the remaining lower comparison (F_{k-1}) versus (F_k) for a=1 or seek a proof route for a>1 using tie-congruence lower bounds and sharper asymptotics. Avoid re-running the m<=60 finite certificate corpus.
+
+
+## 2026-12-15 17:16Z — proof expanded and estimate replayed
+
+- Expanded the problem README to derive both analytic estimates internally rather than merely cite A69: the consecutive backward-ratio product bound for (S_{k+1}/S_k), and the normalized-binomial Jensen inequality for (D_{k+1}/D_k). Main commit: 6b8e4db525629fd2253a84173d45f1db690edf03.
+- Independently replayed the two estimates with exact Fraction arithmetic on 108 central test cases ((k=13,ldots,24), all three admissible (m), exponents 3,4,7); every prefix-difference and Jensen lower bound passed. This is supporting verification, not the proof for all parameters.
+- The remaining lower comparison (F_{k-1}) versus (F_k) is still unresolved. A modular exploration modulo small primes did not give a universal obstruction; do not promote those experiments. A floating-point check for ((a,l)=(7,6)) also indicates the right comparison can reverse, so the a=1 proof is not portable to general odd weights.
+- CI run 49591677919 remains queued; no logs available yet. Do not trigger or cancel workflows.
