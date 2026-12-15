@@ -1,0 +1,19 @@
+name: Agent 149 symmetric four-block mod-16 replay
+
+on:
+  push:
+    branches:
+      - ci/agent149
+
+jobs:
+  exact-residue-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out revision under test
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run exact mod-16 residue replay
+        run: python3 problems/threshold-adjacency-integral-synthesis/sims/symmetric_four_block_mod16_agent149.py
