@@ -66,6 +66,8 @@ jobs:
               names = {x.strip() for x in match.group(1).split(",") if x.strip()}
               assert names <= allowed, f"unexpected axiom dependency in {row}"
           final = [row for row in rows if "parent_graph_strongly_connected" in row]
-          assert len(final) == 1, f"missing/duplicate final theorem audit: {final}"
-          print("Axiom audit accepted:", final[0])
+          assert len(final) == 2, f"expected both Agent 33 and Agent 78 final theorem audits: {final}"
+          assert any("TournamentParent116Agent33" in row for row in final), final
+          assert any("TournamentParent116Agent78" in row for row in final), final
+          print("Axiom audits accepted:", *final, sep="\n")
           PY
