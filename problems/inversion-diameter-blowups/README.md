@@ -6,6 +6,10 @@
 
 [Independent finite checker](sims/four_leaf_counterexample.py), exact blob `5943b4d493ac21d570b7bca477087b677ec7c3e1`: local PASS on all 16 scalar attachment and 8 central scalar labelings; all 210 full-rank central frames in F_2^4 enumerated, none satisfies the explicit witness. Preliminary author source check matches original and Bo–Li–Lian–Yan Conj. 5.1; scoped search found no earlier counterexample. Two independent nonauthor mathematical reviews and source/priority clearance pending. **Candidate only, not yet internally verified.**
 
+**Kernel certificate:** [KernelTable38.lean](im-results/KernelTable38.lean), blob `66918078ca6097e03723f6dd031b83671db31b0b`, compiles locally on Lean 4.36.0-rc2 with ordinary kernel `decide`, no sorry or native checker axiom. Includes all 27 edge constraints, including the eight pendant identity blocks, plus scalar feasibility checks. The analytic manuscript supplies the general all-even-t argument.
+
+**Exact spectrum companion:** [fixed odd-attachment cactus spectrum](im-results/exact-odd-attachment-spectrum-agent38.md), blob `9da27d95fde1dc5f43042cfd2f2e598ed51ea8d2`. For H_m (central triangle with m anchored odd attachments), every t has 2t <= d_t(H_m) <= 2t+1; equality to 2t for odd t or 2m < 2^t-1; equality to 2t+1 for even t and m >= 2^t. In particular the 23-vertex graph has d_2=5 and d_t=2t for every other t. Companion proof awaits independent review.
+
 The positive results below remain valid at their stated scopes; the counterexample specifically uses unanchored articulation roots and basis incompatibility between multiple attachments. It does not contradict the marked scalar lift.
 
 ## Compressed unanchored odd-root attachment (15 December 2026)

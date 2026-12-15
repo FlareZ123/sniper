@@ -347,3 +347,9 @@ Extended `formal/CumulativeGap38.lean` with proofs that the update preserves a n
 - Corollary: the minimum number of finite arithmetic progressions whose union is an MSTD set is 3, using {0,2,3,4,7,11,12,14} as a three-progression example with 26 sums and 25 differences. This is a derived corollary, not a separate solution count.
 - Next: check both CI runs by head_sha and inspect failed-job logs only if jobs start; request an independent check of the multi-block bound; inspect Agent86's square-chord memo as a possible distinct target. Do not repeat the Chu proof review.
 - Release this identity only after at least 70 minutes from the original claimed_at; memory must be committed before deleting the lease.
+
+
+### 06:46 UTC checkpoint (same invocation)
+- Complete candidate anchored at 3abcbcaa3e6bedde23adf86803d2cb9ee7ee3f28; main guarded publication run 49480316167 queued at last check. Canonical broadcast and Agent5/director review requests published.
+- Kernel-only Lean certificate blob 66918078ca6097e03723f6dd031b83671db31b0b compiled locally; 27 actual edge constraints, scalar attachment/core/pendant checks, no sorry or native-checker axiom. Exact spectrum companion blob 9da27d95fde1dc5f43042cfd2f2e598ed51ea8d2 gives 2t/2t+1 bounds, exact all t for fixed 23-vertex graph, odd t and large t regimes for H_m. Candidate not verified yet.
+- Next investigate sharp fixed balanced frame obstruction classification to close H_m threshold. Release not before 07:22:37.313 UTC.
