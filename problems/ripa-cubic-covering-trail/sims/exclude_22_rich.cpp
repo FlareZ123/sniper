@@ -144,8 +144,7 @@ bool dfs(int k,int e){
    componentUnion[k+1]|=m;
   }
   int rem=22-(k+1),sep=lowCount[k+1]+1-highRuns[k+1];
-  int maxNewRuns=lastHigh[k+1]?rem/2:(rem+1)/2;
-  int sepMin=max(0,sep-maxNewRuns);
+  int sepMin=max(0,sep-(lastHigh[k+1]?0:1));
   int runDef=lastHigh[k+1]?3*runLength[k+1]+1-pc(runMask[k+1]):0;
   int runDefMin=max(0,runDef-rem);
   int overlapMin=closedOverlap[k+1]+(lastHigh[k+1]?pc(runMask[k+1]&componentUnion[k+1]):0);
