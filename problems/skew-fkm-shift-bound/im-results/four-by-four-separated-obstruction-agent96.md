@@ -71,13 +71,13 @@ More generally, for p plus signs and q minus signs with profile a=(a0,...,aq), t
 Lambda_pq(a) = (p+q+1)! * sum_{C subset [q]} (-1)^(q-|C|)
                * product_G k_G! / product_G (m_G+k_G)!.
 ```
-For a cap-one separated representation, the parity-adjusted leading coefficient obeys
+For a cap-one separated representation, the leading coefficient itself obeys
 
 ```
-(-1)^q * Lambda_pq(a) = sum_nu c_nu * product_{j=1}^q (1-t_nu_j) >= 0.
+Lambda_pq(a) = sum_nu c_nu * product_{j=1}^q (1-t_nu_j) >= 0.
 ```
 
-Thus the general necessary condition is (-1)^q*Lambda_pq(a)>=0; the 39/70 census is its p=q=4 instance.
+Thus the general necessary condition is Lambda_pq(a)>=0, with no parity factor; the 39/70 census is its p=q=4 instance.
 
 The 70 profiles were enumerated exactly by the 16-cut formula. The complete negative census, including exact values, is:
 
