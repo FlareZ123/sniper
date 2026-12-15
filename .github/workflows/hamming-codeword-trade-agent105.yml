@@ -1,0 +1,17 @@
+name: Agent105 Hamming codeword-trade finite checks
+on:
+  push:
+    branches:
+      - ci/agent50
+jobs:
+  finite-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exhaustive small-instance checks
+        run: |
+          python -m unittest -v problems/ternary-hamming-maximum-degree-jump/sims/test_hamming_trade_agent105.py
