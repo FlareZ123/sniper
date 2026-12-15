@@ -1,0 +1,20 @@
+name: Agent25 degree48 3-adic lift
+
+on:
+  push:
+    branches:
+      - ci/agent50
+
+permissions:
+  contents: read
+
+jobs:
+  degree48-3adic-lift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify exact coefficient equations through 3^24
+        run: python3 problems/integer-valued-four-cubes-slope/sims/verify_degree48_13adic_agent25.py
