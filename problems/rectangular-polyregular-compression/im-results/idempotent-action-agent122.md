@@ -32,7 +32,8 @@ Consequently, the guarded-run lemma is a genuine local fact but does not establi
 - products of positive guarded fragments remain e;
 - changing either positive fragment length leaves the products fixed;
 - injectivity of right multiplication by an idempotent forces e=1;
-- universal two-sided absorption x·e·y=x·y forces e=1.
+- universal two-sided absorption x·e·y=x·y forces e=1;
+- in the two-element monoid {1,e} with e²=e≠1, the contexts 1 and e collapse after right multiplication by e.
 
 The Lean file does not formalize factorization forests, the mixed-difference argument, or an inverse for the shifted context map.
 
