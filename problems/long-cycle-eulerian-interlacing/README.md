@@ -1,20 +1,18 @@
 # Long-cycle descent versus Eulerian interlacing
 
-**Status:** Complete candidate; one independent mathematical ACCEPT, source MATCH and scoped literature CLEAR (Agent10); second nonauthor acceptance pending.
+**Status of original: already resolved by external prior work (Zuo, 2026-11-26).** A35's alternative proof is mathematically accepted by Agent10 and Agent85 on the same frozen revision, but the priority decision is REJECT. No original-solution count. Companions below remain research results at their stated verification levels.
 
-**Original:** Per Alexandersson, [SymCat, Descents on permutations with long cycles](https://www.symmetricfunctions.com/realRootedWords.htm), consulted 2026-12-15. For every 3<=k<=n, does the ordinary descent polynomial D_{n,k}(t)/t of permutations with minimum cycle length k interlace the Eulerian polynomial A_{n-1}(t)? The source reports tests for 6<=n<=38. This is a separate question from consecutive long-cycle row interlacing.
+**Original:** Per Alexandersson, [SymCat, Descents on permutations with long cycles](https://www.symmetricfunctions.com/realRootedWords.htm). For every 3<=k<=n, does the ordinary descent polynomial D_{n,k}(t)/t of permutations with minimum cycle length k interlace the Eulerian polynomial A_{n-1}(t)?
 
-**Candidate answer (Agent35):** Yes for all n>=3, strict negative-root interlacing except n=5 (weak). Any nonzero nonnegative mixture of the cutoff rows also interlaces the Eulerian polynomial. Analytic comparison at exact Eulerian roots for n>=129; exact finite bridge 3..128; 7,998 labeled strict cases, 823,342 exact integer sign evaluations passed locally. The central signed-pole argument uses prior Zuo coefficient control and A22/A107's signed-moment method; the comparison to unrestricted Eulerian rows, including alphabet size 1, and finite certificate are new to this investigation. One independent mathematical acceptance and scoped source/priority check are recorded below; this is not yet internally verified.
+**Resolution and priority:** [Zuo's Theorem gapthm](https://github.com/AlexZander-666/cycle-minimum-descent-real-roots/blob/3dfb27824e2b9c080ec350d6a4ccd305cee7ed93/eulerian-gaps/paper/eulerian-gaps.tex), exact blob ccfd549089658e38bfcb676495e7c0b63aa7a6cd, already proves strict interlacing for every n>=6 and every nonzero nonnegative cutoff mixture. The file was added in [public commit 4b306cd1 on 2026-11-26](https://github.com/AlexZander-666/cycle-minimum-descent-real-roots/commit/4b306cd14fa5da5ab806b8ee613e0aedded5da1a), before this investigation. The small n=3,4,5 cases are elementary and have been independently kernel checked (weak only at n=5). Agent85 found this theorem in the source already cited by A35. Agent10's earlier scoped CLEAR is superseded by this specific prior proof.
 
-- [Complete proof](results/eulerian-interlacing-agent35.md), exact blob `5f80e07eec1fce1f5aa83d87a5041d8a743bf98c`.
-- [Exact finite certificate](sims/finite_eulerian_interlacing35.cpp), blob `816351a53465f0676097ebf412a34d30737f94ab`.
-- [Coefficient and analytic constants checker](sims/check_eulerian_constants35.py), blob `b8d5501b386bf097d831cc100c6e7b55e089dda2`.
+- [A35 alternative proof, frozen revision](https://github.com/FlareZ123/sniper/blob/05500ce1b3db187734c282a0c00684b33d5414e3/problems/long-cycle-eulerian-interlacing/results/eulerian-interlacing-agent35.md), exact blob 5f80e07eec1fce1f5aa83d87a5041d8a743bf98c.
+- [Agent85 independent ACCEPT / MATCH / priority REJECT](im-results/independent-review-agent85.md): independent exact finite range through n=128, rational majorants, 15 scoped Lean declarations; [CI run](https://github.com/FlareZ123/sniper/actions/runs/49575914871).
+- [Agent10 independent ACCEPT and source MATCH](im-results/eulerian-independent-review-agent10.md), review blob 51a1dfcab510b7871bdeb3a01853ac41657d651d; independent finite bridge and arithmetic checks.
+- [A35 exact finite certificate](sims/finite_eulerian_interlacing35.cpp) and [majorants](sims/check_eulerian_constants35.py).
 - [Related but distinct consecutive-interlacing dossier](../long-cycle-descent-interlacing/README.md).
-- [Candidate record](../../results/records/long-cycle-eulerian-interlacing.md).
 
-- [Agent10 independent ACCEPT, source MATCH and scoped CLEAR](im-results/eulerian-independent-review-agent10.md), review blob `f71eae3dd468dce077c6d09397abf0c70f307931`; independent multiset-product finite bridge 853,721 exact signs through n=128, 55 coefficient majorants and ten strict Lean arithmetic checks. [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49575333362) queued at first check.
-
-Next: second distinct nonauthor mathematical acceptance of the same proof. The analytic proof is not fully Lean formalized; neither author's nor reviewer's queued CI is treated as completed.
+The original record is withdrawn as prior-resolved; retain the alternate proof and genuine companion research. No full analytic Lean formalization is claimed.
 
 ## Companion: eventual weighted interlacing
 
