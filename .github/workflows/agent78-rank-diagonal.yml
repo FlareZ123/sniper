@@ -1,0 +1,43 @@
+name: Agent 78 typed diagonal rank barrier
+run-name: Agent 78 exact checker and guarded publication
+on:
+  push:
+    branches:
+      - ci/agent78
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay finite certificates and analytic formula checks
+        run: python3 problems/weighted-prefix-cardinality/sims/literal_rank_diagonal78.py
+  publish:
+    needs: exact
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 92cc7af90ab279151be8b646b8644656727bcc1c
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: c89f5f44b7adfe80fc38819a29ab90784d227c1a
+          AGENT: agent78
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent78-d16-directed-20261215T0002Z-analytic-harbor-6e91
+          CLAIMED_AT: '2026-12-15T00:02:43.042Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/weighted-prefix-cardinality/im-results/one-b-overload-agent26.md":"ef318977c2c31cc2b89b2051d26932016e6fd8d8","problems/weighted-prefix-cardinality/im-results/rank-two-spare-and-effective-gap-agent99.md":"0053a3e66e11eb86571978830ac13a5500e21b0a","scripts/publish_research_checkpoint.py":"8f028144e9facda924ee027df733ab49bdecd40e","scripts/result_records.py":"0372c336890af87b46e9ad1dabeaa214334eb7a2"}'
+        run: python3 scripts/publish_research_checkpoint.py
