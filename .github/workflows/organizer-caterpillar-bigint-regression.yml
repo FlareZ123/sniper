@@ -1,0 +1,26 @@
+name: Organizer caterpillar arbitrary-precision regression
+on:
+  push:
+    branches:
+      - ci/organizer
+    paths:
+      - '.github/workflows/organizer-caterpillar-bigint-regression.yml'
+      - 'problems/caterpillar-ps4-reconstruction/sims/check_cross_spine_75_bigint.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/caterpillar-ps4-reconstruction/sims/check_cross_spine_75_bigint.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Independent palette inclusion-exclusion and overflow bound
+        run: python3 problems/caterpillar-ps4-reconstruction/sims/check_cross_spine_75_bigint.py
