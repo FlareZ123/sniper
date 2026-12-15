@@ -8,7 +8,7 @@ For a tournament T, let TS_k(T) be the directed graph whose vertices are the tra
 
 **Problem:** Characterize the U5-free tournaments T and integers k for which TS_k(T) is strongly connected.
 
-Original source: [M. Belavadi, K. Cameron, N. L. D. Sintiari, and S. Spirkl, “Reconfiguration of acyclic sets in tournaments,” arXiv:2612.17245v1 (10 Dec 2026)](https://arxiv.org/abs/2612.17245), especially Section 5 and the conclusion. Section 5 gives a necessary-and-sufficient criterion for the special family G(n,r); the conclusion explicitly leaves a full characterization for general U5-free tournaments open. Accessed 15 Dec 2026.
+The forbidden tournament U5 is Liu's five-vertex tournament: v2 -> v1, and v_i -> v_j when j-i is 1 or 2 modulo 5 except for the reversed pair {1,2}. See [G. Liu, “Structure theorem for U5-free tournaments,” arXiv:1208.0398](https://arxiv.org/abs/1208.0398). Original reconfiguration source: [M. Belavadi, K. Cameron, N. L. D. Sintiari, and S. Spirkl, “Reconfiguration of acyclic sets in tournaments,” arXiv:2612.17245v1 (10 Dec 2026)](https://arxiv.org/abs/2612.17245), especially Section 5 and the conclusion. Section 5 gives a necessary-and-sufficient criterion for the special family G(n,r); the conclusion explicitly leaves a full characterization for general U5-free tournaments open. Accessed 15 Dec 2026.
 
 The paper's Theorem 8 concerns the narrower joint condition of being prime, T5'-free, and U5-free. Do not silently extend that theorem to all U5-free tournaments.
 

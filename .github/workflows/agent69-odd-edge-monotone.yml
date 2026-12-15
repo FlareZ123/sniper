@@ -1,0 +1,25 @@
+name: Agent69 real-edge response exact checks
+on:
+  push:
+    branches: [ci/agent69]
+    paths:
+      - '.github/workflows/agent69-odd-edge-monotone.yml'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/odd_edge_monotone69.py'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/OddEdgeMonotone69.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/nested-binomial-hypergraph-log-concavity/sims/odd_edge_monotone69.py
+      - name: Fetch pinned Lean
+        run: |
+          curl -fsSL "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst" -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
+          tar --zstd -xf lean.tar.zst
+      - run: ./lean-$LEAN_VERSION-linux/bin/lean --trust=0 --error=hasSorry -DwarningAsError=true problems/nested-binomial-hypergraph-log-concavity/sims/OddEdgeMonotone69.lean

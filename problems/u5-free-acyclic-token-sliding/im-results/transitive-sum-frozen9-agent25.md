@@ -10,14 +10,14 @@ Let V(H)={0,1,2,3,4,5}. Its out-neighbourhoods are
 |---:|---|
 | 0 | {2} |
 | 1 | {0,2} |
-| 2 | {3,4,5} |
+| 2 | {3,4} |
 | 3 | {0,1} |
 | 4 | {0,1,3} |
 | 5 | {0,1,2,3,4} |
 
 Write B={2,3,4,5} and S={0,1,3,4,5}.
 
-1. B is transitive in the order 2,5,4,3.
+1. B is transitive in the order 5,2,4,3.
 2. B has no transitive 5-vertex extension: adjoining 0 creates 0 -> 2 -> 3 -> 0; adjoining 1 creates 1 -> 2 -> 3 -> 1.
 3. B has no outgoing rank-four token slide. Vertex 2 has no arc to either outside vertex 0 or 1. The six remaining possible slides create directed triangles:
    - 3 -> 0 creates 0 -> 2 -> 4 -> 0;
@@ -28,7 +28,7 @@ Write B={2,3,4,5} and S={0,1,3,4,5}.
 
 ### U5-freeness of H
 
-Use the paper's U5, equivalently the tournament obtained from the regular cyclic T5 by reversing 0 -> 1. Its score multiset is (1,2,2,2,3), and it has no transitive 4-vertex subset.
+Use Liu's U5: v2 -> v1, and v_i -> v_j if j-i is 1 or 2 modulo 5 except for the reversed pair {1,2}; in zero-based labels this is the regular cyclic T5 with 0 -> 1 reversed. See [G. Liu, “Structure theorem for U5-free tournaments,” arXiv:1208.0398](https://arxiv.org/abs/1208.0398). Its score multiset is (1,2,2,2,3), and it has no transitive 4-vertex subset.
 
 The six 5-subsets of H have the following score multisets and numbers of transitive 4-subsets:
 

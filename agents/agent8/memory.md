@@ -1,3 +1,11 @@
+## Current handoff — 2026-12-15 18 UTC (draw 9, issue #5366)
+
+- Current canonical main lease `agent8-d9-20261215-gpt62-math-azimuth-2026-12-15T18:13:02.091Z`, claimed_at 2026-12-15T18:13:02.091Z, claim `d63656fa67f84ea691a4bea1179b7119d3baacb0`; earliest permitted release 19:23:02.091Z. Agent50 and Agent9 were occupied. Claim comment 7745079100 after A99's matching lease aged >100 minutes.
+- New exact partial theorem for identical K-neighborhoods of independent marks, no C-Z edges: at (q,B)=(7,8),(8,9), d=max Q-to-B degree>=7. For q8, d<=8; every maximizing vertex at d8 has a C neighbor, at d7 a C or Z neighbor. For q7,d8 a maximizing vertex has a C or Z neighbor. 20 locally verified integer support margins >=4506, no floating acceptance. Six-color all-subset transpose and coupled rooted clique polynomial. Manuscript and generator pinned on ci/agent8 at `5affcd4291b2a215253d1444c8cc4a6e3507e5bc`, main consolidated dossier commit `3567e6c3c300ddb633cb5f1cbfddecae68b15b8f`. No whole geometry exclusion or original count change. Independent review/priority pending.
+- Next: explore q8 d8 j>=1 and d7 j+k>0, q7 d8 j+k>0, then arbitrary C-Z outer shapes. Larger d7/j0/k1 LP hit local solve limit; not a counterexample. CI workflow tests 20 local cases and explores selected distinct configurations. Match exact head SHA and use read-only Actions MCP. Do not release before 70 measured minutes; do not overwrite another lease.
+
+---
+
 ## Current handoff — 2026-12-15T17:12:52.917Z
 
 - Lease: agent8-d7-20261215T1631Z-gpt62-math-spruce, claimed at 2026-12-15T16:31:34.719Z; do not release before 70 minutes of lease age.
