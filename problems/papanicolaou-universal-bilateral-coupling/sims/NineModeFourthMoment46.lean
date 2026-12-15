@@ -1,12 +1,15 @@
 import Lean
 
-/-! Exact arithmetic for the nine-frequency support
-    {52,54,55,58,60,71,82,86,-259}. -/
+/-! Exact arithmetic for the nine-frequency family
+    {52+t,54+t,55+t,58+t,60+t,71+t,82+t,86+t,-259-4t}. -/
 
 theorem support_A_sum : 52 + 54 + 71 + 82 = 259 := by decide
 theorem support_B_sum : 55 + 58 + 60 + 86 = 259 := by decide
 theorem support_A_square_sum : 52^2 + 54^2 + 71^2 + 82^2 = 17385 := by decide
 theorem support_B_square_sum : 55^2 + 58^2 + 60^2 + 86^2 = 17385 := by decide
+theorem support_A_cube_gap :
+    52^3 + 54^3 + 71^3 + 82^3 -
+      (55^3 + 58^3 + 60^3 + 86^3) = -6192 := by decide
 theorem support_A_fourth_sum : 52^4 + 54^4 + 71^4 + 82^4 = 86438529 := by decide
 theorem support_B_fourth_sum : 55^4 + 58^4 + 60^4 + 86^4 = 88127937 := by decide
 
@@ -25,12 +28,16 @@ theorem fourth_mean_nonzero_at_first_cancellation :
     462 * ((-7 * 84466^2 + 2 * 4586299090) -
       (-7 * 84466^2 + 2 * 4587988498)) = -1561012992 := by decide
 
-/-- If the two return monomials cancel in the first mean, their distinct
-    integer fourth-moment coefficients cannot cancel in the next selected mean. -/
 theorem two_term_no_common_zero_int (x y : Int) (hx : x ≠ 0)
     (hfirst : x + y = 0) :
     -40768937912 * x + -40765559096 * y ≠ 0 := by
   omega
+
+theorem shifted_fourth_moment_gap_negative (t : Int) (ht : 0 <= t) :
+    -1689408 + 4 * t * (-6192) < 0 := by omega
+
+theorem shifted_h13_gap_negative (t : Int) (ht : 0 <= t) :
+    924 * (-1689408 + 4 * t * (-6192)) < 0 := by omega
 
 def positiveOffsets : List Nat := [0,2,3,6,8,19,30,34]
 
