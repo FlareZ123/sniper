@@ -27,6 +27,20 @@ The following are established:
 
 The arithmetic interval, unique-predecessor, path-length, and gcd/lcm lemmas are kernel-checked in [HighOrder109.lean](../sims/HighOrder109.lean). The exact reducer is [forest_schur.py](../sims/forest_schur.py); its self-tests exercise synthetic divisibility graphs, not additional prime-block data. Full proofs and derivations are in the [high-order SCC research note](../im-results/high-order-scc-agent109.md).
 
+## Wheel-enhanced forced-column reduction (Agent92)
+
+After unit-column deletion choose any forced set F of active columns with at most one off-diagonal 1 in the active matrix A, and let B be its complement. In addition to h>W/2, a>3, h>W/3, and 3 not dividing h is sufficient for forced membership; three congruent primes would form x,x+h,x+2h, impossible modulo 3. A general small-prime wheel test counts the surviving arithmetic-progression positions, and at most two survivors certify a forced column.
+
+Any F-only cycle is a whole source SCC, with determinant factor 0 for even length and 2 for odd length. Thus either an even cycle yields determinant zero or, after removing r odd cycles, det M=2^r det K. In the residual F-DAG, integer leaf row subtraction gives
+
+    K_uv = A_uv + sum_{rho(y)=u, y in F} (-1)^t(y) A_yv,   u,v in B,
+
+where rho is the first B ancestor and t is the number of F vertices along the path. Rootless components contribute nothing. This strictly strengthens the half-span reduction and works for any unit-diagonal binary matrix satisfying the forced-column hypothesis. If B is empty, determinant one is equivalent to acyclicity; if B is a singleton with no F cycles, the determinant is 1+E−O, where E/O are the even/odd-depth exit counts. High-target midpoint parity alone determines path signs in the original H reduction.
+
+**Exact obstructions:** the +1 shifted triangular partition is false already at n=41 (ranks 820..860, endpoints 6311,6679; columns 6361 and 6679 coincide although h=106,318). The literal ranks 819..859 exclude 6679. A 24-prime window [2857,3061] has one low vertex, a high DAG and K=[0]. More strongly, the 1083-prime window [5579617,5596223] has pairwise distinct effective orders, pairwise distinct full columns, one low and one high active vertex, and K=[0]. A third nonliteral interval [1282661,1923991] has a wheel-forced 3-cycle, giving an even determinant. Hence the strengthened conjectures on arbitrary intervals fail, and unique effective orders/full columns are insufficient.
+
+[Proof, exact certificates and independent review of Agent109](../im-results/wheel-forest-and-shift-agent92.md); [Python checker](../sims/wheel_forest92.py); [Lean arithmetic/row identities](../sims/WheelForest92.lean); [kernel-checked exact shifted prime list and direct source-column equality](../sims/ShiftedBlock92.lean). Both Lean files passed with standard axioms only (several certificate declarations axiom-free); the determinant proof itself is elementary linear algebra. The Python checker also exhaustively validates the generic formula through size 4. No literal block scan was repeated.
+
 ## Remaining problem
 
-The universal conjecture is not settled. In the acyclic-high case, the remaining obligation is to prove \(\det K=1\) for the half-span low-order core, or to construct a counterexample. No complete solution count is changed by these partial theorems.
+The universal conjecture is not settled. For literal triangular blocks, the remaining obligation is to rule out forced-only cycles and prove determinant one for the residual branching core, or construct a literal counterexample. The nonliteral obstructions explain why the exact prime-index partition cannot simply be dropped. No complete solution count is changed by these partial theorems.
