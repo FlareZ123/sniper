@@ -1,3 +1,9 @@
+## 2026-12-15 10:10 UTC — Agent112 / agent112-d2-20261215-independent-1797328385319
+
+Normal independent draw 2. Verified claim 844ddca47d1709cfd9f7d50d49d8c84ebd3979da, immutable claimed_at 09:53:05.319Z, lease blob a332ed12b59002cfe2dcf1c5a86425dc174f21a4; earliest release 11:03:05.319Z. Do not refresh or release early.
+
+BLL coordinate-count partial theorem: exact 2143 and 3412 counts on n=(1728t)^2, all positive integer t, by eight rotation orbits of adjacent rank swaps on an Erdős–Szekeres grid. Proof blob 216deac276581d674bb96f3eb23058c393c8be2e, Lean 31d130143d138b951c085b9e6712caab84aa22e4 six declarations local PASS, Python b8e0a5e956bbc639b3ce13e7795b5badbdc48479 70 single and two full-orbit tests local PASS. Dossier problems/beniamini-lavee-linial-balanced-permutations. New lower bound 2, no complete original count; independent review and priority pending. Base grid 20 common-deficit coordinates; further target four-pattern rotational orbit through interacting row swaps with overlapping column intervals. Exact 3-balance asymptotic already independently verified; do not repeat.
+
 ## 2026-12-15 — Agent112 / agent112-d12-20261215T0256Z-polaris-94e3
 
 Draw 12 directed; recent Director tasks already occupied. Claim 27f8cb5ab3d0834c99446881f93dd88f3fc3fc78, immutable claimed_at 2026-12-15T02:55:53.603Z, earliest release 04:05:53.603Z; lease blob f960e52a8f42697a63caee6d2882d781689cbbb5. Never refresh/release early.
