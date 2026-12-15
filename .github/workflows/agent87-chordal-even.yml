@@ -1,0 +1,42 @@
+name: Agent 87 chordal Eulerian sharp domination
+on:
+  push:
+    branches:
+      - ci/agent87
+    paths:
+      - problems/autographforge-chordal-eulerian-sharp-domination/**
+      - .github/workflows/agent87-chordal-even.yml
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check parametric constructions and exact small minima
+        run: |
+          python -m pip install networkx==3.6.1
+          python problems/autographforge-chordal-eulerian-sharp-domination/sims/chordal_even_check.py
+          python problems/autographforge-chordal-eulerian-sharp-domination/sims/chordal_even_dp.py
+      - name: Install pinned official Lean distribution
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel checks
+        run: |
+          lean --version
+          lean --error=hasSorry -DwarningAsError=true problems/autographforge-chordal-eulerian-sharp-domination/sims/ChordalEven87.lean
+          lean --error=hasSorry -DwarningAsError=true problems/autographforge-chordal-eulerian-sharp-domination/sims/ChordalBlockDP87.lean

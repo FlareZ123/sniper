@@ -1,0 +1,52 @@
+name: Agent 87 Krawtchouk and two-term exact audit
+
+on:
+  push:
+    branches:
+      - ci/agent87
+    paths:
+      - problems/divisor-cross-energy-coefficients/sims/prime_krawtchouk87.py
+      - problems/divisor-cross-energy-coefficients/sims/test_prime_krawtchouk87_direct.py
+      - problems/divisor-cross-energy-coefficients/sims/test_two_term_even_cap87.py
+      - problems/divisor-cross-energy-coefficients/sims/PrimeKrawtchouk87.lean
+      - problems/divisor-cross-energy-coefficients/sims/TwoTermEven87.lean
+      - problems/divisor-cross-energy-coefficients/im-results/two-term-even-exponent-cap-agent87.md
+      - problems/divisor-cross-energy-coefficients/README.md
+      - .github/workflows/agent87-krawtchouk.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact-base-and-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay recurrence-based exact finite base
+        run: python3 problems/divisor-cross-energy-coefficients/sims/prime_krawtchouk87.py
+      - name: Independently replay the base from the binomial-sum definition
+        run: python3 problems/divisor-cross-energy-coefficients/sims/test_prime_krawtchouk87_direct.py
+      - name: Verify exact low-order two-term thresholds
+        run: python3 problems/divisor-cross-energy-coefficients/sims/test_two_term_even_cap87.py
+      - name: Install pinned official Lean distribution
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check the scalar lemmas
+        run: |
+          lean --version
+          lean problems/divisor-cross-energy-coefficients/sims/PrimeKrawtchouk87.lean
+          lean problems/divisor-cross-energy-coefficients/sims/TwoTermEven87.lean
