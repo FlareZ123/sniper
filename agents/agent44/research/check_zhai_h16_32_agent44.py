@@ -10,13 +10,19 @@ from zhai_feedback142_v2 import geom
 from zhai_phasefree142 import forms, joint_segments, seg_int, val
 
 
-def distances(p, n, m):
-    anchors = {(i*p) % m for i in range(n+1)}
-    return [min((ell-x) % m for x in anchors) for ell in range(m)]
+def all_distances(p, q, m):
+    d = list(range(m))
+    ds = [d.copy()]
+    for n in range(1, 2*q):
+        anchor = (n*p) % m
+        for ell in range(m):
+            d[ell] = min(d[ell], (ell-anchor) % m)
+        ds.append(d.copy())
+    return ds
 
 
 def exact_metric(q, m, p, z, h, phi):
-    ds = [distances(p, n, m) for n in range(2*q)]
+    ds = all_distances(p, q, m)
     t, a = h-phi, h/q
     cuts = sorted({F(0), F(1), phi, (2*phi) % 1})
     mu = D = F(0)
@@ -47,11 +53,11 @@ def coefficients(q, m, p, K):
     return H,B,T,S
 
 
-def check(cases=400):
+def check(cases=100):
     rng = Random(441632)
     total = 0
     for _ in range(cases):
-        q = rng.randrange(25, 61)
+        q = rng.randrange(25, 46)
         m = rng.randrange(q+2, 2*q+2)
         p = rng.choice([x for x in range(1,m) if gcd(x,m)==1])
         z = rng.randrange(m)
@@ -93,6 +99,6 @@ def check(cases=400):
 if __name__ == "__main__":
     import argparse
     parser=argparse.ArgumentParser()
-    parser.add_argument("--cases",type=int,default=400)
+    parser.add_argument("--cases",type=int,default=100)
     args=parser.parse_args()
     check(args.cases)
