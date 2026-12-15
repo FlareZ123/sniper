@@ -1,0 +1,38 @@
+name: Agent 55 exact quartic pair census
+on:
+  push:
+    branches:
+      - ci/agent55
+    paths:
+      - '.github/workflows/agent55-quartic-triple-census.yml'
+      - 'problems/awan-sumset-popularity/sims/quartic_triple55.cpp'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/awan-sumset-popularity/sims
+      - name: Compile exact census
+        run: g++ -std=c++17 -O3 -march=native -pthread -Wall -Wextra -Werror problems/awan-sumset-popularity/sims/quartic_triple55.cpp -o /tmp/census
+      - name: Exhaustive small-range regressions
+        if: matrix.shard == 0
+        run: |
+          /tmp/census --selftest
+          /tmp/census 10000 4 0 1 27 2 2 | tee /tmp/regression.txt
+          grep -q 'pairs 50015001.*levels_at_least_2 596 triples 0 listed 0 max 2' /tmp/regression.txt
+      - name: Enumerate exact repeated levels
+        run: /tmp/census 120000 128 ${{ matrix.shard }} 8 29 2 2 | tee /tmp/quartic-census.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quartic-census-shard-${{ matrix.shard }}
+          path: /tmp/quartic-census.txt
