@@ -56,7 +56,7 @@ For each good core, the natural local test space is the core together with its m
 
 Thus the exact local analytic input needed to finish the extraction is:
 
-> For core sampling intensity in a fixed interval \([\delta,L]\), an arbitrary finite private test space of intensity at most \(DJ_0\), arbitrary unary marks, and an arbitrary two-space kernel from test rows to core candidates, either the local phase has modulus at most \(1-\eta\), or the local conditional count law has two distinct atoms of the same parity, each of mass at least \(\gamma\). The constants may depend on \(L,\delta,DJ_0\), but not on the core index or on \(m\).
+> For candidate-pool sampling intensity in \([S\delta,SL]\) and core test intensity at most \(L\), an arbitrary finite private test space of intensity at most \(DJ_0\), arbitrary unary marks, and an arbitrary two-space kernel from test rows to core candidates, either the local phase has modulus at most \(1-\eta\), or the local conditional count law has two distinct atoms of the same parity, each of mass at least \(\gamma\). The constants may depend on \(L,\delta,DJ_0\), but not on the core index or on \(m\).
 
 If A13's marked two-parity smoothing theorem already permits this bounded finite-measure private test space (without requiring its measure to be below the small global \(\epsilon_E\) threshold), it applies directly and removes the remaining gate. If it only permits a small private measure or a fixed finite empirical list, the required extension and its parameter dependence still need proof. Once available, the usual high-phase/low-phase split gives either exponential phase contraction or a linear family of independent fair count bits; the omitted constraints are then restored by the existing affine-rank transfer, since their number is a small fraction of \(k\).
 
@@ -85,7 +85,7 @@ In particular, it would suffice to extract from A46's local proof bounded witnes
 \[
 \gamma(\delta')\ge p_0e^{-L}\frac{\min(1,\delta')^{J}}{J!},
 \]
-after enlarging \(J\) if necessary. Substituting \(\delta'=\delta 2^{-q}\) gives the exponential-in-\(q\) loss needed for the Poisson-factorial tail comparison.
+after enlarging \(J\) if necessary. Substituting \(\delta'=S\delta 2^{-q}\) gives the exponential-in-\(q\) loss needed for the Poisson-factorial tail comparison.
 
 Combining the signature reduction with the superexponential private-occupancy estimate gives a concrete sufficient local theorem. It is enough that the core-only count-atom proof provide constants \(J,c>0\) such that, for every lower sampling rate \(\delta'\le L\), the two required parity atoms have mass at least
 \[
