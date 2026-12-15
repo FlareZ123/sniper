@@ -62,6 +62,14 @@ theorem tightenedShortExponentScale :
     (8 : Rat) * (21/10) / 168 = 1/10 := by
   decide +kernel
 
+theorem tightenedLongExponentScale :
+    (12 : Rat) * (21/10) / 168 = 3/20 := by
+  decide +kernel
+
+theorem tightenedLongExpBound :
+    (1 : Rat) / (1-3/20) < 2 := by
+  decide +kernel
+
 theorem tightenedShortLossBoundary :
     (9 : Rat)/8 * (1/10) / (1-1/10) = 1/8 := by
   decide +kernel
@@ -84,5 +92,7 @@ theorem tightenedRadiusBounds :
 #print axioms expLower81
 #print axioms tightenedShortExponentScale
 #print axioms tightenedShortLossBoundary
+#print axioms tightenedLongExponentScale
+#print axioms tightenedLongExpBound
 #print axioms tightenedRadiusBounds
 end BudgetQuantitative35
