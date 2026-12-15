@@ -23,6 +23,11 @@ jobs:
           python3 four_nine_weighted51_build.py /tmp/weighted51.cpp
           g++ -std=c++17 -O3 -I. /tmp/weighted51.cpp -o /tmp/weighted51
           python3 -c 'from four_nine_combined_prices61 import weights; w=weights(); print(len(w)); [print(*v) for v in w]' > /tmp/weights51
+      - name: Exact rational obstruction and cycle rectangles
+        working-directory: problems/irdcs-three-hit/sims
+        run: |
+          python3 -m pip install numpy
+          OPENBLAS_NUM_THREADS=1 python3 -u m405_fractional51.py
       - name: Attempt the remaining omission 405 with weighted quota cuts
         run: |
           set -euxo pipefail
