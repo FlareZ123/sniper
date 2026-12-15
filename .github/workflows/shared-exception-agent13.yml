@@ -5,6 +5,7 @@ on:
       - ci/agent13
     paths:
       - 'problems/sikora-kuc-tournament-parity/sims/check_shared_exception_agent13.py'
+      - 'problems/sikora-kuc-tournament-parity/sims/check_rank_ready_agent13.py'
       - '.github/workflows/shared-exception-agent13.yml'
 jobs:
   verify:
@@ -13,3 +14,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 problems/sikora-kuc-tournament-parity/sims/check_shared_exception_agent13.py
+      - run: python3 problems/sikora-kuc-tournament-parity/sims/check_rank_ready_agent13.py
