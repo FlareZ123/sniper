@@ -16,3 +16,7 @@ For a one-face-embeddable connected cubic graph, ample is equivalent to the exis
 Scoped author literature search on 2026-12-15 finds the original published remark and background but no subsequent solution. The proof is complete subject to two independent nonauthor mathematical reviews, independent source match and scoped priority clearance. Not yet an internally verified original count.
 
 Related: [Problem 1.6](../nedela-almost-all-coherent-cubic/README.md) (verified separate question), [Conjecture 1.5](../nedela-coherent-cubic-3connected/README.md) (open separate question).
+
+## Sharp minimum order and local block tests (companion)
+
+[Bridge-block characterization and sharp order 14](im-results/bridge-block-sharp-order-agent81.md), blob `b2068b25d5f11382cd677df7adc804842951fa12`: the minimum order of an ample one-face cubic multigraph without a heavy Xuong tree is exactly 14. Suppression of bridge blocks identifies heavy cotrees with potential heavy pairs of unsubdivided edges in coherent partitions of the cubic cores. Every nontrivial bridgeless one-face cubic core has two edge-disjoint potential pairs, forcing at least two subdivided edges, each with a bridge-attached branch of order at least 3. A six-vertex two-digon core decorated at two edges attains 14. [Exact diagnostic](sims/oneface_minimal81.py), blob `50c97609ef5472e160b4ebb2b1bfdc5b930dcdcf`: 77 central spanning trees, 25 Xuong, 0 heavy Xuong, 16 heavy two-odd, local PASS. Analytic lower bound; no new original count. Independent review pending.
