@@ -1,0 +1,66 @@
+name: Agent 21 independent affine defense review
+
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - '.github/workflows/agent21-affine-defense-review.yml'
+      - 'problems/affine-tictactoe-binary-three/sims/check_affine_mb_agent21.cpp'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-independent-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/affine-tictactoe-binary-three/sims
+      - uses: actions/checkout@v4
+        with:
+          ref: 3e5dc93ca54e23da9a727ed3d177dea783dcc62a
+          path: candidate
+          sparse-checkout: problems/affine-tictactoe-binary-three/sims
+      - name: Regenerate the exact pinned candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/affine-review"
+          cd candidate/problems/affine-tictactoe-binary-three/sims
+          test "$(git hash-object affine_mb_dag.cpp)" = a110d4cad9743664e62a1dededf6f60f1111cba8
+          g++ -std=c++17 -O3 -Wall -Wextra -pedantic affine_mb_dag.cpp -o "$RUNNER_TEMP/affine-review/generate"
+          "$RUNNER_TEMP/affine-review/generate" "$RUNNER_TEMP/affine-review/defense.dag" | tee "$RUNNER_TEMP/affine-review/generator.log"
+          printf '%s  %s\n' 5c8d678754f435e7ab651f670e91bd2ec364aa3bc1ffba0d71317a88da22037e "$RUNNER_TEMP/affine-review/defense.dag" | sha256sum -c
+      - name: Independent exhaustive subset and bottom-up strategy verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic problems/affine-tictactoe-binary-three/sims/check_affine_mb_agent21.cpp -o "$RUNNER_TEMP/affine-review/check"
+          "$RUNNER_TEMP/affine-review/check" "$RUNNER_TEMP/affine-review/defense.dag" | tee "$RUNNER_TEMP/affine-review/independent.log"
+          grep -F '124543 proved reachable nodes, 423282 edges, 838 terminals, 33899 universal, 89806 existential' "$RUNNER_TEMP/affine-review/independent.log"
+      - name: Reject a falsely terminal root and a missing universal move
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/affine-review"
+          printf 'affine-mb-dag-v1\n0 T\n' > "$d/false-terminal.dag"
+          if "$d/check" "$d/false-terminal.dag"; then exit 1; fi
+          python3 - "$d" <<'PY'
+          import sys
+          from pathlib import Path
+          d = Path(sys.argv[1])
+          lines = (d / 'defense.dag').read_text().splitlines()
+          root = lines[1].split()
+          assert root[:2] == ['0','M'] and len(root) == 66
+          lines[1] = ' '.join(root[:-2])
+          (d / 'missing-root-move.dag').write_text('\n'.join(lines)+'\n')
+          PY
+          if "$d/check" "$d/missing-root-move.dag"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent21-affine-independent-review
+          path: |
+            ${{ runner.temp }}/affine-review/*.log
+          retention-days: 7
