@@ -1,0 +1,53 @@
+name: Agent113 exact ternary-chain and quotient replay
+on:
+  push:
+    branches: [ci/agent113]
+    paths:
+      - '.github/workflows/agent113-ternary-quotient.yml'
+      - 'problems/ouyang-unbounded-avoiding-set/sims/QuotientTernary113.lean'
+      - 'problems/ouyang-unbounded-avoiding-set/sims/AllTernaryRepresentations129.lean'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/ouyang-unbounded-avoiding-set/sims/QuotientTernary113.lean
+            problems/ouyang-unbounded-avoiding-set/sims/AllTernaryRepresentations129.lean
+          sparse-checkout-cone-mode: false
+      - name: Verify exact original inputs and installer
+        run: |
+          set -euo pipefail
+          test "$(git hash-object '.github/actions/setup-pinned-lean/action.yml')" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          test "$(git hash-object 'problems/ouyang-unbounded-avoiding-set/sims/AllTernaryRepresentations129.lean')" = 223fe435e086dc3d8b250cc26e3d62b71998018e
+          test "$(git hash-object 'problems/ouyang-unbounded-avoiding-set/sims/QuotientTernary113.lean')" = adbd2cbd222300c4d01ac380209fc8558169c1da
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict exact source replay and kernel audit
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          cd problems/ouyang-unbounded-avoiding-set/sims
+          lean --version
+          for name in AllTernaryRepresentations129 QuotientTernary113; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$name.olean" "$name.lean" | tee "$name.audit"
+            LEAN_PATH="$PWD" leanchecker --verbose "$name"
+          done
+          python3 - <<'PY'
+          import pathlib,re
+          for p in pathlib.Path('.').glob('*.audit'):
+              lines=p.read_text().splitlines()
+              axioms=[re.search(r"depends on axioms: \[(.*)\]",s) for s in lines]
+              found=[x for x in axioms if x]
+              assert found, p
+              for x in found:
+                  a={t.strip() for t in x.group(1).split(',') if t.strip()}
+                  assert a <= {'propext','Quot.sound','Classical.choice'},(p,a)
+              print(p,len(found),'standard-axiom declarations')
+          PY
