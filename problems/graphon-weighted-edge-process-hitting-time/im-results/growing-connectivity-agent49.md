@@ -86,6 +86,32 @@ $$
 \Pr(f_{n_j,K_j}>g_{n_j,K_j})\to1.
 $$
 
+
+## Quantitative discrete hitting-time separation
+
+The construction gives more than non-coincidence. Let $\alpha_0=\mu(A_0)>0.983$. At time $t_j$, the number $M_0$ of sampled core vertices is at least $\alpha_0n_j/2$ with probability $1-o(1)$. Conditional on $M_0$, the number $X_j$ of core-internal edges still missing at $t_j$ is
+$
+X_j\sim\mathrm{Bin}\left(\binom{M_0}{2},1/K_j\right).
+$
+Its mean is at least $\alpha_0^2n_j^2/(16K_j)=\alpha_0^2n_j^{3/2}/16$ for large $j$. Chernoff therefore gives
+$
+X_j\ge \alpha_0^2n_j^{3/2}/32
+$
+with probability $1-o(1)$.
+
+Let $T_j$ be the first exponential clock of an edge leaving $A_j$. On the event $N_j\le5K_j$, its total rate is at most
+$
+5K_jn_j\epsilon_j=5n_j^{-5/2}.
+$
+Consequently $\Pr(T_j>n_j^2\mid\text{types})\ge e^{-5n_j^{-1/2}}=1-o(1)$. Meanwhile, among all within-block edges there are at most $n_j^2/2$ independent rate-one clocks, so their maximum is at most $3\log n_j$ with probability at least $1-1/(2n_j)$. For large $j$, $3\log n_j<n_j^2$. Thus all $X_j$ missing core edges at time $t_j$ arrive after $t_j$ and before the first edge leaving $A_j$.
+
+For every integer $1\le K\le K_j$, the minimum-degree-$K$ hitting step is no later than $t_j$, while the graph remains disconnected until $T_j$. All $X_j$ core edges therefore occur strictly between the two hitting steps. In particular, for some absolute $c>0$,
+$
+\Pr\left(\forall,1\le K\le K_j:\ 
+f_{n_j,K}-g_{n_j,K}\ge c n_j^{3/2}\right)\longrightarrow1.
+$
+This gives a polynomially large discrete edge-step gap, simultaneously for every fixed $K$ once $j$ is large enough, not just a gap in the auxiliary continuous clock parameter.
+
 ## Formal and computational checks
 
 - `sims/growing_connectivity_agent49.py` checks the asymptotic parameter inequalities in logarithmic scale for $5\le j\le140$. This is a finite regression of the displayed bounds, not a proof of their limits.
