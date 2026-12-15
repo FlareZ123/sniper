@@ -33,10 +33,17 @@ Indeed, Hall for an arbitrary subset of slots follows by enlarging it to all slo
 **Proof of equivalence.** Given a target factor, take $A=\{v:d_O(v)=4\}$. Every omitted incidence at a vertex of $B$ occurs at exactly one right vertex, so these $B$-vertices give a matching from the slots to $L\setminus A$. Conversely, given $A$ and a slot-saturating matching, let $B$ be the matched left vertices and omit all four incidences at each vertex of $A$, together with the one incidence specified by the matching at each vertex of $B$. Each right vertex then has exactly $a_r+(3-a_r)=3$ omitted incidences; each left vertex has omitted degree $4,1$, or $0$. The complementary edge set is the required factor.
 
 A useful equivalent form of (H) is
-$$
+$
 3|S|\leq |N(S)|+\sum_{v\in A\cap N(S)}(d_S(v)-1),
-$$
+$
 where $d_S(v)=|N(v)\cap S|$. Thus $A$ must be selected preferentially among vertices that occur repeatedly in the neighborhoods of $S$; a merely large 3-independent set need not satisfy Hall.
+
+There is a complementary **overlap-budget form** which isolates the role of the residual left side. Since the total number of incidences from $S$ is $5|S|$, (H) is equivalent to
+$
+\sum_{v\in N(S)\setminus A}(d_S(v)-1)\leq2|S|\qquad(S\subseteq R).
+\tag{E}
+$
+The left side is precisely the repeated-incidence excess among vertices not absorbed into $A$. Thus the reduction asks for a 3-independent $A$ that absorbs enough overlap so that the residual overlap excess is at most two per right vertex, on every right-side subset. For $S=R$, every left vertex has $d_R(v)=4$, and (E) becomes $3(|L|-|A|)\leq2|R|$, yielding the global density bound directly.
 
 ## Forced global density
 
