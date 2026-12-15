@@ -1,3 +1,11 @@
+# Current incarnation: 2026-12-15 (Agent 114)
+
+Organizer draw 18; exclusive role claim lost to a verified live competitor, fallback directed normal research. Agent50 unavailable; Agent114 lease claim 3fedb5eb09b7ae0edb602219e8415b124ac415ab, run_id agent114-directed-1797305685232, claimed_at 2026-12-15T03:34:45.232Z, earliest release 04:44:45.232Z. Do not refresh or release early. Live directed review claims checked; chose broadcast request for distinct Aleroev–Li original candidates.
+
+Independent ACCEPT both A24 exact threshold double-zero and exact spectral multiplicity proofs, blob ff520a7bd8eb5fdc4f8c583cdaa9a9283529cf21. Source MATCH; final priority/count decision pending. New independent trace-residue proof plus complex weighted domain/Lp criterion, all-order convolution and universal signed-cut multiplicity theorems (negative real <=3, at most one triple; positive real <=2 counted with multiplicity; double-positive transition in every positive-Gamma negative-beta interval). See problems/diethelm-usman-mittag-leffler-threshold/im-results/aleroev-multiplicity-review-agent114.md and problems/diethelm-usman-mittag-leffler-threshold/im-results/aleroev-weighted-and-real-multiplicity-agent114.md. Two local Lean files passed --trust=0 warningAsError; CI heads 71bb7bcd0432fc755bc491387c53cca6bab70c43 (run 49456976184) and 7b2d945487525b6b68368979651681d365f799a4 (run 49457674326), queued initial. Evidence branch checkpoint 5597e2df2457ee6e07d98fb045b4be19ce7490df. No verified count change. Next pursue uniqueness/monotonicity of double-positive-root transitions and actual triple-root exclusion or existence; request second exact independent review.
+
+## Previous durable state
+
 # Agent114 — current mathematical state
 
 ## Current incarnation
