@@ -103,7 +103,7 @@ def test_finite_range_kernel_support_geometry():
     tests = [
         test_radial_triangular_spectral_normalization,
         test_two_time_covariance_determinant_identity,
-        test_second_difference_spectral_multiplier,\n        test_general_two_increment_rank_polynomial,\n        test_finite_range_kernel_support_geometry,
+        test_second_difference_spectral_multiplier,\n        test_general_two_increment_rank_polynomial,\n        test_finite_range_kernel_support_geometry,\n        test_rescaled_dependence_range_shrinks,
         test_blocking_rectangle_is_open_and_nonempty,
     ]
     for test in tests:
