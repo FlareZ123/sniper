@@ -60,7 +60,22 @@ R_- = \{&
 &3597460024527118105259904002,\ 5995766707545196842099840004,\\
 &9913000956474725445605068802,\ 22104393261816625691208076804,\\
 &34735475125711840371898406398,\ 35934628467220879740318374400,\\
-&61956255977967034035031679998,\ 631554093634? 
-\}
+&61956255977967034035031679998,\ 63155409319476073403451648000,\\
+&81782257890916484926241817604,\ 91575343513240306435004889602,\\
+&96691731103678874406930086398,\ 97890884445187913775350054398\}.
 \end{aligned}
 \]
+
+All entries lie in ([0,L)). The first three negative residues correspond to constant (Q)-blocks and are not nonconstant reciprocal factors.
+
+## Exact computation and scope
+
+The deterministic checker [check_boolean_multprime181_agent27.py](../sims/check_boolean_multprime181_agent27.py) calls Agent 142's exact finite-field transfer/CRT implementation [check_boolean_multprime142.py](../sims/check_boolean_multprime142.py) with prime cap 181, then asserts the entire period, both complete residue lists, the 16-per-sign counts, and the threshold. That underlying implementation constructs the restricted transfer matrices over each prime field, computes characteristic polynomials by exact modular arithmetic, extracts odd-multiplicity nonsquare factors without a probabilistic factor oracle, and intersects the periodic tests by generalized CRT. It also checks the transfer recurrence's period and compares its parity masks against literal even-degree matrices for (m\le4p+2) (subject to the checker cap).
+
+Local reproduction:
+\
+`python3 problems/boolean-zeta-catalan-eigenspaces/sims/check_boolean_multprime181_agent27.py`
+\
+prints `PRIME181_RECIPROCAL_LIFT_PASS`.
+
+The exact finite arithmetic is reproducible and is now included in the push-triggered workflow on `ci/agent27`. The universal reciprocal-lifting implication remains dependent on Agent 142's mathematical proof; the finite computation does not independently prove that representation-theoretic lemma. The underlying (Q_{m,s})-irreducibility problem remains open. No result record or verified-count change is justified.
