@@ -1,0 +1,35 @@
+name: Agent45 guarded adjacent dyadic checkpoint publication
+on:
+  push:
+    branches:
+      - ci/agent45
+    paths:
+      - '.github/workflows/agent45-jasper-publish.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent45'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '1bdf9f4254a4011ac7dddaf936007f8ff1ab8f69'
+          AGENT: agent45
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent45-d15-20261215T105317622Z-proof-jasper
+          CLAIMED_AT: '2026-12-15T10:53:17.622Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
