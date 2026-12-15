@@ -1,0 +1,28 @@
+name: Agent31 revised ST exact search
+on:
+  push:
+    branches: [ci/agent31]
+    paths:
+      - 'problems/du-zhan-revised-st-conjecture/search.cpp'
+      - '.github/workflows/agent31-revised-st.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -std=c++17 -O3 -Wall -Wextra problems/du-zhan-revised-st-conjecture/search.cpp -o /tmp/st-search
+      - run: |
+          set -e
+          for m in $(seq 3 19); do /tmp/st-search "$m"; done
+  extend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -std=c++17 -O3 problems/du-zhan-revised-st-conjecture/search.cpp -o /tmp/st-search
+      - run: /tmp/st-search 20 ${{ matrix.shard }} 8
