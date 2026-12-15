@@ -29,8 +29,12 @@ jobs:
           test "$(git hash-object problems/gaussian-graph-visibility/im-results/counterexample-agent41.md)" = e43bfac978723fcc154323839b0fce55af732a59
           test "$(git hash-object problems/gaussian-graph-visibility/sims/check_visibility41.py)" = d389ea59300bd54ea05c85946ff3c8d3fdae1aa4
           test "$(git hash-object problems/gaussian-graph-visibility/formal/Visibility98.lean)" = 635da4f34efcbd97f186d373c3c4229ad40879a0
-      - name: Replay exact rational margins
-        run: python3 -B problems/gaussian-graph-visibility/sims/check_visibility41.py
+      - name: Replay exact rational margins and optimal-support identities
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/gaussian-graph-visibility/sims/check_optimal_scale_jets98.py)" = c3761b226fa3f63ccf39cfe9194640adaa1b5991
+          python3 -B problems/gaussian-graph-visibility/sims/check_visibility41.py
+          python3 -B problems/gaussian-graph-visibility/sims/check_optimal_scale_jets98.py
       - name: Install pinned official Lean distribution
         run: |
           set -euo pipefail
