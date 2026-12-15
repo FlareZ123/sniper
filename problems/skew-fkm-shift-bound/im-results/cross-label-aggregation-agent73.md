@@ -148,13 +148,23 @@ A_B(z,0)=\frac1{m!}\prod_{j=1}^{m-1}
 }
 \tag{6}
 \]
-Thus every coefficient is nonnegative whenever \(B\ge m-1\). Formula (6) reduces to (5) as \(B\to\infty\).
+Thus every coefficient is nonnegative whenever \(B\ge m-1\). Equivalently, writing \(e_r\) for the elementary symmetric polynomial, \(A_{r,B}(0)=\frac1m e_r(1-1/B,1/2-1/B,\ldots,1/(m-1)-1/B)\). Formula (6) reduces to (5) as \(B\to\infty\).
 
 ## Reproducibility and formal evidence
 
-- [Exact standard-library checker](../sims/LabelAggregation73.py) reconstructs the local-label sum and the interval transform independently using rational arithmetic. It checks the negative local example, the six exact aggregate values, finite-\(B\) positivity, 12,024 exhaustive profile/degree cases for \(2\le m\le6\) and \(a_i\in\{0,1,2\}\), at both \(B=\infty\) and \(B=m\), plus 40 seeded profiles with \(8\le m\le12\), steps 0–4 and several finite-\(B\) regimes, plus four direct finite-\(B\) label-sum replays. A quadratic-in-\(m\) renewal recurrence is checked against direct interval enumeration on the exhaustive corpus; four additional finite-\(B\) cases replay the original label sum directly with steps up to 8; the zero-step product formula is checked through m=20 at B=infinity and B in {m−1,m,2m,17}.
-- [Lean 4.36.0-rc2 certificate](../sims/LabelAggregation73.lean) kernel-checks the weighted local obstruction, every degree of the six-row label-sum identity, the closed interval transform, and finite-\(B\) positivity at \(B=17\). This is a finite example certificate, not a formal proof of (1) for arbitrary profiles.
+- [Exact standard-library checker](../sims/LabelAggregation73.py) reconstructs the local-label sum and the interval transform independently using rational arithmetic. It checks the negative local example, the six exact aggregate values, finite-\(B\) positivity, 18,036 exhaustive profile/degree cases for \(2\le m\le6\) and \(a_i\in\{0,1,2\}\), at \(B=\infty\), \(B=m-1\), and \(B=m\), plus 40 seeded profiles with \(8\le m\le12\), steps 0–4 and several finite-\(B\) regimes, plus four direct finite-\(B\) label-sum replays. A quadratic-in-\(m\) renewal recurrence is checked against direct interval enumeration on the exhaustive corpus; four additional finite-\(B\) cases replay the original label sum directly with steps up to 8; the zero-step product formula is checked through m=20 at B=infinity and B in {m−1,m,2m,17}.
+- [Lean 4.36.0-rc2 certificate](../sims/LabelAggregation73.lean) kernel-checks the weighted local obstruction, every degree of the six-row label-sum identity, the closed interval transform, and finite-\(B\) positivity at \(B=17\). The Lean file also proves the generic independent-cut identity (sum over all subsets of products of selected weights equals the product of one-plus-weights), which formalizes the algebraic interchange used in (1). The problem-specific assembly of the interval weights and the arbitrary-profile positivity conjecture are not yet fully formalized.
 - Push-only CI is defined in [the cross-label workflow](../../../../.github/workflows/agent73-cross-label-aggregate.yml), filtered to the reusable branch ci/agent73.
+
+## Working conjecture
+
+The finite-conductor zero-step threshold suggests the sharper general target:
+\[
+\boxed{B\ge m-1\quad\Longrightarrow\quad
+A_B(z,x)\in\mathbb Q_{\ge0}[z,x]
+\text{ for every }a_1,\ldots,a_m\in\mathbb Z_{\ge0}.}
+\]
+This is a conjecture, not an established theorem. The exhaustive tests now include \(B=m-1\) and \(B=m\) for all profiles with \(2\le m\le6\) and \(a_i\in\{0,1,2\}\), alongside the limiting case. The 40 seeded larger profiles also use only \(B\ge m-1\) when finite. The zero-step theorem proves this conjecture on the entire \(a_i=0\) slice.
 
 ## Remaining proof obligation
 

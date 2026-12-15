@@ -159,8 +159,8 @@ int main(int argc, char** argv) {
       generic(generic, x + 1, 1);
     }
 
-    // Nongeneric A: for multiplicity a0, its Apéry representatives lie
-    // in (g-a0,g]. Each used nonzero residue contributes a full consecutive
+    // Nongeneric A: for multiplicity a0, each used nonzero residue has a
+    // terminal chain endpoint in (g-a0,g] and contributes a full consecutive
     // a0-chain; the forced multiples of a0 occupy floor(g/a0) slots.
     for (int a0 = g / 8 + 1; a0 <= g / 2; ++a0) {
       const int multiples = g / a0;

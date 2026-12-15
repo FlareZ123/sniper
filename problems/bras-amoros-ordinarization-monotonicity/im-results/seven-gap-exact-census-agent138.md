@@ -2,7 +2,7 @@
 
 **Classification:** reproducible finite computational result, not an all-genus proof and not a complete solution of the original conjecture.
 
-For the Bras–Amorós function n(g,r), counting numerical semigroups of genus g with exactly r positive elements at most g, this census computes n(g,7) exactly for every 1 <= g <= 60. It finds no decrease. Equality in n(g+1,7)-n(g,7) occurs for 1 <= g <= 13 and also at g=15,17,19; every comparison from g=20 through 59 is strict. The global all-parameter conjecture remains open. This finite computation is not a new original-problem solution and does not change the verified count.
+For the Bras–Amorós function n(g,r), counting numerical semigroups of genus g with exactly r positive elements at most g, this census computes n(g,7) exactly for every 1 <= g <= 60. It finds no decrease. Equality in n(g+1,7)-n(g,7) occurs exactly for g=1,...,12,14,16,18; the comparison is strict for every other g in 1,...,59. The global all-parameter conjecture remains open. The dossier's current author-level quadratic theorem gives strict monotonicity for r=7 once g>=516 (since 4 floor(g/2)>=21*7^2). Subject to its pending independent review, this leaves the fixed-r=7 intermediate window 61<=g<=515 as the concrete unresolved range. This finite computation is not a new original-problem solution and does not change the verified count.
 
 ## Exact encoding
 
@@ -22,7 +22,7 @@ Summing over S, including the empty set, counts all admissible B exactly once. S
 
 The census does not scan all binomial(g,7) subsets A. If min(A)>g/2, A is automatically closed, so all seven-subsets of the upper half are enumerated directly.
 
-For a non-generic A with multiplicity a0<=g/2, all multiples a0,2a0,...,floor(g/a0)a0 are forced. Every other residue class modulo a0 that occurs in A has a unique least representative w in (g-a0,g]; otherwise w+a0 would also be at most g, contradicting minimality. The elements of that residue class in A are exactly the consecutive chain w,w+a0,... up to g. Thus A is uniquely encoded by the endpoint z of each used nonzero residue chain, with z in (g-a0,g], and its positive chain length. The remaining cardinality is 7-floor(g/a0), and floor(g/a0)<=7, so only a0>g/8 need be considered. The program enumerates these distinct endpoints and all positive chain lengths summing to the remaining cardinality, then checks literal additive closure of A. This is a complete Apéry-chain enumeration, not a heuristic filter.
+For a non-generic A with multiplicity a0<=g/2, all multiples a0,2a0,...,floor(g/a0)a0 are forced. In each nonzero residue class modulo a0 that occurs in A, let z be its largest element. Then z lies in (g-a0,g]: if z<=g-a0, closure under addition by a0 would force z+a0<=g into A, contradicting maximality. The elements of that residue class form the consecutive chain w,w+a0,...,z, where w is its least element. The Lean residue-decomposition lemma proves that any two members in the same residue class differ by a nonnegative multiple of a0, while chain closure proves every intermediate member occurs. Thus A is uniquely encoded by the terminal endpoint z in (g-a0,g] and its positive chain length. The remaining cardinality is 7-floor(g/a0), and floor(g/a0)<=7, so only a0>g/8 need be considered. The program enumerates these distinct endpoints and all positive chain lengths summing to the remaining cardinality, then checks literal additive closure of A. This is a complete Apéry-chain enumeration, not a heuristic filter.
 
 ## Independent finite check
 

@@ -160,3 +160,37 @@ theorem zero_profile_m6_B5 :
 theorem zero_profile_m6_B17 :
     aggregateTransform (List.replicate 6 0) 17 = zeroClosedForm 6 17 := by
   native_decide
+
+
+def sumRat : List Rat → Rat
+  | [] => 0
+  | x :: xs => x + sumRat xs
+
+def sumSubsetTerms (w : Nat → Rat) : Nat → List Rat
+  | 0 => [1]
+  | n + 1 =>
+      let t := sumSubsetTerms w n
+      t ++ t.map (fun x => x * w n)
+
+def prodPrefix (w : Nat → Rat) : Nat → Rat
+  | 0 => 1
+  | n + 1 => prodPrefix w n * (1 + w n)
+
+theorem sumRat_append (xs ys : List Rat) :
+    sumRat (xs ++ ys) = sumRat xs + sumRat ys := by
+  induction xs with
+  | nil => simp [sumRat]
+  | cons x xs ih => simp [sumRat, ih, add_assoc]
+
+theorem sumRat_map_mul (xs : List Rat) (c : Rat) :
+    sumRat (xs.map (fun x => x * c)) = sumRat xs * c := by
+  induction xs with
+  | nil => simp [sumRat]
+  | cons x xs ih => simp [sumRat, ih, mul_add]
+
+theorem subset_sum_product (w : Nat → Rat) (n : Nat) :
+    sumRat (sumSubsetTerms w n) = prodPrefix w n := by
+  induction n with
+  | zero => simp [sumRat, sumSubsetTerms, prodPrefix]
+  | succ n ih =>
+      simp [sumSubsetTerms, prodPrefix, sumRat_append, sumRat_map_mul, ih, mul_add, add_comm, add_left_comm, add_assoc]
