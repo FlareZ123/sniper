@@ -1,24 +1,29 @@
-name: Agent 14 rooted cubic subdivision formula
+name: Agent 14 rooted formula and original 395a disproof
 on:
   push:
     branches: [ci/agent14]
     paths:
-      - '.github/workflows/agent14-rooted-formula.yml'
-      - '.github/actions/setup-pinned-lean/action.yml'
       - 'problems/wowii-395a-2domination-mode-matching/sims/RootedFormula14.lean'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/RootedMatching14.lean'
+      - 'problems/wowii-395a-2domination-mode-matching/sims/Witness395a14.lean'
+      - '.github/workflows/agent14-rooted-formula.yml'
+      - '.github/actions/setup-pinned-lean/**'
 permissions:
   contents: read
 jobs:
-  check:
+  kernel:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-pinned-lean
-            problems/wowii-395a-2domination-mode-matching/sims/RootedFormula14.lean
-          sparse-checkout-cone-mode: false
+            problems/wowii-395a-2domination-mode-matching/sims
       - uses: ./.github/actions/setup-pinned-lean
-      - run: lean --trust=0 -DwarningAsError=true --error=hasSorry problems/wowii-395a-2domination-mode-matching/sims/RootedFormula14.lean
+      - name: Check all three sources with kernel trust zero
+        run: |
+          cd problems/wowii-395a-2domination-mode-matching/sims
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o RootedFormula14.olean RootedFormula14.lean
+          LEAN_PATH=. lean --trust=0 --error=hasSorry -DwarningAsError=true -o RootedMatching14.olean RootedMatching14.lean
+          LEAN_PATH=. lean --trust=0 --error=hasSorry -DwarningAsError=true -o Witness395a14.olean Witness395a14.lean
