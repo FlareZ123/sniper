@@ -1,0 +1,45 @@
+name: Agent115 exact weighted Boolean prefix and isoperimetric replay
+on:
+  push:
+    branches: [ci/agent115]
+    paths:
+      - '.github/workflows/agent115-isoperimetric-prefix.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/alon-defant-multipartite-irredundance/sims/BinaryPrefix115.lean.gz'
+      - 'problems/alon-defant-multipartite-irredundance/sims/check_isoperimetric115.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/setup-pinned-lean/action.yml
+            /problems/alon-defant-multipartite-irredundance/sims/BinaryPrefix115.lean.gz
+            /problems/alon-defant-multipartite-irredundance/sims/check_isoperimetric115.py
+      - name: Verify setup and source blobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          test "$(git hash-object problems/alon-defant-multipartite-irredundance/sims/BinaryPrefix115.lean.gz)" = 44a3481b57429b2b83f845218a9e46958fe95e19
+          test "$(git hash-object problems/alon-defant-multipartite-irredundance/sims/check_isoperimetric115.py)" = cd15e3fdd4b5364857da71fa81392114ba2dae92
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: All-dimensional rational-weight kernel replay and exact graph regressions
+        shell: bash
+        working-directory: problems/alon-defant-multipartite-irredundance/sims
+        run: |
+          set -euo pipefail
+          lean --version
+          gzip -dc BinaryPrefix115.lean.gz > BinaryPrefix115.lean
+          test "$(git hash-object BinaryPrefix115.lean)" = 744c6c54c26016db001b17f32f1407cd4d8954d8
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o BinaryPrefix115.olean BinaryPrefix115.lean | tee BinaryPrefix115.log
+          test "$(grep -c 'depends on axioms:' BinaryPrefix115.log)" = 3
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' BinaryPrefix115.log)" = 3
+          LEAN_PATH="$PWD" leanchecker --verbose BinaryPrefix115
+          python3 check_isoperimetric115.py
