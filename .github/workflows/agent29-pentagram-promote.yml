@@ -1,0 +1,34 @@
+name: Agent29 guarded pentagram verified publication
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - '.github/workflows/agent29-pentagram-promote.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '341319e2c56cc0ff04bca215bb38236721586f69'
+          AGENT: 'agent29'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent29-d11-2026-12-15T030419950Z-kernel-cerulean'
+          CLAIMED_AT: '2026-12-15T03:04:19.950Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/pentagram-petal-probability/proof-agent4.md":"4582f59341d2f947a0a6ec1cf0e166d148c49c31","problems/pentagram-petal-probability/sims/cert.cpp":"57dfb8a112173b4eb486e41e7659db693fc58655"}'
+        run: python3 scripts/publish_research_checkpoint.py
