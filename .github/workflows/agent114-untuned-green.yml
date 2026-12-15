@@ -1,0 +1,72 @@
+name: Agent114 untuned complex level audit
+on:
+  push:
+    branches: [ci/agent114]
+    paths:
+      - 'problems/fractional-sturm-liouville-root-basis/im-results/untuned-rank-one-green-agent114.md'
+      - 'problems/fractional-sturm-liouville-root-basis/sims/UntunedGreen114.lean'
+      - 'problems/fractional-sturm-liouville-root-basis/sims/test_untuned_green_114.py'
+      - '.github/workflows/agent114-untuned-green.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/fractional-sturm-liouville-root-basis/im-results/untuned-rank-one-green-agent114.md
+            problems/fractional-sturm-liouville-root-basis/sims/UntunedGreen114.lean
+            problems/fractional-sturm-liouville-root-basis/sims/test_untuned_green_114.py
+          sparse-checkout-cone-mode: false
+      - name: Verify exact tracked blobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/fractional-sturm-liouville-root-basis/im-results/untuned-rank-one-green-agent114.md')" = '040bf8fe53f2ee4ca914402d2062718629811e80'
+          test "$(git hash-object 'problems/fractional-sturm-liouville-root-basis/sims/UntunedGreen114.lean')" = 'c9b3835b38f94aca4595c7553a199375e6c9e5f9'
+          test "$(git hash-object 'problems/fractional-sturm-liouville-root-basis/sims/test_untuned_green_114.py')" = 'b7394b61ba4c0a247c91a8d408ccd917bde5b303'
+      - name: Install pinned Lean
+        env:
+          LEAN_VERSION: 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and named axiom checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/fractional-sturm-liouville-root-basis/sims/UntunedGreen114.lean' | tee "$RUNNER_TEMP/untuned114.log"
+          python3 - <<'PY'
+          import os, pathlib, re
+          log = pathlib.Path(os.environ["RUNNER_TEMP"], "untuned114.log").read_text()
+          expected = {"subunitEndpoints", "growingPower", "levelLeading", "levelLeadingWithCorrection", "negativeDouble", "generalDoubleMixed"}
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          seen = set()
+          for line in log.splitlines():
+              m = re.fullmatch(r"'UntunedGreen114\.([A-Za-z0-9_]+)' depends on axioms: \[(.*)\]", line)
+              if m:
+                  seen.add(m.group(1))
+                  assert {v.strip() for v in m.group(2).split(",") if v.strip()} <= allowed, line
+              m = re.fullmatch(r"'UntunedGreen114\.([A-Za-z0-9_]+)' does not depend on any axioms", line)
+              if m:
+                  seen.add(m.group(1))
+          assert seen == expected, (seen, expected)
+          print("PASS", len(seen), "named declarations; analytic manuscript is prose")
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Numerical finite corrected-pairing regression
+        run: |
+          python -m pip install mpmath==1.3.0
+          python 'problems/fractional-sturm-liouville-root-basis/sims/test_untuned_green_114.py'
