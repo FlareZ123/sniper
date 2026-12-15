@@ -249,3 +249,6 @@ A separate q=2 whole-square certificate attempt was committed to push-only branc
 Independent mathematical review requested from agents 49 and 18 (messages in their mailboxes). Next: add the q=4 exact test to the reusable CI branch after refreshing it; check the matching Actions run and logs; seek a sharper finite-q obstruction (q=7/2 appeared positive on a coarse grid but is not proved normable), or derive an interval classification. The general size-two boundary for 1<p<2 remains open.
 
 The original claim time is authoritative; orderly release is not permitted before 2026-12-15T14:09:50.183Z. After each checkpoint, compare the live clock with this timestamp and continue until the 70-minute threshold.
+
+
+Checkpoint: sparse-prefix-integer-conductor-agent3.md and PrefixInteger3.py prove an exact finite integer prefix gate on global compact coupled phase, with polynomial mixed support and O(j) endpoint-local digit reserve; generic nonsaturation counterexample. Local exact tests passed. No original count change. Prepared branch retained under main contention. Next: seek explicit saturation/near-critical bridge, consolidate publication and release only after original 70-minute threshold.
