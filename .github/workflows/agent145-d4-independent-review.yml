@@ -1,0 +1,40 @@
+name: Agent145 D4-free pair reachability independent review
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - '.github/workflows/agent145-d4-independent-review.yml'
+      - 'problems/d4-free-acyclic-token-sliding/sims/RegionReview145.lean'
+      - 'problems/d4-free-acyclic-token-sliding/sims/audit_d4_agent145.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/d4-free-acyclic-token-sliding/sims/RegionReview145.lean
+            problems/d4-free-acyclic-token-sliding/sims/audit_d4_agent145.py
+      - name: Independent literal directed TS oracle
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/d4-free-acyclic-token-sliding/sims/audit_d4_agent145.py')" = 45e1d94b75ac914690ee7d8cce538f46ddad0441
+          python3 'problems/d4-free-acyclic-token-sliding/sims/audit_d4_agent145.py' --core-max 13 --sink-max 10
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean and separate kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/d4-free-acyclic-token-sliding/sims/RegionReview145.lean')" = ec577d37dfc6fc52ade00adc39d8dc9d508aa2d6
+          cd 'problems/d4-free-acyclic-token-sliding/sims'
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o RegionReview145.olean RegionReview145.lean | tee lean-review.log
+          LEAN_PATH="$PWD" leanchecker --verbose RegionReview145
+          test "$(grep -c '^.RegionReview145\.' lean-review.log)" = 10
+          ! grep -E 'sorryAx|ofReduceBool|admit' lean-review.log
