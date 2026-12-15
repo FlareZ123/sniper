@@ -98,6 +98,77 @@ theorem path_lists_colorable (lists : List (List α))
           injection hpc with hpc
           exact hne hpc.symm
 
+def CycleTailColoring : List (List α) → α → α → List α → Prop
+  | [], _, _, [] => True
+  | [xs], previous, first, [c] =>
+      c ∈ xs ∧ c ≠ previous ∧ c ≠ first
+  | xs :: ys :: rest, previous, first, c :: colors =>
+      c ∈ xs ∧ c ≠ previous ∧ CycleTailColoring (ys :: rest) c first colors
+  | _, _, _, _ => False
+
+theorem cycle_tail_colorable (lists : List (List α))
+    (h : ∀ xs, xs ∈ lists → xs.Nodup ∧ 3 ≤ xs.length) :
+    ∀ previous first, ∃ colors, CycleTailColoring lists previous first colors := by
+  induction lists with
+  | nil =>
+      intro previous first
+      exact ⟨[], by simp [CycleTailColoring]⟩
+  | cons xs rest ih =>
+      intro previous first
+      have hx := h xs (by simp)
+      cases rest with
+      | nil =>
+          cases xs with
+          | nil => simp at hx
+          | cons x tail =>
+              obtain ⟨c, hc, hprev, hfirst⟩ := exists_mem_ne_two_of_nodup_length_three
+                hx.1 hx.2 previous first
+              exact ⟨[c], by simp [CycleTailColoring, hc, hprev, hfirst]⟩
+      | cons y ys =>
+          obtain ⟨c, hc, hprev⟩ := exists_mem_ne_of_nodup_length_two
+            hx.1 (by omega) previous
+          have hrest : ∀ zs, zs ∈ (y :: ys) → zs.Nodup ∧ 3 ≤ zs.length := by
+            intro zs hz
+            apply h zs
+            simp [hz]
+          obtain ⟨tail, htail⟩ := ih hrest c first
+          exact ⟨c :: tail, by simp [CycleTailColoring, hc, hprev, htail]⟩
+
+def CycleColoring : List (List α) → List α → Prop
+  | xs :: ys :: rest, c0 :: c1 :: tail =>
+      c0 ∈ xs ∧ c1 ∈ ys ∧ c0 ≠ c1 ∧ CycleTailColoring rest c1 c0 tail
+  | _, _ => False
+
+theorem three_list_cycle_colorable (lists : List (List α))
+    (hlen : 3 ≤ lists.length)
+    (h : ∀ xs, xs ∈ lists → xs.Nodup ∧ 3 ≤ xs.length) :
+    ∃ colors, CycleColoring lists colors := by
+  cases lists with
+  | nil => simp at hlen
+  | cons xs rest =>
+      cases rest with
+      | nil => simp at hlen
+      | cons ys rest =>
+          cases rest with
+          | nil => simp at hlen
+          | cons zs rest =>
+              have hx := h xs (by simp)
+              have hy := h ys (by simp)
+              cases xs with
+              | nil => simp at hx
+              | cons a as =>
+                  obtain ⟨b, hb, hne⟩ := exists_mem_ne_of_nodup_length_two
+                    hy.1 (by omega) a
+                  have htail : ∀ ws, ws ∈ (zs :: rest) → ws.Nodup ∧ 3 ≤ ws.length := by
+                    intro ws hw
+                    apply h ws
+                    simp [hw]
+                  obtain ⟨tail, htailColor⟩ := cycle_tail_colorable (zs :: rest) htail b a
+                  refine ⟨a :: b :: tail, ?_⟩
+                  change a ∈ (a :: as) ∧ b ∈ ys ∧ a ≠ b ∧
+                    CycleTailColoring (zs :: rest) b a tail
+                  exact ⟨by simp, hb, hne.symm, htailColor⟩
+
 /-- A three-residue relay list always avoids any two prescribed residues. -/
 theorem triple_list_avoids_two (missing a b : Color) :
     ∃ c, c ∈ tripleList missing ∧ c ≠ a ∧ c ≠ b := by
@@ -164,6 +235,8 @@ theorem phase_parity_is_total_sign (leftBits rightBits signs : List Bool)
 #print axioms exists_mem_ne_of_nodup_length_two
 #print axioms exists_mem_ne_two_of_nodup_length_three
 #print axioms path_lists_colorable
+#print axioms cycle_tail_colorable
+#print axioms three_list_cycle_colorable
 #print axioms triple_list_avoids_two
 #print axioms pair_list_avoids_one
 #print axioms odd_relay_pairs_disjoint
