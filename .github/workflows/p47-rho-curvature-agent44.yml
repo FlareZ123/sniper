@@ -1,0 +1,56 @@
+name: P47 maximum-slack curvature regression
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/stirling-lucky-polynomials/sims/check_rho_inflection44.py'
+      - 'problems/stirling-lucky-polynomials/sims/RhoCurvatureBridge44.lean'
+      - '.github/workflows/p47-rho-curvature-agent44.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-curvature:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Exhaust exact reverse-history recurrence through order 13
+        run: python3 problems/stirling-lucky-polynomials/sims/check_rho_inflection44.py
+
+  lean-bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/stirling-lucky-polynomials/sims
+      - name: Install pinned official Lean distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check the algebraic recurrence bridge
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/stirling-lucky-polynomials/sims
+          lean --version
+          lean --trust=0 -DwarningAsError=true -o "$RUNNER_TEMP/RhoCurvatureBridge44.olean" RhoCurvatureBridge44.lean
+          LEAN_PATH="$RUNNER_TEMP" leanchecker RhoCurvatureBridge44
