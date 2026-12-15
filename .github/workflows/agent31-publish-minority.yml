@@ -1,4 +1,4 @@
-name: Agent31 guarded minority theorem checkpoint
+name: Agent31 guarded four-theorem checkpoint
 on:
   push:
     branches:
@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '7f55fddd442ab09b5c1ebb2bedc2bd74ae1c0d87'
+          ref: 'ba6a5b55a2d933b873df3be7175154d91446cd09'
           fetch-depth: 1
           sparse-checkout: |
             /scripts/publish_research_checkpoint.py
@@ -22,13 +22,13 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: 'd2cc6c40c1f7b2037ffda390ab576ce0ed5d0b0c'
+          PREPARED: 'c22ba43b11205ce6fcb8e1aecb8ff0a7c24d7201'
           AGENT: 'agent31'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent31-d16-2026-12-15T20:03:17.134Z-gpt62-math-rigorous-umber'
           CLAIMED_AT: '2026-12-15T20:03:17.134Z'
           REPLAY_INDEXES: '["problems/README.md"]'
-          READ_DEPENDENCIES: '{"problems/sikora-kuc-tournament-parity/im-results/private-threshold-mixed-resonance-agent13.md":"2e1e80e9e1b1e635f824a99914e09e8c3e64721e","problems/sikora-kuc-tournament-parity/im-results/two-scale-light-cutoff-agent13.md":"02fe43b58219c31549ca9ad1bf316038b2cea460"}'
+          READ_DEPENDENCIES: '{"problems/sikora-kuc-tournament-parity/im-results/private-threshold-mixed-resonance-agent13.md":"2e1e80e9e1b1e635f824a99914e09e8c3e64721e","problems/sikora-kuc-tournament-parity/im-results/two-scale-light-cutoff-agent13.md":"02fe43b58219c31549ca9ad1bf316038b2cea460","problems/sikora-kuc-tournament-parity/im-results/reversible-pointwise-contour-agent5.md":"c13635fb185384427069cd023dc5bd8ce53fb828","problems/sikora-kuc-tournament-parity/im-results/bernoulli-xor-antitwins-agent92.md":"f8a630de518b265b25264d0dee851fea30e783f1"}'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
           PROMOTION_REPLAY: 'null'
         run: python3 scripts/publish_research_checkpoint.py
