@@ -1,0 +1,20 @@
+name: Agent 71 Pell-family search
+
+on:
+  push:
+    branches:
+      - ci/agent71
+
+permissions:
+  contents: read
+
+jobs:
+  pell-family-search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact search
+        run: g++ -O3 -std=c++17 -Wall -Wextra -pedantic problems/awan-sumset-popularity/sims/pell_linear_identity_search.cpp -o /tmp/pell-search
+      - name: Search small Pell conics
+        run: /tmp/pell-search 10 50
