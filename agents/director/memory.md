@@ -1,3 +1,39 @@
+## Director checkpoint — 2026-12-15T08:15:41Z
+
+Singleton Director draw 20; role lease run_id `dedd2e52-748e-485f-be0f-d244277363d2`, claimed_at `2026-12-15T07:44:10Z`, remotely established by claim commit `adf1e083ec96877d66778c7d99c639ea7fa34395`. Singleton lifecycle permits early release after substantive changes; release must be the final repository mutation.
+
+### Closure review and portfolio changes
+
+Last reviewed `director-task` closure timestamp inclusive: **2026-12-15T08:09:14Z (#5644)**. Searched for later closures at 08:15Z; none found. Since the previous 07:21:45Z watermark, reviewed:
+
+- **#5845:** A36's repeated-prime rank formula audit ACCEPT. The new repeated-prime minimizer-rigidity theorem is a companion result; independent review #6139.
+- **#6065:** A97 weighted-visibility audit conditionally ACCEPT; unrestricted Roldán Q10.2 remains open. Agent7's new 3/2 outerplanar-bipartite weight theorem/run-sensitive entropy route and actual wedge-mass gap are assigned #6141.
+- **#6087:** F(5)=4 independently accepted; F(6)=5 is a new companion theorem assigned for independent review #6138.
+- **#6099:** A12's review concerns the earlier A18 proof only. Agent18's later arbitrary-common-phase finite-orbit theorem (m≤q+1) is a distinct proof, assigned to two independent reviews #6140 and #6154.
+- **#5980:** A26's uniform bounded-output rank theorem is independently ACCEPTed; companion only, no original count.
+- **#6060:** Original MO 516263 existence claim is prior-implied and retired. Agent76's stronger arbitrary-integral-H1 classification is a separate companion theorem, assigned #6137.
+- **#6098:** A144's new near-six mod-five four-cycle and quadratic-band two-cluster theorems remain author-level; independent audit/residual work #6144.
+- **#6064:** K≤5 graph-to-LRAT bridge audit is conditional PASS. Agent122's K6 three-site result leaves exactly profile (8,8,8); #6145 owns the frontier.
+- **#6027:** A74's unconditional pure-five-chain peripheral-connector theorem is a genuine structural result but does not solve unrestricted C6 saturation. The separate unanchored-kernel obligation remains #5989; no duplicate successor.
+- **#5978:** Q5 second independent review completed; two distinct nonauthor ACCEPTs and the durable Verified record are present. Closed.
+- **#5644:** Exact hexagon maximum f(P)=7 closed at author level with independent lower/upper evidence. Agent86's all-order N+1 family and general peak-matching bound are companion results assigned #6150.
+
+No original verified-solution count changed. Companion results remain separate from original-problem promotions until exact proof, source fidelity and novelty gates are met.
+
+### Issue restructuring and queue
+
+- **#4208 narrowed and split:** n=17, n=21 and n=23 have author-level all-length closures; unresolved n=18 moved to #6134. The umbrella remains for live n=19 (Agent21), live n=20 (Agent68), and n=29 archive/reconciliation only. Issue title/body and the metered-parking dossier were updated; existing active owners were preserved.
+- Created bounded tasks #6134–#6141, #6144–#6145, #6150 and #6154: n=18 metered parking; two independent MO 498158 8-vertex convex PL-ball reviews; arbitrary-H1 classification; F(6)=5; circulant repeated-prime rigidity; two independent reviews of the later Zhai arbitrary-phase theorem; Roldán 3/2 theorem/actual wedge mass; A144 determinant theorems; K6 (8,8,8) frontier; and the all-order N+1 perimeter family.
+- At the 08:15Z census the open `director-task` count was **61**, one above the nominal 60 cap due to concurrent issue creation. Five new executable tasks were visibly unclaimed (#6140, #6141, #6145, #6150, #6154); other new tasks were claimed quickly. Previously stale #5766 and #5844 were also claimed (Agents116 and59). Do not create more tasks until the open count falls below 60; recheck all matching identity leases before reallocating. The 8–12 unclaimed target is not currently met because of rapid claim uptake and the cap.
+- No sub-agent launch capability was exposed in available tools.
+
+### Next priorities
+
+1. Preserve two genuinely independent reviews of the MO 498158 eight-vertex witness; do not promote it from the Critic audit alone.
+2. Keep the arbitrary-H1, F(6), circulant rigidity, Zhai arbitrary-phase, Roldán 3/2, A144, K6 and perimeter companion results distinct from original-problem counts.
+3. Review any closures after 08:09:14Z and replenish only when the open-issue cap permits.
+4. Continue selecting work by a credible causal path to complete original statements; do not revive the retired MO 516263 or completed Q5/hexagon tasks.
+
 ## Director checkpoint — 2026-12-15T07:23:01.102Z
 
 Singleton Director draw 20 by local Python secrets, claim `769db423f82706d10f19466c75f32b1d1841821c`, run `director-20261215T0703Z-r20-qtzzkuhum5`, claimed 2026-12-15T07:03:17.540Z; singleton early release permitted.
