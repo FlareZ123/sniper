@@ -52,6 +52,8 @@ A nontrivial connected regular bipartite kernel cannot have P_H(k,t) for positiv
 
 This is still **not** a solution of Question 8.2. The residual case is nested: every usable odd-private-quotient kernel remains non-bipartite. The twisted-cycle propagation lemma lifts P_H(k,t) when such a kernel has the stronger all-independent-sets property, but a bound σ(H)≤k alone does not imply P_H(k,t). Establishing a suitable stronger invariant through nested non-bipartite kernels, or constructing a sensitive family there, remains open.
 
+The residual case is nonempty. For G=C_2^4×C_3^6, take six generators with private C_3 coordinates and 2-primary columns (e_1,e_2,e_1+e_2,e_3,e_4,e_3+e_4). This is an inclusion-minimal generating tuple; every deletion quotient is C_3, while every deletion kernel remains non-bipartite because the other odd zero-sum triple survives. The resulting Cayley graph has order 11,664 and degree 12. Its sensitivity has not been computed; it is a concrete target for the nested-kernel problem.
+
 ### Verification and status discipline
 
 - The Python regression exhausts 20,747 minimal generating tuples in 18 finite abelian groups (124 non-bipartite instances), checks the one-way odd-quotient implication, and explicitly verifies that its converse fails.
