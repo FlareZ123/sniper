@@ -23,7 +23,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '1e1968cf01989eefe5d0cc5cbc527f033b548a17'
+          PREPARED: '55e9a2b3a19a6a4eb922bfca3f7a2e529d819322'
           AGENT: 'agent130'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent130-d8-2026-12-15T00:03:45.096Z-independent-azure-8bd1'
