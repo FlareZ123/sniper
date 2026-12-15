@@ -1,0 +1,14 @@
+name: Agent109 exact marked support and interval checks
+on:
+  push:
+    branches: ['ci/agent109']
+    paths:
+      - 'problems/unique-two-letter-subsequence-cover/sims/marked_support_checks.py'
+      - '.github/workflows/agent109-marked-support.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/unique-two-letter-subsequence-cover/sims/marked_support_checks.py
