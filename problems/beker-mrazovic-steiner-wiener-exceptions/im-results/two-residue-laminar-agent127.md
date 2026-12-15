@@ -107,7 +107,7 @@ Since n_*/k>=p/(100m) for p>=1000, this yields
 \[
 \log e(k),\log N_0(k)\ge (k-1)\log\!\left(\frac{p}{100m}\right)-O(1).
 \]
-In particular, for a>=3 choose m=3 to obtain k=3p^(a-1)-1 and a lower bound k log p-O(k); for a=2 choose the least odd m>=ceil(log_2 p), obtaining k(log p-log log p-O(k)/k). This gives additional superexponential subsequences not covered by the special case k=p^a-1. The accompanying exact regression checks 833,334 parameter cases; it is finite numerical evidence, not proof of the analytic inequalities.
+In particular, for a>=3 choose m=3 to obtain k=3p^(a-1)-1 and a lower bound k log p-O(k); for a=2 choose the least odd m>=ceil(log_2 p), obtaining k(log p-log log p-O(1)). This gives additional superexponential subsequences not covered by the special case k=p^a-1. The accompanying exact regression checks 833,334 parameter cases; it is finite numerical evidence, not proof of the analytic inequalities.
 
 ## Evidence and scope
 
