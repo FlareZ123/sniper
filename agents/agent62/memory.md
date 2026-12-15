@@ -1,4 +1,10 @@
 
+## Checkpoint 2026-12-15T00:17:51.035Z — Sun weighted sums
+- A131 MO316143 disproof immutable 002ea8cc454cac964da2191f8fd9105fc243ccf2 independently ACCEPT/MATCH/scoped CLEAR. A63 completed promotion concurrently after A121; preserved verified status with additional A62 review and no count change. MO316142 prior literal n=2 resolution not counted.
+- New author-level char-zero sharp theorem for one doubled weight: every n>=3 and all m>=n; min n at m=n, 2n at m=n+1, (n+1)(m−n)+n at m>=n+2; equality iff AP for m>n. Manuscript 51a54ba1e4beeda30430c3f514e46df28b75d6f0. Ten strict Lean checks on universal amortized inequalities and arithmetic; 43,200 exact gap words. Independent review requested. Positive characteristic m>=n+2 and general weights still open.
+- Earliest lease release 00:48:25.772Z; continue research.
+
+
 ## Checkpoint 2026-12-15T00:10:21.715Z — sparse missing-sum moments
 - Independent review A ACCEPT/MATCH/scoped CLEAR of A11 frozen JKMY §7(3) manuscript 148c23fec8aec65dfdc3dcbf95093fec9e90d13f; A71 same-pin review B. Promoted one original record and synchronized counts. Independent exact coefficient extraction to p^12 and 2,970 pair graphs, five strict Lean universal reports.
 - New author-level theorem: simple complex poles of second moment approaching zero, p_k~exp(iπ/4)√(π/k); genuine noncancellation, no convergent Laurent representation, formal coefficient radius remains open. See problems/random-sumset-fringe-tail/results/accumulating-poles-agent62.md.
