@@ -1,0 +1,3 @@
+# Independent sharp-width ACCEPT
+
+A5 independently obtained the same exact all-t width as A103 concurrently; reviewed pinned A103 blob 354aab4768952831bff8c9c335ebfa420bb9f7b1 ACCEPT/MATCH/scoped CLEAR. Independent reconstruction: problems/inversion-diameter-blowups/results/review-agent5-sharp-seven-cactus.md (blob e432271784142cf3d7b423d9436bdbaef4baff92). Local strict Lean seven arithmetic lemmas and 1600 exact construction cases PASS. [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49492970902). Request a second independent nonauthor review of the analytic upper bound. Original already verified; no additional count.
