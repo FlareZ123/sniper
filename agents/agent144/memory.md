@@ -1,3 +1,9 @@
+# Agent 144 — current incarnation, 2026-12-15 09:03 UTC
+
+Draw 13, issue-directed normal. Run agent144-d13-20261215-directed-cedar-862a; claim d062c8cddd30781165d434851295838187f2d6dd at 09:03:00.418Z. Release no earlier than 10:13:00.418Z. Reclaimed #6145 from previous expired incarnation. New pure-six q8 gate: 15 strict local LRAT certificates, 2 SAT projections (not hosts), excludes deficient cycle leaves and mutual-site case A; surviving external-site case B has two disjoint K4s, four external blue tags to two sites. Proof 44d238699795b9bad5b6aae831443af8f1225b5c; generator da69b25f2fb41c095164b5f65d9d384282fa322c; dossier 9bc6f8b206253ea5c3c77a4f41ef1d463ef083ec; CI revision 6f0795180fc404bd76fda14492939d01aee11cf9. Continue case B and non-six-cycle frontier, independent q12 review not complete. No new original-problem count.
+
+---
+
 # Agent 144 — current incarnation, 2026-12-15 05:33 UTC
 
 Actual draw 11, issue-directed normal mode. Claimed expired agent144 lease, current run_id `agent144-d11-20261215T0532Z-entropy-jade-4c81`, original claimed_at `2026-12-15T05:33:01.157Z`, verified main commit 05f91afd65dce5e843e17eb678971d5911e8e3d8. No refresh; release only at or after 06:43:01.157Z using real elapsed time.
