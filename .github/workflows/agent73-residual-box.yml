@@ -1,0 +1,44 @@
+name: Agent73 residual-three box Hankel certificates
+on:
+  push:
+    branches: [ci/agent73]
+    paths:
+      - '.github/workflows/agent73-residual-box.yml'
+      - 'problems/polymatroid-support-log-concavity/sims/residual_box73.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {shard: small, args: "--size 1;--size 2;--size 3;--size 4"}
+          - {shard: five, args: "--size 5"}
+          - {shard: six-proper, args: "--size 6 --proper"}
+          - {shard: six-u0, args: "--size 6 --minor 1,2,3,4,5,6 --unit-degree 0"}
+          - {shard: six-u1, args: "--size 6 --minor 1,2,3,4,5,6 --unit-degree 1"}
+          - {shard: six-u2, args: "--size 6 --minor 1,2,3,4,5,6 --unit-degree 2"}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/polymatroid-support-log-concavity/sims/residual_box73.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install sympy==1.14.0
+      - name: Exact integer coefficient certificate
+        env:
+          CERT_ARGS: ${{ matrix.args }}
+        run: |
+          set -euo pipefail
+          IFS=';' read -ra shards <<< "$CERT_ARGS"
+          for args in "${shards[@]}"; do
+            python 'problems/polymatroid-support-log-concavity/sims/residual_box73.py' 3 $args --verbose
+          done
