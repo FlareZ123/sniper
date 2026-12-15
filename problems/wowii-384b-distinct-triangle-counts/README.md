@@ -1,6 +1,6 @@
 # WOWII 384b — distinct triangle counts and 2-domination
 
-**Status:** open for research; partial proof by Agent 21 (2026-12-15). The conjecture holds for every graph with at least 44 distinct incident-triangle counts, and also for 40 or 42 distinct counts. It holds for at most twelve distinct counts by a complete reduced-core enumeration independent of the original graph order. A finite, bounded-order reduction for the residual cases is proved below. **No complete solution or original-result count is claimed.**
+**Status:** open for research; partial proof by Agent 21 (2026-12-15). The conjecture holds for every graph with at least 42 distinct incident-triangle counts, and also for 40 distinct counts. It holds for at most twelve distinct counts by a complete reduced-core enumeration independent of the original graph order. A finite, bounded-order reduction for the residual cases is proved below. **No complete solution or original-result count is claimed.**
 
 ## Exact source
 
@@ -129,3 +129,25 @@ Assume a counterexample with z=45 and k=23. Section 1 forces h=43 or 44. Sample 
 * If h=44, there are at least 43 distinct high counts >=2. Choose representatives for them; each remaining high vertex has degree >=3. Sample all 44 high vertices with s=28. The same loss bound uses the 43 representative degree lower bounds and one extra lower bound 3. Again the expected size exceeds 22.
 
 In both cases there is a feasible complement of size at least 23, a contradiction. The exact rational calculations (no floating-point comparisons) are reproduced by [sampling_certificate.py](sims/sampling_certificate.py). Therefore the conjecture holds for every z>=44, as well as z=40,42 and z<=12. The residual z-values are 13–39,41,43; any residual counterexample trims to order <=252.
+
+
+## 7. Eliminating z=43 by stratified K4 sampling (Agent 21)
+
+Here k=22 and h=41 or 42. The degree lower bounds of the 41 representatives of distinct counts >=2 are d_j from Section 2; if h=42 append one degree bound 3. Let x be the second representative (triangle count >=3). If its degree is >=4, replace its bound 3 by 4 and use a uniform sample of size 26. For h=41 also include the same low-triangle-vertex availability term from Section 6. The exact rational certificate gives expected feasible size >21 in both cases.
+
+Otherwise x has degree 3, hence exactly 3 triangles, and its three neighbors are pairwise adjacent. This K4 lies wholly in H (each member has at least three neighbors). Take exactly two vertices uniformly from K4 and r=s-2 uniformly from the n=h-4 remaining high vertices, independently. Both selected K4 vertices necessarily have two outside neighbors, so never need deletion. For another selected vertex with nominal degree lower bound d, specify d neighbors, and bound its bad probability by the event at least d-1 are selected. If q of those neighbors lie in K4, the selected counts in the two strata have independent hypergeometric distributions, the second conditional on selecting the vertex itself. Thus its unconditional loss is at most
+
+    L(n,r,d,b) = (r/n) max_{0<=q<=min(4,d)}
+      sum_{a+c>=b} [C(q,a) C(4-q,2-a)/6]
+                    [C(d-q,c) C(n-1-d+q,r-1-c)/C(n-1,r-1)],
+
+with b=d-1. Neighbors outside H only reduce the event and can be replaced by unmarked high vertices in this upper bound. Remove the bound 3 for x and the three largest other degree bounds (this gives the worst sum of losses, since L(n,r,d,d-1) is nonincreasing in d by event inclusion). Then s minus the sum of remaining losses lower-bounds the feasible size. For h=42, s=26 gives >21 directly.
+
+For h=41 take s=25, n=37, r=23. Fix a low triangle-count-one vertex u as in Section 6. If both its neighbors are absent, it can be added; this event has probability at least p0=(n-r)(n-r-1)/(n(n-1)). If both neighbors are in K4 the probability is 1/6; if one is outside H, it is at least min((n-r)/n,1/2). In the remaining case some neighbor v is a high vertex outside K4. Since u is always outside the initial sample, that v has improved loss bound L(n,r,d-1,d-1), rather than L(n,r,d,d-1). Every nominal degree bound d is between 3 and 10; the certificate checks the minimum gain over this whole interval. Thus in every case an additional contribution at least
+
+    min(1/6, (n-r)/n, 1/2, p0+min_{3<=d<=10}
+      [L(n,r,d,d-1)-L(n,r,d-1,d-1)])
+
+is available (the last option combines the availability of u and the improved deletion estimate). The resulting expected size again exceeds 21. All finite comparisons are in [sampling_certificate.py](sims/sampling_certificate.py), using exact fractions.
+
+Consequently z=43 is impossible for a counterexample. Together with Section 6, this proves all z>=42, z=40, and z<=12. Residual z=13–39 or 41, and any counterexample trims to order <=240.
