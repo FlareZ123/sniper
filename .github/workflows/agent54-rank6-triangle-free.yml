@@ -1,0 +1,22 @@
+name: Agent54 rank-six directed-triangle-free support extension
+on:
+  push:
+    branches:
+      - ci/agent54
+    paths:
+      - 'problems/triangle-free-matrix-rank/sims/rank6_extension54.cpp'
+      - '.github/workflows/agent54-rank6-triangle-free.yml'
+permissions:
+  contents: read
+jobs:
+  exact-extension:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and execute exact support extension
+        shell: bash
+        run: |
+          set -euo pipefail
+          c++ -std=c++17 -O3 -Wall -Wextra problems/triangle-free-matrix-rank/sims/rank6_extension54.cpp -o "$RUNNER_TEMP/rank6_extension54"
+          "$RUNNER_TEMP/rank6_extension54"
