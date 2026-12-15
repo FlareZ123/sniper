@@ -207,12 +207,34 @@ def check_bipartite_kernel_sigma_one():
                 checked+=1
     return checked
 
+def check_nested_nonbipartite_example():
+    # G = C2^4 x C3^6, with a private C3 coordinate for each generator.
+    # The 2-primary columns form two disjoint odd circuits (123) and (456).
+    v=[1,2,3,4,8,12]
+    def span(xs):
+        out={0}
+        for x in xs: out |= {y^x for y in list(out)}
+        return out
+    if span(v)!={x for x in range(16)}:
+        raise AssertionError("2-primary columns do not span")
+    for i in range(6):
+        if span(v[:i]+v[i+1:])!={x for x in range(16)}:
+            raise AssertionError((i,"deletion quotient has nontrivial 2-part"))
+        triple=(3,4,5) if i<3 else (0,1,2)
+        if v[triple[0]]^v[triple[1]]^v[triple[2]]!=0:
+            raise AssertionError((i,"missing odd relation in kernel"))
+    if any(all(((mask & x).bit_count()%2)==1 for x in v) for mask in range(16)):
+        raise AssertionError("unexpected bipartition character")
+    return 2**4*3**6, 2*len(v), 3
+
 if __name__=="__main__":
     g,t,nb,ae=check_odd_quotient_lemma()
     b=check_bundle_lemma()
     c=check_bipartite_kernel_sigma_one()
+    residual=check_nested_nonbipartite_example()
     print(f"odd-quotient: groups={g} minimal_tuples={t} nonbipartite={nb} "
           f"all-even-bipartite={ae}; converse-counterexample=verified")
     print(f"twisted-cycle bundle: independent-set instances={b}")
     print(f"bipartite-kernel one-seam witnesses: instances={c}")
+    print(f"nested nonbipartite-kernel example: order={residual[0]} degree={residual[1]} deletion_quotient=C{residual[2]}; verified")
     print("PASS")
