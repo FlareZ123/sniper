@@ -1,0 +1,56 @@
+name: Agent91 native streaming LRAT and C5 pilot
+on:
+  push:
+    branches: [ci/agent91]
+    paths:
+      - '.github/workflows/agent91-stream-c5.yml'
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        idx: [1388,1409,1411,1425]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Build certified streaming checker
+        working-directory: problems/wiesner-medial-magma-matching/sims
+        run: |
+          test "$(git hash-object CheckRankStream91.lean)" = 4d660294a473cd7bd2d4e39c200fc39719a6a66c
+          lean --c=/tmp/stream.c CheckRankStream91.lean
+          leanc -O3 -o /tmp/check-stream /tmp/stream.c
+          printf 'p cnf 1 2\n1 0\n-1 0\n' >/tmp/small.cnf
+          set +e
+          cadical -q --lrat --no-binary --checkproof=2 /tmp/small.cnf /tmp/small.lrat
+          rc=$?
+          set -e
+          test "$rc" = 20
+          /tmp/check-stream /tmp/small.cnf /tmp/small.lrat
+          printf 'p cnf 1 2\n1 0\n1 0\n' >/tmp/satisfiable.cnf
+          if /tmp/check-stream /tmp/satisfiable.cnf /tmp/small.lrat; then exit 1; fi
+      - name: New C5 inactive-star direct literal pilot
+        working-directory: problems/wiesner-medial-magma-matching/sims
+        run: |
+          python census309_agent9.py >/tmp/census.txt
+          python - "${{ matrix.idx }}" <<'PY'
+          import sys
+          from rankfirst_layers_agent91 import encode
+          s=[tuple(map(int,l.split())) for l in open('/tmp/census.txt')]
+          i=int(sys.argv[1])
+          assert sum(m&1 for m in s[i])==1
+          c=encode(s[i],5,cuts=False)
+          c.write('/tmp/pilot.cnf')
+          print('PILOT',i,c.n,len(c.clauses))
+          PY
+          sha256sum /tmp/pilot.cnf
+          set +e
+          timeout 540 cadical -q --lrat --no-binary --checkproof=2 /tmp/pilot.cnf /tmp/pilot.lrat
+          rc=$?
+          set -e
+          test "$rc" = 20
+          timeout 240 /tmp/check-stream /tmp/pilot.cnf /tmp/pilot.lrat
+          sha256sum /tmp/pilot.lrat
