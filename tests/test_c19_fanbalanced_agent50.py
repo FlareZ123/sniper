@@ -120,6 +120,23 @@ class C19FanBalancedTest(unittest.TestCase):
         self.assertIn(b, self.U)
         self.assertEqual([x for x in self.U if conflict(a, x)], [b])
         self.assertEqual([x for x in self.T if conflict(a, x)], [])
+        # Exhaust every possible one-face replacement by a face of T:
+        # this is the unique bridge that makes the endpoint sets overlap.
+        bridge_candidates = []
+        for candidate in self.T:
+            blockers = [x for x in self.U if conflict(candidate, x)]
+            if len(blockers) != 1:
+                continue
+            trial = (self.U - {blockers[0]}) | {candidate}
+            trial_list = list(trial)
+            if len(trial) == 105 and all(
+                not conflict(x, y)
+                for i, x in enumerate(trial_list)
+                for y in trial_list[i + 1:]
+            ):
+                bridge_candidates.append((candidate, blockers[0]))
+        self.assertEqual(bridge_candidates, [(a, b)])
+
         U1 = (self.U - {b}) | {a}
         self.assertEqual(len(U1), 105)
         self.assertTrue(all(
