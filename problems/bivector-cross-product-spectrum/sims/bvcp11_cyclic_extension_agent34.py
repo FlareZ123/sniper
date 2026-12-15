@@ -129,7 +129,8 @@ def main():
             assert gram == (3 if i == j else 0)
 
     sigma = sigma_form()
-    assert any(sigma)
+    assert sum(value != 0 for value in sigma) == 30
+    assert set(sigma) <= {-1, 0, 1}
     matrix = alternation_matrix()
     assert len(matrix) == 330 and len(matrix[0]) == 210
     for row in matrix:
