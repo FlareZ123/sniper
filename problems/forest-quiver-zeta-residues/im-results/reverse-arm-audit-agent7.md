@@ -45,7 +45,7 @@ It is not legitimate to replace this by \(F_i=0\) termwise unless the relevant f
 
 ## Primitive-lift ring and norm formula
 
-Let \(h=\gcd(M,K)\), \(t=K/h\), and \(v=M/h\). Write \(h=h_sh_c\), with \(h_s\) supported on primes dividing \(t\), \(\gcd(h_c,t)=\gcd(h_s,h_c)=1\). Let \(N\) be \(\Phi_t(2)\) after removing every prime-power factor supported on primes dividing \(K\). A primitive-prime divisor of \(2^t-1\) survives, and every prime \(\ell\mid N\) has \(\operatorname{ord}_\ell(2)=t\). Set
+Since \(h\mid1089\) and \(K\in[3631,4114]\), the only divisor of \(1089\) above \(363\), namely \(1089\), cannot divide \(K\); hence \(h\le363\) and \(t=K/h\ge11\). Let \(h=\gcd(M,K)\), \(t=K/h\), and \(v=M/h\). Write \(h=h_sh_c\), with \(h_s\) supported on primes dividing \(t\), \(\gcd(h_c,t)=\gcd(h_s,h_c)=1\). Let \(N\) be \(\Phi_t(2)\) after removing every prime-power factor supported on primes dividing \(K\). A primitive-prime divisor of \(2^t-1\) survives, and every prime \(\ell\mid N\) has \(\operatorname{ord}_\ell(2)=t\) and \(\ell\equiv1\pmod t\), so \(\ell\ge13\) and every orbit size dividing \(5!=120\) is a unit modulo \(N\). Set
 \[
 a=2^{v^{-1}\bmod t},\qquad
 c=a^{h_c^{-1}\bmod t},\qquad
