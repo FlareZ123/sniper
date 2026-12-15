@@ -15,3 +15,7 @@ Mike Evans, [MathOverflow 519726](https://mathoverflow.net/questions/519726/extr
 ## Complete projective exceptional set (companion)
 
 [Exact all-viewpoint rank stratification](im-results/projective-viewpoint-stratification-agent35.md): the regular icosahedral graph has projected skew-stress dimension 3 everywhere in real projective 3-space except its twelve vertex viewpoints (dimension 5) and fifteen infinity directions normal to pairs of antipodal axes (dimension 4). Explicit additional stresses prove equality, including at the degenerate projections. This does not change the interior-star theorem or verified count. Independent review and literature priority pending.
+
+## All-degree extension (companion)
+
+[Exact centre-independent Hilbert function on the cap family](im-results/all-degree-cap-family-agent35.md): for n=9k+3, every interior centre and integer d>=2, dim S^1_d=(27k+3) C(d+1,3)−(9k+1) C(d+3,3)+(27k+9)d+12k−1. The proof adds a geometric halfspace invariant, extends the source cubic determinant reduction to exterior viewpoints, proves cubic surjectivity at a degenerate interface by 27+3+2 independent constraints, glues cofactor images, and propagates to all higher degrees. Single-icosahedron formula/fixed determinant credited to Evans. New arbitrary-k theorem awaits independent review and specific priority check.
