@@ -72,6 +72,17 @@ Combining this known divisibility by four with the new adjacent mod-eight recurr
 ]
 Thus, for each sufficiently large fixed (a), Q1 forces (F_c(a)) to be eventually constant modulo eight in (c), with the only possible residues (0) and (4). This is the genuinely new mod-eight refinement. It remains a necessary condition, not a disproof.
 
+There is a useful direct interpretation. Put
+[
+S_c(a)=sum_{j=0}^3G(3^{a+2j+1}5^c).
+]
+Since (E(t)=I(t)/t-2G(t)) and (I(t)/tequiv0pmod8), we have (F_c(a)equiv-2S_c(a)pmod8). A136 already proves (S_c(a)) is even on the eventual grid. Therefore (F_c(a)in{0,4}pmod8), and the new constancy of (F_c(a)pmod8) is equivalent to
+[
+oxed{S_{c+1}(a)equiv S_{c+2}(a)pmod4.}
+]
+This is the genuinely new strengthening: A136 gives evenness of (S_c(a)), while the all-field mod-eight lift forces its residue modulo four to stabilize in the fifth-power direction.
+
+
 ## 4. Which class groups can affect the recurrence?
 
 Write (K_m=2^{s_m}u_m), with (u_m) odd. A summand of (E(t)) is (2^{omega(m)-1}(2^{s_m}u_m-1)). Its residues are:
