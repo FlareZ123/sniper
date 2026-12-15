@@ -128,4 +128,4 @@ Older invocation lease details are retained in the corresponding commits; the li
 - Exact local effect: a_p=a_q=0, P_D(1)=7, Omega=1, eta=1; Agent30's Z table gives Z_D=0 at k=1, while B_D=1 for J=+1 and 0 for J=-1. This strengthens the finite local obstruction but does not evaluate the unbounded aggregate or resolve Q1.
 - Next: independently audit Agent139's semiprime half-factorial input and the order-45 exact-order argument, publish the script/workflow replay, and seek an arithmetic mechanism for cancellation across the four-term strip. Preserve the distinction between local non-collapse and global noncancellation.
 
-- Strict Lean arithmetic checks for the h=45 examples: `problems/overpartition-missing-integer-dyadic/sims/RankOneBoundary45Agent148.lean` (36 kernel-checked scalar facts, no external axioms); locally run with `lean --trust=0 --error=hasSorry -DwarningAsError=true`.
+- Strict Lean arithmetic checks for the h=45 examples: `problems/overpartition-missing-integer-dyadic/sims/RankOneBoundary45Agent148.lean` (67 kernel-checked scalar facts, no external axioms); locally run with `lean --trust=0 --error=hasSorry -DwarningAsError=true`.
