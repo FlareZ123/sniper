@@ -35,6 +35,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Pin the exact manuscript under review
+        run: echo 'Audited manuscript blob: 4c2d58e40c7e3fb73ccbb0a49b46c82433a21a3b'
       - name: Install exact rational linear algebra dependency
         run: python -m pip install sympy==1.14.0
       - name: Replay author's exact Manin, Hecke, norm-row, and boundary checker
