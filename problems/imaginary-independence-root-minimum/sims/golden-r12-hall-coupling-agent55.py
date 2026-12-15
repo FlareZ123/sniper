@@ -83,7 +83,13 @@ def diagnose_b11_transformed_profile():
     # The independent-mark rows=(0,3) residual has three alternative
     # maximum cliques B union {c_all,Z_i}. Swapping to one such clique gives
     # a necessary q=8, B'=11, C'=1, independent-row-zero model.
+    b11_shapes = a116.outer(1, 3, 0, 4, 0)
+    if b11_shapes[0][0] != (0,):
+        raise AssertionError(f"unexpected B'=11 zero-row shape: {b11_shapes[0][0]}")
     data = a116.model(8, 11, 0, 4, 0, [0], 0)
+    _labels, _E, _eb, _U, _ub, _en, _un, states, xc, *_rest = data
+    if states[xc[8][0]][:4] != (0, 0, 0, 0):
+        raise AssertionError(f"unexpected B'=11 whole-Q state: {states[xc[8][0]]}")
     certificate = g.generate(data)
     if certificate is None:
         raise AssertionError("B11 transformed support model is feasible; no second exclusion")
@@ -112,6 +118,9 @@ def diagnose_switched_one_edge_profile():
     if not candidates:
         raise AssertionError("could not locate the switched independent-mark outer shape")
     data = a116.model(8, 10, 0, 4, 0, [candidates[0]], 0)
+    _labels, _E, _eb, _U, _ub, _en, _un, states, xc, *_rest = data
+    if states[xc[8][0]][:4] != (0, 0, 0, 0):
+        raise AssertionError(f"unexpected switched whole-Q state: {states[xc[8][0]]}")
     certificate = g.generate(data)
     if certificate is None:
         raise AssertionError("switched one-edge (0,2), state-0 support model is feasible")
