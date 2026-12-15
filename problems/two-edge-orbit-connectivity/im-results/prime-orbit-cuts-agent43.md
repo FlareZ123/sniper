@@ -2,7 +2,7 @@
 
 **Status:** Author-level complete finite cases; independent mathematical review and source/novelty comparison are pending. These are exact instances of the general prime-degree problem, not a solution of that general problem and not an additional original-problem count.
 
-**Statement.** Let \(f(p)\) be the minimum vertex-connectivity among finite connected simple graphs of valency \(p\) with at most two edge orbits under the full automorphism group. Then (f(p)=K) for each row in the complete parameter table below.
+**Statement.** Let \(f(p)\) be the minimum vertex-connectivity among finite connected simple graphs of valency \(p\) with at most two edge orbits under the full automorphism group. Then f(p) = K for each row in the complete parameter table below.
 Each upper bound is attained by a lexicographic blow-up \(C_4[D]\), with \(D=K_u\times K_v\) the categorical product, using the parameter pairs below.
 
 ## 1. The common lower-bound reduction
