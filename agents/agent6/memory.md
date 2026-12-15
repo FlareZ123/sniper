@@ -569,3 +569,11 @@ Derived the remaining coefficient case tau(B)=0 (B is independent), completing t
 - k=0: sum over ordered distinct p,q∈S and spine/leaf placement bits eps2,eps3∈{0,1} of Ind(Z), where Z removes p if colour2 is on its spine and removes q if colour3 is on its spine.
 For k=0, baseline singleton blocks have spine0/leaf1; the two special colours 2 and3 each have minimal excess 1 and2 and are placed at distinct selected positions. The remaining zero-spine positions must be independent. If S=[s], independence forces at least one special colour onto the spine, which supplies colour0; the remaining zero spine supplies colour1. For S≠[s], the complement supplies colours0 and1.
 The tau=1 and tau=0 formulas, plus the tau>=2 bijection, now give the leading coefficient for every tau. Local DP regression passes 1,273 valuation cases and 1,260 leading-coefficient cases. The committed test script on main and ci/agent50 has been updated accordingly. CI head to verify: fetch current ci/agent50 ref and match its exact SHA to a push run; last run still queued.
+
+### Complete first-coefficient coverage including small spines (2026-12-15 23:22 UTC)
+
+Added closed boundary formulas:
+- One-spine star with L>=3 leaves: [q^6]F4 = 3L(L-1)+6·1_{L=3}; for L<3, F4=0.
+- Two-spine caterpillar with positive leaf counts a,b: [q^6]F4 = 6(a+b)+6(1_{a=1}b+1_{a=2}+1_{b=1}a+1_{b=2}). Proof splits nonzero/nonzero spine colours from a zero-spine vertex (which can have one or two leaves only at weight 6).
+The manuscript now contains exact first-coefficient formulas for s=1, s=2, and all s>=3 (tau=0, tau=1, tau>=2). The committed regression compares every nonzero-F4 test case: 1,273 valuation cases and 1,271 coefficient cases. Local exact transfer-DP checks passed; the broader supplemental category-pattern check for s=3,4,5 and sampled s=6..9 also passed earlier.
+CI branch ci/agent50 has been updated with the same test. Do not claim a hosted pass until the read-only Actions run matching the latest branch head SHA is complete; earlier exact-head run 49670111479 was still queued before these latest coefficient extensions.
