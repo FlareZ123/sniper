@@ -1,0 +1,24 @@
+name: Agent 50 Gaussian lattice adaptive contraction checks
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/gaussian-lattice-bernstein/sims/adaptive_contraction_moments_agent50.py'
+      - 'problems/gaussian-lattice-bernstein/sims/AdaptiveContractionAgent50.lean'
+      - '.github/workflows/agent50-gaussian-lattice-adaptive.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-moment-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run exact integer moment regression
+        run: python3 -u problems/gaussian-lattice-bernstein/sims/adaptive_contraction_moments_agent50.py
