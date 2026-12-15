@@ -7,6 +7,7 @@ variable elimination preserves the global minimum exactly.
 from fractions import Fraction
 from itertools import combinations
 from math import gcd, lcm, prod
+import random
 import numpy as np
 
 
@@ -169,6 +170,12 @@ def exact_minimum(a, d, k):
             for i, qi in enumerate(q)) % period
     assert delta_profile(base, by_den, h) == minimum
     assert cardinal(a, d, k, h+1) - cardinal(a, d, k, h) == minimum
+    rng = random.Random(52)
+    checks = [0, 1, period-1, h] + [rng.randrange(period) for _ in range(64)]
+    for test_h in checks:
+        exact_delta = cardinal(a, d, k, test_h+1) - cardinal(a, d, k, test_h)
+        assert delta_profile(base, by_den, test_h) == exact_delta
+        assert delta_profile(base, by_den, test_h+period) == exact_delta
     return minimum, h, period, q, trace, base, constant, table_entries, max_table_entries
 
 
