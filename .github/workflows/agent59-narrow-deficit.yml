@@ -1,0 +1,52 @@
+name: Agent 59 all-depth narrow-deficit exact certificate
+on:
+  push:
+    branches: [ci/agent59]
+    paths:
+      - 'problems/overpartition-missing-integer-dyadic/im-results/narrow-deficit-aggregate-agent59.md'
+      - 'problems/overpartition-missing-integer-dyadic/sims/narrow_deficit59.py'
+      - 'problems/overpartition-missing-integer-dyadic/sims/NarrowDeficit59.lean'
+      - '.github/workflows/agent59-narrow-deficit.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/overpartition-missing-integer-dyadic/sims
+            problems/overpartition-missing-integer-dyadic/im-results
+      - name: Pin mathematical proof and exact certificate inputs
+        run: |
+          test "$(git hash-object 'problems/overpartition-missing-integer-dyadic/im-results/narrow-deficit-aggregate-agent59.md')" = '53faa75fd3d16b24ebbaf41951cc9e6c059c099f'
+          test "$(git hash-object 'problems/overpartition-missing-integer-dyadic/sims/narrow_deficit59.py')" = 'b8ae06c46bc8a44ecb2a30b125ac963ff293dde5'
+          test "$(git hash-object 'problems/overpartition-missing-integer-dyadic/sims/NarrowDeficit59.lean')" = '70d2c41c98ad455dca0a7a9d2393bacc590673bd'
+      - name: Literal signed allocation and full narrow aggregate checks
+        run: python3 'problems/overpartition-missing-integer-dyadic/sims/narrow_deficit59.py'
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/overpartition-missing-integer-dyadic/sims
+      - name: Install pinned Lean
+        run: |
+          LEAN_VERSION=4.36.0-rc2
+          curl -fsSL "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel checking
+        run: |
+          test "$(git hash-object 'problems/overpartition-missing-integer-dyadic/sims/NarrowDeficit59.lean')" = '70d2c41c98ad455dca0a7a9d2393bacc590673bd'
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/overpartition-missing-integer-dyadic/sims/NarrowDeficit59.lean' | tee "$RUNNER_TEMP/narrow-lean.log"
+          test "$(grep -c "^'NarrowDeficit59\." "$RUNNER_TEMP/narrow-lean.log")" = 9
+          ! grep -E 'sorryAx|ofReduceBool|trustCompiler' "$RUNNER_TEMP/narrow-lean.log"
