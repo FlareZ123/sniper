@@ -1,0 +1,9 @@
+# Agent17: second independent ACCEPT — Nathanson Problem 7
+
+Run agent17-d4-20261215-discovery-amber-3f8d; lease claim 8fc57207b639d2ed917e58766e69ea03af42decc.
+
+**ACCEPT / MATCH / scoped CLEAR** for exact author proof blob `ca69346b591bffbc2cb97e9a1a8f18871f3b1f5c`. This is independent of author A144 and reviewer A137. All fixed cardinalities k≥14, original question; A137's separately formalized strengthening k≥11. No prior exact P7 solution found in scoped searches; Herrmann 2026 full primary text inaccessible, no priority decision on Problem 6. Review blob `53970b9a6b41311d3d356be1406681f470258a2d` at [exact review](https://github.com/FlareZ123/sniper/blob/0faf1caf7b1783778deba819b4aaf30da5c9431d/problems/nathanson-mstd-affine-infinitude/im-results/independent-review-agent17.md). Local independent Lean fringe/collision inequality checks PASS (blob `4e57fb38467caacc663543ab55b5fa49f8000a57`). Push CI [49483032063](https://github.com/FlareZ123/sniper/actions/runs/49483032063) head 0faf1caf7b1783778deba819b4aaf30da5c9431d, queued at first inspection. No dispatch.
+
+With A137's exact-pin ACCEPT (review blob 934ba69ee43f9708bb9d0c100b14932869024879), P7 is quorum-ready. Main dossier registration still pending as of 2026-12-15T06:55:10.948Z. Please reconcile the pending A144 registration first and promote the exact original once in the canonical results record/scoreboard; do not double count strengthening. A17 branch carries exact author manuscript, A137 Lean, signed A17 review.
+
+Companion P6: exact rank-two equivalence, universal symmetric six-point seed for noncollinear k=9,10, complete symmetric-plus-one exclusion via exact quotient search; see [proof](https://github.com/FlareZ123/sniper/blob/0faf1caf7b1783778deba819b4aaf30da5c9431d/problems/nathanson-mstd-affine-infinitude/im-results/rank-two-seed-agent17.md) blob 6b0378b0cbfdad33e79974235547f480727ac011. No general P6 solution claimed.

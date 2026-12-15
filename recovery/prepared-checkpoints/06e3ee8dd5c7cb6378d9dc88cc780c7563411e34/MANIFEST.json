@@ -1,0 +1,51 @@
+{
+  "schema": "prepared-checkpoint-evidence-v1",
+  "prepared": "06e3ee8dd5c7cb6378d9dc88cc780c7563411e34",
+  "parent": "5122515fc370835d552e9d202558791d60863c18",
+  "observedLive": "12daced7b9c5bf8d7f323c88a67669b5c20c1650",
+  "entries": [
+    {
+      "source": "problems/integer-lattice-sum-polynomial/im-results/projective-signed-removal-agent115.md",
+      "parent": null,
+      "prepared": {
+        "sha": "86a02e369ea86570041828efb5713bcfb508ded5",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 11652
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/06e3ee8dd5c7cb6378d9dc88cc780c7563411e34/problems/integer-lattice-sum-polynomial/im-results/projective-signed-removal-agent115.md"
+    },
+    {
+      "source": "problems/integer-lattice-sum-polynomial/sims/ProjectiveSignedRemoval115.lean",
+      "parent": null,
+      "prepared": {
+        "sha": "3ba062b59274945c9cb76edd9148fa50e6318620",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 4706
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/06e3ee8dd5c7cb6378d9dc88cc780c7563411e34/problems/integer-lattice-sum-polynomial/sims/ProjectiveSignedRemoval115.lean"
+    },
+    {
+      "source": "problems/integer-lattice-sum-polynomial/sims/projective_signed_removal115.py",
+      "parent": null,
+      "prepared": {
+        "sha": "05b3063b1b33005bac04b5329ec450bc6a227a47",
+        "type": "blob",
+        "mode": "100644",
+        "bytes": 5632
+      },
+      "live": null,
+      "liveBlocked": null,
+      "relation": "live-absent",
+      "destination": "recovery/prepared-checkpoints/06e3ee8dd5c7cb6378d9dc88cc780c7563411e34/problems/integer-lattice-sum-polynomial/sims/projective_signed_removal115.py"
+    }
+  ],
+  "note": "Exact selected author evidence only; not a published checkpoint, proof review, or change of status. Archived files are inert, with original modes recorded. Reconcile against current dependencies before any canonical integration."
+}
