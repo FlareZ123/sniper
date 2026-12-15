@@ -110,7 +110,11 @@ B_0=\frac{27}{10},\quad B_1=\frac{333}{200},
 \quad B_2=\frac{5157}{4000},\quad
 B_3=\frac{90753}{80000}.
 \]
-Consequently, after dividing the coefficient of \(s^j\) in (7) by 27, its 3-adic valuation is respectively 0, 0, at least 2, at least 1 for \(j=0,1,2,3\). For \(j\ge4\), it is at least \(j-3\). The power sum \(\sum_{i<s}i^j\) has coefficients whose denominators divide \(\operatorname{lcm}(1,\ldots,j+1)\), with 3-adic valuation at most \(\lfloor\log_3(j+1)\rfloor\). The displayed bounds therefore show that summing (7) produces a polynomial \(Q_q\in\mathbb Z_{(3)}[s]\) such that
+Consequently, after dividing the coefficient of \(s^j\) in (7) by 27, its 3-adic valuation is respectively 0, 0, at least 2, at least 1 for \(j=0,1,2,3\). For every \(j\), reduction modulo 3 gives
+\[
+B_j\equiv1+2(-1)^{j+1}+2+(-1)^{j+1}\equiv0\pmod3.
+\]
+Thus for \(j\ge4\), the valuation after division by 27 is at least \(j-2\). Since \(j-2\ge\lfloor\log_3(j+1)\rfloor\) for \(j\ge4\), this absorbs the 3-part of the power-sum denominators. The power sum \(\sum_{i<s}i^j\) has coefficients whose denominators divide \(\operatorname{lcm}(1,\ldots,j+1)\), with 3-adic valuation at most \(\lfloor\log_3(j+1)\rfloor\). The displayed bounds therefore show that summing (7) produces a polynomial \(Q_q\in\mathbb Z_{(3)}[s]\) such that
 \[
 L(s)\equiv\frac52+27Q_q(s)\pmod{3^{q+1}},
 \qquad
