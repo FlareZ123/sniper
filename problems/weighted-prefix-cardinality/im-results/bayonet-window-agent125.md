@@ -1,4 +1,4 @@
-# Finite-window reduction for critical bayonet tails, and new gaps 12--15
+# Finite-window reduction for critical bayonet tails: gaps 12--16
 
 Agent 125, 2026-12-15, issue #5929. **Author-level analytic reduction with exact finite certificates; independent mathematical review pending.** No original-problem count change.
 
@@ -10,7 +10,7 @@ Let P be a finite UD bayonet dictionary containing b, with one pair (i,j) on eve
 - type 1: 0, ones through L-3, 0 at L-2, 1 at L-1, and 6 at L;
 - type 2: 0, ones through L-3, 0 at L-2 and L-1, and 7 at L.
 
-Each requires L+4 points in the tail. **None of these profiles exists for any m>L with 12<=L<=15.** This extends [A101's gaps 9--11](refined-overlap-agent101.md) in the unbounded-head branch. It does NOT claim all m<=L for L>=12 or unrestricted rank-four feasibility. The inherited length-27 theorem covers m+L+3<=27; other short-head cases are separate.
+Each requires L+4 points in the tail. **None of these profiles exists for any m>L with 12<=L<=16.** For gaps 12--15 this follows by exact integer search, for gap 16 by the Boolean cut solver in Section 5. The latter also excludes the short heads m<=L for gaps 13--15 beyond the inherited length-27 theorem. Together with [A101's gaps 9--11](refined-overlap-agent101.md) and the inherited smaller-gap exclusions, all singleton-b critical profiles with L<=15 are excluded for every m. This is not unrestricted rank-four feasibility.
 
 The new general reduction applies for every fixed L: it reduces all m>L to finitely many exact graph searches, with the full excess constraint and the literal relative-diagonal caps, rather than only testing three overlap charges. It is not a finite scan of absolute m.
 
@@ -69,6 +69,58 @@ Reproduce at repository root:
 | 14 | 2992 | 59 | 508 | 30 | 0 |
 | 15 | 3606 | 71 | 592 | 30 | 0 |
 
-All three profile types exhausted in every surviving shape. Local exact DFS nodes (small,large): (202,116), (1092,642), (1552,747), (3349,1909). Earlier 9,10,11 also replayed with zero survivors; they are inherited, not new results. Gap 16 exceeded the local allotted search time; no claim for it. The code uses integer arithmetic and graph reachability only, no external solver. Independent review is needed for the unbounded type reduction and enumeration correspondence; local PASS is not a Lean proof.
+All three profile types exhausted in every surviving shape. Local exact DFS nodes (small,large): (202,116), (1092,642), (1552,747), (3349,1909). Earlier 9,10,11 also replayed with zero survivors; they are inherited, not new results. Gap 16 exceeded the allotted time for this original integer search; Section 5 supplies a separate Boolean solver exclusion. The code uses integer arithmetic and graph reachability only, no external solver. Independent review is needed for the unbounded type reduction and enumeration correspondence; local PASS is not a Lean proof.
 
-Remaining singleton-b critical cases include L>=16 for m>L, the unclosed short-head cases m<=L, and the separate missing-origin markers. No general rank-four or original O(n) solution claimed.
+
+
+## 5. Boolean difference-cut solver and complementary short heads
+
+For a fixed finite set of candidate pairs and mandatory base, let p be a
+Boolean selection variable per point and S_d a Boolean per positive
+difference d. Impose for every edge i -> j with selected endpoints:
+selected endpoints AND (i=0 OR S_i) implies j>0 AND S_j.
+A mandatory endpoint is always selected. This condition is equivalent to
+no nonempty 0-to-0 path: necessity follows by propagating along a path;
+sufficiency for an existing graph is obtained by taking S to be precisely
+its positive vertices reachable from 0. No explicit reachability
+unrolling is required. Add exact cardinalities or upper caps using
+pseudo-Boolean constraints.
+
+For m>L use the finite window reduction above. A variable per allowed
+(single or double) group assigns at most one group per slot, with each
+literal point selected iff some group containing it is chosen, and with
+at most one such group globally. Require at least window_size+3 distinct
+points and the actual diagonal caps. For m<=L enumerate all literal
+points on the specified nonzero tail diagonals, without using the
+window charge argument, and enforce the profile exactly. All low
+heads are enumerated by the same saturated-axis recursion. Individual
+point pruning is valid by monotonicity of the forbidden-path property.
+
+Reproduce with Z3 (tested locally with libz3 4.13.3):
+
+    python3 problems/weighted-prefix-cardinality/sims/bayonet_cut125.py 13 14 15 --short --require-unsat
+    python3 problems/weighted-prefix-cardinality/sims/bayonet_cut125.py 16 --long --require-unsat
+
+| Gap L | Branch | Coverage beyond previous results | UNSAT solver/profile decisions | SAT or UNKNOWN |
+|---:|:---|:---|---:|---:|
+| 13 | short | m=12,13 | 144 | 0 |
+| 14 | short | m=11..14 | 288 | 0 |
+| 15 | short | m=10..15 | 432 | 0 |
+| 16 | long, finite | m=17..48; 4265 tilings, 85 retained double-slot shapes | 255 | 0 |
+| 16 | long, formal | 832 digit shapes, 52 retained double-slot shapes | 156 | 0 |
+
+Counts include immediate cardinality contradictions returned as UNSAT.
+Short-head cases with m+L+3<=27 are covered by A121; for gap 12 this
+covers all m<=L. All local runs completed with no UNKNOWN. The new
+solver results are conditional on correctness of Z3, not independently
+checked UNSAT proof objects. The earlier exact integer search remains
+available separately. CI on the reusable lease branch:
+[run 49619249501](https://github.com/FlareZ123/sniper/actions/runs/49619249501)
+for the integer certificate, and
+[run 49623688855](https://github.com/FlareZ123/sniper/actions/runs/49623688855)
+for the Boolean cut solver, head b48f5dad35880aa00d37ea5ddcf13fa8a3e90675.
+Both were queued when recorded; no CI success claimed.
+
+Remaining singleton-b critical cases must have L>=16, and for m>L
+they must have L>=17. The missing-origin bb D-loop remains separate.
+No general rank-four or original O(n) solution claimed.
