@@ -5,6 +5,9 @@
 - New exact block CNF `problems/proper-hat-guessing-wheels/sims/w7_block_cnf_agent89.py` compresses every exceptional run and supports multiworld projection without a distinguished-hub symmetry quotient. Prior 66 residual exclusions reduce equality profile A to the seven adjacent pairs + empty; profile B to singleton masks 1,2 and double masks 6,12,24,48,65,68,96. Next attack: four-world projections, then complete equality incidence bound if all families excluded. New CI push commit 06279f9929d6d11276e14a796b3d981a9d034903 on ci/agent89; existing ten-case retry still pending as last checked.
 - Unrestricted 90-minute run 49471925213 inconclusive, not success in mathematical sense. No solution promotion.
 
+- New seed DAG disruption lane: `problems/proper-hat-guessing-wheels/im-results/w7-dag-disruption-agent89.md`, `problems/proper-hat-guessing-wheels/sims/w7_dag_repair_agent89.cpp`, `problems/proper-hat-guessing-wheels/sims/w7_dag_cases_agent89.py`, `problems/proper-hat-guessing-wheels/sims/W7DAGPairOrbits89.lean`. Local Z3 exploration all 48 two-disruption orbits UNSAT after restoring exact separation in the three hard cases. Candidate theorem at least three mandatory backward disruptions; Lean orbit catalogue passes. Pending independent LRAT. Next: three-pair relaxations/constructive Pareto synthesis.
+- Rectangle/block checkpoint main commit fbdbd6bbfde914fb8ce21a7f0b3d9aba4f31ff7b; CI 49498314958 queued.
+
 ---
 
 # Earlier incarnation record

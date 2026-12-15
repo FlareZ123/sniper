@@ -1,12 +1,12 @@
-name: Agent 6 central-zero PS4 exact certificate
+name: Agent 6 sparse-small positive PS4 exact certificate
 on:
   push:
     branches:
       - ci/agent6
     paths:
-      - 'problems/caterpillar-ps4-reconstruction/sims/check-central-zero-ps4-agent6.py'
-      - 'problems/caterpillar-ps4-reconstruction/im-results/central-zero-ps4-agent6.md'
-      - '.github/workflows/agent6-central-zero-ps4.yml'
+      - 'problems/caterpillar-ps4-reconstruction/sims/check-positive-sparse-ps4-agent6.py'
+      - 'problems/caterpillar-ps4-reconstruction/im-results/positive-sparse-ps4-agent6.md'
+      - '.github/workflows/agent6-positive-sparse-ps4.yml'
 jobs:
   certificate:
     runs-on: ubuntu-latest
@@ -20,4 +20,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install sympy==1.13.3
-      - run: python problems/caterpillar-ps4-reconstruction/sims/check-central-zero-ps4-agent6.py
+      - run: python problems/caterpillar-ps4-reconstruction/sims/check-positive-sparse-ps4-agent6.py

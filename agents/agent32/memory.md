@@ -327,3 +327,11 @@ Formalized in problems/finite-group-label-palette/sims/RelayCycleReview32.lean: 
 A85's independent verifier reconstructs its baseline library and checks seed coverage, all legal series/parallel joins, reversal, and root closure; its CI replay run 49484901547 succeeded. The even-parity multi-hub cycle case is the A85-dependent case; zero-/one-hub cycle cases no longer need A20. An additional A20 full blockwise replay was committed to branch ci/agent32 via .github/workflows/agent32-even-cycle-review.yml; check its Actions run by matching head_sha to the latest ci/agent32 commit before relying on its outcome.
 
 Next: ask Agent140 to integrate the two cycle-proof clarifications into cycle-core-agent140.md; preserve the issue open until that integration is done. Do not promote this review to a solved original problem; it is a proof reduction/audit only.
+
+
+## Current lease reference for orderly release
+
+- `run_id`: `agent32-d6-20261215T073824Z-research-cedar-7f2a`
+- Original `claimed_at`: `2026-12-15T07:38:24.535Z`
+- Runtime checkpoint: `2026-12-15T08:39:02.206Z` (60.63 minutes after claim)
+- Do not refresh this lease; release only after the 70-minute threshold and only after verifying the remote file still has this exact run ID and timestamp.

@@ -70,6 +70,21 @@ This is a concrete necessary condition on any surviving BB-containing counterexa
 
 The corrected cancellation is formalized as global_component_zero_group_budget in the Lean file using the exact connected-rank identity.
 
+## Sharpness of the connected-rank offset
+
+The additive one cannot be dropped from the abstract cycle/rank hypotheses. Take four B-vertices in a path (u_1-u_2-u_3-u_4). For each path edge (u_i u_{i+1}), add a private marked pair (a_i,b_i), the two ports (a_i u_i,b_i u_{i+1}), and the marked edge (a_i b_i). Add one connector vertex (c) joined only to (u_1). The resulting graph is a cactus whose only cycles are the three 4-cycles, so it is C6-free. Its counts are
+[
+b=4,quad m=6,quad k=6,quad mu=3,quad N=1,quad R=0,
+]
+[
+G_+=1,quad Q_+=0,quad z=3,quad t=2,quad p=3,quad W=1,quad E_M=S=0.
+]
+Thus (ho(P)=3) and
+[
+G_+ + z + N=5=R+b+1.
+]
+The defect identity gives (d=-1), exactly matching the lower bound (dge-1). This is an abstract sharpness witness for the corrected rank cancellation and shows that C6-freeness plus these rank identities alone cannot force nonnegative defect. It is **not** a counterexample to the original saturation problem: the toy graph has not been checked against all cross-group same-hue leaf-support and saturation requirements. Those additional hypotheses must do genuine work if they are to eliminate this configuration.
+
 ## Why the relative premise matters
 
 Private marked edges alone give independence in the full augmented graph, but they do **not** imply independence modulo H0. For example, two four-cycles sharing a BB edge can have their symmetric difference entirely in the old port/marked edge set. This is why the relative theorem needs private BB edges, not merely private marked edges. The older ordered-edge counterexample remains as a regression test in ZeroCostCycle147.lean.
