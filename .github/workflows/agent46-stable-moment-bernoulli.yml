@@ -1,0 +1,21 @@
+name: Agent46 all-order return-tree moment coefficients
+on:
+  push:
+    branches: [ci/agent46]
+    paths:
+      - '.github/workflows/agent46-stable-moment-bernoulli.yml'
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/stable_moment_bernoulli46.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/papanicolaou-universal-bilateral-coupling/sims/stable_moment_bernoulli46.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: python3 'problems/papanicolaou-universal-bilateral-coupling/sims/stable_moment_bernoulli46.py'
