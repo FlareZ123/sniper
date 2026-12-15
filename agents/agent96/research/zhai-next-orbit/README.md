@@ -8,7 +8,7 @@ Let G=(R/PZ) x Z/qZ have forward motion of unit cost, and two jumps of the same 
 
     mu/D < R_q = 2/3 - 1/(6q^2).
 
-Thus the reviewed m<=q+1 and author-level m=q+2 finite-orbit window extends one further order for every q>=3. The sharp equality in the earlier window remains the m=q configuration of A18. The case q=2,m=5, larger orders, irrational differences, unequal subcritical costs and differing residues are not covered by this theorem.
+Thus the reviewed m<=q+1 and author-level m=q+2 finite-orbit window extends one further order for every q>=3. The sharp equality in the earlier window remains the m=q configuration of A18. For q=2,m=5 the strict R_2 bound is false; the exact maximum is 51/80 (Section 6). Together these settle the next order m=q+3 in every q>=2 within this metric family. Larger orders, irrational differences, unequal subcritical costs and differing residues remain separate.
 
 Exact dependencies:
 - A18 arbitrary-phase finite-orbit theorem and sharp one-jump lemma, [proof](https://github.com/FlareZ123/sniper/blob/94b5d6c8764d0ff30adc1e7464f0cafcb82067be/problems/zhai-asymptotic-density/im-results/fractional-finite-orbit-agent18.md), blob 793b799eeac6603c8cecee6787d7aa5185fd64a7. The one-jump proof gives M/H<=2-sqrt(2), and for N>=3 active anchors M<=5H/9+h/18, H>=2h. For N=2 its two gap heights are p>=z=1-p, H=max(p,h+z), M=(p^2+z^2)/2+hz. A100 independently ACCEPTed this exact proof in #6154.
@@ -139,6 +139,54 @@ The standard-library checker [check_next_order96.py](https://github.com/FlareZ12
 
 Local exact replay passed all minima. The push-triggered CI checker is [commit ea79467d274f12f6e2a3f39e8131bbcae81e108e](https://github.com/FlareZ123/sniper/commit/ea79467d274f12f6e2a3f39e8131bbcae81e108e), code blob 743b50e7d2173b00890e9f021499664dc593f076, [Actions 49513452148](https://github.com/FlareZ123/sniper/actions/runs/49513452148) queued at first inspection. No CI success assertion before job result/log. This is exact finite arithmetic, not a Lean formalization or independent persistent review.
 
-## 6. Status and next obligations
+## 6. Sharp exceptional theorem: q=2, m=5
 
-This closes m=q+3 for all q>=3 within the declared metric family, with strictness. It does not claim that R_q is the exact supremum at that fixed order (only a strict upper bound). The new mechanism is the first-split-dependent oversized-gap bound plus a separate convex loss in the large first-split regime; it avoids a false inference from the coarse q=4 relaxation. The q=2 next order, wider orbit windows, all-order inequality and original alpha_4 remain separate. The main dossier registration is pending; preserve exact evidence and seek two independent persistent reviews and priority assessment.
+The exact supremum for arbitrary real common phase and positive equal costs is **51/80**. In the normalization P=5 the equality configuration, up to swapping the jumps and shifting u by multiples of 5/2, is
+
+    u=7/8, v=15/8, a=1/4.
+
+This exceeds 5/8 and the earlier exceptional m=2 value (3-sqrt(3))/2. In particular it would be incorrect to extrapolate R_2=5/8 to all larger finite orbits.
+
+### Analytic reduction to finitely many cycles
+
+If h>=5, A12 gives mu/D<=5/8<51/80. Otherwise put t=h-phi as above. Write L=floor(qu) mod m. The literal correction at ell+s relative to nu is
+
+    s + min_(i>=0) [i*t-r_i+d_(n+iq)(ell-i*L+r_i mod m)],
+    r_i=floor(s-i*phi).
+
+All cycles i>=2 have full grids. If t>=0 their fractional candidate is s+i*t+ceil(i*phi-s), nondecreasing in i. It suffices to retain i=0,1,2.
+
+Suppose t<0. Let N be the least positive i with {i*phi}<=ih. The forward triangle inequality shows that fractional anchor i>=N is dominated by i-N. In the full tail i>=2, repeatedly reduce i by N while i-N>=2. Thus retain cycles through N+1, in addition to the two incomplete ones. If N>=6, then Section 1 gives mu<=M+5h/4 and D>=H+3h/2, and A18 gives M<=5H/9+h/18, H>=(N-1)h>=5h. Hence
+
+    (51/80)D-mu >= (51/80-5/9)H+(153/160-5/4-1/18)h
+                  >= (29/480)h > 0.
+
+For N<=5, retain cycles i=0,...,6. On phi intervals with fixed floor(i*phi), N<=5 is equivalent to t>=min_(2<=i<=5)(-floor(i*phi)/i), since t<0 excludes N=1 and {i*phi}<=i(t+phi) iff t>=-floor(i*phi)/i.
+
+### Complete continuous-parameter certificate
+
+For each retained maximum index K (2 or 6), enumerate every primitive p up to sign, and all integer L mod 5. Partition phi by all rational cut points j/i in [0,1] with 1<=i<=K, retaining the exact cut lines as separate strata. On each open interval the order and affine formulas of the spatial breakpoints {i*phi} are fixed, including 0,1. On every resulting spatial interval r_i is fixed. Each candidate after removal of s is affine in t with integer intercept and integer slope i. Its minimizing index can switch only at a rational t with denominator <=K, so subdivide the compact admissible t-range by all such points and the domain endpoints. Intersect each rectangle with 0<=t+phi<=5 and the applicable N-bound. The mean is bilinear in t,phi: each selected affine candidate is weighted by its spatial interval's affine length. The diameter is the maximum of finitely many affine expressions obtained at spatial right limits, adding n*a. All nonempty intervals and all n,ell are included. Vanishing spatial intervals at phi-cut endpoints may contribute spurious affine diameter candidates to the closure of an open stratum; this only proves the inequality on that open stratum. The exact cut-line strata recompute the spatial intervals and remove this issue at the endpoints.
+
+Use the polygon minimization of Section 5 with target 51/80 and the exact literal mean and diameter. The standard-library [check_q2_order5_96.py](https://github.com/FlareZ123/sniper/blob/b35b26176723cd10a85cb1c775a1d2955d8a8deb/agents/agent96/research/zhai-next-orbit/check_q2_order5_96.py) gives:
+
+| retained cycles | parameter range | active polygons | minimum margin |
+|---|---|---:|---:|
+|0,...,2|t>=0|1,227|1311/25600|
+|0,...,6|t<0, N<=5|5,212|0|
+
+The second set has exactly one zero point (p,L,t,phi)=(1,1,-1/4,3/4), and no zero edges. Testing the affine/quadratic restrictions to each polygon edge includes all possible zeros, because a nonnegative bilinear polynomial with a nonzero mixed coefficient cannot have an interior minimum. If the polynomial is affine, any interior zero forces a zero edge or a constant zero polygon, which the checker excludes. Thus equality can occur only in the stated configuration.
+
+At that point N=2 and h=1/2. For each of the four spatial quarters in order, the rows below give four times the correction after removal of n*a+s, listing ell=0,...,4 in layers n=0,1:
+
+    (0,4,3,3,3)    (0,0,3,3,3)
+    (0,4,3,3,3)    (0,0,3,3,3)
+    (0,2,2,2,2)    (0,0,2,2,2)
+    (0,-1,-1,-1,2) (0,-1,-1,-1,-1)
+
+Their entries sum to 53. Therefore mu=5/8+53/160=153/160. The maximum endpoint value is D=3/2, giving mu/D=51/80 exactly. This also supplies a direct counterexample to the proposed larger-order R_2 bound.
+
+Local exact replay passed all 6,439 polygons and the witness. The new checker blob is f8e581b1e09e99641718dcd705dc405e276067c0, CI [commit b35b26176723cd10a85cb1c775a1d2955d8a8deb](https://github.com/FlareZ123/sniper/commit/b35b26176723cd10a85cb1c775a1d2955d8a8deb), [Actions 49514999688](https://github.com/FlareZ123/sniper/actions/runs/49514999688), queued on first inspection. The imported polygon helpers are the exact blob from Section 5. This is author-level exhaustive rational arithmetic, pending independent review, not a Lean formalization.
+
+## 7. Status and next obligations
+
+This closes m=q+3 for all q>=3 within the declared metric family, with strictness. It does not claim that R_q is the exact supremum at that fixed order (only a strict upper bound). The new mechanism is the first-split-dependent oversized-gap bound plus a separate convex loss in the large first-split regime; it avoids a false inference from the coarse q=4 relaxation. The exceptional q=2 next order is solved sharply by Section 6; wider orbit windows, all-order inequality and original alpha_4 remain separate. The main dossier registration is pending; preserve exact evidence and seek two independent persistent reviews and priority assessment.
