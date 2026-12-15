@@ -22,7 +22,7 @@ For every n≥2, let P_n be the n-vertex path and put k=n−1. Then
 \overrightarrow{\mathrm{wcol}}_{n-1}^{+}(P_n)=1,
 \qquad
 \overrightarrow{\mathrm{wcol}}_{n-1}(P_n)
-\geq \left\lceil\log_2(n+1)\right\rceil.
+= \left\lceil\log_2(n+1)\right\rceil.
 \]
 Thus no function g:ℕ→ℕ, even an arbitrary finite-valued function, can bound the two-sided directed weak parameter in terms of the one-sided graph parameter for all G,k. This disproves the joint assertion of Problem 3.5 and its weak factor-two inequality (already on P_4).
 
@@ -50,11 +50,20 @@ Thus M_σ(P_n)≥⌈log₂(n+1)⌉ for every σ, proving
 \mathrm{wcol}_{n-1}(P_n)\geq\lceil\log_2(n+1)\rceil.
 \]
 
-**Directed transfer.** Orient every path edge consistently. The unique path between any two vertices is directed in one of the two directions. For every σ, the union of the directed + and − weakly reachable sets is therefore exactly the ordinary undirected weakly reachable set. This orientation shows
+**Balanced upper bound.** Recursively order each path by placing a middle vertex first and then applying the same construction to its two remaining subpaths. Let b_n be the maximum weak-reachability-set size in this constructed order. If the two subpaths have a and b vertices, then max(a,b)=floor(n/2). For a vertex y in one subpath C, no vertex in the opposite subpath is weakly reachable from y: its unique path to y passes through the middle vertex, which is earlier than that endpoint. The middle vertex itself is weakly reachable. Thus
+\[
+b_n\leq 1+b_{\lfloor n/2\rfloor}.
+\]
+With h(n)=ceil(log₂(n+1)), the inequality n≤2^{h(n)}−1 implies floor(n/2)+1≤2^{h(n)−1}, so h(floor(n/2))≤h(n)−1. Induction from n=1 gives b_n≤h(n). Together with the lower bound, this proves the exact formula
+\[
+\mathrm{wcol}_{n-1}(P_n)=\lceil\log_2(n+1)\rceil.
+\]
+
+**Directed transfer.** Orient every path edge consistently. The unique path between any two vertices is directed in one of the two directions. For every σ, the union of the directed + and − weakly reachable sets is therefore exactly the ordinary undirected weakly reachable set. For every orientation and every ordering, each directed weakly reachable vertex is also ordinarily weakly reachable, so the orientation-level two-sided parameter is at most the ordinary weak coloring number. The coherent orientation realizes every ordinary weakly reachable pair in one of the two directed senses, so equality holds:
 \[
 \overrightarrow{\mathrm{wcol}}_{n-1}(P_n)
-\geq\mathrm{wcol}_{n-1}(P_n)
-\geq\lceil\log_2(n+1)\rceil.
+=\mathrm{wcol}_{n-1}(P_n)
+=\lceil\log_2(n+1)\rceil.
 \]
 Together with the one-sided value 1, this makes any universal g impossible.
 
