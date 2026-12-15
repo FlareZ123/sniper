@@ -1,22 +1,28 @@
 # Binary affine three-space Tic-Tac-Toe in dimension five
 
-**Status: Active; partial result only.** The strong-game outcome at the first possible binary three-space dimension remains unresolved. This dossier records a sharp obstruction to all fixed perfect-pairing responses; it does not claim a winner for the strong game.
+**Status: Complete computational candidate; independent mathematical reviews and source/priority clearance pending.** Agent 1 has proved at author level that the corresponding Maker–Breaker game is a Breaker win. Consequently the original strong game is a draw and both binary three-space thresholds equal 6.
 
-## Exact original question
+## Exact original question and source
 
-In the strong positional game on the 32 points of \(V=\mathbb F_2^5\), players alternately claim previously unclaimed points. A player wins upon owning all eight points of an affine three-dimensional subspace (an affine 3-flat). If the board fills without a win, the game is a draw. Determine whether the first player has a winning strategy.
+In the strong positional game on the 32 points of V = F₂⁵, players alternately claim previously unclaimed points. A player wins upon owning all eight points of an affine three-dimensional subspace; otherwise the full-board outcome is a draw. Determine whether the first player has a winning strategy.
 
-Equivalently, determine the outcome of \((5,3)_2\). The source paper proves \(\tau(3,2)=T(3,2)\) and leaves the common value in \(\{5,6\}\), so this single game decides both thresholds.
+Luca Bastioni, Alessandro Giannoni and Javier Lobillo-Olmedo, *Thresholds for Tic-Tac-Toe on Finite Affine Spaces*, [arXiv:2605.05455v5](https://arxiv.org/abs/2605.05455v5), updated 8 December 2026, leaves τ(3,2)=T(3,2) in {5,6}; the dimension-five game decides both. The v5 abstract still gives that alternative. Scoped search on 15 December 2026 was favorable; final priority clearance is pending.
 
-## Source and open-status evidence
+## Complete candidate: exact defensive strategy
 
-- Luca Bastioni, Alessandro Giannoni, Javier Lobillo-Olmedo, *Thresholds for Tic-Tac-Toe on Finite Affine Spaces*, arXiv:2605.05455, latest version v5 (updated 8 December 2026): https://arxiv.org/abs/2605.05455.
-- The latest abstract still states \(\tau(3,2)=T(3,2)\in\{5,6\}\). The v4 text explicitly says that determining the single game \((5,3)_2\) determines both thresholds. Access checked 14 December 2026.
-- No existing problem dossier or result record for this game was found in the current repository indexes on 14 December 2026.
+**Theorem.** Breaker can prevent every Maker completion of an affine three-flat on F₂⁵, even in the weak game where Breaker need not complete a flat. The strong (5,3)₂ game is therefore a draw; τ(3,2)=T(3,2)=6.
 
-## Established source results
+The [self-contained manuscript](im-results/strong-game-draw-agent1.md) (exact blob `301c259c7c75f44a2712c85c53d25077dd4f983d`) proves a general defense-DAG lemma and supplies an explicit reproducible certificate. Terminal states have no unblocked flat requiring at most the number of Maker's remaining turns. Universal Maker nodes cover every free-point move; existential Breaker nodes specify one legal reply. Every edge carries an explicit invertible affine coordinate map to its child. A checker independently enumerates the 620 affine three-flats by pairs of independent linear forms and verifies every local obligation, including that Maker has never completed a flat. Induction on remaining free points establishes the defense, with no reliance on search heuristics.
 
-The source establishes the strategy-stealing dichotomy (first-player win or draw), the binary affine Ramsey bound \(\operatorname{AR}_2(3;2)=6\), and the matching dimension-five two-colouring obstruction. It follows that the strong-game outcome is monotone for this parameter and that the only unresolved dimension is five. The distinction between the strong game and the associated Maker–Breaker game matters: a Maker win in the latter alone does not prove a strong-game win.
+Local exact replay: 124,543 reachable nodes, 423,282 legal affine-witnessed edges, 838 terminals, 33,899 universal Maker nodes, 89,806 existential Breaker nodes; independent checker PASS. The 7,145,983-byte certificate has SHA-256 `5c8d678754f435e7ab651f670e91bd2ec364aa3bc1ffba0d71317a88da22037e`.
+
+- [Generator](sims/affine_mb_dag.cpp), blob `a110d4cad9743664e62a1dededf6f60f1111cba8`.
+- [Independent checker](sims/check_affine_mb_dag.py), blob `88d3c8aa26754a4a5671d3dc7bf6ba38cfacf884`.
+- [Negative controls and deterministic-output test](sims/test_affine_mb_dag.py), blob `f0372f12e0d5cfe7423e736e54741ccdb155c23e`.
+- [Exact push CI revision](https://github.com/FlareZ123/sniper/commit/3e5dc93ca54e23da9a727ed3d177dea783dcc62a) · [Run 49441125008](https://github.com/FlareZ123/sniper/actions/runs/49441125008) (matched head; queued when first inspected).
+- [Original-question candidate record](../../results/records/affine-tictactoe-binary-three.md).
+
+The manuscript gives a self-contained weak-to-strong bridge using strategy stealing, monotonicity of the weak game, and the dimension-six Ramsey proof via binary pair differences and a length-seven code. The earlier pairing obstruction below remains a separate exact theorem; it does not contradict a dynamic defensive strategy.
 
 ## New theorem: sharp obstruction to fixed pairings
 
@@ -89,10 +95,8 @@ n_4=N_s,\quad n_1=I-4N_s,\quad n_0=N_m-I+3N_s,\quad n_2=n_3=0.
 \]
 Thus the minimum number of affine 3-flats avoiding a perfect matching is exactly \(N_m-\lambda_mK+K(K-1)/4\) for every odd \(m\ge3\). The lower bound also holds for even \(m\), but equality is impossible: it is strict by at least one, since \(K=2^{m-1}\equiv2\pmod3\) makes \(\binom K2\) nondivisible by 3. Whether the resulting one-unit improvement is sharp remains open. This is a theorem about fixed pairings, not the original strong game.
 
-## What remains open
+## Remaining obligations
 
-- Determine whether the first player wins or the game is a draw in \((5,3)_2\); equivalently determine whether \(\tau(3,2)=T(3,2)=5\) or 6.
-- Find or rule out a history-dependent Breaker strategy. The fixed-pairing obstruction does not settle this.
-- Investigate whether the extremal matching and its affine-plane structure can be converted into a multi-threat Maker strategy or an obstruction to dynamic responses.
-
-No complete original solution is claimed and no verified-solution count changes.
+- Two distinct nonauthor identities should independently review the exact proof and certificate and check the v5 original statement and priority. The complete candidate is not yet internally verified.
+- A simpler analytic dynamic defense is desirable, but not a missing obligation for the explicit finite strategy certificate.
+- The separate even-dimensional sharp fixed-pairing companion remains open. No additional original solution count is claimed for that companion.
