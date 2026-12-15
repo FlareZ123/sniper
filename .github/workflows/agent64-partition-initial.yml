@@ -1,0 +1,76 @@
+name: Agent64 weighted stable-partition initial form
+on:
+  push:
+    branches:
+      - ci/agent64
+    paths:
+      - '.github/workflows/agent64-partition-initial.yml'
+      - 'problems/kromatic-cograph-reconstruction/sims/PartitionInitial64.lean'
+      - 'problems/kromatic-cograph-reconstruction/sims/check_partition_initial.py'
+permissions:
+  contents: read
+jobs:
+  exact-graph-diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/kromatic-cograph-reconstruction/sims/check_partition_initial.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: |
+          test "$(git hash-object problems/kromatic-cograph-reconstruction/sims/check_partition_initial.py)" = de66375d62790bdbeb60cf75bf96ab03bdecc2e4
+          python3 problems/kromatic-cograph-reconstruction/sims/check_partition_initial.py
+  lean-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/kromatic-cograph-reconstruction/sims/PartitionInitial64.lean
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and named axioms
+        run: |
+          f=problems/kromatic-cograph-reconstruction/sims/PartitionInitial64.lean
+          test "$(git hash-object "$f")" = a323ee000b8ce4b06d12e1e93574316631d34892
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true "$f" | tee "$RUNNER_TEMP/partition-initial.log"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/partition-initial.log")" = 8
+          ! grep -F 'sorryAx' "$RUNNER_TEMP/partition-initial.log"
+  guarded-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e9b948bcd83169dbe4aaa265cf5931915abc5c1a
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 878dce86c0316ee22e945c04f71101d9caf8aefd
+          AGENT: agent64
+          RUN_ID: agent64-d12-20261215T0822Z-proof-audit-9cd84e
+          CLAIMED_AT: '2026-12-15T08:24:19.236Z'
+          READ_DEPENDENCIES: '{}'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          EXPAND_INDEX_PATCHES: 'false'
+        run: python3 scripts/publish_research_checkpoint.py

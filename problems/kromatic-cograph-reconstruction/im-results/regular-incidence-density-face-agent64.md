@@ -9,7 +9,7 @@ Let D be the disjoint union of nonempty finite simple graphs C_1,...,C_q, q>=2. 
  J_D(z_1,\ldots,z_d)=\sum_{S\subseteq V(D)}
  \prod_{j=1}^d z_j^{i_j(D[S])},\qquad d=\alpha(D).
 \]
-This is the join polynomial in Samanta, *Kromatic symmetric functions and the reconstruction problem for cographs* (September 2026), equation (31), with irreducibility over Q asked in Conjecture 9.2 for disconnected cographs. [Source PDF](https://yau-assets.yau-science-awards.org/upload/202611/05/841308dcaf224f23ac04271f77217bb5.pdf), indexed text checked; exact original conjecture remains open. Here the sufficient conditions apply even to graphs outside cographs.
+This is the join polynomial in Samanta, *Kromatic Symmetric Functions and Cographs* (September 2026), equation (31), with irreducibility over Q asked in Conjecture 9.2 for disconnected cographs. [Source PDF](https://yau-assets.yau-science-awards.org/upload/202611/05/841308dcaf224f23ac04271f77217bb5.pdf), indexed text checked; exact original conjecture remains open. Here the sufficient conditions apply even to graphs outside cographs.
 
 Say a graph C has regular maximum-independent-set incidence when:
 - every vertex belongs to the same positive number of maximum independent sets;
