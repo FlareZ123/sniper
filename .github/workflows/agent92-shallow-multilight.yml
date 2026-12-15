@@ -1,0 +1,30 @@
+name: Agent 92 exact shallow multi-light transition
+on:
+  push:
+    branches: [ci/agent92]
+    paths:
+      - '.github/workflows/agent92-shallow-multilight.yml'
+      - 'problems/sparse-grouping-ternary/sims/check_shallow_multilight92.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/sparse-grouping-ternary/sims/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact rational extremizers and independent LP census
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          python -m pip install scipy==1.17.0
+          python 'problems/sparse-grouping-ternary/sims/check_shallow_multilight92.py' --exact-max 20 --lp-max 5
