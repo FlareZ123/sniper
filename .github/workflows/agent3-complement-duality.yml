@@ -6,6 +6,7 @@ on:
       - ci/agent3
     paths:
       - 'problems/finite-induced-saturation-flip/im-results/complement-cycle-regular-family-agent3.md'
+      - 'problems/finite-induced-saturation-flip/README.md'
       - 'problems/finite-induced-saturation-flip/sims/ComplementInducedSaturation3.lean'
       - 'problems/finite-induced-saturation-flip/sims/test_complement_saturation.py'
       - '.github/workflows/agent3-complement-duality.yml'
