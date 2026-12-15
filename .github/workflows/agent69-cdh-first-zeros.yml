@@ -1,0 +1,61 @@
+name: Agent 69 CDH first-zero theorem
+on:
+  push:
+    branches: [ci/agent69]
+    paths:
+      - '.github/workflows/agent69-cdh-first-zeros.yml'
+      - 'problems/chaudhary-diethelm-hashemishahraki-first-zeros/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/chaudhary-diethelm-hashemishahraki-first-zeros
+            problems/diethelm-usman-mittag-leffler-threshold
+      - name: Pin sources and replay rational certificates
+        shell: bash
+        run: |
+          set -euxo pipefail
+          p=problems/chaudhary-diethelm-hashemishahraki-first-zeros
+          q=problems/diethelm-usman-mittag-leffler-threshold
+          test "$(git rev-parse HEAD:$p/README.md)" = d1be9b45133ad7ebb4166a1fca1321f6f4df1a0b
+          test "$(git rev-parse HEAD:$p/sims/cdh69.py)" = 1f5399426aa47eef5f235bd831da9e48048e2ce7
+          test "$(git rev-parse HEAD:$p/formal/CDHSlope69.lean)" = 5592a8e4a363aea7a33c41b80988b0133d607541
+          test "$(git rev-parse HEAD:$q/sims/rigorous_ml69.py)" = 41fd958f78ddef76942dd10bcd89433c9335ef8b
+          PYTHONPATH="$q/sims" python -u "$p/sims/cdh69.py"
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check rational derivative enclosures
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/chaudhary-diethelm-hashemishahraki-first-zeros/formal/CDHSlope69.lean | tee lean-cdh.log
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          allowed={"propext","Classical.choice","Quot.sound"}
+          reports=[line for line in Path("lean-cdh.log").read_text().splitlines() if "depends on axioms:" in line or "does not depend on any axioms" in line]
+          assert len(reports)==5,reports
+          for line in reports:
+              m=re.search(r"depends on axioms: \[(.*?)\]",line)
+              if m: assert set(x.strip() for x in m[1].split(",") if x.strip())<=allowed,line
+          assert any("slope2_not_one" in x for x in reports),reports
+          print("Five kernel-checked rational inequalities; standard axioms only")
+          PY
