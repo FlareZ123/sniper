@@ -1,0 +1,39 @@
+name: Agent22 ternary +7 class-four orbit replay
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - '.github/workflows/agent22-class4-orbit.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/homomorphism-p-rank-divisibility/im-results/ternary-class-four-plus-seven-agent22.md'
+      - 'problems/homomorphism-p-rank-divisibility/sims/OrbitDepthClass4_22.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/homomorphism-p-rank-divisibility/sims
+            problems/homomorphism-p-rank-divisibility/im-results/ternary-class-four-plus-seven-agent22.md
+      - name: Check exact artifact pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          test "$(git hash-object problems/homomorphism-p-rank-divisibility/im-results/ternary-class-four-plus-seven-agent22.md)" = 75758e3a75d323dd01ab93a62a7f50c4ddfc38cd
+          test "$(git hash-object problems/homomorphism-p-rank-divisibility/sims/OrbitDepthClass4_22.lean)" = a9162be5fd8f6eb787d37da1c34f664801b99640
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict scalar proof and kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/homomorphism-p-rank-divisibility/sims
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o OrbitDepthClass4_22.olean OrbitDepthClass4_22.lean
+          LEAN_PATH="$PWD" leanchecker --verbose OrbitDepthClass4_22
