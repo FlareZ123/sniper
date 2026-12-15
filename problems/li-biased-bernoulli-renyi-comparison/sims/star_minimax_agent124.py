@@ -56,7 +56,9 @@ def value_interval(m: int, x: Q):
 
 
 def isolate_crossing(m: int, bits: int = 72):
-    lo, hi = Q(1), Q(m, m - 1)
+    # a_m = m*x_m^2/(m+1), matching Agent 29's diagonal ratio bracket.
+    lo = sqrt_interval(Q(m + 1, m))[0]
+    hi = Q(m + 1, m)
     assert crossing_value(m, lo)[1] < 0
     assert crossing_value(m, hi)[0] > 0
     for _ in range(bits):
@@ -119,7 +121,7 @@ def check_crossing_table():
     rows = []
     for m in range(2, 101):
         lo, hi = isolate_crossing(m)
-        assert Q(1) < lo < hi < Q(m, m - 1)
+        assert sqrt_interval(Q(m + 1, m))[0] < lo < hi < Q(m + 1, m)
         val = value_interval(m, (lo + hi) / 2)
         assert val[0] > 1
         rows.append((m, lo, hi, val))
