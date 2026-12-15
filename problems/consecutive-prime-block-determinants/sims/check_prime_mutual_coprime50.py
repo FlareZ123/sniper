@@ -23,8 +23,8 @@ def main():
         assert gcd(A, B) == 1
         assert gcd(A, M) == 1
         assert gcd(B, M) == 1
-        assert A % M == (-t) % M
-        assert B % M == (-t) % M
+        assert A % M == (c-t) % M
+        assert B % M == (c-t) % M
         checked += 1
 
     print(f"opposite-sign coprime factor cases: {checked}")
