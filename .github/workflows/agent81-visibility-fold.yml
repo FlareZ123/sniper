@@ -1,0 +1,37 @@
+name: Agent81 visibility multifold diagnostics and algebra
+on:
+  push:
+    branches: [ci/agent81]
+    paths:
+      - '.github/workflows/agent81-visibility-fold.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/gaussian-graph-visibility/sims/check_visibility_fold81.py'
+      - 'problems/gaussian-graph-visibility/formal/VisibilityFold81.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/gaussian-graph-visibility/sims
+            problems/gaussian-graph-visibility/formal
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Install independent quadrature dependencies
+        run: python3 -m pip install mpmath==1.3.0 numpy==2.2.6 scipy==1.15.3
+      - name: Verify pinned diagnostics and strict algebraic kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/gaussian-graph-visibility/sims/check_visibility_fold81.py')" = 09a87ac21fa05a7cf2ccf3a96beed264062155d1
+          test "$(git hash-object 'problems/gaussian-graph-visibility/formal/VisibilityFold81.lean')" = 20cb9e0215729ccaebf205df5e9cf3540aa12d59
+          python3 'problems/gaussian-graph-visibility/sims/check_visibility_fold81.py'
+          cp 'problems/gaussian-graph-visibility/formal/VisibilityFold81.lean' /tmp/VisibilityFold81.lean
+          cd /tmp
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o VisibilityFold81.olean VisibilityFold81.lean
+          LEAN_PATH=/tmp leanchecker --verbose VisibilityFold81
