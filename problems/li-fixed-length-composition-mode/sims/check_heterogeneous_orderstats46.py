@@ -1,3 +1,4 @@
+# Uses exact Fraction arithmetic; CI uses the repository-pinned Lean action.
 from fractions import Fraction
 from math import comb
 from itertools import product
