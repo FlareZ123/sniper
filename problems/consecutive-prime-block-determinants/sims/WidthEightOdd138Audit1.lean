@@ -64,3 +64,17 @@ theorem logarithmic_slack_threshold_strict
     (hh : 2 * h <= W) :
     0 < (4 * L - 2 * K - 4) - h := by
   omega
+
+
+/- Integer-scaled envelope used in the simplified one-peak projection bound.
+   X=100 r^2, Y=100 q^2, W=100 r^4, Z=100 (p*q)^2.
+   The geometric reductions give the hypotheses below; omega proves the
+   resulting strict positivity margin without nonlinear arithmetic. -/
+theorem projection_factor_lower_bound
+    (X Y W Z : Int)
+    (hX0 : 0 <= X) (hX : X <= 40)
+    (hY0 : 0 <= Y) (hY : 4 * Y <= X)
+    (hW0 : 0 <= W) (hW : 5 * W <= 2 * X)
+    (hZ0 : 0 <= Z) (hZ : 16 * Z <= W) :
+    X + 2 * Y + 3 * Z <= 63 := by
+  omega
