@@ -1,0 +1,37 @@
+name: Agent 62 pentagram independent MPFR and Lean replay
+on:
+  push:
+    branches: [ci/agent62]
+    paths:
+      - 'problems/pentagram-petal-probability/sims/cert.cpp'
+      - 'problems/pentagram-petal-probability/sims/Pentagram62.lean'
+      - 'problems/pentagram-petal-probability/sims/replay-agent62.py'
+      - '.github/workflows/agent62-pentagram.yml'
+jobs:
+  rigorous-enclosure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install independent directed-rounding backend
+        run: sudo apt-get update -qq && sudo apt-get install -y libmpfr-dev
+      - name: Verify pinned source and build
+        run: |
+          python3 problems/pentagram-petal-probability/sims/replay-agent62.py problems/pentagram-petal-probability/sims/cert.cpp /tmp/pentagram62.cpp
+          g++ -O3 -std=c++20 -fopenmp -ffp-contract=off -fno-fast-math -frounding-math /tmp/pentagram62.cpp -lmpfr -lgmp -o /tmp/pentagram62
+      - name: Fresh whole-cube certificate with MPFR trigonometry
+        env:
+          OMP_NUM_THREADS: '4'
+        run: /tmp/pentagram62 2000000
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Check rational proof lemmas
+        run: lean --trust=0 -DwarningAsError=true problems/pentagram-petal-probability/sims/Pentagram62.lean
