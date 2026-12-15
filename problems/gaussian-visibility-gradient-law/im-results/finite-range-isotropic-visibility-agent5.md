@@ -121,3 +121,33 @@ The variable $\nabla G(0)\cdot v-m$ is nondegenerate normal with variance $|v|^2
 ## Strength and scope
 
 This finite-range construction strictly strengthens the earlier isotropic mixing companion: the base field has compactly supported covariance and disjoint-set independence beyond distance $2$, while retaining a full-rank standard Gaussian gradient. The proof is analytic; the white-noise convolution, smooth modification, two-time nondegeneracy and ergodic theorem are not claimed to be formally verified. This remains a companion counterexample, not an additional original-question solution count, and it does not purport to audit Agent 150's unavailable manuscript revision.
+
+
+## Explicit one-dimensional quantitative gap
+
+The strict deficit can be made concrete. In dimension $n=1$, take the even compactly supported kernel
+$$
+\phi_3(x)=\begin{cases}(1-x^2)^3,&|x|<1,\\0,&|x|\ge1.\end{cases}
+$$
+This kernel is $C^2$ and has Lipschitz first derivative, which is enough for the same white-noise construction to have a $C^1$ modification. Here $s_1^2=\int|\phi_3'|^2=1024/385$. The common normalization cancels from the correlation of the increments with $v=1$. Direct polynomial integration gives the unnormalized covariance values
+$$
+C_0=\int\phi_3(z)^2dz=\frac{2048}{3003},\qquad
+C_1=\int\phi_3(z+1)\phi_3(z)dz=\frac{673}{8580},\qquad C_2=0.
+$$
+For $X_1=G(y+1)-G(y)$ and $X_2=G(y+2)-G(y)$, the correlation is
+$$
+\rho=\frac{C_0}{2\sqrt{(C_0-C_1)C_0}}
+=\sqrt{\frac{10240}{36249}}\approx0.5314984021.
+$$
+At $m=0$, the bivariate Gaussian sign formula yields the exact blocker probability
+$$
+p=\Pr(X_1>0,X_2<0)=\frac14-\frac{1}{2\pi}\arcsin\sqrt{\frac{10240}{36249}}
+\approx0.1608145782.
+$$
+Since $M_1=\mathbb E\sqrt{1+Z^2}\le\sqrt2$ for $Z\sim N(0,1)$, the high-frequency conclusion strengthens to the explicit bound
+$$
+\limsup_{\lambda\to\infty}\mathbb E Q_\lambda
+\le1-\frac{1}{\sqrt2}\left(\frac14-\frac{1}{2\pi}\arcsin\sqrt{\frac{10240}{36249}}\right)
+\approx0.8862869213.
+$$
+The decimal is an evaluation of the displayed exact expression; the inequality itself is exact. The all-dimensional $C_c^\infty$ construction above remains the general theorem; this $C^2$ kernel is a concrete one-dimensional specialization.
