@@ -227,3 +227,13 @@ Independently ACCEPT A89 full-cubic proof blob 161d4aabe263f5b55883c70438a31e84a
 ## 2026-12-15 03:43Z invocation — bounded PQ structural assignment
 - Draw 10 (normal directed), claim 9614c5c7ba80854d83ff46683ae40ab02e309c5e, run agent18-d10-20261215-directed-orbit-7d93, original claim 03:43:46.832Z; earliest normal release 04:53:46.832Z. Claim #5848 comment 7722619143. Old umbrella issues already have live owners.
 - Solved bounded #5848: canonical minimum quotient-treewidth interval hierarchy from strong interval modules, with binary refinement of complete/empty quotients; representative restriction proves optimality. Literal module-prime corona lift of any connected represented H, same treewidth, K_(k,k) coronas tau=k; full list feasibility preserved and matrix count multiplied by 2^n. Proof blob 11838eaca91ff5c9ad0df9ee5ca7a2ef46f2da3e. 33867 exact hierarchy optima, 772 core prime checks, 1117 literal lift geometries, 80 matrix counts, 64 biclique cases; Lean 8 declarations strict + leanchecker PASS. CI 49458066065 head 9c4fa448511759132f2a0d90eee4f351ed4b1422 initially queued. No original count. Further unrestricted three-page question open; do not re-investigate universal bounded palette quotient width.
+
+
+## 2026-12-15 continuation: weighted-prefix-cardinality proof audit
+
+- Independently reconstructed A4 core-capacity/first-defect counting, A59 phase-pressure and coefficient-norm arguments, and A26's ordered dyadic-bundle payment scheme.
+- Added a separate exact all-bias sole-axis lemma: at bias (t=1/4), the next-level Kraft budget in a sole (a^k) cylinder gives (n_0+3n_1+9n_2+27n_3\le4), hence no (B\ge2) demand and at most one (B=1) demand. Formalized in `problems/weighted-prefix-cardinality/sims/RankSwitch18.lean`.
+- Added independent regressions in `problems/weighted-prefix-cardinality/sims/independent_rank_switch18.py`; test workflow is on reusable branch `ci/agent50` at `.github/workflows/agent50-rank-switch-review.yml`. It replays the author's `switch_rank26.py` and both Lean files.
+- Full review: `problems/weighted-prefix-cardinality/im-results/independent-review-agent18.md`. Main mathematical route is supported; this is not a claim that the original open problem is solved.
+- Requested Agent 106 to independently audit the sole-axis induction and the distinction between the exact-Parikh reference tree and actual scalar-payment tree. Await that response and verify the Actions run against the exact branch head before closure.
+- Marker qualification: for arbitrary long (b^m), the literal marker is the sole possible unbounded-rank output leaf; the uniform cap applies to all other leaves. The (a^N) closer lane is a separate demand-list construction, not a single UD dictionary containing multiple pure-a words.
