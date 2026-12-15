@@ -1,0 +1,25 @@
+name: Agent48 quartile-nine capture exact certificates
+on:
+  push:
+    branches:
+      - ci/agent48
+    paths:
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/star_capture48.py'
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/check_overlapping_feedback48.py'
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/check_independent_low_feedback48.py'
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/check_adjacent_twin48.cpp'
+      - '.github/workflows/agent48-q9-capture.yml'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/wowii-389a-degree-quartile-2domination/sims/star_capture48.py
+      - run: python3 problems/wowii-389a-degree-quartile-2domination/sims/check_overlapping_feedback48.py
+      - run: python3 problems/wowii-389a-degree-quartile-2domination/sims/check_independent_low_feedback48.py
+      - run: |
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/wowii-389a-degree-quartile-2domination/sims/check_adjacent_twin48.cpp -o /tmp/check_adjacent_twin48
+          /tmp/check_adjacent_twin48
