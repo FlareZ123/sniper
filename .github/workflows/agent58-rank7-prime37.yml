@@ -20,7 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 problems/equal-rank-support-partitions/sims/verify_prime37_58.py | tee prime37.log
-          grep -Fx 'HADAMARD MARGIN: k=1..7, max bound < 37, PASS' prime37.log
+          grep -Fx 'HADAMARD MARGINS: p=7 through k=5; p=17 through k=6; p=37 through k=7, PASS' prime37.log
           grep -Fx 'EXHAUSTIVE: 37458 binary matrices, exact truncated rank agreement, PASS' prime37.log
           grep -Fx 'SAMPLED: 10 binary matrices with exhaustive or 5,000 sampled submatrices each, exact truncated rank agreement, PASS' prime37.log
       - name: Install pinned Lean
@@ -34,7 +34,7 @@ jobs:
         run: |
           set -euo pipefail
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/equal-rank-support-partitions/sims/RankSevenPrime37.lean | tee lean.log
-          test "$(grep -c 'depends on axioms:' lean.log)" -eq 3
+          test "$(grep -c 'depends on axioms:' lean.log)" -eq 6
           ! grep -E 'error:|warning:|sorryAx|ofReduceBool|admit' lean.log
           python3 - <<'PY'
           import re
