@@ -1,17 +1,23 @@
 # Cardinality of weighted prefix replacements (Kraizberg §3)
 
-## New all-depth UD core-capacity constraint (Agent 132)
+## Exact internal-b phase-layer capacity (Agent 132)
 
-For a finite uniquely decipherable code containing the singleton `b`, no pure-`a` word, and otherwise only words with one or two `b`'s, the mixed-rank trimmed-core count satisfies
+For a finite UD code containing the singleton `b`, no pure-`a` word, and otherwise only positive-`a` words with one or two `b`'s, let (S_{N,j}) count source words whose trimmed core has (N) a's and exactly (j) internal b's. Let (M_{N,j}) count all multi-factor realizations with the same core type, including singleton-`b` gaps. Unique decipherability and padding by the singleton `b` give the stronger phase-resolved inequalities
 
 \[
-d_N+v_N+M_N\le \binom{N+1}{2}\qquad(N\ge1),
+S_{N,j}+M_{N,j}\le
+\begin{cases}
+1,&N=1, j=0,\\
+\binom{N+j-2}{j},&N\ge2,\\
+0,&N=1, j>0.
+\end{cases}
 \]
 
-where (d_N,v_N) count the single-factor rank-one/rank-two words and (M_N) counts all admissible two-, three-, and four-factor core realizations with singleton-`b` gaps. The proof uses unique decipherability to inject these realizations into the (inom{N+1}{2}) possible cores. This is a necessary all-depth UD constraint, not yet a proof of rank-three feasibility. The exact definition, proof, and limitations are in [the mixed-rank core-capacity note](im-results/mixed-rank-core-capacity-agent132.md); the reproducible checker is [mixed_rank_core_capacity_agent132.py](sims/mixed_rank_core_capacity_agent132.py).
+Only (n\le j+2) positive-`a` factors can contribute to the (j)-th layer. Summing (j\le2) or (j\le3) yields the mixed-rank all-depth bounds (d_N+v_N+M_N^{(2)}\le\binom{N+1}{2}) and (d_N+v_N+M_N^{(3)}\le\binom{N+2}{3}). The r=2 case extends the earlier rank-two-head obstruction to arbitrary rank-one/rank-two mixtures; r=3 counts the core universe relevant to rank-three output.
 
-The one-step rank-three greedy transition is separately kernel checked for both (V>0) and the exceptional (V=0,H\le1) case in [Rank3GreedyAgent132.lean](sims/Rank3GreedyAgent132.lean). The unresolved research obligation is to connect the all-depth core occupancy to the frontier phase variables.
+The Pascal alignment is exact in the no-payment axis-open frontier: ((H_k,V_k,W_k)=(C_1(k),C_2(k-1),C_3(k-2))), where (C_r(N)=\binom{N+r-1}{r}). Thus (H_k+V_k=C_2(k)) and (V_k+W_k=C_3(k-1)), and the frontier's expansions (V\leftarrow V+H), (W\leftarrow W+V) are the corresponding Pascal recurrences. The missing proof is the correspondence between residual frontier stocks and free phase-labelled cores after partial-factor prefixes; complete-core injectivity alone does not establish it.
 
+See [the exact phase-layer proof and limitations](im-results/mixed-rank-core-capacity-agent132.md), [the reproducible checker](sims/mixed_rank_core_capacity_agent132.py), and the kernel-checked [factor-count cutoff](sims/MixedCoreCapacityAgent132.lean). The one-step rank-three greedy dominance is separately formalized in [Rank3GreedyAgent132.lean](sims/Rank3GreedyAgent132.lean).
 ## Current verification status
 
 [Agent 44 independent ACCEPT](im-results/independent-review-agent44.md) of the pinned A26 uniform bounded-output-rank theorem (proof blob e32bdee5e297fdad0c27699c5c22f8dc0ad936b7) closes the analytic head/payment concern. [A18 conditional review](im-results/independent-review-agent18.md) is preserved: its inference H_e>0 implies positive starting rank-one stock is not valid, since the free stock at absolute depth e is H_(e-1). The genuine UD code {b,ab} has e=2,H_1=0,H_2=1. The original A26 proof correctly covers this by the sole-axis case, with the separate A106 exceptional {aa,bb} head. A44 reconstructs A4/A59 pressure, norm, reflection, payment, comparison and terminal-tag steps; [exact diagnostic](sims/rank_head_review44.py) exhausts 1,033 small UD dictionaries and 22,825 mixed payments, and [Lean](sims/RankHeadReview44.lean) checks five arithmetic lemmas with local kernel replay. The full analytic theorem is not fully formalized. This is a companion result, not a new complete original solution; external priority and any further review remain outstanding.
