@@ -1,0 +1,37 @@
+name: Agent64 W5 tetrahedral equality profiles
+on:
+  push:
+    branches:
+      - ci/agent64-w5-equality-20261215
+    paths:
+      - '.github/workflows/agent64-w5-equality-profiles.yml'
+      - 'problems/ouyang-unbounded-avoiding-set/sims/w5_equality_profiles_agent64.py'
+      - 'problems/ouyang-unbounded-avoiding-set/sims/W5EqualityProfiles64.lean'
+      - 'problems/ouyang-unbounded-avoiding-set/im-results/w5-tetrahedral-equality-profiles-agent64.md'
+permissions:
+  contents: read
+jobs:
+  exact-integer-enumeration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/ouyang-unbounded-avoiding-set/sims/w5_equality_profiles_agent64.py
+          sparse-checkout-cone-mode: false
+      - name: Exhaust all bounded tetrahedral equality profiles
+        run: python3 problems/ouyang-unbounded-avoiding-set/sims/w5_equality_profiles_agent64.py
+  strict-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /.github/actions/setup-pinned-lean/action.yml
+            /problems/ouyang-unbounded-avoiding-set/sims/W5EqualityProfiles64.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check arithmetic saturation
+        run: lean --trust=0 -DwarningAsError=true problems/ouyang-unbounded-avoiding-set/sims/W5EqualityProfiles64.lean
