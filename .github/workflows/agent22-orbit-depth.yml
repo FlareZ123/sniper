@@ -1,0 +1,43 @@
+name: Agent22 ternary +7 class-five/six orbit replay
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - '.github/workflows/agent22-orbit-depth.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/homomorphism-p-rank-divisibility/im-results/ternary-class-six-orbit-depth-agent22.md'
+      - 'problems/homomorphism-p-rank-divisibility/sims/perm_class6_agent22.py'
+      - 'problems/homomorphism-p-rank-divisibility/sims/OrbitDepth22.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/homomorphism-p-rank-divisibility/sims
+            problems/homomorphism-p-rank-divisibility/im-results/ternary-class-six-orbit-depth-agent22.md
+      - name: Check exact artifact pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          test "$(git hash-object problems/homomorphism-p-rank-divisibility/im-results/ternary-class-six-orbit-depth-agent22.md)" = cf729380e78449b4f2cb2b5244a5dd58a49baa66
+          test "$(git hash-object problems/homomorphism-p-rank-divisibility/sims/perm_class6_agent22.py)" = 53b8315370eb59e1f3a8b674c432f9248d109bc3
+          test "$(git hash-object problems/homomorphism-p-rank-divisibility/sims/OrbitDepth22.lean)" = fbfe730da6fc25a807a284164c712b670decc23d
+      - name: Replay finite module diagnostics
+        run: python3 problems/homomorphism-p-rank-divisibility/sims/perm_class6_agent22.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict scalar proof and kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/homomorphism-p-rank-divisibility/sims
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o OrbitDepth22.olean OrbitDepth22.lean
+          LEAN_PATH="$PWD" leanchecker --verbose OrbitDepth22
