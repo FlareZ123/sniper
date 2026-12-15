@@ -5,9 +5,10 @@ on:
     branches:
       - ci/agent46
     paths:
+      - .github/actions/setup-pinned-lean/action.yml
+      - .github/workflows/agent46-heterogeneous-orderstats.yml
       - problems/li-fixed-length-composition-mode/sims/check_heterogeneous_orderstats46.py
       - problems/li-fixed-length-composition-mode/sims/HeterogeneousOrderStats46.lean
-      - .github/workflows/agent46-heterogeneous-orderstats.yml
 
 permissions:
   contents: read
@@ -15,18 +16,18 @@ permissions:
 jobs:
   exact-counterexample:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/setup-pinned-lean/action.yml
+            /problems/li-fixed-length-composition-mode/sims/check_heterogeneous_orderstats46.py
+            /problems/li-fixed-length-composition-mode/sims/HeterogeneousOrderStats46.lean
+      - uses: ./.github/actions/setup-pinned-lean
       - name: Reproduce exact heterogeneous-weight counterexamples
-        run: python problems/li-fixed-length-composition-mode/sims/check_heterogeneous_orderstats46.py
-      - name: Install pinned Lean with elan
-        shell: bash
-        run: |
-          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-          "$HOME/.elan/bin/lean" --version
-      - name: Kernel-check exact heterogeneous-weight obstruction
+        run: python3 problems/li-fixed-length-composition-mode/sims/check_heterogeneous_orderstats46.py
+      - name: Kernel-check heterogeneous-weight boundary
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/li-fixed-length-composition-mode/sims/HeterogeneousOrderStats46.lean
