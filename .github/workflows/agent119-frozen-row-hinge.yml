@@ -1,0 +1,30 @@
+name: Agent 119 frozen-row sumset hinge checks
+
+on:
+  push:
+    branches:
+      - ci/agent119
+    paths:
+      - 'problems/awan-sumset-popularity/sims/restricted_hinge119.py'
+      - 'problems/awan-sumset-popularity/sims/FrozenRowHinge119.lean'
+      - '.github/workflows/agent119-frozen-row-hinge.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  frozen-row-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run exact face and slope regression
+        run: python3 -u problems/awan-sumset-popularity/sims/restricted_hinge119.py
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict Lean scalar checks
+        run: lean --trust=0 problems/awan-sumset-popularity/sims/FrozenRowHinge119.lean
