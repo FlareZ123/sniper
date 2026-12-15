@@ -316,6 +316,7 @@ def check_general(max_n):
     total_avoiders = 0
     total_k1 = 0
     total_k2 = 0
+    total_universal = 0
     total_targets = 0
     total_successors = 0
     for n in range(1, max_n + 1):
@@ -334,19 +335,33 @@ def check_general(max_n):
                                [x + 1 for x in p[:-1]] + [2, 1]]
                 assert k1_children == expected_k1, (p, k1_children, expected_k1)
                 total_k1 += 1
-            if len(t.children) == 2:
+            if len(t.children) >= 2:
                 left = list(p[:p.index(1)])
                 right = list(p[p.index(1) + 1:])
                 plus = lambda word: [x + 1 for x in word]
-                expected_k2 = [
-                    plus(left) + [1, 2] + plus(right),
-                    plus(left) + [1] + plus(right) + [2],
-                    plus(left) + [2] + plus(right) + [1],
-                    plus(left) + [2, 1] + plus(right),
-                ]
-                k2_children = [inverse_psi(child) for child in grow_callan(t)]
-                assert k2_children == expected_k2, (p, k2_children, expected_k2)
-                total_k2 += 1
+                operations = [(i, j) for i in range(len(t.children))
+                              for j in range(i + 1, len(t.children) + 1)]
+                children = list(grow_callan(t))
+                actual = [inverse_psi(child) for child in children]
+                expected_by_interval = {
+                    (0, len(t.children) - 1): plus(left) + [1] + plus(right) + [2],
+                    (len(t.children) - 1, len(t.children)): plus(left) + [2, 1] + plus(right),
+                    (0, len(t.children)): plus(left) + [2] + plus(right) + [1],
+                }
+                for interval, expected in expected_by_interval.items():
+                    index = operations.index(interval) + 1
+                    assert actual[index] == expected, (p, interval, actual[index], expected)
+                assert actual[0] == plus(left) + [1, 2] + plus(right), (p, actual[0])
+                total_universal += 1
+                if len(t.children) == 2:
+                    expected_k2 = [
+                        plus(left) + [1, 2] + plus(right),
+                        plus(left) + [1] + plus(right) + [2],
+                        plus(left) + [2] + plus(right) + [1],
+                        plus(left) + [2, 1] + plus(right),
+                    ]
+                    assert actual == expected_k2, (p, actual, expected_k2)
+                    total_k2 += 1
             if not decreasing_prefix_before_one(p):
                 continue
 
