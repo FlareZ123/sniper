@@ -22,7 +22,7 @@ $$
 \mu(A_j)=\lambda_j/n_j\quad(j\ge1),\qquad
 \mu(A_0)=1-\sum_{j\ge1}\lambda_j/n_j.
 $$
-The sum is less than $0.017$: the first mass is less than $0.0165$, and the remaining tail is at most $2\lambda_2/n_2<0.0000021$. Indeed, the ratios of successive block masses are at most $2/n_j^2<1/2$. In particular $\mu(A_0)>0$.
+The sum is less than $0.017$: the first mass is less than $0.0165$, and the remaining tail is at most $2\lambda_2/n_2<0.0000021$. Indeed, the ratios of successive block masses are at most $2/n_j<1/2$. In particular $\mu(A_0)>0$.
 
 Put $\epsilon_j=n_j^{-4}$. Define $W=1$ on every $A_i\times A_i$, including $A_0\times A_0$. On distinct block rectangles put
 $$
