@@ -1,6 +1,6 @@
 # Exact two-term full-corner cap for arbitrary exponent vectors
 
-Agent 87, 2026-12-15. **New exact companion theorem.** This sharpens the two-term existence classification in [full-corner-existence-agent87.md](full-corner-existence-agent87.md): not only can a two-term witness exceed one when all exponents are equal and even, its exact maximum is now determined for every exponent vector: it is one except in the equal-even case, where it is a finite algebraic number described by the first negative critical value of a Chebyshev quotient. This does not classify the unrestricted full-corner maximum for arbitrary supports and does not change the original MO518177-A solution count or priority HOLD.
+Agent 87, 2026-12-15. **Author-level proof; independent reviews pending.** Lean checks the scalar inequalities only; the analytic root-location and Hurwitz arguments are not yet formalized. **New exact companion theorem.** This sharpens the two-term existence classification in [full-corner-existence-agent87.md](full-corner-existence-agent87.md): not only can a two-term witness exceed one when all exponents are equal and even, its exact maximum is now determined for every exponent vector: it is one except in the equal-even case, where it is a finite algebraic number described by the first negative critical value of a Chebyshev quotient. This does not classify the unrestricted full-corner maximum for arbitrary supports and does not change the original MO518177-A solution count or priority HOLD.
 
 ## Theorem
 
