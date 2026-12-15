@@ -45,3 +45,12 @@ jobs:
           test "$(git hash-object drs_core84.py)" = 2c2ebf0d9f6d64791a3dbb4f7be442a4a18a8f26
           python -m pip install networkx==3.6.1
           python drs_core84.py
+      - name: Strict universal representative compression proof
+        working-directory: problems/metric-dimension-cyclomatic-fpt/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object Compression84.lean)" = 0a7cb7341465c4ba3c9fb89713efc579a1e83445
+          lean --trust=0 --error=hasSorry -DwarningAsError=true Compression84.lean | tee /tmp/compression84.log
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' /tmp/compression84.log)" -eq 5
+          if grep 'depends on axioms:' /tmp/compression84.log | grep -Ev 'depends on axioms: \[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]$'; then exit 1; fi
