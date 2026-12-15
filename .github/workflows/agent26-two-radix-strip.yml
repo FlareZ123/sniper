@@ -1,0 +1,20 @@
+name: Agent 26 two-radix strip exact diagnostics
+on:
+  push:
+    branches: [ci/agent26]
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/two_radix_strip26.py'
+      - 'problems/weighted-prefix-cardinality/sims/second_strip26.py'
+      - '.github/workflows/agent26-two-radix-strip.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/weighted-prefix-cardinality/sims
+      - run: sudo apt-get update && sudo apt-get install -y libz3-dev
+      - run: python3 problems/weighted-prefix-cardinality/sims/two_radix_strip26.py 9 15000
