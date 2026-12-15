@@ -1,0 +1,25 @@
+name: Agent 69 exact Glasby-Paseman peak certificates
+on:
+  push:
+    branches:
+      - ci/agent69
+    paths:
+      - '.github/workflows/agent69-glasby-peak.yml'
+      - 'problems/byun-poznanovic-glasby-paseman-peaks/sims/verify_peak_agent69.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Syntax check and exact integer replay
+        run: |
+          python -m py_compile problems/byun-poznanovic-glasby-paseman-peaks/sims/verify_peak_agent69.py
+          python problems/byun-poznanovic-glasby-paseman-peaks/sims/verify_peak_agent69.py
