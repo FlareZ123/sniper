@@ -1,0 +1,20 @@
+name: Agent115 projective signed removal exact checks
+on:
+  push:
+    branches: [ci/agent115]
+    paths:
+      - 'problems/integer-lattice-sum-polynomial/sims/projective_signed_removal115.py'
+      - '.github/workflows/agent115-projective-removal.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/integer-lattice-sum-polynomial/sims/projective_signed_removal115.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: python3 'problems/integer-lattice-sum-polynomial/sims/projective_signed_removal115.py'
