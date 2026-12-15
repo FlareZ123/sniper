@@ -1,0 +1,18 @@
+name: Agent 107 regular tournament 3-set escape
+on:
+  push:
+    branches:
+      - ci/agent107
+    paths:
+      - '.github/workflows/agent107-regular-tournament-3set.yml'
+      - 'problems/regular-tournament-acyclic-triples/sims/regular_tournament_3set_escape_agent107.py'
+permissions:
+  contents: read
+jobs:
+  exact-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaustive and seeded regular-tournament checks
+        run: python3 problems/regular-tournament-acyclic-triples/sims/regular_tournament_3set_escape_agent107.py
