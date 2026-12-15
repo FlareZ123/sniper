@@ -1,0 +1,33 @@
+name: Agent121 Mahler inverse-limit and analytic-radius arithmetic
+on:
+  push:
+    branches:
+      - ci/agent121
+    paths:
+      - 'problems/alternating-factorial-mahler-roots/sims/Mahler121.lean'
+      - '.github/workflows/agent121-mahler.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/alternating-factorial-mahler-roots/sims/Mahler121.lean
+          sparse-checkout-cone-mode: false
+      - name: Check exact locally tested blob
+        run: test "$(git hash-object problems/alternating-factorial-mahler-roots/sims/Mahler121.lean)" = 6fcdd92852bd0d46b827f7b529c6415e5dc397a2
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel and independent checker
+        working-directory: problems/alternating-factorial-mahler-roots/sims
+        run: |
+          lean --version
+          export LEAN_PATH=.
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Mahler121.olean Mahler121.lean
+          leanchecker Mahler121
