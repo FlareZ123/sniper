@@ -1,0 +1,20 @@
+name: Agent 119 two-ear Lean verification
+
+on:
+  push:
+    branches:
+      - ci/agent119
+    paths:
+      - 'problems/awan-sumset-popularity/sims/TwoEarRootSeparation.lean'
+      - '.github/workflows/agent119-two-ear-lean.yml'
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lean-version: '4.36.0-rc2'
+      - name: Kernel-check root-separation inequalities
+        run: lean problems/awan-sumset-popularity/sims/TwoEarRootSeparation.lean
