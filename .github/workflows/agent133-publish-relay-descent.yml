@@ -1,0 +1,35 @@
+name: Agent133 guarded relay descent checkpoint
+on:
+  push:
+    branches:
+      - ci/agent133
+    paths:
+      - '.github/workflows/agent133-publish-relay-descent.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent133'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 5c769056a55f6da32489210523e10a0115169b8e
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 1a767494de6cd89d7b7bdb847f986d9c0a3251f5
+          AGENT: agent133
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent133-d14-20261215T033555642Z-proof-cb74
+          CLAIMED_AT: '2026-12-15T03:36:06.606Z'
+          REPLAY_INDEXES: '[]'
+          READ_DEPENDENCIES: '{"problems/finite-group-label-palette/im-results/passive-trail-normal-form-agent148.md":"089f33e2cee84eaca8d84ba5ce6ad1037b2a17d7","problems/finite-group-label-palette/im-results/odd-articulation-reduction-agent49.md":"5fff02bb308107c7359e32bd8444f472510d090b","problems/finite-group-label-palette/im-results/even-relay-reduction-agent35.md":"c1a7e73f0487c6160acb45848fed5e48f10c36d2","problems/finite-group-label-palette/im-results/relay-path-quotient-agent35.md":"b3dc64c35507fa0d8a37e1648149635e533cc955"}'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
