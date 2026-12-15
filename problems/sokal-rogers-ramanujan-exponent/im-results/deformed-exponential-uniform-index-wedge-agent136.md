@@ -175,6 +175,10 @@ At \(z=0\) the equation is \(1-e^u=0\); the small ball forces constant term zero
 
 Both \(e^u-1\) and \(1-e^{-u}\) differ from \(u\) by at most \(\|u\|^2\le4N^4t^4\), since \(\|u\|\le1/(4N)\). Thus their coefficients differ from those of \(t^2A(z)\) by at most \(7\cdot10^{12}N^5t^4\). The substitution \(z=y e^{-t}\) multiplies the degree-\(n\) coefficient by \(e^{-nt}>0\). Since \(\sigma(n)\ge n\), \(N/n\le16\), and \(16\cdot7\cdot10^{12}/K^2<1/2\), the relative error is less than one half. This proves the claimed bound and strict signs.
 
+## Formal scalar checks
+
+[EndpointWedge136.lean](../formal/EndpointWedge136.lean), blob `eba081fbab2ce1c98e3049a24badc4333517f65a`, checks the exact integer budgets in (4), (6), (8), and the final contraction and relative error inequalities with Lean 4.36.0-rc2, `--trust=0 -DwarningAsError=true`. The checked blob is identical to the committed file at `7ea7c5194397c1fae4d3b76ca869c8f5bcb85276`; the three principal declarations are axiom-free. This does not formalize Jacobi's triple product, the Banach-algebra estimates, or the full theorem.
+
 ## Source, novelty, and limitations
 
 - [Wang–Zhang, *Zeros of the deformed exponential function*, Adv. Math. 332 (2018), 311–348](https://arxiv.org/abs/1709.04357), established the asymptotic expansion in inverse root index, with \(A=\sum\sigma(n)y^n\) the leading correction.
