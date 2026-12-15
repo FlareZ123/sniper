@@ -35,7 +35,7 @@ theorem max_pell_pair_invariant (n : Nat) :
     (maxPellPair n).1 * (maxPellPair n).1 -
       8*(maxPellPair n).2*(maxPellPair n).2 = 1 := by
   induction n with
-  | zero => norm_num [maxPellPair]
+  | zero => decide
   | succ n ih =>
       simp only [maxPellPair]
       nlinarith [ih]
@@ -43,7 +43,7 @@ theorem max_pell_pair_invariant (n : Nat) :
 theorem max_pell_pair_positive (n : Nat) :
     0 < (maxPellPair n).1 ∧ 0 < (maxPellPair n).2 := by
   induction n with
-  | zero => norm_num [maxPellPair]
+  | zero => decide
   | succ n ih =>
       simp only [maxPellPair]
       omega
