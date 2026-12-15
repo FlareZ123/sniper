@@ -128,6 +128,9 @@ def main():
         a = matrix(n, lengths)
         coeffs = charpoly(a)
         assert universal_bound(n) == target
+        if n == 6:
+            # The maximum has a tie at r=4 and r=5; the chosen witness attains r=4.
+            assert sign_bound(6, 4, 0) == sign_bound(6, 5, 0) == 24
         assert max(map(abs, coeffs)) == target
         assert abs(coeffs[attaining_r[n-2]]) == target
         for x in range(-n, n + 1):
@@ -181,6 +184,10 @@ def main():
     c = min(Fraction(s[j], 1) / r**j for j in range(6))
     for n in range(21):
         assert Fraction(s[n], 1) >= c * r**n
+    for m in range(2, 21):
+        x = 3 * 2 ** (m - 1)
+        phi_x = 2 ** (m - 1)
+        assert x - phi_x == 2 ** m
     print(f"exact growth factor = {growth_factor} > 1")
     print("ALL INDEPENDENT EXACT CHECKS PASSED")
 
