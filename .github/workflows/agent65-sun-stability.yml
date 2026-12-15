@@ -1,0 +1,26 @@
+name: Agent65 Sun stability and rounding
+on:
+  push:
+    branches: [ci/agent65]
+    paths:
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/SunStability65.lean'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/check_sun_stability65.py'
+      - 'problems/sun-rank-two-lifted-zero-sums/im-results/sharper-lattice-stability-cutoff-agent65.md'
+      - '.github/workflows/agent65-sun-stability.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/sun-rank-two-lifted-zero-sums/sims/check_sun_stability65.py
+      - name: Install Lean
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict compile and separate kernel replay
+        working-directory: problems/sun-rank-two-lifted-zero-sums/sims
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -o SunStability65.olean SunStability65.lean
+          LEAN_PATH=. leanchecker --verbose SunStability65
