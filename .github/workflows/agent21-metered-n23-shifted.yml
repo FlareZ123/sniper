@@ -1,0 +1,50 @@
+name: Agent21 n23 shifted-grid exact transported pair
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - '.github/workflows/agent21-metered-n23-shifted.yml'
+      - 'problems/metered-permutation-invariance/sims/n23_shifted_pair_agent21.py'
+permissions:
+  contents: read
+jobs:
+  trace:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { meter: 10, L: 12, sign: 1, tag: lower }
+          - { meter: 11, L: 11, sign: -1, tag: upper }
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile frozen exact adaptive engine
+        run: g++ -O3 -march=native -std=c++17 -fopenmp problems/metered-permutation-invariance/sims/parking_adaptive_agent124.cpp -o /tmp/parking124
+      - name: Independent configuration census
+        run: python3 problems/metered-permutation-invariance/sims/n23_shifted_pair_agent21.py census ${{ matrix.meter }} ${{ matrix.L }}
+      - name: Native trace
+        env:
+          OMP_NUM_THREADS: '4'
+        run: |
+          set -o pipefail
+          /tmp/parking124 23 ${{ matrix.meter }} ${{ matrix.L }} 4 2 ${{ matrix.sign }} 46 8 2 | tee /tmp/${{ matrix.tag }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n23-${{ matrix.tag }}
+          path: /tmp/${{ matrix.tag }}.log
+  gate:
+    needs: trace
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: n23-*
+          merge-multiple: true
+          path: /tmp/n23
+      - name: Exact rational transported-anchor gate
+        run: |
+          python3 problems/metered-permutation-invariance/sims/n23_shifted_pair_agent21.py compare /tmp/n23/lower.log /tmp/n23/upper.log
+          python3 problems/metered-permutation-invariance/sims/verify_shifted_transport124.py /tmp/n23/lower.log /tmp/n23/upper.log
