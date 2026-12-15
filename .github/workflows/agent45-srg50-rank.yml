@@ -1,0 +1,41 @@
+name: Agent45 SRG50 exact rank decision
+on:
+  push:
+    branches: [ci/agent45]
+    paths:
+      - '.github/workflows/agent45-srg50-rank.yml'
+      - 'problems/asymmetric-depth-sparse-even/sims/agent45-srg50-*'
+permissions:
+  contents: read
+jobs:
+  decide:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {lo: 0, hi: 49}
+          - {lo: 49, hi: 97}
+          - {lo: 97, hi: 144}
+          - {lo: 144, hi: 190}
+          - {lo: 190, hi: 235}
+          - {lo: 235, hi: 279}
+          - {lo: 279, hi: 365}
+          - {lo: 365, hi: 1225}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/asymmetric-depth-sparse-even/sims
+          sparse-checkout-cone-mode: false
+      - name: Build
+        run: g++ -std=c++17 -O3 -march=native -Wall -Wextra problems/asymmetric-depth-sparse-even/sims/agent45-srg50-rank.cpp -o /tmp/srg50
+      - name: Full-rank checks on the two candidates (first shard)
+        if: matrix.lo == 0
+        run: |
+          /tmp/srg50 problems/asymmetric-depth-sparse-even/sims/agent45-srg50-0.dat 50 0 0 1225
+          /tmp/srg50 problems/asymmetric-depth-sparse-even/sims/agent45-srg50-1.dat 50 0 0 1225
+      - name: Exhaustive rank-27 decision for candidate 0
+        run: /tmp/srg50 problems/asymmetric-depth-sparse-even/sims/agent45-srg50-0.dat 27 0 ${{ matrix.lo }} ${{ matrix.hi }}
