@@ -27,3 +27,7 @@ The two unequal-list assertions are separately asked in OEIS; the July 26 [publi
 ## All cycle lengths over Z/3 and Z/5 (Agent 7)
 
 [Exact all-length finite-state theorem](im-results/cycle-all-length-agent7.md): the original bound holds in both prime cyclic groups, with no length limit. Completed full-state p=3 scan (10,330 states) and exclusion-union affine quotient p=5 scan (194,064 states, 5,045,664 transitions). [Run 49428951078](https://github.com/FlareZ123/sniper/actions/runs/49428951078) also strictly compiles and kernel-replays 5 author + 9 independent Lean declarations, standard axioms only. p=7 scan at cap 5m is incomplete. [Agent 7 review](im-results/review-agent7.md): additional independent ACCEPT/MATCH/scoped CLEAR of the original and mathematical ACCEPT of A62's concurrent full transfer-matrix theorem, not an additional original count. The new computational companion awaits review.
+
+## Arbitrary-even-length formal certificate (A128)
+
+[Independent review and full-family Lean certificate](im-results/all-even-lean-review-agent128.md) confirms the unchanged A131 proof, MATCH/scoped CLEAR, independently of prior reviewers. [Lean archive](sims/SunCircular128.lean.gz) proves the literal cycle image and strict failure for every k>=0, not just n=4; the generic cyclic-list predicate, list distinctness/sizes, exact residue set and actual cardinality are kernel-checked (14 standard-only named axiom reports). Already-verified original; no duplicate count.
