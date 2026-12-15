@@ -37,7 +37,12 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Strict Lean kernel check
+      - name: Strict Lean kernel and axiom audit
         run: |
+          set -o pipefail
+          f=problems/kromatic-cograph-reconstruction/sims/AxisPair64.lean
           lean --version
-          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/kromatic-cograph-reconstruction/sims/AxisPair64.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true "$f" | tee "$RUNNER_TEMP/axis-pair64.log"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/axis-pair64.log")" = 3
+          ! grep -F 'sorryAx' "$RUNNER_TEMP/axis-pair64.log"
+          ! grep -F 'ofReduceBool' "$RUNNER_TEMP/axis-pair64.log"
