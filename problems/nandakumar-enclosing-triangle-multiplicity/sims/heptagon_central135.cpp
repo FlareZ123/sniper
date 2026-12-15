@@ -81,6 +81,21 @@ void singleton135(I H,I J,I a,I C,I B){
  if((cube(2*a+P)-27*P).h<=0)throw Reject{"sharp product"};
  // Chord cap: P^(1/3)+C^(1/3)<1, where C=|Z-P|^2.
  if((1-P-C).h<=0||(cube(1-P-C)-27*P*C).h<=0)throw Reject{"chord product"};
+ // Root-free skew-secant prefilter. Put Pi(x,P)=4P^2+(x^2+18x-27)P+4x^3.
+ // Pi(a0,P)=0 for a0=f(m0), P=4m0^3/(1+m0)^2, and Pi is increasing in x.
+ // If P<4(29/100)^3/(1+29/100)^2 then m0<29/100 and
+ // a0<f(29/100). On [a,a0], Pi' <= (2f(29/100)+18)P+12f(29/100)^2.
+ // Thus a0-a >= -Pi(a,P)/M. If also P>(3/8)^3 and P<3/8,
+ // then (lambda-P)(a0-a) >= (3/8-P)(-Pi)/M.
+ I xrf=I::rat(29,100), qlo=I::rat(27,512), qhi=I::rat(3,8);
+ I qcap=4*cube(xrf)/sq(1+xrf);
+ I pi=4*sq(P)+(sq(a)+18*a-27)*P+4*cube(a);
+ if(P.l>qlo.h&&P.h<qhi.l&&P.h<qcap.l&&pi.h<0){
+   I a0up=f135(xrf);
+   I deriv=(2*a0up+18)*P+12*sq(a0up);
+   I secantLower=(qhi-P)*(-pi)/deriv;
+   if((secantLower-B).l>0)throw Reject{"root-free skew secant"};
+ }
  I lam=monotone135(P,[](I m){return cube(m);});
  I m0=monotone135(P,[](I m){return 4*cube(m)/sq(1+m);});
  I a0=f135(m0);
@@ -131,6 +146,7 @@ void test135(const std::array<I,4>&box){
  singleton135(HP,HZ,a,C,Bdiff);
 }
 struct Box135{std::array<I,4>x;int depth;};
+#ifndef HEPTAGON_CENTRAL135_NO_MAIN
 int main(int argc,char**argv){
  int shards=argc>1?std::atoi(argv[1]):16,shard=argc>2?std::atoi(argv[2]):0;ll maxvisit=argc>3?std::atoll(argv[3]):0;assert(shards>0&&shard>=0&&shard<shards);
  ll max=I::rat(3,5).h;I all=I::raw(0,max),a=I::raw(ll(W(max)*shard/shards),ll(W(max)*(shard+1)/shards));std::vector<Box135>stack={{{a,all,all,all},0}};std::map<std::string,ll>count;ll visited=0;int maxdepth=0;
@@ -143,3 +159,4 @@ int main(int argc,char**argv){
  }
  std::cout<<"CERTIFIED all-singletons shard "<<shard<<"/"<<shards<<" visited "<<visited<<" depth "<<maxdepth<<"\n";for(auto [k,v]:count)std::cout<<k<<" "<<v<<"\n";
 }
+#endif // HEPTAGON_CENTRAL135_NO_MAIN
