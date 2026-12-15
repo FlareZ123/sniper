@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Exact certificate disproving strong connectivity of regular-tournament R_3.
+"""Exact certificate for a regular-tournament R_3 counterexample and blow-up theorem.
 
-The 9-vertex example is a cyclic 3-block blow-up. This script checks its
+The order-nine example is a cyclic 3-block blow-up. This script checks its
 regularity, enumerates every transitive triple and legal directed slide,
 verifies the six 9-state SCCs and their condensation, and exhausts all
 regular tournaments of orders 5 and 7 to establish minimality of the example.
-Standard library only; all computations are exact.
+It also tests cyclic-C3 blow-ups of all order-five regular quotients and 100
+deterministic order-seven quotients. Standard library only; exact finite data.
 """
 from itertools import combinations
 
@@ -32,6 +33,22 @@ def beats(u, v):
 def blowup_tournament():
     return [{v for v in range(N) if v != u and beats(u, v)}
             for u in range(N)]
+
+
+def blowup_of_quotient(qout):
+    """Replace each quotient vertex by a directed 3-cycle."""
+    k = len(qout)
+    n = 3 * k
+
+    def qbeats(u, v):
+        bu, iu = divmod(u, 3)
+        bv, iv = divmod(v, 3)
+        if bu == bv:
+            return (iv - iu) % 3 == 1
+        return bv in qout[bu]
+
+    return [{v for v in range(n) if v != u and qbeats(u, v)}
+            for u in range(n)]
 
 
 def transitive(S, out):
@@ -147,9 +164,31 @@ def check_small_orders():
               f"{states_count} transitive triples, all strongly connected")
 
 
+def check_cyclic_three_block_blowups():
+    # The structural theorem proves all regular quotients of order >=5.
+    # Exhaust every quotient of order 5 and a deterministic 100 of order 7.
+    for k, limit, expected in ((5, 24, 24), (7, 100, 100)):
+        count = 0
+        for qout in all_regular_tournaments(k):
+            out = blowup_of_quotient(qout)
+            expected_degree = 1 + 3 * ((k - 1) // 2)
+            assert all(len(out[v]) == expected_degree for v in range(3 * k))
+            states, adj, radj = states_and_moves(out)
+            assert states
+            assert len(reachable(states[0], adj)) == len(states), (k, count, "out")
+            assert len(reachable(states[0], radj)) == len(states), (k, count, "in")
+            count += 1
+            if count == limit:
+                break
+        assert count == expected, (k, count, expected)
+        print(f"PASS C3 blow-ups: {count} regular quotients of order {k}, "
+              f"all R_3 strongly connected")
+
+
 def main():
     check_blowup_counterexample()
     check_small_orders()
+    check_cyclic_three_block_blowups()
 
 
 if __name__ == "__main__":
