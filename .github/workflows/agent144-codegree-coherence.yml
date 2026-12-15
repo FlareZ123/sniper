@@ -20,6 +20,8 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
+            problems/khamseh-safareh-double-star-ramsey/sims/regular_codegree_coherence_agent144.py
+            problems/khamseh-safareh-double-star-ramsey/sims/RegularCoherence144.lean
             problems/khamseh-safareh-double-star-ramsey/sims/codegree_coherence_agent144.py
             problems/khamseh-safareh-double-star-ramsey/sims/CodegreeCoherence144.lean
           sparse-checkout-cone-mode: false
@@ -40,4 +42,8 @@ jobs:
       - name: Arbitrary valency rational checker
         run: python -I problems/khamseh-safareh-double-star-ramsey/sims/regular_codegree_coherence_agent144.py
       - name: Arbitrary valency Lean scalar checks
-        run: lean --trust=0 -DwarningAsError=true problems/khamseh-safareh-double-star-ramsey/sims/RegularCoherence144.lean
+        run: |
+          set -o pipefail
+          lean --trust=0 -DwarningAsError=true problems/khamseh-safareh-double-star-ramsey/sims/RegularCoherence144.lean | tee regular-lean-output.txt
+          test "$(grep -c 'depends on axioms:' regular-lean-output.txt)" -eq 8
+          ! grep -E 'sorryAx|ofReduceBool|admit' regular-lean-output.txt
