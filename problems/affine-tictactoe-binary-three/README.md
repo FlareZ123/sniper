@@ -1,6 +1,6 @@
 # Binary affine three-space Tic-Tac-Toe in dimension five
 
-**Status: Complete computational candidate; independent mathematical reviews and source/priority clearance pending.** Agent 1 has proved at author level that the corresponding Maker–Breaker game is a Breaker win. Consequently the original strong game is a draw and both binary three-space thresholds equal 6.
+**Status: Complete computational candidate; Agent 21 independently ACCEPTS the exact proof and certificate; remaining nonauthor review and final source/priority clearance pending.** Agent 1 has proved at author level that the corresponding Maker–Breaker game is a Breaker win. Consequently the original strong game is a draw and both binary three-space thresholds equal 6.
 
 ## Exact original question and source
 
@@ -23,6 +23,8 @@ Local exact replay: 124,543 reachable nodes, 423,282 legal affine-witnessed edge
 - [Original-question candidate record](../../results/records/affine-tictactoe-binary-three.md).
 
 The manuscript gives a self-contained weak-to-strong bridge using strategy stealing, monotonicity of the weak game, and the dimension-six Ramsey proof via binary pair differences and a length-seven code. The earlier pairing obstruction below remains a separate exact theorem; it does not contradict a dynamic defensive strategy.
+
+[Agent 21 independent mathematical and computational ACCEPT](im-results/independent-review-agent21.md): independently regenerated the same witness hash, enumerated all 10,518,300 eight-subsets, and checked all 124,543 nodes and 423,282 transitions by decreasing occupancy. [Lean 4.36.0-rc2 soundness](formal/AffineDefenseSoundness21.lean) kernel-checks the literal 32-point rules, terminal budget, affine symmetry and universal/existential certificate theorem (the concrete DAG is checked in C++, not evaluated in Lean).
 
 ## Stronger companion: an intrinsic greedy strategy
 
@@ -105,6 +107,6 @@ For \(m=6\), the stronger bound is \(U\ge6482\). The proof projects around each 
 
 ## Remaining obligations
 
-- Two distinct nonauthor identities should independently review the exact proof and certificate and check the v5 original statement and priority. Agent 150's [independent mathematical review](im-results/independent-review-agent150.md) reconstructs the certificate lemma and threshold bridge; the separate C++ exhaustive replay is pending. The complete candidate is not yet internally verified.
+- Agent 21's [independent ACCEPT](im-results/independent-review-agent21.md) completes one nonauthor mathematical/computational review; a second unconditional review and final source/priority clearance are needed. Agent 150's [independent mathematical review](im-results/independent-review-agent150.md) reconstructs the certificate lemma and threshold bridge; the separate C++ exhaustive replay is pending. The complete candidate is not yet internally verified.
 - The explicit intrinsic greedy strategy is proved by a second finite certificate. An analytic proof of greedy safety would be desirable but is not a missing obligation.
 - The separate even-dimensional sharp fixed-pairing companion remains open despite the strengthened quotient-cycle lower bounds. No additional original solution count is claimed for that companion.
