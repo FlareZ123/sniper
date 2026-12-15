@@ -9,6 +9,8 @@ on:
       - 'problems/bohemian-hollow-height/sims/cpdb11_review46.py'
       - 'problems/bohemian-hollow-height/sims/HollowBound46.lean'
       - 'problems/bohemian-hollow-height/sims/hollow_bound46.py'
+      - 'problems/bohemian-hollow-height/sims/HollowRate46.lean'
+      - 'problems/bohemian-hollow-height/sims/hollow_rate46.py'
 permissions:
   contents: read
 jobs:
@@ -39,3 +41,7 @@ jobs:
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/bohemian-hollow-height/sims/HollowBound46.lean
       - name: Independently regenerate finite-state cover
         run: python3 problems/bohemian-hollow-height/sims/hollow_bound46.py
+      - name: Kernel check invariant polytope and exact period
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/bohemian-hollow-height/sims/HollowRate46.lean
+      - name: Independent rational polytope certificate
+        run: python3 problems/bohemian-hollow-height/sims/hollow_rate46.py
