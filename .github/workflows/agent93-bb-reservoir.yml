@@ -1,0 +1,19 @@
+name: Agent93 bb rank-three reservoir
+on:
+  push:
+    branches:
+      - ci/agent93
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/bb_rank_reservoir93.py'
+      - 'problems/weighted-prefix-cardinality/im-results/bb-rank-three-reservoir-agent93.md'
+      - '.github/workflows/agent93-bb-reservoir.yml'
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact arithmetic and literal prefix witnesses
+        run: python3 'problems/weighted-prefix-cardinality/sims/bb_rank_reservoir93.py'
