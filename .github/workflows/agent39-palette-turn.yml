@@ -1,0 +1,46 @@
+name: Agent39 palette-turn subset-sum theorem
+on:
+  push:
+    branches:
+      - ci/agent39
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/PaletteTurn39.lean'
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/palette_turn_agent39.py'
+      - '.github/workflows/agent39-palette-turn.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/wang-sun-circular-restricted-sumsets
+      - name: Exact palette-turn regression
+        run: python3 problems/wang-sun-circular-restricted-sumsets/sims/palette_turn_agent39.py
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict proof and kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Checkout $(git rev-parse HEAD)"
+          lean --version
+          cd problems/wang-sun-circular-restricted-sumsets/sims
+          ! grep -nE '\\b(sorry|admit|native_decide|axiom)\\b' PaletteTurn39.lean
+          lean --trust=0 -DwarningAsError=true -o PaletteTurn39.olean PaletteTurn39.lean | tee "$RUNNER_TEMP/PaletteTurn39.log"
+          grep -F "'nonzero_palette_differences_give_chain' depends on axioms: [propext, Quot.sound]" "$RUNNER_TEMP/PaletteTurn39.log"
+          ! grep -iE 'sorryAx|ofReduceBool|implemented_by' "$RUNNER_TEMP/PaletteTurn39.log"
+          LEAN_PATH="$PWD" leanchecker PaletteTurn39
