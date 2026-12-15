@@ -6,7 +6,7 @@ use the manuscript's interpolation/discriminant criterion.
 """
 from fractions import Fraction
 from itertools import combinations, product
-from math import comb, factorial, isqrt
+from math import comb, factorial, gcd, isqrt
 
 
 def trim(p):
@@ -160,6 +160,42 @@ def audit_cubic_gap(g):
         assert (d0 + q) - (N0 + q) == g
 
 
+
+def squarefree_ratio_family(d):
+    """Produce explicit defect-two flags from coprime odd ratios a/b."""
+    assert d >= 256
+    a_max = isqrt(isqrt(d)) // 2
+    holes_seen = set()
+    for a in range(9, a_max + 1, 2):
+        T = isqrt(d) // (2 * a)
+        for b in range((a + 2) // 3, 2 * a // 3 + 1):
+            if b % 2 == 0 or gcd(a, b) != 1:
+                continue
+            t0 = (-pow(a, -1, b)) % b
+            if t0 == 0:
+                t0 = b
+            assert T >= 2 * b
+            for t in range(t0, T + 1, b):
+                r = 2 * a * t
+                ell = a * (a - b) * t * t
+                h = 4 * a * b * t * t
+                K = r * r * (r + 2) ** 2
+                Dnum = a * (a * (a - b) * t * t + 2 * a * t + 1)
+                assert Dnum % b == 0
+                D = Dnum // b
+                assert h <= r * r - 4 and (r * r - h) % 4 == 0
+                assert K % h == 0
+                assert (K // h - r * r) % 4 == 0
+                assert D == (K // h - r * r) // 4
+                assert D >= r + ell + 2 and D <= d
+                assert r * r * (D - r - 1) == ell * (r * r + 4 * D)
+                holes = (d - D, d - D + r + 1)
+                assert 0 <= holes[0] < holes[1] < d
+                assert holes not in holes_seen
+                holes_seen.add(holes)
+    return len(holes_seen)
+
+
 def main():
     # Direct Wronskian expansion and Q[x] gcd, independent of the formula.
     for d in range(4, 10):
@@ -199,6 +235,10 @@ def main():
                 right = scale * comb(d, j)
                 assert left == right, (d, q, j, left, right)
     print("exact binomial derivative-lift identity: d<80, q<25 PASS")
+
+    for d in (256, 10_000, 1_000_000, 100_000_000, 10_000_000_000):
+        count = squarefree_ratio_family(d)
+        print(f"coprime-ratio divisor family d={d}: {count} distinct valid flags")
 
 
 if __name__ == "__main__":
