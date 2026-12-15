@@ -1,0 +1,69 @@
+name: Agent2 independent shifted-forest certificate review
+on:
+  push:
+    branches: [ci/agent50]
+    paths:
+      - '.github/workflows/agent2-shifted-forest-review.yml'
+      - 'problems/xie-feng-xu-cotree-cube-unimodality/sims/ShiftForestCertInt23.lean'
+      - 'problems/xie-feng-xu-cotree-cube-unimodality/sims/verify_shift23.py'
+      - 'problems/xie-feng-xu-cotree-cube-unimodality/sims/independent_shifted_forest_replay_agent2.py'
+      - 'problems/xie-feng-xu-cotree-cube-unimodality/sims/certs_2_6.json.gz'
+      - 'problems/xie-feng-xu-cotree-cube-unimodality/sims/certs_7_11.json.gz'
+      - 'problems/xie-feng-xu-cotree-cube-unimodality/sims/certs_12_16.json.gz'
+      - 'problems/xie-feng-xu-cotree-cube-unimodality/sims/certs_17_21.json.gz'
+permissions:
+  contents: read
+jobs:
+  exact-certificate-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            problems/xie-feng-xu-cotree-cube-unimodality/sims/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run author's exact certificate verifier and emit Lean chunks
+        run: |
+          set -euo pipefail
+          python3 problems/xie-feng-xu-cotree-cube-unimodality/sims/verify_shift23.py \
+            --emit-lean "$RUNNER_TEMP/shift23-lean" --chunk-size 4
+      - name: Independently replay compressed certificate and all fibers
+        run: |
+          set -euo pipefail
+          python3 problems/xie-feng-xu-cotree-cube-unimodality/sims/independent_shifted_forest_replay_agent2.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check every generated certificate chunk
+        run: |
+          set -euo pipefail
+          count=$(find "$RUNNER_TEMP/shift23-lean" -name '*.lean' -type f | wc -l)
+          test "$count" -eq 202
+          export LEAN_PATH="$RUNNER_TEMP/shift23-lean"
+          find "$RUNNER_TEMP/shift23-lean" -name '*.lean' -type f -print0 | \
+            xargs -0 -n 1 -P 4 sh -c 'lean --trust=0 --error=hasSorry -DwarningAsError=true "$1" > "$1.log"' _
+          if grep -R -n 'sorryAx' "$RUNNER_TEMP/shift23-lean" --include='*.log'; then
+            echo 'unexpected sorryAx in kernel output'
+            exit 1
+          fi
+          echo "Kernel-checked $count generated modules."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent2-shifted-forest-lean-evidence
+          path: |
+            ${{ runner.temp }}/shift23-lean/
+          if-no-files-found: warn
