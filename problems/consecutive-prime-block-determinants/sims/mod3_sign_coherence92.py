@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Finite exact regression for mod-3 signs after wheel-forest contraction.
+
+This checks the graph construction on small prime windows. It is finite
+validation only, not a proof of the universal prime-block conjecture.
+"""
+from math import gcd
+
+
+def primes_upto(n):
+    sieve = bytearray(b"\x01") * (n + 1)
+    sieve[:2] = b"\x00\x00"
+    for p in range(2, int(n**0.5) + 1):
+        if sieve[p]:
+            sieve[p*p:n+1:p] = b"\x00" * (((n-p*p)//p)+1)
+    return [p for p in range(5, n + 1) if sieve[p]]
+
+
+def order2(p):
+    x, d = 2 % p, 1
+    while x != 1:
+        x = (2 * x) % p
+        d += 1
+        if d > p - 1:
+            raise AssertionError((p, d))
+    return d
+
+
+def inspect_window(ps, hs):
+    n = len(ps)
+    width = ps[-1] - ps[0]
+    arcs = [[False] * n for _ in range(n)]
+    incoming = [[] for _ in range(n)]
+    for j in range(n):
+        h = hs[j]
+        for i in range(n):
+            if i != j and (ps[i] - ps[j]) % h == 0:
+                arcs[i][j] = True
+                incoming[j].append(i)
+
+    forced = {j for j, h in enumerate(hs) if 3 * h > width and h % 3 != 0}
+    for j in forced:
+        assert len(incoming[j]) <= 1, (ps, hs, j, incoming[j])
+        for i in incoming[j]:
+            gap = abs(ps[i] - ps[j])
+            assert gap // hs[j] in (1, 2)
+            assert ps[i] % 3 != ps[j] % 3
+
+    parent = {j: incoming[j][0] for j in forced if incoming[j]}
+    color = {}
+    cycles = []
+    for start in forced:
+        trail, pos = [], {}
+        x = start
+        while x in forced and x in parent and x not in color and x not in pos:
+            pos[x] = len(trail)
+            trail.append(x)
+            x = parent[x]
+        if x in pos:
+            cyc = trail[pos[x]:]
+            assert len(cyc) % 2 == 0, (ps, hs, cyc)
+            cycles.append(cyc)
+        for y in trail:
+            color[y] = 1
+
+    cycle_nodes = {z for cyc in cycles for z in cyc}
+    memo = {}
+
+    def ancestry(y, visiting=None):
+        if y in memo:
+            return memo[y]
+        if visiting is None:
+            visiting = set()
+        if y in visiting or y in cycle_nodes:
+            return (None, None)
+        visiting.add(y)
+        if y not in parent:
+            ans = (None, None)
+        else:
+            q = parent[y]
+            if q not in forced:
+                ans = (q, 1)
+            else:
+                r, d = ancestry(q, visiting)
+                ans = (r, None if d is None else d + 1)
+        visiting.remove(y)
+        memo[y] = ans
+        return ans
+
+    for y in forced - cycle_nodes:
+        ancestry(y)
+
+    core = [u for u in range(n) if u not in forced]
+    d_targets = [v for v in core if hs[v] % 3 == 0]
+    checked = 0
+    for u in core:
+        row_sign = 1 if ps[u] % 3 == 1 else -1
+        for v in d_targets:
+            direct = int(u == v or arcs[u][v])
+            if direct:
+                assert row_sign == 1, (ps, hs, u, v, "direct")
+            total = direct
+            for y in forced - cycle_nodes:
+                root, depth = memo[y]
+                if root == u and arcs[y][v]:
+                    assert ps[y] % 3 == 1, (ps, hs, y, v, "exit")
+                    assert (ps[u] % 3 == 1) == (depth % 2 == 0), (ps, hs, u, y, depth)
+                    total += 1 if depth % 2 == 0 else -1
+            assert row_sign * total >= 0, (ps, hs, u, v, total, row_sign)
+            if u == v:
+                assert total >= 1, (ps, hs, u, total)
+            checked += 1
+    return len(cycles), checked
+
+
+def main():
+    ps = primes_upto(1200)
+    hs = []
+    for p in ps:
+        d = order2(p)
+        hs.append(2 * d // gcd(2, d))
+    windows = cycle_count = column_checks = 0
+    for length in range(3, 25):
+        for start in range(0, len(ps) - length + 1):
+            c, k = inspect_window(ps[start:start+length], hs[start:start+length])
+            windows += 1
+            cycle_count += c
+            column_checks += k
+    print(
+        f"PASS: {windows} exact prime windows, {cycle_count} even forced cycles, "
+        f"{column_checks} contracted D-column checks"
+    )
+
+
+if __name__ == "__main__":
+    main()
