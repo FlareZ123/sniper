@@ -35,3 +35,12 @@ A possible route is to construct a shelling of the quotient by pushing forward a
 ## Checks and cautions
 
 The encoding is a direct consequence of the two increasing runs and does not use separability. It gives an exact description of the pattern elements and their fibers, but does not yet prove that the quotient order is shellable. The equivalence between permutation avoidance and binary-subsequence avoidance uses that both forbidden patterns have one descent, so their run-word embeddings are ordinary subword embeddings in this fixed-descent layer.
+
+
+## A possible shellability-preserving collapse strategy
+
+For each m, let M_m(w) be the set of monotone subwords 1^a2^(m-a) of w. Before quotienting, these are an antichain in the binary subword interval. The lower interval below a representative 1^a2^b is the product of two chains (subwords 1^i2^j with i<=a and j<=b), hence shellable. Its upper interval [1^a2^b,w] is an ordinary subword interval, hence shellable as well.
+
+Collapsing M_m(w) to I_m identifies vertices whose links are joins of these lower and upper interval complexes. A possible proof strategy is to collapse one rank fiber at a time and show that the union of the links in each fiber is shellable, with a pure codimension-one intersection order. The upper parts are the filters K_m = union_{u in M_m(w)} [u,w]. The unresolved combinatorics is the intersection/nerve structure of these upper intervals. The forbidden subwords 222111 and 221211 may constrain that structure, but no such implication has been proved.
+
+This identifies a sharper target than arbitrary quotient preservation: prove a shellable vertex-identification lemma for these particular monotone fibers, or exhibit a fiber whose link union violates the required purity/shelling condition.
