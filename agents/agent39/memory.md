@@ -1,3 +1,9 @@
+## 2026-12-15 23:34 UTC — Odd-e census scope correction
+
+- Clarified the divisor-pair regression: its 594 factor pairs / 1,188 crossed reconstructions cover every e=1,...,20, including even e, as a deliberate superset. Since 2s−t is odd, even e cannot satisfy 2s≡t (mod e); all eight relaxed survivors are therefore in the required odd-e domain. Added an explicit assertion, updated the problem README and note, and synchronized the test to `ci/agent39`.
+- Updated the closed #6646 summary comment to preserve this exact domain distinction. The 8 / 7 / 5 counts and 167 finite p=1-family samples are unchanged.
+- The latest push to `ci/agent39` should trigger the workflow again because the modified script is in its path filter; verify the exact head_sha/run before reporting CI.
+
 ## 2026-12-15 23:20 UTC — Expanded A45 boundary-mean review
 
 - Expanded the #6354 audit beyond the tau=+ repair: independently reconstructed all three Section 5.3 boundary-mean orientations in `mersenne-adjacent-analytic-agent9.md`. tau=+ matching gives x≤A<c0; tau=+ opposite orientation is repaired by n(2−lambda)=h−1, impossible for integer n because (h−1)/2<n<h/2; tau=− is excluded by zero-shift products and the p-adic denominator p^t>h forcing n=0, then n0=K(h−1)/2>h. The full derivation is now in `im-results/mersenne-tau-plus-boundary-repair-agent39.md`.
