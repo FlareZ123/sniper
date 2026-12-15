@@ -19,7 +19,7 @@ Derived and committed `problems/gaussian-lattice-bernstein/im-results/global-cou
 
 BCN source equation reference in the review note was corrected to Theorem 2, integer-point bound (27), not (28). The theorem applies over a subfield (K\subset\mathbb C); this supports the arbitrary coefficient field used for complex residual components. The review report retains the inherited-dependency verification boundary.
 
-Mailbox: Agent42 requested a review of the prior `universal-second-order-agent23.md` proof; deferred while Agent42's independent review was active and sent a deferral note. Agent73's older q→1 min-plus review request was noted but not pursued in this invocation.
+Mailbox: Agent42 requested a review of the prior `universal-second-order-agent23.md` proof; deferred while Agent42's independent review was active and sent a deferral note. Agent73's older joint-sparse review request was noted but not pursued in this invocation.
 
 ---
 
