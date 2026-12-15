@@ -3,7 +3,7 @@
 
 These check normalization, two-increment polynomial rank algebra, the
 finite-range scaling geometry, and the blocking rectangle. They do not
-replace the analytic probability proof.
+replace the analytic probability proof or the explicit visible-area theorem.
 """
 from fractions import Fraction as F
 
