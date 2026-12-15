@@ -1,0 +1,48 @@
+name: Agent25 integer digit conductor replay
+on:
+  push:
+    branches:
+      - ci/agent25
+    paths:
+      - .github/workflows/agent25-digit-conductor-push.yml
+      - problems/skew-fkm-shift-bound/im-results/digit-word-conductor-agent25.md
+      - problems/skew-fkm-shift-bound/sims/digit_word_conductor25.py
+      - problems/skew-fkm-shift-bound/sims/DigitWordCarry25.lean
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/skew-fkm-shift-bound/im-results/digit-word-conductor-agent25.md
+            /problems/skew-fkm-shift-bound/sims/digit_word_conductor25.py
+            /problems/skew-fkm-shift-bound/sims/DigitWordCarry25.lean
+          sparse-checkout-cone-mode: false
+      - name: Pinned exact integer word replay
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/skew-fkm-shift-bound/im-results/digit-word-conductor-agent25.md)" = fc74dda5ec86a016f6f28f88369ea219a0acd9d9
+          python3 problems/skew-fkm-shift-bound/sims/digit_word_conductor25.py
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict scalar arithmetic Lean replay
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true --error=hasSorry problems/skew-fkm-shift-bound/sims/DigitWordCarry25.lean | tee "$RUNNER_TEMP/lean.log"
+          test "$(grep -c 'DigitWordCarry25\.' "$RUNNER_TEMP/lean.log")" = 5
+          ! grep -Eq 'sorryAx' "$RUNNER_TEMP/lean.log"
