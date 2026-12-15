@@ -127,6 +127,14 @@ def heawood():
     return graph_from_edges(14, edges)
 
 
+
+def dodecahedron():
+    edges = []
+    for i in range(10):
+        edges.extend(((i, (i + 1) % 10), (10 + i, 10 + ((i + 2) % 10)), (i, 10 + i)))
+    return graph_from_edges(20, edges)
+
+
 def check_graph(g, name):
     assert has_girth_at_least_five(g), name + ": girth < 5"
     for v in range(len(g)):
@@ -153,7 +161,7 @@ def check_graph(g, name):
 
 
 def main():
-    for name, g in (("Petersen", petersen()), ("Heawood", heawood())):
+    for name, g in (("Petersen", petersen()), ("Heawood", heawood()), ("Dodecahedron", dodecahedron())):
         check_graph(g, name)
         print(f"PASS {name}: {len(g)} vertices; all {len(g)} deleted-vertex reductions agree")
 
