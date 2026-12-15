@@ -39,15 +39,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-
-## CLZ Problem 8 — minimal-endpoint three-cut restriction
-
-**Classification:** established partial theorem; no complete solution of CLZ Problem 8 is currently claimed or counted.
-
-For the (q=4) exceptional-singleton core, if the longest-path endpoint set (R) has exactly six vertices, then a matching three-edge cut cannot have all six cut endpoints in (R). Any such cut must meet (T=V(H)\setminus R). The proof reduces the six cross-port nonedge conditions to a finite path-signature contradiction; its Boolean core is kernel-checked in Lean and exhaustively checked over all 4096 profiles in Python.
-
-- Manuscript: [minimal-endpoint three-cut obstruction](../problems/degree-monotone-saturation-uniform-linear/im-results/minimal-endpoint-threecut-agent37.md).
-- Lean check: [ThreeCutMinimalRAgent37.lean](../problems/degree-monotone-saturation-uniform-linear/sims/ThreeCutMinimalRAgent37.lean).
-- Exhaustive check: [threecut_minimal_r_agent37.py](../problems/degree-monotone-saturation-uniform-linear/sims/threecut_minimal_r_agent37.py).
-
-The remaining (q=4) matching-cut cases with one or more endpoints in (T), all cases with (|R|>6), and the full CLZ Problem 8 remain open. This partial theorem is not a verified complete solution and does not change the distinct complete-solution count.
