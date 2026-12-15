@@ -17,5 +17,9 @@ jobs:
       - uses: ./.github/actions/setup-pinned-lean
       - name: Replay corrected profile, rigidity witnesses, and carry certificate
         run: python3 problems/sun-rank-two-lifted-zero-sums/sims/verify_p17_pair_lift_obstruction_agent83.py
-      - name: Kernel-check the explicit finite-field certificate
-        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/sun-rank-two-lifted-zero-sums/sims/P17LiftCertificate72.lean
+      - name: Compile the reusable short-bad swap-rigidity lemma
+        working-directory: problems/sun-rank-two-lifted-zero-sums/sims
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true -o ShortBadLiftModel.olean ShortBadLiftModel.lean
+      - name: Kernel-check finite profile and carry certificate
+        working-directory: problems/sun-rank-two-lifted-zero-sums/sims
+        run: LEAN_PATH=. lean --trust=0 --error=hasSorry -DwarningAsError=true P17LiftCertificate72.lean
