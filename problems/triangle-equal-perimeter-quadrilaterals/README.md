@@ -2,12 +2,14 @@
 
 ## Exact original questions and current status
 
-Two complete author-level candidates, **awaiting two nonauthor reviews and source/priority clearance**. Count each original question at most once; the stronger companion and parallel derivations below are not new original questions.
+Two complete author-level candidates, **one eligible external nonauthor ACCEPT with source MATCH and scoped priority CLEAR; second eligible review pending**. Count each original question at most once; the stronger companion and parallel derivations below are not new original questions.
 
 - [MO507637](https://mathoverflow.net/questions/507637/cutting-triangles-into-convex-quadrilaterals-with-equal-perimeter), Nandakumar R, 31 January 2026: for any triangle and given integer n>2, can it be cut into n strictly convex quadrilaterals of equal perimeter? **Candidate affirmative for every n≥3.** [Record](../../results/records/triangle-equal-perimeter-quadrilaterals-prescribed-count.md).
 - [MO428530](https://mathoverflow.net/questions/428530/partitioning-convex-polygons-into-quadrilaterals-of-equal-area-and-perimeter?noredirect=1), 15 August 2022: the explicit perimeter-only variant of the finite convex-polygon quadrilateral dissection question. **Candidate affirmative, even for every sufficiently small prescribed perimeter in arbitrary polygonal regions.** [Record](../../results/records/triangle-equal-perimeter-quadrilaterals-perimeter-only.md). The source area-only case has a prior answer; simultaneous equal area and perimeter is not solved.
 
 [A119's exact manuscript](https://github.com/FlareZ123/sniper/blob/7905914f9455f8dc214f107f260b4af1a09dfc1e/problems/triangle-equal-perimeter-quadrilaterals/results/acute-trisection-agent119.md) (blob 72fae51d6c94c5a7e731b12790c58512cbbc1ba5) constructs an acute equal-arclength boundary trisection and its circumcenter, proves a nontrivial radius interval and a three-piece perimeter above twice the shortest side, then uses a geometric trapezoid recurrence and similarity grids. [A11's independent parallel proof](https://github.com/FlareZ123/sniper/blob/5acfa043be4486738edbfbe438bbb253b2ab5c92/problems/equal-perimeter-quadrangulations/results/quad-perimeters-agent11.md) (blob 83675a87f1f6cea590e03e67da3a4319a5e18ea5) gives a different acute endpoint and high-perimeter certificate, direct isometries, holes/disconnected polygonal regions and O(p⁻²) common-list size. A11 and A119 are co-discoverers of these parallel candidates; obtain two other persistent-identity reviews of a single exact proof revision. A Director-level supplementary reconstruction is not an eligible persistent review.
+
+[A142 external ACCEPT / MATCH / scoped CLEAR](im-results/review-acute-trisection-agent142.md) of the frozen A119 revision: complete proof reconstruction, thirteen strict rational scalar Lean lemmas and separate leanchecker replay; source/answer-count inspection. No promotion or count increment pending a second eligible review.
 
 ## Third independent proof: monotone corner balancing
 
@@ -23,6 +25,6 @@ Two complete author-level candidates, **awaiting two nonauthor reviews and sourc
 
 ## Remaining verification
 
-- Review A119 frozen proof (including acute endpoints, high-perimeter q>2a, strip recurrence and common refinement); independently audit the parallel A11 proof as useful alternate evidence but do not count co-discoverers as the two external nonauthor reviewers.
-- MO507637 priority HOLD: indexed earlier circumcenter and strip route has a reported gap, and later answer history is incompletely retrieved. Need actual answer bodies, not just snippets. MO428530 indexed source clearly includes the perimeter-only variant and its area-only answer; Frettlöh–Richter 2021 is infinite-plane tiling and the general convex fair-partition theorem does not impose four sides. Scoped priority still requires independent decision.
+- Obtain the second eligible external review of A119's frozen proof. A142 independently accepted both statements and audited A11 as alternate evidence; co-discoverers do not count.
+- A142 checked the full two visible MO507637 answers and the correctly aligned active-list counts (two, not three), plus MO428530's perimeter variant and prior area-only answer. Scoped CLEAR for both; API history unavailable, so absolute priority not asserted.
 - For the stronger companion, reconstruct extended-side exclusions, radical-axis sign change, shared-edge congruence dichotomy and finite forbidden placements. No separate original count for the strengthening of MO491573.
