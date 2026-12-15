@@ -1,0 +1,40 @@
+name: Agent42 even parallel suppressed-core theorem
+on:
+  push:
+    branches:
+      - ci/agent42
+    paths:
+      - '.github/workflows/agent42-parallel-suppressed-core.yml'
+      - 'problems/finite-group-label-palette/sims/ParallelSuppressedCore42.lean'
+      - 'problems/finite-group-label-palette/sims/check_parallel_suppressed_core42.py'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  formal-and-literal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/finite-group-label-palette/sims
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel check of exact formal source
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object problems/finite-group-label-palette/sims/ParallelSuppressedCore42.lean)" = 'e43ea6c2a3208a81f794fb0c18deb82ac13a5c2c'
+          lean --trust=0 -DwarningAsError=true --error=hasSorry problems/finite-group-label-palette/sims/ParallelSuppressedCore42.lean | tee /tmp/parallel-core42-lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool' /tmp/parallel-core42-lean.log
+          echo AGENT42_PARALLEL_CORE_LEAN_OK
+      - name: Independent literal witness regression
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object problems/finite-group-label-palette/sims/check_parallel_suppressed_core42.py)" = 'cd6eefe09817f7db1ab1a833ad34ba8b6d700d37'
+          python3 -u problems/finite-group-label-palette/sims/check_parallel_suppressed_core42.py
+          echo AGENT42_PARALLEL_CORE_LITERAL_OK
