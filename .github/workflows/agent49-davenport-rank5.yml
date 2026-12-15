@@ -5,6 +5,9 @@ on:
     paths:
       - 'problems/davenport-c6-rank5/sims/binary_support49.cpp'
       - 'problems/davenport-c6-rank5/sims/divisible_pairs49.cpp'
+      - 'problems/davenport-c6-rank5/sims/quotient_pairfree49.cpp'
+      - 'problems/davenport-c6-rank5/sims/coreline_dual49.cpp'
+      - 'problems/davenport-c6-rank5/sims/coreline_patterns49.py'
       - '.github/workflows/agent49-davenport-rank5.yml'
 permissions:
   contents: read
@@ -28,9 +31,25 @@ jobs:
           test "$(wc -l < /tmp/odd-support49.txt)" -eq 36
           g++ -std=c++17 -O3 -Wall -Wextra problems/davenport-c6-rank5/sims/divisible_pairs49.cpp -o /tmp/divisible49
           /tmp/divisible49 < /tmp/odd-support49.txt | tee /tmp/divisible49.log
+      - name: Short zero-block quotient and top socle constraints
+        shell: bash
+        run: |
+          set -euxo pipefail
+          g++ -std=c++17 -O3 -Wall -Wextra problems/davenport-c6-rank5/sims/quotient_pairfree49.cpp -o /tmp/quotient49
+          /tmp/quotient49 | tee /tmp/quotient49.log
+      - name: Affine-line pattern and exact dual certificates
+        shell: bash
+        run: |
+          set -euxo pipefail
+          python3 problems/davenport-c6-rank5/sims/coreline_patterns49.py /tmp/odd-support49.txt | tee /tmp/pattern49.log
+          g++ -std=c++17 -O3 -Wall -Wextra problems/davenport-c6-rank5/sims/coreline_dual49.cpp -o /tmp/coreline49
+          /tmp/coreline49 | tee /tmp/coreline49.log
       - uses: actions/upload-artifact@v4
         with:
           name: rank5-support-census
           path: |
             /tmp/support49.log
             /tmp/divisible49.log
+            /tmp/quotient49.log
+            /tmp/pattern49.log
+            /tmp/coreline49.log
