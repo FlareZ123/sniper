@@ -1,0 +1,31 @@
+name: Ouyang n15 finite-prime histogram frontier
+on:
+  push:
+    branches:
+      - ci/agent24
+    paths:
+      - .github/workflows/ouyang-finite15-hist-agent24.yml
+      - problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/histdual.cpp
+      - problems/ouyang-one-sided-restricted-sumsets/sims/agent24/audit_finite15_histogram.py
+permissions:
+  contents: read
+jobs:
+  exact-histogram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact integer histogram enumerator
+        run: g++ -O3 -std=c++17 -DSIZE=15 problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/histdual.cpp -o /tmp/histdual15
+      - name: Enumerate every admissible prime through 251
+        run: /tmp/histdual15 53 251 > /tmp/finite15-histogram.csv
+      - name: Validate complete prime range and expose low-multiplicity residuals
+        run: python3 problems/ouyang-one-sided-restricted-sumsets/sims/agent24/audit_finite15_histogram.py /tmp/finite15-histogram.csv | tee /tmp/finite15-histogram-summary.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ouyang-n15-finite-prime-histogram
+          path: |
+            /tmp/finite15-histogram.csv
+            /tmp/finite15-histogram-summary.txt
+          retention-days: 14
