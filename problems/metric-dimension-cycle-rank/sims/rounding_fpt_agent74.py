@@ -156,6 +156,21 @@ def self_test():
  sols=solve(domains,clauses,True)
  assert len(sols)==7 and all(s[1]==3 and s[5]==17 for s in sols)
  for s in sols:assert resolving(adj,4,14,cot,s)
+ # Exhaust every ordered BFS-root/gate pair on the first three family members.
+ checked_pairs=0
+ for k0 in (2,3,4):
+  graph,_=family(k0);n0=len(graph)
+  edge_set={(u,v) for u in range(n0) for v in graph[u] if u<v}
+  for root in range(n0):
+   h0,parent0=bfs(graph,root)
+   tree0={tuple(sorted((v,p))) for v,p in parent0.items() if p is not None}
+   cot0=edge_set-tree0
+   for gate in range(n0):
+    if gate==root:continue
+    ds0,cs0,_=build_csp(graph,root,gate,cot0);sol0=solve(ds0,cs0)
+    assert sol0 is not None and resolving(graph,root,gate,cot0,sol0)
+    checked_pairs+=1
+ assert checked_pairs==2628
  for k in (2,3,4,8,16,32,64):
   g,ct=family(k);ds,cs,_=build_csp(g,4,14,ct);s=solve(ds,cs)
   assert s is not None and resolving(g,4,14,ct,s)
@@ -185,6 +200,7 @@ def self_test():
   brute=[a for a in product(*ds) if not any(all(a[i]==v for i,v in q.items()) for q in cs)]
   assert set(solve(ds,cs,True))==set(brute)
  print("PASS: A61 graph-level CSP: 192 assignments, 16 clauses, 7 DRSs")
+ print("PASS: all 2628 BFS-root/gate pairs on k=2,3,4 family members")
  print("PASS: A61 parallel-ear family k=2,3,4,8,16,32,64")
  print("PASS: all component-edge compositions through c=18")
  print("PASS: 1000 deterministic random CSP comparisons")
