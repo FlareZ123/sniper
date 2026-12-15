@@ -12,6 +12,7 @@ on:
       - "problems/zhai-asymptotic-density/sims/check_finite_orbit_fractional18.py"
       - "problems/zhai-asymptotic-density/sims/review_agent104_farey.py"
       - "problems/zhai-asymptotic-density/sims/probe_zhai_mqplus2_agent78.py"
+      - "problems/zhai-asymptotic-density/sims/MissingCell78.lean"
 
 permissions:
   contents: read
@@ -40,6 +41,8 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
+      - name: Strictly check the missing-residue correction and cyclic compensation lemmas
+        run: lean --trust=0 --error=hasSorry problems/zhai-asymptotic-density/sims/MissingCell78.lean
       - name: Strictly check the proof arithmetic core
         run: lean --trust=0 --error=hasSorry problems/zhai-asymptotic-density/sims/FractionalOrbit18.lean
       - name: Strictly check the independent L-shape lemma
