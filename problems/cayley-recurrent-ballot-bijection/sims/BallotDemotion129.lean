@@ -60,7 +60,33 @@ theorem demote_strict_mono_off_v (hvi : v ≤ i) (a b : Nat)
       have hB : ¬ (v < b ∧ b ≤ i) := by omega
       simp [demote, hav, hbv, hA, hB]
       omega
+theorem promote_strict_mono_off_i (hvi : v ≤ i) (a b : Nat)
+    (hab : a < b) (hai : a ≠ i) (hbi : b ≠ i) :
+    promote i v a < promote i v b := by
+  have ha_ne : promote i v a ≠ v := by
+    intro h
+    have h' := congrArg (demote i v) h
+    rw [demote_promote_inverse hvi a] at h'
+    simp [demote] at h'
+    exact hai h'.symm
+  have hb_ne : promote i v b ≠ v := by
+    intro h
+    have h' := congrArg (demote i v) h
+    rw [demote_promote_inverse hvi b] at h'
+    simp [demote] at h'
+    exact hbi h'.symm
+  have hneq : promote i v a ≠ promote i v b := by
+    intro h
+    have h' := congrArg (demote i v) h
+    rw [demote_promote_inverse hvi a, demote_promote_inverse hvi b] at h'
+    omega
+  by_contra h
+  have hba : promote i v b < promote i v a := by omega
+  have hmono := demote_strict_mono_off_v hvi (promote i v b) (promote i v a) hba hb_ne ha_ne
+  rw [demote_promote_inverse hvi b, demote_promote_inverse hvi a] at hmono
+  omega
 end BallotDemotion129
 #print axioms BallotDemotion129.promote_demote_inverse
 #print axioms BallotDemotion129.demote_promote_inverse
 #print axioms BallotDemotion129.demote_strict_mono_off_v
+#print axioms BallotDemotion129.promote_strict_mono_off_i
