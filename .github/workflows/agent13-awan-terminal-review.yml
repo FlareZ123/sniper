@@ -1,0 +1,22 @@
+name: Agent 13 independent Awan terminal regression
+
+on:
+  push:
+    branches:
+      - ci/agent13-review
+    paths:
+      - problems/awan-sumset-popularity/sims/awan89_dual.py
+      - problems/awan-sumset-popularity/sims/awan89_small.py
+      - tests/test_awan89_terminal_dual_agent13.py
+      - .github/workflows/agent13-awan-terminal-review.yml
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reproduce terminal and support classification
+        run: python -m unittest discover -s tests -p test_awan89_terminal_dual_agent13.py -v
