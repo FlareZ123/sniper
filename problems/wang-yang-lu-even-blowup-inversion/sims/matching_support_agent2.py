@@ -70,34 +70,36 @@ ROW_PARITY_CUT = r"""
  // With m matching edges, col([Z,U])/W has dimension 8-m.
  // Hence the span of selected Z-row differences has dimension at most 8-m.
  // The threshold flags below activate rank-at-most-3/2/1 cuts for m>=5/6/7.
- auto atLeast = [&](int target) {
-   int flag = s.var();
-   int need = target - constant_edges;
-   int count = (int)edge_vars.size();
-   if (need <= 0) s.clause({flag});
-   else if (need > count) s.clause({-flag});
-   else {
-     vector<vector<int>> seq(count, vector<int>(need+1, 0));
-     for (int i=0; i<count; ++i) {
-       int upto = min(need, i+1);
-       for (int j=1; j<=upto; ++j) {
-         seq[i][j] = s.var();
-         if (j == 1) {
-           s.clause({-edge_vars[i], seq[i][j]});
-           if (i > 0 && seq[i-1][j]) s.clause({-seq[i-1][j], seq[i][j]});
-         } else {
-           if (i > 0 && seq[i-1][j]) s.clause({-seq[i-1][j], seq[i][j]});
-           if (i > 0 && seq[i-1][j-1]) s.clause({-edge_vars[i], -seq[i-1][j-1], seq[i][j]});
-         }
+ int count = (int)edge_vars.size();
+ int need5 = 5 - constant_edges, need6 = 6 - constant_edges, need7 = 7 - constant_edges;
+ int max_need = max(0, min(need7, count));
+ vector<vector<int>> threshold_seq;
+ if (max_need > 0) {
+   threshold_seq.assign(count, vector<int>(max_need+1, 0));
+   for (int i=0; i<count; ++i) {
+     int upto = min(max_need, i+1);
+     for (int j=1; j<=upto; ++j) {
+       threshold_seq[i][j] = s.var();
+       if (j == 1) {
+         s.clause({-edge_vars[i], threshold_seq[i][j]});
+         if (i > 0 && threshold_seq[i-1][j]) s.clause({-threshold_seq[i-1][j], threshold_seq[i][j]});
+       } else {
+         if (i > 0 && threshold_seq[i-1][j]) s.clause({-threshold_seq[i-1][j], threshold_seq[i][j]});
+         if (i > 0 && threshold_seq[i-1][j-1]) s.clause({-edge_vars[i], -threshold_seq[i-1][j-1], threshold_seq[i][j]});
        }
      }
-     s.clause({-seq[count-1][need], flag});
    }
+ }
+ auto threshold_flag = [&](int need) {
+   int flag = s.var();
+   if (need <= 0) s.clause({flag});
+   else if (need > count) s.clause({-flag});
+   else s.clause({-threshold_seq[count-1][need], flag});
    return flag;
  };
- int at_least_5 = atLeast(5);
- int at_least_6 = atLeast(6);
- int at_least_7 = atLeast(7);
+ int at_least_5 = threshold_flag(need5);
+ int at_least_6 = threshold_flag(need6);
+ int at_least_7 = threshold_flag(need7);
  int has_difference[16] = {};
  for (int d=1; d<16; ++d) has_difference[d] = s.var();
  for (const auto &edge : pair_edges) if (edge.difference) {
