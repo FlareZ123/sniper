@@ -11,6 +11,7 @@ on:
       - 'problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-disjoint-peak-exclusion-agent6.md'
       - 'problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-seven-bound-agent6.md'
       - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_seven_bound6.py'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_disjoint_peak6.py'
       - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_hexagon_review49.py'
       - '.github/workflows/perimeter-hexagon-agent49.yml'
 permissions:
@@ -31,6 +32,7 @@ jobs:
             problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-disjoint-peak-exclusion-agent6.md
             problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-seven-bound-agent6.md
             problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_seven_bound6.py
+            problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_disjoint_peak6.py
             problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_hexagon_review49.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
@@ -40,5 +42,7 @@ jobs:
         run: python -m pip install sympy==1.14.0
       - name: Run independent pinned algebra and domain regressions
         run: python3 problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_hexagon_review49.py
-      - name: Replay author symbolic identities
+      - name: Replay author disjoint-peak symbolic identities
+        run: python3 problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_disjoint_peak6.py
+      - name: Replay author seven-bound symbolic identities
         run: python3 problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_seven_bound6.py
