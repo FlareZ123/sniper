@@ -1,4 +1,4 @@
-name: Agent83 normalized weighted Ferrers n22 count envelopes
+name: Agent83 large streamed Ferrers n22 raw rates
 on:
   push:
     branches: [ci/agent83]
@@ -9,18 +9,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: problems/metered-permutation-invariance/sims
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libboost-dev
       - run: |
           set -euxo pipefail
           cd problems/metered-permutation-invariance/sims
-          g++ -O3 -march=native -std=c++20 -fopenmp -DORACLE weighted_ferrers_agent83.cpp -o /tmp/oracle
+          g++ -O3 -march=native -std=c++17 -fopenmp -DORACLE disk_ferrers_agent83.cpp -o /tmp/oracle
           export OMP_NUM_THREADS=2
-          /tmp/oracle 7 4 5 1 0 0 1 0 1 211 10 1 30
-          /tmp/oracle 7 4 5 1 0 0 1 1 -1 211 10 1 40
-          /tmp/oracle 8 5 5 2 0 0 2,1 0 1 211 10 1 24
-          /tmp/oracle 6 4 5 1 0 0 1 0 -1 211 10 1 12
-          /tmp/oracle 6 4 6 0 0 0 1 0 1 211 10 1 24
-          /tmp/oracle 8 5 5 1 0 0 2,1 1,0 -1 211 10 1 30
+          /tmp/oracle 7 4 5 1 0 0 1 0 1 2108 100 1
+          /tmp/oracle 7 4 5 1 0 0 1 1 -1 2108 100 1
+          /tmp/oracle 8 5 5 2 0 0 2,1 0 1 2108 100 1
+          /tmp/oracle 6 4 5 1 0 0 1 0 -1 2108 100 1
+          /tmp/oracle 6 4 6 0 0 0 1 0 1 2108 100 1
+          /tmp/oracle 8 5 5 1 0 0 2,1 1,0 -1 2108 100 1
   investigate:
     needs: oracle
     runs-on: ubuntu-latest
@@ -29,18 +28,19 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - {t: 10, sign: 1, L: 12, K: 5, old: 2, amp: 24, tag: lower}
-          - {t: 11, sign: -1, L: 11, K: 5, old: 2, amp: 12, tag: upper}
+          - {t: 10, sign: 1, L: 13, K: 5, old: 2, tag: lower}
+          - {t: 11, sign: -1, L: 12, K: 5, old: 2, tag: upper}
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: problems/metered-permutation-invariance/sims
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libboost-dev
       - run: |
           set -euxo pipefail
           cd problems/metered-permutation-invariance/sims
-          g++ -O3 -march=native -std=c++20 -fopenmp weighted_ferrers_agent83.cpp -o /tmp/weighted
-          OMP_NUM_THREADS=$(nproc) /tmp/weighted 22 ${{ matrix.t }} ${{ matrix.L }} ${{ matrix.K }} 0 0 ${{ matrix.old }} 0 ${{ matrix.sign }} 211 10 75 ${{ matrix.amp }} | tee /tmp/${{ matrix.tag }}.log
+          df -h /tmp
+          free -h
+          g++ -O3 -march=native -std=c++17 -fopenmp disk_ferrers_agent83.cpp -o /tmp/disk
+          OMP_NUM_THREADS=$(nproc) /tmp/disk 22 ${{ matrix.t }} ${{ matrix.L }} ${{ matrix.K }} 0 0 ${{ matrix.old }} 0 ${{ matrix.sign }} 2108 100 70 | tee /tmp/${{ matrix.tag }}.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
