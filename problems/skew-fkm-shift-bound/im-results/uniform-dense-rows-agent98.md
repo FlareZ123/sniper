@@ -18,7 +18,7 @@ For adjacent contiguous blocks with widths a,b, row counts s,t, overlap x and c=
 (a)_k/a^k=product_{j=0}^{k-1}(1+j/a)<=product_{j=0}^{k-1}(1+j/100).
 For s,t>=1 and s+t<=r<=15, the product of the two rising-factor corrections is at most
 product_{j=1}^{s+t-2}(1+j/100)<=product_{j=1}^{13}(1+j/100)
-=20661175893424445379/9765625000000000000<5/2.
+<5/2.
 The second factor's indices 1,...,t-1 are bounded termwise by s,...,s+t-2. The binomial coefficient is at most binom(14,7)=3432. Hence
 e<(5/2) binom(s+t-1,s-1)(a/b)^s whenever c>=b.
 
