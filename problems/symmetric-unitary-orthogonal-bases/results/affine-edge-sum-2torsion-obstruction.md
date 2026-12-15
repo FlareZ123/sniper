@@ -19,6 +19,14 @@ On the other hand, each vertex (t,x) occurs in exactly q−1 edges of its block.
     = (q−1) Σ_{t,x} π(L(t,x)) = 0 in C₂,
 because q−1 is even. Contradiction. ∎
 
+## The local block is not the obstruction
+
+For every odd prime power q ≡ 1 (mod 4), the standard quadratic-character matrix K on F_q is symmetric and satisfies K²=qI−J. With A=J−I, one obtains the flat hollow symmetric unitary
+```
+C = (sqrt(q−2) K + i A)/(q−1).
+```
+Indeed, KJ=JK=0, A²=I+(q−2)J, and KA=AK=−K, so CC*=I; for x≠y, |Cₓᵧ|²=((q−2)+1)/(q−1)²=1/(q−1). Thus the local block is available throughout q ≡ 5 (mod 8). The obstruction above is specifically at the global abelian pair-sum labeling stage, not at the local matrix stage.
+
 ## Scope
 
 This excludes the abelian pair-sum labeling mechanism, not the existence of symmetric-unitary orthogonal bases themselves. It does not apply when q ≡ 1 (mod 8): the 2-primary subgroup then has order at least four, and the unique-involution argument disappears. In particular, it does not obstruct the order-nine construction, whose auxiliary group has 2-rank two.
