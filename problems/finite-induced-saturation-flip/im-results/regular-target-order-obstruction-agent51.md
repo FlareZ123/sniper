@@ -1,0 +1,39 @@
+## Regular-target strict host-order obstruction (Agent 51)
+
+**Status: proved necessary bound; not a solution of Problem 8.1.** The argument applies to every finite simple regular target in the stated degree range. It uses only induced-saturation and exact degree counting. The arithmetic core is kernel-checked in [`sims/RegularSaturation51.lean`](../sims/RegularSaturation51.lean); a parameter sweep is in [`sims/check_regular_saturation51.py`](../sims/check_regular_saturation51.py).
+
+### Theorem
+
+Let `H` be a finite simple `k`-regular graph on `h` vertices, where `2 <= k <= h-3`. If a finite graph `G` is induced-`H`-saturated (H-free, and toggling any pair of distinct vertices creates an induced copy of H), then
+
+`|V(G)| >= h+3`.
+
+In particular, no regular target in this degree range has an induced-saturated host on `h`, `h+1`, or `h+2` vertices. This does **not** assert that no larger finite host exists.
+
+### Proof
+
+Write `n=|V(G)|`. Toggling a pair must create a copy containing that pair: otherwise the copy would already have been present in `G`, contrary to H-freeness. If `G` were empty, adding one edge could create a graph with only one edge, whereas `H` has at least `h` edges. If `G` were complete, deleting one edge could create a graph with only one nonedge, whereas `H` has at least `h` nonedges. Thus `G` is neither empty nor complete.
+
+There are no isolated vertices in `G`. If `x` were isolated, choose `y != x` and add `xy`. In the resulting induced H-copy, `x` corresponds to an endpoint of an edge of H; before the toggle its degree inside the copy is `k-1 >= 1`, contradicting isolation in G. Similarly, G has no universal vertex: if `x` were universal, delete an edge `xy`; in the resulting H-copy, `x` corresponds to an endpoint of a nonedge of H, and its degree in the original G-induced set is `k+1 <= h-2`, contradicting universality.
+
+Fix any vertex `x`. Since it has a neighbor `y`, deleting `xy` produces an induced H on some h-set W; the degree of x inside G[W] is `k+1`. Hence `d_G(x) >= k+1`. Since x also has a nonneighbor z, adding `xz` produces an induced H; before the toggle, x has degree `k-1` inside that h-set, so it has `h-k` nonneighbors there. Hence `d_complement(G)(x) >= h-k`. Adding gives `n-1 >= (k+1)+(h-k)=h+1`, so `n >= h+2`.
+
+It remains to exclude equality. Suppose `n=h+2`. The two degree lower bounds must then both be equalities at every vertex, so G is `(k+1)`-regular.
+
+Take an edge `xy` of G. Deleting it yields an induced H on `W=V(G)\\{u,v}`. In G[W], the defect endpoints x,y have degree `k+1`, and every other vertex has degree k. Since G is `(k+1)`-regular, neither u nor v is adjacent to x or y, and every one of the other h-2 vertices has exactly one neighbor in `{u,v}`. If `epsilon=1_{uv in E(G)}`, counting the degrees of u,v gives
+
+`2(k+1) = (h-2) + 2 epsilon`,
+
+so h is either `2k+4` or `2k+2`.
+
+Take instead a nonedge `xy` of G. Adding it yields an induced H on `W=V(G)\\{u,v}`. In G[W], x,y have degree `k-1`, while the other h-2 vertices have degree k. To reach degree `k+1` in G, each of x,y must be adjacent to both u,v, and each other vertex of W must be adjacent to exactly one of them. With `eta=1_{uv in E(G)}`, the degree sum of u,v is
+
+`2(k+1) = (h+2) + 2 eta`,
+
+so h is either `2k-2` or `2k-4`. The two sets of possibilities are disjoint, a contradiction. Therefore `n != h+2`, and `n >= h+3`. QED.
+
+### Scope and next obligation
+
+This gives a uniform exact lower bound on every possible finite saturated host for every regular H with minimum degree and minimum codegree at least two. The strict `h+2` exclusion is the useful part; the crude degree inequalities alone give only `h+2`.
+
+The argument does not address hosts of order `h+3` or larger. In particular it does not produce an infinite family with no finite induced-saturated host and does not change the verified solution count for Problem 8.1. A next step is to analyze the `h+3` case: the same inequalities force every host degree to be either `k+1` or `k+2`, and each pair-toggle witness imposes a three-vertex outside-neighborhood profile. Any extension must exploit compatibility among these profiles rather than treating each pair independently.
