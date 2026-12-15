@@ -1,0 +1,15 @@
+name: Agent54 signed CRT circulant proof regression
+on:
+  push:
+    branches: [ci/agent54]
+    paths:
+      - 'problems/fooling-set-circulant-rank/sims/check_crt.py'
+      - '.github/workflows/agent54-fooling-set-circulant.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/fooling-set-circulant-rank
+      - run: python3 problems/fooling-set-circulant-rank/sims/check_crt.py
