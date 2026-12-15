@@ -1,0 +1,31 @@
+name: Agent129 rank-three nine-pure exclusion
+on:
+  push:
+    branches:
+      - ci/agent129
+    paths:
+      - 'problems/davenport-c6-rank5/sims/pairfree_rank3_ninepure129.cpp'
+      - '.github/workflows/agent129-rank3-ninepure.yml'
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build exact finite checker
+        run: g++ -O3 -std=c++17 problems/davenport-c6-rank5/sims/pairfree_rank3_ninepure129.cpp -o /tmp/rank3-ninepure
+      - name: Replay Fourier and joint socle exclusions
+        shell: bash
+        run: |
+          set -euo pipefail
+          /tmp/rank3-ninepure | tee rank3-ninepure.log
+          grep -Fx 'PASS: no rank-three 3+3+3 pure-core configuration' rank3-ninepure.log
+      - name: Preserve exact transcript
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent129-rank3-ninepure
+          path: rank3-ninepure.log
+          if-no-files-found: warn
