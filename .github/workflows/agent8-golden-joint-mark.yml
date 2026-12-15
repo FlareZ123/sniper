@@ -1,0 +1,30 @@
+name: Agent8 exact joint two-mark separation
+on:
+  push:
+    branches: [ci/agent8]
+    paths:
+      - 'problems/imaginary-independence-root-minimum/sims/generate_joint_mark8.py'
+      - 'problems/imaginary-independence-root-minimum/sims/JointMark8.cpp'
+      - 'problems/imaginary-independence-root-minimum/sims/joint-mark8-origins.json'
+      - 'problems/imaginary-independence-root-minimum/sims/GoldenJointMark8.lean'
+      - 'problems/imaginary-independence-root-minimum/im-results/golden-joint-mark-agent8.md'
+      - '.github/workflows/agent8-golden-joint-mark.yml'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - run: |
+          p=problems/imaginary-independence-root-minimum/sims
+          OPENBLAS_NUM_THREADS=1 python "$p/generate_joint_mark8.py" "$p/joint-mark8-origins.json"
+          g++ -O3 -std=c++17 "$p/JointMark8.cpp" -o /tmp/jointmark8
+          for i in 0 1 2 3; do /tmp/jointmark8 < "regen-$i.txt"; done
+          sha256sum regen-*.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-joint-rectangle-certificates
+          path: regen-*.txt
