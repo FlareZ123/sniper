@@ -1,5 +1,7 @@
 """Expanded exact regression tests for the agent-77 off-diagonal row-core flux."""
 
+from fractions import Fraction as Q
+
 from rowcorefull77 import certificate, flux
 
 
@@ -30,7 +32,7 @@ def top_previous_sweep(limit=150):
             assert top.keys() == previous.keys()
             for S in top:
                 for x, y in zip(top[S], previous[S]):
-                    assert x <= (3 * K / 4) * y
+                    assert x <= Q(3 * K, 4) * y
                     coefficients += 1
             cases += 1
     return cases, coefficients
