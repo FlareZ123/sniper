@@ -11,6 +11,8 @@
    bundles and checks the constructed witness.
 3. An odd twisted cycle bundle over a connected regular bipartite fiber with
    bipartition-preserving monodromy has a half-size induced matching witness.
+4. A six-generator example with two disjoint odd circuits has only nonbipartite
+   one-step deletion kernels, despite all deletion quotients being C3.
 """
 from itertools import product, permutations
 
