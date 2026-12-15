@@ -1052,3 +1052,7 @@ Draw 16 selected issue-directed normal research. Claimed Agent50 after its prior
 
 ## Run refinement 2 (2026-12-15)
 Improved the first adaptive allocation: the transferred local estimate has objective sum N_j(ell^(A0+1) v_j^-5 + v_j^-7), so the dominant ell term is optimized by v_j=N_j^(1/7)/(sum N_i^(2/7))^(1/2), not the earlier 1/9 allocation. This gives the cleaner exact cost (ell^(A0+1)+q)(sum N_j^(2/7))^(7/2); Holder bounds the moment by n_H q^(5/2). Replaced the manuscript, README synthesis, Python regression, and Lean finite checks accordingly. The earlier 1/9 calculation was valid but suboptimal for the dominant v^-5 term; it is superseded.
+
+
+## Run refinement 4 (2026-12-15)
+Optimized A25's local singular-value cutoff: with bad-dimension numerator Delta~sqrt(M) ell^(A0+1) and cap cost s^2/(M r_j^2), choose s~sqrt(M) r_j^(2/3) ell^((A0+1)/3). For r_j above C ell^(A0-1/2), this dominates the polynomial degree; below that threshold the trace bound is absorbed by r_j^(-2/3)ell^(2(A0+1)/3). Local logarithmic loss E=2(A0+1)/3. After weighted A137 union Cauchy, X_j~N_j r^(-2/3)ell^E v_j^(-17/3); minimizing sum sqrt(X_j) gives v_j~N_j^(3/29), P=sum N_j^(6/29), and high term ell^E P^(29/6). Holder yields n_H q^(23/6), so uniform exponent improves to max(B0,2A0/3+9/2). Replaced proof, README synthesis, Python and Lean tests; exact Python and Lean checks pass locally. Inherited A25/A96/A137 inputs remain pending independent review.

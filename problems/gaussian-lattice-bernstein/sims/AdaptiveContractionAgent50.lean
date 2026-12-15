@@ -3,16 +3,14 @@ import Lean
 namespace AdaptiveContractionAgent50
 
 def moments (xs : List Nat) : Nat × Nat :=
-  let s := xs.foldl (fun a x => a + x^2) 0
-  let u := xs.foldl (fun a x => a + x^7) 0
-  (s, u)
+  let p := xs.foldl (fun a x => a + x^6) 0
+  let n := xs.foldl (fun a x => a + x^29) 0
+  (p, n)
 
 def momentBound (xs : List Nat) : Prop :=
-  let (s, u) := moments xs
-  s^7 ≤ xs.length^5 * u^2
+  let (p, n) := moments xs
+  p^29 ≤ xs.length^23 * n^6
 
--- Exact kernel-checked instances; the general power-mean inequality is
--- proved analytically by Holder in the accompanying manuscript.
 theorem profile_1_2 : momentBound [1, 2] := by
   unfold momentBound moments
   decide
