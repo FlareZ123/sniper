@@ -1,0 +1,24 @@
+name: Agent43 guarded real-pole checkpoint
+on:
+  push:
+    branches:
+      - ci/agent43
+    paths:
+      - .github/workflows/agent43-real-pole-publish.yml
+      - scripts/agent43_real_pole_publish.py
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent43'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/agent43_real_pole_publish.py
+          sparse-checkout-cone-mode: false
+      - name: Replay exact prepared data with lease and dependency guards
+        run: python3 scripts/agent43_real_pole_publish.py
