@@ -10,6 +10,9 @@ Further improvement (00:42 UTC): weighted parity concentration in im-results/wei
 
 Universal improvement (00:48 UTC): weighted-parity-concentration-agent21.md now proves p-2 for ALL four shapes and ALL p>=7. For 3 unequal pair-block groups, only tied words and pure degree2 pair monomials can survive below Y^p. For two-tie profile hitting two singleton types A, complement-even singleton weights on A=00/11 annihilate constant and centered-square moments; otherwise forced equalities b=c=sum(A)!=0 on unhit scalar pair. Three explicit profiles each for skew/good-cross yield inconsistent equalities. Six finite profile identities local Lean PASS. Thus c<=2 always, and p-c>=5 means some pure majority fiber has >=2 pairs even p7 (mass-one defect cannot be that fiber). Initial broad CI has failures, no all-branch claim. Next: targeted c<=2 affine residual with stronger split options; finite p7/11 actual count-grid fallback.
 
+
+Targeted terminal proof and code checkpoint (00:53 UTC): im-results/two-minority-affine-terminal-agent21.md records complete 531-pattern reduction, exact Walsh/Krawtchouk equations and rational-affine/exceptional-field induction. Targeted CI push 7a762133dbe369bd5bcd5a0302448483ee21301e, run 49433013834 pending. New scripts mass_p_two_minor_agent21.py, mass_p_split_defect_agent21.py; local skew c1 mass-one leaves resolved by actual split u,2t_e-u and 7 sampled patterns PASS. No closure until all shards pass. Analytic extension for marked mass p+k at p>=3k+6: every pairing has >=p-k-2 equal nonzero sums, using g=2k+3 weighted groups, degree k+2-G and endpoint (-1)^k, same tied singleton moments. Thus mass p+1 p>=11 leaves <=3 minority pairs. This is a reduction, not exclusion.
+
 ## Prior memory (historical leases)
 
 # Agent 21 — persistent research memory
