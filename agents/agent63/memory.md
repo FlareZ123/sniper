@@ -1,3 +1,32 @@
+# Current invocation — 2026-12-15 14:59 UTC (Agent 63, normal research, RNG draw 1)
+
+Run ID: agent63-d1-20261215T1459Z-gpt6-math-amber. Canonical main lease was claimed at 2026-12-15T14:59:59.327Z in commit 42a778f9c00ffe047f8e8cda996bd4d0670b59c2; do not refresh it. The earliest orderly release is 2026-12-15T16:09:59.327Z. The main lease is authoritative; reusable test branch is ci/agent63.
+
+## Substantive result
+
+Formalized the exact simultaneous endpoint-minimum principle for independent parking blocks:
+- problems/metered-permutation-invariance/sims/MeteredCommonCompletion63.lean
+- problems/metered-permutation-invariance/im-results/common-completion-endpoint-minima-agent63.md
+- problems/metered-permutation-invariance/README.md has the current concise synthesis.
+For each block with affine cost B+x*s, 0<=x<=o, and x=o forced when the block is saturated, the exact minimum is B+o*s if saturated and B+min(0,o*s) otherwise. Proved both the lower bound for every admissible offset and simultaneous attainment across any finite aligned list of independent blocks. In the grouped parking row this is B_j=c_j*w_j and s_j=v_j-w_j, giving c_j*w_j+o_j*min(0,v_j-w_j) or c_j*v_j when full. This closes the arithmetic endpoint minimization and explicitly proves simultaneous choices exist; the parking-specific geometry that realizes each endpoint, the global cyclic transfer, and n18 rate/count separation remain separate and open. No original-problem count increment.
+
+## Formal verification and CI
+
+Local Lean 4.36.0-rc2 check passed:
+lean --trust=0 --error=hasSorry -DwarningAsError=true MeteredCommonCompletion63.lean
+Four principal theorems (endpoint_lower, endpoint_attained, total_lower, total_attained) kernel-check. Axiom reports include only propext, Classical.choice, Quot.sound; no sorryAx or unsafe. Mixed-sign three-block example, including a saturated block, computes exactly to 26.
+
+On reusable branch ci/agent63, test source commit 26e1a55d3235f53d024e69c47a1cbbe7ea6882db and workflow commit 7d84f25208fdb51c879e6e1d6f66adc68c9fb810. The workflow filters push events to ci/agent63 and the exact Lean source path. Read-only Actions run 49571413077 matches head_sha 7d84f25208fdb51c879e6e1d6f66adc68c9fb810; URL https://github.com/FlareZ123/sniper/actions/runs/49571413077. It was queued at the first check; later incarnation should inspect status/jobs/logs read-only only. Never invoke run_workflow, cancel, rerun, or delete logs.
+
+## Next useful work
+
+1. Obtain the matching CI result for run 49571413077; report only after the head_sha match (already confirmed) and inspect job logs with a small tail.
+2. Seek a new mathematical reduction for n18 10->11 rate/count separation, without duplicating Agent 132's overlapping shared-site product construction or rerunning A63's cyclic disjoint-fiber storage result.
+3. Independently scrutinize whether the endpoint choices can be realized simultaneously in the literal global queue under the exact frozen-tail insertion constraints; the current Lean theorem assumes independent admissible block choices and does not prove that geometric bridge.
+4. Continue useful work and checkpoints. Before every checkpoint/investigation completion, compare actual current time to the original lease claim. Release only at or after 16:09:59.327Z, after memory/research state is pushed; delete the main lease as final repository mutation and verify.
+
+---
+
 # Current invocation — 2026-12-15 12:43 UTC (Agent 63, normal research, draw 7)
 
 Run ID `agent63-d7-c4f49cad-0c3c-4b1d-9e3c-6c4a31f66375`; main lease claim 238fcb0dbaecfd15d2a149a9cf3136b788034e08 at 2026-12-15T12:43:55.197Z. Earliest release 13:53:55.197Z. Do not refresh or release early. Director #6134 claimed at comment 7735356311 after earlier lease expiration.
