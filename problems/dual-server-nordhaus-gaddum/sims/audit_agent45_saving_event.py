@@ -3,6 +3,8 @@
 from fractions import Fraction
 from itertools import combinations
 from math import comb
+from pathlib import Path
+import importlib.util
 
 def H(n, k, h):
     # Probability that h fixed target vertices avoid a uniformly chosen k-set.
@@ -72,11 +74,36 @@ def test_center_selection_and_event_guard():
     # With no W blue seeds, x red, and v,w,z avoiding W red seeds,
     # v and w are blue-deficient (their sole T-neighbor is red x).
 
+def test_actual_a81_saving_function():
+    # Exercise the actual saving() implementation, not a copied guard.
+    verifier = Path(__file__).with_name("order26-six-agent81") / "verify_completion.py"
+    spec = importlib.util.spec_from_file_location("a81_verify_completion", verifier)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    M = (0, 0, 4, 9, 10)
+    r = (0, 0, 1, 0, 0)
+    b = (0, 0, 1, 0, 0)
+    assert module.saving(M, True, 0, r, b) == Fraction(1,2)
+    # Three blue seeds in K19 give a large triple-avoidance probability,
+    # but the actual A81 saving function must award zero.
+    MK = (0, 0, 4, 0, 19)
+    rk = (0, 0, 1, 0, 0)
+    bk = (0, 0, 0, 0, 3)
+    assert H(19, 3, 3) == Fraction(560,969)
+    assert module.saving(MK, True, 0, rk, bk) == 0
+    # In repair=0, two fixed centers in one region use the exact
+    # without-replacement pair probability in both orientations.
+    M0 = (0, 4, 4, 9, 10)
+    r0 = (0, 2, 0, 0, 0)
+    b0 = (0, 2, 0, 0, 0)
+    assert module.saving(M0, False, 0, r0, b0) == Fraction(1,3)
+
 def main():
     test_hypergeometric_identity()
     test_lower_bound_over_unknown_flag_split()
     test_center_selection_and_event_guard()
-    print("PASS: exact hypergeometric avoidance, flag-split lower bounds, center-selection factors, and zero-W-blue-seed guard")
+    test_actual_a81_saving_function()
+    print("PASS: exact hypergeometric avoidance, actual A81 saving guards, center/pair selection factors, and K19 zero-saving case")
 
 if __name__ == "__main__":
     main()
