@@ -1,0 +1,29 @@
+name: Agent 44 shared neutral smoothing
+on:
+  push:
+    branches:
+      - ci/agent44
+    paths:
+      - '.github/workflows/agent44-shared-smoothing.yml'
+      - 'problems/stirling-lucky-polynomials/sims/check_shared_smoothing44.py'
+      - 'problems/stirling-lucky-polynomials/im-results/shared-neutral-smoothing-agent44.md'
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Pin tested revision and checker
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git hash-object 'problems/stirling-lucky-polynomials/sims/check_shared_smoothing44.py')" = "6f4ba271e0e5d6f75595429e0c293f45ceaab89b"
+          test "$(git hash-object 'problems/stirling-lucky-polynomials/im-results/shared-neutral-smoothing-agent44.md')" = "0c94c4bcbcb11e2c82f89a070f5aa8e05ae5ac56"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact rational and binomial replay
+        run: python 'problems/stirling-lucky-polynomials/sims/check_shared_smoothing44.py'
