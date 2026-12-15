@@ -1,0 +1,45 @@
+name: Agent 62 exact MAK clipped-core certificates
+
+on:
+  push:
+    branches:
+      - ci/agent62
+    paths:
+      - problems/mahonian-positive-representations/sims/mak_clip62.py
+      - .github/workflows/agent62-mak-clip.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Exact graph potentials and literal certificates
+        working-directory: problems/mahonian-positive-representations/sims
+        run: |
+          set -euo pipefail
+          python mak_clip62.py --strip 0 --span 3 --maxn 7 --catalogue | tee mak-clip0.log
+          python mak_clip62.py --strip 1 --span 3 --maxn 7 --catalogue --cert-key ccccccccccbcbccccccccccdccbcdcbcdd --cert-key dcbccc9bf9a7cefccccaceababbcdcaecc | tee mak-clip1.log
+          grep -F 'passes 34 of 186 joint 0' mak-clip0.log
+          grep -F 'passes 140 of 186 joint 29' mak-clip1.log
+      - name: Larger hierarchy on remaining laws
+        working-directory: problems/mahonian-positive-representations/sims
+        run: |
+          set -euo pipefail
+          mapfile -t remaining < <(python -c 'import ast;print(*ast.literal_eval(next(x[12:] for x in open("mak-clip1.log") if x.startswith("fail labels "))),sep="\n")')
+          python mak_clip62.py --strip 2 --span 3 --maxn 7 --catalogue --only "${remaining[@]}" | tee mak-clip2.log
+      - name: Preserve exact diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent62-mak-clip
+          path: problems/mahonian-positive-representations/sims/mak-clip*.log
