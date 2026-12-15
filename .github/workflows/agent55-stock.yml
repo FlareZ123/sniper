@@ -1,0 +1,42 @@
+name: Agent 55 comparison-stock exact replay
+on:
+  push:
+    branches:
+      - ci/agent55
+    paths:
+      - '.github/workflows/agent55-stock.yml'
+      - 'problems/khamseh-safareh-double-star-ramsey/sims/surplus_two_stock55.cpp'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [six, seven-five-targets, seven-four-root, seven-four-t1, seven-four-t2, seven-four-t3, seven-four-t4, seven-three-root, seven-three-t1, seven-three-t2, seven-three-t3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/khamseh-safareh-double-star-ramsey/sims
+      - run: g++ -O3 -std=c++17 -Wall -Wextra -Werror problems/khamseh-safareh-double-star-ramsey/sims/surplus_two_stock55.cpp -o /tmp/stock55
+      - name: Replay exact cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "${{ matrix.case }}" in
+            six)
+              /tmp/stock55 4 4 5 1 1 1 1 1 3
+              /tmp/stock55 4 4 5 1 1 1 1 2 2
+              /tmp/stock55 3 4 5 1 1 1 1 1 3
+              /tmp/stock55 3 4 5 1 1 1 1 2 2
+              /tmp/stock55 2 4 5 1 1 1 1 2 2
+              ;;
+            seven-five-targets) /tmp/stock55 5 5 6 1 1 1 1 1 1 2 ;;
+            seven-four-root) STOCK_CASE=0 /tmp/stock55 4 4 6 1 1 1 1 1 1 2 ;;
+            seven-four-t*) STOCK_CASE="${{ matrix.case }}" ; STOCK_CASE="${STOCK_CASE##*t}" /tmp/stock55 4 4 6 1 1 1 1 1 1 2 ;;
+            seven-three-root) STOCK_CASE=0 /tmp/stock55 3 5 6 1 1 1 1 1 1 2 ;;
+            seven-three-t*) STOCK_CASE="${{ matrix.case }}" ; STOCK_CASE="${STOCK_CASE##*t}" /tmp/stock55 3 5 6 1 1 1 1 1 1 2 ;;
+          esac
