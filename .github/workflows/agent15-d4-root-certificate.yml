@@ -1,0 +1,26 @@
+name: Agent 15 d4 exact shifted-root certificate
+on:
+  push:
+    branches:
+      - ci/agent15
+    paths:
+      - '.github/workflows/agent15-d4-root-certificate.yml'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/shifted_d4_cutoff15.py'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/shifted_d4_finite15.cpp'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact analytic interval certificate
+        run: python3 problems/nested-binomial-hypergraph-log-concavity/sims/shifted_d4_cutoff15.py
+      - name: Compile exact finite residual checker
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libgmp-dev
+          g++ -O3 -std=c++17 problems/nested-binomial-hypergraph-log-concavity/sims/shifted_d4_finite15.cpp -lgmpxx -lgmp -o /tmp/shifted-d4-finite15
+      - name: All finite even t from 4 through 254
+        run: /tmp/shifted-d4-finite15
