@@ -196,6 +196,10 @@ def run():
                     if w not in C and sp(C+[w]): C.append(w)
                 P,rows=pack(C,e,L);count2+=1
                 high+=sum(w.count('b')>2 for w in C)
+                D=[w for w in C if w.count('a')!=e]
+                d=max(w.count('b') for w in D);j=int(e in decmap(X,Y))
+                delta=1-sum(p**w.count('a')*q**w.count('b') for w in D)
+                assert delta>=p**e*q**(2*d+2+j)
     assert count2==296 and high==268
     print('arbitrary high rank fixtures',count2,'words with B>2',high)
 
