@@ -1,0 +1,31 @@
+name: Agent 84 fractional finite-orbit review checks
+on:
+  push:
+    branches:
+      - ci/agent84
+    paths:
+      - agents/agent84/.lease.json
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/zhai-asymptotic-density/im-results/fractional-finite-orbit-agent18.md
+            problems/zhai-asymptotic-density/sims/FractionalOrbit18.lean
+            problems/zhai-asymptotic-density/sims/check_finite_orbit_fractional18.py
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean
+        run: |
+          curl -L --fail --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Lean strict arithmetic checks
+        run: lean --trust=0 --error=hasSorry problems/zhai-asymptotic-density/sims/FractionalOrbit18.lean
+      - name: Independent exact inverse-orbit and Dijkstra replay
+        run: python3 problems/zhai-asymptotic-density/sims/check_finite_orbit_fractional18.py
