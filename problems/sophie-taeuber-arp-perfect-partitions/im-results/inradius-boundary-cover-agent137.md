@@ -28,7 +28,15 @@ Summing over the arrangement cells gives an area bound proportional to \(W\) tim
 
 This argument does **not** rely on a nonconvex cell's global axial width controlling its inscribed square. More importantly, for the reciprocal graph one can avoid clipped arrangement cells altogether.
 
-Let \(G\) be the connected plane reciprocal graph and let \(K\) be the union of the closures of all bounded faces. Each bounded face is an elementary lattice triangle. Take the connected components \(K_\alpha\) of \(K\), grouping closures that meet even at a cut vertex or along a nested cycle. Every bounded component of the complement of \(K_\alpha\) would be a bounded face of \(G\); its closure would be included in \(K\) and, if enclosed by \(K_\alpha\), would meet \(K_\alpha\) along the separating graph cycle. This contradicts maximality of the component. Thus each \(K_\alpha\) has no holes. If its boundary has pinch vertices, split it there into simple polygonal pieces; the pieces have disjoint interiors and their boundary lengths sum to \(P_\alpha\).
+Let \(G\) be the connected plane reciprocal graph and let \(K\) be the union of the closures of all bounded faces. Each bounded face is an elementary lattice triangle. Take the connected components \(K_\alpha\) of \(K\), grouping closures that meet even at a cut vertex or along a nested cycle.
+
+Each \(K_\alpha\) has no holes. Indeed, suppose a bounded component \(H\) of \(\mathbb R^2\setminus K_\alpha\) existed. Its boundary is contained in \(G\) and contains a separating closed graph walk. The face(s) immediately on the \(H\)-side of the separating cycle are bounded faces of \(G\), and their closures meet \(K_\alpha\) along the cycle edges. The planar dual is connected; following dual edges through the faces inside \(H\) shows that the closure of every bounded face in \(H\) belongs to the same component \(K_\alpha\). Thus \(H\) is already filled by \(K_\alpha\), a contradiction. This also handles nested cycles joined by bridges: bounded faces on both sides of an inner cycle have closures meeting along that cycle and are grouped into the same \(K_\alpha\). If a component boundary has pinch vertices, split it there into simple polygonal pieces; the pieces have disjoint interiors and their boundary lengths sum to \(P_\alpha\).
+
+A boundary edge of \(K_\alpha\) cannot have a bounded face on its other side, since that face closure would meet \(K_\alpha\) along the edge and belong to the same component. Thus every such edge is incident to the unbounded face. Each is traversed once in the unbounded-face boundary walk; bridges with the unbounded face on both sides are not in \(K\) and are counted twice in that walk. Therefore the sum of all piece-boundary lengths is at most \(P\), the unbounded-face boundary-walk length. Any disk contained in one of these pieces is tiled by bounded elementary faces, so a sufficiently large disk would contain a full-neighbor lattice square in \(G\). The A18 no-square theorem therefore gives \(\rho=O(W)\) for every piece. Applying the boundary-net lemma and summing yields the stronger global estimate
+\[
+  F=O(WP),
+\]
+where \(F\) is the number of bounded elementary faces. This eliminates the factor \(Q+1\) from the arrangement-cell perimeter argument entirely, provided the reciprocal graph has the stated connected plane embedding and all bounded faces are elementary triangles.
 
 To use the A18 input at a subpolynomial scale, diagonalize its fixed-exponent statement. For each integer k>=1, choose N_k so that for all n>=N_k there is no full-neighbor square of side n^(1/k); enlarge the N_k so they increase strictly. For N_k<=n<N_(k+1), put W(n)=ceil(n^(1/k)). Then k(n)->infinity, W=n^(o(1)), and the reciprocal graph contains no full-neighbor square of side W (adjust N_k by a fixed factor if the lattice-disk containment constant requires it). This is an existence/diagonal argument, not an effective threshold.
 
@@ -39,6 +47,18 @@ The boundary edges of these components are incident to the unbounded face. There
 where \(F\) is the number of bounded elementary faces. This eliminates the factor \(Q+1\) from the arrangement-cell perimeter argument entirely, provided the reciprocal graph has the stated connected plane embedding and all bounded faces are elementary triangles.
 
 Combining \(F=2r-P-2\) with \(F\le CWP\) gives \(P\ge (2r-2)/(CW+1)\). This is stronger than the proposed \(P\gg r/((Q+1)W)\). The subsequent long-corridor extraction still needs a separate proof: the global perimeter lower bound alone does not identify a long straight exterior run with the precise A104 endpoint/cap hypotheses.
+
+## Conditional corridor consequence
+
+The inradius bound gives a cleaner input to the remaining corridor extraction. A24's divisor estimate gives \(q=Q+1=n^{o(1)}\), and the diagonal scale above gives \(W=n^{o(1)}\). Since \(F=2r-P-2\) and \(F=O(WP)\), we have \(P\gg r/W\). If the exterior boundary walk splits into \(O(q)\) straight runs and one such run can be upgraded to a complete corridor, its length satisfies
+\[
+ m\gg \frac{r}{qW}=r n^{-o(1)}.
+\]
+If the complete corridor has \(h\) rows and its \(mh\) sites/faces are charged injectively to the \(O(r)\) reciprocal graph, then
+\[
+ h\ll \frac{r}{m}\ll qW=n^{o(1)}.
+\]
+For polynomial \(r\), these are exactly the length and height scales in A104's wedge-corridor obstruction. Thus the new lemma removes the extra arrangement-cell factor and the exponent-20 estimate is unnecessary **once** the complete-corridor extraction is proved. The remaining substantive gap is precisely that upgrade: a long straight exterior run alone has not yet been shown to contain a complete corridor with A104's two-parent-side endpoint and no-extra-contact hypotheses. A one-row strip would also need the exact hypotheses of A104's separate bridge theorem. This conditional implication is not being promoted to an established Q10.2 theorem.
 
 ## Lean scope
 
