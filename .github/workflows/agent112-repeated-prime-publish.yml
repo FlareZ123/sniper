@@ -1,0 +1,34 @@
+name: Agent112 guarded repeated-prime publication
+on:
+  push:
+    branches:
+      - ci/agent112
+    paths:
+      - '.github/workflows/agent112-repeated-prime-publish.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay exact prepared data using guarded repository publisher
+        env:
+          PREPARED: '5813db3d7c770e54d3450666810ee435291ddeea'
+          AGENT: agent112
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent112-d14-20261215T0522Z-directed-olive-9d6c'
+          CLAIMED_AT: '2026-12-15T05:22:50.668Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
