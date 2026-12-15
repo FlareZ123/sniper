@@ -5,6 +5,7 @@ on:
     branches: [ci/agent46]
     paths:
       - '.github/workflows/agent46-nine-mode-fourth-moment.yml'
+      - 'problems/papanicolaou-universal-bilateral-coupling/README.md'
       - 'problems/papanicolaou-universal-bilateral-coupling/im-results/nine-mode-fourth-moment-agent46.md'
       - 'problems/papanicolaou-universal-bilateral-coupling/sims/nine_mode_fourth_moment_agent46.py'
       - 'problems/papanicolaou-universal-bilateral-coupling/sims/NineModeFourthMoment46.lean'
