@@ -131,6 +131,8 @@ def csp_exclusions(w,q,F,h,selected_gap):
                for i,p in enumerate(palettes))
     assert all(survive(r,p,h if i==selected else h-1)
                for i,(r,p) in enumerate(zip(rr,palettes)))
+    assert all(survive_literal(r,p,h if i==selected else h-1)
+               for i,(r,p) in enumerate(zip(rr,palettes)))
     assert all(any(all(result[i]>>c&1 for i in range(a,b+1))
                    for c,a,b in opts) for opts in cuts)
     return palettes
