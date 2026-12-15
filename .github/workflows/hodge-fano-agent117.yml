@@ -1,0 +1,45 @@
+name: Fano Hodge torsion 70 vertices (Agent 117)
+on:
+  push:
+    branches:
+      - ci/agent117
+    paths:
+      - 'problems/simplicial-hodge-torsion/sims/check_fano70.py'
+      - 'problems/simplicial-hodge-torsion/sims/FanoHodge70.lean'
+      - '.github/workflows/hodge-fano-agent117.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/simplicial-hodge-torsion/sims/check_fano70.py
+            problems/simplicial-hodge-torsion/sims/FanoHodge70.lean
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Replay exact integral homology and Lean certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/simplicial-hodge-torsion/sims
+          test "$(git hash-object check_fano70.py)" = d130d7675d57d22bb657f8a19a53a478d90800ec
+          test "$(git hash-object FanoHodge70.lean)" = be8e41e7ef45fd43575b0360d77bcd934bdecb04
+          python3 check_fano70.py
+          lean --trust=0 -DwarningAsError=true -o FanoHodge70.olean FanoHodge70.lean | tee lean.log
+          LEAN_PATH=. leanchecker FanoHodge70
+          python3 - <<'PY'
+          import re
+          s=open('lean.log').read()
+          rows=[l for l in s.splitlines() if l.startswith("'FanoHodge70.") and ('depends on axioms:' in l or 'does not depend on any axioms' in l)]
+          assert len(rows)==22, (len(rows),rows)
+          for l in rows:
+              if 'depends on axioms:' in l:
+                  axioms=set(re.search(r'\[(.*?)\]',l).group(1).split(', '))
+                  assert axioms <= {'propext','Classical.choice','Quot.sound'},l
+          print('PASS 22 standard-only Lean axiom reports')
+          PY
