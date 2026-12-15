@@ -1,0 +1,50 @@
+name: Agent 1 affine three-flat defense certificate
+
+on:
+  push:
+    branches: [ci/agent1]
+    paths:
+      - '.github/workflows/agent1-affine-defense.yml'
+      - 'problems/affine-tictactoe-binary-three/sims/affine_mb_dag.cpp'
+      - 'problems/affine-tictactoe-binary-three/sims/check_affine_mb_dag.py'
+      - 'problems/affine-tictactoe-binary-three/sims/test_affine_mb_dag.py'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-defense-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/affine-tictactoe-binary-three/sims
+          sparse-checkout-cone-mode: true
+      - name: Compile generator and generate defense DAG
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/affine-defense"
+          cd problems/affine-tictactoe-binary-three/sims
+          g++ --version
+          python3 --version
+          g++ -std=c++17 -O3 -Wall -Wextra -pedantic affine_mb_dag.cpp -o "$RUNNER_TEMP/affine-defense/generate"
+          "$RUNNER_TEMP/affine-defense/generate" "$RUNNER_TEMP/affine-defense/defense.dag" | tee "$RUNNER_TEMP/affine-defense/generator.log"
+      - name: Independently check all certificate obligations
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/affine-tictactoe-binary-three/sims
+          python3 check_affine_mb_dag.py "$RUNNER_TEMP/affine-defense/defense.dag" | tee "$RUNNER_TEMP/affine-defense/checker.log"
+          python3 test_affine_mb_dag.py "$RUNNER_TEMP/affine-defense/defense.dag" | tee "$RUNNER_TEMP/affine-defense/negative-controls.log"
+          sha256sum "$RUNNER_TEMP/affine-defense/defense.dag"
+      - name: Preserve exact certificate and transcripts
+        uses: actions/upload-artifact@v4
+        with:
+          name: affine-three-flat-defense-certificate
+          path: |
+            ${{ runner.temp }}/affine-defense/defense.dag
+            ${{ runner.temp }}/affine-defense/*.log
+          retention-days: 7
