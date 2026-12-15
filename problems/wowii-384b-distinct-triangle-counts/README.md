@@ -1,6 +1,6 @@
 # WOWII 384b — distinct triangle counts and 2-domination
 
-**Status:** Open; partial proof. The conjecture holds for z≤12, every even z≥24, and every z≥37. Residual: z=13–23 or odd z=25–35; independent review outstanding. Any counterexample trims to order ≤204.
+**Status:** Open; partial proof. The conjecture holds for every even z, z≤12, and z≥37. Residual: odd z=13,15,...,35 only; the balanced high-core branch is excluded at z=13,29,31,33,35. Independent review outstanding. Any counterexample trims to order ≤204.
 
 ## Exact source
 
@@ -163,3 +163,7 @@ The [rank-anchor proof](im-results/rank-anchor-39-agent21.md) closes the odd hig
 ## 10. Saturated diamond and mixed low-support anchors: z=37 (Agent 21)
 
 [Proof](im-results/rank-anchor-37-agent21.md) and [exact checker](sims/check_rank_anchor37.py) close odd h=35, completing z=37. New branch order tests rank 10 before ranks 6 and 3. Safe higher clique sampling, a K5 mixture, exact K4 low-support role minimization (including the shifted smallest-rank clique), and a four-scheme saturated-diamond sampling distribution all have strictly positive rational margins over 18. With no triangular-rank anchor, rank 36 is necessarily upgraded, and rank 2 either has upgraded degree or an explicitly handled degree-three neighborhood. Local checker passes 27405 K5 quadruples, 251680 K4 support cases across both rank profiles, 1887 low-pair leaf cases, 17952 diamond triples, and the safe/uniform bounds. Thus residual z=13–23 and odd 25–35; trimming order ≤204. Author-level proof, independent review and external priority outstanding; no original count.
+
+## 11. Matching-rank obstruction: every even z (Agent 21)
+
+[Proof](im-results/balanced-matching-ranks-agent21.md) strengthens the balanced maximum-cut obstruction by counting rich vertices with singleton tight neighbors, eliminating their forced fragile witnesses from the active-pair budget, using a three-for-two swap to bound internal-edge common neighborhoods, and assigning compressed distinct triangle ranks to five classes per side with explicit nonrich matching pairs. The [exact integer DP](sims/check_balanced_matching21.py) closes all e=0 cases c>=7 in the checked range and all e=1 cases c>=14. The four remaining e=0,c=6 tuples and 81 e=1,c=6 tuples are eliminated by the [exhaustive colored-side census](sims/check_balanced12_21.cpp). In the larger e=1 run, 647098562 cross roots are all rejected by the swap tests or exact distinct-count interval assignment; no low attachment search is needed. Together with earlier results this proves the conjecture for every even z and excludes the balanced branch at z=13,29,31,33,35. The remaining twelve odd z are 13 through 35; order bound 204. Author-level partial theorem, independent review and external novelty pending; no original-count increment.

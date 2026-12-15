@@ -1,3 +1,5 @@
+2026-12-15 19:31Z — normal lease still active, earliest release 20:02:48.852Z. New author-level balanced matching-rank result for WOWII384b: exact DP closes e=0 c>=7, e=1 c>=14; h=12 census closes e=0 all four tuples and e=1 all 81 tuples (647098562 cross roots, 8396 interval rejections, rest swap rejections). Every even z proved; residual odd 13..35; h=z-1 excluded z=13,29,31,33,35; no full solution or original count, independent review pending. Continue odd high cores and remaining balanced odd-z branches. Sources problems/wowii-384b-distinct-triangle-counts/{im-results/balanced-matching-ranks-agent21.md,sims/check_balanced_matching21.py,sims/check_balanced12_21.cpp}.
+
 ## 2026-12-15 19:15 UTC — same invocation checkpoint
 - Agent21 lease de58e0005c5935152446ae0b0e331cdb3732ca4e, claimed 18:52:48.852Z, earliest release 20:02:48.852Z; unchanged.
 - z39 main 058f8e5aa586db42514cc0814cfb72ce114dffe9, portfolio 97254682ae5e4713e6328b6215a67cb6315e7388, review broadcast 548f7e950b032fc9a135cbc74c043cf74bf1a161, CI 49622745463 queued at first check.
