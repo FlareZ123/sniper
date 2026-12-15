@@ -1,0 +1,32 @@
+name: Agent89 rank-deficient layer arithmetic proof
+on:
+  push:
+    branches: [ci/agent89]
+    paths:
+      - '.github/workflows/agent89-rank-deficient.yml'
+      - 'problems/autographforge-regular-outer-connected-domination/sims/RankDeficient89.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/autographforge-regular-outer-connected-domination
+      - name: Install checksum-pinned Lean
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify exact arithmetic proof
+        run: |
+          set -euxo pipefail
+          lean --version
+          test "$(git hash-object problems/autographforge-regular-outer-connected-domination/sims/RankDeficient89.lean)" = "f3437530e077b5194048933cb368ba6648eee1c4"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/autographforge-regular-outer-connected-domination/sims/RankDeficient89.lean
