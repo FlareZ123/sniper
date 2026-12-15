@@ -48,6 +48,7 @@ expected = [
 ]
 assert weights == expected
 assert weights[5] <= p-u and weights[6] <= p-u
+assert all(weights[i] >= p-u for i in (2, 3, 4))
 
 q = u/s
 A0 = lambda c: s*q**(c-2)*(u+c*(1-u))/(p*p*(c-1))
@@ -78,6 +79,7 @@ assert signed_sum + charge*F(65, 1000) < 0
 exact_K_ratio = -signed_sum/charge
 assert exact_K_ratio == F(214209714727, 3264000000000)
 assert F(1, 16) > F(250, 4063)
+assert F(65, 1000) > F(250, 4063)
 
 print("PASS: all-degree conditional-cap dual")
 print("weights d=3..9:", weights)
