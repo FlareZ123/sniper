@@ -7,6 +7,7 @@ residue class by the generator and independently reconstructed verifier.
 """
 from pathlib import Path
 import hashlib
+import re
 import subprocess
 import tempfile
 
@@ -15,7 +16,14 @@ SOURCES = {
     "a4_sieve_agent94.cpp": "5ad3827748c753d4298293234b67b85fd7b2bde0",
     "verify_a4_sieve_agent94.cpp": "5531420a4477725e9e644e954352ae3c07d7a63d",
 }
-EXPECTED = {7: 5781, 8: 7614, 9: 9699}
+EXPECTED = {
+    7: {"pairs": 5781, "sha256": "f49f29f44b5c2a1a3a28f4d249c93f7092bd4a321325473188badea974edae63",
+        "attempts": 7960, "maxp": 277, "maxtries": 8, "ordinary": 25629, "lift": 1400, "removed": 5000},
+    8: {"pairs": 7614, "sha256": "838956d1b7c5fc6107ac9c274cec6589e92da89c87e74030d1820c659fef472b",
+        "attempts": 10778, "maxp": 311, "maxtries": 9, "ordinary": 36161, "lift": 810, "removed": 4380},
+    9: {"pairs": 9699, "sha256": "9feeb74216bc7e9efe5c27b06e554368860503ffe9ae97512751588334ef57ea",
+        "attempts": 13555, "maxp": 359, "maxtries": 10, "ordinary": 46708, "lift": 2641, "removed": 8452},
+}
 
 
 def blob_sha(data: bytes) -> str:
@@ -54,7 +62,8 @@ def adapt(source, a):
 
 def run_one(a):
     expected = list(pairs(a))
-    assert len(expected) == EXPECTED[a]
+    spec = EXPECTED[a]
+    assert len(expected) == spec["pairs"]
     assert max(c for _, c in expected) < 2000
     with tempfile.TemporaryDirectory(prefix=f"scherbak-a{a}-") as tmp:
         tmp = Path(tmp)
@@ -86,9 +95,30 @@ def run_one(a):
                 check=True,
             )
         digest = hashlib.sha256(csv.read_bytes()).hexdigest()
+        summary_line = log.read_text().splitlines()[-1]
+        summary = re.fullmatch(
+            r"TOTAL closed=(\d+) missed=(\d+) attempts=(\d+) maxp=(\d+) maxtries=(\d+)",
+            summary_line,
+        )
+        assert summary, (a, summary_line)
+        closed, missed, attempts, maxp, maxtries = map(int, summary.groups())
+        assert (closed, missed, attempts, maxp, maxtries) == (
+            spec["pairs"], 0, spec["attempts"], spec["maxp"], spec["maxtries"]
+        ), (a, closed, missed, attempts, maxp, maxtries)
+        verify_line = verified.stdout.decode().strip()
+        checked = re.fullmatch(
+            r"PASS rows=(\d+) ordinary residues=(\d+) negative lift rows=(\d+) removed multiplicities=(\d+) maxp=(\d+)",
+            verify_line,
+        )
+        assert checked, (a, verify_line)
+        vrows, ordinary, lift, removed, verified_maxp = map(int, checked.groups())
+        assert (vrows, ordinary, lift, removed, verified_maxp) == (
+            spec["pairs"], spec["ordinary"], spec["lift"], spec["removed"], spec["maxp"]
+        ), (a, vrows, ordinary, lift, removed, verified_maxp)
+        assert digest == spec["sha256"], (a, digest, spec["sha256"])
         print(f"a={a}: pairs={len(expected)} sha256={digest}", flush=True)
-        print(log.read_text().splitlines()[-1], flush=True)
-        print(verified.stdout.decode().strip(), flush=True)
+        print(summary_line, flush=True)
+        print(verify_line, flush=True)
 
 
 def main():
