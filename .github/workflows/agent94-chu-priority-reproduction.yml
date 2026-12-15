@@ -47,7 +47,7 @@ jobs:
           python3 - <<'PY'
           import os, re
           text = open(os.path.join(os.environ["RUNNER_TEMP"], "chu-axioms.txt"), encoding="utf-8").read()
-          reports = re.findall(r"depends on axioms: \\[(.*?)\\]", text)
+          reports = re.findall(r"depends on axioms: \[(.*?)\]", text)
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           assert len(reports) == 5, reports
           for report in reports:
