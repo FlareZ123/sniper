@@ -434,3 +434,8 @@ Normal issue-directed draw 15; no available Director issue after live-claim chec
 - Extended the CI atlas to solve the two-variable reduced system independently at each sampled q, reconstruct (x,y,z,w), check both inversion identities, and compare the closed-form support-polygon area against direct half-plane clipping.
 - Added a deterministic multi-start scan of the reduced system at q=0.04 to look for additional ordered FNNN roots. This remains a finite exploratory scan, not a proof of root completeness.
 - Added a broadcast request for independent adversarial review of the inversion, polygon formula, and possible interval cutoff.
+
+
+### Candidate cutoff checks
+
+- Added a sampled test of the candidate inequality outer-polygon-area <= q/2 and a deterministic reduced-system multi-start probe at q=0.06. The latter fails CI if it finds an additional ordered root. These checks are diagnostics only: finite continuation and multi-start searches do not establish completeness or a global q cutoff.
