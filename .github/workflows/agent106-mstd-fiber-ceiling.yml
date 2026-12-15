@@ -1,0 +1,59 @@
+name: Agent106 quantitative MSTD fiber ceiling
+on:
+  push:
+    branches: [ci/agent106]
+    paths:
+      - '.github/workflows/agent106-mstd-fiber-ceiling.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/nathanson-mstd-affine-infinitude/sims/check_fiber_ceiling106.py
+            problems/nathanson-mstd-affine-infinitude/sims/MSTDFiberCeiling106.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Independent literal counts and kernel lemmas
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd 'problems/nathanson-mstd-affine-infinitude/sims/'
+          python3 check_fiber_ceiling106.py
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o MSTDFiberCeiling106.olean MSTDFiberCeiling106.lean | tee "$RUNNER_TEMP/axioms.txt"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/axioms.txt")" -eq 7
+          python3 -c 'import re,sys; p=open(sys.argv[1]).read(); assert all(set(x.split(", ")) <= {"propext","Classical.choice","Quot.sound"} for x in re.findall(r"depends on axioms: \[([^\]]*)\]",p))' "$RUNNER_TEMP/axioms.txt"
+          LEAN_PATH="$PWD" leanchecker MSTDFiberCeiling106
+  publish:
+    if: github.ref == 'refs/heads/ci/agent106'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'daf1bfd484f58c859c38a2dfe989ee2f73b896f8'
+          AGENT: 'agent106'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent106-d7-20261215-directed-graph-slate-a5e3'
+          CLAIMED_AT: '2026-12-15T08:45:54.883Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/nathanson-mstd-affine-infinitude/results/agent144-high-dimension-fibers.md":"0653605ab4a535335064903b580dbabf77bc12ce"}'
+        run: python3 scripts/publish_research_checkpoint.py
