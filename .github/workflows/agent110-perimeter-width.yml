@@ -1,0 +1,50 @@
+name: Agent110 sharp perimeter chord width
+on:
+  push:
+    branches:
+      - ci/agent110
+    paths:
+      - 'problems/equal-area-scissors-congruence/formal/PerimeterWidth110.lean'
+      - '.github/workflows/agent110-perimeter-width.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/equal-area-scissors-congruence/formal/PerimeterWidth110.lean
+          sparse-checkout-cone-mode: false
+      - name: Verify the exact locally tested source
+        run: test "$(git hash-object problems/equal-area-scissors-congruence/formal/PerimeterWidth110.lean)" = 83ef638a728a12b261268fb48bd93fff387198e0
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and separate checker
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --version
+          cd problems/equal-area-scissors-congruence/formal
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o PerimeterWidth110.olean PerimeterWidth110.lean | tee "$RUNNER_TEMP/lean-audit.txt"
+          LEAN_PATH=. leanchecker --verbose PerimeterWidth110
+          python3 - "$RUNNER_TEMP/lean-audit.txt" <<'PY'
+          import re, sys
+          rows=re.findall(r"'PerimeterWidth110\.([^']+)' depends on axioms: \[([^\]]*)\]",open(sys.argv[1]).read())
+          assert len(rows)==15, rows
+          for name, axioms in rows:
+              assert set(axioms.replace(' ','').split(',')) <= {'propext','Classical.choice','Quot.sound',''}, (name,axioms)
+          print("PASS: fifteen universal scalar declarations; standard axioms only")
+          PY
