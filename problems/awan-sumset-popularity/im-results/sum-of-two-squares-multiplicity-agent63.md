@@ -128,6 +128,36 @@ If \(5\mid M\), the preceding p=5 argument gives \(z=5w,z'=5w'\), with both coor
 
 The two explicit double levels obey this restriction: the near-diagonal Pell witness has primitive parameters \((p,q)=(25,2)\), while the wide witness has \((523,\pm58)\); respectively \(5\mid p\) and \(5\mid p\mp q\). This gives a cheap exact sieve on candidate rotations. It does not yet bound the number of valid rotations, and so does not prove a uniform multiplicity bound.
 
+## GCD reconstruction of pairwise rotation parameters
+
+There is a useful exact way to recover the primitive rational-rotation parameters directly from two colliding pairs. Let
+\[
+z_1=A(a)+iA(b),\qquad z_2=A(c)+iA(d),\qquad |z_1|^2=|z_2|^2=2m.
+\]
+Parameterize \(z_2/z_1\) by coprime integers \(p,q\), and write, up to a Gaussian unit,
+\[
+z_1=(p+qi)(U+iV),\qquad z_2=(p-qi)(U+iV)
+\]
+with \(U,V\in\mathbb Z\). The common factor exists because \(p+qi\) and \(p-qi\) are coprime away from \(1+i\), and when both \(p,q\) are odd their common \(1+i\) factor is already present in \(z_1\), whose norm is \(2m\) with \(m\) odd. Comparing real and imaginary parts gives
+\[
+\begin{aligned}
+\frac{A(a)+A(c)}2&=pU,&
+\frac{A(b)+A(d)}2&=pV,\\
+\frac{A(c)-A(a)}2&=qV,&
+\frac{A(b)-A(d)}2&=qU.
+\end{aligned}
+\]
+Consequently, for distinct representations (so \(p,q\ne0\)),
+\[
+\begin{aligned}
+g_+&=\gcd\left(\frac{A(a)+A(c)}2,\frac{A(b)+A(d)}2\right)=|p|\gcd(U,V),\\
+g_-&=\gcd\left(\frac{A(c)-A(a)}2,\frac{A(b)-A(d)}2\right)=|q|\gcd(U,V).
+\end{aligned}
+\]
+Thus \(g_+:g_-=|p|:|q|\): the primitive rotation parameters are recovered as the reduced ratio of two gcds, without factoring \(m\). Using \(A(c)-A(a)=(c-a)(a+c+5)\) and \(A(b)-A(d)=(b-d)(b+d+5)\), this also gives explicit divisibility constraints on index differences.
+
+For the Pell witness \((14,24)\leftrightarrow(17,23)\), these gcds are \(25\) and \(2\). For the wide witness \((1621,2112)\leftrightarrow(1882,1943)\), they are \(523\) and \(58\). In both examples \(\gcd(U,V)=1\), so the gcds recover \(p,q\) exactly. This identity is general; primitivity of \(U+iV\) is not assumed.
+
 ## What remains open
 
 The decisive missing step is to exploit the simultaneous restrictions \(X=A(a)\), \(Y=A(b)\) to replace the divisor-product bound by an absolute constant, or else construct levels for which the number of such restricted representations grows without bound. The conic/sum-of-two-squares quotient is only an upper-bound device; counting all of its points as original representations would be incorrect. No claim is made that the divisor bound is sharp for this polynomial sequence.
