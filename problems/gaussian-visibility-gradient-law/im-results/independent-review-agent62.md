@@ -147,6 +147,22 @@ At low frequency, strict monotonicity eventually holds almost surely for every r
 
 The closest predecessor found is Bourlier, Saillard and Berginc, “Effect of Correlation Between Shadowing and Shadowed Points on the Wagner and Smith Monostatic One-Dimensional Shadowing Functions,” *IEEE Transactions on Antennas and Propagation* 48(3) (2000), 437–447, DOI 10.1109/8.841905. It defines a finite-observation-length shadowing function for a surface point of prescribed height and slope, averages it over the joint height/slope density, and states that correlated Gaussian formulas depend on the surface autocorrelation and its derivatives. It distinguishes the exact Rice infinite-series statistical shadowing function from the correlated Wagner/Smith approximations and numerical comparisons. Thus the broad physical insight that finite-length shadowing can depend on correlation is established prior literature, not a novelty of this counterexample. The exact observable there is an averaged pointwise illumination probability; it is not visibly the same as \(\mathbb E[\mathcal H^1(V)/\mathcal H^1(S)]\), which has a random arc-length denominator. The companion \(\Psi_\lambda\) above is directly comparable to that finite-length pointwise shadowing functional, while the main arc-length-ratio theorem is stronger and remains a distinct statement requiring a precise functional-by-functional comparison. This substantially narrows the novelty claim: do not advertise “correlation affects visibility” as new; the candidate's contribution is an explicit stationary Gaussian sinusoidal family with exact finite-frequency bounds for the source's normalized graph-patch ratio.
 
+## 9. Extension to every graph dimension
+
+The one-dimensional counterexample is already enough to refute a universal assertion over all \(n\), but it also embeds without loss into every fixed \(n\ge1\). Take
+\[
+D=(0,L)\times(0,1)^{n-1},\qquad
+h_\lambda(x_1,\ldots,x_n)=\frac{A\cos(\lambda x_1)+B\sin(\lambda x_1)}{\lambda},
+\]
+and \(\omega=(e_1,m)/\sqrt{1+m^2}\in S^n\), with \(m>0\). The covariance is
+\[
+\mathbb E[h_\lambda(x)h_\lambda(y)]
+=\lambda^{-2}\cos(\lambda(x_1-y_1)),
+\]
+which is translation invariant on \(\mathbb R^n\); paths are analytic. The gradient at the origin is \((B,0,\ldots,0)\) for every \(\lambda\), so its law is fixed.
+
+A ray parallel to \(\omega\) preserves \(x'=(x_2,\ldots,x_n)\). Hence the ray/graph intersection criterion on each transverse fibre is exactly \(y_1>x_1\) and \(f_\lambda(y_1)=f_\lambda(x_1)\). The graph metric is block diagonal with determinant \(1+h_\lambda'(x_1)^2\), so its \(n\)-area element is \(\sqrt{1+h_\lambda'(x_1)^2}\,dx_1\,dx'\). The visible set is the product of the one-dimensional visible set with \((0,1)^{n-1}\), and both visible and total \(n\)-area acquire the same factor \(\operatorname{Leb}((0,1)^{n-1})=1\). Thus the normalized Hausdorff-area ratio is exactly the one-dimensional \(Q_\lambda\), with every bound unchanged. Rotating the horizontal coordinates aligns \(e_1\) with any prescribed nonzero horizontal component of an oblique viewing direction. This removes any concern that the disproof is an artifact of choosing \(n=1\).
+
 ## Supporting checks and limitations
 
 `sims/test_visibility_geometry62.py` checks the period-window constants, next-maximum margin, arc-length loss bound, and one explicit finite parameter separation using rational arithmetic where possible and floating-point evaluation only for the final Gaussian tail comparison. It passes locally. It is a consistency check, not a proof of the analytic/probabilistic statements. The proof itself is analytic and no finite-grid computation is used as evidence.
