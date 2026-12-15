@@ -219,7 +219,6 @@ structure RectSystem (L Row : Type) [DecidableEq L] where
   live : ∀ l, ∃ r, holds l r
   allOne : ∀ i l r, l ∈ cols i → rows i r → holds l r
   cover : ∀ l r, holds l r → ∃ i, l ∈ cols i ∧ rows i r
-  disjoint : ∀ i j l r, l ∈ cols i → l ∈ cols j → rows i r → rows j r → i = j
   occAtMostTwo : ∀ l, ((List.finRange t).filter (fun i => decide (l ∈ cols i))).length ≤ 2
   optimalSize : t = univ.length
 
@@ -797,7 +796,6 @@ structure SlicePartition (d k t : Nat) where
   rowsNonempty : ∀ i, ∃ r, rows i r
   allOne : ∀ i l r, l ∈ cols i → rows i r → litHolds l r
   cover : ∀ l r, litHolds l r → ∃ i, l ∈ cols i ∧ rows i r
-  disjoint : ∀ i j l r, l ∈ cols i → l ∈ cols j → rows i r → rows j r → i = j
 
 def SlicePartition.toSystem {d k t : Nat} (p : SlicePartition d k t)
     (hk : 3 ≤ k) (hq : k+3 ≤ d) (ht : t = 2*d)
@@ -821,7 +819,6 @@ def SlicePartition.toSystem {d k t : Nat} (p : SlicePartition d k t)
   live := slice_live hk hq
   allOne := p.allOne
   cover := p.cover
-  disjoint := p.disjoint
   occAtMostTwo := ho
   optimalSize := ht.trans (litUniverse_length d).symm
 
@@ -987,5 +984,142 @@ theorem augmentation_boundary_gate {d t : Nat} (p : SlicePartition d 3 t)
 #print axioms boundary_patterns_intersect
 #print axioms augmentation_single_block_gate
 #print axioms augmentation_boundary_gate
+
+
+namespace RectSystem
+variable {L Row : Type} [DecidableEq L] (S : RectSystem L Row)
+
+/-- Disjointness follows from optimal width and the occurrence bound;
+    it is not assumed of the cover. -/
+theorem cover_is_disjoint {i j : Fin S.t} {l : L} {r : Row}
+    (hi : l ∈ S.cols i) (hj : l ∈ S.cols j)
+    (hir : S.rows i r) (hjr : S.rows j r) : i = j := by
+  by_cases h : i = j
+  · exact h
+  · have hne := h
+    have ht : (S.occ l).length = 2 := by
+      have hp := S.occ_pos l
+      have hb : (S.occ l).length ≤ 2 := S.occAtMostTwo l
+      by_cases h : (S.occ l).length = 1
+      · exact False.elim (hne (one_only _ (S.occ_nodup l) h
+          ((S.occ_mem l i).2 hi) ((S.occ_mem l j).2 hj)))
+      · omega
+    have hiw : (S.cols i).length = 2 := by
+      rcases S.width_one_or_two i with hw | hw
+      · have hsp := S.split_mem.mpr ⟨hw,l,hi,ht⟩
+        simp [S.no_wide_and_split.2] at hsp
+      · exact hw
+    have hjw : (S.cols j).length = 2 := by
+      rcases S.width_one_or_two j with hw | hw
+      · have hsp := S.split_mem.mpr ⟨hw,l,hj,ht⟩
+        simp [S.no_wide_and_split.2] at hsp
+      · exact hw
+    obtain ⟨m,hm,hml⟩ := other_of_two _ (S.nodupCols i) hiw hi
+    obtain ⟨n,hn,hnl⟩ := other_of_two _ (S.nodupCols j) hjw hj
+    have he := S.extras_complement hne hi hj hm hn hml hnl
+    have hmr := S.allOne i m r hm hir
+    have hnr := S.allOne j n r hn hjr
+    rw [he] at hmr
+    exact False.elim (((S.flip_truth n r).mp hmr) hnr)
+
+end RectSystem
+
+theorem slice_cover_is_disjoint {d k t : Nat} (p : SlicePartition d k t)
+    (hk : 3 ≤ k) (hq : k+3 ≤ d) (ht : t = 2*d)
+    (ho : ∀ l, ((List.finRange t).filter (fun i => decide (l ∈ p.cols i))).length ≤ 2)
+    (i j : Fin t) (l : Lit d) (r : SliceRow d k)
+    (hi : l ∈ p.cols i) (hj : l ∈ p.cols j)
+    (hir : p.rows i r) (hjr : p.rows j r) : i = j :=
+  (p.toSystem hk hq ht ho).cover_is_disjoint hi hj hir hjr
+
+#print axioms RectSystem.cover_is_disjoint
+#print axioms slice_cover_is_disjoint
+
+
+theorem round_down_obstruction (theta : Rat) (h delta : Int)
+    (ht0 : 0 ≤ theta) (ht1 : theta < 1)
+    (hd0 : -2 ≤ delta) (hd1 : delta ≤ 2)
+    (hg : 0 ≤ (h : Rat) + theta * (delta : Rat)) (hh : h < 0) :
+    (1/2 : Rat) ≤ theta ∧ delta = 2 ∧ h = -1 := by
+  have hc : (h : Rat) ≤ -1 := by
+    have hc' : (h : Rat) ≤ ((-1 : Int) : Rat) := Rat.intCast_le_intCast.mpr (by omega)
+    simpa using hc'
+  have cases : delta = -2 ∨ delta = -1 ∨ delta = 0 ∨ delta = 1 ∨ delta = 2 := by omega
+  rcases cases with rfl | rfl | rfl | rfl | rfl
+  · simp [Rat.intCast_neg] at hg
+    grind
+  · simp [Rat.intCast_neg] at hg
+    grind
+  · simp at hg
+    grind
+  · simp at hg
+    grind
+  · simp at hg
+    have hge : -2 < (h : Rat) := by grind
+    have hge' : -2 < h := Rat.intCast_lt_intCast.mp (by simpa using hge)
+    have he : h = -1 := by omega
+    refine ⟨?_,rfl,he⟩
+    grind
+
+theorem round_up_obstruction (theta : Rat) (h delta : Int)
+    (ht0 : 0 < theta) (ht1 : theta ≤ 1)
+    (hd0 : -2 ≤ delta) (hd1 : delta ≤ 2)
+    (hg : 0 ≤ (h : Rat) + theta * (delta : Rat)) (hh : h + delta < 0) :
+    theta ≤ (1/2 : Rat) ∧ delta = -2 ∧ h = 1 := by
+  have he : 0 ≤ ((h+delta : Int) : Rat) + (1-theta)*((-delta : Int) : Rat) := by
+    simp only [Rat.intCast_add,Rat.intCast_neg]
+    grind
+  obtain ⟨hhalf,hd,hh'⟩ := round_down_obstruction (1-theta) (h+delta) (-delta)
+    (by grind) (by grind) (by omega) (by omega) he hh
+  exact ⟨by grind,by omega,by omega⟩
+
+theorem simultaneous_rounding_gate {B : Type} (h delta : B → Int)
+    (theta : Rat) (ht0 : 0 < theta) (ht1 : theta < 1)
+    (hd0 : ∀ b, -2 ≤ delta b) (hd1 : ∀ b, delta b ≤ 2)
+    (hg : ∀ b, 0 ≤ (h b : Rat) + theta * (delta b : Rat)) :
+    (∀ b, 0 ≤ h b) ∨ (∀ b, 0 ≤ h b + delta b) ∨
+      (theta = 1/2 ∧ ∃ b c, delta b = 2 ∧ h b = -1 ∧ delta c = -2 ∧ h c = 1) := by
+  classical
+  by_cases h0 : ∀ b, 0 ≤ h b
+  · exact Or.inl h0
+  · by_cases h1 : ∀ b, 0 ≤ h b + delta b
+    · exact Or.inr (Or.inl h1)
+    · have h0' : ∃ b, h b < 0 := by
+        simpa [Int.not_le] using h0
+      have h1' : ∃ c, h c + delta c < 0 := by
+        simpa [Int.not_le] using h1
+      obtain ⟨b,hb⟩ := h0'
+      obtain ⟨c,hc⟩ := h1'
+      obtain ⟨ha,hdb,hhb⟩ := round_down_obstruction theta (h b) (delta b)
+        (by grind) ht1 (hd0 b) (hd1 b) (hg b) hb
+      obtain ⟨hz,hdc,hhc⟩ := round_up_obstruction theta (h c) (delta c)
+        ht0 (by grind) (hd0 c) (hd1 c) (hg c) hc
+      exact Or.inr (Or.inr ⟨by grind,b,c,hdb,hhb,hdc,hhc⟩)
+
+theorem odd_half_weight (h delta : Int)
+    (hd : delta = 1 ∨ delta = -1)
+    (h0 : 0 ≤ (h : Rat) + (1/2 : Rat)*(delta : Rat))
+    (h1 : (h : Rat) + (1/2 : Rat)*(delta : Rat) ≤ 1) :
+    (h : Rat) + (1/2 : Rat)*(delta : Rat) = 1/2 := by
+  rcases hd with rfl | rfl
+  · simp at h0 h1 ⊢
+    have hc : (-1 : Rat) < (h : Rat) ∧ (h : Rat) < 1 := by grind
+    have hh0 : -1 < h := Rat.intCast_lt_intCast.mp (by simpa using hc.1)
+    have hh1 : h < 1 := Rat.intCast_lt_intCast.mp (by simpa using hc.2)
+    have he : h = 0 := by omega
+    subst h
+    grind
+  · simp [Rat.intCast_neg] at h0 h1 ⊢
+    have hc : (0 : Rat) < (h : Rat) ∧ (h : Rat) < 2 := by grind
+    have hh0 : 0 < h := Rat.intCast_lt_intCast.mp (by simpa using hc.1)
+    have hh1 : h < 2 := Rat.intCast_lt_intCast.mp (by simpa using hc.2)
+    have he : h = 1 := by omega
+    subst h
+    grind
+
+#print axioms round_down_obstruction
+#print axioms round_up_obstruction
+#print axioms simultaneous_rounding_gate
+#print axioms odd_half_weight
 
 end SignedSlice76
