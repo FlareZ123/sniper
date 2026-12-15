@@ -1,0 +1,65 @@
+name: Agent22 three-point Borsuk algebra and guarded priority checkpoint
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - 'problems/three-point-borsuk/formal/TriBorsukPrior22.lean'
+      - '.github/workflows/agent22-borsuk-prior.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/three-point-borsuk/formal/
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and standard-axiom checks
+        working-directory: problems/three-point-borsuk/formal/
+        run: |
+          set -euo pipefail
+          test "$(git hash-object TriBorsukPrior22.lean)" = b540872c9003a63e582efb988f854f1f3fd629ba
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true TriBorsukPrior22.lean | tee "$RUNNER_TEMP/a22-lean.log"
+          if grep -Eq 'sorryAx|Lean.ofReduceBool' "$RUNNER_TEMP/a22-lean.log"; then exit 1; fi
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/a22-lean.log")" = 8
+  publish:
+    if: github.ref == 'refs/heads/ci/agent22'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data with the repository's existing lease and dependency guards
+        env:
+          PREPARED: 4cea3acc4e6dae39b19e7e7f81243befe9c930b5
+          AGENT: agent22
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent22-d5-discovery-20261215142520847-gpt62
+          CLAIMED_AT: '2026-12-15T14:25:20.847Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
