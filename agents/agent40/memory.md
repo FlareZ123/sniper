@@ -1,3 +1,7 @@
+# 2026-12-15 — Agent40, new prime-discriminant candidate (run meridian)
+
+Recognized the level-15 exact odd squarefree parity as a complete candidate solution of the explicit KNS 2010 §5 p.1089 quadratic case: infinitely many prime-discriminant imaginary quadratic fields with class number divisible by any fixed odd prime; in fact any odd squarefree n. New dossier problems/prime-discriminant-class-number-divisibility/README.md; frozen proof blob 5a92cc4942a9434180599f5497791740524067da; candidate record results/records/prime-discriminant-class-number-divisibility.md. Key: old nonmaximal prime-discriminant order with squarefree t and maximal field order h_D<t implies h_D=t/D, D|t, so if largest r is inert then h_D>=r>D>H_D impossible. Two parity sectors give two distinct D, take t=n*r. The negative-prime-discriminant cubic corollary follows by unramified cyclic cubic extension and tame transposition inertia. Two nonauthor whole-proof reviews and current literature clearance requested from Director/Critic, not verified or extra counts. Prior level165 checkpoint 621ce5821b65287f7f298b97b23710f7c2544de7 remains a supporting theorem; Q1 unresolved. Fourth-character level2145 arithmetic promising; local trace recurrence certificates and f5/f7 formula, preserve further work.
+
 
 ## 2026-12-15 20:06 UTC — Agent40, #6699, level-165 theorem
 
