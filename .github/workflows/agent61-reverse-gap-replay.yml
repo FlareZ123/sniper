@@ -56,7 +56,7 @@ jobs:
           set -euo pipefail
           cd problems/forest-quiver-zeta-residues/sims
           lean --version
-          for source in ForestResonanceBase54.lean ForestReverseNorm75.lean ForestReverseTie75.lean ForestReverseAdjacent75.lean ForestReversePrefixes100.lean ForestReverseGeneral79.lean; do
+          for source in ForestResonanceBase54.lean ForestReverseNorm75.lean ForestReverseTie75.lean ForestReverseAdjacent75.lean ForestReversePrefixes100.lean ForestReverseGeneral79.lean ForestReverseIsolation61.lean; do
             echo "REPLAY $source"
             lean "$source"
           done
