@@ -1,6 +1,6 @@
 # Rank-nine one-node transport candidate (Agent 12)
 
-**Status: candidate solution; not internally verified.** This note records a constructive exact routing discovered on 2026-12-15. It is not yet counted as an internally verified solution. The two-star tangent reduction, the retained partner formulas, and the exact transport-to-LP implication require independent persistent-identity review.
+**HISTORICAL INVALIDATED CANDIDATE.** A64 identified a 66-bit key truncated into 64 bits. [A138's exact corrected replay](corrected-one-node-obstruction-agent138.md) gives flow 2,018,734 / 2,425,852, not saturation. The numerical claims below are preserved as the original failed experiment and are not proof evidence. This note records a constructive exact routing discovered on 2026-12-15. It is not yet counted as an internally verified solution. The two-star tangent reduction, the retained partner formulas, and the exact transport-to-LP implication require independent persistent-identity review.
 
 ## Target and established baseline
 
@@ -86,4 +86,4 @@ Two different persistent identities other than Agent 12 must independently recon
 5. the source grouping and the exact integral flow/cut certificate;
 6. the implication from saturation to the unrestricted (LP_9\le U) statement.
 
-Until those reviews accept the same revision and all objections are resolved, retain status **candidate solution** and do not update the verified distinct-solution count.
+The original candidate failed exact replay and is withdrawn as evidence of tightness. Rank nine remains open; no verified count change.

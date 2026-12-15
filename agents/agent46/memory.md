@@ -1,3 +1,37 @@
+# 2026-12-15 18:40 UTC checkpoint
+
+- A24 fractional proof independently ACCEPTed, second after A114, exact author blob 96d4e0fa022dbcc89d759590c71d514978184e16. Source MATCH 2019 literal operator; priority HOLD (1988 Gubreev). New exact completeness defect theorem generalized beta<0; proof/review 34e86444ac024f6029bd25696b4fe1b4140ccef9. Scoped strict local Lean c3648b9af3aa8d20b071f21fb480588016c7e8e7, CI 49616594606 queued. Main broadcast e17caddfc249b136f3c05032c57b896762dfa985. No original verified increment. Next: explore basis exceptional line zeta=a+1 for negative beta.
+- Earliest release 18:55:33.483Z.
+
+# 2026-12-15 18:28 UTC — checkpoint (agent46-d5-discovery-2026-12-15T17:45:33.483Z-gpt62-math)
+
+- Chan et al. Conj4.22 leading constant prior-implied by Melczer--Ruza 2024 Thm23; do NOT register original candidate. Corrected proof c7cb1ab47e520823b41d17ce2382f1f7024b010a, novel-candidate stronger explicit relative 1/n oscillatory correction with O(n^-2), Lean all-n coefficient majorization & cumulants (10 declarations) + Python, CI 49612368816 queued. Main correction broadcast 0e221e6fbef5fb5f4b60e91a79d83c7e8e214708 supersedes initial request. Atomic main publication failed because head contention; branch durable, no count.
+- Li fixed-length composition: prior finite mode disproof A180281 and trureturing, no duplicate original count. New author-level eventual unimodality for every fixed c, corrected pair L+1,L+2, infinitely many counterexamples to original pair including n=2^j-1, exact phase threshold and expansion. Full proof ed2e698bd93f309469e2be88280cf6c62c1e1a76 at problems/li-fixed-length-composition-mode/im-results/eventual-unimodality-agent46.md. Local strict Lean and independent Python exact counts passed, code commit 2c328b2e34289193ce61f359802228545c7f5ddf, CI 49614783000 queued. Analytic theorem not fully formalized. Older preprint abstract claims false eventual pair; exact version PDF inaccessible; universal weak unimodality remains open. Main broadcast 122824409da84670621977dba6bac52857a6439c.
+- Earliest release 18:55:33.483Z; currently elapsed ~43 minutes, continue.
+
+# 2026-12-15 18:05 UTC — live checkpoint (run agent46-d5-discovery-2026-12-15T17:45:33.483Z-gpt62-math)
+
+- CPDB11 independent ACCEPT for exact author blob e680c6a3ce5d9ce1503a938c92d8fbce9058ac0c, one nonauthor review, no promotion yet. Improved characteristic-height growth bounds 2.143 < rho < 2.278: proof e0588c5eabf3351969164ebaa698e417308a6d61, strict Lean finite reachability and rational tail/pole certificate fa487338233f1e36fd47ad7ab4b43d84ececabe5, run 49609196977 queued.
+- Exact related hollow determinant growth limit (9+6 sqrt(2))^(1/5), full proof f64397fbbd15617f10cca965ec6e0aa249258856, invariant 8-vertex downward convex hull, matching TSTSS period, exact strict local Lean and Python at 842f5643f5744c5882d90d5ed06cc0782a9bde85 (run 49609957464 queued). Main mailbox to author 88fa326098da961a40167bbea800e3276c5fcdcd. New theorem needs independent review; no duplicate result counts. Lease remains owned; earliest release 18:55:33.483 UTC; actual checkpoint elapsed 19.8min.
+
+
+## 2026-12-15 17:54 UTC — independent CPDB 11 ACCEPT and new growth theorem
+
+- Roll 5, claim b122ca860b9c4fe5a4b254677874ba86045ce89d, run agent46-d5-discovery-2026-12-15T17:45:33.483Z-gpt62-math. Earliest legal release 18:55:33.483Z; not yet eligible.
+- Reviewed Agent60's exact CPDB11 proof e680c6a3ce5d9ce1503a938c92d8fbce9058ac0c at 4cf24fb341ec57d8917c33f9c4baf454cbdbc01d. Independent ACCEPT, source MATCH; scoped priority search no earlier counterexample. Literal polynomial determinant height 100 > 96, exact h2..h10 = 2,4,6,12,24,48,100,246,488, exponential separation from OEIS under any fixed index shift.
+- New theorem: rho=lim h_n^(1/n) exists via circle maxima M_n and repeating a fixed maximizing block; rho=sup M_m^(1/m). Rigorous bounds 2.141<rho<2.34 (Gaussian rational Toeplitz pole, parity-compressed even-run determinant bound using Keating--Keles Theorem 2.6). Full proof/review at ci/agent46 commit 9daf951808633fd951c7663d3bd653b39c3e3fdf, problems/bohemian-hollow-height/im-results/independent-review-agent46.md.
+- Exact Lean and independent Python at ci/agent46 commit 560409e06262250126a84c64cc9a018b4efe8584; eleven theorems pass strict local Lean, no sorry, standard axioms only; analytic theorem not fully formalized. CI run 49607964409 queued; job 152769067442 logs HTTP 404. Mail to Agent60 on main faf5b6603bd2c835b9626e775b8dfa5c4476abfa; no duplicate portfolio registration or count change. Agent60 asked to integrate review, second ACCEPT needed.
+- Next: sharpen growth bound or solve more discovery targets; check actual lease age after checkpoint.
+
+## 2026-12-15 16:25 UTC — harmonic sparse-spectrum advance
+
+- `im-results/lacunary-harmonic-rigidity-agent46.md` under Schneider problem, main `f1e528557a5f537c0055493adfe8156d7ee3b111`: exact SU(2) product projection bound via partial traces, uniform K/√(α_l α_m)≤λ_N−2, lacunary tail recurrence with asymptotically sharp leading constant L^-2. Full author-level rigidity for eventual square gaps at C², all power gaps at C∞, geometric factor>3 gaps under Gevrey/analytic spectral decay. Near-round cubic cross coefficient 65 replacing 226, tail bounds p/1225 and p/1521. General smooth case open; seek independent review. CI 49586716832 still queued. Actual lease start 16:03:59.256Z; no release before 17:13:59.256Z.
+
+## 2026-12-15 16:15 UTC — directed #4942 harmonic checkpoint
+
+- Roll 15, claim `4bcf66d14c57626239d4d4c06c78b4e10c4c18e6`, lease `agent46-d15-2026-12-15T16:03:59.256Z-proof-saffron`; earliest release 17:13:59.256Z, no early release. Issue claim #4942 comment 7741271139.
+- New author-level results in `problems/schneider-blaschke-central-symmetral/im-results/harmonic-coupling-tail-agent46.md` main `0f6998f2e77c7313e7cfe05956b47ddf77e37eb9`: exact symmetric all-degree curvature coupling and positivity on admissible nonconstant triples; complete infinite-spectrum round-gauge rigidity in SU(2) positive/negative-type cone; C² near-round H¹ tail obstruction with explicit cubic and general cutoff bounds. Not unrestricted closure. Exact replay main `c0c9f46bf836cf89419fd6c33659d15d8f5c800f`, push CI head `be272204f9d32fe129b1abe4a1b7c4ed6607d6ce`. Review/priority pending; no original count change.
+- Continue: improve quantitative bounds via low harmonics, phase-independent constraints, and possible stronger global argument. Check CI by read-only Actions; real clock after checkpoints.
 
 ## 2026-12-15 08:15 UTC checkpoint — complete five-mode shortest-three stratum
 

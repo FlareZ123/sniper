@@ -56,27 +56,51 @@ theorem staggered_absolute_offset_total (a : Nat) :
     staggeredAbsoluteSum a = a * (a + 1) := by
   exact tri_pair_double a
 
-theorem bent_staggered_error_bound (a D : Nat) (eLower eUpper : Int)
-    (hLl : -(Int.ofNat D * Int.ofNat (tri (a + 1))) <= eLower)
-    (hLu : eLower <= Int.ofNat D * Int.ofNat (tri (a + 1)))
-    (hUl : -(Int.ofNat D * Int.ofNat (tri (a + 1))) <= eUpper)
-    (hUu : eUpper <= Int.ofNat D * Int.ofNat (tri (a + 1))) :
-    -(2 * (Int.ofNat D * Int.ofNat (tri (a + 1)))) <= eLower + eUpper ∧
-      eLower + eUpper <= 2 * (Int.ofNat D * Int.ofNat (tri (a + 1))) := by
+theorem bent_staggered_cap_difference_bound (a D : Nat) (A eAdd eDelete : Int)
+    (hA0 : 0 <= eAdd)
+    (hA : eAdd <= Int.ofNat D * Int.ofNat (tri (a + 1)))
+    (hD0 : 0 <= eDelete)
+    (hD : eDelete <= Int.ofNat D * Int.ofNat (tri (a + 1))) :
+    -(Int.ofNat D * Int.ofNat (tri (a + 1))) <=
+      (Int.ofNat (tri (a + 1)) * A + eAdd) -
+        (Int.ofNat (tri (a + 1)) * A + eDelete) ∧
+      (Int.ofNat (tri (a + 1)) * A + eAdd) -
+        (Int.ofNat (tri (a + 1)) * A + eDelete) <=
+          Int.ofNat D * Int.ofNat (tri (a + 1)) := by
   constructor <;> omega
 
-theorem bent_staggered_cap_difference_bound (a D : Nat) (A eLower eUpper : Int)
-    (hLl : -(Int.ofNat D * Int.ofNat (tri (a + 1))) <= eLower)
-    (hLu : eLower <= Int.ofNat D * Int.ofNat (tri (a + 1)))
-    (hUl : -(Int.ofNat D * Int.ofNat (tri (a + 1))) <= eUpper)
-    (hUu : eUpper <= Int.ofNat D * Int.ofNat (tri (a + 1))) :
-    -(2 * (Int.ofNat D * Int.ofNat (tri (a + 1)))) <=
-      (Int.ofNat (tri (a + 1)) * A + eLower) +
-        (-(Int.ofNat (tri (a + 1)) * A) + eUpper) ∧
-      (Int.ofNat (tri (a + 1)) * A + eLower) +
-        (-(Int.ofNat (tri (a + 1)) * A) + eUpper) <=
-          2 * (Int.ofNat D * Int.ofNat (tri (a + 1))) := by
-  constructor <;> omega
+-- Piecewise column reindexing for the bent cut: lower rows use column i+1,
+-- upper rows use column i. The only transverse second-difference defects
+-- occur at the two rows adjacent to the central seam.
+def hybridQ (q : Nat -> Int -> Int) (a j : Nat) (i : Int) : Int :=
+  if j < a then q j (i + 1) else q j i
+
+def rowSecond (f : Nat -> Int) (j : Nat) : Int :=
+  f (j + 1) - 2 * f j + f (j - 1)
+
+def columnDrop (q : Nat -> Int -> Int) (j : Nat) (i : Int) : Int :=
+  q j i - q j (i + 1)
+
+theorem hybrid_lower_seam_identity (q : Nat -> Int -> Int) (a : Nat)
+    (ha : 2 <= a) (i : Int) :
+    rowSecond (fun j => hybridQ q a j i) (a - 1) =
+      rowSecond (fun j => q j (i + 1)) (a - 1) + columnDrop q a i := by
+  have h1 : a - 1 < a := by omega
+  have h2 : a - 2 < a := by omega
+  have h3 : a - 1 + 1 = a := by omega
+  have h4 : a - 1 - 1 = a - 2 := by omega
+  simp [rowSecond, hybridQ, columnDrop, h1, h2, h3, h4]
+  ring
+
+theorem hybrid_upper_seam_identity (q : Nat -> Int -> Int) (a : Nat)
+    (ha : 2 <= a) (i : Int) :
+    rowSecond (fun j => hybridQ q a j i) a =
+      rowSecond (fun j => q j i) a - columnDrop q (a - 1) i := by
+  have h1 : a - 1 < a := by omega
+  have h2 : ¬ a < a := by omega
+  have h3 : ¬ a + 1 < a := by omega
+  simp [rowSecond, hybridQ, columnDrop, h1, h2, h3]
+  ring
 
 def errorBudget (a D : Nat) : Int := Int.ofNat D * Int.ofNat (a * a)
 

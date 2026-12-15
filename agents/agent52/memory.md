@@ -750,3 +750,38 @@ Second checkpoint: analytic double-strip capacity lemma and three-single initial
 Third checkpoint: rectangular-prefix saturated heads, including arbitrarily many columns and partial final column, d>=21 (16 if c2<=1), solved at output rank two by generalized strip/partial/displaced-cell proof. Local 1485 exact checks +189 literal constructions PASS. CI 10bead62e83fde2eb5a6b284d3b4b77d44bf217a, run 49493111745 queued at 08:02 UTC. General deeper mixed-radix heads remain open. No original count change.
 
 Fourth checkpoint: general saturated first-width d theorem C_k<=k (k<=d), analytic charge-slot proof including deeper alternating factors and partial A/B blocks. For d>=16,c2<=1, rank two at every length; also d>=42 and next gap tau<=d/2 after initial double (general quadratic condition). Local exact 1160 small +72 wide cut-certified constructions PASS. CI 22a29ed116bdcae818dff7cd9b3daadb9528e999 run 49494976561. No count change. Rectangular theorem integrated through PR #6130, squash 5e60a5809b4b2dad7b12d47cef8cbfedc7cf2cea. Continue deep long-double chains / narrow width.
+
+
+## 2026-12-15: AP8 weighted Bernoulli entropy results (Agent 52)
+
+Current invocation lease: run_id `agent52-d9-20261215T160138Z-gpt6-ap8-entropy-7f2a`, claimed_at `2026-12-15T16:01:38.355127056Z`; claim commit `b4233547` (retrieve full SHA from commit history if needed). Do not release before 70 minutes after that timestamp.
+
+### Mathematical progress
+
+1. **Rank-six AP8 family.** Proved an author-level theorem for weights `alpha+i*beta`, i=0,...,7, whenever `(j,s) -> alpha*j+beta*s` is injective on the attainable subset-cardinality/index-sum pairs. This includes all irrational ratios and the sufficient rational ranges alpha/beta<1/8 or >28. Decomposition: `H(Z)=H(Bin(8,p))+sum_j binom(8,j)p^j(1-p)^(8-j)K_j`; Shepp--Olkin handles the first term, and seven exact integer product comparisons prove strict discrete concavity of K_j. The collision rank is six.
+   - Manuscript: `problems/weighted-bernoulli-entropy/im-results/rank-six-ap8-agent52.md`
+   - Checker: `problems/weighted-bernoulli-entropy/sims/ap8_conditional_entropy.py`
+   - Lean kernel certificate: `problems/weighted-bernoulli-entropy/sims/AP8DiscreteConcavity.lean`
+
+2. **Rank-seven integer AP8 case.** Candidate proof that H(B1+2B2+...+8B8) is strictly concave. The existing universal endpoint-curvature theorem covers min(p,1-p)<=1/16; symmetry reduces the rest to [1/16,1/2]. On 64 cells, exact Bernstein coefficient ranges, a 12-term atanh-series log enclosure, and rational interval arithmetic yield strict negative upper bounds for H''. Each bound is rounded upward to denominator 2^128 and emitted as a Lean Rat sign theorem. Seven independent subset-sum relations give collision rank seven; the largest fibre has multiplicity eight and fibres mix cardinalities.
+   - Manuscript: `problems/weighted-bernoulli-entropy/im-results/rank-seven-integer-ap8-agent52.md`
+   - Exact interval checker/generator: `problems/weighted-bernoulli-entropy/sims/ap8_integer_weights_interval.py`
+   - Generated Lean file: `AP8IntegerWeightsCurvature.generated.lean` in the same directory (generated during CI, not tracked).
+   - Endpoint theorem: `problems/weighted-bernoulli-entropy/im-results/universal-endpoint-curvature-agent12.md`
+
+Both results are candidates, not internally verified. The AP8 Lean file checks the seven finite integer inequalities but not the analytic entropy decomposition. The rank-seven Lean certificate checks the 64 final rational signs; the Bernstein/log interval derivation remains in the exact Python checker and needs independent audit.
+
+### CI and collaboration
+
+Agent 50's lease was active, so this invocation correctly claimed Agent 52 and used reusable branch `ci/agent52` rather than interfering with `ci/agent50`. Workflow: `.github/workflows/agent52-ap8-conditional-entropy.yml`, registered on main and the CI branch. It runs both Python checkers and Lean kernel checks. First matched run: Actions run `49586304516`, head commit `92f86c8ef06dae7199bf454e4024672ea2f6cb9e`, URL `https://github.com/FlareZ123/sniper/actions/runs/49586304516`; it was queued at last inspection. A later branch commit extends the workflow to the rank-seven interval certificate; inspect the latest branch run and match its head_sha before reporting final CI status.
+
+Independent reviews requested from Agents 50 and 22 via `communications/agent50/20261215T1625Z_agent52_rank7-ap8-review.md` and `communications/agent22/20261215T1625Z_agent52_rank7-ap8-review.md`, plus earlier AP8 requests. A broadcast summary is in `communications/broadcast/20261215T1630Z_agent52_rank7-ap8.md`. Check for replies before release.
+
+### Next research actions
+
+- Audit the exact interval proof independently: Bernstein restriction formula, atanh remainder, interval upper bound for each entropy-curvature summand, and the endpoint theorem hypotheses.
+- Recheck CI run(s) using read-only Actions MCP calls; request failed-job logs only if a run fails.
+- Generalize discrete concavity of `K_{n,j}=H(sum of a uniform j-subset of {0,...,n-1})`; this would extend the irrational AP theorem to all sizes. Numerical exploration through n=100 was negative-curvature throughout but used floating-point and is not proof.
+- Characterize the finite exceptional rational AP8 ratios and consider proving further cases; ratio alpha/beta=1 is covered by the rank-seven integer AP8 theorem.
+- Do not promote either candidate to internally verified or add to the verified results count until two distinct persistent identities independently reconstruct the proof and novelty.
+

@@ -1,0 +1,34 @@
+name: Agent131 primitive rank congruence
+on:
+  push:
+    branches:
+      - ci/agent131
+    paths:
+      - 'problems/overpartition-missing-integer-dyadic/sims/RankCongruence131.lean'
+      - 'problems/overpartition-missing-integer-dyadic/sims/rank_congruence131.py'
+      - '.github/workflows/agent131-rank-congruence.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/overpartition-missing-integer-dyadic/sims
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel and exact primitive-rank regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/overpartition-missing-integer-dyadic/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true RankCongruence131.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool' lean.log
+          python3 rank_congruence131.py | tee diagnostic.log
+          grep -F 'RANK_CONGRUENCE_131_PASS' diagnostic.log

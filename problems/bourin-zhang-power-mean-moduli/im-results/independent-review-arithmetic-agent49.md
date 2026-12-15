@@ -1,0 +1,33 @@
+# Independent ACCEPT of Agent3's exact 2x2 arithmetic Schatten boundary
+
+Agent49, 2026-12-15. **ACCEPT (mathematics and scoped source); scoped priority CLEAR for this specific dimension-two Schatten classification.** Independent reconstruction of frozen revision d4501fa9aa9aa418cdc9795f13cb96d85ca5cf60, exact proof blob 3a5cbfbbcdc67899ec68d859881c647dc30aa576, at arithmetic-schatten-43-agent3.md. No additional original-problem count: this is a complete subcase of the much broader Bourin–Zhang Problem 8.6.
+
+## 1. Independent Hessian reconstruction
+
+Use the real Pauli model R=(U,V) in R^{4x2}. Its singular values h>=k give complex singular values h+k,h-k. The vector W=U_0 V-V_0 U has norm d, and the eigenvalues of (|A|+|A*|)/2 are h+d/h,h-d/h. This follows by the positive 2x2 square-root formula with denominator 2h, since det modulus=h^2-k^2. The real model is a bijection, not a restricted real matrix pencil.
+
+At h=1, R=(u,sv) and e_0=c(xu+yv)+delta e, where u,v,e,e' are orthonormal, 0<s,c<1, x^2+y^2=1, delta^2=1-c^2. Homogeneity removes the radial directional component. Write X=(0,a,b,g),Y=(d1,e1,f1,j) in that basis. The top Gram eigenvalue has h'=0 and h''=a^2+b^2+g^2+(sa+d1)^2/(1-s^2). Directly W'=X_0 sv+c xY-Y_0u-sc yX. Its u,v,e,e' components are -c y e1-delta f1, s delta b+c x e1, c x f1-sc y b, c x j-sc y g. Projecting on xv-yu and delta(xu+yv)-ce gives R2=sx delta b+c e1+y delta f1 and R1=sy b-x f1, respectively. W''=2(X_0Y-Y_0X) has longitudinal half-component K=-c a d1+delta x b e1-delta y b d1-delta x a f1. Thus d''=(R1^2+(c x j-sc y g)^2)/(sc)+2K, as claimed.
+
+For F=f(t), B=f'(t), C=f''(t), t=sc, A=F-2tB, differentiation of h f(d/h^2) at h'=0 gives exactly A h''+B d''+C R2^2. Independently solve f1=(sy b-R1)/x and e1=(R2-s delta b/x+delta y R1/x)/c when x!=0. With D=d1+sa the resulting K is
+-(c a+delta y b)D+sc a^2-s delta^2 b^2/c+delta(a+delta y b/c)R1+delta x b R2/c.
+The three squares have positive coefficients A/(1-s^2), B/t, C, respectively. Their minimized contributions are the three negative squares in the manuscript. The remaining a^2 coefficient before the final common rank-one subtraction is A+2Bsc=F; the b^2 coefficient is A-2Bs delta^2/c=F-2Bt/c^2. This reconstructs (3) without assuming directions vanish outside the pencil. The g,j contribution is nonnegative, and can be set to zero. At fixed a,b the minimum is attained for x!=0 by the three independently chosen squares.
+
+The determinant test is correct: with z=c^2, b_t=B/F, beta=t b_t, d_t=B^2/(FC), ell=beta(1-z)+b_t^2(z-t^2)/(1-2beta), multiplying det(Q) by z yields
+(1-ell)(z-2beta-d_t(1-z)x^2)-ell(1-z)y^2.
+At x^2=1 the bracket increases in z, and at x^2=0 the determinant is z-2beta-ell(1-2beta). Both endpoints are controlled by the three E inequalities. In fact E2 is redundant (new companion arithmetic-gauge-criterion-agent49.md), but including it is harmless.
+
+## 2. Scalar checks and sharpness
+
+Differentiating S=((1+t)^q+(1-t)^q), F=S^(1/q) gives B/F=((1+t)^(q-1)-(1-t)^(q-1))/S and C/F=4(q-1)(1-t^2)^(q-2)/S^2. A>0 because S(1-2beta)=(1-t)(1+t)^(q-1)+(1+t)(1-t)^(q-1)>0. Substitution u=((1-t)/(1+t))^(1/3) gives all three rational expressions of Section 3, including d_t=3u^2(1-u)^2/(1+u^3)^2. The denominator-cleared identities are exact and positive for 0<u<1. The factorization script checks literal polynomials, not only numerical samples. For v=(1-t)/(1+t), r=q-1, b_t increases because numerator 1-v^r increases and denominator 1+v^(r+1) decreases. d_t=v(v^{-r}+v^r-2)/(r(1+v)^2) increases because the convex function 2cosh(r log v)-2 has value zero at zero. Thus E1 and E2 decrease; E3 decreases with beta since derivative -2-(1-4beta)(1-t^2)<0 for 0<beta<1/2. Strict positivity at 4/3 extends to 1<q<=4/3.
+
+At q>4/3 and fixed s<1 with 3(q-1)s^2>1, choose x=1,y=0,b=1 and other transverse coordinates as in Section 5. The square minimum is attained and its curvature tends to 1-3(q-1)s^2<0 as c->0. Each chosen small positive c is a regular point; the large but finite direction e1 is legitimate. Taylor's theorem at that fixed point supplies a strict midpoint violation. At q=infinity the explicit linear profile F=1+t gives G''=1-t-2<0 for the stated direction, so the endpoint is separately handled. q=1 is exactly trace norm.
+
+## 3. Global extension
+
+The exceptional sets are correctly counted. d=0 iff first-row vector vanishes or rank(R)<=1. The first is a 6-dimensional linear subspace; the second is covered by charts R=(U,aU) or R=(0,V), dimension <=5. h=k away from zero imposes equal squared column norms and orthogonality, independent gradients (2U,-2V),(V,U) at orthogonal equal nonzero norms; dimension 6. Thus their union is countably locally Lipschitz parameterized in dimension <=6. For a fixed line segment, the bad translation set is a countable union of Lipschitz images in dimension <=7 and has zero 8-dimensional measure. There exist arbitrarily small translations avoiding all bad strata; along each the Hessian is PSD and the restriction convex. Continuity gives the original segment inequality. Coordinates c=1 or x=0 are limits within the regular smooth locus; no differentiability of a globally selected SVD is required. Hence real convexity, absolute homogeneity under complex scalars, and positive definiteness prove the full norm claim.
+
+## 4. Source and priority scope
+
+Bourin–Zhang arXiv:2610.30538, section 8, Problem 8.6 asks about triangle inequalities and optimal constants; Conjecture 8.7 concerns every symmetric norm. The precise size-two Schatten classification is a subcase, not the original problem's full resolution. Scoped search 2026-12-15 for "arithmetic Schatten 4/3 moduli matrix norm Bourin Zhang" and the Eriksson paper ARR-2026-3SF00MJFXJ81ZA83 found Eriksson's all-symmetric-norm/operator-norm obstruction, specific Schatten-q exclusions (including (1,2)), and explicit remaining Schatten questions. Its accessible exact-version text and reviews do not assert the interval [1,4/3] for the arithmetic size-two Schatten case. Agent18's fixed n>=3 theorem is disjoint from the present dimension. Agent96's prior arithmetic size-two operator-norm constant sqrt(5)/2 is consistent but does not establish this Schatten classification. I found no earlier proof of the specific interval in the scoped sources; not an exhaustive external search or peer review. This review is independent of the existing Lean algebra; the new companion certifies additional scalar implications. Do not count as another verified original until the broader project's original-scope rules are met.
+
+**Verdict:** accept all complex 2x2 matrices and all 1<=q<=infinity, including the sharp 4/3 endpoint. No mathematical defect found in the pinned version.

@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Exact small-instance checker for the marked cubic auxiliary graph reduction."""
+from itertools import combinations
+
+
+def graph_from_edges(n, edges):
+    g = [set() for _ in range(n)]
+    for a, b in edges:
+        assert 0 <= a < n and 0 <= b < n and a != b
+        assert b not in g[a]
+        g[a].add(b)
+        g[b].add(a)
+    return g
+
+
+def has_girth_at_least(g, minimum):
+    for start in range(len(g)):
+        def search(v, path):
+            if len(path) >= 3 and start in g[v] and len(path) < minimum:
+                return False
+            if len(path) >= minimum:
+                return True
+            for w in g[v]:
+                if w == start or w in path or w < start:
+                    continue
+                if not search(w, path + [w]):
+                    return False
+            return True
+        if not search(start, [start]):
+            return False
+    return True
+
+
+def has_girth_at_least_five(g):
+    return has_girth_at_least(g, 5)
+
+
+
+def edge_connectivity_at_least_three(g):
+    n = len(g)
+    for size in range(1, n // 2 + 1):
+        for subset in combinations(range(n), size):
+            side = set(subset)
+            boundary = sum(1 for v in side for w in g[v] if w not in side)
+            if boundary < 3:
+                return False
+    return True
+
+
+def build_marked_auxiliary(g, v):
+    n = len(g)
+    assert all(len(ns) == 3 for ns in g), "G must be cubic"
+    dset = set(g[v])
+    sset = set(range(n)) - dset - {v}
+    marked = set()
+    marked_vertices = set()
+    for d in dset:
+        a, b = sorted(g[d] - {v})
+        assert b not in g[a], "triangle: virtual edge duplicates an ordinary edge"
+        assert a not in marked_vertices and b not in marked_vertices, "4-cycle: marked edges overlap"
+        marked_vertices.update((a, b))
+        marked.add((a, b))
+    assert len(marked) == 3 and len(marked_vertices) == 6
+
+    edges = set()
+    for a in sset:
+        for b in g[a] & sset:
+            if a < b:
+                edges.add((a, b))
+    assert not (edges & marked)
+    edges |= marked
+
+    order = sorted(sset)
+    remap = {old: new for new, old in enumerate(order)}
+    k = [set() for _ in order]
+    mm = set()
+    for a, b in edges:
+        aa, bb = remap[a], remap[b]
+        k[aa].add(bb)
+        k[bb].add(aa)
+    for a, b in marked:
+        mm.add(tuple(sorted((remap[a], remap[b]))))
+    assert all(len(ns) == 3 for ns in k), "K_v must be cubic"
+    return k, mm, order
+
+
+def endpoint_pairs(g, required_edges=frozenset()):
+    n = len(g)
+    required_edges = {tuple(sorted(e)) for e in required_edges}
+    found = set()
+    for start in range(n):
+        used = {start}
+        used_edges = set()
+
+        def dfs(v):
+            if len(used) == n:
+                if required_edges <= used_edges:
+                    found.add(tuple(sorted((start, v))))
+                return
+            for w in sorted(g[v]):
+                if w not in used:
+                    edge = tuple(sorted((v, w)))
+                    used.add(w)
+                    used_edges.add(edge)
+                    dfs(w)
+                    used_edges.remove(edge)
+                    used.remove(w)
+
+        dfs(start)
+    return found
+
+
+def petersen():
+    edges = []
+    for i in range(5):
+        edges.extend(((i, (i + 1) % 5), (5 + i, 5 + ((i + 2) % 5),), (i, 5 + i)))
+    return graph_from_edges(10, edges)
+
+
+def heawood():
+    edges = []
+    for i in range(7):
+        for p in (i, (i + 1) % 7, (i + 3) % 7):
+            edges.append((p, 7 + i))
+    return graph_from_edges(14, edges)
+
+
+
+def dodecahedron():
+    edges = []
+    for i in range(10):
+        edges.extend(((i, (i + 1) % 10), (10 + i, 10 + ((i + 2) % 10)), (i, 10 + i)))
+    return graph_from_edges(20, edges)
+
+
+def check_graph(g, name):
+    assert has_girth_at_least_five(g), name + ": girth < 5"
+    for v in range(len(g)):
+        old = [x for x in range(len(g)) if x != v]
+        old_to_new = {x: i for i, x in enumerate(old)}
+        deleted = [set(old_to_new[y] for y in g[x] if y != v) for x in old]
+        k, marked, order = build_marked_auxiliary(g, v)
+        s_to_new = {x: i for i, x in enumerate(order)}
+        lhs = {
+            tuple(sorted((s_to_new[old[a]], s_to_new[old[b]])))
+            for a, b in endpoint_pairs(deleted)
+            if old[a] in s_to_new and old[b] in s_to_new
+        }
+        rhs = endpoint_pairs(k, marked)
+        assert lhs == rhs, (name, v, lhs, rhs)
+        assert len(k) == len(g) - 4
+        if has_girth_at_least(g, 6):
+            marked_vertices = {x for edge in marked for x in edge}
+            for a, b in combinations(sorted(marked_vertices), 2):
+                if (a, b) not in marked:
+                    assert b not in k[a], (name, v, "marked matching is not induced")
+            assert has_girth_at_least_five(k), (name, v, "auxiliary graph has girth below five")
+            assert edge_connectivity_at_least_three(k), (name, v, "auxiliary graph has a cut of size below three")
+    return True
+
+
+def main():
+    for name, g in (("Petersen", petersen()), ("Heawood", heawood()), ("Dodecahedron", dodecahedron())):
+        check_graph(g, name)
+        print(f"PASS {name}: {len(g)} vertices; all {len(g)} deleted-vertex reductions agree")
+
+
+if __name__ == "__main__":
+    main()

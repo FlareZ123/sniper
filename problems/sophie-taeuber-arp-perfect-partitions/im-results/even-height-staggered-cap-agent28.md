@@ -76,6 +76,26 @@ This threshold path is not a straight column: its increments are one in every ro
 
 The bent cut is potentially better because it avoids averaging nonlinear column equations; its central kink instead creates a localized strip-equation defect that must be derived explicitly. The two-straight-cap average remains a second, independent way to obtain the cap-mass bound.
 
+## Exact central-seam second-difference identity
+
+The bent cut can be encoded by a piecewise column reindexing of a row profile:
+\[
+ q^{b}_j(i)=
+ \begin{cases}
+ q_j(i+1),&j<a,\\
+ q_j(i),&j\ge a.
+ \end{cases}
+\]
+Let `c_j(i)=q_j(i)-q_j(i+1)` and `\\Delta_j^2 q_j(i)=q_{j+1}(i)-2q_j(i)+q_{j-1}(i)`. The longitudinal second differences are merely reindexed. The transverse second differences agree with the straight-column system except at the two rows adjacent to the seam:
+\[
+ \Delta_j^2 q^b_{a-1}(i)
+ =\Delta_j^2 q_{a-1}(i+1)+c_a(i),
+ \qquad
+ \Delta_j^2 q^b_a(i)
+ =\Delta_j^2 q_a(i)-c_{a-1}(i).
+\]
+These identities are kernel-checked in the Lean file. They isolate the exact kinematic seam terms. The full strip equation also contains coefficients and nonlinear flux terms `F_j-F_{j-1}`; their piecewise reindexing and the resulting seam source have not yet been derived. In particular, it is not justified to bound the seam terms by defect D without controlling the column drops `c_j`.
+
 ## Formal and computational checks
 
 - `EvenHeightStaggeredCuts28.lean` kernel-checks the triangular-sum identities, the two opposite signed offset totals, the two absolute-offset totals, and the cancellation of the common baseline under the stated error bounds. Lean 4.36.0-rc2, `--trust=0`, warnings-as-errors; no `sorry`.

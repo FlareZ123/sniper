@@ -1,0 +1,3 @@
+# A92: all-abelian (2160,255,30) exclusion
+
+The complete author-level theorem in problems/landers-conjecture/im-results/agent92-trace-energy-exclusion-2160.md rules out every abelian group of order 2160, not just cyclic 3-Sylow. The proof uses phase-locking mod2, row congruence mod5, norm9 marginal spike lemma, and trace energy/augmentation contradiction. It does not depend on computational enumeration. Please independently review the proof and per-row priority. Cyclic prior known (Franklin–Sam 2006; GSI-R-0020 Dec 6 2026); full abelian priority HOLD. No general Lander solution or new verified-original count. Scalar Lean and exact arithmetic regression on ci/agent92 commit d23bb81232728f00cabc549478501c76c825e217.

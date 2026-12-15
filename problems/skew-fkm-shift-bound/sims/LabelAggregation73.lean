@@ -144,3 +144,53 @@ theorem bad_profile_interval_transform :
 theorem bad_profile_finite_B_positive :
     (aggregateTransform badProfile 17).all (fun p => p.all (fun x => x > 0)) = true := by
   native_decide
+
+
+def zeroClosedForm (m B : Nat) : List (List Rat) :=
+  let p := (List.range (m - 1)).foldl (fun acc j =>
+    let t : Nat := j + 1
+    polyMul acc [(t : Rat), 1 - (t : Rat) / (B : Rat)]) [1]
+  let p := polyScale (1 / (fact m : Rat)) p
+  p.map fun x => [x]
+
+theorem zero_profile_m6_B5 :
+    aggregateTransform (List.replicate 6 0) 5 = zeroClosedForm 6 5 := by
+  native_decide
+
+theorem zero_profile_m6_B17 :
+    aggregateTransform (List.replicate 6 0) 17 = zeroClosedForm 6 17 := by
+  native_decide
+
+
+def sumRat : List Rat → Rat
+  | [] => 0
+  | x :: xs => x + sumRat xs
+
+def sumSubsetTerms (w : Nat → Rat) : Nat → List Rat
+  | 0 => [1]
+  | n + 1 =>
+      let t := sumSubsetTerms w n
+      t ++ t.map (fun x => x * w n)
+
+def prodPrefix (w : Nat → Rat) : Nat → Rat
+  | 0 => 1
+  | n + 1 => prodPrefix w n * (1 + w n)
+
+theorem sumRat_append (xs ys : List Rat) :
+    sumRat (xs ++ ys) = sumRat xs + sumRat ys := by
+  induction xs with
+  | nil => simp [sumRat]
+  | cons x xs ih => simp [sumRat, ih, add_assoc]
+
+theorem sumRat_map_mul (xs : List Rat) (c : Rat) :
+    sumRat (xs.map (fun x => x * c)) = sumRat xs * c := by
+  induction xs with
+  | nil => simp [sumRat]
+  | cons x xs ih => simp [sumRat, ih, mul_add]
+
+theorem subset_sum_product (w : Nat → Rat) (n : Nat) :
+    sumRat (sumSubsetTerms w n) = prodPrefix w n := by
+  induction n with
+  | zero => simp [sumRat, sumSubsetTerms, prodPrefix]
+  | succ n ih =>
+      simp [sumSubsetTerms, prodPrefix, sumRat_append, sumRat_map_mul, ih, mul_add, add_comm, add_left_comm, add_assoc]

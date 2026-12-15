@@ -111,8 +111,68 @@ def aggregate_transform(a, B=None):
     return out
 
 
+def poly_scale(c, a):
+    return [c * x for x in a]
+
+
+def bi_add(a, b):
+    out = []
+    for i in range(max(len(a), len(b))):
+        x = a[i] if i < len(a) else []
+        y = b[i] if i < len(b) else []
+        z = [Q(0)] * max(len(x), len(y))
+        add_scaled(z, x, Q(1))
+        add_scaled(z, y, Q(1))
+        out.append(z)
+    return out
+
+
+def bi_mul(a, b):
+    out = [[Q(0)] for _ in range(len(a) + len(b) - 1)]
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            add_scaled(out[i + j], mul(x, y), Q(1))
+    return out
+
+
+def bi_shift(a, n):
+    return [[Q(0)]] * n + a
+
+
+def interval_bi(k, s, B=None):
+    wx = [Q(factorial(k - 1), rising(s, k)) * x for x in W(s)]
+    return [poly_scale(c, wx) for c in cut_factor(k, B)]
+
+
+def aggregate_dp(a, B=None):
+    """O(m^2) renewal recurrence for the same interval transform."""
+    m = len(a)
+    dp = [[[Q(1)]]]
+    for end in range(1, m + 1):
+        total = []
+        for start in range(end):
+            term = bi_mul(dp[start], interval_bi(end - start, sum(a[start:end]), B))
+            if start:
+                term = bi_shift(term, 1)
+            total = bi_add(total, term)
+        dp.append(total)
+    return dp[m]
+
+
 def check_profile(a, B=None, verify_labels=False):
-    transformed = aggregate_transform(a, B)
+    transformed = aggregate_dp(a, B)
+    m = len(a)
+    A = sum(a)
+    expected_zero = [Q(factorial(m - 1), rising(A, m)) * x for x in W(A)]
+    assert transformed[0] == expected_zero, (a, B, transformed[0], expected_zero)
+    if B is None:
+        total = [Q(0)] * (A + 1)
+        for row in transformed:
+            add_scaled(total, row, Q(1))
+        expected_total = [Q(1)]
+        for ai in a:
+            expected_total = mul(expected_total, [x / (ai + 1) for x in W(ai)])
+        assert total == expected_total, (a, total, expected_total)
     for r, got in enumerate(transformed):
         assert all(x >= 0 for x in got), (a, r, B, got)
         if verify_labels:
@@ -144,24 +204,46 @@ def exhaustive_small():
     for m in range(2, 7):
         for a in product(range(3), repeat=m):
             check_profile(a)
-            pairs += m
+            assert aggregate_transform(a) == aggregate_dp(a), a
+            check_profile(a, B=m)
+            assert aggregate_transform(a, B=m) == aggregate_dp(a, B=m), (a, m)
+            check_profile(a, B=m - 1)
+            assert aggregate_transform(a, B=m - 1) == aggregate_dp(a, B=m - 1), (a, m - 1)
+            pairs += 3 * m
+    for m in range(1, 21):
+        got = aggregate_dp((0,) * m)
+        expected = [Q(1)]
+        for j in range(1, m):
+            expected = mul(expected, [Q(j), Q(1)])
+        expected = [x / factorial(m) for x in expected]
+        assert got == [[x] for x in expected], (m, got, expected)
+        if m > 1:
+            for B in {m - 1, m, 2 * m, 17}:
+                finite = aggregate_dp((0,) * m, B)
+                expected_B = [Q(1)]
+                for j in range(1, m):
+                    expected_B = mul(expected_B, [Q(j), Q(1) - Q(j, B)])
+                expected_B = [x / factorial(m) for x in expected_B]
+                assert finite == [[x] for x in expected_B], (m, B, finite, expected_B)
     return pairs
 
 
 def seeded_finite_B():
-    rng = random.Random(7312026)
+    rng = random.Random(7312027)
     pairs = 0
-    for _ in range(8):
-        m = rng.randint(7, 10)
-        a = tuple(rng.randint(0, 8) for _ in range(m))
-        check_profile(a, B=17)
+    for _ in range(40):
+        m = rng.randint(8, 12)
+        a = tuple(rng.randint(0, 4) for _ in range(m))
+        B = rng.choice([None, m - 1, m, m + 5, 2 * m, 17])
+        transformed = aggregate_dp(a, B)
+        assert all(all(x >= 0 for x in row) for row in transformed), (a, B, transformed)
         pairs += m
     for _ in range(4):
         a = tuple(rng.randint(0, 8) for _ in range(7))
         check_profile(a, B=17, verify_labels=True)
+        assert aggregate_transform(a, 17) == aggregate_dp(a, 17)
         pairs += len(a)
     return pairs
-
 
 if __name__ == "__main__":
     bad_cluster_and_aggregate()

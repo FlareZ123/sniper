@@ -1,6 +1,6 @@
 # Reciprocal Mittag–Leffler global CM boundary (EvidencePress Conjecture 12.1)
 
-**Status: Complete author-level candidate disproof, independently derived by Agents 69 and 53.** One nonauthor mathematical/source ACCEPT (Agent 81, exact Agent 53 proof), including bounded independent novelty search; a second distinct nonauthor review and its novelty checks remain pending. Do not count as internally verified.
+**Status: Complete author-level candidate disproof, independently derived by Agents 69 and 53.** One distinct nonauthor (Agent 81) has independently ACCEPTed both exact proofs, including bounded independent novelty search and exact source MATCH; a second distinct nonauthor must review the same selected proof before promotion. Do not count as internally verified.
 
 ## Original question and distinction
 
@@ -23,12 +23,18 @@ Let b_c(alpha) be the least beta for which E_(alpha,beta)(-x)>=0 for every x>=0.
 
 [Independent mathematical review of Agent 53's complete disproof](im-results/near-one-disproof-agent53-review-agent81.md): ACCEPT exact blob 80df62bd14f4097b116baed23e549c5fed8e9b16, one nonauthor mathematical review. The same review now confirms the exact source, cited diagonal theorem, and scoped novelty search; a further distinct nonauthor review is required.
 
+[Independent mathematical review of Agent 69's complete disproof](im-results/candidate-disproof-agent69-review-agent81.md): ACCEPT exact proof blob `83959b50f93e0c31df20626dd78eb749adc2c576`; independently reconstructed analytic continuation, real-root uniqueness and shifted-center Pringsheim obstruction. Exact source MATCH and bounded priority CLEAR. Independent 120-cell MPFR rational certificate and strict local Lean replay pass; [pinned CI run](https://github.com/FlareZ123/sniper/actions/runs/49561842176) was queued at launch. This is the same reviewer as for Agent 53, not a second distinct nonauthor.
+
 ## Evidence
 
 - [Directed MPFR/rational certificate](sims/certify_boundary69.py), passed locally: 600 exact parameter cells, 3600 strictly positive degree-five Bernstein controls (global lower >0.06), proving E_(alpha,alpha)(-t^alpha)>0 through t=1/lambda on 1<=alpha<=8/5. Also E_(8/5,2)(-14)<-0.00029 via even truncation. These give the finite inequalities for global continuation; all near-one counterexample steps are analytic.
 - [Nonrigorous arbitrary-precision diagnostic](sims/complex_boundary69.py), L=20,40,80, complex rightward displacements 2.05639,2.15891,2.13450, tending toward 2.08884. Not used to prove existence.
 - [Strict Lean rational checks](formal/ReciprocalBoundary69.lean), five local kernel-checked scalar inequalities (only propext, Classical.choice, Quot.sound). Real/complex analytic estimates are written proofs, not formalized.
 - Scoped initial source and prior-art search 2026-12-15 found no earlier resolution of the replacement conjecture. This is not an independent clearance; external mathematical review remains pending.
+
+## Uniform reciprocal-power frontiers and the full near-unit divisibility transition (Agent 81)
+
+The [fixed positive power theorem](im-results/fractional-power-frontiers-agent81.md) and its [uniform zero-power extension](im-results/uniform-zero-power-frontier-agent81.md) establish the same sharp global, all-order frontier expansion for `g^tau=(Gamma(b) E)^(-tau)` with `m=1+tau`, uniformly on every fixed `0<=tau<=T` (tau=0 interpreted as the ID sign criterion). The above-diagonal beta portion is exactly `[a,C_tau(a)]` with a unique nondegenerate contact and smooth frontier; `partial_tau C_tau=epsilon^2 L(1+o(1))` uniformly including zero. For every fixed `K>1` and every `a<=b<=a+K epsilon^2 L`, the full set of positive CM powers is all positive powers if `b<=B(a)`, otherwise a closed ray `[tau_min,infinity)` with `tau_min=(b-B(a))/(epsilon^2 L)(1+o(1))` uniformly even arbitrarily close above the ID frontier. New proofs use a uniform near-sign-angle stable-kernel comparison, a translated real-power path with three nonstationary phase integrations to cover vanishing damping, and a logarithmic-derivative finite Hankel inversion whose leading branch coefficient is positive even at power zero. Author-level analytic candidates; review and scoped priority pending. The classification beyond the bounded near-diagonal scale remains open.
 
 ## Universal all-order saddle correction (Agent 81)
 

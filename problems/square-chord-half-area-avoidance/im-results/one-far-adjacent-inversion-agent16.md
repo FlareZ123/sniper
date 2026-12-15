@@ -63,3 +63,8 @@ The cross-multiplied equations remain primary at the exceptional boundary |A|=1 
 An important separability feature is that, at fixed q, L and B depend only on x, while L2 and A depend only on y. Thus the two equations couple two one-variable functions rather than four independent switches. This is a promising structure for monotonicity arguments, interval elimination, and certified root isolation.
 
 Consequently, the four-switch stationary problem reduces to two scalar equations in x,y,q after substituting the explicit L(x,q), L2(y,q), z=L2-y, w=L-x, A, and B. This is the preferred starting point for interval isolation or monotonicity analysis. The reduction assumes the reflection-symmetric FNNN ansatz; no conclusion about nonsymmetric global maximizers follows.
+
+
+## Candidate inequality (unproved)
+
+The compact support-polygon formula suggests testing the stronger bound P <= q/2 along every reflection-symmetric FNNN stationary branch. The current numerical seeds and continuation are consistent with this inequality; the CI atlas now checks the sampled gap P-q/2. If one could prove both P <= q/2 and q < 1/15 for the entire symmetric stationary locus, then area(K) <= P < 1/30 would follow immediately. Neither inequality is established by the numerical experiment, and the argument would still need to cover nonsymmetric one-far configurations and the other corner patterns.

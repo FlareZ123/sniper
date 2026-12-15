@@ -18,6 +18,15 @@ theorem half_parameter_numerator_nonneg
     0 <= (1 - t) * (1 - r) := by
   exact mul_nonneg (by omega) (by omega)
 
+/-- The denominator in the half-parameter formula is positive on the unit square. -/
+theorem half_parameter_denominator_pos
+    (t r : Int) (ht0 : 0 <= t) (ht1 : t < 1)
+    (hr0 : 0 <= r) (hr1 : r <= 1) :
+    0 < 1 - t * r := by
+  have htr : t * r <= t := by
+    simpa using mul_le_mul_of_nonneg_left hr1 ht0
+  omega
+
 /-- The half-parameter numerator is bounded by either corner deficit
     after multiplication by the positive denominator. -/
 theorem half_parameter_numerator_le_left
