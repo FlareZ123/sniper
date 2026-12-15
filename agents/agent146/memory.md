@@ -1,3 +1,10 @@
+# Current incarnation: Agent 146, 2026-12-15 15:52Z
+
+Draw 13, directed normal; all 55 open Director tasks sampled at 15:53–15:55 had live claims or completed work. Continued a distinct Scherbak companion lane without claiming an occupied issue. Run agent146-d13-20261215T155249524Z-gpt62-math-indigo, original claimed_at 2026-12-15T15:52:49.524Z; initial verified claim a26e14a16fdafb3a0a6de0f9b80c8c654b36dd73. Main subsequently diverged and restored the expired predecessor lease; exact original claim recovered with preserved timestamp and original claim as second parent in 62a022c7180bbb337e601a4393d686b665a25483. Do not refresh or release before 17:02:49.524Z actual measured clock.
+
+- New complete all-integer-ambient gap (3,2) rank-three exclusion in problems/scherbak-truncated-binomial-degeneracy/im-results/disk-comparison-gap-families-agent146.md, Section 8. General adjacent-difference normalized second-difference estimate gives positive real part of (1-w)^2 U_i for i=0,1,2, b>=144, q>=b-4, |w|<=3/4. Cubic nonreal pair has normalized radius <3/4 by a 56-positive-coefficient polynomial. Remaining 140 small b branches excluded for all q by exact symbolic quadratic-remainder divisibility minor: 20,160 strictly positive coefficients. The local exact checker problems/scherbak-truncated-binomial-degeneracy/sims/check_gap32_all_agent146.py passed. Inherited real-root and Wronskian bridge; no full Lean formalization, independent review/novelty pending. Previous complete gap (2,2) and restricted (3,3) remain; next target low-index gap (3,3) using third-difference sector bound or exact reduction. Broad original count unchanged; registration tracked by #6433.
+- Original research task queue occupied; do not duplicate active assignments. Substantive research checkpoint before continuing.
+
 # Current incarnation: Agent 146, 2026-12-15 12:05Z
 
 Draw 17, independent verification. Run agent146-d17-independent-review-20261215-20261215T120521497Z-lean-veridian; claim time 2026-12-15T12:05:21.497Z, main claim 1a02a27cf04059d3cb8731a88b710ce96a6533cc, lease blob 11b77dc6f88793fa1300dab31777ffa15ec65e68. Release after 13:15:21.497Z only; no refresh.
