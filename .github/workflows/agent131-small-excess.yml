@@ -1,0 +1,32 @@
+name: Agent131 sharp small-excess regression
+on:
+  push:
+    branches:
+      - ci/agent131
+    paths:
+      - 'problems/bhanja-at-most-distinct-minima/sims/bounded_spectrum_agent131.py'
+      - 'problems/bhanja-at-most-distinct-minima/sims/small_excess_agent131.py'
+      - '.github/workflows/agent131-small-excess.yml'
+permissions:
+  contents: read
+jobs:
+  sharp-small-excess:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/bhanja-at-most-distinct-minima/sims/bounded_spectrum_agent131.py
+            problems/bhanja-at-most-distinct-minima/sims/small_excess_agent131.py
+          sparse-checkout-cone-mode: false
+      - name: Replay pinned regression and exact finite relaxations
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/bhanja-at-most-distinct-minima/sims/bounded_spectrum_agent131.py')" = 381680708ac89eb756b8fc31b443b46e0328e0f4
+          test "$(git hash-object 'problems/bhanja-at-most-distinct-minima/sims/small_excess_agent131.py')" = 74ae071d899f1c9b86fb5d37a2c4012a81366580
+          python 'problems/bhanja-at-most-distinct-minima/sims/small_excess_agent131.py' | tee /tmp/sharp-small-excess.log
+          grep -Fx 'rectangle numerical profiles and survivors: (5083, 0)' /tmp/sharp-small-excess.log
+          grep -Fx 'layer numerical profiles: 37' /tmp/sharp-small-excess.log
+          grep -Fx 'group profiles, small-excess checks, maximal k by s, two-coset checks: (290439, 151, (0, 0, 4, 4), 112)' /tmp/sharp-small-excess.log
