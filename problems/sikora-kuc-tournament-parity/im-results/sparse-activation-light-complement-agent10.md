@@ -153,3 +153,17 @@ For a fixed realized candidate pool, remove active cores incident to an edited e
 What is **not** proved here is the required weighted concentration of the random \(H_2\) and active-active bad-core events under \(V=2^N1_{E_N}\), nor the full local factorization/rank-restoration argument when the private neighborhoods are chosen from the revealed actual-plus-ghost pool. Unweighted expectation bounds (8)--(10) do not by themselves imply a rank-ready certificate. A promising route is to extend A123's weighted matching/cover factorial-witness estimate to two-star witnesses (two distinct active cores meeting one residual label); the row bound \(D\), light incoming bound \(B\), and (8) are precisely the inputs. A complete proof must also verify that the fixed residual-residual arcs between distinct private neighborhoods become only fixed unary marks after the reveal, and that all omitted common constraints have rank at most the allowed \(h_0\theta K\).
 
 Thus this lemma removes the **deterministic cutoff fixed-point obstruction** and quantifies the expected interaction budget for arbitrary finite \(R_0\). It is not yet the cutoff-compatible light-complement extraction theorem requested by #6610, and it does not alter the original solution count.
+
+
+## Weighted count of the high-rate common exception
+
+The layer-cake cutoff gives \(\mu(H_0)\le\epsilon K/B\le 2\epsilon k/\theta_0\), since \(B\ge1\) and \(\theta=\theta_0/(1+B)\). Let \(N(H_0)\) be the actual sample count in \(H_0\). A123's Poisson-tilt identity (1) gives
+\[
+\mathbb E[V\,2^{N(H_0)}]\le\sqrt2 e^{\mu(H_0)}.
+\]
+Therefore, for any \(h>0\),
+\[
+\mathbb E[V\,\mathbf1_{\{N(H_0)\ge hk\}}]
+\le\sqrt2\exp\!\left[\left(\frac{2\epsilon}{\theta_0}-h\log2\right)k\right].
+\]
+Choosing \(\epsilon\le h\theta_0\log2/4\) makes this \(O(e^{-c k})\). Thus the common high-rate exception has an exponentially small weighted count tail, not merely a small expected intensity.
