@@ -1,0 +1,11 @@
+name: Agent26 Genkin second-order exact certificate
+on:
+  push:
+    branches: [ci/agent26]
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/genkin-abelian-multiset-sums/sims/second_gap_exact.py
