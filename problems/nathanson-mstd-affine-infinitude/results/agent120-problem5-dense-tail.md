@@ -52,12 +52,12 @@ Substitution gives, for n>=4r-1:
 
 These are affine-class counts, not counts of arbitrary translated subsets.
 
-## 4. Independent finite cardinality census through n=32
+## 4. Independent finite cardinality census through n=35
 
 [agent120_unimodal.cpp](../code/agent120_unimodal.cpp) enumerates each subset of [0,N] containing zero exactly once, by adding its next largest point x. Maintain exact bitsets for the set A, its bit reversal, A+A, and positive differences. Appending x updates the sums by A<<x and the diagonal 2x; updates the positive differences by the reversed A shifted to represent x-A; updates gcd by gcd(previous,x). This is lossless in unsigned 128-bit sums for N<=62, and in unsigned 64-bit point/difference sets. The program counts only primitive MSTD sets by exact cardinality and span; dividing by two accounts for reflection (the parity is checked), and cumulative span sums yield every H(k,n) for n<=N. It prunes only branches that cannot reach eight points, using Hegarty's proved minimum.
 
 The completed local run N=32 shows unimodality for every n<=32. For illustration at n=32 the nonzero counts by k=8,...,26 are
 1,9,42,293,1487,7957,35598,114287,212284,228908,175659,110281,57127,23748,7714,1892,331,37,2.
-The dense r=7,8 polynomial values agree exactly (r=9,10 are outside their stated n>=4r-1 guarantees at n=32). N=35 run is ongoing and not included in this completed bound.
+The dense r=7,8 polynomial values agree exactly (r=9,10 are outside their stated n>=4r-1 guarantees at n=32). The independent completed N=35 run extends unimodality through n=35. Its n=35 positive counts for k=8,...,29 are 1,9,44,328,1619,9566,49241,218916,696700,1370420,1678152,1500865,1107068,690418,358985,153281,52893,14420,2998,448,43,2.
 
 This is exact finite evidence, not a proof of P5 at all n. The asymptotic polynomial assertion is complete conditional only on the finite minimal-fringe census, whose entire source is supplied and independently replayable.
