@@ -4,7 +4,8 @@ on:
     branches:
       - ci/agent52
     paths:
-      - 'problems/goh-sum-product-monotonicity/sims/**'
+      - 'problems/goh-sum-product-monotonicity/sims/ap52.py'
+      - 'problems/goh-sum-product-monotonicity/sims/GohAP52.lean'
       - '.github/workflows/agent52-goh-ap.yml'
 permissions:
   contents: read
@@ -30,4 +31,4 @@ jobs:
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
       - name: Kernel check exact declarations
-        run: lean problems/goh-sum-product-monotonicity/sims/GohAP52.lean
+        run: lean -DwarningAsError=true problems/goh-sum-product-monotonicity/sims/GohAP52.lean

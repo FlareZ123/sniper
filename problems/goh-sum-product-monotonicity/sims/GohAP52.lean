@@ -41,3 +41,15 @@ theorem goh_eight_next : cardinal52 7 6 8 4738561307 = 244953137541 := by decide
 #print axioms goh_seven_next
 #print axioms goh_eight_cardinal
 #print axioms goh_eight_next
+
+def fiveConsecutiveDeltas52 : List Int :=
+  (List.range 60).map (fun h => cardinal52 1 1 5 (h+1) - cardinal52 1 1 5 h)
+
+theorem goh_five_consecutive : fiveConsecutiveDeltas52.all (fun d => decide (13 ≤ d)) = true := by decide
+
+theorem goh_five_aggregate (P C : Int)
+    (hp : P ≤ 12) (hc : -10 ≤ C)
+    (h0 : P = 12 → -8 ≤ C) (h1 : P = 11 → -9 ≤ C) : 0 ≤ 20-P+C := by omega
+
+#print axioms goh_five_consecutive
+#print axioms goh_five_aggregate

@@ -44,3 +44,7 @@ if __name__=='__main__':
         assert (ap_card(C,h),ap_card(C,h+1))==(f,g)
         assert ap_delta(C,h+P)==g-f
         print(a,d,k,h,f,g,'delta',g-f,'period',P)
+
+    ds=[ap_delta(ap_terms(1,1,5),h) for h in range(60)]
+    assert Counter(ds)=={13:40,15:20}
+    print('Five consecutive terms:',Counter(ds))
