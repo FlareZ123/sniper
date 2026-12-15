@@ -7,12 +7,13 @@ on:
       - '.github/actions/setup-pinned-lean/action.yml'
       - 'problems/edge-mapping-exclusive-ps/sims/HallZero60.lean'
       - 'problems/edge-mapping-exclusive-ps/sims/check_hall_zero60_agent60.py'
+      - 'problems/edge-mapping-exclusive-ps/sims/three_ledger122_k6_agent60.py'
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,3 +29,9 @@ jobs:
           lean --trust=0 -DwarningAsError=true -Derror=hasSorry problems/edge-mapping-exclusive-ps/sims/HallZero60.lean
       - name: Replay exact integer consequences
         run: python3 problems/edge-mapping-exclusive-ps/sims/check_hall_zero60_agent60.py
+      - name: Replay pinned A122 finite ledger
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/edge-mapping-exclusive-ps/sims/three_ledger122_k6_agent60.py)" = 6f921edf4b19020192275d1fe4f8d7780d3efcc4
+          python3 problems/edge-mapping-exclusive-ps/sims/three_ledger122_k6_agent60.py
