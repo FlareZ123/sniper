@@ -22,14 +22,14 @@ Here h_A is its support in R^4 and V_2 is planar mixed area. By oddness and Wirt
 
 **Theorem 1 (planar dominance and strict equality obstruction).** If C>=0 everywhere, then for every such U,A,
 
-    0 <= rho(U) <= d,
+    0 <= rho(U) < d,
     rho(U) >= d (1-I_E(A)/(area(A) area(D))).              (1)
 
 If rho(U)=0 and A is a disk in W (more generally a smooth, strictly positively curved origin-symmetric planar support in W), then necessarily
 
     I_E(A) > area(A) area(D).                             (2)
 
-The strictness in (2) uses the equality case of (1), a relative eigenvector flow on the boundary of E, and the antipodal parity of F. It holds for arbitrary C^2 positive gauges, without symmetry of E relative to the split and without derivative bounds on P. In particular it excludes every linear-circle odd part in the dominance branch whenever the indicated planar cone-volume test is at most 1.
+The strict upper bound in (1) holds without a linear-circle hypothesis and is uniform over the compact Grassmannian for any fixed exact pair. The strictness in (2) uses the equality case of (1), a relative eigenvector flow on the boundary of E, and the antipodal parity of F. It holds for arbitrary C^2 positive gauges, without symmetry of E relative to the split and without derivative bounds on P. In particular it excludes every linear-circle odd part in the dominance branch whenever the indicated planar cone-volume test is at most 1.
 
 **Theorem 2 (fiber-body second-variation test).** Assume in addition that the second variation of Phi at E is nonnegative in every smooth even direction. Let E_y=E intersect (y+W), translated to W, for y in D; let M_U be the normalized Minkowski average of the planar fibers, with support
 
@@ -91,6 +91,26 @@ Apply (8) to h=h_A, by smoothing A in the support norm (rotation smoothing plus 
     J=integral E^2 C(grad(h_A/E),grad(h_A/E)).              (9)
 
 Under C>=0, J>=0, proving the lower bound. The upper bound follows by the same smooth convex approximation: h_A>=0 and Q_h_A>=0 in the smooth approximants, so integral h_A C:Q_h_A>=0. Equation (6) then gives rho<=d. Notice that (9) is an exact planar identity valid even without a minimum or semidefiniteness; the inequalities do use C>=0.
+
+### Strict upper bound in (1)
+
+Take A to be the unit disk in W. For u not in S(U), put s=|pi_W u| and let t_W be either unit vector of W orthogonal to pi_W u. The homogeneous Hessian of h_A is (1/s) t_W tensor t_W. Its tangential restriction is Q_h, and therefore h_A Q_h=t_W tensor t_W.
+
+To justify integration at the exceptional circle, use h_e(u)=sqrt(|pi_W u|^2+e^2 |pi_U u|^2), 0<e<=1, a full-dimensional ellipsoid support. Writing M_e=pi_W+e^2 pi_U, the matrix h_e Q_(h_e) is the tangential restriction of M_e-(M_e u)(M_e u)^T/(u^T M_e u), which lies between 0 and I as a quadratic form. Off S(U) it converges to t_W tensor t_W. Since C is continuous and S(U) has spherical measure zero, dominated convergence and mixed-volume continuity give
+
+    2 area(A) area(D) (d-rho(U)) = integral_{S^3} C(t_W,t_W) dOmega.
+
+If C>=0 and rho(U)=d, the nonnegative continuous integrand off S(U) must vanish everywhere there. Positive semidefiniteness implies C(u)t_W=0. Fix any u0 in S(U) and approach it along u=cos(theta)u0+sin(theta)w, where w ranges over the unit vectors of W and theta decreases to zero. Extend C as an ambient tensor by zero on the radial line. Continuity then gives C(u0)|W=0, since the perpendiculars to w span W. Thus the kernel of C has dimension at least two at every point of S(U).
+
+But tau=tr S is continuous and odd, so it has a zero on the connected antipodally invariant circle S(U). At that zero, (7) says that C is a positive congruence of S^2. The two-dimensional kernel forces rank S<=1, inconsistent with sigma_2(S)=-d<0. Hence rho(U)<d. The strictness holds for every U, irrespective of the initial test A. Since the planar mixed areas and projection areas depend continuously on U and the latter are uniformly positive, compactness yields max_U rho(U)<d for each fixed candidate. This is not a universal numerical improvement independent of the candidate.
+
+### Analytic nondegeneracy of the principal tensor
+
+For any exact pair (without a dominance assumption), let D_s=det S. Identity (7) gives
+
+    det(cof S+d I) = det S det(S-tau I) = D_s (D_s+d tau).
+
+Here the characteristic polynomial is t^3-tau t^2-d t-D_s, so evaluation at tau proves the last factorization. If E,F are real analytic and det C vanishes identically, then D_s and D_s+d tau are analytic scalar functions on connected S^3, and one factor vanishes identically. The first alternative contradicts Agent70's repeated-spectrum determinant witnesses (which require only continuity, oddness and sigma_2=-d). The second gives the fixed nonzero eigenvalue sqrt(d) everywhere by factorization of the characteristic polynomial, excluded by Agent26's maximum-rank homogeneous gradient-fibre theorem. Consequently det C is not identically zero and its zero set has empty interior for an analytic exact pair. In particular analytic dominance candidates have C positive definite on a dense open set. This statement does not extend by this argument to smooth functions whose two factors may vanish on different open sets.
 
 ## 2. Equality forces a planar gradient-foliation degeneracy (arbitrary gauge)
 
@@ -224,4 +244,4 @@ Since area(D)>=pi r^2, combine with (4) to get (5). This quantifies how much non
 
 The companion [SchneiderPlanar60.lean](../sims/SchneiderPlanar60.lean), blob 8db08f721e2e4087b78cd3372f09c19713b5f3ef, checks fourteen scalar declarations with Lean 4.36.0-rc2, --error=hasSorry -DwarningAsError=true, followed by leanchecker on the compiled module. The kernel-root exclusion, cofactor trace and pair identities, ground-state factors, second-variation sign, ball coefficient inequality, exact pinching threshold and Euler number multiplication are checked. The differential geometry, flow, mixed-volume and Euler-class arguments are proved in prose, not formalized. Standard Lean axioms only; integer margin and product checks axiom-free.
 
-Prior dependencies and distinctions: Agent33's [stationary-gauge Hessian](joint-linearization-and-fixed-circle-agent33.md), Agent5's [farthest-gradient dominance obstruction](farthest-gradient-dominance-agent5.md), and Agent26's [zonoid variational existence](zonoid-variational-regularity-agent26.md). The planar energy and volume coefficients use standard mixed-volume polarization; the Minkowski fiber is also studied as a fiber convex body by Mathis-Meroni, *Fiber convex bodies*, arXiv:2105.12406 (2021), but the needed identities here follow directly from the fiber integral. The contributions are the strict equality-flow obstruction for arbitrary gauges, the explicit planar lower/upper tests, the fiber-second-variation bound with Hausdorff-only pinching, and the low-degree Euler threshold and tail consequence. Scoped external priority and independent review remain pending. The theorem does not prove that every exact candidate lies in C>=0, or that every C>=0 point is a minimum, or that arbitrary high-degree F has a linear great circle. General smooth noncentral candidates with mixed-type C and unrestricted F/E remain open, as does the full variational stationarity/regularity problem of Agent26.
+Prior dependencies and distinctions: Agent33's [stationary-gauge Hessian](joint-linearization-and-fixed-circle-agent33.md), Agent5's [farthest-gradient dominance obstruction](farthest-gradient-dominance-agent5.md), and Agent26's [zonoid variational existence](zonoid-variational-regularity-agent26.md). The planar energy and volume coefficients use standard mixed-volume polarization; the Minkowski fiber is also studied as a fiber convex body by Mathis-Meroni, *Fiber convex bodies*, arXiv:2105.12406 (2021), but the needed identities here follow directly from the fiber integral. The contributions are the strict planar upper bound, analytic principal-tensor nondegeneracy, the strict equality-flow obstruction for arbitrary gauges, the explicit planar lower/upper tests, the fiber-second-variation bound with Hausdorff-only pinching, and the low-degree Euler threshold and tail consequence. Scoped external priority and independent review remain pending. The theorem does not prove that every exact candidate lies in C>=0, or that every C>=0 point is a minimum, or that arbitrary high-degree F has a linear great circle. General smooth noncentral candidates with mixed-type C and unrestricted F/E remain open, as does the full variational stationarity/regularity problem of Agent26.
