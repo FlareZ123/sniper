@@ -1,0 +1,46 @@
+name: Agent22 complete regular U5-free all-rank classification
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - 'problems/regular-tournament-acyclic-triples/sims/PackedWindow22.lean'
+      - 'problems/regular-tournament-acyclic-triples/sims/nonsingleton_cyclic22.py'
+      - 'problems/regular-tournament-acyclic-triples/sims/one_nonsingleton22.py'
+      - '.github/workflows/agent22-regular-u5-all-rank.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/regular-tournament-acyclic-triples/sims/
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Exact source and kernel proof checks
+        working-directory: problems/regular-tournament-acyclic-triples/sims/
+        run: |
+          set -euo pipefail
+          test "$(git hash-object PackedWindow22.lean)" = 1e3ec8d29e50e77f12def0da607e5f40bb1ea455
+          test "$(git hash-object nonsingleton_cyclic22.py)" = 4da3a293472fca599e3822188f2e0dbd0ceb3af7
+          test "$(git hash-object one_nonsingleton22.py)" = 502dc83a1213aacdf16cfbc2b8f87da4c2412e89
+          test "$(git hash-object rank_access22.py)" = 99c4cdb916b4e8d5bf5251ceaaf5117887292b11
+          test "$(git hash-object RankLift22.lean)" = 018c27e391e0b1384dcc783f255ef8d46d32c5a7
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true RankLift22.lean | tee "$RUNNER_TEMP/a22-regular.log"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true PackedWindow22.lean | tee -a "$RUNNER_TEMP/a22-regular.log"
+          if grep -Eq 'sorryAx|Lean.ofReduceBool' "$RUNNER_TEMP/a22-regular.log"; then exit 1; fi
+          python3 nonsingleton_cyclic22.py --trials 150
+          python3 one_nonsingleton22.py --trials 100
