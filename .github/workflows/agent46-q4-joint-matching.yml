@@ -1,31 +1,18 @@
-name: Agent 46 q4 exact joint matching and read-two certificates
+name: Agent46 q4 exact matching and read-two certificates
 on:
   push:
-    branches: ['ci/agent46']
+    branches:
+      - ci/agent46
     paths:
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/check_*_q4_agent46.py'
       - '.github/workflows/agent46-q4-joint-matching.yml'
-      - 'problems/wowii-389a-degree-quartile-2domination/sims/check_joint_matching_q4_agent46.py'
-      - 'problems/wowii-389a-degree-quartile-2domination/sims/check_read2_q4_agent46.py'
-      - 'problems/wowii-389a-degree-quartile-2domination/im-results/joint-matching-q4-agent46.md'
-      - 'problems/wowii-389a-degree-quartile-2domination/im-results/read2-q4-agent46.md'
 permissions:
   contents: read
 jobs:
-  exact-certificate:
+  exact:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            /problems/wowii-389a-degree-quartile-2domination/sims/check_joint_matching_q4_agent46.py
-            /problems/wowii-389a-degree-quartile-2domination/sims/check_read2_q4_agent46.py
-          sparse-checkout-cone-mode: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Exact rational local-pattern and degree-deficit check
-        run: python3 problems/wowii-389a-degree-quartile-2domination/sims/check_joint_matching_q4_agent46.py
-      - name: Exact read-two degree-stub and tail inequalities
-        run: python3 problems/wowii-389a-degree-quartile-2domination/sims/check_read2_q4_agent46.py
+      - run: python problems/wowii-389a-degree-quartile-2domination/sims/check_joint_matching_q4_agent46.py
+      - run: python problems/wowii-389a-degree-quartile-2domination/sims/check_read2_q4_agent46.py
+      - run: python problems/wowii-389a-degree-quartile-2domination/sims/check_read2_cut_q4_agent46.py
