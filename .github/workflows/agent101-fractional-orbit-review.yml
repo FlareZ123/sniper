@@ -5,6 +5,7 @@ on:
       - ci/agent101
     paths:
       - problems/zhai-asymptotic-density/sims/review_fractional_orbit101.py
+      - problems/zhai-asymptotic-density/sims/FractionalOrbitReview101.lean
       - .github/workflows/agent101-fractional-orbit-review.yml
 permissions:
   contents: read
