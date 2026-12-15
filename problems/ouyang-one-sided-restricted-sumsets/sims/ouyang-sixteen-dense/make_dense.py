@@ -20,6 +20,11 @@ s=s.replace("<<prefixReject<<'\\n'<<flush;","<<prefixReject;for(int j=1;j<N;j++)
 assert s.count("++byMax[w[1]]")==1 and s.count("fill(byMax,byMax+16,0)")==1 and s.count("if(byMax[j])")==1
 Path("scalar.cpp").write_text(s)
 s=(old/"shape24.hpp").read_text().replace("[32]","[64]").replace("uint32_t","uint64_t").replace("1u<<","1ull<<").replace("__builtin_popcount(nb[i])","__builtin_popcountll(nb[i])").replace("__builtin_ctz(q)","__builtin_ctzll(q)").replace("assert(r<=23)","assert(r<=33)")
+# Actual disjoint bipartite parallelogram edges consume separate slacks.
+a=s.index(" for(int m=N;m<=2*N-4;m++)if(live")
+s=s[:a]+"int match[64];fill(match,match+64,-1);int mat=0;\n function<bool(int,uint64_t&)> aug=[&](int i,uint64_t&seen){uint64_t q=nb[i]&~seen;while(q){int j=__builtin_ctzll(q);q&=q-1;if(seen>>j&1)continue;seen|=1ull<<j;if(match[j]<0||aug(match[j],seen)){match[j]=i;return true;}}return false;};\n for(int i=0;i<r;i++){uint64_t seen=0;mat+=aug(i,seen);}\n "+s[a:]
+s=s.replace("if(KA<0||KX<0||!env24","if(KA<0||KX<0||KA+KX<H*mat||!env24")
+assert s.count("KA+KX<H*mat")==1
 Path("shape-dense.hpp").write_text(s)
 s=Path("runs16.cpp").read_text().replace("../ouyang-fourteen/shape24.hpp","shape-dense.hpp")
 s=s.replace("p>=71&&p<257&&wtarget>=6&&wtarget<=15&&rcap==22","p>=53&&p<=67&&wtarget>=1&&wtarget<=15&&rcap>=15&&rcap<=p/2")

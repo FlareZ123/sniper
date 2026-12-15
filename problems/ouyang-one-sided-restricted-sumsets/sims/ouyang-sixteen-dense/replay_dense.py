@@ -64,8 +64,19 @@ for w,tab in sorted(ledger.items()):
     print("SHAPE PASS",p,w,rc,*done[0],flush=True)
 cases=sum(int(l.split()[4]).bit_count() for l in surv)
 Path("survivors.txt").write_text("\n".join(sorted(surv))+("\n" if surv else ""))
+# A73's two-hole theorem (n>=11) excludes the unique expensive
+# p59,m23, B=[0,7] union [10,17] case without rerunning that theorem.
+analytic=set()
+test=[]
+for l in sorted(surv):
+    a=l.split();mask=int(a[4]);B=tuple(map(int,a[5:]))
+    if p==59 and B==tuple(range(8))+tuple(range(10,18)) and mask&(1<<7):
+        analytic.add((p,23,B));mask&=~(1<<7)
+    if mask:
+        a[4]=str(mask);test.append(" ".join(a))
+Path("witness-input.txt").write_text("\n".join(test)+("\n" if test else ""))
 if surv:
-    with open("survivors.txt") as f,open("witness-receipt.txt","w") as out:
+    with open("witness-input.txt") as f,open("witness-receipt.txt","w") as out:
         subprocess.run(["./witness16"],stdin=f,stdout=out,check=True)
     expected={(int(a[1]),m,tuple(map(int,a[5:]))) for l in surv for a in [l.split()] for m in range(16,29) if int(a[4])>>(m-16)&1}
     actual=set()
@@ -73,5 +84,6 @@ if surv:
         a=l.split();assert a[0]=="CASE" and a[-1]=="found=0"
         key=(int(a[1]),int(a[2]),tuple(map(int,a[3][2:].strip(",").split(","))))
         assert key not in actual;actual.add(key)
-    assert actual==expected and len(actual)==cases
+    assert not (actual&analytic) and actual|analytic==expected and len(actual)+len(analytic)==cases
+    print('ANALYTIC TWO-HOLE',len(analytic),flush=True)
 print("FINITE PASS",p,*totals,len(surv),cases,flush=True)

@@ -1,0 +1,42 @@
+name: Ouyang sixteen rational and rank-exception closure (Agent 24)
+on:
+  push:
+    branches: [ci/agent24]
+    paths:
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-sixteen-large/**'
+      - '.github/workflows/agent24-ouyang-sixteen-large.yml'
+jobs:
+  rational:
+    timeout-minutes: 90
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-sixteen-large
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 replay_models.py
+      - run: |
+          cd ../ouyang-sixteen-dense
+          python3 make_dense.py
+          g++ -O3 -march=native -std=c++17 -DSIZE=16 scalar.cpp -o scalar
+          for w in 8 9 10 11; do ./scalar 1009 1009 18 22 16 24 "$w" > "large-cap$w.csv"; done
+          python3 -c 'from pathlib import Path; a=lambda w:[list(map(int,l.split(",")[:14])) for l in Path(f"large-cap{w}.csv").read_text().splitlines()]; assert len(a(8))==45 and all(r[11]==0 for r in a(8)); assert all(r[11]==0 for r in a(9) if r[1]>=21); assert all(r[11]==0 for r in a(10) if r[1]>=22)'
+  exceptions:
+    timeout-minutes: 90
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    defaults:
+      run:
+        working-directory: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-sixteen-large
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -O3 -march=native -std=c++17 exceptions.cpp -o exceptions
+      - run: python3 replay_exceptions.py ${{ matrix.shard }} 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n16-rank-exceptions-${{ matrix.shard }}
+          path: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-sixteen-large/exceptions-*.csv
