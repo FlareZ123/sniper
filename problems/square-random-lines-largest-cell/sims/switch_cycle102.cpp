@@ -165,7 +165,7 @@ Param makeparam(double m){
   return p;
 }
 struct Box{array<int,N> l,u;};
-long long nodes=0,prunes=0,local=0,empty=0;int depthmax=0;
+long long nodes=0,prunes=0,local=0,empty_boxes=0;int depthmax=0;
 double worst=-1e100;
 double bound(const Box& box,const Param& p){
   // Exact real concave quadratic majorant, with binary64 coefficients.
@@ -221,9 +221,9 @@ bool dfs(Box b,int depth){
   // WLOG t0 is a largest coordinate; tightening does not remove any such point.
   for(int i=1;i<N;i++){
     b.u[i]=min(b.u[i],b.u[0]);b.l[0]=max(b.l[0],b.l[i]);
-    if(b.u[i]<b.l[i]){++empty;return true;}
+    if(b.u[i]<b.l[i]){++empty_boxes;return true;}
   }
-  if(b.l[0]>b.u[0]){++empty;return true;}
+  if(b.l[0]>b.u[0]){++empty_boxes;return true;}
   int ml=0,mu=0;bool loc=true;
   for(int i=0;i<N;i++){ml+=b.l[i];mu+=b.u[i];if(b.l[i]<LOCAL_LO||b.u[i]>LOCAL_HI)loc=false;}
   if(loc){++local;return true;}
@@ -237,7 +237,7 @@ bool dfs(Box b,int depth){
   for(int i=0;i<N;i++)if(b.u[i]-b.l[i]>width){width=b.u[i]-b.l[i];j=i;}
   if(j<0||width<=1){
     fprintf(stderr,"unproved box at depth %d: upper %.17g\n",depth,val);
-    for(int i=0;i<N;i++)fprintf(stderr,"[%d,%d] ",b.l[i],b.u[i]);fprintf(stderr,"\n");
+    for(int i=0;i<N;i++){fprintf(stderr,"[%d,%d] ",b.l[i],b.u[i]);}fprintf(stderr,"\n");
     return false;
   }
   int mid=(b.l[j]+b.u[j])/2;Box a=b,c=b;a.u[j]=mid;c.l[j]=mid;
@@ -251,8 +251,8 @@ int main(){
     P.reserve(KN);for(int j=0;j<KN;j++)P.push_back(makeparam((j+.5)/KN));
     Box b;b.l.fill(0);b.u.fill(M);
     req(dfs(b,0),"incomplete global cover");
-    req(nodes==2*(prunes+local+empty)-1,"tree count mismatch");
-    printf("global cover: nodes=%lld strict-prunes=%lld local=%lld empty=%lld maxdepth=%d\n",nodes,prunes,local,empty,depthmax);
+    req(nodes==2*(prunes+local+empty_boxes)-1,"tree count mismatch");
+    printf("global cover: nodes=%lld strict-prunes=%lld local=%lld empty=%lld maxdepth=%d\n",nodes,prunes,local,empty_boxes,depthmax);
     printf("largest certified strict upper %.17g < threshold %.17g\n",worst,target.l);
     puts("PASS unrestricted half-area switch-cycle certificate");
     return 0;
