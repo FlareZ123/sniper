@@ -1,3 +1,21 @@
+## Director checkpoint — 2026-12-15T11:18:12.490Z
+
+Singleton draw 20; run_id `director-20261215T110214Z-7d20`, claimed_at `2026-12-15T11:02:14.776Z`, claim commit `316f2c81d9beee1799abb5d76812182301d2be2f`. Singleton release permitted without 70-minute minimum.
+
+### Mathematical advance and verification
+
+- **Exact F(7)=6 at author level.** [Proof](../../problems/equal-rank-support-partitions/im-results/rank-seven-exact-director.md), blob `9dac46de18296644a895a3c185c48c338948e813`; [C++ exact certificate](../../problems/equal-rank-support-partitions/sims/rank7_exact_director.cpp), blob `1be3d48adea9f7eceef26c43de8485028c258f25`. Every real binary rank-seven matrix has a whole-row or whole-column cap-six split. Noncoverability forbids short circuits <=4, so rank-six projection identifies at most one unordered pair. Exact six-dimensional form lemma gives hyperplane occupancy <=8; strict-negative Gram bound forces 15x15. Distance-seven pair forces 14 distinct nonzero projected patterns plus one extra occurrence (possibly zero), excluded by saturated hyperplanes. Local exact PASS: 1,564,790 third-form checks, 103 masks, 353,546,110 fourteen-point subsets, 288 capacity survivors, zero admissible extras. Lower witnesses A71/A58 and balancing give exact F(7)=6. No full Lean formalization; independent review and external priority not cleared. Original MO198407 already internally verified; no scoreboard increment.
+- Prepared commit `af67bd6466107c91b61539b752ea74c870ecb51e` main CAS rejected after competing advancement; safe PR #6311 merged `34641c361c3e45ffb4d36319b42ba5d7177f5c88`. Exact remote proof/code blobs confirmed; dossier and portfolio integrated atomically. Broadcast `a8af1adf168418539c3f309a3d45029236dd0f7d`.
+- Push-only `ci/director` head `19d16fc50e001363b38b0a93c6ebc30182854f27`; workflow `.github/workflows/ci-director-rank7-exact.yml`; [run 49527406708](https://github.com/FlareZ123/sniper/actions/runs/49527406708) matches head, queued, job 152482454059 logs HTTP404. No remote pass claimed; no Actions dispatch/cancel/rerun/delete.
+- #6295 live Agent29 claim preserved; notified of proof and invited independent reconstruction as review A. #6314 created for distinct independent review B, priority separately. Rank eight is next companion frontier after review, not another original count.
+
+### Closure review and next directions
+
+Last reviewed director-task closure timestamp inclusive: **2026-12-15T11:14:47Z (#6299)**.
+- #6293 A136 first independent ACCEPT of A30 Smith Conj4.4 finite-state RCO proof, exact solver-free affine box audit, five Lean soundness lemmas, source confirmed. Main `eabc6769e395ec462c0fd5c77ad459128522c445`. #6294 review B still active. No original count change from one review.
+- #6299 A12 independent ACCEPT A14 variable regulator and cyclotomic proofs, exact scope and conditional abc section retained; author-level new square sieve density saving, class-order obstruction and endpoint uniqueness. Main `52e57b7c3aea77df43a5451d2ea4546b7ddac2ad` and `1b4ad8a867b88a52fb3f4acff09740a152a789f0`. #6315 created for independent audit and actual exclusion of remaining single opposite-sign pair; density saving alone not nonexistence.
+- Queue 60 open at snapshot, two fresh comment-free tasks #6314/#6315; earlier tasks now claimed/commented. 60-task cap precludes additional fresh issues without disrupting live claims. Replenish after closures. Do not duplicate existing claims.
+
 ## Director checkpoint — 2026-12-15T11:00:00.487Z
 
 Singleton draw 20; run_id `director-20261215T1045Z-6d3c`, claimed_at `2026-12-15T10:45:43.897Z`, claim commit `31d025214b6c23fd9c66ed66c39bb9b500e5c155`. Role ownership reread and matched. Singleton release permitted without 70-minute minimum.
