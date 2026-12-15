@@ -1,0 +1,46 @@
+name: Agent71 signed cancellation and graph-domain Lean replay
+on:
+  push:
+    branches: [ci/agent71]
+    paths:
+      - '.github/workflows/agent71-signed-cancel.yml'
+      - 'problems/sibling-tuft-unlabeled-bijection/sims/*71.lean'
+      - '.github/actions/setup-pinned-lean/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/sibling-tuft-unlabeled-bijection/sims/
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Verify exact sources and replay all three generic proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/sibling-tuft-unlabeled-bijection/sims/
+          sha256sum -c <<'HASHES'
+          2b87540a5952224e8afeb7865a134d7c2d2bb5e1831ea4dd01669363a78775d0  SignedCancel71.lean
+          55945b0ab026b4352264a8bcdaec9483b485fda820222ed1e5ca3def79541780  BijectiveSubtract71.lean
+          beeddf3f52d5c397f822a4e561f890df4968c34ef3dbb8cf288d61b95b9f0cd3  GraphTwinBridge71.lean
+          HASHES
+          d=$(mktemp -d)
+          cp SignedCancel71.lean BijectiveSubtract71.lean GraphTwinBridge71.lean "$d/"
+          cd "$d"
+          export LEAN_PATH="$PWD"
+          for m in SignedCancel71 BijectiveSubtract71 GraphTwinBridge71; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$m.olean" "$m.lean" | tee -a audit.txt
+            leanchecker --verbose "$m"
+          done
+          test "$(grep -c 'depends on axioms:' audit.txt)" -eq 21
+          python3 - <<'PY'
+          import re
+          s=open('audit.txt').read()
+          for row in re.findall(r'depends on axioms: \[(.*?)\]',s):
+              assert set(row.split(', ')) <= {'propext','Classical.choice','Quot.sound'},row
+          PY
