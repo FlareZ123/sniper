@@ -1,0 +1,29 @@
+name: Agent42 rank-five and rank-six exact closure
+on:
+  push:
+    branches: [ci/agent42]
+    paths:
+      - '.github/workflows/agent42-rank56.yml'
+      - 'problems/equal-rank-support-partitions/sims/rank56_closure42.cpp'
+      - 'problems/equal-rank-support-partitions/sims/rank5_witness42.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/equal-rank-support-partitions/sims/rank56_closure42.cpp
+            problems/equal-rank-support-partitions/sims/rank5_witness42.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          set -euxo pipefail
+          test "$(git hash-object 'problems/equal-rank-support-partitions/sims/rank56_closure42.cpp')" = cca93526b30b6453d1f172bd9fc29da5a0fdad82
+          test "$(git hash-object 'problems/equal-rank-support-partitions/sims/rank5_witness42.py')" = 9ce955b39147de062d49d0de26057e2c1fcb184c
+          c++ -O3 -std=c++17 'problems/equal-rank-support-partitions/sims/rank56_closure42.cpp' -o /tmp/rank56
+          /tmp/rank56 5
+          /tmp/rank56 6
+          python3 'problems/equal-rank-support-partitions/sims/rank5_witness42.py'
