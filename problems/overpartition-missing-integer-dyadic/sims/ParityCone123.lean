@@ -41,7 +41,7 @@ theorem unordered_pair_parity (v a b : Nat) (hab : a ≤ b) :
   omega
 
 /-- A diagonal factor pair contributes either zero or two signed triples. -/
-theorem diagonal_pair_even (v a : Nat) (ha : 0 < a) :
+theorem diagonal_pair_even (v a : Nat) :
     (bit (2*v+a < 2*a) + bit (2*v < a ∧ a < 2*a+2*v)) % 2 = 0 := by
   by_cases hp : 2*v < a
   · have h1 : 2*v+a < 2*a := by omega
