@@ -1,0 +1,22 @@
+name: agent119 fair-tree ordered-field lemmas
+on:
+  push:
+    branches: [ci/agent119]
+    paths:
+      - 'problems/triangle-equal-perimeter-quadrilaterals/formal/FairTree119.lean'
+      - '.github/workflows/agent119-fair-tree.yml'
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check pinned proof and replay kernel
+        working-directory: problems/triangle-equal-perimeter-quadrilaterals/formal/
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object FairTree119.lean)" = f555162a1e0cf73b3ab5edccea12857509d33f39
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o FairTree119.olean FairTree119.lean
+          LEAN_PATH=. leanchecker --verbose FairTree119
