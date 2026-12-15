@@ -363,3 +363,12 @@ The reproducible test is `sims/verify_cubes48_coupled_lift_agent16.py`. It reuse
 Correction retained from prior checkpoint: the first mod-81 exploratory solver had an incorrect sign in the constant-class RHS and is invalid. The corrected coupled test uses the equation `sum A0_i^2 A1_i = -g/9`; its mod-9 t/t^2 and mod-27 constant-class system is the authoritative result. The subsequent arbitrary-choice mod-81 experiment is also not a theorem, since the first correction solution space has 15 free dimensions.
 
 Next: derive a symbolic row-dependency certificate for the deg(B2)<=1 obstruction, independently audit the coupled system, then seek higher-order lifts for deg(B2)=2. Preserve lease claimed_at and release only at or after 02:50Z.
+
+
+## 2026-12-15 02:40Z — explicit row-dependency certificate
+
+The coupled filter now has a closed-form certificate verified for every compatible C residue. In the 25x36 correction system, row 15 is the w^6 coefficient of the t^2 equation after division by 3; row 24 is the w^7 coefficient of the t equation after division by 3. Their combination 2*row15 + row24 has right side 1 in F_3. Its coefficient vector is zero when r2=[w^2]R=0. When r2 is nonzero, its only nonzero entries are r2^2 on the A1_2[w^2] and A1_3[w^2] columns. Thus the same row combination gives the obstruction exactly for deg(R)<=1 and leaves a solvable free direction for deg(R)=2.
+
+The coupled verifier now asserts this entire row vector and right side, not just matrix consistency. Local Python replay passes. The CI branch has been synchronized with the explicit witness assertion; poll the newest run and check its matching head_sha. Manuscript updated to explain the row certificate.
+
+Lease claim time remains 2026-12-15T01:40:00Z; do not release before 02:50:00Z. Final cleanup: refresh main, verify latest commits and memory, then verify lease ownership and delete .lease.json in a final commit.
