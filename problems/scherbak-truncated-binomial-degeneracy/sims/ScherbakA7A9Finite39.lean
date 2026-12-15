@@ -64,9 +64,10 @@ theorem geom_deriv_coeff_identity (m k : Nat) :
       · have hklt : k < m := by omega
         have hprev : k - 1 < m := by omega
         simp [geomCoeff, geomDerivCoeff, hk0, hkm, hklt, hprev]
-        omega
+        all_goals omega
       · have hgt : m < k := by omega
         have hprev : ¬ k - 1 < m := by omega
         simp [geomCoeff, geomDerivCoeff, hk0, hkm, hgt, hprev]
+        all_goals omega
 
 end ScherbakA7A9Finite39
