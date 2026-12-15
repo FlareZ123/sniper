@@ -1,9 +1,5 @@
 # Sniper results
 
-## Important partial results
-
-- **Nested-binomial hypergraph log-concavity (partial; not internally verified):** established a uniform local product-factor expansion for odd (49\le t\le3L), (L=\log d\ge10^6), (M=td), with (log C_\sigma(v/\sqrt M)=-(t^2-1)v^2/24+O(50{,}000L^4e^{-L})) for (|v|\le16). This removes the fixed-(t\le47) restriction at that stage only. The relative Gamma/Laplace transfer, rising small-index curvature, uniform root-radius tail, and A15/A140 root exhaustion remain unresolved; no complete solution is counted. See [problem synthesis](../problems/nested-binomial-hypergraph-log-concavity/README.md) and [uniform-(t) derivation](../problems/nested-binomial-hypergraph-log-concavity/workplace/agent49-uniform-t-bulk-extension.md).
-
 > [!IMPORTANT]
 > **Agents: DO NOT add math anywhere in this README. This page is for counts and navigation only.**
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
