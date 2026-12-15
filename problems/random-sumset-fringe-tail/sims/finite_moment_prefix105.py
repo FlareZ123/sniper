@@ -106,12 +106,19 @@ def prefix(u,v,N,p):
         if s<=M and w%p:
             events[s%2].append((s//2,r,w%p))
     for k in range(1,M+1):
-        if not A[k]:
-            raise ZeroDivisionError("bad prime/evaluation: A_k=0")
-        r=A[k+1]*pow(A[k],-1,p)%p
         # Four monomials of (1+B[k+1]*z**(k+1))*(B[k]*z**k+A[k]*z**(2*k)).
-        for s,w in ((k,B[k]),(2*k,A[k]),
-                    (2*k+1,B[k]*B[k+1]%p),(3*k+1,A[k]*B[k+1]%p)):
+        monomials=((k,B[k]),(2*k,A[k]),
+                   (2*k+1,B[k]*B[k+1]%p),(3*k+1,A[k]*B[k+1]%p))
+        if not A[k]:
+            # One denominator remains.  An event of rate zero is a point impulse.
+            # Thus even primes/evaluations where a path weight vanishes are valid.
+            for s,w in monomials:
+                for t in range(s,M+1,2*k+2):
+                    event(t,0,w)
+                    w=w*A[k+1]%p
+            continue
+        r=A[k+1]*pow(A[k],-1,p)%p
+        for s,w in monomials:
             ww=w
             for t in range(s,M+1,2*k):
                 event(t,r,ww)
@@ -173,6 +180,103 @@ def interpolate_consecutive(y,p):
             basis=[v*inv%p for v in basis]
     return out
 
+
+def primes_up_to(n):
+    from math import isqrt
+    a=bytearray(b'\x01')*(n+1)
+    a[:2]=b'\x00\x00'
+    for k in range(2,isqrt(n)+1):
+        if a[k]:
+            a[k*k:n+1:k]=b'\x00'*((n-k*k)//k+1)
+    return [k for k in range(2,n+1) if a[k]]
+
+def prime_batch(bound,lower=1):
+    cap=max(16,2*lower)
+    while True:
+        ps=[]; product=1
+        for p in primes_up_to(cap):
+            if p>lower:
+                ps.append(p); product*=p
+                if product>bound:
+                    return ps
+        cap*=2
+
+def crt_plan(ps):
+    if len(ps)==1:
+        return (ps[0],None,None,None)
+    m=len(ps)//2
+    l,r=crt_plan(ps[:m]),crt_plan(ps[m:])
+    return (l[0]*r[0],l,r,pow(l[0],-1,r[0]))
+
+def crt_value(plan,values):
+    it=iter(values)
+    def rec(t):
+        mod,l,r,inv=t
+        if l is None:
+            return next(it)
+        x,y=rec(l),rec(r)
+        return x+l[0]*((y-x)*inv%r[0])
+    x=rec(plan)
+    assert next(it,None) is None
+    return x
+
+def prefix_integer(u,v,N):
+    assert u>=0 and v>=0 and u+v>=1
+    M=N+1
+    ps=prime_batch(M*M*(u+v)**M)
+    tables=[prefix(u%p,v%p,N,p) for p in ps]
+    plan=crt_plan(ps)
+    return [crt_value(plan,row) for row in zip(*tables)]
+
+def interpolation_plan(M,p):
+    # Interpolate at 0,1,...,M; prime p>M.
+    assert p>M
+    fac=[1]
+    for j in range(1,M+1):
+        fac.append(fac[-1]*j%p)
+    invfac=[1]*(M+1)
+    invfac[M]=pow(fac[M],-1,p)
+    for j in range(M,0,-1):
+        invfac[j-1]=invfac[j]*j%p
+    weights=[(-1 if (M-j)%2 else 1)*invfac[j]*invfac[M-j]%p for j in range(M+1)]
+    def tree(l,h):
+        if h-l==1:
+            return ([-l%p,1],l,None)
+        mid=(l+h)//2
+        L,R=tree(l,mid),tree(mid,h)
+        return (mul(L[0],R[0],p),L,R)
+    return weights,tree(0,M+1)
+
+def interpolate_fast(plan,y,p):
+    weights,tree=plan
+    assert len(weights)==len(y)
+    def rec(t):
+        Q,L,R=t
+        if R is None:
+            return [weights[L]*y[L]%p]
+        return add(mul(rec(L),R[0],p),mul(rec(R),L[0],p),p)
+    return rec(tree)
+
+def fixed_size_polynomials(N):
+    """Integer coefficients for all cutoffs: row n, column j = sum_{|S|=j} Y_n(S)^2."""
+    M=N+1
+    ps=prime_batch(M*M*2**M,lower=M)
+    tables=[]
+    for p in ps:
+        vals=[prefix(t,1,N,p) for t in range(M+1)]
+        plan=interpolation_plan(M,p)
+        table=[]
+        for n,y in enumerate(zip(*vals)):
+            c=interpolate_fast(plan,y,p)
+            assert all(x==0 for x in c[n+2:])
+            table.extend(c[:n+2])
+        tables.append(table)
+    plan=crt_plan(ps)
+    values=iter(crt_value(plan,row) for row in zip(*tables))
+    out=[[next(values) for _ in range(n+2)] for n in range(N+1)]
+    assert next(values,None) is None
+    return out
+
 def regression():
     p=1000000007
     rng=Random(105)
@@ -210,6 +314,28 @@ def regression():
             counts[3]+=1
         assert coeff[0]==(N+1)**2 and coeff[-1]==0
         counts[4]+=len(coeff)
+    # Include every small characteristic and weights producing vanishing A_k.
+    degeneracy=0
+    for p0 in (2,3,5,7,11,13,17,19):
+        for u in range(p0):
+            for v in range(p0):
+                if p0>7 and (u+2*v)%5:
+                    continue
+                assert prefix(u,v,19,p0)==direct(u,v,19,p0)
+                degeneracy+=20
+    # True integer CRT, not a mere fixed-prime coincidence.
+    polys=fixed_size_polynomials(12)
+    for N,c in enumerate(polys):
+        assert c==brute_coeff(N)
+        assert sum(c)==prefix_integer(1,1,N)[N]
+    for u,v in ((1,1),(2,3),(4,9),(0,1),(1,0)):
+        tab=prefix_integer(u,v,12)
+        for N,c in enumerate(polys):
+            assert tab[N]==sum(x*u**j*v**(N+1-j) for j,x in enumerate(c))
+    polys32=fixed_size_polynomials(32)
+    for t in (0,1,2,7):
+        assert [sum(c*t**j for j,c in enumerate(row)) for row in polys32]==prefix_integer(t,1,32)
+    print("PASS small-prime degeneracy cutoffs",degeneracy,"integer CRT rows",len(polys)+len(polys32))
     # Large-size sanity: compare all cutoffs to quadratic path oracle at 1024.
     out=prefix(1,1,1024,p)
     assert out==direct(1,1,1024,p)
