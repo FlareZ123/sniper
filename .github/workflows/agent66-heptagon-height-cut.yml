@@ -1,0 +1,68 @@
+name: Agent 66 heptagon stationary-height filter comparison
+on:
+  push:
+    branches:
+      - ci/agent66
+permissions:
+  contents: read
+jobs:
+  compare-height-filter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ci/agent66
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pin baseline and patched sources
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_wrong_contact141.cpp)" = 99efe96d01c0275b1b7a290176d275bb2f14c66e
+          test "$(git hash-object problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_central135.cpp)" = 6c3f1b61887d409d0c99620b62e98d675226c8ad
+          git show d6d2d4ab54f2f246491d41ea43fca2101bddab17:problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_central135.cpp > problems/nandakumar-enclosing-triangle-multiplicity/sims/heptagon_central135_base.cpp
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ("heptagon_central135.cpp", "heptagon_central135_base.cpp"):
+              p=Path("problems/nandakumar-enclosing-triangle-multiplicity/sims")/name
+              s=p.read_text()
+              old='if(maxvisit&&visited>=maxvisit){std::cerr<<"INCOMPLETE visited "<<visited<<" stack "<<stack.size()<<" maxdepth "<<maxdepth<<"\\n";return 4;}'
+              new='if(maxvisit&&visited>=maxvisit){for(auto [reason,n]:count)std::cerr<<"COUNT "<<reason<<" "<<n<<"\\n";std::cerr<<"INCOMPLETE visited "<<visited<<" stack "<<stack.size()<<" maxdepth "<<maxdepth<<"\\n";return 4;}'
+              if old not in s: raise SystemExit(f"missing maxvisit hook in {name}")
+              p.write_text(s.replace(old,new))
+          PY
+      - name: Compile both exact interval checkers
+        run: |
+          set -euxo pipefail
+          cd problems/nandakumar-enclosing-triangle-multiplicity/sims
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all heptagon_central135_base.cpp -o /tmp/heptagon-base
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all heptagon_central135.cpp -o /tmp/heptagon-filtered
+      - name: Compare exact hard-shard frontier at 10,000 visits
+        run: |
+          set +e
+          /tmp/heptagon-base 16 7 10000 > /tmp/base.log 2>&1
+          base_rc=$?
+          /tmp/heptagon-filtered 16 7 10000 > /tmp/filtered.log 2>&1
+          filtered_rc=$?
+          set -e
+          case "$base_rc" in 0|4) ;; *) exit "$base_rc";; esac
+          case "$filtered_rc" in 0|4) ;; *) exit "$filtered_rc";; esac
+          cat /tmp/base.log
+          cat /tmp/filtered.log
+          python3 - <<'PY'
+          import re
+          def read(path):
+              text=open(path).read()
+              return {k:int(v) for k,v in re.findall(r"^COUNT (.+) ([0-9]+)$",text,re.M)}, text
+          b,bt=read("/tmp/base.log")
+          f,ft=read("/tmp/filtered.log")
+          print("baseline:",b)
+          print("filtered:",f)
+          def frontier(text):
+              m=re.search(r"INCOMPLETE.*",text)
+              return m.group(0) if m else "completed before visit cap"
+          print("baseline frontier:",frontier(bt))
+          print("filtered frontier:",frontier(ft))
+          PY
+      - name: Exact rational regression
+        run: python3 problems/nandakumar-enclosing-triangle-multiplicity/sims/verify_heptagon_height_cut66.py
