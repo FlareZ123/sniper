@@ -99,6 +99,9 @@ def diagnose_switched_one_edge_profile():
     # The original one-edge rows=(0,2) profile has a 12-clique
     # B union {c_2,z_1}. Switching to it leaves three independent
     # outer vertices and two disjoint singleton incidence rows.
+    one_edge = a116.mark_graphs(3)[1]
+    if not (one_edge[1] & ~(1 << 1)):
+        raise AssertionError("zid=1 row-mask bit 1 is not an endpoint of the mark edge")
     shapes = a116.outer(2, 3, 0, 4, 0)
     candidates = [
         i for i, (rows, _sig) in enumerate(shapes)
