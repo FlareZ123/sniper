@@ -2,7 +2,7 @@
 """Exact all-degree conditional-cap certificate for q=4 short-cycle repair."""
 from fractions import Fraction as F
 
-p, u, v, lam = F(3, 20), F(31, 100), F(6, 25), F(9, 100)
+p, u, v, lam = F(77, 500), F(8, 25), F(61, 250), F(97, 1000)
 s = 1 - p
 
 def f1(c):
@@ -38,13 +38,13 @@ def w(d):
 
 weights = [w(d) for d in range(3, 10)]
 expected = [
-    F(251889, 500000),
-    F(50443843, 400000000),
-    F(368143279, 25000000000),
-    F(-250746907037, 4000000000000),
-    F(-1029622609933, 8000000000000),
-    F(-257731947392417, 1600000000000000),
-    F(-1309567424927269, 8000000000000000),
+    F(508079227, 976562500),
+    F(4186868923, 31250000000),
+    F(57792826341, 3906250000000),
+    F(-207678789629289, 3125000000000000),
+    F(-6489963257854207, 48828125000000000),
+    F(-3167725097301263, 19073486328125000),
+    F(-403015620197524339, 2384185791015625000),
 ]
 assert weights == expected
 assert weights[5] <= p-u and weights[6] <= p-u
@@ -71,15 +71,15 @@ for d in range(10, 101):
 
 tail = p-u
 signed_sum = sum(weights[:5]) + 3*tail
-assert signed_sum == F(-214209714727, 8000000000000)
+assert signed_sum == F(-11063969794894781, 390625000000000000)
 charge = s*max(2*v, F(3, 2)*u)
-assert charge == F(51, 125)
+assert charge == F(25803, 62500)
 assert signed_sum + charge/16 < 0
 assert signed_sum + charge*F(65, 1000) < 0
+assert signed_sum + charge*F(68, 1000) < 0
 exact_K_ratio = -signed_sum/charge
-assert exact_K_ratio == F(214209714727, 3264000000000)
-assert F(1, 16) > F(250, 4063)
-assert F(65, 1000) > F(250, 4063)
+assert exact_K_ratio == F(11063969794894781, 161268750000000000)
+assert F(68, 1000) > F(250, 4063)
 
 print("PASS: all-degree conditional-cap dual")
 print("weights d=3..9:", weights)
@@ -87,4 +87,4 @@ print("tail cap p-u:", tail)
 print("signed degree-histogram margin:", signed_sum)
 print("short-cycle charge:", charge)
 print("exact K/M threshold:", exact_K_ratio)
-print("clean sufficient condition: 1000*K <= 65*M (improves 4063*K <= 250*M)")
+print("clean sufficient condition: 1000*K <= 68*M (improves 4063*K <= 250*M)")
