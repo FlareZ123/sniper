@@ -65,6 +65,15 @@ k+1=1+|I_1|+|I_2|
 
 Hence M≥ceil(log_2(k+2)). This holds for every ordering \sigma, and the chosen orientation is one of those in the graph-level maximum. Since k was arbitrary in 1,...,D, all stated radius bounds follow.
 
+## Cycle-rank corollary
+
+For each connected component C, let \(\mu(C)=|E(C)|-|V(C)|+1\) be its cyclomatic number. Choose a spanning tree T_C. There are exactly \(\mu(C)\) non-tree edges; choose one endpoint from each and let S_C be the set of chosen endpoints. Then \(|S_C|\le\mu(C)\), and every non-tree edge meets S_C. Consequently C-S_C is a subgraph of T_C and is a forest. Thus the theorem also gives
+
+\[
+\overrightarrow{\mathrm{wcol}}_k^+(G)\le 1+\max_C\mu(C)
+\]
+for every radius k. In particular, bounded cyclomatic number per component is another sufficient condition for uniformly bounded one-sided weak coloring number.
+
 ## Formalization boundary
 
 The numerical binary-split inequality used in the lower bound is kernel-checked in [PathWeakBound.lean](../sims/PathWeakBound.lean). That Lean file formalizes the abstract split-tree size/height bound, not the graph-to-path decomposition or the feedback-vertex-set topological-order argument. The new graph-class theorem above is currently a paper proof; no end-to-end graph formalization is claimed.
