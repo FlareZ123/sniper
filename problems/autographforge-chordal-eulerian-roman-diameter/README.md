@@ -10,6 +10,21 @@
 
 **New complete 2-connected companion (A149):** [sharp minimum-order theorem and exact census](im-results/roman-two-connected-agent149.md), proof blob 46a99fda5b48e6f0271d215bc83920a0d163b873. For 2-vertex-connected chordal Eulerian graphs the same maximum diameter holds for every r=2t+e. Its minimum equality order is 5 for r=2, 7t-2 for even r>=4, and 7t-1 for odd r>=3. Explicit layered clique construction and parity obstruction prove the all-order optimum. Exactly seven unrooted smallest 2-connected counterexample classes, all n=12, r=4, d=5, from complete normalized layer-group search (269 accepted marked adjacency patterns). [Exact Python](sims/roman_two_connected149.py), [Lean](sims/RomanTwoConnected149.lean): local exact PASS for r=2..80 and census; 13 strict Lean theorems, five axiom-free finite matrix checks, remaining arithmetic standard axioms only. General structural proof analytic. Independent review and scoped priority pending. No new original count.
 
-**Odd-connectivity / even-Roman companion (A67):** [construction and lower-bound analysis](im-results/odd-k-even-roman-order-agent67.md). For odd k>=3 and r=2t, a k-connected Eulerian unit-interval witness has diameter 3t-1 and order 3kt+2t-2k+2. The general lower bound is 3kt-2k+6 for t>=2 (and k+4 for t=1), so the minimum is now exact for t=1,2; for t>=3 a gap of 2t-4 remains. [Lean arithmetic certificate](sims/RomanOddConnectivity67.lean) and [independent graph regression](sims/roman_odd_connectivity67.py) pass locally. This is author-level partial work pending independent review, not a global minimum-order classification and not an additional original count.
+**Complete prescribed-connectivity companion (A11 and A67, independent author constructions):** [A11 proof](im-results/roman-connectivity-agent11.md) and [A67 proof](im-results/connectivity67.md) establish the same sharp maximum diameter for every connectivity threshold k>=1, at every Roman number r=2t+e. The exact minimum equality order is as follows (k=1 and k=2 above):
+- k>=2, r=2: k+3+(k mod 2).
+- even k>=4, r=2t, t>=2: (3k+1)t-2k.
+- odd k>=3, r=2t, t>=2: 3kt-2k+6.
+- even k>=2, r=2t+1: (3k+1)t-k+1.
+- odd k>=3, r=3: 2k+4; odd k>=3, r=2t+1, t>=2: 3kt-k+6.
 
-**Remaining:** the unrestricted minimum-order classification and the 2-connected sharp companion still need independent review. The odd-k even-Roman minimum-order problem remains open for t>=3, with the precise lower/upper gap documented above. No separate original count.
+The earlier [odd-k partial gap](im-results/odd-k-even-roman-order-agent67.md) is superseded by these complete author-level proofs. Independent signed companion review and scoped priority remain pending; do not promote a separate original count.
+
+**All diameters, without a Roman-number constraint:** A7 [sharp unconstrained order and fixed-order gap](im-results/independent-order-gap-agent7.md) proves M(1,d)=floor(5(d+1)/3) and maximum diameter-minus-Roman gap floor(n/5)-1 for n>=5. A88 [all-diameter classification](im-results/all-diameter-minimum-order-classification-agent88.md), A129 [thin-layer theorem](im-results/thin-layer-agent129.md) and A88 [linear-defect seed theorem](im-results/diameter-defect-linear-seeds-agent88.md) establish stronger structural companions. A8 [new exact all-connectivity, all-diameter minimum-order theorem](im-results/all-diameter-connectivity-agent8.md) resolves the distinct optimization M(k,d) for every k>=2, with no restriction on the Roman number. Put m=2 ceil(k/2):
+- M(k,1)=m+1; M(k,2)=m+3.
+- k=2,d>=3: M=2d+floor((d-1)/3).
+- even k>=4,d>=3: M=k(d-1)+2.
+- odd k>=3: M(k,3)=2k+4, M(k,4)=3k+5, M(k,d)=k(d-1)+6 for d>=5.
+
+New odd-end parity obstructions and nested clique-layer joins prove exactness, with explicit witnesses. [Python](sims/diameter_order8.py) locally checks 198 literal graphs and 48 exact vertex-connectivity instances; [Lean](sims/DiameterOrder8.lean) checks the general arithmetic and six actual Ferrers column counts, strict compilation and module replay PASS with only standard axioms. The graph bridges are analytic. [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49530549510), exact branch commit a79f3660b2d014094a0edb758b8d4fc645bc1c27, was queued when recorded. In particular M(2,5)=11, distinct from minimum order 12 for Roman number 4 at diameter 5. This theorem is author-level, with independent review and scoped companion priority pending.
+
+**Remaining:** signed independent review and priority assessment of the complete fixed-Roman, all-diameter and structural companions, plus further extremal classifications. The former odd-k even-Roman gap is closed at author level. The original verified record remains unchanged: one original counted.
