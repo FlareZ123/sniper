@@ -1,6 +1,6 @@
 # Gaussian graph visibility and gradient-law dependence
 
-**Status: Complete mathematical candidate; one independent mathematical review ACCEPT; second independent review and external source/literature priority remain pending.**
+**Status: Complete mathematical candidate; one independent mathematical review ACCEPT; a second independent review is in progress; external source/literature priority remains pending.**
 
 ## Original question
 
@@ -26,6 +26,8 @@ while for λ≥32π/L,
 Thus identical one-point gradient distributions do not determine the expected visible proportion.
 
 **Proof:** [complete self-contained manuscript](im-results/gradient-law-counterexample-agent21.md). Visibility becomes a future-level recurrence condition for f=h−mx. Low frequencies converge pathwise in C¹ to a random affine-slope graph, monotone almost surely. At high frequency, a positive-probability annulus of Gaussian amplitudes forces a fixed positive fraction of each period's trough window to be invisible, giving an explicit loss in arc length.
+
+The same counterexample embeds into every fixed graph dimension \(n\ge1\): take \(D=(0,L)\times(0,1)^{n-1}\), let \(h_\lambda(x)=h_\lambda(x_1)\), and view along \(\omega=(e_1,m)/\sqrt{1+m^2}\). Each ray stays in a transverse fibre, and the graph area element factors as \(\sqrt{1+h_\lambda'(x_1)^2}\,dx_1\,dx'\); the transverse factor cancels from the visible/total Hausdorff-area ratio. Thus the \(n\)-dimensional ratio is exactly the one-dimensional ratio above.
 
 ## Independent review checkpoint (2026-12-15)
 
