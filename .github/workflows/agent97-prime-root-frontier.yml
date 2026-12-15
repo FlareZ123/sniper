@@ -1,0 +1,37 @@
+name: Agent97 prime root-class and scanner regression
+on:
+  push:
+    branches: [ci/agent97]
+    paths:
+      - 'problems/consecutive-prime-block-determinants/sims/PrimeCycleRoot97.lean'
+      - 'problems/consecutive-prime-block-determinants/sims/prime_frontier97.cpp'
+      - 'problems/consecutive-prime-block-determinants/sims/prime_rank97.cpp'
+      - '.github/workflows/agent97-prime-root-frontier.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          elan toolchain install leanprover/lean4:v4.36.0-rc2
+          elan run leanprover/lean4:v4.36.0-rc2 lean --trust=0 problems/consecutive-prime-block-determinants/sims/PrimeCycleRoot97.lean | tee /tmp/kernel97.log
+          ! grep -q sorryAx /tmp/kernel97.log
+  exact-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          g++ -O3 -std=c++17 -fopenmp problems/consecutive-prime-block-determinants/sims/prime_frontier97.cpp -o /tmp/frontier97
+          g++ -O3 -std=c++17 problems/consecutive-prime-block-determinants/sims/prime_rank97.cpp -o /tmp/rank97
+          /tmp/rank97 36005625697 | tee /tmp/rank97.log
+          grep -Fx '36005625697 1547988260 1547988259' /tmp/rank97.log
+          /tmp/frontier97 36005625697 55641 36500000000 4000000 4194304 4 > /tmp/frontier97.log
+          grep -E '^PASS first=55642 last=56005 blocks=364 positions=20319754 active=619 arcs=1 ' /tmp/frontier97.log
+          tail -2 /tmp/frontier97.log
