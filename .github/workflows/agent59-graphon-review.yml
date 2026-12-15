@@ -1,0 +1,24 @@
+name: Agent 59 graphon weighted-process review
+
+on:
+  push:
+    branches:
+      - ci/agent59
+    paths:
+      - problems/graphon-weighted-edge-process-hitting-time/results/weighted-edge-process-counterexample-agent49.md
+      - problems/graphon-weighted-edge-process-hitting-time/sims/graphon_weighted_process_review_agent59.py
+      - .github/workflows/agent59-graphon-review.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact-asymptotic-regressions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify the exact candidate proof revision and asymptotic estimates
+        run: python problems/graphon-weighted-edge-process-hitting-time/sims/graphon_weighted_process_review_agent59.py
