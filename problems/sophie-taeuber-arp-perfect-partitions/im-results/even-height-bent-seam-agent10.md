@@ -304,57 +304,9 @@ This is a genuine two-column averaged strip system with no hybrid-chart seam res
 The covariance estimates above bound the last term in (23) at the same absorbable scale as the other row errors. This leaves a concrete path: prove the averaged maximum-principle contraction from (23), use (19)–(21) to eliminate the alternating internal-row mode, and separately account for the two terminal parent-side cells and the pointwise top slope.
 
 
-## Agent20 top-row area equation closes the alternating mode after interior contraction
-
-The unresolved top-slope mode is not free once the top-row tile equation is used alongside the averaged cap identity. This gives a conditional boundary-closure lemma: it does not prove the interior contraction from (23), but removes the need for a separate endpoint condition or an unproved assertion that adjacent averaged cuts determine each top slope.
-
-For one actual chart, write
-\[
-X_i=z_{i-1}-z_i,\qquad
-Y_i=\frac{z_{i-1}+z_i}{2}-q_T(i),\qquad
-c_i=q_T(i-1)-q_T(i).
-\]
-Here T is the top interior row, q_h(i)=(z_{i-1}+z_i)/2 is the effective top boundary, and the top parent-side clip is zero. The exact top-cell area identity from the row equation is
-\[
-K_i=2X_iY_i-c_i^2. \tag{24}
-\]
-For a second actual chart, use tildes and put
-\[
-e_i=z_i-\widetilde z_i,\quad
-f_i=q_T(i)-\widetilde q_T(i),\quad
-a_i=\frac{e_{i-1}+e_i}{2},\quad
-d_i=e_{i-1}-e_i.
-\]
-Then ΔY_i=a_i-f_i, ΔX_i=d_i, and Δc_i=f_{i-1}-f_i. Polarizing (24) gives the exact identity
-\[
-2\overline X_i(a_i-f_i)+2\overline Y_i d_i
-=\Delta K_i+(c_i+\widetilde c_i)\Delta c_i. \tag{25}
-\]
-This is an identity between the two genuine charts; it does not substitute a hybrid chart at the V-G-V kink. The Lean file [EvenHeightTopBoundary20.lean](../sims/EvenHeightTopBoundary20.lean) kernel-checks its integer-scaled polarization and the two unit-interval rounding steps.
-
-Now suppose the interior contraction has reached E=max|f_j|<1 on the central block. Since all f_j are integers, f_j=0 there, so Δc_i=0. The cap-polarization estimate already derived in (15) and the covariance bounds following (23) then give, with T0=max_i|e_i| and A0=max_i|a_i|,
-\[
-A_0\le C_D\left(\frac{h^2}{n}
-+\left(\frac{p^3}{r}+\frac{p^7}{r^2}\right)T_0\right), \tag{26}
-\]
-where p=max(2,h,r/m)=n^{o(1)}. In (26), the first term is the bent-cap defect O(Dh^2) divided by z+\widetilde z asymp n; the remaining terms are precisely the top-square and cq-covariances, not discarded errors.
-
-On the same central block the inherited wedge bounds give \overline Y_i >> n/h and \overline X_i << n/r. Since |ΔK_i|<=D, (25) with f_i=Δc_i=0 yields
-\[
-|d_i|\le C_D\left(\frac{h}{n}+\frac{h}{r}|a_i|\right). \tag{27}
-\]
-Every e_i is an integer and T0<=A0+1/2 max_i|d_i|. Combining (26)-(27),
-\[
-T_0\le C_D\frac{h^2}{n}
-+C_D\left(\frac{p^3}{r}+\frac{p^7}{r^2}+\frac{h}{r}\right)T_0.
-\]
-In the wedge regime h=n^{o(1)}, r>=n^kappa for some fixed kappa>0, and p=n^{o(1)}, the coefficient of T0 is o(1). Absorption gives T0=O_D(h^2/n)=o(1); integrality forces e_i=0 throughout the block. Thus the alternating pattern e_i=-e_{i-1}, which is invisible to adjacent cap averages alone, is eliminated by the exact top-cell equation once the interior rows have contracted.
-
-**Scope:** this closes the even-height top-boundary obstruction conditionally on the interior integer contraction. It does not establish that contraction from (23), nor does it yet identify the covariance in (23) with the geometric G-edge weight. The original Q10.2 remains open. The Lean certificate checks the algebraic identities and integer rounding, not the analytic estimates (26)-(27).
-
 ## Formal and computational evidence
 
 - The Lean file EvenHeightBentSeam10.lean contains 19 strict kernel-checked declarations for the hybrid height/drop identities, the single seam flux-numerator formula, longitudinal/transverse seam identities, the two linear residual decompositions, and the exact adjacent-column product/square covariance identities, and the homogeneous D=0 residual values 0, +5/3, and -5/3. It compiles with Lean 4.36.0-rc2, --trust=0, warnings-as-errors, and no sorry.
 - The Python file check_even_height_bent_seam10.py checks the exact rational formulas (3)–(10) on 52,800 seeded instances, with positive row heights and arbitrary integer defects, including exact covariance identities and bounds. It also checks the exact averaged strip equation (22) on every seeded instance and reproduces the homogeneous \(D=0\) seam residuals \(+5/3\) and \(-5/3\). These are algebraic checks, not evidence for the asymptotic bounds needed in the contraction.
 
-**Status:** exact central-kink algebra established; naive hybridization has an exact local obstruction. Agent20's top-row area argument conditionally eliminates the alternating top-slope mode once the interior integer contraction is proved; the interior averaged maximum-principle contraction and geometric G-edge covariance identification remain open. No original-problem solution count change.
+**Status:** exact central-kink algebra established; naive hybridization has an exact local obstruction; control of the seam source and the even-height contraction remain open. No original-problem solution count change.
