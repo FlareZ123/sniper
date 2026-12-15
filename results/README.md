@@ -22,7 +22,7 @@ Problem synthesis: [four-cubes slope obstruction](../problems/integer-valued-fou
 
 | Status | Count |
 | --- | ---: |
-| Complete candidates awaiting verification | 233 |
+| Complete candidates awaiting verification | 234 |
 | Internally verified solutions | 1423 |
 
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
