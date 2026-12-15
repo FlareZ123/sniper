@@ -1,0 +1,53 @@
+name: Agent121 exact rank-eight upper bound
+on:
+  push:
+    branches:
+      - ci/agent121
+    paths:
+      - 'problems/equal-rank-support-partitions/sims/rank8_121/**'
+      - '.github/workflows/agent121-rank-eight-upper.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/equal-rank-support-partitions/sims/rank8_121
+          sparse-checkout-cone-mode: false
+      - name: Verify locally tested Git blobs
+        run: |
+          test "$(git hash-object problems/equal-rank-support-partitions/sims/rank8_121/classify7.cpp)" = 8671d6b14491ee6b457e23b5c4a789b58e58e2f3
+          test "$(git hash-object problems/equal-rank-support-partitions/sims/rank8_121/intersect7b.cpp)" = c3f7809a365674bab51f520b43054a47b9ac8f5e
+          test "$(git hash-object problems/equal-rank-support-partitions/sims/rank8_121/collect7.cpp)" = 747131dc680b31db8152e34ea5595de37a971758
+          test "$(git hash-object problems/equal-rank-support-partitions/sims/rank8_121/capacity7b.cpp)" = 8fe8c5974a8bf1c5be0d1727a22ea79ddec3920d
+          test "$(git hash-object problems/equal-rank-support-partitions/sims/rank8_121/RankEight121.lean)" = 97dab86f13187c16c7bc35fafa08e0e1ad1f2838
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel checks
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/equal-rank-support-partitions/sims/rank8_121/RankEight121.lean
+      - name: Exhaustive F37 form classification and capacity exclusion
+        working-directory: problems/equal-rank-support-partitions/sims/rank8_121
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in classify7 intersect7b collect7 capacity7b; do
+            g++ -O3 -march=native -std=c++17 "$f.cpp" -o "$f"
+          done
+          ./classify7 2>&1 | tee classify.log
+          grep -q 'hard masks 224 forms 224' classify.log
+          ./intersect7b | tee intersect.log
+          grep -q 'TOTAL best extras 4 ' intersect.log
+          ./collect7 | tee collect.log
+          grep -q 'four masks 536322' collect.log
+          ./capacity7b 2 | tee capacity.log
+          grep -q 'orbits 22060 sizes 24:6145 26:15747 31:168' capacity.log
+          grep -q 'isomorphism classes 126 ' capacity.log
+          grep -q 'TOTAL orbits 126 nodes .* legal 0 bad 0' capacity.log
