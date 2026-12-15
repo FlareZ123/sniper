@@ -1,0 +1,26 @@
+name: Agent29 Chen delta-complement exact checks
+on:
+  push:
+    branches: [ci/agent29]
+    paths:
+      - 'problems/chen-delta-complement-domination/sims/exhaustive.cpp'
+      - '.github/workflows/agent29-chen-delta.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/chen-delta-complement-domination
+      - name: Validate exact mathematical input
+        run: test "$(git hash-object problems/chen-delta-complement-domination/sims/exhaustive.cpp)" = 6b8e090ec56e3c6f400fbd4b963c51eac1ebfa79
+      - name: Compile independent exhaustive checker
+        run: g++ -std=c++17 -Wall -Wextra -O3 problems/chen-delta-complement-domination/sims/exhaustive.cpp -o "$RUNNER_TEMP/exhaustive"
+      - name: Exhaust all degree partitions through seven vertices and arbitrary partitions through six
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/exhaustive" 7 6
