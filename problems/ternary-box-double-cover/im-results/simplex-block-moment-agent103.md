@@ -76,6 +76,45 @@ where (F(z,u)=u^2-A(z,1)u-B(z)). Since F decreases with z and increases with u o
 ]
 All sign and bound checks use Python Fraction arithmetic; no floating-point comparison is used for this enclosure. The seven resulting integer inequalities are also kernel-checked without axioms in [SimplexMoment103.lean](../sims/SimplexMoment103.lean); this formalizes the arithmetic enclosure, not the analytic singularity argument.
 
+## Variance and asymptotic normality
+
+The same marked singularity perturbation gives the full quasi-powers form
+[
+\mathbb E[q^{Q_n}]
+=\frac{C(q)}{C(1)}
+ \left(\frac{\rho(1)}{\rho(q)}\right)^n(1+O(n^{-1}))
+]
+locally uniformly for q near one. Put s=log q and define
+[
+\sigma^2=-\left.\frac{d^2}{ds^2}\log\rho(e^s)\right|_{s=0}.
+]
+Then
+[
+\operatorname{Var}(Q_n)=\sigma^2n+O(1),\qquad
+\frac{Q_n-\mu n}{\sqrt{\sigma^2n}}\Longrightarrow N(0,1).
+]
+The nondegeneracy is not inferred from a floating-point estimate. For its exact interval certificate, write the critical system as H=(F,G)=0 in p=(z,u), with
+[
+F=u^2-A(z,e^s)u-B(z),\
+G=2z(A_z(z,e^s)u+B_z(z))-u(2u-A(z,e^s)).
+]
+Implicit differentiation gives
+[
+p'=-J^{-1}H_s,\
+p''=-J^{-1}(H_{ss}+2H_{sp}p'+H_{pp}[p',p']),
+qquad J=H_p,
+]
+and
+[
+\sigma^2=\frac{(z')^2}{z^2}-2\frac{(u')^2}{u^2}
+-\frac{z''}{z}+2\frac{u''}{u}.
+]
+Evaluating these rational expressions over the exact rational enclosures for z_* and u_* above, with outward interval operations, gives
+[
+0.0025814<\sigma^2<0.0025816.
+]
+The interval computation is implemented using Python Fraction arithmetic in the reproduction script; every operation is an exact rational interval operation. This proves positive variance, so the quasi-powers central limit conclusion applies. The analytic transfer is the same uniform simple-square-root perturbation used for the mean.
+
 ## Exact finite checks
 
 The accompanying standard-library checker uses dual numbers (F(1),F'(1)) and exact labelled-EGF convolution. It independently propagates the total number of skeletons and the total number of simplex vertices, including constant-coordinate padding. It reproduces the previously published total counts and the following exact first moments:
