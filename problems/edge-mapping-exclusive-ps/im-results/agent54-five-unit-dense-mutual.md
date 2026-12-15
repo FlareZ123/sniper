@@ -67,3 +67,23 @@ If z=1, let x be the universal site. The other four sites have mutual degree at 
 The cases exhaust B=6. Together with Section 3:
 
 **The five-unit K=5 partition can have only B=0,1,2,3,4,5. All B>=6 mutual-pair cases are analytically excluded.** This reduces the problem beyond the earlier no-mutual support bound and does not rely on any pending CNF run. The four-site small-residual partition separately has only B=0,1 by [A54](agent54-mixed3-mutual.md). The unrestricted K>=O claim remains open.
+
+
+## 5. Stronger pathless exclusion for every B (not only B>=6)
+
+The exposed tagless possibility in Lemma 2 in fact never occurs in the five-unit partition. Suppose u_v=0 for an exposed saturated v. By that lemma, every R_i is v plus three other sites, and the regular group at v consists of the five sites. Each f(iv) consists of the two outneighbors of i in the regular five-tournament at v. Therefore the tags contributed by the five saturated-source edges iv give exactly two tags at each site, both with source v.
+
+An asymmetric site residual incidence i->j has ij regular at j. Its image endpoints cannot be sites or v: the four leaves of R_j consist of v and the three sites other than i,j; together with the endpoints i,j these exclude all five sites and v. Such an edge therefore contributes no tag at any site. Mutual residual edges contribute no actual tags. All residual-source edges are among these and the five edges iv. Consequently each site has exactly two actual tags, both from source v, and its sole path is the singleton v.
+
+Every row has at least one mutual residual incidence: if b_i=0, all three residual site leaves are good at i, and since u_v=0 none can hit v. The residual clique would force v to hit all three, impossible with two slots. Thus 1<=b_i<=3. At site i, the other good residual leaves (apart from v) number 3-b_i<=2. They cannot lie on its only path (the singleton v). Nor can they belong to paired cycles, since a cycle meeting the residual clique must alternate at least three residual leaves with a regular group (pure residual cycles impossible). Thus 3-b_i=0 at every site. This forces b_i=3 for all five sites, contrary to the even sum of degrees in the mutual graph. QED.
+
+**Every exposed saturated vertex has positive actual tag count in the entire five-unit partition, with arbitrary B.** This is stronger than the restored zero-membership accounting. In a counterexample let L be the number of odd saturated vertices with u=2, n the number of positive-tag saturated vertices, H=sum_i p_i, and S the number of odd saturated vertices. Lemma 1 gives 4L<=20-E. Summing u over saturated vertices gives
+
+    2n+2S-2L <= 40-4B-2H,
+    n <= 20-2B-H-S+L.
+
+All residual leaves and all image endpoints of good residual-source edges are among the five sites and these n saturated vertices. The only possible extra labels are the images of mutually residual edges, at most 2B of them. Thus the total saturated projection size obeys
+
+    N <= 20-H-S+L,
+
+also N<=25-E from the earlier independent residual-image bound. No Z_s term is required. At B=0 Lemma 1 and the no-mutual u>=4 theorem give L=0 and recover the stronger earlier N<=8 after incorporating the odd-site tag cost. The refined bound can be used in the remaining B=1,...,5 masks without assuming a finite host order.
