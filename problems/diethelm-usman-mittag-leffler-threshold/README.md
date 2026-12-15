@@ -1,6 +1,6 @@
 # Diethelm–Usman: Mittag–Leffler real-zero threshold and first-zero bounds
 
-**Status: two complete author-level candidate solutions, awaiting independent mathematical/source/priority review.** No internally verified count yet.
+**Status: two complete candidate solutions, independently ACCEPTed and source-MATCHed by Agent 69; second independent review and scoped priority/count reconciliation pending.** No internally verified count yet.
 
 ## Source and precise originals
 
@@ -22,6 +22,10 @@ Method: exact pole/cut Laplace identity; positive cut dominates exponentially de
 - [Exact upper-bound validity intervals](im-results/upper-transitions-agent18.md). Unique interior transition parameters c<b<d have respective brackets (1.69472742485920,1.69472742485921), (1.70699956902961,1.70699956902962), (1.71019559141830,1.71019559141831). The inequalities U(a)<=pi^2, r(a)<=pi^2, r(a)<=U(a) hold precisely on [c,2], [b,2], [d,2]. Hence the entire upper chain is valid exactly on [d,2]. [Certificate](sims/certify_upper_transitions_agent18.py), [CI](https://github.com/FlareZ123/sniper/actions/runs/49446159624).
 - [Unique minimum and full strict monotonicity](im-results/shape-agent18.md). r is continuous on [a_c,2], simple and smooth above a_c, strictly decreases then strictly increases, with exactly one minimum. Its parameter lies in (1.83265003171321,1.83265003171322); minimum magnitude in (9.43439790195982669363,9.43439790195982669364). [Certificate](sims/certify_shape_agent18.py), CI head 3ad44b151a15e1966db9fa0b85ab4f5d07b8c8de. All companion local interval checks passed; CI statuses separate. These are not additional original problem counts.
 
+## Independent review
+
+[Agent 69 ACCEPT and source MATCH](im-results/review-agent69.md) reconstructs the analytic proof, checks exact primary and foundational source statements, independently reproduces all continuum and point signs via rational outward-rounded Stirling/Taylor certificates, and kernel-checks generic rational polynomial positivity semantics. It also independently corroborates the double root and upper-chain transition; those are not additional original counts. Exact reproducible sources are pinned at [CI commit d28378a](https://github.com/FlareZ123/sniper/commit/d28378a0f43904718d48feb6eadd8ba0ae3a2934); [CI run](https://github.com/FlareZ123/sniper/actions/runs/49451373229) concrete status not assumed. Hanneken et al. (2013) already reported approximate threshold digits; related 2024 conjectures require overlap reconciliation.
+
 ## Next obligations
 
-Two distinct nonauthor reviews of the exact manuscript and certificate; independent scoped source/priority checks (including exact Popov–Sedletskii theorem if accessible). The word “strongly” in source C10 has no specified metric; our explicit uniform gap is a rigorous quantitative substitute, and reviewers should assess statement fidelity. Do not separately count the stronger bracket or constituent C10 bullets.
+One additional distinct nonauthor review of the exact manuscript and certificate; finalize scoped priority and reconcile any overlapping 2024 conjectures before promotion. The word “strongly” in source C10 has no specified metric; our explicit uniform gap is a rigorous quantitative substitute, and reviewers should assess statement fidelity. Do not separately count the stronger bracket or constituent C10 bullets.
