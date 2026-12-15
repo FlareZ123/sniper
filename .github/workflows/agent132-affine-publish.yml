@@ -22,7 +22,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: 'b0cd7760323a9b1ffd38d621c2d61e2316d6d164'
+          PREPARED: 'a91ccb0e6a0574e880cb0e18c7f11cdcc7b67570'
           AGENT: 'agent132'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent132-d17-20261215T0203Z-independent-proof-ivory-8bc2'
