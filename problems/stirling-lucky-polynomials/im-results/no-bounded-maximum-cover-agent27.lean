@@ -4,13 +4,6 @@ def max0 : List Nat → Nat
   | [] => 0
   | x :: xs => max x (max0 xs)
 
-def LuckyStep (H K : List Nat) : Prop :=
-  ∃ m, H = K ++ [m] ∧ (K = [] → m = 1) ∧ (∀ x ∈ K, x ≤ m)
-
-def UnluckyStep (H K : List Nat) : Prop :=
-  ∃ v u rest, H = v :: v :: rest ∧ K = u :: rest ∧
-    (∀ x ∈ H, 1 ≤ x) ∧ (∀ x ∈ H, x ≤ u)
-
 theorem max0_le_of_all_le {H : List Nat} {u : Nat}
     (h : ∀ x ∈ H, x ≤ u) : max0 H ≤ u := by
   induction H with
@@ -24,6 +17,17 @@ theorem max0_le_of_all_le {H : List Nat} {u : Nat}
         intro x hx
         exact h x (by simp [hx])
 
+theorem mem_le_max0 {H : List Nat} {x : Nat} (h : x ∈ H) : x ≤ max0 H := by
+  induction H with
+  | nil => simp at h
+  | cons a tail ih =>
+      simp only [max0]
+      simp only [List.mem_cons] at h
+      rcases h with h | h
+      · subst x
+        exact Nat.le_max_left _ _
+      · exact Nat.le_trans (ih h) (Nat.le_max_right _ _)
+
 theorem one_le_max0_of_all_pos {H : List Nat}
     (hpos : H ≠ []) (h : ∀ x ∈ H, 1 ≤ x) : 1 ≤ max0 H := by
   cases H with
@@ -33,14 +37,35 @@ theorem one_le_max0_of_all_pos {H : List Nat}
       have ha : 1 ≤ a := h a (by simp)
       exact Nat.le_trans ha (Nat.le_max_left _ _)
 
+theorem max0_perm {H K : List Nat} (h : H.Perm K) : max0 H = max0 K := by
+  induction h with
+  | nil => rfl
+  | cons x h ih => simp [max0, ih]
+  | swap a b tail =>
+      simp [max0, Nat.max_left_comm]
+  | trans h1 h2 ih1 ih2 => exact ih1.trans ih2
+
+def LuckyStep (H K : List Nat) : Prop :=
+  ∃ m, H.Perm (K ++ [m]) ∧ (K = [] → m = 1) ∧ (∀ x ∈ K, x ≤ m)
+
+def UnluckyStep (H K : List Nat) : Prop :=
+  ∃ v u rest, H.Perm (v :: v :: rest) ∧ K.Perm (u :: rest) ∧
+    (∀ x ∈ H, 1 ≤ x) ∧ (∀ x ∈ H, x ≤ u)
+
 theorem unlucky_max_mono {H K : List Nat} (h : UnluckyStep H K) :
     2 ≤ H.length ∧ K.length + 1 = H.length ∧ max0 H ≤ max0 K ∧ 1 ≤ max0 H := by
-  rcases h with ⟨v, u, rest, rfl, rfl, hpos, hbound⟩
-  have hle : max0 (v :: v :: rest) ≤ u := max0_le_of_all_le hbound
-  have hu : u ≤ max0 (u :: rest) := Nat.le_max_left _ _
-  have hpos' : 1 ≤ max0 (v :: v :: rest) :=
-    one_le_max0_of_all_pos (by simp) hpos
-  exact ⟨by simp, by simp, Nat.le_trans hle hu, hpos'⟩
+  rcases h with ⟨v, u, rest, hH, hK, hpos, hbound⟩
+  have hHlen := hH.length_eq
+  have hKlen := hK.length_eq
+  simp at hHlen hKlen
+  have hsize : 2 ≤ H.length := by omega
+  have hlen : K.length + 1 = H.length := by omega
+  have hle : max0 H ≤ u := max0_le_of_all_le hbound
+  have hu_mem : u ∈ K := (hK.mem_iff).2 (by simp)
+  have hu : u ≤ max0 K := mem_le_max0 hu_mem
+  have hmax : max0 H ≤ max0 K := Nat.le_trans hle hu
+  have hpos' : 1 ≤ max0 H := one_le_max0_of_all_pos (by intro h; simp [h] at hsize) hpos
+  exact ⟨hsize, hlen, hmax, hpos'⟩
 
 inductive Hist : List Nat → Nat → Prop
   | done : Hist [] 0
@@ -68,7 +93,10 @@ theorem one_hist_max_one {H : List Nat} {r : Nat} (h : Hist H r) (hr : r = 1) : 
       have hk : K' = [] := zero_hist_empty ht hr0
       rcases hs with ⟨m, hEq, hSingleton, hmax⟩
       have hm : m = 1 := hSingleton hk
-      rw [hEq, hk, hm]
+      have hMaxEq : max0 H' = max0 [m] := by
+        apply max0_perm
+        simpa [hk] using hEq
+      rw [hMaxEq, hm]
       simp [max0]
   | unlucky hs ht ih =>
       rename_i H' K' r'
@@ -96,10 +124,12 @@ theorem ones_hist : ∀ n, Hist (ones (n + 1)) 1 := by
   | zero =>
       change Hist [1] 1
       exact Hist.lucky (H := [1]) (K := []) (r := 0)
-        ⟨1, rfl, by intro h; rfl, by simp⟩ Hist.done
+        ⟨1, List.Perm.refl _, by intro h; rfl, by simp⟩ Hist.done
   | succ n ih =>
       apply (Hist.unlucky (H := ones (n + 2)) (K := ones (n + 1)) (r := 1))
-      · refine ⟨1, 1, ones n, by simp [ones], by simp [ones], ?_, ?_⟩
+      · refine ⟨1, 1, ones n, ?_, ?_, ?_, ?_⟩
+        · simp [ones]
+        · simp [ones]
         · intro x hx
           have hx' : x ∈ ones (n + 2) := by simpa [ones] using hx
           rw [mem_ones hx']
@@ -134,7 +164,7 @@ theorem max0_ones_append (n : Nat) :
 
 theorem high_hist (n : Nat) : Hist (ones (n + 1) ++ [n + 2]) 2 := by
   apply Hist.lucky
-  · refine ⟨n + 2, rfl, ?_, ?_⟩
+  · refine ⟨n + 2, List.Perm.refl _, ?_, ?_⟩
     · intro h
       simp [ones] at h
     · intro x hx
