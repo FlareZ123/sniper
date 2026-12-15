@@ -30,3 +30,7 @@ jobs:
         run: lean --error=hasSorry -DwarningAsError=true -DautoImplicit=false problems/autographforge-regular-outer-connected-domination/sims/SymplecticCores31.lean
       - name: Exact binary and quaternary graph regressions
         run: python problems/autographforge-regular-outer-connected-domination/sims/test_symplectic_cores31.py
+      - name: Strict Lean circulant certificate
+        run: lean --error=hasSorry -DwarningAsError=true -DautoImplicit=false problems/autographforge-regular-outer-connected-domination/sims/CirculantCore31.lean
+      - name: Exact fixed-three and bipartite companion regressions
+        run: python problems/autographforge-regular-outer-connected-domination/sims/test_domination_extensions31.py
