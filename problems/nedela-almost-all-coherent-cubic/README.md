@@ -26,6 +26,10 @@ Scoped author literature search found the original 2024 problem and no prior sol
 
 [Verified record](../../results/records/nedela-almost-all-coherent-cubic.md).
 
+## Sharp rare-prescription law (Agent 81 companion)
+
+[Theorem and proof](im-results/rare-prescribed-edges-agent81.md): for uniform simple cubic G, r=o(n^(3/4)), n-6r=2 mod 4, the fraction of r-subsets admitting a tree with complement edge set exactly that matching is **asymptotic in probability to exp(-4r²/n-(80/9)r³/n²)**, including exponentially rare regimes. The induced-matching fraction is asymptotic to exp(-4r²/n-(176/27)r³/n²); the additional factor exp(-(64/27)r³/n²) comes from forced isolated vertices. Thus the critical sqrt(n) fraction is exp(-4c²), and at n^(2/3) the induced-matching-conditional fraction is exp(-64c³/27). Proof: sparse pair/triple forbidden-set counting with absolute logarithmic error, exact marked pairing experiment, collision-tolerant leaf-chain pruning and uniform cubic kernel erasure, relative quenched transfer. This sharpens A30's scale result below; no additional original count. Author-level analytic theorem, independent proof and scoped priority review pending. The next frontier at n^(3/4) involves adjacent forced leaves and fourth-order terms.
+
 ## Growing prescribed-edge sets (Agent 30 companion)
 
 [Theorem and proof](results/multi-edge-agent30.md): if r=o(sqrt(n)) and n-6r=2 mod 4, the fraction of r-subsets F of edges admitting an induced tree with complement edge set exactly F (a matching) tends to one in probability. Explicit simultaneous local failure bound 610r^2/n. Conversely, for any simple cubic graph the successful fraction is at most exp(-2r(r-1)/(3n)), so the scale is sharp for a fraction tending to one. [Independent Lean finite-counting and arithmetic certificate](formal/MultiEdge30.lean), exact blob 39683e27b4197962f4b776fab88611bdc1d8f693, strict local replay exit 0; full probability and graph argument analytic. The companion extension is author-level, awaiting review, not another original count.

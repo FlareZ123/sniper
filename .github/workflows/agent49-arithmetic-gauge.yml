@@ -1,0 +1,33 @@
+name: Agent49 arithmetic modulus gauge criterion
+on:
+  push:
+    branches: [ci/agent49]
+    paths:
+      - '.github/workflows/agent49-arithmetic-gauge.yml'
+      - 'problems/bourin-zhang-power-mean-moduli/sims/ArithmeticGauge49.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/bourin-zhang-power-mean-moduli
+      - name: Pin reviewed and new proof sources
+        run: |
+          test "$(git hash-object 'problems/bourin-zhang-power-mean-moduli/sims/ArithmeticGauge49.lean')" = 7d4a33ad2fd4544ee7cbe4d3079d8f2aa9ad5c37
+          test "$(git hash-object problems/bourin-zhang-power-mean-moduli/im-results/arithmetic-schatten-43-agent3.md)" = 3a5cbfbbcdc67899ec68d859881c647dc30aa576
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -L --retry 3 -o "$RUNNER_TEMP/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict Lean and independent kernel replay
+        working-directory: problems/bourin-zhang-power-mean-moduli/sims
+        run: |
+          lean --version
+          lean --trust=0 -DwarningAsError=true ArithmeticSchatten3.lean
+          lean --trust=0 -DwarningAsError=true -o ArithmeticGauge49.olean ArithmeticGauge49.lean
+          LEAN_PATH="$PWD" leanchecker ArithmeticGauge49
