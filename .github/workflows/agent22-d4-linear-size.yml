@@ -1,0 +1,53 @@
+name: Agent22 D4 linear-size criterion
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - 'problems/d4-free-acyclic-token-sliding/sims/FixedPoint22.lean'
+      - 'problems/d4-free-acyclic-token-sliding/sims/RegionCollapse22.lean'
+      - 'problems/d4-free-acyclic-token-sliding/sims/fixed_point22.py'
+      - 'problems/d4-free-acyclic-token-sliding/sims/linear_size22.py'
+      - '.github/workflows/agent22-d4-linear-size.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/d4-free-acyclic-token-sliding/sims/
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel checks
+        working-directory: problems/d4-free-acyclic-token-sliding/sims/
+        run: |
+          set -euo pipefail
+          test "$(git hash-object GatewayCriterion22.lean)" = 7d6274f4cf5263d25d9a405af905a5bb8be7073b
+          test "$(git hash-object FixedPoint22.lean)" = 038eb7b11131a5d7f2d061ff878b7f9868cca355
+          test "$(git hash-object RegionCollapse22.lean)" = ed4c7f01330ccf1482b8e42f34fd31fd9aff329d
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o GatewayCriterion22.olean GatewayCriterion22.lean | tee "$RUNNER_TEMP/a22-lean.log"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true FixedPoint22.lean | tee -a "$RUNNER_TEMP/a22-lean.log"
+          LEAN_PATH="$PWD" lean --trust=0 --error=hasSorry -DwarningAsError=true RegionCollapse22.lean | tee -a "$RUNNER_TEMP/a22-lean.log"
+          if grep -Eq 'sorryAx|Lean.ofReduceBool' "$RUNNER_TEMP/a22-lean.log"; then exit 1; fi
+      - name: Fixed-point and linear-size differential tests
+        working-directory: problems/d4-free-acyclic-token-sliding/sims/
+        run: |
+          set -euo pipefail
+          test "$(git hash-object regional_review22.py)" = 07f0fdd825d221d3bbb14b1bc1d888244797d05d
+          test "$(git hash-object fixed_point22.py)" = 52f8f31b888655ded07d2b189f26ab9476a0ca15
+          test "$(git hash-object linear_size22.py)" = 4595e43de1a4474374bc6379025a19dfdea079d6
+          python3 fixed_point22.py --maxn 13 --full-maxn 11 --random 10000
+          python3 linear_size22.py --maxn 13 --literal-maxn 9 --random 10000
