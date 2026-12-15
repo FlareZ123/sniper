@@ -1,0 +1,27 @@
+name: Agent43 cyclic sandpile regression
+on:
+  push:
+    branches:
+      - ci/agent43
+    paths:
+      - 'problems/gillibert-cyclic-sandpile/sims/cyclic_sandpile_agent43.py'
+      - '.github/workflows/agent43-cyclic-sandpile.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/gillibert-cyclic-sandpile/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned atlas dependency
+        run: python -m pip install networkx==3.6.1
+      - name: Exact graph and binary Cayley regressions
+        run: |
+          test "$(git hash-object problems/gillibert-cyclic-sandpile/sims/cyclic_sandpile_agent43.py)" = a991511b14eb1dc6ab3f7947ee75230899be434d
+          python problems/gillibert-cyclic-sandpile/sims/cyclic_sandpile_agent43.py
