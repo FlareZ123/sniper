@@ -27,7 +27,8 @@ jobs:
           set -euo pipefail
           lean --version
           lean problems/weighted-prefix-cardinality/sims/RankSwitch26.lean | tee /tmp/rank-switch-lean.log
-          if grep -E 'sorryAx|admit|unsafe' /tmp/rank-switch-lean.log; then
+          lean problems/weighted-prefix-cardinality/sims/RankSwitch18.lean | tee /tmp/rank-switch-axis-lean.log
+          if grep -E 'sorryAx|admit|unsafe' /tmp/rank-switch-lean.log /tmp/rank-switch-axis-lean.log; then
             echo 'Unexpected non-kernel proof dependency' >&2
             exit 1
           fi
