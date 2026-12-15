@@ -1,0 +1,38 @@
+name: Agent 25 exact skew descent census and parameter classification
+on:
+  push:
+    branches: [ci/agent25]
+    paths:
+      - 'problems/skew-ordinary-descent-real-rootedness/sims/ordinary_skew_connected_gmp.cpp'
+      - 'problems/skew-ordinary-descent-real-rootedness/sims/ordinary_skew_width_class.py'
+      - '.github/workflows/agent25-skew-census.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libgmp-dev
+      - run: |
+          cd problems/skew-ordinary-descent-real-rootedness/sims/
+          g++ -O3 -std=c++17 ordinary_skew_connected_gmp.cpp -lgmpxx -lgmp -o census
+          ./census 17 1 | tee census.log
+          python - <<'PY'
+          import re
+          want=[1,2,4,9,20,46,105,242,557,1285,2964,6842,15793,36463,84187,194388,448847]
+          got=re.findall(r'^N=(\d+) .*shapes=(\d+) .*fail_shapes=(\d+)',open('census.log').read(),re.M)
+          assert [(int(n),int(s),int(f)) for n,s,f in got]==[(n,s,4 if n==17 else 0) for n,s in enumerate(want,1)],got
+          PY
+      - run: |
+          python -m pip install sympy==1.13.3
+          cd problems/skew-ordinary-descent-real-rootedness/sims/
+          python ordinary_skew_width_class.py --max 12 | tee width-class.log
+          python - <<'PY'
+          from ast import literal_eval
+          xs=[literal_eval(l) for l in open('width-class.log')]
+          assert len(xs)==77
+          assert all(all(a<b for a,b in x['intervals']) for x in xs)
+          assert next(x for x in xs if x['b']==8 and x['h']==2)['root_pairs']==[(8,0),(9,1)]
+          PY
