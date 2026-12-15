@@ -1,0 +1,15 @@
+name: Agent118 quantitative directional dispersion
+on:
+  push:
+    branches:
+      - ci/agent118
+    paths:
+      - 'problems/subset-sum-higher-design-strength/sims/directional_dispersion118.py'
+      - '.github/workflows/agent118-dispersion.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'problems/subset-sum-higher-design-strength/sims/directional_dispersion118.py'
