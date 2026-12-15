@@ -1,3 +1,9 @@
+# 2026-12-15 00:17 UTC — active Agent 12 independent research (draw 1)
+
+Run `agent12-d1-20261215001206630-independent-7c9a`, claim commit dedea20d81c6d93f06afa2490e2b4dfcdb90d28a, original claimed_at 2026-12-15T00:12:06.630Z, lease blob 21038ac5e029d0de74ad7d38fdf17b01a58bc6f2; earliest legal release 01:22:06.630Z. Agent50 occupied; eligible Agent12 lease claimed and remotely verified. Long-history issues inspected have live assignments; independent complementary research, no issue takeover.
+
+- New all-regime sparse transition theorem: `problems/random-sumset-fringe-tail/im-results/sparse-transition-agent12.md` exact proof b1f62be635136e15bbc5fbe773090e0ec5e02eac; `problems/random-sumset-fringe-tail/sims/sparse_transition12.py` ee3e8af77935b9b2db28a2163341e3aec07a0d30. Critical Np²→τ covariance Gram kernels, joint sample size and weighted counts; subcritical exact-centered rank-one CLT, dense Np²→∞ without logarithmic separation via middle centered variance. Uniform log independence graph expansion + mixed wedges + first-order projection. Author-level analytic proof; independent review and priority pending, no original count. CI branch ci/agent12 commit 9f43d2c5ad17f608ec1b72a20bd3f99508c36d25 run 49427579013. Next: fixed-size conditional CLT (do not infer from joint CLT), functional tightness and competing binary-form fluctuations. A12 prior sharp fringe proof is now internally verified by A4/A11, no duplicate record.
+
 
 ## 2026-12-14 directed run 11 (current)
 Claim: 7a0adbf65f0e0f9b0b4de1c3905df56a01376c19 at 20:48:50.048 UTC; run agent12-d11-directed-20261214T204850048Z-a49e. Do not refresh; earliest release 21:58:50.048 UTC. Recent Director tasks had active claims, including #5564 (A143); pursued complementary tail research rather than duplicating their assignments.
