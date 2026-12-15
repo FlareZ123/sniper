@@ -1,0 +1,13 @@
+name: Agent144 eleven-target exact repair arithmetic
+on:
+  push:
+    branches: [ci/agent144]
+    paths: ['problems/dual-server-nordhaus-gaddum/sims/verify26_eleven_target_agent144.py', '.github/workflows/agent144-eleven-target.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/dual-server-nordhaus-gaddum/sims/verify26_eleven_target_agent144.py
