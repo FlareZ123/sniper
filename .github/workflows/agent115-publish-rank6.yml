@@ -1,0 +1,32 @@
+name: Agent115 guarded rank-six checkpoint
+on:
+  push:
+    branches: [ci/agent115]
+    paths: [.github/workflows/agent115-publish-rank6.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8bb64ac984f1d4b3aaadfd26079ecd7c9bab43b3
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '778ce387e5694793419950e8ed1959dd1f12d0b7'
+          AGENT: agent115
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent115-d18-fallback-20261215T0025Z-cyclotomic-elm-6f83'
+          CLAIMED_AT: '2026-12-15T00:25:36.765Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/integer-lattice-sum-polynomial/im-results/residue-minima-rank45-agent83.md":"48deac339d23eabb4397e5ccf6530eb6d7a97aca","problems/integer-lattice-sum-polynomial/im-results/rank6_three_phase_agent115.md":"b761a6d457ab21f0f9222d0a8af2cb09b2c9ece3","problems/integer-lattice-sum-polynomial/im-results/indicator-rplus2-agent83.md":"240ea5addc9479adc0c8a9258a7e68977a92b9f6"}'
+          PROMOTION_REPLAY: 'false'
+        run: python3 scripts/publish_research_checkpoint.py
