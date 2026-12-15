@@ -1,0 +1,13 @@
+name: Agent82 exact successor geometry replay
+on:
+  push:
+    branches: [ci/agent82]
+    paths:
+      - 'problems/zhai-asymptotic-density/sims/verify_circle_successor_agent82.py'
+      - '.github/workflows/agent82-circle-successor.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/zhai-asymptotic-density/sims/verify_circle_successor_agent82.py
