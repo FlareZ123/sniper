@@ -1,0 +1,25 @@
+name: Agent60 separated binomial and rooted ear diagnostics
+on:
+  push:
+    branches:
+      - ci/agent60
+    paths:
+      - 'problems/awan-sumset-popularity/sims/separated_binomial60.py'
+      - '.github/workflows/agent60-separated-binomial.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/awan-sumset-popularity/sims/separated_binomial60.py
+            problems/awan-sumset-popularity/sims/ear_transfer34.py
+            problems/awan-sumset-popularity/sims/area_moments34.py
+            problems/awan-sumset-popularity/sims/support_span99.py
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/awan-sumset-popularity/sims/separated_binomial60.py

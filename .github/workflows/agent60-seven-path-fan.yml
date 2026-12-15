@@ -1,0 +1,38 @@
+name: Agent60 exhaustive seven-minimum path-fan masks
+on:
+  push:
+    branches:
+      - ci/agent60
+    paths:
+      - 'problems/awan-sumset-popularity/sims/seven_path_fan60.py'
+      - 'problems/awan-sumset-popularity/sims/branching_fan60.py'
+      - 'problems/awan-sumset-popularity/sims/bounded_fan60.py'
+      - 'problems/awan-sumset-popularity/sims/private_binomial60.py'
+      - '.github/workflows/agent60-seven-path-fan.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        fan: [0, 1, 3, 4, 8, 9, 12, 13, 14, 15, 17, 18, 19, 20, 21]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/awan-sumset-popularity/sims/seven_path_fan60.py
+            problems/awan-sumset-popularity/sims/branching_fan60.py
+            problems/awan-sumset-popularity/sims/bounded_fan60.py
+            problems/awan-sumset-popularity/sims/private_binomial60.py
+            problems/awan-sumset-popularity/sims/balanced_star60.py
+            problems/awan-sumset-popularity/sims/separated_binomial60.py
+            problems/awan-sumset-popularity/sims/ear_transfer34.py
+            problems/awan-sumset-popularity/sims/area_moments34.py
+            problems/awan-sumset-popularity/sims/support_span99.py
+          sparse-checkout-cone-mode: false
+      - run: python3 -u problems/awan-sumset-popularity/sims/seven_path_fan60.py ${{ matrix.fan }}
