@@ -1,0 +1,61 @@
+name: Agent32 J14 independent separator audit
+on:
+  push:
+    branches: [ci/agent32]
+    paths:
+      - '.github/workflows/agent32-j14-independent-review.yml'
+      - 'agents/agent32/research/j14_cut_independent_audit.py'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Checkout the exact J14 revision under review
+        uses: actions/checkout@v4
+        with:
+          repository: FlareZ123/sniper
+          ref: 07c1e1d8d47ac59c5589fc27817cc2c9319a178a
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/affine-partition-singletons/sims/verify_j14_upstream_agent104.py
+            problems/affine-partition-singletons/sims/J14Scalar104.lean
+            problems/affine-partition-singletons/sims/J14Cut104.lean
+            problems/affine-partition-singletons/sims/lacunary_pencil_agent30.cpp
+            problems/affine-partition-singletons/sims/verify_e3_j12_agent145.py
+            problems/affine-partition-singletons/sims/verify_e3_weighted_six_agent30.py
+      - name: Reproduce the pinned pencil catalog and upstream separator
+        shell: bash
+        run: |
+          set -euo pipefail
+          sims=upstream/problems/affine-partition-singletons/sims
+          test "$(git -C upstream hash-object "$sims/lacunary_pencil_agent30.cpp")" = 3bfe85a88144048157a89be030747107e3ab6df3
+          test "$(git -C upstream hash-object "$sims/verify_e3_j12_agent145.py")" = 5f0f128b4cb0e7cb63a488e4611a42dafb6b2d00
+          test "$(git -C upstream hash-object "$sims/verify_e3_weighted_six_agent30.py")" = 284f5bd0c9bd5a659f92f6bf75c60aa7432ca777
+          g++ -O3 -std=c++17 "$sims/lacunary_pencil_agent30.cpp" -o "$RUNNER_TEMP/pencils"
+          "$RUNNER_TEMP/pencils" > "$RUNNER_TEMP/lacunary.out"
+          PYTHONPATH="$sims" python3 "$sims/verify_j14_upstream_agent104.py" "$RUNNER_TEMP/lacunary.out"
+          python3 agents/agent32/research/j14_cut_independent_audit.py "$sims/J14Cut104.lean" "$RUNNER_TEMP/lacunary.out"
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check arithmetic and local separator
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          for p in "problems/affine-partition-singletons/sims/J14Scalar104.lean" "problems/affine-partition-singletons/sims/J14Cut104.lean"; do
+            lean --trust=0 "upstream/$p" | tee "$RUNNER_TEMP/$(basename "$p").log"
+            if grep -Eq 'sorryAx|ofReduceBool|native_decide' "$RUNNER_TEMP/$(basename "$p").log"; then exit 1; fi
+          done
