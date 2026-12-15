@@ -12,6 +12,19 @@ theorem delta_factor_identity (a e P Q : Int) :
       - a^2 * (P - Q) * Q = (P * (a + e) - Q * a)^2 := by
   grind
 
+/-- Clearing the factor-ratio denominator gives the reduced root numerator. -/
+theorem numerator_factor_identity (a e P Q : Int) :
+    2 * a * e * P + 2 * a^2 * (P - Q)
+      = 2 * a * (P * (a + e) - Q * a) := by
+  grind
+
+/-- Clearing the common root denominator gives its exact scaled denominator. -/
+theorem denominator_factor_identity (a e P Q : Int) :
+    2 * a * e * P * Q + 2 * a^2 * (P - Q) * Q
+      + 2 * (P * (a + e) - Q * a)^2
+      = 2 * (a + e) * (P * (a + e) - Q * a) * P := by
+  grind
+
 /-- The reduced root ratio follows by cross-multiplication of the scaled numerator and denominator. -/
 theorem root_ratio_cross_multiplication (a e P Q : Int) :
     (2 * a * (P * (a + e) - Q * a)) * Q * (P * (a + e))
@@ -20,6 +33,8 @@ theorem root_ratio_cross_multiplication (a e P Q : Int) :
 
 #print axioms factor_split_product
 #print axioms delta_factor_identity
+#print axioms numerator_factor_identity
+#print axioms denominator_factor_identity
 #print axioms root_ratio_cross_multiplication
 
 end ScherbakIndependent91
