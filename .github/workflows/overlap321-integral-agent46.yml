@@ -1,0 +1,46 @@
+name: Agent46 integral 321 quotient splitting
+on:
+  push:
+    branches: ['ci/agent46']
+    paths:
+      - 'problems/ehrenborg-overlapping-321-cycles/im-results/integral-splitting-agent46.md'
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/overlap321_integral_agent46.py'
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/Overlap321Integral46.lean'
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/count321_agent46.py'
+      - '.github/workflows/overlap321-integral-agent46.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/ehrenborg-overlapping-321-cycles
+          persist-credentials: false
+      - name: Pin mathematical inputs
+        run: |
+          test "$(git hash-object 'problems/ehrenborg-overlapping-321-cycles/im-results/integral-splitting-agent46.md')" = c6bf2bb9121a5e51b9be3718765970706ba852bd
+          test "$(git hash-object 'problems/ehrenborg-overlapping-321-cycles/sims/overlap321_integral_agent46.py')" = 935b2c6f30da2bfa672fdc567a035e8e1d08a388
+          test "$(git hash-object 'problems/ehrenborg-overlapping-321-cycles/sims/Overlap321Integral46.lean')" = 3d799f4b477f7bc59084dc4475127bb21ec1fcbb
+          test "$(git hash-object 'problems/ehrenborg-overlapping-321-cycles/sims/count321_agent46.py')" = b0ceccc55d27debc459cd1d0e248b97fb73a6cac
+      - name: Exact integral section and support cancellation
+        run: python3 'problems/ehrenborg-overlapping-321-cycles/sims/overlap321_integral_agent46.py'
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel checks
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/ehrenborg-overlapping-321-cycles/sims/Overlap321Integral46.lean' | tee "$RUNNER_TEMP/axioms.txt"
+          test "$(grep -c 'depends on axioms' "$RUNNER_TEMP/axioms.txt")" -eq 7
+          if grep -E 'sorryAx|native_decide|Lean.ofReduceBool' "$RUNNER_TEMP/axioms.txt"; then exit 1; fi
