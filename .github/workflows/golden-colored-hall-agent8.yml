@@ -1,0 +1,17 @@
+name: Agent 8 colored Hall spectrum
+on:
+  push:
+    branches: [ci/agent8]
+    paths:
+      - 'problems/imaginary-independence-root-minimum/sims/golden-colored-hall-agent8.py'
+      - '.github/workflows/golden-colored-hall-agent8.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/imaginary-independence-root-minimum/sims/golden-colored-hall-agent8.py --test --q4 --q 7 --c 4
+      - run: python3 problems/imaginary-independence-root-minimum/sims/golden-colored-hall-agent8.py --q 8 --c 3
