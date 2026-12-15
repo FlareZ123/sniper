@@ -1,0 +1,38 @@
+name: Agent 113 monotone tree exact witnesses
+on:
+  push:
+    branches: [ci/agent113]
+    paths:
+      - '.github/workflows/agent113-monotone-tree.yml'
+      - 'problems/monotone-binary-tree-hypercube/sims/**'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/monotone-binary-tree-hypercube
+      - name: Exact lower bounds and checked witnesses
+        run: |
+          git rev-parse HEAD
+          cd problems/monotone-binary-tree-hypercube/sims
+          python3 prefix_capacity113.py
+          python3 test_heights113.py
+  height20:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/monotone-binary-tree-hypercube
+      - name: Search at the height-20 lower bound
+        run: |
+          git rev-parse HEAD
+          cd problems/monotone-binary-tree-hypercube/sims
+          g++ -O3 -std=c++17 spread113.cpp -o /tmp/spread113
+          /tmp/spread113 27 20 113 0 2 8
