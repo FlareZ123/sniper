@@ -228,3 +228,51 @@ theorem divot_persistence_of_one_crossings
 #print axioms weighted_positive_persists
 #print axioms weighted_positive_future
 #print axioms divot_persistence_of_one_crossings
+
+
+/-- A direct persistence criterion: nonnegative future slopes suffice. -/
+theorem weighted_positive_future_of_prefix_nonneg (g : Nat -> Int) (n k : Nat)
+    (hprefix : forall j, n <= j -> 0 <= prefixAt g j)
+    (hweight : 0 < weightedDirect g n) :
+    0 < weightedDirect g (n + k) := by
+  induction k with
+  | zero => simpa using hweight
+  | succ k ih =>
+      have hslope : 0 <= prefixAt g (n + k) := hprefix (n + k) (by omega)
+      have hnext : 0 < weightedDirect g (n + k + 1) := by
+        rw [weighted_succ]
+        omega
+      simpa [Nat.add_assoc] using hnext
+
+/-- Apply the nonnegative-slope criterion to both adjacent-bin HAMP gaps. -/
+theorem divot_persistence_of_nonnegative_slopes
+    (H : Nat -> Nat -> Int) (h n0 : Nat)
+    (leftSlope : forall j, n0 <= j ->
+      0 <= prefixAt (fun m => H m (h - 1) - H m h) j)
+    (rightSlope : forall j, n0 <= j ->
+      0 <= prefixAt (fun m => H m (h + 1) - H m h) j)
+    (leftAtN0 : 0 < countFromDiameter H (h - 1) n0 - countFromDiameter H h n0)
+    (rightAtN0 : 0 < countFromDiameter H (h + 1) n0 - countFromDiameter H h n0)
+    (n : Nat) (hn : n0 <= n) :
+    0 < countFromDiameter H (h - 1) n - countFromDiameter H h n /\
+    0 < countFromDiameter H (h + 1) n - countFromDiameter H h n := by
+  have leftAt : 0 < weightedDirect (fun m => H m (h - 1) - H m h) n0 := by
+    rw [← count_gap_left]
+    exact leftAtN0
+  have rightAt : 0 < weightedDirect (fun m => H m (h + 1) - H m h) n0 := by
+    rw [← count_gap_right]
+    exact rightAtN0
+  have leftFuture := weighted_positive_future_of_prefix_nonneg
+    (fun m => H m (h - 1) - H m h) n0 (n - n0) leftSlope leftAt
+  have rightFuture := weighted_positive_future_of_prefix_nonneg
+    (fun m => H m (h + 1) - H m h) n0 (n - n0) rightSlope rightAt
+  have hsum : n0 + (n - n0) = n := by omega
+  rw [hsum] at leftFuture rightFuture
+  constructor
+  · rw [count_gap_left]
+    exact leftFuture
+  · rw [count_gap_right]
+    exact rightFuture
+
+#print axioms weighted_positive_future_of_prefix_nonneg
+#print axioms divot_persistence_of_nonnegative_slopes
