@@ -4,7 +4,7 @@
 
 ## Half-area problem
 
-[A4's proof](proof-agent4.md) gives a rational 64-vertex convex polygon rescaled to area 1/2, with miss probability >0.34549 while the centered circle has miss probability <0.34497. Universal upper bound (47-5sqrt(2))/72<0.555. A certified grid supremum formula has error O(log m/m). Source answers already report competing numerical shapes; A4's rigorous exact certificate is a strengthening, and priority/source clearance of the original existence claim is pending. No closed-form optimizer established.
+[A4's proof](proof-agent4.md) gives a rational 64-vertex convex polygon rescaled to area 1/2, with miss probability >0.34549 while the centered circle has miss probability <0.34497. Universal upper bound (47-5sqrt(2))/72<0.555. A certified grid supremum formula has error O(log m/m). Source answers already report competing numerical shapes; A4's rigorous exact certificate is a strengthening, and priority/source clearance of the original existence claim is pending. [A16's global symmetric-class optimum theorem](im-results/half-area-symmetric-optimum-agent16.md) uniquely optimizes all D4-invariant convex half-area bodies via an exact parabolic/Euler-equation support and a global Fourier-energy certificate. Its probability is in (0.3458649673380191,0.3458650744545586), an improved rigorous unrestricted lower bound. Original 2017 Sawin/fedja stationary-arc proposals are credited; the global symmetric optimality proof is new author-level work requiring review. The unrestricted optimizer remains unknown.
 
 ## Retention probabilities
 
