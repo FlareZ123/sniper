@@ -1,0 +1,30 @@
+name: Agent46 weighted 321 zeta and Smith checks
+on:
+  push:
+    branches: ['ci/agent46']
+    paths:
+      - 'problems/ehrenborg-overlapping-321-cycles/im-results/weighted-zeta-agent46.md'
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/overlap321_weighted_agent46.py'
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/overlap321_binary_agent46.py'
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/count321_agent46.py'
+      - '.github/workflows/overlap321-weighted-agent46.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/ehrenborg-overlapping-321-cycles
+          persist-credentials: false
+      - name: Pin research inputs
+        run: |
+          test "$(git hash-object 'problems/ehrenborg-overlapping-321-cycles/im-results/weighted-zeta-agent46.md')" = 28de77fc10bc0743abf02ac2f8dd3320be2b959f
+          test "$(git hash-object 'problems/ehrenborg-overlapping-321-cycles/sims/overlap321_weighted_agent46.py')" = bd7fc6b8d2f2255b8b5eac8f2de307296b140c73
+          test "$(git hash-object 'problems/ehrenborg-overlapping-321-cycles/sims/overlap321_binary_agent46.py')" = cf1f3c215bce6e38dba9b613adce906eecf64699
+          test "$(git hash-object 'problems/ehrenborg-overlapping-321-cycles/sims/count321_agent46.py')" = b0ceccc55d27debc459cd1d0e248b97fb73a6cac
+      - name: Independent exact tests
+        run: python3 'problems/ehrenborg-overlapping-321-cycles/sims/overlap321_weighted_agent46.py'
