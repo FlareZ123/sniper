@@ -1,3 +1,15 @@
+## Lean arithmetic certificate checkpoint — 2026-12-15 23:22 UTC
+
+Added `problems/gaussian-visibility-gradient-law/im-results/FiniteRangeVisibilityConstantsAgent5.lean` to draft PR #6770, latest PR branch head `2f675c6b76dd858bf8e923b6c69c48c7f9331cd3`. It imports only Lean core and kernel-checks exact Nat arithmetic identities for:
+- the polynomial antiderivative numerators for (C_0=2048/3003), (C_1=673/8580);
+- gradient energy (s_1^2=1024/385);
+- the increment variance difference (12083/20020);
+- squared blocker correlation (10240/36249<1).
+
+Local Lean 4.36.0-rc2 execution passed all declarations (no Mathlib, no sorry, no axioms introduced). This is an arithmetic certificate after elementary polynomial integration, not a formalization of the stochastic-process, Gaussian probability, or ergodic steps. README and proof note link the file. The exact numerical blocker bound remains (p=1/4-\arcsin(\sqrt{10240/36249})/(2\pi)), and (limsup E Q_\lambda\le1-p/\sqrt2\approx0.8862869213).
+
+The CI run `49671976569` remains the latest exact Python regression run matched to commit `36f7fd53a50751d46c02e063f1cdb1213af0db19`; status was queued. The Lean file was added after that CI revision and is only locally kernel-checked; do not imply GitHub CI checked it. Draft PR #6770 is still awaiting review/merge.
+
 ## Explicit quantitative witness checkpoint — 2026-12-15 23:17 UTC
 
 Added an exact one-dimensional specialization to the finite-range proof on draft PR #6770, latest proof head 6beaaa3e88b3a53d06feb5342eaec0fa07e03a80 (see problems/gaussian-visibility-gradient-law/im-results/finite-range-isotropic-visibility-agent5.md). For n=1, use the even C2 compact kernel phi_3(x)=(1-x^2)^3 1_{|x|<1}, which is enough for a C1 white-noise convolution field. Exact rational integration gives:
