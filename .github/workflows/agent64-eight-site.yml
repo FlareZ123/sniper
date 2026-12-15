@@ -1,0 +1,33 @@
+name: Agent64 independent eight-site certificate
+on:
+  push:
+    branches:
+      - ci/agent64
+    paths:
+      - '.github/workflows/agent64-eight-site.yml'
+      - 'problems/longest-path-cycle-intersection/sims/**'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent compressed certificate
+        working-directory: problems/longest-path-cycle-intersection/sims
+        run: python3 residual_eight_site_agent64.py
+      - name: Frozen original residual certificate
+        working-directory: problems/longest-path-cycle-intersection/sims
+        run: |
+          python3 distinguished_switch101.py
+          python3 central_isolation101.py
+          python3 central_fragment101.py
+      - name: Frozen predecessor seven-site proof replay
+        working-directory: problems/longest-path-cycle-intersection/sims
+        run: python3 replay-seven-site-chain-agent25.py
+      - name: Frozen v3 full orbit certificate replay
+        working-directory: problems/longest-path-cycle-intersection/sims
+        run: |
+          echo 'fa52f4f515166e90bddcc22e5d2c3b9047e24c047de2596c09cd26d3201e3f15  eight_site_certificates147_v3.json.gz' | sha256sum -c -
+          python3 replay_eight_site147_v3.py eight_site_certificates147_v3.json.gz
