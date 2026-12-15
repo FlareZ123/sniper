@@ -1,0 +1,72 @@
+name: Agent10 Exact-MPF rank profiles
+on:
+  push:
+    branches: ['ci/agent10']
+    paths:
+      - 'problems/bose-maheshwari-miraftab-mohammadi-factor-parameters/sims/**'
+      - 'problems/bose-maheshwari-miraftab-mohammadi-factor-parameters/im-results/factor-parameter-fpt-agent10.md'
+      - '.github/workflows/agent10-rank-profiles.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/bose-maheshwari-miraftab-mohammadi-factor-parameters
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check source pins and kernel-check complete profile equivalence
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object 'problems/bose-maheshwari-miraftab-mohammadi-factor-parameters/im-results/factor-parameter-fpt-agent10.md')" = 7f04c2a045928cfc13831738c6232e81349cf5d7
+          test "$(git hash-object 'problems/bose-maheshwari-miraftab-mohammadi-factor-parameters/sims/RankProfileTheorem10.lean')" = 9d58e65f1ce0e3913f9808966684e60551910b57
+          test "$(git hash-object 'problems/bose-maheshwari-miraftab-mohammadi-factor-parameters/sims/profile_rank10.py')" = abc04de0d3e076fa5fcf9557c4a37f5d6622f3da
+          mkdir -p result
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/bose-maheshwari-miraftab-mohammadi-factor-parameters/sims/RankProfileTheorem10.lean' | tee result/profile.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          expected = {
+              'RankProfiles10': {'group_product','count_le_one','profile_count','total_swap','internal_even'},
+              'RankMatching10': {'flip_lt','linked_symm','unique_partner','adjacency_valid','realize_profiles'},
+              'RankProfileEquivalence10': {'selected_length','total_internal_even','profile_iff'},
+          }
+          observed={k:set() for k in expected}
+          for line in Path('result/profile.log').read_text().splitlines():
+              m=re.fullmatch(r"'(\w+)\.(\w+)' (?:depends on axioms: \[(.*)\]|does not depend on any axioms)",line)
+              assert m, line
+              assert m[2] not in observed[m[1]]
+              assert set(filter(None,(m[3] or '').split(', '))) <= {'propext','Classical.choice','Quot.sound'}
+              observed[m[1]].add(m[2])
+          assert observed==expected,(observed,expected)
+          PY
+      - name: Independent exhaustive ordinary-product regression
+        run: |
+          set -euxo pipefail
+          python3 'problems/bose-maheshwari-miraftab-mohammadi-factor-parameters/sims/profile_rank10.py' | tee result/python.log
+          grep -Fx 'fixed B profile comparisons: 69701' result/python.log
+          grep -Fx 'rank-bounded quotient comparisons: 360' result/python.log
+          grep -Fx 'two-rank intersection comparisons: 1055' result/python.log
+          grep -Fx PASS result/python.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rank-profile10
+          path: result/
+          retention-days: 30
