@@ -1,0 +1,63 @@
+name: Agent 138 fixed-eight certificate and capacity tails
+on:
+  push:
+    branches: [ci/agent138]
+    paths:
+      - 'problems/bras-amoros-ordinarization-monotonicity/**'
+      - '.github/workflows/agent138-fixed-eight.yml'
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd problems/bras-amoros-ordinarization-monotonicity/sims
+          python ordinarization-eight-replay.py
+          python ordinarization-rank-top138.py audit
+          python ordinarization-capacity138.py audit
+          g++ -O3 -march=native -std=c++17 ordinarization-eight-interval138.cpp -o /tmp/eight
+          /tmp/eight tree
+          /tmp/eight 1 36 audit
+  intervals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        range:
+          - [1, 36]
+          - [37, 60]
+          - [61, 70]
+          - [71, 78]
+          - [79, 84]
+          - [85, 88]
+          - [89, 92]
+          - [93, 95]
+          - [96, 97]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd problems/bras-amoros-ordinarization-monotonicity/sims
+          g++ -O3 -march=native -std=c++17 ordinarization-eight-interval138.cpp -o /tmp/eight
+          python ordinarization-eight-replay.py /tmp/eight ${{ matrix.range[0] }} ${{ matrix.range[1] }}
+  analytic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        r: [8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd problems/bras-amoros-ordinarization-monotonicity/sims
+          python ordinarization-rank-top138.py ${{ matrix.r }}
+          python ordinarization-capacity138.py ${{ matrix.r }}
+          python - <<'PY'
+          import runpy
+          r=${{ matrix.r }}
+          D=runpy.run_path('ordinarization-exact-moments138.py')
+          D['verify'](r,*{8:(123,127,137),9:(159,163,177),10:(205,205,223),11:(253,253,276)}[r])
+          E=runpy.run_path('ordinarization-component-tail85.py')
+          E['verify'](r,{8:137,9:177,10:223,11:276}[r])
+          PY
