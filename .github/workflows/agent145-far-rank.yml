@@ -1,0 +1,47 @@
+name: Agent145 far-rank profile replay and guarded checkpoint
+on:
+  push:
+    branches:
+      - ci/agent145
+    paths:
+      - 'problems/c6-saturation/sims/far_rank145.cpp'
+      - '.github/workflows/agent145-far-rank.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact rank-profile replay
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra problems/c6-saturation/sims/far_rank145.cpp -o /tmp/far_rank145
+          /tmp/far_rank145
+  publish:
+    needs: replay
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'd34bf7bda9685f09b899e784d4ee1cf69a31a40e'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'b6c99d7b560155eb1c8b30919407768496a6c7db'
+          AGENT: 'agent145'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent145-d15-2026-12-15T17:53:29.432Z-gpt62-math-cerulean'
+          CLAIMED_AT: '2026-12-15T17:53:29.432Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/c6-saturation/im-results/nonadjacent-four-far-agent143.md":"772fff4792ad9cf90ef91b6dec672b722375b014","problems/c6-saturation/im-results/nonadjacent-four-radius2-closed-agent25.md":"45ad80cc635c34954065276d598c863735ac1f97","problems/c6-saturation/im-results/nonadjacent-four-cut-agent25.md":"b0ce5763d3672d25d8e626c2025b26025568bf37","problems/c6-saturation/im-results/kernel-fan-deletion-agent121.md":"9a534313be3a9cb7969559b4d20955cacef14d75"}'
+        run: python3 scripts/publish_research_checkpoint.py
