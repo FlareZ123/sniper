@@ -1,0 +1,32 @@
+name: Agent129 arbitrary positive endpoint conductor
+on:
+  push:
+    branches:
+      - ci/agent129
+    paths:
+      - 'problems/skew-fkm-shift-bound/sims/EndpointLengths129.py'
+      - 'problems/skew-fkm-shift-bound/sims/EndpointLengths129.lean'
+      - '.github/workflows/agent129-endpoint-lengths.yml'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/skew-fkm-shift-bound/sims/EndpointLengths129.py
+            problems/skew-fkm-shift-bound/sims/EndpointLengths129.lean
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Pin replay inputs
+        run: |
+          test "$(git hash-object problems/skew-fkm-shift-bound/sims/EndpointLengths129.py)" = 187d4dbc3acafc303e01dda5d3c164462277972e
+          test "$(git hash-object problems/skew-fkm-shift-bound/sims/EndpointLengths129.lean)" = 81bd99082935efac9427d86e625f6069cb9acaae
+      - run: python3 problems/skew-fkm-shift-bound/sims/EndpointLengths129.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Compile and kernel-replay
+        working-directory: problems/skew-fkm-shift-bound/sims
+        run: |
+          lean -DwarningAsError=true -o EndpointLengths129.olean EndpointLengths129.lean
+          LEAN_PATH="$PWD" leanchecker --verbose EndpointLengths129
