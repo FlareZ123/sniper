@@ -1,0 +1,51 @@
+name: Agent93 multinomial rank-two exact certificates
+on:
+  push:
+    branches:
+      - ci/agent93
+    paths:
+      - problems/multinomial-top-k-increment-monotonicity/sims/multinomial_r1_orbit93.cpp
+      - problems/multinomial-top-k-increment-monotonicity/sims/check_multinomial_r1_orbits93.py
+      - problems/multinomial-top-k-increment-monotonicity/sims/MultinomialRankTwo93.lean
+      - .github/workflows/agent93-multinomial-rank-two.yml
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/multinomial-top-k-increment-monotonicity/sims
+      - name: Complete finite windows, literal norms and exact local Muirhead witnesses
+        run: |
+          set -euo pipefail
+          cd problems/multinomial-top-k-increment-monotonicity/sims
+          g++ -O3 -std=c++17 multinomial_r1_orbit93.cpp -o /tmp/multinomial93
+          (/tmp/multinomial93 4 7 8; /tmp/multinomial93 5 7 12; /tmp/multinomial93 6 7 18) > /tmp/orbits93
+          python3 check_multinomial_r1_orbits93.py /tmp/orbits93
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/multinomial-top-k-increment-monotonicity/sims
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Ordered-field swap and contraction gates
+        run: |
+          cd problems/multinomial-top-k-increment-monotonicity/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o MultinomialRankTwo93.olean MultinomialRankTwo93.lean
+          LEAN_PATH="$PWD" leanchecker MultinomialRankTwo93
