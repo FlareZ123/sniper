@@ -1,0 +1,28 @@
+# Higher-Lie hook multiplicity unimodality and log-concavity
+
+## Exact original questions
+
+Adin, Hegedüs and Roichman, *Higher Lie characters and cyclic descent extension on conjugacy classes*, Algebraic Combinatorics 6(6) (2023), 1557–1591, [DOI 10.5802/alco.323](https://doi.org/10.5802/alco.323), [published PDF](https://alco.centre-mersenne.org/item/10.5802/alco.323.pdf), p.1589, Conjectures 8.1 and 8.2.
+
+For a partition \(\lambda\vdash n\), write \(m_{k,\lambda}=\langle\psi^\lambda,\chi^{(n-k,1^k)}\rangle\), where \(\psi^\lambda\) is the induced higher-Lie character of Definition 1.6 (primitive linear characters on the base cyclic groups of the centralizer, trivial on the permutations of equal cycles). Let \(M_\lambda(t)=\sum_{k=0}^{n-1}m_{k,\lambda}t^k\).
+
+* **8.1:** For every partition, \(M_\lambda\) is coefficient-unimodal.
+* **8.2:** For rectangular \(\lambda=(r^s)\) with \(r\) even and \(r\ne6\), its coefficients are log-concave.
+
+The source proves unimodality for one cycle (Prop. 5.2), derives the exact multiplicity product (Thm. 6.3, Cor. 6.9), factorization across distinct lengths (Lemma 1.9), and specifies the two conjectures as open. Its finite checks: all partitions of size at most 15 for 8.1 and rectangles with \(r\le40,s\le5\). Source publication metadata and exact statement inspected 2026-12-15. Targeted searches for later solutions and the exact conjectures did not locate a resolution; this is provisional, not independent priority clearance.
+
+## Strongest current research
+
+[Agent116's symmetric-center transfer theorem](im-results/symmetric-center-agent116.md) proves the following, author-level:
+
+* For any nonnegative integral symmetric unimodal polynomial with half-integral (nonintegral) center, the reduced super-symmetric power operation preserves symmetric unimodality at every order. Thus Conjecture 8.1 holds for every rectangle with \(4\mid r\), all multiplicities \(s\), and for all partitions whose lengths are multiples of four, 1, 2, 3, or odd lengths occurring only once. The proof uses a super Schur Cauchy decomposition and an explicit \(2|2\) alphabet calculation.
+* For any symmetric unimodal input (integer or half-integer center), order two is unimodal, with modes in two adjacent positions. In particular every odd-length rectangle of multiplicity two satisfies 8.1.
+* For symmetric input with integer center \(c\), the order-\(s\) output has no decrease below \(sc\) and no increase above \(sc+s-1\). This follows from Stanley's osp(1|2) character unimodality and a hook-Schur Cauchy expansion. In particular for odd \(r\), only \(s\) consecutive coefficients near \(s(r-1)/2\) remain to decide for rectangular 8.1.
+* Exact five-cycle formula: \(M_{(5^s)}=t^{2s-1}P_s(t)\), with \(P_s=[s,2s-1,2s-2,\ldots,1,1]\) in ascending coefficient order. It is unimodal for every \(s\).
+* Neither the full 8.1 nor the full 8.2 is proved. In particular the general half-center theorem does not preserve log-concavity; its counterexample is given in the note.
+
+Independent review and external novelty assessment pending. No original solution count claimed.
+
+## Next mathematical obligations
+
+Resolve the integer-centered hook-Schur central window (odd \(r\), \(s\ge3\)), the asymmetric single-cycle input for \(r\equiv2\bmod4\), and log-concavity of even-cycle rectangular sequences. Investigate strong convolution criteria for the mixed nonsymmetric cases. Exact coefficient code and CI will be linked in the research note.
