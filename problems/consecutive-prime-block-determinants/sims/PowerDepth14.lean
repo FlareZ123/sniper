@@ -61,3 +61,29 @@ theorem hudson_williams_caseB_coeff (Y Z U W : Int)
     (16 * Y) / 4 + 4 * Z - 2 * ((4 * U + 2) + (4 * W + 2)) =
       8 * ((Y + Z) / 2 - U - W - 1) := by
   omega
+
+
+namespace CofactorMatrixAgent14
+
+/-- The first cofactor determinant gives the positive-odd quotient parameterization. -/
+theorem parameterization
+    (e r U V W t m : Int)
+    (he : e >= 3)
+    (hU : U = 1 + e * r)
+    (hdet : U * V - e * W = t)
+    (hV : V = e * m + t) :
+    W = U * m + t * r := by
+  have hmul : e * W = e * (U * m + t * r) := by
+    calc
+      e * W = U * V - t := by omega
+      _ = U * (e * m + t) - t := by rw [hV]
+      _ = e * (U * m + t * r) := by
+        rw [hU]
+        simp [mul_add, add_mul, mul_assoc, mul_comm, mul_left_comm]
+  have hz : e * (W - (U * m + t * r)) = 0 := by omega
+  have hne : e ≠ 0 := by omega
+  rcases mul_eq_zero.mp hz with h | h
+  · omega
+  · omega
+
+end CofactorMatrixAgent14
