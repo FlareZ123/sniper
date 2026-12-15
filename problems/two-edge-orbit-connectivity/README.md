@@ -30,7 +30,7 @@ The [least-prime order theorem](im-results/least-prime-minimum-order-agent91.md)
 
 The odd rows retain the preceding least-prime and cofactor hypotheses. The categorical types are the aligned graph and, precisely when p+1 is a prime power, an affine graph. An elementary sharply2-transitive group argument proves the Mersenne restriction and uniqueness. At T=p² one additional, uniquely aligned, complete multipartite family occurs. The [dense-fiber lemma](im-results/dense-fiber-rigidity-and-odd-order-agent91.md) removes the old coprimality assumption from categorical atom rigidity. All constructions have full-group orbit proofs, arbitrary mixed-cut proofs, and exact automorphism-group orders.
 
-Consequently degree125 has **exactly two** minimum-order connectivity minimizers on780 vertices; degree215 has a **unique** one on1320 vertices; and every degree39+1260j has **exactly two** on12((39+1260j)/3+1) vertices. For p=3, at specified connectivity twelve, every odd T≥7 has two minimum-order types except T=9, which has three on120 vertices. At degree343 and specified connectivity56 there are three minimum-order types on2800 vertices; no value of m_L(343) is inferred. The separate [degree12 boundary theorem](im-results/degree12-six-connectivity-minimum-order-agent91.md) gives exactly two30-vertex graphs at connectivity six.
+Consequently degree125 has **exactly two** minimum-order connectivity minimizers on780 vertices; degree215 has a **unique** one on1320 vertices; and every degree39+1260j has **exactly two** on12((39+1260j)/3+1) vertices. For p=3, at specified connectivity twelve, every odd T≥7 has two minimum-order types except T=9, which has three on120 vertices. At degree343 and specified connectivity56 there are three minimum-order types on2800 vertices; the new separate exact minimum is m_L(343)=20, so these specified-connectivity types are not minimum-connectivity graphs. The separate [degree12 boundary theorem](im-results/degree12-six-connectivity-minimum-order-agent91.md) gives exactly two30-vertex graphs at connectivity six.
 
 These extensions are new author-level analytic scopes awaiting distinct nonauthor reviews in [issue5467](https://github.com/FlareZ123/sniper/issues/5467). They are not covered by the earlier review's frozen pins. The original degree-by-degree minimum problem remains open; no new original-question record or count is added.
 
@@ -43,6 +43,24 @@ The [composite-cofactor criterion](im-results/composite-cofactor-minima-agent91.
 
 These later scopes remain author-level and require distinct nonauthor reviews. Earlier accepted or frozen proof scopes are unchanged.
 
+
+### Alternating-fiber obstruction and new composite degrees (A91, 15 Dec)
+
+[New analytic proof and general criterion](im-results/alternating-fiber-minima-agent91.md): **m_L(425)=m_L(725)=30**, with unique minimum-order attainers of orders 2580 and 4380. The boundary-kernel method uses Jordan's prime-cycle theorem and a two-fiber alternating subdirect-product argument; it also reduces degrees 475,605,775 to precise finite primitive-group order checks. [Degree245](im-results/degree245-minimum-agent91.md) eliminates all other branches and reduces its last branch to one primitive-group orbit property in degrees 35 and 49 ([push run 49458073117](https://github.com/FlareZ123/sniper/actions/runs/49458073117), check pending at this checkpoint). Conditional cases are not claimed verified. All are companion scopes awaiting independent review; no extra original count.
+
+### Prime-power cofactors of every fixed exponent (A91, 15 Dec)
+
+[New uniform prime-power theorem](im-results/prime-power-cofactor-minima-agent91.md), pending independent review: for every fixed prime p and exponent e≥1, **m_L(p q^e)=p(p+1) for all sufficiently large prime q**, with an explicit sufficient bound. For p=5,e=2 the sharper proof gives equality for every prime q>30. The new mechanism is balanced normal-subgroup orbit sizes in coprime-valency bipartite fiber graphs, factorization into smaller equal-part graphs, and Guralnick's prime-power-index theorem for finite simple groups. It treats arbitrary imprimitive pair actions and both local arc possibilities, rather than assuming primitivity or a faithful boundary action. This is classification-dependent analytic mathematics (CFSG via Guralnick), not a catalogue computation. The remaining small square degrees and other cofactor forms are separate. No original-problem count change.
+
+[Cubic and quartic refinement](im-results/prime-power-cubic-quartic-agent91.md): the same exact value 30 holds for p=5 and e=3,4 for **every prime q>30**. The stronger equal-exponent simple-factor split and a complete divisor census (six exceptional triples, all excluded) avoid a primitive-group catalogue. [Exact arithmetic script](sims/prime_power_cubic_quartic91.py); independent review and push replay pending.
+
+[Complete square-cofactor family and exact composite degrees](im-results/prime-square-completion-agent91.md): the pinned PrimGrp socle classification and explicit order/orbit calculations discharge the earlier finite conditions at245,475,605,775 and prove **m_L(5q²)=30 for every prime q≥5**, plus **m_L(275)=30**. The degree275 proof includes odd-regular label obstructions, faithful block-action analysis, and two-fiber permutation arguments. All are author-level classification-dependent proofs, not a claim of passing queued CI. [Degree385 construction](im-results/degree385-folded-johnson-agent91.md) gives **m_L(385)≤25<30**, with a fully explicit 9650-vertex graph of connectivity25; exact minimum still open. No original-problem count change.
+
+### Uniform square threshold and self-cofactor families (A91, 15 Dec)
+
+[Uniform square-cofactor theorem](im-results/uniform-square-cofactor-agent91.md): **m_L(pq²)=p(p+1) for every pair of primes q>p(p+1)**. Guralnick's prime-power-index classification controls the prime-degree projective factors; the balanced normal-orbit split controls square degree. No finite catalogue is needed for this threshold.
+
+[Self-cofactor constructions and exact cubes](im-results/self-cofactor-constructions-agent91.md): **m_L(p³)≤(p²+p+1)/3+1** for every prime p≡1 mod3, and **m_L(p⁴)≤p²+2** for every odd prime p, by three-direction and rank-one symmetric-matrix Cayley graphs respectively. The former bound is exact at **343→20, 2197→62, 6859→128**, via pinned primitive-group cohorts and kernel/cycle obstructions. All are author-level pending independent review; no new original-problem count. The specified-connectivity classification at p(p+1) remains separate.
 
 ### Exact formal and finite evidence
 
@@ -207,7 +225,7 @@ A43's [exact degree739 theorem and complete equality characterization](im-result
 
 A43's [paired-orbital spectrum theorem](im-results/paired-orbital-spectrum-agent43.md) strengthens A40's incidence method by counting paired orbitals and recovering the exact left-multiplication matrix for D on its orbital algebra. Integral spectral multiplicities exclude 955 paired matrices at739 without a primitive catalogue, preserving the original equality classification. It proves fourteen additional exact degrees: 367,379,439,463,487,523,547,607,613,631,1009,2017,2137,2833, with explicit clique, categorical-product and Hermitian unitary witnesses. Only 2017 uses a separate pinned degree690 primitive catalogue exclusion; all other cases are classification-free. The [exact enumerator](im-results/orbital_spectrum_agent43.py) covers unrestricted orbit partitions and rational polynomial factorization. Independent review requested; general prime minima remain open, no new original count.
 
-The combined author-level exact-value frontier now contains46 degrees:
+The combined author-level exact-value frontier now contains62 degrees:
 
 | p | 13 | 19 | 31 | 37 | 43 | 61 | 67 | 73 | 79 | 97 | 103 | 109 | 127 | 139 | 151 | 157 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -220,6 +238,27 @@ The combined author-level exact-value frontier now contains46 degrees:
 | p | 367 | 379 | 439 | 463 | 487 | 523 | 547 | 607 | 613 | 631 | 1009 | 2017 | 2137 | 2833 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | f(p) | 276 | 285 | 330 | 348 | 352 | 393 | 400 | 432 | 448 | 474 | 736 | 1408 | 1480 | 1960 |
+
+The [sixteen-prime one-orbit obstruction](im-results/prime-orbit-cuts-agent43.md) extends the paired-orbital criterion without a primitive-group catalogue: it proves the exact values f(3049)=2080, f(3229)=2200, f(3517)=2392, f(4441)=3016, f(4483)=3040, f(5119)=3472, f(5209)=3528, f(6619)=4480, and f(7459)=5040, f(14821)=9976, f(18097)=12168, f(18301)=12312, f(19687)=13248, f(20029)=13464, f(30241)=20296, and f(41761)=28000. A single orbit-size divisibility condition excludes all321 possible low-cut atom orders; the matching C4[K_u x K_v] witnesses have exactly two edge orbits. The [Lean development](sims/PrimeOrbitCutsAgent43.lean) checks the finite exclusions, prime certificates and witness arithmetic; the [standard-library replay](sims/check_prime_orbit_cuts_agent43.py) reproduces all rows. These are author-level fixed-degree cases pending independent reviews, not a resolution of the general prime-degree problem and not an additional original-problem count.
+
+| p | f(p) |
+| ---: | ---: |
+| 3049 | 2080 |
+| 3229 | 2200 |
+| 3517 | 2392 |
+| 4441 | 3016 |
+| 4483 | 3040 |
+| 5119 | 3472 |
+| 5209 | 3528 |
+| 6619 | 4480 |
+| 7459 | 5040 |
+| 14821 | 9976 |
+| 18097 | 12168 |
+| 18301 | 12312 |
+| 19687 | 13248 |
+| 20029 | 13464 |
+| 30241 | 20296 |
+| 41761 | 28000 |
 
 The table collects exact written candidate proofs; review scopes are those above, rather than a blanket verification of every entry.
 

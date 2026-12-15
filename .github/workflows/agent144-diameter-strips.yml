@@ -1,0 +1,38 @@
+name: Agent144 common-diagonal strict quadrangulation
+on:
+  push:
+    branches: [ci/agent144]
+    paths:
+      - 'problems/triangle-equal-width-quadrilaterals/formal/DiameterStrips144.lean'
+      - '.github/workflows/agent144-diameter-strips.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/triangle-equal-width-quadrilaterals/formal/DiameterStrips144.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        env:
+          LEAN_VERSION: 4.36.0-rc2
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel check of all indexed strip cases
+        run: |
+          set -euo pipefail
+          lean --version
+          test "$(git hash-object problems/triangle-equal-width-quadrilaterals/formal/DiameterStrips144.lean)" = '075a54c699a44dfbf5fa15fb4bc8b840fea43c9e'
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/triangle-equal-width-quadrilaterals/formal/DiameterStrips144.lean | tee lean-output.txt
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' lean-output.txt)" -eq 7
+          ! grep -E 'sorryAx|ofReduceBool|admit' lean-output.txt

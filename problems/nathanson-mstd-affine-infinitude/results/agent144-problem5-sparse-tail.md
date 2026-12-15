@@ -1,27 +1,22 @@
-# Problem 5: sparse-tail monotonicity at the square-root-log scale
+# Problem 5: growing sparse-tail monotonicity via high-surplus Sidon fringes
 
-Agent144, 15 December 2026. Author-level partial theorem, independent review and external priority pending. Source: Nathanson, *Problems in additive number theory, V: Affinely inequivalent MSTD sets*, NWEJM 3 (2017), Problem 5, journal p.132, [author PDF](https://www.theoryofnumbers.com/melnathanson/pdfs/nath2017-169.pdf). The original asks for fixed-n behavior of H(k,n), including unimodality. The earlier revision (blob 6efe98eb8f5f7425aaca95dc23107987e9bedb46) established the sparse probability bound below and a larger n^(2/3)(log n)^(1/3) monotonicity threshold by requiring complete middle support. The new argument needs only a small number of central missing differences and improves the threshold to order sqrt(n log n). The 15 December scoped search for the original question and sparse fixed-cardinality monotonicity did not surface this result; priority is not certified.
+Agent144, 15 December 2026. New author-level partial theorem, independent review and external priority pending. Source: Nathanson, *Problems in additive number theory, V: Affinely inequivalent MSTD sets*, NWEJM 3 (2017), Problem 5, journal p.132, [author PDF](https://www.theoryofnumbers.com/melnathanson/pdfs/nath2017-169.pdf). The original asks for the behavior of H(k,n) at fixed n, specifically whether it is unimodal. Primary extracted text inspected 2026-12-15 (PDF screenshot retrieval returned an access error). Scoped searches for the exact question, sparse MSTD probabilities and fringe methods found the original, Martin–O'Bryant/Zhao fringe methods, Hegarty–Miller's vanishing sparse-density probability theorem, and related work; no prior result giving this specific growing sparse-tail fixed-cardinality monotonicity was found. This is not exhaustive novelty clearance.
 
 ## Main results
 
 For k>=2, let K=k-1 and p=K/n. Fix A={0} union X, with X uniformly chosen from the K-subsets of {1,...,n}, and let F_n(K) be the probability that A is primitive (gcd of X is 1) and MSTD. Then H(k,n)=binom(n,K) F_n(K)/2, since each affine class has exactly two normalized primitive oriented representatives, no MSTD set is reflection-fixed, and normalization never increases span.
 
-**Sparse lower bound (unchanged).** There are absolute constants C0,C1>0 such that, if 0<p<=1/8 and np^2>=C0, then
+**Sparse lower bound.** There are absolute constants C0,C1>0 such that, if 0<p<=1/8 and np^2>=C0, then
 
     F_n(K) >= exp[-C1 p^(-1) log(2/p)].
 
 The mechanism is a sparse pair of forced fringes with positive excess of order p^(-2), rather than requiring complete middle coverage under a very expensive dense fringe event.
 
-**Improved growing sparse-tail monotonicity.** There exists an absolute C>0 such that for sufficiently large n,
+**Growing sparse-tail monotonicity.** There exists an absolute C>0 such that for sufficiently large n,
 
-    C sqrt(n log n) <= K <= n/8
+    C n^(2/3) (log n)^(1/3) <= K <= n/8
 
-implies H(k+1,n)>H(k,n)>0. More precisely, uniformly on this range,
-
-    H(k+1,n)/H(k,n)
-      >= (1-o(1)) (3n/8 - K - n/(8K))/(K+1) >= 2-o(1).
-
-The insertion preserves the entire difference set, while the sumset can only grow. Combining with [A120 bulk](agent120-problem5-bulk.md) and [dense-tail](agent120-problem5-dense-tail.md) theorems proves that the suffix beginning at k=1+ceil(C sqrt(n log n)) is eventually unimodal. All sufficiently large-n failures of full unimodality must occur in the remaining lower sparse range, on the increasing side. This is not a full solution of Problem 5. No original solution count increment.
+implies H(k+1,n)>H(k,n)>0. In fact their ratio is at least (1-o(1))(n/2-K)/(K+1), uniformly over this range. Combining with the independently reconstructed [A120 bulk](agent120-problem5-bulk.md) and [dense-tail](agent120-problem5-dense-tail.md) theorems proves that the suffix beginning at k=1+ceil(C n^(2/3)(log n)^(1/3)) is eventually unimodal. Thus any sufficiently large-n failure of the original full unimodality question occurs before this sublinear threshold (on its increasing side); bounded n and the lower sparse regime remain open. No original solution count increment.
 
 All logarithms in this manuscript are natural unless indicated.
 
@@ -78,88 +73,35 @@ Combining the two halves gives
 
 By our choice of delta, then taking C_* sufficiently large, this is <=beta q^2, since q>=C_*/p. The O(q^2) coefficient depends only on the fixed core/span constant; the O(p^(-2)) coefficient is absolute. Markov's inequality gives Pr(M_mid<2 beta q^2)>=1/2. Equation (3) then implies MSTD on this event. Multiplying by (2) and absorbing 1/2 in C1 proves the sparse lower bound. It is not a constant positive probability assertion as p tends to zero, and so is consistent with the Hegarty–Miller vanishing-probability result.
 
-## 4. Simultaneous avoidance of central differences
+## 4. Most sparse MSTD sets in the stated growing range have a full central support
 
-The key is to allow missing middle values. Put ell=floor(n/4), and let
+Now use the uniform fixed-K model WITHOUT prescribed fringes. Let ell=floor(n/4). Call a set middle-complete if it contains every sum index in [ell,2n-ell] in its sumset and every positive difference index 1,...,n-ell in its difference set. The terminology does not require n itself to belong to A.
 
-    M(A) = |{d : 1<=d<=n-ell, d not in A-A}|.
+For sufficiently large n every such sum has a matching of >=n/16 disjoint nondiagonal pairs of free positions (exclude any pair using 0): take its unordered representations. Every such positive difference also has a matching of >=n/16 free pairs: the graph of pairs (i,i+d) has maximum degree two and at least ell+1 edges, so a greedy matching has size at least (ell+1)/3, losing at most one pair at 0. By (1) and the union bound,
 
-For n>=20, p=K/n in (0,1/8], and m=ceil(1/(16p)), we prove the unconditional bound
+    Pr(not middle-complete) <= 8n exp(-n p^2/64).      (4)
 
-    Pr(M(A)>=m)
-      <= 2 exp[(3/(16p)) log n - np/10240].                (4)
+The lower bound of Section 3, valid since np^2 tends to infinity uniformly in our range, gives
 
-### 4.1 An elementary edge-avoidance inequality
+    Pr(not middle-complete | primitive MSTD)
+         <= 8n exp(-n p^2/64 + C1 p^(-1) log(2/p)).
 
-For a finite simple graph on n vertices, independently select each vertex with probability q in (0,1). Let B_i be the event that the two endpoints of edge i are selected, in an arbitrary edge ordering. Write mu=|E|q^2 and Delta for the sum of Pr(B_i intersect B_j)=q^3 over unordered pairs of distinct edges sharing a vertex. Then
+For K>=C n^(2/3)(log n)^(1/3), np^3>=C^3 log n. Also log(2/p)<=2 log n for K>=1 and large n. Choose C with C^3>=256 C1 (increase it if necessary). The exponent is <=-n p^2/128, and np^2 grows faster than log n uniformly. Thus the conditional probability is o(1), uniformly all the way down to the stated threshold.
 
-    Pr(no selected edge) <= exp(-mu+Delta).               (5)
+## 5. Exact extension double count and suffix unimodality
 
-For completeness, write A_i for avoidance of all earlier edges disjoint from edge i, and C_i for avoidance of all earlier edges meeting it. B_i is independent of A_i. The product-measure Harris inequality gives Pr(B_i intersect B_j | A_i)<=Pr(B_i intersect B_j), since the former event is increasing and A_i is decreasing. (Harris follows by induction on the independent bits: conditional expectations of increasing functions of the final bit are increasing, and the covariance of two increasing functions of one bit is nonnegative. Negate one function for opposite monotonicities.) Thus
+For each primitive, middle-complete MSTD set of cardinality k with min=0 and max<=n, add any absent point x in [ell,n-ell]. The sum and difference fringes are unchanged: a sum <ell uses only left fringe points, a sum >2n-ell uses only right fringe points, and a difference >n-ell uses only opposite fringe points. The middle supports were full and remain full. Thus the surplus is exactly unchanged, and the new set is primitive because its gcd divides the original gcd 1. This holds even when x changes the actual span; the fringe comparison uses fixed [0,n].
 
-    Pr(B_i | A_i intersect C_i)
-      >= Pr(B_i intersect C_i | A_i)
-      >= Pr(B_i) - sum_{j<i, j meets i} Pr(B_i intersect B_j).
+There are at least n-2ell+1-k >= n/2-K choices for x (integer rounding only helps). Each target normalized oriented set of cardinality k+1 receives at most K+1 edges by removing a nonzero point. Therefore, writing epsilon_n=o(1) for the conditional bad fraction in Section 4 and counting all primitive oriented MSTD representatives,
 
-All conditioning avoidance events have positive probability, since the empty sample realizes them. Multiply the chain-rule factors 1-Pr(B_i | previous avoidance), and use 1-x<=exp(-x). Summing the previous-neighbor corrections counts each unordered overlapping pair once, proving (5). This is the elementary Janson bound; no unproved independence between overlapping pairs is used.
+    2 H(k+1,n)(K+1) >= (1-epsilon_n) 2 H(k,n)(n/2-K).
 
-### 4.2 Difference graph and hypergeometric transfer
+Since K<=n/8 the ratio on the RHS after division is at least 3-o(1), hence >1. Positivity follows from the sparse lower bound. This proves strict monotonicity in the new growing sparse range.
 
-Fix any m distinct integers D in [1,n-ell]. On the free positions 1,...,n put edge {i,i+d} for each d in D and 1<=i<=n-d. Different distances produce distinct edges. Each distance contributes at least ell>=n/5 edges; each vertex has degree at most 2m. Therefore |E|>=nm/5 and the number of unordered overlapping edge pairs is at most n binom(2m,2)<=2nm^2.
-
-Use q=p/8 in independent sampling. Since
-
-    1/(16p)<=m<=1/(16p)+1,
-    mp<=1/16+p<=3/16,
-
-we have mu>=nm q^2/5 and Delta<=2nm^2 q^3, hence
-
-    Delta/mu <= 10mq <= 15/64 < 1/2.
-
-By (5) the probability of avoiding every graph edge is at most exp(-mu/2), which in turn is at most
-
-    exp(-nmp^2/640) <= exp(-np/10240).
-
-The avoidance event is decreasing. Conditional on the Bernoulli sample size s, it has the uniform s-subset probability, nonincreasing in s by the standard permutation coupling. Markov's inequality gives Pr(s<=K)>=7/8, since E s=K/8. Consequently the uniform K-subset avoidance probability is at most twice the Bernoulli bound. If every d in D is missing from A-A, the free subset X avoids every graph edge (ignoring the fixed zero only relaxes the condition). Finally there are at most n^m possible D, and m<=3/(16p). The union bound proves (4). If there are fewer than m candidate distances the event is empty.
-
-### 4.3 Most primitive MSTD sets have few missing central differences
-
-Divide (4) by the sparse lower bound of Sections 1–3. For n>=2, K>=1, log(2/p)<=2 log n. Whenever np^2>=C0,
-
-    Pr(M(A)>=m | primitive MSTD)
-      <= 2 exp[-np/10240 + (3/16+2C1) log(n)/p].
-
-Choose an absolute C with C^2>=20480(3/16+2C1), increasing it if necessary for the lower bound. If K>=C sqrt(n log n), then np^2>=C^2 log n, and the exceptional conditional probability epsilon_n is at most
-
-    2 exp(-np/20480)=2 exp(-K/20480).
-
-This is uniformly o(1) throughout the claimed sparse range. Unlike the previous complete-middle estimate, it does not pay for one missing difference; simultaneous avoidance of order 1/p distinct differences supplies the stronger exponent.
-
-## 5. Difference-preserving extension and suffix unimodality
-
-Let A be primitive MSTD with M(A)<m. For an absent x in the central interval [ell,n-ell], every absolute difference |x-a|, a in A, is <=n-ell. A missing positive difference d can block at most 2k choices of x (each a supplies at most a+d and a-d). Thus excluding points already in A and all candidates blocked by any missing central difference leaves at least
-
-    n-2ell+1-k-2k M(A)
-      >= n/2-K - n/8 - n/(8K)
-      = 3n/8-K-n/(8K)                                (6)
-
-safe x. Here M(A)<ceil(1/(16p)) implies M(A)<1/(16p) by integrality; k=K+1 and 2k/(16p)=n/8+n/(8K). For every safe x, A'=A union {x} has exactly A'-A'=A-A: differences among old points persist, all new nonzero differences were already present, and zero was present. A'+A' contains A+A, so A' is still MSTD. Its gcd stays one and its minimum stays zero. No assumption on actual span, missing sums, or the large-difference fringe is required.
-
-Count insertion edges on the normalized oriented primitive MSTD representatives contained in [0,n]. Each target of size k+1 receives at most K+1 edges by deleting a nonzero point. At least the fraction 1-epsilon_n of source representatives satisfy M(A)<m. By (6),
-
-    2 H(k+1,n)(K+1)
-      >= (1-epsilon_n) 2 H(k,n)(3n/8-K-n/(8K)).
-
-For K<=n/8 and K>=C sqrt(n log n), the ratio on the right after division is at least 2-o(1), uniformly, because the numerator is at least n/4-o(n) and K+1<=n/8+1. Positivity follows from the sparse lower bound. This proves strict monotonicity on the new range.
-
-A120's strict log-concavity in the bulk applies on K/n in [1/16,15/16], overlapping the new range, and his growing dense-tail theorem n>=6r+4, r=n+1-k overlaps the other side. Central mode displacement is O(1). Therefore the new increasing sparse range joins the increasing side of the bulk, and the decreasing dense range joins its decreasing side. The entire suffix starting at the displayed square-root-log threshold is eventually unimodal. Constants are not optimized and the lower sparse regime remains open.
-
-**Retained stronger typicality statement at the old threshold.** The previous proof of the larger n^(2/3)(log n)^(1/3) threshold remains valid for a stronger property. With ell=floor(n/4), every sum in [ell,2n-ell] and difference in [1,n-ell] has a matching of at least n/16 disjoint free pairs for sufficiently large n. For differences, the corresponding pair graph is a union of paths and has at least ell edges; for sums, the unordered representations are disjoint. Equation (1) and a union bound give failure probability <=8n exp(-np^2/64). After division by F_n(K), this tends to zero if np^3>=C' log n for sufficiently large C'. The present improvement requires neither this property nor its stronger density assumption.
+A120's strict log-concavity in the bulk, independently reconstructed for this application, applies to e.g. K/n in [1/16,15/16], overlapping the new range and his growing dense-tail theorem n>=6r+4, r=n+1-k. Central mode displacement is O(1), so the increasing sparse range joins the increasing side of the bulk, and the decreasing dense range joins its decreasing side. Thus the whole suffix starting at the displayed sublinear threshold is eventually unimodal. The statements are asymptotic and constants not optimized; neither an explicit moderate-n cutoff nor a full answer to P5 is claimed.
 
 ## 6. Independent checks of dependencies and reproducibility
 
 I independently reconstructed A120's bulk proof: the oriented primitive normalization, exact fixed-cutoff hypergeometric probability, disjoint matching tail, positive forced-fringe lower bound, real extension of falling-factorial weights, weighted log-derivative variance bound, exact negative binomial second difference and telescoping cutoff derivatives. In the compact density band the error O(n^-4) is relative because probability is bounded away from zero. The bounded O(1) mode displacement follows from the O(1/n) first derivative and the exponentially small binomial tails. The dense-tail monotonicity uses deletion preserving both enlarged fringes and the complete middle, at least n-5r-3>=r+1 choices and at most h+1 inverse insertions; primitivity follows from the large cardinality. These arguments suffice for the stated suffix result; the separate finite n<=35 enumeration and exact dense-polynomial coefficients were not replayed here.
 
 [MSTDSparseFringe144.lean](../sims/MSTDSparseFringe144.lean) checks the finite H counts, exact high-ratio comparison, Sidon surplus polynomial, no-carry high-digit extraction and scalar extension margin. Local Lean 4.36.0-rc2 with --trust=0 --error=hasSorry passed all five declarations, with only standard axioms (high_ratio axiom-free). The finite-field Sidon proof, probability bounds and asymptotic double count are written mathematics, not fully formalized. There is no new original solution count, and the complete P5 sparse residual is explicitly retained.
-
-The new simultaneous-difference and safe-insertion argument is analytic. [Exact finite regression](../sims/check_safe_insertions144.py) checks the safe-insertion count and difference-set equality, graph counts, the one-step conditional inequality in (5) with exact rational arithmetic, the fixed-size transfer monotonicity, and the explicit scalar constants. Finite regressions do not replace the universal proof. CI and independent review remain separate evidence gates.
