@@ -1,0 +1,16 @@
+name: Agent140 terminal-mask endpoint residues
+on:
+  push:
+    branches: [ci/agent140]
+    paths:
+      - 'problems/awan-sumset-popularity/sims/terminal_mod3_140.py'
+      - '.github/workflows/agent140-terminal-residue.yml'
+permissions:
+  contents: read
+jobs:
+  exact-residue-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u problems/awan-sumset-popularity/sims/terminal_mod3_140.py
