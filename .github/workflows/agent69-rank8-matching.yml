@@ -19,7 +19,7 @@ jobs:
       matrix:
         shard: [0,1,2,3,4,5,6,7]
     env:
-      SHARD: ${dollar}{{ matrix.shard }}
+      SHARD: ${{ matrix.shard }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -74,7 +74,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: agent69-order16-matching-${dollar}{{ matrix.shard }}
+          name: agent69-order16-matching-${{ matrix.shard }}
           path: problems/wang-yang-lu-even-blowup-inversion/sims/order16-matching-output/
           if-no-files-found: warn
           retention-days: 7
