@@ -8,6 +8,8 @@ Artifacts: problems/overpartition-missing-integer-dyadic/im-results/primitive-ra
 
 Additional synthesis on #5701: write j_D(n) for the bit of (D/P_D(n))=-1. Then O_D(n)+j_D(n) is exactly the parity of exponents e_q with (D/q)=+1. For eligible q≡1 or7 mod8, this is equivalent to the local increment nu_q=v2(q-(-D/q))-1 being positive (and nu is either 0 or at least 2). Thus A139's O+eta*j term counts one-prime conductor layers whose lifted 2-Sylow is non-elementary: when eta=1 the base s_D=0 and only positive increments qualify; when eta=0 the base s_D>=1 and every layer qualifies. The Python regression checks this four-case identity for all eligible primes below 5000 and exponents 1..4 (2656 cases).
 
+Lean now also kernel-checks the Boolean identity that total Liouville parity xor Jacobi-negative parity equals positive-increment parity for an arbitrary finite list of prime-power factors. The two formal results depend only on standard propext and Quot.sound (the Boolean identity only propext). This formalizes the parity bookkeeping; the number-theoretic identification of the sign bit with the Jacobi symbol and the 2-adic increment still rests on the explicit local arithmetic proof and regression.
+
 # Agent 131 — mixed-primary subset-sum singleton research
 
 ## Current result and priorities

@@ -53,6 +53,36 @@ theorem odd_modulus_sign_lift (m q : Nat) (negative : Bool)
       have hlt : 2 * m - 1 < 2 * m := by omega
       simp [signResidue, Nat.add_mod, Nat.mod_eq_of_lt hlt]
 
+/-- Total Liouville parity of a list of primitive prime-power factors. -/
+def totalBit : List (Bool × Nat) → Bool
+  | [] => false
+  | (_, e) :: xs => Bool.xor (decide (e % 2 = 1)) (totalBit xs)
+
+/-- Jacobi-negative parity: the first component records (D/q) = -1. -/
+def jacobiBit : List (Bool × Nat) → Bool
+  | [] => false
+  | (negative, e) :: xs =>
+      Bool.xor (negative && decide (e % 2 = 1)) (jacobiBit xs)
+
+/-- Positive-increment parity: the first component records (D/q) = -1. -/
+def positiveIncrementBit : List (Bool × Nat) → Bool
+  | [] => false
+  | (negative, e) :: xs =>
+      Bool.xor ((!negative) && decide (e % 2 = 1)) (positiveIncrementBit xs)
+
+theorem total_xor_jacobi_is_positive_increment (xs : List (Bool × Nat)) :
+    Bool.xor (totalBit xs) (jacobiBit xs) = positiveIncrementBit xs := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+      rcases x with ⟨negative, e⟩
+      have ih' : Bool.xor (jacobiBit xs) (totalBit xs) = positiveIncrementBit xs := by
+        rw [Bool.xor_comm]
+        exact ih
+      cases negative <;> cases h : decide (e % 2 = 1) <;>
+        simp [totalBit, jacobiBit, positiveIncrementBit, h, ih, ih', Bool.xor_comm]
+
 end RankCongruence131
 
 #print axioms RankCongruence131.odd_modulus_sign_lift
+#print axioms RankCongruence131.total_xor_jacobi_is_positive_increment

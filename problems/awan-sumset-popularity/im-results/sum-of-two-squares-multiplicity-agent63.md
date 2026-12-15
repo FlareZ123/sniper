@@ -73,6 +73,7 @@ The refined bound is therefore
 \[
  \boxed{R_h(D)\le\left\lfloor\frac{P_5(12D+1)+1}{2}\right\rfloor.}
 \]
+In particular, a level with at least three representations must have \(P_5(m)\ge5\); if \(m\) is not a square, then \(P_5(m)\) is even and at least 6. This gives a cheap factorization-based filter for any search for a triple level.
 When \(5\mid m\), the quotient \(P(m)/3\) is integral because the 5-factor in \(P(m)\) is exactly \(v_5(m)+1=3\).
 
 A small exact example is \(D=1127,h=10\), with the unique admissible pair \((a,b)=(5,10)\). Here \(m=13525=5^2\cdot541\), \(541=21^2+10^2\) is prime, \(P(m)=6\), and \(P_5(m)=2\). The unrestricted sum-of-two-squares equation has three positive unordered representations, whereas the refined bound is one and the original region has exactly one pair. Also \(D\equiv2\pmod{125}\). The Lean and C++ artifacts check the arithmetic forcing and this finite witness; the Gaussian allocation count remains the classical factorization argument.
@@ -104,6 +105,28 @@ The existing Pell family in [Agent 125's near-diagonal analysis](near-diagonal-p
 The exact C++ census `sims/awan_squares63.cpp` checks every pair in the stated region at \(h=2275\) and \(h=10000\), verifies the sum-of-squares identity for every enumerated pair, and finds respectively 38 and 81 repeated levels, with maximum multiplicity exactly two in both finite windows. Relative to the exact split \(V\le H(D)/8\) versus \(V>H(D)/8\), the repeated levels split as `(below, mixed, above) = (0,15,23)` at \(h=2275\) and `(6,40,35)` at \(h=10000\). It also checks the two displayed witnesses, the prime factorization above, and the unique h=10 five-adic example. These are exhaustive finite computations only; they do not prove a global multiplicity bound.
 
 The Lean file `sims/AwanSquareReduction63.lean` kernel-checks the polynomial identity, the difference/monotonicity and injectivity facts, and the exact sum-of-squares reduction. It also kernel-checks the p=5 divisibility forcing and the exact modulo-125 consequence; it does not formalize the classical Gaussian factorization formula or the analytic divisor estimate.
+
+## Mod-5 restriction on pairwise Gaussian rotations
+
+There is a further necessary condition on the rational rotation between any two original representations. Let
+\[
+z=A(a)+iA(b),\qquad z'=A(c)+iA(d),\qquad |z|^2=|z'|^2=M.
+\]
+Because \(A(n)\equiv n^2\pmod5\), each coordinate is in \(\{0,\pm1\}\pmod5\). If \(5\nmid M\), then \(M\equiv1\) or \(2\pmod5\). For \(M\equiv1\), the possible Gaussian residues are \(\{\pm1,\pm i\}\); for \(M\equiv2\), they are the coset \((1+i)\{\pm1,\pm i\}\). In either case \(z,z'\) are units modulo 5 and
+\[
+\rho=z'/z\pmod5\in\{\pm1,\pm i\}.
+\]
+Parameterize the rational unit rotation by coprime integers \(p,q\):
+\[
+\rho=\frac{p+qi}{p-qi}
+\]
+(up to replacing \(q\) by \(-q\)). The denominator is a unit modulo 5: if \(5\mid p^2+q^2\), the two distinct Gaussian primes above 5 divide the numerator and denominator on opposite sides (coprimality of \(p,q\) prevents cancellation), contradicting that \(\rho\) is a unit modulo 5. Since the four possible residues correspond respectively to \(q=0\), \(p=0\), \(p=q\), or \(p=-q\) modulo 5, every collision with \(5\nmid M\) satisfies
+\[
+\boxed{5\mid p\,q\,(p-q)\,(p+q).}
+\]
+If \(5\mid M\), the preceding p=5 argument gives \(z=5w,z'=5w'\), with both coordinates of \(w,w'\) congruent to 1 modulo 5. Hence \(w'/w\equiv1\pmod5\), and the rotation parameter instead satisfies \(q\equiv0\pmod5\).
+
+The two explicit double levels obey this restriction: the near-diagonal Pell witness has primitive parameters \((p,q)=(25,2)\), while the wide witness has \((523,\pm58)\); respectively \(5\mid p\) and \(5\mid p\mp q\). This gives a cheap exact sieve on candidate rotations. It does not yet bound the number of valid rotations, and so does not prove a uniform multiplicity bound.
 
 ## What remains open
 

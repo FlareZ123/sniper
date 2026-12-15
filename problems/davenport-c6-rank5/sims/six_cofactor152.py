@@ -119,14 +119,28 @@ def partition_witness(z, a):
 
 
 def main():
+    # The four-form coefficient is invariant under GL(2,3): its multiplier
+    # is det(g)^2=1. Check this directly for every four-tuple and every GL map.
+    for M in GL:
+        det = (M[0][0]*M[1][1] - M[0][1]*M[1][0]) % 3
+        assert det in (1, 2) and det * det % 3 == 1
+        for q4 in product(Q, repeat=4):
+            image = tuple(((M[0][0]*x + M[0][1]*y) % 3,
+                           (M[1][0]*x + M[1][1]*y) % 3) for x, y in q4)
+            assert phi4(image) == phi4(q4)
+
     grouped = defaultdict(list)
     multiset_count = ordered_count = 0
     for z in combinations_with_replacement(Q, 6):
         if tuple(sum(v[k] for v in z) % 3 for k in range(2)) != (0, 0) or not rank_two(z):
             continue
-        sols = solve_mod3(cofactor_matrix(z), [2] * 6)
+        M = cofactor_matrix(z)
+        sols = solve_mod3(M, [2] * 6)
         if not sols:
             continue
+        assert all(sum(z[i][k] for i in range(6)) % 3 == 0 for k in range(2))
+        for k in range(2):
+            assert all(sum(M[i][j] * z[j][k] for j in range(6)) % 3 == 0 for i in range(6))
         grouped[canonical_gl(z)].append(z)
         multiset_count += 1
         ordered_count += factorial(6) // prod(factorial(z.count(v)) for v in set(z))

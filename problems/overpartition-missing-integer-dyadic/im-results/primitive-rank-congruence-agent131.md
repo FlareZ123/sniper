@@ -76,7 +76,7 @@ This makes the semiprime term in A139 more transparent. There \(\eta_D=K_D\bmod2
 
 ## Verification and scope
 
-- RankCongruence131.lean proves the odd-modulus lift from \(q\equiv\pm1\pmod n\) to the correct odd representative modulo \(2n\). Strict Lean 4.36.0-rc2 with --trust=0 -DwarningAsError=true passes; the theorem reports only propext and Quot.sound.
+- RankCongruence131.lean proves both the odd-modulus lift and the Boolean parity identity (3), showing that total Liouville parity xor Jacobi-negative parity is exactly positive-increment parity. It proves the odd-modulus lift from \(q\equiv\pm1\pmod n\) to the correct odd representative modulo \(2n\). Strict Lean 4.36.0-rc2 with --trust=0 -DwarningAsError=true passes; the theorem reports only propext and Quot.sound.
 - rank_congruence131.py independently reconstructs both primitive factors, factors them exactly, checks every proper divisor rank, and verifies all prime and product congruences. Output: RANK_CONGRUENCE_131_PASS examples=2 prime_rank_checks=3.
 - The finite checks validate the displayed examples, not an asymptotic claim. The analytic input \(r_q\mid q-(-D/q)\) is the standard finite-field order argument and is stated explicitly above; it is not formalized by the scalar Lean lemma.
 
