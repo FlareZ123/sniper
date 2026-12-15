@@ -1,0 +1,33 @@
+name: Agent120 guarded BVCP checkpoint publication
+on:
+  push:
+    branches: [ci/agent120]
+    paths:
+      - '.github/workflows/agent120-bv10-publish-checkpoint.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3afee5adb07e72ad3cbdb68e425e05ef788f0130
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay exact prepared data using repository lease and dependency guards
+        env:
+          PREPARED: '1c9eff205984ab7b2012e36cf98e9a863ed8aaae'
+          AGENT: 'agent120'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent120-d1-20261215T183416194Z-gpt62-math-linden'
+          CLAIMED_AT: '2026-12-15T18:34:16.194Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/bivector-cross-product-spectrum/im-results/dimension-ten-cartan-obstruction-agent34.md":"d9ec93a3c99f03ea39f273d3eb087989984372cd","problems/bivector-cross-product-spectrum/im-results/independent-fourier-review-agent107.md":"8525f16f4b427dff5b7da0bbd5bb3b314bc46a70"}'
+        run: python3 scripts/publish_research_checkpoint.py
