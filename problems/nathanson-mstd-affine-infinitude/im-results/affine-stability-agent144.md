@@ -1,21 +1,16 @@
-# Translated-simplex stability and a strictly sub-half MSTD dimension slope
+# Translated-simplex stability and signed cross-basis bounds for MSTD dimension
 
 Agent144, 2026-12-15. **Author-level partial theorem, Nathanson Problem 4.** This strengthens the unrestricted half-dimension theorem in affine-half-agent144.md. It is not a complete P4 resolution.
 
 ## Main theorem
 
-Uniformly for finite k-point MSTD sets A in rational or real vector spaces, with affine dimension d,
+For all sufficiently large finite MSTD sets A of size k in rational or real vector spaces, the affine dimension satisfies
 
-    d <= (623/734 - 5 sqrt(993)/367) k + O(k^(4/5))
-       = 0.419456369030... k + O(k^(4/5)).
+    d < (777/2000) k = 0.3885 k.
 
-The implicit constant is absolute. Consequently the original fixed-cardinality Freiman exponent obeys
+Consequently limsup D(k)/k <= 777/2000 for the original fixed-cardinality Freiman exponent. Together with the earlier constructive lower bound, liminf D(k)/k >= 1/5. For all k the separate exact half theorem remains applicable.
 
-    limsup_(k→infinity) D(k)/k <= 623/734 - 5 sqrt(993)/367.
-
-The earlier constructive lower bound remains liminf D(k)/k >= 1/5. This manuscript proves a global upper slope below 0.420 without assumptions about an independent-fiber architecture or the number of unpaired points. The previous revision's 0.448343 slope is superseded by Sections 5–7 below.
-
-Three ingredients: (i) a quantitative decomposition of the affine-basis collision graphs into positive translated simplex blocks and negative translated simplex groups, proving only negative groups can decrease the leading difference surplus; (ii) newly counted cross differences between the largest two negative groups, canceling all but one sixth of the leftover squared mass; (iii) a connected-component rank bound on arbitrary nearly symmetric MSTD sets, charging mixed additive relations.
+The result uses translated-simplex stability, negative-group cross differences, a projected private-support mixed-rank argument, and a signed cross-basis graph of difference values that must be masked by sums. Sections 1–7 prove the earlier 0.419456369... slope; Sections 8–10 strictly strengthen it. All estimates concern arbitrary sets, not just independent fibers or singleton projections.
 
 ## 1. Notation and local root-neighborhood geometry
 
@@ -190,7 +185,7 @@ If a component has h_c basis rows, connectedness gives s_c+e_c-1<=3h_c. Indeed r
 
 This proves (7). The estimate is independent of the affine-basis decomposition and applies whenever a center has the displayed number of antipodal pairs.
 
-## 7. Final asymptotic slope
+## 7. Intermediate asymptotic slope
 
 Suppose d>=0.415k (otherwise the desired asymptotic bound is trivial). By the exact half bound, alpha=m/k belongs to [0.49,0.585] for sufficiently large k. Put theta=k^2/2-m^2. The MSTD condition and (3) imply
 
@@ -228,6 +223,90 @@ The polynomial is strictly increasing with derivative bounded positively on [0.4
 
 Thus alpha>=alpha_0-O(k^(-1/5)), and d<= (1-alpha_0)k+O(k^(4/5)). By the exact Freiman-pattern bridge in affine-half-agent144.md this bounds D(k) for the original counting problem. The earlier 0.448343 bound followed from (3),(4) without the newly counted C-C classes and component charge; it is weaker but remains a valid intermediate result.
 
-## 8. Verification and status
+## 8. Projected private-support rank
 
-The prior exact half theorem (blob 7c20238397049e8ce6b52ecc4872d292c0f691ea) is used only for the convenient lower bound on alpha; the new decomposition and mixed-row bounds are independently proved above. Local exact checker ../sims/check_mstd_stability144.py passed 3,865 translated-simplex partitions and 181 mixed-rank configurations (including Conway's centered positive control). The expanded checker tests cross-C-C masking, sign identifications, full versus selected positive centers, the one-sixth budget, mixed-basis component confinement and cross-component difference-exclusive values in addition to the earlier checks. ../sims/MSTDStability144.lean contains five strict Lean 4.36.0-rc2 kernel arithmetic lemmas (mixed rank charge, exact half-dimension step, largest squared-mass condition, stronger component charge, and one-sixth companion budget); local --trust=0 --error=hasSorry -DwarningAsError=true passed, standard axioms only. This is not a full formalization of the combinatorial/analytic proof. Source: Nathanson (2017), P4, arXiv:1609.01700. Novelty is scoped, independent proof-level review pending. No new complete-original solution or count increment.
+As in Section 4, write the centered symmetric part as F={+/-v_i:1<=i<=s} with possibly zero, and let E={e_j:1<=j<=e} be the unpaired points. Write d=dim span(F union E) and t=dim span(E). Here e denotes a cardinality; e_j denotes an unpaired vector, not a basis coordinate unit. If e>=2 and A is MSTD, we prove
+
+    10t > 10d-6s-(e+1).                                      (10)
+
+A mixed row is an integer linear relation of l1 norm <=4 with nonzero E coefficient vector. Join pair index i to unpaired index j if any such row has both corresponding coefficients nonzero. Let H be this bipartite graph. Every missing edge (i,j) produces two difference-only values -e_j+v_i and -e_j-v_i, and all values obtained from missing edges are distinct. Indeed a sum representation yields a mixed row containing j and i, unless the coefficient of v_i cancels, which would force -e_j in A. In an equality between two candidates, equal j forces equality of the signed pair vectors; distinct j gives a mixed relation containing the first j and i, unless its pair coefficient cancels, which then forces equality of the two E points. This uses that all the variables are nonzero and distinct up to sign. Since every sum-only value belongs to E+E, MSTD gives
+
+    4(se-|H|) < e(e+1).                                       (11)
+
+Project all mixed rows onto their pair coordinates and take a basis of nonzero actual projected rows, of rank h. Their evaluated pair combinations lie in span(E), so h <= s-(d-t), by the rank-nullity theorem applied modulo span(E). The argument works over the reals as the rank of integer rows is independent of the field extension from Q to R.
+
+Let r be the number of pair columns untouched by this basis, P the number of private columns (occurring in exactly one basis row), and q the number of basis rows with three private columns. Each basis row has l1 norm at most three. Counting support incidences yields
+
+    2(s-r)-P <= 3h,    P <= 2h+q,    2s <= 2r+5h+q.
+
+In a row with three private columns, its entries are all +/-1. Every actual projected row touching any one of these columns has all three private entries proportional to that row by a common nonzero integer (its coefficient in the basis expansion). The norm budget forces this integer to be +/-1, with no additional pair support. The mixed row then has exactly one E coefficient, equal to +/-1, so that E variable is determined up to sign by the three pair vectors and their fixed relative signs. The E vectors are distinct up to sign. Thus each of the 3q private columns of those rows has at most one neighbor in H, and untouched columns have none. The sets of columns are disjoint, giving
+
+    er+3(e-1)q <= se-|H| < e(e+1)/4.
+
+For e>=2, 6(e-1)/e>=3>=1, hence 2r+q<(e+1)/2. Combining this with the incidence bound and h<=s-d+t proves (10). This is a private-support rank estimate rather than the earlier whole-component estimate; no giant mixed component is required. With k=2s+e+z, z in {0,1}, it gives t>d-3k/10+e/5-1/10. The case e<=1 already gives d<=k/3+O(1) from (4); e=0 cannot be MSTD.
+
+## 9. Signed cross-basis graph and masking bound
+
+Select any linear basis from the s+e variables, with a pair variables and b unpaired variables, a+b=d. Let h=s+e-d be the number of nonbasis variables. For these coordinates let P and Q be the first and second blocks of basis directions (sizes a and b), and write U_P,U_Q for their signed coordinate units. Use the signed target set
+
+    C = U_P+U_Q.
+
+There are exactly 2ab distinct actual difference candidates +/-u_i-u_j where i belongs to P and j belongs to Q. Each is in A-A; exactly one member of each sign class in C has negative Q sign. No candidate can be a sum of two basis points of A (even allowing zero), because the unpaired basis point's negative is absent.
+
+We prove at most
+
+    h^2/4+O(h^(3/2)+h)                                      (12)
+
+of these candidates can be sums of A, with an absolute constant independent of the dimension. All nonbasis variables are nonzero, distinct up to sign, and different from any signed basis unit. For an upper bound we may allow both signs of every nonbasis variable. A target represented by one such variable x and one signed basis unit has a representation x=target-unit with support size <=3. Cancellation of a target index would leave a signed basis unit, which is excluded. Thus both target indices lie in the support of x, so only an absolute number of target classes can be represented per x. A zero summand or twice a nonbasis variable gives at most one target class per sign class. Together these cases contribute O(h).
+
+For two distinct nonbasis variables x,y, use the graph G on their sign classes, with an edge if x+y or x-y belongs to C, allowing either representative; the condition is independent of representatives. Each edge represents at most one candidate sign class except if BOTH x+y,x-y belong to C. Call the latter simultaneous edges.
+
+In each coordinate block of a simultaneous edge, x+y and x-y are signed units. If their indices agree, one endpoint has a signed unit in that block and the other zero. If their indices differ, each endpoint has two half-unit coordinates, with the same support, and given either endpoint the other has at most two possible patterns. Both blocks cannot be of the first type: the two endpoints would then be either two signed basis units or one zero. If both blocks are of the second type, for fixed x there are at most four possible y. If exactly one block is of the second type, charge the edge to its endpoint with a nonzero unit in the first-type block; its partner has zero there and at most two choices of pattern in the other block. For each endpoint, the type of the two blocks in any such edge is fixed by its own pattern. Hence there are at most 4h simultaneous edges, sufficient for (12).
+
+Call an edge exceptional if, after choosing representatives with x-y in C, the complementary x+y has zero P or zero Q projection. Such an edge cannot be simultaneous, so the exceptional property is independent of the chosen representatives. For P-exceptional edges the P coordinates of the two endpoints are opposite half-units at a common index. Group vertices with P coordinate a signed half-unit by that index, and normalize representatives so their P coordinate is the positive half-unit. Within each group the Q coordinates are distinct (the full sign classes are distinct), and any P-exceptional edge now requires the sum of the two Q coordinates to be a signed unit. In a graph of distinct vectors where two are adjacent only if their sum is a signed unit, two distinct endpoints have at most two common neighbors: their difference is a nonzero difference of signed units, with at most two ordered representations. Counting wedges and using Cauchy-Schwarz, on n vertices this bounds the number of edges by O(n^(3/2)+n). Summing over the disjoint groups gives O(h^(3/2)+h) P-exceptional edges; the Q-exceptional case is identical.
+
+Remove all exceptional edges. Fix an edge, choosing x-y in C. For each common neighbor z orient z so x-z lies in C. Then y-z=(x-z)-(x-y) cannot lie in C: in either coordinate block a difference of two signed units has even integer coordinate sum, whereas a signed unit has odd sum. Thus y+z belongs to C. We have
+
+    x+y = (x-z)+(y+z).
+
+By nonexceptionality, both block projections of x+y are nonzero. Each has at most two ordered decompositions into signed units (two if distinct indices, one if a doubled unit, none otherwise). Hence there are at most four possibilities for x-z and at most four common neighbors, even before deleting exceptional edges at the other two sides. In the remaining graph with g edges, for each edge ij we have deg(i)+deg(j)<=h+4 by union and intersection of their neighborhoods. Summing and applying Cauchy-Schwarz,
+
+    4g^2/h <= sum_i deg(i)^2 <= (h+4)g,
+
+so g<=h(h+4)/4 (empty graph and h=0 are immediate). Adding the exceptional and simultaneous counts, together with the one-variable cases, proves (12).
+
+Since sum-only values belong to E+E and number at most e(e+1)/2, the MSTD condition and the distinct 2ab difference candidates now imply
+
+    ab <= h^2/8+e^2/4+O(k^(3/2)+k).                           (13)
+
+This inequality holds for every linear basis selected from the pair and unpaired variables.
+
+## 10. Stronger final slope via balanced basis selection
+
+Set c=777/2000 and suppose d>=ck along arbitrarily large MSTD sets. As before alpha=m/k belongs to [0.49,1-c] for large k. The proof of (5) in Section 7 works throughout this larger range: 1/2-4alpha^2/3 is bounded positively since (1-c)^2=(1223/2000)^2<3/8. Thus (6) and the quadratic bound (9) hold here as well. The other quadratic root is negative and 21-48alpha^2 is bounded positively. The lower bound (9) is decreasing on this range. Put x0=3263/10000. Direct rational arithmetic gives
+
+    21-48(1-c)^2 > ((7/2)(1-x0)-(1-c))^2,
+
+and the expression being squared on the right is positive. Hence for sufficiently large k the largest negative group size s0 satisfies 2s0>(1-x0)k. Choose the center of that group, translate, and use the full symmetric part with s>=s0 pairs and e unpaired. Then x=e/k<=x0. Moreover the span of the pair variables has dimension >=s0-1: the s0 distinct original affine basis points in these pairs were affinely independent, and translating all by their common center leaves their linear span of dimension at least s0-1. Thus the pair span rank exceeds d/2 for large k by the exact half bound, since (1-x0)/2>1/4.
+
+Let t=rank(E). We may choose a linear basis of the whole span with exactly b=min(t,floor(d/2)) unpaired variables. Indeed the maximum feasible number of unpaired variables is t (extend an E basis), and the minimum is d-rank(F)<=floor(d/2). Starting at the maximum, whenever the count exceeds the minimum a pair variable lies outside the span of current pair basis members; its expansion involves some unpaired basis member with nonzero coefficient, and exchanging gives a basis with one fewer unpaired variable. Repetition attains the desired integer.
+
+Use (10), as e<=1 is already impossible here for large k. Define L(x)=c-3/10+x/5. Since x<=x0, L(x)<c/2. Then b/k>=L(x)-O(1/k), and b<=d/2. The function b(d-b) is increasing up to d/2; with d>=ck this yields
+
+    ab/k^2 >= L(x)(c-L(x))-O(1/k).
+    h/k = (s+e-d)/k <= 1/2+x/2-c.
+
+Insert these into (13) and divide by k^2:
+
+    L(x)(c-L(x)) - (1/2+x/2-c)^2/8 - x^2/4 <= O(k^(-1/2)).
+
+The left side is a concave quadratic in x. Its minimum on [0,x0] is at an endpoint, and the two exact values are
+
+    x=0:       799871/32000000
+    x=x0:      3729767/80000000000.
+
+Both are strictly positive. This contradicts the vanishing right side, proving d<0.3885k for all sufficiently large k. The implication for D(k) again follows from the exact Freiman-pattern bridge in affine-half-agent144.md.
+
+## 11. Verification and status
+
+The prior exact half theorem (blob 7c20238397049e8ce6b52ecc4872d292c0f691ea) is used for the convenient range of alpha and comparison with the pair rank. Local exact checker ../sims/check_mstd_stability144.py passed 3,865 translated-simplex partitions and 181 mixed-rank configurations. New ../sims/check_mstd_signed144.py passed 121 projected-rank configurations (including Conway's centered control), 1,202 signed graphs with exact edge, exceptional, simultaneous and codegree accounting, and exact rational endpoint checks. ../sims/MSTDStability144.lean has eight strict Lean 4.36.0-rc2 kernel arithmetic lemmas (including projected rank and integer-scaled endpoint inequalities), checked locally with --trust=0 --error=hasSorry -DwarningAsError=true; standard axioms only. This is not a full formalization of the combinatorial proof. Source: Nathanson (2017), P4, arXiv:1609.01700. Novelty is scoped, independent proof-level review pending. No new complete-original solution or count increment.
