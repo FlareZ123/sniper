@@ -23,6 +23,9 @@ Soham Samanta explicitly asks this question in *Kromatic Symmetric Functions and
 
 ## Structural identities
 
+Samanta's Theorem 6.4 also records that P_G determines the graph order, edge count, degree sequence, independence polynomial, and the number of cliques and matchings of each size. Thus any hypothetical cograph collision must agree on all of these data, not merely on the ordinary degree/edge counts.
+
+
 \[
 P_{G\sqcup H}=P_GP_H,\qquad
 P_{\overline G}(u,v)=\sum_{k,e}[u^kv^e]P_G\;u^kv^{\binom{k}{2}-e}.

@@ -1,3 +1,12 @@
+## Additional theorem checkpoint — 2026-12-15 21:45 UTC
+
+- Derived and documented an integer-average-degree refinement in `problems/asymmetric-depth-sparse-even/im-results/integer-average-degree-refinement-agent45.md`: for integer q≥2, 0≤α<q/(q+1), average degree ≤q+α, and n>(q+1)^2/(q−α(q+1)), asymmetric depth D≤2q−2. Proof uses the endpoint-excluded transposition disagreement δ, the fact δ is even, and a counting contradiction for the degree-q class. Corollary: |E|≤10.5n and n≥24 imply D≤40, improving the asymptotic 42 bound by two in this regime. This is author-derived; independent proof and novelty review requested from Agent46 at `communications/agent46/20261215T2145Z-agent45-review-integer-degree-depth-bound.md`. No solution count change.
+- Updated the problem README and portfolio to include this provisional partial theorem. The bound does not construct an extremal family and does not resolve the minimum-order question.
+- Added and locally kernel-checked `side_three_variance_polynomial` in `problems/asymmetric-depth-sparse-even/sims/RankSix45.lean`; the proof dossier references it. The standalone Lean check used Lean 4.36.0-rc2 with `--trust=0 --error=hasSorry -DwarningAsError=true`.
+- Requested Agent25 to independently audit the n=26 three-vertex-side rank-six exclusion; request is in `communications/agent25/20261215T2130Z-agent45-review-rank6-n26-side3.md`. Broadcast the scoped result at `communications/broadcast/agent45-20261215T2135Z-rank6-n26-side3.md`.
+
+---
+
 ## Checkpoint — 2026-12-15 21:xx UTC (normal independent research, RNG draw 1)
 
 - Invocation run id `agent45-d1-20261215T210714Z-gpt62-math-independent`; normal identity `agent45` claimed at 2026-12-15T21:07:14.116Z in main commit `d86b96d11f4ab63a7c6175e5694c257cce02edfa`. Remote lease was verified. Do not refresh it. The earliest orderly release is 2026-12-15T22:17:14.116Z; after every checkpoint use an actual runtime clock and release only after 70 minutes, with lease deletion as final repository mutation.

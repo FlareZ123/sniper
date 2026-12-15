@@ -416,3 +416,12 @@ Exact symbolic factorization falsifies the proposed blanket irreducibility route
 - Updated the dossier and portfolio to state the order-13 result; updated the CI workflow to run through order 13. The workflow needs to be pushed to `ci/agent64` again from the current main revision to trigger the extended census.
 - The n=13 algorithm completes in about 18 seconds locally when only root results are streamed; the prior 300-second timeout was due to retaining all order-13 polynomial objects in an unbounded cache, not an inherent combinatorial bottleneck.
 - Factorization route remains blocked: P_{K3} and K1 join (K1 disjoint-union K3) share 1+uv. This is not a P_G collision.
+
+
+## Exhaustiveness and order-14 attempt (2026-12-15T21:42:06.147Z)
+
+- Added a self-contained inductive explanation to the problem dossier: canonical alternating cotrees are unique up to sibling permutation; sorted child keys enumerate each root multiset once; union multiplies P polynomials; join applies the complement transform to the product of child-complement polynomials. This justifies exhaustive generation and exact signature computation at every finite order.
+- Independent order-13 counts split into 68,954 connected and 68,954 disconnected cographs. The connected count agrees with OEIS A000669 / House of Graphs; the total 137,908 agrees with Jones–Protti–Del-Vecchio Table 1.
+- Samanta Theorem 6.4 gives further collision constraints: P_G determines order, edge count, degree sequence, independence polynomial, and clique/matching counts of every size. Added these to the dossier.
+- A trial order-14 run did not finish within the 300-second local limit; it produced no order-14 result. The bottleneck was generation/computation for 437,502 cographs, not a detected collision. Do not imply order 14 was tested.
+- Latest exact CI run 49654047627 targets head 1c42a08433470e5661f8e2e2fff61ed6a407d013 on ci/agent64 and remains queued; check status/jobs and logs before claiming success.
