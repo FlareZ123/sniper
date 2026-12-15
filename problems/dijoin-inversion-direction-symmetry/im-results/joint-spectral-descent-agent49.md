@@ -129,3 +129,60 @@ and D_2plus=D-D_0-D_1. This follows by applying (1-1)^H and its derivative to ea
 [marked_gain49.py](../sims/agent49/marked_gain49.py) implements (6), the three-way exact inversion and the A6 records with their new gain cap. [run_marked_spectral49.py](../sims/agent49/run_marked_spectral49.py) uses a separate joint-witness cache namespace for each cap 0,1,2, so smaller-cap values cannot erroneously be reused in larger-cap bins. It preserves the A6 active-radical and final rank-capacity allocation. The optional double-cycle refinement is used only for the already significant exact-metadata bins; skipped bins retain the weaker but valid mark-aware cap l-c. It does NOT use the orientation-pair tightening yet. [test_marked_gain49.py](../sims/agent49/test_marked_gain49.py) independently constructs M_x literally, checks adjusted cycle nullities in F4 and F8 including local truncated-ring powers, and checks (6) against literal marked matchings through N=6.
 
 Initial push test commit [de5b397](https://github.com/FlareZ123/sniper/commit/de5b3971586e6a1cd52c23650fcf57f8e5917519) on ci/agent49 pins the same dependency revision as above, and targets order-45 sharp ranks 74..81 plus order-44 strict ranks 70..77. These are bottleneck probes, NOT all-rank certificates. The earlier uniform-cap-3 all-rank order-45 run remains valid; the stronger new proof does not invalidate it. Independent review of both analytic theorems remains invited. No smaller-order or original-count result is asserted until a complete integer sum B<D is obtained.
+
+## 6. Simultaneous border elimination at ALL nonbinary primes
+
+The exact gain theorem controls more than the quadratic root. The following extension lemma turns its uniform nonbinary bound into a full symplectic primary-spectrum bound. The only imported linear-algebra theorem is the standard Kronecker canonical form of a matrix pencil over a field, in its rational version (constant invertible row and column transformations over the base field; regular finite elementary-divisor blocks and infinite blocks, plus left/right singular blocks). The proof below explicitly states the parts of this form used. No assumption of diagonalizability is made.
+
+**Simultaneous border theorem.** Let h be any square binary matrix, Omega=h+h^T, and P(t)=h+t Omega. For a prescribed binary polar column v, there exist binary u and epsilon such that
+
+    h' = [[h,u],[u^T+v^T,epsilon]],  Omega'=h'+h'^T.
+
+For every lambda in the algebraic closure of F2 write k_lambda=nullity P(lambda), and k'_lambda similarly for h'. Then simultaneously:
+
+1. For lambda not 0,1 with k_lambda>0, k'_lambda=k_lambda-1.
+2. For every other nonbinary lambda with k_lambda=0, k'_lambda<=1.
+3. At the two quadratic roots xi,xi+1 of t^2+t+1, k'_xi=max(0,k_xi-1), i.e. no new quadratic eigenspace is introduced.
+4. Writing a=nullity h, max(0,a-1)<=nullity h'<=max(1,a).
+
+**Proof.** The new pencil has column w(t)=u+t v and row w(1+t)^T, because P(1+t)=P(t)^T. If w(lambda) is outside the column space of P(lambda) and w(1+lambda) is outside that of P(1+lambda), the new row and new column both have nonzero residual parts after reducing P(lambda) to a rank-normal matrix. The rank increases by exactly two, regardless of epsilon, so k'_lambda=k_lambda-1. If at least one of these two residuals is nonzero, rank increases by at least one.
+
+We construct u so that w(lambda) is outside the old column space at EVERY nonbinary root with positive nullity, and so that if h is singular at least one of the binary residuals is nonzero. Use rational Kronecker form U P(t) V with constant binary invertible U,V; choose u'=Uu freely and regard v'=Uv as prescribed.
+
+**Singular pencil.** A square generically singular pencil has a left singular Kronecker block with e+1 rows and e columns for some e>=0. In suitable row ordering its polynomial left null vector is (1,t,...,t^e), supported on this block. This vector is nonzero at every finite t. The polynomial pairing with u'+t v' on that block is
+
+    sum_{i=0}^e u'_i t^i + sum_{i=0}^e v'_i t^(i+1).
+
+Choose the e+1 free binary u'_i to cancel all terms of degree <=e, except set the constant term to 1 if v'_e=0. The polynomial becomes t^(e+1) if v'_e=1, and 1 if v'_e=0. It is nonzero at every t!=0, in particular at all nonbinary lambda and at t=1. Hence w(lambda) is outside the old column space at every nonbinary lambda. At t=1 it is also outside, so the new row at t=0 is outside the old row space and binary rank grows by at least one. This construction uses only one left singular block; the other coordinates of u' can be arbitrary.
+
+**Regular pencil.** In rational Kronecker form the finite regular blocks split into disjoint row-coordinate groups for each irreducible primary polynomial f(t); the infinite blocks are invertible at every finite scalar. For each distinct f choose one root lambda_f and one nonzero left null vector z supported in its blocks at that root. Some coordinate z_i is nonzero. Among the two choices of u' on that group, zero and the unit vector e_i, at least one makes z^T(u'+lambda_f v') nonzero. The same choice works for every conjugate root, because coefficients of u',v' are binary. Make these choices independently on the disjoint primary groups. This ensures w(lambda) outside the old column space for every finite root, including 0 or 1 whenever those are roots. The corresponding transpose relation at 1+lambda gives the required row residual. Thus all positive finite nullities drop by one, and binary rank grows by two if a>0.
+
+In either case, at any root of zero old nullity, the old matrix is invertible and a one-row/column border has new nullity at most one. At xi with zero nullity, P(xi) is Hermitian over F4, and the new row is the conjugate transpose of the new column. Its Schur scalar before adding epsilon belongs to F2. Choose epsilon in F2 to make the Schur scalar nonzero. This simultaneously works at xi+1 by conjugacy, and does not change any positive-nullity rank increases. If the quadratic nullity was positive, choose epsilon arbitrarily. Finally rank can grow by at most two, giving the lower binary bound; the preceding binary residual argument gives the upper bound when a>0, and a=0 automatically gives a'<=1. QED.
+
+### Full ambient extension and spectral-count consequence
+
+Extend W to the full ambient symplectic space one polar column at a time (the polar columns are prescribed by the ambient Omega). After c=N-d borders the preceding theorem gives simultaneously
+
+    max(0,a-c)<=a_full<=max(1,a),
+    k_xi,full=max(0,k_xi-c),
+    k_lambda,full<=max(1,k_lambda-c) for every nonbinary lambda.
+
+The last inequality follows by iterating the map k>0 -> k-1, k=0 -> at most 1; newly created eigenvalues are allowed, but never with geometric multiplicity greater than one unless already present. The exact adjusted-gain theorem bounds k_lambda-c<=l-c-H for EVERY nonbinary lambda, since a gain +2 or -2 is nontrivial at every nonzero x!=1 in characteristic two. Joint witness descent preserves k_lambda-c for all lambda, not just xi. Thus put
+
+    K=max(0,l-c-H),   p=max(1,K).
+
+The full ambient extension has quadratic primary at most K and EVERY other nonbinary primary has at most p Jordan chains over its irreducible field. Here K<=2 and p<=2. In particular a compatible low-rank bin has no quadratic eigenspace and at most one chain per other nonbinary prime. The extension is fixed independently of the Lagrangian being counted, as required by the correction incidence.
+
+A rank-j symmetric correction of the full extension changes the pencil at every root by rank at most j. Consequently every other nonbinary primary after correction has at most p+j Jordan chains. This additional uniform restriction is independent of the exact A132 joint binary/quadratic rank multiplicities and can be imposed alongside them.
+
+For the other-primary part of the invariant Lagrangian bound, replace the previous fully semisimple relaxation as follows. A nonself paired irreducible of degree e>=3 and half-dimension b (e divides b) now contributes at most
+
+    max_{1<=z<=min(p+j,b/e)} NilMax_(2^e)(b/e,z),
+
+where NilMax is A132/A117's exact maximum invariant-subspace count over nilpotent Jordan column sequences with prescribed first column. For a self-paired even degree e>=4, use
+
+    max_{1<=z<=min(p+j,2b/e)} HermMax_(2^(e/2))(2b/e,z),
+
+the A132 Hermitian highest-layer recurrence. (If the chain cap is at least the whole field dimension one may use the old semisimple upper bound.) Maximize products over all dimension partitions and retain the independent exact binary/quad-primary factors. This only tightens the old pointwise integer bound; all incidence denominators and rank census capacities are unchanged.
+
+[spectral_full49.py](../sims/agent49/spectral_full49.py) implements the exact full-spectrum upper count using the imported A132 rank-map and group-order arithmetic. [test_full_spectrum49.py](../sims/agent49/test_full_spectrum49.py) searches for literal simultaneous borders through dimension 3 exhaustively and higher dimensions by deterministic samples, and compares the new integer caps with the old cap at small sizes. [run_marked_spectral49.py --full-spectrum](../sims/agent49/run_marked_spectral49.py) enables the extension. Initial push test commit [2a29d51](https://github.com/FlareZ123/sniper/commit/2a29d51bf70bfb4c04cb54c3f81f96462e1bd5a4) targets order-45 sharp ranks 82..90 and the diagnostic. This is a new analytic all-dimensional theorem with an executable counting refinement, pending independent review and completed CI. No finite existence improvement claimed from partial ranks.
