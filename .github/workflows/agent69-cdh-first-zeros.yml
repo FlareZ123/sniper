@@ -1,16 +1,18 @@
-name: Agent 69 CDH sharp minima and quadratic endpoint laws
+name: Agent 69 all-index double-zero curvature
 on:
   push:
     branches: [ci/agent69]
     paths:
       - '.github/workflows/agent69-cdh-first-zeros.yml'
-      - 'problems/chaudhary-diethelm-hashemishahraki-first-zeros/**'
+      - 'problems/chaudhary-diethelm-hashemishahraki-first-zeros/sims/phase_quad69.py'
+      - 'problems/chaudhary-diethelm-hashemishahraki-first-zeros/formal/PhaseCurvature69.lean'
+      - 'problems/chaudhary-diethelm-hashemishahraki-first-zeros/im-results/phase-curvature-agent69.md'
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     env:
       LEAN_VERSION: 4.36.0-rc2
     steps:
@@ -20,23 +22,19 @@ jobs:
           sparse-checkout: |
             problems/chaudhary-diethelm-hashemishahraki-first-zeros
             problems/diethelm-usman-mittag-leffler-threshold
-      - name: Pin sources and replay rational certificates
+      - name: Exact rational derivative replay
         shell: bash
         run: |
           set -euxo pipefail
           p=problems/chaudhary-diethelm-hashemishahraki-first-zeros
           q=problems/diethelm-usman-mittag-leffler-threshold
-          test "$(git rev-parse HEAD:$p/README.md)" = bad6ca0ce398af140ef5f393391f7043eddf71e8
           test "$(git rev-parse HEAD:$p/sims/cdh69.py)" = 1f5399426aa47eef5f235bd831da9e48048e2ce7
-          test "$(git rev-parse HEAD:$p/formal/CDHSlope69.lean)" = 5592a8e4a363aea7a33c41b80988b0133d607541
           test "$(git rev-parse HEAD:$q/sims/rigorous_ml69.py)" = 41fd958f78ddef76942dd10bcd89433c9335ef8b
-          test "$(git rev-parse HEAD:$p/sims/cdh_min69.py)" = e7b44dce4e91bc968fb05e64f1ccbfb1a2c3e658
-          test "$(git rev-parse HEAD:$p/sims/cdh_quad69.py)" = e1df7b18741a3020c00234aa7dca77c917d77f92
-          test "$(git rev-parse HEAD:$p/formal/CDHQuadratic69.lean)" = 665e81098b0dcb3b9c4425d9781dc5a966c744a7
-          test "$(git rev-parse HEAD:$p/formal/CDHAnalytic69.lean)" = 8d0af0079942cc72e4241cd74ae1965aa73bfd99
-          test "$(git rev-parse HEAD:$p/im-results/endpoint-quadratic-agent69.md)" = 28907af8cb771bb2aefbf310a5a1fd5475afecba
-          PYTHONPATH="$q/sims" python -u "$p/sims/cdh_quad69.py"
-          PYTHONPATH="$q/sims" python -u "$p/sims/cdh_min69.py"
+          test "$(git rev-parse HEAD:$p/formal/CDHSlope69.lean)" = 5592a8e4a363aea7a33c41b80988b0133d607541
+          test "$(git rev-parse HEAD:$p/sims/phase_quad69.py)" = a38c2d247fc56b3943bb75033d39cda3ec0d546e
+          test "$(git rev-parse HEAD:$p/formal/PhaseCurvature69.lean)" = 52a93aa44dea7a18fa538702a8a3d12405ce5bde
+          test "$(git rev-parse HEAD:$p/im-results/phase-curvature-agent69.md)" = 9b3b641e004e9ebd056d805a05ce85f6ebd12d3c
+          PYTHONPATH="$q/sims" python -u "$p/sims/phase_quad69.py"
       - name: Install pinned Lean
         shell: bash
         run: |
@@ -47,24 +45,22 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Kernel-check rational derivative enclosures
+      - name: Kernel-check finite rational boxes and all-index tail algebra
         shell: bash
         run: |
           set -euxo pipefail
-          lean --version
           p=problems/chaudhary-diethelm-hashemishahraki-first-zeros/formal
-          (cd "$p" && lean --trust=0 --error=hasSorry -DwarningAsError=true -o CDHSlope69.olean CDHSlope69.lean) | tee lean-cdh.log
-          lean --trust=0 --error=hasSorry -DwarningAsError=true "$p/CDHAnalytic69.lean" | tee -a lean-cdh.log
-          (cd "$p" && LEAN_PATH="$PWD" lean --trust=0 --error=hasSorry -DwarningAsError=true CDHQuadratic69.lean) | tee -a lean-cdh.log
+          (cd "$p" && lean --trust=0 --error=hasSorry -DwarningAsError=true -o CDHSlope69.olean CDHSlope69.lean)
+          (cd "$p" && LEAN_PATH="$PWD" lean --trust=0 --error=hasSorry -DwarningAsError=true PhaseCurvature69.lean) | tee lean-phase.log
           python - <<'PY'
           import re
           from pathlib import Path
           allowed={"propext","Classical.choice","Quot.sound"}
-          reports=[line for line in Path("lean-cdh.log").read_text().splitlines() if "depends on axioms:" in line or "does not depend on any axioms" in line]
-          assert len(reports)==13,reports
+          reports=[line for line in Path("lean-phase.log").read_text().splitlines() if "depends on axioms:" in line or "does not depend on any axioms" in line]
+          assert len(reports)==6,reports
           for line in reports:
               m=re.search(r"depends on axioms: \[(.*?)\]",line)
               if m: assert set(x.strip() for x in m[1].split(",") if x.strip())<=allowed,line
-          assert any("quadratic_enclosure" in x for x in reports),reports
-          print("Thirteen kernel-checked rational inequalities; standard axioms only")
+          assert any("tail_endgame" in x for x in reports),reports
+          print("Six kernel-checked rational inequalities; standard axioms only")
           PY
