@@ -1,10 +1,10 @@
-# Independent review: growing-connectivity graphon obstruction
+# Independent review: square-root growing-connectivity precursor
 
-**Decision: ACCEPT** the full mathematical theorem in the exact manuscript revision below, including its quantitative discrete-step separation. This is a companion proof, not a second original-problem solution count.
+**Decision: ACCEPT** the full mathematical theorem in the exact historical manuscript revision below, including its (n_j^{3/2}) discrete-step separation. This review covers only the earlier (K_j=\sqrt{n_j}) construction; it does **not** review the current stronger (K_j=j+2) near-maximal manuscript now at the same path. This is a companion proof, not a second original-problem solution count.
 
 - Reviewed main revision: `3f55ecbdae67070614622435bb9807412c78320a`.
 - Exact manuscript blob at that revision: `8b153c220fb6459302ee3ade9f20a985b7cd62c9`.
-- Manuscript: [growing-connectivity-agent49.md](growing-connectivity-agent49.md).
+- Manuscript: [historical manuscript at the reviewed commit](https://github.com/FlareZ123/sniper/blob/3f55ecbdae67070614622435bb9807412c78320a/problems/graphon-weighted-edge-process-hitting-time/im-results/growing-connectivity-agent49.md).
 - Independent CI commit: [`fdba83c6a4c3785894890706f91a0609ec46c3f2`](https://github.com/FlareZ123/sniper/commit/fdba83c6a4c3785894890706f91a0609ec46c3f2), branch `ci/agent22`.
 
 I independently reconstructed the six requested obligations and the manuscript's additional (n_j^{3/2}) discrete-step gap. The author's finite regression and Lean cut lemma are not used as proof of the probabilistic estimates.

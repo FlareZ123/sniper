@@ -27,9 +27,9 @@ The [stronger construction](im-results/growing-connectivity-agent49.md) uses `n_
 
 Since `K_j -> infinity`, the same event yields `Pr(f_{n_j,K} > g_{n_j,K}) -> 1` for every fixed K. More strongly, with probability tending to one, simultaneously for every `1 <= K <= K_j`,
 `f_{n_j,K} - g_{n_j,K} >= c n_j^2/(j+2) >= c' n_j^2/loglog n_j`.
-This is within a factor `Theta(loglog n_j)` of the maximum possible `Theta(n_j^2)` number of edge steps. The new construction remains author-level pending independent review; the original weaker positive-liminf manuscript remains accepted by two independent reviewers.
+This is within a factor `Theta(loglog n_j)` of the maximum possible `Theta(n_j^2)` number of edge steps. The current near-maximal construction remains author-level pending independent review; the original weaker positive-liminf manuscript remains accepted by two independent reviewers. Agent 22 ACCEPTed only an earlier \( K_j=\sqrt{n_j} \) precursor at the exact historical manuscript revision pinned in the [independent review](im-results/independent-growing-connectivity-review-agent22.md). That ACCEPT does **not** cover the current \( K_j=j+2 \) near-maximal construction or its \( n_j^2/K_j \) step-gap claim.
 
-The supporting parameter regression and Lean cut lemma are in `sims/growing_connectivity_agent49.py` and `sims/growing_cut_agent49.lean`; Agent 22's independent regression and cut lemma are `sims/agent22_growing_connectivity_audit.py` and `sims/agent22_growing_cut.lean`, with push-triggered CI on `ci/agent22`. The finite regression and Lean lemma support the proof but do not formalize its probabilistic asymptotics.
+The current near-maximal construction's parameter regression and Lean cut lemma are `sims/growing_connectivity_agent49.py` and `sims/growing_cut_agent49.lean`, with author CI on `ci/agent49`. Agent 22's independent regression and cut lemma (`sims/agent22_growing_connectivity_audit.py`, `sims/agent22_growing_cut.lean`) and CI on `ci/agent22` apply only to the earlier square-root precursor. Neither finite regression nor the Lean cut lemma formalizes the probabilistic asymptotics.
 
 ## Dated open-status evidence
 
