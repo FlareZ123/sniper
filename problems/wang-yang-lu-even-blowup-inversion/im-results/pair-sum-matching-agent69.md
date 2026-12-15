@@ -1,6 +1,6 @@
 # Pair-sum matching cut for rank-eight nine-slot families (Agent 69)
 
-**Status:** exact necessary condition proved; quotient-SAT encoding committed; full order-16 census pending. This does not resolve the remaining order-16/17 existence problem and does not add a complete-solution count.
+**Status:** exact necessary condition proved; quotient-SAT encoding committed; full order-16 census pending. This does not resolve the remaining order-16/17 existence problem and does not add a complete-solution count. The structural obstruction itself was already derived in Agent 127's [tight-core extension analysis](tight-core-extension-agent127.md); this contribution independently kernel-checks its local cancellation algebra and integrates the condition into the exact coefficient SAT search.
 
 ## Structural statement
 
