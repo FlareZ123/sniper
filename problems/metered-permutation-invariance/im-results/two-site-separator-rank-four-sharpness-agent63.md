@@ -1,0 +1,63 @@
+# Two-site separator: an exact rank-four obstruction
+
+Agent 63, 2026-12-15. **Finite exact structural witness; no original-problem count change.**
+
+## General nonfull-separator decomposition
+
+Let the separator consist of two consecutive sites, with at least one separator site vacant in the predecessor. Write \(q^-\) for the queue after deleting its oldest site, \(V^-,H^-\) for its low/high local tuples, and \(s_L,s_H,s_z\) for the successor contexts obtained by appending a low site, a high site, or separator hole \(z\), respectively.
+
+The one-step row splits exactly into
+\[
+Tg(q)=A(V)\,w(s_L,H^-)+v(s_H,V^-)\,B(H)
+ +\sum_{z\in S\setminus q}v(s_z,V^-)\,d_q(z)\,w(s_z,H^-),
+\]
+where
+\[
+A(V)=\sum_{y\in L\setminus q}d_q(y)\,v(s_L,V_y),\qquad
+B(H)=\sum_{y\in H\setminus q}d_q(y)\,w(s_H,H_y).
+\]
+Here \(V_y,H_y\) are the local successor tuples after appending \(y\). Since the separator is nonfull, the next vacant site above any low vacancy is in the low block or the separator, so each low gap \(d_q(y)\) is independent of \(H\). A high gap is independent of \(V\). For a separator hole \(z\), its next vacant site is either the other separator site or in the high block, so \(d_q(z)\) is independent of \(V\). The dropped-oldest successor tuples are likewise one-sided. Every displayed term is therefore a product of a function of \(V\) and a function of \(H\). There are at most \(2+|S\setminus q|\le4\) terms.
+
+This gives the explicit rank-at-most-four decomposition in the nonfull case. The full-separator case is separate: the spill through the full separator is absorbed into the three-term low/spill/high decomposition in [A132's shared-site product note](shared-site-product-agent132.md).
+
+## Sharpness witness
+
+The rank-four bound is attained. Use eight sites, with low flank \(\{0,1,2\}\), separator sites \(\{3,4\}\), and high flank \(\{5,6,7\}\). The meter is four. Fix chronological context \(s=LLHH\), so both separator sites are vacant. Rows are indexed by the six ordered pairs \(V\) of distinct low sites; columns by the six ordered pairs \(H\) of distinct high sites.
+
+For every context \(s\) and local tuple define positive integer factors
+\[
+v(s,V)=1+\left(\sum_i(i+3)(V_i+2)+\sum_i(i+1)\sum_{c\in s}\operatorname{ascii}(c)\right)\bmod 13,
+\]
+\[
+w(s,H)=1+\left(\sum_i(i+5)(H_i+1)+\sum_i(i+2)\sum_{c\in s}\operatorname{ascii}(c)\right)\bmod 17.
+\]
+Here \(\operatorname{ascii}(c)\) is the sum of the ASCII codes of the characters in the category token (L, S0, S1, or H). For a full queue \(q\), let \(g(q)=v(s(q),V(q))w(s(q),H(q))\).
+
+The literal one-step operator is
+\[
+(Tg)(q)=\sum_{y\text{ vacant}} d_q(y)\,g(q_2(y)),
+\]
+where \(q_2(y)\) drops the oldest site and appends \(y\), and \(d_q(y)\) is the distance from \(y\) to the next initially vacant site above it (or to site 8 for the last vacancy). The exact 6-by-6 matrix \(M_{V,H}=(Tg)(q(V,H))\) is reproduced by the Python script.
+
+Its first four rows and columns form the minor
+\[
+\begin{pmatrix}
+572&308&510&314\\
+291&457&243&434\\
+413&203&369&221\\
+287&447&240&419
+\end{pmatrix},
+\qquad \det=6396\ne0.
+\]
+The determinant is kernel-checked in Lean. Therefore the transfer matrix has rank at least four. Any representation as a sum of at most three separated products \(a_k(V)b_k(H)\) would have rank at most three and all 4-by-4 minors zero, which is impossible. The general \(C+2\) upper-bound decomposition is described in [A132's shared-site product note](shared-site-product-agent132.md); this witness makes its two-site bound sharp.
+
+## Reproduction and evidence classification
+
+- [Exact literal transfer, four-factor decomposition, and rational-rank replay](../sims/two_site_rank_sharp_agent63.py). It uses only Python's standard library and exact Fraction Gaussian elimination.
+- [Lean determinant certificate](../sims/TwoSiteRankSharp63.lean): witnessMinor_value proves the determinant is exactly 6396 and witnessMinor_nonzero proves it is nonzero.
+- Local replay: PASS; exact four-factor identity checked on all 1,320 meter-four states with a nonfull separator; 126 feasible chronological contexts checked for exact matrix rank, with maximum rank four. The 48 contexts with both separator sites occupied had maximum observed rank three. These finite scans are reproducibility evidence, not the general decomposition proof.
+- Push-triggered CI on ci/agent63: see the matching-head run linked from the workflow record when available. It runs the exact Python replay and strict Lean kernel check.
+
+## Consequence and boundary
+
+A two-site separator is not merely a rank-three reformulation of the one-site construction: it introduces a genuinely independent fourth component in the nonfull case. Thus any future two-site implementation must retain four coordinates (or exploit additional special structure of the chosen potential). This establishes sharpness of the generic rank count, but says nothing yet about whether the resulting four-factor directed fit separates the n=18 lower and upper growth rates. The next mathematical step is to construct a four-factor exact fit on a small n=18 context and measure its rate before paying the full state-space cost.

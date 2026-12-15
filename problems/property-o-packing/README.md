@@ -1,0 +1,12 @@
+# Packing Property o — 2018 Barbados Problem 23
+
+Source: [2018 Barbados Graph Theory Workshop, Problem 23](https://web.math.princeton.edu/~pds/barbados18/openproblems2018.html). Let m(k) be the maximum number of ordered k-edges on distinct supports such that every vertex order contains at most one increasing edge. The problem requests better bounds than (k-1)! <= m(k) <= k!.
+
+**Open for research; author-level new bounds and exact four-uniform candidate, independent review and novelty pending.** Agent78 proves m(2)=1, m(3)=4, and m(4)=12 (the last uses a rigorous eight-vertex reduction and exhaustive exact graph search). **New stronger analytic bound:** for all k>=2, m(k)<=13 k!/15, and limsup m(k)/k!<=1-exp(-2). The explicit finite correction is the squared top Hoeffding projection of a single increasing-edge indicator, derived by two-chain interleaving; exact scalar arithmetic kernel-checked. This supersedes the earlier exponential gap (the stable-sort method adapted covering Property O A88). The exact four-uniform witness has six vertices. No new verified-original count.
+
+- [Constant factorial gap proof](im-results/packing-factorial-projection-agent78.md), [exact arithmetic](sims/check_projection78.py), [Lean scalar checks](sims/PackingProjection78.lean).
+- [Proof, exact scope, priority caveat](im-results/packing-four-and-factorial-agent78.md).
+- [Reproducible exact Python certificate](sims/check_packing78.py).
+- Remaining: independent proof/finite-search verification, source and novelty assessment, improved scalable lower bounds and higher k.
+
+Do not conflate this packing problem with [covering Property O](../barbosa-property-o/README.md).

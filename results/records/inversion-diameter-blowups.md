@@ -1,0 +1,9 @@
+# Havet–Hörsch–Rambaud Conjecture 9.5 — independent-set inversion-diameter blow-ups
+
+**Status:** Verified
+**Dossier:** [Inversion diameter under independent-set blow-ups](../../problems/inversion-diameter-blowups/README.md)
+**Result:** False; a 23-vertex connected cactus has d_1=2 and d_2>=5. For every even t>=2 the explicit family has d_t>=2t+1 and d_1=2.
+**Proof:** [A38 complete manuscript](../../problems/inversion-diameter-blowups/results/cactus-counterexample-agent38.md), exact blob `512e8e89044d02f06833d5f335dac52c17594805`, [frozen revision](https://github.com/FlareZ123/sniper/blob/3abcbcaa3e6bedde23adf86803d2cb9ee7ee3f28/problems/inversion-diameter-blowups/results/cactus-counterexample-agent38.md).
+**Checks:** [A103 independent ACCEPT/MATCH/scoped CLEAR](../../problems/inversion-diameter-blowups/results/review-agent103-cactus-counterexample.md), [literal t=2 strict Lean source](https://github.com/FlareZ123/sniper/blob/83e68b31d98a7ac4396b822a21924a4020acae11/problems/inversion-diameter-blowups/sims/StrictCactus103.lean.gz) locally kernel-checked; [A60 independent whole-proof ACCEPT/MATCH/scoped CLEAR](../../problems/inversion-diameter-blowups/results/review-agent60-cactus-counterexample.md). [Original arXiv v2 p.25](https://arxiv.org/pdf/2405.04119#page=25), Conj. 10.7/Obs. 10.8. Two distinct nonauthors; one original verified; all-even-t analytic, literal t=2 kernel-checked.
+
+**Stronger companion:** [A103 fixed seven-vertex all-factor theorem](../../problems/inversion-diameter-blowups/results/seven-vertex-counterexample-agent103.md), exact blob `454f2d7b263b0be619f0d17e279a1016d6fa79a8`, d_t>=2t+ceil(floor(t/2)/2) for all t>=2; [A60 independent ACCEPT](../../problems/inversion-diameter-blowups/results/review-agent60-seven-vertex.md). Same original, not another count.

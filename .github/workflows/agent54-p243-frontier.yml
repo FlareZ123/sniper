@@ -1,0 +1,66 @@
+name: Agent54 P243 exact lower-bound frontier
+on:
+  push:
+    branches:
+      - ci/agent54
+    paths:
+      - '.github/workflows/agent54-p243-frontier.yml'
+      - 'problems/fooling-set-circulant-rank/sims/p243_frontier54.py'
+permissions:
+  contents: read
+jobs:
+  frontier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: agent
+          sparse-checkout: |
+            problems/fooling-set-circulant-rank/sims/p243_frontier54.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 8df250b2afaba052b43d4d22cfdf426050268208
+          path: source
+          sparse-checkout: |
+            problems/fooling-set-circulant-rank/sims/dyadic8_frontier38.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: e7bd7e0dbcc1dbb20e4f2e98b33eb3eeda1cf9a7
+          path: frozen
+          sparse-checkout: |
+            problems/fooling-set-circulant-rank/sims/
+          sparse-checkout-cone-mode: false
+      - name: Compile the frozen exact partition engine
+        run: g++ -std=c++17 -O3 frozen/problems/fooling-set-circulant-rank/sims/dyadic_cover_partition45.cpp -o /tmp/cover45
+      - name: Run P243 strict-support frontier
+        run: |
+          cp source/problems/fooling-set-circulant-rank/sims/dyadic8_frontier38.py frozen/problems/fooling-set-circulant-rank/sims/
+          cp agent/problems/fooling-set-circulant-rank/sims/p243_frontier54.py frozen/problems/fooling-set-circulant-rank/sims/
+          cd frozen/problems/fooling-set-circulant-rank/sims
+          python3 p243_frontier54.py /tmp/cover45
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent54-p243-frontier
+          path: |
+            frozen/problems/fooling-set-circulant-rank/sims/agent38-exponent8-3-5.json
+            frozen/problems/fooling-set-circulant-rank/sims/agent54-p243-frontier-summary.json
+          if-no-files-found: warn
+  upper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8df250b2afaba052b43d4d22cfdf426050268208
+          path: source
+          sparse-checkout: |
+            problems/fooling-set-circulant-rank/sims/mirror38.py
+            problems/fooling-set-circulant-rank/sims/dyadic38_review.py
+          sparse-checkout-cone-mode: false
+      - run: python -m pip install numpy==2.2.6
+      - run: python3 source/problems/fooling-set-circulant-rank/sims/mirror38.py 5
