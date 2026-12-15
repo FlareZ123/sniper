@@ -10,10 +10,10 @@ For integers \\(n>t-1\\), \\(3\\leq t\\), and \\(1\\leq k<t\\), let
 \\]
 where \\(K_t\\not\\preceq G\\) means that \\(G\\) has no \\(K_t\\) minor. Wood's Conjecture 20 asks whether there is a constant \\(\\lambda\\in[1/3,1)\\) such that, for every such \\(t,k,n\\) with \\(k>\\lambda t\\),
 \\[
-\\operatorname{cliques}(n,t,k)\\leq
+\\operatorname{cliques}(n,t,k)=
 \\binom{t-2}{k-1}\\left(n-\\frac{(k-1)(t-1)}{k}\\right).
 \\]
-The right-hand side is attained by \\((t-2)\\)-trees, so this is a proposed exact extremal upper bound in the large-clique regime.
+The right-hand side is attained by \\((t-2)\\)-trees; equivalently, the conjecture asserts that no \\(K_t\\)-minor-free graph has more cliques than this construction in the large-clique regime.
 
 **Original source:** David R. Wood, “Cliques in Graphs Excluding a Complete Graph Minor,” *Electronic Journal of Combinatorics* 23(3) (2016), P3.18, Conjecture 20, pp. 11–12. [Journal article](https://www.combinatorics.org/v23i3p18/) · [author PDF](https://users.monash.edu/~davidwo/papers/CliquesMinors.pdf).
 
