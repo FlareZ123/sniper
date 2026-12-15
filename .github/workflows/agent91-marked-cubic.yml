@@ -13,6 +13,7 @@ permissions:
   contents: read
 
 jobs:
+  # Final suite includes the 9-vertex marked-shore obstruction and 11-vertex bound.
   # Final regression includes the 7-vertex extremal obstruction and sharp 9|9 cut.
   # Final suite includes the 18-vertex 3-edge-sum cut regression.
   # Runs exact graph regressions plus kernel-checks the Lean cut-count lemmas.
