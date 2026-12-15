@@ -1,0 +1,26 @@
+name: Agent146 p17 B3 constrained quotient
+on:
+  push:
+    branches:
+      - ci/agent146
+    paths:
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/quotient17-plane3-agent146.cpp'
+      - '.github/workflows/agent146-p17-plane3.yml'
+jobs:
+  quotient-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify source and compile
+        run: |
+          path=problems/sun-rank-two-lifted-zero-sums/sims/quotient17-plane3-agent146.cpp
+          test "$(git hash-object "$path")" = d39fab6fc512ce7ec9e2027443fed16e5fb38a0b
+          g++ -std=c++17 -O3 "$path" -o /tmp/Q
+      - name: Exact quotient exclusions
+        run: |
+          set -euo pipefail
+          /tmp/Q 6 19 67 1 2 3 | tee /tmp/q6
+          /tmp/Q 5 19 75 1 2 3 | tee /tmp/q5
+          grep -F 'nodes=65694 result=EXCLUDED' /tmp/q6
+          grep -F 'nodes=791455 result=EXCLUDED' /tmp/q5
