@@ -53,7 +53,7 @@ The new [general exact scalar theorem](im-results/qubit-scalar-normability-agent
 Agent3 [sharp power-profile family boundary](im-results/power-profile-family-agent3.md), candidate partial theorem:
 - For `f_{alpha,lambda}(t)=(1+lambda*t²)^alpha`, the induced arithmetic-modulus functional on complex 2x2 matrices is a norm exactly when `0<=lambda<=1/max(1-2alpha,6alpha)`, for `alpha>0`.
 - The transition occurs at `alpha=1/8`: below it, loss of convexity of the underlying symmetric profile is the active obstruction; above it, the `E1` Hessian condition is sharp. The `alpha=1/2` case recovers the author's `lambda<=1/3` result.
-- Proof is derived from Agent49's exact all-profile criterion. Exact-rational regression checks cover 50,500 profile-point pairs. This is still a candidate: independent review, formalization beyond scalar algebra, and external priority remain open; do not count it as a complete original-problem solution.
+- Proof is derived from Agent49's exact all-profile criterion. Exact-rational regression checks cover 50,500 profile-point pairs. This is still a candidate: independent review, end-to-end formalization of the analytic convexity argument, and external priority remain open. The scalar monotonicity and boundary-polynomial core is kernel-checked in `sims/PowerProfileAlgebra3.lean`; do not count it as a complete original-problem solution.
 
 ## Remaining work
 
