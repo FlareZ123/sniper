@@ -17,7 +17,7 @@ Write \(m_h(L)\) for the number of primitive unoriented classes \(\{v,-v\}\) in 
 
 For every integer \(n\geq1\) satisfying \(2nt\leq h\),
 \[
-\boxed{m_h(L)\geq \frac{n^2}{4}.}
+\boxed{m_h(L)\geq \frac{n^2}{2}+2.}
 \tag{1}
 \]
 In particular, with \(n=\lfloor h/(2t)\rfloor\), the same bound holds whenever \(t\leq h/2\). Equivalently, if \(m_h(L)\leq M_0\), then
@@ -28,18 +28,14 @@ t>\frac{h}{2(2\sqrt{M_0}+1)}.
 
 ### Proof
 
-For each coprime pair \((a,b)\in\{1,\ldots,n\}^2\), the vector
-\[
-v_{a,b}=ad+be
-\]
-is primitive in \(L\): because \((d,e)\) is a lattice basis, divisibility of \(v_{a,b}\) by an integer \(k\geq2\) would force \(k\mid a\) and \(k\mid b\). Distinct positive pairs give distinct unoriented classes, since two positive coefficient pairs cannot be negatives of one another.
+For each coprime pair \((a,b)\in\{1,\ldots,n\}^2\), both \(ad+be\) and \(ad-be\) are primitive in \(L\): because \((d,e)\) is a lattice basis, divisibility by an integer \(k\geq2\) would force \(k\mid a\) and \(k\mid b\). They define distinct unoriented classes, since equality up to sign would force either \(a=0\) or \(b=0\). Distinct absolute pairs also give distinct classes.
 
-Subadditivity and positive homogeneity of \(w\) give
+Subadditivity and positive homogeneity of \(w\) give, for both signs,
 \[
-w(v_{a,b})\leq a w(d)+b w(e)=as+bt
+w(ad\pm be)\leq a w(d)+b w(e)=as+bt
 \leq(a+b)t\leq2nt\leq h.
 \]
-Thus every coprime pair in the square supplies a distinct primitive active class.
+The two basis classes \(d,e\) are additional primitive active classes. Thus \(m_h(L)\geq2C(n)+2\), where \(C(n)\) is the number of coprime pairs in the positive square.
 
 It remains to count those pairs. If \(\gcd(a,b)>1\), some integer \(r\geq2\) divides both coordinates. By a union bound, the number of non-coprime pairs is at most
 \[
@@ -48,9 +44,9 @@ It remains to count those pairs. If \(\gcd(a,b)>1\), some integer \(r\geq2\) div
 < n^2\left(\frac14+\sum_{r=3}^{\infty}\frac1{r(r-1)}\right)
 =\frac{3n^2}{4}.
 \]
-Here \(r^{-2}<1/(r(r-1))\) for \(r\geq3\), and the last series telescopes to \(1/2\). Hence at least \(n^2/4\) pairs are coprime, proving (1).
+Here \(r^{-2}<1/(r(r-1))\) for \(r\geq3\), and the last series telescopes to \(1/2\). Hence at least \(n^2/4\) pairs are coprime, so \(m_h(L)\geq2(n^2/4)+2=n^2/2+2\), proving (1).
 
-For (2), put \(n=\lfloor h/(2t)\rfloor\). From (1), \(n\leq2\sqrt{M_0}\). Since \(\lfloor x\rfloor\leq2\sqrt{M_0}\) implies \(x<2\sqrt{M_0}+1\), we obtain (2). \(\square\)
+For (2), put \(n=\lfloor h/(2t)\rfloor\). From (1), \(n\leq\sqrt{2M_0}\). Since \(\lfloor x\rfloor\leq2\sqrt{M_0}\) implies \(x<2\sqrt{M_0}+1\), we obtain (2). \(\square\)
 
 ## Consequence for the far-deficit rank-two problem
 
@@ -66,4 +62,4 @@ The argument is dimension-independent once the weight is subadditive and the lat
 
 The Lean file checks the coefficient-weight inequality used in the proof. The Python regression exhaustively checks the coprime-pair density bound for \(n\leq512\) and tests the weight inequality on deterministic zero-sum vector samples. The infinite coprime-pair lower bound is proved above by the telescoping union-bound argument, not inferred from those finite tests.
 
-This is a structural reduction, not a complete solution of #5405: the remaining mathematical task is to turn the forced dense primitive-ray square in the low-\(V\) regime into a uniform bound for the Hilbert-Burch degree signature at a prescribed Hilbert-function value. In particular, (1) alone does not control how many lattices share the same deficit.
+This is a structural reduction, not a complete solution of #5405: the remaining mathematical task is to turn the forced dense primitive-ray square in the low-\(V\) regime into a uniform bound for the Hilbert-Burch degree signature at a prescribed Hilbert-function value. Not every primitive active class is necessarily a minimal binomial generator, so the first task is to identify which forced classes survive in the minimal generator/syzygy data. In particular, (1) alone does not control how many lattices share the same deficit.
