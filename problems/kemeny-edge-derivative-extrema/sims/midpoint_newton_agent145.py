@@ -34,12 +34,27 @@ def pair_bound(k, t, adj, d, e):
     return Q(k,2)*(1-Q(d+e,qmax))**2-delta
 
 
+def scalar_bound(k,t,adj):
+    """Degree-free bound: maximize mass and minimize the variance margin."""
+    smax=2*(k-2+adj)
+    assert smax>=4
+    a=(k-2)*(k-3)+t-2*adj
+    assert a>=0 # the triangle t=0 is treated separately
+    if adj:
+        margin=min(Q(1,9),Q(2*(smax-2),(smax+2)**2))
+    else:
+        margin=Q(2,smax)
+    return Q(k,2)*(1-Q(4,a+8))**2-margin
+
+
 def finite_block():
     # For k>=16, P(k,0)-k/2=(k-16)/6+4/(3*(k-1))>0.
     # For all k>=3 P is strictly increasing with t>=0 (analytic proof).
     cutoff = {3:22,4:10,5:8,6:6,7:6,8:4,9:4,10:4,
               11:4,12:2,13:2,14:2,15:2}
     count = 0
+    scalar_count=0
+    scalar_least=None
     least = None
     least_parameters = None
     for k, stop in cutoff.items():
@@ -53,6 +68,12 @@ def finite_block():
             target = path_score(k,t) if t else max(
                 lollipop_score(k,h) for h in range(1,k))
             for adj in (0,1):
+                if 2*(k-2+adj)>=4:
+                    gap=target-scalar_bound(k,t,adj)
+                    assert gap>0,(k,t,adj,gap)
+                    scalar_count+=1
+                    if scalar_least is None or gap<scalar_least:
+                        scalar_least=gap
                 # If x,y are not adjacent, their degrees are <=k-2.
                 # Symmetry permits d<=e.
                 for d in range(2,k-1+adj):
@@ -65,6 +86,8 @@ def finite_block():
                         count+=1
                         if least is None or gap<least:
                             least,least_parameters=gap,(k,t,adj,d,e)
+    assert scalar_count==64 and scalar_least==Q(1,18)
+    print("PASS: 64 degree-free scalar gates, strict minimum",scalar_least,flush=True)
     assert count==1183 and least==Q(1,18)
     assert least_parameters==(4,0,1,2,2)
     print("PASS: 13 monotone cutoffs, 1183 degree-pair gates, triangle identity;",
