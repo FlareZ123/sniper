@@ -435,3 +435,9 @@ On instance:
 - Important correction: the conclusion F_c(a) mod4 = F_(c+1)(a) mod4 is **not a new result**. A136's existing mod-two strip already gives sum_j G(3^(a+2j+1)5^c) = 0 mod2, and E(t) = -2G(t) mod8 on this grid, so F_c(a) = 0 mod4 is already implied.
 - The genuinely new strengthening is: the full all-c mod-eight excess identity gives F_(c+1)+F_(c+2) = 0 mod8; combined with the already-known 4|F_c, this forces F_(c+1) = F_(c+2) mod8. Thus the four-ray excess must be eventually constant mod8 (value 0 or 4), not merely mod4. Corrected the research note and problem README; do not describe the mod-four shadow as novel.
 - Added adjacent_four_excess_same_mod8 to the Lean formalization and 128 four-divisible synthetic residue cases to the Python regression. The updated CI workflow must expect adjacent_four_pairs=128.
+
+
+## 2026-12-15 strengthening: genus-count interpretation
+
+- Set S_c(a)=sum_{j=0}^3 G(3^(a+2j+1)5^c). Since E(t)=I(t)/t-2G(t) and I(t)/t=0 mod8, F_c(a)=sum_j E(...) is -2S_c(a) mod8. A136 already proves S_c(a) even; the new F_c mod8 stabilization is therefore equivalently S_c(a) mod4 stabilization in c. This is the actual strengthening over A136 (which gave only evenness). Corrected the research note and problem README accordingly.
+- Lean now includes adjacent_even_genus_same_mod4; regression adds 512 even-genus residue pairs. Updated expected diagnostic output includes adjacent_genus_pairs=512.
