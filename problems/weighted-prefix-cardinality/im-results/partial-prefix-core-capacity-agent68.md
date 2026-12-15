@@ -56,6 +56,14 @@ The internal-b count alone does not identify a partial prefix. For example, in t
 
 The normalization is substantive. In the valid prefix code (C=\\{b,ab,aab\\}), the source word (ab) and the exterior-padded realization (b\\cdot ab=bab) have the same trimmed core (a). Padding the shorter word produces the same factorization, not a UD contradiction. Thus the core-to-realization injection above cannot be applied to arbitrary leading b-only factors. Any use of (1) for the rank-three frontier must justify removing or quotienting exterior singleton-b padding while preserving the relevant phase.
 
+## Phase-resolved corollary
+
+If the selected family is further restricted so that the completed word has fixed leading and trailing b-run lengths (p,q\in\{0,1,2\}), then the core has the single exact internal-b count (j=J+r-p-q). The same two injections give the sharper phase-resolved bound
+[
+|\mathcal P_{N,J,t,r,p,q}|\le\Gamma(N+t,J+r-p-q).
+]
+The summed bound (1) is obtained by taking the union over the possible boundary phases; because the core map is injective across phases as well, it is enough to sum over the at most five possible values of (p+q), not nine ordered pairs. This is the most direct interface with any frontier accounting that already records its boundary phase.
+
 ## Explicit cumulative shell form
 
 For (m\\ge1), set
