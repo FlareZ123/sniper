@@ -41,7 +41,7 @@ The crucial repair is not another finite census: the equality case reduces to a 
 ## Exact reproducibility
 
 - [Deterministic 10-by-8 fixture and exchange/repair checker](../sims/biregular_exchange_agent16.py). It is a simple (4,5)-biregular graph with 40 incidences, profile (x(L)=\{0^2,1^3,2^3,3,4\}), and (|A|=|T|=|B_1|=3). The T-to-B1 core is (K_{3,3}); removing a perfect matching and selecting its complement changes the left profile to (\{0^5,3^4,4\}) while preserving right degree two.
-- [Lean scalar checks](../sims/BiregularExchangeAgent16.lean) kernel-check the incidence inequalities, the balanced equalities, the complement degree, and the local exchange arithmetic. They do **not** formalize the graph-to-counting argument or Hall's theorem; those are proved above.
+- [Lean kernel certificate](../sims/BiregularExchangeAgent16.lean) checks the concrete 10-by-8 graph, both regular degree sequences, the initial 2-selection and left profile, the one-switch condition on T, the 3-regular T-to-B1 core, an explicit perfect matching, and the repaired selection's exact degree constraints. It also checks the scalar incidence inequalities and exchange arithmetic. It does **not** formalize the general graph-to-counting argument or Hall's theorem; those are proved above.
 
 ## What remains open
 
