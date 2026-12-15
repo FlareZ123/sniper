@@ -52,3 +52,24 @@ The common-divisor estimate can be stated directly as a lower bound on the same-
 |p_z-p_y|>\frac{W^2}{4(p_x-1)}.
 \]
 The extension theorem \`high_two_edge_endpoint_gap_bound\` in [ForestPathUniqueness81.lean](../sims/ForestPathUniqueness81.lean) checks the denominator-free integer inequality \(W^2<4\Delta(p_x-1)\) with only \`propext\` and \`Quot.sound\`. This is a necessary local obstruction for every high-high two-edge segment; it does not yet rule out all such segments or bound the low-core signed exit sums.
+
+
+## Next threshold layer: exact two-parent gap
+
+The general indegree bound gives at most two incoming sources for a target with \(W/3<h_j\le W/2\). The new Lean theorem \`two_source_gap_in_third_layer\` sharpens this: if two distinct sources \(x_1,x_2\) feed the same target \(y\), then both signed differences are divisible by \(h_j\); because the source pair lies in a block of width \(W<3h_j\), their nonzero difference is a multiple of \(h_j\) strictly below \(3h_j\). Therefore
+\[
+|p_{x_1}-p_{x_2}|\in\{h_j,2h_j\}.
+\]
+Thus every two-parent target in this next layer forces a same-block prime pair with gap exactly one or two target orders. The theorem compiles in Lean 4.36.0-rc2 with only \`propext\` and \`Quot.sound\`. This is a local obstruction and a candidate pruning rule for recursive layer analysis; it does not yet bound how many such targets can occur.
+
+
+## Cycle-branch negative control and finite audit
+
+The parity step is essential: unique indegree alone does **not** force a high cycle to be even. An abstract directed 3-cycle has indegree one at every vertex but \(\det(I+A)=2\). The prime-block argument additionally uses the geometric fact that every high-target edge has length \(h_j>W/2\), so every such edge crosses the midpoint partition. This makes every high-only cycle bipartite and hence even.
+
+The executable checker also enumerates midpoint-bipartite high graphs with arbitrary low-low edges, arbitrary high-to-low exits, and at most one incoming edge to each high vertex. It verifies the determinant-zero conclusion in **37,872** high-cycle instances across low/high sizes \((1,2),(1,3),(2,2),(2,3)\). The odd 3-cycle negative control is included to guard against accidentally dropping the midpoint-crossing hypothesis. This finite audit complements, but does not replace, the SCC proof.
+
+
+## Why further small-prime wheels cannot eliminate the 3-divisible residual
+
+When \(3\mid h\), the three-term progression \(r,r+h,r+2h\) is locally admissible modulo every prime \(q\). For \(q=2\), \(h\) is even and choose \(r\) odd. For \(q=3\), choose \(r\equiv1\pmod3\). For \(q\ge5\), at most the three residues \(0,-h,-2h\pmod q\) are forbidden, leaving at least two admissible residues. By the Chinese remainder theorem, any finite collection of these local conditions can be satisfied simultaneously. Thus no finite wheel can rule out all residual triples once \(6\mid h\). This is only a local-admissibility statement, not an assertion that the triples occur in the required prime block; further progress must use the exact multiplicative-order constraints or global prime distribution.

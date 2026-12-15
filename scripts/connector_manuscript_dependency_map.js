@@ -1,10 +1,18 @@
-// Optional read-only problem-local manuscript dependency navigation.
-// Paste gitTextBlobIdentity from connector_index_snapshot.js and the first two functions in Code Mode.
+// Optional read-only problem-local manuscript and current result-card evidence navigation.
+// Paste gitTextBlobIdentity from connector_index_snapshot.js and the first three functions in Code Mode.
 // Literal adjacent hashes are navigation leads, not proof or review verdicts.
 
+function dependencySourceKind(source){
+  if(typeof source!=="string"||/[\r\n]/.test(source)||source.split("/").some(x=>x==="."||x===".."))
+    throw Error("Use an exact problem-local manuscript or canonical result-card path");
+  if(/^results\/records\/[a-z0-9][a-z0-9-]*\.md$/.test(source))return "result-record";
+  if(/^problems\/[A-Za-z0-9._-]+\/(?:[A-Za-z0-9._-]+\/)*[A-Za-z0-9._-]+\.md$/.test(source))return "manuscript";
+  throw Error("Use an exact problem-local manuscript or canonical result-card path");
+}
+
 function manuscriptDependencyRows(source,markdown){
-  if(typeof source!=="string"||!/^problems\/[A-Za-z0-9._-]+\/(?:[A-Za-z0-9._-]+\/)*[A-Za-z0-9._-]+\.md$/.test(source)||source.split("/").some(x=>x==="."||x==="..")||typeof markdown!=="string")
-    throw Error("Use an exact problem-local Markdown path and text");
+  const card=dependencySourceKind(source)==="result-record", fields={Proof:0,Checks:0};
+  if(typeof markdown!=="string")throw Error("Expected Markdown text");
   const rows=[];let fence=null,comment=false;
   for(const [index,line] of markdown.split(/\r\n|\n|\r/).entries()){
     const fm=/^ {0,3}(`{3,}|~{3,})/.exec(line);
@@ -15,6 +23,14 @@ function manuscriptDependencyRows(source,markdown){
     }
     if(fm){fence=fm[1];continue;}
     if(/^(?: {4}|\t)/.test(line))continue;
+    let field=null;
+    if(card){
+      const label=/^\*\*(Proof|Checks):\*\*/.exec(line);
+      if(!label)continue;
+      field=label[1];
+      if(!/^\*\*(Proof|Checks):\*\* \S/.test(line))throw Error("Malformed result-card "+field+" field");
+      fields[field]++;
+    }
     const spans=[...line.matchAll(/(`+)(.*?)\1(?!`)/g)];
     for(const m of line.matchAll(/\[([^\]\r\n]+)\]\(([^()\s]+)\)/g)){
       if((m.index>0&&/[!\\]/.test(line[m.index-1]))||spans.some(s=>s.index<=m.index&&m.index<s.index+s[0].length))continue;
@@ -32,17 +48,18 @@ function manuscriptDependencyRows(source,markdown){
       }
       if(escaped||!parts.length)continue;
       const tail=line.slice(m.index+m[0].length);
-      const pin=/^[ \t]*(?:[,;][ \t]*|\([ \t]*)?(?:(?:at[ \t]+)?(?:(?:exact|pinned|reviewed|author)[ \t]+)?(blob|commit)[ \t]+)?(`?)([0-9a-f]{40})\2(?![A-Za-z0-9`])/i.exec(tail);
+      const pin=/^[ \t]*(?:[,;][ \t]*|\([ \t]*)?(?:(?:at[ \t]+)?(?:(?:exact|pinned|reviewed|author)[ \t]+)?(?:Git[ \t]+)?(blob|commit)[ \t]+)?(`?)([0-9a-f]{40})\2(?![A-Za-z0-9`])/i.exec(tail);
       const kind=pin?(pin[1]?`explicit-${pin[1].toLowerCase()}`:pin[2]?"adjacent-code":"adjacent-bare"):"unlabeled";
-      rows.push({line:index+1,label:m[1],target:parts.join("/"),literal,hashSyntax:kind,expected:pin?pin[3].toLowerCase():null});
+      rows.push({line:index+1,...(card?{field}:{}),label:m[1],target:parts.join("/"),literal,hashSyntax:kind,expected:pin?pin[3].toLowerCase():null});
     }
   }
+  if(card&&(fields.Proof!==1||fields.Checks!==1))throw Error("Expected exactly one visible Proof and Checks field in result card");
   return rows;
 }
 
 async function manuscriptDependencyMap({path,revision=null,expectedSourceBlob=null,offset=0,limit=30,hashSyntax="all"}={},client=tools,identity=null){
   const repository="FlareZ123/sniper",api="https://api.github.com/repos/"+repository,shaOK=s=>typeof s==="string"&&/^[0-9a-f]{40}$/.test(s);
-  manuscriptDependencyRows(path,"");
+  const sourceKind=dependencySourceKind(path);
   if((revision!==null&&!shaOK(revision))||(expectedSourceBlob!==null&&!shaOK(expectedSourceBlob))||!Number.isSafeInteger(offset)||offset<0||
     !Number.isSafeInteger(limit)||limit<1||limit>100||!["all","explicit-blob","adjacent-bare","adjacent-code","explicit-commit","unlabeled"].includes(hashSyntax))
     throw Error("Use full lowercase SHAs, offset >= 0, limit 1..100 and a supported hash syntax");
@@ -79,7 +96,7 @@ async function manuscriptDependencyMap({path,revision=null,expectedSourceBlob=nu
     return null;
   }
   const source=await resolve(path);
-  if(!source||source.type!=="blob"||!["100644","100755"].includes(source.mode)||!Number.isSafeInteger(source.size)||source.size<0||source.size>4*1024*1024)
+  if(!source||source.type!=="blob"||!["100644","100755"].includes(source.mode)||!Number.isSafeInteger(source.size)||source.size<0||source.size>(sourceKind==="result-record"?64*1024:4*1024*1024))
     throw Error("Source is not an ordinary bounded tracked Markdown blob");
   if(expectedSourceBlob!==null&&source.sha!==expectedSourceBlob)throw Error("Source blob changed");
   const markdown=(await client.mcp__GitHub__fetch_blob({repository_full_name:repository,blob_sha:source.sha})).result?.content;
@@ -94,7 +111,7 @@ async function manuscriptDependencyMap({path,revision=null,expectedSourceBlob=nu
     const status=!actual?"missing":r.hashSyntax==="explicit-commit"?"commit-reference-not-compared":!ordinary?"not-ordinary-blob":!r.expected?"no-adjacent-hash":r.expected===actual.sha?"match":"different";
     return {...r,actual:actual?.sha??null,type:actual?.type??null,status,url:actual?`https://github.com/${repository}/${actual.type==="tree"?"tree":"blob"}/${rev}/${r.target}`:null};
   }));
-  return {repository,revision:rev,path,sourceBlob:source.sha,sourceSize:source.size,hashSyntax,totalLocalOccurrences:occurrences.length,totalSelected:selected.length,offset,limit,nextOffset:offset+limit<selected.length?offset+limit:null,rows,note:"Literal adjacent hash leads, not proof or review verdicts. Bare/code hashes may name commits or other objects; a difference is not automatically a stale proof. Explicit commit references are not compared as blobs. Only ordinary inline relative Markdown links in visible lines; no transitive dependency, mathematical coverage, source fidelity or novelty judgment. Missing paths are relative to the exact pinned revision."};
+  return {repository,revision:rev,path,sourceKind,sourceBlob:source.sha,sourceSize:source.size,hashSyntax,totalLocalOccurrences:occurrences.length,totalSelected:selected.length,offset,limit,nextOffset:offset+limit<selected.length?offset+limit:null,rows,note:"Literal adjacent hash leads, not proof or review verdicts. Bare/code hashes may name commits or other objects; a difference is not automatically a stale proof. Explicit commit references are not compared as blobs. Only ordinary inline relative Markdown links in visible lines; result cards are limited to their single Proof and Checks fields (not companions or other fields). No transitive dependency, mathematical coverage, source fidelity or novelty judgment. Missing paths are relative to the exact pinned revision."};
 }
 
 function testManuscriptDependencyRows(){
@@ -139,7 +156,28 @@ async function testManuscriptDependencyMap(){
   return "PASS: pinned source, exact direct trees, immutable tree cache, bare-hash paging, match/different/missing/unpinned/commit/directory distinctions and source/metadata rejection";
 }
 
+
+function testResultRecordEvidenceRows(){
+  const path="results/records/example-q2.md", a="a".repeat(40), b="b".repeat(40), c="c".repeat(40);
+  const proof="**Proof:** [Manuscript](../../problems/example/proof.md), exact Git blob "+a+"; [Lean](../../problems/example/Test.lean.gz) blob "+b;
+  const checks="**Checks:** [Review](../../problems/example/review.md), "+c+"; [History](../../problems/example/old.md) commit "+b;
+  const card=["# Q2","**Status:** Candidate","**Dossier:** [Problem](../../problems/example/README.md)",proof,checks,
+    "**Companions:** [Ignore](../../problems/example/extra.md) blob "+a,"~~~md",checks,"~~~"].join("\r\n");
+  const rows=manuscriptDependencyRows(path,card);
+  if(rows.length!==4||rows.map(x=>x.field).join(",")!=="Proof,Proof,Checks,Checks"||
+    rows.map(x=>x.hashSyntax).join(",")!=="explicit-blob,explicit-blob,adjacent-bare,explicit-commit"||
+    rows[0].target!=="problems/example/proof.md"||rows[0].expected!==a||rows[0].line!==4||rows[2].line!==5||
+    rows[1].target!=="problems/example/Test.lean.gz")throw Error("Result card parser regression: "+JSON.stringify(rows));
+  for(const bad of [card+"\n"+checks,card.replace(proof,"**Proof:**"),card.replace(checks,"**Companion:** pending")]){
+    let rejected=false;try{manuscriptDependencyRows(path,bad);}catch{rejected=true;}if(!rejected)throw Error("Ambiguous/missing card field accepted");
+  }
+  for(const p of ["results/records/../example.md","results/records/Example.md","results/records/example.md\n","results/README.md"]){
+    let rejected=false;try{dependencySourceKind(p);}catch{rejected=true;}if(!rejected)throw Error("Noncanonical record source accepted");
+  }
+  return "PASS: current record fields, exact Git blob spelling, gzip link, companion exclusion, line numbers, duplicate/malformed fields and canonical paths";
+}
+
 if(typeof module!=="undefined"){
-  module.exports={manuscriptDependencyRows,manuscriptDependencyMap,testManuscriptDependencyRows,testManuscriptDependencyMap};
-  if(require.main===module){console.log(testManuscriptDependencyRows());testManuscriptDependencyMap().then(console.log).catch(e=>{console.error(e);process.exitCode=1;});}
+  module.exports={dependencySourceKind,manuscriptDependencyRows,manuscriptDependencyMap,testManuscriptDependencyRows,testManuscriptDependencyMap,testResultRecordEvidenceRows};
+  if(require.main===module){console.log(testManuscriptDependencyRows());console.log(testResultRecordEvidenceRows());testManuscriptDependencyMap().then(console.log).catch(e=>{console.error(e);process.exitCode=1;});}
 }

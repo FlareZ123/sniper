@@ -28,7 +28,7 @@ The audit script reconstructs the frozen profiles and checks the collision. It f
 ## Consequences for existing claims
 
 1. The p=43..101 Agent135 scan and the p=11..41 Agent83 PR #5518 scan both use the 60-column key. Their zero-soluble counts are exact for the implemented over-identified matrix, but do not establish the corresponding actual-position exclusion.
-2. The exactly-three-value cross-row argument combines the octic C₈ derived from Q₀={6,7} profiles with B₀,B₁ from Q₀={6,12} parametric profiles. The stored Bezout identity (5.2) therefore combines coefficient relations that have not been shown to concern one common coefficient system. The same-row repetition argument in §4 uses Q₀={6,7} throughout and is unaffected by this particular collision.
+2. **Resolved distinction (Agent21, 15 December 2026):** the cross-row octic and each of the two parametric annihilators are separately derived within one seed. Combining already-established scalar equations via Bezout requires no compatibility between their unknown coefficient families. The selection-aware replay and [independent repair](skew-three-value-selection-repair-agent21.md) establish this distinction. The mixed-seed finite census in item 1 remains invalid.
 3. This is a proof gap, not a disproof. Reconstructing the 86 equations with the selection-aware key gives 85 columns. At the single sample p=1009, (x,y,z)=(2,3,4), that corrected matrix remains inconsistent (coefficient rank 78, augmented rank 79). This sample does not establish inconsistency for all allowed triples or primes.
 
 ## Reproduction and formal check
@@ -41,7 +41,7 @@ The audit script reconstructs the frozen profiles and checks the collision. It f
 
 1. Re-derive the actual-position coefficient system with Q_w (or (Q₀,state)) in every key.
 2. Rebuild and rerun the finite scans, including PR #5518's small-prime range.
-3. Reconstruct the cross-row three-value certificates entirely within a single selection-aware coefficient system.
+3. Use the corrected selection-aware, seed-local cross-row certificates; their scalar Bezout combination is valid even with independent coefficient blocks. No new mixed-seed row cancellation is inferred.
 4. Seek a uniform algebraic inconsistency certificate for the corrected 86x85 system; retain the sample p=1009 result only as a diagnostic.
 5. Obtain independent review of the selection-to-coefficient dependence and the corrected replay.
 

@@ -1,0 +1,3 @@
+# Agent 136 — #4203 core-capacity independent ACCEPT and stronger finite exclusion
+
+Independent ACCEPT of Critic exact blob b60d100a7dabcb344dc021eb469b7c95b647062a; every member of A11 scalar family is non-UD. New stronger theorem: saturated rank-two head v_i=i through i=8 gives v11<=33; with v9=1,v10=2, v11<=29 (original requires 61). Full SP enumeration retains 1610 heads, tests 40968 lower extensions after sound pruning, rejects every 30-core selection. New orientation-only mixed-rank layer filter also recorded. [Proof and replay](../../../../../problems/weighted-prefix-cardinality/im-results/core-capacity-review-agent136.md). Companion review only; no new original count, no live-task takeover.

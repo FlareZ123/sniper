@@ -1,0 +1,66 @@
+n=20 t=10 L=12 K=5 old=2 count=1 sign=1 cap=536772608 full=1190050740 total=1552750089 B=8 QLOW=2 CHRONO=3
+# Selected exact native rows; storage diagnostics and intermediate weight iterates omitted.
+# full-only h=0 div=0 minabs=536772608 maxabs=536772608 rate=0/1 approx=omitted
+# full-only h=1 div=20 minabs=268386304 maxabs=536772608 rate=0/1 approx=omitted
+# full-only h=2 div=20 minabs=147603456 maxabs=535429120 rate=0/1 approx=omitted
+# full-only h=3 div=20 minabs=88555520 maxabs=532578304 rate=0/1 approx=omitted
+# full-only h=4 div=20 minabs=57561088 maxabs=528121856 rate=0/1 approx=omitted
+# full-only h=5 div=20 minabs=39645184 maxabs=521895936 rate=0/1 approx=omitted
+# full-only h=6 div=20 minabs=29732864 maxabs=513736704 rate=0/1 approx=omitted
+# full-only h=7 div=20 minabs=23787520 maxabs=503447552 rate=0/1 approx=omitted
+# full-only h=8 div=19 minabs=21282816 maxabs=516685824 rate=0/1 approx=omitted
+# full-only h=9 div=20 minabs=19154944 maxabs=500760576 rate=0/1 approx=omitted
+# full-only h=10 div=19 minabs=19150848 maxabs=507314176 rate=0/1 approx=omitted
+# full-only h=11 div=19 minabs=20160512 maxabs=509706240 rate=0/1 approx=omitted
+# full-only h=12 div=19 minabs=21157888 maxabs=512262144 rate=0/1 approx=omitted
+# full-only h=13 div=20 minabs=21008384 maxabs=485228544 rate=0/1 approx=omitted
+# full-only h=14 div=19 minabs=21837824 maxabs=481624064 rate=0/1 approx=omitted
+# reciprocal anchor k=14 D0=134217728 norm=134217728 empty=497614848 divs=18,19,19,19,19,19,19,19,19,19
+# full-only h=15 div=18 minabs=23762944 maxabs=503185408 rate=4647354368/256163840 approx=omitted
+# reciprocal anchor k=15 D0=134217728 norm=134217728 empty=494600192 divs=19,19,19,19,19,18,19,19,20,19
+# full-only h=16 div=19 minabs=24193024 maxabs=497844224 rate=4244078592/232734720 approx=omitted
+# reciprocal anchor k=16 D0=134217728 norm=134217728 empty=490438656 divs=19,19,19,18,19,19,19,19,19,20
+# full-only h=17 div=19 minabs=24256512 maxabs=491421696 rate=3867000832/211238912 approx=omitted
+# reciprocal anchor k=17 D0=134217728 norm=134217728 empty=512163840 divs=19,19,18,19,19,19,19,19,19,19
+# full-only h=18 div=19 minabs=23967744 maxabs=485785600 rate=4584767488/249659392 approx=omitted
+# reciprocal anchor k=18 D0=134217728 norm=134217728 empty=508428288 divs=19,18,19,19,19,19,19,19,19,19
+# full-only h=19 div=19 minabs=23414784 maxabs=479723520 rate=1272209408/69214208 approx=omitted
+# reciprocal anchor k=19 D0=134217728 norm=134217728 empty=504987648 divs=18,19,19,19,19,19,19,19,19,19
+# full-only h=20 div=18 minabs=23996416 maxabs=500301824 rate=732778496/39821312 approx=omitted
+# reciprocal anchor k=20 D0=134217728 norm=134217728 empty=501841920 divs=19,19,19,19,19,19,19,19,19,19
+# full-only h=21 div=19 minabs=23285760 maxabs=495124480 rate=475500544/25794560 approx=omitted
+# reciprocal anchor k=21 D0=134217728 norm=134217728 empty=498892800 divs=19,19,19,19,19,19,19,19,19,19
+# full-only h=22 div=19 minabs=22706176 maxabs=491454464 rate=463593472/25024512 approx=omitted
+# reciprocal anchor k=22 D0=134217728 norm=134217728 empty=497451008 divs=19,19,19,19,19,18,20,19,19,19
+# full-only h=23 div=19 minabs=22243328 maxabs=488472576 rate=1322432512/71155712 approx=omitted
+# reciprocal anchor k=23 D0=134217728 norm=134217728 empty=494632960 divs=19,19,19,18,19,19,19,19,20,19
+# full-only h=24 div=19 minabs=21891072 maxabs=485654528 rate=2335088640/125419520 approx=omitted
+# reciprocal anchor k=24 D0=134217728 norm=134217728 empty=491749376 divs=19,19,18,19,19,19,19,19,20,19
+# full-only h=25 div=19 minabs=21637120 maxabs=483065856 rate=3275538432/175652864 approx=omitted
+# reciprocal anchor k=25 D0=134217728 norm=134217728 empty=514555904 divs=18,19,19,19,19,19,19,19,19,19
+# full-only h=26 div=18 minabs=22657024 maxabs=507314176 rate=3102932992/166166528 approx=omitted
+# reciprocal anchor k=26 D0=134217728 norm=134217728 empty=511311872 divs=19,19,19,19,19,19,19,19,19,19
+# full-only h=27 div=19 minabs=22542336 maxabs=504889344 rate=4041883648/216170496 approx=omitted
+# reciprocal anchor k=27 D0=134217728 norm=134217728 empty=507969536 divs=19,19,19,19,19,19,19,19,19,19
+# full-only h=28 div=19 minabs=22472704 maxabs=502497280 rate=4622663680/246972416 approx=omitted
+# reciprocal anchor k=28 D0=134217728 norm=134217728 empty=504561664 divs=19,19,19,19,19,19,19,19,19,19
+# full-only h=29 div=19 minabs=22433792 maxabs=500006912 rate=5147033600/274726912 approx=omitted
+# reciprocal anchor k=29 D0=134217728 norm=134217728 empty=501055488 divs=19,19,19,19,19,19,19,19,19,19
+# full-only h=30 div=19 minabs=22401024 maxabs=497352704 rate=5625675776/300023808 approx=omitted
+# reciprocal anchor k=30 D0=134217728 norm=134217728 empty=497516544 divs=19,19,19,19,19,19,19,19,19,19
+# full-only h=31 div=19 minabs=22355968 maxabs=494501888 rate=5597282304/298287104 approx=omitted
+# reciprocal anchor k=31 D0=134217728 norm=134217728 empty=495353856 divs=19,19,19,19,19,18,19,20,19,19
+# full-only h=32 div=19 minabs=22286336 maxabs=491487232 rate=5743050752/305823744 approx=omitted
+# reciprocal anchor k=32 D0=134217728 norm=134217728 empty=491847680 divs=19,19,19,18,19,19,19,19,20,19
+# full-only h=33 div=19 minabs=22188032 maxabs=488210432 rate=7585726464/403636224 approx=omitted
+# reciprocal anchor k=33 D0=134217728 norm=134217728 empty=514097152 divs=19,19,18,19,19,19,19,19,19,19
+# full-only h=34 div=19 minabs=22056960 maxabs=484802560 rate=5801459712/308510720 approx=omitted
+# reciprocal anchor k=34 D0=134217728 norm=134217728 empty=510558208 divs=19,18,19,19,19,19,19,19,19,19
+# full-only h=35 div=19 minabs=21899264 maxabs=481263616 rate=5525766144/293699584 approx=omitted
+# reciprocal anchor k=35 D0=134217728 norm=134217728 empty=507084800 divs=18,19,19,19,19,19,19,19,19,19
+# full-only h=36 div=18 minabs=22931456 maxabs=504233984 rate=6437306368/342032384 approx=omitted
+# reciprocal anchor k=36 D0=134217728 norm=134217728 empty=503709696 divs=19,19,19,19,19,19,19,19,19,19
+# ordered-tail states 12975561 hull vertices 57258 scale 16384 seed 30
+# tail improvement iter=40 rate=40153870075506/2127230926848 min=127817094 max=134217675 approx=18.876121801691
+# PRODUCT seed=30 rate=40153870075506/2127230926848 min=127817094 max=134217675 iter=40
+# PRODUCT_OUTER seed=30 rate=41081968324502/2176253591552 approx=18.877381057051

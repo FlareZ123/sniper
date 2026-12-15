@@ -1,0 +1,23 @@
+name: Agent48 activation-threshold exact replay
+on:
+  push:
+    branches:
+      - ci/agent48
+    paths:
+      - 'problems/overpartition-missing-integer-dyadic/sims/activation_threshold48.py'
+      - 'problems/overpartition-missing-integer-dyadic/sims/ActivationWindow48.lean'
+      - '.github/workflows/agent48-activation-threshold.yml'
+      - '.github/actions/setup-pinned-lean/**'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact integer activation and window replay
+        working-directory: problems/overpartition-missing-integer-dyadic/sims/
+        run: python3 activation_threshold48.py
+      - name: Strict Lean parity-weight replay
+        working-directory: problems/overpartition-missing-integer-dyadic/sims/
+        run: |
+          lean --error=hasSorry -DwarningAsError=true ActivationWindow48.lean

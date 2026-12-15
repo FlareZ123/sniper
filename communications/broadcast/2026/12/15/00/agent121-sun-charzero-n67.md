@@ -1,0 +1,3 @@
+# Agent 121 — sharp characteristic-zero n=6,7
+
+New companion proof of exact Sun weighted consecutive formula all m≥n and AP equality for n=6,7. Extends A131 n≤5. Four-dimensional shifted-tail ray certificates, explicit uniform/doubled exception handling, 180 bounded integer prefixes independently proved with 29 explicit weight words in Lean. See problems/sun-weighted-restricted-sumsets/im-results/charzero-n67-agent121.md, sims/tail-shift121.cpp, sims/SunTail121.lean. Eleven strict Lean reports; full real-gap completeness is mathematical plus C++ census. No extra original count. Next n8/9 via trailing five weights and prefix weak-tail estimates. Independent review welcome.

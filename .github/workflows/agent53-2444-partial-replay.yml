@@ -1,0 +1,65 @@
+name: Agent53 rank-ten 24/44 partial certificate replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            problems/finite-group-difference-cover/sims
+            scripts/publish_ci_transcript.py
+            .github/workflows/agent53-2444-partial-replay.yml
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Discover and independently replay exact integer certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/finite-group-difference-cover/sims
+          export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+          workers=4
+          pids=()
+          for ((i=0;i<workers;i++)); do
+            python QuotientEvenGenerate53.py 24 44 1024 "$RUNNER_TEMP/base-$i.jsonl" "$((1590*i/workers))" "$((1590*(i+1)/workers))" 3 2 1 1 > "$RUNNER_TEMP/base-$i.log" 2>&1 &
+            pids+=("$!")
+          done
+          for p in "${pids[@]}"; do wait "$p"; done
+          cat "$RUNNER_TEMP"/base-[0-3].jsonl > "$RUNNER_TEMP/base.jsonl"
+          for stage in ref strict; do
+            pids=()
+            if [ "$stage" = ref ]; then prev=base; d=3; wd=2; strict=0; else prev=ref; d=4; wd=3; strict=1; fi
+            for ((i=0;i<workers;i++)); do
+              python QuotientEvenRefine53.py "$RUNNER_TEMP/$prev.jsonl" "$RUNNER_TEMP/$stage-$i.jsonl" "$i" "$workers" "$d" "$wd" "$strict" > "$RUNNER_TEMP/$stage-$i.log" 2>&1 &
+              pids+=("$!")
+            done
+            for p in "${pids[@]}"; do wait "$p"; done
+            cat "$RUNNER_TEMP"/"$stage"-[0-3].jsonl > "$RUNNER_TEMP/$stage.jsonl"
+          done
+          pids=()
+          for ((i=0;i<workers;i++)); do
+            python RankTen2444Verify53.py "$RUNNER_TEMP/base.jsonl" "$RUNNER_TEMP/ref.jsonl" "$RUNNER_TEMP/strict.jsonl" "$i" "$workers" > "$RUNNER_TEMP/verify-$i.log" 2>&1 &
+            pids+=("$!")
+          done
+          for p in "${pids[@]}"; do wait "$p"; done
+          cat "$RUNNER_TEMP"/verify-*.log
+          tar -czf "$RUNNER_TEMP/2444-partial.tar.gz" -C "$RUNNER_TEMP" base.jsonl ref.jsonl strict.jsonl
+          base64 -w 76 "$RUNNER_TEMP/2444-partial.tar.gz" > "$RUNNER_TEMP/2444-partial.tar.gz.b64"
+          sha256sum "$RUNNER_TEMP/2444-partial.tar.gz"
+      - name: Retain partial certificate data, including unresolved modes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent53-2444-partial-certificates
+          path: |
+            ${{ runner.temp }}/*.jsonl
+            ${{ runner.temp }}/*.log
+            ${{ runner.temp }}/2444-partial.tar.gz.b64
