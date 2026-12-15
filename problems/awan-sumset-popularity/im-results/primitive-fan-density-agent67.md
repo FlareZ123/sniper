@@ -13,12 +13,12 @@ Let \(L\subset M_k\) be a saturated rank-two lattice. Choose the tie-broken succ
 
 ## Theorem (second-minimum primitive-fan density)
 
-Assume \(t\leq h/4\), and put
+Assume \(t\leq h/2\), and put
 \[
 A=\left\lfloor\frac{h}{2s}\right\rfloor,\qquad
 B=\left\lfloor\frac{h}{2t}\right\rfloor.
 \]
-Then \(A\geq B\geq2\), and
+Then \(A\geq B\geq1\), and
 \[
 \boxed{\frac{h^2}{32st}+2\leq m_h(L)\leq C\frac{h^2}{st},}
 \tag{1}
@@ -33,7 +33,7 @@ Combining this with Agent 55's cardinality-minima equivalence \(|hA|\asymp_k h^{
 \boxed{|hA|\,m_h(L)\asymp_k h^{k-1}}
 \tag{3}
 \]
-throughout the rank-two low-\(V\) range \(t\leq h/4\). For the five-point problem \(k=5\), the product is \(\asymp h^4\).
+throughout the rank-two low-\(V\) range \(t\leq h/2\). For the five-point problem \(k=5\), the product is \(\asymp h^4\).
 
 ### Lower bound
 
@@ -55,7 +55,7 @@ where \(r^{-2}<1/(r(r-1))\) for \(r\geq3\), and the latter series telescopes. Th
 \[
 m_h(L)\geq2C(A,B)+2\geq AB/2+2.
 \]
-Since \(h/(2s),h/(2t)\geq2\), their floors are at least half their arguments. Hence \(AB\geq h^2/(16st)\), proving the lower bound in (1).
+Since \(h/(2s),h/(2t)\geq1\), their floors are at least half their arguments. Hence \(AB\geq h^2/(16st)\), proving the lower bound in (1).
 
 ### Upper bound
 
@@ -63,7 +63,7 @@ Let \(K=\{x\in P:w(x)\leq1\}\), where \(P=L\otimes\mathbb R\). The fundamental p
 \[
 F=\{\alpha d+\beta e:0\leq\alpha,\beta<1\}
 \]
-has area \(\det L\). By subadditivity, every \(f=\alpha d+\beta e\in F\) satisfies \(w(f)\leq\alpha s+\beta t\leq s+t\leq2t\leq h/2\), so \(F\subseteq(h/2)K\). Thus the translates \(v+F\), for \(v\in L\cap hK\), have disjoint interiors and lie in \((3h/2)K\subseteq2hK\). Comparing areas yields
+has area \(\det L\). By subadditivity, every \(f=\alpha d+\beta e\in F\) satisfies \(w(f)\leq\alpha s+\beta t\leq s+t\leq2t\leq h\), so \(F\subseteq hK\). Thus the translates \(v+F\), for \(v\in L\cap hK\), have disjoint interiors and lie in \(2hK\). Comparing areas yields
 \[
 \#(L\cap hK)\det L\leq4h^2\operatorname{area}(K).
 \]
@@ -74,7 +74,7 @@ Minkowski's second theorem gives \(\det L\asymp_k st\) for the successive minima
 This gives a precise dichotomy for rank-two active lattices:
 
 - If \(t>h/4\), the problem lies in the high-\(V\) region where Agent 119's fixed-deficit scale lock and restricted-ear-pencil estimates are the relevant tools.
-- If \(t\leq h/4\), the active primitive fan is not a bounded exceptional list: its size is forced to be of order \(h^2/(st)\), and its product with the sumset cardinality is of order \(h^4\).
+- If \(t\leq h/2\), the active primitive fan is not a bounded exceptional list: its size is forced to be of order \(h^2/(st)\), and its product with the sumset cardinality is of order \(h^4\).
 
 The primitive-fan estimate is uniform over all rank-two subspaces of \(M_k\), with constants depending only on \(k\). The coprime-rectangle argument itself works for any rank-two lattice norm with a successive-minimum basis. The cardinality product (3) uses Agent 55's rank-two quotient/fiber theorem.
 
