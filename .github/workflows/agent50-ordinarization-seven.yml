@@ -22,4 +22,5 @@ jobs:
           problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-seven-census-agent138.cpp
           -o "$RUNNER_TEMP/ord7"
       - name: Verify pinned census and monotonicity through genus 50
-        run: "$RUNNER_TEMP/ord7" 50
+        run: |
+          "$RUNNER_TEMP/ord7" 50
