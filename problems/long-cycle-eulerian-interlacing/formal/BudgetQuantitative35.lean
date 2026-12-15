@@ -58,6 +58,20 @@ theorem expLower81 :
       25 * 37329599549993872642517089843750000000000000000000000 := by
   decide +kernel
 
+theorem tightenedShortExponentScale :
+    (8 : Rat) * (21/10) / 168 = 1/10 := by
+  decide +kernel
+
+theorem tightenedShortLossBoundary :
+    (9 : Rat)/8 * (1/10) / (1-1/10) = 1/8 := by
+  decide +kernel
+
+theorem tightenedRadiusBounds :
+    (6 : Rat) * (21/10) * (6 * (21/10)) < 28224 ∧
+    (12 : Rat) * (21/10) * (12 * (21/10)) < 28224 ∧
+    (8 : Rat) * (21/10) * (8 * (21/10)) < 28224 := by
+  decide +kernel
+
 #print axioms primitiveOddLatticeMajorant
 #print axioms primitiveTailD6
 #print axioms adjacentCancellationCap
@@ -68,4 +82,7 @@ theorem expLower81 :
 #print axioms longLossTailAtHundred
 #print axioms expLower324
 #print axioms expLower81
+#print axioms tightenedShortExponentScale
+#print axioms tightenedShortLossBoundary
+#print axioms tightenedRadiusBounds
 end BudgetQuantitative35

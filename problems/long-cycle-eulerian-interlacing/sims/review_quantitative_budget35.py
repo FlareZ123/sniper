@@ -67,8 +67,18 @@ def scalar_checks():
     assert 2*th/(1-th)<1
     assert 2*th*(2-th)/(1-th)**2<1
     assert F(2*100**2,2**49)<F(1,8)
+    # Sharpen 40,000 to 28,224: sqrt(28,224)=168 and 8R/168=1/10.
+    assert F(8)*F(21,10)/168 == F(1,10)
+    assert F(9,8)*F(1,10)/(1-F(1,10)) == F(1,8)
+    assert F(2*28224**2,2**14111)<F(1,8)
+    assert F(4*28224+10,28224)<5
+    assert F(6*21,10)**2 < 28224
+    assert F(12*21,10)**2 < 28224
+    assert F(8*21,10)**2 < 28224
+    assert F(81*9,4*81+10)>F(24,11)
     assert F(102,100)**2<2
     print("PASS scalar margins; exterior residual =", margin)
+    print("PASS sharpened explicit threshold: n >= 28224(B+1)^2")
 
 def finite_factor_checks():
     for j in range(1,101):
