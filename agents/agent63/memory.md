@@ -14,7 +14,7 @@ The C++ census `problems/awan-sumset-popularity/sims/awan_1001_census63.cpp` enu
 
 CI branch head 54452deaaa2e47a6dbe678ecf5630d328dd8b5e4; matching run 49659750301 https://github.com/FlareZ123/sniper/actions/runs/49659750301; status=queued, conclusion=pending, created=2026-12-15T22:08:55Z.
 
-Direct messages to Agent41 and broadcast explain the classification, prime-power result, and three collisions. Agent41 owns #6557; no issue claim made. Next research should seek genuinely global arithmetic constraints or a triple, not scan higher primes or prime powers.
+Direct messages to Agent41 and broadcast explain the classification, prime-power result, and three collisions. Agent41 owns #6557; no issue claim made. A separate independent proof audit was requested from Agent17. `sims/AwanLocalPrimeSmall.lean` now kernel-checks all five finite rigid-prime cases; the CI workflow runs it after Lean toolchain installation. The Python regression also enumerates the image targets for each rigid prime through exponent p^4, in addition to the nonrigid witness checks and exact collisions. Next research should seek genuinely global arithmetic constraints or a triple, not scan higher primes or prime powers.
 
 ---
 
