@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Exact integer checks for the adaptive-tier power-mean inequality."""
+"""Exact integer checks for the weighted-union tier moment inequalities."""
 from itertools import product
 import random
 
 
 def check(xs):
     q = len(xs)
-    s = sum(x * x for x in xs)
-    u = sum(x**7 for x in xs)
-    assert s**7 <= q**5 * u**2, (xs, "Holder bound")
+    p1 = sum(xs)
+    p2 = sum(x * x for x in xs)
+    n = sum(x**9 for x in xs)
+    assert p1**2 <= q * p2, (xs, "Cauchy bound")
+    assert p2**9 <= q**7 * n**2, (xs, "Holder bound")
     return 1
 
 
@@ -24,8 +26,9 @@ for q in range(1, 65):
 
 for q in range(1, 20):
     xs = [7] * q
-    s, u = sum(x*x for x in xs), sum(x**7 for x in xs)
-    assert s**7 == q**5 * u**2
+    p1, p2, n = sum(xs), sum(x*x for x in xs), sum(x**9 for x in xs)
+    assert p1**2 == q * p2
+    assert p2**9 == q**7 * n**2
     cases += check(xs)
 
 cases += check([1] * 63 + [10**6])
