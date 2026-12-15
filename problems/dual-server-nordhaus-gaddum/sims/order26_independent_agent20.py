@@ -131,7 +131,7 @@ def need(n,strong):
     for i in range(3):
         m=tuple(c if not j&(1<<i) else 0 for j,c in enumerate(n,1));y=sum(m);cap=CAP[y]
         if y==2 or (y==3 and intersection(m)==0):cap=max(cap,8)
-        if strong and y==2 and intersection(m).bit_count()<=1:cap=max(cap,9)
+        if strong and (y==2 or y==3 and intersection(m)==0):cap=max(cap,9)
         h.append(max(0,cap+1-n[(1<<i)-1]))
     return tuple(h)
 
@@ -201,7 +201,7 @@ def check_profiles():
     endpoints={(0,1,0,5,0,0,6),(0,2,0,4,0,0,6)}
     assert len(profiles)==3393 and len(old)==2130 and len(ro)==114
     assert max(n[-1] for n in old)==6 and ro==set(certs)|endpoints and not set(certs)&endpoints
-    assert len(new)==2074 and len(rn)==104 and rn<=ro
+    assert len(new)==2036 and len(rn)==97 and rn<=ro
     assert rn-set(certs)=={(0,1,0,5,0,0,6)}
     checked=0
     for n,w in certs.items():
@@ -215,9 +215,11 @@ def check_profiles():
             checked+=1
     assert checked==25451
     print("PASS original 112 exact Farkas witnesses, 25451 columns",flush=True)
-    print("PASS strengthened screen 2074 profiles, 1970 packing successes, 103 old witnesses plus one analytic endpoint",flush=True)
+    print("PASS strengthened screen 2036 profiles, 1939 packing successes, 96 old witnesses plus one analytic endpoint",flush=True)
 
 if __name__=="__main__":
+    from nine_cover_agent20 import certify
+    certify()
     check_eight_lemma()
     check_rectangles()
     check_profiles()

@@ -1,4 +1,4 @@
-name: Agent20 independent order-26 audit
+name: Agent20 strengthened nine-cover audit
 on:
   push:
     branches:
@@ -18,19 +18,3 @@ jobs:
           test "$(git hash-object problems/dual-server-nordhaus-gaddum/sims/order27_high_agent30.py)" = fb6578c28b8f86cb2631be0b644037772f8e8b60
       - name: Independent arithmetic and strengthened covering
         run: python3 problems/dual-server-nordhaus-gaddum/sims/order26_independent_agent20.py
-  six:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      matrix:
-        part: [first, four, '0', '1']
-    steps:
-      - uses: actions/checkout@v4
-      - name: Replay frozen six-server exact certificates
-        working-directory: problems/dual-server-nordhaus-gaddum/sims/order26-six-agent81
-        run: |
-          if [ "${{ matrix.part }}" = first ]; then
-            python3 verify.py
-          else
-            python3 verify_completion.py "${{ matrix.part }}"
-          fi
