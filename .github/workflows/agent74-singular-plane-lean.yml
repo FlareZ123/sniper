@@ -1,4 +1,4 @@
-name: Agent74 singular-plane Lean replay
+name: Agent74 cubic geometry Lean replay
 
 on:
   push:
@@ -19,7 +19,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: problems/awan-sumset-popularity/sims/SingularPlane74.lean
+          sparse-checkout: |
+            problems/awan-sumset-popularity/sims/SingularPlane74.lean
+            problems/awan-sumset-popularity/sims/BalancedEar74.lean
           sparse-checkout-cone-mode: false
       - name: Install pinned official Lean distribution
         run: |
@@ -37,5 +39,14 @@ jobs:
           lean --trust=0 --error=hasSorry "$LEAN_SOURCE" | tee "$RUNNER_TEMP/lean-result.txt"
           test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/lean-result.txt")" -eq 7
           if grep 'depends on axioms:' "$RUNNER_TEMP/lean-result.txt" | grep -Ev '\[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]$'; then
+            exit 1
+          fi
+      - name: Balanced-ear ordered-ring verification
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/awan-sumset-popularity/sims/BalancedEar74.lean')" = 6a1a2271033bc70dfee895671d22aabef57be485
+          lean --trust=0 --error=hasSorry 'problems/awan-sumset-popularity/sims/BalancedEar74.lean' | tee "$RUNNER_TEMP/ear-result.txt"
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' "$RUNNER_TEMP/ear-result.txt")" -eq 16
+          if grep 'depends on axioms:' "$RUNNER_TEMP/ear-result.txt" | grep -Ev '\[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]$'; then
             exit 1
           fi
