@@ -1,0 +1,16 @@
+name: Agent 14 mutually covered two-Z exact exclusion
+on:
+  push:
+    branches:
+      - ci/agent14
+    paths:
+      - 'problems/q-polynomial-equitable-partitions/sims/mutual_j2_two_z.py'
+      - '.github/workflows/agent14-mutual-j2-two-z.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'problems/q-polynomial-equitable-partitions/sims/mutual_j2_two_z.py'
