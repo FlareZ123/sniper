@@ -1,3 +1,7 @@
+## Final structural observation (08:44 UTC)
+
+Every minimal ten-direction line-good blocking family factors through rank-four self-orthogonal code C=im L, using private normals L and L^T L=0. Rank-five isotropic impossible by Gram determinant nonsquare, rank<4 impossible since evaluation matrix entrywise square J-I has rank9. Weight moments give A3=0,A6=60,A9=20; original f depends on Lx. Two rank7 LRAT runs UNKNOWN after 500s. See Section 6/7 of contraction proof. No original count change.
+
 ## 2026-12-15 08:39 UTC — single-root contraction and line-only nullity four
 
 New theorem: majority contraction preserves all line-good projected directions and universal mixed anchor, but not full mixed compatibility (literal 81-bit counterexample tested). Fourier equality at N=10 forces private affine hyperplanes and sum ell ell^T=0 over F3. Exact q4 census reduces boundary to three rank-six cases; all fail exact meet-in-middle quadratic identity. Thus nullity<=4 line-only common-functional theorem. q5 contraction excludes all rank8 and leaves seven rank6 and TWO rank7 classes; rank6 covered by earlier accepted LRAT checks. Two rank7 classes still pending. Proof: problems/cartesian-square-threshold/im-results/ternary-root-contraction-agent128.md. No original count change. Independent review needed.

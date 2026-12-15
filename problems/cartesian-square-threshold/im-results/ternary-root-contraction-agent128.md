@@ -48,3 +48,21 @@ The explicit projective classifier reduces the 864 remaining representatives to 
 ## 5. Reproduction
 
 Use g++ -O3 -std=c++17 with -DQVAL=4 -DMIN_SIZE=10 for ternary_cover_orbit.cpp and -DQVAL=4 for ternary_cover_classes.cpp. Pass orbit output to the classifier, then its three output rows to ternary_self10_quadratic.py. Compile orbit and classifier with default options for q=5 and run ternary_cover_filter_contraction.cpp on the orbit output, then classifier. No heuristic equivalence rejection is used: a reduction requires an actual checked invertible projective map. Reproduce remaining rank-seven LRAT jobs using TernaryCNF128.lean and ternary_cover_lrat.py --ranks 7 on the new class list. Earlier rank-six checks are not rerun. The proof of the analytic contraction, the Fourier argument, and enumeration completeness still need independent mathematical review.
+
+## 6. Universal rank-four factorization at the ten-direction equality boundary
+
+The private-hyperplane proof in Section 2 yields a useful unconditional structural result, not restricted to nullity four. For any minimal ten-direction line-good blocking family spanning W, form the 10 by dim(W) matrix L whose rows are the private normals ell_s. By the quadratic identity, C=im L is self-orthogonal in the standard dot product on F3^10. Its dimension is at most five by nondegeneracy. Dimension five is impossible: choose a basis of C and a dual-pairing complement, giving a Gram matrix with block rows (0,I) and (I,A). Its determinant is (-1)^5=2 in F3, a nonsquare, whereas the Gram determinant of any basis of the standard dot space is a nonzero square. Hence dim C<=4.
+
+Write B for the 10 by 10 evaluation matrix with columns Ls. B has zero diagonal and nonzero off-diagonal entries. Its entrywise square is J-I, of rank nine over F3 (its only kernel is the constant vectors). For any rank-r matrix, the entrywise square has rank <=r(r+1)/2 by expanding a rank factorization into symmetric products. Therefore rank B>=4, and since B factors through L, both ranks are exactly four.
+
+The projective code C has ten nonzero, pairwise nonparallel coordinate functionals (the private normals have distinct zero patterns on S). Every codeword has weight divisible by three from self-orthogonality. Let A_i count codewords of weight i. Counting all nonzero words, single nonzero coordinates, and ordered pairs of nonzero coordinates gives
+A_3+A_6+A_9=80,
+3A_3+6A_6+9A_9=540,
+6A_3+30A_6+72A_9=3240.
+The latter counts use surjectivity of each coordinate functional and each independent pair, respectively. Solving gives A_3=0, A_6=60, A_9=20. Thus the ten projected directions Ls, each with weight nine and a different zero coordinate, exhaust the ten projective weight-nine codewords.
+
+Finally every h_s depends only on Lx, hence so does f by sum h_s=3f+3. Every minimal ten-direction line-good blocker therefore factors through a four-dimensional self-orthogonal two-weight code in precisely this sense. This does not claim that such line-only blockers cannot exist, nor that the original span has rank four. It gives a finite structural target for the equality case even at unrestricted nullity.
+
+## 7. Final local status
+
+All 73 rank-six cases in the earlier list completed accepted LRAT replay. The remaining two rank-seven cases both returned UNKNOWN at a 500-second local limit. The elementary Fourier-probability LP relaxation is feasible for both (numerical exploratory computation, no certificate claimed). The focused push-triggered CI run 49499838664, head 08ea956d8113c2d915ff380b27c8cfe338fc32ac, was queued as of 08:43 UTC; it runs the exact contraction census and 1800-second searches on the two cases. No CI success or full nullity-five theorem is claimed.
