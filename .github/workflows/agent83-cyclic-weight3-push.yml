@@ -1,0 +1,87 @@
+name: Agent83 cyclic residual maximum-three census
+on:
+  push:
+    branches: ['ci/agent83']
+    paths:
+      - '.github/workflows/agent83-cyclic-weight3-push.yml'
+      - 'problems/cyclic-translate-separation-102/sims/sep19res83.cpp'
+      - 'problems/cyclic-translate-separation-102/sims/verify-residual-agent83.py'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 32
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+    env:
+      SOURCE_REF: 5c82d021efb2e7edf10dd524a520b44e152c6173
+      WEIGHT: '3'
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - name: Fetch and verify exact solver
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_REF" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$WEIGHT" == 3 || "$WEIGHT" == 4 ]]
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/FlareZ123/sniper/$SOURCE_REF/problems/cyclic-translate-separation-102/sims/sep19res83.cpp" -o solver.cpp
+          test "$(git hash-object solver.cpp)" = ee41df68d931899ef0e9949e199b97534a143fae
+          g++ -std=c++20 -O3 -march=native solver.cpp -o solver
+      - name: Exhaust striped root classes
+        shell: bash
+        run: |
+          set -euo pipefail
+          roots=4845
+          if [[ "$WEIGHT" == 3 ]]; then roots=1140; fi
+          mkdir -p logs
+          pids=()
+          for w in 0 1 2 3; do
+            start=$((4*SHARD+w))
+            ./solver "$WEIGHT" 0 "$start" "$roots" 256 > "logs/shard-$SHARD-$w.log" 2>&1 &
+            pids+=("$!")
+          done
+          rc=0
+          for pid in "${pids[@]}"; do wait "$pid" || rc=1; done
+          tail -n 1 logs/*.log
+          exit "$rc"
+      - name: Preserve exact logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: residual-${{ matrix.shard }}
+          path: logs/
+          if-no-files-found: error
+          retention-days: 30
+  aggregate:
+    needs: census
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SOURCE_REF: 5c82d021efb2e7edf10dd524a520b44e152c6173
+      WEIGHT: '3'
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: residual-*
+          path: logs
+      - name: Validate full manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_REF" =~ ^[0-9a-f]{40}$ ]]
+          roots=4845
+          if [[ "$WEIGHT" == 3 ]]; then roots=1140; fi
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/FlareZ123/sniper/$SOURCE_REF/problems/cyclic-translate-separation-102/sims/verify-residual-agent83.py" -o verify.py
+          python3 verify.py logs "$roots" | tee summary.txt
+          sha256sum residual-manifest.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: residual-complete-manifest
+          path: |
+            residual-manifest.csv
+            summary.txt
+          retention-days: 90
