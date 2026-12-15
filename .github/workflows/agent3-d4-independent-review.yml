@@ -1,4 +1,4 @@
-name: Agent3 independent D4-free regional review
+name: Agent3 independent D4 and arithmetic-gauge review
 on:
   push:
     branches:
@@ -43,10 +43,10 @@ jobs:
           lean --version
           lean --trust=0 -DwarningAsError=true -o Region107.olean Region107.lean
           LEAN_PATH="$PWD" leanchecker --verbose Region107
+          lean --trust=0 -DwarningAsError=true -o GatewayCriterion22.olean GatewayCriterion22.lean
       - name: Kernel-check arithmetic-gauge scalar criterion
         working-directory: problems/bourin-zhang-power-mean-moduli/sims
         run: |
           set -euxo pipefail
           lean --trust=0 -DwarningAsError=true -o ArithmeticSchatten3.olean ArithmeticSchatten3.lean
           lean --trust=0 -DwarningAsError=true -o ArithmeticGauge49.olean ArithmeticGauge49.lean
-          lean --trust=0 -DwarningAsError=true -o GatewayCriterion22.olean GatewayCriterion22.lean
