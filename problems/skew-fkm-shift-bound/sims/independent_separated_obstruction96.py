@@ -131,3 +131,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# This file is independently maintained; all assertions use exact integer arithmetic.
