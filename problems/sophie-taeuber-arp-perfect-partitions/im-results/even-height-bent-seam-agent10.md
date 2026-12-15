@@ -362,7 +362,7 @@ In the exact averaged equation (23), the flux difference is therefore bounded by
 =\frac14\bigl((\delta\alpha_j-\delta\widetilde\alpha_j)\delta\kappa_j+
 \delta\widetilde\alpha_j\,\delta(\kappa_j-\widetilde\kappa_j)\bigr)
 \]
-are bounded at the absorbable scale \(C_Dp^{10}E/r^2\). More explicitly, the recorded bounds are \(|\delta\alpha_j|+|\delta\widetilde\alpha_j|\le C_Dp^3/r^2\), \(|\delta\alpha_j-\delta\widetilde\alpha_j|\le C_Dp^3E/(nr)\), \(|\delta\kappa_j|\le C_Dp^6n/r^2\), and \(|\delta\kappa_j-\delta\widetilde\kappa_j|\le C_DE\); the displayed decomposition then gives \(O_D(p^9E/r^3+p^3E/r^2)\), absorbed by \(O_D(p^{10}E/r^2)\). Thus the averaged source obeys
+are bounded at the absorbable scale \(C_Dp^{10}E/r^2\). More explicitly, the bounds required for this estimate are \(|\delta\alpha_j|+|\delta\widetilde\alpha_j|\le C_Dp^3/r^2\), \(|\delta\alpha_j-\delta\widetilde\alpha_j|\le C_Dp^3E/(nr)\), \(|\delta\kappa_j|\le C_Dp^6n/r^2\), and \(|\delta\kappa_j-\delta\widetilde\kappa_j|\le C_DE\); provided these bounds hold uniformly on the central block, the displayed decomposition gives \(O_D(p^9E/r^3+p^3E/r^2)\), absorbed by \(O_D(p^{10}E/r^2)\). Thus the averaged source obeys
 \[
 S\le C_D\left(\frac{pD}{n}+\frac{pM_1}{r}+\frac{p^{10}E}{r^2}\right). \tag{29}
 \]
