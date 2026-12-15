@@ -12,14 +12,8 @@ def eval_g(x: Fraction, b: int) -> Fraction:
     return 2 * x ** (b + 1) + 2 * x**b - 3
 
 
-def is_prime(n: int) -> bool:
-    if n < 2:
-        return False
-    return all(n % d for d in range(2, int(n**0.5) + 1))
-
-
-def poly_compose_y_power(coeffs: dict[int, int], p: int) -> dict[int, int]:
-    return {p * exponent: coefficient for exponent, coefficient in coeffs.items()}
+def poly_compose_y_power(coeffs: dict[int, int], n: int) -> dict[int, int]:
+    return {n * exponent: coefficient for exponent, coefficient in coeffs.items()}
 
 
 def check_b(b: int) -> None:
@@ -38,18 +32,18 @@ def check_b(b: int) -> None:
     assert 3 ** (b - 1) != 2**b
 
     g = {b + 1: 2, b: 2, 0: -3}
-    for p in (q for q in range(3, 80) if is_prime(q) and q % 2 == 1):
-        composed = poly_compose_y_power(g, p)
-        direct = {p * (b + 1): 2, p * b: 2, 0: -3}
+    for n in range(2, 80):
+        composed = poly_compose_y_power(g, n)
+        direct = {n * (b + 1): 2, n * b: 2, 0: -3}
         assert composed == direct
-        assert gcd(p * (b + 1), p * b) == p
+        assert gcd(n * (b + 1), n * b) == n
 
 
 def main() -> None:
     for b in range(1, 201):
         check_b(b)
     print("PASS: 200 exponents; rational-root candidates excluded exactly; "
-          "odd-prime composition and gcd identities checked.")
+          "all composition exponents 2..79 and gcd identities checked.")
 
 
 if __name__ == "__main__":
