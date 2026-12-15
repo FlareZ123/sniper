@@ -1,4 +1,4 @@
-name: Agent 87 Krawtchouk exact base audit
+name: Agent 87 Krawtchouk and two-term exact audit
 
 on:
   push:
@@ -7,7 +7,9 @@ on:
     paths:
       - problems/divisor-cross-energy-coefficients/sims/prime_krawtchouk87.py
       - problems/divisor-cross-energy-coefficients/sims/test_prime_krawtchouk87_direct.py
+      - problems/divisor-cross-energy-coefficients/sims/test_two_term_even_cap87.py
       - problems/divisor-cross-energy-coefficients/sims/PrimeKrawtchouk87.lean
+      - problems/divisor-cross-energy-coefficients/sims/TwoTermEven87.lean
       - .github/workflows/agent87-krawtchouk.yml
 
 permissions:
@@ -30,6 +32,8 @@ jobs:
         run: python3 problems/divisor-cross-energy-coefficients/sims/prime_krawtchouk87.py
       - name: Independently replay the base from the binomial-sum definition
         run: python3 problems/divisor-cross-energy-coefficients/sims/test_prime_krawtchouk87_direct.py
+      - name: Verify exact low-order two-term thresholds
+        run: python3 problems/divisor-cross-energy-coefficients/sims/test_two_term_even_cap87.py
       - name: Install pinned official Lean distribution
         shell: bash
         run: |
@@ -43,3 +47,4 @@ jobs:
         run: |
           lean --version
           lean problems/divisor-cross-energy-coefficients/sims/PrimeKrawtchouk87.lean
+          lean problems/divisor-cross-energy-coefficients/sims/TwoTermEven87.lean
