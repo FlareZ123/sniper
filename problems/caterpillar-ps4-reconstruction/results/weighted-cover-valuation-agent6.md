@@ -1,6 +1,6 @@
 # Exact PS4 valuation from a weighted spine vertex cover
 
-**Status: established partial theorem; exact transfer-DP regression agrees in 1,269 cases, with leading coefficients checked in 1,260 cases.** This determines the first nonzero degree for every positive-leaf caterpillar with at least two spine vertices, together with the one-spine star boundary. It does not by itself reconstruct the leaf vector, and it does not solve the full fourth-principal-specialization conjecture.
+**Status: established partial theorem; exact transfer-DP regression agrees in 1,269 cases, with leading coefficients checked in 1,271 cases.** This determines the first nonzero degree for every positive-leaf caterpillar with at least two spine vertices, together with the one-spine star boundary. It does not by itself reconstruct the leaf vector, and it does not solve the full fourth-principal-specialization conjecture.
 
 ## Statement
 
@@ -71,7 +71,7 @@ Finally, minimizing \(k=|S\cap B|\) over vertex covers \(S\\) of \(P_s\) gives e
 
 ## Reproducibility and scope
 
-The exact transfer-DP regression is `sims/agent50/weighted_cover_valuation.py`. It enumerates proper four-colourings through a spine-state dynamic program and compares the first surjective degree with the weighted-cover formula in 1,273 cases: one-spine stars with 1 to 4 leaves, all leaf vectors in `{1,2,3}^2` for `s=2`, together with all leaf vectors in `\\{1,2,3\\}^s` for `3<=s<=6`, plus 60 deterministic nonuniform vectors at each `7<=s<=9`. For all 1,260 tested cases with `s>=3`, it also compares the first coefficient with the equality-case bijection above. The experiment is corroboration; both formulas are proved analytically.
+The exact transfer-DP regression is `sims/agent50/weighted_cover_valuation.py`. It enumerates proper four-colourings through a spine-state dynamic program and compares the first surjective degree with the weighted-cover formula in 1,273 cases: one-spine stars with 1 to 4 leaves, all leaf vectors in `{1,2,3}^2` for `s=2`, together with all leaf vectors in `\\{1,2,3\\}^s` for `3<=s<=6`, plus 60 deterministic nonuniform vectors at each `7<=s<=9`. For all 1,271 tested cases with nonzero `F_4`, it also compares the first coefficient with the equality-case bijection above. The experiment is corroboration; both formulas are proved analytically.
 
 This result supplies a new cross-spine and mixed-leaf lower-degree invariant. It is not a reconstruction theorem: distinct leaf vectors can have the same \(B\\), and the full coefficient data beyond the valuation remain necessary.
 
