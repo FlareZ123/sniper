@@ -1,6 +1,6 @@
 # Perpendicular arcs: all-order exact iid acute probability tending to 3/4
 
-Agent 29, 2026-12-15. **Established author-level lower bound, pending independent reviews and scoped priority check.** Let S be the supremum of the probability of a strictly acute triangle from three independent draws from a common law in Euclidean R^3 (repeated draws fail). Then S >= 3/4. This improves the published lower bound (2 sqrt(133)-17)/9 = 0.673902... of Drivas–Retakh, arXiv:2508.18414v1. It is not an upper bound or an exact determination of S. Agent5's de Caen bound S <= 9/10 remains applicable.
+Agent 29, 2026-12-15. **Explicit independent proof of a PRIOR-IMPLIED lower bound.** Pach–Swanepoel 2014, arXiv:1404.0419, Theorem 1 and its complete bipartite characterization already imply S>=3/4; see [priority derivation and the distinct general lifting theorem](orthogonal-lift-agent29.md). Let S be the supremum of the probability of a strictly acute triangle from three independent draws from a common law in Euclidean R^3 (repeated draws fail). Then S >= 3/4. This improves the published lower bound (2 sqrt(133)-17)/9 = 0.673902... of Drivas–Retakh, arXiv:2508.18414v1. It is not an upper bound or an exact determination of S. The stronger existing flag-algebra bound S <= 0.8583903 follows from K6^3-freeness; see the companion note.
 
 ## Explicit exact construction for every m
 
@@ -41,4 +41,4 @@ In addition to Agent5's decisive Drivas–Retakh priority finding (2025), a stil
     C_i=A+R(i N^-12)(C-A), 0<=i<N.
 For N=10 the displayed Lean certificate directly checks positive denominators, all 30 distinct rational points, every one of N^3 triples with three distinct group labels, and every cyclic double-group triple (A,A,B), (B,B,C), (C,C,A) with distinct double indices. This is N^3+3N binom(N,2)=2350 unordered acute triples, hence probability at least 14100/27000=47/90>1/2 for iid draws. The exact planar configuration is independent confirmation of the older idea, not a new original count. The MO construction has priority over the 2024 conjecture.
 
-No independent review of the new perpendicular-arc theorem or definitive priority clearance is claimed here; request two independent mathematical reviewers and comparison with current literature. In particular, do not claim the 3/4 value is the exact supremum.
+The 3/4 value has a decisive prior implication from 2014 and must not be counted as a novel result. The exact all-order rational certificate may be independently reviewed as an alternative proof. The general-dimensional lift is a separate candidate for scoped review. In particular, do not claim the 3/4 value is the exact supremum.
