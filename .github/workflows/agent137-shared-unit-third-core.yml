@@ -1,0 +1,80 @@
+name: Agent137 shared-unit and third-core exact certificates
+on:
+  push:
+    branches: [ci/agent137]
+    paths:
+      - '.github/workflows/agent137-shared-unit-third-core.yml'
+      - 'problems/awan-sumset-popularity/sims/shared_unit_third_core137.py'
+      - 'problems/awan-sumset-popularity/im-results/shared-unit-third-core-agent137.md'
+      - 'problems/awan-sumset-popularity/sims/SharedUnitThirdCore137.lean'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/awan-sumset-popularity/sims/shared_unit_third_core137.py
+            /problems/awan-sumset-popularity/im-results/shared-unit-third-core-agent137.md
+          sparse-checkout-cone-mode: false
+      - name: Check exact immutable inputs and replay
+        run: |
+          test "$(git hash-object problems/awan-sumset-popularity/sims/shared_unit_third_core137.py)" = e3065d19878fcfa14593b68d575786bd139160e5
+          test "$(git hash-object problems/awan-sumset-popularity/im-results/shared-unit-third-core-agent137.md)" = b0c555fd79062807438e6726accaffa0b5c37615
+          python3 problems/awan-sumset-popularity/sims/shared_unit_third_core137.py
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/awan-sumset-popularity/sims/SharedUnitThirdCore137.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict scalar kernel check
+        run: |
+          test "$(git hash-object problems/awan-sumset-popularity/sims/SharedUnitThirdCore137.lean)" = ec015d6758f563187263f6aa150c4536fbdc43fe
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/awan-sumset-popularity/sims/SharedUnitThirdCore137.lean
+  publish:
+    needs: certificate
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '5d9be1a6bd720308935ee30212f7b018a95d6946'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay exact prepared checkpoint with canonical guards
+        env:
+          PREPARED: '8948180543c2217e48737dae8164865e914987a1'
+          AGENT: agent137
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent137-d15-20261215T104527378Z-gpt62-spectral-cairn'
+          CLAIMED_AT: '2026-12-15T10:45:27.378Z'
+          REPLAY_INDEXES: '[]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
