@@ -1,0 +1,20 @@
+name: Agent 55 minimum-rank certificates
+on:
+  push:
+    branches: [ci/agent55]
+    paths:
+      - 'problems/awan-sumset-popularity/sims/minrank_certificates55.py'
+      - '.github/workflows/agent55-minrank-certificates.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/awan-sumset-popularity/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python problems/awan-sumset-popularity/sims/minrank_certificates55.py
