@@ -5,6 +5,7 @@ on:
       - ci/agent15
     paths:
       - problems/sophie-taeuber-arp-perfect-partitions/sims/CorridorMassBound15.lean
+      - problems/sophie-taeuber-arp-perfect-partitions/sims/ComplementaryKinkCaps15.lean
 permissions:
   contents: read
 jobs:
@@ -22,3 +23,4 @@ jobs:
           set -euo pipefail
           lean --version
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/sophie-taeuber-arp-perfect-partitions/sims/CorridorMassBound15.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/sophie-taeuber-arp-perfect-partitions/sims/ComplementaryKinkCaps15.lean
