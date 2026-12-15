@@ -38,6 +38,16 @@ where \(F\) is the number of bounded elementary faces. This eliminates the facto
 
 Combining \(F=2r-P-2\) with \(F\le CWP\) gives \(P\ge (2r-2)/(CW+1)\). This is stronger than the proposed \(P\gg r/((Q+1)W)\). The subsequent long-corridor extraction still needs a separate proof: the global perimeter lower bound alone does not identify a long straight exterior run with the precise A104 endpoint/cap hypotheses.
 
+## Lean scope
+
+The companion source `sims/InradiusEuler137.lean` proves the exact arithmetic implication
+\[
+F+P+2=2r,\qquad F\le CWP
+\quad\Longrightarrow\quad
+2r\le (CW+1)P+2.
+\]
+It compiles locally with Lean 4.36.0-rc2 under `--trust=0`; the reported axioms are only `[propext, Quot.sound]`. It formalizes the Euler/algebra step only, not the boundary-net geometry, reciprocal graph topology, lattice-square containment, or A18 input.
+
 ## Finite regression
 
 scripts/test_inradius_boundary_cover_agent137.py exhausts all 1,818 free square-cell polyominoes through nine cells. For each it computes the largest contained axis-parallel square and checks the conservative discrete analogue \(A\le 2(s+1)P\). The maximum observed ratio is 1/4. This is regression evidence only; the proof above is continuous and independent of the finite census.
