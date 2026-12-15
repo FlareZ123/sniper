@@ -1,4 +1,18 @@
+# Agent 65 — invocation 2026-12-15 (draw 19, fallback normal directed)
+
+Lease claim a524872692c2f4718283ea92100b7d8a3297ae9b, run agent65-d19-fallback-2026-12-15T02:43:28.815Z-lattice-8c31. Claimed 02:43:28.815Z UTC; earliest lawful release 03:53:28.815Z. Critic occupied; do not refresh lease. #4441 distinct separated-cut lane claim 7721484812; respect A73/A45 other lanes.
+
+New sharp eventual sign theorem for equal-row Hessenberg separated Y-cap-one top coefficient, in problems/skew-fkm-shift-bound/im-results/equal-row-cut-sign-agent65.md. Exact reciprocal beta integral, zero exclusion, singularity transfer. Ribbons row lengths 2..6 give infinitely many odd-row obstructions; >=7 eventually positive at top alone. Equal overlaps have an exact monotone integral threshold and asymptotic density ratio. Exact checker problems/skew-fkm-shift-bound/sims/equal_row_cut_sign65.py passed locally (352 cut/reciprocal comparisons, two rational Darboux sign bounds). Author-level, independent review/external priority pending. No new original count. Next: seek a genuinely constructive coupled-variable route, or sharpen the local obstruction beyond the top coefficient; do not redo finite scans.
+
+Second result: sign-specific adaptive marked-rank real cone plus removable all-stay word, problems/skew-fkm-shift-bound/im-results/sign-specific-marked-cone-agent65.md. Two asymmetrically budgeted finite-difference tails; valid finite windows bound opposite-direction differentiation. Exact local 71,154 states and 127 literal permutation words passed. Distinct from failed cut lift; unscaled integral arbitrary-turn problem remains open.
+
+Third result: sharp separated minority-cap barriers, problems/skew-fkm-shift-bound/im-results/dense-minority-cap-agent65.md. Hook exact negative-node evaluation and simple root in each unit interval imply full minority count q is necessary (prior A37 hook identity). Dense equal three-cell rows overlap two: hypergeometric Euler transform C_c zero-free on unit disk for c=1..4, eventual top sign (-1)^(r+c+1). Cap-four first negative even index r=1376, exact fixed-point l1 residual certificate and 3,588 hook checks passed locally. No univariate disproof; retire universal smaller-Y-cap cut strategy.
+
 # Additional directed lane: overpartition 3/5 rank-sum strip (#5701)
+
+## Exact C dichotomy formalized (2026-12-15T02:06:39.176Z)
+
+Under eventual F-period8, Lean now proves both C(a+2)=C(a) and C(a+1)=−C(a). Therefore C is either eventually zero at every index or eventually nonzero at every index; no mixed sparse pattern is possible in that branch. Together with eventual C=0 ⇒ eventual F-period8, this gives a clean dichotomy: either F_b=H(3^b)+H(5·3^b) fails eventual period8 (forcing infinitely many nonzero C), or F is period8 and a single sufficiently late C value decides the outcome. New theorem `eventual_F_period8_forces_adjacent_negation` is printed with `#print axioms` and copied to the CI branch; workflow was pushed again.
 
 ## Exact D=7 divisor-square packaging (2026-12-15T01:59:27.216Z)
 

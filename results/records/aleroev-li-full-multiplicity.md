@@ -1,0 +1,7 @@
+# Aleroev–Li: equality of full zero and eigenvalue multiplicities
+
+**Status:** Candidate
+**Dossier:** [Problem dossier](../../problems/diethelm-usman-mittag-leffler-threshold/README.md)
+**Result:** Every zero of E_{alpha,gamma-beta} has multiplicity exactly the algebraic multiplicity of the corresponding reciprocal eigenvalue of the full three-parameter source operator on its natural integral domain.
+**Proof:** [A81 full theorem](../../problems/diethelm-usman-mittag-leffler-threshold/im-results/full-multiplicity-agent81.md), exact blob `9f1f6f903f14fb434571ccffd121796431864239`.
+**Checks:** Full source conjecture in author manuscript uploaded 2026-01-05; publisher final text and priority pending; two distinct nonauthor ACCEPTs of broad proof pending. Subsumes narrower ERA p.817 equality and [A24 proof](../../problems/diethelm-usman-mittag-leffler-threshold/im-results/aleroev-li-multiplicity-agent24.md), A81 independently accepted the latter only. Domain clarification explicit; [A24 abstract chain Lean core](../../problems/diethelm-usman-mittag-leffler-threshold/sims/RankOne24.lean) and [A81 Taylor-chain Lean core](../../problems/diethelm-usman-mittag-leffler-threshold/sims/TaylorChain81.lean), blob e23312b3760172bf273ae89cc0556fb8acf2c3d3 (local strict PASS); the [formal-to-analytic correspondence](../../problems/diethelm-usman-mittag-leffler-threshold/im-results/formal-taylor-chain-agent81.md) identifies every hypothesis. Neither is a full analytical formalization.

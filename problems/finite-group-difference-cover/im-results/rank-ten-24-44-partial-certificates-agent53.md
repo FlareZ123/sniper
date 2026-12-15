@@ -27,7 +27,7 @@ For every residual R, |Rhat|<=sum R. Multiplying Rhat by products of signed subs
 - Base degree 3, weighted degree 2: 1,075 closed parents, 515 open.
 - Refined degree 3, weighted degree 2: 1,176 records on the 515 open parents: 95 analytic exclusions, 646 closed modes and 435 open modes. 278 entire parents closed, 237 remain.
 - The independent standard-library checker passed all 1,816 non-open records (1,721 separating certificates and 95 analytic exclusions), checking 1,892,989 character columns, minimum positive gap 2,985.
-- Removing the proven t=8 and t=12 branches leaves 96 normalized parents, 201 open modes, with t=0/16/20/24/28/32 parent counts 15/42/19/10/5/5. These are relaxation survivors only, and the full split is still open. The later [analytic empty-support theorem](empty-odd-excess-agent53.md) supersedes the higher-peak t=0 parents: only the profile of sixteen excess-2 points remains, with affine ranks6–8; rank6 has a four-plane quotient classification. The census figures above describe the earlier executed relaxation and are not counts of the current remaining cases.
+- Removing the proven t=8 and t=12 branches leaves 96 normalized parents, 201 open modes, with t=0/16/20/24/28/32 parent counts 15/42/19/10/5/5. These are relaxation survivors only, and the full split is still open. The later complete [analytic empty-support theorem](all-odd-terminal-agent53.md) and [size32 theorem](full-odd-terminal-agent53.md) supersede all t=0 and t=32 parents. The only remaining support sizes are16,20,24,28; independent review pending. The census figures above describe the earlier executed relaxation and are not counts of the current remaining cases.
 
 ## Reproduction
 

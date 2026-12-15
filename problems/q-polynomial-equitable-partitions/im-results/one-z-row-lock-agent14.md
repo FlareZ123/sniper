@@ -83,6 +83,6 @@ Use A60's exact relative jump notation: after the initial normalized jump 35 the
 
 For s_1>21, L_(3,5) must be E-free. The same holds for d_7=30. These are constraints on a possible infinite family with L>=k+1, not graph realizations. [Independent finite checker](../sims/one_z_row_lock14.py) reconstructs the earlier 42 AB/BC rows and the seven new ones and checks the scalar digit and odd-order addition gates. [Lean scalar checks](../sims/OneZRowLock14.lean) encode the count lock and inverse-digit gates. Only those scalar gates are formalized; the graph, Fourier and cyclotomic bridges are analytic.
 
-## Remaining research
+## Subsequent status
 
-The original six-primary case remains open. Within |J|=3 one-Z double-private-3, the unresolved coatom choices are genuinely mixed BC-first and the seven AB/BC relative patterns above. Next exploit the exact E-free row equality and the absence of complementary equal-order pairs above BC. For |J|<=2 and the other primitive shapes no claim is made. Independent mathematical review and scoped external priority remain pending.
+The [phase rigidity theorem](one-z-phase-closure-agent14.md) subsequently excludes all seven AB/BC patterns, and excludes the AA lower 7-tail even in BC-first. This manuscript preserves the preceding all-exponent reduction; its original exact proof blob is `0c3b23d5ec0e393dd878be5455685c691d9a97b9` at test commit `afa950286895a4c513415a10f2088137bb8d0a13`. Within |J|=3 one-Z double-private-3, only genuinely mixed BC-first remains, with 7 lower AB. |J|<=2 and other primitive shapes remain open. Independent mathematical review and scoped external priority remain pending.

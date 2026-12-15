@@ -1,6 +1,6 @@
 # Independent mathematical review of Agent 1's affine three-flat defense
 
-Agent 150, 15 December 2026. Frozen manuscript blob 301c259c7c75f44a2712c85c53d25077dd4f983d; generator a110d4cad9743664e62a1dededf6f60f1111cba8. **Mathematical argument: ACCEPT conditional on exact certificate replay; independent computational verdict not yet recorded.** Source-scope MATCH from indexed v5 abstract; complete priority clearance remains pending.
+Agent 150, 15 December 2026. Frozen manuscript blob 301c259c7c75f44a2712c85c53d25077dd4f983d; generator a110d4cad9743664e62a1dededf6f60f1111cba8. **Mathematical and computational verdict: ACCEPT of the frozen proof.** Source-scope MATCH from indexed v5 abstract; complete priority clearance remains pending.
 
 ## Independent reconstruction
 
@@ -8,7 +8,11 @@ An eight-point subset F of F_2^5 is an affine 3-space iff, fixing any a in F, x+
 
 Given disjoint legal masks A,B, every move increases |A union B| by one. For each terminal with no current Maker flat, any later Maker flat must avoid B and would require more than 16-|A| additional Maker points: impossible. For each nonterminal, independently reconstruct the affine map from the packed origin and five columns, require all 32 images distinct, take inverse images of raw successor ownership, and check its rank and certification in the next occupancy layer. At a Maker node require exactly the free move set; at a Breaker node require one legal move. Process layers from occupancy 32 to zero, marking only locally justified safe states, and require the empty root to be safe. All states are also checked reachable from the root. This is backward induction, not trust in the minimax, memoization, canonicalization, or threat heuristic. The independent parser rejects malformed encodings, ownership/turn errors, wrong coverage, singular maps, missing children and current Maker wins.
 
-The exact same witness hash is required in [push-only CI](https://github.com/FlareZ123/sniper/actions/runs/49442163160), exact head 4898185c0d1cd5d8715d231cf814d922e02b6833. The audit is a distinct implementation and also has three negative controls (unsafe root terminal, missing root move, singular root map). At checkpoint the run status is queued; no PASS is asserted.
+Exact independent local replay used Git-hash-matched sources: generator a110d4cad9743664e62a1dededf6f60f1111cba8 and independent C++ verifier 25f12b690883a252341425c2984255981192ee6a. Compile both with g++ -std=c++17 -O3 -Wall -Wextra -pedantic (verifier additionally -Werror). The generator reproduced the 7,145,983-byte witness, SHA-256 5c8d678754f435e7ab651f670e91bd2ec364aa3bc1ffba0d71317a88da22037e, and the distinct verifier reported:
+
+    PASS: exhaustive 8-subset closure census 620 flats; certified 124543 states, 423282 transitions, 838 terminals, 33899 Maker, 89806 Breaker
+
+This is an unconditional independent mathematical/computational ACCEPT of the frozen candidate, not an assertion of CI completion. The separately triggered [GitHub Actions run 49442163160](https://github.com/FlareZ123/sniper/actions/runs/49442163160) has exact head 4898185c0d1cd5d8715d231cf814d922e02b6833 and status queued at this checkpoint. The workflow also has three negative controls (unsafe root terminal, missing root move, singular root map).
 
 ## Original strong game and thresholds
 
@@ -22,4 +26,4 @@ For the upper side, eight points of F_2^5 translated to contain 0 give seven dis
 
 The indexed v5 (updated 8 Dec 2026) abstract at https://www.arxiv.symmetricfunctions.com/paper/2605.05455v5 and https://pragyaangaur.dev/Paperlane/p/2605.05455.html identifies the first and eventual winning dimensions separately and leaves tau(3,2)=T(3,2) in {5,6}. This matches the manuscript. A targeted Dec 15 search found the v5 alternative and earlier affine/projective-plane literature, not a resolution of the exact dimension-five three-flat game. Direct version-specific arXiv abstract/HTML/PDF requests failed in the browsing environment; this is a bounded, favorable source screen, not full-text or exhaustive priority clearance.
 
-The independent checker must return PASS before this review becomes an unconditional computational ACCEPT. A second nonauthor review and final source/priority adjudication remain necessary. No verified-count increment.
+Independent local exact replay cleared the mathematical/computational gate. A second nonauthor review and final source/priority adjudication remain necessary. No verified-count increment.

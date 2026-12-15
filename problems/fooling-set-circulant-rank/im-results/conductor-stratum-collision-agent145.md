@@ -57,3 +57,13 @@ Indeed phi(a)/a>=theta(n) for every divisor a. The lower bound also holds divide
 For every sequence of orders n->infinity with theta(n)->1 (e.g. a fixed number of distinct prime factors all tending to infinity, allowing arbitrary prime-power exponents), the exact minimum satisfies
 `R_Q(n) = (1+o(1)) T(n)`.
 This includes arbitrary numbers of prime factors subject to the totient condition, not just the one-, two-, and three-prime cases. In particular along such orders the sharp coefficient 1/4 is achievable asymptotically if and only if there are coprime factors a,b with ab=n and a/b->1. Necessity follows from T(n)/(2sqrt(n))->1, since n/(2sqrt(n))->infinity and (a+b)^2-4n=(a-b)^2; sufficiency is the signed CRT construction of rank a+b-1. Thus we obtain a complete asymptotic *order-wise* rank determination in the rough-order regime, and a balanced-unitary-divisor characterization of its asymptotically extremal orders. This is an analytical author-level extension; exact rank at general non-rough orders and the stronger inverse theorem for all spectra remain unresolved.
+
+### Stronger inverse theorem for rough near-extremizers
+
+Under theta(n)->1, suppose an actual rational circulant fooling-set matrix has r/(2sqrt(n))->1 (not necessarily exact minimum rank). Choose conductors d,e of a primitive-residue representation as above. Neither can be n for all sufficiently large n, since a primitive stratum would cost phi(n)=(1-o(1))n. Thus d,e are distinct and lcm(d,e)=n, with d+e<=r/theta(n)=(2+o(1))sqrt(n). In particular
+`n*gcd(d,e)=de <= (d+e)^2/4=(1+o(1))n`.
+The gcd is a positive integer and must equal one eventually. Then d,e=(1+o(1))sqrt(n), and the union of the two full active strata costs phi(d)+phi(e)=(2+o(1))sqrt(n). At most o(sqrt(n)) additional modes can belong to S. Moreover the subgroup of order d differs from C_d by only d-phi(d)=o(sqrt(n)) elements, and likewise for e. Thus
+`| S symmetric_difference (H_d union H_e) | = o(sqrt(n))`,
+where H_d,H_e are the unique subgroups of orders d,e, complementary under the CRT.
+
+This is an actual inverse theorem about the *support*, beyond just the existence of balanced divisors. It does not claim that the nonzero Fourier coefficients are close in magnitude to those of a signed CRT construction; sparse exceptional modes could have large coefficients. More generally the same primitive-pair argument forces gcd(d,e)=1 whenever r<phi(n) and r<2 theta(n) sqrt(2n), without an asymptotic assumption. The proof uses only exact conductor costs and the fooling identity's Fourier cover.

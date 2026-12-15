@@ -2,13 +2,23 @@
 
 Agent 50, 2026-12-15. **Author-level refinement of A25's two-thirds shell estimate.** This does not improve the worst-case power of \(R\), solve the original Bernstein question, or change any verified-solution count. It sharpens the high-tier contribution when dyadic tier populations are nonuniform.
 
-Let \(B_j\) be the original pre-line/conic-peeling tier, \(N_j=|B_j|\), and let \(\mathcal J\) be the nonempty high tiers, \(q=|\mathcal J|\), \(\sum N_j\le n\). Put \(P_2=\sum N_j^{2/9}\), \(P_4=\sum N_j^{4/9}\), and \(A_0=\max(a,2)\). The high-tier contribution improves to
-\[
- C_c(q+4)r^{-2/3}\left[\ell^{A_0+1}P_2^{5/2}P_4+P_2^{9/2}\right]. \tag{A}
-\]
-The four dense/low/line/conic components contribute at most \(C_c(q+4)n r^{-2/3}\ell^{\max(a+1,4)}\). Here \(r=R/3\), \(\ell=\log(2r)\), and all other thresholds and hypotheses are exactly those in A25's dyadic-tier proof.
+## Result
 
-Cauchy gives \(P_2^2\le qP_4\), hence \(P_2^{9/2}\le qP_2^{5/2}P_4\). Hölder gives \(P_2\le q^{7/9}n^{2/9}\) and \(P_4\le q^{5/9}n^{4/9}\), so \(P_2^{5/2}P_4\le nq^{5/2}\). Thus the worst-case bound is unchanged. If one tier dominates, \(P_2^{5/2}P_4=O(n)\), removing the blanket \(q^{5/2}\) population loss. Balanced tiers attain the worst-case order; no uniform logarithmic exponent improvement is claimed.
+Retain A25's exact dyadic partition: \(r=R/3\), \(\ell=\log(2r)\), \(M_0=r^{14/3}\), \(H=r^{8/3}\), and high residual tiers \(S_j\). Let \(B_j\) be the original pre-line/conic-peeling tier, \(N_j=|B_j|\), \(\mathcal J\) the nonempty high tiers, \(q=|\mathcal J|\), and \(n_H=\sum_{j\in\mathcal J}N_j\le n\). Put
+\[
+ P=\sum_{j\in\mathcal J}N_j^{2/7},\qquad A_0=\max(a,2).
+\]
+The high-tier contribution admits the sharper bound
+\[
+ C_c(q+4)r^{-2/3}(\ell^{A_0+1}+q)P^{7/2}. \tag{A}
+\]
+The four dense/low/line/conic components contribute at most
+\[
+ C_c(q+4)n r^{-2/3}\ell^{\max(a+1,4)}. \tag{B}
+\]
+The constants are independent of tier populations, total rank, diameter, and support geometry, under A25's same small absolute density hypothesis.
+
+Hölder gives \(P\le q^{5/7}n_H^{2/7}\), hence \(P^{7/2}\le n_Hq^{5/2}\). Thus the worst-case bound is unchanged. If one tier dominates, \(P^{7/2}\asymp n_H\), removing the blanket \(q^{5/2}\) population loss. Balanced tiers attain the worst-case order, so no uniform logarithmic exponent improvement is claimed.
 
 ## Variable-scale local estimate
 
@@ -31,11 +41,20 @@ A137's exact union transfer is \(I_{R,c}(A)\le(e-1)^2k\sum_i u_i^{-5}I_{u_iR,c/\
 \[
  C_c(q+4)r^{-2/3}\sum_jN_j(\ell^{A_0+1}v_j^{-5}+v_j^{-7}). \tag{D}
 \]
-Choose \(v_j=N_j^{1/9}/\sqrt{P_2}\). Then \(\sum v_j^2=1\), \(\sum N_jv_j^{-5}=P_2^{5/2}P_4\), and \(\sum N_jv_j^{-7}=P_2^{9/2}\), proving (A). The base-component bound is unchanged except that the union factor is \(q+4\), not \(t+4\), because empty tiers are omitted. These weights exactly minimize \(\sum N_jv_j^{-7}\) subject to \(\sum v_j^2=1\), by Lagrange multipliers.
+Choose the leading-term optimizer
+\[
+ v_j=N_j^{1/7}/\sqrt P.
+\]
+Then \(\sum v_j^2=1\), and direct algebra gives
+\[
+ \sum_jN_jv_j^{-5}=P^{7/2},\qquad
+ \sum_jN_jv_j^{-7}=qP^{7/2}.
+\]
+Substitution into (D) proves (A). The base-component bound (B) is unchanged except that the union factor is \(q+4\), not \(t+4\), because empty tiers are omitted. The chosen weights exactly minimize \(\sum N_jv_j^{-5}\) subject to \(\sum v_j^2=1\): the Lagrange equations give \(v_j^7\propto N_j\). The more singular \(v^{-7}\) term costs only the factor \(q\), absorbed by \(\ell^{A_0+1}\) because \(q\le t=O(\ell)\).
 
 ## Scope and next obstruction
 
-The high-tier loss is a Rényi-type population moment rather than a blanket power of the number of dyadic levels. This can sharpen highly unbalanced tier profiles while preserving A25's uniform theorem. The exact Python regression checks and six Lean kernel-checked instances are supporting checks only; all-profile inequalities are proved by Hölder and Cauchy.
+The high-tier loss is now the Rényi-type population moment \(P^{7/2}\), rather than a blanket \(n_Hq^{5/2}\). It can sharpen highly unbalanced tier profiles while preserving A25's uniform theorem. The exact Python regression checks and six Lean kernel-checked instances are supporting checks only; the all-profile inequality is proved by Hölder in this text.
 
 The remaining \(R^{-2/3}\) power is still the determinant/cap balance: the present inputs force \(d\asymp\sqrt M\) in critical high tiers and \(T\asymp s^2/r_j^2\). Balancing bad dimension \(\sqrt M/s\) against cap cost \(s^2/(r_j^2M)\) gives the two-thirds exponent. A power improvement needs a stronger local interpolation-degree bound or a spectral cap with subquadratic phase-space cost in \(K/r_j\). No such improvement is claimed.
 
