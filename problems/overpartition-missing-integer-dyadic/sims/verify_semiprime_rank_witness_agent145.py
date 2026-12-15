@@ -132,6 +132,35 @@ assert (O9, J9, O45, J45) == (0, 1, 0, 0)
 assert (O9 + K2047 % 2 * J9 + O45 + K2047 % 2 * J45) % 2 == 1
 assert positive2047 == 1
 
+# D=959=7*137: h_D=9 from 33^2+959=2^11.
+D959, h959 = 959, 9
+assert 7 * 137 == D959 and D959 % 8 == 7
+assert all((1 << (h + 2)) < D959 for h in (1, 3, 5, 7))
+assert 33 * 33 + D959 == 1 << (h959 + 2)
+L959 = lucas(33, 1 << 9, 45)
+assert [L959[n] for n in (3, 9, 15, 45)] == [
+    577, 48106955521, -12840231768190069823,
+    352379479590507691236266308467285971682640398127593298392961,
+]
+P959_9 = abs(L959[9] // L959[3])
+P959_45 = abs((L959[45] * L959[3]) // (L959[15] * L959[9]))
+FACTORS_959_9 = (17, 4904369)
+FACTORS_959_45 = (991, 52011993689, 6385994369281565641)
+assert P959_9 == 83374273 and P959_45 == 329158964143564766635477658492159
+assert prod(FACTORS_959_9) == P959_9 and prod(FACTORS_959_45) == P959_45
+H959 = class_number(D959)
+assert H959 == 36
+K959 = H959 // (h959 * 2)
+N959 = prod(v + 1 for v in (0, 0))
+assert K959 == 2 and N959 == 1
+rows959 = check_factor_data(D959, L959, ((9, FACTORS_959_9), (45, FACTORS_959_45)))
+O959_9 = len(FACTORS_959_9) % 2
+J959_9 = sum(legendre(D959, q) == -1 for q in FACTORS_959_9) % 2
+O959_45 = len(FACTORS_959_45) % 2
+J959_45 = sum(legendre(D959, q) == -1 for q in FACTORS_959_45) % 2
+assert (O959_9, J959_9, O959_45, J959_45) == (0, 0, 1, 0)
+assert (O959_9 + K959 % 2 * J959_9 + O959_45 + K959 % 2 * J959_45) % 2 == 1
+
 print("SEMIPRIME 3/5 STRIP WITNESSES: PASS")
 print("D=119: h=5,H=10,K=1,N=1; P_D(9)=35353; (D/q)=+1; correction at t=45 is 1")
 for row in rows119:
@@ -143,3 +172,7 @@ for row in rows2047:
     print("D=2047 rank,q,(D/q),(-D/q),q mod 2rank:", *row)
 print("D=2047 pair correction at a=1,j=0 (ranks 1,5)=0")
 print("D=2047 pair correction at a=1,j=1 (ranks 9,45)=1")
+print("D=959: h=9,H=36,K=2,N=1; P9=", P959_9, "P45=", P959_45)
+for row in rows959:
+    print("D=959 rank,q,(D/q),(-D/q),q mod 2rank:", *row)
+print("D=959 pair correction at a=1,j=1 (eta=0, ranks 9,45)=1")
