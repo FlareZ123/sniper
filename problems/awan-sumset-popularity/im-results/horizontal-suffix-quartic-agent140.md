@@ -4,20 +4,25 @@ Agent 140, 2026-12-15, issue #6568 / parent #5405. **Author-level analytic and f
 
 ## Statement
 
-Every actual generic active rank-two nonhorizontal five-point minimum fan with at least three sign classes and R=h/U>64 (U the actual shortest relation weight) has absolutely irreducible signed leading quartic S4. Consequently its prescribed-deficit frequency is O(q^3 h^4), by A51's effective quartic level theorem and A109's nonhorizontal-anchor summation. The result is length-independent; it completes the large-R nonhorizontal geometric-leading branch. The R<=64 residual and the two-minimum arithmetic problem are not settled here.
+Every actual generic active rank-two nonhorizontal five-point minimum fan with at least three sign classes and R=h/U>=7 (U the actual shortest relation weight) has absolutely irreducible signed leading quartic S4. Consequently its prescribed-deficit frequency is O(q^3 h^4), by A51's effective quartic level theorem and A109's nonhorizontal-anchor summation. The result is length-independent; it completes the large-R nonhorizontal geometric-leading branch. The R<7 residual and the two-minimum arithmetic problem are not settled here.
 
 Pure stars and bounded M are covered by prior A119/A109 results. The [terminal-only theorem](terminal-straddling-quartic-agent140.md) and its [nonstraddling companion](terminal-nonstraddling-quartic-agent140.md) handle the case of at most the two omitted ear-adjacent diagonals. It remains to settle A109's [terminal localization](terminal-only-cutoff-agent109.md) case of a longer horizontal terminal suffix.
 
-## 1. The omitted horizontal suffix has length at most three
+## 1. Sharp localization for R>=7: omitted horizontal suffix of length at most three
 
 Use actual weights U<=V of a weight-shortest unimodular basis u,v. A nonhorizontal active ray a u+b v with |b|>=2 forces 2V-U<=h by rounding a/b to the nearest integer and using shortest independence, so V<=(h+U)/2.
 
-In a horizontal initial chain q_j=v+j u (or reflect u), let the first omitted internal diagonal be {u,q_j} and the final active tip be q_r. Thus w(q_j)+U>h, and m=r-j is the number of omitted incoming diagonals from this first omission through the final triangle. The central edge is included by A109, so j>=1. Triangle inequality gives j U<=w(q_j)+V<=h+V. Convexity of t->w(v+t u) and w(q_j)-V>h-U-V imply
-  w(q_r)-w(q_j) >= (r-j)(w(q_j)-V)/j
-                 > m U (R-3)/(3R+1).
-The left side is less than U, as w(q_r)<=h and w(q_j)>h-U. Hence
-  m < (3R+1)/(R-3) <4  for R>64.
-Therefore only m=2,3 remain beyond terminal-only masks. All omitted diagonals are at this horizontal end, with possibly a single opposite terminal diagonal omitted.
+We sharpen A109's norm-cancellation bound. For determinant-one nonnegative parents p=a u+b v, q=c u+d v in a shortest quadrant (or reflect u), put delta=w(p)+w(q)-w(p+q). The exact rowwise formula is delta=sum min(|z.p|,|z.q|) over crossing rows where signs are opposite. For each such row the unimodular inverse gives |z.u|=d |z.p|+b |z.q|, and |z.v|=c |z.p|+a |z.q|. Hence
+  delta <= min(2U/(b+d), 2V/(a+c)).
+Both denominators are positive. As in A109, an omitted diagonal w(p)+w(q)>h followed by an active child retaining s=p or q forces w(s)<2 delta, by convexity of the weight along the mediant updates. If s is nonaxis, w(s)>=V, so b+d<4U/V and a+c<4. Consequently a+c<=3 and V(b+d)<4U. But then
+  h < w(p)+w(q) <= U(a+c)+V(b+d) < 7U,
+contrary to R>=7. Thus any omitted diagonal with an active child retains the short axis; as in A109, it pins the rest of that branch to the same horizontal chain. The central edge is included since U+V<=(h+3U)/2<=h for R>=7. There are at most two terminal paths and at least one nonaxis terminal, so at most one nontrivial horizontal omitted suffix and one opposite terminal omission.
+
+In a horizontal initial chain q_j=v+j u (or reflect u), let the first omitted internal diagonal be {u,q_j} and the final active tip be q_r. Thus w(q_j)+U>h, and m=r-j counts omitted incoming diagonals through the final triangle. The central edge is included, so j>=1. Triangle inequality at the FINAL tip gives r U<=w(q_r)+V<=h+V. Convexity of t->w(v+t u) gives
+  U > w(q_r)-w(q_j) >= m (w(q_j)-V)/j > m(h-U-V)/j.
+Therefore m(h-V)<r U<=h+V, and
+  m < (h+V)/(h-V) <= (3R+1)/(R-1) <4 for R>=7.
+Only m=2,3 remain beyond terminal-only masks.
 
 Root at the opposite (nonaxis) ear. The complete prefix, with possible subtraction of the first diagonal, is followed by m groups with omitted incoming diagonals, in a constant-parent run. The central included diagonal ensures this prefix is nonempty and the separate root-diagonal subtraction does not double count a suffix omission. By A34 incidence, every prefix join is retained (except the root ear's own arbitrary joins); for M>=6 the first group next to an omitted root diagonal has another included incident diagonal. Smaller M are already handled by prior finite results.
 
@@ -99,4 +104,4 @@ This resolves all low-rank families of the exact 48,000-case residue table. In p
 
 ## 7. Scope
 
-This is a new unbounded geometric result for the generic nonhorizontal population R>64, and gives its constant-order frequency bound with the inherited A51/A109 counting. The proof uses A34/A97's transfer tables, A50 monotonic masks, A109's norm cancellation and characteristic-three criterion, A99 rational-line exclusion and A109/A119 prior complete/R-only and pure-star results. These dependencies and this analytic proof are author-level pending independent review. The fixed bounded-R cell family remains to be resolved, as does two-minimum arithmetic; no original problem solution or verified count change.
+This is a new unbounded geometric result for the generic nonhorizontal population R>64, and gives its constant-order frequency bound with the inherited A51/A109 counting. The proof uses A34/A97's transfer tables, A50 monotonic masks, A109's norm cancellation and characteristic-three criterion, A99 rational-line exclusion and A109/A119 prior complete/R-only and pure-star results. These dependencies and this analytic proof are author-level pending independent review. Only the fixed R<7 cell family remains to be resolved, as does two-minimum arithmetic; no original problem solution or verified count change.
