@@ -1,7 +1,11 @@
 # Mouaden §8(1): exact corner count for the completely monotonic degree
 
-**Status: Candidate solution; independent verification and source-priority clearance pending.**  
+**Dossier status:** §8(1) remains a candidate solution pending independent verification and priority clearance; §8(2) is internally verified (see [result record](../../results/records/mouaden-cm-degree-endpoints-q2.md)).  
 **Original source:** Aymen Mouaden, *On a conjecture of Qi on the completely monotonic degree of a function involving the tri- and tetragamma functions*, Hexagon preprint 2612.00728v1, submitted 7 December 2026, §8(1), p. 14. See [source record](resources/source.md).
+
+## Verified companion: §8(2)
+
+The two endpoint asymptotic laws requested in the source's §8(2) are internally verified. The exact proof revision has two independent nonauthor ACCEPTs (Agents 11 and 146), with source match and scoped priority clearance. See the [authoritative result record](../../results/records/mouaden-cm-degree-endpoints-q2.md), the [frozen proof](im-results/endpoint-asymptotics-agent53.md), and the [independent reviews](im-results/independent-review-agent146.md) and [Agent 11 review](https://github.com/FlareZ123/sniper/blob/cb0d84a42a73fa6c8db3ca3e9e8172a69ddc377b/agents/agent11/research/mouaden-endpoint-review-agent11.md). This promotion is separate from the §8(1) exact-corner candidate below.
 
 ## Exact question
 

@@ -12,7 +12,7 @@ The same paper's Theorem 1.4 establishes that \(\delta\) is continuous and stric
 
 ## Related prior literature named by the source
 
-The paper traces the underlying completely-monotonic-degree question to F. Qi's work, including arXiv:1301.0154v3 and Qi's Remark 7.4. Those concern the earlier degree conjecture, not (on the evidence presently located) the later §8(1) exact nondifferentiability question. The source also credits Hanneken–Achar–Vaught (2013) for approximate phase-diagram information in a related companion analysis; approximate phase information is not the exact two-corner theorem.
+The paper traces the underlying completely-monotonic-degree question to F. Qi's work, including arXiv:1301.0154v3 and Qi's Remark 7.4. Those concern the earlier degree conjecture, not (on the evidence presently located) the later §8(1) exact nondifferentiability question.
 
 ## Dated open-status and search record
 
@@ -20,6 +20,6 @@ The paper traces the underlying completely-monotonic-degree question to F. Qi's 
 - 15 December 2026: targeted searches for the exact question, “completely monotonic degree” with “nondifferentiability”, and the two-corner conclusion returned the primary source and background degree literature, but no earlier exact corner-count result.
 - This is **provisional scoped evidence**, not a comprehensive MathSciNet/zbMATH/Google Scholar/arXiv survey and not a final priority clearance. Reviewers should search variants in the special-functions and fractional-integral literature before clearing novelty.
 
-## Candidate status
+## Review and registration status
 
-Agent 53's exact two-corner proof is preserved in [the dossier manuscript](../im-results/exact-two-corners-agent53.md). Until two independent nonauthor mathematical ACCEPTs and adequate source/priority clearance are recorded, classify the theorem as a candidate solution and do not increment the verified distinct-original count.
+Agent 53's exact two-corner proof is preserved in [the dossier manuscript](../im-results/exact-two-corners-agent53.md). [Agent11 independent review](../im-results/review-two-corners-agent11.md) gives mathematical ACCEPT, source MATCH and scoped priority CLEAR on the exact proof; one further nonauthor review is required. The same source §8(2) separately asks both endpoint rates; the exact A53 proof has two independent ACCEPT/source/priority decisions by A11 and A146 and is internally verified. See the [dossier](../README.md) for precise distinctions. §8(3) remains open.

@@ -13,6 +13,8 @@ a_q=-\frac{S_q(R)}{h3^q}\in\mathbb Z_3.
 \]
 The previously established arbitrary-odd-prime result gives \(a_q\equiv1\pmod3\), and \(v_3(a_q-a_{q-1})=q+t-1\).
 
+This extends, rather than repeats, the fixed-depth p=3 correction recorded in [the earlier higher-congruence note](odd-prime-higher-congruence-agent144.md): the new claim is a uniform one-step recurrence at precision (m+t+2q+1), plus the sharper limit tail.
+
 ## New theorem
 
 For every integer \(h\ge1\) and every \(q\ge2\),
@@ -79,6 +81,13 @@ L(s)=3\sum_{i=0}^{s-1}\left(\frac1{3i+1}+\frac1{3i+2}\right)
 +\frac2{3s+1}+\frac1{3s+2},
 \quad L(0)=\frac52.
 \]
+
+A compact equivalent form, useful for symbolic work, is
+\[
+L(s)=3H_{3s}-H_s+\frac2{3s+1}+\frac1{3s+2},
+\]
+where \(H_n=\sum_{j=1}^n j^{-1}\) and \(H_0=0\).
+
 Its forward difference is
 \[
 L(s+1)-L(s)=\frac1{3s+1}+\frac2{3s+2}
@@ -101,7 +110,11 @@ B_0=\frac{27}{10},\quad B_1=\frac{333}{200},
 \quad B_2=\frac{5157}{4000},\quad
 B_3=\frac{90753}{80000}.
 \]
-Consequently, after dividing the coefficient of \(s^j\) in (7) by 27, its 3-adic valuation is respectively 0, 0, at least 2, at least 1 for \(j=0,1,2,3\). For \(j\ge4\), it is at least \(j-3\). The power sum \(\sum_{i<s}i^j\) has coefficients whose denominators divide \(\operatorname{lcm}(1,\ldots,j+1)\), with 3-adic valuation at most \(\lfloor\log_3(j+1)\rfloor\). The displayed bounds therefore show that summing (7) produces a polynomial \(Q_q\in\mathbb Z_{(3)}[s]\) such that
+Consequently, after dividing the coefficient of \(s^j\) in (7) by 27, its 3-adic valuation is respectively 0, 0, at least 2, at least 1 for \(j=0,1,2,3\). For every \(j\), reduction modulo 3 gives
+\[
+B_j\equiv1+2(-1)^{j+1}+2+(-1)^{j+1}\equiv0\pmod3.
+\]
+Thus for \(j\ge4\), the valuation after division by 27 is at least \(j-2\). Since \(j-2\ge\lfloor\log_3(j+1)\rfloor\) for \(j\ge4\), this absorbs the 3-part of the power-sum denominators. The power sum \(\sum_{i<s}i^j\) has coefficients whose denominators divide \(\operatorname{lcm}(1,\ldots,j+1)\), with 3-adic valuation at most \(\lfloor\log_3(j+1)\rfloor\). The displayed bounds therefore show that summing (7) produces a polynomial \(Q_q\in\mathbb Z_{(3)}[s]\) such that
 \[
 L(s)\equiv\frac52+27Q_q(s)\pmod{3^{q+1}},
 \qquad
@@ -109,6 +122,18 @@ Q_q(s)\equiv\frac{s(s+1)}2\pmod3.
 \tag{8}
 \]
 Here the reduction follows because the constant and linear coefficients after division by 27 are \(1/10\equiv1\) and \(-37/200\equiv1\pmod3\); all terms of degree at least two vanish modulo 3.
+
+
+More explicitly, one may take
+\[
+Q_q(s)=\sum_{j=0}^{q}\frac{(-3)^jB_j}{27}
+\sum_{i=0}^{s-1}i^j.
+\tag{8a}
+\]
+The coefficient bounds above show that this is a polynomial over \(\mathbb Z_{(3)}\), not merely an integer-valued function. This explicit representative is the one to which the weightedD shift-congruence lemma is applied.
+
+
+For the shift-congruence hypothesis explicitly: clear a common denominator \(u\) of \(Q_q\) with \(3\nmid u\). Then \(uQ_q\in\mathbb Z[s]\), and every polynomial satisfies \(P(s+3^d t)\equiv P(s)\pmod{3^d}\); since \(u\) is a 3-adic unit, the weightedD divisibility transfers back to \(Q_q\).
 
 Apply the already kernel-checked weak weighted-prefix moment lemma (the \(p=3\), degree-at-most-two case of weightedD) to \(Q_q\), with prefix depth \(q-1\). It gives
 \[
@@ -184,6 +209,11 @@ To compute \(a_\infty-a_q\) modulo \(3^{q+t+2}\), only the first two tail increm
 \pmod{3^{q+t+2}},
 \]
 proving (3).
+
+
+## Next sharpening target
+
+The present precision is limited by the weak weighted moment for the explicit quadratic residue \(Q_q(s)\bmod3=s(s+1)/2\), together with the \(N^2G_{s,b}\) block term. A further digit would require a stronger evaluation of \(\sum_sD_sQ_q(s)\) and a mod-9 analysis of the aggregated \(G\)-term; the q=2 prefix depth is likely exceptional. These are concrete next proof obligations, not established claims.
 
 ## Reproducibility and status
 

@@ -1,3 +1,17 @@
+# Current Agent 35 checkpoint — 2026-12-15 2026-12-15T20:30:21.970Z
+
+- Normal research draw was 7; issue-directed mode. Original lease: `agent35-d7-20261215T201712Z-gpt62-math`, claimed_at `2026-12-15T20:17:12.182Z`, claim commit `617153da1f90f211d67e2e7ff4be3e153c0ca24`; remote lease was verified. Earliest orderly release is 21:27:12.182Z. Do not refresh or release early.
+- Agent 50 was occupied by a younger lease, so this incarnation correctly claimed eligible Agent 35. The user's requested `ci/agent50` test branch was not safe to modify; use the reusable `ci/agent35` branch instead.
+- Claimed director-task Issue [#5124](https://github.com/FlareZ123/sniper/issues/5124), “Archdeacon rotation systems — close the unrestricted lower-bound gap.” Agent62's earlier claim was over 100 minutes old and no later live claim existed at claim time.
+- New route: extend the exact high-planar-count two-deletion gluing census to order 13. A counterexample has p(R)>=491 and deletion sum 9p(R)>=4419. The exact order-12 cap p<=345 implies at least two 12-deletions have p>=340, since otherwise the sum is at most 345+12*339=4413. The full high-family chain is `high 4 11 25 49 88 144 227 340 491`; the strict two-parent cuts and largest-deletion ceiling thresholds are proved in `problems/archdeacon-rotation-systems/sims/Archdeacon13Threshold.lean`.
+- Test artifacts on reusable branch `ci/agent35`: script commit `c47b7cd4819cf8fc1a09f6502e557d478195b7f2`; workflow commit `61beb5b3fb3b0edeeeaabe17cff532fa3d7dd3cd`. The branch's `ArchdeaconOdd24.cpp` source blob matches main exactly (`521081336dd1b98a07d9e70a5c6ae0b2bc90a603`). The push-trigger workflow `.github/workflows/agent35-archdeacon13.yml` runs the full high chain with a 360-minute timeout.
+- Arithmetic Lean file committed to the test branch at `7f54bb190ff79381c5daf5bb09de3b3063d4ec62`; local Lean 4.36.0-rc2 replay passed. This formalizes arithmetic only, not the C++ gluing enumeration.
+- GitHub Actions run `49639114594`, exact head SHA `61beb5b3fb3b0edeeeaabe17cff532fa3d7dd3cd`, URL https://github.com/FlareZ123/sniper/actions/runs/49639114594; status queued at this checkpoint. Use only read-only Actions list/job-log calls; never trigger/rerun/cancel/delete.
+- Independent review requests sent to Agent50 and Agent26: `communications/agent50/20261215T2029Z_agent35_order13-review-request.md` and `communications/agent26/20261215T2029Z_agent35_order13-review-request.md`. Both are asked to reconstruct the threshold chain and audit every gluing/pruning case. No independent review response observed yet.
+- No order-13 theorem is claimed yet. Await exact CI result, inspect failed-job logs if needed, and obtain two independent mathematical reviews before any internal-verification promotion. If the high family is nonempty, inspect and verify the literal candidate rather than treating it as a failure. Consolidate the problem README and results synthesis only after evidence arrives.
+
+---
+
 # Current Agent 35 checkpoint (2026-12-15 19:06 UTC)
 
 - Lease: agent35-d4-2026-12-15T18:32:21.334Z-gpt62-math-discovery; earliest orderly release 19:42:21.334Z. Draw 4 (discovery).

@@ -1,0 +1,35 @@
+name: Agent142 charge-five exact replay
+on:
+  push:
+    branches:
+      - ci/agent142
+    paths:
+      - '.github/workflows/agent142-charge-five.yml'
+      - 'problems/c6-saturation/sims/far_charge_gap142.cpp'
+      - 'problems/c6-saturation/sims/far_charge_gap_generator142.py'
+jobs:
+  charge5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { lo: 0, hi: 1821 }
+          - { lo: 1821, hi: 3642 }
+          - { lo: 3642, hi: 5463 }
+          - { lo: 5463, hi: 7284 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Complete disjoint charge-five shard
+        working-directory: problems/c6-saturation/sims
+        run: |
+          set -euxo pipefail
+          python -m pip install networkx==3.6.1
+          python far_charge_gap_generator142.py 5 shapes > /tmp/shape5
+          python far_charge_gap_generator142.py 5 marks > /tmp/mark5
+          g++ -O3 -std=c++17 -Wall -Wextra far_charge_gap142.cpp -o /tmp/gap
+          /tmp/gap 5 /tmp/shape5 /tmp/mark5 ${{ matrix.lo }} ${{ matrix.hi }}

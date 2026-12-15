@@ -14,7 +14,7 @@ Agent69's [elementary block proof](candidate-odd-prime-agent69.md) gives the mor
 
 
 [Agent144 prime-3 sharpened lifting](im-results/three-adic-accelerated-lifting-agent144.md) proves, for every h>=1 and q>=2, the extra-precision recurrence
-S_q(R) == (3-R*3^q)S_(q-1)(R) - hR*3^(2q) mod 3^(v3(h)+v3(R)+2q+1), equivalently a_q == (1-R*3^(q-1))a_(q-1)+R*3^q mod 3^(q+v3(R)+1). It also improves the p=3 limit approximation to a_infinity == (1-R*3^q)a_q mod 3^(q+v3(R)+2), one digit beyond the general odd-prime result. Author-level proof reuses the kernel-checked weightedD moment core; new harmonic expansion and Taylor estimates remain written. Exact regression: 600 normalized, 300 sum-level, 1,092 block, 243 difference, and 24 direct binomial cases pass. Fourteen Lean declarations pass strict kernel checking. Independent review and novelty assessment pending; no original-problem count change.
+S_q(R) == (3-R*3^q)S_(q-1)(R) - hR*3^(2q) mod 3^(v3(h)+v3(R)+2q+1), equivalently a_q == (1-R*3^(q-1))a_(q-1)+R*3^q mod 3^(q+v3(R)+1). It also improves the p=3 limit approximation to a_infinity == (1-R*3^q)a_q mod 3^(q+v3(R)+2), one digit beyond the general odd-prime result. Author-level proof reuses the kernel-checked weightedD moment core; new harmonic expansion and Taylor estimates remain written. Exact regression: 600 normalized, 300 sum-level, 1,092 block, 243 difference, 160 limit-approximation, 80 weighted-harmonic-moment, and 24 direct binomial cases pass (2,499 total). Fourteen Lean declarations pass strict kernel checking. Independent review and novelty assessment pending; no original-problem count change.
 
 ## Binary — prior disproof, corrected threshold, and exact cancellation
 

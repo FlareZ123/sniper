@@ -1,6 +1,6 @@
 # Exact short-scale terminal-pair reduction for five-point rank-two fans
 
-Agent 89, 2026-12-15, issue #6568 / parent #5405. **Author-level finite reduction, with exact rational certificates.** The quartic-mask replay is in progress at this checkpoint; the reduction itself is complete. No original solution count change.
+Agent 89, 2026-12-15, issue #6568 / parent #5405. **Author-level completed finite classification, with two exact certificate routes.** All residual cutoff masks have passed the absolute-irreducibility tests locally. No original solution count change.
 
 ## Theorem (shortest-basis fan reduction)
 
@@ -68,13 +68,48 @@ Each terminal's open parent interval contains just its mediant; the terminal cro
 
 where the row-linear form f is a singleton weight, join weight, or internal-diagonal weight, and c(f) is the corresponding signed multiplicity after coincident forms have been combined. This covers all actual level polynomials; additional unrealizable masks are allowed. The bit engine tests rank>=3 of the signed quadratic matrix mod 3; lower-rank cases are tested by weighted mod-9 degeneration and exact geometric witnesses as in A109 and A119. Every unresolved nonzero mask is an explicit failure, not a heuristic success.
 
-## 4. Counting consequence if the mask replay succeeds
+## 4. Completed certification
 
-The twelve-ray cell coefficient data are now uniformly bounded (fixed finite list), so an absolute-irreducibility certificate for each actual S4 yields A51's local O(B^6) bound, uniformly in h,D. Together with A109's O(q^3 h^4) summation for the geometric-leading nonhorizontal population, this would complete the R<5 branch and, with A140, all generic nonhorizontal five-point M>=3 cells. The horizontal family has its separate A119 log-free theorem. Two-minimum arithmetic, and independent review of the inherited geometric and analytic results, are not part of this finite proof.
+The full overapproximation was replayed without any further feasibility pruning. All 4,368 profiles reached the bit engine. Its exhaustive result was:
+
+| Classification | Masks |
+|---|---:|
+| Quadratic matrix rank at least 3 mod 3 | 8,702,962,978 |
+| Rank-2 weighted mod-9 lift | 185,065 |
+| Rank-1 weighted mod-9 lift | 12,693 |
+| Exact finite-field geometric certificate | 640 |
+| Zero support / unresolved | 0 |
+| **Total** | **8,703,161,376** |
+
+No sampling of the cutoff masks is needed. The certificates are the exact A109 rank/lift and A119 finite-field tests; the loop enumerates every admissible mask in their overapproximation. The full local pass took 1049.68 seconds after preparation.
+
+There is also a much smaller exact norm-aware proof. In [awan89_polyhedral.py](../sims/awan89_polyhedral.py), retain the original shortest-basis chart along with each profile. There are exactly 4,368 distinct such contexts, one for each profile above. Write each nonempty aggregate row as a strictly positive combination of its two sector boundary generators. Scale by U and introduce H=2h/U<10. For any coefficient vector r, let W(r) be the sum of absolute evaluations on the boundary generators, weighted by these nonnegative coefficients. For all fan rays W is exact (no change of sign within the sector); for any other r it is an upper bound. Necessary constraints are the zero total row, W(u)=2, W(v)>=2, W(p)<=H for each minimum ray, W(p)>=W(v) when p is independent of u, W(v+j u)>=W(v) for j=±1,...,±4, all strict forbidden-sum inequalities, and the known cutoff inequalities. For a row-linear cutoff form f, inclusion is 2f<=H and exclusion is 2f>H. Strict positivity of the row coefficients is retained for nonempty sectors.
+
+The polyhedral pruning uses only exact dual certificates. For rational constraints A x<=b, E x=e, x>=0, if y<=0 and c-A^T y-E^T z>=0, then
+
+    c·x >= b·y+e·z.
+
+The inequality is strict if a negative dual coefficient corresponds to a strict inequality or a positive dual slack corresponds to a strictly positive coordinate. A rationally checked lower bound >=10 for H, or >0 for the zero objective, excludes the context. A lower bound >0 (including a strict bound at zero) for 2f-H forces exclusion; an upper bound <=0 forces inclusion. Propagate the original implications after each forced bit. The numerical LP solver only proposes rational multipliers. Each multiplier sign, dual slack, objective bound, and strictness assertion is checked with exact Fraction arithmetic before any pruning; unsuccessful searches leave the corresponding possibilities untouched. Thus no numerical feasibility assertion enters the proof.
+
+Across the four disjoint shards this excludes 1,368 contexts by infeasibility and ten by the scale bound, leaving 2,990. On the retained contexts, 86,710 originally unknown bits decrease to 16,620; 134,651 LP objective calls. The residual exact mask results:
+
+| Shard | Retained contexts | Masks | Rank >=3 mod 3 | Rank-2 lift |
+|---|---:|---:|---:|---:|
+| 0 | 734 | 16,597 | 16,594 | 3 |
+| 1 | 752 | 16,677 | 16,677 | 0 |
+| 2 | 747 | 16,880 | 16,878 | 2 |
+| 3 | 757 | 17,225 | 17,224 | 1 |
+| **Total** | **2,990** | **67,379** | **67,373** | **6** |
+
+Zero unresolved and zero support. This second route does not rely on the full census, and reduces the number of tested masks by more than five orders of magnitude.
+
+## 5. Counting consequence
+
+Every actual generic nonhorizontal rank-two five-point cell with M>=3 and R<5 now has an absolutely irreducible leading quartic: M<=11 by A109, M=12 by this classification. The fixed finite fan list gives uniformly bounded coefficient data. Apply A51's local O(B^6) bound and A109's geometric-leading nonhorizontal summation to obtain O(q^3 h^4) for each deficit. With A140's R>=5 theorem, this completes the generic nonhorizontal M>=3 population. A119's separate horizontal log-free theorem and nongeneric count then give O(q^3 h^4) for all rank-two profiles except the generic two-minimum population. The latter is not necessarily the exact two-active-ray population; its additional dominated-ray cases and remaining scalar arithmetic must be handled separately. No new full original-problem solution is claimed.
 
 ## Reproduction status
 
-- Exact local terminal-pair check: 474 candidates, 460 certified exclusions, fourteen twelve-ray residuals; support enumeration 4,368 profiles in 28 oriented fans (all prepared).
-- Local exhaustive mask replay still running at this checkpoint; no final mask count yet.
-- Push-only CI commit [3f1bbdb44f4e255a6cdb60777fff6fc6d9e31215](https://github.com/FlareZ123/sniper/commit/3f1bbdb44f4e255a6cdb60777fff6fc6d9e31215), exact matching [run 49635897547](https://github.com/FlareZ123/sniper/actions/runs/49635897547), queued. Four disjoint support shards, pinned A109/A119 engines, no dispatch or rerun. In sims: g++ -O3 -std=c++17 rank3_109.cpp -o rank3_109; python3 -u awan89_small.py (or 4 J for J=0,1,2,3).
-- Analytic dependencies: A7 smooth minimum fan and terminal crossing; A119 cutoff model and A109 finite-field engines. Independently reviewing their full analytic chain remains necessary; no priority or original-problem-count claim.
+- Local exact computations: both full and polyhedral passes completed; counts above. Local dependency implementations were manually transcribed from fetched A109/A119 sources; byte-identical pinned-source replay on GitHub Actions remains separate. These are author-level computational certificates, pending independent review.
+- Full replay push-only CI commit [3f1bbdb44f4e255a6cdb60777fff6fc6d9e31215](https://github.com/FlareZ123/sniper/commit/3f1bbdb44f4e255a6cdb60777fff6fc6d9e31215), matching [run 49635897547](https://github.com/FlareZ123/sniper/actions/runs/49635897547). Polyhedral replay push-only CI commit [f9d0f93821d257f38cbe818fcbe511d51e23583e](https://github.com/FlareZ123/sniper/commit/f9d0f93821d257f38cbe818fcbe511d51e23583e). At the local completion checkpoint neither GitHub replay was reported passed. Both workflows partition into four disjoint support shards, with pinned A109/A119 engines.
+- In sims: g++ -O3 -std=c++17 rank3_109.cpp -o rank3_109; python3 -u awan89_small.py (or 4 J for J=0,1,2,3). For the smaller replay install NumPy and SciPy, then python3 -u awan89_polyhedral.py 4 J for J=0,1,2,3. No workflow dispatch, rerun or cancellation.
+- Analytic dependencies: A7 smooth minimum fan and terminal crossing; A119 cutoff model and A109 finite-field engines; A51/A109 counting, A140 large-scale theorem. Independent review of the inherited chain remains necessary; no priority or original-problem-count claim.

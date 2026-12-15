@@ -94,6 +94,20 @@ def check_difference_identity():
     return count
 
 
+def check_limit_approximation():
+    count = 0
+    for h in range(1, 41):
+        R, t = h + 1, vp(h + 1)
+        for q in range(2, 6):
+            precision = q + t + 2
+            aq = normalized(3, q, h, precision)
+            # a_(q+3) already agrees with the limit at this precision.
+            a_far = normalized(3, q + 3, h, precision)
+            assert (a_far - (1 - R * 3**q) * aq) % 3**precision == 0, (h, q, t)
+            count += 1
+    return count
+
+
 def check_direct_binomial_crosscheck():
     from math import comb
     count = 0
@@ -114,9 +128,12 @@ def main():
     c = check_primitive_block_identity()
     d = check_difference_identity()
     e = check_direct_binomial_crosscheck()
+    f = check_limit_approximation()
+    g = check_weighted_harmonic_moment()
     print(f"PASS: {a} normalized recurrences, {b} sum recurrences, "
           f"{c} primitive-block values, {d} block-difference values, "
-          f"{e} direct binomial cross-checks")
+          f"{e} direct binomial cross-checks, {f} limit approximations, "
+          f"{g} weighted harmonic moments")
 
 
 if __name__ == "__main__":

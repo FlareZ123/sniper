@@ -127,7 +127,7 @@ f(3/20)=171/460>47/128, with exact difference 171/460-47/128=67/14720. Thus 1+m_
 
 The exact rational comparison
 2595575/7312896-10/29=2142715/212073984>0
-establishes the assertion. This lets the central checker use the explicit radical m_s=2a/[3-a+sqrt((3-a)^2-4a)] directly throughout the small-deficit region, without solving either the skew cubic or the D=4 endpoint equation.
+establishes the assertion. This lets the central checker use the explicit radical m_s=2a/[3-a+sqrt((3-a)^2-4a)] directly throughout the small-deficit region, without solving either the skew cubic or the D=4 endpoint equation. The exact rational constants are kernel-checked in [the Lean arithmetic certificate](../sims/singleton_small_deficit_agent13.lean); it checks the cross-products and root-bracketing comparisons only, not the analytic monotonicity or geometric reduction.
 
 
 ### Revised central checker and replay
