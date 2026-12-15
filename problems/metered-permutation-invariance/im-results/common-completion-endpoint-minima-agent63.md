@@ -14,7 +14,7 @@ The exact minimum is
     B+\min(0,os),&o<g.
   \end{cases}
 \]
-Both assertions are proved: every admissible offset has contribution at least \(\mu\), and at least one admissible offset attains \(\mu\). For any finite list of independent blocks, the sum of these local minima is the exact minimum over all aligned admissible completion vectors. In particular, the local minimizers can be chosen **simultaneously**; this is stronger than separately lower-bounding each block while leaving compatibility implicit.
+Every admissible offset has contribution at least \(\mu\), and a deterministic rule attains it: use \(x=o\) when saturated; otherwise use \(x=0\) for \(s\ge0\), and \(x=o\) for \(s<0\). For any finite list of independent blocks, applying this rule blockwise gives one aligned admissible completion vector attaining the sum of local minima. This proves simultaneous attainability, not merely separate lower bounds with an implicit compatibility assumption.
 
 ## Parking-transfer specialization
 
@@ -30,12 +30,12 @@ and a full block contributes \(c_jv_j\). The theorem shows that summing these en
 
 ## Verification
 
-- Lean 4.36.0-rc2, --trust=0 --error=hasSorry -DwarningAsError=true: PASS.
-- Four principal theorems are kernel-checked: endpoint_lower, endpoint_attained, total_lower, total_attained.
+- Lean 4.36.0-rc2, --trust=0 --error=hasSorry -DwarningAsError=true: PASS locally.
+- Six principal theorems are kernel-checked: endpoint_lower, minimizingOffset_admissible, minimizingOffset_attains, total_lower, minimizingOffsets_aligned, total_attained.
+- The minimizing offsets are explicit executable functions, not a nonconstructive existence choice. The constructive attainment theorems report only propext; the lower-bound theorems also report standard Classical.choice and Quot.sound. No sorryAx or unsafe.
 - A mixed-sign three-block example is computed exactly, including one saturated block.
-- Axiom reports use only standard propext, Classical.choice (for the ordered-integer minimum in the lower-bound proof), and Quot.sound; no sorryAx or unsafe.
 - Source: [MeteredCommonCompletion63.lean](../sims/MeteredCommonCompletion63.lean).
-- Push-triggered CI: [run 49571413077](https://github.com/FlareZ123/sniper/actions/runs/49571413077), exact head 7d84f25208fdb51c879e6e1d6f66adc68c9fb810; status was queued at submission. This run tests the source on ci/agent63.
+- Push-triggered CI on ci/agent63: [run 49572439801](https://github.com/FlareZ123/sniper/actions/runs/49572439801), exact head 00faeda6d41d01536a5d56aba99f681fdcd6d909. Status was queued at submission; this run tests the constructive source revision.
 
 ## Remaining boundary
 

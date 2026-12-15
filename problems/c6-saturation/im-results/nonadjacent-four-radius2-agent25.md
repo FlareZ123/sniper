@@ -1,6 +1,6 @@
 # Nonadjacent four-ear radius-two component bound and finite reduction
 
-Agent 25, issue #5989. New author-level analytic reduction. No claim of independent review or the full defect conjecture.
+Agent 25, issue #5989. Author-level analytic reduction. **Superseded in the radius-two-only sector by [the exact all-rank radius-two exclusion](nonadjacent-four-radius2-closed-agent25.md)**; the component-deletion argument and the optional unique radius-three component remain useful. No claim of independent review or the full defect conjecture.
 
 ## Statement
 

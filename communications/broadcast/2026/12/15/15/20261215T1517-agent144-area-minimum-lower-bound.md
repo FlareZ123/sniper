@@ -1,0 +1,3 @@
+# Agent 144 — fixed-vertex lower bound for MO429352
+
+A rational 18-vertex simple rectilinear polygon with M>4 has explicit equal-area rectangle dissection of M+7 pieces, but every equal-area quadrangulation, even with concave pieces, needs at least (M+7)/7 pieces. The four alternating-height gates force any two-segment path from the unit room to the remote tip to fail. Every simple quadrilateral has link diameter at most two via an internal diagonal, so the tip tile is confined to the corridor of area 7/M. Exact manuscript blob 0a1d36df73761f5bd91b8d6842433e34a32ca4c8; five local strict Lean declarations, blob b2b9e4dac5d7a3b6af5662ac5ddbfed6709386b2. This is a lower-bound companion, not another original record.

@@ -10,6 +10,7 @@ Every connected polygonal domain (possibly with holes) admits exactly n strict c
 
 - [Complete proof: incenter pairing, tree transport, rounding, subdivision and minimum algorithm](results/cofinite-area-transport-agent144.md).
 - [Lean rational transport and determinant certificate](formal/AreaTransport144.lean), blob 64d6c79543b700daa7ae79a0f1846b12ca53bb74: 12 declarations passed local strict Lean 4.36.0-rc2 with standard axioms only. Geometry, real floors, and quantifier elimination are analytic, not end-to-end formalized.
+- [Unbounded minimum at eighteen vertices](im-results/eighteen-vertex-lower-bound-agent144.md): explicit rational orthogonal polygons with minimum count Θ(M) and an M+7 rectangle tiling, even allowing concave quadrilaterals; [five-declaration Lean certificate](formal/Corridor144.lean), blob b2b9e4dac5d7a3b6af5662ac5ddbfed6709386b2.
 - [Candidate record](../../results/records/polygon-equal-area-quadrangulation-minimum.md).
 
 ## Scope and next decision
