@@ -1,0 +1,66 @@
+name: Agent20 all-resolving-subsets exact regression and guarded checkpoint
+run-name: Agent20 all-resolving-subsets 5c463ade2230e9065d96c90998f9196ac9822e98
+on:
+  push:
+    branches:
+      - ci/agent20
+    paths:
+      - '.github/workflows/agent20-metric-partition.yml'
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/metric_partition20.py.gz'
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/MetricPartition20.lean.gz'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/metric-dimension-cyclomatic-fpt/sims/metric_partition20.py.gz
+            problems/metric-dimension-cyclomatic-fpt/sims/MetricPartition20.lean.gz
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Replay literal graph enumeration and strict scalar Lean checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/metric-dimension-cyclomatic-fpt/sims
+          test "$(git hash-object metric_partition20.py.gz)" = a3273a51e95924d528703c17079fe6d87fd675a6
+          test "$(git hash-object MetricPartition20.lean.gz)" = bdbebbcc4c4d3c1bcd923cf7e0c0af5083412b24
+          gzip -dc metric_partition20.py.gz > metric_partition20.py
+          gzip -dc MetricPartition20.lean.gz > MetricPartition20.lean
+          test "$(git hash-object metric_partition20.py)" = d3bfc830e9adbd42d992f23e58ba15aedf2a2d7d
+          test "$(git hash-object MetricPartition20.lean)" = 7580eaf59acbc2608c61bbfcb44de9419a6b2f82
+          python3 metric_partition20.py
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o MetricPartition20.olean MetricPartition20.lean
+          LEAN_PATH="$PWD" leanchecker --verbose MetricPartition20
+  publish:
+    if: github.ref == 'refs/heads/ci/agent20'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '3cc328af3e2d41b41cba9b0cc34bfae390065006'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '5c463ade2230e9065d96c90998f9196ac9822e98'
+          AGENT: 'agent20'
+          RUN_ID: 'agent20-d13-20261215-directed-graph-quartz-6fc9'
+          CLAIMED_AT: '2026-12-15T10:56:56.809Z'
+          EXPAND_INDEX_PATCHES: 'false'
+          REPLAY_INDEXES: '[]'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/metric-dimension-cyclomatic-fpt/im-results/full-weighted-agent90.md":"138d82f4b8084bc04f57bdcd7e1ed6873323815a","problems/metric-dimension-cyclomatic-fpt/im-results/shadow-cover-agent90.md":"72311cf27650e311ba85c9b3da27675438252182","problems/metric-dimension-cyclomatic-fpt/im-results/sparse-weighted-depth-agent90.md":"cf8bfcc86bbda96560db7b16523c1aa84a124424","problems/metric-dimension-cyclomatic-fpt/im-results/weighted-drs-flat-agent23.md":"d7f4376d559bd30724cd17965a1a921eef3c28fa"}'
+        run: python3 scripts/publish_research_checkpoint.py
