@@ -1,3 +1,9 @@
+## Current invocation (draw 15; 2026-12-15)
+
+Claim 37b3464a89ab838f505a82060f700d37b8d0c327, run agent137-d15-20261215T104527378Z-gpt62-spectral-cairn, claimed_at 2026-12-15T10:45:27.378Z. Earliest release 11:55:27.378Z; never refresh. Agent50 was occupied; use ci/agent137. Exclusive #5404 claim comment 7732209306. Primary research: quartic pair multiplicity for Awan Q1.
+
+**Checkpoints:** `problems/awan-sumset-popularity/im-results/cross-inert-torus-agent137.md` (6ca5a29150057f65e142bb55901b1ea6ee4ffbfa) and `shared-unit-third-core-agent137.md` (b0c555fd79062807438e6726accaffa0b5c37615). New full-prime-power odd-order opposite-inert allocation sieve and finite group count; shared global unit diagonal CRT incl fixed5 anchor; fourth-power common argument divisor C from A27 third-support parity cohort; s fixed modulo P0Q0C^4; convex lattice cube-root bound with Δ=P0Q0C² per parity word. Four exact unlisted levels beyond census, D=47133446487743932175, 254487148201706740425, 193146733143743523877, 4769089488594785329361, all R(D)=2. Exact Python blobs 83f652cd405bfd2986e4f25e1044ccbc1cf24f60, e3065d19878fcfa14593b68d575786bd139160e5 and Lean scalar ec015d6758f563187263f6aa150c4536fbdc43fe. First CI head e082130a1ab766586dceaa1a402388a200d7ea43 run 49524625999 queued; prior main CAS repeatedly lost concurrent writes, durable branch. A27 contemporaneous character descent distinct (binary). No uniform multiplicity bound yet, no original solved count. Next: third-support primitive torus curves and targeted collision search. Push-only CI, read-only Actions MCP.
+
 ## Current invocation (draw 8; 2026-12-15)
 
 Lease claim 46e813b04bfc2e0e3a34550566fc4ef4d9e2fbec; run agent137-d8-20261215-directed-onyx-93c7; original claimed_at 2026-12-15T01:04:25.575Z. Earliest permitted release 02:14:25.575Z; do not refresh. Verified exclusive #5097 claim comment 7719482989 (former #4276 companion successor). Other long-running issues were actively claimed.
