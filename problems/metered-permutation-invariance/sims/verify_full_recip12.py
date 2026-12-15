@@ -57,7 +57,7 @@ def read(path):
         elif m:=MOMENT.fullmatch(line):
             k,scale,num=map(int,m.groups())
             assert fullmode and not gridstage and k==len(ordinary)-1
-            assert scale==65536 and 0<num<=scale*cap*n**t*(65537**t)//(65536**t)
+            assert scale==65536 and 0<num<=scale*cap*(n+n-L)**t*(65537**t)//(65536**t)
             E=F(num*ordinary[k][4],cap*scale)
             prefix[k]=E
             finite[k+t]=E
