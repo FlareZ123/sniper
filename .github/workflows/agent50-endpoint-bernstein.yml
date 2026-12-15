@@ -31,3 +31,5 @@ jobs:
           lean-version: "4.36.0-rc2"
       - name: Kernel-check coefficient recurrence
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/EndpointBernstein50.lean
+
+# Push-triggered validation is intentionally isolated to ci/agent50.
