@@ -1,4 +1,4 @@
-"Independent exact audit of the defect-two divisor parametrization.
+"""Independent exact audit of the defect-two divisor parametrization.
 
 This checker uses prime-factor exponent expansion for divisors, then compares
 that parametrization against a direct scan of all omitted-index pairs using
@@ -94,7 +94,6 @@ def check_cubic_witness(g):
     A, B, delta = s * s + s + 1, s * s - s, s ** 3
     assert A + B - 1 == 2 * s * s
     assert A * B == s * (s ** 3 - 1)
-    # The normalized residual is (1+t/s)^2: both value and derivative vanish.
     assert delta * (delta - 1) - 2 * s * s * s * (delta - 1) + A * B * s * s == 0
     assert 2 * s * s * (delta - 1) - 2 * A * B * s == 0
     assert r * r * (d0 - r - 1) == ell * (r * r + 4 * d0)
