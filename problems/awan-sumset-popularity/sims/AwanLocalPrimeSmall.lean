@@ -9,3 +9,5 @@ theorem local_rigid_5 : localRigid 5 := by decide
 theorem local_rigid_7 : localRigid 7 := by decide
 theorem local_rigid_11 : localRigid 11 := by decide
 theorem local_rigid_13 : localRigid 13 := by decide
+
+-- Trigger CI against the workflow with the Lean step after toolchain setup.
