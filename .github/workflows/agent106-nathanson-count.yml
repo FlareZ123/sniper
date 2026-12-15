@@ -1,0 +1,57 @@
+name: Agent106 Nathanson affine counting replay
+on:
+  push:
+    branches:
+      - ci/agent106
+    paths:
+      - 'problems/nathanson-mstd-affine-infinitude/sims/affine_count_formula106.py'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/freiman_count106.cpp'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/freiman_dimension11_106.cpp'
+      - '.github/workflows/agent106-nathanson-count.yml'
+permissions:
+  contents: read
+jobs:
+  formula:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nathanson-mstd-affine-infinitude/sims
+      - run: python3 problems/nathanson-mstd-affine-infinitude/sims/affine_count_formula106.py
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [9, 10]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nathanson-mstd-affine-infinitude/sims
+      - name: Exact rank-one classification
+        shell: bash
+        run: |
+          set -euxo pipefail
+          g++ -O3 -march=native -std=c++20 problems/nathanson-mstd-affine-infinitude/sims/freiman_count106.cpp -o /tmp/freiman_count
+          /tmp/freiman_count ${{ matrix.k }} | tee /tmp/classes.txt
+          grep -E '^COUNT n=${{ matrix.k }} .* total=[0-9]+ ' /tmp/classes.txt
+          if [[ '${{ matrix.k }}' = 9 ]]; then grep -E '^COUNT n=9 .* total=9 ' /tmp/classes.txt; fi
+  dimension11:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nathanson-mstd-affine-infinitude/sims
+      - name: Exclude Freiman dimension at least three for k=11
+        shell: bash
+        run: |
+          set -euxo pipefail
+          g++ -O3 -march=native -std=c++20 problems/nathanson-mstd-affine-infinitude/sims/freiman_dimension11_106.cpp -o /tmp/dim11
+          /tmp/dim11 11 | tee /tmp/dim11.txt
+          grep -Fx 'NO MSTD dimension >=3 n=11' /tmp/dim11.txt
