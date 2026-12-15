@@ -21,6 +21,6 @@ jobs:
           g++ -O3 -march=native -std=c++17 -Wall -Wextra -Werror
           problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-seven-census-agent138.cpp
           -o "$RUNNER_TEMP/ord7"
-      - name: Verify pinned census and monotonicity through genus 50
+      - name: Verify pinned census and monotonicity through genus 60
         run: |
-          "$RUNNER_TEMP/ord7" 50
+          "$RUNNER_TEMP/ord7" 60
