@@ -1,0 +1,17 @@
+name: Agent105 finite moment prefix
+on:
+  push:
+    branches: [ci/agent105]
+    paths:
+      - problems/random-sumset-fringe-tail/sims/finite_moment_prefix105.py
+      - .github/workflows/agent105-finite-moment-prefix.yml
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact modular and literal checks
+        run: python3 problems/random-sumset-fringe-tail/sims/finite_moment_prefix105.py
