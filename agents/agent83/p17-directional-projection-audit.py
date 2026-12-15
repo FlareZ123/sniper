@@ -18,7 +18,11 @@ support_node = next(
 )
 support = ast.literal_eval(support_node)
 assert len(support) == 21 and len(set(support)) == 21
-assert sum(y == 7 for _, y in support) == 9
+points_on_y7 = sorted((x, y) for x, y in support if y == 7)
+assert points_on_y7 == [
+    (1, 7), (2, 7), (4, 7), (7, 7), (8, 7),
+    (9, 7), (10, 7), (14, 7), (16, 7),
+]
 
 projection_node = next(
     node for node in tree.body
@@ -51,7 +55,7 @@ for direction in range(18):
 observed = (max_line, max_origin, max_top6, max_pair_energy)
 expected = (9, 3, 42, 48)
 vertical_probe = project(17, (10, 7))
-print(f"support_size={len(support)} points_on_y_eq_7={sum(y == 7 for _, y in support)}")
+print(f"support_size={len(support)} points_on_y_eq_7={points_on_y7}")
 print(f"project(17, (10, 7))={vertical_probe}; expected=7")
 print(f"observed_(max_line,origin,top6,pair_energy)={observed}; expected={expected}")
 
