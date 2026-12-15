@@ -1,0 +1,39 @@
+name: Agent 41 sharp prescribed-width arithmetic
+on:
+  push:
+    branches: [ci/agent41]
+    paths:
+      - '.github/workflows/agent41-sharp-width.yml'
+      - 'problems/triangle-equal-width-quadrilaterals/formal/WidthSync41.lean'
+      - 'problems/triangle-equal-width-quadrilaterals/formal/PlankSharp41.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/triangle-equal-width-quadrilaterals/formal
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict exact-blob arithmetic replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/triangle-equal-width-quadrilaterals/formal
+          test "$(git hash-object WidthSync41.lean)" = 5460d96e857d6a234384dfe20692a97aea64a4c8
+          test "$(git hash-object PlankSharp41.lean)" = 677027fdf97f33371ce97b050ed2910acf128ac8
+          export LEAN_PATH="$PWD"
+          for entry in WidthSync41:8 PlankSharp41:7; do
+            name="${entry%:*}"
+            count="${entry#*:}"
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$name.olean" "$name.lean" | tee "$name.log"
+            test "$(grep -c 'depends on axioms:' "$name.log")" = "$count"
+            test "$(grep -F -c '[propext, Classical.choice, Quot.sound]' "$name.log")" = "$count"
+            ! grep -q 'sorryAx' "$name.log"
+            leanchecker --verbose "$name"
+          done
