@@ -1,0 +1,51 @@
+name: Agent39 two-larger-list and flexible-edge exact proof checks
+on:
+  push:
+    branches:
+      - ci/agent39
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/SunTwoLarge39.lean'
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/sun_two_large39.py'
+      - '.github/workflows/agent39-sun-two-large.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/wang-sun-circular-restricted-sumsets
+      - name: Pin exact replay sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Checkout $(git rev-parse HEAD)"
+          cd problems/wang-sun-circular-restricted-sumsets/sims
+          printf '%s  %s\n' '6164489ebe4935710c42801c9917527e24853bbbe9a2952a7a1c73096096df44' SunTwoLarge39.lean '5d13309c6ca0713bd6c5d8342d0daca91fa43afc1ba3deb37f143e0da2bb6683' sun_two_large39.py | sha256sum --check
+      - name: Exact literal and coefficient regressions
+        run: python3 problems/wang-sun-circular-restricted-sumsets/sims/sun_two_large39.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict scalar proof and kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          cd problems/wang-sun-circular-restricted-sumsets/sims
+          ! grep -nE '\b(sorry|admit|native_decide|axiom)\b' SunTwoLarge39.lean
+          lean --trust=0 -DwarningAsError=true -o SunTwoLarge39.olean SunTwoLarge39.lean | tee "$RUNNER_TEMP/SunTwoLarge39.log"
+          ! grep -iE 'sorryAx|ofReduceBool|implemented_by' "$RUNNER_TEMP/SunTwoLarge39.log"
+          test "$(grep -c "^'SunTwoLarge39\\." "$RUNNER_TEMP/SunTwoLarge39.log")" = 14
+          LEAN_PATH="$PWD" leanchecker SunTwoLarge39
