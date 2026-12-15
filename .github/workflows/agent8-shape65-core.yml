@@ -1,0 +1,36 @@
+name: Agent 8 shape-65 tight-core extension replay
+on:
+  push:
+    branches: [ci/agent50]
+    paths:
+      - '.github/workflows/agent8-shape65-core.yml'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/build_projected_cover17.py'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/general_core_agent131.cpp'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/verify_general_core_agent131.py'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/test_shape65_core.sh'
+permissions:
+  contents: read
+jobs:
+  shape65:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/wang-yang-lu-even-blowup-inversion/sims/
+      - name: Install exact SAT dependency
+        run: |
+          set -euxo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libcadical-dev
+      - name: Replay first ten canonical cores for shape 65
+        run: |
+          set -euxo pipefail
+          bash problems/wang-yang-lu-even-blowup-inversion/sims/test_shape65_core.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent8-shape65-core-replay
+          path: problems/wang-yang-lu-even-blowup-inversion/sims/core-output/
+          retention-days: 7
