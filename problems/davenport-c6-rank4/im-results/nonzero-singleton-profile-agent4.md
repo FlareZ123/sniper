@@ -60,6 +60,16 @@ Each profile has exactly three zero-gap characters. Every zero-gap character avo
 
 The [exact Python checker](../sims/agent4_nonzero_singleton_profiles.py) independently enumerates all 480 gaps. The [Lean kernel certificate](../sims/NonzeroSingleton4.lean) checks the profile count, placement partition, all gap inequalities, the common-fiber avoidance, the exceptional non-coincidence condition, and the exact zero-gap support size using `--trust=0 --error=hasSorry -DwarningAsError=true`. These certificates prove the finite binary profile statement, not the Fourier reduction.
 
+## Signed affine incidence cancellation: a candidate bridge
+
+For each of the two fractional-only placement classes, there is an exact signed affine combination of ordinary five-subset profiles \(P\). The coefficients \(c_P\in\frac12\mathbb Z\) sum to \(1\), and their marginals reproduce the fractional shift vector: \(\sum_{P\ni g}c_P=\delta_g\). More strongly, for every forbidden character \(w\),
+\[
+\sum_{P:\,\operatorname{gap}_P(w)=0}c_P=0.
+\]
+The first combination (common pair \(C=\{5,8\}\)) has 14 nonzero terms; the second (\(C=\{5,12\}\)) has 16. The exact signed coefficients are embedded in the Python and Lean certificates. Lean checks the marginal equations and every forbidden-character cancellation.
+
+This gives an incidence-level cancellation of unsafe zero-gap characters while preserving a common \(1/2\) right-hand side, provided the minimum-orbit identities for the constituent \(P\)'s can be combined linearly. It is not yet a proof that the corresponding exterior-algebra products cancel: the high-degree term for a fixed \(w\) may carry a \(P\)-dependent product of \(H\)-only factors. The remaining bridge is to show that this factor is common up to a normalizable scalar (or to solve the stronger product-valued cancellation system using the actual-position weights). Until then, this is a rigorous combinatorial certificate and a concrete route, not a Davenport exclusion.
+
 ## Exact rational relaxation and dual classification
 
 Relax the integral profile search by fixing \(\delta_g=-1\) on the common pair \(C\), allowing arbitrary rational \(\delta_g\ge0\) on the other ten types, and imposing \(\sum_{g\notin C}\delta_g=5\). For \(H_w=\{g:w\cdot g=1\}\), put
