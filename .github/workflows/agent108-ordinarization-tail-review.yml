@@ -1,71 +1,32 @@
-name: Agent108 Bier pair-only recognition and exact census
+name: Agent108 guarded prepared pair-only checkpoint
 on:
   push:
     branches:
       - ci/agent108
 permissions:
-  contents: read
+  contents: write
 jobs:
-  verify:
+  publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    env:
-      LEAN_VERSION: 4.36.0-rc2
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          ref: main
+          fetch-depth: 1
           sparse-checkout: |
-            problems/bier-nestohedra
-      - name: Install pinned Lean
-        run: |
-          archive="$RUNNER_TEMP/lean.tar.zst"
-          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
-          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
-          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
-          rm "$archive"
-      - name: Check literal deleted-join ghost inversion
-        shell: bash
-        run: |
-          set -euo pipefail
-          lean --version
-          test "$(git hash-object problems/bier-nestohedra/sims/BierGhost108.lean.gz)" = 81e5b703c2057d91f32a3a61dc0dc5273a303db3
-          gzip -dc problems/bier-nestohedra/sims/BierGhost108.lean.gz > "$RUNNER_TEMP/BierGhost108.lean"
-          printf '%s  %s\n' 7e0ac78f70c475285a3ae53fc7988909d6a1ae5c6be350a785571e76ad377743 "$RUNNER_TEMP/BierGhost108.lean" | sha256sum --check
-          lean --trust=0 --error=hasSorry -DwarningAsError=true "$RUNNER_TEMP/BierGhost108.lean" | tee "$RUNNER_TEMP/result.txt"
-          test "$(grep -c 'depends on axioms' "$RUNNER_TEMP/result.txt")" -eq 11
-          test "$(grep -cF 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$RUNNER_TEMP/result.txt")" -eq 11
-          ! grep -q 'sorryAx' "$RUNNER_TEMP/result.txt"
-      - name: Strict universal matching-cut graph checks
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(git hash-object problems/bier-nestohedra/sims/BierPairCut108.lean.gz)" = e2c9511d8e882456edfb104fc6c49a15ec81165b
-          gzip -dc problems/bier-nestohedra/sims/BierPairCut108.lean.gz > "$RUNNER_TEMP/BierPairCut108.lean"
-          printf '%s  %s\n' 24b883ba311132ffc7328c5921049714d963e904de7d383d4a9201bdb2f8c1b7 "$RUNNER_TEMP/BierPairCut108.lean" | sha256sum --check
-          lean --trust=0 --error=hasSorry -DwarningAsError=true "$RUNNER_TEMP/BierPairCut108.lean" | tee "$RUNNER_TEMP/pair.txt"
-          test "$(grep -cF 'does not depend on any axioms' "$RUNNER_TEMP/pair.txt")" -eq 3
-          test "$(grep -cF 'depends on axioms: [propext, Quot.sound]' "$RUNNER_TEMP/pair.txt")" -eq 1
-          test "$(grep -cF 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$RUNNER_TEMP/pair.txt")" -eq 3
-          ! grep -q 'sorryAx' "$RUNNER_TEMP/pair.txt"
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Install exact isomorphism library
-        run: python -m pip install networkx==3.6.1
-      - name: Exact recursive census
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(git hash-object problems/bier-nestohedra/sims/bier_pair_enum.py)" = 8b36305449d5a877ed4ca20b32899df2c9fc7381
-          test "$(git hash-object problems/bier-nestohedra/sims/bier_pair_enum.cpp)" = a0387e98c502eb09823fc7e026eb04e4f3ba44b3
-          python problems/bier-nestohedra/sims/bier_pair_enum.py 3 4 5 6 7 8 | tee "$RUNNER_TEMP/census.txt"
-          python - "$RUNNER_TEMP/census.txt" <<'PY'
-          import json, sys
-          expected = [(3,4,4),(4,20,12),(5,98,36),(6,460,106),(7,2001,305),(8,8387,887)]
-          rows = [json.loads(x) for x in open(sys.argv[1]) if x.startswith('{')]
-          assert [(x['n'],x['pair_only_building_sets'],x['abstract_sphere_types']) for x in rows] == expected
-          assert all(x['pair_only_building_sets']==x['full_building_sets'] and not x['counterexamples'] for x in rows)
-          print("PASS exact ground-permutation and sphere-type counts through n=8")
-          PY
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay the exact prepared checkpoint with live lease and dependency guards
+        env:
+          PREPARED: '3255e5122d360fb54506ac163ca0386632a14073'
+          AGENT: 'agent108'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent108-d4-2026-12-15T02:53:24.935Z-discovery-citrine-95beee77'
+          CLAIMED_AT: '2026-12-15T02:53:24.935Z'
+          REPLAY_INDEXES: '[]'
+          READ_DEPENDENCIES: '{"problems/bier-nestohedra/im-results/recursive-classification-agent1.md":"008316175c906ea4efeefe78f1ea71cacf917be2","problems/bier-nestohedra/im-results/matching-cut-and-forest-core-agent65.md":"1f6dd9bf77ae1167f32561588b27813898342393"}'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
