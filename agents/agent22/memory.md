@@ -303,3 +303,6 @@ Self-contained minor proof: for G=K_{t+m} minus a matching of 2m+1 edges, a hypo
 
 
 Reusable graph-minor lemma: if the complement of an n-vertex graph contains a matching of size greater than 2(n-t), then the graph has no K_t minor. In a hypothetical K_t-minor model, let e<=n-t be the extra vertices in non-singleton branch sets; their total vertices are at most 2e, and unused vertices number n-t-e, so at most 2(n-t) vertices can be exceptional. Each disjoint nonedge in the complement matching must meet the exceptional set, contradiction. Our construction is the extremal complete graph minus a matching of size 2(n-t)+1.
+
+
+Novelty caveat: the construction H(t,m) is a Turán complete-multipartite graph in the broad family used by Shi–Wei's T_t^*(k). The new calculation optimizes its part ratio and raises the threshold from their stated ~0.553 obstruction to phi^{-1}; this may already be implicit in their maximization over Turán graphs. Keep novelty provisional until that paper's full optimization is checked and independent reviewers respond. Do not claim a new graph family.
