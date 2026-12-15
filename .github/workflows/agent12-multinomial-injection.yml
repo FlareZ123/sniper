@@ -1,0 +1,34 @@
+name: Agent12 exact early-window injection
+on:
+  push:
+    branches: [ci/agent12]
+    paths:
+      - 'problems/multinomial-top-k-increment-monotonicity/sims/early-injection-agent12.py'
+      - 'problems/multinomial-top-k-increment-monotonicity/sims/ThreeCategoryEarlyInjection12.lean'
+      - '.github/workflows/agent12-multinomial-injection.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/multinomial-top-k-increment-monotonicity/sims/early-injection-agent12.py 30
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel check arithmetic and injection declarations
+        shell: bash
+        run: |
+          set -o pipefail
+          lean --version
+          lean problems/multinomial-top-k-increment-monotonicity/sims/ThreeCategoryEarlyInjection12.lean | tee lean-output.txt
+          if grep -q 'sorryAx' lean-output.txt; then exit 1; fi
+          test "$(grep -c 'depends on axioms:' lean-output.txt)" -eq 10
