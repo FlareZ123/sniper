@@ -1,0 +1,25 @@
+name: Agent 105 W7 exact site neighbourhood
+on:
+  push:
+    branches:
+      - ci/agent105
+    paths:
+      - 'problems/proper-hat-guessing-wheels/sims/w7_site_exact105.py'
+      - '.github/workflows/agent105-w7-site.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/proper-hat-guessing-wheels/sims
+      - name: Replay literal and transfer subset-partition certificate
+        run: |
+          set -euxo pipefail
+          cd problems/proper-hat-guessing-wheels/sims
+          python3 w7_site_exact105.py
