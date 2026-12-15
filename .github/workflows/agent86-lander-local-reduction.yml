@@ -1,0 +1,42 @@
+name: Agent 86 Lander one-prime reduction regression
+
+on:
+  push:
+    branches:
+      - ci/agent86-landers
+    paths:
+      - 'problems/landers-conjecture/sims/lander_local_reduction_regression.py'
+      - 'problems/landers-conjecture/sims/LanderReduction86.lean'
+      - '.github/workflows/agent86-lander-local-reduction.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-arithmetic-and-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay finite exact arithmetic regression
+        run: python problems/landers-conjecture/sims/lander_local_reduction_regression.py
+      - name: Kernel-check arithmetic degree obstruction
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/landers-conjecture/sims/LanderReduction86.lean
