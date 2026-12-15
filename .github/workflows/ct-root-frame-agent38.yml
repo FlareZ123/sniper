@@ -1,0 +1,39 @@
+name: Agent38 C_t root-coordinate frame
+on:
+  push:
+    branches:
+      - ci/agent38-ct-rootframe-20261215
+    paths:
+      - '.github/workflows/ct-root-frame-agent38.yml'
+      - 'problems/finite-induced-saturation-flip/sims/CtRootFrame38.lean'
+      - 'problems/finite-induced-saturation-flip/sims/check_ct_root_frame38.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/workflows/ct-root-frame-agent38.yml
+            problems/finite-induced-saturation-flip/sims/CtRootFrame38.lean
+            problems/finite-induced-saturation-flip/sims/check_ct_root_frame38.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Replay exact mask and degree checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 problems/finite-induced-saturation-flip/sims/check_ct_root_frame38.py
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/finite-induced-saturation-flip/sims/CtRootFrame38.lean
