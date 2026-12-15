@@ -1,0 +1,18 @@
+name: Agent43 all-k connected-set frontier
+on:
+  push:
+    branches:
+      - ci/agent43
+    paths:
+      - '.github/workflows/agent43-ktree-frontier.yml'
+      - 'problems/2tree-connected-sets-minimum/sims/ktree_frontier_agent43.py'
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent gap matrices and exact graph enumeration
+        run: python3 problems/2tree-connected-sets-minimum/sims/ktree_frontier_agent43.py
