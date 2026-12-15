@@ -21,6 +21,10 @@ Let C=D disjoint union H be a finite UD binary code, with exactly one b in every
 
 5. **Fixed-lane no-go (Section 8).** A genuine five-word mixed UD code defeats every exact integer overflow allocation, even with arbitrary splitting among lanes, if the high-gap H profile is retained in its own lanes and the canonical low D head is retained. The source nevertheless has an exact rank-two prefix replacement. Consequently the remaining problem needs cross-lane relocation of the high-gap profiles or a different construction, not a more exhaustive assignment or split search.
 
+6. **Cross-lane bounded-span pooling (Section 9).** A fixed span of root birth depths, a uniform relative batch gap, and an exact finite early greedy test suffice for a uniform rank cap, even with zero-age overflows and relocation of the high-gap H tails. Rank-one arrivals require only the explicit parity/total test (9.1), and after the last birth continuation is automatic. This covers the Section 8 obstruction.
+
+7. **Global effective-vector injection and two-slot graph (Section 10).** For fully representable runs the ordered effective token vector identifies the literal source word even across distinct lengths. A matching to missing D-product vertices of capacity two gives exact rank-two/cardinality preservation under the stated axis-product and representable-run assumptions.
+
 This handles arbitrarily long fully saturated D heads, arbitrarily many high-gap H slices, and simultaneous overflow of both source ranks. It is not the earlier global deadline criterion: with b in D the previous gap-lane test (H) of A89 fails at length one for any positive delay. The new head removal handles precisely that initial obstruction and actual square pressure controls the post-head endpoint deadlines. The first literal-endpoint theorem does not cover tight post-head endpoints or H with both exterior endpoints below m; the effective-axis extension below resolves the assignment/deadline part, but not the capacity of short-age demands.
 
 ## 1. Bayonet first missing sum and uniform relative gap (self-contained)
@@ -154,6 +158,86 @@ This is not a counterexample to the conjecture. In fact
     P={b, aab, abb, aaaabb, aaaaabb}
 is prefix-free, with the same weights W_1=1,W_3=6,W_6=16,W_7=32 as C, all B<=2. It also retains a literal a^N for every N>7. This explicit cross-lane relocation avoids the bottleneck.
 
-Consequently, a universal proof cannot proceed solely by retaining every high-gap slice as prescribed in Sections 4 and 7 and improving the overflow-assignment algorithm. Even arbitrary dyadic split-demand variants cannot cure this example. Joint transfer of the high-gap slices could work, but needs a genuinely new capacity argument. The fixed-lane route should be shelved. A natural bifurcation of #4203 is (i) cross-lane capacity/relocation for singleton b, with automatic causal assignments and bounded per-lane age envelopes as starting tools; (ii) the separate short pure-b marker bb case. The unrestricted cardinality-only issue #5689 is not resolved.
+Consequently, a universal proof cannot proceed solely by retaining every high-gap slice as prescribed in Sections 4 and 7 and improving the overflow-assignment algorithm. Even arbitrary dyadic split-demand variants cannot cure this example. Joint transfer of the high-gap slices could work, but needs a genuinely new capacity argument. The fixed-lane route should be shelved; Section 9 gives a constructive bounded-span pooling successor. A natural bifurcation of #4203 is (i) cross-lane capacity/relocation for singleton b, with automatic causal assignments and bounded per-lane age envelopes as starting tools; (ii) the separate short pure-b marker bb case. The unrestricted cardinality-only issue #5689 is not resolved.
 
-Credits: A16/A78 first-missing bayonet analysis, A100 arbitrary-rank head peeling, A89 fixed-gap gap-lane assembly. The homogeneous square transfer, axis-alignment lemma, automatic effective-axis causal allocation and its explicit quadratic delayed-overflow bound, and the fixed-lane no-go example are the new contributions here. This is author-level mathematics, not an independently reviewed original solution or external novelty claim. Exact reproduction: [endpoint_square63.py](../sims/endpoint_square63.py).
+## 9. Cross-lane bounded-span pooling: exact early feasibility and uniform late packing
+
+The no-go in Section 8 prohibits retaining every high-gap tail in its original lane. Here is a sufficient criterion that permits their relocation and permits zero-age overflow. It does not impose a new positive delay on the words. It applies to any number of separate pools, even when the absolute depths of the pools and the number of roots in a pool are unbounded.
+
+After canonicalizing the D head and the high-gap H heads as in Section 4, use the finite family of residual roots R_g=a^g b a^(m_g) of length h_g=g+m_g+1. Include the lanes of all high-gap H tails and assign every overflow word to one of the effective candidates in Section 7, with no age restriction. Unused lanes may be included too. A demand assigned to g retains its original absolute length and weight; it is not required to remain in g. Partition these lanes into disjoint nonempty batches. Within each batch, freely relocate ALL its assigned demands among its residual cylinders, including the high-gap H tails. Keep the two kinds of canonical heads fixed.
+
+**Bounded-span pooling theorem.** Fix an integer T>=0 and 0<eta<1. Suppose a partition and candidate assignment satisfy, in every batch:
+
+* The birth depths h_g span at most T. Write a=min h_g and R=number of roots.
+* Total biased mass of assigned demands (at p=2/3, q=1/3) is at most (1-eta) times the sum of the root masses.
+* At every absolute depth through the last birth, expanding previously unused stock and adding all roots born at that depth, descending dyadic greedy can pay the assigned demand exactly.
+
+Then the original mixed UD dictionary has a weighted prefix replacement of bounded b-rank M(T,eta), and the same replacement retains every literal a^N for N>K at cost one. In particular the cardinality ratio is bounded by 2^M(T,eta). The early test is an exact finite arithmetic test, not a hypothesis of an infinite or bounded-rank solution. It only uses T+1 consecutive depths per batch and at most T+1 ranks. No contiguous-support assumption is needed.
+
+**Early causal test.** Every root has B=1 and every demand has source B=1 or 2. At absolute depth n>=2 divide all coin weights by 2^(n-2). Write A for the number of available rank-one coins (value 2), L for the total value of lower coins (each is a dyadic fraction <=1), and d for the integer normalized demand. Descending greedy first takes k=min(A,floor(d/2)) rank-one coins. The payment is possible iff
+
+    d-2k <= L.                                                   (9.1)
+
+Indeed a stock of dyadic denominations <=1 can pay any nonnegative integer at most its total: successively carry pairs to unit coins, recording the disjoint subsets represented by the carries. Descending exact payment is equivalent by the standard dyadic exchange argument. The greatest possible number k of value-two coins minimizes the remaining lower demand, proving necessity and sufficiency. Formula (9.1) is valid even if earlier payments and new arrivals have created gaps in denomination support.
+
+For completeness, the early greedy test is complete for exact (unrestricted-output-rank) causal feasibility on those depths. When an exact payment exists, a smaller coin collection of value equal to an available larger unselected coin can be replaced by that coin, refining the residual stock. At a given denomination, exact extraction from smaller coins totaling at least that denomination follows by pairing up. Thus greedy leaves a refinement of any alternative residual. Expansion preserves refinement (expand each half of a split coin and compare with expanding the unsplit coin), and adding newly born roots preserves refinement. Induction therefore proves completeness of the greedy test. A refinement can always reproduce an earlier payment by selecting all constituents of each coin it replaced. The test can be implemented with integer counts in O(T^2) rank operations per batch after grouping births and demands; absolute exponents can be normalized by 2^(a-2). This is an arithmetic complexity bound, not a bit complexity claim about emitting all prefix leaves.
+
+**Automatic continuation past last birth.** At any later depth, total mass suffices by the batch gap because all batch roots have arrived and only already-paid demands were removed. If a rank-one coin survives at the preceding depth, its b-child supplies a rank-two coin (value 1). Condition (9.1) then follows from the total-mass inequality: if k=A the remainder is at most L, and otherwise it is at most 1. If no rank-one coin survives, every available child has rank at least two, hence A=0 and total mass alone suffices. This remains true after setting aside any disjoint reserve roots, provided the remaining total mass pays future demands. Thus no support-contiguity or separate divisibility test is needed after the last birth.
+
+**Uniform bounded-rank construction.** In a batch, normalize Bernoulli masses by p^a. The total root mass is
+
+    S=sum_g p^(h_g-a)/2 >= R p^T/2.
+
+At each absolute depth a+u, the number of assigned entries is at most R(u^2+4u+2). Indeed at local depth k>=1 the bound from Section 7 is k^2+4k+2; at depth zero there are at most two one-b overflow entries. A root that has not yet been born has no assigned entries at that depth.
+
+Choose an integer ell>=1 so that p^ell <= eta/(16 H0), where H0=T+ell+1. Process demands by exact greedy through depth a+T+ell, even if this involves extending unused stock beyond the last demand. The residual mass is at least eta S. Its ranks lie in 1,...,H0, so some rank b0 has n0 free prefixes with combined mass at least eta S/H0. The normalized mass of each of these prefixes is mu=p^(T+ell) 2^(-b0), which is at most p^(T+ell)/2 <= eta S/(16 H0 R). In particular n0>=16. Reserve
+
+    Q0=min(floor(n0/2),floor(eta S/(8 mu)))
+
+distinct roots of this rank. Both arguments of the floor are at least two, so
+
+    Q0 >= eta S/(16 H0 mu) >= eta R/(16 H0).
+
+Their mass is at most eta S/8. Keep these reserve cylinders untouched while continuing exact greedy outside through a cutoff a+M. The outside total mass after every subsequent payment remains at least 7 eta S/8; the preceding automatic-continuation proof gives exact feasibility even if the reservation changed the rank support.
+
+Take a fixed integer t>=4 (for instance H0+16) and choose M>=T+ell+t so large that for all integers u>M,
+
+    [eta/(16 H0)] binom(u-T-ell-1,t-1)
+         >= 2^(H0+t) (u^2+4u+2).                               (9.2)
+
+Such M exists by polynomial degree. For computing a finite cutoff, the ratio of the binomial to the quadratic is increasing for u>=T+ell+t: the binomial's consecutive ratio is (u-T-ell)/(u-T-ell-t+1)>=1+(t-1)/u, while the quadratic's is <=1+2/u. One can thus search for the first successful cutoff by doubling. This is a conservative explicit computable constant depending only on T,eta.
+
+For each later depth a+u, use only descendants of the Q0 reserve roots whose suffix ends at its t-th new b. These are mutually prefix-incomparable, even between distinct depths. Each has absolute b-rank b0+t and length a+u, so its weight is 2^(a+u-b0-t), an exact divisor of each target. Their available count is Q0 binom(u-T-ell-1,t-1), sufficient by (9.2) for the at most 2^(H0+t) R(u^2+4u+2) leaves required at that depth. Greedy's earlier leaves lie outside the reserved cylinders. Every early output rank is at most 1+M and every later rank at most H0+t. Take the cap to be max(1+M,H0+t).
+
+All batches occupy disjoint prefix cylinders, the canonical heads remain prefix-free, and no new leaf lies on the pure-a axis. This proves the claimed exact weight, uniform rank, cardinality and literal-marker conclusions simultaneously. The same proof applies to numerical targets with the stated per-root age envelope, even without UD after the candidate-assignment step.
+
+**Strict advance over independent lanes.** For the five-word obstruction of Section 8, assign aba and bba to lane 1, keep both H tails in the pool of lanes 1 and 2, and use T=1. The roots are ab and aab, with total mass 10/27=810/2187. Demand mass is 6/27+16/729+32/2187=566/2187; thus eta=1/4 works. At the last birth (depth 3) the stock has two rank-one coins and one rank-two coin, paying demand 6 exactly. The early test succeeds. The theorem covers this tight example where every independent-lane construction fails. It also covers unlimited numbers of mutually disjoint such batches. If the assigned tails are uniformly delayed, singleton batches recover the earlier delay mechanism.
+
+This is a conditional cross-lane construction, not a proof that a uniformly bounded-span partition with uniform gap always exists. The remaining singleton-b obligation can now be stated precisely: either establish such a partition (or a more flexible varying-scale certificate), or give a genuine UD obstruction to the pooling criterion and investigate the necessary larger relocations. A search over independently filled lanes cannot substitute for this obligation.
+
+## 10. Global effective-vector injection and an exact cardinality-preserving graph class
+
+The age envelope in Section 7 can be strengthened in the case where every run is in the uniquely represented sum set S=X+Y. This is a direct literal UD statement, not an assertion that the projected dictionary is UD.
+
+For any word w with positive B=r and runs r_0,...,r_r all in S, write each r_i=x_i+y_i with x_i in X, y_i in Y. Put g_j=x_(j-1)+y_j for 1<=j<=r, and t_g=a^(x_g) b a^(y_g), using the unique representation of g in S. Then
+
+    w = a^(y_0) t_(g_1)...t_(g_r) a^(x_r).                       (10.1)
+
+**Global injection.** Among all such literal source words of a fixed positive B, the ordered vector (g_1,...,g_r) is injective, irrespective of total length. If w,w' have the same vector, with pads y,x and y',x', then
+
+    (b a^y') w (a^x' b) = (b a^y) w' (a^x b).
+
+All the outer factors are in D by definition of the axes. UD forces equality of the middle factors. Moreover, if every effective product t_(g_j) belongs to D, then
+
+    b w b = (b a^y) t_(g_1)...t_(g_r) (a^x b).
+
+For r>=2 this is a genuine ambiguity. For r=1 equality of factor lists requires y=x=0 and w=t_(g_1). In particular each fully representable H has at least one effective coordinate missing from the literal D-product set. This strengthens the per-age bound for effective D words to at most one word per effective lane over all ages, including the canonical products.
+
+**Two-slot graph theorem.** Suppose every D word is an axis product t_g (the product set need not be all of S), and every H word has its three runs in S. Form the finite graph whose vertices are missing products g in S with t_g not in D. Each H word is an edge with candidate vertices the missing coordinates of its ordered effective pair. The two coordinates may coincide; loops and one-candidate edges are allowed, and edges remain labeled by their source word. Every edge has a nonempty candidate set by the injection lemma. Assume the graph has a capacitated matching assigning every H word to a candidate vertex with capacity two per vertex. Equivalently, for every subset U of H, |U|<=2|N(U)|, where N(U) is the union of its candidate sets (ordinary Hall after doubling vertices).
+
+Then there is an exact per-word Parikh-preserving prefix replacement, with **exactly |C| short leaves and output B<=2**, retaining the literal a^N for every N>K. To prove it, replace each D product t_g by a^g b. For an H assigned to g, its remaining a-count after this root is s=A(H)-g>=0, and it needs one more b. At most two H words are assigned to a vertex. There cannot be two with s=0: (10.1) would require the other coordinate to be 0 and both pads to vanish. The only possible words are t_g b and b t_g. These cannot both belong to C since b(t_g b)=(b t_g)b, and g is missing so t_g is not the zero token b. For a single H use suffix a^s b. For two, choose one of the nonnegative remaining counts s and the other count t>0, using suffixes b a^s and a^t b. They are prefix-incomparable. Different vertices already have disjoint roots a^g b, and no missing vertex is used by a D product. This constructs a literal prefix code preserving each source count and length without any Kraft-slack or age assumption.
+
+For example, D={b,ab,baa} has X={0,1}, Y={0,2}, S={0,1,2,3}, one missing product t_3=abaa. Take H={babaa,aaabaaba}. The literal source is UD (Sardinas-Patterson replay), with effective pairs (0,3) and (3,0) and the latter word having nonzero exterior pads of total length three. Both H edges have only candidate 3, satisfying the two-slot criterion. The source is non-prefix and the projected unpadded words would have opposite orders with the singleton 0, so projected UD cannot be assumed. The construction nevertheless gives exact rank two and cardinality preservation. The two-slot hypothesis is only sufficient: higher incidence may also be feasible by joint suffix packing. Related macro/padding results are A76's common Cartesian marker theorem and A70's aligned-extension theorem; the new statement uses literal axis cancellation and does not assume a UD projected code or a prefix-token decomposition of the padded source.
+
+
+Credits: A16/A78 first-missing bayonet analysis, A100 arbitrary-rank head peeling, A89 fixed-gap gap-lane assembly. The homogeneous square transfer, axis-alignment lemma, automatic effective-axis causal allocation and its explicit quadratic delayed-overflow bound, the fixed-lane no-go example, bounded-span staggered-root pooling, and global effective-vector injection/two-slot graph theorem are the new contributions here. This is author-level mathematics, not an independently reviewed original solution or external novelty claim. Exact reproduction: [endpoint_square63.py](../sims/endpoint_square63.py).
