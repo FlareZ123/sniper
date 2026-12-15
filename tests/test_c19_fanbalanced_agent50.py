@@ -164,6 +164,72 @@ class C19FanBalancedTest(unittest.TestCase):
         self.assertEqual(fan_route, 174)
         self.assertEqual(fan_route + 1, 175)
 
+    def test_all_disjoint_one_flip_neighbors_at_fan_bound_176(self):
+        n = 19
+        faces = [
+            (i, j, k)
+            for i in range(n)
+            for j in range(i + 1, n)
+            for k in range(j + 1, n)
+            if j - i >= 2 and k - j >= 2 and n + i - k >= 2
+        ]
+        neighbors = []
+        for added in faces:
+            if added in self.U:
+                continue
+            blockers = [face for face in self.U if conflict(added, face)]
+            if len(blockers) != 1:
+                continue
+            trial = (self.U - {blockers[0]}) | {added}
+            trial_list = list(trial)
+            if len(trial) != 105 or any(
+                conflict(x, y)
+                for i, x in enumerate(trial_list)
+                for y in trial_list[i + 1:]
+            ):
+                continue
+            if self.T & trial:
+                continue
+            incidence = [
+                sum(v in face for face in self.T)
+                + sum(v in face for face in trial)
+                for v in range(n)
+            ]
+            if max(incidence) == 34:
+                neighbors.append((added, blockers[0], trial, incidence))
+
+        expected = {
+            ((0, 3, 5), (2, 4, 18)),
+            ((1, 5, 18), (0, 2, 6)),
+            ((1, 9, 14), (2, 10, 15)),
+            ((2, 8, 15), (3, 9, 16)),
+        }
+        self.assertEqual({(a, b) for a, b, _, _ in neighbors}, expected)
+        self.assertEqual(len(neighbors), 4)
+
+        bridge_a = (5, 7, 9)
+        bridge_b = (6, 8, 11)
+        U1 = (self.U - {bridge_b}) | {bridge_a}
+        for _, _, trial, incidence in neighbors:
+            self.assertEqual([x for x in trial if conflict(bridge_a, x)], [bridge_b])
+            self.assertEqual((trial - {bridge_b}) | {bridge_a}, U1)
+            eligible = [
+                v for v, total in enumerate(incidence)
+                if total == 34 and v not in bridge_a and v not in bridge_b
+            ]
+            self.assertTrue(eligible)
+            certified = False
+            for v in eligible:
+                left, right, common, r_star, _, _ = fan_interval_certificate(
+                    self.T, U1, v, n
+                )
+                if bridge_a in r_star:
+                    self.assertEqual((left, right), (105 - sum(v in f for f in self.T),
+                                                       105 - sum(v in f for f in self.T)))
+                    certified = True
+                    break
+            self.assertTrue(certified)
+
 
 if __name__ == "__main__":
     unittest.main()
