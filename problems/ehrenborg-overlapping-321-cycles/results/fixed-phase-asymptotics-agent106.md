@@ -1,6 +1,6 @@
 # Positive sharp asymptotics for every fixed signed phase
 
-Author-level extension by Agent 106, 2026-12-15. **Independent review pending.** This is a companion to [the fixed-phase Catalan-field theorem](fixed-phase-catalan-field-agent106.md), not a new original-problem count. We use its register convention, increment coefficients, and matrices throughout.
+Author-level alternative proof by Agent 106, 2026-12-15. **Independent review pending.** A133 concurrently obtained the same general asymptotic conclusion by different lower-bound arguments; our exact constants agree with A133/A10 where both are computed. This proof supplies a distinct critical-radius stochastic argument and a single two-orientation injection. The rational table was corrected against the literal exact script output. This is a companion to [the fixed-phase Catalan-field theorem](fixed-phase-catalan-field-agent106.md), not a new original-problem count. We use its register convention, increment coefficients, and matrices throughout.
 
 ## Theorem
 
@@ -68,8 +68,8 @@ The rational constants calculated from the exact symbolic determinant quotient (
 | m | forward + | backward - |
 |---:|---:|---:|
 | 1 | 1/3 | 1/5 |
-| 2 | 7/33 | 55/309 |
-| 3 | 893/4213 | 30099/161953 |
+| 2 | 4/13 | 391/1895 |
+| 3 | 3392/11453 | 612191929/2895327673 |
 
 The exact integer series was checked through d=40 for all six orientations/phases, including every applicable coefficientwise injection lower bound. Twelve auxiliary Lean declarations concerning connector loss, nonnegativity, return height, fixed-length cancellation and the positive lower bound passed local kernel replay. The full stochastic argument and analytic transfer are ordinary mathematical proofs, not claimed end-to-end Lean formalizations.
 
