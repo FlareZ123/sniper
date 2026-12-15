@@ -1,0 +1,45 @@
+name: Agent85 embedded SP physical replacement
+on:
+  push:
+    branches:
+      - ci/agent85
+    paths:
+      - '.github/workflows/agent85-exterior-replacement.yml'
+      - 'problems/finite-group-label-palette/sims/exterior_pruning85.hpp'
+      - 'problems/finite-group-label-palette/sims/exterior_palette85.cpp'
+      - 'problems/finite-group-label-palette/sims/verify_exterior85.cpp'
+      - 'problems/finite-group-label-palette/sims/exterior_pareto85.cpp'
+      - 'problems/finite-group-label-palette/sims/verify_witness85.cpp'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        pi: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay closure and independently check physical witnesses
+        shell: bash
+        env:
+          PI: ${{ matrix.pi }}
+        run: |
+          set -euxo pipefail
+          src="$GITHUB_WORKSPACE/problems/finite-group-label-palette/sims"
+          mkdir -p "$RUNNER_TEMP/a85"
+          cd "$RUNNER_TEMP/a85"
+          g++ -O3 -mavx2 -std=c++17 "$src/exterior_palette85.cpp" -o generator
+          g++ -O3 -mavx2 -std=c++17 "$src/exterior_pareto85.cpp" -o witnesses
+          g++ -O3 -mavx2 -std=c++17 "$src/verify_witness85.cpp" -o verifier
+          ./generator "$PI" 1
+          ./witnesses "$PI" 1 0 32
+          ./verifier "$PI" "ext85-$PI.txt" "pareto-witness85-$PI.txt"
+          sha256sum "ext85-$PI.txt" "pareto-witness85-$PI.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exterior-replacement-${{ matrix.pi }}
+          path: |
+            ${{ runner.temp }}/a85/ext85-${{ matrix.pi }}.txt
+            ${{ runner.temp }}/a85/pareto-witness85-${{ matrix.pi }}.txt
+          if-no-files-found: error
