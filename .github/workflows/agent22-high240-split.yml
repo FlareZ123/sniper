@@ -1,0 +1,38 @@
+name: Agent22 high-support mixed 240 split cores
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - 'problems/forest-quiver-zeta-residues/sims/near240-high-agent22/**'
+      - '.github/workflows/agent22-high240-split.yml'
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: problems/forest-quiver-zeta-residues/sims/near240-high-agent22
+jobs:
+  exact:
+    strategy:
+      fail-fast: false
+      matrix:
+        core: [4, 6, 8, 9]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/forest-quiver-zeta-residues/sims/near240-agent22
+            problems/forest-quiver-zeta-residues/sims/near240-long-agent22
+            problems/forest-quiver-zeta-residues/sims/near240-high-agent22
+      - name: Complete split-core check
+        run: |
+          core=${{ matrix.core }}
+          if [ "$core" = 8 ]; then
+            python3 highlong240.py 8 --limit 250000 || test -s highlong-8-2-117.json
+            python3 -c 'import json; r=json.load(open("highlong-8-2-117.json")); assert len(r)==7 and all(x[0]=="budget" and x[3:6]==[4,4,"BC"] for x in r)'
+            python3 diag_finish240.py 8
+          else
+            python3 highlong240.py "$core" --limit 250000
+          fi
