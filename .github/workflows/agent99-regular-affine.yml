@@ -1,0 +1,30 @@
+name: Agent 99 regular affine and conference saturation
+on:
+  push:
+    branches: [ci/agent99]
+    paths:
+      - 'problems/finite-induced-saturation-flip/sims/RegularAffine99.lean'
+      - 'problems/finite-induced-saturation-flip/sims/regular_affine99.py'
+      - '.github/workflows/agent99-regular-affine.yml'
+permissions:
+  contents: read
+jobs:
+  formal-and-exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/finite-induced-saturation-flip/sims/RegularAffine99.lean
+            problems/finite-induced-saturation-flip/sims/regular_affine99.py
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - run: |
+          cd problems/finite-induced-saturation-flip/sims/
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o RegularAffine99.olean RegularAffine99.lean
+          LEAN_PATH=. leanchecker --verbose RegularAffine99
+          sha256sum RegularAffine99.lean regular_affine99.py
+          python3 -u regular_affine99.py
