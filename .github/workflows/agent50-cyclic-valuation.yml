@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - ci/agent50
+    paths:
+      - 'problems/consecutive-prime-block-determinants/sims/agent50_cyclic_valuation_lemma_test.py'
+      - '.github/workflows/agent50-cyclic-valuation.yml'
 
 jobs:
   cyclic-valuation-lemma:
