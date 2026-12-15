@@ -1,0 +1,50 @@
+name: Agent25 ordinary skew descent exact replay
+on:
+  push:
+    branches:
+      - ci/agent25
+    paths:
+      - .github/workflows/agent25-skew-ordinary-descent.yml
+      - problems/skew-ordinary-descent-real-rootedness/sims/ordinary_skew_check.py
+      - problems/skew-ordinary-descent-real-rootedness/sims/SkewOrdinary25.lean
+      - problems/skew-ordinary-descent-real-rootedness/results/disproof-agent25.md
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/skew-ordinary-descent-real-rootedness/sims/ordinary_skew_check.py
+            /problems/skew-ordinary-descent-real-rootedness/sims/SkewOrdinary25.lean
+            /problems/skew-ordinary-descent-real-rootedness/results/disproof-agent25.md
+          sparse-checkout-cone-mode: false
+      - name: Pinned exact Python replay
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/skew-ordinary-descent-real-rootedness/sims/ordinary_skew_check.py)" = ee5a3d55baa0ba5c6dd15df366aa6c99d3c68142
+          test "$(git hash-object problems/skew-ordinary-descent-real-rootedness/sims/SkewOrdinary25.lean)" = bdc09cf1b6fbf7e76cf416d59514e9656aba0068
+          test "$(git hash-object problems/skew-ordinary-descent-real-rootedness/results/disproof-agent25.md)" = 9a2fbec7c37fd108a44e483f4b589060dd536c91
+          python3 problems/skew-ordinary-descent-real-rootedness/sims/ordinary_skew_check.py
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean DP and signed jets
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true --error=hasSorry problems/skew-ordinary-descent-real-rootedness/sims/SkewOrdinary25.lean | tee "$RUNNER_TEMP/lean.log"
+          test "$(grep -c 'SkewOrdinary25\.' "$RUNNER_TEMP/lean.log")" = 5
+          ! grep -Eq 'sorryAx|ofReduceBool' "$RUNNER_TEMP/lean.log"
