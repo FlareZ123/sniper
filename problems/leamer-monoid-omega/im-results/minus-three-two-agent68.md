@@ -128,7 +128,7 @@ Write an ordinary factorization as c copies of C, b copies of P-atoms, and ℓ o
    \[
    g+(kq_S-\delta)=kq-\delta(h+1),
    \]
-   using δh=k(ah−1)−g. Hence choose R∈[0,g] so that R≤B and B−R≤kq_S−δ. The original element is exactly P_R+S, where S=(q_S,B−R,1) is an ordinary singleton. This shortens h+1 atoms to two.
+   using δh=k(ah−1)−g. Hence choose R∈[0,g] so that R≤B and B−R≤kq_S−δ. The original element is exactly P_R+S, where S=(q_S,B−R,1) is an ordinary singleton. This shortens h+1 atoms to two; the chosen residues R and B−R sum to the original canonical B<M, so no carry occurs.
 
 2. **Two P-atoms plus h singletons to C+singleton.** Their total height is 3h=p+1 and quotient q≥2(ah−1)+ah=3ah−2. Put q_S=q−D≥a+1. Since kD=δp, the singleton capacity is
    \[
