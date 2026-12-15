@@ -1,0 +1,47 @@
+name: Agent11 independent order120 Cheeger certificates
+on:
+  push:
+    branches: [ci/agent11]
+    paths:
+      - '.github/workflows/agent11-cheeger-order120.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/cheeger-pareto-polytope/sims/order120_independent_agent11.cpp
+            /problems/cheeger-pareto-polytope/sims/order120_even_witness_agent11.py
+            /problems/cheeger-pareto-polytope/sims/order120_lower_agent120.cpp
+            /problems/cheeger-pareto-polytope/sims/cheeger_matching_affine_agent120.py
+            /problems/cheeger-pareto-polytope/sims/check-universal-equality-quotient-agent27.py
+            /problems/cheeger-pareto-polytope/formal/CheegerFourSharpDirector.lean
+            /problems/cheeger-pareto-polytope/sims/cheeger-equality-duals-agent57.json
+          sparse-checkout-cone-mode: false
+      - name: Pinned inputs and inherited quotient
+        run: |
+          set -eux
+          test "$(git hash-object 'problems/cheeger-pareto-polytope/sims/order120_independent_agent11.cpp')" = '0e1214c2fc6dcf0d4434fe032dbd1d64be210e2b'
+          test "$(git hash-object 'problems/cheeger-pareto-polytope/sims/order120_even_witness_agent11.py')" = '50ee001e137b7b0639d256dee4d8fdcf6324b226'
+          test "$(git hash-object 'problems/cheeger-pareto-polytope/sims/order120_lower_agent120.cpp')" = '99f6bb9d6fa94d75661913dc6e90a81e3a9e4d01'
+          test "$(git hash-object 'problems/cheeger-pareto-polytope/sims/cheeger_matching_affine_agent120.py')" = 'aa1982b8bdf842a0b2be6b4722bbb9d555b96234'
+          test "$(git hash-object 'problems/cheeger-pareto-polytope/sims/check-universal-equality-quotient-agent27.py')" = '477b986788f1316e914e69bf1519805e4ca00bff'
+          test "$(git hash-object 'problems/cheeger-pareto-polytope/formal/CheegerFourSharpDirector.lean')" = 'd8262a3e4f0303c0fe4d90a3f17ef4f6ebbcac42'
+          test "$(git hash-object 'problems/cheeger-pareto-polytope/sims/cheeger-equality-duals-agent57.json')" = '3da789427826b7a31d63d3bda24fbfc5c7dc1a2f'
+          python3 -S 'problems/cheeger-pareto-polytope/sims/check-universal-equality-quotient-agent27.py' --source 'problems/cheeger-pareto-polytope/formal/CheegerFourSharpDirector.lean' --duals 'problems/cheeger-pareto-polytope/sims/cheeger-equality-duals-agent57.json'
+      - name: Original lower and upper exact checks
+        run: |
+          set -eux
+          g++ -std=c++17 -O3 'problems/cheeger-pareto-polytope/sims/order120_lower_agent120.cpp' -o /tmp/a120
+          /tmp/a120
+          python3 -S 'problems/cheeger-pareto-polytope/sims/cheeger_matching_affine_agent120.py'
+      - name: Independent port and degree enumeration and explicit witnesses
+        run: |
+          set -eux
+          g++ -std=c++17 -O3 'problems/cheeger-pareto-polytope/sims/order120_independent_agent11.cpp' -o /tmp/a11
+          /tmp/a11
+          python3 -S 'problems/cheeger-pareto-polytope/sims/order120_even_witness_agent11.py'
