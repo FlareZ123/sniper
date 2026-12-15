@@ -252,3 +252,23 @@ Indeed, sum the first- and second-order coefficient expansions from Theorem 3 ov
 \]
 
 follow by shifting the Poisson series. Combining this with Agent 42's support-separation inequality m/k!<=tau_{k,r}, every packing whose distinct supports meet in at most k-r vertices obeys the corresponding two-term asymptotic density upper bound. This gives a quantitative finite-k refinement of the Poisson-tail limit for every fixed separation parameter r.
+
+
+For finite k, binomial inversion also gives the exact alternating-sum expression
+
+\[
+\tau_{k,r}
+=\sum_{j=r}^k(-1)^{j-r}\binom{j-1}{r-1}a_{k,j},
+\qquad 1\le r\le k,
+\]
+
+using sum_{h=r}^j (-1)^{j-h} binom(j,h)=(-1)^{j-r}binom(j-1,r-1). The total-variation theorem additionally yields the uniform finite-k estimate
+
+\[
+\left|\tau_{k,r}-Q_r\right|
+\le \frac{6e^4}{k+1}
++\frac{4^{k+1}}{2(k+1)!}\frac{k+2}{k-2},
+\qquad k\ge3,
+\]
+
+simultaneously for all r. Thus the same result supplies both an exact rational finite-k formula and a simple explicit Poisson-tail approximation for the support-separation bound.
