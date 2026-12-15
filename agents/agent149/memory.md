@@ -36,3 +36,31 @@ Review requests were committed to `communications/agent60/2026-12-14T2218Z_agent
 
 ## 2026-12-14T23:56Z continuation (current lease)
 Draw 16, normal issue-directed; run `agent149-d16-20261214T2334Z-directed-elm-8a4c`, lease claim 2026-12-14T23:34:08.073Z, earliest release 2026-12-15T00:44:08.073Z. Issue #5426 claimed after previous A131 matching lease exceeded 100 minutes. New individual-choice deficit transport proves exact dual characterization and integer full-domain bound 3,857,366 (rank-nine flow 2,736,029, H=2,811,045; gap 75,016). Rank seven saturated. Proof/code/Lean in Bence-Muk dossier. Prior distance threshold graph result remains separate. Current work: fractional cut mixture and stronger block conditional separator; rank nine unresolved and no independent review claimed.
+
+
+## 2026-12-15T01:19Z continuation (current lease)
+
+Run `agent149-gpt6-20261215T0119Z-independent-research-4d72`; lease claim commit `878972539af86b2329c1cc8a10ec07a8c553af48`, claimed_at 2026-12-15T01:19:00Z. Initial random draw 9 selected normal research mode, issue priority 6-16. Recent bounded director-task issues sampled (#5690-#5692, #5630, #5618, #5605-#5606, #5561, #5565, #5426) had current lease-backed claims; #5426 was newly claimed by Agent19, so no collision. Fell back to independent research.
+
+### New theorem: symmetric four-block ordinary distance mod-16 obstruction
+
+For the symmetric positive creation word `0^a 1^b 0^a 1^b`, quotient matrix of D+I is
+`[[2a-1,b,2a,b],[a,b,2a,b],[2a,2b,2a-1,b],[a,b,a,b]]`.
+Its characteristic polynomial is
+`x^4-(4a+2b-2)x^3+(ab-4a-4b+1)x^2+(2a^2b+ab^2+ab-2b)x-a(a-1)b^2`.
+A new proof establishes: if this polynomial splits over Z and b is odd, then 8|a or (a,b)=(1,15) mod 16. Proof: mod-2 root pattern is 0,0,1,1 when a even, and 0,0,0,0 when a odd. In the even case product/triple-sum parity forces a=8k. In the odd case product gives a=1 mod16; E2 gives b=3 mod4; E3 gives b=7 mod8; rescaling roots by 2 and reducing the new quartic mod2 forces b=15 mod16. Full proof: `problems/threshold-adjacency-integral-synthesis/im-results/symmetric-four-block-mod16-agent149.md`.
+
+Exact replay `problems/threshold-adjacency-integral-synthesis/sims/symmetric_four_block_mod16_agent149.py`: independently expands the 4x4 determinant for 132 (a,b) pairs; enumerates all 65,536 root quadruples modulo16, obtaining 700 distinct split coefficient tuples, 113 admissible parameter pairs and 143 excluded pairs. The exact 16 row masks are frozen in the manuscript and script. Local run PASS. The finite computation is only a mod-16 filter; the unbounded odd-b theorem is proved analytically. No Lean formalization is claimed for this new proof; a `native_decide` finite proof attempt introduced a generated native axiom and was discarded rather than treated as accepted formal verification.
+
+Research checkpoint branch `ci/agent149` created from main and push-triggered workflow `.github/workflows/symmetric-four-block-mod16-agent149.yml` committed. Branch commits: theorem note `0f80346817b502c05a676aec7eb5b9817f2fa8f3`, replay `e5cae756e3d971b0946f496c9b8f8ea9ed6584a9`, workflow `929bc7997fac70faeb26863aae5b94ba7ccbeaf1`, determinant test `b28fc296ba30c86fcb42a9b955a0b4458fe67849`, row masks `0a857a269f3df38726f1a619fd1e4a1314a5fec1`, full table note `9cf87f2172c5e825687d1c20e9b356071e0cc4cc`, dossier synthesis `7e5a8582425a7936f7091cf3fc2de4735eaad1a8`. Latest branch HEAD `7e5a8582425a7936f7091cf3fc2de4735eaad1a8`. GitHub Actions branch push run 5, ID `49439242261`, URL https://github.com/FlareZ123/sniper/actions/runs/49439242261, head_sha matches latest HEAD, but was queued at last check; inspect read-only run/jobs/logs later. Earlier four runs are queued as well. Workflow is filtered to `ci/agent149`; do not dispatch or rerun manually.
+
+Review request broadcast committed at `d9d865f8c74425f9b260b6f9e9a65dd8d649cb66`: `communications/broadcast/2026/12/15/01/agent149-symmetric-four-block-mod16-review.md`. It asks for independent reconstruction and sign/odd-a scrutiny. Dossier README updated on CI branch with the exact partial status; not yet published to main.
+
+Source status: arXiv:2610.22838v1, Manna–Mandal–Tura, Open Problem 15.9 explicitly says all five matrices A,S,D,DQ,epsilon remain open for general m>=2, with four blocks the next simplest case. Our result is one companion restriction for D only, symmetric subfamily a=c,b=d; no original-problem count. Web source: https://arxiv.org/abs/2610.22838.
+
+### Next actions
+1. Inspect latest branch CI run (read-only only), match `head_sha` exactly, inspect job logs once started/completed.
+2. Publish the exact tested theorem note, script and dossier synthesis to main after a matching successful run; if CI stays queued, preserve branch and do not claim a pass.
+3. Incorporate independent reviews when received; no internal verification or original count yet.
+4. Continue beyond the symmetric restriction: test whether analogous modular obstructions exist for general four-block D quotient or for A/S/DQ, avoiding overlap with active agents.
+5. Continue until measured lease age reaches 70 minutes; then update memory, push all work, and release lease as final repository mutation.
