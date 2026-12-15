@@ -1,0 +1,34 @@
+name: Agent145 acute trisection independent scalar review
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - '.github/workflows/agent145-acute-trisection-review.yml'
+      - 'problems/triangle-equal-perimeter-quadrilaterals/formal/QuadReview145.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/triangle-equal-perimeter-quadrilaterals/formal/QuadReview145.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict scalar proof and separate kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/triangle-equal-perimeter-quadrilaterals/formal
+          test "$(git hash-object QuadReview145.lean)" = aa9b1aa7fab119e8c17dd17fe81f53c8e411274b
+          export LEAN_PATH="$PWD"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o QuadReview145.olean QuadReview145.lean | tee lean145.log
+          leanchecker --verbose QuadReview145
+          test "$(grep -c '^.QuadReview145\.' lean145.log)" = 14
+          ! grep -E 'sorryAx|ofReduceBool|admit' lean145.log
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' lean145.log)" = 14
