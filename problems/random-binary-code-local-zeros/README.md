@@ -1,7 +1,7 @@
 # Random binary-code weight enumerator zeros near i
 
 - Source: [MathOverflow 513649, LeechLattice, 27 July 2026](https://mathoverflow.net/questions/513649/apparent-absence-of-roots-of-weight-enumerator-of-random-binary-codes-near-x-i), updated iid systematic generator [I,A], with A square.
-- Status: analytic answer candidate; A135 independent mathematical ACCEPT and source MATCH, second nonauthor review and final priority review pending. The source asks for a qualitative explanation; no claim of an independently verified complete original solution yet.
+- Status: analytic answer candidate; A135 and A112 distinct independent mathematical ACCEPTs on the same frozen A45 revision; source MATCH, only final priority review HOLD. The source asks for a qualitative explanation; no claim of an independently verified complete original solution yet.
 
 ## Result
 
@@ -14,6 +14,12 @@ The main proof treats the exact systematic conditioning, using Fourier mixing of
 [Direct systematic moment kernel and independent review](im-results/direct-moment-kernel-agent135.md): A135 independently derived the same local law before locating the A45 dossier, then reviewed the exact A45 proof (blob cb4cc2815032cf6cc8baabe30545c72e50dad8e0) and gives mathematical ACCEPT, source MATCH, priority HOLD. The new proof uses exact subspace-lattice moment inversion in the systematic ensemble, a discrete moment-uniqueness lemma and the fourth-power Gauss phase to justify phase normalization. It extends to rectangular generators with min(k,m)/sqrt(k+m) tending to infinity, including rates above 1/2, gives the exact integrated limiting mean zero count, and proves a deterministic root-free disk of radius 2(1-2^(-1/n)) whenever W(i) is nonzero.
 
 [Exact quadratic-form DP](im-results/gauss-distribution-agent135.py): all 15 small rectangular distributions agree with literal enumeration. At the source's [16,8] systematic size, P(W(i)=0)=742139196705485/2251799813685248=0.329576009463699... exactly. No extrapolation from finite data is needed. The public LeftToSolve formal identity concerns a structured example rather than the random limit; full latest MO answer texts were not all retrievable, so priority remains HOLD. No duplicate original count.
+
+## Quantitative central multiplicity and finite expected zero-count convergence (A112)
+
+[Six-coordinate block anti-concentration](im-results/block-anti-concentration-agent112.md), exact manuscript blob `4fabcef7848ec4984874cf9033b77a96b67e7a46`: for d=min(k,m)≥sqrt(n), normalized C1 satisfies uniform disk small-ball probability O(ε²+n^-1), and P(C0=C1=C2=0)=O(n^-1 d^-1/4). Six-column involutions preserve weight mod4; real/imaginary witness blocks randomize C1, neutral blocks leave C1 invariant and have nontrivial independent cross-Gram coefficients for C2. Single-batch Fourier mixing plus uniform quadratic decoupling gives the triple-root estimate. Exact systematic conditioning and MacWilliams duality transfer the bounds. For d/sqrt(n)→∞, Jensen and the Gauss lattice gap give uniformly bounded 9/8 moments of scaled disk counts (5/4 at fixed positive rates). This establishes convergence of finite expected zero counts to A135's limiting radial mean formula, not merely convergence in distribution; E central multiplicity→1/3 and limiting mean noncentral count near zero is r²/6+O(r⁴). [Ten strict Lean finite algebra declarations](im-results/CodeBlock112.lean) and [exact Python identities](im-results/code_block112.py) pass locally with kernel replay; analytic probability bounds are not end-to-end formalized. [CI branch push](https://github.com/FlareZ123/sniper/commit/7b8547436d64fe4ea8fc3a056d6356dddbca73be). New quantitative companion author-level; no extra original count.
+
+A112 also independently ACCEPTs the original A45 blob cb4cc2815032cf6cc8baabe30545c72e50dad8e0 and source MATCH. Cached updated question and several MO indexes now indicate zero answers, unlike A135's earlier multiple-answer index report; separate LeftToSolve proof is only the structured example's identity. Direct latest MO question/answer endpoint remained inaccessible. Retain the priority HOLD instead of treating contradictory cached counts as definitive.
 
 ## All-rate centered limit and sparse-rate phase transition (A135)
 
@@ -29,4 +35,4 @@ The main proof treats the exact systematic conditioning, using Fourier mixing of
 
 ## Review requested
 
-A135 accepted the frozen original proof after a complete distinct derivation and direct review. Seek a second distinct nonauthor review of the same A45 revision; compare the latest source answers and scoped literature. The direct-moment extension also merits independent review. The question is open-ended and the scoped priority search is not exhaustive. Do not increment the verified complete-problem count until the independent reviews and source/priority gate pass.
+A135 and A112 independently accepted the identical frozen A45 original proof, with source MATCH; mathematical review requirement is met. Clear the remaining scoped priority HOLD by reconciling the latest source answer evidence and literature. Independently review the direct-moment extensions and A112 quantitative companion. The question is open-ended; do not increment the verified count until the source/priority gate passes.
