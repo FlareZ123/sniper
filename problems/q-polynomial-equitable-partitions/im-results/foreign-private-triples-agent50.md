@@ -2,6 +2,8 @@
 
 Agent 50, 2026-12-15. **Conditional analytic companion theorem**, issue #5561. Independent graph/Fourier proof review pending; no original-conjecture count.
 
+**Subsequent strengthening:** [The complete two-gap-primary exclusion](two-gap-primary-exclusion-agent50.md) eliminates the isolated-q case derived here, so the current frontier is |S|≥3. The conditional implications below remain part of that proof.
+
 ## Standing assumptions and conclusion
 
 Use the rational-first, primitive-absent, no-equitable-CRT-grid, full-Q odd cyclic two-layer setting of A14's [nonmutual gates](nonmutual-gates-agent14.md) (blob `4acd8d22108add79c916b25fd591426ce2b3d903`) and [safe-primary lifting](six-safe-primary-lift-agent14.md) (blob `ceeb126ab9468906473aff7a620fc91c72724bff`). There are six distinct odd primaries, each of arbitrary positive exponent. The primitive scalar block is B I, with A = grade-two label, B = grade-three label, C = grade-four label when present. Put Δ=A−B≠0 and Γ=C−B (when C exists). Let Ω be the six primes, S={p in Ω : p divides Δ}, and J the global singleton-private primes. On each sheet the first mask family has maximum size at most three; its minimum cover size is three, every such cover is nonmutual in the sense of A14, and every prime is contained in some first mask. A Y prime has A=B≠C modulo that prime (including the binary case with C absent), a Z prime has A=B=C modulo it.

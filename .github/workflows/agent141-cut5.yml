@@ -1,4 +1,4 @@
-name: Agent141 direct scalar quotient LRAT
+name: Agent141 five-cut port classification
 on:
   push:
     branches:
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  quotient:
+  signatures:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -21,8 +21,8 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Regenerate and independently check all 66 certificates
+      - name: Regenerate all 29 formulas and check LRAT proofs and SAT models
         run: |
           lean --version
           cadical --version
-          python3 problems/binary-twofold-covering-eight/sims/replay_scalar141.py --jobs 2
+          python3 problems/degree-monotone-saturation-uniform-linear/sims/replay_cut141.py 5

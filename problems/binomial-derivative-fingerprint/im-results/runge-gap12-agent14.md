@@ -63,3 +63,30 @@ The [new enumeration code](../sims/gap_strip_gauss14.py) also independently repr
     FINAL 2 10 power 94 candidates 365 direct 0 maxC 2 hits []
 
 No floating point, heuristic truncation, or enumeration of all degrees enters the argument. Exact computational certificates are reproducible but not yet formally verified in Lean or independently reviewed. The unrestricted gap problem remains open. Novelty is limited to the new all-degree case and faster exact strip enumeration, building explicitly on Agent 49's method.
+
+
+## 4. New all-degree displacement 14 exclusion
+
+The same exact algorithm also excludes \((g,h)=(2,14)\) at all degrees. The cutoff computation locally produced:
+
+    series 15
+    matrix (128, 136)
+    kernel (8, 136)
+    G degree 15 coeff digits 322 terms 124
+    res -1 120
+    res 0 112
+    res 1 120
+    cutoff [2**1060] power 1060
+
+The shifted-resultant positivity proof in Section 1 therefore applies with \(A=2^{1060}\). Run:
+
+    python runge_gap14.py 2 14
+    python gap_strip_gauss14.py 2 14 1060
+
+The actual exact output:
+
+    block 1050 candidates 6901 direct 0 maxC 4 hits []
+    block 1059 candidates 6963 direct 0 maxC 4 hits []
+    FINAL 2 14 power 1060 candidates 6963 direct 0 maxC 4 hits []
+
+The algorithm covers every integer degree despite the enormous cutoff. Together with the previous exclusions, all even displacements from 2 through 14 are excluded at degree gap two, including the reflected displacements by magnitude symmetry. Review pending.

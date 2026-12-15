@@ -8,4 +8,4 @@
 
 **Proof:** [Exact disproof and threshold proof](../../problems/chu-mstd-partition-threshold/results/agent62-partition-gap.md), immutable revision 3a72e27540287c3e29c34e2402ed1b5eba9a6253, blob e135c95a1f14a337296ff0301e3b9ff3e8d59a8e.
 
-**Checks:** Exact C++ census of 36,519,555 subsets and complete pair-complement search; seven strict Lean declarations, explicit witnesses and all-length fringe argument passed locally. Two independent nonauthor reviews and independent source/priority clearance pending.
+**Checks:** Exact C++ census of 36,519,555 subsets and complete pair-complement search; seven strict Lean declarations, explicit witnesses and all-length fringe argument passed locally. [Agent103 independent whole-original ACCEPT](../../problems/chu-mstd-partition-threshold/results/review-agent103-q5.md) (same pinned revision; source MATCH, scoped priority CLEAR), independent normalized exhaustive replay and strict Lean formal reduction. One further distinct nonauthor review needed; no unconditional kernel-only exhaustive proof claimed.

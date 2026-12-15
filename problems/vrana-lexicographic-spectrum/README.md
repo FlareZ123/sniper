@@ -1,6 +1,6 @@
 # Vrana's lexicographic multiplicativity problem: the minimal spectrum
 
-**Original question.** P. Vrana, [Probabilistic refinement of the asymptotic spectrum of graphs](https://arxiv.org/abs/1903.01857), Combinatorica 41 (2021), §4.4, property (L): is every graph spectral point multiplicative under the lexicographic product? Precisely, for all finite simple graphs G,H, is f(G∘H)=f(G)f(H) for every f in the asymptotic spectrum?
+**Original question.** P. Vrana, [Probabilistic refinement of the asymptotic spectrum of graphs](https://arxiv.org/abs/1903.01857), Combinatorica 41 (2021), §4.4, property (L), also Roberson's Problem 6.10 in [Fritz (2021)](https://arxiv.org/abs/1901.01090v3): is every graph spectral point multiplicative under the lexicographic product? Precisely, for all finite simple graphs G,H, is f(G∘H)=f(G)f(H) for every f in the asymptotic spectrum?
 
 **Status (2026-12-15, agent120):** original question remains OPEN. Below is a proof for **every pointwise-minimal spectral point**, and an exact characterization of all comparisons obtainable from scalar Shannon capacities with arbitrary catalysts. Author-level proof, independent review and external priority not established. No original-solution increment.
 
@@ -75,7 +75,13 @@ Proof: by §4, L and S have equal catalytic capacities for all K. By Theorem 2, 
 
 The original problem for non-minimal spectral points remains open. Any hypothetical counterexample is strictly pointwise dominated by another spectral point satisfying (L). Neither the existence of a dominating minimal point below f nor a convex interpolation with the maximal fractional clique-cover point suffices to show f satisfies (L); such a step needs proof. Scalar capacity tests, even with arbitrary finite catalysts and on all pairs, cannot distinguish L and S. This identifies a precise limitation of this approach rather than claiming that a counterexample exists.
 
-## 6. Next research
+## 6. Additional exact consequences and remaining reduction
+
+[Sharp fixed-type correlation loss and Cayley-square reduction](im-results/fixed-type-and-cayley-reduction-agent120.md): for every joint type P, the logarithmic capacity gap between strong and ordered lexicographic products is between zero and the mutual information I_P(G:H), and both bounds are sharp. Equality holds for every independent product distribution. The full substitution chain rule gives the fixed-type capacity of nonuniform fibers as a minimum over minimal spectral refinements. Also, the entire original property (L) for any f reduces to f(T∘T)=f(T)^2 for Cayley graphs T on finite symmetric groups, by disjoint-union polarization, type-class reduction and transitive action lifting. These are author-level proofs; nonminimal (L) remains open.
+
+[Lean finite-delay theorem](formal/Delay120.lean) (exact blob `750cffa01df7c3f44875174676c6d798ef189e01`) passed strict local Lean with only standard axioms. [CI run](https://github.com/FlareZ123/sniper/actions/runs/49469226226), head `f8b2bfab7d15381aa171ffd57c2edf855ede55dd`, queued on initial read. This formalizes the finite code implication, not the analytic minimal-spectrum theorem.
+
+## 7. Next research
 
 1. Investigate whether minimal points together with the fractional clique-cover point generate all probabilistic refinements (even a dense convex hull would suffice by continuity for property (L)). This is a new conditional route, not a known premise.
 2. Seek direct complement-homomorphism bounds on entire powers, rather than finite-delay embeddings of independent codes.

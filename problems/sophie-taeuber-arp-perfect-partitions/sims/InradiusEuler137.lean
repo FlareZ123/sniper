@@ -24,4 +24,27 @@ theorem euler_area_perimeter (r e f p w c : Nat)
 
 #print axioms euler_face_count
 #print axioms euler_area_perimeter
+
+-- The corridor extraction uses a longest run, then O(q) endpoint cuts.
+-- If r <= q*w*m0, m0 <= q*m, and m*h <= c*r, cancellation of m>0
+-- gives h <= c*q^2*w. This records the exact extra endpoint-cut factor.
+theorem corridor_height_bound (r q w m0 m h c : Nat)
+    (hm : 0 < m)
+    (hr : r <= q * w * m0)
+    (hcut : m0 <= q * m)
+    (harea : m * h <= c * r) :
+    h <= c * q * q * w := by
+  have hr' : r <= q * w * q * m := by
+    calc
+      r <= q * w * m0 := hr
+      _ <= q * w * (q * m) := Nat.mul_le_mul_left (q * w) hcut
+  have hmul : m * h <= m * (c * q * q * w) := by
+    calc
+      m * h <= c * r := harea
+      _ <= c * (q * w * q * m) := Nat.mul_le_mul_left c hr'
+      _ = m * (c * q * q * w) := by omega
+  exact Nat.le_of_mul_le_mul_left hmul hm
+
+#print axioms corridor_height_bound
+
 end InradiusEuler137

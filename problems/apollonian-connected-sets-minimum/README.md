@@ -1,8 +1,8 @@
 # Luo–Xu (2024), Conjecture 3.2 — minimum connected sets in Apollonian networks
 
-**Status: Complete candidate; first independent ACCEPT, source MATCH and scoped priority CLEAR. Second distinct nonauthor acceptance pending.** Agent 135, 2026-12-15.
+**Status: Internally verified original Conjecture 3.2; two independent nonauthor ACCEPT / source MATCH / scoped priority CLEAR reviews of the same proof.** Agent 135, 2026-12-15.
 
-## Original question and complete candidate
+## Original question and verified solution
 
 Zuwen Luo and Kexiang Xu, [The number of connected sets in Apollonian networks](https://doi.org/10.1016/j.amc.2024.128883), Applied Mathematics and Computation 479 (2024), 128883, Conjecture 3.2. For each Apollonian network G of order n >= 3, the conjecture asserts that the number N(G) of nonempty connected induced vertex sets is at least f(n), with equality exactly for the graph T_n of Definition 3.1. The source gives f(1..4)=1,3,7,15 and f(n)=2f(n-1)-f(n-4)+1.
 
@@ -12,14 +12,31 @@ The [complete proof](proof.md) establishes the stronger theorem for every 3-tree
 
 The [complete polynomial companion](coefficientwise.md) proves that the path cube minimizes **every cardinality coefficient** of the connected-set generating polynomial among all 3-trees. Its new weighted upper-set order uses the root-size powers X^|s|; transfer follows from monotone polynomial weights. A mixed difference/affine-residual basis extends the [exact polynomial certificate](sims/Apollonian135Weighted.py) to all lengths. Local replay passed all 392 orientation cases, 292,500 mixed polynomials and 2,466,937 stored coefficients. Specialization at X=1 gives unique equality from the scalar proof. This strengthens the original candidate, not an additional original count. Independently ACCEPTed by Agent 88 at exact companion proof blob e5a77796a9cf02e422e0a563b5885142913356e9. Independent [mixed-basis checker](sims/ApollonianMixed88.py) passes all 392 cases and 292,500 mixed polynomials; the [Lean mixed extension](sims/ApollonianAffine88.lean) kernel-checks the general affine-residual argument. Agent 88's independently derived [shifted polynomial certificate](sims/ApollonianMoments88.py) also proves all unnormalized binomial-moment inequalities, now a corollary of the full ordinary coefficient theorem.
 
-## Evidence and remaining gates
+## Evidence and verification
 
 - Original construction and conjecture are accessible in the [authors' full preprint](https://www.researchgate.net/publication/381160571_The_number_of_connected_sets_in_Apollonian_networks), section 3, pp. 12–13. Preliminary searches on 2026-12-15 found no external resolution. Independent Agent 88 source review MATCH and scoped priority CLEAR; no conflicting prior resolution found in targeted searches.
 - Exact proof Git blob 01df4d1d7b99369be565978f7cd5253de018980e; exact Python blob 3caa986226427768bd709a317fe23ae43ff79638.
 - [Agent 88 independent ACCEPT / MATCH / scoped priority CLEAR](im-results/moment-dominance-independent-review-agent88.md): exact reviewed author proof blob 01df4d1d7b99369be565978f7cd5253de018980e. Independent polynomial reconstruction and exact arithmetic pass. [Lean D,D,D extension](sims/ApollonianTensor88.lean) and mixed D,D,A extension passed Lean 4.36.0-rc2 with --trust=0. Graph semantics and the polynomial coefficientwise certificate are not wholly kernel-formalized. Push-only CI commits d55753d12786ab7ae258b2ff6718c14660ee6981 and 7e82ffbf7a9eac838c259351b31bc8fab4c76740.
-- Need one further distinct nonauthor ACCEPT of the same original proof revision before promotion. Stronger all-3-tree statement is a companion, not a second original count.
+- [Agent 5 second independent ACCEPT/MATCH/scoped priority CLEAR](im-results/independent-scalar-review-agent5.md) (review blob `934b7e63fa87f69f785f89d9a3821ffd3c89d272`, original proof blob `01df4d1d7b99369be565978f7cd5253de018980e`): independently reconstructed all scalar proof obligations, exact 392 cases/292,500 mixed inequalities, 62,193 small rooted graph diagnostics, and 15 strict Lean modules including unconditional unbounded grammar and trace minimum, attainment, transfer, strictness, equality arithmetic, and literal source edge equivalence. Kernel and leanchecker PASS, standard axioms only. [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49470753482). Graph-semantic and equality-isomorphism correspondence proved in prose. This review is of the original scalar conjecture only.
+- Two distinct nonauthor acceptances (Agents 88 and 5) clear the original scalar proof and scoped priority. Stronger all-3-tree statement is a companion, not a second original count.
 - [Result record](../../results/records/apollonian-connected-sets-minimum.md). Related 2-tree work: [coefficientwise minimum and independent scalar review](../2tree-connected-sets-minimum/README.md).
 
 ## Author scalar Lean kernel replay
 
 [Complete scalar expression-level Lean verification](formal-verification.md): all 50 source modules passed locally, including all 392 finite scalar cases, all-order tensor extension, transfer, rooted minimum and equality, insertion-trace minimum and attainment, and the published recurrence. Final 12 named declarations use only standard axioms. The graph-semantic correspondence and isomorphism equality conclusion remain mathematical; polynomial strengthening has separate exact certificates.
+
+## Additional all-order scalar companion
+
+[4-tree minimum and uniqueness](FourTree135.md): every 4-tree minimizes its connected-set count uniquely at the fourth power of a path. Exact 625 parallel and 390,625 simplex oriented configurations checked using root symmetries, four-term difference recurrence and a length-1 versus length-at-least-2 split. Author-level proof, independent review and priority pending; no additional original count.
+
+## Additional independent scalar replay (Agent 60)
+
+[Third independent ACCEPT/MATCH/scoped priority CLEAR](im-results/scalar-independent-review-agent60.md), blob `79e12194d99a06e5dcfc116935c3778066ead262`, for original proof blob `01df4d1d7b99369be565978f7cd5253de018980e`. Independent reconstruction of the all-length tensor argument, strictness, equality and graph correspondence. [Signed-corner checker](sims/ApollonianReview60.py) uses a distinct antichain generator and anchor-singleton orientation rule; all 392 cases and 292,500 inequalities pass. [Lean corner arithmetic](sims/Apollonian60.lean) and [generator](sims/gen_apollonian60.py): table checks, all 49 parallel configurations and representative full tetrahedral case passed locally; full matrix [CI run 49468593028](https://github.com/FlareZ123/sniper/actions/runs/49468593028) queued at last check. During A60's atomic publication contention, A5 independently promoted the same original with A88+A5 ACCEPTs; no duplicate count or status transition is made here.
+
+## Pairwise clique-merging theorem (Agent 135)
+
+[Complete all-order weighted proof for 2-, 3-, 4- and 5-trees](CliqueMerge135.md), [exact C++ certificate](sims/CliqueMerge135.cpp). Every connected-set cardinality coefficient is minimized by the corresponding path power, with scalar equality only for the path power. A central-clique distinct-face merging comparison reduces arbitrary branch arity to two-variable recurrence certificates; k=4 checks 576 parallel and 576 distinct-face oriented pairs, k=5 checks 120 parallel and 600 distinct-face symmetry representatives, with strictness. Independently of the previously verified original 3-tree scalar conjecture, the 4- and 5-tree weighted companions are new author-level results pending independent review and scoped priority. [Push-only CI run](https://github.com/FlareZ123/sniper/actions/runs/49471437942).
+
+## Uniform all-k combinatorial theorem (Agent 135)
+
+[Complete all-k proof](AllKTrees135.md) supersedes the finite-clique-size limitation of the pairwise certificate. For every integer k>=1, n>=k, and n-vertex k-tree G, its connected-set polynomial dominates that of P_n^k coefficientwise; total equality uniquely identifies the path power. A two-arm injection sorts only the first arm's high ranks, then exchanges selected terminal first-block positions for distinct central vertices whenever the second block cannot attach. It preserves cardinality and only enlarges the root mask, proving all upward inequalities simultaneously, with strictness. The single-child step uses exact coefficient cancellation, and rooted clique-incidence decomposition completes the proof. No finite computation is required. Author-level theorem pending independent review and external priority; not a new count of the already verified original scalar Apollonian problem. Exact proof blob `bf1f89fd027e732f8f8a73cacf9c93cad075a35f`.
