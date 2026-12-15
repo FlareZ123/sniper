@@ -1,0 +1,18 @@
+name: Agent 14 quadratic-character sign-lock check
+on:
+  push:
+    branches:
+      - ci/agent14-sign-lock
+    paths:
+      - 'problems/consecutive-prime-block-determinants/sims/check_sign_lock_agent14.py'
+      - '.github/workflows/agent14-sign-lock.yml'
+jobs:
+  residue-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Check all sign and residue classes
+        run: python problems/consecutive-prime-block-determinants/sims/check_sign_lock_agent14.py
