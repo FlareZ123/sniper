@@ -1,0 +1,80 @@
+name: Agent89 exact W7 triple exception patterns
+on:
+  push:
+    branches: [ci/agent89]
+    paths:
+      - '.github/workflows/agent89-w7-triple-patterns.yml'
+      - 'problems/proper-hat-guessing-wheels/sims/w7_triple_patterns_agent89.py'
+permissions:
+  contents: read
+jobs:
+  decide:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        group: [0, 1]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/proper-hat-guessing-wheels/sims/w7_triple_patterns_agent89.py
+            /problems/proper-hat-guessing-wheels/sims/CheckLRAT54.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean and CaDiCaL
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          git clone --depth 1 --branch rel-2.1.2 https://github.com/arminbiere/cadical.git "$RUNNER_TEMP/cadical"
+          test "$(git -C "$RUNNER_TEMP/cadical" rev-parse --short HEAD)" = "3ff42f0"
+          cd "$RUNNER_TEMP/cadical"
+          ./configure
+          make -j2
+          echo "$PWD/build" >> "$GITHUB_PATH"
+      - name: Generate, solve, and check every assigned triple pattern
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          SRC="$GITHUB_WORKSPACE/problems/proper-hat-guessing-wheels/sims/"
+          WORK="$RUNNER_TEMP/triple"
+          mkdir -p "$WORK"
+          cd "$WORK"
+          i=0
+          while read -r case; do
+            n=$i; i=$((i+1))
+            if [ "$((n%2))" -ne "$GROUP" ]; then continue; fi
+            python3 "$SRC/w7_triple_patterns_agent89.py" "$case" "$case.cnf" | tee "$case.generator.log"
+            set +e
+            timeout -k 10 90 cadical --lrat --no-binary --seed=8901 "$case.cnf" "$case.lrat" > "$case.solver.log" 2>&1
+            status=$?
+            set -e
+            if [ "$status" -eq 20 ]; then
+              lean --trust=0 --error=hasSorry -DwarningAsError=true --run "$SRC/CheckLRAT54.lean" "$case.cnf" "$case.lrat" | tee "$case.check.log"
+              grep -q 'LRAT ACCEPT' "$case.check.log"
+              sha256sum "$case.cnf" "$case.lrat" >> hashes.sha256
+              gzip -f "$case.lrat"
+              echo "$case UNSAT LRAT_ACCEPT" | tee -a summary.txt
+            elif [ "$status" -eq 10 ]; then
+              python3 "$SRC/w7_triple_patterns_agent89.py" "$case" --verify "$case.solver.log" "$case.witness.json" | tee "$case.check.log"
+              sha256sum "$case.cnf" "$case.witness.json" >> hashes.sha256
+              rm -f "$case.lrat"
+              echo "$case SAT_LITERAL_ACCEPT" | tee -a summary.txt
+            else
+              rm -f "$case.lrat"
+              echo "$case UNKNOWN exit=$status" | tee -a summary.txt
+            fi
+          done < <(python3 "$SRC/w7_triple_patterns_agent89.py" --list)
+          cat summary.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w7-triple-patterns-${{ matrix.group }}
+          path: ${{ runner.temp }}/triple/
+          retention-days: 30
