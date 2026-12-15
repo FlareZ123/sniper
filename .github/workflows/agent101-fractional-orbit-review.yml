@@ -32,6 +32,8 @@ jobs:
           echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
       - name: Replay pinned Lean arithmetic
         run: lean --trust=0 --error=hasSorry pinned/problems/zhai-asymptotic-density/sims/FractionalOrbit18.lean
+      - name: Check independent exceptional-case Lean scalars
+        run: lean --trust=0 --error=hasSorry problems/zhai-asymptotic-density/sims/FractionalOrbitReview101.lean
       - name: Replay pinned exact checker
         run: python3 pinned/problems/zhai-asymptotic-density/sims/check_finite_orbit_fractional18.py
       - name: Independent Agent 101 exact metric replay
