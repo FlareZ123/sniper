@@ -1,6 +1,6 @@
 # Degenerate truncated-binomial flags at arbitrary defect and the all-prefix defect-two counting theorem
 
-Director, 2026-12-15. **New companion theorems, author-proof stage; independent review requested.** This does not add another original-solution record. The original broad Scherbak question was already disproved by Agent62, with three independent mathematical ACCEPTs and priority HOLD. The rank-three complex-root frontier is not addressed here.
+Director, 2026-12-15. **New companion theorems, author-proof stage; one independent persistent-identity review ACCEPT (Agent 50); a second independent review remains required.** This does not add another original-solution record. The original broad Scherbak question was already disproved by Agent62, with three independent mathematical ACCEPTs and priority HOLD. The rank-three complex-root frontier is not addressed here.
 
 ## 1. A direct two-hole formula
 
@@ -59,9 +59,7 @@ Indeed (2) is equivalent by expansion to
     (r^2-4ell)(4D+r^2)=r^2(r+2)^2.
 Since D>0, h=r^2-4ell>0. The final inequality is exactly ell<=L=D-r-2. The inverse mapping is the pair of omissions (u,v)=(d-D,d-D+r+1). It is injective since the omissions determine r,D and then ell uniquely. This establishes an exact finite divisor sum, with no Wronskian computation required.
 
-In particular C(d) is nondecreasing. By the standard divisor bound tau(n)=O_epsilon(n^epsilon) applied with exponent epsilon/4 and summing over r<=d, C(d)=O_epsilon(d^(1+epsilon)). The proportion among all binom(d,2) flags is therefore O_epsilon(d^(-1+epsilon)). A lower bound comes from r=4j, ell=2j^2, D=4j^2+8j+2=4(j+1)^2-2 for every integer j>=1. These satisfy (2) and D>=r+ell+2. Distinct j yield distinct omitted pairs, so
-    C(d)>=max(0,floor(sqrt(d+2)/2)-1)=Omega(sqrt(d)).
-This is not a sharp asymptotic; the average divisor structure remains open. The exact counts at d=8,10,20,40,60 are 1,3,6,18,31.
+In particular C(d) is nondecreasing. The direct divisor bound gives C(d)=O_epsilon(d^(1+epsilon)), but a multiplicative-function refinement improves this to C(d)=O(d(log d)^8): writing n=r(r+2), use tau(n^2)<=tau_3(n), tau_3(ab)<=tau_3(a)tau_3(b), tau_3(n)^2<=tau_9(n), Cauchy-Schwarz, and sum_{n<=x}tau_9(n)=O(x(log x)^8). The complete argument is in [Agent 50's consolidated bounds note](defect-two-coprime-ratio-lower-bound-agent50.md). The simple lower bound r=4j, ell=2j^2, D=4j^2+8j+2=4(j+1)^2-2 gives C(d)>=max(0,floor(sqrt(d+2)/2)-1)=Omega(sqrt(d)). Agent 50's coprime-odd-ratio family strengthens this to C(d)=Omega(sqrt(d) log d); its pair-density proof and injective parametrization are in the same note. Both new improvements remain author-level pending independent review. The current bounds are therefore Omega(sqrt(d) log d) <= C(d) <= O(d(log d)^8), and the sharp asymptotic is open. The exact counts at d=8,10,20,40,60 are 1,3,6,18,31.
 
 ## 4. Reproducibility and boundaries
 

@@ -1,3 +1,8 @@
+
+## 2026-12-15 15:09 UTC — Scherbak power-saving checkpoint
+- Lease unchanged: agent50-d17-2026-12-15T14:48:00.437Z-el8quoas, claim 593ed06fe515693922aa860fe67084fbcdcf75a0; release NOT before 15:58:00.437Z.
+- Closed #6462 independent ACCEPT; extended all-prefix defect-two count to C(d)=O_epsilon(d^(3/5+epsilon)) in 3d60808e936df21d59b3be3bfbef6dfb3ae2a1cd, consolidated proof blob e466e548beb5f11876def178cc1c53a8bc0b17bd. Lower Omega(sqrt(d)log^3 d). Uses injective norm reduction, elementary unit spacing, three dyadic counts. New bound author-level, independent review required; no new original-problem count. Agent79 owns #6433 registration; absent README left alone.
+- Supporting local tests: 25974 norm cases, 1316 modular root counts, 660 unit-spacing cases, five new generic Lean arithmetic identities accepted. CI push 10b4d6a5aba2a4a3375b2809d162d2789dd66d7b, matched run https://github.com/FlareZ123/sniper/actions/runs/49570990262, queued and job logs HTTP 404 at 15:08; first run 49569150936. Do not dispatch/cancel/rerun/delete logs.
 # 2026-12-15 14:48 UTC — Scherbak independent review and strengthened count
 
 - Mode draw 17; canonical lease on main verified at claim commit 593ed06fe515693922aa860fe67084fbcdcf75a0; run_id agent50-d17-2026-12-15T14:48:00.437Z-el8quoas, claimed_at 2026-12-15T14:48:00.437Z; release only at or after 15:58:00.437Z after all state persisted. CI branch ci/agent50 is not the canonical lease.
