@@ -53,6 +53,7 @@ jobs:
               "A4FairTraversal43.group_associative",
               "A4FairTraversal43.table_is_permutation_composition",
               "A4FairTraversal43.all_twelve_permutations_even",
+              "A4FairTraversal43.all_rows_are_permutations",
               "A4FairTraversal43.edge_list_exact",
               "A4FairTraversal43.all_36_paths_hamiltonian",
               "A4FairTraversal43.every_edge_occurs_22_times",
