@@ -66,6 +66,7 @@ There are 27 distinct nonconstant denominator factors, with 50,016,359 total tab
 ## Independent checks and limitations
 
 - The same variable-elimination routine is compared against literal full-period enumeration for four smaller six-term progressions: \((a,d)=(1,1),(1,2),(3,2),(5,2)\), with exact minima 17, 16, 14, and 15 respectively.
+- An exact parameter sweep covers all 252 coprime pairs \(1\le a,d\le20\). Every six-term AP in this box has nonnegative first difference over its full period; the smallest exact minimum is 6, attained for \((a,d)=(13,16)\). This bounded sweep does not extend to unrestricted parameters.
 - GohAP52.lean kernel-checks both displayed witness pairs (four exact cardinalities); the four six-term declarations report no axioms under Lean 4.36.0-rc2 with warningAsError. The global minimum is established by the reproducible finite CRT computation, not by a Lean proof of the elimination program.
 - The C++ CRT coordinate-descent search in apsearch52.cpp is exploratory only. It found the +2 near miss, but its incomplete larger parameter scans are not universal or exhaustive evidence.
 - This result says nothing about other six-term progressions. The question whether any six-term positive-integer AP has a negative first difference remains open; hence the minimum AP cardinality of a counterexample remains either 6 or 7.
