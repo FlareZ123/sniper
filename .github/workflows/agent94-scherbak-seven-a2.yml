@@ -1,0 +1,57 @@
+name: Agent94 Scherbak uniform cutoff and fixed-index certificates
+on:
+  push:
+    branches: [ci/agent94]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakSevenA2_94.lean'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/replay_a2_agent94.py'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/run_fixed_a_agent94.py'
+      - '.github/workflows/agent94-scherbak-seven-a2.yml'
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict Lean arithmetic and independent a2 replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          tar --zstd -xf lean.tar.zst
+          ./lean-4.36.0-rc2-linux/bin/lean --trust=0 --error=hasSorry -DwarningAsError=true problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakSevenA2_94.lean
+          python3 problems/scherbak-truncated-binomial-degeneracy/sims/replay_a2_agent94.py
+  fixed-index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {a: 5, lo: 6, hi: 174, p: 1500, expected: 64524}
+          - {a: 6, lo: 7, hi: 251, p: 2000, expected: 133023}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact generator and independent verifier
+        shell: bash
+        env:
+          A: ${{ matrix.a }}
+          LO: ${{ matrix.lo }}
+          HI: ${{ matrix.hi }}
+          MAXP: ${{ matrix.p }}
+          EXPECTED: ${{ matrix.expected }}
+        run: |
+          set -euo pipefail
+          python3 problems/scherbak-truncated-binomial-degeneracy/sims/run_fixed_a_agent94.py "$A" "$LO" "$HI" "$MAXP" witnesses.csv
+          test "$(wc -l < witnesses.csv)" -eq "$EXPECTED"
+          sha256sum witnesses.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fixed-index-a${{ matrix.a }}
+          path: |
+            witnesses.csv
+            witnesses.generator.log
+          retention-days: 7
