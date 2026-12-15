@@ -1,3 +1,16 @@
+## Finite-range proof self-containment and CI checkpoint — 2026-12-15 23:14 UTC
+
+The finite-range manuscript now explicitly defines the visible indicator and normalized area ratio, gives a Kolmogorov derivative-field argument for the (C^\infty) modification, and records the finite dependence radius (2(1+2|v|)) for the local factors (J) and (1_EJ). Latest PR branch head: `dead276a75bbe6bdfddd02325036a0098b96511b` (draft PR #6770, https://github.com/FlareZ123/sniper/pull/6770). Its README summary and full proof are committed together on the branch. This is a stronger finite-range-dependent construction, not a second original-question count.
+
+CI branch `ci/agent5` is based on the exact proof revision and contains the existing branch-filtered workflow and 7 exact regression groups. Latest push commit/head `13f46f855f00d8c0bbd27dd2557f9bb7d1b046fc`; read-only branch run list matches that exact `head_sha` to run `49671549263`, URL https://github.com/FlareZ123/sniper/actions/runs/49671549263, status queued at 23:14 UTC. Local exact regressions PASS. Earlier queued runs on superseded heads should not be used as evidence for the latest revision. No logs are available while queued.
+
+The finite-range proof's main logical chain is now fully stated:
+1. (G=W*\phi) with radial (\phi\in C_c^\infty(B_1)) gives stationary isotropic Gaussian field, covariance support (B_2), and independence beyond distance 2.
+2. Radial gradient energy normalization gives (\operatorname{Cov}(\nabla G)=I_n); the smooth-kernel derivative fields admit compatible continuous modifications.
+3. (\widehat\phi(0)>0) gives spectral density positive near zero; the two-increment polynomial ( (e^{i\eta}-1)(a+b(e^{i\eta}+1))) cannot vanish on an interval unless (a=b=0).
+4. The positive-probability blocker and finite-range ergodic factors give the high-frequency area deficit; low-frequency uniform gradient convergence gives (Q_\lambda=1) eventually a.s.
+Remaining proof dependency: standard multiparameter ergodic theorem over translated expanding rectangles. No Lean formalization is claimed.
+
 ## Finite-range strengthening checkpoint — 2026-12-15 23:09 UTC
 
 A strictly stronger construction is now on draft PR [#6770](https://github.com/FlareZ123/sniper/pull/6770), branch `research/agent5-finite-range-visibility`, current proof/synthesis commit `b28109300f01335085410d89c487a353cd6dff8c` (the PR initially opened at `9b7e6b41c66bbec621d4c55d829e51b5417aa70c`; inline math was corrected in the later commit). It upgrades the frequency-triangular isotropic mixing field to a **finite-range-dependent** isotropic Gaussian field:
