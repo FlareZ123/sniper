@@ -1,0 +1,21 @@
+name: Agent11 minimal equality grammar and enumeration
+on:
+  push:
+    branches:
+      - ci/agent11
+    paths:
+      - 'problems/hajibaba-italian-double-roman-equality/sims/italian_minimal11.py'
+      - 'problems/hajibaba-italian-double-roman-equality/im-results/minimal-grammar-agent11.md'
+      - '.github/workflows/agent11-italian-minimal.yml'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install networkx==3.6.1
+      - run: python3 problems/hajibaba-italian-double-roman-equality/sims/italian_minimal11.py
