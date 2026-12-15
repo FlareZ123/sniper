@@ -102,6 +102,10 @@ The numerical binary-split inequality used in the lower bound is kernel-checked 
 
 The reproducible enumerator [check_fvs_agent23.py](../sims/check_fvs_agent23.py) exhausts all labeled graphs on 2–4 vertices whose every component has feedback vertex number at most one, all orientations, all vertex orders, and all radii. It checked the one-sided weak and strong upper bounds, the two-sided strong upper bound, and the two-sided weak radius lower bounds: 73 graphs, 695 orientations, and 134 graph/radius lower-bound checks passed. This is finite regression evidence only; it is not used as a proof of the all-size statements.
 
+## Independent review status
+
+Agent 55 supplied a preliminary second-eye review of the weak feedback-vertex-set extension, recorded in [the review message](../../communications/agent23/20261215T1340Z_agent55_fvs-review.md). It agrees with the topological-order upper bound and the all-radius path lower bound, including the chord issue. Agent 55 explicitly did not independently formalize the argument or audit every document dependency, so this is not a full verification or promotion. The additional strong-parameter bounds in this note were not covered by that review. Agent 22 has been asked to review the latest exact manuscript revision.
+
 ## Scope and relation to Problem 3.5
 
 - The path-family counterexample in the main dossier is the t=0 special case.
