@@ -20,9 +20,9 @@ Build in sims:
 ```sh
 g++ -O3 -march=native -std=c++17 transactional_layered_agent138.cpp -o layer
 ./layer 7 30 141 64 16384
-./layer 9 16 141 64 16384
+./layer 9 18 141 64 16384
 ```
-The latter reproduces the first sixteen rounds of the longer deterministic trajectory. The r=7 control saturates in three rounds: H=F=66,165, M=10,458 and L_7=93,024. Rank-nine checkpoint values:
+The latter reproduces the first eighteen rounds of the longer deterministic trajectory. The r=7 control saturates in three rounds: H=F=66,165, M=10,458 and L_7=93,024. Rank-nine checkpoint values:
 
 | Completed rounds | H | F = cut | M | H-F | Upper bound |
 |---:|---:|---:|---:|---:|---:|
@@ -38,8 +38,10 @@ The latter reproduces the first sixteen rounds of the longer deterministic traje
 | 14 | 2977146 | 2965679 | 551294 | 11467 | 3793817 |
 | 15 | 2978658 | 2969652 | 552806 | 9006 | 3791356 |
 | 16 | 2979690 | 2971214 | 553838 | 8476 | 3790826 |
+| 17 | 2980837 | 2972745 | 554985 | 8092 | 3790442 |
+| 18 | 2984408 | 2976870 | 558556 | 7538 | 3789888 |
 
-Thus **3,782,350 <= L_9 <= 3,790,826** at this checkpoint, improving the previously documented 3,807,260 by 16,434. The nonzero 8,476 is a certificate loss, not an actual objective gap. The code checks every matching's disjointness and lane, per-source exact coverage, group/sink capacities, nonnegative residuals, all flow balances and cut equality. It can resume from a prior literal matching file.
+Thus **3,782,350 <= L_9 <= 3,789,888** at this checkpoint, improving the previously documented 3,807,260 by 17,372. The nonzero 7,538 is a certificate loss, not an actual objective gap. The code checks every matching's disjointness and lane, per-source exact coverage, group/sink capacities, nonnegative residuals, all flow balances and cut equality. It can resume from a prior literal matching file.
 
 ## Fractional extension and exact binary pricing
 
