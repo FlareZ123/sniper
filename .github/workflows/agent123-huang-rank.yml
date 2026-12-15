@@ -1,4 +1,4 @@
-name: Agent 123 CDH quadratic endpoint kernel checks
+name: Agent 123 Gaussian orthant algebra kernel checks
 on:
   push:
     branches:
@@ -15,14 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: |
-            problems/chaudhary-diethelm-hashemishahraki-first-zeros/sims
-            problems/chaudhary-diethelm-hashemishahraki-first-zeros/formal
-      - name: Check exact rational certificate and pinned inputs
-        run: |
-          source=problems/chaudhary-diethelm-hashemishahraki-first-zeros/sims/cdh_endpoint123.py
-          printf '%s  %s\n' 'f93d47b25bf428594716869cb43ba9f280245ae9efdece93eaa98020e8134e00' "$source" | sha256sum --check
-          python3 "$source"
+          sparse-checkout: problems/gaussian-polygon-new-edges/formal
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -31,20 +24,19 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Check interval soundness and audit axioms
+      - name: Check projection and maximum-magnitude lemmas
         shell: bash
         run: |
           set -euo pipefail
-          source=problems/chaudhary-diethelm-hashemishahraki-first-zeros/formal/CDHQuadratic123.lean.gz.b64
-          base64 -d "$source" | gzip -dc > "$RUNNER_TEMP/CDHQuadratic123.lean"
-          printf '%s  %s\n' '555fd64c613c1349b11a4efc0b34810661e407511cfb81efc1ec9294d6325adc' "$RUNNER_TEMP/CDHQuadratic123.lean" | sha256sum --check
+          source=problems/gaussian-polygon-new-edges/formal/GaussianOrthant123.lean
+          printf '%s  %s\n' '176e48648c069bce8c56f09ab40b265396457fce385821de560096f35d073da3' "$source" | sha256sum --check
           lean --version
-          lean --trust=0 "$RUNNER_TEMP/CDHQuadratic123.lean" | tee "$RUNNER_TEMP/cdh.log"
-          python3 - "$RUNNER_TEMP/cdh.log" <<'PY'
+          lean --trust=0 "$source" | tee "$RUNNER_TEMP/gaussian.log"
+          python3 - "$RUNNER_TEMP/gaussian.log" <<'PY'
           import sys,re
           s=open(sys.argv[1]).read()
           rows=[line for line in s.splitlines() if 'depends on axioms:' in line or 'does not depend on any axioms' in line]
-          assert len(rows)==6, (len(rows),rows)
+          assert len(rows)==7, (len(rows),rows)
           for row in rows:
               if 'depends on axioms:' in row:
                   tail=row.split('depends on axioms:',1)[1].strip()
@@ -52,5 +44,5 @@ jobs:
                   names=set(x.strip() for x in tail[1:-1].split(',') if x.strip())
                   assert names <= {'propext','Classical.choice','Quot.sound'}, row
           assert not re.search(r'\b(sorryAx|native_decide|error:|warning: declaration uses)',s), s
-          print('PASS: 6 named declarations; only standard axioms')
+          print('PASS: 7 named declarations; only standard axioms')
           PY
