@@ -194,7 +194,78 @@ def projected_sector_table_t17():
     return tuple(result)
 
 
+
+def prime_factors(n):
+    out = []
+    p = 2
+    while p*p <= n:
+        if n % p == 0:
+            out.append(p)
+            while n % p == 0:
+                n //= p
+        p += 1
+    if n > 1:
+        out.append(n)
+    return out
+
+
+def is_squarefree(n):
+    return len(prime_factors(n)) == len(set(prime_factors(n)))
+
+
+def cumulative_for(t):
+    global T, NORM
+    old_t, old_norm = T, NORM
+    try:
+        T, NORM = t, 1 << (t + 2)
+        _, _, _, parity, *_ = norm_census()
+        return parity
+    finally:
+        T, NORM = old_t, old_norm
+
+
+def exact_parity_from_cumulative(t, cumulative):
+    out = [0] * 8
+    for d, vec in cumulative.items():
+        if t % d == 0 and is_squarefree(t // d):
+            for i, bit in enumerate(vec):
+                out[i] ^= bit
+    return tuple(out)
+
+
 def main():
+    # Small exact censuses test the affine cumulative vector and the prime /
+    # squarefree-composite split in Mobius inversion.
+    small_cumulative = {t: cumulative_for(t) for t in (1,3,5,7,9,15,17)}
+    delta = (0,0,0,0,0,0,1,0)
+    E = (1,1,1,0,0,1,0,0)
+    A = (1,1,1,1,0,0,0,0)
+    B = (1,1,1,1,1,1,1,1)
+    for t in (3,5,7,9,15,17):
+        a, b = int(t%8 in (3,7)), int(t%8 in (5,7))
+        expected = tuple((delta[i]+E[i]+a*A[i]+b*B[i])%2 for i in range(8))
+        assert small_cumulative[t] == expected, (t,small_cumulative[t],expected)
+    exact_expected = {
+        1: delta,
+        3: tuple((E[i]+A[i])%2 for i in range(8)),
+        5: tuple((E[i]+B[i])%2 for i in range(8)),
+        7: tuple((E[i]+A[i]+B[i])%2 for i in range(8)),
+        9: A,
+        15: E,
+        17: E,
+    }
+    for t, expected in exact_expected.items():
+        actual = exact_parity_from_cumulative(t, small_cumulative)
+        assert actual == expected, (t,actual,expected)
+    # The manuscript's printed V(17)=V(1) (omitting E) and its single
+    # squarefree branch at t=15 are both false; the corrected identities pass.
+    assert small_cumulative[17] != delta
+    exact15 = exact_parity_from_cumulative(15, small_cumulative)
+    assert exact15 == E
+    assert exact15 != tuple((E[i]+A[i]+B[i])%2 for i in range(8))
+    print("Cumulative affine correction: V(t)=delta+E+aA+bB for t>1; checked t=3,5,7,9,15,17.")
+    print("Exact-order Mobius cases: prime, squarefree composite, and prime powers checked through t=17.")
+
     rows, class_total, cumulative, prime_power, prime_power_counts, fundamental_counts, fundamental, seen = norm_census()
     exact = tuple((x + d) % 2 for x, d in zip(cumulative, DELTA))
     exact_prime_power = tuple((x + d) % 2 for x, d in zip(prime_power, DELTA))
