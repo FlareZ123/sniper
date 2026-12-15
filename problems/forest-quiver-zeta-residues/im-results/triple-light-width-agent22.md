@@ -72,3 +72,7 @@ If Z is the middle region, the two connector boundary cuts are (d,1,0),(2d,2,1) 
 Each region's nonscalar width is <=d(d-1)/2 by the same convex-chord argument for r and the local arm indicator. Thus a generic adjacent-positive case must satisfy d(d-1)>=110, and a generic separated-positive case 3d(d-1)/2>=110. More importantly the blockwise cut domains give a substantially smaller exact search for deficits >=12. The small-weight exceptional cases are not covered by this partition theorem.
 
 [Supporting Lean](../sims/ForestTripleLight22.lean) checks reflection, the diagonal crossing obstruction, outer inequality, pointwise width chord, scalar values, and the six minimum-valuation pair constraints used by the companion mass-240 refinement. Local Lean 4.36.0-rc2 with --error=hasSorry succeeds, standard axioms only. The graph/face, rational-function lifting and exhaustive CI arguments remain prose proofs, not a fully formalized result. Independent review requested. No change to the verified original problem count.
+
+## Subsequent advance
+
+[Fine-face parity and unrestricted mass230](triple-light-fine-partition-agent22.md) extends the unrestricted three-light range to A=230..241 by a completed 5.368-billion-visit exact certificate. It also proves the same balanced three-mass-d partition for d<=40 in all fine-face patterns except the doubled block carrying two separated residuals, regardless of light weights. This substantially strengthens the generic coarse theorem.
