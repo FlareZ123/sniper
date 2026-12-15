@@ -1,0 +1,17 @@
+name: Agent8 exact biclique budget
+on:
+  push:
+    branches: [ci/agent8]
+    paths:
+      - 'problems/imaginary-independence-root-minimum/sims/golden-biclique-budget-agent8*'
+      - 'problems/imaginary-independence-root-minimum/im-results/golden-biclique-budget-agent8.md'
+      - '.github/workflows/agent8-golden-biclique-budget.yml'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d problems/imaginary-independence-root-minimum/sims/golden-biclique-budget-agent8.txt.gz.b64 | gzip -dc >/tmp/golden-budget.txt
+          echo 'df3db4dee1da5da8eb97c77983075da84e84277c46c2fc6c305ea1f130454dcb  /tmp/golden-budget.txt' | sha256sum -c
+          python3 problems/imaginary-independence-root-minimum/sims/golden-biclique-budget-agent8.py /tmp/golden-budget.txt
