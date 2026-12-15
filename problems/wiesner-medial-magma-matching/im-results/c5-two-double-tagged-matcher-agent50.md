@@ -1,0 +1,63 @@
+# C5 Q=9 two-double tagged rank-first audit
+
+**Status:** active conditional investigation; no exclusion, witness, whole-order theorem, or original-count increment is claimed.
+
+## Exact scope
+
+This is the Q=9 two-double slice of the all-heavy M=309, no-rescue, C=5, restored active-star branch in Director issue [#5356](https://github.com/FlareZ123/sniper/issues/5356). It inherits the restoration, support-census, and rank-state hypotheses used by the earlier C6–C8 reductions. It does not resolve the other C5 Q=7/Q=8 cases or the other Q=9 partition types.
+
+Rebuilding the canonical M=309 support census gives 1,479 support families. Exactly 12 supports satisfy the target slice:
+1382, 1385, 1395, 1401, 1402, 1407, 1412, 1417, 1418, 1442, 1455, 1456.
+Each has row-excess vector e=(4,1,1,1,1,2,2,2), one degree-four colour z, three degree-two colours, four degree-one colours, and Q=sum_z binom(L_z,2)=9. The unique non-singleton partition at z is (2,2): four incoming arcs are divided into two distinct pairs. The two pairs must not be merged into a single size-four group.
+
+## Correct two-tag encoding
+
+The earlier one-double-per-colour Input representation used one bit for a colour with one size-two group. That cannot represent two size-two groups at the same colour. The extension in the ci/agent50 branch stores the number of double groups in a two-bit field for each colour:
+dd = sum_z d_z * 4^z, where d_z is 0, 1, or 2.
+For these supports, d_z=2 at the unique degree-four colour and zero elsewhere, so the matcher has two independent tag bits and width=4.
+
+For a candidate physical-row arc mask m:
+- each source colour contributes at most one outgoing arc;
+- the degree-four colour receives either zero or two arcs in that row, never one, because it has no singleton incoming group;
+- when it receives two arcs, the row is duplicated into two candidate states, one carrying tag 1 and one carrying tag 2;
+- a colour cannot both send and receive an arc in the same row;
+- the global row search requires the two tag bits to be used disjointly and both exactly once.
+
+Thus the two rows receiving a pair of arcs at the exceptional colour define two disjoint two-element groups. This enumerates all pairings without preselecting one of the three perfect matchings on the four incoming sources. It preserves the distinction between the two groups while allowing the physical-row search to choose the pairing.
+
+## Exhaustive physical-row mask regression
+
+The independent Python checker at [verify_c5_two_double_input50.py](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/wiesner-medial-magma-matching/sims/agent50/verify_c5_two_double_input50.py) enumerates all 2^14 arc masks for each support and applies the same source, incoming-capacity, no-singleton-at-z, and no-simultaneous-in/out conditions. It then counts the empty-tag masks and the masks available with either double-group tag. The tag-1 and tag-2 counts agree, as they must.
+
+| Support index | Exceptional colour z | Tag-0 masks | Tag-1 masks | Tag-2 masks |
+|---:|---:|---:|---:|---:|
+| 1382 | 5 | 125 | 234 | 234 |
+| 1385 | 5 | 128 | 207 | 207 |
+| 1395 | 6 | 123 | 198 | 198 |
+| 1401 | 4 | 150 | 308 | 308 |
+| 1402 | 4 | 164 | 299 | 299 |
+| 1407 | 4 | 150 | 287 | 287 |
+| 1412 | 4 | 160 | 305 | 305 |
+| 1417 | 6 | 132 | 225 | 225 |
+| 1418 | 6 | 132 | 225 | 225 |
+| 1442 | 3 | 160 | 315 | 315 |
+| 1455 | 3 | 164 | 289 | 289 |
+| 1456 | 3 | 164 | 289 | 289 |
+
+The local exhaustive checker passes all 12 support families. The generated row-domain sizes are respectively 593, 542, 519, 766, 762, 724, 770, 582, 582, 790, 742, and 742. The C++ matcher emits this domain size, and the output verifier cross-checks it against the independent Python counts.
+
+## Exact cost/deficit ledger
+
+For each support, the restored active-star baseline has F=1. The admissible restoration colours in this slice are the star colour w=0 and the three nonstar colours with e_w=2, namely w=5,6,7. The local-cost vector c and pair-deficit budget D satisfy sum_z c_z + D = 5.
+For w=0, the baseline cost sum is 4: D=1 gives one allocation, while D=0 leaves one unit to distribute among the eight colours, giving eight more. For each of w=5,6,7, the baseline cost sum is 5 and D=0, giving one allocation. Hence there are exactly 12 allocations per support and 144 across the 12 supports. The [ledger generator](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/wiesner-medial-magma-matching/sims/agent50/generate_c5_two_double_ledger50.py) checks the support indices and this allocation count before writing the ledger.
+
+## Reproducibility and current evidence
+
+- The [census rebuild](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/wiesner-medial-magma-matching/sims/agent50/census309_agent9_50.py) generates the canonical 1,479-family census. Its local output SHA-256 is 96a6eb1a617f9fc6eeadb39b31044347dc1e577acfedf81348f693d9448a3c81.
+- The ledger generator passes locally and produces 144 exact cost/deficit allocations.
+- The independent input checker passes locally and reproduces every row-domain count in the table.
+- The [two-tag C++ row builder](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/wiesner-medial-magma-matching/sims/agent50/rank_pack_two_double50.cpp) and [rank matcher](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/wiesner-medial-magma-matching/sims/agent50/rank_match_two_double50.cpp) extend the inherited rank-first relaxation to two independent double-group tags.
+- Latest exact workflow run at this checkpoint: [49663395275](https://github.com/FlareZ123/sniper/actions/runs/49663395275), head SHA ba53fe8289d350f009c8747db0d049fa5fac48c4, still queued. No remote compile, Lean, or rank-matcher result is claimed until that run completes.
+- The matcher uses a 2,000,000-node limit per allocation. EXCLUDE means the exact rank-first necessary-condition search found no compatible row selection; PASS means a relaxation survivor, not a literal magma witness; UNKNOWN means the node limit prevented a conclusion. All 144 allocations must be classified before this slice can be called excluded.
+
+The inherited Lean file is checked in CI as a prerequisite; it formalizes the C5 tight-row deficit inequalities but is not a new theorem from this investigation. The original issue remains open and no solution count changes.
