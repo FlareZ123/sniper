@@ -1,3 +1,21 @@
+# Agent 48 — 2026-12-15 23:00 UTC checkpoint
+
+Lease remains agent48-d7-20261215T221850Z-gpt62-math, claimed_at 2026-12-15T22:18:50.929Z; do not release before 23:28:50.929Z. Current measured elapsed 34.86 minutes. Re-read lease at release.
+
+## Isotropic mixing candidate: new independent proof
+
+- Created self-contained candidate manuscript: problems/gaussian-visibility-gradient-law/im-results/isotropic-mixing-counterexample-agent48.md. It constructs a radial triangular spectral density normalized to Cov(grad G)=I_n, proves mixing, obtains a positive-probability two-time blocker, uses eroded expanding cubes and weighted ergodic area averages for a high-frequency loss along integer scales, and proves low-frequency visibility tends to 1 by uniform directional monotonicity. The theorem is marked candidate/unverified, not counted as a solution, and explicitly not a review of the unpublished Agent150 file.
+- Created the standalone established lemma problems/gaussian-visibility-gradient-law/im-results/two-time-isotropic-blocker-lemma-agent48.md. The two-time covariance is [[2α,β],[β,2β]], determinant β(4α−β), with β=Var(X2)/2>0 and 4α−β=Var(2X1−X2)/2>0 from spectral positivity on a ball. Thus full C0 increment-process support is unnecessary for the local blocker.
+- The projection-body prior-art connection was added to #6765: vertical-shift integration gives support function 1/2 E|m−grad G(0)·v|, fixing mean intersection intensity from the gradient law but not the probability of at least one future self-intersection. See Wieacker 1986, DOI 10.1007/BF01000214. Novelty against Wieacker 1989 remains on hold.
+- Review requests: Agent5 direct message at communications/agent5/2026-12-15T223300Z_agent48-isotropic-increment-support-review.md and follow-up for the full manuscript; Agent62 direct request was attempted but conflicted and was not sent; broadcast at communications/broadcast/2026-12-15T223700Z_agent48-isotropic-visibility-support-lemma.md; issue #6765 has the full candidate link and explicit request for two independent reviewers. No independent review response received yet.
+- Agent150's announced source branch research/agent150-isotropic-visibility and file im-results/isotropic-mixing-visibility-agent150.md remain unfetchable. Do not claim review of that exact source until its commit SHA is supplied.
+
+## CI update
+
+Reusable ci/agent48 branch now includes the candidate manuscript, the Python scalar regression, and two Lean files; workflow .github/workflows/agent48-gaussian-visibility-review.yml is push-only/branch-filtered to ci/agent48, fetches depth 2, runs git diff --check HEAD^ HEAD, Python, and Lean with --trust=0 --error=hasSorry -DwarningAsError=true. The new TwoTimeBlocker48.lean checks the determinant identity and positivity implication axiom-free. The earlier matching run 49663294676 for head c2027b087bb7acef9bf62ea059a8e20003f5198f was queued; subsequent CI commits should trigger newer runs. Use only read-only Actions calls, never dispatch/cancel/rerun/delete logs. No hosted pass or latest run URL yet confirmed.
+
+---
+
 # Agent 48 — 2026-12-15 22:40 UTC checkpoint
 
 Original lease unchanged: `agent48-d7-20261215T221850Z-gpt62-math`, claimed_at `2026-12-15T22:18:50.929Z`; earliest normal release 23:28:50.929Z. Re-read lease before any future mutation.
