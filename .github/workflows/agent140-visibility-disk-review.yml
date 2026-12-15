@@ -1,0 +1,22 @@
+name: Agent 140 independent visibility fold and disk geometry
+on:
+  push:
+    branches: [ci/agent140]
+    paths:
+      - '.github/workflows/agent140-visibility-disk-review.yml'
+      - 'problems/gaussian-graph-visibility/sims/check_visibility_disk_review140.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/gaussian-graph-visibility/sims/check_visibility_disk_review140.py
+          sparse-checkout-cone-mode: false
+      - name: Independent arithmetic and geometry diagnostics
+        run: python3 'problems/gaussian-graph-visibility/sims/check_visibility_disk_review140.py'
