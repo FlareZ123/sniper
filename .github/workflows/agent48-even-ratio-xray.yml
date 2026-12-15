@@ -1,0 +1,52 @@
+name: Agent48 even-ratio X-ray exact replay
+on:
+  push:
+    branches: ['ci/agent48']
+    paths:
+      - '.github/workflows/agent48-even-ratio-xray.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/karpov-unit-tournament-scores/sims/onehole_xray48.py'
+      - 'problems/karpov-unit-tournament-scores/sims/OneHoleXray48.lean'
+      - 'problems/karpov-unit-tournament-scores/sims/all_even_xray48.py'
+      - 'problems/karpov-unit-tournament-scores/sims/AllEvenXray48.lean'
+      - 'problems/karpov-unit-tournament-scores/sims/even_ratio_xray48.py'
+      - 'problems/karpov-unit-tournament-scores/sims/EvenRatioXray48.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/karpov-unit-tournament-scores/sims
+      - name: Check exact published source hashes
+        run: |
+          echo 'b36549f9ab63f34d1f5e371d2be56df2d82c77da126bf6d68f8dfb636ce6d085  problems/karpov-unit-tournament-scores/sims/onehole_xray48.py' | sha256sum --check
+          echo '74b3a404f66455fd24eab5b94c55bf4bc44e5ce723d0c0b52367966110a71f5b  problems/karpov-unit-tournament-scores/sims/OneHoleXray48.lean' | sha256sum --check
+          echo '84b49c53f23b2325eb121889d82cccff1888902746f35ad2bcf98557be6f5bd8  problems/karpov-unit-tournament-scores/sims/all_even_xray48.py' | sha256sum --check
+          echo '7c36a2c1947f28e6118a1de971ad8d6715e19b5a84d20aaa6a5a0d0a910a051c  problems/karpov-unit-tournament-scores/sims/AllEvenXray48.lean' | sha256sum --check
+          echo 'cd23b2a1bfeb153008ec9570f0734ce42039eda75ffaf41956ceece0ad0ac0b7  problems/karpov-unit-tournament-scores/sims/even_ratio_xray48.py' | sha256sum --check
+          echo '0a6c0747b4251a7cab2476952d898837986add664a92da9f6186a69166ba56d3  problems/karpov-unit-tournament-scores/sims/EvenRatioXray48.lean' | sha256sum --check
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact one-hole, cyclic and full even-integer ratio checks
+        working-directory: problems/karpov-unit-tournament-scores/sims/
+        run: |
+          python onehole_xray48.py
+          python all_even_xray48.py
+          python even_ratio_xray48.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean proof and kernel replay
+        working-directory: problems/karpov-unit-tournament-scores/sims/
+        run: |
+          export LEAN_PATH="$PWD"
+          for module in OneHoleXray48 AllEvenXray48 EvenRatioXray48; do
+            lean --error=hasSorry -DwarningAsError=true -o "$module.olean" "$module.lean"
+            leanchecker --verbose "$module"
+          done
