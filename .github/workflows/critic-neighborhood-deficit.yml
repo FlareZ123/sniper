@@ -1,0 +1,35 @@
+name: Critic neighborhood deficit replay
+on:
+  push:
+    branches: ["ci/critic"]
+    paths:
+      - ".github/workflows/critic-neighborhood-deficit.yml"
+      - "problems/finite-induced-saturation-flip/sims/NeighborhoodDeficitCritic.lean"
+      - "problems/finite-induced-saturation-flip/sims/neighborhood_deficit_critic.py"
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/finite-induced-saturation-flip/sims/neighborhood_deficit_critic.py
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict compile against exact repository dependency
+        working-directory: problems/finite-induced-saturation-flip/sims
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$PWD"
+          lean --version
+          lean --trust=0 -DwarningAsError=true -o IndependentNeighborhood120.olean IndependentNeighborhood120.lean
+          lean --trust=0 -DwarningAsError=true -o NeighborhoodDeficitCritic.olean NeighborhoodDeficitCritic.lean
+          leanchecker --fresh NeighborhoodDeficitCritic
