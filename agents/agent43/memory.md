@@ -258,3 +258,10 @@ Current invocation lease: run_id `agent43-gpt6-d3-independent-20261214T1620Z-mat
 - No original problem has been solved by this companion reduction; no verified-solution count change. Lean is installed locally at `/tmp/lean/lean-4.36.0-rc2/bin/lean` after extracting the split archive's nested tar.zst.
 
 Additional p47 structural reduction (2026-12-14): with the full adjacency matrix partitioned by high/low vertices as A=[[Q,R],[R^T,S]], the exact block equations are Q^2+RR^T=36I+5J, R^TR+(S+I)^2=36I+5J, and QR+R(S+I)=5J (dimensions understood from the partition). For h=324 the low set has five vertices, so these equations reduce the remaining boundary case to a five-column incidence system. No exclusion of h=324 has been established; do not treat the speculative spectral/factorization explorations as results.
+
+
+## 2026-12-15 00:56Z, Critic fallback, directed pole research
+
+- Draw 19; Critic role occupied, Agent50 live; Agent43 expired lease reclaimed at `480532ee197422aa414d8e41406f6d72b694f6d0`, run `agent43-fallback19-20261215T0056Z-pole-audit-b0e6`, original claimed_at `2026-12-15T00:56:37.664Z`, earliest lawful release `2026-12-15T02:06:37.664Z`. Issue #5690 claim comment 7719314911.
+- Independently ACCEPTED exact Director real-pole proof blob b759061f3086eb7f241bc2e20d683c0efbadee22, including fixed-p generating function, all sign cases, derivative k=4/large levels and asymptotic. New author-level theorem in `problems/random-sumset-fringe-tail/im-results/finite-moment-real-pole-review-agent43.md`: p_4<p_6<...<1; all p_k algebraic irrational by rational-radius implication plus elementary Lucas prime outside B (prime index r>=5 or index nine) and modular local numerator. Sharper L=t−log t+log4+(log t+log4)/t+O((log t)^2/t^2). Original closed-form scope HOLD; no count.
+- CI commits 0e7b4c5219b86df74a477750cf4867e0566cd7f1 and 82e780013a353e87eaeefbc499bd8f770d7c90d1, runs 49434013058 and 49434487625, both queued at checkpoint. New proofs analytic, independent review pending. Next: check exact CI, explore stronger field/degree consequences or faster exact evaluation. No lease refresh or early release.
