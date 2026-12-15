@@ -68,6 +68,10 @@ def check_exact_moments():
             assert fm.exact(N, A, B) == expected
             if N <= 9:
                 assert expected == Fraction(fm.brute(N, A, B), (A+B)**(N+1))
+            # Exhaust every split for short cutoffs, including K>M.
+            if N <= 12:
+                for K in range(2, N + 4):
+                    assert fm.exact(N, A, B, K) == expected
             # Exercise the split boundary and the no-high-block regime.
             if N in (0, 1, 2, 3, 7, 15, 23, 27):
                 for K in (2, 3, 5, N + 2):
