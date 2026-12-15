@@ -274,7 +274,7 @@ q_j:= [t^j]\frac{\Omega(t)}{(t+C)^a}
 \binom{a+j-i-1}{j-i}C^{-a-j+i}=0,
 \quad k\le j\le N-r.
 \]
-There are \(N-k-r+1\) independent linear conditions (the coefficient of each new Taylor order has a nonzero diagonal coefficient in the corresponding numerator coefficient). The finite-difference equality is one linear consequence of this larger system. Thus for \(k+r<N\), saturation of a single Bernstein facet forces additional exact linear constraints on the target polynomial. More strongly, let \(\mathcal K_{d,C}\) denote the cone of finite positive combinations of degree-d shift words with shifts in \([0,C]\), and set \(\mathcal K_{-1,C}=\{0\}\). On the facet \(D_{k,r}=0\), the unique decomposition above gives the exact recursive membership reduction
+There are \(N-k-r+1\) independent linear conditions (the coefficient of each new Taylor order has a nonzero diagonal coefficient in the corresponding numerator coefficient). The finite-difference equality is one linear consequence of this larger system. Thus for \(k+r<N\), saturation of a single Bernstein facet forces additional exact linear constraints on the target polynomial. More strongly, let \(\mathcal K_{d,C}\) denote the cone of finite positive combinations of degree-d shift words with shifts in \([0,C]\), and set \(\mathcal K_{-1,C}=\{0\}\). On the facet \(D_{k,r}=0\), first test the Taylor coefficient constraints above; when they hold, the unique decomposition gives the exact recursive membership reduction
 \[
 \Omega\in\mathcal K_{N,C}
 \quad\Longleftrightarrow\quad
