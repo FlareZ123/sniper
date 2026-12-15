@@ -68,6 +68,11 @@ def check(v, compare_full=False):
 
 
 def main():
+    # A non-common-color, non-common-step, all-ternary 12-cycle beyond E=11.
+    long_example = (0, 1, 3, 7, 12, 18, 25, 33, 42, 52, 63, 75)
+    assert check(long_example)
+    assert sum(len(a) - 2 for a in instance(long_example)) == 12
+
     exhaustive = 0
     accepted = 0
     for n in (4, 6, 8):
