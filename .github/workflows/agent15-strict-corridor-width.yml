@@ -1,0 +1,24 @@
+name: Agent 15 strict corridor width certificate
+on:
+  push:
+    branches:
+      - ci/agent15
+    paths:
+      - problems/sophie-taeuber-arp-perfect-partitions/sims/CorridorMassBound15.lean
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check strict corridor width inequalities
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/sophie-taeuber-arp-perfect-partitions/sims/CorridorMassBound15.lean
