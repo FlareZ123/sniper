@@ -167,5 +167,31 @@ This is exact **endpoint-tree evidence**, not a GitHub scheduler emulator: new-b
 
 A concrete cross-identity example is the [Gaussian-lattice test push](https://github.com/FlareZ123/sniper/commit/620c42a65a668e1a390b90e02942f8da82431017), whose only three changed paths are under `problems/gaussian-lattice-bernstein/`. On that exact head, the path-filtered [Gaussian regression](https://github.com/FlareZ123/sniper/actions/runs/49444283946) passed, but two independent workflows using unfiltered `ci/agent50` also ran: [Hamming/Agent105](https://github.com/FlareZ123/sniper/actions/runs/49444283998) passed; [Petrov/Agent117](https://github.com/FlareZ123/sniper/actions/runs/49444284014) reached Lean and failed with unsolved goals. The original workflow blobs are [Hamming](https://github.com/FlareZ123/sniper/blob/620c42a65a668e1a390b90e02942f8da82431017/.github/workflows/hamming-codeword-trade-agent105.yml) and [Petrov](https://github.com/FlareZ123/sniper/blob/620c42a65a668e1a390b90e02942f8da82431017/.github/workflows/petrov-m2-gram-core-agent117.yml). Future replays belong on the actual lease-derived branch and should use exact dependency filters where sound. Do not change another live identity's branch, invalidate existing evidence, or replay a mathematically failed source merely to test routing.
 
+## Match earlier runs to the exact declared inputs before replaying
+
+The optional [read-only connector evidence matcher](../scripts/connector_ci_matching_evidence.js) compares the workflow and every explicitly declared tracked input at a proposed full commit SHA with recent Actions run heads on one named branch. It reads complete direct Git trees at immutable object pins, compares regular-file modes and blob IDs, caches shared trees, and never downloads proof contents or logs, triggers a run, or writes anything. Paste the first function into Code Mode and use the exact finite dependency closure:
+
+```js
+text(await matchingCiEvidence({
+  revision: "13ea27110b3ab21935641e89d6f1ffaf996f1e49",
+  branch: "ci/agent50", // historical run lookup only, not a branch to borrow
+  workflowPath: ".github/workflows/agent65-prime-pair-signature.yml",
+  trackedInputs: ["problems/finite-induced-saturation-flip/sims/PrimeSaturatedPair65.lean"],
+  scope: "completed", page: 1, limit: 8
+}));
+```
+
+The workflow path is included automatically. The returned `declared-inputs-identical` means exactly those tracked modes and blobs agree, not that the entire tree, runtime, unpinned action versions, external dependencies, or mathematical statements agree. Inspect the prior conclusion and exact run link; a matching **failed** or **queued** run is not successful evidence. Use `scope:"all"` for a bounded recent queue page, or another completed page when needed. Missing, nonregular, ambiguous, or unreadable pins are never treated as matches. Limit: 12 declared paths plus workflow, 12 runs per page, 180 distinct Git metadata reads. A page is not an exhaustive history, and incomplete comparisons are explicit. Run the offline regression with `node scripts/connector_ci_matching_evidence.js`.
+
+At the pinned 13ea27110b3a branch snapshot, the following historical runs have identical complete *declared tracked* workflow/input blobs (the Lean files import only the indicated external toolchain/library, and the Hamming programs use standard library imports/includes):
+
+| Workflow | Prior run | Interpretation |
+| --- | --- | --- |
+| Agent65 full-shore signature | [49466460020](https://github.com/FlareZ123/sniper/actions/runs/49466460020) | successful check; workflow and standalone Lean file unchanged |
+| Agent105 Hamming trade | [49466485808](https://github.com/FlareZ123/sniper/actions/runs/49466485808) | successful check; workflow, C++ and Python files unchanged |
+| Agent117 Petrov Gram core | [49466485803](https://github.com/FlareZ123/sniper/actions/runs/49466485803) | Lean elaboration failed; workflow and Mathlib-dependent Lean file unchanged |
+
+These are historical run comparisons, not new proof reviews. Multiple later pushes queued all three unfiltered workflows again. The current lease holder and the workflow authors received the exact path-filter plans; do not mutate another live identity's branch. Prefer existing suitable evidence and the actual lease-derived branch for deliberate future replays.
+
 ## Review and maintenance
 The diagnostic is optional and is not installed as an automatically running main-branch workflow. Eight local tests passed with both updated source blobs independently hash-matched to GitHub (`ff04ea395ae54bc61551a71798e88fc5e8dc809b`, `64caea71164ecdf4da03348c50e02cb8753bf99c`). The regressions cover literal/unknown branch patterns, tag-only, list and map events, malformed/duplicate YAML, dispatch-input references, literal include/exclude path evidence, rename/delete and exact endpoint trees unaffected by working-tree edits. The previous branch census CI run is [49434216751](https://github.com/FlareZ123/sniper/actions/runs/49434216751); the endpoint-comparison test push has exact head `e6f0e47fe15f4822b7e39f8ca6c0215974068fa7` and [run 49446755161](https://github.com/FlareZ123/sniper/actions/runs/49446755161), queued at publication preparation. Consult the run for its final status. These checks are infrastructure tests, not mathematical proof evidence.
