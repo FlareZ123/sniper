@@ -1,4 +1,4 @@
-name: Agent 73 refinement layers (including five-row endpoint)
+name: Agent 73 refinement checks and long-block Lean arithmetic
 on:
   push:
     branches:
@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/agent73-refinement-layers.yml
       - problems/skew-fkm-shift-bound/sims/RefinementLayers73.py
+      - problems/skew-fkm-shift-bound/sims/RefinementLongBlock73.lean
       - problems/skew-fkm-shift-bound/im-results/refinement-layers-agent73.md
 permissions:
   contents: read
@@ -19,5 +20,17 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             problems/skew-fkm-shift-bound/sims/RefinementLayers73.py
-      - name: Exact rational, integer, and m=5 all-positive third-layer regressions
+            problems/skew-fkm-shift-bound/sims/RefinementLongBlock73.lean
+      - name: Exact rational, integer, and finite m=5 exploratory regressions
         run: python3 problems/skew-fkm-shift-bound/sims/RefinementLayers73.py
+
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check long-block arithmetic lemmas
+        run: lean problems/skew-fkm-shift-bound/sims/RefinementLongBlock73.lean

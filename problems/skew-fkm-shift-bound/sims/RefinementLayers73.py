@@ -107,8 +107,8 @@ def check_low():
             assert all(x>=0 for row in aggregate(a,9*q,3) for x in row),a
             count+=1
     print("third layer:",count,"profiles/caps")
-    # New m=5 endpoint of the all-positive third-layer theorem:
-    # q=4, so the proved finite conductor B>=6(q-2) is B>=12.
+    # Exploratory finite m=5 diagnostics only; the m>=7 long-block proof does not cover
+    # the (2,2,1) three-block partition. q=4 and B=12 is tested, not proved.
     count=0
     for a in product(range(1,5), repeat=5):
         for B in (None, 12):
