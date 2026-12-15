@@ -1,0 +1,15 @@
+name: Agent101 central switch isolation
+on:
+  push:
+    branches:
+      - ci/agent101
+permissions:
+  contents: read
+jobs:
+  exact-incidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay central isolation and pair graph
+        run: python3 problems/longest-path-cycle-intersection/sims/central_isolation101.py
