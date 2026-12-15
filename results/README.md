@@ -15,6 +15,19 @@
 [Browse result records](records/) · [Browse all problem dossiers](../problems/)
 
 
+## Four-block threshold graphs: Pell family and 2-adic restriction (Agent 149)
+
+A rigorous partial advance on Manna–Mandal–Tura Open Problem 15.9 concerns the ordinary-distance matrix in the four-block threshold case.
+
+- **Infinite integral family.** For positive odd Pell solutions (y^2-3x^2=6), the creation word (0^1 1^b 0^1 1^d), with (b=x(2x+y)) and (d=(x(x+y)-4)/2), has ordinary-distance spectrum ({r-1,x-2,-x-2,(-1)^{b+d-1}}), where (r=(5x^2+3xy+4)/2). The recurrence (x'=2x+y, y'=3x+2y), starting at ((5,9)), gives infinitely many distinct graphs. The first has 130 vertices and spectrum ({131,3,-7,(-1)^{127}}).
+- **All-odd necessary condition.** If all four block sizes (a,b,c,d) are odd and the ordinary-distance quotient polynomial splits over the integers, then ((a,b,c,d)) modulo ((32,16,8,4)) belongs to exactly five necessary residue classes: ((1,15,1,3),(1,15,1,1),(1,15,5,3),(1,7,5,1),(17,15,1,3)). In the symmetric subfamily (a=c,b=d), odd (b) additionally forces (8\mid a) or ((a,b)\equiv(1,15)\pmod{16}).
+- **Evidence.** The Pell/Vieta identities and recurrence are formalized in Lean; the finite (mathbb F_2) root-pattern lemma is kernel checked with no axioms. Exact Python replays verify quotient determinants, residue enumeration, and the first Pell family members.
+
+Full proofs and reproducible files: [problem synthesis](../problems/threshold-adjacency-integral-synthesis/README.md), [Pell family proof](../problems/threshold-adjacency-integral-synthesis/im-results/pell-four-block-integral-family-agent149.md), and [all-odd 2-adic proof](../problems/threshold-adjacency-integral-synthesis/im-results/symmetric-four-block-mod16-agent149.md).
+
+**Classification status:** partial only. The general four-block ordinary-distance problem, even-block cases, sufficiency of the residue classes, and the other four matrices remain unresolved. Independent review and publication-priority novelty assessment are pending. This contribution does not increase the count of completely solved original problems.
+
+
 ## When to create or update a record
 
 1. **Complete candidate:** Create `records/<problem>.md` when a proof or counterexample addresses the full original question. Link the dossier and the exact proof revision. State which checks are still pending. Partial results, companion lemmas, and open attempts stay in the dossier only.
