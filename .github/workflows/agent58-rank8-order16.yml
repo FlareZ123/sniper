@@ -8,6 +8,7 @@ on:
       - 'problems/wang-yang-lu-even-blowup-inversion/sims/sharp_core_shapes58.cpp'
       - 'problems/wang-yang-lu-even-blowup-inversion/sims/sharp_core_cover58.cpp'
       - 'problems/wang-yang-lu-even-blowup-inversion/sims/verify_rank8_tournament58.cpp'
+      - 'problems/wang-yang-lu-even-blowup-inversion/im-results/order16-diagonal-count58.lean'
 permissions:
   contents: read
 jobs:
@@ -16,7 +17,7 @@ jobs:
     timeout-minutes: 25
     env:
       LEAN_VERSION: 4.36.0-rc2
-      SOURCE_REVISION: a7576fdfe7726cbf5816e40303fd0e1f242ce5bc
+      SOURCE_REVISION: 6b1056b88a3b3cb6df583e7264fc2d69adec1c22
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,13 +26,14 @@ jobs:
       - name: Checkout exact mathematical source revision
         uses: actions/checkout@v4
         with:
-          ref: a7576fdfe7726cbf5816e40303fd0e1f242ce5bc
+          ref: 6b1056b88a3b3cb6df583e7264fc2d69adec1c22
           path: source
           persist-credentials: false
           sparse-checkout: |
             problems/wang-yang-lu-even-blowup-inversion/sims/sharp_core_shapes58.cpp
             problems/wang-yang-lu-even-blowup-inversion/sims/sharp_core_cover58.cpp
             problems/wang-yang-lu-even-blowup-inversion/sims/verify_rank8_tournament58.cpp
+            problems/wang-yang-lu-even-blowup-inversion/im-results/order16-diagonal-count58.lean
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -40,7 +42,7 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "LEAN_HOME=$RUNNER_TEMP/lean-$LEAN_VERSION-linux" >> "$GITHUB_ENV"
           rm "$archive"
-      - name: Verify macro census, candidate, and exhaustive rho certificate
+      - name: Verify macro census, candidate, Lean proof, and exhaustive rho certificate
         run: |
           echo "workflow head $(git rev-parse HEAD)"
           echo "source head $(git -C source rev-parse HEAD)"

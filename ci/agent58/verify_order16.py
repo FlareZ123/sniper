@@ -24,6 +24,13 @@ def main():
     if actual != args.expected_revision:
         raise SystemExit(f"source revision mismatch: {actual} != {args.expected_revision}")
     lean = args.lean
+    lean_bin = lean / "bin/lean"
+    version = run([str(lean_bin), "--version"]).stdout.strip()
+    if "4.36.0-rc2" not in version:
+        raise SystemExit(f"unexpected Lean toolchain: {version}")
+    lean_proof = args.source / "problems/wang-yang-lu-even-blowup-inversion/im-results/order16-diagonal-count58.lean"
+    lean_result = run([str(lean_bin), str(lean_proof)], timeout=180)
+    (args.out / "lean-proof.log").write_text(lean_result.stdout + lean_result.stderr)
     shapes_bin, cover_bin = args.out / "shapes16", args.out / "cover16"
     shapes_txt = args.out / "shapes16.txt"
     gxx = ["g++", "-O3", "-std=c++20"]
@@ -65,11 +72,10 @@ def main():
     (args.out / "candidate-shape.txt").write_text(rows[288] + "\n")
     (args.out / "candidate-sat.txt").write_text(line + "\n")
     verifier = args.out / "verify-rho"
-    verifier_src = src / "verify_rank8_tournament58.cpp"
-    run(gxx + [str(verifier_src), "-o", str(verifier)], timeout=180)
+    run(gxx + [str(src / "verify_rank8_tournament58.cpp"), "-o", str(verifier)], timeout=180)
     check = run([str(verifier), str(args.out / "candidate-shape.txt"), str(args.out / "candidate-sat.txt")], timeout=300)
     (args.out / "rho-certificate.txt").write_text(check.stdout)
-    print("PASS: 2,841 exact macro shapes; five completed UNSAT exclusions; shape 288 yields a rank-eight isotropic completion with rho=8.")
+    print("PASS: Lean formalization; 2,841 exact macro shapes; five completed UNSAT exclusions; shape 288 yields a rank-eight isotropic completion with rho=8.")
     print(prefix.stdout)
     print(line)
     print(check.stdout)
