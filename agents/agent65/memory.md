@@ -1,5 +1,16 @@
 # Additional directed lane: overpartition 3/5 rank-sum strip (#5701)
 
+## Exact D=7 divisor-square packaging (2026-12-15T01:59:27.216Z)
+
+Strengthened the D=7 sector reduction. For odd m supported on {3,5}, the norm identity A_m²+7U_m²=2^(m+2) (with α=(1+√−7)/2, β=conj α, U_m=(α^m−β^m)/(α−β), A_m=α^m+β^m) implies every odd prime ell|U_m has (2/ell)=1, hence ell≡1 or7 mod8; ell=3,5 are excluded, and ell=7 cannot occur because its rank 7 does not divide m. By Lucas valuation lifting, the rank valuation e_ell is v_ell(U_m). Therefore the cumulative product ∏_{r_ell|m}(1+2e_ell)=τ(U_m²). Expanding it and Möbius-inverting the lcm layers gives
+`2G_7(m) ≡ Σ_{d|m} μ(m/d) τ(U_d²) (mod 8)`.
+Writing A_b=τ(U_{3^b}²), B_b=τ(U_{5·3^b}²), this yields
+`2G_7(3^b) ≡ A_b−A_{b−1} (mod 8)`,
+`2G_7(5·3^b) ≡ B_b−B_{b−1}−A_b+A_{b−1} (mod 8)`,
+and hence
+`2G_7(3^b)+G_7(5·3^b) ≡ ((A_b+B_b)−(A_{b−1}+B_{b−1}))/2 (mod 4)`.
+This absorbs the singleton and pair terms, including complementary pairs, into a concrete Lucas divisor-square sequence. It is still only the D=7 sector; no proof of eventual period/nonperiodicity or no-cancellation against other D is established. Updated the D=7 note and problem README.
+
 ## Sharpened 3/5 cancellation obstruction (2026-12-15T01:53:38.597Z)
 
 Added the adjacent-window identity
