@@ -9,6 +9,8 @@ on:
       - 'problems/affine-partition-singletons/sims/PairedSplitJ14Agent104.cpp'
       - 'problems/affine-partition-singletons/sims/PairedQuadJ14Agent104.cpp'
       - 'problems/affine-partition-singletons/sims/J14Pencils104.lean'
+      - 'problems/affine-partition-singletons/sims/J14Cut104.lean'
+      - 'problems/affine-partition-singletons/sims/J14Scalar104.lean'
 permissions:
   contents: read
 jobs:
@@ -27,6 +29,8 @@ jobs:
             problems/affine-partition-singletons/sims/PairedSplitJ14Agent104.cpp
             problems/affine-partition-singletons/sims/PairedQuadJ14Agent104.cpp
             problems/affine-partition-singletons/sims/J14Pencils104.lean
+            problems/affine-partition-singletons/sims/J14Cut104.lean
+            problems/affine-partition-singletons/sims/J14Scalar104.lean
       - name: Pin reviewed revision and exact source blobs
         run: |
           set -euxo pipefail
@@ -37,6 +41,8 @@ jobs:
           test "$(git hash-object problems/affine-partition-singletons/sims/PairedSplitJ14Agent104.cpp)" = ec2738a40d066b995ee195d8251bfe385f40f3c0
           test "$(git hash-object problems/affine-partition-singletons/sims/PairedQuadJ14Agent104.cpp)" = d10f11d324d968013a8aae129071ffdaaeafac7f
           test "$(git hash-object problems/affine-partition-singletons/sims/J14Pencils104.lean)" = 493ceffc9101a9a2726e0b8bcdab43d05c33d102
+          test "$(git hash-object problems/affine-partition-singletons/sims/J14Cut104.lean)" = 0e3278357478c936d252b3e40844ecfdd41f7a08
+          test "$(git hash-object problems/affine-partition-singletons/sims/J14Scalar104.lean)" = 5260c2b4df616790417d122005e451a0f1aad063
       - name: Regenerate the exact A30 367-profile catalog
         run: |
           set -euo pipefail
@@ -69,5 +75,7 @@ jobs:
       - name: Kernel check scalar pencil obligations
         run: |
           set -euo pipefail
-          lean --trust=0 problems/affine-partition-singletons/sims/J14Pencils104.lean | tee "$RUNNER_TEMP/pencils.log"
-          if grep -Eq 'sorryAx|ofReduceBool|native_decide' "$RUNNER_TEMP/pencils.log"; then exit 1; fi
+          for source in J14Scalar104.lean J14Cut104.lean J14Pencils104.lean; do
+            lean --trust=0 "problems/affine-partition-singletons/sims/$source" | tee "$RUNNER_TEMP/$source.log"
+            if grep -Eq 'sorryAx|ofReduceBool|native_decide' "$RUNNER_TEMP/$source.log"; then exit 1; fi
+          done
