@@ -1,0 +1,17 @@
+name: Agent43 composite-modulus finite moment
+on:
+  push:
+    branches:
+      - ci/agent43
+    paths:
+      - 'problems/random-sumset-fringe-tail/sims/finite_moment_modular43.py'
+      - '.github/workflows/agent43-finite-moment-modular.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/random-sumset-fringe-tail/sims/finite_moment_modular43.py
