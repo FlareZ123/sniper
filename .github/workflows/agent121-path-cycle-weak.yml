@@ -1,0 +1,36 @@
+name: Agent121 exact path threshold and cycle checks
+on:
+  push:
+    branches:
+      - ci/agent121
+    paths:
+      - 'problems/joret-micek-path-weak-coloring-exact/sims/Path121.lean'
+      - 'problems/joret-micek-path-weak-coloring-exact/sims/check_path_cycle121.py'
+      - '.github/workflows/agent121-path-cycle-weak.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/joret-micek-path-weak-coloring-exact/sims/Path121.lean
+            problems/joret-micek-path-weak-coloring-exact/sims/check_path_cycle121.py
+          sparse-checkout-cone-mode: false
+      - name: Verify locally tested Git blobs
+        run: |
+          test "$(git hash-object problems/joret-micek-path-weak-coloring-exact/sims/Path121.lean)" = ad8d8477c16bccbf97ab3f727b5c863bf6b27302
+          test "$(git hash-object problems/joret-micek-path-weak-coloring-exact/sims/check_path_cycle121.py)" = fba18e274a76b493783a3d80aad564b38846da39
+      - name: Independent exact diagnostic
+        run: python3 problems/joret-micek-path-weak-coloring-exact/sims/check_path_cycle121.py
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel checks
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/joret-micek-path-weak-coloring-exact/sims/Path121.lean
