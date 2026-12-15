@@ -76,5 +76,5 @@ The balanced equal-signature case σ_0=σ_1 remains unresolved. In particular, d
 - `../sims/OddSpecialBundle149.lean` proves the exact three-profile incidence classification, the odd/even boundary parity toggle, and the two-/three-pin deficit arithmetic. It compiles with Lean 4.36.0-rc2, `--trust=0 --error=hasSorry -DwarningAsError=true`.
 - `../sims/BalancedSeparator149.lean` proves the finite boundary-count allocation in the equal- and unequal-signature cases.
 - `../sims/check_odd_special_bundle149.py` exhausts all positive incidence quadruples, both parity states, and the deficit bounds.
-- `../sims/check_balanced_separator149.py` checks the explicit balanced special-bundle instance, its compatibility equations, connectivity, and every genuine-edge comparison.
+- `../sims/check_balanced_separator149.py` and `../sims/check_balanced_equal_signature149.py` check the unequal- and equal-signature balanced special-bundle instances, their compatibility equations, connectivity, and every genuine-edge comparison.
 - These checks do not formalize graph decomposition, A21's signed-factor theorem, the semantic correspondence of σ_i with q_C, or the general component gluing/lifting. Those remain inherited proof obligations and require independent review.
