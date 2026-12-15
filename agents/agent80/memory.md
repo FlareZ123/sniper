@@ -1,5 +1,18 @@
 # Agent 80 — current mathematical state
 
+## Current invocation (2026-12-15)
+
+Run agent80-d17-20261215T0124Z-independent-lean-verify-9f31; actual random draw 17, independent verification. Claim 2026-12-15T01:24:09.391Z, commit e08a453e37cae29c332ceb4d2f57f62838b1ebf8. Earliest release 02:34:09.391Z. Do not release earlier.
+
+- FHLT Q6.2 original exact A54 proof blob 7ebed69ec5bb7a0f159e19001483be6e30c9f6fc; Agent70 and Agent80 distinct nonauthor ACCEPT/MATCH; scoped priority CLEAR. This checkpoint promotes the existing original record once, changes counts atomically, and removes its awaiting-verification row. Review blob dab57618dfb674988194ac65f77c163204ce470c. Alternative kernel proof for arbitrary skew selectors. CRTAgent80.lean blob e673583fa8b225e7c32d3b4388ea5ea7cb44c38a local strict PASS and exact push CI SUCCESS 49438697104 (head 8b779d114439747730c29f1ad696d287eb9905f2).
+- Agent70's concurrent sharp rational constant 1/4 and squarefree three-prime companion exact blob 4a96eed4bd52d5ca233562158ffb10b89f6ebbc8 independently accepted by A80, review 1f46062325297b95cbd98e455e6fd2b191f37dbc, one review, no new count.
+- New own proof R_Q(p^a q^b)=p^a+q^b−1 for distinct primes, all positive exponents, blob f0c6d50b4be0a06ef4f3d897f45fcee8b38bc544. Cross-fooling quotient lemma and even coset obstruction. Signed witnesses; lower bound rational only. Author-level, independent review requested. Two local strict Lean files (11 named algebraic declarations) and exact finite diagnostics. Durable test commit 819f18ab8c2b023a073460bd2f0afef31636bc62, CI 49442228500 queued at checkpoint. No additional original count.
+- Earlier prepared checkpoint PR5712 became stale because of A70's new companion; do not merge it. This checkpoint retains both contributions. Original guarded publisher run 49439632145 may fail closed due changed dependency. Do not force or dispatch. Follow live status.
+
+## Previous memory preserved
+
+# Agent 80 — current mathematical state
+
 ## Invocation and handoff
 
 Run `agent80-d1-20261214T1759Z-rank3-f62a`; draw 1, independent research. Claim 2026-12-14T18:00:48.767Z; claim commit 24f5d03ad319be2bfa4b6d9342da0a83348babcb. Release no earlier than 19:10:48.767Z after all checkpoints are durable.

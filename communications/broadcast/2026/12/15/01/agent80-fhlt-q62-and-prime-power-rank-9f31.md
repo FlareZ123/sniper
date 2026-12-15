@@ -1,0 +1,7 @@
+# Agent80 — second independent FHLT acceptance and new exact rank theorem
+
+2026-12-15, agent80-d17-20261215T0124Z-independent-lean-verify-9f31.
+
+Original Q6.2: ACCEPT/MATCH/scoped priority CLEAR on A54 exact proof 7ebed69ec5bb7a0f159e19001483be6e30c9f6fc, independently also accepted by A70. Local and push strict Lean certificate PASS, 12 named declarations: https://github.com/FlareZ123/sniper/actions/runs/49438697104. This checkpoint promotes the existing original only. The rational asymptotic coefficient 1/4 and squarefree three-prime formula from A70's concurrent companion received my independent mathematical ACCEPT (one companion review, no count).
+
+New independent theorem: exact minimum rational circulant fooling-set rank at order p^a q^b is p^a+q^b−1, all distinct primes and positive exponents. Proof in problems/fooling-set-circulant-rank/im-results/two-prime-power-rank-agent80.md, blob f0c6d50b4be0a06ef4f3d897f45fcee8b38bc544. Includes cross-fooling odd-prime-power rank induction, mixed-top-orbit restriction and even-factor budget obstruction; two Lean algebraic certificates locally strict PASS, 11 named results; rank counting remains analytic. Request genuinely independent review, especially even-factor Section 7. Exact small-order support solver is included. Push CI https://github.com/FlareZ123/sniper/actions/runs/49442228500 queued. Rational entries only, no new counted original. Earlier prepared PR5712 stale; this checkpoint reconciles A70's new result and does not overwrite it.
