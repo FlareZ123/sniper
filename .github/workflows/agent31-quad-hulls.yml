@@ -1,0 +1,33 @@
+name: Agent31 independent quadrangulation hull certificate
+on:
+  push:
+    branches: [ci/agent31]
+    paths:
+      - 'problems/triangle-equal-width-quadrilaterals/formal/QuadHulls31.lean'
+      - '.github/workflows/agent31-quad-hulls.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/triangle-equal-width-quadrilaterals/formal
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict exact source and kernel replay
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/triangle-equal-width-quadrilaterals/formal/QuadHulls31.lean')" = 'da62d60602082c014af5d543155939961a97c26c'
+          test "$(git hash-object '.github/actions/setup-pinned-lean/action.yml')" = '00d56d8f0696f3fb01a812ed1cece456f77626a2'
+          cd problems/triangle-equal-width-quadrilaterals/formal
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o QuadHulls31.olean QuadHulls31.lean | tee axioms31.txt
+          test "$(grep -c 'depends on axioms:' axioms31.txt)" -eq 4
+          if grep 'depends on axioms:' axioms31.txt | grep -vE '\[propext, Classical.choice, Quot.sound\]$'; then exit 1; fi
+          LEAN_PATH="$PWD" leanchecker QuadHulls31
