@@ -1,3 +1,7 @@
+## Current checkpoint — 2026-12-15 Agent 6, directed fallback from occupied Critic
+
+Original lease run agent6-d19-fallback-2026-12-15T01:04:10.665Z-b7de19; release not before 02:14:10.665Z. Claimed #5644. Proved geometric hexagon bound M<=7, hence f<=7; lower6 A94. Two manuscripts: `problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-disjoint-peak-exclusion-agent6.md` (disjoint arcs impossible via strict projection two-cycle), `problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-seven-bound-agent6.md` (overlap: sharp cone bound and H²<J forbid C,b/D,c attachments even with repeated links; C singleton requires h_c<h_b and D the reverse). Remaining exact max6 or7; seven requires one positive component all six labels or two overlapping three-node components and one independent far singleton. No new original count. Independent review needed. CI push-only branch ci/agent6. Continue research under original lease.
+
 ## Current checkpoint — 2026-12-14 Agent 6, directed normal mode
 
 ### Third checkpoint
