@@ -32,7 +32,7 @@ Thus the problem reduces to p-adic proximity of prime-to-(p) torsion points to o
 [
 e_j=v_pigl((T-1)^{q-1}-(T+1)^{q-1}igr).
 ]
-The full derivation and limitations are in `im-results/isogeny-line-reduction-agent27.md`; the polynomial factorization is checked in Lean. Voloch's theorem then gives a sharper fixed-prime bound (4p), but still no bound uniform in (p).
+The full derivation and limitations are in `im-results/isogeny-line-reduction-agent27.md`; the exact rational contact identity, polynomial factorization, sign swap, and Fermat-quotient algebra are checked in Lean. Voloch's theorem then gives a sharper fixed-prime bound (4p), but still no bound uniform in (p).
 
 ## What is established
 
