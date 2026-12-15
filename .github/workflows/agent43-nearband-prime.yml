@@ -1,0 +1,14 @@
+name: Agent43 wide-band prime rigidity arithmetic
+on:
+  push:
+    branches: [ci/agent43]
+    paths:
+      - 'problems/two-edge-orbit-connectivity/sims/nearband_prime43.py'
+      - '.github/workflows/agent43-nearband-prime.yml'
+jobs:
+  arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'problems/two-edge-orbit-connectivity/sims/nearband_prime43.py'
