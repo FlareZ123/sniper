@@ -1,12 +1,13 @@
-name: Agent 123 W5 exact order patterns and Lean arithmetic
+name: Agent 123 W5 exact midpoint ranks and Lean arithmetic
 on:
   push:
     branches:
       - ci/agent123
     paths:
       - '.github/workflows/agent123-w5-two-defects.yml'
-      - 'problems/ouyang-unbounded-avoiding-set/sims/W5TwoDefects123.lean'
+      - 'problems/ouyang-unbounded-avoiding-set/sims/W5*Defects123.lean'
       - 'problems/ouyang-unbounded-avoiding-set/sims/w5_low_cells123.py'
+      - 'problems/ouyang-unbounded-avoiding-set/sims/w5_midpoint_rank123.py'
 permissions:
   contents: read
 jobs:
@@ -18,10 +19,14 @@ jobs:
         with:
           sparse-checkout: |
             /problems/ouyang-unbounded-avoiding-set/sims/W5TwoDefects123.lean
+            /problems/ouyang-unbounded-avoiding-set/sims/W5ThreeDefects123.lean
             /problems/ouyang-unbounded-avoiding-set/sims/w5_low_cells123.py
+            /problems/ouyang-unbounded-avoiding-set/sims/w5_midpoint_rank123.py
           sparse-checkout-cone-mode: false
-      - name: Exact weak-order classification
-        run: python3 problems/ouyang-unbounded-avoiding-set/sims/w5_low_cells123.py
+      - name: Exact weak-order and midpoint rank classification
+        run: |
+          python3 problems/ouyang-unbounded-avoiding-set/sims/w5_low_cells123.py
+          python3 problems/ouyang-unbounded-avoiding-set/sims/w5_midpoint_rank123.py
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -31,4 +36,6 @@ jobs:
           echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
       - name: Kernel check arithmetic implications
-        run: lean problems/ouyang-unbounded-avoiding-set/sims/W5TwoDefects123.lean
+        run: |
+          lean problems/ouyang-unbounded-avoiding-set/sims/W5TwoDefects123.lean
+          lean problems/ouyang-unbounded-avoiding-set/sims/W5ThreeDefects123.lean
