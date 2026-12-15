@@ -311,3 +311,222 @@ for _ in range(120):
     if construct(C,check_square=False): families+=1
     if construct(C,check_square=False,effective=True): effective_families+=1
 print(f"PASS: {checked} literal UD square/head/effective-axis cases, {eligible} literal-delay and {effective_ok} effective-delay constructions, {families}/{effective_families} lifted long-age constructions; fixed-lane no-go witness verified")
+
+# Staggered-root pooling. No contiguous-denomination assumption is used.
+def can_pay(stock,k,W):
+    assert k>=2 and len(stock)==k+1 and not stock[0]
+    unit=1<<(k-2)
+    assert W%unit==0
+    d=W//unit
+    A=stock[1]
+    L=sum(stock[b]*(1<<(k-b)) for b in range(2,k+1))
+    take=min(A,d//2)
+    return (d-2*take)*unit<=L
+
+# Exhaustively compare the exact early payment test with literal subset sums.
+parity_cases=0
+for h0 in product(range(3),repeat=4):
+    h=[0,*h0]
+    possible={0}
+    for b,n in enumerate(h):
+        possible={s+j*(1<<(4-b)) for s in possible for j in range(n+1)}
+    for W in range(0,max(possible)+8,4):
+        ok=can_pay(h,4,W)
+        assert ok==(W in possible)
+        if ok:
+            tmp=h[:]
+            pay(tmp,4,W)
+        parity_cases+=1
+
+def pool_constants(T,eta):
+    ell=1
+    while P**ell>eta/(16*(T+ell+1)): ell+=1
+    H0=T+ell+1
+    t=H0+16
+    M=T+ell+t
+    while eta*comb(M-T-ell-1,t-1)<16*H0*2**(H0+t)*(M*M+4*M+2):
+        M*=2
+    return ell,H0,t,M,max(1+M,H0+t)
+
+def pack_pool(births,demands,T,eta):
+    """births[n]=#rank-one roots, demands[(n,j)]=#source entries.
+    Returns an exact bounded-rank output inventory, or None if the
+    finite pooling certificate does not hold."""
+    a=min(births); last=max(births); R=sum(births.values())
+    assert a>=2 and last-a<=T and R>=1
+    S=sum(n*P**(h-a)/2 for h,n in births.items())
+    weights=Counter(); counts=Counter()
+    for (n,j),c in demands.items():
+        assert n>=a and j in (1,2) and c>=0
+        weights[n]+=c*(1<<(n-j))
+        counts[n]+=c
+    assert all(c<=R*((n-a)**2+4*(n-a)+2) for n,c in counts.items())
+    mass=sum(Fraction(W,3**n)/P**a for n,W in weights.items())
+    if mass>(1-eta)*S:return None
+    K=max([last,*weights])
+    ell,H0,t,M,cap=pool_constants(T,eta)
+    early=min(K,a+M)
+    h=[0]; ans=defaultdict(Counter)
+    reserve=None
+    for k in range(1,early+1):
+        h=expand(h);h[1]+=births.get(k,0)
+        if k<a:continue
+        if not can_pay(h,k,weights[k]):
+            # Only the finite early birth window may fail.
+            assert k<=last
+            return None
+        ans[k]=pay(h,k,weights[k])
+        if k==a+T+ell and K>a+M:
+            masses=[Fraction(c*(1<<(k-b)),3**k)/P**a for b,c in enumerate(h)]
+            assert sum(masses)>=eta*S
+            b0=max(range(1,len(h)),key=lambda b:masses[b])
+            mu=P**(T+ell)/2**b0
+            assert h[b0]>=16 and masses[b0]>=eta*S/H0
+            Q0=min(h[b0]//2,int(eta*S/(8*mu)))
+            assert Q0>=eta*R/(16*H0) and Q0*mu<=eta*S/8
+            h[b0]-=Q0
+            reserve=(b0,Q0)
+    if K>a+M:
+        assert reserve is not None
+        b0,Q0=reserve; rank=b0+t
+        for n in range(a+M+1,K+1):
+            unit=1<<(n-rank)
+            need,rem=divmod(weights[n],unit)
+            assert rem==0 and need<=Q0*comb(n-a-T-ell-1,t-1)
+            if need:ans[n][rank]+=need
+    # Independent forest-stock audit (reserved and outside combined).
+    h=[0]
+    for k in range(1,K+1):
+        h=expand(h);h[1]+=births.get(k,0)
+        assert sum(c*(1<<(k-b)) for b,c in ans[k].items())==weights[k]
+        for b,c in ans[k].items():
+            assert 1<=b<=cap and c<=h[b]
+            h[b]-=c
+    return ans,cap
+
+def pooled_lanes(C,T,eta):
+    D,H,m,E,ms=data(C,False)
+    cand=effective_candidates(D,H,m,E,ms)
+    local=defaultdict(Counter); ans=defaultdict(Counter)
+    for s in range(m):ans[s+1][1]+=1
+    for g,e in E.items():
+        if g<m:continue
+        mg=ms[g]
+        for s in range(mg):ans[g+s+2][2]+=1
+        for i,j in e:
+            if i+j>mg:local[g][g+i+j+2,2]+=1
+    for w,c in cand.items():
+        g,u=min(c)
+        j=len(w)-1
+        local[g][sum(w)+j,j]+=1
+    # Greedy consecutive birth-span grouping is only one possible partition.
+    groups=[]
+    for g in sorted(local,key=lambda g:(g+ms.get(g,0)+1,g)):
+        h=g+ms.get(g,0)+1
+        if not groups or h-groups[-1][0]>T:groups.append((h,[]))
+        groups[-1][1].append(g)
+    cap=2
+    for a,gs in groups:
+        births=Counter(); demands=Counter()
+        for g in gs:
+            births[g+ms.get(g,0)+1]+=1
+            demands.update(local[g])
+        result=pack_pool(births,demands,T,eta)
+        if result is None:return False
+        out,c=result;cap=max(cap,c)
+        for k,ranks in out.items():ans[k].update(ranks)
+    W=profile(C);K=max(W);stock=[1]
+    for k in range(1,K+2):
+        stock=expand(stock)
+        if k==K+1:ans[k][0]+=1
+        assert sum(c*(1<<(k-b)) for b,c in ans[k].items())==(W[k] if k<=K else 1<<k)
+        for b,c in ans[k].items():
+            assert b<=cap and c<=stock[b]
+            if k<=K:assert b>=1
+            stock[b]-=c
+    return True
+
+assert not pooled_lanes(fixed,0,Fraction(1,4))
+assert pooled_lanes(fixed,1,Fraction(1,4))
+pool_checked=pool_ok=0
+for _ in range(1200):
+    C=["b",*rng.sample(large,rng.randrange(1,9))]
+    if not sp(C):continue
+    pool_checked+=1
+    pool_ok+=pooled_lanes(C,3,Fraction(1,10))
+
+# Exercise the analytic late-reserve construction, including staggered
+# births, a nonzero early demand, and a far-tail target at the cutoff.
+late_cases=0
+for T in (0,1,3):
+    eta=Fraction(1,4)
+    ell,H0,t,M,cap=pool_constants(T,eta)
+    a=2
+    births=Counter({a:5});births[a+T]+=3
+    K=a+M+5
+    demands=Counter({(a,1):1,(a+M+1,2):17,(K,1):23})
+    out=pack_pool(births,demands,T,eta)
+    assert out is not None and max(out[0][K])>=t
+    late_cases+=1
+
+# Global effective-vector injection and exact two-slot construction.
+def effective_vectors(C):
+    D=[runs(w) for w in C if w.count("b")==1]
+    X={i for i,j in D if j==0};Y={j for i,j in D if i==0}
+    S={}
+    for x in X:
+        for y in Y:
+            assert x+y not in S
+            S[x+y]=(x,y)
+    occupied={i+j for i,j in D if i in X and j in Y}
+    seen={}
+    for w in C:
+        rs=runs(w)
+        if not all(r in S for r in rs):continue
+        xs=[S[r][0] for r in rs];ys=[S[r][1] for r in rs]
+        g=tuple(xs[i]+ys[i+1] for i in range(len(rs)-1))
+        assert g not in seen
+        seen[g]=(w,ys[0],xs[-1])
+        if len(g)>=2:assert any(t not in occupied for t in g)
+        elif g[0] in occupied:assert ys[0]==xs[-1]==0
+    return D,S,occupied,seen
+
+def graph_code(C):
+    D,S,occupied,seen=effective_vectors(C)
+    H=[w for w in C if w.count("b")==2]
+    if len(occupied)!=len(D) or sum(len(g)==2 for g in seen)!=len(H):return None
+    items=[(w,set(g)-occupied) for g,(w,y,x) in seen.items() if len(g)==2]
+    items.sort(key=lambda t:len(t[1]))
+    assignment=defaultdict(list)
+    def dfs(i):
+        if i==len(items):return True
+        w,gs=items[i]
+        for g in sorted(gs):
+            if len(assignment[g])>=2:continue
+            assignment[g].append(w)
+            if dfs(i+1):return True
+            assignment[g].pop()
+        return False
+    if not dfs(0):return None
+    out=["a"*g+"b" for g in occupied]
+    for g,ws in assignment.items():
+        u=sorted(w.count("a")-g for w in ws)
+        root="a"*g+"b"
+        if len(u)==1:out.append(root+"a"*u[0]+"b")
+        elif len(u)==2:
+            assert u[0]>=0 and u[1]>0
+            out.extend([root+"b"+"a"*u[0],root+"a"*u[1]+"b"])
+    assert sorted((len(w),w.count("b")) for w in C)==sorted((len(w),w.count("b")) for w in out)
+    assert len(set(out))==len(out)==len(C)
+    assert all(not y.startswith(x) for x in out for y in out if x!=y)
+    return out
+
+graph_example=["b","ab","baa","babaa","aaabaaba"]
+assert sp(graph_example) and graph_code(graph_example) is not None
+graph_checked=graph_ok=0
+for _ in range(1600):
+    C=["b",*rng.sample(large,rng.randrange(1,9))]
+    if not sp(C):continue
+    graph_checked+=1
+    graph_ok+=graph_code(C) is not None
+print(f"PASS: {parity_cases} exhaustive staggered payment tests; {pool_ok}/{pool_checked} certified literal pooled cases, {late_cases} analytic late-reserve constructions; {graph_ok}/{graph_checked} graph-prefix constructions (all effective-vector injections checked)")
