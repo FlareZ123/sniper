@@ -71,7 +71,7 @@ def rank_mod3(rows):
             break
     return r
 
-def in_span(A, target):
+def in_span(A, target, extra_row=None, extra_rhs=0):
     """Whether target is sum_i A_i^2 C_i with deg(C_i)<=2."""
     sq = [mul(a, a) for a in A]
     cols = [shift(sq[i], j) for i in range(4) for j in range(3)]
@@ -82,7 +82,12 @@ def in_span(A, target):
     for k in range(nrows):
         rows.append([c[k] if k < len(c) else 0 for c in cols] +
                     [target[k] if k < len(target) else 0])
+    if extra_row is not None:
+        rows.append(list(extra_row) + [extra_rhs])
     return rank_mod3(rows) == rank_mod3([row[:-1] for row in rows])
+
+def cube_coeff5(p):
+    return sum(p[i]*p[j]*p[k] for i in range(len(p)) for j in range(len(p)) for k in range(len(p)) if i+j+k == 5)
 
 def span_rank(A):
     sq = [mul(a, a) for a in A]
@@ -128,7 +133,18 @@ for A, M in A_candidates:
         # gives sum A_i^2 C_i + w sum A_i B_i^2 = 1.
         sum_A_B2 = add(*(mul(A[i], mul(Bs[i], Bs[i])) for i in range(4)))
         rhs = sub(ONE, shift(sum_A_B2))
-        if in_span(A, rhs):
+        # The constant-class identity modulo 27 has one possible degree-7
+        # obstruction after dividing its mod-9 residual by 9.  Its C-linear
+        # coefficient is 1+2*a_(i,2)*b_(i,2), and its right side is
+        # -(1/3)[w^5]sum B_i^3.  Degree 8 vanishes because the top B
+        # coefficients occur as 1,2 and an opposite pair.
+        b5 = sum(cube_coeff5(Bi) for Bi in Bs)
+        assert b5 % 3 == 0
+        high_rhs = (-b5 // 3) % 3
+        high_row = [0] * 12
+        for i in range(4):
+            high_row[3*i+2] = (1 + 2*A[i][2]*Bs[i][2]) % 3
+        if in_span(A, rhs, high_row, high_rhs):
             survivors.append(Bs)
     assert count_sum == 19683, count_sum
     # The 12 columns w^j A_i^2 span all polynomials of degree <=6.
@@ -146,4 +162,4 @@ for j, ((A, M), Bs) in enumerate(zip(A_candidates, all_survivors), 1):
     print(f"A{j}: Markov defect coefficient [w^5]={M[5]}, B-residue lifts={len(Bs)}")
 print("total surviving (A,B) residues after both first-order equations:",
       sum(map(len, all_survivors)))
-print("PASS: exact degree-48 leading-residue frontier; no exclusion claimed")
+print("PASS: exact degree-48 frontier; all 54 pairs survive first-order and constant-class mod-27 tests")
