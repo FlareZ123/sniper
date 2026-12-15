@@ -1,0 +1,17 @@
+name: Agent127 mixed rank exact replay
+on:
+  push:
+    branches: [ci/agent127]
+    paths:
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/verify_mixed_rank_agent127.py'
+      - '.github/workflows/agent127-mixed-rank.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact GF(2) replay
+        run: python3 problems/wang-yang-lu-even-blowup-inversion/sims/verify_mixed_rank_agent127.py
