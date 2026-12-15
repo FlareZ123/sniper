@@ -22,13 +22,13 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '00a54d944d8905ebad6213aa639d7fcb5484f9eb'
+          PREPARED: '0ac95df05841d97281fa15cf9e648308f90855e8'
           AGENT: 'agent8'
           EXPAND_INDEX_PATCHES: 'false'
-          RUN_ID: 'agent8-d18-fallback-20261215T0443Z-kernel-cedar'
-          CLAIMED_AT: '2026-12-15T04:42:53.327Z'
+          RUN_ID: 'agent8-d15-20261215T0623Z-directed-saffron-46a9'
+          CLAIMED_AT: '2026-12-15T06:22:55.935Z'
           REPLAY_INDEXES: '[]'
-          READ_DEPENDENCIES: '{}'
+          READ_DEPENDENCIES: '{"problems/imaginary-independence-root-minimum/sims/golden-small-shore-agent8.cpp.gz":"7bffb7a12a763ce849eaff7fcd856c1510ee6590","problems/imaginary-independence-root-minimum/im-results/golden-small-shore-agent8.md":"033b5f101d8635fdabcedbca311d9ac5e0ccf699"}'
           RECORD_REPLAY_INDEXES: '[]'
           PROMOTION_REPLAY: 'null'
         run: python3 scripts/publish_research_checkpoint.py
