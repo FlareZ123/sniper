@@ -1,0 +1,32 @@
+name: Agent 68 minus-three denominator 2 mod 3
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - problems/leamer-monoid-omega/sims/MinusThreeTwo68.lean
+      - problems/leamer-monoid-omega/sims/check_minus_three_two68.py
+      - .github/workflows/agent68-minus-three-two.yml
+permissions:
+  contents: read
+jobs:
+  exact-record-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/leamer-monoid-omega/sims/MinusThreeTwo68.lean
+            problems/leamer-monoid-omega/sims/check_minus_three_two68.py
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check modular record theorem
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/leamer-monoid-omega/sims/MinusThreeTwo68.lean
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Regress exact residue classes
+        run: python3 problems/leamer-monoid-omega/sims/check_minus_three_two68.py
