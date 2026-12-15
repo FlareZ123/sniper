@@ -1,0 +1,33 @@
+name: Agent91 guarded compact Roman checkpoint
+on:
+  push:
+    branches: [ci/agent91]
+    paths:
+      - '.github/workflows/agent91-publish-compact-roman.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 9aeff80fc0fe5735eac41ff8d8097f903da0b5a8
+          AGENT: agent91
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent91-d14-20261215-directed-regular-dr-f791
+          CLAIMED_AT: '2026-12-15T05:52:30.265Z'
+          REPLAY_INDEXES: '[]'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{}'
+        run: python3 scripts/publish_research_checkpoint.py
