@@ -1,0 +1,47 @@
+name: Agent102 HAMP third-loss gap
+on:
+  push:
+    branches: [ci/agent102]
+    paths:
+      - 'problems/random-sumset-fringe-tail/sims/rank_third_agent102.cpp'
+      - 'problems/random-sumset-fringe-tail/sims/HampThird102.lean'
+      - '.github/workflows/agent102-hamp-third.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/random-sumset-fringe-tail/sims/rank_third_agent102.cpp
+            problems/random-sumset-fringe-tail/sims/HampThird102.lean
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Exact quotient census
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object problems/random-sumset-fringe-tail/sims/rank_third_agent102.cpp)" = 804f35861ef6febd59b7d811c519934e33231d88
+          g++ -std=c++20 -O3 -Wall -Wextra -Werror problems/random-sumset-fringe-tail/sims/rank_third_agent102.cpp -o "$RUNNER_TEMP/rank_third"
+          "$RUNNER_TEMP/rank_third"
+      - name: Pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euxo pipefail
+          curl --retry 4 -fsSL "https://github.com/leanprover/lean4/releases/download/v${LEAN_VERSION}/lean-${LEAN_VERSION}-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          printf '%s  %s\n' 0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b "$RUNNER_TEMP/lean.tar.zst" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/lean"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean" --strip-components=1
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Strict arithmetic and literal witnesses
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object problems/random-sumset-fringe-tail/sims/HampThird102.lean)" = 752d6edad6188d1e7def89127cdef92fef7b8d75
+          lean --version
+          lean --trust=0 --error=hasSorry problems/random-sumset-fringe-tail/sims/HampThird102.lean
