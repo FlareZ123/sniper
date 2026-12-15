@@ -1,0 +1,32 @@
+name: Agent137 residue one parity certificate
+on:
+  push:
+    branches:
+      - ci/agent137
+    paths:
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/ResidueOne137.lean'
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/check_residue_one137.py'
+      - '.github/workflows/agent137-residue-one.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/sophie-taeuber-arp-perfect-partitions/sims
+      - name: Pinned Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          /tmp/lean-4.36.0-rc2-linux/bin/lean --trust=0 --error=hasSorry -DwarningAsError=true problems/sophie-taeuber-arp-perfect-partitions/sims/ResidueOne137.lean | tee /tmp/lean.log
+          test "$(grep -c 'ResidueOne137\.' /tmp/lean.log)" -eq 23
+          ! grep -E 'sorryAx|ofReduceBool|ofReduceNat|declaration uses .sorry.' /tmp/lean.log
+      - name: Exact parity, chord geometry and population regression
+        run: python3 problems/sophie-taeuber-arp-perfect-partitions/sims/check_residue_one137.py
