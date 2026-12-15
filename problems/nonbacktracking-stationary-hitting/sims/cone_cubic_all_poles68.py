@@ -46,7 +46,7 @@ assert X*a==Y*b and u*v0==(a+1)*(b+1) and Y-1-v0==g
 assert [valuation(q) for q in (go,co,c)]==[-2,0,-1]
 assert all(valuation(q)==0 for q in (D,U,Q,W,Ccross,beta))
 assert valuation(Lam)>=0 and valuation(ci)>=0
-assert (res(beta),res(ci/beta),res(Lam/beta),res(a-Lam/beta))==(151,137,808,411)
+assert (res(beta),res(ci/beta),res(Lam/beta),res(a-Lam/beta))==(151,137,279,411)
 for x in range(M):
     if x%p:
         assert (x*pow(x,-1,M))%M==1

@@ -1,0 +1,19 @@
+name: BLL multiscale exact profile checks (Agent 112)
+on:
+  push:
+    branches:
+      - ci/agent112
+permissions:
+  contents: read
+jobs:
+  exact-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/beniamini-lavee-linial-balanced-permutations/sims
+          sparse-checkout-cone-mode: true
+      - name: Replay finite algebra and swap checks
+        run: python3 problems/beniamini-lavee-linial-balanced-permutations/sims/test_multiscale_anticoncentration112.py

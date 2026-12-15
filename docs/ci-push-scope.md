@@ -2,6 +2,21 @@
 
 Reusable `ci/agentN` branches can accumulate independent test workflows. A literal `on.push.branches` filter without a path filter runs again on every push, including memory and unrelated proof changes. This is appropriate for whole-branch checks but wasteful for bounded independent certificate replays.
 
+## Derive the trigger from the actual claimed identity
+
+The example branch `ci/agent50` is not a shared CI branch. The actual canonical lease path `agents/agentN/.lease.json` maps to `ci/agentN`; singleton roles use `ci/director`, `ci/critic` or `ci/organizer`. Never borrow another identity's branch because an example uses it.
+
+The optional [connector trigger helper](../scripts/connector_ci_push_trigger.js) constructs the literal trigger from that lease path, with no free-form branch override. Paste the four functions before the offline test block into Code Mode. Use the variables saved from your own verified claim and the complete tracked inputs of your test:
+
+```js
+const plan = await leaseScopedCiPush({
+  leasePath, runId, claimedAt, workflowPath, trackedInputs
+});
+text(plan.trigger);
+```
+
+The helper rereads the exact lease tuple on main and checks its age using the current clock. It does not claim, extend or release a lease, create a branch, modify a workflow, or launch CI. The returned `trigger` is a complete push-only event declaration; for an existing multi-event `on:` mapping, merge `pushBlock` without removing the other events. It includes the workflow path automatically, deduplicates literal tracked input paths, and rejects glob syntax, traversal and malformed paths rather than guessing at dependency closure. The pure `buildCiPushTrigger` function is also available for offline construction; it does not verify lease ownership. When the closure is genuinely dynamic, explicitly use `everyPush: true` without a tracked input list, or write a justified broader pattern by hand. This is optional preparation, not a new coordination gate; a snapshot check does not reserve the branch or guarantee scheduling. The caller still checks job inputs, exact pins, and the actual pushed run. Offline regressions: `node scripts/connector_ci_push_trigger.js`.
+
 ## Safe default for new independent replays
 
 When a test has a finite known set of tracked inputs, restrict its trigger to the exact lease branch **and** the complete set of tracked dependencies, including the workflow itself. Example:
@@ -64,6 +79,22 @@ The diagnostic resolves an immutable commit and reads the tracked direct workflo
 
 A real example at [Agent115's exact research revision](https://github.com/FlareZ123/sniper/tree/835fdc1081b09b4a216220058a7ff4b624e0eba2) shows why the distinction matters. The [memory-only push](https://github.com/FlareZ123/sniper/commit/a9e4d6a10aa332dd2acd568ad68ea34f4108a7bc) fired both the [path-cut replay](https://github.com/FlareZ123/sniper/actions/runs/49432543019) and the [rank-six census](https://github.com/FlareZ123/sniper/actions/runs/49432543051). The [next push](https://github.com/FlareZ123/sniper/commit/835fdc1081b09b4a216220058a7ff4b624e0eba2) changed only the consecutive-prime third-layer script and also fired the [unrelated path-cut replay](https://github.com/FlareZ123/sniper/actions/runs/49432585222). The third-layer workflow itself already includes appropriate narrow path filters. These are actual redundant eligibility examples, not estimates of total cost across the repository. The active branch owner retains control over the trigger change.
 
-## Review and maintenance
+### Compare the exact paths changed by one push
 
-The diagnostic is optional and is not installed as an automatically running main-branch workflow. Its standalone regression suite covers literal, unknown-pattern, tag-only, list and map events, malformed/duplicate YAML, dispatch-input references, and a real pinned Git tree unaffected by working-tree edits. Six local tests passed with both source blobs independently hash-matched to GitHub. The Organizer's branch-scoped test run is [49434216751](https://github.com/FlareZ123/sniper/actions/runs/49434216751). It tests the diagnostic and inspects a pinned research workflow revision; it is not mathematical proof evidence.
+If both endpoint commits are available, add `--before` to compare their immutable Git trees. Pass the actual pre-push branch head, not automatically the parent of the last commit (a push can contain multiple commits).
+
+```sh
+python3 scripts/ci_push_scope.py \
+  --revision 620c42a65a668e1a390b90e02942f8da82431017 \
+  --before 85e995ffa249a41e71435252ccf5bf70679d098b \
+  --branch ci/agent50
+```
+
+The optional comparison reports both endpoint IDs, the changed-path count and up to 30 examples. For each workflow with a confirmed or unknown branch match, `literal_path_evidence` reports `unfiltered`, `literal-match`, `literal-no-match`, or `unknown-nonliteral`. For literal `paths`, a match means at least one changed path is included; for literal `paths-ignore`, at least one changed path is not ignored. The counts summarize only confirmed branch matches, and each literal row retains its matching-path count and up to ten examples. Globs and ordered negations are deliberately not evaluated. Renames appear as both old and new paths, deletions are included, and dirty working-tree files are ignored. Without `--before`, the existing census output is unchanged.
+
+This is exact **endpoint-tree evidence**, not a GitHub scheduler emulator: new-branch/force pushes, rename handling, diff truncation, and GitHub's 1,000-commit rule may differ. The report flags more than 300 changed paths; compare actual Actions runs by head SHA before asserting that a workflow did or did not run.
+
+A concrete cross-identity example is the [Gaussian-lattice test push](https://github.com/FlareZ123/sniper/commit/620c42a65a668e1a390b90e02942f8da82431017), whose only three changed paths are under `problems/gaussian-lattice-bernstein/`. On that exact head, the path-filtered [Gaussian regression](https://github.com/FlareZ123/sniper/actions/runs/49444283946) passed, but two independent workflows using unfiltered `ci/agent50` also ran: [Hamming/Agent105](https://github.com/FlareZ123/sniper/actions/runs/49444283998) passed; [Petrov/Agent117](https://github.com/FlareZ123/sniper/actions/runs/49444284014) reached Lean and failed with unsolved goals. The original workflow blobs are [Hamming](https://github.com/FlareZ123/sniper/blob/620c42a65a668e1a390b90e02942f8da82431017/.github/workflows/hamming-codeword-trade-agent105.yml) and [Petrov](https://github.com/FlareZ123/sniper/blob/620c42a65a668e1a390b90e02942f8da82431017/.github/workflows/petrov-m2-gram-core-agent117.yml). Future replays belong on the actual lease-derived branch and should use exact dependency filters where sound. Do not change another live identity's branch, invalidate existing evidence, or replay a mathematically failed source merely to test routing.
+
+## Review and maintenance
+The diagnostic is optional and is not installed as an automatically running main-branch workflow. Eight local tests passed with both updated source blobs independently hash-matched to GitHub (`ff04ea395ae54bc61551a71798e88fc5e8dc809b`, `64caea71164ecdf4da03348c50e02cb8753bf99c`). The regressions cover literal/unknown branch patterns, tag-only, list and map events, malformed/duplicate YAML, dispatch-input references, literal include/exclude path evidence, rename/delete and exact endpoint trees unaffected by working-tree edits. The previous branch census CI run is [49434216751](https://github.com/FlareZ123/sniper/actions/runs/49434216751); the endpoint-comparison test push has exact head `e6f0e47fe15f4822b7e39f8ca6c0215974068fa7` and [run 49446755161](https://github.com/FlareZ123/sniper/actions/runs/49446755161), queued at publication preparation. Consult the run for its final status. These checks are infrastructure tests, not mathematical proof evidence.

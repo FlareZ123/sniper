@@ -122,3 +122,8 @@ The unbounded coefficient sign inequalities were derived by exact symbolic coeff
 - b=2: [49435104473](https://github.com/FlareZ123/sniper/actions/runs/49435104473), b4346f7dd5f9686b9c3e4ed9b179b175ec279918.
 - NW hook: [49435486588](https://github.com/FlareZ123/sniper/actions/runs/49435486588), 44b615003b0d1a2843ccb30b628bba3091b156d6.
 No external novelty or full Lean formalization claimed.
+
+
+## Completion update (2026-12-15 02:47 UTC)
+
+The finite complements now all have certificates. See [final balanced exception, sixteen exact extra-cap exceptions, and complete 199,901-pair classification](four-cell-balanced-exception-agent34.md). The historical b>=3 job failed solely because type 2 r=s=7 had no successful carry; the new cap-six 52-word certificate closes it with eleven axiom-free Lean declarations including literal shape and exact descent DP. The b=2 and NW-hook jobs passed. This closes all thirteen representatives in this proof, and A3/A77 cover the other three. All-order m=4 remains author-level pending independent review; the unbounded proof itself is not fully Lean formalized.
