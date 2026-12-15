@@ -1,0 +1,29 @@
+name: Agent136 Smith solver-free independent review
+on:
+  push:
+    branches:
+      - ci/agent136
+    paths:
+      - '.github/workflows/agent136-smith-box-review.yml'
+      - 'problems/smith-one-descent-shellability/sims/**'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/smith-one-descent-shellability/sims
+          sparse-checkout-cone-mode: true
+      - name: Regenerate exact strategy and check all unbounded obligations
+        working-directory: problems/smith-one-descent-shellability/sims
+        run: |
+          set -euxo pipefail
+          python3 generate_smith30.py smith-certificate.json
+          echo '08a7b0dcf0f10ad6a065abeabf8be996676aa435207876ae45a955ab8080ce18  smith-certificate.json' | sha256sum -c -
+          python3 review_smith136.py smith-certificate.json | tee review.log
+          grep -Fx '1376 7801 10631 364225 2116095' review.log
+          grep -Fx 'PASS types states nonempty_edges equality_pairs coefficientwise_box_intersections' review.log
