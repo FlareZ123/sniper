@@ -3,10 +3,6 @@ on:
   push:
     branches:
       - ci/agent63
-    paths:
-      - '.github/workflows/agent63-metered-n18-cyclic.yml'
-      - 'problems/metered-permutation-invariance/sims/grouped_cyclic_agent63.cpp'
-      - 'problems/metered-permutation-invariance/sims/check_grouped_cyclic_agent63.py'
 permissions:
   contents: read
 jobs:
@@ -22,6 +18,8 @@ jobs:
             /problems/metered-permutation-invariance/sims/check_grouped_cyclic_agent63.py
       - run: |
           cd problems/metered-permutation-invariance/sims/
+          test "$(git hash-object grouped_cyclic_agent63.cpp)" = 417ec70fdfa9a6ca3765e0bebcb66d6734407be3
+          test "$(git hash-object check_grouped_cyclic_agent63.py)" = efd7189ac82a097920a188d69057ad1de1a342af
           g++ -O3 -march=native -fopenmp grouped_cyclic_agent63.cpp -o /tmp/cyclic63
           python3 check_grouped_cyclic_agent63.py /tmp/cyclic63
   board:
