@@ -65,3 +65,61 @@ A sufficient open target for unrestricted n is the following directed combinator
 The coefficientwise lower bound does NOT imply a lower bound for the ratio sum_j j C_j / sum_j C_j. There are already k-tree counterexamples to path-power average minimality. At k=2,n=6, start with triangle on 0,1,2 and attach 3 to {0,1}, 4 to {0,2}, 5 to {1,2}. Its coefficient vector (orders 1 through 6) is (6,9,13,12,6,1), compared with (6,9,12,12,6,1) for P_6^2. The sole extra triple decreases the mean: 147/47 < 144/46? Compute the exact weighted sums directly: the path sum is 6+18+36+48+30+6=144, total 46; the other is 147, total 47, and 147*46=6762 < 144*47=6768. The same phenomenon occurs for k=3,n=6, the join of K_3 with three independent vertices: vector (6,12,19,15,6,1), versus (6,12,18,15,6,1) for P_6^3. These are exact counterexamples to the tempting stronger statement, not claims about the source's scalar conjecture.
 
 Related literature: Luo--Xu, *Extremal problems for connected set enumeration*, Discrete Applied Mathematics 340 (2023), 41--52, https://www.sciencedirect.com/science/article/abs/pii/S0166218X23002664, establishes sharp upper bounds for maximal k-degenerate graphs and describes lower-bound questions as difficult. The exact unrestricted-order lower-bound question wording was not retrieved from the publisher's truncated concluding section; do not claim a new original-problem count on this basis. 
+
+## Theorem 3: sharp connected quadruples at every order (new deletion-excess inequality)
+
+For all k>=1, n>=max(k,4), and maximal k-degenerate G,
+
+    C_4(G) >= C_4(P_n^k).
+
+Consequently the full coefficientwise comparison for maximal k-degenerate graphs holds whenever n<=2k+4 (improving the bound 2k+3 above), with scalar equality only at the path power.
+
+**Directed setup.** For a graph with a fixed insertion ordering and at most k earlier neighbours at each vertex, let U_l(D) be the number of l-element subsets with exactly one source in the induced directed insertion graph. Let p_l(s)=C_l(P_s^k)=U_l(P_s^k) for s>=0; for s<k use the same path power convention (a complete graph if s<=k+1). Every U_l subset is connected. Put E(s)=sum_{a=1}^s min(k,a-1). For a saturated D, write P_v for the full earlier-neighbour set of v, C_v for its earlier prefix, t=|C_v|, and
+
+    delta_v = E(t-|P_v|) - e(C_v \ P_v) >= 0.
+
+The number u_3(v,D) of unique-source triples with greatest vertex v is exactly e(C_v)-e(C_v\P_v), because the earlier two vertices must form an edge and at least one must be a parent of v. In the saturated path order this number equals b_3(t)=E(t)-E(t-min(k,t)), so
+
+    U_3(D)-p_3(|D|)=sum_v delta_v.
+
+**Deletion-excess lemma.** For every induced subgraph H of saturated D with its inherited order,
+
+    U_3(H)-p_3(|H|) <= U_3(D)-p_3(|D|).       (1)
+
+Proof: fix v retained in H, let A=P_v intersect H, C=H_{<v}, B=C\A, and B_full=C_v\P_v. Set t'=|C|, a=|A|<=min(k,t'). For any ordered induced set Y, define the local nonnegative edge deficiency of w in Y by
+
+    ell_Y(w) = min(k, |Y_{<w}|) - |P_w intersect Y|,       w in Y,
+
+where P_w is the full earlier-parent set. Then E(|Y|)-e(Y)=sum_{w in Y}ell_Y(w). Consequently
+
+    u_3(v,H) - [E(t')-E(t'-a)]
+      = sum_{w in B}(ell_B(w)-ell_C(w)) - sum_{w in A}ell_C(w).
+
+For w in B put h=|C_{<w}|, b=|B_{<w}|, and p=|P_w intersect A|. The summand is p-min(k,h)+min(k,b). If h<k, this is at most 0 because p<=h-b. If h>=k, then D has at least k earlier vertices at w and is saturated, so |P_w|=k. Put b_full=|(B_full)_{<w}|>=b and p_full=|P_w intersect P_v|>=p. Now
+
+    ell_{B_full}(w)=p_full-k+min(k,b_full)
+                  >= p-k+min(k,b)=ell_B(w)-ell_C(w).
+
+Thus each summand is at most ell_{B_full}(w), in both cases. Sum, drop the nonpositive marked-vertex terms, and use nonnegative deficiencies for all other vertices of B_full. This proves
+
+    u_3(v,H) - [E(t')-E(t'-a)] <= delta_v.
+
+Since a<=min(k,t'), the baseline in brackets is at most b_3(t'). Therefore u_3(v,H)-b_3(t')<=delta_v. Summing over the retained vertices v, and using delta_v>=0 for vertices not retained, proves (1).
+
+Equivalently, for any marked Q in saturated D,
+
+    U_3(D)-U_3(D\Q) >= p_3(|D|)-p_3(|D|-|Q|).        (2)
+
+The left side counts precisely unique-source triples meeting Q.
+
+**Quadruples.** For each greatest vertex v in a saturated D, a unique-source quadruple containing v consists exactly of a unique-source triple of the earlier prefix C_v meeting P_v, plus v. The earlier prefix is itself saturated. Apply (2) to it with Q=P_v:
+
+    u_4(v,D)
+      = U_3(C_v)-U_3(C_v\P_v)
+      >= p_3(t)-p_3(t-min(k,t)).
+
+This bound is attained in the consecutive-parent path ordering, since deleting the last min(k,t) prefix vertices leaves a smaller path power. Sum over v to obtain U_4(D)>=p_4(n). Since C_4(G)>=U_4(D), the connected-quadruple inequality follows.
+
+For n<=2k+4, every cardinality j>=5 satisfies n-j<2k and is covered by Theorem 2; j<=4 is covered by fixed vertices/edges and Theorems 1 and 3. Scalar equality forces equality at j=3, hence the path power, including the trivial smaller complete orders.
+
+This is an unbounded proof for cardinality four, not merely a bounded-order test. The next precise obligation is a deletion-excess inequality like (1) for U_4 (or directly the marked bound for unique-source quadruples). It does not follow merely from global U_4 minimality. The three-way intersection of marked sets is a possible but unproved route.
