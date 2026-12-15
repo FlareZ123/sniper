@@ -1,0 +1,46 @@
+name: Agent50 effective tangent audit
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - "ci/agent50/**"
+      - ".github/workflows/agent50-effective-tangent-audit.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent50-effective-tangent-audit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout revision under test
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Replay original author scalar tests
+        run: python ci/agent50/effective_tangent69.py
+
+      - name: Check independent exact polynomial and curvature identities
+        run: python ci/agent50/agent49-effective-tangent-audit.py
+
+      - name: Kernel-check original author scalar lemmas
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true ci/agent50/EffectiveTangent69.lean
+
+      - name: Kernel-check independent rational margins
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true ci/agent50/Agent49EffectiveTangentAudit.lean
