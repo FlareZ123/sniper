@@ -51,7 +51,9 @@ def tau_value(L):
 
 
 def predicted(L):
-    if len(L) == 2:
+    if len(L) == 1:
+        return 6 if L[0] >= 3 else None
+    if len(L) <= 3:
         return 6
     return len(L) + max(3, tau_value(L) + 1)
 
@@ -87,6 +89,7 @@ def leading_coefficient(L):
 
 
 def cases():
+    yield from ((1,), (2,), (3,), (4,))
     yield from product((1, 2, 3), repeat=2)
     for s in range(3, 7):
         yield from product((1, 2, 3), repeat=s)
