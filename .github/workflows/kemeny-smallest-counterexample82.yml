@@ -1,0 +1,31 @@
+name: Agent82 smallest Kemeny counterexample order
+on:
+  push:
+    branches: [ci/agent82]
+    paths:
+      - 'problems/kemeny-edge-derivative-extrema/sims/kemeny_smallest_counterexample82.cpp'
+      - '.github/workflows/kemeny-smallest-counterexample82.yml'
+permissions:
+  contents: read
+jobs:
+  exhaustive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install connected unlabeled graph generator
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends nauty
+          dpkg-query -W nauty
+      - name: Compile checked exact integer verifier
+        run: g++ -std=c++17 -O3 -Wall -Wextra problems/kemeny-edge-derivative-extrema/sims/kemeny_smallest_counterexample82.cpp -o /tmp/kemeny-small
+      - name: Enumerate all connected unlabeled graphs and all pairs through order ten
+        shell: bash
+        run: |
+          set -euo pipefail
+          counts=(0 0 1 2 6 21 112 853 11117 261080 11716571)
+          GENG=$(command -v nauty-geng || command -v geng)
+          for n in {2..10}; do
+            "$GENG" -cq "$n" | /tmp/kemeny-small "$n" "${counts[$n]}"
+          done
