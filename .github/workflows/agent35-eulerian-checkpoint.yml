@@ -1,0 +1,34 @@
+name: Agent35 guarded Eulerian candidate checkpoint
+on:
+  push:
+    branches:
+      - ci/agent35
+    paths:
+      - '.github/workflows/agent35-eulerian-checkpoint.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data with unchanged shared publication guards
+        env:
+          PREPARED: '05500ce1b3db187734c282a0c00684b33d5414e3'
+          AGENT: 'agent35'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent35-d16-20261215T135656746Z-gpt62-math'
+          CLAIMED_AT: '2026-12-15T13:56:56.746Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
