@@ -1,0 +1,52 @@
+# q=336 run=49442749347 head=97c2663e390ae3f23f573183dbcb66a1b5666d38 aggregate_job=152217354586
+# artifact=16839170584 archive_sha256=7f2144003bf2ef4ee7d4ee789279777209e8294c5060134c515c47f35293c126
+SOLUTION 336 0 -2 2 2 -6 0 0 -1 1 2 0 0 1 0 -1 -14 -14 0 -2 10 10 11 -2 -1 -1 1 0 1 5 11 -13 11 -13 -1
+IDENTIFICATION 336 cbbbccabeac9beebcbcaccacbcccdccdbc (336, 'cond000101')
+SOLUTION 336 0 0 1 2 -3 0 1 0 -2 -1 0 0 1 0 -1 -9 -9 0 -3 7 7 7 0 0 0 0 0 0 3 6 -7 6 -7 -1
+IDENTIFICATION 336 dcccccaceac9cdecccdbccbabbccdcccbc (336, 'A67:G*')
+SOLUTION 336 0 0 1 1 -3 1 0 0 0 1 0 1 0 0 -3 -8 -8 0 -2 5 5 7 -2 0 0 1 -1 1 3 6 -7 6 -7 -1
+IDENTIFICATION 336 cdbcddabdac9dddcdccbcdbbbbcdcccdab (336, 'A67:G')
+SOLUTION 336 0 0 0 0 0 0 0 -1 0 2 -1 0 0 0 0 0 0 0 0 0 0 1 0 1 1 -1 0 1 0 0 0 0 0 0
+IDENTIFICATION 336 dcdcccbdebabbeeccccccccbccbcccadcc (336, 'rot:MAK R 336')
+SOLUTION 336 0 1 -1 -1 3 0 0 -1 0 1 -1 0 0 0 0 6 6 0 0 -4 -4 -3 1 2 2 -2 0 1 -2 -5 6 -5 6 0
+IDENTIFICATION 336 ededccbeeb9bbeedcdcdccdbcbbccc9dcc (336, 'cond000100')
+SOLUTION 336 0 0 3 3 -3 0 0 0 -1 -1 0 0 0 -1 -3 -10 -10 0 -4 7 7 7 0 0 0 1 -1 0 3 6 -7 6 -7 -1
+IDENTIFICATION 336 dcccccacead9deeccccbccbbbbcccbdcab (336, 'new55:0rev')
+SOLUTION 336 0 0 0 0 -3 0 0 0 0 3 0 0 0 0 -1 -7 -7 0 -1 5 5 7 -2 0 0 0 0 2 3 6 -7 6 -7 -1
+IDENTIFICATION 336 dcccccacfaa9ceeccccbcebabbccccaebc (336, 'new55:0')
+SOLUTION 336 0 -1 2 2 -6 0 0 -1 1 2 0 0 1 0 -2 -14 -14 0 -2 10 10 11 -2 -1 -1 1 -1 1 5 11 -13 11 -13 -1
+IDENTIFICATION 336 cbbbccabeac9ceebcbcaccacbcccdccdbb (336, 'rot:MAK L 336')
+COMPLETE DISJOINT COVERAGE 4 shards
+CANDIDATE COUNTS {336: 8}
+UNMATCHED []
+ALL CANDIDATES IDENTIFIED WITH PROVED ALL-ORDER LAWS
+
+# q=360 run=49446082262 head=e6f79a0cd8403d9be5e68276a869ffdc59ecebcc aggregate_job=152234026442
+# artifact=16840237426 archive_sha256=aa1ddce0dd8f4ae6d173db3df787c0c4f351da3aad2b146e8474e592a5e8114e
+ORBIT REPRESENTATIVES 6 FIXED-MACRO ROWS 1 EXPANDED 11
+SOLUTION 360 1 0 0 0 -3 0 0 -1 1 2 0 0 0 0 0 -7 -7 0 -1 5 5 7 -2 0 0 0 0 1 3 6 -7 6 -7 -1
+IDENTIFICATION 360 cdbcddabdac9cddccccbccbcbcccccbdcc (360, 'endpointmixed')
+SOLUTION 360 0 0 2 2 -6 0 0 0 0 0 0 0 1 0 -1 -14 -14 0 -2 11 11 11 -1 -1 -1 0 0 0 5 11 -13 11 -13 -1
+IDENTIFICATION 360 cbbbccabeac9ceebcbcaccacbcccdcccbc (360, 'cond000001')
+SOLUTION 360 0 0 0 0 -3 0 0 0 1 3 -1 0 0 0 0 -7 -7 0 -1 5 5 7 -2 0 0 0 0 2 3 6 -7 6 -7 -1
+IDENTIFICATION 360 dcccccaceaa9ceeccccbcebbbbbcccaecc (360, 'cond000000')
+SOLUTION 360 0 -1 0 0 3 0 0 -2 -1 1 0 0 1 0 -1 5 5 0 -1 -4 -4 -3 1 2 2 -1 0 1 -2 -5 6 -5 6 0
+IDENTIFICATION 360 ededccbeebabaeedcdcdcbdacbccdcadbc (360, 'gap:8')
+SOLUTION 360 0 0 0 0 -3 0 0 -1 1 3 0 0 0 0 0 -7 -7 0 -1 5 5 7 -2 0 0 0 0 2 3 6 -7 6 -7 -1
+IDENTIFICATION 360 dcccccaceaa9ceeccccbcdbbbbccccaecc (360, 'rot:shell34 R 360')
+SOLUTION 360 0 0 1 2 -6 0 1 0 0 0 0 0 2 0 -1 -14 -14 0 -2 11 11 11 -1 -1 -1 0 0 0 5 11 -13 11 -13 -1
+IDENTIFICATION 360 cbbbccabdac9cdebcbdaccacbcccecccbc (360, 'cond010111')
+SOLUTION 360 0 0 0 1 -3 0 0 0 0 0 0 0 1 0 0 -8 -8 0 -2 6 6 7 -1 0 0 0 0 0 3 6 -7 6 -7 -1
+IDENTIFICATION 360 cdbcddabdac9ccdccccbccbcbcccdccccc (360, 'one:11')
+SOLUTION 360 0 0 0 0 -3 0 0 0 1 2 -1 1 0 0 0 -7 -7 0 -1 5 5 7 -2 0 0 0 0 1 3 6 -7 6 -7 -1
+IDENTIFICATION 360 cdbcddabdab9cddccccbcdbcbcbdccbdcc (360, 'one:4')
+SOLUTION 360 0 -1 1 1 3 0 0 -2 0 1 -1 0 0 0 -3 4 4 0 -2 -4 -4 -3 1 2 2 0 -1 1 -2 -5 6 -5 6 0
+IDENTIFICATION 360 ededccbeebbbbeedcdcdcbdbcbbcccbdab (360, 'gap:20')
+SOLUTION 360 0 0 0 0 -3 1 0 0 0 1 -1 1 0 1 0 -7 -7 0 -1 5 5 7 -2 0 0 0 0 1 3 6 -7 6 -7 -1
+IDENTIFICATION 360 cdbcddabdab9cddcdccbcdbbbbbdcdbdcc (360, 'cond010110')
+SOLUTION 360 0 -1 2 2 -6 0 0 -1 1 2 0 0 0 0 -1 -14 -14 0 -2 10 10 11 -2 -1 -1 1 0 1 5 11 -13 11 -13 -1
+IDENTIFICATION 360 cbbbccabeac9ceebcbcaccacbccccccdbc (360, 'rot:shell38 L 360')
+COMPLETE DISJOINT COVERAGE 8 shards
+CANDIDATE COUNTS {360: 11}
+UNMATCHED []
+ALL CANDIDATES IDENTIFIED WITH PROVED ALL-ORDER LAWS

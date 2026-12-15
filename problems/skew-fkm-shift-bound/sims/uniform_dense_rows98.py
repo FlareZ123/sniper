@@ -27,6 +27,8 @@ def max_load(p,x,weighted):
         for j in range(i+1,r+1): H[i][j]=max(H[h][i]+cache[h,i,j] for h in range(i))
     return max(H[i][r] for i in range(1,r))
 
+P=F(1)
+for _j in range(1,14): P*=F(100+_j,100)
 R=F(100,289)+F(13,150)
 T=F(1000,6647)+F(13,13500)
 SH=F(7,8)+F(7,8)**3/(6*(1-F(7,8)**2/20))

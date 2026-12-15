@@ -46,7 +46,7 @@ The [certificate](../sims/check_graded_five98.py) computes the matrix by the fol
  p_0=2,\ p_1=s,\quad p_j=sp_{j-1}-tp_{j-2},\qquad
  T(s^it^j)=\sum_{h=0}^i\binom ih s^{i+j-h}p_{j+h}-3s^it^j.
 \]
-For each basis element, express its image in the degree-compatible products of the chosen basis and powers of \(a,b\) by inverting the change-of-basis matrix modulo 25. Evaluate \(a=b=1\). On this one specialized 150 by 150 matrix, ordinary modular Gaussian elimination has precisely 120 unit pivots; after dividing the even-in-the-5-adic-sense (divisible by 5) remainder by 5, it has 30 more unit pivots modulo 5, with empty remainder. All operations and the basis counts are asserted in the checker. The certificate is finite and exact, not a heuristic random specialization.
+For each basis element, express its image in the degree-compatible products of the chosen basis and powers of \(a,b\) by inverting the change-of-basis matrix modulo 25. Evaluate \(a=b=1\). On this one specialized 150 by 150 matrix, ordinary modular Gaussian elimination has precisely 120 unit pivots; after dividing the remainder divisible by 5 by 5, it has 30 more unit pivots modulo 5, with empty remainder. All operations and the basis counts are asserted in the checker. The certificate is finite and exact, not a heuristic random specialization.
 
 A specialization alone need not control higher Smith valuations over a polynomial ring. The following rank argument is essential.
 

@@ -65,4 +65,4 @@ def main():
     print(f"PASS: {cases} exact rational seven-row cases; all 64 partitions per case")
     print(f"boundary rho={rho}, tau={tau}, analytic budget={b}; tested margin={1-worst}")
 
-if __name__=='__main__': main()
+if __name__=="__main__": main()

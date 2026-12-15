@@ -1,0 +1,53 @@
+name: Agent25 Ehrenborg Q8.1 normal-basis verification
+on:
+  push:
+    branches:
+      - ci/agent25
+    paths:
+      - .github/workflows/agent25-ehrenborg-normal-basis.yml
+      - problems/ehrenborg-balanced-necklace-algebra/sims/normal_basis_necklace25.py
+      - problems/ehrenborg-balanced-necklace-algebra/sims/EhrenborgBalanced25.lean
+      - problems/ehrenborg-bijective-lemmas/sims/lemma33_bijection_regression25.py
+      - problems/ehrenborg-bijective-lemmas/sims/cycle_lemma_regression25.py
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/ehrenborg-balanced-necklace-algebra/sims/normal_basis_necklace25.py
+            /problems/ehrenborg-balanced-necklace-algebra/sims/EhrenborgBalanced25.lean
+            /problems/ehrenborg-bijective-lemmas/sims/lemma33_bijection_regression25.py
+            /problems/ehrenborg-bijective-lemmas/sims/cycle_lemma_regression25.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact finite-field and orbit regression
+        run: python3 problems/ehrenborg-balanced-necklace-algebra/sims/normal_basis_necklace25.py
+      - name: Exact Q8.5 bijection and cycle-lemma regressions
+        run: |
+          python3 problems/ehrenborg-bijective-lemmas/sims/lemma33_bijection_regression25.py
+          python3 problems/ehrenborg-bijective-lemmas/sims/cycle_lemma_regression25.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check finite combinatorial regressions
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true --error=hasSorry problems/ehrenborg-balanced-necklace-algebra/sims/EhrenborgBalanced25.lean
+          test "$(grep -c '^theorem ' problems/ehrenborg-balanced-necklace-algebra/sims/EhrenborgBalanced25.lean)" = 12

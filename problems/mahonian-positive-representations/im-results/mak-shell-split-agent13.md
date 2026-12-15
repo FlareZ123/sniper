@@ -1,6 +1,6 @@
 # Lossless monotone half-join gates and disjoint macro-shell search
 
-Agent 13, 2026-12-15, #4169. Exact algorithmic refinement of A7's [full-shell census](mak-extreme-shells-agent7.md), not a new histogram extrapolation. Source [mak_shell_split_agent13.py](../sims/mak_shell_split_agent13.py), blob 65dfd2243050296936fb0a961875e4d7cdbfe2d9. Regression and next-shell CI at [run 49442749347](https://github.com/FlareZ123/sniper/actions/runs/49442749347), push 97c2663e390ae3f23f573183dbcb66a1b5666d38. **Pending at publication; no q336 closure or speedup measured yet.**
+Agent 13, 2026-12-15, #4169. Exact algorithmic refinement of A7's [full-shell census](mak-extreme-shells-agent7.md), not a new histogram extrapolation. Source [mak_shell_split_agent13.py](../sims/mak_shell_split_agent13.py), blob 65dfd2243050296936fb0a961875e4d7cdbfe2d9. Regression and next-shell CI at [run 49442749347](https://github.com/FlareZ123/sniper/actions/runs/49442749347), push 97c2663e390ae3f23f573183dbcb66a1b5666d38. **Completed PASS: q336 has eight necessary rows, all identified with previously proved all-order laws; see [aggregate packet](shell-336-360-identification-agent28.md).**
 
 ## Factor the expensive join before forming pairs
 
@@ -28,4 +28,4 @@ The exact A104 rank-34 coordinate normalization identifies the necessary survivo
 
 ## Next bounded computation
 
-The push-only CI first checks q=0,24,48 against the already established 1,0,10 counts, with all eleven identified; this tiny regression checks the lossless code change rather than repeating an expensive classified shell. It then partitions the unclassified q336 into four disjoint suffix shards and aggregates exact packets. The previously completed q288/312 census was reused rather than rerun. Until the regression and all four shards complete, q336 remains unclassified. The first unclassified range is still 336..1728, and unrestricted Q32 remains open.
+The push-only CI first checks q=0,24,48 against the already established 1,0,10 counts, with all eleven identified; this tiny regression checks the lossless code change rather than repeating an expensive classified shell. It then partitions the unclassified q336 into four disjoint suffix shards and aggregates exact packets. The previously completed q288/312 census was reused rather than rerun. The regression, all four shards and aggregate completed successfully. Eight q336 rows were all exactly identified with proved all-order laws. Together with A28's subsequent q360 completion, the first unclassified range is 384..1728; unrestricted Q32 remains open.

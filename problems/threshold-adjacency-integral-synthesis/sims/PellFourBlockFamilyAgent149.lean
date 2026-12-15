@@ -15,28 +15,24 @@ theorem pell_sequence_invariant :
   induction n with
   | zero => decide
   | succ n ih =>
-    simp [pellX, pellY, Nat.mul_add, Nat.add_mul] at *
-    omega
+    simp only [pellX, pellY]
+    grind
 
 theorem pell_unit_preserves (x y : Int) :
   (3*x+2*y)^2 - 3*(2*x+y)^2 = y^2 - 3*x^2 := by
-  simp only [pow_two, mul_add, add_mul, sub_mul, mul_sub]
-  omega
+  grind
 
 theorem pell_sum_vieta (x y : Int) :
   5*x*x+3*x*y+4 = 2*(x*(2*x+y))+(x*(x+y)-4)+8 := by
-  simp only [mul_add, add_mul, sub_mul, mul_sub]
-  omega
+  grind
 
 theorem pell_pair_vieta (x y : Int) :
   5*x*x+3*x*y+4+x*x-1 = 3*(x*(2*x+y)+1) := by
-  simp only [mul_add, add_mul, sub_mul, mul_sub]
-  omega
+  grind
 
 theorem pell_product_vieta (x y : Int) (h : y*y - 3*x*x = 6) :
   (x*x-1)*(5*x*x+3*x*y+4) = (x*(x+y)-4)*(x*(2*x+y)+1) := by
-  simp only [mul_add, add_mul, sub_mul, mul_sub] at *
-  omega
+  grind
 
 #print axioms pell_sequence_invariant
 #print axioms pell_unit_preserves

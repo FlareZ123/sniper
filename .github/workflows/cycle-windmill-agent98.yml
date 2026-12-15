@@ -1,0 +1,26 @@
+name: Agent 98 cycle windmill exact checks
+on:
+  push:
+    branches:
+      - ci/agent98
+    paths:
+      - 'problems/oriented-m-eternal-bridgeless-bound/sims/triangle_cycle_corona.py'
+      - '.github/workflows/cycle-windmill-agent98.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact fixed-point checks
+        run: python -B problems/oriented-m-eternal-bridgeless-bound/sims/triangle_cycle_corona.py

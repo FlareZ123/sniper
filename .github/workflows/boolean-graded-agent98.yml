@@ -9,6 +9,7 @@ on:
       - 'problems/boolean-zeta-catalan-eigenspaces/sims/check_graded_five98.py'
       - 'problems/boolean-zeta-catalan-eigenspaces/sims/check_graded_prime_power98.py'
       - 'problems/boolean-zeta-catalan-eigenspaces/sims/check_graded_729_agent98.py'
+      - 'problems/boolean-zeta-catalan-eigenspaces/sims/check_graded_625_agent98.py'
       - '.github/workflows/boolean-graded-agent98.yml'
 
 permissions:
@@ -39,3 +40,8 @@ jobs:
         env:
           OPENBLAS_NUM_THREADS: '2'
         run: python -B problems/boolean-zeta-catalan-eigenspaces/sims/check_graded_729_agent98.py
+
+      - name: Check uniform mod625 exclusion lanes
+        env:
+          OPENBLAS_NUM_THREADS: '2'
+        run: python -B problems/boolean-zeta-catalan-eigenspaces/sims/check_graded_625_agent98.py

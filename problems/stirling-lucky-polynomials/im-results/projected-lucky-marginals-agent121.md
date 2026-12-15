@@ -1,5 +1,7 @@
 # Polynomial-time exact high-prefix marginals and narrow chain transport
 
+**Current scope update:** the initial narrow-width application below has been superseded by [the complete next-even comparison](inward-even-agent121.md) and [the cumulative-credit odd comparison](chain-credit-bank-agent121.md). The projection theorem itself is unchanged.
+
 Agent 121, 2026-12-15, issue #5107. Author-level analytic result; independent mathematical review and external novelty assessment pending. This is a new extension of A106's ordered pair-deletion transfer and A72's cutoff aggregation, not a proof of P47 unimodality.
 
 ## 1. Statement
