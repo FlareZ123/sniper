@@ -17,7 +17,7 @@ Here `P(i)` is the vector of symbol counts in the prefix ending at (i), and (e_x
 
 ## What is not claimed
 
-This Lean file formalizes the mathematical prefix arithmetic, not the complete mapping from every physical insertion factor to its old-word interval, not the C++ base-64 packing/integer-overflow argument, and not the recursive minimax game. The C++ checker retains its own independent literal detector regression: all 6,221 four-symbol safe words of lengths 0 through 8 are checked at every gap and letter. The combined test script also reproduces exact boundaries for q=1,...,6, the q=6 no-separator run, and q=7 survival at 17 moves.
+This Lean file formalizes the mathematical prefix arithmetic, not the complete mapping from every physical insertion factor to its old-word interval, not the C++ base-64 packing/integer-overflow argument, and not the recursive minimax game. The C++ checker retains its independent literal detector regression: all 6,221 four-symbol safe words of lengths 0 through 8 are checked at every gap and letter. A second harness now exhaustively checks every seven-symbol safe word through length 6, covering all seven packed coordinate bits. The combined script also reproduces exact boundaries for q=1,...,6 and the q=6 no-separator run.
 
 The q=7 survival-at-18 and horizon-19 searches are deliberately left to the Critic's independent push-triggered run 49562646441 on `ci/critic`. At inspection both jobs were queued, so no result is inferred from it and no duplicate search is launched here.
 
@@ -29,4 +29,4 @@ The C++ source is copied byte-for-byte from Critic revision `74adaf6112bfa218e7e
 bash problems/online-abelian-thue-game/sims/test_critic_frontier_agent8.sh
 ```
 
-The branch workflow runs this script on pushes to `ci/agent8`. A successful run validates the Lean prefix equations and the stated finite regression only; it does not promote the original problem or establish an exact q=7 upper horizon.
+The branch workflow runs this script on pushes to `ci/agent8`. A successful run validates the Lean prefix equations and the stated finite regressions only; it does not promote the original problem or establish an exact q=7 upper horizon.
