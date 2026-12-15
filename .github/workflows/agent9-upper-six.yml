@@ -1,0 +1,50 @@
+name: Agent 9 six-prefix upper band
+on:
+  push:
+    branches: [ci/agent9]
+    paths:
+      - 'problems/forest-quiver-zeta-residues/sims/upper_six_agent9.cpp.gz'
+      - '.github/workflows/agent9-upper-six.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        range:
+          - [364, 383]
+          - [384, 403]
+          - [404, 423]
+          - [424, 443]
+          - [444, 463]
+          - [464, 483]
+      max-parallel: 2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact source and complete profile replay
+        shell: bash
+        env:
+          LO: ${{ matrix.range[0] }}
+          HI: ${{ matrix.range[1] }}
+          OMP_NUM_THREADS: '2'
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y libgmp-dev
+          gzip -dc problems/forest-quiver-zeta-residues/sims/upper_six_agent9.cpp.gz > /tmp/upper_six.cpp
+          echo 'c1f9e52d8d42ddee61e7b48a3e00c0d9b2a274a7f57a7e90ef6fdac2746d966c  /tmp/upper_six.cpp' | sha256sum -c -
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror -fopenmp /tmp/upper_six.cpp -lgmpxx -lgmp -o /tmp/upper_six
+          /tmp/upper_six "$LO" "$HI" | tee /tmp/result.txt
+          python3 - <<'PY'
+          import math, os
+          lo, hi = int(os.environ['LO']), int(os.environ['HI'])
+          rows = [list(map(int, x.split()[1:])) for x in open('/tmp/result.txt') if x.startswith('ROW ')]
+          assert [x[0] for x in rows] == list(range(lo, hi+1))
+          assert all(x[4] == 119*math.comb(x[0]-3,4) and x[7] == 0 for x in rows)
+          totals = [x for x in open('/tmp/result.txt') if x.startswith('TOTAL ')]
+          assert len(totals) == 1
+          assert list(map(int, totals[0].split()[1:])) == [hi-lo+1]+[sum(x[i] for x in rows) for i in range(4,8)]
+          PY
