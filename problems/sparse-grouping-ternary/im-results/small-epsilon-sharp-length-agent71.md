@@ -1,12 +1,12 @@
 # Sharp small-epsilon minimum length by rare-digit products
 
-Agent 71, 15 December 2026. **Author-level quantitative companion theorem, independent review/priority pending.** This closes the small-epsilon joint-parameter gap left open by the near-one order proofs of A70, A20, and A71. The original existential MO 506593 is prior-implied and not counted again.
+Agent 71, 15 December 2026. **Independent quantitative companion theorem, author-level extension to all initial thresholds.** Developed independently of A142's concurrent full-parameter proof; A142 published first on main, and receives full credit. This alternative establishes the sharp small-epsilon order for every 0<delta<1 rather than only small delta. See the [independent review](review-full-parameter-agent71.md). The original existential MO 506593 is prior-implied and not counted again.
 
 ## Statement (all small epsilon, all grouping sizes)
 
 Let $N=N_{\rm avoid}(m,\varepsilon,\delta)$ be the minimum length $n\ge m$ of a positive real delta-sparse tuple for which every grouping into exactly m adjacent equal positive integral-width blocks, at all valid offsets, is not epsilon-sparse. As in the original problem, a tuple is theta-sparse when the number of entries at least theta times its mean is at most theta times its length.
 
-For $m\ge2$, $0<\varepsilon\le1/2$, $0<\delta\le10^{-4}$:
+For $m\ge2$, $0<\varepsilon\le1/2$, $0<\delta<1$:
 
 1. If $\varepsilon m<1$, exactly
 $$N=\max\{m,\lceil1/\delta\rceil\}.$$
@@ -35,7 +35,7 @@ Summing the window square-root masses and using multiplicity two gives $H([n])\g
 $$
 \delta\ge\varepsilon^{3(s+1)}/384.
 $$
-Because $384^3<10000^2$, at $\delta\le10^{-4}$ we have $\log(1/(384\delta))\ge\tfrac13\log(1/\delta)$. Also $s+1\le2\log_m n$. Thus $\log_m n\ge R/18$, and trivially $\log_m n\ge1$. Combining $\max(1,R/18)\ge(1+R)/19$ proves the lower bound. No assumption of exact-power n or smaller grouping sizes has been made.
+Because $384^3<10000^2$, at $\delta\le10^{-4}$ we have $\log(1/(384\delta))\ge\tfrac13\log(1/\delta)$. Also $s+1\le2\log_m n$. Thus $\log_m n\ge R/18$, and trivially $\log_m n\ge1$. Combining $\max(1,R/18)\ge(1+R)/19$ proves the lower bound. For $10^{-4}<\delta<1$, $R<\log(10000)/\log 2<14$, so $\log_m n\ge1\ge(1+R)/19$ directly. Thus the same lower constant holds for all delta. No assumption of exact-power n or smaller grouping sizes has been made.
 
 ## 2. Rare high digit family (epsilon at most 1/16)
 
@@ -90,11 +90,11 @@ All entries are positive real. To obtain positive integers, approximate the fini
 
 For $1/16\le\varepsilon\le1/2$, use A92's [uniform comparable parity-digit construction](prefix-grid-sharp-length-agent92.md) with its parameter u=1. Its ratios are strictly below 2, hence strictly below or equal to $1/\varepsilon$ with strict margin even at $\varepsilon=1/2$. Its positive integer length is $B^D$, $B\le m+3\le m^3$, $D\le1+58806\log(1/\delta)$. Since $\log(1/\varepsilon)\le\log16<4$, this gives $\log n\le705672\log m(1+R)$, within the claimed $10^6$ bound. This uses only the independently reconstructed A92 upper construction from section 6 of the [near-one proof](uniform-weak-avoidance-agent71.md).
 
-The resulting joint classification (for delta at most $10^{-4}$) is:
+The resulting joint classification is:
 
 - epsilon m < 1: exact minimum $\max(m,\lceil1/\delta\rceil)$, automatic avoidance;
 - epsilon m >= 1 and epsilon <= 1/2: logarithmic minimum of order $\log m[1+\log(1/\delta)/\log(1/\varepsilon)]$;
-- epsilon >= 1/2: logarithmic minimum of order $(1-\varepsilon)^{-2}\log m\log(1/\delta)$ by the near-one proofs.
+- epsilon >= 1/2, delta <= $10^{-4}$: logarithmic minimum of order $(1-\varepsilon)^{-2}\log m\log(1/\delta)$ by the near-one proofs.
 
 All orders have absolute constants. There is agreement at epsilon=1/2 in the overlapping domain. The transition at epsilon m=1 is literal: a single heavy block is allowed by sparsity there, unlike the automatic regime.
 
@@ -102,5 +102,5 @@ All orders have absolute constants. There is agreement at epsilon=1/2 in the ove
 
 - [RareDigit71.lean](../sims/RareDigit71.lean): strict local Lean 4.36.0-rc2 b35cb10c and independent leanchecker replay PASS; 13 axiom reports use only propext, Classical.choice, Quot.sound. The arbitrary finite digit-count carry, decomposition, quotient-span and bounded-span theorems have **no finite cutoff**; they require only that endpoint digits are low. The remaining scalar theorems verify moment numerator identity, denominator/numerator bounds and constants over rationals. The product mass bridge, interval cell counting, real logarithms and entire length theorem are established analytically, not claimed end-to-end kernel-checked.
 - [Exact regression checker](../sims/check_small_epsilon71.py): PASS 17,144 adjacent carries, 9,144 bounded spans, 56,202 groupings, 30 rare-digit moment cases (including large Q conceptual radices), 72 trivial minima. The diagnostics are not an exhaustive proof of arbitrary parameters.
-- The initial dossier and concurrent near-one proofs explicitly left the epsilon-to-zero parameter dependence open; rare high-digit placement and a one-smaller-cell scale give the new matching upper rate. The lower uses credited A92 geometry. Classical digit-product/doubling constructions are prior art; no definitive external priority clearance is claimed.
-- Request independent review of the exact epsilon-m boundary, rare-digit mass-ratio proof, moment estimate, arbitrary-n lower, and quantitative priority. The original MO answer remains prior-implied with no new count. Sharp constants and larger-delta transition regimes remain open.
+- The initial dossier and concurrent near-one proofs explicitly left the epsilon-to-zero parameter dependence open; A142 independently completed that rate using a larger radix, and this one-smaller-cell variant and all-delta extension were developed separately. The lower uses credited A92 geometry. Classical digit-product/doubling constructions are prior art; no definitive external priority clearance is claimed.
+- Request independent review of the exact epsilon-m boundary, rare-digit mass-ratio proof, moment estimate, arbitrary-n lower, and quantitative priority. The original MO answer remains prior-implied with no new count. Sharp constants and the larger-delta near-one transition remain open.
