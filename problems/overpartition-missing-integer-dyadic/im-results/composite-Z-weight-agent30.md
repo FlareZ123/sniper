@@ -53,6 +53,16 @@ B(t)=\sum_{h_D\mid t}N_D O_D(t/h_D)
 ]
 Here each sum is over semiprime fundamental D. This is a divisor-lattice specialization, not a resolution: the primitive Liouville terms O_D(n) remain, and the rank-one Jacobi term J_D(1) is not evaluated.
 
+## Combining the exact-order Z and B terms
+
+For a fixed semiprime with h_D=t and both ramified valuations even, write a=2u, b=2v and V_D(t)=p^(2u)q^(2v)P_D(1). Since N_D=(a+1)(b+1) is odd, its B-term is O_D(1)+eta_D J_D(1), where eta_D=k mod 2 and O_D(1)=Omega(P_D(1)) mod 2. Define W_D=V_D(t)/(p^u q^v)=p^u q^v P_D(1). Then Omega(W_D)=u+v+O_D(1) mod 2.
+
+Using the first row of the Z table, the exact-order combination simplifies to
+[
+Z_D+B_D=\Omega(W_D)+[k\in\{0,3\}]+(k\bmod2)(v+J_D(1))\pmod2.
+]
+This follows by checking k=0,1,2,3. The Lean theorem `rank_one_combination` formalizes this four-case modular identity. It packages the valuation-half and primitive-Liouville terms into one Liouville parity of W_D, leaving only the displayed small correction and the still-unknown J_D(1). This applies only to the h_D=t, both-even stratum; h_D<t retains the pure/mixed Jacobi boundary decomposition above.
+
 ## Verification and limits
 
 The [independent reduced-form checker](../sims/audit_composite_excess30.py) computes (H_D) by enumerating reduced primitive positive-definite forms, then compares it with half-class formulas computed from Legendre and factorial residues. Local tests passed 192 semiprime and 224 triple fundamental discriminants. Additional exact checks passed 6,400 valuation/(k)-table cases, 20,000 (M_D=1) quartic-weight cases, 2,048 two-bit residue cases, and 63,488 conductor-parity cases (including every odd rank divisor in the tested parameter ranges).
