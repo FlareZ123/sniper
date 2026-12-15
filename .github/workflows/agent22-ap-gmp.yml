@@ -1,0 +1,31 @@
+name: Agent22 exact GMP arithmetic-progression entropy
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - '.github/workflows/agent22-ap-gmp.yml'
+      - 'problems/weighted-bernoulli-entropy/sims/APAllRatios22.cpp'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {lo: 8, hi: 18}
+          - {lo: 19, hi: 20}
+          - {lo: 21, hi: 22}
+          - {lo: 23, hi: 24}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact integer checker
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgmp-dev
+          g++ -O3 -std=c++17 problems/weighted-bernoulli-entropy/sims/APAllRatios22.cpp -lgmpxx -lgmp -o /tmp/apgmp
+      - name: Exact outward-rounded cell-first certificate
+        run: /tmp/apgmp ${{ matrix.lo }} ${{ matrix.hi }}
