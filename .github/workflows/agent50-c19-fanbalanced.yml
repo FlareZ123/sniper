@@ -8,6 +8,7 @@ on:
       - 'problems/cyclic-c10-4-flip-diameter/sims/verify_c19_fanbalanced_agent50.py'
       - 'problems/cyclic-c10-4-flip-diameter/sims/FanAveraging50.lean'
       - 'problems/cyclic-c10-4-flip-diameter/sims/search_c19_depth5_cochain_agent50.py'
+      - 'problems/cyclic-c10-4-flip-diameter/sims/verify_c19_prefix_exclusion_agent50.py'
       - 'tests/test_c19_fanbalanced_agent50.py'
       - '.github/workflows/agent50-c19-fanbalanced.yml'
 
@@ -35,4 +36,5 @@ jobs:
       - name: Exact combinatorial regression
         run: |
           python3 tests/test_c19_fanbalanced_agent50.py -v
+          python3 problems/cyclic-c10-4-flip-diameter/sims/verify_c19_prefix_exclusion_agent50.py
           python3 problems/cyclic-c10-4-flip-diameter/sims/verify_c19_fanbalanced_agent50.py
