@@ -1,0 +1,21 @@
+name: Agent137 exact anchored C6 rank-nine completion
+on:
+  push:
+    branches:
+      - ci/agent137
+    paths:
+      - '.github/workflows/agent137-c6-rank-nine.yml'
+      - 'problems/c6-saturation/sims/C6AnchorFinish137.cpp'
+      - 'problems/c6-saturation/sims/test_anchor_finish137.py'
+permissions:
+  contents: read
+jobs:
+  exact-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile anchored completion enumerator
+        run: g++ -std=c++17 -O3 problems/c6-saturation/sims/C6AnchorFinish137.cpp -o c6finish
+      - name: Exact rank-nine completion and independent witness check
+        run: python3 problems/c6-saturation/sims/test_anchor_finish137.py ./c6finish
