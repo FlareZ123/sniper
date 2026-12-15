@@ -1,5 +1,12 @@
 # Orthogonal unitary bases of complex symmetric matrices (MO 316985)
 
+## Current research status (2026-12-15)
+
+The general odd-dimension existence problem remains open. The affine-block method has a new rigorous limitation: for q ≡ 5 (mod 8), its required abelian pair-sum labeling cannot exist, by the 2-torsion obstruction in [the problem-level theorem](results/affine-edge-sum-2torsion-obstruction.md). This is a limitation of that construction only, not a nonexistence theorem for the original basis problem.
+
+An external Lean research project reports constructions for dimensions 69 and 73 and a gluing theorem for dimensions 9^d. These claims have not yet been independently reviewed within sniper; retain the internal verification status until the exact theorem statements, hypotheses, axiom dependencies, and build are checked.
+
+
 **Status: open for research.** Original question: for every positive integer n, does the complex space S_n of symmetric n-by-n matrices admit a Hilbert–Schmidt orthogonal basis of n(n+1)/2 unitary matrices? Equivalently, is the mixed-unitary rank of the symmetric Werner–Holevo channel its Choi rank n(n+1)/2?
 
 - [MO 316985, Dec 5 2018](https://mathoverflow.net/questions/316985/existence-of-orthogonal-basis-of-symmetric-n-times-n-matrices-where-each-matr)

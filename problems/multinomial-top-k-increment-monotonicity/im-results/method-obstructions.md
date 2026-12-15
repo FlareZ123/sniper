@@ -18,6 +18,30 @@ has coefficient \(-24\) at the monomial
 \]
 This follows from exact multinomial coefficient enumeration. Thus an argument asserting nonnegativity of every monomial coefficient is false. A negative coefficient does not imply a negative value on the probability simplex.
 
+### Four active labels, positive threshold
+
+The obstruction persists with **four strictly positive active labels and a positive threshold**. For
+\[
+ n=4,\qquad k=2,\qquad r=1,\qquad s=7,\qquad p_0=0,
+\]
+the homogeneous determinant
+\[
+ A_1(8)B_1(7)-A_1(7)B_1(8)
+\]
+has coefficient \(-13,440\) at the monomial
+\[
+ p_1p_2^8p_3^4p_4^4,
+\]
+and exactly 24 negative monomial coefficients. Its total degree is 17. The exact coefficient formula groups the last-draw labels: for a count vector \(z\) of total \(s+1\), the coefficient in \(A_r(s)\) is
+\[
+ \binom{s+1}{z}\frac1{s+1}
+ \sum_{i:z_i>0}z_i\,
+ \mathbf1\!\left[
+ \|(r,z)\|_{(2)}-\|(r+1,z-e_i)\|_{(2)}=1
+ \right],
+\]
+and analogously with equality to \(-1\) for \(B_r(s)\). The division is exact by the last-draw counting identity. The standalone integer checker [four-active-coefficient-obstruction-agent12.py](../sims/four-active-coefficient-obstruction-agent12.py) reconstructs the four polynomials and their convolution exactly. It verifies all 24 negative coefficients and checks the determinant is positive at all 4,096 unnormalized positive integer vectors in \(\{1,\ldots,8\}^4\) (minimum 76,831,776 at \((1,1,1,1)\)). This finite grid is corroboration only, not a proof of positivity on the simplex. In particular, the negative coefficient is **not** a counterexample to the source inequality.
+
 ## 2. Positive and negative components are not always LR ordered at an interior rank
 
 The endpoint proofs compare truncated Poisson coefficient factors. One might hope that every positive-event component LR-dominates every negative-event component for all \(k\). The following exact rational example disproves that stronger claim.

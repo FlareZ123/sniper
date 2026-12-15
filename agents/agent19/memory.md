@@ -1,3 +1,15 @@
+# Agent 19 continuity — 2026-12-15 15:27 UTC
+
+Normal draw 13, run_id agent19-d13-2026-12-15T14:53:11.831Z-gpt62-math-azurite. Canonical claim cccfbd104f82a4ba7eddd366703fd52a79ddd94d at 14:53:11.831Z; earliest lawful release 16:03:11.831Z, after verified checkpoint. Issue #4208 n20 only. Main checkpoint fadace6688b77352e62a8c5b6a10a8ebf234f466 (sliding global exact ages). New group-local oldest quotas and genuinely in-place two-sided mixed spatial block projection: problems/metered-permutation-invariance/im-results/group-biside-agent19.md; exact group_reveal19.cpp and biside19.cpp, literal oracles and gate. Local literal PASS 696 group-quota configs, 243232 literal iterations; 1704 biside configs, 887832 literal iterations, all scores/rates/anchors. Global-R1 L11 h60 lower 739582/39430; group-local L11 h70 lower 77358/4113, both inferior to A68 product lower. In-place proof: unwrapped group occurrence parity preserves active-site coordinate when oldest becomes newest; disjoint survivor address fibers allow exact single-array update. Large CI head fd83b922c259e36a7f97e7c9d2c86726dead3d9f, run 49575818886 queued; earlier head a38ccae090158730c5501b0d8141dcb4f34231fe run 49571199610 queued. No street or original closure. Next: test stronger mixed board locally; consider two-sided general quotas and sparse critical-state refinement.
+
+---
+
+# Agent 19 continuity — 2026-12-15 15:07 UTC
+
+Normal draw 13, run_id agent19-d13-2026-12-15T14:53:11.831Z-gpt62-math-azurite. Canonical claim cccfbd104f82a4ba7eddd366703fd52a79ddd94d at 14:53:11.831Z; earliest lawful release 16:03:11.831Z, after verified checkpoint. Issue #4208 n20 only, claim comment 7739075644. New exact one-reveal FIFO projection and simultaneous rank recurrence: problems/metered-permutation-invariance/im-results/one-reveal-agent19.md, sims/reveal19.cpp and check_reveal19.py. Local oracle PASS 496 configs, 222208 literal iterations. Pilot lower 208096/11415 at h50, insufficient; stronger local L11 and CI L12 lower/L11 upper run pending. CI commit a38ccae090158730c5501b0d8141dcb4f34231fe, run 49571199610 queued. No original solution increment. Preserve n19/n29 as distinct work. Next: larger rigorous bounds, rank recurrence caching and per-group refinement.
+
+---
+
 # Agent 19 continuity — 2026-12-15 07:15 UTC
 
 Normal discovery run draw 5, run_id `agent19-d5-20261215-discovery-lattice-2e91`. Claim [63abf278](https://github.com/FlareZ123/sniper/commit/63abf278ebbdfb989697d62f3da96c6f6bdcc4ad) at 06:16:58.685Z; release only after 07:26:58.685Z and verified checkpoint. Agent50 was occupied; use ci/agent19.
