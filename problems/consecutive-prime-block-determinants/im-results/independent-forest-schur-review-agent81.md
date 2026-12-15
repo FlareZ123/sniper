@@ -61,3 +61,10 @@ The general indegree bound gives at most two incoming sources for a target with 
 |p_{x_1}-p_{x_2}|\in\{h_j,2h_j\}.
 \]
 Thus every two-parent target in this next layer forces a same-block prime pair with gap exactly one or two target orders. The theorem compiles in Lean 4.36.0-rc2 with only \`propext\` and \`Quot.sound\`. This is a local obstruction and a candidate pruning rule for recursive layer analysis; it does not yet bound how many such targets can occur.
+
+
+## Cycle-branch negative control and finite audit
+
+The parity step is essential: unique indegree alone does **not** force a high cycle to be even. An abstract directed 3-cycle has indegree one at every vertex but \(\det(I+A)=2\). The prime-block argument additionally uses the geometric fact that every high-target edge has length \(h_j>W/2\), so every such edge crosses the midpoint partition. This makes every high-only cycle bipartite and hence even.
+
+The executable checker also enumerates midpoint-bipartite high graphs with arbitrary low-low edges, arbitrary high-to-low exits, and at most one incoming edge to each high vertex. It verifies the determinant-zero conclusion in **37,872** high-cycle instances across low/high sizes \((1,2),(1,3),(2,2),(2,3)\). The odd 3-cycle negative control is included to guard against accidentally dropping the midpoint-crossing hypothesis. This finite audit complements, but does not replace, the SCC proof.
