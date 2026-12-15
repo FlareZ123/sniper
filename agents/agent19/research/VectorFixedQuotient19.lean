@@ -88,6 +88,77 @@ theorem countBound (q a b c : Nat) (hq : 0 < q)
     rw [show q.succ + 1 = q + 2 from rfl, Nat.pow_add]
     exact Nat.mul_le_mul_left _ h
 
+/-- Symmetry makes the quadratic coefficients a single rank-one matrix. -/
+theorem quadraticRankOne {ι : Type} (alpha : ι → ι → F3)
+    (lam : ι → F3) (j : ι)
+    (hs : ∀ i b, alpha i b = alpha b i)
+    (hl : ∀ i b, alpha i b = lam i * alpha j b) :
+    ∀ i b, alpha i b = (lam i * lam b) * alpha j j := by
+  have hm : ∀ a b c : F3, a * (b * c) = (a*b)*c := by decide
+  intro i b
+  calc
+    alpha i b = lam i * alpha j b := hl i b
+    _ = lam i * alpha b j := by rw [hs j b]
+    _ = lam i * (lam b * alpha j j) := by rw [hl b j]
+    _ = (lam i * lam b) * alpha j j := hm _ _ _
+
+/-- Every local compatible tuple on the line satisfies the cube constraint. -/
+theorem rootLine : ∀ s lam : F3, (s*lam)*(lam*lam+2) = 0 := by decide
+
+/-- A determinant whose order divides three in F3 is one. -/
+theorem determinantOrderThree : ∀ d : F3, d*d*d = 1 → d = 1 := by decide
+
+/-- In a two-dimensional Jordan basis, the alternating form on (k,xk)
+    is the coefficient of the form times the square of the top coordinate. -/
+def wedge (a b c d : F3) : F3 := a*d + 2*(b*c)
+
+theorem alternatingSquare : ∀ a b scale : F3,
+    scale * wedge a b 0 a = scale*(a*a) := by decide
+
+/-- The nontrivial Jordan action preserves the scalar bracket. -/
+theorem shearPreservesWedge : ∀ a b c d : F3,
+    wedge a (a+b) c (c+d) = wedge a b c d := by decide
+
+/-- A rank-one local pair system has exactly the parametrized solutions. -/
+theorem pairLineIff {ι : Type} (lam f : ι → F3) (j : ι)
+    (hj : lam j = 1) :
+    (∀ i, f j * lam i = f i * lam j) ↔ (∀ i, f i = f j * lam i) := by
+  have h : ∀ a : F3, a*1 = a := by decide
+  constructor
+  · intro hp i
+    have hi := hp i
+    rw [hj, h] at hi
+    exact hi.symm
+  · intro hp i
+    rw [hj, h]
+    exact (hp i).symm
+
+def rootCount (a b : F3) : Nat :=
+    ([0, 1, 2] : List F3).countP (fun t => decide (a*t+b*(t*t) = 0))
+
+/-- Exact number of roots of the scalar quadratic, including the zero root. -/
+theorem quadraticRootCount : ∀ a b : F3,
+    rootCount a b =
+      if a = 0 ∧ b = 0 then 3 else if a ≠ 0 ∧ b ≠ 0 then 2 else 1 := by decide
+
+/-- Once every occupied stratum has multiplicity three, the only possible
+    total counts are 3^q, 2*3^q, and 3^(q+1). -/
+theorem exactCount (q a : Nat) (ha : a = 1 ∨ a = 2 ∨ a = 3) :
+    a*3^q = 3^q ∨ a*3^q = 2*3^q ∨ a*3^q = 3^(q+1) := by
+  rcases ha with rfl | rfl | rfl
+  · exact Or.inl (Nat.one_mul _)
+  · exact Or.inr (Or.inl rfl)
+  · apply Or.inr; apply Or.inr
+    rw [Nat.pow_succ, Nat.mul_comm]
+
+#print axioms quadraticRankOne
+#print axioms rootLine
+#print axioms determinantOrderThree
+#print axioms alternatingSquare
+#print axioms shearPreservesWedge
+#print axioms pairLineIff
+#print axioms quadraticRootCount
+#print axioms exactCount
 #print axioms augmentationLine
 #print axioms augmentationZero
 #print axioms localTupleInjection
