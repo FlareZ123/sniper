@@ -6,6 +6,7 @@ on:
     paths:
       - 'problems/dau-skachek-chee-near-extreme-digraph-minrank/sims/MinrankSubdivision136.lean'
       - 'problems/dau-skachek-chee-near-extreme-digraph-minrank/sims/minrank_subdivision136.py'
+      - 'problems/dau-skachek-chee-near-extreme-digraph-minrank/sims/minrank_plane136.py'
       - '.github/workflows/agent136-minrank-subdivision.yml'
 permissions:
   contents: read
@@ -31,3 +32,5 @@ jobs:
           ! grep -E 'sorryAx|Lean.ofReduceBool' lean.log
           python3 minrank_subdivision136.py | tee diagnostic.log
           grep -F 'All checks passed' diagnostic.log
+          python3 minrank_plane136.py | tee plane.log
+          grep -F 'All checks passed' plane.log
