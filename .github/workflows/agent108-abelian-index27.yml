@@ -7,6 +7,7 @@ on:
       - 'problems/homomorphism-p-rank-divisibility/sims/ternary_abelian_index27_108.py'
       - 'problems/homomorphism-p-rank-divisibility/sims/AbelianIndex27_108.lean'
       - 'problems/homomorphism-p-rank-divisibility/sims/ternary_abelian_index27_coeff108.py'
+      - 'problems/homomorphism-p-rank-divisibility/sims/ternary_abelian_index27_gap108.py'
       - '.github/workflows/agent108-abelian-index27.yml'
 permissions:
   contents: read
@@ -24,9 +25,11 @@ jobs:
             problems/homomorphism-p-rank-divisibility/sims/ternary_abelian_index27_108.py
             problems/homomorphism-p-rank-divisibility/sims/AbelianIndex27_108.lean
             problems/homomorphism-p-rank-divisibility/sims/ternary_abelian_index27_coeff108.py
+            problems/homomorphism-p-rank-divisibility/sims/ternary_abelian_index27_gap108.py
           sparse-checkout-cone-mode: false
       - run: python3 problems/homomorphism-p-rank-divisibility/sims/ternary_abelian_index27_108.py
       - run: python3 problems/homomorphism-p-rank-divisibility/sims/ternary_abelian_index27_coeff108.py
+      - run: python3 problems/homomorphism-p-rank-divisibility/sims/ternary_abelian_index27_gap108.py
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
