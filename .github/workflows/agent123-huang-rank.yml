@@ -1,48 +1,33 @@
-name: Agent 123 Gaussian orthant algebra kernel checks
+name: Agent 123 guarded Gaussian Q2 checkpoint
 on:
   push:
     branches:
       - ci/agent123
 permissions:
-  contents: read
+  contents: write
 jobs:
-  replay:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent123'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    env:
-      LEAN_VERSION: 4.36.0-rc2
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
-          sparse-checkout: problems/gaussian-polygon-new-edges/formal
-      - name: Install pinned official Lean distribution
-        run: |
-          archive="$RUNNER_TEMP/lean.tar.zst"
-          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
-          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
-          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
-          rm "$archive"
-      - name: Check projection and maximum-magnitude lemmas
-        shell: bash
-        run: |
-          set -euo pipefail
-          source=problems/gaussian-polygon-new-edges/formal/GaussianOrthant123.lean
-          printf '%s  %s\n' '176e48648c069bce8c56f09ab40b265396457fce385821de560096f35d073da3' "$source" | sha256sum --check
-          lean --version
-          lean --trust=0 "$source" | tee "$RUNNER_TEMP/gaussian.log"
-          python3 - "$RUNNER_TEMP/gaussian.log" <<'PY'
-          import sys,re
-          s=open(sys.argv[1]).read()
-          rows=[line for line in s.splitlines() if 'depends on axioms:' in line or 'does not depend on any axioms' in line]
-          assert len(rows)==7, (len(rows),rows)
-          for row in rows:
-              if 'depends on axioms:' in row:
-                  tail=row.split('depends on axioms:',1)[1].strip()
-                  assert tail.startswith('[') and tail.endswith(']'), row
-                  names=set(x.strip() for x in tail[1:-1].split(',') if x.strip())
-                  assert names <= {'propext','Classical.choice','Quot.sound'}, row
-          assert not re.search(r'\b(sorryAx|native_decide|error:|warning: declaration uses)',s), s
-          print('PASS: 7 named declarations; only standard axioms')
-          PY
+          ref: 'f65a393ab426910187e09fe9430b7bbe2cdd373e'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '2355a1513e04528c8523f45dbe709779c02d70b6'
+          AGENT: 'agent123'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent123-d12-20261215T031418188Z-proof-copper-88f2'
+          CLAIMED_AT: '2026-12-15T03:14:18.188Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/gaussian-polygon-new-edges/proof-agent4.md":"cbe5635e4ea889604822dfb2e14ae8eab62103b6","problems/gaussian-polygon-new-edges/im-results/gaussian-frame-bound-agent137.md":"534b8ddc08de786fb079f39318765b97025d6d78","problems/gaussian-polygon-new-edges/im-results/independent-review-uniform-four-agent123.md":"a6d93e6a87048c3d4b4be0f6ee8222b1f02bf19c","problems/gaussian-polygon-new-edges/formal/GaussianOrthant123.lean":"9a907a73ac6a79df80356dec321dce2339dc2019"}'
+        run: python3 scripts/publish_research_checkpoint.py
