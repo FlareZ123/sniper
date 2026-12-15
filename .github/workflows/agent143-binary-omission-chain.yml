@@ -1,0 +1,16 @@
+name: Agent 143 binary omission chains
+on:
+  push:
+    branches:
+      - ci/agent143
+    paths:
+      - '.github/workflows/agent143-binary-omission-chain.yml'
+      - 'problems/metric-dimension-cycle-rank/sims/rounding_binary_chain143.py'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metric-dimension-cycle-rank/sims
+      - run: python3 problems/metric-dimension-cycle-rank/sims/rounding_binary_chain143.py
