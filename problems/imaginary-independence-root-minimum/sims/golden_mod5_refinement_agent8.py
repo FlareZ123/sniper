@@ -126,6 +126,53 @@ def bounds(q, independent_marks=False):
     }
 
 
+
+def mod29_signature(q, r):
+    """Return (M_even(r), M_odd(r)) residues forced by f | P_H."""
+    p = 29
+    shore_r = ((1 + r) ** 12 + (1 + r) ** q - 1) % p
+    rneg = (-r) % p
+    shore_neg = ((1 + rneg) ** 12 + (1 + rneg) ** q - 1) % p
+    m_r = (-shore_r) % p
+    m_neg = (-shore_neg) % p
+    inv2 = 15
+    return ((m_r + m_neg) * inv2 % p, (m_r - m_neg) * inv2 % p)
+
+
+def least_crt_at_least(lower, residue_a, modulus_a, residue_b, modulus_b):
+    from math import gcd
+    period = modulus_a * modulus_b // gcd(modulus_a, modulus_b)
+    for value in range(lower, lower + period):
+        if value % modulus_a == residue_a % modulus_a and value % modulus_b == residue_b % modulus_b:
+            return value
+    raise AssertionError("incompatible CRT conditions")
+
+
+def mod29_weighted_bounds(q):
+    h = 11 - q
+    if q == 7:
+        c4, e, triangles, n23, n32 = 9, 9, 10, 3, 0
+    elif q == 8:
+        c4, e, triangles, n23, n32 = 19, 14, 14, 7, 1
+    else:
+        raise ValueError(q)
+    even2, odd2 = mod29_signature(q, 2)
+    even14, odd14 = mod29_signature(q, 14)
+    raw_even2 = 4 * e + 16 * c4
+    raw_odd2 = 2 * h + 8 * triangles + 32 * (n23 + n32)
+    raw_even14 = 14**2 * e + 14**4 * c4
+    raw_odd14 = 14 * h + 14**3 * triangles + 14**5 * (n23 + n32)
+    return {
+        "residues": (even2, odd2, even14, odd14),
+        "raw": (raw_even2, raw_odd2, raw_even14, raw_odd14),
+        "lower": (
+            least_crt_at_least(raw_even2, even2, 29, 0, 4),
+            least_crt_at_least(raw_odd2, odd2, 29, 2*h, 8),
+            least_crt_at_least(raw_even14, even14, 29, 0, 14**2),
+            least_crt_at_least(raw_odd14, odd14, 29, 14*h, 14**3),
+        ),
+    }
+
 def main():
     q7_max, q7_witness = max_degree_sequence_c4_upper(8, 7)
     q8_max, q8_witness = max_degree_sequence_c4_upper(13, 8)
@@ -151,6 +198,16 @@ def main():
 
     print(f"degree-bound maxima: q7/e<=8 -> {q7_max} at {q7_witness}; "
           f"q8/e<=13 -> {q8_max} at {q8_witness}")
+    assert all((x**4 + 3*x*x + 1) % 29 == 0 for x in (2, 27, 14, 15))
+    mod29_expected = {
+        7: ((16, 15, 26, 20), (248, 392, 350056, 1665664)),
+        8: ((3, 4, 1, 10), (380, 526, 734020, 4363002)),
+    }
+    for q, (residues, lower) in mod29_expected.items():
+        result = mod29_weighted_bounds(q)
+        assert result["residues"] == residues, (q, result)
+        assert result["lower"] == lower, (q, result)
+        print(f"q={q} mod29 weighted filter: {result}")
     print("PASS")
 
 

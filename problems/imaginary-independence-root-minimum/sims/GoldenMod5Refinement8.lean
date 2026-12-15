@@ -66,6 +66,55 @@ theorem triangle_moment_thresholds :
     choose2 7 >= 19 ∧ choose2 6 < 19 := by
   decide
 
+def mod29 (n : Nat) : Nat := n % 29
+
+def shoreAtMod29 (r q : Nat) : Nat :=
+  mod29 ((1 + r)^12 + (1 + r)^q + 28)
+
+def mAtMod29 (r q : Nat) : Nat :=
+  mod29 (29 - shoreAtMod29 r q)
+
+def evenWeightedResidue29 (r q : Nat) : Nat :=
+  mod29 ((mAtMod29 r q + mAtMod29 ((29 - r) % 29) q) * 15)
+
+def oddWeightedResidue29 (r q : Nat) : Nat :=
+  mod29 ((mAtMod29 r q + 29 - mAtMod29 ((29 - r) % 29) q) * 15)
+
+theorem f_roots_mod29 :
+    mod29 (2^4 + 3*2^2 + 1) = 0 ∧
+    mod29 (27^4 + 3*27^2 + 1) = 0 ∧
+    mod29 (14^4 + 3*14^2 + 1) = 0 ∧
+    mod29 (15^4 + 3*15^2 + 1) = 0 := by
+  decide
+
+theorem q7_mod29_residues :
+    evenWeightedResidue29 2 7 = 16 ∧
+    oddWeightedResidue29 2 7 = 15 ∧
+    evenWeightedResidue29 14 7 = 26 ∧
+    oddWeightedResidue29 14 7 = 20 := by
+  decide
+
+theorem q8_mod29_residues :
+    evenWeightedResidue29 2 8 = 3 ∧
+    oddWeightedResidue29 2 8 = 4 ∧
+    evenWeightedResidue29 14 8 = 1 ∧
+    oddWeightedResidue29 14 8 = 10 := by
+  decide
+
+theorem q7_mod29_crt_values :
+    248 % 29 = 16 ∧ 248 % 4 = 0 ∧
+    392 % 29 = 15 ∧ 392 % 8 = 0 ∧
+    350056 % 29 = 26 ∧ 350056 % 196 = 0 ∧
+    1665664 % 29 = 20 ∧ 1665664 % 2744 = 56 := by
+  decide
+
+theorem q8_mod29_crt_values :
+    380 % 29 = 3 ∧ 380 % 4 = 0 ∧
+    526 % 29 = 4 ∧ 526 % 8 = 6 ∧
+    734020 % 29 = 1 ∧ 734020 % 196 = 0 ∧
+    4363002 % 29 = 10 ∧ 4363002 % 2744 = 42 := by
+  decide
+
 #print axioms q7_residues
 #print axioms q8_residues
 #print axioms q7_rounding
@@ -73,5 +122,10 @@ theorem triangle_moment_thresholds :
 #print axioms q7_aggregate
 #print axioms q8_aggregate
 #print axioms triangle_moment_thresholds
+#print axioms f_roots_mod29
+#print axioms q7_mod29_residues
+#print axioms q8_mod29_residues
+#print axioms q7_mod29_crt_values
+#print axioms q8_mod29_crt_values
 
 end GoldenMod5Refinement8
