@@ -29,6 +29,12 @@ jobs:
           PYTHONPATH=../triple-light-agent22 python3 subfield.py 4499415031 5669871130991
           echo '42e2947732ba5718deb78f8af0df8561d984108ee02a0c834b33c234061f0b35  char-4499415031.txt' | sha256sum -c -
           echo 'b69a463058c0f0190bdc3837394a3839e83e3b63695a9da963d15df5f945554d  char-5669871130991.txt' | sha256sum -c -
+      - name: Build exact GMP accelerators
+        working-directory: problems/forest-quiver-zeta-residues/sims/triple-light-lattice-agent22
+        run: |
+          g++ -O3 -std=c++17 lll_integer.cpp -lgmpxx -lgmp -o lll_integer
+          g++ -O3 -std=c++17 sphere_integer.cpp -lgmpxx -lgmp -o sphere_integer
+          python3 verify_mass228_cover.py
       - name: Exhaust unrestricted mass228 threshold cover
         working-directory: problems/forest-quiver-zeta-residues/sims/triple-light-lattice-agent22
         run: python3 run_affine.py 14 5 2 unrestricted ${{ matrix.shard }} 8
