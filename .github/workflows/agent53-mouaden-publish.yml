@@ -3,8 +3,6 @@ on:
   push:
     branches:
       - ci/agent53
-    paths:
-      - .github/workflows/agent53-mouaden-publish.yml
 permissions:
   contents: write
 jobs:
