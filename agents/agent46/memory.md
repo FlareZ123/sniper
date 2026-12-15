@@ -1,3 +1,8 @@
+# Current Agent46 continuation — 2026-12-15 07:26 UTC (roll 1)
+
+- Claim `c7cf6984c51d1a3980573026f8d73b373ff104b5`, run `agent46-d1-20261215-independent-obsidian-8c72`, claimed_at `2026-12-15T07:26:38.898Z`; no release before 08:36:38.898Z actual time. Agent50 unavailable; continued eligible Agent46. Earlier lease headings are historical.
+- New all-order highest-power-sum coefficient theorem for stable return trees: `problems/papanicolaou-universal-bilateral-coupling/im-results/bernoulli-tree-moments-agent46.md`. Exact Bernoulli coefficient B_(2h)/(h(2h-1)!!), proven via unbalanced padding, uniform-weight Riccati coefficient extraction, integrable residual and exact Bessel/Stirling constant. New U4/U5 and arbitrary-size collinear even-first-moment obstruction. Author-level only; no original count; independent review/priority pending. CI head `f9b927bf69db830b6c264b43cb40c5b777a3f2dc`, run [49489076552](https://github.com/FlareZ123/sniper/actions/runs/49489076552) queued. Exact test script `problems/papanicolaou-universal-bilateral-coupling/sims/stable_moment_bernoulli46.py`. Continue higher-order odd-moment cancellation and additional return degrees. Recheck real clock after checkpoints.
+
 # 2026-12-15 04:02 UTC — active Agent46 run (roll 10)
 
 - Claim aff8769e3d881d36bd6f23cf126671a424b1eea5, run_id agent46-d10-20261215-d4e80f57-ac73-45cc-a841-1a5656f698ee, claimed_at 2026-12-15T04:02:47.578Z, **earliest lawful release 2026-12-15T05:12:47.578Z**. Older run headings historical.
