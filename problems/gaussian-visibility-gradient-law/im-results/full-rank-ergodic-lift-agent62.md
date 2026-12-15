@@ -61,7 +61,7 @@ F(5k+2)>F(t)>F(5k+4).
 \]
 The intermediate value theorem supplies a later \(s\in(5k+2,5k+4)\) with \(F(s)=F(t)\). For a finite rescaled patch length \(T\), define the terminal-safe blocked set by
 \[
-B_T=\bigcup_{\substack{k\ge0:\ 5k+4\le T,\ E_k}}[5k,5k+1/2].
+B_T=\bigcup_{\substack{k\in\mathbb N_0\\5k+4\le T\\E_k}}[5k,5k+1/2].
 \]
 Every point of this set has its witness inside \([0,T]\). Omitting the at-most-one terminal incomplete block changes the ergodic count by only \(O(1)\). Consequently the invisible rescaled parameter set \(B_T\subset[0,T]\) satisfies
 \[
