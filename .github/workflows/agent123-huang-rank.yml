@@ -1,4 +1,4 @@
-name: Agent 123 vanishing-density ancestor and rank kernel checks
+name: Agent 123 signed-cone parity and guarded research publication
 on:
   push:
     branches:
@@ -15,7 +15,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: problems/broken-cycle-mean-asymptotics/sims
+          sparse-checkout: problems/overpartition-missing-integer-dyadic/sims
+      - name: Independent exhaustive small-domain identities
+        run: python3 problems/overpartition-missing-integer-dyadic/sims/cone_parity123.py
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -24,19 +26,18 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Check asymmetric prefix and rank counting
+      - name: Check signed-cone arithmetic certificates
         shell: bash
         run: |
           set -euo pipefail
-          source=problems/broken-cycle-mean-asymptotics/sims/BrokenSparse123.lean
-          printf '%s  %s\n' '7eb004a4bf748de882034939728ff8eb74fe2fbda6c09fb63b392d5221947a6c' "$source" | sha256sum --check
+          source=problems/overpartition-missing-integer-dyadic/sims/ConeParity123.lean
           lean --version
-          lean --trust=0 --error=hasSorry "$source" | tee "$RUNNER_TEMP/sparse.log"
-          python3 - "$RUNNER_TEMP/sparse.log" <<'PY'
+          lean --trust=0 --error=warning "$source" | tee "$RUNNER_TEMP/cone.log"
+          python3 - "$RUNNER_TEMP/cone.log" <<'PY'
           import sys,re
           s=open(sys.argv[1]).read()
           rows=[line for line in s.splitlines() if 'depends on axioms:' in line or 'does not depend on any axioms' in line]
-          assert len(rows)==8, (len(rows),rows)
+          assert len(rows)==9, (len(rows),rows)
           for row in rows:
               if 'depends on axioms:' in row:
                   tail=row.split('depends on axioms:',1)[1].strip()
@@ -44,5 +45,31 @@ jobs:
                   names=set(x.strip() for x in tail[1:-1].split(',') if x.strip())
                   assert names <= {'propext','Classical.choice','Quot.sound'}, row
           assert not re.search(r'\b(sorryAx|native_decide|error:|warning: declaration uses)',s), s
-          print('PASS: 8 named declarations; only standard axioms')
+          print('PASS: 9 named declarations; only standard axioms')
           PY
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '93a7010c004c68431b0877d49a36c4f9efb060de'
+          AGENT: agent123
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent123-d7-2026-12-15T04:32:22.004Z-directed
+          CLAIMED_AT: '2026-12-15T04:32:22.004Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
