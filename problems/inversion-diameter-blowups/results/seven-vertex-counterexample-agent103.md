@@ -32,7 +32,7 @@ Fix t>=2 and k=floor(t/2), so k>=1 and 2(t-k)>=t. Suppose the following matrix l
 
 - R^T U=I_t and X^T P=I_t on the two leaf edges.
 - U^T X=U^T Y=X^T Y=0 on the central triangle.
-- The first k columns of M=Y^T A and N=Y^T B are zero. In their combined remaining 2(t-k) columns put all t distinct standard unit columns of F_2^t, filling unused columns with zero. For definiteness put e_1,...,e_(t-k) in the remaining columns of M and e_(t-k+1),...,e_t in the first k of the remaining columns of N.
+- The first k columns of M=Y^T A and N=Y^T B are zero. In their combined remaining 2(t-k) columns put all t distinct standard unit columns of F_2^t, filling unused columns with zero. For definiteness put e_(k+1),...,e_t in the remaining columns of M and e_1,...,e_k in the first k of the remaining columns of N.
 - The upper-left k-by-k submatrix of A^T B is I_k and all other entries are zero.
 
 The first line forces U,X to have full column rank t. The concatenated matrix [M N] has rank t, so Y also has full column rank t. These rank properties are consequences of actual edge labels, never imposed separately. Write L_U,L_X,L_Y for their column spaces. Standard dot product on F_2^d is nondegenerate. Since L_X lies in L_U^perp, d>=2t. Write d=2t+s with s>=0.
