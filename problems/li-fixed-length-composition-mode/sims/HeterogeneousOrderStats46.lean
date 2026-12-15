@@ -12,6 +12,12 @@ def ratioFirst : Nat -> Nat
 def ratioSecond : Nat -> Nat
   | 0 => 1 | 1 => 2 | 2 => 4 | 3 => 4 | 4 => 4 | 5 => 4 | _ => 0
 
+def valleyFirst : Nat -> Nat
+  | 0 => 1 | 1 => 2 | 2 => 3 | 3 => 4 | 4 => 4 | 5 => 4 | _ => 0
+
+def valleySecond : Nat -> Nat
+  | 0 => 6 | 1 => 5 | 2 => 4 | 3 => 3 | 4 => 2 | 5 => 1 | _ => 0
+
 def positive6 (f : Nat -> Nat) : Prop :=
   0 < f 0 ∧ 0 < f 1 ∧ 0 < f 2 ∧ 0 < f 3 ∧ 0 < f 4 ∧ 0 < f 5
 
@@ -113,6 +119,18 @@ theorem first_counterexample_masses :
 
 theorem first_counterexample_fails :
     (mass5 first second 4)^2 < mass5 first second 3 * mass5 first second 5 := by decide
+
+theorem valley_first_positive : positive6 valleyFirst := by unfold positive6; decide
+theorem valley_second_positive : positive6 valleySecond := by unfold positive6; decide
+theorem valley_first_log_concave : logConcave6 valleyFirst := by unfold logConcave6; decide
+theorem valley_second_log_concave : logConcave6 valleySecond := by unfold logConcave6; decide
+theorem valley_masses :
+    mass5 valleyFirst valleySecond 3 = 25 ∧
+    mass5 valleyFirst valleySecond 4 = 24 ∧
+    mass5 valleyFirst valleySecond 5 = 25 := by decide
+theorem valley_strictly_non_unimodal :
+    mass5 valleyFirst valleySecond 4 < mass5 valleyFirst valleySecond 3 ∧
+    mass5 valleyFirst valleySecond 4 < mass5 valleyFirst valleySecond 5 := by decide
 
 theorem ratio_first_positive : positive6 ratioFirst := by unfold positive6; decide
 theorem ratio_second_positive : positive6 ratioSecond := by unfold positive6; decide
