@@ -1,0 +1,21 @@
+name: Agent 50 N=7 singleton contact Lean check
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/im-results/agent34_n7_singleton_contact.lean'
+      - '.github/workflows/agent50-n7-singleton-contact.yml'
+
+jobs:
+  lean-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          use-mathlib-cache: true
+      - name: Check N=7 singleton contact lemmas
+        run: lake env lean problems/nandakumar-enclosing-triangle-multiplicity/im-results/agent34_n7_singleton_contact.lean
