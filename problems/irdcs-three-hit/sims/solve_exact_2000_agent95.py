@@ -70,6 +70,11 @@ class CNF:
                     z = x
                 elif a is False and b is False:
                     z = False
+                elif a is False:
+                    z = self.new_var()
+                    self.add(-x, -b, z)
+                    self.add(-z, x)
+                    self.add(-z, b)
                 elif b is False:
                     z = a
                 elif b is True:
@@ -90,7 +95,8 @@ class CNF:
     def require(self, state, value):
         if isinstance(state, bool):
             if state != value:
-                self.add(1, -1)
+                self.file.write("0\n")
+                self.clauses += 1
         else:
             self.add(state if value else -state)
 
