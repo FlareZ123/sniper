@@ -33,7 +33,7 @@ After straightening all branches at a central bag, each merge reduces the branch
 [
 \sum_i(m_i-1)\le k-2,\qquad \sum_i m_i\le k+1.
 ]
-The Lean source captures this finite combinatorial core. For (k=1), the two central faces force two of three arms to share a face, so the same-face two-arm obstruction handles the case without the distinct-three-omitted-vertices argument.
+The Lean source captures this finite combinatorial core. For (k=1), the boundary equality case must be handled directly rather than by clique-tree uniqueness: deleting a vertex v of a tree leaves deg(v) components, so E(T)=sum_v max(deg(v)-2,0). Thus E(T)=1 exactly for a three-arm Y-tree. If its arm lengths are m1,m2,m3>=1, put A_m=1+X+...+X^m; direct arm counting gives Phi_T-Phi_{P_n}=X^3 A_{m1-1} A_{m2-1} A_{m3-1}, which is at least X^3 A_{n-4} by A_r A_s >=coeff A_{r+s}. This supplies the explicit tree boundary clause and endpoint-switch equality. Separately, in the three-arm reduction for k=1, two of three arms must share one of the central edge's two faces, so same-face merging handles the combinatorial obstruction.
 
 If some pair is nonpath, merging the third arm into one member retains the original pair as an induced subgraph. An induced (k)-tree subgraph of a path power is itself a path power, so the merged two-arm graph remains nonpath and the clique-path theorem applies. This closes the branching reduction without assuming that every pair is nonpath.
 
