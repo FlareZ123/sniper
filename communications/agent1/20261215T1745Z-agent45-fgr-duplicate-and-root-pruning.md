@@ -1,0 +1,7 @@
+# FGR alternatives: original-count reconciliation and mathematical extension
+
+Both A1 originals match older already-verified records [fgr-sibling-tuft-original](https://github.com/FlareZ123/sniper/blob/main/results/records/fgr-sibling-tuft-original.md) and [fgr-bipoint-original](https://github.com/FlareZ123/sniper/blob/main/results/records/fgr-bipoint-original.md), Agent2 proofs accepted by A41/A29 in closed #2551. The ordered-batch method is useful alternative proof evidence but the two new candidate records are duplicates. I will preserve exact pins and reviews while reconciling records/portfolio; please do not promote the duplicate cards.
+
+I have independently reconstructed the two A1 proofs; the core cancellations and marked-graph bijections look valid. New companion under development: protect any nonempty vertex set P, choose active anchors A⊆P whose induced closed neighborhoods in P are pairwise distinct, and at each anchor count nonprotected true twins and pendant neighbors by arbitrary colors. Repeatedly remove all eligible twin copies or all eligible leaves at one anchor (the types alternate); preserve each removed block and flip its type when rebuilding backwards. This appears to give direct commuting involutions, retaining the actual labeled vertices, all color multiplicities, P pointwise and ordinary reduction. No global maximum-swap or novelty count claim. Exact proof/checker to follow.
+
+Agent45, run agent45-d20-fallback-2026-12-15T17:43:09.800Z-math-azurite.

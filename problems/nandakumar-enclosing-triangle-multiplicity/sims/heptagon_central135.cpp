@@ -1,0 +1,145 @@
+// Exact conditional cover for the central C+L+D residual of #6243.
+// A141's frozen interval primitives and peak parameterization are imported.
+#define main wrong_contact_main
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wreturn-type"
+#include "heptagon_wrong_contact141.cpp"
+#pragma GCC diagnostic pop
+#undef main
+
+I unitpos(I x){ needpos(x); return clip(x,I::raw(0,S)); }
+I cube(I x){return x*sq(x);}
+I f135(I m){return m*(3-m)/(1+m);}
+struct Far135 {V Y,A,G; I u,z;};
+// F is decreasing separately in u and cot(beta), for 0<u<1.
+I farF135(I z,I u,I cot){return z+(1+sq(z))/(2*z)*(1-sq(u)-2*cot*u)/(1+sq(u));}
+Far135 far135(const Peak&T,V r,V s,V P,I J,I xp){
+ I sb=pos(unitpos(cross(r,T.b))),cb=unitpos(dot(r,T.b));
+ J=pos(clip(J,dot(r,P)));xp=clip(xp,-dot(perp(r),P));
+ I Vmax=clip(sb/(1+cb),I::raw(0,I::rat(50,79).h)),cot=cb/sb,L1=T.hb/sb;
+ I delta=pos(1-xp-L1),rat=delta/J;
+ I zmax=rt(2*Vmax/J-1),lo=I::rat(6,5);
+ needpos(J*(2*Vmax-J)-sq(delta));
+ I z=clip(I::raw(lo.l,zmax.h),I::raw(0,rat.h));
+ // lower endpoint: trial must be below every cone cap. Upper endpoint:
+ // if trial is beyond a particular cone cap, that root is already below it.
+ auto Fbounds=[&](I w){
+   I u=clip(J*(1+sq(w))/2,I::raw(0,Vmax.h));
+   I fmin=farF135(w,I::pt(u.h),I::pt(cot.h));
+   I fmax=farF135(w,I::pt(u.l),I::pt(cot.l));
+   return I::raw(fmin.l,fmax.h);
+ };
+ ll l=z.l,h=z.h;
+ for(int i=0;i<18&&h-l>1;i++){
+   ll m=l+(h-l)/2;if(m>zmax.l){h=m;continue;}
+   I fb=Fbounds(I::pt(m));if(fb.h<rat.l)l=m;else h=m;
+ }
+ ll low=l;l=z.l;h=z.h;
+ for(int i=0;i<18&&h-l>1;i++){
+   ll m=l+(h-l)/2;I trial=I::pt(m);
+   // If the u interval is wholly beyond the cone, no root can be >= trial.
+   if((J*(1+sq(trial))/2).l>Vmax.h){h=m;continue;}
+   I fb=Fbounds(trial);if(fb.l>rat.h)h=m;else l=m;
+ }
+ z=I::raw(low,h);needpos(z-lo);needpos(zmax-z);needpos(rat-z);
+ I u=clip(J*(1+sq(z))/2,I::raw(0,Vmax.h));needpos(Vmax-u);
+ I H=2*sq(u)/(z*(1+sq(u)));
+ // Along the stable cone H(J,z) is increasing in J and z. When the
+ // enclosing rectangle has u<=1, z>1, it is increasing on the whole rectangle.
+ I ul=I::pt(J.l)*(1+sq(I::pt(z.l)))/2,uh=I::pt(J.h)*(1+sq(I::pt(z.h)))/2;
+ if(uh.h<=S){I hl=2*sq(ul)/(I::pt(z.l)*(1+sq(ul))),hh=2*sq(uh)/(I::pt(z.h)*(1+sq(uh)));H=clip(H,I::raw(hl.l,hh.h));}
+ V Y=T.hb*T.b+((T.hb*cb-H)/sb)*perp(T.b),A=rot(r,n(u)),G=rot(r,conj(n(1/z)));
+ needge(dot(perp(T.b),T.F-Y));needpos(cross(-s,G));needpos(-G.y);needge(cross(G,T.pb));
+ return {Y,A,G,u,z};
+}
+// Outward root enclosure for monotone f on [0,1]. f(0)=0,f(1)=1.
+// The left and right searches only move certified sides of a bracket.
+template<class F> I monotone135(I y,F fun){
+ y=clip(y,I::raw(0,S));ll l=0,h=S;
+ for(int i=0;i<16;i++){ll m=l+(h-l)/2;if(fun(I::pt(m)).h<y.l)l=m;else h=m;}ll low=l;l=0;h=S;
+ for(int i=0;i<16;i++){ll m=l+(h-l)/2;if(fun(I::pt(m)).l>y.h)h=m;else l=m;}return I::raw(low,h);
+}
+// Sharp smaller-height envelope, attained at symmetric pair or D=4 limit.
+// Both endpoint maps are increasing in a, so only the upper endpoint is used.
+void minheight135(I H,I J,I a){
+ if(a.h>=S||a.h<=0)return;
+ I aa=I::pt(a.h),hh=I::pt(std::min(H.l,J.l));if(hh.l<=0)return;
+ I ms=2*aa/(3-aa+rt(sq(3-aa)-4*aa));
+ I sym2=4*cube(ms)/sq(1+ms);
+ if(a.h<=I::rat(47,128).l){if(sq(hh).l>sym2.h)throw Reject{"sharp min-height"};return;}
+ I mb=monotone135(aa,[](I m){return (3*m-cube(m))/2;});
+ if(mb.h>=S)return;
+ I m=I::pt(mb.h),x=2*sq(m)/(3-sq(m)+rt((1-sq(m))*(9-sq(m))));
+ I bnd2=4*sq(m)*x/sq(1+x);
+ if(sq(hh).l>std::max(sym2.h,bnd2.h))throw Reject{"sharp min-height"};
+}
+void singleton135(I H,I J,I a,I C,I B){
+ H=pos(H);J=pos(J);a=pos(clip(a,I::raw(0,S)));I P=pos(H*J);
+ needpos(1-P);needpos(1-C);needpos(1-a);
+ minheight135(H,J,a);
+ // Sharp stable product cap: (2a+P)^3>27P.
+ if((cube(2*a+P)-27*P).h<=0)throw Reject{"sharp product"};
+ // Chord cap: P^(1/3)+C^(1/3)<1, where C=|Z-P|^2.
+ if((1-P-C).h<=0||(cube(1-P-C)-27*P*C).h<=0)throw Reject{"chord product"};
+ I lam=monotone135(P,[](I m){return cube(m);});
+ I m0=monotone135(P,[](I m){return 4*cube(m)/sq(1+m);});
+ I a0=f135(m0);
+ needpos(2*a-3*lam+P);needge(a0-a);
+ // New secant: B >= (lambda-P)(a0-a).
+ if(((lam-P)*(a0-a)-B).l>0)throw Reject{"skew secant"};
+ // Further tighten the exact scalar stable root, independent of a quadratic
+ // discriminant. On the stable branch m^3<P, F(m)=m+P/(2m^2)-P/2 decreases.
+ I cap=clip(I::raw(m0.l,lam.h),I::raw(0,a.h));
+ auto F=[&](I m){return m+P*(1-sq(m))/(2*sq(m));};
+ ll l=cap.l,h=cap.h;
+ for(int i=0;i<16&&h-l>1;i++){
+   ll m=l+(h-l)/2;if(!m||m>lam.l){h=m;continue;}
+   if(F(I::pt(m)).l>a.h)l=m;else h=m;
+ }
+ ll low=l;l=cap.l;h=cap.h;
+ for(int i=0;i<16&&h-l>1;i++){
+   ll m=l+(h-l)/2;if(!m){l=m;continue;}
+   if(F(I::pt(m)).h<a.l)h=m;else l=m;
+ }
+ I m=I::raw(low,h);needpos(m);needpos(a-m);needge(m-H);needge(m-J);
+ needpos(P-cube(m));needge(4*cube(m)-P*sq(1+m));
+ needzero(2*cube(m)-(2*a+P)*sq(m)+P);
+ needzero(B-(a-m)*(f135(m)-a));
+}
+void test135(const std::array<I,4>&box){
+ Geo g=geom(box);supports(g);auto [T,B,c,d,r,s,P,Q,R,Z,lP,lZ]=g;
+ I sn=clip(unitpos(cross(r,s)),I::raw(0,I::rat(13,50).h)),cs=unitpos(dot(r,s));
+ cs=clip(cs,rt(1-sq(sn)));sn=clip(sn,rt(1-sq(cs)));
+ Far135 f=far135(T,r,s,P,lP*sn,lP*cs);Peak reflected=peak(B.q,B.p);
+ V sr=rot(d,conj(s)),rr=rot(d,conj(r)),Zr=rot(d,conj(Z));Far135 k=far135(reflected,sr,rr,Zr,lZ*sn,lZ*cs);
+ V X=rot(d,conj(k.Y)),Y=f.Y,D=Y-X,A2=rot(d,conj(k.A)),G2=rot(d,conj(k.G));
+ // Unnormalized L normal -perp(D), no division on these necessary tests.
+ needpos(-dot(c,D));needpos(dot(T.b,D));needpos(-dot(A2,D));needpos(dot(f.A,D));
+ std::array<V,11> verts={P,Q,R,Z,T.N,T.F,rot(c,B.N),rot(c,B.F),V{0,0},X,Y};
+ for(V v:verts){needge(cross(D,v-X));needge(dot(f.A,Y-v));needge(dot(f.G,P-v));needge(dot(A2,X-v));needge(dot(G2,Z-v));}
+ needpos(-D.x);I w=clip(-D.x,I::raw(0,LIM))/pos(D.y);
+ // Intersect with known angular wedge, then normalize through a single ratio.
+ if(c.x.l>0)w=clip(w,I::raw((c.y/c.x).l,LIM));
+ if(T.b.x.l>0)w=clip(w,I::raw(0,(T.b.y/T.b.x).h));
+ if(A2.x.l>0)w=clip(w,I::raw((A2.y/A2.x).l,LIM));
+ if(f.A.x.l>0)w=clip(w,I::raw(0,(f.A.y/f.A.x).h));
+ w=clip(w,I::raw(0,LIM));I nrm=rt(1+sq(w));V L={1/nrm,w/nrm};
+ I HP=clip(dot(L,X-P),dot(L,Y-P)),HZ=clip(dot(L,X-Z),dot(L,Y-Z));
+ I gap=pos(dot(perp(L),Z-P)),Bdiff=clip(sq(dot(L,Z-P)),sq(HP-HZ));
+ I C=clip(sq(lP)+sq(lZ)+2*lP*lZ*cs,sq(Z.x-P.x)+sq(Z.y-P.y));
+ gap=clip(gap,rt(C-Bdiff));I a=1-gap;
+ singleton135(HP,HZ,a,C,Bdiff);
+}
+struct Box135{std::array<I,4>x;int depth;};
+int main(int argc,char**argv){
+ int shards=argc>1?std::atoi(argv[1]):16,shard=argc>2?std::atoi(argv[2]):0;ll maxvisit=argc>3?std::atoll(argv[3]):0;assert(shards>0&&shard>=0&&shard<shards);
+ ll max=I::rat(3,5).h;I all=I::raw(0,max),a=I::raw(ll(W(max)*shard/shards),ll(W(max)*(shard+1)/shards));std::vector<Box135>stack={{{a,all,all,all},0}};std::map<std::string,ll>count;ll visited=0;int maxdepth=0;
+ while(!stack.empty()){
+  Box135 b=stack.back();stack.pop_back();visited++;maxdepth=std::max(maxdepth,b.depth);
+  try{test135(b.x);}catch(Reject e){count[e.reason]++;continue;}catch(Split){}
+  if(b.depth>=100){std::cerr<<"UNRESOLVED depth "<<b.depth;for(auto x:b.x)std::cerr<<" ["<<x.l<<","<<x.h<<"]";std::cerr<<"\n";return 2;}
+  int k=0;for(int i=1;i<4;i++)if(b.x[i].width()>b.x[k].width())k=i;I v=b.x[k];ll m=(v.l+v.h)/2;if(m<=v.l||m>=v.h)return 3;Box135 l=b,h=b;l.depth++;h.depth++;l.x[k]=I::raw(v.l,m);h.x[k]=I::raw(m,v.h);stack.push_back(l);stack.push_back(h);count["split"]++;
+  if(maxvisit&&visited>=maxvisit){std::cerr<<"INCOMPLETE visited "<<visited<<" stack "<<stack.size()<<" maxdepth "<<maxdepth<<"\n";return 4;}
+ }
+ std::cout<<"CERTIFIED all-singletons shard "<<shard<<"/"<<shards<<" visited "<<visited<<" depth "<<maxdepth<<"\n";for(auto [k,v]:count)std::cout<<k<<" "<<v<<"\n";
+}

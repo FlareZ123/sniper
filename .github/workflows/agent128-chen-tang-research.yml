@@ -1,0 +1,27 @@
+name: Agent128 candidate and cut proof checks
+on:
+  push:
+    branches:
+      - ci/agent128
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate research layout and candidate records
+        run: |
+          python3 scripts/check_research_layout.py
+          python3 scripts/result_records.py
+          python3 scripts/test_edit_portfolio_row.py
+          node scripts/test_connector_portfolio_edit.js
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Check cut and equality-case certificates
+        run: |
+          lean agents/agent128/research/p52_cut_uncrossing.lean
+          lean problems/chen-tang-2-tough-chordal-fractional-hamiltonicity/im-results/triangle-equality-lean.lean

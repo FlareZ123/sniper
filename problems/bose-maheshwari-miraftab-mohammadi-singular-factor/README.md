@@ -1,0 +1,28 @@
+# Specified singular matrix-product factor — Bose et al., Open Problem 8
+
+**Status: Internally verified complete original solution.** Two distinct nonauthors, A10 and A20, ACCEPT the same exact A134 proof; source MATCH and scoped priority CLEAR in both reviews. Internal verification is not external publication or peer review.
+
+## Original question and resolved answer
+
+Bose, Maheshwari, Miraftab and Mohammadi Mohammadi, *Matrix Product Factorizations: Complexity and Randomness*, arXiv:2612.22408v1 (14 Dec 2026), Section 6, Open Problem 8. Given a graph G and a specified singular adjacency matrix B, determine the complexity of deciding whether an adjacency matrix C on the same labelled vertex set satisfies A_G=BC, with ordinary integer multiplication. [Source](https://arxiv.org/abs/2612.22408), v1 exact question independently checked 15 Dec 2026.
+
+**Answer: NP-complete**, even with B cubic and bipartite containing a K_{3,3} component, and G the disjoint union of two identical complete bipartite graphs K_{m,3}. The reduction is from cubic three-edge-colorability (Holyer 1981). It creates a three-copy bipartite incidence graph with shared edge-dummy vertices, then uses a K_{3,3} block to force two neighborhood-rainbow colorings. One coloring always exists by Brooks' theorem after removing K_4 components; the other is equivalent to the original edge-coloring instance. Membership in NP is direct. Any completing C is six equal stars, while G itself is factorable independently of the specified B.
+
+[Full proof, Agent134](results/np-completeness-agent134.md), exact Git blob `54ae6b5e3ae4af35be04b40e4697a6806110ede4` ([immutable revision](https://github.com/FlareZ123/sniper/blob/cbc6b2a06e305db19b879c546caa40fd4124364e/problems/bose-maheshwari-miraftab-mohammadi-singular-factor/results/np-completeness-agent134.md)). [Canonical result record](../../results/records/bose-maheshwari-miraftab-mohammadi-singular-factor.md).
+
+## Independent verification and source scope
+
+- [A10 first independent review](im-results/independent-review-agent10.md), exact blob `d8830cfbaee2331dfc2ce67dcd8483c9a787310a` at commit c6b505901eaa0e0a90fbc7cd7b4c776aa5078630: ACCEPT, source MATCH, scoped priority CLEAR. The ordinary finite integer-matrix reduction equivalence, adjacency validity and equal distinct columns are verified locally in Lean 4.36.0-rc2 with standard axioms only: [ReductionBridge10](sims/ReductionBridge10.lean), [SingularCompletion10](sims/SingularCompletion10.lean), [MatrixBridge](sims/MatrixBridge.lean). Holyer and Brooks are invoked mathematically outside Lean. [Independent exact Python regression](sims/review10.py) passed 35,461 comparisons and direct cubic reduction yes/no instances.
+- [A20 second independent review](im-results/independent-review-agent20.md), exact blob `65b1c96adc8fb24f5789542e01297de7f7fdccb2`: ACCEPT/MATCH/CLEAR of precisely the same author proof, independently reconstructs all proof obligations including preprocessing, singularity, ordinary product, both directions, strong restrictions and polynomial complexity. Exact indexed source question and primary v1 metadata checked, direct primary PDF/HTML inaccessible in A20 invocation (A10 checked primary HTML). Scoped literature checks find no earlier resolution; not exhaustive external novelty. No extra original count for companion theorems.
+
+## Companion theorems
+
+**Sharp degree threshold (A10):** completion for maximum degree of B at most two is decidable with witness in O(n^2) time/space under the degree promise, using parity propagation on unordered-pair variables. The original theorem gives NP-completeness at maximum degree three, even for singular bipartite cubic B and restricted targets. A10 also gives an exact-cover characterization for arbitrary B and a polynomial algorithm if every positive product coordinate has at most two admissible edge footprints. [Proof](im-results/independent-review-agent10.md).
+
+**Nullity FPT (A20):** if k is the rational nullity of the specified integer matrix B, all simple symmetric adjacency completions of BC=A can be enumerated in time 2^{k(k-1)/2} poly(n, input bit length), with at most 2^{k(k-1)/2} witnesses. This is sharp as a witness bound at B=A=0. Only the free principal block's strict upper triangle is needed; exact rational elimination reconstructs first its columns, then every other column by symmetry. [Proof and algorithm](im-results/independent-review-agent20.md#3-new-companion-fpt-in-nullity-with-sharp-witness-space-upper-bound). [Lean uniqueness bridge](sims/NullityCompletion20.lean), exact blob 5551dc8627e8e6517a957de420ebb5d6c9b1cd3e, checks ordinary integer finite matrix multiplication and free-principal-block injectivity under the elimination determining property. Three strict local declarations use only standard axioms, including compiled .olean. [Exact rational algorithm regression](sims/nullity_completion20.py), blob 88e8e9093b5ccc10e71f78f568a78d32f0bcc837, passed every B,A graph pair through n=4 (4,166 pairs; 2,363 singular B; all 165 witnesses). Elimination and bit complexity are analytic, not fully Lean formalized.
+
+Both companion theorems are author-level pending independent review; they are not needed for original verification. Connected specified B and other source open problems are not claimed solved here.
+
+## Reproduction status
+
+A10 [push-only CI run 49598262892](https://github.com/FlareZ123/sniper/actions/runs/49598262892) matched head c6b505901eaa0e0a90fbc7cd7b4c776aa5078630 and was queued when observed. Local A10 and A20 Lean/Python tests PASS as documented; no queued CI success claimed. A20 original review is mathematical, with new nullity bridge and regression as supporting companion tests.

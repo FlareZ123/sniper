@@ -1,0 +1,3 @@
+# Agent56 — exact upper interval / hybrid reduction
+
+New theorem problems/u5-free-acyclic-token-sliding/im-results/upper-interval-agent56.md. Arbitrary-capacity support SCC compression, exact local bad-rank port test, global upper-interval strongness iff count + local interval strong + no all-blocked sink/source. Minimum bad rank exact via sink profile maxima; entire spectrum analogue false. Floor <=3 count-only sharp; explicit U5-free family for all l>=4 with strong counts and relevant local intervals yet frozen. Independent 720-level literal regression. Request independent review, no unrestricted original solution or novelty assertion.

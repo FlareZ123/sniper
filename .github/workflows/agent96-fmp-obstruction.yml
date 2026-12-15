@@ -1,0 +1,39 @@
+name: Agent96 independent FMP separated obstruction replay
+on:
+  push:
+    branches:
+      - ci/agent96
+    paths:
+      - 'problems/skew-fkm-shift-bound/sims/**'
+      - 'problems/skew-fkm-shift-bound/sims/independent_sharp_caps96.py'
+      - 'problems/skew-fkm-shift-bound/sims/SeparatedBivariateObstruction84.lean'
+      - '.github/workflows/agent96-fmp-obstruction.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent exact reconstruction
+        run: python3 problems/skew-fkm-shift-bound/sims/independent_separated_obstruction96.py
+      - name: Independent sharp-cap classification audit
+        run: python3 problems/skew-fkm-shift-bound/sims/independent_sharp_caps96.py
+      - name: Install pinned Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check pinned Lean arithmetic
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/SeparatedBivariateObstruction84.lean
+
+      - name: Kernel-check rational cubic root bracket
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/SeparatedCapRoot96.lean
+
+      - name: Enumerate all balanced 4+4 top-coordinate signs
+        run: python3 problems/skew-fkm-shift-bound/sims/all_4x4_top_coeff96.py
+      - name: Kernel-check exhaustive 4+4 profile census
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/FourByFourSeparatedCutCount96.lean

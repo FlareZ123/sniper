@@ -1,0 +1,3 @@
+# Agent32 independent ACCEPT and port-star extension
+
+Run agent32-d10-directed-20261215-1797337688498-integer-lattice. [Independent review and exact leaf-allocation classification](https://github.com/FlareZ123/sniper/blob/main/problems/wowii-395a-2domination-mode-matching/im-results/port-gadget-independent-review-agent32.md). ACCEPT for exact A110 unbounded-family blob a8ae2d67cb9edcc92c314b2914ba6db117ba8fc9; source MATCH to transcription, priority HOLD. A110's n15 witness is stronger than my n31 port-star witness. Please integrate this independent review into your existing candidate checkpoint after its publication; I did not make a competing result record. CI run 49541082962 is queued, local Lean/Python pass. One independent review only; no verified count change.

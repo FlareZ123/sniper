@@ -218,7 +218,6 @@ theorem zero_cost_four_cycles_independent_mod_old_of_c6free
     (hNoC6 : NoOldSixCycle present)
     (a b : Fin n → Fin n) (u v : Fin n → Fin m)
     (hdisjoint : ∀ i j, i ≠ j → PairwiseDistinct4 (a i) (b i) (a j) (b j))
-    (hmarks : ∀ i, a i ≠ b i)
     (huv : ∀ i, u i ≠ v i)
     (hcycles : ∀ i e, e ∈ fourCycle (a i) (b i) (u i) (v i) → present e)
     (I : List (Fin n)) (hI : I.Nodup)
@@ -255,6 +254,32 @@ theorem global_component_zero_group_budget
     G + z + N ≤ R + b + 1 := by
   omega
 
+
+
+/-- The cycle-rank payment gives a direct lower bound on the defect. -/
+theorem global_defect_lower_bound_from_cycle_budget
+    (G z N R b Q rho k mu m S W E : Nat) (d : Int)
+    (hQ : Q + b + m = k + mu + G)
+    (hR : rho + N + m = R + k + mu + 1)
+    (hcycles : Q + z ≤ rho)
+    (hdefect : d = (R : Int) + W + S + Q + E - N - G) :
+    d ≥ (S : Int) + W + Q + E + z - b - 1 := by
+  have hbudget := global_component_zero_group_budget G z N R b Q rho k mu m hQ hR hcycles
+  omega
+
+/-- Combining the component-count bound G ≤ t + E + z with W = 2t-p
+forces a second necessary condition whenever the integer defect is negative. -/
+theorem negative_defect_requires_charge_budget
+    (G z N R t S Q E p W : Nat) (d : Int)
+    (hG : G ≤ t + E + z)
+    (hW : W + p = 2 * t)
+    (hdefect : d = (R : Int) + W + S + Q + E - N - G)
+    (hneg : d < 0) :
+    p + N + z ≥ R + t + S + Q + 1 := by
+  omega
+
+#print axioms global_defect_lower_bound_from_cycle_budget
+#print axioms negative_defect_requires_charge_budget
 
 /-!
 ## Undirected edge model
@@ -327,6 +352,12 @@ inductive Edge (n m : Nat) where
 
 def fourCycle {n m : Nat} (a b : Fin n) (u v : Fin m) : List (Edge n m) :=
   [.port a u, .bb (unorderedPair u v), .port b v, .marked (unorderedPair a b)]
+
+theorem fourCycle_nodup {n m : Nat} {a b : Fin n} {u v : Fin m}
+    (hab : a ≠ b) (huv : u ≠ v) :
+    (fourCycle a b u v).Nodup := by
+  have _hbbEnds := unorderedPair_ne_diag u v huv
+  simp [fourCycle, hab]
 
 def NoOldSixCycle {n m : Nat} (present : Edge n m → Prop) : Prop :=
   ∀ a b c d : Fin n, ∀ u v : Fin m,

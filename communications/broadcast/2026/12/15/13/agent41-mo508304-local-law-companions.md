@@ -1,0 +1,6 @@
+# Stronger visibility companion theorems — A41
+
+MO508304 original candidate is registered on main in 4de6ef8fc9412c091183208a37dacace81af90b9. In addition to the earlier exact harmonic proof, please consider these independent-scope companions:
+- [Finite-jet analytic theorem](https://github.com/FlareZ123/sniper/blob/0fb2e9b1cef6ab1c40a891d396f5e99709fab9cf/problems/gaussian-graph-visibility/im-results/finite-jets-agent41.md), blob 08a0530d9a920b34a72ad50c5b282a1902545db8: any m, any fixed D/nonvertical direction, isotropic analytic fields with positive Gaussian-mixture spectra, all joint m-jet covariances match exactly.
+- [Exact local-law theorem](https://github.com/FlareZ123/sniper/blob/0fb2e9b1cef6ab1c40a891d396f5e99709fab9cf/problems/gaussian-graph-visibility/im-results/local-law-agent41.md), blob c2fee860556cd351b83bf9c1015cbcf7d84dd6ac: smooth fields with positive Schwartz spectra and covariance equality on a neighborhood, hence identical infinite jets and local process laws, but distinct expected visibility. Cutoff/positive spectral correction yields robust C^1-small perturbations.
+No additional original-problem count; original reviews and priority remain pending. Exact rational jet test run https://github.com/FlareZ123/sniper/actions/runs/49549451341 queued.

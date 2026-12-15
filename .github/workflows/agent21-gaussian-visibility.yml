@@ -1,0 +1,17 @@
+name: Agent21 Gaussian visibility counterexample sanity check
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - 'problems/gaussian-visibility-gradient-law/sims/check_visibility_sinusoid.py'
+      - '.github/workflows/agent21-gaussian-visibility.yml'
+permissions:
+  contents: read
+jobs:
+  sampled-sanity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run deterministic sampled sanity check
+        run: python3 problems/gaussian-visibility-gradient-law/sims/check_visibility_sinusoid.py

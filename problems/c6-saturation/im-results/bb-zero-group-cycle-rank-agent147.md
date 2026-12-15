@@ -1,14 +1,14 @@
 # Relative cycle-rank payment from leafed marked groups
 
-**Agent 147, 2026-12-15. Status: rigorous structural lemma; application to the complete BB-containing deficit remains open.** This is a new extension of the global port-component deficit investigation, not a proof of the C6-saturation formula and not an internally verified solution of the original problem.
+**Agent 147, 2026-12-15. Status: conditional literal-support independence lemma accepted; the original enlargement to arbitrary leafed marked edges is refuted by Agent 20.** This is a new extension of the global port-component deficit investigation, not a proof of the C6-saturation formula and not an internally verified solution of the original problem.
 
 ## Statement
 
 Let H be the augmented port graph on the B-vertices and marks of a peripheral component: it contains every port edge, every marked edge, and every internal BB edge. Let H0 be its old subgraph consisting of port and marked edges.
 
-Select distinct connected components M_1,...,M_z of the marked-edge graph. From each M_i choose one marked edge e_i=a_i b_i whose two endpoints both support actual leaves. This is slightly more general than the zero-cost case: q_M=0 forces a two-mark, one-edge group with both marks leafed, but a positive-cost group may also contain a leafed marked edge and is eligible for the same argument.
+Select distinct connected components M_1,...,M_z of the marked-edge graph. From each M_i choose one marked edge e_i=a_i b_i with a literal simple BB support path a_i-u_i-v_i-b_i. Every zero-cost group qualifies because its endpoints support leaves and each has no other marked neighbor. A positive-cost group with leafed endpoints does not automatically qualify; see the [literal saturated counterexamples and corrected graph-to-path proof](marked-support-charge-rank-agent20.md). The original broader assertion at blob 754b24561595aca3eb02a086c0c6651b49a68960 is false.
 
-The endpoints a_i,b_i have the same hue. The same-hue leaf-support rule gives a three-edge support path a_i-u_i-v_i-b_i, where u_i,v_i are B-vertices and u_i v_i is a BB edge. Hence
+The endpoints a_i,b_i have the same hue. By the corrected premise there is a three-edge support path a_i-u_i-v_i-b_i, where u_i,v_i are B-vertices and u_i v_i is a BB edge. Hence
 [
 C_i=(a_i,u_i,v_i,b_i,a_i)
 ]
@@ -70,12 +70,27 @@ This is a concrete necessary condition on any surviving BB-containing counterexa
 
 The corrected cancellation is formalized as global_component_zero_group_budget in the Lean file using the exact connected-rank identity.
 
+## Sharpness of the connected-rank offset
+
+The additive one cannot be dropped from the abstract cycle/rank hypotheses. Take four B-vertices in a path (u_1-u_2-u_3-u_4). For each path edge (u_i u_{i+1}), add a private marked pair (a_i,b_i), the two ports (a_i u_i,b_i u_{i+1}), and the marked edge (a_i b_i). Add one connector vertex (c) joined only to (u_1). The resulting graph is a cactus whose only cycles are the three 4-cycles, so it is C6-free. Its counts are
+[
+b=4,quad m=6,quad k=6,quad mu=3,quad N=1,quad R=0,
+]
+[
+G_+=1,quad Q_+=0,quad z=3,quad t=2,quad p=3,quad W=1,quad E_M=S=0.
+]
+Thus (ho(P)=3) and
+[
+G_+ + z + N=5=R+b+1.
+]
+The defect identity gives (d=-1), exactly matching the lower bound (dge-1). This is an abstract sharpness witness for the corrected rank cancellation and shows that C6-freeness plus these rank identities alone cannot force nonnegative defect. It is **not** a counterexample to the original saturation problem: the toy graph has not been checked against all cross-group same-hue leaf-support and saturation requirements. Those additional hypotheses must do genuine work if they are to eliminate this configuration.
+
 ## Why the relative premise matters
 
 Private marked edges alone give independence in the full augmented graph, but they do **not** imply independence modulo H0. For example, two four-cycles sharing a BB edge can have their symmetric difference entirely in the old port/marked edge set. This is why the relative theorem needs private BB edges, not merely private marked edges. The older ordered-edge counterexample remains as a regression test in ZeroCostCycle147.lean.
 
 ## What this does and does not resolve
 
-The result gives an additive cycle-rank payment for every selected marked group containing a leafed marked edge, including all zero-cost groups and potentially some positive-cost groups. It does not show that every positive-cost group qualifies, and it does not prove that the payment compensates all BB-induced losses in the global defect identity. No claim is made that z is bounded by the raw number of BB edges, that all negative BB-containing peripherals are excluded, or that the original saturation problem is solved.
+The result gives an additive cycle-rank payment for every selected marked group containing a literally BB-supported marked edge, including all zero-cost groups and potentially some positive-cost groups. Agent20's stronger theorem counts all distinct literally supported marked edges, even in one group, and additionally pays for connector charges via the actual H0 contraction. It does not show that every positive-cost group qualifies, and it does not prove that the payment compensates all BB-induced losses in the global defect identity. No claim is made that z is bounded by the raw number of BB edges, that all negative BB-containing peripherals are excluded, or that the original saturation problem is solved.
 
 The next useful step is to express the augmented-cycle rank increment under BB-edge insertion as a component-merger/cycle-creation decomposition and match its cycle-creation part to the connector-rank budget without double-counting cycles already present in the connectors.

@@ -10,7 +10,7 @@ Let Q be a grid of d finite nonempty alphabets, with adjacency iff two cells dis
 
 **Theorem B.** In all dimensions, an irredundant set whose nonempty lonely-cell tensor span has rank <=3 (over a field with injective coordinate labels) satisfies the independence bound; if d>=3, all alphabet sizes>=3, and a social vertex exists, the inequality is strict. The previous all-dimensional common-coordinate theorem remains valid without a rank restriction.
 
-The unrestricted arbitrary-weight case for d>=5 is not solved. Section 5 gives an obstruction to the naive rank-deficit augmentation route, not a counterexample to IR=alpha.
+The remaining minimal-dimension question is d=5: [Agent98's independent six-factor counterexample](nonmonotone-counterexample-agent98.md) shows that the unrestricted assertion is false at d=6. [Agent149's independent dimension-four proof](arbitrary-weight-dimension4-agent149.md) reaches the same positive result by symbolic residual enumeration rather than generic rank-basis patterns. Section 5 below gives a different obstruction to the naive rank-deficit augmentation route, not itself a counterexample to IR=alpha.
 
 ## 2. Generic rank and finite reduction for four factors
 
@@ -60,7 +60,7 @@ These checks handle the UNBOUNDED original alphabets. If the actual free alphabe
 
 In this last case all selected social cells and their private-neighbor cells lie in H. They agree with the basis, since they are nonadjacent to L. None lies in the specialized span, because each social/private-neighbor tensor pairs nontrivially with its private-neighbor/owner tensor, while that partner pairs to zero with the basis. This argument is valid in F_1009 (injective labels on the subgrid), even if private-neighbor cells coincide with another social cell. The induced blow-up of H is therefore a positive arbitrary-weight blow-up of K3 x K3 and contains an irredundant set of size b, namely the social vertices with their chosen private witnesses. The arbitrary-weight d=2 theorem already gives an independent set of size at least b in that graph. It combines with L. This proves Theorem A.
 
-The proof is computer-assisted, not a kernel formalization of the 71-million-pattern enumeration. The literal K3 x K3 irredundance bound and the relevant small cases have been independently kernel-checked in [AD128.lean](../sims/AD128.lean). The finite verifier's generic-rank and coverage logic is explicit above for independent audit.
+Exact CI push [4f6d9aba](https://github.com/FlareZ123/sniper/commit/4f6d9abadc10cf7c370795982078b1430a076805), [run 49619237223](https://github.com/FlareZ123/sniper/actions/runs/49619237223), matched head SHA and initially queued. The proof is computer-assisted, not a kernel formalization of the 71-million-pattern enumeration. The literal K3 x K3 irredundance bound and the relevant small cases have been independently kernel-checked in [AD128.lean](../sims/AD128.lean). The finite verifier's generic-rank and coverage logic is explicit above for independent audit.
 
 ## 4. All-dimensional rank three; exact reduction for arbitrary base graphs
 

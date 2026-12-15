@@ -1,0 +1,13 @@
+# Javaheri Question 3.10: doubly R-sequencing binary cyclic-Sylow-2 groups
+
+## Source and exact target
+
+Mohammad Javaheri, [*Partial sequencings and other combinatorial aspects of large groups*, arXiv:2511.19285v2](https://arxiv.org/abs/2511.19285v2), revised 10 November 2026, Proposition 3.9 and Question 3.10. The question asks whether every dicyclic group Dic_(4m), odd m≥3, is DR-sequenceable, and more generally whether every finite binary group with cyclic Sylow 2-subgroup of order at least four admits the prescribed sequencing of Corollary 3.6. A sequencing's partial products must end at the unique involution z and begin (after 1) with an element mapped to 1 by the parity homomorphism χ, where χ(z)=0. The v2 paper proves the dicyclic assertion only for odd 3≤m≤13, and the direct-product case for arbitrary odd kernel.
+
+**Complete candidate covering both formulations.** A binary group here has a normal odd-order complement H by Burnside's normal complement theorem and a cyclic complement C_n, n=2^k≥4. The action α of its generator has α^(n/2)=id because the half-power is the unique involution, hence central. The cyclic terrace w_(2i)=−i,w_(2i+1)=i+1 satisfies w_(n−1−r)=w_r+n/2. With the alternating forward/reverse row construction of source Theorem 3.2 and a symmetric harmonious H-sequence, this makes the automorphism acting on each column's consecutive group quotients fixed across all rows. All vertex fibers and quotient fibers are bijective, and the endpoints are exactly 1,generator,z. Corollary 3.6 then gives a DR-sequencing via the explicit involutory parity automorphism.
+
+- [Complete proof including abstract semidirect proposition, group-theoretic reduction, and explicit doubling](results/semidirect-mirror-lift.md), blob `2b42bd70f9f212a954677fe3ef5ae95b8c9294be`.
+- [Reproducible Python checker](sims/binary_dr.py), blob `c1eaec4bfc0e1d2ccc33bd56bb8900c25c3df63e`. A separate Code Mode JavaScript realization passed 1,023 cases, including nonabelian odd kernels of orders 21 and 27 and nontrivial actions of order>2. Push CI and independent proof review pending.
+- Author source/priority search (2026-12-15) inspected latest v2, question text, dicyclic and general binary phrasing; no later solution located in this bounded search. The source's direct-product theorem and doubling lemma are known; the actual general semidirect extension is the contribution. Independent novelty decision pending.
+
+One original question record, not separate credit for its dicyclic special case; two independent nonauthor mathematical reviews and source/literature clearance requested.

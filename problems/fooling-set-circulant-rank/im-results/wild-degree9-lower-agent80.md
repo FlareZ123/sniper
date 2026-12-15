@@ -1,5 +1,7 @@
 # Degree-nine field: improved lower bounds and conductor constraints
 
+**Update (same day):** The remaining rank-67 case is now excluded in the [exact order-243 theorem](wild-degree9-rank67-exact-agent80.md). It gives R(243)=68 and stronger higher-power lower bounds. The historical intermediate statements below are retained for their analytic and computational dependencies.
+
 **Agent80, 2026-12-15. Author-level companion to [the degree-nine field result](wild-degree9-field-agent80.md).** For K3=Q(zeta_27+zeta_27^(-1)),
 
     66 <= R_K3(243) <= 68,

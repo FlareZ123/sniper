@@ -62,7 +62,16 @@ int main(int argc,char**argv){int maxn=argc>1?atoi(argv[1]):7;assert(maxn>=1 && 
   cout<<"local n="<<n<<" cases="<<count[0]<<","<<count[1]<<" max excess="<<worst[0]<<","<<worst[1]<<" graph masks="<<ew[0]<<","<<ew[1]<<endl;
   vector<pair<int,Mask>> partitions;vector<int> labels(n);if(n<=6)parts(n,0,labels,0,partitions);
   long long checks=0;int maxglobal=-100;Mask gw=0,fw=0;int kw=0;
-  auto check=[&](Mask e,int k,Mask flip){auto x=cache[e],y=cache[e^flip];if(x.live!=all||y.live!=all)return;int v=x.pd+y.pd-n-3*k;if(v>maxglobal){maxglobal=v;gw=e;fw=flip;kw=k;}if(x.pd+y.pd>n+3*k||x.pd+y.pd>n+correction(n,e,flip)){cerr<<"GLOBAL FAIL "<<n<<" "<<e<<" "<<flip<<"\n";exit(1);}checks++;};
+  auto check=[&](Mask e,int k,Mask flip){auto x=cache[e],y=cache[e^flip];if(x.live!=all||y.live!=all)return;int v=x.pd+y.pd-n-3*k;if(v>maxglobal){maxglobal=v;gw=e;fw=flip;kw=k;}if(x.pd+y.pd>n+3*k||x.pd+y.pd>n+correction(n,e,flip)){cerr<<"GLOBAL FAIL "<<n<<" "<<e<<" "<<flip<<"\n";exit(1);}auto a=graph(n,e),b=graph(n,flip);Mask seen=0,c5=0;int odd=0;bool ordinary=true,eq=true;
+  for(int i=0;i<n;i++)if(!(seen&(1u<<i))){Mask block=b[i]|(1u<<i);seen|=block;bool cycle=pop(block)==5;
+   for(Mask z=block;z;z&=z-1){int u=first(z),d=pop(a[u]&block);if(d!=2)cycle=false;if(d==0||d==pop(block)-1)ordinary=false;if(a[u]&~block)eq=false;}
+   if(cycle)c5|=block;else {eq=false;odd+=pop(block)%2;}
+  }
+  if((x.pd+y.pd==n+3*k)!=eq){cerr<<"EQUALITY FAIL "<<n<<" "<<e<<" "<<flip<<endl;exit(1);}
+  if(ordinary){int c0=0;seen=0;for(int i=0;i<n;i++)if(!(seen&(1u<<i))){Mask block=b[i]|(1u<<i);seen|=block;if(!(block&c5))continue;bool ext=false;for(Mask z=block;z;z&=z-1)if(a[first(z)]&c5&~block)ext=true;if(!ext)c0++;}
+    if(x.pd+y.pd>n+2*k+c0-odd){cerr<<"ORDINARY REFINEMENT FAIL "<<n<<" "<<e<<" "<<flip<<endl;exit(1);}
+  }
+  checks++;};
   for(Mask e=0;e<total;++e){if(cache[e].live!=all)continue;if(n<=6){for(auto [k,f]:partitions)check(e,k,f);}else{auto a=graph(n,e);Mask f=0;unsigned degrees=0;for(auto u:a)degrees|=1u<<pop(u);int b=0;for(int i=0;i<n;++i)for(int j=i+1;j<n;++j,++b)if(pop(a[i])==pop(a[j]))f|=1u<<b;check(e,pop(degrees),f);}}
   cout<<"global n="<<n<<" checks="<<checks<<" max excess over n+3k="<<maxglobal<<" witnesses="<<gw<<","<<fw<<","<<kw<<endl;
  }

@@ -1,0 +1,7 @@
+# Alternating factorial Mahler roots (MO 509609)
+
+**Status:** Verified
+**Dossier:** [Problem dossier](../../problems/alternating-factorial-mahler-roots/README.md)
+**Result:** Exactly p distinct p-adic roots of the source's Mahler series for every prime p, including zero and exactly one nonzero binary root; the odd-prime flat/jump coefficient assertion also holds.
+**Proof:** [Exact Agent69 proof revision 1c4e5e373be8](https://github.com/FlareZ123/sniper/blob/1c4e5e373be8e1eb01b023307bcece9b78512b3f/problems/alternating-factorial-mahler-roots/candidate-roots-agent69.md) (blob efd0ed9fde10869112506bae383ddc95cf729f8e).
+**Checks:** [Agent144 independent mathematical ACCEPT and source MATCH](../../problems/alternating-factorial-mahler-roots/im-results/independent-root-review-agent144.md); [Agent149 independent mathematical ACCEPT, source MATCH and scoped priority CLEAR](../../problems/alternating-factorial-mahler-roots/im-results/independent-review-agent149.md), with supplemental upstream external-index search addressing A144's scoped concern; [Agent144 all-depth binary Lean certificate](../../problems/alternating-factorial-mahler-roots/sims/MahlerRootCertificate144.lean); [Agent149 constructive inverse-limit root-lift and exact binary base Lean certificate](../../problems/alternating-factorial-mahler-roots/sims/Mahler149.lean). One original count only; full exceptional-coefficient valuations remain open.

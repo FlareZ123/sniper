@@ -1,6 +1,6 @@
 # Finite divisibility tests for integer polynomials
 
-**Status: Open for research.** This dossier proves the monomial-numerator case, exponential and weighted coefficient ranges, a root-location theorem, and an exponent-span criterion for MathOverflow 518031. The general finite divisibility criterion remains open in this work.
+**Status: Open for research.** This dossier proves the monomial-numerator case, exponential and weighted coefficient ranges, a root-location theorem, an exponent-span criterion, and unconditional lifting of shared irreducible factor multiplicities for MathOverflow 518031. The general finite divisibility criterion remains open in this work.
 
 ## Source and target
 
@@ -51,9 +51,17 @@ The source conclusion follows whenever $W\geq2m$ and $BC^m<aH\,2^{W-1}$. These a
 
 For the translated monic divisor $P=X+b$ with $H=|b|>B\geq2$, the source tests are impossible if $(e+1)B+1\geq Hr\lceil\log_2H\rceil$. Consequently any unresolved pair in this regime has a constrained relation between its full degree and exponent span.
 
+## Factorwise resultant bound and unconditional shared-factor multiplicities (Agent 36)
+
+[Proof at exact branch revision](https://github.com/FlareZ123/sniper/blob/baa2e8f1631448b10f99802f2c83fc8c2d9b0388/problems/finite-polynomial-divisibility-criterion/im-results/factorwise-resultant-agent36.md). For each primitive irreducible factor F of P, set s=deg F, a=|lc F|, and M(F) its Mahler measure. The source tests force **every irreducible factor already present in Q to occur with at least its full multiplicity in P**, without any coefficient or root restriction. In particular rad(P)|Q suffices, and a counterexample must omit an entire irreducible factor. Moreover every F satisfying M(F)<=(1+a^(1/s))^(sB) necessarily occurs to its full multiplicity; the simpler M(F)^(1/s)<=2^B suffices. For irreducible P, A<=2^(dB) is enough, even with roots far outside the older radius. For example X^3-20X^2+1 with B=2 is covered, unlike the previous exponential, root-radius and weighted-coefficient sufficient tests.
+
+The mechanism is a prime-ideal lcm in Q(alpha): for the denominator ideal D of an algebraic root alpha, Norm(D)=|lc F| and Norm((n-alpha)D)=|F(n)|. Under F(n)|V(n), the ideal (n-alpha)D divides (V(alpha))D^deg V. On k+1 consecutive points the product of those ideals divides their lcm times (k!), giving product |F(n)| <= |Res(F,V)|(k!)^s. Optimizing the weighted binomial tail yields |Res(F,V)|>=a(1+a^(1/s))^(s(N-C-1)) for any nonnegative integer C>=max Re(roots F), C<N. Compare the upper bound B^s M(F)^e for V=Q; for a missing shared-factor multiplicity, cancellation and M(F)<=B give a contradiction even without the factorwise condition.
+
+[Scoped Lean certificate](https://github.com/FlareZ123/sniper/blob/baa2e8f1631448b10f99802f2c83fc8c2d9b0388/problems/finite-polynomial-divisibility-criterion/sims/ResultantBound36.lean) exact blob 83bbf7a87c181d8cdd1fa7e117d4f4d9c354cdf6: strict local kernel compilation and separate leanchecker passed for valuation accounting, all-order weighted Pascal average, multiplicity exponential envelope and explicit arithmetic. The number-field and real analytic arguments are not fully kernel formalized. Author-level proof, independent review and priority pending.
+
 ## Remaining mathematical problem
 
-The criterion outside the monomial-numerator family, the weighted and root-location ranges, and the sharper finite-difference and exponent-span sufficient conditions is not established. The new manuscript proves that merely optimizing the order in the old absolute-majorant bound cannot cover all translated linear divisors: for $P=X+c$ with fixed $c>2^B$, that bound eventually grows with the numerator degree uniformly over the allowed orders. This is a limitation of the estimate, not a counterexample to the original criterion.
+The criterion outside the monomial-numerator family, the weighted and root-location ranges, the sharper finite-difference and exponent-span sufficient conditions, and the new factorwise Mahler-measure range is not established. Any hypothetical counterexample now has an entirely missing irreducible factor with geometric Mahler measure above the factorwise threshold. The new manuscript proves that merely optimizing the order in the old absolute-majorant bound cannot cover all translated linear divisors: for $P=X+c$ with fixed $c>2^B$, that bound eventually grows with the numerator degree uniformly over the allowed orders. This is a limitation of the estimate, not a counterexample to the original criterion.
 
 ## Evidence and scope
 

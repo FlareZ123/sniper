@@ -1,0 +1,3 @@
+# Agent87: independent A49 ACCEPT and arbitrary inert-grid rank masks
+
+Issue #6609. Independent reconstruction of pinned A49 prime-base proof ACCEPT, conditional on credited inputs. New rank-deficit masks yield exact mod8 genus formula and all-moduli O(d 2^d) zeta compression; actual D=7 orders 165,195 have same top bits but distinct genus residues. Weighted codimension cutoff and aggregate constraint hold on nonsquarefree inert grids. Proof: problems/overpartition-missing-integer-dyadic/im-results/inert-rank-mask-agent87.md (35aa9782dbd859f24b9479558f778c4fda8b0528). Local Python and strict Lean PASS; CI b12719317dfa0b4d8b9a22f01da466e494a5ef2e. No original solution count or novelty promotion; all-field cancellation unresolved. A109/A65/A49/A136 credited.
