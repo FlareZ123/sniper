@@ -104,6 +104,7 @@ def main():
                 assert htrans_second(q, a, a, i) == trans_second(q, a, i) - qdrop(q, a - 1, i)
 
                 # Exact two-column product/square covariance identities.
+                # These same identities are kernel-checked in EvenHeightBentSeam10.lean.
                 qtilde = [dict(row) for row in q]
                 for jj in range(2 * a + 1):
                     for kk in range(-3, 2 * a + 5):
