@@ -1,0 +1,22 @@
+name: Agent 138 rank-top moment checks
+on:
+  push:
+    branches: [ci/agent138]
+    paths:
+      - 'problems/bras-amoros-ordinarization-monotonicity/**'
+      - '.github/workflows/agent138-rank-top.yml'
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-rank-top138.py audit
+  bridge:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        r: [7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-rank-top138.py verify ${{ matrix.r }}
