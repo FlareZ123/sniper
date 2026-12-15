@@ -1,0 +1,55 @@
+name: Agent 28 quadrilateral rigidity and parallelogram exact review
+on:
+  push:
+    branches:
+      - ci/agent28
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/nandakumar-enclosing-triangle-multiplicity/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact symbolic and interval checks at the tested commit
+        run: |
+          set -euxo pipefail
+          python -m pip install sympy==1.13.3
+          cd problems/nandakumar-enclosing-triangle-multiplicity/sims/
+          test "$(git hash-object FourTieConvex94.lean)" = 6d72fc6e4a13eb86f127fc5089773b95fe6c69c9
+          test "$(git hash-object FourTieAngles94.lean)" = 282043be80c1570d4b63f4b1c20072b2887e3ed4
+          test "$(git hash-object FourCubic126.lean)" = 871b8c1ef64cb3d432c174edf6644cc58f01460e
+          test "$(git hash-object SideOrder42.lean)" = 5e53be628b34639dcab1a673588efdb6dd4eddfa
+          test "$(git hash-object PerimeterBlock94.lean)" = ce291e27a900c107311ac670915a48cbea1ab91d
+          test "$(git hash-object perimeter_positive_chain7.py)" = cfcae49f695fe4154582a56331593868183927a4
+          test "$(git hash-object quadrilateral_four_agent4.py)" = e53beffa9f93d613879b530d94d76c58a971e064
+          test "$(git hash-object perimeter_trapezoid_rigidity_agent4.py)" = d9937ce70af73c274f04c77a3957c9aeee28c87b
+          python parallelogram_rigidity28.py
+          python perimeter_positive_chain7.py
+          python quadrilateral_four_agent4.py
+          python perimeter_trapezoid_rigidity_agent4.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel replay of new scalar theorem and frozen inputs
+        run: |
+          set -euxo pipefail
+          cd problems/nandakumar-enclosing-triangle-multiplicity/sims/
+          lean --version
+          for f in Parallelogram28.lean FourTieConvex94.lean FourTieAngles94.lean FourCubic126.lean SideOrder42.lean PerimeterBlock94.lean; do
+            lean --trust=0 -DwarningAsError=true "$f" | tee "$RUNNER_TEMP/$f.log"
+            ! grep -Eq 'sorryAx|ofReduceBool|native_decide' "$RUNNER_TEMP/$f.log"
+          done
