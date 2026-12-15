@@ -35,11 +35,15 @@ def main():
             assert len(seqs) == expected
             for x in seqs:
                 assert valid_rotation_count(x, k) == k, (d, k, x)
-            forest_count = sum(
-                1 for x in seqs
-                if k + sum(a - 1 for a in x[:j]) > 0
-                for j in [d-1]
-            )
+            def is_forest(x):
+                slots = k
+                for a in x[:-1]:
+                    slots += a - 1
+                    if slots <= 0:
+                        return False
+                return True
+
+            forest_count = sum(1 for x in seqs if is_forest(x))
             assert forest_count * d == k * expected, (d, k, forest_count)
         print(f"d={d}: all k and all weak compositions verified")
 
