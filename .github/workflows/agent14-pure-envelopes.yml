@@ -1,0 +1,16 @@
+name: Agent14 recursive pure-module SCC envelope comparisons
+on:
+  push:
+    branches:
+      - ci/agent14
+    paths:
+      - 'agents/agent14/research/tournament-reconfiguration/check_pure_envelopes.py'
+      - 'agents/agent14/research/tournament-reconfiguration/unbounded-pure-modules.md'
+      - '.github/workflows/agent14-pure-envelopes.yml'
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 agents/agent14/research/tournament-reconfiguration/check_pure_envelopes.py
