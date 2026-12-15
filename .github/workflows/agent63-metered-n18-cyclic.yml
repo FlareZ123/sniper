@@ -1,0 +1,57 @@
+name: Agent 63 cyclic one-board n18 signed count
+on:
+  push:
+    branches:
+      - ci/agent63
+    paths:
+      - '.github/workflows/agent63-metered-n18-cyclic.yml'
+      - 'problems/metered-permutation-invariance/sims/grouped_cyclic_agent63.cpp'
+      - 'problems/metered-permutation-invariance/sims/check_grouped_cyclic_agent63.py'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/metered-permutation-invariance/sims/grouped_cyclic_agent63.cpp
+            /problems/metered-permutation-invariance/sims/check_grouped_cyclic_agent63.py
+      - run: |
+          cd problems/metered-permutation-invariance/sims/
+          g++ -O3 -march=native -fopenmp grouped_cyclic_agent63.cpp -o /tmp/cyclic63
+          python3 check_grouped_cyclic_agent63.py /tmp/cyclic63
+  board:
+    needs: oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - side: lower
+            args: "10 80 1 1 /tmp/board.bin 1 1 1 1 1 1 1 1 1 1 2 6"
+          - side: upper
+            args: "11 88 -1 1 /tmp/board.bin 1 1 1 1 1 1 1 1 1 2 7"
+    env:
+      OMP_NUM_THREADS: "4"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/metered-permutation-invariance/sims/grouped_cyclic_agent63.cpp
+      - run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          g++ -O3 -march=native -fopenmp problems/metered-permutation-invariance/sims/grouped_cyclic_agent63.cpp -o /tmp/cyclic63
+          /tmp/cyclic63 ${{ matrix.args }} 2>&1 | tee artifacts/${{ matrix.side }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent63-cyclic-${{ matrix.side }}
+          path: artifacts/
+          if-no-files-found: warn
