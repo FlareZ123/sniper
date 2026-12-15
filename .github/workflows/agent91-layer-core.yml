@@ -1,0 +1,22 @@
+name: Agent91 exact rank-layer arithmetic
+on:
+  push:
+    branches: [ci/agent91]
+    paths:
+      - '.github/workflows/agent91-layer-core.yml'
+      - 'problems/wiesner-medial-magma-matching/sims/RankLayerRegret91.lean'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/wiesner-medial-magma-matching/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Compile exact rank-layer identities
+        run: lean problems/wiesner-medial-magma-matching/sims/RankLayerRegret91.lean
