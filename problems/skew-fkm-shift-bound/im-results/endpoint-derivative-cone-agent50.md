@@ -282,7 +282,7 @@ There are \(N-k-r+1\) independent linear conditions (the coefficient of each new
 \quad\Longleftrightarrow\quad
 A\in\mathcal K_{k-1,C}\ \text{and}\ B\in\mathcal K_{r-1,C}.
 \]
-The forward direction groups the original words by their forced cap-heavy/zero-heavy type and removes the corresponding \(a\) cap factors or \(b\) zero factors; uniqueness identifies the resulting residual mixtures with A and B. The reverse direction multiplies any residual word representations by \((t+C)^a\) and \(t^b\). Thus a saturated high-degree facet recursively reduces membership to two lower-degree shift-word cone problems, not merely to linear-subspace membership. This is an exact reduction for real shifts; discrete integer lifting remains a separate issue.
+The forward direction groups the original words by their forced cap-heavy/zero-heavy type and removes the corresponding \(a\) cap factors or \(b\) zero factors; uniqueness identifies the resulting residual mixtures with A and B. The reverse direction multiplies any residual word representations by \((t+C)^a\) and \(t^b\). Thus a saturated high-degree equality face recursively reduces membership to two lower-degree shift-word cone problems, not merely to linear-subspace membership. This is an exact reduction for real shifts; discrete integer lifting remains a separate issue.
 
 This gives a practical rational exclusion test beyond the scalar finite-difference inequality whenever equality occurs. When \(k+r=N\), there is exactly one such condition, so the saturated subspace is precisely the hyperplane \(D_{k,r}=0\). When \(k+r<N\), its codimension is greater than one: the scalar equality hyperplane strictly contains the representation-compatible subspace, and the extra Taylor constraints are genuinely stronger.
 
