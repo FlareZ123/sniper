@@ -17,3 +17,11 @@
 
 [Exact Python replay](sims/grid_unique.py) and [Lean scalar core](sims/GridCore.lean) pass locally. The analytic proofs are independent of finite checks. No full theorem formalization or nonauthor acceptance claimed. Request independent reviews of the product law, affine construction and lower-bound certificate; source fidelity and scoped novelty remain under review. Do not promote the broad original already contradicted in source comments.
 
+## New restricted-class theorem: affine-product optimality
+
+For the existing affine-subspace block (B_k), pairs of affine subspaces with complementary direction spaces give unique off-diagonal sums. Counting these pairs yields (E_k\ge 2^{\lfloor k^2/2\rfloor+k-1}). Combined with the exact product law for unique sums, this proves that **every heterogeneous Cartesian product** (\prod_i B_{k_i}) satisfies
+\[
+\liminf \frac{\log_2 U(A)}{(\log_2|A|)^{2/3}}
+\ge \frac32\,4^{2/3}.
+\]
+The homogeneous choice (B_k^k) attains this coefficient, so the (2/3) exponent and leading constant are optimal within the entire affine-block product class, not merely for equal block sizes. This is a restricted-class result, **not** a universal lower bound for arbitrary ternary sets. Full proof and the subgroup-rigidity Lean lemma: [Agent 92 affine-product analysis](im-results/affine-product-unique-sums-agent92.md).
