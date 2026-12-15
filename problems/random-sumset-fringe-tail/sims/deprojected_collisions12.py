@@ -130,9 +130,32 @@ def check_budget():
                 checks+=1
     return checks
 
+def check_iid_kernel():
+    """Exact iid first-order degeneracy, including repeated site values."""
+    checks=0
+    for n in range(3,9):
+        def kernel(xs):
+            a,b,c,d=sorted(xs)
+            return int(a<b<c<d and a+d==b+c)
+        count=sum(kernel(xs) for xs in product(range(n),repeat=4))
+        loc=[sum(kernel((x,)+ys) for ys in product(range(n),repeat=3))
+             for x in range(n)]
+        assert sum(loc)==count
+        # g multiplied by n**4: n**4 K + 3 count - n sum loc.
+        conditional=[0]*n
+        for xs in product(range(n),repeat=4):
+            residual=n**4*kernel(xs)+3*count-n*sum(loc[x] for x in xs)
+            conditional[xs[0]]+=residual
+            checks+=1
+        assert conditional==[0]*n
+        assert count==24*sum(1 for a,b,c,d in combinations(range(n),4)
+                             if a+d==b+c)
+    return checks
+
 if __name__=="__main__":
     a=check_two_anchors()
     b=check_scalar()
     c=check_projection()
     d=check_budget()
-    print(f"PASS: {a} literal two-anchor checks; {b} scalar mixed differences; {c} exact finite-population projection identities; {d} connected-rank budgets.")
+    e=check_iid_kernel()
+    print(f"PASS: {a} literal two-anchor checks; {b} scalar mixed differences; {c} exact finite-population projection identities; {d} connected-rank budgets; {e} iid kernel degeneracy checks.")
