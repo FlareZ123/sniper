@@ -18,6 +18,7 @@ Soham Samanta explicitly asks this question in *Kromatic Symmetric Functions and
 - Soham Samanta, *Kromatic Symmetric Functions and Cographs*, September 2026, §§1, 8, 9.5: https://yau-assets.yau-science-awards.org/upload/202611/05/841308dcaf224f23ac04271f77217bb5.pdf
 - Section 1 defines P_G and explains that it is computable from the KSF.
 - Corollary 8.10 proves P_G determines connected claw-free cographs.
+- Proposition 6.7 already proves that P_G determines disjoint unions of cliques and complete multipartite graphs against arbitrary graphs. Thus cotree-height-at-most-two is known, not an open subproblem; see the alternative Newton-polygon clique-factor coprimality note in `im-results/height-two-reconstruction-agent64.md` (novelty not established).
 - Proposition 9.10 reports exact injectivity for all cographs through 12 vertices; §9.5 explicitly leaves the all-order question open.
 - Source text checked 2026-12-15. This is dated evidence from the original preprint, not a claim that no later work exists.
 
