@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Exact endpoint obstruction in Thomassen's 34-vertex hypotraceable graph.
-
-Builds the four-Petersen-module construction. For the nonedge (w1,v)=(0,3),
-checks that both vertex-deleted graphs are traceable, but neither deletion
-admits a Hamilton path with the other specified vertex as endpoint.
-"""
+"""Exact cut obstruction in Thomassen's 34-vertex hypotraceable graph."""
 from functools import lru_cache
 
 
@@ -43,7 +38,7 @@ def masks(g):
     return [sum(1 << w for w in nbrs) for nbrs in g]
 
 
-def has_path(adj, forbidden, endpoint=None):
+def has_path(adj, forbidden):
     n = len(adj)
     target = ((1 << n) - 1) ^ (1 << forbidden)
 
@@ -59,8 +54,25 @@ def has_path(adj, forbidden, endpoint=None):
                 return True
         return False
 
-    starts = [endpoint] if endpoint is not None else [v for v in range(n) if v != forbidden]
-    return any(dfs(1 << start, start) for start in starts)
+    return any(dfs(1 << start, start) for start in range(n) if start != forbidden)
+
+
+def component_sizes(g, deleted):
+    remaining = set(range(len(g))) - set(deleted)
+    sizes = []
+    while remaining:
+        start = remaining.pop()
+        stack = [start]
+        size = 1
+        while stack:
+            v = stack.pop()
+            for w in tuple(remaining):
+                if w in g[v]:
+                    remaining.remove(w)
+                    stack.append(w)
+                    size += 1
+        sizes.append(size)
+    return sorted(sizes)
 
 
 def main():
@@ -73,16 +85,16 @@ def main():
     assert not (adj[w1] >> v) & 1
     assert has_path(adj, v)
     assert has_path(adj, w1)
-    assert not has_path(adj, v, endpoint=w1)
-    assert not has_path(adj, w1, endpoint=v)
+    pair_components = component_sizes(g, {w1, v})
+    assert len(pair_components) == 2, pair_components
     print("PASS", {
         "order": 34,
         "degree_sequence": degrees,
         "nonedge": [w1, v],
         "G_minus_v_traceable": True,
         "G_minus_w1_traceable": True,
-        "G_minus_v_path_ending_at_w1": False,
-        "G_minus_w1_path_ending_at_v": False,
+        "components_after_deleting_pair": pair_components,
+        "both_terminal_orientations_impossible_by_disconnection": True,
     })
 
 
