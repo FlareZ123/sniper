@@ -21,6 +21,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             .github/actions/setup-pinned-lean
+            lean-toolchain
             problems/overpartition-missing-integer-dyadic/sims
       - name: Install pinned Lean
         uses: ./.github/actions/setup-pinned-lean
