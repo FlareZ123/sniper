@@ -1,4 +1,4 @@
-name: Agent 78 lower bayonet rank caps
+name: Agent 78 lower bayonet rank caps with shorter exclusion
 on:
   push:
     branches:
@@ -19,20 +19,4 @@ jobs:
           sparse-checkout: |
             /problems/weighted-prefix-cardinality/sims/bayonet_bounded_rank78.py
           sparse-checkout-cone-mode: false
-      - run: python3 problems/weighted-prefix-cardinality/sims/bayonet_bounded_rank78.py ${{ matrix.rank }} 30 0,2,1,1,2,2
-  ud:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    strategy:
-      fail-fast: false
-      matrix:
-        prof: ['0,2,1,1,2', '0,2,1,1,2,0,4']
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            /problems/weighted-prefix-cardinality/sims/bayonet_shifted_ud78.py
-          sparse-checkout-cone-mode: false
-      - run: |
-          python3 -c "import ctypes; ctypes.CDLL('libz3.so.4')" || (sudo apt-get update && sudo apt-get install -y libz3-4)
-          python3 problems/weighted-prefix-cardinality/sims/bayonet_shifted_ud78.py ${{ matrix.prof }} 120000
+      - run: python3 problems/weighted-prefix-cardinality/sims/bayonet_bounded_rank78.py ${{ matrix.rank }} 30 0,2,1,1,2
