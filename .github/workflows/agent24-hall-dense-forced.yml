@@ -1,0 +1,43 @@
+name: Agent24 dense double and forced extensions
+on:
+  push:
+    branches: [ci/agent24]
+    paths:
+      - '.github/workflows/agent24-hall-dense-forced.yml'
+      - 'problems/imaginary-independence-root-minimum/sims/hall_forced1_24.cpp'
+      - 'problems/imaginary-independence-root-minimum/sims/hall_dag24_forcedcore.cpp'
+      - 'problems/imaginary-independence-root-minimum/sims/hall_oneblock24_full.cpp'
+permissions:
+  contents: read
+jobs:
+  dense:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          cd problems/imaginary-independence-root-minimum/sims
+          g++ -O3 -std=c++17 hall_oneblock24_full.cpp -o /tmp/oneblock
+          /tmp/oneblock gen /tmp/dag5.bin
+          lo=$((302 * ${{ matrix.shard }} / 4))
+          hi=$((302 * (${{ matrix.shard }} + 1) / 4))
+          /tmp/oneblock /tmp/dag5.bin "$lo" "$hi" 3 | tee /tmp/medium.log
+          grep -E '^MEDIUM DONE .*open 0 0 0 0 stages' /tmp/medium.log
+          /tmp/oneblock /tmp/dag5.bin "$lo" "$hi" 4 | tee /tmp/thick.log
+          grep -E '^THICK DONE .*open 0 0 0 0 stages' /tmp/thick.log
+  forced-sample:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          cd problems/imaginary-independence-root-minimum/sims
+          g++ -O3 -std=c++17 hall_dag24_forcedcore.cpp -o /tmp/dag
+          g++ -O3 -std=c++17 hall_forced1_24.cpp -o /tmp/forced
+          /tmp/dag 7 genparent /tmp/dag6.bin
+          /tmp/forced 7 /tmp/dag6.bin 1000 1005 0 | tee /tmp/forced.log
+          grep -E '^FORCED1 DONE 7 1000 1005 .*open 0 0 0 0' /tmp/forced.log
