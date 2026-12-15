@@ -24,3 +24,19 @@ jobs:
         run: |
           lean --version
           lean problems/li-fixed-length-composition-mode/sims/LiLogConcavity17.lean
+      - name: Kernel check of universal theorem and standard axioms only
+        run: |
+          set -euo pipefail
+          lean problems/li-fixed-length-composition-mode/sims/LiCapTransfer17.lean | tee /tmp/li-formal.log
+          if grep -q 'sorryAx' /tmp/li-formal.log; then exit 1; fi
+          python3 - <<'PY'
+          import re
+          s = open('/tmp/li-formal.log').read()
+          expected = {'maxCount_lc','cap_transfer','capped_decomposition','literalMax_lc','uniform_strict','maxCount_strict','literalMax_strict','maxCount_support','literalMax_unimodal'}
+          seen = set()
+          for theorem, axioms in re.findall(r"'LiCapTransfer17\.([A-Za-z_]+)' depends on axioms: \[([^\]]*)\]", s):
+              assert set(axioms.split(', ')) <= {'propext','Classical.choice','Quot.sound'}, (theorem, axioms)
+              seen.add(theorem)
+          assert expected <= seen, expected-seen
+          print('PASS: all nine printed axiom dependencies standard only')
+          PY
