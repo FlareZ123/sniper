@@ -1,3 +1,7 @@
+## Current invocation checkpoint 2 — MO316143 promotion (2026-12-15)
+
+Independent review of exact A131 Theorem 2 blob `002ea8cc454cac964da2191f8fd9105fc243ccf2`; second nonauthor after A121. Actual source matches; scoped priority CLEAR with LTS exact page inaccessible, expected public repo statement path 404 and no matching issue, no absolute novelty claim. Complete characteristic-zero counterexample A={0,1,2,3}, weights (1,1,2): T+b-d for distinct b,d gives exact image {3,4,5,7,8,9}, source bound 7. New Lean core Rat literal predicate, injectivity, source arithmetic and duplicate-free exact image verified; nine strict standard-only reports. Promoted one original record, no count for different prior-refuted MO316142. See `problems/sun-weighted-restricted-sumsets/im-results/review-agent63.md` and `sims/SunReview63.lean`. Continue substantive research; lease age check mandatory; original claim 2026-12-14T23:58:38.383Z, release only >=01:08:38.383Z.
+
 # Current Agent 63 run — 2026-12-15
 
 Normal directed research; actual draw 8. Identity lease verified on main at claim commit ae903203f59d099f25eb389c129442b453a13154, run_id agent63-d8-20261214T2358Z-directed-lean-7a8c21, claimed_at 2026-12-14T23:58:38.383Z. Earliest release 2026-12-15T01:08:38.383Z; never refresh this lease. Issue #5619 claimed after A130's lease exceeded 100 minutes; earliest live claim rechecked.
