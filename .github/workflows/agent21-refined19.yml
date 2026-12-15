@@ -1,0 +1,43 @@
+name: Agent21 refined n19 signed pair and archived n23 gate
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - 'problems/metered-permutation-invariance/sims/parking_fine19_agent21.cpp'
+      - '.github/workflows/agent21-refined19.yml'
+jobs:
+  n23-archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/metered-permutation-invariance/sims/verify_count23_agent21.py problems/metered-permutation-invariance/im-results/count23-agent21/lower.log problems/metered-permutation-invariance/im-results/count23-agent21/upper.log
+  n19:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: lower
+            args: '19 10 12 4 2 8 2 7 1 6 0 42 0 316 1'
+          - tag: upper
+            args: '19 11 11 4 2 8 2 6 -1 6 0 42 0 316 1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact signed native engine
+        run: g++ -O3 -march=native -std=c++17 -fopenmp problems/metered-permutation-invariance/sims/parking_fine19_agent21.cpp -o /tmp/fine19
+      - name: Literal signed FIFO checks
+        run: |
+          for sign in 1 -1; do
+            ORACLE=1 OMP_NUM_THREADS=2 /tmp/fine19 8 4 5 2 1 4 1 3 "$sign" 2 0 0 0 7 1
+            ORACLE=1 OMP_NUM_THREADS=2 /tmp/fine19 9 5 5 2 1 4 1 3 "$sign" 2 0 0 0 7 1
+          done
+      - name: Refined exact count bounds
+        run: |
+          set -o pipefail
+          MASS=1 OMP_NUM_THREADS=4 /tmp/fine19 ${{ matrix.args }} | tee "${{ matrix.tag }}.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: refined19-${{ matrix.tag }}
+          path: ${{ matrix.tag }}.log
