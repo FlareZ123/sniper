@@ -306,7 +306,7 @@ This is a navigation aid for independent reviewers and the Critic, not a proof r
 
 ### Problem-local manuscript dependency map
 
-The optional [manuscript dependency map](../scripts/connector_manuscript_dependency_map.js) handles proof manuscripts and dependency tables that use unlabelled bare or code-span hashes as well as explicitly labelled blobs. It also exposes ordinary local links with no adjacent hash. Paste `gitTextBlobIdentity` from `connector_index_snapshot.js` and the first two functions in the map into Code Mode. Use an exact problem-local Markdown path and an optional immutable commit and expected source blob:
+The optional [manuscript dependency map](../scripts/connector_manuscript_dependency_map.js) handles proof manuscripts and dependency tables that use unlabelled bare or code-span hashes as well as explicitly labelled blobs. It also exposes ordinary local links with no adjacent hash. Paste `gitTextBlobIdentity` from `connector_index_snapshot.js` and `dependencySourceKind`, `manuscriptDependencyRows`, and `manuscriptDependencyMap` from the map into Code Mode. Use an exact problem-local Markdown path or a canonical current result-record path, and an optional immutable commit and expected source blob:
 
 ```js
 text(await manuscriptDependencyMap({
@@ -318,6 +318,19 @@ text(await manuscriptDependencyMap({
 ```
 
 At that pinned Q12 revision, 27 of the 29 direct local link occurrences have adjacent hashes equal to the tracked blobs; the phase-sensitive cutoff and initial noncentral r27–40 proof links have no adjacent hash. Their tracked blobs are reported, not silently interpreted as author-approved pins. The map verifies the source bytes and resolves exact immutable direct trees, including directories beyond the Contents API limit. Filter with `hashSyntax:"adjacent-bare"`, `"adjacent-code"`, `"explicit-blob"`, `"explicit-commit"` or `"unlabeled"`; page with the returned revision and next offset. Bare/code hashes may name commits or other objects; a different hash is a navigation lead, not an automatic stale-review finding. Explicit commit references are not compared as blobs. The parser is deliberately limited to ordinary relative inline Markdown links in visible lines; it does not traverse dependencies recursively or assess mathematical coverage, correctness, source fidelity or novelty. Run `node scripts/connector_manuscript_dependency_map.js` for offline regression tests. No review or publication gate.
+
+**Current individual result cards, without CI.** The same helper accepts the exact canonical path `results/records/<question>.md` (not a dossier slug guess or an old catalog). For example:
+
+```js
+text(await manuscriptDependencyMap({
+  path: "results/records/cayley-recurrent-ballot-bijection.md",
+  revision: "5dbdb6333999bcee839d432c5f061f9ce6dd6d54",
+  expectedSourceBlob: "d5baf040581432b1778b2bb8bf1ac802c67b4a4f",
+  limit: 10
+}));
+```
+
+The result-card mode verifies the exact source blob and caps it at 64 KiB, scans only the single visible nonempty `**Proof:**` and `**Checks:**` fields, and rejects missing or duplicate fields instead of silently reporting no evidence. Each local link occurrence includes its field and physical line number, current tracked object, literal adjacent hash syntax, and comparison. It recognizes `exact Git blob` as an explicit blob label. At the example revision the candidate's manuscript blob `9e543ed69582e690ac4f387b9266ab6d28c08c4d` matches its stated pin. The same pinned lookup for HAMP 4.1 matches the proof blob `792186dbd587f0c4a7ecebf06f5becd12baa70d6`. These are navigation results, not independent mathematical ACCEPTs. Companions, other fields, external links, and historical URLs are outside this scope; use the dossier and referenced manuscripts for those. A bare/code hash is still ambiguous, and an explicit commit reference is not compared as a blob. A link to `.lean.gz` refers to the tracked archive blob, not decoded Lean text. No CI, checkout, claim, status change, or new review gate is required for the connector lookup.
 
 ## Bounded CI lookup for large indexes (no connector blob transfer)
 

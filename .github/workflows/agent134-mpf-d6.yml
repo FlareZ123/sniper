@@ -1,0 +1,78 @@
+name: Agent134 D6 exact MPF frontier
+on:
+  push:
+    branches: [ci/agent134]
+    paths:
+      - 'problems/maghsoudi-miraftab-suda-approx-mpf/sims/mpf-d6-agent134.py'
+      - '.github/workflows/agent134-mpf-d6.yml'
+permissions:
+  contents: read
+jobs:
+  frontier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {kind: profiles, part: 0, order: 0}
+          - {kind: profiles, part: 1, order: 0}
+          - {kind: profiles, part: 2, order: 0}
+          - {kind: profiles, part: 3, order: 0}
+          - {kind: profiles, part: 4, order: 0}
+          - {kind: profiles, part: 5, order: 0}
+          - {kind: boundary, part: 0, order: 7}
+          - {kind: boundary, part: 0, order: 8}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/maghsoudi-miraftab-suda-approx-mpf/sims
+          sparse-checkout-cone-mode: false
+      - name: Pinned Lean and CaDiCaL
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c
+          tar --zstd -xf lean.tar.zst -C "$RUNNER_TEMP"
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Decode and pin mathematical inputs
+        run: |
+          set -euxo pipefail
+          src=problems/maghsoudi-miraftab-suda-approx-mpf/sims
+          test "$(git hash-object "$src/mpf-compact-agent111.py.gz.b64")" = 458a9ba52cb615cdfccef8a9b742b5361dd764ca
+          test "$(git hash-object "$src/mpf-hist-agent111.py.gz.b64")" = 61901bbb4f1c77ced7073e446c5e8ef027cc7dc8
+          test "$(git hash-object "$src/MPFD4Replay134.lean")" = b6325761a151fbdf647f98705a0c38c3d6223a50
+          mkdir -p "$RUNNER_TEMP/mpf-d6-code"
+          base64 -d "$src/mpf-compact-agent111.py.gz.b64" | gzip -dc > "$RUNNER_TEMP/mpf-d6-code/compact.py"
+          base64 -d "$src/mpf-hist-agent111.py.gz.b64" | gzip -dc > "$RUNNER_TEMP/mpf-d6-code/hist.py"
+          cp "$src/mpf-d6-agent134.py" "$src/MPFD4Replay134.lean" "$RUNNER_TEMP/mpf-d6-code/"
+      - name: Literal or transport frontier and checked certificates
+        env:
+          KIND: ${{ matrix.kind }}
+          PART: ${{ matrix.part }}
+          ORDER: ${{ matrix.order }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/mpf-d6-code"
+          out="$RUNNER_TEMP/mpf-d6-out"
+          if [[ "$KIND" = profiles ]]; then
+            extra=(--shards 6 --shard "$PART" --jobs 2)
+          else
+            extra=(--order "$ORDER" --exact-timeout 600)
+          fi
+          python3 mpf-d6-agent134.py "$KIND" --solver "$(command -v cadical)" --lean "$(command -v lean)" --checker MPFD4Replay134.lean --out "$out" "${extra[@]}" | tee "$RUNNER_TEMP/mpf-d6-summary.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mpf-d6-${{ matrix.kind }}-${{ matrix.part }}-${{ matrix.order }}
+          path: |
+            ${{ runner.temp }}/mpf-d6-out/manifest.json
+            ${{ runner.temp }}/mpf-d6-out/raw.jsonl
+            ${{ runner.temp }}/mpf-d6-out/classes.partial.json
+            ${{ runner.temp }}/mpf-d6-summary.txt
+          retention-days: 30
+          if-no-files-found: warn

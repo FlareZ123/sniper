@@ -1,0 +1,14 @@
+// Exact GL(4,3) orbits of maximal eight-term zero-free sequences.
+#include <array>
+#include <algorithm>
+#include <cassert>
+#include <cstdio>
+#include <vector>
+#include <bitset>
+using namespace std;constexpr int N=81;int A[N][N],neg[N],pow3[]={1,3,9,27};bool bad[N];using B=bitset<N>;B cube,shiftcube[N];int C[85][5];vector<array<int,N>> perms;vector<bool>seen;int marked=0;
+int add(int a,int b){int x=0,m=1;for(int j=0;j<4;j++){x+=((a%3+b%3)%3)*m;a/=3;b/=3;m*=3;}return x;}
+void prep(){for(int a=0;a<N;a++){int x=a;bool f=true;for(int j=0;j<4;j++){if(x%3==1)f=false;x/=3;}bad[a]=f;neg[a]=add(a,a);for(int b=0;b<N;b++)A[a][b]=add(a,b);}for(int i=0;i<16;i++){int x=0;for(int j=0;j<4;j++)if(i>>j&1)x+=pow3[j];cube[x]=1;}for(int a=0;a<N;a++)for(int b=0;b<N;b++)if(cube[b])shiftcube[a][A[a][b]]=1;for(int n=0;n<85;n++){C[n][0]=1;for(int k=1;k<=4;k++)C[n][k]=(n?C[n-1][k-1]+C[n-1][k]:0);}seen.resize(C[84][4]);int p[4]={0,1,2,3};do{array<int,N>t;for(int a=0;a<N;a++){int z=0;for(int j=0;j<4;j++)z+=(a/pow3[j]%3)*pow3[p[j]];t[a]=z;}perms.push_back(t);}while(next_permutation(p,p+4));}
+int idx(const array<int,4>&x){return C[x[0]][1]+C[x[1]+1][2]+C[x[2]+2][3]+C[x[3]+3][4];}
+bool mark(const array<int,4>&x){int j=idx(x);if(seen[j])return false;seen[j]=true;marked++;return true;}
+int orbit(array<int,4> extra){int g[8]={1,3,9,27,extra[0],extra[1],extra[2],extra[3]};int old=marked;for(int mask=0;mask<256;mask++)if(__builtin_popcount(mask)==4){int bas[4],out[4],j=0,k=0;for(int i=0;i<8;i++)if(mask>>i&1)bas[j++]=g[i];else out[k++]=g[i];int inv[N];fill(inv,inv+N,-1);int v[N]={0};bool independent=true;int size=1;inv[0]=0;for(int i=0;i<4&&independent;i++){for(int t=0;t<size;t++){int w=A[v[t]][bas[i]],u=A[w][bas[i]];if(inv[w]>=0||inv[u]>=0){independent=false;break;}v[t+size]=w;v[t+2*size]=u;inv[w]=t+size;inv[u]=t+2*size;}size*=3;}if(!independent)continue;for(int i=0;i<4;i++){out[i]=inv[out[i]];assert(out[i]>=0);}for(auto& p:perms){array<int,4>x{p[out[0]],p[out[1]],p[out[2]],p[out[3]]};sort(x.begin(),x.end());mark(x);}}assert(seen[idx(extra)]);return marked-old;}
+int main(){prep();long long count=0,no=0;vector<int>g;for(int a=1;a<N;a++)if(!bad[a])g.push_back(a);int M=g.size();for(int i=0;i<M;i++){int a=g[i];for(int j=i;j<M;j++){int b=g[j],ab=A[a][b];if(bad[ab])continue;for(int k=j;k<M;k++){int c=g[k],ac=A[a][c],bc=A[b][c],abc=A[ab][c];if(bad[ac]||bad[bc]||bad[abc])continue;for(int l=k;l<M;l++){int d=g[l],ad=A[a][d],bd=A[b][d],cd=A[c][d],abd=A[ab][d],acd=A[ac][d],bcd=A[bc][d],abcd=A[abc][d];if(bad[ad]||bad[bd]||bad[cd]||bad[abd]||bad[acd]||bad[bcd]||bad[abcd])continue;count++;array<int,4>x{a,b,c,d};if(seen[idx(x)])continue;int n=orbit(x);no++;printf("%d %d %d %d orbit %d\n",a,b,c,d,n);}}}}assert(count==marked);assert(count==59655&&no==122);fprintf(stderr,"total %lld orbits %lld marked %d\n",count,no,marked);}

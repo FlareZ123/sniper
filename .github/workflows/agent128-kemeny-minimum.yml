@@ -1,0 +1,39 @@
+name: Agent128 Kemeny eventual minimum scalar certificate
+on:
+  push:
+    branches:
+      - ci/agent128
+    paths:
+      - '.github/workflows/agent128-kemeny-minimum.yml'
+      - 'problems/kemeny-edge-derivative-extrema/sims/KemenyMinimum128.lean'
+      - 'problems/kemeny-edge-derivative-extrema/sims/kemeny_minimum128.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/kemeny-edge-derivative-extrema/sims
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Exact rational universal certificate and finite range
+        run: |
+          set -euo pipefail
+          cd problems/kemeny-edge-derivative-extrema/sims
+          python3 kemeny_minimum128.py
+          lean --trust=0 --error=hasSorry -DwarningAsError=true KemenyMinimum128.lean | tee /tmp/minimum-axioms.txt
+          python3 -c 'import re; t=open("/tmp/minimum-axioms.txt").read(); a=re.findall(r"depends on axioms: \[(.*?)\]",t); assert len(a)==5 and all(set(x.split(", "))<=set(["propext","Classical.choice","Quot.sound"]) for x in a),a; print("five strict standard-axiom reports PASS")'
