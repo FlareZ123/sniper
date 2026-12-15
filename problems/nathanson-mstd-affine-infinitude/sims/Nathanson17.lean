@@ -28,6 +28,19 @@ theorem n10_noncollinear_nice : (List.range 27).all (fun d =>
   if 9 ≤ d ∧ d ≤ 26 then maxPairs 10 d < minPairs 10 d 2 else true) = true := by decide
 theorem n10_even_collinear_nice : (List.range 27).all (fun d =>
   if 9 ≤ d ∧ d ≤ 26 then maxPairs 10 d < minPairs 10 d 1 else true) = true := by decide
+theorem n10_one_nice_impossible : (List.range 27).all (fun d =>
+  if 9 ≤ d ∧ d ≤ 26 then maxPairs 10 d + 2 < minPairs 10 d 2 else true) = true := by decide
+
+def P11 : List (Int × Int) := [(1,0),(1,1),(2,1),(0,2),(1,2),(2,3),(0,4),(2,5),(0,6),(1,6),(1,7)]
+def pairPoints (f : (Int × Int) → (Int × Int) → (Int × Int)) :=
+  (P11.flatMap (fun a => P11.map (f a))).eraseDups
+
+theorem witness11_counts : P11.eraseDups.length = 11 ∧
+  (pairPoints (fun a b => (a.1+b.1,a.2+b.2))).length = 48 ∧
+  (pairPoints (fun a b => (a.1-b.1,a.2-b.2))).length = 47 := by decide
+
+#print axioms n10_one_nice_impossible
+#print axioms witness11_counts
 #print axioms baseCounts
 #print axioms fringeCounts
 #print axioms n9_noncollinear_nice

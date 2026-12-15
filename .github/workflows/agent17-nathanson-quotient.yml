@@ -9,43 +9,38 @@ on:
 permissions:
   contents: read
 jobs:
-  nine-and-symmetric-eight:
+  exact:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - case: nine
+            args: '3 3 0 1'
+            expected: 'roots=9 terminalRelations=4608700 wins=0'
+          - case: symmetric-seven
+            args: '3 3 0 1 1'
+            expected: 'roots=12 terminalRelations=14362523 wins=0'
+          - case: symmetric-eight
+            args: '4 2 0 1'
+            expected: 'roots=9 terminalRelations=2849722 wins=0'
+          - case: two-centers
+            args: 'two'
+            expected: 'roots=0 terminalRelations=19009352 wins=0'
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
           sparse-checkout: problems/nathanson-mstd-affine-infinitude/
-      - name: Reproduce local exact counts with two terminal algorithms
+      - name: Exact census in both terminal implementations
         run: |
           set -eu
           src=problems/nathanson-mstd-affine-infinitude/sims/symmetric_seed_quotient_agent17.cpp
           g++ -std=c++20 -O3 "$src" -o seed
           g++ -std=c++20 -O3 -DREFERENCE_LAST "$src" -o seed-ref
-          ./seed 3 3 0 1 > nine.txt
-          ./seed-ref 3 3 0 1 > nine-ref.txt
-          diff -u nine.txt nine-ref.txt
-          cat nine.txt
-          grep -Fx 'roots=9 terminalRelations=4608700 wins=0' nine.txt
-          ./seed 4 2 0 1 > eight.txt
-          ./seed-ref 4 2 0 1 > eight-ref.txt
-          diff -u eight.txt eight-ref.txt
-          cat eight.txt
-          grep -Fx 'roots=9 terminalRelations=2849722 wins=0' eight.txt
-  ten:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [0,1,2,3,4,5,6,7,8]
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-          sparse-checkout: problems/nathanson-mstd-affine-infinitude/
-      - name: Exhaust one root orbit
-        run: |
-          g++ -std=c++20 -O3 problems/nathanson-mstd-affine-infinitude/sims/symmetric_seed_quotient_agent17.cpp -o seed
-          ./seed 3 4 ${{ matrix.shard }} 9
+          ./seed ${{ matrix.args }} > result.txt
+          ./seed-ref ${{ matrix.args }} > reference.txt
+          diff -u result.txt reference.txt
+          cat result.txt
+          grep -Fx '${{ matrix.expected }}' result.txt

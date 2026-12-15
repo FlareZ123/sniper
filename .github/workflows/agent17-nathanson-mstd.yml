@@ -4,7 +4,9 @@ on:
     branches:
       - ci/agent17
     paths:
-      - 'problems/nathanson-mstd-affine-infinitude/sims/**'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/Nathanson17.lean'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/Nathanson137.lean'
+      - 'problems/nathanson-mstd-affine-infinitude/sims/symmetric_extension_agent17.py'
       - '.github/workflows/agent17-nathanson-mstd.yml'
 permissions:
   contents: read
