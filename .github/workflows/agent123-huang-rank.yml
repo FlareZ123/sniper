@@ -1,4 +1,4 @@
-name: Agent 123 Huang rank kernel checks
+name: Agent 123 CDH quadratic endpoint kernel checks
 on:
   push:
     branches:
@@ -15,7 +15,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: problems/huang-nearest-predecessor-degree-tail/sims
+          sparse-checkout: |
+            problems/chaudhary-diethelm-hashemishahraki-first-zeros/sims
+            problems/chaudhary-diethelm-hashemishahraki-first-zeros/formal
+      - name: Check exact rational certificate and pinned inputs
+        run: |
+          source=problems/chaudhary-diethelm-hashemishahraki-first-zeros/sims/cdh_endpoint123.py
+          printf '%s  %s\n' 'f93d47b25bf428594716869cb43ba9f280245ae9efdece93eaa98020e8134e00' "$source" | sha256sum --check
+          python3 "$source"
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -24,21 +31,20 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Check exact rank lemmas and audit axioms
+      - name: Check interval soundness and audit axioms
         shell: bash
         run: |
           set -euo pipefail
-          source=problems/huang-nearest-predecessor-degree-tail/sims/HuangRank123.lean.gz
-          test "$(git hash-object "$source")" = 3df3fe3f12c43aad58175edde11aff22a19de09e
-          gzip -dc "$source" > "$RUNNER_TEMP/HuangRank123.lean"
-          printf '%s  %s\n' '3acdf5d9e81ca11385697d895c2ab9fe46aca2c4e2ff924c224f2038967ec4b0' "$RUNNER_TEMP/HuangRank123.lean" | sha256sum --check
+          source=problems/chaudhary-diethelm-hashemishahraki-first-zeros/formal/CDHQuadratic123.lean.gz.b64
+          base64 -d "$source" | gzip -dc > "$RUNNER_TEMP/CDHQuadratic123.lean"
+          printf '%s  %s\n' '555fd64c613c1349b11a4efc0b34810661e407511cfb81efc1ec9294d6325adc' "$RUNNER_TEMP/CDHQuadratic123.lean" | sha256sum --check
           lean --version
-          lean "$RUNNER_TEMP/HuangRank123.lean" | tee "$RUNNER_TEMP/huang.log"
-          python3 - "$RUNNER_TEMP/huang.log" <<'PY'
+          lean --trust=0 "$RUNNER_TEMP/CDHQuadratic123.lean" | tee "$RUNNER_TEMP/cdh.log"
+          python3 - "$RUNNER_TEMP/cdh.log" <<'PY'
           import sys,re
           s=open(sys.argv[1]).read()
           rows=[line for line in s.splitlines() if 'depends on axioms:' in line or 'does not depend on any axioms' in line]
-          assert len(rows)==29, (len(rows),rows)
+          assert len(rows)==6, (len(rows),rows)
           for row in rows:
               if 'depends on axioms:' in row:
                   tail=row.split('depends on axioms:',1)[1].strip()
@@ -46,5 +52,5 @@ jobs:
                   names=set(x.strip() for x in tail[1:-1].split(',') if x.strip())
                   assert names <= {'propext','Classical.choice','Quot.sound'}, row
           assert not re.search(r'\b(sorryAx|native_decide|error:|warning: declaration uses)',s), s
-          print('PASS: 29 named declarations; only standard axioms')
+          print('PASS: 6 named declarations; only standard axioms')
           PY
