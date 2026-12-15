@@ -189,5 +189,20 @@ def main():
     print(f"PASS: {multi_checked} connected subcubic multigraphs through n=5")
 
 
+def non_upper_even_witness():
+    # Two once-subdivided K4 blocks joined by a bridge between subdivision
+    # vertices. Each block has beta 3; the bridge keeps their odd cotree
+    # components separate in every spanning tree.
+    block = [(0, 4), (4, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+    graph = block + [(u + 5, v + 5) for u, v in block] + [(4, 9)]
+    assert len(graph) - 10 + 1 == 6
+    assert connected(graph, 10)
+    assert not upper_embeddable(graph, 10)
+    assert ample(graph, 10)
+    assert criterion(graph, 10)
+    print("PASS: even-beta non-upper-embeddable witness has a removable cubic edge")
+
+
 if __name__ == "__main__":
     main()
+    non_upper_even_witness()
