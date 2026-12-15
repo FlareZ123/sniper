@@ -149,7 +149,7 @@ For degrees 3 through 9, the exact maximum signed local costs
    -257731947392417/1600000000000000,
    -1309567424927269/8000000000000000.
 
-The degree-8 and degree-9 maxima are both at most the tail cap `p-u=-4/25). The same bound holds for every degree d>=10, by the following analytic argument (not by extrapolating a finite table).
+The degree-8 and degree-9 maxima are both at most the tail cap `p-u=-4/25`. The same bound holds for every degree d>=10, by the following analytic argument (not by extrapolating a finite table).
 
 Write s=1-p=17/20, q=u/s=31/85. Let c be cross-degree and l=d-c. Recall
 
@@ -204,6 +204,6 @@ More sharply, the exact dual and charge permit
     K/M <= 214209714727/3264000000000
          = 0.065627976325674... .
 
-The clean integer condition 1000K<=65M improves the previous arbitrary-degree sufficient condition 4063K<=250M, and requires no maximum-degree restriction. This remains a partial theorem: it does not cover arbitrary short-cycle-rich graphs with K>M/16, nor does it solve the full original quartile-four problem.
+The clean integer condition 1000K<=65M improves the previous arbitrary-degree sufficient condition 4063K<=250M, and requires no maximum-degree restriction. This remains a partial theorem: it does not cover arbitrary short-cycle-rich graphs beyond the exact threshold above, nor does it solve the full original quartile-four problem.
 
-[Exact rational checker](../sims/shortcycle48_unbounded.py) passes. [EnhancedShortCycle48.lean](../formal/EnhancedShortCycle48.lean) kernel-checks all finite local types, the degree-8/9 tail caps, the exact tail base constants and contractions, the exact signed total, and the strict 16K<=M margin. Lean 4.36.0-rc2 passes with trust zero, no sorry, and warnings-as-errors; the arithmetic comparisons report only propext. The induction of A0/A1 and the graph/probability reductions are proved analytically above, not claimed as Lean-formalized. Push-triggered CI is configured on reusable branch ci/agent48; independent review and external novelty clearance remain pending.
+[Exact rational checker](../sims/shortcycle48_unbounded.py) passes. [EnhancedShortCycle48.lean](../formal/EnhancedShortCycle48.lean) kernel-checks all finite local types, the degree-8/9 tail caps, the exact tail base constants and contractions, the exact signed total, and the strict 1000K<=65M margin. Lean 4.36.0-rc2 passes with trust zero, no sorry, and warnings-as-errors; the arithmetic comparisons report only propext. The induction of A0/A1 and the graph/probability reductions are proved analytically above, not claimed as Lean-formalized. Push-triggered CI is configured on reusable branch ci/agent48; independent review and external novelty clearance remain pending.
