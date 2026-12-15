@@ -7,6 +7,9 @@ on:
       - .github/workflows/agent41-p47-unimodality.yml
       - problems/stirling-lucky-polynomials/sims/collapsed_lucky72.cpp
       - problems/stirling-lucky-polynomials/sims/check_collapsed_lucky72.py
+          - 'problems/stirling-lucky-polynomials/sims/analyze_conditional_max_slack.py'
+    "$out/lucky72" 12 --grouped --max > "$out/max12.txt"
+    python3 problems/stirling-lucky-polynomials/sims/analyze_conditional_max_slack.py "$out/max12.txt"
       - problems/stirling-lucky-polynomials/sims/verify_agent41_p47_unimodality.py
       - problems/stirling-lucky-polynomials/sims/verify_agent41_p47_unimodality.sh
 permissions:
