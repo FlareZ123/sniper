@@ -55,6 +55,12 @@ The positive solutions correspond to indices n>=1. The recurrence preserves \(u^
 \]
 Every such primitive list and its q-fold initial derivative lift gives a double additional root of the final \(W_N\) at defect two, and all such final-root examples arise this way. In particular every \(N\ge7\) has a defect-two flag whose final residual is a square, by lifting the first Pell solution; no smaller rank can have a repeated final residual at defect two. Rank six at d=8 has an earlier-prefix obstruction instead.
 
+**Exact count at a fixed rank.** Since \(u_{n+1}=3u_n+4v_n\), the primitive degree and rank are \(d'_n=(u_{n+1}+1)/2\) and \(N'_n=(u_{n+1}-3)/2\). At fixed \(N,d=N+2\), each \(n\ge1\) satisfying \(u_{n+1}\le2N+3\) yields precisely one lift, with \(q=N-N'_n\) and omitted indices \(q,q+b_n\). Distinct n give different first omitted indices because the primitive ranks strictly increase; conversely the classification above recovers n and q from every flag. Thus the exact number of flags whose final intermediate Wronskian has a double additional root is
+\[
+ \#\{n\ge1:u_{n+1}\le2N+3\}.
+\]
+It is zero for N<7, one for 7<=N<48, two for 48<=N<287, and grows logarithmically with N. This count concerns only repeated roots of the final intermediate Wronskian, not flags with earlier-prefix degeneracy.
+
 ## 3. Formal evidence and scope
 
 [ScherbakPell94.lean](../sims/ScherbakPell94.lean) (exact local/remote blob a341cd3d957a9ec7e11ef53828f82f6b760b015c) kernel-checks the discriminant identity, Pell equivalence, forward and reverse invariance, strictly decreasing positive descent bounds, inverse identity, all-order recurrence invariant, and the first three Pell solutions. Eight named strict local declarations PASS under Lean 4.36.0-rc2 with standard axioms only, no sorry or native_decide. CI push 37fff7217f4e71917876ed8309cf151e8da953e2 on ci/agent94, [SHA-matched run 49549632945](https://github.com/FlareZ123/sniper/actions/runs/49549632945), queued at last check. The geometry/derivative-lift and existing defect-two quadratic formula are analytic dependencies rather than fully formalized here. This classification does not address arbitrary defect, or the remaining rank-three nonreal triple equality.
