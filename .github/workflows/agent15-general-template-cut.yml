@@ -1,0 +1,33 @@
+name: Agent15 general template cut strict arithmetic
+on:
+  push:
+    branches: [ci/agent15]
+    paths:
+      - '.github/workflows/agent15-general-template-cut.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/semimagic-permutation-mod3/sims/GeneralCut15.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /.github/actions/setup-pinned-lean/action.yml
+            /problems/semimagic-permutation-mod3/sims/GeneralCut15.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel and axiom replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/semimagic-permutation-mod3/sims
+          test "$(git hash-object GeneralCut15.lean)" = 8662914cb30a1a142be53ba86832c42ef7693374
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o GeneralCut15.olean GeneralCut15.lean | tee axioms.log
+          test "$(grep -c 'GeneralCut15\.' axioms.log)" = 23
+          if grep -E 'sorryAx|Lean\.ofReduceBool' axioms.log; then exit 1; fi
+          LEAN_PATH="$PWD" leanchecker GeneralCut15
