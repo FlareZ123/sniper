@@ -1,6 +1,6 @@
-# Endpoint-square pressure and delayed overflow after a saturated one-b head
+# Endpoint-square pressure, aligned axes, and the fixed-lane obstruction
 
-Agent 63, 2026-12-15. Author-level partial theorem for #4203. The unrestricted heterogeneous bounded-rank problem is not solved. In particular the endpoint-delay condition below is sufficient, not claimed necessary or automatic.
+Agent 63, 2026-12-15. Author-level partial theorem for #4203. The unrestricted heterogeneous bounded-rank problem is not solved. The endpoint-delay conditions below are sufficient, not necessary. The independent fixed-lane approach is now rigorously ruled out as a universal solution; Section 7 proves automatic causal assignment, and Section 8 identifies the precise remaining cross-lane obstruction.
 
 Let C=D disjoint union H be a finite UD binary code, with exactly one b in every D-word, exactly two in every H-word, and b in D. No pure-a short word occurs. Write D pairs (i,j) for a^i b a^j and H triples (i,g,j) for a^i b a^g b a^j. For every g>=0 let E_g be the one-b endpoint dictionary of H at internal gap g (possibly empty). Let m be the first missing endpoint sum in D and m_g the first missing endpoint sum in E_g.
 
@@ -17,7 +17,11 @@ Let C=D disjoint union H be a finite UD binary code, with exactly one b in every
    - For each H word with internal gap <m, choose either exterior exponent g>=m with m_g=0 and u=A(w)-g>=27.
    No global Hall search is required: eligibility is checked separately for each word, and either eligible endpoint may be chosen. Then there is a prefix code P with exactly W_k(P)=W_k(C) for all k, all output words satisfying 1<=B<=72, and |P|<=2^72 |C|. The same P accommodates the literal a^N at cost one for **every** N>max length(C). In fact the bound on the short count follows directly from the rank cap; the constant is intentionally conservative.
 
-This handles arbitrarily long fully saturated D heads, arbitrarily many high-gap H slices, and simultaneous overflow of both source ranks. It is not the earlier global deadline criterion: with b in D the previous gap-lane test (H) of A89 fails at length one for any positive delay. The new head removal handles precisely that initial obstruction and actual square pressure controls the post-head endpoint deadlines. Tight post-head endpoints (including an early local rank-zero target), and H with both exterior endpoints below m, remain outside this theorem.
+4. **Automatic causal assignment via effective axes (Section 7).** Write S=X+Y for the uniquely represented sum set of the one-b axes. The low axes of each H slice agree with those of D until their respective first missing sums. After peeling the head, every remaining D word and every low-gap H word has at least one effective or literal lane g>=m with age u>=0. For any assignment the per-lane counts at each age satisfy d_g(u)<=2 and h_g(u)<=2 binom(u+2,2). If each word has an eligible choice of age at least 34, the resulting construction has output B<=79 and preserves every literal longer a^N. This strictly enlarges the types of admissible lane choices: it includes effective gaps not present in the source word and nonempty H heads.
+
+5. **Fixed-lane no-go (Section 8).** A genuine five-word mixed UD code defeats every possible overflow assignment (allowing arbitrary lanes but not splitting source demands), if the high-gap H profile is retained in its own lanes and the canonical low D head is retained. The source nevertheless has an exact rank-two prefix replacement. Consequently the remaining problem needs cross-lane relocation of the high-gap profiles or a different construction, not a more exhaustive assignment search.
+
+This handles arbitrarily long fully saturated D heads, arbitrarily many high-gap H slices, and simultaneous overflow of both source ranks. It is not the earlier global deadline criterion: with b in D the previous gap-lane test (H) of A89 fails at length one for any positive delay. The new head removal handles precisely that initial obstruction and actual square pressure controls the post-head endpoint deadlines. The first literal-endpoint theorem does not cover tight post-head endpoints or H with both exterior endpoints below m; the effective-axis extension below resolves the assignment/deadline part, but not the capacity of short-age demands.
 
 ## 1. Bayonet first missing sum and uniform relative gap (self-contained)
 
@@ -46,7 +50,7 @@ For H=(i,g,j) with total a-count s<m, uniquely decompose each run r=i,g,j as r=x
        (0,y_i), (x_i,y_g), (x_g,y_j), (x_j,0)
 all exist: the cross sums are bounded by i+g or g+j, hence <m, so their products are mandatory. Their concatenation equals b H b. The latter is a different C-factor list, containing H. This contradiction proves A(H)>=m. More generally, if i,g,j<m then at least one of x_i+y_g or x_g+y_j is >=m. In the special left-canonical head D contains a^s b for every s<m, so x_r=r,y_r=0, and H must have at least one run >=m. This sharper literal constraint may help with the remaining short-overflow cases.
 
-The head replacement a^s b, 0<=s<m, has complement exactly the cylinder a^m. All other words have A>=m (and D tail has A>m), so there are no earlier H or D demands hidden by this replacement.
+This argument is also the r=2 specialization of A100's earlier arbitrary-rank first-deficit peeling theorem (mixed-rank-saturation-agent100.md, Section 1); credit belongs to that prior result, not a new independent novelty claim. The head replacement a^s b, 0<=s<m, has complement exactly the cylinder a^m. All other words have A>=m (and D tail has A>m), so there are no earlier H or D demands hidden by this replacement.
 
 ## 4. Delayed endpoint assembly
 
@@ -85,6 +89,69 @@ The SP residuals are {aaba}, then {abaaaa}, then empty. It is neither prefix nor
 
 If desired the short source can always be extended by a genuine UD a^N for N>2K: in concatenations, each a-run modulo N recovers the unmarked run (at most 2K), then short UD recovers its factors; the quotient recovers each marker multiplicity at the unique possible factor boundary in that run. The construction above actually retains the literal marker for every N>K, even when source UD at that shorter gap is not assumed.
 
-The new square inequality has zero delay, not the positive delay 27 needed for the simple fixed-gap lane lemma. The rank-two gap overflow condition m_g=0 also genuinely restricts the assignment. No claim is made that every UD mixed profile admits this assignment. Next proof obligation: exploit actual cross-slice UD to pack the finitely many short ages at each lane (possibly move/swap canonical head leaves across lanes), or find a genuine UD obstruction to every bounded-rank construction. The local-marker counterexample rules out one tempting shortcut. Preserve the separate unrestricted cardinality issue #5689.
+## 7. Effective axes: automatic causal overflow assignment
 
-Credits: A16/A78 first-missing bayonet analysis, A89 fixed-gap gap-lane assembly. New here are the homogeneous square transfer, orientation-free saturated one-b head removal with two-b exclusion, and the resulting explicit endpoint-delay/overflow construction after that head. This is author-level mathematical work, not an independently reviewed original solution or external novelty claim. Exact reproduction: [endpoint_square63.py](../sims/endpoint_square63.py).
+Retain the assumptions of Sections 1–3. Write S=X+Y and write r=x_r+y_r for the unique representation of r in S, including all r<m. For each slice E_g containing its central word (0,0), use X_g,Y_g for its left and right axis sets.
+
+**Axis alignment lemma.** For every s<min(m,m_g), X_g and X have the same elements up to s, as do Y_g and Y. In fact X_g intersect Y and Y_g intersect X have no positive elements, irrespective of how large those elements are. If alpha>0 belongs to X_g intersect Y, the two distinct factorizations D(0,alpha) H_g(0,0) and b H_g(alpha,0) are equal. The analogous collision H_g(0,alpha)b = H_g(0,0)D(alpha,0) excludes Y_g intersect X. Here H_g(i,j) denotes a^i b a^g b a^j.
+
+Induct on s<min(m,m_g). Zero belongs to all four axes. If s>0 belongs to X, then s cannot belong to Y_g by the preceding collision. If s does not belong to X_g either, its unique E_g axis representation has two strictly positive summands <s. By induction these summands belong to X,Y, contradicting uniqueness of the representation s+0 in S. Therefore s belongs to X_g. The case s in Y is symmetric. If s belongs to neither, its D representation uses two smaller positive summands, which by induction belong to X_g,Y_g. Thus s belongs to neither X_g nor Y_g, by uniqueness in E_g. This proves alignment. We also have
+
+    g in S implies m_g=0,
+
+since D(0,y_g)D(x_g,0)=H_g(0,0) would violate UD. This also follows from square pressure.
+
+Define the following finite candidate sets for each overflow word. All candidates have g>=m, u=A(w)-g-m_g>=0.
+
+* D overflow d=(i,j), i+j>m. If both i,j are in S, take g=x_i+y_j (effective lane). If g<m, D(x_i,y_j) is mandatory, and D(0,y_i)D(x_i,y_j)D(x_j,0)=b d b is a collision: the outer factors cannot both be b since i+j>m>g. Thus g>=m; since g is in S, m_g=0. Its age is y_i+x_j. If i is not in S, take literal g=i, using m_i<=j by square pressure; similarly if j is not in S. All nonrepresentable exponents are >=m. In these cases use age other_endpoint-m_g.
+
+* Low-gap H overflow h=(i,t,j), t<m. Write t=x_t+y_t. An effective candidate from the left is g=x_i+y_t if i is in S and g>=m; its age is y_i+x_t+j. From the right use g=x_t+y_j if j is in S and g>=m; its age is i+y_t+x_j. Both have m_g=0. A literal candidate from the left is g=i if i is not in S and m_i<=y_t; its age is x_t+(y_t-m_i)+j. From the right use g=j if j is not in S and m_j<=x_t; its age is i+x_t-m_j+y_t.
+
+**Every overflow has a candidate.** For D this was just proved. For H, if i,j both belong to S and neither effective sum is >=m, all four D factors in Section 3 are mandatory, contradicting UD. If i is not in S, j is in S, and x_t+y_j<m, then m_i<=y_t: otherwise y_t<min(m,m_i) and alignment supplies H_i(0,y_t). The equality
+
+    H_i(0,y_t) D(x_t,y_j) D(x_j,0) = b h b
+
+is a collision. The symmetric argument gives m_j<=x_t when j is nonrepresentable and i is representable with x_i+y_t<m. Finally if neither exterior is representable, simultaneous m_i>y_t and m_j>x_t supply H_i(0,y_t), H_j(x_t,0) by alignment, and
+
+    H_i(0,y_t) H_j(x_t,0) = b h b
+
+is a collision. At least one literal candidate exists. These cases exhaust all possibilities, including zero exteriors. All ages are exactly A(w)-g-m_g by their definitions.
+
+**Per-lane age bounds.** For fixed g in S and u>=0, an effective D word is determined by the unique axis representations of g=x_i+y_j and u=x_j+y_i, hence there is at most one. For g not in S, a literal D word is determined by g,u and which endpoint equals g, so at most two. Effective H candidates from the left at fixed g are determined by the unique representation g=x_i+y_t and the three nonnegative integers (y_i,x_t,j) of sum u. There are at most binom(u+2,2) such triples. The right orientation has the same bound. Literal candidates at g not in S are determined by the orientation and the three nonnegative integers (x_t,y_t-m_g,j) or their symmetric counterparts, again of sum u. Effective and literal cases are disjoint by g in S. Thus for any selection of one candidate per overflow, d_g(u)<=2 and h_g(u)<=2 binom(u+2,2). The bound is independent of m, m_g, and the number of source words.
+
+This proves causal feasibility of the assignment in the sense of arrival deadlines only; it is not a packing feasibility theorem. Age zero is allowed here, including a depth-zero local rank-zero target that would consume the entire lane. Section 8 shows why the distinction is essential.
+
+**Effective-axis delayed-overflow theorem.** If every overflow has at least one of the above candidates of age >=34, keep the same canonical heads as Section 4 and choose such candidates independently. The tail of each high-gap H slice has local cumulative count <=3k and biased mass <=1-1/324. The selected overflow mass in that lane is at most
+
+    sum_(u>=34) [2p^u+2 binom(u+2,2) q p^u]
+    = (34^2+7*34+24)p^34
+    = 24361054502912/16677181699666569 < 1/648.
+
+The identity follows by summing the geometric series and its first two derivatives at p=2/3. At local depth k>=1 the assigned D words have age k and H words have age k-1, so the count at depth k is <=3k+2+2 binom(k+1,2)=k^2+4k+2. The profile therefore has mass <=1-eta with eta=1/648, and the same dyadic divisibility as Section 5.
+
+Use the Section 5 greedy/reserve construction through local depth 78, reserving a maximum-weight root at depth 18 if needed. For k>=79 use leaves ending in their 19th additional b after the reserve; their local b-count is <=37 and their capacity is binom(k-19,18). At k=79,
+
+    binom(60,18)=925029565741050 >= 901462095822848=2^37(79^2+4*79+2).
+
+The quotient binom(k-19,18)/(k^2+4k+2) is increasing for k>=79, because cross multiplication of consecutive terms has positive difference
+
+    (k-18)(k^2+4k+2) - (k-36)(k^2+6k+7)
+    = 16k^2+139k+216.
+
+All later demands fit exactly into distinct leaves of that rank. Adding the lane root gives output B<=79 and hence |P|<=2^79 |C|, with no pure-a short leaf and every W_k unchanged. A literal a^N for every N>K remains available. This proof includes H overflow assigned to a lane with a nonempty canonical H head. It is an alternative sufficient subclass; the lower rank-72 result in Sections 4–5 remains available under its original narrower conditions.
+
+## 8. Genuine obstruction to retaining all high-gap H slices in fixed lanes
+
+Take the literal code C={b, aba, bba, aaaabab, baabaa}. Its successive nonempty *new* Sardinas–Patterson residual sets are {aabaa,ba}, {a,abaa}, {aaabab}, after which the residual set is empty. Hence C is UD. Its one-b head has m=1, and its two high-gap H words have gaps 1 and 2, respectively. All m_g=0.
+
+Normalize by the physical root a^g b for each g>=1. The lane g=1 contains the H demand with A=5, B=2, with local Kraft mass q p^4=16/243. The lane g=2 contains the H demand with A=4, B=2, with local Kraft mass q p^2=4/27. The two overflow words are aba with A=2, B=1 and bba with A=1, B=2.
+
+The latter can only be assigned in g=1 among the nonnegative-age lanes of the proposed scheme, where its local mass is q=1/3. The former can be placed as a full word only in g=1 or g=2 (local age nonnegative). In g=2 it consumes the entire lane, impossible because that lane already contains positive H mass. In g=1 it consumes local mass p=2/3, and together with bba uses mass 1 before accounting for the fixed positive H tail. Thus **every assignment of whole source demands to lanes fails**, even if arbitrary lanes rather than just the candidate sets in Section 7 are allowed.
+
+This is not a counterexample to the conjecture, nor a claim about arbitrary splitting of a source demand among several lanes. In fact
+    P={b, aab, abb, aaaabb, aaaaabb}
+is prefix-free, with the same weights W_1=1,W_3=6,W_6=16,W_7=32 as C, all B<=2. It also retains a literal a^N for every N>7. This explicit cross-lane relocation avoids the bottleneck.
+
+Consequently, a universal proof cannot proceed solely by retaining every high-gap slice as prescribed in Sections 4 and 7 and improving the unsplittable overflow-assignment algorithm. A split-demand variant or a joint transfer of the high-gap slices could work, but needs a genuinely new capacity argument. The independent whole-word fixed-lane route should be shelved. A natural bifurcation of #4203 is (i) cross-lane capacity/relocation for singleton b, with automatic causal assignments and bounded per-lane age envelopes as starting tools; (ii) the separate short pure-b marker bb case. The unrestricted cardinality-only issue #5689 is not resolved.
+
+Credits: A16/A78 first-missing bayonet analysis, A100 arbitrary-rank head peeling, A89 fixed-gap gap-lane assembly. The homogeneous square transfer, axis-alignment lemma, automatic effective-axis causal allocation and its explicit quadratic delayed-overflow bound, and the fixed-lane no-go example are the new contributions here. This is author-level mathematics, not an independently reviewed original solution or external novelty claim. Exact reproduction: [endpoint_square63.py](../sims/endpoint_square63.py).
