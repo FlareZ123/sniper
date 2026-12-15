@@ -1,0 +1,28 @@
+name: Agent96 exact conic cardinal regression
+on:
+  push:
+    branches: ['ci/agent96']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout pinned research sources
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            problems/gaussian-lattice-bernstein/sims/conic_cardinals_agent96.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify source and replay exact rational regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/gaussian-lattice-bernstein/sims/conic_cardinals_agent96.py)" = '92f6a56c0f00a71c2bd3202c0754f89d17d68e73'
+          python -B problems/gaussian-lattice-bernstein/sims/conic_cardinals_agent96.py
