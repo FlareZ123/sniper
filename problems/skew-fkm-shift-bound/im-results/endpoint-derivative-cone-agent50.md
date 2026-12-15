@@ -81,31 +81,45 @@ This is the full endpoint derivative hierarchy \((-1)^r\Omega^{(r)}(-C)\ge (N)_r
 
 ### Closed endpoint trace for the frozen four-row determinant
 
-For the specific four-row matrix with \(q=(2d,d,d,0)\), the cap \(C=m+1\) endpoint simplifies further. At \(t=-m-1\), every entry strictly above the diagonal vanishes, and each diagonal entry is \((-1)^m(m+1)\). Hence
+For the specific four-row matrix with \(q=(2d,d,d,0)\), the cap \(C=m+1\) endpoint has a useful block-triangular form. After factoring out \((-1)^m\), the matrix at \(t=-m-1\) is
 \[
-\Omega(-m-1)=(m+1)^4.
+L=\begin{pmatrix}
+a&0&0&0\\
+b&a&h&0\\
+c&g&a&0\\
+e&c&g&a
+\end{pmatrix},
+\quad a=m+1,\quad h=-(m+2),\quad g=-m,
 \]
-The first derivative can be reduced to a 4-by-4 triangular-matrix trace. Put \(a=m+1\),
+where
 \[
 b=(-1)^{d+1}\binom m{d+1},\quad
 c=(-1)^{d+2}\binom{m-1}{d+1},\quad
-g=-m,\quad e=-\binom{m-2}{2d+1},
+e=-\binom{m-2}{2d+1}.
 \]
-and
+The central \(2\times2\) block has determinant \(a^2-hg=1\), so
+\[
+\Omega(-m-1)=\det L=a^2=(m+1)^2.
+\]
+(The nonzero \((1,2)\) entry \(h\) is essential; omitting it gives an incorrect fourth power.)
+
+Put
 \[
 A_1=\frac{(m+2)!(d-2)!}{(m+d+1)!},\quad
 A_2=\frac{(m+3)!(d-2)!}{(m+d+2)!},\quad
-A_3=\frac{(m+4)!(2d-2)!}{(m+2d+3)!}.
+A_3=\frac{(m+4)!(2d-2)!}{(m+2d+3)!},
 \]
-Writing \(H_n=\sum_{j=1}^n1/j\), direct evaluation of
-\(\operatorname{tr}(M(-m-1)^{-1}M'(-m-1))\) gives
+and \(H_n=\sum_{j=1}^n1/j\). Direct evaluation of
+\(\operatorname{tr}(L^{-1}L')\), including the nonzero central-block derivative, gives
 \[
 \begin{aligned}
 T(d,m):=\frac{\Omega'(-m-1)}{\Omega(-m-1)}
-={}&4(1-H_{m+1})-\frac{(b+g)A_1}{a^2}
-+\frac{cA_2}{a^2}+\frac{g(a-b-c)A_2}{a^3}\\
-&+A_3\left(-\frac e{a^2}+\frac{c(b+g)}{a^3}
--\frac{g^2b}{a^4}\right).
+={}&4(1-H_{m+1})
++A_1\left(-(b+g)+\frac{2hc}{a}\right)
++A_2\left(2c-\frac{g(b+g)}a\right)\\
+&-gh(2-H_m-H_{m+2})\\
+&+A_3\left(-\frac e{a^2}+\frac{cb}{a}
+-\frac{hc^2}{a^2}-\frac{g^2b}{a^2}+\frac{gc}{a}\right).
 \end{aligned}
 \]
 Thus the cap \(m+1\) first-order endpoint obstruction is the explicit rational/harmonic test
