@@ -26,7 +26,7 @@ When m is even, there are no exceptional t and only case 1 is needed. The images
 
 ## Consequences and limitations
 
-If the odd elements of an arbitrary S are upward closed under adding 2, the simpler map T->T+1 already works; this handles e.g. all capped multiples with even m. The theorem's odd-m case does not require that property.
+If an arbitrary S has no odd element below its conductor, every admissible t has 2t+1 at least the conductor, so T->T+1 works. This handles all capped multiples with even m. More generally the shift works when all positive S-elements are stable under adding 2. Stability of the odd slice alone is not sufficient, because t1+t2+1 may be even. The theorem's odd-m case does not require either sufficient condition.
 
 The independent-coordinate box is essential to this proof as given. For general S, filling gaps in prescribed residue columns can violate cross-residue ideal closure. We do not assert the same injection there. The result is a fixed-half theorem, not a proof of the aggregate Q(3.3) at every multiplicity. It does not claim containment preservation in case 3, which is not needed for cardinality monotonicity.
 
