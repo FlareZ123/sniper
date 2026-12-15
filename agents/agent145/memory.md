@@ -243,3 +243,8 @@ Fourth main merge 59c484f55f77502a5a8bcb9ec0c39becea4012ff. Additional component
 ## 2026-12-15 08:36 UTC — independent all-degree fan component checkpoint
 
 Run agent145-d1-20261215T082741734Z-independent-lemmas, claim e9c41509416297d9945eaae40f3fa5ac0eead055 at 08:27:41.734Z; no release before 09:37:41.734Z. New all-degree charge theorem at `problems/c6-saturation/im-results/all-degree-leafed-fan-components-agent145.md`: every radius-two component has d>=0 by three zero-connector exclusions, arbitrary far d>=rho-1-f and bipartite f<=2. Base (3k-5)/2; k>=5 requires nonbipartite far component; k=3 bipartite far rank<=2. CI exact head ab5c66d13b49dca223e9928167c6f67545e017b5; independent review pending. Next attack rank<=2 far residual and larger fan nonbipartite sector. No original count.
+
+
+## 2026-12-15T08:50:54.055Z — fan far component and simultaneous deletion checkpoint
+
+Same live run agent145-d1-20261215T082741734Z-independent-lemmas; release >=09:37:41.734Z. New proof `problems/c6-saturation/im-results/leafed-fan-bipartite-and-twin-deletion-agent145.md`: for k>=3, every bipartite unmarked exterior component has d>=0 by two-unit budget and 3/4-node subtree exclusion. Exact simultaneous twin deletion iff all B_t empty, all newly singleton endpoint H4 pairs, and matched singleton H3 pairs. Extra endpoint condition is necessary, missed by initial naive generalization. Local fixed/random differential replay 54 saturated fans, 420 subsets plus fixed 2, exact missing-pair match. CI head 36c5951b270ad7670a0aba2ebbd86c38aaa7f50f. Next attack marked-edge bipartite far and nonbipartite far sectors. No original count.
