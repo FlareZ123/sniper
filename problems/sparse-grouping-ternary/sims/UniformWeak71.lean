@@ -26,10 +26,19 @@ theorem betweenMeans (q : Rat) (_hq : 0 ≤ q) (hQ : q ≤ 1/4) :
 theorem smallEtaConstants : (15488 : Rat) * (1/4096)^2 ≤ 1/2 ∧
     (22 : Rat) / 4096 ≤ 1/24 ∧ (2 : Rat)*15488 ≤ 31000 := by grind
 
+theorem sharpenedConstants :
+    (15488 : Rat)*(1/4096)^2 ≤ 1/101 ∧
+    (101/100 : Rat)*15488 ≤ 16000 ∧
+    (1 : Rat)-150/4096 ≥ 24/25 ∧
+    (4095/4096 : Rat)^2 ≥ 99/100 ∧
+    ((24/25 : Rat)*(99/100))^2/384 ≥ 1/432 ∧
+    (432 : Nat)^3 ≤ 10000^2 := by grind
+
 #print axioms varianceClosure
 #print axioms stopCoefficient
 #print axioms overshoot
 #print axioms prefixStep
 #print axioms betweenMeans
 #print axioms smallEtaConstants
+#print axioms sharpenedConstants
 end UniformWeak71

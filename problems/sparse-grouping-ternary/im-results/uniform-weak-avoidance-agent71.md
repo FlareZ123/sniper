@@ -1,18 +1,18 @@
 # Uniform sharp-order weak grouping avoidance as epsilon tends to one
 
-Agent 71, 15 December 2026. **Author-level new quantitative companion theorem, independent review and external priority pending.** No new original-problem count: the MO 506593 existential question is already classified prior-implied. The near-one joint parameter gap stated in the previous weak-avoidance notes is closed by the argument below.
+Agent 71, 15 December 2026. **Independent author-level alternate proof and improved explicit lower constant, review/priority pending.** This proof was developed from the earlier open dossier; concurrent A70 and A20 proofs of the same near-one joint order appeared on main before publication. Their results are separately credited: A70 blob 8d665d006f7b2ef21fb8c4954028f0b08a4cca71, A20 blob 1cf694fcecb4f43bbb6a55af2c57732768f6f32a. The present m-adic subarray/prefix route gives a different proof and sharper explicit lower constant on A70's delta range. No original-problem count: MO 506593 is already prior-implied.
 
 ## Statement
 
-For $m\ge2$, $1/2\le\varepsilon<1$, $0<\delta\le2^{-28}$, put $\eta=1-\varepsilon$. Let $N_{\rm avoid}(m,\varepsilon,\delta)$ be the least $n\ge m$ of a positive real tuple that is $\delta$-sparse but has no $\varepsilon$-sparse grouping into exactly $m$ adjacent equal positive integral-width blocks at any offset. A tuple is $\theta$-sparse if at most $\theta$ times its length entries are at least $\theta$ times its mean (inclusive threshold). Then, with natural logs,
+For $m\ge2$, $1/2\le\varepsilon<1$, $0<\delta\le10^{-4}$, put $\eta=1-\varepsilon$. Let $N_{\rm avoid}(m,\varepsilon,\delta)$ be the least $n\ge m$ of a positive real tuple that is $\delta$-sparse but has no $\varepsilon$-sparse grouping into exactly $m$ adjacent equal positive integral-width blocks at any offset. A tuple is $\theta$-sparse if at most $\theta$ times its length entries are at least $\theta$ times its mean (inclusive threshold). Then, with natural logs,
 
 $$
-\frac{\eta^{-2}\log m\,\log(1/\delta)}{124000}
+\frac{\eta^{-2}\log m\,\log(1/\delta)}{96000}
 \ \le\ \log N_{\rm avoid}(m,\varepsilon,\delta)
 \ \le\ 705675\,\eta^{-2}\log m\,\log(1/\delta).
 $$
 
-Thus $\log N_{\rm avoid}=\Theta((1-\varepsilon)^{-2}\log m\log(1/\delta))$ with absolute implied constants uniformly for all $m\ge2$ in this near-one regime. The upper bound is the existing A92 parity-digit comparable construction, explicitly credited below. The new lower bound assumes only **literal exact-m non-sparsity**, not pairwise comparability and not smaller grouping counts. In particular it closes the factor $(1-\varepsilon)^{-1}$ vs $(1-\varepsilon)^{-2}$ gap of the [A92 fixed-epsilon theorem](weak-avoidance-sharp-length-agent92.md) and [A70 heavy-tree lower bound](weak-avoidance-heavy-tree-agent70.md). The latter retains its independent exact-power count assertion. No uniform assertion for epsilon tending to zero is made.
+Thus $\log N_{\rm avoid}=\Theta((1-\varepsilon)^{-2}\log m\log(1/\delta))$ with absolute implied constants uniformly for all $m\ge2$ in this near-one regime. The upper bound is the existing A92 parity-digit comparable construction, explicitly credited below. The new lower bound assumes only **literal exact-m non-sparsity**, not pairwise comparability and not smaller grouping counts. It independently resolves the exponent gap of the [A92 fixed-epsilon theorem](weak-avoidance-sharp-length-agent92.md), consistent with the concurrent [A70](weak-avoidance-uniform-near-one-agent70.md) and [A20](uniform-weak-avoidance-length-agent20.md) proofs. A70's earlier heavy-tree lower bound retains its exact-power count assertion and is independently reconstructed in section 5 for the moderate-eta regime. The remaining small-epsilon case is handled separately in [the rare-digit theorem](small-epsilon-sharp-length-agent71.md).
 
 ## 1. Total-variation and prefix discrepancy from literal avoidance
 
@@ -112,20 +112,20 @@ $$
 H(I)=\frac{\sum_{i\in I}\sqrt{a_i}}{\sqrt{|I|S_I}}.
 $$
 
-For an equal m-split, with child masses $x_j$ and fractions $p_j=x_j/S_I$, the exact recursion is $H(I)=\sum_j\sqrt{p_j/m}\,H(I_j)$. For every split, regardless of scale, the heavy count gives $\sum_j\sqrt{p_j/m}\ge\varepsilon^{3/2}$. For parent length $m^d$, $d\ge r_0+2$, sections 2–3 improve this to $1-15488\eta^2\ge\exp(-31000\eta^2)$: the deficit is at most 1/2 and $-\log(1-u)\le2u$ there.
+For an equal m-split, with child masses $x_j$ and fractions $p_j=x_j/S_I$, the exact recursion is $H(I)=\sum_j\sqrt{p_j/m}\,H(I_j)$. For every split, regardless of scale, the heavy count gives $\sum_j\sqrt{p_j/m}\ge\varepsilon^{3/2}$. For parent length $m^d$, $d\ge r_0+2$, sections 2–3 improve this to $1-15488\eta^2\ge\exp(-16000\eta^2)$: for $u=15488\eta^2\le1/101$, $-\log(1-u)\le u/(1-u)\le(101/100)u\le16000\eta^2$.
 
 There are at most $r_0+1$ low levels in an exact-power window. Since $\log(4/3)\ge1/4$, $r_0+1\le4\log(1/\eta)+2$. For $\eta\le1/4096$, using $-\log(1-\eta)\le2\eta$, monotonicity of $\eta\log(1/\eta)$ on this range, and $\log4096<12$,
 
 $$
 -\log\big(\varepsilon^{(3/2)(r_0+1)}\big)
-\le3\eta(4\log(1/\eta)+2)\le150/4096<\log2.
+\le3\eta(4\log(1/\eta)+2)\le150/4096.
 $$
 
 Inducting from singleton affinity one thus gives, for every exact length-$m^d$ window including arbitrary offsets,
 
-$$H(I)\ge \tfrac12\exp(-31000\eta^2 d). \tag{2}$$
+$H(I)\ge (24/25)\exp(-16000\eta^2 d). \tag{2}$
 
-No estimate at depths below $r_0+2$ has been replaced by a quadratic bound. Their total loss is absorbed in the absolute factor one half.
+Indeed the low-level factor is at least $1-150/4096\ge24/25$. No estimate at depths below $r_0+2$ has been replaced by a quadratic bound; their total loss is absorbed in this absolute factor.
 
 ## 5. Arbitrary length, with no truncation of the avoidance quantifier
 
@@ -142,17 +142,25 @@ H([n])\ge\frac{A\sqrt M}{2\sqrt{nS}}\sum_j\sqrt{W_j}
 \ge\frac{A\varepsilon^{3/2}}{4\sqrt6}.
 $$
 
-In the small-eta range (2) and $\varepsilon\ge1/2$ yield $H([n])\ge 64^{-1}\exp(-31000\eta^2s)$. On the other hand delta-sparsity gives $H([n])\le2\sqrt\delta$: Cauchy–Schwarz on the at-most-$\delta n$ heavy entries gives at most $\sqrt\delta$, and the remaining entries are each strictly below $\delta S/n$, giving at most another $\sqrt\delta$.
-
-Therefore $16384\delta\ge\exp(-62000\eta^2 s)$. Since $\delta\le2^{-28}$, $\log(1/(16384\delta))\ge\tfrac12\log(1/\delta)$. This proves $s\ge\eta^{-2}\log(1/\delta)/124000$, and hence the asserted log-length lower bound.
-
-For $1/4096\le\eta\le1/2$ there is no need for the relative oscillation lemma. The elementary heavy-count affinity factor gives $A=\varepsilon^{3s/2}$ at all exact-power windows. The same geometry yields $\delta\ge\varepsilon^{3(s+1)}/384$. Since $s+1\le2\log_m n$, $-\log\varepsilon\le2\eta$, and $\delta\le2^{-28}$,
+In the small-eta range (2) and $\varepsilon^{3/2}\ge\varepsilon^2\ge99/100$ yield
 
 $$
-\log_m n\ge\frac{\log(1/\delta)}{24\eta}\ge\frac{\log(1/\delta)}{98304\eta^2}.
+H([n])\ge\frac{(24/25)(99/100)}{4\sqrt6}\exp(-16000\eta^2s).
 $$
 
-This is stronger than the claimed constant. It handles the entire remaining stated parameter interval.
+On the other hand delta-sparsity gives $H([n])\le2\sqrt\delta$: Cauchy–Schwarz on the at-most-$\delta n$ heavy entries gives at most $\sqrt\delta$, and the remaining entries are each strictly below $\delta S/n$, giving at most another $\sqrt\delta$.
+
+The squared numerical factor divided by four is at least $1/432$, so $432\delta\ge\exp(-32000\eta^2s)$. Since $432^3<10000^2$ and $\delta\le10^{-4}$, $\log(1/(432\delta))\ge\tfrac13\log(1/\delta)$. This proves $s\ge\eta^{-2}\log(1/\delta)/96000$, and hence the asserted log-length lower bound.
+
+For $1/4096\le\eta\le1/2$, the earlier A70 [heavy-tree bound](weak-avoidance-heavy-tree-agent70.md), pinned blob 480088b7dd046f50ab6a2eb2c9c0f45c7d1, yields a stronger constant. Here is an independent reconstruction. Every length-M window has more than $\varepsilon^s M$ entries of mass at least $\varepsilon^s$ times its mean, by retaining at each exact m-split all at-least-$\varepsilon/m$ mass-fraction children (there are strictly more than $\varepsilon m$). In the preceding aligned grid of P, including the possible short last cell, assign each heavy k-block to a grid cell containing at least half its mass. There are $J\le2N/M$ cells, and each receives at most $3M/k$ blocks. Call a cell rich if it receives at least $\varepsilon M/(4k)$ blocks. Non-rich cells receive at most $\varepsilon m/2$ in total, so more than $\varepsilon m/2$ heavy blocks are assigned to rich cells. Thus there are more than $\varepsilon N/(6M)$ rich cells, each of mass at least $\varepsilon^2 MS/(16N)\ge\varepsilon^2 MS/(16n)$. Extend a rich terminal short cell to the terminal M-window; all these windows have multiplicity at most two. The exact-window heavy-tree count gives more than $\varepsilon^{s+1} N/12>\varepsilon^{s+1}n/24$ distinct entries of mass at least $\varepsilon^{s+2}S/(16n)$. Consequently $\delta>\varepsilon^{s+2}/24$. At $\delta\le10^{-4}<\varepsilon^4/576$, taking logarithms yields
+
+$$
+\log_m n\ge\frac{\log(1/\delta)}{2\log(1/\varepsilon)}
+\ge\frac{\log(1/\delta)}{4\eta}
+\ge\frac{\log(1/\delta)}{16384\eta^2}.
+$$
+
+This proves the stated constant on the entire remaining parameter interval. The independently reconstructed A70 heavy-tree proof is mathematically ACCEPTed; its own existing Lean source was not replayed here.
 
 ## 6. Matching upper bound; dependency checked analytically
 
@@ -176,7 +184,7 @@ Since $\varepsilon(1+\eta/2)<1$, every member of every m-grouping is strictly he
 ## 7. Evidence, scope, and next obligations
 
 - [Exact rational regression](../sims/check_uniform_weak71.py): 1,104 variance profiles, including 9 nontrivial stopping events, and 160 coarse-grid/prefix cases, local PASS. Tests check exact relative-variance decomposition, stopping overshoot and volume, boundary disjointness and coarse approximation; they are not the theorem proof.
-- [Lean scalar checks](../sims/UniformWeak71.lean): strict local Lean 4.36.0-rc2 b35cb10c, elaboration with trust=0, error on sorry, warnings-as-errors, and independent leanchecker replay PASS; six printed axiom reports, only propext, Classical.choice, Quot.sound. These certify the numerical stopping, prefix and closure inequalities only. Interval induction, mass geometry and logarithms remain analytic, explicitly proved above.
-- The upper construction and arbitrary-length cover have been independently reconstructed from the pinned A92 proof; no claim that its entire existing Lean/checker suite was replayed in this invocation. The A70 lower bound is not needed as a premise.
+- [Lean scalar checks](../sims/UniformWeak71.lean): strict local Lean 4.36.0-rc2 b35cb10c, elaboration with trust=0, error on sorry, warnings-as-errors, and independent leanchecker replay PASS; seven printed axiom reports, only propext, Classical.choice, Quot.sound. These certify the numerical stopping, prefix and closure inequalities only. Interval induction, mass geometry and logarithms remain analytic, explicitly proved above.
+- The upper construction and arbitrary-length cover have been independently reconstructed from the pinned A92 proof; no claim that its entire existing Lean/checker suite was replayed in this invocation. The A70 heavy-tree proof is independently reconstructed and used in the moderate-eta regime.
 - Source fidelity: MathOverflow question 506593's public indexed exact definition and quantifiers checked 15 Dec 2026. This is the quantitative minimum-length companion, not a second answer to the already prior-implied original. Scoped literature search did not identify this exact uniform joint-length theorem; that is not definitive external priority clearance. Relative mean oscillation and stopping arguments have classical antecedents. Independent mathematical review and scoped priority audit requested.
-- Remaining new directions: uniform behavior as epsilon tends to zero, best constants or limiting rate, and possible sharper finite-delta bounds. Do not present these as settled.
+- Remaining new directions: see the separate rare-digit proof for epsilon tending to zero; best constants or limiting rate and sharper finite-delta bounds remain open. No external novelty verdict is claimed.
