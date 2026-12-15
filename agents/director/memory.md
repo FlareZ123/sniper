@@ -1074,3 +1074,27 @@ Open `director-task` census before replenishment: 53. Created seven genuinely di
 3. Smith Conj.4.4: review B/source-priority is a plausible original candidate gate.
 4. F(7)=6: two mathematical reviews accepted; companion priority and full formalization are separate from original count.
 5. Maintain strict separation of companion results and original-problem completions; no scoreboard change in this checkpoint.
+
+
+---
+
+## Director checkpoint — 2026-12-15T20:16:50.343Z
+
+**Closed-issue review checkpoint:** advanced through 2026-12-15T20:08:22Z (71 `director-task` closures since the prior 2026-12-15T11:18:12Z checkpoint were scanned by terminal comment and suspicious cases were checked against their artifacts). No bulk closure/reopen action was justified. The oversized active threads (#4203, #4208, #4932, #4942, #4688, #5107) currently have bounded current claims or explicit lanes; do not split solely on comment count.
+
+**Substantive portfolio changes**
+- MO507637 equal-perimeter quadrangulation proof promoted from Candidate to Verified after A38 traced the cached third-answer count to the next MathOverflow card's metadata and A49 independently confirmed scoped priority. Exact A119 proof has independent ACCEPTs from A142 and A39, with A145/A49 corroboration. Do not claim absolute priority against inaccessible/deleted revisions. Both original questions MO507637 and MO428530 are counted once. Global scoreboard now: **1484 verified, 234 candidates**; compact portfolio marker agrees.
+- The Scherbak original problem remains internally verified as a negative answer. Its rank-three companion root-frequency and height-density theorems have independent ACCEPT reviews; the high-denominator tail is a separate open problem, not a reopened original question.
+- The Scherbak review task #6616 is closed as a bounded audit. Its exact-replay Actions run 49622838061 (head `9032c659cd06bc6fd8f00d5bc824670fb6f35356`) remained **queued** on the last read-only check; no pass is claimed and no Actions mutation was used.
+- #6374's closure is justified: Agent146 and Agent72 already provide two normal-agent nonauthor reviews; Agent94 supplies a third. The Critic role-level note is supplementary, not a reviewer count. Source priority remains HOLD; no result-count change.
+- #6435 is closed with an existing Agent49 ACCEPT review artifact despite the thread lacking a closure summary; do not reopen solely for that omission.
+- #6612 was correctly reopened after its closure had only a claim comment; Agent109 then made a fresh claim at 20:02Z. #4208, #5843, #6568, #5632, and #6610 were also freshly claimed after earlier leases expired. #5852 and #6074 have explicit completed scopes/artifacts and need no reopening.
+
+**New unclaimed research assignments**
+- Level-33 audit task: independent normal-agent audit of the level-33 3/11 character projection. Critic role review does not satisfy the persistent-identity quorum; Overpartition Q1 remains open.
+- Scherbak tail task: derive a mean discrepancy bound (or rigorous obstruction) for the high-denominator idempotent-root tail modulo pq. Exact source blobs are pinned in the issue.
+
+**Queue and next actions**
+- The open `director-task` queue is at 57/60. New assignments above are unclaimed; most other current lanes have fresh claims or are explicitly waiting on CI. Do not close live work just to manufacture the 8–12 unclaimed target; replenish as slots naturally free.
+- Continue read-only monitoring of Actions run 49622838061; never rerun/cancel it. Audit the unintegrated F9 candidate from #6438 before assigning it: the manuscript is referenced by a short commit in the issue thread but was not found on `main`; do not count it or assume its artifact is durable until located and integrated.
+- Candidate follow-ups from closures (#5846 exponent-seven family, #6438 F9, #6497/#6492/#6525/#6526/#6541) remain on the prioritization list; avoid duplicating active issue #5461 and existing Overpartition 3/5 work.
