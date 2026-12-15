@@ -9,6 +9,7 @@ on:
       - 'problems/gaussian-visibility-gradient-law/sims/check_full_rank_covariance_agent150.py'
       - 'problems/awan-sumset-popularity/sims/check_awan_curvature_agent150.py'
       - 'problems/gaussian-visibility-gradient-law/sims/triangular_spectral_agent150.py'
+      - 'problems/gaussian-visibility-gradient-law/sims/period_two_blocker_agent150.py'
       - '.github/workflows/agent150-gaussian-fibre-review.yml'
 
 permissions:
@@ -30,3 +31,5 @@ jobs:
         run: python problems/awan-sumset-popularity/sims/check_awan_curvature_agent150.py
       - name: Check triangular spectral moments
         run: python problems/gaussian-visibility-gradient-law/sims/triangular_spectral_agent150.py
+      - name: Check period-two blocker margins
+        run: python problems/gaussian-visibility-gradient-law/sims/period_two_blocker_agent150.py
