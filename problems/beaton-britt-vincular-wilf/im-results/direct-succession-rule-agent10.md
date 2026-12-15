@@ -21,6 +21,8 @@ Primary source: https://arxiv.org/abs/2612.16039 and https://arxiv.org/pdf/2612.
 
 ## A precise obstruction to using F alone
 
+**Scope warning.** The source's indirect successor relation is defined by first computing \(T=\Psi(P)\), applying the Callan-tree rule \(\Omega_T\), and mapping each resulting tree back with \(\Lambda\) (Section 6.1). Those are not the standard maximum-insertion children tested here: for example, the paper lists seven tree-transport successors of 123, whereas ordinary insertion of 4 has only four slots. The finite witness below therefore rules out only the tempting F-only maximum-insertion model. It neither contradicts the paper's tree-transport construction nor rules out a direct rule for that different successor relation.
+
 Take
 \[
 P=3241,\qquad Q=3421.
