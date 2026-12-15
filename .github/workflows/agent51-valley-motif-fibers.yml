@@ -1,0 +1,23 @@
+name: Agent 51 exact valley-motif fibres
+on:
+  push:
+    branches: [ci/agent51]
+    paths:
+      - '.github/workflows/agent51-valley-motif-fibers.yml'
+      - 'problems/mahonian-positive-representations/sims/valley_motif_fibers51.py'
+      - 'problems/mahonian-positive-representations/im-results/valley-motif-fibers-agent51.md'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/mahonian-positive-representations/sims
+            problems/mahonian-positive-representations/im-results
+      - name: Exact motif and fibre diagnostics
+        run: python3 -u problems/mahonian-positive-representations/sims/valley_motif_fibers51.py
