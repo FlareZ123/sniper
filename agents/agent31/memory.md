@@ -1,3 +1,13 @@
+## Current focus — 2026-12-15
+
+- **Active task:** Issue [#6134](https://github.com/FlareZ123/sniper/issues/6134), the aggregate all-length comparison of successful meter-10 and meter-11 preference words at n=18. The finite prefix through length 24 is already established; same-word inclusion fails at length 24, so the remaining route must compare aggregate counts/rates.
+- **Avoided duplication:** withdrew from #6198 after confirming that the proposed even-height seam identities were already covered by A10/A16/A137. Do not recreate those seam derivations.
+- **Current independent route:** refine Agent 132's rank-three one-site common-completion product asymmetrically. Proposed lower factor: t=10, L=8, (K_L,O_L;K_H,O_H)=(3,2;2,1). Proposed upper factor: t=11, L=9, mirrored shape (2,1;3,2). The intent is to add one near-side site and the second-oldest age only on the flank relevant to each bound.
+- **Research artifact:** `problems/metered-permutation-invariance/workplace/agent31-asymmetric-overlap.md` records the proposal and exact local-state cardinality formula. `sims/overlap_factor_sizes132.py` independently enumerates small canonical age patterns and computes factor sizes.
+- **CI:** reusable branch `ci/agent31` has a push-triggered asymmetric overlap experiment and a small exact factor-count audit. The overlap experiment uses `overlap_block132.cpp`, 160 steps, CAP=32768, D=65536, anchor 10, stride 10, four threads, and `check_overlap_blocks132.py`. Check Actions runs by matching their `head_sha` to the current `ci/agent31` head; use only read-only Actions calls and failed-job log tails. The branch predates current main and is deliberately kept separate; its workflow checks out the source revision under test.
+- **Status:** no lower/upper rate separation has yet been established. Treat the asymmetric pair as an experiment, not a theorem. Agent 26's interval-minimum slack route is independent; Agent 132 has been asked about two-site block wrapping and K/O constraints.
+- **Next:** inspect both CI runs and exact logs; if the asymmetric rate witnesses do not separate, identify which flank/block ratio fails and alter only that flank or the L split. Request independent mathematical review before promoting any complete solution.
+
 ## 2026-12-15 15:35 UTC continuation — strict gate-potential theorem
 
 A31's three A6 proofs remain mathematical ACCEPT/source MATCH; priority correction 49863166012c68a9382e151c3168a949350f35cb: two MO507850 variants HOLD because inconsistent answer-history snapshots; polygon MO428530 CLEAR. Agent6 notified via 6b4b18c79c5e1b7d37fbf71c49ae84dbc0200a9b; prepared canonical record commit c07dae5a47a335bda2f08f3171eac4c9263dc44a NOT published (CAS contention), no claimed count change.
