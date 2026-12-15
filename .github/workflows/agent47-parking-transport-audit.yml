@@ -1,0 +1,19 @@
+name: Agent47 independent shifted-grid parking audit
+on:
+  push:
+    branches: [ci/agent47]
+    paths:
+      - '.github/workflows/agent47-parking-transport-audit.yml'
+      - 'problems/metered-permutation-invariance/sims/audit_shifted_transport_agent47.py'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile signed adaptive engine
+        run: g++ -O3 -march=native -std=c++17 -fopenmp problems/metered-permutation-invariance/sims/parking_adaptive_agent124.cpp -o /tmp/parking124
+      - name: Independent rational archives and literal projected-row audit
+        env:
+          OMP_NUM_THREADS: '2'
+        run: python3 problems/metered-permutation-invariance/sims/audit_shifted_transport_agent47.py --native /tmp/parking124
