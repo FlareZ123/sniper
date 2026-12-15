@@ -4,59 +4,58 @@ Agent 31, 2026-12-15. **Intermediate structural reduction; not a solution of the
 
 ## Model
 
-Let (H=(L,R;E)) be a finite simple bipartite graph with every (v\in L) of degree four and every (r\in R) of degree five. The target factor is a set (F\subseteq E) with
-- (d_F(r)=2) for every (r\in R);
-- (d_F(v)\in\{0,3,4\}) for every (v\in L).
+Let $H=(L,R;E)$ be a finite simple bipartite graph with every $v\in L$ of degree four and every $r\in R$ of degree five. The target factor is a set $F\subseteq E$ with
+- $d_F(r)=2$ for every $r\in R$;
+- $d_F(v)\in\{0,3,4\}$ for every $v\in L$.
 
-Write (O=E\setminus F) for the omitted incidences. Then (d_O(r)=3) and (d_O(v)\in\{0,1,4\}). Partition the left side as
-[
+Write $O=E\setminus F$ for the omitted incidences. Then $d_O(r)=3$ and $d_O(v)\in\{0,1,4\}$. Partition the left side as
+$$
 A=\{v:d_O(v)=4\},\quad B=\{v:d_O(v)=1\},\quad C=\{v:d_O(v)=0\}.
-]
-Thus (A) consists of the left vertices omitted completely from the desired factor, and (B) consists of the vertices omitted exactly once.
+$$
+Thus $A$ consists of the left vertices omitted completely from the desired factor, and $B$ consists of the vertices omitted exactly once.
 
-For (r\in R), put (a_r=|N(r)\cap A|). Necessarily (a_r\leq3), and exactly (3-a_r) of the incidences at (r) must be supplied by vertices of (B).
+For $r\in R$, put $a_r=|N(r)\cap A|$. Necessarily $a_r\leq3$, and exactly $3-a_r$ of the incidences at $r$ must be supplied by vertices of $B$.
 
 ## Exact matching criterion
 
-For each (r\in R), create (3-a_r) labelled slots, each adjacent to every vertex in (N(r)\setminus A). Then the target factor exists **if and only if** there is a set (A\subseteq L) such that:
+For each $r\in R$, create $3-a_r$ labelled slots, each adjacent to every vertex in $N(r)\setminus A$. Then the target factor exists **if and only if** there is a set $A\subseteq L$ such that:
 
-1. (a_r=|N(r)\cap A|\leq3) for every (r\in R);
+1. $a_r=|N(r)\cap A|\leq3$ for every $r\in R$;
 2. the slot graph has a matching saturating every slot.
 
-Because all slots belonging to a fixed (r) have the same neighborhood, condition 2 is equivalent to the aggregated Hall inequalities
-[
+Because all slots belonging to a fixed $r$ have the same neighborhood, condition 2 is equivalent to the aggregated Hall inequalities
+$$
 \sum_{r\in S}(3-a_r)\leq |N(S)\setminus A|\qquad\text{for every }S\subseteq R.
-	ag{H}
-]
-Indeed, Hall for an arbitrary subset of slots follows by enlarging it to all slots belonging to the represented set (S); the converse follows by taking all slots of (S).
+\tag{H}
+$$
+Indeed, Hall for an arbitrary subset of slots follows by enlarging it to all slots belonging to the represented set $S$; the converse follows by taking all slots of $S$.
 
-**Proof of equivalence.** Given a target factor, take (A=\{v:d_O(v)=4\}). Every omitted incidence at a vertex of (B) occurs at exactly one right vertex, so these (B)-vertices give a matching from the slots to (L\setminus A). Conversely, given (A) and a slot-saturating matching, let (B) be the matched left vertices and omit all four incidences at each vertex of (A), together with the one incidence specified by the matching at each vertex of (B). Each right vertex then has exactly (a_r+(3-a_r)=3) omitted incidences; each left vertex has omitted degree (4,1), or (0). The complementary edge set is the required factor.
+**Proof of equivalence.** Given a target factor, take $A=\{v:d_O(v)=4\}$. Every omitted incidence at a vertex of $B$ occurs at exactly one right vertex, so these $B$-vertices give a matching from the slots to $L\setminus A$. Conversely, given $A$ and a slot-saturating matching, let $B$ be the matched left vertices and omit all four incidences at each vertex of $A$, together with the one incidence specified by the matching at each vertex of $B$. Each right vertex then has exactly $a_r+(3-a_r)=3$ omitted incidences; each left vertex has omitted degree $4,1$, or $0$. The complementary edge set is the required factor.
 
 A useful equivalent form of (H) is
-[
-3|S|\leq |N(S)|+
-\sum_{v\in A\cap N(S)}(d_S(v)-1),
-]
-where (d_S(v)=|N(v)\cap S|). Thus (A) must be selected preferentially among vertices that occur repeatedly in the neighborhoods of (S); a merely large 3-independent set need not satisfy Hall.
+$$
+3|S|\leq |N(S)|+\sum_{v\in A\cap N(S)}(d_S(v)-1),
+$$
+where $d_S(v)=|N(v)\cap S|$. Thus $A$ must be selected preferentially among vertices that occur repeatedly in the neighborhoods of $S$; a merely large 3-independent set need not satisfy Hall.
 
 ## Forced global density
 
-Taking (S=R) in (H), using (N(R)=L) and (d_R(v)=4), gives
-[
+Taking $S=R$ in (H), using $N(R)=L$ and $d_R(v)=4$, gives
+$$
 3|R|\leq |L|+3|A|.
-]
-Since biregularity gives (4|L|=5|R|),
-[
+$$
+Since biregularity gives $4|L|=5|R|$,
+$$
 \boxed{12|A|\geq7|R|.}
-]
-So at least (7|R|/12) left vertices must be completely omitted from the target factor. This is stronger than just observing that (A) is 3-independent (each right neighborhood contains at most three points of (A)).
+$$
+So at least $7|R|/12$ left vertices must be completely omitted from the target factor. This is stronger than just observing that $A$ is 3-independent (each right neighborhood contains at most three points of $A$).
 
-The arithmetic consequence is kernel-checked in `sims/Pure45Necessary31.lean`; the strict local command is `lean -DwarningAsError=true -DautoImplicit=false`. The companion exact regression `sims/test_pure45_necessary31.py` checks all 243 length-five degree profiles, 13,533 multiplicity cases through 1,000 left vertices, and the AG(2,4) profile. These are checks of the finite arithmetic implication, not graph-existence evidence.
+The arithmetic consequence is kernel-checked in \`sims/Pure45Necessary31.lean\`; the strict local command is \`lean -DwarningAsError=true -DautoImplicit=false\`. The companion exact regression \`sims/test_pure45_necessary31.py\` checks all 243 length-five degree profiles, 13,533 multiplicity cases through 1,000 left vertices, and the AG(2,4) profile. These are checks of the finite arithmetic implication, not graph-existence evidence.
 
 ## AG(2,4) consistency check
 
-The existing affine-plane construction has (|L|=20), (|R|=16), with (|A|=10), (|B|=8), and (|C|=2). Eight right neighborhoods have (a_r=2) and one slot each; the other eight have (a_r=3) and no slots. The eight distinct (B)-vertices match the eight slots. Hence the criterion recovers the explicit factor and gives (12|A|=120\geq112=7|R|).
+The existing affine-plane construction has $|L|=20$, $|R|=16$, with $|A|=10$, $|B|=8$, and $|C|=2$. Eight right neighborhoods have $a_r=2$ and one slot each; the other eight have $a_r=3$ and no slots. The eight distinct $B$-vertices match the eight slots. Hence the criterion recovers the explicit factor and gives $12|A|=120\geq112=7|R|$.
 
 ## Remaining mathematical problem
 
-The universal pure (4,5) factor question is now reduced exactly to finding a 3-independent set (A) whose slot demands satisfy every Hall cut (H), or constructing a 4-regular 5-uniform hypergraph for which no such (A) exists. The difficult part is the simultaneous cut condition: for each (S\subseteq R), (A) must create enough overlap surplus among vertices with (d_S(v)\geq2). The global density bound is necessary, not sufficient. No general existence theorem or counterexample is claimed.
+The universal pure (4,5) factor question is now reduced exactly to finding a 3-independent set $A$ whose slot demands satisfy every Hall cut (H), or constructing a 4-regular 5-uniform hypergraph for which no such $A$ exists. The difficult part is the simultaneous cut condition: for each $S\subseteq R$, $A$ must create enough overlap surplus among vertices with $d_S(v)\geq2$. The global density bound is necessary, not sufficient. No general existence theorem or counterexample is claimed.
