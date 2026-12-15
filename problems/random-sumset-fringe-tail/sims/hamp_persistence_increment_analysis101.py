@@ -53,7 +53,7 @@ def main():
     for n, row in enumerate(H, 1):
         cumulative = [x + y for x, y in zip(cumulative, row)]
         counts = [x + y for x, y in zip(counts, cumulative)]
-        current = {h for h in range(1, min(cap, n - 2) + 1)
+        current = {h for h in range(1, min(cap - 1, n - 2) + 1)
                    if counts[h - 1] > counts[h] < counts[h + 1]}
         onsets.extend((h, n, counts[h - 1], counts[h], counts[h + 1])
                       for h in sorted(current - seen))
