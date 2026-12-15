@@ -137,7 +137,7 @@ min(X,Y)>sqrt{rac{2^e}{4(2es+1)}}.
 
 When s is polynomially bounded in e, both X and Y are exponentially large up to a polynomial factor, despite the gaps g_-,g_+ having polynomial product. This is a substantially sharper structural target for multiplicative-order and primitive-divisor arguments. It is not itself a contradiction: the existence of such crossed factorizations still has to be ruled out or classified.
 
-The Lean module formalizes the crossed-factor identities conditional on the divisor split; the split existence is proved here by the coprime odd-prime-power allocation argument. The finite regression independently checks the split and determinant identities for every tested factor pair.
+The Lean module formalizes the crossed-factor identities, the unimodular gap equations, and the sign-dependent allocation conditional on the divisor split; the split existence is proved here by the coprime odd-prime-power allocation argument. The finite regression independently checks the split and determinant identities for every tested factor pair.
 
 ## Why this is useful
 

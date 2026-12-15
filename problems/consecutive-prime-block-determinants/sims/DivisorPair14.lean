@@ -115,4 +115,66 @@ theorem sum_congruence (e s : Nat) (z : Int)
   rw [hz, Int.pow_succ]
   simp [Int.mul_add, Int.mul_comm, Int.mul_left_comm, Int.two_mul]
 
+theorem unimodular_gaps (z e s X Y A B gm gp : Int)
+    (hc1 : (B-X)*(A-Y)=2*z)
+    (hc2 : Y*(B-X)-X*(A-Y)=2)
+    (hm : B-X=2*gm) (hp : A-Y=2*gp)
+    (hz : z=4*e*s) :
+    Y*gm-X*gp=1 ∧ gm*gp=2*e*s := by
+  constructor
+  · have h : 2*(Y*gm-X*gp)=2 := by
+      calc
+        2*(Y*gm-X*gp) = Y*(2*gm)-X*(2*gp) := by
+          simp [Int.mul_sub, Int.mul_assoc, Int.mul_comm]
+        _ = 2 := by rw [← hm, ← hp]; exact hc2
+    exact Int.mul_left_cancel h
+  · have h : 4*(gm*gp)=4*(2*e*s) := by
+      calc
+        4*(gm*gp) = (2*gm)*(2*gp) := by simp [Int.mul_assoc]
+        _ = (B-X)*(A-Y) := by rw [← hm, ← hp]
+        _ = 2*z := hc1
+        _ = 4*(2*e*s) := by rw [hz]; simp [Int.mul_assoc]
+    exact Int.mul_left_cancel h
+
+theorem source_sign_allocation (e s V t X Y gm gp : Int)
+    (hsource : 2*e*V+t = Y*gm+X*gp+4*e*s)
+    (hdet : Y*gm-X*gp=1) :
+    (t=1 -> Y*gm=e*(V-2*s)+1 ∧ X*gp=e*(V-2*s)) ∧
+    (t=-1 -> Y*gm=e*(V-2*s) ∧ X*gp=e*(V-2*s)-1) := by
+  let C : Int := e*(V-2*s)
+  have hsum : Y*gm+X*gp = 2*C+t := by
+    calc
+      Y*gm+X*gp = (Y*gm+X*gp+4*e*s)-4*e*s := by rw [Int.add_sub_cancel]
+      _ = (2*e*V+t)-4*e*s := by rw [hsource]
+      _ = 2*C+t := by
+        simp [C, Int.mul_sub, Int.mul_assoc, Int.mul_comm, Int.add_assoc]
+  have hY2 : 2*(Y*gm)=2*C+t+1 := by
+    calc
+      2*(Y*gm) = (Y*gm+Y*gm) := by rw [Int.two_mul]
+      _ = (Y*gm-X*gp)+(Y*gm+X*gp) := by symm; exact add_pair_cancel (Y*gm) (X*gp)
+      _ = (Y*gm+X*gp)+(Y*gm-X*gp) := by rw [Int.add_comm]
+      _ = 2*C+t+1 := by rw [hsum,hdet]; simp [Int.add_assoc]
+  have hX2 : 2*(X*gp)=2*C+t-1 := by
+    calc
+      2*(X*gp) = X*gp+X*gp := by rw [Int.two_mul]
+      _ = (Y*gm+X*gp)-(Y*gm-X*gp) := by symm; exact sub_pair_cancel (Y*gm) (X*gp)
+      _ = 2*C+t-1 := by rw [hsum,hdet]
+  constructor
+  · intro ht
+    constructor
+    · have h : 2*(Y*gm)=2*(C+1) := by rw [hY2, ht]; simp [Int.two_mul, Int.add_assoc]
+      have hc : Y*gm=C+1 := Int.mul_left_cancel h
+      simpa [C] using hc
+    · have h : 2*(X*gp)=2*C := by rw [hX2, ht]; simp [Int.two_mul, Int.add_assoc]
+      have hc : X*gp=C := Int.mul_left_cancel h
+      simpa [C] using hc
+  · intro ht
+    constructor
+    · have h : 2*(Y*gm)=2*C := by rw [hY2, ht]; simp [Int.two_mul, Int.add_assoc]
+      have hc : Y*gm=C := Int.mul_left_cancel h
+      simpa [C] using hc
+    · have h : 2*(X*gp)=2*(C-1) := by rw [hX2, ht]; simp [Int.two_mul, Int.sub_eq_add_neg, Int.add_assoc]
+      have hc : X*gp=C-1 := Int.mul_left_cancel h
+      simpa [C] using hc
+
 end PrimeBlockDivisorPair14
