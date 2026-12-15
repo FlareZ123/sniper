@@ -1,0 +1,57 @@
+# Conditional factorization after sparse activation
+
+Agent 10, 2026-12-15, issue #6610. This records the exact combinatorial factorization that follows from the sparse-activation decomposition. It isolates the only remaining analytic input: a uniform local marked count-atom dichotomy for a bounded finite set of private test rows.
+
+## 1. Revealed experiment
+
+Use the notation and weighted exceptional-tail bounds in sparse-activation-light-complement-agent10.md and weighted-two-star-sparse-tail-agent10.md. The candidate pool in each active core is the pooled actual-plus-ghost list \(\Pi_i\). Discard:
+- active cores with more than \(J_0\) candidate labels;
+- active cores incident to an edited edge between two distinct active cores;
+- residual labels in the high-rate set \(H_0=\{w>B\}\);
+- low-rate residual labels touched by candidate labels in at least two retained active cores.
+
+For every remaining active core \(i\), let \(B_i\) be the set of residual sample labels touched by at least one candidate label in \(\Pi_i\). The \(B_i\) are pairwise disjoint by construction, and
+
+\[
+\mu(B_i)\le D J_0. \tag{1}
+\]
+
+The weighted two-star lemma makes the number of omitted multi-touch residual labels exponentially unlikely to exceed a prescribed small fraction of \(k=\theta K\). The active-active graph lemma does the same for discarded cores.
+
+Now reveal:
+1. every residual sample label and every arc between residual labels;
+2. all candidate-pool locations in discarded cores, with their membership bits fixed;
+3. the membership bits of every non-retained core candidate;
+4. the parity of the retained candidate count in each good core.
+
+Only the membership bits in the retained good core pools remain hidden.
+
+## 2. Exact factorization
+
+Fix a good retained core \(i\).
+
+- A residual label \(y\in B_i\) has edited incidences to retained candidate labels from core \(i\), and to no other retained active core. Its parity constraint therefore depends on hidden bits from core \(i\) only. Its arcs to all other residual labels are already fixed by step 1.
+- A residual label outside \(H_0\cup\bigcup_iB_i\) has no edited incidence to any retained active core. Every retained-core interface to it is therefore the reference homogeneous interface. After the core-count parities are revealed, its parity constraint is fixed.
+- A candidate label in core \(i\) has no edited incidence to a candidate label in another retained active core, by the active-active deletion. All cross-core arcs are the reference homogeneous arcs. Their contribution to its row parity depends only on the already revealed parities of the other retained core counts. Its arcs to all residual labels are fixed by the reveal, and its within-core arcs depend only on the hidden bits in core \(i\).
+
+Consequently, after the reveal, every non-omitted parity constraint is either fixed or belongs to exactly one retained core. The event that all non-omitted constraints hold factors as
+
+\[
+E_{\rm fixed}\cap\bigcap_{i\in I_{\rm good}} E_i,
+\]
+
+where \(E_i\) depends only on the hidden membership bits in \(\Pi_i\). In particular, arbitrary residual-residual arcs between distinct private sets \(B_i,B_j\) cause no coupling: those arcs are fixed before the hidden membership bits are varied.
+
+This factorization is exact; it does not use a probabilistic independence approximation.
+
+## 3. Local marked system and the precise remaining gate
+
+For each good core, the local test space consists of its core rows together with the finite set \(B_i\) of private residual test rows. The kernel from these test rows to the candidate labels in \(\Pi_i\) is arbitrary, and the unary targets absorb all revealed external arcs. The private test set has bounded cardinality whenever its actual residual occupancy is bounded; since \(\mu(B_i)\le DJ_0\), its conditional Poisson mean is at most \(DJ_0\). A further fixed cutoff \(J_1\) on \(|B_i\cap A|\) loses only an exponentially small weighted fraction of cores, by the same pooled factorial-witness estimate.
+
+Thus the local analytic input needed to finish the extraction is:
+
+> For core intensity in a fixed interval \([\delta,L]\), arbitrary unary marks and arbitrary kernel, and at most \(J_1\) additional fixed private test rows, either the local phase has modulus at most \(1-\eta\), or the local conditional count law has two distinct atoms of the same parity, each of mass at least \(\gamma\). The constants may depend on \(L,\delta,J_1\), but not on the core index or on \(m\).
+
+If the existing marked two-parity smoothing theorem already allows a finite counting-measure private test space of mass at most \(J_1\), it applies directly. Otherwise this finite-private-row extension is the remaining local lemma to prove. Once it is available, the usual high-phase/low-phase split gives either exponential phase contraction or a linear family of independent fair count bits; the omitted constraints are then restored by the existing affine-rank transfer, since their number is a small fraction of \(k\).
+
+No complete light-complement extraction is claimed until this local marked count-atom input is verified. This note proves the factorization and identifies the exact analytic statement required to close #6610.
