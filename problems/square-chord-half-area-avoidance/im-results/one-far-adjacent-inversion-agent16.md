@@ -60,4 +60,6 @@ w = exp(-(U+V)/(2*alpha))*sqrt(cosh(V)/cosh(U)).
 ```
 The cross-multiplied equations remain primary at the exceptional boundary |A|=1 or |B|=1.
 
+An important separability feature is that, at fixed q, L and B depend only on x, while L2 and A depend only on y. Thus the two equations couple two one-variable functions rather than four independent switches. This is a promising structure for monotonicity arguments, interval elimination, and certified root isolation.
+
 Consequently, the four-switch stationary problem reduces to two scalar equations in x,y,q after substituting the explicit L(x,q), L2(y,q), z=L2-y, w=L-x, A, and B. This is the preferred starting point for interval isolation or monotonicity analysis. The reduction assumes the reflection-symmetric FNNN ansatz; no conclusion about nonsymmetric global maximizers follows.
