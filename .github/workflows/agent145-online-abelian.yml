@@ -1,0 +1,33 @@
+name: Agent145 independent online abelian Thue theorem
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - '.github/workflows/agent145-online-abelian.yml'
+      - 'problems/online-abelian-thue-game/sims/OnlineAbelian145.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/online-abelian-thue-game/sims/OnlineAbelian145.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Independent full proof and separate kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd 'problems/online-abelian-thue-game/sims'
+          test "$(git hash-object OnlineAbelian145.lean)" = 319b97aa9cd1542f19aa70e31574c6d9455ff2e6
+          export LEAN_PATH="$PWD"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o OnlineAbelian145.olean OnlineAbelian145.lean | tee lean145.log
+          leanchecker --verbose OnlineAbelian145
+          test "$(grep -c '^.OnlineAbelian145\.' lean145.log)" = 5
+          ! grep -E 'sorryAx|ofReduceBool|admit' lean145.log
