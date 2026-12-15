@@ -1,0 +1,23 @@
+name: agent54 five-unit scalar row slots
+on:
+  push:
+    branches: [ci/agent54]
+    paths:
+      - 'problems/edge-mapping-exclusive-ps/sims/five_unit_ledger54.py'
+      - '.github/workflows/agent54-five-unit-ledger.yml'
+permissions:
+  contents: read
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/edge-mapping-exclusive-ps/sims
+      - run: python3 problems/edge-mapping-exclusive-ps/sims/five_unit_ledger54.py --output /tmp/ledger54.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: five-unit-no-mutual-ledger
+          path: /tmp/ledger54.json
