@@ -21,6 +21,8 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Check finite F2 coefficient-pattern theorem
         run: lean problems/threshold-adjacency-integral-synthesis/sims/FourBlockOdd2adicAgent149.lean
+      - name: Check Pell recurrence and Vieta identities
+        run: lean problems/threshold-adjacency-integral-synthesis/sims/PellFourBlockFamilyAgent149.lean
       - name: Replay general odd four-block 2-adic restrictions
         run: python3 problems/threshold-adjacency-integral-synthesis/sims/four_block_odd_2adic_agent149.py
       - name: Replay symmetric four-block mod-16 filter
