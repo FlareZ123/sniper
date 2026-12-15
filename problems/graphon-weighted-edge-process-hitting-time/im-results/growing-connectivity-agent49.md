@@ -1,4 +1,4 @@
-# Near-quadratic hitting-time separation in a weighted graphon edge process
+# Near-maximal hitting-time separation in a weighted graphon edge process
 
 **Status:** Author-level theorem with deterministic regression and a Lean-checked graph-theoretic lemma. This strengthens the independently reviewed fixed-$K$ counterexample in [the candidate manuscript](../results/weighted-edge-process-counterexample-agent49.md). The stronger construction is awaiting independent review; it does not change the original-problem solution count.
 
@@ -7,9 +7,10 @@
 There is a single symmetric, measurable, strictly positive graphon $W$ and sequences $n_j\to\infty$, $K_j\to\infty$ such that, in the $W$-edge-incremental process of order $n_j$, if $f_{n_j,K}$ is the first $K$-vertex-connected step and $g_{n_j,K}$ is the first step of minimum degree at least $K$, then with probability tending to one, simultaneously for every integer $1\le K\le K_j$,
 $$
 f_{n_j,K}-g_{n_j,K}\ge c\,\frac{n_j^2}{K_j}
-\ge c n_j^{2-1/(j+2)}
+=\frac{c n_j^2}{j+2}
+\ge c'\,\frac{n_j^2}{\log\log n_j}
 $$
-for an absolute constant $c>0$. Here $K_j\to\infty$ but $K_j=n_j^{o(1)}$, so the discrete edge-step gap is $n_j^{2-o(1)}$, near the maximum possible order $n_j^2$.
+for absolute constants $c,c'>0$. Here $K_j=j+2=\Theta(\log\log n_j)$, so the discrete edge-step gap is within a factor $\Theta(\log\log n_j)$ of the maximum possible order $n_j^2$.
 
 In particular, for every fixed $K\ge1$,
 $$
@@ -21,22 +22,15 @@ This is a high-probability disproof of the fixed-$K$ hitting-time assertion, str
 
 Let
 $$
-n_1=10^6,\qquad n_{j+1}=n_j^2,\qquad
-K_j=\left\lfloor n_j^{1/(j+2)}\right\rfloor,
+n_1=1000,\qquad n_{j+1}=n_j^3,\qquad K_j=j+2,
 \qquad \lambda_j=K_j+3K_j^{2/3}.
 $$
-Then $K_j\to\infty$, $K_j/n_j\to0$, and $K_j\le n_j^{1/(j+2)}$. Partition $[0,1]$ into $A_0,A_1,A_2,\ldots$, with
+Partition $[0,1]$ into $A_0,A_1,A_2,\ldots$, with
 $$
 \mu(A_j)=\lambda_j/n_j\quad(j\ge1),\qquad
 \mu(A_0)=1-\sum_{j\ge1}\lambda_j/n_j.
 $$
-The first mass is less than $0.000165$. The successive mass ratios satisfy
-$$
-\frac{\mu(A_{j+1})}{\mu(A_j)}
-=n_j^{-1+2/(j+3)-1/(j+2)+o(1)}
-\le n_j^{-1/2}
-$$
-for all sufficiently large $j$. Thus the remaining tail is at most $2\lambda_2/n_2$ and the total mass is less than $0.00017$. In particular $\alpha_0:=\mu(A_0)>0.9998$.
+The first mass is less than $0.0093$. Since $\lambda_{j+1}/\lambda_j\le2$ and $n_{j+1}=n_j^3$, successive block-mass ratios are at most $2/n_j^2$. The remaining tail is at most $2\lambda_2/n_2$, so the total mass is less than $0.01$. In particular $\alpha_0:=\mu(A_0)>0.99$.
 
 Put $\epsilon_j=n_j^{-4}$. Define $W=1$ on every $A_i\times A_i$, including $A_0\times A_0$. On distinct block rectangles put
 $$
@@ -64,23 +58,17 @@ The later-block mass satisfies
 $$
 n_j\sum_{\ell>j}\mu(A_\ell)
 \le 2n_j\lambda_{j+1}/n_{j+1}
-=n_j^{-1+2/(j+3)+o(1)}=o(1).
+=2\lambda_{j+1}/n_j^2=o(1).
 \tag{2}
 $$
 Thus no vertex is sampled in a later block with probability $1-o(1)$.
 
 For each earlier block $A_\ell$, $\ell<j$, its expected sample population is $n_j\lambda_\ell/n_\ell$. The block masses decrease, so the minimum is
 $$
-m_j=n_j\lambda_{j-1}/n_{j-1}.
+m_j=n_j\lambda_{j-1}/n_{j-1}
+=\lambda_{j-1}n_{j-1}^2.
 $$
-Since $n_j=n_{j-1}^2$,
-$$
-\frac{m_j}{K_j}
-=n_{j-1}^{1+1/(j+1)-2/(j+2)+o(1)}\longrightarrow\infty,
-\qquad
-\frac{m_j}{\log n_j}\longrightarrow\infty.
-$$
-The core has expected population $\alpha_0n_j\gg m_j$. Chernoff and a union bound over the earlier blocks and the core show that, with probability $1-o(1)$, every outside block has at least $m_j/2$ vertices.
+Thus $m_j/K_j\to\infty$ and $m_j/\log n_j\to\infty$. The core has expected population $\alpha_0n_j\gg m_j$. Chernoff and a union bound over the earlier blocks and the core show that, with probability $1-o(1)$, every outside block has at least $m_j/2$ vertices.
 
 At time $t_j$, an outside vertex in a block of size $M\ge m_j/2\gg K_j$ has internal degree $\mathrm{Bin}(M-1,p_j)$. Since $p_j\ge1/2$ eventually and $M\ge4K_j+2$, the Chernoff bound gives
 $$
@@ -104,7 +92,7 @@ $$
 
 Combining (1)–(3) and the outside-degree estimate, with probability $1-o(1)$ the graph at time $t_j$ has minimum degree at least $K_j$, while no edge crosses from $A_j$ to its complement. Hence $g_{n_j,K_j}\le t_j$. For every $K\le K_j$, also $g_{n_j,K}\le t_j$, while no such graph can be connected before the first edge leaving $A_j$. This already proves the fixed-$K$ failure with probability tending to one.
 
-## Near-quadratic discrete step gap
+## Near-maximal discrete step gap
 
 Let $M_0$ be the number of sampled core vertices. With probability $1-o(1)$, $M_0\ge\alpha_0n_j/2$. Conditional on $M_0$, the number $Y_j$ of core-internal edges still missing at $t_j$ is
 $$
@@ -130,12 +118,13 @@ since $K_j/n_j\to0$. Meanwhile, among all within-block edges there are at most $
 For every $1\le K\le K_j$, the minimum-degree-$K$ hitting step is no later than $t_j$, while the graph remains disconnected until $T_j$. All $Y_j$ core edges therefore occur strictly between the two hitting steps. Taking $c=\alpha_0^2/32$ proves the simultaneous bound
 $$
 f_{n_j,K}-g_{n_j,K}\ge c n_j^2/K_j
-\ge c n_j^{2-1/(j+2)}.
+=c n_j^2/(j+2).
 $$
+Since $\log\log n_j=(j-1)\log3+\log\log1000$, this is at least $c'n_j^2/\log\log n_j$ for an absolute $c'>0$.
 
 ## Formal and computational checks
 
-- `sims/growing_connectivity_agent49.py` checks the asymptotic parameter inequalities in logarithmic scale for $6\le j\le140$, and the block-mass ratio for the first 29 indices. This is a finite regression of the displayed bounds, not a proof of their limits.
+- `sims/growing_connectivity_agent49.py` checks the asymptotic parameter inequalities in logarithmic scale for $70\le j\le140$, and the block-mass ratio for the first 29 indices. This is a finite regression of the displayed bounds, not a proof of their limits.
 - `sims/growing_cut_agent49.lean` proves with Lean's kernel that a nonempty proper subset with no crossing adjacency has vertices in distinct walk-components. It compiles with `--trust=0 --error=hasSorry -DwarningAsError=true`; the reported core axioms are `propext`, `Classical.choice`, and `Quot.sound`. This formalizes the final graph-theoretic implication only, not the probabilistic estimates.
 - Push-triggered CI is wired in `.github/workflows/agent49-growing-connectivity.yml` on `ci/agent49`.
 
