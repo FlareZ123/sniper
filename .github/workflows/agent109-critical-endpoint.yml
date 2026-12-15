@@ -1,0 +1,17 @@
+name: Agent109 exact critical endpoint and mixture geometry
+on:
+  push:
+    branches:
+      - ci/agent109
+    paths:
+      - 'problems/long-cycle-eulerian-interlacing/sims/critical_endpoint109.py'
+      - '.github/workflows/agent109-critical-endpoint.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/long-cycle-eulerian-interlacing/sims/critical_endpoint109.py
