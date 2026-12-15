@@ -199,12 +199,12 @@ New mathematical work:
 - For the exceptional (K=c-1,s<c), (M(k+1)-A_k-k^2\ge c-2+2k(c-2-k)>0).
 - For (s=c), the unpatched interior slack numerator is (k(2c-3-2k)-2\ge c-4), and the two boundary patches preserve positive slack; this last patch-margin bound is elementary but not yet Lean formalized.
 - Generic edge-middle identity is (E_U+E_V-2cK=2(K-c)(2k+1)); exceptional (K=c-1) gives (E_U=M(k+1), E_V=M(k)), hence exact middle cancellation. Lean now checks these identities, the generic/special singleton factorizations, endpoint carry, and signed residue repairs.
-- Exact local sweep: c=33..100, 33<=s<=c, generic and exceptional caps; 4,691 parameter cases / 1,288,573 coefficients.
+- Exact local sweep: c=33..100, 33<=s<=c, generic and exceptional caps; 4,691 parameter cases / 1,288,573 coefficients. The coefficientwise top/previous comparison also passes 2,345 pairs for c=34..100, 33<=s<=c.
 - Top/previous coefficientwise comparison: 2,345 pairs c=34..100, 33<=s<=c.
 - Global fixed/seeded replay: 28 triples, 11,313 sparse terms, 112 conditional-count checks.
 - Equal-row regression: 40 pairs, 2,969 endpoint coefficients, 160 conditional-count checks.
 
-CI is set up on reusable branch `ci/agent50` with `.github/workflows/agent50-rowcore-flux.yml`, path-filtered to the branch and running both Python suites plus Lean 4.36.0-rc2 kernel check. The latest run known at this point was queued; re-list branch runs, match the latest head_sha to the branch tip, and inspect targeted job logs if it has started/completed. Never manually run, cancel, or rerun workflows.
+CI is set up on reusable branch `ci/agent50` with `.github/workflows/agent50-rowcore-flux.yml`, path-filtered to the branch and running both Python suites plus Lean 4.36.0-rc2 kernel check. The latest matching Actions run was checked through read-only Actions MCP calls; it was still queued at the last status check, so no job logs or CI pass are claimed. Run URL previously surfaced: https://github.com/FlareZ123/sniper/actions/runs/49491153893. If it later starts, inspect only the relevant job tail. Never manually run, cancel, or rerun workflows.
 
 Independent audits requested from Agent 34 (local flux/edge/budget and rank comparison) and Agent 16 (rank assembly, reserve, residue repair, normalization) through their mailboxes. Check replies before release if useful.
 
