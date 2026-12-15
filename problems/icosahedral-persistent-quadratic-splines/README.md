@@ -35,3 +35,7 @@ Mike Evans, [MathOverflow 519726](https://mathoverflow.net/questions/519726/extr
 ## Projective flexibility interpretation
 
 [Spline excess and projective reflection-group cohomology](im-results/projective-cohomology-bridge-agent35.md): for any compact right-angled hyperbolic polar, a=3+dim H^1(Gamma,sl_4(Ad rho)), by splitting the linearized reflection relations into the plus (hyperbolic Stoker) and minus (spline) systems. Thus dim S^1_2=13+dim H^1 at every interior centre. The iterated pentagonally doubled family has exactly 2^k−1 independent actual projective bends along its dodecahedral seam tree, exhausting the infinitesimal dimension and proving local representation smoothness. Prior reflection-deformation/bending theory credited, including Ko's November 2026 global Löbell rigidity preprint; specific spline bridge and rank priority remain pending.
+
+## Every integral persistent dimension from dodecahedral trees
+
+[Arbitrary dodecahedral tree formula](im-results/dodecahedral-tree-excess-agent35.md): the two-half pentagon trace formula a=a_1+a_2−5+dim(im S_1 intersect im S_2) becomes a=a_1+a_2−2 when both incident restrictions have rank two. Full rank is preserved by matching seam stress rows. Attaching one congruent regular dodecahedron at a time yields n=5M+7, a=M+2 for every M>=1, not just powers of two. Every integer quadratic dimension >=13 is realized persistently without separating triangular cliques. Exact all-degree formula and M−1 independent integrable seam-bend parameters hold for these trees. Review and priority pending.
