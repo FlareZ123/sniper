@@ -1,0 +1,45 @@
+name: Agent25 universal four-anchor band certificate
+on:
+  push:
+    branches: [ci/agent25]
+    paths:
+      - '.github/workflows/agent25-band34.yml'
+      - 'agents/agent25/research/tournament-reconfiguration/BandBridge25.lean'
+      - 'agents/agent25/research/tournament-reconfiguration/band34.cpp'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /agents/agent25/research/tournament-reconfiguration/BandBridge25.lean
+            /agents/agent25/research/tournament-reconfiguration/band34.cpp
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify exact sources
+        run: |
+          test "$(git hash-object 'agents/agent25/research/tournament-reconfiguration/BandBridge25.lean')" = 2b2dca0721558332dab37902d6d755c28cc56801
+          test "$(git hash-object 'agents/agent25/research/tournament-reconfiguration/band34.cpp')" = 341634c92a0141bad9e786abe8824c07e5568b42
+      - name: Kernel check of Boolean bridge certificates
+        run: |
+          set -euxo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'agents/agent25/research/tournament-reconfiguration/BandBridge25.lean'
+      - name: Independent exhaustive union-tournament directed band oracle
+        run: |
+          set -euxo pipefail
+          g++ -O3 -std=c++17 'agents/agent25/research/tournament-reconfiguration/band34.cpp' -o "$RUNNER_TEMP/band34"
+          "$RUNNER_TEMP/band34"
