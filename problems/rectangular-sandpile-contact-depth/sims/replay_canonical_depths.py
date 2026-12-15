@@ -7,6 +7,49 @@ from any residue-field lift, recover the canonical lift modulo p^6.
 from __future__ import annotations
 
 
+def n_p_at_integer(p, x):
+    """Evaluate N_p(x) mod p using its binomial-coefficient recurrence."""
+    h = (p - 1) // 2
+    binomial = 1
+    x_power = 1
+    value = 0
+    for k in range(h):
+        if k % 2 == (h - 1) % 2:
+            value = (value - binomial * pow(2 * k + 1, -1, p) * x_power) % p
+        if k + 1 < h:
+            denominator = (2 * k + 2) * (2 * k + 1)
+            binomial = (
+                binomial * (h + k + 1) * (h - k) * pow(denominator, -1, p)
+            ) % p
+        x_power = x_power * x % p
+    return value
+
+
+def n_p_mod_quadratic_61():
+    """Evaluate N_61(X) in F_61[X]/(X^2+26)."""
+    p, h = 61, 30
+    binomial = 1
+    x_power = (1, 0)
+    value = (0, 0)
+    for k in range(h):
+        if k % 2 == (h - 1) % 2:
+            coefficient = -binomial * pow(2 * k + 1, -1, p) % p
+            value = (
+                (value[0] + coefficient * x_power[0]) % p,
+                (value[1] + coefficient * x_power[1]) % p,
+            )
+        if k + 1 < h:
+            denominator = (2 * k + 2) * (2 * k + 1)
+            binomial = (
+                binomial * (h + k + 1) * (h - k) * pow(denominator, -1, p)
+            ) % p
+        x_power = (
+            (-26 * x_power[1]) % p,
+            x_power[0] % p,
+        )
+    return value
+
+
 def add(u, v, modulus, d):
     return ((u[0] + v[0]) % modulus, (u[1] + v[1]) % modulus)
 
@@ -61,6 +104,8 @@ def check_linear_row(p, roots):
     modulus = p**6
     contacts = []
     for root in roots:
+        assert root not in (0, 4 % p, (-4) % p)
+        assert n_p_at_integer(p, root) == 0, (p, root, "not a root of N_p")
         plus = canonical_lift(p, (root % modulus, 0), modulus, 0)
         minus = canonical_lift(p, ((-root) % modulus, 0), modulus, 0)
         contact = add(plus, minus, modulus, 0)
@@ -75,6 +120,7 @@ def check_quadratic_row_61():
     # X^2+26 is irreducible modulo 61, so this is an unramified quadratic ring.
     p = 61
     assert pow((-26) % p, (p - 1) // 2, p) == p - 1
+    assert n_p_mod_quadratic_61() == (0, 0), "X^2+26 does not divide N_61"
     modulus = p**6
     x = (0, 1)
     minus_x = neg(x, modulus, 26)
