@@ -1,0 +1,43 @@
+name: Agent20 literal marked-support and quotient rank review
+on:
+  push:
+    branches:
+      - ci/agent20
+    paths:
+      - '.github/workflows/agent20-marked-support-review.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/c6-saturation/sims/ReviewMarked20.lean'
+      - 'problems/c6-saturation/sims/marked_support_counter20.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/c6-saturation/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Confirm exact reviewed blobs and independently enumerate paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/c6-saturation/sims
+          test "$(git hash-object ReviewMarked20.lean)" = f596b9dfa9ac1b4f7ee131fecf7330d51a8b59e9
+          test "$(git hash-object marked_support_counter20.py)" = e81c4976035bc06032db82764ec3afe606074ed0
+          python3 marked_support_counter20.py
+      - name: Strict Lean check of actual graph certificates and rank transfer
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/c6-saturation/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ReviewMarked20.olean ReviewMarked20.lean
+      - name: Separate kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/c6-saturation/sims
+          LEAN_PATH="$PWD" leanchecker --verbose ReviewMarked20
