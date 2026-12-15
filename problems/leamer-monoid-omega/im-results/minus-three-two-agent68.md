@@ -9,7 +9,7 @@ Let Γ=<m,m+1,...,m+k>, 1≤k<m, and let s be a positive gap. Use the low-residu
 - reverse: (M,W,β,δ)=(m+k,m,m+k-d,m-b);
 - T=floor((M-1)/β).
 
-Write k=pg, p=3h-1≥8, h≥3, and δ=(ap-3)g, a,g≥1, D=ap-3. Assume the standard low-orientation inequalities already established in the denominator proofs, in particular β≥δ, W>δT+k, and M>k. The result below concerns T≥p, so all listed tall heights lie in the pre-wrap range at residue zero.
+Write k=pg, p=3h-1≥8, h≥3, and δ=(ap-3)g, a,g≥1, D=ap-3. Assume the standard low-orientation identities already established in the denominator proofs: β<M/2, β≥δ, β−δ is a nonnegative multiple of k (at least k in reverse orientation), βW−δM=ks, W>δT+k, and M>k. The result below concerns T≥p, so all listed tall heights lie in the pre-wrap range at residue zero.
 
 For a positive start represented as x=qM+B, 0≤B<M, define its deficit A=kq-B. An element of height j is ordinary when A≥δj. Set
 \[
