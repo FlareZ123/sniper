@@ -163,6 +163,24 @@ f_{1,3}&=\operatorname{Re}(1+ic_1)^3+\operatorname{Im}(1+ic_0)^3
 \]
 Thus, after the proposed finite-difference approximation is independently justified with error smaller than (say) (1/4) in these unnormalised coefficients, the four corresponding discrete coefficients are bounded away from zero. This is the precise local positivity step that would yield positive atoms at counts 0, 2, 1 and 3. The approximation/error implication itself is not proved here.
 
+## Conditional local-atom corollary
+
+The preceding lemmas give the following precise implication. Fix a phase bound \(C\), and take \(\varepsilon_0=1/10\). The compactness theorem supplies \(N,\eta>0\). Suppose the exact block-phase calculation establishes, for every \(1\le k\le N+1\), sampled-value errors
+\[
+|G_e(k\lambda)-F_e(k\lambda)|\le C_N\lambda^{N+1}
+\]
+for both parities, with coefficient bounds \(B^n\) as above. The Vandermonde lemma then gives
+\[
+\max_{n\le N}|a_n-f_n|\le K_{N,B}\lambda.
+\]
+Since every original \(a_{2m}\ge0\), this forces \(f_{0,2m}\ge-K_{N,B}\lambda\) for \(m\le N/2\). For sufficiently small \(\lambda\), the compactness witness \(f_{0,2m}\le-\eta\) rules out \(\max(|c_0|,|c_1|)\ge1/10\). Hence both phase parameters lie within \(1/10\) of zero. The explicit bounds above then give
+\[
+f_{0,2}\ge0.79,\qquad f_{1,1}\ge0.9,\qquad f_{1,3}\ge0.67.
+\]
+Taking \(\lambda\) smaller if necessary yields \(a_2,a_1,a_3\ge1/2\) (and \(a_0=1\)). These are the desired low-count atoms.
+
+Thus the local-atom argument is complete **conditional on** the exact block-phase sampled-value identity. The remaining gap is not compactness, interpolation, or positivity near the origin; it is the structural derivation of that identity from the original tournament phase, together with the actual/ghost and weighted normalization bookkeeping.
+
 ## Relevance and limits
 
 The candidate low-deficiency argument in Issue #6610 proposes two bounded phase parameters \((c_0,c_1)\) and limiting even coefficients
