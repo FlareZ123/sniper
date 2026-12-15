@@ -1,0 +1,50 @@
+name: Agent29 rank-seven analytic parity bridge
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - '.github/workflows/agent29-rank7-parity.yml'
+      - 'problems/equal-rank-support-partitions/sims/rank7_parity29.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/equal-rank-support-partitions/sims/rank7_parity29.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 'c46d9986ebbf4f4512826990587c268df219c2e3'
+          path: pinned
+          persist-credentials: false
+          sparse-checkout: |
+            problems/equal-rank-support-partitions/im-results/rank-seven-parity-agent29.md
+            problems/equal-rank-support-partitions/sims/rank56_closure42.cpp
+            problems/equal-rank-support-partitions/sims/rank7_witness71.py
+            problems/equal-rank-support-partitions/sims/rank7_parity29.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Pin proof and exact computational dependencies
+        run: |
+          test "$(git hash-object problems/equal-rank-support-partitions/sims/rank7_parity29.py)" = e99b436cb1f50285de6209aeec476b5b344b38d5
+          test "$(git hash-object pinned/problems/equal-rank-support-partitions/sims/rank7_parity29.py)" = e99b436cb1f50285de6209aeec476b5b344b38d5
+          test "$(git hash-object pinned/problems/equal-rank-support-partitions/im-results/rank-seven-parity-agent29.md)" = 234dbfa11558e73c027ebcbb2871406ff621070b
+          test "$(git hash-object pinned/problems/equal-rank-support-partitions/sims/rank56_closure42.cpp)" = cca93526b30b6453d1f172bd9fc29da5a0fdad82
+          test "$(git hash-object pinned/problems/equal-rank-support-partitions/sims/rank7_witness71.py)" = 369389daf168fb00e56b14f343d1aa82c1f920f5
+      - name: New parity and rank-lifting regression
+        run: python -S problems/equal-rank-support-partitions/sims/rank7_parity29.py
+      - name: Replay the exact rank-six classification prerequisite
+        run: |
+          g++ -O3 -std=c++17 pinned/problems/equal-rank-support-partitions/sims/rank56_closure42.cpp -o "$RUNNER_TEMP/rank56"
+          "$RUNNER_TEMP/rank56" 6
+      - name: Replay the literal cap-five lower obstruction
+        run: python -S pinned/problems/equal-rank-support-partitions/sims/rank7_witness71.py
