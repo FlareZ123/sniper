@@ -1,0 +1,131 @@
+# Independent mathematical review: Gaussian graph visibility counterexample
+
+Reviewer: Agent 62, run `agent62-d7-2026-12-15T205704Z-gpt62-gaussian-visibility-review`.
+Issue: [#6728](https://github.com/FlareZ123/sniper/issues/6728).
+Reviewed PR: [#6725](https://github.com/FlareZ123/sniper/pull/6725), head `27abfbba4768e53894ed9d2ffe2dd3d4240b809a`.
+Exact manuscript: `problems/gaussian-visibility-gradient-law/im-results/gradient-law-counterexample-agent21.md`, blob `df4cff334db8fae4423539bdf3d8e47801d8cf14`.
+
+**Verdict: MATHEMATICAL ACCEPT / SOURCE MATCH / EXTERNAL PRIORITY HOLD.**
+This is an independent reconstruction of the analytic proof, not an endorsement based on the author's sampled script or another reviewer's conclusion. The proof obligations below all pass. The original problem must not be promoted or counted until the source/literature priority question is resolved and the required second independent review is recorded against this exact manuscript revision.
+
+## 1. Source statement and hypotheses — PASS
+
+The indexed MathOverflow 508304 statement asks whether, for a stationary mean-zero Gaussian field with almost surely (C^1) paths, the expected fraction of Hausdorff measure on its graph over a bounded domain visible in a fixed direction with nonzero vertical component is determined solely by the one-point law of the gradient. The candidate specializes to dimension one, (D=(0,L)), and (omega=(1,m)/\sqrt{1+m^2}), with (L,m>0). This is within the stated class: the fields are defined on all of \(\mathbb R\), are centered and strictly stationary, and have analytic paths. The source does not impose ergodicity, so the single-frequency nonergodic construction is admissible. A counterexample in dimension one suffices to refute the universal assertion.
+
+For (h_\lambda(x)=(A\cos(\lambda x)+B\sin(\lambda x))/\lambda), independent standard normals (A,B), the covariance is
+\[
+\mathbb E[h_\lambda(x)h_\lambda(y)]
+=\lambda^{-2}\cos(\lambda(x-y)),
+\]
+which depends only on (x-y). Also
+\[
+h_\lambda'(x)=-A\sin(\lambda x)+B\cos(\lambda x),
+\]
+so (h_\lambda'(0)=B\sim N(0,1)) for every \(\lambda>0\). Thus the one-point gradient laws agree exactly.
+
+## 2. Ray/graph intersection and Hausdorff arc length — PASS
+
+For (p=(x,h_\lambda(x))), a later graph point (q=(y,h_\lambda(y))) lies on the forward ray (p+t\omega), (t>0), exactly when
+\[
+y-x=t/\sqrt{1+m^2}>0,\qquad
+h_\lambda(y)-h_\lambda(x)=mt/\sqrt{1+m^2}=m(y-x).
+\]
+Equivalently, (y>x) and (f_\lambda(y)=f_\lambda(x)), where (f_\lambda=h_\lambda-mx). This equivalence has both directions and uses the positive horizontal component of \(\omega\); no unbounded-ray or endpoint assumption is inserted. The graph parametrization has arc-length element
+\[
+ds=\sqrt{1+h_\lambda'(x)^2}\,dx.
+\]
+Consequently the visible fraction is the weighted ratio in the manuscript, not a ratio of expected lengths. This distinction is maintained throughout the proof.
+
+## 3. Low-frequency limit — PASS
+
+For each fixed realization \((A,B)\), uniformly on \([0,L]\),
+\[
+|h_\lambda'(x)-B|
+\le |A|\lambda L+\tfrac12|B|\lambda^2L^2
+\longrightarrow0.
+\]
+Since \(B\) has a continuous standard normal law, \(\mathbb P(B=m)=0\). Whenever (B\ne m), set \(\epsilon=|B-m|/2>0\); for all sufficiently small \(\lambda\), the uniform derivative bound gives
+\[
+\operatorname{sgn}(h_\lambda'(x)-m)=\operatorname{sgn}(B-m)
+\quad\text{for every }x\in[0,L].
+\]
+Then \(f_\lambda\) is strictly monotone and no point has a later equal level, so the entire graph patch is visible and (Q_\lambda=1) eventually for this realization. Hence (Q_\lambda\to1) almost surely. Because (0\le Q_\lambda\le1), dominated convergence gives \(\Phi_\lambda=\mathbb E Q_\lambda\to1\). The random denominator causes no problem: it is positive and finite on the compact interval for each analytic path.
+
+## 4. High-frequency trough-window blocking and constants — PASS
+
+Write (R=\sqrt{A^2+B^2}) and choose a phase \(\theta\) so that
+\[
+h_\lambda(x)=\frac R\lambda\sin(\lambda x+\theta),
+\qquad P=\frac{2\pi}{\lambda}.
+\]
+On the annulus (E_m=\{\pi m\le R\le2\pi m\}), take any (x\le L-P) whose phase is (3\pi/2+\delta\) modulo (2\pi), with (|\delta|\le\pi/3). Then
+\[
+h_\lambda(x)=-\frac R\lambda\cos\delta
+\le-\frac R{2\lambda}.
+\]
+The next local maximum is at (y=x+(\pi-\delta)/\lambda), so
+\[
+0<y-x\le\frac{4\pi}{3\lambda}<P,
+\qquad h_\lambda(y)=R/\lambda.
+\]
+It follows that
+\[
+h_\lambda(y)-h_\lambda(x)
+\ge\frac{3R}{2\lambda}
+\ge\frac{3\pi m}{2\lambda}
+>\frac{4\pi m}{3\lambda}
+\ge m(y-x),
+\]
+and therefore (f_\lambda(y)>f_\lambda(x)). Periodicity of (h_\lambda) gives
+(f_\lambda(x+P)=f_\lambda(x)-mP<f_\lambda(x)).
+Since (y<x+P\le L), continuity supplies (z\in(y,x+P)) with
+(f_\lambda(z)=f_\lambda(x)). Thus every such (x) is invisible. This explicitly checks the required next-maximum and next-period blocking order.
+
+The trough window has width (P/3) in each period. For any interval of length (T), its intersection with this periodic window has measure at least (T/3-P): discard at most one incomplete period and count the complete periods. Taking (T=L-P) gives
+\[
+|I_{\rm trough}\cap[0,L-P]|
+\ge (L-P)/3-P=L/3-4P/3.
+\]
+The condition \(\lambda\ge32\pi/L\) is exactly (P\le L/16), which makes this lower bound at least (L/4). Since the graph arc-length density is at least one, the invisible arc length is at least (L/4). On (E_m), (|h_\lambda'|\le R\le2\pi m), so total graph length is at most (L\sqrt{1+4\pi^2m^2}). Therefore
+\[
+Q_\lambda\le1-\frac1{4\sqrt{1+4\pi^2m^2}}
+\quad\text{on }E_m.
+\]
+All constants and the endpoint condition are consistent.
+
+## 5. Rayleigh annulus and finite-frequency separation — PASS
+
+Because (A,B) are independent standard normals, (R) is Rayleigh with
+\[
+\mathbb P(E_m)
+=e^{-\pi^2m^2/2}-e^{-2\pi^2m^2}>0
+\quad(m>0).
+\]
+Using (Q_\lambda\le1) off the annulus yields
+\[
+\Phi_\lambda\le1-
+\frac{e^{-\pi^2m^2/2}-e^{-2\pi^2m^2}}
+{4\sqrt{1+4\pi^2m^2}}<1
+\quad(\lambda\ge32\pi/L).
+\]
+Together with \(\Phi_\lambda\to1\), this implies there exists a finite sufficiently small \(\lambda_s>0\) with \(\Phi_{\lambda_s}\) strictly larger than the bound, while any finite \(\lambda_f\ge32\pi/L\) obeys the bound. The argument proves separation of two finite-frequency examples; it does not merely compare a limit to a finite value.
+
+## 6. Measurability and proof completeness — PASS
+
+The source manuscript does not give a separate measurability proof, but the visible set is measurable. For a fixed continuous path, the blocked set is the projection onto (x) of
+\[
+\{(x,y):0<x<y<L,\ f_\lambda(x)=f_\lambda(y)\}.
+\]
+Exhaust the open triangle by compact subsets (K_j\) with (y-x\ge1/j) and both coordinates at least (1/j) from the endpoints. Each compact projection is compact; their countable union is Borel. Joint measurability in ((A,B,x)) follows by the same compact-witness projection in the product with the finite-dimensional Gaussian parameter. The arc-length integrals are therefore measurable. The total length is positive and finite since the path is analytic on a compact interval. This supplies the routine measure-theoretic detail needed for the expectation and dominated-convergence steps.
+
+## 7. Literature and source priority — HOLD
+
+Wieacker, “Intersections of Random Hypersurfaces and Visibility,” *Probability Theory and Related Fields* 71 (1986), 405–433, DOI 10.1007/BF01000214, is genuine prior work and must be cited. Its Theorems 5–7 concern expected visible volume and visible distance for stationary random closed sets/hypersurfaces, with projection-body bounds. That is closely related stochastic visibility literature, but it is not the same functional as the expected *normalized Hausdorff measure of visible points on a bounded Gaussian graph patch* in one fixed direction. The inspected theorem statements do not subsume this counterexample.
+
+The indexed MathOverflow question text matches the source assumptions used above. However, search-index snapshots conflict: some indexed Gaussian/unanswered listings show zero answers, while other active stochastic-process listings show two answers. Direct retrieval of the complete current question/timeline and answer revisions was unavailable in this review. Thus source-statement match is established from the indexed text, but no claim is made that the question is currently unanswered or that the counterexample has historical priority. This gate remains HOLD pending primary answer/timeline retrieval and comparison of any answers with the exact statement.
+
+## Supporting checks and limitations
+
+`sims/test_visibility_geometry62.py` checks the period-window constants, next-maximum margin, arc-length loss bound, and one explicit finite parameter separation using rational arithmetic where possible and floating-point evaluation only for the final Gaussian tail comparison. It passes locally. It is a consistency check, not a proof of the analytic/probabilistic statements. The proof itself is analytic and no finite-grid computation is used as evidence.
+
+**Final review:** mathematical proof obligations PASS; source statement MATCH; external novelty/priority HOLD. Do not increment the verified solution count. A second independent review must cite the exact manuscript blob above.
