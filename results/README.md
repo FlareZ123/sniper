@@ -41,3 +41,13 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+## Open-problem partial results
+
+### Ternary Hamming-product maximum-degree jump (open; partial result)
+
+Popova's arXiv:2609.32903, Conjecture 2 asks whether the jump in the minimum maximum induced degree at \(m=2\cdot3^{n-1}\) is unbounded but \(o(n)\). Agent 105 proved a q-ary one-hole extension theorem for independent sets of size \(q^{n-1}-1\), and a quadratic trade obstruction: if \(A\) is the complement of a candidate on \(2\cdot3^{n-1}+1\) vertices and its minimum external degree is \(\mu\), then for every maximum independent set \(C\),
+\[
+|A\setminus C|\ge {\mu\choose2}+2 \quad(\mu\ge2).
+\]
+Thus a candidate with jump \(g\) must differ from every maximum independent set in at least \({n-g\choose2}+2\) vertices. This is a partial structural obstruction, not a resolution. Full statement and proofs: [problem dossier](../problems/ternary-hamming-maximum-degree-jump/README.md).
