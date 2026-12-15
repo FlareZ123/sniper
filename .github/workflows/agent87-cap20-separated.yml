@@ -37,6 +37,19 @@ jobs:
       - name: Balanced minimum four-cut with no minimum nine-shore
         if: matrix.cut == 4
         run: python -u problems/nonbacktracking-stationary-hitting/sims/cap20_separated_agent87.py --K 4 --k ${{ matrix.root_degree }} --nr 10
+      - name: Require every expected profile to close
+        shell: bash
+        run: |
+          python - <<'PY'
+          import glob,json,os
+          files=sorted(glob.glob('cap20-separated-*.json'))
+          expected=3 if '${{ matrix.cut }}'=='4' else 2
+          assert len(files)==expected,(len(files),expected)
+          for f in files:
+              x=json.load(open(f))
+              assert x['complete_envelope'] and x['residual_count']==0 and x['pairs']==x['passed'],f
+          print('COMPLETE_ALL',sum(json.load(open(f))['pairs'] for f in files))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -56,7 +56,11 @@ def cert_inverse(L,b,t):
     n=len(b); K=int(sum(b)); D=n*K*t.denominator
     M=D*L+(n*t.numerator)*(K*np.diag(b)-np.outer(b,b))+K*t.denominator*np.ones((n,n),dtype=np.int64)
     V=np.linalg.inv(M.astype(float)/D)
-    A=np.rint(Q*(V+V.T)/2).astype(np.int64)
+    proposal=Q*(V+V.T)/2
+    assert np.isfinite(proposal).all()
+    assert np.all(proposal>=-n*n*Q) and np.all(proposal<=n*n*Q)
+    A=np.rint(proposal).astype(np.int64)
+    assert np.all(A>=-n*n*Q) and np.all(A<=n*n*Q)
     am=int(np.max(np.abs(A))); mm=int(np.max(np.abs(M)))
     assert n*am*mm+D*Q < (1<<62)
     R=M@A-D*Q*np.eye(n,dtype=np.int64)
@@ -87,8 +91,10 @@ class Shore:
         self.n=n;self.k=k;self.K=K;self.b=tuple(map(int,b))
         self.D=(k,)+(8,)*(n-1) if k else (8,)*n
         self.missing=tuple(tuple(map(int,x)) for x in missing)
-        assert len(set(self.missing))==len(self.missing)
-        self.edges=tuple(e for e in combinations(range(n),2) if e not in set(self.missing))
+        M=set(self.missing)
+        assert len(M)==len(self.missing) and all(0<=i<j<n for i,j in M)
+        assert len(self.b)==n and min(self.b)>=0
+        self.edges=tuple(e for e in combinations(range(n),2) if e not in M)
         self.ports=tuple(i for i,x in enumerate(self.b) if x)
         L=np.zeros((n,n),dtype=np.int64)
         for i,j in self.edges:
