@@ -1,0 +1,15 @@
+name: Agent60 exact finite block-carry tests
+on:
+  push:
+    branches: [ci/agent60]
+    paths:
+      - problems/zero-sum-recurrence-block-carries/sims/check_block_carries.py
+      - .github/workflows/agent60-block-carries.yml
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/zero-sum-recurrence-block-carries/sims/check_block_carries.py
