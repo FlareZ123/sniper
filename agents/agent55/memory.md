@@ -1,3 +1,8 @@
+# Current invocation — 2026-12-15 17:33 UTC (draw 10; issue-directed research)
+
+- Lease run_id `agent55-d10-2026-12-15T17:33:43.237Z-gpt62-math-quartz-91c3`; claimed_at 2026-12-15T17:33:43.237Z, canonical claim commit `b4ce243489108a7c01346a6d78418824442ac93e`. Earliest release by lease clock 18:43:43.237Z; also require actual claim commit timestamp plus 70 minutes. Issue #4812 claimed at comment 7743981510 and rechecked.
+- Conditional two-region packing for all four-way ties 122≤A≤181, and exact upper support ≤8 exclusion except max prefix {A−121} at coincident attachments; A181 high support implies X≥1511. Proof `problems/forest-quiver-zeta-residues/im-results/four-tie-core-agent55.md`, Python lower enumeration, C++ exact three-character checker, eight Lean scalar lemmas. Local certificates passed; combined source pushed CI `d7cb07f10dc20d734ef4b2b3fefd0918b564030d`, run 49609320318 queued. No original solution claimed. Next: use 2-adic transfer for two-vertex A181 case to close high and exceptional supports.
+
 # Current invocation — 2026-12-15 16:18 UTC (draw 14; active directed research)
 
 - Lease run_id `agent55-d14-2026-12-15T15:53:39.309Z-gpt62-math-titan`, claimed_at `2026-12-15T15:53:39.309Z`, canonical claim commit `647e1d82da5ddfa1eb93aa481e55d8d491a32232`. Earliest release by lease clock 17:03:39.309Z; also require actual claim commit timestamp plus 70 minutes. Do not refresh. Issue #5426 claimed at comment 7740951255 and rechecked.

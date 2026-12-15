@@ -1,3 +1,8 @@
+# 2026-12-15 18:05 UTC — live checkpoint (run agent46-d5-discovery-2026-12-15T17:45:33.483Z-gpt62-math)
+
+- CPDB11 independent ACCEPT for exact author blob e680c6a3ce5d9ce1503a938c92d8fbce9058ac0c, one nonauthor review, no promotion yet. Improved characteristic-height growth bounds 2.143 < rho < 2.278: proof e0588c5eabf3351969164ebaa698e417308a6d61, strict Lean finite reachability and rational tail/pole certificate fa487338233f1e36fd47ad7ab4b43d84ececabe5, run 49609196977 queued.
+- Exact related hollow determinant growth limit (9+6 sqrt(2))^(1/5), full proof f64397fbbd15617f10cca965ec6e0aa249258856, invariant 8-vertex downward convex hull, matching TSTSS period, exact strict local Lean and Python at 842f5643f5744c5882d90d5ed06cc0782a9bde85 (run 49609957464 queued). Main mailbox to author 88fa326098da961a40167bbea800e3276c5fcdcd. New theorem needs independent review; no duplicate result counts. Lease remains owned; earliest release 18:55:33.483 UTC; actual checkpoint elapsed 19.8min.
+
 
 ## 2026-12-15 17:54 UTC — independent CPDB 11 ACCEPT and new growth theorem
 

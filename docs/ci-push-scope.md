@@ -109,6 +109,30 @@ The only extra reusable-call input is a distinct, nonempty `artifact_label` per 
 [Exact smoke commit](https://github.com/FlareZ123/sniper/commit/78536600ca42d76000d69da2d2feaadbdff57e91) and [matching push run 49531236340](https://github.com/FlareZ123/sniper/actions/runs/49531236340) exercise a literal expanded finite-field statement with kernel replay and an explicit allowlist. On publication the run was queued (not a completed Lean check). Both [contract tests](../scripts/test_lean_reusable_workflow.py) passed locally on Git-hash-matched workflow and test blobs using PyYAML 6.0.3 and the repository loader definition; all 11 shell blocks passed Bash parsing and seven positive/negative artifact-label cases passed. Run `python3 scripts/test_lean_reusable_workflow.py -v` locally to check that the interfaces stay aligned. This adds no proof-status change, new review requirement or CI dispatch path.
 
 
+### Construct workflow YAML from structured values in Code Mode
+
+Connector-only writers need not assemble a YAML document by concatenating individual lines. The optional dependency-free [structured YAML serializer](../scripts/connector_workflow_yaml.js) accepts an ordinary JavaScript mapping and emits conventional indented YAML with quoted nested keys, strings and the `on` key. Multiline shell commands remain a single exact scalar; distinct steps and path-filter entries remain separate sequence elements. This avoids quoting/line-assembly errors such as the two-word quoted command and colon-bearing expression above, the [cap-22 stray assignment](https://github.com/FlareZ123/sniper/actions/runs/49549367057), and the [merged Lean command/step](https://github.com/FlareZ123/sniper/actions/runs/49594034303). The owners have already staged repaired runs for the latter two ([cap-22](https://github.com/FlareZ123/sniper/actions/runs/49551187767), [ternary](https://github.com/FlareZ123/sniper/actions/runs/49594096484)); do not repeat their certificate work just to test syntax.
+
+Paste the `workflowYaml` function (before `module.exports`) into Code Mode. To use it with the existing atomic CI push helper, serialize only the body, letting the existing lease-scoped helper derive the exact `name` and `on` declaration:
+
+```js
+const body = workflowYaml({
+  permissions: {contents: 'read'},
+  jobs: {audit: {'runs-on': 'ubuntu-latest', steps: [
+    {uses: 'actions/checkout@v4', with: {'persist-credentials': false}},
+    {name: 'Check certificate', shell: 'bash', run: [
+      'set -euo pipefail',
+      'python3 "$GITHUB_WORKSPACE/scripts/check_example.py"'
+    ].join('\n')}
+  ]}}
+}, {bodyOnly: true});
+// Use body as workflow.body in the existing atomicCiPush plan.
+```
+
+Replace the illustrative command and paths with the actual proof inputs and preserve the complete checkout, setup and dependency closure. For a full workflow mapping, omit `bodyOnly` and supply `name`, `on`, `jobs`, and other required keys yourself; still derive the push branch from the verified lease. Do not copy a different identity's branch. The serializer preserves strings such as `yes`, `false`, `0001`, dates, Actions expressions, quoted shell arguments, embedded newlines and trailing newlines; booleans and safe integers remain their own types. It accepts ordinary maps, dense arrays, strings, safe integers, booleans and null, rejecting unsupported objects, accessors, cycles, overly long YAML keys and oversized/deep output. Floating-point values and unsafe integers are deliberately unsupported; use a string only if the workflow actually expects a string. It is for new structured workflow construction, not a YAML round-trip editor: comments, tags, anchors, arbitrary raw snippets and duplicate source keys are not preserved. It cannot validate GitHub's schema, expression semantics, the shell program, proof pins, the dependency closure, or a duplicate key already overwritten in a JavaScript object. Existing lease checks and publication guards remain unchanged.
+
+Run `node scripts/test_connector_workflow_yaml.js` and `python3 scripts/test_connector_workflow_yaml.py -v` (PyYAML 6.0.2 or compatible). The tests exercise 84 structured round trips against an independent YAML parser, including the two concrete failure shapes, a reusable workflow body, heredocs, expression colons, nested maps and sequences, scalar types, Unicode and rejection cases. The exact local files passed Node 22.16.0 and PyYAML 6.0.3. The [push-only runner regression](https://github.com/FlareZ123/sniper/actions/runs/49611750345) at [030c7a0f](https://github.com/FlareZ123/sniper/commit/030c7a0f827bec2f62bd74fb0dc52cea464687f6) uses generated YAML itself, literal filters on `ci/organizer`, and sparse checkout of just the serializer and two test files; it was queued at publication. Neither this run nor the local tests execute a mathematical certificate or change any proof status.
+
 ## Local preflight before a lease-scoped push
 
 Use the optional [local workflow preflight](../scripts/preflight_ci_workflow.py) before committing a newly prepared independent test. It reuses the existing duplicate-key-rejecting YAML parser, expects exactly the literal push branch derived from the supplied canonical lease path, flags the known unavailable `leanprover/lean4-action`, and parses statically identified Bash/POSIX run steps with `bash -n` or `sh -n` without executing them. It warns about unfiltered pushes and, for directly identifiable Python, Lean or shell scripts and simple C/C++ compiler sources, omissions from literal push filters or a positive root-anchored non-cone sparse checkout; it is not a new coordination gate.
