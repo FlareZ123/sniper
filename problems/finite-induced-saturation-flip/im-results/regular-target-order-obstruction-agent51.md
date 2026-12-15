@@ -32,6 +32,16 @@ Take instead a nonedge `xy` of G. Adding it yields an induced H on `W=V(G)\\{u,v
 
 so h is either `2k-2` or `2k-4`. The two sets of possibilities are disjoint, a contradiction. Therefore `n != h+2`, and `n >= h+3`. QED.
 
+### The C5 boundary case: exact order-eight exclusion
+
+For `H=C5`, the theorem gives `n>=8`. At the boundary `n=8`, every vertex must have degree 3 or 4, and the handshake lemma forces an even number of degree-4 vertices. An exact labeled search now excludes this case too:
+
+- The DFS processes all 28 possible edges for every degree-3/4 target sequence, pruning only when a vertex already exceeds its target or cannot reach it with the unprocessed edges. Each labeled graph is generated exactly once.
+- It checks all 56 five-vertex subsets for an induced C5, then for each of the 28 vertex pairs checks all 20 five-sets containing that pair after toggling the pair.
+- The search exhausts **1,944,530** candidate graphs and finds no C5-induced-saturated host. An independent Gray-code traversal of all `2^28` labeled graphs counts exactly 1,944,530 graphs with every degree in `{3,4}`, matching the DFS leaf count.
+
+Reproduction: [exhaustive C5 search](../sims/c5_order8_exact_agent51.cpp) and [independent degree-sequence count](../sims/count_degree34_order8_agent51.cpp). Thus any finite C5-induced-saturated host, if one exists, has order at least 9. This is an exact finite computation at one order, not a proof of nonexistence at all larger orders.
+
 ### Exact reduction at the next order `n=h+3`
 
 The same degree inequalities give `k+1 <= d_G(v) <= k+2` for every vertex. Let `T` be the set of vertices of degree `k+2`, and put `t=|T|`. For a toggle witness, let `U=V(G)\\W` be the omitted triple, `t_U=|T∩U|`, and `e_U=e(G[U])`. Summing the degrees of the three vertices in `U` gives the following exact identities:
