@@ -63,3 +63,44 @@ theorem wordCoefficient_positive_iff (constants : List Nat) (k : Nat) :
       k ≤ constants.length ∧
         (constants.filter (fun a => 0 < a)).length ≥ constants.length - k := by
   simpa [positiveCount] using natWordCoeffs_pos_iff constants k
+
+theorem wordCoefficient_zero_iff (constants : List Nat) (k : Nat)
+    (hk : k ≤ constants.length) :
+    natWordCoeffs constants k = 0 ↔
+      constants.length - positiveCount constants > k := by
+  have hcount : positiveCount constants ≤ constants.length := by
+    exact List.length_filter_le _ _
+  constructor
+  · intro hz
+    by_cases hlt : positiveCount constants < constants.length - k
+    · omega
+    · have hge : positiveCount constants ≥ constants.length - k := by omega
+      have hp := (natWordCoeffs_pos_iff constants k).2 ⟨hk, hge⟩
+      omega
+  · intro hmult
+    have hlt : positiveCount constants < constants.length - k := by omega
+    have hnpos : ¬ 0 < natWordCoeffs constants k := by
+      intro hp
+      have h := (natWordCoeffs_pos_iff constants k).1 hp
+      omega
+    omega
+
+/-- Vanishing of the first q coefficients of prod_i (a_i + z) is equivalent
+to at least q zero constants, i.e. q factors exactly equal to z. -/
+theorem word_boundary_multiplicity_iff (constants : List Nat) (q : Nat)
+    (hq : q ≤ constants.length) :
+    (∀ k, k < q → natWordCoeffs constants k = 0) ↔
+      constants.length - positiveCount constants ≥ q := by
+  by_cases hq0 : q = 0
+  · subst q
+    simp
+  · have hqpos : 0 < q := by omega
+    constructor
+    · intro h
+      have hlast := h (q - 1) (by omega)
+      have hz := (wordCoefficient_zero_iff constants (q - 1) (by omega)).1 hlast
+      omega
+    · intro h k hk
+      exact (wordCoefficient_zero_iff constants k (by omega)).2 (by omega)
+
+#print axioms word_boundary_multiplicity_iff
