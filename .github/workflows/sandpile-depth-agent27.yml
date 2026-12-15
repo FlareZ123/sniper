@@ -14,6 +14,8 @@ jobs:
           python-version: "3.12"
       - name: Verify selected p-adic contact-depth certificates
         run: python problems/rectangular-sandpile-contact-depth/sims/check_selected_depths.py
+      - name: Independently replay the all-row depth-three test
+        run: python problems/rectangular-sandpile-contact-depth/sims/replay_corollary_6_6.py --max-prime 457
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
