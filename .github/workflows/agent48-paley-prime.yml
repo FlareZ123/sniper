@@ -5,6 +5,8 @@ on:
     paths:
       - 'problems/karpov-unit-tournament-scores/sims/paley_local48.py'
       - 'problems/karpov-unit-tournament-scores/sims/PaleyLocal48.lean'
+      - 'problems/karpov-unit-tournament-scores/sims/Paley11NoThree48.lean'
+      - 'problems/karpov-unit-tournament-scores/sims/paley11_no_three48.py'
       - '.github/workflows/agent48-paley-prime.yml'
 permissions:
   contents: read
@@ -19,6 +21,8 @@ jobs:
           python-version: '3.12'
       - name: Exhaustively check Paley neighborhoods for all primes through 299
         run: python problems/karpov-unit-tournament-scores/sims/paley_local48.py
+      - name: Exhaustively rule out a three-ballot realizer on the Paley(11) 8-subtournament
+        run: python problems/karpov-unit-tournament-scores/sims/paley11_no_three48.py
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -29,3 +33,5 @@ jobs:
           rm "$archive"
       - name: Kernel-check exact modular examples
         run: lean --error=hasSorry -DwarningAsError=true problems/karpov-unit-tournament-scores/sims/PaleyLocal48.lean
+      - name: Kernel-check exhaustive Paley(11) no-three certificate
+        run: lean --error=hasSorry -DwarningAsError=true problems/karpov-unit-tournament-scores/sims/Paley11NoThree48.lean
