@@ -42,3 +42,19 @@ For the all-nonstraddling case, on A121's W_all all positives vanish; at any zer
 
 ## 5. Scope
 The full-mask mixed-path result is uniform in height and length, and the low-moment test is a new route for unmatched odd-degree masks. The general nonhorizontal sharp exponent is not yet resolved. No original-problem count change. The proofs use elementary polynomial algebra plus inherited geometry, not an assertion of formal verification.
+
+## 6. Pure-power specialization and a single exceptional mask group (follow-up)
+
+There is an alternative elementary normal-jet criterion when F(x,0) is nonzero. Suppose F is homogeneous of degree n and its restriction F(x,0)=c L(x)^n for a nonzero linear form L and scalar c. If some transverse partial derivative evaluated at y=0 is not divisible by L over C[x], then F is absolutely irreducible. Indeed a homogeneous factorization of positive degrees d and n-d would specialize to nonzero homogeneous factors of the same degrees, hence scalar multiples of L^d and L^(n-d). The product rule forces every transverse partial on the plane to be divisible by L. More generally, if any irreducible factor of F(x,0) occurs with multiplicity m and some transverse partial is not divisible by that factor, its entire multiplicity must belong to one specialized factor. If this holds for all repeated factors, possible factor degrees are subset sums of the degrees of the unsplittable prime powers. This gives another sufficient no-cubic criterion without squarefree infinity.
+
+Apply this on the same mixed-ear four-coordinate chart. Write R=r.x, S=s.c. Every nonroot triangle contributes
+    (1+e_D)R^n - e_+ (R+S)^n - e_- (R-S)^n,
+where e_D is the incoming-diagonal inclusion bit, e_+,e_- are the two join bits. At c=0 the contribution is t R^n, t=1+e_D-e_+-e_-. Its transverse first jet is n(e_- - e_+) R^(n-1) S. A fully included triangle has both contributions zero.
+
+(a) Suppose both root joins are included and every nonroot triangle is fully included except one with t!=0 (including an unoccupied triangle). Then F(x,0)=t R^n. Modulo R, the exceptional transverse first jet vanishes. The root first jet n(A^(n-1)D-B^(n-1)C) is NOT zero modulo R, since no nonzero linear form divides both A^(n-1) and B^(n-1). The pure-power criterion proves absolute irreducibility of the restricted moment, hence of the full moment and deficit level, in both parities at all heights.
+
+(b) Suppose every nonroot triangle is fully included and exactly one root join is omitted. If J1=B+C is omitted, the pure x restriction is B^n and the first normal jet is n A^(n-1) D, not divisible by B. If J2=A-D is omitted, the restriction is A^n and the jet is -n B^(n-1) C, not divisible by A. Again absolute irreducibility holds at all heights.
+
+(c) With both root joins present, an exceptional triangle with t=0 does not change the vanishing-plane property. The highest x-degree part is then
+    n (A^(n-1)D - B^(n-1)C + (e_- - e_+) R^(n-1) S).
+If its two binary coefficient forms of C,D are coprime over C, section 1 proves absolute irreducibility. The gcd is an exact binary-form check (including the projective root at infinity). No assertion that this gcd is always one; some abstract bit patterns can give cancellation. The same test applies to arbitrarily many exceptional triangles provided their pure x contributions cancel identically; use the sum of their first jets. These are explicit all-height certificates, not a claim for every unmatched mask. The inherited A97 transfer identities are the only geometric input.
