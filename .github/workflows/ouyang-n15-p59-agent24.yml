@@ -15,6 +15,7 @@ on:
       - problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/make15finite.py
       - problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/make15seven.py
       - problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen/histdual.cpp
+      - problems/ouyang-one-sided-restricted-sumsets/sims/OuyangSevenPairs24.lean
 permissions:
   contents: read
 jobs:
@@ -37,6 +38,9 @@ jobs:
           python3 cos896.py > cos896.txt
           python3 make15finite.py
           python3 make15seven.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check the seven-pair decomposition lemma
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/ouyang-one-sided-restricted-sumsets/sims/OuyangSevenPairs24.lean
       - name: Recompute complete exact p=59 histogram
         working-directory: problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-fourteen
         run: |
