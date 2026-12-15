@@ -12,6 +12,7 @@ import itertools as I
 import time
 from math import factorial, prod
 from collections import Counter
+from functools import lru_cache
 from math import gcd
 import numpy as np
 from mass_p1_three_exceptions_agent44 import ES, modbad, primes
@@ -110,6 +111,33 @@ def forbidden(ds,cap,V,D,p):
     return any(not np.any(x) for x in bad) or len({tuple(x) for x in V})<(3 if sum(sum(d[6]) for d in ds) in (5,6) else 2)
 
 
+@lru_cache(maxsize=8192)
+def point_rows(E,ns,ts,par,hit,p,ids):
+    _,As=grid(E,ns,ts,par,hit)
+    for Q,A in As:
+        M=A[:,ids]
+        if p:
+            M=M%p
+        direct=np.flatnonzero(np.all(M==0,axis=1))
+        if len(direct):
+            row=A[direct[0]]
+            if p:
+                row=row%p
+            assert row[0]==1 and all(row[i]==0 for i in ids)
+            return 1,tuple(np.flatnonzero(row).tolist()),Q
+        if len(ids)<100 and modbad(M,p or 65537):
+            ans=cert_dual(M,p)
+            if ans:
+                rhs,c=ans
+                row=sum((int(v)*A[j].astype(object) for j,v in c.items()),
+                        np.zeros(A.shape[1],dtype=object))
+                if p:
+                    row=row%p
+                assert rhs and row[0]==rhs and all(row[i]==0 for i in ids)
+                return rhs,tuple(np.flatnonzero(row).tolist()),Q
+    return None
+
+
 def best_dual(E,ds,g,cap,sole,V,D,p=0,cmax=2):
     best=None
     for spec in specs(E,ds,g,cap,sole,cmax):
@@ -124,6 +152,12 @@ def best_dual(E,ds,g,cap,sole,V,D,p=0,cmax=2):
             eqs%=p
         ids=np.flatnonzero(np.all(eqs==0,axis=2).any(axis=1))
         assert 0 not in ids
+        if V.shape[1]==1:
+            a=point_rows(E,ns,ts,par,hit,p,tuple(ids.tolist()))
+            if a:
+                rhs,ix,Q=a
+                return set(),eqs,np.array(ix,dtype=np.int64),rhs,spec,Q
+            continue
         hypers=[]
         for rs in eqs:
             hs=set()
@@ -189,6 +223,48 @@ def perms_groups(ds):
             for i,j in zip(inds,values):
                 pi[i]=j
         yield tuple(pi)
+
+
+def group_blocks(ds):
+    pos=0
+    blocks=[]
+    for d in ds:
+        by={}
+        for i,m in enumerate(d[6],pos):
+            by.setdefault(m,[]).append(i)
+        blocks.extend(tuple(v) for v in by.values())
+        pos+=len(d[6])
+    return tuple(blocks)
+
+
+def pointline_key(V,D,blocks,p):
+    # Canonical orbit of the point, or of the line expressed in each
+    # possible nonconstant coordinate. Equality implies a permitted
+    # group permutation taking one affine set onto the other.
+    if V.shape[1]==1:
+        vals=tuple(int(x) for x in V[:,0])
+        if p:
+            return (0,tuple(tuple(sorted(vals[i]%p for i in b)) for b in blocks))
+        z=gcd(D,*vals)
+        return (0,D//z,tuple(tuple(sorted(vals[i]//z for i in b)) for b in blocks))
+    assert V.shape[1]==2
+    u,v=map(tuple,V.T.tolist())
+    ans=[]
+    for k,a in enumerate(u):
+        if not a:
+            continue
+        if p:
+            inv=pow(a,-1,p)
+            fs=tuple((x*inv%p,(y-x*inv*v[k])%p) for x,y in zip(u,v))
+        else:
+            fs=[]
+            for x,y in zip(u,v):
+                f=(D*x,a*y-x*v[k],D*a)
+                z=gcd(*f)
+                z=z if f[-1]>0 else -z
+                fs.append(tuple(t//z for t in f))
+        ans.append(tuple(tuple(sorted(fs[i] for i in b)) for b in blocks))
+    return (1,min(ans))
 
 
 def rref_space(V,D,pi,p):
@@ -373,6 +449,8 @@ def solve(E,ds,g,cap,sole,p=0,cmax=3,limit=100000,seed=()):
     stats=Counter()
     bad=[]
     cache=set()
+    smallcache=set()
+    blocks=group_blocks(ds)
     perms=tuple(perms_groups(ds))
     identity=tuple(range(len(ms)))
     clauses=ClauseSet(len(ms),p)
@@ -387,10 +465,16 @@ def solve(E,ds,g,cap,sole,p=0,cmax=3,limit=100000,seed=()):
             assert tuple(D*(i==j) for i in range(V.shape[1])) in rows
         if not p:
             ex.update(pf(D))
-        key=rref_space(V,D,identity,p)
-        if key in cache:
-            return
-        cache.update(rref_space(V,D,pi,p) for pi in perms)
+        if V.shape[1]<=2:
+            key=pointline_key(V,D,blocks,p)
+            if key in smallcache:
+                return
+            smallcache.add(key)
+        else:
+            key=rref_space(V,D,identity,p)
+            if key in cache:
+                return
+            cache.update(rref_space(V,D,pi,p) for pi in perms)
         stats['nodes']+=1
         if stats['nodes']>limit:
             raise RuntimeError('node limit')
@@ -459,6 +543,9 @@ def all_cases(shape,groups,R=5):
         assert len(cases)==(63,47,187,94)[shape]
         assert sum(sum(len(d[6]) for d in c[0])==3 for c in cases)==(28,21,84,42)[shape]
         assert sum(sum(len(d[6]) for d in c[0])==4 for c in cases)==(28,21,84,42)[shape]
+    expected_two={7:(34,25,98,50),8:(46,34,139,70)}
+    if R==7:
+        assert sum(sum(len(d[6]) for d in c[0])==2 for c in cases)==expected_two[R][shape]
     return [(i,c) for i,c in enumerate(cases) if sum(len(d[6]) for d in c[0])==groups]
 
 
