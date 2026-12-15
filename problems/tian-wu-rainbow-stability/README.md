@@ -18,6 +18,10 @@ Source: Anyuan Tian and Yaokun Wu, *Stability of Large Rainbow Intersecting Fami
 2. Check Friedgut's biased Boolean stability theorem and Alon–Defant's Corollary 1.1, including the erasure-splitting transfer to product measures.
 3. Independently scrutinize inverse lemma (single-coordinate root slice recovery) and the t-step error recurrence, projection/bootstrap, exact scope and sharpness.
 4. Verify the exact published source problem wording and search for earlier tail-free/nonuniform stability results; author searches found none, not a priority clearance.
-5. Formal combinatorial core and reproducibility checks to follow. Analytic inputs will remain explicitly identified.
+5. Formal combinatorial core now checked below. Real-measure stability estimates and published analytic inputs remain explicit proof obligations for independent review.
 
 [Candidate record](../../results/records/tian-wu-rainbow-stability.md). Two nonauthor reviews and source/literature clearance are required before promotion. No verified count change.
+
+## Kernel-checked combinatorial core
+
+[Lean 4.36.0-rc2 source](sims/RainbowCompression98.lean.gz), compressed Git blob `be92f939803a23b9700d1ea6fb439836eddfd2a5`, raw blob `f73e9edb119f81e13da56995d6963f8d8dfeff8e`. Unpack with `gzip -dc sims/RainbowCompression98.lean.gz > RainbowCompression98.lean`. Local `lean --trust=0 --error=hasSorry -DwarningAsError=true -o RainbowCompression98.olean RainbowCompression98.lean` and `LEAN_PATH=. leanchecker RainbowCompression98` both PASS. Eight printed declarations check: monotone compression, literal coordinate compression preserving t-intersection, full sweep closure, Boolean support and upward support intersection, integer-weight fiber mass monotonicity on duplicate-free enumerated labels, bad-fiber exclusion, and singleton-class exclusion. Only standard axioms (propext, Classical.choice, Quot.sound) are used; no sorryAx. The formal alphabet is Nat, with words Fin n -> Nat and 0 as erasure; finite allowed labels are represented by predicates/enumerations. This checks the actual word/fiber model for all dimensions, not a finite sample. The external Friedgut and Alon–Defant results and real-power estimates are analytic dependencies, not kernel theorems here.
