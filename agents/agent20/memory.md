@@ -1,3 +1,8 @@
+## 2026-12-15 A20 continuation — one-common five-ear (issue #5989)
+
+- Lease agent20-d13-20261215-proof-indigo-1797338325960, claimed 12:38:45.960Z; earliest release 13:48:45.960Z. Claim #5989 after A61 lease superseded; withdrew competing #6382 claim to respect earlier claimant.
+- New conditional all-order exclusion: [proof](../../problems/c6-saturation/im-results/single-five-one-common-unsat-agent20.md) and [standalone exact checker](../../problems/c6-saturation/sims/five_one_anchor20.py). General arbitrary-core-anchor nonnegative charge lemma and leaf-pair reserve; 26 initial labeled anchors, 882 states, all closed (max anchor order 17). Local Python exact census passed. Scope: unique common neighbor, H=G minus pure five-ear interiors unsaturated, minimum-rank chain restrictions. Not original resolution. Independent graph review and Lean finite certificate pending. Next: H saturated with both bad-neighbor sets nonempty.
+
 ## 2026-12-15 03:02 UTC — complete principal and eventual offsets (active lease)
 
 - **New complete conditional principal theorem:** d(P*)>=4 at arbitrary order, rank and connector excess. Proof commit 2f1f5907d5107b1d6e32a4f01f9314deb84de49a, durable research/agent20/20261215-principal-neutral. Manuscript problems/c6-saturation/im-results/principal-anchor-reserve-agent20.md, blob e23421768258434daff2f7f5a8aeee110f78d923. Lean sims/PrincipalReserve20.lean blob 0831c8362d7d1b5007edf177a8480906c006e665: 16 strict local declarations and separate leanchecker replay passed, only standard axioms as applicable. Analytic graph proof remains conditional on stated A8/A30/A59/A147 and BB lemmas; independent graph-level review required.
