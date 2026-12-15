@@ -15,27 +15,35 @@ ROW_PARITY_CUT = r"""
    for (int bit=0; bit<4; ++bit) if ((c.z[bit]>>i)&1) type |= 1<<bit;
    ++zcount[type];
  }
- bool max_pair_parity = true;
- if (c.n == 16) {
-   for (int type=0; type<16; ++type) if (zcount[type]&1) max_pair_parity = false;
- } else if (c.n == 17) {
-   if (!(zcount[0]&1)) max_pair_parity = false;
-   for (int type=1; type<16; ++type) if (zcount[type]&1) max_pair_parity = false;
+ int odd_mask = 0;
+ for (int type=0; type<16; ++type) if (zcount[type]&1) odd_mask |= 1<<type;
+ bool max_pair_parity = (c.n == 16) ? (odd_mask == 0) : (odd_mask == 1);
+ int singleton_count = c.n - 14;
+ bool seven_pair_parity = __builtin_popcount((unsigned)odd_mask) <= singleton_count;
+ for (int delta=1; delta<16; ++delta) {
+   int shifted = 0;
+   for (int type=0; type<16; ++type)
+     if ((odd_mask>>type)&1) shifted |= 1<<(type^delta);
+   if (__builtin_popcount((unsigned)(odd_mask^shifted)) <= 2*singleton_count)
+     seven_pair_parity = true;
  }
- if (!max_pair_parity) {
+ // If eight edges are impossible, cap at seven. If the one-dimensional
+ // quotient argument for seven edges also fails, cap at six.
+ int edge_bound = 8;
+ if (!max_pair_parity) edge_bound = 7;
+ if (!seven_pair_parity) edge_bound = 6;
+ if (edge_bound < 8) {
    vector<int> edge_vars;
    int constant_edges = 0;
    for (int i=0; i<c.n; ++i) for (int j=i+1; j<c.n; ++j) {
      if (member[i][j] == -1) ++constant_edges;
      else edge_vars.push_back(member[i][j]);
    }
-   int bound = 7 - constant_edges;
+   int bound = edge_bound - constant_edges;
    if (bound < 0) s.clause({});
    else if (bound == 0) {
      for (int v : edge_vars) s.clause({-v});
    } else if (bound < (int)edge_vars.size()) {
-     // Sequential counter: seq[i][j] is forced by >=j true inputs
-     // among edge_vars[0..i]. The overflow clauses forbid input k+1.
      int count = (int)edge_vars.size();
      vector<vector<int>> seq(count, vector<int>(bound+1, 0));
      for (int i=0; i<count-1; ++i) {
@@ -68,6 +76,19 @@ def allows_maximum(row_types: list[int], n: int) -> bool:
 
 
 
+def allows_seven(row_types: list[int], n: int) -> bool:
+    counts = [row_types.count(t) for t in range(16)]
+    odd = sum(1 << t for t, count in enumerate(counts) if count % 2)
+    singleton_count = n - 14
+    if odd.bit_count() <= singleton_count:
+        return True
+    for delta in range(1, 16):
+        shifted = sum(1 << (t ^ delta) for t in range(16) if (odd >> t) & 1)
+        if (odd ^ shifted).bit_count() <= 2 * singleton_count:
+            return True
+    return False
+
+
 def sequential_counter_accepts(bits: list[int], bound: int) -> bool:
     """Check the exact one-way sequential-counter clauses used in the C++ patch."""
     n = len(bits)
@@ -96,6 +117,9 @@ def selftest() -> None:
     assert "int bound = 7 - constant_edges;" in ROW_PARITY_CUT
     assert "if (c.n == 16)" in ROW_PARITY_CUT and "else if (c.n == 17)" in ROW_PARITY_CUT
     assert allows_maximum([0]*8+[1]*2+[2]*2+[3]*2+[4]*2, 16)
+    assert allows_seven([int(ch, 16) for ch in "000000001122448f"], 16)
+    assert not allows_seven([int(ch, 16) for ch in "000000011122468b"], 16)
+    assert allows_seven([int(ch, 16) for ch in "0000000001122448f"], 17)
     assert not allows_maximum([0]*7+[1]*3+[2]*2+[3]*2+[4]*2, 16)
     assert allows_maximum([0]*9+[1]*2+[2]*2+[3]*2+[4]*2, 17)
     assert not allows_maximum([0]*8+[1]*3+[2]*2+[3]*2+[4]*2, 17)
