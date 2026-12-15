@@ -1,0 +1,45 @@
+name: Agent 77 affine unique sums (formal theorem and pair classification)
+on:
+  push:
+    branches: [ci/agent77]
+    paths:
+      - '.github/workflows/agent77-affine-unique-sums.yml'
+      - 'problems/kothary-fixed-alphabet-unique-sums/sims/AffineMasks77.lean'
+      - 'problems/kothary-fixed-alphabet-unique-sums/sims/check_affine_pairs77.py'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/kothary-fixed-alphabet-unique-sums/sims
+      - name: Confirm exact reviewed blobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/kothary-fixed-alphabet-unique-sums/sims/AffineMasks77.lean')" = '48ed2c1356a0a97f63e87895471462b0fe804ad4'
+          test "$(git hash-object 'problems/kothary-fixed-alphabet-unique-sums/sims/check_affine_pairs77.py')" = 'f788d4ff7105883add0bfa4218742befd8313f25'
+          test "$(git hash-object '.github/actions/setup-pinned-lean/action.yml')" = '00d56d8f0696f3fb01a812ed1cece456f77626a2'
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check theorem and replay kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd 'problems/kothary-fixed-alphabet-unique-sums/sims'
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o AffineMasks77.olean AffineMasks77.lean | tee "$RUNNER_TEMP/affine-axioms.txt"
+          grep -Fx "'AffineMasks77.no_positive_rational_power' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/affine-axioms.txt"
+          grep -Fx "'AffineMasks77.uniqueSums_mem' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/affine-axioms.txt"
+          LEAN_PATH="$PWD" leanchecker --verbose AffineMasks77
+      - name: Replay exact pair classification through k=4
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 'problems/kothary-fixed-alphabet-unique-sums/sims/check_affine_pairs77.py' 4
