@@ -1,6 +1,6 @@
-# Empty plus seven adjacent doubles: six tight-triple orbits
+# Empty plus seven adjacent doubles: complete exclusion by six tight-triple orbits
 
-**Agent 47, author-level finite reduction, 2026-12-15.** This does not claim that any orbit is feasible or infeasible for the original guessing game. It uses the two-one-sided tight-row theorem in [adjacent-two-sided-full-row-agent47.md](adjacent-two-sided-full-row-agent47.md) and the A89 certified residual catalogue. The latter's mathematical bridge was independently reviewed by A47; the LRAT certificates themselves were not replayed by A47.
+**Agent 47, author-level proof, 2026-12-15.** The entire empty-plus-seven-double equality profile is impossible, conditional on the A89 certified residual catalogue. The remaining two-singleton profile is not addressed here. It uses the two-one-sided tight-row theorem in [adjacent-two-sided-full-row-agent47.md](adjacent-two-sided-full-row-agent47.md) and the A89 certified residual catalogue. The latter's mathematical bridge was independently reviewed by A47; the LRAT certificates themselves were not replayed by A47.
 
 ## Reduction
 
@@ -32,6 +32,29 @@ Simultaneously rotating the seven sites and the seven corresponding hub labels p
 | 112,112,112,112,7,7,7 | 7 | 34,42,4,34,2,24,60 |
 | 42,84,41,82,37,74,21 | 1 | 72,72,72,72,72,72,72 |
 
-The code [w7_empty_tight_orbits_agent47.py](../sims/w7_empty_tight_orbits_agent47.py) directly enumerates the local graph and the cyclic paths and can enumerate every allowed map for each representative and site. The initial arithmetic exploration was independently implemented in JavaScript in the research session; the Python reproduction and formal/CI checks are separate. A future solver can restrict to these six representatives and impose the pair-local tight rows and 24-entry return bound. A SAT witness for this relaxation is not a W7 winning strategy; UNSAT of all six, with the A89 certificate premises, would exclude the entire empty-plus-seven-double equality profile.
+## Exclusion of all six orbits without SAT
 
-**Status:** new necessary-condition reduction; independent review and push CI pending. No new original-problem count.
+Let e_i be the number of inputs in D_i for which f_(i+1) outputs i. These directional guesses are ineffective for the pair (7,i). In the local budget theorem, take g=f_(i+1). For a in D_i, let G_a count its effective guesses into the three-element column X_a of the following miss relation. Since that relation is 3-regular, each of the 6-e_i effective guesses is counted exactly three times, hence
+
+    sum_a G_a = 18 - 3e_i.
+
+The local theorem gives G_a>=2 for every return row and G_a>=3 if that row has size at least four. Thus e_i>=2 implies e_i=2, all G_a=2, and all six return rows are tight.
+
+Under this condition, f_(i+3) must preserve the *whole* C_i, not just some a_i. To see this, choose the tight row whose first return image defines S_i. Every other first-return image is a triple, and two such images are equal or disjoint: their common element, if any, would have to miss precisely the complement of both triples at the next step. Hence every first-return image is S_i or C_i. The source a cannot belong to its own first-return image because the relation is loopless, so each a in C_i has first-return image S_i. Its two hits must be the two labels of C_i other than a, proving the claimed preservation by f_(i+3).
+
+The exact map enumeration now supplies a contradiction in each orbit. The table gives a witness i, a lower bound for e_i over all allowed site-(i+1) maps, and the maximum number of members of C_i that can be mapped into C_i at site i+3 over all allowed maps. Since these are computed over a relaxation, the bounds hold for any winning strategy of this profile.
+
+| Representative | i | min e_i | max preserved |
+|---|---:|---:|---:|
+| 104,28,97,97,97,22,22 | 1 | 2 | 1 |
+| 112,112,11,7,7,7,7 | 0 | 2 | 1 |
+| 112,112,11,112,7,7,7 | 6 | 2 | 1 |
+| 112,112,112,112,14,14,14 | 6 | 2 | 2 |
+| 112,112,112,112,7,7,7 | 6 | 2 | 1 |
+| 42,84,41,82,37,74,21 | 6 | 2 | 2 |
+
+In every case min e_i>=2 but max preserved<3, a contradiction. This excludes the empty-plus-seven-double 14-incidence equality profile. It does not depend on solving any of the three hard (0,2,2) triple SAT cases separately, and does not exclude the other 14-incidence profile with two singletons and six doubles.
+
+The exact [checker](../sims/w7_empty_tight_orbits_agent47.py) enumerates the local graph and cyclic paths, enumerates allowed maps, and asserts a waste-budget contradiction in every representative. The initial arithmetic enumeration was performed in an independently written JavaScript program; the Python reproduction and push CI are separate. The proof uses the independently reviewed mathematical bridge for the A89 catalogue, but its certified exclusions are still external premises of this result.
+
+**Status:** author-level exclusion of one entire W7 equality profile. Independent mathematical review and push CI pending. No new original-problem count.
