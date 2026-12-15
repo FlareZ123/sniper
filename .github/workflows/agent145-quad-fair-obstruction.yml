@@ -1,0 +1,34 @@
+name: Agent145 tall-triangle fair quadrangulation obstruction
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - 'problems/triangle-equal-perimeter-quadrilaterals/formal/QuadFairObstruction145.lean'
+      - '.github/workflows/agent145-quad-fair-obstruction.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/triangle-equal-perimeter-quadrilaterals/formal/QuadFairObstruction145.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict generic-field proof and standalone kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/triangle-equal-perimeter-quadrilaterals/formal
+          test "$(git hash-object QuadFairObstruction145.lean)" = 9d03828db0360b5c9b5f505d1ae57e5e6333d7f6
+          export LEAN_PATH="$PWD"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o QuadFairObstruction145.olean QuadFairObstruction145.lean | tee lean145.log
+          leanchecker --verbose QuadFairObstruction145
+          test "$(grep -c '^.QuadFairObstruction145\.' lean145.log)" = 10
+          ! grep -E 'sorryAx|ofReduceBool|admit' lean145.log
+          test "$(grep -Ec 'depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]' lean145.log)" = 10
