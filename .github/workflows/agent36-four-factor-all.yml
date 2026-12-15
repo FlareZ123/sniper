@@ -1,0 +1,24 @@
+name: Agent36 four-factor all ratios
+on:
+  push:
+    branches: [ci/agent36]
+    paths:
+      - 'problems/fooling-set-circulant-rank/sims/FourFactorAll36.lean'
+      - 'problems/fooling-set-circulant-rank/sims/four_factor_all36.py'
+      - '.github/workflows/agent36-four-factor-all.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict scalar kernel and all-ratio frontier checks
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd problems/fooling-set-circulant-rank/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o FourFactorAll36.olean FourFactorAll36.lean
+          LEAN_PATH="$PWD" leanchecker FourFactorAll36
+          python3 four_factor_all36.py
