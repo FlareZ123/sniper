@@ -18,6 +18,8 @@ $$
 $$
 This is a high-probability disproof of the fixed-$K$ hitting-time assertion, stronger than the positive-liminf bound in the independently reviewed original manuscript.
 
+The displayed $K_j=j+2$ is a convenient explicit choice. The same proof works for any nondecreasing integer sequence $K_j\to\infty$ with $K_{j+1}\le2K_j$ and $K_j\le2^j$, after choosing $n_1$ large enough to make the first block mass small. Thus the loss factor $K_j$ in the step-gap lower bound can be made to diverge arbitrarily slowly; the displayed choice gives the concrete $n_j^2/\log\log n_j$ estimate.
+
 ## Construction
 
 Let
