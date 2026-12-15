@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact regression for the necessary inactive-left bound in a pure (4,5) factor."""
+"""Exact regression for necessary degree profiles in a pure (4,5) factor."""
 from itertools import product
 
 
@@ -16,8 +16,6 @@ def check_profile(profile):
 
 
 def exhaustive_count_profiles(n):
-    # The proof only depends on the multiplicities of 0,1,4. Enumerate every
-    # multiplicity triple, including every admissible omitted-degree profile.
     if 4 * n % 5:
         return 0
     r = 4 * n // 5
@@ -31,17 +29,30 @@ def exhaustive_count_profiles(n):
     return checked
 
 
+def check_right_profile(profile):
+    assert all(0 <= x <= 3 for x in profile)
+    if 3 * sum(profile) >= 7 * len(profile):
+        assert 3 * profile.count(3) >= len(profile), (profile, sum(profile))
+
+
 def main():
     checked = 0
     for profile in product((0, 1, 4), repeat=5):
         check_profile(profile)
         checked += 1
     multiplicities = sum(exhaustive_count_profiles(n) for n in range(5, 1001, 5))
-    # AG(2,4): ten fully omitted, eight omitted once, two never omitted.
+    right_profiles = 0
+    for n in range(1, 9):
+        for profile in product(range(4), repeat=n):
+            check_right_profile(profile)
+            right_profiles += 1
     ag = [4] * 10 + [1] * 8 + [0] * 2
     check_profile(ag)
+    ag_right = [2] * 8 + [3] * 8
+    check_right_profile(ag_right)
     assert sum(ag) == 48 and 12 * ag.count(4) == 120 >= 112
-    print(f"PASS: {checked} length-5 profiles; {multiplicities} exact multiplicity cases; AG(2,4) profile")
+    assert sum(ag_right) == 40 and 3 * ag_right.count(3) == 24 >= 16
+    print(f"PASS: {checked} length-5 profiles; {multiplicities} left multiplicity cases; {right_profiles} right profiles; AG(2,4)")
 
 
 if __name__ == "__main__":
