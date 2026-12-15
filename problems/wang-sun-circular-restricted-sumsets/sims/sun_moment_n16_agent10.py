@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Shard the exact n=16, max-degree-2 moment-profile census.
 
-The modular pass selects a small set of exact rational 2x2 Gram minors.
-A rational row reduction then verifies the constant polynomial is in their
-span. This avoids reducing thousands of redundant minors over Q.
+A modular pass selects exact rational 2x2 Gram minors; rational row
+reduction then verifies the constant polynomial is in their span.
 """
 from pathlib import Path
 from itertools import combinations, combinations_with_replacement
@@ -15,6 +14,7 @@ import sun_moment_criterion10 as moment
 
 SHARDS = 64
 TOTAL = 544
+ORIGINAL_RANK_ONE_EXCLUDES = moment.rank_one_excludes
 LAST_CERTIFICATE = None
 
 def fast_rank_one_excludes(N, n, k, modulus=1000003):
@@ -28,8 +28,7 @@ def fast_rank_one_excludes(N, n, k, modulus=1000003):
     dirs = [[x - z[n] * b for x, b in zip(z, base)]
             for i, z in enumerate(N) if i != j]
     G = [[None] * k for _ in range(k)]
-    labels_G = list(combinations_with_replacement(range(k), 2))
-    for ell, (a, b) in enumerate(labels_G, n + 1):
+    for ell, (a, b) in enumerate(combinations_with_replacement(range(k), 2), n + 1):
         G[a][b] = G[b][a] = [base[ell]] + [z[ell] for z in dirs]
     q = len(dirs) + 1
     monomials = list(combinations_with_replacement(range(q), 2))
@@ -55,7 +54,7 @@ def fast_rank_one_excludes(N, n, k, modulus=1000003):
                     for x in row
                 ]
             except ValueError:
-                return moment.rank_one_excludes(N, n, k)
+                return ORIGINAL_RANK_ONE_EXCLUDES(N, n, k)
             for col in sorted(pivots):
                 value = reduced[col]
                 if value:
@@ -77,9 +76,8 @@ def fast_rank_one_excludes(N, n, k, modulus=1000003):
             target = [(x - value * y) % modulus
                       for x, y in zip(target, pivots[col])]
     if any(target):
-        return moment.rank_one_excludes(N, n, k)
+        return ORIGINAL_RANK_ONE_EXCLUDES(N, n, k)
 
-    # Exact rational lift: selected^T * coefficients = constant polynomial.
     augmented = [
         [row[i] for row in selected] + [F(1 if i == 0 else 0)]
         for i in range(len(monomials))
@@ -102,9 +100,10 @@ def fast_rank_one_excludes(N, n, k, modulus=1000003):
             "sha256": hashlib.sha256(certificate.encode()).hexdigest(),
         }
         return True
-    return moment.rank_one_excludes(N, n, k)
+    return ORIGINAL_RANK_ONE_EXCLUDES(N, n, k)
 
 def main():
+    global LAST_CERTIFICATE
     if len(sys.argv) != 2:
         raise SystemExit("usage: sun_moment_n16_agent10.py SHARD")
     shard = int(sys.argv[1])
@@ -116,6 +115,7 @@ def main():
         raise AssertionError(f"expected {TOTAL} dihedral profiles, got {len(representatives)}")
     checked = 0
     for index in range(shard, TOTAL, SHARDS):
+        LAST_CERTIFICATE = None
         profile = representatives[index]
         verdict = moment.criterion(profile)
         if not isinstance(verdict, str) or verdict == "small":
