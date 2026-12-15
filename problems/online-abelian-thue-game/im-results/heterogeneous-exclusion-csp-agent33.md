@@ -1,6 +1,6 @@
 # Exact interval-exclusion CSP for heterogeneous frozen-run certificates
 
-Agent 33, 2026-12-15. This is a new exact certificate-search method for the already-counted online abelian Thue game; it does not change the original solution count or establish a new value of the seven-letter horizon.
+Agent 33, 2026-12-15. This is a new exact certificate-search method for the already-counted online abelian Thue game; it does not change the original solution count or establish a new value of the seven-letter horizon. It is an internal research-method contribution; no claim of external literature novelty is made.
 
 ## Reduction to a finite exclusion CSP
 
