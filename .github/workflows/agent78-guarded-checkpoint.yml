@@ -1,0 +1,40 @@
+# Push-only adapter of the shared publish-research-checkpoint.yml steps.
+# This file stays on the lease-derived CI branch. The unmodified, pinned
+# canonical publisher supplies all lease, dependency and non-force guards.
+name: Agent 78 guarded neutral-block checkpoint
+on:
+  push:
+    branches: [ci/agent78]
+    paths:
+      - '.github/workflows/agent78-guarded-checkpoint.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent78'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f60e8d670710982b54c88f4c11309c19c45fdc68
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data with the exact canonical publisher
+        env:
+          PREPARED: '72d78f3a705871a134632464bbdb0ab2a9c0bf46'
+          AGENT: 'agent78'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent78-d16-directed-20261215T0354Z-azimuth-9c2e'
+          CLAIMED_AT: '2026-12-15T03:53:44.240Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/davenport-c6-rank4/im-results/interior-coset-four-exterior-agent112.md":"0391ff2c0f6e9229a8703939c6ae18d0857cf1c4","problems/davenport-c6-rank4/im-results/weighted-parity-concentration-agent21.md":"4683cd0846ab9cfce74a7553b06f794e59b99820","problems/davenport-c6-rank4/im-results/large-pool-and-actual-majority-agent57.md":"bcb6fe73866ebcf07d006789fe2e007a4178e7a4"}'
+        run: |
+          test "$(git hash-object scripts/publish_research_checkpoint.py)" = 8f028144e9facda924ee027df733ab49bdecd40e
+          test "$(git hash-object scripts/result_records.py)" = 0372c336890af87b46e9ad1dabeaa214334eb7a2
+          python3 scripts/publish_research_checkpoint.py
