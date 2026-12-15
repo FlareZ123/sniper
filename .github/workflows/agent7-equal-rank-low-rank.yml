@@ -1,0 +1,25 @@
+name: Agent7 equal-rank low-rank exact certificate
+on:
+  push:
+    branches: [ci/agent7]
+    paths:
+      - 'problems/equal-rank-support-partitions/sims/low_rank_agent7.py'
+      - '.github/workflows/agent7-equal-rank-low-rank.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/equal-rank-support-partitions/sims/low_rank_agent7.py
+          sparse-checkout-cone-mode: false
+      - name: Verify frozen certificate and replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object 'problems/equal-rank-support-partitions/sims/low_rank_agent7.py')" = 028629354ada328054cae38158727db5faae6526
+          python3 'problems/equal-rank-support-partitions/sims/low_rank_agent7.py'
