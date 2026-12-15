@@ -1,4 +1,6 @@
 import Std
+
+-- CI replay marker: the branch workflow kernel-checks this exact revision.
 /-!
 Finite cut-exchange certificate and q=4 arithmetic.
 This module checks the exchange-set cardinality, 2-domination certificate,
