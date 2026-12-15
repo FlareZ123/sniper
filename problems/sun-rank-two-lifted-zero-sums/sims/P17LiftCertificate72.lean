@@ -12,7 +12,7 @@ structure Row where
   weight : Nat
   rx : Nat
   ry : Nat
-  deriving Repr, DecidableEq
+  deriving Repr, DecidableEq, Inhabited
 def cert : List Row := [
   ⟨1,19,0,12,14,16,1⟩, ⟨11,11,0,12,3,0,1⟩, ⟨3,9,1,4,14,0,0⟩,
   ⟨3,17,2,13,3,0,0⟩, ⟨14,19,2,13,13,0,0⟩, ⟨5,16,4,14,1,0,0⟩,
@@ -39,9 +39,42 @@ def coeffSum (t : Nat) : Nat :=
   cert.foldl (fun s r => s + r.weight * coefficient r t) 0 % p
 def rhsX : Nat := cert.foldl (fun s r => s + r.weight * r.rx) 0 % p
 def rhsY : Nat := cert.foldl (fun s r => s + r.weight * r.ry) 0 % p
+def rigidityOthers : Array (Array Nat) := #[
+  #[1,2,3,4,5], #[0,2,3,4,5], #[0,1,3,4,5], #[0,1,2,4,5],
+  #[0,1,2,3,5], #[0,1,2,3,4], #[0,1,3,4,8], #[0,1,2,4,18],
+  #[0,1,2,5,11], #[0,1,3,4,12], #[0,1,2,5,19], #[0,1,2,5,8],
+  #[0,1,2,3,14], #[0,1,2,5,18], #[0,1,2,3,12], #[0,1,2,8,19],
+  #[0,1,3,5,10], #[0,1,2,8,13], #[0,1,2,4,7], #[0,1,2,5,10],
+  #[0,1,3,5,11]
+]
+def pairComplements : Array (Array Nat) := #[
+  #[2,3,6,11], #[1,2,3,14], #[0,2,7,18], #[0,1,5,18], #[0,1,5,18],
+  #[0,1,3,10], #[0,1,8,9], #[0,1,3,10], #[0,1,3,10], #[0,1,2,13],
+  #[0,1,2,13], #[0,3,7,18], #[0,1,8,13], #[0,1,8,13], #[0,1,7,8]
+]
+def sumX (indices : List Nat) : Nat :=
+  indices.foldl (fun s i => s + (X[i]!).1) 0 % p
+def sumY (indices : List Nat) : Nat :=
+  indices.foldl (fun s i => s + (X[i]!).2) 0 % p
+def rigidityWitnessValid : Bool :=
+  rigidityOthers.size == 21 &&
+  (List.range 21).all (fun i =>
+    let os := rigidityOthers[i]!.toList
+    os.length == 5 && os.Nodup && !(os.contains i) &&
+    sumX (i :: os) == 0 && sumY (i :: os) == 0)
+def pairComplementValid : Bool :=
+  pairComplements.size == cert.length &&
+  (List.range cert.length).all (fun n =>
+    let r : Row := cert[n]!
+    let c := pairComplements[n]!.toList
+    c.length == 4 && c.Nodup &&
+    !(c.contains r.i) && !(c.contains r.j) &&
+    !(c.contains r.k) && !(c.contains r.l) &&
+    sumX ([r.i,r.j] ++ c) == 0 && sumY ([r.i,r.j] ++ c) == 0 &&
+    sumX ([r.k,r.l] ++ c) == 0 && sumY ([r.k,r.l] ++ c) == 0)
 def certValid : Bool :=
   X.size == 21 && cert.length == 15 &&
-  cert.all rowValid &&
+  cert.all rowValid && rigidityWitnessValid && pairComplementValid &&
   (List.range 21).all (fun t => coeffSum t == 0) &&
   rhsX == 8 && rhsY == 0
 example : certValid = true := by native_decide

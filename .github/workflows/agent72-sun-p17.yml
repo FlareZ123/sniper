@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: "3.12"
       - uses: ./.github/actions/setup-pinned-lean
-      - name: Replay corrected exact profile and 15-row carry certificate
+      - name: Replay corrected profile, rigidity witnesses, and carry certificate
         run: python3 problems/sun-rank-two-lifted-zero-sums/sims/verify_p17_pair_lift_obstruction_agent83.py
       - name: Kernel-check the explicit finite-field certificate
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/sun-rank-two-lifted-zero-sums/sims/P17LiftCertificate72.lean

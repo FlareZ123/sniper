@@ -10,6 +10,19 @@ X = [
 ]
 assert len(X) == len(set(X)) == 21 and (0,0) not in X
 
+# Each type is partially used by a six-term zero-residue pattern, hence rigid.
+RIGIDITY_OTHERS = [
+ (1,2,3,4,5),(0,2,3,4,5),(0,1,3,4,5),(0,1,2,4,5),(0,1,2,3,5),(0,1,2,3,4),
+ (0,1,3,4,8),(0,1,2,4,18),(0,1,2,5,11),(0,1,3,4,12),(0,1,2,5,19),
+ (0,1,2,5,8),(0,1,2,3,14),(0,1,2,5,18),(0,1,2,3,12),(0,1,2,8,19),
+ (0,1,3,5,10),(0,1,2,8,13),(0,1,2,4,7),(0,1,2,5,10),(0,1,3,5,11),
+]
+assert len(RIGIDITY_OTHERS) == 21
+for i, others in enumerate(RIGIDITY_OTHERS):
+    assert len(others) == len(set(others)) == 5 and i not in others
+    assert (X[i][0] + sum(X[j][0] for j in others)) % p == 0
+    assert (X[i][1] + sum(X[j][1] for j in others)) % p == 0
+
 def proj(d, point):
     x,y = point
     return x if d == 17 else (x-d*y) % p
@@ -97,15 +110,43 @@ def contradiction(coord):
 
 rhs,witness = contradiction(0)
 assert rhs == 8 and len(witness) == 15
+
+# The selected collision equations each come from two short six-term patterns
+# sharing a four-type complement; this makes pair-sum lift equality a consequence
+# of short-badness once the swap-rigidity lemma is applied.
+COMPLEMENTS = [
+ (2,3,6,11),(1,2,3,14),(0,2,7,18),(0,1,5,18),(0,1,5,18),
+ (0,1,3,10),(0,1,8,9),(0,1,3,10),(0,1,3,10),(0,1,2,13),
+ (0,1,2,13),(0,3,7,18),(0,1,8,13),(0,1,8,13),(0,1,7,8),
+]
+EXPECTED = [
+ ((0,10),(1,19),(0,12),14),((0,10),(11,11),(0,12),3),
+ ((0,12),(3,9),(1,4),14),((0,14),(3,17),(2,13),3),
+ ((0,14),(14,19),(2,13),13),((0,16),(5,16),(4,14),1),
+ ((0,16),(10,17),(4,14),1),((0,16),(11,12),(4,14),7),
+ ((0,16),(15,18),(4,14),1),((1,1),(10,10),(5,18),8),
+ ((1,1),(12,19),(5,18),10),((1,12),(11,19),(2,9),14),
+ ((1,14),(4,11),(2,17),7),((1,14),(14,16),(2,17),14),
+ ((4,14),(16,16),(13,15),1),
+]
+assert len(witness) == len(COMPLEMENTS) == len(EXPECTED)
+for (row_index, weight), comp, expected in zip(witness, COMPLEMENTS, EXPECTED):
+    s, pair, ref = rows[row_index][3]
+    assert (s, pair, ref, weight) == expected
+    assert len(comp) == len(set(comp)) == 4
+    assert set(comp).isdisjoint(set(pair + ref))
+    for a,b in (pair, ref):
+        assert (X[a][0] + X[b][0] + sum(X[q][0] for q in comp)) % p == 0
+        assert (X[a][1] + X[b][1] + sum(X[q][1] for q in comp)) % p == 0
 print({
-    "support_types":len(X), "max_affine_line":max_line,
+    "support_types":len(X), "rigid_types":len(RIGIDITY_OTHERS), "max_affine_line":max_line,
     "max_origin_line":max_origin, "max_top_six_gain":max_top6,
     "max_directional_pair_energy_with_origin":max_pair_energy,
     "restricted_5_sumset":len(restricted[5]),
     "restricted_6_sumset":len(restricted[6]),
     "pair_collision_equations":len(rows),
     "lift_contradiction_mod_17":rhs,
-    "witness_equations":len(witness),
+    "witness_equations":len(witness), "shared_complements":len(COMPLEMENTS),
 })
 
 
