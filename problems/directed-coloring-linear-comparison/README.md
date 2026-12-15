@@ -70,7 +70,7 @@ Together with the one-sided value 1, this makes any universal g impossible.
 - This does not settle a linear comparison for directed strong coloring numbers alone, nor the proposed strong factor-two inequality.
 - The max-over-orientations convention is essential; do not replace the graph parameter by a single selected orientation.
 
-For context, this path/forest family does not give an unbounded strong-coloring gap. Every nontrivial forest has ordinary strong k-coloring number 2 for k≥1: root each component and order parents before children, so only a vertex's parent can be strongly reachable, while every edge forces a value at least 2. Every forest orientation is acyclic, so the one-sided directed strong parameter is 1; the two-sided parameter is 2. Thus the path construction isolates the weak half of Problem 3.5 rather than resolving the strong half.
+For context, this path/forest family does not give an unbounded strong-coloring gap. For every orientation of a nontrivial forest and every k≥1, the two-sided directed strong parameter is exactly 2: any ordering has an edge whose earlier endpoint is strongly reachable from its later endpoint in one of the two directions, while rooting each component and ordering parents before children bounds ordinary strong reachability by the parent alone. Every forest orientation is acyclic, so the one-sided directed strong parameter is 1. Thus the path construction isolates the weak half of Problem 3.5 rather than resolving the general strong half.
 
 ## Formal and computational support
 
