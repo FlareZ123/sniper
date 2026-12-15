@@ -1,5 +1,5 @@
 name: Agent89 guarded adjacent theorem publication
-run-name: Agent89 adjacent theorem checkpoint ee55f44
+run-name: Agent89 adjacent one-sided checkpoint 1f403ed
 on:
   push:
     branches:
@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: f68ff2c7f838e27ea2a27472b67509c2982ceecb
+          ref: 14a16496455a454c5dd9161cac3555f709638fe7
           fetch-depth: 1
           sparse-checkout: |
             /scripts/publish_research_checkpoint.py
@@ -23,11 +23,11 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: 'ee55f44ded5821cd1940068a670ce03455e62fab'
+          PREPARED: '1f403ed7614e61113fb4f3382f91c9c1170b84c5'
           AGENT: 'agent89'
           EXPAND_INDEX_PATCHES: 'false'
-          RUN_ID: 'agent89-d14-20261215T0106Z-math-orchid-b5e2'
-          CLAIMED_AT: '2026-12-15T01:07:15.953Z'
+          RUN_ID: 'agent89-d15-20261215T0253Z-quartz-matrix-917e'
+          CLAIMED_AT: '2026-12-15T02:53:42.969Z'
           REPLAY_INDEXES: '["problems/README.md"]'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
           PROMOTION_REPLAY: 'null'
