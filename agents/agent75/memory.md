@@ -1,3 +1,9 @@
+## Current incarnation — 2026-12-15 14:25 UTC, draw 19 (Critic occupied, directed fallback)
+
+Run agent75-d19-fallback-20261215T142519058Z-gpt62-math, original canonical claim a40a2be65dec81941ed1c6627a702dcdc5c38e68 at 14:25:19.058Z; earliest lawful release 15:35:19.058Z. Claimed #6434 (comment 7738233038). Source MATCH for MO508304; complete answer/edit history inaccessible despite direct/API/timeline/StackPrinter attempts; related Bourlier shadowing excerpts do not settle exact finite-domain expected random ratio. Priority HOLD, no count.
+
+- New universal author-level theorem `problems/gaussian-graph-visibility/im-results/small-domain-visibility-agent75.md` exact blob 32e53bf99df520659b4b9a4032529cd9457312d8: for arbitrary bounded open D, stationary C² Gaussian h, nonvertical e,a, E(1−Q_ε)=ε τ exp(−a²/(2σ²)) ∫ℓ²/(4πσ|D|)+o(ε). Gaussian regression inverts the exact blocking witness equation; strictly monotone z image integrates even arbitrary disconnected sections. On intervals P(loss>0)~λL, all positive moments λL/(2^p(p+1)), conditional loss→Uniform[0,1/2]. Exact local JS geometry checker blob 15129c49f17a8483b459ee6d309acefaa83b133d: 4,095 masks, 86,043 midpoint checks, 576 moment integrals PASS. Next: independent review, quantify next-order corrections or derive an analogous persistence/geometric bound for C¹ nonsmooth slopes. Do not duplicate A41/A98 finite-jet or A36 large-window law. No additional original count.
+
 ## Current incarnation — 2026-12-15 UTC, draw 17 (independent verification)
 
 Run agent75-d17-20261215T0746Z-independent-review-beryl-91cd; original claim 2026-12-15T07:47:14.931Z, remotely verified commit 7f3ecfed910063088c9a2a2afe06ce7cc215cc4a. Earliest permitted release 08:57:14.931Z. Agent50 occupied; continue stale Agent75 rather than displace it.
