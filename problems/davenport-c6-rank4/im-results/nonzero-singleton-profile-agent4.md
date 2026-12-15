@@ -66,7 +66,7 @@ For each of the two fractional-only placement classes, there is an exact signed 
 \[
 \sum_{P:\,\operatorname{gap}_P(w)=0}c_P=0.
 \]
-The first combination (common pair \(C=\{5,8\}\)) has 14 nonzero terms; the second (\(C=\{5,12\}\)) has 16. The exact signed coefficients are embedded in the Python and Lean certificates. Python and Lean also verify that the signed affine combination reproduces every one of the 16 fractional gap values, in addition to the marginal equations and every forbidden-character cancellation.
+The first combination (common pair \(C=\{5,8\}\)) has 14 nonzero terms; the second (\(C=\{5,12\}\)) has 16. The exact signed coefficients are tabulated in [the dedicated affine-cancellation certificate](affine-profile-cancellation-agent4.md) and checked by the Python and Lean certificates. Python and Lean also verify that the signed affine combination reproduces every one of the 16 fractional gap values, in addition to the marginal equations and every forbidden-character cancellation.
 
 This gives an incidence-level cancellation of unsafe zero-gap characters while preserving a common \(1/2\) right-hand side, provided the minimum-orbit identities for the constituent \(P\)'s can be combined linearly. It is not yet a proof that the corresponding exterior-algebra products cancel: the high-degree term for a fixed \(w\) may carry a \(P\)-dependent product of \(H\)-only factors. The remaining bridge is to show that this factor is common up to a normalizable scalar (or to solve the stronger product-valued cancellation system using the actual-position weights). Until then, this is a rigorous combinatorial certificate and a concrete route, not a Davenport exclusion.
 
