@@ -252,10 +252,10 @@ def encode(n, rows, forced, cnf_path):
     for d, xs in mod_rows.items():
         cnf.amo(xs)
 
-    # Exact dual cuts force all 132 moduli 223..354 to be used.
+    # The sharper signed-price certificate forces all 152 moduli 223..374 to be used.
     expected_forced = set(range(223, 375))
     if not expected_forced.issubset(forced):
-        raise ValueError("the known forced moduli 223..354 were not recovered")
+        raise ValueError("the known forced moduli 223..374 were not recovered")
     use_mod = {}
     for d, xs in mod_rows.items():
         u = cnf.new_var()
