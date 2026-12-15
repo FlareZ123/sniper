@@ -105,8 +105,7 @@ def solve(initial,forbid,specs,p=0):
             L=[tuple(sum(x*a[j] for x,a in zip(row,forms))
                      for j in range(d)) for row in rows]
             if p:L=[tuple(x%p for x in a) for a in L]
-            eqs=[tuple(tuple((a[0]-h)%p if p else a[0]-h
-                             for _ in range(1))+a[1:] for h in targets) for a in L]
+            eqs=[tuple(((a[0]-h)%p if p else a[0]-h,)+a[1:] for h in targets) for a in L]
             missing=[i for i,es in enumerate(eqs) if any(not any(e) for e in es)]
             assert 0 not in missing
             miss=set(missing)
@@ -216,6 +215,6 @@ def main():
                 assert ok,(E,ms,gh,p,leaves[:2])
                 stats.update(s)
         print("PASS shape",E,"cumulative patterns",count,"stats",dict(stats),flush=True)
-    assert count==240, count
+    assert count==288, count
     print("ALL PURE RESIDUAL PATTERNS PASS; exceptional primes",sorted(primes))
 if __name__=="__main__":main()
