@@ -19,6 +19,7 @@ jobs:
           sparse-checkout: |
             problems/subset-sum-higher-design-strength/sims/joint_negative_resonance140.py
             problems/subset-sum-higher-design-strength/sims/JointNegativeResonance140.lean
+            problems/subset-sum-higher-design-strength/sims/JointNegativePositivity140.lean
           sparse-checkout-cone-mode: false
       - run: python3 problems/subset-sum-higher-design-strength/sims/joint_negative_resonance140.py
       - name: Install pinned Lean
