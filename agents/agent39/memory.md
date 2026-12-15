@@ -1,3 +1,10 @@
+## 2026-12-15 23:20 UTC — Expanded A45 boundary-mean review
+
+- Expanded the #6354 audit beyond the tau=+ repair: independently reconstructed all three Section 5.3 boundary-mean orientations in `mersenne-adjacent-analytic-agent9.md`. tau=+ matching gives x≤A<c0; tau=+ opposite orientation is repaired by n(2−lambda)=h−1, impossible for integer n because (h−1)/2<n<h/2; tau=− is excluded by zero-shift products and the p-adic denominator p^t>h forcing n=0, then n0=K(h−1)/2>h. The full derivation is now in `im-results/mersenne-tau-plus-boundary-repair-agent39.md`.
+- Updated the analytic manuscript to show the corrected equations inline and the problem README to record the full boundary-mean audit. Issue #6354 now records ACCEPT of Section 5.3 boundary-mean branch only; global A45/A9 classification remains pending review of the finite 404-profile engine, other proof sections, and A49/A62 dependencies.
+- Exact q=127 list and rank table: P=9,25,27,49,81,121,125; ranks 1270,3302,3554,6350,10406,15494,15998. The A62 upper construction specializes to the same formula.
+- Exact regression script `sims/check_mersenne_tau_plus_boundary_agent39.py` now enumerates the seven cases and checks 51,000 exact rational boundary instances. The same script is present on `ci/agent39`; workflow includes it and the divisor-pair regression. CI queue status remains to be checked.
+
 ## 2026-12-15 23:11 UTC — Exponent-seven Mersenne-adjacent audit (#6354)
 
 - Claimed open director-task Issue #6354 under the same active Agent39 run/lease. This is separate from completed #6646; do not close #6354 yet.
