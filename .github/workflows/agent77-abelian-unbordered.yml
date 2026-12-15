@@ -1,0 +1,51 @@
+name: Agent 77 abelian-unbordered strict Lean review
+on:
+  push:
+    branches: ['ci/agent77']
+    paths:
+      - '.github/workflows/agent77-abelian-unbordered.yml'
+      - 'problems/abelian-unbordered-noncontextfree/sims/Abelian77.lean.gz.b64'
+permissions:
+  contents: read
+jobs:
+  strict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/abelian-unbordered-noncontextfree/sims/Abelian77.lean.gz.b64
+            /problems/abelian-unbordered-noncontextfree/README.md
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Verify exact original proof and strict Lean source
+        run: |
+          test "$(git hash-object 'problems/abelian-unbordered-noncontextfree/README.md')" = d5bc0771dd8277b3d7e67f55d2555c5c993c59cb
+          test "$(git hash-object 'problems/abelian-unbordered-noncontextfree/sims/Abelian77.lean.gz.b64')" = 09b77cf6d95350bce54f2303a6aaaa64a9b5b421
+          base64 -d 'problems/abelian-unbordered-noncontextfree/sims/Abelian77.lean.gz.b64' | gzip -dc > "$RUNNER_TEMP/Abelian77.lean"
+          cd "$RUNNER_TEMP"
+          printf '%s  %s\n' '35ceebef2c6855b63b6b46a4ae85f631dc0b8166cb33c2fcef113d9622e41064' Abelian77.lean | sha256sum --check
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Abelian77.olean Abelian77.lean | tee axioms77.log
+          LEAN_PATH="$RUNNER_TEMP" leanchecker Abelian77
+          python3 - <<'PY'
+          import re
+          lines = [s for s in open("axioms77.log") if "depends on axioms:" in s]
+          assert len(lines) == 13, lines
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for line in lines:
+              match = re.search(r"depends on axioms: \[(.*)\]", line)
+              assert match and set(map(str.strip, match[1].split(","))) <= allowed, line
+          print("PASS: literal abelian-unbordered finite stratified-cover obstruction, 13 strict declarations, separate leanchecker")
+          PY
