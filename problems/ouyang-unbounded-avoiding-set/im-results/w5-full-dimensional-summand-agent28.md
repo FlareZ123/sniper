@@ -91,3 +91,24 @@ Its occupied face has ell-width at most b in every local coset. Section 3 now gi
 The arguments give additional necessary quantitative directional width conditions. For an exposed mixed triangle T of three distinct integer ell-heights, let g be the gcd of their two independent differences. If the width of R in direction ell were <g, then the occupied T-face, in each coset of T-T, would have ell-width at most width(T): the latter is a multiple of g, occupied differences are multiples of g, and the full K-face has width <=width(T)+width(R). This contradicts section 2. Hence width_ell(R)>=g. For any exposed balanced two-level tetrahedron with separation b the same argument gives width_ell(R)>=b. In particular in every nonconstant balanced two-level direction on the entire W5 circuit, width_ell(conv(U))>=2 width_ell(conv(S)).
 
 This strengthens the geometric obstruction independently of the earlier finite private-point lower bound p>=431 and full-degree bound e6>=260+(n-p). It is not a full exclusion: a four-dimensional R with these widths could still exist. The width proofs involve finite lattice graph identities, not numerical optimization or tests. Independent mathematical review is requested; no original-count or external-priority change.
+
+
+## 6. A small sharpened integer support bound
+
+The previous local tetrahedral defect inequality L=2x+3y+4z>=21 in fact has a gap: L=22 and L=23 are impossible. Recall z>=x, x+y>=4, and the strengthened case rules from the gluing proof:
+
+- x=0: y>=4; when y<=6 at least 8-y minimal triangles force z>=8-y.
+- x=1: y>=4; when y=4, z>=3.
+- x=2: y>=2; when y=2, z>=4.
+
+For L=22 or 23, x>=4 is impossible since L>=6x. With x=0 and L=22, the only candidate with y>=4 is (y,z)=(6,1), contrary to z>=2; for L=23 it is (5,2), contrary to z>=3. With x=1, y>=4,z>=1, L=22 requires (4,2) and L=23 has no candidate; the former violates z>=3. With x=2, y>=2,z>=2, L=22 requires (2,3) and L=23 has no candidate; the former violates z>=4. With x=3, y>=1,z>=3, L=22 or 23 has no candidate. Thus each of the nine local L's is either 21 or at least 24.
+
+As before global excesses E2,E3,E4 satisfy sum L <= 8E2+6E3+4E4. The difference is exactly
+
+    2(4E2-sum x)+3(2E3-sum y)+4(E4-sum z),
+
+a nonnegative integer combination of 2,3,4 (each bracket nonnegative by face incidences). If any local L>=24, the global bound is >=192. If all nine L=21, their sum is 189; the global even integer cannot equal 190 because that would leave difference 1, impossible. It is again >=192. Consequently
+
+    p=336+4E2+3E3+2E4+e5 >= 432.
+
+This supersedes the earlier numerical lower bound 431 without changing its degree-six lower bound.
