@@ -128,6 +128,32 @@ If \(5\mid M\), the preceding p=5 argument gives \(z=5w,z'=5w'\), with both coor
 
 The two explicit double levels obey this restriction: the near-diagonal Pell witness has primitive parameters \((p,q)=(25,2)\), while the wide witness has \((523,\pm58)\); respectively \(5\mid p\) and \(5\mid p\mp q\). This gives a cheap exact sieve on candidate rotations. It does not yet bound the number of valid rotations, and so does not prove a uniform multiplicity bound.
 
+## Combined local-prime restrictions on primitive rotations
+
+The mod-7, mod-11, and mod-13 restrictions can be expressed directly in the primitive rotation parameters from the gcd reconstruction below. Suppose two distinct representations of the same level are encoded by
+\[
+z_1=A(a)+iA(b),\qquad z_2=A(c)+iA(d),
+\]
+and write their rational unit quotient, up to the harmless choice of sign of q, as
+\[
+\frac{z_2}{z_1}=\frac{p+qi}{p-qi},\qquad \gcd(p,q)=1.
+\]
+If an odd prime \(r\in\{7,11,13\}\) divides \(D\), the corresponding local theorem forces all four coordinates \(A(a),A(b),A(c),A(d)\) to be \(\pm1\pmod r\). Hence the quotient is one of \(\pm1,\pm i\) in the Gaussian residue algebra. The four cases translate respectively into
+\[
+q\equiv0,\quad p\equiv0,\quad p-q\equiv0,\quad p+q\equiv0\pmod r.
+\]
+Thus
+\[
+r\mid pq(p-q)(p+q).
+\]
+The existing mod-5 rotation lemma gives \(5\mid pq(p-q)(p+q)\) for every collision, whether or not \(5\mid D\). Consequently, whenever \(1001=7\cdot11\cdot13\mid D\), every primitive rotation satisfies the stronger necessary condition
+\[
+\boxed{5005\mid pq(p-q)(p+q).}
+\]
+Because \(\gcd(p,q)=1\), the four factors are pairwise coprime up to the possible factor 2 in \(\gcd(p-q,p+q)\). Each of the four odd primes 5,7,11,13 must therefore be assigned to exactly one of the four factors. This gives a finite 4^4 allocation sieve for such levels, not a global multiplicity bound.
+
+The wide double witness \(D=1{,}122{,}416{,}625{,}995\) is divisible by 5 and 7; its primitive parameters \((523,58)\) satisfy \(5\mid p-q\) and \(7\mid p+q\). The Pell double witness \(D=23535\) is divisible by 5 and its parameters \((25,2)\) satisfy \(5\mid p\). These examples are consistency checks only.
+
 ## GCD reconstruction of pairwise rotation parameters
 
 There is a useful exact way to recover the primitive rational-rotation parameters directly from two colliding pairs. Let

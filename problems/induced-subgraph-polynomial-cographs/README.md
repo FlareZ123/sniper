@@ -11,7 +11,7 @@ where e(G[S]) is the number of edges induced by S. The target is
 P_G=P_H,\quad G,H\text{ cographs}\quad\Longrightarrow\quad G\cong H.
 \]
 
-Soham Samanta explicitly asks this question in *Kromatic Symmetric Functions and Cographs*, §9.5 (September 2026 preprint), and states that it is unknown. The source establishes injectivity through order 12 by exact enumeration. This is stronger than cograph Kromatic-symmetric-function reconstruction: the KSF determines P_G, so P_G-injectivity would imply that conjecture, but a P_G collision need not imply a KSF collision.
+Soham Samanta explicitly asks this question in *Kromatic Symmetric Functions and Cographs*, §9.5 (September 2026 preprint), and states that it is unknown. The source establishes injectivity through order 12 by exact enumeration. This repository independently extends the exact census through order 13. This is stronger than cograph Kromatic-symmetric-function reconstruction: the KSF determines P_G, so P_G-injectivity would imply that conjecture, but a P_G collision need not imply a KSF collision.
 
 ## Source and open-status evidence
 
@@ -27,7 +27,7 @@ Soham Samanta explicitly asks this question in *Kromatic Symmetric Functions and
 P_{G\sqcup H}=P_GP_H,\qquad
 P_{\overline G}(u,v)=\sum_{k,e}[u^kv^e]P_G\;u^kv^{\binom{k}{2}-e}.
 \]
-Cographs are recursively built by disjoint union and join, and join is complementation of disjoint union of complements. Thus a collision among disconnected cographs is an equality between products of P_C for connected cograph components. A useful sufficient route is to prove that every connected-cograph P_C is irreducible over Q and that distinct connected cographs have distinct P_C; unique factorization would recover components. This is a strategy, not an established equivalence.
+Cographs are recursively built by disjoint union and join, and join is complementation of disjoint union of complements. Thus a collision among disconnected cographs is an equality between products of P_C for connected cograph components. An initially tempting sufficient route—irreducibility of every connected-cograph P_C plus pairwise distinctness—fails already at order 3. Exact factorization gives P_{K3}=(1+uv)(1+3u-uv+u^2v^2), and the connected five-vertex cograph K1 join (K1 disjoint-union K3) has the same factor 1+uv. Thus connected-cograph polynomials need not be irreducible, and distinct connected cographs can share irreducible factors. Any UFD route must establish a more subtle multiplicative-independence or factor-multiset reconstruction theorem.
 
 ## Reproducible baseline and objectives
 
@@ -43,3 +43,33 @@ Research objectives:
 5. Extend exact enumeration only when reproducible and materially useful.
 
 Completion requires either a self-contained all-order proof resolving every cotree case, or nonisomorphic cographs with an exact coefficient-by-coefficient equality certificate. No solution-count change before independent mathematical review and novelty clearance.
+
+
+## Exact factor-sharing obstruction (2026-12-15)
+
+The proposed blanket irreducibility route is false. Exact symbolic factorization gives
+\[
+P_{K_3}(u,v)=(1+uv)(1+3u-uv+u^2v^2).
+\]
+The distinct connected cograph G=K_1 join (K_1 disjoint-union K_3) has
+\[
+P_G(u,v)=(1+uv)(1+5u+3u^2+2u^2v+u^2v^2-uv+u^3v^2+3u^3v^3+u^4v^6).
+\]
+Thus the same irreducible factor 1+uv occurs in two nonisomorphic connected cographs. This is not a collision P_G=P_H; it falsifies the naive irreducibility/pairwise-coprimality route and motivates studying full irreducible-factor multisets or stronger coefficient fingerprints. The factorizations were checked by exact symbolic expansion.
+
+
+## Order-13 extension (2026-12-15)
+
+The exact recurrence was optimized to avoid caching every order-13 polynomial. It generates 137,908 canonical cotrees, computes each P_G from already-cached lower-order child polynomials, and compares SHA-256 lookup keys with exact coefficient-array equality on every key match. It found no repeated P_G at order 13. The count 137,908 independently matches Jones, Protti, and Del-Vecchio's published unlabeled-cograph enumeration table (arXiv:1612.05827, Table 1). The source problem's finite evidence is therefore extended from 12 to 13 vertices. No inference to arbitrary order is made.
+
+
+## Why the finite enumeration is exhaustive
+
+The cotree representation is unique up to sibling permutation, with internal union/join labels alternating along every root-to-leaf path (Jones–Protti–Del-Vecchio, arXiv:1612.05827, Proposition 2). The generator fixes this freedom by sorting each node's child cotrees by their recursive canonical keys. Inductively, at order n it considers both possible root labels, every integer partition of n into at least two child orders, and every multiset of already-generated child cotrees of those orders whose root labels alternate. Each cograph has exactly one such canonical root multiset, so every isomorphism type is generated exactly once.
+
+For a union root, the polynomial recurrence is multiplication because a vertex subset splits uniquely among the components. For a join root, complementing turns it into a union of child complements; an induced k-vertex subgraph with e edges becomes one with binom(k,2)-e edges under complementation. This proves the implemented recurrence by induction on the cotree. The sparse coefficient arrays use exact integers. A digest collision is resolved by exact coefficient-array comparison and a digest collision with unequal arrays aborts, so hashing cannot silently merge distinct polynomials.
+
+Independent enumeration checks:
+- Total cographs at n=13: 137,908, agreeing with Table 1 of Jones–Protti–Del-Vecchio.
+- Connected cographs at n=13: 68,954, agreeing with OEIS A000669 and the House of Graphs cograph catalogue.
+- The complement bijection gives 68,954 disconnected cographs as well.

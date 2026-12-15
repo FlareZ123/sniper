@@ -73,7 +73,7 @@ The existing standard-library scripts were rerun with the lower endpoint changed
 - d=1,2: `b2small142.run(30,256)` — PASS; lanes 1–4 use 19, 19, 9, and 45 nodes, depths at most 7.
 - The scalar proof uses tau in [1/256,1/30], r in [1/2, 1/(1-(7/5)/(3*30))], and splits y at 1. It is an exhaustive rational interval cover, not a sample over q,m,v.
 
-The h>=64 source scripts were copied unchanged apart from the input interval endpoints for this replay. A new push-triggered CI replay is being added on the Agent23 test branch. A direct finite-metric check at q=40,m=80,d=2,h=30 and several rational phases/shifts also found no violation; that diagnostic is not part of the proof.
+The h>=64 source scripts were copied unchanged apart from the input interval endpoints for this replay. A new push-triggered CI replay is being added on the Agent23 test branch. A direct finite-metric check at q=40,m=80,d=2,h=30 and several rational phases/shifts also found no violation; that diagnostic is not part of the proof. Lean 4.36.0-rc2 strictly kernel-checked the integer consequences `h30_product_lower`, `h30_delta_lt_eighth`, `h30_gap_endpoint_lower`, and `h30_gap_endpoint_upper` in `ZhaiTwoChainH30.lean` (only standard Lean imports, no extra axioms).
 
 ## Remaining obligations
 

@@ -87,7 +87,7 @@ The transfer-DP values for \(s=6,7,8,9\) are respectively \(34,9,122,28\) when a
 
 The formula is a useful same-spine invariant, but not a complete reconstruction invariant. For example, the exact transfer DP finds only 13 distinct leading coefficients among the 64 binary leaf vectors in spine length 6, so collisions remain even before allowing leaf counts greater than 3.
 
-**Reproducibility.** The script leading_coefficient_formula_agent6.py independently compares the minimum-vertex-cover formula with a transfer DP for 1,060 cases: every binary leaf vector for \(6\le s\le9\), plus 25 seeded random vectors with leaf counts in \(\{2,\ldots,6\}\) for each spine length. All comparisons pass. The script is supporting finite evidence; equation (3) is proved by the equality-case classification above.
+**Reproducibility.** The script leading_coefficient_formula_agent6.py independently compares the minimum-vertex-cover formula with a transfer DP for 1,060 cases: every binary leaf vector for \(4\le s\le9\), plus 25 seeded random vectors with leaf counts in \(\{2,\ldots,6\}\) for each spine length. All comparisons pass. The script is supporting finite evidence; equation (3) is proved by the equality-case classification above.
 
 ## Scope and next obligations
 

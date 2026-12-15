@@ -1,3 +1,4 @@
+from fractions import Fraction
 from itertools import product
 
 
@@ -21,12 +22,11 @@ def weighted_maximum_distribution(weights, total):
     return masses
 
 
-def test_heterogeneous_log_concave_counterexample():
+def test_heterogeneous_log_concave_counterexamples():
     f1 = [1, 2, 3, 3, 3, 3]
     f2 = [3, 3, 3, 3, 2, 1]
     assert is_log_concave(f1)
     assert is_log_concave(f2)
-
     masses = weighted_maximum_distribution([f1, f2], 5)
     assert masses == {3: 18, 4: 13, 5: 10}, masses
     assert masses[4] ** 2 == 169
@@ -35,10 +35,9 @@ def test_heterogeneous_log_concave_counterexample():
 
     g1 = [1, 2, 4, 4, 2, 1]
     g2 = [1, 2, 4, 4, 4, 4]
-    ratio = [a / b for a, b in zip(g1, g2)]
+    ratio = [Fraction(a, b) for a, b in zip(g1, g2)]
     assert is_log_concave(g1)
     assert is_log_concave(g2)
-    # The ratio is (1, 1, 1, 1, 1/2, 1/4), also log-concave and nonincreasing.
     assert is_log_concave(ratio)
     assert all(ratio[i] >= ratio[i + 1] for i in range(len(ratio) - 1))
     second = weighted_maximum_distribution([g1, g2], 5)
@@ -49,5 +48,5 @@ def test_heterogeneous_log_concave_counterexample():
 
 
 if __name__ == "__main__":
-    test_heterogeneous_log_concave_counterexample()
-    print("PASS: exact heterogeneous-weight counterexamples; first = {3: 18, 4: 13, 5: 10}; ratio-aligned = {3: 32, 4: 12, 5: 5}")
+    test_heterogeneous_log_concave_counterexamples()
+    print("PASS: exact heterogeneous-weight counterexamples")

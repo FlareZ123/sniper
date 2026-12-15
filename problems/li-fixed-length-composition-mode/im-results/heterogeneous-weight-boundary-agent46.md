@@ -40,8 +40,27 @@ The failure persists even if the coordinate-weight ratio is itself log-concave a
 \]
 Both are positive log-concave, and \(g_1/g_2=(1,1,1,1,1/2,1/4)\) is also positive, log-concave and nonincreasing. At total 5 the maximum masses are \((32,12,5)\) at \(k=3,4,5\), so \(12^2=144<160=32\cdot5\). Thus a simple monotone likelihood-ratio alignment condition, even combined with log-concavity of the ratio, is not sufficient either.
 
+## First possible total for a two-coordinate failure
+
+For two positive log-concave coordinate weights, no failure is possible at total \(S\le4\). For \(S\le3\), the maximum has at most two support values, so log-concavity is automatic. At \(S=4\), if the cap \(U\ge4\), write the three masses as
+\[
+D(2)=f_2g_2,\quad D(3)=f_3g_1+f_1g_3,\quad
+D(4)=f_4g_0+f_0g_4.
+\]
+Log-concavity of \(f,g\) gives
+\[
+(f_3g_1)^2\ge f_2g_2f_4g_0,\qquad
+(f_1g_3)^2\ge f_2g_2f_0g_4.
+\]
+Since \((A+B)^2\ge A^2+B^2\) for nonnegative \(A,B\), it follows that \(D(3)^2\ge D(2)D(4)\), strictly when all weights are positive. If \(U<4\), there are at most two feasible maximum values. Thus total 5 and cap 5 are minimal for a two-coordinate positive-weight counterexample. The symbolic inequality at total 4 is also kernel-checked by `two_coordinate_total4_log_concavity` in the Lean file.
+
 ## Consequence and scope
 
 The common-coordinate-weight hypothesis in the existing theorem cannot simply be weakened to “each coordinate has a log-concave weight sequence.” The counterexample does not affect the equal-weight theorem, the unweighted bounded-composition theorem, or the verified solution count. It also does not rule out useful heterogeneous subclasses (for example, additional alignment or likelihood-ratio hypotheses); those require separate statements and proofs.
 
 Exact standard-library reproduction: [check_heterogeneous_orderstats46.py](../sims/check_heterogeneous_orderstats46.py). The script checks log-concavity of both input sequences, enumerates the literal fixed-sum weighted pairs, and asserts the exact masses and strict failure.
+
+
+## Kernel-checked finite certificates
+
+The exact finite statements are independently kernel-checked in [HeterogeneousOrderStats46.lean](../sims/HeterogeneousOrderStats46.lean): positivity and log-concavity of each input, exact masses, the strict failed inequality, and (for the second example) positivity, log-concavity, nonincrease, and log-concavity of the coordinate-weight ratio. The file compiles with Lean 4.36.0-rc2 under `--trust=0 --error=hasSorry -DwarningAsError=true`; the analytic/general theorem is not formalized. The Python replay uses exact integers and `Fraction` arithmetic.
