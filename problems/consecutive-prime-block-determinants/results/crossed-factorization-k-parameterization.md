@@ -1,6 +1,6 @@
 # Crossed factorization and coprime k-parameterization
 
-<badge>Established partial theorem</badge>
+**Status: established partial theorem**
 
 ## Statement
 
