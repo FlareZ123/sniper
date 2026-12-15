@@ -24,4 +24,4 @@ jobs:
           bash problems/online-abelian-thue-game/sims/verify_insertion_minimax_agent19.sh
       - name: Record frontier
         run: |
-          echo "Exact insertion-game minimax frontiers checked for q=1,...,6: 2, 3, 5, 7, 11, 15." >> "$GITHUB_STEP_SUMMARY"
+          echo "Exact insertion-game minimax frontiers checked for q=1,...,6: 2, 3, 5, 7, 11, 15; q=7 survives 15 rounds." >> "$GITHUB_STEP_SUMMARY"
