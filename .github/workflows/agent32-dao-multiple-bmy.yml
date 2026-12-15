@@ -9,6 +9,7 @@ on:
       - 'problems/dao-four-cubes-membership/im-results/tangency-compensation-agent16.md'
       - 'problems/dao-four-cubes-membership/im-results/quartic-arbitrary-contact-agent50.md'
       - 'problems/dao-four-cubes-membership/sims/DaoMultipleBmy16.lean'
+      - 'problems/dao-four-cubes-membership/sims/DaoMultipleBmy32Audit.lean'
       - 'problems/dao-four-cubes-membership/sims/check_multiple_bmy16.py'
       - 'problems/dao-four-cubes-membership/sims/audit_multiple_bmy_agent32.py'
       - 'problems/dao-four-cubes-membership/sims/dao_arbitrary_contact50.py'
@@ -41,3 +42,4 @@ jobs:
         run: |
           lean --version
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/dao-four-cubes-membership/sims/DaoMultipleBmy16.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/dao-four-cubes-membership/sims/DaoMultipleBmy32Audit.lean
