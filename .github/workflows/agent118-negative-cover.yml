@@ -1,0 +1,24 @@
+name: Agent118 negative endpoint exact cover
+on:
+  push:
+    branches:
+      - ci/agent118
+    paths:
+      - 'problems/subset-sum-higher-design-strength/sims/negative_endpoint_sign118.py'
+      - 'problems/subset-sum-higher-design-strength/sims/negative_endpoint_cover118.cpp'
+      - '.github/workflows/agent118-negative-cover.yml'
+jobs:
+  signs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'problems/subset-sum-higher-design-strength/sims/negative_endpoint_sign118.py'
+  discriminants:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          g++ -O3 -std=c++17 'problems/subset-sum-higher-design-strength/sims/negative_endpoint_cover118.cpp' -o /tmp/negative_cover118
+          /tmp/negative_cover118
