@@ -1,0 +1,50 @@
+name: Agent 123 Huang rank kernel checks
+on:
+  push:
+    branches:
+      - ci/agent123
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/huang-nearest-predecessor-degree-tail/sims
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check exact rank lemmas and audit axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          source=problems/huang-nearest-predecessor-degree-tail/sims/HuangRank123.lean.gz
+          test "$(git hash-object "$source")" = 3df3fe3f12c43aad58175edde11aff22a19de09e
+          gzip -dc "$source" > "$RUNNER_TEMP/HuangRank123.lean"
+          printf '%s  %s\n' '3acdf5d9e81ca11385697d895c2ab9fe46aca2c4e2ff924c224f2038967ec4b0' "$RUNNER_TEMP/HuangRank123.lean" | sha256sum --check
+          lean --version
+          lean "$RUNNER_TEMP/HuangRank123.lean" | tee "$RUNNER_TEMP/huang.log"
+          python3 - "$RUNNER_TEMP/huang.log" <<'PY'
+          import sys,re
+          s=open(sys.argv[1]).read()
+          rows=[line for line in s.splitlines() if 'depends on axioms:' in line or 'does not depend on any axioms' in line]
+          assert len(rows)==29, (len(rows),rows)
+          for row in rows:
+              if 'depends on axioms:' in row:
+                  tail=row.split('depends on axioms:',1)[1].strip()
+                  assert tail.startswith('[') and tail.endswith(']'), row
+                  names=set(x.strip() for x in tail[1:-1].split(',') if x.strip())
+                  assert names <= {'propext','Classical.choice','Quot.sound'}, row
+          assert not re.search(r'\b(sorryAx|native_decide|error:|warning: declaration uses)',s), s
+          print('PASS: 29 named declarations; only standard axioms')
+          PY
