@@ -30,3 +30,7 @@ The sharp signed sum is 2n on arbitrarily large connected graphs with only two d
 ## Companion: sharp r-domination inequality
 
 [Self-contained r-domination theorem](im-results/r-domination-sharp-agent29.md) characterizes equality in Prince's ordinary n+2r−1 upper bound: exactly order 2r−1 and (r−1)-regular. The constant improves to 2r−2 at every other order and for all even r. The proof uses a three-way degree threshold and connected subsets, not computation. Transfer to arbitrary partitions gives n+Σ min(m_i,2r−2), with a one-unit correction only for each odd-r exceptional locally regular block of order 2r−1. Review and priority pending.
+
+## Companion: weighted Roman {r}-domination
+
+[Weighted-r bounds](im-results/roman-r-weighted-agent29.md) prove the ordinary sum m+2r−2, improved to m+2r−3 for r≥3 on regular graphs or degree spread at least two; transfer with small-block correction to arbitrary partitions. A connected sparse graph gives the obstruction m+r+1 for r≥4. The optimum all-graph coefficient for r≥3 is open here; this is not the distinct-neighbor Roman r convention.
