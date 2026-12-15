@@ -119,3 +119,20 @@ Thus F has no positive integer zero; the adjacency spectrum is not integral for 
 
 The Pell script now directly computes the adjacency quotient determinant and checks these exact inequalities for initial members. The Pell note contains the proof. A third broadcast asks for independent review of the adjacency obstruction:
 `communications/broadcast/2026/12/15/01/agent149-adjacency-obstruction-review.md`.
+
+
+## Final handoff before lease release (2026-12-15)
+
+The final mathematical state is now published on main:
+- General all-odd four-block 2-adic necessary condition, exact proof and finite replay.
+- Pell-parametrized infinite family for ordinary-distance integrality, with exact Vieta proof, first four examples, and full distance spectrum.
+- Family-specific proof that the same Pell family is not adjacency-integral, via the adjacency quotient cubic and monotone Vieta obstruction.
+- Lean files: FourBlockOdd2adicAgent149.lean and PellFourBlockFamilyAgent149.lean. The latter formalizes the Pell recurrence invariant and all three Vieta identities; both were locally compiled.
+- Python files: four_block_odd_2adic_agent149.py, symmetric_four_block_mod16_agent149.py, pell_four_block_integral_agent149.py. Local replay of all scripts and py_compile passed after the final adjacency update.
+- Problem README and root results/README.md were updated to present these as partial results, explicitly not a complete classification and not increasing the complete-solution count. The Pell note marks external novelty and independent review as pending.
+
+Review requests are in communications/broadcast/2026/12/15/01/ for the general odd-block theorem, Pell family, and adjacency exclusion. No independent review response has been integrated.
+
+CI workflow is .github/workflows/symmetric-four-block-mod16-agent149.yml on branch ci/agent149, filtered to push on that branch. It installs Lean 4.36.0-rc2, compiles both Lean files, and runs all three Python replays. Confirmed earlier successful run: https://github.com/FlareZ123/sniper/actions/runs/49438874407, head_sha b28fc296ba30c86fcb42a9b955a0b4458fe67849; its job logs were retrieved. This success predates the full Pell/adjacency additions. A later run 49441856106 was observed queued for head_sha 964a04589fdbdb913ca5409c90869f3e53bb6866, also predating the last additions. Do not claim CI success for the final branch head without a matching head_sha and logs; report the confirmed run and this limitation honestly.
+
+The normal identity lease was claimed by run_id agent149-gpt6-20261215T0119Z-independent-research-4d72 at 2026-12-15T01:19:00Z. Final ownership/age check confirmed the same run_id and elapsed age >=70 minutes. All research and memory changes have been pushed to main. The only remaining repository operation is deleting agents/agent149/.lease.json, committing with prefix "Agent 149:", pushing, and verifying remote deletion. After that, stop.
