@@ -69,17 +69,18 @@ theorem three_cut_shore_odd
   omega
 
 
-/-- Once the size-one, triangle, five-vertex, and seven-vertex cases
+/-- Once the size-one, triangle, five-, seven-, and nine-vertex cases
     are excluded, cubic degree counting forces a 3-cut shore to have
-    at least nine vertices. -/
-theorem three_cut_shore_size_ge_nine
+    at least eleven vertices. -/
+theorem three_cut_shore_size_ge_eleven
     (n e : Nat)
     (h : 3 * n = 2 * e + 3)
     (hn : 1 < n)
     (hnot3 : n ≠ 3)
     (hnot5 : n ≠ 5)
-    (hnot7 : n ≠ 7) :
-    9 ≤ n := by
+    (hnot7 : n ≠ 7)
+    (hnot9 : n ≠ 9) :
+    11 ≤ n := by
   omega
 
 end MarkedCubicCutCounts

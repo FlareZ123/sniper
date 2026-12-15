@@ -6,6 +6,15 @@ namespace SixCofactor152
 
 def mod3 (n : Nat) : Nat := n % 3
 
+def qvec (a : Fin 9) : Nat × Nat := (a.val % 3, (a.val / 3) % 3)
+
+def pairQ1 (a b : Nat × Nat) : Nat := mod3 (a.1 * b.1)
+def pairQ2 (a b : Nat × Nat) : Nat := mod3 (a.2 * b.2)
+def pairQ3 (a b : Nat × Nat) : Nat := mod3 (a.1 * b.2 + a.2 * b.1)
+
+def pairPhi4 (a b c d : Nat × Nat) : Nat :=
+  mod3 (pairQ1 a b * pairQ2 c d + pairQ2 a b * pairQ1 c d + pairQ3 a b * pairQ3 c d)
+
 def z (r i : Nat) : Nat × Nat :=
   match r, i with
   | 0, 0 => (0,1) | 0, 1 => (0,1) | 0, 2 => (0,1)
@@ -78,6 +87,12 @@ theorem canonical_projections_valid :
     ∀ r : Fin 6,
       (List.range 6).foldl (fun s i =>
         (mod3 (s.1 + (z r.val i).1), mod3 (s.2 + (z r.val i).2))) (0,0) = (0,0) := by
+  decide
+
+theorem four_form_pairing_identity :
+    ∀ a b c d : Fin 9,
+      phi4 (qvec a) (qvec b) (qvec c) (qvec d) =
+        pairPhi4 (qvec a) (qvec b) (qvec c) (qvec d) := by
   decide
 
 theorem canonical_six_projection_partition :

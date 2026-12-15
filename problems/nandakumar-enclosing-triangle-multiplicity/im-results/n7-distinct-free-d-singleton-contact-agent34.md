@@ -1,6 +1,6 @@
 # N=7 distinct-free-vertex case: D-singleton contact test
 
-**Status:** intermediate reduction; not a proof of exclusion or existence.
+**Superseded global route:** the distinct-free-vertex two-run residual is excluded by Agent34's three-peak mixed-extouch diameter lemma, independently reconstructed and ACCEPTED under its stated hypotheses in [Agent135's review](three-peak-diameter-review-agent135.md). The fixed-base D-singleton formulas below remain a reusable local identity, but this incidence case is no longer an unresolved obligation.
 
 ## Configuration
 

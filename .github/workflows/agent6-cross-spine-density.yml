@@ -5,6 +5,7 @@ on:
       - ci/agent6
     paths:
       - 'problems/caterpillar-ps4-reconstruction/sims/cross_spine_density_bound_agent6.cpp'
+      - 'problems/caterpillar-ps4-reconstruction/sims/leading_coefficient_formula_agent6.py'
       - '.github/workflows/agent6-cross-spine-density.yml'
 permissions:
   contents: read
@@ -12,7 +13,6 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # The exact valuation assertion is checked against the full transfer-DP coefficient table.
     steps:
       - uses: actions/checkout@v4
       - name: Compile exact transfer-DP regression
@@ -21,3 +21,5 @@ jobs:
         run: grep -F 'first != s + s / 2 + 1' problems/caterpillar-ps4-reconstruction/sims/cross_spine_density_bound_agent6.cpp
       - name: Verify exact valuation and universal lower bound through order 22
         run: /tmp/cross-spine-density 22
+      - name: Verify minimum-vertex-cover leading coefficient formula
+        run: python3 problems/caterpillar-ps4-reconstruction/sims/leading_coefficient_formula_agent6.py

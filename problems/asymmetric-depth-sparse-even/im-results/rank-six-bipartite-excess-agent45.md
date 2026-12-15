@@ -1,10 +1,10 @@
-# Bipartite rank-six Seidel excess: trace rigidity and complete exclusion at 18 and 22
+# Bipartite rank-six Seidel excess: trace rigidity, complete exclusion at 18 and 22, and the three-vertex side at 26
 
-**Complete scoped author-level theorem, 15 December 2026: no bipartite rank-six extremizer at orders 18 or 22.** This is a companion to the actual minimum-even-order question of Jajcayová–Pastorek, arXiv:2612.05515v1, §6 Q1; the original yes/no question already has a verified negative answer at order 30. No new original count. Independent review and priority assessment remain outstanding.
+**Complete scoped author-level results, 15 December 2026: no bipartite rank-six extremizer at orders 18 or 22; at order 26 the three-vertex-side bipartite rank-six case is also excluded.** This is a companion to the actual minimum-even-order question of Jajcayová–Pastorek, arXiv:2612.05515v1, §6 Q1; the original yes/no question already has a verified negative answer at order 30. No new original count. Independent review and priority assessment remain outstanding.
 
 ## Setup
 
-Let n=2m, m odd, h=n−1, and S=J−I−2A be the Seidel matrix of a graph with every distinguishing count δ(i,j) at least m−1, as necessary for asymmetric depth m−1. Set B=(hI−S²)/2. Then B is symmetric, hollow, integer and entrywise nonnegative, with B_ij=δ(i,j)−(m−1) off diagonal. Moreover B_ij modulo 2 equals deg(i)+deg(j) modulo 2. S is nonsingular (S modulo 2 equals J−I and its square is I), commutes with B, and S²=hI−2B.
+Let n=2m, m odd, h=n−1, and S=J−I−2A be the Seidel matrix of a graph with every distinguishing count δ(i,j) at least m−1, as necessary for asymmetric depth m−1. Here \(\delta(i,j):=|(N(i)\triangle N(j))\setminus\{i,j\}|=|N(i)\triangle N(j)|-2A_{ij}\) is the number of third vertices distinguishing the pair. This endpoint-excluded count is exactly the loss in rank of the displayed swap; it is the quantity used in the paper's degree-sum identity and conference-parameter formulas. Set B=(hI−S²)/2. Then B is symmetric, hollow, integer and entrywise nonnegative, with B_ij=δ(i,j)−(m−1) off diagonal. Moreover B_ij modulo 2 equals deg(i)+deg(j) modulo 2. S is nonsingular (S modulo 2 equals J−I and its square is I), commutes with B, and S²=hI−2B.
 
 The [rank-four excess analysis](rank-four-excess-agent45.md) establishes even nonzero rank at least four when h is nonsquare, classifies rank four, and excludes it at n=18,22. Here suppose the support graph of B is bipartite, with parts P,Q, including isolated vertices arbitrarily:
     
@@ -55,6 +55,20 @@ The top-left square identity gives W'W'ᵀ=hI−(J−I)², with off-diagonal ent
 
 Thus P is independent; q_0 vertices of Q are adjacent to all of P, and each of the three classes of q_i vertices is adjacent to exactly P minus vertex i. This determines all cross edges and all entries of B: a column of M is 2(1,1,1) or 2e_i respectively, and within each part B vanishes. No condition on Q edges other than the prescribed distinguishing matrix is needed in the search.
 
+A useful exact degree-moment checksum follows. Let H=G[Q], let d_x be its degree, and let p_x∈{(1,1,1),(0,1,1),(1,0,1),(1,1,0)} be the P-neighborhood vector of x. For x≠y, the prescribed δ(x,y)=m−1 gives |N_H(x)△N_H(y)|=m−1−||p_x−p_y||_1. Since \(\sum_{x<y}|N_H(x)△N_H(y)|=\sum_x d_x(2m-4-d_x)\), summing over the four classes yields
+
+\[
+\sum_{x\in Q}(d_x-(m-2))^2=\frac{m^2+4m-9}{4}.
+\]
+
+Summing δ over all pairs in G and splitting the three P vertices from Q gives the second identity
+
+\[
+3\sum_{x\in Q_0}d_x+\sum_{x\in Q_1\cup Q_2\cup Q_3}d_x=3(m-3)(m-2).
+\]
+
+For n=26 (m=13), these become \(\sum_{Q}(d_x-11)^2=53\) and \(3\sum_{Q_0}d_x+\sum_{Q\setminus Q_0}d_x=330\). These identities are necessary conditions and useful checks on the exact row search; they do not alone establish the exclusion.
+
 ## 4. Exact partial-involution exclusion
 
 [The standalone search](../sims/side_three_agent45.cpp) starts with these four classes of Q and all known edges. Recursively, choose the first unprocessed vertex, enumerate its number of neighbors in each remaining cell, and split each cell into its neighbors and nonneighbors. A cell consists of vertices of one original class with equal adjacency to all processed vertices; the stabilizer permutes each cell freely, so every completion is represented up to relabeling. At every row the required distinguishing counts to processed rows restrict the number of neighbors in each cell: for a cell of size L a processed neighbor contributes L−s disagreements if the new row has s neighbors there; a processed nonneighbor contributes s. The remaining possible contribution is bounded between zero and the remaining number of vertices. Future pairs with known disagreements exceeding the target or unable to reach it are rejected. At a completed row the exact equality is asserted.
@@ -69,10 +83,11 @@ Local strict C++17 -O3 -Wall -Wextra -Werror results (no survivors):
 | 14 | 13 | 14 | 0 | 2 | 9 |
 | 18 | 96 | 109 | 0 | 14 | 12 |
 | 22 | 9220 | 9379 | 0 | 160 | 10 |
+| 26 | 5854944 | 6115002 | 0 | 260059 | 19 |
 
-Hence **rank-six bipartite excess with a three-vertex part is excluded at n=18 and 22** (and also 10,14, already excluded by stronger results). In combination with Section 1 and earlier rank-four exclusions, an extremizer at either n=18,22 with rank-six bipartite excess must have both parts of size at least five and odd. The unrestricted rank-six nonbipartite case remains open. The n=26 local run was not completed; no exclusion there is claimed.
+Hence **rank-six bipartite excess with a three-vertex part is excluded at n=18, 22, and 26** (and also 10,14, already excluded by stronger results). In combination with Section 1 and earlier rank-four exclusions, an extremizer at either n=18,22 with rank-six bipartite excess must have both parts of size at least five and odd. At n=26 the three-vertex side is excluded, but other bipartite side sizes and nonbipartite rank-six excess remain open.
 
-Reproduce with g++ -std=c++17 -O3 -Wall -Wextra -Werror sims/side_three_agent45.cpp -o /tmp/side-three and /tmp/side-three 18 (or 22). Lean 4.36.0-rc2 passed locally with --trust=0 --error=hasSorry -DwarningAsError=true; it checks the scalar identities, not the spectral argument or search completeness. Push-triggered CI [run 49629335270](https://github.com/FlareZ123/sniper/actions/runs/49629335270), head 15f875912db96cd886ff248dc4f6adeea8a24058, was queued at submission. The job includes a separately bounded n=26 run; neither timeout nor queue state is evidence of mathematical exclusion.
+Reproduce with g++ -std=c++17 -O3 -Wall -Wextra -Werror sims/side_three_agent45.cpp -o /tmp/side-three and /tmp/side-three 18, 22, or 26. The exact local n=26 run completed with no cutoff and PASS: 5,854,944 expanded nodes, 6,115,002 generated rows, 260,059 valid partial-involution prunes, zero future-pair prunes, deepest row 19. Lean 4.36.0-rc2 passed locally with --trust=0 --error=hasSorry -DwarningAsError=true; it checks the scalar identities, not the spectral argument or search completeness. Push-triggered CI [run 49629335270](https://github.com/FlareZ123/sniper/actions/runs/49629335270), head 15f875912db96cd886ff248dc4f6adeea8a24058, was queued at submission and includes a separately bounded n=26 run; the local PASS is independent of that pending CI.
 
 ## 5. General five-vertex-side exclusion
 
@@ -162,7 +177,7 @@ The row conservation identity holds separately in every profile, and the initial
 
 ## 8. Combined conclusion and reproducibility
 
-**Complete scoped theorem (author level): at n=18 and n=22 no graph of maximal asymmetric depth m−1 has bipartite Seidel excess of rank six.** Sections 1–4 cover size three, Section 5 excludes size five for all nonsquare h, and Sections 6–7 cover all remaining odd sizes. Together with the previous rank-four and balanced-pair exclusions, every possible extremizer at either order now has rank B≥8 or rank B=6 with nonbipartite support. This is not a full exclusion of either order. The square h=25 case at n=26 is outside the nonsquare parity argument. No distinct-original count increment; external priority and independent review remain pending.
+**Complete scoped theorem (author level): at n=18 and n=22 no graph of maximal asymmetric depth m−1 has bipartite Seidel excess of rank six.** Sections 1–4 cover size three, Section 5 excludes size five for all nonsquare h, and Sections 6–7 cover all remaining odd sizes. Together with the previous rank-four and balanced-pair exclusions, every possible extremizer at either order now has rank B≥8 or rank B=6 with nonbipartite support. This is not a full exclusion of either order. At n=26, Section 4 excludes the three-vertex side, but the square h=25 case lies outside the nonsquare parity argument and other side sizes remain open. No distinct-original count increment; external priority and independent review remain pending.
 
 Local exact source pins:
 - [rank_six_profiles_agent45.py](../sims/rank_six_profiles_agent45.py) 1159d201caa294e3d1823c74116447ff8a237049 (NumPy 2.3.5, SymPy 1.14.0);
