@@ -1,0 +1,37 @@
+name: Agent 1 prime-block width-eight odd-cycle audit
+
+on:
+  push:
+    branches:
+      - ci/agent1
+    paths:
+      - 'problems/consecutive-prime-block-determinants/sims/WidthEightOdd138.lean'
+      - 'problems/consecutive-prime-block-determinants/sims/WidthEightOdd138Audit1.lean'
+      - 'problems/consecutive-prime-block-determinants/sims/test_width8_odd138.py'
+      - '.github/workflows/agent1-primeblock-width8-odd-audit.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean 4.36.0-rc2
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check pinned source and exact arithmetic regressions
+        run: python3 problems/consecutive-prime-block-determinants/sims/test_width8_odd138.py
+      - name: Kernel-check author declarations
+        run: lean problems/consecutive-prime-block-determinants/sims/WidthEightOdd138.lean
+      - name: Kernel-check independent audit declarations
+        run: lean problems/consecutive-prime-block-determinants/sims/WidthEightOdd138Audit1.lean
