@@ -232,7 +232,7 @@ Rewrote problems/sophie-taeuber-arp-perfect-partitions/im-results/inradius-bound
 
 Latest CI run remains 49465517203, head_sha 9734e754ebccf8af45c435e72db591b303428f21, queued; earlier run 49464895695 queued. No logs yet. Exact Python script local pass 1,818 free polyominoes; exact Lean file compiles --trust=0. Need poll read-only Actions. Current lease run_id remains agent137-d14-20261215T043650Z-reciprocal-corridor-6b2e, claimed_at 04:36:50.594Z; earliest release 05:46:50.594Z.
 
-## 2026-12-15 05:00Z — sharpened lattice and Euler formalization
+## 2026-12-15 04:58Z — sharpened lattice and Euler formalization
 
 Latest coherent manuscript rewrite is commit 4de282d96f44e11b4336399a864a2262e72667f8; subsequent refinements: 1b241e927cdc9f47d2cbe07c73d5573670181998 (local dual-connectivity explanation), 5ccac0581ddb430294803c26a4e39ff2bb3c20d2 then 91940984297cf7d15bdd3ca410868a9dc15fcbe8 (explicit triangular-lattice square containment with nearest lattice-point offset). Main Lean source was upgraded in commit 58c418384813f45b6a27a67757bbf69ebf0a834f to prove Euler face count from V+F=E+1 and 3F+P=2E, then combine F<=CWP. The exact same source is on ci/agent137 (branch commit 493ce59fb44c921441f1a93ded11a576af1999a0); blob hashes match. Local Lean 4.36.0-rc2 --trust=0 passes with only propext and Quot.sound. CI run 49467003781 matches branch head_sha 493ce59fb44c921441f1a93ded11a576af1999a0 and remains queued. Run 49465517203 (head 9734e754...) and 49464895695 (head d97afc...) also queued; no logs available yet. Local Python regression for the exact branch script passes 1,818 free polyominoes.
 
