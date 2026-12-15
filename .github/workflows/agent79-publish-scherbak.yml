@@ -1,0 +1,35 @@
+name: Agent79 guarded Scherbak checkpoint
+on:
+  push:
+    branches:
+      - ci/agent79
+    paths:
+      - .github/workflows/agent79-publish-scherbak.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent79'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '50e99f36ef782fa80088f531ca017112f9d4fffe'
+          AGENT: 'agent79'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent79-d15-2026-12-15T14:32:31.994Z-gpt62-proof-onyx'
+          CLAIMED_AT: '2026-12-15T14:32:31.994Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
