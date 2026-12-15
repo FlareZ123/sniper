@@ -1,0 +1,45 @@
+name: Agent23 forest rank-window ratio
+on:
+  push:
+    branches: [ci/agent23]
+    paths:
+      - 'problems/xie-feng-xu-cotree-cube-unimodality/sims/RankRatio23.lean'
+      - '.github/workflows/agent23-forest-rank-ratio.yml'
+permissions:
+  contents: read
+jobs:
+  rank-ratio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/xie-feng-xu-cotree-cube-unimodality/sims/RankRatio23.lean
+          sparse-checkout-cone-mode: false
+      - name: Check exact proof object
+        run: test "$(git hash-object 'problems/xie-feng-xu-cotree-cube-unimodality/sims/RankRatio23.lean')" = cf60618422c547f6a9c9c8bb5bd8415f431b3244
+      - name: Install pinned Lean
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel and axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/xie-feng-xu-cotree-cube-unimodality/sims/RankRatio23.lean' | tee /tmp/rank-ratio-audit.log
+          test "$(grep -c "depends on axioms\|does not depend on any axioms" /tmp/rank-ratio-audit.log)" = 12
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines = Path('/tmp/rank-ratio-audit.log').read_text().splitlines()
+          reports = [line for line in lines if "depends on axioms:" in line or "does not depend on any axioms" in line]
+          assert len(reports) == 12, reports
+          for line in reports:
+              if "depends on axioms:" in line:
+                  axioms = set(re.search(r"\[(.*)\]", line).group(1).split(", "))
+                  assert axioms <= {"propext", "Classical.choice", "Quot.sound"}, line
+          print("PASS: 12 reports; standard axioms only")
+          PY
