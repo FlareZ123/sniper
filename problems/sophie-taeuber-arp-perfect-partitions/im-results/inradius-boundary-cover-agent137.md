@@ -27,7 +27,7 @@ If a component boundary has pinch vertices, split it there into simple polygonal
 
 ## 3. No-square input gives a global face bound
 
-A Euclidean disk of radius \(\rho\) contains a lattice-aligned full-neighbor square (in the A18 reciprocal-chart sense) of side at least \(c\rho-O(1)\), for an absolute \(c>0\). Such a square is fully contained in the reciprocal graph: its elementary lattice triangles lie in bounded triangular faces of \(G\).
+Choose triangular-lattice unit basis vectors \(e_1,e_2\) at angle \(60^\circ\). A disk of radius \(\rho\) centered at \(x\) contains every lattice point \(x+i e_1+j e_2\) with \(|i|,|j|\le\lfloor\rho/4\rfloor\), since its displacement has norm at most \(|i|+|j|\le\rho/2\). Removing one boundary layer ensures all six neighbors are also inside. Thus the disk contains a full-neighbor coordinate square in the A18 reciprocal-chart sense of side at least \(c\rho-O(1)\), for an absolute \(c>0\). Its elementary lattice triangles lie in bounded triangular faces of \(G\), so all required vertices and edges are present in the reciprocal graph.
 
 A18's horizontal-row theorem excludes a full-neighbor square of side \(n^\delta\) for every fixed \(\delta>0\), for all sufficiently large \(n\), under its fixed-defect partition hypotheses. Diagonalize this fixed-exponent statement: choose increasing thresholds \(N_k\) so that for all \(n\ge N_k\) no square of side \(n^{1/k}\) occurs. For \(N_k\le n<N_{k+1}\), set \(W(n)=\lceil n^{1/k}\rceil\). Then \(k(n)\to\infty\), \(W=n^{o(1)}\), and there is no full-neighbor square of side \(W\) (enlarge the thresholds to absorb the fixed lattice-containment constant). This is an existence argument, not an effective threshold.
 
