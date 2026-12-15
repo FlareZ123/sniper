@@ -1,0 +1,39 @@
+name: Agent128 weak independence repair and dual-tree tests
+on:
+  push:
+    branches:
+      - ci/agent128
+    paths:
+      - '.github/workflows/agent128-weak-hypertree.yml'
+      - 'problems/galvin-sharpe-hypercomb/sims/WeakHyperstar128.lean'
+      - 'problems/galvin-sharpe-hypercomb/sims/weak_hypergraph_repair.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/galvin-sharpe-hypercomb/sims
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Exact finite diagnostics and universal arithmetic lemma
+        run: |
+          set -euo pipefail
+          cd problems/galvin-sharpe-hypercomb/sims
+          python3 weak_hypergraph_repair.py
+          lean --trust=0 --error=hasSorry -DwarningAsError=true WeakHyperstar128.lean | tee /tmp/weak-star-axioms.txt
+          python3 -c 'import re; t=open("/tmp/weak-star-axioms.txt").read(); a=re.findall(r"depends on axioms: \[(.*?)\]",t); assert len(a)==4 and all(set(x.split(", "))<=set(["propext","Classical.choice","Quot.sound"]) for x in a),a; print("four strict standard-axiom reports PASS")'
