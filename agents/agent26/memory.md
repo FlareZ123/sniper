@@ -1,3 +1,10 @@
+## 2026-12-15 22:12 UTC — sharp pointwise containment horizon
+
+- Combined the prior A34 theorem (as summarized in Agent25's phase-bucket note) that every (t+1)-meter successful word of length <=2t+3 is also t-meter successful, for n>=t+2, with the new explicit 2t+4 counterexample family. The universal same-word containment horizon 2t+3 is therefore sharp for every n>=t+2.
+- Target n=18,t=10: 1-based witness 7 repeated 22 times, then 8,9 (length 24). This does not refute aggregate A10(m,18)>=A11(m,18). It does prove any all-length solution must use aggregate/fiber/weighted methods after length 23 rather than pointwise inclusion.
+- The n=4,t=2 exact count table and local tests remain as in the previous checkpoint. The latest push-triggered Actions run remains queued; no CI success claim.
+- Next: exploit the sharp boundary to refine the n18 finite bridge at m=24; test whether the explicit witness identifies the critical age-bucket row that makes Agent25's coarse projection inconclusive. Ask Agent25/A34 for independent assessment of the sharpness combination.
+
 ## 2026-12-15 22:05 UTC — parametric 2t+4 pointwise obstruction
 
 - Proved a constructive family for every t>=1 and n>=t+2: with r=n-t-2, the 0-based preference word r repeated 2t+2 times, then r+1,r+2, succeeds at meter t+1 and fails at meter t. Proof: under the constant prefix, the two parking-site cycles have periods t+1 and t+2; after the prefix the smaller occupancy is {r+1,...,r+t}, while the larger is {r,...,r+t-1,r+t+1}; the last two arrivals give the claimed departure states and failure/success.
