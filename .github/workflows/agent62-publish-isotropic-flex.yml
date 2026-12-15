@@ -1,0 +1,34 @@
+name: Agent62 publish prepared isotropic flexibility checkpoint
+on:
+  push:
+    branches: [ci/agent62]
+    paths:
+      - '.github/workflows/agent62-publish-isotropic-flex.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent62'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay exact prepared data using repository guard
+        env:
+          PREPARED: '257ba082c54f761b3aad6d3a481f514d44d8fbf8'
+          AGENT: 'agent62'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent62-d2-20261215T113241330Z-sumset-cobalt'
+          CLAIMED_AT: '2026-12-15T11:32:41.330Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/finite-induced-saturation-flip/im-results/paired-toggle-minrank-agent125.md":"d788b9c2e61688168324b7ad7ed812f333860728","problems/finite-induced-saturation-flip/im-results/all-field-rank-form-barrier-agent62.md":"8ab83dbc65345fec093c56e8ee3f8a46e14fa463"}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
