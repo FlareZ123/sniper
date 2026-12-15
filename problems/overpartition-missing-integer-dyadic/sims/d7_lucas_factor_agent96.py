@@ -85,7 +85,10 @@ def check_rank(m):
     return (m,len(fs),s,pair,direct)
 
 def check_quotient(b):
-    n=3**b;u=U(n);q=A(n)**4-3*2**n*A(n)**2+2**(2*n)
+    n=3**b;u=U(n);a=A(n);p=2**n
+    q=a**4-3*p*a**2+p**2
+    assert a*a+7*u*u==2**(n+2)
+    assert q-5*p*p==-7*u*u*(a*a+p)
     assert U(5*n)==u*q and gcd(abs(u),abs(q))==1
     assert q%8==1 and q%3==2
     assert tau2(U(5*n))==tau2(u)*tau2(q)
