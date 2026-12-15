@@ -44,6 +44,9 @@ run([sys.executable, str(sims / "verify_j14_upstream_agent104.py"), str(out)], c
 
 # High-excess and low-residue exact replays (no floating-point LP).
 run([sys.executable, str(sims / "verify_j14_high_agent104.py")], cwd=sims)
+# Inspect the exact 15 terminal histograms independently of the prose case split.
+audit = "import base64,gzip,json,collections,pathlib; p=pathlib.Path('dual204_j14_cuts104.json.gz.b64'); c=json.loads(gzip.decompress(base64.b64decode(p.read_text()))); k=[h for h in c['remaining'] if sum(h[-2:])==37]; print('K37 residual (H8,H9):', sorted((h[7],h[8]) for h in k)); print('K37 H8 distribution:', sorted(collections.Counter(h[7] for h in k).items())); assert len(k)==12"
+run([sys.executable, "-c", audit], cwd=sims)
 run([sys.executable, str(sims / "verify_j14_residues_agent104.py")], cwd=sims)
 
 # Cost-seven paired-class join: both split cases and the quartic census.
