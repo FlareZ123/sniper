@@ -1,0 +1,20 @@
+name: Agent21 forced-set matching and marked-core search
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - 'problems/wowii-395a-2domination-mode-matching/sims/check_agent21.py'
+      - '.github/workflows/agent21-wowii395a.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install networkx==3.6.1
+      - run: python -u problems/wowii-395a-2domination-mode-matching/sims/check_agent21.py
