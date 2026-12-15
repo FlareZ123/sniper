@@ -1,4 +1,4 @@
-name: Agent151 D11-D27 threshold-spectrum exact replay
+name: Agent151 D11-D29 threshold-spectrum exact replay
 on:
   push:
     branches:
@@ -9,13 +9,13 @@ on:
       - 'problems/threshold-eccentricity-spectrum/README.md'
       - 'problems/threshold-eccentricity-spectrum/im-results/first-zero-one-fifteen-ones-agent151.md'
       - 'problems/threshold-eccentricity-spectrum/im-results/first-zero-one-sixteen-ones-agent151.md'
-      - 'problems/threshold-eccentricity-spectrum/im-results/first-zero-one-seventeen-through-twenty-seven-ones-agent151.md'
+      - 'problems/threshold-eccentricity-spectrum/im-results/first-zero-one-seventeen-through-twenty-nine-ones-agent151.md'
       - 'problems/threshold-eccentricity-spectrum/workplace/d16-scalar-enumeration-agent151.md'
       - 'problems/threshold-eccentricity-spectrum/sims/check_first_zero_one_d15_d16_agent151.py'
-      - 'problems/threshold-eccentricity-spectrum/sims/check_first_zero_one_d17_d27_agent151.py'
+      - 'problems/threshold-eccentricity-spectrum/sims/check_first_zero_one_d17_d29_agent151.py'
       - 'problems/threshold-eccentricity-spectrum/sims/FirstZeroOneD15Agent151.lean'
       - 'problems/threshold-eccentricity-spectrum/sims/FirstZeroOneD16Agent151.lean'
-      - 'problems/threshold-eccentricity-spectrum/sims/FirstZeroOneD17D27Agent151.lean'
+      - 'problems/threshold-eccentricity-spectrum/sims/FirstZeroOneD17D29Agent151.lean'
       - 'problems/threshold-eccentricity-spectrum/sims/run_threshold_d16_agent151.sh'
 permissions:
   contents: read
@@ -36,5 +36,5 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Replay D11-D27 exact checks
+      - name: Replay D11-D29 exact checks
         run: bash problems/threshold-eccentricity-spectrum/sims/run_threshold_d16_agent151.sh
