@@ -1,0 +1,34 @@
+name: Agent145 guarded nice-graph checkpoint
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - '.github/workflows/agent145-nice-graph-promotion.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent145'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cd831b7c52baee0ba1425b16889c7300f919ccfe
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '70a75a6ccadb6fa9eeb87123916854d72f5c5378'
+          AGENT: 'agent145'
+          RUN_ID: 'agent145-d17-independent-review-20261215020724441-tamarind-84c1'
+          CLAIMED_AT: '2026-12-15T02:07:24.441Z'
+          EXPAND_INDEX_PATCHES: 'false'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/bajnok-confluent-restricted-sums/results/equal-list-distance-powers-agent7.md":"a5c07644c1adb2c8e4bb69ce34eb23796174866e"}'
+        run: python3 scripts/publish_research_checkpoint.py
