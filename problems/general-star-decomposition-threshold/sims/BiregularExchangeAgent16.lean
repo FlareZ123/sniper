@@ -34,6 +34,23 @@ def leftDegree (F : List (L × R)) (u : L) : Nat :=
 def rightDegree (F : List (L × R)) (v : R) : Nat :=
   (List.ofFn (fun u : L => u) |>.filter fun u => (u,v) ∈ F).length
 
+def selectedAcount (v : R) : Nat :=
+  (List.ofFn (fun u : L => u) |>.filter fun u => u.val < 3 ∧ (u,v) ∈ selected).length
+
+def tBdegreeRight (v : R) : Nat :=
+  (List.ofFn (fun u : L => u) |>.filter fun u => 3 ≤ u.val ∧ u.val < 6 ∧ (u,v) ∈ edges).length
+
+def tBdegreeLeft (u : L) : Nat :=
+  (List.ofFn (fun v : R => v) |>.filter fun v => v.val < 3 ∧ (u,v) ∈ edges).length
+
+def matching : List (L × R) := [(3,0), (4,1), (5,2)]
+
+def matchingLeftDegree (u : L) : Nat :=
+  (List.ofFn (fun v : R => v) |>.filter fun v => (u,v) ∈ matching).length
+
+def matchingRightDegree (v : R) : Nat :=
+  (List.ofFn (fun u : L => u) |>.filter fun u => (u,v) ∈ matching).length
+
 theorem graph_is_4_5_biregular :
     (∀ u : L, leftDegree edges u = 4) ∧ (∀ v : R, rightDegree edges v = 5) := by
   decide
@@ -47,11 +64,37 @@ theorem initial_left_profile :
       leftDegree selected u = 2 ∨ leftDegree selected u = 3 ∨ leftDegree selected u = 4) := by
   decide
 
+theorem degree_two_vertices_are_A :
+    ∀ u : L, (leftDegree selected u = 2) ↔ u.val < 3 := by
+  decide
+
+theorem degree_one_vertices_are_B :
+    ∀ u : L, (leftDegree selected u = 1) ↔ 3 ≤ u.val ∧ u.val < 6 := by
+  decide
+
+theorem each_T_has_two_selected_A_neighbors :
+    ∀ v : R, v.val < 3 → selectedAcount v = 2 := by
+  decide
+
+theorem T_B_core_is_3_regular :
+    (∀ v : R, v.val < 3 → tBdegreeRight v = 3) ∧
+    (∀ u : L, 3 ≤ u.val → u.val < 6 → tBdegreeLeft u = 3) := by
+  decide
+
+theorem diagonal_is_a_perfect_matching_of_core :
+    (∀ v : R, v.val < 3 → matchingRightDegree v = 1) ∧
+    (∀ u : L, 3 ≤ u.val → u.val < 6 → matchingLeftDegree u = 1) := by
+  decide
+
+theorem matching_is_in_core :
+    ∀ ⦃p⦄, p ∈ matching → p ∈ edges := by
+  decide
+
 theorem selected_is_subset_of_edges : ∀ ⦃p⦄, p ∈ selected → p ∈ edges := by
   decide
 
 theorem balanced_core_local_exchange_condition :
-    ∀ v : R, (v.val < 3) →
+    ∀ v : R, v.val < 3 →
       (∀ w : L, (w,v) ∈ edges → (w,v) ∉ selected → leftDegree selected w = 1) := by
   decide
 
