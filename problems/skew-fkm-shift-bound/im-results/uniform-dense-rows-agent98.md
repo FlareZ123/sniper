@@ -67,7 +67,7 @@ Lean kernel-checks the rational inequalities after the displayed finite rising-f
 
 ## Novelty boundary and reproducible evidence
 
-- The family has a balanced first pair, so it fails Agent 86's separated-split condition (S). The slice q=10r and x_1=floor(0.3m) also lies outside Agent 86's separate balanced-pair family: that family requires x_1=floor(m/4) and p_3=40r(1+2m), whereas here p_3=10rm. For a concrete witness, r=14,m=100,q=140 gives x_1=30>25 and p_3=14,000<112,560. Thus this is not merely an instance of either explicit A86 corollary.
+- The family has a balanced first pair, so it fails Agent 86's separated-split condition (S). The separate A86 balanced-pair construction starts at x_1=floor(m/4) and imposes p_3=40r(1+2m); its permitted overlap increases retain that geometric-separation regime. The q=10r slice instead has p_3=10rm, far below that threshold. For a concrete witness, r=14,m=100,q=140 gives x_1=30 and p_3=14,000<112,560. Thus this is not merely an instance of either explicit A86 corollary.
 - sims/uniform_dense_rows98.py uses exact Fraction arithmetic, computes the exact O(r^3) maximum-load dynamic programs, and checks every interval edge for 68 profiles across all 3<=r<=14. These are regression diagnostics, not proofs of the infinite parameter ranges.
 - sims/UniformDenseRows98.lean kernel-checks the exact rising-factor bound, edge comparisons, rho/tau bounds and analytic budget. Reported dependencies are only Lean standard propext, Classical.choice and Quot.sound.
 - The infinite family follows from the displayed analytic inequalities and Agent 86's arbitrary-row theorem. Independent review of that theorem and this application, plus external-priority assessment, remain pending.
