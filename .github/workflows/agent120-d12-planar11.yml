@@ -1,0 +1,64 @@
+name: Agent 120 exact D12 and H11 leading coefficient
+on:
+  push:
+    branches: [ci/agent120]
+permissions:
+  contents: read
+jobs:
+  dimension12:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        root: [-1,0,1,2,3,4,5,6,7,8,9,10,11,12,13]
+    defaults:
+      run:
+        working-directory: problems/nathanson-mstd-affine-infinitude
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          g++ -O3 -std=c++20 -DNPOINTS=12 -DTARGET=3 code/agent120_dimensions.cpp -o /tmp/dim12
+          /tmp/dim12 ${{ matrix.root }} | tee /tmp/dim12.out
+          grep -q '^EXHAUSTED ' /tmp/dim12.out
+  planar11:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        root: [-1,0,1,2,3,4,5,6,7,8,9,10,11,12]
+    defaults:
+      run:
+        working-directory: problems/nathanson-mstd-affine-infinitude
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          g++ -O3 -std=c++20 -DNPOINTS=11 -DTARGET=2 code/agent120_dimensions.cpp -o /tmp/planar11
+          /tmp/planar11 ${{ matrix.root }} > /tmp/planar11_${{ matrix.root }}.out
+          cat /tmp/planar11_${{ matrix.root }}.out
+          grep -q '^EXHAUSTED ' /tmp/planar11_${{ matrix.root }}.out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: planar11-${{ matrix.root }}
+          path: /tmp/planar11_${{ matrix.root }}.out
+  coefficient:
+    runs-on: ubuntu-latest
+    needs: planar11
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: planar11-*
+          merge-multiple: true
+          path: /tmp/planar11
+      - run: |
+          set -euo pipefail
+          test "$(grep -h '^EXHAUSTED ' /tmp/planar11/*.out | wc -l)" -eq 14
+          python -m pip install sympy
+          cd problems/nathanson-mstd-affine-infinitude
+          python code/agent120_planar_coefficient.py /tmp/planar11/*.out | tee /tmp/coeff.out
+          grep -Fx 'PATTERNS 3 TOTAL times zeta2 32561/264600' /tmp/coeff.out
