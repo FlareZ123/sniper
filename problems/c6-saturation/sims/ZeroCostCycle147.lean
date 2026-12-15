@@ -254,6 +254,148 @@ theorem global_component_zero_group_budget
     G + z + N ≤ R + b := by
   omega
 
+
+/-!
+## Undirected edge model
+
+The original PortGraphEdge model above stores BB and marked edges as
+ordered pairs. That model is useful for the generic parity lemma, but an
+undirected BB support edge may be traversed in either direction. The
+following model represents BB and marked edges by two-element Finsets, so
+the relative cycle-space argument matches the graph-theoretic setting.
+-/
+namespace Undirected
+
+inductive Edge (n m : Nat) where
+  | port : Fin n → Fin m → Edge n m
+  | bb : Finset (Fin m) → Edge n m
+  | marked : Finset (Fin n) → Edge n m
+  deriving DecidableEq
+
+def fourCycle {n m : Nat} (a b : Fin n) (u v : Fin m) : List (Edge n m) :=
+  [.port a u, .bb {u, v}, .port b v, .marked {a, b}]
+
+def NoOldSixCycle {n m : Nat} (present : Edge n m → Prop) : Prop :=
+  ∀ a b c d : Fin n, ∀ u v : Fin m,
+    PairwiseDistinct4 a b c d → u ≠ v →
+    ¬ (present (.port a u) ∧ present (.marked {a, b}) ∧ present (.port b v) ∧
+       present (.port d v) ∧ present (.marked {c, d}) ∧ present (.port c u))
+
+theorem pair_eq_or_swap
+    {α : Type} [DecidableEq α] {a b c d : α}
+    (hab : a ≠ b) (hcd : c ≠ d)
+    (h : ({a, b} : Finset α) = {c, d}) :
+    (a = c ∧ b = d) ∨ (a = d ∧ b = c) := by
+  have ha : a = c ∨ a = d := by
+    have hm : a ∈ ({c, d} : Finset α) := by
+      rw [← h]
+      simp
+    simpa using hm
+  have hb : b = c ∨ b = d := by
+    have hm : b ∈ ({c, d} : Finset α) := by
+      rw [← h]
+      simp
+    simpa using hm
+  rcases ha with hac | had
+  · rcases hb with hbc | hbd
+    · exact (hab (hac.trans hbc)).elim
+    · exact Or.inl ⟨hac, hbd⟩
+  · rcases hb with hbc | hbd
+    · exact Or.inr ⟨had, hbc⟩
+    · exact (hab (had.trans hbd)).elim
+
+/-- Distinct marked groups have disjoint mark pairs. If their support paths
+share an undirected BB edge, either orientation produces an old C6. -/
+theorem distinct_group_supports_have_private_undirected_bb_edges
+    {n m : Nat} (present : Edge n m → Prop)
+    (hNoC6 : NoOldSixCycle present)
+    (a b : Fin n → Fin n) (u v : Fin n → Fin m)
+    (hdisjoint : ∀ i j, i ≠ j → PairwiseDistinct4 (a i) (b i) (a j) (b j))
+    (huv : ∀ i, u i ≠ v i)
+    (hcycles : ∀ i e, e ∈ fourCycle (a i) (b i) (u i) (v i) → present e) :
+    ∀ i j, i ≠ j → ({u i, v i} : Finset (Fin m)) ≠ {u j, v j} := by
+  intro i j hij hshared
+  have horient := pair_eq_or_swap (huv i) (huv j) hshared
+  rcases hdisjoint i j hij with ⟨hab, hac, had, hbc, hbd, hcd⟩
+  rcases horient with ⟨hui, hvi⟩ | ⟨hui, hvi⟩
+  · have hp := hNoC6 (a i) (b i) (a j) (b j) (u i) (v i)
+      ⟨hab, hac, had, hbc, hbd, hcd⟩ (huv i)
+    have hPresent :
+        present (.port (a i) (u i)) ∧ present (.marked {a i, b i}) ∧
+        present (.port (b i) (v i)) ∧ present (.port (b j) (v i)) ∧
+        present (.marked {a j, b j}) ∧ present (.port (a j) (u i)) := by
+      constructor
+      · exact hcycles i _ (by simp [fourCycle])
+      constructor
+      · exact hcycles i _ (by simp [fourCycle])
+      constructor
+      · exact hcycles i _ (by simp [fourCycle])
+      constructor
+      · simpa [hvi] using hcycles j _ (by simp [fourCycle])
+      constructor
+      · exact hcycles j _ (by simp [fourCycle])
+      · simpa [hui] using hcycles j _ (by simp [fourCycle])
+    exact (hp hPresent).elim
+  · have hp := hNoC6 (a i) (b i) (b j) (a j) (u i) (v i)
+      ⟨hab, had, hac, hbd, hbc, hcd.symm⟩ (huv i)
+    have hPresent :
+        present (.port (a i) (u i)) ∧ present (.marked {a i, b i}) ∧
+        present (.port (b i) (v i)) ∧ present (.port (a j) (v i)) ∧
+        present (.marked {b j, a j}) ∧ present (.port (b j) (u i)) := by
+      constructor
+      · exact hcycles i _ (by simp [fourCycle])
+      constructor
+      · exact hcycles i _ (by simp [fourCycle])
+      constructor
+      · exact hcycles i _ (by simp [fourCycle])
+      constructor
+      · simpa [hvi.symm] using hcycles j _ (by simp [fourCycle])
+      constructor
+      · simpa [Finset.pair_comm] using hcycles j _ (by simp [fourCycle])
+      · simpa [hui] using hcycles j _ (by simp [fourCycle])
+    exact (hp hPresent).elim
+
+def isOldPortOrMarked {n m : Nat} : Edge n m → Bool
+  | .bb _ => false
+  | .port _ _ => true
+  | .marked _ => true
+
+theorem zero_cost_four_cycles_independent_mod_old_of_c6free
+    {n m : Nat} (present : Edge n m → Prop)
+    (hNoC6 : NoOldSixCycle present)
+    (a b : Fin n → Fin n) (u v : Fin n → Fin m)
+    (hdisjoint : ∀ i j, i ≠ j → PairwiseDistinct4 (a i) (b i) (a j) (b j))
+    (huv : ∀ i, u i ≠ v i)
+    (hcycles : ∀ i e, e ∈ fourCycle (a i) (b i) (u i) (v i) → present e)
+    (I : List (Fin n)) (hI : I.Nodup)
+    (hevenBB : ∀ e : Edge n m, isOldPortOrMarked e = false →
+      List.countP (fun i => decide (e ∈ fourCycle (a i) (b i) (u i) (v i))) I % 2 = 0) :
+    I = [] := by
+  have hbbUnique : ∀ i j,
+      Edge.bb {u i, v i} ∈ fourCycle (a j) (b j) (u j) (v j) → i = j := by
+    intro i j hmem
+    by_cases hij : i = j
+    · exact hij
+    · have hshared : ({u i, v i} : Finset (Fin m)) = {u j, v j} := by
+        simpa [fourCycle] using hmem
+      exact (distinct_group_supports_have_private_undirected_bb_edges
+        present hNoC6 a b u v hdisjoint huv hcycles i j hij hshared).elim
+  apply private_new_edge_cycles_independent_mod_old
+    (cycles := fun i => fourCycle (a i) (b i) (u i) (v i))
+    (privateNewEdge := fun i => Edge.bb {u i, v i})
+    (isOld := isOldPortOrMarked) (I := I) (hI := hI) (hevenNew := hevenBB)
+  · intro i
+    simp [fourCycle]
+  · intro i
+    simp [isOldPortOrMarked]
+  · exact hbbUnique
+
+#print axioms Undirected.pair_eq_or_swap
+#print axioms Undirected.distinct_group_supports_have_private_undirected_bb_edges
+#print axioms Undirected.zero_cost_four_cycles_independent_mod_old_of_c6free
+
+end Undirected
+
 #print axioms countP_unique_of_nodup
 #print axioms private_edge_cycles_independent
 #print axioms private_new_edge_cycles_independent_mod_old
