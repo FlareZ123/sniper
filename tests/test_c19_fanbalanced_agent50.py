@@ -204,13 +204,16 @@ class C19FanBalancedTest(unittest.TestCase):
             ((1, 9, 14), (2, 10, 15)),
             ((2, 8, 15), (3, 9, 16)),
         }
-        self.assertEqual({(a, b) for a, b, _, _ in neighbors}, expected)
-        self.assertEqual(len(neighbors), 4)
+        self.assertEqual(len(neighbors), 36)
+        hard = [(a, b, trial, incidence) for a, b, trial, incidence in neighbors if max(incidence) == 34]
+        self.assertEqual({(a, b) for a, b, _, _ in hard}, expected)
+        self.assertEqual(len(hard), 4)
+        self.assertTrue(all(max(incidence) >= 35 for _, _, _, incidence in neighbors if max(incidence) != 34))
 
         bridge_a = (5, 7, 9)
         bridge_b = (6, 8, 11)
         U1 = (self.U - {bridge_b}) | {bridge_a}
-        for _, _, trial, incidence in neighbors:
+        for _, _, trial, incidence in hard:
             self.assertEqual([x for x in trial if conflict(bridge_a, x)], [bridge_b])
             self.assertEqual((trial - {bridge_b}) | {bridge_a}, U1)
             eligible = [
