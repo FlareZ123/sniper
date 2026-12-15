@@ -1,0 +1,15 @@
+name: Agent121 exact short-core boundary identities
+on:
+  push:
+    branches:
+      - ci/agent121
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/rank_four_core_boundary121.py'
+      - '.github/workflows/agent121-rank-four-core.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/weighted-prefix-cardinality/sims/rank_four_core_boundary121.py
