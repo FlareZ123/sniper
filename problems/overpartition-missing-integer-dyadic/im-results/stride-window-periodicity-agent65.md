@@ -38,7 +38,7 @@ Consequently, if C(a)=0 for every a≥A, then
 [
 D_{a+1}=D_{a+9}quad	ext{for every }age A.
 ]
-Thus **eventual vanishing of the exact 3/5 strip forces D_b to be eventually 8-periodic**. Conversely, if D_b is eventually 8-periodic, then C(a+2)=C(a) eventually; in that case eventual vanishing is equivalent to checking the two eventual parity-class window values.
+Thus **eventual vanishing of the exact 3/5 strip forces D_b to be eventually 8-periodic**. Conversely, if D_b is eventually 8-periodic, then C(a+2)=C(a) eventually. Hence C is eventually 2-periodic, and eventual vanishing is equivalent to the two eventual parity-class window values both being zero.
 
 This changes the proof target: rather than evaluate a four-term moving sum directly, it suffices to prove that
 [
@@ -48,6 +48,6 @@ is not eventually 8-periodic. A proof of this nonperiodicity would disprove even
 
 ## Formal verification and status
 
-`sims/StrideWindow65.lean` formalizes the first-difference identity, the stride-window representation, and the implication from eventual C=0 to eventual period 8 of D. It is generic in H and does not assume any unproved number-theoretic property. The file was compiled locally with Lean 4.36.0-rc2 and `--trust=0 -DwarningAsError=true`.
+`sims/StrideWindow65.lean` formalizes the first-difference identity, the stride-window representation, and the implication from eventual C=0 to eventual period 8 of D. It is generic in H and does not assume any unproved number-theoretic property. The file formalizes both directions of the reduction (eventual zero forces eventual period 8 of D; eventual period 8 of D forces eventual 2-periodicity of C) and was compiled locally with Lean 4.36.0-rc2 and `--trust=0 -DwarningAsError=true`.
 
 No claim is made here that D is nonperiodic or periodic. The next mathematical obligation is to connect D_b to an exact rank/CM subsector whose 3-adic order variation can be shown not to settle into period 8, or else derive a closed recurrence forcing period 8. The A60 dyadic inert-trace theorem alone does not settle this odd-order sequence; its parameter varies differently.
