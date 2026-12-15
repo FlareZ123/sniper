@@ -1,0 +1,28 @@
+name: Agent39 exact all-length moment obstruction
+on:
+  push:
+    branches:
+      - ci/agent39
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/sun_moment_obstruction39.py'
+      - '.github/workflows/agent39-sun-moments.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/wang-sun-circular-restricted-sumsets
+      - name: Pin exact source and replay all size profiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Checkout $(git rev-parse HEAD)"
+          cd problems/wang-sun-circular-restricted-sumsets/sims
+          printf '%s  %s\n' 'f3e882a91e838d18cb9e2d452fc514723a9ac460cb1c89eadb7e7fb67d3f8c3d' sun_moment_obstruction39.py | sha256sum --check
+          python3 sun_moment_obstruction39.py --max-excess 9 --assert-complete
