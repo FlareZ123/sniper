@@ -163,6 +163,12 @@ def check_two_port(a, b, pa, pb):
              / denominator ** 2
            - 2 * (c1a + c1b) / denominator)
     assert lhs == rhs, (lhs, rhs, pa, pb, a, b)
+    alternate = (list(ea)
+                 + [(x + na, y + na) for x, y in eb]
+                 + [(a1, b2 + na), (a2, b1 + na)])
+    assert kkw_j0(na + nb, alternate) == lhs, (
+        "port matching changed J0", a, b, pa, pb
+    )
 
 
 def main():
