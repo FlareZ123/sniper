@@ -1,0 +1,23 @@
+name: Agent42 asymmetric rank-five certificate
+on:
+  push:
+    branches: [ci/agent42]
+    paths:
+      - 'problems/equal-rank-support-partitions/sims/rank5_asym42.cpp'
+      - '.github/workflows/agent42-rank5-asym.yml'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/equal-rank-support-partitions/sims/rank5_asym42.cpp
+          sparse-checkout-cone-mode: false
+      - run: |
+          test "$(git hash-object 'problems/equal-rank-support-partitions/sims/rank5_asym42.cpp')" = 1ec21ec9c66db3bcdf79e53966a7d2baf09cccc9
+          c++ -std=c++17 -O3 'problems/equal-rank-support-partitions/sims/rank5_asym42.cpp' -o /tmp/rank5_asym
+          /tmp/rank5_asym
