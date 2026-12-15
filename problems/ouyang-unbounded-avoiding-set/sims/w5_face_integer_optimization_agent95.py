@@ -111,7 +111,65 @@ def solve(extra=None):
     )
 
 
+PAIR_INDEX = {p: i for i, p in enumerate(PAIRS)}
+TRIANGLE_INDEX = {t: i for i, t in enumerate(TRIANGLES)}
+TRIANGLE_PAIRS = [
+    [PAIR_INDEX[p] for p in combinations(t, 2)] for t in TRIANGLES
+]
+TETRA_PAIRS = [
+    [PAIR_INDEX[p] for p in combinations(d, 2)] for d in TETRAHEDRA
+]
+TETRA_TRIANGLES = [
+    [TRIANGLE_INDEX[t] for t in combinations(d, 3)] for d in TETRAHEDRA
+]
+SAME_PAIR_INDICES = [
+    i for i, p in enumerate(PAIRS)
+    if set(p) <= POSITIVE or set(p) <= NEGATIVE
+]
+MIXED_PAIR_INDICES = [
+    i for i, p in enumerate(PAIRS)
+    if not (set(p) <= POSITIVE or set(p) <= NEGATIVE)
+]
+
+
+def weak_compositions(total, parts):
+    if parts == 1:
+        yield (total,)
+        return
+    for first in range(total + 1):
+        for rest in weak_compositions(total - first, parts - 1):
+            yield (first,) + rest
+
+
+def finite_pair_cost(x):
+    triangle_sums = [
+        sum(x[i] for i in edge_indices) for edge_indices in TRIANGLE_PAIRS
+    ]
+    deficient = [value <= 1 for value in triangle_sums]
+    bad_count = sum(deficient)
+    pair_same = sum(x[i] for i in SAME_PAIR_INDICES)
+    pair_mixed = sum(x[i] for i in MIXED_PAIR_INDICES)
+    local_cost = 0
+    for edge_indices, triangle_indices in zip(TETRA_PAIRS, TETRA_TRIANGLES):
+        x_d = sum(x[i] for i in edge_indices)
+        b_d = sum(deficient[i] for i in triangle_indices)
+        local_cost += max(0, 7 - 2 * x_d - b_d)
+    return 6 * pair_same + 7 * pair_mixed + 2 * bad_count + local_cost
+
+
+def check_finite_pair_certificate():
+    count = 0
+    minimum = math.inf
+    for total in range(8):
+        for x in weak_compositions(total, len(PAIRS)):
+            count += 1
+            minimum = min(minimum, finite_pair_cost(x))
+    assert count == 170544, count
+    assert minimum == 60, minimum
+    print("PASS: exhaustive pair-excess certificate: 170544 vectors, minimum 60")
+
 def main():
+    check_finite_pair_certificate()
     result = solve()
     assert result.status == 0, (result.status, result.message)
     assert result.mip_gap == 0.0, result.mip_gap
