@@ -1,0 +1,38 @@
+name: Agent74 P47 sharp hazard and exact split charge
+on:
+  push:
+    branches:
+      - ci/agent74
+    paths:
+      - .github/workflows/agent74-p47-sharp-hazard.yml
+      - problems/stirling-lucky-polynomials/sims/SharpHazard74.lean
+      - problems/stirling-lucky-polynomials/sims/check_sharp_hazard74.py
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm exact tested revision and source blobs
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git hash-object problems/stirling-lucky-polynomials/sims/SharpHazard74.lean)" = "2e137f7bcfc12585c69f4868894c319cadf7c1f1"
+          test "$(git hash-object problems/stirling-lucky-polynomials/sims/check_sharp_hazard74.py)" = "28933d736f2dce91d56702d48c5353aa0c27f7f4"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact rational checks
+        run: python problems/stirling-lucky-polynomials/sims/check_sharp_hazard74.py
+      - name: Install pinned Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check rational and natural scalar lemmas
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/stirling-lucky-polynomials/sims/SharpHazard74.lean
