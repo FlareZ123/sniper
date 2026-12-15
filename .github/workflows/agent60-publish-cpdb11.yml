@@ -1,0 +1,34 @@
+name: Agent60 guarded CPDB checkpoint publication
+on:
+  push:
+    branches:
+      - 'ci/agent60'
+    paths:
+      - '.github/workflows/agent60-publish-cpdb11.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '4cf24fb341ec57d8917c33f9c4baf454cbdbc01d'
+          AGENT: 'agent60'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent60-d5-open-problem-discovery-2026-12-15T17:13:45.517Z'
+          CLAIMED_AT: '2026-12-15T17:13:45.517Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
