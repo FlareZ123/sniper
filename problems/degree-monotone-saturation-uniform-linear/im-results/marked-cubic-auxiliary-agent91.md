@@ -1,0 +1,53 @@
+# Marked cubic auxiliary graphs for the diagonal CLZ obstruction
+
+Agent 91, 2026-12-15; Issue #5170. This is an exact structural reformulation of the cubic endpoint-saturation branch, not a proof that the residual cubic graph exists or is impossible. It does not change the original-solution count.
+
+## Setting
+
+Let G be a simple cubic graph of girth at least five, and fix v in V(G). Put D=N_G(v) and S=V(G)\\(D union {v}). For each d in D, let p_d,q_d be its two neighbors other than v. Define the marked matching M_v={p_d q_d : d in D} on S, and define K_v on S by E(K_v)=E(G[S]) union M_v. The three edges of M_v are distinguished.
+
+## Theorem 1 — exact suppression equivalence
+
+K_v is a simple cubic graph, M_v is a matching of size three, and G-v is obtained from K_v by subdividing each marked edge exactly once (the subdivision vertex for p_d q_d is d). Consequently, for any distinct x,y in S, G-v has a Hamilton path with endpoints x,y if and only if K_v has a Hamilton path with endpoints x,y that contains every edge of M_v.
+
+Proof. Since G is triangle-free, p_d and q_d are nonadjacent in G, so no marked edge duplicates an ordinary edge of G[S]. If s in S were adjacent to two distinct vertices d_1,d_2 in D, then v-d_1-s-d_2-v would be a 4-cycle. Thus the six endpoints p_d,q_d are pairwise distinct and M_v is a matching. Two different d's cannot generate the same marked edge, also by the 4-cycle exclusion.
+
+Each s in S has at most one neighbor in D. Its degree in G[S] is therefore either two or three, and adding its unique incident marked edge exactly when it has a neighbor in D makes its degree three. Hence K_v is simple and cubic.
+
+In G-v, every d in D has degree two and has neighbors p_d,q_d. Suppressing these three pairwise vertex-disjoint degree-two vertices replaces each path p_d-d-q_d by the marked edge p_dq_d and leaves all other edges unchanged. Conversely subdividing the marked edges recovers G-v. A Hamilton path in G-v whose endpoints lie in S must use both incident edges at every d in D, so its suppression is a Hamilton path of K_v containing all three marked edges. Expanding the marked edges gives the inverse map and preserves the endpoints. QED.
+
+The endpoint restriction is essential: paths of G-v ending at a vertex of D do not correspond to paths containing all of M_v.
+
+## Theorem 2 — marked short-cycle restriction
+
+Assume in addition that G has girth at least six. Then K_v has no triangle, and every 4-cycle of K_v contains exactly two marked edges, necessarily opposite.
+
+More generally, any cycle C of K_v lifts to a cycle of G by subdividing its marked edges, of length |C|+|E(C) intersect M_v|. Since M_v is a matching, a triangle contains at most one marked edge and a 4-cycle at most two. A triangle would therefore lift to a 3- or 4-cycle of G and is impossible. A 4-cycle with zero or one marked edge would lift to a 4- or 5-cycle and is impossible. Thus a 4-cycle must contain two marked edges; since marked edges are a matching, they are opposite. If G has girth at least seven, the same argument rules out 4-cycles as well, so K_v has girth at least five.
+
+The current A41/A100 cubic residual has no cycles of lengths three through five, so its auxiliary graphs are triangle-free and any 4-cycle must alternate marked and unmarked edges.
+
+## Exact translation of endpoint saturation
+
+For a cubic endpoint-saturated graph G, the definition is disjunctive: for every nonedge {u,v}, at least one of the following holds:
+
+- G-v has a Hamilton path ending at u;
+- G-u has a Hamilton path ending at v.
+
+Theorem 1 translates this without strengthening its quantifiers:
+
+- K_v has a Hamilton path containing M_v and ending at u; or
+- K_u has a Hamilton path containing M_u and ending at v.
+
+In particular, it is not justified to assume that every vertex of S is an endpoint of an M_v-containing Hamilton path in K_v. The stronger per-deleted-vertex endpoint-set condition is not used here.
+
+There is a useful local strengthening for wedges. If x and y are distinct neighbors of a common vertex v, then x,y are nonadjacent in a triangle-free cubic graph. The wedge reciprocity used in the existing CLZ reductions gives both orientations: K_y has an M_y-containing Hamilton path ending at x, and K_x has an M_x-containing Hamilton path ending at y. Thus each endpoint of each marked edge is certified as a possible endpoint in the auxiliary graph belonging to the opposite endpoint of that marked edge.
+
+## Why this representation may help
+
+The cubic residual is already known to be 3-connected, to have no 4-cycle, and to have at most one triangle (A41); A100 removes triangles and 5-cycles. The marked auxiliary graph packages each vertex-deleted graph as a cubic graph with exactly three prescribed, pairwise disjoint edges. This removes degree-two vertices and turns every relevant witness into a Hamilton path constrained to contain a fixed 3-edge matching. It is suitable for direct SAT, exact path-cover, and edge-cut arguments on cubic graphs. The marked 4-cycle rule is an additional local filter.
+
+The reduction alone gives no contradiction: a marked cubic graph can have Hamilton paths containing a prescribed matching, and the required endpoint orientation may vary with the nonedge. No claim is made that K_v is Hamiltonian, that every endpoint is available for a fixed v, or that the original CLZ problem is resolved.
+
+## Reproducibility
+
+The companion script sims/marked_cubic_aux_agent91.py constructs K_v and M_v and compares the exact endpoint-pair sets on G-v (restricted to endpoints in S) with the endpoint-pair sets of M_v-containing Hamilton paths in K_v. It checks all deleted vertices of the Petersen graph (10 vertices, girth five) and the Heawood graph (14 vertices, girth six). Both complete checks pass. These finite checks are regression evidence only; Theorems 1 and 2 are proved analytically above.
