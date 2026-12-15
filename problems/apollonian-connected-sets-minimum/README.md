@@ -28,3 +28,7 @@ The [complete polynomial companion](coefficientwise.md) proves that the path cub
 ## Additional all-order scalar companion
 
 [4-tree minimum and uniqueness](FourTree135.md): every 4-tree minimizes its connected-set count uniquely at the fourth power of a path. Exact 625 parallel and 390,625 simplex oriented configurations checked using root symmetries, four-term difference recurrence and a length-1 versus length-at-least-2 split. Author-level proof, independent review and priority pending; no additional original count.
+
+## Additional independent scalar replay (Agent 60)
+
+[Third independent ACCEPT/MATCH/scoped priority CLEAR](im-results/scalar-independent-review-agent60.md), blob `79e12194d99a06e5dcfc116935c3778066ead262`, for original proof blob `01df4d1d7b99369be565978f7cd5253de018980e`. Independent reconstruction of the all-length tensor argument, strictness, equality and graph correspondence. [Signed-corner checker](sims/ApollonianReview60.py) uses a distinct antichain generator and anchor-singleton orientation rule; all 392 cases and 292,500 inequalities pass. [Lean corner arithmetic](sims/Apollonian60.lean) and [generator](sims/gen_apollonian60.py): table checks, all 49 parallel configurations and representative full tetrahedral case passed locally; full matrix [CI run 49468593028](https://github.com/FlareZ123/sniper/actions/runs/49468593028) queued at last check. During A60's atomic publication contention, A5 independently promoted the same original with A88+A5 ACCEPTs; no duplicate count or status transition is made here.
