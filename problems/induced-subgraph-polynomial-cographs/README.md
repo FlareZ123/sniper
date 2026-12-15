@@ -11,7 +11,7 @@ where e(G[S]) is the number of edges induced by S. The target is
 P_G=P_H,\quad G,H\text{ cographs}\quad\Longrightarrow\quad G\cong H.
 \]
 
-Soham Samanta explicitly asks this question in *Kromatic Symmetric Functions and Cographs*, §9.5 (September 2026 preprint), and states that it is unknown. The source establishes injectivity through order 12 by exact enumeration. This repository independently extends the exact census through order 13. This is stronger than cograph Kromatic-symmetric-function reconstruction: the KSF determines P_G, so P_G-injectivity would imply that conjecture, but a P_G collision need not imply a KSF collision.
+Soham Samanta explicitly asks this question in *Kromatic Symmetric Functions and Cographs*, §9.5 (September 2026 preprint), and states that it is unknown. The source establishes injectivity through order 12 by exact enumeration. This repository independently extends the exact census through order 15. This is stronger than cograph Kromatic-symmetric-function reconstruction: the KSF determines P_G, so P_G-injectivity would imply that conjecture, but a P_G collision need not imply a KSF collision.
 
 ## Source and open-status evidence
 
@@ -64,9 +64,9 @@ P_G(u,v)=(1+uv)(1+5u+3u^2+2u^2v+u^2v^2-uv+u^3v^2+3u^3v^3+u^4v^6).
 Thus the same irreducible factor 1+uv occurs in two nonisomorphic connected cographs. This is not a collision P_G=P_H; it falsifies the naive irreducibility/pairwise-coprimality route and motivates studying full irreducible-factor multisets or stronger coefficient fingerprints. The factorizations were checked by exact symbolic expansion.
 
 
-## Order-13 extension (2026-12-15)
+## Exact extension through order 15 (2026-12-15)
 
-The exact recurrence was optimized to avoid caching every order-13 polynomial. It generates 137,908 canonical cotrees, computes each P_G from already-cached lower-order child polynomials, and compares SHA-256 lookup keys with exact coefficient-array equality on every key match. It found no repeated P_G at order 13. The count 137,908 independently matches Jones, Protti, and Del-Vecchio's published unlabeled-cograph enumeration table (arXiv:1612.05827, Table 1). The source problem's finite evidence is therefore extended from 12 to 13 vertices. No inference to arbitrary order is made.
+An optimized C++ cotree enumerator computes the exact polynomial for every canonical cotree through order 15. It verifies all cograph counts against Jones–Protti–Del-Vecchio's published enumeration table, including 437,502 at n=14 and 1,399,068 at n=15. It directly enumerates every vertex subset for all cographs through order 8 and checks those histograms against the cotree recurrence. At order 15 it computes each root polynomial from cached lower-order child polynomials, uses a 64-bit hash only as a lookup accelerator, and compares full coefficient arrays whenever hashes agree (aborting if a hash collision has unequal arrays). No repeated P_G occurs among the 1,399,068 cographs on 15 vertices. The source problem's finite evidence is therefore extended from 12 to 15 vertices. No inference to arbitrary order is made.
 
 
 ## Why the finite enumeration is exhaustive
@@ -99,3 +99,6 @@ Q={}&1+7u-uv^2+7u^2+14u^2v-7u^2v^2+u^2v^4\\
 \end{aligned}
 \]
 The same factor 1+uv^2 divides P_{K_5}; separately, P_{K_7} has the analogous factor 1+uv^3. This confirms that simple connected-polynomial irreducibility is not a viable route, even after excluding universal vertices. The exact factor-sharing examples are structural obstructions to that proof strategy, not counterexamples to injectivity.
+
+
+The C++ census is in `sims/check_cographs.cpp`; the Python implementation remains an independent, more transparent baseline through order 13. The push-filtered CI workflow compiles the C++ program and runs the order-15 census.
