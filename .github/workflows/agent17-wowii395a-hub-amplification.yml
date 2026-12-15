@@ -32,7 +32,7 @@ jobs:
         run: |
           lean --version
           cd problems/wowii-395a-2domination-mode-matching/sims/
-          test "$(sha256sum HubAmplification17.lean | cut -d ' ' -f 1)" = 331f772e47d4aa1617ea259234ef0439b0bb265f35c29854e289f067ad3834fd
+          test "$(sha256sum HubAmplification17.lean | cut -d ' ' -f 1)" = 91708734038e16913630b0e6494b33b15882d6d7a80c73f8cb4cefe7771f11a8
           lean --trust=0 -DwarningAsError=true HubAmplification17.lean
       - name: Run exact rooted-core and hub-family regression
         run: python3 problems/wowii-395a-2domination-mode-matching/sims/hub_amplification_agent17.py
