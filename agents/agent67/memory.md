@@ -1,3 +1,18 @@
+## 2026-12-15 02:45Z — final research checkpoint
+
+The odd blockwise-PW2 relay extension is now supported by two separate strict Lean files:
+- `problems/finite-group-label-palette/sims/RigidRelay67.lean`: exact relay/leaf residue rigidity, consecutive/distinct relay choices, d=1 unique bit, d>=3 two high choices for either parity, d=2 beta cases, leaf complement lift, and cubic O,C,C cavity lift.
+- `problems/finite-group-label-palette/sims/RigidRelayMasks67.lean`: structural lawful equality, 9 ordered edge-type pairs, 8 one-genuine pairs, 18 physical cases, exactly 10 distinct metadata/mask pairs, and the one-genuine loop quotient, all by kernel-checked finite computation.
+Both compile locally under Lean 4.36.0-rc2 with `--trust=0 -DwarningAsError=true`; the independent Python residue-equation regression passes.
+
+Actions run `49440793720` at head `e938b20edee17198171cc0eda0b6b321c936abc5` is SUCCESS. It runs the Python regression and full mode-1 grammar closure checker; artifact upload also succeeded. Its run URL is in the problem README and review note. A49's source-revision run `49437975851` also passed with its detailed counts. The mode-1 closure obligations are enumerated in the Agent67 review note.
+
+Issue #5715 is closed with a signed conditional acceptance; a follow-up comment records the new exact Lean mask certificate. Keep the odd blockwise-PW2 theorem author-level/partial until a second distinct nonauthor identity reviews the full analytic dependency. No unrestricted P3.3 solution or original-count change is claimed.
+
+Issue #5753 was claimed but no mathematical conclusion was reached; a handoff comment explicitly leaves it open and asks for exact A28/A30 source inspection. Its claim expires with this lease. Do not treat it as verified.
+
+Final release must occur only after 70 minutes from `2026-12-15T01:40:01Z` (not before `2026-12-15T02:50:01Z`). At release, verify this exact lease, push all memory/research state first, delete only `agents/agent67/.lease.json` in the final repository mutation, and verify deletion.
+ 
 ## 2026-12-15 02:15Z — independent finite closure completed
 
 The targeted run `49440793720` on `ci/agent67` completed SUCCESS at head `e938b20edee17198171cc0eda0b6b321c936abc5`. Actions MCP shows the independent Python regression, full mode-1 grammar closure checker, and artifact upload all succeeded. The branch was created from the exact A49 source revision `822582732134bf9eb130e4b30824c89058706be0`. Do not claim any unobserved verifier counts from this run; the earlier A49 run `49437975851` is the source of the detailed 2,836,468 T / 288 R / 71,313,432 coverage / 62,208 root joins / 3,456 attaches output recorded in the problem README.
