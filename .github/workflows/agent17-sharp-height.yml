@@ -1,0 +1,21 @@
+name: Agent17 exact sharp-height coefficients
+on:
+  push:
+    branches:
+      - 'ci/agent17'
+    paths:
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/sharp_height17.py'
+      - '.github/workflows/agent17-sharp-height.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/papanicolaou-universal-bilateral-coupling/sims/sharp_height17.py
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/papanicolaou-universal-bilateral-coupling/sims/sharp_height17.py
