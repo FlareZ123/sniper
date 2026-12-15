@@ -39,7 +39,12 @@ def fixture_data(rows, lookup, x0, K, L, e, err, folds):
     known=set()
     summaries=[]
     for name,sets,bits in fixtures:
-        ids=[[lookup[tuple(row)] for row in group] for group in sets]
+        first=sets[0] if sets else []
+        if isinstance(first,(list,tuple)) and len(first)==3 and all(isinstance(v,int) for v in first):
+            normalized=[[tuple(row)] for row in sets]
+        else:
+            normalized=[[tuple(row) for row in group] for group in sets]
+        ids=[[lookup[row] for row in group] for group in normalized]
         m=len(ids)
         parity=0
         for bit in bits: parity ^= int(bit)
