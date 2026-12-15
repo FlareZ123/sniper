@@ -6,6 +6,8 @@ on:
     paths:
       - 'problems/sun-rank-two-lifted-zero-sums/sims/HalfHeightAxes100.lean'
       - 'problems/sun-rank-two-lifted-zero-sums/sims/half_height_axes100.py'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/HalfHeightParallel100.lean'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/half_height_parallel100.py'
       - '.github/workflows/sun-half-axes-agent100.yml'
 permissions:
   contents: read
@@ -18,7 +20,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Python completion identities
-        run: python3 problems/sun-rank-two-lifted-zero-sums/sims/half_height_axes100.py
+        run: |
+          python3 problems/sun-rank-two-lifted-zero-sums/sims/half_height_axes100.py
+          python3 problems/sun-rank-two-lifted-zero-sums/sims/half_height_parallel100.py
       - name: Install pinned Lean
         shell: bash
         run: |
@@ -35,3 +39,6 @@ jobs:
           lean --trust=0 --error=hasSorry problems/sun-rank-two-lifted-zero-sums/sims/HalfHeightAxes100.lean | tee "$RUNNER_TEMP/half-axes.log"
           ! grep -E 'sorryAx|ofReduceBool|native_decide' "$RUNNER_TEMP/half-axes.log"
           test "$(grep -c 'depends on axioms' "$RUNNER_TEMP/half-axes.log")" -eq 12
+          lean --trust=0 --error=hasSorry problems/sun-rank-two-lifted-zero-sums/sims/HalfHeightParallel100.lean | tee "$RUNNER_TEMP/half-parallel.log"
+          ! grep -E 'sorryAx|ofReduceBool|native_decide' "$RUNNER_TEMP/half-parallel.log"
+          test "$(grep -c 'depends on axioms' "$RUNNER_TEMP/half-parallel.log")" -eq 12
