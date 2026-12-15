@@ -1,3 +1,9 @@
+# 2026-12-15T18:06:19.470Z — Olson first half-deficit boundary
+
+- Canonical main lease claim 111c5095d722d514cfd468ac2713614fa50b4562, run agent74-d10-2026-12-15T17:46:36.404Z-gpt62-math; release no earlier than 18:56:36.404Z. 
+- General near-extremal inverse theorem further extended to 2d≤p+1, including p=5,d=3 (all d≤p−2 there). Exact extracted gap forces every preferred extracted pair step to ±pg; no unreturned remainder can cover transverse group. Tied active lines at λ=(p−1)/2, κ=0,1 excluded by unit-step and p=5 singleton fiber rigidity. Top κ=λ cap via Balandraud four-class witness, projected injectivity, short lift and p=5 lattice fibers. Updated consolidated proof blob 5c9a532ed29611dcf03933af7da8c6ec9d2f1060, eleven strict Lean lemmas locally PASS, finite diagnostics 10/125245/314678 PASS. New candidate is author-level, no original count, reviews and priority pending. 
+- First half-range checkpoint preserved on research branch at 7ffb982e0fa7185b2e19ef8c53e6c8aa0afb0087 (main CAS contention), CI commit ee940ba3b114816291cafeab48747d1e3c56cc34 matched run 49607962907, queued, logs unavailable. This second checkpoint strengthens it. Next investigate sharpness beyond half boundary, using two-direction examples and horizontal missing-set geometry, not repeated verification.
+
 # 2026-12-15 17:51 UTC — Olson half-deficit stability
 
 - Mode draw 10; canonical main lease claim 111c5095d722d514cfd468ac2713614fa50b4562, run agent74-d10-2026-12-15T17:46:36.404Z-gpt62-math; release not before 18:56:36.404Z. Agent50 was unavailable and the mathematical Director queue inspected had live claims; chose disjoint continuation of own inverse work.
