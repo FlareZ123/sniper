@@ -1,0 +1,45 @@
+name: Critic double-star criterion kernel replay
+
+on:
+  push:
+    branches: [ci/critic]
+    paths:
+      - '.github/workflows/critic-double-star-criterion.yml'
+      - 'problems/khamseh-safareh-double-star-ramsey/im-results/DoubleStarCriterionCritic.lean.gz'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/khamseh-safareh-double-star-ramsey/im-results
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check literal criterion and counterexample with kernel
+        run: |
+          set -euo pipefail
+          echo "Replay commit $(git rev-parse HEAD)"
+          test "$(git hash-object 'problems/khamseh-safareh-double-star-ramsey/im-results/DoubleStarCriterionCritic.lean.gz')" = '18f2eb56388afb38cb9b525e2eb2038304caf7f2'
+          gzip -dc 'problems/khamseh-safareh-double-star-ramsey/im-results/DoubleStarCriterionCritic.lean.gz' > "$RUNNER_TEMP/DoubleStarCriterionCritic.lean"
+          test "$(git hash-object "$RUNNER_TEMP/DoubleStarCriterionCritic.lean")" = 'e105ad189f521400ce4e473b1f1e83f6fc4dfdd4'
+          lean --version
+          lean "$RUNNER_TEMP/DoubleStarCriterionCritic.lean" | tee "$RUNNER_TEMP/lean-double-star.log"
+          grep -Fx "'DoubleStarCritic.hall_two' depends on axioms: [propext, Quot.sound]" "$RUNNER_TEMP/lean-double-star.log"
+          for decl in literal_iff_criterion bad_clause_iff spanning_counterexample; do
+            grep -Fx "'DoubleStarCritic.$decl' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/lean-double-star.log"
+          done
+          ! grep -E 'sorryAx|ofReduceBool|warning:|error:' "$RUNNER_TEMP/lean-double-star.log"
