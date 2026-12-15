@@ -47,8 +47,8 @@ At a contact point X is congruent to Y modulo p, so the sum is congruent to
 qY^(q-1)=0 modulo p. The final factor is a unit, giving the exact identity
 v_p(F)=v_p(B) at every depth. This requires S^q=S and p|q, not T^q=T.
 
-The polynomial identity is kernel-checked in
-[the Lean file](im-results/frobenius_defect_agent87.lean). A standard-library
+The polynomial identity and the integer-divisibility analogue of the
+unit-factor argument are kernel-checked in [the Lean file](im-results/frobenius_defect_agent87.lean). A standard-library
 Python regression checks 5,528 allowed degree-one rows for odd primes
 7<=p<250 modulo p^4, and includes a regression counterexample to the earlier
 incorrect intermediate assertion B^q-B=F. This does not resolve Conjecture 6.8.
