@@ -1,6 +1,6 @@
 # Complete middle-d unbounded odd root counts and entire limit: d=11,...,63
 
-**Theorem (author-level, conditional on A15 midpoint-quadrature saddle author proof).** For the 53 fixed dimensions 11<=d<=63, the odd shifted polynomial has exactly two nonreal roots when d<=23, exactly four when d>=24, and all roots simple, for every odd t with t+1>=N_0(d) in the following table. In particular the entire-limit count is **N_d=2 for 11<=d<=23, N_d=4 for 24<=d<=63**, with multiplicity. Combined with earlier d=3,...,10 results, this locates the first transition at d=24 in the entire family. The finite complements are not assumed solved.
+**Theorem (author-level, conditional on A15 midpoint-quadrature saddle author proof).** For the 53 fixed dimensions 11<=d<=63, the odd shifted polynomial has exactly two nonreal roots when d<=23, exactly four when d>=24, and all roots simple, for every odd t with t+1>=N_0(d) in the following table. In particular the entire-limit count is **N_d=2 for 11<=d<=23, N_d=4 for 24<=d<=63**, with multiplicity. Combined with earlier d=3,...,10 results, this locates the first transition at d=24 in the entire family. The finite complements are now fully classified: [complete odd middle-d table](odd-midpoint-finite-agent140.md), all 2367 cases exact local PASS.
 
 | d | N0=t+1 |
 |---|---:|
@@ -23,7 +23,7 @@
 |62|228|
 |63|345|
 
-The exact rational scalar checker [odd_midpoint_edge140.py](../sims/odd_midpoint_edge140.py), blob 4b06b077fa2476c4c31ee22a1d23702fe38df679, passes all 53 rows locally, using only integer and rational arithmetic. The monotone bounds certify the entire continuous parameter tail, not sampled integer t. Push-triggered hosted replay [run 49540729345](https://github.com/FlareZ123/sniper/actions/runs/49540729345), head d312d80cd1531e969126e4c54ffb349efe379144, queued at first check. This leaves 2367 finite odd parameter pairs d=11,...,63 below the stated cutoffs. Independent review and external priority HOLD; no original-problem count change.
+The exact rational scalar checker [odd_midpoint_edge140.py](../sims/odd_midpoint_edge140.py), blob 4b06b077fa2476c4c31ee22a1d23702fe38df679, passes all 53 rows locally, using only integer and rational arithmetic. The monotone bounds certify the entire continuous parameter tail, not sampled integer t. Push-triggered hosted replay [run 49540729345](https://github.com/FlareZ123/sniper/actions/runs/49540729345), head d312d80cd1531e969126e4c54ffb349efe379144, queued at first check. All 2367 finite odd parameter pairs below these cutoffs have since been certified; see the linked complete finite theorem. Independent review and external priority HOLD; no original-problem count change.
 
 ## 1. Parity-free midpoint bulk with the rising constant
 
@@ -96,4 +96,4 @@ The code checks that this plus (1/4)M_3^hi(3/4) is strictly <1. The actual minim
 
 For d fixed the local uniform rescaling limit of h_+ is H_d/d!, H_d=d!+sum_{n>=1} z^n/(n!)^d. The finite exact upper count implies the same upper count on nonreal zeros in the limit by local Rouche. For 11<=d<=23, the order<1 Hadamard/Newton obstruction of A140 d6,7 gives >=2. For d>=24, the Section 4 circle, derivative and shallow-minimum bounds apply also to the limit: rescale rho by N^d, p_n/N^(dn)->1/(d!(n!)^d), and all rational ratio/amplitude bounds include this limiting coefficient sequence. It is strictly log concave for n>=1, so the exact same geometric tail estimates and Rouche/minimum proof give four nonreal zeros in the limiting disk. Therefore N_d=4, not merely <=4. No inference of lower bound from convergence alone is made.
 
-All finite cutoffs were checked on the actual local Python source; monotonicity of the ingredients makes each passing row a proof for every larger N. No hosted completion is claimed. Independent review/priority HOLD; the 2367 finite complements remain separate research.
+All finite cutoffs were checked on the actual local Python source; monotonicity of the ingredients makes each passing row a proof for every larger N. No hosted completion is claimed. Independent review/priority HOLD; the 2367 finite complements are now all solved by the linked exact finite theorem.
