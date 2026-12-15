@@ -1,0 +1,24 @@
+name: agent119 exact edge-to-edge equilateral obstruction
+on:
+  push:
+    branches: [ci/agent119]
+    paths:
+      - 'problems/triangle-equal-perimeter-quadrilaterals/sims/edgefair4cert119.cpp'
+      - '.github/workflows/agent119-edgefair4.yml'
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay exact dyadic interval exclusion
+        working-directory: problems/triangle-equal-perimeter-quadrilaterals/sims/
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object edgefair4cert119.cpp)" = 2ff3a973071741a4c756bd39140b01d36c104066
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror -ftrapv edgefair4cert119.cpp -o /tmp/edgefair4
+          /tmp/edgefair4 | tee /tmp/edgefair4.log
+          grep -Fx 'PASS: exact dyadic interval exclusion, nodes=5161, splits=2580, maxdepth=22' /tmp/edgefair4.log
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all edgefair4cert119.cpp -o /tmp/edgefair4-ubsan
+          /tmp/edgefair4-ubsan
