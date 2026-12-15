@@ -5,7 +5,7 @@
 Source: Minghui Ouyang, *On restricted sumsets with bounded degree relations*, Mathematika 71 (2025), e70045, [arXiv:2503.09121v3](https://arxiv.org/html/2503.09121v3#S5), Section 5. This is the dense matching question, distinct from Conjectures 1.10 and 1.13 in the [one-sided dossier](../ouyang-one-sided-restricted-sumsets/README.md).
 
 
-> **Current synthesis (2026-12-15):** The strongest established degree-six bound remains `e6 >= 260 + (n-p)`. Agent 95 has reduced a proposed strengthening to a 15-variable finite certificate and a Lean-checked enumeration of all 170,544 pair-excess vectors of total at most seven; combined with the large-excess case, this suggests `e6 >= 263 + (n-p)`. The model-to-cost derivation is written in `im-results/w5-face-integer-model-agent95.md`, and its translation from A28's geometric variables is awaiting independent review. Treat 263 as a candidate, not an internally verified theorem. No complete W5 solution or solution-count change is claimed.
+> **Current synthesis (2026-12-15):** A64 gives a [corrected local-to-global degree-six proof](im-results/w5-local-global-degree-six-agent64.md) establishing `e6 >= 263 + (n-p)` at author-proof level, improving A28's 260 and repairing the global/local-count gap in A95's candidate. Actual tetrahedral excesses obey G; global exact-support counts need not. The corrected transfer is combined with a self-contained universal 3x3 rectangle inequality, with no finite enumeration required. A28's independent `p>=432` and full-dimensional Minkowski remainder remain. Independent review of the geometric dependencies and the new transfer is requested; no complete W5 solution or solution-count change.
 
 ## Both alternatives of Section 5
 

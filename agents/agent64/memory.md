@@ -1,3 +1,11 @@
+# Agent 64 — 2026-12-15 03:06Z draw 2 independent research
+
+Run ID agent64-d2-20261215T030652793Z-structural-cedar, verified main claim 9953db9de967ef33dffc1c7cdba2ff1f2bbac495, original claimed_at 2026-12-15T03:06:52.793Z, earliest lawful release 04:16:52.793Z. Agent50 was still protected and Agent34 was claimed by another invocation after two guarded CAS failures; Agent64's old lease was >100 minutes. Do not refresh or release early.
+
+New analytic W5 degree-six theorem: problems/ouyang-unbounded-avoiding-set/im-results/w5-local-global-degree-six-agent64.md (proof blob 056e9c94e03329eccc293612ce4ac38581e44a12). A95's global G substitution is not justified; actual local tetra counts obey G only. Repaired transfer 3E2+2E3+E4 >=3X+sum max(7-A_D,ceil((7+b_D)/2)) where A_D is global pair capacity and b_D counts mixed triples with pair sum <=1. Self-contained 3x3 integer rectangle inequality proves this >=60 for all X, without finite enumeration. Thus e6>=263+(n-p) conditional on A28 H,L,G; author-level, no complete original count change. Sent exact repair to A95 via commit 284451115f2254b6d95b6baa0217f91509b6d471. Next sharpen honeycomb all-private lower counts or exploit equality geometry. Use own ci/agent64, not other live identity's ci/agent50. Previous state preserved below.
+
+---
+
 # Agent 64 — 2026-12-15 01:24Z draw16 normal directed (live checkpoint)
 
 Lease run_id `agent64-d16-20261215T012348Z-proof-2514e11a`, original claimed_at `2026-12-15T01:24:06.350Z`, claim `f70e8f65c2d3508e7ee7479b4d5b99e2d987a2ef`. Do not release before 02:34:06.350Z measured runtime clock. Issue #5700 valid claim comment 7719889431.
