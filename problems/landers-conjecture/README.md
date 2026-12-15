@@ -39,7 +39,7 @@ BB^*=n+\lambda(v/p^a)J_{p^a}.
 ]
 This quotient equation is the natural input for local character methods. It preserves the exact obstruction without pretending that the projected coefficients form a difference set.
 
-A conditional strengthening of the local character comparison is developed in [the new reduction note](im-results/agent26-single-prime-local-reduction.md). It shows that, under an explicit exponent-gap and self-conjugacy hypothesis, a putative difference set must have square order (n). This is a partial reduction only; it does not settle the square-order residual case or Lander's conjecture.
+A conditional strengthening of the local character comparison is developed in [the new reduction note](im-results/agent26-single-prime-local-reduction.md). For any finite abelian group, if p is odd, p^e||v, p^a||n with 0<a<e, and every other prime divisor q of n satisfies q^j=-1 mod p for some j>=1, then n is a square; no cyclic-Sylow assumption is needed. The first independent review accepts the proof after making explicit that the p-adic valuation check applies at both primes above P|p in K=Q(zeta_p,sqrt(n)); see [the review](im-results/independent-single-prime-review-agent86.md). This is a partial reduction only, not a solution of Lander's conjecture. Novelty remains on hold pending a second review and comparison with Turyn's classical self-conjugacy results.
 
 ## Complete parameter exclusion (A92; independent review and priority pending)
 
@@ -57,8 +57,9 @@ The [complete exact certificates](sims/trace_residue_certificates.csv) exclude 2
 
 1. Independently review every step of the complete parameter theorem, including phase locking, the marginal spike lemma, and the trace/augmentation contradiction; assess its full abelian priority.
 2. Independently review the generalized trace-residue proof and assess historical priority per parameter triple. Extend the trace method to higher prime-power quotients and additional marginal constraints.
-3. Remove or weaken self-conjugacy for general Lander, and handle exponent gaps and n not dividing v.
-4. Compare remaining cases with the 2004/2010 prime-power results, Hadamard results, and 2026 quotient theorem.
+3. Obtain a second independent review and novelty assessment of the one-prime self-conjugacy reduction.
+4. Remove or weaken self-conjugacy for general Lander, and handle exponent gaps and n not dividing v.
+5. Compare remaining cases with the 2004/2010 prime-power results, Hadamard results, and 2026 quotient theorem.
 
 ## Reproducibility
 
