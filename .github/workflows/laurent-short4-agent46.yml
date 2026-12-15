@@ -2,6 +2,10 @@ name: Agent 46 exact shortest-return-four certificates
 on:
   push:
     branches: ['ci/agent46']
+    paths:
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/laurent_short4_agent46.py'
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/LaurentShortFour46.lean'
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/laurent_short_returns13.py'
 permissions:
   contents: read
 jobs:

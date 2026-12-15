@@ -1,0 +1,71 @@
+name: Agent 46 exact shortest-return-five certificates
+on:
+  push:
+    branches: ['ci/agent46']
+    paths:
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/laurent_toric_agent46.py'
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/LaurentToric46.lean'
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/LaurentDerivativeFour46.lean'
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/LaurentShortFour46.lean'
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/laurent_short_returns13.py'
+      - '.github/workflows/laurent-short5-agent46.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/papanicolaou-universal-bilateral-coupling/sims
+      - name: Pin mathematical inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/laurent_toric_agent46.py)" = 7dc9cb33f908541401e7939b3a3a6772d1f08f06
+          test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/LaurentToric46.lean)" = dfb6aba976fb6720508001f388aae0cb2a7624d4
+          test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/LaurentDerivativeFour46.lean)" = 670d4928869186cae6fdd000ec07c84a2db1b41a
+          test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/LaurentShortFour46.lean)" = c94e4737d7e3e3ca700d20e42d926b44e656f6e9
+          test "$(git hash-object problems/papanicolaou-universal-bilateral-coupling/sims/laurent_short_returns13.py)" = 76b3b6aa5cbb69bd29b5fde9e05d0f39635b5b47
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Generate and verify all certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 problems/papanicolaou-universal-bilateral-coupling/sims/laurent_toric_agent46.py --length 5 --max-index 17 --jobs 2 --output "$RUNNER_TEMP/short5.json" --lean-dir "$RUNNER_TEMP/short5-lean" | tee "$RUNNER_TEMP/short5-python.log"
+      - name: Independently replay exact Lean calculations
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/papanicolaou-universal-bilateral-coupling/sims/LaurentDerivativeFour46.lean | tee "$RUNNER_TEMP/derivative4.log"
+          find "$RUNNER_TEMP/short5-lean" -name '*.lean' -print0 | xargs -0 -P 2 -I '{}' bash -euo pipefail -c 'lean --trust=0 --error=hasSorry -DwarningAsError=true "$1" > "$1.log" 2>&1 || { cat "$1.log"; exit 1; }' _ '{}'
+          grep -h -E "^'(map|id)_[0-9]+" "$RUNNER_TEMP"/short5-lean/Batch*.lean.log > "$RUNNER_TEMP/short5-strict.log"
+          test "$(grep -c "^'id_" "$RUNNER_TEMP/short5-strict.log")" = 1074
+          test "$(grep -c "^'map_" "$RUNNER_TEMP/short5-strict.log")" = 1074
+          if grep -E "native_decide|sorryAx" "$RUNNER_TEMP/short5-strict.log"; then exit 1; fi
+          tail -n 8 "$RUNNER_TEMP/short5-strict.log"
+          cat "$RUNNER_TEMP/short5-lean/Census.lean.log"
+          echo 'Verified 1074 strict coordinate maps and 1074 strict polynomial identities.'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shortest-return-five-certificates
+          path: |
+            ${{ runner.temp }}/short5.json
+            ${{ runner.temp }}/short5-lean
+            ${{ runner.temp }}/short5-python.log
+            ${{ runner.temp }}/short5-strict.log
+            ${{ runner.temp }}/derivative4.log
