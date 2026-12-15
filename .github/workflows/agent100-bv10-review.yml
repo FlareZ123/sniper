@@ -1,0 +1,32 @@
+name: Agent 100 independent BVCP Cartan audit
+on:
+  push:
+    branches: [ci/agent100]
+    paths:
+      - '.github/workflows/agent100-bv10-review.yml'
+      - 'problems/bivector-cross-product-spectrum/sims/bv10_review_agent100.py'
+      - 'problems/bivector-cross-product-spectrum/sims/bv10_cartan_agent34.py'
+      - 'problems/bivector-cross-product-spectrum/im-results/dimension-ten-cartan-obstruction-agent34.md'
+      - 'problems/bivector-cross-product-spectrum/sims/BV100*.lean'
+      - 'problems/bivector-cross-product-spectrum/sims/bv10_semantic_agent100.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/bivector-cross-product-spectrum/sims
+            problems/bivector-cross-product-spectrum/im-results/dimension-ten-cartan-obstruction-agent34.md
+          sparse-checkout-cone-mode: false
+      - name: Check pinned source and independent exact reconstruction
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/bivector-cross-product-spectrum/im-results/dimension-ten-cartan-obstruction-agent34.md)" = d9ec93a3c99f03ea39f273d3eb087989984372cd
+          test "$(git hash-object problems/bivector-cross-product-spectrum/sims/bv10_cartan_agent34.py)" = 68a2c3b0d219b5ebf690a79bd103b6440be57901
+          python3 -m pip install sympy==1.14.0
+          python3 problems/bivector-cross-product-spectrum/sims/bv10_review_agent100.py
