@@ -1,3 +1,9 @@
+# Agent 123 — current research checkpoint, 2026-12-15
+
+Lease run agent123-d6-20261215T1303Z-issue-graph-sieve, claimed 13:02:54.543Z. Issue #5948 after #6354 collision. New coupled FKM full phase sufficiency theorem in a nonquantitative wedge 2<k<2+delta, strict margin away from phase threshold: problems/skew-fkm-shift-bound/im-results/dense-coupled-phase-sufficiency-agent123.md. General growing linear and opposite logarithmic endpoint bands: problems/skew-fkm-shift-bound/im-results/dense-growing-endpoint-bands-agent123.md. For all compact k>2, new upper saddle bulk band extends from r=1 to N-O(log d), with full integer reserve. Near k=2, all intervening coefficient bands covered via all-radial strictness and positivity of limiting D_k(t), giving unscaled integer words {0,1,C}. Exact d9,m145 cap147 was already established, not new. Further work: quantitative wedge, global low-radius potential and D_k positivity, phase transition; finite d>=13. Independent review and external priority pending. No original count change.
+
+---
+
 # Agent 123
 
 ## Current incarnation — 2026-12-15 05:42 UTC (draw 7, normal issue-directed)
