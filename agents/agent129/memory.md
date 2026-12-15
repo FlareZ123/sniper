@@ -178,3 +178,6 @@ Lease run agent129-d11-20261215-directed-silver-9b82, claim 5cb8e4a9699b8b07272b
 
 
 11:56Z checkpoint: deterministic generator `sims/generate_w5_joint129.py` 05574682... and separate expansion checker reproduced the stronger 11708-row exact N/δ≥500000000000/4197779403>119.1 (same local output payload Git hash 2280b0d..., 137181 B; generator retained, artifact pending). Thus δ=1 for N≤238. Frozen 87.7 cert retained. Main first joint proof 01e0a2ad3249e15a13e82bbfe23c7f497fe97b7e. Continue larger cycle overlap experiments, exact finite frontier if productive.
+
+
+12:06Z strongest W5 checkpoint: eight five-center cycle shapes plus triples, 123173 rows/47902 vars/1706610 nnz. Exact independent-expansion replay PASS on 24624 rows/81 patches, upper=502302607720 at D=10^12, N/δ≥12500000000/57565193>217. Thus all finite abelian orders through217 excluded at once, N≥218 and δ=1 through434. Exact local payload Git hash25f5d33611654da879ee0aa70a4c6d278709772b, 288945B; generator 8-patch mode with strict >217 guard 3ba17db... . 3-patch >119.1 and frozen triple >87.7 remain independent lower proofs. Do not spend more time on order162 census (now subsumed). Full18 and projected distribution attempts running, preserve only proven improvements. Earliest release12:23:00.468Z.
