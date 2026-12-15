@@ -9,6 +9,9 @@ on:
       - 'problems/davenport-c6-rank4/sims/Compression42.lean'
       - 'problems/davenport-c6-rank4/sims/Coefficient117.lean'
       - 'problems/davenport-c6-rank4/sims/LiteralCoefficientBridge117.lean'
+      - 'problems/davenport-c6-rank4/sims/CenteredCoefficient117.lean'
+      - 'problems/davenport-c6-rank4/sims/CharacterBridge117.lean'
+      - 'problems/davenport-c6-rank4/sims/AtomCubicClasses117.lean'
 permissions:
   contents: read
 jobs:
@@ -26,6 +29,9 @@ jobs:
             problems/davenport-c6-rank4/sims/Compression42.lean
             problems/davenport-c6-rank4/sims/Coefficient117.lean
             problems/davenport-c6-rank4/sims/LiteralCoefficientBridge117.lean
+            problems/davenport-c6-rank4/sims/CenteredCoefficient117.lean
+            problems/davenport-c6-rank4/sims/CharacterBridge117.lean
+            problems/davenport-c6-rank4/sims/AtomCubicClasses117.lean
       - uses: ./.github/actions/setup-pinned-lean
       - name: Check pinned sources and replay declarations
         working-directory: problems/davenport-c6-rank4/sims
@@ -38,7 +44,10 @@ jobs:
           test "$(git hash-object Compression42.lean)" = cc16d17a654496d3b80a62d9270c1b8b59bb44a4
           test "$(git hash-object Coefficient117.lean)" = ceab9b36b3556ea2b710208a7cb8c60bde0fc209
           test "$(git hash-object LiteralCoefficientBridge117.lean)" = 20d917a7dc9ae23af2f4a69487bad1bd93d8150f
-          for m in OriginalDavenport42 Compression42 Coefficient117 LiteralCoefficientBridge117; do
+          test "$(git hash-object CenteredCoefficient117.lean)" = ec465e11b0156a804cb1e499b2b8e27ab10e2dfa
+          test "$(git hash-object CharacterBridge117.lean)" = 926240cd7f90198c48a31fdcfd47d20521d72b51
+          test "$(git hash-object AtomCubicClasses117.lean)" = 6f486f3322e763c0f4c6455845803160e6bf3e7b
+          for m in OriginalDavenport42 Compression42 Coefficient117 LiteralCoefficientBridge117 CenteredCoefficient117 CharacterBridge117 AtomCubicClasses117; do
             lean --trust=0 -o "$m.olean" "$m.lean" | tee "$m.log"
             leanchecker --verbose "$m"
           done
@@ -48,6 +57,9 @@ jobs:
           expected = {
               'Coefficient117': 12,
               'LiteralCoefficientBridge117': 4,
+              'CenteredCoefficient117': 14,
+              'CharacterBridge117': 8,
+              'AtomCubicClasses117': 4,
           }
           for module, n in expected.items():
               s = Path(module + '.log').read_text()
@@ -55,5 +67,5 @@ jobs:
               assert len(rows) == n, (module, rows)
               for row in rows:
                   assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext', 'Classical.choice', 'Quot.sound'}, row
-          print('PASS: all 16 printed axiom reports use only the standard axioms')
+          print('PASS: all 42 printed axiom reports use only the standard axioms')
           PY
