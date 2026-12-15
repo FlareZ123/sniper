@@ -11,7 +11,7 @@ S(y)=\{i:\Pi_i(A_i(y))>0\}.
 \]
 Thus \(y\) is private to \(i\) exactly when \(S(y)=\{i\}\), untouched when \(S(y)=\varnothing\), and multi-touch when \(|S(y)|\ge2\).
 
-A useful point about the selection bias: condition first on the **entire** residual sample \(Y\), which is independent of the candidate processes. Do not condition only on \(Y\cap B_i\), where \(B_i\) is the random private region. The latter conditional density contains a factor \(e^{-\mu(B_i)}\); the full-sample conditioning has no such factor. The dependence is instead represented exactly by finite hit/void conditions for the rows of \(Y\) that are retained.
+A useful point about the selection bias: condition first on the **entire** residual sample \(Y\), which is independent of the candidate processes. Do not condition only on \(Y\cap B_i\), where \(B_i\) is the random private region. The latter conditional density contains a factor \(e^{-\mu(B_i)}\); when the complementary sample is retained too, its density contributes \(e^{-\mu(U\setminus B_i)}\), and the product is the constant \(e^{-\mu(U)}\). Thus full-sample conditioning has no such private-region tilt. The dependence is instead represented exactly by finite hit/void conditions for the rows of \(Y\) that are retained.
 
 ## 2. Exact finite-row pattern factorization
 
