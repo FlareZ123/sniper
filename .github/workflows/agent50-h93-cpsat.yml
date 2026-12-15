@@ -1,0 +1,32 @@
+name: Agent50 H93 CP-SAT search
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/irdcs-three-hit/sims/solve_h93_cpsat.py'
+      - 'problems/irdcs-three-hit/sims/H93StartLayers.lean'
+      - 'problems/irdcs-three-hit/sims/verify_h93_start_layers.py'
+      - '.github/workflows/agent50-h93-cpsat.yml'
+
+jobs:
+  solve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install OR-Tools
+        run: python -m pip install --upgrade pip ortools==9.12.4544
+      - name: Run the H93 exact-cover model
+        run: python3 problems/irdcs-three-hit/sims/solve_h93_cpsat.py --time-limit 900 --workers 8 --seed 20261215
+      - name: Preserve a candidate partition if found
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: h93-cpsat-solution
+          path: h93_solution.json
+          if-no-files-found: ignore
