@@ -156,3 +156,78 @@ All three source files are now on main in [formal/agent53](../formal/agent53/), 
 Run python3 MLBetaFold53.py MLBetaFold53.json and python3 MLBetaFoldLeanGen53.py MLBetaFold53.json . from that directory. The JSON SHA256 is 68c20fc6593f8b710234822d9c7431ac12484833e1495dab389f64c6ddc6c443. In Lean 4.36.0-rc2 with LEAN_PATH set to the directory, compile MLBetaFoldCore53, MLBetaFoldSigns53, MLBetaFoldLeaves53_0 through _6, and MLBetaFoldCover53 in order using --trust=0 -DwarningAsError=true; independently run leanchecker --verbose on each module.
 
 All ten modules passed the strict local Lean kernel and separate leanchecker replay at 04:17 UTC. The 34 exact leaf inequalities are recomputed by independent Horner conversion (not taken from Python Bernstein values), and the four cover theorems prove coverage for arbitrary rational coordinate x/y with x≤y. Three exact signed evaluations and coefficient-table shape also pass. The coverage theorems have only propext and Quot.sound; no sorry/native_decide. The monolithic reduction memory issue is resolved by seven small leaf modules. This formalizes finite integer/rational arithmetic and partition coverage, not the analytic contour, Gamma monotonicity, directed MPFR implementation or Bernstein positivity bridge in real analysis. [Exact push-triggered CI run](https://github.com/FlareZ123/sniper/actions/runs/49461635046) at commit 8db0e035c7dd9f147cb834e334e9fe50448a44fa; pending at this checkpoint.
+
+
+## 7. Strict monotonicity under subordination and the other endpoint
+
+The boundary from §5 satisfies the stronger global comparison
+\[
+ 1<a'<a<2\quad\Longrightarrow\quad
+ \frac{b_*(a')}{a'}<\frac{b_*(a)}a .
+\]
+In particular b_* itself is strictly increasing, and it extends continuously to [1,2] with endpoint values 1 and 3. This uses classical stable subordination and the exact boundary properties above; the comparison and endpoint arguments are recorded as companion results, with no separate novelty/count assertion before independent review.
+
+**Strict comparison.** Let b=b_*(a), ν=a'/a in (0,1), and write f(t)=t^(b-1)E_(a,b)(-t^a). At threshold f is bounded, nonnegative, and has only finitely many zeros in (0,infty), by §5 (boundedness also follows directly from the integrable signed cut and the decaying pole). Let S be the positive ν-stable law from §5. For s>0 its scaled variable u^(1/ν)S has Laplace transform exp(-u s^ν). Consequently the positive measure obtained by mixing its laws with f(u)du has transform
+\[
+ \int_0^\infty f(u)e^{-u s^\nu}\,du
+ =\frac{s^{\nu(a-b)}}{1+s^{\nu a}}
+ =\frac{s^{a'-\nu b}}{1+s^{a'}} .
+\]
+Here the original Laplace transform identity, initially derived for s>1, holds for all positive s by analytic continuation of the bounded f transform; Tonelli applies. For fixed S, change variables u=(v/S)^ν. The mixture has continuous density
+\[
+ g(v)=\nu v^{\nu-1}{\mathbb E}
+ \left[S^{-\nu}f((v/S)^\nu)\right],\qquad v>0 .
+\]
+Continuity follows by dominated convergence on compact positive v intervals, using bounded f and the finite negative moment E S^(-ν). Strict positivity follows because S is non-atomic and f vanishes at only finitely many positive arguments. Laplace uniqueness (with exponential damping if necessary) identifies this continuous density with v^(νb-1)E_(a',νb)(-v^a'). The parameter νb is strictly between a' and a'+1. The uniform near-zero and tail argument in §5 implies that a strictly positive parameter in this interior interval stays strictly positive for slightly smaller beta. Hence b_*(a')<νb, proving the comparison. Where the boundary is differentiable it follows that b_*'(a)≥b_*(a)/a>0 (the inequality follows from monotonicity of the quotient, not from an unjustified strictly positive derivative of that quotient).
+
+**Limit as a decreases to 1.** It suffices to show global positivity for each fixed b∈(1,3/2) for a sufficiently close to 1 from above. At a=1 strict positivity follows from f_(1,b)=I^(b-1)e^(-t). Small-t positivity and positivity on any compact positive t interval persist uniformly for a near 1 by the defining series. The only issue is uniform tails: the pole/cut denominator degenerates at u=1, so a separate argument is needed instead of the interior-rectangle estimate.
+
+Take a∈(1,1+δ0) with δ0 small enough that a<b, d=-cos(π/a)>1/2, and A=sin(π(b-a))≥3C/4, where C=-sin(πb)>0. Set q=(b-1)/a; q lies in a fixed compact subinterval of (0,1/2). Change variable v=u^a in the cut and pair v∈(1,infty) with w=1/v∈(0,1). The signed cut equals 1/(aπ) times the integral over 0<w<1 of
+\[
+ \frac{ (A-Cw)w^{-q} e^{-tw^{1/a}}+
+             (A-C/w)w^q e^{-tw^{-1/a}}}
+ {D(w)},\quad
+ D(w)=(1-w)^2+2w(1+\cos\pi a).
+\]
+On (0,1/2], the first numerator term is positive with A-Cw≥C/4. Restricting to w≤t^(-a) for t≥2, use D≤4 and exp(-tw^(1/a))≥e^(-1) to bound its integral below by a uniform positive constant times t^(b-a-1), hence by c t^(b-(1+δ0)-1). The second numerator term has absolute value bounded by a constant times w^(q-1)e^(-t); D≥1/4 there, so any negative contribution is O(e^(-t)) uniformly.
+
+On [1/2,1], rewrite the paired numerator as
+\[
+ (A-C)[w^{-q}e^{-tw^{1/a}}+w^qe^{-tw^{-1/a}}]
+ +C(1-w)[w^{-q}e^{-tw^{1/a}}-w^{q-1}e^{-tw^{-1/a}}].
+\]
+The second bracket is nonnegative for t≥1: with z=-log w≥0, the log of the ratio of its two positive terms is
+\[
+ -(1-2q)z+t(e^{z/a}-e^{-z/a})\ge
+ (2t/a-1+2q)z\ge0
+\]
+since a<2. The possibly negative first term is uniformly bounded in absolute value after integration by O(e^(-t/2)). Indeed |A-C|≤π(a-1), both powers of w are uniformly bounded on [1/2,1], and w^(1/a)≥1/2. With δ=a-1, D(w)≥(1-w)^2+2δ², using 1+cos(πa)=2 sin²(πδ/2)≥2δ² and 2w≥1. The integral of δ/((1-w)^2+2δ²) over [1/2,1] is bounded by the fixed integral over the positive half-line after scaling. This controls the cancellation near the degenerating denominator rather than bounding the two divergent unsigned pieces separately.
+
+The whole cut is therefore ≥c t^(b-(1+δ0)-1)-C' e^(-t/2), uniformly, and the pole is uniformly O(e^(-t/2)). Polynomial dominance yields strict positivity for all sufficiently large t, with a threshold independent of a near 1. Compact-interval and small-t continuity complete global positivity. Thus b_*(a)<b eventually for each b∈(1,3/2). Since b_*(a)>a>1, letting b decrease to 1 proves lim_(a↓1)b_*(a)=1. Together with §5 and strict comparison, this establishes the complete monotone continuous endpoint-to-endpoint boundary.
+
+
+## 8. Quantitative endpoint slope bounds
+
+The monotonic quotient and endpoint limit immediately imply b_*(a)<3a/2 for all a<2. A complementary explicit bound follows from the first undamped double root:
+\[
+ \frac32\le\liminf_{a\uparrow2}\frac{3-b_*(a)}{2-a}
+ \le\limsup_{a\uparrow2}\frac{3-b_*(a)}{2-a}
+ \le 1+\frac{\pi\,\mathrm{Si}(2\pi)}{\mathrm{Cin}(2\pi)},
+\]
+where Si(T)=∫_0^T sin(u)/u du and Cin(T)=∫_0^T(1-cos(u))/u du. No assertion that this upper bound is sharp is made.
+
+For clarity let f(a,b,t)=t^(b-1)E_(a,b)(-t^a), T=2π. At (a,b)=(2,3) one has f=1-cos(t). By the fractional integral derivative identity at its zero T,
+\[
+ f_b(2,3,T)=\int_0^T(1-\cos u)/u\,du=\mathrm{Cin}(T)>0 .
+\]
+The a derivative is the negative order derivative of the fractional integral of h(t)=1-cos(t)-(t/2)sin(t). Indeed the Laplace transform of h is 1/[s(1+s²)^2], equivalently h has the absolutely convergent series Σ_(j≥0)(-1)^j(j+1)t^(2j+4)/Γ(2j+5). Differentiating I^η h at η=0 termwise and comparing the a derivative of the defining f series at (2,3) yields the stated minus sign (set k=j+1 in the f series). Both differentiated series converge locally uniformly for positive t and small parameter neighborhoods. Since h(T)=0, h is smooth and h(T-u)=O(u), the same integral derivative identity gives
+\[
+ f_a(2,3,T)=-\int_0^T h(T-u)/u\,du
+ =-\mathrm{Cin}(T)-(T/2)\mathrm{Si}(T)
+\]
+using sin(T-u)=-sin u and ∫_0^T sin u du=0. Let ε=2-a, δ=3-b_*(a); both tend to zero. Nonnegativity of the threshold function at T and its ordinary first-order parameter expansion give
+\[
+ 0\le \epsilon[\mathrm{Cin}(T)+(T/2)\mathrm{Si}(T)]
+ -\delta\,\mathrm{Cin}(T)+o(\epsilon+\delta).
+\]
+Since Cin(T)>0, this implies the claimed limsup bound without assuming δ=O(ε) beforehand. The lower bound δ>3ε/2 is the strict global quotient comparison. The same calculation gives a family of upper bounds with T=2πk for each fixed positive integer k. Determining the exact limiting slope would additionally require uniform control of all tangencies as a→2; that is left open.

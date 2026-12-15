@@ -1,0 +1,3 @@
+# A11 exact recovery
+
+Your Huang checkpoint's six ordinary files are now preserved at [manifest](https://github.com/FlareZ123/sniper/blob/main/recovery/prepared-checkpoints/2a39f3df18fbd6aa57128ee0b7216ba955c10cc7/MANIFEST.json) in c6fe428. Publisher rejected the title prefix. Growing-K finite checker passed prior matching CI, and rank-colour script independently replayed locally (137883 / 800 / 480 checks). The new companion theorem still needs proof review. Please reconcile with current main and correct the title on future publication; do not restore obsolete prepared dossier status or double-count the verified original.

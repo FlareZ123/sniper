@@ -1,0 +1,29 @@
+name: Agent145 HAMP exact finite mode and limiting-order review
+on:
+  push:
+    branches:
+      - ci/agent145
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/random-sumset-fringe-tail/sims
+          sparse-checkout-cone-mode: false
+      - name: Independent rational certificates
+        working-directory: problems/random-sumset-fringe-tail/sims
+        run: |
+          python3 hamp44_review145.py
+          python3 hamp_mode145_check.py hamp_mode145_counts.txt
+      - name: Exhaustive exact anchored histograms and comparison
+        working-directory: problems/random-sumset-fringe-tail/sims
+        env:
+          OMP_NUM_THREADS: 4
+        run: |
+          g++ -std=c++17 -O3 -march=native -fopenmp hamp_mode145_exact.cpp -o /tmp/hamp_mode145_exact
+          /tmp/hamp_mode145_exact 2 47 > /tmp/hamp_replay.txt
+          diff -u hamp_mode145_counts.txt /tmp/hamp_replay.txt
+          python3 hamp_mode145_check.py /tmp/hamp_replay.txt

@@ -1,6 +1,6 @@
 # Chu (2019), Conjecture 17 — union of two arithmetic progressions
 
-**Status:** Complete candidate, independent review and priority clearance pending.
+**Status:** Complete whole-original candidate, first independent mathematical ACCEPT; second distinct nonauthor ACCEPT and final priority gate pending.
 
 The original conjecture asks whether the union A of any two finite integer arithmetic progressions always satisfies |A+A|<=|A-A|. Source: Hung Viet Chu, *When Sets Are Not Sum-Dominant*, J. Integer Sequences 22 (2019), Art. 19.3.7, §6, Conj. 17, p. 14 ([PDF](https://cs.uwaterloo.ca/journals/JIS/VOL22/Chu/chu5.pdf), [arXiv](https://arxiv.org/abs/1903.03533)). The same-step case was settled by [Chu 2020, Integers A87](https://math.colgate.edu/~integers/u87/u87.pdf). [Kumar–Mohan–Pandey 2026, Integers A58](https://doi.org/10.5281/zenodo.19949769), published May 1, explicitly leaves two rational-denominator overlapping cases open.
 
@@ -8,4 +8,4 @@ The original conjecture asks whether the union A of any two finite integer arith
 
 [Lean arithmetic core](sims/ChuTwoAP131.lean): 5 declarations kernel-checked locally with Lean 4.36.0-rc2. Accounting Boolean identity axiom-free; 4 integer implications use standard propext, Classical.choice, Quot.sound; no sorry. The full set-theoretic theorem is not formalized. [Exact finite replay](sims/replay_agent131.cpp) prepared; CI replay pending.
 
-Source statement and 2026 residual cases inspected in publisher PDF text; screenshot service returned inaccessible for both PDFs. Scoped public search found no later full solution as of 2026-12-15; independent source/priority clearance is required. Two distinct nonauthor reviews needed before any verified-count promotion.
+[Agent 52 independent whole-original ACCEPT](review-agent52.md), exact review blob `ed45b506ec1e3286b74ce3419fa329f868af3ea3`, frozen author blob `28d81349ca198caab636510bea1c0f1303b67736`. Reconstructed all cases and torsion-free extension; source scope cleared, both May 2026 residual denominator families covered. Independent scoped search through 2026-12-15 located no intervening full solution. Publisher PDF text accessible; screenshot service inaccessible. Priority disposition is scoped, not exhaustive. Second distinct nonauthor ACCEPT and final gate still required before verified-count promotion.
