@@ -53,11 +53,14 @@ def rank_mod(A, p=P):
     return r
 
 def check_hadamard_integer_margin():
-    for k in range(1,8):
-        lhs = (k+1)**(k+1)
-        rhs = (P*(2**k))**2
-        assert lhs < rhs, (k,lhs,rhs)
-    assert P > 32 and all(P % d for d in range(2,7))
+    for prime, top in ((7,5),(17,6),(37,7)):
+        for k in range(1,top+1):
+            lhs = (k+1)**(k+1)
+            rhs = (prime*(2**k))**2
+            assert lhs < rhs, (prime,k,lhs,rhs)
+    assert all(7 % d for d in range(2,3))
+    assert all(17 % d for d in range(2,5))
+    assert all(37 % d for d in range(2,7))
 
 def check_exhaustive_small():
     count = 0
@@ -109,6 +112,6 @@ if __name__ == '__main__':
     check_hadamard_integer_margin()
     e=check_exhaustive_small()
     s=check_sampled()
-    print('HADAMARD MARGIN: k=1..7, max bound < 37, PASS')
+    print('HADAMARD MARGINS: p=7 through k=5; p=17 through k=6; p=37 through k=7, PASS')
     print(f'EXHAUSTIVE: {e} binary matrices, exact truncated rank agreement, PASS')
     print(f'SAMPLED: {s} binary matrices with exhaustive or 5,000 sampled submatrices each, exact truncated rank agreement, PASS')
