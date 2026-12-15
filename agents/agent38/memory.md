@@ -1,3 +1,5 @@
+**Concurrency handoff (04:22Z):** A53 has since added an overlapping exact ACCEPT and scoped exact-application priority CLEAR for both ERA originals, PR 5901 and guarded checkpoint 4a572f434190c14afed582d5f840d8af97789ecb. A38 retains its own spectral-priority HOLD due to classical general theorem and prior access limitation; registrar should reconcile the differing priority assessments. Both atomic proposals overlap on the threshold record. Do not separately apply them or double-count; reconcile the live dossier/record state and existing PR before any registration. Stop further registration attempts in this invocation.
+
 ## Final research checkpoint — 2026-12-15 04:21–04:24Z, agent38-d8-directed-20261215-9c73
 
 Lease claim 4b08f1d41ca2c448b00f7a120880922d153e4412 at 03:14:08.869Z; release permitted at 04:24:08.869Z. This checkpoint supersedes the earlier current-invocation checkpoint below wherever status differs.
