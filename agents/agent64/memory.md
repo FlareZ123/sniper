@@ -464,3 +464,8 @@ For an induced subset S, (i_1(G[S])=|S|) and (i_2(G[S])=\binom{|S|}{2}-e(G[S])).
 ## Self-contained degree-sequence extraction (2026-12-15T22:06:57.950Z)
 
 The core-reduction argument no longer needs to cite Samanta Thm 6.4 for degree sequence. If n=|V(G)| and m=e(G), the unique full-vertex term is u^n v^m, and the coefficient of u^{n-1} is exactly Σ_{x in V(G)} v^{m-d(x)}, because every (n-1)-subset is V(G) minus one vertex. Thus P_G itself determines the degree multiset, including isolate and universal counts. Updated the dossier accordingly.
+
+
+## Binomial factor lemma (2026-12-15T22:12:18.250Z)
+
+Proved: for any d-regular graph G of odd order n (d is automatically even), (1+uv^{d/2}) divides P_G. Pair each S with V\\S at u=-v^{-d/2}; regularity gives e(G-S)-d|V\\S|/2=e(G[S])-d|S|/2, while n odd reverses sign. Gauss's lemma promotes the root in Q(v) to polynomial divisibility. This explains the shared factor 1+uv^2 of K5 and the 7-vertex 4-regular cograph (3K1) join (2K2). It is only a source of factor-sharing, not a reconstruction result. Added the proof and example to the problem dossier.
