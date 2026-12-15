@@ -1,0 +1,15 @@
+name: Critic rank-one order-45 exact replay
+on:
+  push:
+    branches:
+      - ci/critic
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Replay exact order-45 certificates
+        run: python tests/critic_rank_one_boundary45.py
