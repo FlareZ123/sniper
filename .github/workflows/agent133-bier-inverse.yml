@@ -1,0 +1,38 @@
+name: Agent133 Bier higher-face inverse
+on:
+  push:
+    branches:
+      - ci/agent133
+    paths:
+      - 'problems/bier-nestohedra/sims/BierInverse133.lean.gz.b64'
+      - '.github/workflows/agent133-bier-inverse.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/bier-nestohedra/sims
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Semantic ghost insertion and inverse
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/bier-nestohedra/sims
+          test "$(git hash-object BierInverse133.lean.gz.b64)" = e4a2a4fa6100a3e22cb0fe47118eb69460cad9d0
+          base64 -d BierInverse133.lean.gz.b64 | gzip -d > "$RUNNER_TEMP/BierInverse133.lean"
+          cd "$RUNNER_TEMP"
+          echo "32fa6d3f0aa8d18b50901105d8237591e49fcb9665a6ada94bc57dc77e51c9cc  BierInverse133.lean" | sha256sum -c
+          lean --trust=0 -DwarningAsError=true BierInverse133.lean | tee lean.log
+          test "$(grep -c '^.BierInverse133\.' lean.log)" = 21
+          ! grep -E 'sorryAx|Lean.ofReduceBool' lean.log
+          echo BIER_INVERSE_133_OK
