@@ -1,0 +1,27 @@
+name: Agent136 transverse energy and p-adic limitations
+on:
+  push:
+    branches:
+      - ci/agent136
+    paths:
+      - problems/sophie-taeuber-arp-perfect-partitions/sims/ParallelEnergy136.lean
+      - problems/sophie-taeuber-arp-perfect-partitions/sims/check_parallel_energy136.py
+      - problems/sophie-taeuber-arp-perfect-partitions/sims/check_nonsingular_wedge136.py
+      - .github/workflows/agent136-parallel-energy.yml
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out tested revision
+        uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel-check local energy
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/sophie-taeuber-arp-perfect-partitions/sims/ParallelEnergy136.lean
+      - name: Exact energy regression
+        run: python3 problems/sophie-taeuber-arp-perfect-partitions/sims/check_parallel_energy136.py
+      - name: Explicit nonsingular cycle certificates
+        run: python3 problems/sophie-taeuber-arp-perfect-partitions/sims/check_nonsingular_wedge136.py
