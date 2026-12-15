@@ -43,3 +43,17 @@ theorem exactly_thirty_nine_obstructed : obstructedProfiles.length = 39 := by de
 theorem exactly_thirty_one_positive_top_coordinate : positiveProfiles.length = 31 := by decide
 theorem no_zero_top_coordinate : zeroProfiles.length = 0 := by decide
 theorem original_profile_top_coordinate : topCoefficient [1,1,0,1,1] = -1104 := by decide
+
+def cutDenominator (a : List Nat) (mask : Nat) : Nat :=
+  (cutGroups a mask).foldl (fun z g => z * fact (g.1 + g.2)) 1
+
+def allProfileSumsAreFour : Bool :=
+  allProfiles.all (fun a => decide (a.foldl (· + ·) 0 = 4))
+
+def allCutDivisionsExact : Bool :=
+  allProfiles.all (fun a => (List.range 16).all
+    (fun mask => decide (fact 9 % cutDenominator a mask = 0)))
+
+theorem all_profiles_sum_to_four : allProfileSumsAreFour = true := by decide
+theorem every_cut_factorial_denominator_divides_nine_factorial :
+  allCutDivisionsExact = true := by decide
