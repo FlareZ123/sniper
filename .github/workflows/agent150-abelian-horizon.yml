@@ -1,0 +1,53 @@
+name: Agent150 online abelian game exact horizons
+on:
+  push:
+    branches: [ci/agent150]
+    paths:
+      - 'problems/online-abelian-thue-game/sims/**'
+      - '.github/workflows/agent150-abelian-horizon.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/online-abelian-thue-game
+      - name: Install pinned Lean
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel checking
+        working-directory: problems/online-abelian-thue-game/sims
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true OnlineAbelian99.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o AbelianHorizon150.olean AbelianHorizon150.lean
+          for pair in '1 2' '2 3' '3 5' '4 7' '5 11'; do
+            set -- $pair
+            python3 generate_horizon150.py "$1" "$2"
+            LEAN_PATH=. lean --trust=0 --error=hasSorry -DwarningAsError=true "AbelianExactQ${1}150.lean"
+          done
+  minimax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/online-abelian-thue-game
+      - name: Independent exhaustive minimax
+        working-directory: problems/online-abelian-thue-game/sims
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 abelian_full150.cpp -o /tmp/abelian150
+          /tmp/abelian150 1 2 3 4 5 6 | tee /tmp/horizons.log
+          awk '$3 == 0 {print $1, $2}' /tmp/horizons.log > /tmp/actual
+          printf '1 2\n2 3\n3 5\n4 7\n5 11\n6 15\n' > /tmp/expected
+          diff -u /tmp/expected /tmp/actual
