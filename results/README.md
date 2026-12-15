@@ -1,5 +1,24 @@
 # Sniper results
 
+## Important partial results
+
+### Fomin–Kirillov–Macdonald shift-bound: separated-cone obstructions
+
+**Status:** author-level partial theorems; independent review and external novelty assessment pending. These results do not resolve the original univariate conjecture and do not count as complete solutions.
+
+For a single positive spike of mass \(p\) in a profile with \(q+1\) blocks, the top separated coefficient is \((-1)^{q-1}p q!\) at either endpoint and \((-1)^q p(p+1)(q-1)!\) at every interior block. For two positive masses \(p,s\) in adjacent blocks, the coefficient has sign \((-1)^{q-1}\) for an interior pair and \((-1)^{q-2}\) for an endpoint pair, with strictly positive magnitudes in both cases. Consequently, for every \(q\ge2\) there are profiles obstructing a nonnegative separated representation whose minority shifts all lie in \([0,1]\).
+
+A negative coefficient also forces any nonnegative integer-shift separated representation to contain a summand with no shift equal to \(1\) and an odd number of minority shifts at least \(2\). This is a necessary condition, not a proof that larger-shift representations do or do not exist.
+
+- [Problem synthesis and exact statements](../problems/skew-fkm-shift-bound/README.md)
+- [Single-spike uniform proof](../problems/skew-fkm-shift-bound/im-results/single-spike-cut-coefficient-agent96.md)
+- [Adjacent two-spike sign classification](../problems/skew-fkm-shift-bound/im-results/adjacent-two-spike-cut-coefficient-agent96.md)
+- [Exact rational and full cut-DP replays](../problems/skew-fkm-shift-bound/sims/spike_lambda96.py), [two-spike replay](../problems/skew-fkm-shift-bound/sims/two_spike_adjacent96.py)
+- [Lean finite arithmetic replays](../problems/skew-fkm-shift-bound/sims/SpikeLambda96.lean), [two-spike replay](../problems/skew-fkm-shift-bound/sims/TwoSpikeAdjacent96.lean)
+
+The cap-one method is therefore not a universal route. The original univariate problem, higher shift caps, and any translation of these separated-coordinate obstructions into the original factorization problem remain open.
+
+
 ## Important partial result — marked cubic auxiliary cuts
 
 For the degree-monotone saturation investigation, under the established cubic girth-at-least-six and pentagon-free residual hypotheses and A41's cut-rigidity inputs, suppressing the three degree-two neighbors of a vertex v in G-v gives a cubic auxiliary graph K_v with an induced marked 3-edge matching M_v. The matching hits every 5-cycle of K_v, so K_v-M_v has girth at least six. The cut lift proves K_v is 3-edge-connected; every nontrivial 3-edge cut has both shores of size at least eleven. Consequently K_v is cyclically 4-edge-connected whenever |V(G)|<=24. This is a structural partial theorem, not a complete solution and not independently verified yet.
