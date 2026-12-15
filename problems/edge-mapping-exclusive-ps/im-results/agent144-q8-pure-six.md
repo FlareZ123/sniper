@@ -56,4 +56,22 @@ Use A11's exact recipient identity p_y=T_y+D_y+C_y+L_y+H_y (agent11-paired-colou
 
 The pinned A122 ledger (three_ledger122_k6.py, blob 6f921edf4b19020192275d1fe4f8d7780d3efcc4) has 589 rows on 54 keys. Exactly twelve rows have B=2 (two mutual pairs), only canonical masks 23 and 31, with the central mutual site label 0. In all twelve that site has odd parity and 1<=p_0<=2. No B=3 row survives. This contradicts the preceding path bound, excluding case A in any counterexample represented by that necessary ledger. The ledger replay was local, and the result depends on the inherited ledger theorem; no claim that its full graph bridge has been independently certified here.
 
-**Remaining obligation:** case B (a pure six-cycle at a site with no outgoing site-residual membership), and all cases with no such pure cycle. The 54-key global frontier remains open. Do not increment the original verified-problem count. This note is a small structural gate to use alongside, not a duplicate of, the ongoing A122 54-key full projection workflow.
+**Intermediate obligation, now discharged in Section 5:** case B (a pure six-cycle at a site with no outgoing site-residual membership). The 54-key global frontier remains open. Do not increment the original verified-problem count. This note is a small structural gate to use alongside, not a duplicate of, the ongoing A122 54-key full projection workflow.
+
+## 5. Case B also excluded by the singleton gate
+
+The four external slots of y have already been spent on blue tags from cycle sources. Each of the two remaining residual sources u,u' has both images in its own parity triangle; these image pairs are disjoint. Choose the red target v of f(yu) (the other target is b, with F(u,v,b)). At the saturated recipient v, apply A36's exhaustive red classification.
+
+* Ordinary transport would give an ordinary two-step path or cycle direction u-p-v at y, which joins the residual source u outside the pure six-cycle to v on that cycle. Impossible, since it is an actual component.
+* A dual tag requires a residual partner at v, impossible at a saturated recipient.
+* An outward anomaly has an external recipient relative to its source row; v belongs to R_y.
+* A companion requires the other source p to be residual at y and paired with u at y. It cannot be one of the six cycle leaves, since their component is closed. The only other residual source is u', whose image pair is disjoint from f(yu); so it cannot have a companion red tag to v.
+
+Hence the red tag (y,u,v) is singleton at v. Its other tag center p is necessarily a deficient site distinct from y; A36's singleton normal form gives u residual at p and f(pu)={y,v}. The two sites 9,10 are both represented in case B. For each u in {6,7}, and distinct v,b in the six-cycle, add the necessary implication
+
+    F(y,u,v) and F(y,u,b) and F(u,v,b)
+      => OR_{p in {9,10}} [not Q(p,u) and F(p,u,y) and F(p,u,v)].
+
+Along with the already established no-saturated-external-target condition and the internal image pairs of 6,7, these are the only added clauses. The resulting 2,843-variable, 132,581-clause formula is UNSAT. CNF SHA256 f3f074045773f6e5045aaff0345cf5e893def272a46b737b5518c57b30cd1c5b; text LRAT SHA256 027a8718fd71b0b16d08174f867d7d33629c179f2bb9c1f978e7509167c2d4a7; local strict Lean Std.LRAT checker PASS, 3,794 steps. [Standalone replay](../sims/cycle6_singleton144.py), blob bd45fa2b96b2c61c355ed2fe224ea94a19c26774; [push-only CI revision](https://github.com/FlareZ123/sniper/commit/5543f1f52d11b872293055ba7e25188445762eaa). The two original SAT projections fail the strengthened necessary tests or the actual ledger; they are not hosts.
+
+**Conclusion:** In the three-site K=6, q=(8,8,8) counterexample frontier, no pure residual six-cycle exists at any site, conditional on the cited structural lemmas and necessary scalar ledger. Together with A58's short-cycle exclusions (see A122 ledger), this removes all pure residual cycles at q8 sites. Mixed regular/residual cycles and paths remain. The full 54-key global frontier, and unrestricted Problem 41, remain open. No original verified-count change.
