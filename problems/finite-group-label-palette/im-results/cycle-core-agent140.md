@@ -38,7 +38,7 @@ There are no undecorated vertices: a core vertex with only its two core incidenc
 
 If a passive-only core edge exists, the genuine comparison graph is a path. Every vertex has a nonempty two-element list, and a path is greedily list-colorable from one end.
 
-Otherwise every core edge is genuine. Since J is bipartite, the cycle length is even. Set every core-edge bit to zero, so the x argument in `A_1(x,nu)` is constant around the cycle. If all `nu` are equal, all lists are the same two-set and the even cycle has its usual alternating 2-coloring. If `nu` is nonconstant, some adjacent pair has different `nu`; their two-element lists are disjoint, so that edge is automatically proper. Delete it and greedily list-color the remaining path.
+Otherwise every core edge is genuine. Since J is bipartite, the cycle length is even. For center i, the phase x_i is the parity of its two incident core-edge bits (equivalently their xor). Set every core-edge bit to zero, so x_i is constant around the cycle. If all `nu` are equal, all lists are the same two-set and the even cycle has its usual alternating 2-coloring. If `nu` is nonconstant, some adjacent pair has different `nu`; their two-element lists are disjoint, so that edge is automatically proper. Delete it and greedily list-color the remaining path.
 
 ## Two-vertex parallel core
 
