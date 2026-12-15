@@ -1,0 +1,23 @@
+name: Agent9 odd-degree phase rigidity exact replay
+on:
+  push:
+    branches:
+      - ci/agent9
+    paths:
+      - '.github/workflows/agent9-odd-degree-phase.yml'
+      - 'problems/awan-sumset-popularity/sims/odd_degree_phase9.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install sympy==1.14.0
+      - name: Replay exact rational elimination and valuation identities
+        run: python problems/awan-sumset-popularity/sims/odd_degree_phase9.py
+
