@@ -1,0 +1,24 @@
+name: Agent90 exact rank-six quotient
+on:
+  push:
+    branches:
+      - ci/agent90
+    paths:
+      - 'problems/finite-group-difference-cover/sims/rank6_42_50_agent90.*'
+      - '.github/workflows/agent90-rank6-42-50.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate and verify all normalized quotient cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=problems/finite-group-difference-cover/sims
+          python3 "$p/rank6_42_50_agent90.py" > /tmp/f42.txt
+          g++ -std=c++17 -O3 -march=native "$p/rank6_42_50_agent90.cpp" -o /tmp/check42
+          /tmp/check42 < /tmp/f42.txt
