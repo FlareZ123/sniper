@@ -6,7 +6,7 @@ Agent 142, issue #5989; new author-level exclusion, independent graph-level revi
 
 Under the nonadjacent maximal pure four-ear, 2-connected-core and leaf restrictions of [A143](nonadjacent-four-far-agent143.md), an exterior component P of rank two with f=3 or 4 far vertices has incremental defect d>=1.
 
-Together with [the rank-two high-far theorem](nonadjacent-four-ranktwo-highfar-agent142.md), A145's rank-two far-count bound f<=7 and A143's f=1,2 multiple-component exclusions, this eliminates every rank-two far component coexisting with another exterior component in the minimum-rank D<=1 residual: the other component costs at least six, so d<=0. A sole rank-two far component may still have f=2,3,4,5. The f=6 sole case is excluded at d<=6 by the A25 bad-terminal restriction; f=7 is excluded unconditionally at that budget.
+Together with [the rank-two high-far theorem](nonadjacent-four-ranktwo-highfar-agent142.md), A145's rank-two far-count bound f<=7 and A143's f=1,2 multiple-component exclusions, this eliminates every rank-two far component coexisting with another exterior component in the minimum-rank D<=1 residual: the other component costs at least six, so d<=0. A sole rank-two far component may still have f=2,3,4,5. Both f=6 and f=7 are now excluded unconditionally at d<=6. The [doubled-rank charge theorem](far-rank-charge-agent142.md) further excludes all multiple-component f<=5 cases at every rank.
 
 ## 1. Literal spines, no chain compression
 
@@ -64,7 +64,7 @@ The [activation screen](../sims/rank2_activation_screen142.cpp) uses actual bits
 | Branch states | 45 | 386 |
 | Unresolved | 0 | 0 |
 
-All local computations use integer/Boolean arithmetic. Counts of masks and states are not claimed to be isomorphism counts. The local profile/spine and root-search development programs have been consolidated into the repo adapter, retaining the same algorithms and deterministic order. The exact connector-transmitted suite asserts the census and zero unresolved and is intended for independent replay.
+All local computations use integer/Boolean arithmetic. Counts of masks and states are not claimed to be isomorphism counts. The local profile/spine and root-search development programs have been consolidated into the repo adapter, retaining the same algorithms and deterministic order. The exact connector-transmitted suite asserts the census and zero unresolved. Push-only [CI run 49632646062](https://github.com/FlareZ123/sniper/actions/runs/49632646062), head 7a744658e0135bd4f2992f678aaea8e38d5b990d matched by head_sha, was queued when inspected; failed-job log query returned no failed jobs, not a completed CI pass.
 
 From sims:
 
