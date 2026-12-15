@@ -1,0 +1,53 @@
+name: Agent 77 row-core off-diagonal flux
+
+on:
+  push:
+    branches:
+      - ci/agent77
+    paths:
+      - ".github/workflows/agent77-rowcore-flux.yml"
+      - "lean-toolchain"
+      - "problems/skew-fkm-shift-bound/sims/RowCoreFluxAgent77.lean"
+      - "problems/skew-fkm-shift-bound/sims/rowcorefull77.py"
+      - "problems/skew-fkm-shift-bound/sims/rowcore_offdiag_agent77_regression.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent77-rowcore-flux-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  exact-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the tested branch revision
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile the exact regression program
+        run: |
+          python -m py_compile problems/skew-fkm-shift-bound/sims/rowcorefull77.py
+          python -m py_compile problems/skew-fkm-shift-bound/sims/rowcore_offdiag_agent77_regression.py
+
+      - name: Run exact rational flux and sparse-certificate sweeps
+        working-directory: problems/skew-fkm-shift-bound/sims
+        run: python rowcore_offdiag_agent77_regression.py
+
+      - name: Install pinned Lean toolchain
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+
+      - name: Kernel-check local flux budget lemmas
+        run: lean --trust=0 -DwarningAsError=true problems/skew-fkm-shift-bound/sims/RowCoreFluxAgent77.lean
