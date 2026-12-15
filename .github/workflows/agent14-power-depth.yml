@@ -10,6 +10,7 @@ on:
       - 'problems/consecutive-prime-block-determinants/sims/PowerDepth14.lean'
       - 'problems/consecutive-prime-block-determinants/sims/check_power_depth_agent14.py'
       - 'problems/consecutive-prime-block-determinants/sims/check_hudson_williams32_agent14.py'
+      - 'problems/consecutive-prime-block-determinants/sims/check_cofactor_matrix_agent14.py'
       - '.github/workflows/agent14-power-depth.yml'
 
 permissions:
@@ -30,3 +31,5 @@ jobs:
         run: python3 problems/consecutive-prime-block-determinants/sims/check_power_depth_agent14.py
       - name: Replay Hudson-Williams 32nd-power representation criterion
         run: python3 problems/consecutive-prime-block-determinants/sims/check_hudson_williams32_agent14.py
+      - name: Replay cofactor-matrix divisor-pair reduction
+        run: python3 problems/consecutive-prime-block-determinants/sims/check_cofactor_matrix_agent14.py
