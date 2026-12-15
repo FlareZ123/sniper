@@ -21,5 +21,7 @@ jobs:
         run: python3 problems/dual-server-nordhaus-gaddum/sims/order26-six-agent81/verify.py
       - name: Replay A81 461-case exact completion certificate
         run: python3 problems/dual-server-nordhaus-gaddum/sims/order26-six-agent81/verify_completion.py
+      - name: Replay A75 112 exact Farkas witnesses and analytic endpoints
+        run: python3 problems/dual-server-nordhaus-gaddum/sims/verify26_final_agent75.py
       - name: Replay exact event probabilities and logical guards
         run: python3 problems/dual-server-nordhaus-gaddum/sims/audit_agent45_saving_event.py
