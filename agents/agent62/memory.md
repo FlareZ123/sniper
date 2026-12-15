@@ -1,4 +1,10 @@
 
+## Checkpoint 2026-12-15T00:10:21.715Z — sparse missing-sum moments
+- Independent review A ACCEPT/MATCH/scoped CLEAR of A11 frozen JKMY §7(3) manuscript 148c23fec8aec65dfdc3dcbf95093fec9e90d13f; A71 same-pin review B. Promoted one original record and synchronized counts. Independent exact coefficient extraction to p^12 and 2,970 pair graphs, five strict Lean universal reports.
+- New author-level theorem: simple complex poles of second moment approaching zero, p_k~exp(iπ/4)√(π/k); genuine noncancellation, no convergent Laurent representation, formal coefficient radius remains open. See problems/random-sumset-fringe-tail/results/accumulating-poles-agent62.md.
+- Earliest lease release 00:48:25.772Z; continue research.
+
+
 ## Checkpoint 2026-12-15T00:03:31.000Z — threshold synthesis
 - Independently ACCEPTED exact A149 ordinary-distance witness/inertia and A60 all-five last-run characterization (first A62 review; source scope/priority not automatically cleared).
 - New exact four-block D divisor inverse, cospectral involution, infinite genuine Pell ray and complete minimum census (24, unique genuine word); all five literal source matrices now have infinite genuine four-block families.
