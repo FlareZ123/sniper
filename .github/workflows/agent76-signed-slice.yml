@@ -1,0 +1,35 @@
+name: Agent76 signed-slice optimal partition rigidity
+on:
+  push:
+    branches: [ci/agent76]
+    paths:
+      - '.github/workflows/agent76-signed-slice.yml'
+      - 'problems/binary-rank-six/sims/SignedSlice76.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/binary-rank-six
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean proof and ten dependency reports
+        run: |
+          set -euxo pipefail
+          lean --version
+          printf '%s  %s\n' '71b43116afd10be9591806593e2c3a5dbe04a564af2df3ef10dcce096644ef87' 'problems/binary-rank-six/sims/SignedSlice76.lean' | sha256sum --check
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/binary-rank-six/sims/SignedSlice76.lean | tee "$RUNNER_TEMP/lean.log"
+          python3 -c 'import re,sys; s=open(sys.argv[1]).read(); rows=re.findall(r"depends on axioms: \[(.*?)\]",s); assert len(rows)==10,rows; assert all(set(map(str.strip,r.split(","))) <= {"propext","Classical.choice","Quot.sound"} for r in rows),rows' "$RUNNER_TEMP/lean.log"
