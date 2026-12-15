@@ -1,0 +1,40 @@
+name: Agent108 analytic index-27 mixed module
+on:
+  push:
+    branches:
+      - ci/agent108
+    paths:
+      - 'problems/homomorphism-p-rank-divisibility/sims/ternary_abelian_index27_108.py'
+      - 'problems/homomorphism-p-rank-divisibility/sims/AbelianIndex27_108.lean'
+      - '.github/workflows/agent108-abelian-index27.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/homomorphism-p-rank-divisibility/sims/ternary_abelian_index27_108.py
+            problems/homomorphism-p-rank-divisibility/sims/AbelianIndex27_108.lean
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/homomorphism-p-rank-divisibility/sims/ternary_abelian_index27_108.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check scalar identities
+        run: |
+          set -o pipefail
+          lean --version
+          lean problems/homomorphism-p-rank-divisibility/sims/AbelianIndex27_108.lean | tee "$RUNNER_TEMP/axioms.txt"
+          ! grep -E 'sorryAx|ofReduceBool|warning:|error:' "$RUNNER_TEMP/axioms.txt"
