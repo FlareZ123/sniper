@@ -22,7 +22,7 @@ theorem iterate_upper_certificate {S : Type} (T : (S → Int) → (S → Int))
     rw [scale_mul, scale_mul, Nat.mul_comm p (p^k), ← Nat.pow_succ] at h2
     have hh := scale_mono (q^k) h
     rw [scale_comm (q^k) p] at hh
-    rw [scale_mul, ← Nat.pow_succ] at hh
+    rw [scale_mul, scale_mul, ← Nat.pow_succ] at hh
     intro x
     exact Int.le_trans (h2 x) (hh x)
 
