@@ -1,0 +1,71 @@
+name: Agent22 exact k-factor counterexamples
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - 'problems/consecutive-prime-block-determinants/sims/KFactor22.lean'
+      - 'problems/consecutive-prime-block-determinants/sims/check_kfactor22.py'
+      - '.github/workflows/agent22-kfactor.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/consecutive-prime-block-determinants/sims/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact source congruences, prime orders and literal-block scope
+        run: python3 problems/consecutive-prime-block-determinants/sims/check_kfactor22.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and standard-axiom checks
+        working-directory: problems/consecutive-prime-block-determinants/sims/
+        run: |
+          set -euo pipefail
+          test "$(git hash-object KFactor22.lean)" = 4206aa0fe3ed2890d0a0ec9ad3542586133d14f3
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true KFactor22.lean | tee "$RUNNER_TEMP/a22-lean.log"
+          if grep -Eq 'sorryAx|Lean.ofReduceBool' "$RUNNER_TEMP/a22-lean.log"; then exit 1; fi
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' "$RUNNER_TEMP/a22-lean.log")" = 5
+  publish:
+    if: github.ref == 'refs/heads/ci/agent22'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data with the repository's existing lease and dependency guards
+        env:
+          PREPARED: c680ca74fffd9421aa6f2f079a513de0a56035ec
+          AGENT: agent22
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent22-d20-fallback-2026-12-15T19:26:40.388Z-gpt62-math-proof
+          CLAIMED_AT: '2026-12-15T19:26:40.388Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
