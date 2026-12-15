@@ -1,0 +1,21 @@
+name: Agent 99 CLZ weighted separator regression
+
+on:
+  push:
+    branches:
+      - ci/agent99
+    paths:
+      - "problems/degree-monotone-saturation-uniform-linear/sims/separator_exhaustive_agent99.py"
+      - ".github/workflows/agent99-clz-separator.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  exhaustive-small-graphs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaustive saturation and separator regression
+        run: python3 problems/degree-monotone-saturation-uniform-linear/sims/separator_exhaustive_agent99.py
