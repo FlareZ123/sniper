@@ -6,6 +6,8 @@ on:
     paths:
       - 'problems/awan-sumset-popularity/sims/AwanSquareReduction63.lean'
       - 'problems/awan-sumset-popularity/sims/awan_squares63.cpp'
+      - 'problems/awan-sumset-popularity/sims/AwanLocalPrime11.lean'
+      - 'problems/awan-sumset-popularity/sims/check_awan_local_prime11.py'
 permissions:
   contents: read
 jobs:
@@ -20,6 +22,8 @@ jobs:
           sparse-checkout: |
             problems/awan-sumset-popularity/sims/AwanSquareReduction63.lean
             problems/awan-sumset-popularity/sims/awan_squares63.cpp
+            problems/awan-sumset-popularity/sims/AwanLocalPrime11.lean
+            problems/awan-sumset-popularity/sims/check_awan_local_prime11.py
       - name: Compile and exhaustively replay exact pair-sum census
         run: |
           source=problems/awan-sumset-popularity/sims/awan_squares63.cpp
@@ -33,6 +37,8 @@ jobs:
           {"m_factorization":[409,461,677,105517],"gaussian_choices":16,"r2":64}
           EXPECTED
           diff -u "$RUNNER_TEMP/expected.jsonl" "$RUNNER_TEMP/awan-squares63.jsonl"
+      - name: Replay the p=11 local rotation sieve
+        run: python3 problems/awan-sumset-popularity/sims/check_awan_local_prime11.py
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -45,3 +51,4 @@ jobs:
         run: |
           lean --version
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/awan-sumset-popularity/sims/AwanSquareReduction63.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/awan-sumset-popularity/sims/AwanLocalPrime11.lean
