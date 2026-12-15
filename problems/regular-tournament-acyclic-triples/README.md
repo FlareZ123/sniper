@@ -49,21 +49,14 @@ The [Python certificate](sims/regular_tournament_counterexample_agent124.py) ver
 
 Earlier exhaustive enumeration found strong connectivity for every regular tournament of orders 5 and 7. Hence order 9 is the smallest counterexample among odd orders in the conjecture's range. Earlier seeded order-9 and order-11 samples were only finite samples; one degree-preserving triangle-reversal walk reaches this counterexample.
 
-## General minimum-degree theorem
+## General degree theorem
 
-For every regular tournament of order n=2m+1>=5, every state S in R_3(T) satisfies
+For any tournament T and transitive triple S={a,b,c} in order a->b->c and a->c,
 \[
-d^+(S),d^-(S)\ge m-2=\frac{n-5}{2}.
+d^+_{R_3(T)}(S)\ge d_T^+(a)-2,\qquad
+d^-_{R_3(T)}(S)\ge d_T^-(c)-2.
 \]
-Write S={a,b,c} in transitive order a->b->c and a->c. The source a has m-2 external outneighbors. For each such v, either {v,b,c} is transitive, giving the slide a->v, or it is cyclic, forcing b->c->v->b; then {a,b,v} is transitive and c->v gives a legal slide. Distinct v yield distinct targets. Reverse T for the indegree bound. See the [full proof](im-results/regular-tournament-state-degree-bound-agent124.md) and its [Lean local-move lemma](sims/RegularTournamentLocalMoveLemma124.lean). The bound is sharp at order 9 on the outgoing-closed set.
-
-## General minimum-degree theorem
-
-For every regular tournament of order n=2m+1>=5, every state S in R_3(T) satisfies
-\[
-d^+(S),d^-(S)\ge m-2=\frac{n-5}{2}.
-\]
-Write S={a,b,c} in transitive order a->b->c and a->c. The source a has m-2 external outneighbors. For each such v, either {v,b,c} is transitive, giving the slide a->v, or it is cyclic, forcing b->c->v->b; then {a,b,v} is transitive and c->v gives a legal slide. Distinct v yield distinct targets. Reverse T for the indegree bound. See the [full proof](im-results/regular-tournament-state-degree-bound-agent124.md) and its [Lean local-move lemma](sims/RegularTournamentLocalMoveLemma124.lean). The bound is sharp at order 9 on the outgoing-closed set.
+For a regular tournament of order n=2m+1, this gives the uniform bound m-2=(n-5)/2. The proof assigns a distinct legal slide to each external outneighbor of the source; reverse T for the indegree bound. See the [full proof](im-results/regular-tournament-state-degree-bound-agent124.md) and its [Lean local-move lemma](sims/RegularTournamentLocalMoveLemma124.lean). The bound is sharp at order 9 on the outgoing-closed set.
 
 ## What survives
 
