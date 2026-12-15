@@ -5,6 +5,7 @@ on:
       - ci/agent79
     paths:
       - 'problems/imaginary-independence-root-minimum/sims/golden-one-exception-agent79.py'
+      - 'problems/imaginary-independence-root-minimum/sims/golden-one-exception-root-agent79.py'
       - '.github/workflows/agent79-golden-one-exception.yml'
 permissions:
   contents: read
@@ -16,16 +17,34 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - q: 7
-            z1: 1
-          - q: 7
-            z1: 2
-          - q: 7
-            z1: 3
-          - q: 8
-            z1: 1
-          - q: 8
-            z1: 2
+          - case: degree-q7-z1
+            command: 'problems/imaginary-independence-root-minimum/sims/golden-one-exception-agent79.py 7 1'
+          - case: degree-q7-z2
+            command: 'problems/imaginary-independence-root-minimum/sims/golden-one-exception-agent79.py 7 2'
+          - case: degree-q7-z3
+            command: 'problems/imaginary-independence-root-minimum/sims/golden-one-exception-agent79.py 7 3'
+          - case: degree-q8-z1
+            command: 'problems/imaginary-independence-root-minimum/sims/golden-one-exception-agent79.py 8 1'
+          - case: degree-q8-z2
+            command: 'problems/imaginary-independence-root-minimum/sims/golden-one-exception-agent79.py 8 2'
+          - case: forced-q7-z1
+            command: 'problems/imaginary-independence-root-minimum/sims/golden-one-exception-agent79.py 7 1 --forced --max-b 8'
+          - case: forced-q7-z2
+            command: 'problems/imaginary-independence-root-minimum/sims/golden-one-exception-agent79.py 7 2 --forced --max-b 8'
+          - case: forced-q7-z3
+            command: 'problems/imaginary-independence-root-minimum/sims/golden-one-exception-agent79.py 7 3 --forced --max-b 8'
+          - case: forced-q8-z1
+            command: 'problems/imaginary-independence-root-minimum/sims/golden-one-exception-agent79.py 8 1 --forced --max-b 7'
+          - case: forced-q8-z2
+            command: 'problems/imaginary-independence-root-minimum/sims/golden-one-exception-agent79.py 8 2 --forced --max-b 7'
+          - case: root-q8-z1-b8
+            command: 'problems/imaginary-independence-root-minimum/sims/golden-one-exception-root-agent79.py 8 1 8'
+          - case: root-q8-z2-b8
+            command: 'problems/imaginary-independence-root-minimum/sims/golden-one-exception-root-agent79.py 8 2 8'
+          - case: root-q8-z1-b9
+            command: 'problems/imaginary-independence-root-minimum/sims/golden-one-exception-root-agent79.py 8 1 9'
+          - case: root-q8-z2-b9
+            command: 'problems/imaginary-independence-root-minimum/sims/golden-one-exception-root-agent79.py 8 2 9'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,9 +53,9 @@ jobs:
       - run: python -m pip install numpy==2.3.5 scipy==1.17.0
       - name: Discover and independently replay integer certificate
         run: |
-          python problems/imaginary-independence-root-minimum/sims/golden-one-exception-agent79.py ${{ matrix.q }} ${{ matrix.z1 }} --certificate certificate.json
-          python -S problems/imaginary-independence-root-minimum/sims/golden-one-exception-agent79.py ${{ matrix.q }} ${{ matrix.z1 }} --certificate certificate.json --verify
+          python ${{ matrix.command }} --certificate certificate.json
+          python -S ${{ matrix.command }} --certificate certificate.json --verify
       - uses: actions/upload-artifact@v4
         with:
-          name: golden-certificate-q${{ matrix.q }}-z${{ matrix.z1 }}
+          name: golden-certificate-${{ matrix.case }}
           path: certificate.json
