@@ -30,3 +30,23 @@ for b in range(3,7):
     assert all(v>0 for v in coeff)
     print(f'a=2 b={b} c={c}: shifted resultant degree {res.degree()}, nonzero coefficients {sum(v!=0 for v in coeff)}, sign {sp.sign(coeff[0])}, constant {coeff[-1]}')
 print('PASS: all exact scalar bounds and finite-index polynomial sign certificates')
+
+# Gap-(2,2): all ambient degrees with a<=11; high-index bound in the manuscript.
+assert F(7,8)*F(25,26)**2>F(7,8)**2
+assert F(32,27)<F(6,5)
+assert F(5,6)/3<F(3,10)
+assert F(8,15)+F(12,5)/(F(15,8)-F(3,5))==F(616,255)<F(5,2)
+q=sp.symbols('q')
+for a in range(1,12):
+    b=a+2
+    d=b+q
+    D=[sp.Integer(1)];Q=[sp.Integer(0)]
+    for m in range(1,b+1):
+        Q.append(sp.expand(m*(D[-1]+t*Q[-1])))
+        D.append(sp.expand((d-m)*D[-1]))
+    A=sp.expand(Q[b]-sp.div(D[b],D[a],q)[0]*Q[a])
+    K=b*(b+2)*t*t+(2*b*q-b+q+1)*t+q*q-1
+    cert=sp.Poly(sp.resultant(A,K,t).subs(q,z+3),z)
+    assert cert.degree()==2*a+2 and all(v>0 for v in cert.all_coeffs())
+    print(f'gap22 a={a}: all {cert.degree()+1} shifted resultant coefficients positive, constant {cert.all_coeffs()[-1]}')
+print('PASS: gap-(2,2) all-ambient finite-index bridge and scalar bounds')
