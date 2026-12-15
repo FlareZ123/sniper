@@ -56,11 +56,11 @@ jobs:
           python3 - <<'PY'
           import os, re
           allowed={"propext","Classical.choice","Quot.sound"}
-          for name,count in [("inherited-highcut-axioms.txt",6),("highcut-q8-axioms.txt",2)]:
+          for name,count in [("inherited-highcut-axioms.txt",6),("highcut-q8-axioms.txt",7)]:
               path=os.path.join(os.environ["RUNNER_TEMP"],name)
               reports=re.findall(r"depends on axioms: \[(.*?)\]",open(path).read())
               assert len(reports)==count and all(set(filter(None,x.split(", ")))<=allowed for x in reports),(name,reports)
-          print("eight strict standard-axiom reports PASS")
+          print("thirteen strict standard-axiom reports PASS")
           PY
       - uses: actions/upload-artifact@v4
         if: always()
