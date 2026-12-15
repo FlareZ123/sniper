@@ -1,0 +1,36 @@
+name: Agent40 prime-discriminant arithmetic replay
+on:
+  push:
+    branches:
+      - ci/agent40
+    paths:
+      - 'problems/prime-discriminant-class-number-divisibility/sims/**'
+      - 'problems/prime-discriminant-class-number-divisibility/results/prime-discriminant-proof-agent40.md'
+      - '.github/workflows/agent40-prime-discriminant.yml'
+permissions:
+  contents: read
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/prime-discriminant-class-number-divisibility/sims
+          sparse-checkout-cone-mode: false
+      - name: Independent exhaustive norm-row check
+        run: python3 problems/prime-discriminant-class-number-divisibility/sims/check_prime_discriminant.py
+      - name: Install pinned Lean
+        env:
+          LEAN_VERSION: '4.36.0-rc2'
+        run: |
+          set -euo pipefail
+          curl --retry 3 -fL "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst" -o /tmp/lean.tar.zst
+          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo "/tmp/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict Lean arithmetic core
+        run: |
+          lean --version
+          lean --trust=0 -DwarningAsError=true problems/prime-discriminant-class-number-divisibility/sims/PrimeDiscriminant.lean
