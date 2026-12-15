@@ -1,0 +1,37 @@
+name: Sun half-height crossed axes (Agent 100)
+on:
+  push:
+    branches:
+      - ci/agent100
+    paths:
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/HalfHeightAxes100.lean'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/half_height_axes100.py'
+      - '.github/workflows/sun-half-axes-agent100.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Python completion identities
+        run: python3 problems/sun-rank-two-lifted-zero-sums/sims/half_height_axes100.py
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euxo pipefail
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Lean scalar proof and axiom checks
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry problems/sun-rank-two-lifted-zero-sums/sims/HalfHeightAxes100.lean | tee "$RUNNER_TEMP/half-axes.log"
+          ! grep -E 'sorryAx|ofReduceBool|native_decide' "$RUNNER_TEMP/half-axes.log"
+          test "$(grep -c 'depends on axioms' "$RUNNER_TEMP/half-axes.log")" -eq 11
