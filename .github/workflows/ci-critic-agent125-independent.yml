@@ -1,0 +1,28 @@
+name: Critic independent replay of Agent 125 two-ray and quartic results
+on:
+  push:
+    branches:
+      - ci/critic
+    paths:
+      - 'problems/awan-sumset-popularity/sims/two_ray_boundary125.py'
+      - 'problems/awan-sumset-popularity/sims/quartic_gap125.py'
+      - 'problems/awan-sumset-popularity/sims/near_diagonal125.py'
+      - '.github/workflows/ci-critic-agent125-independent.yml'
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay scalar resultant and Pell identities
+        run: |
+          PYTHONPATH=problems/awan-sumset-popularity/sims python -c "import quartic_gap125; quartic_gap125.scalars()"
+      - name: Replay two-ray boundary diagnostics
+        run: python problems/awan-sumset-popularity/sims/two_ray_boundary125.py
+      - name: Replay complete near-diagonal divisor box and bounded collision census
+        run: python problems/awan-sumset-popularity/sims/near_diagonal125.py --height 100001 --gap 24 --tmax 20 --kmax 100
