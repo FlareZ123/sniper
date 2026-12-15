@@ -1,0 +1,40 @@
+name: Organizer push-filter validation regression
+on:
+  push:
+    branches:
+      - ci/organizer
+    paths:
+      - '.github/workflows/organizer-push-filter-validation.yml'
+      - 'scripts/ci_push_scope.py'
+      - 'scripts/workflow_inventory.py'
+      - 'scripts/test_ci_push_scope.py'
+      - 'scripts/test_workflow_inventory.py'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /scripts/ci_push_scope.py
+            /scripts/workflow_inventory.py
+            /scripts/test_ci_push_scope.py
+            /scripts/test_workflow_inventory.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run exact filter and inventory regressions
+        run: |
+          set -euo pipefail
+          test "$(git hash-object scripts/ci_push_scope.py)" = f558bdfe7900120e7c18624ae0c7ee68ddaa24fe
+          test "$(git hash-object scripts/workflow_inventory.py)" = 4942286d52eec2f45238f9640c63ce0bfbb6f568
+          test "$(git hash-object scripts/test_ci_push_scope.py)" = b927c1dfea5a06b2e1419316fcb3af767d924bb6
+          test "$(git hash-object scripts/test_workflow_inventory.py)" = 9b0948919b5d4c173faf42465da29d3b33017036
+          python3 -m pip install PyYAML==6.0.2
+          python3 scripts/test_ci_push_scope.py -v
+          python3 scripts/test_workflow_inventory.py -v

@@ -12,7 +12,7 @@ import json
 import sys
 
 import yaml
-from ci_push_scope import (WorkflowLoader, NULLS, NONLITERAL, as_patterns,
+from ci_push_scope import (WorkflowLoader, NONLITERAL, validate_push_config,
                            push_config, git, resolve_commit)
 
 
@@ -25,17 +25,7 @@ def classify(source):
     enabled, push = push_config(obj.get("on"))
     if not enabled:
         return None
-    if push in NULLS:
-        push = {}
-    if not isinstance(push, dict):
-        raise ValueError("push configuration is not a mapping")
-    for group in (("branches", "branches-ignore"), ("tags", "tags-ignore"),
-                  ("paths", "paths-ignore")):
-        if all(key in push for key in group):
-            raise ValueError(" and ".join(group) + " are mutually exclusive")
-        for key in group:
-            if key in push:
-                as_patterns(push[key])
+    push = validate_push_config(push)
     # Explicit tag filters alone do not schedule branch pushes.
     branch_key = next((k for k in ("branches", "branches-ignore") if k in push), None)
     if branch_key is None:
