@@ -94,6 +94,8 @@ if __name__ == "__main__":
     assert {t: G(t) for t in EXPECTED_G} == EXPECTED_G
     for n in range(501):
         assert M3(n) <= M2(n), ("M3<=M2", n)
+        assert F(n) <= M2(n), ("F<=M2", n)
+        assert G(n) <= M2(n), ("G<=M2", n)
     for a in range(201):
         for b in range(201):
             assert M2(a) + M2(b) <= M2(a + b), ("M2 superadditivity", a, b)
