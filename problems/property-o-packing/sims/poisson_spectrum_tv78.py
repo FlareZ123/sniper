@@ -66,7 +66,6 @@ def verify():
 
     getcontext().prec = 70
     e4 = Decimal(4).exp()
-    target_constant = Decimal(4) * (-Decimal(2)).exp()
     for k in range(3, 101):
         _, t = spectrum(k)
         tv = decimal_spectrum_tv(t, k)
@@ -75,25 +74,34 @@ def verify():
         bound = Decimal(6) * e4 / Decimal(k + 1) + tail / Decimal(2)
         assert tv <= bound + Decimal("1e-60"), (k, tv, bound)
 
-    # First-order coefficient: k(t_{k,h} - p_h) -> -p_h*h*(h-3)/2.
-    for k, tolerance in ((100, Decimal("0.006")),
-                         (200, Decimal("0.003")),
-                         (400, Decimal("0.0015"))):
+    # Two-term coefficient expansion and TV asymptotic.
+    for k, coefficient_tolerance, tv_tolerance in (
+            (100, Decimal("0.015"), Decimal("0.010")),
+            (200, Decimal("0.008"), Decimal("0.005")),
+            (400, Decimal("0.004"), Decimal("0.003"))):
         _, t = spectrum(k)
         p0 = (-Decimal(2)).exp()
+
+        def poisson(h):
+            if h < 0:
+                return Decimal(0)
+            return p0 * Decimal(2) ** h / Decimal(factorial(h))
+
         for h in range(16):
             th = Decimal(t[h].numerator) / Decimal(t[h].denominator)
-            ph = p0 * Decimal(2) ** h / Decimal(factorial(h))
-            target = -ph * Decimal(h * (h - 3)) / Decimal(2)
-            error = abs(Decimal(k) * (th - ph) - target)
-            assert error < tolerance, (k, h, error)
+            ph = poisson(h)
+            first = -ph * Decimal(h * (h - 3)) / Decimal(2)
+            second = Decimal(2) * (poisson(h - 4) - Decimal(2) * poisson(h - 2)
+                                   + poisson(h - 1))
+            error = abs(Decimal(k) ** 2 * (th - ph - first / Decimal(k)) - second)
+            assert error < coefficient_tolerance, (k, h, error)
         tv = decimal_spectrum_tv(t, k)
-        scaled_error = abs(Decimal(k) * tv - target_constant)
-        limit_tolerance = (Decimal("0.003") if k == 100 else
-                           Decimal("0.002") if k == 200 else Decimal("0.001"))
-        assert scaled_error < limit_tolerance, (k, scaled_error)
+        first_tv = Decimal(4) * p0
+        second_tv = Decimal(2) * p0
+        scaled_error = abs(Decimal(k) ** 2 * (tv - first_tv / Decimal(k)) - second_tv)
+        assert scaled_error < tv_tolerance, (k, scaled_error)
 
-    print("PASS: composition identity k<=12; exact spectra k<=100; TV bound k=3..100; first-order TV asymptotic k=100,200,400")
+    print("PASS: composition identity k<=12; exact spectra k<=100; TV bound k=3..100; two-term coefficient and TV asymptotics k=100,200,400")
 
 
 if __name__ == "__main__":
