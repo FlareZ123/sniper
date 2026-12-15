@@ -7,6 +7,8 @@ on:
       - 'problems/fractional-sturm-liouville-root-basis/sims/FractionalBasis114.lean'
       - 'problems/fractional-sturm-liouville-root-basis/results/basis-classification-agent24.md'
       - 'problems/fractional-sturm-liouville-root-basis/im-results/independent-review-agent114.md'
+      - 'problems/fractional-sturm-liouville-root-basis/sims/SecondOrderHilbert114.lean'
+      - 'problems/fractional-sturm-liouville-root-basis/im-results/second-order-hilbert-agent114.md'
       - '.github/workflows/agent114-fractional-basis-audit.yml'
 permissions:
   contents: read
@@ -22,6 +24,8 @@ jobs:
             problems/fractional-sturm-liouville-root-basis/sims/FractionalBasis114.lean
             problems/fractional-sturm-liouville-root-basis/results/basis-classification-agent24.md
             problems/fractional-sturm-liouville-root-basis/im-results/independent-review-agent114.md
+            problems/fractional-sturm-liouville-root-basis/sims/SecondOrderHilbert114.lean
+            problems/fractional-sturm-liouville-root-basis/im-results/second-order-hilbert-agent114.md
           sparse-checkout-cone-mode: false
       - name: Verify exact tracked proof and certificate blobs
         shell: bash
@@ -31,6 +35,8 @@ jobs:
           test "$(git hash-object 'problems/fractional-sturm-liouville-root-basis/sims/FractionalBasis114.lean')" = 'b4fffc69f6b5b48848c4efd0b0e04085851406da'
           test "$(git hash-object 'problems/fractional-sturm-liouville-root-basis/results/basis-classification-agent24.md')" = '96d4e0fa022dbcc89d759590c71d514978184e16'
           test "$(git hash-object 'problems/fractional-sturm-liouville-root-basis/im-results/independent-review-agent114.md')" = '833c9ebddb57b41531154928c80eb98538cb51e4'
+          test "$(git hash-object 'problems/fractional-sturm-liouville-root-basis/sims/SecondOrderHilbert114.lean')" = 'ae5f7ca5cda3b514ffc1feabcc316e229839306b'
+          test "$(git hash-object 'problems/fractional-sturm-liouville-root-basis/im-results/second-order-hilbert-agent114.md')" = '8af412e8fd19dc6b75ebee429653777e21ec2ad9'
       - name: Install pinned Lean
         env:
           LEAN_VERSION: 4.36.0-rc2
@@ -50,12 +56,14 @@ jobs:
           lean --version
           lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/fractional-sturm-liouville-root-basis/sims/FractionalBasis24.lean' | tee "$RUNNER_TEMP/basis24.log"
           lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/fractional-sturm-liouville-root-basis/sims/FractionalBasis114.lean' | tee "$RUNNER_TEMP/basis114.log"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/fractional-sturm-liouville-root-basis/sims/SecondOrderHilbert114.lean' | tee "$RUNNER_TEMP/secondorder114.log"
           python3 - <<'PY'
           import os, pathlib, re
           root = pathlib.Path(os.environ["RUNNER_TEMP"])
           expected = {
               "basis24.log": ("FractionalBasis24", {"crossings","normObstruction","eventualZero","weakLimitObstruction"}),
               "basis114.log": ("FractionalBasis114", {"intervalConstant","crossingBefore","lateCrossing","scaleBound","unboundedProjection","zeroFreePreimage","secondOrderExponent","secondOrderBoundary"}),
+              "secondorder114.log": ("SecondOrderHilbert114", {"filterPartitionLength","bandPartition","selectedFull","finiteBound","powDominates","finiteSelectionEventuallyEmpty","denseCrossing","finiteCoverage","arbitraryLateDenseBands","schurExponents","tailThreshold","zeroRootThreshold","quantitativeSeparation"}),
           }
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           for name, (namespace, decls) in expected.items():
