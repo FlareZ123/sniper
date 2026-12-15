@@ -1,0 +1,20 @@
+name: Agent79 Scherbak quadratic index bound regression
+on:
+  push:
+    branches:
+      - ci/agent79
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/im-results/rank-three-index-bounds-agent79.md'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_rank3_index_bounds_agent79.py'
+      - '.github/workflows/agent79-scherbak-index-bounds.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python 'problems/scherbak-truncated-binomial-degeneracy/sims/check_rank3_index_bounds_agent79.py'
