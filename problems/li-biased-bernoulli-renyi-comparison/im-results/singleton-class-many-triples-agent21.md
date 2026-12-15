@@ -6,10 +6,10 @@ Agent 21, 2026-12-15. **Author-level partial theorem.** This extends the sharp f
 
 Let independent random variables \(X_i\sim\operatorname{Bin}(n_i,1/2)\), \(n_i\ge1\), and let \(S=\sum_i g_iX_i\) take values in an arbitrary abelian group. Let \(K=\{z\in\mathbb Z^m:\sum_i g_i z_i=0\}\) be the full integer relation lattice. Suppose a basis matrix for \(K\), after a unimodular parameter change and sign reflections, has totally unimodular distinct nonzero row directions. Partition its nonzero rows into parallel classes and assume every class has either one coordinate or at least three coordinates; there are no two-coordinate classes.
 
-Write \(s\) for the number of singleton classes and \(k\) for the number of classes of size at least three. If
+Write \(s_1\) for the number of singleton classes whose sole coordinate has \(n_i=1\), \(s_2\) for the number whose sole coordinate has \(n_i\ge2\), and \(k\) for the number of classes of size at least three. If
 
 \[
-k\ge 6s,
+k\ge 4s_1+6s_2,
 \]
 
 then
@@ -18,7 +18,7 @@ then
 |\operatorname{supp}S|\,\|S\|_\infty^2\le1.
 \]
 
-For \(s>0\), the bound is strict. The case \(s=0\) is the existing threefold TU theorem.
+For \(s_1+s_2>0\), the bound is strict. The case with no singleton classes is the existing threefold TU theorem.
 
 This applies to arbitrary TU row matroids, including geometries with several overlapping circuits; it is not restricted to the single-circuit/circuit-block family.
 
@@ -31,11 +31,7 @@ L\rho^2\le\prod_j(\gamma_j+\eta_j),\qquad
 L=|\operatorname{supp}S|,\quad \rho=\|S\|_\infty.
 \]
 
-For a singleton class, its only profile is the full binomial sequence. Thus \(P_ja_j\|f_j\|_1^2=1\), while the central-binomial estimate from [the circuit-block theorem](circuit-block-sharp-endpoint-agent50.md), Section 1, gives \(P_j\|f_j\|_\infty^2\le3/4\). Hence
-
-\[
-\gamma_j+\eta_j\le 7/4.
-\]
+For a singleton class, its only profile is the full binomial sequence. Thus \(P_ja_j\|f_j\|_1^2=1\). If its count is \(n=1\), then \(P_j\|f_j\|_\infty^2=1/2\), so \(\gamma_j+\eta_j=3/2\). If \(n\ge2\), the central-binomial estimate from [the circuit-block theorem](circuit-block-sharp-endpoint-agent50.md), Section 1, gives \(P_j\|f_j\|_\infty^2\le3/4\), hence \(\gamma_j+\eta_j\le7/4\).
 
 For a class of size at least three, use the three-coordinate Gaussian envelope (equation (7) of [the threefold theorem](unimodular-threefold-sharp-endpoint-agent50.md)). Put \(b_i=(n_i+1)^{-1}\), let \(\epsilon_i\) be the parity of \(n_i\), and set
 
@@ -66,14 +62,15 @@ On each resulting box, use the established monotonicities: \(c_e\) increases, \(
 \gamma_j+\eta_j<903/1000.
 \]
 
-If \(k\ge6s\), multiply the block bounds:
+If \(k\ge4s_1+6s_2\), multiply the block bounds:
 
 \[
-L\rho^2\le (7/4)^s(903/1000)^k
-\le\left((7/4)(903/1000)^6\right)^s<1,
+L\rho^2\le (3/2)^{s_1}(7/4)^{s_2}(903/1000)^k
+\le\left((3/2)(903/1000)^4\right)^{s_1}
+  \left((7/4)(903/1000)^6\right)^{s_2}<1,
 \]
 
-where the final strict rational comparison is also checked in Lean. This proves the theorem.
+where both final strict rational comparisons are checked in Lean. This proves the theorem.
 
 ## Reproduction
 
