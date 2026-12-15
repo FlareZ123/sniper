@@ -1,0 +1,19 @@
+name: Agent 39 exact saturated odd-cycle coefficient layer
+on:
+  push:
+    branches: [ci/agent39]
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/circular_exact_layer39.cpp'
+      - '.github/workflows/agent39-exact-layer.yml'
+permissions:
+  contents: read
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wang-sun-circular-restricted-sumsets/sims
+      - run: g++ -std=c++17 -O3 -Wall -Wextra 'problems/wang-sun-circular-restricted-sumsets/sims/circular_exact_layer39.cpp' -o /tmp/circular_exact_layer39 && /tmp/circular_exact_layer39
