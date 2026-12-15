@@ -111,3 +111,61 @@ The minimum principle extends this bound in both coordinates to all internal ver
 | 12 | 3/19 | 47/247 | 13091113925216/7234063602675 | 48343/1201408 | 19517991231002323411/1430013951654394579200 |
 
 Thus the all-order composition theorem permits **every matching all-degree-eight shore of orders 9 through 12**, sequentially replacing nonentrance degree-four vertices of an already-established unit core. In particular it combines with the high-cut and dense-six composition results. The t=11,12 argument does not enumerate complements or compare whole-graph scores; it depends on the earlier dense cap spectral bound and exact multiport identity. No claim is made for t>=13 or for concentrated ports. Exact arithmetic and the six t=10 inverses are in ../sims/dense_four_shore_extension48.py.
+
+## Extension to orders thirteen and fourteen: trace-coupled transport
+
+The same all-order replacement theorem holds for t=13,14. Three improvements are needed: a trace rather than only norm bound on the contrast transport; a stronger per-port diagonal bound; and cancellation of the potentially negative B internal contribution when the contrast trace is large. These estimates also work in other multiport applications.
+
+Keep the notation above and put R=S(I-S)^(-1) on the contrast space (this is the inverse internal port response, not the global dual constant R0). Since 0<=T<=P, matrix inverse monotonicity gives
+
+    0<=M<=P+R, 0<=N<=R, tr C<=tr R.
+
+For invertible S,T on P this follows from M=(T^-1-S)^-1 and N=(S^-1-T)^-1; singular cases follow by continuous limits (here S has strictly positive contrast eigenvalues). The preceding Schur lower bound K_low=(8-rho*d_p)I+X+rho*D_X gives
+
+    R <= P K_low^-1 P,
+
+since R is the contrast compression of the port inverse of tI-L_F. At t=13,14 use rho=4/9,1/2 respectively: m_j<=min(d_n,4) and m_j/(9-d_n+m_j)<=rho. The four-vertex adjacency inequality remains valid at rho=1/2. Checking the 64 labelled graphs X on four ports by rational inverses gives the following universal bounds z>=tr R and d>=max R_ii:
+
+| t | a | u | z | d |
+|---|---|---|---|---|
+| 13 | 3/17 | 171/952 | 1593/3055 | 297/2056 |
+| 14 | 1/5 | 1/6 | 3/5 | 87/524 |
+
+The values a and u follow from the previous spectral floor formula, without using the 64-case calculation.
+
+**Sharper boundary term.** Put D=P+R. The bilinear form c_i=e_i^T S M e_i can be written u_i^T X_i v_i, with X_i=D^-1/2 M D^-1/2 a PSD contraction on P, u_i=D^1/2 S e_i, v_i=D^1/2 e_i. Since ||X_i-I/2||<=1/2,
+
+    c_i <= (R_ii + sqrt((S R)_ii*(3/4+R_ii)))/2
+         <= (d+sqrt(a*d*(3/4+d)))/2.
+
+Use rational upper bounds q'=37/250,7/40 respectively (square the inequalities). For c_i>=0, Cauchy-Schwarz for M and N gives d_i>=c_i^2/(3/4+d), e_i>=c_i^2/d. Thus the boundary term is bounded below by g*c_i^3-2c_i^2, g=1/d+1/(3/4+d). Its negative minimum is -Bplus where Bplus=2x^2-g*x^3, x=min(q',4/(3g)). For c_i<0 retain the earlier -q/8 bound and d_i+e_i<=(1+a)q, giving the lower bound -Bminus where Bminus=((1+a)/8+1/32)q^2. The whole boundary sum is at least -4 max(Bplus,Bminus).
+
+**Trace-coupled B term.** Write c=tr C. The B internal dw sum is c-tr(TNT). Cauchy-Schwarz in the positive trace form yields tr(TNT)=tr(N T^2)>=(tr(N T))^2/tr N=c^2/tr N>=c^2/z. If tr N=0 then c=0 and the perturbation vanishes. Hence for the negative bracket beta=1/32-p/2 the B contribution is at least beta*(c-c^2/z), not merely beta*c. This improvement is useful near the largest possible contrast trace, where the old bound unnecessarily charged a large B loss.
+
+Combining with the A coefficient alpha=(1-a)*(2u-ap/2), the saving is bounded below by
+
+    1/4 + (-1/2+alpha+beta)c - beta*c^2/z
+          -4 max(Bplus,Bminus), 0<=c<=z.
+
+The quadratic has nonnegative second coefficient because beta<0; minimize at its stationary point clipped to [0,z]. For the two displayed profiles the minimizing point is z. This yields positive saving lower bounds (approximately 0.0644587 and 0.0055204 respectively).
+
+**Cap score at t=14.** The previous dense spectral bound works at t=13 with n=14. At t=14, sharpen its inverse trace by retaining the first moment of the coupling vector from A97 Section 2. In A139's root-separated block matrix on 1-perp, [[a_r,v^T],[v,C_r]], use a_r=nk/N, V=||v||^2=n/N*(k-k^2/N), N=t,k=4,n=N+1. If H is the number of missing edges among the four ports, the complement degrees are d_p=N-8,d_n=N-9. A positive row-ratio test gives adjacency spectral radius at most
+
+    rho_A=min_{r=1,1.01,...,2} max(h+(d_p-h)/r, d_n-l+l*r),
+    h=min(d_p,3,H), l=min(d_n,4).
+
+Thus C_r has eigenvalues in [ell,u_r]=[9-rho_A,min(n,9+rho_A)], since on the interior zero-sum subspace its quadratic form is 9I plus complement adjacency and also a compression of the full unit Laplacian. Its coupling spectral mean is
+
+    mu_v=(8k-k(k-1)+2H-2k^2/N+k^3/N^2)/(k-k^2/N).
+
+This follows directly by expanding the quadratic form on the centered port indicator. For j=1,2,3 convexity of x^(-j) bounds v^T C_r^(-j) v by
+
+    W_j=V*((u_r-mu_v)/ell^j+(mu_v-ell)/u_r^j)/(u_r-ell).
+
+The Schur complement s=a_r-v^T C_r^-1 v is at least z_r=a_r-W_1>0. The block inverse squared-trace is at most
+
+    U_C + (1+W_2)^2/z_r^2 + 2 W_3/z_r,
+
+where U_C is the original exact centered-variance bound for tr(C_r^-2), using ell. Apply A139's completing-square bound, retaining the root square as before. Checking H=0..6 by rational arithmetic gives J0(A+)<=max_H J_H, and J_H-(N-1)a0-2m0 < -1/100 for all H (the weakest is H=0, approximately -0.0127271). Thus the positive t=14 saving suffices. The exact certificate records the rational bounds and margins for every H and both trace profiles.
+
+This proves the stated all-order composition for every matching all-degree-eight shore of orders **9 through 14**. The trace-coupled improvement is independent of the order of the opposite connected shore, and preserves the strict unit-dual margin. No new original-problem count change. Exact certificate: ../sims/dense_four_shore_trace48.py.
