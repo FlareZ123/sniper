@@ -26,7 +26,7 @@ On the other hand, if G has diameter D, then
 
 Here the two-sided parameter is the union of the + and - directed weak-reachability sets, with the same max-over-orientations convention as the source problem.
 
-Thus, for every fixed t, the two-sided weak parameter is unbounded on graphs with feedback vertex number at most t, even though the one-sided parameter is uniformly at most t+1. In particular no finite-valued comparison function of the one-sided weak parameter can bound the two-sided weak parameter on any such class with unbounded diameter.
+Thus, for every fixed t, the two-sided weak parameter is unbounded on connected graphs with feedback vertex number at most t and unbounded diameter, even though the one-sided parameter is uniformly at most t+1. More generally, the upper bound depends only on the maximum feedback vertex number of a component, not the sum over components. In particular no finite-valued comparison function of the one-sided weak parameter can bound the two-sided weak parameter on any such class with unbounded component diameter.
 
 ## Proof of the one-sided upper bound
 
@@ -68,7 +68,7 @@ Hence M≥ceil(log_2(D+2)). This holds for every ordering \sigma, and the chosen
 ## Scope and relation to Problem 3.5
 
 - The path-family counterexample in the main dossier is the t=0 special case.
-- The upper bound applies to every orientation and every radius; it is not restricted to orientations that are acyclic on all of G.
+- The upper bound applies to every orientation and every radius; it is not restricted to orientations that are acyclic on all of G. It sharpens componentwise to 1 plus the maximum component feedback vertex number.
 - The lower bound uses only a diametral path and works even when that path has chords.
 - This strengthens the graph-class robustness of the weak-half disproof. It does not settle the separate strong-coloring comparison or either strong factor-two question.
 - No new original-problem count is claimed. The result should be treated as a companion to the existing Problem 3.5 candidate, pending independent reconstruction and source-definition review.
