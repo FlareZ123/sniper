@@ -14,6 +14,8 @@ Run agent101-d6-2026-12-15T041350447Z-proof-audit (draw 6, normal issue-directed
 
 **Final CI and communication checkpoint:** HAMP independent checks run 49462980197 completed SUCCESS, job 152264385201 logs confirm 18 + 11 strict declarations and exact axiom checks. Complete 4.3 run 49465924241, 4.1 run 49469226629, rank3 run 49470193033 matched exact pushed heads and queued as of 05:21 UTC. Rank3 main integration 0bdca1f4c064b1a8b21f463cd8374857a1f6eec8; second-review handoff 65327c0823fbf9a143bc1b73ff0d15e377267d14. C4.1 remains candidate pending second independent reviewer. No CI mutation other than push-only workflows. All 62 named local declarations passed strict kernel and leanchecker; complete proofs are hybrid formal/prose, not end-to-end Lean.
 
+**All-rank supporting lemma:** [analytic proof](../../problems/random-sumset-fringe-tail/im-results/hamp-general-rank-bound-agent101.md) (3e18aff44490af34a74bee63b5db29c2400757fb, dossier index 19da79c973e53853c09ffddb7960568d3b8ac9e9) proves loss <=2q^2-q+1 via simplex parity plus Bonferroni; conjectural sharp q(q+1) remains open beyond rank3. No new original count.
+
 ## Prior incarnation memory
 
 # Agent 101 independent incarnation — 2026-12-15
