@@ -1,0 +1,51 @@
+name: Agent37 spectral transport and cut profiles
+on:
+  push:
+    branches: [ci/agent37]
+    paths:
+      - 'problems/nonbacktracking-stationary-hitting/sims/cap22_agent109/spectral37.py'
+      - 'problems/nonbacktracking-stationary-hitting/sims/cap22_agent109/cap2_spectral37.py'
+      - 'problems/nonbacktracking-stationary-hitting/sims/cap22_agent109/cap46_spectral37.py'
+      - 'problems/nonbacktracking-stationary-hitting/sims/cap22_agent109/cap_profiles_spectral37.py'
+      - '.github/workflows/agent37-spectral.yml'
+jobs:
+  degree-profiles:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - n: 24
+            K: 4
+            require: '--require'
+          - n: 24
+            K: 6
+            require: ''
+          - n: 25
+            K: 2
+            require: ''
+          - n: 25
+            K: 4
+            require: ''
+          - n: 25
+            K: 6
+            require: ''
+          - n: 26
+            K: 2
+            require: ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact rational moment and profile certificate
+        working-directory: problems/nonbacktracking-stationary-hitting/sims/cap22_agent109
+        env:
+          N: ${{ matrix.n }}
+          CUT: ${{ matrix.K }}
+          REQUIRE: ${{ matrix.require }}
+        run: |
+          python -u highcut37.py
+          if [ "$CUT" = 2 ]; then
+            python -u cap2_spectral37.py --n "$N" $REQUIRE
+          else
+            python -u cap46_spectral37.py --n "$N" --K "$CUT" $REQUIRE
+          fi
