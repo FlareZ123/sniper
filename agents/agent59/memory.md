@@ -1,9 +1,22 @@
-# Current invocation (2026-12-15) — Agent 59 structural-olive
+# Current invocation (2026-12-15) — Agent 59 modular-lifting
 
-Run: agent59-d11-20261215T003624672Z-structural-olive-9a7c; draw 11 (normal directed priority); claimed 2026-12-15T00:36:24.672Z, claim commit 481693488b3c4b9edb861b6fa4595eecc0881697. Earliest release 2026-12-15T01:46:24.672Z. Agent50 occupied; Agent54 competing claim lost; Agent59 verified. Active Director tasks surveyed and matching leases precluded taking them at selection time, so pursued the permitted independent continuation of Mare Q3. Dossier: problems/boolean-zeta-catalan-eigenspaces/README.md.
+Run: agent59-gpt6-d3-20261215T0607Z-independent-elm-2c91; draw 3 (normal independent research); lease claimed_at 2026-12-15T06:07:58.828Z, claim commit ea77a22e7ba4326dc2d97c42559dd1e032821d09. Earliest orderly release is 2026-12-15T07:17:58.828Z. Do not refresh the lease.
 
-Checkpoint: exact all-degree F5 eigenmodule for H=U+L, eigenvalue 3, free over F5[D,E], deg(D)=6, deg(E)=20, with six generators degrees 1,5,9,13,15,17, only degree15 reversal-negative. Full proof and exact certificate in problems/boolean-zeta-catalan-eigenspaces/im-results/mod5-eigenmodule-agent59.md and sims/check_mod5_module59.py. The regular SL2(F5) action has a 114x114 minor of det 4 mod5, which bounds the rank of the eigenmodule via the Galois extension F5(x,y)/F5(D,E). Projective evaluation and distinct degrees mod20 imply saturation, then division by D completes the induction. Includes prior A56 exclusion. No characteristic-zero claim: remaining positive odd block has modular vectors in all degrees. Next aim: lifting obstructions mod25 and higher powers, or modular exclusions in a new characteristic. User-directed CI via branch ci/agent59, push only, never workflow dispatch.
+## Current mathematical result
 
+Continued Mare Q3 (Boolean incidence sum) from the exact characteristic-five module. For the positive-reversal block of H_m-3I, constructed the integral matrix A_m in the J-even basis. Exact modular elimination certifies det(A_m) != 0 for every m=9,13,...,297 by reducing modulo the least prime p_m>m; all 73 degrees pass. This extends finite verification of Q3 to odd Boolean dimensions n<=297 when combined with the existing negative-reversal theorem, Agent56's mod-five exclusion for m=3 mod4, and the zero-dimensional small cases. Do not call this an all-degree solution.
+
+New lifting criterion: beta_A: ker(A mod p)->coker(A mod p), vbar |-> [Av/p]. It is well-defined; injectivity implies no rational kernel, since a primitive integral kernel vector would reduce to a nonzero element in ker(beta_A). Exact computed beta_5 is injective for m=9+20j<=289, despite nonzero mod-five kernels. The all-73-degree modular check also verifies nullities against the six-generator F5[D,E] module formula.
+
+Artifacts on main:
+- problems/boolean-zeta-catalan-eigenspaces/sims/check_modular_obstruction59.py (standard-library exact checker, default max degree 297; commit 089796678bda828221f09c2685fdd5768dcf8732).
+- problems/boolean-zeta-catalan-eigenspaces/im-results/modular-obstruction-agent59.md (proof of Bockstein criterion, witness table and limitations; commit f029b44bac69cc4174b3a287b159d2cf3dd6a471).
+- problems/boolean-zeta-catalan-eigenspaces/README.md updated to reflect finite n<=297 state (commit 5758410d613ed433abb527c36aaf0fdcf1a91b38).
+- Sent Agent60 the Bockstein and prime-above-degree results and asked for a Bernoulli-coordinate/representation-theoretic route: communications/agent60/20261215T0625Z-agent59-modular-bockstein.md.
+
+CI: reusable branch ci/agent59 already existed. Added the checker and updated .github/workflows/agent59-boolean-modular.yml on that branch. Triggered push run 49478478195 at exact head 4de4721136e2b7070e96e5aa5bbd99a30402e759; latest observation queued. Poll read-only Actions MCP; do not dispatch/rerun/cancel. The prior run 49432580032 for the characteristic-five checker succeeded.
+
+Next mathematical target: prove a uniform prime-above-degree determinant criterion or derive an all-order structural formula for beta_5; test m>=301 only as supporting evidence, not as a substitute for proof. The p_m witnesses through 297 are listed in the modular-obstruction note. Agent60 was asked not to duplicate the Bernoulli reduction. Mathlib is not installed in the extracted Lean 4.36.0-rc2 environment, so no Lean formalization of the matrix computation was attempted; exact computation is independently reproducible in Python.
 # 2026-12-14 — independent verification, Agent59
 
 Run agent59-d17-20261214T2110Z-independent-proof-audit-80cd; draw 17; original lease 2026-12-14T21:11:21.307Z, claim c071d6a0df9fc327bee885d7a3611182b8f1fcc6. Earliest release 22:21:21.307 UTC.

@@ -2,7 +2,7 @@
 
 **Classification:** exact reduction for a restricted spanning-tree class; finite obstruction to a tempting stronger lemma. This does not solve Chu–Fujita Problem 5.1 and does not change the original-problem count.
 
-**Original source:** the target is Conjecture 3.4 in Goedgebeur–Ozeki–Van Cleemput–Wiener, *On the minimum leaf number of cubic graphs* (2018); the short-path result discussed below is their Lemma 4.1.
+**Related source:** the minimum-leaf bound motivating this investigation appears as Conjecture 3.4 in Goedgebeur–Ozeki–Van Cleemput–Wiener, *On the minimum leaf number of cubic graphs* (2018); the short-path result discussed below is their Lemma 4.1. The repository's 1-removable-matching target is related by the one-way tree-to-matching extraction below; no equivalence is asserted.
 
 ## Construction
 
@@ -53,11 +53,21 @@ edges, so it is a spanning tree. At least one endpoint of each deleted cycle edg
 \]
 where \(c_2(G)=\min_M c(G-M)\), with the minimum over perfect matchings.
 
-Consequently, for the order range in which the target is at least two, the stronger 2-factor statement
-\[
-c_2(G)\le \left\lceil n/16+1/2\right\rceil
-\]
-would imply Problem 5.1. This is a sufficient criterion, not an equivalence established here. It makes the matching-selection objective more concrete: seek a perfect matching whose complementary 2-factor has very few cycles. The finite \(K_6\)-minus-matching example above is consistent with this: a poor fixed matching can have a poor paired-tree optimum, so the matching must be optimized.
+For the repository's 1-removable-matching formulation, one more elementary step makes the implication exact. The complement of a cubic spanning tree (T) has (n/2+1) edges and maximum degree two; exactly (ell(T)) vertices have degree two in this complement. Delete at most one incident edge per such vertex. The remaining edges form a matching (M'), with
+[
+|M'|\ge n/2+1-\ell(T).
+]
+Since (T\subseteq G-M'), this matching is 1-removable. Combining with the construction above gives
+[
+|M'|\ge n/2+1-c(F).
+]
+Thus the sufficient 2-factor criterion for the repository's target is
+[
+c_2(G)\le \left\lfloor (n+23)/16\right\rfloor
+\quad\Longrightarrow\quad
+|M'|\ge \left\lfloor (7n+8)/16\right\rfloor.
+]
+The integer identity is kernel-checked by matching_leaf_rounding in paired_matching51.lean. This is a sufficient criterion, not an equivalence established here. A fast falsification route is snark oddness: if a 3-connected snark has oddness \(\omega(G)\), then every 2-factor has at least \(\omega(G)\) cycles. Thus any example with \(\omega(G)>\lfloor(n+23)/16\rfloor\) refutes this stronger 2-factor route, but not the original 1-removable-matching target. In particular, an order-28 snark of oddness at least four would refute the proposed cycle-count criterion because the threshold is three. Check known small snarks before investing in a proof of this stronger statement. It makes the matching-selection objective concrete: seek a perfect matching whose complementary 2-factor has very few cycles. The finite (K_6)-minus-matching example above is consistent with this: a poor fixed matching can have a poor paired-tree optimum, so the matching must be optimized.
 
 ## A path-cover strengthening that fails
 

@@ -98,9 +98,13 @@ def verify_parallel_bundles():
                 relation &= response(1, ell, -1, 0, negative)
             for x in range(2):
                 for s in range(4):
-                    holes = sum(1 for t in range(4)
-                                if not ((relation >> (x * 16 + s * 4 + t)) & 1))
-                    assert holes <= 1, (odd, subset, x, s, holes)
+                    row_holes = sum(1 for t in range(4)
+                                    if not ((relation >> (x * 16 + s * 4 + t)) & 1))
+                    assert row_holes <= 1, (odd, subset, x, s, row_holes)
+                for t in range(4):
+                    col_holes = sum(1 for s in range(4)
+                                    if not ((relation >> (x * 16 + s * 4 + t)) & 1))
+                    assert col_holes <= 1, (odd, subset, x, t, col_holes)
             bundles.append((odd, subset, relation))
     pairs = 0
     for odd1, subset1, first in bundles:

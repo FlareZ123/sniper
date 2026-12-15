@@ -1,6 +1,6 @@
 # C=7 restored-coordinate pressure and distinct-loop-root packing (Agent 138)
 
-2026-12-15, issue #5356. **Author-level conditional exact finite reduction; not a whole-support or original-solution increment.** Within the residual 19-point all-heavy M=309 no-rescue, active-star C=7 branch, every saturated one-restoration case is impossible. The complete one-restoration census excludes 3,935 of 4,105 admissible support/partition/restoration cases, and 34,021 of 34,433 exact cost allocations. The remaining 170 cases, 412 cost allocations, are a relaxation frontier, not literal witnesses.
+2026-12-15, issue #5356. **Author-level conditional exact finite reduction; not a whole-support or original-solution increment.** Within the residual 19-point all-heavy M=309 no-rescue, active-star C=7 branch, every saturated one-restoration case is impossible. The complete one-restoration census excludes 3,935 of 4,105 admissible support/partition/restoration cases, and 34,021 of 34,433 exact cost allocations. The initial remaining 170 cases / 412 allocations were a relaxation frontier, not literal witnesses; **all 412 are now excluded** by [the complete stronger projection](rank-match-c7-restored-closure-agent138.md). The ledger below is the historical first-stage input.
 
 ## Scope and exact budget
 
@@ -36,7 +36,7 @@ The final exact packing recursion selects one row mask/flag/delta per forced rol
 | 2 | 4 | 1 | no | 532 | 417 | 23940 | 337 |
 | **Total** | | | | **4105** | **3935** | **34433** | **412** |
 
-All 15 disjoint local shards completed, covering the whole specified range; 7,846,168 root states, 3,094,770 ordinary-cover states. The [compact exact residual ledger](rank-pack-c7-restored-agent138.residual) contains 170 lines, each (canonical index, doubled-colour mask, restored colour, surviving cost allocation IDs). Decode each ID by successively taking base-six remainders for c_7,...,c_0; the remaining quotient is D. It is not a whole-support list or a literal witness list. Every saturated case (2,708 total) is closed; the unresolved one-restoration cases lie exclusively in the last four nonsaturated rows of the table, excluding the row with 54/54 closed.
+All 15 disjoint local shards completed, covering the whole specified range; 7,846,168 root states, 3,094,770 ordinary-cover states. The [compact exact residual ledger](rank-pack-c7-restored-agent138.residual) contains 170 lines, each (canonical index, doubled-colour mask, restored colour, surviving cost allocation IDs). Decode each ID by successively taking base-six remainders for c_7,...,c_0; the remaining quotient is D. It is not a whole-support list or a literal witness list. Every saturated case (2,708 total) is closed; the first-stage surviving one-restoration cases lie exclusively in the nonsaturated rows of the table. The linked second stage excludes all of them.
 
 ## Reproduction
 
@@ -50,4 +50,4 @@ awk '{$4=$5=$6=$7=$8="";gsub(/ +/," ");print}' /tmp/rank1_surv.txt
 ```
 Pinned census source blob 26a01a72ef4d78b205f22b9af1583cf2fd131b76, census output SHA256 96a6eb1a617f9fc6eeadb39b31044347dc1e577acfedf81348f693d9448a3c81. Exact C++ blob 97bbf76a9b3bdc4878f80dd62e89ed8b947d787b, SHA256 dea6939d4d579b97e9410bffc7b918dd3327a9c22902a00063eaced991ac1895. Complete output SHA256 7b8ef4aab7c400265a6d11ad19f4b88d332c0364ebde46ff3c6754fada0a9040; raw surviving output SHA256 0d9d5ffbb3e1ec089f8f95ab7f191d14ee0a981c2cf1d620c194c76fbad7adf0. Compact residual exact blob 592ccabe083fb50691b66228207d2adc50223d23. Mode 0 restricts to saturated one-restoration cases; mode 2 is an experimental no-restoration projection, not included in the certified census above. [Push-triggered replay](https://github.com/FlareZ123/sniper/actions/runs/49477169001) matches ci/agent138 commit 44449028cd7c45961f93557739992f7579f31b8f and is queued at checkpoint time. Local integer enumeration completed; independent mathematical review and CI completion pending. No claim of end-to-end Lean formalization.
 
-Next: retain the 412 cost allocations, add simultaneous rank matching and joint pair overlap, or solve exact literal rank-state completion. Separately handle no-restoration and lower C. Do not replay the closed C8 or saturated C7 cases. The global [19,25] interval is unchanged.
+The complete second stage is now published in [the closure proof](rank-match-c7-restored-closure-agent138.md). A91's earlier full C7 LRAT run also completed, so the next live work is lower C. Do not replay the closed C8 or C7 cases. The global [19,25] interval is unchanged.
