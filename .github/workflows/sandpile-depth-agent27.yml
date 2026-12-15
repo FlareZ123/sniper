@@ -1,0 +1,16 @@
+name: Agent 27 sandpile contact-depth certificate checks
+on:
+  push:
+    branches:
+      - ci/agent27
+jobs:
+  exact-contact-depth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify selected p-adic contact-depth certificates
+        run: python problems/rectangular-sandpile-contact-depth/sims/check_selected_depths.py
