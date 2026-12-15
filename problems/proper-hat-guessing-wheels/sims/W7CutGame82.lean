@@ -126,6 +126,11 @@ theorem pairBadWord_of_unhit (g : Rule) (h k : Q) (w : Word)
 
 /-- Any winning seven-rim rule induces, for every absent-hub pair,
     the two reachability cuts of the seven-phase pair graph. -/
+/-- The pairwise necessary condition used by the W7 reduction. -/
+def PairCondition (g : Rule) : Prop :=
+  ∀ w h k, proper w → absent w h → absent w k → h ≠ k →
+    ∃ i, hit g w h i ∨ hit g w k i
+
 theorem pair_condition_has_cuts (g : Rule) (hpair : PairCondition g) (h k : Q) (hne : h ≠ k) :
     ∃ P Q, W7Cut105.Cut (W7Cut105.Edge (pairBadEdge g h k)) P Q := by
   apply (W7Cut105.cut_iff_no_bad_word (H := pairBadEdge g h k)).2
@@ -210,11 +215,6 @@ theorem pair_condition_has_cuts (g : Rule) (hpair : PairCondition g) (h k : Q) (
   rcases hi with hi | hi
   · exact (noHits i).1 hi
   · exact (noHits i).2 hi
-
-/-- The pairwise necessary condition used by the W7 reduction. -/
-def PairCondition (g : Rule) : Prop :=
-  ∀ w h k, proper w → absent w h → absent w k → h ≠ k →
-    ∃ i, hit g w h i ∨ hit g w k i
 
 /-- The abstract pair-cut criterion is exactly equivalent to PairCondition;
     this theorem does not identify the pairwise relaxation with full game wins. -/
