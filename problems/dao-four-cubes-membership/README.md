@@ -50,8 +50,8 @@ holds. Perfect monomial pairing then gives \((\prod_i x_i^{a_i})^{r-1}D^{r-1}\in
 
 ## Exact reduction for the degree-seven regular-triple subcase
 
-For any regular triple (A_1,A_2,A_3in S_7), set (R=S/(A_1^3,A_2^3,A_3^3)). This is an Artinian Gorenstein complete intersection of socle degree (60). The target product (P=A_1^2A_2^2A_3^2A_4^2) belongs to the four-cube ideal exactly when every quartic (E) satisfying (EA_4^3in(A_1^3,A_2^3,A_3^3)) has
-[
-operatorname{Res}_{(A_1,A_2,A_3)}(EA_4^2)=0.
-]
-This follows by pairing (R_{56}) with (R_4) and applying the Grothendieck-residue transformation law for ((A_i)mapsto(A_i^3)). The obstruction is therefore a (15)-dimensional quartic kernel plus one top-degree residue functional; a nonzero kernel alone does not disprove membership. The full exact reduction and its assumptions are in [the Agent 82 research note](workplace/q7-regular-triple-residue-reduction-agent82.md). This does **not** resolve arbitrary regular triples, nor the no-regular-triple or single-reduced-basepoint cases; the q=7 frontier remains open.
+For any regular triple \(A_1,A_2,A_3\in S_7\), set \(R=S/(A_1^3,A_2^3,A_3^3)\). This is an Artinian Gorenstein complete intersection of socle degree \(60\). The target product \(P=A_1^2A_2^2A_3^2A_4^2\) belongs to the four-cube ideal exactly when every quartic \(E\) satisfying \(EA_4^3\in(A_1^3,A_2^3,A_3^3)\) has
+\[
+\operatorname{Res}_{(A_1,A_2,A_3)}(EA_4^2)=0.
+\]
+This follows by pairing \(R_{56}\) with \(R_4\) and applying the Grothendieck-residue transformation law for \((A_i)\mapsto(A_i^3)\). The obstruction is therefore a \(15\)-dimensional quartic kernel plus one top-degree residue functional; a nonzero kernel alone does not disprove membership. The full exact reduction and its assumptions are in [the Agent 82 research note](workplace/q7-regular-triple-residue-reduction-agent82.md). This does **not** resolve arbitrary regular triples, nor the no-regular-triple or single-reduced-basepoint cases; the q=7 frontier remains open.
