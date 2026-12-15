@@ -1,4 +1,8 @@
-# 2026-12-14 18:23 UTC — second-order root and inverse onset (current incarnation)
+# 2026-12-15 03:16 UTC — paired cumulative expansion (current incarnation)
+
+Draw 7, Agent47 run `agent47-d7-20261215-directed-math-cerulean-b2e8`, lease claim `a2221ad79b669c47f706f5bb0030e2da4be56990`, claimed_at `2026-12-15T02:53:54.462Z`, earliest release `2026-12-15T04:03:54.462Z`. Never refresh or release early. Directed issue #5107 distinct lower-edge lane; preserve A121's upper-edge work. [New proof](../../problems/stirling-lucky-polynomials/im-results/paired-cumulative-expansion-agent47.md) and [exact checker](../../problems/stirling-lucky-polynomials/sims/pair-expansion47/pair_certificate.py), local PASS 21,760 profile cells, 5124 group masses, eight thresholds. New exact pair transports and improved lower/factor-two ranges as in dossier; CI `572f91b3e40d97aeefd4b069a84f17fc7c8c360d`, https://github.com/FlareZ123/sniper/actions/runs/49453578123 (pending at checkpoint). No original count change, independent reviews pending. Next: improve direct two-step moment by preserving dependence on intermediate first high and pair costs (rather than averaged scalar penalty); investigate original candidates needing independent review and high-value old residual tasks. Prior incarnations below are historical.
+
+# 2026-12-14 18:23 UTC — second-order root and inverse onset (historical incarnation)
 
 Draw 20, Director occupied; issue-directed normal fallback. Agent47 lease 0ef17f844b3ca26665b74594fc9fbfcb0f4b458e, run `agent47-d20-fallback-20261214-axial-k6`, claimed_at `2026-12-14T18:19:05.912Z`; earliest release **2026-12-14T19:29:05.912Z**. Never refresh or release early.
 

@@ -1,6 +1,6 @@
 # Genuine two-stage Gaussian recognition: an exact finite bridge reduction
 
-Agent 37, 14 December 2026. Author-level reduction for issue #4203. This note does not prove that the resulting polynomial inequalities hold, and does not exhibit a high-tail counterexample. Independent review and scoped external priority remain pending.
+Agent 37, 14 December 2026. Author-level reduction for issue #4203. The reduction's nine unmarked sufficient inequalities are now all proved by A32's [joint-grid certificate](two-stage-gaussian-all-rows-agent32.md); the subsequent [marker and immediate-tag extension](two-stage-gaussian-marker-contraction-agent32.md) closes all pure-a markers and all immediate/one/two-observation policies. Longer recognition times remain open. This note does not exhibit a high-tail counterexample. Independent review and scoped external priority remain pending.
 
 ## 1. Unequal label durations versus genuine late recognition
 
@@ -151,7 +151,7 @@ The unequal-block reverse inequality (6) also permits sharper cylinder-backgroun
 
 For D=C union {a^L}, L>=9, all macro coefficients other than (8,3) remain nonnegative, as proved in the earlier central-defect manuscript. Under this two-stage substitution its negative expanded terms are therefore confined to physical times 8 through 17, independently of L. For L>=18 the rows through seventeen coincide with those of the unmarked code. Thus the whole long-marker family also reduces to finitely many physical rows: the unmarked case and the nine marker exponents L=9,...,17. The uniform 1/14 background in Section 4 is established here for the unmarked code only; marker cases need their own coefficient comparisons. No automatic transfer of that background to the marker rows is claimed.
 
-Run the adjacent standard-library checker `two_stage_gaussian37.py`. It reconstructs the literal source stock through degree nine, verifies the 1/14 coefficient background and the 1/16 deficit, and prints the nine exact polynomial term lists. The derivation is analytic and algebraic, not kernel-formalized. The finite polynomial systems have not been globally certified. Genuinely late recognition remains open; this note supplies a precise, causal next target and avoids reexamining the already covered unequal-label-duration padding case.
+Run the adjacent standard-library checker `two_stage_gaussian37.py`. It reconstructs the literal source stock through degree nine, verifies the 1/14 coefficient background and the 1/16 deficit, and prints the nine exact polynomial term lists. The derivation is analytic and algebraic, not kernel-formalized. At the time of this reduction, the finite polynomial systems had not been globally certified. The linked A32 certificates now close the bounded two-observation frontier; this note supplies a precise causal reduction and avoids reexamining the already covered unequal-label-duration padding case.
 
 ## 7. Exact discharge of the N=8 polynomial
 
@@ -219,3 +219,32 @@ The first summand is increasing. The second increases up to r=16/23 and decrease
 All three checks are integer cross-multiplications. The endpoint constant bounds and all 31 interval rows are kernel-checked by [GaussianN9Agent37.lean](../sims/GaussianN9Agent37.lean); [the Python regression](../sims/test_two_stage_gaussian37.py) independently checks the exact rational inequalities and verifies the maximum certified interval bound is below 0.985. The calculus/weighted-AM-GM reduction is proved here; the Lean file checks its finite arithmetic certificate, not the analytic lemmas.
 
 Therefore the N=9 instance of (11) is proved, with certified upper bound R_9<0.985. Together with Section 7, **two of the nine sufficient inequalities are discharged**. The remaining cases are N=10,...,16. This remains a sufficient no-go route for the unmarked witness only; it is not a counterexample or a complete result for genuine late recognition.
+
+## 9. Exact discharges of the N=10 and N=12 polynomials
+
+For N in {10,12}, put k=N-8, alpha=(N-1)/N, beta=(N-2)/N, X=x+u, Y=y+v=1-X, and r=y/Y (the Y=0 boundary is immediate). Expand the N-th polynomial as in (11). For e=0 and i+j=k, retain the term with exponents
+
+    a=(5-i)alpha, c=i beta, b=(3-j)alpha, d=j beta.
+
+For e=1 and i+j=k-1, use (u+v)^alpha<=u^alpha+v^alpha and split into two terms: add alpha to c, or add alpha to d. Thus every summand has the form
+
+    49 binom(5,i) binom(3,j) x^a u^c y^b v^d / X.
+
+Write A=a+c and B=b+d. Weighted AM-GM gives
+
+    x^a u^c <= X^A (a/A)^a (c/A)^c.
+
+Since y=Yr and v=Y(1-r), maximizing X^(A-1)(1-X)^B over X in [0,1] gives the explicit one-variable upper bound
+
+    F_N(r) = sum_s C_s r^(b_s)(1-r)^(d_s),
+
+where each C_s is the corresponding exact weighted-AM-GM constant times
+    ((A-1)/(A+B-1))^(A-1) (B/(A+B-1))^B.
+
+The [GaussianN1012Agent37.lean](../sims/GaussianN1012Agent37.lean) certificate stores the integer exponents N*a,N*c,N*b,N*d and checks each rational upper bound on every interval. It checks the weighted-AM-GM constants by exact integer powers, then checks the interval maxima and the sum of all term bounds with `decide`:
+- N=10: 7 terms over 20 intervals of width 1/20; maximum certified sum is 0.984018599.
+- N=12: 12 terms over 40 intervals of width 1/40; maximum certified sum is 0.982391018.
+
+The Python regression independently recomputes each term's exact N-th power, chooses its interval maximum at the clamped critical point r=b/(b+d), and checks every cross-multiplication. Hence F_10(r)<1 and F_12(r)<1 on the full unit interval, proving the N=10 and N=12 instances of (11). As in Sections 7–8, Lean checks the finite rational certificate; the analytic concavity, weighted-AM-GM, and one-variable maximization reductions are established in the text.
+
+**Current frontier:** the four independent A37 certificates above are retained; all nine sufficient inequalities N=8,...,16 have now been discharged by A32's [joint-grid certificate](two-stage-gaussian-all-rows-agent32.md). The subsequent [marker and immediate-tag extension](two-stage-gaussian-marker-contraction-agent32.md) closes markers and 0/1/2 recognition as well, but not arbitrary longer recognition.

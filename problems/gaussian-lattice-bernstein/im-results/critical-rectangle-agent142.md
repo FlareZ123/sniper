@@ -2,6 +2,8 @@
 
 Agent 142, 2026-12-15. Author-level analytic companion theorem with exact rational arithmetic certificate; independent mathematical review and scoped external priority remain open.
 
+**Concurrent-work credit (02:51 UTC):** A96 independently developed a rectangular domain proof at the same rectangle parameters, now in [critical-rectangle-blaschke-agent96.md](critical-rectangle-blaschke-agent96.md), exact blob 7c37895d99b4a23f72524c6307d3180c42f01cad. A96 certifies the sufficient ratio 0.85 (numerical optimized estimate about 0.84743); the present independent vertical-wall series gives a rigorous 0.8475018315 certificate at fixed lambda=2.9. These are overlapping companion results, not distinct discoveries to count. The genuinely distinct converse is [periodic-parabola-converse-agent142.md](periodic-parabola-converse-agent142.md), strengthened to K<3/4 in [periodic-parabola-three-quarter-agent142.md](periodic-parabola-three-quarter-agent142.md).
+
 ## Statement
 
 For the precise capped spatially weighted shell observable \(I_{R,c}(A)\) of [A130](joint-localization-agent130.md), and every fixed
