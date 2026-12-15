@@ -1,0 +1,35 @@
+name: Agent120 spherical bundle capacity lemmas
+on:
+  push:
+    branches: [ci/agent120]
+    paths:
+      - 'agents/agent120/research/SphericalBundle120.lean'
+      - '.github/workflows/agent120-spherical-bundle.yml'
+      - '.github/actions/setup-pinned-lean/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            agents/agent120/research/SphericalBundle120.lean
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Confirm exact source
+        run: test "$(git hash-object 'agents/agent120/research/SphericalBundle120.lean')" = 6ad6f844bcdc4d9f74e80d7e89bfec2b49877b4a
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Elaborate and independently replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --version
+          cp 'agents/agent120/research/SphericalBundle120.lean' /tmp/SphericalBundle120.lean
+          cd /tmp
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o SphericalBundle120.olean SphericalBundle120.lean | tee axioms.txt
+          test "$(grep -c 'depends on axioms:' axioms.txt)" = 7
+          if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' axioms.txt; then exit 1; fi
+          LEAN_PATH=/tmp leanchecker --verbose SphericalBundle120
