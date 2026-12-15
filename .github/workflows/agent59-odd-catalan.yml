@@ -1,0 +1,24 @@
+name: Agent59 odd Catalan proof exact diagnostics
+on:
+  push:
+    branches:
+      - ci/agent59
+    paths:
+      - 'problems/boolean-zeta-catalan-eigenspaces/sims/check_odd_catalan59.py'
+      - 'problems/boolean-zeta-catalan-eigenspaces/results/odd-catalan-agent59.md'
+      - '.github/workflows/agent59-odd-catalan.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact rational Padé, Racah and Boolean block diagnostics
+        run: python problems/boolean-zeta-catalan-eigenspaces/sims/check_odd_catalan59.py --max-k 24
