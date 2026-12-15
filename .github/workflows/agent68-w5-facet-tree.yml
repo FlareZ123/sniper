@@ -8,6 +8,7 @@ on:
       - .github/workflows/agent68-w5-facet-tree.yml
       - problems/ouyang-unbounded-avoiding-set/sims/W5FacetTree68.lean
       - problems/ouyang-unbounded-avoiding-set/sims/W5CleanFacet68.lean
+      - problems/ouyang-unbounded-avoiding-set/sims/W5WeightedFacet68.lean
 
 permissions:
   contents: read
@@ -31,11 +32,11 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Kernel-check both scalar implications
+      - name: Kernel-check all scalar implications
         run: |
           set -euo pipefail
           lean --version
-          for source in problems/ouyang-unbounded-avoiding-set/sims/W5FacetTree68.lean problems/ouyang-unbounded-avoiding-set/sims/W5CleanFacet68.lean; do
+          for source in problems/ouyang-unbounded-avoiding-set/sims/W5FacetTree68.lean problems/ouyang-unbounded-avoiding-set/sims/W5CleanFacet68.lean problems/ouyang-unbounded-avoiding-set/sims/W5WeightedFacet68.lean; do
             timeout 120 lean "$source" | tee "$RUNNER_TEMP/$(basename "$source").log"
             if grep -Eq 'sorryAx|Classical.choice' "$RUNNER_TEMP/$(basename "$source").log"; then
               echo "Unexpected axiom in scalar certificate" >&2
