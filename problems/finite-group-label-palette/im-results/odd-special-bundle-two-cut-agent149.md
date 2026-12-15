@@ -52,7 +52,7 @@ For Z={v,a,b}, there are three costly spins. Choose the center's favorable side 
  D\ge 8-2q-12+8+4\ge 0.
 \]
 
-The subsets containing at most one costly leaf are covered by A42's one-cost rule and aligned center-leaf estimate. A center-leaf pair has cut exactly six (both degrees are four and the star edge is single), so its complement is connected because every component boundary is at least four. The genuine star edge supplies the required alignment. Four-divisibility of D upgrades the pair lower bound D≥−2 to D≥0. Thus an odd 1+3 / 3+1 split cannot support an unsolved special bundle.
+The subsets containing at most one costly leaf are covered by A42's one-cost rule and aligned center-leaf estimate. A center-leaf pair has cut exactly six (both degrees are four and the star edge is single), so its complement is connected because every component boundary is at least four. The genuine star edge supplies the required alignment. Since the complement is connected, q=0, and the pair deficit is at least 6−8+2=0. Thus an odd 1+3 / 3+1 split cannot support an unsolved special bundle.
 
 If H-{a,b} is connected, A42's original argument applies. Thus **any surviving disconnected special-bundle obstruction must have the balanced profile (2,2;2,2)**. This removes the odd-split case without assuming simple-support 3-vertex-connectivity.
 
