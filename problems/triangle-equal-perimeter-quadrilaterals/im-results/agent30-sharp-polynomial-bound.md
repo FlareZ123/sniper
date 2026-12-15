@@ -31,4 +31,14 @@ Since (y+bz\ge0), this proves (B(y,z)\ge c yz^3). Consequently the stronger shar
 P(x,y,z)\ge 3z^4+17xz^3+\left(5-\frac{3\sqrt3}{4}\right)yz^3.
 \]
 The coefficient (c\) is optimal: equality in the (y)-block occurs at (y=az), (z>0). The simpler rational coefficient (29/8\) above is a lower-cost certificate.
+\n\nEquivalently, with
+\[
+R_x=32x^3y+4x^3z+64x^2y^2+2x^2yz+24x^2z^2
++40xy^3+12xy^2z+3xyz^2,
+\]
+the entire polynomial has the exact decomposition
+\[
+P=3z^4+17xz^3+c yz^3+R_x+8y(y-az)^2(y+bz).
+\]
+Every remainder term is nonnegative on the source domain. For (z>0), equality in this weighted bound occurs at (x=0) and either (y=0) or (y=az); this also certifies that (c) cannot be increased.
 \n\nThis strengthens the positivity conclusion in the A119 short-perimeter case: it gives an explicit sharp margin, and it avoids proving positivity of the quartic core in isolation because the positive (6y^3z+4yz^3) terms should be grouped with it. This identity is an analytic algebraic certificate; the current core-only Lean file formalizes a different exact SOS identity and the natural-number specialization, not this sharper real-domain bound.
