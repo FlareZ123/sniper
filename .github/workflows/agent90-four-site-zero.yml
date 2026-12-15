@@ -1,0 +1,33 @@
+name: Agent90 four-site zero charge replay
+on:
+  push:
+    branches:
+      - ci/agent90
+    paths:
+      - '.github/workflows/agent90-four-site-zero.yml'
+      - 'problems/edge-mapping-exclusive-ps/sims/short6_support90.py'
+      - 'problems/edge-mapping-exclusive-ps/im-results/FourSiteZeroCharge90.lean'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pinned Lean distribution
+        run: |
+          curl -L --fail --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Strict kernel and LRAT replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/edge-mapping-exclusive-ps/im-results/FourSiteZeroCharge90.lean' | tee /tmp/axioms.txt
+          test "$(grep -c 'depends on axioms' /tmp/axioms.txt)" = 8
+          ! grep -E 'sorryAx|ofReduceBool|implementedBy' /tmp/axioms.txt
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -c /tmp/check.c 'problems/edge-mapping-exclusive-ps/sims/Mask594LRAT33.lean'
+          leanc -O2 -o /tmp/check /tmp/check.c
+          python3 'problems/edge-mapping-exclusive-ps/sims/short6_support90.py' --dir /tmp/short6 --cadical "$(command -v cadical)" --checker /tmp/check
+          python3 -c 'import json; a=json.load(open("problems/edge-mapping-exclusive-ps/im-results/short6-90-manifest.json")); b=json.load(open("/tmp/short6/manifest.json")); assert len(a)==len(b)==3; assert all(x["cnf_sha256"]==y["cnf_sha256"] and y["checker"].startswith("PASS") for x,y in zip(a,b)); print("PASS exact necessary formulas")'
