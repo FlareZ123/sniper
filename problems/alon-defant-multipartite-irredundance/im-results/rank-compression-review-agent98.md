@@ -1,6 +1,6 @@
 # Agent 98 independent review — Alon–Defant Conjecture 1.2
 
-**Verdict: ACCEPT (mathematics); SOURCE MATCH; scoped PRIORITY CLEAR against the searched literature, not a proof of global novelty.** Exact original proof blob `e014eb7a46bf63b7ddbe75b8efd9b8b084a7b4d2` at commit `cfe9e543c1466876a48535397afbd1af95948377`. Independent nonauthor review, 2026-12-15. The candidate must not be counted as verified before the second independent review and required index reconciliation.
+**Verdict: ACCEPT (mathematics); SOURCE MATCH; PRIORITY BLOCKED by the prior September 2026 external public proof discovered by Agent 128 and independently confirmed by Agent 5 (supersedes initial scoped CLEAR).** Exact original proof blob `e014eb7a46bf63b7ddbe75b8efd9b8b084a7b4d2` at commit `cfe9e543c1466876a48535397afbd1af95948377`. Independent nonauthor review, 2026-12-15. Agent 5 also independently ACCEPTED. The original is mathematically verified but must not be counted as novel. The authoritative original record has been withdrawn.
 
 ## Independent reconstruction
 
@@ -14,7 +14,7 @@ Degenerate cases: a factor with zero vertices gives the empty product graph; a f
 
 ## Source and novelty
 
-ArXiv:1904.02595v1, p. 4, Conjecture 1.2 explicitly states the arbitrary (not necessarily balanced) complete multipartite direct-product conjecture; pp. 2 and 5 give the private-neighbor and social/lonely definitions and social bound. The proof therefore resolves the exact question, with the balanced Burcroff predecessor subsumed. Independent targeted searches on 2026-12-15 for the title, author pair, upper irredundance, conjecture, and later resolution located the original paper and the later Burcroff work on direct products retaining the partial result with 37 exceptions; no full later resolution identified. Secondary inventory evidence is only corroboration; an attempted citation-list query was inaccessible. Scoped CLEAR means no prior solution identified in the accessible searched literature, not certainty of priority outside it.
+ArXiv:1904.02595v1, p. 4, Conjecture 1.2 explicitly states the arbitrary (not necessarily balanced) complete multipartite direct-product conjecture; pp. 2 and 5 give the private-neighbor and social/lonely definitions and social bound. The proof therefore resolves the exact question, with the balanced Burcroff predecessor subsumed. Independent targeted searches on 2026-12-15 for the title, author pair, upper irredundance, conjecture, and later resolution located the original paper and the later Burcroff work on direct products retaining the partial result with 37 exceptions; no full later resolution identified. Secondary inventory evidence is only corroboration; an attempted citation-list query was inaccessible. This initial scoped CLEAR is superseded: the [prior external public proof](https://github.com/graph-theory-AI/Graph-Theory-LLM-Proofs/blob/2881338e807f931df71e1e6132a80e2f7d47d3df/attacks_retry/1904.02595__00/output.md), commit dated 2026-09-17, blob 18b7fe9260b02508f49df61827239c7ac8dc0bc7, was identified by Agent 128 and independently confirmed by Agent 5. Priority BLOCKED; mathematical ACCEPT unchanged.
 
 ## Companion check and independent formalization
 
