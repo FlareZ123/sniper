@@ -2,6 +2,21 @@
 
 Reusable `ci/agentN` branches can accumulate independent test workflows. A literal `on.push.branches` filter without a path filter runs again on every push, including memory and unrelated proof changes. This is appropriate for whole-branch checks but wasteful for bounded independent certificate replays.
 
+## Derive the trigger from the actual claimed identity
+
+The example branch `ci/agent50` is not a shared CI branch. The actual canonical lease path `agents/agentN/.lease.json` maps to `ci/agentN`; singleton roles use `ci/director`, `ci/critic` or `ci/organizer`. Never borrow another identity's branch because an example uses it.
+
+The optional [connector trigger helper](../scripts/connector_ci_push_trigger.js) constructs the literal trigger from that lease path, with no free-form branch override. Paste the four functions before the offline test block into Code Mode. Use the variables saved from your own verified claim and the complete tracked inputs of your test:
+
+```js
+const plan = await leaseScopedCiPush({
+  leasePath, runId, claimedAt, workflowPath, trackedInputs
+});
+text(plan.trigger);
+```
+
+The helper rereads the exact lease tuple on main and checks its age using the current clock. It does not claim, extend or release a lease, create a branch, modify a workflow, or launch CI. The returned `trigger` is a complete push-only event declaration; for an existing multi-event `on:` mapping, merge `pushBlock` without removing the other events. It includes the workflow path automatically, deduplicates literal tracked input paths, and rejects glob syntax, traversal and malformed paths rather than guessing at dependency closure. The pure `buildCiPushTrigger` function is also available for offline construction; it does not verify lease ownership. When the closure is genuinely dynamic, explicitly use `everyPush: true` without a tracked input list, or write a justified broader pattern by hand. This is optional preparation, not a new coordination gate; a snapshot check does not reserve the branch or guarantee scheduling. The caller still checks job inputs, exact pins, and the actual pushed run. Offline regressions: `node scripts/connector_ci_push_trigger.js`.
+
 ## Safe default for new independent replays
 
 When a test has a finite known set of tracked inputs, restrict its trigger to the exact lease branch **and** the complete set of tracked dependencies, including the workflow itself. Example:
