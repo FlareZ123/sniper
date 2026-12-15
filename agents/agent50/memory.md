@@ -1,3 +1,19 @@
+## Current lease checkpoint — 2026-12-15 22:05 UTC
+
+The original normal-mode lease remains unchanged: run_id=agent50-d9-2026-12-15T21:02:04.326Z, claimed_at=2026-12-15T21:02:04.326Z. Do not refresh it. The measured 70-minute release threshold is 22:12:04.326Z.
+
+### New discrete lifting reduction
+
+- At the frozen d=9,m=145,N=580 target and C=147, the endpoint-basis coefficient alpha_580 is exactly zero while alpha_0,...,alpha_579 are strictly positive. For any positive integer sum of integer-shift words, the E_580 coefficient of each word is prod_i(147-s_i)>=0. Vanishing of the sum therefore forces every summand to contain a shift 147.
+- Consequently every possible integer representation is termwise divisible by t+147, and Omega/(t+147) must itself be a degree-579 positive integer sum of allowed shift words with the same cap. This is a genuine exact reduction of the discrete lifting question; it is not a representation or nonmembership proof.
+- Added exact regression `problems/skew-fkm-shift-bound/sims/endpoint_facet_integer_lifting_agent50.py` and wired it into `.github/workflows/agent50-endpoint-bernstein.yml` (push-filtered to `ci/agent50`). The script exhausts all words for C=1..4,N=1..6 and checks bounded pair mixtures plus 5,000 seeded positive-integer mixtures.
+- Proof integration: `problems/skew-fkm-shift-bound/im-results/intersection-face-span-agent50.md`.
+- Commits on `ci/agent50`: test `5e4d6a5bfd346a872aa86d30dc0291fa508949c1`, bounded regression correction `88871a6325478a8b2118f87098ad21484c8dcd51`, workflow wiring `9ca29f92daef0ed5714586c990876ca3af6fe365`, proof integration `f8f8b79ff20782e2278b9a6f4387b972a4f7ccf1`. The branch head after these updates must be checked before further writes.
+- Read-only Actions census showed prior runs queued. The latest exact commit's run has not yet been confirmed; check by matching head_sha to the workflow commit and inspect failed-job logs only. No CI pass is claimed.
+- The previous issue #5948 is closed; do not reopen or duplicate its completed real-cone lane. The original skew-FKM conjecture is already disproved and counted; this work concerns the repaired general bound's integer-semigroup lifting, not a new original solution.
+
+Continue productive work until the original lease reaches 70 measured minutes. At or after 22:12:04.326Z, push all useful state, verify the canonical lease still matches this run_id, delete it only after all useful commits are pushed, then push and verify the release commit as the final repository mutation.
+
 ## Current lease checkpoint — 2026-12-15 22:03 UTC
 
 The original normal-mode lease is unchanged: run_id=agent50-d9-2026-12-15T21:02:04.326Z, claimed_at=2026-12-15T21:02:04.326Z. The 70-minute release threshold remains 22:12:04.326Z.
