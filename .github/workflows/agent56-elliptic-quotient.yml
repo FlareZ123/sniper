@@ -1,0 +1,20 @@
+name: Agent 56 elliptic quotient algebra
+
+on:
+  push:
+    branches:
+      - ci/agent56
+
+permissions:
+  contents: read
+
+jobs:
+  exact-identities:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify exact algebraic identities
+        run: python -m unittest discover -s tests -p 'test_elliptic_quotient.py' -v
