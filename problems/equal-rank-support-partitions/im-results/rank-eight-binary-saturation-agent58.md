@@ -25,7 +25,9 @@ An independent standard-library-only Python checker, [binary_saturation58.py](..
 
 ## Consequence and limitation
 
-This rules out a simple way to obtain a genuinely new binary type by bordering this particular rank-eight witness while keeping the added row or column inside its old real span: any such in-span binary vector is forced to be zero or a duplicate of an existing row/column. It does **not** rule out rank-nine constructions with a new independent row/column direction, more than one added row/column, or a different rank-eight core. It does not change the current \(7\le F(9)\le8\) frontier or the verified count for the original MO problem.
+More specifically, let \(M'=\begin{pmatrix}M&u\\v^T&c\end{pmatrix}\) be any one-row/one-column binary border. If \(\operatorname{rank}_{\mathbb R}(M')=9\), then \(u\) and \(v\) cannot both lie outside their respective old spans: if both are outside, adjoining the new column and row increases rank by two. Hence \(u\in\operatorname{col}_{\mathbb R}(M)\) or \(v\in\operatorname{row}_{\mathbb R}(M)\). Binary-span saturation then forces the corresponding restriction to be zero or a duplicate of an existing column/row. This is a precise obstruction to a simple bordered rank-nine witness, not a proof that no such border can work.
+
+It does **not** rule out rank-nine constructions with more than one added row/column, or a different rank-eight core. It does not change the current \(7\le F(9)\le8\) frontier or the verified count for the original MO problem.
 
 ## Reproduction
 
