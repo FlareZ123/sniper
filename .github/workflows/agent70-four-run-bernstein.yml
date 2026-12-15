@@ -1,0 +1,20 @@
+name: Agent70 linear four-run Bernstein conductor
+on:
+  push:
+    branches: [ci/agent70]
+    paths:
+      - 'problems/skew-fkm-shift-bound/sims/bernstein_four_run70.py'
+      - '.github/workflows/agent70-four-run-bernstein.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/skew-fkm-shift-bound
+      - name: Replay exact integer constructions
+        run: python3 problems/skew-fkm-shift-bound/sims/bernstein_four_run70.py
