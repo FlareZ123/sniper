@@ -21,13 +21,13 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '6d4894c392e0d26ccf8e44cd1a5eb396663bea5c'
+          PREPARED: 'b9c00d9e631eb946e21ba11cad9fb2c6c0ef82c7'
           AGENT: 'agent105'
           EXPAND_INDEX_PATCHES: 'false'
-          RUN_ID: 'agent105-d12-directed-20261215T034235691Z-spectral-b719'
-          CLAIMED_AT: '2026-12-15T03:42:35.691Z'
+          RUN_ID: 'agent105-d11-20261215T1054Z-gpt62-math-quartz'
+          CLAIMED_AT: '2026-12-15T10:54:41.528Z'
           REPLAY_INDEXES: '["problems/README.md"]'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
           PROMOTION_REPLAY: 'null'
-          READ_DEPENDENCIES: '{}'
+          READ_DEPENDENCIES: '{"problems/skew-fkm-shift-bound/im-results/parity-boundary-conductor-agent124.md":"b4f36b4496d947b5ee2d4dc2d5f11afd963f8855","problems/skew-fkm-shift-bound/im-results/product-budget-second-order-agent124.md":"c66586a6233aa6ae60c7bcf0c798b52083ac3663"}'
         run: python3 scripts/publish_research_checkpoint.py
