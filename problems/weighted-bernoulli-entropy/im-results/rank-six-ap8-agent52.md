@@ -11,7 +11,7 @@ Z_p=\sum_{i=0}^7 (\alpha+i\beta)B_i,
 \]
 Then the Shannon entropy \(H(Z_p)\) is strictly concave on \(0<p<1\).
 
-The collision space of this eight-weight list has dimension exactly six. Thus this gives a concrete rank-six, active-size-eight case, below the previously established general rank-six cutoff 41. Translation by \(\alpha\) and scaling by \(\beta\) do not affect the collision partition.
+The collision space of this eight-weight list has dimension exactly six, and its largest equal-sum fibre has multiplicity eight. Thus this gives a concrete rank-six, active-size-eight case, below the previously established general rank-six cutoff 41 and just beyond the existing rank-independent homogeneous-fibre theorem for multiplicity at most seven (the multiplicity-at-most-twelve theorem only applies at sufficiently large n). Translation by \(\alpha\) and scaling by \(\beta\) do not affect the collision partition.
 
 ## Proof
 
