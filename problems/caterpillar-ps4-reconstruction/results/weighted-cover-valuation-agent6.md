@@ -4,70 +4,70 @@
 
 ## Statement
 
-Let a caterpillar have spine path (P_s), where (s\geq4), and let (L_i\geq1) be the number of leaves attached to spine vertex (i). Define
+Let a caterpillar have spine path \(P_s\), where \(s\geq4\), and let \(L_i\geq1\) be the number of leaves attached to spine vertex (i). Define
 \\[
 B=\{i:L_i\geq2\},
 \\]
-and let (P_s[B]) denote the subgraph induced by these spine positions. It is a disjoint union of paths. Write
+and let \(P_s[B]\) denote the subgraph induced by these spine positions. It is a disjoint union of paths. Write
 \\[
-\tau(B)=\tau(P_s[B])
+\tau(B)=\tau\(P_s[B]\)
 =\sum_{R}\left\lfloor\frac{|R|}{2}\right\rfloor,
 \\]
 where the sum is over maximal consecutive runs (R) of positions in (B).
 
 For
 \\[
-F_4(q)=[t^4]Z_T(1,q,q^2,q^3,0,\ldots;t),
+F_4(q)=[t^4]Z_T\(1,q,q^2,q^3,0,\ldots;t\),
 \\]
 the exact valuation is
 \\[
-\boxed{\operatorname{val}(F_4)=s+\max\{3,\tau(B)+1\}.}
+\boxed{\operatorname{val}\(F_4\)=s+\max\{3,\tau(B)+1\}.}
 \\]
 Thus the first nonzero degree depends on the leaf-count vector only through the positions carrying at least two leaves, and through the minimum vertex-cover number of their induced path subgraph.
 
 **Corollaries.**
-- If every (L_i\geq2), then (B=[s]), (\tau(B)=\lfloor s/2\rfloor\), and the formula gives (s+\lfloor s/2\rfloor+1), sharpening the previous dense-class statement to all (s\geq4).
-- If every (L_i=1), then (B=\varnothing), so the valuation is (s+3).
-- More generally, each maximal run of positions with at least two leaves contributes (\lfloor |R|/2\rfloor) to the statistic. Isolated such positions do not increase the valuation beyond the universal (s+3) floor.
+- If every \(L_i\geq2\), then \(B=[s]\), (\tau(B)=\lfloor s/2\rfloor\), and the formula gives \(s+\lfloor s/2\rfloor+1\), sharpening the previous dense-class statement to all \(s\geq4\).
+- If every \(L_i=1\), then \(B=\varnothing\), so the valuation is (s+3).
+- More generally, each maximal run of positions with at least two leaves contributes \(\lfloor |R|/2\rfloor\) to the statistic. Isolated such positions do not increase the valuation beyond the universal (s+3) floor.
 
 ## Proof
 
-A proper surjective four-colouring uses each colour (0,1,2,3) at least once. Let (c_i\) be the colour of spine vertex (i), and let (S=\{i:c_i\ne1\}\). Since adjacent spine vertices cannot both have colour 1, (S) is a vertex cover of (P_s).
+A proper surjective four-colouring uses each colour (0,1,2,3) at least once. Let \(c_i\\) be the colour of spine vertex (i), and let \(S=\{i:c_i\ne1\}\\). Since adjacent spine vertices cannot both have colour 1, (S) is a vertex cover of \(P_s\).
 
-For each spine block (the spine vertex and its (L_i) leaves), its total colour weight is bounded below as follows:
-- if (i\notin S), then (c_i=1), so the block weight is at least 1;
-- if (i\in S\cap B), then the block weight is at least 2: this is immediate for (c_i=2,3), while (c_i=0) forces all (L_i\geq2) leaves to have positive colours;
-- if (i\in S\setminus B), then (L_i=1), and the block weight is at least 1.
+For each spine block (the spine vertex and its \(L_i\) leaves), its total colour weight is bounded below as follows:
+- if \(i\notin S\), then \(c_i=1\), so the block weight is at least 1;
+- if \(i\in S\cap B\), then the block weight is at least 2: this is immediate for \(c_i=2,3\), while \(c_i=0\) forces all \(L_i\geq2\) leaves to have positive colours;
+- if \(i\in S\setminus B\), then \(L_i=1\), and the block weight is at least 1.
 
-Consequently, if (k=|S\cap B|), the total weight is at least (s+k).
+Consequently, if \(k=|S\cap B|\), the total weight is at least (s+k).
 
-We need the additional surjectivity costs. Write (a_i) for the block weight minus its just-stated baseline (1 off (S\cap B), 2 on (S\cap B)); each (a_i\geq0).
+We need the additional surjectivity costs. Write \(a_i\) for the block weight minus its just-stated baseline (1 off \(S\cap B\), 2 on \(S\cap B\)); each \(a_i\geq0\).
 
-If (k\geq2), the occurrence of colour 3 forces (\sum_i a_i\geq1): a spine 3 costs at least one more than the baseline of its block, and a leaf 3 costs still more. Hence the total weight is at least (s+k+1).
+If \(k\geq2\), the occurrence of colour 3 forces \(\sum_i a_i\geq1\): a spine 3 costs at least one more than the baseline of its block, and a leaf 3 costs still more. Hence the total weight is at least (s+k+1).
 
-If (k=1), let (j) be the unique position in (S\cap B). The colours 2 and 3 cannot both be supplied at baseline cost: if 3 is on the spine at (j), colour 2 must occur either on a singleton-leaf spine block or on a leaf, adding at least one further unit; if 3 is elsewhere, its block contributes at least two extra units unless it is on (j), the preceding case. Thus (\sum_i a_i\geq2), and the total is at least (s+3).
+If \(k=1\), let (j) be the unique position in \(S\cap B\). The colours 2 and 3 cannot both be supplied at baseline cost: if 3 is on the spine at (j), colour 2 must occur either on a singleton-leaf spine block or on a leaf, adding at least one further unit; if 3 is elsewhere, its block contributes at least two extra units unless it is on (j), the preceding case. Thus \(\sum_i a_i\geq2\), and the total is at least (s+3).
 
-If (k=0), every selected spine position has exactly one leaf. Both colours 2 and 3 must then be supplied by spine vertices in (S) or by leaves. A spine 2 costs at least one above its block baseline, a spine 3 costs at least two, a leaf 2 costs at least one, and a leaf 3 costs at least two. They cannot be supplied by the same vertex, so (\sum_i a_i\geq3). The total is again at least (s+3).
+If \(k=0\), every selected spine position has exactly one leaf. Both colours 2 and 3 must then be supplied by spine vertices in (S) or by leaves. A spine 2 costs at least one above its block baseline, a spine 3 costs at least two, a leaf 2 costs at least one, and a leaf 3 costs at least two. They cannot be supplied by the same vertex, so \(\sum_i a_i\geq3\). The total is again at least (s+3).
 
 It follows that every surjective proper colouring has weight at least
 \\[
 s+\max\{3,k+1\}.
 \\]
-Since (S\cap B) is a vertex cover of (P_s[B]), (k\geq\tau(B)). This proves the claimed lower bound.
+Since \(S\cap B\) is a vertex cover of \(P_s[B]\), (k\geq\tau(B)). This proves the claimed lower bound.
 
-For equality, choose a minimum vertex cover C of P_s[B]. If B is nonempty, set S=([s] \\ B) union C; this covers every edge meeting a singleton position and every edge with both endpoints in B. Also S intersect B=C, so k=|C|=tau(B). Its complement is B\\C, which is nonempty because a minimum vertex cover of a nonempty disjoint union of paths never contains every vertex. If B is empty, choose an ordinary minimum vertex cover of P_s, which has size floor(s/2) and nonempty complement. In either case S is a vertex cover of P_s; since s>=4, it has at least two vertices and its complement is nonempty.
+For equality, choose a minimum vertex cover C of P_s[B]. If B is nonempty, set S=\([s] \\ B\) union C; this covers every edge meeting a singleton position and every edge with both endpoints in B. Also S intersect B=C, so k=|C|=tau(B). Its complement is B\\C, which is nonempty because a minimum vertex cover of a nonempty disjoint union of paths never contains every vertex. If B is empty, choose an ordinary minimum vertex cover of P_s, which has size floor(s/2) and nonempty complement. In either case S is a vertex cover of P_s; since s>=4, it has at least two vertices and its complement is nonempty.
 
-Now colour every spine vertex outside (S) by 1. If (k\geq2), choose two distinct vertices of (C), colour one 3 and one 2, and colour every other vertex of (C) by 2; colour the singleton positions in (S\setminus B) by 0. If (k=1), colour the unique vertex of (C) by 2, choose a distinct singleton position in (S\setminus B) and colour it 3, and colour the remaining singleton positions by 0. If (k=0), choose two distinct vertices of (S), colour them 2 and 3, and colour the remaining vertices of (S) by 0.
+Now colour every spine vertex outside (S) by 1. If \(k\geq2\), choose two distinct vertices of (C), colour one 3 and one 2, and colour every other vertex of (C) by 2; colour the singleton positions in \(S\setminus B\) by 0. If \(k=1\), colour the unique vertex of (C) by 2, choose a distinct singleton position in \(S\setminus B\) and colour it 3, and colour the remaining singleton positions by 0. If \(k=0\), choose two distinct vertices of (S), colour them 2 and 3, and colour the remaining vertices of (S) by 0.
 
-At a spine vertex coloured 0 (which necessarily has exactly one leaf), colour its leaf 1. Colour every other leaf 0. This gives a proper surjective four-colouring: colours 1 and 0 occur on the spine complement and its leaves, and colours 2 and 3 occur on the selected spine vertices. Its weight is exactly (s+\max\{3,k+1\}). Thus the lower bound is attained, proving the formula.
+At a spine vertex coloured 0 (which necessarily has exactly one leaf), colour its leaf 1. Colour every other leaf 0. This gives a proper surjective four-colouring: colours 1 and 0 occur on the spine complement and its leaves, and colours 2 and 3 occur on the selected spine vertices. Its weight is exactly \(s+\max\{3,k+1\}\). Thus the lower bound is attained, proving the formula.
 
-Finally, minimizing (k=|S\cap B|) over vertex covers (S\) of (P_s) gives exactly (\tau(P_s[B])). Any such (S\cap B) must cover every edge of the induced subgraph. Conversely, if (C\) is a minimum vertex cover of (P_s[B]), then (S=([s]\setminus B)\cup C) covers every edge of (P_s) and has (S\cap B=C). A path run of length (r) has minimum vertex-cover size \(\lfloor r/2\rfloor\), yielding the displayed run formula.
+Finally, minimizing \(k=|S\cap B|\) over vertex covers \(S\\) of \(P_s\) gives exactly (\tau\(P_s[B]\)). Any such \(S\cap B\) must cover every edge of the induced subgraph. Conversely, if \(C\\) is a minimum vertex cover of \(P_s[B]\), then (S=\([s]\setminus B\)\cup C) covers every edge of \(P_s\) and has \(S\cap B=C\). A path run of length (r) has minimum vertex-cover size \\(\lfloor r/2\rfloor\\), yielding the displayed run formula.
 
 ## Reproducibility and scope
 
-The exact transfer-DP regression is `sims/agent50/weighted_cover_valuation.py`. It enumerates all proper four-colourings through a spine-state dynamic program and compares the first surjective degree with the closed formula in 1,233 cases: all leaf vectors in \(\{1,2,3\}^s\) for (4\leq s\leq6), plus 60 deterministic nonuniform vectors at each (7\leq s\leq9). The experiment is corroboration; the proof above is analytic.
+The exact transfer-DP regression is `sims/agent50/weighted_cover_valuation.py`. It enumerates all proper four-colourings through a spine-state dynamic program and compares the first surjective degree with the closed formula in 1,233 cases: all leaf vectors in \\(\{1,2,3\}^s\\) for \(4\leq s\leq6\), plus 60 deterministic nonuniform vectors at each \(7\leq s\leq9\). The experiment is corroboration; the proof above is analytic.
 
-This result supplies a new cross-spine and mixed-leaf lower-degree invariant. It is not a reconstruction theorem: distinct leaf vectors can have the same (B\), and the full coefficient data beyond the valuation remain necessary.
+This result supplies a new cross-spine and mixed-leaf lower-degree invariant. It is not a reconstruction theorem: distinct leaf vectors can have the same \(B\\), and the full coefficient data beyond the valuation remain necessary.
 
 
 ## Leading coefficient when the weighted-cover number is at least two
@@ -76,15 +76,15 @@ Assume \(\tau(B)\geq2\), and let
 \[
 \mathcal C_B=\{S\subseteq[s]: S\text{ is a vertex cover of }P_s,\ |S\cap B|=\tau(B)\}.
 \]
-For \(S\in\mathcal C_B\) and \(p\in S\cap B\), let \(N(S,p;L)\) be the number of maps
+For \\(S\in\mathcal C_B\\) and \\(p\in S\cap B\\), let \(N(S,p;L)\) be the number of maps
 \[
 \psi:S\setminus\{p\}\longrightarrow\{0,2\}
 \]
 satisfying:
-1. \(\psi(i)=0\) for every \(i\in S\setminus B\) (these are the singleton-leaf positions);
-2. for \(i\in(S\cap B)\setminus\{p\}\), the value 0 is allowed exactly when \(L_i=2\), and otherwise \(\psi(i)=2\);
-3. adjacent selected positions receive different values: if \(i,i+1\in S\setminus\{p\}\), then \(\psi(i)\ne\psi(i+1)\);
-4. at least one value of \(\psi\) is 2.
+1. \(\psi(i)=0\) for every \\(i\in S\setminus B\\) (these are the singleton-leaf positions);
+2. for \(i\in\(S\cap B\)\setminus\{p\}\), the value 0 is allowed exactly when \\(L_i=2\\), and otherwise \(\psi(i)=2\);
+3. adjacent selected positions receive different values: if \\(i,i+1\in S\setminus\{p\}\\), then \(\psi(i)\ne\psi(i+1)\);
+4. at least one value of \\(\psi\\) is 2.
 
 Then the coefficient of the first nonzero term is exactly
 \[
@@ -92,6 +92,6 @@ Then the coefficient of the first nonzero term is exactly
 =\sum_{S\in\mathcal C_B}\ \sum_{p\in S\cap B}N(S,p;L).
 \]
 
-**Proof.** Equality in the valuation lower bound when \(\tau(B)\geq2\) forces \(S\cap B\) to be a minimum vertex cover of \(P_s[B]\), and forces the total excess over the block baselines to be exactly one. This can only be supplied by a spine vertex of colour 3 at a position \(p\in S\cap B\): a spine 3 at a singleton position, or a leaf 3, costs at least two extra units. Every other block must attain its baseline. At a singleton position in \(S\), this forces spine colour 0 and its unique leaf colour 1. At a position in \((S\cap B)\setminus\{p\}\), baseline 2 is attained either by spine colour 2 with all leaves 0, or by spine colour 0 with all leaves 1, the latter possible exactly when \(L_i=2\). The adjacent-spine properness condition is precisely condition 3. Surjectivity requires colour 2, giving condition 4; colours 0 and 1 already occur on the leaves and spine complement because \(B\setminus(S\cap B)\ne\varnothing\). Conversely every tuple \((S,p,\psi)\) counted above gives one proper surjective colouring of weight \(s+\tau(B)+1\). This is a bijection, proving the formula.
+**Proof.** Equality in the valuation lower bound when \(\tau(B)\geq2\) forces \\(S\cap B\\) to be a minimum vertex cover of \\(P_s[B]\\), and forces the total excess over the block baselines to be exactly one. This can only be supplied by a spine vertex of colour 3 at a position \\(p\in S\cap B\\): a spine 3 at a singleton position, or a leaf 3, costs at least two extra units. Every other block must attain its baseline. At a singleton position in \\(S\\), this forces spine colour 0 and its unique leaf colour 1. At a position in \(\(S\cap B\)\setminus\{p\}\), baseline 2 is attained either by spine colour 2 with all leaves 0, or by spine colour 0 with all leaves 1, the latter possible exactly when \\(L_i=2\\). The adjacent-spine properness condition is precisely condition 3. Surjectivity requires colour 2, giving condition 4; colours 0 and 1 already occur on the leaves and spine complement because \(B\setminus\(S\cap B\)\ne\varnothing\). Conversely every tuple \(\(S,p,\psi\)\) counted above gives one proper surjective colouring of weight \(s+\tau(B)+1\). This is a bijection, proving the formula.
 
-For \(B=[s]\), this specializes to the dense minimum-vertex-cover formula: zero is allowed at a selected position exactly when it has two leaves. For mixed singleton/doubleton/dense leaf patterns it additionally records which singleton positions must be zero and which doubleton positions can be zero.
+For \\(B=[s]\\), this specializes to the dense minimum-vertex-cover formula: zero is allowed at a selected position exactly when it has two leaves. For mixed singleton/doubleton/dense leaf patterns it additionally records which singleton positions must be zero and which doubleton positions can be zero.
