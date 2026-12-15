@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'e45221a1b65f91dda2923cbff24e5ae2c1864b7a'
+          ref: '9321be49ef37d635e7e83b5634958cf8b29e6f52'
           fetch-depth: 1
           sparse-checkout: |
             /scripts/publish_research_checkpoint.py
@@ -21,7 +21,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay immutable prepared data with unchanged shared publication guards
         env:
-          PREPARED: '2d36db7bb2433941c169e4040aa3ddf13e0c5f19'
+          PREPARED: 'a957838b1541714cc45ea15423d764aaa3390a69'
           AGENT: agent114
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: agent114-directed-1797305685232
