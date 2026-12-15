@@ -37,3 +37,28 @@ Chindelevitch–Harutyunyan, *Tournaments determined by three and five voters*, 
 The Paley local-regularity lemma is exact, but local regularity alone is insufficient for the A48 weighted full-gap construction. The all-prime Paley route is rejected. The score sequences arising from these Paley tournaments may still be realizable through other base tournaments; that separate question remains open.
 
 The useful narrowed question is to find regular unit three-ballot tournaments whose two neighborhoods at a distinguished vertex are regular, or to construct the desired score profiles without a locally regular base tournament. Any candidate must separately establish three-ballot realizability, regularity of the base tournament, and regularity of both distinguished neighborhoods. No original-problem count change is warranted.
+
+
+## Large-prime obstruction from Weil character sums
+
+The fixed 8-vertex obstruction H above occurs as an induced subtournament in Paley(p) for every prime p≥105000 with p≡3 (mod 4). In fact, the same bound embeds **any** prescribed tournament on eight vertices.
+
+Suppose k≤7 vertices a₁,…,a_k have already been chosen and the next vertex x must have prescribed orientations to all of them. Encode the required signs by ε_i∈{−1,+1}, so the indicator away from the old vertices is
+\[
+2^{-k}\prod_{i=1}^k(1+\epsilon_i\chi(x-a_i)).
+\]
+Summing over x∈F_p and expanding gives main term p/2^k. For each nonempty subset I⊆[k], the error term is a quadratic-character sum of the squarefree polynomial ∏_{i∈I}(X−a_i), and the Weil bound gives magnitude at most (|I|−1)√p. Therefore the total error is at most
+\[
+E_k\sqrt p,\qquad
+E_k=2^{-k}\sum_{s=1}^k\binom ks(s-1)
+=\frac{k}{2}-1+2^{-k}
+\le\frac{321}{128}.
+\]
+At most k old vertices must be discarded. The number of valid new choices is consequently at least
+\[
+\frac p{2^k}-E_k\sqrt p-k
+\ge\frac{p-321\sqrt p-896}{128}>0
+\]
+for p≥105000: indeed √p>324 and 324²−321·324−896=76>0. Thus the greedy embedding can be completed through all eight vertices.
+
+The character-sum input is the classical Weil bound for a nontrivial multiplicative character evaluated on a squarefree polynomial; see Lidl–Niederreiter, *Finite Fields*, 2nd ed., Theorem 5.41. This argument makes the all-prime Paley substitution fail for every sufficiently large prime, not merely at the isolated Paley(43) example. It still says nothing about whether the resulting score sequence can be realized using a different three-ballot base tournament.
