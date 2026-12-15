@@ -4,7 +4,7 @@
 
 ## Theorem
 
-Let \\(\\varphi^{-1}=(\\sqrt5-1)/2\\). For every fixed real \\(\\lambda\\) with \\(0<\\lambda<\\varphi^{-1}\\), there are arbitrarily large integers \\(t\\), integers \\(k=\\lceil\\lambda t\\rceil\\), and \\(K_t\\)-minor-free graphs \\(G_t\\) on \\(n_t\\geq t-1\\) vertices such that
+Let \\(\\varphi^{-1}=(\\sqrt5-1)/2\\). For every fixed real \\(\\lambda\\) with \\(0<\\lambda<\\varphi^{-1}\\), there are arbitrarily large integers \\(t\\), integers \\(k=\\lfloor\\lambda t\\rfloor+1\\), and \\(K_t\\)-minor-free graphs \\(G_t\\) on \\(n_t\\geq t-1\\) vertices such that
 \\[
 \\#K_k(G_t)>\\binom{t-2}{k-1}\\left(n_t-\\frac{(k-1)(t-1)}{k}\\right).
 \\]
@@ -16,11 +16,7 @@ Fix a sufficiently small \\(\\varepsilon>0\\), and put \\(m=\\lfloor\\varepsilon
 \\[
 G_t=K_{\\underbrace{2,\\ldots,2}_{s=2m+1},\\underbrace{1,\\ldots,1}_{u=t-2-3m}}.
 \\]
-The graph has \\(n=2s+u=t+m\\) vertices and \\(c=s+u=t-m-1\\) parts. Wood's complete-multipartite minor theorem states that its Hadwiger number is
-\\[
-\\min\\left\\{\\left\\lfloor\\frac{n+c}{2}\\right\\rfloor,\\,n-2+1\\right\\}.
-\\]
-Here \\(n+c=2t-1\\) and \\(n-1=t+m-1\\), so the Hadwiger number is \\(t-1\\); in particular \\(G_t\\) has no \\(K_t\\) minor.
+The graph has \\(n=2s+u=t+m\\) vertices and \\(c=s+u=t-m-1\\) parts. Wood's complete-multipartite minor theorem states that it has no \\(K_T\\) minor for \\(T=\\min\\{\\lfloor(n+c)/2\\rfloor+1,\\,n-n_1+2\\}\\), where \\(n_1\\) is its largest part. Here \\(n+c=2t-1\\) and \\(n_1=2\\), so \\(T=\\min\\{t,t+m\\}=t\\); hence \\(G_t\\) has no \\(K_t\\) minor.
 
 A clique chooses at most one vertex from each part. Hence
 \\[
@@ -35,7 +31,7 @@ Write \\(h(x)=-x\\log x-(1-x)\\log(1-x)\\) for binary entropy with natural logar
 \\[
 \\theta=\\frac{2\\lambda}{1+\\lambda}\\in(0,1).
 \\]
-Choose the single summand with \\(j=\\lfloor2\\varepsilon\\theta t\\rfloor\\). Stirling's formula gives
+Choose the single summand with \\(j=\\lfloor2\\varepsilon\\theta t\\rfloor\\), where \\(k=\\lfloor\\lambda t\\rfloor+1\\) so the strict source hypothesis \\(k>\\lambda t\\) is met. Stirling's formula gives
 \\[
 \\liminf_{t\\to\\infty}\\frac1t\\log C_t(\\lceil\\lambda t\\rceil)
 \\geq F_\\lambda(\\varepsilon),
@@ -67,7 +63,7 @@ we obtain \\(C_t(k)>(t+m)\\binom{t-2}{k-1}\\) for all sufficiently large \\(t\\)
 
 ## Exact finite certificate
 
-The executable test uses \\(t=50000,m=2500,k=30000,n=52500\\). Thus \\(G_t\\) has 5001 parts of size two and 42498 singleton parts. The exact integer sum has 5002 terms and satisfies
+The executable test uses \\(t=50000,m=2500,k=30000,n=52500\\). This finite witness has \\(k/t=0.6\\), so it directly excludes every threshold \\(\\lambda<0.6\\) (not \\(\\lambda=0.6\\)); the asymptotic theorem uses \\(k=\\lfloor\\lambda t\\rfloor+1\\) and excludes every fixed \\(\\lambda<\\varphi^{-1}\\). Thus \\(G_t\\) has 5001 parts of size two and 42498 singleton parts. The exact integer sum has 5002 terms and satisfies
 \\[
 C_t(30000)>52500\\binom{49998}{29999},
 \\]
@@ -84,3 +80,18 @@ the algebraic sign reduction used in the derivative test. It does not formalize 
 ## Relation to prior work and next step
 
 Wood's 2016 Conjecture 20 is the exact statement. Shi–Wei (arXiv:2408.12082, 2024; JLMS 112(6), e70399, 2025) give asymptotically sharp exponent bounds when \\(t-k\\gg\\log_2t\\), and their Appendix B obtains a counterexample for \\(k/t\\leq0.553\\) from the special case with no singleton parts. Allowing a positive density of singleton parts yields the derivative threshold \\(\\varphi^{-1}\\approx0.618034\\). The next decisive task is independent reconstruction of the entropy lower bound and a search for constructions beyond the matching-deletion family; the exact conjecture for some threshold at least \\(\\varphi^{-1}\\) remains open.
+
+
+## Exact saddlepoint optimum inside the matching-deletion family
+
+The golden-ratio threshold is not merely the derivative at the empty-matching endpoint. It is the exact exponential transition for this one-parameter family. Put \\(\\phi=(1+\\sqrt5)/2\\), so \\(1+\\phi=\\phi^2\\) and \\(1+2\\phi=\\phi^3\\). For every \\(\\varepsilon\\in[0,1/3]\\), the coefficient bound \\(C_t(k)\\leq P(\\phi)/\\phi^k\\) gives
+\\[
+\\limsup_{t\\to\\infty}t^{-1}\\log C_t(\\lfloor\\lambda t\\rfloor+1)
+\\leq (2-\\lambda)\\log\\phi.
+\\]
+For \\(4/(3\\phi^2)\\leq\\lambda\\leq1/\\phi\\), choose
+\\[
+\\varepsilon_*(\\lambda)=
+\\frac{\\lambda-1/\\phi}{4/\\phi^2-3/\\phi}\\in[0,1/3].
+\\]
+At this parameter, the coefficient saddlepoint is exactly \\(x=\\phi\\): the selected proportions in the size-two and singleton parts are \\(2\\phi/(1+2\\phi)=2/\\phi^2\\) and \\(\\phi/(1+\\phi)=1/\\phi\\), and their weighted sum is \\(\\lambda=4\\varepsilon_*/\\phi^2+(1-3\\varepsilon_*)/\\phi\\). Stirling's formula for the corresponding summand attains the upper exponent. Therefore the maximum exponential rate over this family is exactly \\((2-\\lambda)\\log\\phi\\) throughout this interval. Its difference from the binomial benchmark rate \\(h(\\lambda)\\) is positive for \\(\\lambda<1/\\phi\\), zero at \\(1/\\phi\\), and negative above it. This proves the matching-family threshold is sharp at exponential scale; it does not prove Wood's full graph-theoretic conjecture for \\(\\lambda\\geq1/\\phi\\).

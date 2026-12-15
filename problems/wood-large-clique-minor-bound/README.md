@@ -4,11 +4,11 @@
 
 ## Exact original problem
 
-For integers \\(n\\geq t-1\\), \\(3\\leq t\\), and \\(1\\leq k<t\\), let
+For integers \\(n>t-1\\), \\(3\\leq t\\), and \\(1\\leq k<t\\), let
 \\[
 \\operatorname{cliques}(n,t,k)=\\max\\{\\#K_k(G): |V(G)|=n,\\ K_t\\not\\preceq G\\},
 \\]
-where \\(K_t\\not\\preceq G\\) means that \\(G\\) has no \\(K_t\\) minor. Wood's Conjecture 20 asks whether there is a constant \\(\\lambda\\in[1/3,1)\\) such that, for every such \\(t,k,n\\) with \\(k\\geq\\lambda t\\),
+where \\(K_t\\not\\preceq G\\) means that \\(G\\) has no \\(K_t\\) minor. Wood's Conjecture 20 asks whether there is a constant \\(\\lambda\\in[1/3,1)\\) such that, for every such \\(t,k,n\\) with \\(k>\\lambda t\\),
 \\[
 \\operatorname{cliques}(n,t,k)\\leq
 \\binom{t-2}{k-1}\\left(n-\\frac{(k-1)(t-1)}{k}\\right).
@@ -27,7 +27,7 @@ References: [Shi–Wei arXiv record](https://arxiv.org/abs/2408.12082) · [publi
 
 ## Established in this dossier
 
-1. For each fixed \\(0<\\lambda<\\varphi^{-1}\\), a family of complete multipartite \\(K_t\\)-minor-free graphs violates Wood's inequality for all sufficiently large \\(t\\) at \\(k=\\lceil\\lambda t\\rceil\\). Hence any admissible threshold in Conjecture 20 must satisfy \\(\\lambda\\geq\\varphi^{-1}\\).
+1. For each fixed \\(0<\\lambda<\\varphi^{-1}\\), a family of complete multipartite \\(K_t\\)-minor-free graphs violates Wood's inequality for all sufficiently large \\(t\\) at \\(k=\\lfloor\\lambda t\\rfloor+1\\). Hence any admissible threshold in Conjecture 20 must satisfy \\(\\lambda\\geq\\varphi^{-1}\\).
 2. The construction is \\(H_{t,m}=K_{\\underbrace{2,\\ldots,2}_{2m+1},\\underbrace{1,\\ldots,1}_{t-2-3m}}\\), with \\(m=\\lfloor\\varepsilon t\\rfloor\\), for a sufficiently small fixed \\(\\varepsilon>0\\). It has \\(t+m\\) vertices and \\(t-m-1\\) parts. Wood's complete-multipartite minor criterion gives Hadwiger number exactly \\(t-1\\).
 3. An exact integer computation certifies a finite counterexample at \\((t,k,n,m)=(50000,30000,52500,2500)\\). The script uses no floating-point arithmetic.
 4. A Lean 4 core proof checks the polynomial identity underlying the entropy-threshold calculation. It does not formalize Stirling's theorem, the coefficient asymptotics, or the graph-minor criterion.

@@ -281,3 +281,8 @@ New author-level theorem in problems/wood-large-clique-minor-bound/im-results/wo
 Exact all-integer certificate: t=50000,m=2500,k=30000,n=52500, with 5001 parts of size 2 and 42498 singleton parts. Exact clique count exceeds n*binom(t-2,k-1), stronger than the finite-n conjectured RHS. Reproduce with problems/wood-large-clique-minor-bound/sims/wood_clique_counterexample_agent22.py. Core Lean 4.36.0-rc2 algebra identity in im-results/wood_phi_threshold_agent22.lean checks (1-x)(1+x)^2-1=x-x^2-x^3; entropy/Stirling and minor criterion are not formalized.
 
 Next: obtain two independent mathematical reviews; check exact floor/ceiling handling in the entropy argument; investigate whether non-multipartite graphs or more general multipartite part sizes push the obstruction beyond phi^{-1}; study whether the exact inequality holds for any lambda>=phi^{-1}. Do not promote this partial result to results/records or count it as a complete solution.
+
+
+Strict-source correction: Wood 2016, Conjecture 20, states k > lambda*t and n > t-1 (not weak inequalities). The asymptotic construction uses k=floor(lambda*t)+1. The finite witness at k/t=0.6 alone excludes thresholds lambda<0.6, not lambda=0.6. Wood's complete multipartite minor criterion is T=min(floor((n+c)/2)+1,n-n1+2); our construction has T=t.
+
+Further exact optimization: within the matching-deletion family, coefficient upper bound at x=phi gives exponent <=(2-lambda)log(phi). For lambda in [4/(3phi^2),1/phi], epsilon*=(lambda-1/phi)/(4/phi^2-3/phi) makes x=phi the saddlepoint, so this exponent is attained. It is above h(lambda) exactly below phi^{-1}; the transition is sharp for this family at exponential scale, not for all K_t-minor-free graphs.
