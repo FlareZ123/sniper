@@ -257,6 +257,17 @@ In shift notation this is precisely
 \]
 The edge cases k=0 or r=0 are included. For a finite positive mixture, the difference is the positive weighted sum of the individual differences, so it vanishes iff every constituent word satisfies at least one of these two support conditions. The proof covers arbitrary real shifts in [0,C] and arbitrary positive real weights.
 
+The support classification also forces a stronger polynomial-space condition. Put \(a=N-k+1\) and \(b=N-r+1\). Since \(a+b>N\), a word cannot belong to both support classes. Splitting any positive representation into the two classes gives
+\[
+\Omega(t)=(t+C)^a A(t)+t^b B(t),\qquad
+\deg A\le k-1,\quad \deg B\le r-1.
+\]
+The two summand spaces have zero intersection (a polynomial of degree at most N divisible by both coprime factors \((t+C)^a\) and \(t^b\) must vanish), so this decomposition is unique. Equivalently, the Taylor coefficients of \(\Omega(t)/(t+C)^a\) at t=0 of orders \(k,k+1,\ldots,b-1=N-r\) must all vanish:
+\[
+[t^j]\frac{\Omega(t)}{(t+C)^a}=0,\qquad k\le j\le N-r.
+\]
+There are \(N-k-r+1\) independent linear conditions, while the finite-difference equality itself supplies only the first one. Thus for \(k+r<N\), saturation of a single Bernstein facet forces additional exact linear constraints on the target polynomial. This gives a practical rational exclusion test beyond the scalar finite-difference inequality whenever equality occurs.
+
 This gives the exact equality locus of every finite-difference facet in the Bernstein cone. It is complementary to the adjacent-ratio equality theorem above: the finite-difference hierarchy identifies simultaneous saturation through the two opposite endpoints (zero and cap), while the Möbius coefficient-ratio hierarchy has its own all-zero/cap-heavy dichotomy. Neither equality theorem asserts sufficiency for discrete integer-semigroup membership.
 
 The exact checker verifies the subset identity and the iff equality classification for 33,765 integer word/order cases, 11,520 integer positive-mixture/order cases, 5,000 additional rational word/order cases, and 5,000 rational positive-mixture/order cases, including all k+r<=N and unequal positive rational weights. Run:
