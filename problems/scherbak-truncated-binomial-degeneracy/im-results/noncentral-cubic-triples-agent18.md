@@ -94,12 +94,12 @@ Thus every remaining noncentral cubic triple-root solution has both p and p+q co
 The earlier valuation estimate `q^3<729p/4` can be improved substantially. The exact identity gives both
 `p | k(k^2-9)` and `p+q | k(k^2-9)`. Since gcd(p,p+q)=1, their product divides:
 `p(p+q) | k(k^2-9)`.
-In particular p^2<k^3. We already know p>10000 and `q^3<729p/4`. These imply q/p<1/80: otherwise q^3>=p^3/512, which exceeds 729p/4 because p^2>93312. Therefore
+In particular p^2<k^3. We already know p>10000 and `q^3<729p/4`. These imply q/p<1/80: otherwise q^3>=p^3/512000, which exceeds 729p/4 because p^2>93312000. Therefore
 `k < 3p/q+3/2 < (483/160)(p/q)`.
 Combining with p^2<k^3 yields
 `q^3 < (483/160)^3 p < 28p`.
 
-Feed this improved estimate back once. Since q^3<28p and p>10000, q/p<1/150 (the contrary would give q^3>=p^3/337500>28p). Hence
+Feed this improved estimate back once. Since q^3<28p and p>10000, q/p<1/150 (the contrary would give q^3>=p^3/3375000>28p). Hence
 `k < (3+1/100)(p/q) = (301/100)(p/q)`,
 and consequently
 `q^3 < (301/100)^3 p = 27.270901 p`.
