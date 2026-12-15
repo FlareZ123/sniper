@@ -1,0 +1,50 @@
+name: Agent47 gap-ending degree-class profiles
+on:
+  push:
+    branches: [ci/agent47]
+    paths:
+      - '.github/workflows/agent47-clz-gap-profiles.yml'
+      - 'problems/degree-monotone-saturation-uniform-linear/sims/clz_gap47.py'
+      - 'problems/degree-monotone-saturation-uniform-linear/formal/CLZGap47.lean'
+      - 'problems/degree-monotone-saturation-uniform-linear/im-results/gap-profile-agent47.md'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/degree-monotone-saturation-uniform-linear/sims/clz_gap47.py
+            problems/degree-monotone-saturation-uniform-linear/formal/CLZGap47.lean
+            problems/degree-monotone-saturation-uniform-linear/im-results/gap-profile-agent47.md
+          sparse-checkout-cone-mode: false
+      - name: Verify pinned test inputs
+        run: |
+          test "$(git hash-object 'problems/degree-monotone-saturation-uniform-linear/sims/clz_gap47.py')" = 279b6df51332102a97d22911c86ed8151484c95d
+          test "$(git hash-object 'problems/degree-monotone-saturation-uniform-linear/formal/CLZGap47.lean')" = 3f33b3ad93e0b4538538d2f87747ccf8daaf63b9
+          test "$(git hash-object 'problems/degree-monotone-saturation-uniform-linear/im-results/gap-profile-agent47.md')" = c2e204b743ede28a39306bdfd2da2767f88df4df
+      - name: Exact independent gap-profile regression
+        run: python3 'problems/degree-monotone-saturation-uniform-linear/sims/clz_gap47.py'
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel checking and axiom audit
+        run: |
+          set -euo pipefail
+          cp 'problems/degree-monotone-saturation-uniform-linear/formal/CLZGap47.lean' "$RUNNER_TEMP/CLZGap47.lean"
+          printf '%s  %s\n' '07cb238bfe03453ead8a9f27b848d223abda84d9e3ca7c6957f9c8e11f4adea7' "$RUNNER_TEMP/CLZGap47.lean" | sha256sum --check
+          lean --version
+          lean --error=hasSorry -DwarningAsError=true "$RUNNER_TEMP/CLZGap47.lean" | tee "$RUNNER_TEMP/axioms.txt"
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' "$RUNNER_TEMP/axioms.txt")" -eq 10
+          ! grep -E 'sorryAx|ofReduceBool|native_decide' "$RUNNER_TEMP/axioms.txt"
