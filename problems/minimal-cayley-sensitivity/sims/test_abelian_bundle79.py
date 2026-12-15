@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# CI replay after registering this workflow on the default branch.
 """Finite regression for two reductions toward non-bipartite minimal Cayley graphs.
 
 1. In a finite abelian group with an inclusion-minimal generating tuple, a
