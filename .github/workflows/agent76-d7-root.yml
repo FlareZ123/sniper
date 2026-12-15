@@ -1,0 +1,52 @@
+name: Agent76 exact seven-edge shifted-root theorem
+on:
+  push:
+    branches: [ci/agent76]
+    paths:
+      - '.github/workflows/agent76-d7-root.yml'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/check_transport76.py'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/shifted_d7_cutoff76.py'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/shifted_fixed_d_finite27.cpp'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/shifted_d5_cutoff15.py'
+permissions:
+  contents: read
+jobs:
+  transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/nested-binomial-hypergraph-log-concavity/sims/
+      - name: Exact rational transport and analytic bounds
+        run: python3 problems/nested-binomial-hypergraph-log-concavity/sims/shifted_d7_cutoff76.py --constants-only
+  moving-edge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        range: [[1,6],[7,12],[13,18],[19,24],[25,30],[31,36],[37,42],[43,48],[49,54],[55,60],[61,66],[67,71],[72,72]]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/nested-binomial-hypergraph-log-concavity/sims/
+      - name: Exact moving-coordinate signs and projected initial errors
+        run: python3 problems/nested-binomial-hypergraph-log-concavity/sims/shifted_d7_cutoff76.py --first ${{ matrix.range[0] }} --last ${{ matrix.range[1] }}
+  finite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        start: [6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/nested-binomial-hypergraph-log-concavity/sims/
+      - name: Install GMP
+        run: sudo apt-get update -qq && sudo apt-get install -y libgmp-dev
+      - name: Build exact rational Horner certificate
+        run: g++ -O3 -std=c++17 problems/nested-binomial-hypergraph-log-concavity/sims/shifted_fixed_d_finite27.cpp -lgmpxx -lgmp -o /tmp/finite76
+      - name: Cover disjoint finite residual
+        run: /tmp/finite76 7 ${{ matrix.start }} 766 32
