@@ -1,0 +1,32 @@
+name: Agent118 ten-point MSTD kernel witnesses
+on:
+  push:
+    branches: [ci/agent118]
+    paths:
+      - 'problems/nathanson-mstd-affine-infinitude/sims/MSTD10Witnesses118.lean'
+      - '.github/workflows/agent118-mstd-witnesses.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nathanson-mstd-affine-infinitude/sims/MSTD10Witnesses118.lean
+            problems/nathanson-mstd-affine-infinitude/sims/MSTDRoots118.lean
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Check literal theorem source
+        run: |
+          lean --trust=0 -DwarningAsError=true problems/nathanson-mstd-affine-infinitude/sims/MSTDRoots118.lean
+          lean --trust=0 -DwarningAsError=true problems/nathanson-mstd-affine-infinitude/sims/MSTD10Witnesses118.lean
