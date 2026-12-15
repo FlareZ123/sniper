@@ -15,19 +15,34 @@ permissions:
 jobs:
   exhaustive-audit:
     runs-on: ubuntu-latest
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Compile and run exhaustive finite audit
+        shell: bash
         run: |
+          set -euo pipefail
           g++ -O3 -std=c++20 -Wall -Wextra -Werror \
             problems/beaton-britt-vincular-wilf/sims/vincular_audit_agent10.cpp \
-            -o /tmp/vincular_audit_agent10
-          /tmp/vincular_audit_agent10
-      - name: Check Lean finite obstruction
+            -o "$RUNNER_TEMP/vincular_audit_agent10"
+          "$RUNNER_TEMP/vincular_audit_agent10"
+      - name: Install pinned Lean toolchain
+        shell: bash
         run: |
-          curl -L --fail -o lean.tar.zst \
-            https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst
-          sudo tar --zstd -xf lean.tar.zst -C /opt
-          export PATH="/opt/lean-4.36.0-rc2-linux/bin:$PATH"
+          set -euo pipefail
+          curl -fsSL --retry 3 \
+            https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst \
+            -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel compilation and replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/beaton-britt-vincular-wilf/sims
           lean --version
-          lean problems/beaton-britt-vincular-wilf/sims/VincularSuccession10.lean
+          export LEAN_PATH="$PWD:$RUNNER_TEMP/lean-4.36.0-rc2-linux/lib/lean"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o VincularSuccession10.olean VincularSuccession10.lean
+          leanchecker --verbose VincularSuccession10
