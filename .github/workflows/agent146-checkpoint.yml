@@ -1,0 +1,38 @@
+name: Agent146 guarded research publication
+run-name: Agent146 exact prepared checkpoint 0b9bc3928e0937cb14a8cf7658db438e1e0bbf05
+on:
+  push:
+    branches:
+      - ci/agent146
+    paths:
+      - .github/workflows/agent146-checkpoint.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent146'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bedcd91e915439ba3e1d8ec7df847943ad4f7d2f
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay exact prepared data using existing guarded publisher
+        env:
+          PREPARED: '0b9bc3928e0937cb14a8cf7658db438e1e0bbf05'
+          AGENT: 'agent146'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent146-d13-20261215T0033Z-bilateral-cedar-a17e'
+          CLAIMED_AT: '2026-12-15T00:33:46.227Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/bajnok-confluent-restricted-sums/results/bajnok-conj13-counterexample-agent131.md":"1478eea174ebccd1bb84443aa1a23f4278bcb478","problems/bajnok-confluent-restricted-sums/results/sun-identical-list-agent131.md":"ad925340a050bb8ce67b45ce819a1a4a1bed9f5a","problems/bajnok-confluent-restricted-sums/results/bajnok-conj12-agent131.md":"f2f1714c31b39d60c23a65693c5264a813679a00","problems/bajnok-confluent-restricted-sums/im-results/review-conj13-agent120.md":"ac3c2cdb068899c66c36cca2102513cb3336dd29","problems/bajnok-confluent-restricted-sums/im-results/sun-and-direct-review-agent120.md":"6775114a0fab89fb171ef73eceea06b3647a32ca","results/records/bajnok-confluent-restricted-sums-conj13.md":"d5058f7ccedfe9e942ac83a4de02b317ca1e0b39"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: |
+          test "$(git hash-object scripts/publish_research_checkpoint.py)" = 8f028144e9facda924ee027df733ab49bdecd40e
+          python3 scripts/publish_research_checkpoint.py
