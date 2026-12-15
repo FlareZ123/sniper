@@ -1,4 +1,4 @@
-name: Agent 78 enumerate minimal rank-two failures
+name: Agent 78 lower caps with four certified literal exclusions
 on:
   push:
     branches:
@@ -9,10 +9,14 @@ jobs:
   explore:
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        rank: [2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            /problems/weighted-prefix-cardinality/sims/bayonet_minimal_failures78.py
+            /problems/weighted-prefix-cardinality/sims/bayonet_bounded_rank78.py
           sparse-checkout-cone-mode: false
-      - run: python3 problems/weighted-prefix-cardinality/sims/bayonet_minimal_failures78.py 2 30 0,2,1,1,2
+      - run: python3 problems/weighted-prefix-cardinality/sims/bayonet_bounded_rank78.py ${{ matrix.rank }} 30 0,2,1,1,2 0,2,1,1,1,2 0,2,1,0,3
