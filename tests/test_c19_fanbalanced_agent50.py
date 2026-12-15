@@ -77,18 +77,17 @@ def fan_interval_certificate(T, U, apex, n):
 
     common = (T & U) - fan
     left_index = {face: i for i, face in enumerate(left)}
-    reachable = {
-        i for i, face in enumerate(left) if face not in common
-    }
-    stack = list(reachable)
-    while stack:
-        i = stack.pop()
-        for j in adjacency[i]:
-            predecessor = match_right[j]
-            if predecessor not in reachable:
-                reachable.add(predecessor)
-                stack.append(predecessor)
-    r_star = common - {left[i] for i in reachable}
+    remaining = {left_index[face] for face in common}
+    changed = True
+    while changed:
+        changed = False
+        for i in tuple(remaining):
+            # Remove a common face as soon as one of its fan-conflict
+            # dependencies is matched to a nonremaining face.
+            if any(match_right[j] not in remaining for j in adjacency[i]):
+                remaining.remove(i)
+                changed = True
+    r_star = {left[i] for i in remaining}
     return len(left), len(right), common, r_star
 
 
