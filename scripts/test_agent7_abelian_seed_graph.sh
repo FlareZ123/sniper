@@ -4,6 +4,7 @@ set -euo pipefail
 src="problems/online-abelian-thue-game/sims/seed_graph33.cpp"
 verify="problems/online-abelian-thue-game/sims/verify_seed_graph33.py"
 g++ -O3 -std=c++17 -Wall -Wextra -Werror "$src" -o seed_graph33
+lean --trust=0 --error=hasSorry -DwarningAsError=true problems/online-abelian-thue-game/sims/PathMatchingAgent7.lean
 
 # Try to improve Agent33's published 116-move upper bound using the
 # first-exit component plus matching refinement (mode 2). A 115 certificate
