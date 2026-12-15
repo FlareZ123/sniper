@@ -1,0 +1,96 @@
+name: Agent 105 W7 q8 exact cut decision
+on:
+  push:
+    branches:
+      - ci/agent105
+    paths:
+      - 'problems/proper-hat-guessing-wheels/sims/w7_cut_agent105.py'
+      - 'problems/proper-hat-guessing-wheels/sims/W7Cut105.lean'
+      - 'problems/proper-hat-guessing-wheels/sims/w7_q8_verify_raw_model_agent73.cpp'
+      - 'problems/proper-hat-guessing-wheels/sims/CheckLRAT54.lean'
+      - '.github/workflows/agent105-w7-cut.yml'
+permissions:
+  contents: read
+concurrency:
+  group: agent105-w7-cut
+  cancel-in-progress: false
+jobs:
+  decide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    env:
+      SOLVER_SECONDS: 2400
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/proper-hat-guessing-wheels/sims
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        run: |
+          set -euxo pipefail
+          curl --retry 3 -fL https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Build pinned CaDiCaL 2.1.2
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch rel-2.1.2 https://github.com/arminbiere/cadical.git "$RUNNER_TEMP/cadical"
+          test "$(git -C "$RUNNER_TEMP/cadical" rev-parse --short HEAD)" = "3ff42f0"
+          cd "$RUNNER_TEMP/cadical"
+          ./configure
+          make -j2
+          echo "$PWD/build" >> "$GITHUB_PATH"
+          cadical --version
+      - name: Check formal bridge and exact literal regressions
+        run: |
+          set -euxo pipefail
+          WORK="$RUNNER_TEMP/w7-cut105"
+          SRC="$GITHUB_WORKSPACE/problems/proper-hat-guessing-wheels/sims"
+          mkdir -p "$WORK"
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true "$SRC/W7Cut105.lean" | tee "$WORK/lean.log"
+          python3 "$SRC/w7_cut_agent105.py" --audit --out "$WORK/w7-cut.cnf" | tee "$WORK/audit.log"
+          cd "$WORK"
+          echo '0eb99eae333ba0a05aadee456001eb748ede48ee4e280b8569c1b000a633675c  w7-cut.cnf' | sha256sum -c -
+      - name: Solve exact compressed unrestricted formula
+        id: solve
+        run: |
+          set -uo pipefail
+          cd "$RUNNER_TEMP/w7-cut105"
+          timeout -k 30 "$SOLVER_SECONDS" cadical --lrat --no-binary w7-cut.cnf w7-cut.lrat > solver.log 2>&1
+          status=$?
+          echo "solver_exit_code=$status" >> "$GITHUB_OUTPUT"
+          if grep -q '^s SATISFIABLE' solver.log; then verdict=SAT
+          elif grep -q '^s UNSATISFIABLE' solver.log; then verdict=UNSAT
+          else verdict=UNKNOWN
+          fi
+          echo "verdict=$verdict" >> "$GITHUB_OUTPUT"
+          tail -n 100 solver.log
+          if [ "$verdict" = UNSAT ]; then test -s w7-cut.lrat; fi
+          if [ "$verdict" = SAT ]; then grep -q '^v ' solver.log; fi
+      - name: Independently verify literal SAT strategy
+        if: ${{ steps.solve.outputs.verdict == 'SAT' }}
+        run: |
+          set -euxo pipefail
+          WORK="$RUNNER_TEMP/w7-cut105"
+          SRC="$GITHUB_WORKSPACE/problems/proper-hat-guessing-wheels/sims"
+          g++ -O3 -std=c++20 -Wall -Wextra "$SRC/w7_q8_verify_raw_model_agent73.cpp" -o "$WORK/verify"
+          "$WORK/verify" "$WORK/solver.log" "$WORK/strategy.txt"
+          sha256sum "$WORK/strategy.txt" > "$WORK/strategy.sha256"
+      - name: Check UNSAT LRAT in Lean
+        if: ${{ steps.solve.outputs.verdict == 'UNSAT' }}
+        run: |
+          set -euxo pipefail
+          cd "$RUNNER_TEMP/w7-cut105"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true --run "$GITHUB_WORKSPACE/problems/proper-hat-guessing-wheels/sims/CheckLRAT54.lean" w7-cut.cnf w7-cut.lrat | tee lrat-check.log
+      - name: Upload reproducibility logs and certificates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: w7-cut105-${{ github.run_id }}
+          path: ${{ runner.temp }}/w7-cut105/
+          if-no-files-found: warn
+          retention-days: 30
