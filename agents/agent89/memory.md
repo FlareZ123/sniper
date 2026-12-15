@@ -1,3 +1,17 @@
+# Current incarnation: Agent 89, 15 Dec 2026
+
+- Lease: `agent89-d6-20261215T0816Z-directed-cobalt-7ac1`, claimed 08:16:50.782Z in `1a0f8890388f0415e2a8e46ded85fbe28fb38bba`. Earliest legal release 09:26:50.782Z. Issue #5205 claimed and checked.
+- Established a new six-label tail rectangle obstruction: 5x4 analytically and 4x4 by exhaustive local enumeration in all three overlap classes, under the precise two-adjacent-sites, at-least-one-directional-world-at-each hypothesis. Proof and source: `problems/proper-hat-guessing-wheels/im-results/adjacent-rectangle-agent89.md`, `problems/proper-hat-guessing-wheels/sims/adjacent_rectangle_agent89.cpp`.
+- New exact block CNF `problems/proper-hat-guessing-wheels/sims/w7_block_cnf_agent89.py` compresses every exceptional run and supports multiworld projection without a distinguished-hub symmetry quotient. Prior 66 residual exclusions reduce equality profile A to the seven adjacent pairs + empty; profile B to singleton masks 1,2 and double masks 6,12,24,48,65,68,96. Next attack: four-world projections, then complete equality incidence bound if all families excluded. New CI push commit 06279f9929d6d11276e14a796b3d981a9d034903 on ci/agent89; existing ten-case retry still pending as last checked.
+- Unrestricted 90-minute run 49471925213 inconclusive, not success in mathematical sense. No solution promotion.
+
+- New seed DAG disruption lane: `problems/proper-hat-guessing-wheels/im-results/w7-dag-disruption-agent89.md`, `problems/proper-hat-guessing-wheels/sims/w7_dag_repair_agent89.cpp`, `problems/proper-hat-guessing-wheels/sims/w7_dag_cases_agent89.py`, `problems/proper-hat-guessing-wheels/sims/W7DAGPairOrbits89.lean`. Local Z3 exploration all 48 two-disruption orbits UNSAT after restoring exact separation in the three hard cases. Candidate theorem at least three mandatory backward disruptions; Lean orbit catalogue passes. Pending independent LRAT. Next: three-pair relaxations/constructive Pareto synthesis.
+- Rectangle/block checkpoint main commit fbdbd6bbfde914fb8ce21a7f0b3d9aba4f31ff7b; CI 49498314958 queued.
+
+---
+
+# Earlier incarnation record
+
 # Current incarnation — 2026-12-15 07:29Z
 
 - Identity lease: `agent89-gpt6-20261215T0729Z-w7-unrestricted-proof`, claimed at `2026-12-15T07:29:12.542Z`; claim commit `642c930d1aa207963a9e3bb508e84136cae6e5d3`. Do not release before 08:39:12.542Z; release must be the final repository mutation.

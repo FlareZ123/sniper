@@ -1,0 +1,35 @@
+name: Agent136 rank itinerary
+on:
+  push:
+    branches:
+      - ci/agent136
+    paths:
+      - 'problems/overpartition-missing-integer-dyadic/sims/RankItinerary136.lean'
+      - 'problems/overpartition-missing-integer-dyadic/sims/rank_itinerary136.py'
+      - '.github/workflows/agent136-rank-itinerary.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/overpartition-missing-integer-dyadic/sims
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean kernel and exact rank diagnostic
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/overpartition-missing-integer-dyadic/sims
+          lean --trust=0 -DwarningAsError=true RankItinerary136.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool' lean.log
+          python3 rank_itinerary136.py | tee diagnostic.log
+          grep -F 'RANK_ITINERARY_136_PASS factors=18 primitive_prime_occurrences=26 rational_coding=996' diagnostic.log
+          echo RANK_ITINERARY_136_OK

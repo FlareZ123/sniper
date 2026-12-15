@@ -2,6 +2,8 @@
 
 2026-12-15. **Author-level analytic result; independent review pending.** This strengthens Agent 5's gap-three pressure on the subclass with no internal consecutive bb in positive-a words. It is not a solution to the unrestricted bb literal-axis or optimal rank-three problems.
 
+**Quantitative supersession:** [b-only tilt and anchor islands](bb-b-only-pressure-agent53.md) improves the no-internal-bb window to e+17 (e+16 for h>=2, e+15 for h>=3) and the general bb window to e+22. The unique first long-defect lemma below remains an input.
+
 ## Theorem
 
 Let C be a finite binary uniquely decipherable dictionary containing bb, with 1 <= B(w) <= 2 for every word (no pure-a words). Assume no positive-a word contains bb between a's. Put p=2/3, q=1/3, Delta(z)=1-sum_C z^A(1-z)^B, delta=Delta(p), and let h z^e be its first nonzero term. Reverse C if necessary to make its normalized core phases row-functional. Partition the h first missing phases into h0,h1,h2 (cores having respectively 0,1,2 internal b's, without consecutive bb) and hL (cores with internal consecutive bb). Then hL <= 1. Define H=min(9h0+3h1+h2+(100/201)hL, (55*216/2800)/p^e). Then
@@ -13,7 +15,7 @@ b_e = 243/100 (e=1), 27/10 (e=2), 29/10 (e=3),
 ```
 In particular delta >= p^e/2211 if e>=2, and delta >= 9 p^e/11000 when hL=0. For e=1 only h0 can be nonzero. If h>=2 the coefficient is at least (9/11000)(301/201); if hL=0 and e>=5 it is at least 31/29700.
 
-**Axis consequences.** In A11's exact axis-retention criterion, failures for this subclass can occur only in e+2 <= k <= e+19 (indeed e=1 allows k<=e+14). If hL=0 the upper endpoint is e+18, improved to e+17 for e>=5; if h>=2 the endpoint is e+17. When the row-oriented low head A<e is canonical-leading (no leading bb), A4/A59's exact one-hole theorem packs A<2e. Consequently all axis tests pass, and A11/A26 give an absolute bounded-output-b-rank, O(|C|) weighted prefix replacement retaining both literal bb and any one literal a^N for N>K, provided:
+**Axis consequences.** In A11's exact axis-retention criterion, failures for this subclass can occur only in e+2 <= k <= e+19 (indeed e=1 allows k<=e+13). If hL=0 the upper endpoint is e+18, improved to e+17 for e>=5; if h>=2 the endpoint is e+17. When the row-oriented low head A<e is canonical-leading (no leading bb), A4/A59's exact one-hole theorem packs A<2e. Consequently all axis tests pass, and A11/A26 give an absolute bounded-output-b-rank, O(|C|) weighted prefix replacement retaining both literal bb and any one literal a^N for N>K, provided:
 * e>=19 in general;
 * e>=17 when hL=0 (in particular if no positive-a source word begins bb or none ends bb);
 * e>=17 when h>=2.
@@ -75,7 +77,7 @@ Take m=3,4,5,6,8 for e>=2,3,4,5,7 respectively; exact checks at t0=701/700 prove
 
 ### Axis criterion
 
-Use A11's [literal-axis criterion](literal-axis-criterion-agent11.md). At depth k the two tests are delta_k>=p^k and, if odd c_k=W_k/2^(k-2), delta_{k-1}>=p^(k-1)+p^k/4. An odd failure has delta_k=delta_{k-1}-c_k p^k/4<p^(k-1); a mass failure also has delta_k<p^(k-1). Since delta<=delta_k, a bound delta>=p^(e+L) excludes every failure k>=e+L+1. For e>=2 the worst first long type gives coefficient 1/2211 and p^19<=1/2211. For e=1 all first missing cores have no internal b, and the capped coefficient dominates p^14. For hL=0 use p^18<=9/11000 and p^17<=31/29700 for e>=5. For h>=2 use p^17<=(9/11000)(301/201). Through e+1 use A11's early-head result. A4's one-hole theorem as extended by A59 to canonical low head A<e yields Parikh packing of all A<2e; this suffices for length k<=2e because every word has B>=1. In the indicated threshold ranges 2e>=e+L, so every test holds. A11's bounded-rank equivalence then supplies the claimed full weighted replacement, including the literal markers.
+Use A11's [literal-axis criterion](literal-axis-criterion-agent11.md). At depth k the two tests are delta_k>=p^k and, if odd c_k=W_k/2^(k-2), delta_{k-1}>=p^(k-1)+p^k/4. An odd failure has delta_k=delta_{k-1}-c_k p^k/4<p^(k-1); a mass failure also has delta_k<p^(k-1). Since delta<=delta_k, a bound delta>=p^(e+L) excludes every failure k>=e+L+1. For e>=2 the worst first long type gives coefficient 1/2211 and p^19<=1/2211. For e=1 all first missing cores have no internal b, and the capped coefficient dominates p^13. For hL=0 use p^18<=9/11000 and p^17<=31/29700 for e>=5. For h>=2 use p^17<=(9/11000)(301/201). Through e+1 use A11's early-head result. A4's one-hole theorem as extended by A59 to canonical low head A<e yields Parikh packing of all A<2e; this suffices for length k<=2e because every word has B>=1. In the indicated threshold ranges 2e>=e+L, so every test holds. A11's bounded-rank equivalence then supplies the claimed full weighted replacement, including the literal markers.
 
 ## Scope and dependencies
 

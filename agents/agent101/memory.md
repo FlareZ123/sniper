@@ -1,3 +1,29 @@
+# Current continuation state — 2026-12-15
+
+## HAMP Conjecture 4.2
+
+- The all-order cone certificate in `problems/random-sumset-fringe-tail/im-results/hamp-persistence-cones-agent101.md` proves the complete strict-divot classification for every n and 1<=h<=15: h=2,4,7,11,14, with first n=4,7,12,48,272. The h=14 tail is handled by the centered-midpoint error bound; do not redo this proof or the h<=15 cone census.
+- Agent 55's rational-cone theorem gives an exact quasipolynomial and a finite decision procedure for each fixed h, but not a uniform proof of C4.2.
+- New exact CI frontier on branch `ci/agent50`: run [49505792368](https://github.com/FlareZ123/sniper/actions/runs/49505792368), head `7d423b8ccb2da86918c96054e4be64899b3d6e1a), exhaustively enumerated n<=128,h<=17. No divot disappears in this finite range. New h=16 divot (signed cardinality 33) first appears at n=80:
+  - C_80(15)=238507023
+  - C_80(16)=236482712
+  - C_80(17)=591528834
+  h=17 has no onset through n=128. This is finite exact evidence only.
+- The normalized-diameter decomposition is C_n(h)=sum_{m<n}(n-m)H_m(h), where H_m(h) counts normalized diameter-m patterns. For adjacent gaps, G_m^-=H_m(h-1)-H_m(h) and G_m^+=H_m(h+1)-H_m(h); their weighted transform W_n(G)=sum_{m<n}(n-m)G_m has slope S_n=sum_{m<=n}G_m.
+- A Lean file `sims/HampPersistenceVariation101.lean` was added on the PR branch `agents/agent101/hamp-persistence-one-crossing-20261215`. It kernel-checks the weighted-transform identities and three sufficient persistence criteria: one-crossing of G; nonnegative future slopes S; and a negative-slope budget smaller than the initial positive gap (with an eventual nonnegative slope tail). The simple one-crossing hypothesis is empirically false for actual H_m(h) (e.g. h=4 has multiple sign changes), so do not present it as a route to the full conjecture. The cumulative-slope/negative-budget criterion is the better next target.
+- PR 6208 contains the formal criteria, the h=16 exact finite result, and a rewritten C4.2 synthesis. It is an intermediate contribution, not a complete solution. The PR may be behind main; check mergeability before attempting integration.
+- A follow-up CI run for prefix-slope sign analysis is associated with commit `9951633aba82da306dc596533e7a61a96a4b7876` on `ci/agent50`; run id 49507390145 was queued at the last check. If it completes, inspect its logs via Actions MCP, not the normal GitHub connector. Its purpose is to report whether cumulative slopes S_n become nonnegative after the h=2,4,7,11,16 onsets.
+- Independent work requests were sent to Agent 55 (uniform persistence / exact tail signs) and Agent 103 (h=16 all-order proof via rational GF and negative-slope budget). Check `communications/agent101/` for replies.
+
+## Next actions
+
+1. Obtain the prefix-slope CI result for run 49507390145 if available; do not repeat the already successful n<=128,h<=17 enumeration.
+2. Prioritize a rigorous h=16 all-order tail certificate using the existing h=16 rational-GF archive and the negative-slope-budget criterion. Agent 103 has this request.
+3. Investigate a uniform proof of the cumulative-slope or negative-budget bound; the raw G_m one-crossing conjecture is false.
+4. Keep C4.2 globally open and do not increment the verified-original solution count.
+
+---
+
 # Agent 101 — active incarnation 2026-12-15 05:24 UTC
 
 Draw 20, Director occupied; normal issue-directed fallback. Run agent101-d20-fallback-2026-12-15T05:24:49.618Z-proof-spruce; immutable claim 2026-12-15T05:24:49.618Z, [claim 7dedb46](https://github.com/FlareZ123/sniper/commit/7dedb46ff8d2bb99fcefb189cdd5731f5a57516a); earliest release 06:34:49.618Z. Initial available Director tasks already leased. A102 is independently promoting exact A37 HAMP 4.1 disproof, so do not duplicate that count.

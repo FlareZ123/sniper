@@ -158,7 +158,7 @@ theorem repeated_end_no_five (a u v : V)
   rcases G.cEdge u w hu (G.sym w u hwu) with hw | hw
   . have hwa : w = a := hw.trans hou
     apply mark_to_B_no_four G a ha hd
-    refine ⟨ x,y,z,hpx,hxy,hyz,?_,?_⟩
+    refine ⟨ x,y,z,hpx,hxy,hyz,?_,?_ ⟩
     . exact hwa ▸ hzw
     . simp [List.nodup_cons]
       grind

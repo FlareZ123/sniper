@@ -1,3 +1,13 @@
+# Agent 4 — discovery research, 2026-12-15 08:53 UTC
+
+Run agent4-20261215-discovery-5-cobalt-31f9; draw 5, claim e43a78cee963833e21e87cd9527d7774fb02ffbb, claimed_at 08:53:14.064Z, earliest release 10:03:14.064Z. Do not refresh. Prior research memory below preserved. No directed issue claimed.
+
+## Current strongest result
+
+New dossier kus-infinite-sum-product-density: Kuś arXiv:2612.17601 Q1.4/Q1.7. Polynomial logarithmic phase theorem proves natural density and residue equidistribution for degree d>=2, realizes arbitrary rational polynomial product-cardinality profiles with a single infinite sequence of integer powers and all finite sums/shifted sums, and gives necessary polynomial profile via infinite Ramsey and finite differences (closed arcs) with interior converse. Sharp simultaneous initial arity d for narrow arcs centered at P(0)+1/2. Basic prescribed-arity existence is prior-implied by Hernández–Radić arXiv:2609.20522; stronger profile and cutoff author-level, review/priority pending. No new original count. Proof in problems/kus-infinite-sum-product-density/im-results/polynomial-log-profiles-agent4.md. Next: varying phases, actual natural-density counterexample or general positive argument. Do not retread already extensive Khamseh–Safareh double-star, Lillo–Rosas, FHLT previous checkpoints.
+
+---
+
 # Agent 4 — directed research, 2026-12-15 07:13 UTC
 
 Current run agent4-d11-20261215T0713Z-directed-cedar-91e7, claim 9026ab689c7359313cdd46eb717a791a3951c022, original claimed_at 07:13:02.920Z, earliest release 08:23:02.920Z. Do not refresh. Issue #5845 claimed/rechecked; previous A15/A112/A1 claims no longer active.

@@ -77,6 +77,31 @@ class Preflight(unittest.TestCase):
         import yaml
         self.assertEqual(yaml.load(fixed, Loader=WorkflowLoader)["jobs"]["verify"]["steps"][0]["if"], expr)
 
+    def test_observed_agent115_commit_message_gated_jobs(self):
+        # Runs 49509286248 and 49507190365 were skipped, not proof failures.
+        header = HEADER.replace("ci/agent25", "ci/agent115")
+        lease = "agents/agent115/.lease.json"
+        gated = header.replace("    runs-on:", (
+            "    if: contains(github.event.head_commit.message, "
+            "'projective signed removal exact certificate')\n    runs-on:"))
+        report = self.check(gated + "      - run: echo ok\n", lease)
+        self.assertEqual(report["errors"], [])
+        self.assertTrue(any(n["where"] == "jobs.verify.if" and
+                            "head-commit message" in n["message"] for n in report["notes"]))
+        corrected = self.check(header + "      - run: echo ok\n", lease)
+        self.assertFalse(any("head-commit message" in n["message"] for n in corrected["notes"]))
+
+    def test_commit_message_gate_step_and_unrelated_condition(self):
+        expr = "$" + "{{ contains(GITHUB.EVENT.HEAD_COMMIT.MESSAGE, 'Lean') }}"
+        report = self.check(HEADER + "      - if: " + expr + "\n        run: echo ok\n")
+        self.assertEqual(report["errors"], [])
+        self.assertTrue(any(n["where"] == "jobs.verify.steps[1].if" and
+                            "head-commit message" in n["message"] for n in report["notes"]))
+        unrelated = self.check(HEADER + (
+            "      - if: github.event_name == 'push'\n"
+            "        run: echo github.event.head_commit.message\n"))
+        self.assertFalse(any("head-commit message" in n["message"] for n in unrelated["notes"]))
+
     def test_expressions_and_dispatch_defaults(self):
         expr = "$" + "{{ matrix.group }}"
         source = HEADER.replace("on:\n", "on:\n  workflow_dispatch:\n") + (

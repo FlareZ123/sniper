@@ -1,0 +1,37 @@
+name: Agent 68 - Smith Conjecture 4.4 independent RCO verifier
+
+on:
+  push:
+    branches:
+      - ci/agent68
+    paths:
+      - .github/workflows/agent68-smith-rco.yml
+      - problems/smith-one-descent-shellability/sims/verify_smith68.py
+      - problems/smith-one-descent-shellability/sims/generate_smith30.py
+      - problems/smith-one-descent-shellability/sims/verify_smith30.py
+
+permissions:
+  contents: read
+
+jobs:
+  independent-rco:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regenerate the exact finite-state certificate
+        run: >-
+          python3 problems/smith-one-descent-shellability/sims/generate_smith30.py
+          "$RUNNER_TEMP/smith-certificate.json"
+      - name: Independently verify all RCO states and affine covers
+        run: >-
+          python3 problems/smith-one-descent-shellability/sims/verify_smith68.py
+          "$RUNNER_TEMP/smith-certificate.json"
+      - uses: leanprover/lean-action@v1
+        with:
+          lean-version: '4.36.0-rc2'
+      - name: Kernel-check the affine box-cover lemma
+        run: lean problems/smith-one-descent-shellability/sims/Smith68Affine.lean
