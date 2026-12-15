@@ -27,7 +27,11 @@ def check_prime(p: int) -> None:
     # q=2: k=p+3; integrality would force p+2 | 8.
     h_2 = Fraction(2 * (p + 3) * (p + 6), 27 * (p + 2))
     assert p + 2 > 8 and h_2.denominator > 1
-    # q=3: k=p and H=1. q>=4: p-3 < 3p/4+3/2 forces p<18.
+    # q=3: k=p-3 or p; the first has 1 < H < 2, the second H=1.
+    h_3a = Fraction((p - 3) * (p - 6), (p + 3) * (p - 12))
+    h_3b = Fraction(1, 1)
+    assert 1 < h_3a < 2 and h_3b < 3
+    # q>=4: p-3 < 3p/4 + 3/2 would force p < 18.
     assert 4 * (p - 3) > 3 * p + 6
 
 
