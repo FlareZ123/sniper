@@ -1,0 +1,20 @@
+name: Agent 92 tagged-face exact search
+on:
+  push:
+    branches:
+      - ci/agent92
+    paths:
+      - 'problems/chu-largest-mstd-subset/sims/tagged_faces92.cpp'
+      - '.github/workflows/agent92-chu-tags.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and replay bounded exhaustive tag search
+        run: |
+          g++ -O3 -std=c++17 problems/chu-largest-mstd-subset/sims/tagged_faces92.cpp -o /tmp/tagged92
+          /tmp/tagged92
