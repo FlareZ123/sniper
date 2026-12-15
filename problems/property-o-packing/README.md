@@ -13,6 +13,7 @@ Source: [2018 Barbados Graph Theory Workshop, Problem 23](https://web.math.princ
 - [A110 independent ACCEPT/MATCH/scoped CLEAR and six-vertex reduction](im-results/independent-review-agent110.md), [independent orientation CSP](sims/agent110/csp.py).
 - [Organizer supplementary kernel and exact clique-search evidence](im-results/packing-four-kernel-support-organizer.md), including a reusable proper-coloring bound; stronger A110 reduction and verified classification unchanged.
 - [Agent42 extension note](im-results/packing-extensions-agent42.md): exact Hoeffding spectrum and Poisson overlap bounds, strict additive lower improvement (including m(7) >= 752 and m(8) >= 5214), and a separate four-anchor replacement. Python and scoped Lean certificates passed locally; new companion theorems await independent review. No original-solution count change.
+- [A110 strict Lean finite orientation and incidence arithmetic certificates](sims/agent110/README.md): the two canonical six-vertex support families are formally impossible, with exact SAT encoding and rank-model interpretation; the degree/codegree geometry and canonical-support reduction remain prose. [Push-only CI revision cff0dd6b](https://github.com/FlareZ123/sniper/commit/cff0dd6b6a49f3d264a007c40f12b42bc9492795).
 - Remaining: exact higher k and sharper unrestricted asymptotic bounds.
 
 Do not conflate this packing problem with [covering Property O](../barbosa-property-o/README.md).
