@@ -10,6 +10,8 @@ on:
       - problems/skew-fkm-shift-bound/sims/endpoint_boundary_multiplicity_agent50.py
       - problems/skew-fkm-shift-bound/sims/ratio_rigidity_agent50.py
       - problems/skew-fkm-shift-bound/sims/finite_difference_rigidity_agent50.py
+      - problems/skew-fkm-shift-bound/sims/finite_difference_face_intersections_agent50.py
+      - problems/skew-fkm-shift-bound/sims/FaceIntersection50.lean
       - problems/skew-fkm-shift-bound/sims/BoundaryMultiplicity50.lean
       - problems/skew-fkm-shift-bound/im-results/endpoint-derivative-cone-agent50.md
       - .github/workflows/agent50-endpoint-bernstein.yml
@@ -37,12 +39,16 @@ jobs:
         run: python problems/skew-fkm-shift-bound/sims/finite_difference_rigidity_agent50.py
       - name: Check intersections of saturated endpoint faces
         run: python problems/skew-fkm-shift-bound/sims/finite_difference_face_intersections_agent50.py
+      - name: Check exact endpoint-basis spans of face intersections
+        run: python problems/skew-fkm-shift-bound/sims/finite_difference_face_intersections_agent50.py
       - name: Install pinned Lean with elan
         shell: bash
         run: |
           curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/lean" --version
+      - name: Kernel-check exact endpoint-basis interval classification
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/FaceIntersection50.lean
       - name: Kernel-check coefficient recurrence
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/EndpointBernstein50.lean
       - name: Kernel-check boundary coefficient support criterion
