@@ -26,6 +26,10 @@ def mul (x y : Fin 12) : Fin 12 :=
   Fin.ofNat 12 ((mulTable.getD x.val #[]).getD y.val 0)
 def permAt (g : Fin 12) (i : Fin 4) : Fin 4 :=
   Fin.ofNat 4 ((permutationTable.getD g.val #[]).getD i.val 0)
+def rowIsPermutation (g : Fin 12) : Bool :=
+  (List.finRange 4).all (fun i =>
+    ((List.finRange 4).filter (fun j => permAt g j == permAt g i)).length == 1)
+
 def inversions (g : Fin 12) : Nat :=
   (List.range 4).foldl (fun acc i =>
     (List.range 4).foldl (fun acc' j =>
@@ -87,6 +91,7 @@ theorem group_inverse_left : ∀ x : Fin 12, mul (groupInv x) x = 0 := by decide
 theorem group_inverse_right : ∀ x : Fin 12, mul x (groupInv x) = 0 := by decide
 theorem table_is_permutation_composition : ∀ x y : Fin 12, ∀ i : Fin 4,
     permAt (mul x y) i = permAt x (permAt y i) := by decide
+theorem all_rows_are_permutations : (List.finRange 12).all rowIsPermutation = true := by decide
 theorem all_twelve_permutations_even :
     (List.finRange 12).all (fun x => inversions x % 2 == 0) = true := by decide
 theorem permutations_distinct :
@@ -114,3 +119,5 @@ end A4FairTraversal43
 #print axioms A4FairTraversal43.edge_list2_exact
 #print axioms A4FairTraversal43.all_24_paths2_hamiltonian
 #print axioms A4FairTraversal43.every_edge2_occurs_11_times
+
+#print axioms A4FairTraversal43.all_rows_are_permutations
