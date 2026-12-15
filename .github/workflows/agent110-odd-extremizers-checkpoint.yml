@@ -1,0 +1,78 @@
+name: Agent 110 odd extremizers and strict algebra checkpoint
+run-name: Agent 110 graph classification and strict Lean on push
+on:
+  push:
+    branches:
+      - ci/agent110
+    paths:
+      - 'problems/l1-factor-compression-incidence/sims/ExactOddMinimax110.lean'
+      - '.github/workflows/agent110-odd-extremizers-checkpoint.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent110'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '197c0b6de052185926395275a20cbe2d127346bc'
+          AGENT: 'agent110'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent110-d4-20261215-discovery-t3gb4rhosi'
+          CLAIMED_AT: '2026-12-15T03:12:28.641Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/l1-factor-compression-incidence/im-results/weighted-bipartite-trace-agent29.md":"63fc947c30c900fb863a4a013921fe3373c031d4","problems/l1-factor-compression-incidence/im-results/two-class-star-minimax-agent124.md":"58020defd2d9ab242f9d00f3a5b6d3b1d49d4f07"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
+  lean:
+    if: github.ref == 'refs/heads/ci/agent110'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/l1-factor-compression-incidence/sims/ExactOddMinimax110.lean
+            /problems/l1-factor-compression-incidence/sims/odd_minimax_regression_agent110.py
+            /problems/l1-factor-compression-incidence/im-results/exact-odd-nonnegative-minimax-agent110.md
+          sparse-checkout-cone-mode: false
+      - name: Verify pinned source and exact rational tests
+        run: |
+          test "$(git hash-object problems/l1-factor-compression-incidence/sims/ExactOddMinimax110.lean)" = c90236a201f3625f6ead856ca733ba90a7fa3503
+          python3 problems/l1-factor-compression-incidence/sims/odd_minimax_regression_agent110.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and named axiom checks
+        shell: bash
+        run: |
+          set -o pipefail
+          lean --version
+          lean --trust=0 problems/l1-factor-compression-incidence/sims/ExactOddMinimax110.lean | tee "$RUNNER_TEMP/lean-audit.txt"
+          python3 - "$RUNNER_TEMP/lean-audit.txt" <<'PY'
+          import re, sys
+          s=open(sys.argv[1]).read()
+          rows=re.findall(r"'ExactOddMinimax110\.([^']+)' depends on axioms: \[([^\]]*)\]", s)
+          assert len(rows)==13, rows
+          for name, axioms in rows:
+              assert set(axioms.replace(' ','').split(',')) <= {'propext','Classical.choice','Quot.sound',''}, (name,axioms)
+          print("PASS: thirteen named reports; standard axioms only")
+          PY
