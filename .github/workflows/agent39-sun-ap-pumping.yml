@@ -1,0 +1,21 @@
+name: Agent39 unbounded AP3 palette pumping certificate
+on:
+  push:
+    branches: [ci/agent39]
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/sun_ap_palette_pumping39.py'
+      - '.github/workflows/agent39-sun-ap-pumping.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/wang-sun-circular-restricted-sumsets/sims/sun_ap_palette_pumping39.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          git rev-parse HEAD
+          python3 problems/wang-sun-circular-restricted-sumsets/sims/sun_ap_palette_pumping39.py
