@@ -1,0 +1,20 @@
+name: Critic exact two-ray margin regression
+on:
+  push:
+    branches:
+      - ci/critic
+    paths:
+      - 'problems/awan-sumset-popularity/sims/check_two_ray_margin.py'
+      - '.github/workflows/ci-critic-two-ray-margin.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python problems/awan-sumset-popularity/sims/check_two_ray_margin.py
