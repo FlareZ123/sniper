@@ -40,6 +40,18 @@ where \(\beta\) denotes cycle rank. This is the more useful form for the deficit
 
 This still does not close the deficit estimate. The rank increment is \(m_{BB}-c_{BB}\), where \(c_{BB}\) is the number of BB edges that merge components of the current port/marked graph during insertion. The exact reconciliation of this increment with connector internal ranks and the \(t+E_M-G_+\) resource term remains open.
 
+## Why the private-BB-edge premise is essential
+
+Private marked edges alone give independence in the full augmented graph, but they do **not** imply independence modulo H0. For example, take two cycles
+\[
+C_1=(a,u,v,b,a),\qquad C_2=(c,u,v,d,c)
+\]
+sharing the BB edge uv. Their symmetric difference cancels uv and is the old-edge cycle
+\[
+u-a-b-v-d-c-u,
+\]
+using only port and marked edges. Thus their classes modulo the old cycle space are dependent. This is why the relative theorem explicitly requires a private BB edge for each selected group; A20's BB-component separation is a substantive hypothesis, not a cosmetic convenience.
+
 ## What this does and does not resolve
 
 This supplies a cycle-rank payment for every zero-cost marked group, even when many groups reuse BB edges and port edges. It therefore identifies a previously unexploited source of independent cycle rank in the BB-containing sector.
