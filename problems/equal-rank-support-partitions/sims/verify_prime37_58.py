@@ -5,7 +5,7 @@ inequality in the accompanying manuscript; this checks its integer margins
 and compares exact rational and modular ranks on exhaustive/sampled matrices.
 """
 from fractions import Fraction
-from itertools import product
+from itertools import product, combinations
 from random import Random
 
 def rank_q(A):
