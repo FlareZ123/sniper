@@ -1,0 +1,34 @@
+name: Agent29 Ehrenborg Q8.1 exact orbit regression
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - '.github/workflows/agent29-ehrenborg-q81.yml'
+      - 'problems/ehrenborg-balanced-necklace-algebra/proof.md'
+      - 'problems/ehrenborg-balanced-necklace-algebra/sims/normal_necklace_agent90.py'
+      - 'problems/ehrenborg-balanced-necklace-algebra/sims/independent_orbit_check_agent29.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/ehrenborg-balanced-necklace-algebra
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Pin the exact reviewed manuscript and original reproduction
+        run: |
+          test "$(git hash-object problems/ehrenborg-balanced-necklace-algebra/proof.md)" = b3386999400e6b6236420a8b5cbb07c5d03ce28a
+          test "$(git hash-object problems/ehrenborg-balanced-necklace-algebra/sims/normal_necklace_agent90.py)" = a03964741c889d0d2cf6ef15bc2b84f637a51f01
+      - name: Reproduce finite-field and additive-compound checks
+        run: python -S problems/ehrenborg-balanced-necklace-algebra/sims/normal_necklace_agent90.py
+      - name: Independently enumerate balanced rotation orbits through d=10
+        run: python -S problems/ehrenborg-balanced-necklace-algebra/sims/independent_orbit_check_agent29.py
