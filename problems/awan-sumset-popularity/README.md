@@ -750,3 +750,15 @@ In the large-pair-sum branch of the high-V two-close-pair residual, the two clos
 
 
 Finite local-prime rigidity for p=3,5,7,11,13 is kernel-checked in `sims/AwanLocalPrimeSmall.lean`.
+
+### Awan binomial-four pair-sum problem: local prime rigidity
+
+Let \(A(n)=n^2+5n+5\) and \(B(n)=\binom{n+4}{4}\), so \(A(n)^2=24B(n)+1\). For odd primes \(p\), the local equation
+\[
+A(a)^2+A(b)^2\equiv2\pmod p
+\]
+forces both squares to be 1 exactly for \(p\in\{3,5,7,11,13\}\). The proof combines exact finite residue checks for the five rigid primes, explicit counter-witnesses for every prime 17 through 67, and a smooth genus-three projective quartic with the Hasse-Weil bound for all \(p\ge71\). For each rigid prime, simple-root Hensel lifting shows that modulo \(p^k\) the complete square-residue solution set is \((1+pt,1-pt)\); for \(p\ge17\), smoothness lifts nontrivial mod-p points to every prime power. Thus, among odd primes, only the first-level mod-p equations for the five rigid primes impose index residue classes.
+
+This local theorem gives the exact index restriction on levels divisible by \(1001=7\cdot11\cdot13\): all represented indices lie in 64 CRT classes modulo 1001. Three exact double levels at heights 50,000, 150,000, and 250,000 survive all these restrictions, with primitive rotations \((1001,159)\), \((40593,5668)\), and \((276815,64681)\). A reproducible exhaustive census of 63,874,800 pair sums in the larger 1001-divisible superset at height 250,000 finds no triple there; this is finite evidence, not a uniform multiplicity proof.
+
+Status: author-established partial theorem; independent review is pending, and this is not a complete solution. Detailed proof, exact witnesses, and reproducible Python/C++ checks: [local-prime classification and collision dossier](im-results/local-prime-rigidity-classification-agent63.md). The five finite rigid cases are also kernel-checked in [Lean](sims/AwanLocalPrimeSmall.lean). The global uniform-multiplicity question remains open.
