@@ -18,6 +18,14 @@ theorem noPairHit (g : Rule) (h k : Q) (i : Nat) (a x b : Q)
       g (Fin.ofNat 7 i) h a b ≠ x ∧ g (Fin.ofNat 7 i) k a b ≠ x := by
   simpa [pairBadEdge] using hn
 
+theorem noBadEdge_of_noHit (g : Rule) (h k : Q) (i : Nat) (a x b : Q)
+    (haH : a ≠ h) (haK : a ≠ k) (hxH : x ≠ h) (hxK : x ≠ k)
+    (hbH : b ≠ h) (hbK : b ≠ k)
+    (missH : g (Fin.ofNat 7 i) h a b ≠ x)
+    (missK : g (Fin.ofNat 7 i) k a b ≠ x) :
+    ¬ pairBadEdge g h k i a x b := by
+  simp [pairBadEdge, haH, haK, hxH, hxK, hbH, hbK, missH, missK]
+
 theorem fin7_elim {P : V → Prop} (h0 : P 0) (h1 : P 1) (h2 : P 2)
     (h3 : P 3) (h4 : P 4) (h5 : P 5) (h6 : P 6) : ∀ i, P i := by
   intro i
@@ -58,6 +66,63 @@ def tupleWord (a b c d e f z : Q) : Word := fun i =>
       ) i2
     ) i1
   ) i
+
+theorem noBadEdgeAt (g : Rule) (h k : Q) (w : Word)
+    (hh : absent w h) (hk : absent w k)
+    (hn : ∀ i, ¬ hit g w h i ∧ ¬ hit g w k i) (i : V) :
+    ¬ pairBadEdge g h k i.val (w (Repair.prev i)) (w i) (w (Repair.next i)) := by
+  have hi : Fin.ofNat 7 i.val = i := by
+    apply Fin.ext
+    simp
+  apply noBadEdge_of_noHit g h k i.val (w (Repair.prev i)) (w i) (w (Repair.next i))
+  · exact hh (Repair.prev i)
+  · exact hk (Repair.prev i)
+  · exact hh i
+  · exact hk i
+  · exact hh (Repair.next i)
+  · exact hk (Repair.next i)
+  · simpa [hit, hi] using (hn i).1
+  · simpa [hit, hi] using (hn i).2
+
+/-- A proper word missed in both hub worlds is exactly a seven-edge
+    bad word in the pair graph. -/
+theorem pairBadWord_of_unhit (g : Rule) (h k : Q) (w : Word)
+    (hp : proper w) (hh : absent w h) (hk : absent w k)
+    (hn : ∀ i, ¬ hit g w h i ∧ ¬ hit g w k i) :
+    W7Cut105.BadWord (pairBadEdge g h k) := by
+  let a := w 0
+  let b := w 1
+  let c := w 2
+  let d := w 3
+  let e := w 4
+  let f := w 5
+  let z := w 6
+  have m0 := noBadEdgeAt g h k w hh hk hn 0
+  have m1 := noBadEdgeAt g h k w hh hk hn 1
+  have m2 := noBadEdgeAt g h k w hh hk hn 2
+  have m3 := noBadEdgeAt g h k w hh hk hn 3
+  have m4 := noBadEdgeAt g h k w hh hk hn 4
+  have m5 := noBadEdgeAt g h k w hh hk hn 5
+  have m6 := noBadEdgeAt g h k w hh hk hn 6
+  have v3 : (3 : V).val = 3 := by decide
+  have v4 : (4 : V).val = 4 := by decide
+  have v5 : (5 : V).val = 5 := by decide
+  have v6 : (6 : V).val = 6 := by decide
+  refine ⟨a,b,c,d,e,f,z,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+  · simpa [a,z,Repair.next] using hp 6
+  · simpa [a,b,Repair.next] using hp 0
+  · simpa [b,c,Repair.next] using hp 1
+  · simpa [c,d,Repair.next] using hp 2
+  · simpa [d,e,Repair.next] using hp 3
+  · simpa [e,f,Repair.next] using hp 4
+  · simpa [f,z,Repair.next] using hp 5
+  · simpa [a,b,z,Repair.prev,Repair.next] using m0
+  · simpa [a,b,c,Repair.prev,Repair.next] using m1
+  · simpa [b,c,d,Repair.prev,Repair.next] using m2
+  · simpa [c,d,e,Repair.prev,Repair.next,v3] using m3
+  · simpa [d,e,f,Repair.prev,Repair.next,v4] using m4
+  · simpa [e,f,z,Repair.prev,Repair.next,v5] using m5
+  · simpa [f,z,a,Repair.prev,Repair.next,v6] using m6
 
 /-- Any winning seven-rim rule induces, for every absent-hub pair,
     the two reachability cuts of the seven-phase pair graph. -/
@@ -146,6 +211,30 @@ theorem winning_pair_has_cuts (g : Rule) (hw : Wins g) (h k : Q) (hne : h ≠ k)
   · exact (noHits i).1 hi
   · exact (noHits i).2 hi
 
-#print axioms winning_pair_has_cuts
+/-- The abstract pair-cut criterion is exactly equivalent to the original
+    pairwise winning condition; the two-cut extension loses no strategies. -/
+theorem wins_iff_all_pair_cuts (g : Rule) :
+    Wins g ↔ ∀ h k, h ≠ k → ∃ P Q, W7Cut105.Cut (W7Cut105.Edge (pairBadEdge g h k)) P Q := by
+  constructor
+  · intro hw h k hne
+    exact winning_pair_has_cuts g hw h k hne
+  · intro hc
+    apply (pairCriterion g).mpr
+    intro w h k hp hh hk hne
+    by_cases hhit : ∃ i, hit g w h i ∨ hit g w k i
+    · exact hhit
+    · have noHits : ∀ i, ¬ hit g w h i ∧ ¬ hit g w k i := by
+        intro i
+        constructor
+        · intro hi
+          exact hhit ⟨i, Or.inl hi⟩
+        · intro hi
+          exact hhit ⟨i, Or.inr hi⟩
+      have bad := pairBadWord_of_unhit g h k w hp hh hk noHits
+      obtain ⟨P,Q,hcut⟩ := hc h k hne
+      have noBad := (W7Cut105.cut_iff_no_bad_word (H := pairBadEdge g h k)).1 ⟨P,Q,hcut⟩
+      exact False.elim (noBad bad)
+
+#print axioms wins_iff_all_pair_cuts
 
 end W7CutGame82
