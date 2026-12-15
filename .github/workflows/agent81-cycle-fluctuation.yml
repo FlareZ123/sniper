@@ -1,0 +1,27 @@
+name: Agent81 small positive-density exact cycle diagnostic
+on:
+  push:
+    branches: [ci/agent81]
+    paths:
+      - '.github/workflows/agent81-cycle-fluctuation.yml'
+      - 'problems/nedela-almost-all-coherent-cubic/sims/cycle_fluctuation81.py'
+      - 'problems/nedela-almost-all-coherent-cubic/sims/quenched_polymer81.py'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nedela-almost-all-coherent-cubic/sims/cycle_fluctuation81.py
+            problems/nedela-almost-all-coherent-cubic/sims/quenched_polymer81.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check exact diagnostic inputs
+        run: |
+          test "$(git hash-object problems/nedela-almost-all-coherent-cubic/sims/cycle_fluctuation81.py)" = 4808b6f11c0a8db9ae04cfa66e6dfeec4a6634dd
+          test "$(git hash-object problems/nedela-almost-all-coherent-cubic/sims/quenched_polymer81.py)" = 516f8a182b49c5c375ce027bc40ac9968de10dcf
+      - name: Exact cycle-domain enumeration and rational identities
+        run: python problems/nedela-almost-all-coherent-cubic/sims/cycle_fluctuation81.py
