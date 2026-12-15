@@ -104,6 +104,27 @@ For this \(Q\) there is also a matching of size four in \(Q-r\), so the hub matc
 \]
 and the exact additive gap is \(t-1\). This recovers Agent21's unbounded family while identifying the general rooted-core condition that makes the amplification work.
 
+## A cubic-base sufficient condition for further rooted cores
+
+There is a useful way to search for other rooted obstructions. Let \(H\) be a connected cubic graph on \(2m\) vertices with a perfect matching containing an edge \(ab\). A *dissociation set* is a vertex set inducing maximum degree at most one; write \(\alpha_1(H)\) for its maximum size. Assume
+\[
+\alpha_1(H)=m
+\quad\text{and every maximum dissociation set of \(H\) intersects \(\{a,b\}\).}
+\]
+Replace the edge \(ab\) by a path \(a-u-r-v-b\), and call the resulting graph \(Q\), with root \(r\). Then
+\[
+\mu(Q)=m+1,\qquad \mu(B_r(Q))=0,\qquad d_r^{(0)}(Q)\geq m+2.
+\]
+In particular, \(d_r^{(0)}(Q)-\mu(Q)-\mu(B_r(Q))\geq1\), so Q is a rooted obstruction and the hub theorem produces an unbounded 395a violation family.
+
+**Proof.** The new vertices \(u,r,v\) have degree two, and all old vertices retain degree three. After deleting the root from the degree-two set, the neighborhood is \(\{a,r,b\}\), which is independent because \(ab\) was removed and r is adjacent only to u,v. Thus \(\mu(B_r(Q))=0\). Replacing ab in the chosen perfect matching by au and vb gives a matching of size \(m+1\); the order \(2m+3\) gives the matching upper bound \(m+1\).
+
+Now let D be feasible for \(d_r^{(0)}(Q)\), put \(D_H=D\cap V(H)\), and let \(T=V(H)\setminus D_H\). Every vertex of T other than a,b has at most one neighbor in T, since it has degree three in Q and needs two selected neighbors. If a is in T, then u must be in D (otherwise the degree-two vertex u would force a into D); since u is selected, a can have at most one of its two remaining H-neighbors in T. The same argument applies to b. Hence T is a dissociation set in H, so \(|D_H|\geq 2m-\alpha_1(H)=m\).
+
+If \(|D_H|=m\), then T is a maximum dissociation set and therefore contains a or b. The corresponding one of u,v must also lie in D. In addition, at least one of r,u,v lies in D: if r is selected this is immediate, and if r is not selected then both u and v must be selected. Thus \(|D\cap\{u,r,v\}|\geq2\). If \(|D_H|\geq m+1\), the same last observation gives at least one selected path vertex. In either case \(|D|\geq m+2\), proving the claim. QED.
+
+For \(H=K_{3,3}\), \(\alpha_1(H)=3\): a dissociation set meeting both bipartition classes has at most one vertex in each class, while a whole part has size three. The maximum dissociation sets are exactly the two parts, and every edge has one endpoint in each, so the endpoint condition holds. This recovers the known nine-vertex Q. The criterion is a sufficient search filter; it does not assert that another cubic H satisfying the hypotheses exists.
+
 ## Minimality and uniqueness of the rooted obstruction through order ten
 
 The rooted criterion has a useful consequence from Agent49's exact core classification. If a connected minimum-degree-two rooted core \(Q\) satisfied
