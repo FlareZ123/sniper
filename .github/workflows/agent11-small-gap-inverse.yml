@@ -1,0 +1,25 @@
+name: Agent11 small-gap inverse exact alternative
+on:
+  push:
+    branches:
+      - ci/agent11
+    paths:
+      - '.github/workflows/agent11-small-gap-inverse.yml'
+      - 'problems/unequal-restricted-sumset-inverse/sims/small_gaps_certificate_agent11.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/unequal-restricted-sumset-inverse/sims/small_gaps_certificate_agent11.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.14.0
+      - run: python problems/unequal-restricted-sumset-inverse/sims/small_gaps_certificate_agent11.py
