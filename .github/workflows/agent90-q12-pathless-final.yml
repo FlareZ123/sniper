@@ -1,0 +1,25 @@
+name: Agent90 final q12 pathless frontier arithmetic
+on:
+  push:
+    branches:
+      - ci/agent90
+    paths:
+      - '.github/workflows/agent90-q12-pathless-final.yml'
+      - 'problems/edge-mapping-exclusive-ps/im-results/FourSiteQ12Pathless90.lean'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pinned Lean distribution
+        run: |
+          curl -L --fail --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Strict Lean pathless frontier
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/im-results/FourSiteQ12Pathless90.lean')" = 4aa27654c8b9c4d5023930cc769c8e23c8c65c76
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/edge-mapping-exclusive-ps/im-results/FourSiteQ12Pathless90.lean'
