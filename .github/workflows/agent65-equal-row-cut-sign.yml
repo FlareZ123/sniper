@@ -1,4 +1,4 @@
-name: Agent 65 exact equal-row separated coefficient signs
+name: Agent 65 exact ribbon coefficient and marked rank checks
 
 on:
   push:
@@ -7,6 +7,7 @@ on:
     paths:
       - .github/workflows/agent65-equal-row-cut-sign.yml
       - problems/skew-fkm-shift-bound/sims/equal_row_cut_sign65.py
+      - problems/skew-fkm-shift-bound/sims/marked_rank_caps65.py
 
 permissions:
   contents: read
@@ -21,5 +22,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             problems/skew-fkm-shift-bound/sims/equal_row_cut_sign65.py
+            problems/skew-fkm-shift-bound/sims/marked_rank_caps65.py
       - name: Exact reciprocal coefficient and Darboux interval checks
         run: python3 problems/skew-fkm-shift-bound/sims/equal_row_cut_sign65.py
+      - name: Asymmetric marked cone and literal permutation checks
+        run: python3 problems/skew-fkm-shift-bound/sims/marked_rank_caps65.py
