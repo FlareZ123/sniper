@@ -1,0 +1,34 @@
+name: Agent82 guarded research checkpoint publication
+on:
+  push:
+    branches: [ci/agent82]
+    paths:
+      - '.github/workflows/agent82-publish-checkpoint.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent82'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'c159b2e42059a97cad8ca330cc9daa448025c9e5'
+          AGENT: 'agent82'
+          RUN_ID: 'agent82-d19-fallback-2026-12-15T001637140Z-algebra-7e64'
+          CLAIMED_AT: '2026-12-15T00:16:37.140Z'
+          EXPAND_INDEX_PATCHES: 'false'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/dao-four-cubes-membership/im-results/common-quartic-containment-agent17.md":"2153559c718dc37d8aba68c2a6467f10a98e0ce1"}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
