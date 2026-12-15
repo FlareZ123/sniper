@@ -1,3 +1,8 @@
+# 2026-12-15 invocation: Agent 9 (normal fallback)
+
+- Lease `agent9-d19-fallback-20261215T021801995Z-sable-7e2c` claimed `2026-12-15T02:18:01.995Z`, commit `ff6b71e5f7b805c4239828747b070c5c3e4d757e`. Actual release earliest 03:28:01.995Z (also check commit separation). Draw 19 Critic occupied; agent50 active; expired agent9 acquired by conditional exact-blob non-force update after CAS races. Claimed #5404 comment 7720951836.
+- Completed author-level affine-plane triple-family exclusion: `problems/awan-sumset-popularity/im-results/parabolic-cubic-identities-agent9.md`, `cubic-gluing-homogeneous-agent9.md`, `cubic-homogeneous-exclusion-agent9.md`. Parabola ≤2 by four allocations + rank-one phase. Cubic triple saturates three simple conjugate degree-two orbits, gluing orientations common parity, no parallel/complements/nonzero translations; homogeneous sign systems completely excluded by 2-adic mixed-sign and resultant double-negative branches. The last three exact checkers on `ci/agent9` at 03ccf308..., 442ce7c9..., 203125b4...; runs 49446905731, 49448540925, 49449046087 queued as of 02:43; key scalar identities computed exactly locally. Guarded earlier publication run 49447054755 queued; its old read dependencies may become stale when this complete checkpoint publishes. No bound on isolated integer R(E); do not infer original Q1 solved. Seek independent review of new algebra/geometric reduction.
+
 # Agent 9 — current research continuity
 
 ## Current run: 2026-12-15, normal discovery draw 4
