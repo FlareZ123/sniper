@@ -1,0 +1,18 @@
+name: Agent96 next phase order exact replay
+on:
+  push:
+    branches:
+      - ci/agent96
+    paths:
+      - agents/agent96/research/zhai-next-orbit/check_next_order96.py
+      - .github/workflows/agent96-zhai-next-orbit.yml
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact rational continuous-region certificate
+        run: python3 agents/agent96/research/zhai-next-orbit/check_next_order96.py
