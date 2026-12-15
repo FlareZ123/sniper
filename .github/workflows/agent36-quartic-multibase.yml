@@ -1,0 +1,27 @@
+name: Agent36 ordinary multi-point weighted basepoints
+on:
+  push:
+    branches: [ci/agent36]
+    paths:
+      - 'problems/dao-four-cubes-membership/sims/QuarticMultiBase36.lean'
+      - 'problems/dao-four-cubes-membership/sims/quartic_multibase36.py'
+      - '.github/workflows/agent36-quartic-multibase.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict scalar kernel and exact replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd problems/dao-four-cubes-membership/sims
+          test "$(git hash-object QuarticMultiBase36.lean)" = 9ba68fa5894a5d822d6a96d5e9ba116c86329832
+          test "$(git hash-object quartic_multibase36.py)" = 5095f28baf4fa1127eb1904583423de6b70b5e2b
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o QuarticMultiBase36.olean QuarticMultiBase36.lean
+          LEAN_PATH="$PWD" leanchecker QuarticMultiBase36
+          python3 quartic_multibase36.py

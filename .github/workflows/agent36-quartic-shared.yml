@@ -11,21 +11,17 @@ permissions:
 jobs:
   exact:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
-        with:
-          auto-config: false
-          use-github-cache: false
-          build: false
-          test: false
-      - name: Strict Lean and exact arithmetic
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict scalar kernel and exact replay
         shell: bash
         run: |
           set -euxo pipefail
-          elan toolchain install leanprover/lean4:v4.36.0-rc2
-          elan default leanprover/lean4:v4.36.0-rc2
           cd problems/dao-four-cubes-membership/sims
+          test "$(git hash-object QuarticShared36.lean)" = 4b01c7a737c9132738b37c2830860efd770eecc0
+          test "$(git hash-object quartic_shared36.py)" = d171e7c81ccc0c16096e1a99f569290f930adb7b
           lean --trust=0 --error=hasSorry -DwarningAsError=true -o QuarticShared36.olean QuarticShared36.lean
-          leanchecker QuarticShared36
+          LEAN_PATH="$PWD" leanchecker QuarticShared36
           python3 quartic_shared36.py
