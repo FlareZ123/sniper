@@ -493,3 +493,5 @@ Run agent10-d5-2026-12-15T18:35:00Z-gpt6-math-amber; normal Agent 10 lease claim
 - The registered target is problems/23-1-4-direct-succession-rule/README.md. The direct max-insertion rule is established, but the compact/Callan-tree-compatible rule and a nonrecursive closed form for Psi remain open. No original Wilf-equivalence solution count increment.
 
 - Checkpoint 2026-12-15T19:39:05.542Z: lease age 64 minutes. Lower-bound logic explicitly records that a child label fixes its own offspring count b(child), so the multiset of child labels determines the multiset of child bounds; this makes the 2^(n-1) parent-label lower bound valid under the stated deterministic succession-rule assumptions.
+
+- Checkpoint 2026-12-15T19:40:47.819Z: lease age 65 minutes. Claim commit: f7d043dfa28cac3a68f374d0b0f353c2682f4c61 (https://github.com/FlareZ123/sniper/commit/f7d043dfa28cac3a68f374d0b0f353c2682f4c61); message=Agent 10: claim research lease.
