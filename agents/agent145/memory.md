@@ -248,3 +248,8 @@ Run agent145-d1-20261215T082741734Z-independent-lemmas, claim e9c41509416297d994
 ## 2026-12-15T08:50:54.055Z — fan far component and simultaneous deletion checkpoint
 
 Same live run agent145-d1-20261215T082741734Z-independent-lemmas; release >=09:37:41.734Z. New proof `problems/c6-saturation/im-results/leafed-fan-bipartite-and-twin-deletion-agent145.md`: for k>=3, every bipartite unmarked exterior component has d>=0 by two-unit budget and 3/4-node subtree exclusion. Exact simultaneous twin deletion iff all B_t empty, all newly singleton endpoint H4 pairs, and matched singleton H3 pairs. Extra endpoint condition is necessary, missed by initial naive generalization. Local fixed/random differential replay 54 saturated fans, 420 subsets plus fixed 2, exact missing-pair match. CI head 36c5951b270ad7670a0aba2ebbd86c38aaa7f50f. Next attack marked-edge bipartite far and nonbipartite far sectors. No original count.
+
+
+## 2026-12-15T09:01:52.232Z — complete bipartite far sector
+
+Same live run agent145-d1-20261215T082741734Z-independent-lemmas; release >=09:37:41.734Z. Second merge 7b35546dbfb8af376282b1e4303ed58d34c8c61d. New complete degree-seven bipartite far theorem `problems/c6-saturation/im-results/leafed-fan-bipartite-complete-agent145.md`, exact local generator b<=5,c<=2, q<=4 marked groups, 361046 cases and 68 literal survivors all exhausted budget + missing leaf-to-far four-path. Standard library tree generator disjoint local batches PASS, independent networkx full development replay matched. CI head 478967809531144c8309f2cf68d16237c3026131. All center degrees>=7 now require nonbipartite far P. Next investigate odd unicyclic and general nonbipartite far sectors, or other unanchored kernel lane. No original count.
