@@ -35,6 +35,34 @@ b_M(S)\le \left\lceil \frac{N}{8}+\frac12\right\rceil
 \]
 It is only a sufficient subproblem. An arbitrary minimum-leaf spanning tree need not be known to contain a perfect matching, so (1) is not asserted to characterize the unrestricted minimum \(\mathrm{ml}(G)\). Nor does 3-edge-connectivity of \(H_M\), by itself, force the displayed bound for every fixed pairing.
 
+## A 2-factor cycle-count route
+
+There is a useful consequence of the construction that removes the local port bookkeeping. Let \(F=G-M\) be the 2-factor complementary to a perfect matching \(M\), and let \(c(F)\) be its number of cycles. Form the quotient multigraph \(Q\) whose vertices are the cycles of \(F\), with one edge for each matching edge joining distinct cycles. The graph \(Q\) is connected. If \(c(F)=1\), deleting one edge of \(F\) gives a Hamilton path and hence a spanning tree with two leaves. If \(c(F)\ge2\), choose a spanning tree \(R\) of \(Q\). For each cycle \(C\) choose one edge of \(R\) incident with \(C\), and let \(x_C\) be its endpoint on \(C\). Delete one of the two \(F\)-edges incident with \(x_C\), and add all edges of \(R\).
+
+The resulting graph is connected: after contracting each broken cycle path, it is exactly \(R\). It has
+\[
+|E(F)|-c(F)+(c(F)-1)=n-1
+\]
+edges, so it is a spanning tree. At least one endpoint of each deleted cycle edge is incident with a selected matching edge, namely \(x_C\); therefore each cycle contributes at most one leaf. Thus
+\[
+\mathrm{ml}(G)\le \max\{2,c(F)\},
+\qquad
+\mathrm{ml}(G)\le \max\{2,c_2(G)\},
+\]
+where \(c_2(G)=\min_M c(G-M)\), with the minimum over perfect matchings.
+
+Consequently, for the order range in which the target is at least two, the stronger 2-factor statement
+\[
+c_2(G)\le \left\lceil n/16+1/2\right\rceil
+\]
+would imply Problem 5.1. This is a sufficient criterion, not an equivalence established here. It makes the matching-selection objective more concrete: seek a perfect matching whose complementary 2-factor has very few cycles. The finite \(K_6\)-minus-matching example above is consistent with this: a poor fixed matching can have a poor paired-tree optimum, so the matching must be optimized.
+
+## A path-cover strengthening that fails
+
+The short-path lemma used in the literature on minimum-leaf cubic graphs guarantees a Hamilton path with one endpoint at a degree-two vertex under its stated hypotheses. A tempting stronger version, requiring both endpoints to have degree two when there are at least three such vertices, is false even for a 2-connected traceable subcubic graph.
+
+Take the 9-cycle \(0-1-\cdots-8-0\) and add chords \(0\!-\!4\), \(1\!-\!6\), and \(3\!-\!7\). The resulting graph is 2-connected, has maximum degree three, and has degree-two set \(\{2,5,8\}\). It is traceable via \(0-1-\cdots-8\), but exhaustive Hamilton-path search finds no Hamilton path whose two endpoints both lie in \(\{2,5,8\}\). The checker includes this exact negative example. Thus a proof cannot simply strengthen the one-boundary-endpoint path lemma to a two-boundary-endpoint lemma; a different spanning-tree or matching argument is required.
+
 ## A finite obstruction to fixing the matching
 
 The last warning is substantive, not merely logical. Let \(H=K_6\) with a perfect matching of three edges deleted. This is a simple 4-regular 4-edge-connected graph on six vertices. Order its twelve edges lexicographically. At each vertex, pair the four incident edge IDs in one of the three possible ways, indexed by
