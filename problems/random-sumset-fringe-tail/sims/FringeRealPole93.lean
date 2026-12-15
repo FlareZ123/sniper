@@ -44,14 +44,15 @@ theorem positive_pole_quadratic_square (a b c A z : R)
 
 end Ring
 
-theorem log_two_lower : (11/16 : Rat)<56/81 := by decide
+-- Numeric rational bounds, cleared by their positive common denominators.
+theorem log_two_lower : 11*81 < (56*16 : Nat) := by decide
 theorem exp_nine_sevenths_lower :
-    (1 : Rat)+9/7+(9/7)^2/2+(9/7)^3/6+(9/7)^4/24>7/2 := by decide
-theorem ratio_bound : (48/77 : Rat)<5/8 := by decide
-theorem root_three_bound : (1/3 : Rat)<9/25 := by decide
+    24*7^4+24*9*7^3+12*9^2*7^2+4*9^3*7+9^4 > (84*7^4 : Nat) := by decide
+theorem ratio_bound : 48*8 < (5*77 : Nat) := by decide
+theorem root_three_bound : 25 < (9*3 : Nat) := by decide
 theorem exp_five_thirds_lower :
-    (1 : Rat)+5/3+(5/3)^2/2+(5/3)^3/6+(5/3)^4/24>5 := by decide
-theorem fourth_root_five_bound : (5 : Rat)<(3/2)^4 := by decide
+    24*3^4+24*5*3^3+12*5^2*3^2+4*5^3*3+5^4 > (120*3^4 : Nat) := by decide
+theorem fourth_root_five_bound : 5*2^4 < (3^4 : Nat) := by decide
 theorem final_square_bound : (25 : Nat)^2*5<64^2 := by decide
 
 #print axioms adjacent_residue_factor
