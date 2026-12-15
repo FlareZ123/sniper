@@ -119,7 +119,7 @@ has its negative local minimum at (u=(7+\sqrt7)/12), with value ((7-14\sqrt7)/27
 
 ## Scope and next question
 
-This is an exact extremal theorem for the two-term support (1+bZ^e), not an upper bound for general nonnegative coefficient arrays with the same degree vector. The unrestricted full-corner problem for multiple squared primes and higher exponents remains open. A natural next step is to determine whether the unrestricted optimum for the all-(e_i=2) pattern equals the two-term value (3), or whether mixed support raises it.
+The Lean file `sims/TwoTermEven87.lean` kernel-checks the strict critical-value inequality, monotonicity of the critical-value formula, and the elementary averaging step in the four-corner cap. It does not formalize the analytic Chebyshev root-count argument or the Hurwitz boundary-slice argument; those remain mathematical proof obligations in this manuscript. The exact two-term theorem and four-corner cap are restricted-support results, not upper bounds for general nonnegative coefficient arrays with the same degree vector. The unrestricted full-corner problem for multiple squared primes and higher exponents remains open. A natural next step is to determine whether the unrestricted optimum for the all-(e_i=2) pattern equals the two-term value (3), or whether mixed support raises it.
 
 
 ## A four-term extension for two squared variables
