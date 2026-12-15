@@ -3,7 +3,7 @@
 
 This is a finite regression, not a proof of the n=18 all-length comparison.
 """
-from itertools import combinations
+from itertools import combinations, product
 
 
 def tail(mask, h, n):
@@ -91,6 +91,40 @@ def fifo_trace(preferences, n, meter):
     return rows
 
 
+def fifo_success(preferences, n, meter):
+    queue = []
+    occupied = set()
+    for a in preferences:
+        site = next((p for p in range(a, n) if p not in occupied), None)
+        if site is None:
+            return False
+        queue.append(site)
+        occupied.add(site)
+        if len(queue) > meter:
+            occupied.remove(queue.pop(0))
+    return True
+
+
+def check_small_aggregate_balance():
+    rows = []
+    first_bad = None
+    for m in range(1, 9):
+        small = large = both = large_only = 0
+        for word in product(range(4), repeat=m):
+            a = fifo_success(word, 4, 2)
+            b = fifo_success(word, 4, 3)
+            small += int(a)
+            large += int(b)
+            both += int(a and b)
+            large_only += int(b and not a)
+            if b and not a and first_bad is None:
+                first_bad = m
+        rows.append((m, small, large, both, large_only))
+    assert first_bad == 8
+    assert rows[-1] == (8, 17398, 3000, 2894, 106)
+    return rows
+
+
 def check_fifo_counterexample():
     # Forward coordinates, first vacant site >= preference.
     preferences = [2, 1, 0, 2, 1, 1, 0, 3]
@@ -117,6 +151,8 @@ if __name__ == "__main__":
     ni = check_insertions()
     nd = check_deletions()
     witness = check_fifo_counterexample()
+    rows = check_small_aggregate_balance()
     print(f"INSERTION PASS: {ni} exact dominated-set/preference cases, n<=8")
     print(f"DELETION PASS: {nd} exact dominated-set/departure-pair cases, n<=7")
     print(f"FIFO COUNTEREXAMPLE PASS: n=4, meters 2/3, preferences={witness}; larger succeeds, smaller fails")
+    print(f"AGGREGATE PASS: first pointwise counterexample at m={rows[-1][0]}, A2={rows[-1][1]}, A3={rows[-1][2]}, both={rows[-1][3]}, large-only={rows[-1][4]}")
