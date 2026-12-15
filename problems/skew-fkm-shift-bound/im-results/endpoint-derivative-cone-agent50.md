@@ -125,6 +125,28 @@ T(d,m):=\frac{\Omega'(-m-1)}{\Omega(-m-1)}
 Thus the cap \(m+1\) first-order endpoint obstruction is the explicit rational/harmonic test
 \(T(d,m)+4m/(m+1)>0\). The checker verifies this closed form against the exact boundary derivative of the determinant at \((d,m)=(9,145)\). This gives a compact analytic route for scanning or proving parameter families, rather than expanding the degree-\(4m\) polynomial.
 
+## 5. Boundary-root multiplicity rigidity
+
+The boundary derivative inequalities have a sharper zero-case consequence. For a word, write
+\[
+W(-C-v)=\prod_{i=1}^N(A_i+v),\qquad A_i=C-s_i\in[0,C].
+\]
+Its coefficient of \(v^r\) is \(e_{N-r}(A_1,\ldots,A_N)\). Because every summand in this elementary symmetric polynomial is nonnegative, it vanishes exactly when fewer than \(N-r\) of the \(A_i\) are positive, equivalently when at least \(r+1\) of the shifts equal the cap \(C\).
+
+Now let \(\Omega(t)=\sum_w c_w\prod_{i=1}^N(t+s_{w,i})\), with all \(c_w>0\). At \(t=-C-v\), every word coefficient is nonnegative, so there is no cancellation between words. Therefore
+\[
+\operatorname{ord}_{t=-C}\Omega\ge q
+\quad\Longleftrightarrow\quad
+\text{every word in the representation has at least }q
+\text{ shifts equal to }C.
+\]
+(The forward implication follows already from vanishing of the coefficient of \(v^{q-1}\); the reverse implication is divisibility of each word by \(v^q\).) This is an exact support constraint, not merely a derivative lower bound: any representation of a polynomial with a boundary zero of multiplicity q must be supported entirely on words with at least q cap shifts. It remains valid for repeated shifts and arbitrary positive real word weights.
+
+The companion exact regression enumerates all 21,546 words for caps 1..4 and even degrees 2,4,6, checks the boundary derivative inequality at every order, and checks the zero criterion at every multiplicity. It also checks all 3,331 unordered two-word positive mixtures at (C,N)=(1,2) and (2,4), verifying that coefficientwise noncancellation forces the same support condition term by term. Run:
+python problems/skew-fkm-shift-bound/sims/endpoint_boundary_multiplicity_agent50.py
+
+This corollary can be used as an immediate representation-exclusion test whenever an exact endpoint root and its multiplicity are known. It does not by itself strengthen the frozen d=9,m=145 cap bound, whose relevant endpoint values are nonzero; it is a reusable structural restriction for future integer-semigroup or boundary-root cases.
+
 ## 6. Exact finite check and honest limitation
 
 The standard-library-style recurrence in EndpointBernstein50.lean formalizes the wordwise coefficient update: adjoining a factor (a+bz) updates coefficient k to a*c_k+b*c_(k-1), with a=C+1-s>=1 and b=C-s>=0. Its strict Lean 4.36.0-rc2 check passes with --trust=0, --error=hasSorry and warnings-as-errors. The Python checker performs exact rational arithmetic and compares the endpoint transform with the product evaluation on 21,546 words (all shifts for C=1,...,4 and even N=2,4,6).
