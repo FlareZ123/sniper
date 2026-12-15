@@ -1,0 +1,48 @@
+name: Agent65 exact optimized bitset terminal checker
+on:
+  push:
+    branches: [ci/agent65]
+    paths:
+      - '.github/workflows/agent65-fast-meet.yml'
+      - 'problems/davenport-c6-rank4/sims/one-double79/Fast*65.lean'
+      - 'problems/davenport-c6-rank4/sims/one-double79/BucketMeet65.lean'
+      - 'problems/davenport-c6-rank4/sims/one-double79/Smoke65.lean'
+      - 'problems/davenport-c6-rank4/sims/one-double79/SortedMeet65.lean'
+      - 'problems/davenport-c6-rank4/sims/one-double79/MeetPairs79.lean'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/davenport-c6-rank4/sims/one-double79/
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel checking and three closed tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/davenport-c6-rank4/sims/one-double79/
+          test "$(git hash-object MeetPairs79.lean)" = 7da28d7e967119699ab235c4ae88c622b8aeeb67
+          test "$(git hash-object SortedMeet65.lean)" = c3f7447b8aed9c401b7a2a5129a952f0f5b6a3c7
+          test "$(git hash-object FastMask65.lean)" = 64cdc9135607f600f713a1de2e040aeb76ffd4ba
+          test "$(git hash-object FastMeet65.lean)" = b6a75ee25e207795cf27cb5ec7ccf4c43b250630
+          test "$(git hash-object BucketMeet65.lean)" = 8e68a8ae218957d26bd2d5493837a9117820898f
+          test "$(git hash-object Smoke65.lean)" = 156b06ae785f7e5c4b0551b27c7382f6667177be
+          export LEAN_PATH="$PWD"
+          lean --version
+          for m in MeetPairs79 SortedMeet65 FastMask65 FastMeet65 BucketMeet65; do
+            lean --trust=0 -o "$m.olean" "$m.lean" | tee "/tmp/$m.log"
+            ! grep -E 'sorryAx|ofReduceBool' "/tmp/$m.log"
+          done
+          test "$(grep -c 'depends on axioms' /tmp/FastMask65.log)" -eq 7
+          test "$(grep -c 'depends on axioms' /tmp/FastMeet65.log)" -eq 11
+          test "$(grep -c 'depends on axioms' /tmp/BucketMeet65.log)" -eq 5
+          lean --trust=0 Smoke65.lean
+          leanchecker --verbose BucketMeet65
