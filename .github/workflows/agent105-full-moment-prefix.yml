@@ -1,0 +1,16 @@
+name: Agent 105 full finite moment exact regression
+on:
+  push:
+    branches: [ci/agent105]
+    paths:
+      - 'problems/random-sumset-fringe-tail/sims/full_moment_prefix105.py'
+      - '.github/workflows/agent105-full-moment-prefix.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python problems/random-sumset-fringe-tail/sims/full_moment_prefix105.py
