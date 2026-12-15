@@ -23,14 +23,17 @@ theorem distinct_powers (n : Nat) (hn : 0 < n) : 3 ^ (n - 1) ≠ 2 ^ n := by
   rw [pow_three_odd, pow_two_even n hn] at hmod
   omega
 
-/-- Exact composition identity for the axis polynomial F(Y)=g(Y^n). -/
+/-- Exact composition identity for both axes F(Y)=g(Y^n) and H(Y)=h(Y^n). -/
 theorem composition_exponent (n b y : Nat) :
     y ^ (n * (b + 1)) = (y ^ n) ^ (b + 1) := by
   rw [Nat.pow_mul]
 
-/-- The extra Capelli exception when 4 divides n is excluded because its
-    norm valuation would be even, unlike v_2(N(alpha))=-1. -/
+/-- The 4|n Capelli exception for norm valuation -1 is impossible. -/
 theorem no_capelli_fourth_exception (d v : Int) : 2 * d + 4 * v ≠ -1 := by
+  omega
+
+/-- The 4|n Capelli exception for norm valuation +1 is impossible. -/
+theorem no_capelli_fourth_exception_two (d v : Int) : 2 * d + 4 * v ≠ 1 := by
   omega
 
 end AxisPair64
@@ -38,3 +41,4 @@ end AxisPair64
 #print axioms AxisPair64.distinct_powers
 #print axioms AxisPair64.composition_exponent
 #print axioms AxisPair64.no_capelli_fourth_exception
+#print axioms AxisPair64.no_capelli_fourth_exception_two
