@@ -1,0 +1,41 @@
+name: Agent 45 punctured Borsuk exact replay
+on:
+  push:
+    branches:
+      - ci/agent45
+    paths:
+      - 'problems/three-point-borsuk/formal/TriBorsuk45Bridge.lean'
+      - '.github/workflows/agent45-punctured-borsuk.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/three-point-borsuk/formal
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Exact author and independent literal replay
+        working-directory: problems/three-point-borsuk/formal
+        run: |
+          set -euo pipefail
+          test "$(git hash-object TriBorsuk128.lean)" = a44053cb34660d7fee142c7347024f5e447a3226
+          test "$(git hash-object TriBorsukSharp135.lean)" = 0b082b7ec3235bf5161a0e46441ad20ffdd81d61
+          test "$(git hash-object TriBorsuk45Bridge.lean)" = b70e4db9399ff1bf95305773665bbfe943d82220
+          lean --version
+          for file in TriBorsuk128.lean TriBorsukSharp135.lean TriBorsuk45Bridge.lean; do
+            lean --trust=0 --error=hasSorry "$file" | tee "$RUNNER_TEMP/$file.log"
+            if grep -E 'sorryAx|ofReduceBool|Lean.ofReduceBool|native_decide' "$RUNNER_TEMP/$file.log"; then exit 1; fi
+          done
