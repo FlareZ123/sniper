@@ -61,3 +61,20 @@ Thus the exact local analytic input needed to finish the extraction is:
 If A13's marked two-parity smoothing theorem already permits this bounded finite-measure private test space (without requiring its measure to be below the small global \(\epsilon_E\) threshold), it applies directly and removes the remaining gate. If it only permits a small private measure or a fixed finite empirical list, the required extension and its parameter dependence still need proof. Once available, the usual high-phase/low-phase split gives either exponential phase contraction or a linear family of independent fair count bits; the omitted constraints are then restored by the existing affine-rank transfer, since their number is a small fraction of \(k\).
 
 No complete light-complement extraction is claimed until this local marked count-atom input is verified. This note proves the factorization and identifies the exact analytic statement required to close #6610.
+
+
+## 4. Finite private-row signature reduction
+
+There is a useful exact reduction if one works with the realized finite private row list \(b_1,\ldots,b_q\) rather than the whole private region. For a candidate label \(x\in M_i\), define its private signature
+\[
+\sigma(x)=(R(b_1,x),\ldots,R(b_q,x))\in\{\pm1\}^q.
+\]
+Partition the candidate space \(M_i\) into at most \(2^q\) signature cells \(C_s\). At least one cell has intensity
+\[
+\mu(C_s)\ge \mu(M_i)/2^q\ge\delta/2^q. \tag{2}
+\]
+Reveal all candidate labels outside this cell. On the remaining hidden cell, every private row sees the same sign \(s_j\) from each selected label. Consequently its parity constraint is either already inconsistent, or reduces to a prescribed parity of the hidden count \(|D\cap C_s|\): rows with \(s_j=+1\) impose no count condition, and all rows with \(s_j=-1\) must prescribe the same parity. If they do, the single required parity is \(b\).
+
+All revealed labels, including the revealed part of the core, are absorbed into unary targets. The remaining core constraints are the original local core system on \(C_s\), with arbitrary restricted kernel and rate at least \(\delta/2^q\). Therefore the core-only local count-atom theorem, when stated uniformly for each prescribed parity, gives two count atoms of the required parity; because the private rows depend only on that parity on \(C_s\), both atoms satisfy every private-row constraint.
+
+This removes the private rows from the *form* of the local theorem, at the cost of replacing the core lower rate \(\delta\) by \(\delta/2^q\). The unresolved quantitative issue is now precise: \(q=|A\cap B_i|\) is Poisson with mean at most \(DJ_0\), and the signature argument needs a lower bound for the local atom mass as a function of \(\delta/2^q\) that can be compared with the Poisson tail of \(q\). Alternatively, a bounded-measure two-space marked theorem may bypass this rate loss. The weighted private-occupancy estimate above controls large \(q\), but by itself does not establish that comparison.
