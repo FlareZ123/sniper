@@ -17,7 +17,7 @@ Run python3 sims/dyadic_central_cover49.py. The new checker uses the following n
 
 The monotone requirements are finite disjunctions of singleton or pair additions; duplicate options and any superset option containing a sufficient singleton are removed. A clause with a subset of options implies the larger clause, so redundant requirements are removed. At a selected mask, choose an unmet requirement with fewest affordable additions and branch over them all. For a violated projected rank bound, every completion must introduce at least one new image, so branch over all affordable such blocks. Memoize visited masks (weight and requirements depend only on mask), stop at any feasible mask to collect inclusion minima, and discard any superset of an already collected feasible mask; if a later smaller feasible mask occurs remove its supersets from the output. This is exhaustive: every feasible completion contains one of the considered additions; each addition strictly increases the mask, and discarded supersets remain covered by a final minimal feasible mask. No floating-point decisions or search limits reached. Expand each surviving minimal mask by every affordable extra block to cover ALL strict-subtarget masks, not merely minima.
 
-All 27 profiles total 3550 visited masks; 24 have no survivors. The only residuals are:
+All 27 profiles total 3483 visited masks; 24 have no survivors. The only residuals are:
 * P=9,q=17: target 160, 30 minimal masks, 148 full subtarget masks;
 * P=9,q=19: target 162, 12 minima, 28 full masks;
 * P=27,q=29: target 460, 8 minima, 8 full masks.
