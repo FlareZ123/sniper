@@ -190,7 +190,7 @@ avoidance is justified either by independent-union uniform avoidance
 or by the one-sided adjacent theorem at the following ordinary site.
 Only 366 multisets remain. This is a necessary-condition census,
 not an assertion that any remaining pattern is realizable; the
-exact unrestricted equality case is still a separate search target.
+exact unrestricted equality case is now excluded by the [22-case LRAT theorem](w7-triple-exclusion-agent89.md). The census is retained as a valid intermediate reduction.
 No original-solution count increment.
 
 The proof is analytic except for this small final pattern census.

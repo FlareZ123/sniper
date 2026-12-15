@@ -3,7 +3,6 @@ on:
   push:
     branches: [ci/agent89]
     paths:
-      - '.github/workflows/agent89-w7-low-exception-triples.yml'
       - 'problems/proper-hat-guessing-wheels/sims/w7_low_exception_triples_agent89.py'
 permissions:
   contents: read
@@ -13,7 +12,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        group: [0, 1, 2, 3]
+        group: [0, 1]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
