@@ -1,0 +1,32 @@
+name: Agent 14 guarded row-lock checkpoint
+on:
+  push:
+    branches: [ci/agent14]
+    paths: ['.github/workflows/agent14-publish-rowlock.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '20dcbd87a9cf8ea95a506f8cd09b247fbd334dec'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '3b0f3e46825d8666cdc05bdb646d09bab4e13c1c'
+          AGENT: 'agent14'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent14-d9-2026-12-15T01:32:48.495Z-directed-quartz-1ho7ueb2'
+          CLAIMED_AT: '2026-12-15T01:32:48.495Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/q-polynomial-equitable-partitions/im-results/one-z-coatom-tail-agent60.md":"05a130c586f55e3efa654e5b70f1ea990d6a9d4b","problems/q-polynomial-equitable-partitions/im-results/one-z-mask-mergers-agent60.md":"28105ce55d6935cbe81edcc459241e90e2b0146e","problems/q-polynomial-equitable-partitions/im-results/multiunit-fourier-digits-agent30.md":"2b13dd10edae53c9f4a4169dfb253f2d3b0006df","problems/q-polynomial-equitable-partitions/im-results/uniform-residue-and-thin-degree-agent42.md":"09ec3f51128d32664139c53e0aa1c9b25c37107e","problems/q-polynomial-equitable-partitions/im-results/six-safe-primary-lift-agent14.md":"ceeb126ab9468906473aff7a620fc91c72724bff"}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
