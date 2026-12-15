@@ -69,6 +69,25 @@ def induced_saturated(n, graph, m, target):
     )
 
 
+def graph_degrees(n, graph):
+    return [
+        sum((graph >> edge_index(n, v, w)) & 1 for w in range(n) if w != v)
+        for v in range(n)
+    ]
+
+
+def vertex_deleted_card_degrees(n, graph, deleted):
+    vertices = [v for v in range(n) if v != deleted]
+    return [
+        sum((graph >> edge_index(n, v, w)) & 1 for w in vertices if w != v)
+        for v in vertices
+    ]
+
+
+def is_empty_or_complete(n, graph):
+    return graph == 0 or graph == (1 << (n * (n - 1) // 2)) - 1
+
+
 class ComplementSaturationTests(unittest.TestCase):
     def test_complement_preserves_induced_copies_exhaustively(self):
         for n in range(1, 6):
@@ -111,6 +130,24 @@ class ComplementSaturationTests(unittest.TestCase):
                             ),
                             (n, graph, m, target),
                         )
+
+
+    def test_uniform_regular_vertex_deleted_cards_force_empty_or_complete(self):
+        # If every one-vertex-deleted card is lambda-regular with the same
+        # lambda, the original graph must be empty or complete. Exhaust all
+        # undirected graphs through order six.
+        for n in range(3, 7):
+            graph_count = 1 << (n * (n - 1) // 2)
+            for graph in range(graph_count):
+                cards = [vertex_deleted_card_degrees(n, graph, u) for u in range(n)]
+                if not cards or not all(len(set(card)) == 1 for card in cards):
+                    continue
+                lambdas = {card[0] for card in cards}
+                if len(lambdas) != 1:
+                    continue
+                lam = next(iter(lambdas))
+                if 0 < lam < n - 2:
+                    self.assertTrue(is_empty_or_complete(n, graph), (n, graph, lam))
 
     def test_complement_of_a_cycle_has_degree_n_minus_three(self):
         for n in range(5, 65):
