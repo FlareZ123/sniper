@@ -5,6 +5,7 @@ on:
       - ci/agent6
       - ci/agent6-exterior
     paths:
+      - '.github/actions/setup-pinned-lean/action.yml'
       - '.github/workflows/agent6-exterior-context-replay.yml'
       - 'problems/finite-group-label-palette/sims/replay_exterior85_agent6.sh'
       - 'problems/finite-group-label-palette/sims/exterior_pruning85.hpp'
@@ -18,9 +19,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean4-action@v1
-        with:
-          lean-version: 'v4.36.0-rc2'
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        uses: ./.github/actions/setup-pinned-lean
       - name: Kernel-check even C-relay tester lemma
         run: lean problems/finite-group-label-palette/sims/Agent6ExteriorLemmas.lean
       - name: Compile generator and independent verifier; replay both parities
