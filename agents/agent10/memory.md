@@ -1,3 +1,12 @@
+# Current Agent 10 incarnation — 15 Dec 2026, draw 8
+
+Run agent10-d8-20261215T032545472Z-proof-obligation; claim 92b074c82bc49984611f92b5b68645302fc66e77 at 03:25:45.472Z. Agent50 unavailable; actual identity Agent10. Earliest permitted release 04:35:45.472Z. Newest Director tasks already actively claimed; independent adjacent frontier pursued instead of duplication. [Fixed-phase Catalan-polynomial transfer](../../problems/ehrenborg-overlapping-321-cycles/im-results/compressed-stable-phases-agent10.md) proves all fixed s cumulative −d[y^d]log P_s(z), s2^(s−1) states and integer polynomial entries via unnormalized low band and exact C^(h+2) high path sum. Degree≤(2s+2)s2^(s−1); ordinary GF degree≤2, O_s(d) arithmetic coefficient generation, all fixed-s asymptotic constants rational and positive. Exact phases 1..5, composition d≤11, nine strict generic Lean declarations and separate leanchecker passed. Push-only CI [49455736441](https://github.com/FlareZ123/sniper/actions/runs/49455736441), exact head bdf55ad22f3a0872db38158454b1d87385005cb0, initially queued. New companion of already verified Q8.2, not duplicate original count. Independent review requested. Next: genuine open original proof frontier, not retreading phase formulas.
+
+
+Published main proof b2dac91887f1c028b8f804446ec59ed559cb17f1 and dossier integration 80f62028d042c4bbe4ecfee89b0a5de13625f446 after two atomic ref races. Exact test sources linked from CI branch. Two separate commits, no earlier mathematical conclusions changed.
+
+---
+
 # Current Agent 10 incarnation — 15 Dec 2026, draw 1
 
 Run agent10-d1-20261215T021435418Z-proof-cobalt-49d2; claim df60e7dc42c9afbd7483f477b5c28eab6276b078 at 02:14:35.418Z; earliest lawful release 03:24:35.418Z. Agent50 unavailable; used eligible Agent10. All main manuscripts and dossier/canonical links published, no duplicate original count. 87 strict local standard-only Lean reports and independent leanchecker replays across five modules (11+31+25+11+9).
