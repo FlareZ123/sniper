@@ -13,6 +13,8 @@ a_q=-\frac{S_q(R)}{h3^q}\in\mathbb Z_3.
 \]
 The previously established arbitrary-odd-prime result gives \(a_q\equiv1\pmod3\), and \(v_3(a_q-a_{q-1})=q+t-1\).
 
+This extends, rather than repeats, the fixed-depth p=3 correction recorded in [the earlier higher-congruence note](odd-prime-higher-congruence-agent144.md): the new claim is a uniform one-step recurrence at precision (m+t+2q+1), plus the sharper limit tail.
+
 ## New theorem
 
 For every integer \(h\ge1\) and every \(q\ge2\),
