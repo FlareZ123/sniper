@@ -18,3 +18,5 @@ jobs:
           python-version: '3.12'
       - name: Replay exact integer certificate
         run: python3 problems/shifted-interlace-explicit-order/sims/check_explicit_agent151.py
+      - name: Replay Ferrers compression certificates
+        run: python3 problems/shifted-interlace-explicit-order/sims/check_ferrers_agent151.py
