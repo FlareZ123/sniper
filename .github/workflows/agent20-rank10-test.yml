@@ -1,0 +1,24 @@
+name: Agent20 exact shifted rank-ten certificates
+on:
+  push:
+    branches:
+      - ci/agent20
+    paths:
+      - '.github/workflows/agent20-rank10-test.yml'
+      - 'problems/equal-rank-support-partitions/sims/rank10_shifted20.py'
+      - 'problems/equal-rank-support-partitions/sims/rank10_cert20.json.gz'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/equal-rank-support-partitions/sims/rank10_shifted20.py
+            /problems/equal-rank-support-partitions/sims/rank10_cert20.json.gz
+            /problems/equal-rank-support-partitions/sims/rank10_joint80.py
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/equal-rank-support-partitions/sims/rank10_shifted20.py
