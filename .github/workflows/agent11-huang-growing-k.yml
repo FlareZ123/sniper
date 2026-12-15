@@ -1,0 +1,13 @@
+name: Agent11 Huang growing-K exact checks
+on:
+  push:
+    branches: [ci/agent11]
+    paths:
+      - 'problems/huang-nearest-predecessor-degree-tail/sims/growing_k_agent11.py'
+      - '.github/workflows/agent11-huang-growing-k.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/huang-nearest-predecessor-degree-tail/sims/growing_k_agent11.py
