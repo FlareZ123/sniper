@@ -35,6 +35,9 @@ jobs:
           g++ -O3 -march=native -fopenmp -std=c++20 weighted_residual27.cpp -o weighted_residual27
           ./weighted_residual27 test | tee "$RUNNER_TEMP/weighted-residual27-test.log"
           grep -q '1200' "$RUNNER_TEMP/weighted-residual27-test.log"
+      - name: Independently check exact heterogeneous residual rows
+        working-directory: problems/bence-muk-matching-lp-q62/sims/parity
+        run: python test_weighted_residual27.py
   transport-control:
     runs-on: ubuntu-latest
     timeout-minutes: 45
