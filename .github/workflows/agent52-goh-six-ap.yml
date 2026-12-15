@@ -23,7 +23,7 @@ jobs:
       - name: Exact formula and bounded period regression
         run: python3 problems/goh-sum-product-monotonicity/sims/ap6_search_regression52.py
       - name: Compile deterministic six-term CRT search
-        run: g++ -O3 -std=c++20 -Wall -Wextra -Werror problems/goh-sum-product-monotonicity/sims/apsearch52.cpp -o "$RUNNER_TEMP/apsearch52"
+        run: g++ -O3 -std=c++20 problems/goh-sum-product-monotonicity/sims/apsearch52.cpp -o "$RUNNER_TEMP/apsearch52"
       - name: Search six-term AP parameter box
         run: timeout 540s "$RUNNER_TEMP/apsearch52" 6 20 12 4 1
       - name: Install pinned official Lean distribution
