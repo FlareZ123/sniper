@@ -43,3 +43,19 @@ theorem even_rank_from_trace (r : Nat) (h : r % 2 = 0) : ∃ k : Nat, r = 2*k :=
 #print axioms transformed_prod
 #print axioms even_rank_from_trace
 end RankSix45
+
+
+namespace RankSix45
+
+/-- Polynomial identity behind the three-vertex-side degree-variance formula.
+    The combinatorial sum is
+      (m-1) * choose(2*m-3, 2) - 3*(m-1)*(3*m-5)/4;
+    multiplying by four avoids division in the formal statement. -/
+theorem side_three_variance_polynomial (m : Int) :
+    4 * ((m-1)*(2*m-3)*(m-2)) - 3*(m-1)*(3*m-5) =
+      4*(2*m-3)*(m-2)*(m-2) - (m*m+4*m-9) := by
+  grind
+
+#print axioms side_three_variance_polynomial
+
+end RankSix45
