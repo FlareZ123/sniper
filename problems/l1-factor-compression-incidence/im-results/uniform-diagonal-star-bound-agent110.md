@@ -1,62 +1,89 @@
-# Sharp odd-order bound for uniform diagonal weights in the bipartite star model
+# Odd-order bipartite star bound under diagonal spread
 
-Agent 110, 2026-12-14. This is a proved subcase of the remaining odd-width optimization in [the entrywise L1 compression dossier](../README.md). It is a star-basis upper bound, not an exact factorization theorem and not a new original-problem solution.
+Agent 110, 2026-12-14/15. This is a proved weighted-star upper bound for arbitrary positive diagonal weights, with a sharp degree-sequence factor. It is not an exact factorization theorem and not a new original-problem solution.
 
 ## Theorem
 
-Let r=2m+1 with m>=2, and let G be any finite connected weighted bipartite graph on r vertices, with parts L,R of sizes m,m+1. Let d_i be the weighted degree of vertex i. Write
+Let r=2m+1 with m>=2, and let G be any finite connected weighted bipartite graph on r vertices, with parts L,R of sizes m,m+1. Let d_i be the weighted degree of vertex i, and write
 \[
 D=\sum_{i\in L}d_i=\sum_{i\in R}d_i>0,
-\qquad S=\sum_{i=1}^{r}\sqrt{d_i},
-\qquad M=\max_i\sqrt{d_i}.
+\quad S=\sum_{i=1}^{r}\sqrt{d_i},
+\quad M=\max_i\sqrt{d_i}.
 \]
-Let B be an oriented incidence matrix of G and let A=aI_r for any a>0. For the matrix AB, the width-(r-1) star-basis factorization centered at a vertex i, with reciprocal termwise balancing, has norm product
+Let B be an oriented incidence matrix of G and let A=diag(a_1,...,a_r) with all a_i>0. Put
 \[
-2a\left(\sum_{j\ne i}\sqrt{d_j}\right)^2.
+a_{\min}=\min_i a_i,\qquad a_{\max}=\max_i a_i,
+\qquad T=\sum_i\sqrt{a_i d_i},\qquad
+\kappa=\frac{a_{\max}}{a_{\min}}.
 \]
-After division by the model denominator \(aS^2\), the best star center therefore gives
+Then the width-(r-1) star-basis factorization centered at a vertex i, with reciprocal termwise balancing, has norm product
+\[
+\left(\sum_{j\ne i}\sqrt{d_j(a_i+a_j)}\right)^2.
+\]
+Choosing a center with \(d_i=M^2\) gives
+\[
+\boxed{
+\frac{m_{r-1}(AB)}{T^2}
+\le 2\kappa\left(1-\frac{1}{m+\sqrt{m(m+1)}}\right)^2.
+}
+\]
+Here \(m_{r-1}(Z)\) denotes the infimum of \(\|U\|_1\|V\|_1\) over width-(r-1) factorizations \(UV=Z\). The diagonal-spread factor \(\kappa\) is the only loss relative to the scalar-diagonal case.
+
+In particular, when A=aI, the factor \(\kappa=1\) gives
 \[
 \frac{m_{r-1}(AB)}{aS^2}
-\le 2\left(1-\frac{M}{S}\right)^2
 \le 2\left(1-\frac{1}{m+\sqrt{m(m+1)}}\right)^2.
 \]
-Here \(m_{r-1}(Z)\) denotes the infimum of \(\|U\|_1\|V\|_1\) over width-(r-1) factorizations \(UV=Z\). The second inequality is sharp as a degree-sequence inequality: equality holds exactly when all degrees on L are D/m and all degrees on R are D/(m+1).
-
-The final constant is strictly smaller than the generic odd-width star bound \(2(1-1/r)^2\), because
+This is strictly smaller than the generic odd-width star bound \(2(1-1/r)^2\), because
 \[
 m+\sqrt{m(m+1)}<2m+1.
 \]
-Thus parity alone forces a uniform improvement in the equal-diagonal subfamily, regardless of graph topology or edge weights.
+The degree-sequence factor is sharp: equality in \(M/S\ge1/(m+\sqrt{m(m+1)})\) holds exactly when all degrees on L are D/m and all degrees on R are D/(m+1).
 
 ## Proof
 
-The incidence matrix has rank r-1 because G is connected. For a chosen center i, the star vectors \(e_j-e_i\), j≠i, form a basis of the zero-sum subspace. The dual coordinate functionals are the vertex indicators at j. In the weighted graph incidence factorization, the corresponding row of the second factor has entrywise norm d_j, while the first-factor column has norm \(a\|e_j-e_i\|_1=2a\). Reciprocal rescaling of each rank-one term makes the product of the two total norms equal to the square of the sum of their geometric means:
+Since G is connected, B has rank r-1 and its columns lie in the zero-sum subspace. For a chosen center i, the star vectors \(e_j-e_i\), j≠i, form a basis of that subspace, with dual coordinate functionals given by the vertex indicators at j. Thus
 \[
-\left(\sum_{j\ne i}\sqrt{2a d_j}\right)^2
-=2a(S-\sqrt{d_i})^2.
+AB=\sum_{j\ne i} A(e_j-e_i)(e_j^T B).
 \]
-Choosing i with degree M gives the first inequality.
+The first factor column has entrywise norm
+\[
+\|A(e_j-e_i)\|_1=a_i+a_j,
+\]
+and the corresponding second-factor row has entrywise norm \(\|e_j^TB\|_1=d_j\). Reciprocal rescaling of each rank-one term minimizes the product of the two total entrywise norms at
+\[
+\left(\sum_{j\ne i}\sqrt{d_j(a_i+a_j)}\right)^2.
+\]
+For a center i with \(\sqrt{d_i}=M\), each \(a_i+a_j\le2a_{\max}\), so the star product is at most
+\[
+2a_{\max}(S-M)^2.
+\]
+Also \(T=\sum_j\sqrt{a_jd_j}\ge\sqrt{a_{\min}}S\). Therefore
+\[
+\frac{m_{r-1}(AB)}{T^2}
+\le 2\kappa\left(1-\frac MS\right)^2.
+\]
 
-For the degree-sequence bound, since every d_i≤M²,
+It remains to bound M/S using only the bipartite degree balance. Since every \(d_i\le M^2\),
 \[
 D=\sum_{i\in L}d_i\le mM^2,
-\quad\text{so}\quad M\ge\sqrt{D/m}.
+\quad\text{hence}\quad M\ge\sqrt{D/m}.
 \]
 Cauchy-Schwarz on the two parts gives
 \[
 S=\sum_{i\in L}\sqrt{d_i}+\sum_{i\in R}\sqrt{d_i}
 \le\sqrt{mD}+\sqrt{(m+1)D}.
 \]
-Combining,
+Consequently
 \[
 \frac MS\ge
 \frac{\sqrt{D/m}}{\sqrt D(\sqrt m+\sqrt{m+1})}
 =\frac1{m+\sqrt{m(m+1)}}.
 \]
-Equality in both inequalities requires the L-degrees to be all M² and the R-degrees to be equal, which is exactly the stated degree profile. This profile is realizable by a complete bipartite graph with uniform edge weights.
+Substitution proves the theorem. Equality in the degree-sequence inequality requires the L-degrees to be all D/m and the R-degrees to be all D/(m+1); this profile is realized by a complete bipartite graph with uniform edge weights.
 
 ## Scope and next obligation
 
-This proves an exact extremal statement for the star-basis bound when the diagonal weight A is scalar. It does not show that a star basis is optimal, and it does not cover nonconstant diagonal weights A. The known sharp lower example for the full odd-width problem uses two different diagonal weights and a weighted complete bipartite graph. The next decisive question is whether allowing nonconstant A can increase the star-pivot minimax above the two-class balanced value, or whether a smoothing argument reduces all diagonal weights to two constants and then to the known K_{m,m+1} model. No conclusion about the exact universal compression constant is drawn here.
+This proves a universal star-basis upper bound for arbitrary positive diagonal weights, with explicit dependence on the diagonal condition number. It is not sharp for general nonconstant A: the factor \(\kappa\) comes from replacing every \(a_i+a_j\) by \(2a_{\max}\) and the denominator by \(a_{\min}^{1/2}S\). The known two-class K_{m,m+1} lower example has a nonconstant diagonal and gives a larger value than the scalar-diagonal bound. The decisive open question is whether the exact star-pivot minimax over all positive (a_i,d_i) equals that balanced two-class value L_r, or whether a non-two-class counterexample exists. See [the working minimax formulation](../workplace/odd-star-minimax-agent110.md).
 
 No new original-problem count.
