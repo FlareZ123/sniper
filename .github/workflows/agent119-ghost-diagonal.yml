@@ -1,0 +1,20 @@
+name: Agent 119 ghost-diagonal exact regression
+on:
+  push:
+    branches:
+      - ci/agent119
+    paths:
+      - 'problems/three-point-unit-distance/sims/ghost_diagonal_fiber_agent119.py'
+      - '.github/workflows/agent119-ghost-diagonal.yml'
+permissions:
+  contents: read
+jobs:
+  exact-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python problems/three-point-unit-distance/sims/ghost_diagonal_fiber_agent119.py
