@@ -1,0 +1,42 @@
+name: Agent103 White profile exact replay
+on:
+  push:
+    branches: [ci/agent103]
+    paths:
+      - '.github/workflows/agent103-white-profile.yml'
+      - 'problems/ternary-box-double-cover/sims/white_profile103.*'
+      - 'problems/ternary-box-double-cover/sims/WhiteProfile103.lean.gz'
+      - 'problems/ternary-box-double-cover/sims/white_extension*'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/ternary-box-double-cover/sims
+      - name: Exact arithmetic and exhaustive integer profiles
+        shell: bash
+        run: |
+          cd 'problems/ternary-box-double-cover/sims'
+          for f in white_profile103.py white_profile103.cpp WhiteProfile103.lean white_extension103.json; do gzip -dc "$f.gz" > "$f"; done
+          test "$(git hash-object white_profile103.py)" = 4f0922ae1c740d084b9d646c178e0502ae694a72
+          test "$(git hash-object white_profile103.cpp)" = 55e9899d5a81471c0a3344952149b6e7dc5bad23
+          test "$(git hash-object WhiteProfile103.lean)" = 8580247528cf4caaa34b1c48ea3a52fe33e4313a
+          test "$(git hash-object white_extension103.json)" = a0a33edd83c00a4b54d6e76bfd933a3590f77526
+          test "$(git hash-object white_extensioncheck103.py)" = 7063af401d92b3f8d307f764b295a8948abc54a8
+          python3 white_profile103.py
+          python3 white_extensioncheck103.py
+      - name: Strict Lean replay
+        shell: bash
+        run: |
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          /tmp/lean-4.36.0-rc2-linux/bin/lean --error=hasSorry -DwarningAsError=true 'problems/ternary-box-double-cover/sims/WhiteProfile103.lean' | tee /tmp/lean-profile.log
+          test "$(grep -c 'depends on axioms:' /tmp/lean-profile.log)" = 4
+          ! grep -E 'sorryAx|ofReduceBool|native_decide' /tmp/lean-profile.log
