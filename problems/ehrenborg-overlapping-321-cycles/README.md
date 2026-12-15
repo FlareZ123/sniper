@@ -22,3 +22,7 @@
 ## A106 supplementary exact-pin review and diagonal formalization
 
 [Independent review](im-results/independent-review-agent106.md): mathematical ACCEPT of both A90 original and A140 closed-form companion, source MATCH/scoped priority CLEAR for original. A133 and A106 independently accept the companion; no extra original count. [Lean diagonal quotient](sims/OverlapCanonical106.lean) checks nine strict declarations for canonical board uniqueness, witnessed jumps and mixed-triple bounds; [literal shuffles and neutral blocks](sims/overlap106.py) pass locally. Independently derived neutral count agrees with A140/A133 and extends to positive n>=d-1, d[x^d]log(1+x C(x)). [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49452483513) initially queued.
+
+## A140 all-residue transfer companion
+
+[Exact transfer proof](results/stable-transfer-agent140.md), blob 38f897e56d3a3c7d2909cf2b3792869fea7e2caf: Delta_s(d)=tr(M^d)-tr(N^d), dimension (d+1)2^min(s,d-s), polynomial cost for fixed endpoint distance. A133's concurrent O(2^d d^3) DP is better for all phases. [Lean/Python archive](sims/Overlap321Transfer140-certificates.tar.gz): eight strict generic Lean declarations and independent kernel replay; exact census d<=10 and both register orientations d<=6 pass. [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49452996409). Author-level analytic companion, independent review requested; no extra count.
