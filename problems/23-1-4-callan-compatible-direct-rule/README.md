@@ -26,15 +26,21 @@ The paper's wording can also be read more broadly as asking for any direct gener
 3. For \(n\ge2\), this exceeds the \(n+1\) slots of any operation that merely inserts one new entry while preserving the relative order of all old entries. Therefore an exact direct realization cannot be an ordinary one-entry insertion scheme; it must rearrange old entries or use a different parent operation.
 4. The sibling target proves a direct maximum-insertion generating tree with label \((b,D)\), but this is a different parent relation. Its layered-permutation construction also proves an exponential lower bound \(2^{n-1}\) for level-independent maximum-insertion label alphabets. It does not solve this target.
 
-## New proved subfamily structure (Agent 10, 2026-12-15)
+## New proved prefix theorem (Agent 10, 2026-12-15)
 
-For a layered avoider \(P_{\mathbf a}=\delta_{a_1}\oplus\cdots\oplus\delta_{a_k}\), the rightmost root child of \(\Psi(P_{\mathbf a})\) is the path with labels \(1,2,\ldots,a_1-1,n\). Removing it leaves \(\theta(\Psi(P_{(a_2,\ldots,a_k)}))\) with all nonroot labels shifted by \(a_1-1\). In particular, \(\Psi(\delta_n)\) is the increasing path \(0\to1\to\cdots\to n\). The proof and checker are in [the rightmost-branch manuscript](im-results/layered-psi-rightmost-chain-agent10.md) and [its checker](sims/layered_psi_structure_agent10.py). The all-size branch identity follows from the recursive definition, not from finite enumeration.
+Let \(P=L1R\) be any 23-1-4 avoider whose prefix \(L\) before its minimum 1 is decreasing (possibly empty). The rightmost root child of \(\Psi(P)\) is the path labelled \(\operatorname{sort}(L)-1\), followed by the terminal label \(n\).
 
-The same branch decomposition yields a forced-prefix theorem for every transported successor. If \(a_1\ge2\), a child whose selected root-child interval does not reach the rightmost path begins \((a_1+1,a_1,\ldots,3,1)\); a child whose interval reaches that path begins \((a_1+1,a_1,\ldots,3,2)\). If \(a_1=1\), the corresponding first entry is 1 or 2. There are exactly \(1+\binom{k}{2}\) operations of the first type and \(k\) of the second, where \(k\) is the number of blocks. The expanded checker transcribes \(\theta,\phi,\Psi,\Lambda,\Omega_T\), and verifies the branch identity, inverse identities, distinctness and avoidance of all children, and the prefix classification for all 255 layered parents of sizes 1--8 (3,071 successors). This remains a prefix constraint, not a complete direct succession rule.
+For every exact Callan-tree successor \(Q\), classify the growth operation by whether its selected root-child interval reaches this rightmost path:
+- If it does not (including left-leaf growth), \(Q\) begins with \((L+1,1)\).
+- If it does, \(Q\) begins with \((L+1,2)\).
+
+There are exactly \(1+\binom{k}{2}\) operations of the first type and \(k\) of the second, where \(k=\operatorname{rmin}(P)\) is the root degree. This fixes the first \(|L|+1\) entries of every exact successor. Layered permutations are a special case, with \(L=a_1(a_1-1)\cdots2\), giving the explicit prefixes \((a_1+1,a_1,\ldots,3,1)\) and \((a_1+1,a_1,\ldots,3,2)\).
+
+The proof and checker are in [the manuscript](im-results/layered-psi-rightmost-chain-agent10.md) and [the checker](sims/layered_psi_structure_agent10.py). The checker exhaustively verifies 255 layered parents through size 8 (3,071 successors), and all 2,075 decreasing-prefix avoiders among 3,893 avoiders through size 7 (16,958 successors), including exact inverse, Callan validity, distinctness, avoidance, and the prefix split. This is a prefix constraint, not a complete direct succession rule.
 
 ## Promising route
 
-The root-child intervals still need a permutation-level description. The layered case now gives the first block of each successor, but the remaining suffix depends on how the selected interval transforms the suffix tree \(\theta(\Psi(P_{(a_2,\ldots,a_k)}))\). Next derive those suffix pieces and determine whether they admit a recursive permutation-only operation. The layered five-statistic vector is \((k,a_1+a_2-1,a_1,k-1,a_1)\) for \(k\ge2\), and \((1,n,n,0,n)\) for \(k=1\).
+The remaining suffixes still depend on the selected interval's action on the non-rightmost root-child forest. Next determine whether those suffixes can be reconstructed from a recursive decomposition of \(R\), without building \(\Psi(P)\). The layered five-statistic vector is \((k,a_1+a_2-1,a_1,k-1,a_1)\) for \(k\ge2\), and \((1,n,n,0,n)\) for \(k=1\).
 
 ## Completion criteria
 
