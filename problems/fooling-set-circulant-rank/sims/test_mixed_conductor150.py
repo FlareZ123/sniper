@@ -6,7 +6,6 @@ certificate and independently reconstruct the matching CRT upper witnesses.
 """
 from pathlib import Path
 import subprocess
-import sys
 
 from sympy import Poly, Symbol, cyclotomic_poly, totient
 
@@ -49,7 +48,7 @@ def divisors(n):
 def upper_witness(q, m):
     assert q >= 2 and q & (q - 1) == 0 and m >= 3 and m % 2 == 1
     n = q * m
-    # H(0)=0 and H(y)+H(-y)=1 on every nonzero opposite pair.
+
     def H(y):
         y %= m
         return int(1 <= y <= (m - 1) // 2)
@@ -77,6 +76,7 @@ def upper_witness(q, m):
 def main():
     check_lean()
     cases = [(q, m) for q in (2, 4, 8, 16) for m in (3, 9, 27, 81)]
+    cases += [(32, 3), (64, 3), (32, 9)]
     for q, m in cases:
         rank = upper_witness(q, m)
         print(f"PASS: q={q}, m={m}, order={q*m}, exact CRT rank={rank}")
