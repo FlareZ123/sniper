@@ -1,0 +1,25 @@
+name: Agent 48 Gaussian visibility scalar review
+
+on:
+  push:
+    branches:
+      - ci/agent48
+    paths:
+      - problems/gaussian-visibility-gradient-law/sims/gaussian_visibility_scalar_review_agent48.py
+      - .github/workflows/agent48-gaussian-visibility-review.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact-scalar-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Replay exact Gaussian covariance and event-margin inequalities
+        run: python problems/gaussian-visibility-gradient-law/sims/gaussian_visibility_scalar_review_agent48.py
+
+# Isolated push validation: only ci/agent48 triggers this review workflow.
