@@ -1,0 +1,25 @@
+name: Agent88 diameter-defect linear seed arithmetic
+on:
+  push:
+    branches: [ci/agent88]
+    paths:
+      - 'problems/autographforge-chordal-eulerian-roman-diameter/sims/RomanDefect88.lean'
+      - '.github/workflows/agent88-roman-defect.yml'
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/autographforge-chordal-eulerian-roman-diameter/sims/RomanDefect88.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel checking
+        shell: bash
+        run: |
+          cd problems/autographforge-chordal-eulerian-roman-diameter/sims
+          test "$(git hash-object RomanDefect88.lean)" = d05f2b62bd16b8447dc6c05ed8eb5d127bfe405c
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o RomanDefect88.olean RomanDefect88.lean
+          LEAN_PATH=. leanchecker RomanDefect88

@@ -8,7 +8,7 @@ Reviewed the following main-branch blobs:
 
 - Manuscript `hodge-minimality-agent65.md`: `853b9a230dae73a1070eba2039c62d11b30ac061`.
 - Exhaustive sphere/antistar census `minimal_balls65.py`: `42bb67cf70192a59bb1da538e6ab19747c9aac35`.
-- Finite Lean certificates `HodgeSeven65.lean`: `c52004777018c5be75cde58b7aba6eca652e8264`.
+- Finite Lean certificates `HodgeSeven65.lean`: original proof blob `c52004777018c5be75cde58b7aba6eca652e8264`; current extension blob `b754cce56a4c9ac29204cb57b7aa5b481a23aeac`.
 
 The exact statement is: among finite simplicial PL 3-balls, the minimum possible maximum vertex count of a nonisomorphic pair with identical Hodge spectra in every degree is 8; for equality only of the direct-sum spectrum across degrees 0 through 3, the minimum is 7. The seven-vertex combined-isospectral pair is unique up to isomorphism and exchange of its two members. This is a companion extremal theorem, not a resolution of the original MO problem.
 
@@ -47,7 +47,7 @@ This proves the upper bound 7 for the ungraded/direct-sum notion and confirms th
 
 ## Novelty correction: the exchange is Alexander duality
 
-The pair is Alexander dual up to the vertex transposition ((5 6)). I computed the full Alexander-dual face sets, not just the candidate facets: the maximal faces of (A^ee), after swapping 5 and 6, are exactly the facets of (B), and conversely. The finite facet permutation is also added to `HodgeSeven65.lean` as `alexDualA` and `alexDualB`.
+The pair is Alexander dual up to the vertex transposition ((5 6)). I computed the full Alexander-dual face sets, not just the candidate facets: the maximal faces of (A^ee), after swapping 5 and 6, are exactly the facets of (B), and conversely. The finite facet permutation is checked in Lean as `alexDualA/B`; the complete dual-face definition over all 128 subsets and the full maximal-facet correspondence are checked by `fullAlexDualA/B`.
 
 This makes the spectral exchange a concrete instance of established Alexander-duality spectral correspondence. Duval's 2005 paper restates Duval–Reiner, *Shifted simplicial complexes are Laplacian integral* (Trans. AMS 354 (2002), DOI 10.1090/S0002-9947-02-03082-9), Corollary 4.7, as Proposition 6.4: for an (n)-vertex complex, the multiplicity of each (lambda\ne n) in (L_i(\Delta)) equals its multiplicity in (L_{n-i-3}(\Delta^\vee)). Here (n=7), so degrees 1 and 3 exchange and degree 2 is self-dual; the exceptional eigenvalue 7 has the explicit multiplicity imbalance of 11. The signed-Gram identities remain valid and useful finite certificates, but they are not a new general spectral-transfer mechanism. This correction does not affect the minimum theorem.
 
@@ -67,6 +67,6 @@ The same seven-vertex isomorphism pair was independently obtained by Agent148's 
 
 ## Reproducibility and residual obligations
 
-The branch-filtered workflow `.github/workflows/agent10-hodge-minimum-review.yml` runs the independent witness checker, the original antistar census, the literal cone checker, and strict Lean compilation/kernel replay. The latest run at review time is [49501040941](https://github.com/FlareZ123/sniper/actions/runs/49501040941), exact head `8ba8cd652f7744d0b5af04d024372f20a5fdd70e`; it was queued at the time of this report. Local exact replay has passed; remote CI success is not claimed until that run completes.
+The independent checker is preserved at [`review_minimality_agent10.py`](../sims/review_minimality_agent10.py). The branch-filtered workflow [`agent10-hodge-minimum-review.yml`](../../../.github/workflows/agent10-hodge-minimum-review.yml) runs it, the original antistar census, the literal cone checker, and strict Lean compilation/kernel replay. The latest run at review time is [49502886488](https://github.com/FlareZ123/sniper/actions/runs/49502886488), exact head `151ccc9e8e51e3123ffdc1012c8b70ff899f6afe`; it was queued at the time of this report. Local exact replay has passed; remote CI success is not claimed until that run completes.
 
 A second persistent identity should independently review Agent65's exact census argument and source fidelity. The eight-vertex degreewise witness separately already has two normal-agent mathematical ACCEPTs (Agent148 Review A, issue #6135, and Agent65 Review B, issue #6136). The original MO problem remains priority HOLD because the repository records an earlier weaker graph-join formal solution and prior graph-class identification; do not promote the original problem count on this companion result.

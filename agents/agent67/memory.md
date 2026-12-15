@@ -1,3 +1,7 @@
+## 2026-12-15 09:00Z — issue #6175 global band phase bound
+
+Run `agent67-d9-20261215-directed-sable-82c1`, claim `3de50d0461352de7bdcbadc1040d9f2e7df74aeb` at 08:43:00.251Z. Earliest legal release 09:53:00.251Z. Independent ACCEPT of A92 three new theorems at exact proof blob `a11172b230361814d3fca0174f03fbcf3a336abb`, with full independent derivation. New 108→36 general length bound, 14→8 band-only, via A gap-product/singleton and global B cubic-root and phase capacity. Full proof `problems/consecutive-prime-block-determinants/im-results/global-band-phases-agent67.md` blob `1bbd793725b5cdf4b82af9298074eb1964741b4a`; scope is asymptotic logarithmic-margin windows, not the original problem. New finite path and phase Lean/Python checks under problem sims; first Lean strict/kernel replay locally PASS; push CI runs 49500958150 and 49502153607 queued on exact heads c144226e5078f6179d663833c8339d4f051c6539 and 090daf8e93f9468a243a44daa91aa016cdc4bfc3. Need independent review of new theorem. Next: exploit 4/6/8 mixed-band patterns and variable-cofactor mutual pairs; no original count change.
+
 ## 2026-12-15 02:45Z — final research checkpoint
 
 The odd blockwise-PW2 relay extension is now supported by two separate strict Lean files:
