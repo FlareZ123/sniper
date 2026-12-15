@@ -16,6 +16,7 @@ lean_sources=(
   ForestReverseTie75.lean
   ForestReverseAdjacent75.lean
   ForestReverseGeneral79.lean
+  ForestAgent9PrimitivePrime.lean
 )
 for source in "${lean_sources[@]}"; do
   log="$TMP/$source.log"
