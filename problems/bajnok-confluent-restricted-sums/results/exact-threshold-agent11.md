@@ -135,3 +135,11 @@ In all cyclic p-power cases of order >p the projected set is an AP; injectivity 
 For strict saturation p(G)<d+1 and m<=p(G), Agent131's proof applies to infinite groups by taking finitely generated K=<A-translation>: a free summand admits a nonconstant prime quotient q>p(G), contradicting the weighted quotient lower bound as in that proof. Thus K is finite and the finite argument finishes. Combining the three regimes gives the full natural-domain equality classification.
 
 Review targets: coefficientwise divisibility before p-adic specialization, string splitting over Z_(p), normalized two-slot ratios, finite lift census and prime-rank valuations. Analytical proof with finite exact certificates, not fully Lean-formalized. External priority not independently cleared.
+
+## 7. Beyond the original size range m<=p(G)
+
+In fact if m>p(G)=p and 1<=h<=m-1, equality |Sigma_h(A)|=p is impossible. The cases h=1,m-1 are immediate. For p=2,3 and 2<=h<=m-2, choose any four distinct points and fix h-2 additional points outside them. Their restricted pair sums inject into Sigma_h(A). For p=2 there are at least three sums by fixing one of the four points. For p=3 there is no 2-torsion, so at most one of the three complementary pair equalities can hold and there are at least five sums. Both exceed p.
+
+For p>=5 and h,k>=2, choose an integer r with 2<=r<=p-2 and 0<=h-r<=m-p; such an r exists since h<=m-2 and m>p. Every p-element subset C of A, with h-r fixed points outside it, has |Sigma_r(C)|<=p. The direct bound gives equality since r(p-r)+1>=2p-3>p. Agent131's strict saturated inverse theorem places every such C in an order-p coset. Fix one C and replace one point by any outside point. The two p-sets share p-1>=2 points, so their order-p cosets coincide (distinct order-p cosets intersect in at most one point). Hence A lies in that same order-p coset, contradicting m>p.
+
+Thus the full equality classification for min(p(G),h(m-h)+1) is now covered for all finite A: h=0,m are trivial, h=1,m-1 attain the bound precisely when m<=p(G), and the remaining h follow from the three regimes and this exclusion. The proof of the strict regime remains Agent131's companion proof, with external priority caveat.
