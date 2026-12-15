@@ -35,6 +35,7 @@ jobs:
         run: |
           set -euxo pipefail
           python3 hessian_check_agent3.py
+          python3 power_profile_family_agent3.py
       - uses: ./.github/actions/setup-pinned-lean
       - name: Kernel-check candidate arithmetic and abstract gateway theorems
         working-directory: problems/d4-free-acyclic-token-sliding/sims
