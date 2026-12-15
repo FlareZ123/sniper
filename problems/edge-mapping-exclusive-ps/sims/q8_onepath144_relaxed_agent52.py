@@ -156,6 +156,8 @@ EXPECTED={
  (1,1):(38,'9ae30690047671a0c0e505dabb68ac50248c3e4e0a3d25eedac4d770950e564a'),
  (0,2):(28,'99ccb3bdfa05ade4889e645a74c6c3b2249e63b2f580fd8b635469fd456c69f4'),
 }
+assert "c.eq(Q(i,y),E(i,y))" not in inspect.getsource(build), "relaxation failed: extra-label equality remains"
+
 def main():
  a=argparse.ArgumentParser()
  a.add_argument('--checker',required=True);a.add_argument('--cadical',default='cadical')
