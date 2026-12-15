@@ -1,0 +1,35 @@
+name: Agent151 White wall independent trace and C3 replay
+on:
+  push:
+    branches:
+      - ci/agent151
+    paths:
+      - '.github/workflows/agent151-white-wall.yml'
+      - 'problems/ternary-box-double-cover/sims/WhiteTraceObstruction151.lean'
+      - 'problems/ternary-box-double-cover/sims/check_white_c3_151.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay exact checks
+        run: |
+          cd problems/ternary-box-double-cover/sims
+          printf '%s  %s\n' '6f1ded66b2c813122088599047e7a5b6581292f2c9ed802f1258bbd608cdc850' WhiteTraceObstruction151.lean 'd92e88a4e2f4971ea9a21010c40956461272fe6d088ff20d4ced93717c73b2a9' check_white_c3_151.py | sha256sum --check
+          python check_white_c3_151.py
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true WhiteTraceObstruction151.lean
