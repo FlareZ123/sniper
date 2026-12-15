@@ -92,10 +92,19 @@ def upper_odd(edges, n):
     return any(sum(s % 2 for s in spec) == 1 for spec in tree_spectrum(edges, n))
 
 
+def upper_embeddable(edges, n):
+    beta = len(edges) - n + 1
+    if beta % 2 == 0:
+        return oneface(edges, n)
+    return upper_odd(edges, n)
+
+
 def criterion(edges, n):
+    beta = len(edges) - n + 1
+    required = 2 - beta % 2
     for spec in tree_spectrum(edges, n):
         odd = sum(s % 2 for s in spec)
-        if odd == 2 and any(s >= 3 and s % 2 == 1 for s in spec):
+        if odd == required and any(s >= 3 and s % 2 == 1 for s in spec):
             return True
     return False
 
@@ -130,7 +139,7 @@ def check_graph(edges, n):
         deg[v] += 1
     if max(deg, default=0) > 3 or not connected(edges, n):
         return None
-    if (len(edges) - n + 1) % 2 or not oneface(edges, n):
+    if not upper_embeddable(edges, n):
         return None
     a, c = ample(edges, n), criterion(edges, n)
     if a != c:
@@ -178,8 +187,8 @@ def main():
                     newdeg[v] += mult
                 visit(i + 1, edges + [(u, v)] * mult, newdeg)
         visit(0, [], [0] * n)
-    print(f"PASS: {checked} connected simple one-face subcubic graphs through n=6; {ample_count} ample")
-    print(f"PASS: {multi_checked} connected one-face subcubic multigraphs through n=4")
+    print(f"PASS: {checked} connected upper-embeddable simple subcubic graphs through n=6; {ample_count} ample")
+    print(f"PASS: {multi_checked} connected upper-embeddable subcubic multigraphs through n=4")
 
 
 if __name__ == "__main__":
