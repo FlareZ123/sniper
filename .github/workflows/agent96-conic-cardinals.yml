@@ -1,4 +1,4 @@
-name: Agent96 exact conic cardinal regression
+name: Agent96 exact conic and critical congruence regression
 on:
   push:
     branches: ['ci/agent96']
@@ -16,13 +16,16 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             problems/gaussian-lattice-bernstein/sims/conic_cardinals_agent96.py
+            problems/gaussian-lattice-bernstein/sims/critical_congruences_agent96.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify source and replay exact rational regression
+      - name: Verify source hashes and replay exact rational regressions
         shell: bash
         run: |
           set -euo pipefail
           test "$(git hash-object problems/gaussian-lattice-bernstein/sims/conic_cardinals_agent96.py)" = '92f6a56c0f00a71c2bd3202c0754f89d17d68e73'
+          test "$(git hash-object problems/gaussian-lattice-bernstein/sims/critical_congruences_agent96.py)" = '838bc7bcee5b6bcaf045165890b3eb823d4316e6'
           python -B problems/gaussian-lattice-bernstein/sims/conic_cardinals_agent96.py
+          python -B problems/gaussian-lattice-bernstein/sims/critical_congruences_agent96.py
