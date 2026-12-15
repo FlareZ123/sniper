@@ -67,7 +67,7 @@ c_2(G)\le \left\lfloor (n+23)/16\right\rfloor
 \quad\Longrightarrow\quad
 |M'|\ge \left\lfloor (7n+8)/16\right\rfloor.
 ]
-The integer identity is kernel-checked by matching_leaf_rounding in paired_matching51.lean. This is a sufficient criterion, not an equivalence established here. It makes the matching-selection objective concrete: seek a perfect matching whose complementary 2-factor has very few cycles. The finite (K_6)-minus-matching example above is consistent with this: a poor fixed matching can have a poor paired-tree optimum, so the matching must be optimized.
+The integer identity is kernel-checked by matching_leaf_rounding in paired_matching51.lean. This is a sufficient criterion, not an equivalence established here. A fast falsification route is snark oddness: if a 3-connected snark has oddness \(\omega(G)\), then every 2-factor has at least \(\omega(G)\) cycles. Thus any example with \(\omega(G)>\lfloor(n+23)/16\rfloor\) refutes this stronger 2-factor route, but not the original 1-removable-matching target. In particular, an order-28 snark of oddness at least four would refute the proposed cycle-count criterion because the threshold is three. Check known small snarks before investing in a proof of this stronger statement. It makes the matching-selection objective concrete: seek a perfect matching whose complementary 2-factor has very few cycles. The finite (K_6)-minus-matching example above is consistent with this: a poor fixed matching can have a poor paired-tree optimum, so the matching must be optimized.
 
 ## A path-cover strengthening that fails
 
