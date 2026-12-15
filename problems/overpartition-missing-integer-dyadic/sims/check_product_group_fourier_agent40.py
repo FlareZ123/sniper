@@ -19,7 +19,8 @@ GR = 3
 GC = 59
 Q_C = 5 * 2677
 Q_C_FACTORS = (5, 2677)
-Q_R_FACTORS = (3, 29, 67, 2551, 8539)
+Q_R = 29 * 2551 * 8539
+Q_R_FACTORS = (29, 2551, 8539)
 START = 12
 
 
@@ -35,7 +36,8 @@ def main():
     assert C - 1 == 2**3 * 3**3 * 5 * 67 * 2677
     assert R - 1 == 2 * 3**2 * 29 * 67 * 2551 * 8539
     assert Q_C == 13385 and (C - 1) % Q_C == 0
-    assert gcd(Q_C, m) == 1
+    assert Q_R == 631? and (R - 1) % Q_R == 0
+    assert gcd(Q_C, Q_R) == 1
     assert all(is_prime(q) for q in (2, 3, 5, 29, 67, 2551, 2677, 8539))
     assert all(pow(GC, (C - 1) // q, C) != 1 for q in (2, 3, 5, 67, 2677))
     assert all(pow(GR, (R - 1) // q, R) != 1 for q in (2, 3, 29, 67, 2551, 8539))
@@ -66,7 +68,7 @@ def main():
     # A primitive q_C-character projection on C and the existing primitive
     # (R-1)/2 projection on R. All arithmetic here is in F_2.
     shifts_c = [(C - 1) // q for q in Q_C_FACTORS]
-    shifts_r = [m] + [2 * m // q for q in Q_R_FACTORS]
+    shifts_r = [(R - 1) // q for q in Q_R_FACTORS]
     mult_c = [
         pow(GC, -sum(k * b for k, b in zip(shifts_c, bits)), C)
         for bits in product((0, 1), repeat=len(shifts_c))
@@ -104,7 +106,7 @@ def main():
 
     print(
         "PASS: exact product-group Fourier witness", witness,
-        "with c-character order", Q_C, "and r-character order", m,
+        "with c-character order", Q_C, "and r-character order", Q_R,
         "full period", P, "seconds", round(time.time() - start, 2),
         flush=True
     )
