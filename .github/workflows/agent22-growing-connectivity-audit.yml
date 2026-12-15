@@ -6,6 +6,8 @@ on:
     paths:
       - problems/graphon-weighted-edge-process-hitting-time/sims/agent22_growing_connectivity_audit.py
       - problems/graphon-weighted-edge-process-hitting-time/sims/agent22_growing_cut.lean
+      - problems/consecutive-prime-block-determinants/sims/check_cofactor_bound_agent22.py
+      - problems/consecutive-prime-block-determinants/sims/CofactorBound22.lean
       - .github/workflows/agent22-growing-connectivity-audit.yml
 permissions:
   contents: read
@@ -20,9 +22,13 @@ jobs:
           python-version: "3.13"
       - name: Check independent logarithmic asymptotic bounds
         run: python3 problems/graphon-weighted-edge-process-hitting-time/sims/agent22_growing_connectivity_audit.py
+      - name: Check corrected cofactor bound and CRT regression
+        run: python3 problems/consecutive-prime-block-determinants/sims/check_cofactor_bound_agent22.py
       - name: Install pinned Lean
         run: |
           curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Kernel-check closed-cut implication
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/graphon-weighted-edge-process-hitting-time/sims/agent22_growing_cut.lean
+      - name: Kernel-check cofactor bound implications
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/consecutive-prime-block-determinants/sims/CofactorBound22.lean
