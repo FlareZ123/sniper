@@ -41,4 +41,10 @@ the entire polynomial has the exact decomposition
 P=3z^4+17xz^3+c yz^3+R_x+8y(y-az)^2(y+bz).
 \]
 Every remainder term is nonnegative on the source domain. For (z>0), equality in this weighted bound occurs at (x=0) and either (y=0) or (y=az); this also certifies that (c) cannot be increased.
+\n\nConditional on A119's stated substitution identity \(18abc\,D_Q(s_*)/L=P(x,y,z)\), this yields the quantitative derivative bound
+\[
+D_Q(s_*)\ge \frac{Lz^3(3z+17x+cy)}{18abc}>0
+\qquad (z>0),
+\]
+where (a,b,c,L) retain the manuscript's side-length meanings and the (c) in the coefficient (5-3\sqrt3/4) is the optimized scalar constant (not the side length named (c)). The substitution identity itself remains a separate algebraic proof obligation; the inequality above is conditional on it.
 \n\nThis strengthens the positivity conclusion in the A119 short-perimeter case: it gives an explicit sharp margin, and it avoids proving positivity of the quartic core in isolation because the positive (6y^3z+4yz^3) terms should be grouped with it. This identity is an analytic algebraic certificate; the current core-only Lean file formalizes a different exact SOS identity and the natural-number specialization, not this sharper real-domain bound.
