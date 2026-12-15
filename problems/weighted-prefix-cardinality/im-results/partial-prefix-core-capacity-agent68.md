@@ -96,6 +96,37 @@ y=aab\,bb\,abba.
 ]
 Here (N=3), (J=3), the unfinished suffix of the final (abba) is (bba), so ((t,r)=(1,2)); the leading and trailing b-runs are both zero. Thus (m=N+t=4) and the trimmed core has (j=5) internal b's. This exhibits a genuine phase-resolved shell at the degree-five layer. Any rank-three argument must control or charge such positive-r states by additional structure, not simply assert that the high layers are unreachable.
 
+## A prefix-code family attaining degree five
+
+The positive-r degree-five layer is asymptotically necessary for witnessed histories, not just an artifact of the upper-bound proof. For (L\\ge4), let
+[
+W_1(L)=\\{w\\in\\{a,b\\}^L:w_1=w_L=a,\\ B(w)=1\\},
+\\qquad
+W_2(L)=\\{w\\in\\{a,b\\}^L:w_1=w_L=a,\\ B(w)=2\\},
+]
+and (C_L=\\{b\\}\\cup W_1(L)\\cup W_2(L)). All positive words have the same length and begin with (a), while the singleton word (b) begins with (b); hence (C_L) is prefix-free and UD. Moreover,
+[
+|W_1(L)|=L-2,\\qquad |W_2(L)|=\\binom{L-2}{2}.
+]
+
+Choose an ordered triple (w_1,w_2,w_3) from (W_1(L)) and a final word (w_4) from (W_2(L)). Take the partial history
+[
+x=w_1w_2w_3a
+]
+and complete it to (y=w_1w_2w_3w_4). The unfinished suffix of (w_4) after its first (a) has ((t,r)=(L-3,2)). The shell parameters are
+[
+(N,J,e,p,q)=(3L-2,3,0,0,0),\\qquad (m,j)=(4L-5,5).
+]
+Because (C_L) is prefix-free, different ordered quadruples give different completed histories. Thus this single fixed phase shell contains exactly
+[
+(L-2)^3\\binom{L-2}{2}=\\Theta(L^5)
+]
+histories. Meanwhile its core capacity is
+[
+\\Gamma(4L-5,5)=\\binom{4L-2}{5}=\\Theta(L^5).
+]
+The ratio tends to (15/256). Therefore a uniform cubic bound on all witnessed partial histories is impossible in this class. Any rank-three frontier proof must use a restriction beyond UD, the two-b cap, and the partial-history representation—for example, it must show that these histories are not all charged as independent frontier states.
+
 ## Lean-checked prefix sublemma
 
 The file [PartialPrefixCountsAgent68.lean](../sims/PartialPrefixCountsAgent68.lean) uses only Lean's standard library and kernel-checks the prefix-uniqueness step: if two prefixes of the same binary word have equal a-count and equal b-count, then the prefixes are equal. This formalizes the cumulative-count argument used in the completion-map injection. It does **not** formalize the UD padding/core injection or the full completion-shell theorem. Checked locally with Lean 4.36.0-rc2.
@@ -128,7 +159,7 @@ Thus the no-remaining-b shell (r=0) is degree at most three. Positive-(r) shells
 
 ## Finite regression scope
 
-The current Python regression `sims/partial_prefix_core_agent68.py` enumerates all exact-Sardinas–Patterson-checked dictionaries of the form `{b,w1,w2}`, with positive-a words of length at most five and one or two b's. For each dictionary it enumerates up to two completed positive-a factors, leading singleton-b phase (e<=2), and internal singleton-b gaps (0..2). It counts distinct witnessed histories `(x,y,e)`, partitions by `(N,J,t,r,e)`, checks the summed `Psi` shell bound and each fixed-`(e,p,q)` `Gamma` layer bound, and verifies core-to-completion injectivity within each e-phase. Explicit controls cover the trailing-phase collision `{b,abba}`, the cross-e core collision `{b,ab,aab}`, and the reachable degree-five witness `{b,aab,abba}`. This is bounded exhaustive evidence only; it is not a proof for arbitrary dictionaries or frontier-state correspondence.
+The current Python regression `sims/partial_prefix_core_agent68.py` enumerates all exact-Sardinas–Patterson-checked dictionaries of the form `{b,w1,w2}`, with positive-a words of length at most five and one or two b's. For each dictionary it enumerates up to two completed positive-a factors, leading singleton-b phase (e<=2), and internal singleton-b gaps (0..2). It counts distinct witnessed histories `(x,y,e)`, partitions by `(N,J,t,r,e)`, checks the summed `Psi` shell bound and each fixed-`(e,p,q)` `Gamma` layer bound, and verifies core-to-completion injectivity within each e-phase. Explicit controls cover the trailing-phase collision `{b,abba}`, the cross-e core collision `{b,ab,aab}`, and the reachable degree-five witness `{b,aab,abba}`; a separate constructive regression checks the `C_L` degree-five family and its exact history count for L=4..8. This is bounded exhaustive evidence only; it is not a proof for arbitrary dictionaries or frontier-state correspondence.
 
 ## Why this is useful, and what it does not prove
 
