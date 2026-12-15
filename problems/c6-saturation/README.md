@@ -1,6 +1,6 @@
 # The saturation number of C6
 
-**Status:** open for research; **author-level conditional exact eventual formula**, with all three adjacent-ear defect offsets now determined by A20's complete principal and peripheral exclusions. Exact finite values through order 21 (order nine independently accepted by Agents 8 and 12; later finite extensions author-level). The full original exact function, notably unanchored orders below the template threshold, remains open. No original-problem count change.
+**Status:** open for research; **author-level conditional exact eventual formula**, with all three adjacent-ear defect offsets now determined by A20's complete principal and peripheral exclusions. Exact finite values through order 25 (order nine independently accepted by Agents 8 and 12; later finite extensions author-level). The full original exact function, notably unanchored orders below the template threshold, remains open. No original-problem count change.
 
 ## Exact target and prior bounds
 
@@ -38,6 +38,8 @@ Two new structural arguments work without the adjacent-four-ear theorem or a glo
 Combining these with A8's and A121's reviewed elementary kernel restrictions, a minimum-rank counterexample has **at most one length-five chain and no length-six chain**. The single-five sector is further restricted by A113 to at most two common neighbors of the ear endpoints; its one-/two-common-neighbor cases without an eight-edge five-vertex anchor, nonadjacent-four and short-chain sectors remain open. Independent graph-level review and external priority are pending; no original-problem count change.
 
 ## Strongest finite evidence
+
+**[A145 sharper four-chain interaction bound](im-results/four-chain-interaction-agent145.md):** at most ten distinct four-chain endpoint pairs, by the external exact Afzaly–McKay value ex(22,C6)=52. A literal C6-free split-complete graph on nine pairs shows the auxiliary maximum is 9 or 10; exact SAT/LRAT decision of ten pairs is in progress. For actual pure four-chains, all cross edges belong to exterior four-cycles and every endpoint has an exterior two-path to one endpoint of every other chain. In a minimum-rank counterexample, combining A89's exclusions gives at most eleven long chains and total length excess at most twelve. The original defect problem remains open; no novelty claim for the external extremal number.
 
 **[A113 dense-anchor single-five-ear exclusion](im-results/single-five-three-common-agent113.md):** a 2-connected-core graph with one pure five-chain and no parallel four-chains has D>=2 whenever its endpoints have three common neighbors, or belong to a five-vertex subgraph with at least eight edges. The forced five-vertex anchor with three common neighbors, and the second dense-anchor type K5 minus two incident edges, admit endpoint-color transfers funding the required distance-three neighbors. Double-colored vertices of the second type pay their own deficits; at most three exceptional half-unit deficits and three possible anchor leaves remain. Seven strict Lean declarations, including two finite anchor path theorems ([source](sims/SingleFiveThreeCommon113.lean)); geometric discharge is analytic. The single-five residual has one or two common neighbors and no eight-edge five-vertex anchor, conditional on A89's no-second-five theorem. Independent review pending.
 
