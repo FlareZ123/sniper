@@ -1,0 +1,17 @@
+name: Agent48 residue-block certificate
+on:
+  push:
+    branches:
+      - ci/agent48
+    paths:
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/residue_blocks48.py'
+      - 'problems/wowii-389a-degree-quartile-2domination/im-results/residue-blocks-q4-agent48.md'
+      - '.github/workflows/agent48-residue-blocks.yml'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/wowii-389a-degree-quartile-2domination/sims/residue_blocks48.py
