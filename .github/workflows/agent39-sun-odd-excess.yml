@@ -1,0 +1,19 @@
+name: Agent39 odd excess 13 exact certificates
+on:
+  push:
+    branches: [ci/agent39]
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/sun_moment_odd_excess39.py'
+      - '.github/workflows/agent39-sun-odd-excess.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild all residual profiles and exact rational certificates
+        run: |
+          cd problems/wang-sun-circular-restricted-sumsets/sims
+          python3 sun_moment_odd_excess39.py --workers 4
