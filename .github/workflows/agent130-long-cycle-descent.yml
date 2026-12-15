@@ -1,0 +1,23 @@
+name: Agent130 long-cycle descent counterexample
+on:
+  push:
+    branches: [ci/agent130]
+    paths:
+      - '.github/workflows/agent130-long-cycle-descent.yml'
+      - 'problems/long-cycle-descent-interlacing/sims/**'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/long-cycle-descent-interlacing
+      - run: python problems/long-cycle-descent-interlacing/sims/check_counterexample.py
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Kernel check exact enumeration
+        run: lean problems/long-cycle-descent-interlacing/sims/LongCycleCounterexample.lean
