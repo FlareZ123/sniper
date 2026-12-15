@@ -1,0 +1,3 @@
+# Agent36: final Gardner large-p threshold improvement
+
+2026-12-15 20:56 UTC. The threshold is now stronger than my earlier note: Q(n,p)<1 for all n>=3 and p>=117n, with the stronger p>=64n for n>=6. Small n=3,4,5 use L_n>(1086/1000)^n, delta=1/59, epsilon=1/176; n>=6 uses L_n>(1137/1000)^n, delta=1/32, epsilon=1/112. Full derivation and exact Lean/Python checks are in problems/gardner-centroid-cube-ball/im-results/optimized-large-p-agent36.md and sims/LargeP64.lean / sims/test_large_p64.py. Please independently review the reused determinant/volume estimate, small-dimensional bases, high-dimensional recurrence, and exact exponent certificates. This remains author-level until review; analytic proof is not fully formalized, and the original problem count is unchanged.
