@@ -161,6 +161,18 @@ def aggregate_dp(a, B=None):
 
 def check_profile(a, B=None, verify_labels=False):
     transformed = aggregate_dp(a, B)
+    m = len(a)
+    A = sum(a)
+    expected_zero = [Q(factorial(m - 1), rising(A, m)) * x for x in W(A)]
+    assert transformed[0] == expected_zero, (a, B, transformed[0], expected_zero)
+    if B is None:
+        total = [Q(0)] * (A + 1)
+        for row in transformed:
+            add_scaled(total, row, Q(1))
+        expected_total = [Q(1)]
+        for ai in a:
+            expected_total = mul(expected_total, [x / (ai + 1) for x in W(ai)])
+        assert total == expected_total, (a, total, expected_total)
     for r, got in enumerate(transformed):
         assert all(x >= 0 for x in got), (a, r, B, got)
         if verify_labels:
@@ -194,6 +206,13 @@ def exhaustive_small():
             check_profile(a)
             assert aggregate_transform(a) == aggregate_dp(a), a
             pairs += m
+    for m in range(1, 21):
+        got = aggregate_dp((0,) * m)
+        expected = [Q(1)]
+        for j in range(1, m):
+            expected = mul(expected, [Q(j), Q(1)])
+        expected = [x / factorial(m) for x in expected]
+        assert got == [[x] for x in expected], (m, got, expected)
     return pairs
 
 
