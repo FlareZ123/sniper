@@ -1,0 +1,27 @@
+name: Agent146 triple-core rigidity frontier
+on:
+  push:
+    branches: [ci/agent146]
+    paths:
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/TripleCore17Agent146.cpp'
+      - 'problems/sun-rank-two-lifted-zero-sums/im-results/p17-triple-core-frontier-agent146.md'
+      - '.github/workflows/agent146-core-frontier.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/sun-rank-two-lifted-zero-sums/sims/TripleCore17Agent146.cpp
+          sparse-checkout-cone-mode: false
+      - run: |
+          set -eux
+          g++ -O3 -std=c++17 -DRIGID_K=6 problems/sun-rank-two-lifted-zero-sums/sims/TripleCore17Agent146.cpp -o /tmp/core6
+          /tmp/core6 10 70
+          g++ -O3 -std=c++17 -DRIGID_K=5 problems/sun-rank-two-lifted-zero-sums/sims/TripleCore17Agent146.cpp -o /tmp/core5
+          /tmp/core5 13 70 | tee /tmp/core5.log
+          grep -F 'target=13 cores=650 best=68 tests=733350 rejected=600189 exceed=0' /tmp/core5.log
