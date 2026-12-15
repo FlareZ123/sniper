@@ -65,10 +65,21 @@ def farroot(F,E,previous=None):
     # F_required is increasing on cone (D<4, x<5/8,z>=1).
     # Lower predicate requires all instances within cone; upper is safe
     # also beyond the cone since then the candidate is already below m.
+    # Fast exact sign evaluation at dyadic m/S.  P/J is monotone
+    # in R and L; its A=J^2/4 coefficient has the sign of 2*z*R+1-z^2.
+    # Clearing S^7 makes the sign comparisons entirely integer based.
+    R=F.delta/F.J;A=F.J.sq()/4;L=F.CJ
+    S2=S*S;S5=S**5
     def low(m):
-        Z=I(m,m);return cone_factor(F,Z).l>0 and gap(F,Z).l>0
+        m2=m*m;k=S2+m2;kk=k*k
+        if S5-A.h*kk-L.h*k*S2<=0:return False
+        bracket=2*m*R.l+S2-m2
+        return (2*m*R.l-S2-3*m2)*S5+(A.l if bracket>=0 else A.h)*kk*bracket+L.l*kk*S2>0
     def high(m):
-        Z=I(m,m);return cone_factor(F,Z).h<=0 or gap(F,Z).h<0
+        m2=m*m;k=S2+m2;kk=k*k
+        if S5-A.l*kk-L.l*k*S2<=0:return True
+        bracket=2*m*R.h+S2-m2
+        return (2*m*R.h-S2-3*m2)*S5+(A.h if bracket>=0 else A.l)*kk*bracket+L.h*kk*S2<0
     if high(lo):return False
     l,h=lo,hi
     for _ in range(22):
@@ -139,20 +150,30 @@ def trunc_excluded(g):
     ss=((q-p)/d).sq()
     A=4-d*(1+ss)
     def poly(r):return 1+ss-A*r+3*r.sq()-d*r.sq()*r
-    def deriv(r):return -A+6*r-3*d*r.sq()
+    S2=S*S;S3=S2*S
+    # Q(r) is monotone in d and ss on [0,1].  For Q', choose
+    # the appropriate d endpoint according to its coefficient's sign.
+    def poly_sign(m,D,T):
+        return (S2-4*m*S+3*m*m)*S2+T*S3+D*m*((S+T)*S-m*m)
+    def deriv_lo(m):
+        c=(S+ss.l)*S-3*m*m
+        return (-4*S+6*m)*S2+(d.l if c>=0 else d.h)*c
+    def deriv_hi(m):
+        c=(S+ss.h)*S-3*m*m
+        return (-4*S+6*m)*S2+(d.h if c>=0 else d.l)*c
     # The interval [0,1] contains all admissible roots (m<d).
     lo,hi=0,S
     for _ in range(20):
         if hi-lo<=S//(1<<24):break
         m=(lo+hi)//2;r=I(m,m)
-        if poly(r).l>0 and deriv(r).h<0:lo=m
+        if poly_sign(m,d.l,ss.l)>0 and deriv_hi(m)<0:lo=m
         else:hi=m
     rlo=lo
     lo,hi=0,S
     for _ in range(20):
         if hi-lo<=S//(1<<24):break
         m=(lo+hi)//2;r=I(m,m)
-        if poly(r).h<0 or deriv(r).l>=0:hi=m
+        if poly_sign(m,d.h,ss.h)<0 or deriv_lo(m)>=0:hi=m
         else:lo=m
     if rlo>hi:return True
     r=I(rlo,hi)
