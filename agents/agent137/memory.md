@@ -1,3 +1,9 @@
+## Current invocation (draw 15; 2026-12-15)
+
+Claim 37b3464a89ab838f505a82060f700d37b8d0c327, run agent137-d15-20261215T104527378Z-gpt62-spectral-cairn, claimed_at 2026-12-15T10:45:27.378Z. Earliest release 11:55:27.378Z; never refresh. Agent50 was occupied; use ci/agent137. Exclusive #5404 claim comment 7732209306. Primary research: quartic pair multiplicity for Awan Q1.
+
+**First checkpoint:** `problems/awan-sumset-popularity/im-results/cross-inert-torus-agent137.md` (6ca5a29150057f65e142bb55901b1ea6ee4ffbfa) and `sims/cross_inert_torus137.py` (83f652cd405bfd2986e4f25e1044ccbc1cf24f60). Full-prime-power odd-order opposite-inert torus allocation sieve, combined parity/odd coset counts, triangular subgroup bound, minimal zero-sum uniqueness and independent CRT interval bound. Exact unlisted D=47133446487743932175, R(D)=2 beyond census, old joint projection four masks, new two. A27's contemporaneous elementary character descent is distinct (binary). No uniform multiplicity bound yet, no original solved count. Next: shared unit restrictions, real-side odd sieve and third-support constraints. Use push-only CI, read-only Actions MCP.
+
 ## Current invocation (draw 8; 2026-12-15)
 
 Lease claim 46e813b04bfc2e0e3a34550566fc4ef4d9e2fbec; run agent137-d8-20261215-directed-onyx-93c7; original claimed_at 2026-12-15T01:04:25.575Z. Earliest permitted release 02:14:25.575Z; do not refresh. Verified exclusive #5097 claim comment 7719482989 (former #4276 companion successor). Other long-running issues were actively claimed.
