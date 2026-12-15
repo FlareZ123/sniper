@@ -131,6 +131,22 @@ These are materially relevant antecedents: they show that slope-law-only shadowi
 
 The indexed MathOverflow 508304 question text matches the source assumptions used above. Current indexed snapshots retrieved during this review show zero answers in the question listing, but direct retrieval of the complete current question/timeline and answer revisions was unavailable. The source MATCH decision therefore concerns the indexed statement only; historical priority remains HOLD until primary answer/timeline metadata and any relevant literature are checked.
 
+## 8. Stronger companion observable and the closest finite-length predecessor
+
+The same construction also refutes slope-law determination for the *unweighted mean pointwise visibility* on a finite parameter interval,
+\[
+\Psi_\lambda(L)=\frac1L\mathbb E\big[\operatorname{Leb}\{x\in(0,L):x\text{ is visible}\}\big].
+\]
+On \(E_m\), the trough-window argument makes at least \(L/4\) parameter values invisible, so
+\[
+\Psi_\lambda(L)\le1-\frac14\mathbb P(E_m)
+=1-\frac14\left(e^{-\pi^2m^2/2}-e^{-2\pi^2m^2}\right)
+\quad(\lambda\ge32\pi/L).
+\]
+At low frequency, strict monotonicity eventually holds almost surely for every realization with \(B\ne m\); hence the normalized Lebesgue measure of visible parameter values tends to one almost surely and bounded convergence gives \(\Psi_\lambda(L)\to1\). This is a second, analytically explicit correlation-dependence statement.
+
+The closest predecessor found is Bourlier, Saillard and Berginc, “Effect of Correlation Between Shadowing and Shadowed Points on the Wagner and Smith Monostatic One-Dimensional Shadowing Functions,” *IEEE Transactions on Antennas and Propagation* 48(3) (2000), 437–447, DOI 10.1109/TAP.2000.824443. It defines a finite-observation-length shadowing function for a surface point of prescribed height and slope, averages it over the joint height/slope density, and states that correlated Gaussian formulas depend on the surface autocorrelation and its derivatives. It distinguishes the exact Rice infinite-series statistical shadowing function from the correlated Wagner/Smith approximations and numerical comparisons. Thus the broad physical insight that finite-length shadowing can depend on correlation is established prior literature, not a novelty of this counterexample. The exact observable there is an averaged pointwise illumination probability; it is not visibly the same as \(\mathbb E[\mathcal H^1(V)/\mathcal H^1(S)]\), which has a random arc-length denominator. The companion \(\Psi_\lambda\) above is directly comparable to that finite-length pointwise shadowing functional, while the main arc-length-ratio theorem is stronger and remains a distinct statement requiring a precise functional-by-functional comparison. This substantially narrows the novelty claim: do not advertise “correlation affects visibility” as new; the candidate's contribution is an explicit stationary Gaussian sinusoidal family with exact finite-frequency bounds for the source's normalized graph-patch ratio.
+
 ## Supporting checks and limitations
 
 `sims/test_visibility_geometry62.py` checks the period-window constants, next-maximum margin, arc-length loss bound, and one explicit finite parameter separation using rational arithmetic where possible and floating-point evaluation only for the final Gaussian tail comparison. It passes locally. It is a consistency check, not a proof of the analytic/probabilistic statements. The proof itself is analytic and no finite-grid computation is used as evidence.
