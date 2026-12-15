@@ -227,6 +227,85 @@ def literal_rows(n, den, wv, fv, budget, nine_min, lower9,
                 rows.append((a, d, k, points, slack))
     return rows
 
+
+def signed_price_cuts(rows):
+    """Apply Agent51's exact MIN/MAX signed-price capacities row by row."""
+    import four_nine_two_counts51 as cert
+    forced_band = set(cert.forced)
+    low_cap = cert.low
+    price_indices = ((2, -1), (3, 1))
+    tariffs = {}
+    base_caps = {}
+    for j, sign in price_indices:
+        t = sum(cert.best[j][d] if d in forced_band else
+                max(0, cert.best[j][d] + sign * cert.S * (d >= 501))
+                for d in range(223, 630))
+        tariffs[j] = t
+        base_caps[j] = low_cap[j] + t
+
+    def low_top(d, count):
+        return sum(sorted((cert.best[j][e] for e in range(201, 223) if e != d),
+                          reverse=True)[:count])
+
+    def row_passes(row):
+        a, d, k, points, slack = row
+        for H in (93, 94):
+            good = True
+            for j, sign in price_indices:
+                actual = sum(cert.W[j][x - 1] for x in points)
+                if d <= 222:
+                    cap = tariffs[j] + actual + low_top(d, 3 if k == 9 else 4)
+                elif d in forced_band:
+                    cap = base_caps[j] - cert.best[j][d] + actual
+                else:
+                    eps = sign * cert.S if d >= 501 else 0
+                    tariff = max(0, cert.best[j][d] + eps)
+                    cap = base_caps[j] - tariff + actual + eps
+                if cert.P[j] + sign * cert.S * H > cap:
+                    good = False
+                    break
+            if good:
+                return True
+        return False
+
+    price_forced = []
+    for d in range(201, 630):
+        if d in forced_band:
+            continue
+        can_omit = False
+        for H in (93, 94):
+            good = True
+            for j, sign in price_indices:
+                if d <= 222:
+                    cap = tariffs[j] + low_top(d, 4)
+                else:
+                    eps = sign * cert.S if d >= 501 else 0
+                    tariff = max(0, cert.best[j][d] + eps)
+                    cap = base_caps[j] - tariff
+                if cert.P[j] + sign * cert.S * H > cap:
+                    good = False
+                    break
+            if good:
+                can_omit = True
+                break
+        if not can_omit:
+            price_forced.append(d)
+
+    filtered = [row for row in rows if row_passes(row)]
+    receipt = {
+        "input_rows": len(rows),
+        "price_surviving_rows": len(filtered),
+        "price_pruned_rows": len(rows) - len(filtered),
+        "price_forced_moduli": price_forced,
+        "price_capacity": {
+            "P_min": cert.P[2], "P_max": cert.P[3],
+            "low_min": low_cap[2], "low_max": low_cap[3],
+            "T_min": tariffs[2], "T_max": tariffs[3],
+            "H_range": [93, 94],
+        },
+    }
+    return filtered, price_forced, receipt
+
 def encode(n, rows, forced, cnf_path):
     body = Path(str(cnf_path) + ".body")
     cnf = CNF(body)
@@ -345,6 +424,7 @@ def verify(n, rows, pairs, forced):
     high4 = [d for a, d in pairs if d > 500 and len(range(a, n + 1, d)) == 4]
     assert len(nine) == 4 and all(201 <= d <= 222 for d in nine)
     assert set(range(223, 375)).issubset(ds)
+    assert set(forced).issubset(ds)
     assert not any(630 <= d <= 666 for d in ds)
     assert len(high4) in (93, 94)
     assert min(ds) <= 219 and 593 <= max(ds) <= 629
@@ -380,8 +460,10 @@ def main():
                         lower9_three_excl, lower9_four_excl, forced_min,
                         lower_forced, lower_forced_excl, high4_min, lower93,
                         lower92_excl, lower93_excl, base)
+    rows, price_forced, price_receipt = signed_price_cuts(rows)
+    forced = sorted(set(forced) | set(price_forced))
     if not rows:
-        raise ValueError("dual cuts removed every candidate")
+        raise ValueError("dual and signed-price cuts removed every candidate")
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     cnf_path = Path(str(out) + ".cnf")
@@ -389,6 +471,7 @@ def main():
     report_path = Path(str(out) + ".json")
     model = encode(n, rows, forced, cnf_path)
     print(json.dumps({"pre_solve": True, "candidate_rows_after_combined_cut": len(rows),
+                      "signed_price_cut": price_receipt,
                       "lower_bound_components": {"nine": lower9, "forced": lower_forced,
                           "high_four_93": lower93, "combined": base},
                       "high_four_hit_rows": "93 or 94", "forced_moduli_range": [223, 374],
@@ -424,6 +507,7 @@ def main():
             "forced_223_374": lower_forced, "high_four_93": lower93,
             "combined": base},
         "forced_moduli": forced,
+        "signed_price_cut": price_receipt,
         "modulus_specific_high_four_minima": len(high4_min),
         "model": model,
         "solver": subprocess.run([cadical, "--version"], capture_output=True, text=True).stdout.strip(),
