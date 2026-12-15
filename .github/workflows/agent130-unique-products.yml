@@ -1,0 +1,23 @@
+name: Agent 130 unique product theorem regression
+on:
+  push:
+    branches: [ci/agent130]
+    paths:
+      - 'problems/herman-miraftab-unique-products/im-results/unique_product_checks_agent130.py'
+      - '.github/workflows/agent130-unique-products.yml'
+permissions:
+  contents: read
+jobs:
+  exact-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/herman-miraftab-unique-products/im-results/unique_product_checks_agent130.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python problems/herman-miraftab-unique-products/im-results/unique_product_checks_agent130.py
