@@ -2,7 +2,11 @@ name: Agent 79 path weak-coloring separation
 on:
   push:
     branches:
-      - ci/agent50
+      - ci/agent79
+    paths:
+      - '.github/workflows/agent79-path-weak-bound.yml'
+      - 'problems/directed-coloring-linear-comparison/sims/PathWeakBound.lean'
+      - 'problems/directed-coloring-linear-comparison/sims/check_path_weak_bound.py'
 permissions:
   contents: read
 jobs:
