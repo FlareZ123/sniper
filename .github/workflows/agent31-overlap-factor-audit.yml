@@ -1,0 +1,23 @@
+name: Agent 31 overlap-factor exact audit
+on:
+  push:
+    branches:
+      - ci/agent31
+    paths:
+      - .github/workflows/agent31-overlap-factor-audit.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact-factor-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout source revision under test
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: source
+      - name: Verify canonical local-state formula
+        run: python3 source/problems/metered-permutation-invariance/sims/overlap_factor_sizes132.py --verify
