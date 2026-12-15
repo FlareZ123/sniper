@@ -1,0 +1,48 @@
+name: Agent90 four-site q7 certificate replay
+on:
+  push:
+    branches:
+      - ci/agent90
+    paths:
+      - '.github/workflows/agent90-four-site-q7.yml'
+      - 'problems/edge-mapping-exclusive-ps/sims/four6_projection90.py'
+      - 'problems/edge-mapping-exclusive-ps/im-results/four6-q7-90-manifest.json'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {B: 0, ns: '4,5', level: 0}
+          - {B: 1, ns: '4,5', level: 0}
+          - {B: 2, ns: '4,5', level: 0}
+          - {B: 3, ns: '4,5', level: 0}
+          - {B: 4, ns: '4,5', level: 0}
+          - {B: 1, ns: '6', level: 2}
+          - {B: 2, ns: '6,7', level: 2}
+          - {B: 3, ns: '6,7', level: 2}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pinned Lean distribution
+        run: |
+          curl -L --fail --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Reproduce and check exact projection
+        shell: bash
+        env:
+          B: ${{ matrix.B }}
+          NS: ${{ matrix.ns }}
+          LEVEL: ${{ matrix.level }}
+        run: |
+          set -euxo pipefail
+          lean --version
+          test "$(git hash-object 'problems/edge-mapping-exclusive-ps/sims/four6_projection90.py')" = 2bc9866c88a78169f7f7a2a7cbc8f7af74ea057e
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -c /tmp/check.c 'problems/edge-mapping-exclusive-ps/sims/Mask594LRAT33.lean'
+          leanc -O2 -o /tmp/check /tmp/check.c
+          cases=$(python3 -c 'import os; print(",".join(os.environ["B"]+":"+n for n in os.environ["NS"].split(",")))')
+          python3 'problems/edge-mapping-exclusive-ps/sims/four6_projection90.py' --profile q7 --root /tmp/q7 --cases "$cases" --level "$LEVEL" --checker /tmp/check --cadical "$(command -v cadical)" --limit 600 --workers 2
+          python3 -c 'import json; a={(x["B"],x["n"],x["level"]):x for x in json.load(open("problems/edge-mapping-exclusive-ps/im-results/four6-q7-90-manifest.json"))}; b=json.load(open("/tmp/q7/manifest.json")); assert b and all(x["status"]=="LEAN_UNSAT" and x["cnf_sha256"]==a[x["B"],x["n"],x["level"]]["cnf_sha256"] for x in b); print("PASS exact necessary formulas")'
