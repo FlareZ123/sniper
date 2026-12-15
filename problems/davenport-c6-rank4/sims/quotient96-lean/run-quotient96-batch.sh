@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+REPO_ROOT="$(cd "$ROOT/../../../../" && pwd)"
+TMP="${RUNNER_TEMP:-/tmp}/davenport-quotient96"
+mkdir -p "$TMP/one" "$TMP/zero" "$TMP/data"
+python3 -m py_compile "$ROOT/gensplit.py" "$ROOT/testsplit.py" "$ROOT/prepare_inputs.py" "$REPO_ROOT/problems/davenport-c6-rank4/sims/quotient96/verify.py"
+gh run download 48523531168 --repo FlareZ123/sniper --name pinned-python-48523531168-1 --dir "$TMP/one"
+gh run download 48523521491 --repo FlareZ123/sniper --name pinned-python-48523521491-1 --dir "$TMP/zero"
+python3 "$ROOT/prepare_inputs.py" "$TMP/one" 256 2379c5d3994cd1c7b38814592bbcfb60f643d3f691be8a319c8e9af6a9292c11 "$TMP/data/one.txt"
+python3 "$ROOT/prepare_inputs.py" "$TMP/zero" 710 e4315953ed3b47fb2ba368b6a3453070999b0be20f071ce5e9368823974afbee "$TMP/data/zero.txt"
+cd "$REPO_ROOT/problems/davenport-c6-rank4/sims/quotient96"
+g++ -O3 -std=c++17 gen.cpp -o "$TMP/gen"
+"$TMP/gen" "$TMP/data/one.txt" 0 256 "$TMP/data/one.cert"
+"$TMP/gen" "$TMP/data/zero.txt" 0 710 "$TMP/data/zero.cert"
+python3 verify.py "$TMP/data/one.txt" "$TMP/data/one.cert"
+python3 verify.py "$TMP/data/zero.txt" "$TMP/data/zero.cert"
+echo "Prepared and independently verified all 966 frozen A48 rows."
