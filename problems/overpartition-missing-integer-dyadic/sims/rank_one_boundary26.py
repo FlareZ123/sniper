@@ -6,6 +6,7 @@ ramified valuations (0,0), and P_D(1)=7 have opposite J_D(1)=(D/7).
 All calculations use Python's standard library and exact integer arithmetic.
 """
 from math import gcd, isqrt
+from collections import Counter, defaultdict
 
 
 def is_prime(n: int) -> bool:
@@ -26,6 +27,30 @@ def legendre(a: int, p: int) -> int:
     z = pow(a % p, (p - 1) // 2, p)
     assert z in (1, p - 1)
     return 1 if z == 1 else -1
+
+
+def factor(n: int) -> dict[int, int]:
+    out: dict[int, int] = {}
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            e = 0
+            while n % d == 0:
+                n //= d
+                e += 1
+            out[d] = e
+        d = 3 if d == 2 else d + 2
+    if n > 1:
+        out[n] = out.get(n, 0) + 1
+    return out
+
+
+def jacobi(a: int, n: int) -> int:
+    assert n > 0 and n % 2 == 1 and gcd(a, n) == 1
+    value = 1
+    for p, exponent in factor(n).items():
+        value *= legendre(a, p) ** exponent
+    return value
 
 
 def factorial_mod(n: int, p: int) -> int:
@@ -122,6 +147,59 @@ def certificate(D: int, p: int, q: int, U: int) -> dict:
     }
 
 
+def exhaustive_h21_semiprime_shell() -> tuple[int, dict]:
+    """Exhaust all odd U for t=21, retaining semiprime D with P_D(1)>1."""
+    h = 21
+    target = 1 << (h + 2)
+    groups: dict[tuple, list[tuple[int, int, int]]] = defaultdict(list)
+    seen_D: set[int] = set()
+    row_count = 0
+    for U in range(1, isqrt(target - 1) + 1, 2):
+        decomposition = factor(target - U * U)
+        D = 1
+        V = 1
+        for prime, exponent in decomposition.items():
+            if exponent % 2:
+                D *= prime
+            V *= prime ** (exponent // 2)
+        if D % 8 != 7 or D <= 512:
+            continue
+        df = factor(D)
+        if len(df) != 2:
+            continue
+        p = next((prime for prime in df if prime % 8 == 7), None)
+        q = next((prime for prime in df if prime % 8 == 1), None)
+        if p is None or q is None:
+            continue
+        assert D not in seen_D, ("duplicate norm row", D)
+        seen_D.add(D)
+        vf = factor(V)
+        a_p, a_q = vf.get(p, 0), vf.get(q, 0)
+        P = V // (p ** a_p * q ** a_q)
+        if P == 1:
+            continue
+        chi = legendre(p, q)
+        J = jacobi(D, P)
+        omega = sum(factor(P).values()) % 2
+        H = reduced_form_class_number(D)
+        assert H % (2 * h) == 0, (D, H)
+        K = (H // (2 * h)) % 4
+        k_formula, _ = semiprime_k_mod4(p, q, h)
+        assert k_formula == K, (D, k_formula, K)
+        key = (chi, K, a_p, a_q, P, omega)
+        groups[key].append((D, U, J))
+        row_count += 1
+    mixed = {key: Counter(row[2] for row in rows)
+             for key, rows in groups.items()
+             if len({row[2] for row in rows}) > 1}
+    assert row_count == 30, row_count
+    assert len(groups) == 9, len(groups)
+    assert mixed[(-1, 1, 0, 0, 7, 1)] == Counter({1: 5, -1: 1})
+    assert mixed[(1, 0, 0, 0, 7, 1)] == Counter({1: 4, -1: 5})
+    assert mixed[(-1, 3, 0, 0, 7, 1)] == Counter({1: 2, -1: 2})
+    return row_count, mixed
+
+
 def main() -> None:
     examples = [
         certificate(171151, 31, 5521, 47),
@@ -135,6 +213,7 @@ def main() -> None:
     assert examples[0]["J"] == 1 and examples[1]["J"] == -1
     assert examples[0]["B_mod2"] == 1 and examples[1]["B_mod2"] == 0
     assert examples[0]["Z_plus_B_mod2"] != examples[1]["Z_plus_B_mod2"]
+    shell_count, mixed_groups = exhaustive_h21_semiprime_shell()
     for x in examples:
         print(
             f"D={x['D']}={x['p']}*{x['q']}; h={x['h']}; H={x['class_number']}; "
@@ -144,6 +223,8 @@ def main() -> None:
             f"J=(D/P)={x['J']} (reciprocity={x['J_by_reciprocity']}); B mod 2={x['B_mod2']}"
         )
         print("  factorial/residue certificate:", x["residue_data"])
+    print(f"H21_SEMIPRIME_SHELL_ROWS={shell_count}; MIXED_J_GROUPS={len(mixed_groups)}")
+    print("MIXED_GROUP_COUNTS:", {str(k): dict(v) for k, v in mixed_groups.items()})
     print("SAME_COARSE_DATA_OPPOSITE_J_AND_B_PASS")
     print(
         "The rank-one Jacobi bit cannot be inferred from h, chi, K mod 4, "
