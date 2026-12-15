@@ -32,8 +32,9 @@ jobs:
           cd problems/wang-sun-circular-restricted-sumsets/sims
           echo '76cfc9b49031b3ef8a0974ab97c207e302f23d3ad2c32f40c1c9102b5eb3b32c  SunTwoLarge10.lean' | sha256sum -c
           echo '357fa0995659eceb53ab73abc0387c7c6306c352fca0000a4e644bae8807ba39  sun_two_large10.py' | sha256sum -c
-          cp SunTwoLarge10.lean /tmp/
-          cd /tmp
+          verify_dir=$(mktemp -d)
+          cp SunTwoLarge10.lean "$verify_dir/"
+          cd "$verify_dir"
           lean --trust=0 --error=hasSorry -DwarningAsError=true -j1 -o SunTwoLarge10.olean SunTwoLarge10.lean | tee sun.log
           LEAN_PATH=. leanchecker --verbose SunTwoLarge10
           python3 - <<'PY'

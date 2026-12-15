@@ -30,8 +30,9 @@ jobs:
       - name: Strict Lean replay and axiom audit
         run: |
           set -euxo pipefail
-          cp problems/ehrenborg-overlapping-321-cycles/sims/PhaseCompression10.lean /tmp/
-          cd /tmp
+          verify_dir=$(mktemp -d)
+          cp problems/ehrenborg-overlapping-321-cycles/sims/PhaseCompression10.lean "$verify_dir/"
+          cd "$verify_dir"
           lean --trust=0 --error=hasSorry -DwarningAsError=true -j1 -o PhaseCompression10.olean PhaseCompression10.lean | tee phase.log
           LEAN_PATH=. leanchecker --verbose PhaseCompression10
           python3 - <<'PY'
