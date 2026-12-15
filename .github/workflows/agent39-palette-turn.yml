@@ -39,7 +39,7 @@ jobs:
           echo "Checkout $(git rev-parse HEAD)"
           lean --version
           cd problems/wang-sun-circular-restricted-sumsets/sims
-          ! grep -nE '\\b(sorry|admit|native_decide|axiom)\\b' PaletteTurn39.lean
+          ! grep -nE '\b(sorry|admit|native_decide|axiom)\b' PaletteTurn39.lean
           lean --trust=0 -DwarningAsError=true -o PaletteTurn39.olean PaletteTurn39.lean | tee "$RUNNER_TEMP/PaletteTurn39.log"
           grep -F "'nonzero_palette_differences_give_chain' depends on axioms: [propext, Quot.sound]" "$RUNNER_TEMP/PaletteTurn39.log"
           ! grep -iE 'sorryAx|ofReduceBool|implemented_by' "$RUNNER_TEMP/PaletteTurn39.log"
