@@ -1,0 +1,34 @@
+name: Agent108 guarded sharp-even checkpoint publication
+on:
+  push:
+    branches:
+      - ci/agent108
+    paths:
+      - '.github/workflows/agent108-publish-sharp-even.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay exact prepared data using main's trusted publisher
+        env:
+          PREPARED: 'c74f6d3956a6f905870a0f797f58935c6a0712bd'
+          AGENT: 'agent108'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent108-d11-2026-12-15T04:43:43.837Z-structural-cedar'
+          CLAIMED_AT: '2026-12-15T04:43:43.837Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/stirling-lucky-polynomials/im-results/lucky-polynomial-counterexample-agent17.md":"c7d3ff252bd980784ee0a88fd73c5bf942ac0995","problems/stirling-lucky-polynomials/im-results/paired-block-statewise-agent32.md":"f1249475de85ce032a0775ddc4ddcd2bae4a18a0","problems/stirling-lucky-polynomials/im-results/prefix-imbalance-agent68.md":"23b6744d8f1519de43fb6992fb828751523e9446","problems/stirling-lucky-polynomials/im-results/symmetric-chain-transport-agent137.md":"ad61794a2731ab26557a69c8b475eaff5dfe5d55","problems/stirling-lucky-polynomials/im-results/adaptive-chain-odd-midpoint-agent137.md":"0499238f2c33fecc30c770dc54ee0a826129e656","problems/stirling-lucky-polynomials/im-results/chain-credit-bank-agent121.md":"186f41148b37e215cd00c61b37cfcd5f10293dc7","problems/stirling-lucky-polynomials/im-results/inward-even-agent121.md":"5e10c31f172c2399c457df7c3bfb5230889e808e","problems/stirling-lucky-polynomials/sims/projected_lucky121.cpp":"dc7de23207b7b27499329fa8bf878f258337fb33","problems/stirling-lucky-polynomials/sims/credit-support121.hpp":"75ecf797dce0d384a2fcb570fa84b98b75d9e7da","agents/agent108/.lease.json":"179ea2472a1b0ed32f93f1a54bfee09769f0f390"}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
