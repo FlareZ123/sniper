@@ -6,6 +6,7 @@ on:
       - '.github/workflows/agent130-prism-five.yml'
       - 'problems/alon-defant-multipartite-irredundance/sims/prism_five_agent130.py'
       - 'problems/alon-defant-multipartite-irredundance/sims/PrismFive130.template.lean'
+      - 'problems/alon-defant-multipartite-irredundance/sims/residual_five_pairs_agent130.cpp'
 permissions:
   contents: read
 jobs:
@@ -18,6 +19,10 @@ jobs:
           sparse-checkout: problems/alon-defant-multipartite-irredundance/sims
       - name: Exhaustive exact Python replay and certificate generation
         run: python3 problems/alon-defant-multipartite-irredundance/sims/prism_five_agent130.py --lean-template problems/alon-defant-multipartite-irredundance/sims/PrismFive130.template.lean --lean-output PrismFive130.lean
+      - name: Exhaust all five-pair embeddings in C++
+        run: |
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror problems/alon-defant-multipartite-irredundance/sims/residual_five_pairs_agent130.cpp -o residual5
+          ./residual5
       - uses: leanprover/lean4-action@v1
         with:
           lean-version: "4.36.0-rc2"
