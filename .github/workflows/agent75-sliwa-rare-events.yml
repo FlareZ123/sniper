@@ -1,0 +1,38 @@
+name: Agent75 rare-event finite probability kernel check
+on:
+  push:
+    branches:
+      - ci/agent75
+    paths:
+      - 'problems/sliwa-nonconcave-weights/sims/RareEvents75.lean'
+      - '.github/workflows/agent75-sliwa-rare-events.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/sliwa-nonconcave-weights/sims
+      - name: Pin reviewed source
+        run: |
+          echo '52ba33511444e1da83d6b6380d4c7f1b53493537866b383b9da3a93e80e17ae7  problems/sliwa-nonconcave-weights/sims/RareEvents75.lean' | sha256sum --check
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check and axiom inventory
+        run: |
+          set -euxo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry 'problems/sliwa-nonconcave-weights/sims/RareEvents75.lean' | tee "$RUNNER_TEMP/axioms.txt"
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' "$RUNNER_TEMP/axioms.txt")" -eq 10
