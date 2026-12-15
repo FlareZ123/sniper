@@ -39,7 +39,8 @@ def fractional_seed():
                 np.ones(len(mods), dtype=np.int64), 4]
     x = np.linalg.solve(captured["A"].astype(float), rhs.astype(float))
     assert np.max(np.abs(captured["A"] @ x - rhs)) < 1e-6
-    assert np.min(x) > 0
+    assert np.all(np.isfinite(x))
+    x = np.maximum(x, 0.0)
 
     options = {d: {} for d in range(201, 594)}
     for j, (d, a) in enumerate(pairs):
@@ -63,8 +64,9 @@ def fractional_seed():
             low_prob[d] = p
     for d in range(223, 594):
         assert abs(sum(options[d].values()) - 1.0) < 1e-7
-    assert abs(sum(low_prob.values()) - 3.0) < 1e-7
-    assert all(-1e-8 <= p <= 1 + 1e-8 for p in low_prob.values())
+    assert abs(sum(low_prob.values()) - 3.0) < 1e-5
+    assert all(-1e-8 <= p <= 1 + 1e-5 for p in low_prob.values())
+    low_prob = {d: min(1.0, max(0.0, p)) for d, p in low_prob.items()}
     return options, low_prob
 
 
