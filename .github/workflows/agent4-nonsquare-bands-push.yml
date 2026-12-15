@@ -1,0 +1,28 @@
+name: Agent4 nonsquare aggregate bands
+on:
+  push:
+    branches:
+      - ci/agent4
+    paths:
+      - 'problems/overpartition-missing-integer-dyadic/sims/check_combined_depth_zero_agent4.py'
+      - 'problems/overpartition-missing-integer-dyadic/sims/CombinedDepthZero4.lean'
+      - '.github/workflows/agent4-nonsquare-bands-push.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/overpartition-missing-integer-dyadic/sims
+            scripts
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/overpartition-missing-integer-dyadic/sims/check_combined_depth_zero_agent4.py
+      - uses: ./.github/actions/setup-pinned-lean
+        env:
+          LEAN_VERSION: 4.36.0-rc2
+      - run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/overpartition-missing-integer-dyadic/sims/CombinedDepthZero4.lean
