@@ -1,4 +1,4 @@
-name: Agent84 bipartite cyclomatic edge hardness
+name: Agent84 universal low-gadget and graph metric proofs
 on:
   push:
     branches:
@@ -8,7 +8,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,28 +22,15 @@ jobs:
           echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
           tar --zstd -xf /tmp/lean.tar.zst -C /tmp
           echo "/tmp/lean-$v-linux/bin" >> "$GITHUB_PATH"
-      - name: Exact source pins and strict Lean
+      - name: Universal pair and sign criteria plus actual graph metric theorem
         working-directory: problems/metric-dimension-cyclomatic-fpt/sims/
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object CyclomaticHardness2.lean.gz)" = f4eff9ff2fd8aaf58468236a2a62ffd27eb4b2db
-          test "$(git hash-object CyclomaticCompanions.lean.gz)" = 3f253fbb435d34b0139aaadb4f6d46ecc6cc78b1
-          test "$(git hash-object EdgeHardness84.lean)" = 79a2908b7115a5394f58fb9dc6dd60e115974e66
-          test "$(git hash-object edge_hardness84.py)" = bdfb517cce1e9c9e989617f5afd23139e9ae2a44
-          gzip -dc CyclomaticHardness2.lean.gz > CyclomaticHardness2.lean
-          gzip -dc CyclomaticCompanions.lean.gz > CyclomaticCompanions.lean
-          lean --trust=0 --error=hasSorry -DwarningAsError=true -o CyclomaticHardness2.olean CyclomaticHardness2.lean | tee /tmp/original.log
-          LEAN_PATH=. lean --trust=0 --error=hasSorry -DwarningAsError=true CyclomaticCompanions.lean | tee /tmp/companions.log
-          lean --trust=0 --error=hasSorry -DwarningAsError=true EdgeHardness84.lean | tee /tmp/edge84.log
-          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' /tmp/original.log)" -eq 17
-          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' /tmp/companions.log)" -eq 18
-          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' /tmp/edge84.log)" -eq 14
-          if grep 'depends on axioms:' /tmp/original.log /tmp/companions.log /tmp/edge84.log | grep -Ev 'depends on axioms: \[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]$'; then exit 1; fi
-      - name: Independent ordinary and bipartite edge regression
-        working-directory: problems/metric-dimension-cyclomatic-fpt/sims/
-        shell: bash
-        run: |
-          set -euo pipefail
-          python -u edge_hardness84.py --original --production
-          python -u edge_hardness84.py --production
+          test "$(git hash-object PairExposure84.lean)" = b857126615fa29022398c17e839aba90602df6e9
+          test "$(git hash-object BipartiteGraph84.lean)" = 75504f2702e9559050751fc0b270f006efa9e53e
+          lean --trust=0 --error=hasSorry -DwarningAsError=true PairExposure84.lean | tee /tmp/pair84.log
+          lean --trust=0 --error=hasSorry -DwarningAsError=true BipartiteGraph84.lean | tee /tmp/graph84.log
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' /tmp/pair84.log)" -eq 9
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' /tmp/graph84.log)" -eq 8
+          if grep 'depends on axioms:' /tmp/pair84.log /tmp/graph84.log | grep -Ev 'depends on axioms: \[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]$'; then exit 1; fi
