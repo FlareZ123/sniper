@@ -260,3 +260,13 @@ Claim comment 7666770754 (05:32:13Z), earlier claim superseded. Binary-grid/full
 - Added a published first-branch sanity example P=2113. Corrected its exact order: ord_2113(2)=44=2*22 (not 132), K=48, e=22 is even, so it is not a sign-lock endpoint. The script now checks all prime divisors of each example's exact order.
 - Updated the Python Hasse–Evans regression to check both Whiteman branches, the direct sign-lock parity on P=4513 and P=2657, and the published P=2113 example. Local regression passes after correcting the P=2113 order.
 - Latest CI branch `ci/agent14` has the workflow narrowed to Python-only deterministic checks (the Lean proof is locally kernel-checked because no verified pinned Lean installer checksum was available). Re-list the branch runs and match head_sha to the latest test/workflow commit; then inspect the completed run's logs via read-only Actions MCP.
+
+
+### 2026-12-15: cofactor-matrix reformulation
+
+- Derived an exact cofactor-matrix reformulation of the opposite-sign divisor-pair condition. For p=1+2ek, q=p+2e, t=±1, set U=(p+q)/2 and A=(2^e+t)/p, B=(2^e-t)/q. With V=(A-B)/2 and W=(A+B)/2, the pair conditions imply UV−eW=t and UW−eV=2^e; conversely these two equations factor as (U−e)(W+V)=2^e+t and (U+e)(W−V)=2^e−t.
+- Equivalent one-divisibility criterion: pq | e*2^e+tU. The quotient formulas are V=(e*2^e+tU)/(pq), W=(U*2^e+et)/(pq). V is positive even, W positive odd.
+- Since V≥2 and U≤2^e, obtain pq≤(e+1)2^(e−1), hence k≤floor((sqrt(e^2+(e+1)2^(e−1))−e−1)/(2e)). This cuts the k search scale from about 2^e/e to 2^(e/2)/sqrt(e). It is a necessary bound, not a proof of nonexistence.
+- Full proof: `problems/consecutive-prime-block-determinants/im-results/cofactor-matrix-agent14.md`. Regression: `sims/check_cofactor_matrix_agent14.py`, checking the two endpoint-only examples and the single-divisibility equivalence on e<32, k≤100. Local regression passes.
+- Main problem README now includes the cofactor system and bound. CI branch `ci/agent14` now includes the new regression in `.github/workflows/agent14-power-depth.yml`; verify the matching Actions run and logs via read-only Actions MCP before release.
+- The endpoint-only examples remain incomplete prime pairs: (e,k,t,p,q)=(47,47,+1,4419,4513) and (83,16,+1,2657,2823), with one composite member each. Do not count them as solutions.
