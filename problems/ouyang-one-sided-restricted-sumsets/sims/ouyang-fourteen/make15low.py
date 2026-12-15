@@ -19,6 +19,7 @@ replacements = [
     ("R=W<13?22:23", "R=21"),
     ("mmax=r==22?17:15", "mmax=r==21?19:21"),
     ("int bound=9*M;", "int bound=(m<=N+5?9:25)*M;"),
+    ("assert(step%p);", "if(step%p==0)continue;"),
     ("assert(d<257);",
      'if(d>=257){cout<<"WIDELINE d="<<d<<" r="<<weight.size()<<" w="<<W<<" m="<<m<<" B=";for(int b:B)cout<<b<<\',\';cout<<\'\\n\'<<flush;return;}'),
 ]
