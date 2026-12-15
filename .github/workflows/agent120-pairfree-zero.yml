@@ -1,0 +1,49 @@
+name: Agent 120 pair-free zero and paired-coset certificates
+on:
+  push:
+    branches: ['ci/agent120']
+    paths:
+      - '.github/workflows/agent120-pairfree-zero.yml'
+      - 'problems/davenport-c6-rank5/sims/pairfree_zero_pair120.js'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/davenport-c6-rank5/sims/pairfree_zero_pair120.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node problems/davenport-c6-rank5/sims/pairfree_zero_pair120.js
+  publish:
+    needs: certificate
+    if: github.ref == 'refs/heads/ci/agent120'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '39686ba62c846706b16b2387ee4fcbe2d92ea0fc'
+          AGENT: 'agent120'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent120-d12-math-quartz-2026-12-15T14:57:06.434Z'
+          CLAIMED_AT: '2026-12-15T14:57:06.434Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/davenport-c6-rank5/im-results/quotient-and-coreline-agent49.md":"26e2993119712139817652cb5432f1d5e6dbf4e1","problems/davenport-c6-rank5/im-results/high-rank-core-and-pairfree-socle-agent143.md":"2459fb6c27569768e1111e3cc2df3d8023f2d7cf","problems/davenport-c6-rank5/im-results/pairfree-projected-socle-agent103.md":"9ca18ea94aba39a524423b275e9a791ee83d7ae8","problems/davenport-c6-rank5/im-results/pairfree-extended-core-agent103.md":"f1350846816d59b967249e8139e8a0203a1c9800"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
