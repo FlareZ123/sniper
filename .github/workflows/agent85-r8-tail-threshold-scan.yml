@@ -1,0 +1,29 @@
+name: Agent 85 r=8 component-tail threshold scan
+on:
+  push:
+    branches:
+      - ci/agent85
+    paths:
+      - '.github/workflows/agent85-r8-tail-threshold-scan.yml'
+      - 'problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-component-tail85.py'
+      - 'problems/bras-amoros-ordinarization-monotonicity/sims/scan-r8-tail-threshold85.py'
+permissions:
+  contents: read
+jobs:
+  exact-threshold-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the exact source revision under test
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-component-tail85.py')" = 82cce57c65f975812519bfe037b2d5925f43fa8b
+      - name: Replay published threshold and scan every smaller admissible cutoff
+        run: python -B 'problems/bras-amoros-ordinarization-monotonicity/sims/scan-r8-tail-threshold85.py'
