@@ -11,6 +11,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - name: Syntax-check audit harness
+        run: python3 -m py_compile problems/fooling-set-circulant-rank/sims/audit_dyadic7_agent9.py
       - name: Compile independent support engines
         run: |
           g++ -std=c++17 -O3 -DNDEBUG problems/fooling-set-circulant-rank/sims/dyadic_cover_partition45.cpp -o /tmp/cover45
