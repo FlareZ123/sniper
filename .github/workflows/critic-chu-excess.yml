@@ -1,0 +1,17 @@
+name: Critic Chu excess exact regression
+on:
+  push:
+    branches: [ci/critic]
+    paths:
+      - 'problems/chu-largest-mstd-subset/sims/check_asymptotic_excess_critic.py'
+      - '.github/workflows/critic-chu-excess.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay literal fringe and finite-set checks
+        run: python3 problems/chu-largest-mstd-subset/sims/check_asymptotic_excess_critic.py
