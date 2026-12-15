@@ -34,7 +34,7 @@ The [equal-probability extension](im-results/uniform-thresholds-one-through-ten.
 
 ## Remaining mathematical problem
 
-All ranks with at most three active labels are now covered by complete partial theorems (endpoint ranks plus the unrestricted three-category interior theorem). Higher-dimensional interior ranks with unequal active probabilities remain open beyond rank two at threshold zero; all equal-active vectors are covered. The original unrestricted question remains open.
+All ranks with at most three active labels are now covered by complete partial theorems (endpoint ranks plus the unrestricted three-category interior theorem). Higher-dimensional interior ranks with unequal active probabilities remain open beyond rank two at threshold zero; all equal-active vectors are covered. The original unrestricted question remains open. A further exact obstruction at n=4,k=2,r=1,s=7 shows that the full homogeneous determinant has 24 negative coefficients (including -13,440 at p1*p2^8*p3^4*p4^4); the determinant nevertheless stays positive on the tested grid {1,...,8}^4. See [the four-active coefficient obstruction](im-results/method-obstructions.md#four-active-labels-positive-threshold) and its exact checker. This rules out a coefficientwise proof in this regime, not the inequality itself.
 
 [Method obstructions](im-results/method-obstructions.md) and the [full rank-band calculation](im-results/interior-mixture-obstruction.md) record exact limitations of two attempted methods. In particular, selected positive and negative components fail likelihood-ratio ordering for active probabilities (1/2,1/4,1/4), even though the full-mixture inequality is now proved at that vector. A negative component determinant is not a counterexample to the source.
 
