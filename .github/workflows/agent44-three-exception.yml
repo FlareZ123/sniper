@@ -1,0 +1,28 @@
+name: Agent44 three-exception exact replay
+on:
+  push:
+    branches:
+      - ci/agent44
+    paths:
+      - 'problems/davenport-c6-rank4/sims/mass_p1_three_exceptions_agent44.py'
+      - '.github/workflows/agent44-three-exception.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/davenport-c6-rank4/sims/mass_p1_three_exceptions_agent44.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - name: Pinned checker replay
+        run: |
+          test "$(git hash-object 'problems/davenport-c6-rank4/sims/mass_p1_three_exceptions_agent44.py')" = 'fcce1c9a010b58223438dbbd269cda1858ad9766'
+          python -u 'problems/davenport-c6-rank4/sims/mass_p1_three_exceptions_agent44.py'
