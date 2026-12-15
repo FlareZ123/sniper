@@ -1,3 +1,6 @@
+## 2026-12-15 16:15 UTC — complete a=4 companion
+- All 299410 pairs in b=5..383,c<5(b+3) certified for every integral ambient degree. Exact witness SHA256 ed1ad10d8a14be4f1c88780c49939088b04d0b935d47b8e47d73838760e66a04; independent algorithmic replay PASS (1908507 ordinary residue gcds, 11850 negative lift rows, 94800 removed multiplicities). Generic fast generator/verifier and Lean Barrett/count theorem stored with rank-three-a4-complete-agent39.md. Author proof, independent review requested; dependencies A94 and prior cutoff/lift; no original count change.
+
 ## 2026-12-15 16:08 UTC — stronger linear cutoff
 - Extended the fixed-index theorem to b>=min(24a^2,240a) or c>=5(a+b-1), real d>c. Proof integrated into section 6; 19 Lean arithmetic declarations locally strictly checked and kernel replayed. Analytic review pending. Residual O(a^2) pairs with c<1205a; now target a=4, 299410 pairs, b=5..383, c<5(b+3).
 
