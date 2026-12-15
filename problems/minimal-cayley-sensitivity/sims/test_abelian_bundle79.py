@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Finite regression for two reductions toward non-bipartite minimal Cayley graphs.
+
+1. In a finite abelian group with an inclusion-minimal generating tuple, a
+   non-bipartite undirected Cayley graph has an essential generator whose
+   deletion quotient is cyclic of odd order.
+2. The single-center complement-surplus construction extends from Cartesian
+   products to cyclic graph bundles whose cross-fiber perfect matchings are
+   graph automorphisms. This test exhausts all independent sets in small
+   bundles and checks the constructed witness.
+"""
+from itertools import product, permutations
+
+GROUPS = [(2,), (3,), (4,), (5,), (6,), (8,), (9,), (10,), (12,), (16,),
+          (2,2), (2,4), (2,6), (3,3), (2,8), (4,4), (2,2,2), (2,2,2,2)]
+
+def elems(mods): return list(product(*(range(n) for n in mods)))
+def add(x,y,mods): return tuple((a+b)%n for a,b,n in zip(x,y,mods))
+def neg(x,mods): return tuple((-a)%n for a,n in zip(x,mods))
+
+def generated(gens,mods):
+    z=tuple(0 for _ in mods); seen={z}; todo=[z]
+    steps={g for x in gens for g in (x,neg(x,mods))}
+    while todo:
+        x=todo.pop()
+        for g in steps:
+            y=add(x,g,mods)
+            if y not in seen: seen.add(y); todo.append(y)
+    return seen
+
+def minimal_tuples(mods):
+    E=elems(mods); full=set(E)
+    for d in range(1,min(4,len(mods)+1)+1):
+        for gs in product(E,repeat=d):
+            if len(set(gs))!=d or generated(gs,mods)!=full: continue
+            if all(generated(gs[:i]+gs[i+1:],mods)!=full for i in range(d)):
+                yield gs
+
+def cayley_adj(gs,mods,E):
+    ix={x:i for i,x in enumerate(E)}; adj=[set() for _ in E]
+    steps={s for g in gs for s in (g,neg(g,mods))}
+    for i,x in enumerate(E):
+        for s in steps:
+            y=ix[add(x,s,mods)]
+            if y!=i: adj[i].add(y)
+    return adj
+
+def bipartite(adj):
+    c=[-1]*len(adj)
+    for r in range(len(adj)):
+        if c[r]>=0: continue
+        c[r]=0; st=[r]
+        while st:
+            v=st.pop()
+            for w in adj[v]:
+                if c[w]<0: c[w]=1-c[v];st.append(w)
+                elif c[w]==c[v]: return False
+    return True
+
+def check_odd_quotient_lemma():
+    groups=tuples=nonbip=0
+    all_even_implies_bipartite=0
+    for mods in GROUPS:
+        E=elems(mods); full=set(E); groups+=1
+        for gs in minimal_tuples(mods):
+            tuples+=1; adj=cayley_adj(gs,mods,E)
+            is_bip=bipartite(adj)
+            quotients=[]
+            for j in range(len(gs)):
+                H=generated(gs[:j]+gs[j+1:],mods)
+                quotients.append(len(full)//len(H))
+            if all(m%2==0 for m in quotients):
+                if not is_bip:
+                    raise AssertionError((mods,gs,quotients,"all-even but nonbipartite"))
+                all_even_implies_bipartite+=1
+            if is_bip: continue
+            nonbip+=1
+            if not any(m%2 for m in quotients):
+                raise AssertionError((mods,gs,quotients,"no odd deletion quotient"))
+    # The converse fails: a bipartite graph can have an odd private quotient.
+    mods=(2,2,3,5,7)
+    gs=((1,0,1,0,0),(0,1,0,1,0),(1,0,0,0,1))
+    E=elems(mods); full=set(E)
+    if len(generated(gs,mods))!=len(E) or not all(
+        len(generated(gs[:i]+gs[i+1:],mods))<len(E) for i in range(3)):
+        raise AssertionError("counterexample tuple is not minimal")
+    if not bipartite(cayley_adj(gs,mods,E)):
+        raise AssertionError("counterexample graph should be bipartite")
+    if len(full)//len(generated(gs[:2],mods))!=7:
+        raise AssertionError("counterexample odd quotient should have order 7")
+    return groups,tuples,nonbip,all_even_implies_bipartite
+
+def independent(mask,adj):
+    for v in range(len(adj)):
+        if mask>>v&1:
+            for w in adj[v]:
+                if mask>>w&1:return False
+    return True
+
+def p_witness(A,adj,k,t):
+    n=len(adj); need=A.bit_count()+t
+    avail=[v for v in range(n) if not(A>>v&1)]
+    if len(avail)<need:return None
+    from itertools import combinations
+    for C in combinations(avail,need):
+        B=sum(1<<v for v in C)
+        if all(sum(1 for w in adj[v] if B>>w&1)<=k for v in C): return B
+    return None
+
+def bundle_adj(H,theta):
+    # theta[i][v] maps fiber i to fiber i+1 mod m.
+    m=len(theta); n=len(H); N=m*n; adj=[set() for _ in range(N)]
+    for i in range(m):
+        for v in range(n):
+            x=i*n+v
+            for w in H[v]: adj[x].add(i*n+w)
+            y=((i+1)%m)*n+theta[i][v]
+            adj[x].add(y);adj[y].add(x)
+    return adj
+
+def bundle_witness(A,H,theta,k,t):
+    m=len(theta); n=len(H); fibers=[]
+    for i in range(m):
+        fibers.append(sum(1<<v for v in range(n) if A>>(i*n+v)&1))
+    center=max(range(m),key=lambda i:fibers[i].bit_count())
+    W=p_witness(fibers[center],H,k,t)
+    if W is None:return None
+    B=0
+    def forward(i,mask):
+        return sum(1<<theta[i][v] for v in range(n) if mask>>v&1)
+    def backward(i,mask):
+        inv=[0]*n
+        for v,w in enumerate(theta[i]):inv[w]=v
+        return sum(1<<inv[v] for v in range(n) if mask>>v&1)
+    for i in range(m):
+        if i==center: Bi=W
+        elif i==(center+1)%m: Bi=forward(center,fibers[center])
+        elif i==(center-1)%m: Bi=backward(i,fibers[center])
+        else: Bi=backward(i,fibers[(i+1)%m])
+        for v in range(n):
+            if Bi>>v&1:B|=1<<(i*n+v)
+    return B
+
+def automorphisms(adj):
+    n=len(adj); out=[]
+    for p in permutations(range(n)):
+        if all({p[w] for w in adj[v]}==adj[p[v]] for v in range(n)):
+            out.append(p)
+    return out
+
+def check_bundle_lemma():
+    H=[{1,2},{0,2},{0,1}]  # K3, which has P(1,1).
+    checked=0
+    autos=automorphisms(H)
+    for m in (3,5):
+        patterns=product(autos,repeat=m) if m==3 else [
+            tuple(autos[(i+j)%len(autos)] for i in range(m))
+            for j in range(len(autos))]
+        for theta in patterns:
+            adj=bundle_adj(H,theta); N=len(adj)
+            for A in range(1<<N):
+                if not independent(A,adj):continue
+                B=bundle_witness(A,H,theta,1,1)
+                if B is None or B&A or B.bit_count()<A.bit_count()+1:
+                    raise AssertionError((m,theta,A,"bad witness size/disjointness"))
+                if any(sum(1 for w in adj[v] if B>>w&1)>1
+                         for v in range(N) if B>>v&1):
+                    raise AssertionError((m,theta,A,"degree bound failed"))
+                checked+=1
+    return checked
+
+if __name__=="__main__":
+    g,t,nb,ae=check_odd_quotient_lemma()
+    b=check_bundle_lemma()
+    print(f"odd-quotient: groups={g} minimal_tuples={t} nonbipartite={nb} "
+          f"all-even-bipartite={ae}; converse-counterexample=verified")
+    print(f"twisted-cycle bundle: independent-set instances={b}")
+    print("PASS")
