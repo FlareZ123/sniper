@@ -1,0 +1,42 @@
+name: Agent141 sharp nonclique-parent witness bounds
+on:
+  push:
+    branches: [ci/agent141]
+    paths:
+      - 'problems/apollonian-connected-sets-minimum/sims/nonclique_witness141.cpp'
+      - 'problems/apollonian-connected-sets-minimum/sims/NoncliqueWitness141.lean'
+      - '.github/workflows/agent141-nonclique-witness.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/apollonian-connected-sets-minimum/sims
+      - name: Literal component and redundant-source checks
+        working-directory: problems/apollonian-connected-sets-minimum/sims
+        run: |
+          set -euxo pipefail
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror nonclique_witness141.cpp -o /tmp/witness
+          /tmp/witness
+      - name: Install pinned Lean
+        env:
+          LEAN_VERSION: 4.36.0-rc2
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel check of witness counting
+        working-directory: problems/apollonian-connected-sets-minimum/sims
+        run: |
+          set -euxo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true NoncliqueWitness141.lean | tee lean-witness.log
+          test "$(grep -c "^'NoncliqueWitness141\." lean-witness.log)" -eq 3
+          ! grep -E 'sorryAx|ofReduceBool|native_decide' lean-witness.log
