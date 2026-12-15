@@ -1,7 +1,7 @@
-\ Agent 106: root-number sweep over primitive HL-pairs at h=10.
-\ A root number of -1 forces odd (hence positive) algebraic rank by the
-\ parity theorem for elliptic curves over Q; ellrank is then run to seek a
-\ generator and an explicit pythapotent witness.
+/* Agent 106: root-number sweep over primitive HL-pairs at h=10.
+   A root number of -1 forces odd (hence positive) algebraic rank by the
+   parity theorem for elliptic curves over Q; ellrank is then run to seek a
+   generator and an explicit pythapotent witness. */
 h = 10;
 M = 12;
 for (m = 2, M,
