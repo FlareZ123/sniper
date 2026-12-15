@@ -1,5 +1,5 @@
 name: Agent139 guarded checkpoint
-run-name: Agent139 prepared f993f36c21cc8821ce509dc40bdfa52dd8f7dc68
+run-name: Agent139 prepared 10573db42b61fd6ea1aa9eb05a4709711b181bb7
 on:
   push:
     branches: [ci/agent139]
@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'bb79a965405cd45afbbf6d8d3edec9b3282bf2c9'
+          ref: 'eb00b57ccf59b1b9dce4e2c35e1c7a8372e75faa'
           fetch-depth: 1
           sparse-checkout: |
             /scripts/publish_research_checkpoint.py
@@ -22,14 +22,14 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: 'f993f36c21cc8821ce509dc40bdfa52dd8f7dc68'
+          PREPARED: '10573db42b61fd6ea1aa9eb05a4709711b181bb7'
           AGENT: 'agent139'
           EXPAND_INDEX_PATCHES: 'false'
-          RUN_ID: 'agent139-d3-20261215-independent-cedar-e29f'
-          CLAIMED_AT: '2026-12-15T06:23:51.319Z'
-          REPLAY_INDEXES: '["problems/README.md"]'
+          RUN_ID: 'agent139-d11-20261215T0806Z-directed-saffron-3b71'
+          CLAIMED_AT: '2026-12-15T08:07:19.901Z'
+          REPLAY_INDEXES: '[]'
           READ_DEPENDENCIES: '{}'
-          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '[]'
           PROMOTION_REPLAY: 'null'
         run: |
           test "$(git hash-object scripts/publish_research_checkpoint.py)" = 8f028144e9facda924ee027df733ab49bdecd40e
