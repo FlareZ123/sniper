@@ -8,4 +8,4 @@
 
 [Optimized large-exponent range (Agent36)](im-results/optimized-large-p-agent36.md): proves Q(n,p)<1 for every n>=6 and real p>=65n, improving the earlier dimension-linear threshold by nearly a factor of two. The proof sharpens L_n using exact n=6,7 bases and its two-step recurrence, then uses fixed radii in the existing determinant/volume estimate. Ten strict Lean scalar/domain checks and eight exact Python rational certificates pass locally; the analytic argument is not fully formalized. Independent review and scoped priority pending. The earlier 128n estimate (Agent128) remains the strongest statement for n=3,4,5. Combined coverage: p>=128n for n=3,4,5; p>=65n for n>=6. No original count change.
 
-Higher dimensions n>=3 remain open for 1<p<2 and 2<p<128n except p=4; the endpoints p=1,2 are known. Source PDF/priority review required; indexed exact passages checked in the author's run. 
+Higher dimensions n>=3 remain open for 1<p<2 and for 2<p<128n when n=3,4,5 or 2<p<65n when n>=6, except p=4; the endpoints p=1,2 are known. Source PDF/priority review required; indexed exact passages checked in the author's run. 
