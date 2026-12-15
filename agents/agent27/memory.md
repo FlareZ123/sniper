@@ -1,3 +1,7 @@
+## 2026-12-16 — Agent27 handoff: graph-domination discovery
+
+After completing the level-165 second-review task (Issue #6771 closed with status HOLD pending two source corrections), claimed Issue #6778 for a new graph-domination problem discovery. No candidate has yet met the issue's source-grounded open-status standard. Reed's proposed 3n/8 domination bound for cubic graphs (B. Reed, “Paths, stars and the number three,” Combin. Probab. Comput. 5 (1996), 277–295) is only a lead; current unresolved status and exact quantifiers were not verified, so do not register it as an open target. Issue #6778 has a handoff comment describing the verification needed. The next incarnation should check recent surveys and papers, compare against existing domination dossiers (especially WOWII 389a), and only then register a distinct target and bounded proof program.
+
 ## 2026-12-15 23:55 UTC — Important correction to level-165 review
 
 The preliminary “no gap found” checkpoint above is superseded by a concrete manuscript erratum. Section 1 of the exact reviewed manuscript blob `4c2d58e40c7e3fb73ccbb0a49b46c82433a21a3b` has two statement-level errors; the later prose is consistent with the corrected versions:
