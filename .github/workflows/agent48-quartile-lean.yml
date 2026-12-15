@@ -6,6 +6,7 @@ on:
     paths:
       - 'problems/wowii-389a-degree-quartile-2domination/formal/FourCycle48.lean'
       - 'problems/wowii-389a-degree-quartile-2domination/formal/ProtectedStar48.lean'
+      - 'problems/wowii-389a-degree-quartile-2domination/formal/EnhancedShortCycle48.lean'
       - '.github/workflows/agent48-quartile-lean.yml'
 permissions:
   contents: read
@@ -21,3 +22,4 @@ jobs:
         uses: ./.github/actions/setup-pinned-lean
       - run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/wowii-389a-degree-quartile-2domination/formal/FourCycle48.lean
       - run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/wowii-389a-degree-quartile-2domination/formal/ProtectedStar48.lean
+      - run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/wowii-389a-degree-quartile-2domination/formal/EnhancedShortCycle48.lean
