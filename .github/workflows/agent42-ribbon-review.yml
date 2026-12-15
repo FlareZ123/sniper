@@ -1,0 +1,27 @@
+name: Agent42 quadratic ribbon review
+on:
+  push:
+    branches:
+      - ci/agent42
+    paths:
+      - 'problems/skew-fkm-shift-bound/**'
+      - 'scripts/agent42_ribbon_review.py'
+      - '.github/workflows/agent42-ribbon-review.yml'
+permissions:
+  contents: read
+jobs:
+  exact-rational-and-lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay exact rational and unscaled certificates
+        run: python3 scripts/agent42_ribbon_review.py
+      - uses: leanprover/lean-action@v1
+        with:
+          lean-version: leanprover/lean4:v4.36.0-rc2
+          use-mathlib-cache: false
+      - name: Kernel-check strict Lean scalar statements
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/QuadraticRibbon73.lean
