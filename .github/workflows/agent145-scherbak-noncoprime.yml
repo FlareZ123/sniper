@@ -1,0 +1,61 @@
+name: Agent145 clustered noncoprime gap certificates
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/fixedgaps_clustered_agent145.py'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/fixedgaps_noncoprime_sieve_agent145.cpp'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/fixedgaps_noncoprime_verify_agent145.cpp'
+      - '.github/workflows/agent145-scherbak-noncoprime.yml'
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {l: 2, m: 4, a: 1000, q: 250, sha: '770f4541600be21d844416ddf26160698ff03999145f6de8e3fd164050f49905'}
+          - {l: 4, m: 2, a: 1000, q: 250, sha: 'f7c905ce81d8c824b27d1099230044b3e894001fc7e3613e38a1d5813d8ad23d'}
+          - {l: 2, m: 6, a: 1000, q: 250, sha: '1445912a35d8b8f737d709407fbef50aeac994dade0e97feef5bd3d28c2add41'}
+          - {l: 3, m: 6, a: 1000, q: 250, sha: '262ad2dd225b8b6e31fa1948bcbf8482f3d2a163c5102a7f9a971389b5abc3e4'}
+          - {l: 6, m: 2, a: 2000, q: 500, sha: 'dcba0ac05c60b802cfebf02f153c0ddf231491b3ab699a66dbdef43966e712f8'}
+          - {l: 6, m: 3, a: 2000, q: 500, sha: 'bbe1412260f046280a1eca710895a75742c9b9b17ff1b80ac8296366242ee2a6'}
+          - {l: 4, m: 4, a: 2000, q: 500, sha: '58292f659555ed83ae23a1fd4d010f1c03df515104a2acba3ddf9fb917867913'}
+          - {l: 5, m: 5, a: 2000, q: 500, sha: 'a506081c5b00b581b64fd3b6f576ac800dc5df9633803dafc2dd818d044f10cd'}
+          - {l: 2, m: 8, a: 2000, q: 500, sha: '0053e24ff02abed677f5c4898f1486df1f45fd817eeac332798d7ff4919eedb8'}
+          - {l: 4, m: 6, a: 2000, q: 500, sha: '1f09ca81b5f6e3351ed84c3147d529a6408237184d3a4886c40fc813d9ad8c92'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/scherbak-truncated-binomial-degeneracy/sims/fixedgaps_clustered_agent145.py
+            problems/scherbak-truncated-binomial-degeneracy/sims/fixedgaps_noncoprime_sieve_agent145.cpp
+            problems/scherbak-truncated-binomial-degeneracy/sims/fixedgaps_noncoprime_verify_agent145.cpp
+            problems/scherbak-truncated-binomial-degeneracy/sims/fixedgaps_ode_agent145.py
+            problems/scherbak-truncated-binomial-degeneracy/sims/fixedgaps_correlated_agent145.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy
+      - name: Clustered interval and all-residue exact certificates
+        working-directory: problems/scherbak-truncated-binomial-degeneracy/sims/
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object fixedgaps_clustered_agent145.py)" = 88ffd3cab464f3eebeb4be39f920b8ef0fc13672
+          test "$(git hash-object fixedgaps_noncoprime_sieve_agent145.cpp)" = a57b31e378d80e7978d196245bfa8c4d01c64861
+          test "$(git hash-object fixedgaps_noncoprime_verify_agent145.cpp)" = c684348419ffc41884f0b0e10172084470409f7d
+          test "$(git hash-object fixedgaps_ode_agent145.py)" = deb85140b47ea4e99bfe910a5f8427c3f58f1618
+          test "$(git hash-object fixedgaps_correlated_agent145.py)" = c0324149e57cc8b2909e6a962f3e0a1ad29f3f20
+          python fixedgaps_clustered_agent145.py ${{ matrix.l }} ${{ matrix.m }} ${{ matrix.a }} ${{ matrix.q }}
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror fixedgaps_noncoprime_sieve_agent145.cpp -o /tmp/sieve
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror fixedgaps_noncoprime_verify_agent145.cpp -o /tmp/verify
+          hi=$((${{ matrix.a }} - 1))
+          /tmp/sieve ${{ matrix.l }} ${{ matrix.m }} 1 "$hi" 10000 > /tmp/witness.csv
+          echo '${{ matrix.sha }}  /tmp/witness.csv' | sha256sum -c
+          /tmp/verify ${{ matrix.l }} ${{ matrix.m }} 1 "$hi" < /tmp/witness.csv
