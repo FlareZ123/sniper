@@ -1,0 +1,16 @@
+name: Agent140 terminal-ear quartic jets
+on:
+  push:
+    branches: [ci/agent140]
+    paths:
+      - 'problems/awan-sumset-popularity/sims/terminal_jet140.py'
+      - '.github/workflows/agent140-terminal-jets.yml'
+permissions:
+  contents: read
+jobs:
+  exact-terminal-jet-witnesses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u problems/awan-sumset-popularity/sims/terminal_jet140.py 15
