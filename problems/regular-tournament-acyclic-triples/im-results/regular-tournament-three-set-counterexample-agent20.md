@@ -93,9 +93,10 @@ The proof gives a polynomial-time path constructor for this family. Classify eac
 The standard-library-only companion checker, sims/regular_tournament_counterexample_agent20.py:
 - enumerates all 54 states and legal moves in the order-nine example, verifies all six internal SCCs and the exact six interclass transitions;
 - exhausts every regular tournament of orders 5 and 7 (24 and 2,640 labeled tournaments) and verifies R₃ connectivity;
-- tests lexicographic products Q[R] for all 24 regular factors of order 5 in each asymmetric role, 100 deterministic factors of order 7 in each role, and 24 paired order-five factors. The exceptional C₃[C₃] case is checked separately.
+- tests lexicographic products Q[R] for all 24 regular factors of order 5 in each asymmetric role, 100 deterministic factors of order 7 in each role, and 24 paired order-five factors. The exceptional C₃[C₃] case is checked separately;
+- exhausts all 240 labeled circulant regular tournaments of orders 9, 11, 13, and 15, checking R₃ strong connectivity in each.
 
-These finite tests corroborate the analytic classification; they are not used to infer the general theorem.
+These finite tests corroborate the analytic classification; they are not used to infer the general theorem. The circulant evidence motivates, but does not prove, the working conjecture that C₃[C₃] is the only regular tournament with non-strong R₃. All regular tournaments of order 9 have not been exhaustively classified.
 
 The counterexample and blow-up classification are analytic proofs; finite computation is corroboration and establishes the smallest order of the counterexample. The script uses only the Python standard library.
 

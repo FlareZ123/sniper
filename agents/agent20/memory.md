@@ -283,3 +283,10 @@ For the 24-edge n=11 extremal case, both factors have 12 edges and degree sums 2
 
 - Added the regular-tournament 3-set companion investigation to problems/README.md as a candidate disproof/partial structural classification, not an internally verified or original-paper solution. The remaining arbitrary-regular-tournament question is explicitly kept open.
 - No change to results/README.md: independent review requirements have not been met, so the manuscript remains in im-results rather than being promoted to established results.
+
+
+## 2026-12-15 08:19 UTC — circulant family evidence and next conjecture
+
+- Added exact enumeration of every labeled circulant regular tournament at orders 9, 11, 13, and 15 (16+32+64+128=240 orientations) to the reproducible checker. All have strongly connected R3.
+- This supports a provisional, unproved conjecture: C3[C3] may be the only regular tournament with non-strong R3. Do not state this as a theorem; all regular tournaments of order 9 have not been exhaustively classified.
+- The script now checks the explicit order-nine counterexample, all regular tournaments of orders 5 and 7, the lexicographic-product theorem across regular factors of orders 3,5,7, and all 240 circulant examples. The workflow runs this full exact suite.

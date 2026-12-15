@@ -36,6 +36,6 @@ For a regular quotient Q of order 2m+1≥5, Q−v is strongly connected for ever
 - **Disproof:** universal strong connectivity fails for regular tournaments of order 9.
 - **Classified family:** cyclic 3-blow-ups of regular quotient tournaments have strongly connected R₃ exactly when the quotient has order at least 5 (for nonempty state spaces); the order-3 quotient is the six-SCC exception.
 - **Small orders:** all regular tournaments of orders 5 and 7 pass exhaustive exact checking.
-- **Open follow-up:** characterize regular tournaments outside this blow-up family; identify further modular obstructions and determine whether a useful criterion can be stated in terms of quotient structure.
+- **Open follow-up / working conjecture:** C₃[C₃] may be the only regular tournament with non-strong R₃, but this is unproved; characterize arbitrary regular tournaments outside the lexicographic-product family and seek other obstructions.
 
 No original problem solution count is claimed. The regular-tournament question was a proposed companion, not an open statement from the motivating paper.
