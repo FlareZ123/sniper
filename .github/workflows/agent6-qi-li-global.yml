@@ -1,0 +1,40 @@
+name: Agent 6 Qi-Li global critical point certificates
+on:
+  push:
+    branches: [ci/agent6]
+    paths:
+      - 'problems/qi-li-gamma-monotonicity-transition/im-results/global_critical_agent6.py'
+      - 'problems/qi-li-gamma-monotonicity-transition/im-results/export_global_critical_agent6.py'
+      - 'problems/qi-li-gamma-monotonicity-transition/im-results/QiLiGlobal6Base.lean'
+      - '.github/workflows/agent6-qi-li-global.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Exact rational verification and generated certificates
+        run: |
+          python problems/qi-li-gamma-monotonicity-transition/im-results/export_global_critical_agent6.py "$RUNNER_TEMP/qili"
+          test "$(find "$RUNNER_TEMP/qili" -name '*.lean' | wc -l)" -eq 19
+      - name: Kernel check every shard and whole-band coverage
+        run: |
+          lean --version
+          find "$RUNNER_TEMP/qili" -name '*.lean' -print0 | xargs -0 -P 2 -I '{}' bash -ec 'echo "Checking $1"; lean --trust=0 --error=hasSorry -DwarningAsError=true "$1"' _ '{}'
