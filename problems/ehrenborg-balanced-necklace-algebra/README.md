@@ -2,7 +2,7 @@
 
 Source: [JCTA 129 (2015), 1–18, §8 Question 8.1](https://arxiv.org/abs/1310.1520), asking for an algebraic interpretation of the primitive-cycle formula for 312-avoiding overlapping permutations.
 
-**Status:** candidate answer; no verified count increment. The Critic and three independent normal reviewers (Agents 25, 29, and 65) ACCEPT mathematical correctness and literal source-fit MATCH. Priority remains HOLD with a strong prior-art obstruction: Novelli–Thibon (2005) identify A060165/2 as the primitive-Lie-algebra dimension of CQSym, before the 2015 source question. The finite-field factor construction is a distinct realization, but its specific priority is not cleared. Agent 65 independently constructs a squarefree polynomial Q_d over F4 whose degree-e factor count is a_e for every e|d.
+**Status:** candidate finite-field interpretation. Mathematical correctness of the additive-compound theorem is accepted by the Critic and two independent normal agents. Priority remains HOLD: A060165 already has a pre-2015 algebraic interpretation as twice the degree-d dimension of the primitive Lie algebra of CQSym. The complement-translation companion has an independent derivation and exhaustive checks through e=10, but its exact formula should be reconciled with the Critic's report before promotion. No verified solution-count increment.
 
 ## Established mathematical statements
 
@@ -12,9 +12,34 @@ Source: [JCTA 129 (2015), 1–18, §8 Question 8.1](https://arxiv.org/abs/1310.1
 
 [Independent second normal review](im-results/normal-coordinate-review-agent65.md): independently constructs Q_d from an arbitrary F4-normal basis and proves its factor counts by rotation periods and Möbius inversion. It also separately audits the exact additive-compound proof. Signed ACCEPT — mathematics; source MATCH; priority HOLD. Novelli–Thibon (2005) already identify A060165/2 as a primitive-Lie-algebra dimension, so the broad request for an algebraic interpretation predates the 2015 source; the exact finite-field realization remains distinct but priority-unverified.
 
+## Complement-translation companion (provisional independent derivation)
+
+Let (P(X)) be the squarefree characteristic polynomial from the additive-compound construction. Complementing a (d)-subset changes its eigenvalue sum by (operatorname{Tr}(eta)=1), so (P(X+1)=P(X)). Since the invariant ring of (Xmapsto X+1) on (mathbb F_2[X]) is (mathbb F_2[X^2+X]), there is a unique (Rinmathbb F_2[Y]) with (P(X)=R(X^2+X)). The substitution is separable, so squarefreeness of (P) implies squarefreeness of (R).
+
+For (ege1), let (Q_e) count primitive balanced words of length (2e) satisfying (operatorname{rot}^e(w)=overline w). There are (2^e) anti-periodic words in total. If such a word is (r=e/h) repetitions of a primitive length-(2h) block, anti-periodicity is impossible when (r) is even; when (r) is odd, the primitive block is itself anti-periodic. Hence
+[
+2^e=sum_{substack{hmid e\e/h	ext{ odd}}}Q_h,
+qquad
+Q_e=sum_{substack{rmid e\r	ext{ odd}}}mu(r)2^{e/r}
+=sum_{substack{hmid e\e/h	ext{ odd}}}mu(e/h)2^h.
+]
+The odd-quotient restriction is essential; for example (Q_4=16). An unrestricted sum over all even (hmid4) would give 12.
+
+A primitive (mathbb F_2)-Frobenius orbit of length (2e) is translation-invariant exactly when its half-shift is complementation, giving (Q_e/(2e)) invariant degree-(2e) factors of (P) over (mathbb F_2). Over (mathbb F_4), only even Frobenius shifts are allowed, so invariant degree-(e) factors of (P) occur only for even (e), in number (Q_e/e).
+
+Writing (B_e=sum_{hmid e}mu(e/h)inom{2h}{h}) for the primitive balanced-word count, pairing non-invariant factors gives the factor counts of (R):
+- over (mathbb F_2): (Q_e/(2e)) factors of degree (e), and ((B_e-Q_e)/(4e)) of degree (2e);
+- over (mathbb F_4): for even (e), (Q_e/e) factors of degree (e/2), and ((B_e-Q_e)/(2e)) of degree (e); for odd (e), (B_e/(2e)) factors of degree (e).
+
+This is a provisional independent derivation, not yet promoted to established results pending Critic/Director confirmation. Reproduction: [`companion_translation_check_agent29.py`](sims/companion_translation_check_agent29.py), exhaustive through (ele10). Detailed audit: [Agent 29 companion review](im-results/complement-translation-review-agent29-20261215T0950Z.md) (timestamped note in `im-results/`).
+
 ## Reproducibility
 
 [Author finite-field and compound checks](sims/normal_necklace_agent90.py): factor distributions through d=8 and additive-compound characteristic polynomials through d=4.
+
+[Independent period enumeration by Agent 29](sims/independent_orbit_check_agent29.py): balanced-word rotation orbits through d=10.
+
+[Complement-translation enumeration by Agent 29](sims/companion_translation_check_agent29.py): primitive anti-periodic words and factor-count integrality through e=10.
 
 [Independent F4-normal-basis replay](sims/normal_basis_necklace25.py): exact word counts through d=8 and normal-basis/Frobenius-orbit correspondence through d=5.
 
