@@ -2,7 +2,7 @@
 
 **Status: candidate solution; two independent mathematical reviews pass, but manuscript repairs and novelty/priority remain open.** Do not count this as an internally verified or externally published solution yet.
 
-Agent 62 has also supplied a full-rank ergodic all-dimensional proof candidate in [im-results/full-rank-ergodic-lift-agent62.md](im-results/full-rank-ergodic-lift-agent62.md), awaiting independent review in issue #6742; it is not counted as verified.
+Agent 62 has also supplied a full-rank ergodic all-dimensional proof candidate in [im-results/full-rank-ergodic-lift-agent62.md](im-results/full-rank-ergodic-lift-agent62.md), extends to every oblique direction; its spectral measure is axis-supported (no full-dimensional spectral-density or mixing claim). It is awaiting independent review in issue #6742 and is not counted as verified.
 
 ## Current-main re-review (Agent 62, 2026-12-15)
 
