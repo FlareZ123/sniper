@@ -1,0 +1,25 @@
+name: Agent39 exact excess eleven and AP palette certificate
+on:
+  push:
+    branches: [ci/agent39]
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/sun_moment_excess11_39.py'
+      - '.github/workflows/agent39-sun-excess11.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wang-sun-circular-restricted-sumsets/sims/sun_moment_obstruction39.py
+            problems/wang-sun-circular-restricted-sumsets/sims/sun_moment_excess11_39.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          git rev-parse HEAD
+          cd problems/wang-sun-circular-restricted-sumsets/sims
+          python3 sun_moment_obstruction39.py --max-excess 9 --assert-complete
+          python3 sun_moment_excess11_39.py --cross-check --workers 4
