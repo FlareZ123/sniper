@@ -81,7 +81,7 @@ def shelling_check(facets, order):
         old.append(t)
 
 def boundary_data(facets):
-    fs = [faces(facets,k) for k in range(1,5)]
+    fs = [faces(facets,k) for k in range(1,4)] + [list(facets)]
     assert list(map(len,fs)) == [7,21,25,10]
     ds = [None]
     for k in range(1,4):
