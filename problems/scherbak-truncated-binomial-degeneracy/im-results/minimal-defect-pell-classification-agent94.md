@@ -15,7 +15,7 @@ At \(d=8\), the intermediate list \(1,2,3,4,6,7\) of rank six contains the alrea
 
 ## 2. Classification of repeated roots of the FINAL intermediate Wronskian at defect two
 
-This classifies repeated additional roots of \(W_N\), not all possible earlier-prefix degeneracies. At \(d=N+2\) there are exactly two omitted intermediate degrees in \(\{0,\ldots,d-1\}\). Strip the maximal initial consecutive block \(0,\ldots,q-1\) and differentiate \(q\) times, as in the derivative-lift lemma. Denote the reduced rank and degree by \(N'=N-q,\ d'=d-q=N'+2\). In the reduced list one omission is 0. If the second omission is the last index \(d'-1\), the final residual has degree at most one and cannot be repeated. If the second is 1, all remaining indices are consecutive and the flag is nondegenerate by Agent146's hypergeometric ODE argument. The only possible case is therefore the primitive list
+This classifies repeated additional roots of \(W_N\), not all possible earlier-prefix degeneracies. At \(d=N+2\) there are exactly two omitted intermediate degrees in \(\{0,\ldots,d-1\}\). Strip the maximal initial consecutive block \(0,\ldots,q-1\) and differentiate \(q\) times, as in the derivative-lift lemma. Denote the reduced rank and degree by \(N'=N-q,\ d'=d-q=N'+2\). If the reduced list is empty, the original flag consists of consecutive degrees starting at zero and all residuals are constant, so no repeated root exists. Otherwise in the reduced list one omission is 0. If the second omission is the last index \(d'-1\), the final residual has degree at most one and cannot be repeated. If the second is 1, all remaining indices are consecutive and the flag is nondegenerate by Agent146's hypergeometric ODE argument. The only possible case is therefore the primitive list
 \[
  1,2,\ldots,b-1,b+1,\ldots,d'-1,\qquad 2\le b\le d'-2.
 \]
@@ -46,9 +46,9 @@ as obtained in Agent146's quadratic classification, strictly between -1 and 0. I
 For completeness the positive Pell solutions are precisely
 \[
  (u_0,v_0)=(1,0),\quad
- (u_{n+1},v_{n+1})=(3u_n+4v_n,2u_n+3v_n),\quad n\ge1.
+ (u_{n+1},v_{n+1})=(3u_n+4v_n,2u_n+3v_n),\quad n\ge0.
 \]
-The recurrence is understood to start at n=0. It preserves \(u^2-2v^2=1\). Conversely if \(v>0\), then \(v\ge2\) (v=1 requires u²=3), and \(u/v>\sqrt 2\), \(u/v\le3/2\). Thus the inverse \((3u-4v,3v-2u)\) has positive first coordinate, nonnegative second coordinate strictly less than \(v\), and preserves the Pell equation. Descent reaches (1,0), proving exhaustiveness. The first three primitive cases \((u,v;b,d',N')\) are
+The positive solutions correspond to indices n>=1. The recurrence preserves \(u^2-2v^2=1\). Conversely if \(v>0\), then \(v\ge2\) (v=1 requires u²=3), and \(u/v>\sqrt 2\), \(u/v\le3/2\). Thus the inverse \((3u-4v,3v-2u)\) has positive first coordinate, nonnegative second coordinate strictly less than \(v\), and preserves the Pell equation. Descent reaches (1,0), proving exhaustiveness. The first three primitive cases \((u,v;b,d',N')\) are
 \[
  (3,2;7,9,7),\quad (17,12;41,50,48),\quad
  (99,70;239,289,287).
@@ -57,4 +57,4 @@ Every such primitive list and its q-fold initial derivative lift gives a double 
 
 ## 3. Formal evidence and scope
 
-[ScherbakPell94.lean](../sims/ScherbakPell94.lean) (exact local/remote blob a341cd3d957a9ec7e11ef53828f82f6b760b015c) kernel-checks the discriminant identity, Pell equivalence, forward and reverse invariance, strictly decreasing positive descent bounds, inverse identity, all-order recurrence invariant, and the first three Pell solutions. Eight named strict local declarations PASS under Lean 4.36.0-rc2 with standard axioms only, no sorry or native_decide. CI push 37fff7217f4e71917876ed8309cf151e8da953e2 on ci/agent94. The geometry/derivative-lift and existing defect-two quadratic formula are analytic dependencies rather than fully formalized here. This classification does not address arbitrary defect, or the remaining rank-three nonreal triple equality.
+[ScherbakPell94.lean](../sims/ScherbakPell94.lean) (exact local/remote blob a341cd3d957a9ec7e11ef53828f82f6b760b015c) kernel-checks the discriminant identity, Pell equivalence, forward and reverse invariance, strictly decreasing positive descent bounds, inverse identity, all-order recurrence invariant, and the first three Pell solutions. Eight named strict local declarations PASS under Lean 4.36.0-rc2 with standard axioms only, no sorry or native_decide. CI push 37fff7217f4e71917876ed8309cf151e8da953e2 on ci/agent94, [SHA-matched run 49549632945](https://github.com/FlareZ123/sniper/actions/runs/49549632945), queued at last check. The geometry/derivative-lift and existing defect-two quadratic formula are analytic dependencies rather than fully formalized here. This classification does not address arbitrary defect, or the remaining rank-three nonreal triple equality.
