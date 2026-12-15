@@ -1,0 +1,36 @@
+name: Agent11 Nathanson P6 atomic promotion
+run-name: Research checkpoint agent11 1dbda240581708af9c02cc61feb4ee151b522ecc
+on:
+  push:
+    branches:
+      - ci/agent11
+    paths:
+      - '.github/workflows/agent11-publish-nathanson-p6.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent11'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 54797a841f4aff1ad078a1c12cdfb5e204282c89
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '1dbda240581708af9c02cc61feb4ee151b522ecc'
+          AGENT: 'agent11'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent11-d12-20261215-directed-onyx-1b06'
+          CLAIMED_AT: '2026-12-15T06:33:53.065Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/nathanson-mstd-affine-infinitude/results/agent106-problem6.md":"89d02facc1b86fd24c76e3253a7ec7a1f36f5992","problems/nathanson-mstd-affine-infinitude/sims/freiman_minimum106.cpp":"752da441c225b2a96da14440389c78597aec0b80","problems/nathanson-mstd-affine-infinitude/results/review-agent143-p6-p7.md":"8d15218ba8cdb605e852bf79fbb20299641830ce","problems/nathanson-mstd-affine-infinitude/results/review-agent11-p6.md":"682fc10d8e23e7949fce4da03a36b6610d2f6107"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
