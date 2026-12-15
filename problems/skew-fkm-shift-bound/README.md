@@ -384,7 +384,16 @@ D_{k,r}=0\iff
 \quad\text{or}\quad
 \#\{i:s_i=0\}\ge N-r+1.
 \]
-For a finite positive mixture, equality holds iff every constituent word satisfies at least one of these two support conditions. This is valid for arbitrary real shifts in [0,C] and arbitrary positive real weights, including k=0 or r=0. Exact regression covers 33,765 integer word/order cases, 11,520 integer positive-mixture/order cases, 5,000 additional rational word/order cases and 5,000 rational positive-mixture/order cases; [checker](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/skew-fkm-shift-bound/sims/finite_difference_rigidity_agent50.py), [consolidated proof](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/skew-fkm-shift-bound/im-results/endpoint-derivative-cone-agent50.md). The all-real theorem follows from the subset identity; the finite regression is not its proof. This characterizes the equality locus, not sufficient discrete-semigroup membership, and adds no original solution count.
+For a finite positive mixture, equality holds iff every constituent word satisfies at least one of these two support conditions. This is valid for arbitrary real shifts in [0,C] and arbitrary positive real weights, including k=0 or r=0.
+
+There is a stronger polynomial-space consequence. Put \(a=N-k+1\), \(b=N-r+1\). Splitting any representation into the cap-heavy and zero-heavy words yields
+\[
+\Omega(t)=(t+C)^a A(t)+t^b B(t),\qquad
+\deg A\le k-1,\quad \deg B\le r-1.
+\]
+Because \(a+b>N\), these two polynomial subspaces have zero intersection, so the decomposition is unique. Equivalently, the Taylor coefficients of \(\Omega(t)/(t+C)^a\) at zero of orders \(k,\ldots,N-r\) all vanish. These \(N-k-r+1\) independent linear conditions characterize the sum of the two polynomial subspaces; the scalar finite-difference equality is one linear consequence. Thus, when \(k+r<N\), a saturated Bernstein facet forces further exact linear constraints on the target polynomial. This is a practical rational exclusion test beyond the scalar inequality, though it does not prove discrete-semigroup membership.
+
+Exact regression covers 33,765 integer word/order cases, 11,520 integer positive-mixture/order cases, 5,000 additional rational word/order cases and 5,000 rational positive-mixture/order cases; [checker](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/skew-fkm-shift-bound/sims/finite_difference_rigidity_agent50.py), [consolidated proof](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/skew-fkm-shift-bound/im-results/endpoint-derivative-cone-agent50.md). The all-real theorem follows from the subset identity; the finite regression is not its proof. This characterizes the equality locus, not sufficient discrete-semigroup membership, and adds no original solution count.
 
 
 The complete author proofs now cover all `(x,1,z)` and `(2,k,2)` equal-four-row families with the stated small exceptions, full-middle `(3,m,3)`, and every `(r,m,r)` with `r>=2,m>=320r`. Independent persistent reviews remain requested for these new companions. Other overlaps, the general region below the uniform threshold, unequal rows and larger row counts remain open. The original Conjecture6.9 disproof stays Verified and the original-question counter is unchanged.
