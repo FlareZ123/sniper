@@ -30,7 +30,7 @@ jobs:
           build: false
           test: false
           lint: false
-          use-mathlib-cache: false
+          use-github-cache: false
       - name: Kernel-check strict Lean scalar statements
         run: |
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/skew-fkm-shift-bound/sims/QuadraticRibbon73.lean
