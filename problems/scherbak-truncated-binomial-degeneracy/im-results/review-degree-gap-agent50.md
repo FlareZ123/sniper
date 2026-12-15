@@ -44,10 +44,48 @@ Take dyadic boxes f in [2^i,2^(i+1)), u in [2^j,2^(j+1)), h in [2^k,2^(k+1)), v 
     i+2j=M+4, k+2l=M.
 Then 2<P/Q<128. Also T<2^(i+j+k+l+4)<=2^(2M+8). For M between floor(log_2 X/4) and floor((log_2 X-10)/2), this is <=X/4. There are Omega(log X) such integer M, and for each Omega(M^2) pairs of choices j,l (the other exponents determined), hence Omega((log X)^3) distinct boxes. The notation floor(log_2 X/4) here means floor((log_2 X)/4). In each box the density fact supplies at least c0 2^(i+j+k+l) allowed tuples, while 1/T>2^(-i-j-k-l-4). Each box therefore contributes at least c0 X/32 distinct flags by the CRT count. The boxes are disjoint, and the factor-ratio bijection is injective even across boxes because squarefree decomposition is unique. Summing proves the theorem.
 
-## 4. Explicit logarithmic upper bound
+## 4. New power-saving upper: O_epsilon(d^(3/5+epsilon))
 
-Also C(d)<= (d+2)(1+log(d+2))^8. Indeed the Director's h-divisor formula is bounded by sum_{r<=d} tau(r^2)tau((r+2)^2). Cauchy-Schwarz bounds this by sum_{n<=d+2} tau(n^2)^2. At every prime power p^e, (2e+1)^2<=binom(e+8,8), by induction from e=0: the ratio inequality reduces to 24e^2+16e>=0. Multiplicativity gives tau(n^2)^2<=d_9(n), the number of ordered nine-factor factorizations. Summing the latter over n<=Y and fixing the first eight factors bounds it by Y(sum_{m<=Y}1/m)^8<=Y(1+log Y)^8. This explicit logarithmic refinement does not resolve the power gap.
+**Theorem (author-proof stage, 2026-12-15 15:02 UTC).** For every epsilon>0, the all-prefix defect-two count satisfies C(d)=O_epsilon(d^(3/5+epsilon)). Together with Section 3, this places the polynomial growth exponent between 1/2 and 3/5, and supersedes the earlier essentially linear upper estimate. The proof is elementary apart from the standard divisor bound tau(n)=O_epsilon(n^epsilon).
+
+### 4.1 An injective norm-equation reduction
+
+Start with the exact factor-ratio bijection of Section 2. Here use e=2/g in {1,2}, so b=a+e and s in Section 2 equals e^2. Set A=a^2/P, B=(a+e)^2/Q. Since P>Q and a+e>a, we have B>A. Let u=P-Q>0, v=B-A>0, N=uv, x=P v=e^2 D, y=u A. Then
+    x-y=2ea+e^2+N=e t+N,     xy=N a^2,      t=2a+e.
+Indeed P v-u B=(a+e)^2-a^2 and u B=u A+uv. Put z=x+y. Hence
+    z^2=(e^2+N)(t^2+N),     0<N<x<=4d,      0<z<2x<=8d.
+Factor m=e^2+N=k^2 S uniquely with S squarefree. Since k^2 divides z^2, k divides z; then S divides (z/k)^2, hence S divides z/k. Write z=k S w. The equation becomes
+    t^2-S w^2=-N,       t^2-e^2=S(w^2-k^2),
+    w>k>=1,             k S w<8d.
+The last strict inequality is the key budget. Also gcd(S,N)=gcd(S,e^2). The map to (e,k,S,w,u) is injective: recover N=k^2 S-e^2, v=N/u, positive t from t^2=S w^2-N, a=(t-e)/2, z=k S w, x=(z+et+N)/2, y=(z-et-N)/2, P=x/v, A=y/u, Q=P-u, B=A+v. The original r, D, ell and holes follow. Thus for fixed e,k,S,w there are at most tau(N) choices, and for fixed e,k,S the remaining choices are norm solutions times tau(N).
+
+### 4.2 Uniform elementary norm-solution count
+
+For fixed e,k,S with N=k^2 S-e^2>0, there are O(tau(N) log(d+2)) positive solutions (t,w) of t^2-Sw^2=-N with t<=2d+2 and w sqrt(S)<=O(d). For S=1 factor (w-t)(w+t)=N. For squarefree S>1, let c=gcd(t,w), so c^2|N; divide by c to obtain primitive T,W and n=N/c^2. Then gcd(W,n)=1 (any common prime would divide T). The residue R=T W^(-1) mod n satisfies R^2=S mod n, with the unique trivial residue for n=1.
+
+Every odd prime dividing n is coprime to S, since gcd(S,N)|e^2 and e=1 or 2. At most two roots occur mod any odd prime power: for two roots their sum and difference multiply to zero, and their gcd has no such prime factor. At 2, odd S permits at most four roots (for odd roots, the smaller 2-adic valuation of their sum/difference is one), and even squarefree S permits at most one mod 2 and none mod 4 or higher. By CRT there are at most 4*2^omega(n) possible residues. Summing over c^2|N gives at most 4*tau(N) classes, because at each prime exponent j the sum of 2^omega(p^(j-2i)) over 0<=i<=floor(j/2) is j+1.
+
+Within one class (c,R), set alpha=T+W sqrt(S)>1. For two such primitive pairs the quotient of their alphas is
+    [S W1 W2-T1 T2+(T1 W2-T2 W1)sqrt(S)]/n.
+Both numerator coefficients are divisible by n, since T_i congruent R W_i mod n and R^2 congruent S. The quotient has norm 1. If ordered so the quotient eta>1, then eta+1/eta is twice its integer rational coefficient, and is >2; hence eta+1/eta>=4 and eta>=2+sqrt(3). So alphas within the class have uniform multiplicative spacing, while 1<alpha<=O(d). There are O(log(d+2)) per class, proving the bound without any ideal-factorization or unit-group theorem.
+
+### 4.3 Three independent counts in a dyadic box
+
+For a fixed e=1 or 2, put k in [K,2K), S in [F,2F), w in [W,2W), with K,F,W positive powers of two. There are O(log^3(d+2)) boxes, and only boxes with K F W<8d matter. Uniformly absorb all fixed products of divisor bounds and logarithms into d^epsilon (using arbitrarily small exponents in each individual factor). Three independent upper bounds for the number of flags in a box are:
+
+(i) O_epsilon(d^epsilon K F), from Section 4.2, at most tau(N) choices for u, and at most O(K F) pairs (k,S).
+
+(ii) O_epsilon(d^epsilon sqrt(F) W), because t^2=S(w^2-k^2)+e^2, so t<=O(sqrt(F) W); for fixed t and e, a is fixed and there are at most tau(a^2)tau((a+e)^2) choices of P,Q.
+
+(iii) In the subregion w>=2k, O_epsilon(d^epsilon (K W+K sqrt(F))). For fixed k,w, put L=w^2-k^2>=3W^2/4. The necessary congruence t^2=e^2 mod L has at most 8*2^omega(L) residues: two at each odd prime power, at most four at 2 for e=1, and at most eight for e=2 (for exponent >=3 divide the even root by 2 and reduce the modulus by a factor four; the smaller exponents are immediate). Each residue gives at most 1+O(sqrt(F)W/L) positive t in range. For each t, S=(t^2-e^2)/L is unique, and the number of u is at most tau(N). Summing over O(KW) pairs yields the bound. Here L<=O(d^2), all divisor factors are uniform.
+
+For w<2k in a nonempty box, W<4K; hence bound (ii) is O_epsilon(d^(1/2+epsilon)) by F W^2<4K F W. For w>=2k, if W<sqrt(F), bound (iii) is O_epsilon(d^epsilon K sqrt(F))=O_epsilon(d^(1/2+epsilon)), since w>k implies K<2W. Otherwise W>=sqrt(F), so bound (iii) is O_epsilon(d^epsilon K W). In that subregion take the minimum of the three bounds and use
+    (K F)^2 * (sqrt(F) W)^2 * (K W)=(K F W)^3<(8d)^3.
+The minimum is at most (8d)^(3/5). This proves the claimed upper after summing the logarithmically many boxes and allocating a smaller epsilon to the per-box estimates. Both parities are covered, no asymptotic distribution hypothesis is used, and the bijection excludes double-counting.
+
+For a simpler explicit but weaker upper, C(d)<=(d+2)(1+log(d+2))^8: bound the original h-divisor sum by sum_{r<=d} tau(r^2)tau((r+2)^2), apply Cauchy-Schwarz, and use tau(n^2)^2<=d_9(n) via (2j+1)^2<=binom(j+8,8) at prime powers (successive-ratio inequality reduces to 24j^2+16j>=0). Summing the ordered nine-factor divisor function over n<=Y gives <=Y(1+log Y)^8. This weaker bound is retained only as a transparent finite estimate.
 
 ## 5. Reproduction and scope
 
 [Independent Python replay](../sims/check_all_prefix_agent50.py) computes actual x-Wronskian coefficient ratios via monomial block Vandermondes, not the normalized t-discriminant derivation; it matches the run criterion for 15,180 flags through d=45. The exact reduced-factor-ratio enumeration matches the original divisor enumeration on 9,162 rows through r=256 and gives C(8),C(10),C(20),C(40),C(60),C(100),C(200)=1,3,6,18,31,55,107. It also checks 9,999 cubic-gap defects. [Lean arithmetic](../sims/ScherbakCount50.lean) checks the even parameter identities and the sufficient ratio>=2 range; strict local Lean 4.36.0-rc2 passes, with only propext, Classical.choice, Quot.sound. Neither Lean nor the finite replay substitutes for the analytic sieve/counting proof above. The new ratio parametrization and asymptotic bounds are author-level, with independent review and external novelty pending. No new complete original-question result is claimed. Registration remains with the live #6433 claimant.
+The subsequent norm-reduction checker [check_pell_count_agent50.py](../sims/check_pell_count_agent50.py) passes 25,974 injective ratio-to-norm rows through r=512, 1,316 modular root counts and 660 successive primitive norm-unit quotients. [PellCount50.lean](../sims/PellCount50.lean) passes five generic arithmetic identities under strict local Lean, including the dyadic product. The analytic norm spacing and three-count argument remain mathematical proofs rather than formalized theorems.
