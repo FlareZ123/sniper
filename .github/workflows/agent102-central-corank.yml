@@ -1,0 +1,19 @@
+name: Agent102 central corank exact census
+on:
+  push:
+    branches: [ci/agent102]
+    paths:
+      - 'problems/random-sumset-fringe-tail/sims/central_corank_agent102.py'
+      - '.github/workflows/agent102-central-corank.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        center: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/random-sumset-fringe-tail/sims/central_corank_agent102.py --center ${{ matrix.center }} --rank 3
