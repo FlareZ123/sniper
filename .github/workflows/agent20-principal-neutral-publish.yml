@@ -1,0 +1,56 @@
+name: Agent20 principal neutral proof and guarded checkpoint
+on:
+  push:
+    branches: [ci/agent20]
+    paths:
+      - '.github/workflows/agent20-principal-neutral-publish.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/c6-saturation/sims/PrincipalNeutral20.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /.github/actions/setup-pinned-lean/action.yml
+            /problems/c6-saturation/sims/PrincipalNeutral20.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check exact scalar proof
+        run: |
+          set -euo pipefail
+          cd problems/c6-saturation/sims
+          test "$(git hash-object PrincipalNeutral20.lean)" = 8b70306d06072b2bbdd220a439f58778fa6b0bf0
+          lean --trust=0 -DwarningAsError=true -o PrincipalNeutral20.olean PrincipalNeutral20.lean
+          LEAN_PATH="$PWD" leanchecker --verbose PrincipalNeutral20
+  publish:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4a1397ca60bb2a63cf865323de2460626273e32b
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '6ae0d93b531661fdb6487b0c6cecef6b4afe3f1e'
+          AGENT: agent20
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent20-d3-20261215022323599-structural-cedar-5be2'
+          CLAIMED_AT: '2026-12-15T02:23:23.599Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
