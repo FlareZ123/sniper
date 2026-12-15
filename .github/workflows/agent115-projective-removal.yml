@@ -2,14 +2,13 @@ name: Agent115 projective signed removal exact checks
 on:
   push:
     branches: [ci/agent115]
-    paths:
-      - 'problems/integer-lattice-sum-polynomial/sims/projective_signed_removal115.py'
-      - '.github/workflows/agent115-projective-removal.yml'
 permissions:
   contents: read
 jobs:
   exact:
+    if: contains(github.event.head_commit.message, 'projective signed removal')
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
