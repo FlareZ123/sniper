@@ -155,6 +155,23 @@ def endpoint_transform_of_determinant(d, m, C):
     return out
 
 
+def endpoint_trace_formula(d, m):
+    """Closed exact trace formula for Omega'/Omega at t=-m-1."""
+    from math import comb
+    a = m + 1
+    b = (-1)**(d+1) * comb(m, d+1)
+    c = (-1)**(d+2) * comb(m-1, d+1)
+    g = -m
+    e = -comb(m-2, 2*d+1)
+    A1 = Q(factorial(m+2)*factorial(d-2), factorial(m+d+1))
+    A2 = Q(factorial(m+3)*factorial(d-2), factorial(m+d+2))
+    A3 = Q(factorial(m+4)*factorial(2*d-2), factorial(m+2*d+3))
+    H = lambda n: sum((Q(1, j) for j in range(1, n+1)), Q(0))
+    h0 = 1 - H(m+1)
+    return (4*h0 - Q((b+g)*A1, a**2) + Q(c*A2, a**2)
+            + Q(g*(a-b-c)*A2, a**3)
+            + A3*(-Q(e, a**2) + Q(c*(b+g), a**3) - Q(g*g*b, a**4)))
+
 def check_endpoint_coefficient_ratio():
     d, m, N = 9, 145, 580
     bad_by_cap = {}
@@ -185,6 +202,9 @@ def check_endpoint_coefficient_ratio():
         -6777896307332184895791312514792024400918398925895263515453793596112921788268257976946222973528652635000253771416228861400280683854819788599,
         12308100976466505463488553947966916006995316753234604811865792380303278208676272442112303733881233525542321195971416416542441712000000)
     assert all(x >= 0 for x in boundary_margins[147])
+    endpoint_a0 = list(reversed(coeffs_by_cap[146]))[0]
+    endpoint_a1 = list(reversed(coeffs_by_cap[146]))[1] - N*endpoint_a0
+    assert endpoint_trace_formula(d, m) == -endpoint_a1/endpoint_a0
     margin = 580*coeffs_by_cap[146][580] - Q(146, 147)*coeffs_by_cap[146][579]
     assert margin == Q(
         1272459693185227138016170358206331188465121239570855779922791898127592503,
