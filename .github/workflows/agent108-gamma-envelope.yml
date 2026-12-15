@@ -1,0 +1,60 @@
+name: Agent108 polynomial Gamma exact curvature and frozen original
+on:
+  push:
+    branches:
+      - ci/agent108
+    paths:
+      - '.github/workflows/agent108-gamma-envelope.yml'
+      - 'problems/bulboaca-zayed-polynomial-gamma-threshold/sims/GammaEnvelope108.lean'
+      - 'problems/bulboaca-zayed-polynomial-gamma-threshold/sims/PolynomialGamma88.lean'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/bulboaca-zayed-polynomial-gamma-threshold/sims/GammaEnvelope108.lean
+            problems/bulboaca-zayed-polynomial-gamma-threshold/sims/PolynomialGamma88.lean
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and named axiom replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/bulboaca-zayed-polynomial-gamma-threshold/sims
+          test "$(git hash-object GammaEnvelope108.lean)" = '12e697cb5235f9520f0c168362ea81ba21c1b0e8'
+          test "$(git hash-object PolynomialGamma88.lean)" = '5d7a9ef12d53b6696203e661403e0f1ec0b4f908'
+          lean --version
+          for module in GammaEnvelope108 PolynomialGamma88; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$module.olean" "$module.lean" | tee "$module.axioms.txt"
+            LEAN_PATH="$PWD" leanchecker "$module"
+          done
+          python - <<'PY'
+          import re
+          expected = {
+              'GammaEnvelope108': {'interior_term','interior_moments','moment_bridge','penalty_bound','bare_bound','parabola_right','penalized_left','penalized_peak','peak_value','curvature_small','curvature_large','regime','attain_base','attain_linear','degree_two_boundary'},
+              'PolynomialGamma88': {'base_aux','uniform_bound','poly_positive','endpoint_lower_strict','endpoint_upper_strict','degree_one_bound','sharpness','bad_positive','bad_exact_logderiv','bad_coeff_form','variance_bound','slope_gap'},
+          }
+          for module, names in expected.items():
+              s = open(module + '.axioms.txt').read()
+              rows = re.findall(r"'" + module + r"\.([^']+)' (does not depend on any axioms|depends on axioms: \[[^\]]*\])", s)
+              assert len(rows) == len(names) and {n for n, _ in rows} == names, rows
+              for n, ax in rows:
+                  if ax.startswith('depends'):
+                      assert set(v.strip() for v in ax.split('[',1)[1][:-1].split(',')) <= {'propext','Quot.sound','Classical.choice'}, (n,ax)
+              print('PASS:', module, len(rows), 'named declarations, standard axioms only')
+          PY
