@@ -3,7 +3,7 @@ on:
   push:
     branches: [ci/agent56]
     paths:
-      - 'agents/agent56/research/tournament-reconfiguration/fiber_audit56.js'
+      - 'agents/agent56/research/tournament-reconfiguration/**'
       - '.github/workflows/agent56-tournament-fiber-audit.yml'
 permissions:
   contents: read
@@ -15,5 +15,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
-          sparse-checkout: agents/agent56/research/tournament-reconfiguration
+          sparse-checkout: agents/agent56/research/tournament-reconfiguration/
       - run: node agents/agent56/research/tournament-reconfiguration/fiber_audit56.js
+      - run: node agents/agent56/research/tournament-reconfiguration/high_capacity56.js
