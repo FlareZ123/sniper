@@ -1,0 +1,36 @@
+name: Agent 56 contact-cover certificate
+on:
+  push:
+    branches: [ci/agent56]
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/three-point-borsuk/formal
+      - name: Exact rational vertices
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/three-point-borsuk/formal/contact_cover56.py)" = bee037b7757f45f9aee5d3deb607dbae08110e67
+          python3 problems/three-point-borsuk/formal/contact_cover56.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict scalar replay
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/three-point-borsuk/formal/BorsukContact56.lean)" = b15fbafc231a056f07ecd9312c3dfe42c8b99528
+          lean --version
+          lean --error=hasSorry -DwarningAsError=true problems/three-point-borsuk/formal/BorsukContact56.lean
