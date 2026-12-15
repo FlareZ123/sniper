@@ -1,6 +1,6 @@
 import Lean
 
-/-! Exact rational audit of the sharpened m >= 13 r^2 constants.
+-/-! Exact rational audit of the sharpened m >= 13 r^2 constants.
 The manuscript proves the uniform parameter bounds and the exponential-series
 inequality; this file checks the resulting rational evaluations and sum. -/
 
@@ -100,3 +100,26 @@ theorem exceptional_parameter_bound (r m : Nat) (hr : 4 <= r) (hm : 13*r^2 <= m)
   rw [ht, hs]
   simp [Nat.pow_succ, Nat.add_mul, Nat.mul_add]
   omega
+
+theorem newton_factor (u t : Nat) :
+    13*(12*u+t)^2 = 144*(13*u+t)*u + 168*u*t + 13*t^2 := by
+  simp [Nat.pow_succ, Nat.add_mul, Nat.mul_add, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+  let v := u*t
+  have h1 : u*(t*156) = v*156 := by simp [v, Nat.mul_assoc]
+  have h2 : u*(t*144) = v*144 := by simp [v, Nat.mul_assoc]
+  have h3 : u*(t*168) = v*168 := by simp [v, Nat.mul_assoc]
+  rw [h1, h2, h3]
+  omega
+
+theorem newton_parameter_bound (r a : Nat) (ha : 13*r^2 <= a) :
+    144*a*r^2 <= 13*(a-r^2)^2 := by
+  let t := a-13*r^2
+  let u := r^2
+  have ht : a = 13*u+t := by omega
+  rw [ht]
+  have hsub : 13*u+t-u = 12*u+t := by omega
+  rw [hsub]
+  have hf := newton_factor u t
+  rw [hf]
+  change 144 * (13*u+t) * u <= 144 * (13*u+t) * u + 168*u*t + 13*t^2
+  simp [Nat.add_assoc]
