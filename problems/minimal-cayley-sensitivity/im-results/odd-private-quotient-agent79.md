@@ -74,7 +74,7 @@ Consequently, if a minimal abelian Cayley graph has an odd private quotient whos
 
 ## 5. Relation to the literature and status
 
-García-Marco and Knauer, *On sensitivity in bipartite Cayley graphs*, J. Combin. Theory Ser. B 154 (2022), Section 8, Theorem 8.1 and Question 8.2, exhibit Z_3^r examples with sensitivity one and ask for non-bipartite minimal sensitive Cayley families. The present results do not settle Question 8.2. They give (i) an odd-private-quotient criterion for minimal abelian generating tuples and (ii) an automorphism-twisted extension of complement-surplus propagation. The literature search performed for this checkpoint did not locate either statement in this form; this is not a comprehensive novelty review. Independent review and a broader search are pending.
+García-Marco and Knauer, *On sensitivity in bipartite Cayley graphs*, J. Combin. Theory Ser. B 154 (2022), Section 8, Theorem 8.1 and Question 8.2, exhibit Z_3^r examples with sensitivity one and ask for non-bipartite minimal sensitive Cayley families. The present results do not settle Question 8.2. They give (i) an odd-private-quotient criterion for minimal abelian generating tuples and (ii) an automorphism-twisted extension of complement-surplus propagation. The literature search for this checkpoint was limited and does not establish novelty. Independent review and a broader current-literature search are pending; no priority or novelty claim is made.
 
 The strongest current conclusion is structural: the abelian problem can be recursively reduced through odd cyclic quotients, and any kernel already carrying P(k,t) passes that bound to the full group. The bipartite-kernel/nontrivial-monodromy case remains open here.
 
