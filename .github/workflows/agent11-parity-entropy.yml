@@ -1,0 +1,37 @@
+name: Agent 11 exact parity entropy bounds
+on:
+  push:
+    branches: [ci/agent11]
+    paths:
+      - '.github/workflows/agent11-parity-entropy.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/ParityEntropy11.lean'
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/check_parity_entropy11.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/sophie-taeuber-arp-perfect-partitions/sims
+      - name: Verify source and installer pins
+        run: |
+          test "$(git hash-object 'problems/sophie-taeuber-arp-perfect-partitions/sims/ParityEntropy11.lean')" = 844d5238d8219c985591ecda3afa9351eb94e068
+          test "$(git hash-object 'problems/sophie-taeuber-arp-perfect-partitions/sims/check_parity_entropy11.py')" = 1d56faf659b0bab5bdd57fe02e808a7d989a3a22
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Compile and kernel replay exact statements
+        working-directory: problems/sophie-taeuber-arp-perfect-partitions/sims
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ParityEntropy11.olean ParityEntropy11.lean
+          LEAN_PATH="$PWD" leanchecker --verbose ParityEntropy11
+      - name: Independent exhaustive mixed monomer-dimer diagnostic
+        run: python3 'problems/sophie-taeuber-arp-perfect-partitions/sims/check_parity_entropy11.py'
