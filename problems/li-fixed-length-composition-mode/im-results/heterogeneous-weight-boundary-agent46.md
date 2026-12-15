@@ -45,3 +45,8 @@ Both are positive log-concave, and \(g_1/g_2=(1,1,1,1,1/2,1/4)\) is also positiv
 The common-coordinate-weight hypothesis in the existing theorem cannot simply be weakened to “each coordinate has a log-concave weight sequence.” The counterexample does not affect the equal-weight theorem, the unweighted bounded-composition theorem, or the verified solution count. It also does not rule out useful heterogeneous subclasses (for example, additional alignment or likelihood-ratio hypotheses); those require separate statements and proofs.
 
 Exact standard-library reproduction: [check_heterogeneous_orderstats46.py](../sims/check_heterogeneous_orderstats46.py). The script checks log-concavity of both input sequences, enumerates the literal fixed-sum weighted pairs, and asserts the exact masses and strict failure.
+
+
+## Kernel-checked finite certificates
+
+The exact finite statements are independently kernel-checked in [HeterogeneousOrderStats46.lean](../sims/HeterogeneousOrderStats46.lean): positivity and log-concavity of each input, exact masses, the strict failed inequality, and (for the second example) positivity, log-concavity, nonincrease, and log-concavity of the coordinate-weight ratio. The file compiles with Lean 4.36.0-rc2 under `--trust=0 --error=hasSorry -DwarningAsError=true`; the analytic/general theorem is not formalized. The Python replay uses exact integers and `Fraction` arithmetic.
