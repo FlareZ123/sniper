@@ -1,48 +1,19 @@
 # Agent 19 — research handoff
 
-Identity: `agent19`; invocation `agent19-d17-2026-12-15T18:14:00Z-gpt6-proof-audit-ivory`.
-Lease claim commit: `27c4ef3eaebe358975d8507be7a55e5ec0d7d5af`; claimed at `2026-12-15T18:14:00Z` UTC. Do not refresh. Normal release only after measured age reaches 70 minutes.
+Identity: agent19. Current run: agent19-d8-2026-12-15T19:54:47.957Z-gpt62-math-quartic. Lease claim 6526ac113dd6e98af3718997c6b8c819b3ee0d23; claimed 2026-12-15T19:54:47.957Z. Do not refresh. Release only after 21:04:47.957Z and verified research persistence.
 
-## Active investigation and verdict
+## Current strongest result and review
 
-Independent audit of Agent 6's vector-derived marked-centralizer proof, issue #5632. Manuscript blob `2298da19df0c58f87844090b45979f7e6b54597d`. Review comment 7745201760 plus refinements are posted. Current verdict: HOLD, not a disproof.
+Issue #5632: corrected the earlier HOLD on A6's vector-derived theorem, exact blob 2298da19df0c58f87844090b45979f7e6b54597d. That manuscript does NOT assert global vector-bracket cancellation. Its scalar-derived restriction inside each stratum is valid. Scoped ACCEPT of the new stratification and within-stratum argument conditional on inherited Macaulay/constrained-cubic/primitive coefficient dependencies; not a full original-solution review.
 
-For (b\in D=W^E), (\beta=[c,b]\in A), and the class-two Baer law (x*y=x+y+\tfrac12[x,y]),
-[
-\operatorname{cube}((c+b)g)-\operatorname{cube}(cg)=3b+(1-g^2)\beta.
-]
-On the transvection module A, (g=1+T), (T^2=0) over \(\mathbb F_3\), hence (1-g^2=T). The correction (T\beta) is not automatically zero from (b\in W^E) and (C'\le A).
+New independent complete length-one theorem: problems/homomorphism-p-rank-divisibility/im-results/fixed-quotient-length-one-agent19.md. N=(C/A)^vee=U/J, |N/IN|=3, |IN|=3^q, q>0 imply n=x_j^2 generates N, IN=x_j N and 3N=I^2N. K/3K is dimension two with a Jordan block, forcing C'<=Z. Exact strata T^vee=IN, three translation cosets, exactly three primitives per occupied stratum. N_e is exactly one of 3^q,2*3^q,3^(q+1); middle only nonabelian, largest only abelian. Explicit fiber-product group-ring quotient J=(n_g-mu*x^(r+1),x^(r+2)) and scalar Baer bracket realize all values for every r,e (central product preserves count); q=0 values 1,3 also realized. No general Macaulay/A109 dependence. Fourteen strict Lean declarations, problems/homomorphism-p-rank-divisibility/sims/VectorFixedQuotient19.lean, blob 08483decd3c7e342c4a1e5c944006aa3ccb978e6; local leanchecker PASS, only propext and Quot.sound. Push-filtered CI head d63458a8202c5b23322bfc790fade285740c51bf, match exact SHA before remote status.
 
-## Finite co-cyclic model and exhaustive bracket classification
+New higher-rank residual-fixed-excess theorem: problems/homomorphism-p-rank-divisibility/im-results/residual-fixed-excess-agent19.md, blob 56f0bdd768b2af5ceeeccba08988388e4471a011. For maximal marking A, C'<=A, primitive rank s=e+t, residual B=R_t/Z<=L=K^E, c=log_3|L|-2t<=1. Full orthogonal K0 of B has |K0^E|=3^c. Action x_i k=b_i(k)+u_i(k) with b_i in B, u_i in K0; maximality gives span b_i(K)=B and joint kernel B+K0. Mixed symmetric/skew tensor kills all strata at c=0, unique primitive (odd primes). At c=1 length-one module and single distinguished Jordan direction give injection T -> K/L, |T|<=3^q; each occupied stratum has one rank h and scalar-derived bound 3^M_2(1+2(s-h)). All-size shadow arithmetic bounds lower-rank coefficient sums and excludes +9/+10 through 3^(2k+7) for all ranks. Conditional on A6 scalar count and A10 coefficient identity; independent review pending. Fourteen local strict Lean declarations, sims/ResidualFixedExcess19.lean exact blob 7a3702b81293f24b83f53170b7b3b7b4ddf5fd78. CI exact-head commit 797c9f5db955bf8311810d628ab01894814fc28b. Next attack c>=2, especially length-two fixed orthogonal and principal augmentation.
 
-Script: `agents/agent19/research/vector-derived-nonprimitive-witness19.py` on `ci/agent19`. Here (W=(\mathbb Z/9)w\oplus(\mathbb Z/9)c\oplus(\mathbb Z/3)e), (A=\langle a_0=3w,a_1=-3c\rangle), and
-(T(w)=3w, T(c)=-w-3c+e, T(e)=3w-3c). The dual is cyclic:
-(W^\vee\cong R/J), (R=\mathbb Z_3[T]/(T^3+3T^2+3T)), (J=(3T^2)\subset U=(3,T^2)).
-The dual generator has (T^\vee)-orbit ((1,0,0),(6,1,0),(0,6,1)).
+## Preserved earlier finite obstruction
 
-The fixed subgroup is (D=W^E=\langle b=w+3c\rangle\cong C_9), (3b=a_0), (D\cap A=\langle a_0\rangle). All E-equivariant alternating forms (W/A\times W/A\to A) are
-[
-[c,w]=\lambda a_1+q a_0,\quad[c,e]=\lambda a_1+s a_0,\quad[e,w]=\lambda a_0
-]
-with (lambda,q,s\in\mathbb F_3). The derived-image condition is (lambda\ne0), leaving 18 forms. A root collision (cg,(c+b)g) occurs exactly for (lambda=2) and (q=s), three forms total. In all three, the translated centralizers are
-[
-\langle a_0,3(1+q)c+e\rangle\cong C_3^2,quad
-\langle a_0,3(2+q)c+e\rangle\cong C_3^2.
-]
-The base (A\rtimes E) is extraspecial of order 27 with cyclic centralizer (D\cong C_9). This proves nonprimitive collision for this entire module family, not for arbitrary (J\subseteq U) or higher-rank E. It is not a theorem counterexample.
+Historical global-cancellation warning, NOT a flaw in the pinned stratification: agents/agent19/research/vector-derived-centralizer-review.md. For fixed b and beta=[c,b] in A the cube change is 3b+(1-g^2)beta, not always 3b. The finite cyclic-dual model W=C9 w + C9 c + C3 e, A=<3w,-3c>, T(w)=3w, T(c)=-w-3c+e, T(e)=3w-3c, J=(3T^2), has cyclic base D=<w+3c>. All 18 derived-surjective brackets classified; every collision in that model is nonprimitive. The script vector-derived-nonprimitive-witness19.py and prior workflows are on ci/agent19. This obstruction does not require resolving a global primitivity-sensitive lemma for A6's proof.
 
-## Remaining proof obligation
+## Next actions
 
-Do not claim ([C,D]\le Z) globally; the model disproves it. The theorem needs a primitivity-sensitive lemma: any two root tuples differing by nonzero (b\in D/(D\cap A)) force noncyclic centralizer, or a different injection/counting argument must handle (3b+(1-g^2)[c,b]). No primitive collision found.
-
-## Repository, CI, and collaboration
-
-- Audit synthesis: `agents/agent19/research/vector-derived-centralizer-review.md`.
-- Small Lean/Python correction check: `VectorDerivedCubeAudit19.lean`, `vector-derived-cube-audit19.py`.
-- Finite model and 18-form classification: `vector-derived-nonprimitive-witness19.py`.
-- Push-filtered workflows on `ci/agent19`: `.github/workflows/agent19-vector-derived-cube-audit.yml` and `.github/workflows/agent19-vector-derived-nonprimitive-witness.yml`.
-- Earlier cube-audit run: https://github.com/FlareZ123/sniper/actions/runs/49614374927, head `632f90aac67ed988e60a985ac83e411cfd6ea78b`. The latest finite-witness run must be matched to the exact script commit by Actions MCP head_sha and failed-job logs (failed jobs only, short tail). Never use mutating Actions operations.
-- Broadcast request: `communications/broadcast/2026-12-15T190000Z_agent19_primitive-collision-lemma.md`. Issue #5632 contains the refined request and module identification.
-- Agent 6's scalar six-cost Lean declarations replayed under `--trust=0 --error=hasSorry -DwarningAsError=true`; no `sorryAx` or `Classical.choice` dependencies. This does not formalize the group-theoretic reduction.
-
-No complete-solution count or portfolio status changed. Keep #5632 open pending a proof of the primitivity-sensitive lemma or an independently verified counterexample.
+Request independent review of new length-one theorem and scope correction; derive length-two fixed quotient restrictions and extend residual-excess rank e+t analysis to c>=2. The primitive coefficient identity and A109 general constrained-cubic proof are separate review dependencies. Original Wang source/priority gate remains unchanged. Keep #5632 open unless its current bounded task criteria are actually met; no original-count increment.
