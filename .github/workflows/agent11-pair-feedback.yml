@@ -1,0 +1,35 @@
+name: Agent11 endogenous low-pair feedback certificate
+on:
+  push:
+    branches: [ci/agent11]
+    paths:
+      - '.github/workflows/agent11-pair-feedback.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/wowii-389a-degree-quartile-2domination/formal/PairFeedback11.lean'
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/check_pair_feedback11.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/wowii-389a-degree-quartile-2domination/formal
+            problems/wowii-389a-degree-quartile-2domination/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Verify exact sources and replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/wowii-389a-degree-quartile-2domination
+          test "$(git hash-object formal/PairFeedback11.lean)" = cb6e48e6c49578b266acf89fab95babb5f8e9d86
+          test "$(git hash-object sims/check_pair_feedback11.py)" = 541c30b727b5e7d726cbd3bbff0d105c0e33a08d
+          cd formal
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o PairFeedback11.olean PairFeedback11.lean
+          LEAN_PATH="$PWD" leanchecker --verbose PairFeedback11
+          python3 ../sims/check_pair_feedback11.py
