@@ -8,7 +8,7 @@ There is a single symmetric, measurable, strictly positive graphon $W$ and seque
 $$
 \Pr(f_{n_j,K_j}>g_{n_j,K_j})\longrightarrow 1.
 $$
-In this explicit construction $K_j=\sqrt{n_j}$. Thus the failure persists with probability tending to one at a connectivity order growing polynomially in the sample size. Conjecture 16 quantifies over each fixed $K$; this is a stronger non-uniform-in-$K$ companion, not a change to the source statement.
+In this explicit construction $K_j=\sqrt{n_j}$. Thus the failure persists with probability tending to one at a connectivity order growing polynomially in the sample size. More strongly, this same event also disproves the original fixed-$K$ assertion with failure probability tending to one: for any fixed $K$, eventually $K\le K_j$, so at time $t_j$ the minimum degree is already at least $K$, while $A_j$ is still isolated. Hence $g_{n_j,K}\le t_j$ and the graph at $g_{n_j,K}$ is disconnected, giving $\Pr(f_{n_j,K}>g_{n_j,K})\to1$. The original manuscript's weaker positive-liminf bound remains independently reviewed; this stronger replacement construction awaits its own independent review.
 
 ## Construction
 
