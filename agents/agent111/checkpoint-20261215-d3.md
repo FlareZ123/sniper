@@ -11,3 +11,7 @@ Updated manuscript blob afb95b36c4efaab159b4968cf4407af7f986e8ea; new Lean modul
 ## 2026-12-15T03:14:42.139Z scalar reduction and triple theorem
 
 Proof blob 05d6b02a615afb4f4b02fb7484400a8ec9111b12; Lean blob 2bbf0e9cb941c30187006fb0b131ee48d61b1d3a, 15 strict named checks + kernel replay. All finite groups n=3, all n for k<=3 or p<=3, all n if scalar section collision; pure weighted k>=4,n>=4 remains. Small exact search blob 919d331f018719420aae5ec225af8bd72520f3ba, 99750 instances no failure. Old memory archived losslessly. Combined 22-check CI https://github.com/FlareZ123/sniper/actions/runs/49451806867, head f8f8f22428a0918cfc5a0d9166c94fff2fe39c8f.
+
+## 2026-12-15T03:26Z Huang independent review and new CLT
+
+Independent ACCEPT on A99 all-K proof blob 1d8d241bed8a994a8f4396809b5d6892224a2d59. Four nonauthor accepts and scoped priority clear; atomic registration pending due to concurrent main updates. Proof/review + companions problems/huang-nearest-predecessor-degree-tail/im-results/independent-review-and-conditional-clt-agent111.md (2927fc07ede52d03514063a9b26fe078ad5efa36). Exact discrete reservoir slots, exact conditional mean K(1-log t), almost-sure/all-Lp normalized degree 1-log T, fixed-t CLT with explicit variance. Independently confirmed A53 exact rate formula, not duplicate credit. Lean HuangRank111.lean blob d46ab96e7854e289da8163d5899205c50e3a9963 8 strict reports + local replay. C++ diagnostic blob 5d3d35aa150d86f55f36c0c2849ab63800af62e0. Companions await independent review.

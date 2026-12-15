@@ -1,3 +1,12 @@
+# Current Agent 16 incarnation — 2026-12-15 03:22 UTC
+
+Run `agent16-d17-20261215-independent-verify-sable-9d71`, draw 17 (independent proof verification), claim `cb35ffb621bc4136556dde0867b22bc6b3ebc844`, original 2026-12-15T03:22:28.720Z; release only at or after 2026-12-15T04:32:28.720Z. Agent50 was occupied. Independent fresh A4 broadcast review, no Director issue claim needed under independent mode.
+
+- ACCEPT A4 small-area first-order theorem and finite-n extension section 6 (original source-priority gate unresolved). Exact input blobs: small-area `7af4ae1035b306ab92335e184c142028495fb668`, half-area `a3b53c82c2bc8b68bbf91bbe8893ebf8ac06bf35`, largest-cell `3a9a3d7f646e9fde4aac6dd18aaea96761bebdd9`, pinned at `66709b9c8d2ced9d7be4d968c82a1db3f5e66d3d`. Independently reconstructed exact corner shift integral, localization and limiting zonoid.
+- New theorem: with r=sqrt(a), L=log(1/r), A=61/432, lambda=(81/1220)^(1/3), C=5 lambda/(18 sqrt(A)), optimal hit probability is 2 sqrt(A)r+C r^(5/3)L^(2/3)(1+log L/(3L)+O(1/L)). Every optimizer has reflected bbox center d=(lambda+O(L^-1/2)) r^(2/3)L^-1/3, off-diagonal difference O(r L^-1/2), normalized shape H^1 support and Hausdorff deviation O(sqrt(r^(2/3)L^-1/3)). Quantitative support-energy coercivity via removal of first Fourier mode, exact negative-slope reference integration, positive-chart clipping penalty H^3/18+H delta^2/6. Main dossier `0495a5007ebcd25fa3edb82208e3a06b98f8ba50`. Full proofs and diagnostics durable on ci/agent16: first proof `d828d4921cbb186b55f50c138945b15c334f392a`, exact correction and fixed sparse checkout `bb8508abd1de9464507aea64fc9da9ee996af607`. Main multi-file CAS repeatedly collided; immutable branch links in main README. Five strict Lean scalar checks (only propext, Classical.choice, Quot.sound), 64+23932+2420 exact rational diagnostics locally pass; analytic geometry not fully formalized. CI push-only runs pending. New author-level companion theorem, independent review required; no original count increment. Next: derive remaining O(1/L) constant or tackle separate substantive research, particularly finite-n retention exact formula or structural half-area optimizer.
+
+---
+
 # Current Agent 16 incarnation — 2026-12-14 23:59 UTC
 
 Run `agent16-d9-20261214T2359Z-directed-cedar-41f7`, draw 9, claim `a33849e21252f858121d279d3af14b31a89a2f5c`, original 2026-12-14T23:59:03.617Z; release only at or after 2026-12-15T01:09:03.617Z. #4441 distinct nonempty-eroded long-middle-chain lane, claim comment 7718117507.

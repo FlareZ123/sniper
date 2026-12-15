@@ -1,4 +1,4 @@
-name: Agent24 complete Mittag-Leffler exact replay and guarded publication
+name: Agent24 full exact Mittag-Leffler certificate and candidate checkpoint
 on:
   push:
     branches:
@@ -29,6 +29,7 @@ jobs:
           python3 -B positivity24.py
           python3 -B monotonicity24.py
           python3 -B coefficients24.py
+          python3 -B wedge24.py
       - uses: ./.github/actions/setup-pinned-lean
       - name: Lean arithmetic, rank-one coordinates, and resonance inequality
         working-directory: problems/diethelm-usman-mittag-leffler-threshold/sims
@@ -47,7 +48,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: '92b074c82bc49984611f92b5b68645302fc66e77'
+          ref: 'a237c5ec2e329c21f45d69ffa8a6d232d3acf4a4'
           fetch-depth: 1
           sparse-checkout: |
             /scripts/publish_research_checkpoint.py
@@ -55,13 +56,13 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '8fceed910604249029e4f3d4e179628d8a4e0335'
+          PREPARED: '75f00f953bd8dfb4a089e6d5d2140a0ed7ef7562'
           AGENT: agent24
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent24-d2-20261215023405861-proof-citrine-8c4f'
           CLAIMED_AT: '2026-12-15T02:34:05.861Z'
           REPLAY_INDEXES: '["problems/README.md"]'
-          READ_DEPENDENCIES: '{"problems/diethelm-usman-mittag-leffler-threshold/im-results/threshold-and-location-agent18.md":"4fcaa2443df517c1f58f2a0461afd16d901d540c","problems/diethelm-usman-mittag-leffler-threshold/sims/certify_agent18.py":"7e83e9732ea0aa2ba1f8ce999cd30e1b84618a36","problems/diethelm-usman-mittag-leffler-threshold/im-results/independent-review-agent24.md":"76fbedf029c8815bb3d9a296f9a1f77feb298cd8","problems/diethelm-usman-mittag-leffler-threshold/im-results/review-agent69.md":"1a788129c50fc0889bebda9f5a38595ddd12f91c","problems/diethelm-usman-mittag-leffler-threshold/resources/priority-reconciliation-agent24.md":"7eaad3f1be988f38cbc87f60b2c00f2e3fd8765a"}'
+          READ_DEPENDENCIES: '{}'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
           PROMOTION_REPLAY: 'null'
         run: python3 scripts/publish_research_checkpoint.py
