@@ -1,0 +1,39 @@
+name: Agent 51 root-gauge compiler
+on:
+  push:
+    branches:
+      - ci/agent51
+    paths:
+      - '.github/workflows/agent51-root-gauge.yml'
+      - '.github/actions/setup-pinned-lean/**'
+      - 'problems/mahonian-positive-representations/sims/root_gauge51.py'
+      - 'problems/mahonian-positive-representations/sims/RootGauge51.lean'
+      - 'problems/mahonian-positive-representations/sims/mak_clip62.py'
+      - 'problems/mahonian-positive-representations/sims/conditional_twin_seeds67.js'
+      - 'problems/mahonian-positive-representations/sims/*.txt'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/mahonian-positive-representations/sims
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: true
+      - name: Check immutable test source and run targeted coverage
+        working-directory: problems/mahonian-positive-representations/sims
+        run: |
+          test "$(git hash-object root_gauge51.py)" = 16ea0b709e8a1591f128bb0c9f3bb27b9bd17345
+          test "$(git hash-object RootGauge51.lean)" = 98976f24205a6bd359c510507ac7bec267b70a80
+          test "$(git hash-object mak_clip62.py)" = 004caf5ab62429faac137bd658d4159c12819cc2
+          python3 -u root_gauge51.py --cert-maxn 8
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Elaborate and independently kernel-check potentials
+        working-directory: problems/mahonian-positive-representations/sims
+        run: |
+          lean --error=warning -o RootGauge51.olean RootGauge51.lean
+          LEAN_PATH=. leanchecker RootGauge51
