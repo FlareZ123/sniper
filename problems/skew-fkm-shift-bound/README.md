@@ -386,6 +386,8 @@ D_{k,r}=0\iff
 \]
 For a finite positive mixture, equality holds iff every constituent word satisfies at least one of these two support conditions. This is valid for arbitrary real shifts in [0,C] and arbitrary positive real weights, including k=0 or r=0.
 
+In the endpoint basis \(t^{N-j}(t+C)^j\), the equality face is generated exactly by the rays with \(j\le r-1\) or \(j\ge N-k+1\); the middle endpoint coordinates \(j=r,\ldots,N-k\) vanish. The number of missing rays is \(N-k-r+1\). Only when \(k+r=N\) is this equality face a facet (one missing endpoint ray); for \(k+r<N\) it has higher codimension.
+
 There is a stronger polynomial-space consequence. Put \(a=N-k+1\), \(b=N-r+1\). Splitting any representation into the cap-heavy and zero-heavy words yields
 \[
 \Omega(t)=(t+C)^a A(t)+t^b B(t),\qquad
@@ -398,7 +400,7 @@ Because \(a+b>N\), these two polynomial subspaces have zero intersection, so the
 \binom{a+j-i-1}{j-i}C^{-a-j+i}=0,
 \qquad k\le j\le N-r.
 \]
- Thus, when \(k+r<N\), a saturated Bernstein facet forces further exact linear constraints on the target polynomial. This is a practical rational exclusion test beyond the scalar inequality, though it does not prove discrete-semigroup membership. More strongly, if \(\mathcal K_{d,C}\) is the cone of positive mixtures of degree-d shift words (with \(\mathcal K_{-1,C}=\{0\}\)), then after the Taylor constraints hold the unique decomposition gives the exact recursive reduction
+ Thus, when \(k+r<N\), a saturated finite-difference inequality forces further exact linear constraints on the target polynomial. This is a practical rational exclusion test beyond the scalar inequality, though it does not prove discrete-semigroup membership. More strongly, if \(\mathcal K_{d,C}\) is the cone of positive mixtures of degree-d shift words (with \(\mathcal K_{-1,C}=\{0\}\)), then after the Taylor constraints hold the unique decomposition gives the exact recursive reduction
 \[
 \Omega\in\mathcal K_{N,C}
 \iff A\in\mathcal K_{k-1,C}\ \text{and}\ B\in\mathcal K_{r-1,C}.
