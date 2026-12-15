@@ -35,6 +35,8 @@ def transfer(L):
                     nxt_states[(spine, m, w)] += n
         states = nxt_states
     terms = [(w, n) for (_, mask, w), n in states.items() if mask == 15]
+    if not terms:
+        return None, 0
     degree = min(w for w, _ in terms)
     return degree, sum(n for w, n in terms if w == degree)
 
