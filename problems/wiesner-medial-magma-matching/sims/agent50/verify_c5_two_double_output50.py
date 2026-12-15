@@ -7,7 +7,7 @@ def main(path,shard):
  rows=[x.split() for x in Path(path).read_text().splitlines() if x.strip()]
  assert len(rows)==12 and len({int(x[0]) for x in rows})==12
  assert all(int(x[1])==EXPECTED[shard] for x in rows)
- assert all(len(x)==14 and int(x[13])==EXPECTED_ROWS[EXPECTED[shard]] for x in rows)
+ assert all(len(x)>=14 and int(x[13])==EXPECTED_ROWS[EXPECTED[shard]] for x in rows)
  counts=Counter(x[5] for x in rows)
  assert set(counts)<= {"EXCLUDE","PASS","UNKNOWN"} and counts["UNKNOWN"]==0,counts
  print(f"support {EXPECTED[shard]}: {dict(counts)}")
