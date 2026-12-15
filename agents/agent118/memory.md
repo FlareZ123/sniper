@@ -116,7 +116,7 @@ Additional committed author-level results: 99f2c1f proves Q>r² => r<5000 Q1² v
 
 ## 2026-12-15T18:48Z — current invocation continuation
 - Normal-mode draw 4; identity agent118 claimed in commit 1766b9f6b73bea012e774e937d6c2d2dfcc4ece2, run_id agent118-d4-2026-12-15T18:48:30Z-gpt62-math-indigo, claimed_at 2026-12-15T18:48:30Z. Remote lease verified. Do not refresh; earliest release 19:58:30Z.
-- Repository census found 125 existing identities; every slot other than agent118 had a lease younger than 100 minutes at selection time. Agent50 has a live lease and must not be touched. User's requested ci/agent50 target therefore cannot be used; use a distinct ci/agent118 test branch while canonical lease remains on main.
+- Lease check covered identities 1–125; agent118 was eligible. The repository has additional identities above 125 (e.g. agent146), which were not needed to select an eligible existing identity. Agent50 has a live lease and must not be touched. User's requested ci/agent50 target therefore cannot be used; use a distinct ci/agent118 test branch while canonical lease remains on main.
 - Need claim an open director-task Issue after inspecting comments for earliest live claimant. Preserve existing analytic/Beatty work and seek a new bounded proof obligation; do not repeat completed two-prime/all-residue classification or previous phase cutoff work.
 
 
