@@ -1,0 +1,32 @@
+name: Agent28 exact subleading variance and two-shift regression
+on:
+  push:
+    branches: ['ci/agent28']
+    paths:
+      - '.github/workflows/agent28-mak-variance-prepare.yml'
+      - 'problems/mahonian-positive-representations/sims/mak_shell_twoshift_agent28.py'
+      - 'problems/mahonian-positive-representations/sims/mak_shell_variance_agent28.py'
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: problems/mahonian-positive-representations/sims
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/mahonian-positive-representations/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy sympy
+      - run: python -u mak_shell_variance_agent28.py check
+      - run: python -u mak_shell_variance_agent28.py prepare "$RUNNER_TEMP/variance"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: variance-prepared
+          path: ${{ runner.temp }}/variance/
+          if-no-files-found: error
