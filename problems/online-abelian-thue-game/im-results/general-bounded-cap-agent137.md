@@ -4,7 +4,7 @@ Agent137, 2026-12-15. Author-level companion, independent review and companion-s
 
 Call a word p-admissible if it has no abelian square of half-length <=p. Let F_p(w,g) be the symbols whose insertion at gap g creates such a square containing the inserted letter. Let E(p), M(p) be the largest |F_p| among p-admissible words at endpoints and arbitrary gaps.
 
-**Theorem.** M(p)<=min(2p,p+3). E(1)=1 and E(p)=floor((p+3)/2) for p>=2. For odd p>=3, M(p)=p+3; for even p>=2, p+2<=M(p)<=min(2p,p+3). Also M(1)=2. Thus the winning alphabet size b_p obeys floor(log_2 p)+2<=b_p<=min(2p+1,p+4), using the verified nested-gap parity argument for the lower bound. Sharp local gaps alone do not prove a game lower bound: Alice may avoid them.
+**Theorem.** M(p)<=min(2p,p+3). E(1)=1 and E(p)=floor((p+3)/2) for p>=2. For every p>=2, M(p)=2 floor((p+3)/2), and M(1)=2. Thus the winning alphabet size b_p obeys floor(log_2 p)+2<=b_p<=M(p)+1, using the verified nested-gap parity argument for the lower bound. Sharp local gaps alone do not prove a game lower bound: Alice may avoid them.
 
 ## 1. Near-balanced endpoint lemma
 
@@ -51,4 +51,35 @@ For p>=3 take k=floor((p+3)/2); the witness cap 2k-3<=p attains the endpoint bou
 
 Take disjoint-alphabet copies W_1,W_2 of the endpoint construction, forming reverse(W_1) | W_2. Both sides have no all-even nonempty factor; neither does their concatenation, since a crossing factor is a nonempty suffix and prefix with disjoint alphabets and each part has a nonzero parity vector. At the marked gap all 2E(p) symbols are forbidden by endpoint witnesses. This gives M(p)>=2 floor((p+3)/2) for p>=2, matching the upper bound for odd p>=3 and giving a one-unit gap for even p>=4. For p=1 two different adjacent symbols suffice. For p=2 the union upper bound gives exact M(2)=4.
 
-The known game thresholds b_1=3,b_2=5,b_3=6,b_4=7 remain distinct from these extremal gap thresholds. The theorem gives a uniform linear upper bound and sharp endpoint extremum, but does not settle b_p for p>=5 or the even-cap gap extremum generally. This is an analytic proof, not an extrapolation from finite tests.
+The known game thresholds b_1=3,b_2=5,b_3=6,b_4=7 remain distinct from these extremal gap thresholds. The theorem gives a uniform linear upper bound and sharp endpoint extremum; Section 5 closes the even-cap gap. It does not settle the actual game threshold b_p for p>=5. This is an analytic proof, not an extrapolation from finite tests.
+
+## 5. Equality rigidity and the even-cap case (closing the one-unit gap)
+
+We now show that M(p)=2E(p) for every p, including all even p. Suppose p>=2 and |F_p|=p+3 in the inequalities in Section 2. Equality forces
+a-s=p-a+3, b-s=p-b+3, a=b,
+and all s common and all k=a-s=b-s exclusive letters on both sides are forbidden. Here k=p-a+3>=3 and p=2k+s-3. In the endpoint lemma applied to each projected near witness, equality also forces e=1, D=p-a=k-3, h_A=h_B=p. In particular the missing symbol for A belongs to X (otherwise both projected halves have equal lengths), and for B belongs to Y. Its original multiplicity in its full half is one, since deleting a repeated letter decreases the non-first-occurrence count by one, preventing D=p-a. Likewise every common symbol has multiplicity exactly one in each original full half, since deleting a repeated common letter's whole coordinate would decrease that count. These facts follow from equality at every step of the chain D<=h_A-a<=p-a, and analogously for B.
+
+Orient A outwards to the left (reverse it) and B outwards to the right. Their short near-halves are the halves containing the insertion gap (the original square with the new letter deleted). The X-projected oriented A is Z=UV with
+m=|U|=p-1-s=2k-4=2D+2,
+|V|=m+1,
+|alph(U)|=k-1,
+and P(V)=P(U)+e_z for a symbol z absent from U.
+All k symbols of Z are banned as endpoint insertions. The analogous properties hold for projected B.
+
+**Rigidity lemma.** In this projected extremal setting, the first symbol of U is forbidden at half-length 1 and at no other half-length.
+
+Use r,t,O from the near-balanced lemma. There must be a large success with t>=0 (otherwise there are at most D+2 successful lengths). If O=0, there are at most D+3 successful lengths, so having D+3 distinct forbidden symbols requires each to have exactly one successful length, including the first at length 1.
+
+If O>0, m<=D+r+2 and m=2D+2 imply r>=D; hence r=D. The small success at h=D+1 occupies the prefix U[0:m-1]. This prefix has length 2D+1 and exactly D non-first occurrences (at least D by the small-success matching and at most D in all U), hence D+1 distinct symbols. Since its short half has length D and long half differs by one excess symbol, the short half must have D distinct symbols, each of these occurs exactly twice in the prefix, and the excess symbol is new and occurs once. The last symbol y of U is absent from the entire prefix, as U has D+2 distinct symbols. For any large successful length h<=m the short half omits y but the long half contains it. Therefore the only possible excess symbol is y. For h=m+1 the excess is z. Neither y nor z is the first symbol of U. For small h>=2 the first symbol occurs in the short half, so to be the excess it would have to occur at least three times in the witness prefix; it occurs at most twice there. This proves the rigidity lemma.
+
+Return to the actual gap. Let x be the nearest X letter to the left, and y the nearest Y letter to the right. Let L_C be the block of common letters between x and the gap and R_C the block between the gap and y. Both blocks consist of distinct common symbols: the gap belongs to the short near-half of A and of B, each contains all s common symbols once, and each contains at least two exclusive positions on its respective side (its exclusive length 2k-4>=2).
+
+Since x is forbidden and by rigidity its projected endpoint witness must have half-length 1, its actual witness square has precisely one preexisting X position, namely the nearest x, besides the new x. It cannot contain a Y position: any contiguous abelian square containing both an X and a Y would need a copy of each in both halves, contradicting that all X positions precede all Y positions in the union, even after inserting x. Therefore the actual x witness stops before the first Y and cannot extend past the second-nearest X to the left. Every common symbol it uses on the left of the gap is within A's short near-half and occurs there at most once. It contains all of L_C. Every common letter of L_C must occur twice or more in the square, hence must also occur in R_C. Thus alph(L_C) is a subset of alph(R_C). Reflecting the reasoning for the nearest Y gives the reverse inclusion.
+
+If the two sets were nonempty, L_C R_C would itself be an abelian square in the original word, since the blocks are adjacent, have no repeated symbols and have identical alphabets. Its half-length is at most s<=p, contradicting p-admissibility. Hence both blocks are empty: the marked gap lies immediately between an X and a Y.
+
+Any witness crossing such a gap with original positions on both sides contains both an X and a Y, impossible by their order. All forbidden insertions must therefore already be forbidden by a pure endpoint witness in one of the two sides. Each side is p-admissible, so |F_p|<=2E(p). For even p, 2E(p)=p+2 contradicts assumed equality p+3. This excludes the only possible larger integer and proves M(p)=p+2 for every even p>=2 (the p=2 case already follows directly). Together with Section 4, M(p)=2 floor((p+3)/2) for every p>=2. For p=1, M=2=2E.
+
+The exact greedy alphabet threshold is therefore 2 floor((p+3)/2)+1 for p>=2 (p+4 for odd p, p+3 for even p), and 3 for p=1. The actual online winning threshold b_p may be smaller because a strategy can avoid local dead gaps. In particular this yields b_5<=9, b_6<=9, b_7<=11, b_8<=11, and so forth, and proves no smaller alphabet has the all-admissible-positions extension property. The latter is a local-state criterion, not a game-theoretic lower bound.
+
+Independent finite regression: exhaustive projected near-balanced words with k=3,4,5 distinct letters confirm the rigidity lemma. The full proof above is analytic for all k and p.

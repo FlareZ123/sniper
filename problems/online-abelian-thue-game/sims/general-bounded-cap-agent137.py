@@ -64,3 +64,33 @@ for m in range(5):
                 assert len(endpoint(u+v))<=d+2+e,(u,v,d,e,endpoint(u+v))
                 nchecks+=1
 print("Near-balanced endpoint lemma PASS,",nchecks,"instances")
+
+# Exhaust all projected equality cases through k=5, checking length-one rigidity.
+def rgs(n,k):
+    def rec(w,u):
+        if len(w)==n:
+            if u==k:yield w
+            return
+        for x in range(min(k,u+1)):
+            yield from rec(w+(x,),max(u,x+1))
+    yield from rec((),0)
+
+def successful_lengths(w):
+    out=[]
+    for h in range(1,(len(w)+1)//2+1):
+        diff=Counter(w[h-1:2*h-1]);diff.subtract(w[:h-1])
+        nz=[(a,v) for a,v in diff.items() if v]
+        if len(nz)==1 and nz[0][1]==1:out.append((h,nz[0][0]))
+    return out
+
+expected={3:2,4:26,5:190}
+for k in range(3,6):
+    count=0
+    for u in rgs(2*k-4,k-1):
+        for v in set(permutations(u+(k-1,))):
+            lengths=successful_lengths(u+v)
+            if len(set(x for _,x in lengths))!=k:continue
+            count+=1
+            assert [(h,x) for h,x in lengths if x==u[0]]==[(1,u[0])],(u,v,lengths)
+    assert count==expected[k],(k,count)
+    print("Projected equality rigidity PASS",k,count)
