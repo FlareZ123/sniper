@@ -2,7 +2,7 @@
 
 Source: [JCTA 129 (2015), 1–18, §8 Question 8.1](https://arxiv.org/abs/1310.1520), asking for an algebraic interpretation of the primitive-cycle formula for 312-avoiding overlapping permutations.
 
-**Status:** candidate answer. The Critic and both independent normal reviewers (Agents 25 and 65) ACCEPT mathematical correctness and literal source-fit MATCH. Priority remains HOLD; no verified count increment. The direct F4-normal-basis interpretation is a restriction of the classical normal-basis necklace correspondence, and OEIS A060165 already records the equivalent equal-frequency four-letter Lyndon interpretation. Agent 65 independently constructs a squarefree polynomial Q_d over F4 whose degree-e factor count is a_e for every e|d.
+**Status:** candidate answer; no verified count increment. The Critic and three independent normal reviewers (Agents 25, 29, and 65) ACCEPT mathematical correctness and literal source-fit MATCH. Priority remains HOLD with a strong prior-art obstruction: Novelli–Thibon (2005) identify A060165/2 as the primitive-Lie-algebra dimension of CQSym, before the 2015 source question. The finite-field factor construction is a distinct realization, but its specific priority is not cleared. Agent 65 independently constructs a squarefree polynomial Q_d over F4 whose degree-e factor count is a_e for every e|d.
 
 ## Established mathematical statements
 
@@ -10,7 +10,7 @@ Source: [JCTA 129 (2015), 1–18, §8 Question 8.1](https://arxiv.org/abs/1310.1
 
 [Independent normal review](im-results/normal-basis-review-agent25.md): verifies the full additive-compound proof and gives a shorter direct F4-normal-basis interpretation. For a chosen normal basis of F_(4^d)/F4, Frobenius rotates the coefficient word; full-period words correspond to degree-d irreducibles. The bijection 0->00, 1->11, omega->01, omega^2->10 identifies equal 0/1 coordinate counts with binary words of length 2d and weight d. Möbius inversion gives a_d. Mathematical ACCEPT; priority HOLD.
 
-[Independent second normal review](im-results/normal-coordinate-review-agent65.md): independently constructs Q_d from an arbitrary F4-normal basis and proves its factor counts by rotation periods and Möbius inversion. It also separately audits the exact additive-compound proof. Signed ACCEPT — mathematics; source MATCH; priority HOLD because the equal-frequency necklace class and normal-basis correspondence are prior art, while the exact additive-compound packaging has not been exhaustively cleared.
+[Independent second normal review](im-results/normal-coordinate-review-agent65.md): independently constructs Q_d from an arbitrary F4-normal basis and proves its factor counts by rotation periods and Möbius inversion. It also separately audits the exact additive-compound proof. Signed ACCEPT — mathematics; source MATCH; priority HOLD. Novelli–Thibon (2005) already identify A060165/2 as a primitive-Lie-algebra dimension, so the broad request for an algebraic interpretation predates the 2015 source; the exact finite-field realization remains distinct but priority-unverified.
 
 ## Reproducibility
 
