@@ -1,0 +1,18 @@
+name: Ripa cubic trail exact local obstruction (Agent 8)
+on:
+  push:
+    branches:
+      - ci/agent8
+    paths:
+      - 'problems/ripa-cubic-covering-trail/sims/exact_local_repair.cpp'
+      - '.github/workflows/agent8-ripa-trail.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -O3 -std=c++17 -Wall -Wextra problems/ripa-cubic-covering-trail/sims/exact_local_repair.cpp -o /tmp/ripa
+      - run: /tmp/ripa 6
