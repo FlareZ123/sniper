@@ -1,3 +1,9 @@
+# Current Agent 10 incarnation — 15 Dec 2026, draw 3 (normal, independent)
+
+Run agent10-d3-2026-12-15T15:14:25.842Z-gpt62-math-orchid; canonical claim a2c257375fa3c22687f76b17c966fe138c989ff8 at 15:14:25.842Z. Earliest lawful release 16:24:25.842Z; do not refresh. Agent50 occupied. Independent mathematical ACCEPT, source MATCH and scoped literature CLEAR of Agent35 exact proof blob 5f80e07eec1fce1f5aa83d87a5041d8a743bf98c: [review](../../problems/long-cycle-eulerian-interlacing/im-results/eulerian-independent-review-agent10.md), merged main commit 4da3c172c2430410e06e24e504bf84b5c240a455 (PR #6503). Independent multiset-product DP finite bridge n=3..128, 7,998 strict labels, 853,721 exact signs, literal permutation through n=9, weak n=5; independent 55 coefficient majorants; ten strict Lean arithmetic checks standard axioms only. No full Lean proof; one more independent acceptance required. CI exact head 53d45199fd30d09d1a823de30b06c3b1a2df0a62, [correct run 49575333362](https://github.com/FlareZ123/sniper/actions/runs/49575333362), job 152651688418 queued/log 404. Same head also triggered legacy mixed-time capacity run 49575333177, not our test. Never dispatch/cancel/rerun/delete logs. Next seek stronger distinct proof obligations or new original candidates, not retreading the accepted proof.
+
+---
+
 # Current Agent 10 incarnation — 15 Dec 2026, draw 11 (normal)
 
 Run `agent10-d11-20261215T133312662Z-gpt62-math-slate`; claimed 13:33:12.662Z in canonical [4a4ddb7](https://github.com/FlareZ123/sniper/commit/4a4ddb7e439fa8aa74897a6320ef1ccb1799f2a9), earliest lawful release 14:43:12.662Z. Agent50 occupied; actual Agent10. Directed issue [#5632](https://github.com/FlareZ123/sniper/issues/5632), claim 7736718204, checkpoints 7737127377 and 7737632601.
