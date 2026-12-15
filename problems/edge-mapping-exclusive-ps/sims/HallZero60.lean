@@ -38,6 +38,31 @@ theorem hall_covers_when_d_le_16_and_m_ge_2
     a <= m := by
   omega
 
+/-- With d <= 16, every subset has Hall deficiency at most one. -/
+theorem hall_deficiency_at_most_one
+    (a m d : Int)
+    (ha : 0 <= a) (hm : 0 <= m)
+    (hd : d <= 16)
+    (hHall : 14 * a <= d + 12 * m) :
+    a <= m + 1 := by
+  omega
+
+/-- In the d=14 row, even one mutual-source neighbour removes all deficiency. -/
+theorem hall_covers_d14_when_m_ge_1
+    (a m : Int)
+    (ha : 0 <= a) (hm : 1 <= m)
+    (hHall : 14 * a <= 14 + 12 * m) :
+    a <= m := by
+  omega
+
+/-- In the d=16 row with one mutual-source neighbour, at most two zeros occur. -/
+theorem hall_d16_one_neighbour
+    (a : Int)
+    (ha : 0 <= a)
+    (hHall : 14 * a <= 16 + 12) :
+    a <= 2 := by
+  omega
+
 /-- In the two nonmaximal K=6 rows, d=14 or d=16. -/
 theorem nonmaximal_k6_constants (k q d : Int)
     (hk : k = 2 \/ k = 3)
