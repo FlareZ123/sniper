@@ -1,0 +1,74 @@
+# Exact PS4 valuation from a weighted spine vertex cover
+
+**Status: established partial theorem; exact transfer-DP regression agrees on 1,233 cases.** This determines the first nonzero degree for every positive-leaf caterpillar with at least four non-leaf spine vertices. It does not by itself reconstruct the leaf vector, and it does not solve the full fourth-principal-specialization conjecture.
+
+## Statement
+
+Let a caterpillar have spine path (P_s), where (s\geq4), and let (L_i\geq1) be the number of leaves attached to spine vertex (i). Define
+[
+B=\{i:L_i\geq2\},
+]
+and let (P_s[B]) denote the subgraph induced by these spine positions. It is a disjoint union of paths. Write
+[
+\tau(B)=\tau(P_s[B])
+=\sum_{R}\left\lfloor\frac{|R|}{2}\right\rfloor,
+]
+where the sum is over maximal consecutive runs (R) of positions in (B).
+
+For
+[
+F_4(q)=[t^4]Z_T(1,q,q^2,q^3,0,\ldots;t),
+]
+the exact valuation is
+[
+\boxed{\operatorname{val}(F_4)=s+\max\{3,\tau(B)+1\}.}
+]
+Thus the first nonzero degree depends on the leaf-count vector only through the positions carrying at least two leaves, and through the minimum vertex-cover number of their induced path subgraph.
+
+**Corollaries.**
+- If every (L_i\geq2), then (B=[s]), (\tau(B)=\lfloor s/2\rfloor\), and the formula gives (s+\lfloor s/2\rfloor+1), sharpening the previous dense-class statement to all (s\geq4).
+- If every (L_i=1), then (B=\varnothing), so the valuation is (s+3).
+- More generally, each maximal run of positions with at least two leaves contributes (\lfloor |R|/2\rfloor) to the statistic. Isolated such positions do not increase the valuation beyond the universal (s+3) floor.
+
+## Proof
+
+A proper surjective four-colouring uses each colour (0,1,2,3) at least once. Let (c_i\) be the colour of spine vertex (i), and let (S=\{i:c_i\ne1\}\). Since adjacent spine vertices cannot both have colour 1, (S) is a vertex cover of (P_s).
+
+For each spine block (the spine vertex and its (L_i) leaves), its total colour weight is bounded below as follows:
+- if (i\notin S), then (c_i=1), so the block weight is at least 1;
+- if (i\in S\cap B), then the block weight is at least 2: this is immediate for (c_i=2,3), while (c_i=0) forces all (L_i\geq2) leaves to have positive colours;
+- if (i\in S\setminus B), then (L_i=1), and the block weight is at least 1.
+
+Consequently, if (k=|S\cap B|), the total weight is at least (s+k).
+
+We need the additional surjectivity costs. Write (a_i) for the block weight minus its just-stated baseline (1 off (S\cap B), 2 on (S\cap B)); each (a_i\geq0).
+
+If (k\geq2), the occurrence of colour 3 forces (\sum_i a_i\geq1): a spine 3 costs at least one more than the baseline of its block, and a leaf 3 costs still more. Hence the total weight is at least (s+k+1).
+
+If (k=1), let (j) be the unique position in (S\cap B). The colours 2 and 3 cannot both be supplied at baseline cost: if 3 is on the spine at (j), colour 2 must occur either on a singleton-leaf spine block or on a leaf, adding at least one further unit; if 3 is elsewhere, its block contributes at least two extra units unless it is on (j), the preceding case. Thus (\sum_i a_i\geq2), and the total is at least (s+3).
+
+If (k=0), every selected spine position has exactly one leaf. Both colours 2 and 3 must then be supplied by spine vertices in (S) or by leaves. A spine 2 costs at least one above its block baseline, a spine 3 costs at least two, a leaf 2 costs at least one, and a leaf 3 costs at least two. They cannot be supplied by the same vertex, so (\sum_i a_i\geq3). The total is again at least (s+3).
+
+It follows that every surjective proper colouring has weight at least
+[
+s+\max\{3,k+1\}.
+]
+Since (S\cap B) is a vertex cover of (P_s[B]), (k\geq\tau(B)). This proves the claimed lower bound.
+
+For equality, choose a minimum vertex cover (C\) of (P_s[B]), and set (S=B\cup([s]\setminus B)=[s]\) is not needed; instead take
+[
+S=([s]\setminus B)\cup C.
+]
+This is a vertex cover of (P_s): every edge meeting a singleton position is covered by that position, and every edge with both endpoints in (B) is covered by (C). Moreover (S\cap B=C), so (k=|C|=\tau(B)). Because (s\geq4), every vertex cover of (P_s) has at least two vertices, and its complement is nonempty.
+
+Now colour every spine vertex outside (S) by 1. If (k\geq2), choose two distinct vertices of (C), colour one 3 and one 2, and colour every other vertex of (C) by 2; colour the singleton positions in (S\setminus B) by 0. If (k=1), colour the unique vertex of (C) by 2, choose a distinct singleton position in (S\setminus B) and colour it 3, and colour the remaining singleton positions by 0. If (k=0), choose two distinct vertices of (S), colour them 2 and 3, and colour the remaining vertices of (S) by 0.
+
+At a spine vertex coloured 0 (which necessarily has exactly one leaf), colour its leaf 1. Colour every other leaf 0. This gives a proper surjective four-colouring: colours 1 and 0 occur on the spine complement and its leaves, and colours 2 and 3 occur on the selected spine vertices. Its weight is exactly (s+\max\{3,k+1\}). Thus the lower bound is attained, proving the formula.
+
+Finally, minimizing (k=|S\cap B|) over vertex covers (S\) of (P_s) gives exactly (\tau(P_s[B])). Any such (S\cap B) must cover every edge of the induced subgraph. Conversely, if (C\) is a minimum vertex cover of (P_s[B]), then (S=([s]\setminus B)\cup C) covers every edge of (P_s) and has (S\cap B=C). A path run of length (r) has minimum vertex-cover size \(\lfloor r/2\rfloor\), yielding the displayed run formula.
+
+## Reproducibility and scope
+
+The exact transfer-DP regression is `sims/agent50/weighted_cover_valuation.py`. It enumerates all proper four-colourings through a spine-state dynamic program and compares the first surjective degree with the closed formula in 1,233 cases: all leaf vectors in \(\{1,2,3\}^s\) for (4\leq s\leq6), plus 60 deterministic nonuniform vectors at each (7\leq s\leq9). The experiment is corroboration; the proof above is analytic.
+
+This result supplies a new cross-spine and mixed-leaf lower-degree invariant. It is not a reconstruction theorem: distinct leaf vectors can have the same (B\), and the full coefficient data beyond the valuation remain necessary.
