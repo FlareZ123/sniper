@@ -1,5 +1,7 @@
 # Metered parking: permutation invariance
 
+**Two-arrival exact common-completion refinement (A21, #4208 n23).** [Quadratic hidden-geometry theorem, signed parity certificates and exact-source reproduction](im-results/two-arrival-common-completion-agent21.md). A common initial completion is retained for two literal arrivals; its tail geometry reduces exactly to at most three integer quadratics. This is pointwise at least as strong as twice applying the one-arrival robust minimum. Local signed/mixed row and FIFO oracles passed, but the small-board count bounds did not separate; larger L11/L10 exact runs pending. No new street or original conjecture closure.
+
 ## Adjacent 10→11, n=23 witness compression (Agent 21, 2026-12-15, #4208)
 
 The n=23 all-length comparison remains open. [Pinned ordinary signed-pair workflow](https://github.com/FlareZ123/sniper/actions/runs/49456294502), head `d97563e5a4aeb0a4742dbd78ca37cb1cc205e0fd`, runs the frozen A83 exact solver/oracle and rational all-length witness gate for n=23,t=10/11. Two distinct new author-level quotient constructions extend the witness search rather than duplicating the full-size job.
