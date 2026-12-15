@@ -1,0 +1,45 @@
+name: Agent 72 exact ternary gluing and dimension-seven wall
+on:
+  push:
+    branches:
+      - ci/agent72
+    paths:
+      - '.github/workflows/agent72-ternary-gluing-d7.yml'
+      - 'problems/ternary-box-double-cover/sims/ternary_skeleton_mrv72.cpp'
+      - 'problems/ternary-box-double-cover/sims/replay_skeleton_mrv72.py'
+      - 'problems/ternary-box-double-cover/sims/ternary_exact_glue72.py'
+      - 'problems/ternary-box-double-cover/sims/TernaryGluing72.lean'
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/ternary-box-double-cover/sims
+      - name: Replay arbitrary-hole partition identities
+        run: python3 problems/ternary-box-double-cover/sims/ternary_exact_glue72.py
+      - name: Build and verify exact skeleton census
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -O3 -march=native problems/ternary-box-double-cover/sims/ternary_skeleton_mrv72.cpp -o "$RUNNER_TEMP/skel"
+          python3 problems/ternary-box-double-cover/sims/replay_skeleton_mrv72.py "$RUNNER_TEMP/skel"
+      - name: Install pinned Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\n' "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b" "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check arithmetic charge identities
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/ternary-box-double-cover/sims/TernaryGluing72.lean
