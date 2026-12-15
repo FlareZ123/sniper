@@ -92,6 +92,12 @@ The fixed witnesses contribute only fixed unary signs to the remaining cell prob
 
 ## 6. A reusable affine-rank transfer bound
 
+A local two-atom pair at counts \(n,n+2\) gives both values of the internal edge-parity bit, since
+\[
+\binom{n+2}{2}-\binom n2=2n+1
+\]
+is odd.
+
 Suppose, after the local atom step and conditioning on the exterior data, independent core bits \(X_1,\ldots,X_K\in\mathbb F_2\) remain, with \(0<\gamma\le1/2\) and
 \[
 \mathbb P(X_i=0)\ge\gamma,\qquad \mathbb P(X_i=1)\ge\gamma.
