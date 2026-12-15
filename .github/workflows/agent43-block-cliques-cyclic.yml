@@ -1,0 +1,62 @@
+name: Agent43 odd cyclic block-clique formalization
+on:
+  push:
+    branches: [ci/agent43]
+    paths:
+      - '.github/workflows/agent43-block-cliques-cyclic.yml'
+      - 'problems/central-graph-avd-total-coloring/sims/BlockVD43Cyclic.lean'
+      - 'problems/central-graph-avd-total-coloring/sims/block_cliques_cyclic_agent43.py'
+      - 'scripts/check_lean_text_axioms.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            problems/central-graph-avd-total-coloring/sims/BlockVD43Cyclic.lean
+            problems/central-graph-avd-total-coloring/sims/block_cliques_cyclic_agent43.py
+            scripts/check_lean_text_axioms.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay odd cyclic rows and even-clique spare sets
+        run: |
+          set -euo pipefail
+          python3 problems/central-graph-avd-total-coloring/sims/block_cliques_cyclic_agent43.py | tee "$RUNNER_TEMP/block-cliques-cyclic-replay.txt"
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check cyclic row and missing-label injections
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/central-graph-avd-total-coloring/sims/BlockVD43Cyclic.lean | tee "$RUNNER_TEMP/block-cliques-cyclic-axioms.txt"
+          python3 scripts/check_lean_text_axioms.py "$RUNNER_TEMP/block-cliques-cyclic-axioms.txt" \
+            --declaration BlockVD43Cyclic.add_mod_injective_right \
+            --declaration BlockVD43Cyclic.double_mod_injective \
+            --declaration BlockVD43Cyclic.cyclic_row_injective \
+            --declaration BlockVD43Cyclic.cyclic_missing_injective \
+            --declaration BlockVD43Cyclic.double_mod_ne_zero \
+            --declaration BlockVD43Cyclic.double_mod_ne_two \
+            --allow-axiom propext --allow-axiom Classical.choice --allow-axiom Quot.sound
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent43-block-cliques-cyclic-evidence
+          path: |
+            ${{ runner.temp }}/block-cliques-cyclic-axioms.txt
+            ${{ runner.temp }}/block-cliques-cyclic-replay.txt
+          if-no-files-found: warn

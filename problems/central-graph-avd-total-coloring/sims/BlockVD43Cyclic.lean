@@ -1,0 +1,128 @@
+import Std
+
+/-!
+The cyclic sum coloring of an odd complete graph has row map
+j ↦ i+j (mod q) and missing-label map i ↦ 2i (mod q).
+These kernel-checked lemmas formalize the two injectivity facts used by
+the odd-order cyclic seed and by the even-clique attachment template.
+-/
+
+namespace BlockVD43Cyclic
+
+theorem add_mod_injective_right {q i j k : Nat}
+    (hq : 0 < q) (hj : j < q) (hk : k < q)
+    (h : (i + j) % q = (i + k) % q) : j = k := by
+  by_cases hjk : j ≤ k
+  · have hjq := Nat.mod_add_div (i + j) q
+    have hkq := Nat.mod_add_div (i + k) q
+    have hquot : (i + j) / q ≤ (i + k) / q :=
+      Nat.div_le_div_right (by omega)
+    let d := (i + k) / q - (i + j) / q
+    have hmul : q * d = k - j := by
+      dsimp [d]
+      rw [Nat.mul_sub_left_distrib]
+      omega
+    have hdlt : d < 1 := by
+      have : q * d < q := by omega
+      exact (Nat.mul_lt_mul_left hq).mp (by simpa using this)
+    have hd : d = 0 := by omega
+    have hdiff : k - j = 0 := by simpa [hd] using hmul.symm
+    omega
+  · have hkj : k ≤ j := by omega
+    have hjq := Nat.mod_add_div (i + j) q
+    have hkq := Nat.mod_add_div (i + k) q
+    have hquot : (i + k) / q ≤ (i + j) / q :=
+      Nat.div_le_div_right (by omega)
+    let d := (i + j) / q - (i + k) / q
+    have hmul : q * d = j - k := by
+      dsimp [d]
+      rw [Nat.mul_sub_left_distrib]
+      omega
+    have hdlt : d < 1 := by
+      have : q * d < q := by omega
+      exact (Nat.mul_lt_mul_left hq).mp (by simpa using this)
+    have hd : d = 0 := by omega
+    have hdiff : j - k = 0 := by simpa [hd] using hmul.symm
+    omega
+
+theorem double_mod_injective {q i j : Nat} (hq : q % 2 = 1)
+    (hi : i < q) (hj : j < q)
+    (h : (2 * i) % q = (2 * j) % q) : i = j := by
+  have hqpos : 0 < q := by omega
+  by_cases hij : i ≤ j
+  · have hiq := Nat.mod_add_div (2 * i) q
+    have hjq := Nat.mod_add_div (2 * j) q
+    have hquot : 2 * i / q ≤ 2 * j / q := Nat.div_le_div_right (by omega)
+    let k := 2 * j / q - 2 * i / q
+    have hmul : q * k = 2 * (j - i) := by
+      dsimp [k]
+      rw [Nat.mul_sub_left_distrib]
+      omega
+    have hklt : k < 2 := by
+      have : q * k < q * 2 := by omega
+      exact (Nat.mul_lt_mul_left hqpos).mp this
+    have hmod : (q * k) % 2 = k % 2 := by
+      rw [Nat.mul_mod, hq]
+      simp
+    have hkeven : k % 2 = 0 := by rw [← hmod, hmul]; omega
+    have hkzero : k = 0 := by omega
+    have hdelta2 : 2 * (j - i) = 0 := by simpa [hkzero] using hmul.symm
+    have hdelta : j - i = 0 := by omega
+    omega
+  · have hji : j ≤ i := by omega
+    have hiq := Nat.mod_add_div (2 * i) q
+    have hjq := Nat.mod_add_div (2 * j) q
+    have hquot : 2 * j / q ≤ 2 * i / q := Nat.div_le_div_right (by omega)
+    let k := 2 * i / q - 2 * j / q
+    have hmul : q * k = 2 * (i - j) := by
+      dsimp [k]
+      rw [Nat.mul_sub_left_distrib]
+      omega
+    have hklt : k < 2 := by
+      have : q * k < q * 2 := by omega
+      exact (Nat.mul_lt_mul_left hqpos).mp this
+    have hmod : (q * k) % 2 = k % 2 := by
+      rw [Nat.mul_mod, hq]
+      simp
+    have hkeven : k % 2 = 0 := by rw [← hmod, hmul]; omega
+    have hkzero : k = 0 := by omega
+    have hdelta2 : 2 * (i - j) = 0 := by simpa [hkzero] using hmul.symm
+    have hdelta : i - j = 0 := by omega
+    omega
+
+theorem cyclic_row_injective {q : Nat} (hq : 0 < q) (i : Fin q) :
+    Function.Injective (fun j : Fin q => (i.val + j.val) % q) := by
+  intro j k h
+  apply Fin.ext
+  exact add_mod_injective_right hq j.isLt k.isLt h
+
+theorem cyclic_missing_injective {q : Nat} (hq : q % 2 = 1) :
+    Function.Injective (fun i : Fin q => (2 * i.val) % q) := by
+  intro i j h
+  apply Fin.ext
+  exact double_mod_injective hq i.isLt j.isLt h
+
+theorem double_mod_ne_zero {q i : Nat} (hq : q % 2 = 1)
+    (hi : i < q) (hiz : i ≠ 0) : (2 * i) % q ≠ 0 := by
+  intro h
+  have hzero : (2 * 0) % q = 0 := by simp
+  have heq : (2 * i) % q = (2 * 0) % q := by simpa [hzero] using h
+  have := double_mod_injective hq hi (by omega) heq
+  exact hiz this
+
+theorem double_mod_ne_two {q i : Nat} (hq : q % 2 = 1)
+    (hq3 : 3 ≤ q) (hi : i < q) (hi1 : i ≠ 1) : (2 * i) % q ≠ 2 := by
+  intro h
+  have htwo : (2 * 1) % q = 2 := Nat.mod_eq_of_lt (by omega)
+  have heq : (2 * i) % q = (2 * 1) % q := by simpa [htwo] using h
+  have := double_mod_injective hq hi (by omega) heq
+  exact hi1 this
+
+end BlockVD43Cyclic
+
+#print axioms BlockVD43Cyclic.add_mod_injective_right
+#print axioms BlockVD43Cyclic.double_mod_injective
+#print axioms BlockVD43Cyclic.cyclic_row_injective
+#print axioms BlockVD43Cyclic.cyclic_missing_injective
+#print axioms BlockVD43Cyclic.double_mod_ne_zero
+#print axioms BlockVD43Cyclic.double_mod_ne_two
