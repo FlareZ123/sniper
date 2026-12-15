@@ -65,7 +65,7 @@ No complete light-complement extraction is claimed until this local marked count
 
 ## 4. Finite private-row signature reduction
 
-There is a useful exact reduction if one works with the realized finite private row list \(b_1,\ldots,b_q\) rather than the whole private region. For a candidate label \(x\in M_i\), define its private signature
+There is a useful candidate reduction if one works with the realized finite private row list \(b_1,\ldots,b_q\) rather than the whole private region. Condition first on the pooled candidate locations and the revealed residual sample list, so the signature partition is fixed while the remaining actual/ghost membership bits vary. For a candidate label \(x\in M_i\), define its private signature
 \[
 \sigma(x)=(R(b_1,x),\ldots,R(b_q,x))\in\{\pm1\}^q.
 \]
@@ -75,7 +75,7 @@ Partition the candidate space \(M_i\) into at most \(2^q\) signature cells \(C_s
 \]
 Reveal all candidate labels outside this cell. On the remaining hidden cell, every private row sees the same sign \(s_j\) from each selected label. Consequently its parity constraint is either already inconsistent, or reduces to a prescribed parity of the hidden count \(|D\cap C_s|\): rows with \(s_j=+1\) impose no count condition, and all rows with \(s_j=-1\) must prescribe the same parity. If they do, the single required parity is \(b\).
 
-All revealed labels, including the revealed part of the core, are absorbed into unary targets. The remaining core constraints are the original local core system on \(C_s\), with arbitrary restricted kernel and rate at least \(\delta/2^q\). Therefore the core-only local count-atom theorem, when stated uniformly for each prescribed parity, gives two count atoms of the required parity; because the private rows depend only on that parity on \(C_s\), both atoms satisfy every private-row constraint.
+All revealed labels, including the revealed part of the core, are absorbed into unary targets. The remaining core constraints are the original local core system on \(C_s\), with arbitrary restricted kernel and underlying intensity at least \(\delta/2^q\). Therefore the core-only local count-atom theorem, if it is uniform over the revealed external list and applies to this conditional membership experiment, gives two count atoms of the required parity; because the private rows depend only on that parity on \(C_s\), both atoms satisfy every private-row constraint. This conditional-uniformity requirement is essential: an unconditional Poisson statement alone does not justify conditioning on a signature partition that itself depends on the pooled candidate locations.
 
 This removes the private rows from the *form* of the local theorem, at the cost of replacing the core lower rate \(\delta\) by \(\delta/2^q\). The unresolved quantitative issue is now precise: \(q=|A\cap B_i|\) is Poisson with mean at most \(DJ_0\), and the signature argument needs a lower bound for the local atom mass as a function of \(\delta/2^q\) that can be compared with the Poisson tail of \(q\). Alternatively, a bounded-measure two-space marked theorem may bypass this rate loss. The weighted private-occupancy estimate above controls large \(q\), but by itself does not establish that comparison.
 
