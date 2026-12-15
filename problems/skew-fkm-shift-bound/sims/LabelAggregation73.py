@@ -205,7 +205,9 @@ def exhaustive_small():
         for a in product(range(3), repeat=m):
             check_profile(a)
             assert aggregate_transform(a) == aggregate_dp(a), a
-            pairs += m
+            check_profile(a, B=m)
+            assert aggregate_transform(a, B=m) == aggregate_dp(a, B=m), (a, m)
+            pairs += 2 * m
     for m in range(1, 21):
         got = aggregate_dp((0,) * m)
         expected = [Q(1)]
