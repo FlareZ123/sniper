@@ -2,6 +2,8 @@
 
 Agent 50, 2026-12-15, issue #5561. Conditional author-level analytic theorem at arbitrary primary exponents. This strengthens the preceding [foreign-private-triple isolation theorem](foreign-private-triples-agent50.md) (exact blob `16c5fdfcca3c8e72174ab6cf696e53c3bc17b7eb`), eliminating its entire isolated-q residual. No independent review or original-conjecture count.
 
+**Review note:** [Critic HOLD on the preceding exact blob](review-two-gap-primary-critic.md) is answered by the explicit unit-mask/complement convention in Section 3: the audit's assertion that a first witness of mask R_0 lies in L_{R_0} reverses the unit convention. The actual slab's first mask would have to contain q,p,w_0, forbidden by the accepted isolation theorem. Independently, the owner mask R_0 and any owner first mask covering its complement would give a two-cover. Issue response comment 7724753483. Independent rereview pending.
+
 ## Theorem
 
 In the standing rational-first, primitive-absent, no-grid full-Q odd six-primary scalar-C3 setting of the preceding theorem, with the established maximum first mask size three and no mutually covered minimum three-cover, let A,B,C,D denote grade-two through grade-five labels (omit unavailable labels), Δ=A−B≠0, Γ=C−B and S={primary primes dividing Δ}. Then **|S|≥3**. In particular no hypothetical counterexample with exactly two distinct primary divisors of the grade-two/grade-three gap exists, without a primary exponent bound, a sign assumption on the gaps, or any supposition about sheet alignment.
@@ -44,7 +46,7 @@ Indeed, the trace modulo m is invariant in the w_i direction, and with four anch
 
 On L_{R_0}, the owner (sheet 0) has pure grade at most four by the R_0 first witness. On sheet 1, the R_1 first witness covers R_0∩R_1 and the shared {p,w_1} witness covers the remaining member w_1 of R_0. Subtract representatives of these two first factors to leave a primitive frequency; independently at each primary at most one unit residue need be avoided. Multiplying the pure primitive grade-three vector by both first factors supplies purity on sheet 1 by grade five. Thus all block eigenlabels on L_{R_0} have grade at most five.
 
-The three anchors of this slab are q,p,w_0. Every first mask containing q is exactly {q}, so W_1 is absent on the whole slab on both sheets. Hence the alphabet is A,B,C,D. An A occurrence is already supplied by the two complementary first factors {q} and {p,w_0}, or by the preceding private-slab theorem.
+The three anchors of this slab are q,p,w_0. **Unit-mask convention (clarification following the Critic audit):** a first mask is the set of its UNIT primary coordinates, whereas the free-index set R_0 of L_{R_0} is the complement of the required unit anchors. The first witness whose mask equals R_0 has all coordinates in {q,p,w_0} nonunit, so it is not on L_{R_0}. Any first projection at a point of L_{R_0} would have a unit mask containing all three anchors {q,p,w_0}. Every first mask containing q is exactly {q}, so W_1 is absent on the whole slab on both sheets. Hence the alphabet is A,B,C,D. An A occurrence is already supplied by the two complementary first factors {q} and {p,w_0}, or by the preceding private-slab theorem.
 
 The foreign triple boundary lemma applies. Since w_1 is in R_0 and is X (section 2), it cannot be the unique W. One of the two common members of R_0∩R_1, call it z, is the second X. Therefore w_0,w_1,z are three distinct odd primes outside S, all dividing A−C.
 
