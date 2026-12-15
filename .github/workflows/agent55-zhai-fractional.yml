@@ -1,0 +1,43 @@
+name: Agent 55 Zhai fractional-orbit independent replay
+
+on:
+  push:
+    branches:
+      - ci/agent55
+    paths:
+      - ".github/workflows/agent55-zhai-fractional.yml"
+      - "problems/zhai-asymptotic-density/im-results/fractional-finite-orbit-agent18.md"
+      - "problems/zhai-asymptotic-density/sims/FractionalOrbit18.lean"
+      - "problems/zhai-asymptotic-density/sims/check_finite_orbit_fractional18.py"
+      - "problems/zhai-asymptotic-density/sims/review_agent104_farey.py"
+      - "problems/zhai-asymptotic-density/sims/FractionalOrbit18Review.lean"
+
+permissions:
+  contents: read
+
+jobs:
+  fractional-orbit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay exact rational orbit metrics and inverse-gap identities
+        run: python3 problems/zhai-asymptotic-density/sims/check_finite_orbit_fractional18.py
+      - name: Independently stress the Farey envelope and active-prefix geometry
+        run: python3 problems/zhai-asymptotic-density/sims/review_agent104_farey.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strictly check the proof arithmetic core
+        run: lean --trust=0 --error=hasSorry problems/zhai-asymptotic-density/sims/FractionalOrbit18.lean
+      - name: Strictly check the independent L-shape lemma
+        run: lean --trust=0 --error=hasSorry problems/zhai-asymptotic-density/sims/FractionalOrbit18Review.lean
