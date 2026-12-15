@@ -1,8 +1,8 @@
-name: Agent86 CDH effective expansions and exact slope certificates
+name: Agent86 CDH quadratic endpoint certificates
 on:
   push:
     branches: [ci/agent86]
-    paths: ['.github/workflows/agent86-cdh-effective.yml']
+    paths: ['.github/workflows/agent86-cdh-quadratic.yml']
 permissions:
   contents: read
 jobs:
@@ -14,19 +14,19 @@ jobs:
         with:
           ref: ${{ github.sha }}
           sparse-checkout: |
-            /problems/chaudhary-diethelm-hashemishahraki-first-zeros/formal/MLAsymptotic86.lean
-            /problems/chaudhary-diethelm-hashemishahraki-first-zeros/formal/MLExplicit86.lean
+            /problems/chaudhary-diethelm-hashemishahraki-first-zeros/formal/MLQuadratic86.lean
+            /problems/chaudhary-diethelm-hashemishahraki-first-zeros/sims/ml_quadratic86.py
             /problems/chaudhary-diethelm-hashemishahraki-first-zeros/sims/ci_si86.py
           sparse-checkout-cone-mode: false
-      - name: Pinned exact rational slope certificate
+      - name: Pinned exact rational derivative-series replay
         shell: bash
         run: |
           set -euo pipefail
           P=problems/chaudhary-diethelm-hashemishahraki-first-zeros
-          test "$(git hash-object "$P/formal/MLAsymptotic86.lean")" = bfa3464835ca75e6f6bc1d0a5e789b68aa8d0d73
-          test "$(git hash-object "$P/formal/MLExplicit86.lean")" = babf6d0069f9472a5c8c3c263e03503f9cd9601d
+          test "$(git hash-object "$P/formal/MLQuadratic86.lean")" = 61f49ff7b48ad71bdb023f2aedca1fd2471b4676
+          test "$(git hash-object "$P/sims/ml_quadratic86.py")" = 2e6b8efeb321818fd2bd2198e3c0398d298f6ce5
           test "$(git hash-object "$P/sims/ci_si86.py")" = 0c6d972f50405773cc809c82c5b873c0ecd73342
-          python -u "$P/sims/ci_si86.py"
+          python -u "$P/sims/ml_quadratic86.py"
       - name: Install pinned Lean
         shell: bash
         run: |
@@ -41,12 +41,8 @@ jobs:
           set -euo pipefail
           P=problems/chaudhary-diethelm-hashemishahraki-first-zeros/formal
           lean --version
-          for name in MLAsymptotic86 MLExplicit86; do
-            lean --trust=0 --error=hasSorry -DwarningAsError=true "$P/$name.lean" | tee "/tmp/$name.log"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true "$P/MLQuadratic86.lean" | tee /tmp/MLQuadratic86.log
+          for name in beta1 beta2 betaDiagonal; do
+            grep -Fx "'MLQuadratic86.$name' does not depend on any axioms" /tmp/MLQuadratic86.log
           done
-          for name in geomDerivative_identity geomDerivative_remainder logCoefficients inversionCoefficients slopeLower; do
-            grep -Fx "'MLAsymptotic86.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/MLAsymptotic86.log
-          done
-          for name in boundaryConstants residualConstants lowTaylorIdentity lowTail logConstants; do
-            grep -Fx "'MLExplicit86.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/MLExplicit86.log
-          done
+          grep -Fx "'MLQuadratic86.tailConstants' depends on axioms: [propext, Classical.choice, Quot.sound]" /tmp/MLQuadratic86.log
