@@ -1,0 +1,48 @@
+name: Agent109 Sun lifted zero-sum audit and p17 frontier
+on:
+  push:
+    branches:
+      - ci/agent109-6206
+    paths:
+      - 'problems/sun-rank-two-lifted-zero-sums/im-results/sharper-lattice-stability-cutoff-agent65.md'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/SunStability65.lean'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/check_sun_stability65.py'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/quotient17-exact-agent146.cpp'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/quotient17-plane3-agent146.cpp'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/agent109_issue6206_ci.sh'
+      - '.github/workflows/agent109-sun-6206.yml'
+permissions:
+  contents: read
+jobs:
+  audit-and-p17:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Run exact arithmetic, kernel and p17 regressions
+        shell: bash
+        run: |
+          set -o pipefail
+          bash problems/sun-rank-two-lifted-zero-sums/sims/agent109_issue6206_ci.sh 2>&1 | tee "$RUNNER_TEMP/sun6206.log"
+      - name: Preserve audit transcript
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent109-sun6206-audit
+          path: ${{ runner.temp }}/sun6206.log
+          if-no-files-found: warn
