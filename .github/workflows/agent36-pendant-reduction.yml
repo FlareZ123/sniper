@@ -1,10 +1,11 @@
-name: Agent36 exact pendant-block reduction
+name: Agent36 exact Kemeny lollipop proof obligations
 on:
   push:
     branches:
       - ci/agent36
     paths:
       - 'problems/kemeny-edge-derivative-extrema/sims/pendant_reduction36.py'
+      - 'problems/kemeny-edge-derivative-extrema/sims/lollipop_interpolation36.py'
       - '.github/workflows/agent36-pendant-reduction.yml'
 permissions:
   contents: read
@@ -14,5 +15,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/kemeny-edge-derivative-extrema/sims
       - name: Exact rational finite obligations
         run: python3 problems/kemeny-edge-derivative-extrema/sims/pendant_reduction36.py
+      - name: Exact universal polynomial coefficient certificate
+        run: python3 problems/kemeny-edge-derivative-extrema/sims/lollipop_interpolation36.py
