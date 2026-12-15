@@ -1,0 +1,33 @@
+name: Agent 71 online Abelian composition formal check
+
+on:
+  push:
+    branches:
+      - ci/agent71
+    paths:
+      - .github/workflows/agent71-online-abelian-composition.yml
+      - .github/actions/setup-pinned-lean/action.yml
+      - problems/online-abelian-thue-game/sims/AbelianComposition71.lean
+
+permissions:
+  contents: read
+
+jobs:
+  lean-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Compile with strict Lean options
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o problems/online-abelian-thue-game/sims/AbelianComposition71.olean problems/online-abelian-thue-game/sims/AbelianComposition71.lean
+      - name: Replay kernel proof
+        run: |
+          set -euo pipefail
+          LEAN_PATH=problems/online-abelian-thue-game/sims leanchecker --verbose AbelianComposition71
