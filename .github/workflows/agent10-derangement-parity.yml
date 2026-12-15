@@ -1,0 +1,84 @@
+name: Agent10 derangement parity gaps
+on:
+  push:
+    branches: ['ci/agent10']
+    paths:
+      - 'problems/long-cycle-eulerian-interlacing/sims/finite_derangement10.cpp'
+      - 'problems/long-cycle-eulerian-interlacing/sims/check_derangement_mixture10.cpp'
+      - 'problems/long-cycle-eulerian-interlacing/sims/DerangementLiteral10.lean'
+      - 'problems/long-cycle-eulerian-interlacing/sims/DerangementMargins10.lean'
+      - '.github/workflows/agent10-derangement-parity.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/long-cycle-eulerian-interlacing/sims
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel checks and source pins
+        run: |
+          set -euxo pipefail
+          p=problems/long-cycle-eulerian-interlacing/sims
+          test "$(git hash-object "$p/finite_derangement10.cpp")" = a17d33235d9acd4a765785b32d0817b9b1c62311
+          test "$(git hash-object "$p/check_derangement_mixture10.cpp")" = 1866c98276a1bcd62bc45d733b225a88d9eb4db4
+          test "$(git hash-object "$p/finite_eulerian_review10.cpp")" = 304b9486b9329b546d533c64cb2c82ff0dc4da28
+          test "$(git hash-object "$p/DerangementLiteral10.lean")" = d4841dcd90308fba7037d4e1ac763abd2cf1621f
+          test "$(git hash-object "$p/DerangementMargins10.lean")" = a0befb8f3809ae09b9111845d44ed5f28369f032
+          mkdir -p result
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true "$p/DerangementMargins10.lean" | tee result/margins.log
+          lean --trust=0 --error=hasSorry -DwarningAsError=true "$p/DerangementLiteral10.lean" | tee result/literal.log
+          python3 - <<'PY'
+          import re
+          names = {'logarithmic_majorants','exponential_majorants','coefficient_mass','central_cancellation','leading_normalization','reverse_remainder','distant_derivative','forward_increments','reverse_increments','alphabet_one','exceptional_tail'}
+          observed=set()
+          for line in open('result/margins.log'):
+              m=re.fullmatch(r"'DerangementMargins10\.(\w+)' (?:depends on axioms: \[(.*)\]|does not depend on any axioms)\n",line)
+              assert m,line
+              assert m[1] not in observed
+              assert set(filter(None,(m[2] or '').split(', '))) <= {'propext','Classical.choice','Quot.sound'}
+              observed.add(m[1])
+          assert observed==names,(observed,names)
+          names={'n2','n3','n4','n5','n6','n7'}
+          observed=set()
+          for line in open('result/literal.log'):
+              m=re.fullmatch(r"'DerangementLiteral10\.(\w+)' does not depend on any axioms\n",line)
+              assert m,line
+              assert m[1] not in observed
+              observed.add(m[1])
+          assert observed==names,(observed,names)
+          PY
+      - name: Exact finite root allocation and common negative point
+        run: |
+          set -euxo pipefail
+          p=problems/long-cycle-eulerian-interlacing/sims
+          sudo apt-get update
+          sudo apt-get install -y libgmp-dev
+          g++ -std=c++17 -O3 "$p/finite_derangement10.cpp" -lgmpxx -lgmp -o "$RUNNER_TEMP/derangement"
+          "$RUNNER_TEMP/derangement" 128 2>&1 | tee result/finite.log
+          grep -F 'odd=63, even>=6=62, certified roots=7936, sign checks=206691' result/finite.log
+          g++ -std=c++17 -O3 "$p/check_derangement_mixture10.cpp" -lgmpxx -lgmp -o "$RUNNER_TEMP/mixed"
+          "$RUNNER_TEMP/mixed" | tee result/mixed.log
+          grep -F '2015 represented rows' result/mixed.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: derangement-parity10
+          path: result/
+          retention-days: 30

@@ -2,6 +2,9 @@ name: Agent10 generalized mixed-time capacity
 on:
   push:
     branches: ['ci/agent10']
+    # Restrict the legacy 17-shard experiment to its actual input changes.
+    paths:
+      - 'problems/affine-partition-singletons/sims/**'
 jobs:
   exact:
     name: ${{ matrix.tag }} ${{ matrix.lo }}-${{ matrix.hi }}
