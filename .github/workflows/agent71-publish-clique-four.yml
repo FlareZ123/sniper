@@ -1,0 +1,56 @@
+name: Agent71 guarded exact-four checkpoint
+on:
+  push:
+    branches: [ci/agent71]
+    paths:
+      - '.github/workflows/agent71-publish-clique-four.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent71'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          AGENT: 'agent71'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent71-d2-20261215T0323Z-independent-8f72'
+          CLAIMED_AT: '2026-12-15T03:23:37.879Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        shell: bash
+        run: |
+          set -euo pipefail
+          choose() {
+            git fetch --no-tags --depth=1 origin main >&2
+            old="$(git rev-parse "FETCH_HEAD:problems/maghsoudi-miraftab-suda-approx-mpf/im-results/clique-excess-charge-agent71.md" 2>/dev/null || true)"
+            new="$(git rev-parse "FETCH_HEAD:problems/maghsoudi-miraftab-suda-approx-mpf/im-results/clique-four-agent71.md" 2>/dev/null || true)"
+            if [ "$new" = '068929786891f48e6b8197fa733a1b887c98b426' ]; then
+              echo already
+            elif [ "$old" = '6154828b70251d1fc99c560de11ae82049b33db3' ]; then
+              echo faf2f6d810190d3a019b454e3f95ada2504aa299
+            else
+              echo d2a1e078623b442417ef034501ab1dd01bc087c5
+            fi
+          }
+          export PREPARED="$(choose)"
+          if [ "$PREPARED" = already ]; then echo "Exact proof already present; no mutation."; exit 0; fi
+          if python3 scripts/publish_research_checkpoint.py; then exit 0; fi
+          old_prepared="$PREPARED"
+          export PREPARED="$(choose)"
+          if [ "$PREPARED" = already ]; then echo "Exact proof concurrently published."; exit 0; fi
+          # Retry only a concurrently landed, exact prior checkpoint.
+          test "$old_prepared" != "$PREPARED"
+          python3 scripts/publish_research_checkpoint.py
