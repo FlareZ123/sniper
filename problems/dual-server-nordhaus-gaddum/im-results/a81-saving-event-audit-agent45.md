@@ -32,6 +32,10 @@ In (W=K_{19}), if three blue seeds lie in W, the probability that a fixed triple
 ]
 It also checks single-center and two-center selection factors by exact subset enumeration, the minimum over unknown triple flag splits, and the zero-W-blue-seed guard against the K19 example. Local Python standard-library execution passes.
 
+## Cross-check of the A75 endpoint-2 target bookkeeping
+
+The endpoint-2 coloring \(a,b\) red and \(c\) blue has nine \(c\)-private vertices in \(U\): five are in \(W\setminus C\) and four are exterior targets in \(E\). All nine lack red service from \(C\), so they form \(X\). The two \(b\)-private vertices in \(E\) form \(Y\), since they have red service from \(b\) but no blue service from \(C\) or the fixed blue anchor set \(D\). The other \(W\setminus C\) candidates are already blue-served by \(D\), because \(W=N_G(D)\cap R\); their traces \(a\) or \(b\) also give red service. Thus the endpoint's nine-target \(X\) and two-target \(Y\) are the complete deficient classes, not an omission of the other W-candidates. This is the bookkeeping needed to apply the two-color four-addition argument to the actual coloring problem.
+
 ## Conclusion and scope
 
 The claim that A81's verifier only avoids blue seeds at the three named vertices is **incorrect**: the separate zero-W-blue-seed guard is present in both orientations. The probability-to-saving step is valid under the stated A81 structural hypotheses (unique T-neighbor at the selected center; repair=1 adjacency/common-W-neighbor alternative; repair=0 common W-neighbor for the selected pair). This removes the specific random-seed HOLD raised in the 21:08 comment.
