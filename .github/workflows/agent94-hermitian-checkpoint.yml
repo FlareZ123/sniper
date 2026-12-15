@@ -3,6 +3,12 @@ on:
   push:
     branches:
       - ci/agent94
+    paths:
+      - 'problems/finite-induced-saturation-flip/sims/hermitian_tree94.py'
+      - 'problems/finite-induced-saturation-flip/sims/HermitianTree94.lean'
+      - 'problems/finite-induced-saturation-flip/im-results/hermitian-tree-grafts-agent94.md'
+      - 'scripts/publish_research_checkpoint.py'
+      - 'scripts/result_records.py'
 permissions:
   contents: read
 jobs:
