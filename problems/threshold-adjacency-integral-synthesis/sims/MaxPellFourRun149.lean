@@ -1,4 +1,5 @@
 import Lean.Elab.Tactic.Omega
+import Lean.Elab.Tactic.Ring
 
 def MaxQuarticT (a b c : Int) : Int := 2 * (a + c - 2)
 def MaxQuarticU (a b c : Int) : Int := -4 * (a + b*c + c - 1)
