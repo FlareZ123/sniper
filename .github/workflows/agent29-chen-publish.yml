@@ -1,0 +1,34 @@
+name: Agent29 guarded Chen publication
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - '.github/workflows/agent29-chen-publish.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '5a3483a1222936cbe69f5d703f4876c0a42c1073'
+          AGENT: 'agent29'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent29-d4-20261215-discovery-6b95a1'
+          CLAIMED_AT: '2026-12-15T05:55:43.187Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"agents/agent29/.lease.json":"9e84f7825b180cb0e38980006e9616a129969a7f"}'
+        run: python3 scripts/publish_research_checkpoint.py
