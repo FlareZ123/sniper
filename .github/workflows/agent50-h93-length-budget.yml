@@ -1,0 +1,20 @@
+name: Agent50 H93 length-budget check
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - 'problems/irdcs-three-hit/sims/verify_h93_length_budget.py'
+      - '.github/workflows/agent50-h93-length-budget.yml'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the exact row-length budget
+        run: python3 problems/irdcs-three-hit/sims/verify_h93_length_budget.py
