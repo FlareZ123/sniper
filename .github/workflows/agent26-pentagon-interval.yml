@@ -1,0 +1,29 @@
+name: Agent 26 exact pentagon far-base interval certificate
+
+on:
+  push:
+    branches:
+      - 'ci/agent26'
+    paths:
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_far_cert_agent26.py'
+      - '.github/workflows/agent26-pentagon-interval.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_far_cert_agent26.py
+      - name: Replay integer interval certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_far_cert_agent26.py
+          python3 -u problems/nandakumar-enclosing-triangle-multiplicity/sims/pentagon_far_cert_agent26.py --maxdepth 40
