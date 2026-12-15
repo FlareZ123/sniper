@@ -156,4 +156,24 @@ theorem adjacent_square_covariance (x x1 : Int) :
   simp only [Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub]
   omega
 
+
+def homogeneousBaseFlux : Rat := (8 : Rat) / 20
+def homogeneousSeamFlux : Rat := (8 : Rat) / 24
+def homogeneousSeamCoeff : Rat := (192 : Rat) / 240
+
+def homogeneousOriginalResidual : Rat :=
+  (192 : Rat) / 200 * 0 - (homogeneousBaseFlux - homogeneousBaseFlux)
+
+def homogeneousLowerResidual : Rat :=
+  homogeneousSeamCoeff * 2 - (homogeneousSeamFlux - homogeneousBaseFlux)
+
+def homogeneousUpperResidual : Rat :=
+  homogeneousSeamCoeff * (-2) - (homogeneousBaseFlux - homogeneousSeamFlux)
+
+theorem homogeneous_original_row_exact : homogeneousOriginalResidual = 0 := by decide
+
+theorem homogeneous_hybrid_lower_obstruction : homogeneousLowerResidual = 5 / 3 := by decide
+
+theorem homogeneous_hybrid_upper_obstruction : homogeneousUpperResidual = -(5 / 3) := by decide
+
 end EvenHeightBentSeam10
