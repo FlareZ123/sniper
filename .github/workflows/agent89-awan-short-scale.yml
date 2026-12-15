@@ -1,0 +1,37 @@
+name: Agent89 exact short-scale Awan fan certificates
+on:
+  push:
+    branches: [ci/agent89]
+    paths:
+      - '.github/workflows/agent89-awan-short-scale.yml'
+      - 'problems/awan-sumset-popularity/sims/awan89_dual.py'
+      - 'problems/awan-sumset-popularity/sims/awan89_small.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/awan-sumset-popularity/sims/
+      - name: Verify pinned engines and compile
+        run: |
+          set -euxo pipefail
+          cd problems/awan-sumset-popularity/sims/
+          test "$(git hash-object top_fan119.py)" = "d6fc0872bf14bd5f840409c860392fe221719103"
+          test "$(git hash-object fast109.py)" = "a16aa74d0ad234d24304ad8b05f2b4390e247526"
+          test "$(git hash-object weighted109.py)" = "821b14cc4970f7e4571519947559bf25d8fe6eb5"
+          test "$(git hash-object rank3_109.cpp)" = "74ac4955ee915c8507d18a5bcc3697ed98caa933"
+          g++ -O3 -std=c++17 rank3_109.cpp -o rank3_109
+      - name: Exact rational and finite-field certificate replay
+        run: |
+          set -euxo pipefail
+          python3 -u problems/awan-sumset-popularity/sims/awan89_small.py 4 ${{ matrix.shard }}
