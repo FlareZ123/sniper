@@ -31,4 +31,4 @@ jobs:
           cat /tmp/enum.log
           test "$(wc -l < /tmp/exceptions.txt)" -eq 19002
           echo '4231ac5bf4672fb5a0818646f139bf3d55a64eb0f6a42698ffb44e41808df1e9  /tmp/exceptions.txt' | sha256sum -c
-          /tmp/check_basis /tmp/exceptions.txt witnesses.txt
+          /tmp/check_basis witnesses.txt < /tmp/exceptions.txt
