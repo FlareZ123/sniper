@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Exact regression for the tree path-partition / major-vertex b-matching formula."""
-from itertools import combinations
 import networkx as nx
 
 
