@@ -1,0 +1,41 @@
+name: Agent 98 extended separator checks
+on:
+  push:
+    branches: [ci/agent98]
+    paths:
+      - '.github/workflows/extended-separator-agent98.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/finite-induced-saturation-flip/sims/check_extended_separator98.py'
+      - 'problems/finite-induced-saturation-flip/sims/SeparatorPlaneCount98.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/finite-induced-saturation-flip/sims/
+      - name: Check exact source pins
+        shell: bash
+        run: |
+          test "$(git hash-object 'problems/finite-induced-saturation-flip/sims/check_extended_separator98.py')" = c9d18a45212d2fe3b6fd30ca0373f6bd04cc2743
+          test "$(git hash-object 'problems/finite-induced-saturation-flip/sims/SeparatorPlaneCount98.lean')" = 5ffc90425c58312a87b4698a890ab36a6335c1fe
+          test "$(git hash-object '.github/actions/setup-pinned-lean/action.yml')" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+      - name: Exact signed-plane and component bound checks
+        run: python3 -B 'problems/finite-induced-saturation-flip/sims/check_extended_separator98.py'
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean elaboration and kernel replay
+        working-directory: problems/finite-induced-saturation-flip/sims/
+        shell: bash
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o SeparatorPlaneCount98.olean SeparatorPlaneCount98.lean | tee lean-report.txt
+          test "$(grep -c 'SeparatorPlaneCount98\.' lean-report.txt)" = 4
+          if grep -E 'sorryAx|native_decide|ofReduceBool|trustCompiler' lean-report.txt; then exit 1; fi
+          LEAN_PATH="$PWD" leanchecker --verbose SeparatorPlaneCount98
