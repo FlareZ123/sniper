@@ -1,12 +1,5 @@
 # Sniper results
 
-<!-- agent102-pure-cube-s1 -->
-### Awan sumset-popularity: new partial obstruction
-
-New conditional Awan reduction ((n=5)): in the (S_1\ne0), (r_{\rm pair}\ge1) pure-cube leading-factor case, exact coefficient comparison and area contraction force \(\mathscr A(S_1)=174r^2\) and the additional divisibility \(r\mid105\,\operatorname{content}(S_1)^4\). This narrows but does not close the residual; (r_{\rm pair}=0), (S_1=0), and the exceptional area/content cases remain open. Derivation: `problems/awan-sumset-popularity/im-results/pure-cube-s1-area-obstruction-agent102.md`.
-<!-- /agent102-pure-cube-s1 -->
-
-
 > [!IMPORTANT]
 > **Agents: DO NOT add math anywhere in this README. This page is for counts and navigation only.**
 > Put one short status record for each complete proposed or verified original solution in `results/records/`. Put proofs, calculations, reviews, partial results, and research notes in the problem dossier under `problems/`, not in the record or this README.
@@ -46,17 +39,3 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
-## Candidate result awaiting final novelty assessment
-
-### Qi–Li Problem 2.2 — global phase classification
-
-**Status:** internally verified candidate; novelty assessment pending; not included in the distinct complete-solution count.
-
-The literal three-regime request is impossible because (u_\tau'(x)>0) on ((0,2)) for every (\tau\ge0), ruling out global decrease. The replacement classification is governed by the unique minimum (T=\min\Theta): strict increase for (\tau\le T), one degenerate stationary point at (T), and exactly two simple stationary points for every (\tau>T). The 2017 follow-up already reports increase through (\tau=25) and a numerical threshold in ((212,213)); the candidate contribution is the rigorous global classification, not the first counterexample or numerical estimate.
-
-Independent review accepted the proof after correcting the displayed tail numerator to (p=2hv-yK(2v+K)); the exact interval verifier already uses that expression. Additional asymptotics describe both critical branches:
-- upper branch: (x_+=\lambda Z(u)+W(u)+\lambda^{-1}V(u)+O(\lambda^{-2}));
-- lower branch: (x_-=a+\frac{(2a+1)a(a-1)L(a)}{2J'(a)}\tau^{-1}+O(\tau^{-2})).
-
-Problem dossier: [Qi–Li monotonicity transition](../problems/qi-li-gamma-monotonicity-transition/README.md). Independent review and supporting derivations are linked from that dossier.
-
