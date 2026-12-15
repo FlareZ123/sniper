@@ -16,7 +16,7 @@ PAIRS = list(combinations(range(N), 2))
 TRIPLES = list(combinations(range(N), 3))
 QUADS = list(combinations(range(N), 4))
 QIDX = {q: i for i, q in enumerate(QUADS)}
-PRIME = 1_000_003
+PRIMES = (1_009, 65_521, 1_000_003)
 
 
 def sorted_sign(items):
@@ -134,8 +134,9 @@ def main():
     assert len(matrix) == 330 and len(matrix[0]) == 210
     for row in matrix:
         assert sum(a * b for a, b in zip(row, sigma)) == 0
-    rank = rank_mod(matrix)
-    assert rank == 209, rank
+    ranks = [rank_mod(matrix, prime) for prime in PRIMES]
+    assert ranks == [209, 209, 209], ranks
+    rank = ranks[0]
     # rank_Q >= rank_Fp = 209; nonzero sigma in ker(D) gives rank_Q <= 209.
     # Therefore the real kernel is exactly span_R{sigma}.
 
