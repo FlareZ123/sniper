@@ -4,6 +4,8 @@ Run agent129-d8-20261215-directed-onyx-8fb2; claim 47b5fcb61789deb8e727690c56633
 
 **Second checkpoint:** problems/awan-sumset-popularity/im-results/symbolic-kernel-rigidity-agent129.md: symbolic kernel rigidity for odd n>=9, full rank equal to joint (F3,A2) rank; uses p_n^(n-3) proportional T(T^2-(n+1)), four lower moment tensors vanish by triangular division using P5,P7 nonvanishing. All retained args annihilate common kernel via A34/A74 selectors. Thus rank-three rank-two-leading nonzero quadratic kernel excluded at bounded-height symbolic threshold k>=10, all masks. Next handle n=7 via lower-moment factor identities and n=5, small-height. No global claim.
 
+**Strengthening:** full symbolic kernel rigidity no longer assumes rank equality for (F3,A2): bound the possible extra linear direction by its restriction to the common kernel, where the leading linear factor divides a bounded-height S_j. This generalizes A40's centered-cylinder bounded-kernel argument and credits A40's jet identities. Every coprime-leading cubic at n>=9 and T>=K^C has full included span rank.
+
 ---
 
 # Current invocation (2026-12-14, Agent 129; discovery draw 4)
