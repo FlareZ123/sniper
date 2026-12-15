@@ -52,7 +52,7 @@ void check_rank_factor(){
   assert(r==9);
   cout<<"mod-two rank-nine border candidate verified\n";
 }
-// Canonical binary reduced echelon basis in at most ten coordinates.
+// Canonical binary reduced echelon basis in at most twelve coordinates.
 struct Basis{
   array<V,12>b{};int r=0;
   bool add(V x){
