@@ -48,6 +48,35 @@ This bound is independent of the height window and in particular applies to the 
 \]
 The estimate is not uniform O(1): the divisor product can grow, and this argument does not prove that the sequence restriction forces it to remain bounded. It also does not construct levels attaining the divisor bound.
 
+## The exceptional p=5 local refinement
+
+The divisor bound can be sharpened when \(5\mid m\). Since \(A(n)\equiv n^2\pmod5\), one has \(A(n)^2\equiv n^4\in\{0,1\}\pmod5\). If \(5\mid m\), then \(5\mid A(a)^2+A(b)^2\), so both summands must be \(0\pmod5\); hence \(5\mid a,b\). Write \(a=5u,b=5v\). Then
+\[
+ A(5u)=5C(u),\qquad C(u)=5u^2+5u+1\equiv1\pmod5.
+\]
+Consequently
+\[
+ A(a)^2+A(b)^2=25(C(u)^2+C(v)^2),\qquad
+ C(u)^2+C(v)^2\equiv2\pmod5.
+\]
+Thus \(v_5(2m)=2\), so \(v_5(m)=2\) exactly. Also \(B(5u)\equiv1\pmod{125}\), by \(24B(5u)+1=A(5u)^2\); therefore every represented level with \(5\mid m\) satisfies \(D\equiv2\pmod{125}\). In particular, \(D\equiv2\pmod5\) but \(D\not\equiv2\pmod{125}\) is an obstruction to representation.
+
+In \(\mathbb Z[i]\), \(5=(2+i)(2-i)\). Because \(A(a)+iA(b)\) is divisible by \(5\), and its norm has 5-adic valuation exactly two, the Gaussian primes \(2+i\) and \(2-i\) must each occur exactly once. Of the three allocations for the exponent \(v_5(m)=2\), only the balanced allocation is possible. Define
+\[
+ P_5(m)=
+ \begin{cases}
+ P(m)/3,&5\mid m,\\
+ P(m),&5\nmid m.
+ \end{cases}
+\]
+The refined bound is therefore
+\[
+ \boxed{R_h(D)\le\left\lfloor\frac{P_5(12D+1)+1}{2}\right\rfloor.}
+\]
+When \(5\mid m\), the quotient \(P(m)/3\) is integral because the 5-factor in \(P(m)\) is exactly \(v_5(m)+1=3\).
+
+A small exact example is \(D=1127,h=10\), with the unique admissible pair \((a,b)=(5,10)\). Here \(m=13525=5^2\cdot541\), \(541=21^2+10^2\) is prime, \(P(m)=6\), and \(P_5(m)=2\). The unrestricted sum-of-two-squares equation has three positive unordered representations, whereas the refined bound is one and the original region has exactly one pair. Also \(D\equiv2\pmod{125}\). The Lean and C++ artifacts check the arithmetic forcing and this finite witness; the Gaussian allocation count remains the classical factorization argument.
+
 ## Exact witnesses and finite diagnostics
 
 A wide-band non-Pell double level is
@@ -72,9 +101,9 @@ with all four primes congruent to 1 modulo 4. Thus \(P(m)=16\), \(r_2(2m)=64\), 
 
 The existing Pell family in [Agent 125's near-diagonal analysis](near-diagonal-pell-agent125.md) supplies infinitely many levels with multiplicity at least two; its seed \(D=23535\), \(h=24\), has pairs \((14,24)\) and \((17,23)\). Thus a universal bound of one is false. Agent 109 independently proves at most two representations in the smaller band \(V\le H(D)^{5/8}/4\); see [the fixed-level curvature estimate](quartic-curvature-agent109.md). The new witness is outside that band.
 
-The exact C++ census `sims/awan_squares63.cpp` checks every pair in the stated region at \(h=2275\) and \(h=10000\), verifies the sum-of-squares identity for every enumerated pair, and finds respectively 38 and 81 repeated levels, with maximum multiplicity exactly two in both finite windows. Relative to the exact split \(V\le H(D)/8\) versus \(V>H(D)/8\), the repeated levels split as `(below, mixed, above) = (0,15,23)` at \(h=2275\) and `(6,40,35)` at \(h=10000\). It also checks the two displayed witnesses and the prime factorization above. These are exhaustive finite computations only; they do not prove a global multiplicity bound.
+The exact C++ census `sims/awan_squares63.cpp` checks every pair in the stated region at \(h=2275\) and \(h=10000\), verifies the sum-of-squares identity for every enumerated pair, and finds respectively 38 and 81 repeated levels, with maximum multiplicity exactly two in both finite windows. Relative to the exact split \(V\le H(D)/8\) versus \(V>H(D)/8\), the repeated levels split as `(below, mixed, above) = (0,15,23)` at \(h=2275\) and `(6,40,35)` at \(h=10000\). It also checks the two displayed witnesses, the prime factorization above, and the unique h=10 five-adic example. These are exhaustive finite computations only; they do not prove a global multiplicity bound.
 
-The Lean file `sims/AwanSquareReduction63.lean` kernel-checks the polynomial identity, the difference/monotonicity and injectivity facts, and the exact sum-of-squares reduction. It does not formalize the classical Gaussian factorization formula or the analytic divisor estimate.
+The Lean file `sims/AwanSquareReduction63.lean` kernel-checks the polynomial identity, the difference/monotonicity and injectivity facts, and the exact sum-of-squares reduction. It also kernel-checks the p=5 divisibility forcing and the exact modulo-125 consequence; it does not formalize the classical Gaussian factorization formula or the analytic divisor estimate.
 
 ## What remains open
 
