@@ -1,0 +1,44 @@
+name: Agent133 overlap fixed-phase algebraic series
+on:
+  push:
+    branches:
+      - ci/agent133
+    paths:
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/OverlapPhases133.lean.gz.b64'
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/phases133.py.gz.b64'
+      - '.github/workflows/agent133-overlap-phases.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/ehrenborg-overlapping-321-cycles/sims
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Exact fixed-phase formulas and generic structural lemmas
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/ehrenborg-overlapping-321-cycles/sims
+          test "$(git hash-object OverlapPhases133.lean.gz.b64)" = 20ec5b3f69d2f6c49b2a00c9f72c4cc4f04b15d7
+          test "$(git hash-object phases133.py.gz.b64)" = 059087a38baf6a3d2231e23070a3b70e489c86e0
+          test "$(git hash-object fast321.py.gz.b64)" = 205ac530eed777b38a3399c1c257aa21909e5b7d
+          for f in OverlapPhases133.lean phases133.py fast321.py; do base64 -d "$f.gz.b64" | gzip -d > "$RUNNER_TEMP/$f"; done
+          cd "$RUNNER_TEMP"
+          echo "bdf3c40b980f8fc3d3bca74848f5aa5c695f6561df12322a0b313dd188330812  OverlapPhases133.lean" | sha256sum -c
+          echo "be48bacc94ffa015a105b9bb0ae7c931b5866a215afce8ba210f4562e152935e  phases133.py" | sha256sum -c
+          echo "c44601eeb290828e772f2f9e5d4e6f9131b9211e874449b0c5ab83be22c629ea  fast321.py" | sha256sum -c
+          lean --trust=0 -DwarningAsError=true OverlapPhases133.lean | tee lean.log
+          test "$(grep -c '^.OverlapPhases133\.' lean.log)" = 20
+          ! grep -E 'sorryAx|Lean.ofReduceBool' lean.log
+          python3 phases133.py | tee python.log
+          grep -F 'FIXED_PHASE_133_OK closed=26 forward_stable=44 backward_stable=34 threshold_values=160' python.log
