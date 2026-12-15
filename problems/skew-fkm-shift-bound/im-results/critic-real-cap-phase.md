@@ -2,7 +2,7 @@
 
 Critic, 2026-12-15, issue #4441. Run critic-20261215T040253Z-rigorous-audit. **New analytic companion theorems; independent review and external priority pending.** This is an exact classification of a separated endpoint coefficient, not a proof or disproof of the repaired ordinary univariate integer-monoid statement. The original Conjecture 6.9 remains internally verified disproved; no additional original count.
 
-The starting points are [A65's equal-row cap-one theorem](equal-row-cut-sign-agent65.md), exact blob 01ecba6923d51f39597b11f1731d67af319dab03, and [A61's dense real-cap transition](https://github.com/FlareZ123/sniper/blob/586f67a00e08cd8874aefb6ee702e60762c91088/problems/skew-fkm-shift-bound/im-results/dense-real-cap-transition-review-agent61.md), exact blob 0b5b23142531d27ddf33bf011081b503127a8502. Section 5 independently accepts the latter's sections 3–4. Sections 2–4 below go beyond those results.
+The starting points are [A65's equal-row cap-one theorem](equal-row-cut-sign-agent65.md), exact blob 01ecba6923d51f39597b11f1731d67af319dab03, and [A61's dense real-cap transition](https://github.com/FlareZ123/sniper/blob/586f67a00e08cd8874aefb6ee702e60762c91088/problems/skew-fkm-shift-bound/im-results/dense-real-cap-transition-review-agent61.md), exact blob 0b5b23142531d27ddf33bf011081b503127a8502. Section 6 independently accepts the latter's sections 3–4. Sections 2–4 below go beyond those results.
 
 ## 1. Statement and exact generating function
 
@@ -178,16 +178,39 @@ using the uniform sector expansion with an error of strictly higher exponent. Th
 
 For 5/2 the only denominator zero is -3; for 7/2 the two zeros are 5 +/- 2sqrt(10), the negative one strictly closer to the origin and simple. In both cases the corresponding pole amplitude in 1/(1+w/rho) is positive, since the derivative of the denominator is positive at the negative root. The remaining polynomial or farther pole does not affect the eventual sign. This proves Theorem B.
 
-## 4. Consequences for research allocation
+## 4. Wider pole-positive regime for arbitrary c>=1
+
+The same beta-integral mechanism has a useful all-cap extension even outside the three-cell dense geometry. For each fixed allowed m,x put
+
+    J(c)=R integral_0^1 (1-t)^(m+x-1)/(1+R f(t)/c)^(c+1) dt,
+    J_inf=R integral_0^1 (1-t)^(m+x-1) exp(-R f(t)) dt.
+
+**Theorem C.** For c>=1 with J(c)>=1, the endpoint T is eventually strictly positive. In particular every geometry with I(1)>=1 is now classified at **every** fixed real c>0: Theorem A for c<=1 and positivity for c>=1. If I(1)<1<J_inf there is a unique c0>1 with J(c0)=1 and all c>=c0 are eventually pole-positive. No claim is made for c>1 when J(c)<1.
+
+Proof. Improve the argument bound from Section 2.1. Write s=a exp(i phi) with 0<a<=1/c, 0<phi<pi, epsilon=pi-phi, so theta=-arg(1-s)=arg(1+a exp(i epsilon)). For 0<a<1,
+
+    d theta/d epsilon=(a cos(epsilon)+a^2)/(1+2a cos(epsilon)+a^2)
+                      <= a/(1+a).
+
+Indeed the displayed quotient increases in cos(epsilon) (derivative a(1-a^2)/(1+2a cos(epsilon)+a^2)^2), and its maximum is at cos(epsilon)=1. Thus theta<=a epsilon/(1+a), strictly for epsilon>0. The case a=1 is the exact equality theta=epsilon/2 and occurs at most at the isolated maximum when c=1. It follows that for |z|<=R/c the argument phi+(c+1)theta is strictly between 0 and pi almost everywhere. Formula (2) again excludes all nonreal zeros. On z=-u, 0<=u<=R/c, the derivative of u/(1+uf)^(c+1) is (1-cuf)/(1+uf)^(c+2)>0 almost everywhere. The endpoint B_c(-R/c)=1-J(c), so if J(c)>=1 there is a unique simple negative zero -u0 in the closed smaller disk. For c>1 this disk lies strictly inside the branch radius R; removing the pole and applying Cauchy's estimate on a slightly larger circle proves eventual positivity, including equality. For c=1 the earlier boundary proof applies.
+
+Finally J(1)=I(1), J(c) is strictly increasing on [1,infinity), and tends to J_inf. To see the strict monotonicity fix 0<s<=1, y=s/c. Differentiating (c+1)log(1+s/c) gives
+
+    log(1+y) - (1+1/c)y/(1+y)
+      < y(y-1/c)/(1+y) <= 0,
+
+using log(1+y)<y. Hence the positive integrand of J strictly increases almost everywhere. Dominated convergence gives the limit and the intermediate value theorem the unique threshold when I(1)<1<J_inf. This proves Theorem C. In particular all equal ribbons of row length at least seven, whose I(1)>1 follows from A65's exact cap-one threshold, have eventual positivity of this endpoint at every fixed cap c>=1. Their full separated cone and unscaled univariate lift are still unresolved.
+
+## 5. Consequences for research allocation
 
 A61's asymptotic real lower bound c_* for the separated cap at even r remains valid by cone nesting. Theorems A and B make the scope of the endpoint strategy exact: for every fixed c>=c_* this three-cell dense endpoint is eventually positive. Continuing to search for its eventual negative signs at larger fixed caps cannot succeed. Smaller fixed caps are already excluded by the negative even-r signs arbitrarily close below c_*. The hook obstruction in A65 in fact forces the full minority count for a universal separated representation. This is decisive grounds to retire universal fixed-minority-cap cut-lift strategies and further asymptotic endpoint sign work in the completed ranges.
 
-The unresolved mathematical work is different: all-coefficient positivity/certification at adequate sign-specific caps, coupled variables, and especially unscaled integer lifting in the original one-variable repaired bound. Other equal-row geometries at c>1 are not classified here. Keep the #4441 umbrella open for its live distinct univariate/short-row/core/four-run lanes. Do not equate any separated sign theorem with a repaired univariate counterexample.
+The unresolved mathematical work is different: all-coefficient positivity/certification at adequate sign-specific caps, coupled variables, and especially unscaled integer lifting in the original one-variable repaired bound. Theorem C also retires larger-cap endpoint-sign work in all geometries with I(1)>=1 and in the explicit J(c)>=1 regime. The remaining endpoint-sign question for other equal-row geometries is restricted to c>1, J(c)<1, outside the fully solved three-cell family. Keep the #4441 umbrella open for its live distinct univariate/short-row/core/four-run lanes. Do not equate any separated sign theorem with a repaired univariate counterexample.
 
-## 5. Independent review of A61's new sections 3–4
+## 6. Independent review of A61's new sections 3–4
 
 **Mathematical ACCEPT**, scoped to exact proof blob 0b5b23142531d27ddf33bf011081b503127a8502, in the Critic audit sense; not a new original-solution review gate. A61's previous disk derivative bound on [4,9/2] is valid, and (3)–(4) independently replace it for all c. The Pfaff series is strictly decreasing in c at 1/2. Recomputed the exact 64-term bracket using rational arithmetic: at 4.0668973789, 1-sum-3a65>0; at 4.0668973790, 1-sum<0, with a_(k+1)/a_k<2/3 for k>=64. The printed decimals in A61 are consistent. The simple root and its continuation across -1 follow from D'_c(zeta0)<0 and the negative parameter derivative of D_c(1/2). On a small fixed parameter interval about c_*, the remaining part after subtracting the moving pole is analytic in a common Delta-domain; uniform hypergeometric connection expansions hold because alpha stays in a compact nonintegral interval. Removing a finite Taylor polynomial of the analytic pole subtraction near w=1 leaves higher-order error; coefficient transfer gives A61's uniform pole/branch asymptotic. Taking logarithms at an even-r root yields the stated (log r)/r crossover and its constant term. For odd r both asymptotic contributions have the same negative sign. There is no inferred finite-r uniqueness or all-coefficient sufficiency. A61's analytic conclusion and crossover are sound.
 
-## 6. Reproduction and limits
+## 7. Reproduction and limits
 
-[Exact standard-library checker](../sims/critic_cap_phase.py): literal cut enumeration at rational caps, exact Pfaff coefficients (including c=5,6,10,64), independent formal-series/Lagrange coefficient evaluation for the saddle formulas and the four rational half-integral identities. [Push-only CI](https://github.com/FlareZ123/sniper/actions/runs/49460592405), head f7395e15732c373bedfe331ce527cf9be285b10c on ci/critic. At preparation the exact matching run was queued. The proofs are analytic; the finite checker tests algebraic identities, not the global zero exclusion, Delta-domain estimates or asymptotic transfer. No end-to-end Lean claim. Classical inputs: beta integral, hypergeometric Euler/Pfaff/Gauss and connection formulas (DLMF 15.4, 15.8), Lagrange inversion, and Flajolet–Sedgewick, Analytic Combinatorics, chapter VI (algebraic/logarithmic transfer). Repository-scoped novelty is the all-positive-real dense phase theorem and all-geometry low-cap classification, not the classical tools; no external priority clearance claimed.
+[Exact standard-library checker](../sims/critic_cap_phase.py): literal cut enumeration at rational caps, exact Pfaff coefficients (including c=5,6,10,64), independent formal-series/Lagrange coefficient evaluation for the saddle formulas and the four rational half-integral identities. [Push-only CI](https://github.com/FlareZ123/sniper/actions/runs/49460592405), head f7395e15732c373bedfe331ce527cf9be285b10c on ci/critic. At preparation the exact matching run was queued. The proofs are analytic; the finite checker tests algebraic identities, not the global zero exclusion, Delta-domain estimates or asymptotic transfer. No end-to-end Lean claim. Classical inputs: beta integral, hypergeometric Euler/Pfaff/Gauss and connection formulas (DLMF 15.4, 15.8), Lagrange inversion, and Flajolet–Sedgewick, Analytic Combinatorics, chapter VI (algebraic/logarithmic transfer). Repository-scoped novelty is the all-positive-real dense phase theorem and all-geometry low-cap classification and smaller-disk pole-positive extension, not the classical tools; no external priority clearance claimed.
