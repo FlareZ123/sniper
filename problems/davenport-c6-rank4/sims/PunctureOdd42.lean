@@ -270,6 +270,57 @@ theorem puncture_completion {n : Nat} (g : Fin n) (ys : Fin n → Point) (is : L
     simp only [Bool.true_eq_false,ite_false]
     exact hs
 
+-- Binary admissibility is complement-closed whenever the complete binary
+-- list sums to zero, as for the twelve designated family-B types.
+abbrev BPoint := Fin 4 → Fin 2
+local instance : Std.Associative (fun (a b : Fin 2) => a+b) := ⟨by decide⟩
+local instance : Std.Commutative (fun (a b : Fin 2) => a+b) := ⟨by decide⟩
+
+def binarySum {n : Nat} (bs : Fin n → BPoint) (b : Fin n → Bool) (is : List (Fin n)) : BPoint :=
+  fun k => is.foldr (fun i r => (if b i then bs i k else 0)+r) 0
+
+theorem binary_complement_sum {n : Nat} (bs : Fin n → BPoint) (b : Fin n → Bool) (is : List (Fin n)) (k : Fin 4) :
+  binarySum bs b is k + binarySum bs (compMask b) is k = binarySum bs (fun _ => true) is k := by
+  induction is with
+  | nil => rfl
+  | cons i is ih =>
+    simp only [binarySum,List.foldr_cons,compMask] at ih ⊢
+    have hc : b i = false ∨ b i = true := by cases b i <;> simp
+    simp at ih
+    rcases hc with h|h <;> simp [h,Fin.zero_add] <;> rw [← ih] <;> ac_rfl
+
+def binaryZero {n : Nat} (bs : Fin n → BPoint) (is : List (Fin n)) (b : Fin n → Bool) : Prop :=
+  ∀ k, binarySum bs b is k = 0
+
+theorem binary_zero_complement {n : Nat} (bs : Fin n → BPoint) (is : List (Fin n))
+  (ht : binaryZero bs is (fun _ => true)) (b : Fin n → Bool) (hb : binaryZero bs is b) :
+  binaryZero bs is (compMask b) := by
+  intro k
+  have h := binary_complement_sum bs b is k
+  rw [hb k,ht k,Fin.zero_add] at h
+  exact h
+
+/-- The actual rank-free puncture interpolation completion: any finite
+indexed binary label list with total binary sum zero, any odd-coordinate
+labels, any degree<=3 polynomial, and any omitted position. The omitted-mask
+evaluations and the eleven probes suffice for the complete signed evaluations. -/
+theorem binary_puncture_eleven {n : Nat} (g : Fin n) (bs : Fin n → BPoint) (ys : Fin n → Point)
+  (is : List (Fin n)) (p : List Monomial) (c : Point)
+  (ht : binaryZero bs is (fun _ => true)) (hc : totalSum ys is = negPoint (addPoint c c))
+  (h0 : polyEval p (addPoint c zeroPoint)=0)
+  (he : ∀ i, polyEval p (addPoint c (basis i)) + polyEval p (addPoint c (negPoint (basis i)))=0)
+  (hp : ∀ i j : Fin 4, i<j → polyEval p (addPoint c (pairProbe i j)) + polyEval p (addPoint c (negPoint (pairProbe i j)))=0)
+  (known : ∀ b, binaryZero bs is b → b g = false → polyEval p (negPoint (maskSum ys b is)) = if ∀ i, b i = false then 1 else 0) :
+  ∀ b, binaryZero bs is b → polyEval p (negPoint (maskSum ys b is)) =
+    if b g = false then (if ∀ i, b i = false then 1 else 0) else
+      -(if ∀ i, compMask b i = false then 1 else 0) := by
+  exact puncture_completion g ys is p c hc (binaryZero bs is) (binary_zero_complement bs is ht)
+    (centered_cubic_odd_probe p c h0 he hp) known
+
+#print axioms binary_complement_sum
+#print axioms binary_zero_complement
+#print axioms binary_puncture_eleven
+
 #print axioms complement_sum
 #print axioms mask_reflect
 #print axioms puncture_completion
