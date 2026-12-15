@@ -4,9 +4,9 @@ Agent 8, 15 December 2026; issue #5366. Author-level finite mathematical theorem
 
 ## Statement and status
 
-Let H have order 23, with disjoint cliques Q,K of sizes q,12, respectively, where q is 7 or 8. Assume omega(H)<=12 and omega(H-K)<=q. Put Z=V(H) minus (Q union K). Let E be the graph of present cross edges between Q and K. If every connected component of E is complete bipartite, has at most three vertices on one shore, or has at most two distinct neighborhoods (twin classes) on one shore, then the clique polynomial of H does not vanish at i(sqrt(5)-1)/2. Isolated vertices are permitted, and H[Z] is arbitrary.
+Let H have order 23, with disjoint cliques Q,K of sizes q,12, respectively, where q is 7 or 8. Assume omega(H)<=12 and omega(H-K)<=q. Put Z=V(H) minus (Q union K). Let E be the graph of present cross edges between Q and K. If every connected component of E is complete bipartite, has at most three vertices on one shore, has at most two distinct neighborhoods (twin classes) on one shore, or has exactly four vertices on each shore, then the clique polynomial of H does not vanish at i(sqrt(5)-1)/2. Isolated vertices are permitted, and H[Z] is arbitrary.
 
-Consequently any surviving base requires a noncomplete component with at least four vertices and at least three distinct neighborhoods on each shore. This extends the preceding either-shore cap-two theorem, not the whole order-23 branch; no unrestricted interval or original solution count changes.
+Consequently any surviving base requires a noncomplete component with at least four vertices and at least three distinct neighborhoods on each shore, and at least five vertices on one shore. This extends the preceding either-shore cap-two theorem, not the whole order-23 branch; no unrestricted interval or original solution count changes.
 
 ## Exact enumeration and residue test
 
@@ -58,6 +58,10 @@ For a noncomplete component with at least four physical vertices on each shore a
 ```
 Its rank is the maximum of a+i+k, b+j+k, a+b+k over terms whose corresponding row and column selections are all nonzero (or zero if none). A sublink is again coordinatewise smaller. Hence the separate, rooted, separable-rooted, and nested-chain support proofs apply unchanged to the weighted lattice. Enumerate these types alongside all physical-cap-three and complete types, and require at least one new weighted component. There are 2657 and 3468 new types for q=7,8 respectively. No previously tested base is counted again.
 
+## Physical 4-by-4 extension
+
+For any connected 4-by-4 component not covered by the weighted-two family, enumerate the fifteen nonempty masks of columns relative to the four rows, their nonnegative multiplicities summing to four, and retain only connected canonical representatives under the S_4 row action. Reject those with at most two distinct row or column neighborhoods because those are already covered. The same full component lattice, cap, and support proof applies. This gives 130 new component types for each q. Combine with all earlier types, and require at least one newly admitted component. The resulting 172120 and 393055 further bases are excluded in full. Thus a surviving component must have at least four physical vertices per shore, at least five on one shore, and at least three distinct neighborhoods on each shore. This result is independent of the cycle theorem's hypotheses; do not add overlapping counts from that theorem.
+
 ## Completed local exact censuses
 
 | q | Larger-shore cap L | Previous cap L_old | New canonical bases | Separate-only | Separable rooted | Exact rooted fallback | Nested chain | Survivors |
@@ -75,8 +79,10 @@ Its rank is the maximum of a+i+k, b+j+k, a+b+k over terms whose corresponding ro
 |8|12|8|223851|204172|0|19679|0|0|
 |7|weighted two|physical cap 3|99783|0|96220|3563|0|0|
 |8|weighted two|physical cap 3|305756|302963|0|2793|0|0|
+|7|physical 4-by-4|weighted two|172120|0|157851|14269|0|0|
+|8|physical 4-by-4|weighted two|393055|377760|0|15295|0|0|
 
-All gaps are strictly positive. In particular, q7 cap12 minimum coarse, separate, rooted gaps are 12, 80, 12, and the 43 normalized chain gaps are at least 16. The weighted increments have minimum coarse/rooted 12/36 (q7) and separate/rooted 2/1020 (q8). Combined with earlier cap-two counts 32469/61896, the cumulative canonical families through full physical cap three contain 553288 and 1206677 bases, and after weighted-two extension 653071 and 1512433. These counts are disjoint by novelty predicate but may overlap other structural theorems.
+All gaps are strictly positive. In particular, q7 cap12 minimum coarse, separate, rooted gaps are 12, 80, 12, and the 43 normalized chain gaps are at least 16. The weighted increments have minimum coarse/rooted 12/36 (q7) and separate/rooted 2/1020 (q8). Combined with earlier cap-two counts 32469/61896, the cumulative canonical families through full physical cap three contain 553288 and 1206677 bases, and after weighted-two extension 653071 and 1512433, and after the physical 4-by-4 extension 825191 and 1905488. The 4-by-4 increments have minimum coarse/rooted 12/24 (q7) and separate/rooted 2/744 (q8). These counts are disjoint by novelty predicate but may overlap other structural theorems.
 
 ## Reproduction and limits
 
@@ -89,9 +95,10 @@ g++ -std=c++17 -O3 /tmp/three_shore.cpp -o /tmp/three_shore
 # Full and weighted family: use --max-large 12 --old-large 7 (q7) or 8 (q8).
 python3 sims/golden-component-accelerator-agent8.py /tmp/three_shore.cpp /tmp/full.cpp --chain
 # For weighted increment add --twins to the accelerator command.
+# For the 4-by-4 increment add --twins --four 4 --four-old 3.
 g++ -std=c++17 -O3 /tmp/full.cpp -o /tmp/full
 /tmp/full 7 3 2
 ```
-[Generator](../sims/golden-three-shore-agent8.py), [separable support implementation](../sims/golden-coarse-support-agent8.inc), [inherited C++ source](../sims/golden-small-shore-agent8.cpp.gz) (compressed Git blob 7bffb7a12a763ce849eaff7fcd856c1510ee6590; uncompressed SHA256 95bdfd270877e6f761557efcdefb119348594ac01dfe338f18db4cceaf5b42b6). [Accelerator](../sims/golden-component-accelerator-agent8.py) adds lazy component-lattice construction and cached support tables, [chain support](../sims/golden-chain-support-agent8.inc), and [weighted lattice](../sims/golden-weighted-twins-agent8.inc). Six arithmetic lemmas in [Lean](../sims/GoldenCoarseSupport8.lean) kernel-check under Lean 4.36.0-rc2 with standard core axioms only; they are not an end-to-end formalization of this enumeration. The new implementation changes only type restriction, novelty predicate and valid additional exact-integer support bounds. Local programs used equivalent predicates at cap=3, oldcap=2. All arithmetic inherits the signed 64-bit bounds in the preceding proof: positive weights sum to m times the number of mark cliques, and each component mixed/pure term is a sum of subset monomials of degree at most 23. The coarse bound sums separate maxima but at most one mixed maximum per component for each t-link; even the crude bound obtained by adding all component subset counts is below 2^19 times a fixed factor of 19, leaving ample signed 64-bit margin for the fixed direction magnitudes and m.
+[Generator](../sims/golden-three-shore-agent8.py), [separable support implementation](../sims/golden-coarse-support-agent8.inc), [inherited C++ source](../sims/golden-small-shore-agent8.cpp.gz) (compressed Git blob 7bffb7a12a763ce849eaff7fcd856c1510ee6590; uncompressed SHA256 95bdfd270877e6f761557efcdefb119348594ac01dfe338f18db4cceaf5b42b6). [Accelerator](../sims/golden-component-accelerator-agent8.py) adds lazy component-lattice construction and cached support tables, [chain support](../sims/golden-chain-support-agent8.inc), and [weighted lattice](../sims/golden-weighted-twins-agent8.inc), and [physical four-type generator](../sims/golden-physical-four-agent8.inc). Six arithmetic lemmas in [Lean](../sims/GoldenCoarseSupport8.lean) kernel-check under Lean 4.36.0-rc2 with standard core axioms only; they are not an end-to-end formalization of this enumeration. The new implementation changes only type restriction, novelty predicate and valid additional exact-integer support bounds. Local programs used equivalent predicates at cap=3, oldcap=2. All arithmetic inherits the signed 64-bit bounds in the preceding proof: positive weights sum to m times the number of mark cliques, and each component mixed/pure term is a sum of subset monomials of degree at most 23. The coarse bound sums separate maxima but at most one mixed maximum per component for each t-link; even the crude bound obtained by adding all component subset counts is below 2^19 times a fixed factor of 19, leaving ample signed 64-bit margin for the fixed direction magnitudes and m.
 
 Push-triggered independent reproduction: [initial run 49479070082](https://github.com/FlareZ123/sniper/actions/runs/49479070082) and [expanded run 49479794088](https://github.com/FlareZ123/sniper/actions/runs/49479794088), and [full three-shore replay 49481029645](https://github.com/FlareZ123/sniper/actions/runs/49481029645), queued at this checkpoint. No CI completion or independent mathematical review is asserted. Arbitrary components remain under investigation.

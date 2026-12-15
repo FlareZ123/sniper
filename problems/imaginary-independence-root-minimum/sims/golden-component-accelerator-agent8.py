@@ -7,6 +7,8 @@ p.add_argument("input",type=Path)
 p.add_argument("output",type=Path)
 p.add_argument("--chain",action="store_true")
 p.add_argument("--twins",action="store_true")
+p.add_argument("--four",type=int,default=0)
+p.add_argument("--four-old",type=int,default=3)
 a=p.parse_args()
 s=a.input.read_text()
 def replace(old,new):
@@ -37,4 +39,8 @@ if a.twins:
     replace('void ensure_type(int id){',Path(__file__).with_name('golden-weighted-twins-agent8.inc').read_text()+'\nvoid ensure_type(int id){')
     replace('if(z.full||max(z.a,z.b)<9)return;', 'if(z.full||max(z.a,z.b)<9||(!z.c.empty()&&z.c[0]==-1))return;')
     replace('init();gentypes();rec(q,12,0,zero,false);','init();gentypes();for(auto&c:types)c.novel=false;gentwins();rec(q,12,0,zero,false);')
+if a.four:
+    assert a.twins and 3<=a.four_old<a.four<=12
+    replace('void ensure_type(int id){',Path(__file__).with_name('golden-physical-four-agent8.inc').read_text()+'\nvoid ensure_type(int id){')
+    replace('gentwins();rec(q,12,0,zero,false);',f'gentwins();for(auto&c:types)c.novel=false;genfour({a.four},{a.four_old});rec(q,12,0,zero,false);')
 a.output.write_text(s)
