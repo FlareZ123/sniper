@@ -32,3 +32,6 @@ At the time of this earlier work, the refined all-order identity was still open 
 
 
 The direct-succession work is now split into two targets: [a candidate direct maximum-insertion generating tree](../23-1-4-direct-succession-rule/README.md) and [the still-open exact Callan-tree-compatible successor rule](../23-1-4-callan-compatible-direct-rule/README.md).
+
+
+The direct maximum-insertion candidate's authoritative proof is in [the partial-theorem manuscript](../23-1-4-direct-succession-rule/results/maximum-insertion-active-sites.md).
