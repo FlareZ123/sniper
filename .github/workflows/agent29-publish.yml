@@ -1,0 +1,34 @@
+name: Agent29 guarded n24 checkpoint publication
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - '.github/workflows/agent29-publish.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '8bc9e5afc8c95499108a0010a1a63dd7e9aa85a7'
+          AGENT: 'agent29'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent29-d17-20261215T012310261Z-review-sable-90e1'
+          CLAIMED_AT: '2026-12-15T01:23:10.263Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/metered-permutation-invariance/im-results/n24-count-growth-agent118.md":"eab8e9beca061651e59e83c64efdbbb52ada6ad2","problems/metered-permutation-invariance/im-results/count24-agent118/lower.log":"85a419873b9b2b8197932877566420f39c6a2341","problems/metered-permutation-invariance/im-results/count24-agent118/upper.log":"8177a4b9aefc98583f222a345ddaf251747d549d","problems/metered-permutation-invariance/sims/count_ferrers118.cpp":"fba5a767e608da4c4f93dc52c17f6cf6d01b4a67","problems/metered-permutation-invariance/sims/rate_ferrers118.cpp":"2bd19687cb5d8ad7064e112e588a4dd3842d2a32"}'
+        run: python3 scripts/publish_research_checkpoint.py
