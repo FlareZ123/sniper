@@ -23,7 +23,7 @@ b_i=\sum_{a\in F_i}a,\qquad 2b_i=\sum_{a\in J_i}a,
 \]
 and pairwise distinct nonzero images \(\bar b_i\) in \(G/R\), where \(R\) is finite. Infinite Ramsey applied to the distance coloring gives a common distance, but the source explicitly notes it may be zero and is not prescribed. That is the unresolved obstruction.
 
-## New reduction: one nonzero homogeneous distance gives every target
+## Finite-R certificate branch: one nonzero homogeneous distance gives every target
 
 Write \(\langle x,y\rangle=\sum_jx_jy_j\), so
 \[
@@ -41,7 +41,7 @@ Q(s_n-s_m)=2k(c-d)=kt_0.
 \]
 If \(t_0\ne0\), choose \(k\in\{1,\ldots,p-1\}\) representing \(t/t_0\) in \(\mathbb F_p^*\). This gives the prescribed distance \(t\).
 
-**Reduction obtained.** It is enough to find a nonzero homogeneous Gram distance \(c-d\) among the disjoint-support certificates of Theorem 7.1. The block argument handles every target from that one subsequence. It does not resolve the case where the only available infinite homogeneous certificate geometry is isotropic (\(c=d\)).
+**Finite-R reduction obtained.** Within the finite-R branch of the Theorem 7.1 proof, it is enough to find a nonzero homogeneous Gram distance \(c-d\) among the disjoint-support certificates. The block argument handles every target from that one subsequence. It does not resolve the isotropic case \(c=d\). The source's separate infinite-R branch, where \(R\) itself gives an unrestricted infinite sumset, is not covered by this certificate argument: one must still determine whether \(R\) contains the required equilateral sets or whether a quotient/coset construction can supply them.
 
 ## Ambient geometry is not the obstruction
 
@@ -54,7 +54,7 @@ For every odd prime \(p\), the set of squares has size \((p+1)/2\); Cauchy–Dav
 
 ## Next decisive obligation
 
-Prove or refute that positive upper density of \(\mathcal P(A)\) forces a nonzero homogeneous Gram distance among the Theorem 7.1 certificates. Analyze the isotropic alternative \(Q(b_i-b_j)=0\): it makes all pairwise differences totally singular, but it is not yet known here to contradict positive density or certificate maximality. Do not count the ambient construction or conditional block reduction as a solution.
+Two distinct branches remain. First, in the infinite-R case of Theorem 7.1, determine whether the repeatable-representation subgroup \(R\) necessarily contains an infinite equilateral set at every nonzero distance, or whether the R-saturated subset-sum set permits a quotient/coset construction. Second, in the finite-R case, prove or refute that positive upper density forces a nonzero homogeneous Gram distance among the disjoint-support certificates. The isotropic alternative \(Q(b_i-b_j)=0\) makes all pairwise differences totally singular, but is not yet known here to contradict positive density or certificate maximality. Do not count the ambient construction or either conditional reduction as a solution.
 
 ## Source
 
