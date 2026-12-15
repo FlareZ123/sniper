@@ -12,4 +12,3 @@
 
 **Registration:** [Authoritative internally verified record](../../../results/records/davenport-c10-rank4.md). The dossier, portfolio, record and scoreboard counts were updated atomically in the same commit.
  
-**Registration handoff:** main ref compare-and-swap updates of prepared atomic record + scoreboard commits repeatedly returned errors under concurrent writes. No verified-count or candidate-count change was made. This file is the durable candidate-record draft; the actual dossier and all proof/Lean artifacts are on main. Director should register the exact-value candidate at the authoritative index atomically, after checking for duplicate entries and current count; if eligible review B is complete, register directly as internally verified with both review pins and scoped source priority evidence. Do not copy stale scoreboard content from prepared commits.
