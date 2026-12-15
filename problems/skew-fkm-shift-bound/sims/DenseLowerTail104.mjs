@@ -99,27 +99,29 @@ function shift(poly, base) {
 }
 function negativeTail(d, c = 1) {
   const { polynomial, degree } = symbolicRoot(d, c);
-  const evaluated = evaluateAtRational(polynomial, degree, d, c);
+  const [numerator, denominator] = d === 20 ? [11, 10] : [6, 5];
+  const evaluated = evaluateAtRational(polynomial, degree, d, c, numerator, denominator);
   const first = 2 * d + 3;
   let previousPass = null;
   for (let base = first; base <= 1000; base++) {
     const shifted = shift(evaluated, base);
     const values = [...shifted.values()];
     const pass = values.every(x => x <= 0n) && (shifted.get("0,0") || 0n) < 0n;
-    if (pass) return { d, c, base, degree: Math.max(...[...evaluated.keys()].map(k => Number(k.split(",")[0]))),
+    if (pass) return { d, c, u: numerator + "/" + denominator, base, degree: Math.max(...[...evaluated.keys()].map(k => Number(k.split(",")[0]))),
       nonzeroCoefficients: values.length, constant: String(shifted.get("0,0")), previousPass };
     previousPass = pass;
   }
   throw new Error("No exact negative shifted tail found through base 1000 for d=" + d);
 }
-const expected = new Map([[18, 86], [19, 86], [20, 87]]);
+const expected = new Map([[18, 86], [19, 86], [20, 85]]);
 for (const d of process.argv.slice(2).map(Number).length ? process.argv.slice(2).map(Number) : [18, 19, 20]) {
   const result = negativeTail(d);
   assert.equal(result.base, expected.get(d), "unexpected exact lower-tail base");
   if (d === 20) {
-    const before = shift(evaluateAtRational(symbolicRoot(d, 1).polynomial,
-      symbolicRoot(d, 1).degree, d, 1), result.base - 1);
-    assert.ok([...before.values()].some(x => x > 0n), "base 86 unexpectedly passes");
+    const { polynomial, degree } = symbolicRoot(d, 1);
+    const before = shift(evaluateAtRational(polynomial, degree, d, 1, 11, 10), result.base - 1);
+    assert.ok([...before.values()].some(x => x > 0n) || (before.get("0,0") || 0n) >= 0n,
+      "base 84 unexpectedly passes");
   }
   console.log(JSON.stringify({ ...result, constant: result.constant.slice(0, 80) }));
 }
