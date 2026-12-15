@@ -1,4 +1,4 @@
-name: Agent84 endpoint proof replay
+name: Agent84 bipartite cyclomatic edge hardness
 on:
   push:
     branches:
@@ -9,34 +9,41 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 12
-    env:
-      LEAN_VERSION: 4.36.0-rc2
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: |
-            problems/metric-dimension-cycle-rank
-      - name: Install pinned Lean
+          sparse-checkout: problems/metric-dimension-cyclomatic-fpt
+      - name: Pinned Lean 4.36.0-rc2
+        shell: bash
         run: |
           set -euo pipefail
-          curl -fsSL "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst" -o /tmp/lean.tar.zst
-          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst" | sha256sum -c -
+          v=4.36.0-rc2
+          curl -fsSL "https://github.com/leanprover/lean4/releases/download/v$v/lean-$v-linux.tar.zst" -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
           tar --zstd -xf /tmp/lean.tar.zst -C /tmp
-          echo "/tmp/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
-      - name: Frozen author proof and independent exact characterization
-        working-directory: problems/metric-dimension-cycle-rank
+          echo "/tmp/lean-$v-linux/bin" >> "$GITHUB_PATH"
+      - name: Exact source pins and strict Lean
+        working-directory: problems/metric-dimension-cyclomatic-fpt/sims/
+        shell: bash
         run: |
           set -euo pipefail
-          test "$(git hash-object im-results/endpoint-two-layer-agent128.md)" = c4579e79aa2bb2f3adc92dfddd44b06bc210737f
-          test "$(git hash-object sims/EndpointTwoLayer128.lean.gz)" = 245e55940fd59ce5c2d9972ccee86613f39062b9
-          test "$(git hash-object sims/EndpointReview84.lean)" = a0c3a46f2155309048906703a5440666de4fa5f4
-          echo "2b8b337eced290a54259e58baeadf52a58677edd9dbc73383c67aa7f125d08df  sims/EndpointTwoLayer128.lean.gz" | sha256sum -c -
-          gzip -dc sims/EndpointTwoLayer128.lean.gz >/tmp/EndpointTwoLayer128.lean
-          echo "903abd4d38cddd3fca8cc69934d75041d4a266ba92874bf01d7a5fda6594aa3c  /tmp/EndpointTwoLayer128.lean" | sha256sum -c -
-          lean --version
-          lean --trust=0 --error=hasSorry -DwarningAsError=true /tmp/EndpointTwoLayer128.lean | tee /tmp/author.log
-          lean --trust=0 --error=hasSorry -DwarningAsError=true sims/EndpointReview84.lean | tee /tmp/review.log
-          test "$(grep -c 'depends on axioms\|does not depend on any axioms' /tmp/author.log)" = 10
-          test "$(grep -c 'depends on axioms\|does not depend on any axioms' /tmp/review.log)" = 6
-          ! grep -E 'sorryAx|ofReduceBool|implemented_by' /tmp/author.log /tmp/review.log
-          echo 'PASS: frozen author 10, independent review 6'
+          test "$(git hash-object CyclomaticHardness2.lean.gz)" = f4eff9ff2fd8aaf58468236a2a62ffd27eb4b2db
+          test "$(git hash-object CyclomaticCompanions.lean.gz)" = 3f253fbb435d34b0139aaadb4f6d46ecc6cc78b1
+          test "$(git hash-object EdgeHardness84.lean)" = 79a2908b7115a5394f58fb9dc6dd60e115974e66
+          test "$(git hash-object edge_hardness84.py)" = bdfb517cce1e9c9e989617f5afd23139e9ae2a44
+          gzip -dc CyclomaticHardness2.lean.gz > CyclomaticHardness2.lean
+          gzip -dc CyclomaticCompanions.lean.gz > CyclomaticCompanions.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o CyclomaticHardness2.olean CyclomaticHardness2.lean | tee /tmp/original.log
+          LEAN_PATH=. lean --trust=0 --error=hasSorry -DwarningAsError=true CyclomaticCompanions.lean | tee /tmp/companions.log
+          lean --trust=0 --error=hasSorry -DwarningAsError=true EdgeHardness84.lean | tee /tmp/edge84.log
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' /tmp/original.log)" -eq 17
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' /tmp/companions.log)" -eq 18
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' /tmp/edge84.log)" -eq 14
+          if grep 'depends on axioms:' /tmp/original.log /tmp/companions.log /tmp/edge84.log | grep -Ev 'depends on axioms: \[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]$'; then exit 1; fi
+      - name: Independent ordinary and bipartite edge regression
+        working-directory: problems/metric-dimension-cyclomatic-fpt/sims/
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -u edge_hardness84.py --original --production
+          python -u edge_hardness84.py --production
