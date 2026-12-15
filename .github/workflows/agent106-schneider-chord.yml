@@ -1,0 +1,27 @@
+name: Agent106 Schneider mixed-volume scalar checks
+on:
+  push:
+    branches: [ci/agent106]
+    paths:
+      - '.github/workflows/agent106-schneider-chord.yml'
+      - 'problems/schneider-blaschke-central-symmetral/sims/SchneiderGodbersenChord106.lean'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/schneider-blaschke-central-symmetral/sims/SchneiderGodbersenChord106.lean
+      - name: Install pinned Lean
+        run: |
+          curl -fsSLo lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict scalar theorem checks
+        run: lean --error=hasSorry -DwarningAsError=true 'problems/schneider-blaschke-central-symmetral/sims/SchneiderGodbersenChord106.lean'
