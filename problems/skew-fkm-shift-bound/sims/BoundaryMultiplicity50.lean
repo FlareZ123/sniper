@@ -104,3 +104,63 @@ theorem word_boundary_multiplicity_iff (constants : List Nat) (q : Nat)
       exact (wordCoefficient_zero_iff constants k (by omega)).2 (by omega)
 
 #print axioms word_boundary_multiplicity_iff
+
+def weightedWordCoeffs : List (Nat × List Nat) → Nat → Nat
+  | [], _ => 0
+  | (weight, constants) :: rest, k =>
+      weight * natWordCoeffs constants k + weightedWordCoeffs rest k
+
+theorem weightedWordCoeffs_zero_iff
+    (terms : List (Nat × List Nat))
+    (hweights : ∀ term ∈ terms, 0 < term.1) (k : Nat) :
+    weightedWordCoeffs terms k = 0 ↔
+      ∀ term ∈ terms, natWordCoeffs term.2 k = 0 := by
+  induction terms generalizing k with
+  | nil =>
+      simp [weightedWordCoeffs]
+  | cons term rest ih =>
+      have hweight : 0 < term.1 := hweights term (by simp)
+      have htail : ∀ x ∈ rest, 0 < x.1 := by
+        intro x hx
+        exact hweights x (by simp [hx])
+      simp only [weightedWordCoeffs, Nat.add_eq_zero_iff]
+      constructor
+      · intro h x hx
+        rcases h with ⟨hhead, hrest⟩
+        simp at hx
+        rcases hx with rfl | hx
+        · rcases Nat.mul_eq_zero.mp hhead with hw | hc
+          · omega
+          · exact hc
+        · exact (ih htail k).1 hrest x hx
+      · intro h
+        constructor
+        · have hc := h term (by simp)
+          simp [hc]
+        · apply (ih htail k).2
+          intro x hx
+          exact h x (by simp [hx])
+
+theorem mixture_boundary_multiplicity_iff
+    (terms : List (Nat × List Nat)) (q : Nat)
+    (hweights : ∀ term ∈ terms, 0 < term.1)
+    (hlengths : ∀ term ∈ terms, q ≤ term.2.length) :
+    (∀ k, k < q → weightedWordCoeffs terms k = 0) ↔
+      (∀ term ∈ terms,
+        term.2.length - positiveCount term.2 ≥ q) := by
+  constructor
+  · intro h term hterm
+    have hword : ∀ k, k < q → natWordCoeffs term.2 k = 0 := by
+      intro k hk
+      have hzero := (weightedWordCoeffs_zero_iff terms hweights k).1
+        (h k hk)
+      exact hzero term hterm
+    exact (word_boundary_multiplicity_iff term.2 q (hlengths term hterm)).1 hword
+  · intro h k hk
+    apply (weightedWordCoeffs_zero_iff terms hweights k).2
+    intro term hterm
+    have hword := (word_boundary_multiplicity_iff term.2 q
+      (hlengths term hterm)).2 (h term hterm)
+    exact hword k hk
+
+#print axioms mixture_boundary_multiplicity_iff
