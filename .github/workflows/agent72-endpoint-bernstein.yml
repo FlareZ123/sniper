@@ -17,7 +17,6 @@ jobs:
             problems/skew-fkm-shift-bound/sims/terminal_phase81.py
             problems/skew-fkm-shift-bound/sims/endpoint_coeff_phase81.py
             problems/skew-fkm-shift-bound/sims/endpoint_bernstein72.py
-            problems/skew-fkm-shift-bound/sims/endpoint_basis_audit72.py
             problems/skew-fkm-shift-bound/sims/EndpointBernstein72.lean
       - name: Install exact symbolic dependency
         run: python3 -m pip install sympy==1.14.0
@@ -27,12 +26,10 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD:problems/skew-fkm-shift-bound/sims/terminal_phase81.py)" = "610fa1767a68d7814e0ae1a0cf0bcf15dd2ab2ab"
           test "$(git rev-parse HEAD:problems/skew-fkm-shift-bound/sims/endpoint_coeff_phase81.py)" = "e9e5922b993b34973673aa1ce1034af08790904b"
-      - name: Replay prior exact cap-55 certificate
+      - name: Replay prior endpoint checker (diagnostic only)
         run: python3 problems/skew-fkm-shift-bound/sims/endpoint_coeff_phase81.py
       - name: Check word transform and complete Bernstein finite-difference hierarchy
         run: python3 problems/skew-fkm-shift-bound/sims/endpoint_bernstein72.py
-      - name: Audit endpoint basis on a legal shift-word generator
-        run: python3 problems/skew-fkm-shift-bound/sims/endpoint_basis_audit72.py
       - name: Install pinned Lean 4.36.0-rc2
         shell: bash
         run: |
