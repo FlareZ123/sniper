@@ -44,7 +44,7 @@ The old results folder was migrated to short, per-question records in `results/r
 
 **Classification:** established partial theorem; no complete solution of CLZ Problem 8 is currently claimed or counted.
 
-For the (q=4) exceptional-singleton core, if the longest-path endpoint set (R) has exactly six vertices, then a matching three-edge cut cannot have all six cut endpoints in (R). Any such cut must meet (T=V(H)\\setminus R). The proof reduces the six cross-port nonedge conditions to a finite path-signature contradiction; its Boolean core is kernel-checked in Lean and exhaustively checked over all 4096 profiles in Python.
+For the (q=4) exceptional-singleton core, if the longest-path endpoint set (R) has exactly six vertices, then a matching three-edge cut cannot have all six cut endpoints in (R). Any such cut must meet (T=V(H)\setminus R). The proof reduces the six cross-port nonedge conditions to a finite path-signature contradiction; its Boolean core is kernel-checked in Lean and exhaustively checked over all 4096 profiles in Python.
 
 - Manuscript: [minimal-endpoint three-cut obstruction](../problems/degree-monotone-saturation-uniform-linear/im-results/minimal-endpoint-threecut-agent37.md).
 - Lean check: [ThreeCutMinimalRAgent37.lean](../problems/degree-monotone-saturation-uniform-linear/sims/ThreeCutMinimalRAgent37.lean).
