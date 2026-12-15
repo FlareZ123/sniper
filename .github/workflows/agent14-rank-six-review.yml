@@ -1,0 +1,26 @@
+name: Agent 14 rank-six support-partition independent replay
+on:
+  push:
+    branches:
+      - ci/agent14-rank-six-review
+    paths:
+      - 'problems/equal-rank-support-partitions/sims/rank6_witness42.py'
+      - 'problems/equal-rank-support-partitions/sims/rank56_closure42.cpp'
+      - 'problems/equal-rank-support-partitions/sims/replay_rank6_review.sh'
+      - '.github/workflows/agent14-rank-six-review.yml'
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Python exact witness exclusion
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay exhaustive certificates
+        run: bash problems/equal-rank-support-partitions/sims/replay_rank6_review.sh
