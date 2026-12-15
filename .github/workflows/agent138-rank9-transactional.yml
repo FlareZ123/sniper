@@ -1,0 +1,44 @@
+name: Agent138 quotient transactional and projection replay
+on:
+  push:
+    branches: [ci/agent138]
+    paths:
+      - '.github/workflows/agent138-rank9-transactional.yml'
+      - 'problems/bence-muk-matching-lp-q62/sims/quotient_transactional_agent138.cpp'
+      - 'problems/bence-muk-matching-lp-q62/sims/quotient_fastflow_agent138.hpp'
+      - 'problems/bence-muk-matching-lp-q62/sims/tangent_projection_agent138.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: problems/bence-muk-matching-lp-q62
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact selector controls
+        run: |
+          set -euo pipefail
+          python3 sims/slack_projection_agent138.py
+          python3 sims/tangent_projection_agent138.py --check im-results/tangent-profile-table-agent138.txt
+      - name: Compile and check rank seven
+        run: |
+          set -euo pipefail
+          g++ -O3 -march=native -std=c++17 sims/quotient_transactional_agent138.cpp -o /tmp/tx
+          /tmp/tx 7 30 141 64 600 | tee /tmp/rank7.out
+          grep -q 'VERIFIED MIXED rank 7 .*gap 0 bound 93024' /tmp/rank7.out
+      - name: Verify five deterministic rank-nine rounds
+        run: |
+          set -euo pipefail
+          /tmp/tx 9 5 141 64 3300 | tee /tmp/rank9.out
+          grep -q 'CHECKPOINT VERIFIED rank 9 flow 2909101 demand 2945744 cut 2909101 M 519892 gap 36643 bound 3818993' /tmp/rank9.out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quotient-replay
+          path: |
+            /tmp/rank*.out
+            problems/bence-muk-matching-lp-q62/txbest*.txt
+            problems/bence-muk-matching-lp-q62/txcut*.txt
