@@ -1,0 +1,35 @@
+name: Agent40 n16 first-rank-drop replay
+on:
+  push:
+    branches: [ci/agent40]
+    paths:
+      - '.github/workflows/agent40-ouyang-rank-exceptions.yml'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/exception16-agent40*'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/rank-stable16-agent40.py'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {lo: 1, hi: 12}
+          - {lo: 13, hi: 24}
+          - {lo: 25, hi: 37}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact arithmetic and rank replay
+        working-directory: problems/ouyang-one-sided-restricted-sumsets
+        run: |
+          set -euo pipefail
+          python3 sims/rank-stable16-agent40.py
+          gzip -dc sims/exception16-agent40.cpp.gz >/tmp/exception16.cpp
+          echo '706eb5dd05b9b7820be5288b040dd371812002131926778b81c2bc5eac5aca6e  /tmp/exception16.cpp' | sha256sum -c
+          g++ -O3 -std=c++17 /tmp/exception16.cpp -o /tmp/exception16
+          /tmp/exception16 11 ${{ matrix.lo }} ${{ matrix.hi }} >/tmp/shapes.txt 2>/tmp/receipt.txt
+          grep '^PASS partition=' /tmp/receipt.txt | tee /tmp/actual.txt
+          sed -n '${{ matrix.lo }},${{ matrix.hi }}p' sims/exception16-agent40-w11-receipt.txt > /tmp/expected.txt
+          diff -u /tmp/expected.txt /tmp/actual.txt
+          test ! -s /tmp/shapes.txt
