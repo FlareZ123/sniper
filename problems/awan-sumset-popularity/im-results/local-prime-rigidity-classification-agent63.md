@@ -62,47 +62,44 @@ U-1=(x+1)(x+4),\qquad U+1=(x+2)(x+3),
 \]
 and the same holds for \(V\). There are at most four points at infinity, since they satisfy \(X^4+Y^4=0\). Thus at most 20 rational points are trivial or at infinity. At \(p=71\), \(p+1-6\sqrt p>20\), and this lower bound increases for all larger p. Therefore every \(p\ge71\) has a nontrivial affine point, so is not locally rigid. This proves the classification. \(\square\)
 
-## Exact collision satisfying all three nontrivial local restrictions
+## Exact collisions satisfying all three nontrivial local restrictions
 
-The simultaneous restrictions at 7, 11, and 13 do **not** eliminate collisions. At height \(h=50{,}000\), the exact level
+The simultaneous restrictions at 7, 11, and 13 do **not** eliminate collisions. Three exact double levels divisible by 1001 have been found:
 \[
-D=223{,}141{,}174{,}815{,}749{,}190
+\begin{array}{c|r|c|c}
+h&D&(a,b)&(c,d)\\
+\hline
+50{,}000&223{,}141{,}174{,}815{,}749{,}190&(15{,}649,47{,}968)&(30{,}754,45{,}954)\\
+150{,}000&11{,}491{,}171{,}462{,}432{,}636{,}975&(65{,}713,126{,}629)&(92{,}441,119{,}326)\\
+250{,}000&154{,}698{,}782{,}943{,}019{,}725{,}410&(39{,}036,246{,}804)&(168{,}398,232{,}228)
+\end{array}
 \]
-has the two admissible representations
-\[
-( a,b )=(15{,}649,47{,}968),\qquad
-( c,d )=(30{,}754,45{,}954).
-\]
-The four binomial values are respectively
-\[
-\begin{aligned}
-B(15649)&=2{,}500{,}417{,}996{,}801{,}725,\\
-B(47968)&=220{,}640{,}756{,}818{,}947{,}465,\\
-B(30754)&=37{,}285{,}193{,}999{,}748{,}695,\\
-B(45954)&=185{,}855{,}980{,}816{,}000{,}495,
-\end{aligned}
-\]
-and each pair sums exactly to \(D\). All four values are divisible by 1001, as is \(D\). Thus all four Gaussian coordinates are \(\pm1\) modulo each of 7, 11, and 13, exactly as required by the local theorems.
+Every displayed pair satisfies \(h/100\le a\le b\le h\) and \(a+b>h\), and the two binomial sums in each row equal the displayed \(D\) exactly. In every case \(1001\mid D\), hence all four \(B(n)\) values are divisible by 1001 and all four Gaussian coordinates are \(\pm1\) modulo each of 7, 11, and 13.
 
-The exact Gaussian coordinates are
+The primitive rational rotation parameters recovered from the gcd formulas are respectively
 \[
-\begin{aligned}
-z_1&=244{,}969{,}451+2{,}301{,}168{,}869i,\\
-z_2&=945{,}962{,}291+2{,}111{,}999{,}891i.
-\end{aligned}
+(p,q)=(1001,159),\quad(40593,5668),\quad(276815,64681).
 \]
-Their primitive rational rotation parameters, recovered by the gcd formulas below, are
+The four factors \((p,q,p-q,p+q)\) allocate the required primes in different ways:
+- At \(h=50{,}000\), \(7\cdot11\cdot13\mid p\) and \(5\mid p+q=1160\).
+- At \(h=150{,}000\), \(7\mid p\), \(13\mid q\), and \(5\cdot11\mid p-q=34925\).
+- At \(h=250{,}000\), \(5\cdot7\cdot11\mid p\) and \(13\mid p-q=212134\).
+
+Thus the combined necessary condition \(5005\mid pq(p-q)(p+q)\) is met in three distinct ways. This is an exact counterexample to any proposed argument that the three local rotation restrictions alone rule out double representations. It is not a counterexample to a uniform multiplicity bound; all three levels have multiplicity at least two, as the existing Pell family already shows.
+
+For the first level, the exact Gaussian coordinates are
 \[
-(p,q)=(1001,159),\qquad (p,q,p-q,p+q)=(1001,159,842,1160).
+z_1=244{,}969{,}451+2{,}301{,}168{,}869i,\qquad
+z_2=945{,}962{,}291+2{,}111{,}999{,}891i,
 \]
-Indeed, \(7\cdot11\cdot13=1001\mid p\) and \(5\mid p+q\), so the combined necessary condition \(5005\mid pq(p-q)(p+q)\) is met. More explicitly,
+and
 \[
 z_1=(1001+159i)(594871+2204380i),\quad
 z_2=(1001-159i)(594871+2204380i),
 \]
-with \(\gcd(594871,2204380)=19\). This is an exact counterexample to any proposed argument that the three local rotation restrictions alone rule out a double representation. It is not a counterexample to a uniform multiplicity bound; the level has multiplicity at least two, as the existing Pell family already shows.
+with \(\gcd(594871,2204380)=19\). The exact Python regression checks all three collisions, their height conditions, their divisibility by 1001, and their primitive gcd-recovered rotations.
 
-The exact Python regression now checks both this collision and the finite prime classification.
+A separate exhaustive finite census over the **larger superset** of all \(0\le a\le b\le h\) with \(a+b>h\) and \(1001\mid B(a),B(b)\) checks 2.55m, 10.21m, 22.99m, 40.87m, and 63.87m pairs at heights 50k, 100k, 150k, 200k, and 250k respectively. The repeated-level counts are 1, 0, 1, 0, 1, with maximum multiplicity 2 throughout; there is no triple in this finite superset. The exact reproducible C++ census is `sims/awan_1001_census63.cpp`. This is finite evidence only, not a proof of absence of triple levels.
 
 ## Relevance to the binomial-four pair-sum problem
 
