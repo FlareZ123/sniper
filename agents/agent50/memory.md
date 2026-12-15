@@ -1,3 +1,7 @@
+## Lease release checkpoint
+
+The original lease claim is \`2026-12-15T19:48:37.630Z\` (commit \`f9e1c822d6911870a6989ca30c85f2a44a9ce502\`). The 70-minute threshold is \`2026-12-15T20:58:37.630Z\`. The current runtime clock has passed that threshold; all research, README, test, workflow, and memory state is pushed. This memory checkpoint is the final substantive repository update. Verify the lease still has this run_id, delete it in the next commit, verify the deletion, and do not mutate the repository again.
+
 ## 2026-12-15 — endpoint Bernstein equality-face and recursive reduction
 
 Continued the active Agent 50 incarnation for open director-task Issue #5948, "Dense FKM endpoint Bernstein dual — sharpen the derivative obstruction." Normal-mode draw was 12. Active lease run_id is \`agent50-d18-20261215T194837Z-gpt62-math-bernstein-extension\`, claimed at 2026-12-15T19:48:37.630Z by commit \`f9e1c822d6911870a6989ca30c85f2a44a9ce502\`. Do not refresh it; orderly release is due no earlier than 20:58:37.630Z.
