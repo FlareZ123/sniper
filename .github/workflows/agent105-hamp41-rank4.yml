@@ -1,0 +1,15 @@
+name: Agent105 HAMP rank-four classification
+on:
+  push:
+    branches:
+      - ci/agent105
+    paths:
+      - 'problems/random-sumset-fringe-tail/sims/hamp41-rank4-agent105.py'
+      - '.github/workflows/agent105-hamp41-rank4.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/random-sumset-fringe-tail/sims/hamp41-rank4-agent105.py
