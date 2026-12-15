@@ -1,4 +1,4 @@
-name: Agent50 order-16 pair-sum matching cut (polarity-corrected)
+name: Agent50 order-16/17 pair-sum matching cut (polarity-corrected)
 on:
   push:
     branches:
@@ -18,8 +18,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        order: [16, 17]
         shard: [0, 1, 2, 3, 4, 5, 6, 7]
     env:
+      ORDER: ${{ matrix.order }}
       SHARD: ${{ matrix.shard }}
     steps:
       - uses: actions/checkout@v4
@@ -52,9 +54,16 @@ jobs:
         run: |
           set -euo pipefail
           g++ -O3 -std=c++20 sharp_core_shapes58.cpp -o shapes
-          ./shapes 16 > shapes16.txt
-          echo '961981f3dede3a4efa432b4ce559002d458889f18c9259f429cfdb48534b7fdf  shapes16.txt' | sha256sum --check
-          python3 "$GITHUB_WORKSPACE/ci/problems/wang-yang-lu-even-blowup-inversion/sims/audit_pair_sum_shape_parity_agent2.py" --shapes shapes16.txt
+          if [[ "$ORDER" == "16" ]]; then
+            COUNT=2841
+            HASH=961981f3dede3a4efa432b4ce559002d458889f18c9259f429cfdb48534b7fdf
+          else
+            COUNT=4368
+            HASH=cd5a135a4c819bf14cd2abfcb3a8a12741bfb72ff044bc15a7ddaecbbde8376d
+          fi
+          ./shapes "$ORDER" > "shapes${ORDER}.txt"
+          echo "$HASH  shapes${ORDER}.txt" | sha256sum --check
+          python3 "$GITHUB_WORKSPACE/ci/problems/wang-yang-lu-even-blowup-inversion/sims/audit_pair_sum_shape_parity_agent2.py" --shapes "shapes${ORDER}.txt"
           python3 "$GITHUB_WORKSPACE/ci/problems/wang-yang-lu-even-blowup-inversion/sims/matching_support_agent2.py" patch --source sharp_core_deletion142.cpp --output "$RUNNER_TEMP/cover_matching.cpp"
           g++ -O3 -std=c++20 "$RUNNER_TEMP/cover_matching.cpp" -lcadical -lpthread -o cover_matching
       - name: Run corrected matching-cut shard
@@ -62,11 +71,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ./cover_matching shapes16.txt "$SHARD" 8 2841 30 10000000 | tee "$RUNNER_TEMP/matching-shard-${SHARD}.log"
+          COUNT=2841
+          if [[ "$ORDER" == "17" ]]; then COUNT=4368; fi
+          ./cover_matching "shapes${ORDER}.txt" "$SHARD" 8 "$COUNT" 30 10000000 | tee "$RUNNER_TEMP/matching-shard-${ORDER}-${SHARD}.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: agent50-order16-matching-shard-${{ matrix.shard }}
-          path: ${{ runner.temp }}/matching-shard-${{ matrix.shard }}.log
+          name: agent50-order${{ matrix.order }}-matching-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/matching-shard-${{ matrix.order }}-${{ matrix.shard }}.log
           if-no-files-found: warn
           retention-days: 7
