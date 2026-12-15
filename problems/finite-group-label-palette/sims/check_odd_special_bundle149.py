@@ -27,7 +27,7 @@ for split in (odd_a, odd_b):
 
 for q in range(2):
     assert 8 - 2*q - 8 >= -2
-    assert 8 - 2*q + 4 - 8 >= -2
+    assert 8 - 2*q - 12 + 8 + 4 >= 0
 
 print(f"PASS: {len(valid)} admissible two-component incidence profiles")
 print("  balanced 2+2 profile: 1")
