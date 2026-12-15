@@ -47,3 +47,10 @@ theorem matching_cycle_rounding (n L c : Nat) (h_even : n % 2 = 0)
   omega
 
 #print axioms matching_cycle_rounding
+
+theorem parity_matching_rounding (n oP oC : Nat) (h_even : n % 2 = 0)
+    (h : 8 * oP >= 8 * oC + 3 * n) :
+    n / 2 + 1 + oP - oC >= 2 * ((7 * n + 8) / 16) := by
+  omega
+
+#print axioms parity_matching_rounding
