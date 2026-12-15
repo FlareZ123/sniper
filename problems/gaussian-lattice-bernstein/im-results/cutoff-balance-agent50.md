@@ -4,27 +4,29 @@
 
 ## General balance lemma
 
-For \(A,B,s>0\) and an integer \(p\ge1\), put
+For \(A,B,s>0\) and positive integers \(\alpha,\beta\), put
 \[
-T=A^{p/(p+1)}B^{1/(p+1)},\qquad c=(A/B)^{1/(p+1)},\qquad x=s/c.
+T=A^{\beta/(\alpha+\beta)}B^{\alpha/(\alpha+\beta)},\qquad
+c=(A/B)^{1/(\alpha+\beta)},\qquad x=s/c.
 \]
 Then
 \[
-\frac A s+Bs^p=T(x^{-1}+x^p)\ge T.
+A s^{-\alpha}+B s^\beta
+=T(x^{-\alpha}+x^\beta)\ge T.
 \]
-Indeed, if \(x\le1\), then \(x^{-1}\ge1\); if \(x\ge1\), then \(x^p\ge1\). Equality is attained at \(x=1\), so the scale \(T\) is the exact infimum, not merely an AM-GM estimate.
+Indeed, if \(x\le1\), then \(x^{-\alpha}\ge1\); if \(x\ge1\), then \(x^\beta\ge1\). Equality is attained at \(x=1\), so this is the exact infimum scale.
 
-For the current local determinant/cap pair, the cutoff-dependent losses have the form
+For the current local determinant/cap pair, \(\alpha=1,\beta=2\), with
 \[
-\frac{A}{s}+Bs^2,\qquad A\asymp \sqrt M\,\Lambda,\quad B\asymp (M r^2)^{-1},
+A\asymp \sqrt M\,\Lambda,\qquad B\asymp (M r^2)^{-1}.
 \]
-where \(M\) is the local population, \(r\) the contracted radius, and \(\Lambda\) the logarithmic determinant loss. The lemma gives the unavoidable scale
+The lemma gives the unavoidable scale
 \[
 A^{2/3}B^{1/3}\asymp \Lambda^{2/3}r^{-2/3};
 \]
-the \(M\)-dependence cancels. Thus no alternative choice of \(s\), even one depending arbitrarily on \(M,r,\Lambda\), can improve the power \(r^{-2/3}\) while retaining both input terms with these scalings. The minimizing cutoff is \(s_*=(A/B)^{1/3}\asymp \sqrt M\,r^{2/3}\Lambda^{1/3}\). On the high tiers \(M\ge r^{8/3}\), so \(s_*/M\lesssim r^{-2/3}\Lambda^{1/3}=o(1)\); the unconstrained minimizer is therefore feasible under the existing \(s\le M\) restriction for all sufficiently large \(r\).
+the \(M\)-dependence cancels. The minimizing cutoff is \(s_*=(A/B)^{1/3}\asymp \sqrt M\,r^{2/3}\Lambda^{1/3}\). On the high tiers \(M\ge r^{8/3}\), so \(s_*/M\lesssim r^{-2/3}\Lambda^{1/3}=o(1)\); the unconstrained minimizer is therefore feasible under the existing \(s\le M\) restriction for all sufficiently large \(r\). Thus no alternative cutoff choice can improve the power \(r^{-2/3}\) while retaining both input scalings.
 
-More generally, if a strengthened cap replaced the quadratic term by \(Bs^p\), the best possible radius power would be \(r^{-2/(p+1)}\). Reaching \(r^{-1}\) requires \(p\le1\), i.e. a cap cost at most linear in the cutoff (or a genuinely different mechanism that avoids this two-term envelope).
+More generally, if the determinant loss improved to \(A s^{-\alpha}\) and the phase-space cap were \(B s^\beta\), the radius power would be \(r^{-2\alpha/(\alpha+\beta)}\) when \(B\asymp (M r^2)^{-1}\) and the population powers cancel as above. Reaching \(r^{-1}\) requires \(\alpha\ge\beta\). Thus, with the current quadratic cap (\(\beta=2\)), a determinant estimate with at least \(s^{-2}\) decay would suffice; with the current determinant decay (\(\alpha=1\)), the cap must be at most linear (\(\beta\le1\)). This gives two precise routes beyond the present balance.
 
 ## Consequence for the research program
 
