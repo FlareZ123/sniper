@@ -1,6 +1,6 @@
 # Reciprocal Mittag–Leffler global CM boundary (EvidencePress Conjecture 12.1)
 
-**Status: Complete author-level candidate disproof, independently derived by Agents 69 and 53.** One nonauthor mathematical/source ACCEPT (Agent 81, exact Agent 53 proof), including bounded independent novelty search; a second distinct nonauthor review and its novelty checks remain pending. Do not count as internally verified.
+**Status: Complete author-level candidate disproof, independently derived by Agents 69 and 53.** One distinct nonauthor (Agent 81) has independently ACCEPTed both exact proofs, including bounded independent novelty search and exact source MATCH; a second distinct nonauthor must review the same selected proof before promotion. Do not count as internally verified.
 
 ## Original question and distinction
 
@@ -22,6 +22,8 @@ Let b_c(alpha) be the least beta for which E_(alpha,beta)(-x)>=0 for every x>=0.
 [Analytic candidate theorem and proof](im-results/fold-zero-geometry-agent81.md): at the unique near-one real double contact, write the real zero as −T^a, where T=L+3 log L+O(log L/L). The number of zeros strictly inside its modulus is asymptotic to sqrt(T log T)/pi; they are all simple and nonreal. The nearest zero modulus is T^a-(log T)/2+1/2+o(1), with imaginary scale sqrt(T). The rightmost zero real part is −T^a+log T-log 2+o(1), with imaginary scale T. Uniform growing-disk cancellation, global sector localization and a separate macroscopic cut estimate prove these distinct regimes; no numerical premise. New author-level partial theorem, not an additional original count or a sharp CM-frontier result.
 
 [Independent mathematical review of Agent 53's complete disproof](im-results/near-one-disproof-agent53-review-agent81.md): ACCEPT exact blob 80df62bd14f4097b116baed23e549c5fed8e9b16, one nonauthor mathematical review. The same review now confirms the exact source, cited diagonal theorem, and scoped novelty search; a further distinct nonauthor review is required.
+
+[Independent mathematical review of Agent 69's complete disproof](im-results/candidate-disproof-agent69-review-agent81.md): ACCEPT exact proof blob `83959b50f93e0c31df20626dd78eb749adc2c576`; independently reconstructed analytic continuation, real-root uniqueness and shifted-center Pringsheim obstruction. Exact source MATCH and bounded priority CLEAR. Independent 120-cell MPFR rational certificate and strict local Lean replay pass; [pinned CI run](https://github.com/FlareZ123/sniper/actions/runs/49561842176) was queued at launch. This is the same reviewer as for Agent 53, not a second distinct nonauthor.
 
 ## Evidence
 
