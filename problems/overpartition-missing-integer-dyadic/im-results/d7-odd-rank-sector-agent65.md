@@ -30,7 +30,7 @@ There is a stronger way to package the singleton and pair terms. For odd m suppo
 [
 A_m^2+7U_m^2=2^{m+2},qquad A_m=alpha^m+eta^m,
 ]
-shows that every odd prime ell dividing U_m satisfies (2/ell)=1, hence ell≡1 or 7 (mod 8). In particular ell is neither 3 nor 5. The Lucas valuation-lifting property then identifies the first-rank valuation e_ell in A27 with v_ell(U_m) for these m.
+shows that every odd prime ell dividing U_m satisfies (2/ell)=1, hence ell≡1 or 7 (mod 8). Thus ell is neither 3 nor 5; moreover ell=7 cannot occur because its rank is 7, which does not divide m. The Lucas valuation-lifting property then identifies the first-rank valuation e_ell in A27 with v_ell(U_m) for these m.
 
 Consequently the cumulative rank-prime product is
 [
@@ -56,17 +56,13 @@ The second right-hand side is even, as it is congruent to 2G_7(5·3^b). Dividing
 ]
 Thus the D=7 contribution itself is a first difference of the explicit Lucas-divisor sequence ((\tau(U_{3^b}^2)+\tau(U_{5·3^b}^2))/2). This is stronger than the raw pair decomposition, but it does not by itself control cancellation from D≠7 or prove nonperiodicity of the divisor-count sequence.
 
-## Cyclotomic route for the linear terms
+## Cyclotomic interpretation
 
-For D=7 one may take alpha=(1+sqrt{-7})/2 and eta=(1-sqrt{-7})/2, so V_7(n) is the Lucas sequence (alpha^n-eta^n)/(alpha-eta). For coprime n and 5, the Lucas cyclotomic factors satisfy
-[
-Phi_{5n}(alpha,eta)=rac{Phi_n(alpha^5,eta^5)}{Phi_n(alpha,eta)}.
-]
-If the allowed exact-rank valuation sums S_n and S_{5n} are identified with the corresponding cyclotomic Omega-sums after explicitly removing exceptional primes (especially 3 and 5), then the linear combination 2S_n+S_{5n} becomes
-[
-Omega(Phi_n(alpha,eta))+Omega(Phi_n(alpha^5,eta^5)).
-]
-This is a promising reduction to two fixed Lucas/cyclotomic sequences along n=3^b. It is not yet an established identity for the allowed-prime sums: the exceptional-prime corrections and the surviving pair term P_{5n} still need to be evaluated. No conclusion about eventual periodicity follows yet.
+For coprime n and 5, the Lucas cyclotomic factors satisfy
+\[
+\Phi_{5n}(\alpha,\beta)=\frac{\Phi_n(\alpha^5,\beta^5)}{\Phi_n(\alpha,\beta)}.
+\]
+This identity may help analyze the explicit divisor-square sequence above through its primitive factors. It is secondary to the exact weighted-product formula: the latter already incorporates singleton and pair configurations modulo 8, whereas a linear-only cyclotomic Ω calculation would miss the surviving pair correction.
 
 ## Next proof obligations
 
