@@ -1,0 +1,50 @@
+name: Agent70 Ouyang size-17 exact support cutoff
+on:
+  push:
+    branches: [ci/agent70]
+    paths:
+      - '.github/workflows/agent70-ouyang-n17-scalar.yml'
+      - 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-seventeen-agent70/**'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-seventeen-agent70/
+      - name: Replay exact histogram domain
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          cd 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-seventeen-agent70/'
+          python3 replay17.py --shard "$SHARD"
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-seventeen-agent70/
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean elaboration and separate kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd 'problems/ouyang-one-sided-restricted-sumsets/sims/ouyang-seventeen-agent70/'
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o OuyangScalar17.olean OuyangScalar17.lean
+          LEAN_PATH="$PWD" leanchecker --verbose OuyangScalar17
