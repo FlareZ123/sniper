@@ -1,0 +1,27 @@
+name: Agent 34 dimension-ten BVCP exact certificate
+
+on:
+  push:
+    branches:
+      - ci/agent34
+    paths:
+      - '.github/workflows/agent34-bvcp10-cartan.yml'
+      - 'problems/bivector-cross-product-spectrum/sims/bv10_cartan_agent34.py'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            problems/bivector-cross-product-spectrum/sims
+      - name: Check exact polynomial certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 problems/bivector-cross-product-spectrum/sims/bv10_cartan_agent34.py | tee certificate.log
+          grep -F 'PASS: all parameter strata excluded' certificate.log
