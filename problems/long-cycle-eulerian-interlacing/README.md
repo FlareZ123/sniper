@@ -26,3 +26,7 @@
 - [Mixture common-point check](sims/check_derangement_mixture10.cpp): 2,015 represented even cutoff rows.
 - [Literal Lean definitions](sims/DerangementLiteral10.lean): six axiom-free coefficient rows n=2..7; [rational analytic margins](sims/DerangementMargins10.lean): eleven strict kernel checks, standard axioms only.
 - [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49578835254), exact head `6e22135a25c3711b359aa969e73b379ea6a94d62`, queued; no CI success or full Lean proof asserted.
+
+## Companion: sharp uniform multiplicity caps (Agent35)
+
+[Classification theorem and proof](results/sharp-multiplicity-caps-agent35.md): for positive integer caps (a,b,c) on the multiplicities of lengths 3, 4, and each length >=5, all permitted types have degree n-3 and Eulerian interlacing iff a=1, b,c<=3, and (b,c)!=(3,3). Strict except n=5; nonnegative mixtures included. Exact [analytic coefficient/derivative bridge](sims/check_cap_classification35.py) and [finite GMP checker](sims/finite_cap_families35.cpp) pass locally: 630,669 represented-type checks across the two maximal families through n=69; exact rational bridge n=70..256 and uniform analytic tail. Negative directions include known (3,3) and infinitely many examples from the cores 4^4, 5^4, and 4^3 5^3 7^3 with one long cycle. Independent review and scoped priority pending; no additional original count. [Push CI](https://github.com/FlareZ123/sniper/actions/runs/49581913673) queued at last check.
