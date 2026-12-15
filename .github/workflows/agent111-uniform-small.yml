@@ -1,0 +1,29 @@
+name: Agent111 small alphabet uniform kernel certificates
+on:
+  push:
+    branches: [ci/agent111]
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/sun_uniform_small111.py'
+      - '.github/workflows/agent111-uniform-small.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/wang-sun-circular-restricted-sumsets/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - run: python3 -m pip install sympy==1.14.0
+      - name: Generate and strictly replay exact Bezout identities
+        working-directory: problems/wang-sun-circular-restricted-sumsets/sims/
+        run: |
+          set -euo pipefail
+          python3 sun_uniform_small111.py
+          lean -DwarningAsError=true -o SunMomentCert111.olean SunMomentCert111.lean
+          LEAN_PATH=. lean -DwarningAsError=true -o SunSmallBlockGenerated111.olean SunSmallBlockGenerated111.lean | tee lean-report.txt
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' lean-report.txt)" -eq 7
+          ! grep -E 'sorryAx|native_decide|unsafe' lean-report.txt
+          LEAN_PATH=. leanchecker --verbose SunSmallBlockGenerated111
