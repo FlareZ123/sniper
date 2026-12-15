@@ -1,0 +1,86 @@
+name: Agent46 n19 correlated mask spectral certificate
+on:
+  push:
+    branches:
+      - ci/agent46
+    paths:
+      - '.github/workflows/agent46-n19-mask-hull.yml'
+      - 'problems/metered-permutation-invariance/sims/parking_mask_hull_agent46.cpp'
+      - 'problems/metered-permutation-invariance/sims/parking_mask_hull_oracle_agent46.cpp'
+      - 'problems/metered-permutation-invariance/sims/mask_hull_optimize_agent46.py'
+      - 'problems/metered-permutation-invariance/sims/verify_n19_mask_hull_agent46.py'
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims
+      - name: Exhaustive literal rows and correlated weighted supports
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/metered-permutation-invariance/sims/
+          g++ -O3 -march=native -std=c++17 -fopenmp parking_mask_hull_oracle_agent46.cpp -o /tmp/oracle46
+          export OMP_NUM_THREADS=2
+          for sign in 1 -1; do
+            /tmp/oracle46 6 3 3 2 1 "$sign" 4 0 0
+            /tmp/oracle46 6 4 3 2 1 "$sign" 4 0 0
+            /tmp/oracle46 7 4 5 2 2 "$sign" 3 4 1
+            /tmp/oracle46 6 4 6 2 1 "$sign" 3 0 0
+            /tmp/oracle46 7 3 3 2 1 "$sign" 3 0 0
+          done
+  rate:
+    needs: oracle
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - t: 10
+            L: 11
+            K: 4
+            O: 3
+            sign: 1
+          - t: 11
+            L: 10
+            K: 5
+            O: 3
+            sign: -1
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims
+      - name: Medium dense-tail board, exact seed-40 mask hull
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/metered-permutation-invariance/sims/
+          g++ -O3 -march=native -std=c++17 -fopenmp parking_mask_hull_agent46.cpp -o /tmp/ferrers46
+          OMP_NUM_THREADS=4 HULL_SEED=40 HULL_PATH=/tmp/n19-hull-t${{ matrix.t }}.txt /tmp/ferrers46 19 ${{ matrix.t }} ${{ matrix.L }} ${{ matrix.K }} ${{ matrix.O }} ${{ matrix.sign }} 65 | tee /tmp/n19-mask-t${{ matrix.t }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent46-n19-mask-t${{ matrix.t }}
+          path: |
+            /tmp/n19-mask-t${{ matrix.t }}.log
+            /tmp/n19-hull-t${{ matrix.t }}.txt
+  gate:
+    needs: rate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: agent46-n19-mask-t*
+          merge-multiple: true
+          path: /tmp/traces
+      - run: python3 problems/metered-permutation-invariance/sims/verify_n19_mask_hull_agent46.py /tmp/traces/n19-mask-t10.log /tmp/traces/n19-mask-t11.log /tmp/traces/n19-hull-t10.txt /tmp/traces/n19-hull-t11.txt
