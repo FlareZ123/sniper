@@ -1,4 +1,4 @@
-name: Agent31 minority-weighted phase diagnostics
+name: Agent31 minority phase and balanced profile diagnostics
 on:
   push:
     branches:
@@ -6,18 +6,33 @@ on:
     paths:
       - '.github/workflows/agent31-minority-moment.yml'
       - 'problems/sikora-kuc-tournament-parity/sims/check_minority_moment_agent31.py'
+      - 'problems/sikora-kuc-tournament-parity/sims/check_exponential_cutoff_phase_agent31.py'
+      - 'problems/sikora-kuc-tournament-parity/sims/check_probed_profile_resonance_agent31.py'
+      - 'problems/sikora-kuc-tournament-parity/sims/check_balanced_block_contour_agent31.py'
       - 'problems/sikora-kuc-tournament-parity/im-results/minority-weighted-moment-agent31.md'
+      - 'problems/sikora-kuc-tournament-parity/im-results/exponential-cutoff-phase-agent31.md'
+      - 'problems/sikora-kuc-tournament-parity/im-results/probed-oriented-profile-resonance-agent31.md'
+      - 'problems/sikora-kuc-tournament-parity/im-results/balanced-block-contour-transfer-agent31.md'
 permissions:
   contents: read
 jobs:
   exact-and-numerical-finite-checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             /problems/sikora-kuc-tournament-parity/sims/check_minority_moment_agent31.py
+            /problems/sikora-kuc-tournament-parity/sims/check_exponential_cutoff_phase_agent31.py
+            /problems/sikora-kuc-tournament-parity/sims/check_probed_profile_resonance_agent31.py
+            /problems/sikora-kuc-tournament-parity/sims/check_balanced_block_contour_agent31.py
             /problems/sikora-kuc-tournament-parity/im-results/minority-weighted-moment-agent31.md
+            /problems/sikora-kuc-tournament-parity/im-results/exponential-cutoff-phase-agent31.md
+            /problems/sikora-kuc-tournament-parity/im-results/probed-oriented-profile-resonance-agent31.md
+            /problems/sikora-kuc-tournament-parity/im-results/balanced-block-contour-transfer-agent31.md
           sparse-checkout-cone-mode: false
       - run: python3 'problems/sikora-kuc-tournament-parity/sims/check_minority_moment_agent31.py'
+      - run: python3 'problems/sikora-kuc-tournament-parity/sims/check_exponential_cutoff_phase_agent31.py'
+      - run: python3 'problems/sikora-kuc-tournament-parity/sims/check_probed_profile_resonance_agent31.py'
+      - run: python3 'problems/sikora-kuc-tournament-parity/sims/check_balanced_block_contour_agent31.py'
