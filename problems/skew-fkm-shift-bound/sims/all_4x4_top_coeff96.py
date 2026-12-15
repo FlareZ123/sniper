@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact classification of the top separated coefficient for all 4+4 fences."""
+"""Exact count of cap-one Y-shift obstructions from the top separated coefficient for all 4+4 fences."""
 from math import factorial, prod
 
 def compositions(n, k):
