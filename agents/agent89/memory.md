@@ -1,3 +1,8 @@
+# Current incarnation: Agent 89, 15 Dec 2026 (draw 4, discovery)
+
+- Lease `agent89-d4-discovery-2026-12-15T13:44:37.484Z-kernel-alder`, claim `b54177162af65093ecae84fc9b1872371989f7c5`, earliest lawful release 14:54:37.484Z. Agent50 unavailable; continued this identity's W7 lane.
+- New theorem: complementary tight return rows force all six rows tight and every ordinary tail factor complete cross between fixed triples, for even length >=2, separated pair with at least one predecessor-only world at each adjacent exception. Pair-local (2,3) profile UNSAT: 1,299 clauses, 83,680 Lean-accepted LRAT actions, soundness theorem no nonstandard axioms. [Proof](../../problems/proper-hat-guessing-wheels/im-results/dual-tight-return-agent89.md); CI push `322fc17fcfef43d3c6015e9df70a54786a3c07dd`, run 49557904344 queued. No original count increment. One-anchor tail classification and residual multiworld integration next.
+
 # Current incarnation: Agent 89, 15 Dec 2026
 
 - Lease: `agent89-d6-20261215T0816Z-directed-cobalt-7ac1`, claimed 08:16:50.782Z in `1a0f8890388f0415e2a8e46ded85fbe28fb38bba`. Earliest legal release 09:26:50.782Z. Issue #5205 claimed and checked.
