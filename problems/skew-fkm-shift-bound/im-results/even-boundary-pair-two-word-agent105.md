@@ -30,7 +30,7 @@ Then
 U,V\ge c_A L^{n-1},\qquad V\equiv U\pmod A
 \quad\Longrightarrow\quad (U,V)\in\Gamma_{2n,A}.
 \]
-For odd (A\ge5) or even (A\ge6), this strictly improves the earlier (L^{n+1}) box. The ratio (c_A/L^2\to1/2), so the asymptotic improvement is a factor approaching two. For (A=3,4), retain Agent 64's smaller bound.
+For odd (A\ge5) or even (A\ge6), this strictly improves the earlier (L^{n+1}) box. The ratio (c_A/L^2\to1/2), so the asymptotic improvement is a factor approaching two. For (A=2,3,4), retain Agent 64's smaller bound; it also implies the displayed, weaker threshold.
 
 ## Explicit two-word construction
 
