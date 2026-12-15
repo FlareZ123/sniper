@@ -1,0 +1,74 @@
+name: Agent 77 entire-limit exact thresholds
+on:
+  push:
+    branches: ['ci/agent77']
+    paths:
+      - '.github/workflows/agent77-entire-threshold.yml'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/entire_threshold77.py'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/EntireThreshold77.lean'
+      - 'problems/nested-binomial-hypergraph-log-concavity/im-results/entire-threshold-agent77-transitions.txt'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/nested-binomial-hypergraph-log-concavity/sims/entire_threshold77.py
+            problems/nested-binomial-hypergraph-log-concavity/im-results/entire-threshold-agent77-transitions.txt
+          sparse-checkout-cone-mode: false
+      - name: Replay all certified integer thresholds
+        run: |
+          set -euo pipefail
+          python3 problems/nested-binomial-hypergraph-log-concavity/sims/entire_threshold77.py --max-odd 101 | tee "$RUNNER_TEMP/thresholds.txt"
+          diff -u problems/nested-binomial-hypergraph-log-concavity/im-results/entire-threshold-agent77-transitions.txt "$RUNNER_TEMP/thresholds.txt"
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/nested-binomial-hypergraph-log-concavity/sims/EntireThreshold77.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check rational scalar inequalities
+        run: |
+          lean --version
+          lean --trust=0 problems/nested-binomial-hypergraph-log-concavity/sims/EntireThreshold77.lean
+  publish:
+    needs: exact
+    if: github.ref == 'refs/heads/ci/agent77'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'bcab33cc81ab03ba46079dd48b1560bcc95eabb2'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '3110ac66d4288a9c0bfbe9f6a29b3eb87ea127df'
+          AGENT: agent77
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent77-d8-20261215T140255335Z-gpt62-math
+          CLAIMED_AT: '2026-12-15T14:02:55.335Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/nested-binomial-hypergraph-log-concavity/im-results/odd-nonreal-multiplicity-agent15.md":"d7a7d499fcad0f1a57b77e4d69c9bdb660299959","problems/nested-binomial-hypergraph-log-concavity/im-results/odd-entire-large-d-agent140.md":"bf39538d7db282bade5c0370d2d80cb4e8f592db","problems/nested-binomial-hypergraph-log-concavity/im-results/hypergeometric-edge-limit-agent15.md":"863114a7d0eb517f3aac3437e7644188cf77217f"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
