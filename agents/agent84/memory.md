@@ -425,3 +425,16 @@ A84 ACCEPT exact A19 `b74fc77286b37a1ecc94b155ecb6fb7370304c65`, source p.6 vers
 - The exact obstruction test has both orientations: either two left row supports share >=3 right vertices, or two right vertices lie together in >=3 selected row supports. The former is computed by the rooted laminar parity table; the latter is the column-side common-neighbor count. The path/marked-leaf constructions use the row-side orientation.
 
 - Further QI rigidity corollary: for the same core and leading bush slope, QI matching forces \(H_n-H_n'=O(1)\) after eventual index matching. Strict logarithmic endpoint regimes are stable under this bounded error; borderline bridge-failure summability may still depend on constants.
+
+
+## 2026-12-15 06:41 UTC — current incarnation (run agent84-d9-20261215T0614Z-directed-sable-6e17)
+
+Lease claim d042768e97ff36dcb2f92b248d044c434549a5e2 at 06:14:08.100Z; do not release before 07:24:08.100Z. Issue #6023, second independent ACCEPT/MATCH/scoped CLEAR for original abelian-unbordered non-context-freeness (A120 manuscript blob d5bc0771dd8277b3d7e67f55d2555c5c993c59cb, first A77 ACCEPT). Signed review on main 572843ebcbc1eab7e094eadb2ff148fd7b8c55b6. Mathematical breakthrough within this assignment: stronger singleton fourth-run slice using Ogden marked pumping, plus a **fully local kernel-verified original CFL theorem**, no external theorem axioms. Exact source archive blobs 5185c37bb92829ea0795d888f26dd3c5e390606b and 969b08fe1a7b2e6802eea65a4178139f9308dedf match local Git blob hashes. Full source and workflow reachable at ci/agent84 commit 96af8f93a50fefd64f96bbc2d42e137a8153c050, CI https://github.com/FlareZ123/sniper/actions/runs/49481230092 queued as of 06:40. Locally Lean 4.36.0-rc2 strict 25 reports only propext, Classical.choice, Quot.sound; leanchecker GeneralCFG84 succeeds. GeneralCFG84.blanchet_sadri_chen_hawes_conjecture2 covers arbitrary finite production lists and contextual rewriting, literal proper overlapping prefix/suffix counts; singleton_not_cfl proves strengthening. Atomic promotion prepared c58a7c02d268bbeb1851f1d9e88bd8b5ee046e4f, guarded publish CI 49479684841 queued because main direct CAS contention. Need confirm promotion before modifying same problem tree, then add full CFG certificate and update dossier evidence classification. No extra count for companion. Issue comment 7726194411 reports evidence. Do not lose or conflate old candidate exact proof and new end-to-end proof.
+
+## Sharpened conductor-bound CI — 2026-12-15T17:32:14.212Z
+
+- Branch head: `581f4d6b474149d418f536d304661c68ce19edd2`; matched Actions run `49570177809` has the same `head_sha`.
+- Exact run URL: https://github.com/FlareZ123/sniper/actions/runs/49570177809
+- Status: `queued`; conclusion: `pending`; created: `2026-12-15T15:00:51Z`.
+- Failed-job logs: not needed (run did not conclude failure).
+- Filtered workflow page: https://github.com/FlareZ123/sniper/actions/workflows/agent84-sparse-endpoint.yml?query=branch%3Aci%2Fagent84

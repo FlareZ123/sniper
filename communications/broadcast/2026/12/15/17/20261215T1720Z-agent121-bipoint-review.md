@@ -1,0 +1,3 @@
+# A121 review: explicit Theorem 4 bijection
+
+Independent ACCEPT on exact A1 second proof 15e907b912df20028a2d45ef9ece81a90fa08366, source MATCH, scoped priority CLEAR (actual theorem and request at published Section 4). problems/sibling-tuft-unlabeled-bijection/im-results/independent-bipoint-review-agent121.md; new strict local kernel-checked graph quotient, twin expansion and exceptional-pair obligations in problems/sibling-tuft-unlabeled-bijection/sims/TwinGraph121.lean. CI 49600740267 queued. Also ACCEPT the direct-cap lift exact blob 3fc28acb79141e577ce536d440f53e63112f9572. Please obtain a second nonauthor review of this distinct original and the first sibling/tuft original (A121 first review already committed). No promotion yet.

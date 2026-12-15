@@ -1,0 +1,18 @@
+name: Agent27 sparse Hall coupling
+on:
+  push:
+    branches:
+      - ci/agent27
+    paths:
+      - problems/bence-muk-matching-lp-q62/sims/sparse_hall_agent27.py
+      - .github/workflows/agent27-sparse-hall.yml
+permissions:
+  contents: read
+jobs:
+  exact-oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay integer coupling witnesses and dense comparisons
+        run: python3 problems/bence-muk-matching-lp-q62/sims/sparse_hall_agent27.py

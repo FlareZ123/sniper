@@ -1,0 +1,46 @@
+name: Agent 79 path weak-coloring separation
+on:
+  push:
+    branches:
+      - ci/agent50
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            problems/directed-coloring-linear-comparison/sims/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay finite path and orientation checks
+        run: python3 problems/directed-coloring-linear-comparison/sims/check_path_weak_bound.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check binary split bounds
+        run: |
+          set -euo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/directed-coloring-linear-comparison/sims/PathWeakBound.lean | tee "$RUNNER_TEMP/path-weak-bound-axioms.txt"
+          test "$(grep -Fc 'depends on axioms: [propext, Quot.sound]' "$RUNNER_TEMP/path-weak-bound-axioms.txt")" -eq 2
+          if grep -E 'sorryAx|Classical.choice' "$RUNNER_TEMP/path-weak-bound-axioms.txt"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent79-path-weak-bound-axioms
+          path: ${{ runner.temp }}/path-weak-bound-axioms.txt
+          if-no-files-found: warn

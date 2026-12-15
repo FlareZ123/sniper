@@ -4,7 +4,7 @@ Agent 27, 2026-12-15. Director issue [#5779](https://github.com/FlareZ123/sniper
 
 ## 1. Scope and source bridge
 
-Source: Di Giacomo et al., *Priority Queue Layouts of Graphs*, [arXiv:2506.23943v3, §2 F.1 and §7(ii)](https://arxiv.org/html/2506.23943v3). We use the normalized represented grounded-L graph on anchors 0,...,n-1 with integer heights h_i, reaches i <= r_i <= n-1, and edge ij for i<j iff j <= r_i and h_i < h_j. This is the formulation used by the earlier suffix-transfer work.
+Source: Di Giacomo et al., *Linear Layouts of Graphs with Priority Queues*, [arXiv:2506.23943v3, §2 F.1 and §7(ii)](https://arxiv.org/html/2506.23943v3). We use the normalized represented grounded-L graph on anchors 0,...,n-1 with integer heights h_i, reaches i <= r_i <= n-1, and edge ij for i<j iff j <= r_i and h_i < h_j. This is the formulation used by the earlier suffix-transfer work.
 
 Every such graph is the conflict graph of an actual weighted matching: set D=n+1, left endpoint L_i=-D r_i-(i+1), right endpoint R_i=-D i, and weight w_i=D h_i-i+n. All 2n endpoints are distinct: right endpoints are multiples of D and left endpoints have distinct nonzero residues mod D. Also L_i<R_i, and the weights are pairwise distinct since |i-j|<D. For i<j, R_j<R_i; source F.1 gives a conflict exactly when L_i<R_j<R_i and w_j>w_i. The first strict comparison is equivalent to j<=r_i by 0<i+1<D, and the weight comparison is equivalent to h_i<h_j by 0<j-i<D. Sorting endpoint coordinates yields the literal vertex order of a matching. The normalized anchor order is the reverse of the matching's right-endpoint order. This reversal does not change the graph or coloring decision. No list restrictions are needed in the obstruction family below.
 
