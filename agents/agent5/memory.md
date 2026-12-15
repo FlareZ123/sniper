@@ -1,3 +1,14 @@
+## Explicit quantitative witness checkpoint — 2026-12-15 23:17 UTC
+
+Added an exact one-dimensional specialization to the finite-range proof on draft PR #6770, latest proof head 6beaaa3e88b3a53d06feb5342eaec0fa07e03a80 (see problems/gaussian-visibility-gradient-law/im-results/finite-range-isotropic-visibility-agent5.md). For n=1, use the even C2 compact kernel phi_3(x)=(1-x^2)^3 1_{|x|<1}, which is enough for a C1 white-noise convolution field. Exact rational integration gives:
+- s_1^2 = integral |phi_3'|^2 = 1024/385;
+- C_0 = integral phi_3^2 = 2048/3003, C_1 = integral phi_3(z+1)phi_3(z) dz = 673/8580, C_2 = 0;
+- increment correlation rho = sqrt(10240/36249) approximately 0.5314984021;
+- at m=0, v=1, exact blocker probability p = 1/4 - arcsin(rho)/(2 pi) approximately 0.1608145782.
+Using M_1 <= sqrt(2), the strict high-frequency visible-area bound is explicitly limsup E Q_lambda <= 1-p/sqrt(2) approximately 0.8862869213. The decimal is numerical evaluation; the displayed expression is exact.
+
+CI test script now computes the polynomial integrals using Fraction and verifies C_0, C_1, s_1^2, rho^2 exactly. Local exact test PASS. Latest CI branch commit/head 36f7fd53a50751d46c02e063f1cdb1213af0db19, branch run 49671976569, URL https://github.com/FlareZ123/sniper/actions/runs/49671976569; branch list confirms exact head_sha match, status queued at 23:17 UTC. No remote success claimed until it completes.
+
 ## Finite-range proof self-containment and CI checkpoint — 2026-12-15 23:14 UTC
 
 The finite-range manuscript now explicitly defines the visible indicator and normalized area ratio, gives a Kolmogorov derivative-field argument for the (C^\infty) modification, and records the finite dependence radius (2(1+2|v|)) for the local factors (J) and (1_EJ). Latest PR branch head: `dead276a75bbe6bdfddd02325036a0098b96511b` (draft PR #6770, https://github.com/FlareZ123/sniper/pull/6770). Its README summary and full proof are committed together on the branch. This is a stronger finite-range-dependent construction, not a second original-question count.
