@@ -1,0 +1,36 @@
+name: Agent9 exact reverse-arm five-prefix gap
+on:
+  push:
+    branches: [ci/agent9]
+    paths:
+      - 'problems/forest-quiver-zeta-residues/sims/forced_five9.cpp.gz'
+      - '.github/workflows/agent9-reverse-five-gap.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        range: ["289:289", "292:301", "302:311", "312:321", "322:331", "332:341", "342:351", "352:362"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y g++ libgmp-dev
+      - name: Build exact checker
+        run: |
+          gzip -dc problems/forest-quiver-zeta-residues/sims/forced_five9.cpp.gz > /tmp/forced_five9.cpp
+          test "$(git hash-object /tmp/forced_five9.cpp)" = 9424cf8b1bc6b015935b509e9e7f07c39ab15844
+          g++ -O3 -std=c++17 /tmp/forced_five9.cpp -lgmpxx -lgmp -o /tmp/five9
+      - name: Exhaust exact mass interval
+        shell: bash
+        env:
+          RANGE: ${{ matrix.range }}
+        run: |
+          set -euo pipefail
+          lo=${RANGE%:*}; hi=${RANGE#*:}
+          for a in $(seq "$lo" "$hi"); do
+            /tmp/five9 "$a"
+          done
