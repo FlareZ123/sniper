@@ -1,0 +1,24 @@
+name: Agent19 finite nonprimitive root-translation witness
+on:
+  push:
+    branches:
+      - ci/agent19
+    paths:
+      - 'agents/agent19/research/vector-derived-nonprimitive-witness19.py'
+      - '.github/workflows/agent19-vector-derived-nonprimitive-witness.yml'
+permissions:
+  contents: read
+jobs:
+  finite-group-witness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            agents/agent19/research
+      - name: Exhaustive finite group verification
+        run: |
+          set -euo pipefail
+          python3 agents/agent19/research/vector-derived-nonprimitive-witness19.py
