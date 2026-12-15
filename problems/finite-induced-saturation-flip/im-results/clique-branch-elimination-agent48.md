@@ -10,19 +10,16 @@ In A28's alternative U=S, the high component A cannot be a clique. Therefore A i
 
 ## Proof
 
-Assume U=S and A is a clique. By A28's full-host classification, every z in S has
-[
-|A_z| ge N/2+2q-2.
-]
-In particular every A_z is nonempty, and since |S|=2q-2>=2, the sets A_z are pairwise disjoint and each is a proper subset of A.
+Assume U=S and A is a clique. By A28's full-host classification, every z in S has `|A_z| >= N/2+2q-2`.
+In particular every A_z is nonempty. The classes are pairwise disjoint, and since |S|=2q-2>=2, each A_z is a proper subset of A.
 
-Fix z in S. We claim A_z is a module of G. Every vertex of A\A_z is adjacent to every member of A_z because A is a clique. Every vertex of B is adjacent to no member of A_z because A and B are distinct components of G-S. For s in S, every member of A_z is nonadjacent to s=z and adjacent to every s≠z, by the definition M_x={z}. Thus every vertex outside A_z has uniform adjacency to A_z.
+Fix z in S. We claim A_z is a module of G. Every vertex of A minus A_z is adjacent to every member of A_z because A is a clique. Every vertex of B is adjacent to no member of A_z because A and B are distinct components of G-S. For s in S, every member of A_z is nonadjacent to s=z and adjacent to every s≠z, by the definition M_x={z}. Thus every vertex outside A_z has uniform adjacency to A_z.
 
 The set A_z is a nontrivial proper module: its size is at least N/2+2q-2>1, and another nonempty class A_{z'} with z'≠z lies outside it.
 
-By the module-contraction theorem in the preceding note, contracting A_z to one vertex produces a smaller C_t-induced-saturated graph G'. The separator S remains a separator of size 2q-2: the contracted vertex is complete to S\{z}, anticomplete to z and B, and A\A_z is nonempty. The component A'=(A\A_z)∪{a*} is still a clique and remains anticomplete to B. Every remaining x∈A\A_z retains its missing set M_x, while the contracted vertex has missing set {z}. Therefore U'=S and A'_z={a*} has size 1.
+By the module-contraction theorem in the preceding note, contracting A_z to one vertex produces a smaller C_t-induced-saturated graph G'. The separator S remains a separator of size 2q-2: the contracted vertex is complete to S minus {z}, anticomplete to z and B, and A\A_z is nonempty. The component A'=(A minus A_z) union {a*} is still a clique and remains anticomplete to B. Every remaining x in A minus A_z retains its missing set M_x, while the contracted vertex has missing set {z}. Therefore U'=S and A'_z={a*} has size 1.
 
-Apply A28's full-host classification to G' and the same separator S. Its U'=S alternative requires |A'_z|>=N/2+2q-2, contradicting |A'_z|=1. Hence A was not a clique.
+Apply A28's full-host classification to G' and the same separator S. Its U'=S alternative requires `|A'_z| >= N/2+2q-2`, contradicting |A'_z|=1. Hence A was not a clique.
 
 ## Consequence and scope
 
