@@ -1,0 +1,21 @@
+name: Agent 14 phase-rigidity scalar checks
+on:
+  push:
+    branches: [ci/agent14]
+    paths:
+      - '.github/workflows/agent14-one-z-phase.yml'
+      - 'problems/q-polynomial-equitable-partitions/sims/one_z_phase14.py'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/q-polynomial-equitable-partitions/sims/one_z_phase14.py
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/q-polynomial-equitable-partitions/sims/one_z_phase14.py
