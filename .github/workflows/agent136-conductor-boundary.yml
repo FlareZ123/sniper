@@ -1,0 +1,35 @@
+name: Agent136 odd ray conductor boundary
+on:
+  push:
+    branches:
+      - ci/agent136
+    paths:
+      - 'problems/overpartition-missing-integer-dyadic/sims/ConductorBoundary136.lean'
+      - 'problems/overpartition-missing-integer-dyadic/sims/conductor_boundary136.py'
+      - '.github/workflows/agent136-conductor-boundary.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/overpartition-missing-integer-dyadic/sims
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean kernel and independent quadratic-form census
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/overpartition-missing-integer-dyadic/sims
+          lean --trust=0 -DwarningAsError=true ConductorBoundary136.lean | tee lean.log
+          ! grep -E 'sorryAx|Lean.ofReduceBool' lean.log
+          python3 conductor_boundary136.py | tee diagnostic.log
+          grep -F 'All checks passed' diagnostic.log
+          echo CONDUCTOR_BOUNDARY_136_OK

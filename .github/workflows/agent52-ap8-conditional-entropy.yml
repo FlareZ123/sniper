@@ -1,0 +1,38 @@
+name: Agent 52 AP8 conditional entropy certificate
+
+on:
+  push:
+    branches:
+      - ci/agent52
+    paths:
+      - 'problems/weighted-bernoulli-entropy/sims/ap8_conditional_entropy.py'
+      - 'problems/weighted-bernoulli-entropy/sims/AP8DiscreteConcavity.lean'
+      - '.github/workflows/agent52-ap8-conditional-entropy.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Recompute all subset fibres and exact integer inequalities
+        run: python3 problems/weighted-bernoulli-entropy/sims/ap8_conditional_entropy.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check exact profile totals and strict inequalities
+        run: |
+          lean --version
+          lean --trust=0 -DwarningAsError=true problems/weighted-bernoulli-entropy/sims/AP8DiscreteConcavity.lean

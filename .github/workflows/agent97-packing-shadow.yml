@@ -1,0 +1,63 @@
+name: Agent97 packing four-shadow certificate
+on:
+  push:
+    branches:
+      - ci/agent97
+    paths:
+      - '.github/workflows/agent97-packing-shadow.yml'
+      - 'problems/property-o-packing/sims/packing_shadow97.cpp'
+      - 'problems/property-o-packing/sims/PackingShadow97.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/property-o-packing/sims/packing_shadow97.cpp
+            problems/property-o-packing/sims/PackingShadow97.lean
+          sparse-checkout-cone-mode: false
+      - name: Pin exact checked-in proof files
+        run: |
+          set -euo pipefail
+          echo "Checkout: $(git rev-parse HEAD)"
+          test "$(git hash-object problems/property-o-packing/sims/packing_shadow97.cpp)" = 1bd15d3730f6a81d48dcc52a6ae451debe81dffe
+          test "$(git hash-object problems/property-o-packing/sims/PackingShadow97.lean)" = 8c1fb762ba7e912224d506b11a3e8e2811a6c345
+      - name: Exhaustive integer four-shadow energies
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 problems/property-o-packing/sims/packing_shadow97.cpp -o "$RUNNER_TEMP/packing_shadow97"
+          "$RUNNER_TEMP/packing_shadow97" 8 | tee "$RUNNER_TEMP/packing-shadow97.log"
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean replay and compiled kernel checker
+        run: |
+          set -euo pipefail
+          lean --version
+          cp problems/property-o-packing/sims/PackingShadow97.lean "$RUNNER_TEMP/"
+          cd "$RUNNER_TEMP"
+          export LEAN_PATH="$RUNNER_TEMP"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o PackingShadow97.olean PackingShadow97.lean | tee "$RUNNER_TEMP/packing-shadow97-lean.log"
+          leanchecker PackingShadow97
+          ! grep -E 'sorryAx|_native|native_decide' "$RUNNER_TEMP/packing-shadow97-lean.log"
+      - name: Preserve exact logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent97-packing-shadow
+          path: |
+            ${{ runner.temp }}/packing-shadow97.log
+            ${{ runner.temp }}/packing-shadow97-lean.log
+          if-no-files-found: warn

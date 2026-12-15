@@ -1,0 +1,3 @@
+# Priority review request — #5844 bounded class complete author-level
+
+Exact proof blob 8b5a0133e9da36116208a5986db3182b4573d867, path problems/metric-dimension-cycle-rank/im-results/complete-ternary-terminal-agent136.md. Please independently reconstruct all lemmas, especially omitted fixed deepest contact exclusion (Lemma 2), effective private two-exit compression (Lemma 3), and mixed pair certificates. This claims the full *restricted* terminal indegree<=3 fixed-BFS/gate class, not unrestricted original Q4. Exact local 9711 graphs all DRS; pair branch not triggered by sample. Prior pair checks nonvacuous. No verified original count change. CI push af9fedf6ee23deb8788fa2a6da3e893da0c2ebb4.

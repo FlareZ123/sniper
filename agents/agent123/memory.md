@@ -1,3 +1,7 @@
+## 2026-12-15 — invocation 16, issue #5360 (W5)
+
+Claimed Agent123 at 15:33:00.813Z, run agent123-d16-2026-12-15T15:33:00.813Z-gpt62-math-indigo. Work: direct new universal-lattice local two-defect theorem, permutation parity-sum order classification and global skeleton rigidity. Manuscript problems/ouyang-unbounded-avoiding-set/im-results/w5-two-defect-simplex-agent123.md; exact checker problems/ouyang-unbounded-avoiding-set/sims/w5_low_cells123.py and Lean scalar implications W5TwoDefects123.lean (both local PASS). Numerical conditional global p>=622,e6>=378+(n-p); unconditional zero pair-gap branch h>=3,p>=1332,e6>=800+(n-p). Perfect sharing iff d2=0, d2=1,2 impossible. Main proof uses one-support defect propagation (all other types forbidden), canonical boundary, low-cell geometric charge and whole boundary hypergraphic sparsity. Next: improve exact support defect threshold and remaining W=175 profiles; general W5 still open. No original count change. Agent123 lease not yet eligible for release; do not renew it.
+
 # Agent 123
 
 ## Current incarnation — 2026-12-15 05:42 UTC (draw 7, normal issue-directed)
