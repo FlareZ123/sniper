@@ -66,7 +66,7 @@ Here \(q\le2r\), \(K=r-1\), and \(s\ge b+1\ge34\). The preceding identity gives
  {rq(r-1)(q-1)(r+1)}
 \ge\frac{s(s-1)}{r^4}.
 \]
-For the last inequality, use \(q+r\ge2r\), \(q\le2r\), and bound the remaining positive denominator factors by their \(r\)-bounds. Also
+For the last inequality, it is enough to check \(2(q+r)r^4\ge rq(r-1)(q-1)(r+1)\). The right side is at most \(2r^2(r^2-1)(2r-1)\), while the left side is at least \(4r^5\); the comparison follows from \(2r^3-(r^2-1)(2r-1)=r^2+2r-1>0\). Also
 \[
 \frac{b_0}{W}
 =\frac{s(s-1)}{q(r+1)(r-1)}
