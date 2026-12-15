@@ -1,0 +1,14 @@
+name: Agent 136 uniform low-middle interval certificate
+on:
+  push:
+    branches: [ci/agent136]
+    paths:
+      - agents/agent136/research/low_middle_certificate.py
+      - .github/workflows/agent136-zhai-low-middle.yml
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 agents/agent136/research/low_middle_certificate.py --qmin 25 --H 13/10
