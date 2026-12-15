@@ -93,10 +93,10 @@ def QR():
     return M
 
 if __name__=='__main__':
-    for m,j in ((7,6),(8,8),(9,8)):
-        g,s=rank_minor_gcd(m,3,j)
-        print(m,j,'gcd',g,'large-prime residual',s)
-        assert s==(17 if m==8 else 1),s
+    for m,h,j in ((7,3,6),(8,3,8),(9,3,8),(8,4,6),(8,4,8)):
+        g,s=rank_minor_gcd(m,h,j)
+        print(m,h,j,'gcd',g,'large-prime residual',s)
+        assert s==(17 if (m,h)==(8,3) else 1),s
     print('split cases',split_polynomials_17())
     print('QR determinant',det(QR()))
     print('PASS')
