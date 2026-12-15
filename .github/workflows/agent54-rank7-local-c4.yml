@@ -1,0 +1,28 @@
+name: Agent54 rank-seven local C4 support classification
+on:
+  push:
+    branches:
+      - ci/agent54
+    paths:
+      - 'problems/triangle-free-matrix-rank/sims/rank7_local_c4_54.cpp'
+      - '.github/workflows/agent54-rank7-local-c4.yml'
+permissions:
+  contents: read
+jobs:
+  exact-extension:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/triangle-free-matrix-rank/sims
+      - name: Compile and execute local C4 census
+        shell: bash
+        run: |
+          set -euo pipefail
+          c++ -std=c++17 -O3 -Wall -Wextra problems/triangle-free-matrix-rank/sims/rank7_local_c4_54.cpp -o "$RUNNER_TEMP/rank7"
+          "$RUNNER_TEMP/rank7" ${{ matrix.shard }}
