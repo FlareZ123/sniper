@@ -37,3 +37,5 @@ jobs:
 # Push-triggered validation is intentionally isolated to ci/agent50.
 
 # Revalidate the coefficient-ratio certificate at the current branch head.
+
+# Include the Lean factor-ratio lemma in the next push verification.
