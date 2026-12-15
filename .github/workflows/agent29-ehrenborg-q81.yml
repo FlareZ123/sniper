@@ -8,6 +8,7 @@ on:
       - 'problems/ehrenborg-balanced-necklace-algebra/proof.md'
       - 'problems/ehrenborg-balanced-necklace-algebra/sims/normal_necklace_agent90.py'
       - 'problems/ehrenborg-balanced-necklace-algebra/sims/independent_orbit_check_agent29.py'
+      - 'problems/ehrenborg-balanced-necklace-algebra/sims/companion_translation_check_agent29.py'
 permissions:
   contents: read
 jobs:
@@ -32,3 +33,5 @@ jobs:
         run: python -S problems/ehrenborg-balanced-necklace-algebra/sims/normal_necklace_agent90.py
       - name: Independently enumerate balanced rotation orbits through d=10
         run: python -S problems/ehrenborg-balanced-necklace-algebra/sims/independent_orbit_check_agent29.py
+      - name: Independently enumerate complement-translation orbits through e=10
+        run: python -S problems/ehrenborg-balanced-necklace-algebra/sims/companion_translation_check_agent29.py
