@@ -73,6 +73,12 @@ For T=6,8,...,20, direct Macaulay evaluation gives
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | H(T) | 8 | 12 | 17 | 22 | 27 | 36 | 39 | 46 |
 
+The inequalities used here are the standard Macaulay-shadow inequalities: M_3(n)<=M_2(n), and M_2(a)+M_2(b)<=M_2(a+b). The latter follows by taking degree-two monomial families on disjoint variable sets, whose upper shadows are disjoint. For the tail estimate, write n=T_m+v with T_m=m(m+1)/2 and 0<=v<=m. Then M_2(n)=binom(m+2,3)+binom(v+1,2), and direct subtraction gives
+
+\\[
+ n(m+1)-2M_2(n)=\\frac{m(m+1)(m-1)}6+v(m-v)\\ge0.
+\\]
+
 For T>=22, M_3(q')<=M_2(q') and superadditivity of M_2 imply H(T)<=M_2(T). If u>=8, T=2u+6<T_{u-1}, so the same Macaulay estimate gives
 
 \[
