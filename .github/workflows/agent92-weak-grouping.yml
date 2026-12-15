@@ -1,0 +1,35 @@
+name: Agent 92 weak grouping avoidance covering lemmas
+on:
+  push:
+    branches: [ci/agent92]
+    paths:
+      - '.github/workflows/agent92-weak-grouping.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/sparse-grouping-ternary/sims/WeakGrouping92.lean'
+      - 'problems/sparse-grouping-ternary/sims/check_weak_grouping92.py'
+permissions:
+  contents: read
+jobs:
+  exact-cover-and-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/sparse-grouping-ternary/sims/WeakGrouping92.lean
+            problems/sparse-grouping-ternary/sims/check_weak_grouping92.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact covering and allocation regressions
+        working-directory: problems/sparse-grouping-ternary/sims
+        run: python3 check_weak_grouping92.py
+      - name: Strict Lean compile and independent kernel replay
+        working-directory: problems/sparse-grouping-ternary/sims
+        run: |
+          set -euo pipefail
+          test "$(git hash-object WeakGrouping92.lean)" = 439ffb8f3b3498d5d35b8f6486b0e8b918b4aa58
+          lean --trust=0 -DwarningAsError=true -o WeakGrouping92.olean WeakGrouping92.lean
+          LEAN_PATH="$PWD" leanchecker --verbose WeakGrouping92
