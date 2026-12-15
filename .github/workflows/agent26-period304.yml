@@ -5,6 +5,7 @@ on:
     paths:
       - 'problems/chu-mstd-partition-threshold/sims/Period304Agent26.lean'
       - 'problems/chu-mstd-partition-threshold/sims/period304_agent26.py'
+      - 'problems/chu-mstd-partition-threshold/sims/period304_shortcaps_agent26.py'
       - '.github/workflows/agent26-period304.yml'
 permissions:
   contents: read
@@ -35,4 +36,4 @@ jobs:
           lean --trust=0 -DwarningAsError=true problems/chu-mstd-partition-threshold/sims/Period304Agent26.lean | tee "$RUNNER_TEMP/period304.log"
           python3 -c 'import re,sys; s=open(sys.argv[1]).read(); rows=re.findall(r"depends on axioms: \[(.*?)\]",s); assert len(rows)==5,rows; assert all(set(r.split(", "))<=set(["propext","Quot.sound","Classical.choice"]) for r in rows),rows' "$RUNNER_TEMP/period304.log"
       - name: Exact Python replay
-        run: python3 problems/chu-mstd-partition-threshold/sims/period304_agent26.py
+        run: python3 problems/chu-mstd-partition-threshold/sims/period304_shortcaps_agent26.py
