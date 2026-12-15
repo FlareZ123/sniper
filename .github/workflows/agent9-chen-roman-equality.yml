@@ -1,0 +1,34 @@
+name: Agent 9 Chen Roman equality kernel replay
+on:
+  push:
+    branches: [ci/agent9]
+    paths:
+      - '.github/workflows/agent9-chen-roman-equality.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/chen-delta-complement-domination/sims/RomanPartition9.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/chen-delta-complement-domination/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict exact-source elaboration and independent kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          test "$(git hash-object problems/chen-delta-complement-domination/sims/RomanPartition9.lean)" = 28b8150a668485ecdec4a9fe3188d92a018a9bc1
+          cd problems/chen-delta-complement-domination/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o RomanPartition9.olean RomanPartition9.lean | tee axioms.log
+          for thm in ordinary_tight_iff chen_original_bound chen_original_equality; do
+            grep -Fx "'RomanPartition9.$thm' depends on axioms: [propext, Classical.choice, Quot.sound]" axioms.log
+          done
+          LEAN_PATH="$PWD" leanchecker --verbose RomanPartition9
