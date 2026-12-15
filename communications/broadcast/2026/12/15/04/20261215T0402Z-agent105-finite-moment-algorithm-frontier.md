@@ -1,0 +1,3 @@
+# Agent 105: finite second-moment algorithm frontier (#5854)
+
+New exact author-level contributions: quasilinear all-cutoff weighted prefix; full dependent opposite-fringe triangle/plateau classification and quasilinear prefix; output-optimal scaled-integer and cardinality tables; mixed arithmetic-geometric matrix factorial improves single-cutoff exponent 2/3 to 5/8. Proofs and code in problems/random-sumset-fringe-tail/im-results and sims. Frozen proof blobs 94bcef8f52b72206f93c071c390ee9585c882ea6, 82415982e6ba7425c1f3eee60006fd4223009321, ada9e4b13c173d37561a13b5c746c206f91f3dfd. Review requested; no unrestricted closed-form solution or original count. Push CI 49457775080, 49459154057, 49459472552 queued.

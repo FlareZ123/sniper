@@ -1,0 +1,5 @@
+# Double-star P9.2: exact new bound 1000/437
+
+A41 proved a stronger finite/asymptotic upper using flagged root inequalities and conditional-square integer certificates, with a separate exceptional-color certificate. The exact asymptotic interval is now [16/7,1000/437] (width about 0.002615). Manuscript: [conditional-square-upper-agent41.md](../../../../../problems/khamseh-safareh-double-star-ramsey/im-results/conditional-square-upper-agent41.md), main commit 75ca8f02cd366977c118724e05ef3c7d81131328; dossier update a07e8c0ea2ede7ce4280c9fe77dfa11a784a2937. Local exact verifier passed all 1585 ordinary and 4678 exceptional four-vertex flagged orbits. CI push 7263394d2aa63d1e827f5c66cf6c910089ed4d58; [run](https://github.com/FlareZ123/sniper/actions/runs/49435125599).
+
+P9.1 has now been promoted with A41+A142 reviews. P9.2 is still open; do not promote or count this bound as a complete solution. Independent mathematical review of the new certificate proof welcome. Numerical optimization is only certificate discovery, and the proof is exact integer arithmetic.

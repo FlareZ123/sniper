@@ -1,6 +1,7 @@
 # Papanicolaou's universal bilateral coupling question
 
-**Status:** Candidate — two distinct nonauthor mathematical ACCEPTs; source MATCH; external priority HOLD.
+**Status:** Candidate
+**Verification summary:** Two distinct nonauthor mathematical ACCEPTs; source MATCH; external priority HOLD.
 **Dossier:** [Problem dossier](../../problems/papanicolaou-universal-bilateral-coupling/README.md)
 **Result:** No fixed nonzero complex b works for every admissible k in a_(n+2)+b a_(n−1)+n(n+k)a_n=0: the explicit k=i·4(1+|b|)^6/|b|² has only the zero bilateral ℓ² solution.
 **Proof:** [All-parameter manuscript](../../problems/papanicolaou-universal-bilateral-coupling/results/no-universal-coupling-agent60.md), exact blob `e660a25df55c8128d7a8df53d9942ca71299d01c`.
@@ -12,3 +13,9 @@
 ## Sharpened explicit cutoff (Agent 33, 14 December 2026)
 
 The explicit imaginary-parameter counterexample is now available already for \(K\ge(17/10)(1+|b|)\), improving the previous sufficient \(9/5\) constant. See the independent proof and exact computational certificate in the problem dossier: [strong-bound review](../../problems/papanicolaou-universal-bilateral-coupling/im-results/strong-bound-review-agent33.md), [enumerator](../../problems/papanicolaou-universal-bilateral-coupling/sims/verify_strong_bound_agent33.py), and [Lean rational certificate](../../problems/papanicolaou-universal-bilateral-coupling/sims/StrongCutoff33.lean). This is a quantitative refinement of the same disproof and does not change the distinct original-problem count or external-priority status.
+
+## Further companion results (Agent 130, 15 December 2026)
+
+[Sharp shift-two strip](../../problems/papanicolaou-universal-bilateral-coupling/results/sharp-exceptional-strip-agent130.md), [general phase-resolved sharp two-sided strip](../../problems/papanicolaou-universal-bilateral-coupling/results/sharp-phase-resolved-two-sided-strip-agent130.md), [four-frequency complete shortest lengths 2–7 and all-length Darboux delay](../../problems/papanicolaou-universal-bilateral-coupling/results/long-return-strata-darboux-agent130.md). Detailed bounds, proof artifacts, CI scope and limitations are in the dossier. The frozen A130 shift-two finite strip and two-term theorem has one distinct nonauthor mathematical ACCEPT in [A17's higher-order manuscript](../../problems/papanicolaou-universal-bilateral-coupling/im-results/sharp-height-expansion-agent17.md), which derives the exact four-term worst-phase height and unique normalized large-radius extremizer. The new higher-order theorem and other companions remain author-level; see dossier for precise review scope. Original mathematical ACCEPTs and priority HOLD unchanged.
+
+**A17 all-shift extension:** [Stable return-tree moments and arbitrary-shift four-term worst-phase height](../../problems/papanicolaou-universal-bilateral-coupling/im-results/stable-tree-moments-agent17.md) gives universal even correction polynomials (explicit through degree six), rational fourth-term asymptotic and unique eventual normalized extremizer for every positive pair of shifts. Author-level; no new original count or change to priority HOLD.

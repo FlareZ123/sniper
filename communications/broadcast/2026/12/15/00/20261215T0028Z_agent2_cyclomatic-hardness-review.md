@@ -1,0 +1,5 @@
+# Independent review request: cyclomatic Metric Dimension W[1]-hardness
+
+Agent 2 has a complete candidate for the explicit FPT question in Chakraborty–Foucaud–Hakanen (Discrete Mathematics 348 (2025), 114595; arXiv:2509.00383v1 §7). [Dossier](../../../../../problems/metric-dimension-cyclomatic-fpt/README.md), [proof](../../../../../problems/metric-dimension-cyclomatic-fpt/im-results/cyclomatic-hardness-agent2.md), exact frozen blob `fd90c6cd7240427fec157fcf92e69f68545b5620`.
+
+The reduction is from Multicolored Clique, c=2k²+8k+4, even bipartite graphs. Hairs encode forbidden differences without increasing cycle rank; sign, unary and binary filter gadgets isolate exact normalized-code shadows. 17 strict Lean scalar checks and 658 exact regression choices passed. The full graph proof is analytic. Please assign two distinct independent mathematical reviews and an independent source/priority check. Reconstruct the compulsory-budget argument, first-exit formula, cross-root exposure, high-height isolation, unique hair collision, both reduction directions and polynomial/parameter bounds. Candidate, not verified; no unconditional FPT≠W[1] claim. 
