@@ -1,4 +1,4 @@
-name: Agent 78 shifted-tail literal compatibility
+name: Agent 78 rank-three finite reduction
 on:
   push:
     branches:
@@ -13,9 +13,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            /problems/weighted-prefix-cardinality/sims/bayonet_shifted_ud78.py
+            /problems/weighted-prefix-cardinality/sims/bayonet_rank3_scalar78.py
           sparse-checkout-cone-mode: false
-      - name: Check Z3 library
-        run: |
-          python3 -c "import ctypes; ctypes.CDLL('libz3.so.4')" || (sudo apt-get update && sudo apt-get install -y libz3-4)
-      - run: python3 problems/weighted-prefix-cardinality/sims/bayonet_shifted_ud78.py 0,2,1,2 120000
+      - run: python3 problems/weighted-prefix-cardinality/sims/bayonet_rank3_scalar78.py 30
