@@ -1,0 +1,55 @@
+name: Organizer exact ordered-path weak-coloring certificate
+on:
+  push:
+    branches:
+      - ci/organizer
+    paths:
+      - 'problems/directed-coloring-linear-comparison/sims/OrderedPathWeak.lean'
+      - '.github/workflows/organizer-ordered-path-weak.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            problems/directed-coloring-linear-comparison/sims/
+      - name: Confirm exact proof input
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/directed-coloring-linear-comparison/sims/OrderedPathWeak.lean')" = 'af5458560b7b40aeb648768fcbe08373f56b8b70'
+          echo "Exact proof blob af5458560b7b40aeb648768fcbe08373f56b8b70"
+      - name: Install checksum-pinned official Lean
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict elaboration and independent kernel replay
+        working-directory: problems/directed-coloring-linear-comparison/sims
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o OrderedPathWeak.olean OrderedPathWeak.lean | tee "$RUNNER_TEMP/ordered-path-axioms.txt"
+          for name in path_weak_witness one_sided_order all_forward_unbounded; do
+            grep -Fx "'OrderedPathWeak.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/ordered-path-axioms.txt"
+          done
+          if grep -F 'sorryAx' "$RUNNER_TEMP/ordered-path-axioms.txt"; then exit 1; fi
+          LEAN_PATH="$PWD" leanchecker OrderedPathWeak
+          echo 'PASS: strict ordered-path certificate and independent kernel replay'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ordered-path-axioms
+          path: ${{ runner.temp }}/ordered-path-axioms.txt
+          if-no-files-found: warn
