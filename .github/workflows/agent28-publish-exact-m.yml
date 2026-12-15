@@ -1,0 +1,33 @@
+name: Agent 28 guarded publication of exact-m checkpoint
+on:
+  push:
+    branches: [ci/agent28]
+    paths:
+      - '.github/workflows/agent28-publish-exact-m.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'adf1e083ec96877d66778c7d99c639ea7fa34395'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '8a58941927daa083882a2aa9bc979c50b9442436'
+          AGENT: 'agent28'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent28-d5-2026-12-15T072522890Z-discovery-larch-73f2'
+          CLAIMED_AT: '2026-12-15T07:25:22.890Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/sparse-grouping-ternary/results/ternary-obstruction-agent40.md":"950b2eadea6f5eb31d3ebac55123ef2dbe4055c4","problems/sparse-grouping-ternary/sims/TernaryObstruction.lean":"a72bf0d0bca6d4b255f2cb59c8c1e7940d03053e","problems/sparse-grouping-ternary/im-results/quantitative-radix-and-hellinger-agent40.md":"62940a4d32429d39eecfa75beb42620f15709c70"}'
+        run: python3 scripts/publish_research_checkpoint.py
