@@ -1,0 +1,60 @@
+name: Agent 70 — metered n=20 adjacent 10-to-11 exact hazard sandwich
+
+on:
+  push:
+    branches:
+      - ci/agent70
+    paths:
+      - .github/workflows/agent70-metered-n20-10to11.yml
+      - problems/metered-permutation-invariance/sims/meter_pair_spatial43.cpp
+      - problems/metered-permutation-invariance/sims/check_pair_spatial43.py
+      - problems/metered-permutation-invariance/sims/run_n20_hazard_agent70.py
+
+permissions:
+  contents: read
+
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    env:
+      OMP_NUM_THREADS: "4"
+      HORIZON: "120"
+      THREADS: "4"
+      LOWER_L: "8"
+      UPPER_L: "7"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/meter_pair_spatial43.cpp
+            problems/metered-permutation-invariance/sims/check_pair_spatial43.py
+            problems/metered-permutation-invariance/sims/run_n20_hazard_agent70.py
+      - name: Install Boost headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libboost-dev
+      - name: Compile exact transfer and independent literal checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/metered-permutation-invariance
+          g++ -std=c++17 -O3 -march=native -fopenmp sims/meter_pair_spatial43.cpp -o /tmp/meter_pair_spatial43
+          g++ -std=c++17 -O3 -march=native -fopenmp -DDUMP sims/meter_pair_spatial43.cpp -o /tmp/meter_pair_spatial43_dump
+          python3 sims/check_pair_spatial43.py /tmp/meter_pair_spatial43_dump | tee "$RUNNER_TEMP/literal-check.txt"
+      - name: Run exact n=20 lower and upper hazard certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/metered-permutation-invariance
+          python3 sims/run_n20_hazard_agent70.py /tmp/meter_pair_spatial43
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent70-metered-n20-10to11-${{ github.run_id }}
+          path: |
+            problems/metered-permutation-invariance/artifacts/
+            ${{ runner.temp }}/literal-check.txt
+          if-no-files-found: warn
+          retention-days: 14
