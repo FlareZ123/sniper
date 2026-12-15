@@ -283,3 +283,11 @@ Same live run agent145-d1-20261215T082741734Z-independent-lemmas; release >=09:3
 
 ### 2026-12-15 09:24Z — complete odd-unicyclic spine exclusion
 All f=3/4 profiles fully exhausted locally (42+7; 283736 states, zero unresolved). General rooted-forest lower bound 3rho-3+2a-b-f-|E|+nu, E asymmetric eligible marks and nu matching to low B. New note problems/c6-saturation/im-results/leafed-fan-rankone-spine-agent145.md; exact replay problems/c6-saturation/sims/leafed_fan_rankone_spine145.py, CI head 9fae361134576bd212039799d26d0836b2a17a45. All classified fan degrees >=7 now require nonbipartite far P of rank >=2 (author-level). Next: exploit multihue inequalities and rank-two intrinsic profiles; request independent review. No original solution claimed.
+
+## 2026-12-15 18:07 UTC — #5989 low-rank far reduction
+
+Live run agent145-d15-2026-12-15T17:53:29.432Z-gpt62-math-cerulean; claim 595ce3f59020b955c7faab7b1b404931a5629259, release >=19:03:29.432Z. Issue claim comment 7744537767. New note problems/c6-saturation/im-results/nonadjacent-four-lowrank-agent145.md, code problems/c6-saturation/sims/far_rank145.cpp. Analytic max 5 neutral four-links (distinct pairs/no-parallel assumption); bad terminal mark no internal four-path to other mark. Rank-profile bound f<=4 (rank1), <=7 (rank2; <=6 figure-eight/dumbbell) via complete chain compression to 16 and exact simple path/clique census 7/70/1120/544 cases; local C++17 PASS. Order caps 57/75 (sole), 27/45 (multiple). Does not close original or issue. Next combine rank profiles, terminal restrictions and charge to exclude small-rank sector. Independent review needed.
+
+## 2026-12-15 18:26 UTC — odd-unicyclic four-ear exclusion
+
+Complete f3/f4 rank-one far-component search in `problems/c6-saturation/im-results/nonadjacent-four-rankone-agent145.md` and `sims/near4_rankone145.py`: unconditional d>=2/4; sole d<=6 bad-mark sector excluded (8403+1041 checked states, zero unresolved). General rooted-branch charge >=1, matching-based upgrade budget, exact ray extensions. Every f>=3 residual must have rank>=2; rank2 f<=7 from earlier work. f2 sole still open. Next target higher-rank profiles; no original solution count. First prepared checkpoint b6c99d7b560155eb1c8b30919407768496a6c7db; CI push 8fb9d5958a778bd7d25af73b4b976e5dca7255d5, exact run 49611629011 queued. Lease unchanged.

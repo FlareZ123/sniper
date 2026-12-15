@@ -66,6 +66,13 @@ so \(\eta_D=1\) in both cases. The half-factorial formula independently gives th
 \]
 where \(s=(q-1)/4\), \(F_r=((r-1)/2)!\bmod r\), and for \((p/q)=-1\), \(z=-p^{-s}F_q\bmod q\). This is also checked by the Lean module below.
 
+The pair is not isolated within this small shell. The reproduction program exhausts every positive odd \(U\le\sqrt{2^{23}-1}\), filters all semiprime exact-order rows with \(P_D(1)>1\), and computes both \(K_D\bmod4\) by reduced forms and by the half-factorial formula. It finds 30 such fields in 9 groups with the same coarse tuple \(((p/q),K_D\bmod4,a_p,a_q,P_D(1),\Omega(P_D(1))\bmod2)\). Three groups contain both Jacobi signs:
+- \((-1,1,0,0,7,1)\): five \(J=+1\), one \(J=-1\);
+- \((+1,0,0,0,7,1)\): four \(J=+1\), five \(J=-1\);
+- \((-1,3,0,0,7,1)\): two \(J=+1\), two \(J=-1\).
+
+The first group contains the two displayed certificates. This is exhaustive for the finite \(t=21\) shell only; it is not evidence of an asymptotic distribution.
+
 The Jacobi signs, however, are opposite:
 \[
 J_{D_+}(1)=\left(\frac{171151}{7}\right)
@@ -109,4 +116,4 @@ This does **not** show that the aggregate \(\sum_D B_D\) is nonzero, does not ru
 
 - [rank_one_boundary26.py](../sims/rank_one_boundary26.py) uses only the Python standard library. It checks primality, the norm equations, uniqueness of the odd norm coefficient at exponent 21, reduced-form class numbers, the mutual Legendre symbols, the half-factorial formula, and the opposite rank-one B bits. Run with python3 rank_one_boundary26.py.
 - [RankOneBoundary26.lean](../sims/RankOneBoundary26.lean) kernel-checks the norm identities, primality by trial division, modular inverse residues, half-factorial/Euler-character calculations, the common \(K_D\bmod4\), the opposite Jacobi values, and the resulting B bits. It also proves the elementary exclusion of the proper norm-order divisors 1, 3, and 7 for \(D>512\). Run with Lean 4.36.0-rc2: lean --trust=0 --error=hasSorry -DwarningAsError=true RankOneBoundary26.lean.
-- The Lean arithmetic is kernel-checked with no sorryAx; the generic no-lower-norm lemma reports only the standard propext and Quot.sound dependencies, and the B-bit theorem additionally reports standard Classical.choice. The reduced-form class-number count and the uniqueness enumeration are independently checked by the exact Python program, not claimed as Lean theorems.
+- The Lean arithmetic is compiled with trust disabled and no sorryAx; the source prints the axiom dependencies of the key theorems. The reduced-form class-number count and the uniqueness/exhaustive-shell enumerations are independently checked by the exact Python program, not claimed as Lean theorems.

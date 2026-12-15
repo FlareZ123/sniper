@@ -54,10 +54,11 @@ def main():
         td=pathlib.Path(td)
         names=["scalar"] if args.part.startswith("scalar") else (
               ["frontier"] if args.part.startswith("frontier") else ["finite","witness"])
+        if args.part=="finite-dense": names.append("filter")
         for name in names:
             subprocess.run(["g++","-std=c++17","-O3",str(here/(name+".cpp")),
                             "-o",str(td/name)],check=True)
-        receipts=[];survivors=[];cases=[]
+        receipts=[];survivors=[];filtered=[];cases=[]
         for key in chosen:
             q=run(td/names[0],key)
             if args.part.startswith("scalar"):
@@ -74,9 +75,16 @@ def main():
                     survivors.append(q.stdout)
                     expected=sum(int(s.split()[4]).bit_count() for s in q.stdout.splitlines())
                     assert expected==int(q.stderr.split(",")[15]),(key,expected)
+                    winput=q.stdout
+                    if args.part=="finite-dense" and expected:
+                        f=run(td/"filter",[],winput)
+                        print(f.stderr,end="",flush=True)
+                        winput=f.stdout
+                        filtered.append(winput)
+                        expected=sum(int(s.split()[4]).bit_count() for s in winput.splitlines())
                     if expected:
-                        assert key[0]<128,(key,q.stdout)
-                        w=run(td/"witness",[],q.stdout)
+                        assert key[0]<128,(key,winput)
+                        w=run(td/"witness",[],winput)
                         lines=w.stdout.splitlines()
                         assert len(lines)==expected and all(s.startswith("CASE ") and
                                                             s.endswith("found=0") for s in lines)
@@ -85,12 +93,20 @@ def main():
         print("jobs",len(chosen),"of",len(queue),"receipt SHA256",digest(receipts))
         print("surv SHA256",digest(survivors),"witness CASE count",len(cases),
               "witness SHA256",digest(sorted(cases)))
+        print("filtered SHA256",digest(filtered))
         if args.shards==1:
             expected={
                 "scalar-sparse":"af76414ee2ee05686a55176e03cf0b1c5bd6a45de6145aba7e293d6ab0cd407a",
                 "frontier-mid":"4cc5740f25e3bf162f5cb27faa68d70b0817dfca28f84d3f1be8db8c7389b32a",
+                "frontier-high":"83d9e26b7fff576d44358ebece3894fc2cb6b474616daddbe56373231afd3293",
+                "scalar-dense":"c42e0f70cf5892ff273d529d8590a03a6563d7b07876bfd7df9b5f1130cd9228",
+                "finite-dense":"6aa36a1a16e1620248f3775673231dfb82fcdfc1144499cd2def1b5ee5fa365f",
                 "finite-sparse":"1a38fb77c1b9a7df3ea9c57c1f9b8891e82fd6faf8b5a7883dfe69c14b191a62"}
             if args.part in expected: assert digest(receipts)==expected[args.part]
+            if args.part=="finite-dense":
+                assert len(cases)==3183
+                assert digest(survivors)=="6d53514cb864f740fda61e4495a872649db8345bac66fa6c1dd47fe17bff84ff"
+                assert digest(filtered)=="6618a5b59fc43376719a18f84fde4b377d3b31c35721e5710b5eb6bbc5c28ccd"
             if args.part=="finite-sparse":
                 assert len(cases)==70
                 assert digest(survivors)=="e5b04e1a99d50e03d2d1f9987fb16d9aa2cdd89033bc68be547be76c6ed553aa"

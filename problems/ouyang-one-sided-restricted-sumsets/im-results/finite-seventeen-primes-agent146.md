@@ -1,6 +1,6 @@
 # Seventeen-point finite-prime census: normalization, exact run search, and witness packing (A146)
 
-**Checkpoint 2026-12-15 18:25Z. Author-level partial theorem:** Conjecture 1.13 at n=17 holds for every prime 79<=p<=251. Together with A70/A146's p>1280 cutoff, this leaves the six primes 53,59,61,67,71,73 and the finite high-prime census. Those remaining computations are in progress and are not claimed here. The original conjecture for unrestricted n remains open.
+**Checkpoint 2026-12-15 18:35Z. Author-level partial theorem:** Conjecture 1.13 at n=17 holds for every prime p>=79. The finite high-prime census is complete, combining with the earlier analytic cutoff. Only the six admissible dense primes 53,59,61,67,71,73 remain for n=17; their scalar and run-shape censuses are complete, but some exact witness cases remain. The original conjecture for unrestricted n remains open.
 
 ## 1. Uniform reduction for p>=79; dense prefixes
 
@@ -21,7 +21,7 @@ we get the new exact lower bound sum w*v>=M(238,p-m). This is nonincreasing with
 
 The sparse no-full exact 17-job census covers r24..29,W<=16; r16..23,W<=8; r21..23,W=9. All seven m-representatives have zero final survivors, across 255,131,028 histogram leaves and 78,920,953 metric-pass leaves. This proves W>=9 and (W<=14 implies r<=23; W=9 implies r<=20) uniformly p>=79, combining A70's full-cap census. For W15/16 we conservatively use r<=29 below 163. Above 162, W16 is an AP; W15 is excluded by A70 section 5: any extra difference collision gives an affine span<=30 and the gap bound p<=123; otherwise the same eight-row energy comparison leaves m<=19, and the order-three compressed minor gives p<=135. Thus p163..251 reduces to W9..14 with the displayed support caps. For p>=257 use A70's rank-exception bound and A146's Fourier exclusion, leaving W10..12, r21..23 and p<=W*2^(17-W).
 
-For p<=73 the same scalar program covers the entire r>=24 range through floor(p/2) and all W<=8 at r16..23. These jobs are part of the full replay but the dense witness census is not yet a completed result at this checkpoint.
+For p<=73 the same scalar program covers the entire r>=24 range through floor(p/2) and all W<=8 at r16..23. All 99 dense scalar jobs are complete: 1,439,608,833 histogram leaves, 444,234,053 metric-pass leaves, zero surviving scalar rows. Thus r<=23 and W>=9 for the six dense primes, without any restriction to sparse normalization.
 
 ## 2. Exhaustive normalized maximal cyclic runs
 
@@ -34,6 +34,8 @@ An independent exact acceleration computes the cross-support size before pair-ro
 [frontier.cpp](../sims/ouyang-seventeen-agent146/frontier.cpp) enumerates all necessary jobs at p>=163. Each leaf at r<=23 with any affine span<=floor(p/2) is excluded: signed differences inject, Lev-Smeliansky gives primitive span<=D-17<=30, and the [exact gap-cost DP](long-gap-charge-agent146.md) bounds p<=123 when m<=24. The short-span <=59 fast tests are safe at p>=163 and the fallback tries every multiplier 1..floor(p/2). At p>=257 r<21 is separately excluded by the Fourier proof.
 
 All 102 jobs at the 17 primes 163..251 and W9..14 completed locally: 3,757 run partitions, 140,440,106 DFS nodes, 13,164,579 leaves, 4,098,870 direct short-span and 9,065,709 other affine short-span exclusions, zero residuals. Every leaf at this interval has affine span<=59. Thus the interval is fully excluded, conditional on the stated normalization.
+
+**Completed high-prime census:** All 247 jobs for p257..1280 with the W-specific cutoff completed locally. Across 10,016 run partitions and 3,329,952,871 DFS nodes, 42,406,262 leaves occurred, including 86,636 low-r exclusions (the Fourier theorem), 11,849,469 direct short-span and 30,470,157 other affine short-span exclusions. No residual and no fallback-only semicircle case occurred. The W10, W11, W12 leaf counts are respectively 8,088,804, 28,598,976, 5,718,482 across 153,72,22 jobs. This completes the high interval and therefore all p>=79, conditional on the inherited normalization/rank and inverse-theorem dependencies. The committed unified frontier source increases MAXLEN from 13 to 15 for the mid-prime jobs; the high partitions have at least five runs, so the high job domains and counters are identical.
 
 ## 3. Shape-dependent filters for p<=157
 
@@ -57,11 +59,21 @@ When the remaining choices of X are few, enumerate all completions explicitly. O
 
 ## 5. Reproducibility and current scope
 
-[replay.py](../sims/ouyang-seventeen-agent146/replay.py) compiles the three standalone C++ programs, enumerates disjoint deterministic prime/parameter job lists, checks final zero survivors or exact witness exclusion, and prints counters. The local receipt SHA256s (concatenate raw outputs in numeric job-key order, witness CASE lines sorted lexicographically):
+[replay.py](../sims/ouyang-seventeen-agent146/replay.py) compiles the standalone C++ programs, enumerates disjoint deterministic prime/parameter job lists, checks final zero survivors or exact witness exclusion, and prints counters. The local receipt SHA256s (concatenate raw outputs in numeric job-key order, witness CASE lines sorted lexicographically):
 - sparse scalar stdout: af76414ee2ee05686a55176e03cf0b1c5bd6a45de6145aba7e293d6ab0cd407a;
 - p163..251 frontier stderr: 4cc5740f25e3bf162f5cb27faa68d70b0817dfca28f84d3f1be8db8c7389b32a;
 - p79..157 finite stderr: 1a38fb77c1b9a7df3ea9c57c1f9b8891e82fd6faf8b5a7883dfe69c14b191a62;
 - p79..157 SURV stdout: e5b04e1a99d50e03d2d1f9987fb16d9aa2cdd89033bc68be547be76c6ed553aa;
 - 70 witness CASE lines: 2dcf3d3b4a2b4fc4d52179c286987bb7da049fa2ffdd367817d788ef3c335826.
 
-This is exact finite mathematics contingent on the cited normalization, scalar and integer theorem dependencies. The full census is not kernel-formalized, independent mathematical review and external priority remain pending. No new distinct original count. The n=17 residuals outside 79..251 and p>1280 are tracked separately until the remaining local jobs finish.
+Additional exact local receipt hashes:
+- p257..1280 frontier stderr: 83d9e26b7fff576d44358ebece3894fc2cb6b474616daddbe56373231afd3293;
+- dense scalar stdout, including r>30 impossible rows: c42e0f70cf5892ff273d529d8590a03a6563d7b07876bfd7df9b5f1130cd9228;
+- dense finite stderr: 6aa36a1a16e1620248f3775673231dfb82fcdfc1144499cd2def1b5ee5fa365f;
+- dense raw SURV stdout: 6d53514cb864f740fda61e4495a872649db8345bac66fa6c1dd47fe17bff84ff.
+
+## 6. Dense shape-dependent scalar filter (partial)
+
+All 48 run jobs at the six smallest primes completed: 1,380 partitions, 57,601,635 nodes, 4,773,711 leaves, 1,286,163 canonical leaves, 91,516 shapes surviving actual graph filters, 52,732 shapes surviving gap filters, with 110,278 (B,m) cases. The new [filter.cpp](../sims/ouyang-seventeen-agent146/filter.cpp) applies the exact same scalar threshold test to each actual surviving B histogram and specific m. This is a necessary-condition filter, not an assumption of histogram realizability; it caches identical (p,m,w) triples, with 93,192 distinct triples. It leaves 1,656 shapes and 3,183 (B,m) cases. Filtered SURV SHA256 is 6618a5b59fc43376719a18f84fde4b377d3b31c35721e5710b5eb6bbc5c28ccd. Many of these exact witness cases are already excluded locally; no dense prime is claimed closed unless every one of its remaining cases is excluded. The deterministic dense replay inserts the filter before the exact witness search.
+
+This is exact finite mathematics contingent on the cited normalization, scalar and integer theorem dependencies. The full census is not kernel-formalized, independent mathematical review and external priority remain pending. No new distinct original count.

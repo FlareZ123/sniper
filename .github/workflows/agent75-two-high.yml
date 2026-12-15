@@ -1,0 +1,21 @@
+name: Agent75 two-high-gap kernel certificate
+on:
+  push:
+    branches: ["ci/agent75"]
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/bernardini-even-gap-multiplicity-monotonicity/sims/two_high_certificate_agent75.py --max-M 25 --group-max 35
+      - name: Install Lean 4.36.0-rc2
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel check finite certificate
+        run: |
+          lean --version
+          lean problems/bernardini-even-gap-multiplicity-monotonicity/sims/TwoHighCertificate.lean
