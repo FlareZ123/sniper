@@ -57,3 +57,7 @@ make the calculation logarithmic in (p).
 ## 3. Interpretation
 
 These checks validate selected consequences of Propositions 6.1, 6.3, and 6.7. They are not an independent reconstruction of (E_p), its factorization, or the all-rows test of Corollary 6.6. In particular, they neither extend the source's prime range nor bear on the infinitude or finiteness claims in Conjecture 6.8.
+
+## 4. Lean replay
+
+The standalone Lean file `lucas_integer_trace_certificates_agent27.lean` defines the binary Lucas pair evaluator and checks the same three depth-two congruences with `native_decide`. It was compiled locally with Lean 4.36.0-rc2. These theorems are exact finite computations; they do not prove the evaluator's recurrence identities for all indices or the p-adic contact-depth theorem.
