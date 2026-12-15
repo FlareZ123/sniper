@@ -1,6 +1,6 @@
 # Direct succession rule for 23-1-4-avoiding permutations
 
-**Status: active open constructive problem.** This is distinct from the length-four Wilf-equivalence conjectures in Beaton–Britt Conjecture 6.1, both already resolved (one by prior literature and one by the repository's internally verified proof).
+**Status: active; a direct maximum-insertion generating tree is now proved, while the compact/Callan-tree-compatible direct rule remains open.** This is distinct from the length-four Wilf-equivalence conjectures in Beaton–Britt Conjecture 6.1, both already resolved (one by prior literature and one by the repository's internally verified proof).
 
 ## Exact class and pattern semantics
 
@@ -32,6 +32,29 @@ The existing \(\Psi\) is recursive: split \(\pi=L1R\), recursively map the facto
 \pi\ \xrightarrow{\Psi}\ T\ \xrightarrow{\Omega_T}\ T'\ \xrightarrow{\Lambda}\ \pi'.
 \]
 A successful rule should specify the actual successor permutations, not only their statistic labels.
+
+## Established direct maximum-insertion rule
+
+For \(\pi\in\mathcal P_n\), let
+\[
+b(\pi)=\min\bigl(\{j\in[n]:\exists i,\ i+1<j,\ 
+       \pi_j<\pi_i<\pi_{i+1}\}\cup\{n+1\}\bigr),
+\qquad
+D(\pi)=\{d\in[n-1]:\pi_d>\pi_{d+1}\}.
+\]
+The legal slots for inserting \(n+1\) are exactly \(s=0,\ldots,b(\pi)-1\). For each such slot,
+\[
+b(\pi^{(s)})=\min\bigl(b(\pi)+1,\ s+2\text{ if }s\in D(\pi),\
+n+2\text{ otherwise}\bigr),
+\]
+and
+\[
+D(\pi^{(s)})=\{d\in D:d<s\}\cup\{d+1:d\in D,d>s\}
+\cup(\{s+1\}\text{ if }s<n).
+\]
+Proof: any newly created 23-1-4 occurrence must use the inserted maximum as its final entry, so it is created precisely when the insertion follows an existing 23-1 prepattern. The earliest such ending position gives the active-site bound \(b\). Inserting at a legal slot shifts all old prepattern endings right by one; the only new prepattern is the adjacent pair (old predecessor, new maximum) followed by the old successor, which exists exactly at an old descent \(s\). The descent-set update is the direct adjacency shift. This yields a complete generating tree labelled by the unbounded state \((b,D)\), with unique parent by deleting the maximum.
+
+The C++ audit checks this rule for every avoider through \(n=8\), including all active and inactive insertion slots and child-label updates. This is a direct generating tree for the class, but it does not realize the Callan-tree rule \(\Omega_T\): 123 has four ordinary maximum-insertion children but seven tree-transport successors. A compact or Callan-tree-compatible direct rule remains open.
 
 ## Known results and source evidence
 
