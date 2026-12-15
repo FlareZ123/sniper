@@ -55,8 +55,7 @@ bool canonical(unsigned mask){
  for(int h=0;h<48;h++){
   unsigned m=0;for(int j=0;j<r;j++)m|=1u<<maps[h][pg[j]];
   if(m<mask)return false;
- }
- return true;
+ }return true;
 }
 void setsSearch(int j,int start,unsigned mask){
  if(j==r){if(canonical(mask)){++sets[r];gapsSearch(0,0);}return;}
