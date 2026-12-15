@@ -1,0 +1,43 @@
+name: Agent133 overlap cut-free DP
+on:
+  push:
+    branches:
+      - ci/agent133
+    paths:
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/OverlapCuts133.lean.gz.b64'
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/fast321.py.gz.b64'
+      - '.github/workflows/agent133-overlap-cuts.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/ehrenborg-overlapping-321-cycles/sims
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Generic cuts and DP, exact independent counts
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/ehrenborg-overlapping-321-cycles/sims
+          test "$(git hash-object OverlapCuts133.lean.gz.b64)" = b16d98b6a75414e6b4dedb4637df80bc0ca079ee
+          test "$(git hash-object fast321.py.gz.b64)" = 205ac530eed777b38a3399c1c257aa21909e5b7d
+          base64 -d OverlapCuts133.lean.gz.b64 | gzip -d > "$RUNNER_TEMP/OverlapCuts133.lean"
+          base64 -d fast321.py.gz.b64 | gzip -d > "$RUNNER_TEMP/fast321.py"
+          cd "$RUNNER_TEMP"
+          echo "81958b461f0e027a911806cac29bc88aa71a64529015719719887f460825800b  OverlapCuts133.lean" | sha256sum -c
+          echo "c44601eeb290828e772f2f9e5d4e6f9131b9211e874449b0c5ab83be22c629ea  fast321.py" | sha256sum -c
+          lean --trust=0 -DwarningAsError=true OverlapCuts133.lean | tee lean.log
+          test "$(grep -c '^.OverlapCuts133\.' lean.log)" = 11
+          ! grep -E 'sorryAx|Lean.ofReduceBool' lean.log
+          python3 fast321.py | tee python.log
+          grep -F 'Q82_133_PASS 35 35 15 8 9' python.log
