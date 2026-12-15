@@ -7,7 +7,7 @@
 ## Strongest established evidence
 
 - The visible answers give Huynh's Ω(√p) lower bound and Chow's p−1 construction for p≥5. The source does not establish the unrestricted minimum.
-- The prior portfolio records exact minima for p=2,…,6 and an incidence/interval exhaustion certificate. The historical certificate is not yet reconstructed in the current problem folder; retain the prior claim as historical evidence, not as a newly replayed result.
+- The prior portfolio records exact minima for p=2,…,6 and an incidence/interval exhaustion certificate. The historical certificate is not yet reconstructed in the current problem folder; retain the prior claim as historical evidence, not as a newly replayed result. The former results index listed `m(2)=4`, `m(3)=3`, `m(4)=4`, `m(5)=4`, `m(6)=5`, and referred to a finite incidence/interval certificate. These values are retained as historical, unverified claims; they are not current certified minima and may conflict with the new analysis below.
 - **A109 author-level lower bound:** [Near-linear lower bound and large shared-pair rigidity](im-results/marked-support-near-linear-agent109.md). For m≥64, p ≤ (m+1)(49+33⌈log₂(m)/6⌉), hence m=Ω(p/log p). The same note proves that if two words share q letters and q>2(D−1), where D is the maximum support size outside that common core, then m≥p. It also proves the exact restricted minimum m=p for p≥26 when every letter occurs in at most three words.
 - **A44 author-level strengthening for bounded support:** [Sharper residual-family bound](im-results/linear-intersecting-residual-agent44.md). For any cover with m<p and maximum letter support D≥4,
   p ≤ 1 + D(2(D²−3D+3)+binom(D,2)−1).
