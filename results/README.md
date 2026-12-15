@@ -43,4 +43,3 @@ The old results folder was migrated to short, per-question records in `results/r
 ## Important partial results
 
 - **Unique ordered two-letter subsequence covers:** exact small minima m(2)=4, m(3)=3, m(4)=4, m(5)=4, m(6)=5; reproducible finite incidence/interval certificate at problems/unique-two-letter-subsequence-cover/. The general minimum function remains open.
-- **U5-free tournament directed token sliding:** explicit nonregular 13-vertex U5-free tournament with a frozen rank-nine state below its independence number; the general characterization remains open. See [dossier](../problems/u5-free-acyclic-token-sliding/README.md).
