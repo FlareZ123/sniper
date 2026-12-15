@@ -1,0 +1,17 @@
+name: Agent61 bipartite seed-splitting certificate
+on:
+  push:
+    branches:
+      - ci/agent61
+    paths:
+      - 'problems/wowii-389a-degree-quartile-2domination/sims/seed_split61.py'
+      - '.github/workflows/agent61-seed-split.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/wowii-389a-degree-quartile-2domination/sims/seed_split61.py
