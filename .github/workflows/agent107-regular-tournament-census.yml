@@ -1,0 +1,20 @@
+name: Agent107 exact regular tournament census
+on:
+  push:
+    branches:
+      - ci/agent107
+    paths:
+      - 'problems/regular-tournament-acyclic-triples/sims/regular_tournament_exact_census107.cpp'
+      - '.github/workflows/agent107-regular-tournament-census.yml'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Compile exact enumeration
+        run: g++ -std=c++20 -O3 -Wall -Wextra -pedantic problems/regular-tournament-acyclic-triples/sims/regular_tournament_exact_census107.cpp -o /tmp/regular_census
+      - name: Enumerate fixed-neighborhood regular tournaments
+        run: /tmp/regular_census
