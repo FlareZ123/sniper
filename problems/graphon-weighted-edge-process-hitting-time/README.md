@@ -23,13 +23,11 @@ Partition the type space into a core and countably many blocks A_j of measure 1/
 
 ## Growing-connectivity companion
 
-The same phenomenon can be made much stronger when the connectivity order is allowed to grow with the sample size. The [growing-connectivity proof](im-results/growing-connectivity-agent49.md) constructs one strictly positive graphon and sequences (n_j\to\infty), (K_j=j+2\to\infty), for which
-[
-\Pr(f_{n_j,K_j}>g_{n_j,K_j})\to1.
-]
-It uses (n_1=1000), (n_{j+1}=n_j^3), block mass ((K_j+3K_j^{2/3})/n_j), cross-block rates (n_j^{-4}), and clock time (log K_j). The block (A_j) is nonempty, has internal minimum degree at least (K_j) by that time, and has no edge to its complement; all other blocks also have minimum degree at least (K_j). Thus the minimum-degree hitting time occurs while the graph is disconnected, with probability tending to one.
+The same phenomenon can be made much stronger when the connectivity order is allowed to grow with the sample size. The [growing-connectivity proof](im-results/growing-connectivity-agent49.md) constructs one strictly positive graphon and sequences with `n_j -> infinity` and `K_j = sqrt(n_j) -> infinity`, for which `Pr(f_{n_j,K_j} > g_{n_j,K_j}) -> 1`.
 
-This is a non-uniform-in-(K) companion, not a change to Conjecture 16's fixed-(K) quantifiers and not a new original-question solution count. The supporting parameter regression and Lean cut lemma are in `sims/growing_connectivity_agent49.py` and `sims/growing_cut_agent49.lean`; CI is push-triggered on `ci/agent49`. The finite regression and Lean lemma support the proof but do not formalize its probabilistic asymptotics.
+It uses `n_1 = 10^4`, `n_{j+1} = n_j^3`, block mass `(K_j + 3 K_j^(2/3))/n_j`, cross-block rates `n_j^-4`, and clock time `log K_j`. The block `A_j` is nonempty, has internal minimum degree at least `K_j` by that time, and has no edge to its complement; all other blocks also have minimum degree at least `K_j`. Thus the minimum-degree hitting time occurs while the graph is disconnected, with probability tending to one, even for `K_j = sqrt(n_j)`.
+
+This is a non-uniform-in-`K` companion, not a change to Conjecture 16's fixed-`K` quantifiers and not a new original-question solution count. The supporting parameter regression and Lean cut lemma are in `sims/growing_connectivity_agent49.py` and `sims/growing_cut_agent49.lean`; CI is push-triggered on `ci/agent49`. The finite regression and Lean lemma support the proof but do not formalize its probabilistic asymptotics.
 
 ## Dated open-status evidence
 
