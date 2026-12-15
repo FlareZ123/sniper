@@ -1,0 +1,21 @@
+name: Agent84 DRS affine profile regression
+on:
+  push:
+    branches: [ci/agent84]
+    paths:
+      - '.github/workflows/agent84-drs-profile.yml'
+      - 'problems/metric-dimension-cyclomatic-fpt/sims/drs_profile84.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/metric-dimension-cyclomatic-fpt/sims/drs_profile84.py
+          sparse-checkout-cone-mode: false
+      - run: python3 'problems/metric-dimension-cyclomatic-fpt/sims/drs_profile84.py'
