@@ -1,5 +1,5 @@
 name: Agent38 guarded prepared checkpoint
-run-name: Agent38 publish exact 4bb261e312e20d72bf91e7e24082868e221d9d2f
+run-name: Agent38 publish exact ecf559b3088f9532e7eea2b9c6db115b0305f8c0
 on:
   push:
     branches:
@@ -24,7 +24,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: '4bb261e312e20d72bf91e7e24082868e221d9d2f'
+          PREPARED: 'ecf559b3088f9532e7eea2b9c6db115b0305f8c0'
           AGENT: 'agent38'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent38-d1-2026-12-15T01:33:08.297Z-independent-3b9e'
