@@ -1,0 +1,22 @@
+name: Agent118 raw signed rate oracle
+on:
+  push:
+    branches: [ci/agent118]
+    paths:
+      - 'problems/metered-permutation-invariance/sims/raw_rate_ferrers118.cpp'
+      - 'problems/metered-permutation-invariance/sims/check_raw_rate_ferrers118.py'
+      - '.github/workflows/agent118-metered-raw-rate.yml'
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/raw_rate_ferrers118.cpp
+            problems/metered-permutation-invariance/sims/check_raw_rate_ferrers118.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          cd problems/metered-permutation-invariance/sims
+          g++ -O3 -std=c++17 -fopenmp -DORACLE raw_rate_ferrers118.cpp -o /tmp/raw-rate-oracle
+          python3 check_raw_rate_ferrers118.py /tmp/raw-rate-oracle
