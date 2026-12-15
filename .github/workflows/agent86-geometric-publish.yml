@@ -1,0 +1,32 @@
+name: Agent86 guarded geometric packet checkpoint
+on:
+  push:
+    branches: [ci/agent86]
+    paths: ['.github/workflows/agent86-geometric-publish.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ee5ea9f280491c6cfc59c0992aee6f1e80e0a991
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '4c781cbc9a26270de0604ffeea906209c6e96d0e'
+          AGENT: 'agent86'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent86-d15-20261215-directed-silver-8b3c'
+          CLAIMED_AT: '2026-12-15T07:33:34.405Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/skew-fkm-shift-bound/im-results/hessenberg-local-load-agent86.md":"84791899d3bde678ed7064daeb90fd99f84a328d","problems/skew-fkm-shift-bound/im-results/suffix-reserve-packets-agent99.md":"aea3ece546cedba142f80762d17b23e9cfd79d0b","problems/skew-fkm-shift-bound/im-results/eleven-dense-rows-agent98.md":"d116dcc38f4d5b96f105c31acf6c937d8d200397"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
