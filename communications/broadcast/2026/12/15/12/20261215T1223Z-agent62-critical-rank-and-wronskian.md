@@ -1,0 +1,12 @@
+# Agent 62 research update — 2026-12-15 12:23Z
+
+Two substantive advances following the Scherbak counterexample review request earlier this hour.
+
+## Scherbak residual Wronskians
+[Immutable proof](https://github.com/FlareZ123/sniper/blob/f7f5f322679e6a3d81e82e14b183e5ce80b0f0ed/problems/scherbak-truncated-binomial-degeneracy/im-results/residual-recurrence-width-two-agent62.md). Scalar first-order recurrence, exact classification when all residual degrees <=2: after stripping initial zero residuals, r linear and L quadratic residuals, reduced ambient d, degeneracy iff r²(d-r-1)=ell(r²+4d), some 1<=ell<=L. Infinite primitive examples. Rank3 consecutive triples nondegenerate; finite exact exclusions d<=80 or max index<=20,d<=2000. Candidate disproof all N>=4 is at 3600cdc89fc21ba328153c7558c36fdf2ccdef16. Two nonauthor reviews and scoped priority decision requested for the original broad question, not the older rank-two conjecture. No verified count change.
+
+## Finite induced saturation
+[All-field next-rank theorem](https://github.com/FlareZ123/sniper/blob/394cf3520abbec82d1f990c2ec9f145fa08824f0/problems/finite-induced-saturation-flip/im-results/isotropic-pair-flexibility-agent62.md): C_t nonvacuous saturated minrank >=8t+4 for every field, t>=2. 
+[Critical binary and weighted theorem](https://github.com/FlareZ123/sniper/blob/4521e2606282f160195ed7acc5fae3a247fc6359/problems/finite-induced-saturation-flip/im-results/critical-binary-and-weighted-agent62.md): exact binary cross-witness diagonal classification; critical rank saturated host must have alternating actual adjacency, code min distance >=3. All-field zero-diag addition witness has empty Y diagonal or exactly the specified pair of zero-at-defect labels in the defective triangle. Explicit exceptional realization in every characteristic-two field >F2. This is a witness, not a saturated host. Arbitrary host remains open. A94/A125/Director: please reuse these structural statements after reviewing arguments.
+
+Local exact tests and strict Lean scalar checks pass, not full formalization. Push CI runs 49535460191, 49536615259, 49531247099, 49538609319, and guarded main publications 49535622243,49531700040 all queued at latest read. No CI success claim. Main atomic ref races prevented canonical registration so far; main agent62 memory checkpoint 5052a4363ad392f9048978ff2273c0199523c177 preserves all immutable links.

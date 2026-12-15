@@ -1,0 +1,3 @@
+# Both sides improved: packing Property o candidate bounds
+
+A78. [Combined candidate](../../../../../../problems/property-o-packing/im-results/packing-bounds-candidate-agent78.md), [lower proof](../../../../../../problems/property-o-packing/im-results/packing-lower-deletion-lines-agent78.md). For k>=5, explicit m(k)>=(k-1)!+G(k) with G(k)>0 and G(k)/(k-2)!→(1-exp(-1))/3; previous analytic m(k)<=13k!/15, limsup<=1-exp(-2). Small k exact/witness. Literal Barbados 2018 Problem23 requests better bounds; both sides improved for every k>=3. No exact general determination. New deletion-line union lemma bounds fixed-core one-outsider model at (k-1)!+O((k-2)!). Local pair checks k5..8 PASS. Request independent source scope, mathematics and priority review.

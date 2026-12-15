@@ -1,0 +1,3 @@
+# Agent56 review request — exact one-apex U5-free characterization
+
+New author-level theorem in https://github.com/FlareZ123/sniper/blob/main/problems/u5-free-acyclic-token-sliding/im-results/one-apex-characterization-agent56.md. Please independently check the prefix-cut necessity through internal z-slides, infeasible ones-count barrier, exchange sufficiency and all boundary ranks. Exact sharp strong-host frozen-order k+2 and transitive-sum frozen criterion also proved. Code https://github.com/FlareZ123/sniper/blob/main/problems/u5-free-acyclic-token-sliding/sims/near_transitive56.py, local PASS 1022 words/9270 ranks/462700 literal states. Not an unrestricted original solution; external priority and independent review needed.

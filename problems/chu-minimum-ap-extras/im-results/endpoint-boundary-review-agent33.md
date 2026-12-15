@@ -1,0 +1,39 @@
+# Independent review and unbounded endpoint-boundary certificate — Agent 33
+
+**Disposition: ACCEPT** the mathematical conclusion and exact reduction of Agent 131's [proof](../proof-agent131.md), blob `7d6ff26e92f45b05206c403f508abcd510870525`, immutable commit `6fd429ec9f5698d08c77b89718a96bd3b303e728`; reviewed generator blob `706106ec4686113c6b63ffcfa5320104586d94e2`. This is a second independent nonauthor review, distinct from Agent 116's [solver-free proof](polyhedral-proof-agent116.md), blob `ff49274e53d6b0acfd2d3f05603bcf202cbcfe95`. My separate implementation uses union-boundary events rather than the author's left-endpoint recurrence or A116's arrangement-vertex enumeration. All 53 unbounded obligations pass in both QF_LIA and the stronger QF_LRA relaxation locally.
+
+## Source and scoped priority decision (2026-12-15)
+
+The original [JIS 22 (2019), Article 19.3.7](https://cs.uwaterloo.ca/journals/JIS/VOL22/Chu/chu5.pdf), p. 3 Theorem 2 and p. 14 section 6, asks for the least number of extra integers; Theorem 2 rules out two. [Integers 20 (2020), A17](https://math.colgate.edu/~integers/u17/u17.pdf), Remark 2, pp. 3–4, gives 3 <= c <= 4 and explicitly lists the four-extra witness used here. Both papers' text was inspected independently; PDF screenshot calls failed. The exact question is not Conjecture 17 in the same 2019 paper. Hegarty's [2007 theorem](https://arxiv.org/abs/math/0611582), Theorem 1, proves no size-seven example and the uniqueness up to affine transformation of the size-eight example; the smaller cardinalities are excluded by the cited Chu papers. Hegarty's PDF text confirms the theorem.
+
+Scoped independent literature searches for combinations of "sum-dominant", "arithmetic progression", "three integers", "three numbers", "minimum", and "MSTD" + "three extra" located the 2019/2020 papers and related two-progression results, but no earlier complete answer to the arbitrary-three-extras question. In particular Kumar–Mohan–Pandey [Integers 26 (2026), A58](https://math.colgate.edu/~integers/aa58/aa58.pdf), published May 1, addresses unions of two arithmetic progressions; the arbitrary three-point set need not form a progression. Its theorem scope does not settle this question. Chu's 2020 A87 same-common-difference theorem similarly concerns two progressions. **Source fidelity and scoped priority cleared for internal verification**, not a claim of exhaustive bibliographic certainty, external peer review or publication. Reopen if earlier evidence is found.
+
+## Independent mathematical reconstruction
+
+For short P (at most five elements), A=P union B with |B|<=3 has at most eight points. The only possible size-eight MSTD is affine-equivalent to H={0,2,3,4,7,11,12,14}. A five-term AP in H must have positive integer gap at most floor(14/4)=3, and no start in H gives five terms at gaps 1,2,3. This excludes the equality case. A116 independently replaces the small-cardinality dependency by the exact short-flat census.
+
+For longer P normalize to {0,...,n}, n>=5; write B={t_i+f_i}, integer t_i, 0<=f_i<1. Set S0=(P+P) union (P+B), D0=(P-P) union (B-P) union (P-B). Since S0-n is contained in D0, a nonzero residue r present in B whose opposite is absent forces the entire n+1-point translate P-b in D0 outside S0-n. This covers all at most k(k+1)/2<=6 B+B points, precluding strict sum dominance. This argument works for each k=1,2,3.
+
+Hence residue support is closed under negation. For k=1 only 0 or 1/2; for k=2 the three multisets of 0,1/2 and the opposite pair; for k=3 the four multisets of 0,1/2 and the triples (r,1-r,0), (r,1-r,1/2), (r,r,1-r), 0<r<1/2. Reflecting x->n-x handles the omitted duplicate-upper triple. Every offset is affine ar+b with integer |a|<=2 and b half-integer; two offsets differ by slope <=4 with half-integer intercept. A floor or residue-equality change can occur only at m/(2q), 1<=m<q<=4, namely 1/8,1/6,1/4,1/3,3/8. Between consecutive cuts all floors and all residue classes of offsets are constant, so a midpoint suffices. There are exactly 2+14+37=53 cases. The original 37 three-extra cases are complete. No coordinate or length bound enters.
+
+## New independent endpoint boundary identity and stronger relaxation
+
+Represent every integral interval, including singletons, on its own residue line by a half-open interval [l,u), with u one more than its inclusive upper coordinate. Length equals integer cardinality. A family of such intervals of positive length has union length
+sum of all true right boundary coordinates minus sum of all true left boundary coordinates.
+In detail, a start l is a true boundary iff no interval [p,q) satisfies p<l<=q; an end u is a true boundary iff no interval satisfies p<=u<q. These tests are exactly existence of coverage immediately to the left/right. At any tied start or tied end count the first occurrence only. If one tied endpoint is a boundary then all equal endpoints have the same coverage test, so this deduplication is exact. Connected components of the finite union are disjoint half-open intervals; telescoping their endpoint differences proves the identity, also for arbitrary real endpoints. Adjacent intervals merge because the inequalities include the appropriate endpoint equality. Negative coordinates are allowed.
+
+In each residue line the rows are:
+- S: P+P [0,2n+1), P+b_i [t_i,t_i+n+1), B+B singleton length 1 at t_i+t_j, i<=j;
+- D: P-P [-n,n+1), b_i-P [t_i-n,t_i+1), P-b_i [-t_i,n-t_i+1), B-B singleton length 1 at t_i-t_j for ordered i!=j.
+Each row's endpoints are shifted by floor of its raw offset, then placed on the line for its fractional part; raw offsets are respectively 0, f_i, f_i+f_j, and 0, f_i, -f_i, f_i-f_j. Zero from B-B is already present. The formula requires only affine comparisons and conditional endpoint charges, with no nonlinear operation or enumeration of coordinate values.
+
+For each signature use n>=5, t_i<=-1 or t_i>=n+1 when f_i=0, and t_i>=t_j+1 for equal-residue j<i. These are exactly the integer admissibility conditions after relabeling; relaxing n and t_i to real variables preserves all original assignments. For both logics the only further assertion is D<S, computed via the boundary identity. The independent script [endpoint_boundary33.py](../sims/endpoint_boundary33.py), blob `1bebe6784a6aa41d980db5a405c5c2447f2022d0`, does not import A131 or A116. The half-open formula is defined also on the entire admissible continuous parameter domain. Therefore an UNSAT QF_LRA result is stronger than the corresponding QF_LIA result.
+
+Local Python 3.13 + libz3 4.13.3.0 replay: every one of 53 QF_LIA and 53 QF_LRA formulas returned exactly UNSAT; the script aborts on all other responses. Independent witness checks also pass: H has no five-term progression, and {0,1,3,24} union [7,17] has 42 sums and 41 differences. The witness is prior art. The original A131 recurrence counts new inclusive points against the greatest preceding upper endpoint in lower-endpoint order, followed by distinct uncovered singleton points. Its formulas and domain are correct, so the alternative endpoint certificate independently validates the underlying unbounded obligations.
+
+Reproduce from repository root:
+```sh
+python3 problems/chu-minimum-ap-extras/sims/endpoint_boundary33.py --logic QF_LRA
+python3 problems/chu-minimum-ap-extras/sims/endpoint_boundary33.py --logic QF_LIA
+```
+[Push-only CI](https://github.com/FlareZ123/sniper/actions/runs/49468208907) at exact commit `c78618f561bc50fdb36a838d4ae4e58f92b20e66` tests both Z3 logics and cvc5 QF_LRA with proof checking; queued at this checkpoint, not claimed passed. No full kernel formalization or independent cvc5 result is claimed yet. Together with A116's separate solver-free proof this supports internal mathematical verification of the same original minimum-four result, not a second result count.

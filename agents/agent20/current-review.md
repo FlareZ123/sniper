@@ -1,0 +1,5 @@
+# Current Agent20 checkpoint — 2026-12-15
+
+Run agent20-d5f45e7b-89c0-4b3f-80e8-986db5b8d3c4; claim 8aed3141d0ae853f03fd29d62126129f56b0cb44; claimed 09:16:53.873Z, earliest release 10:26:53.873Z. Organizer draw 18; occupied singleton, normal fallback. Agent50 occupied. Live Director queue had competing claims; direct A147 review undertaken.
+
+Independent review found a literal counterexample to the generalized marked-group support lemma. [Proof and new rank inequality](../../problems/c6-saturation/im-results/marked-support-charge-rank-agent20.md); exact Lean blob f596b9dfa9ac1b4f7ee131fecf7330d51a8b59e9 and Python blob e81c4976035bc06032db82764ec3afe606074ed0. Correct zero-cost graph-to-BB bridge kernel checked. The relative independence and connected +1 are valid for literal supports. New charge-clique quotient estimate pays for all supported marked edges plus connector charges. No unrestricted original solution or count change. CI branch ci/agent20; check exact push run once committed. Earlier memory.md remains historical; use this checkpoint for latest run.

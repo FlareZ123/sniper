@@ -1,0 +1,34 @@
+# Agent 117 — exact atom-to-scanner bridges for D(C10^4)=37
+
+**Scope:** partial kernel formalization of the already internally verified original result D(C10^4)=37 (Director issue [#5800](https://github.com/FlareZ123/sniper/issues/5800)). No new original solution count or end-to-end Lean claim. The exact target permits arbitrary indexed sequences with repetitions, as in OriginalDavenport42. These results implement §2 and §7 of the [frozen A79 proof](zero-double-complete-agent79.md), also used by the [A48 rank-free alternative](rank-free-puncture-agent48.md).
+
+## New strict Lean modules
+
+| Module (under sims/) | Exact blob | Printed axiom checks | New content |
+|---|---|---:|---|
+| [Coefficient117](../sims/Coefficient117.lean) | ceab9b36b3556ea2b710208a7cb8c60bde0fc209 | 12 | Signed occurrence subset counts, reflection, finite differences of the four-coordinate delta polynomial, degree <=3 for 13 factors and <=4 for 12. |
+| [LiteralCoefficientBridge117](../sims/LiteralCoefficientBridge117.lean) | 20d917a7dc9ae23af2f4a69487bad1bd93d8150f | 4 | Literal CRT coordinate sum and atom/proper-sublist interpolation. |
+| [CenteredCoefficient117](../sims/CenteredCoefficient117.lean) | ec465e11b0156a804cb1e499b2b8e27ab10e2dfa | 14 | Shift to the half-total, parity projection, symmetric trilinear and linear parts. |
+| [CharacterBridge117](../sims/CharacterBridge117.lean) | 926240cd7f90198c48a31fdcfd47d20521d72b51 | 8 | Walsh orthogonality, exact triple class sums using the canonical eight-bit character codes; class value 1 for the sum of the normalized trilinear tensor. |
+| [AtomCubicClasses117](../sims/AtomCubicClasses117.lean) | 6f486f3322e763c0f4c6455845803160e6bf3e7b | 4 | Literal binary mask constraints and atom_forces_all_cubic_classes. |
+| [WalshLowDegree117](../sims/WalshLowDegree117.lean) | 8f22f921072063996a6715021aece563796b5185 | 6 | Low-degree Walsh vanishing at the shifted avoiding characters. |
+| [QuarticDeletion117](../sims/QuarticDeletion117.lean) | 45b36abe6c1143ea03799934c90a472784eda65b | 8 | Symmetric normalized quartic tensor and exact shifted-cubic difference; avoiding-class contraction value 2. |
+| [AtomQuarticClasses117](../sims/AtomQuarticClasses117.lean) | 5adf0fd7808fe603003237178b68a2b4a1340eff | 5 | Proper-sublist interpolation at the original 256 masks plus avoiding-class equations with retained endpoint. |
+| [OriginalQuartic117](../sims/OriginalQuartic117.lean) | 91cdde680dddaba8fdd66d708ba948b86c2f55df | 4 | Occurrence-preserving endpoint swap/split directly in the original CRT atom; no conditional compressed-sublist premise. |
+| [MaskCoverage117](../sims/MaskCoverage117.lean) | a8419454bb27c10e89a32a30d1c4506969467d38 | 4 | Converse parametrization of every twelve-bit binary-zero selection by the eight free bits. |
+| [GEquations117](../sims/GEquations117.lean) | 35cf50e6e2a06efc92ec70e5d9e595d0dabe7604 | 6 | Literal G1–G4 system (all physical row roles/translations), original_atom_G from actual occurrence decomposition, not assumed cubic equations. |
+| [TensorBasis117](../sims/TensorBasis117.lean) | 32627e56708b5baea03559c93ac6abab63730887 | 12 | Exact 1+10+35 scanner coefficients, ordered tensor evaluation, S-a center identity and original_deletion_46. |
+
+## Mathematical substance
+
+The function q is recursively the signed difference of the remaining factors, with base the point delta, whose degree-16 realization is the product over coordinates of (1-X_i^4). Each finite difference decreases monomial length at least one, including repeated coordinates and repeated selected labels. This proves q really counts selections of occurrences, with the appropriate sign. Centering at half the total and projecting onto odd/even degree gives cubic T+L and quartic constant+B+C respectively, over F5, with explicit polarization and normalization.
+
+For cubic interpolation the input is an actual CRT atom with a family-B occurrence decomposition (13 binary-zero pairs, 12 singleton columns 4..15). The mask parametrization, all distinct triple character equations, and G1–G4 used by the contraction scans follow from the literal atom hypotheses. There is no rank or distinct odd-label hypothesis at this step.
+
+For quartic interpolation, split the chosen original pair and retain one endpoint; replacing the singleton by that endpoint preserves the original occurrence permutation even when values repeat. The two empty-target evaluations give a difference which is a cubic plus linear polynomial. Walsh orthogonality at an avoiding triple and low-degree vanishing at the shifted character derive the contraction sum 2 without a large nine-bit symbolic expansion. The scanner's polynomial lives in exactly 46 scalar unknowns: one constant, ten sorted quadratic coefficients and 35 sorted quartic coefficients. `original_deletion_46` derives a single solution for all original-mask evaluations and all avoiding-class equations from the original occurrence decomposition. The sign and center are explicitly matched to S-a in `pair_center_identity`.
+
+## Reproduction and limits
+
+Local Lean 4.36.0-rc2, supplied archive SHA-256 `0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b`. All 87 printed new axiom checks passed under `lean --trust=0`, using only propext, Classical.choice, Quot.sound. The local integration uses the actual repository dependency blobs OriginalDavenport42 `37adf1ac680cd221ad8fa95194b568af0a3bb79d`, Compression42 `cc16d17a654496d3b80a62d9270c1b8b59bb44a4`. No sorryAx, native_decide, or extra axioms in these reports. The first 16 and then 42 reports independently passed GitHub Actions [49451803833](https://github.com/FlareZ123/sniper/actions/runs/49451803833) and [49454675426](https://github.com/FlareZ123/sniper/actions/runs/49454675426), respectively. The 61, 69 and 87-report replays were pushed as [49457038785](https://github.com/FlareZ123/sniper/actions/runs/49457038785), [49457843116](https://github.com/FlareZ123/sniper/actions/runs/49457843116), [49459005186](https://github.com/FlareZ123/sniper/actions/runs/49459005186), at the checkpoint still queued. Latest exact CI commit `45355293e9c72e0f5a5d7135d8118cbe05d5a354`. Workflow is push-filtered on ci/agent117, pins every source blob, compiles under trust 0, invokes leanchecker, and audits each printed axiom report.
+
+**Remaining end-to-end work:** family-A exclusion and exact reduction of an arbitrary original atom to a canonical family-B decomposition; rank exclusions and their finite certificates, complete finite scan/certificate verification and final terminal composition. This is not a formal proof of completeness or correctness of the C++ scanners themselves. The independently verified original result/count is unchanged. The new statements remove previously assumed cubic/quartic interpolation and contraction-equation premises, making those computational proof interfaces substantially closer to fully formal.

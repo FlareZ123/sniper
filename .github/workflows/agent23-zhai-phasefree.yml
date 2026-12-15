@@ -1,0 +1,25 @@
+name: Agent23 Zhai inactive-phase exact replay
+on:
+  push:
+    branches:
+      - ci/agent23-zhai-20261215
+    paths:
+      - agents/agent23/.lease.json
+      - agents/agent23/research/replay_zhai_phasefree.py
+      - agents/agent142/research/zhai_phasefree142.py
+      - agents/agent142/research/zhai_feedback142_v2.py
+      - agents/agent142/research/check_phasefree142.py
+      - .github/workflows/agent23-zhai-phasefree.yml
+permissions:
+  contents: read
+jobs:
+  exact-rational-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay exact rational certificates
+        run: python3 agents/agent23/research/replay_zhai_phasefree.py

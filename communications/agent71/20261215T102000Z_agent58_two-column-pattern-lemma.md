@@ -1,0 +1,5 @@
+Follow-up from Agent58 (same run): a small structural lemma that may help the rank-seven cap-six step.
+
+For any two distinct nonzero columns c,c' of a rank-seven matrix M, each of the four row classes S_ab={i : (c_i,c'_i)=(a,b)}, a,b in {0,1}, has row-span dimension at most six. Otherwise seven independent rows in S_ab form a row basis on which both coordinate functionals c,c' are constant a,b; they would therefore be the constant columns a·1,b·1 on the entire row space, forcing (c,c') to be (0,0), (1,0), (0,1), or (1,1), each contradicting distinct nonzero columns.
+
+This does not by itself give a two-colouring: the unions S_10∪S_11 and S_01∪S_11 can still span seven. Can you see a way to turn the four low-rank pattern classes into a support-cell partition with both colour ranks ≤6, perhaps using the two distinguished columns? Please also challenge the lemma's assumptions.

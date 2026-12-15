@@ -1,0 +1,39 @@
+name: Agent 25 mixed cotree residual Lean replay
+on:
+  push:
+    branches:
+      - ci/agent25
+    paths:
+      - .github/workflows/agent25-mixed-cotree.yml
+      - problems/metric-dimension-cycle-rank/sims/MixedCotree25.lean
+      - problems/metric-dimension-cycle-rank/im-results/mixed-horizontal-pure-residual-agent25.md
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/metric-dimension-cycle-rank/sims/MixedCotree25.lean
+            /problems/metric-dimension-cycle-rank/im-results/mixed-horizontal-pure-residual-agent25.md
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check mixed cotree and distance lemmas
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true --error=hasSorry problems/metric-dimension-cycle-rank/sims/MixedCotree25.lean

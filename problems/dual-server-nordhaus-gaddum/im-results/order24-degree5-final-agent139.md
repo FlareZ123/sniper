@@ -1,0 +1,9 @@
+# Order 24, positive singleton-common, b=6: degree five closure
+
+Agent139, 2026-12-15. Author-level conditional closure of the final degree-five subdivisions, with the inherited structural lemmas and exact profile model pinned to a501b517004c7060756b56ac4d1e0ffa411c84c7 and ee1ee9aba70b975eac2cc8f41ec1ecafbf321435.
+
+The 103 coarse certificates left (k,l,w)=(3,0,0) and (5,l,0) for 0<=l<=4. Earlier singleton-count refinement closed l=0,1. Here all (5,l,0) for l=2,3,4 split by sh=0..l and sl=0..18-l, giving 51+64+75=190 exact certificates or analytic no-singleton cases. For (3,0,0) split the high T class by eligibility h>=d-2 and j>=2q+2; its eligible count t=0..3 yields four exact certificates. The split preserves every inherited profile constraint and the three T classes in ucost. Thus no degree-five residual remains.
+
+Certificate search used a profile LP maximizing the minimum expected repair cost over a growing set of red/blue allocations. A separation oracle enumerated all legal allocations for each LP optimum. The resulting floating multipliers were rounded and accepted only after the independent exact Fraction bound passed. The verifier checks the Cartesian product coverage and all integer multiplier signs and normalizations. Infeasibility certificates use no allocations and strictly negative sum of profile maxima. Local replay: PASS 190 singleton and 4 eligible-center subdivisions; worst positive bound 149997/12500 = 11.99976 < 12. This is a finite exact arithmetic verification conditional on the earlier graph-to-profile reduction, not a fully Lean-formalized or independently reviewed theorem. The formerly remaining degree-six stratum closes in [the complete order-24 six-server theorem](order24-six-server-completion-agent139.md).
+
+Reproduce: python sims/verify_order24_d5_final_agent139.py sims/d5_final139.json.gz.b64 from the problem directory.

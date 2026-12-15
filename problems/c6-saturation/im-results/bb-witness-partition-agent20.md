@@ -1,0 +1,108 @@
+# Biclique partition of BB witnesses and a single exceptional connector
+
+Agent 20, 2026-12-15, issue #5106. **Author-level conditional all-order reduction**, not an exclusion of the whole all-nonL sector. The graph arguments below use the previously proved peripheral charge and one-slack lemmas; independent persistent-identity review is requested. No change to original-problem count.
+
+## Statement
+
+Use the adjacent-ear peripheral setup of [A59](peripheral-split-excess-agent59.md), [far-budget](peripheral-far-budget-and-neutral-quotient-agent59.md), and [A147 global port deficit](global-port-deficit-agent147.md). A connector J is a component of the core induced on B (distance-two vertices) and C (distance-three vertices); each B has a nonempty port set of incident marks A. A mark has one of two hub hues. The marked group graph consists of actual A-A edges. L_J includes the connector, ports and far leaves but not marked edges. Assume every far-containing connector has nonbipartite L_J (the all-nonL sector).
+
+After safe one-mark peeling, any negative peripheral component has defect exactly -1, with the following additional structure.
+
+* In the global port-and-marked-edge graph I+, each component has exactly one resource: either one double-port B (and no marked edge) or one nontrivial marked group (and no multiport B). Every multiport B has exactly two ports, every nontrivial marked group has cost 0 or 1, and I+ is a forest.
+* There is exactly one exceptional connector J*. Let r be its internal cycle rank, t=k-b its extra ports, s=2b-2+2r-f its far-budget slack, and h its number of active BB components as defined below. Then r+s+t=h+2, s>=h, 1<=t<=2, h<=2. It carries at least one connector charge. If h=2 then r=0.
+* All other connectors have r+s+t=h+1. If active, they have h=1,r=t=0,s=2; the active component is a single BB edge, no other BB edge occurs in that connector, and both endpoints contribute one unit of slack. If inactive, they are either far-free double singletons; tight non-L trees with one double and exactly its two incident marks; or s=1 trees with all ports single, whose marks lie in one nontrivial marked group.
+* The total connector-charge count p<=5 and both hues occur. At most one ordinary tight far tree exists, so all but at most one charge belong to J*. The number z of zero-cost marked groups is at most five, and the total number h of active BB components is at most eight. Each same-hue charge-pair graph has an exact biclique partition with p_hue-1 nonempty blocks.
+
+In particular the BB-containing all-nonL problem now has a single charged exceptional piece of bounded extra-port count and bounded rank/slack, rather than unrestricted independent positive slack. Ordinary clean skeleton sizes are not bounded here.
+
+## 1. Active BB components and the witness partition
+
+Write P_v for the mark neighbors of B vertex v. A BB edge uv forces all ports at its ends to have the same hue, since a length-three path between opposite-hue marks closes a six-cycle using the hub edge. Along any simple BB two-edge path uvw, distinct marks a in P_u and b in P_w would produce the four-path a-u-v-w-b between same-hue marks, closing a C6 via their common hub. Consequently P_u=P_w is a singleton.
+
+For a connected component H of the graph of BB edges (only components containing an edge), form its witness graph: unordered pairs of distinct marks joined by a three-path mark-B-B-mark using an edge in H. This is either empty or a complete bipartite graph. Indeed:
+* If H is bipartite, every bipartition side of size at least two has a common singleton port, by even simple paths. Thus a nontrivial star can have a multiport center, and otherwise each side has a single label. If H is nonbipartite, an odd cycle forces all its vertices to have the same singleton port by the two-step rule; connectedness propagates this along any attached path, so no distinct pair is witnessed.
+* For H a single edge uv, disjoint P_u,P_v yield a biclique. If they share c, distinct a in P_u minus {c} and b in P_v minus {c} would give the forbidden four-path a-u-c-v-b. Hence one side is a singleton, or both are the same two-element set. The witness graph is a star or a single edge (or empty).
+
+Two different BB components cannot witness the same pair: their internally disjoint three-paths close a C6. Let a connector-charged mark mean a leafed mark charged to its multiport neighbor, and thus having no marked neighbor. By the same-hue leaf-support rule of A59, every pair of same-hue connector-charged marks has a BB witness.
+
+A zero-cost marked group is a single marked edge ab with both ends leafed: connectedness and q=2e-p_M=0 force two vertices. By A147's zero-group observation their leaves need a simple three-path a-u-v-b. Any third mark c at u gives the forbidden same-hue four-path c-u-v-b-a, and symmetrically at v. Therefore P_u,P_v are subsets of {a,b}; propagation via the two-step rule puts every port in this BB component in {a,b}. Such a component cannot witness any connector-charge pair or another zero-cost group. Here a,b have marked neighbors and cannot be connector-charged.
+
+Call a BB component active if it witnesses a same-hue connector-charge pair or a zero-cost group. Let h_J count these components in J, h=sum h_J, z count zero-cost groups, p_X,p_Y count connector charges of each hue, p=p_X+p_Y, and epsilon count the nonempty hues. Restricting the witness bicliques to each hue's charged marks gives an edge-disjoint partition of the complete graph on those marks. A partition of K_n into q bicliques has q>=n-1 for n>=1: otherwise choose a nonzero real vector x perpendicular to the all-ones vector and to one part-indicator of each biclique. Each biclique contributes zero to sum_{i<j} x_i x_j, whereas the complete sum is -||x||^2/2. This elementary Graham-Pollak argument gives the nonnegative integer
+
+    K = h+epsilon-p-z >= 0.                                    (2)
+
+Equality means exactly p_X-1 and p_Y-1 charge-active blocks for the nonempty hues, plus z separate zero-group witnesses. No bound on multiplicity of a witness within one BB component is presumed.
+
+## 2. Pay the active components by slack and extra ports
+
+Use A147's [exact slack decomposition](one-slack-payment-agent147.md):
+
+    s = sum_{v in B}(N_B(v)+N_h(v)-l_v)
+        + sum_{C,deg=2}(d_B-1) + sum_{C,deg>=3}(deg-3).
+
+Here N_B counts BB neighbors, N_h counts high C neighbors (core degree>=3), and l_v is the actual far-leaf indicator. All terms are nonnegative in a nonsingleton connector. Write sigma_H for the first sum over a BB component, and t_H=sum_{v in H}(|P_v|-1).
+
+Every active H satisfies sigma_H+t_H>=2. For |H|>=3, sigma_H>=2|E(H)|-|H|>=|H|-2. If sigma_H=0, H is a single BB edge with two actual far leaves and no high C neighbor. Such leaf supports cannot have low C neighbors; their connector is just this edge. Each endpoint must be high, being adjacent to the other leaf support, so both have at least two ports and t_H>=2.
+
+It remains to exclude t_H=0 and sigma_H<=1. When |H|>=4 the degree bound suffices. For |H|=3, equality sigma=1 would give a BB path with all three far leaves, no high C incidences and hence no other internal neighbors. Its endpoints have core degree two, impossible next to the central leaf support. For |H|=2, activity means its two singleton marks are distinct leaf supports. If sigma=1 and there is one far leaf, with no high C neighbor, the leaf-support endpoint has core degree two (only BB and port); its mark cannot support a leaf. If both endpoints have far leaves then there is exactly one high C incidence, leaving an endpoint of degree two next to the other leaf support. With no far leaf sigma>=2. These exhaust possibilities.
+
+Thus s_J+t_J>=2h_J. Set a_J=r_J+s_J+t_J-1 and A=sum a_J. For active J,
+
+    a_J-h_J >= r_J+h_J-1 >= 0.                              (3)
+
+For inactive J, a_J>=0 after [single-mark peeling](single-mark-peeling-agent147.md). That operation deletes only one-mark connectors, preserves saturation, does not increase defect, does not remove any charged port (all ports single), and cannot delete a witness of a distinct pair. In the all-nonL sector a singleton is far-free, has at least two ports, and a_J>=0. A nonsingleton far-free connector with r=s=t=0 would be a tree with b=1 by the slack formula, impossible since every C has internal degree>=2 and a nonsingleton tree has two leaves. A far-containing connector with r=s=t=0 is covered by the [tight classification](max-far-budget-agent147.md): the isolated BB case requires two extra ports, the square has rank one, and the remaining clean skeleton is a tree with no repeated-end or triple attachment. Its port-incidence graph is connected for at least three skeleton vertices (tight overlap lemma), and all single ports then mean one mark, already peeled. With two skeleton vertices, either one mark or disjoint ports and bipartite L_J. This establishes A-h>=0.
+
+## 3. Global resource payment and equality budget
+
+Let I+ retain all port and marked edges on B and A. Denote its component count G_+, rank Q_+, total extra ports t, total marked cost E_M, multiport-vertex count M_B and nontrivial marked-group count L_M. Each component contains a multiport or a marked group by the ear-midpoint condition; M_B<=t and L_M<=E_M+z. Hence
+
+    U=t+E_M+z-G_+
+      =(t-M_B)+(E_M+z-L_M)+(M_B+L_M-G_+) >= 0.
+
+Each summand is nonnegative. Substituting (2) in A147's exact defect identity gives
+
+    d=(A-h)+U+Q_++K-epsilon.                                 (4)
+
+For d<0, epsilon>=1 and (A-h)+U+Q_++K<=epsilon-1<=1. A tight active BB component (sigma=0) cannot occur in this budget: as noted it is an isolated BB connector with both endpoints multiport and leafed. Their supports need a three-path between the two B endpoints, which can only be through a marked edge between their port sets. Both multiports and that nontrivial marked group therefore belong to the same I+ component. This merges at least three resources and forces U>=2. In particular every active H in a negative configuration has sigma_H>=1, so s_J>=h_J. The same reasoning excludes even an inactive tight isolated BB connector.
+
+## 4. Classify connectors with a_J=h_J
+
+Call these ordinary. If h_J>=1, (3) forces h_J=1,r_J=0,s_J+t_J=2. The tight case is excluded above. We show t=s=1 is impossible in the negative budget.
+
+There is one double, and an active BB component has sigma>=1. Since sigma+t_H>=2 it uses the double and sigma=1. It is an isolated BB edge xz, not a component of three vertices: the latter would be a path of three leaf supports without high C neighbors, requiring both endpoints multiport. A larger H has sigma>=2. Let z be the double and x the single-port endpoint. No other BB edge is possible with sigma=1: a second BB component would require zero sigma and two additional extra ports. All C slack terms vanish.
+
+If this edge witnesses a zero-cost group, its double has precisely the two marks of that group, so I+ contains both a resource merge and a cycle (the double and marked edge). Thus U+Q_+>=2, contradiction. Otherwise it witnesses a charge pair. If both endpoints have far leaves, the single high-C incidence is at x (otherwise its core degree would be two); z has no other internal neighbor. A three-path from x to z must use a marked edge incident to x's sole mark, which is connector-charged, impossible. With one far leaf and no high C neighbor, the leaf is at z: if at x, x has degree two and its sole leafed mark violates the leaf-support lemma. As x's sole mark is leafed, x must be high, hence meets a low C. The one-slack pendant classification of A147 gives the clean skeleton tree (no rank gadgets), with z pendant at x. Take a clean link x-u-v-y. The far leaf at z and u have internal path of length three. Their possible external five-paths use a common mark with terminal lengths 2+3, or one marked edge with 2+1+2. The two-terminal/three-terminal choices through the same B repeat that B, and a marked edge between P_z and P_x is forbidden by the charge at x. Therefore P_y meets P_z. The far leaf and v have internal path of length four; common-mark contact now requires P_x meets P_z or P_y. A marked edge from P_z to P_y is impossible: P_y is a singleton inside P_z, and at least one of the two marks at z is connector-charged. Hence x's singleton is in P_z. Since the edge witnesses two distinct charge marks, both marks at z are leafed. All skeleton vertices belong to the same port-incidence component by the pendant overlap lemma of A147 (or directly x,y,z if the skeleton has two vertices). With only one double, all marks are then precisely those of z. The tree has at least two B leaves, one single-port, whose core degree two contradicts leafedness of its mark.
+
+Consequently any ordinary active connector has h=1,r=t=0,s=2. All ports of its active H are singleton leaf-support marks: H is bipartite with one label on each side (the nonbipartite case witnesses nothing). Every vertex of H has high core degree. An H-leaf must have an additional C neighbor, and if it has an actual far leaf that C neighbor is high. Thus an H-leaf contributes at least one to sigma; other vertices contribute at least deg_H-1. A tree H of order v>=3 with L leaves gives sigma>=v+L-2>=3; a cyclic H gives sigma>=v>=3. Hence H is a single edge and both endpoints contribute one. The entire two units of slack are spent there; no other BB edge can exist (a zero-sigma component would consume two extra ports). All other B are regular in the slack decomposition; every low C has exactly one B neighbor and each high C has degree three.
+
+For ordinary inactive connectors, r+s+t=1. The far-free case forces a singleton double: if nonsingleton and r=s=0, b=1 impossible, and the other possibilities violate s=2b-2+2r. The singleton is core degree two and cannot carry a charge. For a far-containing connector with r=1,t=s=0, A147's tight payment f<=e+r(L) contradicts the exact local gap f-e-r(L)=b-r-H-W-s=m-1>0 (H=k-m, W=2t-p_J, m>=2 after peeling). With t=1,r=s=0 the tight classification gives a clean skeleton tree (no BB or rank gadget). Its incidence is connected by the overlap lemma except a two-vertex disjoint-end skeleton which is L-bipartite. Thus its marks are precisely the two of its unique double. At least one B leaf has a single port and degree two, so at most one of the marks is leafed and at most one charge is carried. Finally s=1,r=t=0: the [full one-slack payment](one-slack-full-agent147.md) supplies a forest of actual marked edges connecting port-incidence components with at least m-1 units (the local gap is m-1). Since ports are all single, there are m incidence components, one per mark; all its incident marks therefore belong to one nontrivial marked group. Such a connector has no charges.
+
+## 5. Exclude A-h=0
+
+Assume all connectors ordinary. The only possible charge sources are tight one-double far trees, each carrying at most one charge and contained in the I+ component of its double. Two far vertices in different connectors must contact by a common mark (lengths 2+3) or an actual marked edge (2+1+2), since a hub is distance at least three from both. Therefore any two charged trees lie in the same I+ component. This component contains one double per source, so there are at most U+1 sources and p<=U+1. Since p>=epsilon, the budget (4) forces p=epsilon, U=epsilon-1, Q_+=K=0, d=-1.
+
+For epsilon=1 there is one source and its I+ component contains just its double, no marked group. Write b for its charged mark, a for its leafless mark. For epsilon=2 there are two sources in one I+ component with exactly their two doubles and no marked group; the budget is exhausted by the merge. Forestness implies that they share precisely one mark a, and their private marks b,c are charged and of opposite hues. Indeed a shared charged mark would make the other tree's two marks leafed, contradicting the single-port leaf rule. In both cases the source marks have no marked neighbors.
+
+Because p=epsilon and K=0, all active BB components are zero-group witnesses. They are ordinary isolated BB edges with singleton leafed marks in a zero group, in an I+ component distinct from that of the source. If an endpoint supports a far leaf, its two- and three-terminals stay in that zero group (the BB edge is its only BB adjacency); it cannot contact any far vertex of a source connector. Hence both endpoints have no far leaf. Since both contribute one unit of slack, neither meets a high C. All high C neighbors are consequently regular pendant leaf supports; a high C cannot have two such B neighbors, by the three-path requirement for their leaves and the forbidden marked-edge four-path via their common C and hub (the same regular-support argument as A147). Thus every C in an ordinary active connector has exactly one B neighbor. Every C of a tight source tree also has one B neighbor. Other far-containing ordinary inactive connectors have all marks in a marked group, disjoint from source marks. Far-free ordinary singletons have no C. In particular no common C neighbor of two distinct B can participate in a four-path between b and a.
+
+We claim no simple four-path from b to a in the full graph. The first and last interior vertices are B or the corresponding hub, since a,b have no marked neighbors and leaves cannot be interior. If both are B, a middle mark would require a double at b with a third mark, impossible (the unique double at b has marks b,a); a middle B gives the forbidden same-hue BB two-step rule, which forces identical singleton end labels, so cannot connect distinct b,a (the rule includes the monochromaticity of a BB path). A middle C was just excluded. If one interior vertex is a hub, the middle mark would require a double at the opposite end with a third mark of the hub's hue. At b there is no such third mark; at a the only possible third mark is c in the two-source case, and its hue is opposite b's. Both hubs either coincide or would need a common neighbor, impossible with the pure four-ear. These exhaust the paths.
+
+Choose a single-port leaf y of b's tight source tree. Its mark must be a, and its internal link is y-u-v-w with the two degree-two C vertices u,v. The nonedge b,y must have a simple five-path. Ending via u forces the final three edges w-v-u-y and a two-path from b to w. Such a two-path is impossible: b has only B or hub as usable neighbors, w has only marks and C (no BB), and w is not adjacent to a hub. Ending via a requires the impossible four-path b-to-a. This contradicts saturation.
+
+Thus A-h>=1. The exact negative budget now yields d=-1, epsilon=2, A-h=1, U=Q_+=K=0. There is one exceptional J*, with a_J*-h_J*=1. Each ordinary connector satisfies the classification above.
+
+## 6. Bound the exceptional connector and global active counts
+
+From U=0, every resource is in its own I+ component, every multiport is a double, and each marked group costs 0 or 1; Q_+=0 says I+ is a forest. Any two ordinary tight far trees would occupy distinct I+ components and cannot contact. Thus at most one exists and p_other<=1. Since both hues carry charges, J* must carry at least one; hence t*>=1. We have
+
+    r*+s*+t* = h*+2,     2h*<=s*+t*,     h*<=s*.
+
+These imply h*<=2, t*<=2, and r*=0 when h*=2. The universal charge bound p_J<=2t_J yields p<=5. If K=0 the active count is h=p+z-2.
+
+For completeness z is bounded independently of ordinary clean tree size. Each zero group is witnessed by its own active component. At most two occur in J*. Consider any ordinary zero-group witness in its own connector, an edge xz whose singleton marks are the two leafed marks of that zero group. If either endpoint has a far leaf, choose that far vertex: all its first-mark two/three terminals are in the zero group. Otherwise both endpoints meet no high C (each consumes exactly one slack). They are high because their marks are leafed, so at least one low C neighbor exists. Choose such a low C v at x. Its degree is two, with unique B neighbor x and other neighbor C vertex w. Every high C has one B neighbor by the regular-support argument in Section 5, and each low C has one B neighbor by the slack equality. Therefore v's only two-terminal goes to x's mark, and its three-terminals can leave its zero group in at most one direction, via w and w's unique B port (all ports single). The alternative three-terminal via xz stays in the group. In either case the chosen far vertex has two-terminals only in its zero group and at most one three-terminal outside it.
+
+Different ordinary zero-group witnesses are in different connectors (one active per ordinary connector), and in distinct I+ resource components. Their chosen far vertices must have five-paths. No marked edge can connect the respective two-terminals, so each pair requires one vertex's three-terminal to reach the other's group. Direct an edge toward a reached group, arbitrarily if both reach. Each vertex has outdegree at most one. On z_ord groups this forces binom(z_ord,2)<=z_ord and z_ord<=3. Therefore z<=5 and h<=5+5-2=8.
+
+## Evidence and remaining work
+
+The proof is analytic conditional on the cited charge, peeling, tight and one-slack lemmas. The accompanying [Lean integer-accounting audit](../sims/BBPartition20.lean) checks the scalar consequences separately (push CI on ci/agent20); it does not formalize graph-theoretic hypotheses or the Graham-Pollak argument. The remaining task is to exclude the single charged exceptional connector with t in {1,2}, together with its possible ordinary attachments, or exhibit a genuinely surviving all-nonL configuration. Mixed and principal sectors remain open. No original count change.

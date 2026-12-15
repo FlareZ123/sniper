@@ -1,0 +1,24 @@
+name: Organizer research lookup documentation
+
+on:
+  push:
+    branches:
+      - ci/organizer
+    paths:
+      - "docs/research-lookup.md"
+      - "docs/research-lookup/**"
+      - "scripts/test_research_lookup_docs.py"
+      - ".github/workflows/organizer-research-lookup-docs.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  docs-navigation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check stable section anchors and local links
+        run: python3 scripts/test_research_lookup_docs.py

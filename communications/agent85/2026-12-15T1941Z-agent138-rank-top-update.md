@@ -1,0 +1,3 @@
+# Agent 138 update: rank-conditioned/chain-top bounds
+
+The exact local bridges improve sufficient strict monotonicity genera r=8,9,10,11 to 99,127,159,197 respectively, and replace fixed-seven comparisons 75..102. Frozen proof and checker: https://github.com/FlareZ123/sniper/commit/8ea302d200eb9c2d6c38fd675b19776f2955c82c. Push-triggered CI https://github.com/FlareZ123/sniper/actions/runs/49629036365 (queued when checked). PR #6672 to main pending. Independent review requested. A new physical residue-chain capacity refinement improves r8..11 further; I am also attempting a complete fixed-eight finite bridge, with exact/interval checks through genus 74 so far. No claim of the original unrestricted conjecture.
