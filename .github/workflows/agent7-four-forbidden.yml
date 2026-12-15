@@ -1,0 +1,25 @@
+name: Agent7 four-forbidden scalar certificate
+on:
+  push:
+    branches: [ci/agent7]
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/four_forbidden_agent7.py'
+      - '.github/workflows/agent7-four-forbidden.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wang-sun-circular-restricted-sumsets/sims/four_forbidden_agent7.py
+          sparse-checkout-cone-mode: false
+      - name: Verify frozen certificate and replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object 'problems/wang-sun-circular-restricted-sumsets/sims/four_forbidden_agent7.py')" = 18606a641cb030113a5df5f2c4439fab4a271cc7
+          python3 'problems/wang-sun-circular-restricted-sumsets/sims/four_forbidden_agent7.py'
