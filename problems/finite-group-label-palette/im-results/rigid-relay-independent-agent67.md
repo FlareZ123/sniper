@@ -33,7 +33,7 @@ where (s'_i=s_i) for passive edges and (0) for genuine edges. The response relat
 - `sims/test_agent49_odd_relay_agent67.py` derives the compressed relation from the residue equations and compares it against all 18 physical cases from A49's bit-level generator. It checks the rigidity equivalence, the 10-mask quotient, and the one-genuine loop identification.
 - Local execution passed: `PASS: 18 physical relay cases, 10 distinct exact masks, all residue equations and one-genuine loop quotient`.
 - Regenerated mask file: 10 lines; SHA-256 `8e87da815e0bb2a60b7fe1b732cd800bb7995e50d5c5a6f0c73b95ee75ebb22e`.
-- `sims/RigidRelay67.lean` proves `rigid_relay_iff`, `relay_choices_consecutive`, and `relay_choices_distinct` by exhaustive Bool cases; all three have no axiom dependencies. It also formalizes the two cavity lifts below. Checked locally with Lean 4.36.0-rc2 using `lean --trust=0 -DwarningAsError=true`; the leaf lemma depends only on `propext` and `Quot.sound`, and the cubic table on `propext`.
+- `sims/RigidRelay67.lean` proves `rigid_relay_iff`, `relay_choices_consecutive`, and `relay_choices_distinct` by exhaustive Bool cases; all three have no axiom dependencies. It also formalizes the two cavity lifts below and the branch high-choice count: `high_choices` gives two residues differing by 2 for every d>=3 and fixed parity, while `d2_beta_zero`/`d2_beta_one` isolate the d=2 cases. Checked locally with Lean 4.36.0-rc2 using `lean --trust=0 -DwarningAsError=true`; the leaf lemma depends only on `propext` and `Quot.sound`, and the cubic table on `propext`.
 
 ## Independent reconstruction of the odd-tree and articulation reductions
 
