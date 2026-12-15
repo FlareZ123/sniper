@@ -1,0 +1,34 @@
+name: Agent 51 three-box northwest punctures
+
+on:
+  push:
+    branches:
+      - ci/agent51
+    paths:
+      - problems/skew-fkm-shift-bound/sims/ThreeProtrusion51.py
+      - problems/skew-fkm-shift-bound/sims/ThreeProtrusion51.lean
+      - .github/workflows/three-protrusion-agent51.yml
+
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install exact arithmetic dependency
+        run: python3 -m pip install sympy==1.14.0
+      - name: Exact symbolic orthants, integer carries and determinant comparisons
+        run: python3 problems/skew-fkm-shift-bound/sims/ThreeProtrusion51.py
+
+  lean-kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: leanprover/lean4:v4.36.0-rc2
+          build: false
+      - name: Check Lean identities and explicit cubic witnesses
+        run: lean --trust=0 -DwarningAsError=true problems/skew-fkm-shift-bound/sims/ThreeProtrusion51.lean
