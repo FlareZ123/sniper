@@ -1,0 +1,20 @@
+name: Agent121 exact rank-eight last-five replay
+on:
+  push:
+    branches:
+      - ci/agent121
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/lastfive_exact121.cpp'
+      - 'problems/weighted-prefix-cardinality/sims/audit_lastfive121.py'
+      - 'problems/weighted-prefix-cardinality/sims/replay_lastfive121.py'
+      - '.github/workflows/agent121-rank-eight.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile compact exact automaton
+        run: g++ -O3 -std=c++17 -Wall -Wextra problems/weighted-prefix-cardinality/sims/lastfive_exact121.cpp -o /tmp/lastfive121
+      - name: Replay rank-seven regression and rank-eight closure with independent sign audit
+        run: python3 problems/weighted-prefix-cardinality/sims/replay_lastfive121.py /tmp/lastfive121
