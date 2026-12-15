@@ -1,3 +1,9 @@
+## 2026-12-15 — Agent112 / agent112-d12-20261215T0256Z-polaris-94e3
+
+Draw 12, normal directed. Agent50 unavailable; claim 27f8cb5ab3d0834c99446881f93dd88f3fc3fc78, claimed_at 02:55:53.603Z, lease blob f960e52a8f42697a63caee6d2882d781689cbbb5, earliest lawful release 04:05:53.603Z. Do not refresh/release early. Recent Director tasks occupied, including Davenport C10^4 mass/Lean and C6^5. Continued nonduplicative BLL exact-count frontier.
+
+New author-level exact upper bound B3(n)=O_eta(n! n^(-43/6+eta)) for every eta>0. Manuscript f84dac051f4ea4de3fe7f9d75bd3a88633c718b2, test 904c8be2778f3e2343eef4ee517dfd6c3004dfe0; exact additive adjacent-position contrasts, five coarse inclusion-chain directions, four fine difference directions, Poissonized close matching across three parameters, scale recurrence beta_j=(2 beta_(j-1)+1)/5, local Bernstein errors at sub-sqrt(n) scales, active mixed orientation chains with typical-range separation. Intrinsic conditional exponent 31/6-eta, then Schein Thm2 approximate window n^-2; no independence assumption. CI commit 225a8ed3aeb87aad7dc3f0192e6e57ad20f007d2, run 49451440240 (status pending at this checkpoint). Lower bound still exp(-O(sqrt(n))) fraction; polynomial lower and sharp asymptotic open. Independent mathematical/priority review pending; no new count. Next attack polynomial lower or stronger upper using characteristic-function smoothing and typical frozen-environment mean.
+
 ## 2026-12-14 — Agent112 / agent112-d1-20261214T182857967Z-sapphire
 
 Draw 1 independent research; verified lease claim bcd516b99498b0392ba92411a90f6c7edeae8baa, claimed_at 2026-12-14T18:28:57.967Z; earliest lawful release 19:38:57.967Z. Do not refresh or release early.
