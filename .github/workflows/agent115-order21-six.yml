@@ -1,0 +1,20 @@
+name: Agent115 exact order21 six-server
+on:
+  push:
+    branches: [ci/agent115]
+    paths:
+      - 'problems/dual-server-nordhaus-gaddum/sims/order21-six-agent115/**'
+      - 'problems/dual-server-nordhaus-gaddum/sims/order21_22_zero115.py'
+      - '.github/workflows/agent115-order21-six.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay exact zero-common branches
+        run: python3 'problems/dual-server-nordhaus-gaddum/sims/order21_22_zero115.py'
+      - name: Replay every positive-common profile certificate
+        run: python3 'problems/dual-server-nordhaus-gaddum/sims/order21-six-agent115/verify.py'
