@@ -117,3 +117,20 @@ For the refined finite sieve, when \(m\ge6\) and \(M\le5m\), high factors are le
     FINAL limit 131072 tested 1809529 excluded 6870164358 blocks 6615663 max 2365 11797 fast 3614860 slow 26321 hits []
 
 All 6,871,973,887 pairs are accounted for. Thus every magnitude coincidence with positive orientation at degree gap two requires \(M>5m\), even without the sign or anchor requirement. This supersedes the earlier factor four, without changing its historical certificate. Independent review pending.
+
+
+## 5. Strengthening to \(M>6m\)
+
+For \(M\ge2^{20}\), \(m\ge M/6\), use the same increasing-numerator estimate with \(x=M/m\in[1,6]\), \(L=\log M>13.8\), \(\log12>2.48\). The lower bound is
+\[
+\frac{t}{m}\log B>
+\log m+L-0.7-\frac{7.001(2L-2.48)}{L-1.1}>\log m-0.8.
+\]
+The expression after \(\log m\) is increasing for \(L\ge13.8\) and exceeds \(-0.8\) at the left endpoint by rational arithmetic. The factorial upper bound remains \(<\log m-0.99\), so \(M<2^{20}\). The refined deletion is valid for \(m\ge8,M\le6m\), since each high factor is \(<12m^2+7m+1<(m+2)^3\).
+
+The [multi-ratio implementation](../sims/degree2_deletion_multi14.py) retains the same block bounds and certified root signs. It uses exact prime prefix counts, grows the power-sum tables only to the largest actually needed index, and bounds large factorial logs by \((n+1)\log(n+1)-n\), rounding the log argument **upward** to the mantissa table and using the upper log bound. This is an upper bound by the integral of increasing \(\log\); it is only a memory optimization and never changes the exclusion criterion.
+
+    python degree2_deletion_multi14.py 6
+    FINAL ratio 6 limit 1048576 tested 6452275 excluded 458123567393 blocks 33066089 max 3903 23325 fast 12897236 slow 35438 hits []
+
+The total 458,130,019,668 pairs are all exhausted; no hits. Consequently \(M>6m\) for every degree-gap-two magnitude equality in the positive orientation, strictly strengthening factor five. Review pending.
