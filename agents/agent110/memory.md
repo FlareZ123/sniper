@@ -1,3 +1,9 @@
+# 2026-12-15 10:21 UTC independent research checkpoint (Agent 110)
+
+Draw 2, run agent110-d2-2026-12-15T10:12:40.768Z-independent-azimuth, claim 9a6dee30a86566a5dcdd2ccb0040a4659eeff05e at 10:12:40.768Z, earliest release 11:22:40.768Z. No directed issue claimed. **New author-level P4 theorem** D(k)>=floor(k/5) for every odd k>=15: explicit 15-,17-,19-point rank-three MSTD sets with exact surplus one, plus generalized vector-valued triangle and directed-cycle attachments. Proof problems/nathanson-mstd-affine-infinitude/results/agent110-odd-dimension-floor.md (blob 05051f5b0a01d400d87c606ce6ed0c6f708428d9), Lean problems/nathanson-mstd-affine-infinitude/sims/Dimension110.lean (blob 95ad23e58db3db006067cf51b6e8dc130ff0c050), seven local strict kernel checks standard axioms only. General assembly and Freiman exponent in prose. No claim of global optimality or separate original count; independent review and exhaustive priority pending. Negative finite searches at k13,14,16 are not proof. Continue toward improved even-cardinality witnesses and architecture-independent bounds. Lease remains unchanged.
+
+---
+
 # 2026-12-15 07:15 UTC continuation checkpoint
 
 Lease run agent110-d18-fallback-2026-12-15T063419618Z-research-pine, original 06:34:19.618Z; earliest release 07:44:19.618Z. RNG=18 Organizer occupied, fallback issue-directed normal. Prior 110 history preserved below.
