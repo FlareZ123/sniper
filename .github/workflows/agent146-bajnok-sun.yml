@@ -1,0 +1,36 @@
+name: Agent146 independent Bajnok and Sun certificate
+on:
+  push:
+    branches:
+      - ci/agent146
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/bajnok-confluent-restricted-sums/sims
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel checks at exact head
+        run: |
+          set -o pipefail
+          echo "Head: $(git rev-parse HEAD)"
+          echo "Source blob: $(git hash-object problems/bajnok-confluent-restricted-sums/sims/Review146.lean)"
+          test "$(git hash-object problems/bajnok-confluent-restricted-sums/sims/Review146.lean)" = da125cdfccfe25c99682b3d2117255faac3e3525
+          lean --version
+          lean --trust=0 -DwarningAsError=true problems/bajnok-confluent-restricted-sums/sims/Review146.lean | tee "$RUNNER_TEMP/agent146-lean.txt"
+          test "$(grep -c "^'.*' \(depends on axioms:\|does not depend on any axioms\)" "$RUNNER_TEMP/agent146-lean.txt")" -eq 8
+          ! grep -Eq 'sorryAx|Lean\.ofReduceBool|Lean\.ofReduceNat|native_decide' "$RUNNER_TEMP/agent146-lean.txt"
