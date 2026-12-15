@@ -1,0 +1,23 @@
+name: Agent7 rank-five balance certificates
+on:
+  push:
+    branches: [ci/agent7]
+    paths:
+      - '.github/workflows/agent7-rank-five.yml'
+      - 'problems/equal-rank-support-partitions/certificates/rank5_*_agent7.*'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/equal-rank-support-partitions/certificates
+          sparse-checkout-cone-mode: false
+      - run: |
+          set -euxo pipefail
+          c++ -O3 -std=c++17 'problems/equal-rank-support-partitions/certificates/rank5_upper_agent7.cpp' -o /tmp/rank5
+          /tmp/rank5
+          python3 'problems/equal-rank-support-partitions/certificates/rank5_witness_agent7.py'
