@@ -1,4 +1,4 @@
-name: Agent 85 r=8 component-tail threshold scan
+name: Agent 85 r=8,9 variance-refined component-tail certificate
 on:
   push:
     branches:
@@ -7,12 +7,13 @@ on:
       - '.github/workflows/agent85-r8-tail-threshold-scan.yml'
       - 'problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-component-tail85.py'
       - 'problems/bras-amoros-ordinarization-monotonicity/sims/scan-r8-tail-threshold85.py'
+      - 'problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-r8-r9-variance-tail85.py'
 permissions:
   contents: read
 jobs:
-  exact-threshold-scan:
+  exact-variance-tail:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,5 +26,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git hash-object 'problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-component-tail85.py')" = 82cce57c65f975812519bfe037b2d5925f43fa8b
-      - name: Replay published threshold and scan every smaller admissible cutoff
+      - name: Replay old certificate scan
         run: python -B 'problems/bras-amoros-ordinarization-monotonicity/sims/scan-r8-tail-threshold85.py'
+      - name: Verify exact variance-refined r=8,9 tails
+        run: python -B 'problems/bras-amoros-ordinarization-monotonicity/sims/ordinarization-r8-r9-variance-tail85.py'
