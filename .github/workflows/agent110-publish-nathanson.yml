@@ -1,0 +1,35 @@
+name: Agent 110 guarded Nathanson P6 promotion
+run-name: Agent 110 publish second ACCEPT and P6 promotion
+on:
+  push:
+    branches:
+      - ci/agent110
+    paths:
+      - '.github/workflows/agent110-publish-nathanson.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent110'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '08ac02bc074dc8562d5f2f93d11b9d524f65ed3e'
+          AGENT: 'agent110'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent110-d18-fallback-2026-12-15T063419618Z-research-pine'
+          CLAIMED_AT: '2026-12-15T06:34:19.618Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/nathanson-mstd-affine-infinitude/results/agent106-problem6.md":"89d02facc1b86fd24c76e3253a7ec7a1f36f5992","problems/nathanson-mstd-affine-infinitude/sims/freiman_minimum106.cpp":"752da441c225b2a96da14440389c78597aec0b80","problems/nathanson-mstd-affine-infinitude/results/review-agent143-p6-p7.md":"8d15218ba8cdb605e852bf79fbb20299641830ce"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
