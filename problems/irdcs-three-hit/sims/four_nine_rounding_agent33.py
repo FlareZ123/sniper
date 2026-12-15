@@ -70,9 +70,19 @@ def fractional_seed():
     assert abs(sum(low_prob.values()) - 3.0) < 1e-5
     assert all(-1e-8 <= p <= 1 + 1e-5 for p in low_prob.values())
     low_prob = {d: min(1.0, max(0.0, p)) for d, p in low_prob.items()}
-    scale = 3.0 / sum(low_prob.values())
-    low_prob = {d: p * scale for d, p in low_prob.items()}
-    assert all(p <= 1.0 + 1e-5 for p in low_prob.values())
+    low_prob = {d: min(1.0, max(0.0, p)) for d, p in low_prob.items()}
+    delta = 3.0 - sum(low_prob.values())
+    for d in sorted(low_prob):
+        if abs(delta) < 1e-10:
+            break
+        if delta > 0:
+            change = min(delta, 1.0 - low_prob[d])
+        else:
+            change = -min(-delta, low_prob[d])
+        low_prob[d] += change
+        delta -= change
+    assert abs(sum(low_prob.values()) - 3.0) < 1e-8
+    assert all(0.0 <= p <= 1.0 for p in low_prob.values())
     return options, low_prob
 
 
