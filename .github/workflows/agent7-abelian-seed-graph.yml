@@ -9,6 +9,7 @@ on:
       - 'problems/online-abelian-thue-game/sims/seed_graph33.cpp'
       - 'problems/online-abelian-thue-game/sims/verify_seed_graph33.py'
       - 'problems/online-abelian-thue-game/sims/PathMatchingAgent7.lean'
+      - 'problems/online-abelian-thue-game/sims/test_block_cut_bound_agent7.py'
       - 'scripts/test_agent7_abelian_seed_graph.sh'
 permissions:
   contents: read
@@ -21,5 +22,5 @@ jobs:
         uses: actions/checkout@v4
       - name: Install pinned Lean toolchain
         uses: ./.github/actions/setup-pinned-lean
-      - name: Compile generator and independently verify the best matching-refined certificate
+      - name: Compile generator and independently verify the best block-cut certificate
         run: bash scripts/test_agent7_abelian_seed_graph.sh
