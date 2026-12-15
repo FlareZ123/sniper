@@ -1,0 +1,36 @@
+name: Agent11 combined research publication
+run-name: Research checkpoint agent11 0b5521e5eb1909562df2e9ad3d88b171b90e5442
+on:
+  push:
+    branches:
+      - ci/agent11
+    paths:
+      - '.github/workflows/agent11-publish-combined.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent11'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: cf794563f31c61d804a3352f261b5d6a54b7e2ab
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '0b5521e5eb1909562df2e9ad3d88b171b90e5442'
+          AGENT: 'agent11'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent11-d13-20261215T020316370Z-maple-proof-94bd'
+          CLAIMED_AT: '2026-12-15T02:03:16.370Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/diethelm-usman-mittag-leffler-threshold/im-results/threshold-and-location-agent18.md":"4fcaa2443df517c1f58f2a0461afd16d901d540c","problems/diethelm-usman-mittag-leffler-threshold/sims/certify_agent18.py":"7e83e9732ea0aa2ba1f8ce999cd30e1b84618a36","problems/kemeny-edge-derivative-extrema/im-results/all-order-maximality-agent36.md":"4b2b4329114075bfe2c4b1ff4e046711d922ee0a"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
