@@ -15,10 +15,10 @@ For a proposed lower bound \(K\), all sixteen cases satisfy \(4K\le3(p+1)\). If 
 \[
 p+1=ma+r+1\le(m+1)a\le\frac43ma<\frac43K\le p+1,
 \]
-a contradiction. Hence \(m=2\). Handshaking gives even \(a\), and
+a contradiction. Hence \(m=2\). Handshaking gives even \(a\). Since every listed prime satisfies \(p\equiv1\pmod6\), we have \(s=3a-(p+1)\equiv4\pmod6\), so \(s\ge4\). Also \(a<p\), and therefore \(\gcd(a,r)=\gcd(a,p)=1\). Thus
 \[
-r=p-2a,\qquad s=a-1-r=3a-p-1,\qquad \gcd(a,r)=\gcd(a,p)=1.
-\]
+r=p-2a,\qquad s=a-1-r=3a-p-1>0.
+]
 
 The paired-orbital lemma in the cited theorem applies to \(F=\overline D\): its hypotheses (connected complement and absence of true twins) follow there from the displayed coprimality. For every \(F\)-neighborhood orbit of size \(b\), it gives the necessary divisibility/capacity condition
 \[
