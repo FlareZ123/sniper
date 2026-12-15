@@ -40,7 +40,5 @@ jobs:
           lean --trust=0 --error=hasSorry -DwarningAsError=true -o NearUniformRankTwo41.olean NearUniformRankTwo41.lean | tee lean.log
           test "$(grep -c 'depends on axioms:' lean.log)" -eq 6
           ! grep -Eq 'sorryAx|ofReduceBool' lean.log
-          ! grep 'depends on axioms:' lean.log | grep -Ev '\[(propext, Classical.choice, Quot.sound|propext, Quot.sound)\]
-          LEAN_PATH="$PWD" leanchecker NearUniformRankTwo41
-
+          ! grep 'depends on axioms:' lean.log | grep -Ev '\[(propext, Classical.choice, Quot.sound|propext, Quot.sound)\]$'
           LEAN_PATH="$PWD" leanchecker NearUniformRankTwo41
