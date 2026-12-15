@@ -18,6 +18,24 @@ For \(j\in\{0,1,2\}\), define \(d_r^{(j)}(Q)\) to be the minimum \(|D|\) over \(
 d_r^{(0)}(Q)\leq d_r^{(1)}(Q)\leq d_r^{(2)}(Q).
 \]
 
+## Exact one-root leaf-amplification identity
+
+Let \(G_L(Q,r)\) be obtained by attaching \(L\geq2\) pendant leaves directly to \(r\). If \(L>|V(Q)|+1\), then
+\[
+\gamma_2(G_L(Q,r))=L+d_r^{(0)}(Q),\qquad |M(G_L)|=L,
+\]
+\[
+\mu(G_L-A_\delta)=\mu(Q),\qquad
+\mu(G_L[N(A_2(G_L))])=\mu(B_r(Q)).
+\]
+Indeed, all leaves are forced. Restricting a global 2-dominating set to Q gives a set feasible for \(d_r^{(0)}\), since every nonroot vertex has no external neighbor. Conversely, a minimum set for \(d_r^{(0)}\), together with all leaves, 2-dominates the graph: if the root is not selected, its L selected leaves dominate it. The root's degree increases above two, so the degree-two neighborhood graph is exactly \(B_r(Q)\); the other identities follow from the leaf count and deletion of the leaves.
+
+Consequently, among graphs obtained by attaching many leaves at one root, the WOWII 395a inequality is equivalent to
+\[
+d_r^{(0)}(Q)\leq \mu(Q)+\mu(B_r(Q)).
+\]
+The hub theorem is a multi-copy amplification of precisely this one-root defect.
+
 ## Theorem (hub amplification)
 
 Suppose
