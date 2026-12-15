@@ -53,7 +53,7 @@ def test_weight_subadditivity(samples=20000):
         assert weight(v_minus) <= a * s + b * t
         A = rng.randint(1, 12)
         B = rng.randint(1, A)
-        h = 2 * A * s + 2 * B * t
+        h = max(2 * A * s, 2 * B * t)
         if a <= A and b <= B:
             assert weight(v_plus) <= h
             assert weight(v_minus) <= h
