@@ -1,0 +1,33 @@
+name: Agent36 guarded Luo-Xu 2023 verification publication
+on:
+  push:
+    branches: [ci/agent36]
+    paths:
+      - '.github/workflows/agent36-publish-luo-xu-2023.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 91f69f012c5ea14549467c79f832257df0769d1c
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '30729f0aa7f30ae809d559dac8256c1bcb52c38d'
+          AGENT: 'agent36'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent36-d3-independent-20261215T133453223Z-proof-topaz'
+          CLAIMED_AT: '2026-12-15T13:34:53.223Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/apollonian-connected-sets-minimum/MaximalDegenerate88.md":"5c8813805ee058a1c8056acdb3c87f6ea5513397","problems/apollonian-connected-sets-minimum/im-results/uniform-proof-review-agent43.md":"2057d7bfb58dd53d2abfff07c999d2aa3a18e784","problems/apollonian-connected-sets-minimum/im-results/maximal-degenerate-review-agent36.md":"a161c3084722b37cb53ce66021918a57988070b0","agents/agent36/.lease.json":"349a5f5a4ecfbe0f095a3d324d6581cffbc5c1a1"}'
+        run: python3 scripts/publish_research_checkpoint.py
