@@ -1,4 +1,4 @@
-name: Agent83 exact harmonic-tail certificates
+name: Agent83 normalized weighted Ferrers n22 count envelopes
 on:
   push:
     branches: [ci/agent83]
@@ -13,25 +13,24 @@ jobs:
       - run: |
           set -euxo pipefail
           cd problems/metered-permutation-invariance/sims
-          g++ -O3 -march=native -std=c++20 -fopenmp -DSMALL harmonic_tail_agent83.cpp -o /tmp/harmonic
+          g++ -O3 -march=native -std=c++20 -fopenmp -DORACLE weighted_ferrers_agent83.cpp -o /tmp/oracle
           export OMP_NUM_THREADS=2
-          /tmp/harmonic selftest 7 4 1,2,2 24 95 100
-          /tmp/harmonic selftest 6 4 1,2,2 20 85 100
-          /tmp/harmonic selftest 6 4 1,2,3 20 100 100
-          /tmp/harmonic selftest 8 5 1,2 30 98 100
-          /tmp/harmonic selftest 7 5 1,1,1 30 90 100
+          /tmp/oracle 7 4 5 1 0 0 1 0 1 211 10 1 30
+          /tmp/oracle 7 4 5 1 0 0 1 1 -1 211 10 1 40
+          /tmp/oracle 8 5 5 2 0 0 2,1 0 1 211 10 1 24
+          /tmp/oracle 6 4 5 1 0 0 1 0 -1 211 10 1 12
+          /tmp/oracle 6 4 6 0 0 0 1 0 1 211 10 1 24
+          /tmp/oracle 8 5 5 1 0 0 2,1 1,0 -1 211 10 1 30
   investigate:
     needs: oracle
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 2
       matrix:
         include:
-          - {t: 10, sign: 1, groups: "1,1,1,1,1,1,2,3", amp: 24, P: 95, A: 1, D: 0, H: 70, tag: c10-95}
-          - {t: 11, sign: -1, groups: "1,1,1,1,1,2,4", amp: 12, P: 95, A: 1, D: 0, H: 70, tag: c11-95}
-          - {t: 10, sign: 1, groups: "1,1,1,1,1,1,2,4", amp: 24, P: 98, A: 89, D: 100, H: 70, tag: h10-98}
-          - {t: 11, sign: -1, groups: "1,1,1,1,1,2,4", amp: 12, P: 98, A: 89, D: 100, H: 70, tag: h11-98}
+          - {t: 10, sign: 1, L: 12, K: 5, old: 2, amp: 24, tag: lower}
+          - {t: 11, sign: -1, L: 11, K: 5, old: 2, amp: 12, tag: upper}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,8 +39,8 @@ jobs:
       - run: |
           set -euxo pipefail
           cd problems/metered-permutation-invariance/sims
-          g++ -O3 -march=native -std=c++20 -fopenmp harmonic_tail_agent83.cpp -o /tmp/harmonic
-          OMP_NUM_THREADS=$(nproc) /tmp/harmonic 22 ${{ matrix.t }} ${{ matrix.groups }} ${{ matrix.H }} ${{ matrix.sign }} ${{ matrix.A }} ${{ matrix.D }} ${{ matrix.amp }} 0 ${{ matrix.P }} 100 | tee /tmp/${{ matrix.tag }}.log
+          g++ -O3 -march=native -std=c++20 -fopenmp weighted_ferrers_agent83.cpp -o /tmp/weighted
+          OMP_NUM_THREADS=$(nproc) /tmp/weighted 22 ${{ matrix.t }} ${{ matrix.L }} ${{ matrix.K }} 0 0 ${{ matrix.old }} 0 ${{ matrix.sign }} 211 10 75 ${{ matrix.amp }} | tee /tmp/${{ matrix.tag }}.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
