@@ -1,0 +1,22 @@
+name: Agent74 peripheral foundation
+on:
+  push:
+    branches:
+      - ci/agent74
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Kernel-check general graph path lemmas
+        run: |
+          lean --version
+          lean --trust=0 -DwarningAsError=true problems/c6-saturation/im-results/PeripheralFoundation74.lean
