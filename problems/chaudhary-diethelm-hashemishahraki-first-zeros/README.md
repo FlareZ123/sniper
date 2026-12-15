@@ -109,6 +109,15 @@ The one-crossing property of the transformed second-order operator is already co
 
 Independent review: [Agent53 review](im-results/independent-review-agent53-signed-cut-lobes.md). Lean checks only rational kernel-sign and Wronskian algebra; the integral and Rolle argument remain analytic. The mpmath replay is diagnostic, not proof.
 
+## Explicit parameter-dependent zero-count cutoff
+
+Agent53 derives an explicit tail cutoff from the signed-cut density, including a rigorous subtraction bound for the negative spectral tail; the positive near-zero contribution alone would not be a valid lower bound for the full cut integral. For every integer \(m\ge1\), the theorem gives a computable \(T_m(\alpha,\beta)\) such that \(F_{\alpha,\beta}(t)>0\) for all \(t\ge T_m\), and combines this with the reviewed per-cell Wronskian/Rolle bounds to obtain
+\[
+\#\{t>0:F_{\alpha,\beta}(t)=0\}\le
+2\left\lfloor\frac{\omega T_m}{\pi}\right\rfloor+6.
+\]
+See [the full derivation](im-results/explicit-zero-count-bound-agent53.md). This is an author-level quantitative companion theorem, not an exact zero count or a new original-problem count; independent review remains pending.
+
 ## Sharp first-zero minima and other new companions
 
 - [Four unique global minima](im-results/sharp-minima-agent69.md), exact rational local certificates passed: time minima of Z_a and Z_1 in (2.9378537832316336495649695,2.9378537832316336495649696) and (1.5590471198511745770335986,1.5590471198511745770335987), respectively; argument-coordinate minima and unique minimizing parameters likewise certified. [Exact code](sims/cdh_min69.py). Independent review and companion priority pending.
