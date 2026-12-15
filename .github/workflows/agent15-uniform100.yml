@@ -1,0 +1,28 @@
+name: Agent15 uniform d>=100 exact scalar and finite bridge
+on:
+  push:
+    branches:
+      - ci/agent15
+    paths:
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/uniform100.py'
+      - '.github/workflows/agent15-uniform100.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nested-binomial-hypergraph-log-concavity/sims/uniform100.py
+            problems/nested-binomial-hypergraph-log-concavity/sims/uniform160.py
+            problems/nested-binomial-hypergraph-log-concavity/sims/finite_fast15.cpp
+          sparse-checkout-cone-mode: false
+      - run: python3 'problems/nested-binomial-hypergraph-log-concavity/sims/uniform100.py'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libgmp-dev
+          g++ -std=c++17 -O3 'problems/nested-binomial-hypergraph-log-concavity/sims/finite_fast15.cpp' -lgmpxx -lgmp -o /tmp/finite100
+          for d in $(seq 100 159); do /tmp/finite100 "$d" 6 10 || exit 1; done
