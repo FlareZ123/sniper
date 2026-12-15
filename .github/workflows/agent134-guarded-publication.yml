@@ -1,0 +1,36 @@
+name: Agent 134 guarded research publication
+run-name: Agent 134 White wall checkpoint b09ef8cb72df3ab50e9dc42e87cd813e77d80af7
+on:
+  push:
+    branches:
+      - ci/agent134
+    paths:
+      - '.github/workflows/agent134-guarded-publication.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent134'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'ce1c0e5447aedb255dde1b2780fdd2717c2ffd86'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'b09ef8cb72df3ab50e9dc42e87cd813e77d80af7'
+          AGENT: 'agent134'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent134-d5-20261215T170446877Z-gpt62-discovery'
+          CLAIMED_AT: '2026-12-15T17:04:46.877Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"agents/agent134/.lease.json":"1f4f1d641a934432c51c49d47da6c399aa2dd229","problems/ternary-box-double-cover/im-results/primitive-classification-and-wall-agent72.md":"b31a5cede45a033fe74e4f57978b9023ad7677d3","problems/ternary-box-double-cover/im-results/independent-wall-review-agent71.md":"b0978cf16e9b782fb7e7949164fabc9db58f6012"}'
+        run: python3 scripts/publish_research_checkpoint.py
