@@ -4,7 +4,7 @@
 
 ## Theorem
 
-Let G be a finite graph with a feedback vertex set S of size t, so G-S is a forest. For every orientation \vec G and every radius k,
+For a finite graph G, let t be the maximum feedback vertex number of any connected component. For every orientation \vec G and every radius k,
 
 \[
 \overrightarrow{\mathrm{wcol}}^{+}_k(\vec G)\le t+1.
@@ -17,7 +17,7 @@ Consequently the graph-level maximum-over-orientations parameter satisfies
 \qquad\text{for every }k.
 \]
 
-On the other hand, if G has diameter D, then
+If G has a connected component of diameter D, then
 
 \[
 \overrightarrow{\mathrm{wcol}}_D(G)
@@ -26,25 +26,25 @@ On the other hand, if G has diameter D, then
 
 Here the two-sided parameter is the union of the + and - directed weak-reachability sets, with the same max-over-orientations convention as the source problem.
 
-Thus, for every fixed t, the two-sided weak parameter is unbounded on connected graphs with feedback vertex number at most t and unbounded diameter, even though the one-sided parameter is uniformly at most t+1. More generally, the upper bound depends only on the maximum feedback vertex number of a component, not the sum over components. In particular no finite-valued comparison function of the one-sided weak parameter can bound the two-sided weak parameter on any such class with unbounded component diameter.
+Thus, for every fixed t, the two-sided weak parameter is unbounded on graph classes with component feedback vertex number at most t and unbounded component diameter, even though the one-sided parameter is uniformly at most t+1. In particular no finite-valued comparison function of the one-sided weak parameter can bound the two-sided weak parameter on any such class.
 
 ## Proof of the one-sided upper bound
 
-Fix an arbitrary orientation \vec G. Since G-S is a forest, its orientation is acyclic. Choose a topological ordering of each component of G-S. Form an ordering \sigma of V(G) by putting all vertices of S first (in any order), followed by the forest components, each in its chosen topological order.
+Fix an arbitrary orientation \vec G. For each connected component C, choose a feedback vertex set S_C of size at most t. Since C-S_C is a forest, its orientation is acyclic. Choose a topological ordering of each component of C-S_C. Order the vertices of C by putting S_C first (in any order), followed by the forest components, each in its chosen topological order. Concatenate these componentwise orders arbitrarily to obtain an ordering \sigma of V(G).
 
-Consider a directed path P from v to u. If P meets S, then its \sigma-minimum vertex lies in S, because every vertex of S precedes every vertex outside S. Therefore, if u is the minimum vertex on P, necessarily u\in S. If P avoids S, it lies in one forest component and its vertices strictly increase in the topological order along the directed path. Its minimum is then its initial vertex v, so u=v.
+Consider a directed path P from v to u. It lies in one connected component C. If P meets S_C, then its \sigma-minimum vertex lies in S_C, because every vertex of S_C precedes every vertex outside S_C in C. Therefore, if u is the minimum vertex on P, necessarily u\in S_C. If P avoids S_C, it lies in one forest component and its vertices strictly increase in the topological order along the directed path. Its minimum is then its initial vertex v, so u=v.
 
 It follows for every v and every k that
 
 \[
-W^{+,k}_{\vec G,\sigma}(v)\subseteq S\cup\{v\},
+W^{+,k}_{\vec G,\sigma}(v)\subseteq S_C\cup\{v\},
 \]
 
-hence its cardinality is at most t+1. The orientation was arbitrary, and the ordering may be chosen separately for each orientation, exactly as required by the max-over-orientations/min-over-orderings definition. This proves the claimed graph-level bound.
+where C is the component containing v. Hence its cardinality is at most t+1. The orientation was arbitrary, and the ordering may be chosen separately for each orientation, exactly as required by the max-over-orientations/min-over-orderings definition. This proves the claimed graph-level bound.
 
 ## Proof of the two-sided diameter lower bound
 
-Let v_0,v_1,\ldots,v_D be a diametral path. Choose an orientation of G in which its path edges are all directed consistently from v_0 toward v_D; orient all other edges arbitrarily. No induced-path assumption is needed.
+Let C be a connected component with diameter D and let v_0,v_1,\ldots,v_D be a diametral path in C. Choose an orientation of G in which its path edges are all directed consistently from v_0 toward v_D; orient all other edges arbitrarily. No induced-path assumption is needed.
 
 Fix any linear ordering \sigma of V(G), and let M be the maximum size of a two-sided directed weak-reachability set at radius D. Restrict \sigma to the D+1 vertices of the chosen path. For any path interval I, let r be its \sigma-least vertex. Deleting r leaves at most two path intervals I_1,I_2.
 
