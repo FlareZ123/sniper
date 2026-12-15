@@ -30,6 +30,8 @@ KNOWN_UNAVAILABLE = "leanprover/lean4-action"
 LITERAL_PATH = re.compile(r"[A-Za-z0-9._/-]+")
 DIRECT_PYTHON = re.compile(r"python(?:3(?:\.[0-9]+)?)?")
 PYTHON_FLAGS = {"-u", "-B", "-E", "-I", "-s", "-S", "-O", "-OO", "-q"}
+PYTHON_FLAGS_WITH_VALUE = {"-W", "-X", "--check-hash-based-pycs"}
+PYTHON_FLAGS_WITH_ATTACHED_VALUE = ("-W", "-X")
 
 
 def literal_path(value):
@@ -53,8 +55,20 @@ def direct_script_inputs(script):
             continue
         command, *args = words
         if DIRECT_PYTHON.fullmatch(command):
-            while args and args[0] in PYTHON_FLAGS:
-                args.pop(0)
+            while args:
+                if args[0] in PYTHON_FLAGS:
+                    args.pop(0)
+                elif args[0] in PYTHON_FLAGS_WITH_VALUE:
+                    # These valid interpreter options consume the following
+                    # token; do not mistake it for the script path.
+                    if len(args) < 2:
+                        return []
+                    args = args[2:]
+                elif any(args[0].startswith(flag) and len(args[0]) > len(flag)
+                         for flag in PYTHON_FLAGS_WITH_ATTACHED_VALUE):
+                    args.pop(0)
+                else:
+                    break
             suffix = ".py"
         elif command == "lean":
             while args and (re.fullmatch(r"--(?:trust|error|timeout|memory)=[A-Za-z0-9_-]+", args[0])
