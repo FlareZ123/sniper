@@ -71,6 +71,17 @@ def trial(rng,K,k):
             x.append(-sum(x))
             if comp.energy(x)<exact_energy(Glocal,x):
                 return ("COMPLEMENT_ENERGY",K,k,m,x,comp.energy(x),exact_energy(Glocal,x))
+    # Check the exact rooted/unrooted vectors used by Shore.energies for every target.
+    for v in range(ma+1):
+        h0=F(v==root)-F(b0,K)
+        x=[F(i==v)-F(ba[i],K)+h0*flags[i]/t for i in range(ma)]
+        exact=h0*h0/t+exact_energy(HA,x)
+        upper=h0*h0/t+CA.energy(x)
+        if upper<exact:return ("SHORE_ENERGY_A",K,k,v,exact,upper)
+    for v in range(mb):
+        x=[F(i==v)-F(bb[i],K) for i in range(mb)]
+        exact=exact_energy(HB,x);upper=CB.energy(x)
+        if upper<exact:return ("SHORE_ENERGY_B",K,k,v,exact,upper)
     for u,v in ea:
         actual=HA[u][u]+HA[v][v]-2*HA[u][v]
         if CA.edge(u,v)<actual:return ("COMPLEMENT_EDGE_A",K,k,(u,v),actual,CA.edge(u,v))
