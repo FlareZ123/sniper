@@ -1,0 +1,24 @@
+name: Agent36 unit determinant obstruction
+on:
+  push:
+    branches: [ci/agent36]
+    paths:
+      - 'problems/iid-unit-determinant/sims/UnitDetGadget36.lean'
+      - 'problems/iid-unit-determinant/im-results/nonmatroid-obstruction-coordinate-noise-agent36.md'
+      - '.github/workflows/agent36-unit-determinant.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel replay of all finite determinant and exchange obligations
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd problems/iid-unit-determinant/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o UnitDetGadget36.olean UnitDetGadget36.lean
+          LEAN_PATH="$PWD" leanchecker UnitDetGadget36

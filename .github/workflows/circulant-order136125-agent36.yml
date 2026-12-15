@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - ci/agent36
+    paths:
+      - 'problems/fooling-set-circulant-rank/sims/order136125_support_certificate.py'
 
 permissions:
   contents: read
@@ -16,7 +18,6 @@ jobs:
       - name: Check out reusable Agent 36 CI branch
         uses: actions/checkout@v4
         with:
-          ref: ci/agent36
           persist-credentials: false
 
       - name: Set up Python

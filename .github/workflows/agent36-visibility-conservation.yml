@@ -23,3 +23,5 @@ jobs:
           test "$(git hash-object VisibilityConservation36.lean)" = e38e03213c87e5abe162952ae3b986a11e84d495
           lean --trust=0 --error=hasSorry -DwarningAsError=true -o VisibilityConservation36.olean VisibilityConservation36.lean
           LEAN_PATH="$PWD" leanchecker VisibilityConservation36
+
+# Re-request replay on a fresh push; the initial registration exposed no matching named run.
