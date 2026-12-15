@@ -139,6 +139,21 @@ theorem exceptional_ratio_below_one : 424 < 591 := by decide
 
 theorem generic_tail_argument_bound : 64 < 193 := by decide
 
+theorem rho_denominator_positive (r : Nat) (hr : 4 <= r) :
+    0 < 13*r^2-r+1 := by omega
+
+theorem xprime_denominator_positive (r : Nat) : 0 < 12*r^2+1 := by omega
+
+theorem exceptional_denominator_positive (r m : Nat) (hr : 4 <= r) (hm : 13*r^2 <= m) :
+    0 < 2*m+6-r^2-3*r := by
+  let s := r-4
+  let t := m-13*r^2
+  have hs : r = s+4 := by omega
+  have ht : m = 13*r^2+t := by omega
+  rw [ht, hs]
+  simp [Nat.pow_succ, Nat.add_mul, Nat.mul_add]
+  omega
+
 -- Axiom audit: the rational decision theorem is closed by computation; the
 -- general parameter inequalities use only Lean's standard propext/Quot.sound.
 #print axioms total_charge_strictly_below_one
@@ -151,3 +166,4 @@ theorem generic_tail_argument_bound : 64 < 193 := by decide
 #print axioms exponential_arguments_below_three
 #print axioms exceptional_ratio_below_one
 #print axioms generic_tail_argument_bound
+#print axioms exceptional_denominator_positive
