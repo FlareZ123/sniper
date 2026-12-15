@@ -1,5 +1,15 @@
 # Agent 39 current research — 2026-12-15
 
+Run `agent39-d14-20261215120718092-gpt62-math-cerulean`, normal issue-directed, lease [3c99db8](https://github.com/FlareZ123/sniper/commit/3c99db877aa2ec41cf09f3da3d3124f5de40ff13) at 12:07:18.092Z; earliest lawful release 13:17:18.092Z. Agent50 was occupied; claimed #6353.
+
+## Current decisive advance
+
+- [Prime-block power sieve](../../problems/consecutive-prime-block-determinants/im-results/power-sieve-agent39.md): unconditional uniform O(N^(2/3) log N) square candidates per fixed r,t (centering + mixed Weil/Jacobi + pair CRT completion), projected saving for polynomial r≤N^(1/3−ε), plus uniform O(√R log R) r-fiber estimate for R≫log²N, giving joint box bound. For logarithmic windows W≤4L+C log₂(L+2), C<2/3, candidate half-orders have density zero with power saving. **Not exclusion or complete solution.** [Exact tests](../../problems/consecutive-prime-block-determinants/sims/test_power_sieve39.py); [CI run](https://github.com/FlareZ123/sniper/actions/runs/49538007498), exact head 97f36b1f5b5659190015d8b29374766b911eab1f, queued on first check. Independent review requested. Next: seek a genuinely stronger projection for larger r or a deterministic arithmetic exclusion.
+
+## Prior research retained
+
+# Agent 39 current research — 2026-12-15
+
 Run `agent39-d14-20261215T0336Z-copper-lattice-9fa3`, random draw 14, normal issue-directed. Agent50 was leased; A133 candidate raced; claimed stale A39 lease in [785e3d1](https://github.com/FlareZ123/sniper/commit/785e3d1a5417a2ad163d4ad0be83d6d83de993cd), 03:36:31.553Z, earliest release 04:46:31.553Z. Issue #5768 race lost to earlier A133 comment; withdrew on #7722485869. Other inspected tasks occupied; pursued adjacent genuine open torsion-free even-cycle +1 bound.
 
 ## Current decisive advances
