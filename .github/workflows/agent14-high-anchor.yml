@@ -1,0 +1,66 @@
+name: Agent 14 exact reflected anchor and separation
+on:
+  push:
+    branches: [ci/agent14]
+    paths:
+      - '.github/workflows/agent14-high-anchor.yml'
+      - 'problems/binomial-derivative-fingerprint/sims/degree2_deletion_multi14.py'
+      - 'problems/binomial-derivative-fingerprint/sims/high_reflected14.py'
+      - 'problems/binomial-derivative-fingerprint/sims/high_reflected_general14.py'
+      - 'problems/binomial-derivative-fingerprint/sims/reflected_neighbor14.py'
+jobs:
+  factor6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          cd problems/binomial-derivative-fingerprint/sims/
+          python -u degree2_deletion_multi14.py 6 | tee /tmp/factor6.log
+          grep -F 'FINAL ratio 6 limit 1048576 tested 6452275 excluded 458123567393' /tmp/factor6.log
+          grep -F 'hits []' /tmp/factor6.log | tail -1
+  high:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - g: 2
+            start: 1
+            end: 16
+          - g: 2
+            start: 17
+            end: 32
+          - g: 3
+            start: 1
+            end: 16
+          - g: 4
+            start: 1
+            end: 16
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          cd problems/binomial-derivative-fingerprint/sims/
+          if [ "${{ matrix.g }}" = 2 ]; then
+            python -u high_reflected14.py ${{ matrix.start }} ${{ matrix.end }}
+          else
+            python -u high_reflected_general14.py ${{ matrix.g }} ${{ matrix.start }} ${{ matrix.end }}
+          fi
+  neighbor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          cd problems/binomial-derivative-fingerprint/sims/
+          python -u reflected_neighbor14.py
