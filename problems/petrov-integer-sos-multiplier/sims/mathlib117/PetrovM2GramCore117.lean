@@ -56,6 +56,11 @@ theorem gramDet_expanded (n s : ℤ) :
   ring
 
 /-- Determinant of the (a,z) binary block used at the two-adic place. -/
+theorem gramDet_scale (m n s : ℤ) :
+    gramDet (m * n) (m * s) = m ^ 3 * gramDet n s := by
+  unfold gramDet
+  ring
+
 def binaryDet (n s : ℤ) : ℤ := 4 * n * (n - 2 * s) - s ^ 2
 
 theorem binaryDet_mod_eight (a b : ℤ) :
@@ -66,6 +71,26 @@ theorem binaryDet_mod_eight (a b : ℤ) :
 theorem gramDet_mod_four_even_parameter (a b : ℤ) :
     (gramDet (2 * a + 1) (2 * b) : ZMod 4) = 2 := by
   simp [gramDet]
+  ring
+
+/-- The quadratic form on H ⊥ H in hyperbolic coordinates. -/
+structure HVec where
+  x1 : ℤ
+  x2 : ℤ
+  x3 : ℤ
+  x4 : ℤ
+
+def hyperbolicQuadratic (x : HVec) : ℤ :=
+  2 * (x.x1 * x.x2 + x.x3 * x.x4)
+
+/-- The integral diagonal similitude diag(m,1,m,1) of H ⊥ H. -/
+def hyperbolicScale (m : ℤ) (x : HVec) : HVec :=
+  ⟨m * x.x1, x.x2, m * x.x3, x.x4⟩
+
+theorem hyperbolicScale_similitude (m : ℤ) (x : HVec) :
+    hyperbolicQuadratic (hyperbolicScale m x) =
+      m * hyperbolicQuadratic x := by
+  simp [hyperbolicQuadratic, hyperbolicScale]
   ring
 
 /-- The six Gram equations imply the five q-basis SOS coefficient equations. -/
