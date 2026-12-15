@@ -29,3 +29,5 @@ jobs:
           set -euo pipefail
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/bulboaca-zayed-polynomial-gamma-threshold/sims/PolynomialGamma88.lean
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/bulboaca-zayed-polynomial-gamma-threshold/sims/GammaEndpoint150.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/bulboaca-zayed-polynomial-gamma-threshold/sims/GammaMean150.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/bulboaca-zayed-polynomial-gamma-threshold/sims/Balance150.lean
