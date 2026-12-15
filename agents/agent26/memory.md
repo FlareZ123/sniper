@@ -1,3 +1,11 @@
+## 2026-12-15 22:05 UTC — parametric 2t+4 pointwise obstruction
+
+- Proved a constructive family for every t>=1 and n>=t+2: with r=n-t-2, the 0-based preference word r repeated 2t+2 times, then r+1,r+2, succeeds at meter t+1 and fails at meter t. Proof: under the constant prefix, the two parking-site cycles have periods t+1 and t+2; after the prefix the smaller occupancy is {r+1,...,r+t}, while the larger is {r,...,r+t-1,r+t+1}; the last two arrivals give the claimed departure states and failure/success.
+- Target n=18,t=10 witness: 0-based [6 repeated 22,7,8], or 1-based [7 repeated 22,8,9], length 24. This is a pointwise obstruction, not a counterexample to A10(m,18)>=A11(m,18).
+- Exact Python regression passes: 193,995 insertion set/preference cases through n=8; 97,507 deletion cases through n=7; n=4,t=2,m=8 counts A2=17,398, A3=3,000, both=2,894, large-only=106; 24 shifted family instances for t=1..12 (including n=18,t=10). Lean 4.36.0-rc2 kernel check passes with trust=0 and error-on-sorry.
+- Latest CI branch commit `520068d474bd744d67c8f4819ed29476a2fabca5`; matching Actions run `49658016160` https://github.com/FlareZ123/sniper/actions/runs/49658016160 remains queued. No remote CI success claimed.
+- Next: use the exact family as a test case for the n18 cohort argument; seek a quantitative interval/slack charge controlling aggregate rather than pointwise success; independent review still needed.
+
 ## 2026-12-15 21:55 UTC — exact finite FIFO obstruction and local formal checks
 
 - Extended the cutwise-slack result with a concrete n=4, meters 2/3 counterexample to samplewise success-set inclusion: preferences [2,1,0,2,1,1,0,3]. At arrival 7, after insertion, C={0,1,3}, D={0,1,2,3}; cut 3 has zero slack. Smaller departs site 1, larger departs site 3, so slack becomes -1. At arrival 8, meter 2 fails and meter 3 succeeds.
