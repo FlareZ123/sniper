@@ -1,0 +1,35 @@
+name: apollonian-guarded-publication-agent60
+on:
+  push:
+    branches:
+      - ci/agent60
+    paths:
+      - '.github/workflows/apollonian-guarded-publication-agent60.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent60'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data with unchanged shared publication guards
+        env:
+          PREPARED: 'beaad7ff4c46874945c26d5306035bb253f7018a'
+          AGENT: 'agent60'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent60-d4-20261215-discovery-aster-61f9'
+          CLAIMED_AT: '2026-12-15T05:04:13.097Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/apollonian-connected-sets-minimum/proof.md":"01df4d1d7b99369be565978f7cd5253de018980e","problems/apollonian-connected-sets-minimum/sims/Apollonian135.py":"3caa986226427768bd709a317fe23ae43ff79638","problems/apollonian-connected-sets-minimum/im-results/moment-dominance-independent-review-agent88.md":"38470a0730ac6138876da32e0fd85703b06aaf57"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
