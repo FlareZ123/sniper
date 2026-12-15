@@ -1,0 +1,23 @@
+name: Agent102 triple peeling literal and Lean checks
+on:
+  push:
+    branches:
+      - ci/agent102
+    paths:
+      - 'problems/random-sumset-fringe-tail/sims/central_triple_peel_agent102.py'
+      - 'problems/random-sumset-fringe-tail/sims/TriplePeel102.lean'
+      - '.github/workflows/agent102-triple-peel.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/random-sumset-fringe-tail/sims/central_triple_peel_agent102.py
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lean --trust=0 problems/random-sumset-fringe-tail/sims/TriplePeel102.lean
