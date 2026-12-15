@@ -39,7 +39,7 @@ where (s'_i=s_i) for passive edges and (0) for genuine edges. The response relat
 
 ### A83/A145 odd-tree theorem
 
-A145's Lean model uses a two-terminal message `Msg := Bool -> Fin 4 -> Bool`. Its `Realizes` and `RealizesChildren` inductive semantics carry one shared Boolean edge bit into both endpoint sums; `message_semantics` proves that the recursive message exactly represents those literal edge assignments. Thus the cavity recurrence is not merely an unverified abstraction.
+[A83's arbitrary-offset odd-tree theorem](odd-tree-offset-forest-agent83.md) is independently formalized in [A145's Lean development](odd-tree-bridge-review-agent145.md). Its model uses a two-terminal message `Msg := Bool -> Fin 4 -> Bool`. Its `Realizes` and `RealizesChildren` inductive semantics carry one shared Boolean edge bit into both endpoint sums; `message_semantics` proves that the recursive message exactly represents those literal edge assignments. Thus the cavity recurrence is not merely an unverified abstraction.
 
 For a nonroot odd branch, the number of children is even. The `branch_common` induction proves its message contains a same-parity pair. The eight `Code` messages represent all such common pairs; `choose_codes` selects a representative submessage for every child. The key all-order step is `large_output`: for at least five child codes, the complementary-free identity
 `free(p,r)+free(p,r+2)=number_of_children`
