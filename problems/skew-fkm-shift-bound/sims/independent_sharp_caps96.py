@@ -156,3 +156,5 @@ def main():
     print("PASS unique cubic root bracket:",lo,hi,"signs",cubic(lo),cubic(hi))
 
 if __name__=="__main__": main()
+
+# Regression is intentionally exact and solver-free.
