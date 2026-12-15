@@ -108,3 +108,22 @@ vanishing of the strip requires eventual period (8) of the entire
 3/5-combined rank sum. The (D=7) Liouville formula above is one component
 of this sequence; the complementary fields must be included before concluding
 that (T_b) is or is not eventually periodic.
+
+The two exact-rank factors are also a single adjacent quotient, since
+[
+\frac{u_{5\cdot3^e}}{u_{5\cdot3^{e-1}}}
+=\Phi_{3^e}(\pi,\bar\pi)\,\Phi_{5\cdot3^e}(\pi,\bar\pi).
+]
+Therefore the same sector formula can be written more compactly as
+[
+G_{119}(5\cdot3^e)=
+2\,\Omega\!\left(\left|\frac{u_{5\cdot3^e}}{u_{5\cdot3^{e-1}}}\right|\right),
+\qquad e\ge1,
+]
+and its four-term strip contribution is
+[
+C_{119}(a)\equiv
+2\sum_{j=0}^{3}\Omega\!\left(
+\left|\frac{u_{5\cdot3^{a+2j+1}}}{u_{5\cdot3^{a+2j}}}\right|
+\right)\pmod4.
+]
