@@ -46,7 +46,7 @@ def check_unit_step_formula():
         aa, bb = 17 * aa + 48 * bb, 6 * aa + 17 * bb
 
 
-def check_bounded_orbit_uniqueness(limit: int = 120):
+def check_bounded_orbit_uniqueness(limit: int = 200):
     by_d = defaultdict(list)
     for a in range(limit + 1):
         for b in range(a, limit + 1):
