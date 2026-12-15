@@ -1,0 +1,25 @@
+name: Agent88 rational cone partition
+on:
+  push:
+    branches: [ci/agent88]
+    paths:
+      - 'problems/rational-equal-perimeter-tiling/formal/RationalConePartition88.lean'
+      - '.github/workflows/agent88-rational-cone-partition.yml'
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/rational-equal-perimeter-tiling/formal/RationalConePartition88.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel checking
+        shell: bash
+        run: |
+          cd problems/rational-equal-perimeter-tiling/formal
+          test "$(git hash-object RationalConePartition88.lean)" = 0ba699bd29980881ec1fcd6fd90729d2dda78bb8
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o RationalConePartition88.olean RationalConePartition88.lean
+          LEAN_PATH=. leanchecker RationalConePartition88
