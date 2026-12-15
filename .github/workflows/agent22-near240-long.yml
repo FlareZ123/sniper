@@ -1,0 +1,28 @@
+name: Agent22 mass-240 long-arm refinement
+on:
+  push:
+    branches: [ci/agent22]
+    paths:
+      - 'problems/forest-quiver-zeta-residues/sims/near240-long-agent22/**'
+      - '.github/workflows/agent22-near240-long.yml'
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: problems/forest-quiver-zeta-residues/sims/near240-long-agent22
+jobs:
+  long:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        core: [2, 9, 11, 28]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/forest-quiver-zeta-residues/sims/near240-agent22
+            problems/forest-quiver-zeta-residues/sims/near240-long-agent22
+      - run: python3 long240.py ${{ matrix.core }}
