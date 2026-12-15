@@ -1,0 +1,35 @@
+name: Agent141 Mahler nonvanishing and all-depth valuation densities
+on:
+  push:
+    branches: [ci/agent141]
+    paths:
+      - 'problems/alternating-factorial-mahler-roots/sims/MahlerNonzero141.lean'
+      - 'problems/alternating-factorial-mahler-roots/sims/MahlerDensity141.lean'
+      - 'problems/alternating-factorial-mahler-roots/sims/verify_density_agent141.py'
+      - '.github/workflows/agent141-mahler-density.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/alternating-factorial-mahler-roots/sims
+      - name: Install pinned Lean
+        run: |
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel check arithmetic theorems and finite exact samples
+        working-directory: problems/alternating-factorial-mahler-roots/sims
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$RUNNER_TEMP/Mahler141.olean" Mahler141.lean
+          export LEAN_PATH="$RUNNER_TEMP"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true MahlerNonzero141.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true MahlerDensity141.lean
+      - name: Exact higher-prime finite branch certificates
+        run: python3 problems/alternating-factorial-mahler-roots/sims/verify_density_agent141.py
