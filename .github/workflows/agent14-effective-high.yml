@@ -1,0 +1,21 @@
+name: Agent 14 effective high-reflected classification
+on:
+  push:
+    branches: [ci/agent14]
+    paths:
+      - '.github/workflows/agent14-effective-high.yml'
+      - 'problems/binomial-derivative-fingerprint/sims/effective_high14_bounds.py'
+      - 'problems/binomial-derivative-fingerprint/sims/high_orientation14.py'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/binomial-derivative-fingerprint/sims/effective_high14_bounds.py
+            problems/binomial-derivative-fingerprint/sims/high_orientation14.py
+          sparse-checkout-cone-mode: false
+      - run: python3 -B problems/binomial-derivative-fingerprint/sims/effective_high14_bounds.py
+      - run: python3 -B problems/binomial-derivative-fingerprint/sims/high_orientation14.py
