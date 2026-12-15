@@ -1,4 +1,4 @@
-# Exact PS4 valuation from a weighted spine vertex cover
+# Exact first-term PS4 formulas from weighted spine vertex covers
 
 **Status: established partial theorem; exact transfer-DP regression agrees in 1,269 cases, with leading coefficients checked in 1,271 cases.** This determines the first nonzero degree for every positive-leaf caterpillar with at least two spine vertices, together with the one-spine star boundary. It does not by itself reconstruct the leaf vector, and it does not solve the full fourth-principal-specialization conjecture.
 
