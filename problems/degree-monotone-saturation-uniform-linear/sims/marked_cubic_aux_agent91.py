@@ -141,6 +141,38 @@ def check_five_vertex_extremal_lemma():
         assert not has_girth_at_least_five(graph), six_edges
 
 
+
+def petersen_three_sum():
+    p = petersen()
+    vertices = [x for x in range(10) if x != 0]
+    first = {x: i for i, x in enumerate(vertices)}
+    second = {x: i + 9 for i, x in enumerate(vertices)}
+    edges = []
+    for a in vertices:
+        for b in p[a]:
+            if b != 0 and a < b:
+                edges.append((first[a], first[b]))
+                edges.append((second[a], second[b]))
+    for x in p[0]:
+        edges.append((first[x], second[x]))
+    return graph_from_edges(18, edges)
+
+
+def check_three_cut_shores(g, name):
+    n = len(g)
+    assert has_girth_at_least_five(g), name + ": girth < 5"
+    assert edge_connectivity_at_least_three(g), name + ": edge connectivity < 3"
+    nontrivial = []
+    for size in range(2, n // 2 + 1):
+        for subset in combinations(range(n), size):
+            side = set(subset)
+            boundary = sum(1 for v in side for w in g[v] if w not in side)
+            if boundary == 3:
+                assert size >= 7, (name, subset, size)
+                nontrivial.append(size)
+    assert 9 in nontrivial, (name, nontrivial)
+
+
 def check_graph(g, name):
     assert has_girth_at_least_five(g), name + ": girth < 5"
     for v in range(len(g)):
@@ -169,6 +201,8 @@ def check_graph(g, name):
 def main():
     check_five_vertex_extremal_lemma()
     print("PASS all 210 six-edge graphs on five vertices contain a triangle or 4-cycle")
+    check_three_cut_shores(petersen_three_sum(), "Petersen 3-edge sum")
+    print("PASS nontrivial girth-five 3-cuts have shores of size at least seven")
     for name, g in (("Petersen", petersen()), ("Heawood", heawood()), ("Dodecahedron", dodecahedron())):
         check_graph(g, name)
         print(f"PASS {name}: {len(g)} vertices; all {len(g)} deleted-vertex reductions agree")
