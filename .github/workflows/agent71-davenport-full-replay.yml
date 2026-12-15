@@ -1,0 +1,96 @@
+name: Agent 71 full C10^4 Davenport kernel replay
+on:
+  push:
+    branches:
+      - ci/agent71
+    paths:
+      - 'agents/agent71/research/run_full_replay71.py'
+      - '.github/workflows/agent71-davenport-full-replay.yml'
+permissions:
+  contents: read
+  actions: read
+env:
+  SOURCE_REVISION: 07eaea87b75391ff2e2364a2cd676a671c8ea539
+jobs:
+  replay:
+    name: \${{ matrix.lane }} rows \${{ matrix.start }}-\${{ matrix.end }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - {lane: one, start: 0, end: 32, count: 256, artifact: 16392962836, zip: 1281beef55d535e02f0ef0ec7bb031ef0b7c8a8962513fb7abc429c11acd85e0, pairs: 2379c5d3994cd1c7b38814592bbcfb60f643d3f691be8a319c8e9af6a9292c11, direct: 4db7383d4cb20555e451cd28fc0d2f02f0f72915c8d9052eaad9503178865f82}
+          - {lane: one, start: 32, end: 64, count: 256, artifact: 16392962836, zip: 1281beef55d535e02f0ef0ec7bb031ef0b7c8a8962513fb7abc429c11acd85e0, pairs: 2379c5d3994cd1c7b38814592bbcfb60f643d3f691be8a319c8e9af6a9292c11, direct: 4db7383d4cb20555e451cd28fc0d2f02f0f72915c8d9052eaad9503178865f82}
+          - {lane: one, start: 64, end: 96, count: 256, artifact: 16392962836, zip: 1281beef55d535e02f0ef0ec7bb031ef0b7c8a8962513fb7abc429c11acd85e0, pairs: 2379c5d3994cd1c7b38814592bbcfb60f643d3f691be8a319c8e9af6a9292c11, direct: 4db7383d4cb20555e451cd28fc0d2f02f0f72915c8d9052eaad9503178865f82}
+          - {lane: one, start: 96, end: 128, count: 256, artifact: 16392962836, zip: 1281beef55d535e02f0ef0ec7bb031ef0b7c8a8962513fb7abc429c11acd85e0, pairs: 2379c5d3994cd1c7b38814592bbcfb60f643d3f691be8a319c8e9af6a9292c11, direct: 4db7383d4cb20555e451cd28fc0d2f02f0f72915c8d9052eaad9503178865f82}
+          - {lane: one, start: 128, end: 160, count: 256, artifact: 16392962836, zip: 1281beef55d535e02f0ef0ec7bb031ef0b7c8a8962513fb7abc429c11acd85e0, pairs: 2379c5d3994cd1c7b38814592bbcfb60f643d3f691be8a319c8e9af6a9292c11, direct: 4db7383d4cb20555e451cd28fc0d2f02f0f72915c8d9052eaad9503178865f82}
+          - {lane: one, start: 160, end: 192, count: 256, artifact: 16392962836, zip: 1281beef55d535e02f0ef0ec7bb031ef0b7c8a8962513fb7abc429c11acd85e0, pairs: 2379c5d3994cd1c7b38814592bbcfb60f643d3f691be8a319c8e9af6a9292c11, direct: 4db7383d4cb20555e451cd28fc0d2f02f0f72915c8d9052eaad9503178865f82}
+          - {lane: one, start: 192, end: 224, count: 256, artifact: 16392962836, zip: 1281beef55d535e02f0ef0ec7bb031ef0b7c8a8962513fb7abc429c11acd85e0, pairs: 2379c5d3994cd1c7b38814592bbcfb60f643d3f691be8a319c8e9af6a9292c11, direct: 4db7383d4cb20555e451cd28fc0d2f02f0f72915c8d9052eaad9503178865f82}
+          - {lane: one, start: 224, end: 256, count: 256, artifact: 16392962836, zip: 1281beef55d535e02f0ef0ec7bb031ef0b7c8a8962513fb7abc429c11acd85e0, pairs: 2379c5d3994cd1c7b38814592bbcfb60f643d3f691be8a319c8e9af6a9292c11, direct: 4db7383d4cb20555e451cd28fc0d2f02f0f72915c8d9052eaad9503178865f82}
+          - {lane: zero, start: 0, end: 89, count: 710, artifact: 16393792973, zip: 6b51494fff6e9967742a07f33e523d36acb87e2a85d607a207f9ced8d0695a79, pairs: e4315953ed3b47fb2ba368b6a3453070999b0be20f071ce5e9368823974afbee, direct: 4d13f33acec1f05b1dcb5cf27dd2a7d8f5fe1da9a74213f63c78bd414459c376}
+          - {lane: zero, start: 89, end: 178, count: 710, artifact: 16393792973, zip: 6b51494fff6e9967742a07f33e523d36acb87e2a85d607a207f9ced8d0695a79, pairs: e4315953ed3b47fb2ba368b6a3453070999b0be20f071ce5e9368823974afbee, direct: 4d13f33acec1f05b1dcb5cf27dd2a7d8f5fe1da9a74213f63c78bd414459c376}
+          - {lane: zero, start: 178, end: 267, count: 710, artifact: 16393792973, zip: 6b51494fff6e9967742a07f33e523d36acb87e2a85d607a207f9ced8d0695a79, pairs: e4315953ed3b47fb2ba368b6a3453070999b0be20f071ce5e9368823974afbee, direct: 4d13f33acec1f05b1dcb5cf27dd2a7d8f5fe1da9a74213f63c78bd414459c376}
+          - {lane: zero, start: 267, end: 356, count: 710, artifact: 16393792973, zip: 6b51494fff6e9967742a07f33e523d36acb87e2a85d607a207f9ced8d0695a79, pairs: e4315953ed3b47fb2ba368b6a3453070999b0be20f071ce5e9368823974afbee, direct: 4d13f33acec1f05b1dcb5cf27dd2a7d8f5fe1da9a74213f63c78bd414459c376}
+          - {lane: zero, start: 356, end: 445, count: 710, artifact: 16393792973, zip: 6b51494fff6e9967742a07f33e523d36acb87e2a85d607a207f9ced8d0695a79, pairs: e4315953ed3b47fb2ba368b6a3453070999b0be20f071ce5e9368823974afbee, direct: 4d13f33acec1f05b1dcb5cf27dd2a7d8f5fe1da9a74213f63c78bd414459c376}
+          - {lane: zero, start: 445, end: 534, count: 710, artifact: 16393792973, zip: 6b51494fff6e9967742a07f33e523d36acb87e2a85d607a207f9ced8d0695a79, pairs: e4315953ed3b47fb2ba368b6a3453070999b0be20f071ce5e9368823974afbee, direct: 4d13f33acec1f05b1dcb5cf27dd2a7d8f5fe1da9a74213f63c78bd414459c376}
+          - {lane: zero, start: 534, end: 623, count: 710, artifact: 16393792973, zip: 6b51494fff6e9967742a07f33e523d36acb87e2a85d607a207f9ced8d0695a79, pairs: e4315953ed3b47fb2ba368b6a3453070999b0be20f071ce5e9368823974afbee, direct: 4d13f33acec1f05b1dcb5cf27dd2a7d8f5fe1da9a74213f63c78bd414459c376}
+          - {lane: zero, start: 623, end: 710, count: 710, artifact: 16393792973, zip: 6b51494fff6e9967742a07f33e523d36acb87e2a85d607a207f9ced8d0695a79, pairs: e4315953ed3b47fb2ba368b6a3453070999b0be20f071ce5e9368823974afbee, direct: 4d13f33acec1f05b1dcb5cf27dd2a7d8f5fe1da9a74213f63c78bd414459c376}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Checkout frozen source revision under test
+        uses: actions/checkout@v4
+        with:
+          ref: \${{ env.SOURCE_REVISION }}
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            problems/davenport-c6-rank4/sims
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Download and verify immutable source artifact
+        env:
+          GH_TOKEN: \${{ github.token }}
+          ARTIFACT: \${{ matrix.artifact }}
+          ZIP_SHA: \${{ matrix.zip }}
+          PAIR_SHA: \${{ matrix.pairs }}
+          DIRECT_SHA: \${{ matrix.direct }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/inputs"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT/zip" > "$RUNNER_TEMP/inputs/source.zip"
+          printf '%s  %s\n' "$ZIP_SHA" "$RUNNER_TEMP/inputs/source.zip" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/inputs/source.zip" case-01/pair-domains.txt > "$RUNNER_TEMP/inputs/pair-domains.txt"
+          unzip -p "$RUNNER_TEMP/inputs/source.zip" case-01/direct-domains.out > "$RUNNER_TEMP/inputs/direct-domains.out"
+          printf '%s  %s\n' "$PAIR_SHA" "$RUNNER_TEMP/inputs/pair-domains.txt" | sha256sum -c
+          printf '%s  %s\n' "$DIRECT_SHA" "$RUNNER_TEMP/inputs/direct-domains.out" | sha256sum -c
+      - name: Run strict kernel replay for every row in shard
+        env:
+          START: \${{ matrix.start }}
+          END: \${{ matrix.end }}
+          COUNT: \${{ matrix.count }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp agents/agent71/research/run_full_replay71.py source/problems/davenport-c6-rank4/sims/
+          cd source/problems/davenport-c6-rank4/sims
+          python3 -m pip install --disable-pip-version-check numpy
+          python3 run_full_replay71.py \
+            --direct "$RUNNER_TEMP/inputs/direct-domains.out" \
+            --pairs "$RUNNER_TEMP/inputs/pair-domains.txt" \
+            --start "$START" --end "$END" --expected-count "$COUNT" \
+            --source-revision "$SOURCE_REVISION" \
+            --output "$RUNNER_TEMP/results"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: davenport-c10-full-replay-\${{ matrix.lane }}-\${{ matrix.start }}
+          path: |
+            \${{ runner.temp }}/results
+            source/problems/davenport-c6-rank4/sims/join2-generated
+          if-no-files-found: warn
+          retention-days: 30
