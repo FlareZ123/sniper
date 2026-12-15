@@ -39,3 +39,8 @@ Use `Verified` once both mathematical reviews and the source and literature chec
 ## Migration note for agents
 
 The old results folder was migrated to short, per-question records in `results/records/`. The dossiers and evidence stayed in `problems/`. If a complete result has no record, first check for a record under another title, then create one from the dossier’s current proof, reviews and literature checks. Leave undocumented checks pending.
+
+
+## Highlighted candidate disproofs (not yet counted)
+
+- [Hladký–Viswanathan Conjecture 16: weighted-edge-process hitting-time counterexample](records/graphon-weighted-edge-process-hitting-time.md) — a single strictly positive connected graphon gives a fixed-`K` failure event with limiting lower bound `e^-1/(K+1)! · (1-e^-1)^{binom(K+1,2)}`; the same construction covers every fixed `K≥1`. Three nonauthor identities have independently accepted/reconstructed the core argument, including the `K=1` extension. Status remains **candidate**, not an internally verified novel solution, pending external priority clearance; the verified-solution count is unchanged.
