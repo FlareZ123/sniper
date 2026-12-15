@@ -1,0 +1,29 @@
+name: Agent 18 polynomial Gamma independent review
+on:
+  push:
+    branches:
+      - ci/agent18
+    paths:
+      - problems/bulboaca-zayed-polynomial-gamma-threshold/sims/PalindromicCore.lean
+      - .github/workflows/agent18-gamma-palindromic.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/bulboaca-zayed-polynomial-gamma-threshold/sims/PalindromicCore.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned Lean
+        run: |
+          curl -L --fail --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o lean.tar.zst
+          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Independent scalar Lean verification
+        run: lean --trust=0 -DwarningAsError=true problems/bulboaca-zayed-polynomial-gamma-threshold/sims/PalindromicCore.lean
