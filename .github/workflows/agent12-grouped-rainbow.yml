@@ -1,0 +1,21 @@
+name: Agent 12 grouped rainbow inverse
+on:
+  push:
+    branches:
+      - ci/agent12
+    paths:
+      - problems/tian-wu-rainbow-stability/sims/GroupedInverse12.lean
+      - .github/workflows/agent12-grouped-rainbow.yml
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Strict kernel-check literal grouped fibers and exact product components
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/tian-wu-rainbow-stability/sims/GroupedInverse12.lean
