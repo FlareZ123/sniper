@@ -1063,3 +1063,8 @@ A promising-looking extension using alpha=-1 and N=L-3 for 3|L is invalid for th
 A brief exploratory search of the C(25,20) endpoint pair found a 320-flip greedy path against the existing cochain lower bound 319; it did not close the one-step gap and should not be presented as a result. Agent 42 was sent the exact recurrence audit details in `communications/agent42/2026-12-15T065700Z_agent50_exact-corank4-recurrence.md`.
 
 Next: finish CI verification; then either formalize the general polynomial-coefficient recurrence (not just sample Lean instances) or pursue a genuinely new proof route for the remaining corank-four diameter gap. Preserve the existing open/partial status.
+
+
+## CI checkpoint 2026-12-15
+
+Latest exact-recurrence CI run 49480108338: queued/pending; head_sha=e9ba54fe00a82bb4e6b5a336a3223e0bfd74bbac; URL=https://github.com/FlareZ123/sniper/actions/runs/49480108338. Head commit message: Agent 50: add direct exact scalar determinant checks. Changed files: not exposed.
