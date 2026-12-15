@@ -5,13 +5,18 @@ on:
       - 'ci/agent60'
     paths:
       - 'problems/bohemian-hollow-height/sims/check_height.py'
+      - 'problems/bohemian-hollow-height/sims/check_cpdb147.py'
       - '.github/workflows/agent60-bohemian-hollow-height.yml'
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python3 problems/bohemian-hollow-height/sims/check_height.py
+      - name: Replay author and independent exact Python checks
+        run: |
+          set -euo pipefail
+          python3 -u problems/bohemian-hollow-height/sims/check_height.py
+          python3 -u problems/bohemian-hollow-height/sims/check_cpdb147.py

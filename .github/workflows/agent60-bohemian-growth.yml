@@ -11,7 +11,7 @@ permissions:
 jobs:
   exact-certificate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python3 problems/bohemian-hollow-height/sims/certify_growth.py
+      - run: python3 -u problems/bohemian-hollow-height/sims/certify_growth.py

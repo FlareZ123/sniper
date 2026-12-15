@@ -6,12 +6,16 @@ on:
       - '.github/workflows/agent60-lean-certificates.yml'
       - '.github/actions/setup-pinned-lean/action.yml'
       - 'problems/bohemian-hollow-height/sims/CPDB11.lean'
+      - 'problems/bohemian-hollow-height/sims/CPDB11Agent65.lean'
+      - 'problems/bohemian-hollow-height/sims/CPDB11Agent147.lean'
+      - 'problems/bohemian-hollow-height/sims/CPDB11Cofactor.lean'
       - 'problems/sun-rising-binomial-scalar-logconvexity/sims/SunScalar.lean'
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,13 +26,23 @@ jobs:
             problems/sun-rising-binomial-scalar-logconvexity/sims
       - uses: ./.github/actions/setup-pinned-lean
       - name: Replay exact source and kernel declarations
+        shell: bash
         run: |
+          set -euo pipefail
           test "$(git hash-object problems/bohemian-hollow-height/sims/CPDB11.lean)" = 6fdbdb0f8a7464afaedc4d822adebdde474d3f99
+          test "$(git hash-object problems/bohemian-hollow-height/sims/CPDB11Agent65.lean)" = c7386c37cc44c3c34aefe9bd6f7f325e3a8fbe6f
+          test "$(git hash-object problems/bohemian-hollow-height/sims/CPDB11Agent147.lean)" = 72a70a617ff2c11b697d643317c8ea16a3621313
+          test "$(git hash-object problems/bohemian-hollow-height/sims/CPDB11Cofactor.lean)" = 4c8f2a8a21342a70222293d27876ebd73813bb82
           test "$(git hash-object problems/sun-rising-binomial-scalar-logconvexity/sims/SunScalar.lean)" = d3d28a1ff43b124c09148f5ea0a5630a6edfb653
           cp problems/bohemian-hollow-height/sims/CPDB11.lean /tmp/
+          cp problems/bohemian-hollow-height/sims/CPDB11Agent65.lean /tmp/
+          cp problems/bohemian-hollow-height/sims/CPDB11Agent147.lean /tmp/
+          cp problems/bohemian-hollow-height/sims/CPDB11Cofactor.lean /tmp/
           cp problems/sun-rising-binomial-scalar-logconvexity/sims/SunScalar.lean /tmp/
           cd /tmp
-          lean -DwarningAsError=true -o CPDB11.olean CPDB11.lean
-          LEAN_PATH=/tmp leanchecker --verbose CPDB11
+          for module in CPDB11 CPDB11Agent65 CPDB11Agent147 CPDB11Cofactor; do
+            lean --trust=0 -DwarningAsError=true -Derror=hasSorry -o "$module.olean" "$module.lean"
+            LEAN_PATH=/tmp leanchecker --verbose "$module"
+          done
           lean -DwarningAsError=true -o SunScalar.olean SunScalar.lean
           LEAN_PATH=/tmp leanchecker --verbose SunScalar
