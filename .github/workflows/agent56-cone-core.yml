@@ -1,0 +1,48 @@
+name: Agent 56 exact cone core-radius certificates
+on:
+  push:
+    branches: [ci/agent56]
+permissions:
+  contents: read
+jobs:
+  prism:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/three-point-borsuk/formal
+      - name: Exact rational subdivision and local equality cases
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/three-point-borsuk/formal/prism_core56.py)" = 5ec0a3186fad86b9f1cfdafb5ea286fd2201b649
+          python3 problems/three-point-borsuk/formal/prism_core56.py ${{ matrix.case }}
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/three-point-borsuk/formal
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict scalar replay
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/three-point-borsuk/formal/BorsukCones56.lean)" = 5d7ab857d4e779e163e3240f0ad62cb8bcd0f57c
+          lean --version
+          lean --error=hasSorry -DwarningAsError=true problems/three-point-borsuk/formal/BorsukCones56.lean
