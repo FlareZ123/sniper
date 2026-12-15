@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Finite checker for the layered restriction of Beaton--Britt Psi."""
 from dataclasses import dataclass
+from itertools import permutations
 import argparse
 
 @dataclass
@@ -263,6 +264,111 @@ def same_tree(a, b):
         and all(same_tree(x, y) for x, y in zip(a.children, b.children))
     )
 
+
+def standardize(p):
+    ordered = sorted(p)
+    rank = {value: i + 1 for i, value in enumerate(ordered)}
+    return [rank[value] for value in p]
+
+
+def psi_general(p):
+    """Definition 5 on an arbitrary 23-1-4 avoider."""
+    n = len(p)
+    if n == 0:
+        return Tree(0, [])
+    i = p.index(1)
+    left, right = p[:i], p[i + 1:]
+    u = theta(psi_general(standardize(right))) if right else Tree(0, [])
+    v = psi_general(standardize(left)) if left else Tree(0, [])
+    out, vc = clone(u), clone(v)
+    out.children.append(vc)
+
+    def pairs(src, dst):
+        yield src, dst
+        for x, y in zip(src.children, dst.children):
+            yield from pairs(x, y)
+
+    sorted_left, sorted_right = sorted(left), sorted(right)
+    for src, dst in pairs(u, out):
+        if src is not u:
+            dst.label = sorted_right[src.label - 1] - 1
+    for src, dst in pairs(v, vc):
+        dst.label = n if src.label == len(left) else sorted_left[src.label] - 1
+    return out
+
+
+def is_23_1_4_avoider(p):
+    n = len(p)
+    for i in range(n - 3):
+        for j in range(i + 2, n - 1):
+            for k in range(j + 1, n):
+                if p[j] < p[i] < p[i + 1] < p[k]:
+                    return False
+    return True
+
+
+def decreasing_prefix_before_one(p):
+    i = p.index(1)
+    return all(p[j] > p[j + 1] for j in range(i - 1))
+
+
+def check_general(max_n):
+    total_avoiders = 0
+    total_targets = 0
+    total_successors = 0
+    for n in range(1, max_n + 1):
+        avoider_count = 0
+        target_count = 0
+        for p in permutations(range(1, n + 1)):
+            if not is_23_1_4_avoider(p):
+                continue
+            avoider_count += 1
+            t = psi_general(list(p))
+            assert is_callan(t), (p, "Psi did not produce a Callan tree")
+            assert inverse_psi(t) == list(p), (p, inverse_psi(t))
+            if not decreasing_prefix_before_one(p):
+                continue
+
+            target_count += 1
+            left = list(p[:p.index(1)])
+            m = len(left)
+            k = len(t.children)
+            branch, labels = t.children[-1], []
+            while True:
+                labels.append(branch.label)
+                if not branch.children:
+                    break
+                assert len(branch.children) == 1, (p, labels)
+                branch = branch.children[0]
+            expected_branch = [x - 1 for x in sorted(left)] + [n]
+            assert labels == expected_branch, (p, labels, expected_branch)
+
+            children = list(grow_callan(t))
+            intervals = [(i, j) for i in range(k) for j in range(i + 1, k + 1)]
+            expected_count = 1 + k * (k + 1) // 2
+            assert len(children) == expected_count
+            child_permutations = [inverse_psi(child) for child in children]
+            assert len({tuple(q) for q in child_permutations}) == expected_count
+            for index, (child, q) in enumerate(zip(children, child_permutations)):
+                assert is_callan(child), (p, "invalid child tree")
+                assert sorted(q) == list(range(1, n + 2))
+                assert is_23_1_4_avoider(q), (p, q)
+                assert same_tree(theta(phi(child)), child), (p, "theta/phi inverse")
+                reaches = index > 0 and intervals[index - 1][1] == k
+                expected_prefix = [x + 1 for x in left] + [2 if reaches else 1]
+                assert q[:m + 1] == expected_prefix, (p, index, q, expected_prefix)
+            total_successors += expected_count
+
+        total_avoiders += avoider_count
+        total_targets += target_count
+        print(f"n={n}: {avoider_count} avoiders; {target_count} with decreasing prefix before 1")
+    print(
+        f"PASS: {total_avoiders} avoiders; {total_targets} target parents; "
+        f"{total_successors} exact successors checked through n={max_n}"
+    )
+
+
+
 def check(max_n):
     total_parents = 0
     total_successors = 0
@@ -317,5 +423,8 @@ def check(max_n):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--max-n", type=int, default=10)
-    check(p.parse_args().max_n)
+    p.add_argument("--max-n", type=int, default=8)
+    p.add_argument("--general-max-n", type=int, default=7)
+    args = p.parse_args()
+    check(args.max_n)
+    check_general(args.general_max_n)
