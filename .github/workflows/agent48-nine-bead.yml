@@ -1,0 +1,16 @@
+name: Agent48 nine-bead exact certificate
+on:
+  push:
+    branches:
+      - ci/agent48
+    paths:
+      - 'problems/nonbacktracking-stationary-hitting/sims/nine_bead_replacement48.py'
+      - '.github/workflows/agent48-nine-bead.yml'
+permissions:
+  contents: read
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/nonbacktracking-stationary-hitting/sims/nine_bead_replacement48.py
