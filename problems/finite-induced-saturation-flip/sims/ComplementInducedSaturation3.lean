@@ -99,3 +99,68 @@ theorem complement_preserves_inducedSaturation [DecidableEq V] [DecidableEq W]
     have hc := complement_preserves_inducedSaturation_forward
       (graphComplement G) (graphComplement H) h
     simpa [graphComplement_involutive] using hc
+
+
+/-- If every one-vertex-deleted card has the same positive regular degree,
+then a finite simple graph can only be empty or complete. The theorem is
+stated with the card-degree identity as its hypothesis; it is the exact local
+combinatorial step used in the regular-target host obstruction. -/
+theorem localRegularCards_force_empty_or_complete
+    [DecidableEq V]
+    (adj : V → V → Bool)
+    (symm : ∀ x y, adj x y = adj y x)
+    (lambda : Nat)
+    (degree : V → Nat)
+    (hnontriv : ∀ x, ∃ y, y ≠ x)
+    (hcards : ∀ x y, y ≠ x →
+      degree x = lambda + (if adj x y then 1 else 0)) :
+    (∀ x y, x ≠ y → adj x y = false) ∨
+    (∀ x y, x ≠ y → adj x y = true) := by
+  have hconst : ∀ x y z, y ≠ x → z ≠ x → adj x y = adj x z := by
+    intro x y z hy hz
+    have h := (hcards x y hy).symm.trans (hcards x z hz)
+    have h' : (if adj x y then 1 else 0) = (if adj x z then 1 else 0) :=
+      Nat.add_left_cancel h
+    cases hyadj : adj x y <;> cases hzad : adj x z <;> simp_all
+  have hrow : ∀ x,
+      (∀ y, y ≠ x → adj x y = false) ∨
+      (∀ y, y ≠ x → adj x y = true) := by
+    intro x
+    obtain ⟨y0, hy0⟩ := hnontriv x
+    by_cases h0 : adj x y0 = true
+    · right
+      intro y hy
+      have hc := hconst x y0 y hy0 hy
+      simpa [h0] using hc
+    · left
+      intro y hy
+      have hc := hconst x y0 y hy0 hy
+      have hfalse : adj x y0 = false := by cases h : adj x y0 <;> simp_all
+      simpa [hfalse] using hc
+  by_cases hedge : ∃ x y, x ≠ y ∧ adj x y = true
+  · rcases hedge with ⟨a, b, hab, habedge⟩
+    have ha := hrow a
+    cases ha with
+    | inl ha0 =>
+        have := ha0 b hab
+        simp [habedge] at this
+    | inr ha1 =>
+        right
+        intro x y hxy
+        by_cases hxa : x = a
+        · subst x
+          exact ha1 y hxy
+        · have hax : adj x a = true := by
+            have h := ha1 x hxa
+            simpa [symm x a] using h
+          have hx := hrow x
+          cases hx with
+          | inl hx0 =>
+              have := hx0 a hxa
+              simp [hax] at this
+          | inr hx1 => exact hx1 y hxy
+  · left
+    intro x y hxy
+    by_contra hfalse
+    have htrue : adj x y = true := by cases h : adj x y <;> simp_all
+    exact hedge ⟨x, y, hxy, htrue⟩
