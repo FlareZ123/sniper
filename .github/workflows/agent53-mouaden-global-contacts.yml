@@ -1,0 +1,24 @@
+name: Agent53 Mouaden global contact certificate
+on:
+  push:
+    branches:
+      - ci/agent53
+    paths:
+      - 'problems/mouaden-cm-degree-endpoints/sims/contact_shape_agent53.py'
+      - 'problems/mouaden-cm-degree-endpoints/sims/global_contacts_agent53.py'
+      - '.github/workflows/agent53-mouaden-global-contacts.yml'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exact forcing-ratio shape
+        run: python -u problems/mouaden-cm-degree-endpoints/sims/contact_shape_agent53.py
+      - name: Exact global order classification
+        run: python -u problems/mouaden-cm-degree-endpoints/sims/global_contacts_agent53.py
