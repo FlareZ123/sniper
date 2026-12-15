@@ -1,0 +1,25 @@
+name: Agent 55 quotient-cell exact verification
+
+on:
+  push:
+    branches:
+      - ci/agent55
+    paths:
+      - problems/bence-muk-matching-lp-q62/code/quotient_cells55.py
+      - .github/workflows/agent55-quotient-cells.yml
+
+permissions:
+  contents: read
+
+jobs:
+  quotient-cells:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pushed revision
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Exact census, coupling marginals and independent oracle comparisons
+        run: python3 problems/bence-muk-matching-lp-q62/code/quotient_cells55.py
