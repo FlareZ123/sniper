@@ -74,6 +74,57 @@ For the uniform assertion, for each point of the compact set \(K_{C,\epsilon}\),
 \]
 is strictly positive everywhere on the compact set, hence has a positive minimum \(\eta\). This is the claimed uniform finite witness. \(\square\)
 
+## An explicit finite cutoff
+
+The compactness argument above can be made quantitative without distinguishing rational and irrational rotations. Assume \(0<\varepsilon\le C\), and put
+\[
+\theta_- =2\arctan\varepsilon,\qquad
+\theta_+=2\arctan C<\pi,\qquad
+\gamma=\frac{\pi-\theta_+}{4},\qquad
+M_0=\left\lceil\frac{2\pi}{\theta_-}\right\rceil+1.
+\]
+The following intervals all have length \((\pi+\theta_+)/2>\theta_+\):
+\[
+I_c=(\pi/2+\gamma,3\pi/2-\gamma),\quad
+I_+=(3\pi/4+\gamma,7\pi/4-\gamma),\quad
+I_-=(\pi/4+\gamma,5\pi/4-\gamma).
+\]
+On \(I_c\), \(\cos x\le-\sin\gamma\); on \(I_\pm\), \(\cos x\pm\sin x\le-\sqrt2\sin\gamma\). The intervals \((\pi+\gamma,2\pi-\gamma)\) and \((\gamma,\pi-\gamma)\) similarly give \(\sin x\le-\sin\gamma\) and \(-\sin x\le-\sin\gamma\).
+
+**Rotation hitting fact.** If \(\theta\in[\theta_-,\theta_+]\), then from any starting phase \(x\), some \(x+j\theta\pmod{2\pi}\), \(0\le j\le M_0\), lies in any one of these intervals. Indeed the unwrapped points have spacing \(\theta\le\theta_+\), while \(M_0\theta_->2\pi\); an interval longer than \(\theta_+\) cannot fit between consecutive points.
+
+Choose \(q_0<1\) sufficiently close to 1 that
+\[
+1-q_0^{2M_0}
++\frac{2M_0(1+C^2)}{\varepsilon}(1-q_0^2)
+\le \frac{\sqrt2\sin\gamma}{2},
+\qquad
+\frac{(1+C^2)(1-q_0^2)}{\varepsilon}<\frac{\varepsilon}{2}.
+\]
+Then choose \(L\ge1\) with \(q_0^{2L}\le\sin\gamma/2\), and set \(N=L+M_0\).
+
+To verify the bound, write \(r_a=\sqrt{1+a^2}\), \(r_b=\sqrt{1+b^2}\), \(\theta_a=2\arctan a\), and \(\theta_b=2\arctan b\). If \(r_a\ge r_b\), put \(q=r_b/r_a\) and \(\theta=|\theta_a|\ge\theta_-\). If \(q\le q_0\), use the rotation hitting fact from starting phase \(L\theta\) to find \(m=L+j\) with \(\cos(m\theta)\le-\sin\gamma\). The smaller sine term has normalized magnitude at most \(q^{2m}\le q_0^{2L}\), so \(E_m/r_a^{2m}\le-\sin\gamma/2\).
+
+If instead \(q>q_0\), then
+\[
+\big||a|-|b|\big|
+\le\frac{(1+C^2)(1-q_0^2)}{\varepsilon},
+\qquad
+\big||\theta_a|-|\theta_b|\big|
+\le\frac{2(1+C^2)(1-q_0^2)}{\varepsilon}.
+\]
+The second condition on \(q_0\) ensures \(b\ne0\). Choose \(m\le M_0\) with \(\cos(m\theta)+\operatorname{sgn}(b)\sin(m\theta)\le-\sqrt2\sin\gamma\), using \(I_+\) or \(I_-\). Replacing the equal-radius model by the actual normalized expression changes it by at most
+\[
+1-q_0^{2M_0}+\frac{2M_0(1+C^2)}{\varepsilon}(1-q_0^2),
+\]
+so \(E_m/r_a^{2m}\le-\sqrt2\sin\gamma/2\).
+
+The case \(r_b>r_a\) is symmetric: when \(q=r_a/r_b\le q_0\), hit the negative-sine interval corresponding to the sign of \(b\); when \(q>q_0\), use the same \(I_+\) or \(I_-\) equal-radius comparison. In every case \(m\le N\) and
+\[
+E_m(a,b)\le-\eta,\qquad \eta=\frac{\sin\gamma}{2}>0.
+\]
+Thus one may take \(N=L+M_0\) and this explicit \(\eta(C,\varepsilon)\) in the uniform phase lemma.
+
 ## Phase concentration under independent block decomposition
 
 There is a short quantitative consequence of the deficiency which explains the exponent \(3N+2\) appearing in the finite-difference proposal. Let \(D\) be the Poisson configuration at intensity \(\lambda\), let \(\Phi(D)\in\mathbb S^1\) be its phase, and put
