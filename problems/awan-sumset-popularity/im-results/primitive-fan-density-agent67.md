@@ -103,6 +103,16 @@ Thus the single sufficient arithmetic target
 \]
 would imply the desired \(O_\varepsilon(q^3h^{4+\varepsilon})\) frequency bound for the entire rank-two \(t\leq h/2\) population. This is now a sharply stated next problem: count pairs of primitive degree-\(h\) relations by the Hilbert function of their saturated span. The present theorem supplies the multiplicity needed for this double count, but does not prove the pair bound.
 
+### Candidate geometric route to the pair bound (unproved)
+
+A pair \((u,v)\) determines the Plücker point \(p=u\wedge v\) of its saturated plane. The quotient \(M_k/L\) has rank two, and the degree-\(h\) sums are the image of the dilated standard simplex in this quotient. A plausible route is to express the projected polygon area as a piecewise-linear homogeneous function \(\Phi(p)\) of the Plücker coordinates, then prove a uniform estimate
+\[
+H= h^2\Phi(p)+O_k(h^2)
+\]
+in the range \(t\leq h/2\). If valid, fixed \(H\) would confine \(\Phi(p)\) to a bounded-width shell. Counting primitive decomposable Plücker points in such a shell (the decomposable cone has dimension four) should give roughly \(O(\Delta^3)\) planes at scale \(\Delta\asymp H/h^2\); the pair multiplicity per plane is \(m_h^2\asymp h^4/\Delta^2\), suggesting \(P_H\ll h^4\Delta\ll h^6\).
+
+This is only a research heuristic. The critical unproved points are: (i) the projected semigroup may have holes, so its cardinality need not equal the lattice-point count of the projected polygon; (ii) the claimed \(O_k(h^2)\) error must be uniform even for highly anisotropic quotient polygons; and (iii) the Plücker shell-counting statement needs a precise height and arithmetic proof. Do not use this route as an established lemma until all three are resolved.
+
 ## Verification boundary and next step
 
 The Lean file kernel-checks the coefficient-rectangle weight inequality. The Python regression exhaustively checks the coprime-rectangle density bound for all \(2\leq B\leq A\leq512\) and tests the weight inequality on deterministic zero-sum vector samples. The infinite coprime count and fundamental-cell upper bound are proved above, not inferred from finite tests.
