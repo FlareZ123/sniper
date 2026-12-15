@@ -95,6 +95,46 @@ def main():
             assert (u * v) % 4 != 2
         parity_checks += 1
 
+
+    # Exhaustive residue-class check modulo 16.  Any integer root tuple must
+    # reduce to two even and two odd roots modulo 16.  Exactly the classes
+    # B,C,D odd are incompatible with every such root tuple.
+    modulus = 16
+
+    def quotient_coefficients_mod16(A, B, C, D):
+        a, b, c, d = 2 * A, 2 * B, 2 * C, 2 * D
+        return (
+            (2 - 2*a - b - 2*c - d) % modulus,
+            (1 + a*b + a*d + c*d - 2*a - 2*b - 2*c - 2*d - 2*b*c) % modulus,
+            (2*a*b*c + a*b + a*d + b*c*d - 2*b*c - b + c*d - d) % modulus,
+            (b*c*d*(1-a)) % modulus,
+        )
+
+    def vieta_coefficients_mod16(roots):
+        e1 = sum(roots)
+        e2 = sum(roots[i] * roots[j] for i in range(4) for j in range(i+1, 4))
+        e3 = sum(roots[i] * roots[j] * roots[k]
+                 for i in range(4) for j in range(i+1, 4) for k in range(j+1, 4))
+        e4 = roots[0] * roots[1] * roots[2] * roots[3]
+        return (-e1 % modulus, e2 % modulus, -e3 % modulus, e4 % modulus)
+
+    root_vectors = {
+        vieta_coefficients_mod16((u, v, s, t))
+        for u, v in product(range(0, 16, 2), repeat=2)
+        for s, t in product(range(1, 16, 2), repeat=2)
+    }
+    excluded = []
+    residue_classes = 0
+    for A, B, C, D in product(range(8), repeat=4):
+        residue_classes += 1
+        if quotient_coefficients_mod16(A, B, C, D) not in root_vectors:
+            excluded.append((A, B, C, D))
+    assert residue_classes == 4096
+    assert len(excluded) == 512
+    assert all(B % 2 == C % 2 == D % 2 == 1 for _, B, C, D in excluded)
+    assert len({A for A, _, _, _ in excluded}) == 8
+    assert len({(B, C, D) for _, B, C, D in excluded}) == 64
+
     print(
         "PASS: determinant coefficients",
         determinant_checks,
@@ -102,6 +142,10 @@ def main():
         congruence_checks,
         "| same-parity product cases",
         parity_checks,
+        "| mod-16 parameter classes",
+        residue_classes,
+        "| mod-16 excluded classes",
+        len(excluded),
     )
 
 
