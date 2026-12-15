@@ -1,0 +1,43 @@
+name: Agent145 Scherbak a5 exact certificate
+on:
+  push:
+    branches:
+      - ci/agent145
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/a5_sieve_agent145.cpp'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/verify_a5_sieve_agent145.cpp'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_a5_annulus_agent145.py'
+      - '.github/workflows/agent145-scherbak-a5.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {lo: 6, hi: 30}
+          - {lo: 31, hi: 50}
+          - {lo: 51, hi: 70}
+          - {lo: 71, hi: 90}
+          - {lo: 91, hi: 110}
+          - {lo: 111, hi: 127}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile strict and verify all ambient residues
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/scherbak-truncated-binomial-degeneracy/sims/
+          python3 check_a5_annulus_agent145.py
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror a5_sieve_agent145.cpp -o /tmp/a5gen
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror verify_a5_sieve_agent145.cpp -o /tmp/a5verify
+          /tmp/a5gen ${{ matrix.lo }} ${{ matrix.hi }} 2000 > /tmp/a5.csv
+          /tmp/a5verify ${{ matrix.lo }} ${{ matrix.hi }} < /tmp/a5.csv
+          sha256sum /tmp/a5.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a5-witnesses-${{ matrix.lo }}-${{ matrix.hi }}
+          path: /tmp/a5.csv
