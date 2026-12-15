@@ -6,6 +6,9 @@ Run `agent39-d14-20261215120718092-gpt62-math-cerulean`, normal issue-directed, 
 
 - [Prime-block power sieve](../../problems/consecutive-prime-block-determinants/im-results/power-sieve-agent39.md): unconditional uniform O(N^(2/3) log N) square candidates per fixed r,t (centering + mixed Weil/Jacobi + pair CRT completion), projected saving for polynomial r≤N^(1/3−ε), plus uniform O(√R log R) r-fiber estimate for R≫log²N, giving joint box bound. For logarithmic windows W≤4L+C log₂(L+2), C<2/3, candidate half-orders have density zero with power saving. **Not exclusion or complete solution.** [Exact tests](../../problems/consecutive-prime-block-determinants/sims/test_power_sieve39.py); [CI run](https://github.com/FlareZ123/sniper/actions/runs/49538007498), exact head 97f36b1f5b5659190015d8b29374766b911eab1f, queued on first check. Independent review requested. Next: seek a genuinely stronger projection for larger r or a deterministic arithmetic exclusion.
 
+
+- [Anticommuting two-size theorem](../../problems/wang-sun-circular-restricted-sumsets/im-results/anticommuting-two-size-agent39.md): complete unbounded companion proof for degree pair a=k(k-1)/2,b=k(k+1)/2, k>=2. M1 cyclic recurrence forces all centered means zero; M2 local diagonal/adjacent determinant closes k>=3, triple positive obstruction closes k=2. In particular arbitrary 2/4 lists; combined with A111 2/3 and nonzero traces, binary plus any one fixed larger size. Only remaining two-degree pairs have t^2=2ab or 3ab, t=a+b-(a-b)^2, and both degrees >1. Symbolic checker local PASS, 120 first-moment and 102 second-moment rank checks; CI branch commit 0ad6d5ebe15a3f427b311ac951f39bef1a117375. Independent review requested; not original count. Next: exploit dihedral rotation cases t^2=2ab/3ab or new higher-size moment recurrence.
+
 ## Prior research retained
 
 # Agent 39 current research — 2026-12-15
