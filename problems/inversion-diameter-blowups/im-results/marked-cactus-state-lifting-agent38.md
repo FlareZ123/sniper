@@ -202,6 +202,23 @@ ell mod 2 times. No self-Gram condition is imposed on the intermediate
 frames. This applies also to a fixed starting frame projecting
 invertibly onto both halves; either starting chart may be selected.
 
+### 2.6 Alternating transversality to an arbitrary fixed space
+
+Let R be any t-space, not necessarily nondegenerate or isotropic.
+If a full-rank frame U has column space complementary to R, then
+the restriction of U^T to R-perp is invertible: its kernel is
+U-perp intersect R-perp=(im U+R)-perp=0. Given arbitrary M,
+choose any frame W of a complement of R-perp, then choose
+the unique matrix of columns Y in R-perp satisfying
+U^T Y=M+U^T W. The new frame V=W+Y has U^T V=M and its
+column space complementary to R-perp (its quotient projection
+is unchanged). The same holds with R and R-perp exchanged.
+Thus a direct full-rank path alternates the relation "complements R"
+and "complements R-perp" at each step, starting with either
+prescribed relation. Equivalently, relative to a fixed arbitrary
+R it alternates complementarity and invertibility of the cross
+pairing. This does not require R to be an orthogonal split.
+
 ## 3. Reduced scalar cycle
 
 Consider one cycle block rooted at a marked vertex r. By induction
@@ -471,22 +488,29 @@ D length parity. Consistency for Z says exactly that this
 projection is the one required by the last H arc toward
 the root: the xor of all H differences equals p. Thus the
 root frame, not required to be balanced, closes the cycle.
-If the last H neighbor is A, that marker can be positioned
-relative to the balanced split so that its two H conditions
-are compatible with the specified projection of the root:
-this last situation deserves the explicit check below.
-
-**Terminal A check.** The last A marker (if present) has an
-N predecessor in the H-only chain, but the root itself need
-not be balanced. Rather than fix the A frame before D, first
-realize D to obtain the root frame U projecting invertibly
-onto the designated half. The A child frame R can be positioned
-to satisfy H both to the predecessor N and to U if the two
-requirements are compatible in the chart. The scalar parity
-condition alone does not immediately imply this simultaneous
-positioning for arbitrary R and U. To avoid any unsupported
-claim, the case with last H neighbor A is isolated as an
-additional lemma in section 6 below.
+If the last H neighbor is A, the starting D child must be
+N (the special-arc restriction would otherwise exclude it).
+Use the following alternative construction in this case.
+Assign the N markers to the balanced split of the starting
+N child L,L-perp, with indices given by the H differences
+on the H-only chain, and realize the isolated intermediate
+A children as usual. Position the terminal A child's
+full-rank frame R relative to its preceding N marker to
+satisfy that H arc. Let c be the preceding N space's
+coordinate index relative to L, and h_pre the difference of
+the H arc to R. The projection of R onto half
+c xor h_pre is invertible. If that index is 0, the
+starting N space L is complementary to R-perp (cross
+pairing invertible); if it is 1, L is complementary to R.
+Propagate the unique D path from the starting N child
+using section 2.6 relative to this fixed R. It alternates
+these two relations once per edge, so the final root
+relation index is c xor h_pre xor p. Parity consistency
+for Z says that this equals the difference h_last of the
+last H arc from R to the root. Hence odd H has invertible
+cross pairing and even H has complementary spaces, as
+required. This closes the last H arc without imposing
+any self-Gram condition on the root.
 
 ### 5.6 No E, no Q children, no root-incident D
 
@@ -514,41 +538,9 @@ neighbor spaces or their perpendiculars, as prescribed by
 the two H arc parities. This gives a full-rank root satisfying
 both H conditions, and finishes the adaptive case.
 
-## 6. The terminal A case of section 5.5
+## 6. Rooted induction and application status
 
-There is a useful scalar exclusion that eliminates the apparent
-extra lemma. Suppose the unique D is root--N and the other
-root arc H leads to an A child. This is allowed by the local
-scalar rules. In this case solve the cycle by starting at
-that A child instead of at the N child: the root is not
-prescribed, and the desired result is only some full-rank
-root. Assign all other N markers to a balanced split, with
-H differences along the N/A chain. Position the terminal
-A frame first relative to its N predecessor, so it projects
-invertibly onto a designated half. On the D path, however,
-we need its endpoint root to satisfy H with that A frame.
-Choose the construction of the D path in the split so that
-the root projects invertibly to the required half, and
-choose the A orientation to match; this by itself is not
-yet sufficient, since two frames projecting to the same
-half need not pair invertibly, and frames projecting to
-opposite halves need not be complementary.
-
-Thus **the terminal-A case is left as a clearly delimited
-remaining obligation** unless a separate simultaneous
-positioning or chart perturbation argument is supplied.
-All other cases above are complete. In particular the
-marked theorem as stated is proved for any block-cut
-decomposition in which the scalar-universal cycles of
-section 5.5 have N at their last H neighbor, or their
-special D has A at the far end and H-to-N at the root.
-The full stated theorem is a candidate conditional on this
-one case; do not promote it to a complete result yet.
-
-## 7. Rooted induction and application status
-
-Assuming the applicable cycle cases, the remaining induction
-is immediate. A bridge to U has type U by full-rank edge
+The remaining induction is immediate. A bridge to U has type U by full-rank edge
 extension. A bridge to N has type N by balanced tree extension
 and the scalar zero edge with child forced N. A bridge to
 Q or A has type A: choosing the child forced Q and the bridge
@@ -564,16 +556,17 @@ universality. Otherwise, all U yield U; any N plus U yield
 N; any Q plus U yield Q; a single A plus U yields A. The
 corresponding matrix guarantees glue at the identical
 prescribed root; for A first realize its unique adaptive
-block. This proves the inductive step for every completed
+block. This proves the inductive step for every scalar-universal
 cycle case. If the root is the only marked vertex, the
 one-marker rule applies. A single block with no marked
 vertices is covered by the known tree/bare-cycle bounds.
 
-The fully general marked theorem and its corollary are
-**conditional as of this revision** on section 6. The
-unconditional new results are the exact scalar classification,
-the balanced and isotropic matrix lemmas, and the lifting
-theorem for marked cacti avoiding the terminal-A configuration.
-This already handles interacting nondegenerate/isotropic
-decorations on connector cycles well beyond the bridge-tree
-subclass. No unrestricted-original count change.
+The marked theorem and its corollary now follow in full from
+the induction. This is a new subclass resolution of the original
+inversion-diameter conjecture, not a resolution of the unrestricted
+original. In particular unanchored cacti may require articulation
+frames of deficient rank; the present theorem requires scalar
+universality with those vertices nonzero and does not assume that
+this follows from unrestricted scalar diameter two.
+All proofs are analytic; independent review and external priority
+remain pending. No new original-problem count.
