@@ -40,6 +40,18 @@ where \(F\) is the number of bounded elementary faces. This eliminates the facto
 
 Combining \(F=2r-P-2\) with \(F\le CWP\) gives \(P\ge (2r-2)/(CW+1)\). This is stronger than the proposed \(P\gg r/((Q+1)W)\). The subsequent long-corridor extraction still needs a separate proof: the global perimeter lower bound alone does not identify a long straight exterior run with the precise A104 endpoint/cap hypotheses.
 
+## Conditional corridor consequence
+
+The inradius bound gives a cleaner input to the remaining corridor extraction. A24's divisor estimate gives \(q=Q+1=n^{o(1)}\), and the diagonal scale above gives \(W=n^{o(1)}\). Since \(F=2r-P-2\) and \(F=O(WP)\), we have \(P\gg r/W\). If the exterior boundary walk splits into \(O(q)\) straight runs and one such run can be upgraded to a complete corridor, its length satisfies
+\[
+ m\gg \frac{r}{qW}=r n^{-o(1)}.
+\]
+If the complete corridor has \(h\) rows and its \(mh\) sites/faces are charged injectively to the \(O(r)\) reciprocal graph, then
+\[
+ h\ll \frac{r}{m}\ll qW=n^{o(1)}.
+\]
+For polynomial \(r\), these are exactly the length and height scales in A104's wedge-corridor obstruction. Thus the new lemma removes the extra arrangement-cell factor and the exponent-20 estimate is unnecessary **once** the complete-corridor extraction is proved. The remaining substantive gap is precisely that upgrade: a long straight exterior run alone has not yet been shown to contain a complete corridor with A104's two-parent-side endpoint and no-extra-contact hypotheses. A one-row strip would also need the exact hypotheses of A104's separate bridge theorem. This conditional implication is not being promoted to an established Q10.2 theorem.
+
 ## Lean scope
 
 The companion source `sims/InradiusEuler137.lean` proves the exact arithmetic implication
