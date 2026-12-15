@@ -55,7 +55,7 @@ vector<Block> components(array<int,12> a,array<int,12> b,const vector<Edge>&edge
 }
 // Returns all nonzero density blocks; the full unnormalized marginal
 // cardinalities are weight[a], weight[b]. Missing isolated mass contributes 0.
-vector<Block> conditional(U e,int a,int b){auto&A=info[a];auto&B=info[b];array<int,12>ca{},cb{};ca.fill(1);cb.fill(1);for(int t=0;t<M;t++){if(A.run[t]!=255)ca[A.run[t]]=A.len[t];if(B.run[t]!=255)cb[B.run[t]]=B.len[t];}
+vector<Block> conditionalInfo(U e,const TI&A,const TI&B){array<int,12>ca{},cb{};ca.fill(1);cb.fill(1);for(int t=0;t<M;t++){if(A.run[t]!=255)ca[A.run[t]]=A.len[t];if(B.run[t]!=255)cb[B.run[t]]=B.len[t];}
  vector<Edge>edges;int pe=0;for(int t=0;t<M;t++){pe+=e>>t&1;int ex=pe+A.pref[t]+B.pref[t]-t-1;if(ex<=0)continue;int i=A.run[t],j=B.run[t];if(ex>2)return {};
   if(ex==2||j==255){if(i==255)return {};ca[i]=min(ca[i],(int)A.before[t]);}
   if(ex==2||i==255){if(j==255)return {};cb[j]=min(cb[j],(int)B.before[t]);}
@@ -64,6 +64,7 @@ vector<Block> conditional(U e,int a,int b){auto&A=info[a];auto&B=info[b];array<i
  vector<Edge>active;for(auto x:edges)if(x.h<ca[x.i]&&x.k<cb[x.j])active.push_back(x);
  return components(ca,cb,active);
 }
+vector<Block> conditional(U e,int a,int b){return conditionalInfo(e,info[a],info[b]);}
 // Integer-rounded upper coefficient pairs for each nonzero breakpoint.
 vector<Block> prices(const vector<Block>&blocks,int wa,int wb,int Q){vector<Block>r;for(auto [p,q]:blocks){if(!p||!q)continue;int F=0;for(auto [u,v]:blocks)F+=min(q*u,p*v);assert(F>0);int a=(Q*q*wa+F-1)/F,b=(Q*p*wb+F-1)/F;r.push_back({a,b});}return r;}
 }

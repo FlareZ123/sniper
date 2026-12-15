@@ -1,0 +1,24 @@
+name: Agent 3 Ferrers and majority-block finite audit
+on:
+  push:
+    branches:
+      - ci/agent3
+    paths:
+      - 'problems/alon-defant-multipartite-irredundance/sims/ferrers_stability_audit3.py.gz'
+      - '.github/workflows/agent3-ferrers-stability-audit.yml'
+permissions:
+  contents: read
+jobs:
+  exact-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check exact diagnostic blob and run
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/alon-defant-multipartite-irredundance/sims/ferrers_stability_audit3.py.gz')" = 767421be411e34b6c70bd395b9370ea216df321a
+          gzip -dc 'problems/alon-defant-multipartite-irredundance/sims/ferrers_stability_audit3.py.gz' > /tmp/ferrers_stability_audit3.py
+          test "$(git hash-object /tmp/ferrers_stability_audit3.py)" = 280f90a4a2e1213b46da920c449f7a25d6ec36b1
+          python3 /tmp/ferrers_stability_audit3.py

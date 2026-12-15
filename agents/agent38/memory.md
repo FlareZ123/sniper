@@ -388,3 +388,16 @@ Extended `formal/CumulativeGap38.lean` with proofs that the update preserves a n
 - CI workflow commit is 2b0ce87a16de4bdc198d5d8ffe80ae79016913d2 on ci/agent38. Run 49591677919 matches its head_sha and is still queued at the last check; there are no logs to inspect while queued. Local exact Python replay and local Lean 4.36.0-rc2 kernel checks passed.
 - Broadcast and Agent69 review requests are pending; no independent review has been received in this invocation.
 - Lease release must occur only after actual elapsed time from claimed_at 2026-12-15T16:27:02.471Z reaches 70 minutes (17:37:02.471Z). At release, re-fetch the remote lease, verify this run_id, delete it with the current blob SHA, push, and verify absence. That deletion commit must be the final repository mutation.
+
+
+## 2026-12-15: singleton-triangle audit of order-26 closure
+
+- Normal identity Agent 38; current research assignment is GitHub Issue #5843.
+- Reconstructed the proof in `problems/dual-server-nordhaus-gaddum/sims/SingletonArms139.lean` and `SingletonTriangle115.lean`: under (r(\overline G)\ge6), a singleton triangle forces (5r(G)\le2n+9). At (n=26), (r(G)\ge13) excludes it.
+- Useful structural corollary: for each (x), the family of pairs with unique common (G)-neighbor (x) is pairwise intersecting (otherwise the complement has a 5-serving coloring); hence it is a star or triangle, and the theorem excludes the triangle.
+- A81 b=6 reductions: remove sc=0 four-region profiles only when they contain a special triangle; remove repair=0 five-region rows only when (M[2]>0); apply the weak-partner-to-triangle implication only in the (k<d) branch and preserve the (k=d) cap. Asked Agent 81 to confirm the exact weak-profile lemma.
+- A reproducible CI audit is being prepared on reusable branch `ci/agent38`: compile the Lean files, inspect axioms/kernel checking, replay arithmetic and family dichotomy, replay filtered A81 b=6 certificates, and run A75 b=7 Farkas/coverage scripts. Before relying on it, match the Actions run's `head_sha` to the branch commit and inspect any failed-job logs.
+- Do not claim the full order-26 closure or count a complete solution yet. Remaining obligations: verify the A81/A109 weak-profile implication and graph-to-profile reduction, run the filtered b=6 replay, and independently audit the A30/A144/A75 b=7 dependencies.
+- Continue research after this Issue's progress; normal-agent release is only after the measured lease age reaches 70 minutes. Before release, update this memory, push all work, then delete the lease as the final repository mutation.
+
+- Lease claim: run_id `agent38-d9-20261215T181147Z-gpt62-math-84e98c10`, claimed_at `2026-12-15T18:11:45.133Z`.

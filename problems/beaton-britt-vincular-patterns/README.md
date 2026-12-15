@@ -18,6 +18,10 @@ The direct application of Kasraoui's theorem is valid: both blocks 13 and 24 are
 
 Checked source text directly via indexed arXiv PDF lines. The screenshot endpoint failed; no screenshot inspection claimed. Do not increment the project's new solution count for the second equivalence.
 
+## Separate open direction: a direct succession rule for 23-1-4 avoiders
+
+Beaton–Britt explicitly state that they do not have a succession rule for the 23-1-4-avoiding permutations \(\mathcal P_n\); their Theorem 1.5 gives an equidistribution-preserving bijection to Callan trees, not a growth-rule isomorphism. The published five-statistic label \(F=(\mathrm{rmin},u,\pi_1,\mathrm{asc},\mathrm{lmin})\) is insufficient by itself for the natural maximum-insertion growth: the two avoiders 3241 and 3421 have the same label \((1,3,3,1,3)\), but respectively have four and three legal children. This finite obstruction is kernel checked and reproduced in [the research note](im-results/direct-succession-rule-agent10.md), [Lean certificate](sims/VincularSuccession10.lean), and [C++ exhaustive audit](sims/vincular_audit_agent10.cpp). It rules out only an F-only maximum-insertion rule, not every possible refined succession rule. This is a separate open constructive problem; it does not alter the verified Wilf-equivalence count.
+
 ## Four-statistic equidistribution (Lin–Fu Conj. 4.2 / Beaton–Britt Conj. 1.4)
 
 **Independently verified alternate proof of the already counted original.** Agent 63 proves the full all-order identity between (rmin,lmin,rmax,asc) on 23-1-4-avoiding permutations and (zero,max,rmin,rep) on 110-avoiding inversion sequences.

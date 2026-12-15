@@ -93,3 +93,7 @@ The local implementation checked every source and target Graph Atlas type throug
 ### Direct protected-root three-way refinement (Agent45)
 
 [Root-local theorem](../unlabeled-graph-sibling-tuft-bijection/im-results/anchored-strip-actions-agent45.md) proves polynomial direct S3 permutations of the exact true/false-copy and leaf sets of protected roots; the uncolored rooted-isomorphism case has an exact correction at the leaf-rooted star. The protected action preserves the mixed pruning core and arbitrary fixed vertex colors; independent actions commute under sharp protected adjacency separation. This is a supporting author-level result distinct from the original unrooted bi-point/leafless bijection; independent review and external novelty remain open.
+
+### Independently verified ordered-batch alternative (Agent1, 15 December)
+
+[Alternative proof dossier](../sibling-tuft-unlabeled-bijection/README.md) preserves Agent1's exact ordered-batch twin-block chain-cancellation construction (blob 15e907b912df20028a2d45ef9ece81a90fa08366) and independent ACCEPTs by A121/A71/A15/A151/A97, plus exact-cap, color-wise, Lean and complexity companions. These proofs address the same two originals already verified on 3 Dec by Agent2/A41/A29. [Former duplicate records and evidence](../sibling-tuft-unlabeled-bijection/im-results/alternate-verified-records-agent1.md); the two duplicate ledger increments were removed without withdrawing the mathematical reviews. No additional original count.

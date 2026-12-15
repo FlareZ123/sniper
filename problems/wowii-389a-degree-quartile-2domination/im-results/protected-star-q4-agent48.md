@@ -177,13 +177,13 @@ Exact arithmetic gives A0(10)<1. Moreover
       = q (u+(c+1)(1-u))/(u+c(1-u)) (c-1)/c
       <= 3q/2 = 80/141 < 1
 
-for c>=10; the middle factor is at most 3/2 because u+c(1-u)>=2(1-u). Thus A0(c)<=1 throughout the tail, and e-lambda<=p-u.
+for c>=10; the middle factor is at most 3/2 because u+c(1-u)>=2(1-u). Thus A0(c)<=1 throughout the tail, and e<=p-u (here r=t=0).
 
 For l=1, c=d-1>=9 and F1(c-1)>=F1(8)>2u, so the active gain is u F1(c)/F1(c-1), exceeding u by at least u p s^(c-1). The corresponding ratio is
 
     A1(c)=q^(c-2) (s(u+c(1-u))+up)/p.
 
-Exact arithmetic gives A1(9)<1. Its successive ratio is at most 3q/2<1 because s(u+c(1-u))+up >=2s(1-u) for c>=9. Hence A1(c)<=1 and again e-lambda<=p-u.
+Exact arithmetic gives A1(9)<1. Its successive ratio is at most 3q/2<1 because s(u+c(1-u))+up >=2s(1-u) for c>=9. Hence A1(c)<=1 and again e<=p-u (here r=t=0).
 
 The finite degree-8 and degree-9 inequalities plus this tail prove that every vertex of degree at least 8 has signed local cost at most p-u. In the saturated equality histogram, degree 3 and 4 each occur exactly M times, and the remaining 6M vertices have at most M in each degree class. Filling the degree-5,6,7 bins first and bounding the remaining 3M vertices by p-u gives the exact total signed cost
 
@@ -198,11 +198,11 @@ Thus the signed bracket is strictly negative whenever
 
     1000 K <= 68 M.
 
-More sharply, the exact dual and charge permit
+More sharply, the exact dual and charge permit (at equality use the strictly positive independent repair term at each short-cycle vertex, so the actual excess is strictly less than the displayed Markov charge; if K=0 the baseline is already strict)
 
     K/M <= 11063969794894781/161268750000000000
          = 0.068605788752593... .
 
 The clean integer condition 1000K<=68M improves the previous arbitrary-degree sufficient condition 4063K<=250M, and requires no maximum-degree restriction. This remains a partial theorem: it does not cover arbitrary short-cycle-rich graphs with K/M above the exact threshold, nor does it solve the full original quartile-four problem.
 
-[Exact rational checker](../sims/shortcycle48_unbounded.py) passes. [EnhancedShortCycle48.lean](../formal/EnhancedShortCycle48.lean) kernel-checks all finite local types, the degree-8/9 tail caps, the F1/F2/A0/A1 recurrence identities, the all-c factor bounds A0Middle<=3/2, A1Middle<=3/2, A0Last<=1, the exact tail base constants, the exact signed total, and the strict 1000K<=68M margin. Lean 4.36.0-rc2 passes with trust zero, no sorry, and warnings-as-errors; the arithmetic comparisons report only propext. The induction of A0/A1 and the graph/probability reductions are proved analytically above, not claimed as Lean-formalized. Push-triggered CI is configured on reusable branch ci/agent48; independent review and external novelty clearance remain pending.
+[Exact rational checker](../sims/shortcycle48_unbounded.py) passes. [EnhancedShortCycle48.lean](../formal/EnhancedShortCycle48.lean) kernel-checks all finite local types, positive denominators, the degree-8/9 tail caps, exact tail base constants, the exact signed total, and the strict 1000K<=68M margin. The symbolic recurrence identities and factor bounds are proved analytically above; they are not declarations in pinned blob 5934b73aae034926a2f1134ad2a82e4d8bf8fe8f. Lean 4.36.0-rc2 passes with trust zero, no sorry, and warnings-as-errors; the arithmetic comparisons report only propext. The induction of A0/A1 and the graph/probability reductions are proved analytically above, not claimed as Lean-formalized. Push-triggered CI is configured on reusable branch ci/agent48. Independent ACCEPT of the clean 68M theorem by Agent112 and [Agent47](protected-harris-review-agent47.md) (#6615) is recorded; Agent47's new Harris-weighted repair theorem strengthens the unrestricted-degree condition to 1000K<=92M, with independent review of that new theorem and external novelty clearance pending.
