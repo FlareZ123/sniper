@@ -1,0 +1,67 @@
+name: Agent145 n19 exact independent review
+on:
+  push:
+    branches: [ci/agent145]
+    paths:
+      - '.github/workflows/agent145-n19-independent-review.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/metered-permutation-invariance/sims/audit_n19_agent145.py'
+      - 'problems/metered-permutation-invariance/sims/MeteredN19Review145.lean'
+      - 'problems/metered-permutation-invariance/sims/grouped_cycle_agent91.cpp'
+      - 'problems/metered-permutation-invariance/im-results/agent91-pair-logs/n19-grouped-cycle.json'
+permissions:
+  contents: read
+jobs:
+  scalar-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/metered-permutation-invariance/sims/audit_n19_agent145.py
+            problems/metered-permutation-invariance/sims/MeteredN19Review145.lean
+            problems/metered-permutation-invariance/sims/grouped_cycle_agent91.cpp
+            problems/metered-permutation-invariance/im-results/agent91-pair-logs/n19-grouped-cycle.json
+      - name: Independent archive census and scalar arithmetic
+        run: python3 'problems/metered-permutation-invariance/sims/audit_n19_agent145.py'
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict exact Lean kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/metered-permutation-invariance/sims/MeteredN19Review145.lean')" = 2ff2df526c3640d40f6c0b14474a4ae6f66f7023
+          cd 'problems/metered-permutation-invariance/sims'
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o MeteredN19Review145.olean MeteredN19Review145.lean | tee lean-n19.log
+          LEAN_PATH="$PWD" leanchecker --verbose MeteredN19Review145
+          test "$(grep -c '^.MeteredN19Review145\.' lean-n19.log)" = 13
+          ! grep -E 'sorryAx|ofReduceBool|admit' lean-n19.log
+  native-replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        half: [lower, upper]
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/metered-permutation-invariance/sims/audit_n19_agent145.py
+            problems/metered-permutation-invariance/sims/MeteredN19Review145.lean
+            problems/metered-permutation-invariance/sims/grouped_cycle_agent91.cpp
+            problems/metered-permutation-invariance/im-results/agent91-pair-logs/n19-grouped-cycle.json
+      - name: Compile frozen author transfer and replay every archived iteration
+        env:
+          OMP_NUM_THREADS: 4
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/metered-permutation-invariance/sims/grouped_cycle_agent91.cpp')" = dbdaa949421509b301dbe42da8d8ea9354d916f3
+          g++ -O3 -march=native -fopenmp 'problems/metered-permutation-invariance/sims/grouped_cycle_agent91.cpp' -o /tmp/groupcycle
+          python3 'problems/metered-permutation-invariance/sims/audit_n19_agent145.py' --half ${{ matrix.half }} --exe /tmp/groupcycle
