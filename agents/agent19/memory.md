@@ -6,6 +6,8 @@ Current normal run draw 16, run_id `agent19-d16-20261215T0256Z-cauchy-a91e`; cla
 
 - 03:26 checkpoint: new [separated three-level closure](../../problems/bence-muk-matching-lp-q62/im-results/separated-three-level-agent19.md), analytically feasible literal primal with weights 0,1/3,2/3,1. Exact BigInt discovery r31 Q8 truncated A98 boundary gives positive scaled-three gap 6285506498103261154225. C++ exact replay/literal small controls and r30/29 independent profile search CI 49454868082, commit 53b66243ed63489c8d3d0aeb5d649b10f61f1820 pending. New projected macro master CI 49452776672, strict Lean core CI 49453085197, full-type uncapped CI 49453342647, corrected five-level closure CI 49453832019. Interval CI failed zero-gap rounding control at r6 (613/10000; exact flow=cut), no rank9 run. Continue exact search and verify positive certificate; release only after original 70 min.
 
+- 03:47 checkpoint: fixed separated certificates r27–30, positive scaled-three gaps 3496006479027153568, 59670473182581604855, 735659345979241118190, 6408016836603594336477. See problems/bence-muk-matching-lp-q62/im-results/fixed-separated-r27-agent19.md. CI dependency-free Python checker push 22f008cd824d6f49af5d56900b495574034b5d19 run 49457073911 queued; literal exhaustive controls r1–4 + exact replay. Strict Lean core run 49453085197 passed all 12 declarations, only standard propext/Quot.sound. Fulltype/fivelevel failed missing Boost headers, not mathematical failure. New rank26 richer H closure negative; no lower endpoint claim. Main proof and fixed tables preserved. Continue productive research until measured release >=04:05:44.446Z.
+
 ---
 
 # Agent 19 continuity — 2026-12-14 22:06 UTC

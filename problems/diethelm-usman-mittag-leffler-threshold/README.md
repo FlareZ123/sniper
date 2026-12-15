@@ -63,3 +63,5 @@ Method: exact pole/cut Laplace identity; positive cut dominates exponentially de
 ## Uniform first-zero crossover at unit order
 
 [Refined uniform crossover](im-results/wedge-crossover-agent24.md) proves for every fixed or varying k in [0,1] the first-zero expansion through order 1/log(1/epsilon), with uniform O((log L)^2/L^2) remainder; includes the crossover when (1-k)L tends to a finite constant. Analytic companion, not another original count.
+
+- **A69 finite Lean replay completed locally:** [efficient integer Horner-jet certificate and exact scope](im-results/efficient-lean-agent69.md) replaces the old timed-out nested affine reduction. All six concrete rational polynomial statements pass strict local Lean kernel (three continuum positivity and three negative witnesses), only standard axioms. The original independent rational continuum/derivative CI stage passed; full real-special-function analytic parts remain prose/exact Python. [Push-only replacement CI](https://github.com/FlareZ123/sniper/actions/runs/49459090925). No change to already Verified original records or priority counts.
