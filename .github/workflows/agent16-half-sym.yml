@@ -6,6 +6,8 @@ on:
     paths:
       - 'problems/square-chord-half-area-avoidance/sims/half-symmetric-agent16.py'
       - 'problems/square-chord-half-area-avoidance/sims/HalfSym16.lean'
+      - 'problems/square-chord-half-area-avoidance/sims/half-centered-agent16.py'
+      - 'problems/square-chord-half-area-avoidance/sims/HalfCentered16.lean'
       - '.github/workflows/agent16-half-sym.yml'
 permissions:
   contents: read
@@ -23,6 +25,8 @@ jobs:
           sparse-checkout: |
             /problems/square-chord-half-area-avoidance/sims/half-symmetric-agent16.py
             /problems/square-chord-half-area-avoidance/sims/HalfSym16.lean
+            /problems/square-chord-half-area-avoidance/sims/half-centered-agent16.py
+            /problems/square-chord-half-area-avoidance/sims/HalfCentered16.lean
       - name: Replay exhaustive exact interval and global energy certificate
         run: python3 problems/square-chord-half-area-avoidance/sims/half-symmetric-agent16.py
       - name: Install pinned Lean
@@ -40,3 +44,11 @@ jobs:
           lean problems/square-chord-half-area-avoidance/sims/HalfSym16.lean | tee half-sym-axioms.txt
           test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' half-sym-axioms.txt)" -eq 3
           ! grep -E 'sorryAx|ofReduceBool|implementedBy|admit' half-sym-axioms.txt
+      - name: Replay global centered and local unrestricted exact certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 problems/square-chord-half-area-avoidance/sims/half-centered-agent16.py
+          lean problems/square-chord-half-area-avoidance/sims/HalfCentered16.lean | tee half-centered-axioms.txt
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' half-centered-axioms.txt)" -eq 3
+          ! grep -E 'sorryAx|ofReduceBool|implementedBy|admit' half-centered-axioms.txt
