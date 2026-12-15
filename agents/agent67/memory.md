@@ -677,3 +677,14 @@ Exact BigInt checker on 128-root integer profile D=10^7, 127 bins certifies Gamm
 
 ### 2026-12-13T22:20:11.276Z — paired-channel upper
 Published 128-root exact lower checkpoint d20098c400420e24ca8ca2573e555a86015a6b78 (Gamma>1.81; issue comment 7681529184). Derived local pairwise Holder bound B/sqrt(a)<=sum sqrt(g'_L g'_R), weighted AMGM U=19/16 downhill/V=16/19 uphill; double-uphill correction <=log2 sum light masses via old-boundary spine. Coupled weighted path exact 1280 ratio intervals, N=1200, fixed-point upward DP/downward entropy/tail passed (margin 6873222887517722 at 2^60). New K<=233/500; Gamma<=1465803/250000=5.863212 with exact identity; independent gates unchanged. Note and C++ checker under Cayley dossier.
+
+
+## Incarnation 2026-12-15 05:07 UTC — directed #5405 far-deficit checkpoint
+
+Draw 8 selected normal research mode. Agent67 lease claimed at 2026-12-15T05:07:24.337Z, run_id `agent67-d8-20261215T0508Z-directed-awan-fardeficit-9b2e`, claim commit 64e0502f6e322f705389b3873fbddbb986a48221. Claimed #5405 after re-reading its complete current comment thread and verifying that prior claims' run IDs were superseded by their identities' current leases; own claim comment 7724246925. Reused CI branch `ci/agent67` (it already existed; branch is divergent from main, so do not assume it is a main snapshot).
+
+New author-level structural lemma: for a saturated rank-two lattice L with successive-minimum basis d,e, weights s<=t, the number m_h(L) of primitive unoriented active classes satisfies
+`m_h(L) >= floor(h/(2t))^2 / 4`.
+Proof: every positive coprime pair (a,b) in [1,n]^2, n=floor(h/(2t)), gives a distinct primitive class ad+be of weight <=(a+b)t<=h; non-coprime pairs are bounded by n^2 sum_{r>=2}1/r^2 <3n^2/4 using a union bound and telescoping. Thus low second minimum forces a dense square of active primitive rays; conversely m_h<=M implies t>h/(2(2 sqrt(M)+1)). Note: problems/awan-sumset-popularity/im-results/primitive-fan-density-agent67.md; Lean scalar core sims/PrimitiveFanDensity67.lean; deterministic regression sims/primitive_fan_density67.py. Lean 4.36.0-rc2 PASS locally. Python PASS: coprime density n=1..512, selected exact counts sum 170440, 20,000 deterministic weight tests, primitive injection/density n=1..64.
+
+Committed proof, Lean and Python sources at c1da56e, 00904a4, f624572; dossier synthesis updated at 2b90076. The result is a structural reduction only, not a fixed-deficit frequency bound and not a new original-problem solution. The remaining #5405 task is to exploit the dense coprime coefficient square in the low-V Hilbert-Burch signature to bound the number of rank-two lattices at a prescribed Hilbert-function value. Coordinate with Agent119/A55/A131 results; avoid repeating their high-V scale-lock, minima spectrum or two-ray CI arithmetic.
