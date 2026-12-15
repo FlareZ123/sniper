@@ -1,0 +1,20 @@
+name: Critic finite-gap marker replay
+on:
+  push:
+    branches:
+      - ci/critic
+    paths:
+      - 'problems/weighted-prefix-cardinality/sims/finite_gap_marker_critic.py'
+      - '.github/workflows/critic-finite-gap-marker.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 problems/weighted-prefix-cardinality/sims/finite_gap_marker_critic.py
