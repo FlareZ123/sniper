@@ -1,0 +1,41 @@
+name: Agent 92 separated bands and path
+on:
+  push:
+    branches: [ci/agent92]
+    paths:
+      - '.github/workflows/agent92-prime-band-path.yml'
+      - '.github/actions/setup-pinned-lean/**'
+      - 'problems/consecutive-prime-block-determinants/sims/PrimeFourCycle144.lean'
+      - 'problems/consecutive-prime-block-determinants/sims/PrimeCubicClusters144.lean'
+      - 'problems/consecutive-prime-block-determinants/sims/PrimeSeparatedClusters92.lean'
+      - 'problems/consecutive-prime-block-determinants/sims/PrimeBandPath92.lean'
+      - 'problems/consecutive-prime-block-determinants/sims/check_prime_band_path92.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/consecutive-prime-block-determinants/sims/
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Pinned replay and exact regression
+        working-directory: problems/consecutive-prime-block-determinants/sims/
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object PrimeFourCycle144.lean)" = 57f01af1900f5627d7505fe3565d9fdc80b6c580
+          test "$(git hash-object PrimeCubicClusters144.lean)" = 9d658bc3869a264fb7d054c9c299f4bbfa9cc751
+          test "$(git hash-object PrimeSeparatedClusters92.lean)" = af2d6dd5ecbe53b5d6d447651ee8996fe37e583c
+          test "$(git hash-object PrimeBandPath92.lean)" = c356da3c4d510bed302a4b5988d68e5acfb9db04
+          test "$(git hash-object check_prime_band_path92.py)" = a30eeeaef6234187de130f96275e3a93adf98d00
+          python3 check_prime_band_path92.py
+          for m in PrimeFourCycle144 PrimeCubicClusters144 PrimeSeparatedClusters92 PrimeBandPath92; do
+            lean --trust=0 -DwarningAsError=true -o "$m.olean" "$m.lean"
+            LEAN_PATH="$PWD" leanchecker --verbose "$m"
+          done
