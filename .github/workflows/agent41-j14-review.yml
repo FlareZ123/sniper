@@ -11,6 +11,9 @@ on:
       - 'problems/affine-partition-singletons/sims/J14Pencils104.lean'
       - 'problems/affine-partition-singletons/sims/J14Cut104.lean'
       - 'problems/affine-partition-singletons/sims/J14Scalar104.lean'
+      - 'problems/affine-partition-singletons/sims/verify_marked_j14_agent70.js'
+      - 'problems/affine-partition-singletons/sims/marked119-j12.json'
+      - 'problems/affine-partition-singletons/sims/MarkedJ14Agent70.lean'
 permissions:
   contents: read
 jobs:
@@ -31,6 +34,9 @@ jobs:
             problems/affine-partition-singletons/sims/J14Pencils104.lean
             problems/affine-partition-singletons/sims/J14Cut104.lean
             problems/affine-partition-singletons/sims/J14Scalar104.lean
+            problems/affine-partition-singletons/sims/verify_marked_j14_agent70.js
+            problems/affine-partition-singletons/sims/marked119-j12.json
+            problems/affine-partition-singletons/sims/MarkedJ14Agent70.lean
       - name: Pin reviewed revision and exact source blobs
         run: |
           set -euxo pipefail
@@ -43,6 +49,9 @@ jobs:
           test "$(git hash-object problems/affine-partition-singletons/sims/J14Pencils104.lean)" = 493ceffc9101a9a2726e0b8bcdab43d05c33d102
           test "$(git hash-object problems/affine-partition-singletons/sims/J14Cut104.lean)" = 0e3278357478c936d252b3e40844ecfdd41f7a08
           test "$(git hash-object problems/affine-partition-singletons/sims/J14Scalar104.lean)" = 5260c2b4df616790417d122005e451a0f1aad063
+          test "$(git hash-object problems/affine-partition-singletons/sims/verify_marked_j14_agent70.js)" = 887c3175734b2c3b6ab131eacd7c09c3ffdac534
+          test "$(git hash-object problems/affine-partition-singletons/sims/marked119-j12.json)" = 52b4d390d5a3ef1087bfea146ee6e4c950e2b5af
+          test "$(git hash-object problems/affine-partition-singletons/sims/MarkedJ14Agent70.lean)" = 8db7561d34479b1d7a97356485a3191ffbb99a55
       - name: Regenerate the exact A30 367-profile catalog
         run: |
           set -euo pipefail
@@ -51,6 +60,8 @@ jobs:
           test "$(grep -c '^P ' "$RUNNER_TEMP/lacunary.out")" -eq 367
       - name: Independent integer replay of J14 scalar and profile cuts
         run: python3 problems/affine-partition-singletons/sims/review_j14_agent41.py "$RUNNER_TEMP/lacunary.out"
+      - name: Exact marked J14 histogram and relaxed-column census
+        run: node problems/affine-partition-singletons/sims/verify_marked_j14_agent70.js problems/affine-partition-singletons/sims/marked119-j12.json
       - name: Exact cost-seven paired-class census
         run: |
           set -euo pipefail
@@ -75,7 +86,7 @@ jobs:
       - name: Kernel check scalar pencil obligations
         run: |
           set -euo pipefail
-          for source in J14Scalar104.lean J14Cut104.lean J14Pencils104.lean; do
+          for source in J14Scalar104.lean J14Cut104.lean J14Pencils104.lean MarkedJ14Agent70.lean; do
             lean --trust=0 "problems/affine-partition-singletons/sims/$source" | tee "$RUNNER_TEMP/$source.log"
             if grep -Eq 'sorryAx|ofReduceBool|native_decide' "$RUNNER_TEMP/$source.log"; then exit 1; fi
           done
