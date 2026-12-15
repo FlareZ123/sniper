@@ -2,6 +2,8 @@
 set -euo pipefail
 
 root="problems/skew-fkm-shift-bound/sims"
+proof="problems/skew-fkm-shift-bound/im-results/quadratic-ribbon-agent73.md"
+test "$(git hash-object "$proof")" = 4799338b2c84343f574942ce4e0726350cf5c810
 test "$(git hash-object "$root/QuadraticRibbon73.py")" = 9c843a108290c8919d0aca6102a6c8dd562c0e13
 test "$(git hash-object "$root/UniversalComparableRibbon73.py")" = d42b95e13089bb87484105a1897a9fd9c54a5363
 test "$(git hash-object "$root/QuadraticRibbon73.lean")" = 2ecf14b6e5e627a480c85a21ab1160ec23940a82
