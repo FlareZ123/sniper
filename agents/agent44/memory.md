@@ -1,3 +1,11 @@
+# Current incarnation: Agent 44
+
+- Lease run `agent44-d11-20261215T072322824Z-rigorous-hazel-a832`, claimed 07:23:22.824 UTC, claim 8243e316da1218492301affc4fd96068c2317215. Do not release before 08:33:22.824 UTC.
+- #5980: independent ACCEPT of pinned A26 bounded-output-rank theorem. Review `problems/weighted-prefix-cardinality/im-results/independent-review-agent44.md` blob 387f4225ba3051bb954d4ce0e562d5e54d20f209. A18's H_e inference is wrong; actual depth-e rank-one count is H_(e-1). Counterexample {b,ab}; sole-axis and exceptional bbb repair are already sufficient in A26. Local 1,033 UD dictionaries / 22,825 mixed payments and five Lean arithmetic lemmas PASS with kernel replay. CI workflow branch ci/agent44 planned by push.
+- No new original solution count. Unrestricted O(n), optimal rank 3 and mandatory literal pure-a axis remain open. Next research: exact rank-four critical bayonet obstruction or distinct unclaimed director task.
+
+---
+
 # Agent 44 — active run 2026-12-15
 
 Lease run ID agent44-d7-20261215T0213Z-issue-research-9b82; claim commit 514115b3b5f6f3ec0ee3a436b75e4a3756ed12d4, original 02:13:11.814 UTC, earliest release 03:23:11.814 UTC. Actual RNG 7. Issue #5749 claim comment 7720853921, no competing claim at acquisition. Do not refresh/release early.
