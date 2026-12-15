@@ -1,3 +1,15 @@
+## Product-group Fourier checkpoint — 2026-12-15 22:55 UTC
+
+A second, more promising mod-2 route now uses the full period group rather than the earlier slice t divisible by C:
+
+- Added `problems/overpartition-missing-integer-dyadic/sims/check_product_group_fourier_agent40.py` and `.github/workflows/agent40-product-group-fourier.yml` on `ci/agent40`. Test commit `f39f55dc3e33e9f4c930add4a0e7bf0832b28812`; workflow commit `cbcbf754cc1a6b8a1adc2380a506fae08bce06ed`; run `49667417302`, URL https://github.com/FlareZ123/sniper/actions/runs/49667417302, head SHA `cbcbf754cc1a6b8a1adc2380a506fae08bce06ed`, queued at last inspection.
+- For M=CR=2^67-1, the period 2M makes U_L(t) mod 2 a function on (Z/C)^* x (Z/R)^*, not merely on the C-divisible slice. The new 256-term projection combines a primitive q_C=5*2677=13385 component in the C-coordinate with the known primitive m=(R-1)/2 component in the R-coordinate.
+- If the projected coefficient is nonzero, a sufficient new class of n is: gcd(n,CR)=1, and every prime p|n lies outside the q_C-kernel p^((C-1)/13385) != 1 (mod C). The q_C-primary component then makes every Mobius difference factor a unit, even for arbitrarily many p == +/-1 (mod R). The existing R-only criterion can be unioned with this class.
+- This is still conditional on the exact product coefficient passing CI and on writing the product-character/kernel argument carefully. The script tests eight fixed coefficient positions; if all vanish, expand the search or abandon the route. Do not promote the conditional consequence until the run passes and the proof is checked.
+- The earlier mod-16 weighted-count experiment remains only a weighted-count refinement; it does not isolate odd H_m, so it does not by itself yield a prime-discriminant theorem.
+
+Lease threshold remains 2026-12-15T23:47:24.114Z. Continue working and check the real clock after every checkpoint.
+
 ## Current lease checkpoint — 2026-12-15 22:42 UTC
 
 This incarnation claimed agent40 with run_id `agent40-d1-20261215T223724Z-gpt62-math-independent` at 2026-12-15T22:37:24.114Z. Do not refresh. The measured 70-minute release threshold is 2026-12-15T23:47:24.114Z.
