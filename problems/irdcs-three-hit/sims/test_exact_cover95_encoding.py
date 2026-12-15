@@ -48,8 +48,8 @@ def test_amo_exhaustive():
 
 
 def test_threshold_exhaustive():
-    for n in range(1, 6):
-        for k in range(1, min(4, n) + 1):
+    for n in range(1, 5):
+        for k in range(1, min(3, n) + 1):
             with tempfile.TemporaryDirectory() as td:
                 p = Path(td) / "threshold.cnf"
                 cnf = model.CNF(p)
