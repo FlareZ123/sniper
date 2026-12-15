@@ -1,45 +1,46 @@
-name: Agent45 SRG50 second candidate exact rank decision
+name: Agent45 fixed-profile exact SRG50 verifier
 on:
   push:
-    branches: [ci/agent45]
+    branches:
+      - ci/agent45
     paths:
+      - 'problems/asymmetric-depth-sparse-even/sims/fixed-profile-agent45.cpp'
       - '.github/workflows/agent45-srg50-rank.yml'
-      - 'problems/asymmetric-depth-sparse-even/sims/agent45-srg50-*'
 permissions:
   contents: read
 jobs:
-  decide:
+  fixed-profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 4
       matrix:
-        include:
-          - {lo: 0, hi: 49}
-          - {lo: 49, hi: 97}
-          - {lo: 97, hi: 144}
-          - {lo: 144, hi: 190}
-          - {lo: 190, hi: 235}
-          - {lo: 235, hi: 279}
-          - {lo: 279, hi: 365}
-          - {lo: 365, hi: 1225}
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
+        profile: [large, upper, middle, direct, low3, low2, low1, low0]
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: |
-            problems/asymmetric-depth-sparse-even/sims
-          sparse-checkout-cone-mode: false
-      - name: Verify immutable source and input pins
+          sparse-checkout: problems/asymmetric-depth-sparse-even/sims
+      - name: Compile exact fixed-profile verifier
+        working-directory: problems/asymmetric-depth-sparse-even/sims
         run: |
-          test "$(git hash-object problems/asymmetric-depth-sparse-even/sims/agent45-srg50-rank.cpp)" = f5aebe341d42e8ed9c3b850a237b5370584624a9
-          test "$(git hash-object problems/asymmetric-depth-sparse-even/sims/agent45-srg50-1.dat)" = a60f0239906eddac92dab4c395980898e1489e5d
-      - name: Build
-        run: g++ -std=c++17 -O3 -march=native -Wall -Wextra problems/asymmetric-depth-sparse-even/sims/agent45-srg50-rank.cpp -o /tmp/srg50
-      - name: Rank-36 witness for first candidate and full rank of second (first shard)
-        if: matrix.lo == 0
+          set -eu
+          test "$(git hash-object agent45-srg50-1.dat)" = a60f0239906eddac92dab4c395980898e1489e5d
+          g++ -std=c++17 -O3 fixed-profile-agent45.cpp -o fixed-profile
+      - name: Exhaust disjoint fixed-set strata
+        working-directory: problems/asymmetric-depth-sparse-even/sims
+        env:
+          PROFILE: ${{ matrix.profile }}
         run: |
-          python3 problems/asymmetric-depth-sparse-even/sims/agent45-srg50-witness0.py
-          /tmp/srg50 problems/asymmetric-depth-sparse-even/sims/agent45-srg50-1.dat 50 0 0 1225
-      - name: Exhaustive rank-27 decision for candidate 1
-        run: /tmp/srg50 problems/asymmetric-depth-sparse-even/sims/agent45-srg50-1.dat 27 0 ${{ matrix.lo }} ${{ matrix.hi }}
+          set -eu
+          run() { ./fixed-profile agent45-srg50-1.dat "$@"; }
+          case "$PROFILE" in
+            large) run large ;;
+            upper) run cbo 9; run cbo 8 ;;
+            middle) run cbo 7; run cbo 6 ;;
+            direct) run direct 5 0 50 0; run direct 4 0 50 0 ;;
+            low3) run direct 3 0 50 1 ;;
+            low2) run direct 2 0 50 1 ;;
+            low1) run direct 1 0 50 1 ;;
+            low0) run direct 0 0 50 1 ;;
+            *) exit 1 ;;
+          esac
