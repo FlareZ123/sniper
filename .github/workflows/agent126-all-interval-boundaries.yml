@@ -1,0 +1,21 @@
+name: Agent126 all interval boundary long-core witness
+on:
+  push:
+    branches: [ci/agent126]
+    paths:
+      - '.github/workflows/agent126-all-interval-boundaries.yml'
+      - 'problems/prime-cyclic-unfair-inequality/sims/ordinary_interval_all_blocks_agent126.py'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/prime-cyclic-unfair-inequality/sims/ordinary_interval_all_blocks_agent126.py
+          sparse-checkout-cone-mode: false
+      - name: Check literal exact witness
+        run: |
+          test "$(git hash-object 'problems/prime-cyclic-unfair-inequality/sims/ordinary_interval_all_blocks_agent126.py')" = '7c656edc45d355084d4e0d1585c7ea873a737d63'
+          python3 'problems/prime-cyclic-unfair-inequality/sims/ordinary_interval_all_blocks_agent126.py' --radix-max 4 --long-binary 12
