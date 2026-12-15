@@ -1,0 +1,48 @@
+name: Agent32 joint parity exact certificates
+on:
+  push:
+    branches: [ci/agent32]
+    paths:
+      - '.github/workflows/agent32-joint-parity.yml'
+      - 'problems/bence-muk-matching-lp-q62/sims/parity/parity_joint32.cpp'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        rank: [7, 9]
+    defaults:
+      run:
+        working-directory: problems/bence-muk-matching-lp-q62/sims/parity
+    env:
+      OMP_NUM_THREADS: '3'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencies
+        run: python -m pip install numpy scipy
+      - name: Compile and exhaustive small-rank control
+        run: |
+          g++ -O3 -std=c++17 -fopenmp -mbmi2 parity_joint32.cpp -o parity_joint32
+          ./parity_joint32 3 test
+          ./parity_joint32 4 test
+      - name: Search and exact replay
+        run: |
+          python -u parity_lp36.py ${{ matrix.rank }} --gen ./parity_joint32 --dir joint --rounds 7 --tries 48 --limit 240
+          python -u parity_lp36.py ${{ matrix.rank }} --gen ./parity_joint32 --dir joint --verify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent32-joint-rank-${{ matrix.rank }}
+          path: |
+            problems/bence-muk-matching-lp-q62/sims/parity/joint/best.json
+            problems/bence-muk-matching-lp-q62/sims/parity/joint/best-lam.npy
+            problems/bence-muk-matching-lp-q62/sims/parity/joint/seed*.bin
+          if-no-files-found: warn

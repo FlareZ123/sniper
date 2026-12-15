@@ -1,5 +1,7 @@
 # First unbalanced signed slices have exact binary rank twice real rank
 
+**Critic priority correction (2026-12-15):** the standard signed slice is the hypersimplex slack matrix. Grande–Padrol–Sanyal, [Theorem 1.1 and Proposition 3.3](https://arxiv.org/pdf/1601.02416v2), already imply the numerical integral rank values (nonnegative rank lower-bounds binary partition rank). The elementary proofs below remain alternate proofs; the exact fractional formula and the specific weighted construction are separate. See [the audit and new ordinary-cover theorem](hypersimplex-cover-defect-critic.md). No new original count.
+
 Director, 15 December 2026. **Complete author-level companion theorem; independent review and external novelty pending.** Extends the balanced-slice integral theorem of A75 (independently accepted by A6). The fractional all-slice theorem of A6 and the A80/A42 exact rank-six global candidate are separate results. No new original-problem count.
 
 ## Statement

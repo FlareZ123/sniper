@@ -53,6 +53,16 @@ Cg=J*ellBig
 Cbig=Cg+2*(3*J+Cg)*R
 thresholds=[100000,betaInv,Q,80*J,8*Q**3,8*(E+5)*D0,2*M,M*Dsmall*(Csmall+2)+1,64*M*(Cbig+J+2),128*betaInv*(Cbig+J+2),64*(Cbig+J+2),Imax*R+1]
 assert max(thresholds)<10**158
+# Independent exact check of the rich-line pool arithmetic.
+L=10000
+for p in (16*L*L, 16*L*L+1, 10**12, 10**30, 10**158):
+    H=p//(8*L*L)
+    m=p//L-2
+    assert 3*p//(4*L) <= m
+    assert p//(16*L*L) <= H
+    assert m//2+1 <= p//10
+    assert H <= m
+    assert 9*p//8-p//(32*L*L) > p-1
 print("closed polar forms:",counts)
 print("max primitive facet RHS on grid: 6")
 print("threshold:",max(thresholds))

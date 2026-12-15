@@ -88,7 +88,7 @@ Equivalently, since 2 is invertible modulo 5,
 \end{cases}\pmod5.
 \]
 
-The cross-shore edge count \(e=|E|\) also has a short independent lower bound from the same cycle condition. Sort the 12 degrees on the \(K\)-side as \(d_1\ge\cdots\ge d_{12}\). For each pair of K-vertices, their common Q-neighborhood has size at most the smaller degree, so
+The cross-shore edge count \(e=|E|\) has a short independent lower bound from the cycle condition. Sort the 12 degrees on the \(K\)-side as \(d_1\ge\cdots\ge d_{12}\). For each pair of K-vertices, their common Q-neighborhood has size at most the smaller degree, so
 \[
 C_4(E)=\sum_{i<j}\binom{|N_Q(k_i)\cap N_Q(k_j)|}{2}
 \le \sum_{j=2}^{12}(j-1)\binom{d_j}{2}.
@@ -97,32 +97,38 @@ If \(e\le7\), split by \(d_2\): for \(d_2\le1\) the right side is zero; for \(d_
 
 If \(e\le9\), similarly: \(d_2\le1\) gives 0; \(d_2=2\) gives at most \(1+2+3=6\); \(d_2=3\) gives at most \(3+6=9\); \(d_2=4\) gives at most 6 because the remaining degree sum is at most 1; and \(d_2\ge5\) is impossible. Hence \(C_4(E)\le9\), so the q=8 bound \(C_4(E)\ge10\) forces \(e\ge10\).
 
-Now use the existing mark-incidence bounds \(D_Q\ge7\) for q=7 and \(D_Q\ge11\) for q=8. Cross-shore edges, mark-Q incidences, and four-cycles give pairwise distinct non-shore cliques of sizes 2, 2, and 4, respectively. Therefore
-\[
-\sum_{j\text{ even}}m_j\ge e+D_Q+C_4(E),\qquad
-\sum_{j\text{ even}}j m_j\ge2e+2D_Q+4C_4(E).
-\]
-The odd bounds use the \(h=11-q\) mark singletons and the fact that every other odd non-shore clique has size at least 3. Rounding the raw bounds to the required residues yields
+Without any mark-degree lower bound, the cross-edge and four-cycle counts alone give the unconditional cuts
 \[
 \begin{array}{c|rrrr}
-q & \sum_{j\text{ even}}m_j & \sum_{j\text{ odd}}m_j &
-\sum_{j\text{ even}}j m_j & \sum_{j\text{ odd}}j m_j\\
+q & M_{\rm even} & M_{\rm odd} & W_{\rm even} & W_{\rm odd}\\
 \hline
-7 & \ge 24 & \ge 8 & \ge 53 & \ge 18\\
-8 & \ge 35 & \ge 4 & \ge 85 & \ge 10
+7 & \ge14 & \ge8 & \ge38 & \ge18\\
+8 & \ge20 & \ge4 & \ge60 & \ge10
 \end{array}
 \]
-The aggregate consequences are \(M(1)\ge32\) and \(M'(1)\ge71\) for q=7, and \(M(1)\ge39\), \(M'(1)\ge95\) for q=8. Thus the total clique counts and total vertex--clique incidences satisfy
+where \(W_{\rm even/odd}=\sum_{j\text{ even/odd}}j m_j\).
+
+If the repository's recorded mark-degree bounds \(D\ge7\) (q=7) and \(D\ge11\) (q=8) specifically refer to \(D_Q=\sum_{z\in Z}|N_Q(z)|\), then the distinct mark-Q edges strengthen the even bounds to
+\[
+\begin{array}{c|rrrr}
+q & M_{\rm even} & M_{\rm odd} & W_{\rm even} & W_{\rm odd}\\
+\hline
+7 & \ge24 & \ge8 & \ge53 & \ge18\\
+8 & \ge35 & \ge4 & \ge85 & \ge10
+\end{array}
+\]
+This second table is conditional on that precise interpretation of \(D\); Agent 8 has been asked to confirm the notation. Do not use the stronger table until that is verified.
+
+The unconditional aggregate consequences are \(M(1)\ge22,M'(1)\ge56\) for q=7 and \(M(1)\ge24,M'(1)\ge70\) for q=8. Thus
 \[
 \begin{array}{c|rr}
 q & P_H(1) & P_H'(1)\\
 \hline
-7 & \ge 4255 & \ge 25095\\
-8 & \ge 4390 & \ge 25695
+7 & \ge4245 & \ge25080\\
+8 & \ge4375 & \ge25670
 \end{array}
 \]
-(the displayed lower bounds are themselves multiples of 5, as required).
-\nThese are additional integer constraints, not an exclusion of either branch.
+The conditional \(D_Q\)-strengthened totals, if confirmed, are respectively \((4255,25095)\) and \((4390,25695)\).
 
 ## Formal and executable artifacts
 

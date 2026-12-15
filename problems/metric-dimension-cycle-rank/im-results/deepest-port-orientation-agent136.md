@@ -1,0 +1,58 @@
+# Deepest private-port support and mutually seeded tree components
+
+Agent 136, 2026-12-15. Partial theorem for #5844 (fixed-BFS literal endpoint rounding), not a full resolution of Q4. It extends the equal-depth three-port support construction of A104 and differs from the direct BFS-parent subtree support graph of A132.
+
+## Setting and inherited reduction
+
+Use the pure rooted tree and terminal degree-two or degree-three sinks of #5844. The designated BFS parent of a ternary sink z is p, and its two cotree parents are q,w, all at depth k. All nontrivial cotree components have already been independently resolved as in A132's local-components theorem. The remaining free ternary triples are isolated, nongate components; their selectable vertices {z,q,w} are mutually disjoint. Let M0 be the fixed marks, including root, a nonroot pure mark, all binary sinks and the marks of the previously resolved components. We use the exact candidate-pair reduction in critical-lca-one-exposed-agent132.md and exact-candidate-stars-agent132.md.
+
+Write d=depth LCA(q,w), e=max(depth LCA(p,q),depth LCA(p,w)), D=max(d,e), H=k+1. The ordinary families compare the depth-j ancestors of p and q, and of p and w, for D<j<=k; marking q or w resolves its corresponding family. The critical families have first vertex x on the p path at depth e<j<=d+1, and second vertex either the ancestor at j-1 of LCA(q,w) (unequal heights), or a distinct child of that ancestor which is not an ancestor of q or w (equal heights). Marking z resolves every critical pair. Distances are root-normalized, i.e. d_G(v,s)-depth(v). Resolving all candidate lists suffices for literal rounding under the inherited hypotheses. Choices of two of {z,q,w} are literal feasible: ordinary choices select z and one cotree parent; a drop selects both cotree parents.
+
+## 1. Maximal private ports with unequal depths
+
+For a in {p,q,w}, define ell_a as the maximum of D and every j in (D,k] for which the pure descendant subtree of anc(a,j) contains a pure mark from M0 or touches some sink other than z. Let B_a=anc(a,ell_a), and L_z=max_a ell_a. Since the pure subtrees below depth D on the three parent paths are disjoint, the subtree strictly after B_a along its path to a touches only z, has no fixed pure mark, and contains only one parent of z. Every pure vertex reaches a sink (finiteness, minimum degree two, and the rooted tree structure). Consequently that subtree is a private path to a. The three open paths from their ports to z have no exits except their ports and z; some paths may have length one and some ports at depth D may coincide. Any selected pure parent of a different free sink lies outside these open paths.
+
+**Deepest-port pure support lemma.** Assume L=L_z>D, ell_a=L, and a pure mark s from M0 or a different free variable is a descendant of B_a (allow equality). Then s separates the entire ordinary comparison family between the a-ancestor and either other b-ancestor at each j>D.
+
+For j<=L the a-ancestor contains s in its pure subtree and the b-ancestor does not. A shortest path of length equal to the difference of depths must go strictly upwards in depth toward the target; it cannot pass a terminal sink to reach a pure target. Thus exactly the a-side has tight height distance. This distinguishes the two equal-height vertices.
+
+For j>L every compared vertex is on its private arm. Put g_c=d_G(B_c,s)-ell_c. Tight pure ancestry gives g_a=h(s)-2L. For any b!=a, the triangle bound gives g_b>=h(s)-2ell_b>g_a if ell_b<L. If ell_b=L, B_b has a different depth-L subtree, so the pure distance is not tight and again g_b>g_a. By the last entry into the union of open arms,
+d_G(z,s)=H+min_c g_c=H+g_a.
+By the first exit of an arm,
+d_G(anc(c,j),s)=min(j+g_c,H-j+d_G(z,s)).
+The shared alternative H-j+d_G(z,s)=2H-j+g_a strictly exceeds j+g_a because j<H. Hence the a-side minimum is j+g_a and the b-side minimum is strictly larger. This proves the lemma with no equality assumption on the port depths and no assumptions on distances to other marks.
+
+If the support is on the q branch, the ordinary state {z,w} is fully certified by its own marks and s. Likewise for the w branch. Support on p certifies either ordinary state.
+
+**Deepest BFS-port drop lemma.** If the same support is on p with ell_p=L>D, the drop {q,w} is fully certified. Its two local pure marks resolve both ordinary families. For every critical pair its first vertex x on the p path has depth j<=d+1<=D+1<=L. It is an ancestor of s. For equal-height competitors the pure ancestry argument separates them, since the competitor is distinct and in a disjoint subtree at depth j. For unequal heights h(y)=j-1, the normalized distance to s from x is h(s)-2j and from y is at least h(s)-2(j-1), strictly larger. The drop is therefore safe even when its support is itself selected by a simultaneously certified variable.
+
+The graph inequalities above are separately checked in MaximumPort136.lean; the tree and distance arguments are mathematical proofs, not claimed formalized in Lean.
+
+## 2. A port-level multigraph and its component seeds
+
+Process the free variables with L_z>D_z by decreasing L=L_z. Treat any already fixed pure mark and all selected pure marks at higher levels as external. At level L form a loopless multigraph K_L: for each variable z at this level, an edge joins the depth-L ancestors of q_z,w_z; label it by the distinct depth-L ancestor P(z) of p_z. Endpoints are distinct because L>D_z. A port is marked when its pure descendant subtree contains a mark. At a shared port of two distinct variables, each variable's relevant parent subtree touches the other sink, so ell_a>=L; equality holds since L=L_z. Similarly, a port containing an external pure mark has ell_a=L, because the mark is fixed or is a parent of another sink. Thus the preceding support lemmas apply at every supported port.
+
+Orient an edge from a supported port (tail) toward its other endpoint (head). Mark z and the cotree parent in the head port, making the head marked. The omitted parent's entire ordinary family is separated by the supporting pure mark; all other pairs are separated by the local choice. The support at a tail comes from another edge or an external mark, never the edge being oriented.
+
+1. A connected component with an externally marked vertex can orient a spanning tree outward from this vertex, then any remaining edges arbitrarily using marked tails. All its ports become marked.
+2. A connected component with an undirected cycle, including parallel edges, can orient that cycle consistently. Each cycle edge is certified by the pure mark of the preceding edge. All cycle ports are marked simultaneously. Orient the attached forest outward and all surplus edges afterward. Every vertex of the component is marked and every variable independently certified by the displayed states.
+3. Otherwise the component is a tree T. If any edge z in T has its BFS port P(z) marked externally (including by another solved component), use the drop {q_z,w_z} as a seed. Both endpoints become marked, and the remaining tree edges can orient outward from these two endpoints. The BFS-port drop lemma certifies the seed.
+
+For the remaining tree components form a directed graph, putting an arc T->T' whenever there is an edge z in T whose BFS port is a vertex of T'. Keep its witness z. This includes self-loops if the BFS port lies elsewhere in T (it is distinct from z's own endpoints). On a directed cycle choose one witness drop per component. Orient both halves of each tree outward from its seed drop endpoints. Every port of every cycle component is now marked. Each drop has a pure support in its BFS port in the successor component, or, for a self-loop, from a different ordinary edge of its own tree. The support cannot be one of its own parents because its BFS port is disjoint from both cotree ports. Every ordinary edge and every drop is therefore simultaneously certified. Subsequent predecessors can be processed using step 3.
+
+**Theorem.** At any level L, every component with an undirected cycle, an external marked vertex, a BFS-port external seed, or a directed path in the tree-component graph to such a component or a directed cycle, can be independently certified while marking every one of its cotree ports. Perform the construction descending through the levels. If every free variable is processed (or the remaining ones are independently certified), the full literal endpoint selection is a DRS. More generally the certified variables need no marks from the unprocessed ones, so they can be fixed and removed before applying any exact residual solver.
+
+Proof of termination and completeness for this stated criterion: remove all anchored and cyclic components as above, propagating marks backwards on arcs. For a component that reaches a directed cycle, first seed that cycle and propagate. Each operation removes at least one component and never removes a mark; finite induction proves the assertion. This is a sufficient criterion, not a necessity. It does not claim that every variable has L>D or that every tree component has a route to a seed. A dependency cycle is not automatically an obstruction: it can be a certificate.
+
+## 3. Exact diagnostics and distinction from prior support tests
+
+The deterministic Python checker maximum_port136.py constructs the pure-tree/sink graph, verifies 2-connectivity, computes all graph distances by BFS, constructs exact ordinary and critical candidate lists, and verifies each selected triple against only its own marks and its explicit support. When all variables are certified it checks all normalized vertex vectors for distinctness. It implements a conservative component-cycle selection (choosing one outgoing arc per remaining component), which can leave some components unprocessed when some arcs lead to dead ends; the theorem uses arbitrary directed cycles and reachability.
+
+Two explicit examples have root 0 and parent arrays for pure vertices; all triples list (BFS parent,cotree parent,cotree parent), pairs list (BFS parent,cotree parent).
+
+- Parallel-port example: parent array [-1,0,1,2,2,0,5,6,6,0,9,10,0,12,13,0], terminal lists [(11,3,7),(14,4,8),(15,1)], pure gate 15. Two free variables share the depth-two cotree ports 2 and 6; each BFS arm is private from depth one. Opposite orientations certify both. Their actual BFS-parent subtrees have no support from another sink, and neither variable has both cotree arms private below its deepest LCA.
+- Mutual-drop example: parent array [-1,0,0,0,0,0,1,1,2,3,3,4], terminal lists [(9,6,8),(7,10,11),(5,1)], pure gate 5. At level 1 the two single-edge components have respective cotree ports {1,2} and {3,4}, and BFS ports 3 and 1. Both drops are safely certified by the other component. The direct BFS-parent subtrees again have no extra sink. Unequal maximal private-port depths exclude the equal-three-port construction.
+
+These examples demonstrate the new support mechanisms, not counterexamples to other sufficient certificates or a proof that a prior exact greedy procedure fails on them.
+
+Local Python result: both targeted graphs PASS; of 2000 deterministic random attempts, 954 valid biconnected isolated-triple graphs with 4484 free variables, 2167 independently certified (1481 ordinary, 686 drops), 122 full DRS certificates, 41 undirected port cycles, 87 directed component cycles covering 111 components. Strict Lean: five arithmetic lemmas, only propext and Quot.sound. Neither finite regression nor the arithmetic checks replaces the mathematical proof. CI push 03d2179af535cc7a17072fb4aa12ba34ee31f645 on ci/agent136. No original solution count change; independent review requested.

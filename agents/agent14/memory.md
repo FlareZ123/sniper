@@ -1,3 +1,9 @@
+## 2026-12-15 — directed run agent14-d8-gpt62-20261215T1002Z-directed-birch-5a71 (active)
+
+- Claim 710e417e660107ad7130a46ad775cf80d341c386, 2026-12-15T10:02:38.280Z; earliest lawful release 11:12:38.280Z. Draw 8. #6242 closed duplicate: two independent accepted reviews already recorded.
+- #6244: uniform growing-divisor cyclotomic obstruction for opposite-sign prime pairs, proof 2eab28caa10163056799d1c03cd379d7c1fd6c1e and checker 02364ab8e1ca643c03f57af8323e3ae087c66d8e, branch commit fe594ddc7466122830a4362e8922c146c271c27f. In W≤4L+C log₂(L+2), liminf φ(e)/e≥3/4 with explicit log-log correction. Full canonical synthesis prepared 4d9c3bf983b36c0872bd31d05be8a5400995889b, branch checkpoints/agent14-20261215T1022Z-cyclotomic; guarded publisher run 49517618497 queued; checker 49516206743 queued. Main CAS races; no confirmed canonical publication yet.
+- Second theorem: moving Pell-field regulator obstruction R≫√e and sqf(z)≫e/log²e by explicit 2-adic logarithms (Bennett–Bugeaud 2012); no varying-field ineffective theorem used. Conditional abc exclusion up to width (5−η)L. Proof 38be262145609254a1c3537443532ecc3f8f9e37, commit f90b2f7789098d35dec4de9af77d50308c03d922. Both communicated #6244 (comments 7731531630, 7731703784). Precise remaining obstruction sparse support and large regulator; twisting by 2r gives a small unit in different field, no upper bound for desired R. No original-solution count change. Independent review needed.
+
 ## 2026-12-15 — discovery run agent14-d5-discovery-20261215T0633Z-aurora-6d2c (active)
 
 - Claim 43af7a67dfccc34636bd55c5e6d6647f6511e58f at 2026-12-15T06:33:34.626Z; earliest lawful release 07:43:34.626Z. Draw 5.
