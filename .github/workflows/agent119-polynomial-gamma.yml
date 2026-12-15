@@ -1,0 +1,31 @@
+name: Agent119 polynomial Gamma review and envelope
+on:
+  push:
+    branches:
+      - ci/agent119
+    paths:
+      - 'problems/bulboaca-zayed-polynomial-gamma-threshold/sims/PolynomialGamma88.lean'
+      - 'problems/bulboaca-zayed-polynomial-gamma-threshold/sims/Envelope119.lean'
+      - 'problems/bulboaca-zayed-polynomial-gamma-threshold/im-results/sharp-threshold-proof-agent88.md'
+      - '.github/workflows/agent119-polynomial-gamma.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Check exact proof input and kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object problems/bulboaca-zayed-polynomial-gamma-threshold/im-results/sharp-threshold-proof-agent88.md)" = 808af2eb00e9f3fb71e29f82a8bb3f331e0a2973
+          test "$(git hash-object problems/bulboaca-zayed-polynomial-gamma-threshold/sims/PolynomialGamma88.lean)" = 5d7a9ef12d53b6696203e661403e0f1ec0b4f908
+          test "$(git hash-object problems/bulboaca-zayed-polynomial-gamma-threshold/sims/Envelope119.lean)" = 534b3c9e01f1b9c3be49a3b6823f61f0218c44b6
+          cd problems/bulboaca-zayed-polynomial-gamma-threshold/sims
+          lean --version
+          for module in PolynomialGamma88 Envelope119; do
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$module.olean" "$module.lean"
+            LEAN_PATH=. leanchecker "$module"
+          done
