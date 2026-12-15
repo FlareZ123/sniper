@@ -1,0 +1,79 @@
+name: Agent8 zero-interface exact certificates
+on:
+  push:
+    branches: [ci/agent8]
+    paths:
+      - 'problems/imaginary-independence-root-minimum/sims/golden-zero-interface-agent8.py'
+      - '.github/workflows/golden-zero-interface-agent8.yml'
+permissions:
+  contents: read
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: degree9-j0
+            cases: '9 8 9 0 0;9 8 9 0 1;9 8 9 0 2;9 8 9 0 3'
+            explore: 'no'
+          - id: degree9-j1
+            cases: '9 8 9 1 0;9 8 9 1 1;9 8 9 1 2;9 8 9 1 3'
+            explore: 'no'
+          - id: degree9-j2
+            cases: '9 8 9 2 0;9 8 9 2 1;9 8 9 2 2;9 8 9 2 3'
+            explore: 'no'
+          - id: degree8-j0
+            cases: '9 8 8 0 0;9 8 8 0 1;9 8 8 0 2;9 8 8 0 3'
+            explore: 'no'
+          - id: low-degree
+            cases: '9 8 6;8 7 6;9 8 7 0 0;8 7 8 0 0'
+            explore: 'no'
+          - id: degree8-j1
+            cases: '9 8 8 1 0;9 8 8 1 1;9 8 8 1 2;9 8 8 1 3'
+            explore: 'yes'
+          - id: degree8-j2
+            cases: '9 8 8 2 0;9 8 8 2 1;9 8 8 2 2;9 8 8 2 3'
+            explore: 'yes'
+          - id: degree8-j3
+            cases: '9 8 8 3 0;9 8 8 3 1;9 8 8 3 2;9 8 8 3 3'
+            explore: 'yes'
+          - id: degree7-j0
+            cases: '9 8 7 0 1;9 8 7 0 2;9 8 7 0 3'
+            explore: 'yes'
+          - id: q7-degree8-j0
+            cases: '8 7 8 0 1;8 7 8 0 2;8 7 8 0 3;8 7 8 0 4'
+            explore: 'yes'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Discover and exactly replay
+        env:
+          CASES: ${{ matrix.cases }}
+          EXPLORE: ${{ matrix.explore }}
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          p=problems/imaginary-independence-root-minimum/sims/golden-zero-interface-agent8.py
+          IFS=';' read -ra specs <<< "$CASES"
+          for spec in "${specs[@]}"; do
+            read -ra args <<< "$spec"
+            if [[ "$EXPLORE" == yes ]]; then
+              python "$p" "${args[@]}" --limit 180 --allow-open
+            else
+              python "$p" "${args[@]}" --limit 180
+              python "$p" "${args[@]}" --verify
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-${{ matrix.id }}
+          path: certificates/
+          if-no-files-found: warn
