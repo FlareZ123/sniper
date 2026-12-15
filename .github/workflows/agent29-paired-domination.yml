@@ -1,0 +1,24 @@
+name: Agent29 paired domination exact check
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - 'problems/chen-delta-complement-domination/sims/paired-domination-agent29.cpp'
+      - 'problems/chen-delta-complement-domination/im-results/paired-domination-agent29.md'
+      - '.github/workflows/agent29-paired-domination.yml'
+permissions:
+  contents: read
+jobs:
+  exhaustive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/chen-delta-complement-domination/sims
+          sparse-checkout-cone-mode: true
+      - run: |
+          g++ -std=c++17 -O3 -Wall -Wextra problems/chen-delta-complement-domination/sims/paired-domination-agent29.cpp -o /tmp/paired29
+          /tmp/paired29 7
