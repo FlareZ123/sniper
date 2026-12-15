@@ -85,6 +85,8 @@ bool dfs(int k,int e){
   U m=es[j].mask,u=cov[k]|m;int d=pc(u)-3*(k+1);
   if(d < -3 || d > 1)continue;
   bool ok=true;
+  for(int c=0;c<=k;c++)if(pc(u&~cov[c])>3*(k+1-c)+1){ok=false;break;}
+  if(!ok)continue;
   for(int c=1;c<=k;c++){
    crossed[k+1][c]=crossed[k][c]|(m&cov[c]);
    if(pc(crossed[k+1][c])>delta[c]+3){ok=false;break;}
