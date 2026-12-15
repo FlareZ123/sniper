@@ -1,0 +1,29 @@
+name: Agent 37 separator-profile theorem replay
+
+on:
+  push:
+    branches: [ci/agent37]
+    paths:
+      - 'problems/finite-induced-saturation-flip/sims/check_separator_profiles98_agent37.py'
+      - 'problems/finite-induced-saturation-flip/sims/ProfileCapacity98.lean'
+      - '.github/workflows/agent37-separator-profile98.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay exact separator-profile arithmetic and finite distributions
+        run: python3 -B problems/finite-induced-saturation-flip/sims/check_separator_profiles98_agent37.py
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Compile strict Lean arithmetic certificate
+        run: |
+          set -euxo pipefail
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o /tmp/ProfileCapacity98.olean problems/finite-induced-saturation-flip/sims/ProfileCapacity98.lean
