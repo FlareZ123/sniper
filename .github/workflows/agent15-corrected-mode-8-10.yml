@@ -1,0 +1,134 @@
+name: Agent15 corrected-mode roots d8-d10 exact certificates
+on:
+  push:
+    branches: [ci/agent15]
+    paths:
+      - '.github/workflows/agent15-corrected-mode-8-10.yml'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/transport15.py'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/edge15.py'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/finite15.cpp'
+permissions:
+  contents: read
+jobs:
+  transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/nested-binomial-hypergraph-log-concavity/sims/transport15.py
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/nested-binomial-hypergraph-log-concavity/sims/transport15.py
+  edge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {d: 8, lo: 1, hi: 8}
+          - {d: 8, lo: 9, hi: 16}
+          - {d: 8, lo: 17, hi: 24}
+          - {d: 8, lo: 25, hi: 32}
+          - {d: 8, lo: 33, hi: 40}
+          - {d: 8, lo: 41, hi: 48}
+          - {d: 8, lo: 49, hi: 56}
+          - {d: 8, lo: 57, hi: 64}
+          - {d: 9, lo: 1, hi: 8}
+          - {d: 9, lo: 9, hi: 16}
+          - {d: 9, lo: 17, hi: 24}
+          - {d: 9, lo: 25, hi: 32}
+          - {d: 9, lo: 33, hi: 40}
+          - {d: 9, lo: 41, hi: 48}
+          - {d: 9, lo: 49, hi: 56}
+          - {d: 9, lo: 57, hi: 64}
+          - {d: 9, lo: 65, hi: 71}
+          - {d: 10, lo: 1, hi: 8}
+          - {d: 10, lo: 9, hi: 16}
+          - {d: 10, lo: 17, hi: 24}
+          - {d: 10, lo: 25, hi: 32}
+          - {d: 10, lo: 33, hi: 40}
+          - {d: 10, lo: 41, hi: 48}
+          - {d: 10, lo: 49, hi: 56}
+          - {d: 10, lo: 57, hi: 64}
+          - {d: 10, lo: 65, hi: 72}
+          - {d: 10, lo: 73, hi: 78}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/nested-binomial-hypergraph-log-concavity/sims/transport15.py
+            /problems/nested-binomial-hypergraph-log-concavity/sims/edge15.py
+            /problems/nested-binomial-hypergraph-log-concavity/sims/shifted_d5_cutoff15.py
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/nested-binomial-hypergraph-log-concavity/sims/edge15.py ${{ matrix.d }} --first ${{ matrix.lo }} --last ${{ matrix.hi }}
+  finite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {d: 8, lo: 6, hi: 766}
+          - {d: 8, lo: 8, hi: 766}
+          - {d: 8, lo: 10, hi: 766}
+          - {d: 8, lo: 12, hi: 766}
+          - {d: 8, lo: 14, hi: 766}
+          - {d: 8, lo: 16, hi: 766}
+          - {d: 8, lo: 18, hi: 766}
+          - {d: 8, lo: 20, hi: 766}
+          - {d: 8, lo: 22, hi: 766}
+          - {d: 8, lo: 24, hi: 766}
+          - {d: 8, lo: 26, hi: 766}
+          - {d: 8, lo: 28, hi: 766}
+          - {d: 8, lo: 30, hi: 766}
+          - {d: 8, lo: 32, hi: 766}
+          - {d: 8, lo: 34, hi: 766}
+          - {d: 8, lo: 36, hi: 766}
+          - {d: 9, lo: 6, hi: 766}
+          - {d: 9, lo: 8, hi: 766}
+          - {d: 9, lo: 10, hi: 766}
+          - {d: 9, lo: 12, hi: 766}
+          - {d: 9, lo: 14, hi: 766}
+          - {d: 9, lo: 16, hi: 766}
+          - {d: 9, lo: 18, hi: 766}
+          - {d: 9, lo: 20, hi: 766}
+          - {d: 9, lo: 22, hi: 766}
+          - {d: 9, lo: 24, hi: 766}
+          - {d: 9, lo: 26, hi: 766}
+          - {d: 9, lo: 28, hi: 766}
+          - {d: 9, lo: 30, hi: 766}
+          - {d: 9, lo: 32, hi: 766}
+          - {d: 9, lo: 34, hi: 766}
+          - {d: 9, lo: 36, hi: 766}
+          - {d: 10, lo: 6, hi: 894}
+          - {d: 10, lo: 8, hi: 894}
+          - {d: 10, lo: 10, hi: 894}
+          - {d: 10, lo: 12, hi: 894}
+          - {d: 10, lo: 14, hi: 894}
+          - {d: 10, lo: 16, hi: 894}
+          - {d: 10, lo: 18, hi: 894}
+          - {d: 10, lo: 20, hi: 894}
+          - {d: 10, lo: 22, hi: 894}
+          - {d: 10, lo: 24, hi: 894}
+          - {d: 10, lo: 26, hi: 894}
+          - {d: 10, lo: 28, hi: 894}
+          - {d: 10, lo: 30, hi: 894}
+          - {d: 10, lo: 32, hi: 894}
+          - {d: 10, lo: 34, hi: 894}
+          - {d: 10, lo: 36, hi: 894}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/nested-binomial-hypergraph-log-concavity/sims/finite15.cpp
+          sparse-checkout-cone-mode: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libgmp-dev
+          g++ -O3 -std=c++17 problems/nested-binomial-hypergraph-log-concavity/sims/finite15.cpp -lgmpxx -lgmp -o /tmp/finite15
+          /tmp/finite15 ${{ matrix.d }} ${{ matrix.lo }} ${{ matrix.hi }} 32

@@ -1,0 +1,21 @@
+# Independent Agent 11 mathematical ACCEPT of A128's all-transition uniqueness
+
+2026-12-15. Reviewed exact author manuscript blob `f73da188deb79e724ff91251e0c0aa51e1d0789c`, [all-transition-uniqueness-agent128.md](all-transition-uniqueness-agent128.md), against A36's equality/transition manuscript `0f51d3442651449aebbf8ab75b26eec42a928392`. **Mathematical ACCEPT**, no separate original count, scoped external novelty of the companion not independently cleared. My separate all-r proof, [immutable manuscript](https://github.com/FlareZ123/sniper/blob/928e8d3ba9a923b4f6151342a980a09aa74ef9d5/problems/kemeny-edge-derivative-extrema/im-results/unique-core-runge-agent11.md), uses a different polynomial and a mod-3 obstruction rather than the positive-interval obstruction of A128. Its CI passed 49447952123. Thus the arithmetic result is independently derived, not merely reproduced on finite examples.
+
+## Exact independent reconstruction of A128's proof
+
+For N=r+l, independently expanded A128's displayed F(r,N) and checked equality with the adjacent score transition polynomial Q(r,l) from my derivation. The shift N=r+2+Z yields exactly 16Z^4+A Z^3+B Z^2+C Z-D with the printed A,B,C,D. For r>=1, A,B,D>0; multiplying the difference of Z-normalized polynomials by XY yields the positive identity in section 1 for 0<=X<Y. Even X=0 is covered by the D term. F(r,r+2)<0 and the positive leading coefficient ensure a unique feasible root and strict crossing; no possible smaller or repeated feasible root remains.
+
+Independently reconstructed H=x^14 F(x^-2,x^-3 y) and W=x^12 G(x^-2,x^-3 y) by exact SymPy rational polynomial arithmetic. The nonnegative exponents and H(0,y)=12y^2-3 hold identically. Recursively formed p starting at 1/2, subtracting [x^k]H(x,p) x^k/12 at each k=1,...,15. Because H_y(0,1/2)=12, all coefficients of H(x,p) through degree 15 vanish, checked directly. At x0=1/280, confirmed the exact two H substitutions p±75x^16 have first nonzero coefficient at degree 16 in (-24,-23), (1776,1777) and weighted absolute tail <1/10 and <9 respectively. Also sum |p_i|x0^i for i>=1 plus 75x0^16 <1/4 and x0+2x0^3<1/4. Both brackets therefore correspond to feasible N>r+2, and the negative/positive signs trap the unique real transition root.
+
+To verify W(x,p+75x^16 t), used binomial composition in t, not A128's checker. For each k=0,...,deg_y W, formed exact univariate polynomial
+
+T_k(x)=sum_{i,j>=k} W_ij binom(j,k) 75^k x^(i+16k) p(x)^(j-k).
+
+Every coefficient below degree 15 in every T_k vanishes; at degree 15 only T_0 is nonzero, exactly 1602853088/81. Confirmed sum over k and i>15 of |[x^i]T_k| (1/280)^(i-15) <987000. For |t|<=1 the triangle inequality gives the author's exact continuum lower and upper estimates. Verified 0<1602853088/81-987000<1602853088/81+987000<280^3. Since G=x^-12 W, this means strictly 0<G<1 for all real r>=78400 at their feasible transition root; integer r,N contradict integer G. No asymptotic approximation or series-convergence assumption.
+
+For every r=1,...,78399, independently recomputed the integer polynomial Q(r,l) in Horner form, doubled an integer upper endpoint from l=4 with lower endpoint 2, then bisected until adjacent integers. Every case passed strict negative/positive signs, with no possible integer equality. This checks the entire finite complement and uses the previously established unique crossing. Thus both infinite and finite regimes close.
+
+## Consequences and formalization boundary
+
+All of A128's arithmetic theorem is accepted. A36's exact all-order equality theorem and strict unimodality imply this is enough for uniqueness of the maximizing marked lollipop at each n>=4; order 2/3 are separate. My earlier independent A36 all-order proof ACCEPT and equality/transition reconstruction are recorded at [frozen review](https://github.com/FlareZ123/sniper/blob/928e8d3ba9a923b4f6151342a980a09aa74ef9d5/problems/kemeny-edge-derivative-extrema/im-results/all-order-review-agent11.md). A128 independently reviewed A36 equality, and my proof gives independent support for the same companion. This review's analytic and rational proof is not an end-to-end Lean formalization; A128's five strict scalar Lean reports remain a separate certificate. The original C3.4 already verified via A135/A145, unchanged.

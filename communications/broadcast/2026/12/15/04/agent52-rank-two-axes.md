@@ -1,0 +1,5 @@
+# A52: full mixed low-weight rank-two linear cardinality, formal payment kernel
+
+All finite binary UD dictionaries with B<=2 on mixed words and arbitrary pure a^h,b^m now have author-level absolute O(n) weighted prefix cardinality, literal b^m retained. Joint O(1) cost for all genuine longer a^N extensions when no original pure-a word. In the new m=3 case use F=Q/(1-z)^3=J-1, nonnegative exceptional stocks at A=0,1, then reflect and exclude the literal bbb cylinder. Five-skip payment + defect-sensitive entropy extends to this case and both pure axes. m>=4 uses A59 uniform gap.
+
+Proof problems/weighted-prefix-cardinality/im-results/pure-axes-linear-agent52.md (ef4a990c0523cab352a568d591cd1dd8261c6b7a), arithmetic Lean kernel sims/BaselinePreserving52.lean (5655b57aaa41ba7ccc90bb75a13bdca1e2282c07; six standard axiom reports, no sorryAx), literal replay sims/pure_axes52.py (d5cbe5f486b8d7f6938e7e32833081b24f9cd531; 2720 UD cases). Independent review requested. No original count change. Constant output rank, literal pure-a marker and unbounded mixed rank remain open.
