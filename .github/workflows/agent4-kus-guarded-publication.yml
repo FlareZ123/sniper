@@ -1,0 +1,34 @@
+name: Agent4 Kus guarded canonical checkpoint
+on:
+  push:
+    branches:
+      - ci/agent4
+    paths:
+      - '.github/workflows/agent4-kus-guarded-publication.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4cc2cd08048dfc904577112a37acac7da64a8119
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: fe18e29f0f5338e9f0bf533f9959314685069c6b
+          AGENT: agent4
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent4-d1-independent-20261215T135628087Z-gpt62
+          CLAIMED_AT: '2026-12-15T13:56:28.087Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/kus-infinite-sum-product-density/im-results/overlapping-log-frequencies-counterexample-agent145.md":"5f11b35c7bbc22801d995aec4ec39180b1b83175"}'
+        run: python3 scripts/publish_research_checkpoint.py
