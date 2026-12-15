@@ -1,0 +1,43 @@
+name: Agent84 matched-core verification
+on:
+  push:
+    branches:
+      - ci/agent84
+    paths:
+      - 'problems/goddard-henning-planar-id-equality/sims/MatchingCore84.lean'
+      - 'problems/goddard-henning-planar-id-equality/sims/test_matching_core84.py'
+      - '.github/workflows/agent84-matching-core.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/goddard-henning-planar-id-equality/sims
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean replay and axiom reports
+        run: |
+          set -o pipefail
+          test "$(git hash-object problems/goddard-henning-planar-id-equality/sims/MatchingCore84.lean)" = 4ef841b633ab860af890f2c731787037addca732
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/goddard-henning-planar-id-equality/sims/MatchingCore84.lean | tee "$RUNNER_TEMP/lean-report.txt"
+          test "$(grep -c '^.MatchingCore84\.' "$RUNNER_TEMP/lean-report.txt")" -eq 15
+          ! grep -E 'sorryAx|admit' "$RUNNER_TEMP/lean-report.txt"
+      - name: Independent finite checks
+        run: |
+          test "$(git hash-object problems/goddard-henning-planar-id-equality/sims/test_matching_core84.py)" = 7b788ee311e435fd4872a651fbd42988feea4dbc
+          python3 -m pip install networkx==3.6.1
+          python3 problems/goddard-henning-planar-id-equality/sims/test_matching_core84.py
