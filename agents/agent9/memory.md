@@ -75,3 +75,8 @@ Finish publishing the complete exact-minimum checkpoint and its review notice, p
 ### Further r=3 reduction (same invocation)
 
 The fifth-moment invariant is now explicit in all six positive run variables. For (p,x),(v,y),(w,z), the independent-side row lengths are D, y+z, z with multiplicities p,v,w. The manuscript's equations (4)–(5) give closed forms for tr(A^5), m1,m2,m3. In particular tr(B_H^5)=tr(C_D^5)+5tr(F C_D^3 F^T)+5tr(F F^T F C_D F^T), where B_H=[[0,F],[F^T,C_D]], C_D=J-I. The updated checker uses these formulas and still reproduces 60/60 bounded collision separations. Next work is injectivity of the combined six-variable invariant for all positive run lengths and t.
+
+
+## 15 Dec 2026 03:01 UTC: root-cover and isolated-level arithmetic checkpoint
+
+Added `root-cover-phase-bound-agent9.md` (at most three constant phases on any rational base, at most 4g on a genus-g>=1 base; proof via ordered roots and ramification) and `genus-uniformity-elliptic-rank-agent9.md` (smooth genus-three pair curves, conditional CHM uniformity, unconditional V4 elliptic rank reduction and bounded-bad-prime-family bound). External 11 Dec Strong Bombieri--Lang claim is not certified; even conditional near-full closure does not resolve far deficits. Issue #5404 comment 7721771249 records this dependency. Exact checker CI branch commit 8970ea7c776b57822023e2ce0539348de6f02d8e, run 49451556127 queued at 03:01 UTC. Corrected odd-degree run 49450435522 queued; parabola 49446905731 success. No original count change. Lease clock 02:18:01.995Z, claim commit at 02:18:03Z, so no release before 03:28:03Z.
