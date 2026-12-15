@@ -31,7 +31,7 @@ def test_amo_exhaustive():
             cnf.variables = n
             cnf.amo(list(range(1, n + 1)))
             cnf.close()
-            clauses = read_cnf(p)
+            clauses = read_cnf(cnf.body_path)
             aux = cnf.variables - n
             for mask in range(1 << n):
                 possible = False
@@ -56,7 +56,7 @@ def test_threshold_exhaustive():
                 cnf.variables = n
                 states = cnf.threshold(list(range(1, n + 1)), k)
                 cnf.close()
-                clauses = read_cnf(p)
+                clauses = read_cnf(cnf.body_path)
                 aux = cnf.variables - n
                 for mask in range(1 << n):
                     inputs = [bool(mask & (1 << i)) for i in range(n)]
