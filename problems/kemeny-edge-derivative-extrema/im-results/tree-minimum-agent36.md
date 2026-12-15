@@ -109,11 +109,11 @@ Only the first rooted energy changes, and only its triangle contribution: the pr
 \[
 D_{\rm new}-D_{\rm old}=-4/9-4l^2/q<0.
 \]
-Every unrestricted unicyclic minimizing pair therefore induces a nonzero unit flow around its cycle. The remaining task is to optimize the two arcs of that cycle and the off-cycle bridge attachments; this manuscript does not assert the unrestricted unicyclic minimizer is necessarily the nonanchor triangle lollipop.
+Every unrestricted unicyclic minimizing pair therefore induces a nonzero unit flow around its cycle. The remaining task is to optimize the two arcs of that cycle and the off-cycle bridge attachments; the following sections resolve this optimization.
 
 ## Unrestricted unicyclic minimum: reduction to a cycle with two pendant paths
 
-For every n>=4, any unrestricted unicyclic minimizing graph/pair consists of a cycle of length c>=3, two distinct cycle attachment vertices, and two (possibly zero-length) paths from those vertices to the perturbed endpoints, with no other vertices or edges. This reduces the remaining exact optimization to the cycle arc lengths and the two path lengths. No claim is made here about their optimal values.
+For every n>=4, any unrestricted unicyclic minimizing graph/pair consists of a cycle of length c>=3, two distinct cycle attachment vertices, and two (possibly zero-length) paths from those vertices to the perturbed endpoints, with no other vertices or edges. This reduces the remaining exact optimization to the cycle arc lengths and the two path lengths. The next section optimizes these values.
 
 By the preceding strict comparison a minimizer has nonzero current around its unique cycle. Its current-support skeleton S is the full cycle, and the two unique bridge paths from distinct cycle vertices to x,y. Every edge outside S belongs to an attached tree and has zero pair current. Flatten such trees to leaves attached to their skeleton vertices, as in Step 1: the collapsed masses and all skeleton energies stay the same, and the exterior energies decrease strictly unless the attached trees were already stars.
 
@@ -146,4 +146,67 @@ In the on-cycle case let r=q-t-3 denote the total other mass. Its variance gain 
 \]
 If t>=3 then q-t>=3+r>=7 (there are at least two other cycle vertices of degree at least 2), and t(q-t)/q>1. If t=1, the gain is (q-1+2 sum_other w_v phi_v)/q>1 because the opposite cycle attachment has degree mass at least 2 and its voltage is at least 2/3. In both cases the gain strictly exceeds the new path-edge energy, while removal of the extra leaf also reduces exterior energy. This contradiction excludes all endpoint extra leaves.
 
-The resulting skeleton has exactly n vertices. It is specified by positive integer arc lengths p,c-p and nonnegative path lengths l_x,l_y with c+l_x+l_y=n. All energies follow from a cycle's grounded inverse and the bridge cut sums. The exact minimizer within these integer parameters remains open here; the preceding results prove that no arbitrary attached trees or bridge-only pair need be considered.
+The resulting skeleton has exactly n vertices. It is specified by positive integer arc lengths p,c-p and nonnegative path lengths l_x,l_y with c+l_x+l_y=n. All energies follow from a cycle's grounded inverse and the bridge cut sums. The next section resolves the exact minimizer within these integer parameters.
+
+## Complete exact unrestricted unicyclic minimum
+
+The remaining parameter comparison can also be resolved. For every n>=3, the unrestricted unicyclic minimum is attained uniquely up to pair-preserving isomorphism by a triangle with a path of n-3 edges attached to one triangle vertex, perturbed at its far path tip and a nonanchor triangle vertex. At n=3 this means the triangle and any pair. The exact minimum is
+\[
+-\frac{(n-3)(3n^4+9n^3-105n^2+161n-81)}{18n^2}.
+\]
+This completes the preceding structural reduction (author-level, independent review pending).
+
+### Parameter comparison
+Use the proved skeleton: cycle length c, arcs of lengths p,c-p between the two distinct attachments, outer path lengths a,b>=0, n=c+a+b, q=2n, r=p(c-p)/c. Orient unit potential from zero at the left tip to a+r+b at the right. Put T=(c^2-1)/6, which is the sum of resistances from any fixed vertex of the cycle (sum j(c-j)/c for j=0,...,c-1). The projected weights on the cycle are 2 at every vertex, with extra 2a and 2b at the attachments. The cycle contribution to the two rooted energies, using the resistance identity for the inverse-Laplacian energy, is
+\[
+F_C=\frac{4T+2(a+b)r}{q}
+-\frac{4cT+8(a+b)T+8abr}{q^2}.
+\]
+For example, the first numerator sums the two distance profiles against the collapsed weights; the second is the ordered-pair resistance sum against their products. The bridge terms are
+\[
+B(l)=q^{-2}\sum_{j=1}^l[(2j-1)^2+(q-2j+1)^2],\qquad l=a,b.
+\]
+The two voltage moments are
+\[
+\begin{aligned}
+M_1&=a^2+2ca+cr+2b(a+r)+b^2,\\
+M_2&=(2a^3+a)/3+2ca^2+2car+(2cr^2+r)/3\\
+&\qquad+2b(a+r)^2+2(a+r)b^2+(2b^3+b)/3 .
+\end{aligned}
+\]
+To see the cycle terms, sum linearly spaced potentials a+rt/p and a+rt/(c-p) along the two arcs, counting the two endpoints only once. The sums of local cycle voltages and their squares are cr/2 and cr^2/3+r/6. All cycle base degrees are 2; each outer path contributes one extra unit of degree at its attachment, one at the tip, and two at its interior vertices. This proves both formulas, including zero path lengths.
+
+Thus D(a,b,c,r)=F_C+B(a)+B(b)-M_2+M_1^2/q. Direct expansion gives
+\[
+D(a,b,c,r)-D(0,a+b,c,r)=
+\frac{2ab(c-r)[(a+b)^2+(a+b)(c+r)+cr+1]}{(a+b+c)^2}.
+\]
+It is strictly positive whenever a,b>0. Hence one path has length zero. Write s=a+b and D_0(c,r,s)=D(0,s,c,r). The following expansion is convenient:
+\[
+\begin{aligned}
+-6(c+s)^2D_0={}&c^3r^2-c^3+5c^2r^2s+6c^2rs^2+2c^2r+4c^2s^3-4c^2s\\
+&+4cr^2s^2+6crs^3-2crs+5cs^4-2cs^2+c-4rs^2+s^5-2s^3+s .
+\end{aligned}
+\]
+Its derivative with respect to r is
+\[
+\frac{\partial D_0}{\partial r}=-\frac{c^2r+4crs+3cs^2+c-2s}{3(c+s)}<0
+\]
+for integer c>=3,s>=0 and r>0 (the combination 3cs^2-2s is nonnegative). Thus the arcs are as balanced as possible, giving r_c=floor(c^2/4)/c. Let d(c,s)=D_0(c,r_c,s).
+
+We next show d(c,s)<d(c+1,s-1) for every integer c>=3,s>=1. These comparisons preserve n. For even c=2h, h>=2, set h=t+2,s=u+1. For odd c=2h+1, h>=1, set h=t+1,s=u+1. In each case t,u>=0. Multiplying the difference d(c,s)-d(c+1,s-1) by -6n^2(2h+1)>0 after reversing the sign (i.e. comparing d(c+1,s-1)-d(c,s)) yields the following polynomials, with all coefficients strictly positive:
+\[
+\begin{aligned}
+P_{\rm even}={}&36t^4u+20t^4+90t^3u^2+428t^3u+188t^3\\
+&+36t^2u^3+692t^2u^2+1857t^2u+673t^2\\
+&+174tu^3+1756tu^2+3496tu+1084t\\
+&+210u^3+1470u^2+2415u+660,\\
+P_{\rm odd}={}&36t^4u+16t^4+90t^3u^2+328t^3u+106t^3\\
+&+36t^2u^3+496t^2u^2+1061t^2u+264t^2\\
+&+114tu^3+882tu^2+1454tu+290t\\
+&+90u^3+512u^2+721u+119.
+\end{aligned}
+\]
+Both identities follow by substituting r_{2h}=h/2, r_{2h+1}=h(h+1)/(2h+1), r_{2h+2}=(h+1)/2 in the displayed D_0 polynomial and expanding. They give a strict comparison for every admissible parameter, including s=1. Iterating forces c=3. Then r=2/3, and one outer path has length n-3, so the pair is a nonanchor triangle vertex and the far tip. Evaluating D_0 at c=3,r=2/3,s=n-3 yields the exact formula. All nontrivial transformations were strict. This proves the claimed all-order shape and equality, and also includes n=3 by the direct triangle value zero.
+
+The reduction and comparison use only exact graph identities and polynomial coefficient expansions (the latter checked locally with SymPy). The unrestricted unicyclic conjecture, if independently posed in the literature, would require a separate source/priority assessment; no extra original-problem registration or verified count is claimed.
