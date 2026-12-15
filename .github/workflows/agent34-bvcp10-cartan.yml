@@ -1,4 +1,4 @@
-name: Agent 34 dimension-ten BVCP exact certificate
+name: Agent 34 dimension-ten and dimension-eleven BVCP exact certificates
 
 on:
   push:
@@ -8,6 +8,7 @@ on:
       - '.github/workflows/agent34-bvcp10-cartan.yml'
       - 'problems/bivector-cross-product-spectrum/sims/bv10_cartan_agent34.py'
       - 'problems/bivector-cross-product-spectrum/sims/bv10_cartan_independent34.py'
+      - 'problems/bivector-cross-product-spectrum/sims/bvcp11_cyclic_extension_agent34.py'
       - 'problems/bivector-cross-product-spectrum/sims/BV10Cartan.lean'
       - 'problems/bivector-cross-product-spectrum/sims/BVCPComass34.lean'
       - '.github/actions/setup-pinned-lean/**'
@@ -36,6 +37,14 @@ jobs:
           set -euo pipefail
           python3 problems/bivector-cross-product-spectrum/sims/bv10_cartan_independent34.py | tee independent-certificate.log
           grep -F 'PASS: independent exact Cartan specializations' independent-certificate.log
+      - name: Check cyclic dimension-eleven extension obstruction
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 problems/bivector-cross-product-spectrum/sims/bvcp11_cyclic_extension_agent34.py | tee cyclic-11.log
+          grep -F 'PASS: cyclic 10_3 beta is balanced' cyclic-11.log
+          grep -F 'ranks modulo 1009, 65521, 1000003 are all 209' cyclic-11.log
+          grep -F 'CONCLUSION: this balanced trivector has no BVCP 4-form extension to R^11' cyclic-11.log
       - uses: ./.github/actions/setup-pinned-lean
       - name: Kernel-check exact finite rank and identity certificates
         shell: bash
