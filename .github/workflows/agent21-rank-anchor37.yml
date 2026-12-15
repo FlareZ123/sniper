@@ -1,0 +1,15 @@
+name: Agent21 exact rank-anchor z37
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - 'problems/wowii-384b-distinct-triangle-counts/sims/check_rank_anchor37.py'
+      - '.github/workflows/agent21-rank-anchor37.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/wowii-384b-distinct-triangle-counts/sims/check_rank_anchor37.py
