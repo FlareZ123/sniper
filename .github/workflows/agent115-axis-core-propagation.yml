@@ -15,6 +15,8 @@ on:
       - 'problems/weighted-prefix-cardinality/im-results/axis-small-side-agent115.md'
       - 'problems/weighted-prefix-cardinality/sims/axis_small_side115.py'
       - 'problems/weighted-prefix-cardinality/sims/AxisSmallSide115.lean'
+      - 'problems/weighted-prefix-cardinality/im-results/axis-fixed-charge-obstruction-agent115.md'
+      - 'problems/weighted-prefix-cardinality/sims/axis_fixed_charge115.py'
 
 permissions:
   contents: read
@@ -36,6 +38,8 @@ jobs:
         run: python -B problems/weighted-prefix-cardinality/sims/island_pressure115.py
       - name: Replay small-side noncanonical head packing
         run: python -B problems/weighted-prefix-cardinality/sims/axis_small_side115.py
+      - name: Replay symbolic fixed-charge SP obstruction and repair
+        run: python -B problems/weighted-prefix-cardinality/sims/axis_fixed_charge115.py
       - name: Install pinned Lean 4.36.0-rc2
         shell: bash
         run: |
