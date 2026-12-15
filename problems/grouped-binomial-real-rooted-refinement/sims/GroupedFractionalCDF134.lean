@@ -1,11 +1,11 @@
 import Std
 namespace GroupedFractionalCDF134
-theorem sinBound : (3/4:Rat)<(7/8)^2 := by decide
-theorem nodeBudget : (16/7:Rat)*(45/49)>2 := by decide
-theorem expBudgetSmall1 : (3/2:Rat)<1+19/30 := by decide
-theorem expBudgetSmall2 : (3:Rat)<1+32/25+(32/25)^2/2 := by decide
-theorem expBudgetLarge1 : (3:Rat)<1+19/12+(19/12)^2/2 := by decide
-theorem expBudgetLarge2 : (2:Rat)<1+5/4 := by decide
+theorem sinBound : (3/4:Rat)<(7/8)^2 := by grind
+theorem nodeBudget : (16/7:Rat)*(45/49)>2 := by grind
+theorem expBudgetSmall1 : (3/2:Rat)<1+19/30 := by grind
+theorem expBudgetSmall2 : (3:Rat)<1+32/25+(32/25)^2/2 := by grind
+theorem expBudgetLarge1 : (3:Rat)<1+19/12+(19/12)^2/2 := by grind
+theorem expBudgetLarge2 : (2:Rat)<1+5/4 := by grind
 theorem ratioThreshold (b m:Rat) (hm:2≤m) (hl:2*m≤b) (hu:b<2*m+2) :
     2*m≤b ∧ b<3*m := by grind
 theorem inversionExponent (M N b:Rat) (h:M=N+1) :
