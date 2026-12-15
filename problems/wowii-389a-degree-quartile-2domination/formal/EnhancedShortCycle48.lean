@@ -108,6 +108,23 @@ theorem A1_step (c : Nat) :
     A1 (c+1) ≈q A1 c*q*(s*(u+(fromNat (c+1))*(1-u))+u*p)/(s*(u+(fromNat c)*(1-u))+u*p) := by
   simp [A1, q, eqQ, pow_succ, fromNat, Q]
 
+def A0Middle (c : Nat) : Q := (u+(fromNat (c+1))*(1-u))/(u+(fromNat c)*(1-u))
+def A1Middle (c : Nat) : Q := (s*(u+(fromNat (c+1))*(1-u))+u*p)/(s*(u+(fromNat c)*(1-u))+u*p)
+def A0Last (c : Nat) : Q := (fromNat c-1)/(fromNat c)
+
+theorem A0Middle_bound (c : Nat) (hc : 2 ≤ c) : A0Middle c ≤ 3/2 := by
+  simp [A0Middle, Q, fromNat, u]
+  omega
+
+theorem A1Middle_bound (c : Nat) (hc : 2 ≤ c) : A1Middle c ≤ 3/2 := by
+  simp [A1Middle, Q, fromNat, u, s, p]
+  omega
+
+theorem A0Last_bound (c : Nat) (hc : 2 ≤ c) : A0Last c ≤ 1 := by
+  simp [A0Last, Q, fromNat]
+  omega
+
+
 
 def total : Q := weight 0+weight 1+weight 2+weight 3+weight 4+3*(p-u)
 theorem exact_sum : total ≈q -11063969794894781/390625000000000000 := by decide
@@ -134,6 +151,9 @@ theorem charge_dominates_other_case : 2*v > 3*u/2 := by decide
 #print axioms F2_step
 #print axioms A0_step
 #print axioms A1_step
+#print axioms A0Middle_bound
+#print axioms A1Middle_bound
+#print axioms A0Last_bound
 #print axioms exact_sum
 #print axioms strict_sixteen_margin
 #print axioms strict_65_per_1000_margin
