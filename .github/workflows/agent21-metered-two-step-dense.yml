@@ -1,0 +1,66 @@
+name: Agent21 n23 dense-prefix exact two-arrival witnesses
+on:
+  push:
+    branches: [ci/agent21]
+    paths:
+      - '.github/workflows/agent21-metered-two-step-dense.yml'
+      - 'problems/metered-permutation-invariance/sims/parking_two_step_dense_agent21.cpp'
+      - 'problems/metered-permutation-invariance/sims/verify_two_step_dense_agent21.py'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - run: |
+          cd problems/metered-permutation-invariance/sims/
+          g++ -O2 -std=c++17 -fopenmp -DORACLE parking_two_step_dense_agent21.cpp -o /tmp/oracle
+          export OMP_NUM_THREADS=2
+          for s in 1 -1; do
+            /tmp/oracle 9 4 4 1 2 "$s" 0 4 1 3
+            /tmp/oracle 8 3 4 1 0 "$s" 0 4 1 4
+            /tmp/oracle 9 2 6 0 2 "$s" 0 4 1 3
+          done
+  bounds:
+    needs: oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {side: lower, t: 10, L: 12, sign: 1, C: 7, H: 30}
+          - {side: upper, t: 11, L: 11, sign: -1, C: 6, H: 33}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - run: |
+          cd problems/metered-permutation-invariance/sims/
+          g++ -O3 -march=native -std=c++17 -fopenmp parking_two_step_dense_agent21.cpp -o /tmp/parking
+          OMP_NUM_THREADS=4 /tmp/parking 23 ${{ matrix.t }} ${{ matrix.L }} 4 2 ${{ matrix.sign }} ${{ matrix.H }} 8 2 ${{ matrix.C }} | tee /tmp/${{ matrix.side }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.side }}-trace
+          path: /tmp/${{ matrix.side }}.log
+  certificate:
+    needs: bounds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*-trace'
+          merge-multiple: true
+          path: /tmp/traces
+      - run: python3 problems/metered-permutation-invariance/sims/verify_two_step_dense_agent21.py /tmp/traces/lower.log /tmp/traces/upper.log --through 300
