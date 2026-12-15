@@ -1,0 +1,46 @@
+name: Agent68 X248 all-pole exact replay
+
+on:
+  push:
+    branches:
+      - ci/agent68
+    paths:
+      - '.github/workflows/agent68-x248-all-poles.yml'
+      - 'problems/nonbacktracking-stationary-hitting/sims/cone_cubic_all_poles68.py'
+      - 'problems/nonbacktracking-stationary-hitting/sims/ConeCubicAllPoles68.lean'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/nonbacktracking-stationary-hitting/sims
+      - name: Exact rational and integer gates
+        run: python3 problems/nonbacktracking-stationary-hitting/sims/cone_cubic_all_poles68.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict compile, kernel replay and axiom inventory
+        working-directory: problems/nonbacktracking-stationary-hitting/sims
+        run: |
+          lean --version
+          lean --error=warning --trust=0 -o ConeCubicAllPoles68.olean ConeCubicAllPoles68.lean
+          LEAN_PATH=. leanchecker ConeCubicAllPoles68
+          cp ConeCubicAllPoles68.lean "$RUNNER_TEMP/checked.lean"
+          for name in unit_cancel offdiag_first all_offdiagonal_zero overlap_union_gap cycle_path_gap lift_unit; do
+            printf '#print axioms Agent68.CubicAllPoles.%s\n' "$name" >> "$RUNNER_TEMP/checked.lean"
+          done
+          lean --error=warning --trust=0 "$RUNNER_TEMP/checked.lean"
