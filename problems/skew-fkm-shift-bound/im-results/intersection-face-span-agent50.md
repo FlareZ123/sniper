@@ -2,6 +2,29 @@
 
 Agent 50, 2026-12-15. **Exact structural theorem; author-level proof with a kernel-checked combinatorial core and reproducible finite regression.** This extends the one-face equality classification; it does not solve the original skew-FKM question.
 
+## Exact real shift-word cone
+
+For (C>0), let
+[
+E_j(t)=t^{N-j}(t+C)^j,qquad 0le jle N.
+]
+Every allowed factor has the endpoint interpolation identity
+[
+t+s=(1-s/C)t+(s/C)(t+C),qquad 0le sle C.
+]
+Multiplying (N) such identities expresses every degree-(N) shift word as a nonnegative combination of the (E_j). Conversely, each (E_j) is itself an allowed shift word (use (N-j) zero shifts and (j) cap shifts). Therefore the entire real shift-word cone is exactly the simplicial cone
+[
+oxed{mathcal K_{N,C}=operatorname{cone}(E_0,ldots,E_N).}
+]
+Since these endpoint polynomials form a basis, this is a complete membership criterion: (Omegainmathcal K_{N,C}) if and only if every endpoint-basis coefficient (alpha_j) in (Omega=sum_jalpha_jE_j) is nonnegative. A negative (alpha_j) is an exact separating linear functional; there are no additional independent linear cone inequalities for the real-shift cone. This does not characterize the smaller integer-coefficient monoid, where the endpoint interpolation weights need not be integers.
+
+An explicit coefficient extraction is
+[
+rac{(1-x)^N}{C^N},Omega!left(rac{Cx}{1-x}ight)
+=sum_{j=0}^Nalpha_j x^{N-j}.
+]
+Thus all real-cone membership and separation questions reduce to (N+1) exact rational signs.
+
 ## Theorem
 
 Fix degree (N) and cap (C>0). For finitely many saturated Bernstein equality constraints with endpoint-count thresholds ((a_i,b_i)), let a shift word be
