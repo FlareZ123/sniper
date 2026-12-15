@@ -76,6 +76,21 @@ def centralizer(generators):
     return [h for h in all_h()
             if all(hprod(h, z) == hprod(z, h) for z in generators)]
 
+def centralizer_C(lift):
+    x = (lift, 1)
+    return [v for v in W if hprod((v, 0), x) == hprod(x, (v, 0))]
+
+def order_c(v):
+    y = ZERO
+    for k in range(1, 100):
+        y = cprod(y, v)
+        if y == ZERO:
+            return k
+    raise AssertionError("C-element order search exceeded bound")
+
+def is_cyclic_subgroup(elements):
+    return any(order_c(v) == len(elements) for v in elements)
+
 def order_h(x):
     y = (ZERO, 0)
     for k in range(1, 100):
@@ -163,6 +178,10 @@ def main():
 
     # Enumerate all 18 derived-image equivariant alternating forms.
     collisions = 0
+    global_collision_count = 0
+    primitive_collision_count = 0
+    mixed_collision_count = 0
+    both_nonprimitive_count = 0
     for lam in (1, 2):
         for q in range(3):
             for s in range(3):
@@ -192,10 +211,39 @@ def main():
                         assert set(cent) == expected
                         assert len(cent) == 9 and max(order_h(x) for x in cent) == 3
 
+                # Exhaustively search every root c and every nonzero coset
+                # representative b in D\A, not just the displayed pair.
+                roots = [v for v in W if cube_lift(v) == ZERO]
+                nonzero_D_cosets = [v for v in D if v not in A]
+                centralizers = {v: centralizer_C(v) for v in roots}
+                cyclic_cache = {v: is_cyclic_subgroup(cent)
+                                for v, cent in centralizers.items()}
+                for root in roots:
+                    for shift in nonzero_D_cosets:
+                        translated = add(root, shift)
+                        if translated not in roots:
+                            continue
+                        global_collision_count += 1
+                        first_cyclic = cyclic_cache[root]
+                        if translated not in centralizers:
+                            centralizers[translated] = centralizer_C(translated)
+                            cyclic_cache[translated] = is_cyclic_subgroup(centralizers[translated])
+                        second_cyclic = cyclic_cache[translated]
+                        if first_cyclic and second_cyclic:
+                            primitive_collision_count += 1
+                        elif not first_cyclic and not second_cyclic:
+                            both_nonprimitive_count += 1
+                        else:
+                            mixed_collision_count += 1
+
     assert collisions == 3
+    assert primitive_collision_count == 0
     print("PASS: W^vee=R/(3T^2) is cyclic and all 18 equivariant brackets were checked")
     print("PASS: exactly 3 bracket forms admit a root collision (lambda=2, q=s)")
-    print("PASS: in every collision, both translated centralizers are C3 x C3")
+    print("PASS: the displayed c,c+b collisions have centralizers C3 x C3")
+    print(f"PASS: exhaustive all-root search: {global_collision_count} collisions, "
+          f"{primitive_collision_count} primitive pairs, {both_nonprimitive_count} both-nonprimitive, "
+          f"{mixed_collision_count} mixed")
     print("LIMIT: no primitive collision in this module; general primitivity lemma remains open")
 
 if __name__ == "__main__":
