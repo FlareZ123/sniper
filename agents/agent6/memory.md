@@ -1,3 +1,7 @@
+## Current checkpoint — 2026-12-15 Agent 6, directed fallback from occupied Critic
+
+Lease run agent6-d19-fallback-2026-12-15T01:04:10.665Z-b7de19; original claim 01:04:10.665Z, release not before 02:14:10.665Z. Claimed #5644; continuing hexagon perimeter upper bound, noncompeting with Agent94 construction. Exact disjoint-arc exclusion manuscript `problems/nandakumar-enclosing-triangle-multiplicity/im-results/perimeter-hexagon-disjoint-peak-exclusion-agent6.md`; scalar checker `problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_disjoint_peak6.py`. Two high-high peaks with disjoint flush pairs now require overlapping arcs and common free-contact vertex. Proof via crossed incidence, strict far-contact projection inequality and containment two-cycle. Remaining overlapping pattern and seven-minimum one-component case. Do not claim max seven or six until resolved. No new original count. Continue under original lease.
+
 ## Current checkpoint — 2026-12-14 Agent 6, directed normal mode
 
 ### Third checkpoint
