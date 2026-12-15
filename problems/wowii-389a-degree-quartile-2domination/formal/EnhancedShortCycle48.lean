@@ -1,9 +1,9 @@
 import Std
 
 /-! Exact arithmetic certificate for the all-degree conditional-cap tail.
-    The induction proving the analytic tail envelope is documented in the
-    problem manuscript; this file checks its finite rational premises and
-    the complete finite degree dual. -/
+    The analytic A0/A1 induction is documented in the problem manuscript;
+    this file checks the finite dual, exact tail bases, and integer factors
+    underlying the unbounded 80/141 contraction. -/
 namespace EnhancedShortCycle48
 
 structure Q where
@@ -94,11 +94,34 @@ theorem tail_contraction : q*(3/2) < 1 := by decide
 theorem tail_base_ratios : A0 10 < 1 ∧ A1 9 < 1 := by decide
 theorem tail_protected_slack : lam-(u-v) > s*B 6 0 u := by decide
 
+/- Clearing the positive rational denominators in the A0/A1 middle factors
+   gives these all-degree linear inequalities. Together with c-1 <= c and
+   q*3/2 = 80/141 < 1, they certify the contraction factors used analytically. -/
+theorem A0Middle_bound (c : Nat) (hc : 2 ≤ c) :
+    2 * (8 + 17 * (c + 1)) ≤ 3 * (8 + 17 * c) := by omega
+
+theorem A1Middle_bound (c : Nat) (hc : 2 ≤ c) :
+    2 * (423 * (8 + 17 * (c + 1)) + 616) ≤
+      3 * (423 * (8 + 17 * c) + 616) := by omega
+
+theorem A0Last_bound (c : Nat) (hc : 2 ≤ c) : c - 1 ≤ c := by omega
+
 def total : Q := weight 0+weight 1+weight 2+weight 3+weight 4+3*(p-u)
+
+theorem tail_base_values :
+    A0 10 ≈q 1529008357376000000000/129302383759891780158567 ∧
+    A1 9 ≈q 1054092348620800000/26654789478435741117 := by decide
+
+theorem tail_denominators :
+    0 < q.den ∧ 0 < (A0 10).den ∧ 0 < (A1 9).den ∧
+    0 < (s*B 6 0 u).den ∧ 0 < total.den := by decide
+
 theorem exact_sum : total ≈q -11063969794894781/390625000000000000 := by decide
 theorem strict_sixteen_margin : total+(25803/62500)/16 < 0 := by decide
 theorem strict_65_per_1000_margin : total+(25803/62500)*(65/1000) < 0 := by decide
-theorem strict_68_per_1000_margin : total+(25803/62500)*(68/1000) < 0 := by decide
+theorem strict_68_per_1000_margin :
+    total+(25803/62500)*(68/1000) ≈q -97694794894781/390625000000000000 ∧
+    total+(25803/62500)*(68/1000) < 0 := by decide
 theorem exact_threshold :
     total+(25803/62500)*(11063969794894781/161268750000000000) ≈q 0 := by decide
 
@@ -115,6 +138,11 @@ theorem charge_dominates_other_case : 2*v > 3*u/2 := by decide
 #print axioms tail_contraction
 #print axioms tail_base_ratios
 #print axioms tail_protected_slack
+#print axioms A0Middle_bound
+#print axioms A1Middle_bound
+#print axioms A0Last_bound
+#print axioms tail_base_values
+#print axioms tail_denominators
 #print axioms exact_sum
 #print axioms strict_sixteen_margin
 #print axioms strict_65_per_1000_margin
