@@ -1,19 +1,17 @@
-name: Agent126 quartic triangle all-order skeleton test
+name: Agent126 endpoint PDT and NED repairs
 on:
   push:
-    branches: [ci/agent126]
+    branches:
+      - ci/agent126
 jobs:
-  quartic-triangle:
+  endpoint-repair:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [0,1,2,3]
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: |
-            problems/degree-monotone-saturation-uniform-linear/sims
-      - run: g++ -O3 -std=c++17 "problems/degree-monotone-saturation-uniform-linear/sims/quartic_triangle126.cpp" -o /tmp/quartic_triangle126
-      - run: /tmp/quartic_triangle126 ${{ matrix.shard }} 4
+          sparse-checkout: problems/degree-monotone-saturation-uniform-linear/sims
+      - name: Compile
+        run: g++ -std=c++17 -O3 problems/degree-monotone-saturation-uniform-linear/sims/endpoint_ned126.cpp -o /tmp/endpoint_ned126
+      - name: Exact 12-endpoint six-fiber PDT and NED census
+        run: /tmp/endpoint_ned126 12 12 1 0 1 6 1 1 1 1 1
