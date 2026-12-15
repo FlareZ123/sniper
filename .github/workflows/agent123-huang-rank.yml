@@ -1,4 +1,4 @@
-name: Agent 123 exact symplectic domination replay
+name: Agent 123 exact bilinear domination replay
 on:
   push:
     branches:
@@ -15,11 +15,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: problems/autographforge-regular-double-roman-subtotal
-      - name: Exhaustive support minimization in binary symplectic graphs
+          sparse-checkout: problems/autographforge-bipartite-regular-double-roman-slater
+      - name: Exhaustive support minimization in finite-field bilinear graphs
         run: |
-          g++ -O3 -std=c++17 problems/autographforge-regular-double-roman-subtotal/sims/symplectic_roman123.cpp -o "$RUNNER_TEMP/symplectic"
-          "$RUNNER_TEMP/symplectic"
+          g++ -O3 -std=c++17 problems/autographforge-bipartite-regular-double-roman-slater/sims/bilinear_roman123.cpp -o "$RUNNER_TEMP/bilinear"
+          "$RUNNER_TEMP/bilinear"
       - name: Install pinned official Lean distribution
         run: |
           archive="$RUNNER_TEMP/lean.tar.zst"
@@ -32,15 +32,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          source=problems/autographforge-regular-double-roman-subtotal/sims/SymplecticRoman123.lean
-          printf '%s  %s\n' '9b77a209c01ffa88460ecdea54b5e1511ebeff975f8dac33fa0107137fa1faf8' "$source" | sha256sum --check
+          source=problems/autographforge-bipartite-regular-double-roman-slater/sims/BilinearRoman123.lean
+          printf '%s  %s\n' 'fe65bce308f59f12c491ec4583bf18459a35868e438249566a600df9159bc42e' "$source" | sha256sum --check
           lean --version
-          lean --trust=0 --error=warning "$source" | tee "$RUNNER_TEMP/symplectic.log"
-          python3 - "$RUNNER_TEMP/symplectic.log" <<'PY'
+          lean --trust=0 --error=warning "$source" | tee "$RUNNER_TEMP/bilinear.log"
+          python3 - "$RUNNER_TEMP/bilinear.log" <<'PY'
           import sys,re
           s=open(sys.argv[1]).read()
           rows=[line for line in s.splitlines() if 'depends on axioms:' in line or 'does not depend on any axioms' in line]
-          assert len(rows)==12, (len(rows),rows)
+          assert len(rows)==13, (len(rows),rows)
           for row in rows:
               if 'depends on axioms:' in row:
                   tail=row.split('depends on axioms:',1)[1].strip()
@@ -48,5 +48,5 @@ jobs:
                   names=set(x.strip() for x in tail[1:-1].split(',') if x.strip())
                   assert names <= {'propext','Classical.choice','Quot.sound'}, row
           assert not re.search(r'\b(sorryAx|native_decide|error:|warning: declaration uses)',s), s
-          print('PASS: 12 named declarations; only standard axioms')
+          print('PASS: 13 named declarations; only standard axioms')
           PY

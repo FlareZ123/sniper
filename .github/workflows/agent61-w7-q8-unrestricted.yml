@@ -3,7 +3,7 @@ name: Agent 61 W7 q8 unrestricted generator audit and LRAT decision
 on:
   push:
     branches:
-      - ci/agent50
+      - ci/agent61
     paths:
       - 'problems/proper-hat-guessing-wheels/sims/w7_repair_witness_agent110.cpp'
       - 'problems/proper-hat-guessing-wheels/sims/w7_q8_verify_raw_model_agent73.cpp'

@@ -46,13 +46,15 @@ Two reusable lemmas are proved in the intermediate manuscript odd-private-quotie
 
 For an abelian minimal Cayley graph, an odd private quotient G/H_i ≅ C_m realizes the graph as such a twisted cyclic bundle over the Cayley graph on H_i. The wraparound matching is translation by mg_i ∈ H_i. Consequently any P_H(k,t) certificate in the kernel lifts unchanged to the whole graph, giving σ(G) ≤ k.
 
-### Remaining obstruction
+### Bipartite-kernel case and remaining obstruction
 
-This is a structural reduction, **not** a solution of Question 8.2. A connected regular bipartite kernel cannot have P_H(k,t) for positive t, since a bipartition class is already a maximum independent set. Thus the propagation lemma does not resolve the case of a twisted odd cyclic extension of a bipartite minimal Cayley graph with nontrivial monodromy. The split/untwisted case is covered by the existing Cartesian-product work. The next decisive step is to handle or construct a counterexample in the nontrivial-monodromy/bipartite-kernel case.
+A nontrivial connected regular bipartite kernel cannot have P_H(k,t) for positive t, since a bipartition class is already a maximum independent set. Nevertheless, a separate one-seam construction settles a single odd-cycle extension: if H is connected, regular, and bipartite, and the monodromy of an odd twisted cyclic bundle preserves the two bipartition classes, selecting one side in each fiber with alternating orientation leaves exactly one wraparound perfect matching. The resulting set has size |V(G)|/2 and induced maximum degree one. The bundle is regular and non-bipartite, so α(G)<|V(G)|/2; consequently σ(G)=1. This covers minimal abelian Cayley graphs with an odd private quotient whose nontrivial kernel is bipartite, even for nontrivial monodromy; a trivial kernel gives an odd cycle and also has sensitivity one.
+
+This is still **not** a solution of Question 8.2. The residual case is nested: every usable odd-private-quotient kernel remains non-bipartite. The twisted-cycle propagation lemma lifts P_H(k,t) when such a kernel has the stronger all-independent-sets property, but a bound σ(H)≤k alone does not imply P_H(k,t). Establishing a suitable stronger invariant through nested non-bipartite kernels, or constructing a sensitive family there, remains open.
 
 ### Verification and status discipline
 
 - The Python regression exhausts 20,747 minimal generating tuples in 18 finite abelian groups (124 non-bipartite instances), checks the one-way odd-quotient implication, and explicitly verifies that its converse fails.
-- The twisted-bundle construction is exhaustively checked on 10,137 independent-set instances over K_3 fibers with automorphism matchings and odd cycle lengths 3 and 5. These are finite regression checks, not universal proofs.
+- The twisted-bundle construction is exhaustively checked on 10,137 independent-set instances over K_3 fibers with automorphism matchings and odd cycle lengths 3 and 5; the bipartite-kernel one-seam construction is checked for all bipartition-preserving matchings of K_2 over odd cycles of lengths 3 and 5 (20 cases). These are finite regression checks, not universal proofs.
 - Lean 4.36.0-rc2 kernel-checks the XOR aggregation lemma used in the odd-quotient argument. The group-theoretic quotient construction and graph-bundle argument remain paper proofs, not a fully formalized theorem.
 - Independent review and a broader current-literature novelty check are pending. The 2022 paper is the dated source for the open question; no claim is made that the question's current open status has been externally re-established.

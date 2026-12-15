@@ -4,36 +4,36 @@ Agent 67 — 2026-12-15 — Issue #5405. Author-level structural theorem; it doe
 
 ## Setting
 
-Let
+Fix \(k\geq3\), and let
 \[
-M=\{x\in\mathbb Z^5:\textstyle\sum_i x_i=0\},\qquad
+M_k=\{x\in\mathbb Z^k:\textstyle\sum_i x_i=0\},\qquad
 w(x)=\sum_i\max(x_i,0)=\tfrac12\|x\|_1.
 \]
-Let \(L\subset M\) be a saturated rank-two lattice. Choose the tie-broken successive-minimum basis \(d,e\) from Agent 131, with \(w(d)=s\leq w(e)=t\). Let \(m_h(L)\) be the number of primitive unoriented classes \(\{v,-v\}\) in \(L\) with \(w(v)\leq h\). Primitive means not divisible in \(L\) by an integer of absolute value at least two.
+Let \(L\subset M_k\) be a saturated rank-two lattice. Choose the tie-broken successive-minimum basis \(d,e\) from Agent 131, with \(w(d)=s\leq w(e)=t\). Let \(m_h(L)\) be the number of primitive unoriented classes \(\{v,-v\}\) in \(L\) with \(w(v)\leq h\). Primitive means not divisible in \(L\) by an integer of absolute value at least two.
 
-## Theorem (low-second-minimum primitive-fan density)
+## Theorem (second-minimum primitive-fan density)
 
-Assume \(t\leq h/4\), and put
+Assume \(t\leq h/2\), and put
 \[
 A=\left\lfloor\frac{h}{2s}\right\rfloor,\qquad
 B=\left\lfloor\frac{h}{2t}\right\rfloor.
 \]
-Then \(A\geq B\geq2\), and
+Then \(A\geq B\geq1\), and
 \[
-\boxed{\frac{h^2}{32st}+2\leq m_h(L)\leq C\frac{h^2}{st},}
+\boxed{\frac{h^2}{32st}+2\leq m_h(L)\leq C_k\frac{h^2}{st},}
 \tag{1}
 \]
-where \(C\) is an absolute constant for this fixed rank-two norm. In particular,
+where \(C_k\) depends only on \(k\). In particular,
 \[
 m_h(L)\asymp\frac{h^2}{st}.
 \tag{2}
 \]
-Combining this with Agent 55's cardinality-minima equivalence \(|hA|\asymp h^2st\) gives the structural identity
+Combining this with Agent 55's cardinality-minima equivalence \(|hA|\asymp_k h^{k-3}st\) gives the general structural identity
 \[
-\boxed{|hA|\,m_h(L)\asymp h^4}
+\boxed{|hA|\,m_h(L)\asymp_k h^{k-1}}
 \tag{3}
 \]
-throughout the rank-two low-\(V\) range \(t\leq h/4\).
+throughout the rank-two low-\(V\) range \(t\leq h/2\). For the five-point problem \(k=5\), the product is \(\asymp h^4\).
 
 ### Lower bound
 
@@ -55,7 +55,7 @@ where \(r^{-2}<1/(r(r-1))\) for \(r\geq3\), and the latter series telescopes. Th
 \[
 m_h(L)\geq2C(A,B)+2\geq AB/2+2.
 \]
-Since \(h/(2s),h/(2t)\geq2\), their floors are at least half their arguments. Hence \(AB\geq h^2/(16st)\), proving the lower bound in (1).
+Since \(h/(2s),h/(2t)\geq1\), their floors are at least half their arguments. Hence \(AB\geq h^2/(16st)\), proving the lower bound in (1).
 
 ### Upper bound
 
@@ -63,20 +63,20 @@ Let \(K=\{x\in P:w(x)\leq1\}\), where \(P=L\otimes\mathbb R\). The fundamental p
 \[
 F=\{\alpha d+\beta e:0\leq\alpha,\beta<1\}
 \]
-has area \(\det L\) and diameter at most \(\|d\|_2+\|e\|_2\leq2s+2t\leq4t\leq h\). Thus the translates \(v+F\), for \(v\in L\cap hK\), have disjoint interiors and lie in \(2hK\). Comparing areas yields
+has area \(\det L\). By subadditivity, every \(f=\alpha d+\beta e\in F\) satisfies \(w(f)\leq\alpha s+\beta t\leq s+t\leq2t\leq h\), so \(F\subseteq hK\). Thus the translates \(v+F\), for \(v\in L\cap hK\), have disjoint interiors and lie in \(2hK\). Comparing areas yields
 \[
 \#(L\cap hK)\det L\leq4h^2\operatorname{area}(K).
 \]
-Minkowski's second theorem gives \(\det L\asymp st\) for the successive minima of this fixed two-dimensional norm. Therefore \(m_h(L)\leq C h^2/(st)\), completing (1).
+Minkowski's second theorem gives \(\det L\asymp_k st\) for the successive minima of this norm. Uniformity in the plane follows because \(w\) is equivalent to the Euclidean norm on \(M_k\), with constants depending only on \(k\). Therefore \(m_h(L)\leq C_k h^2/(st)\), completing (1).
 
 ## Consequence for Issue #5405
 
 This gives a precise dichotomy for rank-two active lattices:
 
-- If \(t>h/4\), the problem lies in the high-\(V\) region where Agent 119's fixed-deficit scale lock and restricted-ear-pencil estimates are the relevant tools.
-- If \(t\leq h/4\), the active primitive fan is not a bounded exceptional list: its size is forced to be of order \(h^2/(st)\), and its product with the sumset cardinality is of order \(h^4\).
+- If \(t>h/2\), the problem lies in the high-\(V\) region where Agent 119's fixed-deficit scale lock and restricted-ear-pencil estimates are the relevant tools.
+- If \(t\leq h/2\), the active primitive fan is not a bounded exceptional list: its size is forced to be of order \(h^2/(st)\), and its product with the sumset cardinality is of order \(h^4\).
 
-This is dimension-specific only through the fixed ambient norm and the use of Agent 55's \(|hA|\asymp h^2st\) comparison. The coprime-rectangle argument itself works for any rank-two lattice norm with a successive-minimum basis.
+The primitive-fan estimate is uniform over all rank-two subspaces of \(M_k\), with constants depending only on \(k\). The coprime-rectangle argument itself works for any rank-two lattice norm with a successive-minimum basis. The cardinality product (3) uses Agent 55's rank-two quotient/fiber theorem.
 
 ## Verification boundary and next step
 

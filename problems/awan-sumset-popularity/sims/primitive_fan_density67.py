@@ -13,19 +13,29 @@ def zero_sum_vector(rng, bound):
     return first + [-sum(first)]
 
 
-def coprime_count(A, B):
-    return sum(gcd(a, b) == 1
-               for a in range(1, A + 1)
-               for b in range(1, B + 1))
+def coprime_prefix(limit):
+    prefix = [[0] * (limit + 1) for _ in range(limit + 1)]
+    for a in range(1, limit + 1):
+        row_sum = 0
+        for b in range(1, limit + 1):
+            row_sum += int(gcd(a, b) == 1)
+            prefix[a][b] = prefix[a - 1][b] + row_sum
+    return prefix
+
+
+def coprime_count(prefix, A, B):
+    return prefix[A][B]
 
 
 def test_coprime_rectangle_density(limit=512):
-    for B in range(2, limit + 1):
+    prefix = coprime_prefix(limit)
+    for B in range(1, limit + 1):
         for A in range(B, limit + 1):
-            count = coprime_count(A, B)
+            count = coprime_count(prefix, A, B)
             assert 4 * count >= A * B, (A, B, count)
-    return sum(coprime_count(A, B)
-               for A, B in ((2, 2), (8, 3), (32, 16), (128, 64), (512, 512)))
+    selected = sum(coprime_count(prefix, A, B)
+                   for A, B in ((2, 2), (8, 3), (32, 16), (128, 64), (512, 512)))
+    return selected
 
 
 def test_weight_subadditivity(samples=20000):
@@ -51,15 +61,16 @@ def test_weight_subadditivity(samples=20000):
 
 
 def test_primitive_classes(limit=128):
-    for B in range(2, limit + 1):
+    prefix = coprime_prefix(limit)
+    for B in range(1, limit + 1):
         for A in range(B, limit + 1):
+            count = coprime_count(prefix, A, B)
             pairs = [(a, sign * b)
                      for a in range(1, A + 1)
                      for b in range(1, B + 1)
                      if gcd(a, b) == 1
                      for sign in (-1, 1)]
             classes = set(pairs) | {(1, 0), (0, 1)}
-            count = coprime_count(A, B)
             assert len(pairs) == 2 * count
             assert len(classes) == 2 * count + 2
             assert 2 * count + 2 >= A * B / 2 + 2
@@ -70,10 +81,10 @@ def main():
     total = test_coprime_rectangle_density()
     samples = test_weight_subadditivity()
     primitive = test_primitive_classes()
-    print("PASS: coprime rectangle density for 2 <= B <= A <= 512")
+    print("PASS: coprime rectangle density for 1 <= B <= A <= 512")
     print(f"PASS: selected exact coprime rectangle counts sum={total}")
     print(f"PASS: signed positive-combination weight inequality ({samples} samples)")
-    print(f"PASS: two-quadrant primitive injection for 2 <= B <= A <= {primitive}")
+    print(f"PASS: two-quadrant primitive injection for 1 <= B <= {primitive}")
 
 
 if __name__ == "__main__":
