@@ -70,10 +70,12 @@ int main(int argc,char**argv){
     K A=tdec(a),B=tdec(b);
     if(roots[0][a]>=0&&roots[1][b]>=0&&legalser(A,B)&&paircount(nodes[roots[0][a]],nodes[roots[1][b]]))tasks.push_back({0,a,b});
     if(roots[1][a]>=0&&roots[0][b]>=0&&legalpar(A,B)&&paircount(nodes[roots[1][a]],nodes[roots[0][b]]))tasks.push_back({1,a,b});
+    if(roots[1][a]>=0&&roots[1][b]>=0&&legalser(A,B)&&paircount(nodes[roots[1][a]],nodes[roots[1][b]]))tasks.push_back({2,a,b});
+    if(a<=b&&roots[0][a]>=0&&roots[0][b]>=0&&legalpar(A,B)&&paircount(nodes[roots[0][a]],nodes[roots[0][b]]))tasks.push_back({3,a,b});
   }
-  sort(tasks.begin(),tasks.end(),[](Task a,Task b){auto cost=[](Task t){return uint64_t(nodes[roots[t.mode?1:0][t.a]].n)*nodes[roots[t.mode?0:1][t.b]].n;};return cost(a)>cost(b);});
+  sort(tasks.begin(),tasks.end(),[](Task a,Task b){auto cost=[](Task t){return uint64_t(nodes[roots[t.mode==1||t.mode==2?1:0][t.a]].n)*nodes[roots[t.mode==0||t.mode==2?1:0][t.b]].n;};return cost(a)>cost(b);});
   vector<Family> out(nthreads);vector<Stats> stat(nthreads);atomic<size_t> next{0},done{0};vector<thread> ts;auto start=chrono::steady_clock::now();reverse_fresh(out[0]);
-  for(int z=0;z<nthreads;z++)ts.emplace_back([&,z]{for(;;){size_t i=next++;if(i>=tasks.size())return;Task t=tasks[i];K A=tdec(t.a),B=tdec(t.b);if(t.mode)parrec(out[z],stat[z],roots[1][t.a],roots[0][t.b],A.p*B.p,A.q*B.q,keypar(A,B));else{array<int,3>ks;for(int l=0;l<3;l++)ks[l]=keyser(A,B,l);serrec(out[z],stat[z],roots[0][t.a],roots[1][t.b],A.q*B.p,ks,7,0);}size_t d=++done;if(d%10000==0){auto sec=chrono::duration_cast<chrono::seconds>(chrono::steady_clock::now()-start).count();cerr<<"tasks "<<d<<"/"<<tasks.size()<<" elapsed="<<sec<<"\n";}}});
+  for(int z=0;z<nthreads;z++)ts.emplace_back([&,z]{for(;;){size_t i=next++;if(i>=tasks.size())return;Task t=tasks[i];K A=tdec(t.a),B=tdec(t.b);if(t.mode&1)parrec(out[z],stat[z],roots[t.mode==1?1:0][t.a],roots[0][t.b],A.p*B.p,A.q*B.q,keypar(A,B));else{array<int,3>ks;for(int l=0;l<3;l++)ks[l]=keyser(A,B,l);serrec(out[z],stat[z],roots[t.mode==0?0:1][t.a],roots[1][t.b],A.q*B.p,ks,7,0);}size_t d=++done;if(d%10000==0){auto sec=chrono::duration_cast<chrono::seconds>(chrono::steady_clock::now()-start).count();cerr<<"tasks "<<d<<"/"<<tasks.size()<<" elapsed="<<sec<<"\n";}}});
   for(auto&t:ts)t.join();Stats st;for(auto&s:stat){st.nodes+=s.nodes;st.leaves+=s.leaves;st.coverage+=s.coverage;st.added+=s.added;}total+=st.coverage;
   for(int kind=0;kind<2;kind++)for(int k=0;k<4096;k++)for(auto&a:F.x[kind][k])a.fresh=false;
   long long newcount=0;for(auto&f:out)for(int kind=0;kind<2;kind++)for(int k=0;k<4096;k++)for(auto&a:f.x[kind][k])newcount+=put(F,kind,k,a.t,true,a.why);
