@@ -1,0 +1,16 @@
+name: Agent58 common-chart exact diagnostics
+on:
+  push:
+    branches:
+      - ci/agent58
+    paths:
+      - 'problems/awan-sumset-popularity/sims/common_chart58.py'
+      - '.github/workflows/agent58-common-chart.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/awan-sumset-popularity/sims/common_chart58.py
