@@ -1,43 +1,41 @@
-name: Agent 69 independent Mittag-Leffler certificates
+name: Agent 69 fast kernel concrete polynomial certificates
 on:
   push:
     branches: [ci/agent69]
     paths:
       - '.github/workflows/agent69-mittag-leffler.yml'
-      - 'problems/diethelm-usman-mittag-leffler-threshold/sims/rigorous_ml69.py'
-      - 'problems/diethelm-usman-mittag-leffler-threshold/sims/MLPoly69.lean'
-      - 'problems/diethelm-usman-mittag-leffler-threshold/sims/make_lean_data69.py'
+      - 'problems/diethelm-usman-mittag-leffler-threshold/sims/MLJet69.lean'
+      - 'problems/diethelm-usman-mittag-leffler-threshold/sims/make_jet_data69.py'
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     env:
       LEAN_VERSION: 4.36.0-rc2
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          sparse-checkout: problems/diethelm-usman-mittag-leffler-threshold
-      - name: Pin reviewed and independent sources
+          sparse-checkout: |
+            problems/diethelm-usman-mittag-leffler-threshold
+            problems/chaudhary-diethelm-hashemishahraki-first-zeros
+      - name: Pin original rational inputs and generate leaf proofs
         shell: bash
         run: |
           set -euxo pipefail
-          p=problems/diethelm-usman-mittag-leffler-threshold
-          test "$(git rev-parse HEAD:$p/im-results/threshold-and-location-agent18.md)" = 4fcaa2443df517c1f58f2a0461afd16d901d540c
-          test "$(git rev-parse HEAD:$p/sims/certify_agent18.py)" = 7e83e9732ea0aa2ba1f8ce999cd30e1b84618a36
-          test "$(git rev-parse HEAD:$p/sims/rigorous_ml69.py)" = 41fd958f78ddef76942dd10bcd89433c9335ef8b
-          test "$(git rev-parse HEAD:$p/sims/MLPoly69.lean)" = 3c522f38ae7f24591c5357c0f6b08d4aa45541f8
-          test "$(git rev-parse HEAD:$p/sims/make_lean_data69.py)" = 420ab9e0a1d3104f86fe7081d956a85a2229a001
-          cp "$p/sims/rigorous_ml69.py" "$p/sims/MLPoly69.lean" "$p/sims/make_lean_data69.py" "$RUNNER_TEMP/"
-      - name: Independent rational continuum and derivative certificates
-        shell: bash
-        run: |
-          set -euxo pipefail
+          p=problems/diethelm-usman-mittag-leffler-threshold/sims
+          q=problems/chaudhary-diethelm-hashemishahraki-first-zeros/formal
+          test "$(git rev-parse HEAD:$p/rigorous_ml69.py)" = 41fd958f78ddef76942dd10bcd89433c9335ef8b
+          test "$(git rev-parse HEAD:$p/MLPoly69.lean)" = 3c522f38ae7f24591c5357c0f6b08d4aa45541f8
+          test "$(git rev-parse HEAD:$q/CDHSlope69.lean)" = 5592a8e4a363aea7a33c41b80988b0133d607541
+          test "$(git rev-parse HEAD:$p/MLJet69.lean)" = 442124d078cd10eb4e8496f71fd58075a4453746
+          test "$(git rev-parse HEAD:$p/make_jet_data69.py)" = 369fed0e2c4607750ceed6acbfca44742f24499d
+          cp "$p/rigorous_ml69.py" "$p/MLPoly69.lean" "$p/MLJet69.lean" "$p/make_jet_data69.py" "$q/CDHSlope69.lean" "$RUNNER_TEMP/"
           cd "$RUNNER_TEMP"
-          python -u rigorous_ml69.py --upper
-          python make_lean_data69.py > MLData69.lean
+          python make_jet_data69.py > MLJetData69.lean
+          test "$(git hash-object MLJetData69.lean)" = 2678ce82c39cd5b6126c627ccc0d888cfb4bc95d
       - name: Install pinned Lean
         shell: bash
         run: |
@@ -48,22 +46,26 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Kernel-check rational polynomial statements
+      - name: Kernel-check sound Horner jets and six exact concrete polynomial statements
         shell: bash
         run: |
           set -euxo pipefail
           cd "$RUNNER_TEMP"
+          export LEAN_PATH="$RUNNER_TEMP"
           lean --version
           lean --trust=0 --error=hasSorry -DwarningAsError=true -o MLPoly69.olean MLPoly69.lean
-          LEAN_PATH="$RUNNER_TEMP" lean --trust=0 --error=hasSorry -DwarningAsError=true MLData69.lean | tee lean-data.log
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o CDHSlope69.olean CDHSlope69.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o MLJet69.olean MLJet69.lean | tee jet.log
+          lean --trust=0 --error=hasSorry -DwarningAsError=true MLJetData69.lean | tee -a jet.log
           python - <<'PY'
           import re
           from pathlib import Path
           allowed={"propext","Classical.choice","Quot.sound"}
-          reports=[line for line in Path("lean-data.log").read_text().splitlines() if "depends on axioms:" in line or "does not depend on any axioms" in line]
-          assert len(reports)==6,reports
+          reports=[line for line in Path("jet.log").read_text().splitlines() if "depends on axioms:" in line or "does not depend on any axioms" in line]
+          assert len(reports)==8,reports
           for line in reports:
               m=re.search(r"depends on axioms: \[(.*?)\]",line)
               if m: assert set(x.strip() for x in m[1].split(",") if x.strip())<=allowed,line
-          print("Six kernel-checked rational polynomial inequalities; standard axioms only")
+          assert any("critical_lo_positive" in x for x in reports),reports
+          print("Six concrete polynomial statements and two generic Horner-jet soundness claims; standard axioms only")
           PY
