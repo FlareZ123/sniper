@@ -20,17 +20,17 @@ def main():
         assert len(scalar_totals) == 1
         s = next(iter(scalar_totals))
         c = phi4(z[2:])
-        # The twelve quotient-only identities see only the distinguished
-        # unordered pair, the multiset of the other four, and (s,c).
-        signature = (s, c, tuple(sorted(z[:2])), tuple(sorted(z[2:])))
+        # The twelve quotient-only identities see only (s,c) and the
+        # distinguished unordered pair; the other four enter only through c.
+        signature = (s, c, tuple(sorted(z[:2])))
         signatures[signature] += 1
         ordered += 1
 
     assert ordered == 23280
-    assert len(signatures) == 940
-    assert max(signatures.values()) == 48
+    assert len(signatures) == 152
+    assert max(signatures.values()) == 432
     by_local_type = Counter()
-    for (s, c, _, _), multiplicity in signatures.items():
+    for (s, c, _), multiplicity in signatures.items():
         by_local_type[s, c] += multiplicity
     assert by_local_type == Counter({(1, 2): 8064, (1, 1): 7344,
                                      (1, 0): 4992, (0, 1): 1728,
@@ -40,11 +40,11 @@ def main():
     pair_counts = Counter()
     signature_pairs = 0
     for i, (left, left_weight) in enumerate(items):
-        s, c, pair, _ = left
+        s, c, pair = left
         if c not in (1, 2):
             continue
         for right, right_weight in items[i:]:
-            s2, c2, pair2, _ = right
+            s2, c2, pair2 = right
             if c2 != c or phi4((*pair, *pair2)) != (c - 1) % 3:
                 continue
             signature_pairs += 1
@@ -60,7 +60,7 @@ def main():
         (2, 1, 0): 3428352, (2, 1, 1): 22947840,
     })
     assert pair_counts == expected
-    assert signature_pairs == 37104
+    assert signature_pairs == 1182
     assert sum(pair_counts.values()) == 50932800
     print('ordered six-tuples:', ordered)
     print('distinct quotient signatures:', len(signatures))
