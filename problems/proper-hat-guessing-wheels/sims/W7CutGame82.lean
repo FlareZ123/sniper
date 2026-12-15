@@ -126,7 +126,7 @@ theorem pairBadWord_of_unhit (g : Rule) (h k : Q) (w : Word)
 
 /-- Any winning seven-rim rule induces, for every absent-hub pair,
     the two reachability cuts of the seven-phase pair graph. -/
-theorem winning_pair_has_cuts (g : Rule) (hw : Wins g) (h k : Q) (hne : h ≠ k) :
+theorem pair_condition_has_cuts (g : Rule) (hpair : PairCondition g) (h k : Q) (hne : h ≠ k) :
     ∃ P Q, W7Cut105.Cut (W7Cut105.Edge (pairBadEdge g h k)) P Q := by
   apply (W7Cut105.cut_iff_no_bad_word (H := pairBadEdge g h k)).2
   rintro ⟨a,b,c,d,e,f,z,p0,p1,p2,p3,p4,p5,p6,m0,m1,m2,m3,m4,m5,m6⟩
@@ -206,20 +206,25 @@ theorem winning_pair_has_cuts (g : Rule) (hw : Wins g) (h k : Q) (hne : h ≠ k)
       (by simpa [hit,r4,n4,w3,w5,w4] using ⟨miss4H,miss4K⟩)
       (by simpa [hit,r5,n5,w4,w6,w5] using ⟨miss5H,miss5K⟩)
       (by simpa [hit,r6,n6,w5,w0,w6] using ⟨miss6H,miss6K⟩) i
-  obtain ⟨i, hi⟩ := (pairCriterion g).mp hw w h k hp hh hk hne
+  obtain ⟨i, hi⟩ := hpair w h k hp hh hk hne
   rcases hi with hi | hi
   · exact (noHits i).1 hi
   · exact (noHits i).2 hi
 
-/-- The abstract pair-cut criterion is exactly equivalent to the original
-    pairwise winning condition; the two-cut extension loses no strategies. -/
-theorem wins_iff_all_pair_cuts (g : Rule) :
-    Wins g ↔ ∀ h k, h ≠ k → ∃ P Q, W7Cut105.Cut (W7Cut105.Edge (pairBadEdge g h k)) P Q := by
+/-- The pairwise necessary condition used by the W7 reduction. -/
+def PairCondition (g : Rule) : Prop :=
+  ∀ w h k, proper w → absent w h → absent w k → h ≠ k →
+    ∃ i, hit g w h i ∨ hit g w k i
+
+/-- The abstract pair-cut criterion is exactly equivalent to PairCondition;
+    this theorem does not identify the pairwise relaxation with full game wins. -/
+theorem pair_condition_iff_all_pair_cuts (g : Rule) :
+    PairCondition g ↔ ∀ h k, h ≠ k →
+      ∃ P Q, W7Cut105.Cut (W7Cut105.Edge (pairBadEdge g h k)) P Q := by
   constructor
-  · intro hw h k hne
-    exact winning_pair_has_cuts g hw h k hne
-  · intro hc
-    apply (pairCriterion g).mpr
+  · intro hpair h k hne
+    exact pair_condition_has_cuts g hpair h k hne
+  · intro hcuts
     intro w h k hp hh hk hne
     by_cases hhit : ∃ i, hit g w h i ∨ hit g w k i
     · exact hhit
@@ -231,10 +236,10 @@ theorem wins_iff_all_pair_cuts (g : Rule) :
         · intro hi
           exact hhit ⟨i, Or.inr hi⟩
       have bad := pairBadWord_of_unhit g h k w hp hh hk noHits
-      obtain ⟨P,Q,hcut⟩ := hc h k hne
+      obtain ⟨P,Q,hcut⟩ := hcuts h k hne
       have noBad := (W7Cut105.cut_iff_no_bad_word (H := pairBadEdge g h k)).1 ⟨P,Q,hcut⟩
       exact False.elim (noBad bad)
 
-#print axioms wins_iff_all_pair_cuts
+#print axioms pair_condition_iff_all_pair_cuts
 
 end W7CutGame82
