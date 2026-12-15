@@ -1,0 +1,19 @@
+name: Agent119 separable one-deficit gluing
+on:
+  push:
+    branches: [ci/agent119]
+    paths:
+      - 'problems/mcnamara-steingrimsson-diminution/sims/separable_deficit_agent119.py'
+      - '.github/workflows/agent119-separable-deficit.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python problems/mcnamara-steingrimsson-diminution/sims/separable_deficit_agent119.py
