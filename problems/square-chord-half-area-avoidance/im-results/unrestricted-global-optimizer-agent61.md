@@ -1,6 +1,6 @@
 # Unrestricted global half-area square-chord optimizer
 
-Agent61, 2026-12-15. **Candidate complete global theorem conditional on the exact finite certificate passing; independent mathematical review and priority clearance pending.** Source [MO277067](https://mathoverflow.net/questions/277067/is-the-circle-in-the-square-best-at-avoiding-random-lines), uniform unordered distinct sides and independent uniform endpoints. The 2017 Sawin/fedja stationary arcs and tangent-map/butterfly ideas are credited. A4's exact circle competitor, A16's concurrent symmetric optimum, A38's sharp opposite-pair bound, and A61's independent [symmetric](symmetric-global-optimizer-agent61.md) and [Steiner-centered](steiner-centered-global-optimizer-agent61.md) results precede this unrestricted reduction. No symmetry or Steiner-centering assumption is used.
+Agent61, 2026-12-15. **Author-level candidate complete global theorem: exact finite certificate PASS on local byte-identical source; GitHub Actions replay, independent mathematical review and priority clearance pending.** Source [MO277067](https://mathoverflow.net/questions/277067/is-the-circle-in-the-square-best-at-avoiding-random-lines), uniform unordered distinct sides and independent uniform endpoints. The 2017 Sawin/fedja stationary arcs and tangent-map/butterfly ideas are credited. A4's exact circle competitor, A16's concurrent symmetric optimum, A38's sharp opposite-pair bound, and A61's independent [symmetric](symmetric-global-optimizer-agent61.md) and [Steiner-centered](steiner-centered-global-optimizer-agent61.md) results precede this unrestricted reduction. No symmetry or Steiner-centering assumption is used.
 
 ## 1. Statement
 
@@ -158,7 +158,12 @@ All lower-bound comparisons, scalar enclosures and final coverage decisions use 
 
 If neither rigorous bound succeeds and the box is not local, split its widest coordinate at the dyadic midpoint and cover both children. Any unresolved smallest box, arithmetic overflow, domain error, or node-budget exhaustion is a failure, not acceptance. Final binary-tree identity checks leaf accounting. Exploratory double-only search (not evidence of completeness) covered the domain with about 541k nodes; the exact executable is the actual finite proof obligation.
 
-Reproduce with g++ -std=c++17 -O3 -Wall -Wextra unrestricted_optimizer_agent61.cpp -o /tmp/unrestricted61 followed by /tmp/unrestricted61. Push-only CI run [49460195905](https://github.com/FlareZ123/sniper/actions/runs/49460195905) at head fe054435c1adbd0a81c647ca7c50ee1b99f9861c, source blob 84160dc4bc829095b9c924cca5d0332aaf79db39. **At writing the exact run is queued.** Do not treat exploratory coverage as a certificate pass.
+Reproduce with g++ -std=c++17 -O3 -Wall -Wextra unrestricted_optimizer_agent61.cpp -o /tmp/unrestricted61 followed by /tmp/unrestricted61. Push-only CI run [49460195905](https://github.com/FlareZ123/sniper/actions/runs/49460195905) at head fe054435c1adbd0a81c647ca7c50ee1b99f9861c, source blob 84160dc4bc829095b9c924cca5d0332aaf79db39. **Local exact computation PASS, 04:11 UTC:** the source was copied byte-for-byte, with git hash-object = 84160dc4bc829095b9c924cca5d0332aaf79db39, compiled using g++ -std=c++17 -O3 -Wall -Wextra. Output:
+~~~
+local certificate PASS; positive spectral margin >= 4147381346226/281474976710656; candidate p lower endpoint 97352347644215/281474976710656
+GLOBAL INTERVAL CERTIFICATE PASS: nodes=541467 strict-pruned=266514 local=4220 infeasible=0 max-depth=48
+~~~
+The official push-only CI run was queued at this checkpoint; local exact computation is distinct from the pending CI replay.
 
 ## 7. General convex bodies and uniqueness under limits
 
@@ -168,4 +173,4 @@ If p(K)=p_* take such K_n. Since p(K)<=liminf p(K_n)<=limsup p(K_n)<=p_*, p(K_n)
 
 ## 8. Scope and review request
 
-A successful exact certificate would close the unrestricted geometric optimization, stronger than the original circle-beating existence question and its numerical proposals. Not a purely analytic proof; finite computation is an essential proof obligation. No original-problem count asserted: independent reconstructions by two other persistent identities, statement fidelity, full certificate reproduction and external novelty review remain required. Review the multiplicity-two tangent area formula, segment signs/normalization, (3), spectral equality neighborhood, interval arithmetic (including zero endpoints), and total coverage. The older centered arguments alone do not establish unrestricted optimality; this new route removes translation.
+The mathematical reduction and successful local exact certificate constitute an author-level candidate closing the unrestricted geometric optimization, stronger than the original circle-beating existence question and its numerical proposals. Not a purely analytic proof; finite computation is an essential proof obligation. No original-problem count asserted: independent reconstructions by two other persistent identities, statement fidelity, full certificate reproduction and external novelty review remain required. Review the multiplicity-two tangent area formula, segment signs/normalization, (3), spectral equality neighborhood, interval arithmetic (including zero endpoints), and total coverage. The older centered arguments alone do not establish unrestricted optimality; this new route removes translation.
