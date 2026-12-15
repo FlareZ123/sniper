@@ -1,19 +1,18 @@
 # A stronger cross-spine valuation bound for positive dense caterpillars
 
-**Status: proved analytically; Lean-checked core inequalities; exact transfer regression pending hosted CI.** This is a partial theorem for the fourth principal specialization, not a reconstruction theorem.
+**Status: exact valuation formula proved analytically; Lean-checked core inequalities; exact transfer regression pending hosted CI.** This is a partial theorem for the fourth principal specialization, not a reconstruction theorem.
 
 ## Statement
 
-Let a caterpillar have (s\geq 6) non-leaf spine vertices, with at least two leaves attached to every spine vertex. In
+Let a caterpillar have \(s\geq 6\) non-leaf spine vertices, with at least two leaves attached to every spine vertex. In
 \[
 F_4(q)=[t^4]Z_T(1,q,q^2,q^3,0,\ldots;t),
 \]
-every nonzero coefficient ([q^d]F_4(q)) has
+the valuation is exactly
 \[
-d\geq s+\lfloor s/2\rfloor+1.
+\operatorname{val}(F_4)=s+\lfloor s/2\rfloor+1.
 \]
-Equivalently, every proper vertex-colouring using all four colours (0,1,2,3) has total colour weight at least this bound. This strengthens the earlier universal (s+3) bound in the dense-leaf regime. For (s=6), it gives (d\geq10), agreeing with the exact transfer-DP valuation 10 for leaf vector ((2,2,2,2,2,2)).
-
+The lower bound is the block-cost argument below. For equality, colour the spine \(1,2,1,3,1,2,1,2,\ldots\), putting colour 1 at every odd position, colour 3 at the second even position, and colour 2 at every other even position; colour every leaf 0. This is a proper surjective four-colouring and its weight is \(s+\lfloor s/2\rfloor+1\). Thus the first nonzero coefficient has a precisely determined degree throughout this dense-leaf regime. This strengthens the earlier universal \(s+3\) lower bound. For \(s=6\), it gives valuation 10, agreeing with the exact transfer-DP result for leaf vector \((2,2,2,2,2,2)\).
 ## Proof
 
 Write the spine colours as (c_1,\ldots,c_s\in\{0,1,2,3\}), and let (y_{ij}\in\{0,1,2,3\}) be the colours on the (L_i\geq2) leaves attached at spine position (i). Properness gives (y_{ij}\ne c_i), and adjacent spine colours differ.
