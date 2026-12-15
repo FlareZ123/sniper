@@ -1,0 +1,41 @@
+name: Agent128 arbitrary-profile exact Ferrers DP
+on:
+  push:
+    branches:
+      - ci/agent128
+    paths:
+      - '.github/workflows/agent128-alon-defant-profile.yml'
+      - 'problems/alon-defant-multipartite-irredundance/sims/AD128Profile.lean.gz'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/alon-defant-multipartite-irredundance/sims/
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel-check all-order exact Ferrers DP
+        run: |
+          set -euo pipefail
+          cd problems/alon-defant-multipartite-irredundance/sims/
+          test "$(git hash-object AD128Profile.lean.gz)" = d089dce85df548c5e7134fb46186fff720a089f5
+          gzip -dc AD128Profile.lean.gz > AD128Profile.lean
+          test "$(git hash-object AD128Profile.lean)" = 05b4a625afb45ae39703badacfa269d4849da545
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o AD128Profile.olean AD128Profile.lean | tee /tmp/ad128profile.txt
+          LEAN_PATH=. leanchecker AD128Profile
+          python3 -c 'import re; t=open("/tmp/ad128profile.txt").read(); a=re.findall(r"depends on axioms: \[(.*?)\]",t); assert len(a)==10 and all(set(x.split(", "))==set(["propext","Classical.choice","Quot.sound"]) for x in a),a; print("ten strict exact-DP axiom reports PASS")'
