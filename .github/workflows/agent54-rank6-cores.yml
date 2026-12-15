@@ -1,0 +1,18 @@
+name: Agent54 rank-six extremal support core census
+on:
+  push:
+    branches: [ci/agent54]
+    paths:
+      - 'problems/triangle-free-matrix-rank/sims/rank6_cores54.cpp'
+      - '.github/workflows/agent54-rank6-cores.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/triangle-free-matrix-rank
+      - run: |
+          g++ -std=c++17 -O3 problems/triangle-free-matrix-rank/sims/rank6_cores54.cpp -o /tmp/rank6cores
+          /tmp/rank6cores
