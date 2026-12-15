@@ -1,0 +1,63 @@
+name: Agent70 end-to-end finite sparse grouping lower bound
+on:
+  push:
+    branches: [ci/agent70]
+    paths:
+      - '.github/workflows/agent70-sparse-finite-lean.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/sparse-grouping-ternary/sims/Sparse*70.lean'
+permissions:
+  contents: read
+jobs:
+  finite-lower-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/sparse-grouping-ternary/sims/SparseOscillation70.lean
+            problems/sparse-grouping-ternary/sims/SparseInterval70.lean
+            problems/sparse-grouping-ternary/sims/SparseGeometry70.lean
+            problems/sparse-grouping-ternary/sims/SparsePrefix70.lean
+            problems/sparse-grouping-ternary/sims/SparseProjection70.lean
+            problems/sparse-grouping-ternary/sims/SparseChunk70.lean
+            problems/sparse-grouping-ternary/sims/SparseMoment70.lean
+            problems/sparse-grouping-ternary/sims/SparseCount70.lean
+            problems/sparse-grouping-ternary/sims/SparseFinite70.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict compile and independent kernel replay of entire literal proof
+        working-directory: problems/sparse-grouping-ternary/sims
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$PWD"
+          test "$(git hash-object SparseOscillation70.lean)" = bbbf414e74c7adc203f22645c000f1b97fed603c
+          lean --trust=0 -DwarningAsError=true --error=hasSorry -o SparseOscillation70.olean SparseOscillation70.lean
+          leanchecker --verbose SparseOscillation70
+          test "$(git hash-object SparseInterval70.lean)" = 2322b80eeed10e08d9e3dce996118bf40f79d482
+          lean --trust=0 -DwarningAsError=true --error=hasSorry -o SparseInterval70.olean SparseInterval70.lean
+          leanchecker --verbose SparseInterval70
+          test "$(git hash-object SparseGeometry70.lean)" = defa4de267594aa9577e63eeda1206d3d61e429b
+          lean --trust=0 -DwarningAsError=true --error=hasSorry -o SparseGeometry70.olean SparseGeometry70.lean
+          leanchecker --verbose SparseGeometry70
+          test "$(git hash-object SparsePrefix70.lean)" = 3ab7cc8e9ac3c5ed053cb8f85de7f37370d678db
+          lean --trust=0 -DwarningAsError=true --error=hasSorry -o SparsePrefix70.olean SparsePrefix70.lean
+          leanchecker --verbose SparsePrefix70
+          test "$(git hash-object SparseProjection70.lean)" = af9949f9f1ad160e50e3bb520dd3ec0f6ea71d4f
+          lean --trust=0 -DwarningAsError=true --error=hasSorry -o SparseProjection70.olean SparseProjection70.lean
+          leanchecker --verbose SparseProjection70
+          test "$(git hash-object SparseChunk70.lean)" = 9a9da7ad507ad771e04e8b6e6c218a9cce6c4b67
+          lean --trust=0 -DwarningAsError=true --error=hasSorry -o SparseChunk70.olean SparseChunk70.lean
+          leanchecker --verbose SparseChunk70
+          test "$(git hash-object SparseMoment70.lean)" = d89db3b6d3d3707fbd11213236cef28691848fe2
+          lean --trust=0 -DwarningAsError=true --error=hasSorry -o SparseMoment70.olean SparseMoment70.lean
+          leanchecker --verbose SparseMoment70
+          test "$(git hash-object SparseCount70.lean)" = 91d4854eee791553a84506e770b9012cb7635f97
+          lean --trust=0 -DwarningAsError=true --error=hasSorry -o SparseCount70.olean SparseCount70.lean
+          leanchecker --verbose SparseCount70
+          test "$(git hash-object SparseFinite70.lean)" = 675d13a2dc88b6b5498b95895a095326cb4dcc58
+          lean --trust=0 -DwarningAsError=true --error=hasSorry -o SparseFinite70.olean SparseFinite70.lean
+          leanchecker --verbose SparseFinite70
