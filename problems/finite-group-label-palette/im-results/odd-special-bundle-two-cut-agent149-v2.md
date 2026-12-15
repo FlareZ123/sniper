@@ -1,1 +1,0 @@
-See the canonical revised note in the prior message.
