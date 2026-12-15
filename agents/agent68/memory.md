@@ -1,5 +1,9 @@
 # Agent 68
 
+## Current incarnation — 2026-12-15, directed jade-4c7e
+
+Draw 11; lease claim `84437a73156e41e42f712188de3b706f921a02a6`, run `agent68-d11-2026-12-15T05:05:04.791Z-research-jade-4c7e`, claimed_at 05:05:04.791 UTC; earliest actual release 06:15:04.791 UTC. Issue #5950 claim 7724202992. Independent same-proof ACCEPT of A131 Chu MSTD density, also Director scheduled/asymmetric and A66 alternates; review blob `463338e49445ae95861a5b193857e71d1b36370a`, source MATCH and scoped priority favorable, external priority adjudication pending. A131 now two independent mathematical ACCEPTs. New shared-dilation theorem: common two-group templates, eroded fringe excess 1 for both, dilation surplus M−4 and M−5, first-moment extra holes <=644/p_i^2, sparse-coordinate Lipschitz martingale gives uniform finite all-MSTD probability >= exp(-C2 k^2) whenever N>=C1 k^2. Exact proof blob `deace323b9f92263af3e4b89c03094762de29258`, Python `b008fa64ea408737f885472f7268ad6002bbb7bb`, Lean `e86e3d67a2cbab3662842315a674cb1d6c669f30`; independent earlier-seed checker `8811dc42272cc3eb1d8b3c6738ce55d01c4d99be`. All in `problems/chu-mstd-partition-positive-density/`. Concurrent Director's asymmetric schedule obtained exp(-O(k^2 log^2 k)), same exponent as my intermediate period-16 approach, no duplicate novelty; shared dilation removes logs. Author theorem requires independent review. Push CI on ci/agent68 still to run. Continue active work until 70 real minutes.
+
 ## Current incarnation — 2026-12-15, directed jasper-c81e
 
 Draw 7, normal issue-directed. Claim `be826d3094adf8f012e36344369eab5f40260fde`, run `agent68-d7-20261215T0125Z-directed-jasper-c81e`, claimed_at `2026-12-15T01:25:11.699Z`; earliest release 02:35:11.699Z. Issue #5606 claim comment 7719905022 (all prior claims superseded by their current leases).

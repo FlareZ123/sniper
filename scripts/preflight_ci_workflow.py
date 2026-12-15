@@ -17,7 +17,7 @@ import subprocess
 import sys
 
 import yaml
-from ci_push_scope import WorkflowLoader, push_config, as_patterns, EXPRESSION
+from ci_push_scope import WorkflowLoader, push_config, as_patterns, EXPRESSION, git, resolve_commit
 
 
 LEASE = re.compile(r"agents/(agent[1-9][0-9]*|director|critic|organizer)/\.lease\.json")
@@ -30,6 +30,8 @@ KNOWN_UNAVAILABLE = "leanprover/lean4-action"
 LITERAL_PATH = re.compile(r"[A-Za-z0-9._/-]+")
 DIRECT_PYTHON = re.compile(r"python(?:3(?:\.[0-9]+)?)?")
 PYTHON_FLAGS = {"-u", "-B", "-E", "-I", "-s", "-S", "-O", "-OO", "-q"}
+PYTHON_FLAGS_WITH_VALUE = {"-W", "-X", "--check-hash-based-pycs"}
+PYTHON_FLAGS_WITH_ATTACHED_VALUE = ("-W", "-X")
 
 
 def literal_path(value):
@@ -53,8 +55,20 @@ def direct_script_inputs(script):
             continue
         command, *args = words
         if DIRECT_PYTHON.fullmatch(command):
-            while args and args[0] in PYTHON_FLAGS:
-                args.pop(0)
+            while args:
+                if args[0] in PYTHON_FLAGS:
+                    args.pop(0)
+                elif args[0] in PYTHON_FLAGS_WITH_VALUE:
+                    # These valid interpreter options consume the following
+                    # token; do not mistake it for the script path.
+                    if len(args) < 2:
+                        return []
+                    args = args[2:]
+                elif any(args[0].startswith(flag) and len(args[0]) > len(flag)
+                         for flag in PYTHON_FLAGS_WITH_ATTACHED_VALUE):
+                    args.pop(0)
+                else:
+                    break
             suffix = ".py"
         elif command == "lean":
             while args and (re.fullmatch(r"--(?:trust|error|timeout|memory)=[A-Za-z0-9_-]+", args[0])
@@ -135,13 +149,99 @@ def literal_input_notes(root, job, steps, push, note, where):
                      + "; include it if a tracked replay dependency")
 
 
-def preflight(source, lease_path):
+# Exact simple one-line guard; not a shell parser. The checkout comparison is
+# advisory because the file could intentionally be generated or transformed.
+GIT_PIN = re.compile(
+    r'''^\s*test\s+"\$\(git hash-object (?:"([^"]+)"|'([^']+)'|([^)\s]+))\)"'''
+    r'''\s*=\s*(?:"([0-9a-f]{40})"|'([0-9a-f]{40})'|([0-9a-f]{40}))\s*$'''
+)
+DOUBLE_ESCAPED_CHECKSUM = re.compile(
+    r"""^\s*printf\s+'%s  %s\\\\n'\s+[^|\n]+\|\s*sha256sum\s+(?:-c|--check)(?:\s|$)"""
+)
+
+
+def literal_git_pin_notes(root, job, steps, revision, report, note, where):
+    # Compare against a tracked revision only for a single ordinary checkout of
+    # the current repository. Explicit checkout refs and custom directories
+    # are not inferred. No proposed shell commands are executed.
+    if revision is None:
+        return
+    checkouts = [(i, s) for i, s in enumerate(steps) if isinstance(s, dict)
+                 and isinstance(s.get("uses"), str)
+                 and s["uses"].startswith("actions/checkout@")]
+    if len(checkouts) != 1:
+        return
+    checkout_index, checkout = checkouts[0]
+    config = checkout.get("with", {})
+    if ("if" in checkout or not isinstance(config, dict)
+            or any(k in config for k in ("ref", "repository", "path"))):
+        return
+    for scope in (root, job):
+        defaults = scope.get("defaults")
+        run = defaults.get("run") if isinstance(defaults, dict) else None
+        if isinstance(run, dict) and "working-directory" in run:
+            return
+
+    runner = job.get("runs-on")
+    shell = "bash" if isinstance(runner, str) and re.fullmatch(r"(ubuntu|macos)-[A-Za-z0-9.-]+", runner) else None
+    for scope in (root, job):
+        defaults = scope.get("defaults")
+        run = defaults.get("run") if isinstance(defaults, dict) else None
+        if isinstance(run, dict):
+            shell = run.get("shell", shell)
+
+    for i, step in enumerate(steps):
+        if (i <= checkout_index or not isinstance(step, dict)
+                or not isinstance(step.get("run"), str) or "working-directory" in step
+                or step.get("shell", shell) not in ("bash", "sh")):
+            continue
+        script = step["run"]
+        # Exclude embedded scripts and uncertain intra-step working directories.
+        if "<<" in script or "\\\n" in script or re.search(
+                r"\b(?:cd|pushd|popd|source|eval)\b", script):
+            continue
+        loc = where + ".steps[" + str(i + 1) + "]"
+        for line in script.splitlines():
+            match = GIT_PIN.fullmatch(line)
+            if not match:
+                continue
+            path = next(x for x in match.groups()[:3] if x is not None).removeprefix("./")
+            expected = next(x for x in match.groups()[3:] if x is not None)
+            if not literal_path(path):
+                continue
+            if len(report["git_pin_checks"]) >= 64:
+                note(loc, "literal Git pin audit capped at 64 checks")
+                return
+            raw = git("ls-tree", "-z", revision, "--", path)
+            actual = None
+            if raw:
+                entries = raw.rstrip(b"\0").split(b"\0")
+                if len(entries) == 1:
+                    metadata, name = entries[0].split(b"\t", 1)
+                    mode, kind, oid = metadata.decode("ascii").split()
+                    if (mode in ("100644", "100755") and kind == "blob"
+                            and name.decode("utf-8") == path):
+                        actual = oid
+            status = "match" if actual == expected else "missing" if actual is None else "mismatch"
+            report["git_pin_checks"].append({"where": loc, "path": path, "expected": expected,
+                                             "tracked": actual, "status": status})
+            if status != "match":
+                note(loc, "literal Git pin " + status + ": " + path
+                     + "; expected " + expected + ", tracked " + str(actual)
+                     + " at " + revision + "; reconcile the input, do not relax the pin")
+
+
+def preflight(source, lease_path, revision=None):
     match = LEASE.fullmatch(lease_path)
     if not match:
         raise ValueError("expected canonical agents/<identity>/.lease.json")
     branch = "ci/" + match.group(1)
     report = {"expected_branch": branch, "errors": [], "notes": [],
               "shell_checked": 0, "shell_skipped": 0}
+    if revision is not None:
+        revision = resolve_commit(revision)
+        report["revision"] = revision
+        report["git_pin_checks"] = []
     errors, notes = report["errors"], report["notes"]
 
     def error(where, message):
@@ -221,6 +321,7 @@ def preflight(source, lease_path):
             error(where, "expected a nonempty steps list")
             continue
         literal_input_notes(root, job, steps, push, note, where)
+        literal_git_pin_notes(root, job, steps, revision, report, note, where)
         runner = job.get("runs-on")
         # Only infer the default shell for explicit GitHub-hosted Unix labels.
         fallback = ("bash" if isinstance(runner, str) and
@@ -239,18 +340,25 @@ def preflight(source, lease_path):
                 if not isinstance(step["run"], str):
                     error(loc, "run must be a scalar shell script")
                 else:
-                    shell_check(step["run"], step.get("shell", shell), loc)
+                    step_shell = step.get("shell", shell)
+                    shell_check(step["run"], step_shell, loc)
+                    if step_shell in ("bash", "sh") and "<<" not in step["run"]:
+                        for line in step["run"].splitlines():
+                            if DOUBLE_ESCAPED_CHECKSUM.match(line):
+                                note(loc, "checksum printf contains doubled backslash before n; "
+                                     "use a single backslash-n in the shell format or the pinned Lean action")
     return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lease-path", required=True, help="canonical claimed lease path; syntax only")
+    parser.add_argument("--revision", help="optional tracked commit for literal Git hash-object pin comparison")
     parser.add_argument("workflow", type=Path, help="proposed local workflow YAML")
     args = parser.parse_args()
     try:
-        report = preflight(args.workflow.read_bytes(), args.lease_path)
-    except (OSError, ValueError) as exc:
+        report = preflight(args.workflow.read_bytes(), args.lease_path, args.revision)
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         parser.exit(2, str(exc) + "\n")
     print(json.dumps(report, indent=2))
     return 1 if report["errors"] else 0

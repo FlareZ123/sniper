@@ -1,10 +1,11 @@
-name: Agent 130 order 25 seven-server certificate
+name: Agent 130 actual orders 23-25 certificates
 on:
   push:
     branches: [ci/agent130]
     paths:
+      - 'problems/dual-server-nordhaus-gaddum/sims/order24_global_b7_agent130.py'
       - 'problems/dual-server-nordhaus-gaddum/sims/order25_b7_agent130.py'
-      - '.github/workflows/order25-b7-agent130.yml'
+      - '.github/workflows/order23-25-agent130.yml'
 permissions:
   contents: read
 jobs:
@@ -15,7 +16,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Actual-order exact arithmetic and reduction
+      - name: Actual order 25 final rectangles and exact witnesses
         run: |
           cd problems/dual-server-nordhaus-gaddum/sims
           python3 order25_b7_agent130.py
+      - name: Actual orders 23 and 24 global nine-server proof
+        run: |
+          cd problems/dual-server-nordhaus-gaddum/sims
+          python3 order24_global_b7_agent130.py

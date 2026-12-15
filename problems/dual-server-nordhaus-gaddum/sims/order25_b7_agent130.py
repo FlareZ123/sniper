@@ -30,7 +30,7 @@ def verify_caps():
     for y,c in enumerate(CAP):
         assert all(repair(8,3,2,1,x,y)<=4 for x in range(c+1)), (y,c)
     for r,s,x,y in [(3,1,2,4),(2,1,5,5),(3,0,0,11),(3,1,0,7),
-                     (3,1,0,9),(3,0,0,15)]:
+                     (3,1,0,9),(3,0,0,15),(2,0,3,12)]:
         assert all(repair(9,4,r,s,i,j)<=7-r-s
                    for i in range(x+1) for j in range(y+1))
     print("PASS actual-order monochromatic caps, recolor caps and (9,4) rectangles",flush=True)

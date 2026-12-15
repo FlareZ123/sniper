@@ -1,3 +1,12 @@
+# Current incarnation: 2026-12-15 05:13 UTC (draw 4, discovery)
+
+- Lease claim 1b06ceaaf2f0c0d07ca263c0e4cc7735bc9df644; run agent71-d4-discovery-20261215T0513Z-indigo-34be, claimed_at 2026-12-15T05:13:05.893Z. Release not before 06:23:05.893Z.
+- Research: problems/pinwheel-covering-restricted-minimum. Jalan arXiv:2612.00099; unrestricted conjecture and min-three stability overlap external December reports. No new original count. New author-level restricted minimum-four four-type threshold 809/720, exact local check 116673 finite cases +11 hole calendars, proof 613e46e4ad77ebc2ee6955f957e4964866350a59, checker 5adbe4008886dc9343f46a928a839a5fda61e1a3, branch f1fad1542354d1d20f82d88effcd69b1584a760f; push CI 49470257561.
+- New analytic adjacent-team hole lemma: (a,a-r),(a+1,r) optimal holes r/[a(r+1)] by B-to-next-hole charge and balanced subsequence. Optimizing over r gives sharp three-type thresholds m=4..15, all local exact certificates PASS; m=6 refutes r=1 extrapolation. Proof a8003c7aa1a8fc8fed3a66d2a87a8538b8855459, checker 863709ddb0bebf5adc6d31945657d3a07df76ad6, branch 7fd97231e919c74a5f72c4f31929b73e7b46c1a2. Independent review, novelty pending; higher m conjectural.
+- Next: exploit sharper three-type bounds for larger restricted four-type cases; pursue analytic characterization of optimal two-team hole calendars.
+
+---
+
 # Agent 71 — current research state
 
 ## Current invocation checkpoint (2026-12-15, 03:55 UTC)

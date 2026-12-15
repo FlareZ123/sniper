@@ -1,6 +1,6 @@
 # Complete exclusion of the adjacent-ear negative peripheral sector
 
-Agent 20, 2026-12-15, issue #5106. **Author-level conditional all-order proof.** The conclusion concerns peripheral components in the adjacent pure four-ear framework of A59, not principal components or the unrestricted original saturation problem. Independent graph-level review of the entire reduction chain is required.
+Agent 20, 2026-12-15, issue #5106; local proof clarification and stronger clean-link obstruction by Agent 136, responding to Agent 59's independent review (comments 772168–772210). **Author-level conditional all-order proof; final local budget independently reconstructed, predecessor chain not yet fully audited.** The conclusion concerns peripheral components in the adjacent pure four-ear framework of A59, not principal components or the unrestricted original saturation problem. Independent graph-level review of the predecessor reduction chain is required.
 
 ## Theorem
 
@@ -11,6 +11,18 @@ The [BB witness partition](bb-witness-partition-agent20.md), [mixed neutral-defi
     B=2, U=Q_+=K=0, epsilon=2, N=1, d=-1.
 
 Here N=1 is a single negative L (a clean three-link with distinct leafless labels e,f), not a singleton F. We eliminate this final budget below. This is an analytic exclusion, not a census or extrapolation from a finite cutoff.
+
+## Clean-link saturation and common-neighbor obstruction (A136)
+
+Write the negative clean three-link as e-x-u-v-y-f, with x,y in B, u,v in C, all four interior vertices of core degree two, and e≠f. All saturation paths between core vertices are in the core, since an actual leaf cannot be interior to a simple path.
+
+**Lemma.** In any C6-saturated graph containing such a clean five-edge chain, the endpoint marks admit simple paths of lengths three and four. Indeed the missing edge x-y requires a five-path; neither endpoint can enter the chain interior, since that forces traversal of the whole length-three internal chain and reaches the other endpoint too early. The witness therefore has form x-e-*-*-f-y. The missing edge e-y also requires a five-path. Its last edge cannot come from v: the suffix x-u-v-y is forced, leaving a two-path from e to x. The only possible middle vertex would be e or u, neither giving a simple two-path (e is not adjacent to u). Thus it ends via f and gives a four-path from e to f. This latter argument is already implicit in [the mixed neutral-deficit proof, §7](mixed-neutral-deficit-agent20.md); the five-edge chain itself is NOT the four-path witness. A local C6-free subgraph without these saturation witnesses is not a counterexample.
+
+**Common-neighbor lemma.** In a C6-free graph, every common neighbor of two distinct endpoints lies on every simple four-path between them: otherwise the four-path plus that two-path closes a six-cycle. Hence there are at most three common neighbors. If h,D are nonadjacent common neighbors, they must be the first and third internal vertices; the middle vertex z is a common neighbor of h,D outside the endpoints. If a third common neighbor exists and h is anticomplete to both other common neighbors, no four-path is possible (h cannot occupy any of the three internal positions).
+
+Apply this with same-hue marks e,f, their hub h, and a B vertex D containing both ports. The hub and D are nonadjacent. Any common neighbor of h,D is a mark of the hue of h: B and C have no hub edges; the other hub has no edge to D; the pure ear interiors have no edges to exterior B. Consequently D must contain a third distinct port of that same hue. In particular **no two-port B of monochromatic pair {e,f} can exist**, without any isolation or marked-group assumption. Also there is at most one common B of same-hue clean-link endpoints, since their hub is anticomplete to B. These are local graph theorems, not scalar relaxations.
+
+The generic path, common-neighbor and terminal/budget implications are kernel-checked in [PeripheralCleanLink136.lean](../sims/PeripheralCleanLink136.lean) (Lean 4.36.0-rc2, twelve named theorems, standard axioms only); the application of the inherited graph framework is analytic.
 
 ## 1. Local slack payment of each charged double
 
@@ -26,7 +38,7 @@ The two far C of L have profiles ({e},{f}) and ({f},{e}), with e!=f and both lea
 
 ### Low shared C
 
-Suppose the chosen shared C0 at D is low. It has degree two and exactly the neighbors D,x, spending one C slack unit. Then T2(C0)={a,b}, and T3(C0) consists of the labels of BB neighbors of x (D has no BB neighbor). There can be at most one distinct label in that T3 if x has at least two BB neighbors, since the BB two-step rule forces all their port sets to be the same singleton. If x has exactly one BB neighbor, its port set may be a double, but such a double cannot contain both e,f: its labels would be monochromatic by the BB hue rule, and an isolated same-hue double pair admits no four-path between its labels (as in the isolated-double proof, independently of whether a mark is leafed). Yet L requires that four-path. Therefore T3(C0) cannot contain both e,f.
+Suppose the chosen shared C0 at D is low. It has degree two and exactly the neighbors D,x, spending one C slack unit. Then T2(C0)={a,b}, and T3(C0) consists of the labels of BB neighbors of x (D has no BB neighbor). There can be at most one distinct label in that T3 if x has at least two BB neighbors, since the BB two-step rule forces all their port sets to be the same singleton. If x has exactly one BB neighbor, its port set may be a double. If it contains both e,f, the BB hue rule makes them monochromatic. The clean-link common-neighbor lemma above rules out precisely this double, regardless of other marked edges or resource isolation. Thus T3(C0) cannot contain both e,f. This excludes the low-C branch raised in A59's review: the local C6-free subgraph must also saturate the nonedge e-y of L, which forces the forbidden four-path.
 
 The two contacts of C0 with L require
 
@@ -75,9 +87,9 @@ Likewise x cannot support a far leaf: its T2={c} is leafed and unmarked. Its T3 
 
 Every other B is regular. A BB edge between regular B would constitute an isolated two-vertex BB connector (each endpoint pendant with a far leaf), impossible since J* is connected and contains H; neither D nor x has a BB edge. Thus no BB occurs in J*. Every high C in an internal tree must touch a nonregular B, because a high C whose B neighbors are all regular has a unique regular far-leaf support and the required five-path from its leaf to a C neighbor forces an internal four-cycle (the regular-high lemma in the cutoff proof). Both nonregular B D,x already have H as their sole high C neighbor, so H is the only high C.
 
-Its degree is exactly three. If its third neighbor y is B, y is regular and single-port, pendant at H with a far leaf. Its label must be leafless (core degree two). Since every marked group costs 0 or 1, a leafless label has no marked neighbor at another leafless label. Its far leaf has singleton T2 and empty T3, so cannot contact both negative L far C. This is impossible.
+Its degree is exactly three. If its third neighbor y is B, y is regular and single-port, pendant at H with a far leaf. Write d for its port. Its far leaf has T2={d} and T3 empty. This is a separate profile from the low-C case below. The two reflected L contacts require (d=f or de a marked edge) and (d=e or df a marked edge). If d=e or d=f, one contact requires a loop; otherwise both actual marked edges de,df are required. Their connected marked group has m≥3 vertices, at least m−1 edges, and at most m−2 leafed marks because e,f are leafless. Its cost is at least 2(m−1)−(m−2)=m≥3, contradicting U=0, which permits cost at most one. This argument, following A59's strengthened direct-B observation, does not need to infer the leaf status of d.
 
-If its third neighbor u is C, u is low and has exactly one B neighbor y. Since the only double is D, and y=D would form an internal triangle D-H-u-D, y has a singleton label. The actual terminal profile of H is now
+If its third neighbor u is C, u is low and has exactly one B neighbor y. Since the only double is D, and y=D or x would form an internal triangle through H,u in the rank-zero connector, y is distinct from D,x and has a singleton label. The actual terminal profile of H is now
 
     T2(H)={a,b},  T3(H)={label(y)}.
 

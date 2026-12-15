@@ -39,7 +39,7 @@ where \(F\) is the number of bounded elementary faces. This global estimate does
 
 ## 4. Euler consequence and relation to A104
 
-For a connected plane reciprocal graph with all bounded faces triangular, the outer boundary walk counts each edge-side incident to the unbounded face (bridges twice). Euler's formula and face-edge incidence give
+For a connected plane reciprocal graph with all bounded faces triangular, the outer boundary walk counts each edge-side incident to the unbounded face (bridges twice). Euler's formula on the sphere with the unbounded face omitted gives \(r-E+F=1\), while face-side incidence gives \(3F+P=2E\). Eliminating \(E\) yields
 \[
   F=2r-P-2.
 \]
@@ -50,7 +50,7 @@ Combining this with \(F\le CWP\) yields
 \]
 In particular, \(r\le P\,n^{o(1)}\).
 
-This supplies a candidate replacement for the first arrangement-cell/area paragraph of A104 Section 9 in the corridor-rigidity-agent104 manuscript. A24/A55 give \(q=Q+1=n^{o(1)}\) exterior straight runs. The perimeter lower bound then gives a longest run of length \(m\gg r/(qW)=r\,n^{-o(1)}\). If the later A104 endpoint cuts and bridge-vs-filled-slice argument upgrades this run to a complete corridor, and the \(mh\) corridor sites are charged injectively to \(O(r)\) reciprocal sites, then \(h\ll qW=n^{o(1)}\). These are the scales required by A104's wedge-corridor obstruction. This is a conditional substitution into the existing extraction, not an independent proof of its endpoint/cap hypotheses. A one-row strip must still satisfy A104's separate bridge theorem exactly.
+This supplies a candidate replacement for the first arrangement-cell/area paragraph of A104 Section 9 in the corridor-rigidity-agent104 manuscript. A24/A55 give \(q=Q+1=n^{o(1)}\) exterior straight runs. The perimeter lower bound then gives a longest run of length \(m\gg r/(qW)=r\,n^{-o(1)}\). If the later A104 endpoint cuts and bridge-vs-filled-slice argument upgrades this run to a complete corridor, and the \(mh\) corridor sites are charged injectively to \(O(r)\) reciprocal sites, then \(h\ll qW=n^{o(1)}\). These are the scales required by A104's wedge-corridor obstruction. Conditional on the extraction and Theorems A/B/C being correct, assuming \(r\ge n^\varepsilon\) for any fixed \(\varepsilon>0\) gives a polynomial-length corridor of subpolynomial height (or a forbidden long bridge), a contradiction; hence A104's conditional conclusion \(r=n^{o(1)}\) follows. This is a conditional substitution into the existing extraction, not an independent proof of its endpoint/cap hypotheses. A one-row strip must still satisfy A104's separate bridge theorem exactly.
 
 ## 5. Formalization and finite regression
 
