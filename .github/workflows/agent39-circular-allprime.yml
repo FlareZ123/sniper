@@ -1,0 +1,16 @@
+name: Agent 39 all-prime circular affine certificate
+on:
+  push:
+    branches: [ci/agent39]
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/circular_allprime39.py'
+      - '.github/workflows/agent39-circular-allprime.yml'
+permissions:
+  contents: read
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'problems/wang-sun-circular-restricted-sumsets/sims/circular_allprime39.py'
