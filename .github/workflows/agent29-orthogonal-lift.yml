@@ -1,0 +1,32 @@
+name: Agent29 orthogonal simplex lifting
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - '.github/workflows/agent29-orthogonal-lift.yml'
+      - 'problems/acute-triangle-density-3d/sims/OrthogonalLift29.lean'
+      - '.github/actions/setup-pinned-lean/action.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean/action.yml
+            problems/acute-triangle-density-3d/sims/OrthogonalLift29.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean compile and independent kernel replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p "$RUNNER_TEMP/agent29-lift"
+          cd "$RUNNER_TEMP/agent29-lift"
+          cp "$GITHUB_WORKSPACE/problems/acute-triangle-density-3d/sims/OrthogonalLift29.lean" OrthogonalLift29.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o OrthogonalLift29.olean OrthogonalLift29.lean
+          LEAN_PATH="$PWD" leanchecker OrthogonalLift29
