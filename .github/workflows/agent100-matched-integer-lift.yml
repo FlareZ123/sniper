@@ -1,0 +1,22 @@
+name: Agent 100 matched integer lift
+on:
+  push:
+    branches:
+      - ci/agent100
+    paths:
+      - 'problems/javaheri-matched-integer-pairs/sims/matched_integer_lift.py'
+      - '.github/workflows/agent100-matched-integer-lift.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/javaheri-matched-integer-pairs/sims/matched_integer_lift.py
+          sparse-checkout-cone-mode: false
+      - name: Check exact matched integer pairs
+        run: python3 problems/javaheri-matched-integer-pairs/sims/matched_integer_lift.py --max-n 2001
