@@ -1,0 +1,28 @@
+name: Agent 79 forest-quiver reverse-arm review
+on:
+  push:
+    branches:
+      - ci/agent79-review
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Lean 4.36.0-rc2
+        run: echo 'leanprover/lean4:v4.36.0-rc2' > lean-toolchain
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+      - name: Check inherited and generalized Lean proofs
+        run: |
+          lean --error=hasSorry problems/forest-quiver-zeta-residues/sims/ForestReverseNorm75.lean
+          lean --error=hasSorry problems/forest-quiver-zeta-residues/sims/ForestReverseTie75.lean
+          lean --error=hasSorry problems/forest-quiver-zeta-residues/sims/ForestReverseGeneral79.lean
+      - name: Independently check primitive-lift norms and prefix identities
+        run: python3 problems/forest-quiver-zeta-residues/sims/verify_reverse_norm79.py
