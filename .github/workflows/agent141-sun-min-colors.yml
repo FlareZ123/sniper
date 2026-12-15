@@ -1,0 +1,32 @@
+name: Agent141 Sun minimum number of products
+on:
+  push:
+    branches: [ci/agent141]
+    paths:
+      - 'problems/sun-primitive-product-exceptions/sims/verify_min_colors141.cpp'
+      - 'problems/sun-primitive-product-exceptions/sims/even_ap_bound141.py'
+      - 'problems/sun-primitive-product-exceptions/sims/zero_min_colors141.py'
+      - '.github/workflows/agent141-sun-min-colors.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/sun-primitive-product-exceptions/sims
+      - name: Exact arithmetic and zero-shift periodic certificate
+        working-directory: problems/sun-primitive-product-exceptions/sims
+        run: |
+          set -euxo pipefail
+          python3 even_ap_bound141.py
+          python3 zero_min_colors141.py
+      - name: Exact finite-field reflection and minimality certificates
+        working-directory: problems/sun-primitive-product-exceptions/sims
+        run: |
+          set -euxo pipefail
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all verify_min_colors141.cpp -o check
+          ./check odd
+          ./check even
