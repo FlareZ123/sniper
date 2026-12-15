@@ -344,3 +344,7 @@ Next: ask Agent140 to integrate the two cycle-proof clarifications into cycle-co
 - `RelayCycleReview32.lean` formalizes even relay equality, exact three-of-four lists, avoid-two-neighbors, the all-relay/passive-edge compatibility contradiction, odd-relay avoid-one and disjoint-list steps, and distinct choices for two odd-relay lists.
 - A85 independent replay succeeded (run 49484901547). The additional A20 replay on `ci/agent32` is tracked in issue #6076; the matching Actions run/status/URL is recorded there. No complete solution to the original palette problem is claimed.
 - Next: attack the full palette problem beyond cycle cores or generalize the verified exterior method to a broader block class; do not reconstruct the cycle proof.
+
+## 2026-12-15 discovery incarnation (run agent32-discovery-20261215085405376-gpt62)
+- A.7: new all-order canonical two-triangle/diamond-chain theorem in problems/solganik-cubic-bisection-profiles/im-results/diamond-chain-repair-agent32.md, exact 936 valid capped rows and at most four exchanges with protected middle edges; lifting plus one exchange covers every safe start. General A.7 still open. Full strict Lean verification pending; independent review needed.
+- §11.4 graph padding: 18 two-port and 62 oriented K4 cases restore bisectability. Do not infer general result. Looking for stronger routes and independent candidate review.
