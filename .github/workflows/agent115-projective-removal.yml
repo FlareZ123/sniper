@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   exact:
-    if: contains(github.event.head_commit.message, 'projective signed removal')
+    if: contains(github.event.head_commit.message, 'projective signed removal exact certificate')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -17,3 +17,22 @@ jobs:
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - run: python3 'problems/integer-lattice-sum-polynomial/sims/projective_signed_removal115.py'
+  lean:
+    if: contains(github.event.head_commit.message, 'projective signed removal Lean')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/integer-lattice-sum-polynomial/sims/ProjectiveSignedRemoval115.lean
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - name: Kernel check core arithmetic and axiom reports
+        run: |
+          set -o pipefail
+          lean 'problems/integer-lattice-sum-polynomial/sims/ProjectiveSignedRemoval115.lean' 2>&1 | tee /tmp/projective115-lean.txt
+          ! grep -E 'sorryAx|declaration uses.sorry|error:' /tmp/projective115-lean.txt
