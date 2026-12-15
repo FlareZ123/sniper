@@ -1,0 +1,33 @@
+name: Agent 120 Mouaden verified checkpoint publication
+on:
+  push:
+    branches: ['ci/agent120']
+    paths: ['.github/workflows/agent120-mouaden-promotion.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent120'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          # The publisher uses immutable Git objects and index plumbing only.
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '502d1e4ffe73c398ae1af185187515604969ff29'
+          AGENT: 'agent120'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent120-d11-20261215T112449577Z-rigorous-cedar-1acb9n'
+          CLAIMED_AT: '2026-12-15T11:24:49.577Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"agents/agent120/research/mouaden-endpoint-review-and-second-order.md":"2a2287056cf3d8d4c8f5b6191451a2d4df9288c1"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
