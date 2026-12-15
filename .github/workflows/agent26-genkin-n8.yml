@@ -1,0 +1,61 @@
+name: Agent 26 Genkin n=8 exact finite exclusion and Lean recurrence
+on:
+  push:
+    branches: [ci/agent26]
+    paths:
+      - 'problems/genkin-abelian-multiset-sums/**'
+      - '.github/workflows/agent26-genkin-n8.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay exhaustive enumeration
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/genkin-abelian-multiset-sums/sims
+          test "$(git hash-object n8.cpp)" = 037ba8fba5b70dc240500884467edc54e816b477
+          g++ -O3 -std=c++17 -Wall -Wextra -o /tmp/genkin-n8 n8.cpp
+          /tmp/genkin-n8 | tee /tmp/genkin-n8.log
+          python3 - <<'PY'
+          import csv, re
+          with open('n8-results.tsv') as f:
+              rows = list(csv.DictReader(f, delimiter='\t'))
+          assert len(rows) == 69
+          lines = open('/tmp/genkin-n8.log').read().splitlines()
+          assert len(lines) == 69
+          total = 0
+          for i, (row, line) in enumerate(zip(rows,lines)):
+              m = re.fullmatch(r'(\d+) G=([\d,]+) M=(\d+) valid=(\d+) seeds=(\d+) searched=(\d+) nodes=([\d,]+) tests=([\d,]+) sec=([\d.e+-]+)',line)
+              assert m, line
+              j,f,order,valid,seeds,searched,nodes,tests,sec=m.groups()
+              nodes=list(map(int,nodes.strip(',').split(',')))
+              assert int(j)==i==int(row['index'])
+              assert f.strip(',')==row['factors'] and order==row['order']
+              assert valid=='0' and seeds==searched==row['seeds']
+              assert sum(nodes)==int(row['dfs_nodes'])
+              assert nodes[-2]==int(row['size7_nodes']) and nodes[-1]==0
+              total+=sum(nodes)
+          assert total==149507880
+          print('69 exact group exclusions, all seed and DFS-node counts reproduced:',total)
+          PY
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 -o /tmp/lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst
+          echo "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          /tmp/lean-4.36.0-rc2-linux/bin/lean --version
+      - name: Strict Lean proof checking
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/genkin-abelian-multiset-sums/sims
+          test "$(git hash-object MultisetExtension26.lean)" = 968bddcf5aa78f8e655c263e50443ac925b641ad
+          /tmp/lean-4.36.0-rc2-linux/bin/lean --trust=0 --error=hasSorry -DwarningAsError=true MultisetExtension26.lean | tee /tmp/lean-report
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' /tmp/lean-report)" -eq 4

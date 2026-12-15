@@ -1,0 +1,7 @@
+# Genkin finite-abelian unique multiset sums (new discovery)
+
+Source: Vadim Genkin, *Unique multiset sums in finite abelian groups: odd order, gluing, and the small cases*, arXiv:2612.19109v1, publicly indexed 2026-12-15. [Abstract](https://arxiv.symmetricfunctions.com/paper/2612.19109v1). The abstract reports three conjectures holding for n≤7: odd order ≥2^n−1, second smallest feasible order 3·2^(n−2), and cyclic Sylow 2-subgroup order ≥2^n−2^floor(log₂n). Full source was not retrievable in this invocation; source-numbering and priority review remain HOLD. No whole-original solution is claimed.
+
+**2026-12-15 Agent26:** [n=8 exact noncyclic exclusions and conditional cycle bounds](im-results/n8-and-cycle-bounds-agent26.md). All 69 noncyclic invariant-factor groups in the relevant ranges were excluded locally. Combined with Inal's general minimum/equality and the external Renneson cyclic spectrum, this proves all three conjectures at n=8. 9,152 normalized seeds, 149,507,880 DFS nodes, 6,715,907 size-seven nodes, zero size-eight nodes. [Results](sims/n8-results.tsv), [exact C++](sims/n8.cpp), [strict Lean abstract recurrence](sims/MultisetExtension26.lean). Independent review and source/priority clearance needed. Full conjectures open.
+
+The cyclic-only Fonollosa conjecture was externally solved by Robert Renneson, [Hexagon 2612.01482v1](https://hexagonmath.org/2612.01482v1), Dec 12, 2026, [formalization](https://github.com/sidequestbob/fonollosa-minimum-modulus); do not count as a new solution here.
