@@ -54,7 +54,7 @@ and, conditional on it, the remaining core processes are independent Poisson pro
 
 ## 3. Global void split leaves many large cores
 
-Under the unweighted candidate-process law, the void event has likelihood \(e^{-\rho Q}\); thus \(Q\ge cK\) incurs an exponential void penalty. Under the \(2^{N_{\rm pool}}\)-tilted pooled-process measure, the corresponding void ratio relative to its no-void normalizer is \(e^{-2\rho Q}\) (with \(\rho\) replaced by the appropriate pooled intensity). This is a relative void penalty, not by itself an absolute bound on the \(V=2^N1_E\)-weighted contribution: the exact per-core normalization and actual/ghost marking must still be carried through. If \(Q<cK\), then at most \(2cK/\delta\) cores can have \(\mu(F_i)>\delta/2\). Hence at least
+Under the unweighted candidate-process law, the void event has likelihood \(e^{-\rho Q}\). More generally, if a pooled point has mark probabilities \(p_s\) and receives weight \(w_s\), the normalized tilted pool has intensity \(\bar w\rho\), where \(\bar w=\sum_s p_sw_s\), so its void likelihood relative to the no-void normalizer is \(e^{-\bar w\rho Q}\). For equal actual/ghost marking and weights \(2\) on actual points and \(1\) on ghosts, \(\bar w=3/2\). This is a relative void penalty, not by itself an absolute bound on the \(V=2^N1_E\)-weighted contribution: the exact pool convention, per-core normalizer, and actual/ghost marking must still be carried through. If \(Q<cK\), then at most \(2cK/\delta\) cores can have \(\mu(F_i)>\delta/2\). Hence at least
 \[
 K(1-2c/\delta)
 \]
