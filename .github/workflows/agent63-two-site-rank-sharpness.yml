@@ -26,7 +26,7 @@ jobs:
       - name: Replay literal transfer matrices and exact ranks
         run: |
           cd problems/metered-permutation-invariance/sims/
-          test "$(git hash-object two_site_rank_sharp_agent63.py)" = d5afc8b316dad2b081ef8bcd646e3aaf95fb81d5
+          test "$(git hash-object two_site_rank_sharp_agent63.py)" = b080f83ae7c85d0f6ba96524f1182da9e95b3b06
           test "$(git hash-object TwoSiteRankSharp63.lean)" = 040dd01efdb3df9b639c2bd2a70b53b5c719076b
           python3 two_site_rank_sharp_agent63.py > "$RUNNER_TEMP/rank-witness.json"
           grep -q '"nonfull_literal_states_checked": 1320' "$RUNNER_TEMP/rank-witness.json"
