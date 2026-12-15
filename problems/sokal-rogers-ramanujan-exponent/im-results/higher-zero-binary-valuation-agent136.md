@@ -191,3 +191,7 @@ The exact Catalan formula does **not** extend to all indices of the form \(k\equ
 ## Scope and next directions
 
 The new statements give infinite index classes with no zero coefficients in either normalized series; the earlier high-index positivity wedge gives actual strict signs for sufficiently large indices relative to degree. They do not prove the real sign assertions for the remaining degrees or arbitrary integer indices. The signed-label lemma is a new elementary sufficient condition; the proofs of the factorial cancellation, threshold inequalities and digit sums are explicit. Source: Kuznetsov, *On series expansions of zeros of the deformed exponential function*, arXiv:2412.02462, especially (24)–(26) and Theorem 3. No original-solution count changes.
+
+## Kernel-checked arithmetic
+
+[SignedCatalan136.lean](../formal/SignedCatalan136.lean), Git blob `4f89f0d4e1d2dbfa26fb7a27f329afabe64ec69c`, commit `37fb95e6449b61599cc582677d34582462958cf6`, checks the even-factor interval, both distinct cancellation covers, strict valuation budget, nonpositive-exponent comparison, local index-weight estimates and exceptional parity. The exact blob passed Lean 4.36.0-rc2 with `--trust=0 -DwarningAsError=true`; the reported axioms are standard Lean `propext`, `Quot.sound` and (for the disjunction covers) `Classical.choice`. These checks do not formalize multivariate Lagrange inversion or Legendre's factorial formula.
