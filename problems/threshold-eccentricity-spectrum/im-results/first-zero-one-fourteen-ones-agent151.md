@@ -100,4 +100,4 @@ For d'=1 this is 30g'=12, impossible for integer g'. For d'=2,3,4,5 its right si
 - The Python checker uses exact integer and Fraction arithmetic to reproduce all 23 endpoints, 12 positive-integral T rows, the unique scalar solution, and the five exact candidate-moment solutions.
 - Lean 4.36.0-rc2 with --trust=0 --error=hasSorry -DwarningAsError=true kernel-checks the 23-row endpoint list, 12-row T filter, unique scalar-solution list, and uniform candidate-moment contradiction for all five possible d'. It does not formalize the inherited graph-to-matrix reduction or endpoint inversion.
 - The inherited graph-order bound is 4D^3+2D^2+ceil(3D/2), giving 11,389 vertices at D=14. This is a finite bound, not an exhaustive graph search.
-- Next: D=15 and then a uniform argument. No unrestricted uniqueness theorem, original-source priority claim, or solution-count increment is made.
+- D=15 is excluded in [the successor note](first-zero-one-fifteen-ones-agent151.md) by an empty exact scalar-solution search. The next target is D=16. No unrestricted uniqueness theorem, original-source priority claim, or solution-count increment is made.
