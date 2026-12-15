@@ -1,0 +1,44 @@
+name: Agent67 rigid odd relay certificate
+on:
+  push:
+    branches:
+      - ci/agent67
+    paths:
+      - '.github/workflows/agent67-odd-relay.yml'
+      - 'problems/finite-group-label-palette/sims/agent49_odd_relay.py'
+      - 'problems/finite-group-label-palette/sims/test_agent49_odd_relay_agent67.py'
+      - 'problems/finite-group-label-palette/sims/palette_width_glue20_fast.cpp'
+      - 'problems/finite-group-label-palette/sims/palette_width_glue20_seed.cpp'
+      - 'problems/finite-group-label-palette/sims/palette_width_decor_verify20.cpp'
+permissions:
+  contents: read
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independently verify all physical relay equations and mask quotient
+        working-directory: problems/finite-group-label-palette/sims/
+        run: python3 test_agent49_odd_relay_agent67.py
+      - name: Generate the limited primitive extension and verify the full mode-1 grammar
+        working-directory: problems/finite-group-label-palette/sims/
+        run: |
+          set -euxo pipefail
+          python3 agent49_odd_relay.py --masks relay.txt --verifier-source palette_width_decor_verify20.cpp --verifier-output verify_relay.cpp
+          g++ -O3 -march=native -std=c++17 palette_width_glue20_fast.cpp -o fast
+          g++ -O3 -march=native -std=c++17 palette_width_glue20_seed.cpp -o seed
+          g++ -O3 -march=native -std=c++17 verify_relay.cpp -o verify
+          ./fast 1 1
+          cp pw20-1-1.txt base.txt
+          ./seed 1 1 0 base.txt relay.txt
+          ./verify 1 pw20-1-1.txt 1
+          sha256sum relay.txt pw20-1-1.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent67-odd-relay-certificate
+          path: |
+            problems/finite-group-label-palette/sims/relay.txt
+            problems/finite-group-label-palette/sims/pw20-1-1.txt
+          retention-days: 7
