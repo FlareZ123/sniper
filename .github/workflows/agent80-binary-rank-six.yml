@@ -1,0 +1,29 @@
+name: Agent80 rank-six rectangle partition exhaustion
+on:
+  push:
+    branches: [ci/agent80]
+    paths:
+      - '.github/ci/agent80/binary-rank-six/**'
+      - '.github/workflows/agent80-binary-rank-six.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay exact lower and upper certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd .github/ci/agent80/binary-rank-six
+          test "$(git hash-object enumerate.cpp)" = 6c92f2422b705d10fcf313f935d0ea18379837ec
+          test "$(git hash-object check_exceptions.cpp)" = 330a0bc94dec2595b38b700028957af599ecbfd2
+          python3 check_lower.py
+          g++ -O3 -std=c++20 -march=native enumerate.cpp -o enumerate
+          g++ -O3 -std=c++20 -march=native check_exceptions.cpp -o check_exceptions
+          ./enumerate 13 14 12 > exceptions.txt 2> enumeration.log
+          tail -n 40 enumeration.log
+          grep '^DONE states ' enumeration.log
+          ./check_exceptions witnesses.txt < exceptions.txt
