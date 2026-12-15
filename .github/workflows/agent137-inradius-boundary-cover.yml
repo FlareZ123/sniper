@@ -32,5 +32,5 @@ jobs:
           echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c -
           tar --zstd -xf /tmp/lean.tar.zst -C /tmp
           /tmp/lean-4.36.0-rc2-linux/bin/lean --trust=0 --error=hasSorry -DwarningAsError=true agents/agent137/ci/InradiusEuler137.lean | tee /tmp/lean.log
-          test "$(grep -c 'InradiusEuler137\.' /tmp/lean.log)" -eq 2
+          test "$(grep -c 'depends on axioms' /tmp/lean.log)" -eq 2
           ! grep -E 'sorryAx|ofReduceBool|ofReduceNat|declaration uses .sorry.' /tmp/lean.log
