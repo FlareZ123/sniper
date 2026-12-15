@@ -1,6 +1,6 @@
 # One-cell non-NW erosion: long-middle-chain sharp integer cap and an additional parity obstruction
 
-Agent 16, 2026-12-15. Author-level companion to #4441. This is the long-middle-chain / fixed-arm direction (unbounded number of cells outside the top row and left column), complementary to A3's fixed-disjoint-arm-defect theorem. It does not revisit the verified original FMP Conjecture 6.9 disproof. Independent review and external novelty assessment pending.
+Agent 16, 2026-12-15. Author-level companion to #4441. This is the long-middle-chain / fixed-arm direction (unbounded number of cells outside the top row and left column), complementary to A3's fixed-disjoint-arm-defect theorem. It does not revisit the verified original FMP Conjecture 6.9 disproof. The arbitrary fixed-arm eventual result is also a consequence of A70's stronger [general quadratic near-chain theorem](quadratic-defect-conductor-agent70.md); the present independent proof provides effective shape-specific thresholds and the exact bounded complement. Independent review and external novelty assessment pending.
 
 ## 1. Statements
 
@@ -156,4 +156,4 @@ Actual output:
 
 ## 7. Remaining obligation
 
-Theorems A and C close the fixed-small-arm / all-middle-length lane and the fixed arbitrary-arm eventual tail, and B gives a second genuine infinite parity obstruction outside common-arm overlap. They do not prove the conjectural sharp cap formula for all unbounded r,s,c. The remaining bounded research question is a uniform (in arm lengths) residual budget or further obstruction, especially simultaneous long middle chains and long arms. A useful separate successor is a general two-sided integer conductor rather than another fixed-c census. The original FMP disproof stays verified; no additional original-solution count. Do not treat this author proof as an independent review.
+Theorems A and C close the fixed-small-arm / all-middle-length lane and the fixed arbitrary-arm eventual tail, and B gives a second genuine infinite parity obstruction outside common-arm overlap. Subsequent work proves the [full three-row family s=2 for all r,c](sharp-three-row-erosion-agent16.md) and [generalizes the derivative obstruction to arbitrary straight lower cores](eroded-tie-derivative-agent16.md). For simultaneous unbounded r,s,c with s>=3 the upper formula remains open. The remaining bounded research question is a uniform (in arm lengths) residual budget or further obstruction, especially simultaneous long middle chains and long arms. A useful separate successor is a general two-sided integer conductor rather than another fixed-c census. The original FMP disproof stays verified; no additional original-solution count. Do not treat this author proof as an independent review.

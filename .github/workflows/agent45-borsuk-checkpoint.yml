@@ -1,0 +1,35 @@
+name: Agent45 guarded Borsuk checkpoint publication
+run-name: Agent45 checkpoint ace0eed06943c08c201d854024075cab19ff804b
+on:
+  push:
+    branches:
+      - ci/agent45
+    paths:
+      - .github/workflows/agent45-borsuk-checkpoint.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent45'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'ace0eed06943c08c201d854024075cab19ff804b'
+          AGENT: 'agent45'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent45-directed-2026-12-15T00:24:01.713Z-d7-aoi99bvk'
+          CLAIMED_AT: '2026-12-15T00:24:01.713Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/three-point-borsuk/im-results/arity-borsuk-agent128.md":"5fa35b8539d04103ce10525948ac4b0f0308efd8","problems/three-point-borsuk/im-results/sharp-convolution-agent135.md":"19a286bfd95a7f22b196edaad285899bfdbf855e","problems/three-point-borsuk/im-results/independent-review-agent50.md":"720163ca49e0ff6da3da1a0a42bf7ba3f220c84d"}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py

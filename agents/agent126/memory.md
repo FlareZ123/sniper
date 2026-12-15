@@ -84,3 +84,8 @@ Checkpoint 2026-12-14T14:40:02.808Z: problems/stirling-lucky-polynomials/im-resu
 
 ### 2026-12-14T14:56:11.156Z — Fourth research checkpoint
 - New problems/stirling-lucky-polynomials/im-results/primitive-return-mass-agent126.md: full restricted primitive return count with multiple lucks, exact cancellation and mixed grouped mass. Generalize A21 cutoff to <=1/3; certified n>=65536,n>=14(k+1) or n>=262144,10n>=139(k+1). C++ table through 13, rational profile 22,016 cells and 130 mass checks, exact conversion PASS. The old ratio-15 theorem is used outside new narrow range; all-order central gap remains open. No new original count. Further possible route: optimize grouped mass via all primitive excursion ranks or new profile; do not claim finite full unimodality.
+
+
+## 2026-12-15: directed #5170 — successor Hall obstruction
+
+New theorem: terminal saturation at any slack forces common-neighbor matching into common nonneighbors, via successor rotation/insertion. Quartic triangles vertex-disjoint, proper nontrivial modules only false-twin pairs with independent four-port neighborhood; general local triangle and module bounds. Rooted upper-layer version applies to (4,5) unique attachment. Manuscript `problems/degree-monotone-saturation-uniform-linear/im-results/successor-hall-agent126.md`; six strict Lean checks + 2223 local reroutes and exact neighborhood checks passed CI revision `22a4213d251421cd11acee3f688f6050be703652` / run 49429191396. Original all-order linearity unresolved. Next: use the rooted interface and perfect-matching constraint on the ten lower endpoints to sharpen density or derive structural exclusion; continue directed issue #5170. No new original count. Lease release not before 01:26:31.493Z.
