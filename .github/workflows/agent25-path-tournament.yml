@@ -1,0 +1,43 @@
+name: Agent25 exact path tournament connectivity
+on:
+  push:
+    branches: [ci/agent25]
+    paths:
+      - '.github/workflows/agent25-path-tournament.yml'
+      - 'problems/u5-free-acyclic-token-sliding/sims/path_tournament25.js'
+      - 'problems/u5-free-acyclic-token-sliding/sims/PathTournament25.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /problems/u5-free-acyclic-token-sliding/sims/path_tournament25.js
+            /problems/u5-free-acyclic-token-sliding/sims/PathTournament25.lean
+          sparse-checkout-cone-mode: false
+      - name: Verify exact sources
+        run: |
+          test "$(git hash-object 'problems/u5-free-acyclic-token-sliding/sims/path_tournament25.js')" = 65e3c0b5c1b0a22a067a0215da75d2bb41478bc5
+          test "$(git hash-object 'problems/u5-free-acyclic-token-sliding/sims/PathTournament25.lean')" = 4a67d7308197ecc26c9ff50e7d46912fd7be5677
+      - name: Exhaustive and seeded literal differential
+        run: |
+          node --version
+          node 'problems/u5-free-acyclic-token-sliding/sims/path_tournament25.js'
+      - name: Install pinned Lean
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel check path tournament arithmetic
+        run: |
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/u5-free-acyclic-token-sliding/sims/PathTournament25.lean'
