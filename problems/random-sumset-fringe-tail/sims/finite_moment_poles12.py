@@ -35,8 +35,8 @@ def polynomial_identity():
             if not isinstance(y,P): y=P(y)
             out=defaultdict(int)
             for a,x in self.d.items():
-                for b,y in y.d.items():
-                    out[tuple(i+j for i,j in zip(a,b))]+=x*y
+                for b,yc in y.d.items():
+                    out[tuple(i+j for i,j in zip(a,b))]+=x*yc
             return P(dict(out))
         __rmul__=__mul__
     t,s,delta,C,B=[P({tuple(int(i==j) for i in range(5)):1}) for j in range(5)]
