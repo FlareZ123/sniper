@@ -1,0 +1,68 @@
+name: Agent115 all-order forest shift band exact proof
+on:
+  push:
+    branches: [ci/agent115]
+    paths:
+      - '.github/workflows/agent115-forest-band.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/xie-feng-xu-cotree-cube-unimodality/sims/forest_band115.py'
+      - 'problems/xie-feng-xu-cotree-cube-unimodality/sims/forest_band_rows115.json'
+      - 'problems/xie-feng-xu-cotree-cube-unimodality/sims/ForestBandCert115.lean'
+      - 'problems/xie-feng-xu-cotree-cube-unimodality/sims/emit_forest_band115.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [central, upper-low, upper-high]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/setup-pinned-lean/action.yml
+            /problems/xie-feng-xu-cotree-cube-unimodality/sims/forest_band115.py
+            /problems/xie-feng-xu-cotree-cube-unimodality/sims/forest_band_rows115.json
+            /problems/xie-feng-xu-cotree-cube-unimodality/sims/ForestBandCert115.lean
+            /problems/xie-feng-xu-cotree-cube-unimodality/sims/emit_forest_band115.py
+      - name: Verify pinned setup and sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          test "$(git hash-object problems/xie-feng-xu-cotree-cube-unimodality/sims/forest_band115.py)" = d663f58ed4b6ac326c859764bf534962ec5bc927
+          test "$(git hash-object problems/xie-feng-xu-cotree-cube-unimodality/sims/forest_band_rows115.json)" = 643c9d7863bafdd4507043edb2e0176da1cf12bb
+          test "$(git hash-object problems/xie-feng-xu-cotree-cube-unimodality/sims/ForestBandCert115.lean)" = 4bac34f82f4e91bff0f0d395a48f5808dc3d0eb5
+          test "$(git hash-object problems/xie-feng-xu-cotree-cube-unimodality/sims/emit_forest_band115.py)" = 63ad8bcd822b4c902d0fcbcad2f2d84efacfc19c
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact rational verification and independent Lean kernel replay
+        shell: bash
+        working-directory: problems/xie-feng-xu-cotree-cube-unimodality/sims
+        env:
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          lean --version
+          if [[ "$GROUP" = central ]]; then python3 forest_band115.py; fi
+          python3 emit_forest_band115.py
+          export LEAN_PATH="$PWD"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ForestBandCert115.olean ForestBandCert115.lean | tee core.log
+          grep -F "'ForestBandCert115.lowerUpperEmpty' does not depend on any axioms" core.log
+          leanchecker --verbose ForestBandCert115
+          case "$GROUP" in
+            central) prefix=ForestBandCentral; theorem=centralOK; lo=2; hi=21;;
+            upper-low) prefix=ForestBandUpper; theorem=upperOK; lo=9; hi=44;;
+            upper-high) prefix=ForestBandUpper; theorem=upperOK; lo=45; hi=80;;
+            *) exit 1;;
+          esac
+          for j in $(seq "$lo" "$hi"); do
+            module="$prefix$j"
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$module.olean" "$module.lean" | tee "$module.log"
+            grep -F "'$theorem$j' does not depend on any axioms" "$module.log"
+            leanchecker --verbose "$module"
+          done
