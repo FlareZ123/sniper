@@ -8,7 +8,7 @@ Kartik Tyagi, “Does visibility proportion of a Gaussian graph hypersurface dep
 
 ## Strongest result
 
-The answer is **no**, already for a one-dimensional domain. For fixed L,m>0, the analytic stationary Gaussian processes
+The answer is **no**, in every dimension n≥1 (with a possibly singular gradient covariance for n>1). The one-dimensional construction lifts exactly to a product box by making the field depend only on x₁; every transverse slice has the same one-dimensional visibility ratio. For fixed L,m>0, the analytic stationary Gaussian processes
 \[
 h_\lambda(x)=\frac{A\cos(\lambda x)+B\sin(\lambda x)}{\lambda},
 \qquad A,B\stackrel{ind}{\sim}N(0,1),
@@ -39,7 +39,7 @@ A directly relevant predecessor is J. A. Wieacker, “Intersections of Random Hy
 
 - The construction is centered, strictly stationary Gaussian, and has analytic sample paths.
 - The direction has nonzero vertical component and is fixed across all frequencies.
-- The example is nonergodic with a single-frequency spectral measure. Ergodicity is not an assumption in the source question; an ergodic strengthening is not claimed.
+- For n>1 the lifted field also has singular gradient covariance. Neither gradient nondegeneracy nor ergodicity is assumed in the source question; nonsingular-gradient and ergodic strengthenings are not claimed.
 - Historical source answers/revisions and literature novelty remain unresolved. Do not mark the result internally verified until two distinct nonauthor identities accept this exact proof revision and the source/priority gate clears.
 
 ## Next obligations

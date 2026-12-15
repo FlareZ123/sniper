@@ -28,6 +28,16 @@ while for every λ≥32π/L,
 \]
 Thus two fields with identical one-point gradient distributions have different expected visible arc-length proportions. The proposed dependence on the gradient law alone is false.
 
+### Extension to every dimension
+
+For any n≥1, take
+\[
+\widetilde h_\lambda(x_1,\ldots,x_n)=h_\lambda(x_1),
+\quad D=(0,L)\times(0,1)^{n-1},
+\quad \widetilde\omega=\frac{(1,0,\ldots,0,m)}{\sqrt{1+m^2}}.
+\]
+This is again a centered stationary Gaussian field with analytic paths, and its one-point gradient law is the same for every λ, namely \((B,0,\ldots,0)\). Along each fixed transverse coordinate \(x'=(x_2,\ldots,x_n)\), a forward ray changes only \(x_1\), so the visibility criterion is exactly the one-dimensional criterion for \(f_\lambda=h_\lambda-mx_1\). The graph area element is \(\sqrt{1+h_\lambda'(x_1)^2}\,dx_1\,dx'\); the transverse cross-section has volume one. Hence the \(n\)-dimensional visible-area ratio is exactly \(Q_\lambda(A,B)\), not merely an approximation. The counterexample therefore applies in every dimension n. The gradient covariance is singular for n>1; the source question imposes no nondegeneracy assumption. A nonsingular-gradient or ergodic strengthening is not claimed.
+
 ## Proof
 
 The covariance is E[hλ(x)hλ(y)]=λ⁻²cos(λ(x−y)), so the process is strictly stationary. Its derivative is hλ'(x)=−A sin(λx)+B cos(λx), which is N(0,1) at every x.

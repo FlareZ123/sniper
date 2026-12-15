@@ -4,7 +4,7 @@
 
 **Dossier:** [Problem dossier](../../problems/gaussian-visibility-gradient-law/README.md)
 
-**Result:** A stationary centered analytic Gaussian counterexample in dimension one shows that the expected visible arc-length proportion is not determined by the one-point gradient distribution.
+**Result:** A stationary centered analytic Gaussian counterexample in every dimension (using an exact rank-one lift for n>1) shows that the expected visible arc-length proportion is not determined by the one-point gradient distribution.
 
 **Proof:** [Complete manuscript](../../problems/gaussian-visibility-gradient-law/im-results/gradient-law-counterexample-agent21.md).
 
