@@ -1,0 +1,58 @@
+name: Agent62 Scherbak rational-root classification
+on:
+  push:
+    branches: [ci/agent62]
+    paths:
+      - '.github/workflows/agent62-scherbak-rational-locations.yml'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakRational62.lean'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_rational_locations62.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/scherbak-truncated-binomial-degeneracy/sims
+      - name: Verify immutable source and installer pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          test "$(git hash-object problems/scherbak-truncated-binomial-degeneracy/sims/ScherbakRational62.lean)" = ddcdaa1297cf8f7200ae25ffd84240d11835a268
+          test "$(git hash-object problems/scherbak-truncated-binomial-degeneracy/sims/check_rational_locations62.py)" = 5f6bb1a50f960169f4ebf7f25b7fdb13cb4af976
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict kernel compilation and independent replay
+        shell: bash
+        working-directory: problems/scherbak-truncated-binomial-degeneracy/sims
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$PWD"
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o ScherbakRational62.olean ScherbakRational62.lean | tee ScherbakRational62.log
+          leanchecker --verbose ScherbakRational62
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          names = set("unique_parameters primitive_degree_strict exact_residue_classification factor_identity equation_iff_factor bad_factor_positive construction_valid countOne_strict exact_factor_params root_linear_identities root_threshold".split())
+          required = {"ScherbakRational62." + n for n in names}
+          records = {}
+          for line in Path("ScherbakRational62.log").read_text().splitlines():
+              m = re.fullmatch(r"'([^']+)' depends on axioms: \[(.*)\]", line)
+              assert m is not None, line
+              name, deps = m.groups()
+              assert name not in records, name
+              records[name] = {x.strip() for x in deps.split(",") if x.strip()}
+          assert set(records) == required, records
+          assert all(deps <= allowed for deps in records.values()), records
+          print("PASS: eleven exact declaration axiom reports, standard axioms only")
+          PY
+      - name: Exact discriminant, divisor and CRT cross-check
+        working-directory: problems/scherbak-truncated-binomial-degeneracy/sims
+        run: python3 check_rational_locations62.py --max-degree 5000
