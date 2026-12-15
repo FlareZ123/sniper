@@ -200,9 +200,9 @@ The Python finite checks do not prove the uniform theorem; the uniform statement
 The coefficient-ratio separator has a sharp equality classification, not just a one-sided bound. Write the transformed word, after removing its positive constant factor, as
 \[
 Q(z)=\prod_{i=1}^{N}(1+y_i z),\qquad
-y_i=\frac{x_i}{x_i+1},\quad x_i=C-s_i\in\{0,\ldots,C\}.
+y_i=\frac{x_i}{x_i+1},\quad x_i=C-s_i\in[0,C].
 \]
-Let \(E_k=[z^k]\prod_i(x_i+1+x_i z)\), so \(E_k=\prod_i(x_i+1)\,[z^k]Q\). For every \(0\le k<N\), the exact integer slack identity is
+Let \(E_k=[z^k]\prod_i(x_i+1+x_i z)\), so \(E_k=\prod_i(x_i+1)\,[z^k]Q\). For every \(0\le k<N\), the exact slack identity is
 \[
 \begin{aligned}
 &(N-k)C E_k-(k+1)(C+1)E_{k+1}\\
@@ -223,7 +223,7 @@ For the forward direction, if at least k of the x_i are positive, any k-subset S
 
 For a finite positive combination of words, the total slack is the positive weighted sum of the individual slacks. Thus equality holds exactly when **every** constituent word belongs to one of these two extreme support classes. In particular, if the mixture coefficient B_k is positive, every constituent with nonzero kth coefficient must be the all-zero-shift word; every other constituent must have at least N-k+1 cap shifts. If B_k=0, every constituent has at least N-k+1 cap shifts. This is a strong support restriction on any representation of a polynomial saturating a coefficient-ratio facet. It is not a monoid-membership criterion and does not by itself improve the frozen d=9,m=145 numerical cap bound.
 
-The exact checker verifies both the subset slack identity and the equality classification for 149,931 word/order cases (all caps 0..4, lengths 1..6) and 3,462 positive two-word mixture/order cases, including zero cap and unequal positive weights. Run:
+The proof applies to arbitrary real shifts in [0,C] and arbitrary positive real mixture weights. The exact integer checker verifies both the subset slack identity and the equality classification for 149,931 word/order cases (all caps 0..4, lengths 1..6) and 3,462 positive two-word mixture/order cases, including zero cap and unequal positive weights. Run:
 
     python problems/skew-fkm-shift-bound/sims/ratio_rigidity_agent50.py
 
