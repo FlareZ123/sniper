@@ -1,0 +1,48 @@
+name: Agent133 quadratic ribbon proof review
+on:
+  push:
+    branches:
+      - ci/agent133
+    paths:
+      - 'problems/skew-fkm-shift-bound/sims/RibbonReview133.py'
+      - 'problems/skew-fkm-shift-bound/sims/RibbonReview133.lean'
+      - 'problems/skew-fkm-shift-bound/sims/GridDebt133Header.lean'
+      - '.github/workflows/agent133-ribbon-review.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/skew-fkm-shift-bound/sims
+      - name: Install pinned Lean
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Exact replay and independent kernel certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/skew-fkm-shift-bound/sims
+          test "$(git hash-object RibbonReview133.py)" = c7db7dea44c2b99f96e7429629c7946dec0ec0e8
+          test "$(git hash-object RibbonReview133.lean)" = dbc51781fb8a008c614383ab78e4b527d81c20b3
+          test "$(git hash-object GridDebt133Header.lean)" = a4228f42cd35b83fdf46ab4b4de98373a8ee204e
+          test "$(git hash-object QuadraticRibbon73.py)" = 9c843a108290c8919d0aca6102a6c8dd562c0e13
+          test "$(git hash-object UniversalComparableRibbon73.py)" = d42b95e13089bb87484105a1897a9fd9c54a5363
+          test "$(git hash-object QuadraticRibbon73.lean)" = 2ecf14b6e5e627a480c85a21ab1160ec23940a82
+          python3 QuadraticRibbon73.py
+          lean --trust=0 -DwarningAsError=true QuadraticRibbon73.lean | tee "$RUNNER_TEMP/author.log"
+          python3 RibbonReview133.py --emit "$RUNNER_TEMP/GridDebt133Generated.lean"
+          lean --trust=0 -DwarningAsError=true RibbonReview133.lean | tee "$RUNNER_TEMP/scalar.log"
+          lean --trust=0 -DwarningAsError=true "$RUNNER_TEMP/GridDebt133Generated.lean" | tee "$RUNNER_TEMP/grid.log"
+          test "$(grep -c 'does not depend on any axioms' "$RUNNER_TEMP/scalar.log")" = 14
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/scalar.log")" = 3
+          test "$(grep -c 'does not depend on any axioms' "$RUNNER_TEMP/grid.log")" = 24
+          ! grep -E 'sorryAx|Lean.ofReduceBool' "$RUNNER_TEMP/"{author,scalar,grid}.log
+          echo RIBBON_REVIEW_133_OK
