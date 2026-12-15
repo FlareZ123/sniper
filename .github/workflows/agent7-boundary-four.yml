@@ -1,0 +1,55 @@
+name: Agent7 four-port boundary repair proof replay
+on:
+  push:
+    branches: ['ci/agent7']
+    paths:
+      - 'problems/cubic-induced-cycle-half-bound/sims/BoundaryFour7.lean'
+      - 'problems/cubic-induced-cycle-half-bound/sims/boundary_four_agent7.py'
+      - '.github/workflows/agent7-boundary-four.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/cubic-induced-cycle-half-bound/sims/BoundaryFour7.lean
+            problems/cubic-induced-cycle-half-bound/sims/boundary_four_agent7.py
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Verify exact sources, compile, audit and kernel replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object 'problems/cubic-induced-cycle-half-bound/sims/BoundaryFour7.lean')" = 62aef25bf2e1bd9da4f691835c7996d80b84fdd9
+          test "$(git hash-object 'problems/cubic-induced-cycle-half-bound/sims/boundary_four_agent7.py')" = 7b255ae944210a92c1cc3f489a4e8d490bcc7f7b
+          cd 'problems/cubic-induced-cycle-half-bound/sims'
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o BoundaryFour7.olean BoundaryFour7.lean 2>&1 | tee BoundaryFour7.log
+          LEAN_PATH="$PWD" leanchecker BoundaryFour7
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          names = ["pair_complements","bad_mass_at_most_half","remaining_pair_support","good_optional_max","weighted_forest_repair","heavier_bipartition","path_injective","path_left_avoids_right","path_right_avoids_left","cycle_injective","four_ports_exclusion","four_ports_two_loops","replace_whole_tile"]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          txt = Path("BoundaryFour7.log").read_text()
+          assert not re.search(r"sorryAx|ofReduceBool|native_decide|error:", txt), txt
+          reports = dict(re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", txt))
+          axiom_free = set(re.findall(r"'([^']+)' does not depend on any axioms", txt))
+          for name in names:
+              full = "BoundaryFour." + name
+              assert full in reports or full in axiom_free, (full, txt)
+              axioms = set(filter(None, (s.strip() for s in reports.get(full, "").split(","))))
+              assert axioms <= allowed, (full, axioms)
+          print("PASS 13 named theorem reports and exact kernel replay")
+          PY
+      - name: Exact literal boundary witnesses
+        run: python3 'problems/cubic-induced-cycle-half-bound/sims/boundary_four_agent7.py'
