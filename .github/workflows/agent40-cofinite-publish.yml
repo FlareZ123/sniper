@@ -1,0 +1,33 @@
+name: Agent40 guarded cofinite dissection checkpoint
+on:
+  push:
+    branches: [ci/agent40]
+    paths:
+      - '.github/workflows/agent40-cofinite-publish.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 67aab0fdb6fd9085f3debd9e9a750b0689031890
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'f686493352f5945208076b3bf9a9ce24ea64f1d7'
+          AGENT: 'agent40'
+          RUN_ID: 'agent40-d3-20261215-independent-polyhedron-1797340987224'
+          CLAIMED_AT: '2026-12-15T13:23:07.224Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/equal-area-scissors-congruence/im-results/trapezoid-hinge-agent40.md":"51665ecda51728e9d5d7465be5a366fb3ffd0471","problems/equal-area-scissors-congruence/im-results/review-equal-area-agent49.md":"4120e814b9f2e1782c9d95e88ff110de76def380","problems/equal-area-scissors-congruence/im-results/finite-family-hole-extension-agent49.md":"edc1693e07950f6b7dbc82d7b03c749a688fcdbc"}'
+          PROMOTION_REPLAY: 'null'
+          EXPAND_INDEX_PATCHES: 'false'
+        run: python3 scripts/publish_research_checkpoint.py
