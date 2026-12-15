@@ -81,9 +81,9 @@ Indeed, \(\Psi(P)\) has just one root child, namely \(V=\Psi(\overline L)\). The
 
 This solves the exact succession rule on the entire one-right-to-left-minimum subfamily, including cases where \(L\) is not decreasing. The finite audit checks this formula for every such avoider through size 7.
 
-## Conjecture: an exact rule with two right-to-left minima
+## Theorem 3: the complete rule with two right-to-left minima
 
-For a 23-1-4 avoider \(P=L1R\) with \(\operatorname{rmin}(P)=2\), the four exact successors appear to be
+For a 23-1-4 avoider \(P=L1R\) with \(\operatorname{rmin}(P)=2\), the four exact successors are
 \[
 \begin{aligned}
  &(L+1)\,1\,2\,(R+1),\\
@@ -92,17 +92,19 @@ For a 23-1-4 avoider \(P=L1R\) with \(\operatorname{rmin}(P)=2\), the four exact
  &(L+1)\,2\,1\,(R+1).
 \end{aligned}
 \]
-Unlike the decreasing-prefix theorem, this conjecture places no monotonicity condition on \(L\). The checker verifies the formula for every 23-1-4 avoider with two right-to-left minima through size 7. A proof should exploit the fact that \(\Psi(\overline R)\), and hence \(\theta(\Psi(\overline R))\), has exactly one root child; the four root-child interval operations may then admit a direct inverse analysis. This is not yet a theorem and is not included in the proved result count.
+No monotonicity condition is imposed on \(L\) or \(R\).
 
-## Conjecture: an exact rule with two right-to-left minima
+**Proof.** Since \(R\) has exactly one right-to-left minimum, its standardization ends in 1. Hence \(\Psi(\overline R)\) has one root child. The map \(\theta\) preserves root degree, so \(U=\theta(\Psi(\overline R))\) also has one root child. The Callan tree \(T=\Psi(P)=U\cdot V\) therefore has exactly two root children, the one from \(U\) followed by \(V=\Psi(\overline L)\).
 
-For a 23-1-4 avoider \(P=L1R\) with \(\operatorname{rmin}(P)=2\), the four exact successors appear to be
+We use the following elementary inverse-split observation. If \(U\) has one root child, write \(\rho=\Lambda(\phi(U))\). There are exactly two growth operations on \(U\): add a new left leaf, or put a new root child above its sole root child. Directly applying the inverse definitions gives, respectively,
 \[
-\begin{aligned}
- &(L+1)\,1\,2\,(R+1),\\
- &(L+1)\,1\,(R+1)\,2,\\
- &(L+1)\,2\,(R+1)\,1,\\
- &(L+1)\,2\,1\,(R+1).
-\end{aligned}
+\Lambda(\phi(U_{\mathrm{leaf}}))=1\,(\rho+1),
+\qquad
+\Lambda(\phi(U_{\mathrm{parent}}))=(\rho+1)\,1.
 \]
-No monotonicity condition is imposed on \(L\) or \(R\). The checker verifies this formula for every such avoider through size 7. A proof should exploit the fact that \(\Psi(\overline R)\), and hence \(\theta(\Psi(\overline R))\), has exactly one root child; the four root-child interval operations may then admit a direct inverse analysis. This remains a conjecture and is not included in the proved results.
+For the first identity, \(\phi\) removes the new left leaf and leaves the old tree together with the new rightmost sentinel; \(\Lambda\) then splits off that sentinel. For the second, \(\phi\) contracts the new parent and then reinserts it above the unique root child of \(\phi(U)\); the inverse product split places the new value at the end. This proves the observation.
+
+Now \( \rho=\Lambda(\phi(U))=\Lambda(\Psi(\overline R))=\overline R\). In the ambient permutation, the local value 1 in the observation is the new value 2, and the remaining standardized values map order-preservingly to \(R+1\). Thus the two operations on \(U\) contribute suffixes \(2(R+1)\) and \((R+1)2\).
+
+There are four operations on the two-root-child tree \(T\). The left-leaf operation and the interval consisting only of the first root child do not reach \(V\); splitting off \(V\) contributes \(L+1\), then the global pivot 1, followed by the two suffixes just obtained. They give the first two displayed permutations. The interval consisting only of \(V\), and the interval consisting of both root children, do reach \(V\); the new parent of \(V\) contributes the local pivot 2 after \(L+1\), while the remaining part contributes \(R+1\) on the appropriate side of the global pivot 1. These give the last two displayed permutations. The four intervals/leaf operations exhaust \(\Omega_T\). \(\square\)
+
