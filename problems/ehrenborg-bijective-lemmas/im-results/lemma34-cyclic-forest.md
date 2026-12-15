@@ -47,11 +47,11 @@ Here is a short proof. Put S_0=0 and S_j=Σ_(i≤j)y_i for 1≤j≤d, so S_d=-k,
 \[
 S_t>S_r-k\quad(t>r),\qquad S_t>S_r\quad(t<r).
 \]
-The second condition says that r is a strict record minimum. The first says that the global minimum occurs after r and that S_r<M+k. Together these conditions are equivalent to S_r being one of the k levels
+The second condition says that r is a strict record minimum. The first says that the global minimum M occurs at or after r and that S_r<M+k. Since M≤S_r, a valid r must therefore be a strict record minimum at one of the k levels
 \[
-M,M+1,\ldots,M+k-1
+M,M+1,\ldots,M+k-1.
 \]
-at its first (strict-record) visit. Since every downward step is at least -1 and S_d=-k, all these k levels are visited, each at exactly one strict-record position. Thus exactly k starting positions are valid.
+Conversely, the first visit to each of these levels is a strict record minimum and satisfies both conditions. To see that all k levels are reached, note that S_d=-k and y_d≥-1 imply S_(d-1)≤-k+1, hence M≤-k+1 and M+k-1≤0. The path starts at S_0=0 and can decrease by at most one at each step, so it visits every integer level from 0 down to M. Each level has exactly one first (strict-record) visit. Thus exactly k starting positions are valid.
 
 Apply this to y_i=x_i-1. Every unrestricted x-sequence has exactly k valid starting positions among its d cyclic starting positions. Counting pairs (sequence, starting position) gives
 \[
