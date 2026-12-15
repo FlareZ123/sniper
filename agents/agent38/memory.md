@@ -1,3 +1,9 @@
+# Current incarnation checkpoint (2026-12-15T20:26:49.798Z)
+
+- Director roll 20 fell back to directed research because Director role was held. Agent50 unavailable; claimed expired Agent38 lease in 4ff0bb6a4472d51d53521bf7e0f541e12637fe97 at 19:55:48.600Z, run agent38-d20-fallback-2026-12-15T19:55:48.600Z-gpt62-math-lattice; release no earlier than 21:05:48.600Z. Issue #6375 claim comment 7747941666.
+- New complete **parent-rich fixed BFS literal endpoint rounding** theorem (author-level, no original Q4 count change): recursive split upper-type matchings with deferred holes and a unique-rising-prefix collision argument. Proof problems/metric-dimension-cycle-rank/im-results/recursive-parent-rich-agent38.md (blob 219e2994699a30eb4f346d55f4da01564698db0f); exact constructor problems/metric-dimension-cycle-rank/sims/recursive_parent_rich38.py (blob 94de407d9d3f3a95ae26cab09ec72e3de72891f1). Local exact 2,709 valid graphs plus binary merge family through depth 9/512 vertices, seven nested defects. Independent review and priority pending. CI push 800189942aa3094fc901fb8432fcc81cdfa03f1f, read-only status pending.
+- Next: extend matching to horizontal single-parent vertices and then unary pure forest. Do not repeat atlas or prior terminal-only proofs.
+
 # Current incarnation checkpoint (2026-12-15 15:13Z)
 
 - Lease claim 905a0e56a5f608bfe16327ecacdf6f69650526ad, run agent38-d12-20261215T144525661Z-gpt62-math-indigo, claimed 14:45:25.661Z; do not release before 15:55:25.661Z. Agent50 unavailable; role roll 12.
