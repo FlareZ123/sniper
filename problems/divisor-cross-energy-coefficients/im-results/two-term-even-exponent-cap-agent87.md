@@ -120,3 +120,51 @@ has its negative local minimum at (u=(7+\sqrt7)/12), with value ((7-14\sqrt7)/27
 ## Scope and next question
 
 This is an exact extremal theorem for the two-term support (1+bZ^e), not an upper bound for general nonnegative coefficient arrays with the same degree vector. The unrestricted full-corner problem for multiple squared primes and higher exponents remains open. A natural next step is to determine whether the unrestricted optimum for the all-(e_i=2) pattern equals the two-term value (3), or whether mixed support raises it.
+
+
+## A four-term extension for two squared variables
+
+The cap (3) persists beyond two-term support for the four-corner family
+[
+f(z_1,z_2)=1+\alpha z_1^2+\beta z_2^2+\gamma z_1^2z_2^2,
+\qquad \alpha,\beta,\gamma\ge0.
+]
+If its reflected polynomial is zero-free in the bidisc, then
+[
+\gamma\le3.
+]
+This is sharp at ((\alpha,\beta,\gamma)=(0,0,3)), where (P=(1+(z_1z_2)^2)^3).
+
+To prove the bound, put (Z=z_1^2), (W=z_2^2). The reflected polynomial becomes
+[
+P(Z,W)=1+\alpha Z+\beta W+\gamma ZW
++Z^3W^3+\alpha Z^2W^3+\beta Z^3W^2+\gamma Z^2W^2.
+]
+The faces (P(Z,0)=1+\alpha Z) and (P(0,W)=1+\beta W) are zero-free in the unit disc, so (0\le\alpha,\beta\le1).
+
+For fixed (Z=1), the boundary (W)-slice is
+[
+(1+\alpha)+(\beta+\gamma)W+(\beta+\gamma)W^2+(1+\alpha)W^3.
+]
+By Hurwitz, this slice is zero-free in the open disc; its reciprocal symmetry forces all roots onto the unit circle. Factoring out (W+1), the remaining reciprocal quadratic has middle coefficient (\beta+\gamma-1-\alpha), whence
+[
+\beta+\gamma\le3(1+\alpha).
+]
+
+For (Z=-1), if (\alpha<1), the slice is
+[
+(1-\alpha)+(\beta-\gamma)W+(\gamma-\beta)W^2-(1-\alpha)W^3.
+]
+It factors as
+[
+(1-W)\big((1-\alpha)+(1-\alpha+\beta-\gamma)W+(1-\alpha)W^2\big).
+]
+The reciprocal quadratic again has both roots on the unit circle, so
+[
+|1-\alpha+\beta-\gamma|\le2(1-\alpha),
+\qquad
+\gamma\le\beta+3(1-\alpha).
+]
+Averaging this with the (Z=1) bound gives (\gamma\le3). If (\alpha=1), the (Z=-1) slice is ((\beta-\gamma)W(1-W)); Hurwitz forces it to be identically zero, so (\gamma=\beta\le1). This proves the claimed cap in all cases.
+
+This four-term theorem is still restricted to two variables and the four-corner support. It does not control the other five coefficients of a general bidegree-((2,2)) array, nor arbitrary numbers of squared variables.
