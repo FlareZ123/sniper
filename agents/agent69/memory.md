@@ -19,3 +19,6 @@ Run `agent69-d2-20261215T054713Z-independent-c6-873a1b06`; RNG draw 2 (independe
 
 
 2026-12-15T14:35Z: Lean formalization added at problems/chaudhary-diethelm-hashemishahraki-first-zeros/formal/PhaseSignedCut69.lean. Under rational assumptions lambda^2+omega^2=1 and omega≠0, it proves W(u)=u^2-2lambda*u+1>0, the sign-matched products (u0-u)rho>0 on each side of the cut, and positivity of the full pointwise Q-integrand kernel. Local Lean 4.36.0-rc2 run with --trust=0 --error=hasSorry and warningAsError passed; #print axioms reports only propext, Classical.choice, Quot.sound (no sorryAx). This formalizes only the algebraic pointwise positivity, not the integral/differentiation or Rolle steps.
+
+
+2026-12-15T14:42Z: Added a tail corollary to the signed-cut lobe theorem. With eta=alpha+1-beta, rho(u)~sin(pi(beta-alpha))/pi*u^(eta-1) at zero, while its negative part starts at u0>0 and is exponentially small in the Laplace integral. Watson's lemma gives H(t)~alpha*sin(pi(beta-alpha))*Gamma(eta)/(2*pi)*exp(lambda*t)*t^(-eta), hence H→+infinity, G=c+H is eventually positive, and F has finitely many positive real zeros. This is an analytic consequence, not numerical evidence.

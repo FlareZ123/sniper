@@ -87,6 +87,26 @@ If \(I\) does not contain a zero of \(Q\), then \(Q\) has constant strict sign o
 
 If \(I\) contains the unique zero of \(Q\), then \(Q\) changes from negative to positive there. Since \(c\) has constant sign on \(I\), \(\mathcal W'\) changes sign exactly once. Therefore \(\mathcal W\) is strictly monotone on each side of that point and has at most two zeros on \(I\). By (6), \(R'\) has at most two zeros, so Rolle's theorem gives at most three distinct zeros of \(R\) on \(I\). This proves the exceptional-cell bound and completes the proof. \(\square\)
 
+
+
+## Eventual positivity and finiteness of the zero set
+
+Put \(\eta=\alpha+1-\beta\in(0,1)\). At the origin,
+\[
+\rho(u)\sim \frac{\sin(\pi(\beta-\alpha))}{\pi}u^{\eta-1}.
+\]
+The positive part of the cut therefore satisfies Watson's lemma, while the negative part is supported on \([u_0,\infty)\) and is \(O(e^{-u_0t})\). More explicitly,
+\[
+\int_0^\infty e^{-ut}\rho(u)\,du
+\sim \frac{\sin(\pi(\beta-\alpha))}{\pi}\Gamma(\eta)t^{-\eta}.
+\]
+Consequently
+\[
+H(t)\sim \frac{\alpha\sin(\pi(\beta-\alpha))\Gamma(\eta)}{2\pi}
+ e^{\lambda t}t^{-\eta}\longrightarrow+\infty.
+\]
+Since \(|c(t)|\le1\), \(G(t)=c(t)+H(t)>0\) for all sufficiently large \(t\). Thus \(F\) is eventually positive and has only finitely many positive real zeros (it is real analytic and positive near the origin). This finiteness conclusion is independent of the lobe-wise bound above.
+
 ## Reproducibility and scope
 
 The analytic proof uses the pole-cut identity and signed-cut Q-equation already recorded in the CDH dossier; the new step is the integrating-factor monotonicity (4) and the Wronskian quotient argument (6). The diagnostic sims/verify_signed_cut_oscillation_agent69.py checks the identities at the exact rational pair \((\alpha,\beta)=(3/2,7/4)\), where \(u_0=1\), but is not used in the proof. Its local 80-decimal quadrature confirms the positive integrating-factor derivatives at seven positive times. Lean file formal/PhaseSignedCut69.lean kernel-checks the exact rational identities for W(u)>0 and both signed-cut integrand branches; it does not formalize differentiation under the integral or the Wronskian/Rolle argument.
