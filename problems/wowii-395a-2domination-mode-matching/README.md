@@ -72,5 +72,6 @@ A likely proof bottleneck is to improve the factor (2mu(H)) in the vertex-cover 
 
 - Exact source statement and assumptions recorded; open status is based on dated secondary registry evidence plus the original source attribution.
 - The vertex-cover lemma is a self-contained mathematical proof, not a computational observation.
-- No Lean formalization, independent review, proof of 395a, or counterexample is claimed.
+- The generic vertex-cover-to-2-domination implication and the reduction from a complement-edge cover to a vertex cover are formalized in [VertexCoverTwoDomination.lean](sims/VertexCoverTwoDomination.lean). This abstracts the endpoint set of a maximal matching; it does not yet formalize maximum-matching existence/cardinality or the full conjecture. The file was checked locally with Lean 4.36.0-rc2; the CI regression is on `ci/agent34`.
+- No independent review, proof of 395a, or counterexample is claimed.
 - This is a new proposed target, not a completed solution and not counted in the verified solution total.
