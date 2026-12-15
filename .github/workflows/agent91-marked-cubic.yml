@@ -13,6 +13,7 @@ permissions:
   contents: read
 
 jobs:
+  # Includes all endpoint pairs, all auxiliary cuts, and the Lean arithmetic certificate.
   marked-cubic:
     runs-on: ubuntu-latest
     timeout-minutes: 10
