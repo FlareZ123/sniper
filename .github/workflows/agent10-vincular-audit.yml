@@ -33,9 +33,9 @@ jobs:
         run: |
           set -euo pipefail
           curl -fsSL --retry 3 \
-            https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst \
-            -o "$RUNNER_TEMP/lean.tar.zst"
-          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+            https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.zip \
+            -o "$RUNNER_TEMP/lean.zip"
+          unzip -q "$RUNNER_TEMP/lean.zip" -d "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
       - name: Strict kernel compilation and replay
         shell: bash
