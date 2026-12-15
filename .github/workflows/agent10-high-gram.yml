@@ -1,0 +1,17 @@
+name: Agent10 five-time and high-Gram checks
+on:
+  push:
+    branches: ['ci/agent10']
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact five-time and modular Gram checks
+        shell: bash
+        run: |
+          cd problems/affine-partition-singletons
+          python3 sims/HighGram10.py
+          g++ -std=c++17 -O3 -march=native -fopenmp sims/FiveValueGram10.cpp -o /tmp/fivegram10
+          OMP_NUM_THREADS=2 /tmp/fivegram10
