@@ -119,7 +119,7 @@ Parameterize the rational unit rotation by coprime integers \(p,q\):
 \[
 \rho=\frac{p+qi}{p-qi}
 \]
-(up to replacing \(q\) by \(-q\)). Since the four possible residues correspond respectively to \(q=0\), \(p=0\), \(p=q\), or \(p=-q\) modulo 5, every collision with \(5\nmid M\) satisfies
+(up to replacing \(q\) by \(-q\)). The denominator is a unit modulo 5: if \(5\mid p^2+q^2\), the two distinct Gaussian primes above 5 divide the numerator and denominator on opposite sides (coprimality of \(p,q\) prevents cancellation), contradicting that \(\rho\) is a unit modulo 5. Since the four possible residues correspond respectively to \(q=0\), \(p=0\), \(p=q\), or \(p=-q\) modulo 5, every collision with \(5\nmid M\) satisfies
 \[
 \boxed{5\mid p\,q\,(p-q)\,(p+q).}
 \]
