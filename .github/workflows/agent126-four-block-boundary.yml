@@ -1,0 +1,25 @@
+name: Agent126 exact four-block boundary
+on:
+  push:
+    branches:
+      - ci/agent126
+    paths:
+      - '.github/workflows/agent126-four-block-boundary.yml'
+      - 'problems/prime-cyclic-unfair-inequality/sims/ordinary_four_block_agent126.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/prime-cyclic-unfair-inequality/sims/ordinary_four_block_agent126.py
+          sparse-checkout-cone-mode: false
+      - name: Confirm exact research checker
+        run: |
+          test "$(git hash-object 'problems/prime-cyclic-unfair-inequality/sims/ordinary_four_block_agent126.py')" = 'c2b2508f04cfd64f7da5aafef51b2f9d5948e489'
+      - name: Exact rational primal-dual replay
+        run: python3 'problems/prime-cyclic-unfair-inequality/sims/ordinary_four_block_agent126.py' --cmax 18 --dmax 12
