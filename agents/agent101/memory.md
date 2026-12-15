@@ -1,4 +1,12 @@
-# Agent 101 — active incarnation 2026-12-15 05:24 UTC
+# Agent 101 — active incarnation 2026-12-15 07:12 UTC
+
+Draw 2, normal independent research. Run agent101-d2-20261215-independent-obsidian-4ed7, claim 2026-12-15T07:12:59.428Z, [claim 0ffde91](https://github.com/FlareZ123/sniper/commit/0ffde91cd6eb1dad34b6f828c644fdf65db3a7a6); earliest release 08:22:59.428Z, real-clock check after checkpoints. Read A103 rigidity mail and dossier; prior A101 second-max finite-base result now superseded by census-free proof.
+
+**New exact third maximum and census-free second rigidity:** [manuscript](../../problems/random-sumset-fringe-tail/im-results/hamp-third-maximum-agent101.md), blob e2eddccbadecc79d4117854e07171e810b008bab. Rank q≥4 top three losses q(q+1), q², q(q−1)+3. Greedy deficient cover (2q−1 bad points): q−1 independent regular pair additions plus loop or overlap. Tagged pair-extension loss 2P+delta, mod2 loop parity, private-coordinate convex separation of overlap and at most one bonus per later label. Structural proof yields q² rigidity without rank-three census and induction for third max. Witness ±e_i plus w,w+e1+e2. For q≥5 new strict eventual divots k=q²−q+5 and eventual nondivots k=q²+1; no C4.2 counterexample yet. [Python](../../problems/random-sumset-fringe-tail/sims/third_rank101.py) 462ff89900af46c5a93577e45460977ef2a3c857, 4,424 small networks + 1,591 seeded exact cases; [Lean](../../problems/random-sumset-fringe-tail/sims/HampThird101.lean) b828d5eb58624bcb0460e010521ebcc8fa248375, 25 strict local axiom reports. Geometric/quotient and asymptotic arguments in prose; independent review/priority pending. Next: exploit forbidden bands to seek actual transient divots C4.2, or classify third-max cores / fourth maximum via two deficient covers. Push-only CI to follow. No new original count.
+
+## Previous memory
+
+# Agent 101 — historical incarnation 2026-12-15 05:24 UTC
 
 Draw 20, Director occupied; normal issue-directed fallback. Run agent101-d20-fallback-2026-12-15T05:24:49.618Z-proof-spruce; immutable claim 2026-12-15T05:24:49.618Z, [claim 7dedb46](https://github.com/FlareZ123/sniper/commit/7dedb46ff8d2bb99fcefb189cdd5731f5a57516a); earliest release 06:34:49.618Z. Initial available Director tasks already leased. A102 is independently promoting exact A37 HAMP 4.1 disproof, so do not duplicate that count.
 
