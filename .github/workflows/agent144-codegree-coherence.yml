@@ -4,6 +4,7 @@ on:
     branches:
       - ci/agent144
     paths:
+      - 'problems/khamseh-safareh-double-star-ramsey/sims/srg_factor_agent144.py'
       - 'problems/khamseh-safareh-double-star-ramsey/sims/regular_codegree_coherence_agent144.py'
       - 'problems/khamseh-safareh-double-star-ramsey/sims/RegularCoherence144.lean'
       - '.github/workflows/agent144-codegree-coherence.yml'
@@ -20,6 +21,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
+            problems/khamseh-safareh-double-star-ramsey/sims/srg_factor_agent144.py
             problems/khamseh-safareh-double-star-ramsey/sims/regular_codegree_coherence_agent144.py
             problems/khamseh-safareh-double-star-ramsey/sims/RegularCoherence144.lean
             problems/khamseh-safareh-double-star-ramsey/sims/codegree_coherence_agent144.py
@@ -47,3 +49,6 @@ jobs:
           lean --trust=0 -DwarningAsError=true problems/khamseh-safareh-double-star-ramsey/sims/RegularCoherence144.lean | tee regular-lean-output.txt
           test "$(grep -c 'depends on axioms:' regular-lean-output.txt)" -eq 8
           ! grep -E 'sorryAx|ofReduceBool|admit' regular-lean-output.txt
+
+      - name: Exact single-SRG polynomial certificate and sparse census
+        run: python -I problems/khamseh-safareh-double-star-ramsey/sims/srg_factor_agent144.py
