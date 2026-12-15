@@ -1,0 +1,15 @@
+name: Agent28 weighted cone exact certificate
+on:
+  push:
+    branches: [ci/agent28]
+    paths:
+      - '.github/workflows/agent28-weighted-cone.yml'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_weighted_cone28.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_weighted_cone28.py'
