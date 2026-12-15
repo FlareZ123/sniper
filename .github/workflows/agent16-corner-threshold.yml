@@ -1,0 +1,51 @@
+name: Agent 16 exact inscribed corner threshold
+on:
+  push:
+    branches:
+      - ci/agent16
+    paths:
+      - 'problems/nandakumar-simultaneous-triangle-extrema/sims/Corner16.py'
+      - 'problems/nandakumar-simultaneous-triangle-extrema/sims/CornerBounds16.lean'
+      - '.github/workflows/agent16-corner-threshold.yml'
+permissions:
+  contents: read
+jobs:
+  exact-corner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /problems/nandakumar-simultaneous-triangle-extrema/sims/Corner16.py
+            /problems/nandakumar-simultaneous-triangle-extrema/sims/CornerBounds16.lean
+      - name: Replay the entire finite corner certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/nandakumar-simultaneous-triangle-extrema/sims
+          test "$(git hash-object Corner16.py)" = 99c32a80c9b32c3298cc454b368e8610a303ab82
+          test "$(git hash-object CornerBounds16.lean)" = 3f2cbe45971bd15c8f4a816dba1aa0e62c3c0933
+          python3 Corner16.py 4 629 | tee "$RUNNER_TEMP/corner16-finite.txt"
+          grep -F 'PASS orders 4 629 exact rainbow local area/perimeter checks 800773 each' "$RUNNER_TEMP/corner16-finite.txt"
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean algebra and uniform cutoff bounds
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/nandakumar-simultaneous-triangle-extrema/sims
+          lean --version
+          lean --trust=0 -DwarningAsError=true CornerBounds16.lean | tee "$RUNNER_TEMP/corner16-axioms.txt"
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/corner16-axioms.txt")" -eq 18
+          ! grep -E 'sorryAx|ofReduceBool|implementedBy|admit' "$RUNNER_TEMP/corner16-axioms.txt"
