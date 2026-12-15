@@ -1,0 +1,33 @@
+name: Agent 148 four-direction exact checks
+
+on:
+  push:
+    branches:
+      - ci/agent148
+    paths:
+      - 'problems/small-ball-parity-exponent/sims/FourDirection148.lean'
+      - 'problems/small-ball-parity-exponent/sims/test_four_direction148.py'
+      - '.github/workflows/agent148-four-direction.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2 (pinned)
+        env:
+          LEAN_SHA256: 0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b
+        run: |
+          set -euo pipefail
+          curl -L --fail -o lean.tar.zst "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          echo "$LEAN_SHA256  lean.tar.zst" | sha256sum --check
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check exact Gram witness
+        run: lean problems/small-ball-parity-exponent/sims/FourDirection148.lean
+      - name: Run exact rational family checks
+        run: python3 problems/small-ball-parity-exponent/sims/test_four_direction148.py
