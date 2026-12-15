@@ -1,0 +1,21 @@
+name: Agent30 mixed-field crown certificate
+on:
+  push:
+    branches:
+      - ci/agent30
+    paths:
+      - 'problems/finite-induced-saturation-flip/sims/mixed_field_crown_agent30.py'
+      - '.github/workflows/agent30-mixed-field-crown.yml'
+permissions:
+  contents: read
+jobs:
+  exact-mixed-directions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay common-order profiles and mixed direction types
+        run: python -u problems/finite-induced-saturation-flip/sims/mixed_field_crown_agent30.py

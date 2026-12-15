@@ -1,6 +1,6 @@
-# Bipartite rank-six Seidel excess: trace rigidity and three-vertex-side exclusion
+# Bipartite rank-six Seidel excess: trace rigidity and complete exclusion at 18 and 22
 
-**Author-level partial result, 15 December 2026.** This is a companion to the actual minimum-even-order question of Jajcayová–Pastorek, arXiv:2612.05515v1, §6 Q1; the original yes/no question already has a verified negative answer at order 30. No new original count. Independent review and priority assessment remain outstanding.
+**Complete scoped author-level theorem, 15 December 2026: no bipartite rank-six extremizer at orders 18 or 22.** This is a companion to the actual minimum-even-order question of Jajcayová–Pastorek, arXiv:2612.05515v1, §6 Q1; the original yes/no question already has a verified negative answer at order 30. No new original count. Independent review and priority assessment remain outstanding.
 
 ## Setup
 
@@ -73,3 +73,100 @@ Local strict C++17 -O3 -Wall -Wextra -Werror results (no survivors):
 Hence **rank-six bipartite excess with a three-vertex part is excluded at n=18 and 22** (and also 10,14, already excluded by stronger results). In combination with Section 1 and earlier rank-four exclusions, an extremizer at either n=18,22 with rank-six bipartite excess must have both parts of size at least five and odd. The unrestricted rank-six nonbipartite case remains open. The n=26 local run was not completed; no exclusion there is claimed.
 
 Reproduce with g++ -std=c++17 -O3 -Wall -Wextra -Werror sims/side_three_agent45.cpp -o /tmp/side-three and /tmp/side-three 18 (or 22). Lean 4.36.0-rc2 passed locally with --trust=0 --error=hasSorry -DwarningAsError=true; it checks the scalar identities, not the spectral argument or search completeness. Push-triggered CI [run 49629335270](https://github.com/FlareZ123/sniper/actions/runs/49629335270), head 15f875912db96cd886ff248dc4f6adeea8a24058, was queued at submission. The job includes a separately bounded n=26 run; neither timeout nor queue state is evidence of mathematical exclusion.
+
+## 5. General five-vertex-side exclusion
+
+**Theorem.** Under the nonsquare-h rank-six bipartite hypotheses of Sections 1–2, neither side can have size five, at any order.
+
+Normalize U by a signed diagonal conjugation to have first row all positive. This is only a coordinate choice, not a claim that switching preserves depth or nonnegativity. The six other upper-triangle signs have 64 possibilities. Their exact characteristic polynomials, with multiplicities, are:
+
+| characteristic polynomial | count |
+|---|---:|
+| (x−4)(x+1)^4 | 1 |
+| (x−1)(x+1)^2(x²−x−8) | 10 |
+| (x−3)(x+1)^2(x²+x−4) | 15 |
+| (x−1)^2(x+1)(x²+x−8) | 10 |
+| (x−1)^2(x+3)(x²−x−4) | 15 |
+| x(x²−5)^2 | 12 |
+| (x−1)^4(x+4) | 1 |
+
+The table can be reproduced by the exact characteristic recurrence in the [profile generator](../sims/rank_six_profiles_agent45.py): start P=I, set P←PU for k=1..5, compute c_k=−(tr U^k+Σ_{i=1}^{k−1} c_i tr U^(k−i))/k. The only nonsingular monic degree-three divisor of trace zero, up to negation of the original S, is (x+1)(x²−x−8), in the second row. All ten normalized sign matrices in that row are obtained by normalizing the matrices with just one negative edge (one for each of the ten edge positions, with six not incident to the root and four incident to it yielding distinct normalized stars). Thus choose U' with exactly one negative edge, between vertices e_1,e_2. Let E={e_1,e_2}, T the other three vertices.
+
+The span L' contains the two-dimensional quotient on vectors constant on E and on T: its characteristic polynomial is x²−x−8. The antisymmetric line on E has eigenvalue +1, and the sum-zero space on T has eigenvalue −1. Therefore L' consists of the quotient plus a line in the sum-zero T space, so its orthogonal projector P' sends the E coordinates of any sign column w' to their average a=(w'_{e_1}+w'_{e_2})/2 and preserves the sum of the three T coordinates.
+
+The block identities of Section 2 yield C'=−U'P'W'/2 in these signed coordinates, where C' is an integral signed version of C. For the E coordinates of any column of C' this gives (a−Σ_{i∈T} w'_i)/2. The sum of three signs is odd, so integrality forces a odd, i.e. w'_{e_1}=w'_{e_2}. But then the two rows of W' have inner product b>0, whereas W'W'ᵀ=hI−U'² prescribes their inner product −3. Contradiction. The argument permits arbitrary undoing signs and requires no search of the larger side.
+
+## 6. Exact principal-matrix census for sides seven, nine and eleven
+
+For a rank-six bipartite excess at n=18 or 22, Section 1 implies that a is odd, a≤n/2, and all rows and columns of C=M/2 are nonzero. We have already handled a=3,5. The remaining possible a are 7,9 (n=18) and 7,9,11 (n=22).
+
+The normalized principal Seidel matrix U' is classified up to simultaneous permutation and sign conjugation. For a=7, the Python generator enumerates all 2^15 normalized matrices, computes exact characteristic polynomials and groups by them. It examines all permutations of each admitted representative, normalizing the first row again, to remove its orbit. For a=9,11, a faster independent inductive census is in [twograph_rank_six_agent45.cpp](../sims/twograph_rank_six_agent45.cpp). The induction is complete: every switching class at order k+1 restricts on k vertices to a previously retained class; after relabeling and switching those k vertices, switch the new vertex to make its first entry positive. All 2^(k−1) sign extensions of each k-representative are enumerated.
+
+For exact deduplication, two normalized matrices are switching-equivalent up to permutation iff their signed triangle products agree under that permutation. The reverse implication follows by defining the diagonal switches from the signs incident to one root. The C++ routine first uses invariant per-pair negative-triangle counts and invariant vertex signatures; hash collisions merely admit extra comparisons. It then searches for an actual bijection preserving all triangle products and pair counts, and discards only upon finding such a bijection. The unrestricted class counts through size ten are 1,1,2,3,7,16,54,243,2038,33120 (starting at size one).
+
+At the final extension, let p(x) be the previous characteristic polynomial, M the old principal matrix and w the new sign column. The new polynomial is x p(x)−wᵀ adj(xI−M)w. The adjugate coefficient matrices A_j follow A_0=I and A_j=M A_{j−1}+c_j I with c_j=−tr(M A_{j−1})/j. For every j, the quadratic form wᵀ A_j w is evaluated simultaneously on the sign cube by an exact integer Walsh transform: constant coefficient Σ_i (A_j)_ii, pair-character coefficient 2(A_j)_it. The implementation independently rechecks every emitted polynomial by direct recurrence.
+
+Necessary tests are:
+
+1. The characteristic polynomial has a factor x³−ell x−tau with ell odd, 0<ell<h, tau positive even (complementation makes it positive), 27 tau²≤4 ell³, the integrality conditions of Section 2, and three roots of squares strictly below h. For the latter, the squared-root polynomial is z³−2ell z²+ell² z−tau²; substituting z=h+y yields all positive coefficients iff all its real roots are below h. The test only uses the forward necessary implication. The cubic-divisor test is exact Horner reduction modulo the cubic.
+2. hI−U'² is positive semidefinite because it equals W'W'ᵀ. With P the characteristic polynomial of U', form Q(z)=(-1)^a P(sqrt z)P(−sqrt z). Its roots are the squared eigenvalues of U'. The coefficients of Q(h+y) must all be nonnegative; as the roots are real, this condition is also sufficient.
+3. For equal sides, det(hI−U'²)=det(W')² must be an integer square with square root divisible by 2^(a−1), since subtracting one sign row from all the others extracts a factor two from each. Zero is permitted. Evaluate Q(h) exactly.
+
+The integer sizes are bounded for these specific instances. For full Seidel order a≤11, Σ|c_j|≤(1+sqrt(a−1))^a by Cauchy and AM–GM on its eigenvalues; convolution and shifting to h+y have absolute sum bounded by (1+h+a−1)^a≤32^11. The adjugate recurrence through k≤10 has norms bounded by 2^k(k−1)^j and its Walsh sums by k² times the maximum entry. In cubic reduction, the weighted norm |a_0|+8|a_1|+64|a_2| grows by at most 8 per multiplication by x since 8³≥8ell+tau, so all Horner coefficients are within (8+sqrt(10))^11. Evaluation at ±sqrt(h) has absolute value ≤(h+a−1)^(a/2) because tr U'=0. All these bounds fit signed 64-bit arithmetic. In the Python recurrence for direct a≤7 matrices or the admitted larger matrices, the spectral norms of U' and hI−U'² are at most 10 and 21 respectively; powers through 11 and intermediate matrix dot products likewise fit int64. All projectors and subsequent tests are exact SymPy rational arithmetic.
+
+Results (augmentations are from size a−1, not the number of labeled matrices):
+
+| n | a | augmentations | cubic pass | PSD pass | determinant pass | switching classes |
+|---:|---:|---:|---:|---:|---:|---:|
+|18|9|31,104|329|22|22|4|
+|22|9|31,104|391|141|141|14|
+|22|11|16,957,440|26,262|1,048|83|7|
+
+For a=7 the direct normalized census gives 54 distinct characteristic polynomials at both orders. At n=18, 3,787 matrices in eight polynomial classes admit a positive-tau cubic before PSD, and five switching classes remain after PSD. At n=22, 3,997 matrices in ten polynomial classes admit a cubic, and eight switching classes remain after PSD.
+
+## 7. Exhaustive rational projectors and cross columns
+
+For each retained principal matrix and each admitted cubic, write P_L for the orthogonal projection onto the three-dimensional rational space L'. From Section 2, on L' the relation M=−H K holds, and W' maps R' into L' and its orthogonal complement into L'^perp. Hence on the entire rectangular block
+     
+    C' = −U' P_L W'/2,
+    G'=C'C'ᵀ = (hU'²−U'^4)P_L/4.
+
+Thus G' is rational integral, its diagonal strictly positive (no isolated excess row), and it is sign-conjugate to an entrywise nonnegative matrix. These constraints make the rational projector search finite even when U' has repeated eigenvalues.
+
+Factor the characteristic polynomial over Q. A selected irreducible factor included with its full multiplicity in the cubic forces the full corresponding rational eigenspace; project onto ker f(U') by a rational nullspace basis E, as E(EᵀE)^−1Eᵀ. In every admitted case at a≤11, there is at most one partially selected factor; it is linear, and either the selected subspace or its complement within that eigenspace has dimension one. This property is asserted on the actual polynomial factors, not assumed for general orders. Include all fully selected spaces in P_0, and include the whole partial eigenspace as well when removing a line. With weight q=lambda²(h−lambda²)/4>0 for that eigenvalue, G'=G_0±D where D=q vvᵀ/(vᵀv) is a rational rank-one positive matrix in that eigenspace. Since G' is integral, each D_ii belongs to the finite set of rational values that give a positive integer G'_ii and obey 0≤D_ii≤q(E_projection)_ii. Its trace must equal q.
+
+Choose independent row coordinates of a rational basis of the eigenspace, so those coordinates uniquely determine a vector there. Enumerate the finitely many admissible diagonal values on these pivot rows. At least one is positive; select the first, j. The pivot entries of D's column j are determined up to signs by (D_ij)²=D_ii D_jj; enumerate all exact rational square roots and signs. Reconstruct the entire column v' in the eigenspace by the rational inverse of the pivot basis, and check ||v'||²=D_jj q. Set D=v'v'ᵀ/D_jj. Check G_0±D integral with positive diagonal. This covers every actual rational projector because its pivot column and signs occur in the enumeration; no numerical tolerance or bound on a lattice denominator is used.
+
+For each resulting projector and G', enumerate all diagonal signs T with T_0=1 such that T G' T is entrywise nonnegative. This is necessary for the actual C, and the overall sign of T can be absorbed into W'. For every sign column w' with first entry +1, compute c'=−U'P_L w'/2 exactly. Reject nonintegral or zero c' (full support). If T c' is nonnegative, retain the oriented column (T w',T c'); if it is nonpositive, negate both; otherwise neither sign is possible. There is only one possible orientation because c' is nonzero. The original matrix U is T U' T; no switching invariance of depth is used.
+
+The remaining unknown is the multiset of b such columns. Their unoriented normalized signs have exact pairwise row distances (b+(U'²)_ij)/2. Enumerate the rows of this sign matrix in order, first row fixed positive. Each cell represents columns with identical prefix bits; only prefixes of allowed sign columns are admitted. In each cell of size L choose the count s of negative signs in the new row. Its distance contribution to a previous row is s or L−s. The remaining cells can contribute at most their combined size, giving exact safe interval bounds. Split the cell, recurse; at the last row each cell is an allowed full column, so the multiset is completely specified. This covers every multiset up to permuting columns. The implementation rechecks W Wᵀ=hI−U², rank C=3 and all rows nonzero on each emitted profile.
+
+| n | a | integral projector candidates | cross-edge profiles |
+|---:|---:|---:|---:|
+|18|5|3|0|
+|22|5|0|0|
+|18|7|12|120|
+|22|7|1|480|
+|18|9|1|0|
+|22|9|0|0|
+|22|11|1|0|
+
+For the 600 seven-side profiles, the unknown edges in Q are filled by the same relabeling-safe row/cell search as Section 4, with cells initialized by full W and C columns and required distances D+2C_ij across the parts, D within each part. The [generalized C++ search](../sims/rank_six_profile_search_agent45.cpp) tests positive partial-involution witnesses on processed rows (also tests the entire initial side) and rejects exact distinguishing-count infeasibility. No full survivors:
+
+| n | profiles | expanded nodes | generated rows | future-pair prunes | involution prunes | deepest row |
+|---:|---:|---:|---:|---:|---:|---:|
+|18|120|243|139|0|16|12|
+|22|480|2785|2373|0|68|10|
+
+The row conservation identity holds separately in every profile, and the initial-side witness test rejected zero of these particular profiles.
+
+## 8. Combined conclusion and reproducibility
+
+**Complete scoped theorem (author level): at n=18 and n=22 no graph of maximal asymmetric depth m−1 has bipartite Seidel excess of rank six.** Sections 1–4 cover size three, Section 5 excludes size five for all nonsquare h, and Sections 6–7 cover all remaining odd sizes. Together with the previous rank-four and balanced-pair exclusions, every possible extremizer at either order now has rank B≥8 or rank B=6 with nonbipartite support. This is not a full exclusion of either order. The square h=25 case at n=26 is outside the nonsquare parity argument. No distinct-original count increment; external priority and independent review remain pending.
+
+Local exact source pins:
+- [rank_six_profiles_agent45.py](../sims/rank_six_profiles_agent45.py) 1159d201caa294e3d1823c74116447ff8a237049 (NumPy 2.3.5, SymPy 1.14.0);
+- [twograph_rank_six_agent45.cpp](../sims/twograph_rank_six_agent45.cpp) cb79d51575ca947004b7e497a9b30e15c3577c3b;
+- [rank_six_profile_search_agent45.cpp](../sims/rank_six_profile_search_agent45.cpp) 2af09ab3c224069c39b05f1316a6dcda6027961a.
+
+From the dossier root, compile both C++ files with g++ -std=c++17 -O3 -Wall -Wextra -Werror. For a=5,7 run the Python file with n a --out /tmp/profiles, and pass the nonempty a=7 outputs to the search executable via stdin. For a=9,11 run the twograph executable a (n−1) > /tmp/classes, then the Python file n a --input /tmp/classes --out /tmp/profiles; these outputs are empty. All commands completed locally. The push-triggered CI [run 49632507327](https://github.com/FlareZ123/sniper/actions/runs/49632507327) on head 192a519da9b640d40318ff96a15c5e849c5edf20 pins all three exact source blobs and asserts the class/profile counts; queued at checkpoint, not reported as completed. The separate side-three/Lean run 49629335270 is also queued. No numerical eigensolver or unbounded random search is part of the proof.

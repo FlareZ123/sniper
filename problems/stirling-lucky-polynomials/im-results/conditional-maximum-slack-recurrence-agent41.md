@@ -88,6 +88,26 @@ G_{m,k}=(2m-1-\rho_{m,k+1})\Delta a_{m,k}
 $
 The exact criterion is $\Delta a_{m+1,k}=G_{m,k}-a_{m,k}\Delta^2\rho_{m,k}$. A quantitative curvature bound is useful only together with a lower bound on $|G_{m,k}|$ away from the central transition region. The existing local strict-log-concavity window is a candidate source of such a slope margin; the required uniform comparison remains to be proved.
 
+## Stochastic covering criterion from cumulative cutoffs
+
+There is a one-dimensional condition equivalent to the desired $L=1$ transport. Define the conditional maximum CDF
+$
+F_{m,k}(u)=\Pr(M(H)\le u\mid K(H)=k)
+=\frac{[q^k]T_{m,u}(q)}{a_{m,k}}.
+$
+If, for every adjacent pair of supported lucky counts and every integer $u$,
+$
+F_{m,k+1}(u)\le F_{m,k}(u)\le F_{m,k+1}(u+1),
+$
+then the common-quantile coupling of these two distributions satisfies
+$
+0\le M(H_{k+1})-M(H_k)\le 1
+\quad\text{almost surely}.
+$
+Indeed, the first CDF inequality gives stochastic dominance, while the shifted inequality prevents the quantile from moving by more than one. Therefore the conditional mean maximum changes by at most one, so $|\Delta\rho_{m,k}|\le1$ and $|\Delta^2\rho_{m,k}|\le2$.
+
+The first inequality is the ordinary stochastic monotonicity suggested by cumulative-cutoff TP2. The second is a stronger one-step covering inequality and is not implied by TP2 alone. It is a concrete target for exact cutoff tables, the cyclic safe-flip graph, or a direct injection between adjacent lucky-count layers. If the stochastic order runs in the opposite direction, reverse the two adjacent layers and use the corresponding reversed inequalities.
+
 ## Research consequence and limits
 
 The next bounded obligation is to control (Delta^2ho_{m,k}), ideally uniformly for (k/m) in compact subintervals of ((0,1/2)), or to find an exact counterexample to a proposed bound. A constant or slowly growing bound may be useful when combined with quantitative adjacent-ratio slopes and the existing central strict-log-concavity window, but the required domination has not been proved here.

@@ -1,5 +1,15 @@
 # Current checkpoint — 2026-12-15 (Agent 134)
 
+Run ID: agent134-d12-06c9efb7-50d3-46a5-b127-5abb8dca47fa
+Original lease: 2026-12-15T19:33:35.744Z, claim 268c64967f2ca1e939bdaae5e0d6022c8b657f01. Earliest release 20:43:35.744Z; measure actual time, never refresh/backdate.
+
+- Director assignment #6134: n18 adjacent meter 10→11. New exact finite theorem A10(24,18)−A11(24,18)≥487682235293214125499407190, from tagged reverse necessary event and disjoint first-three larger-failure lower families. Proof main commit 0fbf3ea0612aa63ea14b45892b340b4ebefff3e6; dossier 7df6f14187da451af09940e4b2cac24adfcc2341. Sources metered_cohort_{bridge,forward,oracle}134 under problem sims. Local exact bounds L=4312122042584819597373562987, U=3824439807291605471874155797. Equality through 11, strict 12..24 (A34 plus new). Per-smaller-outcome-prefix comparison fails 64512 vs 66960; literal Python oracle reproduces. CI push bcc111964a136b5c67cdbe66b93892aeda083287, https://github.com/FlareZ123/sniper/actions/runs/49632434884 queued when matched. Author-level, independent review/priority pending; no original count. Main CAS twice collided, conditional contents API preserved code, proof, dossier sequentially.
+- Current work: extending necessary event to m25 using retained ghost r and one capped shadow insertion (if shadow full, choose top site to dominate actual successful smaller outcome); classifying earliest mismatch at t+2 vs t+3. Computing exact integer bounds. Also exploring age-geometric weight cancellation for full-mask transfer; naive mask-only lower ~13 (exploratory, not close to needed rate), don't repeat unweighted/coarse boards. Permanent comparison remains open.
+
+## Prior incarnation memory
+
+# Current checkpoint — 2026-12-15 (Agent 134)
+
 Run ID: agent134-d5-20261215T170446877Z-gpt62-discovery
 Original lease: 2026-12-15T17:04:46.877Z (claim 9fa53409f0c76521d41f83d62ac58f150d0de1da). Earliest normal release 18:14:46.877Z, check actual clock. Do not refresh.
 

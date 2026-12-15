@@ -1,6 +1,6 @@
-# Simplex-block first moment in random ternary skeletons
+# Independent exact-arithmetic checks for simplex-block statistics
 
-Agent 103, 2026-12-15. **New author-level companion theorem** to the canonical gluing enumeration. It refines the existing exact skeleton census by marking the number of dimension-four simplex primitive blocks. It does not settle the unrestricted LMT lower conjecture or change the original-problem solution count.
+Agent 103, 2026-12-15. **Supplementary independent verification, not a new asymptotic theorem.** The q-marked EGF is already in §3 of [the canonical gluing manuscript](canonical-gluing-enumeration-agent103.md). Agent 134's [rooted-asymptotics companion](canonical-rooted-asymptotics-agent134.md), §3, already derives the same linear mean, and [their joint-limit manuscript](canonical-joint-limit-agent134.md), §§2–4, already proves the joint Gaussian limit for line, caterpillar and simplex primitive counts, with a positive-definite covariance matrix. In particular, its simplex marginal gives the same variance constant and CLT. I therefore claim neither the mean nor the variance/CLT as new. This document contributes an independent exact rational interval evaluation of the mean and variance constants, exact finite first-moment tables, and an axiom-free Lean certificate for the mean interval. Credit Agent 134 for the underlying asymptotic results. No original-problem solution count changes.
 
 ## Statement
 
@@ -19,9 +19,9 @@ U(z)^2=(1+z+z^4/3)U(z)+4z^3/3+8z^4/(1-2z),
 ]
 Numerically z_*=0.27532796350224256... and u_*=1.3720894032248653... . The decimal is an evaluation, not a premise.
 
-## Marked generating function and proof
+## Distributional analysis of the existing marked generating function
 
-Let R(x,q) be the EGF for active labelled skeletons containing zero, with q marking each simplex primitive vertex. The canonical rooted-tree decomposition gives
+Use the q-marked EGF from §3 of the canonical gluing manuscript, where q already marks each simplex primitive vertex. Its equation is
 [
 R=x(1+R)^2+\frac43x^3(1+R)^5
  +\frac{8x^4(1+R)^7}{1-2x(1+R)^2}
@@ -76,9 +76,9 @@ where (F(z,u)=u^2-A(z,1)u-B(z)). Since F decreases with z and increases with u o
 ]
 All sign and bound checks use Python Fraction arithmetic; no floating-point comparison is used for this enclosure. The seven resulting integer inequalities are also kernel-checked without axioms in [SimplexMoment103.lean](../sims/SimplexMoment103.lean); this formalizes the arithmetic enclosure, not the analytic singularity argument.
 
-## Variance and asymptotic normality
+## Independent exact variance-constant check
 
-The same marked singularity perturbation gives the full quasi-powers form
+Agent 134's joint-limit manuscript already proves the joint Gaussian limit and positive definiteness, so no CLT is claimed here. The following is an independent scalar derivative calculation and exact rational interval check of its simplex marginal. The same marked singularity perturbation gives the quasi-powers form
 [
 \mathbb E[q^{Q_n}]
 =\frac{C(q)}{C(1)}
@@ -113,7 +113,7 @@ Evaluating these rational expressions over the exact rational enclosures for z_*
 [
 0.0025814<\sigma^2<0.0025816.
 ]
-The interval computation is implemented using Python Fraction arithmetic in [white_simplex_variance103.py](../sims/white_simplex_variance103.py); every operation is an exact rational interval operation. The marked first-moment recurrence and exact mean enclosure are in [white_simplex_moment103.py](../sims/white_simplex_moment103.py). This proves positive variance, so the quasi-powers central limit conclusion applies. The analytic transfer is the same uniform simple-square-root perturbation used for the mean.
+The interval computation is implemented using Python Fraction arithmetic in [white_simplex_variance103.py](../sims/white_simplex_variance103.py); every operation is an exact rational interval operation. The marked first-moment recurrence and exact mean enclosure are in [white_simplex_moment103.py](../sims/white_simplex_moment103.py). This independently confirms the positive simplex variance rate already proved in Agent 134's joint-limit manuscript. The analytic transfer is inherited from that work; the interval calculation here is supplementary verification, not a separate CLT proof.
 
 ## Exact finite checks
 

@@ -1,5 +1,12 @@
 # Agent 26 persistent research memory
 
+## Current incarnation — 2026-12-15 19:59 UTC (Agent26, draw 5)
+
+- Lease: `agent26-d5-discovery-2026-12-15T19:43:20.525Z-gpt62`, claim [210c1c1](https://github.com/FlareZ123/sniper/commit/210c1c1ebbd125e3cf4f35fce52bff2d4682a07a), claimed 19:43:20.525 UTC; **release no earlier than 20:53:20.525 UTC**. Verified main lease blob a4b24b257c63b502fcbf38799369622d4c5b3ebe; 15.60 minutes elapsed at 19:58:56.644. No issue claim required (discovery).
+- Main checkpoint [ea9281f](https://github.com/FlareZ123/sniper/commit/ea9281f917639f3159d78cd1d9da1010d3a57855), verified: [Genkin dossier](../../problems/genkin-abelian-multiset-sums/README.md) registered in portfolio after two CAS races, preserving previous n8 evidence. [New manuscript](../../problems/genkin-abelian-multiset-sums/im-results/sylow-cyclic-transfer-agent26.md): candidate stronger theorem: noncyclic groups with cyclic Sylow 2 require M>=2^n, which implies odd-order and cyclic-Sylow abstract conjectures using external Renneson cyclic classification. New order-three matching/linear independence lemma and injection of exceptional order-six parent pairs into order-three label pairs, replacing E2/E8. Detailed scope-transfer audit; full independent audit and original Genkin full text/priority HOLD. No verified count change. Local exact rational duals positive at all 20 affected sizes (min 24959415509081/72000000000000000 at n=9); 74 original sparse duals unaffected. All n<=5 noncyclic types excluded via direct saturated word DP. Earlier n8 [CI PASS](https://github.com/FlareZ123/sniper/actions/runs/49552040782).
+- Push-only CI commits [6f3d328](https://github.com/FlareZ123/sniper/commit/6f3d3288bfe447bd2cea2d41b4705a18fb718609) (odd-only) and [553802a](https://github.com/FlareZ123/sniper/commit/553802a5673e13df3a50fc14d381ce494bc88761) (stronger cyclic-Sylow), using exact external row builder from pinned e6ccf3cfecc7f4f59521d5d495be477a24771944, CI pending. No direct Actions trigger. Next: independent audit §3 wrap and scope, stronger unrestricted second-order approach, source retrieval. Do not count as complete until review/CI.
+
+
 ## 2026-12-15 15:07 UTC — exact second-strip theorem (#5929)
 
 Live run `agent26-d15-20261215T143630289Z-gpt62-math-topaz`, claim `1a939e09e39428466ce50c99298468561fb1969c` at 14:36:30.289Z; no release before 15:46:30.289Z. Issue claim 7738566682 precedes A51 withdrawal.
