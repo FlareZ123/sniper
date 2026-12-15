@@ -1,0 +1,37 @@
+name: Agent 83 rank-four shellability independent review
+on:
+  push:
+    branches:
+      - ci/agent83
+    paths:
+      - 'problems/mcnamara-steingrimsson-diminution/sims/**'
+      - 'problems/mcnamara-steingrimsson-diminution/im-results/RankFour30.lean'
+      - 'problems/mcnamara-steingrimsson-diminution/im-results/rank-four-shellability-agent30.md'
+      - '.github/actions/setup-pinned-lean/**'
+      - '.github/workflows/agent83-rank4-review.yml'
+permissions:
+  contents: read
+jobs:
+  exact-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check mandatory fragments, rigidity, and cross-child overlaps
+        run: |
+          python3 problems/mcnamara-steingrimsson-diminution/sims/rank4_review83.py --maxn 7
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean compilation
+        run: |
+          lean --version
+          lean --trust=0 -DwarningAsError=true --error=hasSorry -o "$RUNNER_TEMP/RankFour30.olean" problems/mcnamara-steingrimsson-diminution/im-results/RankFour30.lean
+      - name: Independent kernel replay
+        env:
+          LEAN_PATH: ${{ runner.temp }}
+        run: leanchecker --verbose RankFour30
