@@ -10,10 +10,10 @@ def multiplicity(a: int, j: int) -> int:
     return 3 * min(j, a) - j
 
 
-def residual(a: int, j: int) -> int:
-    """Uncancelled coefficient after canonical compensation at E_j."""
+def residual_numerator(a: int, j: int) -> int:
+    """Twice the exact uncancelled adjunction residual at E_j."""
     mu = multiplicity(a, j)
-    return mu if j % 3 == 0 else mu - 2
+    return 3 * mu if j % 3 == 0 else mu - 2
 
 
 checked = 0
@@ -21,7 +21,7 @@ for a in range(1, 6):
     n = 3 * a
     assert n <= 16
     for j in range(1, n - 1):  # j <= n-2
-        r = residual(a, j)
+        r = residual_numerator(a, j)
         allowed = j == 1 or j == n - 2
         assert (r == 0) == allowed, (a, j, r, allowed)
         if not allowed:

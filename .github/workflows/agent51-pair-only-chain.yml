@@ -26,7 +26,7 @@ jobs:
       - name: Exact contact and residual arithmetic
         working-directory: problems/dao-four-cubes-membership/sims
         run: |
-          test "$(git hash-object check_pair_only_chain51.py)" = ac7d7a413426262f575250b8d260da496afa4758
+          test "$(git hash-object check_pair_only_chain51.py)" = f20d45cbb1221d8905b908deafc7d8c162a440e6
           python3 -u check_pair_only_chain51.py
       - uses: ./.github/actions/setup-pinned-lean
       - name: Strict scalar kernel checks
