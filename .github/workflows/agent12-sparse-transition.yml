@@ -19,3 +19,5 @@ jobs:
         run: python3 problems/random-sumset-fringe-tail/sims/finite_moment_poles12.py
       - name: Check subcritical collision identities and rank bounds
         run: python problems/random-sumset-fringe-tail/sims/subcritical_collisions12.py
+      - name: Check sharp point-process clumps and hierarchy
+        run: python problems/jeong-miller-point-process/sims/point_process_clumps12.py
