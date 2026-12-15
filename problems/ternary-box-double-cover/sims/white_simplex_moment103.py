@@ -5,6 +5,7 @@ A coefficient is a dual number (F(1), F'(1)) for the simplex marker q.
 All coefficient arithmetic is exact integer arithmetic in labelled EGF form.
 """
 from decimal import Decimal, getcontext
+from fractions import Fraction
 from math import comb, factorial
 
 # A coefficient is a dual number (value, derivative at q=1).
@@ -54,6 +55,26 @@ def ambient_counts(active):
         out.append(total)
     return out
 
+def exact_critical_interval():
+    """Exact rational sign certificate for z*, u*, and the mean constant."""
+    coeff=(-15,0,321,-734,1146,902,-6092,5304,-119,-534,-28,-168,224)
+    def poly(z):
+        value=Fraction(0)
+        for c in reversed(coeff): value=value*z+c
+        return value
+    def A(z): return 1+z+z**4/Fraction(3)
+    def B(z): return Fraction(4,3)*z**3+8*z**4/(1-2*z)
+    def F(z,u): return u*u-A(z)*u-B(z)
+    zl,zh=Fraction(275327963502,10**12),Fraction(275327963503,10**12)
+    ul,uh=Fraction(1372089403224,10**12),Fraction(1372089403228,10**12)
+    assert poly(zl)<0<poly(zh)
+    assert F(zl,ul)<0<F(zh,uh)
+    assert 2*ul>A(zh)
+    lo=2*zl**4/(3*(2*uh-A(zl)))
+    hi=2*zh**4/(3*(2*ul-A(zh)))
+    assert Fraction(26115,10**7)<lo<=hi<Fraction(26116,10**7)
+    return lo,hi
+
 def asymptotic_mean_per_coordinate():
     """Numerically evaluate the exact implicit derivative formula for mu."""
     getcontext().prec=55
@@ -92,9 +113,11 @@ if __name__=='__main__':
     for n in range(1,min(nmax,12)+1):
         total,moment=ambient[n]
         print(n,total,moment,f'{moment/total:.12g}',f'{moment/total/n:.12g}')
+    lo,hi=exact_critical_interval()
     mu,z,u=asymptotic_mean_per_coordinate()
     assert Decimal('0.0026115') < mu < Decimal('0.0026116')
     print('critical z =',z)
     print('critical u =',u)
     print('asymptotic E[Q_n]/n =',mu)
-    print('PASS: exact marked first moments and numerical critical-point evaluation')
+    print('exact rational mean enclosure =',float(lo),float(hi))
+    print('PASS: exact marked moments, critical-point interval, and numerical evaluation')
