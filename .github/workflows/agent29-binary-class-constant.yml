@@ -1,0 +1,24 @@
+name: Agent29 class-constant binary relation exact bounds
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - '.github/workflows/agent29-binary-class-constant.yml'
+      - 'problems/l1-factor-compression-incidence/sims/binary-class-constant29.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/l1-factor-compression-incidence/sims
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify all finite strongly imbalanced partitions with exact rational intervals
+        run: python -S problems/l1-factor-compression-incidence/sims/binary-class-constant29.py
