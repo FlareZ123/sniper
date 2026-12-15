@@ -38,7 +38,7 @@ def stirling(d):
 
 def transport(d,J,N0=512,order=5,print_result=False):
     A,R,h=build(d,order);top=max(i for i,j in R);assert top==d-2-order
-    assert all(j>=i for i,j in R)
+    assert all(j>=i for i,j in R) and all(j>=i for i,j in A)
     v,a=node(d,J);r0=v/(N0+a);xi=int(v/(1+a/N0));assert xi>1 and r0<Q(1,8)
     # verify seam uniformly and node ordering
     cl,cu=lohi_cos(d);sl,su=lohi_sin(d);c=Q(params(d)[2],10**6)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact polynomial certificate for adjacent exponential chord gaps."""
 from fractions import Fraction as Q
-from math import comb, factorial, gcd
+from math import comb, factorial, gcd, ceil
 from collections import defaultdict
 
 def mul(p,q):
@@ -31,20 +31,22 @@ def cos_interval(d):
     den=10**9
     return l.numerator*den//l.denominator,-(-u.numerator*den//u.denominator),den
 
-def polynomial(d,g):
-    # g=desired gap. r=u^(d-1), s=u^d. e^(2g r) <= E(r), degree K+1.
-    cl,_,den=cos_interval(d);_,cu,den1=cos_interval(d-1);assert den==den1
-    p=power({0:den,d:-2*cu,2*d:den},d-1)
-    q=power({0:den,d-1:-2*cl,2*(d-1):den},d)
-    K=16;assert 2*g/(K+2)<Q(1,2)
+def polynomial_pair(d,k,g):
+    # g=desired gap. r=u^k, s=u^d. e^(2g r) <= E(r), degree K+1.
+    cl,_,den=cos_interval(d);_,cu,den1=cos_interval(k);assert den==den1
+    p=power({0:den,d:-2*cu,2*d:den},k)
+    q=power({0:den,k:-2*cl,2*k:den},d)
+    K=max(16,ceil(4*g)+1);assert 2*g/(K+2)<Q(1,2)
     co=[(2*g)**j/factorial(j) for j in range(K+1)]+[2*(2*g)**(K+1)/factorial(K+1)]
     common=1
     for a in co:common=common*a.denominator//gcd(common,a.denominator)
-    ep={j*(d-1):int(a*common) for j,a in enumerate(co)}
-    ans=add(scale(p,den*common),scale(mul(q,ep),-1))
-    # Divisible by u^(d-1); factor exact vanishing at zero.
-    assert min(ans)==d-1
-    return {i-d+1:a for i,a in ans.items()}
+    ep={j*k:int(a*common) for j,a in enumerate(co)}
+    ans=add(scale(p,den**(d-k)*common),scale(mul(q,ep),-1))
+    # Divisible by u^k; factor exact vanishing at zero.
+    assert min(ans)==k
+    return {i-k:a for i,a in ans.items()}
+
+def polynomial(d,g):return polynomial_pair(d,d-1,g)
 
 def bern(p):
     n=max(p);fac=factorial(n)

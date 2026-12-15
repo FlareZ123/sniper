@@ -8,7 +8,7 @@ from math import comb,isqrt,ceil,factorial
 import argparse
 import shifted_d5_cutoff15 as C
 from wkb_constants27 import node,transport,stirling,small_gaps,lohi_cos,lohi_sin,falling,params
-from gap27 import polynomial,positive as poly_positive
+from gap27 import polynomial_pair,positive as poly_positive
 
 # Each entry: edge node count, analytic correction order.
 CONFIG={7:(20,5),8:(24,5),9:(27,5),10:(33,5),11:(36,5),12:(43,5)}
@@ -137,7 +137,10 @@ def main():
     d=args.d;J,order=CONFIG[d];last=args.last or J
     res=transport(d,J,N0,order,True);assert res['err']<Q(17,10) and res['lower']<Q(1,20)
     starts={4:34,5:44,6:60,**{k:ceil(node(k,j)[0]) for k,(j,o) in CONFIG.items()}}
-    assert small_gaps(d,starts);assert poly_positive(polynomial(d,Q(3,2)))[0]
+    assert small_gaps(d,starts)
+    for k in range(3,d):
+        g=Q(3,2)+Q(2,5)*(d-1-k)
+        assert poly_positive(polynomial_pair(d,k,g))[0],(d,k,g)
     configure(d,J)
     if args.constants_only:return
     assert 1<=args.first<=last<=J
