@@ -1,0 +1,39 @@
+name: Agent 150 exact Fano multiset replay
+on:
+  push:
+    branches: [ci/agent150]
+    paths:
+      - 'problems/davenport-c6-rank5/sims/fano-multiset-agent150/**'
+      - '.github/workflows/agent150-davenport-fano-multiset.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        m: [8, 9]
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build exact enumerators
+        run: |
+          g++ -O3 -std=c++17 problems/davenport-c6-rank5/sims/pair_orbits49.cpp -o /tmp/orbits
+          g++ -O3 -std=c++17 problems/davenport-c6-rank5/sims/fano-multiset-agent150/fano_multiset.cpp -o /tmp/fano
+      - name: Reproduce exhaustive shard
+        run: |
+          /tmp/orbits > /tmp/all
+          python3 problems/davenport-c6-rank5/sims/fano-multiset-agent150/select_orbits.py /tmp/all ${{ matrix.m }} > /tmp/selected
+          awk -v n=${{ matrix.shard }} '(NR-1)%4==n' /tmp/selected > /tmp/input
+          /tmp/fano < /tmp/input > /tmp/output
+          python3 problems/davenport-c6-rank5/sims/fano-multiset-agent150/check_replay.py /tmp/input /tmp/output
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kernel check
+        run: |
+          curl -L --fail -o /tmp/lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          /tmp/lean-4.36.0-rc2-linux/bin/lean problems/davenport-c6-rank5/sims/fano-multiset-agent150/FanoMultiset.lean
