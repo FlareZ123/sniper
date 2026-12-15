@@ -1,0 +1,16 @@
+name: Agent71 restricted four-type extended certificates
+on:
+  push:
+    branches: [ci/agent71]
+    paths:
+      - 'problems/pinwheel-covering-restricted-minimum/sims/cover_min4_extended*'
+      - '.github/workflows/pinwheel-min4-extended-agent71.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/pinwheel-covering-restricted-minimum/sims/cover_min4_extended_agent71.py
