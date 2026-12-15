@@ -1,0 +1,25 @@
+name: Agent29 independent n24 count review
+on:
+  push:
+    branches:
+      - ci/agent29
+    paths:
+      - '.github/workflows/agent29-count24-review.yml'
+      - 'problems/metered-permutation-invariance/sims/review_count24_agent29.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile exact frozen sources
+        run: |
+          cd problems/metered-permutation-invariance
+          g++ -O3 -std=c++17 -fopenmp sims/count_ferrers118.cpp -o /tmp/count29
+          g++ -O3 -std=c++17 -fopenmp sims/rate_ferrers118.cpp -o /tmp/rate29
+      - name: Independent literal-state and exact anchor review
+        run: python3 problems/metered-permutation-invariance/sims/review_count24_agent29.py /tmp/count29 /tmp/rate29
