@@ -1,0 +1,29 @@
+name: separable-rao-agent60
+on:
+  push:
+    branches:
+      - ci/agent60
+    paths:
+      - 'problems/mcnamara-steingrimsson-diminution/sims/separable-rao-agent60.cpp'
+      - '.github/workflows/separable-rao-agent60.yml'
+permissions:
+  contents: read
+jobs:
+  exhaustive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build exact recursive coatom-order solver
+        run: g++ -std=c++20 -O3 'problems/mcnamara-steingrimsson-diminution/sims/separable-rao-agent60.cpp' -o /tmp/separable-rao
+      - name: Exhaust all symmetry representatives through length eleven
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          /tmp/separable-rao 4 11 3 14 0 "$SHARD" 8
