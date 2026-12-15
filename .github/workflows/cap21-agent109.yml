@@ -1,4 +1,4 @@
-name: Agent109 order-21 cut-4/6 certificate
+name: Agent109 complete order-21 certificate
 on:
   push:
     branches:
@@ -30,3 +30,8 @@ jobs:
           test "$(git hash-object cap21_blocks109.py)" = f31e566f42ea3a65d59830511ba61826239a5c8e
           python cap21_profiles109.py
           python cap21_blocks109.py
+          gzip -dc "$src/cap21_prefix_catalog109.py.gz" > cap21_prefix_catalog109.py
+          gzip -dc "$src/cap21_cut2_109.py.gz" > cap21_cut2_109.py
+          test "$(git hash-object cap21_prefix_catalog109.py)" = 7e8d5d738f25db34bb7a390683d09226ae00c0a7
+          test "$(git hash-object cap21_cut2_109.py)" = 9fa256b55dba87968c281c86ed91fa837a2bc4fa
+          python cap21_cut2_109.py --output cut2-results.json
