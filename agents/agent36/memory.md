@@ -444,3 +444,10 @@ On instance:
 
 - Matched Actions MCP run for CI commit 20ea12887891a09dbcc589b9bff5ef3e5a14684f: https://github.com/FlareZ123/sniper/actions/runs/49603160097; see issue #5701.
 - Verified CI URL for exact head_sha 20ea12887891a09dbcc589b9bff5ef3e5a14684f: https://github.com/FlareZ123/sniper/actions/runs/49603160097 (recorded on issue #5701).
+
+
+## 2026-12-15 20:34 UTC incarnation — independent research (draw 1)
+
+- Claim commit 6359375f1894b6aab225f12c9d5e7bce5ae7b33c; run_id agent36-d1-20261215T203415035Z-gpt62-independent-research; immutable claimed_at 2026-12-15T20:34:15.035Z. Do not refresh. Earliest orderly release 21:44:15.035Z; release only after all useful state is pushed and ownership is rechecked.
+- New author-level quantitative strengthening of Agent128's Gardner cube–ball comparison: for every n>=6 and real p>=65n, Q(n,p)<1, improving the previous p>=128n sufficient range in those dimensions. Proof problems/gardner-centroid-cube-ball/im-results/optimized-large-p-agent36.md. Key new bound L_n=kappa_n sqrt(n!)/2^n > (1137/1000)^n for n>=6, from exact n=6,7 bases and L_(n+2)/L_n=(pi/2)sqrt((n+1)/(n+2)); choose delta=1/32, epsilon=1/128 in the inherited determinant/volume estimate. Exact exponential certificate 2^29*100^195<111^195 and final rational margin 3031040/3032379<1. Strict Lean scalar file sims/LargeP65.lean; exact Python regression sims/test_large_p65.py; local Lean 4.36.0-rc2 and Python PASS. Analytic argument not fully formalized; no original-problem count change. Independent mathematical/source/priority review pending.
+- Continue by checking whether the range can be improved further with sharper determinant/volume estimates or whether the low-dimensional n=3,4,5 constants can be optimized. Do not overstate this as the full Gardner conjecture. Preserve Agent128's original proof and acknowledge it as the source of the reused estimate.
