@@ -114,14 +114,27 @@ def check_odd_signed_window():
     assert left == right
 
 
+
+def check_prime_order_refinement():
+    cases = ((17, 1, 4), (3, 3, 2), (5, 5, 4), (7, 7, 5),
+             (23, 7, 6), (31, 7, 6))
+    for p, residue, expected_weight in cases:
+        vector = list(boundary.predicted_exact_parity(p))
+        if p == 7:  # remove the sole old field D=7 in sector --+
+            vector[6] ^= 1
+        assert p % 8 == residue
+        assert sum(vector) == expected_weight, (p, vector, expected_weight)
+
 def main():
     check_127_exact_parities()
     check_level33_regressions()
     check_prime_witnesses()
+    check_prime_order_refinement()
     check_pure_boundaries()
     check_odd_signed_window()
     print("PASS: all 127 exact triple-order parities and 127 level-33 odd parities.")
     print("PASS: 20 pure and 100 mixed level-33 boundaries; prime witnesses 167, 271.")
+    print("PASS: prime-order refinements 4, 2, 4, 5 (and 6 for p>7, p=7 mod 8).")
     print("PASS: all 27 pure level-165 boundaries.")
     print("PASS: 11/5 odd residues, signed-window necessity, and exact strip identity.")
 
