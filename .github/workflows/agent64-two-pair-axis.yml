@@ -45,6 +45,6 @@ jobs:
           f=problems/kromatic-cograph-reconstruction/sims/AxisPair64.lean
           lean --version
           lean --trust=0 --error=hasSorry -DwarningAsError=true "$f" | tee "$RUNNER_TEMP/axis-pair64.log"
-          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/axis-pair64.log")" = 4
+          test "$(grep -c 'depends on axioms:' "$RUNNER_TEMP/axis-pair64.log")" = 5
           ! grep -F 'sorryAx' "$RUNNER_TEMP/axis-pair64.log"
           ! grep -F 'ofReduceBool' "$RUNNER_TEMP/axis-pair64.log"
