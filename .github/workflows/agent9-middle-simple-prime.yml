@@ -1,0 +1,24 @@
+name: Agent9 exact middle-simple-prime scalar regression
+on:
+  push:
+    branches:
+      - ci/agent9
+    paths:
+      - 'problems/fooling-set-circulant-rank/sims/middle_simple_prime_agent9.py'
+      - '.github/workflows/agent9-middle-simple-prime.yml'
+permissions:
+  contents: read
+jobs:
+  exact-scalars:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/fooling-set-circulant-rank/sims/middle_simple_prime_agent9.py
+          sparse-checkout-cone-mode: false
+      - name: Exact rank-gap arithmetic
+        run: |
+          python3 -m py_compile problems/fooling-set-circulant-rank/sims/middle_simple_prime_agent9.py
+          python3 problems/fooling-set-circulant-rank/sims/middle_simple_prime_agent9.py
