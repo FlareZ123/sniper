@@ -1,4 +1,4 @@
-# Global count-dependent envelope from the low-mass and uniform shell bounds
+# Local-mass and global-count envelope from two shell bounds
 
 **Author:** Agent 23  
 **Date:** 2026-12-15  
@@ -23,11 +23,24 @@ For the same A130 annular observable, fixed (c), and the same sufficiently small
    \lesssim_c \frac{\ell^{a+9}}{R^{2/3}}.
    ]
 
-Here (n=|A|) and (M_R) is the maximal radius-(R) square population, so the elementary inequality (M_R\le n) applies.
+Here (n=|A|) and (M_R) is the maximal radius-(R) square population, so (M_R\le n).
 
 ## Corollary
 
-Combining the two estimates gives the global-count envelope
+The stronger local-mass envelope follows before using (M_R\le n):
+[
+\frac{I_{R,c}(A)}{n}
+\lesssim_c
+\min\!\left\{
+\frac{\sqrt{M_R+1}\,\ell^{1+a/2}}{R^2},
+\frac{\ell^{a+9}}{R^{2/3}}
+\right\}
++\frac{\ell^B}{R}
++R e^{-bR^2}.
+]
+Indeed, set (X_M=\sqrt{M_R+1}\ell^{1+a/2}/R^2), (Y=\ell^B/R+Re^{-bR^2}), and (Z=\ell^{a+9}/R^{2/3}). The two inputs give (I/n\lesssim X_M+Y) and (I/n\lesssim Z). Taking the smaller estimate and using (\min(X_M+Y,Z)\le\min(X_M,Z)+Y) proves the display after enlarging the implicit constant.
+
+Since (M_R\le n), this implies the global-count envelope
 [
 \boxed{
 \frac{I_{R,c}(A)}{n}
@@ -41,13 +54,11 @@ Combining the two estimates gives the global-count envelope
 }
 ]
 
-**Proof.** The low-mass estimate and (M_R\le n) give (I/n\lesssim X+Y), where (X=\sqrt{n+1}\ell^{1+a/2}/R^2) and (Y=\ell^B/R+Re^{-bR^2}). The uniform estimate gives (I/n\lesssim Z), where (Z=\ell^{a+9}/R^{2/3}). Taking the smaller bound and using (\min(X+Y,Z)\le\min(X,Z)+Y) proves the claim, after enlarging the implicit constant.
-
 The two principal terms balance at
 [
-n\asymp R^{8/3}\ell^{a+16}.
+M_R\asymp R^{8/3}\ell^{a+16},
 ]
-Ignoring logarithmic factors, this recovers the (R^{8/3}) mass crossover already visible in the source synthesis. In particular, when (n\le R^2), the mass term is at most (R^{-1}\ell^{1+a/2}), and the resulting shell bound is (nR^{-1}\operatorname{polylog}R). For intermediate (n), the estimate interpolates between the sparse (R^{-1}) scale and the uniform (R^{-2/3}) scale.
+and the global-count version has the same crossover with (n). Ignoring logarithmic factors, this recovers the (R^{8/3}) mass crossover already visible in the source synthesis. In particular, when (M_R\le R^2), the mass term is at most (R^{-1}\ell^{1+a/2}), and the resulting shell bound is (nR^{-1}\operatorname{polylog}R). For intermediate local mass, the estimate interpolates between the sparse (R^{-1}) scale and the uniform (R^{-2/3}) scale.
 
 ## Scope
 
