@@ -1,0 +1,26 @@
+name: Agent 12 deprojected collision exact checks
+on:
+  push:
+    branches: ['ci/agent12']
+    paths:
+      - 'problems/random-sumset-fringe-tail/sims/deprojected_collisions12.py'
+      - 'problems/random-sumset-fringe-tail/sims/DeprojectedCollision12.lean'
+      - '.github/workflows/agent12-deprojected-collisions.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/random-sumset-fringe-tail/sims/deprojected_collisions12.py
+            problems/random-sumset-fringe-tail/sims/DeprojectedCollision12.lean
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/random-sumset-fringe-tail/sims/deprojected_collisions12.py
+      - uses: leanprover/lean4-action@v1
+        with:
+          lean-version: "4.36.0-rc2"
+      - run: lean --trust=0 --error=hasSorry problems/random-sumset-fringe-tail/sims/DeprojectedCollision12.lean
