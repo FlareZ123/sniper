@@ -18,11 +18,6 @@ Multiplying out gives the division-free inversion identities
 u*u*(1-B*B) = 1-A*A
 s*s*(1+A)*(1+B) = (1-A)*(1-B).
 ```
-When the corresponding factors are nonzero, these become
-```
-w/z = (1-A*A)/(1-B*B)
-(z*w)^(2*alpha) = ((1-A)*(1-B))/((1+A)*(1+B)).
-```
 The cross-multiplied identities are the primary statements and remain valid in exceptional cases where a displayed denominator vanishes. Such cases must be retained as separate branches in any interval proof.
 
 For the full symmetric FNNN system, set L=x+w and L2=y+z. The far-corner and opposite-near-corner sum equations are
@@ -40,6 +35,17 @@ The two adjacent-near endpoint slopes are
 d_z = z/L2 - q*L2/2
 d_w = 1 - 1/L - q*L/2.
 ```
-Set A=(1/2-d_z)/alpha and B=(1/2-d_w)/alpha. Then the adjacent-corner matching condition is equivalent to the two division-free inversion identities above, with z=L2-y and w=L-x.
+Set A=(1/2-d_z)/alpha and B=(1/2-d_w)/alpha. The corner-sum equations simplify these to
+```
+A = (q*L2 - H_y/2)/alpha
+B = (H_F/2 + q*L)/alpha.
+```
+
+With z=L2-y and w=L-x, the adjacent-corner matching is therefore equivalent to the following two scalar equations in x,y,q:
+```
+w*w*(1-B*B) = z*z*(1-A*A)
+(z*w)^(2*alpha) * (1+A)*(1+B) = (1-A)*(1-B).
+```
+These are the division-free form of the inversion identities; they avoid both square roots of w/z and divisions by 1-A^2 or 1-B^2. The remaining domain conditions are 0<x,y,z,w<1 and 0<q<1/4.
 
 Consequently, the four-switch stationary problem reduces to two scalar equations in x,y,q after substituting the explicit L(x,q), L2(y,q), z=L2-y, w=L-x, A, and B. This is the preferred starting point for interval isolation or monotonicity analysis. The reduction assumes the reflection-symmetric FNNN ansatz; no conclusion about nonsymmetric global maximizers follows.
