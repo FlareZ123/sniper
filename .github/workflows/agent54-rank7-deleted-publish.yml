@@ -1,0 +1,34 @@
+name: Agent54 guarded rank-seven checkpoint publication
+on:
+  push:
+    branches:
+      - ci/agent54
+    paths:
+      - .github/workflows/agent54-rank7-deleted-publish.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f7a17f91c44d85c24c6af1e0e1f7476000d63aaf
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data with unmodified repository publisher
+        env:
+          PREPARED: 4d66eb592d12149beaf1bdb9ec7e32da540b366a
+          AGENT: agent54
+          EXPAND_INDEX_PATCHES: "false"
+          RUN_ID: agent54-d2-20261215-independent-hematite-31d8
+          CLAIMED_AT: "2026-12-15T07:44:26.641Z"
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
