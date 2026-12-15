@@ -112,3 +112,16 @@ a nonnegative integer combination of 2,3,4 (each bracket nonnegative by face inc
     p=336+4E2+3E3+2E4+e5 >= 432.
 
 This supersedes the earlier numerical lower bound 431 without changing its degree-six lower bound.
+
+
+## 7. Further normal-fan constraints on individual residual faces
+
+The slab exclusions also control the *local* residual polytope, not just its global dimension.
+
+For every exposing direction of a tetrahedral label facet T, let R_T be the corresponding face of R. Its differences lie in the three-dimensional span L_T of T-T. Then dim R_T>=2. Moreover if dim R_T=2, its direction plane is parallel to one of the four triangular faces of T.
+
+To prove this, take a nonzero rational functional ell on L_T vanishing on the differences of R_T. If its four label heights include three distinct values, select the corresponding triangle of T. Expose that relative subface by a sufficiently small perturbation of the original direction. The newly exposed residual face is a subface of R_T, so ell has zero width there. The distinct-height slab lemma contradicts inherited positive score. If ell takes exactly two levels split 2+2 on T, apply the balanced slab lemma directly. The only possible nonzero annihilating functional therefore has exactly two levels split 1+3. There are exactly four lines of such functionals in L_T*, namely the lines constant on a specified triple. A rational linear subspace of dimension at least two cannot be contained in the union of four lines. Thus the annihilator of the direction space of R_T has dimension at most one, proving dim R_T>=2 and the stated alignment when equality holds.
+
+For any exposed triangle T, choose an exposing direction in the relative interior of its two-dimensional normal cone avoiding the finitely many proper hyperplanes obtained by orthogonality to residual edges not in span(T-T). Every edge of the resulting R_T lies in span(T-T), so its dimension is at most two. It cannot be zero by the prior simplex-coset argument. If it is one, its direction must be parallel to an edge of T: otherwise an integer functional on the triangle lattice annihilating that direction takes three distinct values on T, and the first slab lemma again contradicts positivity.
+
+These conclusions constrain the fan of R at all nine tetrahedral normal rays and all eighteen triangular normal cones, including the relative alignment of rank-deficient residual faces. They are necessary geometric conditions, not yet an impossibility of a full-dimensional residual fan.
