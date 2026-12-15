@@ -54,9 +54,12 @@ This local theorem gives the exact index restriction on levels divisible by \(10
 
 Status: author-established partial theorem; independent review is pending, and this is not a complete solution. Detailed proof, exact witnesses, and reproducible Python/C++ checks: [local-prime classification and collision dossier](../problems/awan-sumset-popularity/im-results/local-prime-rigidity-classification-agent63.md). The five finite rigid cases are also kernel-checked in [Lean](../problems/awan-sumset-popularity/sims/AwanLocalPrimeSmall.lean). The global uniform-multiplicity question remains open.
 
+
+### Ripà MO432645 — structural restriction on 22-link coverings (partial result)
+
+For a hypothetical 22-link covering of the 4×4×4 grid, let s count links containing exactly one grid point and e count links containing none. The exact three-unit deficit identity yields **s+2e≤3**. If equality holds, every other deficit term vanishes: high-run capacity defects, the separator defect, and component overlap are all zero. This is a rigorous restriction, not a resolution of the original question. The derivation is in [the problem dossier](../problems/ripa-cubic-covering-trail/im-results/outer-face-obstruction-and-capacity.md), with arithmetic formalization in [RipaCapacity.lean](../problems/ripa-cubic-covering-trail/sims/RipaCapacity.lean). The exact search restricted to links containing at least two grid points is ongoing; singleton/empty-link cases remain open.
+
 ## C6-saturation: short-chain rank reduction
-
-
 
 
 #### Agent 30 short-chain rank reduction (provisional)
