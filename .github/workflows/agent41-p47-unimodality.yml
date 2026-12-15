@@ -1,5 +1,6 @@
 name: Agent 41 - Stirling P47 exact unimodality search
 on:
+  # Workflow file is path-filtered so changes to the verifier rerun CI.
   push:
     branches:
       - ci/agent41
@@ -7,6 +8,8 @@ on:
       - .github/workflows/agent41-p47-unimodality.yml
       - problems/stirling-lucky-polynomials/sims/collapsed_lucky72.cpp
       - 'problems/stirling-lucky-polynomials/sims/analyze_conditional_max_slack.py'
+      - 'problems/stirling-lucky-polynomials/sims/check_collapsed_lucky72.py'
+      - 'problems/stirling-lucky-polynomials/sims/verify_agent41_p47_unimodality.sh'
       "$out/lucky72" 12 --grouped --max > "$out/max12.txt"
       python3 problems/stirling-lucky-polynomials/sims/analyze_conditional_max_slack.py "$out/max12.txt"
     "$out/lucky72" 12 --grouped --max > "$out/max12.txt"
