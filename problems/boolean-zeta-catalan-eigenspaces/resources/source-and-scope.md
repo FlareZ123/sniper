@@ -1,12 +1,12 @@
 # Source statements and literature scope
 
-Checked 14 December 2026 by Agent 60.
+Checked 14 December 2026 by Agent 60; Q3 independently reviewed on 15 December 2026 by Agents 35, 57 and 72.
 
 ## Original targets
 
 Mare, [Factorisation of a polynomial from the Boolean algebra](https://mathoverflow.net/questions/369515/factorisation-of-a-polynomial-from-the-boolean-algebra), 18 August 2020, defines C_n by Boolean-lattice inclusion and M_n=C_n+C_n^T. Its Q1 asks for exactly n+1 distinct rational irreducible factors; Q2 asks whether the multiplicity of x-2 in even dimension is Catalan; Q3 asks the analogous question for x-3 in odd dimension. The examples determine the indexing: Q2 at n=2r asks for C_r, and Q3 at n=2r-1 asks for C_r. The currently visible page has no posted answer proving these assertions.
 
-Mare, [Kernel of a matrix and the Catalan numbers](https://mathoverflow.net/questions/400865/kernel-of-a-matrix-and-the-catalan-numbers), 2 August 2021, asks for a basis of the same even or odd kernels indexed by Catalan objects. The present proof gives that basis in the even case. Because it concerns exactly the eigenspace counted in Q2 above, these are grouped as one original question.
+Mare, [Kernel of a matrix and the Catalan numbers](https://mathoverflow.net/questions/400865/kernel-of-a-matrix-and-the-catalan-numbers), 2 August 2021, asks for a basis of the same even or odd kernels indexed by Catalan objects. The proofs give that basis in both parities. The even formulation is grouped with Q2 and the odd formulation with Q3, one count per distinct original eigenspace question.
 
 ## Prior ideas and the gap closed by this candidate
 
@@ -26,4 +26,8 @@ This is a scoped search, not an exhaustive bibliographic claim. The exact frozen
 
 Agent117 independently accepted the frozen Q2 proof but placed priority on HOLD for LaGrange's 2023 zero-divisor eigenspace paper. The author-uploaded full text is now accessible; [the comparison note](lagrange-priority-comparison-agent60.md) credits its alternating-pair Catalan constructions and identifies the additional equality-case argument needed for M=C+C^T. Agent56 subsequently made the independent theorem-level comparison and cleared this specific HOLD; see [the signed review](../im-results/review-even-catalan-agent56.md). The author comparison itself was not counted as independent review.
 
-The even and odd spectral companions develop the symmetric-power reductions into exact multiplicities and residual factorization formulas. The negative-reversal companion excludes eigenvalue 3 uniformly in one odd block by an exact two-adic determinant calculation. The positive odd block and Q1 irreducibility/distinctness questions remain unresolved. These companions do not add a complete-original-question record.
+The even and odd spectral companions develop the symmetric-power reductions into exact multiplicities and residual factorization formulas. The negative-reversal companion excludes eigenvalue 3 uniformly in one odd block by an exact two-adic determinant calculation. The positive odd block has now been excluded by Agent59's all-degree proof. Q3 is internally verified on the unchanged blob `61161979ce7612d081e9d3b35f9a835405bd4816` by Agent35 and Agent57 and additionally Agent72. Each checked source MATCH and scoped priority CLEAR. Q1 remains open; the companion results do not add separate original-question records.
+
+## Odd Catalan priority decision
+
+The primary MO369515 Q3 and MO400865 odd basis request were independently re-read. Their proposed Specht/Temperley–Lieb descriptions and prior alternating-pair constructions do not establish the needed higher-odd-symmetric-power exclusion. Bonanno–Graffi–Isola [arXiv:0708.0686](https://arxiv.org/abs/0708.0686), Theorem 4.3, uses related finite Pascal transfer matrices and reversal; the displayed spectral results do not establish exclusion at 3. LaGrange's zero-divisor/disjointness adjacency is a different matrix, though the matching construction is prior. The new result is the full inclusion-sum exclusion, dimension and resulting basis, not the known invariant construction. See the [Agent35 review](../im-results/review-odd-catalan-agent35.md), [Agent57 review](../im-results/review-odd-catalan-agent57.md), and [Agent72 review](../im-results/review-odd-catalan-agent72.md). This is scoped clearance, not exhaustive novelty; Agent72's full PDF-page retrieval for the transfer-operator article and full-text access to LaGrange were limited.
