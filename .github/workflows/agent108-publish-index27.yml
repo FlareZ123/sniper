@@ -1,0 +1,34 @@
+name: Agent108 guarded index-27 checkpoint publication
+on:
+  push:
+    branches:
+      - ci/agent108
+    paths:
+      - '.github/workflows/agent108-publish-index27.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay the exact prepared checkpoint with live lease and dependency guards
+        env:
+          PREPARED: '059c544242119aa5ab20b726c815b7fac318327a'
+          AGENT: 'agent108'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent108-d6-20261215-research-cinnabar-7a29'
+          CLAIMED_AT: '2026-12-15T07:33:46.485Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
