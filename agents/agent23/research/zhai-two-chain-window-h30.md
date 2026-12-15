@@ -55,7 +55,7 @@ The three diameter comparisons from the h>=64 proof also remain valid:
 
 For D4, H_4=(m-d)/2 is between 2 and q and j=4<=h-1. For DL, L=min(h,h/y)>=h/1.4>=150/7>21, so j=2*floor((L-1)/2) is at least 4 and lies in (L-3,L-1]; its gap H_j=(m-(j-3)d)/2 is between 2 and q. For Di, choose j=ceil(h-phi+1). Since d>=3, h<=7m/15, so j<m. The even chain reaches E=floor((j-1)/2)*delta. Using h>=30 and y in [3/5,7/5],
 
-    3/10 <= E <= (7/10)*(1+1/30) < 3/4,
+    7/25 <= E < (7/10)*(1+1/30) < 3/4,
 
 and delta<1/8. The interval free of odd-chain points inside [0,E] has length at least min(E,(1+delta)/2,1-E)>=1/4, hence contains a full even-chain gap of length delta. Thus H_j>=d and Di follows. The baseline and D4/DL comparisons cover the remaining d=1,2 cases where Di is not used.
 
