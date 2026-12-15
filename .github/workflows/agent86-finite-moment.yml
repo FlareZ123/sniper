@@ -1,0 +1,23 @@
+name: Agent86 finite-moment composite-modulus audit
+on:
+  push:
+    branches:
+      - ci/agent86
+    paths:
+      - "problems/random-sumset-fringe-tail/sims/finite_moment_modular43.py"
+      - "problems/random-sumset-fringe-tail/sims/test_finite_moment_modular43_agent86.py"
+      - ".github/workflows/agent86-finite-moment.yml"
+permissions:
+  contents: read
+jobs:
+  exact-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run source regression and independent exhaustive checks
+        run: |
+          python problems/random-sumset-fringe-tail/sims/test_finite_moment_modular43_agent86.py
