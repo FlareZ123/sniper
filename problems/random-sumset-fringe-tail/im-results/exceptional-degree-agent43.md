@@ -95,3 +95,45 @@ For a good prime ell (degree preserved and reduction squarefree), every factor o
 The C++ checker computes E_k modulo each prime using the quadratic recurrence, exact monic polynomial divisions, reciprocal basis recurrence and homogeneous Horner transform. It checks squarefreeness by gcd(f,f'), then successively takes gcd(f,X^{ell^j}-X) with the remaining polynomial. This removes exactly the degree-j factors, as all smaller degrees have already been removed. The Frobenius power is computed by raising monomials to the ell-th power and reducing. The final unremoved factor, if any, is irreducible because the loop stops only when its degree is <2j and all its factors have degree >=j. No probabilistic factoring is involved. The Python runner checks all multisets and their subset-sum intersections. It also independently computes E_k over the integers for k=4,6,8,10 and matches its modular reductions, verifies -E_4 equals Agent 115's entire polynomial, and certifies Agent 115's two rational beta_4 crossing endpoints by interval bisection on t.
 
 **Reproduction:** build sims/exceptional_degree43_mod.cpp with g++ -O3 -std=c++17 -Wall -Wextra -Werror, run sims/exceptional_degree_check43.py with the resulting executable as argument. Local exact checks PASS through k=18; the four k=20 modular patterns and their intersection also independently PASS, and the single degree-28 factor mod43 reproduces A115's irreducibility. The unified test includes these. The all-level proof is conventional exact mathematics, not an end-to-end Lean formalization. Novelty beyond this repository is provisional.
+
+
+## 5. All-complex-root annulus, sharp scale, and unbounded actual degrees
+
+**Theorem.** Every complex root z of F_k satisfies
+\[
+(96k)^{-1/(k-2)}\le |z|\le(96k)^{1/(k-2)}.
+\]
+If h_k is the largest modulus of any root of F_k, then log h_k ~ log k/k. In particular
+\[
+[\mathbb Q(p_k):\mathbb Q]\ge\frac{(k-2)\log2}{8\log(96k)},\qquad
+\liminf_{\substack{k\to\infty\\2\mid k}}\frac{\log k}{k}[\mathbb Q(p_k):\mathbb Q]\ge\frac{\log2}{8}.
+\]
+
+**Annulus proof.** F has constant -1, so z!=0. Reciprocity reduces to r=|z|<1. Then R(z)=0 and there is a t with t^{2k}=g(z), Q(t,z)=0. Here
+\[
+g=\frac{1-z^{2k+2}}{1-z^2},\qquad g-1=\frac{z^2(1-z^{2k})}{1-z^2}.
+\]
+If r^k>1/(12k) then r^{k-2}>1/(12k)>1/(96k). Otherwise r^k<=1/(12k)<1/2, so |g|>=3/8 and |g-1|>=3r^2/8. In particular |t|^{k-1}=|g|^{(k-1)/(2k)}>1/2. With u=t^2 the crossing equation gives
+\[
+(1-z^k)(u-1)=z^k(1-z^2)+\frac{z^k(1+z)}{t^{k-1}}.
+\]
+Hence |u-1|<=12r^k<=1/k. The telescoping power identity gives |g-1|=|u^k-1|<=k|u-1|(1+|u-1|)^{k-1}<36kr^k, using (1+1/k)^{k-1}<e<3. Combine with the lower bound on |g-1| and divide by r^2 to prove r^{k-2}>1/(96k). This controls every complex root, not merely the real crossing branch.
+
+**Sharpness.** For z near i but inside the unit disk with z^k=O(1/k), g_k(z) converges uniformly to G(z)=1/(1-z^2). Choose the analytic logarithm near G(i)=1/2 and define t_k(z)=exp(log g_k(z)/(2k)). Rewrite Q(t_k,z)=0 as
+\[
+kz^k=H_k(z):=\frac{k t_k^{k-1}(t_k^2-1)}
+{t_k^{k-1}(t_k^2-z^2)+1+z}.
+\]
+The denominator is nonzero for z tending to i in this regime. The limit along z->i is H_*=[-(log 2)/sqrt2]/[sqrt2+1+i]!=0. Choose eta_k a kth root of H_*/k whose argument is nearest pi/2. Thus eta_k->i and |eta_k|^k=|H_*|/k. Fix 0<delta<1, and consider the disk |z-eta_k|<=delta/k. For large k it is strictly inside the unit disk, z->i and |z|^k=O(1/k) uniformly there; hence H_k is holomorphic on the disk and H_k->H_* uniformly. On its boundary,
+\[
+kz^k-H_* = H_*\left[\left(1+\frac{z-\eta_k}{\eta_k}\right)^k-1\right].
+\]
+The bracket is bounded away from zero uniformly: put w=k(z-eta_k)/eta_k, so |w|->delta uniformly and (1+w/k)^k->e^w, with e^w!=1 on |w|=delta. Rouche's theorem gives the same number of zeros for kz^k-H_k and kz^k-H_* in this disk, exactly one, since other kth roots are separated from eta_k by asymptotically 2pi/k. The zero z_k is a root of R and therefore of F (away from 0,-1). Applying the argument with every smaller fixed delta and uniqueness on the larger disk proves k(z_k-eta_k)->0. Consequently
+\[
+-\log|z_k|=\frac{\log k-\log|H_*|+o(1)}{k}.
+\]
+This matches the annulus upper bound on -log(min modulus) to first order. Reciprocity proves the sharp house asymptotic. No numerical root approximation is used.
+
+**Arithmetic lower bound.** Let D=[Q(beta_k):Q]. The primitive minimal polynomial of beta_k is monic with constant +/-1, because beta_k is an algebraic unit; beta_k lies strictly between 0 and 1, so the polynomial is not cyclotomic. Apply Vesselin Dimitrov's proved Schinzel-Zassenhaus theorem in the explicit form from [*The Schinzel-Zassenhaus conjecture*, Annals of Mathematics](https://annals.math.princeton.edu/articles/22975) (accepted 2026-08-27; [preprint arXiv:1912.12545](https://arxiv.org/abs/1912.12545)): an integer polynomial of degree D and constant term 1 that is not a product of cyclotomic polynomials has a root of modulus at most 2^{-1/(4D)}. Multiplying the minimal polynomial by its constant sign gives exactly these hypotheses. Every conjugate of beta_k is a root of F_k, so (96k)^(-1/(k-2))<=2^(-1/(4D)), hence D>=(k-2)log2/[4log(96k)]. The relation p beta^2-(p+1)beta+p=0 gives D<=2[Q(p_k):Q]. This proves the claimed all-level lower bound and liminf.
+
+An elementary, weaker bound is available without Dimitrov: theta_k=(1-p_k)/p_k is an algebraic unit, its actual value is asymptotic to (log k)^2/(4k^2), and all conjugates are of the form z+1/z-2 for roots of F. They have modulus at most a+a^{-1}+2 with a=(96k)^(1/(k-2)). The norm is +/-1, giving [Q(p_k):Q]>=1+log(1/theta_k)/log(a+a^{-1}+2)=log_2 k-log_2 log k+O(1) as a lower bound. The stronger linear-over-log lower bound is unconditional using the cited proved theorem. It does not settle whether E_k is irreducible at all levels.
