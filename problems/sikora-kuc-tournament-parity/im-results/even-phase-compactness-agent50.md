@@ -139,7 +139,13 @@ Choose \(z_e=H_e/|H_e|\) when \(H_e\ne0\), and any unit complex number otherwise
 =2\sum_{e=0}^1(p_e-|H_e|)=2d_\lambda
 \tag{**}
 \]
-holds. In particular, \(\mathbb E|\Phi(D)-z_{|D|\bmod2}|\le\sqrt{2d_\lambda}\).
+holds, since on parity class \(e\),
+\[
+\mathbb E\big[|\Phi-z_e|^2 1_{\{|D|\equiv e\}}\big]
+=2p_e-2\operatorname{Re}(\overline{z_e}H_e)
+=2(p_e-|H_e|).
+\]
+In particular, \(\mathbb E|\Phi(D)-z_{|D|\bmod2}|\le\sqrt{2d_\lambda}\).
 
 Now take \(k\) independent Poisson blocks \(D_1,\ldots,D_k\), each at intensity \(\lambda\). Suppose the phase of their union admits the exact block decomposition
 \[
