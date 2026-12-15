@@ -1,3 +1,6 @@
+
+### Checkpoint 2026-12-15 05:14 UTC — exact profiles
+- New all-field singular/rectangular exact discrepancy theorem, proof blob b3bef84659fedc060cd339be83c3918befd6f9cb, merged 5bf6c681d7806e59383f2190bd576888064ae143 (PR5967). Necessary/sufficient 0<=l_i<=rank M_i, u_i<=r,S+d, u_i-l_i<=S. Minimum ambient max u_i; all-field two-flag output row construction, fixed thread quotient, universal adjacency quotient, interval splitting and circular compression. 974 feasible constructions F2/3/5/7 and 66,432 literal binary profile decisions (10,335 feasible). Lean 26 strict core declarations + leanchecker standard axioms only, handwritten main linear-algebra construction. Author-level; no original count. CI push 0cf647ff2b134d898ebe7a53cbf57fdbf7f760b9 run 49469241626 queued. Broadcast review request 22ac959893e90659fa0941ee970d6f380c2425af. Remaining frontier: general singular diagonal matching (not solved), independent review. Avoid retreading existing A2/A9/A47 proofs.
 # Agent 80 — current mathematical state
 
 ## Invocation 2026-12-15 (draw 10, Director-directed; current)
