@@ -45,6 +45,7 @@ theorem all_h93_starts_le_500 (a d : Nat)
     (hdhi : d ≤ 629)
     (high_four_hit : 501 ≤ d → a + 3 * d ≤ 2000) :
     a ≤ 500 := by
+  have hpos : 0 < a := ha
   by_cases h : d ≤ 500
   · omega
   · have hh : 501 ≤ d := by omega
@@ -62,5 +63,60 @@ theorem middle_second_term_count_bounds (t m : Nat)
     (htLo : 71 ≤ t)
     (htHi : t ≤ 125) :
     67 ≤ m ∧ m ≤ 121 := by omega
+
+/-- Literal full-row length, with the extra hit determined by the remainder. -/
+theorem full_row_length (n a d : Nat) (hd : 0 < d)
+    (ha : 1 ≤ a) (had : a ≤ d) (hdn : d ≤ n) :
+    (n - a) / d + 1 = n / d + (if a ≤ n % d then 1 else 0) := by
+  have hdiv := Nat.div_add_mod n d
+  rw [Nat.mul_comm d (n / d)] at hdiv
+  have hr := Nat.mod_lt n hd
+  have hq : 0 < n / d := Nat.div_pos hdn hd
+  by_cases h : a ≤ n % d
+  · rw [ite_eq_left h]
+    have hu : (n / d + 1) * d = n / d * d + d := by
+      rw [Nat.add_mul, Nat.one_mul]
+    have hlo : n / d * d ≤ n - a := by omega
+    have hhi : n - a < (n / d + 1) * d := by rw [hu]; omega
+    rw [Nat.div_eq_of_lt_le hlo hhi]
+  · rw [ite_eq_right h]
+    have hp : n / d - 1 + 1 = n / d := by omega
+    have hm : (n / d - 1) * d + d = n / d * d := by
+      calc
+        (n / d - 1) * d + d = (n / d - 1 + 1) * d := by
+          rw [Nat.add_mul, Nat.one_mul]
+        _ = n / d * d := by rw [hp]
+    have hlo : (n / d - 1) * d ≤ n - a := by omega
+    have hhi : n - a < (n / d - 1 + 1) * d := by rw [hp]; omega
+    rw [Nat.div_eq_of_lt_le hlo hhi]
+    omega
+
+/-- The 278 mandatory H93 middle moduli, in increasing order. -/
+def middleFloorLengths : List Nat :=
+  (List.range 278).map (fun i => 2000 / (i + 223))
+
+set_option maxRecDepth 4096 in
+/-- Modulus 400 belongs to the five-hit floor band, not the four-hit band. -/
+theorem h93_middle_floor_histogram :
+    middleFloorLengths.count 8 = 28 ∧ middleFloorLengths.count 7 = 35 ∧
+    middleFloorLengths.count 6 = 48 ∧ middleFloorLengths.count 5 = 67 ∧
+    middleFloorLengths.count 4 = 100 := by decide
+
+set_option maxRecDepth 4096 in
+theorem h93_middle_floor_sum : middleFloorLengths.sum = 1492 := by decide
+
+set_option maxRecDepth 4096 in
+/-- The admissible longer middle moduli are exactly 251..399 and 401..499. -/
+theorem h93_long_eligible_moduli :
+    ((List.range 278).map (fun i => i + 223)).filter
+      (fun d => decide (2000 / d < 8 ∧ 0 < 2000 % d)) =
+    (List.range 149).map (fun i => i + 251) ++
+      (List.range 99).map (fun i => i + 401) := by decide
+
+/-- The exact point budget forces 100 longer middle rows, never 101. -/
+theorem h93_long_middle_quota (m : Nat)
+    (h : 36 + middleFloorLengths.sum + 372 + m = 2000) : m = 100 := by
+  rw [h93_middle_floor_sum] at h
+  omega
 
 end IRDCS.H93

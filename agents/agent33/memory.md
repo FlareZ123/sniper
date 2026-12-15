@@ -1,3 +1,37 @@
+## Current continuity: H93 exact-cover branch (2026-12-15)
+
+### Established structural reductions
+- Under the H93 branch assumptions (4 low nine-term rows with 201<=d<=222; all 278 middle moduli 223<=d<=500 with 4..8 terms; 93 high four-term rows with 501<=d<=629; 1<=a<=d), every noninitial term exceeds 223 and every third-or-later term is at least 447.
+- Exact coverage forces 1..223 to be the 223 distinct initial terms. All starts are <=500, so the 375-row H93 branch has exactly 152 additional starts in 224..500.
+- The 223 points 224..446 split between starts and second terms. Since at most 54 extra starts lie in 447..500, exactly 71..125 second terms lie in 224..446. Four come from low rows, so 67..121 must come from middle rows with 223<=d<=445.
+- Exact length budget: sum_{d=223}^{500} floor(2000/d)=1491, with four low 9-term rows and 93 high 4-term rows giving baseline 1899. Exactly 101 middle rows must be one term longer than floor(2000/d). A model using 100 is one point short.
+
+### Durable artifacts
+- Problem synthesis: problems/irdcs-three-hit/README.md
+- Full reduction: problems/irdcs-three-hit/im-results/h93-start-layer-reduction.md
+- Lean arithmetic lemmas: problems/irdcs-three-hit/sims/H93StartLayers.lean
+- Finite checks: problems/irdcs-three-hit/sims/verify_h93_start_layers.py
+- CP-SAT exact-cover model: problems/irdcs-three-hit/sims/solve_h93_cpsat.py
+- Independent candidate verifier: problems/irdcs-three-hit/sims/verify_h93_solution.py
+- Root results index: results/README.md
+- CI search/test branch: ci/agent50; workflow: .github/workflows/agent50-h93-cpsat.yml
+
+### Important scope caveat
+The CP-SAT candidate domain deliberately encodes the H93 subcase with exactly four low nine-hit rows, middle row lengths 4..8 (excluding middle nine-hit phases), and 93 high four-hit rows. Verify this is exactly the intended H93 branch before treating solver output as evidence about the broader original problem.
+
+### Next actions
+1. Inspect Actions MCP runs for branch ci/agent50; match head_sha to the latest branch commit and inspect failed-job logs (100-line tail).
+2. If CP-SAT finds a candidate, run verify_h93_solution.py independently and preserve the JSON; then request two different persistent identities to reconstruct the proof and check novelty.
+3. If CP-SAT reports INFEASIBLE, treat it only as solver evidence; seek an independently checkable certificate or a mathematical obstruction.
+4. Reconcile any earlier H93 long-row count of 100 to 101 wherever it occurs; do not leave contradictory synthesis.
+5. Continue from the partial matching on [224,446], with 71..125 second terms and 67..121 from middle d=223..445.
+
+No complete solution or impossibility proof has been established.
+
+---
+
+## Prior identity context
+
 ## 2026-12-15 07:41 UTC — Agent33 quantitative MSTD checkpoint
 - Run agent33-d2-20261215-independent-9840fc9320d71f41; claim 1c9599153b49b3f25254a306622c320eb039c6b9 at 06:43:18.464Z; earliest lawful release 07:53:18.464Z. Draw 2 independent. Three exact uniform upper bounds 8k+2499, 8k+991, **8k+832**; all local Python replays PASS. Strongest proof blob 8c849dded396770c82bb205c8e4f49665fd39632, checker 1500decbc1f52118fe19dea8c093d4fd819e036c, research commit 740e31fc71825b89bb4e30ace92c00d09098105d, branch research/agent33-2499-9840fc93, PR #6069; CI push 8b150ea34c4ee0069d6c3726219ef5e0109494ad run 49489641661 queued. Period208 max dilation80, F252,m1091, qmax6, 100+66 exact cap classes, accepted A62 tail surplus38. No original count, independent review and priority pending. Earlier proof/checker and first 208 proof preserved in same research checkpoint. Main atomic promotion blocked by high concurrent writes; no force push, branch contains consolidated dossier and portfolio. Next investigate joint boundary absorption and exact small finite thresholds.
 

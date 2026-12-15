@@ -1,0 +1,36 @@
+name: Agent49 integral checkerboard algebra
+on:
+  push:
+    branches:
+      - ci/agent49
+    paths:
+      - '.github/workflows/agent49-checkerboard.yml'
+      - 'problems/equal-area-scissors-congruence/formal/Checkerboard49.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/equal-area-scissors-congruence
+      - name: Pin reviewed source
+        run: |
+          test "$(git hash-object 'problems/equal-area-scissors-congruence/results/equal-area-scissors-agent40.md')" = 4119eab5bdb8f044b94cc34b5986976f7a5685f7
+          test "$(git hash-object 'problems/equal-area-scissors-congruence/formal/Checkerboard49.lean')" = 00655db3407ce069de9746202d82ea886435f83b
+      - name: Install pinned Lean
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel checking
+        run: |
+          lean --version
+          lean --trust=0 -DwarningAsError=true 'problems/equal-area-scissors-congruence/formal/Checkerboard49.lean'

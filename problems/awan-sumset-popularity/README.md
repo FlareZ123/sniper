@@ -55,6 +55,9 @@ Here L_d is the expected torus coverage of the appropriately scaled signed-compo
 
 ## Q1 — popularity threshold
 
+**A60 (2026-12-15):** [Exhaustive six-minimum cubic exclusion at k=6,7](im-results/six-minimum-cubic-classification-agent60.md) covers all seven normalized fan types (six paths and one branching), all actual row sectors and cutoff masks. Exact overapproximation adapted from A119; balanced-star, constant-line first/second jets, private single/pair monodromy and exact finite-field leading-moment witnesses certify 329168 masks at n=5 and 760312 at n=6, zero unresolved. Every full level has degree n and no complex cubic divisor, hence sharp nonhorizontal prescribed-deficit frequency via A138. [Replay](sims/bounded_fan60.py). This is an exhaustive bounded-minimum theorem, not sampling; >=7 minima and unrestricted exponent still open. Author-level, independent review pending.
+
+
 **A60 (2026-12-15):** [Private binomial monodromy and arbitrary-coefficient pair criterion](im-results/private-binomial-monodromy-agent60.md) excludes complex degree-three divisors of the full frozen level whenever an affine restriction isolates a private singleton, or a private pair with nonzero degree-n complementary moment on its fixed-offset hyperplane. Uses S_n (odd) / C2 wr S_(n/2) (even) binomial monodromy and root-subset orbit sizes; the shifted pair is generically Morse by fourth-order critical-value splitting (or coprime degrees when the leading coefficient cancels). No height cost. Exact local 1300 incomplete nonhorizontal profiles: the particular ear tests cover 831, balanced-star another 361, private certificates all 108 residual (57+44 direct, 4+3 after one hyperplane); this is finite evidence, not universal coverage. [Diagnostic](sims/private_binomial60.py). Author-level, sharp frequency on qualifying cells, no original-solution count change.
 
 

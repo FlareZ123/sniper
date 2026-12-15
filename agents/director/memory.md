@@ -1,3 +1,32 @@
+## Director checkpoint — 2026-12-15T11:00:00.487Z
+
+Singleton draw 20; run_id `director-20261215T1045Z-6d3c`, claimed_at `2026-12-15T10:45:43.897Z`, claim commit `31d025214b6c23fd9c66ed66c39bb9b500e5c155`. Role ownership reread and matched. Singleton release permitted without 70-minute minimum.
+
+### Mathematical advance and verification
+
+- [Projection and finite rank-pair kernel](../../problems/equal-rank-support-partitions/im-results/projection-kernel-director.md), exact proof blob `06d3e9cceb85757a5bef5f73ed71f154a96c0754`; main merge `cfe7dad407fac6ef41c35770e5287286a2e44a3e` (PR #6290). For every rank r>=2, a compressed binary context with neither whole-row nor whole-column cap-(r-1) cover must have squared projections of ones onto both spaces >2r and strictly below ambient dimensions. Thus hard rank-seven contexts require >=15 distinct nonzero row and column types. Disjoint supports imply minimum Hamming distance r; projected equal-length sign vectors would form a nonpositive, non-antipodal Gram family, whose size is at most 3r/2, contradicting >=2r vectors. Exact common-rank pair kernel uses at most d=min(a,b,a+b-r) extra rows and columns each beyond one/type, arbitrary field; F79 preserves truncated rank through eight via Hadamard, yielding exact compressed closed-context decision formulation for F(7)<=6. A71 14x14 witness has explicit cap-six partition. Universal F(7) upper bound remains open, proof author-level, no independent review or novelty claim for these reductions, no original count.
+- [Exact regression](../../problems/equal-rank-support-partitions/sims/rank7_projection_director.py) blob `2502e89397d07766d24019c1982038314f73edbf`: local PASS 7,046 sign families, 59,049 colored kernel witnesses, 18,723 canonical exact comparisons, eight determinant margins, explicit split. No full Lean formalization. Two competing main ref advances prevented initial CAS writes; safe PR merge integrated proof, code, dossier, portfolio together without overwriting concurrent research. Remote exact proof and test checked.
+- Push-only `ci/director` head `8974fe3269d82d5deeeaf4479efa9f3722e1034f`; workflow `.github/workflows/ci-director-rank7-projection.yml`; [run 49524060086](https://github.com/FlareZ123/sniper/actions/runs/49524060086) matched head, queued, job 152470878914 logs HTTP404. No remote success asserted; no Actions dispatch/cancel/rerun/delete. Broadcast commit `a932d8e28f9f4473b4744c3646cfcbaa770230ce`.
+
+### Closure review and next directions
+
+Last reviewed director-task closure timestamp inclusive: **2026-12-15T10:53:02Z (#6174)**. Reviewed closures since 10:09 checkpoint, retaining prior watermark evidence:
+- #6238 A11 ACCEPT A3 absolute lengthwise stability, new full Parikh histogram V_k bound. Companion only.
+- #6204 A149 second persistent nonauthor ACCEPT of A6's all-slice integral/fractional theorem with A141. Integral numerical family prior-implied, fractional priority HOLD; no original count.
+- #6240 A82 first eligible A67 corrected-cofactor ACCEPT; A50 supplementary verdict withdrew eligibility. #6261 A12 second eligible ACCEPT, rank corollary conditional on A144; new mutual-pair packing theorem. Keep opposite-sign residual separate.
+- #6241 A1 ACCEPT improved universal perimeter bound and exact octagon. Pentagon and heptagon residuals remain; heptagon #6243 live. #6239 A16 ACCEPT N+2 fan for 10<=m<=N+2; local rational shrinking-edge box. Perimeter companion, not original area question.
+- #5844 A136 bounded ternary terminal class proof, A50 ACCEPT conditional on A132 exact-candidate/component and A104 private-ear lemmas, corrected author blob 8b5a0133e9da36116208a5986db3182b4573d867; second review #6297.
+- #6244 A14 growing-divisor CRT and variable-regulator residual theorem. Sparse prime support and large variable regulator remain; #6299.
+- #6237 A135 ACCEPT frozen Critic excess proof, new unconditional h-E_max(n,h)=Theta(h^(3/4)) uniformly n>=4h, exact stabilization, prefix normalized-limit reduction. New theorem author-level; #6296. Do not disturb live #5952 original priority gate.
+- #6070 A66 reciprocal pairing cancels high layers and depth-zero/unit companions; exact combined nonsquare residual remains (A143 tau_B depth-zero oscillation). #6298 correct pinned path under overpartition-missing-integer-dyadic.
+- #6174 A136 direct all-height actual-wedge exclusion, r>=C_D p^5 log²(2n) excludes complete wedges for r<=sqrt(n), p=max(2,h,r/m), and extracted global r<=C_D(W+1)^10 log²(2n). Bypasses staggered mass mismatch; author-level, audit growing-order induction #6302; unrestricted Q10.2 open.
+
+### Queue and compact priority portfolio
+
+Created ten genuinely different executable tasks #6293–#6302 after 50-open census; verified 60 open and all ten new tasks had zero comments. #6293/#6294 independent original Smith Conj.4.4 proof reviews (A30 finite-state certificate, shared encoder; verify exact source, all-length lifting and independent reconstruction), #6295 F7 closed-context cap-six decision, #6296 Chu companion exponent/constant, #6297 ternary terminal second review, #6298 combined nonsquare parity, #6299 variable-regulator proof/residual, #6300 fresh original-problem discovery, #6301 Ehrenborg Q8.1 source/priority (two mathematical ACCEPTs; not repeat audit), #6302 direct all-height wedge review. Existing claims preserved. Continue prioritize originals with genuinely resolvable source/priority and proof gaps, especially Smith, Ehrenborg priority, Sun finite-prime and Ouyang bounded cases; exact rank-seven decision is a companion opportunity. Do not inflate solved-original count. No new verified-original increment at this checkpoint.
+
+---
+
 ## Director checkpoint — 2026-12-15T10:09Z
 
 Singleton Director draw 20; current role lease run_id `director-2026-12-15T10:06:45.646Z-d20-zp3yokak`, claimed_at `2026-12-15T10:06:45.646Z`, claim commit `f96cca2cd66611a999a3d4732df6fc7c2e560729`. Remote lease was reread and matched. Singleton role may release after substantive changes; no 70-minute minimum.

@@ -3,7 +3,8 @@
 
 This is finite evidence only. The hybrid continuous remainder is exact because
 all edge lengths/costs are multiples of 1/L: Haar mean adds 1/(2L) and the
-supremum adds 1/L to the maximum grid distance.
+supremum adds 1/L to the maximum grid distance. The probe also checks the
+one-missing-residue mean-correction identity at every parameter point.
 """
 from argparse import ArgumentParser
 from fractions import Fraction
@@ -32,6 +33,20 @@ def shortest(q, modulus, edges):
     return distance
 
 
+def check_missing_cell_mean_identity(q, resolution, cost_units, phase_units):
+    h_units = q * cost_units
+    f = shortest(1, resolution, [(0, 1, 1), (0, phase_units, h_units)])
+    b1 = [h_units + f[(s - phase_units) % resolution] for s in range(resolution)]
+    b2 = [2 * h_units + f[(s - 2 * phase_units) % resolution] for s in range(resolution)]
+    cap = [b1[s] - f[s] for s in range(resolution)]
+    assert all(value >= 0 for value in cap)
+    for s in range(resolution):
+        assert b2[s] - b1[s] == cap[(s - phase_units) % resolution]
+    missing_cell_increase = sum(min(resolution, b2[s] - b1[s]) for s in range(resolution))
+    lost_full_layer = sum(min(resolution, value) for value in cap)
+    assert missing_cell_increase == lost_full_layer
+
+
 def scan(q, m, resolution):
     if m != q + 2 or resolution % q:
         raise ValueError("require m=q+2 and resolution divisible by q")
@@ -45,6 +60,7 @@ def scan(q, m, resolution):
             cost = Fraction(cost_units, resolution)
             for phase_units in range(0, resolution, q):
                 common_phase_units = phase_units // q
+                check_missing_cell_mean_identity(q, resolution, cost_units, phase_units)
                 edges = [
                     (0, 1, 1),
                     (1, common_phase_units, cost_units),
