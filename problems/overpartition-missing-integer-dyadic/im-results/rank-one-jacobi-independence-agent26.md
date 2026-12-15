@@ -74,6 +74,13 @@ J_{D_+}(1)=\left(\frac{171151}{7}\right)
 J_{D_-}(1)=\left(\frac{170743}{7}\right)
 =\left(\frac67\right)=-1.
 \]
+Quadratic reciprocity gives a useful explicit evaluation route for the missing sign. Since \(p\equiv3\pmod4\) and \(q\equiv1\pmod4\),
+\[
+J_D(1)=\left(\frac{pq}{P}\right)
+=(-1)^{(P-1)/2}\left(\frac{P}{p}\right)\left(\frac{P}{q}\right).
+\]
+Thus the remaining local data can be represented by the two Jacobi symbols of \(P\) modulo the ramified primes, without factoring \(P\). For \(D_+\), these symbols are \(((7/31),(7/5521))=(+1,-1)\); for \(D_-\), they are \(((7/1511),(7/113))=(+1,+1)\). The reciprocity sign is \((-1)^3=-1\) in both cases, giving the opposite \(J_D(1)\) values above.
+
 For both fields \(k=K_D\bmod4=1\) and \(a_p=a_q=0\), so the both-even local Z-weight is \(u=a_p/2=0\). Therefore
 \[
 \begin{array}{c|cc}
