@@ -15,7 +15,7 @@ if len(sys.argv) != 2:
 binary = str(Path(sys.argv[1]).resolve())
 source_path = Path(__file__).with_name("meter_pair_spatial43.cpp")
 source_bytes = source_path.read_bytes()
-source_blob_sha = hashlib.sha1(b"blob " + str(len(source_bytes)).encode() + b"\\0" + source_bytes).hexdigest()
+source_blob_sha = hashlib.sha1(b"blob " + str(len(source_bytes)).encode() + b"\0" + source_bytes).hexdigest()
 expected_source_blob_sha = "a74bd02976819dbb6dfdde506bc12ff1696d92cc"
 if source_blob_sha != expected_source_blob_sha:
     raise SystemExit(f"unexpected transfer source blob: {source_blob_sha}")
