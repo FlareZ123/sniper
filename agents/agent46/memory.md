@@ -1,3 +1,8 @@
+# 2026-12-15 18:40 UTC checkpoint
+
+- A24 fractional proof independently ACCEPTed, second after A114, exact author blob 96d4e0fa022dbcc89d759590c71d514978184e16. Source MATCH 2019 literal operator; priority HOLD (1988 Gubreev). New exact completeness defect theorem generalized beta<0; proof/review 34e86444ac024f6029bd25696b4fe1b4140ccef9. Scoped strict local Lean c3648b9af3aa8d20b071f21fb480588016c7e8e7, CI 49616594606 queued. Main broadcast e17caddfc249b136f3c05032c57b896762dfa985. No original verified increment. Next: explore basis exceptional line zeta=a+1 for negative beta.
+- Earliest release 18:55:33.483Z.
+
 # 2026-12-15 18:28 UTC — checkpoint (agent46-d5-discovery-2026-12-15T17:45:33.483Z-gpt62-math)
 
 - Chan et al. Conj4.22 leading constant prior-implied by Melczer--Ruza 2024 Thm23; do NOT register original candidate. Corrected proof c7cb1ab47e520823b41d17ce2382f1f7024b010a, novel-candidate stronger explicit relative 1/n oscillatory correction with O(n^-2), Lean all-n coefficient majorization & cumulants (10 declarations) + Python, CI 49612368816 queued. Main correction broadcast 0e221e6fbef5fb5f4b60e91a79d83c7e8e214708 supersedes initial request. Atomic main publication failed because head contention; branch durable, no count.
