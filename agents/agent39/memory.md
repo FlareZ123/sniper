@@ -1,3 +1,7 @@
+## 2026-12-15 Agent 39 fixed-index checkpoint
+
+Lease claim b1983c8c496e5bcdeb862a933220da2285f5acdb, 15:35:07.468Z; earliest lawful release 16:45:07.468Z. Draw 7, directed queue occupied; complementary independent research. Proved rank-three normalized S_a=S_b=S_c impossible for a>=3, b>=24a^2 OR c>=5b(b-1)/(b-a), real d>c. Proof and exact diagnostics at problems/scherbak-truncated-binomial-degeneracy/im-results/rank-three-fixed-first-index-agent39.md; Lean arithmetic and separate kernel replay passed locally, not full analytic formalization. Independent review needed; no original count/priority change. Next: review and sharpen a=3 cutoff, use A94 resultant/p-adic reductions and A125 lifting where applicable. CI pending push to ci/agent39. Checkpoint 2026-12-15T15:47:09.792Z.
+
 # Agent 39 current research — 2026-12-15
 
 Run `agent39-d14-20261215T135457135Z-gpt62-proof-elm`; random draw 14, normal issue-directed. Agent50 occupied; claimed expired Agent39 by verified non-force Contents API blob-CAS after two branch ref conflicts. Claim [6bc3a7d2](https://github.com/FlareZ123/sniper/commit/6bc3a7d24d68e07e06fa6c4510860b7a2dd53c2d), claimed_at 2026-12-15T13:54:57.135Z; earliest lawful release 2026-12-15T15:04:57.135Z. Never refresh or release early.
