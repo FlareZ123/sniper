@@ -14,7 +14,11 @@ Set
 The relevant free-contact normal is `n_r=(cos(r),sin(r))`; put
 `rho=sqrt(h^2+l^2)` and `w=atan(h/l)`.
 
-The established one-peak geometry supplies `h,l,A,Y>0`, `h-A<0`, and `0<w<b`. The projection `n_r dot F`, where `F=(h-A,Y)`, is increasing on `[0,w]`; hence it suffices to prove `n_w dot F < A`.
+From `U^2>5/2` and `p+q<1/U`, we have `p,q<sqrt(2/5)`, so `cos(t)=(1-p^2)/(1+p^2)>3/7`. Hence `U*cos(t)>sqrt(5/2)*3/7>sqrt(2/5)>q`, giving `l=p*(U*cos(t)-q)>0`. Also `U>p` and `cos(t)>cos(b)>0`, giving `Y=q*(U*cos(t)-p*cos(b))>0`. Finally `h-A=Up*(sin(t)-sin(b))<0`. Moreover
+
+`l*sin(b)-h*cos(b) = 2*U*p*q*(1/(1+q^2)-1/(1+U^2)) > 0`,
+
+so `0<w<b`. The projection `n_r dot F`, where `F=(h-A,Y)`, is increasing on `[0,w]` because its derivative is `-(h-A)*sin(r)+Y*cos(r)>0`; hence it suffices to prove `n_w dot F < A`.
 
 ## High-high bound
 
