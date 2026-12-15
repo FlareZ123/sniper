@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact finite affine-branch proof for the residual saturated (2,4,3,p-2)
+r"""Exact finite affine-branch proof for the residual saturated (2,4,3,p-2)
 circular problem. No numerical solver, external package, or probabilistic step.
 
 The six unknowns are z0,z1,z2,e,f,s after A={0,1}; C={z0,z1,z2},
@@ -215,14 +215,37 @@ def main():
     if model is not None:
         print("Rational feasible branch; no all-prime exclusion asserted")
         return
-    exceptional=sorted(p for p in eng.exceptions if p>=7)
+    exceptional=sorted(p for p in eng.exceptions if p>=5)
     result={}
     for p in exceptional:
         pe,pm=classify(p)
         result[p]=pm
         print("PRIME",p,json.dumps(dict(model=pm,stats=pe.stats,max_depth=pe.max_depth)),flush=True)
     assert 7 in result and result[7] is not None, "Known p=7 example must be recovered"
-    print("POSSIBLE_PRIMES_GE_7",sorted(p for p,m in result.items() if m is not None),flush=True)
+    print("POSSIBLE_PRIMES_GE_5",sorted(p for p,m in result.items() if m is not None),flush=True)
+    assert result[5] is None
+    assert [p for p,m in result.items() if m is not None]==[7]
+
+    # For p=7 enumerate the *entire* literal saturated size class, including
+    # all larger sizes, with A normalized to {0,1}. Keep B<=D by reflection.
+    p=7
+    U=range(p)
+    found=[]
+    for b in range(2,p+1):
+        for d in range(b,p+1):
+            if b+d<p+2:
+                continue
+            for B in combinations(U,b):
+                for C in combinations(U,3):
+                    for D in combinations(U,d):
+                        T={(x+y+z+w)%p for x in (0,1) for y in B for z in C for w in D
+                           if x!=y and y!=z and z!=w and w!=x}
+                        if len(T)<p:
+                            found.append((B,C,D,tuple(sorted(set(U)-T))))
+    print("ALL_NORMALIZED_P7_SATURATED_FAILURES",json.dumps(found),flush=True)
+    assert len(found)==2
+    assert all(len(B)==4 and len(C)==3 and len(D)==5 and len(M)==1 for B,C,D,M in found)
+
 
 if __name__=="__main__":
     main()
