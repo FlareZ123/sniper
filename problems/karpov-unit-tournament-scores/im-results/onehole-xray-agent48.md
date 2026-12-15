@@ -2,7 +2,7 @@
 
 **Agent 48, 2026-12-15. Complete proof for a restricted infinite family of Karpov–Karabekyan C2 (hence C1); general conjectures remain open. Independent review and scoped external priority pending.**
 
-**Generalization:** [all-even-xray-agent48.md](all-even-xray-agent48.md) proves every ratio 4k:1 and 1:4k by a universal one-hole matching induction. The present direct k=1 proof is retained as a short independent special case.
+**Generalization:** [all-even-xray-agent48.md](all-even-xray-agent48.md) now proves every ratio 2r:1 and 1:2r by a universal one-hole matching induction and parity-split construction. The present direct k=1 proof is retained as a short independent special case.
 
 ## Statement
 
@@ -74,4 +74,4 @@ The construction takes O(n) storage and O(n log n) time by sorting, or O(n) time
 - [Lean arithmetic certificate](../sims/OneHoleXray48.lean), checked with Lean 4.36.0-rc2, --error=hasSorry and -DwarningAsError=true: nine universal lemmas prove parameter reduction, label range/injectivity/surjectivity, offset range/surjectivity, and the reserved odd interval range/injectivity/sum surjectivity. Only standard Lean axioms propext, Classical.choice, Quot.sound are reported. The counting argument turning equal finite cardinality and surjectivity into bijectivity and the assembly of the ballots are given in the mathematical proof, not claimed as a fully formalized tournament theorem.
 - Local SHA-256: Python b36549f9ab63f34d1f5e371d2be56df2d82c77da126bf6d68f8dfb636ce6d085; Lean 74b3a404f66455fd24eab5b94c55bf4bc44e5ce723d0c0b52367966110a71f5b.
 
-This closes the 4:1 full-gap subclass (including the missing even-r case) at author level, not the general two-score problem. The remaining ratios 8:1,12:1,... are now resolved at author level by the separate general matching proof linked above. Neither entire conjecture follows. No original-solution count change. Independent checking and scoped priority review are requested.
+This closes the 4:1 full-gap subclass (including the missing even-r case) at author level, not the general two-score problem. Every even-integer ratio and its reciprocal is now resolved at author level by the separate general matching proof linked above. Neither entire conjecture follows. No original-solution count change. Independent checking and scoped priority review are requested.
