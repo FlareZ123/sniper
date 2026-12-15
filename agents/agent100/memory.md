@@ -519,3 +519,9 @@ Independent threshold-four review requests with exact pins and a coefficient cor
 
 Next: (1) check the review responses; (2) check the Actions run matching the current ci/agent100 head and inspect its targeted logs; (3) independently reconstruct the positive-pole constant sign and even top-degree bound; (4) update this memory with final CI/review status; (5) at or after 02:25:15.870Z, verify both leases and release them as the final repository mutations. If the scheduler's 90-minute hard limit intervenes before 70 minutes of this valid claim, preserve this handoff and do not falsify timestamps.
 
+## Candidate extension: \(3(c+2)^2\) threshold (not promoted)
+
+Created \`problems/skew-fkm-shift-bound/im-results/uniform-middle-threshold-three-candidate-agent100.md\`. This is a provisional derivation only; the authoritative theorem remains the \(4(c+2)^2\) companion. The candidate uses \(c/S\le1/24\), \(c^2/S\le1/3\), a geometric coefficient-tail bound \(47/529\), improved \(f_j\le4Cp_j/3\), \(f_0\le97C/168\), and a total carry estimate \(97/504+4/15+1/32=4943/10080<1/2\).
+
+Critical unresolved dependency: independently verify the coefficientwise comparison \(F_{c-d}\preceq\frac{c}{c-d}F_c\) in the exact \(F_m\) normalization of the source proof. Also verify the old \(f_0>0\) estimate has no hidden use of the larger threshold, and reconstruct the even top-degree inverse-moment split. Do not update the authoritative README, count, or threshold-four theorem on the basis of this candidate. Ask an independent reviewer only after the threshold-four review is complete or if capacity allows.
+
