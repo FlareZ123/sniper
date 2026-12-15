@@ -35,7 +35,7 @@ jobs:
         run: |
           set -euo pipefail
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/equal-rank-support-partitions/sims/RankSevenPrime37.lean | tee lean.log
-          test "$(grep -c 'depends on axioms:' lean.log)" -eq 6
+          test "$(grep -c 'depends on axioms:' lean.log)" -eq 9
           ! grep -E 'error:|warning:|sorryAx|ofReduceBool|admit' lean.log
           python3 - <<'PY'
           import re
