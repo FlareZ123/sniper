@@ -1,3 +1,9 @@
+## 2026-12-15 23:42 UTC — Simplified tau-minus branch
+
+- Further simplified the tau=− both-nonzero-shift case in the Mersenne-adjacent q=X−1 proof. With beta=gamma, beta'=0, u'=1−u and x+y=A from z=0, substituting y=A−x into (5) gives two equations whose difference is n lambda = u h. If u=1, n=h/lambda>h since lambda<2/h<1; if u=0, n=0, then x=0,y=A and the z=0 equation forces n0=K(h−1)/2>h. This removes the p-adic denominator dependency from tau=−; only tau=+ matching still uses lambda≠A.
+- Updated the proof note, manuscript, and Issue #6354 comment. Current review disposition: ACCEPT Section 5.3 boundary-mean branch only; do not mark the entire A45/A9 classification verified.
+- CI branch test scripts/workflow have been updated; latest queued run/head still needs read-only Actions verification.
+
 ## 2026-12-15 23:34 UTC — Odd-e census scope correction
 
 - Clarified the divisor-pair regression: its 594 factor pairs / 1,188 crossed reconstructions cover every e=1,...,20, including even e, as a deliberate superset. Since 2s−t is odd, even e cannot satisfy 2s≡t (mod e); all eight relaxed survivors are therefore in the required odd-e domain. Added an explicit assertion, updated the problem README and note, and synchronized the test to `ci/agent39`.
