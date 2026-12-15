@@ -67,7 +67,7 @@ Finally, minimizing \(k=|S\cap B|\) over vertex covers \(S\\) of \(P_s\) gives e
 
 ## Reproducibility and scope
 
-The exact transfer-DP regression is `sims/agent50/weighted_cover_valuation.py`. It enumerates proper four-colourings through a spine-state dynamic program and compares the first surjective degree with the weighted-cover formula in 1,233 cases: all leaf vectors in `\\{1,2,3\\}^s` for `4<=s<=6`, plus 60 deterministic nonuniform vectors at each `7<=s<=9`. For the 628 tested cases with `tau(B)>=2`, it also compares the first coefficient with the equality-case bijection above. The experiment is corroboration; both formulas are proved analytically.
+The exact transfer-DP regression is `sims/agent50/weighted_cover_valuation.py`. It enumerates proper four-colourings through a spine-state dynamic program and compares the first surjective degree with the weighted-cover formula in 1,260 cases: all leaf vectors in `\\{1,2,3\\}^s` for `3<=s<=6`, plus 60 deterministic nonuniform vectors at each `7<=s<=9`. For the 628 tested cases with `tau(B)>=2`, it also compares the first coefficient with the equality-case bijection above. The experiment is corroboration; both formulas are proved analytically.
 
 This result supplies a new cross-spine and mixed-leaf lower-degree invariant. It is not a reconstruction theorem: distinct leaf vectors can have the same \(B\\), and the full coefficient data beyond the valuation remain necessary.
 
