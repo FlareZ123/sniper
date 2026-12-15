@@ -1,0 +1,50 @@
+name: Agent131 fixed-alphabet unique-sum replay
+on:
+  push:
+    branches: [ci/agent131]
+    paths:
+      - 'problems/kothary-fixed-alphabet-unique-sums/sims/grid_unique.py'
+      - 'problems/kothary-fixed-alphabet-unique-sums/sims/GridCore.lean'
+      - '.github/workflows/agent131-grid-unique.yml'
+permissions:
+  contents: read
+jobs:
+  exact-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/kothary-fixed-alphabet-unique-sums/sims/grid_unique.py
+            problems/kothary-fixed-alphabet-unique-sums/sims/GridCore.lean
+          sparse-checkout-cone-mode: false
+      - name: Replay literal finite counts and join certificates
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/kothary-fixed-alphabet-unique-sums/sims/grid_unique.py')" = 8c0175dec3c6096a6c4636479c9f649fe552852a
+          test "$(git hash-object 'problems/kothary-fixed-alphabet-unique-sums/sims/GridCore.lean')" = b3a9f6aee4f493318b2a566197d390d734bbd6b1
+          python3 'problems/kothary-fixed-alphabet-unique-sums/sims/grid_unique.py' | tee /tmp/grid-unique.txt
+          grep -Fx 'k=1 M=3 D=2 E=2' /tmp/grid-unique.txt
+          grep -Fx 'k=2 M=11 D=4 E=22' /tmp/grid-unique.txt
+          grep -Fx 'k=3 M=51 D=8 E=526' /tmp/grid-unique.txt
+          grep -Fx 'k=4 M=307 D=16 E=29406' /tmp/grid-unique.txt
+          grep -Fx 'monotone M=36 D=8 E=56' /tmp/grid-unique.txt
+          grep -Fx 'lower-bound join certificates: 511 exhaustive + 1500 seeded + 4 affine' /tmp/grid-unique.txt
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel check arithmetic and meet lemmas
+        run: |
+          set -euo pipefail
+          lean --version
+          lean 'problems/kothary-fixed-alphabet-unique-sums/sims/GridCore.lean' | tee /tmp/grid-lean.txt
+          test "$(grep -c 'depends on axioms:' /tmp/grid-lean.txt)" = 9
+          if grep -E 'sorryAx|declaration has metavariables|error:' /tmp/grid-lean.txt; then exit 1; fi
