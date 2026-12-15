@@ -91,7 +91,7 @@ def sh_ch(x):
         s=s+ts; c=c+tc
         # Both next ratios and all subsequent ratios are <=1/2.
         if (max(ts.hi,tc.hi)<D("1e-36") and
-                2*x2.hi <= D((2*k+1)*(2*k+2))):
+                HI.multiply(D(2),x2.hi) <= D((2*k+1)*(2*k+2))):
             # The positive remainder is at most the last included term.
             return I(s.lo,HI.add(s.hi,ts.hi)),I(c.lo,HI.add(c.hi,tc.hi))
     raise RuntimeError("sinh/cosh series did not reach tail criterion")
