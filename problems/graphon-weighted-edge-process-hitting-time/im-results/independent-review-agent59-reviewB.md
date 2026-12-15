@@ -58,7 +58,7 @@ for sufficiently large (m). A union bound over at most (n_j=n_{j-1}^2) vertices 
 
 The (K+1) vertices in (A_j) have (C=\binom{K+1}{2}) internal edges, all of which arrive by time 1 with probability (p^C). At most ((K+1)n_j) edges leave (A_j), each with rate at most (n_j^{-3}). Their total rate is at most ((K+1)n_j^{-2}), so the probability none arrives by time 1 is at least (e^{-(K+1)n_j^{-2}}=1-o(1)).
 
-The outside-block internal edges, the (A_j)-internal edges, and the cross edges are disjoint edge sets. Their clocks are conditionally independent. For the sufficient event (mathcal E_j) just defined, the cross-edge total rate on (E_j) is exactly ((K+1)(n_j-K-1)n_j^{-3}). Since the outside-block degree event has conditional probability (1-o(1)), we obtain the sharper exact limit
+The outside-block internal edges, the (A_j)-internal edges, and the cross edges are disjoint edge sets. Their clocks are conditionally independent. Define (mathcal E_j) to be the intersection of (E_j), the event that every outside vertex has at least (K) internal neighbors by time 1, the event that all (binom(K+1,2)) internal edges of (A_j) have arrived by time 1, and the event that no edge leaving (A_j) has arrived by time 1. For this sufficient event, the cross-edge total rate on (E_j) is exactly ((K+1)(n_j-K-1)n_j^{-3}). Since the outside-block degree event has conditional probability (1-o(1)), we obtain the sharper exact limit
 \[
 \Pr(\mathcal E_j)=\Pr(E_j)(1-o(1))(1-e^{-1})^{\binom{K+1}{2}}
 \exp(-(K+1)(n_j-K-1)n_j^{-3})
