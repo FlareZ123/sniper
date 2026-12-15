@@ -16,55 +16,61 @@ Source: Xiaoyao Huang, arXiv:2611.29929v1 (23 November 2026), Definition 1.7 and
 
 I find no mathematical gap in the pinned fixed-K manuscript. This ACCEPT does not assert that every subsequent edit is reviewed. It is not a Lean formalization (the main proof is analytic probability and complex analysis). The source is recent and scoped priority is favorable, but a second independent mathematical review and independent priority clearance are still required by repository rules.
 
-## 2. New companion theorem: large-K rate of the pole
+## 2. New companion theorem: quantitative large-K pole asymptotics
 
-For the continuous process defined in A99 §§2–4, write lambda_K(r)=lim_{n->infty} E[r^{W(nd)}]^(1/n), W counts mature evictions, d=log 2. This limit exists for r>=1 by A99's product inequalities. Let R_K solve lambda_K(R_K)=sqrt(2). Then
+For A99's continuous marked-Poisson rank process, let d=log 2, W(T) count mature evictions, lambda_K(r)=lim_n E[r^{W(nd)}]^(1/n), and R_K be the unique root lambda_K(R_K)=sqrt(2). Then
 
-**For every K>=1, 1+1/(2K) <= R_K <= exp(1/K). Moreover K log R_K = 1+O(K^(-1/2)), so R_K=1+1/K+O(K^(-3/2)) and rho_K=1-1/K+O(K^(-3/2)).**
+**For every K>=1,**
+```
+max(1+1/(2K), [1+log(2 exp(2d/K)-1)/d]^(1/4)) <= R_K <= exp(1/K).
+```
+**Moreover K log R_K = 1+O(K^(-1)), hence R_K=1+1/K+O(K^(-2)) and rho_K=1-1/K+O(K^(-2)).**
 
-The last asymptotics concern K->infty, distinct from the fixed-K, m->infty coefficient theorem. The following proof gives the estimate uniformly for bounded nonnegative s, without assuming any spectral gap uniform in K.
+These are large-K asymptotics, distinct from the fixed-K coefficient theorem. No K-uniform spectral gap is assumed. The reverse-time threshold below sharpens the first checkpoint's O(K^(-3/2)) error.
 
-### Birth accounting and exact survival probabilities
+### Successful births and exact survival
 
-At an arrival, the new record is inserted at an independent uniform rank r in {1,...,K}. Until eviction, its rank q increases by exactly one at the first subsequent arrival with mark <=q. Marked Poisson thinning and the strong Markov property give independent exponential holding times with rates q=r,...,K. Its lifetime L_r consequently has the law of the (K-r+1)th ascending order statistic of K independent rate-one exponentials: successive order-statistic spacings have rates K,K-1,...,r, and addition is order independent. Thus
+At a Poisson arrival the new record is inserted at uniform rank r in {1,...,K}. While at rank q it advances at the first subsequent arrival with mark <=q. By Poisson thinning and the strong Markov property its lifetime L_r is the sum of independent exponentials with rates r,...,K. This is also the (K-r+1)th ascending order statistic of K independent rate-one exponentials, whose successive spacings have rates K,K-1,...,r. Thus P(L_r>=d)=P(B>=r) with B~Bin(K,1/2), and equality at d has probability zero.
 
-P(L_r >= d) = P(B >= r),   B~Bin(K,1/2).
+Call a birth successful if it survives d. Let Z_j count successful births in [jd,(j+1)d). Success depends only on the next d units of marked arrivals and the birth rank, not prior identities or ages. Hence Z_j depends only on the Poisson data of blocks j,j+1; the even subsequence and the odd subsequence are each independent and identically distributed. Every successful birth evicted by time nd contributes exactly one mature-eviction reward; the only outstanding successes are among the at most K records still active. At most K rewards derive from records present at time zero. Thus |W(nd)-sum_{j<n}Z_j|<=K, pathwise. This bounded discrepancy does not affect the exponential growth rate at fixed K. By marked Poisson Campbell (or conditioning at births and using independent future),
+```
+E Z_j=d sum_{r=1}^K P(B>=r)=d E B=Kd/2.
+```
+Also Z_j<=N_j~Pois(Kd).
 
-Equality at d has probability zero. Declare a birth successful if its record survives d. At horizon nd, let Z_j count successful births in block [jd,(j+1)d), j=0,...,n-1. Eventual maturity of each birth depends only on the marked arrivals from its birth until age d, not on initial record ages or identities. Z_j is therefore measurable in the Poisson data of blocks j,j+1, and its stationary distribution is the same for every j. Even-indexed Z_j are mutually independent, as are odd-indexed ones. All Poisson boundary events have probability zero.
+### Reverse-time threshold and exact exponential moment
 
-Every successful birth evicted by the horizon yields exactly one mature-eviction reward; the only successful births not yet counted are among the at most K records still active. At most K rewards derive from records present at time zero. Hence |W(nd)-sum_{j<n}Z_j|<=K, pathwise, even with arbitrary initial ages. In exponential growth rate at fixed K this boundary factor disappears. The marked Poisson Campbell formula (equivalently conditioning at each arrival, with independent future) and the displayed binomial identity give
+At time u apply the future rank-insertion sequence in (u,u+d] to K hypothetical initial records, labeled by rank at u. The surviving initial records form a prefix of that initial rank list: relative order of surviving records is preserved, so an earlier-ranked initial record cannot be evicted before a later-ranked one. Let b(u) be the length of this prefix. Its distribution is exactly Bin(K,1/2), because P(b(u)>=r)=P(L_r>=d). At a birth at u with mark r, success is equivalent to r<=b(u), where the future sequence excludes that birth. Thus b(u) depends only on the future, not on the present mark or earlier arrivals. The Z_j count is a reverse-time predictably thinned Poisson count.
 
-E Z_j = d sum_{r=1}^K P(B>=r) = d E B = Kd/2.
+For a fixed block I of length d put A_I=integral_I b(u)du. For a>=0,
+```
+E exp(a Z_I - (exp(a)-1) A_I)=1.                 (A)
+```
+Elementary proof: partition I into equal cells, process from right to left, and use threshold b(v) at each right endpoint v, known from the already observed future. Conditional on the future, the number of marks <=b(v) in the cell is Poisson with mean b(v) times cell length. Its exponential factor compensated by that mean has conditional expectation 1. Iterated conditioning proves (A) for the discretized count and right Riemann sum. Almost surely there are finitely many arrivals in I plus the next d units, no pair exactly distance d apart, and none at the countably many partition endpoints. The threshold is constant between their times and their times shifted back by d. For all sufficiently fine partitions the right-endpoint threshold at each arrival equals b(u), excluding the arrival itself, so the discretized count equals Z_I. The bounded Riemann sums converge to A_I. All exponential factors for a>=0 are bounded by exp(a N_I), integrable for fixed K,a. Dominated convergence proves (A).
 
-Also Z_j<=N_j, with N_j~Pois(Kd) the number of births in its block.
-
-### Quantitative block approximation
-
-Set h=floor(K/2) and X_j=number of arrivals of rank <=h in block j, so X_j~Pois(hd). Comparing the success indicator to 1_{r<=h}, the expected total count of misclassifications is
-
-E|Z_j-X_j| <= d sum_r |P(B>=r)-1_{r<=h}| = d E|B-h| <= d(sqrt(K)/2+1/2).
-
-Here the inequality bounds the absolute difference by the number of individual mismatches; no independence between success indicators is claimed. The last bound is Cauchy-Schwarz about the binomial mean.
-
-Fix any S>0. Uniformly for 0<=s<=S and all K, both Z_j and X_j are <=N_j. On N_j<=2K(d+1), the mean-value theorem bounds the difference of exp(2s Z_j/K) and exp(2s X_j/K) by C_S |Z_j-X_j|/K. On the complement, each exponential is <=exp(2S N_j/K), whose expectation restricted to that event is exponentially small in K by the Poisson Chernoff bound and Cauchy-Schwarz: E exp(4S N_j/K)=exp(Kd(exp(4S/K)-1)) is uniformly bounded. Therefore
-
-E exp(2s Z_j/K) = E exp(2s X_j/K)+O_S(K^(-1/2))
-                = exp(hd(exp(2s/K)-1))+O_S(K^(-1/2))
-                = exp(sd)+O_S(K^(-1/2)).
-
-This establishes the necessary exponential-moment control, not just convergence in probability.
+Cauchy-Schwarz using (A) at 2a gives
+```
+E exp(a Z_I)
+ <= [E exp((exp(2a)-1) A_I)]^(1/2)
+ <= [(1+exp(d(exp(2a)-1)))/2]^(K/2).            (B)
+```
+The second inequality is Jensen for uniform time u in I: exp(c integral_I b)<=d^(-1) integral_I exp(cd b(u))du. Taking expectations uses only the binomial marginal, not temporal independence.
 
 ### Long-time pressure and the root
 
-For r=exp(s/K), Jensen and Cauchy-Schwarz, respectively, give
-
-exp(nsd/2) <= E exp((s/K) sum_{j<n} Z_j)
-            <= (E exp(2s Z_0/K))^(n/2).
-
-For the upper bound split into even/odd indices, apply Cauchy-Schwarz to the two products and factor within each parity. Taking nth roots and using the pathwise boundary bound gives
-
-sd/2 <= log lambda_K(exp(s/K)) <= sd/2+O_S(K^(-1/2)).
-
-The lower bound at s=1 proves R_K<=exp(1/K) by strict monotonicity of lambda_K. Since W(nd)<=N([0,nd]), log lambda_K(r)<=Kd(r-1), giving the asserted lower bound R_K>=1+1/(2K). Now s_K=K log R_K lies in (0,1] and obeys log lambda_K(exp(s_K/K))=d/2. The uniform estimate with S=1 gives 0<=1-s_K=O(K^(-1/2)). Exponentiation proves both asymptotics, as claimed.
-
-The companion needs independent review and external comparison before promotion. It uses no numerical premise and no uniform-in-K version of A99's analytic perturbation. A natural next question is the second-order coefficient in log R_K; the current proof loses O(K^-1/2) in the birth classification, not a claimed sharp error. For K=1, A99's R_1=1+sqrt(2) lies within these exact bounds.
+For a=log r>=0, Jensen and the even/odd block Cauchy-Schwarz bound give
+```
+exp(a n Kd/2) <= E exp(a sum_{j<n} Z_j)
+              <= [E exp(2a Z_0)]^(n/2).
+```
+Taking nth roots, applying the pathwise boundary bound and (B), yields
+```
+Kd log(r)/2 <= log lambda_K(r)
+ <= (K/4) log[(1+exp(d(r^4-1)))/2].              (C)
+```
+Also W(nd)<=N([0,nd]) gives log lambda_K(r)<=Kd(r-1). Inserting lambda_K(R_K)=exp(d/2) gives the two lower bounds and upper bound in the theorem. Uniformly for bounded s>=0, the Taylor expansion of the right side of (C) at r=exp(s/K) is sd/2+O_S(1/K), while the left side is sd/2. Equivalently, directly expand the explicit lower bound:
+```
+log R_K >= (1/4) log[1+log(2exp(2d/K)-1)/d]
+          = 1/K - (d+2)/K^2 + O(K^(-3)).
+```
+Together with log R_K<=1/K this proves the rate. For K=1, R_1=1+sqrt(2) lies within the bounds. The companion is author-level, needs independent review and external comparison, uses no computational premise and does not add another original problem. Determining the coefficient of K^(-2) in log R_K needs sharper fluctuation/cumulant control than the Cauchy-Schwarz bound.
