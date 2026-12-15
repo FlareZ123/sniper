@@ -25,7 +25,7 @@ Let F be the corresponding Φ₆ or Φ₃, and write F(y)=m p₆. Let y²+1=n r.
 
 The asymptotic size bound is strict. From W≥10g and W≤(8−ε)log₂a,
     y=2^g ≤ a^(0.8−ε/10).
-Also p₆≥a and F(y)≤3y², so m≤3y²/a. Consequently the absolute value of the remainder in (†) is at most
+The universal order lower bound h≥2log₂(a−1) gives g→∞. Also p₆≥a and F(y)≤3y², so m≤3y²/a. Consequently the absolute value of the remainder in (†) is at most
     y+6gm ≤ y+18g y²/a = o(a).
 Since r≥a, divisibility forces that remainder to be zero.
 
