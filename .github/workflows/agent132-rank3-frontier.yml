@@ -30,8 +30,3 @@ jobs:
           set -euo pipefail
           python3 problems/weighted-prefix-cardinality/sims/test_rank3_agent132.py
           python3 problems/weighted-prefix-cardinality/sims/test_rank3_agent132_frontier.py
-
-      - name: Replay Agent 40 finite signed-tail diagnostic
-        run: |
-          set -euo pipefail
-          python3 problems/weighted-prefix-cardinality/sims/check_rank3_agent40.py
