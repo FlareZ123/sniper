@@ -34,6 +34,21 @@ theorem pairwise_common_valuation_le (ai aj li lj : Nat)
 theorem pairwise_common_gcd_degree_le_eight (g : Nat)
     (h : g <= 4+4) : g <= 8 := by omega
 
+-- If only B_1 has positive order at a prime, the six pairwise minima
+-- of the four F_i orders are at most twice the sum of the three other L orders.
+theorem one_B_positive_pairwise_minima_le_twice_sum
+    (a l1 l2 l3 l4 : Nat) :
+    min (l1+3*a) l2 + min (l1+3*a) l3 + min (l1+3*a) l4
+      + min l2 l3 + min l2 l4 + min l3 l4
+      <= 2*(l2+l3+l4) := by
+  have h1 : min (l1+3*a) l2 <= l2 := Nat.min_le_right _ _
+  have h2 : min (l1+3*a) l3 <= l3 := Nat.min_le_right _ _
+  have h3 : min (l1+3*a) l4 <= l4 := Nat.min_le_right _ _
+  have h4 : min l2 l3 + min l2 l4 + min l3 l4 <= l2+l3+l4 := by
+    have h := six_pairwise_minima_le_sum l2 l3 l4 0 (Or.inr (Or.inr (Or.inr rfl)))
+    simpa using h
+  omega
+
 -- In the pairwise-coprime B_i lane, each prime in the common gcd G
 -- divides at most one B_i, hence its G-multiplicity is counted in at
 -- least three of the quartics L_i. Since sum deg(L_i)=16, 3*deg(G)<=16.
