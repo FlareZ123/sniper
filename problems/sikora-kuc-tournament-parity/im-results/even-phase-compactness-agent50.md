@@ -38,7 +38,7 @@ Then
 E_m(a,b)=r_a^{2m}\cos(m\theta_a)+r_b^{2m}\sin(m\theta_b).
 \]
 
-We use two elementary rotation facts. If \(\theta\not\equiv0\pmod{2\pi}\), then \(\cos(m\theta)\) is bounded above by a negative constant for infinitely many positive integers \(m\), and the same is true of \(\sin(m\theta)\). For irrational \(\theta/(2\pi)\), this follows from density of the rotation orbit. For rational \(\theta/(2\pi)\), average over one nontrivial period: the cosine (respectively sine) has mean zero, while its values are not all zero, so at least one value is negative; periodicity gives infinitely many such indices. Also, for nonzero \(\theta\), the sequence \(\cos(m\theta)\pm\sin(m\theta)\) takes a negative value: in the irrational case use density; in the rational case its mean over a period is zero and its value at \(m=0\) is 1.
+We use two elementary rotation facts. For \(\theta\in(-\pi,\pi)\setminus\{0\}\), both \(\cos(m\theta)\) and \(\sin(m\theta)\) are bounded above by a negative constant for infinitely many positive integers \(m\). For irrational \(\theta/(2\pi)\), this follows from density of the rotation orbit. For rational \(\theta/(2\pi)\), the period is at least three; averaging over one period gives mean zero, and neither sequence is identically zero, so each has a negative value that repeats periodically. Also, for nonzero \(\theta\in(-\pi,\pi)\), the sequence \(\cos(m\theta)\pm\sin(m\theta)\) takes a negative value: use density in the irrational case; in the rational case its mean over a period is zero while its value at \(m=0\) is 1.
 
 There are three cases.
 
@@ -68,11 +68,7 @@ The rotation fact above gives a negative value in either case.
 
 At \((a,b)=(0,0)\), one has \(E_m=1\) for all \(m\). This proves the first assertion.
 
-For the uniform assertion, the function
-\[
-g(a,b)=\max_{0\le m\le N(a,b)}(-E_m(a,b))
-\]
-is not needed with a variable index: for each point of the compact set \(K_{C,\epsilon}\), choose one index \(m\) with \(-E_m>0\). By continuity, the same strict inequality holds on an open neighbourhood of that point. A finite subcover supplies finitely many indices; let \(N\) be their maximum. The continuous function
+For the uniform assertion, for each point of the compact set \(K_{C,\epsilon}\), choose one index \(m\) with \(-E_m>0\). By continuity, the same strict inequality holds on an open neighbourhood of that point. A finite subcover supplies finitely many indices; let \(N\) be their maximum. The continuous function
 \[
 (a,b)\longmapsto\max_{0\le m\le N}(-E_m(a,b))
 \]
