@@ -138,8 +138,6 @@ The pre-existing push-filtered workflow on ci/agent50 remains separate. This inv
 Before promotion to an established theorem, independently establish:
 1. the rational pole identity from the original Kreweras determinant with the stated normalization;
 2. the exact local binomial-flux identity and its derivation from the pole reduction; the singleton budget and boundary-patch budget inequalities are now established in Lean, while the two patched edge-middle cancellations still need to be incorporated into the formal proof;
-3. the coefficientwise top/previous comparison in the \(s\le r\) assembly;
-\(2MK^{2+\varepsilon}\) residual-residue bound;
-4. the correspondence between every rational word term and the original unscaled order polynomial.
+3. the coefficientwise top/previous comparison in the \(s\le r\) assembly;4. the correspondence between every rational word term and the original unscaled order polynomial.
 
 Until these are supplied as a self-contained argument and two different persistent identities independently reconstruct the proof, the off-diagonal family remains open. No original-problem count change.
