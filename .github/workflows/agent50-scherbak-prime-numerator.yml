@@ -6,6 +6,7 @@ on:
       - ci/agent50
     paths:
       - 'problems/scherbak-truncated-binomial-degeneracy/sims/test_prime_numerator.py'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/noncentral_refined_census.cpp'
       - '.github/workflows/agent50-scherbak-prime-numerator.yml'
 
 permissions:
@@ -22,5 +23,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Check exact prime-numerator case split
+      - name: Check prime-numerator and prime-sum obstructions
         run: python problems/scherbak-truncated-binomial-degeneracy/sims/test_prime_numerator.py
+      - name: Compile exact refined divisor census
+        run: g++ -O3 -std=c++17 problems/scherbak-truncated-binomial-degeneracy/sims/noncentral_refined_census.cpp -o /tmp/noncentral_refined_census
+      - name: Reproduce the 676403-pair exact census
+        run: /tmp/noncentral_refined_census 10001 30000
