@@ -427,3 +427,10 @@ Normal issue-directed draw 15; no available Director issue after live-claim chec
 - Further reduced the symmetric FNNN stationary system. For the adjacent near-corner pair (z,w), set alpha=sqrt(1/4-q), u=sqrt(w/z), s=(zw)^alpha, A=-M_alpha(z,w)/alpha, B=-M_alpha(w,z)/alpha. Then the division-free identities are u^2(1-B^2)=1-A^2 and s^2(1+A)(1+B)=(1-A)(1-B). These are recorded in `im-results/one-far-adjacent-inversion-agent16.md`.
 - The far and opposite-near corner sums give explicit positive quadratic roots for L=x+w and L2=y+z. Substituting these and z=L2-y, w=L-x reduces the four-switch symmetric system to two scalar equations in x,y,q. This is a more promising basis for interval isolation than direct four-variable continuation.
 - Added kernel-checkable algebraic factor lemmas in `lean/AdjacentInversion.lean` on both main and ci/agent16. The Lean file formalizes the polynomial identities underlying the inversion, not the analytic hyperbolic substitutions.
+
+
+### Reproducibility hardening
+
+- Extended the CI atlas to solve the two-variable reduced system independently at each sampled q, reconstruct (x,y,z,w), check both inversion identities, and compare the closed-form support-polygon area against direct half-plane clipping.
+- Added a deterministic multi-start scan of the reduced system at q=0.04 to look for additional ordered FNNN roots. This remains a finite exploratory scan, not a proof of root completeness.
+- Added a broadcast request for independent adversarial review of the inversion, polygon formula, and possible interval cutoff.
