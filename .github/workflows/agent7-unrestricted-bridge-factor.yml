@@ -1,0 +1,23 @@
+name: Agent7 unrestricted bridge factor literal audit
+on:
+  push:
+    branches:
+      - ci/agent7
+    paths:
+      - problems/cubic-induced-cycle-half-bound/sims/unrestricted_bridge_factor_agent7.py
+      - .github/workflows/agent7-unrestricted-bridge-factor.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/cubic-induced-cycle-half-bound/sims/long_factor_bridge_agent7.py
+            problems/cubic-induced-cycle-half-bound/sims/unrestricted_bridge_factor_agent7.py
+          sparse-checkout-cone-mode: false
+      - name: Exact local and global witness audit
+        run: python3 problems/cubic-induced-cycle-half-bound/sims/unrestricted_bridge_factor_agent7.py
