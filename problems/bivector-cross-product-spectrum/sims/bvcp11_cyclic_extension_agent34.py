@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Exact extension obstruction for a cyclic 10_3 balanced trivector in R^10."""
+from itertools import combinations
+from fractions import Fraction
+
+N = 10
+PAIRS = list(combinations(range(N), 2))
+TRIPLES = list(combinations(range(N), 3))
+QUADS = list(combinations(range(N), 4))
+QIDX = {q: i for i, q in enumerate(QUADS)}
+PRIMES = (1_009, 65_521, 1_000_003)
+
+
+def sorted_sign(items):
+    if len(set(items)) != len(items):
+        return None, 0
+    inversions = sum(items[i] > items[j]
+                     for i in range(len(items)) for j in range(i + 1, len(items)))
+    return tuple(sorted(items)), (-1 if inversions & 1 else 1)
+
+
+BETA = {}
+for i in range(N):
+    line, sign = sorted_sign((i, (i + 1) % N, (i + 3) % N))
+    BETA[line] = BETA.get(line, 0) + sign
+BETA = {line: coeff for line, coeff in BETA.items() if coeff}
+
+
+def beta(items):
+    line, sign = sorted_sign(items)
+    return 0 if sign == 0 else sign * BETA.get(line, 0)
+
+
+def sigma_form():
+    sigma = []
+    for i, j, k, ell in QUADS:
+        value = 0
+        for m in range(N):
+            value += beta((i, j, m)) * beta((k, ell, m))
+            value += beta((i, k, m)) * beta((ell, j, m))
+            value += beta((i, ell, m)) * beta((j, k, m))
+        sigma.append(value)
+    return sigma
+
+
+def drow(i, j, k):
+    row = [0] * len(QUADS)
+    for p, q in PAIRS:
+        coeff = beta((i, p, q))
+        if coeff:
+            quad, sign = sorted_sign((j, k, p, q))
+            if sign:
+                row[QIDX[quad]] += coeff * sign
+    return row
+
+
+def alternation_matrix():
+    rows = []
+    for i, j in PAIRS:
+        rows.extend((drow(i, i, j), drow(j, i, j)))
+    for i, j, k in TRIPLES:
+        a, b, c = drow(i, j, k), drow(j, i, k), drow(k, i, j)
+        rows.extend(([x + y for x, y in zip(a, b)],
+                     [x - y for x, y in zip(a, c)]))
+    return [row for row in rows if any(row)]
+
+
+def rank_mod(rows, prime):
+    matrix = [[entry % prime for entry in row] for row in rows]
+    m, n = len(matrix), len(matrix[0])
+    rank = 0
+    for col in range(n):
+        pivot = next((r for r in range(rank, m) if matrix[r][col]), None)
+        if pivot is None:
+            continue
+        matrix[rank], matrix[pivot] = matrix[pivot], matrix[rank]
+        inv = pow(matrix[rank][col], -1, prime)
+        matrix[rank] = [(x * inv) % prime for x in matrix[rank]]
+        for r in range(rank + 1, m):
+            factor = matrix[r][col]
+            if factor:
+                matrix[r] = [(x - factor * y) % prime
+                             for x, y in zip(matrix[r], matrix[rank])]
+        rank += 1
+        if rank == m:
+            break
+    return rank
+
+
+def sigma_value(sigma, items):
+    quad, sign = sorted_sign(items)
+    return 0 if sign == 0 else sign * sigma[QIDX[quad]]
+
+
+def pair_norm_beta_squared(i, j):
+    return Fraction(sum(beta((i, j, k)) ** 2 for k in range(N)), 3)
+
+
+def pair_norm_sigma_squared(sigma, i, j):
+    return sum(sigma_value(sigma, (i, j, p, q)) ** 2 for p, q in PAIRS)
+
+
+def main():
+    assert len(BETA) == 10
+    assert [sum(i in line for line in BETA) for i in range(N)] == [3] * N
+    occurrences = {}
+    for line in BETA:
+        for pair in combinations(line, 2):
+            occurrences[pair] = occurrences.get(pair, 0) + 1
+    assert len(occurrences) == 30 and max(occurrences.values()) == 1
+    for i in range(N):
+        for j in range(N):
+            gram = sum(beta((i, p, q)) * beta((j, p, q)) for p, q in PAIRS)
+            assert gram == (3 if i == j else 0)
+
+    sigma = sigma_form()
+    assert any(sigma)
+    matrix = alternation_matrix()
+    assert len(matrix) == 330 and len(matrix[0]) == 210
+    for row in matrix:
+        assert sum(a * b for a, b in zip(row, sigma)) == 0
+    ranks = [rank_mod(matrix, prime) for prime in PRIMES]
+    assert ranks == [209, 209, 209], ranks
+
+    beta04, beta03 = pair_norm_beta_squared(0, 4), pair_norm_beta_squared(0, 3)
+    sigma04 = pair_norm_sigma_squared(sigma, 0, 4)
+    sigma03 = pair_norm_sigma_squared(sigma, 0, 3)
+    assert (beta04, sigma04) == (Fraction(0), 4)
+    assert (beta03, sigma03) == (Fraction(1, 3), 3)
+    t2_04 = Fraction(1, sigma04)
+    t2_03 = (Fraction(1) - beta03) / sigma03
+    assert t2_04 == Fraction(1, 4) and t2_03 == Fraction(2, 9)
+    assert t2_04 != t2_03
+
+    print("PASS: cyclic 10_3 beta is balanced; D has exact rational rank 209 and kernel span(sigma)")
+    print("PASS: ranks modulo 1009, 65521, 1000003 are all 209")
+    print("PASS: pair (0,4) forces t^2=1/4, while pair (0,3) forces t^2=2/9")
+    print("CONCLUSION: this balanced trivector has no BVCP 4-form extension to R^11")
+
+
+if __name__ == "__main__":
+    main()
