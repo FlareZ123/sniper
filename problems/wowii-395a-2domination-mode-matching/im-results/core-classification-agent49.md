@@ -52,3 +52,13 @@ Reproduce: compile [core-classification-agent49.cpp](../sims/core-classification
 ## Original statement and priority
 
 The [formal-conjectures transcription](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/WrittenOnTheWallII/GraphConjecture395a/) and [Thsis unit 3008](https://thsis.org/board/3008) were rechecked 2026-12-15; the formula uses the smallest modal degree, the minimum-degree deletion, and the open neighborhood of degree-two vertices. The former reports a November 28 submitted counterexample still unreviewed as of December 9; the latter records no submissions and an exhaustive n<=10 / edge-limited n<=14 search with no counterexample. The unavailable November witness prevents first-priority clearance for the original disproof. The small-core classification is a distinct companion, not a second original solution. No independent review or hosted CI completion is asserted at this checkpoint.
+
+## Completed ten-nonleaf extension (same invocation)
+
+The full canonical enumeration through k=10 completed locally at 12:57–12:59 UTC. The ten-core row is:
+
+|k|Connected cores|Eligible cores|Positive truncated profiles|Stronger-bound violations|Bounded-order profiles|Original violations for n<=14|
+|---:|---:|---:|---:|---:|---:|---:|
+|10|11716571|3287|2209906|0|353269|0|
+
+The ten-core pass took 662.724 s, and scanned all truncated leaf counts, not merely total order <=14. Therefore every graph with exactly ten nonleaves also satisfies gamma2<=L+mu(H)+mu(B), for arbitrary numbers of leaves. The unique nine-core family remains the only obstruction with at most ten nonleaves. The code now asserts the ten-core count and zero violations; replay with arguments 10 14 10 print. This is a material extension of the earlier k<=9 theorem, still pending independent audit. See also the separate [selected-boundary repair classification](component-repair-agent49.md) for larger cores.
