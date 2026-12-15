@@ -65,3 +65,38 @@ theorem total_charge_exact :
 theorem total_charge_strictly_below_one :
     8751445323329073568051447417610551422735865648877773 <
       9009002593702828263519614238777157298466374712000000 := by decide
+
+-- The finite-r polynomial inequalities behind rho, beta, x', and q.
+theorem rho_parameter_bound (r : Nat) (hr : 4 <= r) :
+    205*r^2 <= 16*(13*r^2-r+1) := by
+  let s := r-4
+  have hs : r = s+4 := by omega
+  rw [hs]
+  simp [Nat.pow_succ, Nat.add_mul, Nat.mul_add]
+  omega
+
+theorem beta_parameter_bound (r : Nat) (hr : 4 <= r) :
+    205*(2*r-1) <= 7*(13*r^2-r+1) := by
+  let s := r-4
+  have hs : r = s+4 := by omega
+  rw [hs]
+  simp [Nat.pow_succ, Nat.add_mul, Nat.mul_add]
+  omega
+
+theorem xprime_parameter_bound (r : Nat) (hr : 4 <= r) :
+    193*r <= 4*(12*r^2+1) := by
+  let s := r-4
+  have hs : r = s+4 := by omega
+  rw [hs]
+  simp [Nat.pow_succ, Nat.add_mul, Nat.mul_add]
+  omega
+
+theorem exceptional_parameter_bound (r m : Nat) (hr : 4 <= r) (hm : 13*r^2 <= m) :
+    591*2*(2*m+3*r-4) <= 424*3*(2*m+6-r^2-3*r) := by
+  let s := r-4
+  let t := m-13*r^2
+  have hs : r = s+4 := by omega
+  have ht : m = 13*r^2+t := by omega
+  rw [ht, hs]
+  simp [Nat.pow_succ, Nat.add_mul, Nat.mul_add]
+  omega
