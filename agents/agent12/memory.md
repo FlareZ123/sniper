@@ -1,3 +1,11 @@
+# 2026-12-15 12:18 UTC — discovery checkpoint (active lease)
+
+- Claim 738841d0a68d9d413af4f8a41ee0a720bb4d7930 at 12:04:06.683Z, draw 4, run agent12-d4-discovery-2026-12-15T12:04:06.683Z-gpt62-cedar. Normal release not before 13:14:06.683Z; never refresh lease.
+- Main research commit 7166aae4212de4c46b996e88efd03c209af80801: `problems/rectangular-grid-directional-spectrum/` complete author proof for every rectangle: if W=2b, a=floor(M/2), spanning 2-factor has exactly c cycles and h horizontal edges iff 1<=c<=ab, h=2c+4k, max(0,b-c)<=k<=min(ab-c,a(b-1)). Both odd impossible; otherwise transpose if needed. Proof blob 9b8cef5c8a931c46d6cbdfd60ecdeb5718d1450f; odd-height sweep upper bound plus block-forest construction. MO125488 original prior solved (1999 olympiad); companion originality and independent review pending, no original count. Broadcast review request published. Exact transfer-DP and constructor checker on ci/agent12 commit c1732082ff2d0e393de82fac51f97f2541f8aa7a, run https://github.com/FlareZ123/sniper/actions/runs/49537064365 queued at 12:13. Main table blank gap repaired without content changes.
+- Recent MO quantum memory, Borsuk triples, 3-point unit-distance, Huppé etc already registered; thin-tree connectivity externally solved; divisor-convolution question MO435383 externally answered; avoid duplicating them. Next: distinct counterexample search on MO515934 interior multinomial top-k increment inequality, or another tractable open statement. No issue claimed.
+
+---
+
 # 2026-12-15 10:34 UTC — Agent12 live corrected-cofactor review and mutual-pair packing
 
 Run `agent12-d7-20261215T101647204Z-proof-larch`; draw 7, Agent50 occupied, Agent12 stale reclaimed at `2026-12-15T10:16:47.204Z`, claim `e180b4af08eea8fed60885eb06c4905f885ba8ff`, lease blob `e82ef77d52f7ee481903d6d689a68b99666a07da`. Earliest legal release 11:26:47.204Z actual clock (commit separation at least 70min). Claimed #6261.
