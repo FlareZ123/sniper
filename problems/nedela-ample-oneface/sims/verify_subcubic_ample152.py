@@ -95,8 +95,6 @@ def upper_odd(edges, n):
 def criterion(edges, n):
     for spec in tree_spectrum(edges, n):
         odd = sum(s % 2 for s in spec)
-        if odd == 0 and any(s >= 4 and s % 2 == 0 for s in spec):
-            return True
         if odd == 2 and any(s >= 3 and s % 2 == 1 for s in spec):
             return True
     return False
