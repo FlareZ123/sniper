@@ -82,7 +82,7 @@ def harmonic(n):
     return sum((F(1,i) for i in range(1,n+1)),F(0))
 
 def harmonic_conductor(m):
-    h=harmonic((m+2)//3-1)
+    h=harmonic(m-5)
     numerator=9*(m-3)*h.denominator
     return (numerator+h.numerator-1)//h.numerator
 
@@ -114,7 +114,7 @@ def check_low():
         for a in product((2,3),repeat=m):
             assert all(x>=0 for row in aggregate(a,9*q,3) for x in row),a
             count+=1
-    print("third layer with harmonic finite conductors:",count,"profiles/caps")
+    print("third layer with H_(m-5) finite conductors:",count,"profiles/caps")
     # Exploratory finite m=5 diagnostics only; the m>=7 long-block proof does not cover
     # the (2,2,1) three-block partition. q=4 and B=12 is tested, not proved.
     count=0
