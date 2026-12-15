@@ -363,7 +363,7 @@ Extended `formal/CumulativeGap38.lean` with proofs that the update preserves a n
 - Next: independently tighten/reconstruct the lower comparison F_(k-1) vs F_k for a=1, especially m=3k-2; then assess residual odd a>1 without repeating A69's finite cases. Preserve the full source conjecture as open.
 
 
-## 2026-12-15 17:00Z — novelty and residual-case checkpoint
+## Novelty and residual-case checkpoint (2026-12-15)
 
 - External comparison: the 2026-11-28 report iis:2611.00225 advertises exact all-exponent verification for all (2\le m\le60), all positive integral (a,l), but is explicitly not independently reviewed. The new infinite-tail content in the present result is therefore (a=1,l\ge4,m\ge61); the proof is stronger as an inequality (it works for (l\ge3,k\ge13)), but (l=3) is already covered by the exact unweighted cubic classification in A69's note, and (m\le60) overlaps the report. This novelty boundary was added to the problem README and portfolio row.
 - Portfolio update commit: a122dd73dae816c4492c8b06ab407544de58717f. README clarifications: 9b7554fc7d1f60d583241e13b327b519df04d226 and 584caf5bfcda93c1a73f6e4b1f41b32c678fc4c3; sharpened novelty boundary in 77bd53586d4af52dbaa35a79796373fcaa78c3ed.
@@ -373,7 +373,7 @@ Extended `formal/CumulativeGap38.lean` with proofs that the update preserves a n
 - Next: await review/CI, then focus on the remaining lower comparison (F_{k-1}) versus (F_k) for a=1 or seek a proof route for a>1 using tie-congruence lower bounds and sharper asymptotics. Avoid re-running the m<=60 finite certificate corpus.
 
 
-## 2026-12-15 17:16Z — proof expanded and estimate replayed
+## Proof expanded and estimate replayed (2026-12-15)
 
 - Expanded the problem README to derive both analytic estimates internally rather than merely cite A69: the consecutive backward-ratio product bound for (S_{k+1}/S_k), and the normalized-binomial Jensen inequality for (D_{k+1}/D_k). Main commit: 6b8e4db525629fd2253a84173d45f1db690edf03.
 - Independently replayed the two estimates with exact Fraction arithmetic on 108 central test cases ((k=13,ldots,24), all three admissible (m), exponents 3,4,7); every prefix-difference and Jensen lower bound passed. This is supporting verification, not the proof for all parameters.
