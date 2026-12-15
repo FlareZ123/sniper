@@ -40,3 +40,4 @@ jobs:
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/homomorphism-p-rank-divisibility/sims/ClassFour24.lean
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/homomorphism-p-rank-divisibility/sims/ClassThreeObstruction92.lean
           lean --trust=0 --error=hasSorry -DwarningAsError=true problems/homomorphism-p-rank-divisibility/sims/SquareFive92.lean
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/homomorphism-p-rank-divisibility/sims/HighEvenGap109.lean
