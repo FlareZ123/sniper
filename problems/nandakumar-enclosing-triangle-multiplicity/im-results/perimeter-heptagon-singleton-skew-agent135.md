@@ -69,3 +69,39 @@ The exact-integer interval checker [heptagon_central135.cpp](../sims/heptagon_ce
 Push-triggered strict C++17/UBSan replay on ci/agent135: [commit 826cb522](https://github.com/FlareZ123/sniper/commit/826cb5223ebf34f87e525da7637d56b66d44433e), [Actions run 49610776872](https://github.com/FlareZ123/sniper/actions/runs/49610776872), head matched, queued at publication. Local compilation succeeded against transcribed A141 arithmetic/geometry definitions; a bounded 100,000-visit shard-7 exploration stopped at its cap (depth 62); it did not cover the shard. The full cover remains unproved. Near-coincident peak parameter boxes are the main difficult region observed. The exterior common-W and distinct-free-contact cases remain separate. The heptagon 8-versus-9 question is open on this evidence.
 
 Dependencies: [A13 singleton reduction](perimeter-heptagon-central-singletons-agent13.md), [A141 wrong-contact reduction](perimeter-heptagon-central-wrong-contact-agent141.md), [A141 shared-far exclusion](perimeter-heptagon-central-shared-far-exclusion-agent141.md). Independent review and exact CI replay pending.
+
+
+## Sharp upper envelope for the smaller contact height at fixed projected deficit
+
+This further analytic reduction is independent of the four-dimensional peak search. Keep a=1-d in (0,1). Define the unique roots m_s,m_b in (0,1) of
+
+    a=f(m_s)=m_s(3-m_s)/(1+m_s),
+    a=g(m_b)=(3m_b-m_b^3)/2.
+
+Set
+
+    S(a)=2m_s^(3/2)/(1+m_s),
+    x_b=2m_b^2/(3-m_b^2+sqrt((1-m_b^2)(9-m_b^2))),
+    B(a)=2m_b sqrt(x_b)/(1+x_b).
+
+Then every stable stationary singleton satisfies
+
+    min(H,J) <= max(S(a), B(a)).
+
+This cap is sharp as a supremum of the relaxed stationary system at each fixed a. Equality on the stable branch can occur at the symmetric pair; the B branch is a stability-boundary limit and not itself stable. In particular this is an exact two-endpoint formula, rather than a minimization or a guessed monotonicity of the asymmetric branch.
+
+**Proof.** By symmetry suppose u>=v, so the smaller height is J=2uv^2/(1+v^2), since H-J has the sign of (1-uv)(u-v). Fix J in (0,1), and eliminate u as u(v)=J(1+v^2)/(2v^2). Let v_s in (0,1) be the unique root J=2v_s^3/(1+v_s^2). For 0<v<=v_s we have u>=v and
+
+    D'(v)=2v(1+u^2)-4u^2/v < 0,
+
+because v^2(1+u^2)<=u^2(1+v^2)<2u^2. Also D tends to infinity at zero and D(v_s)=(1+v_s^2)^2<4. Thus there is exactly one v_b in (0,v_s) with D=4; the stable domain is (v_b,v_s]. Throughout that domain m=uv<1, by D>=(1+m)^2.
+
+For fixed J, differentiation of a=uv[1+(1-u^2)/(1+u^2)+(1-v^2)/(1+v^2)], using u'=-2u/[v(1+v^2)], gives the exact factorization
+
+    a'(v) = -u (u^2-1)(D-4)/[(1+u^2)^2(1+v^2)].
+
+Thus a is increasing wherever u>1 and decreasing wherever u<1. The function u(v) decreases, so any interior change of sign is from positive to negative, not vice versa. The minimum over the closure [v_b,v_s] is at one of its endpoints. At the symmetric endpoint m=v_s^2 and a=f(m); at the boundary D=4, a=g(m), and the smaller squared tangent v_b^2 is the smaller root of x^2-(3-m^2)x+m^2=0, namely the x_b expression above.
+
+The two endpoint maps J->a are strictly increasing. At the symmetric endpoint both J=2m^(3/2)/(1+m) and f(m) increase for 0<m<1. At D=4, u^2=(3-v^2)/(1+v^2), hence m^2=v^2(3-v^2)/(1+v^2) strictly increases for 0<v<1 (differentiate in v^2); both J=2m v/(1+v^2) and g(m) increase as well. They each map (0,1) onto (0,1). Inverting a>=min(a_sym(J),a_boundary(J)) proves the cap. Conversely at fixed a the interval m_s<=m<m_b is feasible for the relaxed system: f(m)>=a>g(m), so D=2m(1-m^2)/(a-m) lies in [(1+m)^2,4), and positive u,v are reconstructed by their sum and difference as above. The symmetric endpoint realizes S, and m approaching m_b from below realizes the limit B. This proves sharpness.
+
+For exact interval rejection there is no need to evaluate the radical at a poorly conditioned root: f,g are monotone on [0,1], so bisection with outward sign bounds encloses m_s,m_b; the stable smaller-height bound follows using rational interval square roots. The denominator in x_b is positive, avoiding subtraction cancellation near m_b=0. This theorem may be combined with the sharp product/chord caps and skew secant; it does not by itself establish the geometric central exclusion.
