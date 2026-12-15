@@ -1,3 +1,7 @@
+## 2026-12-15 — multiplier CRT refinement
+
+- From 2^e=apq+t((k+1)p+kq) and p,q≡1 (mod 2e), obtain a≡2^e−t(2k+1) (mod 2e). Combined with the sign/index-specific a mod8 table, this fixes a modulo lcm(8,2e)=8e because e is odd. This is an exact additional sieve condition.
+
 ## 2026-12-15 CI handoff correction
 
 - The reusable lease-mapped CI branch is `ci/agent14` (not the earlier experimental suffix branch); workflow `.github/workflows/agent14-sign-lock-lean.yml` is filtered to pushes on that branch and tests the current Lean/Python sources.
