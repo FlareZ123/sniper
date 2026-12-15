@@ -85,13 +85,13 @@ theorem six_triple_blocks_absorb_singleton :
     lt (mul (q 7 4) (powFr (q 903 1000) 6)) one = true := by
   decide
 
-/-- Four threefold classes absorb a singleton whose binomial count is one. -/
-theorem four_triple_blocks_absorb_binary_singleton :
-    lt (mul (q 3 2) (powFr (q 903 1000) 4)) one = true := by
+/-- Three threefold classes absorb a singleton whose binomial count is one. -/
+theorem three_triple_blocks_absorb_binary_singleton :
+    lt (mul (q 5 4) (powFr (q 903 1000) 3)) one = true := by
   decide
 
 #print axioms all_discrete_boxes
 #print axioms six_triple_blocks_absorb_singleton
-#print axioms four_triple_blocks_absorb_binary_singleton
+#print axioms three_triple_blocks_absorb_binary_singleton
 
 end SingletonTUAgent21
