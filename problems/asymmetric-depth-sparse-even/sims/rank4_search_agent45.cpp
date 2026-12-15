@@ -27,8 +27,7 @@ bool invdfs(const vector<P>&p,int t,U F,U used,int pos,int last){
         if(t+1==(R-1)/2)continue;
         vector<P> z;for(int l=j+1;l<(int)p.size();l++)if(!(p[l].used&used)&&compatible(q,p[l])&&(f&p[l].fix))z.push_back(p[l]);
         if(invdfs(z,t+1,f,used|q.used,0,last))return true;
-    }
-    return false;
+    }return false;
 }
 bool involution(int last){
     if(last<3)return false;
@@ -37,23 +36,20 @@ bool involution(int last){
         P p{a,last,bit(a)|bit(last),agree(a,last)};vector<P>z;
         for(const auto&q:old)if(compatible(p,q)&&(p.fix&q.fix))z.push_back(q);
         if(invdfs(z,1,p.fix,p.used,0,last))return true;
-    }
-    return false;
+    }return false;
 }
 int weight(U mask){int s=0;for(;mask;mask&=mask-1)s+=W[low(mask)];return s;}
 bool future_pair(int k){
     for(int i=k;i<N;i++)for(int j=i+1;j<N;j++){
         int d=pc(A[i]^A[j]);if(d>dist[i][j]||d+N-k-2<dist[i][j])return false;
-    }
-    return true;
+    }return true;
 }
 bool future_weight(int k){
     U past=bit(k)-1;int rem[4];for(int j=0;j<4;j++)rem[j]=weight(masks[j]&~past);
     for(int u=k;u<N;u++)for(int j=0;j<4;j++){
         int left=need[u][j]-weight(A[u]&masks[j]);
         if(left<0||left>rem[j]-(G[u]==j?W[u]:0))return false;
-    }
-    return true;
+    }return true;
 }
 void dfs(int k,const vector<Block>&bl);
 void gen(int k,const vector<Block>&bl,int j,U mask,array<int,4> req,array<int,MAX> delta,int rem,array<int,4> avail){
