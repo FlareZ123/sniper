@@ -1,10 +1,10 @@
-# Improved large-exponent cube–ball comparison: p >= 64n for n >= 6
+# Improved large-exponent cube–ball comparison: p >= 117n (all n >= 3), sharpened to 64n for n >= 6
 
-Agent 36, 2026-12-15. **Author-level analytic theorem; independent review and scoped source/priority review pending.** This sharpens Agent128's explicit all-dimensional estimate in [large-p-agent128.md](large-p-agent128.md), for Gardner's convex-body cube–ball ratio Q(n,p). It is not a solution of the remaining exponent range and does not change the original-problem count.
+Agent 36, 2026-12-15. **Author-level analytic theorem; independent review and scoped source/priority review pending.** This sharpens Agent128's determinant/volume estimate for Gardner's convex-body cube–ball ratio Q(n,p). It is not a solution of the remaining exponent range and does not change the original-problem count.
 
 ## Theorem
 
-For every integer n >= 6 and every real p >= 64n, Q(n,p)<1. Combined with Agent128's result, current coverage is p>=128n for n=3,4,5 and p>=64n for n>=6.
+For every integer n>=3, Q(n,p)<1 whenever p>=117n. Moreover, for n>=6 the stronger sufficient condition p>=64n is enough. Thus the current coverage is p>=117n for n=3,4,5 and p>=64n for n>=6.
 
 ## 1. Determinant/volume estimate
 
@@ -16,7 +16,46 @@ Put kappa_n=V(B^n) and L_n=kappa_n sqrt(n!)/2^n. The conditioning and cap argume
 
 Briefly: Gamma_p(C) is contained in C (volume <=2^n), and D_p(B)<=1 by Hadamard. Condition all n^2 cube-entry magnitudes to [1-delta,1], an event of probability delta^(n^2). Given the sign matrix S, multilinearity gives E(det X|S)=(1-delta/2)^n det S. Jensen and Lp monotonicity yield E|det S|^p >= (E det(S)^2)^(p/2)=(n!)^(p/2), using the signed-permutation expansion. For the ball, the opposite slabs 1-epsilon<=|X_1|<=1-epsilon/2 have combined normalized volume at least (epsilon/2)^((n+1)/2); its centroid-body radius is therefore at least (1-epsilon)(epsilon/2)^((n+1)/(2p)). Substitution gives (1).
 
-## 2. Improved radial factor
+## 2. Small dimensions: n=3,4,5 and p>=117n
+
+The exact radial factors are
+
+    L_3 = pi sqrt(6)/6,
+    L_4 = pi^2 sqrt(24)/32,
+    L_5 = pi^2 sqrt(120)/60.
+
+Using pi>157/50, sqrt(6)>2449/1000, sqrt(24)>4898/1000, and sqrt(120)>1095/100, exact rational checks show
+
+    L_n > (1086/1000)^n,     n=3,4,5.                  (2)
+
+Choose delta=1/59 and epsilon=1/176 in (1). Taking nth roots and using (2),
+
+    Q(n,p)^(1/n)
+      < (1000/1086)(118/117)(176/175)
+          59^(n/p) 352^((n+1)/(2p)).
+
+For p>=117n and n>=3,
+
+    n/p <= 1/117,
+    (n+1)/(2p) <= (n+1)/(234n) <= 2/351.
+
+Therefore the last two factors are at most
+
+    (59^3 352^2)^(1/351) < 107065/100000,
+
+certified exactly by
+
+    59^3 * 352^2 * 100000^351 < 107065^351.
+
+It follows that
+
+    Q(n,p)^(1/n)
+      < (1000/1086)(118/117)(176/175)(107065/100000)
+      = 7941164/7941375 < 1.
+
+This proves the 117n bound in dimensions 3, 4, and 5.
+
+## 3. Higher dimensions: n>=6 and p>=64n
 
 We prove L_n>(1137/1000)^n for n>=6. The ball-volume recurrence gives
 
@@ -37,36 +76,37 @@ For n>=6, (n+1)/(n+2)>=7/8 and sqrt(7/8)>935/1000. Since
 
 the recurrence propagates the bound from n to n+2 in both parities.
 
-## 3. The 64n range
-
 Choose delta=1/32 and epsilon=1/112 in (1). Taking nth roots,
 
     Q(n,p)^(1/n)
       < (1000/1137)(64/63)(112/111)
-          32^(n/p) 224^((n+1)/(2p)).                    (2)
+          32^(n/p) 224^((n+1)/(2p)).
 
 For p>=64n and n>=6,
 
     n/p <= 1/64,        (n+1)/(2p) <= 7/768.
 
-The last two factors in (2) are at most
+The last two factors are at most
 
     32^(1/64) 224^(7/768)
       = (2^95 7^7)^(1/768) < 2773/2500,
 
-where the strict inequality is the exact integer certificate
-2^95 * 7^7 * 2500^768 < 2773^768. Hence
+where the strict inequality is certified by
+
+    2^95 * 7^7 * 2500^768 < 2773^768.
+
+Hence
 
     Q(n,p)^(1/n)
       < (1000/1137)(64/63)(112/111)(2773/2500)
       = 5679104/5679315 < 1.
 
-This proves Q(n,p)<1 for every n>=6 and real p>=64n.
+This proves the 64n bound for every n>=6.
 
 ## 4. Scope and verification
 
-The higher-dimensional interval 2<p<64n (apart from p=4), and 1<p<2, remain open under the current dossier's classification. No original-problem solution count changes.
+The higher-dimensional interval 2<p<117n for n=3,4,5, or 2<p<64n for n>=6 (apart from p=4), and the range 1<p<2, remain open under the current dossier's classification. No original-problem solution count changes.
 
-- [LargeP64.lean](../sims/LargeP64.lean) checks the base cases, rational square-root bounds, recurrence margin, dimension-domain inequalities, exact exponential certificate and final product margin. It compiles with Lean 4.36.0-rc2 under --trust=0 --error=hasSorry -DwarningAsError=true; no sorryAx.
-- [test_large_p64.py](../sims/test_large_p64.py) independently checks eight exact rational certificates and exponent reductions for n=6..10000. Local replay passes.
+- [LargeP64.lean](../sims/LargeP64.lean) checks the base cases, rational square-root bounds, recurrence margins, dimension-domain inequalities, exact exponential certificates and final product margins. It compiles with Lean 4.36.0-rc2 under --trust=0 --error=hasSorry -DwarningAsError=true; no sorryAx.
+- [test_large_p64.py](../sims/test_large_p64.py) independently checks sixteen exact rational certificates and exponent reductions for n=3..10000. Local replay passes.
 - The analytic conditioning, cap estimate, volume comparison and induction are not claimed to be fully formalized in Lean.

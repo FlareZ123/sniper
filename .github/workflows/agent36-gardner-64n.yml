@@ -1,4 +1,4 @@
-name: Agent36 Gardner 64n large-exponent bound
+name: Agent36 Gardner piecewise large-exponent bounds
 on:
   push:
     branches:
