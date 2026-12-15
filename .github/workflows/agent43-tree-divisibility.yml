@@ -1,0 +1,41 @@
+name: Agent43 tree divisibility regression
+on:
+  push:
+    branches: [ci/agent43]
+    paths:
+      - '.github/workflows/agent43-tree-divisibility.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/gillibert-tree-divisibility/sims/TreeDivisibility43.lean'
+      - 'problems/gillibert-tree-divisibility/sims/tree_divisibility_agent43.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/gillibert-tree-divisibility/sims
+      - name: Pin exact source and installer
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object '.github/actions/setup-pinned-lean/action.yml')" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          test "$(git hash-object 'problems/gillibert-tree-divisibility/sims/TreeDivisibility43.lean')" = 058b04595a82971f7c827d2faaf21b81268a5b7a
+          test "$(git hash-object 'problems/gillibert-tree-divisibility/sims/tree_divisibility_agent43.py')" = cddc74af00dfbe5f791d8b6520615442bb4bb20a
+      - name: Exhaustive small graph and exact determinant regression
+        run: python3 'problems/gillibert-tree-divisibility/sims/tree_divisibility_agent43.py'
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Exact arithmetic transfer and kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd 'problems/gillibert-tree-divisibility/sims'
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o TreeDivisibility43.olean TreeDivisibility43.lean | tee axioms.txt
+          test "$(grep -c 'depends on axioms: \[propext, Quot.sound\]' axioms.txt)" = 3
+          ! grep -E 'sorryAx|native_decide|Classical.choice' axioms.txt
+          LEAN_PATH="$PWD" leanchecker --verbose TreeDivisibility43
