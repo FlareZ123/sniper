@@ -1,3 +1,15 @@
+
+
+## Four integer-valued cubes (MathOverflow 446494)
+
+**Status:** open in unrestricted degree; the unit-slope obstruction is proved for maximum degree at most 47. Degree 48 has a new exact necessary-condition frontier, but no complete solution or exclusion.
+
+For four rational polynomials integer-valued on the integers, the question asks whether a sum of cubes equal to P*x+Q forces 3 to divide P. The degree-47 theorem proves this even over the 3-adic integer-valued ring. Its exact Mahler-lattice reduction leaves only the 5/3 slope branch, then excludes all 1,458 compatible degree-one B-residues at the next ramified level.
+
+At degree 48 the same lattice computation still excludes slopes 17/12 and 14/9. The 5/3 branch now has quadratic A,B,C. An exhaustive F_3 census gives two A-configurations and 27 B choices per A. The coupled first-digit system (constant class modulo 27, t and t^2 classes modulo 9) excludes the nine choices with deg(B_2)<=1 for each A; the remaining 18 per A require deg(B_2)=2. All 81 compatible C-residues lift for each surviving B, yielding 36 (A,B) pairs and 2,916 coupled lifts. This is not a full mod-27 lift or a degree-48 solution.
+
+Problem synthesis: [four-cubes slope obstruction](../problems/integer-valued-four-cubes-slope/README.md). Degree-48 manuscript and reproducible Python/Lean checks are linked there. No verified-solution count change. Independent review and external novelty assessment remain pending.
+
 # Sniper results
 
 > [!IMPORTANT]
