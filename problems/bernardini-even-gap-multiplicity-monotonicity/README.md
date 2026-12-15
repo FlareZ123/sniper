@@ -16,6 +16,8 @@ The stronger goal is monotonicity of a_S(q), counting H with H/2=S and q odd gap
 
 - **New complete parameter slice:** [all genus=m+1](im-results/two-high-gap-agent75.md), arbitrary multiplicity. For the two high gaps below 2m, the forbidden-sum graph is a union of paths; coefficientwise compensation blocks cover all h>=5, and a Lean kernel-checked finite arithmetic lemma covers h<=4 after reducing unbounded r and M. Together with the exceptional family this proves the full gamma=m+1 slice of Q(3.3).
 
+- **New unbounded contiguous-block family:** [blocks starting at m+2](im-results/contiguous-high-block-agent75.md), arbitrary length L<=m-2 and multiplicity, proved by a two-state positive transfer-matrix inequality. Extends beyond two-high-gap cases for L>=3.
+
 ## Exact finite checks
 [m=3 checker](sims/m3_cycles_agent75.py): 720 hexagons, 519120 vertices, 2682 odd Kunz fibers and 215156 deletion edges, local PASS. [New injection checker](sims/even_high_agent75.py): local PASS through m=10 (61 even-high semigroups, 79730 literal admissible states; 9 exceptional semigroups, 4333 states). [Relative-ideal matching search](sims/relative_ideal_matching_agent75.py): local PASS over every numerical semigroup through genus 14. The last test is finite evidence for a stronger conjecture, not a proof of it. [Two-high-gap certificate](sims/two_high_certificate_agent75.py) and [Lean proof](sims/TwoHighCertificate.lean): 274 finite cluster starts; local kernel PASS without sorry/native_decide; 21450 independent path-formula checks, 2600 whole comparisons, and 40145 grouped inequalities PASS. Exact finite tests complement, rather than replace, the unbounded proofs.
 
