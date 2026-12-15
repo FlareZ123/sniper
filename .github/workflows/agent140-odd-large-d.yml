@@ -1,0 +1,27 @@
+name: Agent140 large d exact interval classification
+on:
+  push:
+    branches: [ci/agent140]
+    paths:
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/odd_large_d_edge140.py'
+      - 'problems/nested-binomial-hypergraph-log-concavity/sims/odd_large_d_range140.py'
+      - '.github/workflows/agent140-odd-large-d.yml'
+permissions:
+  contents: read
+jobs:
+  ranges:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        range: [[64,256],[257,1024],[1025,2048],[2049,4096]]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/nested-binomial-hypergraph-log-concavity/sims
+      - run: |
+          cd problems/nested-binomial-hypergraph-log-concavity/sims
+          python3 odd_large_d_range140.py ${{ matrix.range[0] }} ${{ matrix.range[1] }} > range.out
+          cat range.out
+          python3 -c 'import sys; a,b=map(int,sys.argv[1:]); j=a; lines=open("range.out").readlines(); assert lines; exec("for line in lines:\n x,y,N,z=line.split(maxsplit=3)\n assert int(x)==j and int(y)>=j and z.strip() != \"None\"\n j=int(y)+1"); assert j==b+1' ${{ matrix.range[0] }} ${{ matrix.range[1] }}
