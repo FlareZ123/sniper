@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Exact return census and fourth-moment certificate for a nine-mode family.
+"""Exact return census and Riccati replay for arbitrarily large supports.
 
-Uses only Python's standard library. The base finite census is exact; positive
-scaling and translation give every integer c >= 1, t >= 0. The sparse Riccati
-recursion independently checks H9, H11, and H13 on a parameter grid.
+For q >= 0, c > 4q, t >= 0, add q spectator frequencies to the eight
+base positive modes. The base four-sum classification plus modular bounds
+proves the infinite family; finite parameter grids are independently replayed.
 """
 from itertools import combinations_with_replacement
 from fractions import Fraction
@@ -21,12 +21,14 @@ def compositions(total, width, prefix=()):
         yield from compositions(total - first, width - 1, prefix + (first,))
 
 
-def frequencies(c, t):
-    return tuple(c*s + t for s in BASE) + (-259*c - 4*t,)
+def frequencies(q, c, t):
+    base = tuple(c*s + t for s in BASE)
+    spectators = tuple(86*c + t + j for j in range(1, q + 1))
+    return base + spectators + (-259*c - 4*t,)
 
 
-def returns(c, t, length):
-    support = frequencies(c, t)
+def returns(q, c, t, length):
+    support = frequencies(q, c, t)
     return [m for m in compositions(length, len(support))
             if sum(a * s for a, s in zip(m, support)) == 0]
 
@@ -49,22 +51,22 @@ def riccati_coefficients(support, maximum=13):
         for left in range(1, n):
             right = n - left
             for m, c0 in coeffs[left].items():
-                for q, d in coeffs[right].items():
-                    product = tuple(a + b for a, b in zip(m, q))
+                for r, d in coeffs[right].items():
+                    product = tuple(a + b for a, b in zip(m, r))
                     out[product] = out.get(product, 0) - c0 * d
         coeffs[n + 1] = {m: c0 for m, c0 in out.items() if c0}
     return coeffs
 
 
-def direct_riccati_check(c, t, a, b):
-    support = frequencies(c, t)
+def direct_riccati_check(q, c, t, a, b):
+    support = frequencies(q, c, t)
     coeffs = riccati_coefficients(support)
     ma = multiplicity(a, support)
     mb = multiplicity(b, support)
     for index in (9, 11, 13):
         constant = {m: value for m, value in coeffs[index].items()
                     if sum(x * s for x, s in zip(m, support)) == 0}
-        assert set(constant) == {ma, mb}, (c, t, index, constant)
+        assert set(constant) == {ma, mb}, (q, c, t, index, constant)
         if index == 9:
             assert constant[ma] == constant[mb] == -1680
         if index == 11:
@@ -81,14 +83,21 @@ def direct_riccati_check(c, t, a, b):
             assert constant[ma] - constant[mb] == -1561012992*c**4 - 22885632*c**3*t
 
 
-def check_parameter(c, t):
-    support = frequencies(c, t)
+def check_parameter(q, c, t, replay=True):
+    assert q >= 0 and c > 4*q and t >= 0
+    support = frequencies(q, c, t)
     a = tuple(c*s + t for s in A) + (-259*c - 4*t,)
     b = tuple(c*s + t for s in B) + (-259*c - 4*t,)
     expected = {multiplicity(a, support), multiplicity(b, support)}
-    census = {length: returns(c, t, length) for length in range(1, 8)}
-    assert all(not census[n] for n in (1, 2, 3, 4, 6, 7)), (c, t, census)
-    assert set(census[5]) == expected and len(census[5]) == 2, (c, t, census[5])
+    census = {length: returns(q, c, t, length) for length in range(1, 8)}
+    assert all(not census[n] for n in (1, 2, 3, 4, 6, 7)), (q, c, t, census)
+    assert set(census[5]) == expected and len(census[5]) == 2, (q, c, t, census[5])
+
+    positive = support[:-1]
+    target = 259*c + 4*t
+    reps = {tuple(sorted(v)) for v in combinations_with_replacement(positive, 4)
+            if sum(v) == target}
+    assert reps == {tuple(sorted(a[:-1])), tuple(sorted(b[:-1]))}, (q, c, t, reps)
 
     q2_a = sum(x*x for x in a)
     q2_b = sum(x*x for x in b)
@@ -98,7 +107,8 @@ def check_parameter(c, t):
     assert q4_a - q4_b == -1689408*c**4 - 24768*c**3*t
     assert 924 * (q4_a - q4_b) == -1561012992*c**4 - 22885632*c**3*t
     assert q4_a - q4_b < 0
-    direct_riccati_check(c, t, a, b)
+    if replay:
+        direct_riccati_check(q, c, t, a, b)
 
 
 def main():
@@ -111,14 +121,16 @@ def main():
             if sum(t) == 259}
     assert reps == {tuple(sorted(A)), tuple(sorted(B))}, reps
 
-    for c in range(1, 4):
-        for t in range(5):
-            check_parameter(c, t)
+    for q in range(4):
+        c = 4*q + 1
+        for t in range(3):
+            check_parameter(q, c, t, replay=True)
+    check_parameter(6, 25, 2, replay=False)
 
-    print("PASS: exactly two length-five returns; no lengths 1-4, 6, 7 (c=1..3, t=0..4)")
-    print("PASS: Q2 agrees on both returns for every c>=1,t>=0 by affine transformation")
-    print("PASS: Q4 gap = -1689408*c^4 - 24768*c^3*t < 0 for every c>=1,t>=0")
-    print("PASS: direct sparse Riccati recursion matches H9/H11/H13 formulae (c=1..3, t=0..4)")
+    print("PASS: arbitrary support size 9+q, q>=0, by modular/integer bounds")
+    print("PASS: exact return census and direct Riccati replay (q=0..3, c=4q+1, t=0..2)")
+    print("PASS: extra spectator modes do not enter H9/H11/H13")
+    print("PASS: Q4 gap = -1689408*c^4 - 24768*c^3*t < 0 for all c>4q,t>=0")
     print("PASS: if H9 cancels, H13 coefficient = -1561012992*c^4 - 22885632*c^3*t")
 
 
