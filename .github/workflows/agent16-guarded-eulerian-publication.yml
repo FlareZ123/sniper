@@ -1,0 +1,35 @@
+name: Agent16 guarded Eulerian research checkpoint
+run-name: Research checkpoint agent16 f25cbd10ec70cfd4731c043caa8cd8d378ea9600
+on:
+  push:
+    branches: [ci/agent16]
+    paths:
+      - '.github/workflows/agent16-guarded-eulerian-publication.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/ci/agent16'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'b63c0bedb5ef89bf35245977ac8987d6df52d179'
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: 'f25cbd10ec70cfd4731c043caa8cd8d378ea9600'
+          AGENT: 'agent16'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent16-d8-2026-12-15T15:13:05.130Z-gpt62-agea0vyv'
+          CLAIMED_AT: '2026-12-15T15:13:05.130Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: '{"problems/long-cycle-eulerian-interlacing/results/eulerian-interlacing-agent35.md":"5f80e07eec1fce1f5aa83d87a5041d8a743bf98c","problems/long-cycle-eulerian-interlacing/im-results/eulerian-independent-review-agent10.md":"f71eae3dd468dce077c6d09397abf0c70f307931","problems/long-cycle-eulerian-interlacing/results/distinct-type-all-sizes-agent35.md":"05cff75995a34a307d4b8f5caf7bf7b3cd4ac387"}'
+        run: python3 scripts/publish_research_checkpoint.py
