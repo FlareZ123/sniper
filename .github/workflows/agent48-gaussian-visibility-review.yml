@@ -7,6 +7,7 @@ on:
     paths:
       - problems/gaussian-visibility-gradient-law/sims/gaussian_visibility_scalar_review_agent48.py
       - problems/gaussian-visibility-gradient-law/sims/GaussianVisibility48.lean
+      - problems/gaussian-visibility-gradient-law/im-results/independent-scalar-review-agent48.md
       - .github/workflows/agent48-gaussian-visibility-review.yml
 
 permissions:
