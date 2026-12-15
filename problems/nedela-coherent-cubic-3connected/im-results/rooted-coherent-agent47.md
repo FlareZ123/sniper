@@ -54,7 +54,7 @@ The reproducible test is `sims/rooted_coherent_exhaustive47.py`.
 - It generates cyclically 4-edge-connected, 3-connected cubic graphs by I-extensions from (K_4) and (Q_3), using the reduction theorem cited in the source-paper discussion.
 - It exhaustively checks every rooted triple ((x,b,a)) through order 12. The isomorphism-class counts at orders 4, 6, 8, 10, 12 are 1, 1, 2, 5, 18 (28 classes total).
 - For every generated non-base graph, it also checks rooted off-target I-reducibility for every oriented edge.
-- Named examples through order 18 and deterministic random examples of orders 14, 16, and 18 also pass the rooted I-reduction test. Named examples through order 20 and the same random controls pass the rooted-partition test.
+- Named examples through order 18 and three deterministic random examples at each of orders 14, 16, and 18 also pass the rooted I-reduction test. Named examples through order 20 and the same nine random controls pass the rooted-partition test.
 
 All tests passed locally. The finite census is exhaustive only through order 12 under the cited generation theorem; named and random tests are finite evidence, not proof. No counterexample has been found.
 
