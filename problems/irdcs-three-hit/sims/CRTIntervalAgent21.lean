@@ -32,3 +32,36 @@ theorem interval_representative (L r : Nat) (hL : 0 < L) (hU : L <= 1002) :
       rw [Nat.add_mod]
       rw [Nat.mod_eq_of_lt ht]
     rw [hadd, hst]
+
+theorem candidate_span_contains_common
+    (a d k : Nat)
+    (ha : 1 <= a) (had : a <= d)
+    (hdlo : 201 <= d) (hdhi : d <= 629)
+    (hklo : 4 <= k) (hkhi : k <= 9)
+    (hmax : k = 1 + (2000 - a) / d) :
+    a <= 500 /\ 1501 <= a + (k - 1) * d := by
+  have hqmul : ((2000 - a) / d) * d <= 2000 - a := Nat.div_mul_le_self _ _
+  have hkm1 : k - 1 = (2000 - a) / d := by omega
+  have hlast : a + (k - 1) * d <= 2000 := by
+    rw [hkm1]
+    omega
+  constructor
+  · by_cases h : d <= 500
+    · omega
+    · have hd501 : 501 <= d := by omega
+      have hk3 : 3 <= k - 1 := by omega
+      have h3d : 3 * d <= (k - 1) * d := Nat.mul_le_mul_right d hk3
+      omega
+  · by_cases h : d <= 500
+    · let r := (2000 - a) % d
+      have hr : r < d := Nat.mod_lt _ (by omega)
+      have hdecomp : r + d * ((2000 - a) / d) = 2000 - a := by
+        dsimp [r]
+        exact Nat.mod_add_div _ _
+      rw [hkm1]
+      omega
+    · have hd501 : 501 <= d := by omega
+      have hk3 : 3 <= k - 1 := by omega
+      have h3d : 3 * d <= (k - 1) * d := Nat.mul_le_mul_right d hk3
+      have hprod : 1503 <= 3 * d := by omega
+      omega
