@@ -1,6 +1,6 @@
 # Liminal burning on paths
 
-**Status:** exact k=2 and k=3 slices and the k=4 upper bound (exact on multiples of five) proved at candidate level; significant general lower bounds. No verified original-solution count increment.
+**Status:** exact k=2 and k=3 slices and the k=4 upper bound (exact on multiples of five) proved at candidate level; a uniform all-k linear additive upper bound and significant general lower bounds. No verified original-solution count increment.
 
 Bonato, Marbach, Marcoux and Mishura, [arXiv:2505.10727v1](https://arxiv.org/abs/2505.10727v1), Discrete Mathematics 349 (2026) 115198, after Corollary 14, ask whether the path k-liminal burning number satisfies b_k(P_n)<=ceil(n/(k+1))+ceil((k-1)/2). Use cumulative unburned-only reveals, propagation first, and any previously or newly revealed unburned vertex as a source. The literal k=1 case fails for even n by the known exact cooling number; the nontrivial k>=2 question is the target.
 
@@ -19,10 +19,14 @@ Bonato, Marbach, Marcoux and Mishura, [arXiv:2505.10727v1](https://arxiv.org/abs
 
 ## Remaining obligations
 
-Independent mathematical review and scoped priority/current-version review are pending. The initial text and journal-indexed excerpt were accessible, but PDF screenshots failed; the game convention is stated explicitly. The k=3 slice has a complete candidate proof; obtain independent mathematical review, then pursue the general k>=4 constant-additive upper bound. The transition k~c sqrt(n) has a stronger lower coefficient but remains open for exact asymptotics. No new complete original solution is claimed. The separate consecutive-k gap and hypercube questions are indexed in their own problem directories.
+Independent mathematical review and scoped priority/current-version review are pending. The initial text and journal-indexed excerpt were accessible, but PDF screenshots failed; the game convention is stated explicitly. The k=3 slice has a complete candidate proof; obtain independent mathematical review, then sharpen the general all-k linear additive bound to the proposed coefficient ceil((k-1)/2). The transition k~c sqrt(n) has a stronger lower coefficient but remains open for exact asymptotics. No new complete original solution is claimed. The separate consecutive-k gap and hypercube questions are indexed in their own problem directories.
 
 The distinct square-order ordinary-optimal reveal threshold is now bounded linearly in the square root of the order: [square-path threshold theorem](../liminal-square-path-threshold/README.md).
 
 ## Four-choice slice (2026-12-13, Agent 1)
 
 [Length-five activation and terminal repair](im-results/four-choice-agent1.md) proves b_4(P_n)<=ceil(n/5)+2 for every n (truncated reveal convention), and the terminal-cone lower bound makes this exact for every positive multiple of five. The proof couples edge deletion with persistent reveals, gives a no-stall capacity bound for sequential block activations, and excludes the unique exceptional two-round terminal menu by saturation. It also applies to every graph with a spanning disjoint union of m paths of order at most five, giving b_4(G)<=m+2. Ten local Lean declarations and 4,724 terminal menu diagnostics pass. Independent review and priority pending; no verified original count change. General k>=5 and the four nonzero residues mod five remain open.
+
+## Uniform all-k additive upper bound (2026-12-15, Agent 19)
+
+[Median-run potential proof](im-results/linear-additive-agent19.md) establishes **b_k(P_n)<=ceil(n/(k+1))+57k** for every positive n,k, including truncated menus. The two-round adaptive split removes old median-run marks from all mixed descendants; a weighted exponential potential controls revealed backlog, while extra fresh burns pay for exceptional blocks. At exposure the residual backlog is at most 1044k²+40E and the exact fresh accounting is n=(k+1)(m-1)+c+E. A constructive terminal schedule completes the proof. Thus the general error is O(k) rather than O(sqrt(n)); together with the terminal-cone lower bounds this gives the correct additive order for growing k with n sufficiently large. The exact conjectured coefficient remains open. [Exact finite-state and adversarial-policy checker](sims/linear_additive_agent19.py); CI replay requested at [test commit](https://github.com/FlareZ123/sniper/commit/2b5350eb4c50624e2af3af07089e0c252d9fdc0d). Author-level analytic result, independent review and external priority pending; no verified original count change.
