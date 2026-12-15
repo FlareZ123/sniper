@@ -149,7 +149,7 @@ bool dfs(int k,int e){
    closedOverlap[k+1]+=pc(m&componentUnion[k+1]);
    componentUnion[k+1]|=m;
   }
-  int rem=22-(k+1),sep=lowCount[k+1]+1-highRuns[k+1];
+  int sep=lowCount[k+1]+1-highRuns[k+1];
   int sepMin=max(0,sep-(lastHigh[k+1]?0:1));
   int runDef=lastHigh[k+1]?3*runLength[k+1]+1-pc(runMask[k+1]):0;
   int runDefMin=max(0,runDef-(lastHigh[k+1]&&lastSize[k+1]==3?1:0));
