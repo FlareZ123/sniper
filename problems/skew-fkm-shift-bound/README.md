@@ -397,7 +397,13 @@ Because \(a+b>N\), these two polynomial subspaces have zero intersection, so the
 \binom{a+j-i-1}{j-i}C^{-a-j+i}=0,
 \qquad k\le j\le N-r.
 \]
- Thus, when \(k+r<N\), a saturated Bernstein facet forces further exact linear constraints on the target polynomial. This is a practical rational exclusion test beyond the scalar inequality, though it does not prove discrete-semigroup membership.
+ Thus, when \(k+r<N\), a saturated Bernstein facet forces further exact linear constraints on the target polynomial. This is a practical rational exclusion test beyond the scalar inequality, though it does not prove discrete-semigroup membership. More strongly, if \(\mathcal K_{d,C}\) is the cone of positive mixtures of degree-d shift words (with \(\mathcal K_{-1,C}=\{0\}\)), the unique decomposition gives the exact recursive reduction
+\[
+\Omega\in\mathcal K_{N,C}
+\iff A\in\mathcal K_{k-1,C}\ \text{and}\ B\in\mathcal K_{r-1,C}.
+\]
+The forward direction groups the represented words by their forced endpoint-heavy type and removes the corresponding factors; the reverse direction restores those factors. Thus membership on a saturated facet reduces to two smaller-degree real shift-word cone problems. This does not by itself solve the discrete integer-lifting problem. When \(k+r=N\), the single linear condition is exactly the facet hyperplane; when \(k+r<N\), the subspace has higher codimension and is strictly smaller than the scalar equality hyperplane.
+
 
 Exact regression covers 33,765 integer word/order cases, 11,520 integer positive-mixture/order cases, 5,000 additional rational word/order cases, 5,000 rational positive-mixture/order cases and 2,000 exact-rational saturated-subspace reconstruction cases; [checker](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/skew-fkm-shift-bound/sims/finite_difference_rigidity_agent50.py), [consolidated proof](https://github.com/FlareZ123/sniper/blob/ci/agent50/problems/skew-fkm-shift-bound/im-results/endpoint-derivative-cone-agent50.md). The all-real theorem follows from the subset identity; the finite regression is not its proof. This characterizes the equality locus, not sufficient discrete-semigroup membership, and adds no original solution count.
 
