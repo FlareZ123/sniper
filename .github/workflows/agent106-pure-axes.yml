@@ -1,0 +1,47 @@
+name: Agent106 independent pure-axes review
+on:
+  push:
+    branches: [ci/agent106]
+    paths:
+      - '.github/workflows/agent106-pure-axes.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+      - 'problems/weighted-prefix-cardinality/sims/BaselinePreserving52.lean'
+      - 'problems/weighted-prefix-cardinality/sims/pure_axes52.py'
+      - 'problems/weighted-prefix-cardinality/sims/baseline_preserving52.py'
+      - 'problems/weighted-prefix-cardinality/sims/pure_axes_review106.py'
+      - 'problems/weighted-prefix-cardinality/sims/PureAxes106.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/workflows/agent106-pure-axes.yml
+            .github/actions/setup-pinned-lean/action.yml
+            problems/weighted-prefix-cardinality/sims/BaselinePreserving52.lean
+            problems/weighted-prefix-cardinality/sims/pure_axes52.py
+            problems/weighted-prefix-cardinality/sims/baseline_preserving52.py
+            problems/weighted-prefix-cardinality/sims/pure_axes_review106.py
+            problems/weighted-prefix-cardinality/sims/PureAxes106.lean
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Pinned inputs and independent replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          test "$(git hash-object .github/actions/setup-pinned-lean/action.yml)" = 00d56d8f0696f3fb01a812ed1cece456f77626a2
+          cd problems/weighted-prefix-cardinality/sims/
+          test "$(git hash-object BaselinePreserving52.lean)" = 5655b57aaa41ba7ccc90bb75a13bdca1e2282c07
+          test "$(git hash-object pure_axes52.py)" = d5cbe5f486b8d7f6938e7e32833081b24f9cd531
+          test "$(git hash-object baseline_preserving52.py)" = 7dc23c6b96f36a242cdb0c18532ff6100910d0df
+          python3 pure_axes52.py
+          python3 pure_axes_review106.py
+          lean -DwarningAsError=true -o BaselinePreserving52.olean BaselinePreserving52.lean
+          lean -DwarningAsError=true -o PureAxes106.olean PureAxes106.lean
+          LEAN_PATH="$PWD" leanchecker --verbose BaselinePreserving52
+          LEAN_PATH="$PWD" leanchecker --verbose PureAxes106
