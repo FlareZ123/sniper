@@ -102,3 +102,5 @@
 Gap-two structural proof is in im-results/gap-two-structure-agent147.md. If k>=4,2<=t<k,p−c=2, then t=k−1,delta=k,L=2,4k−8<=c<=4k−4. Exterior components are stars/triangles and total run deficiency is<=4. For k9,t8, c28..32 and alltrackweights are bounded. The residual order01675342/F07/gap2 subcase is COMPLETELY EXCLUDED: alpha,beta>=13 gives wF>=24, redcoreq<=8, w34<=2; global-P blue replacements load core(2,2,2,4,2,2,2), so c<=20 contradictsc>=28. This does not exclude F07 forlargergaps or change1608coverage. Derived before17:37:56, same-author mathematicalcheck only, no extraLeanclaim.
 
 Lease age first observed above70minutes at17:38:13UTC; only publication/handoff/release cleanup continued afterward. Final source and certificate evidence remains scoped as documented.
+
+- 14:21Z sharp continuous q=2 m=4,5 results and q=3 new-order inactive proof: [manuscript](research/zhai-sharp-small-orders.md), [exact certificate](research/check_two_cycle_phase.py). q=2 m=5 reaches 51/80 > 5/8, not >2/3. q>=4 inactive remains. CI branch revision 0e1658f047039dff1e91ade3b3b5fb1507793bc5, independent review requested.
