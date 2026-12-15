@@ -21,6 +21,7 @@ jobs:
           sparse-checkout: |
             problems/homomorphism-p-rank-divisibility/sims
             .github/actions/setup-pinned-lean
+            lean-toolchain
       - uses: ./.github/actions/setup-pinned-lean
       - name: Residual c>=2 arithmetic envelope
         run: |
