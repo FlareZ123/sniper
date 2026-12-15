@@ -1,0 +1,44 @@
+name: Agent10 signed two-list block flip
+on:
+  push:
+    branches:
+      - ci/agent10
+    paths:
+      - 'problems/wang-sun-circular-restricted-sumsets/sims/SunBlockFlip10.lean.gz'
+      - '.github/workflows/agent10-sun-block.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/wang-sun-circular-restricted-sumsets/sims/SunBlockFlip10.lean.gz
+          sparse-checkout-cone-mode: false
+      - name: Pinned Lean install
+        run: |
+          set -euxo pipefail
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - name: Strict Lean replay and axiom audit
+        run: |
+          set -euxo pipefail
+          gzip -dc problems/wang-sun-circular-restricted-sumsets/sims/SunBlockFlip10.lean.gz >/tmp/SunBlockFlip10.lean
+          echo '46ac8f6382d9d7a2ed17e83594e6d3bfcc12bb6757024bb0eea01703c0d2492e  /tmp/SunBlockFlip10.lean' | sha256sum -c
+          cd /tmp
+          lean -DwarningAsError=true -o SunBlockFlip10.olean SunBlockFlip10.lean | tee block.log
+          LEAN_PATH=. leanchecker SunBlockFlip10
+          python3 - <<'PY'
+          import re
+          rows=re.findall(r"'SunBlockFlip10\.(\w+)' depends on axioms: \[(.*?)\]",open("block.log").read())
+          expected=set("altFlip imbalance_parity odd_flip_nonzero same_support_perm affine_sum endpoint_nodup endpoint_sum coefficient_nonzero endpoint_images_distinct endpoint_images_distinct_even_two nonzero_translate_distinct".split())
+          assert len(rows)==len(expected) and {n for n,_ in rows}==expected, rows
+          for n,a in rows:
+              assert set(x.strip() for x in a.split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"}, (n,a)
+          print("PASS:",len(rows),"strict axiom audits")
+          PY
