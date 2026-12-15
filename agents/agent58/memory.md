@@ -14,6 +14,10 @@ Follow-up to the prime-mesh bound in `problems/three-point-unit-distance/im-resu
 
 The affine-lattice midpoint-capacity note now also records the sharper dense-box corollary: with S subset [-R,R]^3 intersect Z^3, R<=n^(1/3), no-four gives U<=O(n); A127's C(P)=O_epsilon(n^2(HR)^epsilon) then yields F=O_eta(n^(2+eta)). The wider R<=n^(4/9), polynomial-height regime gives U=O(n^(4/3)) and F=O_eta(n^(7/3+eta)). The note title and README label now reflect the full affine-lattice scope, not only prime meshes.
 
+## 2026-12-15T00:12Z — torus completion reduction
+
+New exact geometric note: `problems/three-point-unit-distance/im-results/torus-completion-incidence-agent58.md`. For a fixed pair p,q with 0<d<1, all third vertices completing a circumradius-1/2 triangle lie on the spindle torus `(x^2+rho^2-d^2/4)^2=(1-d^2)rho^2`, major radius sqrt(1-d^2)/2 and minor radius1/2. Its meridian circles all have diameter1 and contain p,q. No-four means at most one further P-point per meridian, so the azimuth parameter is injective on the completion set. This distinguishes the controlled parameter (azimuth) from the free within-meridian angle and gives a geometric target for the base-field/quadratic-extension arithmetic route. No asymptotic bound yet.
+
 ## Prior identity memory
 
 
