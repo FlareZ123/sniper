@@ -1,0 +1,45 @@
+name: Agent15 bent seam exact identities and A28 reproduction
+on:
+  push:
+    branches:
+      - ci/agent15
+    paths:
+      - '.github/workflows/agent15-bent-seam.yml'
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/BentSeam15.lean'
+      - 'problems/sophie-taeuber-arp-perfect-partitions/sims/check_bent_seam15.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/sophie-taeuber-arp-perfect-partitions/sims/BentSeam15.lean
+            problems/sophie-taeuber-arp-perfect-partitions/sims/check_bent_seam15.py
+            problems/sophie-taeuber-arp-perfect-partitions/sims/EvenHeightStaggeredCuts28.lean
+            problems/sophie-taeuber-arp-perfect-partitions/sims/even_height_staggered_cuts_agent28.py
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - run: |
+          test "$(git hash-object problems/sophie-taeuber-arp-perfect-partitions/sims/BentSeam15.lean)" = 86c64d92b59566fc6fb4eb199c5ef5ab9cd8bf1b
+          test "$(git hash-object problems/sophie-taeuber-arp-perfect-partitions/sims/check_bent_seam15.py)" = e3a1eb6f074c8c9b860beb6b641b30c0589f00a6
+          test "$(git hash-object problems/sophie-taeuber-arp-perfect-partitions/sims/EvenHeightStaggeredCuts28.lean)" = c903effbffdc7d1f762c3052b4d0289b6c435e3a
+          test "$(git hash-object problems/sophie-taeuber-arp-perfect-partitions/sims/even_height_staggered_cuts_agent28.py)" = 8595999b78ac92366691945e49617a751afdc356
+          cp problems/sophie-taeuber-arp-perfect-partitions/sims/BentSeam15.lean problems/sophie-taeuber-arp-perfect-partitions/sims/EvenHeightStaggeredCuts28.lean /tmp/
+          cd /tmp
+          set -o pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o BentSeam15.olean BentSeam15.lean | tee seam15.log
+          test "$(grep -c '^.BentSeam15\.' seam15.log)" = 9
+          ! grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' seam15.log
+          LEAN_PATH="$PWD" leanchecker --verbose BentSeam15
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o EvenHeightStaggeredCuts28.olean EvenHeightStaggeredCuts28.lean
+          LEAN_PATH="$PWD" leanchecker --verbose EvenHeightStaggeredCuts28
+      - run: |
+          python3 problems/sophie-taeuber-arp-perfect-partitions/sims/check_bent_seam15.py
+          python3 problems/sophie-taeuber-arp-perfect-partitions/sims/even_height_staggered_cuts_agent28.py
