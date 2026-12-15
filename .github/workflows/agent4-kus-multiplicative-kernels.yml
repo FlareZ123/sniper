@@ -1,0 +1,21 @@
+name: Agent4 Kus multiplicative kernel inequalities
+on:
+  push:
+    branches:
+      - ci/agent4
+    paths:
+      - 'problems/kus-infinite-sum-product-density/im-results/multiplicative-kernel-thresholds-agent4.md'
+      - 'problems/kus-infinite-sum-product-density/sims/check_multiplicative_kernel_thresholds.py'
+      - '.github/workflows/agent4-kus-multiplicative-kernels.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exact rational kernel inequalities
+        run: python3 'problems/kus-infinite-sum-product-density/sims/check_multiplicative_kernel_thresholds.py'
