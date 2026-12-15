@@ -75,6 +75,57 @@ def hresidual(q, d, a, j, i, A):
             - (hflux(q, d, a, j, i) - hflux(q, d, a, j - 1, i)))
 
 
+def dual_edge(kind, k, j):
+    if kind == "H":
+        return (("U", k, j), ("D", k, j - 1))
+    if kind == "V":
+        return (("U", k - 1, j), ("D", k, j))
+    if kind == "G":
+        return (("U", k, j), ("D", k, j))
+    raise ValueError(kind)
+
+
+def check_bent_cap_and_connector(rng, a, D):
+    cut = 100
+    masses = [{k: 192 + rng.randrange(D + 1) for k in range(cut - a - 2, cut + a + 3)}
+              for _ in range(2 * a)]
+    lower = [masses[j][cut + t] for j in range(a)
+             for t in range(j - a + 1, 1)]
+    upper = [masses[j][cut + t] for j in range(a, 2 * a)
+             for t in range(1, j - a + 2)]
+    N = a * (a + 1) // 2
+    assert len(lower) == len(upper) == N
+    delta = sum(lower) - sum(upper)
+    lower_defects = [x - 192 for x in lower]
+    upper_defects = [x - 192 for x in upper]
+    assert delta == sum(lower_defects) - sum(upper_defects)
+    assert abs(delta) <= D * N
+
+    k = cut - 1
+    edges = [dual_edge("H", k, a - 1), dual_edge("V", k + 1, a - 1),
+             dual_edge("G", k + 1, a - 1), dual_edge("V", k + 2, a - 1),
+             dual_edge("H", k + 2, a)]
+    degrees, adjacency = {}, {}
+    for u, v in edges:
+        degrees[u] = degrees.get(u, 0) + 1
+        degrees[v] = degrees.get(v, 0) + 1
+        adjacency.setdefault(u, set()).add(v)
+        adjacency.setdefault(v, set()).add(u)
+    assert sorted(degrees.values()) == [1, 1, 2, 2, 2, 2]
+    seen, stack = set(), [next(v for v, deg in degrees.items() if deg == 1)]
+    while stack:
+        v = stack.pop()
+        if v in seen:
+            continue
+        seen.add(v)
+        stack.extend(adjacency[v] - seen)
+    assert len(seen) == 6
+    chain = [("D", k, a - 2), ("U", k, a - 1),
+             ("D", k + 1, a - 1), ("U", k + 1, a - 1),
+             ("D", k + 2, a - 1), ("U", k + 2, a)]
+    assert all(v in adjacency[u] for u, v in zip(chain, chain[1:]))
+
+
 def make_instance(rng, a, D):
     lo, hi = -3, 2 * a + 4
     q = [dict() for _ in range(2 * a + 1)]
@@ -93,6 +144,7 @@ def main():
         for _ in range(300):
             D = rng.randrange(0, 20)
             q, d = make_instance(rng, a, D)
+            check_bent_cap_and_connector(rng, a, D)
             for i in range(-1, 2 * a + 1):
                 assert hheight(q, a, a - 1, i) == height(q, a - 1, i + 1) + qdrop(q, a, i)
                 assert hheight(q, a, a, i) == height(q, a, i)
@@ -188,6 +240,7 @@ def main():
     assert hresidual(q, d, a, a, 0, A) == -Q(5, 3)
 
     print(f"PASS: {cases} exact rational seam instances across a=2..12")
+    print("PASS: exact bent cap count/bound and central H-V-G-V-H dual path")
     print("PASS: only row a-1 has a modified flux; rows a-2 and a are exact shifts")
     print("PASS: both seam residuals equal the explicit coefficient/clip/flux corrections")
     print("PASS: adjacent-column product/square covariances have exact formulas and error bounds")
