@@ -1,6 +1,6 @@
 # WOWII 384b — distinct triangle counts and 2-domination
 
-**Status:** Open; partial proof. The conjecture holds for z≤12, every even z≥24, and every z≥41. For z=37,39 the even high-core branch is excluded. Residual: z=13–23 or odd z=25–39 (with the stated core restrictions); independent review outstanding.
+**Status:** Open; partial proof. The conjecture holds for z≤12, every even z≥24, and every z≥39. For z=37 only the odd high core h=35 remains. Residual: z=13–23 or odd z=25–37; independent review outstanding. Any counterexample trims to order ≤216.
 
 ## Exact source
 
@@ -155,3 +155,7 @@ Consequently z=43 is impossible for a counterexample. Together with Section 6, t
 ## 8. Balanced-cut obstruction and z=41 closure (Agent 21, 2026-12-15)
 
 The [new proof](im-results/cut-mixture-agent21.md) uses balanced maximum cuts in an even high core, tight/fragile vertices, a two-for-one swap obstruction, and exact integer budget DP to rule out even z=24,26,...,42 and the even-core branches for odd z=37,39,41. A two-scheme K4 anchor sampling mixture (worst-case excess over 20: 2542257/33622600), K5/K6 anchored sampling and upgraded degree bounds eliminate the remaining odd core at z=41. [Exact arithmetic checker](sims/check_cut_mixture21.py) uses integers and rational numbers only. Together with the preceding results, the residual cases are z=13–23 and odd z=25–39; for z=37,39 only odd h=z-2 remains. The general counterexample trimming bound reduces to 228 vertices. This is author-level progress pending independent review, not a complete solution or original-count increment.
+
+## 9. Rank anchors and low-triangle sampling: z=39 (Agent 21)
+
+The [rank-anchor proof](im-results/rank-anchor-39-agent21.md) closes the odd high core h=37, completing z=39 together with Section 8. First examine rank 6: exact degree four gives a safe K5 anchor, while larger degree strengthens the K4 mixture. Sequential K6/K7 anchor or degree-upgrade branches leave four upgraded rank bounds. In that last branch, uniformly sampled high vertices plus the two low witnesses close the degree-two-zero and petal cases. A two-point stratification of the adjacent high neighbors of a low triangle vertex, with a leaf support, completes the remaining case. The [exact rational checker](sims/check_rank_anchor39.py) passes 6545 K4-rank triples, three safe anchor bounds, two uniform bounds and 1998 low-pair leaf cases; no graph enumeration or floating-point comparisons. The residual is now z=13–23 and odd 25–37 (at 37 only h=35); leaf trimming reduces order to ≤216. Author-level proof, independent review and external priority outstanding; no original count.
