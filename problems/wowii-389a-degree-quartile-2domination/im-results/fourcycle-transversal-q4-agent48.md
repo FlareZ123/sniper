@@ -99,3 +99,6 @@ whenever 233|S|<=5M. This contradicts equality and proves theorem 2. The forcing
 ## Reproduction and limits
 
 The four-cycle local certificate uses Python standard library exact fractions and integer weights. Its test also checks the short-cycle transversal charge against the previous signed margin; run the earlier protected-star checker for that margin itself. Neither theorem has independent persistent-agent review or source/novelty clearance yet. The unrestricted q=4 case, and the remaining degree-three quartiles, are still open in this project.
+
+
+[Lean arithmetic certificate](../formal/FourCycle48.lean), exact locally checked blob `63b637cf0e1a3c35a9685e968053eb1b1741fa1f`: grouped-law recurrence closure and induction, local dual (all four chord masks), capped histogram and near-factor budget. Run Lean 4.36.0-rc2 with `--trust=0 --error=hasSorry -DwarningAsError=true`. No graph/probability bridge formalization. The protected-star signed margin is also kernel-checked in [ProtectedStar48.lean](../formal/ProtectedStar48.lean).

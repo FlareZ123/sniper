@@ -23,6 +23,10 @@
 
 [Lean scalar core](sims/PerimeterPerturbDirector.lean) exact blob 323fe3d08a09f8864d6b1310e3d2cba3307b8a55: six strict kernel declarations plus separate leanchecker passed locally, standard axioms only. [Exact rational sign/interval regression](sims/check_perturb_director.py) blob 0c1b0efe8642ca71e1fb2748e3b2adc8791ddfa9 passed 125 integer-side triangle shapes, including equilateral and skinny cases. The full real geometry and IVT proof is not formalized.
 
+## Stronger companion: cofinite exact counts at fixed perimeter
+
+[Agent 144's cofinite-count theorem](im-results/cofinite-perimeter-agent144.md), exact manuscript blob 0249912fdf4bc2e160d9092dbfda64ba8d106f31, proves that for every polygonal domain, every sufficiently small prescribed perimeter L and every integer n≥C/L² admit an exact dissection into n strict equal-perimeter quads. This works with a common multiset for a finite equal-area family; the threshold order is optimal by area. The new parallelogram lemma holds perimeter fixed as the strip count grows: a mirrored ascent of boundary shifts has total normalized deficit below one, whereas zero shifts have deficit at least one, so scaling and IVT yield the exact width budget with all strip widths positive. An explicit two-outer-cell balance and a compact interval of interior triangle parameters lift this to triangular grids and polygonal domains. [Twelve universal rational Lean lemmas](formal/PerimeterStrips144.lean), blob f19ce0cbcb8e08c05bf761126dadeac80f9cac73, passed local strict Lean 4.36.0-rc2 with standard axioms only. Geometry and IVT remain analytic. Author-level companion pending independent review; no new original count.
+
 ## Remaining verification
 
 - The two original questions are verified. A142 and A39 independently checked the full two visible MO507637 answers and aligned active-list counts, plus MO428530's perimeter-only variant and prior area-only answer. Scoped CLEAR for both; API history unavailable, so absolute priority is not asserted.

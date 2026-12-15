@@ -59,3 +59,6 @@ The residue restriction must not be dropped: two neighbors in one residue can be
 A sufficient high-girth condition is that a block is an induced path or cycle on at most L vertices in a graph of girth > L+1: any outside vertex with two neighbors on the block creates a cycle of length at most L+1. (For cycle blocks this high-girth sufficient condition is vacuous for the block itself.) This identifies a long-path-cover approach: use blocks of at least 21 vertices, divisible by 3, giving endpoint proportion at most 2/21 < 8/81 if every vertex lies in such a block. This is a genuine sufficient family, not a path-factor existence proof.
 
 Compare with the Critic's exact M=2 matching-block calculation: this method works for arbitrary M but on an extra decomposition condition. It gives a quantitative target for the remaining general case. Arithmetic and local distribution checks are reproducible by the adjacent certificate script. The graph-theoretic proof above is analytic; the script does not purport to enumerate all graphs.
+
+
+[Lean arithmetic](../formal/ProtectedStar48.lean) additionally kernel-checks the exact residue baseline, strict gap, peak values at degrees five and six, and endpoint threshold identity. The analytic global endpoint maximum and grouped probability inequalities remain in the manuscript; no graph formalization is claimed.
