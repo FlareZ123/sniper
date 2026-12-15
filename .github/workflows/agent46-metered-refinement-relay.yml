@@ -1,0 +1,79 @@
+name: Agent46 n19 nested projection refinement relay
+on:
+  push:
+    branches: [ci/agent46]
+    paths:
+      - '.github/workflows/agent46-metered-refinement-relay.yml'
+      - 'problems/metered-permutation-invariance/sims/parking_refinement_relay_agent46.cpp'
+      - 'problems/metered-permutation-invariance/sims/verify_refinement_relay_agent46.py'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - run: |
+          cd problems/metered-permutation-invariance/sims/
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('parking_exact_mass_agent46.cpp')
+          s=p.read_text();assert s.count('int main(int argc,char**argv){')==1
+          Path('parking_exact_mass_relay_include_agent46.cpp').write_text(s.replace('int main(int argc,char**argv){','#ifndef A46_MASS_NO_MAIN\nint main(int argc,char**argv){')+'\n#endif\n')
+          PY
+          g++ -O2 -std=c++17 -fopenmp -DORACLE parking_refinement_relay_agent46.cpp -o /tmp/oracle
+          export OMP_NUM_THREADS=2
+          for s in 1 -1; do
+            /tmp/oracle 8 4 5 1 1 2 2 "$s" 4 8 4
+            /tmp/oracle 9 5 6 1 2 3 2 "$s" 4 8 5
+            /tmp/oracle 9 4 7 0 1 2 3 "$s" 4 8 0
+          done
+  bounds:
+    needs: oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {side: lower, t: 10, L: 12, sign: 1}
+          - {side: upper, t: 11, L: 11, sign: -1}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - run: |
+          set -o pipefail
+          cd problems/metered-permutation-invariance/sims/
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('parking_exact_mass_agent46.cpp')
+          s=p.read_text();assert s.count('int main(int argc,char**argv){')==1
+          Path('parking_exact_mass_relay_include_agent46.cpp').write_text(s.replace('int main(int argc,char**argv){','#ifndef A46_MASS_NO_MAIN\nint main(int argc,char**argv){')+'\n#endif\n')
+          PY
+          g++ -O3 -march=native -std=c++17 -fopenmp parking_refinement_relay_agent46.cpp -o /tmp/relay
+          OMP_NUM_THREADS=4 /tmp/relay 19 ${{ matrix.t }} ${{ matrix.L }} 3 2 5 2 ${{ matrix.sign }} 24 40 8 | tee /tmp/${{ matrix.side }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.side }}-relay
+          path: /tmp/${{ matrix.side }}.log
+  gate:
+    if: always() && needs.oracle.result == 'success'
+    needs: [oracle, bounds]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/metered-permutation-invariance/sims
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*-relay'
+          merge-multiple: true
+          path: /tmp/logs
+      - run: python 'problems/metered-permutation-invariance/sims/verify_refinement_relay_agent46.py' --lower /tmp/logs/lower.log --upper /tmp/logs/upper.log --through 300
