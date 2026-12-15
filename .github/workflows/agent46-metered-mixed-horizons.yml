@@ -1,0 +1,62 @@
+name: Agent46 n19 literal-correlated stopping horizons
+on:
+  push:
+    branches: [ci/agent46]
+    paths:
+      - '.github/workflows/agent46-metered-mixed-horizons.yml'
+      - 'problems/metered-permutation-invariance/sims/parking_mixed_horizon_agent46.cpp'
+      - 'problems/metered-permutation-invariance/sims/verify_mixed_horizon_agent46.py'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd problems/metered-permutation-invariance/sims/
+          g++ -O2 -std=c++17 -fopenmp -DORACLE parking_mixed_horizon_agent46.cpp -o /tmp/mixoracle
+          export OMP_NUM_THREADS=2
+          /tmp/mixoracle 4 2 1 1 1 1 0
+          for s in 1 -1; do
+            /tmp/mixoracle 9 4 4 1 2 "$s" 0 4 1
+            /tmp/mixoracle 9 4 5 2 2 "$s" 0 5 2
+            /tmp/mixoracle 9 5 6 2 1 "$s" 0 5 1
+            /tmp/mixoracle 8 4 7 1 2 "$s" 0 4 1
+            /tmp/mixoracle 8 3 6 2 0 "$s" 0 4 2
+            /tmp/mixoracle 9 2 8 0 2 "$s" 0 4 1
+          done
+  bounds:
+    needs: oracle
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {side: lower, t: 10, L: 11, sign: 1}
+          - {side: upper, t: 11, L: 10, sign: -1}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd problems/metered-permutation-invariance/sims/
+          g++ -O3 -march=native -std=c++17 -fopenmp parking_mixed_horizon_agent46.cpp -o /tmp/mix
+          OMP_NUM_THREADS=4 /tmp/mix 19 ${{ matrix.t }} ${{ matrix.L }} 4 2 ${{ matrix.sign }} 30 8 2 | tee /tmp/${{ matrix.side }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.side }}-mixed
+          path: /tmp/${{ matrix.side }}.log
+  gate:
+    if: always() && needs.bounds.result == 'success'
+    needs: bounds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*-mixed'
+          merge-multiple: true
+          path: /tmp/logs
+      - run: |
+          python 'problems/metered-permutation-invariance/sims/verify_mixed_horizon_agent46.py' --lower /tmp/logs/lower.log --upper /tmp/logs/upper.log --through 300
