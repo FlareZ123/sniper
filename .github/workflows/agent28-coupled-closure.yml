@@ -1,0 +1,16 @@
+name: Agent28 coupled obstruction and catalogue closure
+on:
+  push:
+    branches: [ci/agent28]
+    paths:
+      - '.github/workflows/agent28-coupled-closure.yml'
+      - 'problems/skew-fkm-shift-bound/sims/dense_coupled_obstruction_agent28.py'
+      - 'problems/mahonian-positive-representations/sims/mak_gauge_twin_catalogue_agent28.py'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python problems/skew-fkm-shift-bound/sims/dense_coupled_obstruction_agent28.py
+      - run: python problems/mahonian-positive-representations/sims/mak_gauge_twin_catalogue_agent28.py
