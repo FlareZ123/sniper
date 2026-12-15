@@ -1,16 +1,15 @@
-# W5 tetrahedral equality profiles: exact residual list
+# W5 tetrahedral equality profiles: exact residual list and a geometric exclusion
 
-Agent 64, 2026-12-15. **Author-level finite arithmetic reduction**, conditional on the local tetrahedral lemmas already stated in `w5-small-face-gap-agent64.md`. This is not a new exclusion of the W5 obstruction and does not change the original-problem count.
+Agent 64, 2026-12-15. **Author-level finite arithmetic reduction plus a new coordinate incompatibility.** This remains a partial local theorem, not an unrestricted W5 exclusion and not an internally verified original-problem solution.
 
-## Result
+## Equality reduction
 
-Use the tetrahedral local excesses
-`A = sum_E x_E`, `B = sum_T y_T`, and `C = a4 - 9`, where the six pair excesses `x_E` and four triple excesses `y_T` are nonnegative integers. For each triangular face T, write `x(T) = sum_{E subset T} x_E`. The inherited local inequalities are
+Use the tetrahedral local excesses `A = sum_E x_E`, `B = sum_T y_T`, and `C = a4 - 9`, where the six pair excesses `x_E` and four triple excesses `y_T` are nonnegative integers. For each triangular face T, write `x(T) = sum_{E subset T} x_E`. The inherited local inequalities are
 
 - `x(T) + 2*y_T >= 2` for each of the four faces;
 - `C >= A`.
 
-Summing the four face inequalities gives `A+B >= 4`. In the equality case of the new local sum, `A+B+C=8`, the exact defect identity is
+Summing the four face inequalities gives `A+B >= 4`. In the equality case of the local sum, `A+B+C=8`, the exact defect identity is
 
 `2*A + 3*B + 4*C = 24 + (C-A)`.
 
@@ -32,13 +31,45 @@ An exact enumeration of all nonnegative six-edge/four-face excess assignments sa
 
 The enumeration considers 3,905 bounded compositions. Bounds are exhaustive: `C>=A` and `A+B+C=8` imply `A<=4`; all variables are nonnegative; and the total fixes C once A,B are chosen. The script explicitly reconstructs the six edges and four faces of a labelled tetrahedron, so no unlabeled-isomorphism assumption is used.
 
-## What this reduction does and does not say
+## New exclusion: the profile (2,2,4) is geometrically impossible
 
-- Any local equality case must lie in the seven profiles above, under the listed lemmas.
-- Whenever at least two minimal faces occur, the center-gluing bound is saturated: `C=A+m`. These cases have no slack in the four-support budget.
-- The profiles with exactly one minimal face, (1,6,1), (2,4,2), and (3,2,3), have `C=A`. The cases with no minimal face are (2,4,2), (3,2,3), and (4,0,4).
-- The (4,0,4) pattern has exactly two opposite pairs with excess two; every triangular face has pair excess two concentrated on one of its edges. This is the natural place to apply the separate common-face support argument for two actual minimal (5,2) triangles. The scalar vector alone does **not** certify that both faces use the same three actual degree-two rights; that incidence must be proved geometrically, not inferred from aggregate excess.
-- No equality profile is ruled out here. Do not promote the 85 scalar assignments to actual geometric witnesses: they satisfy necessary integer constraints only.
+In this profile the sum of the four face inequalities is exactly eight, so every face inequality is equality. Hence each face has either `(x(T),y_T)=(0,1)` or `(2,0)`. There are exactly two faces of each type. The two `(2,0)` faces share one pair; since A=2, all pair excess is concentrated as x_E=2 on that shared pair. The two opposite faces are minimal (3,3) hexagon faces. The finite checker confirms that every one of the six labelled assignments in this scalar profile has precisely this pattern.
+
+Write the four affinely independent labels as `0,u,v,w`, with the doubled pair `{0,v}`. The two (5,2) faces are `T_0={0,u,v}` and `T_1={0,v,w}`. By Lemma 1 of `w5-small-face-gap-agent64.md`, after translating the common exposed pair edge to the origin, their occupied left sets have the normal forms
+
+`F_0={0,-u,-v,v-u,2v-u,2v,3v-u,3v}`,
+`F_1={0,-w,-v,v-w,2v-w,2v,3v-w,3v}`.
+
+The common exposed edge for pair `{0,v}` is `{0,-v,2v,3v}` in both. The other exposed pair edges are:
+
+- in `T_0`, pair `{u,v}`: `{-u,-v}`;
+- in `T_1`, pair `{v,w}`: `{-v,-w}`.
+
+The third face `T_2={u,v,w}` is a minimal (3,3) face. Let its center be c. The seven-point formula from the minimal-hexagon lemma says that its exposed pair edges are
+
+- for pair `{u,v}`: `{c+w-u,c+w-v}`;
+- for pair `{v,w}`: `{c+u-v,c+u-w}`.
+
+Now use the fact that relative exposed pair faces are literally the same faces in the tetrahedral occupied polytope:
+
+1. `T_0` and `T_2` share pair `{u,v}`. Their two-point exposed edges must coincide:
+   `{c+w-u,c+w-v}={-u,-v}`.
+   Since the displacement `u-v` is nonzero in the torsion-free difference lattice, the endpoints cannot be swapped (a swap would imply `2(u-v)=0)). Therefore `c+w=0`.
+2. `T_1` and `T_2` share pair `{v,w}`. Similarly,
+   `{c+u-v,c+u-w}={-v,-w}`, so `c+u=0`.
+
+Consequently `u=w`, contradicting affine independence of the four labels. Thus **(2,2,4) cannot occur**. This uses actual coordinate compatibility of three exposed triangle faces, not a scalar support-count inference. The Lean theorem `pair_edge_alignment_conflict` checks the final vector-algebra implication; the geometric identification of the exposed edges is proved analytically here.
+
+The residual scalar profiles are therefore
+
+`(0,4,4), (1,4,3), (1,6,1), (2,4,2), (3,2,3), (4,0,4)`.
+
+## Scope and next obligations
+
+- Whenever at least two minimal faces occur in a surviving profile, the center-gluing bound is saturated: `C=A+m`. These cases have no slack in the four-support budget.
+- The (4,0,4) pattern has exactly two opposite pairs with excess two; every triangular face has pair excess two concentrated on one of its edges. Apply the separate common-face support argument here, but do not infer that the two triangles use the same three actual degree-two rights merely from the aggregate excess.
+- The remaining (0,4,4), (1,4,3), (1,6,1), (2,4,2), and (3,2,3) patterns require their own actual support-set compatibility checks. No scalar assignment is asserted to be an actual geometric witness.
+- No local equality case is fully excluded yet; the W5 problem remains open.
 
 ## Reproduction
 
@@ -49,8 +80,4 @@ python3 problems/ouyang-unbounded-avoiding-set/sims/w5_equality_profiles_agent64
 lean --trust=0 -DwarningAsError=true problems/ouyang-unbounded-avoiding-set/sims/W5EqualityProfiles64.lean
 ```
 
-The Python checker uses only the standard library and asserts the exact seven-profile table and all 85 assignments. The Lean file checks the defect floor, its equality saturation, and the exact defect identity in the kernel; it does not formalize the geometric lemmas or the finite enumerator.
-
-## Next mathematical obligation
-
-Resolve the **actual support-set compatibility** in the saturated equality profiles, starting with the opposite-pair (4,0,4) pattern and then the two-minimal-face cases (1,4,3) and (2,2,4). For each shared pair, track the actual subsets of its three local degree-two rights used by the two exposed triangle faces. The scalar excess vector is insufficient: a successful exclusion must derive the shared-face intersection from the two exposing functionals and the local hexagon/(5,2) structure. Preserve the remaining three profiles if this incidence argument does not eliminate them.
+The Python checker uses only the standard library and asserts the exact seven-profile table, all 85 assignments, and the forced combinatorial shape of the six (2,2,4) assignments. The Lean file checks the defect floor, its equality saturation, the exact defect identity, and the final vector-algebra implication. It does not formalize the geometric lemmas, face-intersection argument, or finite enumerator.
