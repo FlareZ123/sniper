@@ -1,0 +1,15 @@
+name: Agent23 endpoint-polymer near-chain
+on:
+  push:
+    branches:
+      - ci/agent23
+    paths:
+      - 'problems/skew-fkm-shift-bound/sims/near_chain_endpoint_polymer23.py'
+      - '.github/workflows/agent23-near-chain-endpoint-polymer.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/skew-fkm-shift-bound/sims/near_chain_endpoint_polymer23.py
