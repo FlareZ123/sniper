@@ -58,3 +58,30 @@ It first follows \(U=pL+O_J(\log L)\); therefore \(\log U=\log L+\log p+O_J(\log
 The exact lobe-count estimate gives the theorem. Finally \(C\sim\pi(2-\alpha)/4,\ s\to1\), p tends uniformly to \(3-\beta\), and \(L=\log(1/(2-\alpha))+O(1)\), yielding the stated leading constant.
 
 The uniformity deliberately excludes beta=3 and beta=2 endpoints. Connecting this growing-count regime to the bounded-c wedge requires a different uniform asymptotic in which p, K, and beta vary together. This proof uses only the previously established cut representation, elementary gamma tails and strict convexity; no numerical evidence is used. It is not a full Lean formalization.
+
+## Uniform crossover when beta also tends to 3
+
+The fixed-beta assumption can be weakened considerably. Let \(\alpha\uparrow2\), \(2<\beta<1+\alpha\), \(p=1+\alpha-\beta\), and assume \(0<p\le p_*<1\) and \(\lambda=p/C\to\infty\), allowing \(p\to0\) at any rate compatible with this last condition. With K and s as above, one has
+\[
+ N_{\alpha,\beta}=\frac{s\lambda}{\pi}
+ \left[\log\lambda+\log\log\lambda-\frac{\log K}{p}
+       +O_{p_*}\left(\frac{\log\log\lambda}{\log\lambda}\right)\right]+O(1).
+\]
+In the joint \(p\to0,\lambda\to\infty\) regime, \(-\log K/p\to\gamma_E\). In particular when \(\beta=3-c\epsilon,\ \epsilon=2-\alpha,\ c\to\infty,\ c\epsilon\to0\), this yields \(N\sim (4/\pi^2)c\log c\), matching inversion of the fixed-index large-n transition slopes. This is an actual growing-index zero-count theorem; it does not assert uniform Taylor remainders for individual branches.
+
+Proof: the convex-cut lobe argument still applies pointwise, with the same O(1) count error independent of parameters. In the tail estimate retain the small parameter p explicitly. The ratio of the two positive numerator coefficients is
+\[
+ R=\frac{\sin(\pi\beta)}{\sin(\pi(\beta-\alpha))}
+ =\frac{\sin(\pi(p+\epsilon))}{\sin(\pi p)}.
+\]
+It is bounded uniformly under \(p\le p_*<1\) and \(\lambda\to\infty\), since \(\epsilon/p=O(1/\lambda)\), \(\sin(\pi p)\ge c_{p_*}p\). For all u>0 the relative density error compared to the leading \(u^{p-1}\) is bounded by \(M u^\alpha\): for u<=1 use the denominator estimate as above and bounded R; for u>=1 the ratio is bounded by \(1+R\), hence so is the error, and \(u^\alpha\ge1\). Thus the relative integrated error is bounded by \(M\Gamma(p+\alpha)t^{-\alpha}/\Gamma(p)\). On \(0<p\le p_*\), alpha near 2, the gamma ratio is \(O_{p_*}(p)\) because \(p\Gamma(p)=\Gamma(1+p)\) is bounded away from zero. This supplies the stronger uniform estimate
+\[
+ h(t)=K e^{Ct}t^{-p}(1+O_{p_*}(p\,t^{-\alpha})).
+\]
+Also \(\log K/p=\{\log(\alpha/2)-\log\Gamma(1-p)\}/p\) is uniformly bounded, and tends to \(-\gamma_E\) if p→0 and \(\lambda\to\infty\). For t large the logarithmic error divided by p is therefore \(O(t^{-\alpha})\), crucial when p→0.
+
+Evaluate \(\log h(t)/p=t/\lambda-\log t+\log K/p+O(t^{-\alpha})\) at \(t_-=(\lambda/2)\log\lambda,\ t_+=2\lambda\log\lambda\). These give strictly negative and positive signs respectively, uniformly for large lambda (no assumption that the undivided log tends to infinity). The unique crossing T is bracketed accordingly. Setting X=T/lambda gives
+\[
+ X-\log X=\log\lambda-\log K/p+O(T^{-\alpha}).
+\]
+The bracket yields \(X=\log\lambda+O(\log\log\lambda)\), and a second substitution yields the displayed expansion. Combining with \(N=sT/\pi+O(1)\) proves the theorem. No new numerical or formal certificate is required for this direct uniform gamma bound. Independent mathematical and prior-art review remain pending.
