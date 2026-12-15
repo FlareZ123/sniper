@@ -7,6 +7,7 @@ on:
     paths:
       - 'problems/priority-queue-layout-density-conflicts/sims/MinimalConflict78.lean'
       - 'problems/priority-queue-layout-density-conflicts/sims/BExtensionHardness78.lean'
+      - 'problems/priority-queue-layout-density-conflicts/sims/check_BExtensionHardness78.py'
       - 'scripts/test_agent78_minimal_conflict.py'
       - '.github/actions/setup-pinned-lean/action.yml'
       - '.github/workflows/agent78-minimal-conflict.yml'
@@ -26,6 +27,7 @@ jobs:
             /.github/actions/setup-pinned-lean
             /problems/priority-queue-layout-density-conflicts/sims/MinimalConflict78.lean
             /problems/priority-queue-layout-density-conflicts/sims/BExtensionHardness78.lean
+            /problems/priority-queue-layout-density-conflicts/sims/check_BExtensionHardness78.py
             /scripts/test_agent78_minimal_conflict.py
           sparse-checkout-cone-mode: false
       - name: Install checksum-pinned Lean 4.36.0-rc2
