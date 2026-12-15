@@ -1,0 +1,54 @@
+name: Agent38 dyadic independent integer witnesses and residue lemmas
+on:
+  push:
+    branches: [ci/agent38]
+    paths:
+      - 'problems/fooling-set-circulant-rank/sims/Dyadic38Residue.lean'
+      - 'problems/fooling-set-circulant-rank/sims/dyadic38_review.py'
+      - '.github/workflows/agent38-dyadic-review.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            problems/fooling-set-circulant-rank/sims/Dyadic38Residue.lean
+            problems/fooling-set-circulant-rank/sims/dyadic38_review.py
+      - name: Install numpy
+        run: python3 -m pip install numpy==2.2.6
+      - name: Exact integer witnesses and residues
+        run: python3 problems/fooling-set-circulant-rank/sims/dyadic38_review.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict kernel and axiom checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/fooling-set-circulant-rank/sims
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Dyadic38Residue.olean Dyadic38Residue.lean | tee axioms.txt
+          LEAN_PATH="$PWD" leanchecker Dyadic38Residue
+          python3 - <<'PY'
+          import re
+          s=open('axioms.txt').read()
+          rows=re.findall(r"'Dyadic38\.([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+          expected={'residue_pair','mixed_odd_required','binary_translation','mismatch_divisibility'}
+          assert len(rows)==len(expected) and {n for n,_ in rows}==expected, rows
+          for n,a in rows:
+              assert {x.strip() for x in a.split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'}, (n,a)
+          print('PASS: four strict scalar declarations; no nonstandard axioms.')
+          PY
