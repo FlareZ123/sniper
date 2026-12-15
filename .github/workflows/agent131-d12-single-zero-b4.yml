@@ -1,0 +1,11 @@
+name: Agent131 exact single-zero B4 frontier
+on:
+  push:
+    branches: [ci/agent131]
+    paths: ['.github/workflows/agent131-d12-single-zero-b4.yml']
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/davenport-c6-rank4/sims/mass_p1_single_zero_b4_agent131.py
