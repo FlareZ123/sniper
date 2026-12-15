@@ -177,7 +177,7 @@ void oracle(){
   auto &z=brute[P.p][P.S][P.idx];z=min(z,encode(floorDiv(row,n)));raw[P.p][P.S][P.idx]=min(raw[P.p][P.S][P.idx],row);
   if(P.p<t)for(unsigned u=full^O;u;u&=u-1){int x=__builtin_ctz(u);q.push_back(x);walk(O|(1u<<x));q.pop_back();}
  };
- walk(0);Rate want;for(int p=0;p<=t;p++){assert(layers[p]==brute[p]);for(unsigned S=0;S<(1u<<p);S++)for(size_t i=0;i<raw[p][S].size();i++)want.add(raw[p][S][i],decode(orig[p][S][i]));}
+ walk(0);Rate want;for(int p=0;p<=t;p++){assert(layers[p]==brute[p]);for(unsigned S=0;S<(1u<<p);S++)if(!fullonly||p==t)for(size_t i=0;i<raw[p][S].size();i++)want.add(raw[p][S][i],decode(orig[p][S][i]));}
  assert(got.have&&want.have&&int64_t(got.num)*want.den==int64_t(want.num)*got.den);
  cout<<"SELFTEST PASS literal_queues="<<count<<" raw_rate="<<got.num<<"/"<<got.den<<" disk=1"<<endl;
 }

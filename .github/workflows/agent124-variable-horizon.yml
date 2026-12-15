@@ -26,8 +26,11 @@ jobs:
           g++ -O3 -march=native -fopenmp -std=c++17 -DORACLE problems/metered-permutation-invariance/sims/variable_horizon_agent124.cpp -o /tmp/oracle
           OMP_NUM_THREADS=2 /tmp/oracle 6 3 4 2 0 0 2 0 1 1 1 2 0 0 0
           OMP_NUM_THREADS=2 /tmp/oracle 6 3 4 2 0 0 2 0 -1 1 1 2 0 0 0
+          OMP_NUM_THREADS=2 /tmp/oracle 6 3 4 2 0 0 2 0 1 1 1 2 0 0 1
+          OMP_NUM_THREADS=2 /tmp/oracle 6 3 4 2 0 0 2 0 -1 1 1 2 0 0 1
       - name: Native all-layer bank strict-gain examples
         run: |
+          set -o pipefail
           OMP_NUM_THREADS=2 /tmp/bank 4 2 1 1 0 0 0 0 1 249 100 4 1 2 0 | tee /tmp/pos
           OMP_NUM_THREADS=2 /tmp/bank 4 2 2 2 0 0 0 0 -1 173 50 6 3 2 0 | tee /tmp/neg
           grep -q 'BANK PASS seed=1 end=3 rate=249/100 full=0' /tmp/pos
@@ -41,6 +44,7 @@ jobs:
           PY
       - name: Native full-only bank coverage and signed raw-rate alignment
         run: |
+          set -o pipefail
           OMP_NUM_THREADS=2 /tmp/bank 4 2 1 1 0 0 0 0 1 249 100 5 1 2 1 | tee /tmp/full
           grep -q 'BANK PASS seed=1 end=3 rate=249/100 full=1' /tmp/full
   n26-medium:
