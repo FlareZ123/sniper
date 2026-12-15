@@ -32,6 +32,8 @@ jobs:
           rm "$archive"
       - name: Verify ring-class formula and 2-primary transfer against reduced forms
         run: python3 problems/overpartition-missing-integer-dyadic/sims/verify_ring_class_transfer133.py
+      - name: Check exact conductor order lifting by norm searches
+        run: python3 problems/overpartition-missing-integer-dyadic/sims/check_conductor_order_lift.py
       - name: Strict Lean kernel check and axiom audit
         run: |
           set -euxo pipefail
