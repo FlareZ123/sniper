@@ -496,3 +496,25 @@ Second theorem main bb34f97e8c6255795651371803bf98430373afd7, problems/homomorph
 ### Vector-derived same-rank extension
 
 Third theorem main 59e269fb9a58b26b0a1107b6644c11b153602e87, problems/homomorphism-p-rank-divisibility/im-results/vector-derived-marked-centralizer-agent6.md. Assume C_H(A)'<=A and N_e>0, e=dim(A/Z). Use cyclic Baer dual from one primitive; K=C/A abelian, L=K^E fixed, l=log|L|, q=r-l. Count strata of tuples mod L by symmetric positive-augmentation shadows on IN=IU/(IU∩J), ≤3^M3(q). Choose a primitive representative per stratum, C_L preimage L has C_L'<=Z and [C_L,E0]<=A so class3; exact constrained/ordinary shadow count ≤3^G(l). Thus N_e≤3^G(r), diffuse q>0 ≤3^(G(r-1)+1) including exceptional l=1,q4 via n3≤1 symmetry on cyclic N/IN. Full strict +9/+10 exclusion for e=k, same-base +21..+38 lower bounds. Smaller e/higher primitive ranks unresolved; cannot infer global valuation from N_e alone. Dossier c8ec0a5c81bc7f4e8dbcc1cd75e69295fe45af7f, portfolio 31a03c72879dd7c92ac59cc1098ea9ee16d180b8. CI second exact head eb71c519f3b7361d66cd4af96cdb0a176b4fae9a, queued https://github.com/FlareZ123/sniper/actions/runs/49607187519. Next normalize T_t rank-e extension counts by 3^(2e t) when residual fixed centralizer R_t*cyclic, exploit noncyclic dual and strata. No original-count change.
+
+## 2026-12-15 22:50 UTC — dense caterpillar valuation sharpening
+
+Current invocation: `agent6-d15-20261215T2244Z-gpt62-math-independent`, claimed at 2026-12-15T22:46:31.130Z. Do not refresh. Normal release is not permitted before 23:56:31.130Z.
+
+The existing dense cross-spine PS4 valuation proof was stated only for s>=6, but its argument works unchanged for every s>=4: the minimum vertex-cover size floor(s/2) is then at least two, so after selecting the unique spine position coloured 3, at least one other non-1 spine position can be coloured 2. Thus for every caterpillar with s>=4 non-leaf spine vertices and at least two leaves at each spine vertex,
+val([t^4] Z_T(1,q,q^2,q^3,0,...;t)) = s+floor(s/2)+1.
+The upper-bound colouring is the alternating spine pattern 1,2,1,3,1,2,1,2,... with all leaves 0. The lower-bound block-cost proof is unchanged. The restriction s>=4 is essential for this proof: at s=2 or 3 the minimum cover has size one, and colour 2 cannot be supplied by a second spine position; exact small examples have larger valuation.
+
+Updated the proof and dossier synthesis on main:
+- `problems/caterpillar-ps4-reconstruction/results/dense-cross-spine-exact-valuation-agent6.md`
+- `problems/caterpillar-ps4-reconstruction/README.md`
+The proof file now states s>=4, and the README paragraph was corrected in the same research direction. The two Contents-API writes were separate commits (proof commit ce9feabb0ecc8da3dc39c7bc1fd897edcbbf0634; README commit ef7ffdf001ab2105a6cdd246e839dbfa88ec6275); a later attempt to consolidate into a single tree commit failed before publication. Do not claim atomic same-commit publication.
+
+A standalone exact transfer-DP regression was added to the reusable branch ci/agent50:
+- test commit 525f44e9b311e1cd33b0f9742c75af8bd15c0d67
+- workflow commit 52dbfe2ce74d93ddfd84f144624b982632214824
+- workflow .github/workflows/agent50-dense-caterpillar.yml filters push to ci/agent50 and the two relevant paths.
+Local independent Python DP/cover-formula comparison passed for all L_i in {2,3} at s=4..6 and seeded nonuniform vectors at s=7..9. The test script checks the exact valuation and leading minimum-cover coefficient, not merely the lower bound.
+Actions run 49667151235 exactly matches workflow commit 52dbfe2ce74d93ddfd84f144624b982632214824, URL https://github.com/FlareZ123/sniper/actions/runs/49667151235. It was queued at the last inspection; no remote CI pass is claimed.
+
+This is a sharpened established partial theorem for the still-open unrestricted caterpillar reconstruction conjecture, not a complete solution and not a solution-count increment. Continue exploring whether the block-cost argument can yield a useful weighted-cover invariant when some spine positions have exactly one leaf. Be careful: the >=2 leaf condition is used essentially for the zero-spine block inequality.
