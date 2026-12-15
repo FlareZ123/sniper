@@ -273,7 +273,8 @@ q_j:= [t^j]\frac{\Omega(t)}{(t+C)^a}
 \binom{a+j-i-1}{j-i}C^{-a-j+i}=0,
 \quad k\le j\le N-r.
 \]
-There are \(N-k-r+1\) independent linear conditions (the coefficient of each new Taylor order has a nonzero diagonal coefficient in the corresponding numerator coefficient). The finite-difference equality is one linear consequence of this larger system. Thus for \(k+r<N\), saturation of a single Bernstein facet forces additional exact linear constraints on the target polynomial. This gives a practical rational exclusion test beyond the scalar finite-difference inequality whenever equality occurs.
+There are \(N-k-r+1\) independent linear conditions (the coefficient of each new Taylor order has a nonzero diagonal coefficient in the corresponding numerator coefficient). The finite-difference equality is one linear consequence of this larger system. Thus for \(k+r<N\), saturation of a single Bernstein facet forces additional exact linear constraints on the target polynomial. This gives a practical rational exclusion test beyond the scalar finite-difference inequality whenever equality occurs. When \(k+r=N\), there is exactly one such condition, so the saturated subspace is precisely the hyperplane \(D_{k,r}=0\). When \(k+r<N\), its codimension is greater than one: the scalar equality hyperplane strictly contains the representation-compatible subspace, and the extra Taylor constraints are genuinely stronger.
+
 
 This gives the exact equality locus of every finite-difference facet in the Bernstein cone. It is complementary to the adjacent-ratio equality theorem above: the finite-difference hierarchy identifies simultaneous saturation through the two opposite endpoints (zero and cap), while the Möbius coefficient-ratio hierarchy has its own all-zero/cap-heavy dichotomy. Neither equality theorem asserts sufficiency for discrete integer-semigroup membership.
 
