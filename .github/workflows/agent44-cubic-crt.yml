@@ -1,0 +1,27 @@
+name: Agent 44 independent cubic CRT replay
+on:
+  push:
+    branches: [ci/agent44]
+    paths:
+      - 'problems/nonbacktracking-stationary-hitting/sims/cone_cubic_crt_profiles44.cpp'
+      - 'problems/nonbacktracking-stationary-hitting/sims/cone_cubic_crt_gate44.py'
+      - '.github/workflows/agent44-cubic-crt.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independent exhaustive arithmetic and scalar replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/nonbacktracking-stationary-hitting/sims/
+          g++ -O3 -std=c++17 cone_cubic_crt_profiles44.cpp -o /tmp/profiles44
+          /tmp/profiles44 5000 > /tmp/profiles44.txt
+          test "$(wc -l < /tmp/profiles44.txt)" -eq 225684
+          test "$(awk '$5<=1000' /tmp/profiles44.txt | wc -l)" -eq 29335
+          test "$(awk '$1>=80000' /tmp/profiles44.txt | wc -l)" -eq 284
+          python -u cone_cubic_crt_gate44.py /tmp/profiles44.txt 4
