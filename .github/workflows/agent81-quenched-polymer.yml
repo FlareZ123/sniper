@@ -1,0 +1,23 @@
+name: Agent81 all-sublinear signed polymer exact diagnostic
+on:
+  push:
+    branches: [ci/agent81]
+    paths:
+      - 'problems/nedela-almost-all-coherent-cubic/sims/quenched_polymer81.py'
+      - '.github/workflows/agent81-quenched-polymer.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/nedela-almost-all-coherent-cubic/sims/quenched_polymer81.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          test "$(git hash-object 'problems/nedela-almost-all-coherent-cubic/sims/quenched_polymer81.py')" = 516f8a182b49c5c375ce027bc40ac9968de10dcf
+          python 'problems/nedela-almost-all-coherent-cubic/sims/quenched_polymer81.py'
