@@ -18,9 +18,10 @@ jobs:
         run: python -u problems/weighted-prefix-cardinality/sims/independent_rank_switch18.py
       - name: Replay author exact diagnostics
         run: python -u problems/weighted-prefix-cardinality/sims/switch_rank26.py
-      - uses: leanprover/lean4-action@v1
+      - uses: leanprover/lean-action@v1
         with:
-          lean-version: leanprover/lean4:v4.36.0-rc2
+          auto-config: false
+          use-github-cache: false
       - name: Kernel-check arithmetic proof obligations
         run: |
           set -euo pipefail
