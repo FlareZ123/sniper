@@ -90,7 +90,7 @@ def q : Q := u/s
 def A0 (c : Nat) : Q := s*q^(c-2)*(u+(fromNat c)*(1-u))/((p^2)*(fromNat c-1))
 def A1 (c : Nat) : Q := q^(c-2)*(s*(u+(fromNat c)*(1-u))+u*p)/p
 
-theorem tail_contraction : q*(3/2) < 1 := by decide
+theorem tail_contraction : q*(3/2) ≈q 80/141 ∧ q*(3/2) < 1 := by decide
 theorem tail_base_ratios : A0 10 < 1 ∧ A1 9 < 1 := by decide
 theorem tail_protected_slack : lam-(u-v) > s*B 6 0 u := by decide
 
@@ -107,6 +107,8 @@ theorem A1Middle_bound (c : Nat) (hc : 2 ≤ c) :
 theorem A0Last_bound (c : Nat) (hc : 2 ≤ c) : c - 1 ≤ c := by omega
 
 def total : Q := weight 0+weight 1+weight 2+weight 3+weight 4+3*(p-u)
+
+theorem tail_cap_value : p-u ≈q -83/500 := by decide
 
 theorem tail_base_values :
     A0 10 ≈q 1529008357376000000000/129302383759891780158567 ∧
@@ -136,6 +138,7 @@ theorem charge_dominates_other_case : 2*v > 3*u/2 := by decide
 #print axioms constants
 #print axioms tail_gain_constants
 #print axioms tail_contraction
+#print axioms tail_cap_value
 #print axioms tail_base_ratios
 #print axioms tail_protected_slack
 #print axioms A0Middle_bound
