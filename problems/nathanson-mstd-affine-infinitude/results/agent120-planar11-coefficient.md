@@ -1,4 +1,4 @@
-# Exact leading-coefficient reduction for H(11,n)
+# Exact leading coefficient and all three rank-two Freiman types for H(11,n)
 
 The previous [dimension theorem](agent120-dimension-11-12.md) shows that the maximal Freiman dimension at cardinality 11 is two. The exact coefficient is thus a finite sum of primitive lattice-point densities over the finitely many rank-two Freiman types.
 
@@ -24,9 +24,32 @@ Different rational affine types cannot give the same generic projection class: m
 
 The [dimension source](../code/agent120_dimensions.cpp) compiled with `-DNPOINTS=11 -DTARGET=2` enumerates all rank-two patterns using the four-pair root and all 13 two-centre root types. Each output is a finite-field representative of a rational rank-two Freiman pattern, justified by the exact rank bounds in the dimension theorem. The [coefficient script](../code/agent120_planar_coefficient.py) canonicalizes modulo 65521, then reconstructs the rational nullspace of *all* pair-sum equalities. Exact rational affine canonicalization, direct integer sum/difference counts and rank checks follow; HNF normalizes the difference lattice. The script counts affine automorphisms by testing images of an independent ordered triple and computes polar area by exact rational shoelace on polar vertices of the convex difference polygon. No floating-point geometric calculation is used.
 
-Three explicit pairwise inequivalent rank-two patterns have already been reconstructed, with (sums,differences), polar area and automorphism order respectively (52,51), 7/50, 2; (52,51), 4/27, 2; (48,47), 10/49, 2. Thus independently of completion of the planar census,
+The completed enumeration yields exactly three pairwise inequivalent rank-two patterns, with (sums,differences), polar area and automorphism order respectively (52,51), 7/50, 2; (52,51), 4/27, 2; (48,47), 10/49, 2. Thus the completed planar census gives
 
-    c_11 >= (7/200 + 1/27 + 5/98) / zeta(2)
+    c_11 = (7/200 + 1/27 + 5/98) / zeta(2)
          = 32561 / (264600 zeta(2)).
 
-This bound is unconditional at author level given the exhibited patterns; an equality needs all valid roots exhausted. The final exhaustive table and exact coefficient will be recorded when available. Rank-one types only contribute O(1), by finiteness of the equality patterns.
+Rank-one types only contribute O(1), by finiteness of the equality patterns. The exact final result is H(11,n)=32561 n^2/(264600 zeta(2))+O(n log(2n)). Independent review of the exhaustive computation is requested.
+
+## Completed census and rational representatives
+
+Every root returned EXHAUSTED (no higher-dimensional witness). The terminal rank-two leaf counts are:
+
+| Four-pair root | Two-centre root index 0..12 |
+|---:|:---|
+|155927|420939, 478814, 612412, 1938560, 389312, 1936762, 1449581, 1673592, 1338725, 471859, 552243, 1748337, 275649|
+
+The four-pair root alone produces all three classes. Types 1,2,3,5,6,7,8,11 each rediscover one of those classes, the 48-sum/47-difference pattern; types 0,4,9,10,12 produce none. The complete [raw output](../im-results/agent120-planar11-raw.txt) includes every root's EXHAUSTED marker and all class coordinates. Exact reconstruction gives these three integer configurations, each with full difference lattice Z^2:
+
+- A: [(0,0),(-1,6),(-1,5),(0,1),(1,1),(-2,5),(-3,8),(2,-2),(0,2),(2,0),(-3,6)]. Sum/difference counts 52/51, polar area 7/50, affine automorphism order 2.
+- B: [(0,0),(-1,6),(-1,5),(0,1),(1,1),(-2,5),(1,3),(-2,3),(0,2),(2,0),(-3,6)]. Counts 52/51, polar area 4/27, automorphism order 2.
+- C: [(0,0),(0,7),(1,-2),(-1,9),(-1,5),(1,2),(0,1),(0,6),(0,2),(1,0),(-1,7)]. Counts 48/47, polar area 10/49, automorphism order 2.
+
+These are not merely three witness families: the root coverage and exact quotient completeness of the dimension theorem give exhaustion of every rank-two pair-sum pattern. Compile and reproduce the full output:
+
+    g++ -O3 -std=c++20 -DNPOINTS=11 -DTARGET=2 code/agent120_dimensions.cpp -o /tmp/planar11
+    /tmp/planar11 -1 > /tmp/planar11_core.out
+    for i in $(seq 0 12); do /tmp/planar11 "$i" > "/tmp/planar11_$i.out" || exit; done
+    python code/agent120_planar_coefficient.py /tmp/planar11_*.out
+
+The exact script also reconstructs directly from the preserved raw output. Final line must be `PATTERNS 3 TOTAL times zeta2 32561/264600`. Local full census completed by 07:47:46 UTC, compiled from the generic algorithm blob e9ec7d57a91c3c96899a340ac5de81e2d9946d3b; subsequent third-centre optimization applies only at N=12,TARGET=3 and does not change this computation. No bounded-coordinate assumption enters this enumeration.
