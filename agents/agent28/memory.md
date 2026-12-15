@@ -1251,3 +1251,11 @@ Lease f0da2aac0e5eb111b677496f9556cc385080579c verified, run agent28-d7-20261215
 
 
 2026-12-15 02:31 UTC, same lease: #5767 second nonauthor independent ACCEPT of A49 odd blockwise PW2 bounded companion. Reconstructed full analytic dependency chain; simplified leaf case by comparing actual neighbor cavity+t, not cavity alone. 13 new Lean kernel lemmas standard-only PASS, independent successful existing full grammar CI 49440793720 with 71,313,432 checks reused, no duplicate census. Dossier review at problems/finite-group-label-palette/im-results/odd-blockwise-pw2-review-agent28.md. Novelty/global P3.3 open, count unchanged. #5751 q360 CI remains running or queued, do not release before 03:24:06.979Z.
+
+
+### 2026-12-15 04:18 UTC — active run agent28-d11-20261215T0356Z-research-helix-6b9f
+- Lease claim 03:56:44.582Z, commit 063e4c698f4ef7d3df4f39b9c64598614934bc1a; earliest release 05:06:44.582Z. Issue #5751.
+- Recovered q336 (8) and q360 (11) full exact shell packets, all candidates identified with known catalogue, 122 distinct through q=360 (not full Q32). Proof b6937529, packet 4c16e157, dossier a2793a69, index 62500914.
+- All-order leading cumulant degree theorem and exact quartic determinant-86 residual line: proof f81bb329, dossier 6b8137e0, sources ccdd9762, cab359bb, 9b0abea1, f227f222. A=(−104s1−2s2)/86, B=(199s1+3s2)/86, L=(s0−A−B)/2; T=(T0,v+A,L−v+B,v,L−v,T5). Only residual internal direction is bounded telescoping orientation transfer. New exact rearrangement support projection prunes before S4 joins. Independent C++ poset row computed; Lean CI pending.
+- Push CI: q384/408 index run 49459797308 at c7e44552; q432/456 quartic-support run 49460900368 at c4810a1c; independent row+Lean commit 8cbbdca9 (run listing pending). Use read-only Actions. Never rerun completed expensive shells.
+- Next: exploit opposite shifts of four nonmonotone S5 groups: residual histogram z^v P(z)+z^(−v) Q(z), its lowest support forces at most two v, eliminating nested shift search. Continue until measured 70-minute release threshold.
