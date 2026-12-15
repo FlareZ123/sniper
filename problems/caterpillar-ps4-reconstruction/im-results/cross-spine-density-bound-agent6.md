@@ -67,6 +67,23 @@ In particular, the leading coefficient depends on the leaf vector only through t
 
 **Equality-case proof.** In a colouring attaining the minimum degree, equality must hold in every block inequality and in the two global lower bounds. Thus exactly \(m\) spine positions have colour different from 1, so they form a minimum vertex cover \(S\). Exactly one of these positions has colour 3: a spine 3 supplies the single extra unit, whereas a leaf 3 would contribute excess 2 and overshoot the minimum. No leaf can have colour 2 or 3. At a positive spine colour, equality in \(e(y)\le y\) forces every attached leaf to have colour 0. At a zero spine colour, equality in the block inequality forces \(L_i=2\), and the two leaves must both have colour 1. The remaining non-1 spine positions have colour 0 or 2; adjacent such positions must differ, and colour 2 must occur. Conversely every choice counted by the right side of (3) gives exactly one proper surjective colouring of minimum weight. This proves (3).
 
+
+Two extreme binary patterns simplify further.
+
+- If every \(L_i\ge3\), then \(b_i=0\) everywhere, so every map \(\phi\) is forced to be identically 2. The condition is that \(S\setminus\{p\}\) be independent. Counting the two bipartition orientations of the path components after deleting \(p\) gives the closed form
+\[
+[q^d]F_4(q)=
+\begin{cases}
+2s-2,&s\text{ even},\\
+(s-1)/2,&s\text{ odd}.
+\end{cases}
+\]
+- If every \(L_i=2\), then every 0/2 assignment is allowed. The induced graph \(P_s[S\setminus\{p\}]\) is a disjoint union of paths, with say \(c(S,p)\) nonempty components. It has \(2^{c(S,p)}\) proper 2-colourings; excluding the all-zero assignment to ensure colour 2 occurs gives
+\[
+[q^d]F_4(q)=\sum_{S\in\mathcal V_s}\sum_{p\in S}\bigl(2^{c(S,p)}-1\bigr).
+\]
+The transfer-DP values for \(s=6,7,8,9\) are respectively \(34,9,122,28\) when all \(L_i=2\), and \(10,3,14,4\) when all \(L_i\ge3\).
+
 The formula is a useful same-spine invariant, but not a complete reconstruction invariant. For example, the exact transfer DP finds only 13 distinct leading coefficients among the 64 binary leaf vectors in spine length 6, so collisions remain even before allowing leaf counts greater than 3.
 
 **Reproducibility.** The script leading_coefficient_formula_agent6.py independently compares the minimum-vertex-cover formula with a transfer DP for 1,060 cases: every binary leaf vector for \(6\le s\le9\), plus 25 seeded random vectors with leaf counts in \(\{2,\ldots,6\}\) for each spine length. All comparisons pass. The script is supporting finite evidence; equation (3) is proved by the equality-case classification above.
