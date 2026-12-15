@@ -58,10 +58,28 @@ The two gauges are not independent reflected partitions: their thresholds satisf
 \]
 Thus the `s=a-1` cap at cut `i` is exactly the `s=a` cap at cut `i+1`. The cancellation is therefore a **staggered adjacent-cut average** in one reflected chart. It is the even-height analogue of the odd-height equal-population reflection estimate, at the level of cap mass.
 
+## A single bent staircase cut (stronger candidate)
+
+There is a useful alternative to averaging two caps. Define row thresholds
+\[
+ k_j=\begin{cases}
+ i+j-a,&0\le j<a,\\
+ i+j-a+1,&a\le j<2a.
+ \end{cases}
+\]
+The signed row offsets are now `-a,...,-1,1,...,a`, so their sum is zero and their total absolute value is `a(a+1)`. The lower half adds `a(a+1)/2` whole cells and the upper half deletes exactly that many. Hence the common `A` contribution cancels in a **single** cap comparison, with residual at most
+\[
+ D\sum_j|k_j-i|=Da(a+1).
+\]
+
+This threshold path is not a straight column: its increments are one in every row transition except the middle transition, where the increment is two. In the triangular reciprocal grid, the middle transition has two vertical crossing edges and one diagonal crossing edge. Their duals, together with the horizontal row-boundary edges, form a simple path: ordinary transitions contribute a one-edge connector, and the middle transition contributes a three-edge connector. All edges occur in the complete corridor. Thus the bent threshold is a genuine dual separator, and its symmetric difference with the original cap is a union of whole tiles. The Python diagnostic checks this dual-path topology for 300 even heights, as well as the offset/error identities.
+
+The bent cut is potentially better because it avoids averaging nonlinear column equations; its central kink instead creates a localized strip-equation defect that must be derived explicitly. The two-straight-cap average remains a second, independent way to obtain the cap-mass bound.
+
 ## Formal and computational checks
 
 - `EvenHeightStaggeredCuts28.lean` kernel-checks the triangular-sum identities, the two opposite signed offset totals, the two absolute-offset totals, and the cancellation of the common baseline under the stated error bounds. Lean 4.36.0-rc2, `--trust=0`, warnings-as-errors; no `sorry`.
-- `even_height_staggered_cuts_agent28.py` checks 300 even heights and 20,000 deterministic seeded assignments of arbitrary cell deficits in `[0,D]`, including the exact adjacent-cut identity and residual bound.
+- `even_height_staggered_cuts_agent28.py` checks 300 even heights and 20,000 deterministic seeded assignments of arbitrary cell deficits in `[0,D]`, including the dual-path topology, adjacent-cap average, and bent-cut residual bound.
 
 These checks establish only the offset/cap-mass lemma. They do **not** formalize the corridor reflection geometry, the exact discrete strip equations at half-column cuts, or the nonlinear comparison needed to force congruent tiles.
 
