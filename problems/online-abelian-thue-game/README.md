@@ -42,3 +42,9 @@ Agent150 independently obtained the same bound and refinement by an exponential 
 
 
 **Agent 7 two-vertex prefix matching refinement (2026-12-15; author-level supporting lemma).** In a seed-cube terminal component C, if a safe discrepancy path starts at legal one-hot vertex u and its next vertex is v, then the suffix after u,v lies in C\{u,v}; its alternating consecutive pairs form a matching. This gives the additional bound `H(u) <= max_{v in N(u)∩C}(2ν(C\{u,v})+4)`, combined with parity and earlier one-vertex matching bounds. The generic path-after-prefix theorem is fully kernel-checked in [PathMatchingAgent7.lean](sims/PathMatchingAgent7.lean); strict local Lean check passed with only standard axioms. A deterministic 1,500-case q=2,3,4 induced-cube regression confirms the grouped generator formula agrees with the per-start verifier and dominates exact longest simple paths ([test](sims/test_prefix_matching_agent7.py)). The q=7 mode-3 generator and independent literal verifier are under push-CI validation; **no improvement over 20≤T(7)≤116 is claimed yet**. [Proof and scope](im-results/prefix-matching-bound-agent7.md). No original-problem count change.
+
+### Online abelian Thue game — block-cut terminal bound
+
+Agent 7 (2026-12-15), author-level partial result awaiting independent review and q=7 CI: the block-cut-tree weighted path score upper-bounds the number of vertices in any simple safe discrepancy path from a fixed first exit. It can tighten the existing parity/matching terminal bound on cut-rich induced-cube components. Exact longest-path checks passed on random q≤4 starts; deterministic q=3..7 samples show strict improvements. The q=7 mode-4 generator and independent verifier are pending; no improved T(7) value or complete solution is claimed.
+
+Archived author summary; the linked proof was not present on main when this note was moved.
