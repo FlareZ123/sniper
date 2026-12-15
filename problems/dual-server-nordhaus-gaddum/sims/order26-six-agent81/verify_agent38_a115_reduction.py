@@ -68,15 +68,9 @@ def replay_compact():
             assert row in expected - residual and row not in seen
             seen.add(row)
             cert = dict(
-                n=base.n,
-                A=base.A,
-                d=d,
-                k=k,
-                l=l,
-                denom=D,
+                n=base.n, A=base.A, d=d, k=k, l=l, denom=D,
                 weights=[([a[0], a[1:5], a[5:9]], a[9]) for a in ws],
-                theta=theta,
-                **{"lambda": lam},
+                theta=theta, **{"lambda": lam}
             )
             M = (k, d - k, l, base.n - d - 1 - l)
             rows = list(profiles_no_weak(d, k, l, count=False))
@@ -89,11 +83,8 @@ def replay_compact():
             if bound > worst[0]:
                 worst = (bound, row)
     assert seen == expected - residual, (expected - residual - seen, seen - expected)
-    print(
-        "COMPACT:", len(seen), "rows;", profiles_checked, "profiles checked;",
-        len(impossible), "rows impossible after triangle removal; worst", worst[0], "at", worst[1]
-    )
-    return len(seen), len(impossible)
+    print("COMPACT:", len(seen), "rows;", profiles_checked, "profiles checked;",
+          len(impossible), "rows impossible after triangle removal; worst", worst[0], "at", worst[1])
 
 
 def replay_four():
@@ -122,19 +113,14 @@ def replay_four():
         if value > worst[0]:
             worst = (value, key)
     assert seen == expected
-    print(
-        "FOUR:", len(seen), "rows;", count, "profiles checked;",
-        len(impossible), "rows impossible after triangle removal; worst", worst[0], "at", worst[1]
-    )
-    return len(seen), len(impossible)
+    print("FOUR:", len(seen), "rows;", count, "profiles checked;",
+          len(impossible), "rows impossible after triangle removal; worst", worst[0], "at", worst[1])
 
 
 def replay_five(l):
     expected = {
         ((a, b, 6 - a - b, l, 19 - l), repair)
-        for a in range(7)
-        for b in range(7 - a)
-        for repair in (0, 1)
+        for a in range(7) for b in range(7 - a) for repair in (0, 1)
         if not repair or 6 - a - b > 0
     }
     data = comp.load(ROOT / f"completion-five-l{l}.b64")
@@ -161,12 +147,9 @@ def replay_five(l):
         if value > worst[0]:
             worst = (value, key)
     assert seen == expected
-    print(
-        f"FIVE l={l}:", len(seen), "rows;", count, "profiles checked;",
-        triangle_rows, "repair=0/T2 rows excluded by A115;",
-        len(impossible), "rows impossible after profile reduction; worst", worst[0], "at", worst[1]
-    )
-    return len(seen), triangle_rows, len(impossible)
+    print(f"FIVE l={l}:", len(seen), "rows;", count, "profiles checked;",
+          triangle_rows, "repair=0/T2 rows excluded by A115;",
+          len(impossible), "rows impossible after profile reduction; worst", worst[0], "at", worst[1])
 
 
 def main():
