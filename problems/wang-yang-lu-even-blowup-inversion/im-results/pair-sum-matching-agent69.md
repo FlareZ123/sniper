@@ -74,3 +74,11 @@ This is a necessary-condition cut only. The known shape-69 witness has pair edge
 The earlier A69 SAT census is invalid because its equality-indicator literals were reversed; do not count its shape exclusions. A corrected eight-shard rerun is pending.
 
 The remaining mathematical question is whether the exact matching cut, combined with the existing deletion and order constraints, removes any of the residual rank-eight nine-slot families. Orders 16 and 17 remain open pending that and other independent reductions.
+
+### Conditional parity consequence for the nine-slot core
+
+The maximum-matching case also constrains the (Z)-row multiplicities. If (m=8), paired coordinates must have equal (Z)-rows; for (n=17), the one unpaired coordinate must have zero (Z)-row. Therefore:
+- at (n=16), every (Z)-row type must occur an even number of times;
+- at (n=17), the zero (Z)-row type must occur an odd number of times and every nonzero type an even number of times.
+
+In the standard normalization where the ten-row core has (Z)-row (0), this rules out (m=8) at (n=17): the singleton must be one of the ten core rows, leaving nine zero rows that cannot be partitioned into equal-row pairs. Hence (m\le7) for every such order-17 shape. For order 16, (m=8) remains possible only if every nonzero row-type multiplicity is even. This is a conditional structural reduction; the normalization and row counts should be checked against the exact generated shape list before using it as a global census claim.
