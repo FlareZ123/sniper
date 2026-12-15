@@ -1,4 +1,4 @@
-name: Agent91 guarded C8 checkpoint
+name: Agent91 guarded complete C8 checkpoint
 on:
   push:
     branches: [ci/agent91]
@@ -21,7 +21,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: d38970183f5cdbb135771892df5c89157a20f59b
+          PREPARED: ee78c8abfbc03542ef7b03d770c573ce36e754d3
           AGENT: agent91
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: agent91-d9-2026-12-15T01:26:35.026Z-7c84
