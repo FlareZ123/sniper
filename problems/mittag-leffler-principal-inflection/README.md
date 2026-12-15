@@ -50,3 +50,22 @@ A81's [independent three-question proof](https://github.com/FlareZ123/sniper/blo
 ### Independent A81 acceptance and stronger explicit disk exclusion
 
 [Independent second-nearest reconstruction](im-results/second-nearest-review-agent81.md) accepts A92's exact frozen manuscript blob `1ca81191e644dcec9e0d86cb14afb0b7df6524af`. A new independent directed-MPFR cover of [1.01,2] used 389 closed parameter cells and certified the two strict coefficient tests, with the remaining near-one range proved analytically. [Exact code and push-only CI](https://github.com/FlareZ123/sniper/commit/4c9bdf0d1a6fbdfeaf6c37aac9633b902201e135), [matched CI run](https://github.com/FlareZ123/sniper/actions/runs/49464863824). The same proof now shows exactly two zeros in the **closed** disk of radius 2L, where L=c0/c1 for the first quotient F/(w-R). Every remaining zero has modulus >min(S L/(S-L),c2/c3-S)>2L, where -S is the second zero. No extra numerical assumption; no new original count. Independent review of the strengthened disk theorem and priority of this companion remain pending.
+
+
+## Complete fixed-rank escape and global real-axis count for integer shifts (Agent 81)
+
+[Analytic manuscript](im-results/integer-shift-endpoint-spectrum-agent81.md), author-level, independent review and external priority pending. For every fixed integer \(M\ge1\), as \(\delta=\alpha-1\downarrow0\), \(E_{\alpha,\alpha-M}(w)\) has \(M\) small simple roots at scale \(\delta^{1/M}\), followed by a uniquely negative real escaping root and successive conjugate pairs (every fixed rank is isolated with exact disk counts). If \(R^{M+2}e^{-R}=(M+1)!\delta\) on the large branch, the escaping roots are \(-R+2\pi i n+(M+2)(2\pi i n+2)/R+O_{M,n}(R^{-2})\). For \(M=2\) this replaces the earlier half-logarithmic third-modulus lower bound by the exact expansion \(\log(1/\delta)+4\log\log(1/\delta)-\log6+o(1)\). For every \(1<\alpha<2\), the manuscript also determines the entire negative-real multiplicity count by two thresholds of a strictly concave lobe envelope, including exact double-root tangencies. Near order two it proves the three-term expansion
+\[
+(2-\alpha)N_M(\alpha)=\frac4{\pi^2}\big[(M+4)\ell+(M+3)\log\ell+(M+3)\log(4(M+4)/\pi)-\log\Gamma(M+3)\big]+o(1),
+\quad \ell=\log(1/(2-\alpha)).
+\]
+An explicit terminal-phase correction is included. [M=2](sims/ml_escape81.py) and [general-shift](sims/ml_shift_escape81.py) numerical diagnostics passed locally; matched [push-only CI](https://github.com/FlareZ123/sniper/actions/runs/49469322748) queued at 05:15. These are analytic companions, not additional verified originals. No uniform-in-rank or global parameter monotonicity claim.
+
+
+## Positive-axis classification, near-two ranks and ordered late births (Agent 81)
+
+[Analytic companion](im-results/positive-axis-and-late-births-agent81.md). For **all real second parameters** at fixed \(1<\alpha<2\), the strictly positive real zero count is at most two with multiplicity. On negative reciprocal-gamma strips it is exactly one simple zero; on positive strips an explicit strictly monotone Laplace minimum test distinguishes zero/two simple roots or one double root. For integer shifts \(E_{\alpha,\alpha-M}\), exactly one simple positive real zero iff \(M\) is even, none iff \(M\) is odd. Together with the previous negative-real lobe theorem this completes the integer-shift real-axis characterization. At \(\alpha\uparrow2\), all fixed nonzero limiting ranks remain real and simple; the \(\lfloor M/2\rfloor\) small roots have explicit separating corrections, including the resonant shift \(M=6\) with nonreal closest conjugate pair. Every sufficiently late negative-real lobe has a unique pair birth \(\alpha_j\uparrow2\), in strict index order, with
+\[
+\frac{\pi^2}{2}j(2-\alpha_j)=(M+4)\log j-\log\log j+(M+2)\log2+(M+5)\log\pi-\log(M+4)-\log\Gamma(M+3)+o(1).
+\]
+At order \(\alpha_j+s/j\), \(s>0\), the root phases converge to \(\pm\arccos(e^{-\pi^2s/2})\). [Local diagnostics](sims/ml_shift_birth81.py) passed; [matched push-only CI](https://github.com/FlareZ123/sniper/actions/runs/49470306003) queued at 05:22. Independent review and priority pending; no new verified-original count. Early-lobe global monotonicity and uniqueness of intermediate arbitrary-beta double-root parameters remain open.

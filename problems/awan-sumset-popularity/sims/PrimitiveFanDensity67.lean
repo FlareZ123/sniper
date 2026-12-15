@@ -2,8 +2,6 @@ import Lean
 
 namespace AwanPrimitiveFan67
 
-/-- If the two basis weights are ordered, the positive coefficient combination
-    is bounded by the coefficient sum times the larger weight. -/
 theorem coefficient_weight_bound
     (a b s t : Nat) (hst : s <= t) :
     a * s + b * t <= (a + b) * t := by
@@ -12,31 +10,22 @@ theorem coefficient_weight_bound
       Nat.add_le_add_right (Nat.mul_le_mul_left a hst) (b * t)
     _ = (a + b) * t := by rw [Nat.add_mul]
 
-/-- Every positive coefficient pair in the n-square is active when
-    2*n*t <= h. This is the scalar arithmetic core of the fan lemma. -/
-theorem coefficient_box_is_active
-    (a b s t n h : Nat)
-    (hst : s <= t)
-    (hab : a + b <= 2 * n)
-    (hscale : 2 * n * t <= h) :
+theorem coefficient_rectangle_is_active
+    (a b s t A B h : Nat)
+    (ha : a <= A) (hb : b <= B)
+    (hAs : 2 * (A * s) <= h)
+    (hBt : 2 * (B * t) <= h) :
     a * s + b * t <= h := by
-  calc
-    a * s + b * t <= (a + b) * t :=
-      coefficient_weight_bound a b s t hst
-    _ <= (2 * n) * t := Nat.mul_le_mul_right t hab
-    _ = 2 * n * t := by rfl
-    _ <= h := hscale
-
-/-- In particular, separate coordinate bounds imply activity. -/
-theorem coefficient_square_is_active
-    (a b s t n h : Nat)
-    (hst : s <= t)
-    (ha : a <= n)
-    (hb : b <= n)
-    (hscale : 2 * n * t <= h) :
-    a * s + b * t <= h := by
-  apply coefficient_box_is_active a b s t n h hst
-  · omega
-  · exact hscale
+  have ha' : 2 * (a * s) <= 2 * (A * s) := by
+    exact Nat.mul_le_mul_left 2 (Nat.mul_le_mul_right s ha)
+  have hb' : 2 * (b * t) <= 2 * (B * t) := by
+    exact Nat.mul_le_mul_left 2 (Nat.mul_le_mul_right t hb)
+  have hdouble : 2 * (a * s + b * t) <= 2 * h := by
+    calc
+      2 * (a * s + b * t) = 2 * (a * s) + 2 * (b * t) := by rw [Nat.mul_add]
+      _ <= 2 * (A * s) + 2 * (B * t) := Nat.add_le_add ha' hb'
+      _ <= h + h := Nat.add_le_add hAs hBt
+      _ = 2 * h := by omega
+  omega
 
 end AwanPrimitiveFan67

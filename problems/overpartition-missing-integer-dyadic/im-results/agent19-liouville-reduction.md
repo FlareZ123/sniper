@@ -62,6 +62,21 @@ multiplicities survive. Hence
 Equivalently, the parity is the product of the four corresponding Liouville
 values.
 
+## Composite discriminants remain in the odd-order sum
+
+The oddness of (h_D) does not imply that (D) is prime: (h_D) is the
+order of the ideal class above (2), not the full class number. For an
+explicit contributing example, (D=119=7\cdot17) is squarefree and
+(D\equiv7\pmod8), and
+[
+2^{5+2}=128=3^2+119\cdot1^2.
+]
+Thus (h_{119}\mid5). The only proper positive divisor of (5) is (1),
+but (2^3=8=U^2+119V^2) is impossible for (V\ge1); hence
+(h_{119}=5) exactly. This composite discriminant is therefore present in
+the (5\cdot3^e) rank family for every (e\ge0). Any all-field proof must
+retain composite (D); genus theory alone does not remove them.
+
 ## What this does and does not settle
 
 This converts the principal-(D=7) obstruction into the parity of the total
@@ -93,3 +108,22 @@ vanishing of the strip requires eventual period (8) of the entire
 3/5-combined rank sum. The (D=7) Liouville formula above is one component
 of this sequence; the complementary fields must be included before concluding
 that (T_b) is or is not eventually periodic.
+
+The two exact-rank factors are also a single adjacent quotient, since
+[
+\frac{u_{5\cdot3^e}}{u_{5\cdot3^{e-1}}}
+=\Phi_{3^e}(\pi,\bar\pi)\,\Phi_{5\cdot3^e}(\pi,\bar\pi).
+]
+Therefore the same sector formula can be written more compactly as
+[
+G_{119}(5\cdot3^e)=
+2\,\Omega\!\left(\left|\frac{u_{5\cdot3^e}}{u_{5\cdot3^{e-1}}}\right|\right),
+\qquad e\ge1,
+]
+and its four-term strip contribution is
+[
+C_{119}(a)\equiv
+2\sum_{j=0}^{3}\Omega\!\left(
+\left|\frac{u_{5\cdot3^{a+2j+1}}}{u_{5\cdot3^{a+2j}}}\right|
+\right)\pmod4.
+]

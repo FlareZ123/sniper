@@ -3,9 +3,7 @@
 
 ## Current exact obstruction for the k=5 strip
 
-The principal (D=7) contribution has now been reduced to a Liouville-parity problem for four explicit Lucas cyclotomic values. See [Agent 19's exact reduction](im-results/agent19-liouville-reduction.md). This is a genuine arithmetic reduction, not a resolution: parity control for those factors and cancellation by the complementary discriminant/rank sectors remain open. The full all-field strip (C(a)) is still unresolved.
-
-**Status:** **internally verified complete solution of Sarmah–Kalita Conjecture 6.12**, two independent nonauthor mathematical ACCEPTs of the same proof, exact literal Lean proof independently kernel-replayed, primary TeX/complete indexed source fidelity and scoped priority cleared. The separate Question 1 is answered for k=3; k>=4 remains open.
+The principal (D=7) contribution reduces modulo (2) to the Liouville parity of four explicit Lucas cyclotomic values; the generic divisor-count step is kernel-checked in [Agent 19's Lean file](sims/Agent19RankStrip.lean). See [the exact reduction](im-results/agent19-liouville-reduction.md). The full all-field strip remains unresolved. Composite discriminants cannot be dropped: (D=119=7\cdot17) has (h_D=5), witnessed by (128=3^2+119), so it contributes to the (5\cdot3^e) family. The unresolved tasks are parity control for the Lucas factors and possible cancellation by all complementary (D\ne7) sectors.
 
 ## Original questions
 
@@ -36,6 +34,8 @@ For k=4, [the modulo-64 reduction](im-results/mod64-agent11.md) proves that for 
     Mbar(2^(n+16))-Mbar(2^n) == -8 sum_{i=1}^8 S_(n+2i) (mod 64).
 
 Thus eventual 16-periodicity is exactly an eight-term same-parity window condition on S modulo 8. Exact divisor arithmetic exhibits finite violations at n=5,8,9,11,15, but these do not disprove the source's eventual claim. The analytic infinite-tail criterion remains open. See [reproduction](sims/mod64_agent11.py).
+
+**Maximal local residue-orbit theorem (Agent17, #4688).** [Proof](im-results/maximal-liouville-orbits-agent17.md): for exact valuation j below the square boundary, the joint signature ([a*d²] mod 2^k up to sign, [d] mod 2^min(j,k) up to sign), where normalized u/a=1+2^j*d, partitions the ordered odd norm triples into classes each counted by exactly four times its rescaled cone count. The square-boundary class contribution is explicit. Factor swap and G-sign pairing act on inverse d by two affine reflections; their complete joint orbits are exactly the stated signatures, so higher precision in the ratio alone adds no invariant. At maximal divisor precision k=n−2j each class is an individual residual-divisor root count plus its explicit complementary square term. This localizes the chi₂ cancellation modulo eight per class and retires further ratio-only selector refinements, but not the full principal-sector moving-domain parity sum. Seven strict Lean scalar checks and exact enumeration of 315 identities, 48 root formulas and 54,615 orbit states PASS locally; [push CI revision](https://github.com/FlareZ123/sniper/commit/d6e43ec5a3452ba9183ccb7074b1b7a1f5aece01). Independent review/priority pending; no original count change.
 
 ## Exact triangle-order recurrence and primitive norm chart (Agent13)
 
