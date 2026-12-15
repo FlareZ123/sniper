@@ -15,12 +15,12 @@ jobs:
       max-parallel: 4
       matrix:
         include:
-          - {K: 4, k: 2}
-          - {K: 4, k: 4}
-          - {K: 4, k: 6}
-          - {K: 6, k: 2}
-          - {K: 6, k: 4}
-          - {K: 6, k: 6}
+          - {cut: 4, root_degree: 2}
+          - {cut: 4, root_degree: 4}
+          - {cut: 4, root_degree: 6}
+          - {cut: 6, root_degree: 2}
+          - {cut: 6, root_degree: 4}
+          - {cut: 6, root_degree: 6}
     env:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
@@ -32,13 +32,13 @@ jobs:
       - run: python -m pip install numpy==2.3.5
       - name: Exact minimum-nine-shore envelope
         run: |
-          python -u problems/nonbacktracking-stationary-hitting/sims/cap20_separated_agent87.py --K ${{ matrix.K }} --k ${{ matrix.k }} --nr 9
-          python -u problems/nonbacktracking-stationary-hitting/sims/cap20_separated_agent87.py --K ${{ matrix.K }} --k ${{ matrix.k }} --nr 11
+          python -u problems/nonbacktracking-stationary-hitting/sims/cap20_separated_agent87.py --K ${{ matrix.cut }} --k ${{ matrix.root_degree }} --nr 9
+          python -u problems/nonbacktracking-stationary-hitting/sims/cap20_separated_agent87.py --K ${{ matrix.cut }} --k ${{ matrix.root_degree }} --nr 11
       - name: Balanced minimum four-cut with no minimum nine-shore
-        if: matrix.K == 4
-        run: python -u problems/nonbacktracking-stationary-hitting/sims/cap20_separated_agent87.py --K 4 --k ${{ matrix.k }} --nr 10
+        if: matrix.cut == 4
+        run: python -u problems/nonbacktracking-stationary-hitting/sims/cap20_separated_agent87.py --K 4 --k ${{ matrix.root_degree }} --nr 10
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cap20-separated-${{ matrix.K }}-${{ matrix.k }}
+          name: cap20-separated-${{ matrix.cut }}-${{ matrix.root_degree }}
           path: cap20-separated-*.json
