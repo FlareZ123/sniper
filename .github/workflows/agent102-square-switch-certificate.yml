@@ -1,0 +1,25 @@
+name: Agent 102 rigorous switch-cycle global optimum certificate
+on:
+  push:
+    branches:
+      - ci/agent102
+    paths:
+      - 'problems/square-random-lines-largest-cell/sims/switch_cycle102.cpp'
+      - '.github/workflows/agent102-square-switch-certificate.yml'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/square-random-lines-largest-cell/sims/switch_cycle102.cpp
+          sparse-checkout-cone-mode: false
+      - name: Compile strict IEEE interval checker
+        run: g++ -O3 -std=c++17 -fno-fast-math -ffp-contract=off -frounding-math -Wall -Wextra 'problems/square-random-lines-largest-cell/sims/switch_cycle102.cpp' -o /tmp/switch_cycle102
+      - name: Verify root, local spectral certificate and exhaustive interval cover
+        run: /tmp/switch_cycle102
