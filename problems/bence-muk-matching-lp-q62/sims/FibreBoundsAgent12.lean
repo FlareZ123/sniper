@@ -1,5 +1,52 @@
 import Lean.Elab.Tactic.Omega
 
+namespace PackedDigits
+
+/-- Little-endian base encoding of a finite coefficient list. -/
+def encode (base : Nat) : List Nat -> Nat
+  | [] => 0
+  | c :: cs => c + base * encode base cs
+
+/-- Repeated Euclidean remainders recover the low-order digits. -/
+def decode (base : Nat) : Nat -> Nat -> List Nat
+  | _, 0 => []
+  | value, n + 1 => value % base :: decode base (value / base) n
+
+theorem encode_mod (base c : Nat) (cs : List Nat) (hc : c < base) :
+    encode base (c :: cs) % base = c := by
+  simp [encode, Nat.mod_eq_of_lt hc]
+
+theorem encode_div (base c : Nat) (cs : List Nat)
+    (hbase : 0 < base) (hc : c < base) :
+    encode base (c :: cs) / base = encode base cs := by
+  have hmod := encode_mod base c cs hc
+  have hdiv := Nat.div_add_mod (encode base (c :: cs)) base
+  rw [hmod] at hdiv
+  have hdiv' : base * (encode base (c :: cs) / base) + c = c + base * encode base cs := by
+    simpa [encode] using hdiv
+  have hmul : base * (encode base (c :: cs) / base) = base * encode base cs := by
+    apply Nat.add_left_cancel (n := c)
+    simpa [Nat.add_comm] using hdiv'
+  exact Nat.mul_left_cancel hbase hmul
+
+/-- If every coefficient is smaller than the base, decoding is exact. -/
+theorem decode_encode (base : Nat) (xs : List Nat) (hbase : 1 < base)
+    (hcoeff : forall c, c ∈ xs -> c < base) :
+    decode base (encode base xs) xs.length = xs := by
+  induction xs with
+  | nil => simp [decode, encode]
+  | cons c cs ih =>
+      have hc : c < base := hcoeff c (by simp)
+      have htail : forall a, a ∈ cs -> a < base := by
+        intro a ha
+        exact hcoeff a (by simp [ha])
+      change encode base (c :: cs) % base ::
+        decode base (encode base (c :: cs) / base) cs.length = c :: cs
+      rw [encode_mod base c cs hc, encode_div base c cs (by omega) hc]
+      exact congrArg (List.cons c) (ih htail)
+
+end PackedDigits
+
 namespace FibreBoundsAgent12
 
 /-- Each positive gap factor is one plus a nonnegative excess. -/
@@ -55,7 +102,7 @@ theorem gap_multiplicity_bounds (r : Nat) (excess : List Nat)
   · have h := one_plus_sum_le_prod excess
     rw [hsum] at h
     omega
-  · rw [hsum]
+  · rw [← hsum]
     exact prod_one_add_le_two_pow_sum excess
 
 end FibreBoundsAgent12
