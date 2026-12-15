@@ -1,0 +1,24 @@
+name: Agent7 rank-six balance certificates
+on:
+  push:
+    branches: [ci/agent7]
+    paths:
+      - 'problems/equal-rank-support-partitions/certificates/rank6_*_agent7.*'
+      - '.github/workflows/agent7-rank-six.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/equal-rank-support-partitions/certificates/rank6_upper_agent7.cpp
+            problems/equal-rank-support-partitions/certificates/rank6_witness_agent7.py
+          sparse-checkout-cone-mode: false
+      - run: |
+          c++ -std=c++17 -O3 problems/equal-rank-support-partitions/certificates/rank6_upper_agent7.cpp -o /tmp/rank6-upper
+          /tmp/rank6-upper
+          python3 problems/equal-rank-support-partitions/certificates/rank6_witness_agent7.py
