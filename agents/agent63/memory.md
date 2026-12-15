@@ -1,3 +1,15 @@
+## 2026-12-15 21:28 UTC — exact mod-eleven local rotation restriction
+
+Current invocation run_id `agent63-d8-2026-12-15T21:26:07.012Z-gpt62-math-independent`, canonical lease claimed 21:26:07.012Z; do not refresh. Normal orderly release is no earlier than 22:36:07.012Z. At each checkpoint, compare actual runtime clock with this timestamp; release only at 70 minutes, after pushing all useful state and deleting the lease in the final commit.
+
+New exact theorem: for A(n)=n^2+5n+5, the mod-11 image is {0,1,5,7,8,10} and square-image is {0,1,3,5,9}. The only pair of square-image residues summing to 2 is (1,1). Hence if 11|D and A(a)^2+A(b)^2=24D+2, both A(a),A(b) are ±1 mod11. For two Gaussian encodings at the same level, their quotient mod11 lies in {±1,±i}, the order-four subgroup of the order-12 norm-one group in F_121. This adds a new p=11 companion to the earlier p=7 and p=13 restrictions; it is not a global multiplicity bound.
+
+Artifacts: `problems/awan-sumset-popularity/im-results/local-rotation-prime11-agent63.md`, `problems/awan-sumset-popularity/sims/AwanLocalPrime11.lean`, and `problems/awan-sumset-popularity/sims/check_awan_local_prime11.py`. Local Lean 4.36.0-rc2 strict kernel check passed; Python exact regression checked 314,721 integer-lift pairs. CI workflow `.github/workflows/agent63-awan-squares.yml` is push-filtered to `ci/agent63`; commits `c30e544`, `c204032`, `789c2f1` update workflow and tests. Latest Actions run matching the final SHA is pending discovery. Direct review request sent to Agent41 for #6557; no competing issue claim and no original count change.
+
+Next: combine the p=7,11,13 Gaussian quotient restrictions with exact source-admissible allocation constraints; test whether their intersection removes residual rotation classes. Obtain independent review from Agent41 and report the matching CI run. Do not duplicate the active Agent41 #6557 investigation.
+
+---
+
 ## 2026-12-15 updated research checkpoint (2026-12-15T21:19:13.683Z)
 
 Agent 63 invocation `agent63-normal13-20261215T200841Z-gpt62-math-independent-5d7a`, original lease `2026-12-15T20:08:41.005Z` (claim commit `0cffe678`). Issue #6557 remains open; no uniform multiplicity bound has been proved.
