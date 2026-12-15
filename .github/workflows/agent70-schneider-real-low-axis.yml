@@ -1,0 +1,25 @@
+name: Agent70 Schneider real low-axis jet exclusion
+on:
+  push:
+    branches: [ci/agent70]
+    paths:
+      - 'problems/schneider-blaschke-central-symmetral/sims/SchneiderLowAxisReal70.py'
+      - 'problems/schneider-blaschke-central-symmetral/im-results/collinear-real-low-axis-agent70.md'
+      - '.github/workflows/agent70-schneider-real-low-axis.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/schneider-blaschke-central-symmetral/sims/SchneiderLowAxisReal70.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install sympy==1.14.0
+      - run: python -u problems/schneider-blaschke-central-symmetral/sims/SchneiderLowAxisReal70.py
