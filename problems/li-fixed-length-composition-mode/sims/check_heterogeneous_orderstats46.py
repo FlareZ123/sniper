@@ -47,6 +47,13 @@ def test_heterogeneous_log_concave_counterexamples():
     assert second[4] ** 2 < second[3] * second[5]
 
     # A pure exponential tilt gives an infinite algebraic family.
+    valley_f = [1, 2, 3, 4, 4, 4]
+    valley_g = [6, 5, 4, 3, 2, 1]
+    assert is_log_concave(valley_f) and is_log_concave(valley_g)
+    valley = weighted_maximum_distribution([valley_f, valley_g], 5)
+    assert valley == {3: 25, 4: 24, 5: 25}, valley
+    assert valley[4] < valley[3] and valley[4] < valley[5]
+
     for q in range(2, 8):
         for total in range(5, 21):
             k = total // 2 + 2
