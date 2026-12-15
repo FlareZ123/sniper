@@ -17,14 +17,14 @@ This remains valid for Lipschitz support functions by weak differentiation and p
 Fix multiplier lambda>=4; put nu=sqrt(1/4-1/lambda), T(t)=tanh(nu log(1/t)), V(t)=sqrt(t)/cosh(nu log(1/t)). I independently obtained the following relaxed two-arc actions using the butterfly area identity; the support formulas above give the same result and make the nonsmooth extension immediate.
 
 For opposite-side switch endpoints u,v, use signed support f on [-v,u], f(-v)=0,f(u)=u, and the same corner-gap conversion f(s)-s on negative slopes. The two probability terms (in P normalization) give u+v-u^2+2 integral f. The two deficit terms (in A normalization) give v+integral f'^2, since the axial gap cancels the seam derivative cross term. The strict Dirichlet maximization of 2 integral f-lambda integral f'^2 has parabola f=linear chord+(s+v)(u-s)/(2lambda). Substitution gives
-    S(u,v)=(1-lambda/4)(u+v)+uv-lambda(u-v)^2/[4(u+v)]+(u+v)^3/(12lambda).
+    S_raw(u,v)=(1-3lambda/4)(u+v)+uv-lambda(u-v)^2/[4(u+v)]+(u+v)^3/(12lambda).
 For adjacent-side switches u,v, concatenate the second support chart by h(s)=s*h_other(1/s), on s in [u,1/v], endpoints u and 1. The derivative-energy conversion uses (h-sh')^2/s^2=h'^2-(h^2/s)'; the common diagonal gap cancels. Set x=log s, F=h/sqrt(s). The action becomes lambda(u+v)/2-lambda integral(F'^2+nu^2 F^2), over x in [log u,-log v] with endpoint values sqrt(u),sqrt(v). Solve F''=nu^2 F. On each half the energy with central value z is nu*u*T(u)+(nu/T(u))(z-V(u))^2, or its v analogue. Minimizing over z gives
-    C(u,v)=lambda(u+v)/2-lambda*nu[uT(u)+vT(v)]
+    C_raw(u,v)=lambda(u+v)/2-lambda*nu[uT(u)+vT(v)]
             -lambda*kappa(u,v)[V(u)-V(v)]^2,
     kappa(u,v)=nu/[T(u)+T(v)].
 The limit at nu=0 is kappa=1/(-log(uv)); only interior switches are needed, and endpoint limiting inequalities are used for coverage. Both relaxed actions have unique maximizers (fixed endpoints, strict negative derivative energy). The other convexity constraints can safely be dropped for an upper bound.
 
-Subtracting each action from the average of its diagonal actions yields the exact pair penalties. With
+Transfer the linear term lambda(u+v)/2 from every adjacent action to every opposite action: set S=S_raw+lambda(u+v)/2 and C=C_raw-lambda(u+v)/2. Each vertex occurs once in each edge color, so the total is unchanged. The shifted S equals (1-lambda/4)(u+v)+uv-lambda(u-v)^2/[4(u+v)]+(u+v)^3/(12lambda), and shifted C=-lambda*nu[uT(u)+vT(v)]-lambda*kappa(u,v)[V(u)-V(v)]^2. Subtracting each shifted action from the average of its diagonal actions yields the exact pair penalties. This transfer was implicit in the first checkpoint f2d111f8; here it is explicit. Equation (1), the certificate, its hashes, and the theorem are unchanged. With
     phi(t)=(1-lambda/4)t+t^2/2+t^3/(3lambda)-lambda*nu*t*T(t)
     c(u,v)=1/2+lambda/[4(u+v)]+(u+v)/(4lambda),
 the central bound at A=1 is
