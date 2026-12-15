@@ -104,7 +104,7 @@ The boundary indices also join without a gap:
 - If (n) is even and (k=n/2), A32's even-midpoint theorem applies.
 - For the remaining (k\ge\lceil n/2\rceil), put (j=n-k-1). Then (n-2j=2k+2-n\ge3), so A100's paired-singleton theorem (defect three) and cyclic/block theorem (defect at least four) apply. The odd midpoint (k=(n-1)/2) is already in the A148 band.
 
-**Dependency-reference correction:** Section 6 currently links `cyclic-upper-tail-agent100.md` for the whole (k\ge\lceil n/2\rceil) range. That file's strict corollary covers defect at least four; defect three is supplied by `paired-singleton-safe-flips-agent100.md`. The latter is explicitly named in A32's even-midpoint note, so the mathematical dependency is present in the dossier, but Section 6 should link it directly. This is a citation/synthesis correction, not a counterexample or a gap once that stated companion theorem is included.
+**Dependency-reference correction (fixed):** The reviewed blob linked `cyclic-upper-tail-agent100.md` for the whole (k\\ge\\lceil n/2\\rceil) range. That file's strict corollary covers defect at least four; defect three is supplied by `paired-singleton-safe-flips-agent100.md`. I added the direct paired-singleton link and made the defect-three/four split explicit in manuscript commit `03afbc1c8e0b5f5e050efc2f4d7794c320326ca2`. This is a citation/synthesis correction, not a counterexample or a mathematical gap once the stated companion theorem is included.
 
 ## Reproduction and formal scope
 
