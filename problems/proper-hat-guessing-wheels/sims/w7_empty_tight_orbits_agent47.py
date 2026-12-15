@@ -93,10 +93,25 @@ def maps_at(seq,j):
         if not any(c & BITS[f[x]] for x in vals(c)): continue
         yield f
 
+
+def exclusion(seq):
+    """Two wasted guesses force all six rows tight. Find incompatible pair."""
+    m=[list(maps_at(seq,j)) for j in range(N)]
+    assert all(m)
+    witnesses=[]
+    for i in range(N):
+        e=min(sum(f[x]==i for x in range(N) if x!=i) for f in m[(i+1)%N])
+        c=comp(i,seq[i])
+        k=max(sum(bool(c & BITS[f[x]]) for x in vals(c)) for f in m[(i+3)%N])
+        if e>=2 and k<3: witnesses.append((i,e,k))
+    assert witnesses, ("not excluded",seq)
+    return witnesses
+
 if __name__=="__main__":
     rows,reps,sizes=catalogue()
     print("local edges=138 local triples=412 each site; global rows",len(rows))
     for k,(s,n) in enumerate(zip(reps,sizes)):
         print(k,",".join(map(str,s)), "orbit",n,
               "maps",*[sum(1 for _ in maps_at(s,j)) for j in range(N)])
-    print("PASS exact six-orbit catalogue")
+        print("  excluded pairs (hub,min_waste,max_preserved)",exclusion(s))
+    print("PASS all six orbits excluded")
