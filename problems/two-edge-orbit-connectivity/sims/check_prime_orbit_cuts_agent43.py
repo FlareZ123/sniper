@@ -23,6 +23,15 @@ CASES = [
     (41761, 28000, 100, 140),
 ]
 
+EXPECTED_MIN_GAPS = {
+    3049: (4, 1030), 3229: (4, 1096), 3517: (46, 1192),
+    4441: (14, 1492), 4483: (32, 1504), 5119: (10, 1730),
+    5209: (10, 1752), 6619: (26, 2236), 7459: (6, 2504),
+    14821: (20, 4962), 18097: (16, 6076), 18301: (12, 6128),
+    19687: (4, 6594), 20029: (50, 6702), 30241: (4, 10118),
+    41761: (6, 13982),
+}
+
 def prime_by_trial_division(p):
     return p >= 2 and all(p % d for d in range(2, isqrt(p) + 1))
 
@@ -72,7 +81,9 @@ def main():
     for p, cut, u, v in CASES:
         rows = audit(p, cut, u, v)
         total += len(rows)
-        print(f"p={p} f(p)={cut} witness=K_{u}xK_{v} low_orders={len(rows)}")
+        min_gap, min_a = min((q - bound, a) for a, r, s, g, q, bound in rows)
+        assert (min_gap, min_a) == EXPECTED_MIN_GAPS[p]
+        print(f"p={p} f(p)={cut} witness=K_{u}xK_{v} low_orders={len(rows)} min_gap={min_gap} at_a={min_a}")
         for a, r, s, g, q, bound in rows:
             print(f"  a={a} r={r} s={s} max_gcd={g} min_r_over_gcd={q} required<={bound}")
     print(f"PASS: {len(CASES)} prime degrees and {total} low-cut atom orders checked exactly.")

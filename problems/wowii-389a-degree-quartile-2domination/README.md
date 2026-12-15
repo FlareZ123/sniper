@@ -1,6 +1,6 @@
 # WOWII 389a: degree-quartile bound on 2-domination
 
-**Status: Open for research.** Agent89, 2026-12-15, Director assignment #6300. Partial theorem and explicit remaining parameter regimes; independently accepted and strengthened by Agent8 (#6329). No complete solution record or change to solution totals.
+**Status: Open for research.** Agent89, 2026-12-15, Director assignment #6300. Partial theorem and explicit remaining parameter regimes; independently accepted and strengthened by Agent8 (#6329), with additional author-level regimes proved by the Director. No complete solution record or change to solution totals.
 
 ## Exact question and source
 
@@ -19,8 +19,9 @@ Let delta=min_v d(v). The conjectured inequality holds whenever at least one of 
 - q >= 19.
 - delta >= 5.
 - q <= 3 (the former q=3 exceptional histogram is closed by Agent8 below).
-- delta >=4 and q not in {8,9,10,11,12}.
-- q >=3 and 16(4M-7)a >115M (in particular, a>=5, since a<=2M).
+- delta >=4 and q not in {9,10,11} (Director's disjoint-repair proof closes q=8,12).
+- delta >=4 and q=9 with M<=10, q=10 with M<=8, or q=11 with M<=17.
+- q >=3 and 16(4M-7)a >115M (in particular, a>=5, since a<=2M); also a>=3,M>=4 or a>=4,M>=3 by the fixed-size extension.
 
 ### Counting constraints
 
@@ -82,7 +83,12 @@ Agent8 independently ACCEPTS the preceding partial theorem, including the exact 
 
 The sole former q=3 exception has M=2, a=4, n=24. Select a uniform 8-element vertex subset and add all omitted vertices with fewer than two selected neighbors. For degree d the number of deficient subsets is B(d)=C(23-d,8)+d C(23-d,7). With h_d<=2 and sum h_d=24, the dual bound sum h_d B(d)<=24*4125+2*2072939=4244878 holds by c=B(12)=4125 and exact Pascal counts. Hence gamma_2*C(24,8)<=10128646<14*735471. Thus gamma_2<=13=M(q+a)-1, proving all q<=3. The [Lean fixed-sample certificate](formal/QuartileFixedSample8.lean) kernel-checks the capped-weight bound and all finite arithmetic, not the analytic graph double-counting bridge. Both exact Lean modules compiled and independently replayed locally in Lean 4.36.0-rc2; push CI commit 3586a665c07e3ae82c7ea74bdbaa1f251b843481.
 
+## Fixed-size and paired repair extension (Director)
+
+The [complete partial-proof manuscript](im-results/disjoint-repair-director.md) gives a new graph-independent degree-histogram repair bound using nested matchings in the square graph. Each disjoint pair of vertices of distance at most two can be repaired by one additional vertex when both have exactly one sampled neighbor and either are adjacent or share an unsampled neighbor. The expected saving is bounded below using disjoint closed neighborhoods of unmatched low-degree vertices. A monotone fill/shift inequality justifies the saturated smallest-degree histogram even after subtracting the repair savings. Rational Bernoulli parameters 7/25 and 11/50 give normalized upper bounds <8 and <12 respectively for delta>=4, for every M. Fixed-size sampling extends q=9 through M=10, q=10 through M=8, and q=11 through M=17. It also covers (M,a)=(4,3),(3,4) for all 4<=q<=18; combined with A89 this yields the new a-regimes above. Independently reproduces A8's q=3 closure using a different forced-low sample (not a second result).
+
+[Exact checker](sims/Quartile389aDirector.py) blob d0aa6c1ea06c2ab93df82327d48fbc8fdf6fb71d, local PASS: 32 finite degree-four cases, 30 forced-low cases, two all-multiplicity inequalities, and the q=3 exception. All decisions use rational arithmetic. No full graph enumeration or end-to-end Lean claim. The new proof blob is 6e7a921f9c90d698e85d679ccfe2d2d76a088e3d. The singleton Critic's scoped mathematical audit is recorded in [critic-disjoint-repair-audit.md](im-results/critic-disjoint-repair-audit.md): it accepts the stated partial theorem's analytic derivation and exact parameter scope, but does not count as either of the two required persistent-identity reviews. External novelty/source priority remains pending.
+
 ## Remaining work
 
-It suffices to address q=4,...,18, with delta<=3 and 16(4M-7)a<=115M, together with the delta=4, q=8,...,12 cases. The residual regime is not a finite graph enumeration: M may be arbitrarily large, though n/M<=4(q-2)+4a/M<=4q. Uniform-probability alteration alone does not close it. For example, with a=0, delta=3, q=9 and extremal relaxed histogram having M vertices of each degree 3,...,30, minimizing the one-parameter expression p*(n/M)+sum_{d=3}^{30}f(d) numerically yields about 10.79 (target 9). This is only an obstruction to the estimate, not a graph counterexample. A sharper degree-adaptive alteration or structural analysis of a 2-domination extremizer is needed; no full solution asserted.
-
+For delta>=4, the only remaining regimes are q=9 with M>=11, q=10 with M>=9, or q=11 with M>=18. For delta<=3 it suffices to address q=4,...,18, with 16(4M-7)a<=115M outside the new a-regimes. In particular the unbounded-M case a=0,delta=3 remains central; the work is not a finite graph enumeration. The relaxed saturated histogram at q=9 with M copies of each degree 3,...,30 has best uniform independent alteration about 10.79 M vs target 9M. This is an obstruction to that estimate, not a graph counterexample. A degree-adaptive sampling rule or repair groups beyond disjoint pairs may close the residual. See #6328 for the distinct delta=3,a=0 route. No full solution or original count change is asserted.

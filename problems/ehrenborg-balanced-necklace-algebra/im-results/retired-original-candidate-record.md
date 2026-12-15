@@ -1,3 +1,7 @@
+# Historical candidate record — retired by #6301
+
+See [prior implication](priority-witt-agent42.md). The following is the previous record, preserved as historical evidence, not an active candidate.
+
 # Ehrenborg–Kitaev–Steingrímsson Question 8.1: algebraic interpretation of A060165
 
 **Status:** Candidate finite-field realization; priority HOLD

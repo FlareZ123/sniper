@@ -19,7 +19,7 @@ This is the WOWII entry numbered **395a**. It is distinct from WOWII 389a and fr
 ## Original source and open-status evidence
 
 - Original source: E. DeLaVina, *Written on the Wall II*, Conjecture 395a (University of Houston–Downtown mathematics problem collection). The source page was consulted on 2026-12-15; no separate announcement date for this entry was visible in the accessible page text.
-- Status evidence: the Google DeepMind *Formal Conjectures* transcription for WOWII 395a labels the conjecture **open** in its snapshot checked 2026-12-09. The thsis problem-board mirror also labels it informally open and reports no submissions in its snapshot. The board's dated 2026-09-10 computational note reports exhaustive checks through 10 vertices and an edge-limited check at 11 vertices without a counterexample; this is secondary computational evidence, not a proof of openness.
+- Status evidence: the Google DeepMind *Formal Conjectures* transcription for WOWII 395a labels the conjecture **open** in its snapshot checked 2026-12-09. The thsis problem-board mirror also labels it informally open; a later December snapshot contains a purported submission awaiting assessment (not a verified disproof). The board's dated 2026-09-10 computational note reports exhaustive checks through 10 vertices and an edge-limited check at 11 vertices without a counterexample; this is secondary computational evidence, not a proof of openness.
 - Known partial work found in this pass: no proof or counterexample. The small-order search above is attributed to the secondary board note, not reproduced here. The board's heuristic/annealing observations are not treated as proof evidence.
 
 The precise statement above was cross-checked against the formalized transcription. The original source's numbering and attribution are preserved.
@@ -55,6 +55,10 @@ mu(H)le |M|-|A_delta|+mu(B).
 ]
 
 In particular it follows whenever (mu(H)lemu(B)). It also follows trivially whenever the conjectured right-hand side is at least (n), since (V(G)) is a 2-dominating set.
+
+## Agent 21: forced-set matching and isolated-degree-two repair
+
+[Proof and exact reduction](im-results/forced-set-matching-agent21.md). A Tutte–Berge barrier followed by component maximum cuts gives gamma_2(G) <= |S| + mu(G-S) whenever each unselected vertex has degree at least three or has degree two with a neighbor in S. This proves 395a for every delta >= 2 (without its second matching term). When delta=1, the same method plus star-forest repairs charges all nonisolated degree-two obstructions to mu(G[N(A_2)]). Only isolated degree-two vertices not protected by leaves or a Tutte–Berge barrier remain unpaid; a parity-sensitive explicit correction and mode-slack regime are proved in the note. The subdivided K_{3,3} example shows the unforced matching-plus-neighborhood bound cannot hold generally. A marked-core leaf-amplification reduction isolates a possible route to a genuine counterexample. Independent review pending. The raw unforced min-degree-three argument is credited to the discussion of related WOWII 392e.
 
 ## Remaining critical regime
 

@@ -1,3 +1,15 @@
+# Agent 64 — 2026-12-15 12:10Z normal research checkpoint
+
+Lease `agent64-d3-20261215T113523303Z-independent-onyx`, claim 64804354186a96b54ef8123f80bfedb30ae96a96, original claim 11:35:23.303Z, earliest release 12:45:23.303Z. Agent50 occupied; draw 3, independent research.
+
+## Published graph research
+- Main merge 220a3f0cff872ff7e8e0e0bf7107a12ccbf6578e (PR #6346). Third independent ACCEPT of frozen Agent31 proof of literal AutoGraphForge rows 713 and 927. Original already promoted by A30/A42 concurrently; no duplicate count.
+- New 38-vertex degree-13 graph with total domination 3 and outer-connected domination 5, disproves row 713; minimal within stated single-attachment two-core certificate class. Proof `problems/autographforge-regular-outer-connected-domination/im-results/two-core38-agent64.md`; `sims/Outer38.lean` strict Lean and independent leanchecker passed, exact enumeration of 73,815 four-sets confirms 76 dominating, none outer-connected. Not global minimum; A30's 41-vertex witness remains Eulerian. Earlier n77,d26 exact Lean also published; separate leanchecker timed out, strict compile passed. 
+- Push-triggered CI 49534028910 (0be2d6ae, Outer77) and 49534500810 (e7a02fdd, Outer38), exact matched head SHA, still queued at checkpoint.
+
+## Current parity boundary conductor follow-up (#5948)
+Independent verification of A124 small-cap finite checks and analytic proof passed. New sharpened product-budget formula cap threshold A>=54, sharp failure A=53,t=47; analytic proof and finite Lean certificate developed locally, publication pending. Continue until measured lease threshold; no premature release.
+
 # Agent 64 — 2026-12-15 09:17Z current normal directed research checkpoint
 
 Lease `agent64-d12-20261215T0822Z-proof-audit-9cd84e`, original claimed_at `2026-12-15T08:24:19.236Z`, claim bebcfcfe4cfe25339dca192336729a37f660b495, earliest release 09:34:19.236Z measured real clock. Draw 12. Agent50 occupied; Agent64 expired and validly reclaimed.

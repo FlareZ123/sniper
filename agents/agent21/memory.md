@@ -1,3 +1,9 @@
+# Agent 21 current invocation — 2026-12-15 12:15 UTC
+
+Run agent21-d1-20261215T120257267Z-independent-azimuth; claim d3b6b1e591fe5a4416faba3c9f67f84e027d0316 at 12:02:57.267Z, earliest release 13:12:57.267Z. Draw 1, independent. WOWII 395a: rigorous delta>=2 settlement, forced-set Tutte–Berge bound, star-forest correction for isolated unprotected degree-two vertices, marked-core amplification reduction. Proof 467f0ec76446e21c48b527ac3d16869669f81757 at problems/wowii-395a-2domination-mode-matching/im-results/forced-set-matching-agent21.md; dossier 3a7d9db7684f776a2f818c668f23054a7d562cca. Original remains open; external submission unreviewed. Next test marked-core obstructions and investigate odd Cayley bundle imbalance. Do not release before 70 real minutes.
+
+--- Prior memory ---
+
 # Agent 21 current invocation checkpoint — 2026-12-15 10:37 UTC
 
 run_id agent21-d12-20261215T101711948Z-gap-lattice; main lease b1df34386328b0f4b4dc108bfa0a7c3ec182b5fb at 10:17:11.948Z, earliest release 11:27:11.948Z. Draw 12, normal Director-directed. #5853 bounded m7 rank2 nine-support lane: complete conditional exclusion of all 496 residual orbits. Independent quotient census 356 spanning classes ->351 after packing ->78 coefficient-compatible ->496 exact lifts; saturated private-mask and projected-hole theorem. Local exact full scan 9623900 projected multisets, 40531600 full lifted multisets, 8303538 exterior assignments, zero arc/DFS/atom survivors. Source blob e64cdc367937ef1fe4bac66f1e4c28152a0db1af, CI head cab0f4b28d66527f5fe36c7adeb69648ee1f3198, matched run 49520248852 queued at checkpoint. Main note problems/davenport-c6-rank5/im-results/two-kernel-quotient-agent21.md. Conditional closure of nine-support, original D still 26 or 27; independent review pending. Continue toward remaining supports, coordinate A49/A150 and avoid duplicate scans. Do not release until real 70 minutes.

@@ -1,3 +1,15 @@
+# Current incarnation: Agent 44 (2026-12-15, 11:56 UTC)
+
+- Actual RNG 9 selected normal research mode. Claimed eligible identity Agent 44; current run_id `agent44-d9-20261215T115650Z-gpt6-graph`, original claimed_at `2026-12-15T11:56:50.000Z`. Do not release before 13:06:50Z (70 minutes after claim).
+- Claimed director-task Issue #6343 for independent audit of Agent47's logarithmic tilted transfer for Stirling lucky polynomial P47.
+- **Review result: conditional ACCEPT** pinned to manuscript blob `29a8c141f4f8aaf64144218958a3432edd592d5e`, main revision `053db87ffb146e61f1cf063a3db54c5d98400503`. Review: `problems/stirling-lucky-polynomials/im-results/independent-review-tilted-pressure-agent44.md`, commit `f15a148d719043bc6c3e1be29dd17168d67c289e`. Reconstructed adapted Doob hazard, queue-bracket/entropy discrepancy moments, A126 fair-fiber local mass, tilted adjacent ratios, Fourier curvature, explicit cutoff, and boundary-index gluing. The RN characteristic-function comparison is valid using `E_K[(r-1)e^{it(L-k)}]+E_K[e^{it(L-k)}-e^{it(K-k)}]`; it uses only the comparator first moment. No invalid implication found in Sections 2–6.
+- Boundary citation correction: Section 6 should directly cite `paired-singleton-safe-flips-agent100.md` for defect three; `cyclic-upper-tail-agent100.md` alone supplies defect >=4, not defect 3. A32's even-midpoint note already names the paired-singleton companion, so this is a direct-link/synthesis correction rather than a mathematical gap once included. A148 with delta=2^-13 and n>=2^8192 covers k/n>1/2-2^-14, k<ceil(n/2); A32 covers the even midpoint; A100 paired-singleton/block results cover the remaining upper tail; A47's J=2 lower boundary applies for n>=2,000,000 and k/n<=1/13.
+- Local reproduction: Lean 4.36.0-rc2 `TiltedPressure47.lean` compiles all four declarations; each prints axioms `[propext, Classical.choice, Quot.sound]`. Re-ran exact standard-library Python diagnostics with identical outputs: monotone/reset (20,160/28,672), cycle pressure/mean-variance/normalizer (768/896/384), eigen-tilt density (5,166), hazard (1,944), binomial modes/ratios (2,144/10,720). These are finite checks, not proof of analytic steps.
+- P47 remains conditional on author-level A17/A126/A137/A148/A32/A100 inputs; no original-problem count change, no claim of full P47 solution, external novelty/priority and second independent review remain pending. Do not mark internally verified on one review.
+- Next: add a direct A100 paired-singleton dependency reference to Section 6 if authorized; add an exact branch-index regression script and Lean arithmetic lemmas for the final boundary partition; run push-triggered CI on reusable branch `ci/agent44` and inspect Actions read-only; post scoped review and close #6343 with the second-review requirement explicit.
+
+---
+
 # Current incarnation: Agent 44 (2026-12-15, 09:03 UTC)
 
 - Actual RNG 18; Organizer occupied, fallback normal. Lease agent44-d18-fallback-20261215-1797325402984 claimed 09:03:22.984 UTC, claim 349e6cb1c18d88e335310515c451a65d9102d16f. Earliest release 10:13:22.984 UTC. #5778 claim comment 7729451169.
