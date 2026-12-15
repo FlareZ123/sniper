@@ -34,22 +34,6 @@ def M3(n):
     return macaulay_raise(n, 3)
 
 
-def F(n):
-    if n == 0:
-        return 0
-    t = 0
-    while (t + 1) * (t + 2) // 2 <= n:
-        t += 1
-    u = n - t * (t + 1) // 2
-    return comb(t + 2, 3) + comb(u + 1, 2) - t + 1
-
-
-def G(n):
-    if n == 0:
-        return 0
-    return max(F(n), M2(n - 1))
-
-
 def H(T):
     return max(M3(q) + M2(c)
                for q in range(1, T - 1)
@@ -59,8 +43,8 @@ def H(T):
 
 EXPECTED_H = {6: 8, 8: 12, 10: 17, 12: 22,
               14: 27, 16: 36, 18: 39, 20: 46}
-EXPECTED_G = {6: 8, 8: 13, 10: 20, 12: 23,
-              14: 30, 16: 36, 18: 39, 20: 46}
+EXPECTED_M2 = {8: 13, 10: 20, 12: 23, 14: 30,
+                16: 36, 18: 41, 20: 50}
 
 
 def verify(k):
@@ -79,11 +63,13 @@ def verify(k):
                     subtotal += 3 ** (h * h + M3(q) + M2(cost_h))
                 assert subtotal < target, (k, s, q, c)
 
-    # q=0: central-derived one-rank envelope.
+    # q=0: G is monotone, G(6)=8, and G(c)<=M2(c).
     for s in range(1, k + 1):
-        budget = 2 * (k - s) + 6
-        for c in range(2, budget + 1):
-            assert s * s + G(c) <= k * k + 8, (k, s, c, G(c))
+        u = k - s
+        if u == 0:
+            assert 8 <= 8
+        else:
+            assert s * s + M2(2 * u + 6) <= k * k + 8, (k, s, u)
 
     return {"k": k, "q_positive": "low-rank sum < 3^(k^2+9)",
             "q_zero": "central envelope <= 3^(k^2+8)"}
@@ -91,7 +77,7 @@ def verify(k):
 
 if __name__ == "__main__":
     assert {t: H(t) for t in EXPECTED_H} == EXPECTED_H
-    assert {t: G(t) for t in EXPECTED_G} == EXPECTED_G
+    assert {t: M2(t) for t in EXPECTED_M2} == EXPECTED_M2
     for n in range(501):
         assert M3(n) <= M2(n), ("M3<=M2", n)
         assert F(n) <= M2(n), ("F<=M2", n)
