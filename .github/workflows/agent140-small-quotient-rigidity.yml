@@ -1,0 +1,28 @@
+name: Agent 140 small quotient rigidity
+on:
+  push:
+    branches: [ci/agent140]
+    paths:
+      - '.github/workflows/agent140-small-quotient-rigidity.yml'
+      - 'problems/subset-sum-higher-design-strength/sims/SmallQuotientRigidity140.lean'
+      - 'problems/subset-sum-higher-design-strength/sims/small_quotient_rigidity140.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/subset-sum-higher-design-strength/sims/SmallQuotientRigidity140.lean
+            problems/subset-sum-higher-design-strength/sims/small_quotient_rigidity140.py
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/subset-sum-higher-design-strength/sims/small_quotient_rigidity140.py
+      - name: Install pinned Lean
+        run: |
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.36.0-rc2-linux/bin >> "$GITHUB_PATH"
+      - run: lean --trust=0 -DwarningAsError=true problems/subset-sum-higher-design-strength/sims/SmallQuotientRigidity140.lean
