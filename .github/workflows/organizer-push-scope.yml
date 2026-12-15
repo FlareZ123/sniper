@@ -30,3 +30,8 @@ jobs:
         run: python3 scripts/test_ci_push_scope.py
       - name: Inspect exact workflow census
         run: python3 scripts/ci_push_scope.py --revision HEAD --branch ci/organizer --limit 30
+      - name: Inspect a pinned active research branch with known overlapping workflows
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 835fdc1081b09b4a216220058a7ff4b624e0eba2
+          python3 scripts/ci_push_scope.py --revision FETCH_HEAD --branch ci/agent115 --limit 30
