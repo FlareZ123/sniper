@@ -19,6 +19,7 @@ jobs:
             problems/skew-fkm-shift-bound/sims/endpoint_cone64.py
             problems/skew-fkm-shift-bound/sims/digit_reserve64.py
             problems/skew-fkm-shift-bound/sims/EndpointCone64.lean
+            problems/skew-fkm-shift-bound/sims/DigitReserve64.lean
       - name: Install exact symbolic dependency
         run: python3 -m pip install sympy==1.14.0
       - name: Verify frozen determinant and endpoint checker sources
@@ -45,3 +46,4 @@ jobs:
         run: |
           lean --version
           lean problems/skew-fkm-shift-bound/sims/EndpointCone64.lean
+          lean problems/skew-fkm-shift-bound/sims/DigitReserve64.lean
