@@ -77,3 +77,37 @@ The fractional correction can be evaluated at \(t=L\) with error \(O(\log L/L^2)
 ## Exploratory cross-check
 
 Independent high-precision power-series root evaluations (not used as proof) at \(L=12,24,48\), for \(k=0,1/2,1-1/L,1\), all gave absolute refined-formula errors smaller than the leading-formula errors. For example \(L=48,k=1-1/L\), first root \(55.2110120647\), leading error \(0.151286\), refined error \(-0.00627572\); at \(k=1\), root \(55.9748618014\), leading error \(0.23246\), refined error \(-0.00680697\). This is only a numerical sanity check; the uniform statement follows from the analytic estimates above.
+
+
+## Uniform derivative and eventual strict decrease
+
+For each fixed ray \(k\), the simple first root is differentiable in \(a\). In fact
+\[
+\partial_L Z(1+e^{-L},k)=1+O(1/L),\qquad
+\partial_a Z(a,k)=-\frac{1+O(1/L)}{a-1}
+\]
+uniformly in \(0\le k\le1\). This is a separate derivative estimate, not formal differentiation of the remainder in (1).
+
+At a given large \(L\) hold \(t\) fixed in \(L+O(\log L)\), and let primes below denote \(\partial_L\). Thus \(a'=-\epsilon,\ \phi'=-\phi,\ r'=-r,\ h'=-\phi\cos\phi=O(h)\), \(c'=\phi\sin\phi=O(\epsilon^2)\), where \(h=\sin\phi,\ c=\cos\phi\). The pole term has \(L\)-derivative \(O(e^{-t}(\epsilon+\epsilon^2 t^2))\), since \(d'=O(\epsilon^2)\), the phase and its derivative are \(O(\epsilon t)\), and \(a'=O(\epsilon)\).
+
+For the resonant integral in the proof, choose \(\eta=L^{-3}\) at the point where the derivative is being estimated, but hold this cutoff constant during differentiation. After the \(x=u^a\) substitution its Cauchy kernel is
+\(P=h/(\pi((x-c)^2+h^2))\) on the fixed interval \([1-\eta,1+\eta]\). We have \(|h\partial_h P|\le P\), and \(\int_{\mathbb R}|\partial_c P|\,dx=2/(\pi h)\) by elementary integration. Hence \(\int|\partial_L P|=O(1)\). On the complement of the interval the scale derivative has mass \(O(h/\eta)\), and the shift derivative times \(c'\) has mass \(O(|c'|h/\eta^2)\), using \(|x-c|\ge\eta/2\) there. The integral of \(\partial_L P\) over all of \(\mathbb R\) is zero, so its signed integral inside the interval is \(O(\epsilon/\eta+\epsilon^3/\eta^2)\).
+
+The remaining integrand \(f=e^{-t x^{1/a}}W(x)\) satisfies \(f=e^{-t}(1+O(t\eta+\epsilon))\) on the interval and \(f'=e^{-t}O(\epsilon+\epsilon t\eta)\): the ratios of sine factors are smooth at \(\phi=0\) with derivatives \(O(\epsilon^2)\) in \(L\), the power and \(1/a\) factors have derivatives \(O(\epsilon)\), and \((x^{1/a})'=O(\epsilon\eta)\). Consequently the derivative of the resonant integral is
+\[
+O(e^{-t}(t\eta+\epsilon+\epsilon/\eta+\epsilon^3/\eta^2))
+=O(e^{-t}L^{-2}).
+\]
+Its \(t\)-derivative is \(-e^{-t}(1+O(L^{-2}))\), since \(u=1+O(\eta)\) on that interval.
+
+For the nonresonant part on \([1/2,2]\), differentiating the numerator and denominator at fixed \(u\) gives \(|\rho'|\le C(\epsilon/\eta^2+\epsilon^2/\eta^4)\). The two moving boundary terms at \(u=(1\pm\eta)^{1/a}\) have speeds \(O(\epsilon\eta)\), densities \(O(\epsilon/\eta^2)\), and weights \(O(e^{-t})\), hence are negligible. For \(u\ge2\) the denominator remains comparable to \(u^{2a}\), its relative derivative is \(O(\epsilon(1+\log u))\), and the absolute differentiated density is at most \(C\epsilon (1+\log u)u^{-b}\). These estimates show that the nonresonant integral and both its derivatives are \(o(\epsilon t^{-m})\) for any fixed \(m\).
+
+Finally on \(u\le1/2\), the derivative of the coefficient \(\sin(\nu\phi)/\pi\) is \(-\nu\epsilon(1+O(\epsilon^2))\), uniformly for \(0\le\nu\le1\) including the exact zero case. Differentiating \(u^{r+ia}/D\) gives a bound \(C\epsilon u^i(1+|\log u|)\); its integral is \(O(\epsilon(1+\log t)t^{-i-1})\). Thus the \(L\)-derivative of the small-\(u\) cut is
+\(-\epsilon[(1-k)/t+k/t^2](1+O(1/t))\). Its \(t\)-derivative is bounded by \(C\epsilon[(1-k)/t^2+k/t^3]\) by inserting one factor \(u\). All differentiations are justified for positive \(\epsilon,t\) by local integrable power/log bounds and exponential tail domination.
+
+At the first root, (2) implies \(e^{-t}=\epsilon[(1-k)/t+k/t^2](1+O(1/L))\). Combining the differentiated pole, resonance, and nonresonant/small-cut estimates gives
+\[
+F_L=e^{-t}(1+O(1/L)),\qquad
+F_t=-e^{-t}(1+O(1/L)).
+\]
+The implicit derivative \(-F_L/F_t\) proves the uniform derivative statement, and \(dL/da=-1/(a-1)\) yields the second formula. In particular every fixed ray has a strictly decreasing first time root on some common interval \(1<a<1+\epsilon_0\).
