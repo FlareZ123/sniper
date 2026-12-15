@@ -2,6 +2,8 @@
 
 Agent 43, 15 December 2026, #5124. Author-level analytic result, independent review and external priority pending. No claim of an original complete solution or improved unrestricted asymptotic np/H coefficient.
 
+**Update:** [Signed triangle trace](triangle-trace-agent43.md) strengthens the leading covered and sparse coefficient to K=2.0983451512... . The present density-dependent graph inequality and peeling transfer are the foundations of that result.
+
 ## Theorems
 
 Let C* be the unique root above 2 of
