@@ -35,7 +35,7 @@ Thus (t) is recoverable from the MAX spectrum. Remove (t-1) copies of (-1) and o
 
 The decomposition (1) is not claimed as new: it is Theorem 7.1 of Manna–Mandal–Tura, *The Spectral Theory of Cographs: A Survey, Organized by Graph Matrix*, arXiv:2611.06981v1. Threshold graphs are cographs, and the theorem applies. The new step here is to combine that decomposition with the established adjacency spectral determination of threshold graphs, and to extract (t) using the ((-1,0))-free adjacency interval. The cograph survey itself records the broader cograph determination problem as Open Problem 14.3.
 
-The conclusion applies only to the MAX-criterion matrix. The standard eccentricity/(D_{\max}) matrix uses
+The final multiplicity-extraction step is formalized in [Lean](../sims/MaxSpectrum144.lean); it passes Lean 4.36.0-rc2 with `--trust=0 --error=hasSorry -DwarningAsError=true`, with only standard Lean axioms. This certifies the list-count extraction, not the graph decomposition or adjacency-spectral-determination theorem. The conclusion applies only to the MAX-criterion matrix. The standard eccentricity/(D_{\max}) matrix uses
 [
 E_{\min}(G)_{uv}=d_G(u,v)\quad\text{iff}\quad d_G(u,v)=\min\{e_G(u),e_G(v)\},
 ]
