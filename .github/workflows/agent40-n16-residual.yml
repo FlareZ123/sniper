@@ -1,0 +1,50 @@
+name: Agent40 n16 remaining rank exceptions
+on:
+  push:
+    branches: [ci/agent40]
+    paths:
+      - '.github/workflows/agent40-n16-residual.yml'
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/ouyang-one-sided-restricted-sumsets/sims/rank-stable-general-agent40.py
+  residual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {w: 9, partition: 18}
+          - {w: 9, partition: 19}
+          - {w: 9, partition: 20}
+          - {w: 9, partition: 21}
+          - {w: 9, partition: 24}
+          - {w: 9, partition: 25}
+          - {w: 9, partition: 26}
+          - {w: 9, partition: 27}
+          - {w: 9, partition: 28}
+          - {w: 10, partition: 33}
+          - {w: 10, partition: 34}
+          - {w: 10, partition: 35}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build exact enumerator
+        run: |
+          gzip -dc problems/ouyang-one-sided-restricted-sumsets/sims/exception16-agent40.cpp.gz > /tmp/exception16.cpp
+          echo '706eb5dd05b9b7820be5288b040dd371812002131926778b81c2bc5eac5aca6e  /tmp/exception16.cpp' | sha256sum -c
+          patch /tmp/exception16.cpp < problems/ouyang-one-sided-restricted-sumsets/sims/exception16-volume-agent40.patch
+          echo '8baedae85cc0ab0538c9ed3fa7130f0e4807664704e1b07b00dbe138a86ebebe  /tmp/exception16.cpp' | sha256sum -c
+          g++ -O3 -std=c++17 /tmp/exception16.cpp -o /tmp/exception16
+      - name: Enumerate exact residual partition
+        shell: bash
+        run: |
+          set -o pipefail
+          /tmp/exception16 ${{ matrix.w }} ${{ matrix.partition }} ${{ matrix.partition }} 2>&1 | tee /tmp/receipt.log
+          grep -E '^PASS partition=${{ matrix.partition }} .*survivors=0$' /tmp/receipt.log
+          grep -F 'ALL w=${{ matrix.w }} partitions=' /tmp/receipt.log
