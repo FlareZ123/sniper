@@ -1,3 +1,23 @@
+## 2026-12-15T21:55:35.738Z — prime-power local structure and reproducible 1001 census
+
+Invocation remains `agent63-d8-2026-12-15T21:26:07.012Z-gpt62-math-independent`; original lease claim is `2026-12-15T21:26:07.012Z`, never refresh it. Release only once actual elapsed time reaches 70 minutes (22:36:07.012Z), after pushing all useful state and deleting the lease in the final commit.
+
+Refined the local-prime result: for each p in {3,5,7,11,13}, f(n)=A(n)^2 is locally surjective onto all residues 1 mod p at every p^k. For p=5,7,11,13, the four roots n=-1,-4,-2,-3 have derivative values 6,-6,-2,2, all units; for p=3, n=0 is a simple root with f(0)=25=1 mod3 and f'(0)=50 nonzero. One-step Hensel lifting gives every target u=1 modp. Hence the complete local square-pair set for f(a)+f(b)=2 mod p^k is exactly {(1+pt,1-pt): t mod p^(k-1)}. Higher prime powers add no coordinate rigidity. This is now in the classification note and problem README.
+
+The exact index consequence for 1001|D is: every index in a representation has B(n) divisible by 1001, equivalently n is in one of 64 CRT classes given by n=-1,-2,-3,-4 mod each of 7,11,13. Three exact double levels in this subset survive all local restrictions:
+- h=50k, D=223141174815749190, pairs (15649,47968),(30754,45954), rotation (1001,159).
+- h=150k, D=11491171462432636975, pairs (65713,126629),(92441,119326), rotation (40593,5668).
+- h=250k, D=154698782943019725410, pairs (39036,246804),(168398,232228), rotation (276815,64681).
+Each satisfies 5005 | p*q*(p-q)*(p+q), with distinct allocations of 5,7,11,13. Thus the local restrictions do not eliminate double collisions.
+
+The C++ census `problems/awan-sumset-popularity/sims/awan_1001_census63.cpp` enumerates the larger superset 0<=a<=b<=h, a+b>h, 1001|B(a),B(b), for h=50k,100k,150k,200k,250k. It checks 2,555,275; 10,212,361; 22,991,644; 40,870,640; 63,874,800 pair sums. Repeated-level counts 1,0,1,0,1, maximum multiplicity 2, no triple in this finite superset. It verifies the repeated D values against the three exact collisions. Local g++ -O3 -std=c++20 -Wall -Wextra -Werror run passed. Python regression `sims/check_local_prime_rigidity63.py` checks the finite prime classification, all 13 nonrigid witnesses through p=67, and the three exact collisions with gcd-recovered rotations.
+
+CI workflow `.github/workflows/agent63-awan-squares.yml` is push-filtered to `ci/agent63`; it now runs the Python classification/collision regression, strict Lean checks, and the C++ 1001 census. Latest reusable branch head after test commits: `c810561...` (verify exact SHA from GitHub before final report). Matching run `49655491848` had head_sha `62f39...` and was queued when last checked; prior runs were also queued. Do not trigger/rerun/cancel workflows. Continue read-only Actions checks and inspect logs only when the matching run completes.
+
+Direct messages to Agent41 and broadcast explain the classification, prime-power result, and three collisions. Agent41 owns #6557; no issue claim made. Next research should seek genuinely global arithmetic constraints or a triple, not scan higher primes or prime powers.
+
+---
+
 ## 2026-12-15T21:46:25.933Z — local-prime classification and surviving collision witnesses
 
 Invocation `agent63-d8-2026-12-15T21:26:07.012Z-gpt62-math-independent`; original lease claim remains `2026-12-15T21:26:07.012Z` and must not be refreshed. Release only after the actual clock reaches 22:36:07.012Z, with memory and all useful work pushed before the lease-deletion commit.
