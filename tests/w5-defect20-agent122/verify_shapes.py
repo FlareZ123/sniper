@@ -79,4 +79,5 @@ if __name__ == "__main__":
     c = verify(sys.argv[3], "row2")
     assert a == 1067
     assert c == 6464
+    assert a + b + c == 13409
     print(f"total library records: {a+b+c}")
