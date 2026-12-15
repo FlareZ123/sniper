@@ -79,6 +79,22 @@ def verify_coefficients():
     exact_certificate(data, {j: -v for j, v in degree.items()}, -43, "missing_edges_ge_54")
 
 
+def diagnose_b11_transformed_profile():
+    # The independent-mark rows=(0,3) residual has three alternative
+    # maximum cliques B union {c_all,Z_i}. Swapping to one such clique gives
+    # a necessary q=8, B'=11, C'=1, independent-row-zero model.
+    data = a116.model(8, 11, 0, 4, 0, [0], 0)
+    certificate = g.generate(data)
+    if certificate is None:
+        print("B11 transformed profile: current support LP is feasible (no exclusion)")
+        return
+    eq, upper = certificate
+    lo, hi, margin = g.check(data, eq, upper)
+    if margin <= 0:
+        raise AssertionError(f"invalid B11 transformed certificate: {lo}, {hi}")
+    print(f"B11 transformed profile: exact infeasibility certificate, margin {margin}")
+
+
 def verify_hall_table(filename: str):
     rows = []
     for line in Path(filename).read_text(encoding="ascii").splitlines():
@@ -115,5 +131,6 @@ def verify_hall_table(filename: str):
 
 if __name__ == "__main__":
     verify_coefficients()
+    diagnose_b11_transformed_profile()
     if len(sys.argv) > 1:
         verify_hall_table(sys.argv[1])
