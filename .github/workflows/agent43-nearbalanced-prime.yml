@@ -1,0 +1,22 @@
+name: Agent43 near-balanced exact prime minima arithmetic
+on:
+  push:
+    branches:
+      - ci/agent43
+    paths:
+      - '.github/workflows/agent43-nearbalanced-prime.yml'
+      - 'problems/two-edge-orbit-connectivity/sims/nearbalanced_prime43.py'
+permissions:
+  contents: read
+jobs:
+  exact-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/two-edge-orbit-connectivity/sims/nearbalanced_prime43.py
+      - run: python3 problems/two-edge-orbit-connectivity/sims/nearbalanced_prime43.py --json > nearbalanced-prime43.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nearbalanced-prime43
+          path: nearbalanced-prime43.json
