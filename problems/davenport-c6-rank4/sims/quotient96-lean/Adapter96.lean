@@ -41,8 +41,6 @@ theorem transfer (D : List V) (Fbad : V → Prop) (S : V)
   exclude l hl hD ((total_eq l).trans ht) (good_to_fullGood hg)
 
 #print axioms transfer
-end Adapter96
-
 -- Every subset-sum witness is an indexed sublist, including the empty sum.
 -- This is the converse of sublist_sum above and prevents a representation
 -- mismatch between the original Good predicate and the certificate calculus.
