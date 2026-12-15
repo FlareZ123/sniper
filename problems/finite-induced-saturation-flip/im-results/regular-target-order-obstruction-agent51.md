@@ -42,6 +42,19 @@ For `H=C5`, the theorem gives `n>=8`. At the boundary `n=8`, every vertex must h
 
 Reproduction: [exhaustive C5 search](../sims/c5_order8_exact_agent51.cpp) and [independent degree-sequence count](../sims/count_degree34_order8_agent51.cpp). Thus any finite C5-induced-saturated host, if one exists, has order at least 9. This is an exact finite computation at one order, not a proof of nonexistence at all larger orders.
 
+### Exact minimum order for the target C5
+
+The 8-vertex exhaustive exclusion above is sharp by a 9-vertex construction. Let R be the **3-by-3 rook graph**: its vertices are cells (r,c) in {0,1,2}², and two distinct cells are adjacent exactly when they share a row or a column.
+
+First, R is induced-C5-free. At each vertex of any induced cycle of length at least four, the two cycle edges must be of different types (one row edge and one column edge); otherwise the two cycle-neighbors share a row or column and form a chord. Thus the edge types alternate around every induced cycle, so its length is even.
+
+Now toggle an arbitrary pair x,y.
+
+- If x=(r,c) and y=(r,d) are adjacent in a common row, let t be either other row and e the third column. Put a=(t,c), b=(t,d), z=(r,e). On these five vertices the edges are exactly xa, ab, by, yz, zx, and xy. Deleting xy leaves the induced cycle x-a-b-y-z-x.
+- If x=(r,c) and y=(s,d) are nonadjacent (r≠s and c≠d), let t be the third row and e the third column. Put a=(r,e), b=(t,e), c'=(t,d). The five vertices induce exactly the path x-a-b-c'-y. Adding xy closes it to an induced C5.
+
+The column case in the first bullet is symmetric to the row case. Hence R is induced-C5-saturated. Combining this 9-vertex host with the order-eight exhaustive exclusion proves that the **minimum order of a finite induced-C5-saturated graph is exactly 9**. This is a complete target-specific result, not a solution of Problem 8.1's infinite-family objective; the finite order-eight computation remains part of the lower-bound proof.
+
 ### Exact reduction at the next order `n=h+3`
 
 The same degree inequalities give `k+1 <= d_G(v) <= k+2` for every vertex. Let `T` be the set of vertices of degree `k+2`, and put `t=|T|`. For a toggle witness, let `U=V(G)\\W` be the omitted triple, `t_U=|T∩U|`, and `e_U=e(G[U])`. Summing the degrees of the three vertices in `U` gives the following exact identities:
