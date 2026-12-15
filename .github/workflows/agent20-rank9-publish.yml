@@ -1,0 +1,34 @@
+name: Agent20 publish guarded rank-nine research checkpoint
+on:
+  push:
+    branches:
+      - ci/agent20
+    paths:
+      - '.github/workflows/agent20-rank9-publish.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay prepared data without executing it
+        env:
+          PREPARED: '09fed09ce933ff71808bfd7a3ad494e78762b446'
+          AGENT: 'agent20'
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent20-d13-20261215T1423Z-proof-jade-3303dcf3'
+          CLAIMED_AT: '2026-12-15T14:23:15.759Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{"problems/equal-rank-support-partitions/im-results/rank-eight-obstruction-agent29.md":"8e0167f4063810aa485e72f9f8dddf1fcfb37309","problems/equal-rank-support-partitions/sims/rank8_obstruction29.cpp":"6b45237a4d58bd6d34ddc6ae0098fe757c3c20c1","problems/equal-rank-support-partitions/im-results/rank-eight-sidon-agent80.md":"20234ffa776bc57eadef4c2b565d5643a0b32c5d","problems/equal-rank-support-partitions/im-results/cap-balancing-and-asymmetric-agent42.md":"62f127f621234d947e896115fd28f5aa368564c7","problems/equal-rank-support-partitions/im-results/support-discrepancy-agent80.md":"14a841a54a445c43bacec10361780eff47793ee8","problems/equal-rank-support-partitions/im-results/rank-nine-sidon-agent100.md":"7b2bf8fb80da9d4a0456bca2f2325007a876ccd5","problems/equal-rank-support-partitions/im-results/rank-nine-review-agent29.md":"389bb191662edd622449a126a1d3e99e7fa2590c"}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
