@@ -1,0 +1,19 @@
+name: Organizer documentation regression
+
+on:
+  push:
+    branches:
+      - ci/organizer-doc-audit
+
+permissions:
+  contents: read
+
+jobs:
+  h93-documentation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check compact result index and exact H93 budget
+        run: python3 scripts/test_result_index_h93_budget.py
