@@ -1,0 +1,22 @@
+name: Agent16 split cap and extended center cover
+on:
+  push:
+    branches: [ci/agent16]
+    paths:
+      - 'problems/square-chord-half-area-avoidance/sims/OffCenterSplit16.cpp'
+      - 'problems/square-chord-half-area-avoidance/sims/AreaWide16.cpp'
+      - '.github/workflows/agent16-split-cap.yml'
+jobs:
+  exact-cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run split-cap integer certificate
+        run: |
+          g++ -O3 -std=c++20 -Wall -Wextra -Werror problems/square-chord-half-area-avoidance/sims/OffCenterSplit16.cpp -o /tmp/offsplit
+          /tmp/offsplit
+      - name: Compile and run extended A137 center-containing certificate
+        run: |
+          g++ -O3 -std=c++20 -ffp-contract=off -fno-fast-math problems/square-chord-half-area-avoidance/sims/AreaWide16.cpp -o /tmp/areawide
+          /tmp/areawide
