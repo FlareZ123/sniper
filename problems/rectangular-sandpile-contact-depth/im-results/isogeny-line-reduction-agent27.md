@@ -79,6 +79,16 @@ As (B=(T+1)(S-R)), it follows that
 ]
 The denominator (T+1) is a unit for the allowed rows. This converts the contact depth into a generalized Wieferich/Fermat-quotient condition on a Teichmüller root of unity.
 
+There is an equivalent Frobenius-defect identity useful modulo (p^3). Since (T^q=T), (S^q=S), and (Bin p\mathcal O),
+[
+B^q-B=S\bigl((T+1)^q-(T+1)\bigr)-\bigl((T-1)^q-(T-1)\bigr).
+]
+As (q=p^f\ge p\ge3), (B^q\equiv0\pmod{p^3}). Hence
+[
+B\equiv (T-1)^q-(T-1)-S\bigl((T+1)^q-(T+1)\bigr)\pmod{p^3}.
+]
+Thus depth at least three is equivalent to equality modulo (p^3) of two explicit Frobenius defects, with the Teichmüller multiplier (S).
+
 ## 4. Consequence for the cited fixed-prime bound
 
 The reduced curve (B=TS+S-T+1) is irreducible over (mathbb F_p) for every odd (p): it is linear in (S) over (mathbb F_p(T)), and its two coefficients (T+1) and (-(T-1)) are coprime when (p
