@@ -21,4 +21,14 @@ Every term in the factored right side is nonnegative when (y,zge0). Therefore
 ]
 In particular, (P>0) for (z>0). The constant (3) is optimal: at (x=y=0), (P(0,0,z)=3z^4). For (z>0), equality occurs only at (x=y=0).
 
-This strengthens the positivity conclusion in the A119 short-perimeter case: it gives an explicit sharp margin, and it avoids proving positivity of the quartic core in isolation because the positive (6y^3z+4yz^3) terms should be grouped with it. This identity is an analytic algebraic certificate; the current core-only Lean file formalizes a different exact SOS identity and the natural-number specialization, not this sharper real-domain bound.
+The (y)-coefficient can be optimized exactly. Put (a=(\sqrt3-1)/4), (b=(1+2\sqrt3)/4), and (c=5-3\sqrt3/4). Direct expansion gives
+\[
+8y^3+6y^2z-3yz^2+4z^3
+=c z^3+8(y-az)^2(y+bz).
+\]
+Since (y+bz\ge0), this proves (B(y,z)\ge c yz^3). Consequently the stronger sharp weighted bound is
+\[
+P(x,y,z)\ge 3z^4+17xz^3+\left(5-\frac{3\sqrt3}{4}\right)yz^3.
+\]
+The coefficient (c\) is optimal: equality in the (y)-block occurs at (y=az), (z>0). The simpler rational coefficient (29/8\) above is a lower-cost certificate.
+\n\nThis strengthens the positivity conclusion in the A119 short-perimeter case: it gives an explicit sharp margin, and it avoids proving positivity of the quartic core in isolation because the positive (6y^3z+4yz^3) terms should be grouped with it. This identity is an analytic algebraic certificate; the current core-only Lean file formalizes a different exact SOS identity and the natural-number specialization, not this sharper real-domain bound.
