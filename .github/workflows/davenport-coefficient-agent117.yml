@@ -15,6 +15,8 @@ on:
       - 'problems/davenport-c6-rank4/sims/WalshLowDegree117.lean'
       - 'problems/davenport-c6-rank4/sims/QuarticDeletion117.lean'
       - 'problems/davenport-c6-rank4/sims/AtomQuarticClasses117.lean'
+      - 'problems/davenport-c6-rank4/sims/OriginalQuartic117.lean'
+      - 'problems/davenport-c6-rank4/sims/MaskCoverage117.lean'
 permissions:
   contents: read
 jobs:
@@ -38,6 +40,8 @@ jobs:
             problems/davenport-c6-rank4/sims/WalshLowDegree117.lean
             problems/davenport-c6-rank4/sims/QuarticDeletion117.lean
             problems/davenport-c6-rank4/sims/AtomQuarticClasses117.lean
+            problems/davenport-c6-rank4/sims/OriginalQuartic117.lean
+            problems/davenport-c6-rank4/sims/MaskCoverage117.lean
       - uses: ./.github/actions/setup-pinned-lean
       - name: Check pinned sources and replay declarations
         working-directory: problems/davenport-c6-rank4/sims
@@ -56,7 +60,9 @@ jobs:
           test "$(git hash-object WalshLowDegree117.lean)" = 8f22f921072063996a6715021aece563796b5185
           test "$(git hash-object QuarticDeletion117.lean)" = 45b36abe6c1143ea03799934c90a472784eda65b
           test "$(git hash-object AtomQuarticClasses117.lean)" = 5adf0fd7808fe603003237178b68a2b4a1340eff
-          for m in OriginalDavenport42 Compression42 Coefficient117 LiteralCoefficientBridge117 CenteredCoefficient117 CharacterBridge117 AtomCubicClasses117 WalshLowDegree117 QuarticDeletion117 AtomQuarticClasses117; do
+          test "$(git hash-object OriginalQuartic117.lean)" = 91cdde680dddaba8fdd66d708ba948b86c2f55df
+          test "$(git hash-object MaskCoverage117.lean)" = a8419454bb27c10e89a32a30d1c4506969467d38
+          for m in OriginalDavenport42 Compression42 Coefficient117 LiteralCoefficientBridge117 CenteredCoefficient117 CharacterBridge117 AtomCubicClasses117 WalshLowDegree117 QuarticDeletion117 AtomQuarticClasses117 OriginalQuartic117 MaskCoverage117; do
             lean --trust=0 -o "$m.olean" "$m.lean" | tee "$m.log"
             leanchecker --verbose "$m"
           done
@@ -72,6 +78,8 @@ jobs:
               'WalshLowDegree117': 6,
               'QuarticDeletion117': 8,
               'AtomQuarticClasses117': 5,
+              'OriginalQuartic117': 4,
+              'MaskCoverage117': 4,
           }
           for module, n in expected.items():
               s = Path(module + '.log').read_text()
@@ -79,5 +87,5 @@ jobs:
               assert len(rows) == n, (module, rows)
               for row in rows:
                   assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext', 'Classical.choice', 'Quot.sound'}, row
-          print('PASS: all 61 printed axiom reports use only the standard axioms')
+          print('PASS: all 69 printed axiom reports use only the standard axioms')
           PY
