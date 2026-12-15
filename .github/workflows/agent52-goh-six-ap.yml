@@ -1,0 +1,38 @@
+name: Agent 52 Goh six-term AP frontier
+on:
+  push:
+    branches:
+      - ci/agent52
+    paths:
+      - 'problems/goh-sum-product-monotonicity/sims/ap52.py'
+      - 'problems/goh-sum-product-monotonicity/sims/apsearch52.cpp'
+      - 'problems/goh-sum-product-monotonicity/sims/ap6_search_regression52.py'
+      - 'problems/goh-sum-product-monotonicity/sims/GohAP52.lean'
+      - '.github/workflows/agent52-goh-six-ap.yml'
+permissions:
+  contents: read
+jobs:
+  six-term-frontier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/goh-sum-product-monotonicity
+      - name: Exact formula and bounded period regression
+        run: python3 problems/goh-sum-product-monotonicity/sims/ap6_search_regression52.py
+      - name: Compile deterministic six-term CRT search
+        run: g++ -O3 -std=c++20 -Wall -Wextra -Werror problems/goh-sum-product-monotonicity/sims/apsearch52.cpp -o "$RUNNER_TEMP/apsearch52"
+      - name: Search six-term AP parameter box
+        run: timeout 540s "$RUNNER_TEMP/apsearch52" 6 20 12 4 1
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check frozen exact AP theorems
+        run: lean -DwarningAsError=true problems/goh-sum-product-monotonicity/sims/GohAP52.lean
