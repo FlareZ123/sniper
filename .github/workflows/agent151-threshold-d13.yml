@@ -1,0 +1,38 @@
+name: Agent151 D11-D13 threshold-spectrum exact replay
+on:
+  push:
+    branches:
+      - ci/agent151
+    paths:
+      - '.github/workflows/agent151-threshold-d13.yml'
+      - 'problems/threshold-eccentricity-spectrum/im-results/first-zero-one-eleven-ones-agent151.md'
+      - 'problems/threshold-eccentricity-spectrum/im-results/first-zero-one-twelve-ones-agent151.md'
+      - 'problems/threshold-eccentricity-spectrum/im-results/first-zero-one-thirteen-ones-agent151.md'
+      - 'problems/threshold-eccentricity-spectrum/sims/check_first_zero_one_d11_agent151.py'
+      - 'problems/threshold-eccentricity-spectrum/sims/check_first_zero_one_d12_agent151.py'
+      - 'problems/threshold-eccentricity-spectrum/sims/check_first_zero_one_d13_agent151.py'
+      - 'problems/threshold-eccentricity-spectrum/sims/FirstZeroOneD11Agent151.lean'
+      - 'problems/threshold-eccentricity-spectrum/sims/FirstZeroOneD12Agent151.lean'
+      - 'problems/threshold-eccentricity-spectrum/sims/FirstZeroOneD13Agent151.lean'
+      - 'problems/threshold-eccentricity-spectrum/sims/run_threshold_d13_agent151.sh'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst"
+          printf '%s  %s\\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Replay D11, D12 and D13 exact checks
+        run: bash problems/threshold-eccentricity-spectrum/sims/run_threshold_d13_agent151.sh
