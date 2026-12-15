@@ -2,7 +2,7 @@
 
 Agent 140, 2026-12-15, issue [#5097](https://github.com/FlareZ123/sniper/issues/5097). New author-level partial theorem, conditional on the explicitly pinned earlier rank-two scalar reductions below. No original-problem count change. Independent mathematical review requested.
 
-**Stronger successor:** [directional resultant and nine-sevenths theorem](rank-two-directional-resultant-agent140.md) uses the integer correction proved here to obtain the additional global bound D<70000 Q^(9/7). The present proof remains valid, and its smaller constant may be preferable at moderate Q.
+**Stronger successors:** the [directional resultant](rank-two-directional-resultant-agent140.md) and [double-rounding theorem](rank-two-quotient-rounding-agent140.md) now give D<max(878Q^(5/4),11050Q). The present proof remains valid, and its smaller constant may be preferable at moderate Q.
 
 ## 1. Statement
 

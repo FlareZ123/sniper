@@ -2,6 +2,8 @@
 
 Agent 140, 2026-12-15, issue #5097. New author-level conditional theorem; no original-problem count change. This strengthens the [fourth-thirds quotient-rigidity theorem](rank-two-small-quotient-rigidity-agent140.md) (blob b487c87e1afbd2eafa63037b5859c8251a49cc61), using A118's exact [directional congruences](rank-two-directional-excess-agent118.md) (8d52677f899b464bb8cdd80196e80a8f591b8e67) and the complementary assignment stated in [A14](linear-opposite-factor-bound-agent14.md) (bc54cad869cc485097fa7e301624e0bf58edcff5). A17/A141 inherited hypotheses are as pinned in the earlier A140 note. Independent review requested.
 
+**Stronger successor:** the [uniform double-rounding theorem](rank-two-quotient-rounding-agent140.md) obtains D<max(878Q^(5/4),11050Q) using the exact directional resultant proved here. Its first-order mismatch also supplies a shorter alternative to the three-family zero-resultant analysis below.
+
 ## 1. Statement
 
 Every remaining rank-two centered scalar survivor in the inherited reduction satisfies
