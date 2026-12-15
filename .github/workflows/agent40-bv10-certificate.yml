@@ -1,0 +1,44 @@
+name: Agent40 BV10 exact certificate replay
+# Source snapshot from main: d6043979c917a640e8a37e8724215ae2e0d80fe4
+
+on:
+  push:
+    branches:
+      - ci/agent40
+    paths:
+      - problems/bivector-cross-product-spectrum/im-results/dimension-ten-cartan-obstruction-agent34.md
+      - problems/bivector-cross-product-spectrum/sims/bv10_cartan_agent34.py
+      - problems/bivector-cross-product-spectrum/sims/BV10Cartan.lean
+      - problems/bivector-cross-product-spectrum/sims/test_bv10_cartan_agent34.py
+      - .github/workflows/agent40-bv10-certificate.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay exact polynomial certificates and explicit witnesses
+        run: python3 problems/bivector-cross-product-spectrum/sims/test_bv10_cartan_agent34.py
+      - name: Install pinned official Lean distribution
+        env:
+          LEAN_VERSION: 4.36.0-rc2
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel-check formalized finite certificate
+        run: |
+          lean --version
+          lean problems/bivector-cross-product-spectrum/sims/BV10Cartan.lean
