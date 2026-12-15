@@ -35,7 +35,7 @@ E_{c,d}^{(10)}:\ y^2=x(x+c^{20})(x-d^{20}).
 \]
 The source proves that the torsion subgroup is exactly \(\mathbb Z/2\mathbb Z\times\mathbb Z/2\mathbb Z\), so any rational point with nonzero \(y\)-coordinate is of infinite order.
 
-The first computational targets are the small primitive HL-pairs \((5,3)\) and \((5,4)\), followed by the other primitive bases listed in the degree-10 work plan. A rank lower bound, a rational point, or a certified nonzero central derivative can establish positive rank; a root number alone cannot.
+The first computational targets were the small primitive HL-pairs \((5,3)\) and \((5,4)\). An exact exhaustive search over all primitive auxiliary Pythagorean pairs with Euclidean parameters \(m\le5000\) found no degree-10 witness for either base; see the [finite negative search](im-results/degree10-small-pair-search-agent106.md) and its reproducible C++ code. This does not imply rank zero. Next, run the PARI/GP rank screen, then extend to the other primitive bases listed in the degree-10 work plan. A rank lower bound, a rational point, or a certified nonzero central derivative can establish positive rank; a root number alone cannot.
 
 ## Proof obligations
 
