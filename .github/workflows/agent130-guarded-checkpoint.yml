@@ -20,7 +20,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay prepared data without executing it
         env:
-          PREPARED: 'f346d3d57d11b3b1a07540585172644d971b3616'
+          PREPARED: 'e438ce42f831181d0336a0590b80bc1b97fe63f9'
           AGENT: agent130
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: agent130-d1-20261215-independent-hematite-4f82

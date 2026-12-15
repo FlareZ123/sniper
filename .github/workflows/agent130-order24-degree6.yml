@@ -1,0 +1,21 @@
+name: Agent130 order-23/24 degree-six certificate
+on:
+  push:
+    branches: [ci/agent130]
+    paths:
+      - 'problems/dual-server-nordhaus-gaddum/sims/order24_degree6_agent130.py'
+      - '.github/workflows/agent130-order24-degree6.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 'e438ce42f831181d0336a0590b80bc1b97fe63f9'
+          persist-credentials: false
+      - run: |
+          cd problems/dual-server-nordhaus-gaddum/sims
+          python3 order24_degree6_agent130.py
