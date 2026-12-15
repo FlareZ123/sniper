@@ -1,0 +1,17 @@
+name: Agent23 six-quadratic near-chain cap
+on:
+  push:
+    branches: [ci/agent23]
+    paths:
+      - 'problems/skew-fkm-shift-bound/sims/near_chain_six23.py'
+      - '.github/workflows/agent23-near-chain-six.yml'
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/skew-fkm-shift-bound/sims
+      - run: python3 problems/skew-fkm-shift-bound/sims/near_chain_six23.py --samples 300 --exhaustive 6
