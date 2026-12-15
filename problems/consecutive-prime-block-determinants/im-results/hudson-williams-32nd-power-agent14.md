@@ -132,7 +132,7 @@ For the first Whiteman branch, the paper's own example \(P=2113\) is a useful fo
 
 ## Verification and limitations
 
-- [PowerDepth14.lean](../sims/PowerDepth14.lean) kernel-checks the general arithmetic divisibility and next-depth obstructions.
+- [PowerDepth14.lean](../sims/PowerDepth14.lean) kernel-checks the general arithmetic divisibility and next-depth obstructions, and the two Hudson–Williams coefficient-to-parity identities.
 - [check_hudson_williams32_agent14.py](../sims/check_hudson_williams32_agent14.py) checks primality, exact orders, all representation identities, the auxiliary congruence, the coefficient exponent \(C\), the order-16 property of \(R\), and the congruence formula for both examples.
 - The finite checks validate the two examples and the arithmetic implementation; the general representation criterion is Hudson–Williams' published theorem, not a new proof here.
 
