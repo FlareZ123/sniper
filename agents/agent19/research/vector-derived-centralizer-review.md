@@ -61,6 +61,33 @@ C_H(A\langle(c+b)g\rangle)=\langle a_0,\,3(2+q)c+e\rangle\cong C_3^2.
 \]
 Thus every collision in this entire 18-form family is nonprimitive. The updated exhaustive script checks all 18 forms and the explicit centralizers. This establishes the desired primitivity-sensitive conclusion for this one allowed module, not for arbitrary \(J\subseteq U\) or higher-rank E.
 
+## All-root collision lemma in this module
+
+The same model admits an analytic all-root calculation, not just the basis lift c. Write an arbitrary lift as \(c=(x,y,z)\), with coordinates read modulo 3 in the following formulas, and let \(b_0=w+3c\) generate D. The norm term is \(N(c)=(x+z)a_0\), while
+\[
+[c,Tc]=\bigl(-\lambda y(x+z)+(s-q)y^2\bigr)a_0,
+\]
+and \([c,T^2c]=[Tc,T^2c]=0\). Therefore
+\[
+\operatorname{cube}(cg)=\bigl((1+\lambda y)(x+z)+2(s-q)y^2\bigr)a_0.
+\]
+Also \(\beta(c,b_0)=[c,b_0]\) has \(T\beta(c,b_0)=\lambda y a_0\). For a nonzero coset shift \(t b_0\), \(t\not\equiv0\pmod3\), the cube difference is \(t(1+\lambda y)a_0\). If both lifts are roots, this forces \(1+\lambda y=0\), hence \(y\ne0\), and the root equation then forces \(s=q\).
+
+For a centralizer element \(v=(u,v_c,v_e)\), the commutation equation is
+\[
+Tv+[c,v]+\tfrac12[c,Tv]=0.
+\]
+Under the collision conditions \(1+\lambda y=0\) and \(s=q\), its solutions are exactly
+\[
+v=(3r,\,3(1-\lambda x+qy)e,\,e),\qquad r,e\in\mathbb F_3.
+\]
+Thus
+\[
+C_H(A\langle cg\rangle)
+=\langle a_0,\,3(1-\lambda x+qy)c+e\rangle\cong C_3^2.
+\]
+Replacing c by \(c+t b_0\) changes x by t modulo 3 and leaves the same two-dimensional elementary abelian centralizer. Consequently **every root collision for every lift and every nonzero coset shift in this entire module has noncyclic centralizers on both sides**. This is a proved primitivity-sensitive lemma for the specific module \(J=(3T^2)\), all 18 brackets, and rank-one E. The updated script exhaustively checks the same finite statement.
+
 ## Required repair and current verdict
 
 A blanket assertion [C,D]≤Z is false in the local setup above. The appropriate missing lemma is more targeted: if two root tuples differ by a nonzero element of D/(D∩A), then the corresponding candidate subgroup must have noncyclic centralizer, contradicting primitivity. Prove this implication under the full hypotheses, or give a different injectivity/counting argument that handles 3b+(1-g²)[c,b]. In particular, isolate the order-9 case where 3b lies in Z.
