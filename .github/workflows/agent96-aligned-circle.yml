@@ -1,0 +1,17 @@
+name: Agent96 exact aligned circle noninteger diameter
+on:
+  push:
+    branches:
+      - ci/agent96
+    paths:
+      - 'agents/agent96/research/zhai-next-orbit/check_aligned96.py'
+      - '.github/workflows/agent96-aligned-circle.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'agents/agent96/research/zhai-next-orbit/check_aligned96.py'
