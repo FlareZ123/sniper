@@ -1,0 +1,29 @@
+name: Agent87 exact two-port cut-two scores
+on:
+  push:
+    branches:
+      - ci/agent87
+    paths:
+      - 'problems/nonbacktracking-stationary-hitting/sims/cap20_cut2_separated_agent87.py'
+      - '.github/workflows/agent87-cap20-cut2.yml'
+jobs:
+  cut2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        root_degree: [2, 4, 6]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - run: python -u problems/nonbacktracking-stationary-hitting/sims/cap20_cut2_separated_agent87.py --k ${{ matrix.root_degree }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cap20-cut2-${{ matrix.root_degree }}
+          path: cap20-cut2-separated-*.json
