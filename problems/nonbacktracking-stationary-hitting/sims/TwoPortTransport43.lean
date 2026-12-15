@@ -42,3 +42,33 @@ theorem twoPort_denominator_lower (RA RB : Nat) :
 #print axioms twoPort_quadratic_completion
 #print axioms twoPort_quadratic_nonnegative
 #print axioms twoPort_denominator_lower
+
+
+theorem rat_quad_completion (D t x : Rat) (hD : D != 0) :
+    D*x^2 - 2*t*x = D*(x-t/D)^2 - t^2/D := by
+  field_simp
+  ring
+
+theorem rat_quad_minimal (D t x : Rat) (hD : 0 < D) :
+    D*(x-t/D)^2 >= 0 := by
+  exact mul_nonneg (le_of_lt hD) (sq_nonneg (x-t/D))
+
+theorem rat_quad_unique_minimizer (D t x : Rat) (hD : 0 < D) :
+    D*x^2 - 2*t*x = -t^2/D ↔ x = t/D := by
+  constructor
+  · intro h
+    rw [rat_quad_completion D t x (ne_of_gt hD)] at h
+    have hmul : D*(x-t/D)^2 = 0 := by linarith
+    have hpow : (x-t/D)^2 = 0 := (mul_eq_zero.mp hmul).resolve_left (ne_of_gt hD)
+    have hdiff : x-t/D = 0 := by
+      have hm : (x-t/D)*(x-t/D) = 0 := by simpa [pow_two] using hpow
+      exact (mul_eq_zero.mp hm).elim id id
+    exact sub_eq_zero.mp hdiff
+  · intro h
+    subst x
+    field_simp
+    ring
+
+#print axioms rat_quad_completion
+#print axioms rat_quad_minimal
+#print axioms rat_quad_unique_minimizer
