@@ -66,3 +66,45 @@ theorem five_tournament_union_bound (a t inside outside : Nat)
           cases a with
           | zero => omega
           | succ a => omega
+
+/-- Residue 0 represents a full group of size 5; residues 1..4 represent
+    the corresponding incomplete group sizes. -/
+def partSize (r : Fin 5) : Nat := if r.val = 0 then 5 else r.val
+def partBound (r : Fin 5) : Nat := min (partSize r + 2) 5
+def remainderBound (r : Fin 5) : Nat := r.val + remainderOverhead r
+
+theorem partBound_eq : ∀ r : Fin 5, partBound r = partSize r + partOverhead r := by
+  decide
+
+theorem sum_partSize_mod (xs : List (Fin 5)) :
+    (xs.map partSize).sum % 5 = xs.sum.val := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.map_cons, List.sum_cons]
+    have hp : partSize x % 5 = x.val := by
+      by_cases hx : x.val = 0
+      · simp [partSize, hx]
+      · simp [partSize, hx, Nat.mod_eq_of_lt x.isLt]
+    rw [Nat.add_mod, hp, ih, Fin.val_add]
+
+theorem sum_partBound_eq (xs : List (Fin 5)) :
+    (xs.map partBound).sum = (xs.map partSize).sum + (xs.map partOverhead).sum := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [List.map_cons, List.sum_cons]
+    rw [partBound_eq x, ih]
+    omega
+
+/-- Summing the local five-group bound over disjoint regular groups yields
+    the exact 5h+g(r) residue lower bound used in the multi-group reserve. -/
+theorem aggregate_group_bound (xs : List (Fin 5)) :
+    5 * ((xs.map partSize).sum / 5) + remainderBound xs.sum
+      ≤ (xs.map partBound).sum := by
+  have hmod := sum_partSize_mod xs
+  have hparts := overhead_list xs
+  have hsum := sum_partBound_eq xs
+  rw [hsum]
+  unfold remainderBound
+  omega
