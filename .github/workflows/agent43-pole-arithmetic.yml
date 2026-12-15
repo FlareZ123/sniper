@@ -1,0 +1,42 @@
+name: Agent43 reciprocal-density arithmetic and resultant checks
+on:
+  push:
+    branches:
+      - ci/agent43
+    paths:
+      - problems/random-sumset-fringe-tail/sims/pole_arithmetic43.py
+      - problems/random-sumset-fringe-tail/sims/FringePoleArithmetic43.lean
+      - .github/workflows/agent43-pole-arithmetic.yml
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/random-sumset-fringe-tail/sims
+      - name: Exact continuant and resultant degree diagnostics
+        run: python3 problems/random-sumset-fringe-tail/sims/pole_arithmetic43.py
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/random-sumset-fringe-tail/sims
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check algebraic lemmas, print axiom dependencies
+        run: lean --trust=0 --error=hasSorry problems/random-sumset-fringe-tail/sims/FringePoleArithmetic43.lean
