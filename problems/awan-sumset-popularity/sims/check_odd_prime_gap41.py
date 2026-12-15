@@ -45,6 +45,7 @@ def check_level(a: int, b: int) -> None:
     for p, e in prime_factors(m):
         if p % 4 == 3:
             assert e % 2 == 0, (a, b, p, e)
+            assert p % 20 in (11, 19), (a, b, p, e)
             q3 *= p ** (e // 2)
     assert resultant(a, b) % q3 == 0, (a, b, m, q3, resultant(a, b))
 
