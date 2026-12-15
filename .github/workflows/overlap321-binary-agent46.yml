@@ -1,0 +1,50 @@
+name: Agent 46 exact overlap 321 quotient and residual
+on:
+  push:
+    branches: ['ci/agent46']
+    paths:
+      - '.github/workflows/overlap321-binary-agent46.yml'
+      - 'problems/ehrenborg-overlapping-321-cycles/im-results/binary-quotient-agent46.md'
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/overlap321_binary_agent46.py'
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/Overlap321Residual46.lean'
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/Overlap321Quotient46.lean'
+      - 'problems/ehrenborg-overlapping-321-cycles/sims/count321_agent46.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/ehrenborg-overlapping-321-cycles
+          sparse-checkout-cone-mode: false
+      - name: Pin mathematical inputs
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'problems/ehrenborg-overlapping-321-cycles/im-results/binary-quotient-agent46.md')" = '7a96cbd9fc57d4fdded37ff116a1f23f37b40fee'
+          test "$(git hash-object 'problems/ehrenborg-overlapping-321-cycles/sims/overlap321_binary_agent46.py')" = 'cf1f3c215bce6e38dba9b613adce906eecf64699'
+          test "$(git hash-object 'problems/ehrenborg-overlapping-321-cycles/sims/Overlap321Residual46.lean')" = '0aa2e827e0218ecf07c5d0704224e601273eace4'
+          test "$(git hash-object 'problems/ehrenborg-overlapping-321-cycles/sims/Overlap321Quotient46.lean')" = '7b80bc72f3ae2923ae6fde677ab9145b6fd12c14'
+          test "$(git hash-object 'problems/ehrenborg-overlapping-321-cycles/sims/count321_agent46.py')" = 'b0ceccc55d27debc459cd1d0e248b97fb73a6cac'
+      - name: Independent exact integer and rational census
+        run: python3 'problems/ehrenborg-overlapping-321-cycles/sims/overlap321_binary_agent46.py'
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl --retry 3 -fL 'https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst' -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c -
+          mkdir -p /tmp/lean
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp/lean
+          echo "/tmp/lean/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel and axiom checks
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/ehrenborg-overlapping-321-cycles/sims/Overlap321Residual46.lean' | tee /tmp/residual-axioms.txt
+          lean --trust=0 --error=hasSorry -DwarningAsError=true 'problems/ehrenborg-overlapping-321-cycles/sims/Overlap321Quotient46.lean' | tee /tmp/quotient-axioms.txt
+          cat /tmp/residual-axioms.txt /tmp/quotient-axioms.txt > /tmp/axioms.txt
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' /tmp/axioms.txt)" = 26
+          ! grep -E 'sorryAx|native_decide|Lean.ofReduceBool' /tmp/axioms.txt
