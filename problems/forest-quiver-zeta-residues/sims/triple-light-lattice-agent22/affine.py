@@ -7,7 +7,7 @@ from fractions import Fraction as F
 from itertools import product
 from math import gcd,isqrt,prod,lcm
 from pathlib import Path
-import sys,time,json
+import sys,time,json,subprocess
 from sympy import Matrix,QQ
 import sympy.polys.matrices.lll as lll_module
 # SymPy 1.14's closest_integer can otherwise round through a binary float.
@@ -115,6 +115,21 @@ def sphere(b,x0,radius,accept,stop=10000000):
         den.append(q);cent.append(h[i].numerator*(q//h[i].denominator))
         for k in range(i+1,n):coef[k][i]=mu[k][i].numerator*(q//mu[k][i].denominator)
         num.append(Q*D[i].numerator);bot.append(D[i].denominator*q*q)
+    if Path('sphere_integer').is_file():
+        data=f'{n} {stop} {radius} {Q*radius}\n'
+        data+=''.join(f'{den[i]} {cent[i]} {num[i]} {bot[i]}\n' for i in range(n))
+        data+=''.join(' '.join(map(str,coef[i][:i]))+'\n' for i in range(n))
+        data+=''.join(' '.join(map(str,row))+'\n' for row in b)
+        data+=' '.join(map(str,x0))+'\n'
+        out=subprocess.run(['./sphere_integer'],input=data,text=True,capture_output=True)
+        if out.returncode==3:raise RuntimeError('enumeration budget, NOT an exclusion')
+        out.check_returncode();lines=out.stdout.splitlines();status,nodes,leaves=lines[-1].split()
+        assert status=='complete' and int(leaves)==len(lines)-1
+        hit=None
+        for line in lines[:-1]:
+            tag,*a=line.split();assert tag=='point';x=list(map(int,a));assert len(x)==n and sum(t*t for t in x)<=radius
+            if accept(x):hit=x
+        return hit,int(nodes),int(leaves),float(min(D)),float(max(D))
     nodes=0;leaves=0;z=[0]*n;active=[]
     def rec(i,left):
         nonlocal nodes,leaves
@@ -174,7 +189,11 @@ def solve(d,bins,extra=True,certificate=None,mandatory=True,stop=10000000):
         if certificate and Path(certificate).exists():
             basis=json.loads(Path(certificate).read_text());certify_basis(basis,v,P)
         B=[[x*a for x,a in zip(r,sc)] for r in basis]
-        b=[[int(x) for x in r] for r in Matrix(B).lll(delta=QQ(99,100)).tolist()]
+        if Path('lll_integer').is_file():
+            data=str(len(B))+'\n'+''.join(' '.join(map(str,row))+'\n' for row in B)
+            out=subprocess.run(['./lll_integer'],input=data,text=True,capture_output=True,check=True)
+            b=[list(map(int,l.split())) for l in out.stdout.splitlines()]
+        else:b=[[int(x) for x in r] for r in Matrix(B).lll(delta=QQ(99,100)).tolist()]
         if cert2:Path(cert2).write_text(json.dumps(b))
     assert all(x%a==0 for r in b for x,a in zip(r,sc))
     certify_basis([[x//a for x,a in zip(r,sc)] for r in b],v,P)
