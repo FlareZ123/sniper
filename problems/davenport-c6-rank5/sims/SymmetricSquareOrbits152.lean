@@ -24,6 +24,10 @@ def orbit (q : V3) : Finset V3 := gl2.image (fun g => act g q)
 def act2 (g : Mat2) (v : V2) : V2 :=
   (g.1.1 * v.1 + g.1.2 * v.2, g.2.1 * v.1 + g.2.2 * v.2)
 def pairing (u v : V3) : F3 := u.1 * v.2.1 + u.2.1 * v.1 + u.2.2 * v.2.2
+def zero3 : V3 := (0, 0, 0)
+def norm (q : V3) : F3 := pairing q q
+def nonzeroNormNotTwo : Finset V3 :=
+  Finset.univ.filter (fun q => q != zero3 && norm q != 2)
 
 def qIndependent : V3 := (0, 0, 1)
 def qEqual : V3 := (1, 0, 0)
@@ -43,6 +47,11 @@ theorem gl2_determinant_square_one :
 theorem pairing_gl2_invariant :
     ∀ g : Mat2, g ∈ gl2 -> ∀ u v : V3,
       pairing (act g u) (act g v) = pairing u v := by decide
+
+theorem qset_eq_nonzero_norm_not_two : qset = nonzeroNormNotTwo := by decide
+theorem norm_zero_count : (Finset.univ.filter (fun q : V3 => norm q = 0)).card = 8 := by decide
+theorem norm_one_count : (Finset.univ.filter (fun q : V3 => norm q = 1)).card = 12 := by decide
+theorem norm_two_count : (Finset.univ.filter (fun q : V3 => norm q = 2)).card = 6 := by decide
 
 theorem qset_card : qset.card = 20 := by decide
 theorem independent_orbit_card : (orbit qIndependent).card = 12 := by decide
