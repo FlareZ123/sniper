@@ -1,0 +1,17 @@
+name: Agent 12 rectangular-grid spectrum
+on:
+  push:
+    branches:
+      - ci/agent12
+    paths:
+      - 'problems/rectangular-grid-directional-spectrum/**'
+      - '.github/workflows/agent12-grid-spectrum.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/rectangular-grid-directional-spectrum/sims/check_directional_spectrum.py
