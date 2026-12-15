@@ -60,7 +60,7 @@ theorem odd_split_two_pin_deficit (q : Nat) (hq : q ≤ 1) :
 /-- If the center is also pinned, the two genuine star edges add four
 to the signed-factor correction. -/
 theorem odd_split_three_pin_deficit (q : Nat) (hq : q ≤ 1) :
-    (8 : Int) - 2 * (q : Int) + 4 - 8 ≥ -2 := by
+    (8 : Int) - 2 * (q : Int) + 4 - 12 + 8 ≥ 0 := by
   omega
 
 #print axioms two_component_split
