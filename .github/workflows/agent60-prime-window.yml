@@ -1,0 +1,45 @@
+name: Agent60 prime-window exact eliminations
+on:
+  push:
+    branches:
+      - ci/agent60
+    paths:
+      - 'problems/consecutive-prime-block-determinants/sims/PrimeWindow60.lean'
+      - '.github/workflows/agent60-prime-window.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/consecutive-prime-block-determinants/sims/PrimeWindow60.lean
+          sparse-checkout-cone-mode: false
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict scalar proof and named axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry problems/consecutive-prime-block-determinants/sims/PrimeWindow60.lean | tee "$RUNNER_TEMP/lean.log"
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' "$RUNNER_TEMP/lean.log")" -eq 6
+          python - "$RUNNER_TEMP/lean.log" <<'PY'
+          import re,sys
+          s=open(sys.argv[1]).read()
+          for group in re.findall(r'depends on axioms: \[([^\]]*)\]',s):
+              assert set(x.strip() for x in group.split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'},group
+          print("6 AXIOM REPORTS PASS")
+          PY
