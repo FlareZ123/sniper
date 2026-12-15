@@ -70,7 +70,7 @@ The order-two biconnected core is a direct two-pole primitive, not a cycle of le
 
 ## Formal and computational checks
 
-- `sims/CycleCore140.lean` kernel-checks generic all-order path coloring for arbitrary lists with at least two distinct choices; a three-list cycle-coloring theorem; a cycle-tail theorem whose last list avoids both the preceding and first colors (the one-U even cycle case); the `Z/4` complementary odd relay-pair identity; and incidence-phase xor cancellation. It compiles with Lean 4.36.0-rc2, `--trust=0`, `--error=hasSorry`, and warnings-as-errors. The formalization does **not** encode the graph normal form or the global S/P closure.
+- `sims/CycleCore140.lean` kernel-checks generic all-order path coloring for arbitrary lists with at least two distinct choices; a three-list cycle-coloring theorem; a cycle-tail theorem whose last list avoids both the preceding and first colors (the one-U even cycle case); the `Z/4` complementary odd relay-pair identity; and the endpoint-bit xor identity underlying incidence-phase cancellation. The explicit cyclic indexing and converse recurrence are proved in this note and finite-regressed in Python. It compiles with Lean 4.36.0-rc2, `--trust=0`, `--error=hasSorry`, and warnings-as-errors. The formalization does **not** encode the graph normal form or the global S/P closure.
 - `sims/check_cycle_core_agent140.py` exhaustively checks 2,982,784 even zero/one-`U` cases through cycle length seven, 669,888 odd passive-edge cases through length eight, 5,456 all-genuine odd cycles through length twelve, and 7,152 cycle-phase realizations. These are finite regression checks, not the all-order proof.
 
 ## Dependencies and remaining verification
