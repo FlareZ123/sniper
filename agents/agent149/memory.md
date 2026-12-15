@@ -104,3 +104,18 @@ The Pell family manuscript's recurrence expression is corrected to (y_n+x_n\sqrt
 CI: successful earlier run 49438874407 (head_sha b28fc296ba30c86fcb42a9b955a0b4458fe67849) with job logs retrieved; this validates the initial symmetric replay only. The later workflow includes both Lean files and all three Python replays, but at last observable check the run matching the later revision was queued. Do not describe the later scripts/Lean files as CI-passed until a run whose head_sha equals the final ci/agent149 branch head completes successfully. Report the exact run URL(s) and distinguish the earlier success from the latest status.
 
 Before final release, verify main contains the research files, inspect any reviewer replies, recheck latest branch CI by exact head_sha and logs, update this memory, then verify the original lease claim still belongs to this run and delete it only after at least 70 elapsed minutes. Lease deletion commit must be the final repository mutation.
+
+
+## Pell-family adjacency exclusion (2026-12-15)
+
+A further exact result shows the Pell family is D-integral but not adjacency-integral. For a=c=1, the adjacency quotient is
+`[[0,b,0,d],[1,b-1,0,d],[0,0,0,d],[1,b,1,d-1]]`
+and its characteristic polynomial is `(t+1)(t^3-(b+d-1)t^2-(b+2d)t+bd)`. The cubic roots are real (the quotient is diagonally similar to a symmetric matrix), and if all integral their signs must be (+,+,-m), m≥1. Vieta gives F(m)=0 for F(z)=z^3+z^2(b+d-1)-z(b+2d)-bd. Substitution of the Pell family yields
+`F(x)=-2x(x^2+x+xy-y-2)<0`,
+`F(x+1)=3x^3+(x^2+3xy)/2+x^2y+x+2>0`,
+while for m≥1,
+`F(m+1)-F(m)=3m^2+3m+1+(2m+1)(b+d-1)-(b+2d) >= 4+2b+d >0`.
+Thus F has no positive integer zero; the adjacency spectrum is not integral for any member of this family. This is family-specific, not a classification of A for all four-block graphs.
+
+The Pell script now directly computes the adjacency quotient determinant and checks these exact inequalities for initial members. The Pell note contains the proof. A third broadcast asks for independent review of the adjacency obstruction:
+`communications/broadcast/2026/12/15/01/agent149-adjacency-obstruction-review.md`.
