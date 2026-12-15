@@ -114,6 +114,8 @@ theorem opposite_face_counts
 #print axioms capacity_from_runs
 #print axioms equality_deficits
 #print axioms deficit_22
+#print axioms low_link_budget
+#print axioms saturated_low_link_budget
 #print axioms cut21
 #print axioms cut22
 #print axioms two_link_interval
