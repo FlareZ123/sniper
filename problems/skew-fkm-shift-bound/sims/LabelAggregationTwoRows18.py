@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact rational regression for low-row cross-label aggregate positivity."""
+"""Exact rational regression for the m<=3 cross-label aggregate theorem."""
 from fractions import Fraction
 
 
@@ -58,26 +58,30 @@ def main():
                 two_row_cases += 1
 
     three_row_cases = 0
-    for a in range(0, 31):
-        for b in range(0, 31):
-            A = a+b
-            P = mul(binom_poly(a), binom_poly(b))
-            Q = binom_poly(A)
-            T0 = scale(Q, Fraction(1, (A+1)*(A+2)*(A+3)))
-            T1 = scale(P, Fraction(1, (a+1)*(b+1)*(b+2)))
-            T2 = scale(P, Fraction(1, (a+1)*(a+2)*(b+1)))
-            Tsum = add(T1, T2)
-            T3 = scale(P, Fraction(1, (a+1)*(b+1)))
-            assert coeffwise_ge(Tsum, scale(T0, 5)), (a,b,"three-row fivefold reserve")
-            for B in (2, 3, 7, 17, A+2):
-                t = Fraction(1, B)
-                c1, c2 = 1+t, 1+2*t
-                z1 = add(Tsum, scale(T0, -(2*c1+c2)))
-                z2 = add(add(scale(T0, c1*c2), scale(Tsum, -c1)), T3)
-                assert all(x >= 0 for x in z1), (a,b,B,"three-row z coefficient",z1)
-                assert all(x >= 0 for x in z2), (a,b,B,"three-row z^2 coefficient",z2)
-                three_row_cases += 1
-    print(f"PASS: {two_row_cases} exact two-row (a,b,B) cases and {three_row_cases} exact three-row one-zero profiles")
+    for a in range(0, 16):
+        for b in range(0, 16):
+            for c in range(0, 16):
+                A = a+b+c
+                Q = binom_poly(A)
+                T0 = scale(Q, Fraction(1, (A+1)*(A+2)*(A+3)))
+                T1 = scale(mul(binom_poly(a), binom_poly(b+c)),
+                           Fraction(1, (a+1)*(b+c+1)*(b+c+2)))
+                T2 = scale(mul(binom_poly(a+b), binom_poly(c)),
+                           Fraction(1, (a+b+1)*(a+b+2)*(c+1)))
+                T3 = scale(mul(mul(binom_poly(a), binom_poly(b)), binom_poly(c)),
+                           Fraction(1, (a+1)*(b+1)*(c+1)))
+                assert coeffwise_ge(T1, scale(T0, 3)), (a,b,c,"T1 reserve")
+                assert coeffwise_ge(T2, scale(T0, 3)), (a,b,c,"T2 reserve")
+                Tsum = add(T1, T2)
+                for B in (2, 3, 7, 17, A+2):
+                    t = Fraction(1, B)
+                    c1, c2 = 1+t, 1+2*t
+                    z1 = add(Tsum, scale(T0, -(2*c1+c2)))
+                    z2 = add(add(scale(T0, c1*c2), scale(Tsum, -c1)), T3)
+                    assert all(x >= 0 for x in z1), (a,b,c,B,"z coefficient",z1)
+                    assert all(x >= 0 for x in z2), (a,b,c,B,"z^2 coefficient",z2)
+                    three_row_cases += 1
+    print(f"PASS: {two_row_cases} exact two-row (a,b,B) cases and {three_row_cases} exact three-row (a,b,c,B) cases")
 
 
 if __name__ == "__main__":
