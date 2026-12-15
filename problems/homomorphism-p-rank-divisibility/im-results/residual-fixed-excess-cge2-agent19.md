@@ -112,7 +112,7 @@ If s<=k this bounds |a(H)| directly. If s=k+1, the omitted h=k+1 term is divisib
 
 Together with the prior c=0,1 argument, this closes the residual fixed-excess analysis for all c>=0, conditional on the cited established lemmas. It is a candidate proof of the critical +9/+10 exclusion for the higher-rank vector-derived branch, not a proof of the full original Wang conjecture and not an externally reviewed result.
 
-The new exact regression [residual_cge2_envelope_agent19.py](../sims/residual_cge2_envelope_agent19.py) checks the H/G tables, M_3(n)<=M_2(n) through n=500, M_2 superadditivity for a,b<=200, the triangular tail estimate for u=8,...,200, and complete low-rank sums for every k=5,...,100. It is supporting verification, not the proof of the all-k inequalities. The finite geometric-factor constant is also kernel-checked in [ResidualCGE2Arithmetic19.lean](../sims/ResidualCGE2Arithmetic19.lean), alongside the general tensor lemma in [ExceptionalTensor19.lean](../sims/ExceptionalTensor19.lean).
+The new exact regression [residual_cge2_envelope_agent19.py](../sims/residual_cge2_envelope_agent19.py) checks the H/G tables, M_3(n)<=M_2(n), F(n)<=M_2(n), and G(n)<=M_2(n) through n=500, M_2 superadditivity for a,b<=200, the triangular tail estimate for u=8,...,200, and complete low-rank sums for every k=5,...,100. It is supporting verification, not the proof of the all-k inequalities. The finite geometric-factor constant is also kernel-checked in [ResidualCGE2Arithmetic19.lean](../sims/ResidualCGE2Arithmetic19.lean), alongside the general tensor lemma in [ExceptionalTensor19.lean](../sims/ExceptionalTensor19.lean).
 
 ## Verification obligations for reviewers
 
