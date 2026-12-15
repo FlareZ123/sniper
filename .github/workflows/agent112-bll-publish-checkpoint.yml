@@ -1,0 +1,34 @@
+name: Agent112 guarded BLL research publication
+on:
+  push:
+    branches:
+      - ci/agent112
+    paths:
+      - '.github/workflows/agent112-bll-publish-checkpoint.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Replay exact prepared data using guarded repository publisher
+        env:
+          PREPARED: '894f7457a08c86bb14bc2ff22b7bceb455ab3000'
+          AGENT: agent112
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: 'agent112-d12-20261215T0256Z-polaris-94e3'
+          CLAIMED_AT: '2026-12-15T02:55:53.603Z'
+          REPLAY_INDEXES: '["problems/README.md"]'
+          RECORD_REPLAY_INDEXES: '["problems/README.md"]'
+          READ_DEPENDENCIES: '{}'
+          PROMOTION_REPLAY: 'null'
+        run: python3 scripts/publish_research_checkpoint.py
