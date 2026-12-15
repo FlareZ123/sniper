@@ -1,0 +1,15 @@
+name: Agent28 common-contact heptagon exact diagnostic
+on:
+  push:
+    branches: [ci/agent28]
+    paths:
+      - '.github/workflows/agent28-heptagon-common.yml'
+      - 'problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_heptagon_common28.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 'problems/nandakumar-enclosing-triangle-multiplicity/sims/perimeter_heptagon_common28.py'
