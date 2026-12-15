@@ -1,0 +1,36 @@
+name: Agent17 exact order-ten classification
+on:
+  push:
+    branches: [ci/agent17]
+    paths:
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/ten_class17.cpp'
+      - 'problems/wang-yang-lu-even-blowup-inversion/sims/verify_ten17.py'
+      - '.github/workflows/agent17-ten-classification.yml'
+permissions:
+  contents: read
+jobs:
+  ten-classification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/wang-yang-lu-even-blowup-inversion/sims/
+      - name: Exhaustive affine and rank census
+        working-directory: problems/wang-yang-lu-even-blowup-inversion/sims/
+        run: |
+          set -euo pipefail
+          A17_BASE_N=10 python3 nine_class17.py ten17_constraints.txt
+          echo '8e07fd0f5215ada1f92cbc04b645e60445bc99351ef0a17f0eb001444385e06f  ten17_constraints.txt' | sha256sum -c
+          g++ -O3 -march=native -fopenmp -std=c++20 ten_class17.cpp -o ten_class17
+          OMP_NUM_THREADS=3 ./ten_class17 ten17_constraints.txt ten17_classes.txt
+          echo '6fb2f432bdd6062292d3c564f911e678237ff62a75cfe095a5d2c1cefafb5d47  ten17_classes.txt' | sha256sum -c
+          python3 verify_ten17.py ten17_constraints.txt ten17_classes.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ten-classification-agent17
+          path: |
+            problems/wang-yang-lu-even-blowup-inversion/sims/ten17_classes.txt
+            problems/wang-yang-lu-even-blowup-inversion/sims/ten17_constraints.txt
+          retention-days: 7
