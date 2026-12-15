@@ -364,7 +364,7 @@ In the exact averaged equation (23), the flux difference is therefore bounded by
 \]
 are bounded at the absorbable scale \(C_Dp^{10}E/r^2\) using the coefficient and mixed-difference bounds recorded above. Thus the averaged source obeys
 \[
-S\le C_D\left(\frac Dn+\frac{M_1}{r}+\frac{p^{10}E}{r^2}\right). \tag{29}
+S\le C_D\left(\frac{pD}{n}+\frac{pM_1}{r}+\frac{p^{10}E}{r^2}\right). \tag{29}
 \]
 
 Since \(\bar\alpha_j\ge c_Dh^2/r\), the discrete maximum-principle barrier used in A104, with zero bottom data, top data \(E_h\), and longitudinal endpoint decay on scale \(\sqrt r\), gives
@@ -385,7 +385,7 @@ The terms \(p^{10}E/r\) and \(h^2E/r\) are absorbed into \(E/\sqrt r\) because \
 
 Starting from \(E_0=O(\widetilde{n/r})\), iteration on nested central blocks gives
 \[
-E_s\le C_D^s\left(\frac{n}{r^{1+s/2}}+\frac{rD}{n}\right)=o(1)
+E_s\le C_D^sp^s\left(\frac{n}{r^{1+s/2}}+\frac{rD}{n}\right)=o(1)
 \]
 for a fixed \(s\) with \(\kappa(1+s/2)>1\), provided \(rD/n=o(1)\). Since the cut differences are integers, this would force equality on the final central block; A16's top-boundary estimate then identifies the top slopes as well.
 
