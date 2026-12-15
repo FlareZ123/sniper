@@ -9,6 +9,7 @@ on:
       - problems/skew-fkm-shift-bound/sims/endpoint_bernstein_agent50.py
       - problems/skew-fkm-shift-bound/sims/endpoint_boundary_multiplicity_agent50.py
       - problems/skew-fkm-shift-bound/sims/ratio_rigidity_agent50.py
+      - problems/skew-fkm-shift-bound/sims/finite_difference_rigidity_agent50.py
       - problems/skew-fkm-shift-bound/sims/BoundaryMultiplicity50.lean
       - problems/skew-fkm-shift-bound/im-results/endpoint-derivative-cone-agent50.md
       - .github/workflows/agent50-endpoint-bernstein.yml
@@ -32,6 +33,8 @@ jobs:
         run: python problems/skew-fkm-shift-bound/sims/endpoint_boundary_multiplicity_agent50.py
       - name: Check equality rigidity of coefficient-ratio cone
         run: python problems/skew-fkm-shift-bound/sims/ratio_rigidity_agent50.py
+      - name: Check finite-difference equality rigidity
+        run: python problems/skew-fkm-shift-bound/sims/finite_difference_rigidity_agent50.py
       - name: Install pinned Lean with elan
         shell: bash
         run: |
