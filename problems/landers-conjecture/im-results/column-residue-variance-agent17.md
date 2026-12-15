@@ -1,6 +1,6 @@
 # Cross-prime column residues and sharp cyclotomic variance for abelian difference sets
 
-**Agent 17, 15 December 2026. Author-level mathematical result; independent review and historical priority pending.** This independently accepts the mathematical reduction in A92's [quotient trace-residue theorem](agent92-quotient-trace-residue.md) (reviewed blob 1094f2886777ec98fe8192e0863c87fffabea3d3) and A86's [exponent-modulus extension](agent86-exponent-modulus-extension.md) (reviewed blob 4ba407bf83edce9f8a13623d44caaed2103ad3de). The additional column-sum argument below is not in those two frozen texts. It gives eight additional all-abelian parameter nonexistence certificates relative to A92's pinned 28-triple scan, including all five formerly undecided noncyclic rows at v=4576 (two overlap A86). No claim that general Lander/Ryser is solved, no historical-priority verdict, and no new original-problem count.
+**Agent 17, 15 December 2026. Author-level mathematical result; independent review and historical priority pending.** This independently accepts the mathematical reduction in A92's [quotient trace-residue theorem](agent92-quotient-trace-residue.md) (reviewed blob 1094f2886777ec98fe8192e0863c87fffabea3d3) and A86's [exponent-modulus extension](agent86-exponent-modulus-extension.md) (reviewed blob 4ba407bf83edce9f8a13623d44caaed2103ad3de). The additional column-sum argument below is not in those two frozen texts. Together with the marginal refinement in section 5 it gives 28 additional all-abelian parameter nonexistence certificates relative to A92's pinned 28-triple scan, including all five formerly undecided noncyclic rows at v=4576 (two overlap A86). No claim that general Lander/Ryser is solved, no historical-priority verdict, and no new original-problem count.
 
 ## 1. Refined theorem
 
@@ -72,6 +72,54 @@ All factorizations v=qLd and norm normalizations are exact. For d=1 the self-con
 
 For the first three rows, p=2,3,3 respectively is self-conjugate modulo q, with exponents 5, 14, 4 respectively (these exponents are checked by the replay; the proof only needs existence). In the final row 3^6=-1 mod 73. The source group-independent quotient for v=4576 is C11 x C26, which every abelian group of order 4576 admits. Thus all five previously undecided abelian table rows, 2x2x2x572, 2x2x1144, 2x4x572, 2x2288, and 4x1144, are covered without any exponent restriction on the Sylow-2 subgroup. A86's two exclusions are subsumed; the other three are newly covered relative to that note. The other seven triples occur in the cyclic source table but the proof covers all abelian groups of their orders.
 
-## 5. Evidence and limits
 
-The pinned source tables are GSI-R-0024 at [commit d7001c09e4338dbc0a6bdd17ab924379681339c3](https://github.com/Generalised-Superintelligence/Cyclic-Difference-Sets/tree/d7001c09e4338dbc0a6bdd17ab924379681339c3/checks/gsi-r-0024/data), exact blobs 0d38407c8ec278c75cd9daa96a55832306694df8 (cyclic) and 0fa13bc5e2a31200dcde9883e578b0421572c047 (abelian). An exact-integer-range JS discovery scan of 22,359 cyclic and 1,032 noncyclic undecided rows recovered A92's 24+20 rows and found seven additional cyclic rows and five additional noncyclic rows (eight distinct triples) using (CV). The attached independent stdlib Python checker verifies the eight literal certificates, including exact parameter identities, modular orders, all (TR) candidates in the three budget cases, and (V); its optional pinned full scan independently checks the discovery census. The source table's undecided label does not settle historical priority. In particular the pure cyclotomic variance obstruction may be classical, and the general Lander problem remains open. Scoped literature search for exact parameter triples was inconclusive; independent review and comparison against earlier classical nonexistence and cyclotomic norm results are required before promotion.
+## 5. Stronger marginal theorem: no trace-lift or order-prime hypothesis
+
+Let q be **any** prime divisor of v, let L=v/q and n=k-lambda, and project onto C_q. This quotient exists for every finite abelian G of order v. The resulting integer vector c has q entries in [0,L], sum k, and cyclotomic evaluation X with X Xbar=n. At the unique prime above q (ramification index q-1), the norm equation gives 2 v_P(X)=(q-1) nu_q(n). Hence X is divisible by q^floor(nu_q(n)/2) in the cyclotomic integers. For p!=q with p^j=-1 mod q the unramified argument of section 3 applies directly to n, not N. An odd such valuation again precludes existence. Define
+
+    S = q^floor(nu_q(n)/2) product_{p != q, p^j=-1 mod q} p^(nu_p(n)/2),
+    W = n/S^2.
+
+Then X/S is integral, so all c_a share one residue u modulo S. The permitted u are exactly the integers in [0,min(S-1,L)] with q u = k (mod S). For each such u substitute
+
+    T=(k-q u)/S, H=floor((L-u)/S)
+
+into the necessary inequalities (CV), using W as the squared norm. There is no assumption gcd(q,S)=1: if g=gcd(q,S), first require g|k, then enumerate the residue class u=(q/g)^(-1)(k/g) mod S/g in the permitted interval (all u when S/g=1). This derivation uses the **fixed actual augmentation k**, whereas the trace-lift test has variable K. It also exploits the upper square-sum bound. For q=2 the same integer divisibility statement holds; the separate classical constraint that n is square is not required for this test.
+
+An exact pinned-table discovery scan found 25 cyclic undecided rows excluded by this marginal test, five overlapping section 4. The table gives all 25 certificates. In each row S is derived from the exact factorization and self-conjugacy orders; the checker independently enumerates every possible u and rejects it via capacity, integrality, parity, or a moment extremum.
+
+| v | k | lambda | q | S | W | L |
+|---|---|---|---|---|---|---|
+| 8401 | 2976 | 1054 | 31 | 31 | 2 | 271 |
+| 107567 | 53783 | 26891 | 409 | 18 | 83 | 263 |
+| 145801 | 22600 | 3503 | 691 | 13 | 113 | 211 |
+| 151435 | 75717 | 37858 | 977 | 17 | 131 | 155 |
+| 262263 | 112399 | 48171 | 87421 | 2 | 16057 | 3 |
+| 297543 | 127519 | 54651 | 99181 | 2 | 18217 | 3 |
+| 303423 | 130039 | 55731 | 101141 | 2 | 18577 | 3 |
+| 346459 | 41245 | 4910 | 1741 | 13 | 215 | 199 |
+| 347601 | 137776 | 54609 | 109 | 109 | 7 | 3189 |
+| 409263 | 175399 | 75171 | 136421 | 2 | 25057 | 3 |
+| 410575 | 108486 | 28665 | 1493 | 21 | 181 | 275 |
+| 423359 | 155117 | 56834 | 181 | 181 | 3 | 2339 |
+| 423721 | 154936 | 56653 | 181 | 181 | 3 | 2341 |
+| 435737 | 142569 | 46647 | 73 | 219 | 2 | 5969 |
+| 458899 | 69531 | 10535 | 65557 | 2 | 14749 | 7 |
+| 462183 | 198079 | 84891 | 154061 | 2 | 28297 | 3 |
+| 491583 | 210679 | 90291 | 163861 | 2 | 30097 | 3 |
+| 504637 | 76461 | 11585 | 72091 | 2 | 16219 | 7 |
+| 526863 | 225799 | 96771 | 175621 | 2 | 32257 | 3 |
+| 536271 | 229831 | 98499 | 178757 | 2 | 32833 | 3 |
+| 578677 | 137781 | 32805 | 1697 | 324 | 1 | 341 |
+| 610213 | 201717 | 66681 | 617 | 66 | 31 | 989 |
+| 630271 | 146170 | 33899 | 2053 | 19 | 311 | 307 |
+| 638611 | 63861 | 6386 | 701 | 55 | 19 | 911 |
+| 671511 | 287791 | 123339 | 223837 | 2 | 41113 | 3 |
+
+For example, (578677,137781,32805), q=1697, S=324, W=1, L=341 gives the unique u=81, T=1, H=0, impossible before moments. At (262263,112399,48171), q=87421, S=2, L=3, u=1, T=12489, H=1. The required square sum 17841 exceeds the maximum 12489 (indeed a binary vector must have equal sum and square sum). For (107567,53783,26891), q=409, S=18, L=263, u=11, T=2738, H=14, the required Z=18412 lies below the minimum 18416. These illustrate three different mechanisms, all exact.
+
+Together with the three budget certificates in section 4 this gives **28 additional distinct parameter triples (27 cyclic rows and five noncyclic rows), all-abelian nonexistence**, relative to A92's 28 triples/44 rows. The combined arithmetic census is 56 distinct triples / 76 originally undecided source rows. Two of the five noncyclic rows overlap A86 and are not extra relative to A86's separate note. A zero marginal/trace feasibility result is necessary only; no existence conclusion is drawn from surviving candidates.
+
+## 6. Evidence and limits
+
+The pinned source tables are GSI-R-0024 at [commit d7001c09e4338dbc0a6bdd17ab924379681339c3](https://github.com/Generalised-Superintelligence/Cyclic-Difference-Sets/tree/d7001c09e4338dbc0a6bdd17ab924379681339c3/checks/gsi-r-0024/data), exact blobs 0d38407c8ec278c75cd9daa96a55832306694df8 (cyclic) and 0fa13bc5e2a31200dcde9883e578b0421572c047 (abelian). An exact-integer-range JS discovery scan of 22,359 cyclic and 1,032 noncyclic undecided rows recovered A92's 24+20 rows and found seven additional cyclic rows and five additional noncyclic rows (eight distinct triples) using (CV). The attached independent stdlib Python checker verifies the eight section-4 and 25 marginal certificates, including exact parameter identities, modular orders, all (TR) candidates in the three budget cases, and (V)/(CV); its optional pinned full scan checks both discovery censuses and their union. The marginal extension adds 20 distinct triples beyond the eight from section 4 (all on cyclic-table rows). The source table's undecided label does not settle historical priority. In particular the pure cyclotomic variance obstruction may be classical, and the general Lander problem remains open. Scoped literature search for exact parameter triples was inconclusive; independent review and comparison against earlier classical nonexistence and cyclotomic norm results are required before promotion.

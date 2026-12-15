@@ -168,11 +168,129 @@ def classify(v,k,l):
                     new=True
     return old,new
 
+
+# v,k,l,q,nu_q(n),S,W,L. All primes q | v are eligible, including q not dividing n.
+MARGINAL = (
+ (8401,2976,1054,31,2,31,2,271),
+ (107567,53783,26891,409,0,18,83,263),
+ (145801,22600,3503,691,0,13,113,211),
+ (151435,75717,37858,977,0,17,131,155),
+ (262263,112399,48171,87421,0,2,16057,3),
+ (297543,127519,54651,99181,0,2,18217,3),
+ (303423,130039,55731,101141,0,2,18577,3),
+ (346459,41245,4910,1741,0,13,215,199),
+ (347601,137776,54609,109,2,109,7,3189),
+ (409263,175399,75171,136421,0,2,25057,3),
+ (410575,108486,28665,1493,0,21,181,275),
+ (423359,155117,56834,181,2,181,3,2339),
+ (423721,154936,56653,181,2,181,3,2341),
+ (435737,142569,46647,73,2,219,2,5969),
+ (458899,69531,10535,65557,0,2,14749,7),
+ (462183,198079,84891,154061,0,2,28297,3),
+ (491583,210679,90291,163861,0,2,30097,3),
+ (504637,76461,11585,72091,0,2,16219,7),
+ (526863,225799,96771,175621,0,2,32257,3),
+ (536271,229831,98499,178757,0,2,32833,3),
+ (578677,137781,32805,1697,0,324,1,341),
+ (610213,201717,66681,617,0,66,31,989),
+ (630271,146170,33899,2053,0,19,311,307),
+ (638611,63861,6386,701,0,55,19,911),
+ (671511,287791,123339,223837,0,2,41113,3),
+)
+
+@functools.lru_cache(None)
+def marginal_normalization(q,n):
+    S=1
+    for p,e in factor(n):
+        if p==q:
+            S*=p**(e//2)
+        elif sc(p,q) is not None:
+            if e%2:
+                return None
+            S*=p**(e//2)
+    return S
+
+def residue_choices(q,k,S,L):
+    g=math.gcd(q,S)
+    if k%g:
+        return
+    step=S//g
+    u0=(k//g*pow(q//g,-1,step))%step if step>1 else 0
+    yield from range(u0,min(S-1,L)+1,step)
+
+def moment_rejection(q,W,T,H):
+    if T<0 or T>q*H:
+        return "capacity"
+    Z,rem=divmod(T*T+(q-1)*W,q)
+    if rem:
+        return "noninteger"
+    if (Z-T)%2:
+        return "parity"
+    a,r=divmod(T,q)
+    if Z<q*a*a+r*(2*a+1):
+        return "lower"
+    if H==0:
+        return None if Z==0 else "upper"
+    m,s=divmod(T,H)
+    if Z>m*H*H+s*s:
+        return "upper"
+    return None
+
+def marginal_rejections(q,k,L,S,W):
+    return [(u,moment_rejection(q,W,(k-q*u)//S,(L-u)//S))
+            for u in residue_choices(q,k,S,L)]
+
+@functools.lru_cache(None)
+def marginal_excludes(v,k,l):
+    assert l*(v-1)==k*(k-1)
+    n=k-l
+    for q,_ in factor(v):
+        S=marginal_normalization(q,n)
+        if S is None:
+            return True
+        if not any(reason is None for _,reason in
+                   marginal_rejections(q,k,v//q,S,n//(S*S))):
+            return True
+    return False
+
+def verify_marginal(row):
+    from collections import Counter
+    v,k,l,q,a,S,W,L=row
+    assert 0<l<k<v and l*(v-1)==k*(k-1)
+    assert factor(q)==((q,1),) and q*L==v
+    n=k-l
+    assert dict(factor(n)).get(q,0)==a
+    assert S==marginal_normalization(q,n) and S*S*W==n
+    choices=marginal_rejections(q,k,L,S,W)
+    # Independent exhaustive enumeration of residues for each certificate.
+    assert [u for u,_ in choices]==[u for u in range(min(S-1,L)+1)
+                                   if (k-q*u)%S==0]
+    assert choices and all(reason is not None for _,reason in choices)
+    print("PASS marginal",v,"q,S,W,L",q,S,W,L,dict(Counter(r for _,r in choices)))
+
+def regress_marginal():
+    import itertools
+    count=0
+    for q in (2,3,5,7):
+        for S in (1,2,3,4,5,7):
+            for L in range(1,5):
+                for u in range(min(S,L+1)):
+                    H=(L-u)//S
+                    for w in itertools.product(range(H+1),repeat=q):
+                        T=sum(w); k=q*u+S*T
+                        m=q*sum(x*x for x in w)-T*T
+                        if m==0 or m%(q-1):
+                            continue
+                        W=m//(q-1)
+                        assert (u,None) in marginal_rejections(q,k,L,S,W)
+                        count+=1
+    return count
+
 def scan(path,typ):
     raw=Path(path).read_bytes()
     blob=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
     assert blob==SOURCE[typ],(typ,blob)
-    old=0; extra=[]; undecided=0
+    old=0; extra=[]; marginal=[]; union=[]; undecided=0
     with open(path,newline="") as f:
         for row in csv.DictReader(f):
             if row["status"]!="undecided":
@@ -180,6 +298,11 @@ def scan(path,typ):
             undecided+=1
             v,k,l=(int(row[c]) for c in ("v","k","lambda"))
             a,b=classify(v,k,l)
+            c=marginal_excludes(v,k,l)
+            if c:
+                marginal.append((v,k,l))
+            if not a and (b or c):
+                union.append((v,k,l))
             if a:
                 old+=1
             elif b:
@@ -190,7 +313,13 @@ def scan(path,typ):
     assert {r[:3] for r in extra}==(want-{(4576,550,66)} if typ=="cyclic" else {(4576,550,66)})
     if typ=="abelian":
         assert {r[3] for r in extra}=={"2x2x2x572","2x2x1144","2x4x572","2x2288","4x1144"}
-    print("PASS pinned scan",typ,undecided,old,len(extra),extra)
+    want_marginal={r[:3] for r in MARGINAL}
+    assert len(marginal)==(25 if typ=="cyclic" else 0),marginal
+    assert set(marginal)==(want_marginal if typ=="cyclic" else set()),marginal
+    assert len(union)==(27 if typ=="cyclic" else 5),union
+    assert set(union)==((want_marginal|want)-{(4576,550,66)} if typ=="cyclic"
+                        else {(4576,550,66)}),union
+    print("PASS pinned scan",typ,undecided,old,len(extra),"marginal",len(marginal),"union",len(union))
 
 if __name__=="__main__":
     ap=argparse.ArgumentParser(description=__doc__)
@@ -199,6 +328,10 @@ if __name__=="__main__":
     for row in CASES:
         verify_case(row)
     print("PASS eight distinct all-abelian parameter certificates; literal-vector regression",regress())
+    for row in MARGINAL:
+        verify_marginal(row)
+    assert len({r[:3] for r in CASES+MARGINAL})==28
+    print("PASS 28 distinct all-abelian exclusions; marginal literal-vector regression",regress_marginal())
     for typ in ("cyclic","abelian"):
         path=getattr(args,typ)
         if path:
