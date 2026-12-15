@@ -1,0 +1,14 @@
+name: Agent122 exact dependency component and read-three certificates
+on:
+  push:
+    branches:
+      - ci/agent122
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay seven-pattern upper bounds and independent Harris review
+        run: python3 problems/wowii-389a-degree-quartile-2domination/sims/dependency_components122.py
+      - name: Replay read-three and six-component exact bounds
+        run: python3 problems/wowii-389a-degree-quartile-2domination/sims/dependency_read122.py
