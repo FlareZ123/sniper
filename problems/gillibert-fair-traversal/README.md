@@ -1,6 +1,6 @@
 # Gillibert fair-traversal conjecture
 
-**Status: open; this directory currently contains one exact finite partial result, not a solution of the general conjecture.**
+**Status: open; this directory contains exact finite partial results, not a solution of the general conjecture.**
 
 ## Original statement
 
@@ -12,16 +12,16 @@ The problem was proposed by Luc Gillibert in 2026. The current problem record id
 - Upstream formal statement: https://github.com/Gillibert/ConjecturesGillibert
 - Status checked: 2026-12-15.
 
-## Established partial result
+## Established partial results
 
-For the specific connected vertex-transitive graph
-Gamma = Cay(A4, {a,b,b^-1}), a=(12)(34), b=(123),
-there is an explicit multiset of 36 Hamiltonian paths in which every one of the 18 edges occurs exactly 22 times. The graph has two left-translation edge orbits, of sizes 6 and 12, so this is a genuinely non-edge-transitive instance.
+Both inclusion-minimal inverse-closed generating sets of A4 give fair Cayley graphs. Up to conjugation, there are two types:
+1. One involution together with one 3-cycle inverse pair. The resulting graph has 12 vertices, 18 edges, two edge orbits of sizes 6 and 12, and a multiset of 36 Hamilton paths with every edge occurring 22 times.
+2. Two distinct 3-cycle inverse pairs. The resulting graph has 12 vertices, 24 edges, two edge orbits of sizes 12 and 12, and a multiset of 24 Hamilton paths with every edge occurring 11 times.
 
-The complete certificate, proof, and exact replay are in [the A4 Cayley result](im-results/a4-cayley-fair-traversal-agent43.md). The Lean file checks the finite group table, its identification with the twelve even permutations, the graph's edge list, all 36 Hamilton paths, and the exact edge multiplicities. This does not establish the conjecture for all vertex-transitive graphs or all Cayley graphs.
+The explicit certificates and proofs are in [the A4 Cayley results](im-results/a4-cayley-fair-traversal-agent43.md). The Lean file checks the finite group table, its identification with the twelve even permutations, both graph edge lists, all translated Hamilton paths, and exact edge multiplicities. This does not establish the conjecture for all A4 Cayley graphs or all vertex-transitive graphs.
 
 ## Remaining work
 
+- Extend beyond inclusion-minimal inverse-closed generating sets of A4 to arbitrary A4 Cayley graphs and further non-edge-transitive groups.
 - Find a structural construction for general finite vertex-transitive graphs, or a counterexample.
-- Extend beyond this one A4 Cayley graph to other non-edge-transitive Cayley graphs not covered by existing partial results.
-- Obtain two independent mathematical reviews and a source/novelty review before promoting this partial result to an internally verified portfolio result.
+- Obtain two independent mathematical reviews and a source/novelty review before promoting these partial results to an internally verified portfolio result.
