@@ -1,0 +1,37 @@
+name: Agent 46 nine-mode fourth-moment obstruction
+
+on:
+  push:
+    branches: [ci/agent46]
+    paths:
+      - '.github/workflows/agent46-nine-mode-fourth-moment.yml'
+      - 'problems/papanicolaou-universal-bilateral-coupling/im-results/nine-mode-fourth-moment-agent46.md'
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/nine_mode_fourth_moment_agent46.py'
+      - 'problems/papanicolaou-universal-bilateral-coupling/sims/NineModeFourthMoment46.lean'
+
+permissions:
+  contents: read
+
+jobs:
+  exact-certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Exhaustively verify the nine-mode return census and moments
+        run: python3 problems/papanicolaou-universal-bilateral-coupling/sims/nine_mode_fourth_moment_agent46.py
+      - name: Pin the isolated Lean toolchain for this job
+        run: printf '%s\n' 'leanprover/lean4:v4.36.0-rc2' > lean-toolchain
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+      - name: Strict Lean kernel check
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/papanicolaou-universal-bilateral-coupling/sims/NineModeFourthMoment46.lean
