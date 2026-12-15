@@ -126,13 +126,6 @@ def main():
         (2, 1, 0): 3428352, (2, 1, 1): 22947840,
     }
     assert pair_census == Counter(expected)
-    # Global pair-free scalar conservation is s1+s2+s3=1.
-    # The five-atom block contributes s1=2, so both six-tuple blocks
-    # must have scalar total 1 (their local classification gives s in {0,1}).
-    assert pair_census[(1, 1, 1)] == 12211776
-    assert pair_census[(2, 1, 1)] == 22947840
-    scalar_filtered_pairs = pair_census[(1, 1, 1)] + pair_census[(2, 1, 1)]
-    assert scalar_filtered_pairs == 35159616
     candidate_pairs = sum(pair_census.values())
     assert candidate_pairs == 50932800 and 23280**2 == 541958400
 
@@ -140,7 +133,6 @@ def main():
     print("5-atoms", len(a5), "all deletion Phi4=1")
     print("six-tuples", total, "(c,s) census", dict(sorted(scalar_census.items())))
     print("3+2+2 candidate ordered projection pairs", dict(sorted(pair_census.items())))
-    print("after global scalar conservation (s2=s3=1)", scalar_filtered_pairs)
     print("PASS", candidate_pairs, "of", 23280**2,
           "pairs survive quotient-only conditions (", round(candidate_pairs / (23280**2), 6), ")")
 
