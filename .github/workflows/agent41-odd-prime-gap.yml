@@ -1,0 +1,37 @@
+name: Agent41 odd-prime gap resultant verification
+on:
+  push:
+    branches:
+      - ci/agent41
+    paths:
+      - '.github/workflows/agent41-odd-prime-gap.yml'
+      - 'problems/awan-sumset-popularity/sims/OddPrimeGap41.lean'
+      - 'problems/awan-sumset-popularity/sims/check_odd_prime_gap41.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/awan-sumset-popularity/sims/OddPrimeGap41.lean
+            problems/awan-sumset-popularity/sims/check_odd_prime_gap41.py
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Replay exact integer and prime-square-part checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 problems/awan-sumset-popularity/sims/check_odd_prime_gap41.py
+          cd problems/awan-sumset-popularity/sims
+          export LEAN_PATH="$PWD"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o OddPrimeGap41.olean OddPrimeGap41.lean | tee OddPrimeGap41.log
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' OddPrimeGap41.log)" -eq 1
+          if grep -Eq 'sorryAx|ofReduceBool|Lean.ofReduceBool' OddPrimeGap41.log; then exit 1; fi
+          if grep 'depends on axioms:' OddPrimeGap41.log | grep -Ev '\[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]$'; then exit 1; fi
+          leanchecker OddPrimeGap41
+          echo "PASS: exact resultant theorem and 45,150-pair regression"
