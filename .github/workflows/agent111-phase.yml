@@ -1,0 +1,33 @@
+name: Agent111 phase boundary certificate
+on:
+  push:
+    branches: [ci/agent111]
+    paths:
+      - 'problems/diethelm-usman-mittag-leffler-threshold/sims/PhaseBoundary111.lean'
+      - 'problems/diethelm-usman-mittag-leffler-threshold/sims/certify_phase111.py'
+      - '.github/workflows/agent111-phase.yml'
+      - '.github/actions/setup-pinned-lean/action.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/diethelm-usman-mittag-leffler-threshold/sims
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Strict Lean compilation and kernel replay
+        working-directory: problems/diethelm-usman-mittag-leffler-threshold/sims/
+        run: |
+          set -euo pipefail
+          lean -DwarningAsError=true -o PhaseBoundary111.olean PhaseBoundary111.lean | tee lean-report.txt
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' lean-report.txt)" -eq 20
+          ! grep -E 'sorryAx|native_decide|unsafe' lean-report.txt
+          LEAN_PATH=. leanchecker --verbose PhaseBoundary111
+      - name: Exact directed Gamma and rational Bernstein certificate
+        working-directory: problems/diethelm-usman-mittag-leffler-threshold/sims/
+        run: |
+          set -euo pipefail
+          python3 certify_phase111.py
