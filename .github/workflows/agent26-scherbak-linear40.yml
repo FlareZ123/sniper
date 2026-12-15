@@ -1,0 +1,56 @@
+name: Agent26 weighted-annulus cutoff and independent a=4 replay
+on:
+  push:
+    branches: [ci/agent26]
+    paths:
+      - 'problems/scherbak-truncated-binomial-degeneracy/im-results/rank-three-linear40-agent26.md'
+      - 'problems/scherbak-truncated-binomial-degeneracy/sims/check_linear40_agent26.py'
+      - '.github/workflows/agent26-scherbak-linear40.yml'
+permissions:
+  contents: read
+jobs:
+  scalar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/scherbak-truncated-binomial-degeneracy/sims
+      - name: Exact rational scalar certificates
+        run: python3 problems/scherbak-truncated-binomial-degeneracy/sims/check_linear40_agent26.py
+  a4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {lo: 5, hi: 30, expected: 2340}
+          - {lo: 31, hi: 50, expected: 3563}
+          - {lo: 51, hi: 70, expected: 5153}
+          - {lo: 71, hi: 85, expected: 4905}
+          - {lo: 86, hi: 99, expected: 5390}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 9651fcdde49868f9508ffb1de4215994264a355d
+          persist-credentials: false
+          sparse-checkout: problems/scherbak-truncated-binomial-degeneracy/sims
+      - name: Rebuild frozen exact generators
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd problems/scherbak-truncated-binomial-degeneracy/sims
+          test "$(git hash-object a4_sieve_agent94.cpp)" = 5ad3827748c753d4298293234b67b85fd7b2bde0
+          test "$(git hash-object verify_a4_sieve_agent94.cpp)" = 5531420a4477725e9e644e954352ae3c07d7a63d
+          python3 check_a4_annulus_agent94.py
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror a4_sieve_agent94.cpp -o /tmp/a4_generator
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror verify_a4_sieve_agent94.cpp -o /tmp/a4_verifier
+      - name: Independent full-shard verification
+        shell: bash
+        run: |
+          set -euxo pipefail
+          /tmp/a4_generator ${{ matrix.lo }} ${{ matrix.hi }} > /tmp/rows.csv
+          test "$(wc -l < /tmp/rows.csv)" = ${{ matrix.expected }}
+          /tmp/a4_verifier ${{ matrix.lo }} ${{ matrix.hi }} < /tmp/rows.csv
