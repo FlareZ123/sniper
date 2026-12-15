@@ -1,0 +1,37 @@
+name: Agent107 hollow Hessenberg exact heights 13-18
+on:
+  push:
+    branches:
+      - ci/agent107
+    paths:
+      - '.github/workflows/agent107-hollow-height.yml'
+      - 'problems/bohemian-hollow-height/sims/height107/**'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout: |
+            problems/bohemian-hollow-height/sims/height107
+            .github/actions/setup-pinned-lean
+          sparse-checkout-cone-mode: true
+      - name: Exact signed-coefficient certificate checks for all six orders
+        working-directory: problems/bohemian-hollow-height/sims/height107
+        run: |
+          set -euxo pipefail
+          g++ -O3 -std=c++17 certgen107.cpp -o certgen107
+          python3 verify_height107.py --certs certs13.json --min 13 --max 18
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Kernel-check generic soundness and order-13 direct recurrence
+        working-directory: problems/bohemian-hollow-height/sims/height107
+        run: |
+          set -euxo pipefail
+          lean --version
+          python3 make_lean107.py 13 certs13.json Height13107.lean
+          lean --trust=0 -DwarningAsError=true -o HeightCore107.olean HeightCore107.lean
+          LEAN_PATH="$PWD" lean --trust=0 -DwarningAsError=true -o Height13107.olean Height13107.lean
+          LEAN_PATH="$PWD" leanchecker --verbose Height13107
