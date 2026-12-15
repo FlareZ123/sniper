@@ -692,6 +692,26 @@ A129's [exact diagnostic run 49448491111](https://github.com/FlareZ123/sniper/ac
 
 [Independent audit](im-results/independent-thue-lemma-review-agent47.md) generalizes Agent 74's binary irreducible cubic-plus-nonzero-linear arithmetic reduction to every fixed degree (r\ge3): an irreducible homogeneous binary form (F) plus a nonzero linear form has (O_{r,\varepsilon}(H^\varepsilon)) integer zeros when coefficient height is (H). The coefficient-uniform primitive Thue bound and gcd extraction reduce every nonzero solution to a primitive Thue equation whose nonzero right-hand side divides (Ac). The generic power-divisibility and divisor steps are kernel-checked in [ThueDivisor47.lean](sims/ThueDivisor47.lean). **Application gap:** A123's lifted family has the form (F_3(z)+T A_2(z)+T^2 A_1(z)+B_1(z)+T^3c_0+Tc_1); a fixed-(T) slice generally has quadratic and constant terms. Total-degree (3,1) parity alone does not make it (F_3(X,Y)+L(X,Y)). A common translation kernel or a separate affine-cubic count is still needed. The exact high-(V) factor class, polynomial height transfer, and global (ho)-loss substitution remain unverified. It does not close Q1 or change the solution count.
 
+## Arithmetic binomial-four pair-sum multiplicity (Issue #6557)
+
+This is a separate arithmetic residual, not the corrected geometric two-ray stratum for Q1. For
+\[
+B(n)=\binom{n+4}{4},\qquad A(n)=n^2+5n+5,
+\]
+the exact identity \(A(n)^2=24B(n)+1\) sends every level \(B(a)+B(b)=D\) injectively to an unordered positive representation
+\[
+A(a)^2+A(b)^2=24D+2=2(12D+1).
+\]
+Writing \(P(m)=\prod_{p\equiv1\pmod4}(v_p(m)+1)\), the sum-of-two-squares formula and the at-most-one diagonal representation give the unconditional, height-independent bound
+\[
+R_h(D)\le\left\lfloor\frac{P(12D+1)+1}{2}\right\rfloor
+\le\left\lfloor\frac{\tau(12D+1)+1}{2}\right\rfloor
+=O_\varepsilon(D^\varepsilon).
+\]
+This is a genuine pointwise subpolynomial upper bound, but not a uniform O(1) result: the restriction that both coordinates lie in \(A(\mathbb Z_{\ge0})\) is not controlled sharply enough. The conic quotient is used only as an injection/upper bound, never as an exact count. The proof and kernel-checked reduction are in [the Gaussian divisor-bound note](im-results/sum-of-two-squares-multiplicity-agent63.md) and [Lean file](sims/AwanSquareReduction63.lean).
+
+A separate fixed-level curvature argument by Agent 109 proves at most two representations for \(V\le H(D)^{5/8}/4\), where \(H(D)=\sqrt{\sqrt{192D+16}+5}\); see [the fixed-level estimate](im-results/quartic-curvature-agent109.md). The all-width divisor bound above is complementary. There are infinitely many double levels from the existing Pell family (Agent 125), and a wide-band non-Pell double level at \(D=1{,}122{,}416{,}625{,}995\), \(h=2275\), with pairs \((1621,2112)\) and \((1882,1943)\). Exact finite censuses at \(h=2275\) and \(h=10000\) found maximum multiplicity two, but this is finite evidence only. **Uniform boundedness in the unrestricted width range remains open; no complete solution is counted.**
+
 ## Other source questions and prior work
 
 - Q2 (convergence, volume formula, monotonicity of scaled non-B_h density): the t=0 branch of our Q3 proof independently gives a rational spline sum and the normalized section formula. For h=2,k=4, the small gap formula is checked in the code. A publicly indexed announcement by Kolin Huang, retrieved 2026-12-11, reports an earlier full answer including eventual alternating nonmonotonicity. Do not count as an original here; independently adjudicate if needed.
