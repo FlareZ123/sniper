@@ -1,0 +1,17 @@
+name: Agent60 balanced star exact diagnostics
+on:
+  push:
+    branches:
+      - ci/agent60
+    paths:
+      - 'problems/awan-sumset-popularity/sims/balanced_star60.py'
+      - '.github/workflows/agent60-balanced-star.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 problems/awan-sumset-popularity/sims/balanced_star60.py
