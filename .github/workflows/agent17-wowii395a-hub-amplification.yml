@@ -1,0 +1,20 @@
+name: Agent 17 WOWII 395a rooted hub amplification
+on:
+  push:
+    branches:
+      - ci/agent17
+    paths:
+      - problems/wowii-395a-2domination-mode-matching/sims/hub_amplification_agent17.py
+      - .github/workflows/agent17-wowii395a-hub-amplification.yml
+permissions:
+  contents: read
+jobs:
+  exact-rooted-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify rooted core and amplified family
+        run: python problems/wowii-395a-2domination-mode-matching/sims/hub_amplification_agent17.py
