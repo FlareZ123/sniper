@@ -1,0 +1,51 @@
+name: Agent59 exact reciprocal shells and top-sector identities
+on:
+  push:
+    branches: [ci/agent59]
+    paths:
+      - 'problems/overpartition-missing-integer-dyadic/im-results/reciprocal-shell-agent59.md'
+      - 'problems/overpartition-missing-integer-dyadic/sims/reciprocal_shell59.py'
+      - 'problems/overpartition-missing-integer-dyadic/sims/ReciprocalShell59.lean'
+      - '.github/workflows/agent59-reciprocal-shell.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            problems/overpartition-missing-integer-dyadic/sims
+            problems/overpartition-missing-integer-dyadic/im-results
+      - name: Pin and run all reciprocal-shell comparisons
+        run: |
+          cd problems/overpartition-missing-integer-dyadic
+          test "$(git hash-object im-results/reciprocal-shell-agent59.md)" = b440b7aa60fda9b03097ed3f848a799f38d83761
+          test "$(git hash-object sims/reciprocal_shell59.py)" = 37b96175f17ebcef5eba711c2818477675c7dc9e
+          test "$(git hash-object sims/determinant_telescope59.py)" = a0ead00c226c714c5682b14ef2cfd25c1c960732
+          test "$(git hash-object sims/narrow_deficit59.py)" = b8ae06c46bc8a44ecb2a30b125ac963ff293dde5
+          python3 sims/reciprocal_shell59.py
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/overpartition-missing-integer-dyadic/sims
+      - name: Install pinned Lean
+        run: |
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst -o /tmp/lean.tar.zst
+          echo '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b  /tmp/lean.tar.zst' | sha256sum -c
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+      - name: Check strict scalar theorems
+        run: |
+          set -o pipefail
+          cd problems/overpartition-missing-integer-dyadic/sims
+          test "$(git hash-object ReciprocalShell59.lean)" = 4bf05fa6e41db2a91820b9a35c86466c32ea16d5
+          /tmp/lean-4.36.0-rc2-linux/bin/lean --trust=0 --error=hasSorry -DwarningAsError=true ReciprocalShell59.lean | tee /tmp/axioms.txt
+          test "$(grep -c "^'ReciprocalShell59\." /tmp/axioms.txt)" = 16
+          ! grep -E 'sorryAx|ofReduceBool|trustCompiler' /tmp/axioms.txt
