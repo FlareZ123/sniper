@@ -51,6 +51,21 @@ As $\sigma$ was arbitrary, taking the minimum over orders and then the maximum o
 
 The argument uses the correct order of quantifiers: it fixes one coherent orientation, proves the lower bound for every order of that orientation, then invokes the graph parameter's maximum over orientations. It does not incorrectly exchange max and min.
 
+### Exact path value and strong-parameter control
+
+The two-sided directed weak value on a path is exactly the ordinary weak coloring number, not merely bounded below by it. For any orientation and order, a directed witness is an ordinary weak witness, so the directed two-sided set is a subset of the ordinary weak set. A coherent orientation makes the unique path between every pair directed in one of the two directions, so the union of the directed \(+\) and \(-\) sets equals the ordinary weak set vertex-by-vertex for every order and radius. Therefore
+\[
+\overrightarrow{\mathrm{wcol}}_k(P_n)=\mathrm{wcol}_k(P_n)
+\]
+for every \(k\). At full radius, the minimum possible maximum weak-set size is exactly \(\lceil\log_2(n+1)\rceil\): the least-vertex recursion yields a binary decomposition whose deepest root-to-leaf chain is a weak-reachability set; conversely, choosing a median at each interval gives a balanced decomposition of height at most \(\lceil\log_2(n+1)\rceil\). Thus
+\[
+\overrightarrow{\mathrm{wcol}}_{n-1}(P_n)
+=\mathrm{wcol}_{n-1}(P_n)
+=\lceil\log_2(n+1)\rceil.
+\]
+
+The path family does not refute the separate strong comparison. For \(n\ge2\) and \(k\ge1\), the two-sided directed strong parameter of \(P_n\) is exactly 2: ordering vertices from one endpoint gives an undirected strong-reachability set of size at most two, and any edge forces size at least two in every order (the earlier endpoint is strongly reachable from the later endpoint by a length-one path).
+
 ### Forest corollary
 
 The same proof is not confined to paths. If a forest $F$ has a component containing a path of diameter $D$, every orientation of $F$ is acyclic, so a topological ordering gives $\overrightarrow{\mathrm{wcol}}_k^+(F)=1$ for every $k$. Conversely, orient a diameter path coherently and orient all remaining forest edges arbitrarily; this remains acyclic. For any ordering of all of $F$, restrict the recursive least-vertex interval decomposition to the diameter path. Its ancestor chain still witnesses two-sided weak reachability, because the witness paths use only vertices of that path. Hence
