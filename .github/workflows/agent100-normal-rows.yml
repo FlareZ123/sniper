@@ -1,10 +1,11 @@
-name: Agent100 infinite disjoint normal-sequence rows
+name: Agent100 infinite comparison and disjoint normal-sequence rows
 on:
   push:
     branches: [ci/agent100]
     paths:
       - '.github/workflows/agent100-normal-rows.yml'
       - 'problems/sliwa-nonconcave-weights/sims/NormalRows100.lean'
+      - 'problems/sliwa-nonconcave-weights/sims/Galvin100.lean'
 permissions:
   contents: read
 jobs:
@@ -23,6 +24,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git hash-object 'problems/sliwa-nonconcave-weights/sims/NormalRows100.lean')" = e981884c6b357bde08c231687b15b56218f44fde
+          test "$(git hash-object 'problems/sliwa-nonconcave-weights/sims/Galvin100.lean')" = c003e82c807ba92df115934c94d797be80e28f8b
       - name: Install pinned official Lean distribution
         shell: bash
         run: |
@@ -50,4 +52,21 @@ jobs:
           allowed={"propext","Classical.choice","Quot.sound"}
           assert all(set(map(str.strip,r.split(",")))<=allowed for r in rows),rows
           print("PASS 7 declarations, allowed axioms only, leanchecker")
+          PY
+      - name: Full infinite Galvin–Gasparis kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd problems/sliwa-nonconcave-weights/sims
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Galvin100.olean Galvin100.lean | tee "$RUNNER_TEMP/galvin-axioms.log"
+          LEAN_PATH="$PWD" leanchecker Galvin100
+          python3 - "$RUNNER_TEMP/galvin-axioms.log" <<'PY'
+          import sys,re
+          s=open(sys.argv[1]).read()
+          rows=re.findall(r"depends on axioms: \[(.*?)\]",s)
+          zero=s.count("does not depend on any axioms")
+          assert len(rows)+zero==4,(rows,zero)
+          allowed={"propext","Classical.choice","Quot.sound"}
+          assert all(set(map(str.strip,r.split(",")))<=allowed for r in rows),rows
+          print("PASS 4 declarations, full infinite comparison, allowed axioms only, leanchecker")
           PY
