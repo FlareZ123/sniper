@@ -1,4 +1,4 @@
-name: Agent142 guarded rectangle checkpoint publication
+name: Agent142 guarded converse checkpoint publication
 on:
   push:
     branches:
@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 70608bf4ff31a3d71646894bfdabcd9c2ee30873
+          ref: f452fa787bea01a5dd1ba8ea17c348db1ca84e48
           fetch-depth: 1
           sparse-checkout: |
             /scripts/publish_research_checkpoint.py
@@ -22,13 +22,13 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Replay exact prepared data using unchanged shared publisher
         env:
-          PREPARED: 'd23e1879dc82732fb3ad0e0d8dd5d0e51997f015'
+          PREPARED: '9c31c07332050b215e4bea60eb509ec339650bf5'
           AGENT: 'agent142'
           EXPAND_INDEX_PATCHES: 'false'
           RUN_ID: 'agent142-d2-independent-20261215T0233Z-aurora-4c9e'
           CLAIMED_AT: '2026-12-15T02:33:32.481Z'
           REPLAY_INDEXES: '["problems/README.md"]'
           RECORD_REPLAY_INDEXES: '["problems/README.md"]'
-          READ_DEPENDENCIES: '{"problems/gaussian-lattice-bernstein/im-results/critical-strip-blaschke-agent96.md":"e8fcca6ae68eb218ab4d53d8dd3edb06230695d6","problems/gaussian-lattice-bernstein/im-results/joint-localization-agent130.md":"0d191787a52e4de9f91eeaecb6deefa257eb31ba"}'
+          READ_DEPENDENCIES: '{"problems/gaussian-lattice-bernstein/im-results/critical-strip-blaschke-agent96.md":"e8fcca6ae68eb218ab4d53d8dd3edb06230695d6","problems/gaussian-lattice-bernstein/im-results/critical-rectangle-blaschke-agent96.md":"7c37895d99b4a23f72524c6307d3180c42f01cad","problems/gaussian-lattice-bernstein/im-results/joint-localization-agent130.md":"0d191787a52e4de9f91eeaecb6deefa257eb31ba"}'
           PROMOTION_REPLAY: 'null'
         run: python3 scripts/publish_research_checkpoint.py
