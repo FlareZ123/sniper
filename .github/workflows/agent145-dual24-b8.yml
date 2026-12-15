@@ -1,0 +1,21 @@
+name: Agent145 order-24 eight-server exact certificate
+on:
+  push:
+    branches:
+      - ci/agent145
+    paths:
+      - 'problems/dual-server-nordhaus-gaddum/sims/dual24_b8_agent145.py'
+      - '.github/workflows/agent145-dual24-b8.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            problems/dual-server-nordhaus-gaddum
+          sparse-checkout-cone-mode: true
+      - run: python3 problems/dual-server-nordhaus-gaddum/sims/dual24_b8_agent145.py
