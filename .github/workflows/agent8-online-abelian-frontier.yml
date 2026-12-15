@@ -7,6 +7,7 @@ on:
     paths:
       - 'problems/online-abelian-thue-game/sims/AbelianBlocked8.lean'
       - 'problems/online-abelian-thue-game/sims/Pack64.lean'
+      - 'problems/online-abelian-thue-game/sims/AbelianBlockedExhaustive.lean'
       - 'problems/online-abelian-thue-game/sims/abelian_minimax_critic.cpp'
       - 'problems/online-abelian-thue-game/sims/verify_blocked_seven_colors_agent8.cpp'
       - 'problems/online-abelian-thue-game/sims/test_critic_frontier_agent8.sh'
@@ -27,6 +28,7 @@ jobs:
           sparse-checkout: |
             problems/online-abelian-thue-game/sims/AbelianBlocked8.lean
             problems/online-abelian-thue-game/sims/Pack64.lean
+            problems/online-abelian-thue-game/sims/AbelianBlockedExhaustive.lean
             problems/online-abelian-thue-game/sims/abelian_minimax_critic.cpp
             problems/online-abelian-thue-game/sims/verify_blocked_seven_colors_agent8.cpp
             problems/online-abelian-thue-game/sims/test_critic_frontier_agent8.sh
