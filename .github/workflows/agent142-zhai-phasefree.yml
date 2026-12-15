@@ -1,0 +1,21 @@
+name: Agent 142 Zhai phase-free middle cost
+on:
+  push:
+    branches: [ci/agent142]
+    paths:
+      - agents/agent142/research/zhai_feedback142_v2.py
+      - agents/agent142/research/zhai_phasefree142.py
+      - agents/agent142/research/check_phasefree142.py
+      - .github/workflows/agent142-zhai-phasefree.yml
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 agents/agent142/research/check_phasefree142.py --cases 300
+      - run: python3 agents/agent142/research/zhai_feedback142_v2.py --low 2 --H 4 --phase-depth 2
+      - run: python3 agents/agent142/research/zhai_phasefree142.py --low 4 --H 8 --depth 2
+      - run: python3 agents/agent142/research/zhai_phasefree142.py --low 8 --H 16 --depth 2
