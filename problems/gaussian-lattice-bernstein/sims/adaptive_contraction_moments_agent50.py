@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Exact integer checks for the optimized-cutoff tier power-mean inequality."""
+"""Exact integer checks for the adaptive-tier power-mean inequality."""
 from itertools import product
 import random
 
 
 def check(xs):
     q = len(xs)
-    p = sum(x**6 for x in xs)
-    n = sum(x**29 for x in xs)
-    assert p**29 <= q**23 * n**6, (xs, "Holder bound")
+    s = sum(x * x for x in xs)
+    u = sum(x**7 for x in xs)
+    assert s**7 <= q**5 * u**2, (xs, "Holder bound")
     return 1
 
 
@@ -20,13 +20,13 @@ for q in range(1, 6):
 rng = random.Random(501509)
 for q in range(1, 65):
     for _ in range(200):
-        cases += check([rng.randint(1, 10**4) for _ in range(q)])
+        cases += check([rng.randint(1, 10**6) for _ in range(q)])
 
 for q in range(1, 20):
     xs = [7] * q
-    p, n = sum(x**6 for x in xs), sum(x**29 for x in xs)
-    assert p**29 == q**23 * n**6
+    s, u = sum(x*x for x in xs), sum(x**7 for x in xs)
+    assert s**7 == q**5 * u**2
     cases += check(xs)
 
-cases += check([1] * 63 + [10**4])
+cases += check([1] * 63 + [10**6])
 print(f"PASS: {cases} exact integer profile checks")

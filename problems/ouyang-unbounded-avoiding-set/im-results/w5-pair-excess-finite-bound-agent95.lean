@@ -24,7 +24,7 @@ def tetraTriangles : List (List Nat) := [
   [9, 10, 12, 15], [9, 11, 13, 16], [10, 11, 14, 17]
 ]
 
-def sumIdx (x is : List Nat) : Nat := (is.map (fun i => x.getD i 0)).sum
+def sumIdx (x is : List Nat) : Nat := is.foldl (fun s i => s + x.getD i 0) 0
 def triX (x : List Nat) (t : Nat) : Nat := sumIdx x (trianglePairs.getD t [])
 def tetX (x : List Nat) (d : Nat) : Nat := sumIdx x (tetraPairs.getD d [])
 def tetB (x : List Nat) (d : Nat) : Nat :=

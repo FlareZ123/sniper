@@ -41,7 +41,7 @@ def gen(case,cert):
  def vl(xs):return '['+','.join('decode '+str(x) for x in xs)+']'
  def nl(xs):return '['+','.join(map(str,xs))+']'
  def maskrow(xs):return '['+','.join(hex(x) for x in xs)+']'
- s='import Adapter96\n\nopen Quotient96 Mask96 Checker96 Cover96 Linear96 Ordered96 Witness96 Split96\nset_option maxHeartbeats 0\nset_option maxRecDepth 100000\nset_option exponentiation.threshold 10000\n'
+ s='import Split96\n\nopen Quotient96 Mask96 Checker96 Cover96 Linear96 Ordered96 Witness96 Split96\nset_option maxHeartbeats 0\nset_option maxRecDepth 100000\nset_option exponentiation.threshold 10000\n'
  s+=f'namespace Case{i}\n'
  s+=f'def D : List V := {vl(D)}\ndef Fbad : List V := {vl(F)}\ndef S : V := decode {S}\n'
  s+=f'def h : V := decode {h}\ndef q : V → V := project h {p} {inv}\n'
@@ -69,15 +69,7 @@ def gen(case,cert):
  s+='theorem cover_ok : pivotCheck (q S) gs Fs Bs=true := by decide\n'
  s+='theorem no_survivor (l : List V) (hl : l.length=13) (hmem : ∀ x ∈ l, x ∈ D) (ht : total l=S) (hg : FullGood (fun x => x ∈ Fbad) l) : False := by\n'
  s+='  refine exclude D (fun x => x ∈ Fbad) S gs q (project_zero h _ _) (project_add h _ _) hD hp Bs ?_ (pivot_sound (q S) gs Fs Bs cover_ok) l hl hmem ht hg\n  intro b hb\n  obtain ⟨w,hw⟩ := Split96.zip_mem_left blocks_lengths hb\n  refine split_sound (B:=B) (bad:=ProperBad (fun x => x ∈ Fbad) S) ?_ (validTables_sound table_ok) (List.all_eq_true.mp blocks_ok (b,w) hw)\n  intro v hv\n  rw [B_eq] at hv\n  simpa [ProperBad] using (bit_code (zero::S::Fbad) v).mp hv\n'
- s+='def F : V → Bool := fun x => decide (x ∈ Fbad)\n'
- s+='theorem F_zero : F zero = false := by decide\n'
- s+='theorem no_survivor_original (l : List V) (hl : l.length=13) (hmem : ∀ x ∈ l, x ∈ D) (ht : MeetPairs79.total l=S) (hg : MeetPairs79.Good l (fun x => x ∈ Fbad)) : False := by\n'
- s+='  exact no_survivor l hl hmem ((Adapter96.total_eq l).trans ht) (Adapter96.good_to_fullGood hg)\n'
- s+='theorem sorted_no_survivor : SortedMeet65.survivor D F S = false := by\n'
- s+='  apply Adapter96.exclude_implies_sorted_no_survivor D F S F_zero\n'
- s+='  intro l hl hmem ht hg\n'
- s+='  exact no_survivor l hl hmem ht (by simpa [F] using hg)\n'
- s+=f'#print axioms no_survivor\n#print axioms no_survivor_original\n#print axioms sorted_no_survivor\nend Case{i}\n'
+ s+=f'#print axioms no_survivor\nend Case{i}\n'
  return s
 
 if __name__=='__main__':

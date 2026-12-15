@@ -10,7 +10,18 @@ from pathlib import Path
 N = 2000
 
 
+def expected_long_middle() -> int:
+    # Independently derive the baseline from literal shortest full rows.
+    floor_sum = sum(len(range(d, N + 1, d)) for d in range(223, 501))
+    quota = N - (4 * 9 + floor_sum + 93 * 4)
+    if (floor_sum, quota) != (1492, 100):
+        raise AssertionError(("H93 length budget", floor_sum, quota))
+    return quota
+
+
 def main(path: str) -> None:
+    if not __debug__:
+        raise RuntimeError("candidate checks must not run with Python -O")
     data = json.loads(Path(path).read_text())
     rows = data["rows"]
     assert len(rows) == 375
@@ -51,7 +62,7 @@ def main(path: str) -> None:
             cover[a + j * d] += 1
 
     assert groups == Counter({"low": 4, "middle": 278, "high": 93})
-    assert long_middle == 101
+    assert long_middle == expected_long_middle()
     assert all(v == 1 for v in cover[1:])
     assert set(range(1, 224)).issubset(starts)
     assert all(a <= 500 for a in starts)

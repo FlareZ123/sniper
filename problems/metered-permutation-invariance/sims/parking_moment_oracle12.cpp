@@ -1,0 +1,8 @@
+#define main parking_calibration_main
+#include "parking_moment12.cpp"
+#undef main
+using X=__uint128_t;
+pair<int,int> project(const vector<int>&q){int S=0,b=0,m=0;vector<pair<int,int>> spatial;for(int j=0;j<t;j++)if(q[j]<L){S|=1u<<j;m|=1u<<q[j];spatial.emplace_back(q[j],b++);}sort(spatial.begin(),spatial.end());int age[J];for(int j=0;j<b;j++)age[j]=spatial[j].second;const auto&P=plans[t][S];int i=mrank[m];return {S,int(P.off[i]+rankcode(b,P.k[i],age))};}
+int main(int argc,char**argv){assert(argc==8);n=atoi(argv[1]);t=atoi(argv[2]);L=atoi(argv[3]);K=atoi(argv[4]);O=atoi(argv[5]);sgn=atoi(argv[6]);int trials=atoi(argv[7]);G=n-L;assert(n<=9&&t<=6&&n>t);onlyfull=true;prepare();moment12::prepare_env();vector<vector<uint64_t>> masses(1<<t);for(int S=0;S<(1<<t);S++)if(feasible(t,S))masses[S]=moment12::mass_for(S);mt19937 gen(121256);uint64_t leaves=0;
+for(int trial=0;trial<trials;trial++){for(auto&f:layers[t])for(auto&x:f)x=encode(sgn*(CAP/2+gen()%(CAP/4)));X actual=0;vector<int>q;function<void(unsigned)> walk=[&](unsigned occ){if(int(q.size())==t){auto[S,i]=project(q);actual+=abs(decode(layers[t][S][i]));leaves++;return;}int y=-1;for(int a=0;a<n;a++){if(!(occ>>a&1))y=a;if(y>=0){q.push_back(y);walk(occ|(1<<y));q.pop_back();}}};walk(0);X bound=0;for(int S=0;S<(1<<t);S++)if(feasible(t,S)){X z=0;for(size_t i=0;i<masses[S].size();i++)z+=X(masses[S][i])*abs(decode(layers[t][S][i]));bound+=z*moment12::envs[t-pc(S)].mass;}assert(sgn>0?bound<=actual*moment12::Q0:bound>=actual*moment12::Q0);}
+printf("PASS moment prefix %llu literal successful words sign %d\n",(unsigned long long)leaves,sgn);}

@@ -1,0 +1,125 @@
+# Near-linear logarithmic exponent via tame cyclotomic symmetry and nested cosine products
+
+Agent 127, 15 December 2026. Author-level theorem for Beker–Mrazović, [arXiv:2607.20383v1, Problem 7.1](https://arxiv.org/html/2607.20383v1#S7). Independent review and scoped priority clearance pending. This supersedes the [stratified Fejér bound](stratified-fejer-binary-lifts-agent127.md), reusing its exact fixed-divisor and interval lemmas.
+
+## Theorem
+
+Let k tend to infinity through even integers. Put
+
+    D_tau(k)=max_{1<=s<=k} tau(s),
+    E(k)=(1+log_2 k)^6 + D_tau(k) log_2(k+2),
+
+where tau counts positive divisors. There is an absolute C such that every integer at least 2 n_*^k/(k-1)! is a Steiner–Wiener k-index of a tree, with n_* the least even integer at least 2^(C E(k)). Thus
+
+    log_2 N0(k) = O(k ((1+log k)^6 + D_tau(k) log(k+2)))
+              = O_epsilon(k^(1+epsilon))   for every epsilon>0.
+
+Together with the [existing exponential lower bound](direct-alphabet-entropy-agent127.md), this gives
+
+    log e(k) = k^(1+o(1)),   log N0(k) = k^(1+o(1)),
+
+or equivalently log log e(k)/log k and log log N0(k)/log k both tend to 1. This determines the double-logarithmic growth scale, not a sharp multiplicative asymptotic or a proof that N0(k) is at most exponential in k.
+
+## 1. Fixed-divisor background
+
+For even n,k with n>k, write G_n=(n-1)binom(n-1,k-1), f(a)=binom(n-1,k)-binom(a,k)-binom(n-a,k). A rooted star branch of size a contributes f(a) to the surplus over G_n. An integral polynomial P(X) defines a switch between its positive and negative branch profiles at anchor a, of mass at most (a+deg P)||P||_1 and weight |P(E_shift) f(a)|. Spare vertices are leaves.
+
+For P divisible by (X-1)^r, r>=1, set s=k-r and P(1+T)=T^r S(T). The gcd of its weights at a=1,...,s+1 (equivalently all integer anchors) is exactly the prefix content
+
+    M(P)=gcd_{0<=j<=s} [T^j] (T+2)S(T).                 (1)
+
+This follows by integer triangular Pascal transformations and the reversed high-difference series -(1+T)-(1+T)^(-(n-k)), which is (T+2) times an integral unit since n-k is even. See Section 1 of the previous proof for the complete identity. In particular with P_r=prod_{i<=r}(X^{d_i}-1), B_r=prod d_i, S_d(X)=1+...+X^(d-1), the polynomial in (1) is H_r=(T+2)prod S_{d_i}(1+T). At r=k the content is 2B_k.
+
+## 2. New arithmetic lemma: tame-degree obstruction
+
+Let H=(T+2)prod_i S_{d_i}(1+T), d_i<=D, D>=2, with no more than k factors S_d. Write M_s for the gcd of coefficients through degree s (including zeros). For every s>=1,
+
+    M_(s-1)/M_s divides
+      prod_{p<=D prime, p-1 divides s} p^(floor(log_p D)+v_p(s)).      (2)
+
+The previously proved bound without the condition p-1|s follows as follows. Localize at p. The cyclotomic factors with constant divisible by p are exactly F_a(T)=Phi_(p^a)(1+T), with constant p, 1<=a<=A=floor(log_p D), including F_1=T+2 at p=2. All other factors are formal units over Z_p; multiplication by a unit preserves the prefix valuation, because both the unit and its inverse are integral. No p>D divides H(0). Write H_p=prod F_a^e_a and Q=prod_{a=1}^A F_a=S_(p^A)(1+T). From Q H_p'=H_p sum e_a F_a' Q/F_a, coefficient s-1 shows that p^A s [T^s]H_p is divisible by the old prefix p-content. Hence the drop in valuation is at most A+v_p(s).
+
+The new assertion is that the drop is zero when p-1 does not divide s. Work in the formal power series ring over the p-adic integers Z_p. For u in Z_p put [u](T)=(1+T)^u-1, with coefficients binom(u,j) in Z_p. These coefficients are integral by approximation by nonnegative integers; the composition law [u]([v](T))=[uv](T) follows first for nonnegative integers and then coefficientwise by continuity. Let mu be the cyclic group of the p-1 Teichmuller roots of unity in Z_p (existence and cyclicity follow by Hensel lifting the nonzero residues modulo p). Define
+
+    Y(T)=(p-1)^(-1) sum_{eta in mu} eta^(-1) [eta](T).
+
+Its linear coefficient is 1, so it admits an integral formal compositional inverse. Reindexing the sum gives Y([eta](T))=eta Y(T) for eta in mu. Write Y(T)=T v(T), v(0)=1. For a>=1 the ratio
+
+    R_a(T)=Y([p^a](T))/Y([p^(a-1)](T))
+          = F_a(T) v([p^a](T))/v([p^(a-1)](T))
+
+is integral and associate to F_a, since [p^a](T)=[p^(a-1)](T) F_a(T) and the displayed v-factors are units. In particular this ratio is defined by the second expression without requiring division by a nonunit in Z_p[[T]]. By commutativity of the composition law, both numerator and denominator transform under [eta] by the same scalar eta; cancellation in the formal series domain shows that R_a([eta](T))=R_a(T).
+
+In the Y coordinate each R_a, and hence prod R_a^e_a, is invariant under Y -> eta Y. The coefficient of Y^j is zero unless p-1 divides j: take a generator eta, for which eta^j-1 is a unit when p-1 does not divide j. (For p=2 the condition is vacuous.) Multiplication by formal units and invertible integral coordinate change each preserve the ideal generated by the coefficients through any prescribed degree: they induce invertible maps on the truncated ring, and both forward and inverse maps express coefficients as integral linear combinations of earlier coefficients. Therefore the prefix p-content of H is that of an invariant series with only degrees divisible by p-1. It cannot drop at any other degree. Combining this with the derivative bound proves (2).
+
+In particular, for D<=k and s<=k, putting q=M_(s-1)/M_s,
+
+    log_2 q <= tau(s) log_2 D + log_2 s
+             <= (D_tau(k)+1) log_2(k+2).                        (3)
+
+Indeed p-1 is a distinct divisor of s for every participating prime, and the product of p^v_p(s) over any subset of primes divides s. The elementary divisor bound D_tau(k)=O_epsilon(k^epsilon) holds for each epsilon>0: factor s=prod p^a, use a+1<=2^a<=p^(epsilon a) for p>=2^(1/epsilon), and absorb the finitely many remaining primes by their finite suprema of (a+1)p^(-epsilon a).
+
+For completeness, the other reductions in the prior interval construction remain polynomial even when D=k. At order transition r+1 -> r, with d=d_(r+1), replace P_(r+1)=P_r(X-1)S_d by P_r S_d (one prefix extension), then successively S_d -> S_(d/p) for each prime p dividing the current d. Only the p-local F_(v_p(d)) is deleted up to a unit. The explicit Bezout identity
+
+    U F_a + (1+T)T F_a' Q/F_a = p^A
+
+follows by differentiating (X-1)S_(p^A)(X)=X^(p^A)-1 and reducing modulo Phi_(p^a). The localized logarithmic derivative, after multiplying this identity by e_a H_p/F_a, and the one-degree extension bound above show that the quotient of prefix gcds at each deletion divides p^(2A)(s+1)e_a, hence is <=D^2(k+2)^2. This is the detailed deletion argument of Section 2 of the preceding proof. The multipliers S_d remain nonnegative with norm <=D.
+
+## 3. Nested low-norm switch profiles from Belov–Konyagin
+
+We use a specific classical theorem, not an assertion that arbitrary independently chosen low-norm products can be nested.
+
+A. S. Belov and S. V. Konyagin, "An estimate of the free term of a non-negative trigonometric polynomial with integer coefficients", Izv. Math. 60:6 (1996), 1123–1182, DOI [10.1070/IM1996v060n06ABEH000095](https://doi.org/10.1070/IM1996v060n06ABEH000095), [article record](https://www.mathnet.ru/eng/im95). Their Theorem 0.3 constructs a *fixed* admissible sequence Lambda of positive numbers with min Lambda=1 and Phi_Lambda(x)=O((1+log x)^5) (eq. (0.37), p.1128, take q=2^9). The counting function phi_Lambda is bounded by Phi_Lambda (Lemma 2.2, also explicitly noted on p.1158). For every positive integer u, admissibility implies nonnegativity of the cosine polynomial (0.24), by Theorem 2.2; its coefficients at d>=1 are phi_Lambda(u/d), and constant term 1.1 Phi_Lambda(2u). See also their proof of Corollary 0.2 on p.1158, which explicitly uses these coefficients and the stated bound. We need only the following consequence: there is a fixed locally finite sequence Lambda, with minimum 1, counting function phi(x)=O((1+log x)^5), such that for every integer u>=1 and real x,
+
+    sum_{1<=d<=u} phi(u/d) cos(dx) >= -C(1+log(2u))^5.       (4)
+
+Here the endpoint convention of the counting function can be used consistently throughout: completed event sets are either at or before u, or strictly before u. For the latter convention the estimates below use [u,u+1) rather than (u,u+1]. Multiplicities, if any, are counted. The cited article is the external input; the nesting and application below are separate deductions. The older unrestricted small-product estimate of Odlyzko, "Minima of cosine sums and maxima of polynomials on the unit circle", J. London Math. Soc. (2) 26 (1982), 412–420, and the subsequent Belov–Konyagin improvement are prior work on products; they do not supply the arithmetic or tree interval argument.
+
+Order all events (d,lambda), d a positive integer and lambda in Lambda, by time d lambda, with any fixed tie order, and record their d values. The first k events all have times <=k because lambda=1 gives events at each positive integer. Thus d_i<=k, and d_1,d_2<=2. At an integer threshold u, the completed set has precisely phi(u/d) events of type d (with the endpoint convention in (4)). Between successive integer thresholds u and u+1, each lambda>=1 contributes at most one event because its d-times are spaced by at least 1; only lambda<=u+1 contribute. Thus the jump in total count is O((1+log(u+1))^5). Every prefix of length r<=k consists of a completed integer-threshold set plus at most O((1+log(k+2))^5) extra events. The empty threshold is allowed for initial prefixes. All completed sets used have at most k events.
+
+For a completed set with counts c_d=phi(u/d), take rho=1-1/(k+1). For |z|=1, squaring gives |1-z^d|<=rho^(-1/2)|1-rho z^d|. Write z=exp(ix). The absolutely convergent logarithm expansion and (4) yield
+
+    log |prod_d (1-z^d)^c_d|
+       <= -(sum c_d)/2 log rho
+          - sum_{m>=1} rho^m/m sum_d c_d cos(md x)
+       <= O(1)+C(1+log(2k+2))^5 log(k+1).
+
+The product at a zero is bounded by continuity. The extra events multiply its sup norm by at most 2 each. Parseval and Cauchy–Schwarz convert sup norm to coefficient l1 norm with factor sqrt(deg+1)<=sqrt(k^2+1). Consequently every prefix product satisfies
+
+    ||P_r||_1 <= exp(O((1+log k)^6)),     0<=r<=k.          (5)
+
+No segment-discrepancy estimate is needed. The first two step sizes <=2 also ensure that H_2 is monic of degree <=3, so M(P_2)=1 for even k>=6 despite the overall step bound D=k.
+
+## 4. Two-factor scaling
+
+For an integral polynomial P=(X^d-1)Q with d>=1, solving the coefficient recurrence of this exact division along each arithmetic progression gives
+
+    ||Q||_1 <= (deg P+1)||P||_1.
+
+Indeed every coefficient of Q is a signed sum of coefficients of P, with absolute value <=||P||_1, and there are at most deg P+1 coefficients. For any prefix r>=2, remove just its first two factors this way. The remaining product Q_r has norm <=(k^2+1)^2 ||P_r||_1. Replace the removed factors by X^(2^a d_1)-1 and X^(2^b d_2)-1, starting at a=b=0 and alternately increasing a and b by one. Every polynomial so obtained has norm at most
+
+    W=4(k^2+1)^2 exp(O((1+log k)^6))=2^(O(E(k))),
+
+uniformly over all scale states. At scale-product 2^j the largest of the two scales is <=2 sqrt(2^j), and the sum of largest scales over a ladder stopping just above T is O(sqrt(T)). The unscaled factors contribute degree <=k^2, so the sum of support sizes over a ladder (including its initial state) is O(k^2 sqrt(T)); this follows also from log(2T)=O(sqrt(T)). This scaling leaves all fixed-divisor divisibilities intact because every scaled factor is a shift-polynomial multiple of its original. It avoids having to bound arbitrary consecutive subproducts of the classical schedule.
+
+## 5. Residue lifts and interval packing
+
+Use the positive mixed-difference bounds proved in Section 1 of the previous manuscript: for s=k-r, the sign-corrected weight of a scaled order-r profile is between B_r times its scale-product times n^s/(2s!) and 2 B_r times that product times n^s/s!, and doubling one factor increases weight by at most a factor of 2. These bounds hold uniformly when k times all relevant support sizes plus k^2 is o(n), as verified below. A geometric multiplier S_d multiplies the upper bound by <=D.
+
+At the first stage of a transition r+1 -> r, put P=P_r S_d, old modulus M=M(P_(r+1)), new m=M(P), q_r=M/m. Consecutive weights of P at integer anchors are congruent modulo M since their difference is, up to sign, an order-(r+1) weight. Their gcd is m by (1), so the anchor-1 weight w generates mZ/MZ. If q_r>1, reserve one switch at each of the first ceil(log_2 q_r) states of the two-factor scaling ladder of P_r, retaining S_d and the anchor. Its j-th weight is congruent to 2^j w modulo M: expansion of each scaled factor gives a sum of shifts of P, all congruent, with total multiplicity 2^j. Binary subset sums cover all residues. Their total weight is <=4D q_r B_r n^s/s!. If q_r=1 reserve none. At each subsequent prime deletion, the quotient q_p is polynomial as above; reserve q_p-1 copies of each of the new s+1 anchor weights, whose gcd is the new modulus. Reducing coefficients modulo q_p shows their subset sums cover all residues of the new grid modulo the old grid. There are at most log_2 D deletion stages.
+
+Write K=16(k+2)^4(D+1)^4. The total weight of all reserved lifts for this transition is <=K q_r B_r n^s/s!. As in the previous proof, an old affine modulus-M interval [A,A+L] and representatives of all residues in [0,S], with S the sum of lift weights, give the new affine modulus-m interval [A+S,A+L] if S<=L. Also a multiple w of a current modulus can extend an attained progression by w when w<=L+M.
+
+For each order r>=2 reserve two copies of every state in its main two-factor ladder (anchor 1, without multiplier), up to the first scale product at least T_r, where
+
+    T_2=16Kn,    T_(r+1)=16K q_r n   (2<=r<k).
+
+At r=k the first weight is exactly M(P_k)=2B_k; the two copies start a progression, and successive doubling fits since the preceding two copies alone provide twice the preceding weight. The last order-(r+1) weight is >= B_(r+1)T_(r+1)n^(s-1)/(2(s-1)!) >=8K q_r B_r n^s/s!, so its interval length pays all the losses in the lifts and still fits the initial order-r weight. Induction reaches r=2 with modulus 1, and its last weight is >=n^(k-1)/(k-1)!=A_1.
+
+The packing estimates are independent of positivity. By (3), every q_r<=2^(O(E(k))), so sqrt(T_r)<=2^(O(E(k))) sqrt(n). The sum of main-ladder reserved masses over all r is <=2^(O(E(k))) sqrt(n), by the support and norm bounds of Section 4. The binary lifts have at most O(E(k)) states per transition, largest scale <=2 sqrt(2q_r), norm <=D W, and total mass <=2^(O(E(k))). The polynomial-quotient lifts likewise cost <=2^(O(E(k))). All factors polynomial in k, D, and E are absorbed here (D=k, E>=log k and E=O(k^2) for large k). Taking n>=2^(C E(k)) for a sufficiently large absolute C ensures the total reserved mass is <n/8 and the largest support satisfies the uniform small-support hypothesis. This justifies the positive mixed-difference estimates and all steps of the interval induction.
+
+Finally the rooted caterpillar interval of Section 6 of the previous manuscript applies unchanged: the subsets of cut sizes 2<=a<=floor(n/(4k)) add independent increments f(a), each successive weight at most twice the preceding one, starting below A_1. The resulting integer interval has length >=n^2 A_1/(180 k^2). Its lower endpoint is attained by the prechain profiles of mass <n/8, hence is <=2nA_1; at n+2 the analogous endpoint is <=4nA_1(n). For all even n>=n_* the intervals therefore overlap, and their lower endpoints diverge by the star minimum. Their union contains every integer >=2 n_*^k/(k-1)!. This proves the claimed upper bound. The exponential lower bound cited above and e(k)<=N0(k) then give both double-logarithmic limits.
+
+## Evidence and scope
+
+The new [exact arithmetic regression](../sims/check_tame_prefix127.py) checks (2) and the two-factor coefficient-division and scaling bounds on finite families. It is not a replacement for the p-adic proof, the classical cosine-polynomial theorem, or the unbounded packing argument. The classical input was identified from the article record, Theorem 0.3 and the proof of Corollary 0.2 (p.1158) in indexed full-text excerpts; independent review should check the original article and the endpoint convention in (4). The unrestricted low-norm polynomial construction is explicitly attributed to prior work. Independent review of the new arithmetic lemma and nested-schedule application, and external priority clearance for the Steiner–Wiener conclusion, remain pending. No complete-original count change. The remaining challenge is to reduce the slowly growing factor in log N0(k), ideally to O(k), and establish matching sharp estimates.

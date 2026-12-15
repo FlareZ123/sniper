@@ -1,4 +1,3 @@
-# Canonical CI revision includes the final path/cycle Lean proofs and exhaustive cut-edge assertion.
 name: Agent50 decorated cycle-core regression
 on:
   push:

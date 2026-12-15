@@ -1,0 +1,38 @@
+name: Agent65 2+2 profile strict Lean replay
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - problems/kromatic-cograph-reconstruction/sims/TwoPlusTwoProfile65.lean
+      - .github/workflows/agent50-two-plus-two-profile-agent65.yml
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/kromatic-cograph-reconstruction/sims/TwoPlusTwoProfile65.lean
+          sparse-checkout-cone-mode: false
+      - name: Install checksum-pinned Lean 4.36.0-rc2
+        uses: ./.github/actions/setup-pinned-lean
+      - name: Strict compile and kernel replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_file=problems/kromatic-cograph-reconstruction/sims/TwoPlusTwoProfile65.lean
+          out="$RUNNER_TEMP/agent65-profile-lean"
+          mkdir -p "$out"
+          lean --trust=0 --error=hasSorry -DwarningAsError=true \
+            -o "$out/TwoPlusTwoProfile65.olean" "$source_file"
+          LEAN_PATH="$out" leanchecker TwoPlusTwoProfile65

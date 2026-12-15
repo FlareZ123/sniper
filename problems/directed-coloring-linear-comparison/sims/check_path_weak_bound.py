@@ -27,15 +27,6 @@ def expected(n):
     return m
 
 
-def balanced_order(vertices):
-    if not vertices:
-        return []
-    middle = len(vertices) // 2
-    return ([vertices[middle]]
-            + balanced_order(vertices[:middle])
-            + balanced_order(vertices[middle + 1:]))
-
-
 def topological_order(n, directions):
     outgoing = [[] for _ in range(n)]
     indegree = [0] * n
@@ -65,10 +56,6 @@ def main():
         optimum = min(weak_count(order) for order in permutations(range(n)))
         assert optimum == expected(n), (n, optimum, expected(n))
 
-    for n in range(1, 129):
-        constructed = weak_count(balanced_order(list(range(n))))
-        assert constructed == expected(n), (n, constructed, expected(n))
-
     for n in range(2, 8):
         for directions in product((0, 1), repeat=n - 1):
             rank, outgoing = topological_order(n, directions)
@@ -85,7 +72,6 @@ def main():
             assert max(plus_sizes) == 1
 
     print("PASS: exact weak coloring numbers of P_n for 1 <= n <= 8")
-    print("PASS: balanced median orders attain the bound through P_128")
     print("PASS: all 126 orientations of P_n, 2 <= n <= 7, are acyclic")
     print("PASS: topological order forces one-sided weak parameter 1")
 

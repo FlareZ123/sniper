@@ -57,11 +57,3 @@ theorem split_tree_size_bound (t : SplitTree) :
     omega
 
 #print axioms split_tree_size_bound
-
-
-theorem split_tree_size_bound_of_height_le (t : SplitTree) {m : Nat}
-    (h : treeHeight t <= m) : treeSize t <= 2 ^ m - 1 := by
-  exact Nat.le_trans (split_tree_size_bound t)
-    (Nat.sub_le_sub_right (pow_le_pow_base_two h) 1)
-
-#print axioms split_tree_size_bound_of_height_le

@@ -12,12 +12,12 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from ortools.sat.python import cp_model
-
 N = 2000
 LOW = range(201, 223)
 MIDDLE = range(223, 501)
 HIGH = range(501, 630)
+# Derive the quota rather than duplicating a hand-counted floor histogram.
+LONG_MIDDLE_QUOTA = N - (4 * 9 + sum(N // d for d in MIDDLE) + 93 * 4)
 
 
 def row_length(a: int, d: int) -> int:
@@ -52,11 +52,23 @@ def main() -> int:
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--seed", type=int, default=20261215)
     parser.add_argument("--output", default="h93_solution.json")
+    parser.add_argument("--check-domain-only", action="store_true",
+                        help="verify the candidate universe and length budget without OR-Tools")
     args = parser.parse_args()
 
     rows = build_candidates()
     if len(rows) != 139348:
         raise SystemExit(f"candidate-domain mismatch: expected 139348, got {len(rows)}")
+
+    counts = Counter(group for a, d, k, group, is_long in rows)
+    if (LONG_MIDDLE_QUOTA != 100 or counts != {"low": 2530, "middle": 97473, "high": 39345}
+            or sum(is_long for a, d, k, group, is_long in rows) != 42059):
+        raise SystemExit("H93 candidate counts or length budget mismatch")
+    print(f"PASS domain: {len(rows)} candidates; long_middle={LONG_MIDDLE_QUOTA}", flush=True)
+    if args.check_domain_only:
+        return 0
+
+    from ortools.sat.python import cp_model
 
     model = cp_model.CpModel()
     variables = []
@@ -97,7 +109,7 @@ def main() -> int:
         model.Add(sum(by_modulus.get(d, [])) <= 1)
     model.Add(sum(low_vars) == 4)
     model.Add(sum(high_vars) == 93)
-    model.Add(sum(long_middle) == 101)
+    model.Add(sum(long_middle) == LONG_MIDDLE_QUOTA)
 
     # Exact partition of [1,2000].
     for p in range(1, N + 1):
@@ -131,7 +143,7 @@ def main() -> int:
 
     print(
         f"Candidates={len(rows)}; rows=375; low=4; middle=278; high=93; "
-        f"long_middle=101; second_band=71..125",
+        f"long_middle={LONG_MIDDLE_QUOTA}; second_band=71..125",
         flush=True,
     )
     status = solver.Solve(model)
@@ -156,7 +168,7 @@ def main() -> int:
         assert len(chosen) == 375
         assert counts == Counter({"middle": 278, "high": 93, "low": 4})
         assert all(x == 1 for x in coverage[1:])
-        assert sum(is_long for a, d, k, group, is_long in chosen) == 101
+        assert sum(is_long for a, d, k, group, is_long in chosen) == LONG_MIDDLE_QUOTA
         assert all(a <= 500 for a, d, k, group, is_long in chosen)
         assert all(
             sum(1 for a, d, k, group, is_long in chosen if a == p) == 1

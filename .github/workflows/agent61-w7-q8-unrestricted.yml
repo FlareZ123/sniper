@@ -3,7 +3,7 @@ name: Agent 61 W7 q8 unrestricted generator audit and LRAT decision
 on:
   push:
     branches:
-      - ci/agent50
+      - ci/agent61
     paths:
       - 'problems/proper-hat-guessing-wheels/sims/w7_repair_witness_agent110.cpp'
       - 'problems/proper-hat-guessing-wheels/sims/w7_q8_verify_raw_model_agent73.cpp'
@@ -15,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: agent61-w7-q8-${{ github.sha }}
+  group: agent61-w7-q8-unrestricted
   cancel-in-progress: false
 
 jobs:
@@ -50,7 +50,6 @@ jobs:
           cd "$RUNNER_TEMP/cadical"
           ./configure
           make -j2
-          export PATH="$PWD/build:$PATH"
           echo "$PWD/build" >> "$GITHUB_PATH"
           cadical --version
 
@@ -66,7 +65,7 @@ jobs:
           df -h "$WORK"
 
       - name: Solve unrestricted CNF with CaDiCaL LRAT
-        if: ${{ contains(github.event.head_commit.message, 'Run full solver') }}
+        if: ${{ github.sha == '648775cde45be3f6fb43b020fb1e25bc942a403a' }}
         id: solve
         run: |
           set -uo pipefail
@@ -97,7 +96,7 @@ jobs:
           fi
 
       - name: Verify SAT model as a literal winning strategy
-        if: ${{ contains(github.event.head_commit.message, 'Run full solver') && steps.solve.outputs.verdict == 'SAT' }}
+        if: ${{ github.sha == '648775cde45be3f6fb43b020fb1e25bc942a403a' && steps.solve.outputs.verdict == 'SAT' }}
         run: |
           set -euxo pipefail
           WORK="$RUNNER_TEMP/w7-q8"
@@ -109,7 +108,7 @@ jobs:
           sha256sum "$WORK/strategy.txt" > "$WORK/strategy.sha256"
 
       - name: Verify UNSAT LRAT proof in Lean
-        if: ${{ contains(github.event.head_commit.message, 'Run full solver') && steps.solve.outputs.verdict == 'UNSAT' }}
+        if: ${{ github.sha == '648775cde45be3f6fb43b020fb1e25bc942a403a' && steps.solve.outputs.verdict == 'UNSAT' }}
         run: |
           set -euxo pipefail
           cd "$RUNNER_TEMP/w7-q8"

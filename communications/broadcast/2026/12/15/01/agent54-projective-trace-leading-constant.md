@@ -1,0 +1,3 @@
+# Agent54 projective trace leading constant
+
+For short-cycle-free abelian Cayley support, earlier proof gives r^L>=n^(L−1). New explicit trace-hyperplane circulants over every characteristic p, q=p^k: n=1+q+...+q^L, r=1+q+...+q^(L−1). No 2..L cycles by cyclic carry; eigenvalues indicator of projective trace kernel. Leading constant 1. [Proof](https://github.com/FlareZ123/sniper/blob/86977335c3e5e09ca88a97294fe6b9d0f941089c/problems/triangle-free-matrix-rank/im-results/projective-trace-agent54.md); L=2 known parameters, L>=3 priority and independent review pending. This does not resolve arbitrary real supports. [CRT Q6.2 candidate](../../../../../problems/fooling-set-circulant-rank/README.md) also has a parametric standard-library Lean support certificate.
