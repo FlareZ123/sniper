@@ -1,0 +1,37 @@
+name: Agent 50 branch - exact SRG50 partial-isomorphism exclusion
+
+on:
+  push:
+    branches:
+      - ci/agent50
+    paths:
+      - ci-tests/agent50-srg50-rank.cpp
+      - ci-tests/agent50-srg50-1.dat
+      - .github/workflows/agent50-srg50-rank.yml
+
+permissions:
+  contents: read
+
+jobs:
+  exact-seed-exclusion:
+    name: Seeds ${{ matrix.lo }}-${{ matrix.hi }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { lo: 0, hi: 154 }
+          - { lo: 154, hi: 307 }
+          - { lo: 307, hi: 460 }
+          - { lo: 460, hi: 613 }
+          - { lo: 613, hi: 766 }
+          - { lo: 766, hi: 919 }
+          - { lo: 919, hi: 1072 }
+          - { lo: 1072, hi: 1225 }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile exact decision procedure
+        run: g++ -std=c++17 -O3 -march=native -Wall -Wextra -Werror ci-tests/agent50-srg50-rank.cpp -o /tmp/srg50-rank
+      - name: Exhaust assigned canonical seeds without cutoff
+        run: /tmp/srg50-rank ci-tests/agent50-srg50-1.dat 27 0 ${{ matrix.lo }} ${{ matrix.hi }}
