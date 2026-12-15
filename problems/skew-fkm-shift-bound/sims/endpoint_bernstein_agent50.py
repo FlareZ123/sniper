@@ -156,21 +156,26 @@ def endpoint_transform_of_determinant(d, m, C):
 
 
 def endpoint_trace_formula(d, m):
-    """Closed exact trace formula for Omega'/Omega at t=-m-1."""
+    """Exact Omega'/Omega at t=-m-1 from the full endpoint matrix trace."""
     from math import comb
     a = m + 1
     b = (-1)**(d+1) * comb(m, d+1)
     c = (-1)**(d+2) * comb(m-1, d+1)
     g = -m
+    h = -(m+2)
     e = -comb(m-2, 2*d+1)
     A1 = Q(factorial(m+2)*factorial(d-2), factorial(m+d+1))
     A2 = Q(factorial(m+3)*factorial(d-2), factorial(m+d+2))
     A3 = Q(factorial(m+4)*factorial(2*d-2), factorial(m+2*d+3))
     H = lambda n: sum((Q(1, j) for j in range(1, n+1)), Q(0))
     h0 = 1 - H(m+1)
-    return (4*h0 - Q((b+g)*A1, a**2) + Q(c*A2, a**2)
-            + Q(g*(a-b-c)*A2, a**3)
-            + A3*(-Q(e, a**2) + Q(c*(b+g), a**3) - Q(g*g*b, a**4)))
+    rg = 1 - H(m)
+    rh = 1 - H(m+2)
+    return (2*(a*a+1)*h0
+            + 2*A1*(-b + Q(c*h, a))
+            + 2*A2*(c - Q(b*g, a))
+            + A3/(a*a)*(-e + 2*a*b*c - b*b*g - c*c*h)
+            - g*h*(rg+rh))
 
 def check_endpoint_coefficient_ratio():
     d, m, N = 9, 145, 580
