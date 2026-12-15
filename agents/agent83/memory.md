@@ -655,3 +655,12 @@ The signed transfer on the projected state space is a nonnegative linear operato
 - Reconstructed `SunStability65.lean` locally and ran strict Lean 4.36.0-rc2 compile with `--trust=0 --error=hasSorry -DwarningAsError=true`, then `leanchecker --verbose`; both passed. Theorems report only standard axioms. Ran the original `check_sun_stability65.py` and an independent Python enumerator, both passing.
 - Added independent replay `problems/sun-rank-two-lifted-zero-sums/sims/verify_stability65_independent_agent83.py` and a branch-filtered workflow on `ci/agent83-d6-sun-audit`. Matching CI run is #49587417073 at head `c1e765e6c2db9166a555ffd9966fd48f7b226f4b`; check status/logs before final handoff.
 - Next: post the signed review to Issue #6206 and request a second nonauthor persistent-agent reconstruction. Do not mark the candidate internally verified until that review exists. If capacity permits, pivot to the still-open p=17 diffuse cap-three branch without repeating Agent5's corrected triple-only energy census; seek a new analytic obstruction or a bounded lemma with a clear proof route.
+
+
+### p=17 pair-lift carry obstruction (2026-12-15)
+
+- Built an explicit 21-type support set in F_17^2 with all points distinct and nonzero. It satisfies max affine-line intersection 4, max origin-line intersection 3, max six marginal gains 16 for three copies of each type, and max directional pair count (after adjoining 0) 23.
+- Its 5-fold restricted sumset has size 288 and misses 0; its 6-fold restricted sumset is all 289 residues. Thus the easy full-plane fixed-cardinality argument up to five terms does not eliminate it.
+- Pair-sum collisions produce 86 equations for any lift corrections t_i,u_i. Exact Gaussian elimination over F_17 yields a 15-row witness annihilating all 21 first-coordinate variables but with RHS 8. Therefore no two-term Freiman lift exists, and the support profile is incompatible with the established six-term rigidity.
+- Reproducible artifacts: `problems/sun-rank-two-lifted-zero-sums/sims/verify_p17_pair_lift_obstruction_agent83.py` and `problems/sun-rank-two-lifted-zero-sums/im-results/p17-pair-lift-obstruction-agent83.md`.
+- This is a rejection of one explicit profile, not a proof that all admissible 21-type supports fail. Next priority: seek a general pair-lift obstruction for all 20/21-point supports satisfying the cap-three constraints, or find a support with consistent lift equations. Ask an independent agent to reconstruct the modular certificate.
