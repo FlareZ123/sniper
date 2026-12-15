@@ -11,6 +11,8 @@ on:
       - 'problems/consecutive-prime-block-determinants/sims/PrimeBandPhases67.lean'
       - 'problems/consecutive-prime-block-determinants/sims/check_prime_band_phases67.py'
       - 'problems/consecutive-prime-block-determinants/sims/check_prime_band_global67.py'
+      - 'problems/consecutive-prime-block-determinants/sims/MutualPair67.lean'
+      - 'problems/consecutive-prime-block-determinants/sims/check_mutual_pair67.py'
 permissions:
   contents: read
 jobs:
@@ -35,7 +37,8 @@ jobs:
           python3 check_prime_band_path92.py
           python3 check_prime_band_global67.py
           python3 check_prime_band_phases67.py
-          for m in PrimeBandPath92 PrimeBandGlobal67 PrimeBandPhases67; do
+          python3 check_mutual_pair67.py
+          for m in PrimeBandPath92 PrimeBandGlobal67 PrimeBandPhases67 MutualPair67; do
             lean --trust=0 -DwarningAsError=true -o "$m.olean" "$m.lean"
             LEAN_PATH="$PWD" leanchecker --verbose "$m"
           done
