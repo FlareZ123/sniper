@@ -1,6 +1,6 @@
-/-- The 66-case local lemma used in the one-leaf exclusion for WOWII 395a.
+/-- The local component lemma used in the one-leaf exclusion for WOWII 395a.
     Vertex 0 is the exceptional degree-two vertex, with fixed neighbours 1,2.
-    Other vertices have external selected-neighbour credit max(0,3-degree). -/
+    Other vertices have exterior selected-neighbour credit max(0,3-degree). -/
 
 def edgeIndex (i j : Nat) : Nat :=
   if i == 1 && j == 2 then 0 else
@@ -28,16 +28,11 @@ def dominates5 (m : Fin 64) (s : List Nat) : Bool :=
   (List.range 5).all (fun v =>
     s.contains v || decide (selectedNeighbours5 m s v + externalCredit5 m v >= 2))
 
-def pairs5 : List (List Nat) :=
-  [[0,1], [0,2], [0,3], [0,4], [1,2], [1,3], [1,4], [2,3], [2,4], [3,4]]
+def fixedPairWitness5 (m : Fin 64) : Bool := dominates5 m [1,2]
 
-def hasPair5 (m : Fin 64) : Bool := pairs5.any (dominates5 m)
-
-/-- Every graph on five vertices with the prescribed exceptional 2-star
-    has a 2-set which, together with the guaranteed exterior credits,
-    2-dominates the component. All 64 remaining edge patterns are checked
-    by kernel reduction. -/
-theorem five_vertex_component_local_lemma : ∀ m : Fin 64, hasPair5 m = true := by
+/-- The two neighbours of the exceptional vertex form a uniform witness for
+    every one of the 64 remaining edge patterns. -/
+theorem five_vertex_fixed_neighbour_pair : ∀ m : Fin 64, fixedPairWitness5 m = true := by
   decide
 
 /-- The order-three case has the singleton witness {0}. -/
@@ -61,5 +56,5 @@ def singletonWitness3 (m : Fin 2) : Bool :=
 theorem three_vertex_component_local_lemma : ∀ m : Fin 2, singletonWitness3 m = true := by
   decide
 
-#print axioms five_vertex_component_local_lemma
+#print axioms five_vertex_fixed_neighbour_pair
 #print axioms three_vertex_component_local_lemma
