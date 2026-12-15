@@ -1,0 +1,91 @@
+name: Agent59 exact order-210 and four-prime arc certificate
+on:
+  push:
+    branches: [ci/agent59]
+    paths:
+      - 'problems/roots-lex-max/sims/*59*'
+      - '.github/workflows/agent59-root-weight-spectrum.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/roots-lex-max
+      - name: Verify exact source objects
+        run: |
+          test "$(git hash-object problems/roots-lex-max/im-results/weight-spectrum-agent59.md)" = f518c4f555b2798984d4e4c88508d7bf4ff8245a
+          test "$(git hash-object problems/roots-lex-max/sims/check_roots210_weights59.py)" = 70cb7f2607093012a76e63871be917f3bd6e5ceb
+          test "$(git hash-object problems/roots-lex-max/sims/check_four_prime_arc59.py)" = 26019d1a4543aec46b2eeb363f792a7fe5a49668
+          test "$(git hash-object problems/roots-lex-max/sims/RootsFourPrimeArc59.lean)" = f9d231dd7365e37bc926bc66cac2f5929655b9c4
+          test "$(git hash-object problems/roots-lex-max/sims/Roots210Matrix59.lean)" = 31c4f50be980117b0a26cf893147b4545b5f235e
+          test "$(git hash-object problems/roots-lex-max/sims/gen_roots210full59.py)" = b06f481a386b476958dc3604198629ced5277495
+          test "$(git hash-object problems/roots-lex-max/sims/check_three_prime59.py)" = 7d09206179c8ca4111eaa3a8130f59305bc70449
+      - name: Replay exact integer certificates
+        run: |
+          cd problems/roots-lex-max/sims
+          python3 check_roots210_weights59.py
+          python3 check_four_prime_arc59.py
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean replay and axiom inventory
+        shell: bash
+        run: |
+          set -o pipefail
+          cd problems/roots-lex-max/sims
+          lean --version
+          lean --trust=0 -DwarningAsError=true Roots210Matrix59.lean
+          lean --trust=0 -DwarningAsError=true RootsFourPrimeArc59.lean | tee "$RUNNER_TEMP/arc-axioms.txt"
+          test "$(grep -c "^'RootsFourPrimeArc59\." "$RUNNER_TEMP/arc-axioms.txt")" -eq 11
+          python3 - "$RUNNER_TEMP/arc-axioms.txt" <<'PY'
+          import re,sys
+          for line in open(sys.argv[1]):
+              if 'depends on axioms:' in line:
+                  a=re.search(r'\[(.*?)\]',line)
+                  assert a and set(a.group(1).split(', ')) <= {'propext','Classical.choice','Quot.sound'},line
+          PY
+  full-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/roots-lex-max
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Generate and verify all first-difference certificate groups in Lean
+        shell: bash
+        run: |
+          set -o pipefail
+          cd problems/roots-lex-max/sims
+          python3 gen_roots210full59.py Roots210Matrix59.lean "$RUNNER_TEMP/Roots210Full59.lean"
+          lean --trust=0 -DwarningAsError=true "$RUNNER_TEMP/Roots210Full59.lean" | tee "$RUNNER_TEMP/full-axioms.txt"
+          test "$(grep -c "^'Roots210Matrix59\." "$RUNNER_TEMP/full-axioms.txt")" -eq 7
+          python3 - "$RUNNER_TEMP/full-axioms.txt" <<'PY'
+          import re,sys
+          for line in open(sys.argv[1]):
+              if 'depends on axioms:' in line:
+                  a=re.search(r'\[(.*?)\]',line)
+                  assert a and set(a.group(1).split(', ')) <= {'propext','Classical.choice','Quot.sound'},line
+          PY
