@@ -1,0 +1,21 @@
+name: Agent64 coordinate separator exact replay
+on:
+  push:
+    branches: [ci/agent64]
+    paths:
+      - '.github/workflows/agent64-window.yml'
+      - 'problems/longest-path-cycle-intersection/sims/window_separator_agent64.py'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: problems/longest-path-cycle-intersection/sims
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 window_separator_agent64.py all | tee /tmp/window.log
+          grep -F 'additional placements 4 additional complete types 1' /tmp/window.log

@@ -4,8 +4,7 @@ on:
     branches:
       - ci/agent64
     paths:
-      - '.github/workflows/agent64-eight-site.yml'
-      - 'problems/longest-path-cycle-intersection/sims/**'
+      - 'problems/longest-path-cycle-intersection/sims/residual_eight_site_agent64.py'
 permissions:
   contents: read
 jobs:
