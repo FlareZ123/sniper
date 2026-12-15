@@ -11,7 +11,7 @@ w(x)=\sum_i\max(x_i,0)=\tfrac12\|x\|_1.
 \]
 Let \(L\subset M_k\) be a saturated rank-two lattice. Choose the tie-broken successive-minimum basis \(d,e\) from Agent 131, with \(w(d)=s\leq w(e)=t\). Let \(m_h(L)\) be the number of primitive unoriented classes \(\{v,-v\}\) in \(L\) with \(w(v)\leq h\). Primitive means not divisible in \(L\) by an integer of absolute value at least two.
 
-## Theorem (low-second-minimum primitive-fan density)
+## Theorem (second-minimum primitive-fan density)
 
 Assume \(t\leq h/4\), and put
 \[
