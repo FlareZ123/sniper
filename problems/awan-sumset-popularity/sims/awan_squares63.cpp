@@ -86,6 +86,29 @@ static void check_factorization() {
   std::cout << "{\"m_factorization\":[409,461,677,105517],"
                "\"gaussian_choices\":16,\"r2\":64}\n";
 }
+static void check_five_adic_example() {
+  constexpr std::uint32_t h = 10;
+  constexpr std::uint64_t d = 1127, m = 12 * d + 1;
+  std::vector<Record> hits;
+  for (std::uint32_t a = 1; a <= h; ++a) {
+    const std::uint32_t bmin = std::max(a, h - a + 1);
+    for (std::uint32_t b = bmin; b <= h; ++b)
+      if (binom4(a) + binom4(b) == d) hits.push_back({d, a, b});
+  }
+  if (hits.size() != 1 || hits[0].a != 5 || hits[0].b != 10) std::abort();
+  if (m != 13525 || m != 25 * 541 || d % 125 != 2 || !is_prime(541) || 541 % 4 != 1)
+    std::abort();
+  const std::uint64_t x = A(5), y = A(10);
+  if (x != 55 || y != 155 || x * x + y * y != 2 * m ||
+      (x / 5) * (x / 5) % 5 != 1 || (y / 5) * (y / 5) % 5 != 1)
+    std::abort();
+  constexpr std::uint64_t P = 3 * 2, P5 = P / 3;
+  if (4 * P != 24 || 4 * P5 != 8 || (P5 + 1) / 2 != 1) std::abort();
+  std::cout << "{\"five_adic_example_D\":1127,\"h\":10,"
+               "\"pair\":[5,10],\"m\":13525,\"P\":6,\"P5\":2,"
+               "\"unrestricted_positive_pairs\":3,\"refined_bound\":1}\n";
+}
+
 static void check_example(std::uint32_t h, std::uint64_t d,
                           std::uint32_t a1, std::uint32_t b1,
                           std::uint32_t a2, std::uint32_t b2) {
@@ -113,4 +136,5 @@ int main() {
   check_example(2275, 1122416625995ULL, 1621, 2112, 1882, 1943);
   check_example(24, 23535ULL, 14, 24, 17, 23);
   check_factorization();
+  check_five_adic_example();
 }
