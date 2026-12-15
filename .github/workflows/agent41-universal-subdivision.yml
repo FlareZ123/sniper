@@ -1,0 +1,42 @@
+name: Agent41 universal subdivision strict-gap certificate
+on:
+  push:
+    branches:
+      - ci/agent41
+    paths:
+      - '.github/workflows/agent41-universal-subdivision.yml'
+      - 'problems/goddard-henning-cubic-fidom/sims/UniversalSubdivision41.lean'
+      - 'problems/goddard-henning-cubic-fidom/sims/UniversalSubdivisionStrict41.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github/actions/setup-pinned-lean
+            problems/goddard-henning-cubic-fidom/sims/UniversalSubdivision41.lean
+            problems/goddard-henning-cubic-fidom/sims/UniversalSubdivisionStrict41.lean
+          sparse-checkout-cone-mode: false
+      - uses: ./.github/actions/setup-pinned-lean
+      - name: Replay exact universal path tables, pumping and strict gap
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd 'problems/goddard-henning-cubic-fidom/sims'
+          export LEAN_PATH="$PWD"
+          check() {
+            local name="$1" sha="$2" n="$3"
+            test "$(git hash-object "$name.lean")" = "$sha"
+            lean --trust=0 --error=hasSorry -DwarningAsError=true -o "$name.olean" "$name.lean" | tee "$name.log"
+            test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' "$name.log")" -eq "$n"
+            if grep -Eq 'sorryAx|ofReduceBool|Lean.ofReduceBool' "$name.log"; then exit 1; fi
+            if grep 'depends on axioms:' "$name.log" | grep -Ev '\[(propext|Classical.choice|Quot.sound)(, (propext|Classical.choice|Quot.sound))*\]$'; then exit 1; fi
+            leanchecker "$name"
+          }
+          check UniversalSubdivision41 aaa4427194c4def47ff9219194a18f6462934c56 22
+          check UniversalSubdivisionStrict41 960f9e08eed4346f044460ec88936aa252164e3c 16
+          echo "PASS: exact universal subdivision certificate and strict gap outside C5"
