@@ -1,122 +1,120 @@
 #!/usr/bin/env python3
-"""Exact FPT solver for the component-maximal cotree-endpoint CSP.
+"""Exact omission-CSP solver and graph-level regression for #6375."""
+from collections import deque
+from itertools import combinations, product
 
-Input domains are the vertices that may be omitted from each free tree
-component. Each forbidden tuple contains at most one vertex per component.
-"""
-from itertools import product
+BASE = {(0,1),(0,5),(0,17),(1,2),(1,7),(1,9),(2,3),(2,8),
+ (3,4),(3,6),(3,11),(3,18),(3,23),(4,5),(4,10),(4,14),
+ (5,6),(5,12),(5,24),(7,14),(8,26),(9,10),(11,13),(11,15),
+ (12,13),(15,16),(16,17),(17,20),(17,21),(18,19),(19,20),
+ (21,22),(22,23),(24,25),(25,26)}
+BASE_COTREE={(1,2),(1,7),(1,9),(3,6),(8,26),(11,13),(15,16),(17,20),(17,21)}
 
+def bfs(adj,s):
+ d,p,q={s:0},{s:None},deque([s])
+ while q:
+  v=q.popleft()
+  for w in sorted(adj[v]):
+   if w not in d:d[w],p[w]=d[v]+1,v;q.append(w)
+ return d,p
 
-def assignment_bound(domains):
-    """Return product |K_i| and the sum of |K_i|-1 cotree edges."""
-    if any(len(d) < 2 for d in domains):
-        raise ValueError("free tree components must have at least one edge")
-    return _product(map(len, domains)), sum(len(d) - 1 for d in domains)
+def family(k):
+ assert k>=2
+ edges,cot=set(BASE),set(BASE_COTREE)
+ for t in range(27,27+3*(k-2),3):
+  edges.update({(3,t),(t,t+1),(t+1,t+2),(17,t+2)});cot.add((17,t+2))
+ n=27+3*(k-2);adj=[set() for _ in range(n)]
+ for u,v in edges:adj[u].add(v);adj[v].add(u)
+ return adj,cot
 
+def build_csp(adj,root,gate,cotree):
+ n=len(adj);h,_=bfs(adj,root);assert len(h)==n
+ edges={(u,v) for u in range(n) for v in adj[u] if u<v}
+ tree=edges-set(cotree);ta=[set() for _ in range(n)]
+ for u,v in tree:ta[u].add(v);ta[v].add(u)
+ assert len(tree)==n-1 and bfs(ta,root)[0]==h
+ ca={v:set() for e in cotree for v in e}
+ for u,v in cotree:ca[u].add(v);ca[v].add(u)
+ comps=[];unseen=set(ca)
+ while unseen:
+  stack,comp=[min(unseen)],[]
+  unseen.remove(stack[0])
+  while stack:
+   v=stack.pop();comp.append(v)
+   for w in ca[v]&unseen:unseen.remove(w);stack.append(w)
+  comps.append(tuple(sorted(comp)))
+ free=[]
+ for comp in comps:
+  ec=sum(u in comp and v in comp for u,v in cotree)
+  if root not in comp and gate not in comp and ec==len(comp)-1:free.append(comp)
+ free=tuple(sorted(free));owner={v:i for i,comp in enumerate(free) for v in comp}
+ fixed=set(ca)-set(owner);dist=[bfs(adj,v)[0] for v in range(n)];clauses=set()
+ for x,y in combinations(range(n),2):
+  if dist[gate][x]-dist[gate][y]!=h[x]-h[y]:continue
+  D={v for v in ca if dist[x][v]-h[x]!=dist[y][v]-h[y]}
+  assert D,"cotree-midpoint theorem makes D nonempty"
+  if D&fixed:continue
+  ids=[owner[v] for v in D]
+  if len(set(ids))!=len(ids):continue
+  clauses.add(tuple(sorted((owner[v],v) for v in D)))
+ return free,tuple(sorted(clauses)),(h,dist,sorted(cotree))
 
-def _product(xs):
-    out = 1
-    for x in xs:
-        out *= x
-    return out
+def solve(domains,clauses,all_solutions=False):
+ domains=tuple(tuple(d) for d in domains)
+ clauses=tuple(tuple(sorted(c.items() if isinstance(c,dict) else c)) for c in clauses)
+ k=len(domains);degree=[sum(any(i==j for j,_ in c) for c in clauses) for i in range(k)]
+ order=sorted(range(k),key=lambda i:(-degree[i],len(domains[i]),i));a=[None]*k;solutions=[]
+ def visit(depth):
+  if any(all(a[i]==v for i,v in c) for c in clauses):return
+  if depth==k:solutions.append(tuple(a));return
+  i=order[depth]
+  for v in domains[i]:
+   a[i]=v;visit(depth+1);a[i]=None
+   if solutions and not all_solutions:return
+ visit(0)
+ return solutions if all_solutions else (solutions[0] if solutions else None)
 
-
-def solve_omissions(domains, forbidden, all_solutions=False):
-    """Solve clauses: a forbidden tuple is avoided unless every listed
-    component omits exactly its listed vertex.
-
-    `forbidden` is an iterable of dictionaries {component_index: vertex}.
-    Returns one omission tuple, or all tuples when requested.
-    """
-    domains = tuple(tuple(d) for d in domains)
-    clauses = tuple(tuple(sorted(clause.items())) for clause in forbidden)
-    k = len(domains)
-    for clause in clauses:
-        assert len({i for i, _ in clause}) == len(clause)
-        assert all(0 <= i < k and v in domains[i] for i, v in clause)
-    degree = [sum(any(i == j for j, _ in c) for c in clauses) for i in range(k)]
-    order = sorted(range(k), key=lambda i: (-degree[i], len(domains[i]), i))
-    assignment = [None] * k
-    solutions = []
-
-    def visit(depth):
-        for clause in clauses:
-            if all(assignment[i] == v for i, v in clause):
-                return
-        if depth == k:
-            solutions.append(tuple(assignment))
-            return
-        i = order[depth]
-        for v in domains[i]:
-            assignment[i] = v
-            visit(depth + 1)
-            assignment[i] = None
-            if solutions and not all_solutions:
-                return
-
-    visit(0)
-    if all_solutions:
-        return solutions
-    return solutions[0] if solutions else None
-
-
-DOMAINS = (
-    (1, 2, 7, 9), (3, 6), (8, 26), (11, 13), (15, 16), (17, 20, 21),
-)
-FORBIDDEN = (
-    {0: 2, 1: 3, 2: 8, 3: 11, 4: 15, 5: 17},
-    {0: 2, 1: 3, 2: 8, 3: 11, 4: 15, 5: 20},
-    {0: 2, 1: 3, 2: 8, 3: 11, 4: 15, 5: 21},
-    {1: 3, 5: 20}, {1: 3, 5: 21}, {1: 6, 5: 17},
-    {1: 6, 5: 20}, {1: 6, 5: 21},
-    {0: 2, 1: 3, 2: 8, 3: 13, 5: 17},
-    {0: 2, 1: 3, 2: 26, 3: 11, 4: 15, 5: 17},
-    {2: 26}, {3: 13},
-    {0: 2, 1: 3, 2: 8, 3: 13, 5: 20},
-    {0: 2, 1: 3, 2: 26, 3: 11, 4: 15, 5: 20},
-    {0: 2, 1: 3, 2: 8, 3: 13, 5: 21},
-    {0: 2, 1: 3, 2: 26, 3: 11, 4: 15, 5: 21},
-)
-
+def resolving(adj,root,gate,cotree,holes):
+ h=bfs(adj,root)[0];marks=({root,gate}|{v for e in cotree for v in e})-set(holes)
+ ds={s:bfs(adj,s)[0] for s in marks if s!=root}
+ codes=[tuple(ds[s][x]-h[x] for s in sorted(ds)) for x in range(len(adj))]
+ return len(set(codes))==len(adj)
 
 def self_test():
-    count, c = assignment_bound(DOMAINS)
-    assert count == 192 and c == 9 and count <= 2**c
-    sols = solve_omissions(DOMAINS, FORBIDDEN, all_solutions=True)
-    assert len(sols) == 7
-    assert all(s[1] == 3 and s[5] == 17 for s in sols)
-    assert solve_omissions(DOMAINS, FORBIDDEN) == sols[0]
+ adj,cot=family(2);domains,clauses,_=build_csp(adj,4,14,cot)
+ assert domains==((1,2,7,9),(3,6),(8,26),(11,13),(15,16),(17,20,21))
+ assert len(clauses)==16
+ count=1
+ for d in domains:count*=len(d)
+ c=sum(len(d)-1 for d in domains);assert (count,c)==(192,9) and count<=2**c
+ sols=solve(domains,clauses,True)
+ assert len(sols)==7 and all(s[1]==3 and s[5]==17 for s in sols)
+ for s in sols:assert resolving(adj,4,14,cot,s)
+ for k in (2,3,4,8,16):
+  g,ct=family(k);ds,cs,_=build_csp(g,4,14,ct);s=solve(ds,cs)
+  assert s is not None and resolving(g,4,14,ct,s)
+  from math import prod
+  assert prod(map(len,ds))<=2**len(ct)
+ def compositions(n):
+  if n==0:yield ();return
+  for x in range(1,n+1):
+   for rest in compositions(n-x):yield (x,)+rest
+ for c0 in range(1,19):
+  for es in compositions(c0):
+   p=1
+   for e in es:p*=e+1
+   assert p<=2**c0
+ import random
+ rng=random.Random(7406375)
+ for _ in range(1000):
+  ds=tuple(tuple(range(2+rng.randrange(3))) for _ in range(1+rng.randrange(5)));cs=[]
+  for _ in range(rng.randrange(9)):
+   ids=rng.sample(range(len(ds)),rng.randrange(1,len(ds)+1));cs.append({i:rng.choice(ds[i]) for i in ids})
+  brute=[a for a in product(*ds) if not any(all(a[i]==v for i,v in q.items()) for q in cs)]
+  assert set(solve(ds,cs,True))==set(brute)
+ print("PASS: A61 graph-level CSP: 192 assignments, 16 clauses, 7 DRSs")
+ print("PASS: A61 parallel-ear family k=2,3,4,8,16")
+ print("PASS: all component-edge compositions through c=18")
+ print("PASS: 1000 deterministic random CSP comparisons")
 
-    def compositions(total):
-        if total == 0:
-            yield ()
-        else:
-            for x in range(1, total + 1):
-                for rest in compositions(total - x):
-                    yield (x,) + rest
-    for budget in range(1, 19):
-        for es in compositions(budget):
-            assert _product(e + 1 for e in es) <= 2**budget, es
-
-    import random
-    rng = random.Random(7406375)
-    for _ in range(1000):
-        domains = tuple(tuple(range(2 + rng.randrange(3)))
-                        for _ in range(1 + rng.randrange(5)))
-        clauses = []
-        for _ in range(rng.randrange(9)):
-            ids = rng.sample(range(len(domains)),
-                             rng.randrange(1, len(domains) + 1))
-            clauses.append({i: rng.choice(domains[i]) for i in ids})
-        brute = [a for a in product(*domains)
-                 if not any(all(a[i] == v for i, v in c.items())
-                            for c in clauses)]
-        got = solve_omissions(domains, clauses, all_solutions=True)
-        assert set(got) == set(brute)
-    print("PASS: A61 coupled-core 192 assignments -> 7 exact solutions")
-    print("PASS: product bound for all component-edge compositions through c=18")
-    print("PASS: 1000 deterministic random CSP comparisons")
-
-
-if __name__ == "__main__":
-    self_test()
+if __name__=="__main__":self_test()
