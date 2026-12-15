@@ -48,3 +48,12 @@ A separate Actions check found no push run for the author's polyhedral workflow 
 ## Additional independent check of A140's finite endpoint residues
 
 I also replayed the exact finite-field scripts `terminal_mod3_140.py` and `suffix_mod3_140.py` from the repository. The 1,200 terminal endpoint-residue cases reproduce ranks `{6:568, 5:352, 4:178, 3:88, 2:14}`, with the fourteen rank-two cases matching the seven stated characteristic-zero families and simultaneous negations. The 48,000 suffix cases reproduce the complete table: for m=2, ranks 6 through 2 occur `8206, 6374, 2164, 490, 46`; for m=3, ranks 6 through 1 occur `12568, 12604, 4788, 702, 50, 8`. All 104 rank-at-most-two cases fall into the three listed analytic families (80, 20, and 4 cases). This verifies the finite residue enumeration and family extraction, not the characteristic-zero arguments excluding those families.
+
+## Audit of the extra strict forbidden-sum cuts
+
+I checked the two strict cuts added by `awan89_polyhedral.Model` beyond the basic shortest-basis constraints. They are supported by the minimum-fan obstruction in Agent 7's [five-minimal-corners theorem](five-minimal-corners-agent7.md), not arbitrary LP pruning:
+
+- For adjacent minimum rays (a,b), the two crossing row types (a_i>0>b_i) and (b_j>0>a_j) mean their positive supports are incomparable. The local obstruction says the mediant (a+b) is inactive, so (w(a+b)>h). Since (w(a+b)\le w(a)+w(b)), the strict cut (w(a)+w(b)>h) follows.
+- For the extreme pair (P_0,P_{M-1}), a row positive on both means their positive supports overlap. The extreme-pair overlap lemma says an active overlap (the primitive difference direction) would force disjoint positive supports. Hence (w(P_0-P_{M-1})>h), and the triangle inequality gives (w(P_0)+w(P_{M-1})>h). This justifies the central-endpoint strict cut.
+
+The polyhedral model uses (W(r)=2w(r)/U) on fan rays and (H=2h/U), so these implications have exactly the strict signs encoded in the LP. This removes a possible concern that the extra endpoint cut might discard an actual residual cell.
