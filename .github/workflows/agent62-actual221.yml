@@ -3,8 +3,9 @@ on:
   push:
     branches: [ci/agent62]
     paths:
-      - problems/affine-partition-singletons/sims/actual221-audit62/**
-      - .github/workflows/agent62-actual221.yml
+      - problems/affine-partition-singletons/sims/actual221-audit62/lists.cpp
+      - problems/affine-partition-singletons/sims/actual221-audit62/orbits.py
+      - problems/affine-partition-singletons/sims/actual221-audit62/cube.cpp
 permissions:
   contents: read
 jobs:

@@ -1,5 +1,7 @@
 import Std
 namespace A62Actual221
+set_option maxRecDepth 20000
+set_option maxHeartbeats 0
 def r (e H : Nat) : Nat :=
   if H >= 14 then (30-e+7)/8 else if H == 13 then (29-e+7)/8 else (24-e+7)/8
 def exceptional (e H : Nat) : Nat := if e == 4 && H <= 9 then 4 else if e == 5 && H == 9 then 3 else 0
@@ -10,7 +12,8 @@ def feasible (e H R : Nat) : Bool :=
   R*(rr-1) <= H-e-4 && (17-H)*d+R*max 0 (rr-d) <= 13-e &&
   (H != 17 || e == 13)
 def strengthened (e H R : Nat) : Bool :=
-  feasible e H R && R*(r e H-1) <= H-e-4
+  let d := max 1 (min (H-R-exceptional e H) 16 - e - 3)
+  feasible e H R && R*(r e H-1) <= H-e-4 && (17-H)*d+R*max 0 (r e H-d) <= 13-e
 def initial : List (Nat × Nat × Nat) :=
   (List.range 10).flatMap fun k => (List.range 18).flatMap fun H =>
     (List.range 18).filterMap fun R => if feasible (k+4) H R then some (k+4,H,R) else none
