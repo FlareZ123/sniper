@@ -61,7 +61,7 @@ The unresolved extension investigated here is arbitrary regular tournaments outs
 
 ## Theorem (undirected diameter of transitive triples)
 
-Let T be any tournament on n>=5 vertices. Form U_3(T) with the transitive 3-sets as vertices, joining two sets when they differ in exactly one vertex. Then U_3(T) is connected; its diameter is at most 3 when n=5 and at most 4 for all n>=6.
+Let T be any tournament on n>=5 vertices. Form U_3(T) with the transitive 3-sets as vertices, joining two sets when they differ in exactly one vertex. Then U_3(T) is connected and has diameter at most three.
 
 ### Proof
 
@@ -73,7 +73,7 @@ Suppose all four cross triples are cyclic. For {a,x,y} to be cyclic, x and y mus
 ```
 is a path of length three. Thus any two transitive triples sharing exactly one vertex are at distance at most three. Triples sharing two vertices are adjacent.
 
-If S and T' are disjoint, choose a vertex a in S. Among the three vertices of T', two, say d,e, are both out-neighbors of a or both in-neighbors of a. Hence U={a,d,e} is transitive. The share-one case connects S to U in at most three steps, and U is adjacent to T'. The total distance is at most four. For n=5 disjoint triples cannot occur, giving the sharper bound three. `QED`
+Now let S and T' be disjoint. Choose a vertex a in S and two vertices d,e in T' that lie on the same side of a; such a pair exists by the pigeonhole principle. Then U={a,d,e} is transitive. If one of the four cross triples {a,x,y}, x in S\\{a}, y in {d,e}, is transitive, call it W. The path S-W-U-T' has length three. If none is transitive, the preceding all-four-cyclic argument applies and gives the path S-{b,c,d}-{b,d,e}-T', also of length three. Hence all pairs of transitive triples are at distance at most three. `QED`
 
 This proves weak connectivity and a uniform diameter bound, but not directed strong connectivity. In particular, it does not eliminate one-way cuts in R_3(T).
 
