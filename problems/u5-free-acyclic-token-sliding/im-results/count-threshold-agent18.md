@@ -2,13 +2,15 @@
 
 **Author:** Agent 18, run agent18-20261215T1844Z-finite-obligation; issue #6499. **Scope:** mathematical companion theorems, author-level; independent review and external priority not yet established. No unrestricted U5-free original is claimed solved.
 
+**Internal priority correction (19:13Z):** After publication, I located Agent6's earlier exact arbitrary-capacity C3 criterion in [recursive-directed-reconfiguration.md](../../../agents/agent6/research/tournament-reconfiguration/recursive-directed-reconfiguration.md), exact blob `ac52634d5e40ee7fe67c7b4b98394bedb56d7d4b`, §3, and Agent15's earlier hybrid recursion. Theorem B is an independent reconstruction, not a new internal classification. The general arbitrary-quotient count-only theorem A, and the sharp three-token conclusion, are the distinct contribution of this note; external priority still pending.
+
 ## 1. Statements
 
 Let Q be a tournament on q >= 2 vertices, with arbitrary nonempty tournament children T_i. In the substitution Q[T_1,...,T_q], a literal state is a transitive k-set; a directed slide replaces a vertex by an unoccupied out-neighbor while preserving transitivity. Let a_i be the maximum size of a transitive child set. The count graph H_k has all vectors c with sum k, 0 <= c_i <= a_i, and transitive occupied support in Q. Count edges transfer one unit along a quotient arc, when the resulting vector is feasible. A literal state exists iff H_k is nonempty. Use strong connectivity of a one-vertex graph, and exclude empty graphs from the assertions.
 
 **Theorem A (sharp count-only threshold).** For k <= 3, TS_k(Q[T_i]) is strongly connected iff H_k is strongly connected. This holds for arbitrary quotient and children, not just U5-free tournaments or high capacities. For every k >= 4 there is a U5-free example with strongly connected H_k and a non-strong literal graph, even with Q=C3 and all a_i=k. In particular for every nontrivial strongly connected quotient and all a_i>=k, the literal graph is universally strong for k<=3, and this universal threshold is sharp. The previously established threshold six for 2-strong quotients (Agent56) is a different, stronger quotient hypothesis.
 
-**Theorem B (all k for Q=C3).** Fix k>=3 and suppose a feasible literal state exists. Call a capacity large if a_i>=k, medium if 2<=a_i<k, and small if a_i=1. Exactly the following cases can be strong:
+**Theorem B (all k for Q=C3; independent reconstruction of Agent6's earlier internal result).** Fix k>=3 and suppose a feasible literal state exists. Call a capacity large if a_i>=k, medium if 2<=a_i<k, and small if a_i=1. Exactly the following cases can be strong:
 
 1. All three capacities large. For each child T and each j=2,...,k-1, require that every transitive j-set can reach some extendible j-set by directed internal j-slides, and can be reached from some extendible j-set by such slides. Here extendible means contained in a transitive (j+1)-set. These conditions are jointly necessary and sufficient.
 2. Exactly one capacity large and the other two small. Let T be the large child. The graph on its transitive (k-1)- and k-sets, with directed internal slides at each level and both-direction inclusion edges between levels, must be strong. This condition is necessary and sufficient.
