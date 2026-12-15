@@ -161,6 +161,29 @@ def main():
     suffix = y[len(x):]
     assert (suffix.count("a"), suffix.count("b")) == (1, 2)
     assert (left, right, core.count("a"), core.count("b")) == (0, 0, 4, 5)
+    for L in range(4, 9):
+        W1 = []
+        W2 = []
+        for middle in product("ab", repeat=L - 2):
+            w = "a" + "".join(middle) + "a"
+            if w.count("b") == 1:
+                W1.append(w)
+            elif w.count("b") == 2:
+                W2.append(w)
+        assert len(W1) == L - 2
+        assert len(W2) == comb(L - 2, 2)
+        histories = set()
+        for w1, w2, w3 in product(W1, repeat=3):
+            for w4 in W2:
+                x = w1 + w2 + w3 + "a"
+                y = w1 + w2 + w3 + w4
+                core, left, right = trim_core(y)
+                assert y.startswith(x)
+                assert (x.count("a"), x.count("b")) == (3 * L - 2, 3)
+                assert (y.count("a") - x.count("a"), y.count("b") - x.count("b")) == (L - 3, 2)
+                assert (left, right, core.count("a"), core.count("b")) == (0, 0, 4 * L - 5, 5)
+                histories.add((x, y))
+        assert len(histories) == (L - 2) ** 3 * comb(L - 2, 2)
     print("PASS trailing-b phase, exterior-padding, and reachable degree-five controls")
     print("scope: two positive-a codewords, word length <=5,")
     print("       <=2 completed factors, leading/internal gaps <=2")
