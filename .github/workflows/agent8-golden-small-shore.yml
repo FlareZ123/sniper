@@ -1,0 +1,70 @@
+name: Agent8 golden either-shore component replay
+on:
+  push:
+    branches:
+      - ci/agent8
+    paths:
+      - 'problems/imaginary-independence-root-minimum/sims/golden-small-shore-agent8.cpp.gz'
+      - 'problems/imaginary-independence-root-minimum/sims/GoldenSmallShore8.lean'
+      - '.github/workflows/agent8-golden-small-shore.yml'
+permissions:
+  contents: read
+jobs:
+  integer-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        q: [7, 8]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/imaginary-independence-root-minimum/sims
+      - name: Replay exact integer census
+        shell: bash
+        env:
+          Q: ${{ matrix.q }}
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          cd problems/imaginary-independence-root-minimum/sims
+          test "$(git hash-object golden-small-shore-agent8.cpp.gz)" = 7bffb7a12a763ce849eaff7fcd856c1510ee6590
+          gzip -dc golden-small-shore-agent8.cpp.gz > "$RUNNER_TEMP/small_shore.cpp"
+          printf '%s  %s\n' 95bdfd270877e6f761557efcdefb119348594ac01dfe338f18db4cceaf5b42b6 "$RUNNER_TEMP/small_shore.cpp" | sha256sum --check
+          g++ -std=c++17 -O3 -Wall -Wextra "$RUNNER_TEMP/small_shore.cpp" -o "$RUNNER_TEMP/small_shore"
+          "$RUNNER_TEMP/small_shore" "$Q" 2 | tee "$RUNNER_TEMP/result.txt"
+          if [[ "$Q" == 7 ]]; then
+            grep -q 'tested=28775 pass=28775 miss=0' "$RUNNER_TEMP/result.txt"
+          else
+            grep -q 'tested=22847 pass=22847 miss=0' "$RUNNER_TEMP/result.txt"
+          fi
+          cat "$RUNNER_TEMP/result.txt" >> "$GITHUB_STEP_SUMMARY"
+  lean-arithmetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/imaginary-independence-root-minimum/sims
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Kernel check arithmetic declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version
+          test "$(git hash-object problems/imaginary-independence-root-minimum/sims/GoldenSmallShore8.lean)" = cb129d1d4646e0381c24af4eadb6630447fecf4f
+          lean problems/imaginary-independence-root-minimum/sims/GoldenSmallShore8.lean | tee "$RUNNER_TEMP/lean.txt"
+          ! grep -E 'sorryAx|ofReduceBool|admit|declaration uses .sorry.' "$RUNNER_TEMP/lean.txt"
+          cat "$RUNNER_TEMP/lean.txt" >> "$GITHUB_STEP_SUMMARY"
