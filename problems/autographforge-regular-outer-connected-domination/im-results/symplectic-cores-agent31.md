@@ -18,7 +18,7 @@ Here gamma is ordinary domination, gamma_t is total domination, gamma_oc is oute
     gamma_oc(G) >= 2(m-1)   if q=2,
     gamma_oc(G) >= 2m       if q>=4.
 
-For q=2 the outer-connected bound is exact. Also gamma_dR(G) <= 6q, with equality for q>=4 (m>=4) and for q=2, m>=6. In particular the two conjectures fail, and no function of total domination alone, or double Roman domination alone, bounds outer-connected domination on connected regular graphs. This persists even in the Eulerian subclass and under any fixed prescribed lower bound on vertex connectivity, by fixing a sufficiently large q and sending m to infinity.
+For q=2 the outer-connected bound is exact. For general fixed q, the sharper asymptotic formula gamma_oc(G)=2(q-1)m+O_q(log m) holds, with explicit bounds in Section 8. Also gamma_dR(G) <= 6q, with equality for q>=4 (m>=4) and for q=2, m>=6. In particular the two conjectures fail, and no function of total domination alone, or double Roman domination alone, bounds outer-connected domination on connected regular graphs. This persists even in the Eulerian subclass and under any fixed prescribed lower bound on vertex connectivity, by fixing a sufficiently large q and sending m to infinity.
 
 ## 1. The symplectic cores
 
@@ -56,7 +56,7 @@ The double Roman function assigning 3 to every connector and 0 to every core ver
 
     n <= c+(1+d/2)a+(1+d)b <= ((d+1)/3)(c+2a+3b),
 
-since d>=2. The weight is at least ceil(3n/(d+1))=6q whenever r>(6q-1)(q+1), which holds for q>=4,m>=4 (q^4 > 7q^2+? directly q^4>6q^2+5q-1), and for q=2,m>=6 (64>33). No assertion of exact double Roman domination is needed for q=2,m=4.
+since d>=2. The weight is at least ceil(3n/(d+1))=6q whenever r>(6q-1)(q+1), which holds for q>=4,m>=4 (q^4>6q^2+5q-1), and for q=2,m>=6 (64>33). No assertion of exact double Roman domination is needed for q=2,m=4.
 
 ## 4. A layer cannot be cheaply dominated from its core
 
@@ -91,3 +91,20 @@ q=2,m=6 gives n=256, degree 66, vertex connectivity 2, gamma=gamma_t=4, gamma_oc
 For any fixed q, gamma=gamma_t=2q and gamma_dR<=6q remain bounded while gamma_oc grows at least linearly in m. The family has prescribed vertex connectivity q, and q can be any power of 2. This gives unbounded gaps and ratios, and excludes any universal upper function of either invariant even after imposing any fixed connectivity lower bound and Eulerian regularity.
 
 The symplectic linear algebra and elementary domination counting are standard; the new ingredient is the two-core regularization in which each retained connector exposes a complete copy of the vector labels, together with the quotient-dimension lower bound for arbitrary outer-connected dominating sets. The literal two source rows were checked at the pinned release. Scoped literature searches on 2026-12-15 for regular outer-connected domination, ratios with total domination, unbounded gaps, and symplectic graph outer-connected domination found general bounds/complexity and outerplanar results but no previous resolution of these source rows or of this fixed-connectivity regular construction. Relevant background: J. Cyman, *The outer-connected domination number of a graph*, Australas. J. Combin. 38 (2007), 35-46; Akhbari et al., *On the outer-connected domination in graphs*, J. Combin. Optim. 26 (2013), 10-18, DOI 10.1007/s10878-011-9427-x; Panda and Pandey, *Algorithm and Hardness Results for Outer-connected Dominating Set in Graphs*, JGAA 18 (2014), 493-513, DOI 10.7155/jgaa.00334. This is a scoped priority check, not a claim that no prior analogous graph exists. Independent mathematical and external-priority reviews requested before verified counting. The two source rows are resolved by the same family, so no duplicate count.
+
+
+## 8. Sharp first-order asymptotics for every field size
+
+In fact for all the parameters in the theorem,
+
+    2(q-1)(m-log_q((q-1)m+1)) <= gamma_oc(G) <= 2(q-1)(m-1).
+
+The logarithmic bound can be combined with the integer lower bounds in Section 5.
+
+**Polynomial-support lemma.** Let P be a polynomial function on F_q^m represented by a polynomial of total degree t and with P(0) nonzero. Its support has size at least q^(m-t/(q-1)). Reduce each variable using X^q=X, preserving function values and not increasing total degree. The reduced polynomial is nonzero. Induct on the number of variables. If j is its degree in the last variable, its leading coefficient is a nonzero reduced polynomial of degree at most t-j on the other variables. By induction at least q^(m-1-(t-j)/(q-1)) inputs to the other variables give a nonzero leading coefficient. On each such fiber at least q-j values of the last variable are nonzeros, by the root bound. Since 0<=j<=q-1, concavity of log(q-j) gives q-j >= q^(1-j/(q-1)) (the chord joining the two endpoint values). Multiplication proves the lemma; the zero-variable case is immediate. The proof also shows that a nonzero reduced polynomial cannot represent the zero function.
+
+For a core set A dominating a layer, let T be its distinct vector labels, t=|T|. Form P(x)=product_(u in T)(1-B(x,u)). This has P(0)=1 and vanishes at every x outside {0} union T: a layer vertex with such a label must be dominated across a bilinear edge. Hence t+1 >= q^(m-t/(q-1)). If t >= (q-1)m the desired lower bound is automatic; otherwise t+1 <= (q-1)m+1, so rearranging yields |A| >= t >= (q-1)(m-log_q((q-1)m+1)). An outer-connected dominating set of size below twice this lower bound cannot delete either whole core (each has q(q^m-1)>2(q-1)m vertices). Thus it must leave at least one connector on each side, and the layer estimate applies twice independently as in Section 5.
+
+For the upper bound select w nonzero, a basis of w^perp containing w, and all nonzero scalar multiples of the basis vectors, a total of (q-1)(m-1) distinct labels T. Every x outside the line F_q w has B(x,u) nonzero for some basis vector u; its suitable nonzero scalar multiple has B(x,a u)=1. Every nonzero vector on the line belongs to T itself. Taking one core copy of each label therefore dominates the whole core. Distribute the chosen copies over all q layers (there are at least q labels), so the connectors are dominated too. Keep all connectors. Each core remains connected after these deletions: independent vectors retain a common neighbor since q^(m-1)>(q-1)(m-1), while proportional vectors can connect via any surviving label outside their span. Such a label exists because there are q(q^m-q) vertices with labels outside that span, more than the deletion count. Every surviving connector attaches to a surviving layer vertex, and the connector graph is connected. The two chosen sets together are outer-connected dominating and have the asserted size.
+
+In particular gamma_oc(G)/(2(q-1)m) tends to 1 as even m grows for each fixed q. This strengthens the unboundedness and gives the correct linear coefficient in the vector-space dimension for arbitrarily large fixed connectivity q.
