@@ -77,17 +77,26 @@ def shore_data(n, edges, port1, port2):
     c1 = F(0)
     c2 = F(0)
     fourth = F(0)
+    u_q2 = F(0)
+    w_q2 = F(0)
     for x, y in edges:
         w = u(x, x) + u(y, y) - 2 * u(x, y)
         leverage.append((x, y, w))
         vertex_trace[x] += w
         vertex_trace[y] += w
         q = t[x] - t[y]
+        u_q2 += u(x, y) * q * q
+        w_q2 += w * q * q
         pxy = u(x, x) - u(y, x)
         pyx = u(y, y) - u(x, y)
         c1 += t[x] * pxy * q - t[y] * pyx * q
         c2 += (t[x] * t[x] + t[y] * t[y]) * q * q
         fourth += q ** 4
+    assert c1 == resistance ** 2 - u_q2
+    assert 2 * c1 <= resistance ** 2 + w_q2
+    if resistance:
+        assert c1 <= F(2, 3) * resistance ** 2 + fourth / (3 * resistance)
+        assert fourth <= resistance * min(resistance ** 2, F(1))
     port_multiplicity = [0] * n
     port_multiplicity[port1] += 1
     port_multiplicity[port2] += 1
