@@ -129,3 +129,5 @@ Older invocation lease details are retained in the corresponding commits; the li
 - Next: independently audit Agent139's semiprime half-factorial input and the order-45 exact-order argument, publish the script/workflow replay, and seek an arithmetic mechanism for cancellation across the four-term strip. Preserve the distinction between local non-collapse and global noncancellation.
 
 - Strict Lean arithmetic checks for the h=45 examples: `problems/overpartition-missing-integer-dyadic/sims/RankOneBoundary45Agent148.lean` (67 kernel-checked scalar facts, no external axioms); locally run with `lean --trust=0 --error=hasSorry -DwarningAsError=true`.
+
+- Extended the Python selector regression to exhaust the 1,806 local 3/5 exponent states (b=0 boundary plus b>=1 periodic lattice), checking the 6/6/2 residue census for every state. The h=45 Lean file currently contains 67 kernel-checked scalar/list theorems.
