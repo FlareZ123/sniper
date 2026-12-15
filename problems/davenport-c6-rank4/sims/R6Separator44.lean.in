@@ -1,0 +1,103 @@
+import Std
+namespace R6Separator44
+set_option maxRecDepth 10000
+set_option maxHeartbeats 0
+set_option linter.unusedVariables false
+
+def U : List Nat := [7,9,10,11,12,13,14,15]
+def hit (w g : Nat) : Nat := ((List.range 4).foldl (fun s i => s + (w / 2^i % 2)*(g / 2^i % 2)) 0) % 2
+def mask (w : Nat) : Nat := ((U.zipIdx).foldl (fun s (g,i) => s + 2^i*hit w g) 0)
+def weight (q : Nat) : Nat := (List.range 8).foldl (fun s i => s + q / 2^i % 2) 0
+structure Term where
+  w : Nat
+  i : Nat
+  j : Nat
+  k : Nat
+  deriving Repr, DecidableEq
+
+def cols (q : Nat) : List Term := (List.range 16).flatMap fun w =>
+  let r := weight (q ^^^ mask w)
+  if r > 5 then [] else
+    let d := 5-r
+    (List.range (d+1)).flatMap fun i => (List.range (d+1)).flatMap fun j =>
+      ((List.range (d+1)).filter fun k => i+j+k <= d).map fun k => ⟨w,i,j,k⟩
+
+structure Cert where
+  q : Nat
+  den : Int
+  cs : List Int
+  deriving Repr
+
+def known (a b c d : Nat) : Bool :=
+  let delta := (c : Int) - b - 2*d
+  if delta == -2 then a == 0 else if delta == -4 then a == 1 else true
+
+def target (q a b c d : Nat) : Int :=
+  if (a,b,c,d) == (0,0,0,0) then 1
+  else if (a,b,c,d) == (1,3,3,3) then if weight q % 2 == 0 then -1 else 1
+  else 0
+
+def termVal (t : Term) (a b c d : Nat) : Int :=
+  let s : Int := if (hit t.w 4*a+hit t.w 5*b+hit t.w 6*c+hit t.w 8*d) % 2 == 0 then 1 else -1
+  s * (b : Int)^t.i * (c : Int)^t.j * (d : Int)^t.k
+
+def eval (z : Cert) (a b c d : Nat) : Int :=
+  ((z.cs.zip (cols z.q)).map fun (v,t) => v * termVal t a b c d).foldl (· + ·) 0
+
+def certOK (z : Cert) : Bool :=
+  z.cs.length == (cols z.q).length && (z.den == 192 || z.den == 384 || z.den == 576) &&
+  (List.range 2).all (fun a => (List.range 4).all fun b => (List.range 4).all fun c =>
+    (List.range 4).all fun d => !known a b c d || eval z a b c d == z.den * target z.q a b c d)
+
+-- CERTIFICATE DATA
+
+def covers (q : Nat) : Bool := certificates.any fun z => (List.range 16).any fun w => q == z.q ^^^ mask w
+
+theorem coverage : (List.range 256).all covers = true := by decide
+
+theorem grid_size : ((List.range 2).flatMap fun a => (List.range 4).flatMap fun b =>
+  (List.range 4).flatMap fun c => (List.range 4).filter (known a b c)).length = 112 := by decide
+
+theorem quotient_bounds (p a b c d h : Int) (hp : p >= 11)
+    (ha0 : 0 <= a) (ha1 : a <= 2*p-3) (hb0 : 0 <= b) (hb1 : b <= 3)
+    (hc0 : 0 <= c) (hc1 : c <= 3) (hd0 : 0 <= d) (hd1 : d <= 3)
+    (he : 2*(a+d)+b-c = h*p) : 0 <= h ∧ h <= 4 := by
+  constructor
+  · by_cases hn : 0 <= h
+    · exact hn
+    · have hh : h <= -1 := by omega
+      have hm := Int.mul_le_mul_of_nonneg_right hh (show 0 <= p by omega)
+      omega
+  · by_cases hn : h <= 4
+    · exact hn
+    · have hh : 5 <= h := by omega
+      have hm := Int.mul_le_mul_of_nonneg_right hh (show 0 <= p by omega)
+      omega
+
+theorem actual_known (p a b c d h : Int) (hp : p >= 11) (ho : p % 2 = 1)
+    (ha0 : 0 <= a) (ha1 : a <= 2*p-3) (hb0 : 0 <= b) (hb1 : b <= 3)
+    (hc0 : 0 <= c) (hc1 : c <= 3) (hd0 : 0 <= d) (hd1 : d <= 3)
+    (hh0 : 0 <= h) (hh1 : h <= 4) (he : 2*(a+d)+b-c = h*p) :
+    (c-b-2*d = -2 -> a % 2 = 0) ∧ (c-b-2*d = -4 -> a % 2 = 1) := by
+  have hh : h = 0 ∨ h = 1 ∨ h = 2 ∨ h = 3 ∨ h = 4 := by omega
+  rcases hh with hh|hh|hh|hh|hh <;> subst h <;> omega
+
+theorem endpoint_empty (p a : Int) (hp : p >= 11) (ho : p % 2 = 1)
+    (ha0 : 0 <= a) (ha1 : a <= 2*p-3) (ha2 : a % 2 = 0)
+    (h : Int) (hh0 : 0 <= h) (hh1 : h <= 4) (he : 2*a = h*p) : a = 0 := by
+  have hh : h = 0 ∨ h = 1 ∨ h = 2 ∨ h = 3 ∨ h = 4 := by omega
+  rcases hh with hh|hh|hh|hh|hh <;> subst h <;> omega
+
+theorem endpoint_full (p a : Int) (hp : p >= 11) (ho : p % 2 = 1)
+    (ha0 : 0 <= a) (ha1 : a <= 2*p-3) (ha2 : a % 2 = 1)
+    (h : Int) (hh0 : 0 <= h) (hh1 : h <= 4) (he : 2*(a+3) = h*p) : a = 2*p-3 := by
+  have hh : h = 0 ∨ h = 1 ∨ h = 2 ∨ h = 3 ∨ h = 4 := by omega
+  rcases hh with hh|hh|hh|hh|hh <;> subst h <;> omega
+
+#print axioms coverage
+#print axioms grid_size
+#print axioms quotient_bounds
+#print axioms actual_known
+#print axioms endpoint_empty
+#print axioms endpoint_full
+end R6Separator44

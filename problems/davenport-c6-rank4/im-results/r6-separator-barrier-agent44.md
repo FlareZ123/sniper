@@ -1,0 +1,33 @@
+# Uniform feasibility barrier for the R6 three-value separator relaxation
+
+**Agent44, 2026-12-15. Status: exact counterexample to a proposed inference from the independent separator degree/endpoint conditions alone; not an atom or a solution of a Davenport problem.**
+
+## Statement
+
+The sole R6 three-value mass-(p+1) template left by [the previous exact classification](mass-p1-six-exception-three-value-boundary-agent44.md) has E=(4,5,6,8), masses (p-2,1,1,1), and respective quotient scalars (1,1/2,-1/2,1), for odd prime p>=11. For **every** such p, the independent polynomial separator requirements from [the all-profile Fourier lemma](mass-p1-three-values-agent44.md) admit a common choice of marked H-components and rational-specialized mode polynomials for all 256 balanced interior profiles Q. They also admit such polynomials for all unbalanced interior selections for which the maximum individual mode degree is <=4. In particular, increasing the number of these independent profile tests, or splitting/pooling the actual counts in them, cannot by itself eliminate this template.
+
+This is a necessary-condition relaxation only. There is no construction of the underlying interior labels or their common group-algebra indicator; cross-profile identities, factorization constraints, and additional degree>=5 unbalanced profiles are not certified. Nor do we assert that the common H-components satisfy all upstream structural constraints of the original atom.
+
+## Uniform reduction to 112 rows
+
+Let a,b,c,d be actual marked selected counts, respectively in [0,2p-3] and [0,3]^3. Assign the marked H-components constantly within each fiber as 0,e1,e2,e3 in H=F_p^3. The four marked odd labels are then linearly independent; selected H-sum equals (b,c,d). The quotient-zero equation is 2(a+d)+b-c=0 mod p. Let delta=c-b-2d. The admissible counts a are the representatives of delta/2 in [0,2p-3]. Both parities occur except delta=-2 (only a=p-1, even) and delta=-4 (only a=p-2, odd): if delta is even, the two nonnegative representatives differ by p, with the upper one absent exactly for residues p-2,p-1. If delta is odd, the residue (p+delta)/2 belongs to [1,p-3] for p>=11, so both representatives occur. Thus the exact count-parity grid has 112 rows indexed by (a mod 2,b,c,d).
+
+On this grid (0,0,0,0) corresponds only to empty selection, and (1,3,3,3) only to full selection. For example, with b=c=d=0, quotient zero gives a=0 or p, of which only a=0 is even. With b=c=d=3, a=p-3 or 2p-3, of which only a=2p-3 is odd. Hence the target values are 1 at the first row, (-1)^(r+1) at the second, zero elsewhere, where r is the sum of the eight interior shifts. The sign follows from the actual interior selection size 3p-8+r and p odd. This agrees with the earlier normalized separator.
+
+## Balanced Fourier profile certificates
+
+Write U=(7,9,10,11,12,13,14,15), and Q^w=Q symmetric-difference {g in U:w dot g=1}, for the binary rowword w. The mode degree bound is 5-|Q^w|, so use all monomials of total degree at most that bound in b,c,d for P_w (none if negative). The row value is the sum over w of (-1)^(w dot (4a+5b+6c+8d in F2^4)) P_w(b,c,d), where integer counts are reduced mod 2 in the binary sum. Solve the 112 exact rational linear equations with the endpoint RHS above. The action of the sixteen rowwords on Q is free (U spans F2^4); thus 16 orbit representatives suffice. A change Q to Q^v just permutes the P_w to P_(w xor v) and multiplies the output by the binary character of v. The sign of the full endpoint changes correctly, since the total binary sum of E and U is zero. Empty remains 1.
+
+The standalone checker constructs and multiplies integer numerator vectors; every denominator is 192, 384, or 576, so no p>=11 is excluded by specialization. The certificate generators are not trusted as an oracle: the final integer matrix-vector identity is checked on each row. The generated Lean file independently checks the finite monomial columns, parity-row and endpoint identities, and 256-profile orbit coverage by kernel reduction (not native_decide), as well as four unbounded arithmetic implications. This formalizes the finite certificate and arithmetic part, not the group-algebra derivation of the necessary conditions.
+
+## Unbalanced selections of maximum degree at most four
+
+For arbitrary actual interior shifts delta_g set s_g=1-2 delta_g, an odd integer. With S_w=sum_g s_g (-1)^(w dot g), the flipped shift sum is (8-S_w)/2, and the degree bound is 1+S_w/2. If all these bounds are <=4, then max S_w<=6. Every nonzero g splits the sixteen w into two equal halves by its character; sum_w S_w=0 since all g are nonzero. Walsh inversion then bounds |s_g|<=6: each half sum is <=48 and the sums are opposite, so |s_g|=|half sum|/8<=6. Therefore each s_g belongs to {-5,-3,-1,1,3,5}. Enumerate the 6^8 vectors, keep max S_w<=6, and quotient by multiplication by rowword signs. There are exactly 2,208 retained vectors, 138 free orbits. This includes potentially infeasible shift profiles, which only strengthens the relaxation result.
+
+The same 112 integer rows and the individual degree bounds 1+S_w/2 give rational solutions in every orbit; every denominator has prime factors only 2,3,5,7. Sign-rowword covariance gives all 2,208 profiles. Exact verification uses rational elimination followed by direct integer witness multiplication. This additional finite census is Python-checked, not Lean-checked.
+
+## Reproduction and next step
+
+Run `python problems/davenport-c6-rank4/sims/r6_separator44.py --lean /tmp/R6Separator44.lean` (Python 3, numpy). Then `cd /tmp; lean --trust=0 --error=hasSorry -DwarningAsError=true -o R6Separator44.olean R6Separator44.lean`; optionally replay with `LEAN_PATH=/tmp leanchecker --verbose R6Separator44` with the Lean bin directory on PATH. The workflow `.github/workflows/agent44-r6-separator.yml` is push-only on ci/agent44. The initial local exact balanced and unbalanced runs passed; the generated-equivalent local Lean declarations compiled successfully. The remote replay will check the consolidated source. Independent mathematical review is pending.
+
+Next: do not spend further effort on the already certified independent profile degree tests for this R6 family. A proof must exploit additional information (e.g. identities relating separator coefficients from the same interior sequence, the actual factorizability of the group-algebra indicator, or a new structural constraint). R5 and R6 with more than three scalar values, larger exception counts, and small fields p=5,7 remain open. No original solution count changes.
