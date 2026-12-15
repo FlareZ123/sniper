@@ -271,7 +271,6 @@ def check(max_n):
         for composition in compositions(n):
             t = psi_layered(composition)
             assert is_callan(t), (composition, "not a Callan tree")
-            # The rightmost root child is the path 1,2,...,a1-1,n.
             branch, labels = t.children[-1], []
             while True:
                 labels.append(branch.label)
@@ -279,21 +278,34 @@ def check(max_n):
                     break
                 assert len(branch.children) == 1, composition
                 branch = branch.children[0]
-            expected = list(range(1, composition[0])) + [n]
-            assert labels == expected, (composition, labels, expected)
+            expected_branch = list(range(1, composition[0])) + [n]
+            assert labels == expected_branch, (composition, labels, expected_branch)
 
             parent = layered_permutation(composition)
             assert inverse_psi(t) == parent, (composition, inverse_psi(t), parent)
             children = list(grow_callan(t))
-            expected_count = 1 + len(composition) * (len(composition) + 1) // 2
+            k = len(composition)
+            expected_count = 1 + k * (k + 1) // 2
             assert len(children) == expected_count
             child_permutations = [inverse_psi(child) for child in children]
             assert len({tuple(p) for p in child_permutations}) == expected_count
-            for child, permutation in zip(children, child_permutations):
+
+            intervals = [(i, j) for i in range(k) for j in range(i + 1, k + 1)]
+            for index, (child, permutation) in enumerate(zip(children, child_permutations)):
                 assert is_callan(child), (composition, "invalid successor tree")
                 assert sorted(permutation) == list(range(1, n + 2))
                 assert avoids_2314(permutation), (composition, permutation)
                 assert same_tree(theta(phi(child)), child), (composition, "theta/phi inverse")
+                reaches_right_branch = index > 0 and intervals[index - 1][1] == k
+                if composition[0] == 1:
+                    expected_first = 2 if reaches_right_branch else 1
+                    assert permutation[0] == expected_first, (composition, index, permutation)
+                else:
+                    expected_prefix = list(range(composition[0] + 1, 2, -1))
+                    expected_prefix.append(2 if reaches_right_branch else 1)
+                    assert permutation[:composition[0]] == expected_prefix, (
+                        composition, index, permutation, expected_prefix
+                    )
             count += 1
             total_successors += expected_count
         assert count == 2 ** (n - 1)
