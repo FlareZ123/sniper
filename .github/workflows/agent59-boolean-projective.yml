@@ -27,4 +27,5 @@ jobs:
       - name: Verify all relevant projective residues
         env:
           PRIME: ${{ matrix.prime }}
-        run: "$RUNNER_TEMP/sieve59" "$PRIME"
+        run: |
+          "$RUNNER_TEMP/sieve59" "$PRIME"
