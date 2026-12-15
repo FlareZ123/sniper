@@ -8,6 +8,7 @@ on:
       - 'problems/lillo-rosas-record-partitions/sims/shallow_record.py'
       - 'problems/lillo-rosas-record-partitions/sims/check.py'
       - 'problems/lillo-rosas-record-partitions/sims/factors.py'
+      - 'problems/lillo-rosas-record-partitions/sims/verify_root_leaf_jets25.py'
 permissions:
   contents: read
 jobs:
@@ -24,6 +25,7 @@ jobs:
             /problems/lillo-rosas-record-partitions/sims/shallow_record.py
             /problems/lillo-rosas-record-partitions/sims/check.py
             /problems/lillo-rosas-record-partitions/sims/factors.py
+            /problems/lillo-rosas-record-partitions/sims/verify_root_leaf_jets25.py
           sparse-checkout-cone-mode: false
       - name: Install pinned Lean
         run: |
@@ -39,9 +41,11 @@ jobs:
           test "$(git hash-object problems/lillo-rosas-record-partitions/sims/shallow_record.py)" = 200d41e72e307b11c51afffd6e2187cb5952d413
           test "$(git hash-object problems/lillo-rosas-record-partitions/sims/check.py)" = 5bc367e4784784d2260c38071afd9432daf91843
           test "$(git hash-object problems/lillo-rosas-record-partitions/sims/factors.py)" = 891a2621a9148c69259aa5226d49c524975346d3
+          test "$(git hash-object problems/lillo-rosas-record-partitions/sims/verify_root_leaf_jets25.py)" = 8fdbaef0d0ce70e2111eeb5b4fa9ec17e23f129b
       - name: Strict kernel check of signed radix decoder
         run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/lillo-rosas-record-partitions/sims/RecordRadix25.lean
       - name: Exact independent height-two PGF decoder
         run: |
           python3 -m pip install sympy
           python3 problems/lillo-rosas-record-partitions/sims/shallow_record.py --n 23
+          python3 problems/lillo-rosas-record-partitions/sims/verify_root_leaf_jets25.py
