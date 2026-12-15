@@ -5,8 +5,8 @@ on:
       - ci/agent3
     paths:
       - '.github/workflows/agent3-d4-independent-review.yml'
-      - 'problems/d4-free-acyclic-token-sliding/**'
-      - 'problems/bourin-zhang-power-mean-moduli/**'
+      - 'problems/d4-free-acyclic-token-sliding/sims/**'
+      - 'problems/bourin-zhang-power-mean-moduli/sims/**'
       - '.github/actions/setup-pinned-lean/**'
 permissions:
   contents: read
