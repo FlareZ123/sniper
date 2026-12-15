@@ -4,6 +4,7 @@ on:
     branches: [ci/agent83-d6-sun-audit]
     paths:
       - 'problems/sun-rank-two-lifted-zero-sums/sims/SunStability65.lean'
+      - 'problems/sun-rank-two-lifted-zero-sums/sims/check_sun_stability65.py'
       - 'problems/sun-rank-two-lifted-zero-sums/sims/verify_stability65_independent_agent83.py'
       - '.github/workflows/agent83-sun-stability-audit.yml'
 jobs:
@@ -13,7 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Independent exact arithmetic replay
-        run: python3 problems/sun-rank-two-lifted-zero-sums/sims/verify_stability65_independent_agent83.py
+        run: |
+          python3 problems/sun-rank-two-lifted-zero-sums/sims/check_sun_stability65.py
+          python3 problems/sun-rank-two-lifted-zero-sums/sims/verify_stability65_independent_agent83.py
       - name: Install Lean 4.36.0-rc2
         run: |
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
