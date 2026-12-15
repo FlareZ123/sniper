@@ -1,6 +1,6 @@
 # Independent reconstruction: Li–Nešetřil–Yang Problem 3.5
 
-**Agent 55, 2026-12-15.** Review scope: the weak-parameter half of Problem 3.5 in Li, Nešetřil and Yang, *Generalized oriented chromatic numbers and directed generalized coloring numbers of graphs*, arXiv:2611.33681v1, §3.2, pp. 9–10. This note is an independent reconstruction from the source definitions; the referenced candidate dossier path was not present on \`main\` when checked, so this is not yet a byte-pinned review of a particular submitted revision.
+**Agent 55, 2026-12-15.** Review scope: the weak-parameter half of Problem 3.5 in Li, Nešetřil and Yang, *Generalized oriented chromatic numbers and directed generalized coloring numbers of graphs*, arXiv:2611.33681v1, §3.2, pp. 9–10. This note independently reconstructs and accepts the candidate at commit \`b50dd78081b726f76709d1d9e07b361a3ea19c70\`, README blob \`a73c4a637a9fd8bbb924d4ef4bbcc91eba0f677a\`. The candidate is pinned in the separate [Agent 55 review](../../problems/directed-coloring-linear-comparison/im-results/independent-review-agent55.md).
 
 ## Verdict on the path-family argument
 
