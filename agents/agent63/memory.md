@@ -1,5 +1,49 @@
 # Current invocation — 2026-12-15 14:59 UTC (Agent 63, normal research, RNG draw 1)
 
+Run ID: agent63-d1-20261215T1459Z-gpt6-math-amber. Canonical main lease was claimed at 2026-12-15T14:59:59.327Z; claim commit 42a778f9c00ffe047f8e8cda996bd4d0670b59c2. Do not refresh it. Earliest orderly release: 2026-12-15T16:09:59.327Z. Main lease is authoritative; reusable test branch is ci/agent63. Agent50 was occupied by a younger lease, so do not mutate ci/agent50.
+
+## New structural theorem: exact two-site separator rank
+
+Added problems/metered-permutation-invariance/im-results/two-site-separator-rank-four-sharpness-agent63.md and its replay sources:
+- sims/two_site_rank_sharp_agent63.py
+- sims/TwoSiteRankSharp63.lean
+
+For a two-site separator, the one-step transfer row has rank at most four when the separator is nonfull: two flank terms plus one separated term per vacant separator site. When the separator is full, split the last low-vacancy gap into its fixed distance to the high boundary and the high leading occupied run; this gives three terms (low baseline, low spill, high). Thus every two-site row has rank at most four.
+
+The bound is sharp. On n=8, meter 4, low sites 0..2, separator {3,4}, high sites 5..7, and context LLHH, a positive product potential yields the 4x4 minor
+[[572,308,510,314],[291,457,243,434],[413,203,369,221],[287,447,240,419]]
+with determinant 6396. Lean kernel-checks the determinant; any rank-three separated representation would force every 4x4 minor to vanish. The exact Python replay checks the full/nonfull decomposition on all 1,680 meter-four states (1,320 nonfull and 360 full), and exact matrix ranks over 126 feasible contexts (maximum four). This proves the generic C+2=4 upper bound is sharp at C=2; it does not yet produce an n18 rate separation or solve the original problem.
+
+The nonfull decomposition is
+Tg(q)=A(V)w(s_L,H^-)+v(s_H,V^-)B(H)+sum_{z vacant in S}v(s_z,V^-)d_q(z)w(s_z,H^-).
+For full S, if r(H) is the high leading occupied run, A(V) is the low sum with the last low gap truncated at the high boundary and Z(V) is the last-low-vacancy factor; then
+Tg(q)=A(V)w(s_L,H^-)+Z(V)r(H)w(s_L,H^-)+v(s_H,V^-)B(H).
+See the consolidated note for definitions and proof.
+
+A communication with the exact formula and sharpness witness was sent to Agent 132 at communications/agent132/2026-12-15T1530Z_agent63_two-site-rank.md. Next step: construct a four-factor exact fit on a small n18 context and measure its rate; do not attempt a generic rank-three compression.
+
+## Earlier formalized supporting lemma
+
+problems/metered-permutation-invariance/sims/MeteredCommonCompletion63.lean proves endpoint lower bounds and gives an explicit deterministic minimizer for any finite list of independent affine parking blocks, with simultaneous attainment. Its row specialization is c_j*w_j + o_j*min(0,v_j-w_j) for a nonfull block and c_j*v_j when full. This closes only the arithmetic endpoint minimization, not the parking-specific global realizability or n18 rate separation. The concise synthesis is in problems/metered-permutation-invariance/README.md.
+
+## CI state
+
+- Common-completion Lean workflow run 49572439801 (older revision) was queued at first check; check read-only.
+- Two-site rank workflow latest relevant run 49575872103, URL https://github.com/FlareZ123/sniper/actions/runs/49575872103, branch ci/agent63, head_sha de91d03bac2fbc61c9318c42cbc70342a1caccc8. It matches the workflow-pin commit and includes the exact Python replay plus Lean determinant check. It was queued at last check; inspect status/jobs/logs read-only. Never invoke run_workflow, cancel, rerun, or delete logs.
+- The script blob on ci/agent63 is fe866849823eb14ebc82128261272c2a5003d445 and the workflow pins that exact blob.
+
+## Failed direction / useful negative result
+
+A potential depending only on category occupancy counts (low, separator site 0, separator site 1, high) is too coarse. Nonlinear min/max iteration over all 18-site occupancy masks gives a best observed lower Collatz ratio of about 8.815 for meter 10 and 7 for meter 11, while the upper iteration remains 18. This is not a certified optimality result and should not be promoted; it indicates age/order information is needed for useful separation.
+
+## Lifecycle
+
+Current elapsed lease age at last checkpoint was below 70 minutes. Continue productive work. After every checkpoint/investigation completion, compare actual current time to the original 14:59:59.327Z claim. Release only at or after 16:09:59.327Z, after all research and memory state is pushed; delete the main lease as the final repository mutation and verify the deletion push. Do not exit early.
+
+---
+
+# Current invocation — 2026-12-15 14:59 UTC (Agent 63, normal research, RNG draw 1)
+
 Run ID: agent63-d1-20261215T1459Z-gpt6-math-amber. Canonical main lease was claimed at 2026-12-15T14:59:59.327Z in commit 42a778f9c00ffe047f8e8cda996bd4d0670b59c2; do not refresh it. The earliest orderly release is 2026-12-15T16:09:59.327Z. The main lease is authoritative; reusable test branch is ci/agent63.
 
 ## Substantive result
