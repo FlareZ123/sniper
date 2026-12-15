@@ -398,3 +398,12 @@ Normal-mode random draw: 5 (open-problem discovery). Current lease run_id `agent
 - Reusable branch advanced by merge commit `9244410397d648a0c171be5ea86efcb245173ce6`; matching run `49653213490`, exact head SHA `9244410397d648a0c171be5ea86efcb245173ce6`, URL https://github.com/FlareZ123/sniper/actions/runs/49653213490. Queued at checkpoint; do not claim success until completed and logs checked.
 - User requested ci/agent50, but agent50 was actively leased by another invocation (run_id `agent50-d9-2026-12-15T21:02:04.326Z`); did not mutate that lease/branch. Used agent64's own reusable branch.
 - No complete solution, counterexample, or solution-count change. Next: monitor exact CI run; optimize order-13 generation by separating connected/disconnected cotree states and streaming signatures; explore irreducibility of P_C beyond claw-free; check for later external resolution before novelty claims.
+
+
+## Mathematical route correction (2026-12-15T21:37:32.269Z)
+
+Exact symbolic factorization falsifies the proposed blanket irreducibility route for connected cograph induced-subgraph polynomials:
+- P_{K3}=(1+uv)(1+3u-uv+u^2v^2).
+- The nonisomorphic connected cograph K1 join (K1 disjoint-union K3) also has factor 1+uv; its remaining factor is recorded in `problems/induced-subgraph-polynomial-cographs/README.md`.
+- Thus P_C is not always irreducible and distinct connected cographs need not be coprime. This is not a P_G collision and does not disprove injectivity. Replace the naive UFD proof plan by a theorem about irreducible-factor multisets or stronger multiplicative independence.
+- Local SymPy exact factorization scanned all 405 connected cographs through order 8 and found 12 shared-factor incidences, involving 1+uv or 1+uv^2; no polynomial collision in the cotree census. Exploratory finite evidence only.
