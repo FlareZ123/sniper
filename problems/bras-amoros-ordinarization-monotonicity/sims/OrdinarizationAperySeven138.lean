@@ -54,4 +54,33 @@ theorem endpoint_chain_reconstruction
   have hbound : w + k * a ≤ g := by simpa [hendpoint] using hz
   exact Nat.le_trans hle hbound
 
+
+/-- Upper offsets closed under subtraction by the multiplicity eventually
+    contain an offset in the minimal interval [1,a]. -/
+def SubtractStepClosed (a : Nat) (B : Nat → Prop) : Prop :=
+  ∀ z, a < z → B z → B (z - a)
+
+theorem exists_minimal_offset
+    {a z : Nat} {B : Nat → Prop}
+    (ha : 0 < a) (hclosed : SubtractStepClosed a B)
+    (hzpos : 1 ≤ z) (hz : B z) :
+    ∃ t, 1 ≤ t ∧ t ≤ a ∧ B t := by
+  have hAll : ∀ n t, 1 ≤ t → t ≤ n → B t →
+      ∃ u, 1 ≤ u ∧ u ≤ a ∧ B u := by
+    intro n
+    induction n with
+    | zero =>
+        intro t htpos htle _
+        omega
+    | succ n ih =>
+        intro t htpos htle hmem
+        by_cases hsmall : t ≤ a
+        · exact ⟨t, htpos, hsmall, hmem⟩
+        · have hlarge : a < t := by omega
+          have hnext : B (t - a) := hclosed t hlarge hmem
+          have hnextpos : 1 ≤ t - a := by omega
+          have hnextle : t - a ≤ n := by omega
+          exact ih (t - a) hnextpos hnextle hnext
+  exact hAll z z hzpos (Nat.le_refl z) hz
+
 end OrdinarizationAperySeven138
