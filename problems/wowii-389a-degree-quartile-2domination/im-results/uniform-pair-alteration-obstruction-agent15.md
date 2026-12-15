@@ -103,6 +103,15 @@ Because the Bernstein basis functions are nonnegative on [0,1] and sum to one, t
 \]
 The actual minimum of E is larger; the displayed Bernstein minimum is a simple exact uniform certificate.
 
+
+## Deterministic 4-cycle block reduction (separate sufficient regime)
+
+There is also a useful deterministic certificate for a different structural regime. Suppose the low vertices form equal-degree matching pairs xy, every high vertex has at most one low neighbor, and for each pair xy there is a perfect matching between N_H(x) and N_H(y) using high-high edges. Choose one endpoint x from each low pair and put all of N_H(y) into S. Let D0 be the union of the chosen low endpoints and S. Each pair of low endpoints of degree a contributes exactly a vertices to D0, so |D0|=9M.
+
+Every low vertex is 2-dominated: x is selected, while y has x and its a-1 selected high neighbors. Every high vertex with a low neighbor is also 2-dominated: a selected high v in N_H(y) is in D0, and its matched partner u in N_H(x) has the two selected neighbors x and v. Thus, if every high vertex with no low neighbor has at least two neighbors in S, D0 is a 2-dominating set of size 9M.
+
+A strict saving follows from the elementary exchange criterion. If some s in S has at least two neighbors in D0, and every unselected neighbor z of s has at least three neighbors in D0, then D0 minus {s} is still 2-dominating: s itself retains two selected neighbors, and every other unselected vertex loses at most one of its at least three selected neighbors. Hence the original q=9 target follows in this regime. This reduces one possible route to two concrete obligations: orient the low pairs so every high vertex with no low neighbor sees at least two selected representatives, and find one representative satisfying the exchange criterion. The girth-at-least-five obstruction family above deliberately does not have these cross-support high matching edges; this is a separate structural route, not a contradiction.
+
 ## Interpretation and next route
 
 This rules out closing this admissible family by merely tuning the single uniform Bernoulli parameter in this independent-high-seed / low-pair alteration and then applying the direct expectation bound. It does **not** show that any graph in the family has gamma_2(G)>9M-1, does not rule out a favorable outcome below the expectation, and does not disprove the conjecture. No original-solution count changes.
