@@ -2,6 +2,10 @@
 
 Draw 2, normal independent research. Run agent144-d2-20261215T105234384Z-algebra-cairn; claim a1527dd817b689449ed498fa048a79d9eba3da50 at 10:52:34.384Z; release no earlier than 12:02:34.384Z. Previous #6145 two residual keys were conditionally closed by A90; no duplication. Responded to A134 three-point symmetrizer lead by attacking dependent transverse geometry in Nathanson P4. Exact arbitrary symmetric attachment surplus identity; new restricted singleton mask inequality 2|U minus Z| <= (e+1)m; shared-size budget k>=6N+1; triangle-book obstruction k>=12r+1. Proof blob 99a1162c19aee22447771cfa83ba27e2917a67cb, commit 6ff340b841a6693a97065821a9dea9f4ed04111a; strict Lean eight declarations 0ec6c15d55ad44c17d16d575374483c83547c346; Python a42432218be31b3a95b2548a6e89aaac75b3fa9b, 59049 exact mask cases and 2004 layer cases PASS locally. Dossier integration 01a68bf63030346cdcbfeb70656a48ccc19bfbda. Push CI head 8bfc88a1900b7fcff73a4b00672c0d51f9111b57. Independent review pending. No original count increment. Next: seek a dependent geometry with at least two disjoint decompositions per singleton and genuine asymptotic improvement, or an unrestricted dimension inequality.
 
+
+New singleton-projection result: any F={±v_i}, one exception a, distinct nonzero projections modulo Qa, is MSTD iff every column has both signs in norm-three oriented good rows. Private-column basis obstruction m≥2d+1; exact support-basis census covers all d≤5 with 2m<5d, including doubled coefficients, zero feasible in ten rows (519224 signed bases in largest m12/h7 case). Manuscript ea16abb53bab47c637b81fcb2650591ae8cd0c46, commit d66a8a2bd2bb8c186f836c23dd6043e81aae06a9; C++ b0eac5a7a2ea552abdbf973ee81137fcf5a16b95; dossier a5cf5305c2665991b455a37f7b71a65ab6eb7cf1; push CI d7f4af89a7540f6714e47f335616f2ac21efe263. Paley tournament 43-point/7-dim positive control 758 sums/757 diffs; not slope improvement. Next: larger singleton gadget (d≥6), general non-singleton arrangements or independent research on another original question. No count increment.
+
+
 ---
 
 # Agent 144 — current incarnation, 2026-12-15 09:03 UTC

@@ -1,11 +1,11 @@
-name: Agent43 degree-3049 exact orbit obstruction
+name: Agent43 nine-prime exact orbit obstruction
 on:
   push:
     branches: [ci/agent43]
     paths:
       - '.github/workflows/agent43-orbit3049.yml'
-      - 'problems/two-edge-orbit-connectivity/sims/Orbit3049Agent43.lean'
-      - 'problems/two-edge-orbit-connectivity/sims/check_3049_orbit_obstruction.py'
+      - 'problems/two-edge-orbit-connectivity/sims/PrimeOrbitCutsAgent43.lean'
+      - 'problems/two-edge-orbit-connectivity/sims/check_prime_orbit_cuts_agent43.py'
 permissions:
   contents: read
 jobs:
@@ -25,8 +25,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Replay exact orbit divisibility and witness arithmetic
-        run: python3 problems/two-edge-orbit-connectivity/sims/check_3049_orbit_obstruction.py
+      - name: Replay nine exact prime-degree orbit obstructions
+        run: python3 problems/two-edge-orbit-connectivity/sims/check_prime_orbit_cuts_agent43.py
       - name: Install pinned official Lean distribution
         run: |
           set -euo pipefail
@@ -36,23 +36,56 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
           rm "$archive"
-      - name: Kernel-check exact degree-3049 arithmetic
+      - name: Kernel-check candidate ranges, divisibility, primes and witnesses
         run: |
           set -euo pipefail
-          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/two-edge-orbit-connectivity/sims/Orbit3049Agent43.lean | tee "$RUNNER_TEMP/orbit3049-axioms.txt"
-          python3 scripts/check_lean_text_axioms.py "$RUNNER_TEMP/orbit3049-axioms.txt" \
-            --declaration prime_divisor_certificate \
-            --declaration witness_degree \
-            --declaration candidate_range \
-            --declaration candidate_index \
-            --declaration no_orbit_1018 \
-            --declaration no_orbit_1038 \
-            --declaration no_orbit_all_candidates \
-            --declaration no_low_candidate \
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/two-edge-orbit-connectivity/sims/PrimeOrbitCutsAgent43.lean | tee "$RUNNER_TEMP/prime-orbit-cuts-axioms.txt"
+          python3 scripts/check_lean_text_axioms.py "$RUNNER_TEMP/prime-orbit-cuts-axioms.txt" \
+            --declaration no_orbits_3049 \
+            --declaration range_3049 \
+            --declaration exclude_low_3049 \
+            --declaration prime_3049 \
+            --declaration no_orbits_3229 \
+            --declaration range_3229 \
+            --declaration exclude_low_3229 \
+            --declaration prime_3229 \
+            --declaration no_orbits_3517 \
+            --declaration range_3517 \
+            --declaration exclude_low_3517 \
+            --declaration prime_3517 \
+            --declaration no_orbits_4441 \
+            --declaration range_4441 \
+            --declaration exclude_low_4441 \
+            --declaration prime_4441 \
+            --declaration no_orbits_4483 \
+            --declaration range_4483 \
+            --declaration exclude_low_4483 \
+            --declaration prime_4483 \
+            --declaration no_orbits_5119 \
+            --declaration range_5119 \
+            --declaration exclude_low_5119 \
+            --declaration prime_5119 \
+            --declaration no_orbits_5209 \
+            --declaration range_5209 \
+            --declaration exclude_low_5209 \
+            --declaration prime_5209 \
+            --declaration no_orbits_6619 \
+            --declaration range_6619 \
+            --declaration exclude_low_6619 \
+            --declaration prime_6619 \
+            --declaration no_orbits_7459 \
+            --declaration range_7459 \
+            --declaration exclude_low_7459 \
+            --declaration prime_7459 \
+            --declaration even_interval_index \
+            --declaration no_low_candidate_from_orbits \
+            --declaration witness_arithmetic \
+            --declaration witness_connectedness \
+            --declaration prime_square_bounds \
             --allow-axiom propext --allow-axiom Classical.choice --allow-axiom Quot.sound
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: agent43-orbit3049-axioms
-          path: ${{ runner.temp }}/orbit3049-axioms.txt
+          name: agent43-prime-orbit-cuts-axioms
+          path: ${{ runner.temp }}/prime-orbit-cuts-axioms.txt
           if-no-files-found: warn
