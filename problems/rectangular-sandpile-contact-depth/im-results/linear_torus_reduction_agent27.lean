@@ -43,3 +43,45 @@ theorem fermat_quotient_identity (T : Rat) (n : Nat) (h : T + 1 ≠ 0) :
       ((T - 1) ^ n - (T + 1) ^ n) / (T + 1) ^ n := by
   field_simp
   ring
+
+
+def zParam (t : Rat) : Rat := (t - 1) / (t * (t + 1))
+def wParam (t : Rat) : Rat := -(t * (t - 1)) / (t + 1)
+
+/-- The rational normalization parametrization lies on the contact curve. -/
+theorem param_contact (t : Rat) (ht : t ≠ 0) (hp : t + 1 ≠ 0)
+    (hm : t - 1 ≠ 0) :
+    contactQ (zParam t) (wParam t) = 0 := by
+  have hz : zParam t ≠ 0 := by
+    unfold zParam
+    exact div_ne_zero (sub_ne_zero.mpr hm) (mul_ne_zero ht hp)
+  have hw : wParam t ≠ 0 := by
+    unfold wParam
+    apply div_ne_zero
+    · exact neg_ne_zero.mpr (mul_ne_zero ht hm)
+    · exact hp
+  unfold contactQ zParam wParam
+  field_simp [ht, hp, hm]
+  ring
+
+/-- The trace parameter is a quartic rational function of the normalization
+    coordinate, so its inverse fibers have degree at most four. -/
+theorem param_lambda (t : Rat) (ht : t ≠ 0) (hp : t + 1 ≠ 0)
+    (hm : t - 1 ≠ 0) :
+    2 - zParam t - (zParam t)⁻¹ =
+      -((t ^ 2 + 1) ^ 2) / (t * (t ^ 2 - 1)) := by
+  have hz : zParam t ≠ 0 := by
+    unfold zParam
+    exact div_ne_zero (sub_ne_zero.mpr hm) (mul_ne_zero ht hp)
+  have htm1 : t ^ 2 - 1 ≠ 0 := by
+    intro h
+    have hfactor : (t - 1) * (t + 1) = 0 := by
+      calc
+        (t - 1) * (t + 1) = t ^ 2 - 1 := by ring
+        _ = 0 := h
+    rcases mul_eq_zero.mp hfactor with h | h
+    · exact hm h
+    · exact hp h
+  unfold zParam
+  field_simp [ht, hp, hm, htm1]
+  ring
