@@ -31,6 +31,30 @@ The converse fails even when every independent interval has width one, integer e
 
 This is a qualitative separation, not a numerical matrix printed in expanded form. The compiler specifies a finite effective instance. For integer unit-width endpoints without a fixed alphabet restriction, the simpler rank-two construction gives the same separation.
 
+## Explicit 9-by-9 integer unit-width separation (rank-two detector)
+
+A much smaller explicit separation follows from the [scale-one every-degree detector](../../rubei-rational-rank-realization/im-results/uniform-scale-one-agent133.md) at d=2. Use a 4-by-8 universal block whose interval lower-endpoint matrix is
+
+```
+ 4  4   0  1   0  1   0  1
+ 0  1   1  0  -3 -3   7  8
+ 0  1   0 -1   1  0  -3 -3
+ 1  0   0  0   0 -1   1  0
+```
+
+Every upper endpoint is its lower endpoint plus one. The columns are in order 0+,0-,1+,1-,2+,2-,3+,3-. For m=3, B=4, P=5, c=8, the anchor alpha=(3+sqrt(29))/2 is in (4,5), with alpha^2-3alpha-5=0. The unique real rank-two member repeats each column of
+
+```
+ alpha       1          1        1
+ 1           1          2-alpha  8
+ 1           0          1        2-alpha
+ 1           1/(alpha-1) 0       1
+```
+
+twice. Indeed 2-alpha is in (-3,-2), and 1/(alpha-1) in (0,1). The determinant cycle forces precisely this alpha after the paired-column and anchor arguments in the scale-one proof. It is irrational, so every rational block member has rank >=3. A rational rank-three member exists by the same manuscript (and a rational rank-two member is impossible).
+
+Embed this displayed 4-by-8 block in the upper-left corner of a 9-by-9 matrix; every other interval is [0,1] and existential. The rectangular threshold is 4+8-9=3. Thus the mixed box is rationally AE regular and not really AE regular. The lower endpoints belong to the explicit fixed alphabet {-3,-1,0,1,4,7,8}. No numerical approximations or rounded endpoints are used. This small example does not require the rank-five complexity reduction or the Pell homothety. It is an analytic consequence of the scale-one detector, whose forcing lemmas have a separate Lean check; independent review of the detector is still needed.
+
 ## Scope
 
 All arguments here are analytic and rely on the cited reduction proofs, not on treating scalar Lean checks as end-to-end formalization. The new results are companion complexity statements; the older real AE characterization remains prior maximum-rank theory.
