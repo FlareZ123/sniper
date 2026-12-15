@@ -1,0 +1,20 @@
+name: Agent 8 degree-five rank-defect replay
+on:
+  push:
+    branches:
+      - ci/agent8
+    paths:
+      - 'problems/q-polynomial-equitable-partitions/sims/FiveGradeStarRank8.py'
+      - '.github/workflows/agent8-rank-defect.yml'
+permissions:
+  contents: read
+jobs:
+  exact-star-census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: problems/q-polynomial-equitable-partitions/sims/FiveGradeStarRank8.py
+          sparse-checkout-cone-mode: false
+      - run: python3 problems/q-polynomial-equitable-partitions/sims/FiveGradeStarRank8.py
