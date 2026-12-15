@@ -1,0 +1,32 @@
+name: Agent149 Kus activation kernel review
+on:
+  push:
+    branches: [ci/agent149]
+    paths:
+      - 'problems/kus-infinite-sum-product-density/sims/Kus149.lean'
+      - '.github/workflows/kus-activation-agent149.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.36.0-rc2
+        shell: bash
+        run: |
+          curl --fail --location --retry 3 'https://github.com/leanprover/lean4/releases/download/v4.36.0-rc2/lean-4.36.0-rc2-linux.tar.zst' -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-rc2-linux/bin" >> "$GITHUB_PATH"
+      - name: Strict kernel check
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '9d132f3234c5d7dbeea0821fcccf5292aa652d154d6cf695a110ed9de68686c2  problems/kus-infinite-sum-product-density/sims/Kus149.lean' | sha256sum -c -
+          cp problems/kus-infinite-sum-product-density/sims/Kus149.lean "$RUNNER_TEMP/Kus149.lean"
+          cd "$RUNNER_TEMP"
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true -o Kus149.olean Kus149.lean | tee axioms.txt
+          test "$(grep -Fc 'depends on axioms: [propext, Quot.sound]' axioms.txt)" -eq 6
+          LEAN_PATH="$PWD" leanchecker Kus149
