@@ -24,7 +24,7 @@ theorem threshold_strict (a b c z : Rat)
     grind
   · intro h
     have hh : (1+c)^2*(a*(1-z)^2) < (1+c)^2*(b*z*(1+z)) := by grind
-    exact Rat.lt_of_mul_lt_mul_left hh hp
+    exact Rat.lt_of_mul_lt_mul_left hh (by grind)
 
 theorem wedge_contact_cleared (p q k P R S : Rat)
     (hP : P=p^2+q^2+2*k*p*q)
