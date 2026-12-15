@@ -138,7 +138,7 @@ theorem A_pair_mod_13 (a b : Nat)
       (A b % 13) * (A b % 13) % 13) % 13 = 2 := by
     simpa [Nat.add_mod, Nat.mul_mod] using h
   rcases ha with ha | ha | ha | ha | ha | ha | ha
-  rcases hb with hb | hb | hb | hb | hb | hb | hb
+  all_goals rcases hb with hb | hb | hb | hb | hb | hb | hb
   all_goals
     simp [ha, hb] at hsum
     simp [ha, hb]
