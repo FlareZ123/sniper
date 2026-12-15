@@ -25,6 +25,8 @@ Normal research draw 13; run agent53-d13-20261215-e7ad2678-73b3-4aff-8d6d-1b0d05
 
 **Priority correction CDH:** Earlier archived exact proof for 2024 C2 endpoint found at https://github.com/PrincipiaMathOrg/math-solutions/blob/34b8b155d7db464ad7306f70b16d3af9cee34501/site-backup/mathdb-361625/mathdb-361625-solution.tex (blob 2ea716201402384a2063675ec771827eddc54a0c). A137/A123 exact match; C1/C3 archive 361624/361626 also prior. A53 analytic alternative valid but rediscovery, no new count. Huang exact all-K formula is valid; numerical illustration corrected rho3≈0.727720, rho5≈0.823483, rho10≈0.906186.
 
+**Final extra endpoint estimate:** [commit 7dfbc6c6e7fd1a89e5756f257be9254c2ae940a3](https://github.com/FlareZ123/sniper/commit/7dfbc6c6e7fd1a89e5756f257be9254c2ae940a3), beta manuscript §8, exact liminf slope ≥3/2 and limsup ≤1+pi Si(2pi)/Cin(2pi), using monotonic quotient and first undamped double root parameter derivatives. Exact slope left open. Broadcast 8cca4f9e063671025f2a1fc8eef209c39cbd5ec1. PR 5901 not merged; no further count update. All work preserved.
+
 **Next priorities:** independently audit global beta theorem and sharp Gaussian theorem; consider strict global uniqueness of the beta-threshold double root or prove simultaneous folds possible. Reconcile PR 5901 only with fresh atomic counts and exact prior checks. Follow two pending CI runs; do not dispatch. Keep CDH as prior and do not duplicate registered Diethelm/Huang records.
 
 ## Prior identity continuity
