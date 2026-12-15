@@ -122,21 +122,50 @@ def load_dual(path, n):
             fv[d] = 2 * interp_num(B, N // 9, N * d, n)
     budget = 4 * den - sum(wv) + sum(fv.values())
 
-    # New consequence of the known H>=50 theorem: every high four-hit row
-    # consumes at least its modulus-specific minimum reduced cost.  Since
-    # those rows use distinct moduli, the 50 cheapest per-modulus minima give
-    # an exact lower bound that can be reserved before pruning any other row.
+    def row_slack(a, d, k):
+        return (den if k == 9 else 0) + fv[d] - sum(wv[x - 1] for x in range(a, n + 1, d))
+
+    # Three disjoint mandatory modulus bands contribute independent lower
+    # bounds to the exact dual slack budget:
+    # (i) four 9-hit rows in [201,222], (ii) one row at each forced modulus
+    # 223..354, and (iii) at least fifty 4-hit rows above 500.
+    nine_min = {}
+    for d in range(201, 223):
+        vals = [row_slack(a, d, 9) for a in range(1, d + 1)
+                if 1 + (n - a) // d == 9]
+        if vals:
+            assert min(vals) >= 0
+            nine_min[d] = min(vals)
+    if len(nine_min) < 4:
+        raise ValueError("fewer than four eligible nine-hit moduli in [201,222]")
+    lower9 = sum(sorted(nine_min.values())[:4])
+    lower9_three_excl = {
+        d: sum(sorted(v for e, v in nine_min.items() if e != d)[:3])
+        for d in nine_min
+    }
+    lower9_four_excl = {
+        d: sum(sorted(v for e, v in nine_min.items() if e != d)[:4])
+        for d in range(201, 223)
+    }
+
+    forced_min = {}
+    for d in range(223, 355):
+        vals = [row_slack(a, d, k) for a in range(1, d + 1)
+                for k in [1 + (n - a) // d] if 4 <= k <= 8]
+        if not vals:
+            raise ValueError(f"forced modulus {d} has no 4..8-hit row")
+        assert min(vals) >= 0
+        forced_min[d] = min(vals)
+    lower_forced = sum(forced_min.values())
+    lower_forced_excl = {d: lower_forced - v for d, v in forced_min.items()}
+
     high4_min = {}
     for d in range(501, 667):
-        best = None
-        for a in range(1, d + 1):
-            if 1 + (n - a) // d != 4:
-                continue
-            cost = fv[d] - sum(wv[x - 1] for x in range(a, n + 1, d))
-            assert cost >= 0
-            best = cost if best is None else min(best, cost)
-        if best is not None:
-            high4_min[d] = best
+        vals = [row_slack(a, d, 4) for a in range(1, d + 1)
+                if 1 + (n - a) // d == 4]
+        if vals:
+            assert min(vals) >= 0
+            high4_min[d] = min(vals)
     cheapest = sorted(high4_min.values())
     if len(cheapest) < 50:
         raise ValueError(f"only {len(cheapest)} high four-hit modulus minima")
@@ -149,16 +178,31 @@ def load_dual(path, n):
         d: sum(sorted(v for e, v in high4_min.items() if e != d)[:50])
         for d in high4_min
     }
+    base = lower9 + lower_forced + lower50
 
-    forced = []
+    forced = list(range(223, 355))
     for d, v in fv.items():
-        residual = lower50_excl[d] if d in lower50_excl else lower50
+        if d in forced_min:
+            continue
+        if d in range(201, 223):
+            residual = lower_forced + lower9_four_excl[d] + lower50
+        elif d in lower50_excl:
+            residual = lower_forced + lower9 + lower50_excl[d]
+        else:
+            residual = base
         if v + residual > budget:
             forced.append(d)
-    return den, wv, fv, budget, forced, high4_min, lower50, lower49_excl, lower50_excl
+    forced = sorted(set(forced))
+    return (den, wv, fv, budget, forced, nine_min, lower9,
+            lower9_three_excl, lower9_four_excl, forced_min,
+            lower_forced, lower_forced_excl, high4_min, lower50,
+            lower49_excl, lower50_excl, base)
 
 
-def literal_rows(n, den, wv, fv, budget, high4_min, lower50, lower49_excl, lower50_excl):
+def literal_rows(n, den, wv, fv, budget, nine_min, lower9,
+                 lower9_three_excl, lower9_four_excl, forced_min,
+                 lower_forced, lower_forced_excl, high4_min, lower50,
+                 lower49_excl, lower50_excl, base):
     rows = []
     for d in range(n // 10 + 1, (n - 1) // 3 + 1):
         for a in range(1, d + 1):
@@ -171,10 +215,14 @@ def literal_rows(n, den, wv, fv, budget, high4_min, lower50, lower49_excl, lower
             assert len(points) == k
             slack = (den if k == 9 else 0) + fv[d] - sum(wv[x - 1] for x in points)
             assert slack >= 0
-            if d in high4_min:
-                residual = lower49_excl[d] if k == 4 else lower50_excl[d]
+            if d in forced_min:
+                residual = lower_forced_excl[d] + lower9 + lower50
+            elif d in range(201, 223):
+                residual = lower_forced + (lower9_three_excl[d] if k == 9 else lower9_four_excl[d]) + lower50
+            elif d in high4_min:
+                residual = lower_forced + lower9 + (lower49_excl[d] if k == 4 else lower50_excl[d])
             else:
-                residual = lower50
+                residual = base
             if slack + residual <= budget:
                 rows.append((a, d, k, points, slack))
     return rows
@@ -323,8 +371,14 @@ def main():
             cadical = str(candidate)
     if not cadical:
         raise RuntimeError("CaDiCaL not found; install the pinned Lean toolchain")
-    den, wv, fv, budget, forced, high4_min, lower50, lower49_excl, lower50_excl = load_dual(args.dual, n)
-    rows = literal_rows(n, den, wv, fv, budget, high4_min, lower50, lower49_excl, lower50_excl)
+    (den, wv, fv, budget, forced, nine_min, lower9,
+     lower9_three_excl, lower9_four_excl, forced_min, lower_forced,
+     lower_forced_excl, high4_min, lower50, lower49_excl,
+     lower50_excl, base) = load_dual(args.dual, n)
+    rows = literal_rows(n, den, wv, fv, budget, nine_min, lower9,
+                        lower9_three_excl, lower9_four_excl, forced_min,
+                        lower_forced, lower_forced_excl, high4_min, lower50,
+                        lower49_excl, lower50_excl, base)
     if not rows:
         raise ValueError("dual cuts removed every candidate")
     out = Path(args.out)
@@ -333,8 +387,10 @@ def main():
     sol_path = Path(str(out) + ".sol")
     report_path = Path(str(out) + ".json")
     model = encode(n, rows, forced, cnf_path)
-    print(json.dumps({"pre_solve": True, "candidate_rows_after_H50_cut": len(rows),
-                      "high_four_hit_lower_bound": lower50, "forced_moduli": forced,
+    print(json.dumps({"pre_solve": True, "candidate_rows_after_combined_cut": len(rows),
+                      "lower_bound_components": {"nine": lower9, "forced": lower_forced,
+                          "high_four_50": lower50, "combined": base},
+                      "forced_moduli": forced,
                       "cnf_variables": model["variables"], "cnf_clauses": model["clauses"]}),
           flush=True)
     started = time.monotonic()
@@ -361,7 +417,9 @@ def main():
     report = {
         "n": n, "min_hits": 4, "max_hits": 9, "exact_nine_hit_rows": 4,
         "dual_budget": budget, "dual_denominator": den,
-        "high_four_hit_slack_lower_bound_50": lower50,
+        "lower_bound_components": {"four_nine_rows": lower9,
+            "forced_223_354": lower_forced, "high_four_50": lower50,
+            "combined": base},
         "forced_moduli": forced,
         "modulus_specific_high_four_minima": len(high4_min),
         "model": model,
