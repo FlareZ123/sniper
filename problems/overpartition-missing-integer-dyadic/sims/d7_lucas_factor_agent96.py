@@ -90,11 +90,15 @@ def check_quotient(b):
     assert a*a+7*u*u==2**(n+2)
     assert q-5*p*p==-7*u*u*(a*a+p)
     assert U(5*n)==u*q and gcd(abs(u),abs(q))==1
-    assert q%8==1 and q%3==2
+    assert q%8==1 and q%3==2 and q%5==4 and q%7==5
+    assert q%840==89
+    assert rank(89,15)==15 and U(15)==-89
+    assert factor(q).get(89)==1 and 89 not in factor(u)
     assert tau2(U(5*n))==tau2(u)*tau2(q)
+    assert tau2(q)%3==0
     return (b,n,u,q,tau2(u)%8,tau2(q)%8)
 
 if __name__=="__main__":
     for m in (3,5,9,15,25,27,45,75,81,125,135):print("rank",check_rank(m))
     for b in (1,2,3):print("quotient",check_quotient(b))
-    print("PASS: D=7 Lucas factor and rank/Mobius regressions")
+    print("PASS: D=7 Lucas factor, fixed 89 divisor, and rank/Mobius regressions")
