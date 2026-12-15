@@ -75,6 +75,18 @@ def direct_script_inputs(script):
                             or re.fullmatch(r"-D[A-Za-z0-9_.]+=[A-Za-z0-9_-]+", args[0])):
                 args.pop(0)
             suffix = ".lean"
+        elif command in ("bash", "sh"):
+            # Only options that do not consume a script/command argument.
+            # -c, -s, -o, -O and unknown options are deliberately not inferred.
+            while args and (re.fullmatch(r"-[euvxn]+", args[0])
+                            or (command == "bash" and args[0] in ("--noprofile", "--norc"))):
+                args.pop(0)
+            suffix = ".sh"
+        elif command.startswith("./") and command.endswith(".sh"):
+            path = command[2:]
+            if literal_path(path):
+                found.add(path)
+            continue
         else:
             continue
         if args and args[0] == "--":
@@ -160,7 +172,22 @@ DOUBLE_ESCAPED_CHECKSUM = re.compile(
 )
 
 
-def literal_git_pin_notes(root, job, steps, revision, report, note, where):
+def tracked_regular_blob(revision, path):
+    # Paths are already checked by literal_path; --full-tree makes the lookup
+    # repository-root relative even when preflight is launched in a subdirectory.
+    raw = git("ls-tree", "-z", "--full-tree", revision, "--", path)
+    if raw:
+        entries = raw.rstrip(b"\0").split(b"\0")
+        if len(entries) == 1:
+            metadata, name = entries[0].split(b"\t", 1)
+            mode, kind, oid = metadata.decode("ascii").split()
+            if (mode in ("100644", "100755") and kind == "blob"
+                    and name.decode("utf-8") == path):
+                return oid
+    return None
+
+
+def literal_revision_notes(root, job, steps, revision, report, note, where):
     # Compare against a tracked revision only for a single ordinary checkout of
     # the current repository. Explicit checkout refs and custom directories
     # are not inferred. No proposed shell commands are executed.
@@ -201,6 +228,20 @@ def literal_git_pin_notes(root, job, steps, revision, report, note, where):
                 r"\b(?:cd|pushd|popd|source|eval)\b", script):
             continue
         loc = where + ".steps[" + str(i + 1) + "]"
+        for path in direct_script_inputs(script):
+            checks = report["script_input_checks"]
+            if len(checks) >= 64:
+                if not report.get("script_input_checks_truncated"):
+                    report["script_input_checks_truncated"] = True
+                    note(loc, "literal tracked script audit capped at 64 checks")
+                break
+            actual = tracked_regular_blob(revision, path)
+            status = "tracked" if actual is not None else "missing"
+            checks.append({"where": loc, "path": path, "tracked": actual, "status": status})
+            if actual is None:
+                note(loc, "literal script absent as a regular tracked blob: " + path
+                     + " at " + revision
+                     + "; stage the replay input or explain its generation/nonregular entry")
         for line in script.splitlines():
             match = GIT_PIN.fullmatch(line)
             if not match:
@@ -210,18 +251,11 @@ def literal_git_pin_notes(root, job, steps, revision, report, note, where):
             if not literal_path(path):
                 continue
             if len(report["git_pin_checks"]) >= 64:
-                note(loc, "literal Git pin audit capped at 64 checks")
-                return
-            raw = git("ls-tree", "-z", revision, "--", path)
-            actual = None
-            if raw:
-                entries = raw.rstrip(b"\0").split(b"\0")
-                if len(entries) == 1:
-                    metadata, name = entries[0].split(b"\t", 1)
-                    mode, kind, oid = metadata.decode("ascii").split()
-                    if (mode in ("100644", "100755") and kind == "blob"
-                            and name.decode("utf-8") == path):
-                        actual = oid
+                if not report.get("git_pin_checks_truncated"):
+                    report["git_pin_checks_truncated"] = True
+                    note(loc, "literal Git pin audit capped at 64 checks")
+                break
+            actual = tracked_regular_blob(revision, path)
             status = "match" if actual == expected else "missing" if actual is None else "mismatch"
             report["git_pin_checks"].append({"where": loc, "path": path, "expected": expected,
                                              "tracked": actual, "status": status})
@@ -242,6 +276,7 @@ def preflight(source, lease_path, revision=None):
         revision = resolve_commit(revision)
         report["revision"] = revision
         report["git_pin_checks"] = []
+        report["script_input_checks"] = []
     errors, notes = report["errors"], report["notes"]
 
     def error(where, message):
@@ -321,7 +356,7 @@ def preflight(source, lease_path, revision=None):
             error(where, "expected a nonempty steps list")
             continue
         literal_input_notes(root, job, steps, push, note, where)
-        literal_git_pin_notes(root, job, steps, revision, report, note, where)
+        literal_revision_notes(root, job, steps, revision, report, note, where)
         runner = job.get("runs-on")
         # Only infer the default shell for explicit GitHub-hosted Unix labels.
         fallback = ("bash" if isinstance(runner, str) and
@@ -353,7 +388,7 @@ def preflight(source, lease_path, revision=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lease-path", required=True, help="canonical claimed lease path; syntax only")
-    parser.add_argument("--revision", help="optional tracked commit for literal Git hash-object pin comparison")
+    parser.add_argument("--revision", help="optional tracked commit for literal script presence and Git hash-object pin comparison")
     parser.add_argument("workflow", type=Path, help="proposed local workflow YAML")
     args = parser.parse_args()
     try:
