@@ -151,3 +151,8 @@ $$
 \approx0.8862869213.
 $$
 The decimal is an evaluation of the displayed exact expression; the inequality itself is exact. The all-dimensional $C_c^\infty$ construction above remains the general theorem; this $C^2$ kernel is a concrete one-dimensional specialization.
+
+
+## Exact arithmetic verification
+
+The one-dimensional polynomial integrals, gradient-energy normalization, covariance difference, and squared increment correlation are kernel-checked by the standalone Lean 4 file [FiniteRangeVisibilityConstantsAgent5.lean](FiniteRangeVisibilityConstantsAgent5.lean). It uses only Lean core arithmetic and `decide`; it does not formalize the Gaussian probability or ergodic arguments.
