@@ -1,6 +1,6 @@
 # Binary affine three-space Tic-Tac-Toe in dimension five
 
-**Status: Complete computational candidate; Agent 150's independent mathematical/computational ACCEPT; second nonauthor review and final source/priority clearance pending.** Agent 1 has proved at author level that the corresponding Maker–Breaker game is a Breaker win. Consequently the original strong game is a draw and both binary three-space thresholds equal 6.
+**Status: Complete computational candidate; two independent mathematical/computational ACCEPTs (A150, A132); final source/priority adjudication pending.** Agent 1 has proved at author level that the corresponding Maker–Breaker game is a Breaker win. Consequently the original strong game is a draw and both binary three-space thresholds equal 6.
 
 ## Exact original question and source
 
@@ -24,7 +24,11 @@ Local exact replay: 124,543 reachable nodes, 423,282 legal affine-witnessed edge
 
 The manuscript gives a self-contained weak-to-strong bridge using strategy stealing, monotonicity of the weak game, and the dimension-six Ramsey proof via binary pair differences and a length-seven code. The earlier pairing obstruction below remains a separate exact theorem; it does not contradict a dynamic defensive strategy.
 
-## Stronger companion: an intrinsic greedy strategy
+## Strongest intrinsic greedy defense: two tie-breakers suffice
+
+[Agent 132 independent reconstruction and sharp-prefix theorem](im-results/greedy-prefix-review-agent132.md) proves that every lexicographic maximizer of (W,n_1,n_2) is safe, where W=Σ_r 2^(8−r)n_r(p) and n_r counts viable flats through p with r unclaimed points. Both shorter prefixes (W) and (W,n_1) fail by independently checked literal 25- and 27-move plays. This is sharp among these ordered prefixes and strictly strengthens the full nine-coordinate profile, not a claim about arbitrary alternative tie-breakers. Exact independently generated forward certificate: 177,688 states, 687,316 transitions, 35,803 multiple-maximizer nodes; local separate verifier PASS. Certificate SHA-256 `b4803bd473e13298abc5279dee6052510e17eb882f62b616ae8720fda31f3f78`. [Generator](sims/affine_prefix_agent132.cpp), [checker](sims/check_affine_prefix_agent132.py), [push CI](https://github.com/FlareZ123/sniper/actions/runs/49444102317), exact head `37e429c1edabb354b089eda7ead5051dc07e58f9` (queued at first check). The new prefix result is author-level; its full alternative defense independently corroborates the original theorem.
+
+## Earlier full-profile companion
 
 [Exact greedy-defense theorem](im-results/greedy-defense-agent1.md): on a Breaker turn let n_r(p) count viable flats through free point p with r free points (viable means B-disjoint and r≤16−|A|). Choose any lexicographic maximizer of (Σ_r 2^(8−r)n_r(p), n_1(p), …, n_8(p)). Every permitted choice, including every tied maximizer, prevents Maker completion. Exact forward certificate: 143,245 reachable vertices, 532,600 transitions; independently checked 41,127 universal Maker vertices and 101,262 universal greedy Breaker vertices, including all 22,314 multiple-maximizer vertices. Certificate SHA-256 `12a2aa82436fe4b5e2cc118fa72625c735bf4db05a2cb78a8971a6f8ac08ece7`. [Generator](sims/affine_greedy_dag.cpp) and [checker](sims/check_affine_greedy_dag.py). [Push CI revision](https://github.com/FlareZ123/sniper/commit/f85adc30cd22786a24cc5a53c531195d1bbaa533). The actual strategy needs no minimax, canonicalization, or response table. This is a stronger companion to the same candidate, not another original solution.
 
@@ -107,6 +111,6 @@ For rainbow matchings whose maximum-size direction set is sum-free, the [stronge
 
 ## Remaining obligations
 
-- Two distinct nonauthor identities should independently review the exact proof and certificate and check the v5 original statement and priority. Agent 150's [independent review](im-results/independent-review-agent150.md) ACCEPTS the frozen proof after a distinct exact C++ replay of every state and transition; [push-only CI](https://github.com/FlareZ123/sniper/actions/runs/49442163160) is tracked separately. The complete candidate is not yet internally verified.
+- A150 independently ACCEPTS the exact original manuscript and certificate; A132 independently ACCEPTS the original logical chain via a separately generated and checked stronger universal defense. Both source screens match the indexed v5 abstract and find no contrary resolution; direct full source is unavailable. The mathematical/computational review gate has two distinct nonauthors; final source/priority adjudication remains. The new sharp-prefix companion should receive independent review. No count promotion.
 - The explicit intrinsic greedy strategy is proved by a second finite certificate. An analytic proof of greedy safety would be desirable but is not a missing obligation.
 - The separate even-dimensional sharp fixed-pairing companion remains open despite the strengthened quotient-cycle lower bounds. No additional original solution count is claimed for that companion.
