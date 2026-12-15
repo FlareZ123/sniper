@@ -1,0 +1,68 @@
+name: Agent25 diagonal BC norm closure
+on:
+  push:
+    branches: [ci/agent25]
+    paths:
+      - '.github/workflows/agent25-diagonal-norm-push.yml'
+      - 'problems/q-polynomial-equitable-partitions/sims/DiagonalBCNorm25.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /problems/q-polynomial-equitable-partitions/sims/DiagonalBCNorm25.lean
+          sparse-checkout-cone-mode: false
+      - name: Verify source hash
+        run: test "$(git hash-object problems/q-polynomial-equitable-partitions/sims/DiagonalBCNorm25.lean)" = 550c89de29bdc6a27b266f6b308e2c8c29e7f22e
+      - name: Install pinned official Lean distribution
+        run: |
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Strict Lean replay and axiom audit
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --trust=0 -DwarningAsError=true --error=hasSorry problems/q-polynomial-equitable-partitions/sims/DiagonalBCNorm25.lean | tee "$RUNNER_TEMP/lean.log"
+          test "$(grep -c 'DiagonalBCNorm25\.' "$RUNNER_TEMP/lean.log")" = 6
+          ! grep -Eq 'sorryAx|Classical.choice' "$RUNNER_TEMP/lean.log"
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/ci/agent25'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: |
+            /scripts/publish_research_checkpoint.py
+            /scripts/result_records.py
+          sparse-checkout-cone-mode: false
+      - name: Guarded replay of prepared closure data
+        env:
+          PREPARED: 6bec363920b636728440cf6f7d6d73fd81cc6aa2
+          AGENT: agent25
+          EXPAND_INDEX_PATCHES: 'false'
+          RUN_ID: agent25-d17-20261215T004312988Z-proof-cobalt-6c8a
+          CLAIMED_AT: '2026-12-15T00:43:12.988Z'
+          REPLAY_INDEXES: '[]'
+          RECORD_REPLAY_INDEXES: '[]'
+          PROMOTION_REPLAY: 'null'
+          READ_DEPENDENCIES: >-
+            {"problems/q-polynomial-equitable-partitions/im-results/diagonal-bc-two-tails-agent25.md":"dba45e3eab86af1e649329fbf80076d27d14d323","problems/q-polynomial-equitable-partitions/im-results/six-private-cover-transport-agent14.md":"0f6b5673918dc568ce0df7678a8b5ae8db4e9afe","agents/agent25/.lease.json":"529ebb707650c4dbdee3f121805a379abf4a767e"}
+        run: python3 scripts/publish_research_checkpoint.py
