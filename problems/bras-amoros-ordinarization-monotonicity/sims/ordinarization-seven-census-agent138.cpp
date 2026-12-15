@@ -11,6 +11,7 @@ using U = __uint128_t;
 using I = __uint128_t;
 
 U bit(int x) { return U(1) << x; }
+U interval(int lo, int hi) { return lo > hi ? 0 : bit(hi + 1) - bit(lo); }
 int pc(U x) {
   return __builtin_popcountll(static_cast<uint64_t>(x)) +
          __builtin_popcountll(static_cast<uint64_t>(x >> 64));
@@ -28,8 +29,7 @@ std::string decimal(I x) {
   std::reverse(s.begin(), s.end());
   return s;
 }
-
-bool low_set_closed(int g, const std::array<int, 7>& a) {
+bool low_closed(int g, const std::array<int, 7>& a) {
   for (int i = 0; i < 7; ++i)
     for (int j = i; j < 7; ++j)
       if (a[i] + a[j] <= g &&
@@ -38,18 +38,16 @@ bool low_set_closed(int g, const std::array<int, 7>& a) {
   return true;
 }
 
-// Count upper-gap sets B for one fixed, additively closed low set A.
-// Offsets z represent upper gaps g+z, 1 <= z < g.
-I count_upper_gap_sets(int g, const std::array<int, 7>& a) {
+// Count upper-gap sets B for one fixed closed low set A. Offset z represents
+// the upper gap g+z, 1<=z<g. principal[z] is the complete set of offsets
+// forced by closure under addition by the elements of A.
+I count_upper(int g, const std::array<int, 7>& a) {
   U forbidden = 0;
   for (int i = 0; i < 7; ++i)
     for (int j = i; j < 7; ++j) {
       const int z = a[i] + a[j] - g;
       if (z >= 1 && z < g) forbidden |= bit(z);
     }
-
-  // principal[z] is the complete set of upper-gap offsets forced by
-  // requiring g+z to be a gap and closing under addition by A.
   std::array<U, 128> principal{};
   U minimal_offsets = 0, upper_offsets = 0;
   std::vector<U> upper_principals;
@@ -67,12 +65,8 @@ I count_upper_gap_sets(int g, const std::array<int, 7>& a) {
     if (z <= a[0]) minimal_offsets |= bit(z);
     else { upper_offsets |= bit(z); upper_principals.push_back(forced); }
   }
-
   const int free_minima = pc(minimal_offsets);
   I answer = choose(free_minima, 7);
-  // Select every upper offset of B. The union of its principal ideals
-  // must contain exactly the selected upper offsets; otherwise an
-  // unselected upper gap is forced, or a selected one is duplicated.
   auto enumerate = [&](auto&& self, int first, U forced, int selected) -> void {
     for (int i = first; i < static_cast<int>(upper_principals.size()); ++i) {
       const U next = forced | upper_principals[i];
@@ -87,10 +81,9 @@ I count_upper_gap_sets(int g, const std::array<int, 7>& a) {
   return answer;
 }
 
-// Independent literal closure check: directly enumerate all 7-subsets of
-// upper offsets and test the numerical-semigroup closure condition.
-I literal_upper_gap_count(int g, const std::array<int, 7>& a) {
-  U gaps = (bit(g + 1) - bit(1));
+// Independent literal closure check for a fixed A, used through genus 20.
+I literal_upper(int g, const std::array<int, 7>& a) {
+  U gaps = interval(1, g);
   for (int x : a) gaps &= ~bit(x);
   std::array<int, 7> b{};
   I answer = 0;
@@ -116,17 +109,25 @@ I literal_upper_gap_count(int g, const std::array<int, 7>& a) {
 }
 
 int main(int argc, char** argv) {
-  const int max_genus = argc > 1 ? std::atoi(argv[1]) : 50;
-  if (max_genus != 50) {
-    std::cerr << "the pinned regression is defined through genus 50\n";
+  const int max_genus = argc > 1 ? std::atoi(argv[1]) : 60;
+  if (max_genus < 1 || max_genus > 60) {
+    std::cerr << "supported exact census range is 1..60\n";
     return 2;
   }
-  const std::array<const char*, 50> expected = {
+  const std::array<const char*, 60> expected = {
     "0","0","0","0","0","0","0","0","0","0",
     "0","0","0","1","1","2","2","7","7","25",
     "47","142","340","1266","3483","10171","26489","69692","161111","382713",
     "816457","1763299","3533977","7088495","13371197","25321828","45500820","81612546","140878791","241699680",
-    "402445891","664483703","1072569052","1711738040","2688862529","4165828031","6388426599","9636305171","14462411903","21315788394"
+    "402445891","664483703","1072569052","1711738040","2688862529","4165828031","6388426599","9636305171","14462411903","21315788394",
+    "31361724150","45261354652","65456046672","92650304809","131854838815","183527700072","257257855547","352541637091","487861451474","658660819259"
+  };
+  const std::array<uint64_t, 60> expected_low = {
+    0,0,0,0,0,0,1,1,2,4,7,12,23,39,67,103,177,257,426,590,
+    913,1230,1932,2400,3668,4591,6670,8069,11820,13725,
+    19743,22934,31749,36454,50606,56153,77021,86100,114726,126621,
+    169134,183099,241948,262736,339569,366863,474740,504160,646876,690575,
+    870791,924505,1166468,1224764,1534237,1615568,1995852,2096224,2590001,2692879
   };
 
   I previous = 0;
@@ -134,25 +135,56 @@ int main(int argc, char** argv) {
     I total = 0;
     uint64_t closed_low_sets = 0;
     std::array<int, 7> a{};
-    auto enumerate_low = [&](auto&& self, int first, int chosen) -> void {
-      if (chosen == 7) {
-        if (!low_set_closed(g, a)) return;
-        ++closed_low_sets;
-        const I count = count_upper_gap_sets(g, a);
-        if (g <= 20) assert(count == literal_upper_gap_count(g, a));
-        total += count;
-        return;
-      }
+    auto emit = [&]() {
+      auto b = a;
+      std::sort(b.begin(), b.end());
+      if (!low_closed(g, b)) return;
+      ++closed_low_sets;
+      const I count = count_upper(g, b);
+      if (g <= 20) assert(count == literal_upper(g, b));
+      total += count;
+    };
+
+    // Generic A: min(A)>g/2, so every seven-subset of the upper half
+    // is automatically additively closed.
+    auto generic = [&](auto&& self, int first, int chosen) -> void {
+      if (chosen == 7) { emit(); return; }
       for (int x = first; x <= g - (7 - chosen) + 1; ++x) {
         a[chosen] = x;
         self(self, x + 1, chosen + 1);
       }
     };
-    enumerate_low(enumerate_low, 1, 0);
+    for (int x = g / 2 + 1; x <= g - 6; ++x) {
+      a[0] = x;
+      generic(generic, x + 1, 1);
+    }
 
-    if (decimal(total) != expected[g - 1]) {
-      std::cerr << "count mismatch at genus " << g << ": got "
-                << decimal(total) << ", expected " << expected[g - 1] << "\n";
+    // Nongeneric A: for multiplicity a0, its Apéry representatives lie
+    // in (g-a0,g]. Each used nonzero residue contributes a full consecutive
+    // a0-chain; the forced multiples of a0 occupy floor(g/a0) slots.
+    for (int a0 = g / 8 + 1; a0 <= g / 2; ++a0) {
+      const int multiples = g / a0;
+      const int extra = 7 - multiples;
+      if (extra < 0) continue;
+      for (int j = 0; j < multiples; ++j) a[j] = (j + 1) * a0;
+      auto chains = [&](auto&& self, int next, int remaining) -> void {
+        if (remaining == 0) { emit(); return; }
+        for (int z = next; z <= g; ++z) {
+          if (z % a0 == 0) continue;
+          const int max_len = std::min(remaining, (z - a0 - 1) / a0 + 1);
+          for (int len = 1; len <= max_len; ++len) {
+            for (int j = 0; j < len; ++j)
+              a[7 - remaining + j] = z - j * a0;
+            self(self, z + 1, remaining - len);
+          }
+        }
+      };
+      chains(chains, g - a0 + 1, extra);
+    }
+
+    if (decimal(total) != expected[g - 1] ||
+        closed_low_sets != expected_low[g - 1]) {
+      std::cerr << "pinned census mismatch at genus " << g << "\n";
       return 1;
     }
     if (total < previous) {
@@ -165,5 +197,6 @@ int main(int argc, char** argv) {
     std::cout << std::endl;
     previous = total;
   }
-  std::cout << "PASS: exact n(g,7) census and monotonicity for 1 <= g <= 50\n";
+  std::cout << "PASS: exact n(g,7) census and monotonicity for 1 <= g <= "
+            << max_genus << "\n";
 }
