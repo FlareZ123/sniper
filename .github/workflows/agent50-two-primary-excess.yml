@@ -1,0 +1,44 @@
+name: Agent133 low 2-primary Deuring excess
+on:
+  push:
+    branches: [ci/agent50]
+    paths:
+      - '.github/workflows/agent133-two-primary-excess.yml'
+      - 'problems/overpartition-missing-integer-dyadic/sims/TwoPrimaryExcess133.lean'
+      - 'problems/overpartition-missing-integer-dyadic/sims/test_two_primary_excess133.py'
+permissions:
+  contents: read
+jobs:
+  residue-and-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAN_VERSION: 4.36.0-rc2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: problems/overpartition-missing-integer-dyadic/sims
+      - name: Exhaustive residue table regression
+        run: python3 problems/overpartition-missing-integer-dyadic/sims/test_two_primary_excess133.py
+      - name: Install pinned official Lean distribution
+        run: |
+          set -euxo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v$LEAN_VERSION/lean-$LEAN_VERSION-linux.tar.zst"
+          printf '%s  %s\n' '0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b' "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-$LEAN_VERSION-linux/bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Verify ring-class formula and 2-primary transfer against reduced forms
+        run: python3 problems/overpartition-missing-integer-dyadic/sims/verify_ring_class_transfer133.py
+      - name: Check exact conductor order lifting by norm searches
+        run: python3 problems/overpartition-missing-integer-dyadic/sims/check_conductor_order_lift.py
+      - name: Strict Lean proof of Lucas norm recurrence
+        run: lean --trust=0 --error=hasSorry -DwarningAsError=true problems/overpartition-missing-integer-dyadic/sims/LucasNorm133.lean
+      - name: Strict Lean kernel check and axiom audit
+        run: |
+          set -euxo pipefail
+          lean --version
+          lean --trust=0 --error=hasSorry -DwarningAsError=true problems/overpartition-missing-integer-dyadic/sims/TwoPrimaryExcess133.lean | tee "$RUNNER_TEMP/lean.log"
+          python3 -c 'import re,sys; s=open(sys.argv[1]).read(); rows=re.findall(r"depends on axioms: \[(.*?)\]",s); assert len(rows)==7,rows; allowed={"propext","Classical.choice","Quot.sound"}; assert all(set(map(str.strip,r.split(","))) <= allowed for r in rows),rows; assert "sorryAx" not in s' "$RUNNER_TEMP/lean.log"
