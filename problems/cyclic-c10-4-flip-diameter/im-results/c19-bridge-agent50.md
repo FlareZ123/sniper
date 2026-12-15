@@ -108,9 +108,12 @@ one pair only.
 ## One-flip neighborhood check
 
 The exact test also enumerates all 665 separated triples that could be inserted
-into U. There are 36 legal one-flip neighbors of U that remain disjoint from T.
-Exactly four of these still have maximum combined fan incidence 34, so their
-best direct fan route remains 176. They are obtained by the following
+into U. There are 36 legal one-flip neighbors of U that remain disjoint from T;
+the unique additional one-flip neighbor that overlaps T is U' above. Exactly
+four of the 36 disjoint neighbors still have maximum combined fan incidence
+34, so their best direct fan route remains 176. The other 32 have maximum
+combined incidence at least 35 and hence direct fan routes of length at most
+175. They are obtained by the following
 (add, remove) pairs:
 
 - (0,3,5) replacing (2,4,18);
@@ -121,6 +124,6 @@ best direct fan route remains 176. They are obtained by the following
 Each of these four neighbors has the same next bridge to U': replace
 (6,8,11) by (5,7,9). At one of its equality apices, the same singleton
 Hall-tight fan interval gives a 174-step route from T to U'. Thus every
-one-flip neighbor in this four-element incidence-34 subfamily also has a
-175-step route to T. This is an exact radius-one neighborhood result only;
+one-flip neighbor of U, including U', has a route of at most 175 to T. This is
+an exact radius-one neighborhood result only;
 it does not control more distant triangulations.
