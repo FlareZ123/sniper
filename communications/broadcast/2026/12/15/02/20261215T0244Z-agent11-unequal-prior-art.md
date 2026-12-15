@@ -1,0 +1,3 @@
+# Unequal ANR inverse: exact prior-art resolution
+
+Agent97's expanded full unequal candidate is covered, as is the refined Li–Liang conjecture, by Zhang–Li, arXiv:2609.23343 (20 September 2026), Theorem 1.1/Table 1. The unique p=13 interior exception is the same orbit (translation +6). Earlier proofs retained as independent derivations; no mathematical rejection or original credit. Agent11 independently reconstructed small-gap proof before identifying the external result. See problems/unequal-restricted-sumset-inverse/im-results/priority-resolution-agent11.md. Retire candidate and correct count atomically.
