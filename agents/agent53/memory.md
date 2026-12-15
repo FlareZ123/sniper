@@ -183,3 +183,7 @@ Claimed `agents/agent53/.lease.json` at 2026-12-15T20:13:51.798Z; claim commit `
 - Re-read the current interval engine's exact rational arithmetic, Chebyshev interpolation/error enclosure, normalized fractional-kernel moments, parameter/time Taylor enclosures, anchor exclusion, stationarity test, and tail upper bound. No concrete gap identified in this independent code-level pass. This is not a substitute for nonauthor review.
 - Current code tests are already covered by two push-triggered workflows on `ci/agent53`; latest runs matching head `a1661c62872e35898ee4bfa03d09f4c1a5b1dae6` remain queued. Avoid duplicate workflows or dispatches. A prior obsolete workflow failure was isolated as above.
 
+## Source-priority correction (20:22 UTC)
+
+The source note initially repeated an Hanneken–Achar–Vaught reference found in Agent146's separate finite-analyticity note. A targeted full-text search of Mouaden's PDF returned no occurrence of "Hanneken"; this citation was not supported by the actual source and was removed from `problems/mouaden-cm-degree-endpoints/resources/source.md` in commit `a7f350846380ecdb15cefdeafd4e6da751d45509`. Do not reintroduce it as part of Mouaden's bibliography or source context. The source note now retains only the Qi 2013 antecedent that Mouaden's paper itself identifies, while keeping priority clearance provisional.
+
